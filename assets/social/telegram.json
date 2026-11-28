@@ -617,6 +617,17 @@
     "checked": "2026-11-27T15:35:20.472Z"
    }
   ],
+  "auto-2026-11-27/01-u-decathlon-com-py": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "159",
+    "at": "2026-11-28T21:45:52.294Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/159",
+    "checked": "2026-11-28T21:45:59.230Z"
+   }
+  ],
   "compare-2026-11/11-cities": [
    {
     "channel": "telegram",
@@ -868,6 +879,17 @@
     "result": "sent",
     "url": "https://t.me/qalab_live/65",
     "checked": "2026-11-13T18:30:47.326Z"
+   }
+  ],
+  "launch-2026-10/es/performance": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "158",
+    "at": "2026-11-28T21:45:51.268Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/158",
+    "checked": "2026-11-28T21:45:52.294Z"
    }
   ],
   "launch-2026-10/fr/a11y": [
