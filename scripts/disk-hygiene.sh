@@ -47,8 +47,8 @@ notify() {
 }
 free_gb() { df -g /System/Volumes/Data 2>/dev/null | awk 'NR==2{print $4+0}'; }
 cursor_running() {
-	# Main binary args end with .../Cursor.app/Contents/MacOS/Cursor (helpers have "Cursor Helper").
-	ps -axo args= 2>/dev/null | grep -F '/Applications/Cursor.app/Contents/MacOS/Cursor' | grep -v 'Cursor Helper' | grep -q .
+	# Prefer process list via System Events (avoids grepping ps; SC2009).
+	osascript -e 'tell application "System Events" to (name of processes) contains "Cursor"' 2>/dev/null | grep -qx true
 }
 
 rm_rf() {
@@ -117,7 +117,12 @@ if [ "$CMD" = status ]; then
 	vscdb="$HOME/Library/Application Support/Cursor/User/globalStorage/state.vscdb"
 	[ -f "$vscdb" ] && echo "state.vscdb: $(du -sh "$vscdb" | awk '{print $1}')"
 	[ -d "$REPO_ROOT/.worktrees" ] && echo "worktrees: $(find "$REPO_ROOT/.worktrees" -mindepth 1 -maxdepth 1 -type d | wc -l | tr -d ' ')"
-	tail -n 5 "$STATE/logs/$(ls -1t "$STATE/logs" 2>/dev/null | head -1)" 2>/dev/null || echo "(no logs yet)"
+	latest_log=$(find "$STATE/logs" -maxdepth 1 -name '20*.log' -type f -print0 2>/dev/null | xargs -0 ls -t 2>/dev/null | head -1)
+	if [ -n "${latest_log:-}" ]; then
+		tail -n 5 "$latest_log"
+	else
+		echo "(no logs yet)"
+	fi
 	exit 0
 fi
 
@@ -183,37 +188,48 @@ prune_worktrees() {
 	}
 	cd "$REPO_ROOT"
 	git fetch -q origin main 2>/dev/null || git fetch -q origin 2>/dev/null || true
-	local live open_refs name path branch tip reason
-	live=$(ps aux 2>/dev/null | grep 'extension-host' | grep -v grep | sed 's/.*extension-host //' | awk '{print $1}' | sort -u || true)
+	local live open_refs name path branch tip reason slug drop
+	live=$(pgrep -fl 'extension-host' 2>/dev/null | sed -n 's/.*extension-host //p' | awk '{print $1}' | sort -u || true)
 	open_refs=$(gh pr list --repo "$REPO" --state open --limit 200 --json headRefName --jq '.[].headRefName' 2>/dev/null || true)
 	local removed=0 kept=0
 	for path in .worktrees/*/; do
 		[ -d "$path" ] || continue
 		name=$(basename "$path")
 		reason=
-		echo "$PROTECT" | grep -qw "$name" && reason=protected
-		echo "$live" | grep -qi "$name" && reason="${reason:-live-agent}"
+		if echo "$PROTECT" | grep -qw "$name"; then
+			reason=protected
+		fi
+		if echo "$live" | grep -qi "$name"; then
+			reason="${reason:-live-agent}"
+		fi
 		branch=$(cd "$path" 2>/dev/null && git rev-parse --abbrev-ref HEAD 2>/dev/null || echo HEAD)
 		if [ -n "$branch" ] && [ "$branch" != "HEAD" ]; then
-			echo "$open_refs" | grep -qix "$branch" && reason="${reason:-open-pr}"
+			if echo "$open_refs" | grep -qix "$branch"; then
+				reason="${reason:-open-pr}"
+			fi
 			# Dir slug feat-4505-… vs branch feat/4505-…
 			slug=$(echo "$branch" | tr '/' '-')
-			echo "$open_refs" | tr '/' '-' | grep -qix "$slug" && reason="${reason:-open-pr-slug}"
-			echo "$open_refs" | tr '/' '-' | grep -qix "$name" && reason="${reason:-open-pr-dir}"
+			if echo "$open_refs" | tr '/' '-' | grep -qix "$slug"; then
+				reason="${reason:-open-pr-slug}"
+			fi
+			if echo "$open_refs" | tr '/' '-' | grep -qix "$name"; then
+				reason="${reason:-open-pr-dir}"
+			fi
 		fi
 		if [ -n "$reason" ]; then
 			kept=$((kept + 1))
 			continue
 		fi
 		# Drop only if tip is on origin/main OR remote branch is gone.
-		# Never treat "no-remote" alone as enough when gh failed (empty open_refs) — require fetch ok.
+		# Never treat "no-remote" alone as enough when gh failed (empty open_refs).
 		tip=$(cd "$path" 2>/dev/null && git rev-parse HEAD 2>/dev/null || true)
 		drop=
 		if [ -n "$tip" ] && git merge-base --is-ancestor "$tip" origin/main 2>/dev/null; then
 			drop=merged
-		elif [ -n "$branch" ] && [ "$branch" != "HEAD" ] && [ -n "$open_refs" ] \
-			&& ! git ls-remote --heads origin "$branch" 2>/dev/null | grep -q .; then
-			drop=no-remote
+		elif [ -n "$branch" ] && [ "$branch" != "HEAD" ] && [ -n "$open_refs" ]; then
+			if ! git ls-remote --heads origin "$branch" 2>/dev/null | grep -q .; then
+				drop=no-remote
+			fi
 		fi
 		if [ -z "$drop" ]; then
 			kept=$((kept + 1))
@@ -225,14 +241,18 @@ prune_worktrees() {
 			continue
 		fi
 		if git worktree remove --force "$path" 2>/dev/null; then
-			[ -n "$branch" ] && [ "$branch" != "HEAD" ] && git branch -D "$branch" 2>/dev/null || true
+			if [ -n "$branch" ] && [ "$branch" != "HEAD" ]; then
+				git branch -D "$branch" 2>/dev/null || true
+			fi
 			log "worktree removed $name ($drop)"
 			removed=$((removed + 1))
 		else
 			chmod -R u+w "$path" 2>/dev/null || true
 			rm -rf "$path"
 			git worktree prune 2>/dev/null || true
-			[ -n "$branch" ] && [ "$branch" != "HEAD" ] && git branch -D "$branch" 2>/dev/null || true
+			if [ -n "$branch" ] && [ "$branch" != "HEAD" ]; then
+				git branch -D "$branch" 2>/dev/null || true
+			fi
 			log "worktree force-rm $name ($drop)"
 			removed=$((removed + 1))
 		fi
@@ -257,9 +277,9 @@ rm_rf "$HOME/Library/Application Support/QALab/fix-review-failures"
 rm_rf "$HOME/Library/Application Support/QALab/url-review-failures"
 # Cursor logs: keep newest day folder only
 if [ -d "$HOME/Library/Application Support/Cursor/logs" ]; then
-	# shellcheck disable=SC2012
-	ls -1t "$HOME/Library/Application Support/Cursor/logs" 2>/dev/null | tail -n +2 | while read -r d; do
-		rm_rf "$HOME/Library/Application Support/Cursor/logs/$d"
+	find "$HOME/Library/Application Support/Cursor/logs" -mindepth 1 -maxdepth 1 -type d -print0 2>/dev/null |
+		xargs -0 ls -td 2>/dev/null | tail -n +2 | while read -r d; do
+		rm_rf "$d"
 	done
 fi
 # Cursor snapshots older than 2 days
@@ -285,19 +305,33 @@ else
 	log "skip CoreSimulator: $booted booted"
 fi
 
-# 4) state.vscdb: never auto-archive from the daily job (detection must not false-negative).
-#    Notify when large; vacuum-state is manual / explicit only.
+# 4) state.vscdb: never auto-archive/GC from launchd (must run inside Cursor UI).
+#    Notify when large; when free ≥ ~2× DB size, say official GC is safe today.
 vscdb="$HOME/Library/Application Support/Cursor/User/globalStorage/state.vscdb"
 if [ -f "$vscdb" ]; then
 	vgb=$(du -sm "$vscdb" | awk '{printf "%d", $1/1024}')
+	cr=no
+	if cursor_running; then
+		cr=yes
+	fi
 	if [ "$vgb" -ge "$STATE_WARN_GB" ]; then
-		log "warn: state.vscdb ~${vgb}G (Cursor running=$(cursor_running && echo yes || echo no)) — run vacuum-state only after a full Cursor quit"
-		# At most one notification per calendar day
+		log "warn: state.vscdb ~${vgb}G (Cursor running=$cr)"
 		stamp="$STATE/state-vscdb-warned"
 		today=$(date +%F)
-		if [ "$(cat "$stamp" 2>/dev/null)" != "$today" ]; then
-			notify "Cursor state.vscdb large" "~${vgb} GB of chat history bloat. When Cursor is fully quit: scripts/disk-hygiene.sh vacuum-state"
-			[ "$DRY" = 1 ] || echo "$today" >"$stamp"
+		free_now=$(free_gb)
+		need_gc=$((vgb * 2))
+		if [ "$free_now" -ge "$need_gc" ]; then
+			log "gc-ready: free=${free_now}G ≥ ~2× state.vscdb (${need_gc}G) — Cmd+Shift+P → Delete Old Chats… then GC Agent KV Blobs"
+			if [ "$(cat "$stamp" 2>/dev/null)" != "$today" ]; then
+				notify "Safe to GC Cursor DB" "~${vgb} GB state.vscdb; ${free_now} GB free. Cmd+Shift+P: Delete Old Chats… then Developer: GC Agent KV Blobs. Do not quit mid-run."
+				[ "$DRY" = 1 ] || echo "$today" >"$stamp"
+			fi
+		else
+			log "gc-not-ready: free=${free_now}G < ~2× DB (${need_gc}G)"
+			if [ "$(cat "$stamp" 2>/dev/null)" != "$today" ]; then
+				notify "Cursor state.vscdb large" "~${vgb} GB; only ${free_now} GB free (need ~${need_gc}G for GC). Free more disk, or after full quit: scripts/disk-hygiene.sh vacuum-state"
+				[ "$DRY" = 1 ] || echo "$today" >"$stamp"
+			fi
 		fi
 	fi
 fi
