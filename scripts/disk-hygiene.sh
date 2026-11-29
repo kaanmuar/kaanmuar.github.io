@@ -202,7 +202,10 @@ prune_worktrees() {
 		if echo "$live" | grep -qi "$name"; then
 			reason="${reason:-live-agent}"
 		fi
-		branch=$(cd "$path" 2>/dev/null && git rev-parse --abbrev-ref HEAD 2>/dev/null || echo HEAD)
+		branch=HEAD
+		if [ -d "$path" ]; then
+			branch=$(git -C "$path" rev-parse --abbrev-ref HEAD 2>/dev/null || echo HEAD)
+		fi
 		if [ -n "$branch" ] && [ "$branch" != "HEAD" ]; then
 			if echo "$open_refs" | grep -qix "$branch"; then
 				reason="${reason:-open-pr}"
@@ -222,7 +225,10 @@ prune_worktrees() {
 		fi
 		# Drop only if tip is on origin/main OR remote branch is gone.
 		# Never treat "no-remote" alone as enough when gh failed (empty open_refs).
-		tip=$(cd "$path" 2>/dev/null && git rev-parse HEAD 2>/dev/null || true)
+		tip=
+		if [ -d "$path" ]; then
+			tip=$(git -C "$path" rev-parse HEAD 2>/dev/null || true)
+		fi
 		drop=
 		if [ -n "$tip" ] && git merge-base --is-ancestor "$tip" origin/main 2>/dev/null; then
 			drop=merged
