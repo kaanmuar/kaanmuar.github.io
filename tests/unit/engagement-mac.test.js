@@ -96,11 +96,8 @@ test("posts the Mac read are cleaned, kept to its networks, scored and planned l
 	assert.equal(x.lastRead, 2);
 	assert.match(x.acts, /^Mac browser: likes, reposts, follows and replies \(dry run/);
 	assert.ok(
-		src.needs.some((n) =>
-			/LinkedIn is signed out. The Mac agent puts its last session back on its next run; if none is kept, node scripts\/engagement-browser\/agent.js login linkedin/.test(
-				n
-			)
-		)
+		src.needs.some((n) => /LinkedIn is signed out/.test(n) && /restore-sessions linkedin|login linkedin/.test(n)),
+		'needs-you names restore or login for LinkedIn (#4523)'
 	);
 });
 
@@ -853,17 +850,14 @@ test('a network the last run had signed in that reads signed out pushes once, na
 		triedRestore: ['x', 'nope'],
 	});
 	assert.equal(pushed.length, 2);
-	assert.match(
-		pushed[1].body,
-		/the agent already put the last session back and it did not hold. Sign in: node scripts\/engagement-browser\/agent.js login x/
-	);
+	assert.match(pushed[1].body, /put the last session back and it did not hold|harvest --cdp/);
+	assert.match(pushed[1].body, /agent\.js login x/);
 	assert.doesNotMatch(pushed[1].body, /restore-sessions/);
 	const after = await J.source({ db, now: NOW, days: 7, env: {} });
 	assert.ok(
-		after.needs.some((n) =>
-			/X stayed signed out after the agent put its last session back. Sign in: node scripts\/engagement-browser\/agent.js login x/.test(
-				n
-			)
-		)
+		after.needs.some(
+			(n) => /X stayed signed out after restore/.test(n) && /harvest --cdp 9222 x/.test(n) && /login x/.test(n)
+		),
+		'needs-you names harvest then login (#4523)'
 	);
 });

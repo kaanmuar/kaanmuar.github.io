@@ -52,7 +52,8 @@ class MainActivity : FragmentActivity() {
         enableEdgeToEdge(SystemBarStyle.dark(Color.TRANSPARENT), SystemBarStyle.dark(Color.TRANSPARENT))
         lockOn = vault.flag("lock", true) && canLock()
         openTab = tabOf(intent)
-        pendingAction = intent.getStringExtra(Home.EXTRA_ACTION)
+        // Actions only via TrustedOpenActivity → JarvisApp (#4527); ignore intent extras from foreign apps.
+        pendingAction = (application as JarvisApp).takeTrustedAction()
         whatsNew = if (savedInstanceState == null) WhatsNew.take(this) else savedInstanceState.getStringArrayList(WHATS_NEW)
         setContent {
             JarvisTheme {
@@ -81,12 +82,16 @@ class MainActivity : FragmentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         tabOf(intent)?.let { openTab = it }
-        intent.getStringExtra(Home.EXTRA_ACTION)?.let { pendingAction = it }
+        (application as JarvisApp).takeTrustedAction()?.let { pendingAction = it }
     }
 
-    /** Pushes and widgets pass the tab as an extra; the watch opens jarvis://open/<tab>. */
-    private fun tabOf(intent: Intent): String? =
-        intent.getStringExtra(Push.EXTRA_TAB) ?: intent.data?.takeIf { it.scheme == "jarvis" }?.lastPathSegment ?: intent.data?.let { "overview" }
+    /** Pushes and widgets pass the tab as an extra; the watch opens jarvis://open/<tab>. Bare chips become products:<chip> (#3208). */
+    private fun tabOf(intent: Intent): String? {
+        val raw = intent.getStringExtra(Push.EXTRA_TAB)
+            ?: intent.data?.takeIf { it.scheme == "jarvis" }?.lastPathSegment
+            ?: intent.data?.let { "overview" }
+        return raw?.let { Home.route(it) }
+    }
 
     /** Shortcut actions: "brief" asks Gemini for today's briefing, "sweep" starts the sweepReviews job. */
     private fun run(action: String) {
@@ -109,6 +114,9 @@ class MainActivity : FragmentActivity() {
         if (lockOn && vm.state.value.signedIn && System.currentTimeMillis() - leftAt > LOCK_AFTER_MS) {
             locked = true
             prompt()
+        } else if (vm.state.value.signedIn && !locked) {
+            // #2676: refresh when the kept snapshot is older than the server's 5-minute TTL.
+            vm.refreshIfStale()
         }
     }
 
@@ -125,6 +133,7 @@ class MainActivity : FragmentActivity() {
             override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
                 locked = false
                 leftAt = System.currentTimeMillis()
+                vm.refreshIfStale()
             }
         }).authenticate(info)
     }

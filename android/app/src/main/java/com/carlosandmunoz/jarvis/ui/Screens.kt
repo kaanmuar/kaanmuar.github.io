@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
@@ -33,6 +34,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.layoutId
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -107,7 +111,21 @@ fun OverviewScreen(s: UiState, vm: JarvisViewModel, open: (String) -> Unit) {
         Muted("Visits for the sites, opens for URL Review, messages for the inbox, events for the hub.")
     }
 
-    Panel("Briefing", Modifier.layoutId(WIDE), id = "briefing", trailing = { FoldAllButton(); TextButton(onClick = vm::brief, enabled = !s.briefBusy) { Text(if (s.briefBusy) "Thinking…" else if (s.brief == null) "Ask Gemini" else "Again", maxLines = 1, softWrap = false) } }) {
+    Panel("Briefing", Modifier.layoutId(WIDE), id = "briefing", trailing = {
+        FoldAllButton()
+        TextButton(
+            onClick = vm::brief,
+            enabled = !s.briefBusy,
+            modifier = Modifier.heightIn(min = 48.dp).semantics {
+                contentDescription = when {
+                    s.briefBusy -> "Gemini briefing in progress"
+                    s.brief == null -> "Ask Gemini for briefing"
+                    else -> "Regenerate Gemini briefing"
+                }
+                testTag = "briefing_ask_gemini"
+            }
+        ) { Text(if (s.briefBusy) "Thinking…" else if (s.brief == null) "Ask Gemini" else "Again", maxLines = 1, softWrap = false) }
+    }) {
         s.brief?.let { text ->
             Text(text, fontSize = 14.sp)
             Row { ActionButton("Email it to me", "email-briefing" in s.running) { vm.act("email-briefing", "email-briefing", mapOf("text" to JsonPrimitive(text))) { if (it.bool("sent") == true) "Briefing sent." else "Mail is off." } } }
@@ -174,7 +192,13 @@ fun OverviewScreen(s: UiState, vm: JarvisViewModel, open: (String) -> Unit) {
 
 @Composable
 private fun ProductRow(name: String, kpi: String, series: List<Double>, delta: String?, dir: Int, onClick: () -> Unit) {
-    Row(Modifier.fillMaxWidth().tilt(4f).clickable(onClick = onClick).padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(
+        Modifier.fillMaxWidth().tilt(4f).heightIn(min = 48.dp)
+            .clickable(onClickLabel = "Open $name", onClick = onClick)
+            .semantics { contentDescription = "$name, $kpi" }
+            .padding(vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
         Column(Modifier.width(110.dp)) {
             Text(name, fontSize = 14.sp)
             Text(kpi, color = J.muted, fontSize = 12.sp)

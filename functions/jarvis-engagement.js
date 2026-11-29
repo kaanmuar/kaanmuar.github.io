@@ -560,11 +560,7 @@ async function telegramInvitePass(deps, conf) {
 		const tg = tgApi.createApi(saved.token, { fetchImpl, timeoutMs: 15000, retries: 2 });
 		const ensured = await Invites.ensureGroupInviteLink(tg, saved);
 		link = ensured.link || '';
-		if (link)
-			await db
-				.collection('engagement_private')
-				.doc('telegram')
-				.set({ groupInviteLink: link }, { merge: true });
+		if (link) await db.collection('engagement_private').doc('telegram').set({ groupInviteLink: link }, { merge: true });
 		if (ensured.error) out.error = ensured.error;
 	}
 	if (!link) {
@@ -1838,39 +1834,77 @@ async function source(ctx) {
 			);
 		browser
 			.filter((k) => !signed(k))
-			.forEach((k) =>
-				needs.push(
-					/did not sign it back/.test((mac.errors || {})[k] || '')
-						? 'Engagement: ' +
-								E.NETWORKS[k].name +
-								' stayed signed out after the agent put its last session back. Sign in: ' +
-								AGENT +
-								' login ' +
-								k +
-								'.'
-						: 'Engagement: ' +
-								E.NETWORKS[k].name +
-								' is signed out. The Mac agent puts its last session back on its next run; if none is kept, ' +
-								AGENT +
-								' login ' +
-								k +
-								'.'
-				)
-			);
+			.forEach((k) => {
+				const err = (mac.errors || {})[k] || '';
+				const vaultOk = !!(mac.vault && mac.vault[k] && mac.vault[k].valid);
+				if (/HTTP 429|rate limit/i.test(err))
+					needs.push(
+						'Engagement: ' +
+							E.NETWORKS[k].name +
+							' hit a rate limit; leave it alone until the hold ends. Check offline with ' +
+							AGENT +
+							' session-status ' +
+							k +
+							' — do not login-spam (#4523).'
+					);
+				else if (/did not sign it back/.test(err))
+					needs.push(
+						'Engagement: ' +
+							E.NETWORKS[k].name +
+							' stayed signed out after restore' +
+							(vaultOk ? ' (vault still has cookies)' : '') +
+							'. Prefer ' +
+							AGENT +
+							' harvest --cdp 9222 ' +
+							k +
+							' after signing in a headed Chrome, else ' +
+							AGENT +
+							' login ' +
+							k +
+							' (#4523).'
+					);
+				else
+					needs.push(
+						'Engagement: ' +
+							E.NETWORKS[k].name +
+							' is signed out. Next Mac run restores from the vault/kept session; if none, ' +
+							AGENT +
+							' restore-sessions ' +
+							k +
+							' or login ' +
+							k +
+							' (#4523).'
+					);
+			});
 		browser
 			.filter((k) => (mac.blocked || {})[k])
 			.forEach((k) =>
 				needs.push(
 					'Engagement: ' +
 						E.NETWORKS[k].name +
-						' asked for a check (a captcha or unusual activity), so the agent leaves it alone until ' +
+						' is held until ' +
 						mac.blocked[k] +
-						'. Clear it with ' +
+						' (captcha, unusual activity, or HTTP 429). Wait out the hold; offline check: ' +
+						AGENT +
+						' session-status ' +
+						k +
+						'. Only ' +
 						AGENT +
 						' login ' +
 						k +
-						'.'
+						' if the hold is for a captcha you can clear (#4523).'
 				)
+			);
+		const vaultMissing = browser.filter(
+			(k) => signed(k) === false && !(mac.vault && mac.vault[k] && mac.vault[k].valid)
+		);
+		if (vaultMissing.length >= 3)
+			needs.push(
+				'Engagement: Mac session vault empty for ' +
+					vaultMissing.map((k) => E.NETWORKS[k].name).join(', ') +
+					'. After a headed sign-in, ' +
+					AGENT +
+					' snapshot or harvest --cdp 9222 (#4523).'
 			);
 	}
 	if (redditLate)
@@ -1894,22 +1928,19 @@ async function source(ctx) {
 	const approvedDocs = approvedSnap.docs.map((d) => Object.assign({ key: d.id }, d.data()));
 	const waitingDocs = waitingSnap.docs.map((d) => Object.assign({ key: d.id }, d.data()));
 	const TgMon = require('./telegram-monitor');
-	const telegram = await TgMon.summary(
-		{ db, now },
-		waitingDocs.concat(approvedDocs),
-		joins.log,
-		last
-	).catch((error) => ({
-		ok: false,
-		connected: false,
-		invites: {},
-		botAsk: {},
-		botAdd: {},
-		flags: [{ id: 'monitor-error', level: 'bad', text: String(error.message || error).slice(0, 120) }],
-		needs: ['Telegram monitor failed: ' + String(error.message || error).slice(0, 140)],
-		advance: 0,
-		advanceLabel: 'steady',
-	}));
+	const telegram = await TgMon.summary({ db, now }, waitingDocs.concat(approvedDocs), joins.log, last).catch(
+		(error) => ({
+			ok: false,
+			connected: false,
+			invites: {},
+			botAsk: {},
+			botAdd: {},
+			flags: [{ id: 'monitor-error', level: 'bad', text: String(error.message || error).slice(0, 120) }],
+			needs: ['Telegram monitor failed: ' + String(error.message || error).slice(0, 140)],
+			advance: 0,
+			advanceLabel: 'steady',
+		})
+	);
 	(telegram.needs || []).forEach((n) => needs.push(n));
 	return {
 		ok: true,

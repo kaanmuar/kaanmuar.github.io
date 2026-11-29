@@ -164,9 +164,11 @@ function cloneSkip(rel) {
 // --- kept sessions (#3163) ---------------------------------------------------------------------------------------------
 // A Chrome outside Playwright on a profile cannot read the agent's cookies (Playwright's mock keychain key) and drops
 // every session, so each profile's cookie store is copied while its networks read signed in, for restore-sessions.
-// Telegram's sign-in lives in local storage, not cookies (#3436), so those stores are copied too and put back only
-// into a profile of that network's own.
+// Telegram's sign-in lives in local storage, not cookies (#3436), so those stores are copied too. Cookie-auth networks
+// (LinkedIn, X, Reddit, …) need the Cookies DB and Local State put back as files (#4521): Playwright often returns 0
+// cookies from a temp copy of the encrypted store, and restoring only Local Storage left those networks signed out.
 const STORES = ['Local Storage', 'IndexedDB', 'Session Storage'];
+const COOKIE_FILES = ['Cookies', 'Cookies-journal', 'Local State'];
 
 const SESSION_GAP = 6 * 3600000;
 const SESSION_KEEP = 8;
@@ -255,9 +257,20 @@ function restoreList(signedIn, has) {
 	return Object.keys(signedIn || {}).filter((k) => signedIn[k] === false && has(k));
 }
 
-/** Puts a copy's Local Storage, IndexedDB and Session Storage into a profile. How many stores it put back. */
+/**
+ * Puts a kept copy's cookie files and storage into a profile of that network's own. Cookies and Local State first
+ * (#4521), then Local Storage / IndexedDB / Session Storage (Telegram). How many pieces it put back.
+ */
 function putStores(profile, copyDir) {
 	let n = 0;
+	COOKIE_FILES.forEach((name) => {
+		const src = path.join(copyDir, name);
+		if (!fs.existsSync(src)) return;
+		const to = name === 'Local State' ? path.join(profile, 'Local State') : path.join(profile, 'Default', name);
+		fs.mkdirSync(path.dirname(to), { recursive: true });
+		fs.copyFileSync(src, to);
+		n += 1;
+	});
 	STORES.forEach((name) => {
 		const src = path.join(copyDir, name);
 		if (!fs.existsSync(src)) return;
@@ -287,6 +300,8 @@ module.exports = {
 	restoreList,
 	putStores,
 	HOSTS,
+	COOKIE_FILES,
+	STORES,
 	MAX_PARALLEL,
 	DEFAULT_PARALLEL,
 	SESSION_GAP,
