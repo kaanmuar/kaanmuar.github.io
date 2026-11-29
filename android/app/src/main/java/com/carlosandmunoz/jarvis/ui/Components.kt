@@ -456,7 +456,7 @@ private fun BoxScope.PanelEdgeSteps(
 fun Muted(text: String, modifier: Modifier = Modifier, maxLines: Int = Int.MAX_VALUE) = Text(text, color = J.muted, fontSize = 13.sp, modifier = modifier, maxLines = maxLines, overflow = TextOverflow.Ellipsis)
 
 @Composable
-fun Kpi(label: String, value: String, delta: String? = null, dir: Int = 0, alert: Boolean = false, modifier: Modifier = Modifier, labelLines: Int = 1,
+fun Kpi(label: String, value: String, modifier: Modifier = Modifier, delta: String? = null, dir: Int = 0, alert: Boolean = false, labelLines: Int = 1,
         open: Boolean = false, onClick: (() -> Unit)? = null) {
     val edge = if (alert) J.pink else J.cyan
     Column(
@@ -497,7 +497,7 @@ data class KpiData(val label: String, val value: String, val delta: String? = nu
 fun KpiPairs(items: List<KpiData>, open: String? = null, onDrill: ((String) -> Unit)? = null) {
     items.chunked(2).forEach { row ->
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            row.forEach { k -> Kpi(k.label, k.value, k.delta, k.dir, k.alert, Modifier.weight(1f), open = k.drill != null && k.drill == open, onClick = if (k.drill != null && onDrill != null) ({ onDrill(k.drill) }) else null) }
+            row.forEach { k -> Kpi(k.label, k.value, Modifier.weight(1f), k.delta, k.dir, k.alert, open = k.drill != null && k.drill == open, onClick = if (k.drill != null && onDrill != null) ({ onDrill(k.drill) }) else null) }
             if (row.size == 1) Spacer(Modifier.weight(1f))
         }
     }

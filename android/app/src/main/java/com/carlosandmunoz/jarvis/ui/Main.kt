@@ -84,7 +84,8 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.text.font.FontWeight
-import androidx.activity.compose.BackHandler
+import androidx.activity.compose.PredictiveBackHandler
+import kotlin.coroutines.cancellation.CancellationException
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -252,7 +253,15 @@ fun MainScreen(s: UiState, vm: JarvisViewModel, lockOn: Boolean, openTab: String
             tabOpened()
         }
     }
-    if (page.isNotEmpty()) BackHandler { page = "" }
+    // #4532: predictive back clears Ask/Settings overlays (collect progress so the gesture can cancel).
+    PredictiveBackHandler(enabled = page.isNotEmpty()) { progress ->
+        try {
+            progress.collect { }
+            page = ""
+        } catch (e: CancellationException) {
+            throw e
+        }
+    }
 
     AnimatedContent(page, transitionSpec = {
         val forward = targetState.isNotEmpty()

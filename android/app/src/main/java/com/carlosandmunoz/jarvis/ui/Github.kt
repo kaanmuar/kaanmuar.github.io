@@ -580,7 +580,7 @@ private fun GithubPanels(s: UiState, vm: JarvisViewModel) {
             KpiData("DORA level", dora.str("level") ?: "—", alert = dora.str("level") == "low"),
             KpiData("XP level", streaks.num("level")?.let { "L${it.toInt()}" } ?: "—", streaks.num("xp")?.let { fmt(it) + " / " + fmt(streaks.num("nextAt")) + " XP" })
         ))
-        Github.xpProgress(streaks)?.let { GlowBar(it, J.violet) }
+        Github.xpProgress(streaks)?.let { GlowBar(it, color = J.violet) }
         val badges = streaks?.get("badges").strings()
         Muted(listOfNotNull(streaks.num("greenMainDays")?.let { "${fmt(it)} green days on main" }, streaks.num("mergeDays")?.let { "${fmt(it)} days merging in a row" }).joinToString(" · ") +
             if (badges.isNotEmpty()) " · " + badges.joinToString(" · ") else "")
@@ -820,7 +820,7 @@ private fun GithubPanels(s: UiState, vm: JarvisViewModel) {
         if (byRepo.isNotEmpty()) {
             Caption("Open alerts by repo")
             val top = byRepo.first().second.coerceAtLeast(1.0)
-            byRepo.forEach { (r, v) -> KeyRow(r, fmt(v)); GlowBar((v / top).toFloat(), J.pink) }
+            byRepo.forEach { (r, v) -> KeyRow(r, fmt(v)); GlowBar((v / top).toFloat(), color = J.pink) }
         }
         val weeks = sec.objs("weeks")
         if (weeks.size >= 2) {
@@ -855,7 +855,7 @@ private fun GithubPanels(s: UiState, vm: JarvisViewModel) {
                 if (list.isNotEmpty()) {
                     Caption(title)
                     val top = list.maxOf { it.second }.coerceAtLeast(1.0)
-                    list.forEach { (l, v) -> KeyRow(l, fmt(v)); GlowBar((v / top).toFloat(), if (k == "byEcosystem") J.violet else J.amber) }
+                    list.forEach { (l, v) -> KeyRow(l, fmt(v)); GlowBar((v / top).toFloat(), color = if (k == "byEcosystem") J.violet else J.amber) }
                 }
             }
             if (items.isEmpty()) Muted("No open alerts.")
@@ -976,7 +976,7 @@ private fun GithubPanels(s: UiState, vm: JarvisViewModel) {
         if (streaks == null) { Muted("No streaks yet."); return@Panel }
         KpiPairs(listOf(KpiData("Green main (days)", fmt(streaks.num("greenMainDays"))), KpiData("Merge streak (days)", fmt(streaks.num("mergeDays"))), KpiData("XP", fmt(streaks.num("xp")))))
         KeyRow("Level", streaks.num("level")?.let { "L${it.toInt()}" } ?: "—", J.violet)
-        Github.xpProgress(streaks)?.let { GlowBar(it, J.violet) }
+        Github.xpProgress(streaks)?.let { GlowBar(it, color = J.violet) }
         streaks.num("nextAt")?.let { n -> Muted("${fmt(max(0.0, n - (streaks.num("xp") ?: 0.0)))} XP to level ${((streaks.num("level") ?: 0.0).toInt() + 1)}.") }
         val badges = streaks.get("badges").strings()
         if (badges.isNotEmpty()) Muted(badges.joinToString(" · "))
@@ -1211,7 +1211,7 @@ private fun StageChip(st: Github.Stage, modifier: Modifier = Modifier, tight: Bo
 }
 
 @Composable
-private fun StageArrow(st: Github.Stage, modifier: Modifier) {
+private fun StageArrow(st: Github.Stage, modifier: Modifier = Modifier) {
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         Text("→", color = if (st.into > 0) J.cyan else J.dim, fontSize = 16.sp)
         Text(if (st.into > 0) st.into.toString() else "", color = J.dim, fontFamily = Mono, fontSize = 10.sp, maxLines = 1, softWrap = false)
