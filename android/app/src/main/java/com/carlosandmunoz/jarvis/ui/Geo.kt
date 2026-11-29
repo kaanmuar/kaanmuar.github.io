@@ -459,7 +459,7 @@ fun GeoScreen(s: UiState, vm: JarvisViewModel) {
             KpiData("Emails sent", fmt(t?.num("sent"))), KpiData("Prospects queued", fmt(t?.num("prospects")))
         )
         if (wide) kpis.chunked(3).forEach { row ->
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { row.forEach { k -> Kpi(k.label, k.value, k.delta, k.dir, k.alert, Modifier.weight(1f)) } }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { row.forEach { k -> Kpi(k.label, k.value, Modifier.weight(1f), k.delta, k.dir, k.alert) } }
         } else KpiPairs(kpis)
         Chips(Geo.CHANNELS, channel) { channel = it }
         Chips(metrics.map { it.key to it.label }, key) { metric = it }

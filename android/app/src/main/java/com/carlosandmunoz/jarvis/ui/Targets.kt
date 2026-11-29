@@ -102,7 +102,7 @@ private fun TargetRow(t: JsonObject, s: UiState, vm: JarvisViewModel) {
 
     Column(Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
         Row { Text(label, fontSize = 13.sp, modifier = Modifier.weight(1f)); Text("${fmt(actual)} / ${fmt(t.num("target"))}", fontFamily = Mono, fontSize = 12.sp) }
-        GlowBar((actual / target).toFloat().coerceIn(0f, 1f), Targets.tone(t.str("status")))
+        GlowBar((actual / target).toFloat().coerceIn(0f, 1f), color = Targets.tone(t.str("status")))
         Text(Targets.verdict(t), color = Targets.tone(t.str("status")), fontSize = 12.sp)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             TextButton({ asking = if (key == "links") "link" else "log" }, enabled = !busy) { Text(if (key == "links") "Log a link" else "Log +1", color = J.cyan, fontSize = 13.sp) }

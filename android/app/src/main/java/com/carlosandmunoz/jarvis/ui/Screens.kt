@@ -245,7 +245,7 @@ private fun GoalRows(goals: List<JsonObject>) {
                 Text(g.str("label") ?: "", fontSize = 13.sp, modifier = Modifier.weight(1f))
                 Text(fmt(g.num("value")) + " / " + fmt(g.num("target")), fontFamily = Mono, fontSize = 12.sp, color = J.level(g.str("status")))
             }
-            GlowBar(((g.num("pct") ?: 0.0) / 100).toFloat(), J.level(g.str("status")))
+            GlowBar(((g.num("pct") ?: 0.0) / 100).toFloat(), color = J.level(g.str("status")))
             Text((g.str("status") ?: "").replace('-', ' ') + (g.num("projected")?.let { " · on pace for " + fmt(it) } ?: ""), color = J.dim, fontSize = 11.sp)
         }
     }
