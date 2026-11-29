@@ -92,15 +92,17 @@ class AssistActivity : FragmentActivity() {
                         Modifier.sheetFit().fillMaxWidth().navigationBarsPadding().padding(12.dp).reveal()
                             .background(J.bg.copy(alpha = 0.94f), RoundedCornerShape(20.dp)).glass(radius = 20.dp)
                             .clickable(remember { MutableInteractionSource() }, null) { }
-                            .semantics { testTag = "assist_sheet" }.padding(18.dp).animateContentSize(),
+                            .semantics { contentDescription = "Jarvis assistant"; testTag = "assist_sheet" }.padding(18.dp).animateContentSize(),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         Text("JARVIS", color = J.cyan, fontFamily = Mono, fontSize = 11.sp, letterSpacing = 3.sp)
                         Spacer(Modifier.height(8.dp))
                         if (!signedIn) {
-                            Text("Sign in to Jarvis first", color = J.text, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
-                            Spacer(Modifier.height(8.dp))
-                            ActionButton("Open Jarvis", false, Modifier.semantics { testTag = "assist_open" }) { startActivity(Home.open(this@AssistActivity, "overview")); finish() }
+                            Column(Modifier.semantics { testTag = "assist_signed_out" }) {
+                                Text("Sign in to Jarvis first", color = J.text, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
+                                Spacer(Modifier.height(8.dp))
+                                ActionButton("Open Jarvis", false, Modifier.semantics { testTag = "assist_open" }) { startActivity(Home.open(this@AssistActivity, "overview")); finish() }
+                            }
                             return@Column
                         }
                         VoiceOrb(heard.level, heard.listening || speaking != null || thinking, 112.dp, if (failed != null || heard.error != null) J.amber else J.cyan)
