@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -46,6 +47,8 @@ import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -499,10 +502,16 @@ fun GeoScreen(s: UiState, vm: JarvisViewModel) {
             list.forEach { d ->
                 val ccs = CountryDates.countries(d)
                 val where = if (d.bool("all") == true) "All target markets" else ccs.joinToString(", ") { names[it] ?: it }
-                Column(Modifier.fillMaxWidth().clickable(enabled = ccs.size == 1) { picked = ccs.firstOrNull() }.padding(vertical = 4.dp)) {
+                val dateName = d.str("name").orEmpty() + (d.str("end")?.let { " to " + CountryDates.label(it) } ?: "")
+                Column(
+                    Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                        .clickable(enabled = ccs.size == 1, onClickLabel = "Open $dateName") { picked = ccs.firstOrNull() }
+                        .semantics { contentDescription = "$dateName, $where" }
+                        .padding(vertical = 4.dp)
+                ) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         DateKind(d.str("kind"))
-                        Text(d.str("name").orEmpty() + (d.str("end")?.let { " to " + CountryDates.label(it) } ?: ""), fontSize = 14.sp, fontWeight = FontWeight.Medium)
+                        Text(dateName, fontSize = 14.sp, fontWeight = FontWeight.Medium)
                     }
                     Muted(where)
                     Muted(listOfNotNull(d.str("why"), d.str("action")).joinToString(" "))
@@ -517,11 +526,20 @@ fun GeoScreen(s: UiState, vm: JarvisViewModel) {
     Panel("Missing zones · ${gapRows.size}", id = "geo-gaps") {
         if (gapRows.isEmpty()) Muted("No country needs attention.")
         gapRows.take(30).forEach { x ->
-            Row(Modifier.fillMaxWidth().clickable { picked = x.str("cc") }.padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            val gapName = x.str("name").orEmpty()
+            val gapKind = Geo.GAPS[x.str("kind")]?.first ?: x.str("kind")
+            Row(
+                Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                    .clickable(onClickLabel = "Open $gapName") { picked = x.str("cc") }
+                    .semantics { contentDescription = "$gapName, $gapKind" }
+                    .padding(vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
                 Swatch(Geo.GAPS[x.str("kind")]?.second ?: J.dim)
                 Column(Modifier.weight(1f)) {
-                    Text(x.str("name").orEmpty(), fontSize = 14.sp, fontWeight = FontWeight.Medium)
-                    Muted("${Geo.GAPS[x.str("kind")]?.first ?: x.str("kind")}: ${x.str("text").orEmpty()}")
+                    Text(gapName, fontSize = 14.sp, fontWeight = FontWeight.Medium)
+                    Muted("$gapKind: ${x.str("text").orEmpty()}")
                 }
             }
         }
@@ -562,7 +580,10 @@ private fun GeoConfirm(g: JsonObject, s: UiState, vm: JarvisViewModel, ask: (Str
             }
             Column(Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
                 Text(host, color = if (url != null) J.cyan else J.text, fontSize = 14.sp, fontWeight = FontWeight.Medium,
-                    modifier = url?.let { u -> Modifier.clickable { runCatching { uri.openUri(u) } } } ?: Modifier)
+                    modifier = url?.let { u ->
+                        Modifier.heightIn(min = 48.dp).clickable(onClickLabel = "Open $host") { runCatching { uri.openUri(u) } }
+                            .semantics { contentDescription = "Open report for $host" }
+                    } ?: Modifier)
                 Muted("${fmt(r.num("reports"))} report${if (r.num("reports") == 1.0) "" else "s"} · guess: ${Geo.guess(r)}")
                 val evidence = (r["evidence"] as? JsonArray)?.mapNotNull { (it as? JsonPrimitive)?.contentOrNull }.orEmpty()
                 if (evidence.isNotEmpty()) Muted(evidence.joinToString(" · "), maxLines = 3)

@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -33,6 +34,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import android.provider.Settings
 import androidx.compose.ui.unit.dp
@@ -324,7 +327,12 @@ fun GeoTimeControls(g: JsonObject, st: GeoTimeState, v: GeoTime.View) {
             TextButton({ st.playing = false; st.weekAt = -1f; st.span = n }) { Text(label, color = if (on) J.cyan else J.muted, fontWeight = if (on) FontWeight.Bold else FontWeight.Normal, fontSize = 13.sp) }
         }
     }
-    if (v.delta != null) Row(Modifier.clickable { st.shade = !st.shade }, verticalAlignment = Alignment.CenterVertically) {
+    if (v.delta != null) Row(
+        Modifier.heightIn(min = 48.dp)
+            .clickable(onClickLabel = if (st.shade) "Hide change shade" else "Shade the change") { st.shade = !st.shade }
+            .semantics { contentDescription = if (st.shade) "Shade the change, on" else "Shade the change, off" },
+        verticalAlignment = Alignment.CenterVertically
+    ) {
         Checkbox(st.shade, { st.shade = it }, colors = CheckboxDefaults.colors(checkedColor = J.cyan))
         Text("Shade the change", fontSize = 13.sp, color = J.muted)
     }

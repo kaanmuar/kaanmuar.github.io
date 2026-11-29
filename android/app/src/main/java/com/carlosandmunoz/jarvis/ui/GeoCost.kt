@@ -2,6 +2,9 @@ package com.carlosandmunoz.jarvis.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -237,9 +240,16 @@ fun GeoCostPanel(g: JsonObject, tv: GeoTime.View, key: String, channel: String, 
         else listOf("BEST" to list.take(5), "WORST" to list.drop(maxOf(5, list.size - 5)).reversed()).filter { it.second.isNotEmpty() }.forEach { (head, rows) ->
             Text("$head · ${GeoCost.label(m).uppercase()}", color = J.amber, fontSize = 11.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 8.dp))
             rows.forEach { r ->
-                Row(Modifier.fillMaxWidth().clickable { pick(r.str("cc").orEmpty()) }.padding(vertical = 3.dp)) {
-                    Text(r.str("name").orEmpty(), color = J.cyan, fontSize = 13.sp, modifier = Modifier.weight(1f))
-                    Text(GeoCost.show(GeoCost.value(r, m), m), fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                val costName = r.str("name").orEmpty()
+                val costVal = GeoCost.show(GeoCost.value(r, m), m)
+                Row(
+                    Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                        .clickable(onClickLabel = "Open $costName") { pick(r.str("cc").orEmpty()) }
+                        .semantics { contentDescription = "$costName, $costVal" }
+                        .padding(vertical = 3.dp)
+                ) {
+                    Text(costName, color = J.cyan, fontSize = 13.sp, modifier = Modifier.weight(1f))
+                    Text(costVal, fontSize = 13.sp, fontWeight = FontWeight.Bold)
                 }
             }
         }

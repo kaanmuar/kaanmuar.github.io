@@ -10,16 +10,20 @@ import android.os.Build
 import android.service.quicksettings.TileService
 import com.carlosandmunoz.jarvis.R
 import androidx.glance.appwidget.updateAll
+import androidx.work.BackoffPolicy
 import androidx.work.Constraints
 import androidx.work.CoroutineWorker
 import androidx.work.Data
 import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.ExistingWorkPolicy
+import androidx.work.ForegroundInfo
 import androidx.work.NetworkType
 import androidx.work.OneTimeWorkRequestBuilder
+import androidx.work.OutOfQuotaPolicy
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
+import androidx.core.app.NotificationCompat
 import com.carlosandmunoz.jarvis.BuildConfig
 import com.carlosandmunoz.jarvis.JarvisApp
 import com.carlosandmunoz.jarvis.MainActivity
@@ -46,6 +50,9 @@ import kotlinx.serialization.json.JsonObject
 object Home {
     const val EXTRA_ACTION = "jarvis.action"
     private const val WORK = "jarvis-home"
+    /** Skip the 30-minute poll when a push/refresh landed inside this window (#4534). */
+    private const val LAST_FETCH_KEY = "home.last_fetch_at"
+    private const val SKIP_POLL_MS = 25 * 60_000L
 
     /** [note] is JarvisCore.systemsNote: down connections or low readiness, named once the briefing is empty (#2266). */
     data class Status(val readiness: Double?, val alerts: Int, val warns: Int, val note: String = "") {
@@ -352,8 +359,17 @@ object Home {
         if (days(app) != 1) runCatching { app.api.fetch("snapshot", 1) }
         runCatching { app.api.fetch("notices", 1) }
         runCatching { app.api.fetch("social-proposals", 1) }
+        if (ok) markFetched(app)
         redraw(context)
         return ok
+    }
+
+    private fun markFetched(app: JarvisApp) = app.vault.put(LAST_FETCH_KEY, System.currentTimeMillis().toString())
+
+    /** True when a push or refresh already updated the snapshot recently (#4534). */
+    fun recentlyFetched(app: JarvisApp, withinMs: Long = SKIP_POLL_MS): Boolean {
+        val at = app.vault.get(LAST_FETCH_KEY)?.toLongOrNull() ?: return false
+        return System.currentTimeMillis() - at < withinMs
     }
 
     suspend fun redraw(context: Context) {
@@ -395,15 +411,29 @@ object Home {
 
     fun schedule(context: Context) {
         val net = Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()
-        WorkManager.getInstance(context).enqueueUniquePeriodicWork(WORK, ExistingPeriodicWorkPolicy.KEEP,
-            PeriodicWorkRequestBuilder<RefreshWorker>(30, TimeUnit.MINUTES).setConstraints(net).build())
+        WorkManager.getInstance(context).enqueueUniquePeriodicWork(
+            WORK,
+            ExistingPeriodicWorkPolicy.KEEP,
+            PeriodicWorkRequestBuilder<RefreshWorker>(30, TimeUnit.MINUTES)
+                .setConstraints(net)
+                .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 30, TimeUnit.SECONDS)
+                .build()
+        )
     }
 
-    /** A push just changed the picture: refresh now rather than at the next half hour. */
+    /** A push just changed the picture: refresh now rather than at the next half hour (#4533 expedited). */
     fun refreshSoon(context: Context) {
         val net = Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()
-        WorkManager.getInstance(context).enqueueUniqueWork("$WORK-now", ExistingWorkPolicy.REPLACE,
-            OneTimeWorkRequestBuilder<RefreshWorker>().setConstraints(net).build())
+        WorkManager.getInstance(context).enqueueUniqueWork(
+            "$WORK-now",
+            ExistingWorkPolicy.REPLACE,
+            OneTimeWorkRequestBuilder<RefreshWorker>()
+                .setConstraints(net)
+                .setInputData(Data.Builder().putBoolean("soon", true).build())
+                .setExpedited(OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST)
+                .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 15, TimeUnit.SECONDS)
+                .build()
+        )
     }
 
     /** The saved snapshots a section push touches: the app's range, and the one-day copy behind "today" when kept. */
@@ -428,6 +458,7 @@ object Home {
             if (only.isEmpty()) true else runCatching { app.api.snapshot(d, only) }.isSuccess.also { fetched = true }
         }.all { it }
         if (fetched) {
+            markFetched(app)
             redraw(context)
             com.carlosandmunoz.jarvis.push.Push.cancelPeerNotices(app, data["sections"].orEmpty().split(","))
         }
@@ -479,9 +510,22 @@ object Home {
 
 class RefreshWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result {
-        if (!(applicationContext as JarvisApp).auth.signedIn) { Home.redraw(applicationContext); return Result.success() }
+        val app = applicationContext as JarvisApp
+        if (!app.auth.signedIn) { Home.redraw(applicationContext); return Result.success() }
+        // Periodic poll: skip when a section push or refresh already landed (#4534).
+        if (!inputData.getBoolean("soon", false) && Home.recentlyFetched(app)) {
+            Home.redraw(applicationContext)
+            return Result.success()
+        }
         return if (Home.refresh(applicationContext)) Result.success() else Result.retry()
     }
+
+    // Expedited work needs a silent notification before Android 12 (#4533).
+    override suspend fun getForegroundInfo(): ForegroundInfo = ForegroundInfo(
+        0x4A42,
+        NotificationCompat.Builder(applicationContext, "test").setSmallIcon(R.drawable.ic_stat_jarvis)
+            .setContentTitle("Jarvis").setContentText("Updating numbers").setSilent(true).build()
+    )
 }
 
 class SectionsWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
