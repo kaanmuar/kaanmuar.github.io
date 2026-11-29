@@ -1,5 +1,5 @@
 {
- "since": "2026-11-28T11:31:33.353Z",
+ "since": "2026-11-29T19:06:07.088Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
@@ -571,14 +571,30 @@
   "delifood-stbarth.com": "2026-11-28",
   "delika.cl": "2026-11-28",
   "delish.com": "2026-11-28",
-  "deliveroo.it": "2026-11-28"
+  "deliveroo.it": "2026-11-28",
+  "dentology.com.mx": "2026-11-29",
+  "dentosmilecl.com": "2026-11-29",
+  "dentylis.fr": "2026-11-29",
+  "dentymed.fr": "2026-11-29",
+  "derco.cl": "2026-11-29",
+  "derheizmann.at": "2026-11-29",
+  "deriv.com": "2026-11-29",
+  "destapamosmahecha.com": "2026-11-29",
+  "destapedecanerias.com": "2026-11-29",
+  "destapedecaneriasenquito.com": "2026-11-29",
+  "destapesdecanerias.com": "2026-11-29",
+  "destinochile.cl": "2026-11-29"
  },
  "recent": [
-  "seo-title-missing",
-  "geo-crawlers",
-  "a11y-labels",
+  "ax-target-size",
   "sec-hsts",
-  "ax-button-name"
+  "a11y-labels",
+  "ax-button-name",
+  "sec-hsts"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2026-11-29",
+  "count": 12,
+  "at": "2026-11-29T19:35:11.490Z"
+ }
 }

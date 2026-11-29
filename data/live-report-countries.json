@@ -956,6 +956,19 @@
    ],
    "at": "2026-11-09"
   },
+  "altitudealliance.travel": {
+   "country": "BO",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry BO",
+    "phone +59122452874",
+    "phone +59162480858 (legal/contact page)",
+    "address names BO"
+   ],
+   "at": "2026-11-29"
+  },
   "amablesbus.com": {
    "country": "PE",
    "scope": "country",
@@ -4078,6 +4091,32 @@
    ],
    "at": "2026-11-09"
   },
+  "costa-rica-guesthouse.com": {
+   "country": "CR",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry CR",
+    "phone +50622237034",
+    "address names CR",
+    "hreflang CR"
+   ],
+   "at": "2026-11-29"
+  },
+  "costaricabackpackers.com": {
+   "country": "CR",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry CR",
+    "phone +50622216191",
+    "Google Maps link in CR",
+    "address names CR"
+   ],
+   "at": "2026-11-29"
+  },
   "courantetsolutions.com": {
    "country": "BE",
    "scope": "country",
@@ -6216,6 +6255,19 @@
     "has an Impressum"
    ],
    "at": "2026-11-09"
+  },
+  "elemental-logistics.com": {
+   "country": "BO",
+   "scope": "country",
+   "confidence": 0.91,
+   "by": "signals",
+   "evidence": [
+    "phone +591-78916798 (legal/contact page)",
+    "Google Maps link in BO",
+    "Google Maps link in BO (legal/contact page)",
+    "address names BO (legal/contact page)"
+   ],
+   "at": "2026-11-29"
   },
   "eletricista24.com": {
    "country": "PT",
@@ -9056,6 +9108,32 @@
    ],
    "at": "2026-11-15"
   },
+  "hotelcolonialcr.com": {
+   "country": "CR",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry CR",
+    "schema.org addressCountry CR (legal/contact page)",
+    "phone +506-2223-0109",
+    "phone +506-2223-0109 (legal/contact page)"
+   ],
+   "at": "2026-11-29"
+  },
+  "hotelculturaplaza.com": {
+   "country": "CR",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry CR",
+    "phone +506 4001 0676",
+    "Google Maps link in CR",
+    "address names CR"
+   ],
+   "at": "2026-11-29"
+  },
   "hotelgrandgalaxie.com": {
    "country": "VE",
    "scope": "country",
@@ -9654,6 +9732,19 @@
    ],
    "at": "2026-11-10"
   },
+  "inthewindhostelandguesthouse.com": {
+   "country": "CR",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry CR",
+    "phone +506 40340070",
+    "phone +506 8914-5682 (legal/contact page)",
+    "address names CR (legal/contact page)"
+   ],
+   "at": "2026-11-29"
+  },
   "intl.garena.com": {
    "country": "",
    "scope": "worldwide",
@@ -10169,6 +10260,19 @@
    ],
    "at": "2026-11-09"
   },
+  "juliana3600.com": {
+   "country": "BO",
+   "scope": "country",
+   "confidence": 0.91,
+   "by": "signals",
+   "evidence": [
+    "phone +591(2)2406000 (legal/contact page)",
+    "Google Maps link in BO (legal/contact page)",
+    "RDAP registrant in BO",
+    "written in es, spoken in BO"
+   ],
+   "at": "2026-11-29"
+  },
   "juntossepuede.co": {
    "country": "CO",
    "scope": "country",
@@ -10637,6 +10741,19 @@
     "prices in S/"
    ],
    "at": "2026-11-17"
+  },
+  "lacapitalhostel.com": {
+   "country": "CR",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry CR",
+    "phone +506 40017399",
+    "phone +(506) 4001-7399 (legal/contact page)",
+    "written in es, spoken in CR"
+   ],
+   "at": "2026-11-29"
   },
   "lacasadelaire.com.pa": {
    "country": "PA",
@@ -11261,6 +11378,19 @@
    ],
    "at": "2026-11-09"
   },
+  "magriturismo.com": {
+   "country": "BO",
+   "scope": "country",
+   "confidence": 0.87,
+   "by": "signals",
+   "evidence": [
+    "phone +591 2 2442727 (legal/contact page)",
+    "address names BO",
+    "address names BO (legal/contact page)",
+    "RDAP registrant in BO"
+   ],
+   "at": "2026-11-29"
+  },
   "makeupstore.co.il": {
    "country": "IL",
    "scope": "country",
@@ -11417,6 +11547,19 @@
     "written in es, spoken in BO"
    ],
    "at": "2026-11-27"
+  },
+  "marketingdigitalbolivia.com": {
+   "country": "BO",
+   "scope": "country",
+   "confidence": 0.91,
+   "by": "signals",
+   "evidence": [
+    "phone +591 76732432 (legal/contact page)",
+    "Google Maps link in BO (legal/contact page)",
+    "address names BO",
+    "address names BO (legal/contact page)"
+   ],
+   "at": "2026-11-29"
   },
   "martindepannage.be": {
    "country": "BE",
@@ -15803,6 +15946,19 @@
    ],
    "at": "2026-11-16"
   },
+  "roasterspecialtycoffee.com": {
+   "country": "BO",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    "phone +591 78930029 (legal/contact page)",
+    "address names BO (legal/contact page)",
+    "locale es-BO",
+    "written in es, spoken in BO"
+   ],
+   "at": "2026-11-29"
+  },
   "robertogranados.com": {
    "country": "CO",
    "scope": "country",
@@ -17721,6 +17877,19 @@
    ],
    "at": "2026-11-09"
   },
+  "stannumhotels.com": {
+   "country": "BO",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry BO",
+    "phone +59122148393",
+    "phone +591 2 2148393 (legal/contact page)",
+    "address names BO"
+   ],
+   "at": "2026-11-29"
+  },
   "starbucks.co.jp": {
    "country": "JP",
    "scope": "country",
@@ -18172,6 +18341,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-13"
+  },
+  "sysmkt.com": {
+   "country": "BO",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry BO",
+    "phone +59171278999",
+    "phone +59171278999 (legal/contact page)",
+    "address names BO"
+   ],
+   "at": "2026-11-29"
   },
   "szv.sx": {
    "country": "SX",
@@ -18860,6 +19042,19 @@
    ],
    "at": "2026-11-15"
   },
+  "tiendajannette.com": {
+   "country": "CR",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    "Google Maps link in CR",
+    "address names CR",
+    "RDAP registrant in CR",
+    "written in es, spoken in CR"
+   ],
+   "at": "2026-11-29"
+  },
   "tiffanyproduction.ba": {
    "country": "BA",
    "scope": "country",
@@ -18942,6 +19137,19 @@
     "address names PF (legal/contact page)"
    ],
    "at": "2026-11-09"
+  },
+  "tobolmoving.com": {
+   "country": "BO",
+   "scope": "country",
+   "confidence": 0.87,
+   "by": "signals",
+   "evidence": [
+    "phone +591 (2) 2423060",
+    "address names BO",
+    "RDAP registrant in BO",
+    "written in es, spoken in BO"
+   ],
+   "at": "2026-11-29"
   },
   "toddleapp.com": {
    "country": "",

@@ -280,7 +280,9 @@ Full report: https://carlosandmunoz.com/qa-review.html?live=u-ancasta-com
 
 Review your own site: https://carlosandmunoz.com/qa-review.html
 
-#Accessibility #DevOps #SoftwareTesting #QA #Contrast #QAlab</description>
+#Accessibility #DevOps #SoftwareTesting #QA #Contrast #QAlab
+
+https://www.youtube.com/shorts/P3r8Pe_9XYk</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/41-u-ancasta-com.jpg" length="231454" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/41-u-ancasta-com.jpg" medium="image" type="image/jpeg"/>
     </item>
@@ -300,7 +302,9 @@ Read the complete report: https://carlosandmunoz.com/qa-review.html?live=u-anson
 
 Review your own site: https://carlosandmunoz.com/qa-review.html
 
-#SEO #Automation #AI #QA #Titles #QAlab</description>
+#SEO #Automation #AI #QA #Titles #QAlab
+
+https://www.youtube.com/shorts/REZs7sAbFe0</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/47-u-anson-ch.jpg" length="223803" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/47-u-anson-ch.jpg" medium="image" type="image/jpeg"/>
     </item>
@@ -380,9 +384,152 @@ Read the complete report: https://carlosandmunoz.com/qa-review.html?live=u-decat
 
 Review your own site: https://carlosandmunoz.com/qa-review.html
 
-#Accessibility #SoftwareTesting #Automation #QA #Forms #QAlab</description>
+#Accessibility #SoftwareTesting #Automation #QA #Forms #QAlab
+
+https://www.youtube.com/shorts/fkh0HzKPvZI</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-27/feed/01-u-decathlon-com-py.jpg" length="241526" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-27/feed/01-u-decathlon-com-py.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>A Flaky Test or a Real Bug? Start With the Evidence</title>
+      <link>https://carlosandmunoz.com/social/pick/a-flaky-test-or-a-real-bug-start-with-the-evidence.html</link>
+      <guid isPermaLink="false">pick/a-flaky-test-or-a-real-bug-start-with-the-evidence</guid>
+      <pubDate>Sat, 28 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Testing</category>
+      <description>How to triage Playwright failures without guessing, rerunning blindly, or loosening the...
+
+Via DEV, by Muhammad Usman, 2026-11-25.
+
+https://www.linkedin.com/pulse/flaky-test-real-bug-start-evidence-muhammad-usman-4i9sf/</description>
+      <media:content url="https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fdre22t5zr0vkmu4r5z11.png" medium="image"/>
+    </item>
+    <item>
+      <title>Core Updates, Ranking Feedback, Google-Agent &amp; WordPress – SEO Pulse via @sejournal, @MattGSouthern</title>
+      <link>https://carlosandmunoz.com/social/pick/core-updates-ranking-feedback-google-agent-wordpress-seo-pul.html</link>
+      <guid isPermaLink="false">pick/core-updates-ranking-feedback-google-agent-wordpress-seo-pul</guid>
+      <pubDate>Sat, 28 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>SEO</category>
+      <description>This week’s SEO Pulse covers Google’s core updates and ranking feedback, Google-Agent access, WordPress’s shrinking share, and Salesforce’s take on SEO. The post Core Updates, Ranking Feedback, Google-Agent &amp; WordPress – SEO Pulse appeared first on Search Engine Journal .
+
+Via Search Engine Journal, by Matt G. Southern, 2026-11-28.
+
+https://www.searchenginejournal.com/seo-pulse-core-updates-ranking-feedback-google-agent-wordpress/599171/</description>
+      <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2026/11/seo-pulse-core-updates-featured-1600x840-1.jpg" medium="image"/>
+    </item>
+    <item>
+      <title>CVE-2026-103406: Juniper Session Smart Conductor and Session Smart Router — Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router OS…</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-103406-juniper-session-smart-conductor-and-session-.html</link>
+      <guid isPermaLink="false">pick/cve-2026-103406-juniper-session-smart-conductor-and-session-</guid>
+      <pubDate>Sat, 28 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router contain an OS command injection vulnerability that could allow a remote attacker to execute arbitrary commands as root via a specially crafted salt minion ID.
+
+Via CISA KEV, by Hewlett Packard Enterprise (HPE), 2026-11-25.
+
+https://www.cve.org/CVERecord?id=CVE-2026-103406</description>
+      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>CVE-2026-133469: Xen Orchestra: Empty-object login token</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-133469-xen-orchestra-empty-object-login-token.html</link>
+      <guid isPermaLink="false">pick/cve-2026-133469-xen-orchestra-empty-object-login-token</guid>
+      <pubDate>Sat, 28 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>### Summary REST cookie parsing turns `authenticationToken=j:%7B%7D` into `{}`. REST authentication passes that object to the XO token provider without requiring a string. The token collection treats `{}` as an unfiltered lookup and returns its first token; the provider authenticates as that token's owner if it is unexpired. The authenticated `/rest/v0/users/me/authentication_tokens` route then…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-11-23. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-2r3w-c2vx-fv5g</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
+      <title>CVE-2026-22816: Gradle causes Failure to disable repositories can expose builds to malicious artifacts</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-22816-gradle-causes-failure-to-disable-repositories.html</link>
+      <guid isPermaLink="false">pick/cve-2026-22816-gradle-causes-failure-to-disable-repositories</guid>
+      <pubDate>Sat, 28 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>### Impact When resolving dependencies, Gradle searches repositories in declaration order. If it encounters connection errors, Gradle will disable the repository and fail dependency resolution. This is necessary for both reproducibility and security reasons to prevent dependencies from being resolved from other repositories without warning. In previous versions of Gradle, some exceptions were…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-11-23. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-w78c-w6vf-rw82</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
+      <title>CVE-2026-22865: Gradle causes failure to disable repositories exposing builds to malicious artifacts</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-22865-gradle-causes-failure-to-disable-repositories.html</link>
+      <guid isPermaLink="false">pick/cve-2026-22865-gradle-causes-failure-to-disable-repositories</guid>
+      <pubDate>Sat, 28 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>### Impact When resolving dependencies, Gradle searches repositories in declaration order. If it encounters connection errors, Gradle will disable the repository and fail dependency resolution. This is necessary for both reproducibility and security reasons to prevent dependencies from being resolved from other repositories without warning. In previous versions of Gradle, some exceptions were…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-11-23. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-mqwm-5m85-gmcv</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
+      <title>CVE-2026-63402: i18next deepExtend recurses into inherited built-ins, allowing corruption of shared built-in objects (DoS)</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-63402-i18next-deepextend-recurses-into-inherited-bu.html</link>
+      <guid isPermaLink="false">pick/cve-2026-63402-i18next-deepextend-recurses-into-inherited-bu</guid>
+      <pubDate>Sat, 28 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>### Summary `deepExtend` in `src/utils.js` (reached via the public `addResourceBundle(lng, ns, data, deep, overwrite)` API) checked key existence with the `in` operator, which walks the prototype chain. A source key matching an inherited built-in (e.g. `hasOwnProperty`, `toString`, `valueOf`) therefore caused the function to recurse into the shared object on `Object.prototype`. With `overwrite…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-11-23. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-6jcc-5g8w-32mx</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
+      <title>I built a free self-hosted OTP inbox on Cloudflare Workers + D1 for Playwright tests</title>
+      <link>https://carlosandmunoz.com/social/pick/i-built-a-free-self-hosted-otp-inbox-on-cloudflare-workers-d.html</link>
+      <guid isPermaLink="false">pick/i-built-a-free-self-hosted-otp-inbox-on-cloudflare-workers-d</guid>
+      <pubDate>Sat, 28 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Testing</category>
+      <description>Receive-only OTP and magic-link email inbox on Cloudflare Email Routing, Workers, and D1, with a small npm SDK (mailgate-sdk) for Playwright tests.
+
+Via DEV, by Dicka18, 2026-11-26.
+
+https://dev.to/dicka18/how-i-built-a-self-hosted-otp-magic-link-inbox-on-cloudflare-workers-d1-with-a-playwright-sdk-49ih</description>
+      <media:content url="https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fraw.githubusercontent.com%2FDicka18%2Fmailgate%2Fmain%2Fdocs%2Fpreview.png" medium="image"/>
+    </item>
+    <item>
+      <title>Running Only the Affected Playwright Tests on a Pull Request: 4 Bugs That Exited 0</title>
+      <link>https://carlosandmunoz.com/social/pick/running-only-the-affected-playwright-tests-on-a-pull-request.html</link>
+      <guid isPermaLink="false">pick/running-only-the-affected-playwright-tests-on-a-pull-request</guid>
+      <pubDate>Sat, 28 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Testing</category>
+      <description>--only-changed and playwright-affected on 8 seeded pull requests. --only-changed caught 13 of 27 broken tests, and 4 bugs passed with exit 0. The map caught 27 of 27 and ran 67 of 96 tests.
+
+Via DEV, by Gary Parker, 2026-11-28.
+
+https://garyparker.dev/blog/run-only-affected-playwright-tests-pull-request</description>
+      <media:content url="https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fgaryparker.dev%2Fblog%2Frun-only-affected-playwright-tests-pull-request%2Fopengraph-image" medium="image"/>
+    </item>
+    <item>
+      <title>Website screenshots without cookie banners: a tested Playwright approach</title>
+      <link>https://carlosandmunoz.com/social/pick/website-screenshots-without-cookie-banners-a-tested-playwrig.html</link>
+      <guid isPermaLink="false">pick/website-screenshots-without-cookie-banners-a-tested-playwrig</guid>
+      <pubDate>Sat, 28 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Testing</category>
+      <description>We tested CSS hiding, button clicking and saved consent on eight real sites and built a short Playwright script that handled all eight.
+
+Via DEV, by Siftwright, 2026-11-27.
+
+https://siftwright.com/blog/website-screenshots-without-cookie-banners-playwright/</description>
+      <media:content url="https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fsiftwright.com%2Fog%2Fblog-website-screenshots-without-cookie-banners-playwright.png" medium="image"/>
     </item>
     <item>
       <title>Wikimedia's home page has no h1.</title>
@@ -719,192 +866,6 @@ Via GitHub, by nemo-crypto, 2026-11-08.
 
 https://github.com/nemo-crypto/QA-Automation</description>
       <media:content url="https://opengraph.githubassets.com/1/nemo-crypto/QA-Automation" medium="image"/>
-    </item>
-    <item>
-      <title>Test your own store like an AI buying agent (Playwright script)</title>
-      <link>https://carlosandmunoz.com/social/pick/test-your-own-store-like-an-ai-buying-agent-playwright-scrip.html</link>
-      <guid isPermaLink="false">pick/test-your-own-store-like-an-ai-buying-agent-playwright-scrip</guid>
-      <pubDate>Fri, 27 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Testing</category>
-      <description>Short answer: you can find out where an automated visitor gets stuck on your store with about 60...
-
-Via DEV, by Axidort, 2026-11-27.
-
-https://dev.to/axidort/test-your-own-store-like-an-ai-buying-agent-playwright-script-2pcm</description>
-      <media:content url="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F6gqq36n1621i7gnpitj4.png" medium="image"/>
-    </item>
-    <item>
-      <title>Testers think they're hitting Claude Opus 5.6 through an Opus 5.5 Extra route</title>
-      <link>https://carlosandmunoz.com/social/pick/testers-think-they-re-hitting-claude-opus-5-6-through-an-opu.html</link>
-      <guid isPermaLink="false">pick/testers-think-they-re-hitting-claude-opus-5-6-through-an-opu</guid>
-      <pubDate>Fri, 27 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Testing</category>
-      <description>Via Hacker News, by goatley, 2026-11-26.
-
-https://www.testingcatalog.com/testers-share-early-results-possible-claude-opus-5-6/</description>
-      <media:content url="https://storage.ghost.io/c/2a/1b/2a1b1782-8506-4d7d-bf53-ad3fb52e2a0f/content/images/size/w1200/2026/11/claude-opus-text-official-hero.webp" medium="image"/>
-    </item>
-    <item>
-      <title>Creative Commons moves to https with 302.</title>
-      <link>https://carlosandmunoz.com/social/runs-100/34-creativecommons.html</link>
-      <guid isPermaLink="false">runs-100/34-creativecommons</guid>
-      <pubDate>Fri, 27 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Worldwide</category>
-      <description>A sitemap index, pages that name their language, and robots meta that allows large previews. But http:// reaches https through a temporary 302, and no page analyzed sends Strict-Transport-Security.
-
-The lesson for every team: Use a 301 from http to https, then add Strict-Transport-Security so browsers skip http next time.
-
-One automated analysis of public pages on 19 Oct 2026. A starting point, not a verdict.
-How the review works, step by step: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=creativecommons
-
-#WebSecurity #HTTPS #HSTS #QA #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/34-creativecommons.jpg" length="253164" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/34-creativecommons.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>The EFF's pages send no HSTS.</title>
-      <link>https://carlosandmunoz.com/social/runs-100/35-eff.html</link>
-      <guid isPermaLink="false">runs-100/35-eff</guid>
-      <pubDate>Fri, 27 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Worldwide</category>
-      <description>A content security policy in report-only mode, nosniff, framing limited to its origin, and a sitemap. But no page analyzed sends Strict-Transport-Security, so browsers don't upgrade a first http visit.
-
-The lesson for every team: Add Strict-Transport-Security with a long max-age. It tells browsers to use https before the request leaves.
-
-One automated analysis of public pages on 19 Oct 2026. A starting point, not a verdict.
-How the review works, step by step: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=eff
-
-#WebSecurity #HSTS #DigitalRights #QA #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/35-eff.jpg" length="243121" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/35-eff.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>aeurus.cl: 47. The gap: form labels.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-18/08-u-aeurus-cl.html</link>
-      <guid isPermaLink="false">auto-2026-11-18/08-u-aeurus-cl</guid>
-      <pubDate>Thu, 26 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every page has a title, and AI answer and search crawlers may read the start page. But 110 form controls have no label.
-
-Takeaway: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.
-
-One automated analysis of public pages on 18 Nov 2026, requested through QA-lab URL Review. A starting point, not a verdict.
-Read the complete report: https://carlosandmunoz.com/qa-review.html?live=u-aeurus-cl
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #SoftwareTesting #QA #Forms #A11y #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-18/feed/08-u-aeurus-cl.jpg" length="225129" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-18/feed/08-u-aeurus-cl.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>alexshop.me: 64. The gap: form labels.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-19/07-u-alexshop-me.html</link>
-      <guid isPermaLink="false">auto-2026-11-19/07-u-alexshop-me</guid>
-      <pubDate>Thu, 26 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 17 form controls have no label.
-
-Lesson: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.
-
-One automated analysis of public pages on 19 Nov 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
-The full report: https://carlosandmunoz.com/qa-review.html?live=u-alexshop-me
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #Automation #AI #QA #Forms #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/07-u-alexshop-me.jpg" length="236926" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/07-u-alexshop-me.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>altoga.com: 67. The gap: text contrast.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-19/29-u-altoga-com.html</link>
-      <guid isPermaLink="false">auto-2026-11-19/29-u-altoga-com</guid>
-      <pubDate>Thu, 26 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But elements must meet minimum color contrast ratio thresholds.
-
-Apply this: Keep body text at a 4.5:1 contrast ratio or more against its background.
-
-One automated analysis of public pages on 19 Nov 2026, requested through QA-lab URL Review. A baseline, not a ruling.
-Report: https://carlosandmunoz.com/qa-review.html?live=u-altoga-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #SoftwareTesting #Automation #QA #Contrast #QAlab
-
-https://www.youtube.com/shorts/vsQOLaAF9T8</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/29-u-altoga-com.jpg" length="231604" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/29-u-altoga-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>amforaproperty.com: 63. The gap: form labels.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-19/35-u-amforaproperty-com.html</link>
-      <guid isPermaLink="false">auto-2026-11-19/35-u-amforaproperty-com</guid>
-      <pubDate>Thu, 26 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 194 form controls have no label.
-
-Carry this forward: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.
-
-One automated analysis of public pages on 19 Nov 2026, requested through QA-lab URL Review. An opening read, not a final call.
-Full report: https://carlosandmunoz.com/qa-review.html?live=u-amforaproperty-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #DevOps #SoftwareTesting #QA #Forms #QAlab
-
-https://www.youtube.com/shorts/Q3k7_R3h2LU</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/35-u-amforaproperty-com.jpg" length="244496" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/35-u-amforaproperty-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>artisan-plombier.paris: 63. The gap: text contrast.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-20/06-u-artisan-plombier-paris.html</link>
-      <guid isPermaLink="false">auto-2026-11-20/06-u-artisan-plombier-paris</guid>
-      <pubDate>Thu, 26 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But elements must meet minimum color contrast ratio thresholds.
-
-Lesson: Keep body text at a 4.5:1 contrast ratio or more against its background.
-
-One automated analysis of public pages on 20 Nov 2026, requested through QA-lab URL Review. An opening read, not a final call.
-The full report: https://carlosandmunoz.com/qa-review.html?live=u-artisan-plombier-paris
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #SoftwareTesting #QA #Contrast #A11y #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/06-u-artisan-plombier-paris.jpg" length="244830" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/06-u-artisan-plombier-paris.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>baltensperger.ch: 72. The gap: HSTS.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-21/05-u-baltensperger-ch.html</link>
-      <guid isPermaLink="false">auto-2026-11-21/05-u-baltensperger-ch</guid>
-      <pubDate>Thu, 26 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.
-
-The lesson for every team: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
-
-One automated analysis of public pages on 21 Nov 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
-The full report: https://carlosandmunoz.com/qa-review.html?live=u-baltensperger-ch
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #SoftwareTesting #CyberSecurity #QA #HSTS #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/05-u-baltensperger-ch.jpg" length="234027" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/05-u-baltensperger-ch.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>
