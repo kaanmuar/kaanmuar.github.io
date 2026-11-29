@@ -461,24 +461,50 @@ private fun CsatQuotesPanel(s: UiState, vm: JarvisViewModel) {
     }
 }
 
+private val CYBER_ASKS = listOf(
+    "Which countries are hottest on the cyber-attack map, and which of our reports or customers are exposed?",
+    "What should I do first about critical cyber threats, pending delistings and exposed customers?",
+    "Summarize the last 24 hours of attack traffic and the cyber headlines."
+)
+
+/** The cyber-attack map, its charts and KPIs, who is exposed, and the decisions and questions that follow (#4556). */
+@Composable
+fun CyberScreen(s: UiState, vm: JarvisViewModel) {
+    val lines = s.snapshot.objs("briefing").filter { cyberOpen(it.str("key")) }
+    if (lines.isNotEmpty()) Panel("Decisions", id = "cyber-brief") {
+        lines.forEach { StatusRow(it.str("level"), it.str("text") ?: "") }
+    }
+    CyberMapPanel(s)
+    ThreatsPanel(s)
+    ExposedPanel(s)
+    Panel("Actions", id = "cyber-actions") {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { RunJob(s, vm, "threatFeeds", "Refresh threat feeds") }
+        Muted("Starts the threat feeds job: GDELT, CISA KEV, DROP and Feodo. Pull down after it stores to refresh this tab.")
+    }
+    Panel("Ask Jarvis", id = "cyber-ask") {
+        Muted("Answers use the numbers already on this phone, including the map, exposure and the threat ledger.")
+        CYBER_ASKS.forEach { q ->
+            TextButton(onClick = { vm.ask(q) }, enabled = s.chat.none { it.question == q && it.answer == null }) { Text(q, fontSize = 13.sp) }
+        }
+        s.chat.lastOrNull { it.question in CYBER_ASKS }?.let { turn ->
+            Text(turn.question, color = J.cyan, fontSize = 12.sp)
+            if (turn.answer == null) Muted("Thinking…") else Text(turn.answer, color = if (turn.error) J.pink else J.text, fontSize = 14.sp)
+        }
+    }
+}
+
 @Composable
 private fun ReviewOps(s: UiState, vm: JarvisViewModel) {
     val health = s.snapshot.ext("health")
     RescuePanel(s)
     FixesPanel(s)
     ChecksPanel(s)
-    CyberMapPanel(s)
-    ExposedPanel(s)
-    ThreatsPanel(s)
     val alerts = health.obj("alerts").objs("latest")
     if (alerts.isNotEmpty()) Panel("Review alerts", id = "review-alerts") { alerts.take(10).forEach { StatusRow("warn", it.str("title") ?: it.str("kind") ?: "", ago(it.str("at")), it.str("url")) } }
     Panel("Actions", id = "review-ops") {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             RunJob(s, vm, "sweepReviews", "Sweep reviews")
             RunJob(s, vm, "rerunReviewFailures", "Re-run failures")
-        }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            RunJob(s, vm, "threatFeeds", "Threat feeds")
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { listOf("daily", "weekly").forEach { SendReport(s, vm, "review", it) } }
         var host by remember { mutableStateOf("") }

@@ -116,6 +116,7 @@ import androidx.compose.material.icons.filled.Dns
 import androidx.compose.material.icons.filled.Forum
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Public
+import androidx.compose.material.icons.filled.Security
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Widgets
 import androidx.compose.material3.Button
@@ -223,7 +224,7 @@ fun LockScreen(unlock: () -> Unit, modifier: Modifier = Modifier) = OffTheFold(m
 @Composable
 private fun Modifier.sides() = windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
 
-private val ICONS: Map<Tab, ImageVector> = mapOf(Tab.Overview to Icons.Filled.Dashboard, Tab.Products to Icons.Filled.Widgets, Tab.Business to Icons.Filled.AttachMoney, Tab.Traffic to Icons.Filled.Public, Tab.Systems to Icons.Filled.Dns)
+private val ICONS: Map<Tab, ImageVector> = mapOf(Tab.Overview to Icons.Filled.Dashboard, Tab.Products to Icons.Filled.Widgets, Tab.Cyber to Icons.Filled.Security, Tab.Business to Icons.Filled.AttachMoney, Tab.Traffic to Icons.Filled.Public, Tab.Systems to Icons.Filled.Dns)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -371,6 +372,7 @@ private fun Tabs(s: UiState, vm: JarvisViewModel, tab: Tab, product: String, mod
                                     when (shownTab) {
                                         Tab.Overview -> OverviewScreen(s, vm, open)
                                         Tab.Products -> ProductsScreen(s, vm, product)
+                                        Tab.Cyber -> CyberScreen(s, vm)
                                         Tab.Business -> BusinessScreen(s, vm)
                                         Tab.Traffic -> TrafficScreen(s)
                                         Tab.Systems -> SystemsScreen(s, vm)
@@ -462,7 +464,7 @@ private fun Rail(tab: Tab, pick: (Tab) -> Unit) {
 @Composable
 private fun TabMark(t: Tab, on: Boolean) {
     Icon(ICONS.getValue(t), t.label, tint = if (on) J.cyan else J.muted, modifier = Modifier.size(22.dp))
-    Text(t.label, fontSize = 10.sp, fontFamily = Mono, color = if (on) J.text else J.dim)
+    Text(t.label, fontSize = 9.sp, fontFamily = Mono, color = if (on) J.text else J.dim, maxLines = 1, softWrap = false)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)

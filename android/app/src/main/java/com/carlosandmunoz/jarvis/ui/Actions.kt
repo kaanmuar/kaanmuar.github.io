@@ -221,7 +221,7 @@ fun ProposalActions(p: JsonObject, vm: JarvisViewModel, ask: (PendingAction) -> 
                 }) { Text(label, fontSize = 12.sp) }
                 "open" -> {
                     val link = b.str("link")
-                    val tab = b.str("tab")?.takeIf { it in CHIPS.toMap() || it in TABS }
+                    val tab = (if (cyberOpen(key)) "cyber" else b.str("tab"))?.takeIf { it in CHIPS.toMap() || it in TABS }
                     if (link != null || tab != null) TextButton(onClick = { if (link != null) runCatching { uri.openUri(link) } else open(tab!!) }) { Text(label, fontSize = 12.sp) }
                 }
                 "dismissed" -> TextButton(onClick = { mark("dismissed") }) { Text(label, fontSize = 12.sp, color = J.muted) }

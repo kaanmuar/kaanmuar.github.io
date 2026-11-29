@@ -35,6 +35,7 @@ class MapWidgetsTest {
     }
 
     @Test fun theChipCyclesThroughTheModesAndWraps() {
+        assertEquals("cyber", MapKind.CYBER.tab)
         assertEquals("live", MapData.mode(MapKind.CYBER, null))
         assertEquals("live", MapData.mode(MapKind.CYBER, "bogus"))
         assertEquals("7d", MapData.next(MapKind.CYBER, null))

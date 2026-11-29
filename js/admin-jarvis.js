@@ -2886,6 +2886,20 @@ export function mountJarvis({
                 <p class="jv-note">${x ? `${x.share}% of the ${esc(CY_RANGES.find((r) => r[0] === range)[1].toLowerCase())} window.` : 'No events cited here in this window.'} ${dir.length ? `${plural(dir.length, 'report of ours has', 'reports of ours have')} a threat finding on a site hosted here.` : ''} ${reg.length ? `${plural(reg.length, 'customer report is', 'customer reports are')} on a site here (context).` : ''}</p>
                 ${dir.length ? `<ul class="jv-facts">${dir.map((d) => `<li><b>${esc(d.host)}</b> · ${esc(d.email || (d.known ? 'our sweep' : 'customer unknown'))} · ${roChip(CY_LEVEL[d.level], d.level)} ${esc((d.findings[0] || {}).kind || '')}</li>`).join('')}</ul>` : ''}</div>`;
 		}
+		const windowBars = bars(
+			CY_RANGES.map(([k, label]) => ({ label, value: (mp.ranges[k] || {}).total || 0 })),
+			{ title: 'Cited events by window', yLabel: 'Cited events', unit: 'events', legend: 'GDELT citations', color: '#FF4D8D' }
+		);
+		const countryBars = bars(
+			cur.countries.slice(0, 8).map((x) => ({ label: `${names[x.cc] || x.cc} ${x.cc}`, value: x.count })),
+			{
+				title: 'Top cited countries',
+				yLabel: 'Cited events',
+				unit: 'events',
+				legend: CY_RANGES.find((r) => r[0] === range)[1],
+				color: '#FF4D8D',
+			}
+		);
 		const body = `${stats([
 			{ label: `Cited events · ${CY_RANGES.find((r) => r[0] === range)[1]}`, value: cur.total },
 			{ label: 'Countries cited', value: cur.countries.length },
@@ -2894,7 +2908,8 @@ export function mountJarvis({
 			{ label: 'Botnet servers online now (Feodo)', value: (mp.botnetNow && mp.botnetNow.online) || 0 },
 			{ label: 'Reports exposed', value: tot.directReports || 0, alert: (tot.directReports || 0) > 0 },
 			{ label: 'Customers exposed', value: tot.directCustomers || 0, alert: (tot.directCustomers || 0) > 0 },
-		])}${controls}<div class="jv-cy-wrap">${svg}</div>${legend}${card}
+		])}${controls}${windowBars}<div class="jv-cy-wrap">${svg}</div>${legend}${card}
+            ${countryBars}
             <h4 class="jv-sub">Countries, ranked${sel ? ' · tap a row or the map to change country' : ''}</h4>${rank}
             ${radarBlock(c.radar)}
             <h4 class="jv-sub">Cyber-attack and breach headlines${sel ? ' · ' + esc(names[sel] || sel) : ''} · ${fmt(events.length)}</h4>${headlines}
@@ -9665,6 +9680,8 @@ export function mountJarvis({
 					};
 					series = (g.history || []).map((x) => x.passRate || 0);
 				}
+				if (p.key === 'cyber' && e.checks && e.checks.map && e.checks.map.ranges && e.checks.map.ranges.live)
+					main = { label: 'Cited events', value: e.checks.map.ranges.live.total || 0 };
 				if (p.key === 'business' && e.money && e.money.ok) {
 					const d = C.delta(e.money.revenue.usd, e.money.prior.usd);
 					main = { label: 'Revenue (USD)', value: e.money.revenue.usd, delta: d.text, dir: d.dir };
@@ -9758,7 +9775,7 @@ export function mountJarvis({
             ${listPanel('review', 'frameworks', 'Frameworks', r.lists.frameworks, { color: COLORS.violet })}${listPanel('review', 'actions', 'Clicks on the review pages', r.lists.actions, { color: COLORS.amber })}
             ${listPanel('review', 'pages', 'Pages', r.lists.pages)}${listPanel('review', 'countries', 'Countries', r.lists.countries)}${listPanel('review', 'cities', 'Cities', r.lists.cities)}
             ${listPanel('review', 'langs', 'Languages', r.lists.langs)}${listPanel('review', 'screens', 'Screens', r.lists.screens)}
-            ${rescuePanel(h)}${fixesPanel()}${checksPanel()}${cyberMapPanel()}${exposurePanel()}${threatsPanel()}
+            ${rescuePanel(h)}${fixesPanel()}${checksPanel()}
             ${panel(
 							'review-alerts',
 							'Alerts',
@@ -9812,12 +9829,32 @@ export function mountJarvis({
 							'Actions',
 							`<div class="jv-actions">
                 <a class="jv-btn" href="${DESK}" target="_blank" rel="noopener">Review desk</a><a class="jv-btn" href="${DESK}/failures" target="_blank" rel="noopener">Failed runs</a>
-                <button type="button" class="jv-btn" data-run="sweepReviews">Run the sweep</button><button type="button" class="jv-btn" data-run="rerunReviewFailures">Re-run failures</button><button type="button" class="jv-btn" data-run="threatFeeds">Threat feeds</button>
+                <button type="button" class="jv-btn" data-run="sweepReviews">Run the sweep</button><button type="button" class="jv-btn" data-run="rerunReviewFailures">Re-run failures</button>
                 <button type="button" class="jv-btn" data-report="review:daily">Send the daily report</button><button type="button" class="jv-btn" data-report="review:weekly">Send the weekly report</button></div>
                 <form class="jv-inline" data-unlist><input name="host" data-keep="unlist" placeholder="host to unlist, e.g. example.com" aria-label="Host to unlist"><button type="submit" class="jv-btn danger">Unlist</button></form>`
 						)}
         </div>`;
 		out.review += take();
+
+		const cyAsks = [
+			'Which countries are hottest on the cyber-attack map, and which of our reports or customers are exposed?',
+			'What should I do first about critical cyber threats, pending delistings and exposed customers?',
+			'Summarize the last 24 hours of attack traffic and the cyber headlines.',
+		];
+		out.cyber =
+			`<div class="jv-grid">${briefPanel('cyber')}${cyberMapPanel()}${threatsPanel()}${exposurePanel()}
+            ${panel(
+							'cyber-actions',
+							'Actions',
+							`<div class="jv-actions"><button type="button" class="jv-btn" data-run="threatFeeds">Refresh threat feeds</button><a class="jv-btn" href="cyber-attacks.html" target="_blank" rel="noopener">Global cyber map</a></div><p class="jv-note">Starts the threat feeds job: GDELT, CISA KEV, DROP and Feodo. Reload after it stores to refresh this tab.</p>`
+						)}
+            ${panel(
+							'cyber-ask',
+							'Ask Jarvis',
+							`<p class="jv-note">Answers use the numbers already loaded, including the map, exposure and the threat ledger.</p><div class="jv-actions">${cyAsks.map((q) => `<button type="button" class="jv-btn" data-cy-ask="${esc(q)}">${esc(q)}</button>`).join('')}</div>`
+						)}
+        </div>`;
+		out.cyber += take();
 
 		const hub = s.hub;
 		out.hub =
@@ -12027,6 +12064,10 @@ export function mountJarvis({
 			S.mail = t.dataset.mail;
 			compute();
 			render();
+			return;
+		}
+		if (t.dataset.cyAsk) {
+			run({ type: 'ask', question: t.dataset.cyAsk });
 			return;
 		}
 		if (t.dataset.run) {

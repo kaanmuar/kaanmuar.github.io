@@ -41,6 +41,7 @@ import com.carlosandmunoz.jarvis.data.prim
 import com.carlosandmunoz.jarvis.data.str
 import com.carlosandmunoz.jarvis.data.text
 import com.carlosandmunoz.jarvis.ui.CHIPS
+import com.carlosandmunoz.jarvis.ui.cyberOpen
 import com.carlosandmunoz.jarvis.ui.Marketing
 import java.io.File
 import java.util.concurrent.TimeUnit
@@ -131,7 +132,8 @@ object Home {
             Need("social", id, p.str("title") ?: "Social pick", listOfNotNull("Social pick", p.str("source")).joinToString(" · "), "info")
         }
         val rules = snap.objs("proposals").mapNotNull { p ->
-            Need("proposal", p.str("key") ?: return@mapNotNull null, p.str("title") ?: return@mapNotNull null, null, p.str("level") ?: "info", tab = p.str("tab")?.let(::route))
+            val key = p.str("key") ?: return@mapNotNull null
+            Need("proposal", key, p.str("title") ?: return@mapNotNull null, null, p.str("level") ?: "info", tab = if (cyberOpen(key)) "cyber" else p.str("tab")?.let(::route))
         }
         return sends + approve + rules
     }
@@ -142,8 +144,9 @@ object Home {
         return snap.objs("briefing").mapNotNull { b ->
             val text = b.str("text") ?: return@mapNotNull null
             val product = b.str("product")
-            val label = product?.let { p -> CHIPS.firstOrNull { it.first == p }?.second ?: p.replaceFirstChar { it.uppercase() } }
-            Alert(b.str("level") ?: "info", text, label, product?.let(::route) ?: "overview")
+            val cyber = cyberOpen(b.str("key"))
+            val label = if (cyber) "Cyber" else product?.let { p -> CHIPS.firstOrNull { it.first == p }?.second ?: p.replaceFirstChar { it.uppercase() } }
+            Alert(b.str("level") ?: "info", text, label, if (cyber) "cyber" else product?.let(::route) ?: "overview")
         }.sortedBy { a -> rank.indexOf(a.level).let { if (it < 0) rank.size else it } }
     }
 

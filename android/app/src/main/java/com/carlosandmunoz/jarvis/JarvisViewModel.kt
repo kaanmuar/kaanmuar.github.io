@@ -40,7 +40,7 @@ import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 
-enum class Tab(val label: String) { Overview("Overview"), Products("Products"), Business("Business"), Traffic("Traffic"), Systems("Systems") }
+enum class Tab(val label: String) { Overview("Overview"), Products("Products"), Cyber("Cyber"), Business("Business"), Traffic("Traffic"), Systems("Systems") }
 
 data class Chat(val question: String, val answer: String?, val error: Boolean = false, val spoken: Boolean = false)
 
