@@ -1432,10 +1432,10 @@
    {
     "channel": "telegram",
     "profile": "Telegram @qalab_live",
-    "at": "2026-11-29T14:14:49.588Z",
+    "at": "2026-11-29T15:09:24.436Z",
     "result": "failed",
     "error": "Telegram sendPhoto 400: Bad Request: failed to get HTTP URL content",
-    "checked": "2026-11-29T14:15:10.709Z"
+    "checked": "2026-11-29T15:09:28.099Z"
    }
   ],
   "runs-2026-10/01-govuk": [
