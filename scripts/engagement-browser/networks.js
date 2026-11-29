@@ -278,6 +278,8 @@ function xTexts(j, into = {}) {
 }
 
 const GENERAL = ["web accessibility", "WCAG", "core web vitals", "technical SEO", "Playwright testing", "test automation", "AI Overviews SEO", "web performance", "GA4", "software testing", "a11y", "Google Search Console", "QA engineer", "Lighthouse performance",
+  // Live/staging URL moments (#4542)
+  "staging link", "preview deploy", "broken link 404", "visual regression", "hydration error", "bug bash", "smoke test release",
   // Next to our field and rising (#3814)
   "ChatGPT search", "vibe coding", "AI agents", "website outage", "data breach", "web dev"];
 

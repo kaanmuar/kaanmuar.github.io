@@ -248,6 +248,51 @@ const TOPICS = {
 		'websecurity',
 	],
 	Privacy: ['gdpr', 'cookie banners?', 'cookie consent', 'privacy policy', 'dsgvo', 'rgpd', 'lgpd'],
+	// Live or staging URLs people ask others to click (#4542): on-brand for URL Review without one-note a11y/SEO.
+	Staging: [
+		'staging (?:url|link|site|env)',
+		'preview (?:deploy|url|link|build)',
+		'pr preview',
+		'vercel preview',
+		'netlify deploy',
+		'cloudflare pages',
+		'smoke tests?',
+		'pre-?launch',
+		'can someone (?:test|check|click) (?:this|the) (?:link|url|site)',
+		'release candidate',
+		'qa sign-?off',
+	],
+	Broken: [
+		'broken links?',
+		'404',
+		'redirect loops?',
+		'form (?:broken|fails?|error)',
+		'checkout (?:bug|broken|fails?)',
+		'sign-?up (?:broken|fails?)',
+		'auth (?:bug|broken)',
+		'session (?:bug|expired)',
+		'og (?:image|preview) (?:broken|missing)',
+	],
+	Visual: [
+		'visual regressions?',
+		'layout (?:broken|shift|bug)',
+		'hydration errors?',
+		'responsive (?:bug|broken)',
+		'dark mode (?:contrast|bug)',
+		'css (?:bug|broken|regression)',
+		'console errors?',
+		'cross-?browser',
+	],
+	Shipping: [
+		'bug bash',
+		'ship checks?',
+		'release (?:notes|ready|blocker)',
+		'regression bugs?',
+		'works on my machine',
+		'edge cases?',
+		'usability (?:bug|feedback)',
+		'prod(?:uction)? (?:bug|incident)',
+	],
 	// Next to our field (#3814): the conversations people already have about AI search, outages, breaches and dev life.
 	Trends: Trends.ADJACENT,
 	Procurement: [
@@ -309,15 +354,23 @@ const INTL = {
 		hi: ['सर्च इंजन ऑप्टिमाइजेशन'],
 	},
 	GEO: {
-		es: ['optimización para motores generativos', 'búsqueda con ia'],
+		es: ['optimización para motores generativos', 'búsqueda con ia', 'resúmenes de ia'],
 		pt: ['otimização para motores generativos', 'busca com ia'],
-		de: ['ki-suche'],
-		fr: ['recherche par ia'],
-		it: ['ricerca con ia'],
-		ru: ['генеративный поиск'],
-		ja: ['ai検索'],
-		ko: ['ai 검색'],
+		de: ['ki-suche', 'generative engine optimization'],
+		fr: ['recherche par ia', 'optimisation pour moteurs génératifs'],
+		it: ['ricerca con ia', 'motori generativi'],
+		nl: ['ai zoeken', 'generatieve zoekmachines'],
+		pl: ['wyszukiwanie ai', 'optymalizacja pod silniki generatywne'],
+		tr: ['yapay zeka arama'],
+		ru: ['генеративный поиск', 'оптимизация под ии-поиск'],
+		uk: ['генеративний пошук'],
+		id: ['pencarian ai'],
+		vi: ['tìm kiếm ai'],
+		ja: ['ai検索', '生成エンジン最適化'],
+		ko: ['ai 검색', '생성형 엔진 최적화'],
 		zh: ['生成式引擎优化', 'ai搜索'],
+		ar: ['بحث بالذكاء الاصطناعي'],
+		hi: ['एआई सर्च'],
 	},
 	Accessibility: {
 		es: ['accesibilidad web', 'accesibilidad digital'],
@@ -409,6 +462,83 @@ const INTL = {
 		ar: ['حماية البيانات'],
 		hi: ['डेटा संरक्षण'],
 	},
+	// #4542: staging / broken / visual / shipping — natural local phrasing for Mac + Mastodon discovery.
+	Staging: {
+		es: ['enlace de staging', 'vista previa de deploy', 'probar este enlace', 'prelanzamiento'],
+		pt: ['link de staging', 'preview de deploy', 'testar este link', 'pré-lançamento'],
+		de: ['staging link', 'vorschau deploy', 'kann jemand das testen', 'pre-launch'],
+		fr: ['lien de staging', 'aperçu de déploiement', 'peut quelqu’un tester', 'pré-lancement'],
+		it: ['link di staging', 'anteprima deploy', 'può qualcuno testare'],
+		nl: ['staging link', 'preview deploy', 'kan iemand dit testen'],
+		pl: ['link staging', 'podgląd deploy', 'może ktoś przetestować'],
+		tr: ['staging linki', 'önizleme deploy'],
+		ru: ['ссылка на staging', 'превью деплоя', 'посмотрите ссылку'],
+		uk: ['посилання на staging', 'прев’ю деплою'],
+		id: ['link staging', 'preview deploy'],
+		vi: ['link staging', 'xem trước deploy'],
+		ja: ['ステージング環境', 'プレビューデプロイ', 'このリンクを確認'],
+		ko: ['스테이징 링크', '프리뷰 배포'],
+		zh: ['预览部署', '测试环境链接'],
+		ar: ['رابط تجريبي', 'معاينة النشر'],
+		hi: ['स्टेजिंग लिंक', 'प्रीव्यू डिप्लॉय'],
+	},
+	Broken: {
+		es: ['enlace roto', 'error 404', 'formulario roto', 'checkout roto'],
+		pt: ['link quebrado', 'erro 404', 'formulário quebrado', 'checkout quebrado'],
+		de: ['toter link', '404 fehler', 'formular kaputt', 'checkout fehler'],
+		fr: ['lien cassé', 'erreur 404', 'formulaire cassé', 'paiement cassé'],
+		it: ['link rotto', 'errore 404', 'modulo rotto'],
+		nl: ['dode link', '404 fout', 'formulier kapot'],
+		pl: ['martwy link', 'błąd 404', 'zepsuty formularz'],
+		tr: ['kırık link', '404 hatası', 'form bozuldu'],
+		ru: ['битая ссылка', 'ошибка 404', 'форма не работает'],
+		uk: ['бите посилання', 'помилка 404'],
+		id: ['tautan rusak', 'error 404'],
+		vi: ['liên kết hỏng', 'lỗi 404'],
+		ja: ['リンク切れ', '404エラー', 'フォーム不具合'],
+		ko: ['깨진 링크', '404 오류', '폼 오류'],
+		zh: ['死链', '404错误', '表单坏了'],
+		ar: ['رابط معطل', 'خطأ 404'],
+		hi: ['टूटा लिंक', '404 त्रुटि'],
+	},
+	Visual: {
+		es: ['regresión visual', 'layout roto', 'error de hidratación', 'bug responsive'],
+		pt: ['regressão visual', 'layout quebrado', 'erro de hidratação'],
+		de: ['visuelle regression', 'layout kaputt', 'hydration fehler', 'responsive bug'],
+		fr: ['régression visuelle', 'mise en page cassée', 'erreur d’hydratation'],
+		it: ['regressione visuale', 'layout rotto'],
+		nl: ['visuele regressie', 'layout kapot'],
+		pl: ['regresja wizualna', 'zepsuty layout'],
+		tr: ['görsel regresyon', 'layout bozuldu'],
+		ru: ['визуальная регрессия', 'сломанная вёрстка'],
+		uk: ['візуальна регресія', 'зламана верстка'],
+		id: ['regresi visual', 'layout rusak'],
+		vi: ['hồi quy giao diện', 'layout lỗi'],
+		ja: ['ビジュアルリグレッション', 'レイアウト崩れ'],
+		ko: ['시각적 회귀', '레이아웃 깨짐'],
+		zh: ['视觉回归', '布局错乱'],
+		ar: ['انحدار بصري', 'تخطيط معطل'],
+		hi: ['विज़ुअल रिग्रेशन', 'लेआउट टूटा'],
+	},
+	Shipping: {
+		es: ['bug bash', 'listo para release', 'bug en producción', 'caso límite'],
+		pt: ['bug bash', 'pronto para release', 'bug em produção'],
+		de: ['bug bash', 'release ready', 'produktionsbug', 'randfall'],
+		fr: ['bug bash', 'prêt pour la release', 'bug en production'],
+		it: ['bug bash', 'pronto per il release', 'bug in produzione'],
+		nl: ['bug bash', 'release klaar', 'productiebug'],
+		pl: ['bug bash', 'gotowe do release', 'bug na produkcji'],
+		tr: ['bug bash', 'release hazır', 'prod bug'],
+		ru: ['багбаш', 'готовность к релизу', 'баг на проде'],
+		uk: ['багбаш', 'готовність до релізу'],
+		id: ['bug bash', 'siap rilis'],
+		vi: ['bug bash', 'sẵn sàng phát hành'],
+		ja: ['バグバッシュ', 'リリース準備', '本番バグ'],
+		ko: ['버그 배시', '릴리스 준비', '프로덕션 버그'],
+		zh: ['缺陷围捕', '发版准备', '线上 bug'],
+		ar: ['إطلاق الإصدار', 'خطأ في الإنتاج'],
+		hi: ['बग बैश', 'रिलीज़ रेडी'],
+	},
 };
 // Chinese, Japanese and Korean run words together, so their keywords match anywhere in the text.
 // Languages topic search covers (#2614 / #2630). Replies are drafted in whatever language the post is in
@@ -433,10 +563,15 @@ const phrase = (w) =>
 		.replace(/\\p\{L\}\*|\?|\\/g, '')
 		.replace(/\s+/g, ' ')
 		.trim();
-// Topic searches in other languages for the Mac's browser: [{ q, lang, topic }], languages interleaved.
-// Every phrase per topic, not only the first; discoveryForRun picks DISCOVERY_BUDGET per slot (#3613).
+// Topic searches for the Mac / Mastodon: [{ q, lang, topic }], languages interleaved.
+// English anchors come from TOPICS (#4542 lane budget); other languages from INTL. discoveryForRun picks DISCOVERY_BUDGET per slot (#3613).
 const DISCOVERY = (() => {
 	const by = {};
+	const skip = new Set(['Trends', 'Procurement']);
+	Object.entries(TOPICS).forEach(([topic, words]) => {
+		if (skip.has(topic) || !Array.isArray(words)) return;
+		(by.en = by.en || []).push(...words.map((w) => ({ q: phrase(w), lang: 'en', topic })));
+	});
 	Object.entries(INTL).forEach(([topic, langs]) =>
 		Object.entries(langs).forEach(([lang, words]) => {
 			(by[lang] = by[lang] || []).push(...words.map((w) => ({ q: phrase(w), lang, topic })));
@@ -453,7 +588,8 @@ const DISCOVERY = (() => {
 const DISCOVERY_SLOT = 30 * 60 * 1000;
 /** How many topic searches the Mac (and Mastodon field search) ask per half-hour slot (#3613). */
 const DISCOVERY_BUDGET = 12;
-const MASTODON_DISCOVERY_BUDGET = 3;
+/** Mastodon field searches per slot; kept below Mac budget so federated instances are not hammered (#4542). */
+const MASTODON_DISCOVERY_BUDGET = 4;
 
 const Regions = require('./engagement-regions');
 

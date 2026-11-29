@@ -148,6 +148,17 @@ function analyze(scout, stats, prior, now) {
 		const errN = s.errors ? Object.keys(s.errors).length : 0;
 		if (errN) exceptions.push({ id: 'read-errors', reason: errN + ' network read error' + (errN === 1 ? '' : 's') + ' this run.' });
 		exceptions.push({ id: 'human-gate-replies', reason: 'Reply drafts stay human-gated; discovery/competitor posts get no AI reply.' });
+		exceptions.push({
+			id: 'discovery-not-trending',
+			reason:
+				'Discovery uses problem/workflow phrases (staging, broken links, CWV, a11y) in regional languages; trending hashtags stay a capped sidecar (#4542 / #3814).',
+		});
+		knowledge.push({
+			key: 'engagement:discovery-lanes',
+			text:
+				'Mac/Mastodon discovery: 12-query lanes (4 EN core / 5 regional / 3 wildcard), packs rotate APAC→Europe→LatAm→…; topics include Staging/Broken/Visual/Shipping in 17 langs (#4542).',
+			at,
+		});
 		odds.push({
 			id: 'draft-worth',
 			p: drafted ? Math.min(0.8, 0.3 + drafted * 0.05) : 0.2,

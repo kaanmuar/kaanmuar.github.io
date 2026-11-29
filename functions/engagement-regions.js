@@ -1,8 +1,12 @@
 'use strict';
 /*
- * Regional discovery packs for meta-scout (#3613): languages, extra queries, Mastodon hints and student seeds.
+ * Regional discovery packs for meta-scout (#3613 / #4542): languages, extra queries, Mastodon hints and student seeds.
  * When settings.discoveryPack is "auto" (default), the active pack rotates by half-hour slot so one run is not
- * stuck on Western English.
+ * stuck on Western English. Discovery stays problem/workflow phrases; trending hashtags stay in engagement-trends
+ * (#3814), not mixed into this pool.
+ *
+ * Each 12-query budget is laned (#4542, Gemini counsel): core English anchors, active regional/local phrasing,
+ * then any-language wildcards — so rate limits are not burned on one network or one language.
  */
 const eng = () => require('./engagement');
 
@@ -11,18 +15,36 @@ const PACK_IDS = ['global', 'western', 'apac', 'europe', 'cis', 'mena', 'latam']
 /** Slot order when discoveryPack is auto. */
 const ROTATE_PACKS = ['global', 'apac', 'europe', 'western', 'latam', 'cis', 'mena'];
 
+/** How a 12-query slot is split (core / regional / wildcard). */
+const LANES = { core: 4, regional: 5, wild: 3 };
+
 const PACKS = {
 	global: {
 		name: 'Global',
 		langs: ['en', 'es', 'pt', 'de', 'fr', 'it', 'nl', 'pl', 'ru', 'uk', 'ja', 'ko', 'zh', 'id', 'vi', 'tr', 'ar', 'hi'],
-		queries: [],
+		queries: [
+			{ q: 'staging link', lang: 'en', topic: 'Staging' },
+			{ q: 'preview deploy', lang: 'en', topic: 'Staging' },
+			{ q: 'broken link 404', lang: 'en', topic: 'Broken' },
+			{ q: 'visual regression', lang: 'en', topic: 'Visual' },
+			{ q: 'core web vitals', lang: 'en', topic: 'Performance' },
+		],
 		mastodon: '',
 		studentLangs: ['en', 'es', 'pt', 'de', 'fr', 'it'],
 	},
 	western: {
 		name: 'Western',
 		langs: ['en', 'de', 'fr', 'it', 'nl', 'es', 'pt'],
-		queries: ['core web vitals', 'wcag 2.2', 'playwright e2e', 'technical seo audit', 'cookie consent gdpr'],
+		queries: [
+			{ q: 'core web vitals', lang: 'en', topic: 'Performance' },
+			{ q: 'wcag 2.2', lang: 'en', topic: 'Accessibility' },
+			{ q: 'playwright e2e', lang: 'en', topic: 'Testing' },
+			{ q: 'technical seo audit', lang: 'en', topic: 'SEO' },
+			{ q: 'cookie consent gdpr', lang: 'en', topic: 'Privacy' },
+			{ q: 'vorschau deploy', lang: 'de', topic: 'Staging' },
+			{ q: 'lien de staging', lang: 'fr', topic: 'Staging' },
+			{ q: 'formulier kapot', lang: 'nl', topic: 'Broken' },
+		],
 		mastodon: 'https://mastodon.social',
 		studentLangs: ['en', 'de', 'fr', 'it', 'es', 'pt'],
 	},
@@ -30,25 +52,33 @@ const PACKS = {
 		name: 'APAC',
 		langs: ['ja', 'ko', 'zh', 'id', 'vi', 'hi', 'en'],
 		queries: [
-			'playwright',
-			'ウェブアクセシビリティ',
-			'소프트웨어 테스트',
-			'软件测试',
-			'pengujian otomatis',
-			'core web vitals',
+			{ q: 'playwright', lang: 'en', topic: 'Testing' },
+			{ q: 'ウェブアクセシビリティ', lang: 'ja', topic: 'Accessibility' },
+			{ q: 'ステージング環境', lang: 'ja', topic: 'Staging' },
+			{ q: 'ソフトウェア 테스트', lang: 'ko', topic: 'Testing' },
+			{ q: '프리뷰 배포', lang: 'ko', topic: 'Staging' },
+			{ q: '软件测试', lang: 'zh', topic: 'Testing' },
+			{ q: '预览部署', lang: 'zh', topic: 'Staging' },
+			{ q: 'pengujian otomatis', lang: 'id', topic: 'Testing' },
+			{ q: 'link staging', lang: 'id', topic: 'Staging' },
+			{ q: 'core web vitals', lang: 'en', topic: 'Performance' },
 		],
 		mastodon: 'https://mstdn.jp',
 		studentLangs: ['ja', 'ko', 'zh', 'id', 'en'],
 	},
 	europe: {
 		name: 'Europe',
-		langs: ['de', 'fr', 'it', 'nl', 'pl', 'es', 'pt', 'en', 'ru', 'uk'],
+		langs: ['de', 'fr', 'it', 'nl', 'pl', 'es', 'pt', 'en', 'ru', 'uk', 'sv'],
 		queries: [
-			'digitale barrierefreiheit',
-			'rgpd cookies',
-			'suchmaschinenoptimierung',
-			'web performance',
-			'testautomatisierung',
+			{ q: 'digitale barrierefreiheit', lang: 'de', topic: 'Accessibility' },
+			{ q: 'rgpd cookies', lang: 'fr', topic: 'Privacy' },
+			{ q: 'suchmaschinenoptimierung', lang: 'de', topic: 'SEO' },
+			{ q: 'web performance', lang: 'en', topic: 'Performance' },
+			{ q: 'testautomatisierung', lang: 'de', topic: 'Testing' },
+			{ q: 'toter link', lang: 'de', topic: 'Broken' },
+			{ q: 'lien cassé', lang: 'fr', topic: 'Broken' },
+			{ q: 'dostępność cyfrowa', lang: 'pl', topic: 'Accessibility' },
+			{ q: 'förhandsgranska deploy', lang: 'sv', topic: 'Staging' },
 		],
 		mastodon: 'https://mastodon.social',
 		studentLangs: ['de', 'fr', 'it', 'pl', 'es', 'en'],
@@ -56,14 +86,30 @@ const PACKS = {
 	cis: {
 		name: 'CIS',
 		langs: ['ru', 'uk', 'en'],
-		queries: ['автотесты', 'тестирование playwright', 'веб-доступность', 'поисковая оптимизация'],
+		queries: [
+			{ q: 'автотесты', lang: 'ru', topic: 'Testing' },
+			{ q: 'тестирование playwright', lang: 'ru', topic: 'Testing' },
+			{ q: 'веб-доступность', lang: 'ru', topic: 'Accessibility' },
+			{ q: 'поисковая оптимизация', lang: 'ru', topic: 'SEO' },
+			{ q: 'ссылка на staging', lang: 'ru', topic: 'Staging' },
+			{ q: 'битая ссылка', lang: 'ru', topic: 'Broken' },
+			{ q: 'посилання на staging', lang: 'uk', topic: 'Staging' },
+		],
 		mastodon: '',
 		studentLangs: ['ru', 'uk', 'en'],
 	},
 	mena: {
 		name: 'MENA',
 		langs: ['ar', 'tr', 'en', 'fr'],
-		queries: ['اختبار البرمجيات', 'web erişilebilirlik', 'accessibility testing', 'technical seo'],
+		queries: [
+			{ q: 'اختبار البرمجيات', lang: 'ar', topic: 'Testing' },
+			{ q: 'رابط تجريبي', lang: 'ar', topic: 'Staging' },
+			{ q: 'web erişilebilirlik', lang: 'tr', topic: 'Accessibility' },
+			{ q: 'staging linki', lang: 'tr', topic: 'Staging' },
+			{ q: 'accessibility testing', lang: 'en', topic: 'Accessibility' },
+			{ q: 'technical seo', lang: 'en', topic: 'SEO' },
+			{ q: 'lien de staging', lang: 'fr', topic: 'Staging' },
+		],
 		mastodon: '',
 		studentLangs: ['ar', 'tr', 'en'],
 	},
@@ -71,12 +117,16 @@ const PACKS = {
 		name: 'LatAm',
 		langs: ['es', 'pt', 'en'],
 		queries: [
-			'automatización de pruebas',
-			'accesibilidad web',
-			'seo técnico',
-			'testes automatizados',
-			'rgpd',
-			'core web vitals',
+			{ q: 'automatización de pruebas', lang: 'es', topic: 'Testing' },
+			{ q: 'accesibilidad web', lang: 'es', topic: 'Accessibility' },
+			{ q: 'seo técnico', lang: 'es', topic: 'SEO' },
+			{ q: 'enlace de staging', lang: 'es', topic: 'Staging' },
+			{ q: 'enlace roto', lang: 'es', topic: 'Broken' },
+			{ q: 'testes automatizados', lang: 'pt', topic: 'Testing' },
+			{ q: 'link de staging', lang: 'pt', topic: 'Staging' },
+			{ q: 'link quebrado', lang: 'pt', topic: 'Broken' },
+			{ q: 'rgpd', lang: 'es', topic: 'Privacy' },
+			{ q: 'core web vitals', lang: 'en', topic: 'Performance' },
 		],
 		mastodon: '',
 		studentLangs: ['es', 'pt', 'en'],
@@ -96,28 +146,68 @@ function packForRun(now, settings) {
 	return { primary, slot, rotate: want === 'auto', pack: PACKS[primary] || PACKS.global, want };
 }
 
+function asQuery(q) {
+	if (q && typeof q === 'object')
+		return {
+			q: String(q.q || ''),
+			lang: String(q.lang || 'en'),
+			topic: String(q.topic || 'Regional'),
+			pack: true,
+		};
+	return { q: String(q || ''), lang: 'en', topic: 'Regional', pack: true };
+}
+
 function poolForPack(pack) {
 	const langs = new Set((pack && pack.langs) || PACKS.global.langs);
 	const fromIntl = eng().DISCOVERY.filter((d) => langs.has(d.lang));
-	const extra = ((pack && pack.queries) || []).map((q) => ({
-		q: String(q),
-		lang: 'en',
-		topic: 'Regional',
-		pack: true,
-	}));
+	const extra = ((pack && pack.queries) || []).map(asQuery).filter((x) => x.q);
 	return fromIntl.length ? fromIntl.concat(extra) : eng().DISCOVERY.concat(extra);
 }
 
-/** Topic searches for Mac / Mastodon this run, filtered by regional pack (#3613). */
+const CORE_TOPICS = new Set(['Testing', 'Accessibility', 'SEO', 'Performance', 'Staging', 'Broken']);
+
+/** Pick n items from list, starting at offset, skipping duplicates by q+lang. */
+function take(list, n, offset, seen) {
+	const out = [];
+	if (!list.length || n <= 0) return out;
+	for (let i = 0; out.length < n && i < list.length * 2; i += 1) {
+		const item = list[(offset + i) % list.length];
+		const key = item.lang + '|' + item.q;
+		if (seen.has(key)) continue;
+		seen.add(key);
+		out.push(item);
+	}
+	return out;
+}
+
+/**
+ * Topic searches for Mac / Mastodon this run, filtered by regional pack (#3613) and laned (#4542).
+ * Default budget stays DISCOVERY_BUDGET (12): core English anchors, regional/local phrases, then wildcards.
+ */
 function discoveryForRun(now, budget, settings) {
 	const run = packForRun(now, settings);
 	const pool = poolForPack(run.pack);
 	const b = budget == null ? eng().DISCOVERY_BUDGET : Math.max(0, Math.min(Number(budget) || 0, pool.length));
 	if (!b) return [];
 	const slot = run.slot;
-	return Array.from({ length: b }, (_, i) =>
-		Object.assign({}, pool[(slot * b + i) % pool.length], { pack: run.primary })
-	);
+	const seen = new Set();
+	const corePool = pool.filter((d) => d.lang === 'en' && CORE_TOPICS.has(d.topic));
+	const regionalPool = pool.filter((d) => d.pack || (d.lang !== 'en' && (run.pack.langs || []).includes(d.lang)));
+	const wildPool = pool.filter((d) => d.lang !== 'en' || !CORE_TOPICS.has(d.topic));
+
+	const coreN = Math.min(LANES.core, b);
+	const regN = Math.min(LANES.regional, Math.max(0, b - coreN));
+	const wildN = Math.max(0, b - coreN - regN);
+
+	const picked = []
+		.concat(take(corePool.length ? corePool : pool, coreN, slot * 3, seen))
+		.concat(take(regionalPool.length ? regionalPool : pool, regN, slot * 5 + 1, seen))
+		.concat(take(wildPool.length ? wildPool : pool, wildN, slot * 7 + 2, seen));
+
+	// Fill if lanes undershot (tiny packs).
+	if (picked.length < b) picked.push(...take(pool, b - picked.length, slot * b, seen));
+
+	return picked.slice(0, b).map((t) => Object.assign({}, t, { pack: run.primary }));
 }
 
 /** Student search rows for this pack's languages (student-communities.json seeds). */
@@ -130,6 +220,7 @@ module.exports = {
 	PACK_IDS,
 	ROTATE_PACKS,
 	PACKS,
+	LANES,
 	normPack,
 	packForRun,
 	poolForPack,
