@@ -694,6 +694,17 @@
     "checked": "2026-11-28T21:45:59.230Z"
    }
   ],
+  "auto-2026-11-28/01-u-denner-ch": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "169",
+    "at": "2026-11-29T19:12:11.847Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/169",
+    "checked": "2026-11-29T19:12:17.042Z"
+   }
+  ],
   "compare-2026-11/11-cities": [
    {
     "channel": "telegram",
@@ -1443,10 +1454,10 @@
    {
     "channel": "telegram",
     "profile": "Telegram @qalab_live",
-    "at": "2026-11-29T18:13:37.728Z",
+    "at": "2026-11-29T19:12:08.266Z",
     "result": "failed",
     "error": "Telegram sendPhoto 400: Bad Request: failed to get HTTP URL content",
-    "checked": "2026-11-29T18:13:39.839Z"
+    "checked": "2026-11-29T19:12:11.846Z"
    }
   ],
   "runs-2026-10/01-govuk": [
