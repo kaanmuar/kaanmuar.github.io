@@ -751,7 +751,25 @@ async function pick(segment, pool, slots, used, log) {
 			const batch = queue.splice(0, 5);
 			batch.forEach((r) => used.add(bare(r.host)));
 			checked += batch.length;
-			const facts = await Promise.all(batch.map((r) => siteFacts(r.host)));
+			const facts = await Promise.all(
+				batch.map(async (r) => {
+					let f = await siteFacts(r.host);
+					// #4558: when the seed host is down or wrong, search around the org for a
+					// two-signal website (Brave/Tavily) and retry facts there.
+					if (!f && r.org) {
+						const found = await Enrich.discoverWebsite(
+							{ name: r.org, city: r.city, cc, country: COUNTRY[cc], sector: segment },
+							(q) => Core.webSearch(q)
+						).catch(() => null);
+						if (found && found.host && found.host !== bare(r.host)) {
+							log(`  ${segment} ${cc}: ${r.org} host via search → ${found.host}`);
+							r.host = found.host;
+							f = await siteFacts(found.host);
+						}
+					}
+					return f;
+				})
+			);
 			for (let i = 0; i < batch.length && !row; i += 1) {
 				if (facts[i] && facts[i].emails.length) row = await judge(segment, cc, batch[i], facts[i], used, log);
 				if (row && CONTACTS.roleOnly(cc) && !CONTACTS.isRoleEmail(row.email)) {
@@ -933,6 +951,7 @@ const CP = require('../functions/company-prospects');
 const EP = require('../functions/engagement-profiles');
 const Send = require('../functions/outreach-send');
 const Enrich = require('../functions/outreach-enrich');
+const Core = require('../functions/url-review-core');
 
 /** The newest finished review of a queued host with its findings: { id, findings }, or null before the sweep got to it. */
 async function reviewOf(db, host) {
@@ -1039,7 +1058,22 @@ async function companies(log) {
 				{ reviewedAt: new Date().toISOString(), reviewId: review.id }
 			);
 		const prof = db ? await db.collection(EP.COLLECTION).doc(host).get() : null;
-		const pageText = [contacts.name, contacts.note, (contacts.emails || []).map((e) => e.url).join(' ')]
+		const openFindings = ((review && review.findings) || []).filter(
+			(f) => f && f.title && (!f.verdict || f.verdict === 'fail' || f.verdict === 'risk')
+		);
+		// No Live Report / no fail findings: pull homepage text so topic cues (stack, booking, consent) fire (#4558).
+		let facts = null;
+		if (!openFindings.length) {
+			facts = await siteFacts(host).catch(() => null);
+		}
+		const pageText = [
+			contacts.name,
+			contacts.note,
+			facts && facts.title,
+			facts && facts.description,
+			facts && facts.text,
+			(contacts.emails || []).map((e) => e.url).join(' '),
+		]
 			.filter(Boolean)
 			.join('\n');
 		const offer = CP.offerFor({
@@ -1051,6 +1085,7 @@ async function companies(log) {
 			profileCampaign: !!(prof && prof.exists && prof.data().code),
 			html: pageText,
 			meta: pageText,
+			about: (facts && facts.text) || '',
 		});
 		if (!offer.ok) {
 			why[offer.why] = (why[offer.why] || 0) + 1;

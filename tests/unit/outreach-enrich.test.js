@@ -97,3 +97,26 @@ test('pickColdScenarioFallback prefers vertical then generic', () => {
 	assert.equal(generic.vertical, undefined);
 	assert.equal(generic.tier, 'cold_safe');
 });
+
+test('searchQuery and candidatesFromSearch feed discoverWebsite with two-signal match', async () => {
+	assert.match(enrich.searchQuery({ name: 'Apex Labs', city: 'Denver', sector: 'saas' }), /Apex Labs/);
+	assert.match(enrich.searchQuery({ name: 'Apex Labs', city: 'Denver' }), /official website/);
+	const cands = enrich.candidatesFromSearch([
+		{ title: 'Apex Labs — Denver', url: 'https://linkedin.com/company/apex', description: 'Denver SaaS' },
+		{ title: 'Apex Labs', url: 'https://apexlabs.io/', description: 'Apex Labs builds APIs in Denver' },
+		{ title: 'Other', url: 'https://other.example/', description: 'unrelated' },
+	]);
+	assert.ok(!cands.some((c) => c.host === 'linkedin.com'), 'social hosts skipped');
+	assert.ok(cands.some((c) => c.host === 'apexlabs.io'));
+
+	const found = await enrich.discoverWebsite({ name: 'Apex Labs', city: 'Denver' }, async () => [
+		{ title: 'Apex Labs', url: 'https://www.apexlabs.io/about', description: 'HQ in Denver since 2019' },
+	]);
+	assert.equal(found.host, 'apexlabs.io');
+	assert.ok(found.score >= 2);
+
+	const miss = await enrich.discoverWebsite({ name: 'Apex Labs' }, async () => [
+		{ title: 'Apex Labs', url: 'https://apexlabs.io/', description: 'Software' },
+	]);
+	assert.equal(miss, null, 'name alone never unlocks a host');
+});

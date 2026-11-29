@@ -140,6 +140,72 @@ function pickWebsite(candidates, signals) {
 	return ranked[0] || null;
 }
 
+/** Hosts that are never the company site (directories, social, mail). */
+const SKIP_HOSTS = new Set([
+	'linkedin.com',
+	'facebook.com',
+	'instagram.com',
+	'twitter.com',
+	'x.com',
+	'youtube.com',
+	'crunchbase.com',
+	'wikipedia.org',
+	'google.com',
+	'maps.google.com',
+	'yelp.com',
+	'github.com',
+]);
+
+const hostOfUrl = (url) => {
+	try {
+		return bare(new URL(String(url || '')).hostname);
+	} catch {
+		return '';
+	}
+};
+
+/** Build a precise search query from prospect signals (no TLD guessing). */
+function searchQuery(signals) {
+	const s = signals || {};
+	const parts = [];
+	if (s.name) parts.push('"' + String(s.name).trim() + '"');
+	if (s.city) parts.push(String(s.city).trim());
+	else if (s.country || s.cc) parts.push(String(s.country || s.cc).trim());
+	if (s.sector) parts.push(String(s.sector).trim());
+	parts.push('official website');
+	return parts.filter(Boolean).join(' ');
+}
+
+/** Map Brave/Tavily rows ({ title, url, description }) into websiteMatch candidates. */
+function candidatesFromSearch(results) {
+	return (results || [])
+		.map((row) => {
+			const host = hostOfUrl(row && row.url);
+			if (!host || SKIP_HOSTS.has(host) || [...SKIP_HOSTS].some((d) => host.endsWith('.' + d))) return null;
+			return {
+				host,
+				url: String((row && row.url) || ''),
+				title: String((row && row.title) || ''),
+				text: String((row && (row.description || row.content)) || ''),
+			};
+		})
+		.filter(Boolean);
+}
+
+/**
+ * Discover a website for a name-only prospect via an injected search function
+ * (url-review-core webSearch / Brave then Tavily). Requires ≥2 matching signals.
+ * searchFn: async (query) => [{ title, url, description }]
+ */
+async function discoverWebsite(signals, searchFn) {
+	const s = signals || {};
+	if (!s.name || typeof searchFn !== 'function') return null;
+	const q = searchQuery(s);
+	const rows = await searchFn(q);
+	if (!rows || !rows.length) return null;
+	return pickWebsite(candidatesFromSearch(rows), s);
+}
+
 /**
  * Cite rows for Instantly when we have no fail/risk findings: framed as sector/stack patterns,
  * never as "we found this on your live report".
@@ -241,11 +307,15 @@ module.exports = {
 	ORIGIN,
 	SECTOR_VERTICAL,
 	TOPIC_CUES,
+	SKIP_HOSTS,
 	bare,
 	verticalForSector,
 	topicsAround,
 	websiteMatch,
 	pickWebsite,
+	searchQuery,
+	candidatesFromSearch,
+	discoverWebsite,
 	topicCites,
 	visualLandingUrl,
 	enrichProspect,
