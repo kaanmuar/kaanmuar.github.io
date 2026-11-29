@@ -168,7 +168,10 @@ test("kept sessions: a copy per gap unless more networks signed in, each network
 	assert.ok(fs.existsSync(path.join(first, 'Local State')));
 	assert.equal(fs.readFileSync(path.join(first, 'Local Storage', 'a'), 'utf8'), 'auth');
 	const back = path.join(root, 'back');
-	assert.equal(P.putStores(back, first), 1);
+	// Cookies + Local State (#4521) + Local Storage
+	assert.equal(P.putStores(back, first), 3);
+	assert.equal(fs.readFileSync(path.join(back, 'Default', 'Cookies'), 'utf8'), 'v1');
+	assert.equal(fs.readFileSync(path.join(back, 'Local State'), 'utf8'), '{}');
 	assert.equal(fs.readFileSync(path.join(back, 'Default', 'Local Storage', 'a'), 'utf8'), 'auth');
 	assert.equal(P.putStores(back, path.join(root, 'empty')), 0);
 	assert.equal(P.saveSessions(profile, dir, ['x'], t0 + H), '', 'within the gap and nothing new signed in');
