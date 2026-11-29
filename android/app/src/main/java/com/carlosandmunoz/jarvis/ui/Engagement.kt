@@ -503,7 +503,7 @@ private fun Accounts(g: JsonObject, s: UiState, vm: JarvisViewModel, ask: (Strin
                 Text("Disconnect", color = J.muted, fontSize = 13.sp)
             }
         }
-        Muted("X, LinkedIn, Facebook, Instagram, Threads and TikTok act through the Mac's browser agent (#1991). Mastodon is marked as a bot when it connects. Reddit answers under our r/QALabLiveReports posts through the Reddit app, synced every hour (#2614). In the field, Telegram and Reddit act as your own accounts through the same agent.")
+        Muted("X, LinkedIn, Facebook, Instagram, Threads and TikTok act through the Mac's browser agent (#1991). Sessions use a storageState vault (#4523): session-status offline, restore-sessions, or harvest --cdp from a headed Chrome — not Cookies SQLite; 429 holds ~12h. Mastodon is marked as a bot when it connects. Reddit answers under our r/QALabLiveReports posts through the Reddit app, synced every hour (#2614). In the field, Telegram and Reddit act as your own accounts through the same agent.")
     }
 }
 

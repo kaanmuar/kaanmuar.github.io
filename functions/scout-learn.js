@@ -99,14 +99,18 @@ function analyze(scout, stats, prior, now) {
 		const traps = Number(s.traps) || 0;
 		const flags = Number(s.flags) || 0;
 		if (drift) lessons.push(drift + ' arsenal drift row' + (drift === 1 ? '' : 's') + ' need a human look.');
-		if (candidates) lessons.push(candidates + ' new candidate' + (candidates === 1 ? '' : 's') + '; ticket only what fits a corner.');
+		if (candidates)
+			lessons.push(candidates + ' new candidate' + (candidates === 1 ? '' : 's') + '; ticket only what fits a corner.');
 		if (!drift && !candidates) lessons.push('Arsenal checked clean; no new usable candidates this week.');
-		if (traps) lessons.push(traps + ' trap/unknown license hit' + (traps === 1 ? '' : 's') + ' kept out of the usable list.');
+		if (traps)
+			lessons.push(traps + ' trap/unknown license hit' + (traps === 1 ? '' : 's') + ' kept out of the usable list.');
 		if (flags) lessons.push(flags + ' README flag' + (flags === 1 ? '' : 's') + ' on permissive/attribution hits.');
 		odds.push({
 			id: 'usable-candidates',
 			p: candidates ? Math.min(0.85, 0.35 + candidates * 0.08) : 0.15,
-			claim: candidates ? candidates + ' candidates may deserve an arsenal ticket' : 'quiet week; low chance of a new arsenal row',
+			claim: candidates
+				? candidates + ' candidates may deserve an arsenal ticket'
+				: 'quiet week; low chance of a new arsenal row',
 		});
 		if (drift)
 			odds.push({
@@ -126,13 +130,21 @@ function analyze(scout, stats, prior, now) {
 		if (candidates)
 			questions.push({
 				id: 'tool:ticket-candidates',
-				text: 'Ticket any of this week\'s ' + candidates + ' tool-scout candidates, skip them, or add suppressions to known.json?',
+				text:
+					"Ticket any of this week's " +
+					candidates +
+					' tool-scout candidates, skip them, or add suppressions to known.json?',
 				why: 'new arsenal candidates',
 			});
 		if (drift)
 			questions.push({
 				id: 'tool:drift-' + drift,
-				text: 'Resolve ' + drift + ' arsenal drift row' + (drift === 1 ? '' : 's') + ': update the row, suppress in known.json, or leave?',
+				text:
+					'Resolve ' +
+					drift +
+					' arsenal drift row' +
+					(drift === 1 ? '' : 's') +
+					': update the row, suppress in known.json, or leave?',
 				why: 'arsenal drift',
 			});
 	} else if (scout === 'engagement') {
@@ -146,18 +158,46 @@ function analyze(scout, stats, prior, now) {
 		if (s.aiError) lessons.push('Gemini: ' + text(s.aiError, 120));
 		(s.needs || []).slice(0, 4).forEach((need) => lessons.push('Need: ' + text(need, 160)));
 		const errN = s.errors ? Object.keys(s.errors).length : 0;
-		if (errN) exceptions.push({ id: 'read-errors', reason: errN + ' network read error' + (errN === 1 ? '' : 's') + ' this run.' });
-		exceptions.push({ id: 'human-gate-replies', reason: 'Reply drafts stay human-gated; discovery/competitor posts get no AI reply.' });
+		if (errN)
+			exceptions.push({
+				id: 'read-errors',
+				reason: errN + ' network read error' + (errN === 1 ? '' : 's') + ' this run.',
+			});
+		exceptions.push({
+			id: 'human-gate-replies',
+			reason: 'Reply drafts stay human-gated; discovery/competitor posts get no AI reply.',
+		});
+		// Standing playbook (#4523): Mac browser session skew (LinkedIn/X/Reddit cold while API networks stay hot).
+		exceptions.push({
+			id: 'mac-sqlite-cookies',
+			reason:
+				'Do not decrypt or copy Cursor/Chrome Cookies DB into the agent; use storageState vault or CDP harvest (#4523).',
+		});
+		knowledge.push({
+			key: 'engagement:mac-session-vault',
+			text: 'Mac browser sessions: vault first (session-status / snapshot / restore-sessions), harvest --cdp for decrypted cookies, never Chrome SQLite fights; 429 → hold 12h, no login-spam (#4523).',
+			at,
+		});
 		odds.push({
 			id: 'draft-worth',
 			p: drafted ? Math.min(0.8, 0.3 + drafted * 0.05) : 0.2,
 			claim: drafted ? drafted + ' drafts may be worth posting after review' : 'no new drafts this run',
 		});
 		if (fresh)
-			knowledge.push({ key: 'engagement:fresh', text: fresh + ' fresh / ' + drafted + ' drafted at ' + at.slice(0, 16), at });
-		(s.needs || []).slice(0, 3).forEach((need) =>
-			questions.push({ id: 'engagement:need:' + text(need, 40).replace(/\W+/g, '_'), text: text(need, 200), why: 'meta-scout need' })
-		);
+			knowledge.push({
+				key: 'engagement:fresh',
+				text: fresh + ' fresh / ' + drafted + ' drafted at ' + at.slice(0, 16),
+				at,
+			});
+		(s.needs || [])
+			.slice(0, 3)
+			.forEach((need) =>
+				questions.push({
+					id: 'engagement:need:' + text(need, 40).replace(/\W+/g, '_'),
+					text: text(need, 200),
+					why: 'meta-scout need',
+				})
+			);
 		if (drafted > 5)
 			questions.push({
 				id: 'engagement:backlog',
@@ -175,18 +215,29 @@ function analyze(scout, stats, prior, now) {
 			p: proposed ? Math.min(0.75, 0.25 + proposed * 0.02) : 0.1,
 			claim: proposed ? 'some of ' + proposed + ' proposals may clear the Social hub gate' : 'no proposals this run',
 		});
-		exceptions.push({ id: 'discovery-only', reason: 'Field-sweep posts are discovery-only in engagement; approve/dismiss in the Social hub.' });
-		knowledge.push({ key: 'field:last', text: proposed + ' proposals from ' + sources + ' sources (' + failed + ' failed)', at });
+		exceptions.push({
+			id: 'discovery-only',
+			reason: 'Field-sweep posts are discovery-only in engagement; approve/dismiss in the Social hub.',
+		});
+		knowledge.push({
+			key: 'field:last',
+			text: proposed + ' proposals from ' + sources + ' sources (' + failed + ' failed)',
+			at,
+		});
 		if (proposed)
 			questions.push({
 				id: 'field:approve',
-				text: 'Approve any of the ' + proposed + ' field-sweep proposals, dismiss them, or expand scripts/field-sweep/sources.js?',
+				text:
+					'Approve any of the ' +
+					proposed +
+					' field-sweep proposals, dismiss them, or expand scripts/field-sweep/sources.js?',
 				why: 'Social hub proposals',
 			});
 		if (failed)
 			questions.push({
 				id: 'field:sources',
-				text: failed + ' field-sweep source' + (failed === 1 ? '' : 's') + ' failed — fix, replace, or ignore this week?',
+				text:
+					failed + ' field-sweep source' + (failed === 1 ? '' : 's') + ' failed — fix, replace, or ignore this week?',
 				why: 'source health',
 			});
 	} else if (scout === 'trending') {
@@ -199,7 +250,10 @@ function analyze(scout, stats, prior, now) {
 			p: drafts ? Math.min(0.7, 0.3 + drafts * 0.05) : 0.15,
 			claim: drafts ? drafts + ' drafts may fit after Jarvis review' : 'no trending drafts',
 		});
-		exceptions.push({ id: 'no-autopost', reason: 'Trending drafts never set trendSafe or approved; #3814 stays review-only until wired.' });
+		exceptions.push({
+			id: 'no-autopost',
+			reason: 'Trending drafts never set trendSafe or approved; #3814 stays review-only until wired.',
+		});
 		knowledge.push({ key: 'trending:last', text: drafts + ' drafts / ' + tags + ' tags', at });
 		questions.push({
 			id: 'trending:wire-ui',
@@ -254,9 +308,7 @@ function mergeQuestions(priorOpen, fresh, askedIds) {
 
 function applyAnalysis(prior, analysis, stats, scout) {
 	const askedIds = (prior.asked || []).map((q) => q.id);
-	const open = mergeQuestions(prior.openQuestions, analysis.openQuestions, askedIds).map((q) =>
-		withOptions(scout, q)
-	);
+	const open = mergeQuestions(prior.openQuestions, analysis.openQuestions, askedIds).map((q) => withOptions(scout, q));
 	return {
 		scout,
 		runs: (prior.runs || 0) + 1,
@@ -295,7 +347,12 @@ function jarvisSlice(state) {
 /** Private note for the scout / Carlos only — never append to public PR reports. */
 function reportMarkdown(state) {
 	const slice = jarvisSlice(state);
-	const lines = ['## Learn (#4237, private)', '', '_For Carlos and the scouts only. Not for public posts or draft PR bodies._', ''];
+	const lines = [
+		'## Learn (#4237, private)',
+		'',
+		'_For Carlos and the scouts only. Not for public posts or draft PR bodies._',
+		'',
+	];
 	(slice.lessons || []).forEach((l) => lines.push('- ' + l));
 	if ((slice.odds || []).length) {
 		lines.push('', '### Odds', '');
@@ -483,13 +540,41 @@ function board(scouts, asked, runRows) {
 		scouts: list.length,
 	};
 	const study = [];
-	if (totals.open) study.push(totals.open + ' open ask' + (totals.open === 1 ? '' : 's') + ' waiting on the Decide panel.');
+	if (totals.open)
+		study.push(totals.open + ' open ask' + (totals.open === 1 ? '' : 's') + ' waiting on the Decide panel.');
 	else study.push('No open asks — scouts will question again on their cadence.');
-	if (totals.runs) study.push(totals.runs + ' learn run' + (totals.runs === 1 ? '' : 's') + ' across ' + totals.scouts + ' scout' + (totals.scouts === 1 ? '' : 's') + '.');
-	if (totals.lessons) study.push(totals.lessons + ' lesson' + (totals.lessons === 1 ? '' : 's') + ' and ' + totals.knowledge + ' knowledge row' + (totals.knowledge === 1 ? '' : 's') + ' on file.');
-	if (totals.answered) study.push(totals.answered + ' decision' + (totals.answered === 1 ? '' : 's') + ' recorded as scout lessons.');
+	if (totals.runs)
+		study.push(
+			totals.runs +
+				' learn run' +
+				(totals.runs === 1 ? '' : 's') +
+				' across ' +
+				totals.scouts +
+				' scout' +
+				(totals.scouts === 1 ? '' : 's') +
+				'.'
+		);
+	if (totals.lessons)
+		study.push(
+			totals.lessons +
+				' lesson' +
+				(totals.lessons === 1 ? '' : 's') +
+				' and ' +
+				totals.knowledge +
+				' knowledge row' +
+				(totals.knowledge === 1 ? '' : 's') +
+				' on file.'
+		);
+	if (totals.answered)
+		study.push(totals.answered + ' decision' + (totals.answered === 1 ? '' : 's') + ' recorded as scout lessons.');
 	if (odds[0]) study.push('Highest odds: ' + odds[0].value + '% — ' + odds[0].label);
-	if (totals.exceptions) study.push(totals.exceptions + ' standing exception' + (totals.exceptions === 1 ? '' : 's') + ' (gates the scouts still honour).');
+	if (totals.exceptions)
+		study.push(
+			totals.exceptions +
+				' standing exception' +
+				(totals.exceptions === 1 ? '' : 's') +
+				' (gates the scouts still honour).'
+		);
 	return {
 		totals,
 		runsByScout,
@@ -519,7 +604,9 @@ async function jarvisBundle(db, nowMs) {
 		const state = await loadDb(db, scout);
 		if (state.runs > 0 || (state.openQuestions || []).length) scouts.push(jarvisSlice(state));
 	}
-	const openQuestions = scouts.flatMap((s) => (s.openQuestions || []).map((q) => Object.assign({ scout: s.scout }, q))).slice(0, 12);
+	const openQuestions = scouts
+		.flatMap((s) => (s.openQuestions || []).map((q) => Object.assign({ scout: s.scout }, q)))
+		.slice(0, 12);
 	const asked = scouts.flatMap((s) => s.asked || []).slice(0, 12);
 	const runRows = await loadRunHistory(db);
 	return {
@@ -581,11 +668,14 @@ async function answer(db, { id, status, note, option }, by, nowMs) {
 	const openQuestions = (prior.openQuestions || []).filter((q) => q.id !== qid);
 	const optLabel =
 		option && found && Array.isArray(found.options)
-			? ((found.options.find((o) => o.id === option) || {}).label || option)
+			? (found.options.find((o) => o.id === option) || {}).label || option
 			: '';
 	const row = {
 		id: qid,
-		status: status === 'dismissed' || option === 'skip' || option === 'ignore' || option === 'dismiss' || option === 'drop' ? 'dismissed' : 'answered',
+		status:
+			status === 'dismissed' || option === 'skip' || option === 'ignore' || option === 'dismiss' || option === 'drop'
+				? 'dismissed'
+				: 'answered',
 		note: text(note || optLabel || option || '', 240),
 		option: text(option, 40),
 		text: found ? found.text : qid,
@@ -595,7 +685,13 @@ async function answer(db, { id, status, note, option }, by, nowMs) {
 	};
 	const lessons =
 		row.status === 'answered' && row.note
-			? clip([{ id: 'ans-' + qid, text: 'Carlos: ' + row.note, at: row.at, hits: 1 }].concat(prior.lessons || []).map((l) => (typeof l === 'string' ? l : l.text)).filter(Boolean), MAX.lessons)
+			? clip(
+					[{ id: 'ans-' + qid, text: 'Carlos: ' + row.note, at: row.at, hits: 1 }]
+						.concat(prior.lessons || [])
+						.map((l) => (typeof l === 'string' ? l : l.text))
+						.filter(Boolean),
+					MAX.lessons
+				)
 			: prior.lessons;
 	const state = Object.assign({}, prior, {
 		openQuestions,
