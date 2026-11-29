@@ -509,6 +509,8 @@ private fun GithubPanels(s: UiState, vm: JarvisViewModel) {
     }
     LaunchedEffect(Unit) { if (s.worker == null) vm.loadWorker() }
     WorkerPanel(s, vm, span, ::ask, ::open)
+    // Shown while the github-work source has not answered (web github-wait).
+    if (gh == null) Panel("Reading GitHub", span, id = "github-wait") { Muted("Reading GitHub: CI, PRs, the board, branches and agent work…") }
     if (gh == null) { ConfirmAction(confirm) { confirm = null }; return }
 
     val score = gh.obj("score")
@@ -966,6 +968,134 @@ private fun GithubPanels(s: UiState, vm: JarvisViewModel) {
             Text("Weekly retro · ${r.str("week").orEmpty()}", color = J.cyan, fontSize = 13.sp)
             Text(r.str("text").orEmpty(), fontSize = 13.sp)
         }
+    }
+
+    // Panels the web GitHub tab draws on their own ids (#4522): the same github-work fields, so one layout list fits web and app.
+    Panel("Streaks and level", id = "github-xp") {
+        if (streaks == null) { Muted("No streaks yet."); return@Panel }
+        KpiPairs(listOf(KpiData("Green main (days)", fmt(streaks.num("greenMainDays"))), KpiData("Merge streak (days)", fmt(streaks.num("mergeDays"))), KpiData("XP", fmt(streaks.num("xp")))))
+        KeyRow("Level", streaks.num("level")?.let { "L${it.toInt()}" } ?: "—", J.violet)
+        Github.xpProgress(streaks)?.let { GlowBar(it, J.violet) }
+        streaks.num("nextAt")?.let { n -> Muted("${fmt(max(0.0, n - (streaks.num("xp") ?: 0.0)))} XP to level ${((streaks.num("level") ?: 0.0).toInt() + 1)}.") }
+        val badges = streaks.get("badges").strings()
+        if (badges.isNotEmpty()) Muted(badges.joinToString(" · "))
+        Muted("XP: merged PRs × 10, closed bugs × 5, green-main days × 3.")
+    }
+
+    Panel("CI runs and failures per day", span, id = "github-ci-trend") {
+        // The daily history first, today's read over it, as the web joins them.
+        val byDay = sortedMapOf<String, Pair<Double, Double>>()
+        (history + ci.objs("daily")).forEach { r -> r.str("day")?.let { byDay[it] = (r.num("runs") ?: 0.0) to (r.num("failed") ?: 0.0) } }
+        LineChart(listOf("Runs" to byDay.values.map { it.first }, "Failed" to byDay.values.map { it.second }), byDay.keys.toList(), listOf(J.cyan, J.pink),
+            title = "Workflow runs each day, and how many failed", yLabel = "runs per day", xLabel = "Day (UTC)", unit = "runs")
+    }
+
+    val prDaily = prs.objs("daily")
+    if (prDaily.isNotEmpty()) Panel("PRs opened and merged per day", span, id = "github-pr-daily") {
+        LineChart(listOf("Opened" to prDaily.map { it.num("opened") ?: 0.0 }, "Merged" to prDaily.map { it.num("merged") ?: 0.0 }), prDaily.map { it.str("day").orEmpty() }, listOf(J.violet, J.green),
+            title = "Pull requests opened and merged each day", yLabel = "PRs per day", xLabel = "Day (UTC)", unit = "PRs")
+    }
+
+    val drifted = board.objs("drift")
+    Panel("Board drift" + if (drifted.isNotEmpty()) " · ${drifted.size}" else "", span, id = "github-drift") {
+        Github.down(board)?.let { Muted(it); return@Panel }
+        if (drifted.isEmpty()) Muted("Every card sits where its PR and issue say.")
+        drifted.take(20).forEach { d -> StatusRow("warn", "#${d.num("number")?.toInt()} ${d.str("title").orEmpty()}", "${d.str("column")} → ${d.str("should")} · ${d.str("why").orEmpty()}", d.str("url")) }
+        if (drifted.isNotEmpty()) ActionButton("Sync the board", running("gh-board-sync", "all")) { syncBoard() }
+        Muted("Cards whose Status disagrees with their PR or issue. Jarvis syncs them on its own every hour.")
+    }
+
+    Panel("Aging cards", id = "github-aging") {
+        Github.down(board)?.let { Muted(it); return@Panel }
+        val aging = board.objs("aging")
+        if (aging.isEmpty()) Muted("Nothing has sat in Dev, QA or Stg for more than a week.")
+        aging.take(15).forEach { a ->
+            val days = a.num("days") ?: 0.0
+            StatusRow(if (days > 14) "alert" else if (days > 7) "warn" else "info", "#${a.num("number")?.toInt()} ${a.str("title").orEmpty()}", "${a.str("column").orEmpty()} · ${fmt(days)} d", a.str("url"))
+        }
+    }
+
+    val through = board.objs("throughput")
+    Panel("Throughput per week" + (board.num("cycleMedD")?.let { " · cycle ${fmt(it)} d" } ?: ""), id = "github-throughput") {
+        if (through.isEmpty()) { Muted("Nothing reached Done in range."); return@Panel }
+        BarChart(through.map { it.num("done") ?: 0.0 }, through.map { it.str("week").orEmpty() }, J.green, 80, title = "Cards that reached Done", yLabel = "ISO week", unit = "cards done", legend = "Cards that reached Done")
+    }
+
+    Panel("Sub-issues done", id = "github-subissues") {
+        val sub = issues.obj("subIssues")
+        val total = sub.num("total") ?: 0.0
+        if (sub == null || total <= 0) { Muted(Github.down(issues) ?: "No sub-issues yet."); return@Panel }
+        Ring(((sub.num("done") ?: 0.0) / total * 100).let { Math.round(it).toDouble() }, "${fmt(sub.num("done"))} of ${fmt(total)}", 110)
+        Muted("Across ${fmt(sub.num("parents"))} parent tickets.")
+    }
+
+    Panel("Oldest open issues", id = "github-oldest") {
+        Github.down(issues)?.let { Muted(it); return@Panel }
+        val oldest = issues.objs("oldest")
+        if (oldest.isEmpty()) Muted("No open issues.")
+        oldest.take(Github.DRILL_ROWS).forEach { o -> StatusRow(if ((o.num("days") ?: 0.0) > 30) "warn" else "info", "#${o.num("number")?.toInt()} ${o.str("title").orEmpty()}", Github.days(o.num("days")) + " open", o.str("url")) }
+    }
+
+    Panel("Ahead of and behind main", id = "github-ahead") {
+        Github.down(branches)?.let { Muted(it); return@Panel }
+        val ahead = branches.objs("ahead")
+        if (ahead.isEmpty()) Muted("No open branches ahead of main.")
+        ahead.take(15).forEach { b ->
+            KeyRow(b.str("name").orEmpty(), "+${fmt(b.num("ahead"))} −${fmt(b.num("behind"))} · ${fmt(b.num("days"))} d" + (b.num("pr")?.let { " · PR #${it.toInt()}" } ?: ""),
+                if ((b.num("behind") ?: 0.0) > 50) J.pink else if ((b.num("behind") ?: 0.0) > 10) J.amber else J.muted, "${Github.REPO_URL}/tree/${b.str("name").orEmpty()}")
+        }
+    }
+
+    val worktrees = branches.objs("worktrees")
+    Panel("Worktrees" + if (worktrees.isNotEmpty()) " · ${worktrees.size}" else "", span, id = "github-worktrees") {
+        Github.down(branches)?.let { Muted(it); return@Panel }
+        if (worktrees.isEmpty()) Muted("No worktrees reported.")
+        worktrees.forEach { w ->
+            val path = w.str("path").orEmpty()
+            val dir = path.substringAfterLast('/')
+            val merged = w.str("prState") == "merged"
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(w.str("branch") ?: dir, fontSize = 13.sp, color = if (w.bool("alive") == true) J.green else J.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Muted(listOfNotNull(path.split('/').takeLast(2).joinToString("/"), w.str("ticket")?.let { "#$it" }, w.num("pr")?.let { "PR #${it.toInt()} ${w.str("prState") ?: "open"}" },
+                        if (w.bool("alive") == true) "chat alive" else "chat dead", if (w.bool("dirty") == true) "uncommitted" else "clean").joinToString(" · "))
+                }
+                if (merged && w.bool("alive") != true && w.bool("dirty") != true) TextButton({ ghAct("gh-remove-worktree", dir, JsonPrimitive(path), askFor("gh-remove-worktree", dir, null), mapOf("dir" to JsonPrimitive(dir))) },
+                    enabled = !running("gh-remove-worktree", dir)) { Text("Remove", color = J.pink, fontSize = 13.sp) }
+            }
+            if (merged && w.bool("alive") != true && w.bool("dirty") == true) Muted("Has uncommitted files: remove it by hand.")
+        }
+        Muted("Remove queues git worktree remove for the Mac uploader, which runs it within 5 minutes; it never forces, so uncommitted files stay.")
+    }
+
+    Panel("Latest deploys", id = "github-deploy-last") {
+        Github.down(deploys)?.let { Muted(it); return@Panel }
+        val last = deploys.objs("last")
+        if (last.isEmpty()) Muted("No deploys yet.")
+        last.take(10).forEach { d -> StatusRow(if (d.str("conclusion") == "success") "good" else if (d.str("conclusion") == null) "info" else "alert", d.str("name").orEmpty(),
+            listOfNotNull(d.str("conclusion") ?: "running", ago(d.str("at")), d.str("sha")?.take(7)).joinToString(" · "), d.str("url")) }
+    }
+
+    Panel("Environments", id = "github-envs") {
+        Github.down(deploys)?.let { Muted(it); return@Panel }
+        val envs = deploys.objs("environments")
+        if (envs.isEmpty()) Muted("No environments.")
+        envs.forEach { e ->
+            val state = e.str("state")
+            KeyRow(e.str("name").orEmpty(), listOfNotNull(state ?: "—", ago(e.str("at"))).joinToString(" · "), when (state) { "success", "active" -> J.green; "failure", "error" -> J.pink; else -> J.muted })
+        }
+    }
+
+    val agentDaily = agents.objs("daily")
+    if (agentDaily.isNotEmpty()) Panel("Agent hours per day", span, id = "github-agents-daily") {
+        LineChart(listOf("Agent hours" to agentDaily.map { Math.round((it.num("hours") ?: 0.0) * 10) / 10.0 }, "Tickets" to agentDaily.map { it.num("tickets") ?: 0.0 }), agentDaily.map { it.str("day").orEmpty() },
+            listOf(J.amber, J.cyan), title = "Agent hours and tickets worked each day", yLabel = "hours or tickets", xLabel = "Day (UTC)")
+    }
+
+    Panel("Open chats", id = "github-agents-open") {
+        val open = agents.objs("open")
+        if (open.isEmpty()) Muted(if (agents == null) "No agent work logged yet." else "No chat is working right now.")
+        open.forEach { o -> StatusRow("info", "#${o.str("ticket") ?: fmt(o.num("ticket"))} ${o.str("title").orEmpty()}", "working since " + (ago(o.str("since")) ?: "—")) }
     }
 
     Deck(s, vm, span, { agent = it }, ::ask) { syncBoard() }
