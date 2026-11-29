@@ -133,6 +133,7 @@ class MainActivity : FragmentActivity() {
             override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
                 locked = false
                 leftAt = System.currentTimeMillis()
+                vm.refreshIfStale()
             }
         }).authenticate(info)
     }
