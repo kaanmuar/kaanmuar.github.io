@@ -75,6 +75,7 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import com.carlosandmunoz.jarvis.data.bool
@@ -171,7 +172,7 @@ suspend fun androidx.compose.ui.input.pointer.PointerInputScope.detectArmHold(
 @Composable
 fun FoldAllButton() {
     val open = !Folds.any()
-    IconButton(onClick = { Folds.all(open) }, modifier = Modifier.size(36.dp)) {
+    IconButton(onClick = { Folds.all(open) }, modifier = Modifier.size(48.dp).semantics { testTag = "briefing_fold_all" }) {
         Icon(if (open) Icons.Filled.UnfoldLess else Icons.Filled.UnfoldMore, if (open) "Collapse all" else "Expand all", tint = J.cyan, modifier = Modifier.size(20.dp))
     }
 }
@@ -901,9 +902,16 @@ fun Heatmap(grid: List<List<Double>>, peak: String?, title: String = "When peopl
 
 @Composable
 fun ActionButton(label: String, running: Boolean, onClick: () -> Unit) {
-    OutlinedButton(onClick = onClick, enabled = !running, modifier = Modifier.tilt(5f), shape = RoundedCornerShape(10.dp),
+    OutlinedButton(
+        onClick = onClick,
+        enabled = !running,
+        modifier = Modifier.tilt(5f).heightIn(min = 48.dp).semantics {
+            contentDescription = if (running) "$label, in progress" else label
+        },
+        shape = RoundedCornerShape(10.dp),
         border = BorderStroke(1.dp, Brush.linearGradient(listOf(J.cyan.copy(alpha = 0.8f), J.line))),
-        colors = ButtonDefaults.outlinedButtonColors(containerColor = J.cyan.copy(alpha = 0.08f), contentColor = J.text)) {
+        colors = ButtonDefaults.outlinedButtonColors(containerColor = J.cyan.copy(alpha = 0.08f), contentColor = J.text)
+    ) {
         Text(if (running) "$label…" else label, fontFamily = Mono, fontSize = 12.sp)
     }
 }

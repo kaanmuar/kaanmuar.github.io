@@ -77,6 +77,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -381,8 +387,18 @@ private fun Dock(tab: Tab, pick: (Tab) -> Unit) {
             Tab.entries.forEach { t ->
                 val on = t == tab
                 val lift by animateFloatAsState(if (on) 1f else 0f, spring(0.5f, Spring.StiffnessLow), label = "lift")
-                Column(Modifier.weight(1f).fillMaxSize().clickable(remember { MutableInteractionSource() }, null) { pick(t) }.graphicsLayer { translationY = -3.dp.toPx() * lift; scaleX = 1f + 0.12f * lift; scaleY = 1f + 0.12f * lift },
-                    verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
+                Column(
+                    Modifier.weight(1f).fillMaxSize()
+                        .semantics(mergeDescendants = true) {
+                            role = Role.Tab
+                            selected = on
+                            contentDescription = "${t.label}, tab"
+                            testTag = "tab_${t.name}"
+                        }
+                        .clickable(remember { MutableInteractionSource() }, null, role = Role.Tab, onClickLabel = t.label) { pick(t) }
+                        .graphicsLayer { translationY = -3.dp.toPx() * lift; scaleX = 1f + 0.12f * lift; scaleY = 1f + 0.12f * lift },
+                    verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally
+                ) {
                     TabMark(t, on)
                 }
             }
@@ -407,8 +423,18 @@ private fun Rail(tab: Tab, pick: (Tab) -> Unit) {
             Tab.entries.forEach { t ->
                 val on = t == tab
                 val lift by animateFloatAsState(if (on) 1f else 0f, spring(0.5f, Spring.StiffnessLow), label = "lift")
-                Column(Modifier.weight(1f).fillMaxWidth().clickable(remember { MutableInteractionSource() }, null) { pick(t) }.graphicsLayer { translationX = 3.dp.toPx() * lift; scaleX = 1f + 0.12f * lift; scaleY = 1f + 0.12f * lift },
-                    verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
+                Column(
+                    Modifier.weight(1f).fillMaxWidth()
+                        .semantics(mergeDescendants = true) {
+                            role = Role.Tab
+                            selected = on
+                            contentDescription = "${t.label}, tab"
+                            testTag = "tab_${t.name}"
+                        }
+                        .clickable(remember { MutableInteractionSource() }, null, role = Role.Tab, onClickLabel = t.label) { pick(t) }
+                        .graphicsLayer { translationX = 3.dp.toPx() * lift; scaleX = 1f + 0.12f * lift; scaleY = 1f + 0.12f * lift },
+                    verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally
+                ) {
                     TabMark(t, on)
                 }
             }
@@ -418,7 +444,7 @@ private fun Rail(tab: Tab, pick: (Tab) -> Unit) {
 
 @Composable
 private fun TabMark(t: Tab, on: Boolean) {
-    Icon(ICONS.getValue(t), null, tint = if (on) J.cyan else J.muted, modifier = Modifier.size(22.dp))
+    Icon(ICONS.getValue(t), t.label, tint = if (on) J.cyan else J.muted, modifier = Modifier.size(22.dp))
     Text(t.label, fontSize = 10.sp, fontFamily = Mono, color = if (on) J.text else J.dim)
 }
 

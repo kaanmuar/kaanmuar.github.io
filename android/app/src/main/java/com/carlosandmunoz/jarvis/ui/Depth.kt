@@ -24,8 +24,15 @@ import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTag
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.Text
@@ -241,12 +248,20 @@ fun GlassChip(label: String, selected: Boolean, onClick: () -> Unit) {
     Box(
         Modifier
             .tilt(5f)
+            .heightIn(min = 48.dp)
+            .semantics {
+                role = Role.Tab
+                this.selected = selected
+                contentDescription = label
+                testTag = "chip_${label}"
+            }
             .drawBehind { if (glow > 0f) drawRoundRect(J.cyan.copy(alpha = 0.22f * glow), Offset(-3f, -3f), Size(size.width + 6f, size.height + 6f), CornerRadius(14.dp.toPx())) }
             .clip(RoundedCornerShape(10.dp))
             .background(Brush.verticalGradient(listOf(J.cyan.copy(alpha = 0.06f + 0.18f * glow), J.cyan.copy(alpha = 0.02f + 0.06f * glow))))
             .border(1.dp, border, RoundedCornerShape(10.dp))
-            .clickable(remember { MutableInteractionSource() }, null, onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 8.dp)
+            .clickable(remember { MutableInteractionSource() }, null, role = Role.Tab, onClickLabel = label, onClick = onClick)
+            .padding(horizontal = 14.dp, vertical = 8.dp),
+        contentAlignment = Alignment.Center
     ) {
         Text(label, color = if (selected) J.text else J.muted, fontFamily = Mono, fontSize = 12.sp, fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal)
     }
