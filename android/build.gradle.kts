@@ -50,6 +50,11 @@ allprojects {
                 useVersion("20260719")
             } else if (requested.group == "commons-io" && requested.name == "commons-io") {
                 useVersion("2.14.0")
+            } else if (requested.group == "com.squareup.wire" &&
+                (requested.name == "wire-runtime" || requested.name == "wire-runtime-jvm")
+            ) {
+                // Macrobenchmark / Baseline Profile lockfile (#4529); OSV GHSA-7xpr / 9rm7 / pwf9 fixed in 6.4.5.
+                useVersion("6.4.5")
             }
         }
     }
