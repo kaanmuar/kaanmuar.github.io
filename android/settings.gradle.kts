@@ -23,4 +23,4 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "Jarvis"
-include(":app", ":wear", ":detekt-rules")
+include(":app", ":wear", ":detekt-rules", ":baselineprofile")
