@@ -205,8 +205,8 @@ fun BriefSheet(item: JsonObject, s: UiState, vm: JarvisViewModel, open: (String)
 
 /** A briefing line that opens its sheet; snoozed and dismissed lines show dimmed. */
 @Composable
-fun BriefRow(b: JsonObject, dim: Boolean = false, onClick: () -> Unit) {
-    Row(Modifier.fillMaxWidth().alpha(if (dim) 0.55f else 1f).clickable(onClickLabel = "Open details", onClick = onClick).padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+fun BriefRow(b: JsonObject, modifier: Modifier = Modifier, dim: Boolean = false, onClick: () -> Unit) {
+    Row(modifier.fillMaxWidth().alpha(if (dim) 0.55f else 1f).clickable(onClickLabel = "Open details", onClick = onClick).padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.weight(1f)) { StatusRow(b.str("level"), b.str("text") ?: "", b.str("product")?.let { p -> CHIPS.toMap()[p] ?: TABS[p] ?: p.replaceFirstChar { it.uppercase() } }) }
         Text("›", color = J.dim, fontSize = 20.sp, modifier = Modifier.padding(start = 8.dp))
     }
