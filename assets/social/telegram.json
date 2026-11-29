@@ -188,6 +188,28 @@
     "checked": "2026-11-28T05:01:17.847Z"
    }
   ],
+  "auto-2026-10-26/06-u-montessori-edu-co": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "160",
+    "at": "2026-11-29T02:44:02.819Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/160",
+    "checked": "2026-11-29T02:44:07.376Z"
+   }
+  ],
+  "auto-2026-10-26/07-u-cgb-edu-co": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "163",
+    "at": "2026-11-29T02:44:16.740Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/163",
+    "checked": "2026-11-29T02:44:21.519Z"
+   }
+  ],
   "auto-2026-11-03/02-u-iteso-mx": [
    {
     "channel": "telegram",
@@ -582,6 +604,17 @@
     "result": "sent",
     "url": "https://t.me/qalab_live/143",
     "checked": "2026-11-27T00:20:36.217Z"
+   }
+  ],
+  "auto-2026-11-19/41-u-ancasta-com": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "161",
+    "at": "2026-11-29T02:44:07.376Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/161",
+    "checked": "2026-11-29T02:44:12.094Z"
    }
   ],
   "auto-2026-11-20/01-u-artedentalmvd-com": [
@@ -1338,6 +1371,17 @@
     "result": "sent",
     "url": "https://t.me/qalab_live/155",
     "checked": "2026-11-28T05:01:27.274Z"
+   }
+  ],
+  "runs-100/15-lemonde": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "162",
+    "at": "2026-11-29T02:44:12.094Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/162",
+    "checked": "2026-11-29T02:44:16.740Z"
    }
   ],
   "runs-2026-10/01-govuk": [
