@@ -173,9 +173,19 @@ function analyze(scout, stats, prior, now) {
 			reason:
 				'Do not decrypt or copy Cursor/Chrome Cookies DB into the agent; use storageState vault or CDP harvest (#4523).',
 		});
+		exceptions.push({
+			id: 'discovery-not-trending',
+			reason:
+				'Discovery uses problem/workflow phrases (staging, broken links, CWV, a11y) in regional languages; trending hashtags stay a capped sidecar (#4542 / #3814).',
+		});
 		knowledge.push({
 			key: 'engagement:mac-session-vault',
 			text: 'Mac browser sessions: vault first (session-status / snapshot / restore-sessions), harvest --cdp for decrypted cookies, never Chrome SQLite fights; 429 → hold 12h, no login-spam (#4523).',
+			at,
+		});
+		knowledge.push({
+			key: 'engagement:discovery-lanes',
+			text: 'Mac/Mastodon discovery: 12-query lanes (4 EN core / 5 regional / 3 wildcard), packs rotate APAC→Europe→LatAm→…; topics include Staging/Broken/Visual/Shipping in 17 langs (#4542).',
 			at,
 		});
 		odds.push({
@@ -189,15 +199,13 @@ function analyze(scout, stats, prior, now) {
 				text: fresh + ' fresh / ' + drafted + ' drafted at ' + at.slice(0, 16),
 				at,
 			});
-		(s.needs || [])
-			.slice(0, 3)
-			.forEach((need) =>
-				questions.push({
-					id: 'engagement:need:' + text(need, 40).replace(/\W+/g, '_'),
-					text: text(need, 200),
-					why: 'meta-scout need',
-				})
-			);
+		(s.needs || []).slice(0, 3).forEach((need) =>
+			questions.push({
+				id: 'engagement:need:' + text(need, 40).replace(/\W+/g, '_'),
+				text: text(need, 200),
+				why: 'meta-scout need',
+			})
+		);
 		if (drafted > 5)
 			questions.push({
 				id: 'engagement:backlog',

@@ -431,6 +431,14 @@ const GENERAL = [
 	'Google Search Console',
 	'QA engineer',
 	'Lighthouse performance',
+	// Live/staging URL moments (#4542)
+	'staging link',
+	'preview deploy',
+	'broken link 404',
+	'visual regression',
+	'hydration error',
+	'bug bash',
+	'smoke test release',
 	// Next to our field and rising (#3814)
 	'ChatGPT search',
 	'vibe coding',

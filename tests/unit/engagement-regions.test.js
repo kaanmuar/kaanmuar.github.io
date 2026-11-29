@@ -29,3 +29,25 @@ test('discovery budget respects pack pool', () => {
 	assert.ok(topics.some((t) => t.lang === 'ru' || t.lang === 'uk'));
 	assert.ok(E.settings(null).discoveryPack === 'auto');
 });
+
+test('default slot is laned: core English, regional, and non-English wildcards (#4542)', () => {
+	const topics = R.discoveryForRun(NOW, null, { discoveryPack: 'latam' });
+	assert.equal(topics.length, E.DISCOVERY_BUDGET);
+	assert.ok(
+		topics.some(
+			(t) =>
+				t.lang === 'en' && ['Testing', 'Accessibility', 'SEO', 'Performance', 'Staging', 'Broken'].includes(t.topic)
+		)
+	);
+	assert.ok(topics.some((t) => t.lang === 'es' || t.lang === 'pt'));
+	assert.ok(topics.every((t) => t.pack === 'latam'));
+	assert.ok(topics.some((t) => /staging|enlace|link|roto|quebrado|accesib|teste/i.test(t.q)));
+});
+
+test('new URL-review topics score and discover in multiple languages (#4542)', () => {
+	assert.ok(E.TOPICS.Staging && E.TOPICS.Broken && E.TOPICS.Visual && E.TOPICS.Shipping);
+	assert.ok(E.DISCOVERY.some((d) => d.topic === 'Staging' && d.lang === 'ja'));
+	assert.ok(E.DISCOVERY.some((d) => d.topic === 'Broken' && d.lang === 'es'));
+	const hits = E.relevance('Can someone test this staging link before we ship? Preview deploy is up.');
+	assert.ok(hits.topics.includes('Staging'), 'Staging keywords match live URL asks');
+});

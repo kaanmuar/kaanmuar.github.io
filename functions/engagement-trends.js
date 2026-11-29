@@ -63,6 +63,12 @@ const ADJACENT = [
 	'page experience',
 	'site migration',
 	'broken links?',
+	// URL-review adjacent (#4542): people sharing live/staging URLs and ship pain.
+	'preview (?:url|link|deploy)',
+	'staging (?:url|link)',
+	'lighthouse score',
+	'hydration error',
+	'bug bash',
 ];
 
 // Tags a reply never carries, or that point at news we stay out of (as SENSITIVE in engagement.js, but for a tag, which has no word breaks).
@@ -88,6 +94,10 @@ const EVERGREEN = {
 	Analytics: ['GA4', 'Analytics'],
 	Security: ['WebSecurity', 'InfoSec'],
 	Privacy: ['Privacy', 'GDPR'],
+	Staging: ['WebDev', 'QA'],
+	Broken: ['WebDev', 'Bug'],
+	Visual: ['Frontend', 'CSS'],
+	Shipping: ['DevOps', 'BuildInPublic'],
 	Procurement: [],
 	Trends: ['WebDev', 'TechTwitter'],
 };
