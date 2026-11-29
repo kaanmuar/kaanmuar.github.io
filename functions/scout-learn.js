@@ -188,6 +188,22 @@ function analyze(scout, stats, prior, now) {
 			text: 'Mac/Mastodon discovery: 12-query lanes (4 EN core / 5 regional / 3 wildcard), packs rotate APAC→Europe→LatAm→…; topics include Staging/Broken/Visual/Shipping in 17 langs (#4542).',
 			at,
 		});
+		// Gemini consult 2026-11-29 (#4561): phased live, never global flip; pulse KPIs.
+		knowledge.push({
+			key: 'engagement:live-rollout',
+			text: 'Do not flip global live blindly. API-first (Bluesky/Mastodon/YouTube) at ~30% caps, then X/Reddit canary, then Meta/TikTok one-per-week at low caps. Keep replies human-gated. No catch-up bursts after Mac sleep (#4561).',
+			at,
+		});
+		knowledge.push({
+			key: 'engagement:pulse',
+			text: 'Engagement pulse (#4561): green≤35m scout/Mac, yellow 36–90m, red>90m in 07–22 Bogotá; action success≥95% green; approval expiry<15% green; caps 20–85% green. Jarvis Engagement + Ask read pulse.',
+			at,
+		});
+		if (!s.paused && s.live === false) {
+			lessons.push('Mode is dry run: likes/reposts/follows logged only; approved replies still post.');
+		} else if (!s.paused && s.live === true) {
+			lessons.push('Mode is live: likes/reposts/follows go out within caps; replies still need approval.');
+		}
 		odds.push({
 			id: 'draft-worth',
 			p: drafted ? Math.min(0.8, 0.3 + drafted * 0.05) : 0.2,

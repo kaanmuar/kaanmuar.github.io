@@ -953,7 +953,7 @@
    {
     "key": "telegram_bbbbbbbbbbbbbbbbbbbb",
     "network": "telegram",
-    "name": "Автотесты и QA",
+    "name": "\u0410\u0432\u0442\u043e\u0442\u0435\u0441\u0442\u044b \u0438 QA",
     "id": "qa_automation_ru",
     "url": "https://t.me/qa_automation_ru",
     "kind": "channel",
@@ -1046,7 +1046,7 @@
     "id": "x:metrodebogota",
     "network": "x",
     "handle": "metrodebogota",
-    "name": "Metro de Bogotá",
+    "name": "Metro de Bogot\u00e1",
     "kind": "related",
     "status": "suggested",
     "scopes": [
@@ -1062,7 +1062,7 @@
     "id": "bluesky:movilidad.bsky.social",
     "network": "bluesky",
     "handle": "movilidad.bsky.social",
-    "name": "Movilidad Bogotá",
+    "name": "Movilidad Bogot\u00e1",
     "kind": "related",
     "status": "suggested",
     "scopes": [
@@ -1078,7 +1078,7 @@
     "id": "x:bogotaet",
     "network": "x",
     "handle": "BogotaET",
-    "name": "El Tiempo Bogotá",
+    "name": "El Tiempo Bogot\u00e1",
     "kind": "related",
     "status": "suggested",
     "scopes": [
@@ -1145,7 +1145,7 @@
     "network": "bluesky",
     "kind": "tags",
     "status": "posted",
-    "draft": "@metrodebogota.bsky.social ya salió la revisión QA pública de tu sitio: https://qalabreview.com/es/metrodebogota.gov.co cc @movilidad.bsky.social",
+    "draft": "@metrodebogota.bsky.social ya sali\u00f3 la revisi\u00f3n QA p\u00fablica de tu sitio: https://qalabreview.com/es/metrodebogota.gov.co cc @movilidad.bsky.social",
     "url": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3xyz",
     "post": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3abc",
     "error": "",
@@ -1158,7 +1158,7 @@
     "network": "mastodon",
     "kind": "reply",
     "status": "failed",
-    "draft": "@metrodebogota.bsky.social ya salió la revisión QA pública de tu sitio: https://qalabreview.com/es/metrodebogota.gov.co cc @movilidad.bsky.social",
+    "draft": "@metrodebogota.bsky.social ya sali\u00f3 la revisi\u00f3n QA p\u00fablica de tu sitio: https://qalabreview.com/es/metrodebogota.gov.co cc @movilidad.bsky.social",
     "url": "",
     "post": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3abc",
     "error": "422 rate limited",
@@ -1171,7 +1171,7 @@
     "network": "instagram",
     "kind": "tags",
     "status": "approved",
-    "draft": "@metrodebogota.bsky.social ya salió la revisión QA pública de tu sitio: https://qalabreview.com/es/metrodebogota.gov.co cc @movilidad.bsky.social",
+    "draft": "@metrodebogota.bsky.social ya sali\u00f3 la revisi\u00f3n QA p\u00fablica de tu sitio: https://qalabreview.com/es/metrodebogota.gov.co cc @movilidad.bsky.social",
     "url": "",
     "post": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3abc",
     "error": "",
@@ -1183,5 +1183,42 @@
   "week": {
    "bluesky": 1
   }
+ },
+ "pulse": {
+  "ok": true,
+  "level": "yellow",
+  "label": "degraded",
+  "mode": "dry",
+  "at": "2026-11-29T18:00:00.000Z",
+  "kpis": [
+   {
+    "id": "mode",
+    "label": "Mode",
+    "level": "yellow",
+    "value": "dry run",
+    "detail": "likes logged only"
+   },
+   {
+    "id": "scout",
+    "label": "Scout heartbeat",
+    "level": "green",
+    "value": "15m ago",
+    "detail": "ok"
+   },
+   {
+    "id": "mac",
+    "label": "Mac agent",
+    "level": "yellow",
+    "value": "3/8 signed in",
+    "detail": "Instagram, Threads signed out"
+   }
+  ],
+  "signedOut": [
+   "instagram",
+   "threads"
+  ],
+  "needs": [
+   "Mac agent: Signed out: Instagram, Threads"
+  ]
  }
 }

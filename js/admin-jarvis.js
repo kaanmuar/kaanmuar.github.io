@@ -2888,7 +2888,13 @@ export function mountJarvis({
 		}
 		const windowBars = bars(
 			CY_RANGES.map(([k, label]) => ({ label, value: (mp.ranges[k] || {}).total || 0 })),
-			{ title: 'Cited events by window', yLabel: 'Cited events', unit: 'events', legend: 'GDELT citations', color: '#FF4D8D' }
+			{
+				title: 'Cited events by window',
+				yLabel: 'Cited events',
+				unit: 'events',
+				legend: 'GDELT citations',
+				color: '#FF4D8D',
+			}
 		);
 		const countryBars = bars(
 			cur.countries.slice(0, 8).map((x) => ({ label: `${names[x.cc] || x.cc} ${x.cc}`, value: x.count })),
@@ -8415,6 +8421,21 @@ export function mountJarvis({
 				joins.log,
 				'No join yet. The Mac finds groups with its topic searches and joins the best ones once live.'
 			);
+		const pulse = g.pulse || null;
+		const pulseChip = (level) => (level === 'green' ? 'c-fast' : level === 'red' ? 'c-slow' : 'c-average');
+		const pulseBody = pulse
+			? `<p class="jv-chips"><span class="jv-chip ${pulseChip(pulse.level)}">${esc(pulse.label || pulse.level)}</span><span class="jv-chip">${esc(pulse.mode || (g.live ? 'live' : 'dry'))}</span>${(pulse.signedOut || []).length ? `<span class="jv-chip c-slow">signed out: ${esc(pulse.signedOut.join(', '))}</span>` : ''}</p>` +
+				stats(
+					(pulse.kpis || []).map((k) => ({
+						label: k.label,
+						value: k.value,
+						alert: k.level === 'red' || k.level === 'yellow',
+					}))
+				) +
+				((pulse.needs || []).length
+					? `<ul class="jv-facts">${pulse.needs.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>`
+					: '<p class="jv-empty">Pulse is clear.</p>')
+			: '<p class="jv-empty">Pulse appears after the engagement snapshot loads.</p>';
 		const tg = g.telegram || {};
 		const tgInv = tg.invites || {};
 		const tgBot = tg.botAdd || {};
@@ -8584,9 +8605,10 @@ export function mountJarvis({
 				{ label: 'Scout', value: g.paused ? 'paused' : last ? when(last.at) : 'never', alert: g.paused || g.stale },
 			]) +
 			`<div class="jv-grid">${briefPanel('engagement')}
+            ${panel('engagement-pulse', `System pulse${pulse ? ' · ' + (pulse.label || pulse.level) : ''}`, pulseBody, { wide: true, data: (pulse && pulse.kpis) || [], note: 'Green / yellow / red across mode, scout and Mac heartbeats, Reddit sync, action success, approval queue and daily caps (#4561). Dry run logs likes/reposts/follows; approved replies still post. Do not flip Go live on every network at once — API nets first.' })}
             ${panel('engagement-waiting', `Replies waiting for you${g.waiting.length ? ' · ' + g.waiting.length : ''}`, waitingBody, { wide: true, data: g.waiting.map((d) => ({ network: d.network, url: d.url, author: who(d), score: d.score, draft: d.actions.reply.draft, expires: d.actions.reply.expiresAt })), note: "Approve tells Jarvis to send a field reply (never a clipboard paste). Trend drafts (scout-drafts.json, #3814) use Save (no post): the decision is stored and nothing goes to any network. Your edit goes when you changed the text. A draft in a language other than English shows Gemini's English translation under it (#2630). Field drafts expire 6 hours after the scout found the post, or a day for an answer to a comment on our reply. No draft is made in a conversation we already answered; on Bluesky, Mastodon and YouTube the poster also checks the post itself before it sends, and comments on our replies, posts and clips there come back here to like and answer. An approved field reply posts at once on Bluesky, Mastodon and YouTube (in a dry run too); on X, LinkedIn, Meta and TikTok it waits for the Mac's browser agent (#1991). A profile-campaign message with no fresh post goes under their latest post of the last year (#3461)." })}
             ${panel('engagement-meta-scout', 'Meta scout', metaBody, { wide: true, data: meta ? [meta] : [], note: 'Umbrella run (#3613): cloud scout plus Mac, Reddit, owner-tags and student passes, stored in engagement_meta_runs. Learning (#4237) keeps scoped lessons, odds and questions for Carlos.' })}
-            ${panel('engagement-status', 'Scout', statusBody, { wide: true, data: g.runs, note: 'Every 30 minutes. Pause stops every planned action, draft, reply and push at once; the scout keeps reading so the reports stay whole. In a dry run, planned likes, reposts and follows are only logged; Go live carries them out.' })}
+            ${panel('engagement-status', 'Scout', statusBody, { wide: true, data: g.runs, note: 'Every 30 minutes. Pause stops every planned action, draft, reply and push at once; the scout keeps reading so the reports stay whole. In a dry run, planned likes, reposts and follows are only logged; Go live carries them out. Gemini (#4561): enable API networks first, then browser canaries — never all at once.' })}
             ${panel('engagement-accounts', 'Accounts', accountsBody, { wide: true, data: accounts, note: "The poster acts as these accounts. Connect signs in on the network's own page and comes back here; Mastodon is marked as a bot when it connects." })}
             ${panel('engagement-joins', 'Joins', joinsBody, { wide: true, data: joins.log, note: 'Telegram channels and groups and subreddits in our field, found by topic searches in any language. One join a day for the first two weeks after the first live join, two in the third, then the daily cap in Settings. Telegram rows show bot-add outcome after join (#4468).' })}
             ${panel('engagement-telegram', 'Telegram growth', telegramBody, { wide: true, data: tg.flags || [], note: 'Soft-invites from live-report t.me handles into our discussion group (#4467/#4481), and adding @qalab_live_bot after field joins (#4468). Quality flags and advance come from the engagement scout and Mac delivery.' })}
@@ -9841,8 +9863,7 @@ export function mountJarvis({
 			'What should I do first about critical cyber threats, pending delistings and exposed customers?',
 			'Summarize the last 24 hours of attack traffic and the cyber headlines.',
 		];
-		out.cyber =
-			`<div class="jv-grid">${briefPanel('cyber')}${cyberMapPanel()}${threatsPanel()}${exposurePanel()}
+		out.cyber = `<div class="jv-grid">${briefPanel('cyber')}${cyberMapPanel()}${threatsPanel()}${exposurePanel()}
             ${panel(
 							'cyber-actions',
 							'Actions',
