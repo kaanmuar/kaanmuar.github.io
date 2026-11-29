@@ -108,12 +108,12 @@ private fun DrawScope.solid(points: List<V3>, edges: List<Pair<Int, Int>>, cente
 
 /** The page behind every screen: grid lines, drifting glow pools, slow 3D wireframes and the scan line of the web Jarvis. */
 @Composable
-fun Backdrop(content: @Composable BoxScope.() -> Unit) {
+fun Backdrop(modifier: Modifier = Modifier, content: @Composable BoxScope.() -> Unit) {
     val t = rememberInfiniteTransition(label = "backdrop")
     val drift by t.animateFloat(0f, 1f, infiniteRepeatable(tween(16000, easing = FastOutSlowInEasing), RepeatMode.Reverse), label = "drift")
     val spin by t.animateFloat(0f, (2 * Math.PI).toFloat(), infiniteRepeatable(tween(36000, easing = LinearEasing)), label = "spin")
     val scan by t.animateFloat(-0.2f, 1.2f, infiniteRepeatable(tween(9000, easing = LinearEasing)), label = "scan")
-    Box(Modifier.fillMaxSize().background(J.bg)) {
+    Box(modifier.fillMaxSize().background(J.bg)) {
         Canvas(Modifier.fillMaxSize().blur(48.dp)) {
             val w = size.width; val h = size.height
             fun pool(c: Color, x: Float, y: Float, r: Float) = drawCircle(Brush.radialGradient(listOf(c, Color.Transparent), Offset(x, y), r), r, Offset(x, y))
@@ -327,11 +327,11 @@ fun GlowBar(fraction: Float, color: Color = J.cyan, modifier: Modifier = Modifie
 
 /** Range and product selector: glass pill that lights up when picked. */
 @Composable
-fun GlassChip(label: String, selected: Boolean, onClick: () -> Unit) {
+fun GlassChip(label: String, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
     val border by animateColorAsState(if (selected) J.cyan else J.line, tween(250), label = "chip")
     val glow by animateFloatAsState(if (selected) 1f else 0f, tween(300), label = "chipGlow")
     Box(
-        Modifier
+        modifier
             .tilt(5f)
             .heightIn(min = 48.dp)
             .semantics {

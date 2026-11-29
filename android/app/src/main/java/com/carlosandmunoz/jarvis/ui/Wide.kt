@@ -415,11 +415,11 @@ class Empties { val items = mutableListOf<Pair<String, String>>(); fun add(title
  * so nothing sits on the hinge; elsewhere the list takes about a third.
  */
 @Composable
-fun ListDetail(list: @Composable ColumnScope.() -> Unit, detail: @Composable ColumnScope.() -> Unit) {
+fun ListDetail(modifier: Modifier = Modifier, list: @Composable ColumnScope.() -> Unit, detail: @Composable ColumnScope.() -> Unit) {
     val hinge = LocalForm.current.hinge?.takeIf { it.vertical }
     val density = LocalDensity.current
     var left by remember { mutableFloatStateOf(0f) }
-    BoxWithConstraints(Modifier.layoutId(WIDE).fillMaxWidth().onGloballyPositioned { left = with(density) { it.positionInWindow().x.toDp().value } }) {
+    BoxWithConstraints(modifier.layoutId(WIDE).fillMaxWidth().onGloballyPositioned { left = with(density) { it.positionInWindow().x.toDp().value } }) {
         val total = maxWidth.value
         val split = hinge?.let { it.left - left }?.takeIf { it in 220f..(total - 280f) }
         val listW = split ?: minOf(300f, total * 0.36f)

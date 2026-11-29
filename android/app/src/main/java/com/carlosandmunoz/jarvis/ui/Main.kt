@@ -174,7 +174,7 @@ fun SignInScreen(s: UiState, vm: JarvisViewModel) {
     var code by remember { mutableStateOf("") }
     OffTheFold {
     Box(Modifier.fillMaxSize().imePadding().padding(20.dp), contentAlignment = Alignment.Center) {
-    Column(Modifier.cardWidth().fillMaxWidth().reveal().glass().padding(22.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(Modifier.cardWidth().fillMaxWidth().reveal().glass().padding(22.dp).semantics { testTag = "sign_in_screen" }, horizontalAlignment = Alignment.CenterHorizontally) {
         Reactor(100.0, "JARVIS", 120.dp)
         Spacer(Modifier.height(24.dp))
         if (s.pendingCode == null) {
@@ -184,15 +184,21 @@ fun SignInScreen(s: UiState, vm: JarvisViewModel) {
             OutlinedTextField(password, { password = it }, label = { Text("Password") }, singleLine = true, visualTransformation = PasswordVisualTransformation(),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password), modifier = Modifier.fillMaxWidth())
             Spacer(Modifier.height(12.dp))
-            Button(onClick = { vm.signIn(email, password) }, enabled = !s.busy && email.isNotBlank() && password.isNotBlank(), modifier = Modifier.fillMaxWidth()) { Text(if (s.busy) "Signing in…" else "Sign in") }
+            Button(onClick = { vm.signIn(email, password) }, enabled = !s.busy && email.isNotBlank() && password.isNotBlank(), modifier = Modifier.fillMaxWidth().semantics {
+                contentDescription = if (s.busy) "Signing in, in progress" else "Sign in"
+                testTag = "sign_in_submit"
+            }) { Text(if (s.busy) "Signing in…" else "Sign in") }
         } else {
             Text("Code from ${s.pendingCode.factor}", color = J.muted)
             Spacer(Modifier.height(12.dp))
             OutlinedTextField(code, { if (it.length <= 6) code = it.filter(Char::isDigit) }, label = { Text("6-digit code") }, singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword), modifier = Modifier.fillMaxWidth())
             Spacer(Modifier.height(12.dp))
-            Button(onClick = { vm.submitCode(code) }, enabled = !s.busy && code.length == 6, modifier = Modifier.fillMaxWidth()) { Text(if (s.busy) "Checking…" else "Verify") }
-            TextButton(onClick = vm::cancelCode) { Text("Start again") }
+            Button(onClick = { vm.submitCode(code) }, enabled = !s.busy && code.length == 6, modifier = Modifier.fillMaxWidth().semantics {
+                contentDescription = if (s.busy) "Checking code, in progress" else "Verify sign-in code"
+                testTag = "sign_in_verify"
+            }) { Text(if (s.busy) "Checking…" else "Verify") }
+            TextButton(onClick = vm::cancelCode, modifier = Modifier.semantics { contentDescription = "Start sign-in again"; testTag = "sign_in_start_again" }) { Text("Start again") }
         }
         s.authError?.let { Spacer(Modifier.height(8.dp)); Text(it, color = J.pink) }
     }
@@ -201,15 +207,15 @@ fun SignInScreen(s: UiState, vm: JarvisViewModel) {
 }
 
 @Composable
-fun LockScreen(unlock: () -> Unit) = OffTheFold {
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+fun LockScreen(unlock: () -> Unit, modifier: Modifier = Modifier) = OffTheFold(modifier) {
+    Column(Modifier.semantics { testTag = "lock_screen" }, horizontalAlignment = Alignment.CenterHorizontally) {
         Reactor(100.0, "LOCKED", 120.dp)
         Spacer(Modifier.height(12.dp))
-        Icon(Icons.Filled.Lock, null, tint = J.cyan)
+        Icon(Icons.Filled.Lock, "Locked", tint = J.cyan)
         Spacer(Modifier.height(12.dp))
         Text("Jarvis is locked")
         Spacer(Modifier.height(12.dp))
-        Button(onClick = unlock) { Text("Unlock") }
+        Button(onClick = unlock, modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = "Unlock Jarvis"; testTag = "lock_unlock" }) { Text("Unlock") }
     }
 }
 
@@ -572,9 +578,12 @@ fun SettingsScreen(s: UiState, vm: JarvisViewModel, lockOn: Boolean, setLock: (B
                 KeyRow("Signed in as", s.email ?: "—")
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) { Text("Lock with fingerprint or screen lock"); Muted("Asked when you open Jarvis after a minute away.") }
-                    Switch(lockOn, setLock)
+                    Switch(lockOn, setLock, modifier = Modifier.semantics {
+                        contentDescription = if (lockOn) "Lock with fingerprint or screen lock, on" else "Lock with fingerprint or screen lock, off"
+                        testTag = "settings_app_lock"
+                    })
                 }
-                TextButton(onClick = vm::signOut) { Text("Sign out", color = J.pink) }
+                TextButton(onClick = vm::signOut, modifier = Modifier.semantics { contentDescription = "Sign out"; testTag = "settings_sign_out" }) { Text("Sign out", color = J.pink) }
             }
             if (settings != null) Panel("Jarvis mail") {
                 Muted("Everything below also arrives as a push. Off, it waits for the evening digest.")
