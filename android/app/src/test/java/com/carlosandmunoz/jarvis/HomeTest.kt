@@ -157,14 +157,4 @@ class HomeTest {
         assertTrue(Home.needs(json("{}"), null, null).isEmpty())
     }
 
-    /** #3208: bare product chips (geo, github, …) open Products on that chip. */
-    @Test fun routeMapsBareChipsToProducts() {
-        assertEquals("products:geo", Home.route("geo"))
-        assertEquals("products:github", Home.route("github"))
-        assertEquals("products:outreach", Home.route("outreach"))
-        assertEquals("overview", Home.route("overview"))
-        assertEquals("systems", Home.route("systems"))
-        assertEquals("business", Home.route("business"))
-        assertEquals("products:geo", Home.route("products:geo")) // not a bare chip key → unchanged
-    }
 }

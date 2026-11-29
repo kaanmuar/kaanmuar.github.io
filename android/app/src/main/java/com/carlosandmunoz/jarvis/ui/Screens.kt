@@ -1031,8 +1031,8 @@ fun SystemsScreen(s: UiState, vm: JarvisViewModel) {
             val freeUsed = fs.num("readsFreePct")
             val freeWarn = snap.obj("thresholds").num("firestoreFreePct") ?: 80.0
             KpiPairs(listOf(
-                KpiData("Function runs", fmt(f.num("executions"))), KpiData("Failure rate", pct(f.num("failureRate")), alert = (f.num("failureRate") ?: 0.0) > 0.02),
-                KpiData("Gemini calls", fmt(g.num("requests"))), KpiData("Gemini errors", pct(g.num("errorRate")), alert = (g.num("errorRate") ?: 0.0) > 0.05),
+                KpiData("Function runs", fmt(f.num("executions"))), KpiData("Failure rate", pct(f.num("failureRate")), alert = (f.num("failureRate") ?: 0.0) > 2.0),
+                KpiData("Gemini calls", fmt(g.num("requests"))), KpiData("Gemini errors", pct(g.num("errorRate")), alert = (g.num("errorRate") ?: 0.0) > 5.0),
                 KpiData("Firestore reads today (Pacific)", fmt(fs.num("reads"))), KpiData("Free reads used", if (freeUsed == null) "—" else "${fmt(freeUsed)}%", alert = (freeUsed ?: 0.0) >= freeWarn),
                 KpiData("Users", fmt(u.num("total"))), KpiData("New users", fmt(u.num("newInRange")))
             ))

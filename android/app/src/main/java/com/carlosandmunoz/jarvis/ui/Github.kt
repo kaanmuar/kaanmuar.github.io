@@ -232,7 +232,8 @@ object Github {
     }
 
     /** A rate as 0-100, whether the server sent 0.93 or 93. */
-    fun rate(v: Double?): Double? = v?.let { if (it <= 1.0) it * 100 else it }
+    /** Pass/fail rates from the server are already 0–100 (#2107). */
+    fun rate(v: Double?): Double? = v
 
     fun dur(sec: Double?): String = when {
         sec == null -> "—"
