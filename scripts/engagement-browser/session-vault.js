@@ -55,6 +55,15 @@ function write(state, k, data) {
 	return file;
 }
 
+/** Drop a network's vault file (revoked session after a failed restore). */
+function clear(state, k) {
+	try {
+		fs.rmSync(vaultPath(state, k), { force: true });
+	} catch (error) {
+		/* ignore */
+	}
+}
+
 /** Keep only cookies (and matching origins) for network k. */
 function filterState(state, k) {
 	const cookies = (state.cookies || []).filter((c) => cookieOf(c.domain, k));
@@ -283,6 +292,7 @@ module.exports = {
 	vaultPath,
 	read,
 	write,
+	clear,
 	filterState,
 	snapshot,
 	status,

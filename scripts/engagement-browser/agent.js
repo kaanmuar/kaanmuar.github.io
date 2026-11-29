@@ -555,7 +555,36 @@ async function restoreSessions(nets, parallel) {
 	} finally {
 		release(owned);
 	}
-	if (back.length) await check(back, false, parallel);
+	if (back.length) {
+		const owned2 = [];
+		const lines = {};
+		try {
+			const units = claim(back, owned2);
+			await P.pool(units, parallel || 1, async (u) => {
+				const { ctx, page } = await launch(true, u.profile);
+				const signed = [];
+				try {
+					for (const k of u.nets) {
+						const r = await checkOne(page, k, false);
+						lines[k] = r.line;
+						if (r.who) signed.push(k);
+						else {
+							// Cookies were rejected by the network (e.g. LinkedIn revoked li_at after 429).
+							Vault.clear(STATE, k);
+							log(NETWORKS[k].name + ': vault cleared after a failed restore; harvest or login.');
+						}
+					}
+					if (signed.length) await keepVault(ctx, signed);
+				} finally {
+					await ctx.close();
+				}
+				keepSessions(u.profile, signed);
+			});
+		} finally {
+			release(owned2);
+		}
+		back.forEach((k) => console.log(lines[k] || NETWORKS[k].name.padEnd(10) + 'busy in another run or sign-in'));
+	}
 }
 
 /** Host of a cookie: its domain, or the hostname of its url (#4521). */
