@@ -558,9 +558,13 @@ const TOPIC_RES = Object.fromEntries(
 		words.concat(...Object.values(INTL[t] || {})).map((w) => [w, wordRe(w)]),
 	])
 );
+/** Plain search text from a TOPICS/INTL regex word: first alt of (?:a|b), drop regex punctuation (#4542). */
 const phrase = (w) =>
-	w
-		.replace(/\\p\{L\}\*|\?|\\/g, '')
+	String(w || '')
+		.replace(/\\p\{L\}\*/g, '')
+		.replace(/\(\?:([^)]*)\)/g, (_, alts) => String(alts).split('|')[0])
+		.replace(/\[([^\]]*)\]\??/g, '$1')
+		.replace(/[?\\|()[\]]/g, '')
 		.replace(/\s+/g, ' ')
 		.trim();
 // Topic searches for the Mac / Mastodon: [{ q, lang, topic }], languages interleaved.
