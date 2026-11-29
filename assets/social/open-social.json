@@ -2763,6 +2763,23 @@
     "checked": "2026-11-29T16:36:53.043Z"
    },
    {
+    "channel": "instagram-story",
+    "profile": "instagram.com/qaurlreview",
+    "at": "2026-11-29T17:09:13.303Z",
+    "result": "failed",
+    "error": "no feed image media/social-posts/launch-2026-10/pt/performance-story.jpg",
+    "checked": "2026-11-29T17:09:13.304Z"
+   },
+   {
+    "channel": "instagram",
+    "profile": "instagram.com/qaurlreview",
+    "id": "18139006519674475",
+    "at": "2026-11-29T17:09:01.413Z",
+    "result": "sent",
+    "url": "https://www.instagram.com/p/DgVVP-fESkk/",
+    "checked": "2026-11-29T17:09:12.807Z"
+   },
+   {
     "channel": "threads",
     "profile": "threads.net/@qaurlreview",
     "id": "17982879981132987",
