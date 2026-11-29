@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.OutlinedTextField
@@ -20,6 +21,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
@@ -160,7 +164,10 @@ private fun OnlyFilter(only: String, list: List<JsonObject>, pick: (String) -> U
     Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
         Engagement.ONLY.forEach { (k, label) ->
             val n = list.count { Engagement.keep(it, k) }
-            TextButton({ pick(k) }) { Text(if (k == only) "[$label · $n]" else "$label · $n", color = if (k == only) J.cyan else J.muted, fontSize = 12.sp) }
+            TextButton({ pick(k) }, modifier = Modifier.heightIn(min = 48.dp).semantics {
+                contentDescription = if (k == only) "$label filter, $n waiting, selected" else "$label filter, $n waiting"
+                testTag = "engagement_filter_$k"
+            }) { Text(if (k == only) "[$label · $n]" else "$label · $n", color = if (k == only) J.cyan else J.muted, fontSize = 12.sp) }
         }
     }
 }
@@ -207,7 +214,10 @@ fun EngagementScreen(s: UiState, vm: JarvisViewModel) {
         val kept = waiting.filter { Engagement.keep(it, only) }
         if (kept.isEmpty()) Muted("None of the waiting replies is of this kind.")
         (if (all) kept else kept.take(Engagement.SHOWN)).forEach { p -> Draft(p, names, s, vm, ::ask) }
-        if (kept.size > Engagement.SHOWN) TextButton({ all = !all }) { Text(if (all) "Show fewer" else "Show all ${kept.size}", color = J.cyan, fontSize = 13.sp) }
+        if (kept.size > Engagement.SHOWN) TextButton({ all = !all }, modifier = Modifier.heightIn(min = 48.dp).semantics {
+            contentDescription = if (all) "Show fewer waiting replies" else "Show all ${kept.size} waiting replies"
+            testTag = if (all) "engagement_show_fewer" else "engagement_show_all"
+        }) { Text(if (all) "Show fewer" else "Show all ${kept.size}", color = J.cyan, fontSize = 13.sp) }
         Muted("Approve sends a field reply (never a clipboard paste). Trend drafts use Save (no post): the decision is stored and nothing goes to any network (#3814). An approved field reply posts at once on Bluesky, Mastodon and YouTube; on X, LinkedIn, Meta and TikTok it waits for the Mac's browser agent. A profile message with no fresh post goes under their latest post of the last year (#3461).")
     }
 

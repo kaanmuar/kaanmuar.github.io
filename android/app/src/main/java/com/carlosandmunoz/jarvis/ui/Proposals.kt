@@ -2,6 +2,7 @@ package com.carlosandmunoz.jarvis.ui
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -15,6 +16,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -73,7 +77,12 @@ fun Proposals(s: UiState, vm: JarvisViewModel, open: (String) -> Unit) {
         else -> "From the rules"
     }
     ConfirmAction(confirm) { confirm = null }
-    Panel("Proposals", id = "overview-proposals", trailing = { TextButton(onClick = { round++ }, enabled = !busy) { Text(if (busy) "Ranking…" else "Rank again", maxLines = 1, softWrap = false) } }) {
+    Panel("Proposals", id = "overview-proposals", trailing = {
+        TextButton(onClick = { round++ }, enabled = !busy, modifier = Modifier.heightIn(min = 48.dp).semantics {
+            contentDescription = if (busy) "Ranking proposals, in progress" else "Rank proposals again with Gemini"
+            testTag = "proposals_rank_again"
+        }) { Text(if (busy) "Ranking…" else "Rank again", maxLines = 1, softWrap = false) }
+    }) {
         Muted(note)
         if (list.isEmpty()) Muted(if (busy) "Reading the sources…" else "Nothing to propose right now.")
         list.forEachIndexed { i, p -> ProposalRow(i + 1, p, vm, open, { confirm = it }) { status -> mark(p, status) } }
