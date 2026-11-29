@@ -562,8 +562,8 @@ const TOPIC_RES = Object.fromEntries(
 const phrase = (w) =>
 	String(w || '')
 		.replace(/\\p\{L\}\*/g, '')
-		.replace(/\(\?:([^)]*)\)/g, (_, alts) => String(alts).split('|')[0])
-		.replace(/\[([^\]]*)\]\??/g, '$1')
+		.replace(/\(\?:([^)]{0,200})\)/g, (_, alts) => String(alts).split('|')[0])
+		.replace(/\[([^\]]{0,200})\]\??/g, '$1')
 		.replace(/[?\\|()[\]]/g, '')
 		.replace(/\s+/g, ' ')
 		.trim();
