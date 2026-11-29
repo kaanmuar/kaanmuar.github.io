@@ -1942,12 +1942,30 @@ async function source(ctx) {
 		})
 	);
 	(telegram.needs || []).forEach((n) => needs.push(n));
+	const Pulse = require('./engagement-pulse');
+	const pulse = Pulse.build({
+		now,
+		paused: conf.paused,
+		live: conf.live,
+		stale,
+		lastRun: last,
+		mac,
+		reddit,
+		waiting: fieldWaiting.concat(scoutWaiting),
+		used,
+		caps: conf.caps,
+		reportTotals: report.totals,
+	});
+	(pulse.needs || []).forEach((n) => {
+		if (!needs.some((x) => x === n || x.includes(n.slice(0, 40)))) needs.push('Pulse: ' + n);
+	});
 	return {
 		ok: true,
 		settings: conf,
 		paused: conf.paused,
 		live: conf.live,
 		stale,
+		pulse,
 		lastRun: last,
 		metaScout,
 		runs,

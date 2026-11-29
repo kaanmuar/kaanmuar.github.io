@@ -159,6 +159,7 @@ async function run(deps) {
 				errors: scoutRun && scoutRun.errors,
 				aiError: scoutRun && scoutRun.aiError,
 				paused: scoutRun && scoutRun.paused,
+				live: !!(conf && conf.live),
 				needs,
 			},
 			deps.now

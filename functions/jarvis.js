@@ -1086,6 +1086,7 @@ const VOICE =
 	'Next builds after Slide 3 + first-comment: money (#3482) white-label PDF + co-brand header, Full Stack Starter $29 and Complete $99, Agency CI HMAC webhook on Team/Pro; then channel-split compare (two-day on X/Telegram/Threads, same-carousel on LinkedIn/Instagram); MCP after money; light DOM-verified specs only. ' +
 	'Scouts learn (#4237): private to Carlos and the scouts (Firestore). The Learn tab shows lessons, odds and open questions with decision buttons; cadences are tool 7d, engagement 2d, field-sweep and trending 3d. Learning never goes in public posts or tool-scout draft PR bodies, and never auto-edits the arsenal. ' +
 	'Mac engagement browser sessions (#4523 / #4521): X, LinkedIn, Reddit and the other browser networks sign in on the Mac agent only. Prefer the storageState vault (agent.js session-status offline, snapshot after a good check, restore-sessions uses the vault first). When signed out after restore, harvest decrypted cookies with agent.js harvest --cdp 9222 from a headed Chrome — do not fight Chrome Cookies SQLite encryption or copy Cursor browser DBs. On HTTP 429/403 the agent holds the network ~12h; say wait, do not login-spam. Needs-you and signed-out pushes name those commands; Jarvis monitors mac.signedIn, mac.blocked, mac.vault and Mac heartbeat age. ' +
+	'Engagement modes (#1988/#4561): dry run (default) logs likes/reposts/follows and still posts approved replies; live carries likes/reposts/follows within caps; paused stops outbound writes. Replies need Approve/Edit/Dismiss (6h) except trend-safe autos when live. Never flip global live blindly — API nets first, then browser canaries. Pulse on Engagement is green/yellow/red for scout/Mac/Reddit/actions/approvals/caps. HN, DEV and Lobsters are trends-only; share is not an engagement action. ' +
 	'Use only the numbers in the JSON you get. Plain English, short sentences, no hype, no markdown tables. ' +
 	'Name the product, the number and the comparison. Say when a number is too small to mean anything.';
 
@@ -1786,9 +1787,31 @@ function githubAsk(g) {
 // Same shape as the page's snapshot().external.engagement.
 function engagementAsk(g) {
 	if (!g || !g.ok || !g.report) return null;
+	const pulse = g.pulse || null;
 	return {
 		paused: g.paused,
 		live: g.live,
+		state: g.paused ? 'paused' : g.live ? 'live' : 'dry run',
+		stateMeans: g.paused
+			? 'all outbound writes halted; scout may still read'
+			: g.live
+				? 'executing likes/reposts/follows within caps; replies still need approval'
+				: 'scouting and drafting replies for approval; likes/reposts/follows logged only',
+		pulse: pulse
+			? {
+					level: pulse.level,
+					label: pulse.label,
+					mode: pulse.mode,
+					kpis: (pulse.kpis || []).map((k) => ({
+						id: k.id,
+						label: k.label,
+						level: k.level,
+						value: k.value,
+					})),
+					signedOut: pulse.signedOut || [],
+					needs: (pulse.needs || []).slice(0, 6),
+				}
+			: null,
 		accounts: (g.accounts || []).map((a) => ({
 			network: a.network,
 			connected: a.connected,
@@ -1810,6 +1833,7 @@ function engagementAsk(g) {
 			g.report.invites
 		),
 		ownerTags: ownerTagsAsk(g.ownerTags),
+		needs: (g.needs || []).slice(0, 8),
 	};
 }
 

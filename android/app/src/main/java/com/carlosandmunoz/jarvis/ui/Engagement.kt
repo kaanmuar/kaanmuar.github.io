@@ -208,6 +208,28 @@ fun EngagementScreen(s: UiState, vm: JarvisViewModel) {
         ))
     }
 
+    g.obj("pulse")?.let { pulse ->
+        val level = pulse.str("level") ?: "green"
+        Panel("System pulse · " + (pulse.str("label") ?: level), id = "engagement-pulse") {
+            StatusRow(
+                when (level) { "green" -> "good"; "red" -> "alert"; else -> "warn" },
+                pulse.str("mode") ?: if (live) "live" else if (paused) "paused" else "dry",
+                pulse.get("signedOut").strings().takeIf { it.isNotEmpty() }?.let { "Signed out: " + it.joinToString(", ") }
+                    ?: (pulse.str("label") ?: level)
+            )
+            pulse.objs("kpis").forEach { k ->
+                val kl = k.str("level") ?: "green"
+                StatusRow(
+                    when (kl) { "green" -> "good"; "red" -> "alert"; else -> "warn" },
+                    k.str("label").orEmpty(),
+                    listOfNotNull(k.str("value"), k.str("detail")).joinToString(" · ")
+                )
+            }
+            pulse.get("needs").strings().takeIf { it.isNotEmpty() }?.let { Muted(it.joinToString(" · ")) }
+            Muted("Dry run logs likes/reposts/follows; approved replies still post. Go live on API nets first (#4561).")
+        }
+    }
+
     Panel("Replies waiting for you" + if (waiting.isNotEmpty()) " · ${waiting.size}" else "", id = "engagement-waiting") {
         if (waiting.isEmpty()) { Muted(if (paused) "Paused: no replies are drafted." else "No reply is waiting. Drafts arrive here and as a push when the scout finds a post worth answering."); return@Panel }
         OnlyFilter(only, waiting) { only = it }
