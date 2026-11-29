@@ -235,8 +235,7 @@ class JarvisViewModel(app: Application) : AndroidViewModel(app) {
     fun refreshIfStale() {
         if (fixture != null) return
         val s = _state.value
-        if (!s.signedIn || s.loading) return
-        if (s.savedAt > 0 && System.currentTimeMillis() - s.savedAt < STALE_MS) return
+        if (!isSnapshotStale(s.signedIn, s.loading, s.savedAt)) return
         val days = s.days
         viewModelScope.launch {
             runCatching { api.snapshot(days) }
@@ -647,5 +646,17 @@ class JarvisViewModel(app: Application) : AndroidViewModel(app) {
     companion object {
         /** Server snapshot TTL (#2676); resume refresh when the kept copy is older than this. */
         const val STALE_MS = 5 * 60 * 1000L
+
+        fun isSnapshotStale(
+            signedIn: Boolean,
+            loading: Boolean,
+            savedAt: Long,
+            now: Long = System.currentTimeMillis(),
+            staleMs: Long = STALE_MS,
+        ): Boolean {
+            if (!signedIn || loading) return false
+            if (savedAt > 0 && now - savedAt < staleMs) return false
+            return true
+        }
     }
 }

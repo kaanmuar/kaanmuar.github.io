@@ -89,7 +89,7 @@ fun DeckStrip(deck: List<JsonObject>) {
     val items = deck.map { k -> KpiData(k.str("label") ?: "", k.prim("value").text(), k.str("delta"), k.num("dir")?.toInt() ?: 0, k.prim("alert")?.content == "true") }
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         if (maxWidth >= 520.dp) Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            items.forEach { Kpi(it.label, it.value, it.delta, it.dir, it.alert, Modifier.weight(1f).fillMaxHeight(), labelLines = 2) }
+            items.forEach { Kpi(it.label, it.value, Modifier.weight(1f).fillMaxHeight(), it.delta, it.dir, it.alert, labelLines = 2) }
         } else Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { KpiPairs(items) }
     }
 }
@@ -341,7 +341,7 @@ fun Funnel(steps: List<Pair<String, Double?>>) {
                     Text(v?.let { fmt(it) } ?: "source down", fontFamily = Mono, fontSize = 13.sp, color = if (v == null) J.amber else J.text)
                     if (v != null && prev != null && prev > 0 && v <= prev) Text("  ${(v / prev * 100).toInt()}%", fontFamily = Mono, fontSize = 11.sp, color = J.dim)
                 }
-                GlowBar(((v ?: 0.0) / top).toFloat(), SLICES[i % SLICES.size])
+                GlowBar(((v ?: 0.0) / top).toFloat(), color = SLICES[i % SLICES.size])
             }
         }
     }

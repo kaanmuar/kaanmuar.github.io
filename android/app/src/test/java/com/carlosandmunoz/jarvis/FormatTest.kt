@@ -26,7 +26,8 @@ class FormatTest {
             assertEquals("12.5", fmt(12.5))
             assertEquals("—", fmt(null))
             assertEquals("1.5 KB", bytes(1536.0))
-            assertEquals("42.0%", pct(0.42))
+            assertEquals("0.4%", pct(0.42))
+            assertEquals("1.0%", pct(1.0))
             assertEquals("42.0%", pct(42.0))
         } finally {
             Locale.setDefault(prev)

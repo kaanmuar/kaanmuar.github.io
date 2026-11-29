@@ -710,7 +710,7 @@ private fun BarRows(rows: List<Pair<String, Double>>, color: Color = J.cyan, lim
                 Text(label.ifBlank { "(none)" }, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
                 Text(fmt(value), fontFamily = Mono, fontSize = 13.sp, color = J.muted)
             }
-            GlowBar((value / max).toFloat(), color)
+            GlowBar((value / max).toFloat(), color = color)
         }
     }
     if (rows.size > limit) Muted("+${rows.size - limit} more")
@@ -785,7 +785,7 @@ private fun PlanTimelinePanel(plan: JsonObject) {
     val length = plan.num("length")?.toInt() ?: 0
     val phase = plan.obj("phase")?.str("name")
     Panel("90-day plan · " + (if (day > 0) "day ${minOf(day, length)} of $length" else "starts ${plan.str("start") ?: ""}") + (phase?.let { " · $it" } ?: ""), id = "marketing-timeline") {
-        GlowBar(if (day > 0 && length > 0) minOf(day, length).toFloat() / length else 0f, J.violet)
+        GlowBar(if (day > 0 && length > 0) minOf(day, length).toFloat() / length else 0f, color = J.violet)
         Row(Modifier.fillMaxWidth()) {
             Muted(plan.str("start").orEmpty())
             Spacer(Modifier.weight(1f))

@@ -33,7 +33,6 @@ import com.carlosandmunoz.jarvis.ui.LockScreen
 import kotlinx.coroutines.delay
 import com.carlosandmunoz.jarvis.ui.MainScreen
 import com.carlosandmunoz.jarvis.ui.SignInScreen
-import com.carlosandmunoz.jarvis.home.Home
 import com.carlosandmunoz.jarvis.push.Push
 import com.carlosandmunoz.jarvis.update.WhatsNew
 import com.carlosandmunoz.jarvis.update.WhatsNewDialog
@@ -95,12 +94,8 @@ class MainActivity : FragmentActivity() {
     }
 
     /** Pushes and widgets pass the tab as an extra; the watch opens jarvis://open/<tab>. Bare chips become products:<chip> (#3208). */
-    private fun tabOf(intent: Intent): String? {
-        val raw = intent.getStringExtra(Push.EXTRA_TAB)
-            ?: intent.data?.takeIf { it.scheme == "jarvis" }?.lastPathSegment
-            ?: intent.data?.let { "overview" }
-        return raw?.let { Home.route(it) }
-    }
+    private fun tabOf(intent: Intent): String? =
+        DeepLink.tab(intent.getStringExtra(Push.EXTRA_TAB), intent.data)
 
     /** Shortcut actions: "brief" asks Gemini for today's briefing, "sweep" starts the sweepReviews job. */
     private fun run(action: String) {

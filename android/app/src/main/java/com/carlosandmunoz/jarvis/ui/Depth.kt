@@ -312,7 +312,7 @@ fun CountUp(value: String, animateKey: Any? = null, durationMs: Int = 900, conte
 
 /** A glowing progress bar that grows in. */
 @Composable
-fun GlowBar(fraction: Float, color: Color = J.cyan, modifier: Modifier = Modifier) {
+fun GlowBar(fraction: Float, modifier: Modifier = Modifier, color: Color = J.cyan) {
     val f = remember { Animatable(0f) }
     LaunchedEffect(fraction) { f.animateTo(fraction.coerceIn(0f, 1f), tween(800, easing = FastOutSlowInEasing)) }
     Canvas(modifier.fillMaxWidth().height(6.dp)) {
