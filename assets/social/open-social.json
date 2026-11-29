@@ -1944,10 +1944,10 @@
     "channel": "bluesky",
     "profile": "qalaburlreview.bsky.social",
     "id": "at://did:plc:m6w6neqnvwnyvuzevryyuaft/app.bsky.feed.post/3n3hwctv2hs2z",
-    "at": "2026-11-29T19:15:44.186Z",
+    "at": "2026-11-29T20:11:47.802Z",
     "result": "sent",
     "url": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3n3hwctv2hs2z",
-    "checked": "2026-11-29T19:15:45.117Z"
+    "checked": "2026-11-29T20:11:48.821Z"
    }
   ],
   "compare-2026-11/01-quiz-berlin-vienna": [
@@ -2776,10 +2776,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-11-29T19:15:46.166Z",
+    "at": "2026-11-29T20:11:50.240Z",
     "result": "failed",
     "error": "no feed image media/social-posts/launch-2026-10/pt/performance-story.jpg",
-    "checked": "2026-11-29T19:15:46.320Z"
+    "checked": "2026-11-29T20:11:50.463Z"
    },
    {
     "channel": "instagram",

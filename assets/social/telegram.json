@@ -698,11 +698,11 @@
    {
     "channel": "telegram",
     "profile": "Telegram @qalab_live",
-    "id": "170",
-    "at": "2026-11-29T19:15:50.093Z",
+    "id": "171",
+    "at": "2026-11-29T20:11:54.205Z",
     "result": "sent",
-    "url": "https://t.me/qalab_live/170",
-    "checked": "2026-11-29T19:15:52.506Z"
+    "url": "https://t.me/qalab_live/171",
+    "checked": "2026-11-29T20:11:57.412Z"
    }
   ],
   "compare-2026-11/11-cities": [
@@ -1454,10 +1454,10 @@
    {
     "channel": "telegram",
     "profile": "Telegram @qalab_live",
-    "at": "2026-11-29T19:15:46.874Z",
+    "at": "2026-11-29T20:11:51.082Z",
     "result": "failed",
     "error": "Telegram sendPhoto 400: Bad Request: failed to get HTTP URL content",
-    "checked": "2026-11-29T19:15:50.093Z"
+    "checked": "2026-11-29T20:11:54.205Z"
    }
   ],
   "runs-2026-10/01-govuk": [
