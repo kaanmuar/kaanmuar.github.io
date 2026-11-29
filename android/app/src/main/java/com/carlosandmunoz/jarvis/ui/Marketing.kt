@@ -6,6 +6,8 @@ import android.content.Context
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -35,6 +37,7 @@ import com.carlosandmunoz.jarvis.JarvisViewModel
 import com.carlosandmunoz.jarvis.UiState
 import com.carlosandmunoz.jarvis.data.ago
 import com.carlosandmunoz.jarvis.data.bool
+import com.carlosandmunoz.jarvis.data.doubles
 import com.carlosandmunoz.jarvis.data.fmt
 import com.carlosandmunoz.jarvis.data.isOk
 import com.carlosandmunoz.jarvis.data.num
@@ -43,6 +46,7 @@ import com.carlosandmunoz.jarvis.data.objs
 import com.carlosandmunoz.jarvis.data.pairs
 import com.carlosandmunoz.jarvis.data.strings
 import com.carlosandmunoz.jarvis.data.str
+import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
@@ -142,6 +146,8 @@ fun MarketingScreen(s: UiState, vm: JarvisViewModel) {
     val gsc = ext.obj("search").obj("console")?.takeIf { it.isOk() }
     val money = ext.obj("money")?.takeIf { it.isOk() }
     val email = ext.obj("email")?.takeIf { it.isOk() }
+    val ga = ext.obj("ga4")?.takeIf { it.isOk() }
+    val th = snap.obj("thresholds")
     var confirm by remember { mutableStateOf<PendingAction?>(null) }
     fun ask(text: String, run: () -> Unit) { confirm = PendingAction(text, run) }
     fun command(key: String, extra: Map<String, Any>, done: (JsonObject) -> String = { out -> (out.str("label") ?: "Queued") + if (out.bool("syncing") == true) ": the outreach Action does it in a few minutes." else ": the outreach Action does it on its next sync, within 3 hours." }) =
@@ -194,6 +200,14 @@ fun MarketingScreen(s: UiState, vm: JarvisViewModel) {
             Ring(if (liItems.isEmpty()) null else liSent * 100.0 / liItems.size, "LINKEDIN")
         }
     }
+
+    // --- The web's chart and list panels (#4522): channels, funnel, plan pace, output and response per day.
+    ChannelsPanel(ext, ga)
+    OutreachFunnelPanel(pipe, camps, mail)
+    WeeklyPlanPanel(pipe, mail, plan)
+    if (plan != null) PlanTimelinePanel(plan)
+    OutputPanel(so, pipe, notes)
+    ResponsePanel(ga, gsc, money)
 
     // --- The outreach sync (#1730, #1980)
     Panel("Outreach sync", id = "marketing-sync") {
@@ -357,22 +371,37 @@ fun MarketingScreen(s: UiState, vm: JarvisViewModel) {
     if (camps != null) {
         TopList("Campaigns by language", camps.pairs("byLang"), id = "marketing-camp-lang")
         TopList("Campaigns by region", camps.pairs("byRegion"), id = "marketing-camp-region")
+        CampSeqPanel(camps)
         TopList("Campaigns by status", camps.pairs("byStatus"), id = "marketing-camp-status")
     }
+    MailboxesPanel(ext, ou, mail, th)
+    DomainPanel(ext, ou)
     if (pros != null) {
         TopList("Prospects by country", pros.pairs("byCountry"), id = "marketing-countries")
         TopList("Prospects by segment", pros.pairs("bySegment"), id = "marketing-segments")
     }
+    SweepResultsPanel(ext, pipe)
     if (notes != null) Panel("Follow-up notes to askers", id = "marketing-notes") {
         KpiPairs(listOf(KpiData("Sent", fmt(notes.num("sent"))), KpiData("People", fmt(notes.num("people"))),
             KpiData("Stopped", fmt(notes.num("stopped")), alert = (notes.num("sent") ?: 0.0) >= 10 && (notes.num("stopped") ?: 0.0) / (notes.num("sent") ?: 1.0) > 0.2)))
         BarChart(notes.objs("daily").map { it.num("sent") ?: 0.0 }, notes.objs("daily").map { it.str("date").orEmpty() }, J.amber)
     }
     if (so != null) TopList("Posts by network", so.pairs("channels"), id = "marketing-networks")
+    SocialResultsPanel(ext, so)
+    val hubLists = snap.obj("products").obj("hub").obj("lists")
+    RankPanel("Hub shares by network", hubLists.pairs("networks"), J.green, "No shares from the hub in this range.", id = "marketing-shares")
+    RankPanel("Top hub posts", hubLists.pairs("posts"), J.violet, "No hub stats yet.", id = "marketing-top-posts")
+    val yt = MarketingWeb.youtube(so)
+    RankPanel("YouTube views by video" + if (yt.isNotEmpty()) " · ${yt.size}" else "", yt, J.pink, "No YouTube stats yet.", id = "marketing-youtube")
+    RankPanel("Visits from social", MarketingWeb.socialVisits(snap), J.violet, "No visits from social links in this range.", id = "marketing-social-visits")
+    RankPanel("Visits from outreach links", snap.obj("outreachVisits").pairs("campaigns"), J.green, "No visits tagged utm_source=outreach in this range yet.", id = "marketing-outreach-visits")
+    MarketingHeat(snap)
+    EmailPanel(ext, email, th)
     if (gsc != null) Panel("Search (Google)", id = "marketing-seo") {
         KpiPairs(listOf(KpiData("Clicks", fmt(gsc.num("clicks"))), KpiData("Impressions", fmt(gsc.num("impressions"))), KpiData("Avg position", fmt(gsc.num("position")))))
         gsc.objs("queries").filter { (it.num("clicks") ?: 0.0) > 0 }.take(6).forEach { KeyRow(it.str("query").orEmpty(), fmt(it.num("clicks"))) }
     }
+    RevenuePanel(ext, money)
     val kpis = sy.objs("kpis")
     if (kpis.isNotEmpty()) Panel("Weekly KPI tracker", id = "marketing-kpis") {
         kpis.takeLast(6).reversed().forEach { w ->
@@ -382,6 +411,7 @@ fun MarketingScreen(s: UiState, vm: JarvisViewModel) {
     }
 
     Deck(s, vm, ::ask)
+    ConsolesPanel()
     Needs(ext.obj("marketing"))
     Needs(ext.obj("marketing-sync"))
     ConfirmAction(confirm) { confirm = null }
@@ -614,6 +644,300 @@ fun CampaignRows(camps: JsonObject, s: UiState, vm: JarvisViewModel, ask: (Strin
                     vm.market("mk:camp:$id", "marketing-campaign", mapOf("id" to JsonPrimitive(id), "action" to JsonPrimitive(action), "name" to JsonPrimitive(name))) { out -> "${out.str("name") ?: name} is ${out.str("status")}." }
                 }
             }, enabled = "mk:camp:$id" !in s.running) { Text(action.replaceFirstChar { it.uppercase() }, color = if (action == "pause") J.amber else J.cyan, fontSize = 13.sp) }
+        }
+    }
+}
+
+// ---------------------------------------------------------------- The web's remaining Marketing panels (#4522)
+
+/** Pure helpers behind the panels below; twins of channelOf, socialVisits, align and C.peak in js/admin-jarvis.js and js/admin-jarvis-core.js. */
+internal object MarketingWeb {
+    private val SOCIAL = Regex("linkedin|facebook|youtube|tiktok|instagram|threads|twitter|\\bx\\b|t\\.co|buffer|reddit|telegram|\\bt\\.me\\b", RegexOption.IGNORE_CASE)
+    private val DAYS = listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+
+    /** GA4 "source / medium" rows grouped into the channels marketing works on. */
+    fun channelOf(label: String?): String {
+        val l = label.orEmpty().lowercase()
+        return when {
+            Regex("outreach|instantly|qalabreview").containsMatchIn(l) -> "Outreach"
+            Regex("(^|[\\s/])(e-?mail|newsletter|sendgrid)").containsMatchIn(l) -> "Email"
+            SOCIAL.containsMatchIn(l) || Regex("social|hub").containsMatchIn(l) -> "Social"
+            Regex("organic|google|bing|duckduckgo|brave|yahoo|ecosia|yandex|baidu|search").containsMatchIn(l) -> "Search"
+            Regex("direct|\\(none\\)").containsMatchIn(l) -> "Direct"
+            else -> "Referral"
+        }
+    }
+
+    fun channels(ga: JsonObject?): List<Pair<String, Double>> =
+        ga.pairs("sources").groupBy({ channelOf(it.first) }, { it.second }).map { (k, v) -> k to v.sum() }.sortedByDescending { it.second }
+
+    /** Visits from social networks, from the CV and URL Review traffic sources. */
+    fun socialVisits(snap: JsonObject?): List<Pair<String, Double>> =
+        listOf("cv", "review").flatMap { snap.obj("products").obj(it).obj("lists").pairs("sources") }
+            .filter { SOCIAL.containsMatchIn(it.first) }
+            .groupBy({ it.first.replace(Regex("\\s*\\(.*\\)$"), "") }, { it.second })
+            .map { (k, v) -> k to v.sum() }.sortedByDescending { it.second }
+
+    fun youtube(so: JsonObject?): List<Pair<String, Double>> =
+        so.obj("youtube").objs("videos").filter { it.num("views") != null }
+            .map { (it.str("title")?.ifEmpty { null } ?: it.str("id").orEmpty()).take(48) to (it.num("views") ?: 0.0) }
+            .sortedByDescending { it.second }
+
+    /** Day-by-day series that share one set of dates; days missing from a source count as 0. Each source is (name, rows, key). */
+    fun align(sources: List<Triple<String, List<JsonObject>, String>>): Pair<List<String>, List<Pair<String, List<Double>>>> {
+        val labels = sources.flatMap { (_, rows, _) -> rows.mapNotNull { it.str("date") } }.distinct().sorted()
+        return labels to sources.map { (name, rows, key) ->
+            val by = rows.groupBy({ it.str("date").orEmpty() }, { it.num(key) ?: 0.0 }).mapValues { it.value.sum() }
+            name to labels.map { by[it] ?: 0.0 }
+        }
+    }
+
+    /** The busiest weekday and hour of a Mon-first, 24-column grid, like "Tue 14:00 (9)"; null for an empty grid. */
+    fun peak(grid: List<List<Double>>): String? {
+        var best = 0.0; var day = -1; var hour = -1
+        grid.forEachIndexed { d, row -> row.forEachIndexed { h, v -> if (v > best) { best = v; day = d; hour = h } } }
+        return if (best > 0) "${DAYS.getOrElse(day) { "" }} %02d:00 (${best.toInt()})".format(hour) else null
+    }
+}
+
+/** Ranked bars inside an existing panel: label and value on one line, a bar under it. */
+@Composable
+private fun BarRows(rows: List<Pair<String, Double>>, color: Color = J.cyan, limit: Int = 8) {
+    val max = rows.maxOfOrNull { it.second }?.coerceAtLeast(1.0) ?: 1.0
+    rows.take(limit).forEach { (label, value) ->
+        Column(Modifier.padding(top = 4.dp)) {
+            Row {
+                Text(label.ifBlank { "(none)" }, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+                Text(fmt(value), fontFamily = Mono, fontSize = 13.sp, color = J.muted)
+            }
+            GlowBar((value / max).toFloat(), color)
+        }
+    }
+    if (rows.size > limit) Muted("+${rows.size - limit} more")
+}
+
+/** A ranked list panel that says why it is empty (the web's listPanel); TopList draws nothing when empty. */
+@Composable
+private fun RankPanel(title: String, rows: List<Pair<String, Double>>, color: Color, empty: String, id: String) {
+    Panel(title, id = id) {
+        if (rows.isEmpty()) Muted(empty) else BarRows(rows, color)
+    }
+}
+
+@Composable
+private fun ChannelsPanel(ext: JsonObject?, ga: JsonObject?) {
+    Panel("Channel mix (GA4 sessions)", id = "marketing-channels") {
+        if (ga == null) { Muted(ext.obj("ga4").str("error") ?: "Reading GA4…"); return@Panel }
+        val rows = MarketingWeb.channels(ga)
+        if (rows.isEmpty()) Muted("No GA4 sessions in this range.") else Donut(rows, "sessions")
+    }
+}
+
+@Composable
+private fun OutreachFunnelPanel(pipe: JsonObject?, camps: JsonObject?, mail: JsonObject?) {
+    Panel("Outreach funnel", id = "marketing-funnel") {
+        Funnel(listOf(
+            "Prospects queued" to pipe?.num("queued"),
+            "Reviewed by the sweep" to pipe?.num("swept"),
+            "With a Live Report" to pipe?.num("withLiveReport"),
+            "Leads in campaigns" to camps?.num("leads"),
+            "Contacted" to mail?.num("contacted"),
+            "Opened" to mail?.num("opened"),
+            "Replied" to mail?.num("replies"),
+            "Interested" to mail?.num("interested"),
+            "Meetings" to mail?.num("meetings")
+        ))
+    }
+}
+
+@Composable
+private fun WeeklyPlanPanel(pipe: JsonObject?, mail: JsonObject?, plan: JsonObject?) {
+    Panel("This week against the plan", id = "marketing-weekly") {
+        val weekly = plan.obj("weekly")
+        val rates = mail.obj("rates")
+        val contacted = (mail.num("contacted") ?: 0.0) > 0
+        val openOff = contacted && mail?.bool("openTracking") == false
+        listOf(
+            arrayOf("Prospects reviewed this week", pipe.num("thisWeek"), weekly.num("prospects"), ""),
+            arrayOf("Open rate", if (contacted && !openOff) rates.num("open") else null, weekly.num("openPct"), "%"),
+            arrayOf("Reply rate", if (contacted) rates.num("reply") else null, weekly.num("replyPct"), "%"),
+            arrayOf("Positive replies", if (contacted) rates.num("positive") else null, weekly.num("positivePct"), "%")
+        ).forEach { r ->
+            val metric = r[0] as String
+            val now = r[1] as Double?
+            val target = r[2] as Double?
+            val unit = r[3] as String
+            Column(Modifier.padding(top = 4.dp)) {
+                Row {
+                    Text(metric, fontSize = 13.sp, modifier = Modifier.weight(1f))
+                    Text((if (metric == "Open rate" && openOff) "Not tracked" else now?.let { fmt(it) + unit } ?: "—") + " of " + (target?.let { fmt(it) + unit } ?: "—"),
+                        fontFamily = Mono, fontSize = 13.sp, color = if (now == null || target == null) J.muted else if (now >= target) J.green else J.text)
+                }
+                GlowBar(if (now == null || target == null || target == 0.0) 0f else (now / target).coerceIn(0.0, 1.0).toFloat())
+            }
+        }
+    }
+}
+
+@Composable
+private fun PlanTimelinePanel(plan: JsonObject) {
+    val day = plan.num("day")?.toInt() ?: 0
+    val length = plan.num("length")?.toInt() ?: 0
+    val phase = plan.obj("phase")?.str("name")
+    Panel("90-day plan · " + (if (day > 0) "day ${minOf(day, length)} of $length" else "starts ${plan.str("start") ?: ""}") + (phase?.let { " · $it" } ?: ""), id = "marketing-timeline") {
+        GlowBar(if (day > 0 && length > 0) minOf(day, length).toFloat() / length else 0f, J.violet)
+        Row(Modifier.fillMaxWidth()) {
+            Muted(plan.str("start").orEmpty())
+            Spacer(Modifier.weight(1f))
+            Muted(plan.str("end").orEmpty())
+        }
+        plan.objs("phases").forEachIndexed { i, p -> KeyRow(p.str("name").orEmpty(), "${p.str("start").orEmpty()} → ${p.str("end").orEmpty()}", SLICES[i % SLICES.size]) }
+        plan.objs("milestones").forEach { m -> KeyRow("${m.str("label").orEmpty()} · ${m.str("date").orEmpty()}", if (m.bool("past") == true) "past" else "", J.dim) }
+    }
+}
+
+@Composable
+private fun OutputPanel(so: JsonObject?, pipe: JsonObject?, notes: JsonObject?) {
+    Panel("What went out per day", id = "marketing-output") {
+        val (labels, series) = MarketingWeb.align(listOf(
+            Triple("Social posts", so.objs("daily"), "posts"),
+            Triple("Prospects reviewed", pipe.objs("daily"), "reviews"),
+            Triple("Follow-up notes", notes.objs("daily"), "sent")
+        ))
+        if (labels.isEmpty()) Muted("No data in this range.") else LineChart(series, labels, listOf(J.violet, J.cyan, J.amber))
+    }
+}
+
+@Composable
+private fun ResponsePanel(ga: JsonObject?, gsc: JsonObject?, money: JsonObject?) {
+    Panel("What came back per day", id = "marketing-response") {
+        val (labels, series) = MarketingWeb.align(listOf(
+            Triple("GA4 sessions", ga.objs("daily"), "sessions"),
+            Triple("Google clicks", gsc.objs("daily"), "clicks"),
+            Triple("Revenue (USD)", money.objs("daily"), "usd")
+        ))
+        if (labels.isEmpty()) Muted("No data in this range.") else LineChart(series, labels, listOf(J.cyan, J.green, J.amber))
+    }
+}
+
+@Composable
+private fun CampSeqPanel(camps: JsonObject) {
+    Panel("Campaigns by sequence", id = "marketing-camp-seq") {
+        val rows = camps.pairs("bySequence")
+        if (rows.isEmpty()) Muted("No campaigns in Instantly yet.") else Donut(rows, "campaigns")
+    }
+}
+
+@Composable
+private fun MailboxesPanel(ext: JsonObject?, ou: JsonObject?, mail: JsonObject?, th: JsonObject?) {
+    Panel("Mailboxes and warm-up", id = "marketing-mailboxes") {
+        if (mail == null) { Muted(ou.obj("instantly").str("error") ?: ext.obj("outreach").str("error") ?: "Reading the mailboxes…"); return@Panel }
+        val accounts = mail.objs("accounts")
+        if (accounts.isEmpty()) { Muted("No mailboxes connected."); return@Panel }
+        val warmNeed = th.num("outreachWarmup") ?: 80.0
+        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            accounts.forEach { a -> Ring(a.num("score"), a.str("email").orEmpty().substringBefore('@').uppercase().take(12)) }
+        }
+        accounts.forEach { a ->
+            val score = a.num("score")
+            val good = a.str("status") == "active" && a.str("warmup") == "on" && (score == null || score >= warmNeed)
+            StatusRow(if (good) "good" else "warn", a.str("email").orEmpty(),
+                listOfNotNull(a.str("status"), "warm-up " + (a.str("warmup") ?: "—"), score?.let { "score " + fmt(it) }, a.num("dailyLimit")?.let { "limit " + fmt(it) + "/day" }).joinToString(" · "))
+            a.str("error")?.takeIf { it.isNotEmpty() }?.let { StatusRow("alert", "Reconnect in Instantly", it, url = "https://app.instantly.ai/app/accounts") }
+        }
+    }
+}
+
+@Composable
+private fun DomainPanel(ext: JsonObject?, ou: JsonObject?) {
+    val dns = ou.obj("mail")
+    Panel("Sending domain" + (dns.str("domain")?.takeIf { it.isNotEmpty() }?.let { " · $it" } ?: ""), id = "marketing-domain") {
+        val checks = dns.objs("checks")
+        if (checks.isEmpty()) Muted(dns.str("error") ?: ext.obj("outreach").str("error") ?: "Checking the sending domain…")
+        checks.forEach { StatusRow(if (it.bool("ok") == true) "good" else "alert", it.str("name").orEmpty(), it.str("detail")) }
+    }
+}
+
+@Composable
+private fun SweepResultsPanel(ext: JsonObject?, pipe: JsonObject?) {
+    Panel("Sweep results for prospects", id = "marketing-results") {
+        if (pipe == null) { Muted(ext.obj("outreach").obj("pipeline").str("error") ?: ext.obj("outreach").str("error") ?: "Reading the sweep…"); return@Panel }
+        KpiPairs(listOf(KpiData("Avg score", fmt(pipe.num("avgScore"))),
+            KpiData("Left in queue", fmt(pipe.num("left")), alert = pipe.num("left") == 0.0 && (pipe.num("queued") ?: 0.0) > 0)))
+        val rows = pipe.pairs("results")
+        if (rows.isEmpty()) Muted("No prospect reviewed in this range.") else BarRows(rows, J.green)
+    }
+}
+
+@Composable
+private fun SocialResultsPanel(ext: JsonObject?, so: JsonObject?) {
+    Panel("Post results", id = "marketing-social-results") {
+        if (so == null) { Muted(ext.obj("social").str("error") ?: "Reading the social ledgers…"); return@Panel }
+        val rows = listOf("sent" to (so.num("sent") ?: 0.0), "failed" to (so.num("failed") ?: 0.0)) +
+            (so.obj("scheduled").num("count")?.takeIf { it > 0 }?.let { listOf("scheduled" to it) } ?: emptyList())
+        if (rows.sumOf { it.second } <= 0) Muted("No posts in this range.") else Donut(rows, "posts")
+    }
+}
+
+/** "When marketing visits arrive" (#2784): weekday by hour of visits from a social network or an outreach link. */
+@Composable
+private fun MarketingHeat(snap: JsonObject?) {
+    val grid = (snap?.get("socialHeat") as? JsonArray)?.map { it.doubles() } ?: emptyList()
+    if (grid.isEmpty()) Panel("When marketing visits arrive", id = "marketing-heat") { Muted("No visits from social or outreach links in this range yet.") }
+    else Heatmap(grid, MarketingWeb.peak(grid), title = "When marketing visits arrive", id = "marketing-heat")
+}
+
+@Composable
+private fun EmailPanel(ext: JsonObject?, email: JsonObject?, th: JsonObject?) {
+    Panel("Email delivery (SendGrid)", id = "marketing-email") {
+        if (email == null) { Muted(ext.obj("email").str("error") ?: "Asking SendGrid…"); return@Panel }
+        val rates = email.obj("rates")
+        val totals = email.obj("totals")
+        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Ring(rates.num("delivered"), "DELIVERED")
+            Ring(rates.num("bad")?.let { (100 - it).coerceAtLeast(0.0) }, "NOT BOUNCED")
+        }
+        KpiPairs(listOf(KpiData("Sent", fmt(totals.num("processed"))), KpiData("Bounced", fmt(totals.num("bounces")), alert = (totals.num("bounces") ?: 0.0) > 0),
+            KpiData("Spam reports", fmt(totals.num("spam_reports")), alert = (totals.num("spam_reports") ?: 0.0) > 0)))
+        if ((rates.num("bad") ?: 0.0) >= (th.num("emailBadPct") ?: Double.MAX_VALUE)) Text("Bounces and blocks are over your limit.", color = J.amber, fontSize = 12.sp)
+    }
+}
+
+@Composable
+private fun RevenuePanel(ext: JsonObject?, money: JsonObject?) {
+    Panel("Revenue by purpose", id = "marketing-revenue") {
+        if (money == null) { Muted(ext.obj("money").str("error") ?: "Reading payments…"); return@Panel }
+        val rows = money.pairs("byPurpose").map { it.first to Math.round(it.second).toDouble() }
+        if (rows.sumOf { it.second } <= 0) Muted("No sales in this range.") else Donut(rows, "USD")
+    }
+}
+
+private val MK_LINKS = listOf(
+    "Instantly campaigns" to "https://app.instantly.ai/app/campaigns",
+    "Instantly Unibox" to "https://app.instantly.ai/app/unibox",
+    "Instantly mailboxes" to "https://app.instantly.ai/app/accounts",
+    "Outlook (qalabreview.com)" to "https://outlook.office.com/mail/",
+    "Microsoft 365 admin" to "https://admin.cloud.microsoft/",
+    "Cloudflare" to "https://dash.cloudflare.com/",
+    "Buffer" to "https://publish.buffer.com/",
+    "YouTube Studio" to "https://studio.youtube.com/",
+    "TikTok Studio" to "https://www.tiktok.com/tiktokstudio",
+    "LinkedIn" to "https://www.linkedin.com/mynetwork/",
+    "Meta Business Suite" to "https://business.facebook.com/",
+    "Social hub" to "https://carlosandmunoz.com/qa-review-social.html",
+    "GA4" to "https://analytics.google.com/analytics/web/#/p495572902/reports/intelligenthome",
+    "Search Console" to "https://search.google.com/search-console?resource_id=sc-domain:carlosandmunoz.com",
+    "qalabreview.com" to "https://qalabreview.com/"
+)
+
+/** The web's MK_LINKS: one tap to each console marketing works in. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ConsolesPanel() {
+    val uri = LocalUriHandler.current
+    Panel("Consoles", id = "marketing-links") {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            MK_LINKS.forEach { (label, url) -> TextButton({ runCatching { uri.openUri(url) } }) { Text("$label ↗", color = J.cyan, fontSize = 13.sp) } }
         }
     }
 }
