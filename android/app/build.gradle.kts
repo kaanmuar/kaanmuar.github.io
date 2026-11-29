@@ -181,4 +181,7 @@ dependencies {
     testImplementation(libs.junit)
     // Real org.json for JVM unit tests (Android's stub throws "not mocked" on put/get).
     testImplementation("org.json:json:20240303")
+    // Auth MockWebServer tests (#4537); pin to the same OkHttp line as production.
+    testImplementation("com.squareup.okhttp3:mockwebserver:4.12.0")
+    testImplementation(libs.kotlinx.coroutines.android)
 }

@@ -25,13 +25,13 @@ import kotlin.math.sin
 
 /** The listening orb: a glowing core that swells with the voice, orbit rings and a waveform halo. */
 @Composable
-fun VoiceOrb(level: Float, active: Boolean, size: Dp = 64.dp, color: Color = J.cyan) {
+fun VoiceOrb(level: Float, active: Boolean, size: Dp = 64.dp, color: Color = J.cyan, modifier: Modifier = Modifier) {
     val t = rememberInfiniteTransition(label = "orb")
     val spin by t.animateFloat(0f, 360f, infiniteRepeatable(tween(9000, easing = LinearEasing)), label = "spin")
     val idle by t.animateFloat(0.25f, 0.45f, infiniteRepeatable(tween(1400), RepeatMode.Reverse), label = "idle")
     val lvl by animateFloatAsState(if (active) level else 0f, spring(stiffness = 300f), label = "level")
     val swell = if (active) 0.35f + lvl * 0.65f else idle
-    Canvas(Modifier.size(size)) {
+    Canvas(modifier.size(size)) {
         val c = center
         val r = this.size.minDimension / 2
         drawCircle(Brush.radialGradient(listOf(color.copy(alpha = 0.55f * swell + 0.1f), color.copy(alpha = 0f)), c, r), r, c)

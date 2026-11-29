@@ -85,7 +85,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/carlosandmunoz/jarvis/ui/Github.kt"
-            line="511"
+            line="512"
             column="5"/>
     </issue>
 
@@ -96,7 +96,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/carlosandmunoz/jarvis/ui/Github.kt"
-            line="1101"
+            line="1102"
             column="5"/>
     </issue>
 
@@ -107,7 +107,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/carlosandmunoz/jarvis/ui/Github.kt"
-            line="1104"
+            line="1105"
             column="5"/>
     </issue>
 
@@ -118,7 +118,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/carlosandmunoz/jarvis/ui/Github.kt"
-            line="1105"
+            line="1106"
             column="5"/>
     </issue>
 
@@ -400,33 +400,11 @@
     <issue
         id="ComposeModifierMissing"
         message="This @Composable function emits content but doesn&apos;t have a modifier parameter.See https://slackhq.github.io/compose-lints/rules/#when-should-i-expose-modifier-parameters for more information."
-        errorLine1="fun EmailAddresses(a: JsonObject?) {"
-        errorLine2="    ~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/carlosandmunoz/jarvis/ui/Addresses.kt"
-            line="54"
-            column="5"/>
-    </issue>
-
-    <issue
-        id="ComposeModifierMissing"
-        message="This @Composable function emits content but doesn&apos;t have a modifier parameter.See https://slackhq.github.io/compose-lints/rules/#when-should-i-expose-modifier-parameters for more information."
         errorLine1="fun BriefSheet(item: JsonObject, s: UiState, vm: JarvisViewModel, open: (String) -> Unit, close: () -> Unit) {"
         errorLine2="    ~~~~~~~~~~">
         <location
             file="src/main/java/com/carlosandmunoz/jarvis/ui/BriefSheet.kt"
             line="64"
-            column="5"/>
-    </issue>
-
-    <issue
-        id="ComposeModifierMissing"
-        message="This @Composable function emits content but doesn&apos;t have a modifier parameter.See https://slackhq.github.io/compose-lints/rules/#when-should-i-expose-modifier-parameters for more information."
-        errorLine1="fun BriefRow(b: JsonObject, dim: Boolean = false, onClick: () -> Unit) {"
-        errorLine2="    ~~~~~~~~">
-        <location
-            file="src/main/java/com/carlosandmunoz/jarvis/ui/BriefSheet.kt"
-            line="208"
             column="5"/>
     </issue>
 
@@ -449,17 +427,6 @@
         <location
             file="src/main/java/com/carlosandmunoz/jarvis/ui/Components.kt"
             line="543"
-            column="5"/>
-    </issue>
-
-    <issue
-        id="ComposeModifierMissing"
-        message="This @Composable function emits content but doesn&apos;t have a modifier parameter.See https://slackhq.github.io/compose-lints/rules/#when-should-i-expose-modifier-parameters for more information."
-        errorLine1="fun Legend(items: List&lt;Pair&lt;String, Color>>) {"
-        errorLine2="    ~~~~~~">
-        <location
-            file="src/main/java/com/carlosandmunoz/jarvis/ui/Components.kt"
-            line="611"
             column="5"/>
     </issue>
 
@@ -499,28 +466,6 @@
     <issue
         id="ComposeModifierMissing"
         message="This @Composable function emits content but doesn&apos;t have a modifier parameter.See https://slackhq.github.io/compose-lints/rules/#when-should-i-expose-modifier-parameters for more information."
-        errorLine1="fun KeyRow(label: String, value: String, color: Color = J.text, url: String? = null) {"
-        errorLine2="    ~~~~~~">
-        <location
-            file="src/main/java/com/carlosandmunoz/jarvis/ui/Components.kt"
-            line="857"
-            column="5"/>
-    </issue>
-
-    <issue
-        id="ComposeModifierMissing"
-        message="This @Composable function emits content but doesn&apos;t have a modifier parameter.See https://slackhq.github.io/compose-lints/rules/#when-should-i-expose-modifier-parameters for more information."
-        errorLine1="fun StatusRow(level: String?, title: String, detail: String? = null, url: String? = null, onClick: (() -> Unit)? = null) {"
-        errorLine2="    ~~~~~~~~~">
-        <location
-            file="src/main/java/com/carlosandmunoz/jarvis/ui/Components.kt"
-            line="867"
-            column="5"/>
-    </issue>
-
-    <issue
-        id="ComposeModifierMissing"
-        message="This @Composable function emits content but doesn&apos;t have a modifier parameter.See https://slackhq.github.io/compose-lints/rules/#when-should-i-expose-modifier-parameters for more information."
         errorLine1="fun Heatmap(grid: List&lt;List&lt;Double>>, peak: String?, title: String = &quot;When people come&quot;, id: String) {"
         errorLine2="    ~~~~~~~">
         <location
@@ -532,55 +477,11 @@
     <issue
         id="ComposeModifierMissing"
         message="This @Composable function emits content but doesn&apos;t have a modifier parameter.See https://slackhq.github.io/compose-lints/rules/#when-should-i-expose-modifier-parameters for more information."
-        errorLine1="fun Needs(x: JsonObject?) {"
-        errorLine2="    ~~~~~">
-        <location
-            file="src/main/java/com/carlosandmunoz/jarvis/ui/Components.kt"
-            line="920"
-            column="5"/>
-    </issue>
-
-    <issue
-        id="ComposeModifierMissing"
-        message="This @Composable function emits content but doesn&apos;t have a modifier parameter.See https://slackhq.github.io/compose-lints/rules/#when-should-i-expose-modifier-parameters for more information."
         errorLine1="fun ConsoleScreen(s: UiState, vm: JarvisViewModel) {"
         errorLine2="    ~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/carlosandmunoz/jarvis/ui/Console.kt"
             line="110"
-            column="5"/>
-    </issue>
-
-    <issue
-        id="ComposeModifierMissing"
-        message="This @Composable function emits content but doesn&apos;t have a modifier parameter.See https://slackhq.github.io/compose-lints/rules/#when-should-i-expose-modifier-parameters for more information."
-        errorLine1="fun CubeGlyph(color: Color = J.cyan, size: Dp = 14.dp) {"
-        errorLine2="    ~~~~~~~~~">
-        <location
-            file="src/main/java/com/carlosandmunoz/jarvis/ui/Depth.kt"
-            line="357"
-            column="5"/>
-    </issue>
-
-    <issue
-        id="ComposeModifierMissing"
-        message="This @Composable function emits content but doesn&apos;t have a modifier parameter.See https://slackhq.github.io/compose-lints/rules/#when-should-i-expose-modifier-parameters for more information."
-        errorLine1="fun Reactor(percent: Double?, label: String, size: Dp = 92.dp) {"
-        errorLine2="    ~~~~~~~">
-        <location
-            file="src/main/java/com/carlosandmunoz/jarvis/ui/Depth.kt"
-            line="365"
-            column="5"/>
-    </issue>
-
-    <issue
-        id="ComposeModifierMissing"
-        message="This @Composable function emits content but doesn&apos;t have a modifier parameter.See https://slackhq.github.io/compose-lints/rules/#when-should-i-expose-modifier-parameters for more information."
-        errorLine1="fun GlowDot(color: Color, pulse: Boolean = false) {"
-        errorLine2="    ~~~~~~~">
-        <location
-            file="src/main/java/com/carlosandmunoz/jarvis/ui/Depth.kt"
-            line="398"
             column="5"/>
     </issue>
 
@@ -752,17 +653,6 @@
     <issue
         id="ComposeModifierMissing"
         message="This @Composable function emits content but doesn&apos;t have a modifier parameter.See https://slackhq.github.io/compose-lints/rules/#when-should-i-expose-modifier-parameters for more information."
-        errorLine1="fun VoiceOrb(level: Float, active: Boolean, size: Dp = 64.dp, color: Color = J.cyan) {"
-        errorLine2="    ~~~~~~~~">
-        <location
-            file="src/main/java/com/carlosandmunoz/jarvis/ui/Listening.kt"
-            line="28"
-            column="5"/>
-    </issue>
-
-    <issue
-        id="ComposeModifierMissing"
-        message="This @Composable function emits content but doesn&apos;t have a modifier parameter.See https://slackhq.github.io/compose-lints/rules/#when-should-i-expose-modifier-parameters for more information."
         errorLine1="fun LocalPanel(s: UiState) {"
         errorLine2="    ~~~~~~~~~~">
         <location
@@ -778,7 +668,7 @@
         errorLine2="    ~~~~~~~~~~~~">
         <location
             file="src/main/java/com/carlosandmunoz/jarvis/ui/Main.kt"
-            line="171"
+            line="172"
             column="5"/>
     </issue>
 
@@ -789,7 +679,7 @@
         errorLine2="    ~~~~~~~~~~">
         <location
             file="src/main/java/com/carlosandmunoz/jarvis/ui/Main.kt"
-            line="229"
+            line="230"
             column="5"/>
     </issue>
 
@@ -800,7 +690,7 @@
         errorLine2="    ~~~~~~~~~">
         <location
             file="src/main/java/com/carlosandmunoz/jarvis/ui/Main.kt"
-            line="459"
+            line="468"
             column="5"/>
     </issue>
 
@@ -811,7 +701,7 @@
         errorLine2="    ~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/carlosandmunoz/jarvis/ui/Main.kt"
-            line="563"
+            line="572"
             column="5"/>
     </issue>
 
@@ -1038,17 +928,6 @@
     <issue
         id="ComposeModifierMissing"
         message="This @Composable function emits content but doesn&apos;t have a modifier parameter.See https://slackhq.github.io/compose-lints/rules/#when-should-i-expose-modifier-parameters for more information."
-        errorLine1="fun DeckStrip(deck: List&lt;JsonObject>) {"
-        errorLine2="    ~~~~~~~~~">
-        <location
-            file="src/main/java/com/carlosandmunoz/jarvis/ui/Wide.kt"
-            line="87"
-            column="5"/>
-    </issue>
-
-    <issue
-        id="ComposeModifierMissing"
-        message="This @Composable function emits content but doesn&apos;t have a modifier parameter.See https://slackhq.github.io/compose-lints/rules/#when-should-i-expose-modifier-parameters for more information."
         errorLine1="fun Hologram(ready: Double?, visits: String, size: Dp = 180.dp) {"
         errorLine2="    ~~~~~~~~">
         <location
@@ -1124,17 +1003,6 @@
     </issue>
 
     <issue
-        id="ComposeModifierMissing"
-        message="This @Composable function emits content but doesn&apos;t have a modifier parameter.See https://slackhq.github.io/compose-lints/rules/#when-should-i-expose-modifier-parameters for more information."
-        errorLine1="fun NoDataRow(items: List&lt;Pair&lt;String, String>>) {"
-        errorLine2="    ~~~~~~~~~">
-        <location
-            file="src/main/java/com/carlosandmunoz/jarvis/ui/Wide.kt"
-            line="393"
-            column="5"/>
-    </issue>
-
-    <issue
         id="ComposeModifierReused"
         message="Modifiers should only be used once and by the root level layout of a Composable. This is true even if appended to or with other modifiers e.g. modifier.fillMaxWidth().Use Modifier (with a capital &apos;M&apos;) to construct a new Modifier that you can pass to other composables.See https://slackhq.github.io/compose-lints/rules/#dont-re-use-modifiers for more information."
         errorLine1="    if (title != null || unit != null || labels.isNotEmpty() || legend != null) { FramedSpark(values, color, modifier, title, unit, labels, legend, prefs); return }"
@@ -1181,22 +1049,11 @@
     <issue
         id="ComposeModifierWithoutDefault"
         message="This @Composable function has a modifier parameter but it doesn&apos;t have a default value.See https://slackhq.github.io/compose-lints/rules/#modifiers-should-have-default-parameters for more information."
-        errorLine1="private fun StageArrow(st: Github.Stage, modifier: Modifier) {"
-        errorLine2="                                         ~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/carlosandmunoz/jarvis/ui/Github.kt"
-            line="1213"
-            column="42"/>
-    </issue>
-
-    <issue
-        id="ComposeModifierWithoutDefault"
-        message="This @Composable function has a modifier parameter but it doesn&apos;t have a default value.See https://slackhq.github.io/compose-lints/rules/#modifiers-should-have-default-parameters for more information."
         errorLine1="private fun WorkerPanel(s: UiState, vm: JarvisViewModel, modifier: Modifier, ask: (String, () -> Unit) -> Unit, open: (String?) -> Unit) {"
         errorLine2="                                                         ~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/carlosandmunoz/jarvis/ui/Github.kt"
-            line="1251"
+            line="1252"
             column="58"/>
     </issue>
 
@@ -1207,7 +1064,7 @@
         errorLine2="                                                                 ~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/carlosandmunoz/jarvis/ui/Github.kt"
-            line="1374"
+            line="1375"
             column="66"/>
     </issue>
 
@@ -1218,7 +1075,7 @@
         errorLine2="                                                  ~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/carlosandmunoz/jarvis/ui/Github.kt"
-            line="1449"
+            line="1450"
             column="51"/>
     </issue>
 
@@ -1229,7 +1086,7 @@
         errorLine2="                                                                             ~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/carlosandmunoz/jarvis/ui/Main.kt"
-            line="318"
+            line="327"
             column="78"/>
     </issue>
 
@@ -1284,7 +1141,7 @@
         errorLine2="^">
         <location
             file="src/main/java/com/carlosandmunoz/jarvis/ui/Main.kt"
-            line="451"
+            line="460"
             column="1"/>
     </issue>
 
@@ -1297,17 +1154,6 @@
             file="src/main/java/com/carlosandmunoz/jarvis/SharePostActivity.kt"
             line="173"
             column="31"/>
-    </issue>
-
-    <issue
-        id="ComposeParameterOrder"
-        message="Parameters in a composable function should be ordered following this pattern: params without defaults, modifiers, params with defaults and optionally, a trailing function that might not have a default param.&#xA;Current params are: [label: String, value: String, delta: String? = null, dir: Int = 0, alert: Boolean = false, modifier: Modifier = Modifier, labelLines: Int = 1, open: Boolean = false, onClick: (() -> Unit)? = null] but should be [label: String, value: String, modifier: Modifier = Modifier, delta: String? = null, dir: Int = 0, alert: Boolean = false, labelLines: Int = 1, open: Boolean = false, onClick: (() -> Unit)? = null].&#xA;See https://slackhq.github.io/compose-lints/rules/#ordering-composable-parameters-properly for more information."
-        errorLine1="fun Kpi(label: String, value: String, delta: String? = null, dir: Int = 0, alert: Boolean = false, modifier: Modifier = Modifier, labelLines: Int = 1,"
-        errorLine2="       ^">
-        <location
-            file="src/main/java/com/carlosandmunoz/jarvis/ui/Components.kt"
-            line="459"
-            column="8"/>
     </issue>
 
     <issue
@@ -1334,6 +1180,28 @@
 
     <issue
         id="ComposeParameterOrder"
+        message="Parameters in a composable function should be ordered following this pattern: params without defaults, modifiers, params with defaults and optionally, a trailing function that might not have a default param.&#xA;Current params are: [label: String, value: String, color: Color = J.text, url: String? = null, modifier: Modifier = Modifier] but should be [label: String, value: String, modifier: Modifier = Modifier, color: Color = J.text, url: String? = null].&#xA;See https://slackhq.github.io/compose-lints/rules/#ordering-composable-parameters-properly for more information."
+        errorLine1="fun KeyRow(label: String, value: String, color: Color = J.text, url: String? = null, modifier: Modifier = Modifier) {"
+        errorLine2="          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/carlosandmunoz/jarvis/ui/Components.kt"
+            line="857"
+            column="11"/>
+    </issue>
+
+    <issue
+        id="ComposeParameterOrder"
+        message="Parameters in a composable function should be ordered following this pattern: params without defaults, modifiers, params with defaults and optionally, a trailing function that might not have a default param.&#xA;Current params are: [level: String?, title: String, detail: String? = null, url: String? = null, modifier: Modifier = Modifier, onClick: (() -> Unit)? = null] but should be [level: String?, title: String, modifier: Modifier = Modifier, detail: String? = null, url: String? = null, onClick: (() -> Unit)? = null].&#xA;See https://slackhq.github.io/compose-lints/rules/#ordering-composable-parameters-properly for more information."
+        errorLine1="fun StatusRow(level: String?, title: String, detail: String? = null, url: String? = null, modifier: Modifier = Modifier, onClick: (() -> Unit)? = null) {"
+        errorLine2="             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/carlosandmunoz/jarvis/ui/Components.kt"
+            line="867"
+            column="14"/>
+    </issue>
+
+    <issue
+        id="ComposeParameterOrder"
         message="Parameters in a composable function should be ordered following this pattern: params without defaults, modifiers, params with defaults and optionally, a trailing function that might not have a default param.&#xA;Current params are: [grid: List&lt;List&lt;Double>>, peak: String?, title: String = &quot;When people come&quot;, id: String] but should be [grid: List&lt;List&lt;Double>>, peak: String?, id: String, title: String = &quot;When people come&quot;].&#xA;See https://slackhq.github.io/compose-lints/rules/#ordering-composable-parameters-properly for more information."
         errorLine1="fun Heatmap(grid: List&lt;List&lt;Double>>, peak: String?, title: String = &quot;When people come&quot;, id: String) {"
         errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
@@ -1345,13 +1213,46 @@
 
     <issue
         id="ComposeParameterOrder"
-        message="Parameters in a composable function should be ordered following this pattern: params without defaults, modifiers, params with defaults and optionally, a trailing function that might not have a default param.&#xA;Current params are: [fraction: Float, color: Color = J.cyan, modifier: Modifier = Modifier] but should be [fraction: Float, modifier: Modifier = Modifier, color: Color = J.cyan].&#xA;See https://slackhq.github.io/compose-lints/rules/#ordering-composable-parameters-properly for more information."
-        errorLine1="fun GlowBar(fraction: Float, color: Color = J.cyan, modifier: Modifier = Modifier) {"
-        errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        message="Parameters in a composable function should be ordered following this pattern: params without defaults, modifiers, params with defaults and optionally, a trailing function that might not have a default param.&#xA;Current params are: [color: Color = J.cyan, size: Dp = 14.dp, modifier: Modifier = Modifier] but should be [modifier: Modifier = Modifier, color: Color = J.cyan, size: Dp = 14.dp].&#xA;See https://slackhq.github.io/compose-lints/rules/#ordering-composable-parameters-properly for more information."
+        errorLine1="fun CubeGlyph(color: Color = J.cyan, size: Dp = 14.dp, modifier: Modifier = Modifier) {"
+        errorLine2="             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/carlosandmunoz/jarvis/ui/Depth.kt"
-            line="315"
+            line="357"
+            column="14"/>
+    </issue>
+
+    <issue
+        id="ComposeParameterOrder"
+        message="Parameters in a composable function should be ordered following this pattern: params without defaults, modifiers, params with defaults and optionally, a trailing function that might not have a default param.&#xA;Current params are: [percent: Double?, label: String, size: Dp = 92.dp, modifier: Modifier = Modifier] but should be [percent: Double?, label: String, modifier: Modifier = Modifier, size: Dp = 92.dp].&#xA;See https://slackhq.github.io/compose-lints/rules/#ordering-composable-parameters-properly for more information."
+        errorLine1="fun Reactor(percent: Double?, label: String, size: Dp = 92.dp, modifier: Modifier = Modifier) {"
+        errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/carlosandmunoz/jarvis/ui/Depth.kt"
+            line="365"
             column="12"/>
+    </issue>
+
+    <issue
+        id="ComposeParameterOrder"
+        message="Parameters in a composable function should be ordered following this pattern: params without defaults, modifiers, params with defaults and optionally, a trailing function that might not have a default param.&#xA;Current params are: [color: Color, pulse: Boolean = false, modifier: Modifier = Modifier] but should be [color: Color, modifier: Modifier = Modifier, pulse: Boolean = false].&#xA;See https://slackhq.github.io/compose-lints/rules/#ordering-composable-parameters-properly for more information."
+        errorLine1="fun GlowDot(color: Color, pulse: Boolean = false, modifier: Modifier = Modifier) {"
+        errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/carlosandmunoz/jarvis/ui/Depth.kt"
+            line="398"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="ComposeParameterOrder"
+        message="Parameters in a composable function should be ordered following this pattern: params without defaults, modifiers, params with defaults and optionally, a trailing function that might not have a default param.&#xA;Current params are: [level: Float, active: Boolean, size: Dp = 64.dp, color: Color = J.cyan, modifier: Modifier = Modifier] but should be [level: Float, active: Boolean, modifier: Modifier = Modifier, size: Dp = 64.dp, color: Color = J.cyan].&#xA;See https://slackhq.github.io/compose-lints/rules/#ordering-composable-parameters-properly for more information."
+        errorLine1="fun VoiceOrb(level: Float, active: Boolean, size: Dp = 64.dp, color: Color = J.cyan, modifier: Modifier = Modifier) {"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/carlosandmunoz/jarvis/ui/Listening.kt"
+            line="28"
+            column="13"/>
     </issue>
 
     <issue
@@ -1390,7 +1291,7 @@
     <issue
         id="ComposeUnstableCollections"
         message="The Compose Compiler cannot infer the stability of a parameter if a List&lt;Pair&lt;String, Color>> is used in it, even if the item type is stable.&#xA;You should use Kotlinx Immutable Collections instead: `items: ImmutableList&lt;Pair&lt;String, Color>>` or create an `@Immutable` wrapper for this class: `@Immutable data class ItemsList(val items: List&lt;Pair&lt;String, Color>>)`&#xA;See https://slackhq.github.io/compose-lints/rules/#avoid-using-unstable-collections for more information."
-        errorLine1="fun Legend(items: List&lt;Pair&lt;String, Color>>) {"
+        errorLine1="fun Legend(items: List&lt;Pair&lt;String, Color>>, modifier: Modifier = Modifier) {"
         errorLine2="                  ~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/carlosandmunoz/jarvis/ui/Components.kt"
@@ -1702,7 +1603,7 @@
         errorLine2="                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/carlosandmunoz/jarvis/ui/Github.kt"
-            line="1137"
+            line="1138"
             column="32"/>
     </issue>
 
@@ -1885,7 +1786,7 @@
     <issue
         id="ComposeUnstableCollections"
         message="The Compose Compiler cannot infer the stability of a parameter if a List&lt;JsonObject> is used in it, even if the item type is stable.&#xA;You should use Kotlinx Immutable Collections instead: `deck: ImmutableList&lt;JsonObject>` or create an `@Immutable` wrapper for this class: `@Immutable data class DeckList(val items: List&lt;JsonObject>)`&#xA;See https://slackhq.github.io/compose-lints/rules/#avoid-using-unstable-collections for more information."
-        errorLine1="fun DeckStrip(deck: List&lt;JsonObject>) {"
+        errorLine1="fun DeckStrip(deck: List&lt;JsonObject>, modifier: Modifier = Modifier) {"
         errorLine2="                    ~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/carlosandmunoz/jarvis/ui/Wide.kt"
@@ -2039,7 +1940,7 @@
     <issue
         id="ComposeUnstableCollections"
         message="The Compose Compiler cannot infer the stability of a parameter if a List&lt;Pair&lt;String, String>> is used in it, even if the item type is stable.&#xA;You should use Kotlinx Immutable Collections instead: `items: ImmutableList&lt;Pair&lt;String, String>>` or create an `@Immutable` wrapper for this class: `@Immutable data class ItemsList(val items: List&lt;Pair&lt;String, String>>)`&#xA;See https://slackhq.github.io/compose-lints/rules/#avoid-using-unstable-collections for more information."
-        errorLine1="fun NoDataRow(items: List&lt;Pair&lt;String, String>>) {"
+        errorLine1="fun NoDataRow(items: List&lt;Pair&lt;String, String>>, modifier: Modifier = Modifier) {"
         errorLine2="                     ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/carlosandmunoz/jarvis/ui/Wide.kt"

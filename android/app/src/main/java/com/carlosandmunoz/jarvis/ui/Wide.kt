@@ -84,10 +84,10 @@ val SLICES = listOf(J.cyan, J.violet, J.amber, J.green, J.pink, Color(0xFF7AA2FF
 
 /** The deck: readiness, revenue, visits, alerts and uptime from snapshot.wide.deck, in one row when five fit. */
 @Composable
-fun DeckStrip(deck: List<JsonObject>) {
+fun DeckStrip(deck: List<JsonObject>, modifier: Modifier = Modifier) {
     if (deck.isEmpty()) return
     val items = deck.map { k -> KpiData(k.str("label") ?: "", k.prim("value").text(), k.str("delta"), k.num("dir")?.toInt() ?: 0, k.prim("alert")?.content == "true") }
-    BoxWithConstraints(Modifier.fillMaxWidth()) {
+    BoxWithConstraints(modifier.fillMaxWidth()) {
         if (maxWidth >= 520.dp) Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             items.forEach { Kpi(it.label, it.value, Modifier.weight(1f).fillMaxHeight(), it.delta, it.dir, it.alert, labelLines = 2) }
         } else Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { KpiPairs(items) }
@@ -390,10 +390,10 @@ fun UptimeStrip(days: List<Double?>) {
 /** Panels with nothing to show yet, folded into one row of chips; a tap says why. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun NoDataRow(items: List<Pair<String, String>>) {
+fun NoDataRow(items: List<Pair<String, String>>, modifier: Modifier = Modifier) {
     if (items.isEmpty()) return
     var open by remember { mutableStateOf<String?>(null) }
-    Column(Modifier.layoutId(WIDE).fillMaxWidth().padding(horizontal = 14.dp, vertical = 8.dp)
+    Column(modifier.layoutId(WIDE).fillMaxWidth().padding(horizontal = 14.dp, vertical = 8.dp)
         .border(1.dp, J.line, RoundedCornerShape(12.dp)).padding(horizontal = 12.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text("NO DATA YET", fontFamily = Mono, fontSize = 10.sp, letterSpacing = 1.5.sp, color = J.dim, modifier = Modifier.align(Alignment.CenterVertically))

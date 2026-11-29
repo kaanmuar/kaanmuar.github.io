@@ -354,22 +354,22 @@ fun GlassChip(label: String, selected: Boolean, modifier: Modifier = Modifier, o
 
 /** Small spinning wireframe cube that marks a section title. */
 @Composable
-fun CubeGlyph(color: Color = J.cyan, size: Dp = 14.dp) {
+fun CubeGlyph(color: Color = J.cyan, size: Dp = 14.dp, modifier: Modifier = Modifier) {
     val t = rememberInfiniteTransition(label = "glyph")
     val a by t.animateFloat(0f, (2 * Math.PI).toFloat(), infiniteRepeatable(tween(9000, easing = LinearEasing)), label = "a")
-    Canvas(Modifier.size(size)) { solid(CUBE, CUBE_EDGES, center, this.size.minDimension * 0.30f, a * 0.6f + 0.6f, a, color, 1f) }
+    Canvas(modifier.size(size)) { solid(CUBE, CUBE_EDGES, center, this.size.minDimension * 0.30f, a * 0.6f + 0.6f, a, color, 1f) }
 }
 
 /** The web page's arc reactor: segmented outer ring and a counter-spinning inner ring around a breathing core, filled to the readiness. */
 @Composable
-fun Reactor(percent: Double?, label: String, size: Dp = 92.dp) {
+fun Reactor(percent: Double?, label: String, size: Dp = 92.dp, modifier: Modifier = Modifier) {
     val t = rememberInfiniteTransition(label = "reactor")
     val spin by t.animateFloat(0f, 360f, infiniteRepeatable(tween(14000, easing = LinearEasing)), label = "spin")
     val breathe by t.animateFloat(0.55f, 1f, infiniteRepeatable(tween(2200, easing = FastOutSlowInEasing), RepeatMode.Reverse), label = "breathe")
     val fill = remember { Animatable(0f) }
     LaunchedEffect(percent) { fill.animateTo(((percent ?: 0.0) / 100).toFloat().coerceIn(0f, 1f), tween(1200, easing = FastOutSlowInEasing)) }
     val c = if ((percent ?: 0.0) >= 90) J.cyan else if ((percent ?: 0.0) >= 70) J.amber else J.pink
-    Box(Modifier.size(size), contentAlignment = Alignment.Center) {
+    Box(modifier.size(size), contentAlignment = Alignment.Center) {
         Canvas(Modifier.fillMaxSize()) {
             val r = this.size.minDimension / 2
             drawCircle(Brush.radialGradient(listOf(c.copy(alpha = 0.35f * breathe), Color.Transparent), center, r * 1.15f), r * 1.15f)
@@ -395,10 +395,10 @@ fun Reactor(percent: Double?, label: String, size: Dp = 92.dp) {
 
 /** Glowing status dot; alerts pulse. */
 @Composable
-fun GlowDot(color: Color, pulse: Boolean = false) {
+fun GlowDot(color: Color, pulse: Boolean = false, modifier: Modifier = Modifier) {
     val t = rememberInfiniteTransition(label = "dot")
     val p by t.animateFloat(0f, 1f, infiniteRepeatable(tween(1400, easing = LinearEasing)), label = "p")
-    Canvas(Modifier.size(12.dp).padding(1.dp)) {
+    Canvas(modifier.size(12.dp).padding(1.dp)) {
         val r = size.minDimension / 2
         if (pulse) drawCircle(color.copy(alpha = 0.5f * (1 - p)), r * (0.6f + p * 1.1f))
         drawCircle(color.copy(alpha = 0.25f), r)

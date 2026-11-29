@@ -36,6 +36,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -84,11 +87,12 @@ class AssistActivity : FragmentActivity() {
             JarvisTheme {
                 val heard by listener.state.collectAsState()
                 val speaking by speaker.speaking.collectAsState()
-                Box(Modifier.fillMaxSize().clickable(remember { MutableInteractionSource() }, null) { dismiss() }, contentAlignment = Alignment.BottomCenter) {
+                Box(Modifier.fillMaxSize().semantics { contentDescription = "Dismiss"; testTag = "assist_dismiss_scrim" }.clickable(remember { MutableInteractionSource() }, null) { dismiss() }, contentAlignment = Alignment.BottomCenter) {
                     Column(
                         Modifier.sheetFit().fillMaxWidth().navigationBarsPadding().padding(12.dp).reveal()
                             .background(J.bg.copy(alpha = 0.94f), RoundedCornerShape(20.dp)).glass(radius = 20.dp)
-                            .clickable(remember { MutableInteractionSource() }, null) { }.padding(18.dp).animateContentSize(),
+                            .clickable(remember { MutableInteractionSource() }, null) { }
+                            .semantics { testTag = "assist_sheet" }.padding(18.dp).animateContentSize(),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         Text("JARVIS", color = J.cyan, fontFamily = Mono, fontSize = 11.sp, letterSpacing = 3.sp)
@@ -96,7 +100,7 @@ class AssistActivity : FragmentActivity() {
                         if (!signedIn) {
                             Text("Sign in to Jarvis first", color = J.text, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
                             Spacer(Modifier.height(8.dp))
-                            ActionButton("Open Jarvis", false) { startActivity(Home.open(this@AssistActivity, "overview")); finish() }
+                            ActionButton("Open Jarvis", false, Modifier.semantics { testTag = "assist_open" }) { startActivity(Home.open(this@AssistActivity, "overview")); finish() }
                             return@Column
                         }
                         VoiceOrb(heard.level, heard.listening || speaking != null || thinking, 112.dp, if (failed != null || heard.error != null) J.amber else J.cyan)
@@ -116,9 +120,9 @@ class AssistActivity : FragmentActivity() {
                         (failed ?: heard.error)?.let { Text(it, color = J.amber, fontSize = 14.sp, modifier = Modifier.padding(top = 8.dp)) }
                         Spacer(Modifier.height(12.dp))
                         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                            ActionButton(if (heard.listening) "Stop" else "Ask again", false) { if (heard.listening) listener.stop() else listen() }
-                            ActionButton("Hands-free", false) { handsFree() }
-                            ActionButton("Open Jarvis", false) { startActivity(Home.open(this@AssistActivity, "overview")); finish() }
+                            ActionButton(if (heard.listening) "Stop" else "Ask again", false, Modifier.semantics { testTag = if (heard.listening) "assist_stop" else "assist_ask_again" }) { if (heard.listening) listener.stop() else listen() }
+                            ActionButton("Hands-free", false, Modifier.semantics { testTag = "assist_hands_free" }) { handsFree() }
+                            ActionButton("Open Jarvis", false, Modifier.semantics { testTag = "assist_open" }) { startActivity(Home.open(this@AssistActivity, "overview")); finish() }
                         }
                     }
                 }

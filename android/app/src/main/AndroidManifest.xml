@@ -62,6 +62,7 @@
             android:label="@string/share_post_label"
             android:excludeFromRecents="true"
             android:taskAffinity=""
+            android:enableOnBackInvokedCallback="true"
             android:theme="@style/Theme.Jarvis.Sheet"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -82,6 +83,7 @@
             android:label="@string/share_label"
             android:excludeFromRecents="true"
             android:taskAffinity=""
+            android:enableOnBackInvokedCallback="true"
             android:theme="@style/Theme.Jarvis.Sheet"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -98,6 +100,7 @@
             android:excludeFromRecents="true"
             android:taskAffinity=""
             android:launchMode="singleTask"
+            android:enableOnBackInvokedCallback="true"
             android:theme="@style/Theme.Jarvis.Sheet">
             <intent-filter>
                 <action android:name="android.intent.action.ASSIST" />
@@ -228,6 +231,7 @@
             android:exported="false"
             android:excludeFromRecents="true"
             android:taskAffinity=""
+            android:enableOnBackInvokedCallback="true"
             android:theme="@style/Theme.Jarvis.Sheet" />
         <receiver android:name=".home.GoalsWidgetReceiver" android:exported="true" android:label="Jarvis goals">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>

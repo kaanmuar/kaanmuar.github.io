@@ -608,8 +608,8 @@ internal fun ChartTitle(title: String, color: Color? = null) {
 
 /** A colour swatch per series with its name, so a chart says what each colour is. */
 @Composable
-fun Legend(items: List<Pair<String, Color>>) {
-    Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+fun Legend(items: List<Pair<String, Color>>, modifier: Modifier = Modifier) {
+    Row(modifier, horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
         items.forEach { (name, c) ->
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.size(10.dp).clip(RoundedCornerShape(3.dp)).background(c))
@@ -854,9 +854,9 @@ fun TopList(title: String, rows: List<Pair<String, Double>>, limit: Int = 8,
 }
 
 @Composable
-fun KeyRow(label: String, value: String, color: Color = J.text, url: String? = null) {
+fun KeyRow(label: String, value: String, color: Color = J.text, url: String? = null, modifier: Modifier = Modifier) {
     val uri = LocalUriHandler.current
-    Row(Modifier.fillMaxWidth().let { if (url != null) it.clickable { runCatching { uri.openUri(url) } } else it }, verticalAlignment = Alignment.CenterVertically) {
+    Row(modifier.fillMaxWidth().let { if (url != null) it.clickable { runCatching { uri.openUri(url) } } else it }, verticalAlignment = Alignment.CenterVertically) {
         Text(label, fontSize = 13.sp, color = if (url != null) J.cyan else J.text, modifier = Modifier.weight(1f), maxLines = 2, overflow = TextOverflow.Ellipsis)
         Spacer(Modifier.width(8.dp))
         Text(value, fontSize = 13.sp, fontFamily = Mono, color = color, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 190.dp))
@@ -864,9 +864,9 @@ fun KeyRow(label: String, value: String, color: Color = J.text, url: String? = n
 }
 
 @Composable
-fun StatusRow(level: String?, title: String, detail: String? = null, url: String? = null, onClick: (() -> Unit)? = null) {
+fun StatusRow(level: String?, title: String, detail: String? = null, url: String? = null, modifier: Modifier = Modifier, onClick: (() -> Unit)? = null) {
     val uri = LocalUriHandler.current
-    Row(Modifier.fillMaxWidth().let { if (onClick != null) it.clickable(onClick = onClick) else if (url != null) it.clickable { runCatching { uri.openUri(url) } } else it }, verticalAlignment = Alignment.Top) {
+    Row(modifier.fillMaxWidth().let { if (onClick != null) it.clickable(onClick = onClick) else if (url != null) it.clickable { runCatching { uri.openUri(url) } } else it }, verticalAlignment = Alignment.Top) {
         Box(Modifier.padding(top = 4.dp)) { Dot(J.level(level)) }
         Spacer(Modifier.width(8.dp))
         Column(Modifier.weight(1f)) {
@@ -917,10 +917,12 @@ fun ActionButton(label: String, running: Boolean, modifier: Modifier = Modifier,
 }
 
 @Composable
-fun Needs(x: JsonObject?) {
+fun Needs(x: JsonObject?, modifier: Modifier = Modifier) {
     val needs = (x?.get("needs") as? kotlinx.serialization.json.JsonArray)?.map { it.text() } ?: emptyList()
-    if (x?.prim("ok")?.content == "false") Text("Down: " + (x.str("error") ?: "failed"), color = J.pink, fontSize = 12.sp)
-    needs.forEach { Text("Needs: $it", color = J.amber, fontSize = 12.sp) }
+    Column(modifier) {
+        if (x?.prim("ok")?.content == "false") Text("Down: " + (x.str("error") ?: "failed"), color = J.pink, fontSize = 12.sp)
+        needs.forEach { Text("Needs: $it", color = J.amber, fontSize = 12.sp) }
+    }
 }
 
 @Composable

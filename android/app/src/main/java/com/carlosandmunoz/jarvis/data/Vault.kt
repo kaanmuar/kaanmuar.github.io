@@ -12,7 +12,7 @@ import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 
 /** Small preferences store whose values are sealed with an AES key that never leaves the Android Keystore. */
-class Vault(context: Context) {
+class Vault(context: Context) : AuthVault {
     private val prefs = context.getSharedPreferences("jarvis_vault", Context.MODE_PRIVATE)
     private val alias = "jarvis_vault_key"
 
@@ -47,7 +47,7 @@ class Vault(context: Context) {
         private const val AUTH_SECONDS = 60
     }
 
-    fun put(name: String, value: String?) {
+    override fun put(name: String, value: String?) {
         if (value == null) { prefs.edit().remove(name).apply(); return }
         // Auth-gated keys throw until biometric/device unlock; don't crash the UI (#4528).
         runCatching {
@@ -57,7 +57,7 @@ class Vault(context: Context) {
         }
     }
 
-    fun get(name: String): String? {
+    override fun get(name: String): String? {
         val raw = prefs.getString(name, null) ?: return null
         return runCatching {
             val bytes = Base64.decode(raw, Base64.NO_WRAP)

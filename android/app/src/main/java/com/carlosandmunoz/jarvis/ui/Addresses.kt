@@ -2,6 +2,7 @@ package com.carlosandmunoz.jarvis.ui
 
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.sp
 import com.carlosandmunoz.jarvis.data.arr
 import com.carlosandmunoz.jarvis.data.bool
@@ -51,8 +52,8 @@ fun addressDetail(row: JsonObject?): String {
 fun domainChecks(domain: JsonObject?): String = domain.objs("checks").joinToString(" · ") { (it.str("name") ?: "?") + if (it.bool("ok") == true) " ✓" else " ✗" }
 
 @Composable
-fun EmailAddresses(a: JsonObject?) {
-    Panel("Email addresses", id = "systems-addresses", trailing = { Text(a.obj("counts").num("addresses")?.let { fmt(it) } ?: "", fontFamily = Mono, color = J.muted) }) {
+fun EmailAddresses(a: JsonObject?, modifier: Modifier = Modifier) {
+    Panel("Email addresses", modifier, id = "systems-addresses", trailing = { Text(a.obj("counts").num("addresses")?.let { fmt(it) } ?: "", fontFamily = Mono, color = J.muted) }) {
         if (a == null) { Muted("Email addresses are not in this snapshot."); return@Panel }
         if (a.bool("ok") == false) { Muted(a.str("error") ?: "Could not read the email addresses."); return@Panel }
         Needs(a)
