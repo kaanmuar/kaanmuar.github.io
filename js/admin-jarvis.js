@@ -10090,6 +10090,10 @@ export function mountJarvis({
 				const held =
 					view.contains(document.activeElement) && document.activeElement.dataset.keep ? document.activeElement : null;
 				const typedKept = Array.from(view.querySelectorAll('[data-keep]')).map((el) => [el.dataset.keep, el.value]);
+				// #3451 / #3059: stash live mk fields into S.mkForm before wipe so parallel loadExternal renders keep typed cc/address.
+				view.querySelectorAll('[data-mk-field]').forEach((el) => {
+					if (el.value) S.mkForm[el.dataset.mkField] = el.value;
+				});
 				const prev = S.product;
 				S.product = p.key;
 				view.innerHTML =

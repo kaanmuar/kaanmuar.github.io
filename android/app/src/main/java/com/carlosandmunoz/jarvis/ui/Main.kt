@@ -346,7 +346,9 @@ private fun Tabs(s: UiState, vm: JarvisViewModel, tab: Tab, product: String, mod
                         if (shownTab == Tab.Products) ProductChips(product, pickProduct)
                         if (s.snapshot != null) {
                             val layoutTab = if (shownTab == Tab.Products) product else shownTab.name.lowercase()
-                            LayoutBar(layoutTab, { Layouts.read(s.snapshot, it) }, vm::saveLayout, canUndo = s.layoutUndoDepth > 0, onUndo = vm::undoLayout)
+                            // #4535: one Layouts.read per (snapshot, tab) across bar + masonry.
+                            val layoutSaved = remember(s.snapshot, layoutTab) { Layouts.read(s.snapshot, layoutTab) }
+                            LayoutBar(layoutTab, { tab -> if (tab == layoutTab) layoutSaved else Layouts.read(s.snapshot, tab) }, vm::saveLayout, canUndo = s.layoutUndoDepth > 0, onUndo = vm::undoLayout)
                         }
                     }
                     Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())) {
@@ -356,8 +358,8 @@ private fun Tabs(s: UiState, vm: JarvisViewModel, tab: Tab, product: String, mod
                         }
                         if (s.snapshot != null) {
                             val layoutTab = if (shownTab == Tab.Products) product else shownTab.name.lowercase()
-                            val saved = Layouts.read(s.snapshot, layoutTab)
-                            val chartPrefs = ChartPrefs.clean(s.snapshot.obj("settings").obj("charts"))
+                            val saved = remember(s.snapshot, layoutTab) { Layouts.read(s.snapshot, layoutTab) }
+                            val chartPrefs = remember(s.snapshot) { ChartPrefs.clean(s.snapshot.obj("settings").obj("charts")) }
                             CompositionLocalProvider(
                                 LocalLayoutTab provides layoutTab,
                                 LocalLayout provides saved,

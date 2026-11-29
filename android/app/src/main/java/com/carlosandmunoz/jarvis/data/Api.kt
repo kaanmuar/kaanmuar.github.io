@@ -20,8 +20,12 @@ import okio.source
 import java.io.File
 
 /** The jarvis Cloud Function: one POST per op, the same API admin.html uses. Answers are kept on disk for offline use. */
-class Api(context: Context, private val http: OkHttpClient, private val auth: Auth) {
-    private val dir = File(context.filesDir, "jarvis").apply { mkdirs() }
+class Api(private val dir: File, private val http: OkHttpClient, private val auth: Auth) {
+    /** App entry: keeps answers under filesDir/jarvis. File ctor is for JVM tests (#4537). */
+    constructor(context: Context, http: OkHttpClient, auth: Auth) :
+        this(File(context.filesDir, "jarvis").apply { mkdirs() }, http, auth)
+
+    init { dir.mkdirs() }
 
     class Saved(val json: JsonObject, val at: Long)
 
@@ -59,7 +63,8 @@ class Api(context: Context, private val http: OkHttpClient, private val auth: Au
         versions, or an answer that cannot be applied, it fetches the whole snapshot.
         #4531: sends If-None-Match; a 304 bumps the file's time without rewriting JSON. */
     suspend fun snapshot(days: Int, only: Collection<String> = emptyList()): Saved = merging.withLock {
-        val kept = saved("snapshot", days)?.json
+        // #4535: disk parse + etag read stay off the main thread (widgets still use sync saved()).
+        val kept = withContext(Dispatchers.IO) { saved("snapshot", days)?.json }
         val since = Sections.since(kept)
         val extra = (if (since == null) emptyMap() else mapOf("since" to since)) +
             if (only.isEmpty()) emptyMap() else mapOf("only" to JsonArray(only.map(::JsonPrimitive)))
@@ -68,7 +73,9 @@ class Api(context: Context, private val http: OkHttpClient, private val auth: Au
             device?.let { put("device", it) }
             extra.forEach { (k, v) -> put(k, v) }
         }.toString()
-        val etag = etagFile(days).takeIf { it.exists() }?.readText()?.trim()?.takeIf { it.isNotEmpty() }
+        val etag = withContext(Dispatchers.IO) {
+            etagFile(days).takeIf { it.exists() }?.readText()?.trim()?.takeIf { it.isNotEmpty() }
+        }
         var out = send(body, auth.token(), etag)
         if (out.code == 401 || out.code == 403) out = send(body, auth.token(force = true), etag)
         if (out.code == 401 || out.code == 403) throw Auth.AuthError(out.json.str("error") ?: "Sign in with the owner account.")
