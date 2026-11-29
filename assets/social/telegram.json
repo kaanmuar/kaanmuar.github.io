@@ -617,6 +617,17 @@
     "checked": "2026-11-29T02:44:12.094Z"
    }
   ],
+  "auto-2026-11-19/47-u-anson-ch": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "164",
+    "at": "2026-11-29T11:00:10.912Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/164",
+    "checked": "2026-11-29T11:00:16.820Z"
+   }
+  ],
   "auto-2026-11-20/01-u-artedentalmvd-com": [
    {
     "channel": "telegram",
@@ -1382,6 +1393,17 @@
     "result": "sent",
     "url": "https://t.me/qalab_live/162",
     "checked": "2026-11-29T02:44:16.740Z"
+   }
+  ],
+  "runs-100/16-mit": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "165",
+    "at": "2026-11-29T11:00:16.820Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/165",
+    "checked": "2026-11-29T11:00:21.957Z"
    }
   ],
   "runs-2026-10/01-govuk": [
