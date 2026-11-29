@@ -386,16 +386,6 @@
             column="5"/>
     </issue>
 
-    <issue
-        id="ComposeModifierMissing"
-        message="This @Composable function emits content but doesn&apos;t have a modifier parameter.See https://slackhq.github.io/compose-lints/rules/#when-should-i-expose-modifier-parameters for more information."
-        errorLine1="fun ActionSettings(actions: JsonObject?, save: (JsonObject) -> Unit) {"
-        errorLine2="    ~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/carlosandmunoz/jarvis/ui/Actions.kt"
-            line="277"
-            column="5"/>
-    </issue>
 
     <issue
         id="ComposeModifierMissing"
@@ -463,16 +453,6 @@
             column="5"/>
     </issue>
 
-    <issue
-        id="ComposeModifierMissing"
-        message="This @Composable function emits content but doesn&apos;t have a modifier parameter.See https://slackhq.github.io/compose-lints/rules/#when-should-i-expose-modifier-parameters for more information."
-        errorLine1="fun Heatmap(grid: List&lt;List&lt;Double>>, peak: String?, title: String = &quot;When people come&quot;, id: String) {"
-        errorLine2="    ~~~~~~~">
-        <location
-            file="src/main/java/com/carlosandmunoz/jarvis/ui/Components.kt"
-            line="881"
-            column="5"/>
-    </issue>
 
     <issue
         id="ComposeModifierMissing"
@@ -507,16 +487,6 @@
             column="5"/>
     </issue>
 
-    <issue
-        id="ComposeModifierMissing"
-        message="This @Composable function emits content but doesn&apos;t have a modifier parameter.See https://slackhq.github.io/compose-lints/rules/#when-should-i-expose-modifier-parameters for more information."
-        errorLine1="fun GeoPlan(g: JsonObject) {"
-        errorLine2="    ~~~~~~~">
-        <location
-            file="src/main/java/com/carlosandmunoz/jarvis/ui/GeoActions.kt"
-            line="128"
-            column="5"/>
-    </issue>
 
     <issue
         id="ComposeModifierMissing"
@@ -529,27 +499,7 @@
             column="5"/>
     </issue>
 
-    <issue
-        id="ComposeModifierMissing"
-        message="This @Composable function emits content but doesn&apos;t have a modifier parameter.See https://slackhq.github.io/compose-lints/rules/#when-should-i-expose-modifier-parameters for more information."
-        errorLine1="fun GeoClicksSheet(r: JsonObject) {"
-        errorLine2="    ~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/carlosandmunoz/jarvis/ui/GeoClicks.kt"
-            line="67"
-            column="5"/>
-    </issue>
 
-    <issue
-        id="ComposeModifierMissing"
-        message="This @Composable function emits content but doesn&apos;t have a modifier parameter.See https://slackhq.github.io/compose-lints/rules/#when-should-i-expose-modifier-parameters for more information."
-        errorLine1="fun GeoCostLegend(g: JsonObject, tv: GeoTime.View, key: String) {"
-        errorLine2="    ~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/carlosandmunoz/jarvis/ui/GeoCost.kt"
-            line="200"
-            column="5"/>
-    </issue>
 
     <issue
         id="ComposeModifierMissing"
@@ -606,27 +556,7 @@
             column="5"/>
     </issue>
 
-    <issue
-        id="ComposeModifierMissing"
-        message="This @Composable function emits content but doesn&apos;t have a modifier parameter.See https://slackhq.github.io/compose-lints/rules/#when-should-i-expose-modifier-parameters for more information."
-        errorLine1="fun GeoChangeLine(v: GeoTime.View, cc: String, key: String) {"
-        errorLine2="    ~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/carlosandmunoz/jarvis/ui/GeoTime.kt"
-            line="360"
-            column="5"/>
-    </issue>
 
-    <issue
-        id="ComposeModifierMissing"
-        message="This @Composable function emits content but doesn&apos;t have a modifier parameter.See https://slackhq.github.io/compose-lints/rules/#when-should-i-expose-modifier-parameters for more information."
-        errorLine1="fun GeoChangeLegend(v: GeoTime.View, key: String) {"
-        errorLine2="    ~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/carlosandmunoz/jarvis/ui/GeoTime.kt"
-            line="405"
-            column="5"/>
-    </issue>
 
     <issue
         id="ComposeModifierMissing"
@@ -650,16 +580,6 @@
             column="5"/>
     </issue>
 
-    <issue
-        id="ComposeModifierMissing"
-        message="This @Composable function emits content but doesn&apos;t have a modifier parameter.See https://slackhq.github.io/compose-lints/rules/#when-should-i-expose-modifier-parameters for more information."
-        errorLine1="fun LocalPanel(s: UiState) {"
-        errorLine2="    ~~~~~~~~~~">
-        <location
-            file="src/main/java/com/carlosandmunoz/jarvis/ui/Local.kt"
-            line="61"
-            column="5"/>
-    </issue>
 
     <issue
         id="ComposeModifierMissing"
@@ -749,16 +669,6 @@
             column="5"/>
     </issue>
 
-    <issue
-        id="ComposeModifierMissing"
-        message="This @Composable function emits content but doesn&apos;t have a modifier parameter.See https://slackhq.github.io/compose-lints/rules/#when-should-i-expose-modifier-parameters for more information."
-        errorLine1="fun PeoplePanel(s: UiState) {"
-        errorLine2="    ~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/carlosandmunoz/jarvis/ui/People.kt"
-            line="67"
-            column="5"/>
-    </issue>
 
     <issue
         id="ComposeModifierMissing"
@@ -804,16 +714,6 @@
             column="5"/>
     </issue>
 
-    <issue
-        id="ComposeModifierMissing"
-        message="This @Composable function emits content but doesn&apos;t have a modifier parameter.See https://slackhq.github.io/compose-lints/rules/#when-should-i-expose-modifier-parameters for more information."
-        errorLine1="fun ChecksPanel(s: UiState) {"
-        errorLine2="    ~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/carlosandmunoz/jarvis/ui/ReviewRescue.kt"
-            line="260"
-            column="5"/>
-    </issue>
 
     <issue
         id="ComposeModifierMissing"
@@ -859,16 +759,6 @@
             column="5"/>
     </issue>
 
-    <issue
-        id="ComposeModifierMissing"
-        message="This @Composable function emits content but doesn&apos;t have a modifier parameter.See https://slackhq.github.io/compose-lints/rules/#when-should-i-expose-modifier-parameters for more information."
-        errorLine1="fun ProductChips(product: String, pick: (String) -> Unit) {"
-        errorLine2="    ~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/carlosandmunoz/jarvis/ui/Screens.kt"
-            line="285"
-            column="5"/>
-    </issue>
 
     <issue
         id="ComposeModifierMissing"
@@ -947,38 +837,8 @@
             column="5"/>
     </issue>
 
-    <issue
-        id="ComposeModifierMissing"
-        message="This @Composable function emits content but doesn&apos;t have a modifier parameter.See https://slackhq.github.io/compose-lints/rules/#when-should-i-expose-modifier-parameters for more information."
-        errorLine1="fun Legend(items: List&lt;Triple&lt;String, String, Color>>) {"
-        errorLine2="    ~~~~~~">
-        <location
-            file="src/main/java/com/carlosandmunoz/jarvis/ui/Wide.kt"
-            line="273"
-            column="5"/>
-    </issue>
 
-    <issue
-        id="ComposeModifierMissing"
-        message="This @Composable function emits content but doesn&apos;t have a modifier parameter.See https://slackhq.github.io/compose-lints/rules/#when-should-i-expose-modifier-parameters for more information."
-        errorLine1="fun Donut(rows: List&lt;Pair&lt;String, Double>>, unit: String = &quot;&quot;) {"
-        errorLine2="    ~~~~~">
-        <location
-            file="src/main/java/com/carlosandmunoz/jarvis/ui/Wide.kt"
-            line="287"
-            column="5"/>
-    </issue>
 
-    <issue
-        id="ComposeModifierMissing"
-        message="This @Composable function emits content but doesn&apos;t have a modifier parameter.See https://slackhq.github.io/compose-lints/rules/#when-should-i-expose-modifier-parameters for more information."
-        errorLine1="fun Funnel(steps: List&lt;Pair&lt;String, Double?>>) {"
-        errorLine2="    ~~~~~~">
-        <location
-            file="src/main/java/com/carlosandmunoz/jarvis/ui/Wide.kt"
-            line="333"
-            column="5"/>
-    </issue>
 
     <issue
         id="ComposeModifierMissing"
@@ -991,16 +851,6 @@
             column="5"/>
     </issue>
 
-    <issue
-        id="ComposeModifierMissing"
-        message="This @Composable function emits content but doesn&apos;t have a modifier parameter.See https://slackhq.github.io/compose-lints/rules/#when-should-i-expose-modifier-parameters for more information."
-        errorLine1="fun UptimeStrip(days: List&lt;Double?>) {"
-        errorLine2="    ~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/carlosandmunoz/jarvis/ui/Wide.kt"
-            line="378"
-            column="5"/>
-    </issue>
 
     <issue
         id="ComposeModifierReused"

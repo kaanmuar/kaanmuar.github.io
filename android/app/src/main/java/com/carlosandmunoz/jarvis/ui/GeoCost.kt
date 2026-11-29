@@ -197,17 +197,19 @@ object GeoCost {
 
 /** The scale under the map on a cost metric, and what the numbers cover. */
 @Composable
-fun GeoCostLegend(g: JsonObject, tv: GeoTime.View, key: String) {
-    if (key in GeoCost.SCALED && GeoCost.hasItems(g)) {
-        val (ends, line) = GeoCost.legend(tv.rows, key)
-        if (ends != null) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(top = 6.dp)) {
-            Muted(ends[0])
-            Box(Modifier.width(110.dp).height(8.dp).background(Brush.horizontalGradient(if (key == "roi") listOf(GeoCost.BAD, GeoCost.MID, GeoCost.GOOD) else listOf(GeoCost.GOOD, GeoCost.MID, GeoCost.BAD)), RoundedCornerShape(4.dp)))
-            Muted(ends[1])
-        }
-        Muted(line)
-    } else if (key == "cost") Muted("Brighter is more, up to ${GeoCost.show(tv.rows.maxOfOrNull { GeoCost.value(it, key) ?: 0.0 }, key)}.")
-    Text(GeoCost.note(g, tv.mode, tv.span, tv.week?.toInt(), tv.label), color = if (GeoCost.hasItems(g)) J.muted else J.amber, fontSize = 13.sp)
+fun GeoCostLegend(g: JsonObject, tv: GeoTime.View, key: String, modifier: Modifier = Modifier) {
+    Column(modifier) {
+        if (key in GeoCost.SCALED && GeoCost.hasItems(g)) {
+            val (ends, line) = GeoCost.legend(tv.rows, key)
+            if (ends != null) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(top = 6.dp)) {
+                Muted(ends[0])
+                Box(Modifier.width(110.dp).height(8.dp).background(Brush.horizontalGradient(if (key == "roi") listOf(GeoCost.BAD, GeoCost.MID, GeoCost.GOOD) else listOf(GeoCost.GOOD, GeoCost.MID, GeoCost.BAD)), RoundedCornerShape(4.dp)))
+                Muted(ends[1])
+            }
+            Muted(line)
+        } else if (key == "cost") Muted("Brighter is more, up to ${GeoCost.show(tv.rows.maxOfOrNull { GeoCost.value(it, key) ?: 0.0 }, key)}.")
+        Text(GeoCost.note(g, tv.mode, tv.span, tv.week?.toInt(), tv.label), color = if (GeoCost.hasItems(g)) J.muted else J.amber, fontSize = 13.sp)
+    }
 }
 
 /** The Cost and return panel: totals, the channels, and the best and worst countries for the picked cost metric. */

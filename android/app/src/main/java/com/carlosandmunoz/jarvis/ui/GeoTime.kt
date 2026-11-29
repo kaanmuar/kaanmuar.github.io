@@ -357,10 +357,10 @@ fun GeoTimeControls(g: JsonObject, st: GeoTimeState, v: GeoTime.View) {
 
 /** The tap card's change line: the metric in the range or week, before it, and the arrow. */
 @Composable
-fun GeoChangeLine(v: GeoTime.View, cc: String, key: String) {
+fun GeoChangeLine(v: GeoTime.View, cc: String, key: String, modifier: Modifier = Modifier) {
     val r = v.rows.firstOrNull { it.str("cc") == cc } ?: return
     val d = v.delta?.get(cc)
-    Row(Modifier.padding(top = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(modifier.padding(top = 2.dp), verticalAlignment = Alignment.CenterVertically) {
         Text("${Geo.metric(key).label} ${Geo.show(GeoTime.valueOf(r, key), key)} · before ${Geo.show(GeoTime.valueOf(v.before[cc], key), key)} ", fontSize = 11.sp, color = J.text, modifier = Modifier.weight(1f, fill = false))
         Text(GeoTime.arrow(d, key), fontSize = 11.sp, color = GeoTime.arrowColor(d, key), fontWeight = FontWeight.Bold)
     }
@@ -402,15 +402,17 @@ fun GeoPlayStats(tv: GeoTime.View, key: String, playing: Boolean, modifier: Modi
 
 /** The change legend: pink to cyan, the largest change each way, how many rose and fell. */
 @Composable
-fun GeoChangeLegend(v: GeoTime.View, key: String) {
+fun GeoChangeLegend(v: GeoTime.View, key: String, modifier: Modifier = Modifier) {
     val ds = v.delta.orEmpty().values.filterNotNull().filter { it != 0.0 }
     val max = ds.maxOfOrNull { abs(it) } ?: 0.0
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(top = 6.dp)) {
-        Muted(if (max > 0) "−" + fmt(max) else "0")
-        Box(Modifier.width(120.dp).height(8.dp).background(Brush.horizontalGradient(listOf(GeoTime.DOWN, GeoTime.DOWN.copy(alpha = 0.18f), Geo.TARGET, GeoTime.UP.copy(alpha = 0.18f), GeoTime.UP)), RoundedCornerShape(4.dp)))
-        Muted(if (max > 0) "+" + fmt(max) else "0")
+    Column(modifier) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(top = 6.dp)) {
+            Muted(if (max > 0) "−" + fmt(max) else "0")
+            Box(Modifier.width(120.dp).height(8.dp).background(Brush.horizontalGradient(listOf(GeoTime.DOWN, GeoTime.DOWN.copy(alpha = 0.18f), Geo.TARGET, GeoTime.UP.copy(alpha = 0.18f), GeoTime.UP)), RoundedCornerShape(4.dp)))
+            Muted(if (max > 0) "+" + fmt(max) else "0")
+        }
+        Muted("${ds.count { it > 0 }} up · ${ds.count { it < 0 }} down · against the ${if (v.mode == "week") "week" else "span"} before")
     }
-    Muted("${ds.count { it > 0 }} up · ${ds.count { it < 0 }} down · against the ${if (v.mode == "week") "week" else "span"} before")
 }
 
 /** The country sheet's changes over the picked range (30 days when none): sent, replies, positive, reply rate, GA4 visitors, engaged sessions and key events, prospects left and reviewed. */

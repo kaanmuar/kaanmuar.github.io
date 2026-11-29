@@ -878,11 +878,11 @@ fun StatusRow(level: String?, title: String, detail: String? = null, url: String
 
 /** Weekday × hour grid of visits. */
 @Composable
-fun Heatmap(grid: List<List<Double>>, peak: String?, title: String = "When people come", id: String) {
+fun Heatmap(grid: List<List<Double>>, peak: String?, title: String = "When people come", id: String, modifier: Modifier = Modifier) {
     if (grid.isEmpty()) return
     val max = grid.flatten().maxOrNull()?.coerceAtLeast(1.0) ?: 1.0
     val days = listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
-    Panel(title, id = id, plate = true) {
+    Panel(title, modifier = modifier, id = id, plate = true) {
         val scale = Layouts.plateScale(LocalPanelStretch.current)
         Enlarged(scale) {
             Column {
