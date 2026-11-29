@@ -3725,7 +3725,10 @@ test.describe('admin statistics (Jarvis)', () => {
 			.toEqual([['11111111-2222-3333-4444-555555555555', 'activate']]);
 
 		await mk.locator('[data-mk-queue] textarea').fill('uni.example.edu.co, co, university\nmx.example.mx');
-		await mk.locator('[data-mk-queue] input[name="cc"]').fill('mx');
+		const cc = mk.locator('[data-mk-queue] input[name="cc"]');
+		await cc.fill('mx');
+		// #3451: wait for the cc input before submit under parallel Playwright load.
+		await expect(cc).toHaveValue('mx');
 		page.once('dialog', (dialog) => dialog.accept());
 		await mk.locator('[data-mk-queue] button[type="submit"]').click();
 		await expect
@@ -3736,11 +3739,14 @@ test.describe('admin statistics (Jarvis)', () => {
 			)
 			.toEqual([['mx', 'university', 2]]);
 
-		await mk.locator('[data-mk-block] input').fill('no@example.edu');
+		const block = mk.locator('[data-mk-block] input');
+		await block.fill('no@example.edu');
+		await expect(block).toHaveValue('no@example.edu');
 		const before = calls.filter((c) => c.op === 'notices').length;
 		await mk.locator('[data-act="mk-reload"]').click();
 		await expect.poll(() => calls.filter((c) => c.op === 'notices').length).toBeGreaterThan(before);
-		await expect(mk.locator('[data-mk-block] input')).toHaveValue('no@example.edu');
+		// #3059: wait for data-keep / mkForm restore after reload re-render.
+		await expect.poll(async () => block.inputValue()).toBe('no@example.edu');
 		page.once('dialog', (dialog) => dialog.accept());
 		await mk.locator('[data-mk-block] button').click();
 		await expect
