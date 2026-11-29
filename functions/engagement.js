@@ -558,15 +558,43 @@ const TOPIC_RES = Object.fromEntries(
 		words.concat(...Object.values(INTL[t] || {})).map((w) => [w, wordRe(w)]),
 	])
 );
-/** Plain search text from a TOPICS/INTL regex word: first alt of (?:a|b), drop regex punctuation (#4542). */
-const phrase = (w) =>
-	String(w || '')
-		.replace(/\\p\{L\}\*/g, '')
-		.replace(/\(\?:([^)]{0,200})\)/g, (_, alts) => String(alts).split('|')[0])
-		.replace(/\[([^\]]{0,200})\]\??/g, '$1')
-		.replace(/[?\\|()[\]]/g, '')
-		.replace(/\s+/g, ' ')
-		.trim();
+/**
+ * Plain search text from a TOPICS/INTL regex word (#4542). Index-scanned (no nested negated classes) so
+ * recheck-redos stays clean; takes the first (?:a|b) alternative and drops regex punctuation.
+ */
+function phrase(w) {
+	let s = String(w || '');
+	// Drop \\p{L}* tokens without a regex (avoid recheck on that pattern).
+	s = s.split('\\p{L}*').join('');
+	for (;;) {
+		const i = s.indexOf('(?:');
+		if (i < 0) break;
+		const j = s.indexOf(')', i + 3);
+		if (j < 0) {
+			s = s.slice(0, i) + s.slice(i + 3);
+			break;
+		}
+		const first = s.slice(i + 3, j).split('|')[0];
+		s = s.slice(0, i) + first + s.slice(j + 1);
+	}
+	for (;;) {
+		const i = s.indexOf('[');
+		if (i < 0) break;
+		const j = s.indexOf(']', i + 1);
+		if (j < 0) {
+			s = s.slice(0, i) + s.slice(i + 1);
+			break;
+		}
+		s = s.slice(0, i) + s.slice(i + 1, j) + s.slice(j + 1);
+	}
+	let out = '';
+	for (let i = 0; i < s.length; i += 1) {
+		const ch = s[i];
+		if (ch === '?' || ch === '\\' || ch === '|' || ch === '(' || ch === ')' || ch === '[' || ch === ']') continue;
+		out += ch;
+	}
+	return out.replace(/\s+/g, ' ').trim();
+}
 // Topic searches for the Mac / Mastodon: [{ q, lang, topic }], languages interleaved.
 // English anchors come from TOPICS (#4542 lane budget); other languages from INTL. discoveryForRun picks DISCOVERY_BUDGET per slot (#3613).
 const DISCOVERY = (() => {
