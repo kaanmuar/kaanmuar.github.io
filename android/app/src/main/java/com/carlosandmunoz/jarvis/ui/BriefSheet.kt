@@ -59,7 +59,10 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 
 private val ISO = Regex("^\\d{4}-\\d{2}-\\d{2}T")
-internal val TABS = mapOf("overview" to "Overview", "business" to "Business", "traffic" to "Traffic", "systems" to "Systems")
+internal val TABS = mapOf("overview" to "Overview", "cyber" to "Cyber", "business" to "Business", "traffic" to "Traffic", "systems" to "Systems")
+
+/** Threat-ledger lines still carry product review on the server. On the phone they open the Cyber tab. */
+internal fun cyberOpen(key: String?) = key != null && (key.startsWith("review:threat") || key == "review:exposed")
 
 /** A briefing line's sheet (#1695): what it is about, the numbers behind it, what can be done, Gemini, snooze and share.
  *  The detail comes with the line from the snapshot (jarvis-core briefDetail); hidden lines carry status and until. */
@@ -84,7 +87,7 @@ fun BriefSheet(item: JsonObject, s: UiState, vm: JarvisViewModel, open: (String)
     val facts = d.objs("facts")
     val links = d.objs("links")
     val actions = d.objs("actions")
-    val tab = d.str("tab")
+    val tab = if (cyberOpen(key)) "cyber" else d.str("tab")
     val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
     suspend fun call(op: String, extra: Map<String, JsonElement>) = app.api.call(op, s.days, extra)

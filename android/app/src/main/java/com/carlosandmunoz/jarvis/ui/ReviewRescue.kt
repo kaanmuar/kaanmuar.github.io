@@ -361,6 +361,15 @@ fun CyberMapPanel(s: UiState) {
                 TextButton({ range = k }) { Text("$l ${fmt(ranges.obj(k).num("total"))}", color = if (k == range) J.cyan else J.muted, fontWeight = if (k == range) FontWeight.Bold else FontWeight.Normal, fontSize = 13.sp) }
             }
         }
+        BarChart(
+            ReviewRescue.RANGES.map { ranges.obj(it.first).num("total") ?: 0.0 },
+            ReviewRescue.RANGES.map { it.second },
+            J.pink,
+            title = "Cited events by window",
+            yLabel = "Cited events",
+            unit = "events",
+            legend = "GDELT citations"
+        )
         world?.let { w -> WorldMap(w, emptyList(), "cyber", picked, fills, pins) { cc, _ -> picked = if (cc == picked) null else cc } } ?: Muted("Drawing the map…")
         Muted("Pink: cited events, brighter is more (0 to ${fmt(max)}). Cyan dot: a country where a report of ours has a threat finding. Tap a country.")
         picked?.let { cc ->
@@ -374,6 +383,15 @@ fun CyberMapPanel(s: UiState) {
             reg.forEach { r -> StatusRow("info", r.str("host").orEmpty(), "${r.str("email").orEmpty()} · same country, context only") }
         }
         Text("Countries, ranked", color = J.amber, fontSize = 12.sp)
+        if (rows.isNotEmpty()) BarChart(
+            rows.take(8).map { it.num("count") ?: 0.0 },
+            rows.take(8).map { it.str("cc").orEmpty() },
+            J.pink,
+            title = "Top cited countries · $label",
+            yLabel = "Cited events",
+            unit = "events",
+            legend = label
+        )
         if (rows.isEmpty()) Muted("No country cited in this window.")
         rows.take(10).forEach { x ->
             val cc = x.str("cc").orEmpty()

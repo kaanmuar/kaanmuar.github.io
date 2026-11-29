@@ -157,4 +157,18 @@ class HomeTest {
         assertTrue(Home.needs(json("{}"), null, null).isEmpty())
     }
 
+    @Test fun cyberBriefingAndProposalsOpenTheCyberTab() {
+        val snap = json("""{"briefing":[
+            {"level":"alert","product":"review","key":"review:threats-critical","text":"2 critical threat findings."},
+            {"level":"warn","product":"review","key":"review:exposed","text":"1 customer has a report with a threat finding."},
+            {"level":"warn","product":"review","key":"review:quota:webrisk","text":"Web Risk is at 90%."}],
+            "proposals":[{"key":"review:threatfeeds","title":"Refresh the threat feeds","level":"warn","tab":"review"},
+            {"key":"review:fix-paid","title":"Start the paid fix packages","level":"warn","tab":"review"}]}""")
+        val alerts = Home.alerts(snap)
+        assertEquals(listOf("cyber", "cyber", "products:review"), alerts.map { it.tab })
+        assertEquals(listOf("Cyber", "Cyber", "URL Review"), alerts.map { it.label })
+        val needs = Home.needs(snap, null, null)
+        assertEquals(listOf("cyber", "products:review"), needs.map { it.tab })
+    }
+
 }

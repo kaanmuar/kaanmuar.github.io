@@ -49,7 +49,7 @@ import kotlinx.serialization.json.JsonObject
 
 /** The three maps a home-screen widget can show (#3977): the live cyber-attack map, the outreach map and the marketing map. [modes] is what the header chip cycles through. */
 enum class MapKind(val id: String, val title: String, val tab: String, val modes: List<Pair<String, String>>) {
-    CYBER("cyber", "Cyber-attack map", "products:review", listOf("live" to "Live", "7d" to "7 days", "30d" to "30 days", "90d" to "90 days")),
+    CYBER("cyber", "Cyber-attack map", "cyber", listOf("live" to "Live", "7d" to "7 days", "30d" to "30 days", "90d" to "90 days")),
     OUTREACH("outreach", "Outreach map", "products:geo", listOf("light" to "Light", "replies" to "Replies", "sent" to "Sent", "replyRate" to "Reply rate", "prospects" to "Prospects")),
     MARKETING("marketing", "Marketing map", "products:geo", listOf("visitors" to "Visitors", "clicks" to "Link clicks", "social" to "Social replies", "usd" to "Revenue", "activity" to "Activity"));
 

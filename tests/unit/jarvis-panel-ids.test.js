@@ -29,6 +29,8 @@ const APP_ONLY = {
 	systems: ['functions'],
 	github: ['health', 'summary', 'workflows'],
 	hub: ['studio'],
+	// The phone lists the cyber briefing lines in their own panel. The web shows them in the shared Briefing panel.
+	cyber: ['brief'],
 	console: ['log'],
 };
 
