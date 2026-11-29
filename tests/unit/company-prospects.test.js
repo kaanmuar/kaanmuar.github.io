@@ -96,7 +96,7 @@ test("the offer goes to the published address and up to two profiles, in the sit
 	);
 });
 
-test('no offer to opt-outs, payers, companies already offered or courted, or without contacts and findings', () => {
+test('no offer to opt-outs, payers, companies already offered or courted, or without contacts', () => {
 	const why = (c) => CP.offerFor(Object.assign({ person: PERSON, findings: FINDINGS, sector: 'hotel' }, c)).why;
 	assert.equal(why({ dnc: true }), 'stopped');
 	assert.equal(why({ person: Object.assign({}, PERSON, { stopped: 'asked' }) }), 'stopped');
@@ -109,10 +109,30 @@ test('no offer to opt-outs, payers, companies already offered or courted, or wit
 	assert.equal(why({ person: Object.assign({}, PERSON, { stage: 'offered' }) }), 'offered');
 	assert.equal(why({ profileCampaign: true }), 'profile-campaign');
 	assert.equal(why({ sector: 'plumber' }), 'sector');
-	assert.equal(why({ findings: [{ area: 'SEO', verdict: 'pass', title: 'fine' }] }), 'no-findings');
 	assert.equal(why({ person: Object.assign({}, PERSON, { emails: [], socials: [] }) }), 'no-contact');
 	assert.equal(why({ person: Object.assign({}, PERSON, { stage: 'found' }) }), '');
 	assert.equal(why({ person: Object.assign({}, PERSON, { stage: 'engaged' }) }), '');
+});
+
+test('clean reviews (pass-only) still offer on the topic lane with scenario cites (#4558)', () => {
+	const o = CP.offerFor({
+		person: PERSON,
+		findings: [{ area: 'SEO', verdict: 'pass', title: 'fine' }],
+		sector: 'hotel',
+	});
+	assert.equal(o.ok, true);
+	assert.equal(o.lane, 'topic');
+	assert.ok(o.findings.length);
+	assert.equal(o.findings[0].topic, true);
+	assert.match(o.findings[0].title, /Common in/i);
+	const vars = CP.scenarioVarsFor('hotelcasabrava.com.co', [{ area: 'SEO', verdict: 'pass', title: 'fine' }], o);
+	assert.ok(vars.scenario_id);
+	assert.match(vars.scenario_card_url, /^data:image\/svg\+xml/);
+	assert.match(vars.scenario_subject, /Edge cases|hotel/i);
+	assert.match(vars.scenario_body_line, /Not a Live Report/i);
+	const row = CP.leadRow({ host: 'hotelcasabrava.com.co', cc: 'co' }, PERSON, o, TRIAL, vars);
+	assert.match(row.live_report_url, /qalabreview\.com/);
+	assert.match(row.live_report_url, /utm_campaign=outreach-new|hotelcasabrava/);
 });
 
 test('the lead row carries the trial, the findings in both languages and the published contacts', () => {
@@ -163,10 +183,19 @@ test('scenario Instantly vars fill when a cold_safe finding matches, and stay em
 	});
 	const empty = CP.scenarioVarsFor('hotelcasabrava.com.co', review, de);
 	assert.deepEqual(
-		[empty.scenario_id, empty.scenario_subject, empty.scenario_consequence, empty.scenario_cta, empty.scenario_card_url],
+		[
+			empty.scenario_id,
+			empty.scenario_subject,
+			empty.scenario_consequence,
+			empty.scenario_cta,
+			empty.scenario_card_url,
+		],
 		['', '', '', '', '']
 	);
-	assert.deepEqual(CP.scenarioVarsFor('x.com', [{ key: 'sec-hsts', verdict: 'fail', title: 'HSTS' }], o).scenario_id, '');
+	assert.deepEqual(
+		CP.scenarioVarsFor('x.com', [{ key: 'sec-hsts', verdict: 'fail', title: 'HSTS' }], o).scenario_id,
+		''
+	);
 });
 
 test('profile messages wait for Carlos with the trial tone, and the ledger stops the domain-offer touches', () => {

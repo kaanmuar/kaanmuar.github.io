@@ -8,16 +8,14 @@
 
 const VERTICALS = ['saas', 'legal-professional', 'b2b-lead-gen'];
 
-const FORBIDDEN_COLD =
-	/\b(sue|lawsuit|sued|embarrass|humiliation|breach scandal|courtroom|regulators will fine)\b/i;
+const FORBIDDEN_COLD = /\b(sue|lawsuit|sued|embarrass|humiliation|breach scandal|courtroom|regulators will fine)\b/i;
 
 const SCENARIOS = [
 	{
 		scenarioId: 'cold-seo-broken-links',
 		findingIds: ['seo-broken-links'],
 		tier: 'cold_safe',
-		consequence:
-			'Dead internal links waste crawl budget on 404s and send visitors to pages that no longer load.',
+		consequence: 'Dead internal links waste crawl budget on 404s and send visitors to pages that no longer load.',
 		channelAllow: ['email', 'linkedin', 'leave_behind'],
 		mediaKind: 'evidence_card',
 		copyHooks: {
@@ -31,8 +29,7 @@ const SCENARIOS = [
 		scenarioId: 'cold-a11y-labels',
 		findingIds: ['a11y-labels'],
 		tier: 'cold_safe',
-		consequence:
-			'Fields without labels slow keyboard users and can raise form abandonment during audits.',
+		consequence: 'Fields without labels slow keyboard users and can raise form abandonment during audits.',
 		channelAllow: ['email', 'linkedin', 'leave_behind'],
 		mediaKind: 'evidence_card',
 		copyHooks: {
@@ -76,8 +73,7 @@ const SCENARIOS = [
 		scenarioId: 'social-geo-llms',
 		findingIds: ['geo-llms'],
 		tier: 'social_generic',
-		consequence:
-			'Without llms.txt, answer engines may misquote or skip key pages when they summarize the site.',
+		consequence: 'Without llms.txt, answer engines may misquote or skip key pages when they summarize the site.',
 		channelAllow: ['linkedin', 'landing'],
 		mediaKind: 'static_post',
 		copyHooks: {
@@ -121,8 +117,7 @@ const SCENARIOS = [
 		scenarioId: 'cold-a11y-alt',
 		findingIds: ['a11y-alt'],
 		tier: 'cold_safe',
-		consequence:
-			'Images without alt text hide meaning from screen readers and weaken image search context.',
+		consequence: 'Images without alt text hide meaning from screen readers and weaken image search context.',
 		channelAllow: ['email', 'linkedin', 'leave_behind'],
 		mediaKind: 'evidence_card',
 		copyHooks: {
@@ -188,7 +183,8 @@ const SCENARIOS = [
 		mediaKind: 'evidence_card',
 		copyHooks: {
 			subjectHint: 'A product page on {host} loads without a browser title',
-			bodyLine: 'The scan hit at least one SaaS template with an empty <title>, so bookmarks and CRM referrers show a blank label.',
+			bodyLine:
+				'The scan hit at least one SaaS template with an empty <title>, so bookmarks and CRM referrers show a blank label.',
 			cta: 'Give each template a unique 30–60 character title in the report list.',
 		},
 		confidenceMin: 0.5,
@@ -204,7 +200,8 @@ const SCENARIOS = [
 		mediaKind: 'skit',
 		copyHooks: {
 			subjectHint: 'Measurement on {host} may run before trial visitors choose cookies',
-			bodyLine: 'The review saw GTM or analytics snippets without a consent gate or Consent Mode v2 defaults on signup paths.',
+			bodyLine:
+				'The review saw GTM or analytics snippets without a consent gate or Consent Mode v2 defaults on signup paths.',
 			cta: 'Map consent on trial URLs from the report and retest after defaults ship first.',
 		},
 		confidenceMin: 0.6,
@@ -252,7 +249,8 @@ const SCENARIOS = [
 		mediaKind: 'evidence_card',
 		copyHooks: {
 			subjectHint: 'Visitors on {host} cannot find a privacy notice near intake',
-			bodyLine: 'The page loads forms or tags but does not link where personal data is described before someone submits.',
+			bodyLine:
+				'The page loads forms or tags but does not link where personal data is described before someone submits.',
 			cta: 'Publish or link a notice from the footer and reference it beside the intake form.',
 		},
 		confidenceMin: 0.6,
@@ -284,7 +282,8 @@ const SCENARIOS = [
 		mediaKind: 'evidence_card',
 		copyHooks: {
 			subjectHint: 'Images on {host} shift the layout when they load',
-			bodyLine: 'Unsized images on the landing template jumped the page during paint, hurting layout stability on phones.',
+			bodyLine:
+				'Unsized images on the landing template jumped the page during paint, hurting layout stability on phones.',
 			cta: 'Set width and height (or aspect-ratio) on each flagged image in the report.',
 		},
 		confidenceMin: 0.5,
@@ -351,7 +350,7 @@ function normalizeFindings(findings, maxConfidenceMissing) {
 			out.push({ id: item, confidence: 1 });
 			continue;
 		}
-		if (!item || (typeof item !== 'object')) continue;
+		if (!item || typeof item !== 'object') continue;
 		// Review insights use `key`; outreach helpers may pass `id`.
 		const id = typeof item.id === 'string' && item.id ? item.id : typeof item.key === 'string' ? item.key : '';
 		if (!id) continue;
@@ -427,6 +426,24 @@ function pickColdScenarioForVertical(vertical, findings) {
 	return list.length ? list[0] : null;
 }
 
+/**
+ * When there are no fail/risk findings (or no Live Report yet), still pick a cold_safe visual (#4558).
+ * Prefers a vertical cold_safe row, else the first generic cold_safe email scenario.
+ */
+function pickColdScenarioFallback(vertical) {
+	const v = String(vertical || '');
+	if (v && VERTICALS.includes(v)) {
+		const verticalCold = SCENARIOS.filter(
+			(item) => item.tier === 'cold_safe' && item.vertical === v && item.channelAllow.includes('email')
+		);
+		if (verticalCold.length) return verticalCold[0];
+	}
+	const generic = SCENARIOS.filter(
+		(item) => item.tier === 'cold_safe' && !item.vertical && item.channelAllow.includes('email')
+	);
+	return generic.length ? generic[0] : null;
+}
+
 module.exports = {
 	SCENARIOS,
 	VERTICALS,
@@ -436,4 +453,5 @@ module.exports = {
 	scenariosForVertical,
 	pickColdScenario,
 	pickColdScenarioForVertical,
+	pickColdScenarioFallback,
 };

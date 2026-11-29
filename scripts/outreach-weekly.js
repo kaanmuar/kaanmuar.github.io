@@ -932,6 +932,7 @@ const CC = require('../functions/company-contacts');
 const CP = require('../functions/company-prospects');
 const EP = require('../functions/engagement-profiles');
 const Send = require('../functions/outreach-send');
+const Enrich = require('../functions/outreach-enrich');
 
 /** The newest finished review of a queued host with its findings: { id, findings }, or null before the sweep got to it. */
 async function reviewOf(db, host) {
@@ -1019,8 +1020,9 @@ async function companies(log) {
 		const host = bare(h.host);
 		const led = ledger[host] || {};
 		if (CP.offeredYet(led) || (perSector[h.sector] || 0) >= SD.capOf(h.sector)) continue;
+		// #4558: a finished sweep review is preferred; without one we still enrich from sector/stack
+		// topics and published contacts so clean or not-yet-published sites stay in scope.
 		const review = db ? await reviewOf(db, h.host) : { id: '', findings: h.findings ? JSON.parse(h.findings) : [] };
-		if (!review) continue;
 		checked += 1;
 		const contacts = await CC.discover(fetch, h.host, { cc: h.cc, lang: LANG[h.cc] || 'es' });
 		if (!contacts) {
@@ -1028,7 +1030,7 @@ async function companies(log) {
 			continue;
 		}
 		const person = CP.personOf(h, contacts, h.sector);
-		if (!DRY && !led.reviewedAt)
+		if (!DRY && review && review.id && !led.reviewedAt)
 			await CP.record(
 				db,
 				person,
@@ -1037,13 +1039,18 @@ async function companies(log) {
 				{ reviewedAt: new Date().toISOString(), reviewId: review.id }
 			);
 		const prof = db ? await db.collection(EP.COLLECTION).doc(host).get() : null;
+		const pageText = [contacts.name, contacts.note, (contacts.emails || []).map((e) => e.url).join(' ')]
+			.filter(Boolean)
+			.join('\n');
 		const offer = CP.offerFor({
 			person: Object.assign({}, person, { stage: led.stage, offers: led.offers }),
-			findings: review.findings,
+			findings: (review && review.findings) || [],
 			sector: h.sector,
 			dnc: used.has(host) || person.emails.some((e) => used.has(e.email)),
 			paid: paid.some((e) => EP.sameDomain(e, host)),
 			profileCampaign: !!(prof && prof.exists && prof.data().code),
+			html: pageText,
+			meta: pageText,
 		});
 		if (!offer.ok) {
 			why[offer.why] = (why[offer.why] || 0) + 1;
@@ -1053,20 +1060,30 @@ async function companies(log) {
 		offered.push(host);
 		if (DRY) {
 			log(
-				`  ${h.sector} ${host} ${offer.lang} ${offer.channels.join('+')} <${offer.email || '-'}> ${offer.socials.map((s) => s.network).join(',')} | ${offer.findings.map((f) => f.title).join(' | ')}`
+				`  ${h.sector} ${host} ${offer.lane || 'findings'} ${offer.lang} ${offer.channels.join('+')} <${offer.email || '-'}> ${offer.socials.map((s) => s.network).join(',')} | ${offer.findings.map((f) => f.title).join(' | ')}`
 			);
 			continue;
 		}
 		const trial = await CP.mint(db, person, offer);
 		if (offer.channels.includes('email')) {
 			const [finding_1, finding_2] = await translateFindings(offer.findings, offer.lang, log);
-			const scenario = CP.scenarioVarsFor(h.host, review.findings, offer);
+			const scenario = CP.scenarioVarsFor(h.host, (review && review.findings) || [], offer);
+			const pack = Enrich.enrichProspect({
+				host,
+				sector: h.sector,
+				name: person.name,
+				cc: h.cc,
+				findings: (review && review.findings) || [],
+				html: pageText,
+				liveId: '',
+			});
 			rows.push(
 				CP.leadRow(h, person, offer, trial, {
 					finding_1,
 					finding_2,
 					country: COUNTRY[person.country],
 					approved: await CP.emailApproved(send, Date.now()),
+					liveReport: pack.liveReportUrl,
 					...scenario,
 				})
 			);

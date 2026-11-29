@@ -1,0 +1,99 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const enrich = require('../../functions/outreach-enrich');
+const scenarios = require('../../functions/url-review-scenarios');
+
+test('verticalForSector maps saas and agency; unknown stays empty', () => {
+	assert.equal(enrich.verticalForSector('saas'), 'saas');
+	assert.equal(enrich.verticalForSector('agency'), 'b2b-lead-gen');
+	assert.equal(enrich.verticalForSector('hotel'), '');
+	assert.equal(enrich.verticalForSector('plumber'), '');
+});
+
+test('topicsAround keeps findings lane when fail/risk exist', () => {
+	const t = enrich.topicsAround({
+		sector: 'saas',
+		findings: [{ key: 'a11y-labels', verdict: 'fail', title: 'No label' }],
+	});
+	assert.equal(t.lane, 'findings');
+	assert.deepEqual(t.findingIds, ['a11y-labels']);
+});
+
+test('topicsAround extracts stack cues and sector fallbacks when clean', () => {
+	const stack = enrich.topicsAround({
+		sector: 'saas',
+		html: 'We use Stripe checkout and React for our SPA',
+		findings: [{ verdict: 'pass', title: 'HTTPS works' }],
+	});
+	assert.equal(stack.lane, 'topic');
+	assert.ok(stack.topics.includes('checkout'));
+	assert.ok(stack.topics.includes('spa'));
+	assert.equal(stack.vertical, 'saas');
+
+	const hotel = enrich.topicsAround({ sector: 'hotel', findings: [] });
+	assert.equal(hotel.lane, 'topic');
+	assert.ok(hotel.topics.includes('booking') || hotel.topics.includes('edge-cases'));
+});
+
+test('websiteMatch needs two signals; pickWebsite ranks them', () => {
+	assert.equal(
+		enrich.websiteMatch({ host: 'apexlabs.io', title: 'Apex Labs', text: 'Software in Denver' }, { name: 'Apex Labs' })
+			.ok,
+		false,
+		'name alone is not enough'
+	);
+	const hit = enrich.websiteMatch(
+		{ host: 'apexlabs.io', title: 'Apex Labs', text: 'Denver HQ — Apex Labs builds APIs' },
+		{ name: 'Apex Labs', city: 'Denver' }
+	);
+	assert.equal(hit.ok, true);
+	assert.ok(hit.reasons.includes('name') && hit.reasons.includes('city'));
+
+	const picked = enrich.pickWebsite(
+		[
+			{ host: 'wrong.com', title: 'Wrong Co', text: 'Paris' },
+			{ host: 'apexlabs.io', title: 'Apex Labs', text: 'Denver — founded by Jane Doe' },
+		],
+		{ name: 'Apex Labs', city: 'Denver', founder: 'Jane Doe' }
+	);
+	assert.equal(picked.host, 'apexlabs.io');
+	assert.ok(picked.score >= 2);
+});
+
+test('visualLandingUrl uses live host path or outreach-new query hooks', () => {
+	assert.equal(enrich.visualLandingUrl('www.Acme.io', { liveId: 'abc' }), 'https://qalabreview.com/acme.io');
+	const u = enrich.visualLandingUrl('acme.io', { topic: 'checkout', stack: 'saas', scenarioId: 'cold-a11y-labels' });
+	assert.match(u, /^https:\/\/qalabreview\.com\/acme\.io\?/);
+	assert.match(u, /utm_campaign=outreach-new/);
+	assert.match(u, /topic=checkout/);
+	assert.match(u, /stack=saas/);
+	assert.match(u, /scenario=cold-a11y-labels/);
+});
+
+test('enrichProspect packages topic cites and landing when no Live Report', () => {
+	const pack = enrich.enrichProspect({
+		host: 'acme.io',
+		sector: 'saas',
+		html: 'Next.js SaaS with Stripe billing',
+		findings: [],
+	});
+	assert.equal(pack.ok, true);
+	assert.equal(pack.lane, 'topic');
+	assert.equal(pack.hasLiveReport, false);
+	assert.ok(pack.cites.length);
+	assert.equal(pack.cites[0].topic, true);
+	assert.match(pack.liveReportUrl, /qalabreview\.com\/acme\.io/);
+	assert.ok(pack.scenarioId);
+});
+
+test('pickColdScenarioFallback prefers vertical then generic', () => {
+	const saas = scenarios.pickColdScenarioFallback('saas');
+	assert.ok(saas);
+	assert.equal(saas.vertical, 'saas');
+	assert.equal(saas.tier, 'cold_safe');
+	const generic = scenarios.pickColdScenarioFallback('');
+	assert.ok(generic);
+	assert.equal(generic.vertical, undefined);
+	assert.equal(generic.tier, 'cold_safe');
+});

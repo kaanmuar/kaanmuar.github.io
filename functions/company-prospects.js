@@ -14,9 +14,11 @@
    findings are merged onto the same outreach_people row after it.
 
    Never offered: a domain on the do-not-contact list or that asked to stop, one that paid before, one the profile
-   campaign is already courting with its domain offer, one with no published address or profile, or a review with no
-   real finding to cite. The offer cites one or two findings from the review, the ones in the areas the sector's site
-   lives on first (site-dependency.js areasOf). */
+   campaign is already courting with its domain offer, or one with no published address or profile. A review with no
+   fail/risk finding still qualifies on the scenario lane (#4558): sector/stack topic cites + scenario card, never a
+   fake audit claim. Prefer Live Report links when published; otherwise qalabreview outreach-new with topic hooks.
+   The offer cites one or two findings from the review when present, the ones in the areas the sector's site lives on
+   first (site-dependency.js areasOf). */
 const SD = require('./site-dependency');
 const CONTACTS = require('./company-contacts');
 const P = require('./engagement-profiles');
@@ -27,6 +29,7 @@ const Send = require('./outreach-send');
 const scenarios = require('./url-review-scenarios');
 const scenarioCard = require('./url-review-scenario-card');
 const scenarioTemplates = require('./outreach-scenario-templates');
+const enrich = require('./outreach-enrich');
 
 const FUNNEL = ['found', 'reviewed', 'offered', 'claimed', 'paid'];
 const CLAIMED = ['claimed', 'trial_ended', 'discount_sent'];
@@ -136,41 +139,63 @@ const emptyScenarioVars = () => ({
 	scenario_card_url: '',
 });
 
-/** Instantly scenario vars when a cold_safe row matches; card is a data-URL SVG. Empty strings when none. */
+/** Instantly scenario vars when a cold_safe row matches; card is a data-URL SVG. Empty strings when none.
+ * Topic lane (#4558): fallback cold_safe by vertical/sector when the review has no fail/risk match. */
 function scenarioVarsFor(host, reviewFindings, offer) {
 	if (!offer || !offer.channels || !offer.channels.includes('email')) return emptyScenarioVars();
-	const open = (reviewFindings || []).filter(
-		(f) => f && (!f.verdict || f.verdict === 'fail' || f.verdict === 'risk')
-	);
-	const pick = scenarios.pickColdScenario(open);
+	const open = (reviewFindings || []).filter((f) => f && (!f.verdict || f.verdict === 'fail' || f.verdict === 'risk'));
+	const vertical = offer.vertical || enrich.verticalForSector(offer.sector);
+	let pick = scenarios.pickColdScenario(open);
+	if (!pick && vertical) pick = scenarios.pickColdScenarioForVertical(vertical, open);
+	if (!pick && (offer.lane === 'topic' || !open.length)) {
+		pick =
+			(vertical && scenarios.pickColdScenarioForVertical(vertical, offer.findingIds || [])) ||
+			scenarios.pickColdScenario(offer.findingIds || []) ||
+			scenarios.pickColdScenarioFallback(vertical);
+	}
 	if (!pick) return emptyScenarioVars();
-	const matched =
-		open.find((f) => pick.findingIds.includes(String(f.key || f.id || ''))) || null;
-	const title =
-		findingTitle(matched) || (offer.findings[0] && offer.findings[0].title) || pick.copyHooks.subjectHint;
-	const evidence = String((matched && matched.evidence) || pick.copyHooks.bodyLine || '').slice(0, 280);
+	const topic = offer.lane === 'topic' || !!(offer.findings || []).some((f) => f && f.topic);
+	const matched = open.find((f) => pick.findingIds.includes(String(f.key || f.id || ''))) || null;
+	const title = topic
+		? findingTitle(offer.findings && offer.findings[0]) || ('Common pattern: ' + pick.consequence).slice(0, 120)
+		: findingTitle(matched) || (offer.findings[0] && offer.findings[0].title) || pick.copyHooks.subjectHint;
+	const evidence = topic
+		? String((offer.findings[0] && offer.findings[0].evidence) || pick.copyHooks.bodyLine || '').slice(0, 280)
+		: String((matched && matched.evidence) || pick.copyHooks.bodyLine || '').slice(0, 280);
+	const subject = topic
+		? ('Edge cases we still see in ' + (offer.sector || 'your sector') + ' sites like ' + bare(host)).slice(0, 120)
+		: scenarioTemplates.renderSubject(pick, host);
+	const bodyLine = topic
+		? (
+				'Not a Live Report score — a ' +
+				((offer.topics && offer.topics[0]) || 'sector') +
+				' pattern teams in your space hit: ' +
+				pick.copyHooks.bodyLine
+			).slice(0, 280)
+		: pick.copyHooks.bodyLine;
 	const card = scenarioCard.scenarioCardDataUrl({
 		host: bare(host),
 		title,
 		evidence,
 		consequence: pick.consequence,
 		cta: pick.copyHooks.cta,
+		mode: topic ? 'topic' : 'evidence',
 	});
 	return {
 		scenario_id: pick.scenarioId,
-		scenario_subject: scenarioTemplates.renderSubject(pick, host),
+		scenario_subject: subject,
 		scenario_consequence: pick.consequence,
 		scenario_cta: pick.copyHooks.cta,
-		scenario_body_line: pick.copyHooks.bodyLine,
+		scenario_body_line: bodyLine,
 		scenario_card_url: card,
 	};
 }
 
 /**
- * Whether and how to offer the trial: { ok, why, lang, channels, email, socials, findings, sector, reason }.
+ * Whether and how to offer the trial: { ok, why, lang, channels, email, socials, findings, sector, reason, lane }.
  * c: { person: personOf fields plus the ledger's stage, offers and stopped, findings, sector, dnc, paid,
- * profileCampaign (the host already has a domain offer from engagement_profiles) }. why: stopped, paid, claimed,
- * offered, profile-campaign, sector, no-findings, no-contact, or "" when ok.
+ * profileCampaign, html/about/jobs/meta for topic enrichment }. why: stopped, paid, claimed,
+ * offered, profile-campaign, sector, no-contact, or "" when ok. no-findings is no longer a hard stop (#4558).
  */
 function offerFor(c) {
 	const person = c.person || {};
@@ -184,6 +209,10 @@ function offerFor(c) {
 		findings: [],
 		sector: c.sector || '',
 		reason: '',
+		lane: '',
+		vertical: '',
+		topics: [],
+		findingIds: [],
 	});
 	if (c.dnc || person.stopped || STOPPED.includes(person.stage)) return no('stopped');
 	if (c.paid || person.stage === 'paid') return no('paid');
@@ -192,8 +221,22 @@ function offerFor(c) {
 	if (c.profileCampaign) return no('profile-campaign');
 	const sector = SD.sectorOf(SD.matchSector(c.sector));
 	if (!sector) return no('sector');
-	const findings = findingsFor(c.findings, sector.key);
-	if (!findings.length) return no('no-findings');
+	let findings = findingsFor(c.findings, sector.key);
+	const around = enrich.topicsAround({
+		sector: sector.key,
+		findings: c.findings,
+		html: c.html,
+		about: c.about,
+		jobs: c.jobs,
+		meta: c.meta,
+		name: person.name,
+	});
+	let lane = 'findings';
+	if (!findings.length) {
+		findings = around.lane === 'topic' ? enrich.topicCites(around, sector.key) : [];
+		if (!findings.length) return no('no-findings');
+		lane = 'topic';
+	}
 	const cc = String(person.country || '').toLowerCase();
 	const published = (person.emails || []).map((e) => e.email).filter(Boolean);
 	const email = NO_COLD_EMAIL.has(cc)
@@ -215,6 +258,10 @@ function offerFor(c) {
 		findings,
 		sector: sector.key,
 		reason: sector.reason,
+		lane,
+		vertical: around.vertical || '',
+		topics: around.topics || [],
+		findingIds: around.findingIds || [],
 	};
 }
 
@@ -260,16 +307,23 @@ function leadRow(row, person, offer, trial, extra) {
 		source: e.url || '',
 		sequence: SEQUENCE,
 		sender: 'carlos',
-		finding_1: x.finding_1 || offer.findings[0].title,
+		finding_1: x.finding_1 || (offer.findings[0] && offer.findings[0].title) || '',
 		finding_2: x.finding_2 || (offer.findings[1] || {}).title || '',
-		finding_1_en: offer.findings[0].title,
+		finding_1_en: (offer.findings[0] && offer.findings[0].title) || '',
 		finding_2_en: (offer.findings[1] || {}).title || '',
 		reason: offer.reason,
 		trial_code: trial.code,
 		trial_url: trial.url,
 		trial_days: String(t.days),
 		after_percent: String(t.after),
-		live_report_url: x.liveReport || '',
+		live_report_url:
+			x.liveReport ||
+			enrich.visualLandingUrl(bare(row.host), {
+				liveId: x.liveId || '',
+				topic: (offer.topics && offer.topics[0]) || '',
+				stack: offer.vertical || '',
+				scenarioId: x.scenario_id || '',
+			}),
 		scenario_id: x.scenario_id || '',
 		scenario_subject: x.scenario_subject || '',
 		scenario_consequence: x.scenario_consequence || '',
@@ -291,7 +345,7 @@ function socialItems(person, offer, trial) {
 		score: null,
 		sector: offer.sector,
 		country: String(person.country || '').toUpperCase(),
-		weakest: offer.findings[0].area,
+		weakest: (offer.findings[0] && offer.findings[0].area) || 'Scenario',
 	};
 	return offer.socials.map((pr) => ({
 		key: E.keyOf(pr.network, 'trial:' + person.domain + ':' + pr.url),
