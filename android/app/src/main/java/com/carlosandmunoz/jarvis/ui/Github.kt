@@ -1459,7 +1459,7 @@ private fun Deck(s: UiState, vm: JarvisViewModel, modifier: Modifier, launch: (A
             }
         }
         Buttons {
-            ActionButton("Sync the board", "gh:gh-board-sync:all" in s.running, sync)
+            ActionButton("Sync the board", "gh:gh-board-sync:all" in s.running, onClick = sync)
             ActionButton("Re-run failed main CI", actionKey("rerun-ci", null) in s.running) { ask("re-run the failed CI jobs on main") { runAction(vm, "rerun-ci") } }
             ActionButton("Refresh", s.loading) { vm.refresh() }
         }

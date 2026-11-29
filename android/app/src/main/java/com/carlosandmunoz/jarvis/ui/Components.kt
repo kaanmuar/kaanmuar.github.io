@@ -170,9 +170,9 @@ suspend fun androidx.compose.ui.input.pointer.PointerInputScope.detectArmHold(
 
 /** An icon, so the Briefing header keeps room for its own action in a phone-wide column. */
 @Composable
-fun FoldAllButton() {
+fun FoldAllButton(modifier: Modifier = Modifier) {
     val open = !Folds.any()
-    IconButton(onClick = { Folds.all(open) }, modifier = Modifier.size(48.dp).semantics { testTag = "briefing_fold_all" }) {
+    IconButton(onClick = { Folds.all(open) }, modifier = modifier.size(48.dp).semantics { testTag = "briefing_fold_all" }) {
         Icon(if (open) Icons.Filled.UnfoldLess else Icons.Filled.UnfoldMore, if (open) "Collapse all" else "Expand all", tint = J.cyan, modifier = Modifier.size(20.dp))
     }
 }
@@ -901,11 +901,11 @@ fun Heatmap(grid: List<List<Double>>, peak: String?, title: String = "When peopl
 }
 
 @Composable
-fun ActionButton(label: String, running: Boolean, onClick: () -> Unit) {
+fun ActionButton(label: String, running: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
     OutlinedButton(
         onClick = onClick,
         enabled = !running,
-        modifier = Modifier.tilt(5f).heightIn(min = 48.dp).semantics {
+        modifier = modifier.tilt(5f).heightIn(min = 48.dp).semantics {
             contentDescription = if (running) "$label, in progress" else label
         },
         shape = RoundedCornerShape(10.dp),
@@ -924,4 +924,4 @@ fun Needs(x: JsonObject?) {
 }
 
 @Composable
-fun Title(text: String) = Text(text, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
+fun Title(text: String, modifier: Modifier = Modifier) = Text(text, style = MaterialTheme.typography.titleMedium, modifier = modifier.padding(horizontal = 16.dp, vertical = 8.dp))

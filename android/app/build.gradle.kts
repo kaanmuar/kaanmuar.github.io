@@ -141,6 +141,12 @@ android {
     buildFeatures { compose = true; buildConfig = true }
 }
 
+// #4540: Compose compiler stability/metrics under app/build/compose_reports (gitignored via build/).
+composeCompiler {
+    reportsDestination = layout.buildDirectory.dir("compose_reports")
+    metricsDestination = layout.buildDirectory.dir("compose_reports")
+}
+
 dependencies {
     // slackhq/compose-lints (Apache-2.0, #3836): Compose Android Lint checks, run by ./gradlew lintDebug.
     lintChecks(libs.compose.lint.checks)

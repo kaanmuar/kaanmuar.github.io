@@ -6,8 +6,10 @@ import android.content.pm.PackageManager
 import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
+import android.view.WindowManager
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.compose.material3.MaterialTheme
@@ -45,6 +47,8 @@ class MainActivity : FragmentActivity() {
     private var openTab by mutableStateOf<String?>(null)
     private var pendingAction by mutableStateOf<String?>(null)
     private var whatsNew by mutableStateOf<List<String>?>(null)
+    /** Blocks overlapping BiometricPrompt.authenticate from onStart + Unlock (#4528). */
+    private var prompting = false
     private val askNotifications = registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -57,6 +61,11 @@ class MainActivity : FragmentActivity() {
         whatsNew = if (savedInstanceState == null) WhatsNew.take(this) else savedInstanceState.getStringArrayList(WHATS_NEW)
         setContent {
             JarvisTheme {
+                // #4528: blank Recents/screenshots while the vault lock UI (and biometric sheet) is up.
+                SideEffect {
+                    if (locked) window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+                    else window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
+                }
                 Backdrop {
                     val s by vm.state.collectAsStateWithLifecycle()
                     val form = LocalForm.current
@@ -128,13 +137,20 @@ class MainActivity : FragmentActivity() {
     private fun canLock() = BiometricManager.from(this).canAuthenticate(BIOMETRIC_WEAK or DEVICE_CREDENTIAL) == BiometricManager.BIOMETRIC_SUCCESS
 
     private fun prompt() {
+        if (prompting || !locked) return
+        prompting = true
         val info = BiometricPrompt.PromptInfo.Builder().setTitle("Unlock Jarvis").setAllowedAuthenticators(BIOMETRIC_WEAK or DEVICE_CREDENTIAL).build()
         BiometricPrompt(this, ContextCompat.getMainExecutor(this), object : BiometricPrompt.AuthenticationCallback() {
             override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
+                prompting = false
                 locked = false
                 leftAt = System.currentTimeMillis()
                 vm.refreshIfStale()
             }
+            override fun onAuthenticationError(errorCode: Int, errString: CharSequence) {
+                prompting = false
+            }
+            // Failed attempt: prompt stays open for retry — keep prompting = true.
         }).authenticate(info)
     }
 

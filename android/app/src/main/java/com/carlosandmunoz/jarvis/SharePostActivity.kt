@@ -163,7 +163,7 @@ class SharePostActivity : ComponentActivity() {
             else "Gemini drafts one post per network from your caption, in the language you write in; you check them before anything goes out.", color = J.dim, fontSize = 12.sp)
         if (error != null) Text(error, color = J.pink, fontSize = 13.sp, modifier = Modifier.padding(top = 8.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
-            ActionButton(working ?: "Draft with Gemini", working != null, start)
+            ActionButton(working ?: "Draft with Gemini", working != null, onClick = start)
             Spacer(Modifier.weight(1f))
             TextButton(onClick = ::finish) { Text("Cancel", color = J.muted) }
         }
@@ -180,7 +180,7 @@ class SharePostActivity : ComponentActivity() {
         }
         if (error != null) Text(error, color = J.pink, fontSize = 13.sp, modifier = Modifier.padding(top = 8.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
-            ActionButton(if (busy) "Queueing…" else "Queue the post", busy, queue)
+            ActionButton(if (busy) "Queueing…" else "Queue the post", busy, onClick = queue)
             Spacer(Modifier.weight(1f))
             TextButton(onClick = drop, enabled = !busy) { Text("Drop", color = J.muted) }
         }
