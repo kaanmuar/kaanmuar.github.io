@@ -232,8 +232,8 @@ object Github {
     }
 
     /** A rate as 0-100, whether the server sent 0.93 or 93. */
-    /** Pass/fail rates from the server are already 0–100 (#2107). */
-    fun rate(v: Double?): Double? = v
+    /** XP progress is 0–1; CI passRate is already 0–100. Scale only the fraction form. */
+    fun rate(v: Double?): Double? = v?.let { if (it <= 1.0) it * 100 else it }
 
     fun dur(sec: Double?): String = when {
         sec == null -> "—"
