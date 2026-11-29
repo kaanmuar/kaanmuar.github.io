@@ -141,42 +141,140 @@ function cookiesFor(state, k) {
 	return data ? data.cookies.map(forAdd) : [];
 }
 
+/** GET JSON from a CDP HTTP endpoint (e.g. /json/list). */
+function cdpHttp(endpoint, pathName) {
+	const base = /^\d+$/.test(String(endpoint)) ? 'http://127.0.0.1:' + endpoint : String(endpoint).replace(/\/$/, '');
+	return fetch(base + pathName).then(async (res) => {
+		if (!res.ok) throw new Error('CDP ' + pathName + ' answered ' + res.status);
+		return res.json();
+	});
+}
+
+/** One CDP method over a target's webSocketDebuggerUrl (Cursor Simple Browser webviews need this). */
+function cdpCall(wsUrl, method, params) {
+	const WS = global.WebSocket;
+	if (!WS) throw new Error('This Node has no WebSocket; upgrade Node or harvest from Playwright Chrome.');
+	return new Promise((resolve, reject) => {
+		const ws = new WS(wsUrl);
+		const id = 1;
+		const timer = setTimeout(() => {
+			try {
+				ws.close();
+			} catch (error) {
+				/* ignore */
+			}
+			reject(new Error('CDP timeout on ' + method));
+		}, 12000);
+		ws.onopen = () => ws.send(JSON.stringify({ id, method, params: params || {} }));
+		ws.onerror = () => {
+			clearTimeout(timer);
+			reject(new Error('CDP socket error on ' + method));
+		};
+		ws.onmessage = (ev) => {
+			const msg = JSON.parse(String(ev.data));
+			if (msg.id !== id) return;
+			clearTimeout(timer);
+			ws.close();
+			if (msg.error) reject(new Error(msg.error.message || method + ' failed'));
+			else resolve(msg.result || {});
+		};
+	});
+}
+
+/** Map a CDP Network cookie to Playwright's cookie shape. */
+function fromCdpCookie(c) {
+	return {
+		name: c.name,
+		value: c.value,
+		domain: c.domain,
+		path: c.path || '/',
+		expires: c.expires > 0 ? Math.floor(c.expires) : -1,
+		httpOnly: !!c.httpOnly,
+		secure: !!c.secure,
+		sameSite: c.sameSite === 'Strict' || c.sameSite === 'Lax' || c.sameSite === 'None' ? c.sameSite : 'Lax',
+	};
+}
+
 /**
- * Harvest decrypted cookies from a live browser via CDP (Chrome --remote-debugging-port=N).
- * playwright must be the required playwright/playwright-core module.
- * Returns the full storageState-like { cookies, origins } plus per-network vault writes.
+ * Harvest decrypted cookies from a live browser via CDP (Chrome --remote-debugging-port=N, or Cursor's
+ * Simple Browser on its debug port). Prefer Network.getAllCookies on each target so Electron webviews
+ * (which Playwright connectOverCDP often cannot see) still contribute (#4523).
+ * playwright may be null when only the HTTP+WebSocket path is used.
  */
 async function harvest(playwright, endpoint, state, nets) {
 	const url = /^\d+$/.test(String(endpoint)) ? 'http://127.0.0.1:' + endpoint : String(endpoint);
-	const browser = await playwright.chromium.connectOverCDP(url);
+	const want = nets && nets.length ? nets : Object.keys(HOSTS);
+	const hostRe = new RegExp(
+		want
+			.flatMap((k) => HOSTS[k] || [])
+			.map((h) => h.replace(/\./g, '\\.'))
+			.join('|'),
+		'i'
+	);
+	const byKey = new Map();
+	let total = 0;
+
+	// 1) Raw CDP targets (Cursor webviews, iframes, pages).
 	try {
-		const contexts = browser.contexts();
-		if (!contexts.length) throw new Error('CDP browser has no contexts; open a tab first.');
-		const ctx = contexts[0];
-		// Prefer storageState (cookies + origins). Fall back to cookies-only if a CDP context refuses it.
-		let full;
-		try {
-			full = await ctx.storageState();
-		} catch (error) {
-			const cookies = await ctx.cookies();
-			full = { cookies, origins: [] };
+		const targets = await cdpHttp(url, '/json/list');
+		const useful = (Array.isArray(targets) ? targets : []).filter(
+			(t) => t && t.webSocketDebuggerUrl && hostRe.test(String(t.url || ''))
+		);
+		for (const t of useful) {
+			try {
+				// getAllCookies does not need Network.enable; one short-lived socket per target.
+				const all = await cdpCall(t.webSocketDebuggerUrl, 'Network.getAllCookies');
+				for (const c of all.cookies || []) {
+					if (!hostRe.test(c.domain || '')) continue;
+					const key = c.name + '|' + c.domain + '|' + (c.path || '/');
+					if (byKey.has(key)) continue;
+					byKey.set(key, fromCdpCookie(c));
+				}
+			} catch (error) {
+				/* try the next target */
+			}
 		}
-		const want = nets && nets.length ? nets : Object.keys(HOSTS);
-		const saved = [];
-		for (const k of want) {
-			const slice = filterState(full, k);
-			if (!slice.cookies.length && !slice.origins.length) continue;
-			const file = write(
-				state,
-				k,
-				Object.assign({ savedAt: new Date().toISOString(), network: k, source: 'cdp' }, slice)
-			);
-			saved.push({ network: k, file, cookies: slice.cookies.length });
-		}
-		return { endpoint: url, cookies: full.cookies.length, saved };
-	} finally {
-		await browser.close().catch(() => null);
+		total = byKey.size;
+	} catch (error) {
+		/* fall through to Playwright */
 	}
+
+	// 2) Playwright connectOverCDP (plain Chrome with a real BrowserContext).
+	if (!byKey.size && playwright) {
+		const browser = await playwright.chromium.connectOverCDP(url);
+		try {
+			const contexts = browser.contexts();
+			if (!contexts.length) throw new Error('CDP browser has no contexts; open a tab first.');
+			const ctx = contexts[0];
+			let full;
+			try {
+				full = await ctx.storageState();
+			} catch (error) {
+				full = { cookies: await ctx.cookies(), origins: [] };
+			}
+			(full.cookies || []).forEach((c) => {
+				const key = c.name + '|' + c.domain + '|' + (c.path || '/');
+				if (!byKey.has(key)) byKey.set(key, c);
+			});
+			total = byKey.size;
+		} finally {
+			await browser.close().catch(() => null);
+		}
+	}
+
+	const full = { cookies: [...byKey.values()], origins: [] };
+	const saved = [];
+	for (const k of want) {
+		const slice = filterState(full, k);
+		if (!slice.cookies.length && !slice.origins.length) continue;
+		const file = write(
+			state,
+			k,
+			Object.assign({ savedAt: new Date().toISOString(), network: k, source: 'cdp' }, slice)
+		);
+		saved.push({ network: k, file, cookies: slice.cookies.length });
+	}
+	return { endpoint: url, cookies: total || full.cookies.length, saved };
 }
 
 module.exports = {
