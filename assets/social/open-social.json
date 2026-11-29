@@ -1877,6 +1877,15 @@
     "checked": "2026-11-29T14:13:09.737Z"
    },
    {
+    "channel": "instagram-story",
+    "profile": "instagram.com/qaurlreview",
+    "id": "18071679263801598",
+    "at": "2026-11-29T16:37:05.380Z",
+    "result": "sent",
+    "url": "https://www.instagram.com/stories/qaurlreview/4041213623741040129",
+    "checked": "2026-11-29T16:37:16.756Z"
+   },
+   {
     "channel": "threads",
     "profile": "threads.net/@qaurlreview",
     "id": "18113474212927052",
@@ -2741,6 +2750,26 @@
     "result": "sent",
     "url": "https://www.threads.com/@qaurlreview/post/Dfxy9igGN8c",
     "checked": "2026-11-15T21:56:09.177Z"
+   }
+  ],
+  "launch-2026-10/pt/performance": [
+   {
+    "channel": "bluesky",
+    "profile": "qalaburlreview.bsky.social",
+    "id": "at://did:plc:m6w6neqnvwnyvuzevryyuaft/app.bsky.feed.post/3n3hnnciufr24",
+    "at": "2026-11-29T16:36:51.014Z",
+    "result": "sent",
+    "url": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3n3hnnciufr24",
+    "checked": "2026-11-29T16:36:53.043Z"
+   },
+   {
+    "channel": "threads",
+    "profile": "threads.net/@qaurlreview",
+    "id": "17982879981132987",
+    "at": "2026-11-29T16:36:54.070Z",
+    "result": "sent",
+    "url": "https://www.threads.com/@qaurlreview/post/DgVRkqgGtGz",
+    "checked": "2026-11-29T16:37:04.552Z"
    }
   ],
   "promo-social-hub-2026-10/01-one-page-en": [
