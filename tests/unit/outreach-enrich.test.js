@@ -113,6 +113,54 @@ test('pickColdScenarioFallback prefers vertical then generic', () => {
 	assert.equal(generic.tier, 'cold_safe');
 });
 
+test('evaluateSectorSignals gates fashion/jewelry/aesthetics/optical (#4560)', () => {
+	const shop = enrich.evaluateSectorSignals({
+		sector: 'fashion',
+		html: '<script src="https://cdn.shopify.com/s/files/x.js"></script><a href="/products/dress">Dress</a>',
+		url: 'https://brand.com/',
+	});
+	assert.equal(shop.tier, 'primary');
+	assert.ok(shop.matchedSignals.includes('ecom-platform'));
+
+	const brochure = enrich.evaluateSectorSignals({
+		sector: 'jewelry',
+		html: '<p>Family jeweller since 1920. Visit our boutique.</p>',
+		url: 'https://joyas.example/',
+	});
+	assert.equal(brochure.tier, 'fallback');
+	assert.equal(brochure.resolvedLane, 'leads');
+
+	const spa = enrich.evaluateSectorSignals({
+		sector: 'aesthetics',
+		html: '<a href="/booking">Book</a> powered by Treatwell',
+		links: ['https://spa.example/cita'],
+	});
+	assert.equal(spa.tier, 'primary');
+	assert.ok(spa.matchedSignals.length);
+
+	const flyer = enrich.evaluateSectorSignals({
+		sector: 'aesthetics',
+		html: '<p>Welcome to our clinic.</p>',
+	});
+	assert.equal(flyer.tier, 'fallback');
+
+	const optical = enrich.evaluateSectorSignals({
+		sector: 'optical',
+		html: 'Virtual try-on for frames',
+		url: 'https://optica.example/eye-exam',
+	});
+	assert.equal(optical.tier, 'primary');
+
+	const social = enrich.evaluateSectorSignals({
+		sector: 'fashion',
+		host: 'instagram.com',
+		url: 'https://instagram.com/brand',
+	});
+	assert.equal(social.pass, false);
+
+	assert.equal(enrich.evaluateSectorSignals({ sector: 'hotel', html: '' }).tier, 'primary');
+});
+
 test('searchQuery and candidatesFromSearch feed discoverWebsite with two-signal match', async () => {
 	assert.match(enrich.searchQuery({ name: 'Apex Labs', city: 'Denver', sector: 'saas' }), /Apex Labs/);
 	assert.match(enrich.searchQuery({ name: 'Apex Labs', city: 'Denver' }), /official website/);

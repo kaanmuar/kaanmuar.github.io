@@ -222,6 +222,99 @@ async function discoverWebsite(signals, searchFn) {
 	return pickWebsite(candidatesFromSearch(rows), s);
 }
 
+/** Lifestyle sectors that need transactional or booking signals before a strong offer (#4560 Phase 2). */
+const SIGNAL_SECTORS = new Set(['fashion', 'jewelry', 'aesthetics', 'optical']);
+
+const ECOM_PLATFORM =
+	/cdn\.shopify\.com|shopify|woocommerce|magento|prestashop|bigcommerce|vtex|nuvemshop|tiendanube|squarespace.?commerce|"@type"\s*:\s*"Product"|og:type["']?\s+content=["']product/i;
+const ECOM_PATH =
+	/\/(products?|collections?|shop|store|cart|checkout|bag|basket|tienda|productos?|carrito|loja|carrinho|warenkorb|kasse|panier|boutique|carrello|negozio)(\/|$|\?)/i;
+const ECOM_CTA =
+	/add to (cart|bag)|añadir al carrito|agregar al carrito|adicionar ao carrinho|in den warenkorb|ajouter au panier|aggiungi al carrello/i;
+
+const BOOK_WIDGET =
+	/calendly|treatwell|fresha|booksy|mindbody|acuityscheduling|doctolib|doctoralia|janeapp|zenoti|boulevard|simplybook|planity|shore\.com|phorest/i;
+const BOOK_PATH =
+	/\/(book|booking|appointment|consultation|schedule|cita|reservar?|agendar?|termin|buchen|rendez-vous|prendre-rdv|prenota|appuntamento)(\/|$|\?)/i;
+const BOOK_FORM = /<form\b|wa\.me\/|api\.whatsapp\.com\/send|whatsapp/i;
+const OPTICAL_EXTRA =
+	/eye-?exam|graduaci[oó]n|exame de vista|sehtest|examen de vue|controllo della vista|virtual-?try-?on|try.?on/i;
+
+const SOCIAL_ONLY = /(^|\.)(instagram|facebook|tiktok|linktr|beacons|carrd|bio|linkin\.bio|wa\.me)\./i;
+
+const matchSignals = (blob, rules) => {
+	const out = [];
+	for (const [name, re] of rules) if (re.test(blob)) out.push(name);
+	return out;
+};
+
+/**
+ * Gate fashion/jewelry/aesthetics/optical on page signals (#4560).
+ * pass + tier "primary" when transactional/booking cues exist; soft-downrank to tier "fallback"
+ * (leads/lookbook pitch) when contacts exist but the site is brochure-only; reject social-only hosts.
+ * Other sectors always pass.
+ */
+function evaluateSectorSignals(input) {
+	const row = input || {};
+	const sector = SD.matchSector(row.sector) || String(row.sector || '');
+	const url = String(row.url || '');
+	const host = bare(row.host || hostOfUrl(url));
+	const links = Array.isArray(row.links) ? row.links.map(String) : [];
+	const blob = [row.html, row.text, row.meta, url, links.join('\n')].filter(Boolean).join('\n');
+	if (host && (SOCIAL_ONLY.test(host) || SKIP_HOSTS.has(host))) {
+		return { pass: false, score: 0, matchedSignals: ['social-only'], tier: '', resolvedLane: '', sector };
+	}
+	if (!SIGNAL_SECTORS.has(sector)) {
+		return { pass: true, score: 1, matchedSignals: [], tier: 'primary', resolvedLane: '', sector };
+	}
+	const ecom = matchSignals(blob, [
+		['ecom-platform', ECOM_PLATFORM],
+		['ecom-path', ECOM_PATH],
+		['ecom-cta', ECOM_CTA],
+	]);
+	const book = matchSignals(blob, [
+		['book-widget', BOOK_WIDGET],
+		['book-path', BOOK_PATH],
+		['book-form', BOOK_FORM],
+		['optical-extra', OPTICAL_EXTRA],
+	]);
+	let matched = [];
+	let primary = false;
+	let resolvedLane = 'leads';
+	if (sector === 'fashion' || sector === 'jewelry') {
+		matched = ecom;
+		primary = ecom.length > 0;
+		resolvedLane = primary ? 'checkout' : 'leads';
+	} else if (sector === 'aesthetics') {
+		matched = book.filter((n) => n !== 'optical-extra');
+		primary = matched.length > 0;
+		resolvedLane = primary ? 'booking' : 'leads';
+	} else if (sector === 'optical') {
+		matched = [...new Set(ecom.concat(book))];
+		primary = matched.length > 0;
+		resolvedLane = ecom.length ? 'checkout' : primary ? 'booking' : 'leads';
+	}
+	if (primary) {
+		return {
+			pass: true,
+			score: matched.length,
+			matchedSignals: matched,
+			tier: 'primary',
+			resolvedLane,
+			sector,
+		};
+	}
+	// Brochure-only: soft-downrank — still offerable when contacts exist (offerFor decides).
+	return {
+		pass: true,
+		score: 0,
+		matchedSignals: [],
+		tier: 'fallback',
+		resolvedLane: 'leads',
+		sector,
+	};
+}
+
 /**
  * Cite rows for Instantly when we have no fail/risk findings: framed as sector/stack patterns,
  * never as "we found this on your live report".
@@ -324,6 +417,7 @@ module.exports = {
 	SECTOR_VERTICAL,
 	TOPIC_CUES,
 	SKIP_HOSTS,
+	SIGNAL_SECTORS,
 	bare,
 	verticalForSector,
 	topicsAround,
@@ -332,6 +426,7 @@ module.exports = {
 	searchQuery,
 	candidatesFromSearch,
 	discoverWebsite,
+	evaluateSectorSignals,
 	topicCites,
 	visualLandingUrl,
 	enrichProspect,

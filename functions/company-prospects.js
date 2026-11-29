@@ -213,6 +213,9 @@ function offerFor(c) {
 		vertical: '',
 		topics: [],
 		findingIds: [],
+		tier: '',
+		signals: [],
+		resolvedLane: '',
 	});
 	if (c.dnc || person.stopped || STOPPED.includes(person.stage)) return no('stopped');
 	if (c.paid || person.stage === 'paid') return no('paid');
@@ -221,6 +224,20 @@ function offerFor(c) {
 	if (c.profileCampaign) return no('profile-campaign');
 	const sector = SD.sectorOf(SD.matchSector(c.sector));
 	if (!sector) return no('sector');
+	const signals = enrich.evaluateSectorSignals({
+		sector: sector.key,
+		host: person.domain,
+		url: c.url || '',
+		html: c.html,
+		text: c.about || c.meta,
+		meta: c.meta,
+		links: c.links,
+	});
+	if (!signals.pass) return no('social-only');
+	// Aesthetics brochure with zero booking/form cues: drop — no digital lead capture to pitch (#4560).
+	if (sector.key === 'aesthetics' && signals.tier === 'fallback' && !c.allowFallback) {
+		return no('no-booking');
+	}
 	let findings = findingsFor(c.findings, sector.key);
 	const around = enrich.topicsAround({
 		sector: sector.key,
@@ -260,8 +277,11 @@ function offerFor(c) {
 		reason: sector.reason,
 		lane,
 		vertical: around.vertical || '',
-		topics: around.topics || [],
+		topics: around.topics.length ? around.topics : signals.resolvedLane ? [signals.resolvedLane] : [],
 		findingIds: around.findingIds || [],
+		tier: signals.tier || 'primary',
+		signals: signals.matchedSignals || [],
+		resolvedLane: signals.resolvedLane || '',
 	};
 }
 

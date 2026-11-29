@@ -612,11 +612,37 @@ async function siteFacts(host) {
 	}
 	const title = (home.html.match(/<title[^>]*>([^<]*)/i) || [])[1] || '';
 	const description = (home.html.match(/<meta[^>]+name="description"[^>]+content="([^"]*)/i) || [])[1] || '';
+	// All same-site hrefs (not only contact pages) so fashion/jewelry/aesthetics sector signals
+	// can see /products, /cart, shop.* and booking paths (#4560).
+	const hrefs = [
+		...new Set(
+			[...home.html.matchAll(/href="([^"#]+)"/gi)]
+				.map((m) => {
+					try {
+						return new URL(m[1], home.url).href;
+					} catch {
+						return '';
+					}
+				})
+				.filter((u) => {
+					if (!u) return false;
+					try {
+						const h = bare(new URL(u).host);
+						const site = bare(new URL(home.url).host);
+						return h === site || h.endsWith('.' + site) || site.endsWith('.' + h);
+					} catch {
+						return false;
+					}
+				})
+		),
+	].slice(0, 40);
 	return {
 		url: home.url,
 		title: title.trim(),
 		description,
 		text: visible(home.html).slice(0, 1500),
+		html: home.html.slice(0, 80000),
+		links: hrefs,
 		emails: [...emails].map(([email, url]) => ({ email, url })),
 	};
 }
@@ -1061,9 +1087,10 @@ async function companies(log) {
 		const openFindings = ((review && review.findings) || []).filter(
 			(f) => f && f.title && (!f.verdict || f.verdict === 'fail' || f.verdict === 'risk')
 		);
-		// No Live Report / no fail findings: pull homepage text so topic cues (stack, booking, consent) fire (#4558).
+		// Pull homepage HTML when the review is clean (topic cues #4558) or the sector needs
+		// cart/booking signal checks (fashion/jewelry/aesthetics/optical #4560).
 		let facts = null;
-		if (!openFindings.length) {
+		if (!openFindings.length || Enrich.SIGNAL_SECTORS.has(SD.matchSector(h.sector) || h.sector)) {
 			facts = await siteFacts(host).catch(() => null);
 		}
 		const pageText = [
@@ -1083,19 +1110,26 @@ async function companies(log) {
 			dnc: used.has(host) || person.emails.some((e) => used.has(e.email)),
 			paid: paid.some((e) => EP.sameDomain(e, host)),
 			profileCampaign: !!(prof && prof.exists && prof.data().code),
-			html: pageText,
+			html: (facts && facts.html) || pageText,
 			meta: pageText,
 			about: (facts && facts.text) || '',
+			url: (facts && facts.url) || 'https://' + host + '/',
+			links: (facts && facts.links) || [],
 		});
 		if (!offer.ok) {
 			why[offer.why] = (why[offer.why] || 0) + 1;
+			continue;
+		}
+		// Soft-downranked brochure fashion/jewelry fill at most ~25% of the sector cap (#4560).
+		if (offer.tier === 'fallback' && (perSector[h.sector] || 0) >= Math.max(1, Math.ceil(SD.capOf(h.sector) * 0.25))) {
+			why['fallback-cap'] = (why['fallback-cap'] || 0) + 1;
 			continue;
 		}
 		perSector[h.sector] = (perSector[h.sector] || 0) + 1;
 		offered.push(host);
 		if (DRY) {
 			log(
-				`  ${h.sector} ${host} ${offer.lane || 'findings'} ${offer.lang} ${offer.channels.join('+')} <${offer.email || '-'}> ${offer.socials.map((s) => s.network).join(',')} | ${offer.findings.map((f) => f.title).join(' | ')}`
+				`  ${h.sector} ${host} ${offer.tier || 'primary'} ${offer.lane || 'findings'} ${offer.lang} ${offer.channels.join('+')} <${offer.email || '-'}> ${offer.socials.map((s) => s.network).join(',')} | ${offer.findings.map((f) => f.title).join(' | ')}`
 			);
 			continue;
 		}

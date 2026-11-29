@@ -114,6 +114,37 @@ test('no offer to opt-outs, payers, companies already offered or courted, or wit
 	assert.equal(why({ person: Object.assign({}, PERSON, { stage: 'engaged' }) }), '');
 });
 
+test('aesthetics without booking signals is rejected; fashion brochure soft-downranks (#4560)', () => {
+	const drop = CP.offerFor({
+		person: PERSON,
+		findings: [],
+		sector: 'aesthetics',
+		html: '<p>Welcome to our clinic.</p>',
+	});
+	assert.equal(drop.ok, false);
+	assert.equal(drop.why, 'no-booking');
+
+	const fashion = CP.offerFor({
+		person: Object.assign({}, PERSON, { sector: 'fashion', domain: 'boutique.example' }),
+		findings: [],
+		sector: 'fashion',
+		html: '<p>Lookbook 2026. Visit our store.</p>',
+	});
+	assert.equal(fashion.ok, true);
+	assert.equal(fashion.tier, 'fallback');
+	assert.equal(fashion.resolvedLane, 'leads');
+
+	const shop = CP.offerFor({
+		person: Object.assign({}, PERSON, { sector: 'fashion', domain: 'shop.example' }),
+		findings: [],
+		sector: 'fashion',
+		html: 'cdn.shopify.com <a href="/collections/all">Shop</a>',
+	});
+	assert.equal(shop.ok, true);
+	assert.equal(shop.tier, 'primary');
+	assert.ok(shop.signals.includes('ecom-platform') || shop.signals.includes('ecom-path'));
+});
+
 test('clean reviews (pass-only) still offer on the topic lane with scenario cites (#4558)', () => {
 	const o = CP.offerFor({
 		person: PERSON,
