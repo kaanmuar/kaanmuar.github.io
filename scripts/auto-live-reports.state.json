@@ -592,9 +592,5 @@
   "ax-button-name",
   "sec-hsts"
  ],
- "socialPending": {
-  "batch": "auto-2026-11-29",
-  "count": 12,
-  "at": "2026-11-29T19:35:11.490Z"
- }
+ "socialPending": null
 }

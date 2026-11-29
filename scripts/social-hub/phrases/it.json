@@ -935,6 +935,10 @@
  "Check your CMS's public URL setting.": "Controlla l’impostazione dell’URL pubblico nel tuo CMS.",
  "Check your muted text colour against its background in DevTools.": "Controlla in DevTools il colore del testo attenuato rispetto allo sfondo.",
  "Check your own links after each release, and fix or redirect every one that answers ⟦1⟧.": "Controlla i tuoi link dopo ogni release e correggi o reindirizza quelli che rispondono ⟦1⟧.",
+ "Check your own links after each release, and fix or redirect every one that answers…": {
+  "text": "Controlla i tuoi collegamenti dopo ogni rilascio e correggi o reindirizza tutti quelli che rispondono...",
+  "machine": true
+ },
  "Check your own links after each release, and fix or redirect every one that…": {
   "text": "Controlla i tuoi collegamenti dopo ogni rilascio e correggi o reindirizza tutti quelli che...",
   "machine": true
@@ -1280,6 +1284,10 @@
  },
  "Give every field a ⟦1⟧ or an aria-label.": "Dai a ogni campo un ⟦1⟧ o un aria-label.",
  "Give every input a visible label tied to it with for and id.": "Dai a ogni input una label visibile, collegata con for e id.",
+ "Give every input a visible label tied to it with for and id…": {
+  "text": "Assegna a ogni input un'etichetta visibile ad esso collegata con for e id...",
+  "machine": true
+ },
  "Give every link text that says where it goes.": "Dai a ogni link un testo che dica dove porta.",
  "Give every page a canonical link, even when only one address serves it.": "Dai a ogni pagina un link canonical, anche quando la serve un solo indirizzo.",
  "Give every page a unique ⟦1⟧.": "Dai a ogni pagina un ⟦1⟧ unico.",
