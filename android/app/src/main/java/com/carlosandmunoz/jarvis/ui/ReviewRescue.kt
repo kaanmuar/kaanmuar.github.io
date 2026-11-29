@@ -257,11 +257,11 @@ fun FixesPanel(s: UiState) {
 }
 
 @Composable
-fun ChecksPanel(s: UiState) {
+fun ChecksPanel(s: UiState, modifier: Modifier = Modifier) {
     val c = s.snapshot.obj("external").obj("checks")
-    if (c == null || !c.isOk() || c.obj("totals") == null) { Panel("New checks: hits, quotas and sources", id = "review-checks") { Muted(c.str("error") ?: "Pull down to read the new checks.") }; return }
+    if (c == null || !c.isOk() || c.obj("totals") == null) { Panel("New checks: hits, quotas and sources", modifier = modifier, id = "review-checks") { Muted(c.str("error") ?: "Pull down to read the new checks.") }; return }
     val t = c.obj("totals")
-    Panel("New checks: hits, quotas and sources · ${fmt(t.num("withHits"))}", id = "review-checks") {
+    Panel("New checks: hits, quotas and sources · ${fmt(t.num("withHits"))}", modifier = modifier, id = "review-checks") {
         val tf = c.obj("threatFeeds")
         KpiPairs(listOfNotNull(
             KpiData("Reviews in range", fmt(t.num("reviews"))),

@@ -282,14 +282,14 @@ private fun Ga4Card(snap: JsonObject?, product: String) {
 
 /** Product sub-tabs, pinned above the scroll with Edit layout (#4350). */
 @Composable
-fun ProductChips(product: String, pick: (String) -> Unit) {
+fun ProductChips(product: String, pick: (String) -> Unit, modifier: Modifier = Modifier) {
     val chips = rememberScrollState()
     LaunchedEffect(product, chips.maxValue) {
         val i = CHIPS.indexOfFirst { it.first == product }.coerceAtLeast(0)
         val n = (CHIPS.size - 1).coerceAtLeast(1)
         chips.animateScrollTo(chips.maxValue * i / n)
     }
-    Row(Modifier.fillMaxWidth().horizontalScroll(chips).padding(horizontal = 14.dp, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(modifier.fillMaxWidth().horizontalScroll(chips).padding(horizontal = 14.dp, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         CHIPS.forEach { (key, name) -> GlassChip(name, key == product) { pick(key) } }
     }
 }

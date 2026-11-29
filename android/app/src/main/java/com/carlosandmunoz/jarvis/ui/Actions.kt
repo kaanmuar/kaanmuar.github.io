@@ -274,24 +274,26 @@ fun PageSpeedButtons(pr: Int, vm: JarvisViewModel, proposal: String?, ask: (Pend
 
 /** Settings › Jarvis actions (#2145): the on-its-own switch, the daily caps and the Gemini confidence, as in Admin › Statistics › Settings. */
 @Composable
-fun ActionSettings(actions: JsonObject?, save: (JsonObject) -> Unit) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Column(Modifier.weight(1f)) { Text("Run the safe actions on their own"); Muted("Every hour, within the daily caps below. Your own taps are not capped.") }
-        Switch(actions.bool("auto") ?: true, { save(actions.with("auto", JsonPrimitive(it))) })
+fun ActionSettings(actions: JsonObject?, modifier: Modifier = Modifier, save: (JsonObject) -> Unit) {
+    Column(modifier) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) { Text("Run the safe actions on their own"); Muted("Every hour, within the daily caps below. Your own taps are not capped.") }
+            Switch(actions.bool("auto") ?: true, { save(actions.with("auto", JsonPrimitive(it))) })
+        }
+        AUTO_CAPS.forEach { k ->
+            val cap = actions.obj("caps").num(k)?.toInt() ?: return@forEach
+            CapRow((ACTION_LABELS[k] ?: k) + " per day", cap) { n -> save(actions.with("caps", actions.obj("caps").with(k, JsonPrimitive(n)))) }
+        }
+        val saved = actions.num("confidence")?.toFloat() ?: 0.8f
+        var confidence by remember(saved) { mutableFloatStateOf(saved) }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text("Gemini confidence needed to act alone", Modifier.weight(1f))
+            Muted("%.2f".format(Locale.ROOT, confidence))
+        }
+        Slider(confidence, { confidence = (it * 20).roundToInt() / 20f }, onValueChangeFinished = { if (confidence != saved) save(actions.with("confidence", JsonPrimitive((confidence * 100).roundToInt() / 100.0))) },
+            valueRange = 0.5f..1f, steps = 9, colors = SliderDefaults.colors(thumbColor = J.cyan, activeTrackColor = J.cyan, inactiveTrackColor = J.line))
+        Muted("Gemini's picks under this become proposals for you.")
     }
-    AUTO_CAPS.forEach { k ->
-        val cap = actions.obj("caps").num(k)?.toInt() ?: return@forEach
-        CapRow((ACTION_LABELS[k] ?: k) + " per day", cap) { n -> save(actions.with("caps", actions.obj("caps").with(k, JsonPrimitive(n)))) }
-    }
-    val saved = actions.num("confidence")?.toFloat() ?: 0.8f
-    var confidence by remember(saved) { mutableFloatStateOf(saved) }
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Text("Gemini confidence needed to act alone", Modifier.weight(1f))
-        Muted("%.2f".format(Locale.ROOT, confidence))
-    }
-    Slider(confidence, { confidence = (it * 20).roundToInt() / 20f }, onValueChangeFinished = { if (confidence != saved) save(actions.with("confidence", JsonPrimitive((confidence * 100).roundToInt() / 100.0))) },
-        valueRange = 0.5f..1f, steps = 9, colors = SliderDefaults.colors(thumbColor = J.cyan, activeTrackColor = J.cyan, inactiveTrackColor = J.line))
-    Muted("Gemini's picks under this become proposals for you.")
 }
 
 // Saved when the field loses focus or on Done, so a half-typed number is never sent.

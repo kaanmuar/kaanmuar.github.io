@@ -125,11 +125,11 @@ private fun ProgRow(r: JsonObject, pace: Float?) {
 
 /** The Plan section: day N of the plan, phase, next milestone, nearest deadlines, this week and the 90 days so far. */
 @Composable
-fun GeoPlan(g: JsonObject) {
+fun GeoPlan(g: JsonObject, modifier: Modifier = Modifier) {
     val p = g.obj("plan")
     val day = p?.num("day")?.toInt() ?: 0
     val length = p?.num("length")?.toInt() ?: 90
-    Panel(if (p == null) "Plan" else "Plan · day ${minOf(day, length)} of $length", key = "geo-plan", id = "geo-plan") {
+    Panel(if (p == null) "Plan" else "Plan · day ${minOf(day, length)} of $length", modifier = modifier, key = "geo-plan", id = "geo-plan") {
         if (p == null) { Muted("No 90-day plan uploaded: run node scripts/jarvis-outreach-plan.js with the private plan."); return@Panel }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(p.obj("phase")?.str("name") ?: "Day $day", fontSize = 15.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))

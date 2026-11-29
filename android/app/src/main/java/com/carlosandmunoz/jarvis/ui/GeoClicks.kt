@@ -64,24 +64,26 @@ object GeoClicks {
 }
 
 @Composable
-fun GeoClicksSheet(r: JsonObject) {
+fun GeoClicksSheet(r: JsonObject, modifier: Modifier = Modifier) {
     val lines = GeoClicks.rows(r) ?: return
     val name = r.str("name") ?: r.str("cc").orEmpty()
-    Text("VISITORS FROM HERE VS PROSPECTS HERE", color = J.amber, fontSize = 11.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 10.dp))
-    Column {
-        Row(Modifier.fillMaxWidth().padding(vertical = 2.dp)) {
-            Text("", modifier = Modifier.weight(1f))
-            Text("From $name", fontSize = 11.sp, color = J.muted, textAlign = TextAlign.End, modifier = Modifier.width(96.dp))
-            Text("Prospects here", fontSize = 11.sp, color = J.muted, textAlign = TextAlign.End, modifier = Modifier.width(96.dp))
-        }
-        lines.forEach { l ->
-            Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text(l.label, fontSize = 13.sp, color = J.text, modifier = Modifier.weight(1f))
-                Text((if (l.usd) "$" else "") + fmt(l.visitors), fontSize = 13.sp, color = J.text, textAlign = TextAlign.End, modifier = Modifier.width(96.dp))
-                Text((if (l.usd) "$" else "") + fmt(l.prospects), fontSize = 13.sp, color = J.muted, textAlign = TextAlign.End, modifier = Modifier.width(96.dp))
+    Column(modifier) {
+        Text("VISITORS FROM HERE VS PROSPECTS HERE", color = J.amber, fontSize = 11.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 10.dp))
+        Column {
+            Row(Modifier.fillMaxWidth().padding(vertical = 2.dp)) {
+                Text("", modifier = Modifier.weight(1f))
+                Text("From $name", fontSize = 11.sp, color = J.muted, textAlign = TextAlign.End, modifier = Modifier.width(96.dp))
+                Text("Prospects here", fontSize = 11.sp, color = J.muted, textAlign = TextAlign.End, modifier = Modifier.width(96.dp))
+            }
+            lines.forEach { l ->
+                Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(l.label, fontSize = 13.sp, color = J.text, modifier = Modifier.weight(1f))
+                    Text((if (l.usd) "$" else "") + fmt(l.visitors), fontSize = 13.sp, color = J.text, textAlign = TextAlign.End, modifier = Modifier.width(96.dp))
+                    Text((if (l.usd) "$" else "") + fmt(l.prospects), fontSize = 13.sp, color = J.muted, textAlign = TextAlign.End, modifier = Modifier.width(96.dp))
+                }
             }
         }
+        val note = listOf(GeoClicks.kindsText(r.obj("clickKinds")).takeIf { it.isNotEmpty() }?.let { "Clicks: $it" }, GeoClicks.changeText(r).takeIf { it.isNotEmpty() }).filterNotNull().joinToString(" · ")
+        Muted((if (note.isNotEmpty()) "$note. " else "") + "From: where the person who clicked was. Prospects here: the sites we wrote to in $name, wherever their clicks came from.")
     }
-    val note = listOf(GeoClicks.kindsText(r.obj("clickKinds")).takeIf { it.isNotEmpty() }?.let { "Clicks: $it" }, GeoClicks.changeText(r).takeIf { it.isNotEmpty() }).filterNotNull().joinToString(" · ")
-    Muted((if (note.isNotEmpty()) "$note. " else "") + "From: where the person who clicked was. Prospects here: the sites we wrote to in $name, wherever their clicks came from.")
 }
