@@ -10,6 +10,7 @@ import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.doubleOrNull
 import android.text.format.DateUtils
 import java.time.Instant
+import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.roundToLong
 
@@ -40,10 +41,11 @@ fun JsonElement?.text(): String = when (this) {
     is JsonObject -> entries.joinToString(" · ") { (k, v) -> "$k ${v.text()}" }
 }
 
+/** Numbers match the web (en-US), not the phone locale (#3296, #1800). */
 fun fmt(value: Double?, digits: Int = 1): String {
     if (value == null || value.isNaN()) return "—"
-    if (value == value.roundToLong().toDouble() && abs(value) < 1e15) return "%,d".format(value.roundToLong())
-    return "%,.${digits}f".format(value)
+    if (value == value.roundToLong().toDouble() && abs(value) < 1e15) return "%,d".format(Locale.US, value.roundToLong())
+    return "%,.${digits}f".format(Locale.US, value)
 }
 
 fun bytes(value: Double?): String {
@@ -52,14 +54,29 @@ fun bytes(value: Double?): String {
     var v = value
     var i = 0
     while (v >= 1024 && i < units.size - 1) { v /= 1024; i++ }
-    return "%.1f %s".format(v, units[i])
+    return "%.1f %s".format(Locale.US, v, units[i])
 }
 
-fun pct(value: Double?): String = if (value == null) "—" else (if (value <= 1.0) value * 100 else value).let { "%.1f%%".format(it) }
+fun pct(value: Double?): String = if (value == null) "—" else (if (value <= 1.0) value * 100 else value).let { "%.1f%%".format(Locale.US, it) }
 
 /** A list of {label, value} rows as pairs. */
 fun JsonElement?.pairs(key: String): List<Pair<String, Double>> =
     objs(key).map { (it.str("label") ?: it.str("name") ?: "?") to (it.num("value") ?: 0.0) }
 
-/** "3 hours ago" for an ISO time from the server. */
-fun ago(iso: String?): String? = iso?.let { runCatching { DateUtils.getRelativeTimeSpanString(Instant.parse(it).toEpochMilli()).toString() }.getOrDefault(it) }
+/** "3 hours ago" for an ISO time from the server — English like the rest of the UI (#3056). */
+fun ago(iso: String?): String? = iso?.let {
+    runCatching { agoAt(Instant.parse(it).toEpochMilli()) }.getOrDefault(it)
+}
+
+/** Relative English time for a millis stamp (#3056); DateUtils would follow the phone locale. */
+fun agoAt(at: Long, now: Long = System.currentTimeMillis()): String {
+    val min = (now - at) / DateUtils.MINUTE_IN_MILLIS
+    val size = abs(min)
+    val span = when {
+        size < 1 -> return if (min >= 0) "just now" else "now"
+        size < 60 -> "$size min"
+        size < 48 * 60 -> "${size / 60} h"
+        else -> "${size / 1440} d"
+    }
+    return if (min < 0) "in $span" else "$span ago"
+}

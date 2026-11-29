@@ -14,10 +14,10 @@ import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.RecordVoiceOver
 import androidx.compose.material.icons.filled.StopCircle
 import androidx.core.content.ContextCompat
-import android.text.format.DateUtils
 import androidx.core.app.NotificationManagerCompat
 import androidx.compose.ui.platform.LocalContext
 import android.os.Build
+import com.carlosandmunoz.jarvis.data.agoAt
 import com.carlosandmunoz.jarvis.home.GoalsWidgetReceiver
 import com.carlosandmunoz.jarvis.home.Ongoing
 import com.carlosandmunoz.jarvis.home.AlertsWidgetReceiver
@@ -261,7 +261,7 @@ fun MainScreen(s: UiState, vm: JarvisViewModel, lockOn: Boolean, openTab: String
                                     style = LocalTextStyle.current.copy(shadow = Shadow(J.cyan, blurRadius = 18f)))
                                 Text(when {
                                     s.loading -> "Updating…"
-                                    s.savedAt > 0 -> (if (s.error != null) "Offline · " else "") + "updated " + DateUtils.getRelativeTimeSpanString(s.savedAt)
+                                    s.savedAt > 0 -> (if (s.error != null) "Offline · " else "") + "updated " + agoAt(s.savedAt)
                                     else -> "No data yet"
                                 }, fontSize = 11.sp, fontFamily = Mono, color = if (s.error != null) J.amber else J.muted)
                             }
@@ -780,7 +780,7 @@ private fun Devices(s: UiState) {
             val seen = d.str("seenAt")?.let { runCatching { java.time.Instant.parse(it).toEpochMilli() }.getOrNull() }
             val title = (d.str("name") ?: "Unknown device") + if (d.bool("mine") == true) " (this one)" else ""
             StatusRow(if (d.bool("mine") == true) "good" else null, title,
-                listOfNotNull(d.str("label"), if (d.str("app") == "web") "browser" else "app", seen?.let { DateUtils.getRelativeTimeSpanString(it).toString() }).joinToString(" · "))
+                listOfNotNull(d.str("label"), if (d.str("app") == "web") "browser" else "app", seen?.let { agoAt(it) }).joinToString(" · "))
         }
         Muted("Wide screens get the side rail, two columns and Ask beside the tabs. Half folded on a table, the numbers sit on the upper half and Ask on the lower. Ask keeps answers short on phone-sized screens.")
     }

@@ -125,7 +125,7 @@ class HomeTest {
     @Test fun trafficUsesAnalyticsThenCloudflare() {
         val ga = Home.traffic(json("""{"external":{"ga4":{"ok":true,"groups":[{"sessions":1200,"priorSessions":1000},{"sessions":110,"priorSessions":100}],
             "countries":[{"label":"Spain","value":20},{"label":"US","value":300},{"label":"Mexico","value":90},{"label":"Peru","value":5}],"daily":[{"sessions":1},{"sessions":2}]}}}"""))
-        assertEquals("1310", ga.value.replace(Regex("[.,\\s]"), "")) // locale-safe (#4541)
+        assertEquals("1,310", ga.value) // fmt pins Locale.US (#3296, #1800)
         assertEquals(1, ga.dir)
         assertEquals(listOf("US", "Mexico", "Spain"), ga.countries.map { it.first })
         val cf = Home.traffic(json("""{"external":{"ga4":{"ok":false},"cloudflare":{"ok":true,"uniques":900}}}"""))
