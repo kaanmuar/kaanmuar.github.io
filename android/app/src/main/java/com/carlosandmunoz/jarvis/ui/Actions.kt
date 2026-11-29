@@ -274,7 +274,7 @@ fun PageSpeedButtons(pr: Int, vm: JarvisViewModel, proposal: String?, ask: (Pend
 
 /** Settings › Jarvis actions (#2145): the on-its-own switch, the daily caps and the Gemini confidence, as in Admin › Statistics › Settings. */
 @Composable
-fun ActionSettings(actions: JsonObject?, save: (JsonObject) -> Unit, modifier: Modifier = Modifier) {
+fun ActionSettings(actions: JsonObject?, modifier: Modifier = Modifier, save: (JsonObject) -> Unit) {
     Column(modifier) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) { Text("Run the safe actions on their own"); Muted("Every hour, within the daily caps below. Your own taps are not capped.") }

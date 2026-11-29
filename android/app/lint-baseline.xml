@@ -386,7 +386,6 @@
             column="5"/>
     </issue>
 
-
     <issue
         id="ComposeModifierMissing"
         message="This @Composable function emits content but doesn&apos;t have a modifier parameter.See https://slackhq.github.io/compose-lints/rules/#when-should-i-expose-modifier-parameters for more information."
@@ -453,7 +452,6 @@
             column="5"/>
     </issue>
 
-
     <issue
         id="ComposeModifierMissing"
         message="This @Composable function emits content but doesn&apos;t have a modifier parameter.See https://slackhq.github.io/compose-lints/rules/#when-should-i-expose-modifier-parameters for more information."
@@ -487,7 +485,6 @@
             column="5"/>
     </issue>
 
-
     <issue
         id="ComposeModifierMissing"
         message="This @Composable function emits content but doesn&apos;t have a modifier parameter.See https://slackhq.github.io/compose-lints/rules/#when-should-i-expose-modifier-parameters for more information."
@@ -499,8 +496,6 @@
             column="5"/>
     </issue>
 
-
-
     <issue
         id="ComposeModifierMissing"
         message="This @Composable function emits content but doesn&apos;t have a modifier parameter.See https://slackhq.github.io/compose-lints/rules/#when-should-i-expose-modifier-parameters for more information."
@@ -508,7 +503,7 @@
         errorLine2="    ~~~~~~~~~~~~">
         <location
             file="src/main/java/com/carlosandmunoz/jarvis/ui/GeoCost.kt"
-            line="215"
+            line="217"
             column="5"/>
     </issue>
 
@@ -519,7 +514,7 @@
         errorLine2="    ~~~~~~~~~~~~">
         <location
             file="src/main/java/com/carlosandmunoz/jarvis/ui/GeoCost.kt"
-            line="262"
+            line="264"
             column="5"/>
     </issue>
 
@@ -530,7 +525,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/carlosandmunoz/jarvis/ui/GeoCost.kt"
-            line="281"
+            line="283"
             column="5"/>
     </issue>
 
@@ -556,8 +551,6 @@
             column="5"/>
     </issue>
 
-
-
     <issue
         id="ComposeModifierMissing"
         message="This @Composable function emits content but doesn&apos;t have a modifier parameter.See https://slackhq.github.io/compose-lints/rules/#when-should-i-expose-modifier-parameters for more information."
@@ -565,7 +558,7 @@
         errorLine2="    ~~~~~~~~~~~~">
         <location
             file="src/main/java/com/carlosandmunoz/jarvis/ui/GeoTime.kt"
-            line="418"
+            line="420"
             column="5"/>
     </issue>
 
@@ -579,7 +572,6 @@
             line="380"
             column="5"/>
     </issue>
-
 
     <issue
         id="ComposeModifierMissing"
@@ -669,7 +661,6 @@
             column="5"/>
     </issue>
 
-
     <issue
         id="ComposeModifierMissing"
         message="This @Composable function emits content but doesn&apos;t have a modifier parameter.See https://slackhq.github.io/compose-lints/rules/#when-should-i-expose-modifier-parameters for more information."
@@ -714,7 +705,6 @@
             column="5"/>
     </issue>
 
-
     <issue
         id="ComposeModifierMissing"
         message="This @Composable function emits content but doesn&apos;t have a modifier parameter.See https://slackhq.github.io/compose-lints/rules/#when-should-i-expose-modifier-parameters for more information."
@@ -758,7 +748,6 @@
             line="82"
             column="5"/>
     </issue>
-
 
     <issue
         id="ComposeModifierMissing"
@@ -837,9 +826,6 @@
             column="5"/>
     </issue>
 
-
-
-
     <issue
         id="ComposeModifierMissing"
         message="This @Composable function emits content but doesn&apos;t have a modifier parameter.See https://slackhq.github.io/compose-lints/rules/#when-should-i-expose-modifier-parameters for more information."
@@ -850,7 +836,6 @@
             line="353"
             column="5"/>
     </issue>
-
 
     <issue
         id="ComposeModifierReused"
@@ -871,6 +856,94 @@
         <location
             file="src/main/java/com/carlosandmunoz/jarvis/ui/Components.kt"
             line="729"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="ComposeModifierReused"
+        message="Modifiers should only be used once and by the root level layout of a Composable. This is true even if appended to or with other modifiers e.g. modifier.fillMaxWidth().Use Modifier (with a capital &apos;M&apos;) to construct a new Modifier that you can pass to other composables.See https://slackhq.github.io/compose-lints/rules/#dont-re-use-modifiers for more information."
+        errorLine1="    if (g == null || !g.isOk()) { Panel(&quot;Google Maps: local businesses&quot;, modifier = modifier, id = &quot;review-local&quot;) { Muted(g.str(&quot;error&quot;) ?: &quot;Pull down to read the Local checks.&quot;) }; return }"
+        errorLine2="                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/carlosandmunoz/jarvis/ui/Local.kt"
+            line="65"
+            column="35"/>
+    </issue>
+
+    <issue
+        id="ComposeModifierReused"
+        message="Modifiers should only be used once and by the root level layout of a Composable. This is true even if appended to or with other modifiers e.g. modifier.fillMaxWidth().Use Modifier (with a capital &apos;M&apos;) to construct a new Modifier that you can pass to other composables.See https://slackhq.github.io/compose-lints/rules/#dont-re-use-modifiers for more information."
+        errorLine1="    Panel(&quot;Google Maps: local businesses · ${fmt(t.num(&quot;local&quot;))}&quot;, modifier = modifier, id = &quot;review-local&quot;) {"
+        errorLine2="    ^">
+        <location
+            file="src/main/java/com/carlosandmunoz/jarvis/ui/Local.kt"
+            line="68"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="ComposeModifierReused"
+        message="Modifiers should only be used once and by the root level layout of a Composable. This is true even if appended to or with other modifiers e.g. modifier.fillMaxWidth().Use Modifier (with a capital &apos;M&apos;) to construct a new Modifier that you can pass to other composables.See https://slackhq.github.io/compose-lints/rules/#dont-re-use-modifiers for more information."
+        errorLine1="    if (g == null || !g.isOk()) { Panel(&quot;Signed-in people&quot;, modifier = modifier, id = &quot;review-people&quot;) { Muted(g.str(&quot;error&quot;) ?: &quot;Pull down to read the signed-in people.&quot;) }; return }"
+        errorLine2="                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/carlosandmunoz/jarvis/ui/People.kt"
+            line="71"
+            column="35"/>
+    </issue>
+
+    <issue
+        id="ComposeModifierReused"
+        message="Modifiers should only be used once and by the root level layout of a Composable. This is true even if appended to or with other modifiers e.g. modifier.fillMaxWidth().Use Modifier (with a capital &apos;M&apos;) to construct a new Modifier that you can pass to other composables.See https://slackhq.github.io/compose-lints/rules/#dont-re-use-modifiers for more information."
+        errorLine1="    Panel(&quot;Signed-in people · ${people.size}&quot;, modifier = modifier, id = &quot;review-people&quot;) {"
+        errorLine2="    ^">
+        <location
+            file="src/main/java/com/carlosandmunoz/jarvis/ui/People.kt"
+            line="74"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="ComposeModifierReused"
+        message="Modifiers should only be used once and by the root level layout of a Composable. This is true even if appended to or with other modifiers e.g. modifier.fillMaxWidth().Use Modifier (with a capital &apos;M&apos;) to construct a new Modifier that you can pass to other composables.See https://slackhq.github.io/compose-lints/rules/#dont-re-use-modifiers for more information."
+        errorLine1="    if (c == null || !c.isOk() || c.obj(&quot;totals&quot;) == null) { Panel(&quot;New checks: hits, quotas and sources&quot;, modifier = modifier, id = &quot;review-checks&quot;) { Muted(c.str(&quot;error&quot;) ?: &quot;Pull down to read the new checks.&quot;) }; return }"
+        errorLine2="                                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/carlosandmunoz/jarvis/ui/ReviewRescue.kt"
+            line="262"
+            column="62"/>
+    </issue>
+
+    <issue
+        id="ComposeModifierReused"
+        message="Modifiers should only be used once and by the root level layout of a Composable. This is true even if appended to or with other modifiers e.g. modifier.fillMaxWidth().Use Modifier (with a capital &apos;M&apos;) to construct a new Modifier that you can pass to other composables.See https://slackhq.github.io/compose-lints/rules/#dont-re-use-modifiers for more information."
+        errorLine1="    Panel(&quot;New checks: hits, quotas and sources · ${fmt(t.num(&quot;withHits&quot;))}&quot;, modifier = modifier, id = &quot;review-checks&quot;) {"
+        errorLine2="    ^">
+        <location
+            file="src/main/java/com/carlosandmunoz/jarvis/ui/ReviewRescue.kt"
+            line="264"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="ComposeModifierReused"
+        message="Modifiers should only be used once and by the root level layout of a Composable. This is true even if appended to or with other modifiers e.g. modifier.fillMaxWidth().Use Modifier (with a capital &apos;M&apos;) to construct a new Modifier that you can pass to other composables.See https://slackhq.github.io/compose-lints/rules/#dont-re-use-modifiers for more information."
+        errorLine1="    if (rows.isEmpty() || total &lt;= 0) { Muted(&quot;No data in this range.&quot;, modifier); return }"
+        errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/carlosandmunoz/jarvis/ui/Wide.kt"
+            line="289"
+            column="41"/>
+    </issue>
+
+    <issue
+        id="ComposeModifierReused"
+        message="Modifiers should only be used once and by the root level layout of a Composable. This is true even if appended to or with other modifiers e.g. modifier.fillMaxWidth().Use Modifier (with a capital &apos;M&apos;) to construct a new Modifier that you can pass to other composables.See https://slackhq.github.io/compose-lints/rules/#dont-re-use-modifiers for more information."
+        errorLine1="    BoxWithConstraints(modifier.fillMaxWidth()) {"
+        errorLine2="    ^">
+        <location
+            file="src/main/java/com/carlosandmunoz/jarvis/ui/Wide.kt"
+            line="290"
             column="5"/>
     </issue>
 
@@ -943,28 +1016,6 @@
     <issue
         id="ComposeMultipleContentEmitters"
         message="Composable functions should only be emitting content into the composition from one source at their top level.&#xA;&#xA;See https://slackhq.github.io/compose-lints/rules/#do-not-emit-multiple-pieces-of-content for more information."
-        errorLine1="/** Settings › Jarvis actions (#2145): the on-its-own switch, the daily caps and the Gemini confidence, as in Admin › Statistics › Settings. */"
-        errorLine2="^">
-        <location
-            file="src/main/java/com/carlosandmunoz/jarvis/ui/Actions.kt"
-            line="275"
-            column="1"/>
-    </issue>
-
-    <issue
-        id="ComposeMultipleContentEmitters"
-        message="Composable functions should only be emitting content into the composition from one source at their top level.&#xA;&#xA;See https://slackhq.github.io/compose-lints/rules/#do-not-emit-multiple-pieces-of-content for more information."
-        errorLine1="@Composable"
-        errorLine2="^">
-        <location
-            file="src/main/java/com/carlosandmunoz/jarvis/ui/GeoClicks.kt"
-            line="66"
-            column="1"/>
-    </issue>
-
-    <issue
-        id="ComposeMultipleContentEmitters"
-        message="Composable functions should only be emitting content into the composition from one source at their top level.&#xA;&#xA;See https://slackhq.github.io/compose-lints/rules/#do-not-emit-multiple-pieces-of-content for more information."
         errorLine1="/** The range picker, change shading and week player; Play advances continuously between weeks (#3710). */"
         errorLine2="^">
         <location
@@ -980,7 +1031,7 @@
         errorLine2="^">
         <location
             file="src/main/java/com/carlosandmunoz/jarvis/ui/GeoTime.kt"
-            line="416"
+            line="418"
             column="1"/>
     </issue>
 
@@ -1002,7 +1053,7 @@
         errorLine2="                              ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/carlosandmunoz/jarvis/SharePostActivity.kt"
-            line="173"
+            line="177"
             column="31"/>
     </issue>
 
@@ -1052,9 +1103,9 @@
 
     <issue
         id="ComposeParameterOrder"
-        message="Parameters in a composable function should be ordered following this pattern: params without defaults, modifiers, params with defaults and optionally, a trailing function that might not have a default param.&#xA;Current params are: [grid: List&lt;List&lt;Double>>, peak: String?, title: String = &quot;When people come&quot;, id: String] but should be [grid: List&lt;List&lt;Double>>, peak: String?, id: String, title: String = &quot;When people come&quot;].&#xA;See https://slackhq.github.io/compose-lints/rules/#ordering-composable-parameters-properly for more information."
-        errorLine1="fun Heatmap(grid: List&lt;List&lt;Double>>, peak: String?, title: String = &quot;When people come&quot;, id: String) {"
-        errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        message="Parameters in a composable function should be ordered following this pattern: params without defaults, modifiers, params with defaults and optionally, a trailing function that might not have a default param.&#xA;Current params are: [grid: List&lt;List&lt;Double>>, peak: String?, title: String = &quot;When people come&quot;, id: String, modifier: Modifier = Modifier] but should be [grid: List&lt;List&lt;Double>>, peak: String?, id: String, modifier: Modifier = Modifier, title: String = &quot;When people come&quot;].&#xA;See https://slackhq.github.io/compose-lints/rules/#ordering-composable-parameters-properly for more information."
+        errorLine1="fun Heatmap(grid: List&lt;List&lt;Double>>, peak: String?, title: String = &quot;When people come&quot;, id: String, modifier: Modifier = Modifier) {"
+        errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/carlosandmunoz/jarvis/ui/Components.kt"
             line="881"
@@ -1103,6 +1154,17 @@
             file="src/main/java/com/carlosandmunoz/jarvis/ui/Listening.kt"
             line="28"
             column="13"/>
+    </issue>
+
+    <issue
+        id="ComposeParameterOrder"
+        message="Parameters in a composable function should be ordered following this pattern: params without defaults, modifiers, params with defaults and optionally, a trailing function that might not have a default param.&#xA;Current params are: [rows: List&lt;Pair&lt;String, Double>>, unit: String = &quot;&quot;, modifier: Modifier = Modifier] but should be [rows: List&lt;Pair&lt;String, Double>>, modifier: Modifier = Modifier, unit: String = &quot;&quot;].&#xA;See https://slackhq.github.io/compose-lints/rules/#ordering-composable-parameters-properly for more information."
+        errorLine1="fun Donut(rows: List&lt;Pair&lt;String, Double>>, unit: String = &quot;&quot;, modifier: Modifier = Modifier) {"
+        errorLine2="         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/carlosandmunoz/jarvis/ui/Wide.kt"
+            line="287"
+            column="10"/>
     </issue>
 
     <issue
@@ -1262,7 +1324,7 @@
     <issue
         id="ComposeUnstableCollections"
         message="The Compose Compiler cannot infer the stability of a parameter if a List&lt;List&lt;Double>> is used in it, even if the item type is stable.&#xA;You should use Kotlinx Immutable Collections instead: `grid: ImmutableList&lt;List&lt;Double>>` or create an `@Immutable` wrapper for this class: `@Immutable data class GridList(val items: List&lt;List&lt;Double>>)`&#xA;See https://slackhq.github.io/compose-lints/rules/#avoid-using-unstable-collections for more information."
-        errorLine1="fun Heatmap(grid: List&lt;List&lt;Double>>, peak: String?, title: String = &quot;When people come&quot;, id: String) {"
+        errorLine1="fun Heatmap(grid: List&lt;List&lt;Double>>, peak: String?, title: String = &quot;When people come&quot;, id: String, modifier: Modifier = Modifier) {"
         errorLine2="                  ~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/carlosandmunoz/jarvis/ui/Components.kt"
@@ -1607,7 +1669,7 @@
         errorLine2="                              ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/carlosandmunoz/jarvis/SharePostActivity.kt"
-            line="173"
+            line="177"
             column="31"/>
     </issue>
 
@@ -1713,7 +1775,7 @@
     <issue
         id="ComposeUnstableCollections"
         message="The Compose Compiler cannot infer the stability of a parameter if a List&lt;Triple&lt;String, String, Color>> is used in it, even if the item type is stable.&#xA;You should use Kotlinx Immutable Collections instead: `items: ImmutableList&lt;Triple&lt;String, String, Color>>` or create an `@Immutable` wrapper for this class: `@Immutable data class ItemsList(val items: List&lt;Triple&lt;String, String, Color>>)`&#xA;See https://slackhq.github.io/compose-lints/rules/#avoid-using-unstable-collections for more information."
-        errorLine1="fun Legend(items: List&lt;Triple&lt;String, String, Color>>) {"
+        errorLine1="fun Legend(items: List&lt;Triple&lt;String, String, Color>>, modifier: Modifier = Modifier) {"
         errorLine2="                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/carlosandmunoz/jarvis/ui/Wide.kt"
@@ -1724,7 +1786,7 @@
     <issue
         id="ComposeUnstableCollections"
         message="The Compose Compiler cannot infer the stability of a parameter if a List&lt;Pair&lt;String, Double>> is used in it, even if the item type is stable.&#xA;You should use Kotlinx Immutable Collections instead: `rows: ImmutableList&lt;Pair&lt;String, Double>>` or create an `@Immutable` wrapper for this class: `@Immutable data class RowsList(val items: List&lt;Pair&lt;String, Double>>)`&#xA;See https://slackhq.github.io/compose-lints/rules/#avoid-using-unstable-collections for more information."
-        errorLine1="fun Donut(rows: List&lt;Pair&lt;String, Double>>, unit: String = &quot;&quot;) {"
+        errorLine1="fun Donut(rows: List&lt;Pair&lt;String, Double>>, unit: String = &quot;&quot;, modifier: Modifier = Modifier) {"
         errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/carlosandmunoz/jarvis/ui/Wide.kt"
@@ -1757,7 +1819,7 @@
     <issue
         id="ComposeUnstableCollections"
         message="The Compose Compiler cannot infer the stability of a parameter if a List&lt;Pair&lt;String, Double?>> is used in it, even if the item type is stable.&#xA;You should use Kotlinx Immutable Collections instead: `steps: ImmutableList&lt;Pair&lt;String, Double?>>` or create an `@Immutable` wrapper for this class: `@Immutable data class StepsList(val items: List&lt;Pair&lt;String, Double?>>)`&#xA;See https://slackhq.github.io/compose-lints/rules/#avoid-using-unstable-collections for more information."
-        errorLine1="fun Funnel(steps: List&lt;Pair&lt;String, Double?>>) {"
+        errorLine1="fun Funnel(steps: List&lt;Pair&lt;String, Double?>>, modifier: Modifier = Modifier) {"
         errorLine2="                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/carlosandmunoz/jarvis/ui/Wide.kt"
@@ -1779,7 +1841,7 @@
     <issue
         id="ComposeUnstableCollections"
         message="The Compose Compiler cannot infer the stability of a parameter if a List&lt;Double?> is used in it, even if the item type is stable.&#xA;You should use Kotlinx Immutable Collections instead: `days: ImmutableList&lt;Double?>` or create an `@Immutable` wrapper for this class: `@Immutable data class DaysList(val items: List&lt;Double?>)`&#xA;See https://slackhq.github.io/compose-lints/rules/#avoid-using-unstable-collections for more information."
-        errorLine1="fun UptimeStrip(days: List&lt;Double?>) {"
+        errorLine1="fun UptimeStrip(days: List&lt;Double?>, modifier: Modifier = Modifier) {"
         errorLine2="                      ~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/carlosandmunoz/jarvis/ui/Wide.kt"
@@ -1849,7 +1911,7 @@
         errorLine2="                ~~~~">
         <location
             file="src/main/java/com/carlosandmunoz/jarvis/ShareActivity.kt"
-            line="117"
+            line="121"
             column="17"/>
     </issue>
 
@@ -1860,7 +1922,7 @@
         errorLine2="                ~~~~~~">
         <location
             file="src/main/java/com/carlosandmunoz/jarvis/ShareActivity.kt"
-            line="139"
+            line="143"
             column="17"/>
     </issue>
 
@@ -1871,7 +1933,7 @@
         errorLine2="                ~~~~~~~~~">
         <location
             file="src/main/java/com/carlosandmunoz/jarvis/ShareActivity.kt"
-            line="149"
+            line="153"
             column="17"/>
     </issue>
 
@@ -1882,7 +1944,7 @@
         errorLine2="                ~~~~">
         <location
             file="src/main/java/com/carlosandmunoz/jarvis/SharePostActivity.kt"
-            line="153"
+            line="157"
             column="17"/>
     </issue>
 
@@ -1893,7 +1955,7 @@
         errorLine2="                ~~~~~~">
         <location
             file="src/main/java/com/carlosandmunoz/jarvis/SharePostActivity.kt"
-            line="173"
+            line="177"
             column="17"/>
     </issue>
 
@@ -1904,7 +1966,7 @@
         errorLine2="                ~~~~~~">
         <location
             file="src/main/java/com/carlosandmunoz/jarvis/SharePostActivity.kt"
-            line="190"
+            line="194"
             column="17"/>
     </issue>
 
@@ -1915,7 +1977,7 @@
         errorLine2="                ~~~~~~~~~">
         <location
             file="src/main/java/com/carlosandmunoz/jarvis/SharePostActivity.kt"
-            line="200"
+            line="204"
             column="17"/>
     </issue>
 
@@ -1926,7 +1988,7 @@
         errorLine2="                ~~~~~~~~~~~">
         <location
             file="src/main/java/com/carlosandmunoz/jarvis/SharePostActivity.kt"
-            line="207"
+            line="211"
             column="17"/>
     </issue>
 
