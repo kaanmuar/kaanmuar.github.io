@@ -224,11 +224,19 @@ fun MainScreen(s: UiState, vm: JarvisViewModel, lockOn: Boolean, openTab: String
     val snack = remember { SnackbarHostState() }
     LaunchedEffect(s.toast) { s.toast?.let { snack.showSnackbar(it); vm.toastShown() } }
     LaunchedEffect(openTab) {
-        openTab?.let { target ->
+        openTab?.let { raw ->
+            // Bare chip keys (geo, github, …) open Products on that chip (#3208); Home.route also normalizes.
+            val target = if (':' !in raw && CHIPS.any { it.first == raw }) "products:$raw" else raw
             val (name, chip) = target.split(':', limit = 2).let { it[0] to it.getOrNull(1) }
             if (name == "ask") page = "ask"
-            Tab.entries.firstOrNull { it.name.equals(name, ignoreCase = true) }?.let { tab = it; page = "" }
-            chip?.takeIf { c -> CHIPS.any { it.first == c } }?.let { product = it }
+            else if (name.equals("products", ignoreCase = true) && chip != null) {
+                tab = Tab.Products
+                page = ""
+                if (CHIPS.any { it.first == chip }) product = chip
+            } else {
+                Tab.entries.firstOrNull { it.name.equals(name, ignoreCase = true) }?.let { tab = it; page = "" }
+                chip?.takeIf { c -> CHIPS.any { it.first == c } }?.let { product = it }
+            }
             tabOpened()
         }
     }

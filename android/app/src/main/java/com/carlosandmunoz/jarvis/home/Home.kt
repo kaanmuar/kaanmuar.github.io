@@ -334,8 +334,8 @@ object Home {
 
     private fun humanize(name: String) = name.replace(Regex("([a-z])([A-Z])"), "$1 $2").replace('-', ' ').lowercase().replaceFirstChar { it.uppercase() }
 
-    /** A product chip opens Products on that chip; anything else is a tab name. */
-    private fun route(target: String) = if (CHIPS.any { it.first == target }) "products:$target" else target
+    /** A product chip opens Products on that chip; anything else is a tab name. Public for deep links (#3208). */
+    fun route(target: String) = if (CHIPS.any { it.first == target }) "products:$target" else target
 
     /** The notices and social picks behind Needs you, as last fetched; a debug fixture carries them as "notices" and "socialHub". */
     fun waiting(context: Context, snap: JsonObject): Pair<JsonObject?, JsonObject?> {
@@ -436,13 +436,15 @@ object Home {
 
     fun stop(context: Context) = WorkManager.getInstance(context).cancelUniqueWork(WORK)
 
-    /** Opens the app on a tab ("products:outreach", "products:marketing", "products:legal", … also pick the chip), optionally running an action once open. */
-    fun open(context: Context, tab: String, action: String? = null): Intent =
-        Intent(context, MainActivity::class.java)
+    /** Opens the app on a tab ("products:outreach", …). With [action], routes through non-exported TrustedOpenActivity (#4527). */
+    fun open(context: Context, tab: String, action: String? = null): Intent {
+        val dest = if (action != null) com.carlosandmunoz.jarvis.TrustedOpenActivity::class.java else MainActivity::class.java
+        return Intent(context, dest)
             .setAction(Intent.ACTION_VIEW)
             .putExtra(com.carlosandmunoz.jarvis.push.Push.EXTRA_TAB, tab)
             .apply { if (action != null) putExtra(EXTRA_ACTION, action) }
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+    }
 
     fun canPin(context: Context) = AppWidgetManager.getInstance(context).isRequestPinAppWidgetSupported
 

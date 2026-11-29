@@ -125,7 +125,7 @@ class HomeTest {
     @Test fun trafficUsesAnalyticsThenCloudflare() {
         val ga = Home.traffic(json("""{"external":{"ga4":{"ok":true,"groups":[{"sessions":1200,"priorSessions":1000},{"sessions":110,"priorSessions":100}],
             "countries":[{"label":"Spain","value":20},{"label":"US","value":300},{"label":"Mexico","value":90},{"label":"Peru","value":5}],"daily":[{"sessions":1},{"sessions":2}]}}}"""))
-        assertEquals("1,310", ga.value)
+        assertEquals("1310", ga.value.replace(Regex("[.,\\s]"), "")) // locale-safe (#4541)
         assertEquals(1, ga.dir)
         assertEquals(listOf("US", "Mexico", "Spain"), ga.countries.map { it.first })
         val cf = Home.traffic(json("""{"external":{"ga4":{"ok":false},"cloudflare":{"ok":true,"uniques":900}}}"""))
@@ -155,5 +155,16 @@ class HomeTest {
 
     @Test fun nothingWaitingWhenTheListsAreMissing() {
         assertTrue(Home.needs(json("{}"), null, null).isEmpty())
+    }
+
+    /** #3208: bare product chips (geo, github, …) open Products on that chip. */
+    @Test fun routeMapsBareChipsToProducts() {
+        assertEquals("products:geo", Home.route("geo"))
+        assertEquals("products:github", Home.route("github"))
+        assertEquals("products:outreach", Home.route("outreach"))
+        assertEquals("overview", Home.route("overview"))
+        assertEquals("systems", Home.route("systems"))
+        assertEquals("business", Home.route("business"))
+        assertEquals("products:geo", Home.route("products:geo")) // not a bare chip key → unchanged
     }
 }

@@ -48,6 +48,13 @@
             </intent-filter>
         </activity>
 
+        <!-- Non-exported: shortcut/widget actions (#4527). Foreign apps cannot forge jarvis.action. -->
+        <activity
+            android:name=".TrustedOpenActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
         <activity
             android:name=".SharePostActivity"
             android:exported="true"
