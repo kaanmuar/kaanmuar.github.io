@@ -210,6 +210,17 @@
     "checked": "2026-11-29T02:44:21.519Z"
    }
   ],
+  "auto-2026-10-26/09-u-hotelestequendama-com-co": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "166",
+    "at": "2026-11-29T14:14:39.034Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/166",
+    "checked": "2026-11-29T14:14:44.205Z"
+   }
+  ],
   "auto-2026-11-03/02-u-iteso-mx": [
    {
     "channel": "telegram",
@@ -626,6 +637,17 @@
     "result": "sent",
     "url": "https://t.me/qalab_live/164",
     "checked": "2026-11-29T11:00:16.820Z"
+   }
+  ],
+  "auto-2026-11-19/59-u-appacademy-io": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "167",
+    "at": "2026-11-29T14:14:44.205Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/167",
+    "checked": "2026-11-29T14:14:49.588Z"
    }
   ],
   "auto-2026-11-20/01-u-artedentalmvd-com": [
@@ -1404,6 +1426,16 @@
     "result": "sent",
     "url": "https://t.me/qalab_live/165",
     "checked": "2026-11-29T11:00:21.957Z"
+   }
+  ],
+  "runs-100/18-harvard": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "at": "2026-11-29T14:14:49.588Z",
+    "result": "failed",
+    "error": "Telegram sendPhoto 400: Bad Request: failed to get HTTP URL content",
+    "checked": "2026-11-29T14:15:10.709Z"
    }
   ],
   "runs-2026-10/01-govuk": [

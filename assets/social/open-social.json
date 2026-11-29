@@ -541,6 +541,17 @@
     "checked": "2026-11-29T02:41:18.900Z"
    }
   ],
+  "auto-2026-10-26/09-u-hotelestequendama-com-co": [
+   {
+    "channel": "bluesky",
+    "profile": "qalaburlreview.bsky.social",
+    "id": "at://did:plc:m6w6neqnvwnyvuzevryyuaft/app.bsky.feed.post/3n3hflokwys2w",
+    "at": "2026-11-29T14:12:39.982Z",
+    "result": "sent",
+    "url": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3n3hflokwys2w",
+    "checked": "2026-11-29T14:12:48.692Z"
+   }
+  ],
   "auto-2026-10-27/01-u-ciedi-edu-co": [
    {
     "channel": "bluesky",
@@ -1855,6 +1866,26 @@
     "checked": "2026-11-29T02:43:05.767Z"
    }
   ],
+  "auto-2026-11-19/59-u-appacademy-io": [
+   {
+    "channel": "bluesky",
+    "profile": "qalaburlreview.bsky.social",
+    "id": "at://did:plc:m6w6neqnvwnyvuzevryyuaft/app.bsky.feed.post/3n3hfm544vd2z",
+    "at": "2026-11-29T14:12:48.693Z",
+    "result": "sent",
+    "url": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3n3hfm544vd2z",
+    "checked": "2026-11-29T14:13:09.737Z"
+   },
+   {
+    "channel": "threads",
+    "profile": "threads.net/@qaurlreview",
+    "id": "18113474212927052",
+    "at": "2026-11-29T14:13:25.958Z",
+    "result": "sent",
+    "url": "https://www.threads.com/@qaurlreview/post/DgVBRGEj3gk",
+    "checked": "2026-11-29T14:14:37.673Z"
+   }
+  ],
   "auto-2026-11-20/01-u-artedentalmvd-com": [
    {
     "channel": "bluesky",
@@ -3000,6 +3031,17 @@
     "result": "sent",
     "url": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3n3h2t5tde72y",
     "checked": "2026-11-29T11:00:08.526Z"
+   }
+  ],
+  "runs-100/18-harvard": [
+   {
+    "channel": "bluesky",
+    "profile": "qalaburlreview.bsky.social",
+    "id": "at://did:plc:m6w6neqnvwnyvuzevryyuaft/app.bsky.feed.post/3n3hfmrcr4s2w",
+    "at": "2026-11-29T14:13:09.737Z",
+    "result": "sent",
+    "url": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3n3hfmrcr4s2w",
+    "checked": "2026-11-29T14:13:25.206Z"
    }
   ],
   "runs-2026-10/01-govuk": [
