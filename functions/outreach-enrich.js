@@ -73,12 +73,13 @@ const norm = (s) =>
 		.replace(/[^a-z0-9]+/g, ' ')
 		.trim();
 
-const bare = (host) =>
-	String(host || '')
+const bare = (host) => {
+	const s = String(host || '')
 		.toLowerCase()
-		.replace(/^https?:\/\//, '')
-		.replace(/[/:].*$/, '')
-		.replace(/^www\./, '');
+		.replace(/^https?:\/\//, '');
+	const m = s.match(/^[^/:]+/);
+	return (m ? m[0] : s).replace(/^www\./, '');
+};
 
 /** Map a site-dependency sector to a scenario vertical, or ''. */
 function verticalForSector(sector) {
