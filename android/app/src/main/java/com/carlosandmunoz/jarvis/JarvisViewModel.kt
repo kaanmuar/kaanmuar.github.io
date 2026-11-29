@@ -26,12 +26,15 @@ import com.carlosandmunoz.jarvis.voice.Listener
 import com.carlosandmunoz.jarvis.update.Updater
 import com.carlosandmunoz.jarvis.voice.Voice
 import java.io.File
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
@@ -114,8 +117,17 @@ class JarvisViewModel(app: Application) : AndroidViewModel(app) {
     private val fixture = File(app.filesDir, "jarvis/fixture.json").takeIf { BuildConfig.DEBUG && it.exists() }
 
     init {
-        if (fixture != null) _state.update { it.copy(signedIn = true, email = "fixture", snapshot = JSON.parseToJsonElement(fixture.readText()) as JsonObject, savedAt = fixture.lastModified()) }
-        else if (auth.signedIn) { showSaved(); refresh(); syncPush() }
+        if (fixture != null) {
+            // #4535: fixture parse off main.
+            viewModelScope.launch {
+                val snap = withContext(Dispatchers.IO) {
+                    runCatching { JSON.parseToJsonElement(fixture.readText()) as JsonObject }.getOrNull()
+                }
+                if (snap != null) _state.update {
+                    it.copy(signedIn = true, email = "fixture", snapshot = snap, savedAt = fixture.lastModified())
+                }
+            }
+        } else if (auth.signedIn) { showSaved(); refresh(); syncPush() }
         viewModelScope.launch { Home.redraw(jarvis) }
         viewModelScope.launch { combine(listener.state, handsFree.heard, handsFree.on) { mine, hf, on -> if (on) hf else mine }.collect { h -> _state.update { it.copy(heard = h) } } }
         viewModelScope.launch { handsFree.on.collect { on -> _state.update { it.copy(handsFree = on) } } }
@@ -618,9 +630,15 @@ class JarvisViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /** #4535: read + parse the kept snapshot on IO, then publish on Main. */
+    private var showSavedJob: Job? = null
     private fun showSaved() {
-        val saved = api.saved("snapshot", _state.value.days)
-        _state.update { it.copy(snapshot = saved?.json, savedAt = saved?.at ?: 0) }
+        val days = _state.value.days
+        showSavedJob?.cancel()
+        showSavedJob = viewModelScope.launch {
+            val saved = withContext(Dispatchers.IO) { api.saved("snapshot", days) }
+            if (_state.value.days == days) _state.update { it.copy(snapshot = saved?.json, savedAt = saved?.at ?: 0) }
+        }
     }
 
     private fun signedIn() {
