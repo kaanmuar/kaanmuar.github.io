@@ -34,6 +34,21 @@ test('topicsAround extracts stack cues and sector fallbacks when clean', () => {
 	const hotel = enrich.topicsAround({ sector: 'hotel', findings: [] });
 	assert.equal(hotel.lane, 'topic');
 	assert.ok(hotel.topics.includes('booking') || hotel.topics.includes('edge-cases'));
+
+	const fashion = enrich.topicsAround({
+		sector: 'fashion',
+		html: 'Shopify store with size guide and add to bag',
+		findings: [],
+	});
+	assert.equal(fashion.lane, 'topic');
+	assert.ok(fashion.topics.includes('checkout'));
+
+	const aesthetics = enrich.topicsAround({
+		sector: 'aesthetics',
+		html: 'Medical spa laser consultations — book online',
+		findings: [],
+	});
+	assert.ok(aesthetics.topics.includes('booking'));
 });
 
 test('websiteMatch needs two signals; pickWebsite ranks them', () => {

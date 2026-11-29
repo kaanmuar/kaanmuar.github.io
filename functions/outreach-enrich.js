@@ -19,6 +19,7 @@ const SECTOR_VERTICAL = {
 	lawyer: 'legal-professional',
 	notary: 'legal-professional',
 	accountant: 'legal-professional',
+	// Lifestyle verticals (#4560) stay on generic cold_safe until dedicated scenario seeds land.
 };
 
 /** Lightweight stack / topic cues from public page text (homepage, About, jobs). */
@@ -45,6 +46,21 @@ const TOPIC_CUES = [
 	{
 		re: /\blead.?gen|\bdemo.?request|\bcontact.?form\b/i,
 		topic: 'leads',
+		findingIds: ['a11y-labels', 'seo-title-missing'],
+	},
+	{
+		re: /\bshopify\b|\bwoocommerce\b|\bmagento\b|\badd.?to.?(bag|cart)\b|\bsize.?guide\b|\bvariant\b/i,
+		topic: 'checkout',
+		findingIds: ['a11y-labels', 'seo-broken-links'],
+	},
+	{
+		re: /\bbotox\b|\bfiller\b|\blaser\b|\bmed.?spa\b|\baesthetic\b|\bestética\b|\bestetica\b/i,
+		topic: 'booking',
+		findingIds: ['a11y-labels', 'seo-broken-links'],
+	},
+	{
+		re: /\bjewel|joyer|watch\b|\bengrav|\bcarat\b|\bring.?size\b/i,
+		topic: 'checkout',
 		findingIds: ['a11y-labels', 'seo-title-missing'],
 	},
 ];

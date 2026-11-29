@@ -547,6 +547,9 @@
 		{ "key": "gym", "industry": "Health", "en": "gym chains", "preset": "chain" },
 		{ "key": "spa-wellness", "industry": "Health", "en": "spas and wellness centres", "preset": "local" },
 		{ "key": "beauty-salon", "industry": "Health", "en": "beauty salon and barber chains", "preset": "local" },
+		{ "key": "nail-salon", "industry": "Health", "en": "nail salons", "preset": "local" },
+		{ "key": "barber-shop", "industry": "Health", "en": "barber shops", "preset": "local" },
+		{ "key": "skin-care-clinic", "industry": "Health", "en": "skin care and dermatology clinics", "preset": "local" },
 
 		{ "key": "agribusiness", "industry": "Agriculture and food", "en": "agribusiness companies", "preset": "brand" },
 		{
