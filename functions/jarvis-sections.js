@@ -178,6 +178,24 @@ function serve(full, meta, { since, only, days, now = Date.now() } = {}) {
 	return { delta: true, days, cachedAt: full.cachedAt, versions, sections, checked: checkedAt(parts, names) };
 }
 
+/** Strong ETag from section versions (#4531); clients send it back as If-None-Match. */
+function etag(out) {
+	const versions = (out && out.versions) || {};
+	const raw = Object.keys(versions)
+		.sort()
+		.map((name) => name + ':' + ((versions[name] && versions[name].v) || ''))
+		.join('|');
+	return '"' + require('crypto').createHash('sha1').update(raw).digest('hex').slice(0, 16) + '"';
+}
+
+/** Empty delta + matching If-None-Match → 304 (#4531). */
+function notModified(out, ifNoneMatch) {
+	if (!out || out.delta !== true) return false;
+	if (Object.keys(out.sections || {}).length > 0) return false;
+	const tag = etag(out);
+	return !!ifNoneMatch && ifNoneMatch === tag;
+}
+
 // Applies a delta answer to a kept full snapshot exactly as the app, watch and web do (#2510).
 function apply(kept, answer) {
 	return core.applySections(kept, answer);
@@ -188,4 +206,4 @@ function changed(before, after) {
 	return Object.keys(after || {}).filter((name) => !before || !before[name] || before[name].v !== after[name].v);
 }
 
-module.exports = { SECTIONS, NAMES, split, version, builtAt, wanted, isSince, serve, apply, changed };
+module.exports = { SECTIONS, NAMES, split, version, builtAt, wanted, isSince, serve, apply, changed, etag, notModified };

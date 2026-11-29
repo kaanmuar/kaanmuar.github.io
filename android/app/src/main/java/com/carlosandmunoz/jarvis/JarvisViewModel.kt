@@ -231,6 +231,23 @@ class JarvisViewModel(app: Application) : AndroidViewModel(app) {
         loadSocial()
     }
 
+    /** #2676: when the kept snapshot is older than the server's 5-minute TTL, refresh on resume (no loading flash). */
+    fun refreshIfStale() {
+        if (fixture != null) return
+        val s = _state.value
+        if (!s.signedIn || s.loading) return
+        if (s.savedAt > 0 && System.currentTimeMillis() - s.savedAt < STALE_MS) return
+        val days = s.days
+        viewModelScope.launch {
+            runCatching { api.snapshot(days) }
+                .onSuccess { saved ->
+                    if (_state.value.days == days) _state.update { it.copy(snapshot = saved.json, savedAt = saved.at, error = null) }
+                    Home.redraw(jarvis)
+                }
+            // Keep the on-screen snapshot if the network fails; pull-to-refresh still surfaces errors.
+        }
+    }
+
     fun brief() {
         _state.update { it.copy(briefBusy = true) }
         keep("Writing today's brief") {
@@ -625,5 +642,10 @@ class JarvisViewModel(app: Application) : AndroidViewModel(app) {
             runCatching { block() }.onFailure { e -> _state.update { it.copy(authError = e.message ?: "Sign-in failed.") } }
             _state.update { it.copy(busy = false) }
         }
+    }
+
+    companion object {
+        /** Server snapshot TTL (#2676); resume refresh when the kept copy is older than this. */
+        const val STALE_MS = 5 * 60 * 1000L
     }
 }

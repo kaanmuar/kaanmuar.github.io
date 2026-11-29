@@ -12917,7 +12917,8 @@ exports.jarvis = functions
 		res.set('Access-Control-Allow-Origin', reviewOrigin(req));
 		res.set('Vary', 'Origin');
 		res.set('Access-Control-Allow-Methods', 'POST, OPTIONS');
-		res.set('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+		res.set('Access-Control-Allow-Headers', 'Content-Type, Authorization, If-None-Match');
+		res.set('Access-Control-Expose-Headers', 'ETag');
 		res.set('Cache-Control', 'no-store');
 		if (req.method === 'OPTIONS') {
 			res.status(204).send('');
@@ -13561,6 +13562,15 @@ exports.jarvis = functions
 					)
 					.catch(() => null);
 			if (JARVIS_LIVE_OPS.has(op)) await jarvisLivePush(op);
+			// Snapshot ETag / 304 when a delta has no changed sections (#4531).
+			if (op === 'snapshot' && out) {
+				const tag = jarvisSections.etag(out);
+				res.set('ETag', tag);
+				if (jarvisSections.notModified(out, req.get('If-None-Match'))) {
+					res.status(304).end();
+					return;
+				}
+			}
 			res.status(200).json(Object.assign({ ok: true, op }, out));
 		} catch (error) {
 			if (JARVIS_LOGGED[op])

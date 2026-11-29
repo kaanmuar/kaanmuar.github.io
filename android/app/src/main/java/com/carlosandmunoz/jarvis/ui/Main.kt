@@ -14,10 +14,10 @@ import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.RecordVoiceOver
 import androidx.compose.material.icons.filled.StopCircle
 import androidx.core.content.ContextCompat
-import android.text.format.DateUtils
 import androidx.core.app.NotificationManagerCompat
 import androidx.compose.ui.platform.LocalContext
 import android.os.Build
+import com.carlosandmunoz.jarvis.data.agoAt
 import com.carlosandmunoz.jarvis.home.GoalsWidgetReceiver
 import com.carlosandmunoz.jarvis.home.Ongoing
 import com.carlosandmunoz.jarvis.home.AlertsWidgetReceiver
@@ -77,6 +77,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -224,11 +230,19 @@ fun MainScreen(s: UiState, vm: JarvisViewModel, lockOn: Boolean, openTab: String
     val snack = remember { SnackbarHostState() }
     LaunchedEffect(s.toast) { s.toast?.let { snack.showSnackbar(it); vm.toastShown() } }
     LaunchedEffect(openTab) {
-        openTab?.let { target ->
+        openTab?.let { raw ->
+            // Bare chip keys (geo, github, …) open Products on that chip (#3208); Home.route also normalizes.
+            val target = if (':' !in raw && CHIPS.any { it.first == raw }) "products:$raw" else raw
             val (name, chip) = target.split(':', limit = 2).let { it[0] to it.getOrNull(1) }
             if (name == "ask") page = "ask"
-            Tab.entries.firstOrNull { it.name.equals(name, ignoreCase = true) }?.let { tab = it; page = "" }
-            chip?.takeIf { c -> CHIPS.any { it.first == c } }?.let { product = it }
+            else if (name.equals("products", ignoreCase = true) && chip != null) {
+                tab = Tab.Products
+                page = ""
+                if (CHIPS.any { it.first == chip }) product = chip
+            } else {
+                Tab.entries.firstOrNull { it.name.equals(name, ignoreCase = true) }?.let { tab = it; page = "" }
+                chip?.takeIf { c -> CHIPS.any { it.first == c } }?.let { product = it }
+            }
             tabOpened()
         }
     }
@@ -253,7 +267,7 @@ fun MainScreen(s: UiState, vm: JarvisViewModel, lockOn: Boolean, openTab: String
                                     style = LocalTextStyle.current.copy(shadow = Shadow(J.cyan, blurRadius = 18f)))
                                 Text(when {
                                     s.loading -> "Updating…"
-                                    s.savedAt > 0 -> (if (s.error != null) "Offline · " else "") + "updated " + DateUtils.getRelativeTimeSpanString(s.savedAt)
+                                    s.savedAt > 0 -> (if (s.error != null) "Offline · " else "") + "updated " + agoAt(s.savedAt)
                                     else -> "No data yet"
                                 }, fontSize = 11.sp, fontFamily = Mono, color = if (s.error != null) J.amber else J.muted)
                             }
@@ -373,8 +387,18 @@ private fun Dock(tab: Tab, pick: (Tab) -> Unit) {
             Tab.entries.forEach { t ->
                 val on = t == tab
                 val lift by animateFloatAsState(if (on) 1f else 0f, spring(0.5f, Spring.StiffnessLow), label = "lift")
-                Column(Modifier.weight(1f).fillMaxSize().clickable(remember { MutableInteractionSource() }, null) { pick(t) }.graphicsLayer { translationY = -3.dp.toPx() * lift; scaleX = 1f + 0.12f * lift; scaleY = 1f + 0.12f * lift },
-                    verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
+                Column(
+                    Modifier.weight(1f).fillMaxSize()
+                        .semantics(mergeDescendants = true) {
+                            role = Role.Tab
+                            selected = on
+                            contentDescription = "${t.label}, tab"
+                            testTag = "tab_${t.name}"
+                        }
+                        .clickable(remember { MutableInteractionSource() }, null, role = Role.Tab, onClickLabel = t.label) { pick(t) }
+                        .graphicsLayer { translationY = -3.dp.toPx() * lift; scaleX = 1f + 0.12f * lift; scaleY = 1f + 0.12f * lift },
+                    verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally
+                ) {
                     TabMark(t, on)
                 }
             }
@@ -399,8 +423,18 @@ private fun Rail(tab: Tab, pick: (Tab) -> Unit) {
             Tab.entries.forEach { t ->
                 val on = t == tab
                 val lift by animateFloatAsState(if (on) 1f else 0f, spring(0.5f, Spring.StiffnessLow), label = "lift")
-                Column(Modifier.weight(1f).fillMaxWidth().clickable(remember { MutableInteractionSource() }, null) { pick(t) }.graphicsLayer { translationX = 3.dp.toPx() * lift; scaleX = 1f + 0.12f * lift; scaleY = 1f + 0.12f * lift },
-                    verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
+                Column(
+                    Modifier.weight(1f).fillMaxWidth()
+                        .semantics(mergeDescendants = true) {
+                            role = Role.Tab
+                            selected = on
+                            contentDescription = "${t.label}, tab"
+                            testTag = "tab_${t.name}"
+                        }
+                        .clickable(remember { MutableInteractionSource() }, null, role = Role.Tab, onClickLabel = t.label) { pick(t) }
+                        .graphicsLayer { translationX = 3.dp.toPx() * lift; scaleX = 1f + 0.12f * lift; scaleY = 1f + 0.12f * lift },
+                    verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally
+                ) {
                     TabMark(t, on)
                 }
             }
@@ -410,7 +444,7 @@ private fun Rail(tab: Tab, pick: (Tab) -> Unit) {
 
 @Composable
 private fun TabMark(t: Tab, on: Boolean) {
-    Icon(ICONS.getValue(t), null, tint = if (on) J.cyan else J.muted, modifier = Modifier.size(22.dp))
+    Icon(ICONS.getValue(t), t.label, tint = if (on) J.cyan else J.muted, modifier = Modifier.size(22.dp))
     Text(t.label, fontSize = 10.sp, fontFamily = Mono, color = if (on) J.text else J.dim)
 }
 
@@ -772,7 +806,7 @@ private fun Devices(s: UiState) {
             val seen = d.str("seenAt")?.let { runCatching { java.time.Instant.parse(it).toEpochMilli() }.getOrNull() }
             val title = (d.str("name") ?: "Unknown device") + if (d.bool("mine") == true) " (this one)" else ""
             StatusRow(if (d.bool("mine") == true) "good" else null, title,
-                listOfNotNull(d.str("label"), if (d.str("app") == "web") "browser" else "app", seen?.let { DateUtils.getRelativeTimeSpanString(it).toString() }).joinToString(" · "))
+                listOfNotNull(d.str("label"), if (d.str("app") == "web") "browser" else "app", seen?.let { agoAt(it) }).joinToString(" · "))
         }
         Muted("Wide screens get the side rail, two columns and Ask beside the tabs. Half folded on a table, the numbers sit on the upper half and Ask on the lower. Ask keeps answers short on phone-sized screens.")
     }

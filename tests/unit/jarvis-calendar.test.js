@@ -278,7 +278,7 @@ test('reminders go out at the warning and the reminder day', () => {
 	});
 	assert.ok(later.remind.some((d) => d.name === 'Revolution Day'));
 	const msg = cal.remindMessage(plan.remind, '2026-11-02');
-	assert.equal(msg.tab, 'geo');
+	assert.equal(msg.tab, 'products:geo');
 	assert.match(msg.title, /^Dates ahead: /);
 });
 
