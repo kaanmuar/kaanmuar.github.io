@@ -21,7 +21,12 @@ import com.carlosandmunoz.jarvis.BuildConfig
  * Firebase Auth over its REST API, as the owner account admin.html uses: password, then the TOTP code.
  * The jarvis function accepts only tokens whose sign-in provider is password or emailLink.
  */
-class Auth(private val http: OkHttpClient, private val vault: Vault) {
+class Auth(
+    private val http: OkHttpClient,
+    private val vault: AuthVault,
+    /** Injected for JVM tests (#4537); production uses BuildConfig. */
+    private val apiKey: String = BuildConfig.FIREBASE_AUTH_KEY,
+) {
     sealed interface Step {
         data object Done : Step
         data class NeedsCode(val pending: String, val enrollmentId: String, val factor: String) : Step
@@ -37,8 +42,8 @@ class Auth(private val http: OkHttpClient, private val vault: Vault) {
     val signedIn: Boolean get() = vault.get("refresh") != null
 
     suspend fun signIn(email: String, password: String): Step {
-        if (KEY.isBlank()) throw AuthError(MISSING_KEY)
-        val out = post("$IDT/v1/accounts:signInWithPassword?key=$KEY", buildJsonObject {
+        if (apiKey.isBlank()) throw AuthError(MISSING_KEY)
+        val out = post("$IDT/v1/accounts:signInWithPassword?key=$apiKey", buildJsonObject {
             put("email", email); put("password", password); put("returnSecureToken", true)
         }.toString().toRequestBody(JSON_TYPE))
         val pending = out.str("mfaPendingCredential")
@@ -54,7 +59,7 @@ class Auth(private val http: OkHttpClient, private val vault: Vault) {
     }
 
     suspend fun finishWithCode(step: Step.NeedsCode, code: String) {
-        val out = post("$IDT/v2/accounts/mfaSignIn:finalize?key=$KEY", buildJsonObject {
+        val out = post("$IDT/v2/accounts/mfaSignIn:finalize?key=$apiKey", buildJsonObject {
             put("mfaPendingCredential", step.pending)
             put("mfaEnrollmentId", step.enrollmentId)
             putJsonObject("totpVerificationInfo") { put("verificationCode", code.trim()) }
@@ -68,7 +73,7 @@ class Auth(private val http: OkHttpClient, private val vault: Vault) {
         idToken?.let { if (!force && now < expiresAt - 60_000) return it }
         val refresh = vault.get("refresh") ?: throw AuthError("Sign in first.")
         val out = try {
-            post("$STS/v1/token?key=$KEY", FormBody.Builder().add("grant_type", "refresh_token").add("refresh_token", refresh).build())
+            post("$STS/v1/token?key=$apiKey", FormBody.Builder().add("grant_type", "refresh_token").add("refresh_token", refresh).build())
         } catch (e: AuthError) {
             Telemetry.log("Auth").w { "Token refresh refused, signing out" }
             signOut()
@@ -116,8 +121,7 @@ class Auth(private val http: OkHttpClient, private val vault: Vault) {
     }
 
     companion object {
-        private val KEY = BuildConfig.FIREBASE_AUTH_KEY
-        private const val MISSING_KEY =
+        const val MISSING_KEY =
             "This build has no Firebase Auth key. Install the latest Jarvis release (or set jarvis.firebase.auth.key for a local build)."
         private const val IDT = "https://identitytoolkit.googleapis.com"
         private const val STS = "https://securetoken.googleapis.com"

@@ -100,7 +100,7 @@ class AssistActivity : FragmentActivity() {
                         if (!signedIn) {
                             Text("Sign in to Jarvis first", color = J.text, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
                             Spacer(Modifier.height(8.dp))
-                            ActionButton("Open Jarvis", false) { startActivity(Home.open(this@AssistActivity, "overview")); finish() }
+                            ActionButton("Open Jarvis", false, Modifier.semantics { testTag = "assist_open" }) { startActivity(Home.open(this@AssistActivity, "overview")); finish() }
                             return@Column
                         }
                         VoiceOrb(heard.level, heard.listening || speaking != null || thinking, 112.dp, if (failed != null || heard.error != null) J.amber else J.cyan)
@@ -120,9 +120,9 @@ class AssistActivity : FragmentActivity() {
                         (failed ?: heard.error)?.let { Text(it, color = J.amber, fontSize = 14.sp, modifier = Modifier.padding(top = 8.dp)) }
                         Spacer(Modifier.height(12.dp))
                         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                            ActionButton(if (heard.listening) "Stop" else "Ask again", false) { if (heard.listening) listener.stop() else listen() }
-                            ActionButton("Hands-free", false) { handsFree() }
-                            ActionButton("Open Jarvis", false) { startActivity(Home.open(this@AssistActivity, "overview")); finish() }
+                            ActionButton(if (heard.listening) "Stop" else "Ask again", false, Modifier.semantics { testTag = if (heard.listening) "assist_stop" else "assist_ask_again" }) { if (heard.listening) listener.stop() else listen() }
+                            ActionButton("Hands-free", false, Modifier.semantics { testTag = "assist_hands_free" }) { handsFree() }
+                            ActionButton("Open Jarvis", false, Modifier.semantics { testTag = "assist_open" }) { startActivity(Home.open(this@AssistActivity, "overview")); finish() }
                         }
                     }
                 }
