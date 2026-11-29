@@ -342,6 +342,7 @@ private fun WorldMapCanvas(world: Geo.World, rows: List<JsonObject>, key: String
     val halo = remember { android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply { typeface = android.graphics.Typeface.DEFAULT_BOLD; style = android.graphics.Paint.Style.STROKE; strokeJoin = android.graphics.Paint.Join.ROUND; color = 0xE0040A0E.toInt() } }
     Canvas(
         Modifier.fillMaxWidth().aspectRatio(world.w / world.h).background(Color(0xFF0A141B), RoundedCornerShape(10.dp))
+            .semantics { contentDescription = "World map, ${Geo.metric(key).label}; tap a country" }
             .pointerInput(world, rows) { detectTapGestures { p -> val k = world.w / size.width; onTap(world.hit(p.x * k, p.y * k, by.keys), Offset(PlateMath.viewFraction(p.x, scrolled(), size.width.toFloat(), scale), p.y / size.height)) } }
     ) {
         val k = size.width / world.w

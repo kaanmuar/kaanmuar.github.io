@@ -300,6 +300,7 @@ private fun TimelineChart(tl: JsonObject, groups: List<GeoFlow.Group>, markers: 
         val widthPx = with(density) { maxWidth.toPx() }
         Canvas(
             Modifier.fillMaxWidth().height(heightDp).background(Color(0xFF0A141B), RoundedCornerShape(10.dp))
+                .semantics { contentDescription = "Campaign timeline; tap a bar for details" }
                 .pointerInput(hits) { detectTapGestures { p -> hits.firstOrNull { p.y >= it.first && p.y < it.second }?.let { tap(it.third) } } }
         ) {
             val px = { v: Float -> v * density.density }

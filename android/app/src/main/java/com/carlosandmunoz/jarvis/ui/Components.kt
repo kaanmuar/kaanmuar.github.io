@@ -834,7 +834,7 @@ fun TopList(title: String, rows: List<Pair<String, Double>>, limit: Int = 8,
         rows.take(limit).forEach { (label, value) ->
             val on = onRow != null && open == label
             Column(
-                Modifier.let { m -> onRow?.let { m.clip(RoundedCornerShape(8.dp)).heightIn(min = 48.dp).clickable(onClickLabel = if (on) "Hide the list" else "List them") { it(label) } } ?: m }
+                Modifier.let { m -> onRow?.let { m.clip(RoundedCornerShape(8.dp)).heightIn(min = 48.dp).clickable(onClickLabel = if (on) "Collapse $label" else "Open $label") { it(label) } } ?: m }
                     .let { if (on) it.background(J.cyan.copy(alpha = 0.08f)).border(1.dp, J.cyan.copy(alpha = 0.6f), RoundedCornerShape(8.dp)).padding(horizontal = 6.dp) else it },
                 verticalArrangement = Arrangement.Center
             ) {

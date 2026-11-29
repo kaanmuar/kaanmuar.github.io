@@ -27,6 +27,7 @@ class Vault(context: Context) {
             .setUserAuthenticationRequired(true)
             .apply {
                 if (Build.VERSION.SDK_INT >= 30) {
+                    // Biometric or device credential; Keystore only exposes STRONG + credential flags.
                     setUserAuthenticationParameters(
                         AUTH_SECONDS,
                         KeyProperties.AUTH_BIOMETRIC_STRONG or KeyProperties.AUTH_DEVICE_CREDENTIAL
@@ -48,9 +49,12 @@ class Vault(context: Context) {
 
     fun put(name: String, value: String?) {
         if (value == null) { prefs.edit().remove(name).apply(); return }
-        val cipher = Cipher.getInstance("AES/GCM/NoPadding").apply { init(Cipher.ENCRYPT_MODE, key()) }
-        val sealed = cipher.iv + cipher.doFinal(value.toByteArray())
-        prefs.edit().putString(name, Base64.encodeToString(sealed, Base64.NO_WRAP)).apply()
+        // Auth-gated keys throw until biometric/device unlock; don't crash the UI (#4528).
+        runCatching {
+            val cipher = Cipher.getInstance("AES/GCM/NoPadding").apply { init(Cipher.ENCRYPT_MODE, key()) }
+            val sealed = cipher.iv + cipher.doFinal(value.toByteArray())
+            prefs.edit().putString(name, Base64.encodeToString(sealed, Base64.NO_WRAP)).apply()
+        }
     }
 
     fun get(name: String): String? {

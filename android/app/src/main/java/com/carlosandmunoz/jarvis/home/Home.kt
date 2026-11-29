@@ -443,9 +443,12 @@ object Home {
 
     /** A section push (#2509): fetch the sections it names in the background, one push after the other. */
     fun refreshSections(context: Context, data: Map<String, String>) {
+        val wm = WorkManager.getInstance(context)
+        // Drop a queued full refresh so it doesn't race the section fetch (#4534).
+        wm.cancelUniqueWork("$WORK-now")
         val net = Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()
         val input = Data.Builder().putString("sections", data["sections"]).putString("versions", data["versions"]).putString("days", data["days"]).build()
-        WorkManager.getInstance(context).enqueueUniqueWork("$WORK-sections", ExistingWorkPolicy.APPEND_OR_REPLACE,
+        wm.enqueueUniqueWork("$WORK-sections", ExistingWorkPolicy.APPEND_OR_REPLACE,
             OneTimeWorkRequestBuilder<SectionsWorker>().setConstraints(net).setInputData(input).build())
     }
 
