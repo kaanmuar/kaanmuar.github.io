@@ -36,6 +36,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -84,11 +87,12 @@ class AssistActivity : FragmentActivity() {
             JarvisTheme {
                 val heard by listener.state.collectAsState()
                 val speaking by speaker.speaking.collectAsState()
-                Box(Modifier.fillMaxSize().clickable(remember { MutableInteractionSource() }, null) { dismiss() }, contentAlignment = Alignment.BottomCenter) {
+                Box(Modifier.fillMaxSize().semantics { contentDescription = "Dismiss"; testTag = "assist_dismiss_scrim" }.clickable(remember { MutableInteractionSource() }, null) { dismiss() }, contentAlignment = Alignment.BottomCenter) {
                     Column(
                         Modifier.sheetFit().fillMaxWidth().navigationBarsPadding().padding(12.dp).reveal()
                             .background(J.bg.copy(alpha = 0.94f), RoundedCornerShape(20.dp)).glass(radius = 20.dp)
-                            .clickable(remember { MutableInteractionSource() }, null) { }.padding(18.dp).animateContentSize(),
+                            .clickable(remember { MutableInteractionSource() }, null) { }
+                            .semantics { testTag = "assist_sheet" }.padding(18.dp).animateContentSize(),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         Text("JARVIS", color = J.cyan, fontFamily = Mono, fontSize = 11.sp, letterSpacing = 3.sp)
