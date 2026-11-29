@@ -1,6 +1,76 @@
 {
  "runs": [
   {
+   "at": "2026-11-29T16:00:47.448Z",
+   "run": {
+    "id": 46274313151,
+    "url": "https://github.com/kaanmuar/kaanmuar.github.io/actions/runs/46274313151"
+   },
+   "status": "ok",
+   "error": "",
+   "pages": 3101,
+   "scored": 3082,
+   "failed": 19,
+   "below": 1360,
+   "avg": {
+    "mobile": 89,
+    "desktop": 97
+   },
+   "safe": {
+    "branch": "pagespeed/safe-2026-11-29",
+    "files": [
+     "media/qa-lab-tour.html"
+    ],
+    "fixes": [
+     {
+      "page": "media/qa-lab-tour.html",
+      "kind": "fonts",
+      "detail": "Preconnected to fonts.gstatic.com."
+     }
+    ],
+    "pages": [
+     {
+      "file": "media/qa-lab-tour.html",
+      "mobile": {
+       "before": 90,
+       "after": 90,
+       "runs": 5
+      },
+      "desktop": {
+       "before": 100,
+       "after": 100,
+       "runs": 5
+      },
+      "url": "https://carlosandmunoz.com/media/qa-lab-tour.html"
+     }
+    ],
+    "verdict": {
+     "up": false,
+     "reason": "No page rose 3 points or more.",
+     "drops": 0,
+     "rises": 0,
+     "missing": 0
+    },
+    "note": "1 fix was dropped: the pages are generated, and their builder (scripts/regen-generated.sh) wrote them again. Those fixes belong in the builder.",
+    "error": ""
+   },
+   "ai": {
+    "branch": null,
+    "files": [],
+    "fixes": [],
+    "pages": [],
+    "verdict": {
+     "up": false,
+     "reason": "Nothing to change.",
+     "drops": 0,
+     "rises": 0,
+     "missing": 0
+    },
+    "note": "",
+    "error": ""
+   }
+  },
+  {
    "at": "2026-11-28T15:54:16.709Z",
    "run": {
     "id": 46156038098,
