@@ -2888,7 +2888,13 @@ export function mountJarvis({
 		}
 		const windowBars = bars(
 			CY_RANGES.map(([k, label]) => ({ label, value: (mp.ranges[k] || {}).total || 0 })),
-			{ title: 'Cited events by window', yLabel: 'Cited events', unit: 'events', legend: 'GDELT citations', color: '#FF4D8D' }
+			{
+				title: 'Cited events by window',
+				yLabel: 'Cited events',
+				unit: 'events',
+				legend: 'GDELT citations',
+				color: '#FF4D8D',
+			}
 		);
 		const countryBars = bars(
 			cur.countries.slice(0, 8).map((x) => ({ label: `${names[x.cc] || x.cc} ${x.cc}`, value: x.count })),
@@ -8416,8 +8422,7 @@ export function mountJarvis({
 				'No join yet. The Mac finds groups with its topic searches and joins the best ones once live.'
 			);
 		const pulse = g.pulse || null;
-		const pulseChip = (level) =>
-			level === 'green' ? 'c-fast' : level === 'red' ? 'c-slow' : 'c-average';
+		const pulseChip = (level) => (level === 'green' ? 'c-fast' : level === 'red' ? 'c-slow' : 'c-average');
 		const pulseBody = pulse
 			? `<p class="jv-chips"><span class="jv-chip ${pulseChip(pulse.level)}">${esc(pulse.label || pulse.level)}</span><span class="jv-chip">${esc(pulse.mode || (g.live ? 'live' : 'dry'))}</span>${(pulse.signedOut || []).length ? `<span class="jv-chip c-slow">signed out: ${esc(pulse.signedOut.join(', '))}</span>` : ''}</p>` +
 				stats(
@@ -9858,8 +9863,7 @@ export function mountJarvis({
 			'What should I do first about critical cyber threats, pending delistings and exposed customers?',
 			'Summarize the last 24 hours of attack traffic and the cyber headlines.',
 		];
-		out.cyber =
-			`<div class="jv-grid">${briefPanel('cyber')}${cyberMapPanel()}${threatsPanel()}${exposurePanel()}
+		out.cyber = `<div class="jv-grid">${briefPanel('cyber')}${cyberMapPanel()}${threatsPanel()}${exposurePanel()}
             ${panel(
 							'cyber-actions',
 							'Actions',

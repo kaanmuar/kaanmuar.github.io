@@ -55,7 +55,8 @@ function kpi(id, label, level, value, detail) {
 function scoutKpi(last, stale, now) {
 	if (!last || !last.at) return kpi('scout', 'Scout heartbeat', 'red', 'never', 'engagementScout has not run yet.');
 	const age = now - Date.parse(last.at);
-	if (!(age >= 0)) return kpi('scout', 'Scout heartbeat', 'yellow', 'unknown', 'Last run timestamp could not be parsed.');
+	if (!(age >= 0))
+		return kpi('scout', 'Scout heartbeat', 'yellow', 'unknown', 'Last run timestamp could not be parsed.');
 	const mins = Math.round(age / 60000);
 	if (stale || age > SCOUT_YELLOW_MS)
 		return kpi('scout', 'Scout heartbeat', 'red', mins + 'm ago', 'Check engagementScout in Systems.');
@@ -67,8 +68,7 @@ function scoutKpi(last, stale, now) {
 /** Mac browser agent heartbeat + signed-in share. */
 function macKpi(mac, now) {
 	const browser = Object.keys(E.NETWORKS).filter((k) => E.NETWORKS[k].browser);
-	if (!mac || !mac.at)
-		return kpi('mac', 'Mac agent', 'red', 'not paired', 'Run agent.js setup on the Mac (#1991).');
+	if (!mac || !mac.at) return kpi('mac', 'Mac agent', 'red', 'not paired', 'Run agent.js setup on the Mac (#1991).');
 	const age = now - Date.parse(mac.at);
 	const mins = Math.round(age / 60000);
 	const signed = browser.filter((k) => mac.signedIn && mac.signedIn[k]);
@@ -108,13 +108,21 @@ function macKpi(mac, now) {
 
 /** Reddit own-post sync freshness. */
 function redditKpi(reddit, now) {
-	if (!reddit || !reddit.at) return kpi('reddit', 'Reddit sync', 'yellow', 'never', 'reddit-engagement.yml has not synced yet.');
+	if (!reddit || !reddit.at)
+		return kpi('reddit', 'Reddit sync', 'yellow', 'never', 'reddit-engagement.yml has not synced yet.');
 	const age = now - Date.parse(reddit.at);
 	const hours = Math.round(age / 3600000);
 	if (reddit.error) return kpi('reddit', 'Reddit sync', 'red', 'error', clip(reddit.error, 140));
 	if (age > 3 * 3600000) return kpi('reddit', 'Reddit sync', 'red', hours + 'h ago', 'Hourly sync is stale.');
-	if (age > 90 * 60 * 1000) return kpi('reddit', 'Reddit sync', 'yellow', Math.round(age / 60000) + 'm ago', 'Sync is late.');
-	return kpi('reddit', 'Reddit sync', 'green', Math.round(age / 60000) + 'm ago', (reddit.read || 0) + ' own-post comments read.');
+	if (age > 90 * 60 * 1000)
+		return kpi('reddit', 'Reddit sync', 'yellow', Math.round(age / 60000) + 'm ago', 'Sync is late.');
+	return kpi(
+		'reddit',
+		'Reddit sync',
+		'green',
+		Math.round(age / 60000) + 'm ago',
+		(reddit.read || 0) + ' own-post comments read.'
+	);
 }
 
 /**
@@ -214,8 +222,7 @@ function capsKpi(used, caps) {
 	const replyPct = replyCap ? maxReply / replyCap : 0;
 	const peak = Math.max(likePct, replyPct);
 	const label = 'likes ' + maxLike + '/' + likeCap + ' · replies ' + maxReply + '/' + replyCap;
-	if (peak >= 1)
-		return kpi('caps', 'Daily caps', 'red', label, 'At least one network hit 100% of a daily cap.');
+	if (peak >= 1) return kpi('caps', 'Daily caps', 'red', label, 'At least one network hit 100% of a daily cap.');
 	if (peak > 0.85 || (peak > 0 && peak < 0.05 && Object.keys(u).length > 0))
 		return kpi(
 			'caps',

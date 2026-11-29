@@ -2644,8 +2644,7 @@
 			prefix: 'review:exposed',
 			impact: 4,
 			levels: ['warn', 'alert'],
-			title:
-				'Warn the customers whose reports carry a threat finding, from Jarvis > Cyber > Who might be impacted',
+			title: 'Warn the customers whose reports carry a threat finding, from Jarvis > Cyber > Who might be impacted',
 			tab: 'cyber',
 		},
 		{

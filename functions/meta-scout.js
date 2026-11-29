@@ -112,7 +112,11 @@ async function passStatus(deps, run) {
 	const telegramChip = chip(
 		!!(tgCred && tgCred.groupInviteLink) || num(tg.queued) + num(tg.candidates) > 0,
 		[
-			tgCred && tgCred.groupInviteLink ? 'invite link ready' : tgCred && tgCred.token ? 'no invite link' : 'bot not connected',
+			tgCred && tgCred.groupInviteLink
+				? 'invite link ready'
+				: tgCred && tgCred.token
+					? 'no invite link'
+					: 'bot not connected',
 			num(tg.candidates) ? tg.candidates + ' candidates' : '',
 			num(tg.queued) ? tg.queued + ' queued' : '',
 			num(tg.skipped) ? tg.skipped + ' skipped' : '',
@@ -131,8 +135,7 @@ function envelopeNeeds(passes, run, existing) {
 	if (run && run.aiError) needs.push('Gemini: ' + run.aiError);
 	if (!passes.mac.ok) needs.push('Mac agent: ' + passes.mac.label);
 	if (!passes.reddit.ok) needs.push('Reddit sync: ' + passes.reddit.label);
-	if (passes.telegram && !passes.telegram.ok)
-		needs.push('Telegram: ' + passes.telegram.label);
+	if (passes.telegram && !passes.telegram.ok) needs.push('Telegram: ' + passes.telegram.label);
 	return [...new Set(needs)].slice(0, 12);
 }
 
