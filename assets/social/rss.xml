@@ -5,9 +5,165 @@
     <link>https://carlosandmunoz.com/qa-review-social.html</link>
     <description>Every QA-lab URL Review post: tips, real site reviews and short clips.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 29 Nov 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 12:00:00 GMT</lastBuildDate>
     <atom:link href="https://carlosandmunoz.com/assets/social/rss.xml" rel="self" type="application/rss+xml"/>
     <image><url>https://carlosandmunoz.com/assets/qa-review-apple-touch-icon.png</url><title>QA-lab URL Review · Social</title><link>https://carlosandmunoz.com/qa-review-social.html</link></image>
+    <item>
+      <title>as-klimatechnik.ch: 82. The gap: broken links.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-20/10-u-as-klimatechnik-ch.html</link>
+      <guid isPermaLink="false">auto-2026-11-20/10-u-as-klimatechnik-ch</guid>
+      <pubDate>Mon, 30 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every external link that was checked answered, and AI answer and search crawlers may read the start page. But 1 internal link leads to an error.
+
+Takeaway: Check your own links after each release, and fix or redirect every one that answers 404.
+
+One automated analysis of public pages on 20 Nov 2026, requested through QA-lab URL Review. A first look, not a judgment.
+Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-as-klimatechnik-ch
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#SEO #SRE #DevOps #QA #BrokenLinks #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/10-u-as-klimatechnik-ch.jpg" length="243962" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/10-u-as-klimatechnik-ch.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>bancoppel.com: 58. The gap: the https redirect.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-21/09-u-bancoppel-com.html</link>
+      <guid isPermaLink="false">auto-2026-11-21/09-u-bancoppel-com</guid>
+      <pubDate>Mon, 30 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every external link that was checked answered, and AI answer and search crawlers may read the start page. But plain http serves the site without redirecting.
+
+The lesson for every team: Redirect every http request to https with one permanent 301, then add HSTS.
+
+One automated analysis of public pages on 21 Nov 2026, requested through QA-lab URL Review. A first look, not a judgment.
+The full report: https://carlosandmunoz.com/qa-review.html?live=u-bancoppel-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #SoftwareTesting #CyberSecurity #QA #HTTPS #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/09-u-bancoppel-com.jpg" length="242739" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/09-u-bancoppel-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>biosmile.uy: 55. The gap: duplicate tags.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-22/08-u-biosmile-uy.html</link>
+      <guid isPermaLink="false">auto-2026-11-22/08-u-biosmile-uy</guid>
+      <pubDate>Mon, 30 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But analytics may count some visits twice.
+
+Carry this forward: Load each measurement tag once, from one place, so every visit counts once.
+
+One automated analysis of public pages on 22 Nov 2026, requested through QA-lab URL Review. An opening read, not a final call.
+Read the complete report: https://carlosandmunoz.com/qa-review.html?live=u-biosmile-uy
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Analytics #Automation #SoftwareTesting #QA #GA4 #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/08-u-biosmile-uy.jpg" length="233932" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/08-u-biosmile-uy.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>co.computrabajo.com: 62. The gap: the https redirect.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-27/03-u-co-computrabajo-com.html</link>
+      <guid isPermaLink="false">auto-2026-11-27/03-u-co-computrabajo-com</guid>
+      <pubDate>Mon, 30 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every external link that was checked answered, and AI answer and search crawlers may read the start page. But plain http serves the site without redirecting.
+
+Apply this: Redirect every http request to https with one permanent 301, then add HSTS.
+
+One automated analysis of public pages on 27 Nov 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
+Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-co-computrabajo-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #Automation #DevOps #QA #HTTPS #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-27/feed/03-u-co-computrabajo-com.jpg" length="250952" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-27/feed/03-u-co-computrabajo-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>dedatec.de: 53. The gap: HSTS.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-28/02-u-dedatec-de.html</link>
+      <guid isPermaLink="false">auto-2026-11-28/02-u-dedatec-de</guid>
+      <pubDate>Mon, 30 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every external link that was checked answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.
+
+The lesson for every team: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
+
+One automated analysis of public pages on 28 Nov 2026, requested through QA-lab URL Review. An opening read, not a final call.
+Read the complete report: https://carlosandmunoz.com/qa-review.html?live=u-dedatec-de
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #Outage #SoftwareTesting #QA #HSTS #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-28/feed/02-u-dedatec-de.jpg" length="226832" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-28/feed/02-u-dedatec-de.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>dentology.com.mx: 69. The gap: text contrast.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-29/01-u-dentology-com-mx.html</link>
+      <guid isPermaLink="false">auto-2026-11-29/01-u-dentology-com-mx</guid>
+      <pubDate>Mon, 30 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But elements must meet minimum color contrast ratio thresholds.
+
+Lesson: Keep body text at a 4.5:1 contrast ratio or more against its background.
+
+One automated analysis of public pages on 29 Nov 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
+Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-dentology-com-mx
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #DevOps #QA #Contrast #A11y #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-29/feed/01-u-dentology-com-mx.jpg" length="240517" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-29/feed/01-u-dentology-com-mx.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>CERN's pages have no description.</title>
+      <link>https://carlosandmunoz.com/social/runs-100/40-cern.html</link>
+      <guid isPermaLink="false">runs-100/40-cern</guid>
+      <pubDate>Mon, 30 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Worldwide</category>
+      <description>security.txt, a sitemap in robots.txt, and pages that name their language. But none of the 20 pages analyzed has a meta description, the home page included, so search engines pick the snippet.
+
+The lesson for every team: Start with the home page and your ten most visited: one sentence each on what the reader will find.
+
+One automated analysis of public pages on 19 Oct 2026. A starting point, not a verdict.
+How the review works, step by step: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=cern
+
+#SEO #MetaDescription #Science #QA #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/40-cern.jpg" length="244273" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/40-cern.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>NatGeo sets cookies without Secure.</title>
+      <link>https://carlosandmunoz.com/social/runs-100/41-natgeo.html</link>
+      <guid isPermaLink="false">runs-100/41-natgeo</guid>
+      <pubDate>Mon, 30 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Worldwide</category>
+      <description>Sitemaps, Organization JSON-LD, and robots.txt open to AI answer crawlers. But the home page sets five cookies, the SWID visitor ID among them, without Secure, and no page analyzed sends HSTS, so plain http can carry them.
+
+The lesson for every team: Mark every cookie Secure and send Strict-Transport-Security. A visitor ID should never travel over plain http.
+
+One automated analysis of public pages on 19 Oct 2026. A starting point, not a verdict.
+How the review works, step by step: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=natgeo
+
+#WebSecurity #Cookies #Privacy #QA #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/41-natgeo.jpg" length="250973" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/41-natgeo.jpg" medium="image" type="image/jpeg"/>
+    </item>
     <item>
       <title>ahrefstop.com: 83. The gap: HSTS.</title>
       <link>https://carlosandmunoz.com/social/auto-2026-11-18/11-u-ahrefstop-com.html</link>
@@ -754,118 +910,6 @@ Via GitHub Advisories, by GitHub Advisory, 2026-11-24. Credit: GitHub Advisory D
 
 https://github.com/advisories/GHSA-c4hm-4h84-2cf3</description>
       <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
-    </item>
-    <item>
-      <title>CVE-2026-63305: AVideo API FFmpeg process permits OS command injection via notifyCode/callback</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-63305-avideo-api-ffmpeg-process-permits-os-command-.html</link>
-      <guid isPermaLink="false">pick/cve-2026-63305-avideo-api-ffmpeg-process-permits-os-command-</guid>
-      <pubDate>Fri, 27 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>### Summary The standalone FFmpeg execution endpoint `plugin/API/standAlone/ffmpeg.json.php` builds a shell command string that is passed to `execAsync()` and run via `nohup sh -c &quot; &quot;`. When the decrypted `codeToExec` payload produces a non-empty `avideoPath`, the endpoint appends a completion hook of the form: ``` &amp;&amp; php notify= notifyCode= notifyCode&gt; callback= callback&gt; ``` The `notify` value…
-
-Via GitHub Advisories, by GitHub Advisory, 2026-11-24. Credit: GitHub Advisory Database (CC BY 4.0).
-
-https://github.com/advisories/GHSA-g9x9-q7qj-6mv5</description>
-      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
-    </item>
-    <item>
-      <title>CVE-2026-64855: soapbar: verify_envelope_bsp accepts an unauthenticated embedded certificate (signature forgery / authentication bypass)</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-64855-soapbar-verify-envelope-bsp-accepts-an-unauth.html</link>
-      <guid isPermaLink="false">pick/cve-2026-64855-soapbar-verify-envelope-bsp-accepts-an-unauth</guid>
-      <pubDate>Fri, 27 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>### Impact `verify_envelope_bsp()` derived its trust anchor from the message it was verifying. It read the X.509 certificate out of the caller-untrusted `wsse:BinarySecurityToken`, validated **only** that certificate's not-before / not-after dates, and then verified the signature against that same certificate. There was no CA-chain validation, no issuer/subject allowlist, and no pinning. A…
-
-Via GitHub Advisories, by GitHub Advisory, 2026-11-24. Credit: GitHub Advisory Database (CC BY 4.0).
-
-https://github.com/advisories/GHSA-859w-52fx-hcm6</description>
-      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
-    </item>
-    <item>
-      <title>Five Fixes Dev.to Commenters Caught in My Playwright MCP Tool (Auto-QA v2.1.0)</title>
-      <link>https://carlosandmunoz.com/social/pick/five-fixes-dev-to-commenters-caught-in-my-playwright-mcp-too.html</link>
-      <guid isPermaLink="false">pick/five-fixes-dev-to-commenters-caught-in-my-playwright-mcp-too</guid>
-      <pubDate>Fri, 27 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Testing</category>
-      <description>Last week I wrote up how I split Playwright MCP discovery from $0 local replay in auto-qa. I mostly...
-
-Via DEV, by Yash Kashyap, 2026-11-27.
-
-https://dev.to/yashh1323/five-fixes-devto-commenters-caught-in-my-playwright-mcp-tool-auto-qa-v210-k1l</description>
-      <media:content url="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F9bqg37snhc16qg7d7ceh.png" medium="image"/>
-    </item>
-    <item>
-      <title>Google’s 404 Guide Says 410s Generally Get Crawled Less Often via @sejournal, @MattGSouthern</title>
-      <link>https://carlosandmunoz.com/social/pick/google-s-404-guide-says-410s-generally-get-crawled-less-ofte.html</link>
-      <guid isPermaLink="false">pick/google-s-404-guide-says-410s-generally-get-crawled-less-ofte</guid>
-      <pubDate>Fri, 27 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>SEO</category>
-      <description>Google moved its 404 guidance into Search Central and now says 410s generally get crawled less often, while treating both codes the same for indexing. The post Google’s 404 Guide Says 410s Generally Get Crawled Less Often appeared first on Search Engine Journal .
-
-Via Search Engine Journal, by Matt G. Southern, 2026-11-27.
-
-https://www.searchenginejournal.com/google-404-guide-410-crawl-frequency/599287/</description>
-      <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2026/11/google-404-shutterstock-2645018491-featured.jpg" medium="image"/>
-    </item>
-    <item>
-      <title>How To Speak the Language of Your Top SEO Stakeholders — Whiteboard Friday</title>
-      <link>https://carlosandmunoz.com/social/pick/how-to-speak-the-language-of-your-top-seo-stakeholders-white.html</link>
-      <guid isPermaLink="false">pick/how-to-speak-the-language-of-your-top-seo-stakeholders-white</guid>
-      <pubDate>Fri, 27 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>SEO</category>
-      <description>Are your SEO proposals getting lost in translation? In this week’s episode of Whiteboard Friday, Helen discusses why traditional SEO language often falls short with senior leaders and how you can better communicate the value of your work. Learn how using the metrics and outcomes that truly matter to stakeholders can help you get the buy-in you need.
-
-Via Moz, by Helen Pollitt, 2026-11-27.
-
-https://moz.com/blog/how-to-speak-stakeholder-language-whiteboard-friday</description>
-      <media:content url="https://moz.com/images/blog/Blog-OG-images/How-To-Speak-The-Language-Of-Your-Top-SEO-Stakeholders-Social_Card.png?w=1200&amp;h=630&amp;q=82&amp;auto=format&amp;fit=crop&amp;dm=1753731248&amp;s=0ef6115f196c243a053a0cad14d9c09b" medium="image"/>
-    </item>
-    <item>
-      <title>I Built AI Test Automation. Today, I Went Back to Manual Testing.</title>
-      <link>https://carlosandmunoz.com/social/pick/i-built-ai-test-automation-today-i-went-back-to-manual-testi.html</link>
-      <guid isPermaLink="false">pick/i-built-ai-test-automation-today-i-went-back-to-manual-testi</guid>
-      <pubDate>Fri, 27 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Testing</category>
-      <description>Today, I manually tested a project. It doesn't sound like anything special. After all, I've been...
-
-Via DEV, by xulingfeng, 2026-11-26.
-
-https://dev.to/thethirdcup/i-built-ai-test-automation-today-i-went-back-to-manual-testing-mlh</description>
-      <media:content url="https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fkec3yfhirrh3b4h4baqj.png" medium="image"/>
-    </item>
-    <item>
-      <title>My AI Testers Aren't Allowed to Touch the Browser. That's Why Their Bugs Are Reproducible</title>
-      <link>https://carlosandmunoz.com/social/pick/my-ai-testers-aren-t-allowed-to-touch-the-browser-that-s-why.html</link>
-      <guid isPermaLink="false">pick/my-ai-testers-aren-t-allowed-to-touch-the-browser-that-s-why</guid>
-      <pubDate>Fri, 27 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Testing</category>
-      <description>Inside Agentic Test Explorer: LangGraph personas that explore any web app, a deterministic Playwright engine, and a .spec.ts for every bug found.
-
-Via DEV, by Oscar Barrios, 2026-11-24.
-
-https://oscarbarrios.tech/agentic-test-explorer/</description>
-      <media:content url="https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fraw.githubusercontent.com%2Fsrbarrios%2Fagentic-test-explorer%2Fmain%2Flogo.png" medium="image"/>
-    </item>
-    <item>
-      <title>nemo-crypto/QA-Automation: AI-assisted test automation framework with Playwright, Appium and pytest for Web UI, REST APIs and Android/iOS. 自动化测试教学：Agent 工作流、页面对象、接口测试、测试报告与 CI。</title>
-      <link>https://carlosandmunoz.com/social/pick/nemo-crypto-qa-automation-ai-assisted-test-automation-framew.html</link>
-      <guid isPermaLink="false">pick/nemo-crypto-qa-automation-ai-assisted-test-automation-framew</guid>
-      <pubDate>Fri, 27 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Testing</category>
-      <description>AI-assisted test automation framework with Playwright, Appium and pytest for Web UI, REST APIs and Android/iOS. 自动化测试教学：Agent 工作流、页面对象、接口测试、测试报告与 CI。
-
-Via GitHub, by nemo-crypto, 2026-11-08.
-
-https://github.com/nemo-crypto/QA-Automation</description>
-      <media:content url="https://opengraph.githubassets.com/1/nemo-crypto/QA-Automation" medium="image"/>
     </item>
   </channel>
 </rss>
