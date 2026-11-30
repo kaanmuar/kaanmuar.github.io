@@ -30,11 +30,13 @@
    face is not posted again.
 
    Every post goes into the ledger assets/social/open-social.json (scripts/social-ledger.js) as sent or failed. A
-   failed post is tried again on the next run while its slot is within reach. Before posting, each run reads the
-   account's latest posts and skips a post one of them already links to, so a ledger that never reached main does
-   not post twice. Hub first (scripts/hub-gate.js), as for Buffer and the Facebook Page. Exits 1 when a network
-   refused a login or a post, after trying the rest. A post that went out on a plainer plan than its first (the card
-   for a refused clip or poll) counts as posted, and the run's line and a GitHub Actions warning name it (#3006).
+   failed post is tried again on the next run while its slot is within reach, and for FAILED_RETRY_MS more after the
+   12h miss window so a transient Telegram URL-fetch miss (run 46334207422 / #4564) is not dropped forever. Before
+   posting, each run reads the account's latest posts and skips a post one of them already links to, so a ledger that
+   never reached main does not post twice. Hub first (scripts/hub-gate.js), as for Buffer and the Facebook Page.
+   Exits 1 when a network refused a login or a post, after trying the rest. A post that went out on a plainer plan
+   than its first (the card for a refused clip or poll) counts as posted, and the run's line and a GitHub Actions
+   warning name it (#3006).
 
    Bluesky createRecord goes through scripts/bluesky-lex.js (@atproto/lex-client Client, MIT, Node >=22);
    PDS discovery uses extractPdsEndpoint from @atproto/lex-password-session. Other Bluesky XRPC stays plain
@@ -77,6 +79,8 @@ const CLIPS =
 	'https://github.com/' + (process.env.GITHUB_REPOSITORY || 'kaanmuar/kaanmuar.github.io') + '/releases/download/';
 const PER_RUN = 4;
 const MISSED_MS = 12 * 3600e3;
+// Extra window for posts already ledger-failed on this network (#4564); never-tried slots still stop at MISSED_MS.
+const FAILED_RETRY_MS = 24 * 3600e3;
 // The calendar.csv slot and the captions.json caption each network posts; a story carries no caption.
 const ROUTES = {
 	bluesky: { slot: 'x', caption: 'x' },
@@ -250,6 +254,22 @@ function posts(batch, root = ROOT, network = 'bluesky') {
 // Slots that have come and are not MISSED_MS old, oldest first.
 function due(list, now) {
 	return list.filter((post) => post.at <= now && now - post.at <= MISSED_MS).sort((a, b) => a.at - b.at);
+}
+
+/* Due slots for a live run: within MISSED_MS, or ledger-failed on this network within MISSED_MS + FAILED_RETRY_MS
+   (#4564). Already-sent posts are skipped. Oldest first. */
+function todoFor(network, list, book, now) {
+	return list
+		.filter((post) => {
+			if (post.at > now) return false;
+			const entries = (book && book.posts && book.posts[post.batch + '/' + post.slug]) || [];
+			if (entries.some((e) => e.channel === network && e.result === 'sent')) return false;
+			const age = now - post.at;
+			if (age <= MISSED_MS) return true;
+			const failed = entries.some((e) => e.channel === network && e.result === 'failed');
+			return failed && age <= MISSED_MS + FAILED_RETRY_MS;
+		})
+		.sort((a, b) => a.at - b.at);
 }
 
 const marker = (post) => '/social/' + post.batch + '/' + post.slug + '.html';
@@ -880,27 +900,45 @@ function instagram(env = process.env, story = false) {
 
 // A bot uploads files up to 50 MB; Telegram fetches one by URL only up to 20 MB.
 const TELEGRAM_UPLOAD_MAX = 50 * 1024 * 1024;
+const TELEGRAM_UPLOAD_TYPES = { video: 'video/mp4', photo: 'image/jpeg', cover: 'image/jpeg' };
 
-/* Telegram cannot fetch a release clip by URL: the download redirects to a signed release-assets address that serves
-   it as an application/octet-stream attachment (#3004). The plan's fields as a form, with the clip's bytes as the
-   video; null when the release has no such clip or it is over the upload limit. */
-async function telegramUpload(chat, body) {
-	const res = await fetch(body.video).catch(() => null);
+async function telegramFetchBytes(url, max = TELEGRAM_UPLOAD_MAX) {
+	const res = await fetch(url).catch(() => null);
 	if (!res || !res.ok) return null;
-	if (Number(res.headers.get('content-length')) > TELEGRAM_UPLOAD_MAX) {
+	if (Number(res.headers.get('content-length')) > max) {
 		if (res.body) await res.body.cancel().catch(() => {});
 		return null;
 	}
 	const bytes = Buffer.from(await res.arrayBuffer());
-	if (bytes.length > TELEGRAM_UPLOAD_MAX) return null;
+	return bytes.length > max ? null : bytes;
+}
+
+/* Telegram cannot fetch a release clip by URL: the download redirects to a signed release-assets address that serves
+   it as an application/octet-stream attachment (#3004). It also sometimes cannot fetch our feed/cover JPEGs
+   (run 46334207422 / #4564). Upload the named URL fields as multipart bytes; omit cover when that fetch fails so the
+   clip can still go out. null when a required field (video or photo) is missing or over the upload limit. */
+async function telegramUpload(chat, body, fields) {
 	const form = new FormData();
 	form.append('chat_id', chat);
+	let uploaded = 0;
 	for (const [key, value] of Object.entries(body)) {
-		if (key === 'video')
-			form.append(key, new Blob([bytes], { type: 'video/mp4' }), path.basename(new URL(value).pathname));
-		else form.append(key, typeof value === 'object' ? JSON.stringify(value) : String(value));
+		if (fields.includes(key) && typeof value === 'string' && /^https?:\/\//i.test(value)) {
+			const bytes = await telegramFetchBytes(value);
+			if (!bytes) {
+				if (key === 'cover') continue;
+				return null;
+			}
+			form.append(
+				key,
+				new Blob([bytes], { type: TELEGRAM_UPLOAD_TYPES[key] || 'application/octet-stream' }),
+				path.basename(new URL(value).pathname)
+			);
+			uploaded += 1;
+			continue;
+		}
+		form.append(key, typeof value === 'object' ? JSON.stringify(value) : String(value));
 	}
-	return form;
+	return uploaded ? form : null;
 }
 
 // The @qalab_live channel (TELEGRAM_BOT_TOKEN, TELEGRAM_CHANNEL), where scripts/telegram-live.js posts the Live Reports.
@@ -927,15 +965,19 @@ function telegram(env = process.env) {
 		}
 		return json.result;
 	}
-	// A clip Telegram refuses to fetch by URL is uploaded instead.
+	// A clip or image Telegram refuses to fetch by URL is uploaded instead (#3004, #4564).
 	async function send(plan) {
 		try {
 			return await call(plan.method, Object.assign({ chat_id: chat }, plan.body));
 		} catch (error) {
-			if (error.status !== 400 || !plan.body.video) throw error;
-			const form = await telegramUpload(chat, plan.body);
-			if (!form) throw Object.assign(new Error(error.message + '; no clip under 50 MB to upload'), { status: 400 });
-			console.log('Telegram could not fetch the clip, uploading it - ' + error.message);
+			if (error.status !== 400) throw error;
+			const fields = plan.body.video ? ['video', 'cover'] : plan.body.photo ? ['photo'] : null;
+			if (!fields) throw error;
+			const form = await telegramUpload(chat, plan.body, fields);
+			const kind = plan.body.video ? 'clip' : 'image';
+			if (!form)
+				throw Object.assign(new Error(error.message + '; no ' + kind + ' under 50 MB to upload'), { status: 400 });
+			console.log('Telegram could not fetch the ' + kind + ', uploading it - ' + error.message);
 			return call(plan.method, form);
 		}
 	}
@@ -1084,10 +1126,7 @@ function openOutboxFirestore(env = process.env) {
 async function run(network, client, list, book, { live, now, gate, face = faceRoute.DEFAULT }) {
 	const faceFor = typeof face === 'function' ? face : () => face;
 	const key = (ROUTES[network] || ROUTES.bluesky).caption || 'x';
-	const todo = due(list, now).filter(
-		(post) =>
-			!(book.posts[post.batch + '/' + post.slug] || []).some((e) => e.channel === network && e.result === 'sent')
-	);
+	const todo = todoFor(network, list, book, now);
 	const counts = {
 		posted: 0,
 		already: 0,
@@ -1364,6 +1403,7 @@ if (require.main === module)
 module.exports = {
 	PER_RUN,
 	MISSED_MS,
+	FAILED_RETRY_MS,
 	ROUTES,
 	NETWORKS,
 	BRAND,
@@ -1373,6 +1413,7 @@ module.exports = {
 	allBatches,
 	posts,
 	due,
+	todoFor,
 	caption,
 	ownFace,
 	redditTitle,
