@@ -1,5 +1,5 @@
 {
- "since": "2026-11-29T19:06:07.088Z",
+ "since": "2026-12-01T00:20:42.525Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
@@ -583,14 +583,30 @@
   "destapedecanerias.com": "2026-11-29",
   "destapedecaneriasenquito.com": "2026-11-29",
   "destapesdecanerias.com": "2026-11-29",
-  "destinochile.cl": "2026-11-29"
+  "destinochile.cl": "2026-11-29",
+  "drainageservice.ie": "2026-12-01",
+  "draingridalasortodoncia.com": "2026-12-01",
+  "drainkingplumbers.ca": "2026-12-01",
+  "dralaralavin.com.br": "2026-12-01",
+  "draluzorozco.com": "2026-12-01",
+  "dranarelisloreto.com": "2026-12-01",
+  "drfelixdiaz.com": "2026-12-01",
+  "drfrost.org": "2026-12-01",
+  "drjunengomezdiaz.com": "2026-12-01",
+  "drleakplumbing.com.au": "2026-12-01",
+  "drsamuelmaximo.com": "2026-12-01",
+  "dsporto.de": "2026-12-01"
  },
  "recent": [
-  "ax-target-size",
-  "sec-hsts",
-  "a11y-labels",
-  "ax-button-name",
-  "sec-hsts"
+  "ax-aria-required-children",
+  "sec-http",
+  "ax-link-name",
+  "sec-frame",
+  "a11y-labels"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2026-12-01",
+  "count": 12,
+  "at": "2026-12-01T00:25:15.831Z"
+ }
 }

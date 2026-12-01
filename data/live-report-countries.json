@@ -1296,6 +1296,19 @@
    ],
    "at": "2026-11-21"
   },
+  "arcadis.com": {
+   "country": "NL",
+   "scope": "country",
+   "confidence": 0.88,
+   "by": "signals",
+   "evidence": [
+    "phone +310884261261 (legal/contact page)",
+    "Google Maps link in NL (legal/contact page)",
+    "address names NL",
+    "address names NL (legal/contact page)"
+   ],
+   "at": "2026-12-01"
+  },
   "arcodental.com": {
    "country": "CR",
    "scope": "country",
@@ -5931,6 +5944,18 @@
    ],
    "at": "2026-11-09"
   },
+  "electricianemergencyprotoronto.site": {
+   "country": "CA",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry CA",
+    "phone +16479554681",
+    "written in en, spoken in CA"
+   ],
+   "at": "2026-12-01"
+  },
   "electriciannyc.com": {
    "country": "US",
    "scope": "country",
@@ -5953,6 +5978,32 @@
     "phone +16475844204 (legal/contact page)"
    ],
    "at": "2026-11-09"
+  },
+  "electricianpremiertoronto.site": {
+   "country": "CA",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry CA",
+    "schema.org addressCountry CA (legal/contact page)",
+    "phone +16476993195",
+    "phone +16476993195 (legal/contact page)"
+   ],
+   "at": "2026-12-01"
+  },
+  "electricianresidentialtoronto.site": {
+   "country": "CA",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry CA",
+    "phone +16474927546",
+    "phone +16474927546 (legal/contact page)",
+    "written in en, spoken in CA"
+   ],
+   "at": "2026-12-01"
   },
   "electricien-bruxelles.be": {
    "country": "BE",
@@ -21198,6 +21249,19 @@
     "locale pt-BR"
    ],
    "at": "2026-11-09"
+  },
+  "yanapa.net": {
+   "country": "BO",
+   "scope": "country",
+   "confidence": 0.87,
+   "by": "signals",
+   "evidence": [
+    "phone +591 72515926",
+    "address names BO",
+    "RDAP registrant in BO",
+    "written in es, spoken in BO"
+   ],
+   "at": "2026-12-01"
   },
   "yango.com": {
    "country": "",

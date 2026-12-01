@@ -1,0 +1,408 @@
+{
+ "batch": "auto-2026-12-01",
+ "at": "2026-12-01T00:25:15.716Z",
+ "posts": [
+  {
+   "id": "u-drainageservice-ie",
+   "host": "drainageservice.ie",
+   "title": [
+    "drainageservice.ie: {overall}.",
+    "*The gap: framing.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But other sites can frame the page.",
+   "action": "Send frame-ancestors 'self' in the CSP, or X-Frame-Options: SAMEORIGIN, so other sites cannot frame your pages.",
+   "tags": [
+    "WebSecurity",
+    "Clickjacking",
+    "HTTPHeaders"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-11-30T00:01:28.661Z",
+   "pages": 20,
+   "overall": 73,
+   "areas": {
+    "SEO": 92,
+    "GEO": 91,
+    "Analytics": 97,
+    "Security": 38,
+    "Accessibility": 75,
+    "Performance": 54
+   },
+   "fixLines": [
+    "// SEC-04: www.drainageservice.ie sets nosniff…",
+    "expect([headers[\"x-content-type-options\"]].join(\" \")).toMatch(/nosniff/i);",
+    "expect([headers[\"x-frame-options\"], headers[\"content-security-policy\"]].join(\" \")).toMat"
+   ],
+   "caseId": "SEC-04",
+   "status": "pending"
+  },
+  {
+   "id": "u-draingridalasortodoncia-com",
+   "host": "draingridalasortodoncia.com",
+   "title": [
+    "Scored {overall} of 100.",
+    "*The gap: text contrast.*"
+   ],
+   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But elements must meet minimum color contrast ratio thresholds.",
+   "action": "Keep body text at a 4.5:1 contrast ratio or more against its background.",
+   "tags": [
+    "Accessibility",
+    "Contrast",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-11-30T00:02:16.104Z",
+   "pages": 5,
+   "overall": 55,
+   "areas": {
+    "SEO": 73,
+    "GEO": 80,
+    "Analytics": 89,
+    "Security": 0,
+    "Accessibility": 77,
+    "Performance": 31
+   },
+   "fixLines": [
+    "// A11Y-04: Text contrast and keyboard focus on…",
+    "await page.goto(BASE + path);",
+    "await page.evaluate(axe);"
+   ],
+   "caseId": "A11Y-04",
+   "status": "pending"
+  },
+  {
+   "id": "u-drainkingplumbers-ca",
+   "host": "drainkingplumbers.ca",
+   "title": [
+    "drainkingplumbers.ca: {overall}.",
+    "*The gap: JSON-LD.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 7 JSON-LD blocks do not parse.",
+   "action": "Validate each JSON-LD block after every release. One stray comma hides all of it.",
+   "tags": [
+    "StructuredData",
+    "SEO",
+    "GEO"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-11-30T00:02:50.270Z",
+   "pages": 20,
+   "overall": 50,
+   "areas": {
+    "SEO": 71,
+    "GEO": 83,
+    "Analytics": 59,
+    "Security": 1,
+    "Accessibility": 12,
+    "Performance": 85
+   },
+   "fixLines": [
+    "// CT-04: Structured data on…",
+    "await page.goto(BASE + \"/services/\");",
+    "expect(found).toBeGreaterThanOrEqual(1);"
+   ],
+   "caseId": "CT-04",
+   "status": "pending"
+  },
+  {
+   "id": "u-dralaralavin-com-br",
+   "host": "dralaralavin.com.br",
+   "title": [
+    "dralaralavin.com.br: {overall}.",
+    "*The gap: oversized images.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 24 images are more than twice the size shown.",
+   "action": "Resize images to at most twice the width they are shown at, and give phones smaller files with srcset.",
+   "tags": [
+    "WebPerformance",
+    "Images",
+    "PageWeight"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-11-30T00:03:17.848Z",
+   "pages": 20,
+   "overall": 80,
+   "areas": {
+    "SEO": 97,
+    "GEO": 83,
+    "Analytics": 70,
+    "Security": 54,
+    "Accessibility": 94,
+    "Performance": 83
+   },
+   "fixLines": [
+    "Resize images to at most twice the width they are shown at, and give phones smaller files with srcset and sizes."
+   ],
+   "caseId": "",
+   "status": "pending"
+  },
+  {
+   "id": "u-draluzorozco-com",
+   "host": "draluzorozco.com",
+   "title": [
+    "draluzorozco.com: {overall}.",
+    "*The gap: form labels.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 10 form controls have no label.",
+   "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
+   "tags": [
+    "Accessibility",
+    "Forms",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-11-30T00:04:48.048Z",
+   "pages": 17,
+   "overall": 65,
+   "areas": {
+    "SEO": 64,
+    "GEO": 88,
+    "Analytics": 82,
+    "Security": 15,
+    "Accessibility": 67,
+    "Performance": 85
+   },
+   "fixLines": [
+    "// FM-01: Fields on www.draluzorozco.com have…",
+    "await page.goto(BASE + \"/\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "FM-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-dranarelisloreto-com",
+   "host": "dranarelisloreto.com",
+   "title": [
+    "dranarelisloreto.com: {overall}.",
+    "*The gap: HSTS.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.",
+   "action": "Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.",
+   "tags": [
+    "WebSecurity",
+    "HSTS",
+    "HTTPS"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-11-30T00:05:15.875Z",
+   "pages": 20,
+   "overall": 51,
+   "areas": {
+    "SEO": 53,
+    "GEO": 80,
+    "Analytics": 89,
+    "Security": 0,
+    "Accessibility": 51,
+    "Performance": 50
+   },
+   "fixLines": [
+    "// SEC-02: www.dranarelisloreto.com sets HSTS",
+    "expect(headers[\"strict-transport-security\"]).toBeTruthy();"
+   ],
+   "caseId": "SEC-02",
+   "status": "pending"
+  },
+  {
+   "id": "u-drfelixdiaz-com",
+   "host": "drfelixdiaz.com",
+   "title": [
+    "drfelixdiaz.com: {overall}.",
+    "*The gap: form labels.*"
+   ],
+   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But 1 form control has no label.",
+   "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
+   "tags": [
+    "Accessibility",
+    "Forms",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-11-30T00:06:52.579Z",
+   "pages": 20,
+   "overall": 54,
+   "areas": {
+    "SEO": 35,
+    "GEO": 91,
+    "Analytics": 62,
+    "Security": 46,
+    "Accessibility": 47,
+    "Performance": 46
+   },
+   "fixLines": [
+    "// FM-01: Fields on drfelixdiaz.com/contacto/…",
+    "await page.goto(BASE + \"/contacto/\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "FM-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-drfrost-org",
+   "host": "drfrost.org",
+   "title": [
+    "drfrost.org: {overall}.",
+    "*The gap: form labels.*"
+   ],
+   "body": "Every external link that was checked answered, and AI answer and search crawlers may read the start page. But 2 form controls have no label.",
+   "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
+   "tags": [
+    "Accessibility",
+    "Forms",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-11-30T00:07:19.968Z",
+   "pages": 20,
+   "overall": 64,
+   "areas": {
+    "SEO": 69,
+    "GEO": 80,
+    "Analytics": 62,
+    "Security": 32,
+    "Accessibility": 62,
+    "Performance": 85
+   },
+   "fixLines": [
+    "// FM-01: Fields on…",
+    "await page.goto(BASE + \"/downloadables.php\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "FM-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-drjunengomezdiaz-com",
+   "host": "drjunengomezdiaz.com",
+   "title": [
+    "drjunengomezdiaz.com: {overall}.",
+    "*The gap: framing.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But other sites can frame the page.",
+   "action": "Send frame-ancestors 'self' in the CSP, or X-Frame-Options: SAMEORIGIN, so other sites cannot frame your pages.",
+   "tags": [
+    "WebSecurity",
+    "Clickjacking",
+    "HTTPHeaders"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-11-30T00:08:04.977Z",
+   "pages": 20,
+   "overall": 51,
+   "areas": {
+    "SEO": 83,
+    "GEO": 88,
+    "Analytics": 70,
+    "Security": 0,
+    "Accessibility": 51,
+    "Performance": 29
+   },
+   "fixLines": [
+    "// SEC-04: drjunengomezdiaz.com sets nosniff and…",
+    "expect([headers[\"x-content-type-options\"]].join(\" \")).toMatch(/nosniff/i);",
+    "expect([headers[\"x-frame-options\"], headers[\"content-security-policy\"]].join(\" \")).toMat"
+   ],
+   "caseId": "SEC-04",
+   "status": "pending"
+  },
+  {
+   "id": "u-drleakplumbing-com-au",
+   "host": "drleakplumbing.com.au",
+   "title": [
+    "drleakplumbing.com.au: {overall}.",
+    "*The gap: link names.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But links must have discernible text.",
+   "action": "Give every link text that says where it goes. An icon alone needs an aria-label.",
+   "tags": [
+    "Accessibility",
+    "A11y",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-11-30T00:08:46.575Z",
+   "pages": 20,
+   "overall": 74,
+   "areas": {
+    "SEO": 92,
+    "GEO": 85,
+    "Analytics": 66,
+    "Security": 62,
+    "Accessibility": 71,
+    "Performance": 69
+   },
+   "fixLines": [
+    "Give each link text, or an aria-label when it only holds an icon."
+   ],
+   "caseId": "",
+   "status": "pending"
+  },
+  {
+   "id": "u-drsamuelmaximo-com",
+   "host": "drsamuelmaximo.com",
+   "title": [
+    "drsamuelmaximo.com: {overall}.",
+    "*The gap: the https redirect.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But plain http serves the site without redirecting.",
+   "action": "Redirect every http request to https with one permanent 301, then add HSTS.",
+   "tags": [
+    "WebSecurity",
+    "HTTPS",
+    "Redirects"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-11-30T00:09:29.241Z",
+   "pages": 3,
+   "overall": 75,
+   "areas": {
+    "SEO": 80,
+    "GEO": 80,
+    "Analytics": 97,
+    "Security": 39,
+    "Accessibility": 88,
+    "Performance": 75
+   },
+   "fixLines": [
+    "// SEC-01: http://drsamuelmaximo.com/ redirects…",
+    "expect([301, 302, 307, 308]).toContain(res.status());",
+    "expect(res.headers().location || \"\").toMatch(/^https:\\/\\//);"
+   ],
+   "caseId": "SEC-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-dsporto-de",
+   "host": "dsporto.de",
+   "title": [
+    "dsporto.de: {overall}.",
+    "*The gap: ARIA roles.*"
+   ],
+   "body": "Every internal link that was opened answered, and model-training crawlers are blocked by choice. But certain ARIA roles must contain particular children.",
+   "action": "Use native HTML elements first. When you use ARIA roles, nest them the way the role requires.",
+   "tags": [
+    "Accessibility",
+    "ARIA",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-11-30T00:16:33.353Z",
+   "pages": 20,
+   "overall": 55,
+   "areas": {
+    "SEO": 64,
+    "GEO": 58,
+    "Analytics": 46,
+    "Security": 16,
+    "Accessibility": 59,
+    "Performance": 94
+   },
+   "fixLines": [
+    "// Gap: Certain ARIA roles must contain particular…",
+    "Use native HTML elements first. When you use ARIA roles, nest them the w"
+   ],
+   "caseId": "",
+   "status": "pending"
+  }
+ ]
+}
