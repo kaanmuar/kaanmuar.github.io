@@ -45,13 +45,13 @@
   "author": "Carlos A. Muñoz",
   "license": "ISC",
   "devDependencies": {
-    "@biomejs/biome": "^2.6.8",
+    "@biomejs/biome": "^2.6.9",
     "@cucumber/cucumber": "^13.3.0",
     "@cypress/grep": "^7.0.0",
     "@cypress/webpack-preprocessor": "^8.0.0",
     "@playwright/test": "^1.65.1",
     "@tailwindcss/cli": "^4.3.5",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "@wdio/appium-service": "^10.2.0",
     "@wdio/cli": "^10.2.0",
     "@wdio/junit-reporter": "^10.2.0",
@@ -60,10 +60,10 @@
     "@wdio/spec-reporter": "^10.2.0",
     "appium": "^3.9.1",
     "axe-core": "^4.14.1",
-    "codeceptjs": "^4.2.5",
+    "codeceptjs": "^4.2.6",
     "css-select": "^7.0.0",
     "css-what": "^8.0.0",
-    "cypress": "^16.3.0",
+    "cypress": "^16.4.0",
     "cypress-axe": "^1.7.0",
     "cypress-mochawesome-reporter": "^5.0.0",
     "htmlparser2": "^12.0.0",
@@ -73,12 +73,12 @@
     "mochawesome-merge": "^5.1.1",
     "mochawesome-report-generator": "^6.3.2",
     "playwright": "^1.65.1",
-    "postcss": "^8.5.33",
+    "postcss": "^8.5.34",
     "prettier": "^3.10.1",
-    "selenium-webdriver": "^4.53.0",
+    "selenium-webdriver": "^4.54.0",
     "tailwindcss": "^4.3.5",
     "three": "^0.187.0",
-    "vitest": "^5.1.1"
+    "vitest": "^5.1.2"
   },
   "overrides": {
     "cypress-axe": {
@@ -91,8 +91,8 @@
     }
   },
   "dependencies": {
-    "@atproto/lex-client": "^0.6.1",
-    "@atproto/lex-password-session": "^0.3.5",
+    "@atproto/lex-client": "^0.7.1",
+    "@atproto/lex-password-session": "^0.3.8",
     "masto": "^8.0.1"
   }
 }
