@@ -243,6 +243,7 @@ test('the filter offers a chip for each kind that has posts, in lane order, labe
 		'advice',
 		'compare',
 		'myth',
+		'problem_seed',
 		'quiz',
 		'term',
 		'skit',

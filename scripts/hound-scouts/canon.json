@@ -1,0 +1,222 @@
+{
+	"ticket": 4581,
+	"funnel": ["seed_impression", "soft_preview", "unlock", "paid"],
+	"kpis": [
+		"preview_ctr = soft_preview / seed_impression",
+		"unlock_rate = unlock / soft_preview",
+		"checkout_conv = paid / unlock",
+		"seed_to_paid_rate = paid / seed_impression",
+		"median_tt_conv = median minutes seed_impression → unlock and → paid"
+	],
+	"offers": [
+		{
+			"sku": "soft_preview",
+			"latent": "My site looks fine to me",
+			"cta": "Drop the URL for a soft preview"
+		},
+		{
+			"sku": "fix_list_5",
+			"latent": "I do not know what to fix first",
+			"cta": "Unlock the ranked fix list"
+		},
+		{
+			"sku": "full_report_19",
+			"latent": "No single dashboard of SEO+GEO+a11y+sec+perf",
+			"cta": "Full six-area report"
+		},
+		{
+			"sku": "compare_9",
+			"latent": "Rival feels luckier, not measurable",
+			"cta": "Side-by-side competitor compare"
+		},
+		{
+			"sku": "security_headers",
+			"latent": "We are HTTPS so we are fine",
+			"cta": "Security headers package"
+		},
+		{
+			"sku": "email_dns",
+			"latent": "Outbound mail mystery / brand spoof risk",
+			"cta": "Email and DNS package"
+		},
+		{
+			"sku": "tls_redirects",
+			"latent": "Silent SEO bleed via redirect chains",
+			"cta": "TLS and redirects package"
+		},
+		{
+			"sku": "a11y",
+			"latent": "Accessibility is later",
+			"cta": "Accessibility fix package"
+		},
+		{
+			"sku": "perf",
+			"latent": "Bounce blamed on traffic quality",
+			"cta": "Performance package"
+		},
+		{
+			"sku": "seo_meta",
+			"latent": "Titles look fine in browser, die in share and search",
+			"cta": "SEO meta package"
+		},
+		{
+			"sku": "geo_llms",
+			"latent": "Invisible to AI answer engines",
+			"cta": "GEO / llms.txt path"
+		},
+		{
+			"sku": "watch_gsc",
+			"latent": "Fixes never get credited in crawl or citations",
+			"cta": "Watch / GSC outcomes"
+		},
+		{
+			"sku": "agency_ci",
+			"latent": "Manual audits do not scale across clients",
+			"cta": "Agency CI webhook"
+		},
+		{
+			"sku": "mcp",
+			"latent": "Ship blind inside the IDE",
+			"cta": "qa-lab-mcp preview_url"
+		},
+		{
+			"sku": "full_stack",
+			"latent": "Tool soup, no one run",
+			"cta": "Full Stack Starter or Complete"
+		}
+	],
+	"seeds": [
+		{
+			"id": "seed_01",
+			"hook": "Traffic is flat and conversions dropped after our last site update—what usually breaks first?",
+			"sku": "full_report_19",
+			"poll_options": ["Landing page UX", "Search snippets & meta", "Site speed", "Tracking or redirects"]
+		},
+		{
+			"id": "seed_02",
+			"hook": "We get impressions in Search Console but almost zero clicks—how do you fix weak titles and snippets?",
+			"sku": "seo_meta"
+		},
+		{
+			"id": "seed_03",
+			"hook": "ChatGPT and AI answers never cite our brand even when we rank—what signals are we missing?",
+			"sku": "geo_llms"
+		},
+		{
+			"id": "seed_04",
+			"hook": "Our cold and outbound emails keep hitting spam—what DNS records do you check first?",
+			"sku": "email_dns"
+		},
+		{
+			"id": "seed_05",
+			"hook": "Mobile users bounce before the hero even loads—how do you spot real speed bottlenecks fast?",
+			"sku": "perf"
+		},
+		{
+			"id": "seed_06",
+			"hook": "ADA or WCAG accessibility complaints are rising for SaaS buyers—where do basic sites fail most?",
+			"sku": "a11y"
+		},
+		{
+			"id": "seed_07",
+			"hook": "After migrating domains we still see mixed HTTP/HTTPS and redirect chains—what causes that?",
+			"sku": "tls_redirects"
+		},
+		{
+			"id": "seed_08",
+			"hook": "Enterprise security questionnaires keep flagging missing headers—which ones actually matter?",
+			"sku": "security_headers"
+		},
+		{
+			"id": "seed_09",
+			"hook": "If you only had 30 minutes to fix the 5 highest-leverage issues on a site, what makes the cut?",
+			"sku": "fix_list_5"
+		},
+		{
+			"id": "seed_10",
+			"hook": "Want a low-friction preview check before committing to a full site cleanup?",
+			"sku": "soft_preview",
+			"poll_options": ["Speed & core web", "SEO & AI visibility", "Email DNS & security", "Full stack check"]
+		},
+		{
+			"id": "seed_11",
+			"hook": "Comparing two agencies or two stack setups before signing—what side-by-side checks prevent bad picks?",
+			"sku": "compare_9"
+		},
+		{
+			"id": "seed_12",
+			"hook": "How do you catch sudden Search Console drops before rankings slide for a month?",
+			"sku": "watch_gsc"
+		},
+		{
+			"id": "seed_13",
+			"hook": "Agencies shipping client sites: how do you automate quality checks in CI before launch?",
+			"sku": "agency_ci"
+		},
+		{
+			"id": "seed_14",
+			"hook": "Connecting AI agents to internal tools via MCP—where do auth and schema mistakes trip teams up?",
+			"sku": "mcp"
+		},
+		{
+			"id": "seed_15",
+			"hook": "Launching a new product page and want one complete pre-launch check across speed, SEO, headers, and DNS?",
+			"sku": "full_stack"
+		},
+		{
+			"id": "seed_16",
+			"hook": "We get plenty of top-of-funnel visitors but demos stalled—what on-page friction hurts signups most?",
+			"sku": "full_report_19",
+			"poll_options": ["Slow load times", "Unclear offer copy", "Form & flow friction", "Low trust signals"]
+		},
+		{
+			"id": "seed_17",
+			"hook": "LLMs summarize competitors for our category and skip us—how do you structure entity facts for citations?",
+			"sku": "geo_llms"
+		},
+		{
+			"id": "seed_18",
+			"hook": "Transactional password-reset and invoice emails are landing in promotions or spam—what breaks deliverability?",
+			"sku": "email_dns"
+		},
+		{
+			"id": "seed_19",
+			"hook": "Heavy third-party scripts tanked our page score after adding chat and analytics—how do you trim bloat?",
+			"sku": "perf"
+		},
+		{
+			"id": "seed_20",
+			"hook": "Keyboard navigation and contrast issues keep showing up in audits—what fixes 80% of a11y gaps quickly?",
+			"sku": "a11y"
+		}
+	],
+	"linkedin_booleans": [
+		"(\"more leads\" OR \"pipeline\") AND (\"website\" OR \"landing page\") AND (\"conversion\" OR \"traffic\") AND (\"help\" OR \"audit\" OR \"advice\")",
+		"(\"organic traffic\" OR \"SEO\") AND (\"dropped\" OR \"flat\" OR \"stalled\") AND (\"Search Console\" OR \"rankings\")",
+		"(\"ChatGPT\" OR \"Perplexity\" OR \"AI search\") AND (\"cite\" OR \"mention\" OR \"recommended\") AND (\"brand\" OR \"competitors\")",
+		"(\"emails going to spam\" OR \"deliverability\") AND (\"SPF\" OR \"DKIM\" OR \"DMARC\")",
+		"(\"site is slow\" OR \"Core Web Vitals\" OR \"page speed\") AND (\"bounce rate\" OR \"mobile\")",
+		"(\"accessibility\" OR \"WCAG\" OR \"ADA\") AND (\"compliance\" OR \"audit\" OR \"website\")",
+		"(\"redirect\" OR \"HTTPS\" OR \"SSL\" OR \"migration\") AND (\"broken\" OR \"404\" OR \"canonical\")",
+		"(\"security headers\" OR \"CSP\") AND (\"SaaS\" OR \"web app\")",
+		"(\"MCP\" OR \"Model Context Protocol\") AND (\"agent\" OR \"tooling\")",
+		"(\"agency\" OR \"client sites\") AND (\"QA\" OR \"checklist\" OR \"launch\")"
+	],
+	"reddit_subs": [
+		"marketing",
+		"SEO",
+		"bigseo",
+		"Entrepreneur",
+		"smallbusiness",
+		"localseo",
+		"GrowthHacking",
+		"content_marketing",
+		"emailmarketing",
+		"coldemail",
+		"webdev",
+		"Frontend",
+		"accessibility",
+		"devops",
+		"SaaS"
+	]
+}

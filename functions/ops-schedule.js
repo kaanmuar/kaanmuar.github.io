@@ -362,6 +362,13 @@ const JOBS = [
 		what: 'Weekly promoter scout (#4151): discover worldwide directories, galleries, awards, launch boards, newsletters and communities that promote tools/sites/startups; enrich submit and contact paths; draft PR report — Carlos approves any outreach, nothing is sent automatically',
 	},
 	{
+		job: 'hound-scouts.yml',
+		host: 'github',
+		cron: '17 */6 * * *',
+		gap: 8,
+		what: 'Inverse-funnel hound pack (#4581): global intent hunts (GEO ghost, deliverability, sell-more hunger, a11y, perf, agency CI) + LinkedIn boolean queue; writes report + assets/social/hound-queue.json — human gate only, nothing sent automatically',
+	},
+	{
 		job: 'creative-intel.yml',
 		host: 'github',
 		cron: '15 14 * * 5',

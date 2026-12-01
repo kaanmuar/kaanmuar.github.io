@@ -1,0 +1,106 @@
+{
+	"ticket": 4581,
+	"version": 1,
+	"langs": ["en", "es", "pt", "de", "fr", "it", "nl", "pl", "ja", "ko", "zh", "ar"],
+	"heat": {
+		"profession": 0.3,
+		"distress": 0.25,
+		"help": 0.2,
+		"recency": 0.15,
+		"authority": 0.1,
+		"recencyWindowHours": 72,
+		"queueMin": 45
+	},
+	"hounds": [
+		{
+			"id": "hound-geo-ghost",
+			"mission": "Catch brands noticing ChatGPT/Perplexity/AI Overviews omit them while citing rivals.",
+			"sku": ["geo_llms", "soft_preview", "full_report_19"],
+			"professions": ["seo", "founder", "content", "growth"],
+			"platforms": ["hn", "reddit", "devto", "rss"],
+			"cadenceHours": 4,
+			"seedIds": ["seed_03", "seed_17"]
+		},
+		{
+			"id": "hound-deliverability-bleed",
+			"mission": "Intercept outbound teams whose mail hits spam from broken SPF/DKIM/DMARC.",
+			"sku": ["email_dns", "soft_preview"],
+			"professions": ["growth", "founder", "ops", "agency"],
+			"platforms": ["hn", "reddit", "rss"],
+			"cadenceHours": 8,
+			"seedIds": ["seed_04", "seed_18"]
+		},
+		{
+			"id": "hound-hunger-visibility",
+			"mission": "Find people asking how to sell more, get traffic, rank, or be seen — the oxygen seekers.",
+			"sku": ["soft_preview", "fix_list_5", "full_report_19", "compare_9"],
+			"professions": ["founder", "growth", "agency", "freelancer"],
+			"platforms": ["hn", "reddit", "devto", "rss"],
+			"cadenceHours": 4,
+			"seedIds": ["seed_01", "seed_09", "seed_10", "seed_16"]
+		},
+		{
+			"id": "hound-perf-bounce",
+			"mission": "Spot teams blaming 'bad traffic' when LCP/hero delay is the real bounce driver.",
+			"sku": ["perf", "full_stack", "soft_preview"],
+			"professions": ["eng", "growth", "founder"],
+			"platforms": ["hn", "reddit", "devto", "rss"],
+			"cadenceHours": 8,
+			"seedIds": ["seed_05", "seed_19"]
+		},
+		{
+			"id": "hound-a11y-risk",
+			"mission": "Surface accessibility gaps treated as later until buyers or complaints force them.",
+			"sku": ["a11y", "full_report_19"],
+			"professions": ["eng", "legal", "agency", "founder"],
+			"platforms": ["hn", "reddit", "rss"],
+			"cadenceHours": 12,
+			"seedIds": ["seed_06", "seed_20"]
+		},
+		{
+			"id": "hound-headers-trust",
+			"mission": "Find SaaS teams failing security questionnaires on missing CSP/HSTS/headers.",
+			"sku": ["security_headers", "tls_redirects", "soft_preview"],
+			"professions": ["eng", "sec", "founder"],
+			"platforms": ["hn", "reddit", "devto"],
+			"cadenceHours": 12,
+			"seedIds": ["seed_07", "seed_08"]
+		},
+		{
+			"id": "hound-seo-meta-share",
+			"mission": "Catch weak titles, snippets, and social unfurls that kill clicks despite impressions.",
+			"sku": ["seo_meta", "soft_preview", "fix_list_5"],
+			"professions": ["seo", "content", "growth"],
+			"platforms": ["hn", "reddit", "rss"],
+			"cadenceHours": 8,
+			"seedIds": ["seed_02"]
+		},
+		{
+			"id": "hound-agency-ci",
+			"mission": "Find agencies and freelancers who need repeatable pre-launch QA instead of manual checklists.",
+			"sku": ["agency_ci", "full_stack", "mcp", "compare_9"],
+			"professions": ["agency", "freelancer", "eng"],
+			"platforms": ["hn", "reddit", "devto"],
+			"cadenceHours": 12,
+			"seedIds": ["seed_11", "seed_13", "seed_14", "seed_15"]
+		},
+		{
+			"id": "hound-watch-regress",
+			"mission": "Find owners who fixed something but never measured crawl, GSC, or AI citation movement.",
+			"sku": ["watch_gsc", "full_report_19"],
+			"professions": ["seo", "growth", "founder"],
+			"platforms": ["hn", "reddit", "rss"],
+			"cadenceHours": 24,
+			"seedIds": ["seed_12"]
+		},
+		{
+			"id": "hound-linkedin-intent",
+			"mission": "Queue LinkedIn boolean hunts for the Mac agent — profession × distress dialect, human-gated connects.",
+			"sku": ["soft_preview", "fix_list_5", "full_report_19"],
+			"professions": ["founder", "growth", "seo", "agency"],
+			"platforms": ["linkedin"],
+			"cadenceHours": 24,
+			"seedIds": ["seed_01", "seed_03", "seed_09", "seed_10"]
+		}
+	]
+}

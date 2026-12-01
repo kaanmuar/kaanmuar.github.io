@@ -12,8 +12,14 @@ const path = require('path');
 
 const DAY = 86400000;
 const DEFAULT_DIR = path.join(__dirname, '..', 'scripts', 'scout-learn');
-const SCOUTS = ['tool', 'engagement', 'field-sweep', 'trending'];
-const ASK_EVERY_MS = { tool: 7 * DAY, engagement: 2 * DAY, 'field-sweep': 3 * DAY, trending: 3 * DAY };
+const SCOUTS = ['tool', 'engagement', 'field-sweep', 'trending', 'hound'];
+const ASK_EVERY_MS = {
+	tool: 7 * DAY,
+	engagement: 2 * DAY,
+	'field-sweep': 3 * DAY,
+	trending: 3 * DAY,
+	hound: 2 * DAY,
+};
 const MAX = { lessons: 12, knowledge: 40, odds: 8, exceptions: 12, questions: 5, asked: 30 };
 
 const text = (v, n) =>
@@ -51,6 +57,13 @@ const OPTIONS = {
 		{ id: 'wire-ui', label: 'Wire #3814' },
 		{ id: 'keep-file', label: 'Keep file-only' },
 		{ id: 'drop', label: 'Drop scout' },
+		{ id: 'later', label: 'Ask later' },
+	],
+	hound: [
+		{ id: 'reply', label: 'Approve reply' },
+		{ id: 'connect', label: 'Queue LinkedIn' },
+		{ id: 'seed', label: 'Publish seed' },
+		{ id: 'skip', label: 'Skip' },
 		{ id: 'later', label: 'Ask later' },
 	],
 };
@@ -284,6 +297,61 @@ function analyze(scout, stats, prior, now) {
 			text: 'Wire scout-drafts.json into Jarvis Engagement (#3814), keep the review-only file, or drop the trending scout?',
 			why: 'trending drafts still orphaned from UI',
 		});
+	} else if (scout === 'hound') {
+		const hits = Number(s.hits) || 0;
+		const queued = Number(s.queued) || 0;
+		const drafts = Number(s.drafts) || 0;
+		const hounds = Number(s.hounds) || 0;
+		const linkedin = Number(s.linkedin) || 0;
+		const topHeat = Number(s.topHeat) || 0;
+		lessons.push(
+			queued +
+				' inverse-funnel lead' +
+				(queued === 1 ? '' : 's') +
+				' queued from ' +
+				hits +
+				' raw hit' +
+				(hits === 1 ? '' : 's') +
+				' across ' +
+				hounds +
+				' hound' +
+				(hounds === 1 ? '' : 's') +
+				'.'
+		);
+		if (drafts) lessons.push(drafts + ' problem-first reply draft' + (drafts === 1 ? '' : 's') + ' waiting on the human gate.');
+		if (linkedin) lessons.push(linkedin + ' LinkedIn boolean hunt' + (linkedin === 1 ? '' : 's') + ' ready for the Mac agent.');
+		if (topHeat) lessons.push('Hottest intent heat this run: ' + topHeat + '.');
+		odds.push({
+			id: 'hound-convert',
+			p: queued ? Math.min(0.7, 0.2 + queued * 0.03 + topHeat / 400) : 0.12,
+			claim: queued
+				? queued + ' queued leads may convert after reply/connect/seed review'
+				: 'quiet hunt; low chance of a paid unlock from this run alone',
+		});
+		exceptions.push({
+			id: 'human-gate-hound',
+			reason: 'Hound scouts never auto-post, email, or LinkedIn-connect; Carlos approves from the report / hound-queue.json.',
+		});
+		knowledge.push({
+			key: 'hound:last',
+			text: queued + ' queued / ' + hits + ' hits / topHeat ' + topHeat + ' / LI ' + linkedin,
+			at,
+		});
+		if (queued)
+			questions.push({
+				id: 'hound:act',
+				text:
+					'Act on any of the ' +
+					queued +
+					' hound leads (approve reply, queue LinkedIn, publish a problem seed), or skip this batch?',
+				why: 'inverse-funnel human gate',
+			});
+		if (linkedin)
+			questions.push({
+				id: 'hound:linkedin',
+				text: 'Run the ' + linkedin + ' LinkedIn boolean searches on the Mac agent this week?',
+				why: 'LinkedIn intent queue',
+			});
 	}
 
 	const lastAsk = prior && prior.askedAt ? Date.parse(prior.askedAt) : 0;
@@ -496,7 +564,13 @@ async function learnDb(db, scoutName, stats, nowMs) {
 	return { slice: jarvisSlice(state), state, asked: analysis.openQuestions || [], private: true };
 }
 
-const SCOUT_SHORT = { tool: 'Tool', engagement: 'Engagement', 'field-sweep': 'Field', trending: 'Trending' };
+const SCOUT_SHORT = {
+	tool: 'Tool',
+	engagement: 'Engagement',
+	'field-sweep': 'Field',
+	trending: 'Trending',
+	hound: 'Hound',
+};
 
 /**
  * Study board for the Learn tab (#4240): KPIs, bars, pie inputs, daily run series, short analysis.

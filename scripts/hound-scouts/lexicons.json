@@ -1,0 +1,188 @@
+{
+	"profession": {
+		"founder": ["founder", "co-founder", "ceo", "indie hacker", "solopreneur", "bootstrapped"],
+		"growth": ["growth", "demand gen", "performance marketer", "growth lead", "head of growth"],
+		"seo": ["seo", "search engine", "head of seo", "seo lead", "technical seo"],
+		"content": ["content lead", "head of content", "content strategist", "editor"],
+		"agency": ["agency owner", "agency", "digital agency", "marketing agency", "client sites"],
+		"freelancer": ["freelancer", "freelance", "consultant", "independent"],
+		"eng": ["engineer", "developer", "frontend", "platform eng", "devops", "sre"],
+		"sec": ["security", "appsec", "infosec", "ciso"],
+		"legal": ["compliance", "legal", "privacy counsel", "accessibility officer"],
+		"ops": ["revops", "sales ops", "operations", "outbound"]
+	},
+	"distress": {
+		"en": [
+			"not getting traffic",
+			"nobody finds",
+			"not ranking",
+			"lost rankings",
+			"traffic dropped",
+			"traffic flat",
+			"bounce rate",
+			"emails in spam",
+			"going to spam",
+			"deliverability",
+			"chatgpt doesn't",
+			"doesn't mention",
+			"not mention",
+			"mentioned in chatgpt",
+			"visibility in chatgpt",
+			"perplexity doesn't",
+			"ai overview",
+			"ai visibility",
+			"not cited",
+			"not showing up",
+			"get more visibility",
+			"slow site",
+			"core web vitals",
+			"lighthouse",
+			"accessibility complaint",
+			"wcag",
+			"ada lawsuit",
+			"security questionnaire",
+			"missing headers",
+			"csp",
+			"how do i sell more",
+			"get more leads",
+			"get more visibility",
+			"product hunt flop",
+			"launch flopped"
+		],
+		"es": [
+			"no aparezco",
+			"sin tráfico",
+			"tráfego cayó",
+			"correos en spam",
+			"no me cita",
+			"sitio lento",
+			"accesibilidad",
+			"cómo vender más",
+			"más visibilidad"
+		],
+		"pt": [
+			"sem tráfego",
+			"tráfego caiu",
+			"não apareço",
+			"emails no spam",
+			"site lento",
+			"vender mais",
+			"mais visibilidade"
+		],
+		"de": [
+			"kein traffic",
+			"nicht gefunden",
+			"emails im spam",
+			"nicht in chatgpt",
+			"seite langsam",
+			"mehr verkaufen"
+		],
+		"fr": [
+			"pas de trafic",
+			"pas cité",
+			"mails en spam",
+			"site lent",
+			"vendre plus",
+			"visibilité"
+		],
+		"it": [
+			"senza traffico",
+			"non citato",
+			"email in spam",
+			"sito lento",
+			"vendere di più"
+		]
+	},
+	"help": {
+		"en": [
+			"any tool",
+			"who do you use",
+			"recommend",
+			"recommendation",
+			"looking for",
+			"need help",
+			"can anyone",
+			"how do you",
+			"checklist",
+			"audit",
+			"second pair of eyes",
+			"freelancer for",
+			"agency for",
+			"what should i improve"
+		],
+		"es": ["recomiendan", "alguna herramienta", "necesito ayuda", "auditoría", "checklist"],
+		"pt": ["recomenda", "alguma ferramenta", "preciso de ajuda", "auditoria"],
+		"de": ["empfehlung", "tool gesucht", "hilfe", "audit"],
+		"fr": ["recommandation", "outil", "aide", "audit"],
+		"it": ["consiglio", "strumento", "aiuto", "audit"]
+	},
+	"queries": {
+		"hound-geo-ghost": [
+			"ChatGPT doesn't mention",
+			"Perplexity doesn't cite",
+			"AI Overviews traffic drop",
+			"llms.txt",
+			"GEO optimization",
+			"not showing up in ChatGPT"
+		],
+		"hound-deliverability-bleed": [
+			"emails going to spam",
+			"DMARC",
+			"SPF DKIM",
+			"cold email deliverability",
+			"outbound landing in spam"
+		],
+		"hound-hunger-visibility": [
+			"how to get more traffic",
+			"how to sell more online",
+			"site not ranking",
+			"get more leads from website",
+			"why is my competitor ranking"
+		],
+		"hound-perf-bounce": [
+			"Core Web Vitals fail",
+			"LCP too slow",
+			"site is slow mobile",
+			"bounce rate page speed"
+		],
+		"hound-a11y-risk": [
+			"WCAG audit",
+			"accessibility complaint website",
+			"ADA website",
+			"screen reader form labels"
+		],
+		"hound-headers-trust": [
+			"missing CSP header",
+			"security questionnaire headers",
+			"HSTS not set",
+			"security headers SaaS"
+		],
+		"hound-seo-meta-share": [
+			"impressions no clicks",
+			"weak meta titles",
+			"LinkedIn preview wrong",
+			"Search Console CTR drop"
+		],
+		"hound-agency-ci": [
+			"agency client site checklist",
+			"automate lighthouse CI",
+			"pre-launch QA clients",
+			"MCP preview URL"
+		],
+		"hound-watch-regress": [
+			"Search Console coverage drop",
+			"rankings dropped after deploy",
+			"how to measure SEO fix"
+		],
+		"hound-linkedin-intent": []
+	},
+	"rss": [
+		{ "id": "sej-seo", "url": "https://www.searchenginejournal.com/category/seo/feed/", "hounds": ["hound-seo-meta-share", "hound-hunger-visibility"] },
+		{ "id": "ahrefs", "url": "https://ahrefs.com/blog/feed/", "hounds": ["hound-seo-meta-share", "hound-hunger-visibility"] },
+		{ "id": "ipullrank", "url": "https://ipullrank.com/feed", "hounds": ["hound-geo-ghost"] },
+		{ "id": "webaim", "url": "https://webaim.org/blog/feed", "hounds": ["hound-a11y-risk"] },
+		{ "id": "web-dev", "url": "https://web.dev/static/blog/feed.xml", "hounds": ["hound-perf-bounce"] },
+		{ "id": "debugbear", "url": "https://www.debugbear.com/blog/rss.xml", "hounds": ["hound-perf-bounce"] }
+	],
+	"authorityBoost": ["founder", "ceo", "head of", "vp ", "director", "agency owner", "indie hacker"]
+}
