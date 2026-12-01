@@ -1,0 +1,182 @@
+{
+	"at": "2026-12-01T17:22:19.797Z",
+	"date": "2026-12-01",
+	"ticket": 4581,
+	"humanGate": true,
+	"noAutoSend": true,
+	"count": 4,
+	"linkedin": [
+		{
+			"scout_id": "hound-linkedin-intent",
+			"platform": "linkedin",
+			"kind": "boolean_search",
+			"query": "(\"more leads\" OR \"pipeline\") AND (\"website\" OR \"landing page\") AND (\"conversion\" OR \"traffic\") AND (\"help\" OR \"audit\" OR \"advice\")",
+			"note": "Mac agent / Premium search — human-gated connects only",
+			"order": 1
+		},
+		{
+			"scout_id": "hound-linkedin-intent",
+			"platform": "linkedin",
+			"kind": "boolean_search",
+			"query": "(\"organic traffic\" OR \"SEO\") AND (\"dropped\" OR \"flat\" OR \"stalled\") AND (\"Search Console\" OR \"rankings\")",
+			"note": "Mac agent / Premium search — human-gated connects only",
+			"order": 2
+		},
+		{
+			"scout_id": "hound-linkedin-intent",
+			"platform": "linkedin",
+			"kind": "boolean_search",
+			"query": "(\"ChatGPT\" OR \"Perplexity\" OR \"AI search\") AND (\"cite\" OR \"mention\" OR \"recommended\") AND (\"brand\" OR \"competitors\")",
+			"note": "Mac agent / Premium search — human-gated connects only",
+			"order": 3
+		},
+		{
+			"scout_id": "hound-linkedin-intent",
+			"platform": "linkedin",
+			"kind": "boolean_search",
+			"query": "(\"emails going to spam\" OR \"deliverability\") AND (\"SPF\" OR \"DKIM\" OR \"DMARC\")",
+			"note": "Mac agent / Premium search — human-gated connects only",
+			"order": 4
+		},
+		{
+			"scout_id": "hound-linkedin-intent",
+			"platform": "linkedin",
+			"kind": "boolean_search",
+			"query": "(\"site is slow\" OR \"Core Web Vitals\" OR \"page speed\") AND (\"bounce rate\" OR \"mobile\")",
+			"note": "Mac agent / Premium search — human-gated connects only",
+			"order": 5
+		},
+		{
+			"scout_id": "hound-linkedin-intent",
+			"platform": "linkedin",
+			"kind": "boolean_search",
+			"query": "(\"accessibility\" OR \"WCAG\" OR \"ADA\") AND (\"compliance\" OR \"audit\" OR \"website\")",
+			"note": "Mac agent / Premium search — human-gated connects only",
+			"order": 6
+		},
+		{
+			"scout_id": "hound-linkedin-intent",
+			"platform": "linkedin",
+			"kind": "boolean_search",
+			"query": "(\"redirect\" OR \"HTTPS\" OR \"SSL\" OR \"migration\") AND (\"broken\" OR \"404\" OR \"canonical\")",
+			"note": "Mac agent / Premium search — human-gated connects only",
+			"order": 7
+		},
+		{
+			"scout_id": "hound-linkedin-intent",
+			"platform": "linkedin",
+			"kind": "boolean_search",
+			"query": "(\"security headers\" OR \"CSP\") AND (\"SaaS\" OR \"web app\")",
+			"note": "Mac agent / Premium search — human-gated connects only",
+			"order": 8
+		},
+		{
+			"scout_id": "hound-linkedin-intent",
+			"platform": "linkedin",
+			"kind": "boolean_search",
+			"query": "(\"MCP\" OR \"Model Context Protocol\") AND (\"agent\" OR \"tooling\")",
+			"note": "Mac agent / Premium search — human-gated connects only",
+			"order": 9
+		},
+		{
+			"scout_id": "hound-linkedin-intent",
+			"platform": "linkedin",
+			"kind": "boolean_search",
+			"query": "(\"agency\" OR \"client sites\") AND (\"QA\" OR \"checklist\" OR \"launch\")",
+			"note": "Mac agent / Premium search — human-gated connects only",
+			"order": 10
+		}
+	],
+	"items": [
+		{
+			"key": "ef842d6555bae83b97fb",
+			"scout_id": "hound-geo-ghost",
+			"platform": "reddit",
+			"thread_url": "https://www.reddit.com/r/aeo/comments/1w8n72k/how_can_i_get_my_company_mentioned_in_chatgpt/",
+			"author_handle": "aeo-asker",
+			"intent_heat_score": 73,
+			"suggested_sku": "geo_llms",
+			"suggested_seed_id": "seed_03",
+			"title": "How can I get my company mentioned in ChatGPT answers and AI overviews?",
+			"drafted_reply_en": "",
+			"distress_quotes": [
+				"chatgpt doesn't",
+				"doesn't mention",
+				"mentioned in chatgpt",
+				"ai overview"
+			],
+			"signal_tags": [
+				"distress",
+				"geo",
+				"foreign-seed"
+			]
+		},
+		{
+			"key": "f95287a2d496f75c1fcb",
+			"scout_id": "hound-deliverability-bleed",
+			"platform": "reddit",
+			"thread_url": "https://www.reddit.com/r/SaaS/comments/1r75dwv/how_to_improve_my_email_deliverability/",
+			"author_handle": "saas-mail",
+			"intent_heat_score": 64,
+			"suggested_sku": "email_dns",
+			"suggested_seed_id": "seed_04",
+			"title": "How to improve my email deliverability??",
+			"drafted_reply_en": "",
+			"distress_quotes": [
+				"going to spam",
+				"deliverability"
+			],
+			"signal_tags": [
+				"distress",
+				"deliverability",
+				"foreign-seed"
+			]
+		},
+		{
+			"key": "1a1b78862f7ef5ce05f0",
+			"scout_id": "hound-geo-ghost",
+			"platform": "reddit",
+			"thread_url": "https://www.reddit.com/r/Brand24Official/comments/1wv2p8x/how_to_improve_your_brands_visibility_in_chatgpt/",
+			"author_handle": "brand-vis",
+			"intent_heat_score": 52,
+			"suggested_sku": "geo_llms",
+			"suggested_seed_id": "seed_03",
+			"title": "How to improve your brand's visibility in ChatGPT?",
+			"drafted_reply_en": "",
+			"distress_quotes": [
+				"visibility in chatgpt",
+				"not showing up",
+				"get more visibility",
+				"get more visibility"
+			],
+			"signal_tags": [
+				"distress",
+				"geo",
+				"foreign-seed"
+			]
+		},
+		{
+			"key": "37d0195d6c3810788ec8",
+			"scout_id": "hound-deliverability-bleed",
+			"platform": "reddit",
+			"thread_url": "https://www.reddit.com/r/coldemail/comments/1hhrk4m/how_i_warmed_up_my_email_for_free_a_stepbystep/",
+			"author_handle": "cold-warmup",
+			"intent_heat_score": 50,
+			"suggested_sku": "email_dns",
+			"suggested_seed_id": "seed_04",
+			"title": "How I Warmed Up My Email for Free",
+			"drafted_reply_en": "",
+			"distress_quotes": [
+				"deliverability"
+			],
+			"signal_tags": [
+				"distress",
+				"deliverability",
+				"foreign-seed"
+			]
+		}
+	],
+	"notes": [
+		"reddit: no OAuth (set REDDIT_CLIENT_ID/SECRET); skipped"
+	]
+}

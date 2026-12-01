@@ -34,7 +34,7 @@
    captioned as written, with no translation, and its UI strings come from studio.UI[lang]. Such a source can set
    tip.date, tip.times ({ network: "HH:MM" }, a calendar slot), tip.alt, tip.hold (in the hub, never queued),
    tip.pin (the calendar keeps it on its date), studio.WINDOWS, studio.hostFor(tip), studio.BATCH and studio.LANG_OFFSET.
-   A source names its social hub kind with studio.KIND or tip.kind (trick, news, advice, compare, myth, quiz, term,
+   A source names its social hub kind with studio.KIND or tip.kind (trick, news, advice, compare, myth, problem_seed, quiz, term,
    skit, series); a quiz sets tip.answer to the id of the tip that reveals it, tip.steps and tip.term are optional.
    tip.place ("Armenia, Colombia") names the one city a Local run is about, for its Threads location tag (#2716).
    --rotate writes voiced/<slug>.mp4 and voiced/<slug>.json (language, speech, TikTok and YouTube copy)

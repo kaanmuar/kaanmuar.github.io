@@ -56,6 +56,7 @@ const LANES = {
 	advice: 4,
 	compare: 4,
 	myth: 4,
+	problem_seed: 4,
 	quiz: 4,
 	skit: 5,
 	live: 5,

@@ -54,6 +54,43 @@ async function recentMetaRuns(db, limit) {
 	}
 }
 
+async function houndStub(db, needs) {
+	const link = {
+		label: 'hound-scouts.js',
+		url: 'https://github.com/' + REPO + '/blob/main/scripts/hound-scouts.js',
+		purpose: 'Inverse-funnel intent pack (#4581); human-gated queue in assets/social/hound-queue.json.',
+	};
+	if (!db) {
+		needs.push('hound: no db; using static stub.');
+		return { ok: true, queued: 0, latest: '', link, rows: [] };
+	}
+	try {
+		const snap = await db.collection('jarvis_settings').doc('scout-learn-hound').get();
+		const data = snap.exists ? snap.data() : null;
+		const stats = (data && data.lastStats) || {};
+		const queued = Number(stats.queued) || 0;
+		return {
+			ok: true,
+			queued,
+			latest: (data && data.at) || '',
+			at: (data && data.at) || '',
+			link,
+			rows: [
+				{
+					id: 'hound-last',
+					label: queued + ' queued / ' + (Number(stats.hits) || 0) + ' hits',
+					note: 'topHeat ' + (Number(stats.topHeat) || 0),
+					status: 'review',
+					url: 'https://github.com/' + REPO + '/blob/main/assets/social/hound-queue.json',
+				},
+			],
+		};
+	} catch (error) {
+		needs.push('hound: ' + clean(error));
+		return { ok: false, queued: null, latest: '', link, rows: [], error: clean(error) };
+	}
+}
+
 async function trendingStub(db, needs) {
 	const link = {
 		label: 'scout-trending-drafts.js',
@@ -122,6 +159,7 @@ async function source(ctx) {
 	}
 
 	const trending = await trendingStub(ctx.db, needs);
+	const hound = await houndStub(ctx.db, needs);
 	const runs = await recentMetaRuns(ctx.db, 8);
 	const candidateList = tools && Array.isArray(tools.candidates) ? tools.candidates : [];
 	const toolRows = candidateList.length
@@ -160,12 +198,20 @@ async function source(ctx) {
 			ok: trending.ok !== false,
 			status: trending.ok === false ? 'stale' : 'ok',
 		},
+		{
+			scout: 'hound',
+			label: 'Hound pack',
+			at: hound.latest || '',
+			ok: hound.ok !== false,
+			status: hound.ok === false ? 'stale' : 'ok',
+		},
 	];
 
 	const kpis = [
 		{ label: 'Meta runs (shown)', value: runs.length },
 		{ label: 'Tool PR', value: tools && tools.run ? tools.run.pr : null },
 		{ label: 'Trending drafts', value: trending.drafts },
+		{ label: 'Hound queued', value: hound.queued },
 		{ label: 'Scout actions', value: RUN_ACTIONS.length },
 	];
 
@@ -189,6 +235,14 @@ async function source(ctx) {
 			link: trending.link || null,
 			summary: trending.link && trending.link.purpose,
 		}),
+		hound: block(hound.rows || [], {
+			ok: hound.ok !== false,
+			queued: hound.queued,
+			at: hound.latest,
+			latest: hound.latest,
+			link: hound.link || null,
+			summary: hound.link && hound.link.purpose,
+		}),
 		handoff: block([]),
 		digest: block(runs, { summary: runs.length ? 'Latest meta scout runs.' : 'No digest yet.' }),
 		runs,
@@ -199,10 +253,11 @@ async function source(ctx) {
 			{ label: 'Learn tab', url: ORIGIN + '/admin.html#stats/learn/1' },
 			{ label: 'Tool scout parent', url: 'https://github.com/' + REPO + '/issues/3828' },
 			{ label: 'Trending #3814', url: 'https://github.com/' + REPO + '/issues/3814' },
+			{ label: 'Hound #4581', url: 'https://github.com/' + REPO + '/issues/4581' },
 		]),
 		needs,
 		at: new Date(now).toISOString(),
 	};
 }
 
-module.exports = { source, RUN_ACTIONS, trendingStub };
+module.exports = { source, RUN_ACTIONS, trendingStub, houndStub };
