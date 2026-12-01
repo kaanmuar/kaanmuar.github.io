@@ -482,6 +482,7 @@ private fun UnlockSheetBody(onDismiss: () -> Unit) {
             fontFamily = FontFamily.Serif,
         )
         Text(
+            // Demo pay stub — production: DemoAuthPayMode + #4496/#4501; see docs/AUTH_PAY_DEMO.md
             text = "Pay once for this report. Full findings, PDF, share, print — StoreKit / Play Billing lands with #40.",
             color = Muted,
             fontSize = 13.sp,
