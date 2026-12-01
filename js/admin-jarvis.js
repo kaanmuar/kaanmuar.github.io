@@ -7470,7 +7470,7 @@ export function mountJarvis({
 		const g = t.gate;
 		const side = (s, k) =>
 			s[k]
-				? `<a href="${esc(s[k])}" target="_blank" rel="noopener"><img src="${esc(s[k])}" alt="${esc(s.page)}, ${k}" loading="lazy" width="320" height="200"><span>${k === 'before' ? 'Before' : 'After'}</span></a>`
+				? `<a href="${esc(s[k])}" target="_blank" rel="noopener"><img src="${esc(s[k])}" alt="${esc(s.page)}, ${k}" width="320" height="200"><span>${k === 'before' ? 'Before' : 'After'}</span></a>`
 				: `<span class="jv-shot-none">${k === 'before' ? 'New page' : 'Page removed'}</span>`;
 		const shots = g.shots
 			.map(
