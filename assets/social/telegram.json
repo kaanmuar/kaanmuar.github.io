@@ -760,6 +760,17 @@
     "checked": "2026-11-29T20:11:57.412Z"
    }
   ],
+  "auto-2026-11-29/01-u-dentology-com-mx": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "183",
+    "at": "2026-12-01T06:12:19.991Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/183",
+    "checked": "2026-12-01T06:12:25.843Z"
+   }
+  ],
   "compare-2026-11/11-cities": [
    {
     "channel": "telegram",
@@ -989,6 +1000,17 @@
     "result": "sent",
     "url": "https://t.me/qalab_live/99",
     "checked": "2026-11-18T02:53:02.518Z"
+   }
+  ],
+  "launch-2026-10/de/performance": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "182",
+    "at": "2026-12-01T06:12:18.948Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/182",
+    "checked": "2026-12-01T06:12:19.991Z"
    }
   ],
   "launch-2026-10/de/security": [

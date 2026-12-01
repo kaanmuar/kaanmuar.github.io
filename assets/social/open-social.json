@@ -2097,6 +2097,15 @@
   ],
   "auto-2026-11-29/01-u-dentology-com-mx": [
    {
+    "channel": "bluesky",
+    "profile": "qalaburlreview.bsky.social",
+    "id": "at://did:plc:m6w6neqnvwnyvuzevryyuaft/app.bsky.feed.post/3n3llo7kej52f",
+    "at": "2026-12-01T06:11:57.847Z",
+    "result": "sent",
+    "url": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3n3llo7kej52f",
+    "checked": "2026-12-01T06:12:15.972Z"
+   },
+   {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
     "id": "18099425120147579",
@@ -2780,6 +2789,17 @@
     "result": "sent",
     "url": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3n2kkhqmowy2h",
     "checked": "2026-11-18T02:52:52.853Z"
+   }
+  ],
+  "launch-2026-10/de/performance": [
+   {
+    "channel": "bluesky",
+    "profile": "qalaburlreview.bsky.social",
+    "id": "at://did:plc:m6w6neqnvwnyvuzevryyuaft/app.bsky.feed.post/3n3llnp5mjj2b",
+    "at": "2026-12-01T06:11:55.925Z",
+    "result": "sent",
+    "url": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3n3llnp5mjj2b",
+    "checked": "2026-12-01T06:11:57.846Z"
    }
   ],
   "launch-2026-10/de/security": [
