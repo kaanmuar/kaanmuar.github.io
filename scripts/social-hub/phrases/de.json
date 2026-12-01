@@ -286,6 +286,10 @@
  },
  "A valid sitemap, structured data that parses, real ⟦1⟧s, and every internal link opened answered.": "Eine gültige Sitemap, parsbare strukturierte Daten, echte ⟦1⟧-Antworten, und jeder geöffnete interne Link antwortete.",
  "A visitor ID should never travel over plain http.": "Eine Besucher-ID sollte nie über einfaches http reisen.",
+ "A webhook that runs the same public-page checks before go-live catches staging robots, wrong canonicals and header gaps early.": {
+  "text": "Ein Webhook, der die gleichen öffentlichen Seitenprüfungen vor dem Go-Live durchführt, erkennt Staging-Robots, falsche Canonicals und Header-Lücken frühzeitig.",
+  "machine": true
+ },
  "A wide gap often starts in one weak area.": "Ein großer Abstand beginnt oft in einem schwachen Bereich.",
  "A year of HSTS, framing limited to its own origin, and NewsMediaOrganization JSON-LD.": "Ein Jahr HSTS, Framing nur vom eigenen Origin und NewsMediaOrganization-JSON-LD.",
  "About a minute each, on the live site, before you announce anything.": "Etwa eine Minute pro Punkt, auf der Live-Website, bevor Sie etwas ankündigen.",
@@ -344,10 +348,26 @@
  "Add url, plus a search action if you have one, to each language's WebSite block.": "Ergänzen Sie url und, falls vorhanden, eine Suchaktion im WebSite-Block jeder Sprache.",
  "Add WebSite and Organization blocks with sameAs links to GitHub and social profiles.": "Ergänzen Sie WebSite- und Organization-Blöcke mit sameAs-Links zu GitHub und Social-Profilen.",
  "African Union titles run to ⟦1⟧ characters.": "Titel der Afrikanischen Union erreichen ⟦1⟧ Zeichen.",
+ "After a redesign or a deploy, conversions often fall before rankings do.": {
+  "text": "Nach einem Redesign oder einer Bereitstellung sinken die Conversions oft vor den Rankings.",
+  "machine": true
+ },
  "After a stricter consent policy, GA4 organic sessions fell ⟦1⟧ in four weeks while Search Console clicks rose ⟦2⟧.": "Nach einer strengeren Einwilligungsregel fielen die organischen Sitzungen in GA4 in vier Wochen um ⟦1⟧, während die Klicks in der Search Console um ⟦2⟧ stiegen.",
  "After reviewing DMARC reports, move to p=quarantine and then p=reject, so forged mail is blocked.": "Wechseln Sie nach Prüfung der DMARC-Berichte zu p=quarantine und dann p=reject, damit gefälschte Mails blockiert werden.",
  "After the score, try one real task with a screen reader:": "Erledigen Sie nach der Punktzahl eine echte Aufgabe mit einem Screenreader:",
+ "Agency pitches sound alike until you compare the same six areas on your URL and a rival’s:": {
+  "text": "Die Pitches einer Agentur klingen ähnlich, bis Sie dieselben sechs Bereiche auf Ihrer URL und denen eines Konkurrenten vergleichen:",
+  "machine": true
+ },
+ "Agency pitches sound alike until you compare the same six areas on your…": {
+  "text": "Die Pitches einer Agentur klingen ähnlich, bis Sie die gleichen sechs Bereiche auf Ihrem… vergleichen.",
+  "machine": true
+ },
  "Agent Skills that convert a WordPress site (or any live site) into a static Astro site with URL, SEO, content and pixel parity, then take it through launch.": "Agent Skills, die eine WordPress-Website (oder jede Live-Website) in eine statische Astro-Website mit URL-, SEO-, Inhalts- und Pixelparität umwandeln und sie anschließend bis zum Launch begleiten.",
+ "AI answers cite rivals but not you.": {
+  "text": "KI-Antworten zitieren Konkurrenten, aber nicht Sie.",
+  "machine": true
+ },
  "AI answers cite what they can parse.": "KI-Antworten zitieren, was sie parsen können.",
  "AI answers use it to describe you.": "KI-Antworten nutzen es, um Sie zu beschreiben.",
  "AI answers use it to name and describe you.": "KI-Antworten nutzen es, um Sie zu nennen und zu beschreiben.",
@@ -369,6 +389,10 @@
   "machine": true
  },
  "Al Jazeera marks text for voice, blocks AI.": "Al Jazeera markiert Text für Sprachausgabe, blockiert KI.",
+ "Alignment matters more than adding a third tool.": {
+  "text": "Die Ausrichtung ist wichtiger als das Hinzufügen eines dritten Werkzeugs.",
+  "machine": true
+ },
  "Alkosto's images arrive without a size.": "Die Bilder von Alkosto kommen ohne Größe.",
  "All ⟦1⟧ sites in our October ⟦2⟧ real runs load over HTTPS.": "Alle ⟦1⟧ Websites unserer echten Analysen vom Oktober ⟦2⟧ laden über HTTPS.",
  "All of October's Live Reports: ⟦1⟧": "Alle Live Reports aus dem Oktober: ⟦1⟧",
@@ -520,6 +544,14 @@
  "Both build their pages from a public design system.": "Beide bauen ihre Seiten aus einem öffentlichen Designsystem.",
  "Both score ⟦1⟧ for accessibility.": "Beide erreichen ⟦1⟧ bei der Barrierefreiheit.",
  "Both should point to one canonical.": "Beide sollten auf ein Canonical zeigen.",
+ "Bounce rate blamed on “bad traffic” is often LCP: a heavy hero image, render-blocking CSS, or third-party tags that run before the headline paints on a throttled phone.": {
+  "text": "Die Absprungrate, die auf „schlechten Traffic“ zurückgeführt wird, ist oft LCP: ein starkes Hero-Image, Rendering-blockierendes CSS oder Tags von Drittanbietern, die ausgeführt werden, bevor die Überschrift auf einem gedrosselten Telefon angezeigt wird.",
+  "machine": true
+ },
+ "Bounce rate blamed on “bad traffic” is often LCP: a heavy hero image, render-blocking CSS…": {
+  "text": "Die Absprungrate, die auf „schlechten Traffic“ zurückgeführt wird, ist oft LCP: ein schweres Hero-Image, renderblockierendes CSS …",
+  "machine": true
+ },
  "Break long JavaScript tasks into smaller pieces and yield to the browser, so taps get a fast response.": "Teilen Sie lange JavaScript-Tasks in kleinere Stücke und geben Sie an den Browser ab, damit Tippen schnell reagiert.",
  "Browsers patch it in; ⟦1⟧ and API clients refuse.": "Browser ergänzen es; ⟦1⟧ und API-Clients verweigern.",
  "Bucaramanga's home has no title tag.": "Bucaramangas Startseite hat kein title-Tag.",
@@ -920,6 +952,10 @@
  },
  "But X-Content-Type-Options is missing on all ⟦1⟧ pages analyzed, so browsers may guess file types.": "Doch X-Content-Type-Options fehlt auf allen ⟦1⟧ analysierten Seiten, also raten Browser womöglich Dateitypen.",
  "But X-Frame-Options is set to nosniff, a value meant for X-Content-Type-Options, which is missing.": "Doch X-Frame-Options steht auf nosniff, einem Wert für X-Content-Type-Options, das fehlt.",
+ "Buyers ask about WCAG before you are ready.": {
+  "text": "Käufer fragen nach WCAG, bevor Sie bereit sind.",
+  "machine": true
+ },
  "By Craig Morten, DEV: ⟦1⟧": "Von Craig Morten, DEV: ⟦1⟧",
  "By Craig Morten, DEV.": "Von Craig Morten, DEV.",
  "By default, it matches only native elements, so your tests catch a swapped for a .": "Standardmäßig erfasst sie nur native Elemente, sodass Ihre Tests merken, wenn ein gegen ein ausgetauscht wurde.",
@@ -956,9 +992,29 @@
  "Carry this forward:": "Nehmen Sie das mit:",
  "Catalonia's ⟦1⟧ blocks AI answers.": "Kataloniens ⟦1⟧ blockiert KI-Antworten.",
  "Catastro Bogotá has no descriptions.": "Catastro Bogotá hat keine Beschreibungen.",
+ "Catching a deploy that broke structured data, a soft ⟦1⟧, or a redirect chain is cheaper when alerts fire on the crawl stats you already have.": {
+  "text": "Das Abfangen einer Bereitstellung, die strukturierte Daten beschädigt hat, eines Soft-⟦1⟧ oder einer Weiterleitungskette ist günstiger, wenn Warnungen auf die Crawl-Statistiken ausgelöst werden, die Sie bereits haben.",
+  "machine": true
+ },
+ "Category summaries reward structured entity facts: who you are, what you sell, where you operate, with the same wording in HTML, JSON-LD and your public llms guidance — not only in a PDF press kit.": {
+  "text": "Kategoriezusammenfassungen belohnen strukturierte Entitätsfakten: Wer Sie sind, was Sie verkaufen, wo Sie tätig sind, mit dem gleichen Wortlaut in HTML, JSON-LD und Ihren öffentlichen Filmleitfäden – nicht nur in einer PDF-Pressemappe.",
+  "machine": true
+ },
+ "Category summaries reward structured entity facts: who you are, what you sell, where you…": {
+  "text": "Kategoriezusammenfassungen belohnen strukturierte Entitätsfakten: Wer Sie sind, was Sie verkaufen, wo Sie ...",
+  "machine": true
+ },
  "Cauca's site search has no label.": "Die Websitesuche von Cauca hat kein Label.",
  "CDB still tags a retired UA property.": "CDB taggt noch eine ausgemusterte UA-Property.",
  "CERN's pages have no description.": "Die Seiten des CERN haben keine Beschreibung.",
+ "ChatGPT, Perplexity and AI Overviews lean on pages they can quote: clear entity names, facts in plain HTML, consistent org schema, and ⟦1⟧ where you publish what may be summarized.": {
+  "text": "ChatGPT, Perplexity und AI Overviews stützen sich auf Seiten, die sie zitieren können: klare Entitätsnamen, Fakten in einfachem HTML, konsistentes Organisationsschema und ⟦1⟧ wo Sie veröffentlichen, was zusammengefasst werden kann.",
+  "machine": true
+ },
+ "ChatGPT, Perplexity and AI Overviews lean on pages they can quote: clear entity names, facts in…": {
+  "text": "ChatGPT, Perplexity und AI Overviews stützen sich auf Seiten, die sie zitieren können: klare Entitätsnamen, Fakten in…",
+  "machine": true
+ },
  "Check every error message, chart and link.": "Prüfen Sie jede Fehlermeldung, jedes Diagramm und jeden Link.",
  "Check front-end library versions against a known-flaw list on every release, and upgrade the ones that are flagged.": "Prüfen Sie bei jedem Release Frontend-Bibliotheken gegen eine Liste bekannter Schwachstellen und aktualisieren Sie die markierten.",
  "Check front-end library versions against a known-flaw list on every release, and upgrade the ones that are…": {
@@ -1009,6 +1065,10 @@
  "Checks:": "Prüfpunkte:",
  "China Wrote The First GEO Rulebook After A TV Scandal – Western SEOs Should Take Notes via ⟦1⟧, ⟦2⟧": "China schrieb nach einem TV-Skandal das erste GEO-Regelwerk – westliche SEOs sollten sich Notizen machen via ⟦1⟧, ⟦2⟧",
  "China's five-part GEO standard offers Western SEOs a practical framework for measuring AI visibility, evaluating vendors, and separating optimization from manipulation.": "Chinas fünfteiliger GEO-Standard bietet westlichen SEOs einen praxisnahen Rahmen, um KI-Sichtbarkeit zu messen, Anbieter zu bewerten und Optimierung von Manipulation zu trennen.",
+ "Choosing between stacks without side-by-side facts.": {
+  "text": "Zwischen Stapeln wählen, ohne dass Fakten nebeneinander stehen.",
+  "machine": true
+ },
  "Chrome DevTools can simulate blurred vision, reduced contrast and four kinds of colour vision deficiency, right on your own page.": "Die Chrome DevTools können verschwommenes Sehen, verringerten Kontrast und vier Arten von Farbsehschwäche direkt auf Ihrer Seite simulieren.",
  "Chrome's Barry Pollard says scores usually come out higher, most often on JavaScript-heavy sites, even when the page did not change.": "Barry Pollard von Chrome sagt, dass die Werte meist höher ausfallen, am häufigsten bei Websites mit viel JavaScript, auch wenn sich die Seite nicht geändert hat.",
  "Chromium ⟦1⟧+ aborts a preflighted cross-origin redirect whenever any route is registered (net::ERR_ABORTED)": "Chromium ⟦1⟧+ bricht einen Cross-Origin-Redirect mit Preflight ab, sobald irgendeine Route registriert ist (net::ERR_ABORTED)",
@@ -1019,6 +1079,10 @@
  "CLI, MCP server and a local web app that uses your Claude Code or Codex plan.": "CLI, MCP-Server und eine lokale Web-App, die Ihren Claude-Code- oder Codex-Plan nutzt.",
  "CLI, MCP server and a local web…": "CLI, MCP-Server und eine lokale Web…",
  "Click through the page's main task, then sort by unused bytes.": "Klicken Sie sich durch die Hauptaufgabe der Seite und sortieren Sie dann nach ungenutzten Bytes.",
+ "Client launches need QA that scales.": {
+  "text": "Kundeneinführungen erfordern eine skalierbare Qualitätssicherung.",
+  "machine": true
+ },
  "Cloud wildcards include strangers.": "Cloud-Wildcards schließen Fremde ein.",
  "Cloudflare's CSP skips ⟦1⟧ of ⟦2⟧ pages.": "Cloudflares CSP fehlt auf ⟦1⟧ von ⟦2⟧ Seiten.",
  "Code:": "Code:",
@@ -1029,6 +1093,14 @@
  "Code: # Example Co > What we do, in one sentence. ## Pages - [Pricing](⟦1⟧ - [Docs](⟦2⟧": "Code: # Example Co > Was wir tun, in einem Satz. ## Pages - [Pricing](⟦1⟧ - [Docs](⟦2⟧",
  "Code: for (const href of links) { const res = await ⟦1⟧(href); expect(⟦2⟧()).toBeLessThan(⟦3⟧); }.": "Code: for (const href of links) { const res = await ⟦1⟧(href); expect(⟦2⟧()).toBeLessThan(⟦3⟧); }.",
  "Code: gtag('event', 'generate_lead', { method: 'contact_form' });.": "Code: gtag('event', 'generate_lead', { method: 'contact_form' });.",
+ "Cold outreach and even password resets fail when SPF, DKIM and DMARC disagree with the server that actually sends.": {
+  "text": "Cold Outreach und sogar das Zurücksetzen von Passwörtern schlagen fehl, wenn SPF, DKIM und DMARC nicht mit dem Server übereinstimmen, der tatsächlich sendet.",
+  "machine": true
+ },
+ "Cold outreach and even password resets fail when SPF, DKIM and DMARC disagree with the server…": {
+  "text": "Kalte Kontaktaufnahme und sogar das Zurücksetzen von Passwörtern schlagen fehl, wenn SPF, DKIM und DMARC nicht mit dem Server übereinstimmen …",
+  "machine": true
+ },
  "Collect the links from your footer and navigation.": "Sammeln Sie die Links aus Footer und Navigation.",
  "Colombia's two largest cities and their official portals, analyzed by the same public-page review in October ⟦1⟧.": "Die zwei größten Städte Kolumbiens und ihre offiziellen Portale, im Oktober ⟦1⟧ mit derselben Prüfung öffentlicher Seiten analysiert.",
  "Colpensiones answers http with ⟦1⟧.": "Colpensiones beantwortet http mit ⟦1⟧.",
@@ -1512,6 +1584,14 @@
  "HSTS.": "HSTS.",
  "HTTP/⟦1⟧ ⟦2⟧, content-type: text/html.": "HTTP/⟦1⟧ ⟦2⟧, content-type: text/html.",
  "HTTPS encrypts the trip between the browser and the server.": "HTTPS verschlüsselt den Weg zwischen Browser und Server.",
+ "HTTPS encrypts the wire; questionnaires ask for HSTS, a content-security-policy, X-Frame-Options or frame-ancestors, and Referrer-Policy — headers many teams never set on marketing sites.": {
+  "text": "HTTPS verschlüsselt die Verbindung; In Fragebögen wird nach HSTS, einer Inhaltssicherheitsrichtlinie, X-Frame-Optionen oder Frame-Vorfahren und einer Referrer-Richtlinie gefragt – Überschriften, die viele Teams auf Marketingseiten nie festlegen.",
+  "machine": true
+ },
+ "HTTPS encrypts the wire; questionnaires ask for HSTS, a…": {
+  "text": "HTTPS verschlüsselt die Verbindung; Fragebögen fragen nach HSTS, einem…",
+  "machine": true
+ },
  "I build websites for law firms, so in September I ran ⟦1⟧ well-known US law firm homepages through...": "Ich baue Websites für Kanzleien, also jagte ich im September ⟦1⟧ Startseiten bekannter US-Kanzleien durch...",
  "I built a Markdown and raw HTML blog platform scoring ⟦1⟧ on PageSpeed": "Ich habe eine Blogplattform für Markdown und reines HTML gebaut, die ⟦1⟧ bei PageSpeed erreicht",
  "I matched ⟦1⟧ users across two Datos panels to compare how each user searched with Google and LLMs and understand how we need to track prompts differently than keywords.": "Ich habe ⟦1⟧ Nutzer über zwei Datos-Panels hinweg abgeglichen, um zu vergleichen, wie jeder einzelne mit Google und LLMs gesucht hat, und zu verstehen, inwiefern wir Prompts anders tracken müssen als Keywords.",
@@ -1551,6 +1631,10 @@
  "Image SEO in ⟦1⟧: next/image, alt text and the LCP hero it can't fix for you": "Bild-SEO in ⟦1⟧: next/image, Alt-Text und das LCP-Hero-Bild, das es nicht für Sie reparieren kann",
  "Images without dimensions, late ads and swapped fonts push content down while people read and tap.": "Bilder ohne Maße, späte Anzeigen und ausgetauschte Schriften schieben Inhalte nach unten, während Menschen lesen und tippen.",
  "IMG_2041.jpg says nothing.": "IMG_2041.jpg sagt nichts.",
+ "Impressions can fall weeks before average position moves.": {
+  "text": "Impressionen können Wochen vor der Änderung der durchschnittlichen Position sinken.",
+  "machine": true
+ },
  "In a press release we present the concept of real-time revocation that is being developed in the W3C Verifiable Credentials Barcodes specification to protect physical documents.": "In einer Pressemitteilung stellen wir das Konzept des Widerrufs in Echtzeit vor, das in der W3C-Spezifikation Verifiable Credentials Barcodes zum Schutz physischer Dokumente entwickelt wird.",
  "In April ⟦1⟧ the US Federal Trade Commission ordered one vendor to pay $⟦2⟧ million and stop claiming its tool makes any site compliant without evidence.": "Im April ⟦1⟧ verpflichtete die US-Handelsbehörde FTC einen Anbieter, ⟦2⟧ Million Dollar zu zahlen und nicht mehr ohne Belege zu behaupten, sein Tool mache jede Website konform.",
  "In my many posts about Google Tag, I&rsquo;ve often lamented the fact that while any given Google Tag is essentially a wrapper for an underlying Google Tag Manager container, for some inexplicable reason Google Tag Manager containers themselves did not have the capabilities of Google Tags ( and vice…": "In meinen vielen Beiträgen über Google Tag habe ich oft beklagt, dass jedes Google Tag zwar im Grunde ein Wrapper für einen zugrunde liegenden Google-Tag-Manager-Container ist, die Google-Tag-Manager-Container selbst aber aus unerklärlichen Gründen nicht über die Funktionen von Google Tags verfügten ( und umgekehrt…",
@@ -1687,6 +1771,10 @@
  "List the sitemap's public https URL in ⟦1⟧, then open it in a browser to check it answers.": "Nennen Sie die öffentliche https-URL der Sitemap in ⟦1⟧ und öffnen Sie sie im Browser, um zu prüfen, ob sie antwortet.",
  "List your five most visited pages from analytics and time each one.": "Listen Sie Ihre fünf meistbesuchten Seiten aus Analytics auf und messen Sie jede.",
  "LLMs are Effective UI Generators, spells out where that road may end: a model writes the entire page, including the HTML, CSS and JavaScript, from scratch for each query.": "LLMs are Effective UI Generators, zeigt, wo dieser Weg enden könnte: Ein Modell schreibt für jede Suchanfrage die gesamte Seite samt HTML, CSS und JavaScript von Grund auf neu.",
+ "LLMs summarize rivals and skip your facts.": {
+  "text": "LLMs fassen Konkurrenten zusammen und überspringen Ihre Fakten.",
+  "machine": true
+ },
  "Load each analytics tag once, from the template or a tag manager, never both.": "Laden Sie jedes Analytics-Tag einmal, aus der Vorlage oder einem Tag-Manager, nie aus beiden.",
  "Load each measurement tag once, from one place, so every visit counts once.": {
   "text": "Laden Sie jedes Mess-Tag einmal von einem Ort aus, sodass jeder Besuch einmal zählt.",
@@ -1728,6 +1816,10 @@
  "Make sure it is never lazy-loaded.": "Achten Sie darauf, dass es nie per Lazy Loading geladen wird.",
  "Make your guess.": "Geben Sie Ihren Tipp ab.",
  "Manizales' visitors wait ⟦1⟧ s to see it.": "Besucher in Manizales warten ⟦1⟧ s, bis sie etwas sehen.",
+ "Manual checklists do not survive ten client sites shipping on Fridays.": {
+  "text": "Manuelle Checklisten überstehen den Versand an zehn Kundenstandorten am Freitag nicht.",
+  "machine": true
+ },
  "Many answer engines do not run JavaScript.": "Viele Answer Engines führen kein JavaScript aus.",
  "Map CMS paths to public URLs.": "Ordnen Sie CMS-Pfade öffentlichen URLs zu.",
  "Marie Haynes looked at ⟦1⟧ months of GA4 data across ⟦2⟧ sites and found that ChatGPT sent ⟦3⟧ of the traffic Google organic did.": "Marie Haynes hat ⟦1⟧ Monate GA4-Daten von ⟦2⟧ Websites ausgewertet und festgestellt, dass ChatGPT ⟦3⟧ des Traffics lieferte, den die organische Google-Suche brachte.",
@@ -1761,6 +1853,10 @@
  "MinTIC's analytics stopped years ago.": "MinTICs Analytics steht seit Jahren still.",
  "MIT has the fastest pages, ⟦1⟧ for speed.": "Das MIT hat die schnellsten Seiten, ⟦1⟧ beim Tempo.",
  "MIT's canonical tags point to its CMS.": "Die Canonical-Tags des MIT zeigen auf sein CMS.",
+ "Mobile users leave before the hero loads.": {
+  "text": "Mobile Benutzer gehen, bevor der Held geladen wird.",
+  "machine": true
+ },
  "Money surfaces in October.": "Im Oktober taucht Geld auf.",
  "Montería's pages can't be zoomed.": "Monterías Seiten lassen sich nicht zoomen.",
  "Montevideo's canonical points to plain http.": "Montevideos Canonical zeigt auf einfaches http.",
@@ -1945,6 +2041,10 @@
  "Other updates cover ⟦1⟧ controls, bracket URLs, and JPEG XL in Google Images and Discover.": "Weitere Updates betreffen ⟦1⟧-Steuerung, Klammer-URLs und JPEG XL in Google Images und Discover.",
  "Other updates cover restaurant ordering controls, report dates and AI Mode revenue.": "Weitere Updates betreffen Bestelloptionen für Restaurants, Berichtsdaten und Umsätze über AI Mode.",
  "Our own site scored ⟦1⟧ overall, and security was the weakest area.": "Unsere eigene Website erreichte einen Gesamtwert von ⟦1⟧, und Sicherheit war der schwächste Bereich.",
+ "Outbound mail keeps landing in spam.": {
+  "text": "Ausgehende E-Mails landen immer wieder im Spam.",
+  "machine": true
+ },
  "Over ⟦1⟧ seconds?": "Über ⟦1⟧ Sekunden?",
  "Overall score ⟦1⟧ of ⟦2⟧.": "Gesamtwert ⟦1⟧ von ⟦2⟧.",
  "Overlay widgets promise WCAG compliance from a single script.": "Overlay-Widgets versprechen WCAG-Konformität mit einem einzigen Skript.",
@@ -1987,6 +2087,14 @@
  "Playwright drives a real browser, and axe-core is the open-source rule engine behind most automated...": "Playwright steuert einen echten Browser, und axe-core ist die Open-Source-Regel-Engine hinter den meisten automatisierten...",
  "Playwright request fixture.": "Playwright-Request-Fixture.",
  "Playwright v1.⟦1⟧": "Playwright v1.⟦1⟧",
+ "Plenty of visitors with flat demo bookings usually means on-page friction: slow first paint, vague hero copy, a form that errors on mobile, or trust signals buried below the fold.": {
+  "text": "Viele Besucher mit Flat-Demo-Buchungen bedeuten in der Regel Reibungen auf der Seite: langsamer First Paint, vager Hero Copy, ein Formular, das auf Mobilgeräten fehlerhaft ist, oder Vertrauenssignale, die unterhalb der Falte verborgen sind.",
+  "machine": true
+ },
+ "Plenty of visitors with flat demo bookings usually means on-page friction: slow first…": {
+  "text": "Viele Besucher mit Pauschal-Demo-Buchungen führen normalerweise zu Reibungsverlusten auf der Seite: Zuerst langsam …",
+  "machine": true
+ },
  "Point each canonical at the exact https URL you serve, with the www if you use it.": "Richten Sie jedes Canonical auf die exakte https-URL, die Sie ausliefern, mit www, falls Sie es nutzen.",
  "Point each page's canonical at itself, unless it really is a copy of another page.": {
   "text": "Richten Sie die Kanonik jeder Seite auf sich selbst, es sei denn, es handelt sich tatsächlich um eine Kopie einer anderen Seite.",
@@ -2169,6 +2277,14 @@
  "Run the lookup on your domain.": "Führen Sie die Abfrage für Ihre Domain aus.",
  "Run the same headers check on your site.": "Machen Sie denselben Header-Check auf Ihrer Website.",
  "Rust's pages name no canonical.": "Die Seiten von Rust nennen kein Canonical.",
+ "SaaS procurement questions land on keyboard traps, missing names on icons, contrast on secondary buttons, and forms without labels — not on overlay widgets.": {
+  "text": "Fragen zur SaaS-Beschaffung landen auf Tastaturfallen, fehlenden Namen auf Symbolen, Kontrast auf sekundären Schaltflächen und Formularen ohne Beschriftung – nicht auf Overlay-Widgets.",
+  "machine": true
+ },
+ "SaaS procurement questions land on keyboard traps, missing names on icons, contrast on…": {
+  "text": "Fragen zur SaaS-Beschaffung landen auf Tastaturfallen, fehlenden Namen auf Symbolen, Kontrast auf …",
+  "machine": true
+ },
  "Salud Capital's home has three canonicals.": "Die Startseite von Salud Capital hat drei Canonicals.",
  "SAMEORIGIN, on every page.": "SAMEORIGIN, auf jeder Seite.",
  "SAMEORIGIN, so other sites cannot frame your pages.": "SAMEORIGIN, damit andere Websites Ihre Seiten nicht einbetten können.",
@@ -2261,6 +2377,10 @@
   "machine": true
  },
  "Search and AI answers quote it when they introduce you.": "Suche und KI-Antworten zitieren sie, wenn sie Sie vorstellen.",
+ "Search Console drops before rankings follow.": {
+  "text": "Die Search Console fällt, bevor die Rankings folgen.",
+  "machine": true
+ },
  "Search Console's Page indexing report has fallen behind before.": "Der Bericht zur Seitenindexierung in der Search Console ist schon früher in Verzug geraten.",
  "Search Console's URL Inspection tool can fetch a live page as Google and show the rendered HTML, a screenshot, and the resources it could not load.": "Das URL-Prüftool der Search Console kann eine Live-Seite wie Google abrufen und das gerenderte HTML, einen Screenshot und die Ressourcen zeigen, die es nicht laden konnte.",
  "Search engines and screen readers both use it to understand the page.": "Suchmaschinen und Screenreader nutzen es, um die Seite zu verstehen.",
@@ -2276,6 +2396,10 @@
  "Security headers are where it trails.": "Bei den Security-Headern hinkt sie hinterher.",
  "Security is the widest gap.": "Bei der Sicherheit ist der Abstand am größten.",
  "Security made the difference.": "Die Sicherheit machte den Unterschied.",
+ "Security questionnaires want headers, not padlocks.": {
+  "text": "Sicherheitsfragebögen benötigen Kopfzeilen, keine Vorhängeschlösser.",
+  "machine": true
+ },
  "Security:": "Sicherheit:",
  "See the review flow, step by step: ⟦1⟧": "Sehen Sie den Ablauf der Prüfung Schritt für Schritt: ⟦1⟧",
  "See your page the way Googlebot does.": "Sehen Sie Ihre Seite so, wie Googlebot sie sieht.",
@@ -2356,6 +2480,10 @@
  "SEO Week Becomes Relevance, the Premier AI Search Conference, Returning April ⟦1⟧–⟦2⟧, ⟦3⟧, in New York City": "Aus SEO Week wird Relevance, die führende Konferenz zur KI-Suche, zurück vom ⟦1⟧. bis ⟦2⟧. April ⟦3⟧ in New York City",
  "SEO Week Becomes…": "Aus SEO Week wird…",
  "SEO Works found that organic delivered ⟦1⟧ times the traffic of AI assistants and roughly ⟦2⟧ […] The post AI Search Is Not a Distraction, It’s a Branding Channel appeared first on…": "SEO Works stellte fest, dass organischer Traffic das ⟦1⟧-Fache der KI-Assistenten lieferte und etwa ⟦2⟧ […] Der Beitrag KI-Suche ist keine Ablenkung, sondern ein Branding-Kanal erschien zuerst auf…",
+ "SEO, GEO, analytics, security, accessibility and speed on public pages — not slide decks.": {
+  "text": "SEO, GEO, Analysen, Sicherheit, Zugänglichkeit und Geschwindigkeit auf öffentlichen Seiten – nicht auf Folien.",
+  "machine": true
+ },
  "Serve ⟦1⟧ from the same host as the pages it lists, and name it in ⟦2⟧.": {
   "text": "Stellen Sie ⟦1⟧ vom selben Host wie die aufgelisteten Seiten bereit und benennen Sie es in ⟦2⟧.",
   "machine": true
@@ -2429,12 +2557,20 @@
  "Show HN:": "Show HN:",
  "Side note:": "Nebenbei:",
  "siketyan/xwright:": "siketyan/xwright:",
+ "Site problem card.": {
+  "text": "Site-Problemkarte.",
+  "machine": true
+ },
  "Sitemaps, Organization JSON-LD, and ⟦1⟧ open to AI answer crawlers.": "Sitemaps, Organization-JSON-LD und ⟦1⟧ offen für KI-Antwort-Crawler.",
  "Skip link: jump straight past the menu.": "Skip-Link: direkt am Menü vorbei.",
  "Skip links and screen readers use it to find the story.": "Skip-Links und Screenreader finden darüber den Inhalt.",
  "Smaller documents parse and paint sooner.": "Kleinere Dokumente werden schneller geparst und gezeichnet.",
  "Soacha's city hall sends no HSTS.": "Das Rathaus von Soacha sendet kein HSTS.",
  "Soft ⟦1⟧ (fail):": "Soft ⟦1⟧ (Fehler):",
+ "Soft preview: ⟦1⟧": {
+  "text": "Soft-Vorschau: ⟦1⟧",
+  "machine": true
+ },
  "Some AI tools read it first.": "Manche KI-Tools lesen sie zuerst.",
  "Some...": "Einige...",
  "Somewhere in your inbox right now is a proposal for “GEO.” Or “AEO.” Or “LLMO,” “AIO,” or “AI SEO.” Five names, one thing, and nobody has sat you down and explained it in language that doesn’t assume you already work in marketing.": "Irgendwo in Ihrem Posteingang liegt gerade ein Angebot für „GEO“. Oder „AEO“. Oder „LLMO“, „AIO“ oder „AI SEO“. Fünf Namen, eine Sache, und niemand hat sich mit Ihnen hingesetzt und es Ihnen in einer Sprache erklärt, die nicht voraussetzt, dass Sie bereits im Marketing arbeiten.",
@@ -2691,6 +2827,10 @@
  "The total hides where each one is strong.": "Die Summe verbirgt, wo jede stark ist.",
  "The UN home page never says its language.": "Die UN-Startseite nennt nie ihre Sprache.",
  "The usual answer was ⟦1⟧ Not Found.": "Die übliche Antwort war ⟦1⟧ Not Found.",
+ "The usual suspects are a canonical that changed, tracking that fires twice, a hero that no longer states the offer, or a form that moved behind a slow script.": {
+  "text": "Die üblichen Verdächtigen sind ein Canonical, das sich geändert hat, ein Tracking, das zweimal ausgelöst wird, ein Held, der das Angebot nicht mehr angibt, oder eine Form, die sich hinter einem langsamen Skript bewegt hat.",
+  "machine": true
+ },
  "The Verifiable Credentials Working Group has published a series of W3C Working Group Note Drafts for threat models.": "Die Verifiable Credentials Working Group hat eine Reihe von W3C Working Group Note Drafts zu Bedrohungsmodellen veröffentlicht.",
  "The World Bank:": "Die Weltbank:",
  "The zombie redirect chain: it keeps coming back.": "Die Zombie-Weiterleitungskette: Sie kommt immer wieder.",
@@ -2709,6 +2849,10 @@
  "They bring readers to your pages.": "Sie bringen Leser auf Ihre Seiten.",
  "They do help catch errors, such as a wrong EN ⟦1⟧ ⟦2⟧ clause or not evaluated in place of not applicable, and make the wording clearer.": "Sie helfen aber, Fehler zu finden, etwa eine falsche Klausel der EN ⟦1⟧ ⟦2⟧ oder not evaluated statt not applicable, und den Text klarer zu machen.",
  "They recommend server-side redirects over JavaScript or meta refresh.": "Sie empfehlen serverseitige Weiterleitungen statt JavaScript oder Meta-Refresh.",
+ "Thirty minutes, five fixes max.": {
+  "text": "30 Minuten, maximal fünf Fixes.",
+  "machine": true
+ },
  "This Astro tutorial shows how to build an interactive blog using file-based routing, build-time and live content collections, and the islands architecture.": "Dieses Astro-Tutorial zeigt, wie Sie einen interaktiven Blog mit dateibasiertem Routing, Build-Time- und Live-Content-Collections sowie der Islands-Architektur erstellen.",
  "This Axe-core release also speeds up scans, makes fix instructions clearer, and begins support for EN ⟦1⟧ ⟦2⟧ v4.⟦3⟧, the pending update to the European Union’s (EU) harmonized standard for accessibility requirements.": "Dieses Axe-core-Release beschleunigt außerdem Scans, macht Anleitungen zur Behebung klarer und beginnt mit der Unterstützung von EN ⟦1⟧ ⟦2⟧ v4.⟦3⟧, dem anstehenden Update der harmonisierten Norm der Europäischen Union (EU) für Barrierefreiheitsanforderungen.",
  "This builds on our long history of providing website owners with clear controls, including through…": "Das knüpft an unsere lange Tradition an, Websitebetreibern klare Kontrollmöglichkeiten zu bieten, unter anderem durch…",
@@ -2743,6 +2887,14 @@
  "TLS.": "TLS.",
  "Today, we're announcing our plans to support a shared AI training control in ⟦1⟧.": "Heute kündigen wir an, dass wir eine gemeinsame KI-Trainingssteuerung in ⟦1⟧ unterstützen werden.",
  "Tolima's ⟦1⟧ shuts out AI answers.": "Tolimas ⟦1⟧ sperrt KI-Antworten aus.",
+ "Top-of-funnel is fine but demos stalled.": {
+  "text": "Top-of-Funnel ist in Ordnung, aber die Demos sind ins Stocken geraten.",
+  "machine": true
+ },
+ "Traffic is flat and conversions slipped.": {
+  "text": "Der Traffic ist flach und die Conversions sind zurückgegangen.",
+  "machine": true
+ },
  "Training bots and answer bots are separate user-agents, so each can get its own rule.": "Trainings-Bots und Antwort-Bots sind getrennte User-Agents, also kann jeder eine eigene Regel bekommen.",
  "Transcaribe reorders the keyboard path.": "Transcaribe bringt die Tastaturreihenfolge durcheinander.",
  "Translate the title and description too, so each language version names itself.": "Übersetzen Sie auch Titel und Beschreibung, damit sich jede Sprachversion selbst benennt.",
@@ -2894,6 +3046,14 @@
  "What Ziff Davis’ Jonathan Berthold Tests First appeared first on Search Engine Journal .": "Was Jonathan Berthold von Ziff Davis zuerst testet erschien zuerst auf Search Engine Journal .",
  "When an image has no width and height, the page jumps as it loads.": "Hat ein Bild weder width noch height, springt die Seite beim Laden.",
  "When the same content answers at several addresses, ranking signals split between them.": "Antwortet derselbe Inhalt unter mehreren Adressen, verteilen sich die Ranking-Signale auf sie.",
+ "When time is short, teams win by fixing what changes outcomes: broken canonicals, noindex left from staging, mixed content, a missing H1, and analytics firing before consent.": {
+  "text": "Wenn die Zeit knapp ist, gewinnen Teams, indem sie beheben, was die Ergebnisse verändert: fehlerhafte Canonicals, kein Index mehr vom Staging, gemischte Inhalte, ein fehlendes H1 und Analysen, die vor der Zustimmung ausgelöst werden.",
+  "machine": true
+ },
+ "When time is short, teams win by fixing what changes outcomes: broken canonicals, noindex left from…": {
+  "text": "Wenn die Zeit knapp ist, gewinnen die Teams, indem sie das reparieren, was die Ergebnisse verändert: kaputte Canonicals, kein Index übrig von …",
+  "machine": true
+ },
  "When you use ARIA roles, nest them the way the role requires.": {
   "text": "Wenn Sie ARIA-Rollen verwenden, verschachteln Sie diese so, wie es die Rolle erfordert.",
   "machine": true
@@ -2916,6 +3076,22 @@
  },
  "When you use ARIA roles, nest them…": {
   "text": "Wenn Sie ARIA-Rollen verwenden, verschachteln Sie diese ...",
+  "machine": true
+ },
+ "When you want to see what the public page actually shows, drop a URL for a soft preview — no account needed.": {
+  "text": "Wenn Sie sehen möchten, was auf der öffentlichen Seite tatsächlich angezeigt wird, fügen Sie eine URL für eine Soft-Vorschau ein – es ist kein Konto erforderlich.",
+  "machine": true
+ },
+ "When you want to see what…": {
+  "text": "Wenn Sie sehen möchten, was…",
+  "machine": true
+ },
+ "When you want to see…": {
+  "text": "Wenn Sie sehen möchten ...",
+  "machine": true
+ },
+ "When you…": {
+  "text": "Wenn Sie…",
   "machine": true
  },
  "Whether captions come from an automatic tool or a professional service, this article explains why evaluating the finished viewing experience is essential for people who rely on captions.": "Ob Untertitel von einem automatischen Tool oder einem professionellen Dienst stammen, dieser Artikel erklärt, warum die Bewertung des fertigen Seherlebnisses für Menschen, die auf Untertitel angewiesen sind, unerlässlich ist.",

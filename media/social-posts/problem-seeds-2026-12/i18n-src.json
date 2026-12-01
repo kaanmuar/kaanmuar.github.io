@@ -13,7 +13,7 @@
  },
  "clips": {
   "seed-01-traffic-flat": {
-   "lang": "en",
+   "lang": "fr",
    "strings": {
     "action": "When you want to see what the public page actually shows, drop a URL for a soft preview — no account needed.",
     "visual.items.0.0": "Canonical and redirects",
@@ -35,11 +35,11 @@
     "poll_options.2": "Site speed",
     "poll_options.3": "Tracking or redirects",
     "cat.label": "Analytics",
-    "cap.youtube": "After a redesign or a deploy, conversions often fall before rankings do. The usual suspects are a canonical that changed, tracking that fires twice, a hero that no longer states the offer, or a form that moved behind a slow script.\n\nTakeaway: When you want to see what the public page actually shows, drop a URL for a soft preview — no account needed.\n\nOne more fact: Search Console can still show steady impressions while click-through drops — two different signals, both worth checking on the live page.\n\nSoft preview: https://carlosandmunoz.com/qa-review.html?utm_source=youtube&utm_medium=social&utm_campaign=problem-seeds-2026-12&utm_content=seed-01-traffic-flat&utm_term=full_report\n\nSite problem · QA-lab URL Review\n\n#WebAnalytics #QA #Conversion #SEO #LearnOnYouTube #TechTips #DigitalAnalytics #SDET #Analytics #TechnicalSEO #SoftwareTesting #QAlab"
+    "cap.youtube": "After a redesign or a deploy, conversions often fall before rankings do. The usual suspects are a canonical that changed, tracking that fires twice, a hero that no longer states the offer, or a form that moved behind a slow script.\n\nTakeaway: When you want to see what the public page actually shows, drop a URL for a soft preview — no account needed.\n\nOne more fact: Search Console can still show steady impressions while click-through drops — two different signals, both worth checking on the live page.\n\nSoft preview: https://carlosandmunoz.com/qa-review.html?utm_source=youtube&utm_medium=social&utm_campaign=problem-seeds-2026-12&utm_content=seed-01-traffic-flat&utm_term=full_report\n\nSite problem · QA-lab URL Review\n\n#WebAnalytics #DevOps #Automation #QA #Conversion #SEO #LearnOnYouTube #TechTips #DigitalAnalytics #SDET #Analytics #QAlab"
    }
   },
   "seed-03-geo-citations": {
-   "lang": "es",
+   "lang": "it",
    "strings": {
     "action": "When you want to see what the public page actually shows, drop a URL for a soft preview — no account needed.",
     "visual.items.0.0": "View source",
@@ -57,11 +57,11 @@
     "body": "ChatGPT, Perplexity and AI Overviews lean on pages they can quote: clear entity names, facts in plain HTML, consistent org schema, and llms.txt where you publish what may be summarized.",
     "more": "A page that only renders key facts after JavaScript may never enter the corpus models read on the first crawl.",
     "cat.label": "GEO · AI search",
-    "cap.youtube": "ChatGPT, Perplexity and AI Overviews lean on pages they can quote: clear entity names, facts in plain HTML, consistent org schema, and llms.txt where you publish what may be summarized.\n\nApply this: When you want to see what the public page actually shows, drop a URL for a soft preview — no account needed.\n\nSide note: A page that only renders key facts after JavaScript may never enter the corpus models read on the first crawl.\n\nSoft preview: https://carlosandmunoz.com/qa-review.html?utm_source=youtube&utm_medium=social&utm_campaign=problem-seeds-2026-12&utm_content=seed-03-geo-citations&utm_term=geo\n\nSite problem · QA-lab URL Review\n\n#GEO #QA #AISearch #SEO #LearnOnYouTube #TechTips #TestAutomation #TechnicalSEO #Testing #GenerativeEngineOptimization #SEOTips #QAlab"
+    "cap.youtube": "ChatGPT, Perplexity and AI Overviews lean on pages they can quote: clear entity names, facts in plain HTML, consistent org schema, and llms.txt where you publish what may be summarized.\n\nApply this: When you want to see what the public page actually shows, drop a URL for a soft preview — no account needed.\n\nSide note: A page that only renders key facts after JavaScript may never enter the corpus models read on the first crawl.\n\nSoft preview: https://carlosandmunoz.com/qa-review.html?utm_source=youtube&utm_medium=social&utm_campaign=problem-seeds-2026-12&utm_content=seed-03-geo-citations&utm_term=geo\n\nSite problem · QA-lab URL Review\n\n#GEO #Automation #SEO #QA #AISearch #LearnOnYouTube #TechTips #TestAutomation #TechnicalSEO #Testing #GenerativeEngineOptimization #QAlab"
    }
   },
   "seed-04-email-spam": {
-   "lang": "pt",
+   "lang": "en",
    "strings": {
     "action": "When you want to see what the public page actually shows, drop a URL for a soft preview — no account needed.",
     "visual.items.0.0": "SPF",
@@ -79,11 +79,11 @@
     "body": "Cold outreach and even password resets fail when SPF, DKIM and DMARC disagree with the server that actually sends. Alignment matters more than adding a third tool.",
     "more": "A marketing subdomain that sends without DKIM while the root has strict DMARC is a common break after a domain migration.",
     "cat.label": "Security",
-    "cap.youtube": "Cold outreach and even password resets fail when SPF, DKIM and DMARC disagree with the server that actually sends. Alignment matters more than adding a third tool.\n\nTakeaway: When you want to see what the public page actually shows, drop a URL for a soft preview — no account needed.\n\nWorth knowing: A marketing subdomain that sends without DKIM while the root has strict DMARC is a common break after a domain migration.\n\nSoft preview: https://carlosandmunoz.com/qa-review.html?utm_source=youtube&utm_medium=social&utm_campaign=problem-seeds-2026-12&utm_content=seed-04-email-spam&utm_term=email_dns\n\nSite problem · QA-lab URL Review\n\n#Email #QA #DNS #Deliverability #TechTips #WebDevelopment #AppSec #Testing #OWASP #QAEngineer #DevSecOps #QAlab"
+    "cap.youtube": "Cold outreach and even password resets fail when SPF, DKIM and DMARC disagree with the server that actually sends. Alignment matters more than adding a third tool.\n\nTakeaway: When you want to see what the public page actually shows, drop a URL for a soft preview — no account needed.\n\nWorth knowing: A marketing subdomain that sends without DKIM while the root has strict DMARC is a common break after a domain migration.\n\nSoft preview: https://carlosandmunoz.com/qa-review.html?utm_source=youtube&utm_medium=social&utm_campaign=problem-seeds-2026-12&utm_content=seed-04-email-spam&utm_term=email_dns\n\nSite problem · QA-lab URL Review\n\n#Email #SoftwareTesting #DevOps #QA #DNS #Deliverability #TechTips #WebDevelopment #AppSec #Testing #OWASP #QAlab"
    }
   },
   "seed-05-mobile-bounce": {
-   "lang": "de",
+   "lang": "es",
    "strings": {
     "action": "When you want to see what the public page actually shows, drop a URL for a soft preview — no account needed.",
     "visual.items.0.0": "LCP element",
@@ -101,11 +101,11 @@
     "body": "Bounce rate blamed on “bad traffic” is often LCP: a heavy hero image, render-blocking CSS, or third-party tags that run before the headline paints on a throttled phone.",
     "more": "Lab scores and field data diverge; CrUX is what most visitors actually feel over the last 28 days.",
     "cat.label": "Performance",
-    "cap.youtube": "Bounce rate blamed on “bad traffic” is often LCP: a heavy hero image, render-blocking CSS, or third-party tags that run before the headline paints on a throttled phone.\n\nTakeaway: When you want to see what the public page actually shows, drop a URL for a soft preview — no account needed.\n\nAlso true: Lab scores and field data diverge; CrUX is what most visitors actually feel over the last 28 days.\n\nSoft preview: https://carlosandmunoz.com/qa-review.html?utm_source=youtube&utm_medium=social&utm_campaign=problem-seeds-2026-12&utm_content=seed-05-mobile-bounce&utm_term=perf\n\nSite problem · QA-lab URL Review\n\n#WebPerformance #QA #CoreWebVitals #Mobile #LearnOnYouTube #TechTips #SiteSpeed #SDET #SoftwareTesting #QualityAssurance #PageSpeed #QAlab"
+    "cap.youtube": "Bounce rate blamed on “bad traffic” is often LCP: a heavy hero image, render-blocking CSS, or third-party tags that run before the headline paints on a throttled phone.\n\nTakeaway: When you want to see what the public page actually shows, drop a URL for a soft preview — no account needed.\n\nAlso true: Lab scores and field data diverge; CrUX is what most visitors actually feel over the last 28 days.\n\nSoft preview: https://carlosandmunoz.com/qa-review.html?utm_source=youtube&utm_medium=social&utm_campaign=problem-seeds-2026-12&utm_content=seed-05-mobile-bounce&utm_term=perf\n\nSite problem · QA-lab URL Review\n\n#WebPerformance #SoftwareTesting #QA #CoreWebVitals #Mobile #LearnOnYouTube #TechTips #SiteSpeed #SDET #QualityAssurance #PageSpeed #QAlab"
    }
   },
   "seed-06-a11y-buyers": {
-   "lang": "fr",
+   "lang": "pt",
    "strings": {
     "action": "When you want to see what the public page actually shows, drop a URL for a soft preview — no account needed.",
     "visual.items.0.0": "Keyboard",
@@ -122,11 +122,11 @@
     "body": "SaaS procurement questions land on keyboard traps, missing names on icons, contrast on secondary buttons, and forms without labels — not on overlay widgets.",
     "more": "Automated scans catch only part of WCAG; the rest shows up when someone tabs through checkout with a screen reader.",
     "cat.label": "Accessibility",
-    "cap.youtube": "SaaS procurement questions land on keyboard traps, missing names on icons, contrast on secondary buttons, and forms without labels — not on overlay widgets.\n\nWhat to change: When you want to see what the public page actually shows, drop a URL for a soft preview — no account needed.\n\nSide note: Automated scans catch only part of WCAG; the rest shows up when someone tabs through checkout with a screen reader.\n\nSoft preview: https://carlosandmunoz.com/qa-review.html?utm_source=youtube&utm_medium=social&utm_campaign=problem-seeds-2026-12&utm_content=seed-06-a11y-buyers&utm_term=a11y\n\nSite problem · QA-lab URL Review\n\n#Accessibility #QA #WCAG #SaaS #Coding #Programming #SoftwareTesting #a11y #QualityAssurance #TestAutomation #InclusiveDesign #QAlab"
+    "cap.youtube": "SaaS procurement questions land on keyboard traps, missing names on icons, contrast on secondary buttons, and forms without labels — not on overlay widgets.\n\nWhat to change: When you want to see what the public page actually shows, drop a URL for a soft preview — no account needed.\n\nSide note: Automated scans catch only part of WCAG; the rest shows up when someone tabs through checkout with a screen reader.\n\nSoft preview: https://carlosandmunoz.com/qa-review.html?utm_source=youtube&utm_medium=social&utm_campaign=problem-seeds-2026-12&utm_content=seed-06-a11y-buyers&utm_term=a11y\n\nSite problem · QA-lab URL Review\n\n#Accessibility #SoftwareTesting #DevOps #QA #WCAG #SaaS #Coding #Programming #a11y #QualityAssurance #TestAutomation #QAlab"
    }
   },
   "seed-08-security-headers": {
-   "lang": "it",
+   "lang": "de",
    "strings": {
     "action": "When you want to see what the public page actually shows, drop a URL for a soft preview — no account needed.",
     "visual.items.0.0": "Strict-Transport-Security",
@@ -144,11 +144,11 @@
     "body": "HTTPS encrypts the wire; questionnaires ask for HSTS, a content-security-policy, X-Frame-Options or frame-ancestors, and Referrer-Policy — headers many teams never set on marketing sites.",
     "more": "Missing headers rarely break the site on day one; they show up when enterprise buyers run a probe.",
     "cat.label": "Security",
-    "cap.youtube": "HTTPS encrypts the wire; questionnaires ask for HSTS, a content-security-policy, X-Frame-Options or frame-ancestors, and Referrer-Policy — headers many teams never set on marketing sites.\n\nApply this: When you want to see what the public page actually shows, drop a URL for a soft preview — no account needed.\n\nAlso true: Missing headers rarely break the site on day one; they show up when enterprise buyers run a probe.\n\nSoft preview: https://carlosandmunoz.com/qa-review.html?utm_source=youtube&utm_medium=social&utm_campaign=problem-seeds-2026-12&utm_content=seed-08-security-headers&utm_term=security_headers\n\nSite problem · QA-lab URL Review\n\n#WebSecurity #QA #HTTPS #DevOps #WebDevelopment #Coding #OWASP #QAEngineer #DevSecOps #SDET #CyberSecurity #QAlab"
+    "cap.youtube": "HTTPS encrypts the wire; questionnaires ask for HSTS, a content-security-policy, X-Frame-Options or frame-ancestors, and Referrer-Policy — headers many teams never set on marketing sites.\n\nApply this: When you want to see what the public page actually shows, drop a URL for a soft preview — no account needed.\n\nAlso true: Missing headers rarely break the site on day one; they show up when enterprise buyers run a probe.\n\nSoft preview: https://carlosandmunoz.com/qa-review.html?utm_source=youtube&utm_medium=social&utm_campaign=problem-seeds-2026-12&utm_content=seed-08-security-headers&utm_term=security_headers\n\nSite problem · QA-lab URL Review\n\n#WebSecurity #CyberSecurity #SoftwareTesting #QA #HTTPS #DevOps #WebDevelopment #Coding #OWASP #QAEngineer #DevSecOps #QAlab"
    }
   },
   "seed-09-fix-five": {
-   "lang": "en",
+   "lang": "fr",
    "strings": {
     "action": "When you want to see what the public page actually shows, drop a URL for a soft preview — no account needed.",
     "visual.items.0.0": "Indexation",
@@ -166,11 +166,11 @@
     "body": "When time is short, teams win by fixing what changes outcomes: broken canonicals, noindex left from staging, mixed content, a missing H1, and analytics firing before consent.",
     "more": "A ranked list beats another spreadsheet — if it comes from the same public pages buyers and crawlers see.",
     "cat.label": "QA",
-    "cap.youtube": "When time is short, teams win by fixing what changes outcomes: broken canonicals, noindex left from staging, mixed content, a missing H1, and analytics firing before consent.\n\nThe lesson for every team: When you want to see what the public page actually shows, drop a URL for a soft preview — no account needed.\n\nDid you know? A ranked list beats another spreadsheet — if it comes from the same public pages buyers and crawlers see.\n\nSoft preview: https://carlosandmunoz.com/qa-review.html?utm_source=youtube&utm_medium=social&utm_campaign=problem-seeds-2026-12&utm_content=seed-09-fix-five&utm_term=fix_list_5\n\nSite problem · QA-lab URL Review\n\n#QA #SEO #WebDev #Programming #LearnOnYouTube #QAEngineer #SearchConsole #SDET #ContentMarketing #WebDesign #SoftwareTesting #QAlab"
+    "cap.youtube": "When time is short, teams win by fixing what changes outcomes: broken canonicals, noindex left from staging, mixed content, a missing H1, and analytics firing before consent.\n\nThe lesson for every team: When you want to see what the public page actually shows, drop a URL for a soft preview — no account needed.\n\nDid you know? A ranked list beats another spreadsheet — if it comes from the same public pages buyers and crawlers see.\n\nSoft preview: https://carlosandmunoz.com/qa-review.html?utm_source=youtube&utm_medium=social&utm_campaign=problem-seeds-2026-12&utm_content=seed-09-fix-five&utm_term=fix_list_5\n\nSite problem · QA-lab URL Review\n\n#QA #WebDev #SoftwareTesting #SEO #Programming #LearnOnYouTube #QAEngineer #SearchConsole #SDET #ContentMarketing #WebDesign #QAlab"
    }
   },
   "seed-11-compare-agencies": {
-   "lang": "es",
+   "lang": "it",
    "strings": {
     "action": "When you want to see what the public page actually shows, drop a URL for a soft preview — no account needed.",
     "visual.items.0.0": "Same day",
@@ -188,11 +188,11 @@
     "body": "Agency pitches sound alike until you compare the same six areas on your URL and a rival’s: SEO, GEO, analytics, security, accessibility and speed on public pages — not slide decks.",
     "more": "One slow template on your domain can matter more than a competitor’s brand budget.",
     "cat.label": "SEO",
-    "cap.youtube": "Agency pitches sound alike until you compare the same six areas on your URL and a rival’s: SEO, GEO, analytics, security, accessibility and speed on public pages — not slide decks.\n\nApply this: When you want to see what the public page actually shows, drop a URL for a soft preview — no account needed.\n\nSide note: One slow template on your domain can matter more than a competitor’s brand budget.\n\nSoft preview: https://carlosandmunoz.com/qa-review.html?utm_source=youtube&utm_medium=social&utm_campaign=problem-seeds-2026-12&utm_content=seed-11-compare-agencies&utm_term=compare_9\n\nSite problem · QA-lab URL Review\n\n#SEO #QA #Competitive #WebDev #Programming #LearnOnYouTube #GoogleSearch #QAEngineer #SearchConsole #WebDesign #SDET #QAlab"
+    "cap.youtube": "Agency pitches sound alike until you compare the same six areas on your URL and a rival’s: SEO, GEO, analytics, security, accessibility and speed on public pages — not slide decks.\n\nApply this: When you want to see what the public page actually shows, drop a URL for a soft preview — no account needed.\n\nSide note: One slow template on your domain can matter more than a competitor’s brand budget.\n\nSoft preview: https://carlosandmunoz.com/qa-review.html?utm_source=youtube&utm_medium=social&utm_campaign=problem-seeds-2026-12&utm_content=seed-11-compare-agencies&utm_term=compare_9\n\nSite problem · QA-lab URL Review\n\n#SEO #WebDev #SoftwareTesting #QA #Competitive #Programming #LearnOnYouTube #GoogleSearch #QAEngineer #SearchConsole #WebDesign #QAlab"
    }
   },
   "seed-12-gsc-drops": {
-   "lang": "pt",
+   "lang": "en",
    "strings": {
     "action": "When you want to see what the public page actually shows, drop a URL for a soft preview — no account needed.",
     "visual.items.0.0": "Index coverage",
@@ -210,11 +210,11 @@
     "body": "Impressions can fall weeks before average position moves. Catching a deploy that broke structured data, a soft 404, or a redirect chain is cheaper when alerts fire on the crawl stats you already have.",
     "more": "Fixes that never get measured in GSC feel invisible even when the HTML is correct.",
     "cat.label": "SEO",
-    "cap.youtube": "Impressions can fall weeks before average position moves. Catching a deploy that broke structured data, a soft 404, or a redirect chain is cheaper when alerts fire on the crawl stats you already have.\n\nApply this: When you want to see what the public page actually shows, drop a URL for a soft preview — no account needed.\n\nWorth knowing: Fixes that never get measured in GSC feel invisible even when the HTML is correct.\n\nSoft preview: https://carlosandmunoz.com/qa-review.html?utm_source=youtube&utm_medium=social&utm_campaign=problem-seeds-2026-12&utm_content=seed-12-gsc-drops&utm_term=watch_gsc\n\nSite problem · QA-lab URL Review\n\n#SEO #QA #SearchConsole #TechnicalSEO #Programming #LearnOnYouTube #QAEngineer #ContentMarketing #SDET #SoftwareTesting #QualityAssurance #QAlab"
+    "cap.youtube": "Impressions can fall weeks before average position moves. Catching a deploy that broke structured data, a soft 404, or a redirect chain is cheaper when alerts fire on the crawl stats you already have.\n\nApply this: When you want to see what the public page actually shows, drop a URL for a soft preview — no account needed.\n\nWorth knowing: Fixes that never get measured in GSC feel invisible even when the HTML is correct.\n\nSoft preview: https://carlosandmunoz.com/qa-review.html?utm_source=youtube&utm_medium=social&utm_campaign=problem-seeds-2026-12&utm_content=seed-12-gsc-drops&utm_term=watch_gsc\n\nSite problem · QA-lab URL Review\n\n#SEO #Automation #QA #SearchConsole #TechnicalSEO #Programming #LearnOnYouTube #QAEngineer #ContentMarketing #SDET #SoftwareTesting #QAlab"
    }
   },
   "seed-13-agency-ci": {
-   "lang": "de",
+   "lang": "es",
    "strings": {
     "action": "When you want to see what the public page actually shows, drop a URL for a soft preview — no account needed.",
     "visual.items.0.0": "Pre-launch",
@@ -232,11 +232,11 @@
     "body": "Manual checklists do not survive ten client sites shipping on Fridays. A webhook that runs the same public-page checks before go-live catches staging robots, wrong canonicals and header gaps early.",
     "more": "CI that only runs unit tests never sees the noindex left on the production build artifact.",
     "cat.label": "QA",
-    "cap.youtube": "Manual checklists do not survive ten client sites shipping on Fridays. A webhook that runs the same public-page checks before go-live catches staging robots, wrong canonicals and header gaps early.\n\nLesson: When you want to see what the public page actually shows, drop a URL for a soft preview — no account needed.\n\nSide note: CI that only runs unit tests never sees the noindex left on the production build artifact.\n\nSoft preview: https://carlosandmunoz.com/qa-review.html?utm_source=youtube&utm_medium=social&utm_campaign=problem-seeds-2026-12&utm_content=seed-13-agency-ci&utm_term=agency_ci\n\nSite problem · QA-lab URL Review\n\n#QA #Agency #DevOps #Programming #LearnOnYouTube #QualityAssurance #TestAutomation #Testing #QAEngineer #SDET #SoftwareTesting #QAlab"
+    "cap.youtube": "Manual checklists do not survive ten client sites shipping on Fridays. A webhook that runs the same public-page checks before go-live catches staging robots, wrong canonicals and header gaps early.\n\nLesson: When you want to see what the public page actually shows, drop a URL for a soft preview — no account needed.\n\nSide note: CI that only runs unit tests never sees the noindex left on the production build artifact.\n\nSoft preview: https://carlosandmunoz.com/qa-review.html?utm_source=youtube&utm_medium=social&utm_campaign=problem-seeds-2026-12&utm_content=seed-13-agency-ci&utm_term=agency_ci\n\nSite problem · QA-lab URL Review\n\n#QA #DevOps #Automation #Agency #Programming #LearnOnYouTube #QualityAssurance #TestAutomation #Testing #QAEngineer #SDET #QAlab"
    }
   },
   "seed-16-demo-stall": {
-   "lang": "fr",
+   "lang": "pt",
    "strings": {
     "action": "When you want to see what the public page actually shows, drop a URL for a soft preview — no account needed.",
     "visual.items.0.0": "Speed on mobile",
@@ -258,11 +258,11 @@
     "poll_options.2": "Form & flow friction",
     "poll_options.3": "Low trust signals",
     "cat.label": "Analytics",
-    "cap.youtube": "Plenty of visitors with flat demo bookings usually means on-page friction: slow first paint, vague hero copy, a form that errors on mobile, or trust signals buried below the fold.\n\nThe lesson for every team: When you want to see what the public page actually shows, drop a URL for a soft preview — no account needed.\n\nWorth knowing: Traffic quality and conversion design are different questions; both show up on the live URL.\n\nSoft preview: https://carlosandmunoz.com/qa-review.html?utm_source=youtube&utm_medium=social&utm_campaign=problem-seeds-2026-12&utm_content=seed-16-demo-stall&utm_term=full_report\n\nSite problem · QA-lab URL Review\n\n#Conversion #QA #SaaS #WebPerformance #LearnOnYouTube #TechTips #MarTech #Lighthouse #QAEngineer #DigitalAnalytics #SiteSpeed #QAlab"
+    "cap.youtube": "Plenty of visitors with flat demo bookings usually means on-page friction: slow first paint, vague hero copy, a form that errors on mobile, or trust signals buried below the fold.\n\nThe lesson for every team: When you want to see what the public page actually shows, drop a URL for a soft preview — no account needed.\n\nWorth knowing: Traffic quality and conversion design are different questions; both show up on the live URL.\n\nSoft preview: https://carlosandmunoz.com/qa-review.html?utm_source=youtube&utm_medium=social&utm_campaign=problem-seeds-2026-12&utm_content=seed-16-demo-stall&utm_term=full_report\n\nSite problem · QA-lab URL Review\n\n#Conversion #Cloudflare #SoftwareTesting #QA #SaaS #WebPerformance #LearnOnYouTube #TechTips #MarTech #Lighthouse #QAEngineer #QAlab"
    }
   },
   "seed-17-llms-skip": {
-   "lang": "it",
+   "lang": "de",
    "strings": {
     "action": "When you want to see what the public page actually shows, drop a URL for a soft preview — no account needed.",
     "visual.items.0.0": "Organization schema",
@@ -280,7 +280,7 @@
     "body": "Category summaries reward structured entity facts: who you are, what you sell, where you operate, with the same wording in HTML, JSON-LD and your public llms guidance — not only in a PDF press kit.",
     "more": "Competitors with boring but explicit About pages often get quoted because models can cite a sentence.",
     "cat.label": "GEO · AI search",
-    "cap.youtube": "Category summaries reward structured entity facts: who you are, what you sell, where you operate, with the same wording in HTML, JSON-LD and your public llms guidance — not only in a PDF press kit.\n\nLesson: When you want to see what the public page actually shows, drop a URL for a soft preview — no account needed.\n\nAlso true: Competitors with boring but explicit About pages often get quoted because models can cite a sentence.\n\nSoft preview: https://carlosandmunoz.com/qa-review.html?utm_source=youtube&utm_medium=social&utm_campaign=problem-seeds-2026-12&utm_content=seed-17-llms-skip&utm_term=geo\n\nSite problem · QA-lab URL Review\n\n#GEO #QA #AISearch #Content #LearnOnYouTube #TechTips #TechnicalSEO #Testing #GenerativeEngineOptimization #SEOTips #QAEngineer #QAlab"
+    "cap.youtube": "Category summaries reward structured entity facts: who you are, what you sell, where you operate, with the same wording in HTML, JSON-LD and your public llms guidance — not only in a PDF press kit.\n\nLesson: When you want to see what the public page actually shows, drop a URL for a soft preview — no account needed.\n\nAlso true: Competitors with boring but explicit About pages often get quoted because models can cite a sentence.\n\nSoft preview: https://carlosandmunoz.com/qa-review.html?utm_source=youtube&utm_medium=social&utm_campaign=problem-seeds-2026-12&utm_content=seed-17-llms-skip&utm_term=geo\n\nSite problem · QA-lab URL Review\n\n#GEO #SEO #SoftwareTesting #QA #AISearch #Content #LearnOnYouTube #TechTips #TechnicalSEO #Testing #GenerativeEngineOptimization #QAlab"
    }
   }
  }
