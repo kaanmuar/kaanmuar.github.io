@@ -80,7 +80,7 @@ async function withNetwork(k, fn) {
 	}
 }
 
-function toHit(post, houndId, pack, lex, canon, now) {
+function toHit(post, houndId, pack, lex, canon, now, queryHint) {
 	const hound = (pack.hounds || []).find((h) => h.id === houndId) || { id: houndId, professions: [], sku: ['soft_preview'] };
 	const item = {
 		platform: post.network || post.platform,
@@ -89,8 +89,9 @@ function toHit(post, houndId, pack, lex, canon, now) {
 		author_handle: (post.author && (post.author.handle || post.author.name)) || '',
 		author_title: (post.author && post.author.name) || '',
 		title: post.title || clip(post.text, 120),
-		text: clip((post.title || '') + ' ' + (post.text || ''), 1200),
-		createdAt: post.createdAt || '',
+		// Reddit search cards often ship empty selftext — fold the hunt query in so distress/help lexicons still fire.
+		text: clip((post.title || '') + ' ' + (post.text || '') + ' ' + (queryHint || ''), 1200),
+		createdAt: post.createdAt || new Date(now).toISOString(),
 		score: (post.metrics && post.metrics.likes) || 0,
 		lang: post.lang || 'en',
 		professions: hound.professions,
@@ -121,7 +122,7 @@ async function huntReddit(limit, now) {
 			});
 			console.log('  →', (posts || []).length, 'posts');
 			for (const p of posts || []) {
-				const hit = toHit(p, id, pack, lex, canon, now);
+				const hit = toHit(p, id, pack, lex, canon, now, q);
 				if (hit) hits.push(hit);
 			}
 		} catch (e) {
@@ -156,7 +157,7 @@ async function huntLinkedIn(limit, now) {
 			});
 			console.log('  →', (posts || []).length, 'posts');
 			for (const p of posts || []) {
-				const hit = toHit(p, 'hound-linkedin-intent', pack, lex, canon, now);
+				const hit = toHit(p, 'hound-linkedin-intent', pack, lex, canon, now, soft);
 				if (hit) {
 					hit.signal_tags = (hit.signal_tags || []).concat(['linkedin-boolean']);
 					hit.boolean_query = q;

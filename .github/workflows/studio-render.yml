@@ -107,6 +107,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       JOB: ${{ toJSON(matrix.job) }}
       HAS_APP: ${{ secrets.QA_LAB_APP_ID != '' && secrets.QA_LAB_APP_PEM != '' }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
     steps:
       # Dispatch from a feature branch must render that ref (#4581); merges still use main.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
