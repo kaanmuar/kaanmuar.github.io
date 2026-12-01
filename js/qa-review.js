@@ -1005,18 +1005,22 @@
 			runSoftPreview(value);
 		});
 
-	// Hub / social soft-gate parity (#3533): ?url=&from=hub|social auto-runs the soft preview once.
+	// Hub / social / hound soft-gate parity (#3533, #4599): ?url=&from=hub|social|hound&lid= auto-runs once.
 	(function softFromHub() {
 		const params = new URLSearchParams(location.search);
 		const from = params.get('from');
-		if (from !== 'hub' && from !== 'social') return;
+		if (from !== 'hub' && from !== 'social' && from !== 'hound') return;
 		if (params.get('report') || params.get('live') || params.get('sample') === '1') return;
 		const value = ((stageUrl && stageUrl.value) || urlInput.value || '')
 			.trim()
 			.replace(/^https?:\/\//i, '')
 			.replace(/^\/+/, '');
 		if (!value || /\s/.test(value) || !/^[a-z0-9.-]+\.[a-z]{2,}(\/[\w./-]*)?$/i.test(value)) return;
-		if (window.SiteAnalytics) SiteAnalytics.trackEvent('qa_review_hub_soft', 'URL Review', from);
+		const lid = (params.get('lid') || '').trim();
+		if (window.SiteAnalytics) {
+			SiteAnalytics.trackEvent('qa_review_hub_soft', 'URL Review', from + (lid ? ':lid' : ''));
+			if (lid) SiteAnalytics.trackEvent('hound_preview_opened', 'Hound', lid.slice(0, 36));
+		}
 		runSoftPreview(value);
 	})();
 

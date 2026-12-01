@@ -96,6 +96,7 @@ function toHit(post, houndId, pack, lex, canon, now, queryHint) {
 		lang: post.lang || 'en',
 		professions: hound.professions,
 	};
+	const RedditScore = require('./hound-scouts/reddit-score');
 	const scored = Hound.scoreRawItems([item], hound, pack, lex, canon, now)[0];
 	if (!scored) return null;
 	// Reddit cards rarely carry profession titles; a hunt query that already matched + distress/help
@@ -107,19 +108,22 @@ function toHit(post, houndId, pack, lex, canon, now, queryHint) {
 			scored.signal_tags = (scored.signal_tags || []).concat(['query-boost']);
 		}
 	}
-	return scored;
+	// Author-role boost when the hunter folded recent activity into post.text / author_title (#4599).
+	const activity = [post.author_title, post.authorActivity, item.author_title, item.text].filter(Boolean).join(' ');
+	return RedditScore.applyAuthorBoost(scored, activity, hound);
 }
 
 async function huntReddit(limit, now) {
 	const pack = Hound.packOf();
 	const canon = Hound.canonOf();
 	const lex = Hound.lexOf();
+	// Pack-driven: every hound that lists reddit (incl. migration-switch) — no hardcoded id list (#4599).
 	const queries = [];
-	['hound-geo-ghost', 'hound-deliverability-bleed', 'hound-hunger-visibility', 'hound-perf-bounce', 'hound-a11y-risk', 'hound-seo-meta-share'].forEach(
-		(id) => {
-			((lex.queries && lex.queries[id]) || []).slice(0, 2).forEach((q) => queries.push({ id, q }));
-		}
-	);
+	(pack.hounds || [])
+		.filter((h) => (h.platforms || []).includes('reddit'))
+		.forEach((h) => {
+			((lex.queries && lex.queries[h.id]) || []).slice(0, 2).forEach((q) => queries.push({ id: h.id, q }));
+		});
 	const hits = [];
 	// One Chrome per query: Reddit's search page sometimes kills the Playwright context mid-run.
 	for (const { id, q } of queries.slice(0, Math.min(8, queries.length))) {
@@ -206,22 +210,36 @@ function mergeQueue(date, newHits, linkedinMeta) {
 	} catch {
 		/* empty */
 	}
+	const Leads = require('./hound-scouts/leads');
+	queued.forEach((h) => {
+		h.cluster_id = h.cluster_id || Leads.clusterOf(h);
+	});
+	const leadRows = Leads.upsertFromHits(queued, { by: 'hound-mac' });
+	const byKey = new Map(leadRows.map((l) => [l.key, l]));
 	const items = (prev.items || []).concat(
-		queued.map((h) => ({
-			key: h.key,
-			scout_id: h.scout_id,
-			platform: h.platform,
-			thread_url: h.thread_url,
-			author_handle: h.author_handle,
-			intent_heat_score: h.intent_heat_score,
-			suggested_sku: h.suggested_sku,
-			suggested_seed_id: h.suggested_seed_id,
-			title: h.title,
-			drafted_reply_en: '',
-			distress_quotes: h.distress_quotes || [],
-			signal_tags: h.signal_tags || [],
-			mac: true,
-		}))
+		queued.map((h) => {
+			const lead = byKey.get(h.key);
+			return {
+				key: h.key,
+				lead_id: lead ? lead.lead_id : null,
+				scout_id: h.scout_id,
+				platform: h.platform,
+				thread_url: h.thread_url,
+				author_handle: h.author_handle,
+				intent_heat_score: h.intent_heat_score,
+				suggested_sku: h.suggested_sku,
+				suggested_seed_id: h.suggested_seed_id,
+				cluster_id: h.cluster_id || (lead && lead.cluster_id) || null,
+				title: h.title,
+				drafted_reply_en: '',
+				distress_quotes: h.distress_quotes || [],
+				signal_tags: h.signal_tags || [],
+				soft_preview_url: lead ? lead.soft_preview_url : null,
+				sla_due_at: lead ? lead.sla_due_at : null,
+				state: lead ? lead.state : 'queued',
+				mac: true,
+			};
+		})
 	);
 	const doc = {
 		at: new Date().toISOString(),

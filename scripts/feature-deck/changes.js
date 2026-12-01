@@ -19,6 +19,16 @@
 
 const CHANGES = [
 	{
+		date: '2026-12-01',
+		items: [
+			{
+				face: 'seo',
+				t: 'Scout invites open a free site check',
+				d: 'A tracked invite from the growth scout can open URL Review and run the free soft preview once, so you see the same first-look gauges a visitor would without making an account.',
+			},
+		],
+	},
+	{
 		date: '2026-11-26',
 		items: [
 			{ face: 'login', t: 'Search Console on your account', d: 'On the reviews account page, signed-in owners can connect Google Search Console read-only, pick a property, and see which site is bound—when the service is enabled on that deployment.' },

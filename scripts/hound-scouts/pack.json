@@ -94,6 +94,15 @@
 			"seedIds": ["seed_12"]
 		},
 		{
+			"id": "hound-migration-switch",
+			"mission": "Catch active tool switches and competitor-mention pain (moving off X, alternative to Y).",
+			"sku": ["soft_preview", "compare_9", "fix_list_5"],
+			"professions": ["founder", "growth", "seo", "agency"],
+			"platforms": ["hn", "reddit", "rss"],
+			"cadenceHours": 6,
+			"seedIds": ["seed_01", "seed_09", "seed_11"]
+		},
+		{
 			"id": "hound-linkedin-intent",
 			"mission": "Queue LinkedIn boolean hunts for the Mac agent — profession × distress dialect, human-gated connects.",
 			"sku": ["soft_preview", "fix_list_5", "full_report_19"],

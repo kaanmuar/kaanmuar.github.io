@@ -40,6 +40,20 @@ test('a domain with no Live Report yet opens the free review with the site typed
 	assert.equal(params(out.location).get('utm_campaign'), 'outreach-new');
 });
 
+test('a hound soft-preview invite carries from=hound and lid (#4599)', async () => {
+	const { route } = await load();
+	const lid = '28acc05b-ea7d-49af-a09f-fc51a2850695';
+	const out = await route(at('/hound/' + lid + '/acme.test'));
+	assert.equal(out.status, 302);
+	assert.equal(params(out.location).get('from'), 'hound');
+	assert.equal(params(out.location).get('lid'), lid);
+	assert.equal(params(out.location).get('url'), 'acme.test');
+	assert.equal(params(out.location).get('utm_campaign'), 'hound');
+	const bare = await route(at('/es/hound/' + lid));
+	assert.equal(params(bare.location).get('lid'), lid);
+	assert.equal(params(bare.location).get('from'), 'hound');
+});
+
 test("a competitor's /sample link opens the sample report with its site typed in, under its own campaign", async () => {
 	const { route } = await load();
 	const out = await route(at('/es/www.Exito.com/sample'), { findReport: async () => ({ id: 'exito' }) });

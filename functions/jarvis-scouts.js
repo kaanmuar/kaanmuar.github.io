@@ -58,7 +58,8 @@ async function houndStub(db, needs) {
 	const link = {
 		label: 'hound-scouts.js',
 		url: 'https://github.com/' + REPO + '/blob/main/scripts/hound-scouts.js',
-		purpose: 'Inverse-funnel intent pack (#4581); human-gated queue in assets/social/hound-queue.json.',
+		purpose:
+			'Inverse-funnel loop (#4599): queue in assets/social/hound-queue.json; lead state machine in assets/social/hound-leads.json; human SLA via node scripts/hound-scouts/triage.js; soft preview URLs ?from=hound&lid=; never auto-send.',
 	};
 	if (!db) {
 		needs.push('hound: no db; using static stub.');
@@ -81,7 +82,7 @@ async function houndStub(db, needs) {
 					label: queued + ' queued / ' + (Number(stats.hits) || 0) + ' hits',
 					note: 'topHeat ' + (Number(stats.topHeat) || 0),
 					status: 'review',
-					url: 'https://github.com/' + REPO + '/blob/main/assets/social/hound-queue.json',
+					url: 'https://github.com/' + REPO + '/blob/main/assets/social/hound-leads.json',
 				},
 			],
 		};
