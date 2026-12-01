@@ -9,7 +9,7 @@ const Learn = require('../../functions/scout-learn');
 const NOW = Date.parse('2026-11-22T18:00:00Z');
 
 test('SCOUTS and ask cadences are defined', () => {
-	assert.deepEqual(Learn.SCOUTS, ['tool', 'engagement', 'field-sweep', 'trending']);
+	assert.deepEqual(Learn.SCOUTS, ['tool', 'engagement', 'field-sweep', 'trending', 'hound']);
 	for (const scout of Learn.SCOUTS) assert.ok(Learn.ASK_EVERY_MS[scout] >= 86400000);
 	assert.equal(Learn.normalizeScout('field'), 'field-sweep');
 });
