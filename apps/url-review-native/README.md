@@ -11,6 +11,8 @@ Native URL Review clients (#4505). Branch: `feat/4505-urlreview-native`.
 
 Platform-specific build and signing docs live in each subdirectory's README.
 
+**Auth + pay (demo → production):** [`docs/AUTH_PAY_DEMO.md`](docs/AUTH_PAY_DEMO.md) · session contract [`contracts/ReviewSession.kt`](contracts/ReviewSession.kt) (#4496, #4501).
+
 ## Arena sync (`scripts/sync-arena-assets.sh`)
 
 When repo-root arena files change (`js/qa-review-arena*.js`, `css/qa-review-*.css`, `assets/review-arena/v3/`, or `web/` shell/bridge), re-copy into both native bundles and commit:

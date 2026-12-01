@@ -255,6 +255,7 @@ struct ReportView: View {
             Text("Unseal all lab notes")
                 .font(.system(size: 24, weight: .regular, design: .serif))
                 .foregroundStyle(ReportTokens.text)
+            // Demo pay stub — production: DemoAuthPayMode + #4496/#4501; see docs/AUTH_PAY_DEMO.md
             Text("Pay once for this report. Full findings, PDF, share, print — StoreKit / Play Billing lands with #40.")
                 .font(.system(size: 13))
                 .foregroundStyle(ReportTokens.muted)
