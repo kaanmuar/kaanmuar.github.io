@@ -11,7 +11,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..', '..');
-const STORE = path.join(ROOT, 'assets', 'social', 'hound-leads.json');
+const STORE = process.env.HOUND_LEADS_PATH || path.join(ROOT, 'assets', 'social', 'hound-leads.json');
 const SITE = process.env.HOUND_SITE || 'https://carlosandmunoz.com';
 const SLA_HOURS = Number(process.env.HOUND_SLA_HOURS) || 4;
 
