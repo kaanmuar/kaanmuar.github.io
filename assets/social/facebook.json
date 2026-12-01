@@ -469,8 +469,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122100812853532027",
     "at": "2026-11-30T17:29:00.000Z",
-    "result": "queued",
-    "checked": "2026-11-30T05:11:46.720Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/photo.php?fbid=122100812853532027&set=a.122093419455532027&type=3",
+    "checked": "2026-12-01T01:24:26.834Z"
    }
   ],
   "auto-2026-10-26/11-u-tamiltvserial-com": [
@@ -479,8 +480,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122100812913532027",
     "at": "2026-11-30T18:53:00.000Z",
-    "result": "queued",
-    "checked": "2026-11-30T05:11:46.720Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/photo.php?fbid=122100812913532027&set=a.122093419455532027&type=3",
+    "checked": "2026-12-01T01:24:26.834Z"
    }
   ],
   "auto-2026-10-26/12-vs-taknai-com": [
@@ -739,8 +741,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122102645097532027",
     "at": "2026-11-30T17:29:00.000Z",
-    "result": "queued",
-    "checked": "2026-11-30T05:11:46.721Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/photo.php?fbid=122102645097532027&set=a.122093419455532027&type=3",
+    "checked": "2026-12-01T01:24:26.834Z"
    }
   ],
   "auto-2026-11-03/09-u-udg-mx": [
@@ -760,8 +763,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122102645193532027",
     "at": "2026-11-30T18:53:00.000Z",
-    "result": "queued",
-    "checked": "2026-11-30T05:11:46.721Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/photo.php?fbid=122102645193532027&set=a.122093419455532027&type=3",
+    "checked": "2026-12-01T01:24:26.834Z"
    }
   ],
   "auto-2026-11-03/11-vs-vivastreet-ie": [
@@ -2024,8 +2028,19 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122115756795532027",
     "at": "2026-11-30T21:40:00.000Z",
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1182563320998073/",
+    "checked": "2026-12-01T01:24:26.834Z"
+   }
+  ],
+  "auto-2026-12-01/01-u-drainageservice-ie": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1872275164191891",
+    "at": "2026-12-02T17:36:00.000Z",
     "result": "queued",
-    "checked": "2026-11-30T05:11:46.739Z"
+    "checked": "2026-12-01T01:24:35.537Z"
    }
   ],
   "battle-vs-2026-11/01-vs-seo-scorecard": [
