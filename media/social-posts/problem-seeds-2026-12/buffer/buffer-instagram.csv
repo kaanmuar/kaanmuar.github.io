@@ -1,0 +1,109 @@
+Text,Image URL,Tags,Posting Time
+"Traffic is flat and conversions slipped.
+
+After a redesign or a deploy, conversions often fall before rankings do. The usual suspects are a canonical that changed, tracking that fires twice, a hero that no longer states the offer, or a form that moved behind a slow script.
+
+Takeaway: When you want to see what the public page actually shows, drop a URL for a soft preview — no account needed.
+
+Full guide: link in bio.
+
+#WebAnalytics #Automation #QA #Conversion #QAlab","https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/01-seed-01-traffic-flat.jpg","","2026-12-02 15:45"
+"AI answers cite rivals but not you.
+
+ChatGPT, Perplexity and AI Overviews lean on pages they can quote: clear entity names, facts in plain HTML, consistent org schema, and llms.txt where you publish what may be summarized.
+
+Apply this: When you want to see what the public page actually shows, drop a URL for a soft preview — no account needed.
+
+Full guide: link in bio.
+
+#GEO #Automation #QA #AISearch #QAlab","https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/02-seed-03-geo-citations.jpg","","2026-12-03 12:45"
+"Outbound mail keeps landing in spam.
+
+Cold outreach and even password resets fail when SPF, DKIM and DMARC disagree with the server that actually sends. Alignment matters more than adding a third tool.
+
+Takeaway: When you want to see what the public page actually shows, drop a URL for a soft preview — no account needed.
+
+Full guide: link in bio.
+
+#Email #CyberSecurity #QA #DNS #QAlab","https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/03-seed-04-email-spam.jpg","","2026-12-04 14:35"
+"Mobile users leave before the hero loads.
+
+Bounce rate blamed on “bad traffic” is often LCP: a heavy hero image, render-blocking CSS, or third-party tags that run before the headline paints on a throttled phone.
+
+Takeaway: When you want to see what the public page actually shows, drop a URL for a soft preview — no account needed.
+
+The full guide is in the bio.
+
+#WebPerformance #Cloudflare #QA #CoreWebVitals #QAlab","https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/04-seed-05-mobile-bounce.jpg","","2026-12-05 12:05"
+"Buyers ask about WCAG before you are ready.
+
+SaaS procurement questions land on keyboard traps, missing names on icons, contrast on secondary buttons, and forms without labels — not on overlay widgets.
+
+What to change: When you want to see what the public page actually shows, drop a URL for a soft preview — no account needed.
+
+Guide link sits in the bio.
+
+#Accessibility #Automation #QA #WCAG #QAlab","https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/05-seed-06-a11y-buyers.jpg","","2026-12-06 15:10"
+"Security questionnaires want headers, not padlocks.
+
+HTTPS encrypts the wire; questionnaires ask for HSTS, a content-security-policy, X-Frame-Options or frame-ancestors, and Referrer-Policy — headers many teams never set on marketing sites.
+
+Apply this: When you want to see what the public page actually shows, drop a URL for a soft preview — no account needed.
+
+Step-by-step guide: link in bio.
+
+#WebSecurity #DevOps #QA #HTTPS #QAlab","https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/06-seed-08-security-headers.jpg","","2026-12-07 12:10"
+"Thirty minutes, five fixes max.
+
+When time is short, teams win by fixing what changes outcomes: broken canonicals, noindex left from staging, mixed content, a missing H1, and analytics firing before consent.
+
+The lesson for every team: When you want to see what the public page actually shows, drop a URL for a soft preview — no account needed.
+
+Step-by-step guide: link in bio.
+
+#QA #WebDev #SEO #TechTips #QAlab","https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/07-seed-09-fix-five.jpg","","2026-12-08 13:55"
+"Choosing between stacks without side-by-side facts.
+
+Agency pitches sound alike until you compare the same six areas on your URL and a rival’s: SEO, GEO, analytics, security, accessibility and speed on public pages — not slide decks.
+
+Apply this: When you want to see what the public page actually shows, drop a URL for a soft preview — no account needed.
+
+Guide: link in bio.
+
+#SEO #WebDev #QA #Competitive #QAlab","https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/08-seed-11-compare-agencies.jpg","","2026-12-09 11:55"
+"Search Console drops before rankings follow.
+
+Impressions can fall weeks before average position moves. Catching a deploy that broke structured data, a soft 404, or a redirect chain is cheaper when alerts fire on the crawl stats you already have.
+
+Apply this: When you want to see what the public page actually shows, drop a URL for a soft preview — no account needed.
+
+The full guide is in the bio.
+
+#SEO #SoftwareTesting #QA #SearchConsole #QAlab","https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/09-seed-12-gsc-drops.jpg","","2026-12-10 11:20"
+"Client launches need QA that scales.
+
+Manual checklists do not survive ten client sites shipping on Fridays. A webhook that runs the same public-page checks before go-live catches staging robots, wrong canonicals and header gaps early.
+
+Lesson: When you want to see what the public page actually shows, drop a URL for a soft preview — no account needed.
+
+Guide: link in bio.
+
+#QA #SoftwareTesting #Agency #DevOps #QAlab","https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/10-seed-13-agency-ci.jpg","","2026-12-11 11:45"
+"Top-of-funnel is fine but demos stalled.
+
+Plenty of visitors with flat demo bookings usually means on-page friction: slow first paint, vague hero copy, a form that errors on mobile, or trust signals buried below the fold.
+
+The lesson for every team: When you want to see what the public page actually shows, drop a URL for a soft preview — no account needed.
+
+Step-by-step guide: link in bio.
+
+#Conversion #SoftwareTesting #QA #SaaS #QAlab","https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/11-seed-16-demo-stall.jpg","","2026-12-12 17:30"
+"LLMs summarize rivals and skip your facts.
+
+Category summaries reward structured entity facts: who you are, what you sell, where you operate, with the same wording in HTML, JSON-LD and your public llms guidance — not only in a PDF press kit.
+
+Lesson: When you want to see what the public page actually shows, drop a URL for a soft preview — no account needed.
+
+Guide link sits in the bio.
+
+#GEO #DevOps #QA #AISearch #QAlab","https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/12-seed-17-llms-skip.jpg","","2026-12-13 15:55"
