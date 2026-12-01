@@ -96,8 +96,18 @@ function toHit(post, houndId, pack, lex, canon, now, queryHint) {
 		lang: post.lang || 'en',
 		professions: hound.professions,
 	};
-	const scored = Hound.scoreRawItems([item], hound, pack, lex, canon, now);
-	return scored[0] || null;
+	const scored = Hound.scoreRawItems([item], hound, pack, lex, canon, now)[0];
+	if (!scored) return null;
+	// Reddit cards rarely carry profession titles; a hunt query that already matched + distress/help
+	// should clear the queue floor without waiting for LinkedIn-grade bio text.
+	if (queryHint) {
+		const c = scored.components || {};
+		if ((c.distress || c.help || (scored.distress_quotes && scored.distress_quotes.length)) && scored.intent_heat_score < 50) {
+			scored.intent_heat_score = Math.min(55, scored.intent_heat_score + 12);
+			scored.signal_tags = (scored.signal_tags || []).concat(['query-boost']);
+		}
+	}
+	return scored;
 }
 
 async function huntReddit(limit, now) {
