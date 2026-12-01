@@ -240,7 +240,7 @@
     "at": "2026-11-28T23:00:28.000Z",
     "result": "sent",
     "url": "https://www.reddit.com/r/QALabLiveReports/comments/1y7z2wz/montessorieduco_67_die_lücke_alttext/",
-    "checked": "2026-11-29T22:58:15.473Z"
+    "checked": "2026-12-01T07:24:16.440Z"
    }
   ],
   "auto-2026-10-26/07-u-cgb-edu-co": [
@@ -251,7 +251,18 @@
     "at": "2026-11-29T01:30:31.000Z",
     "result": "sent",
     "url": "https://www.reddit.com/r/QALabLiveReports/comments/1y826q4/cgbeduco_55_le_point_faible_lintégration_en_iframe/",
-    "checked": "2026-11-29T22:58:15.473Z"
+    "checked": "2026-12-01T07:24:16.440Z"
+   }
+  ],
+  "auto-2026-10-26/08-u-movichhotels-com": [
+   {
+    "channel": "reddit",
+    "profile": "Reddit r/QALabLiveReports",
+    "id": "t3_1y8td05",
+    "at": "2026-11-30T00:00:28.000Z",
+    "result": "sent",
+    "url": "https://www.reddit.com/r/QALabLiveReports/comments/1y8td05/movichhotelscom_68_il_divario_misurazione/",
+    "checked": "2026-12-01T07:24:16.440Z"
    }
   ],
   "auto-2026-10-26/09-u-hotelestequendama-com-co": [
@@ -262,7 +273,29 @@
     "at": "2026-11-29T13:30:28.000Z",
     "result": "sent",
     "url": "https://www.reddit.com/r/QALabLiveReports/comments/1y8eqs2/scored_31_of_100_the_gap_form_labels/",
-    "checked": "2026-11-29T22:58:15.473Z"
+    "checked": "2026-12-01T07:24:16.440Z"
+   }
+  ],
+  "auto-2026-10-26/10-u-zizonline-com": [
+   {
+    "channel": "reddit",
+    "profile": "Reddit r/QALabLiveReports",
+    "id": "t3_1y9a7p0",
+    "at": "2026-11-30T15:00:28.000Z",
+    "result": "sent",
+    "url": "https://www.reddit.com/r/QALabLiveReports/comments/1y9a7p0/zizonlinecom_70_el_punto_débil_hsts/",
+    "checked": "2026-12-01T07:24:16.440Z"
+   }
+  ],
+  "auto-2026-10-26/11-u-tamiltvserial-com": [
+   {
+    "channel": "reddit",
+    "profile": "Reddit r/QALabLiveReports",
+    "id": "t3_1y9e5se",
+    "at": "2026-11-30T17:30:28.000Z",
+    "result": "sent",
+    "url": "https://www.reddit.com/r/QALabLiveReports/comments/1y9e5se/tamiltvserialcom_81_a_lacuna_nomes_de_botões/",
+    "checked": "2026-12-01T07:24:16.440Z"
    }
   ],
   "auto-2026-11-03/02-u-iteso-mx": [
@@ -318,6 +351,28 @@
     "result": "sent",
     "url": "https://www.reddit.com/r/QALabLiveReports/comments/1y75az1/webjuiceie_92_the_gap_text_contrast/",
     "checked": "2026-11-29T22:58:15.473Z"
+   }
+  ],
+  "auto-2026-11-03/08-u-daniladigital-com-ar": [
+   {
+    "channel": "reddit",
+    "profile": "Reddit r/QALabLiveReports",
+    "id": "t3_1y9a7pa",
+    "at": "2026-11-30T15:00:29.000Z",
+    "result": "sent",
+    "url": "https://www.reddit.com/r/QALabLiveReports/comments/1y9a7pa/daniladigitalcomar_70_the_gap_hsts/",
+    "checked": "2026-12-01T07:24:16.440Z"
+   }
+  ],
+  "auto-2026-11-03/10-vs-kabinedasnovinhas-com": [
+   {
+    "channel": "reddit",
+    "profile": "Reddit r/QALabLiveReports",
+    "id": "t3_1y9e5so",
+    "at": "2026-11-30T17:30:29.000Z",
+    "result": "sent",
+    "url": "https://www.reddit.com/r/QALabLiveReports/comments/1y9e5so/3_natürliche_konkurrenten_capetinhasblog_führt_81/",
+    "checked": "2026-12-01T07:24:16.440Z"
    }
   ],
   "auto-2026-11-04/01-u-selia-co": [
@@ -812,7 +867,7 @@
     "at": "2026-11-28T23:00:29.000Z",
     "result": "sent",
     "url": "https://www.reddit.com/r/QALabLiveReports/comments/1y7z2x7/ancastacom_51_a_lacuna_contraste_de_texto/",
-    "checked": "2026-11-29T22:58:15.473Z"
+    "checked": "2026-12-01T07:24:16.440Z"
    }
   ],
   "auto-2026-11-19/47-u-anson-ch": [
@@ -823,7 +878,18 @@
     "at": "2026-11-29T01:30:31.000Z",
     "result": "sent",
     "url": "https://www.reddit.com/r/QALabLiveReports/comments/1y826qb/ansonch_46_a_lacuna_títulos_de_página/",
-    "checked": "2026-11-29T22:58:15.473Z"
+    "checked": "2026-12-01T07:24:16.440Z"
+   }
+  ],
+  "auto-2026-11-19/53-u-ap-lk": [
+   {
+    "channel": "reddit",
+    "profile": "Reddit r/QALabLiveReports",
+    "id": "t3_1y8td0p",
+    "at": "2026-11-30T00:00:29.000Z",
+    "result": "sent",
+    "url": "https://www.reddit.com/r/QALabLiveReports/comments/1y8td0p/aplk_74_a_lacuna_tags_duplicadas/",
+    "checked": "2026-12-01T07:24:16.440Z"
    }
   ],
   "auto-2026-11-19/59-u-appacademy-io": [
@@ -834,7 +900,7 @@
     "at": "2026-11-29T13:30:29.000Z",
     "result": "sent",
     "url": "https://www.reddit.com/r/QALabLiveReports/comments/1y8eqs8/appacademyio_59_a_lacuna_links_quebrados/",
-    "checked": "2026-11-29T22:58:15.473Z"
+    "checked": "2026-12-01T07:24:16.440Z"
    }
   ],
   "auto-2026-11-20/01-u-artedentalmvd-com": [
@@ -878,7 +944,7 @@
     "at": "2026-11-28T17:30:28.000Z",
     "result": "sent",
     "url": "https://www.reddit.com/r/QALabLiveReports/comments/1y7rj62/decathloncompy_58_the_gap_form_labels/",
-    "checked": "2026-11-29T22:58:15.473Z"
+    "checked": "2026-12-01T07:24:16.440Z"
    }
   ],
   "auto-2026-11-28/01-u-denner-ch": [
@@ -889,7 +955,18 @@
     "at": "2026-11-29T19:00:29.000Z",
     "result": "sent",
     "url": "https://www.reddit.com/r/QALabLiveReports/comments/1y8mh00/dennerch_74_the_gap_alt_text/",
-    "checked": "2026-11-29T22:58:15.473Z"
+    "checked": "2026-12-01T07:24:16.440Z"
+   }
+  ],
+  "auto-2026-11-29/01-u-dentology-com-mx": [
+   {
+    "channel": "reddit",
+    "profile": "Reddit r/QALabLiveReports",
+    "id": "t3_1y9m0he",
+    "at": "2026-11-30T22:30:28.000Z",
+    "result": "sent",
+    "url": "https://www.reddit.com/r/QALabLiveReports/comments/1y9m0he/dentologycommx_69_a_lacuna_contraste_de_texto/",
+    "checked": "2026-12-01T07:24:16.440Z"
    }
   ],
   "compare-2026-11/11-cities": [
@@ -1167,6 +1244,17 @@
     "checked": "2026-11-20T22:53:18.834Z"
    }
   ],
+  "launch-2026-10/de/performance": [
+   {
+    "channel": "reddit",
+    "profile": "Reddit r/QALabLiveReports",
+    "id": "t3_1y9i5nl",
+    "at": "2026-11-30T20:00:30.000Z",
+    "result": "sent",
+    "url": "https://www.reddit.com/r/QALabLiveReports/comments/1y9i5nl/fühlt_sich_langsam_an_ist_kein_performancebudget/",
+    "checked": "2026-12-01T07:24:16.440Z"
+   }
+  ],
   "launch-2026-10/de/security": [
    {
     "channel": "reddit",
@@ -1197,7 +1285,7 @@
     "at": "2026-11-28T15:00:29.000Z",
     "result": "sent",
     "url": "https://www.reddit.com/r/QALabLiveReports/comments/1y7o17o/se_siente_lento_no_es_un_presupuesto_de/",
-    "checked": "2026-11-29T22:58:15.473Z"
+    "checked": "2026-12-01T07:24:16.440Z"
    }
   ],
   "launch-2026-10/es/security": [
@@ -1274,7 +1362,7 @@
     "at": "2026-11-29T16:30:28.000Z",
     "result": "sent",
     "url": "https://www.reddit.com/r/QALabLiveReports/comments/1y8irow/parece_lento_não_é_um_orçamento_de_desempenho/",
-    "checked": "2026-11-29T22:58:15.473Z"
+    "checked": "2026-12-01T07:24:16.440Z"
    }
   ],
   "launch-2026-10/pt/security": [
@@ -1472,7 +1560,7 @@
     "at": "2026-11-28T16:20:29.000Z",
     "result": "sent",
     "url": "https://www.reddit.com/r/QALabLiveReports/comments/1y7pvsn/134_new_live_reports_20261127_credifuerzacom/",
-    "checked": "2026-11-29T22:58:15.473Z"
+    "checked": "2026-12-01T07:24:16.440Z"
    }
   ],
   "live/2026-11-28": [
@@ -1483,7 +1571,18 @@
     "at": "2026-11-29T16:20:28.000Z",
     "result": "sent",
     "url": "https://www.reddit.com/r/QALabLiveReports/comments/1y8iiw3/141_new_live_reports_20261128_cemlapazcom_leads/",
-    "checked": "2026-11-29T22:58:15.473Z"
+    "checked": "2026-12-01T07:24:16.440Z"
+   }
+  ],
+  "live/2026-11-29": [
+   {
+    "channel": "reddit",
+    "profile": "Reddit r/QALabLiveReports",
+    "id": "t3_1y9c9x7",
+    "at": "2026-11-30T16:20:30.000Z",
+    "result": "sent",
+    "url": "https://www.reddit.com/r/QALabLiveReports/comments/1y9c9x7/122_new_live_reports_20261129/",
+    "checked": "2026-12-01T07:24:16.440Z"
    }
   ],
   "promo-social-hub-2026-10/11-clips-pt": [
@@ -1758,7 +1857,7 @@
     "at": "2026-11-28T23:00:29.000Z",
     "result": "sent",
     "url": "https://www.reddit.com/r/QALabLiveReports/comments/1y7z2xb/le_monde_has_a_csp_that_allows_any_https/",
-    "checked": "2026-11-29T22:58:15.473Z"
+    "checked": "2026-12-01T07:24:16.440Z"
    }
   ],
   "runs-100/16-mit": [
@@ -1769,7 +1868,18 @@
     "at": "2026-11-29T01:30:31.000Z",
     "result": "sent",
     "url": "https://www.reddit.com/r/QALabLiveReports/comments/1y826qe/mits_canonical_tags_point_to_its_cms/",
-    "checked": "2026-11-29T22:58:15.473Z"
+    "checked": "2026-12-01T07:24:16.440Z"
+   }
+  ],
+  "runs-100/17-stanford": [
+   {
+    "channel": "reddit",
+    "profile": "Reddit r/QALabLiveReports",
+    "id": "t3_1y8td1d",
+    "at": "2026-11-30T00:00:29.000Z",
+    "result": "sent",
+    "url": "https://www.reddit.com/r/QALabLiveReports/comments/1y8td1d/stanfords_canonical_leads_to_a_404/",
+    "checked": "2026-12-01T07:24:16.440Z"
    }
   ],
   "runs-100/18-harvard": [
@@ -1780,7 +1890,29 @@
     "at": "2026-11-29T13:30:29.000Z",
     "result": "sent",
     "url": "https://www.reddit.com/r/QALabLiveReports/comments/1y8eqsj/any_site_can_frame_harvards_pages/",
-    "checked": "2026-11-29T22:58:15.473Z"
+    "checked": "2026-12-01T07:24:16.440Z"
+   }
+  ],
+  "runs-100/19-nodejs": [
+   {
+    "channel": "reddit",
+    "profile": "Reddit r/QALabLiveReports",
+    "id": "t3_1y9a7pg",
+    "at": "2026-11-30T15:00:29.000Z",
+    "result": "sent",
+    "url": "https://www.reddit.com/r/QALabLiveReports/comments/1y9a7pg/nodejs_has_llmstxt_its_pages_share_a_pitch/",
+    "checked": "2026-12-01T07:24:16.440Z"
+   }
+  ],
+  "runs-100/20-rust": [
+   {
+    "channel": "reddit",
+    "profile": "Reddit r/QALabLiveReports",
+    "id": "t3_1y9e5t8",
+    "at": "2026-11-30T17:30:30.000Z",
+    "result": "sent",
+    "url": "https://www.reddit.com/r/QALabLiveReports/comments/1y9e5t8/rusts_pages_name_no_canonical/",
+    "checked": "2026-12-01T07:24:16.440Z"
    }
   ],
   "runs-2026-10/01-govuk": [
@@ -2095,7 +2227,7 @@
  "members": {
   "chat": "r/QALabLiveReports",
   "members": 2,
-  "at": "2026-11-29T19:00:29.297Z",
+  "at": "2026-11-30T22:30:29.533Z",
   "history": [
    {
     "date": "2026-11-05",
@@ -2221,6 +2353,11 @@
     "date": "2026-11-29",
     "members": 2,
     "at": "2026-11-29T19:00:29.297Z"
+   },
+   {
+    "date": "2026-11-30",
+    "members": 2,
+    "at": "2026-11-30T22:30:29.533Z"
    }
   ]
  },
