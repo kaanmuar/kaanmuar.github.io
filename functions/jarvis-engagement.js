@@ -165,7 +165,7 @@ async function warnExpiring(deps) {
 			.map((k) => ((E.NETWORKS[k] || {}).name || k) + ' ' + byNet[k])
 			.join(' · ');
 		const overnight = due.some((row) => {
-			const h = E.chicagoParts(Date.parse((((row.doc.actions || {})[action] || {}).expiresAt) || '')).hour;
+			const h = E.chicagoParts(Date.parse(((row.doc.actions || {})[action] || {}).expiresAt || '')).hour;
 			return h >= 1 && h <= 8;
 		});
 		if (overnight) out.overnight = true;
@@ -184,7 +184,14 @@ async function warnExpiring(deps) {
 			}),
 			tab: 'products:engagement',
 			tag,
-			ref: 'engagement-expiry-' + action + ':' + due.map((row) => row.key).slice(0, 8).join(','),
+			ref:
+				'engagement-expiry-' +
+				action +
+				':' +
+				due
+					.map((row) => row.key)
+					.slice(0, 8)
+					.join(','),
 		}).catch(() => null);
 		for (const row of due) {
 			await row.ref.update({ ['actions.' + action + '.expiryWarnedAt']: at, updatedAt: at });
@@ -1594,9 +1601,7 @@ async function decideAll(deps, body, by) {
 		for (const d of docs) {
 			try {
 				const payload =
-					action === 'dm'
-						? { key: d.key, decision: 'approve', what: 'dm' }
-						: { key: d.key, decision: 'approve' };
+					action === 'dm' ? { key: d.key, decision: 'approve', what: 'dm' } : { key: d.key, decision: 'approve' };
 				const out = await decide(deps, payload, by);
 				results.push({ key: d.key, network: d.network, what: action, ok: true, status: out.status });
 			} catch (error) {
@@ -1612,8 +1617,7 @@ async function decideAll(deps, body, by) {
 	}
 	const approved = results.filter((r) => r.ok).length;
 	const failed = results.filter((r) => !r.ok).length;
-	const label =
-		network && network !== 'all' ? (E.NETWORKS[network] || {}).name || network : 'every network';
+	const label = network && network !== 'all' ? (E.NETWORKS[network] || {}).name || network : 'every network';
 	const kindLabel = what === 'dm' ? 'DM' : what === 'all' ? 'reply/DM' : 'field reply';
 	const message = !results.length
 		? 'No waiting ' + kindLabel + (network && network !== 'all' ? ' on ' + label : '') + '.'

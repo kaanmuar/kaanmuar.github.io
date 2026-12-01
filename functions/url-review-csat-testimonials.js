@@ -185,10 +185,7 @@ async function decide(db, { id, ids, decision, operator }) {
 		failed,
 		results,
 		message:
-			(decision === 'approved' ? 'Approved ' : 'Dismissed ') +
-			ok +
-			(failed ? ' (' + failed + ' failed)' : '') +
-			'.',
+			(decision === 'approved' ? 'Approved ' : 'Dismissed ') + ok + (failed ? ' (' + failed + ' failed)' : '') + '.',
 	};
 }
 

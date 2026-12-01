@@ -4086,11 +4086,7 @@ export function mountJarvis({
 		const Q = S.external['csat-testimonials'];
 		const ids = ((Q && Q.items) || []).map((row) => row.id).filter(Boolean);
 		if (!ids.length) return;
-		if (
-			!confirmRun(
-				(decision === 'approved' ? 'approve' : 'dismiss') + ' all ' + ids.length + ' waiting CSAT quotes'
-			)
-		)
+		if (!confirmRun((decision === 'approved' ? 'approve' : 'dismiss') + ' all ' + ids.length + ' waiting CSAT quotes'))
 			return;
 		S.pending['csat:all'] = true;
 		render();
@@ -7631,9 +7627,7 @@ export function mountJarvis({
 		if (!gated.length) return;
 		if (
 			!confirmRun(
-				'approve all ' +
-					gated.length +
-					' worker PRs at the gate (each merges once CI is green and the countdown ends)'
+				'approve all ' + gated.length + ' worker PRs at the gate (each merges once CI is green and the countdown ends)'
 			)
 		)
 			return;
@@ -8843,12 +8837,7 @@ export function mountJarvis({
 			net === 'all' ? 'every network' : ((g.networks || []).find((n) => n.network === net) || {}).name || net;
 		if (
 			!confirmRun(
-				'approve all ' +
-					list.length +
-					' waiting field ' +
-					(list.length === 1 ? 'reply' : 'replies') +
-					' on ' +
-					label
+				'approve all ' + list.length + ' waiting field ' + (list.length === 1 ? 'reply' : 'replies') + ' on ' + label
 			)
 		)
 			return;
@@ -8930,7 +8919,7 @@ export function mountJarvis({
 
 	async function otDecideAll(act) {
 		const decision = act === 'dismiss' ? 'dismiss' : 'approve';
-		const n = ((((S.external.engagement || {}).ownerTags || {}).accounts || {}).suggested) || 0;
+		const n = (((S.external.engagement || {}).ownerTags || {}).accounts || {}).suggested || 0;
 		if (!n) return;
 		if (!confirmRun((decision === 'approve' ? 'approve' : 'dismiss') + ' all ' + n + ' suggested owner-tag accounts'))
 			return;
