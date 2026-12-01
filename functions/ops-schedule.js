@@ -170,7 +170,7 @@ const JOBS = [
 		job: 'engagementScout',
 		cron: '*/30 * * * *',
 		gap: 2,
-		what: 'Meta engagement scout (#3613, #1988): cloud field read (Mastodon tag+search, Bluesky, YouTube, HN, DEV, Lobsters), report/profile/chain passes, Mac+Reddit+owner-tags+student status in one envelope; plan likes, reposts and follows within caps and push reply drafts (Jarvis > Engagement)',
+		what: 'Meta engagement scout (#3613, #1988, #4579): cloud field read (Mastodon tag+search, Bluesky, YouTube, HN, DEV, Lobsters), report/profile/chain passes, Mac+Reddit+owner-tags+student status in one envelope; plan likes, reposts and follows within caps; push reply drafts; warn before expiry (1h ahead, or previous night for 1–8am America/Chicago) (Jarvis > Engagement)',
 	},
 	{
 		job: 'engagementDailyReport',

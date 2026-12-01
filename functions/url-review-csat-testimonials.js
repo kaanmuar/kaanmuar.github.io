@@ -141,8 +141,7 @@ async function publishApproved(db, row, now) {
 	return { cv, social };
 }
 
-async function decide(db, { id, decision, operator }) {
-	if (!DECISIONS.has(decision)) throw new Error('Approve or dismiss the quote.');
+async function decideOne(db, id, decision, operator) {
 	if (!ROW_ID.test(String(id || ''))) throw new Error('Which quote?');
 	const ref = db.collection('url_review_csat_testimonials').doc(id);
 	const snap = await ref.get();
@@ -161,6 +160,36 @@ async function decide(db, { id, decision, operator }) {
 		{ merge: true }
 	);
 	return Object.assign({ id, decision, ok: true }, published || { cv: false, social: false });
+}
+
+async function decide(db, { id, ids, decision, operator }) {
+	if (!DECISIONS.has(decision)) throw new Error('Approve or dismiss the quote.');
+	const list = Array.isArray(ids) && ids.length ? ids.map(String) : id ? [String(id)] : [];
+	if (!list.length) throw new Error('Which quote?');
+	if (list.length === 1) return decideOne(db, list[0], decision, operator);
+	const results = [];
+	for (const one of list.slice(0, 50)) {
+		try {
+			results.push(await decideOne(db, one, decision, operator));
+		} catch (error) {
+			results.push({ id: one, ok: false, error: String((error && error.message) || error).slice(0, 160) });
+		}
+	}
+	const ok = results.filter((r) => r.ok).length;
+	const failed = results.length - ok;
+	return {
+		ok: failed === 0,
+		decision,
+		approved: decision === 'approved' ? ok : 0,
+		dismissed: decision === 'dismissed' ? ok : 0,
+		failed,
+		results,
+		message:
+			(decision === 'approved' ? 'Approved ' : 'Dismissed ') +
+			ok +
+			(failed ? ' (' + failed + ' failed)' : '') +
+			'.',
+	};
 }
 
 module.exports = {

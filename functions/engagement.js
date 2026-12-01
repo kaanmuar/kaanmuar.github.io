@@ -1750,6 +1750,64 @@ function gifAsk(text) {
 	return { text: (m ? t.replace(GIF_ASK, ' ') : t).trim(), gif: m ? m[1] : '' };
 }
 
+/** America/Chicago wall clock for expiry warnings (#4579). CST/CDT as observed. */
+const EXPIRY_TZ = 'America/Chicago';
+const EXPIRY_NIGHT_HOUR = 20;
+
+/** Chicago calendar parts for an instant. hour is 0–23. */
+function chicagoParts(ms) {
+	const parts = new Intl.DateTimeFormat('en-US', {
+		timeZone: EXPIRY_TZ,
+		year: 'numeric',
+		month: '2-digit',
+		day: '2-digit',
+		hour: '2-digit',
+		minute: '2-digit',
+		hourCycle: 'h23',
+	}).formatToParts(new Date(ms));
+	const n = (t) => Number((parts.find((p) => p.type === t) || {}).value);
+	return { year: n('year'), month: n('month'), day: n('day'), hour: n('hour'), minute: n('minute') };
+}
+
+/** UTC ms for a Chicago wall time (year, month 1–12, day, hour, minute). */
+function chicagoAt(year, month, day, hour, minute) {
+	let guess = Date.UTC(year, month - 1, day, hour + 6, minute || 0);
+	for (let i = 0; i < 4; i++) {
+		const p = chicagoParts(guess);
+		const want = Date.UTC(year, month - 1, day, hour, minute || 0);
+		const got = Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute);
+		guess += want - got;
+	}
+	return guess;
+}
+
+/**
+ * When Carlos should be warned that a waiting reply is about to expire (#4579).
+ * Expires 1am–8am America/Chicago → previous night at 20:00 Chicago.
+ * Otherwise (including 9am–noon) → at least one hour before expiresAt.
+ */
+function expiryWarnAt(expiresAt) {
+	const exp = typeof expiresAt === 'number' ? expiresAt : Date.parse(expiresAt);
+	if (!Number.isFinite(exp)) return 0;
+	const p = chicagoParts(exp);
+	if (p.hour >= 1 && p.hour <= 8) {
+		const midnight = chicagoAt(p.year, p.month, p.day, 0, 0);
+		const prev = chicagoParts(midnight - HOUR);
+		return chicagoAt(prev.year, prev.month, prev.day, EXPIRY_NIGHT_HOUR, 0);
+	}
+	return exp - HOUR;
+}
+
+/** True when now is past the warn time, the reply is still waiting, and no warn was stored yet. */
+function needsExpiryWarn(reply, now) {
+	const r = reply || {};
+	if (r.status !== 'waiting' || r.expiryWarnedAt) return false;
+	const exp = Date.parse(r.expiresAt || '');
+	if (!Number.isFinite(exp) || exp <= now) return false;
+	const warn = expiryWarnAt(exp);
+	return warn > 0 && now >= warn;
+}
+
 /** A decision on a waiting reply: the reply's next state and the daily counters it moves. Throws when it cannot. */
 function decideReply(doc, decision, text, by, now) {
 	const r = ((doc || {}).actions || {}).reply;
@@ -1852,4 +1910,10 @@ module.exports = {
 	bogotaDay,
 	GIF_NETS,
 	gifAsk,
+	EXPIRY_TZ,
+	EXPIRY_NIGHT_HOUR,
+	chicagoParts,
+	chicagoAt,
+	expiryWarnAt,
+	needsExpiryWarn,
 };

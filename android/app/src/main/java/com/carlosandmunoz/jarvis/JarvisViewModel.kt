@@ -576,6 +576,29 @@ class JarvisViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    fun decideSocialAll(decision: String) {
+        val key = "social:all"
+        _state.update { it.copy(running = it.running + key) }
+        keep("Saving every social decision") {
+            runCatching {
+                if (fixture == null) api.call("social-decide-all", _state.value.days, mapOf("decision" to JsonPrimitive(decision)))
+                else JsonObject(mapOf("message" to JsonPrimitive("Done."), "ok" to JsonPrimitive(true)))
+            }
+                .onSuccess { out ->
+                    _state.update { s ->
+                        s.copy(
+                            running = s.running - key,
+                            proposals = emptyList(),
+                            toast = out.str("message") ?: if (decision == "approved") "Approved all." else "Dismissed all.",
+                        )
+                    }
+                    loadSocial()
+                }
+                .onFailure { e -> fail(e) { it.copy(running = it.running - key, toast = e.message ?: "Failed.") } }
+            told()
+        }
+    }
+
     /** Pending URL Review CSAT quotes (#3557): approve → CV testimonial + Social hub pick. */
     fun loadCsatQuotes() {
         if (fixture != null) return
@@ -600,10 +623,53 @@ class JarvisViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    fun decideCsatAll(decision: String) {
+        val ids = _state.value.csatQuotes.orEmpty().mapNotNull { it.str("id") }
+        if (ids.isEmpty()) return
+        val key = "csat:all"
+        _state.update { it.copy(running = it.running + key) }
+        keep("Saving every CSAT decision") {
+            runCatching {
+                if (fixture == null)
+                    api.call(
+                        "csat-testimonial-decide",
+                        _state.value.days,
+                        mapOf("ids" to JsonArray(ids.map { JsonPrimitive(it) }), "decision" to JsonPrimitive(decision)),
+                    )
+                else JsonObject(mapOf("message" to JsonPrimitive("Done."), "ok" to JsonPrimitive(true)))
+            }
+                .onSuccess { out ->
+                    _state.update { s ->
+                        s.copy(running = s.running - key, csatQuotes = emptyList(), toast = out.str("message") ?: "Done.")
+                    }
+                    loadCsatQuotes()
+                }
+                .onFailure { e -> fail(e) { it.copy(running = it.running - key, toast = e.message ?: "Failed.") } }
+            told()
+        }
+    }
+
     fun postNow() = act("post-now", "social-post-now") { out -> loadSocial(); out.str("note") ?: "Started." }
 
     /** Studio (#1981): starts studio-render.yml; the PR with clip links follows when the render is done. */
     fun startRender(request: Map<String, String>) = act("studio-render", "studio-render", request.mapValues { JsonPrimitive(it.value) }) { out -> loadSocial(); out.str("note") ?: "Started." }
+
+    fun decideNoticeAll(send: Boolean) {
+        val key = "notice:all"
+        _state.update { it.copy(running = it.running + key) }
+        keep(if (send) "Sending every ready notice" else "Dropping every notice") {
+            runCatching {
+                if (fixture == null) api.call("notice-decide-all", _state.value.days, mapOf("send" to JsonPrimitive(send)))
+                else JsonObject(mapOf("message" to JsonPrimitive("Done."), "ok" to JsonPrimitive(true)))
+            }
+                .onSuccess { out ->
+                    _state.update { s -> s.copy(running = s.running - key, toast = out.str("message") ?: "Done.") }
+                    loadNotices()
+                }
+                .onFailure { e -> fail(e) { it.copy(running = it.running - key, toast = e.message ?: "Failed.") } }
+            told()
+        }
+    }
 
     /** Send (one email to each address in emails) or Drop a pending owner notice. */
     fun decideNotice(domain: String, send: Boolean, emails: List<String>) {

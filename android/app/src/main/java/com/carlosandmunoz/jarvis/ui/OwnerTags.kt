@@ -149,7 +149,15 @@ fun OwnerTagsPanel(g: JsonObject, s: UiState, vm: JarvisViewModel, names: Map<St
                 vm.market("ot:run", "owner-tags-run", emptyMap()) { out -> "Owner tags ran: " + out.str("note").orEmpty() }
             }
         }
-        Muted("Daily at 10:15. Comments tag each reviewed site's owners and the approved accounts around them under our posts; owners also get one reply under their latest Bluesky, Mastodon or YouTube post. Jarvis approves alone the suggestions whose handle resolves or matches an owner's, and blocks anyone who answers asking us to stop.")
+        val suggested = (counts.num("suggested") ?: 0.0).toInt()
+        if (suggested > 0) ActionButton("Approve All suggested · $suggested", "ot:all" in s.running) {
+            ask("approve all $suggested suggested owner-tag accounts") {
+                vm.market("ot:all", "owner-tags-decide-all", mapOf("decision" to JsonPrimitive("approve"))) { out ->
+                    out.str("message") ?: "Approved."
+                }
+            }
+        }
+        Muted("Daily at 10:15. Comments tag each reviewed site's owners and the approved accounts around them under our posts; owners also get one reply under their latest Bluesky, Mastodon or YouTube post. Jarvis approves alone the suggestions whose handle resolves or matches an owner's, and blocks anyone who answers asking us to stop. Approve All suggested decides every waiting account at once (#4579).")
     }
 
     Panel("Owner tag accounts", id = "engagement-owner-accounts") {

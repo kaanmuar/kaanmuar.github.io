@@ -102,6 +102,19 @@ class EngagementTest {
         assertTrue(Engagement.keep(scout, "field") && !Engagement.keep(scout, "report"))
     }
 
+    @Test fun approveAllListsNetworksWithApprovableWaitingReplies() {
+        val bluesky = json("""{"network":"bluesky","campaign":"","actions":{"reply":{"status":"waiting","draft":"Hi"}}}""")
+        val mastodon = json("""{"network":"mastodon","campaign":"","actions":{"reply":{"status":"waiting","draft":"Hi"}}}""")
+        val scout = json("""{"network":"mastodon","campaign":"scout-trend","noPost":true,"actions":{"reply":{"status":"waiting","draft":"#tag"}}}""")
+        val second = json("""{"network":"bluesky","campaign":"report-reply","actions":{"reply":{"status":"waiting","draft":"Invite"}}}""")
+        val waiting = listOf(bluesky, mastodon, scout, second)
+        assertTrue(Engagement.approvable(bluesky) && !Engagement.approvable(scout))
+        assertEquals(
+            listOf("bluesky" to "Bluesky · 2", "mastodon" to "Mastodon · 1"),
+            Engagement.approveAllNets(waiting, mapOf("bluesky" to "Bluesky", "mastodon" to "Mastodon"))
+        )
+    }
+
     @Test fun aReportReplySaysWhichReportItInvitesTo() {
         assertEquals("Invites to the UPB report (upb.edu.co) · scores 64 (not named in the reply) · found by domain · card",
             Engagement.reportLine(json("""{"campaign":"report-reply","report":{"host":"upb.edu.co","name":"UPB","score":64,"shown":false,"match":"domain","format":"card"}}""")))

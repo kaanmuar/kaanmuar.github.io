@@ -1528,6 +1528,32 @@ async function approveMany(deps, ids, by) {
 	};
 }
 
+/** Approve or dismiss every suggested owner-tag account (#4579 Approve All). */
+async function decideAllSuggested(deps, act, by) {
+	const accounts = await readAccounts(deps.db);
+	const take = accounts.filter((a) => a.status === 'suggested').slice(0, 200);
+	if (!take.length) return { count: 0, message: 'No suggested owner-tag accounts are waiting.' };
+	if (act !== 'approve' && act !== 'dismiss') throw new Error('Approve or dismiss.');
+	const status = act === 'approve' ? 'approved' : 'rejected';
+	for (const a of take)
+		await saveAccount(
+			deps.db,
+			Object.assign({}, a, { status, force: true, source: a.source || clip(by, 40) }),
+			deps.now
+		);
+	return {
+		count: take.length,
+		ids: take.map((a) => a.id),
+		message:
+			take.length +
+			' account' +
+			(take.length === 1 ? '' : 's') +
+			' ' +
+			(act === 'approve' ? 'approved' : 'dismissed') +
+			'.',
+	};
+}
+
 // A comment under one of our tags that asks us to stop ("stop tagging", "no me etiqueten", "ya basta", "spam"), and not
 // one that only uses the word ("the bus stop", "basta con entrar").
 const STOP = new RegExp(
@@ -1692,6 +1718,7 @@ module.exports = {
 	latestPost,
 	autoApprovable,
 	approveMany,
+	decideAllSuggested,
 	isStop,
 	stopRequests,
 	block,

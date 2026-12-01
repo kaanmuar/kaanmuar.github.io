@@ -9952,6 +9952,34 @@ async function jarvisSocialDecide(id, decision, now) {
 	return { id: proposal.id, decision };
 }
 
+/** Approve or dismiss every waiting social hub proposal (#4579). */
+async function jarvisSocialDecideAll(decision, now) {
+	if (decision !== 'approved' && decision !== 'dismissed') throw new Error('Decide approved or dismissed.');
+	const book = await socialProposals();
+	const liveSnap = await getFirestore().collection('socialHub').doc('live').get();
+	const pending = jarvisSocial.pending(book.proposals, jarvisSocial.state(liveSnap.data()), 50);
+	const results = [];
+	for (const p of pending) {
+		try {
+			results.push(Object.assign(await jarvisSocialDecide(p.id, decision, now), { ok: true }));
+		} catch (error) {
+			results.push({ id: p.id, ok: false, error: String((error && error.message) || error).slice(0, 160) });
+		}
+	}
+	const ok = results.filter((r) => r.ok).length;
+	return {
+		decision,
+		approved: decision === 'approved' ? ok : 0,
+		dismissed: decision === 'dismissed' ? ok : 0,
+		failed: results.length - ok,
+		total: results.length,
+		results,
+		message: !results.length
+			? 'No social proposals are waiting.'
+			: (decision === 'approved' ? 'Approved ' : 'Dismissed ') + ok + (results.length - ok ? ' (' + (results.length - ok) + ' failed)' : '') + '.',
+	};
+}
+
 // Hourly: each social post Jarvis newly proposes pushes with Post and Skip, at most 3 an hour (#1670).
 async function jarvisSocialRun() {
 	const db = getFirestore();
@@ -11147,6 +11175,14 @@ const JARVIS_LIVE_OPS = new Set([
 	'geo-costs-save',
 	'send-report',
 	'engagement-decide',
+	'engagement-decide-all',
+	'social-decide',
+	'social-decide-all',
+	'csat-testimonial-decide',
+	'notice-decide',
+	'notice-decide-all',
+	'owner-tags-decide-all',
+	'worker-decide-all',
 	'scout-learn-decide',
 	'scout-learn-ingest',
 ]);
@@ -12242,6 +12278,12 @@ const JARVIS_LOGGED = {
 	'marketing-command': (b) =>
 		String(b.action || '') + ' ' + String(b.email || b.week || b.value || b.name || b.job || b.id || '').slice(0, 100),
 	'engagement-decide': (b) => String(b.decision || '') + ' ' + String(b.key || b.id || '').slice(0, 60),
+	'engagement-decide-all': (b) =>
+		'approve all ' + String(b.what || 'reply').slice(0, 8) + ' ' + String(b.network || 'all').slice(0, 20),
+	'social-decide-all': (b) => String(b.decision || 'approved') + ' all social',
+	'notice-decide-all': (b) => (b.send === true ? 'send' : 'drop') + ' all notices',
+	'owner-tags-decide-all': (b) => String(b.decision || b.act || 'approve') + ' all suggested',
+	'worker-decide-all': (b) => String(b.decision || 'approve') + ' all gates',
 	'engagement-settings': (b) =>
 		Object.keys(b.settings || b)
 			.filter((k) => k !== 'op' && k !== 'days')
@@ -13321,6 +13363,8 @@ exports.jarvis = functions
 				};
 			} else if (op === 'social-decide') {
 				out = await jarvisSocialDecide(body.id, body.decision, now);
+			} else if (op === 'social-decide-all') {
+				out = await jarvisSocialDecideAll(body.decision || 'approved', now);
 			} else if (op === 'social-runs') out = { runs: await socialRuns() };
 			else if (op === 'social-post-now') out = await jarvisSocialPostNow();
 			else if (op === 'share-draft') out = await shareDraft(body);
@@ -13331,6 +13375,41 @@ exports.jarvis = functions
 				const decided = await decideOwnerNotice(body.domain, body.send === true, body.email, operator);
 				if (decided.error) throw new Error(decided.error);
 				out = decided;
+			} else if (op === 'notice-decide-all') {
+				const send = body.send === true;
+				const db = getFirestore();
+				const [snap, index, unlisted, stops] = await Promise.all([
+					db.collection('url_review_owner_notices').where('status', '==', 'pending').limit(100).get(),
+					liveReportIndex().catch(() => null),
+					unlistedHosts(),
+					db.collection('url_review_owner_stops').select().get(),
+				]);
+				const rows = jarvisNotify.noticeRows(
+					snap.docs.map((d) => Object.assign({ domain: d.id }, d.data())),
+					(row) => customerMail.pageUrl(row.lang, { report: row.reviewId }),
+					{ index, unlisted, stopped: new Set(stops.docs.map((d) => d.id)) }
+				);
+				const targets = send ? rows.filter((n) => n.state === 'ready') : rows;
+				const results = [];
+				for (const n of targets) {
+					const decided = await decideOwnerNotice(n.domain, send, n.email || '', operator);
+					results.push(
+						Object.assign({ domain: n.domain }, decided.error ? { ok: false, error: decided.error } : { ok: true, status: decided.status })
+					);
+				}
+				const ok = results.filter((r) => r.ok).length;
+				out = {
+					send,
+					total: results.length,
+					ok,
+					failed: results.length - ok,
+					results,
+					message: !results.length
+						? send
+							? 'No ready owner notices to send.'
+							: 'No owner notices are waiting.'
+						: (send ? 'Sent ' : 'Dropped ') + ok + (results.length - ok ? ' (' + (results.length - ok) + ' failed)' : '') + '.',
+				};
 			} else if (
 				op === 'marketing-campaign' ||
 				op === 'marketing-block' ||
@@ -13425,6 +13504,8 @@ exports.jarvis = functions
 				]);
 			} else if (op === 'engagement-decide')
 				out = await jarvisEngagement.decide(Object.assign(engagementDeps(), { now }), body, operator);
+			else if (op === 'engagement-decide-all')
+				out = await jarvisEngagement.decideAll(Object.assign(engagementDeps(), { now }), body, operator);
 			else if (op === 'scout-learn-decide') {
 				const Learn = require('./scout-learn');
 				const learnDb = getFirestore();
@@ -13460,6 +13541,7 @@ exports.jarvis = functions
 				op === 'owner-tags-run' ||
 				op === 'owner-tags-settings' ||
 				op === 'owner-tags-decide' ||
+				op === 'owner-tags-decide-all' ||
 				op === 'owner-tags-account'
 			) {
 				if (op === 'owner-tags-run') {
@@ -13475,7 +13557,13 @@ exports.jarvis = functions
 						body.text,
 						operator
 					);
-				else out = await ownerTags.account(Object.assign(engagementDeps(), { now }), body, operator);
+				else if (op === 'owner-tags-decide-all') {
+					const act =
+						body.decision === 'dismiss' || body.act === 'dismiss' || body.decision === 'dismissed'
+							? 'dismiss'
+							: 'approve';
+					out = await ownerTags.decideAllSuggested(Object.assign(engagementDeps(), { now }), act, operator);
+				} else out = await ownerTags.account(Object.assign(engagementDeps(), { now }), body, operator);
 				await jarvisEngagement.clearCache(getFirestore());
 			} else if (op === 'owner-tags-status') out = await ownerTags.status(getFirestore(), now);
 			else if (op === 'engagement-report')
@@ -13508,6 +13596,38 @@ exports.jarvis = functions
 			else if (op === 'worker') out = await jarvisWorker.view(getFirestore(), now);
 			else if (op === 'worker-decide') {
 				out = await jarvisWorker.decide(jarvisGithubCtx(now), body, 'Carlos');
+			} else if (op === 'worker-decide-all') {
+				const decision = body.decision === 'reject' ? 'reject' : 'approve';
+				const tasks = ((await jarvisWorker.view(getFirestore(), now)).tasks || []).filter(
+					(t) => t && t.gate && t.gate.waiting
+				);
+				const results = [];
+				for (const t of tasks) {
+					try {
+						results.push(
+							Object.assign(
+								{ id: t.id, ok: true },
+								await jarvisWorker.decide(jarvisGithubCtx(now), { id: t.id, decision, why: body.why || '' }, operator || 'Carlos')
+							)
+						);
+					} catch (error) {
+						results.push({ id: t.id, ok: false, error: String((error && error.message) || error).slice(0, 160) });
+					}
+				}
+				const ok = results.filter((r) => r.ok).length;
+				out = {
+					decision,
+					total: results.length,
+					ok,
+					failed: results.length - ok,
+					results,
+					message: !results.length
+						? 'No worker PRs are waiting at the gate.'
+						: (decision === 'approve' ? 'Approved ' : 'Rejected ') +
+							ok +
+							(results.length - ok ? ' (' + (results.length - ok) + ' failed)' : '') +
+							'.',
+				};
 			}
 			else if (jarvisSources.SOURCES[op]) {
 				if (op === 'github-work' && body.fresh === true)
