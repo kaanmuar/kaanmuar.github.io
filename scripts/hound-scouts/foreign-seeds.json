@@ -55,6 +55,72 @@
 			"author_title": "Growth lead",
 			"lang": "en",
 			"createdAt": "2025-12-20T12:00:00Z"
+		},
+		{
+			"hound": "hound-migration-switch",
+			"platform": "reddit",
+			"url": "https://www.reddit.com/r/bigseo/comments/1x9m4kp/moving_off_ahrefs_after_renewal_what_are_you_using/",
+			"title": "Moving off Ahrefs after renewal — what are you actually using?",
+			"text": "Renewal quote jumped again and we only use rank tracking + site audit for ~12 client domains. Semrush feels like overkill; Screaming Frog + spreadsheets is getting old. What did you switch to and did you regret it?",
+			"author_handle": "agency-rank-track",
+			"author_title": "Agency owner",
+			"lang": "en",
+			"createdAt": "2026-11-25T09:30:00Z"
+		},
+		{
+			"hound": "hound-migration-switch",
+			"platform": "hn",
+			"url": "https://news.ycombinator.com/item?id=42291847",
+			"title": "Ask HN: Sitebulb vs Screaming Frog for migration audits?",
+			"text": "We're migrating a 40k-page catalog off a legacy CMS and need repeatable crawl + redirect mapping. Screaming Frog license is fine but the team wants something with better reporting for stakeholders. Anyone switched lately?",
+			"author_handle": "hn-migrate-audit",
+			"author_title": "Eng lead",
+			"lang": "en",
+			"createdAt": "2026-11-18T16:45:00Z"
+		},
+		{
+			"hound": "hound-hunger-visibility",
+			"platform": "reddit",
+			"url": "https://www.reddit.com/r/SaaS/comments/1xa2f9n/chatgpt_keeps_naming_our_competitor_not_us/",
+			"title": "ChatGPT keeps naming our competitor when prospects ask for alternatives",
+			"text": "Three sales calls this month where the buyer said they asked ChatGPT for the best tool in our space and we weren't mentioned — only Competitor A and B. We rank fine on Google. How do people even check or fix AI recommendations?",
+			"author_handle": "saas-lost-deals",
+			"author_title": "Founder",
+			"lang": "en",
+			"createdAt": "2026-11-27T14:20:00Z"
+		},
+		{
+			"hound": "hound-migration-switch",
+			"platform": "reddit",
+			"url": "https://www.reddit.com/r/Emailmarketing/comments/1w7kq3s/leaving_mailchimp_deliverability_got_worse/",
+			"title": "Left Mailchimp for a cheaper ESP — deliverability tanked",
+			"text": "Migrated 28k opted-in subscribers to save money. Opens dropped ~40% in two weeks and support says our domain reputation is 'warming.' Considering switching again. What ESP did you land on after a bad migration?",
+			"author_handle": "esp-regret",
+			"author_title": "Marketing ops",
+			"lang": "en",
+			"createdAt": "2026-11-14T11:00:00Z"
+		},
+		{
+			"hound": "hound-geo-ghost",
+			"platform": "reddit",
+			"url": "https://www.reddit.com/r/SEO/comments/1x5p8wm/perplexity_and_chatgpt_only_cite_competitors/",
+			"title": "Perplexity and ChatGPT only cite competitors — are we doing something wrong?",
+			"text": "Ran our brand name and three category queries through ChatGPT, Claude, and Perplexity. Zero mentions of us; competitors show up with links we don't have. Is there an audit checklist for 'AI visibility' or is this just GEO witchcraft?",
+			"author_handle": "ghost-brand-seo",
+			"author_title": "Head of SEO",
+			"lang": "en",
+			"createdAt": "2026-11-29T08:15:00Z"
+		},
+		{
+			"hound": "hound-migration-switch",
+			"platform": "reddit",
+			"url": "https://www.reddit.com/r/Wordpress/comments/1x1c0ab/migrating_to_webflow_worried_about_seo_rankings/",
+			"title": "Migrating marketing site from WordPress to Webflow — worried about SEO",
+			"text": "Design team wants Webflow; organic is ~35% of pipeline. Fear redirects, schema, and blog URL changes will nuke rankings. Anyone done this in the last year? What broke and what tools helped you validate before cutover?",
+			"author_handle": "wp-to-webflow",
+			"author_title": "Growth",
+			"lang": "en",
+			"createdAt": "2026-11-21T18:40:00Z"
 		}
 	]
 }

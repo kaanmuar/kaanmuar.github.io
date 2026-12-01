@@ -646,28 +646,43 @@ async function run(opts) {
 	const reportPath = path.join(REPORTS, date + '.md');
 	if (!opts.dryRun) fs.writeFileSync(reportPath, md);
 
+	const Leads = require('./hound-scouts/leads');
+	queued.forEach((h) => {
+		h.cluster_id = h.cluster_id || Leads.clusterOf(h);
+	});
+	const leadRows = opts.dryRun ? [] : Leads.upsertFromHits(queued, { by: 'hound-scouts' });
+	const byKey = new Map(leadRows.map((l) => [l.key, l]));
+
 	const queueDoc = {
 		at: new Date().toISOString(),
 		date,
-		ticket: 4581,
+		ticket: 4599,
 		humanGate: true,
 		noAutoSend: true,
 		count: queued.length,
 		linkedin: result.linkedin || [],
-		items: queued.map((h) => ({
-			key: h.key,
-			scout_id: h.scout_id,
-			platform: h.platform,
-			thread_url: h.thread_url,
-			author_handle: h.author_handle,
-			intent_heat_score: h.intent_heat_score,
-			suggested_sku: h.suggested_sku,
-			suggested_seed_id: h.suggested_seed_id,
-			title: h.title,
-			drafted_reply_en: h.drafted_reply_en || '',
-			distress_quotes: h.distress_quotes || [],
-			signal_tags: h.signal_tags || [],
-		})),
+		items: queued.map((h) => {
+			const lead = byKey.get(h.key);
+			return {
+				key: h.key,
+				lead_id: lead ? lead.lead_id : h.lead_id || null,
+				scout_id: h.scout_id,
+				platform: h.platform,
+				thread_url: h.thread_url,
+				author_handle: h.author_handle,
+				intent_heat_score: h.intent_heat_score,
+				suggested_sku: h.suggested_sku,
+				suggested_seed_id: h.suggested_seed_id,
+				cluster_id: h.cluster_id || (lead && lead.cluster_id) || null,
+				title: h.title,
+				drafted_reply_en: h.drafted_reply_en || '',
+				distress_quotes: h.distress_quotes || [],
+				signal_tags: h.signal_tags || [],
+				soft_preview_url: lead ? lead.soft_preview_url : null,
+				sla_due_at: lead ? lead.sla_due_at : null,
+				state: lead ? lead.state : 'queued',
+			};
+		}),
 		notes: result.notes || [],
 	};
 	if (!opts.dryRun) writeJson(QUEUE, queueDoc);

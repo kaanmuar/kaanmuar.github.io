@@ -70,6 +70,7 @@
 		qa_review_fix_recheck: 'click',
 		qa_review_hero_start: 'click',
 		qa_review_hub_soft: 'click',
+		hound_preview_opened: 'click',
 		soft_preview_shown: 'click',
 		soft_unlock_start: 'click',
 		soft_unlock_ok: 'click',

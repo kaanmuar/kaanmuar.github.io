@@ -366,7 +366,7 @@ const JOBS = [
 		host: 'github',
 		cron: '17 */6 * * *',
 		gap: 8,
-		what: 'Inverse-funnel hound pack (#4581): global intent hunts (GEO ghost, deliverability, sell-more hunger, a11y, perf, agency CI) + LinkedIn boolean queue; writes report + assets/social/hound-queue.json — human gate only, nothing sent automatically',
+		what: 'Inverse-funnel hound loop (#4599): intent hunts + queue (assets/social/hound-queue.json) and lead state machine (assets/social/hound-leads.json); human SLA triage via node scripts/hound-scouts/triage.js; soft preview links ?from=hound&lid= — never auto-send',
 	},
 	{
 		job: 'creative-intel.yml',

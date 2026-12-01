@@ -47,7 +47,12 @@
 			"get more leads",
 			"get more visibility",
 			"product hunt flop",
-			"launch flopped"
+			"launch flopped",
+			"moving off",
+			"alternative to",
+			"switching from",
+			"looking for an alternative",
+			"migrating from"
 		],
 		"es": [
 			"no aparezco",
@@ -137,7 +142,19 @@
 			"how to sell more online",
 			"site not ranking",
 			"get more leads from website",
-			"why is my competitor ranking"
+			"why is my competitor ranking",
+			"alternative to Semrush",
+			"moving off Ahrefs",
+			"switching from Screaming Frog",
+			"looking for Sitebulb alternative"
+		],
+		"hound-migration-switch": [
+			"moving off WordPress",
+			"migrating to Webflow SEO",
+			"alternative to Hotjar",
+			"switching email ESP deliverability",
+			"leaving Mailchimp for",
+			"competitor mentioned instead of us"
 		],
 		"hound-perf-bounce": [
 			"Core Web Vitals fail",

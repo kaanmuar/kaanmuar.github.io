@@ -57,7 +57,9 @@ paths = [
 description = "Hound intent queue item ids are short hashes, not API keys (#4581)"
 paths = [
   '''(?i)^assets/social/hound-queue\.json$''',
+  '''(?i)^assets/social/hound-leads\.json$''',
   '''(?i)^scripts/hound-scouts/seen\.json$''',
+  '''(?i)^scripts/hound-scouts/reply-watch\.json$''',
 ]
 
 # Fake qlat_ fixtures from #3626 (PR #3651). Commit allowlist covers the historical patch; regex covers the string.
