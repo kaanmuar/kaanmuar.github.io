@@ -209,6 +209,42 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-29/feed/02-u-dentosmilecl-com.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
+      <title>Coursera taps take 565 ms to answer.</title>
+      <link>https://carlosandmunoz.com/social/runs-100/42-coursera.html</link>
+      <guid isPermaLink="false">runs-100/42-coursera</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Worldwide</category>
+      <description>Preloaded HSTS, nosniff, an llms.txt for AI tools, and a sitemap. But real Chrome visitors see an Interaction to Next Paint of 565 ms at the 75th percentile, more than twice the 200 ms goal.
+
+The lesson for every team: Break long JavaScript tasks into smaller pieces and yield to the browser, so taps get a fast response.
+
+One automated analysis of public pages on 19 Oct 2026. A starting point, not a verdict.
+How the review works, step by step: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=coursera
+
+#WebPerformance #INP #CoreWebVitals #QA #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/42-coursera.jpg" length="246704" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/42-coursera.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>PHP's sitemap lists http://php.net.</title>
+      <link>https://carlosandmunoz.com/social/runs-100/43-php.html</link>
+      <guid isPermaLink="false">runs-100/43-php</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Worldwide</category>
+      <description>security.txt, HSTS, framing limited to its origin, and robots.txt open to AI crawlers. But all 39 URLs in its sitemap use http://php.net, not the https://www.php.net address the site serves.
+
+The lesson for every team: Generate the sitemap from your canonical URLs: same scheme, same host. Every redirect in it wastes crawl.
+
+One automated analysis of public pages on 19 Oct 2026. A starting point, not a verdict.
+How the review works, step by step: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=php
+
+#SEO #Sitemap #OpenSource #QA #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/43-php.jpg" length="244427" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/43-php.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
       <title>as-klimatechnik.ch: 82. The gap: broken links.</title>
       <link>https://carlosandmunoz.com/social/auto-2026-11-20/10-u-as-klimatechnik-ch.html</link>
       <guid isPermaLink="false">auto-2026-11-20/10-u-as-klimatechnik-ch</guid>
@@ -357,6 +393,42 @@ Via GitHub, by getlinda, 2026-11-17.
 
 https://github.com/getlinda/linda</description>
       <media:content url="https://opengraph.githubassets.com/1/getlinda/linda" medium="image"/>
+    </item>
+    <item>
+      <title>CERN's pages have no description.</title>
+      <link>https://carlosandmunoz.com/social/runs-100/40-cern.html</link>
+      <guid isPermaLink="false">runs-100/40-cern</guid>
+      <pubDate>Mon, 30 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Worldwide</category>
+      <description>security.txt, a sitemap in robots.txt, and pages that name their language. But none of the 20 pages analyzed has a meta description, the home page included, so search engines pick the snippet.
+
+The lesson for every team: Start with the home page and your ten most visited: one sentence each on what the reader will find.
+
+One automated analysis of public pages on 19 Oct 2026. A starting point, not a verdict.
+How the review works, step by step: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=cern
+
+#SEO #MetaDescription #Science #QA #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/40-cern.jpg" length="244273" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/40-cern.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>NatGeo sets cookies without Secure.</title>
+      <link>https://carlosandmunoz.com/social/runs-100/41-natgeo.html</link>
+      <guid isPermaLink="false">runs-100/41-natgeo</guid>
+      <pubDate>Mon, 30 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Worldwide</category>
+      <description>Sitemaps, Organization JSON-LD, and robots.txt open to AI answer crawlers. But the home page sets five cookies, the SWID visitor ID among them, without Secure, and no page analyzed sends HSTS, so plain http can carry them.
+
+The lesson for every team: Mark every cookie Secure and send Strict-Transport-Security. A visitor ID should never travel over plain http.
+
+One automated analysis of public pages on 19 Oct 2026. A starting point, not a verdict.
+How the review works, step by step: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=natgeo
+
+#WebSecurity #Cookies #Privacy #QA #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/41-natgeo.jpg" length="250973" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/41-natgeo.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
       <title>ahrefstop.com: 83. The gap: HSTS.</title>
@@ -629,6 +701,42 @@ https://dev.to/dncmaduro/when-automatically-restoring-focus-becomes-an-accessibi
       <media:content url="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F8mbo9jft1ogyuyzqb48o.png" medium="image"/>
     </item>
     <item>
+      <title>WFP's viewport turns off zoom.</title>
+      <link>https://carlosandmunoz.com/social/runs-100/38-wfp.html</link>
+      <guid isPermaLink="false">runs-100/38-wfp</guid>
+      <pubDate>Sun, 29 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Worldwide</category>
+      <description>A content security policy starting at default-src 'self', nosniff, and a sitemap named in robots.txt. But the viewport sets user-scalable=no, which blocks pinch-zoom for people who need larger text.
+
+The lesson for every team: Remove user-scalable=no and maximum-scale from the viewport tag. Let readers zoom.
+
+One automated analysis of public pages on 19 Oct 2026. A starting point, not a verdict.
+How the review works, step by step: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=wfp
+
+#Accessibility #A11y #MobileUX #QA #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/38-wfp.jpg" length="238933" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/38-wfp.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>ESA's search box has no name.</title>
+      <link>https://carlosandmunoz.com/social/runs-100/39-esa.html</link>
+      <guid isPermaLink="false">runs-100/39-esa</guid>
+      <pubDate>Sun, 29 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Worldwide</category>
+      <description>HSTS, robots.txt open to AI answer crawlers, and a description on the home page. But the site search on every page analyzed is a text field named only by its &quot;Search ESA&quot; placeholder.
+
+The lesson for every team: Add a visible label or aria-label to the search field. Screen readers announce the name, not the hint.
+
+One automated analysis of public pages on 19 Oct 2026. A starting point, not a verdict.
+How the review works, step by step: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=esa
+
+#Accessibility #A11y #Forms #QA #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/39-esa.jpg" length="237015" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/39-esa.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
       <title>affection.org: 48. The gap: HSTS.</title>
       <link>https://carlosandmunoz.com/social/auto-2026-11-18/10-u-affection-org.html</link>
       <guid isPermaLink="false">auto-2026-11-18/10-u-affection-org</guid>
@@ -836,90 +944,6 @@ Via CISA KEV, by Hewlett Packard Enterprise (HPE), 2026-11-25.
 https://www.cve.org/CVERecord?id=CVE-2026-103406</description>
       <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>CVE-2026-133469: Xen Orchestra: Empty-object login token</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-133469-xen-orchestra-empty-object-login-token.html</link>
-      <guid isPermaLink="false">pick/cve-2026-133469-xen-orchestra-empty-object-login-token</guid>
-      <pubDate>Sat, 28 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>### Summary REST cookie parsing turns `authenticationToken=j:%7B%7D` into `{}`. REST authentication passes that object to the XO token provider without requiring a string. The token collection treats `{}` as an unfiltered lookup and returns its first token; the provider authenticates as that token's owner if it is unexpired. The authenticated `/rest/v0/users/me/authentication_tokens` route then…
-
-Via GitHub Advisories, by GitHub Advisory, 2026-11-23. Credit: GitHub Advisory Database (CC BY 4.0).
-
-https://github.com/advisories/GHSA-2r3w-c2vx-fv5g</description>
-      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
-    </item>
-    <item>
-      <title>CVE-2026-22816: Gradle causes Failure to disable repositories can expose builds to malicious artifacts</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-22816-gradle-causes-failure-to-disable-repositories.html</link>
-      <guid isPermaLink="false">pick/cve-2026-22816-gradle-causes-failure-to-disable-repositories</guid>
-      <pubDate>Sat, 28 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>### Impact When resolving dependencies, Gradle searches repositories in declaration order. If it encounters connection errors, Gradle will disable the repository and fail dependency resolution. This is necessary for both reproducibility and security reasons to prevent dependencies from being resolved from other repositories without warning. In previous versions of Gradle, some exceptions were…
-
-Via GitHub Advisories, by GitHub Advisory, 2026-11-23. Credit: GitHub Advisory Database (CC BY 4.0).
-
-https://github.com/advisories/GHSA-w78c-w6vf-rw82</description>
-      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
-    </item>
-    <item>
-      <title>CVE-2026-22865: Gradle causes failure to disable repositories exposing builds to malicious artifacts</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-22865-gradle-causes-failure-to-disable-repositories.html</link>
-      <guid isPermaLink="false">pick/cve-2026-22865-gradle-causes-failure-to-disable-repositories</guid>
-      <pubDate>Sat, 28 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>### Impact When resolving dependencies, Gradle searches repositories in declaration order. If it encounters connection errors, Gradle will disable the repository and fail dependency resolution. This is necessary for both reproducibility and security reasons to prevent dependencies from being resolved from other repositories without warning. In previous versions of Gradle, some exceptions were…
-
-Via GitHub Advisories, by GitHub Advisory, 2026-11-23. Credit: GitHub Advisory Database (CC BY 4.0).
-
-https://github.com/advisories/GHSA-mqwm-5m85-gmcv</description>
-      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
-    </item>
-    <item>
-      <title>CVE-2026-63402: i18next deepExtend recurses into inherited built-ins, allowing corruption of shared built-in objects (DoS)</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-63402-i18next-deepextend-recurses-into-inherited-bu.html</link>
-      <guid isPermaLink="false">pick/cve-2026-63402-i18next-deepextend-recurses-into-inherited-bu</guid>
-      <pubDate>Sat, 28 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>### Summary `deepExtend` in `src/utils.js` (reached via the public `addResourceBundle(lng, ns, data, deep, overwrite)` API) checked key existence with the `in` operator, which walks the prototype chain. A source key matching an inherited built-in (e.g. `hasOwnProperty`, `toString`, `valueOf`) therefore caused the function to recurse into the shared object on `Object.prototype`. With `overwrite…
-
-Via GitHub Advisories, by GitHub Advisory, 2026-11-23. Credit: GitHub Advisory Database (CC BY 4.0).
-
-https://github.com/advisories/GHSA-6jcc-5g8w-32mx</description>
-      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
-    </item>
-    <item>
-      <title>I built a free self-hosted OTP inbox on Cloudflare Workers + D1 for Playwright tests</title>
-      <link>https://carlosandmunoz.com/social/pick/i-built-a-free-self-hosted-otp-inbox-on-cloudflare-workers-d.html</link>
-      <guid isPermaLink="false">pick/i-built-a-free-self-hosted-otp-inbox-on-cloudflare-workers-d</guid>
-      <pubDate>Sat, 28 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Testing</category>
-      <description>Receive-only OTP and magic-link email inbox on Cloudflare Email Routing, Workers, and D1, with a small npm SDK (mailgate-sdk) for Playwright tests.
-
-Via DEV, by Dicka18, 2026-11-26.
-
-https://dev.to/dicka18/how-i-built-a-self-hosted-otp-magic-link-inbox-on-cloudflare-workers-d1-with-a-playwright-sdk-49ih</description>
-      <media:content url="https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fraw.githubusercontent.com%2FDicka18%2Fmailgate%2Fmain%2Fdocs%2Fpreview.png" medium="image"/>
-    </item>
-    <item>
-      <title>Running Only the Affected Playwright Tests on a Pull Request: 4 Bugs That Exited 0</title>
-      <link>https://carlosandmunoz.com/social/pick/running-only-the-affected-playwright-tests-on-a-pull-request.html</link>
-      <guid isPermaLink="false">pick/running-only-the-affected-playwright-tests-on-a-pull-request</guid>
-      <pubDate>Sat, 28 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Testing</category>
-      <description>--only-changed and playwright-affected on 8 seeded pull requests. --only-changed caught 13 of 27 broken tests, and 4 bugs passed with exit 0. The map caught 27 of 27 and ran 67 of 96 tests.
-
-Via DEV, by Gary Parker, 2026-11-28.
-
-https://garyparker.dev/blog/run-only-affected-playwright-tests-pull-request</description>
-      <media:content url="https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fgaryparker.dev%2Fblog%2Frun-only-affected-playwright-tests-pull-request%2Fopengraph-image" medium="image"/>
     </item>
   </channel>
 </rss>
