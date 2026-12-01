@@ -61,17 +61,19 @@ function save(doc) {
 }
 
 function softPreviewUrl(leadId, sampleUrl) {
-	const u = new URL(SITE + '/');
-	u.searchParams.set('from', 'hound');
-	u.searchParams.set('lid', leadId);
+	// Prefer short qalabreview path (/hound/<lid>/<host>) so UTMs + from=hound&lid survive (#4599 explorers).
+	let host = '';
 	if (sampleUrl) {
 		try {
-			const host = new URL(sampleUrl.startsWith('http') ? sampleUrl : 'https://' + sampleUrl).hostname;
-			if (host) u.searchParams.set('url', 'https://' + host);
+			host = new URL(sampleUrl.startsWith('http') ? sampleUrl : 'https://' + sampleUrl).hostname || '';
 		} catch {
-			/* ignore */
+			host = '';
 		}
 	}
+	if (host) return 'https://qalabreview.com/hound/' + encodeURIComponent(leadId) + '/' + encodeURIComponent(host);
+	const u = new URL(SITE + '/qa-review.html');
+	u.searchParams.set('from', 'hound');
+	u.searchParams.set('lid', leadId);
 	return u.toString();
 }
 
@@ -224,7 +226,7 @@ function demo() {
 		final.state === 'paid' &&
 		final.states.length >= 7 &&
 		final.states.every((s) => s.at && s.by) &&
-		String(final.soft_preview_url).includes('lid=' + final.lead_id);
+		String(final.soft_preview_url).includes(final.lead_id);
 	console.log(ok ? 'demo OK' : 'demo FAIL', final && final.lead_id, final && final.state);
 	console.log('preview', final && final.soft_preview_url);
 	return ok ? 0 : 1;

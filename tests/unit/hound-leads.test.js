@@ -39,8 +39,8 @@ test('lead state machine walks ingest→paid with lid preview (#4599)', () => {
 			},
 		]);
 		assert.ok(lead.lead_id);
-		assert.match(lead.soft_preview_url, /lid=/);
-		assert.match(lead.soft_preview_url, /from=hound/);
+		assert.ok(lead.soft_preview_url.includes(lead.lead_id));
+		assert.match(lead.soft_preview_url, /qalabreview\.com\/hound\/|from=hound/);
 		assert.equal(lead.state, 'queued');
 		assert.equal(lead.cluster_id, 'seed:seed_04');
 		L.advance(lead.lead_id, 'public_replied', { by: 'test' });

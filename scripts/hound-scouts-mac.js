@@ -117,12 +117,13 @@ async function huntReddit(limit, now) {
 	const pack = Hound.packOf();
 	const canon = Hound.canonOf();
 	const lex = Hound.lexOf();
+	// Pack-driven: every hound that lists reddit (incl. migration-switch) — no hardcoded id list (#4599).
 	const queries = [];
-	['hound-geo-ghost', 'hound-deliverability-bleed', 'hound-hunger-visibility', 'hound-migration-switch', 'hound-perf-bounce', 'hound-a11y-risk', 'hound-seo-meta-share'].forEach(
-		(id) => {
-			((lex.queries && lex.queries[id]) || []).slice(0, 2).forEach((q) => queries.push({ id, q }));
-		}
-	);
+	(pack.hounds || [])
+		.filter((h) => (h.platforms || []).includes('reddit'))
+		.forEach((h) => {
+			((lex.queries && lex.queries[h.id]) || []).slice(0, 2).forEach((q) => queries.push({ id: h.id, q }));
+		});
 	const hits = [];
 	// One Chrome per query: Reddit's search page sometimes kills the Playwright context mid-run.
 	for (const { id, q } of queries.slice(0, Math.min(8, queries.length))) {
