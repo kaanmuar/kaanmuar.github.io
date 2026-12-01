@@ -444,7 +444,11 @@ private fun CsatQuotesPanel(s: UiState, vm: JarvisViewModel) {
     Panel("CSAT quotes to approve" + if (list.isNotEmpty()) " (${list.size})" else "", id = "review-csat-pending") {
         if (s.csatQuotes == null) Muted("Reading pending CSAT quotes…")
         else if (list.isEmpty()) Muted("No CSAT quotes are waiting.")
-        else Muted("Approve publishes on the CV and adds a Social hub pick. Nothing posts until you approve.")
+        else Muted("Approve publishes on the CV and adds a Social hub pick. Nothing posts until you approve. Approve All decides every waiting quote (#4579).")
+        if (list.size > 1) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            ActionButton("Approve All · ${list.size}", "csat:all" in s.running) { vm.decideCsatAll("approved") }
+            TextButton({ vm.decideCsatAll("dismissed") }, enabled = "csat:all" !in s.running) { Text("Dismiss All", color = J.muted, fontSize = 13.sp) }
+        }
         list.take(12).forEach { row ->
             val id = row.str("id").orEmpty()
             val busy = "csat:$id" in s.running

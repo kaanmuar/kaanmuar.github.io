@@ -169,7 +169,11 @@ fun SocialHub(s: UiState, vm: JarvisViewModel) {
     Panel("Post proposals" + if (proposals.isNotEmpty()) " (${proposals.size})" else "", id = "hub-proposals") {
         if (s.proposals == null) Muted("Reading the field sweep proposals…")
         else if (proposals.isEmpty()) Muted("No proposals are waiting.")
-        else Muted("Approve adds it to the hub as a pick; the next daily build publishes it.")
+        else Muted("Approve adds it to the hub as a pick; the next daily build publishes it. Approve All decides every waiting proposal at once (#4579).")
+        if (proposals.size > 1) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            ActionButton("Approve All · ${proposals.size}", "social:all" in s.running) { vm.decideSocialAll("approved") }
+            TextButton({ vm.decideSocialAll("dismissed") }, enabled = "social:all" !in s.running) { Text("Dismiss All", color = J.muted, fontSize = 13.sp) }
+        }
         proposals.forEach { p -> Proposal(p, "social:${p.str("id")}" in s.running, vm) }
     }
 }

@@ -4053,10 +4053,15 @@ export function mountJarvis({
             <div class="jv-prop-acts"><button type="button" data-csat-decide="approved" data-key="${esc(row.id)}">Approve</button><button type="button" data-csat-decide="dismissed" data-key="${esc(row.id)}">Dismiss</button></div></div></li>`
 			)
 			.join('');
+		const bulk =
+			list.length > 1
+				? `<div class="jv-actions"><button type="button" class="jv-btn" data-csat-decide-all="approved"${S.pending['csat:all'] ? ' disabled' : ''}>Approve All · ${fmt(list.length)}</button><button type="button" class="jv-btn" data-csat-decide-all="dismissed"${S.pending['csat:all'] ? ' disabled' : ''}>Dismiss All</button></div>`
+				: '';
 		return panel(
 			'review-csat-pending',
 			'CSAT quotes to approve' + (list.length ? ' (' + list.length + ')' : ''),
-			`<p class="jv-note">Approve publishes the quote on the CV testimonials section and adds a Social hub pick for the next daily build. Nothing goes out until you approve here.</p>` +
+			`<p class="jv-note">Approve publishes the quote on the CV testimonials section and adds a Social hub pick for the next daily build. Nothing goes out until you approve here. Approve All decides every waiting quote at once (#4579).</p>` +
+				bulk +
 				(list.length ? `<ol class="jv-props">${items}</ol>` : '<p class="jv-empty">No CSAT quotes are waiting.</p>'),
 			{ wide: true }
 		);
@@ -4075,6 +4080,31 @@ export function mountJarvis({
 		if (Q && Q.items) Q.items = Q.items.filter((row) => row.id !== id);
 		render();
 		toast(decision === 'approved' ? 'Approved. CV testimonial + Social hub pick saved.' : 'Dismissed.', 3500);
+	}
+
+	async function decideCsatAll(decision) {
+		const Q = S.external['csat-testimonials'];
+		const ids = ((Q && Q.items) || []).map((row) => row.id).filter(Boolean);
+		if (!ids.length) return;
+		if (!confirmRun((decision === 'approved' ? 'approve' : 'dismiss') + ' all ' + ids.length + ' waiting CSAT quotes'))
+			return;
+		S.pending['csat:all'] = true;
+		render();
+		const out = await call('csat-testimonial-decide', { ids, decision }).catch((error) => ({
+			ok: false,
+			error: error.message,
+		}));
+		S.pending['csat:all'] = false;
+		if (!out.ok && !out.results) {
+			toast('Not saved: ' + out.error, 6000);
+			render();
+			return;
+		}
+		const done = new Set((out.results || []).filter((r) => r.ok).map((r) => r.id));
+		if (Q && Q.items) Q.items = Q.items.filter((row) => !done.has(row.id));
+		render();
+		toast(out.message || (decision === 'approved' ? 'Approved.' : 'Dismissed.'), 5000);
+		loadExternal(['csat-testimonials']);
 	}
 
 	function socialVelocityPanel() {
@@ -4264,10 +4294,15 @@ export function mountJarvis({
             <div class="jv-prop-acts"><button type="button" data-social-decide="approved" data-key="${esc(p.id)}">Approve</button><button type="button" data-social-decide="dismissed" data-key="${esc(p.id)}">Dismiss</button>${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">Read →</a>` : ''}</div></div></li>`
 			)
 			.join('');
+		const bulk =
+			list.length > 1
+				? `<div class="jv-actions"><button type="button" class="jv-btn" data-social-decide-all="approved"${S.pending['social:all'] ? ' disabled' : ''}>Approve All · ${fmt(list.length)}</button><button type="button" class="jv-btn" data-social-decide-all="dismissed"${S.pending['social:all'] ? ' disabled' : ''}>Dismiss All</button></div>`
+				: '';
 		return panel(
 			'hub-proposals',
 			'Post proposals' + (list.length ? ' (' + list.length + ')' : ''),
-			`<p class="jv-note">Approve adds it to the hub as a pick, as the hub editor does; the next daily build publishes it.${P.built ? ' Sweep ran ' + esc(when(P.built)) + '.' : ''}</p>` +
+			`<p class="jv-note">Approve adds it to the hub as a pick, as the hub editor does; the next daily build publishes it.${P.built ? ' Sweep ran ' + esc(when(P.built)) + '.' : ''} Approve All decides every waiting proposal at once (#4579).</p>` +
+				bulk +
 				(list.length ? `<ol class="jv-props">${items}</ol>` : '<p class="jv-empty">No proposals are waiting.</p>'),
 			{ wide: true }
 		);
@@ -4283,6 +4318,27 @@ export function mountJarvis({
 		if (P && P.proposals) P.proposals = P.proposals.filter((p) => p.id !== id);
 		render();
 		toast(decision === 'approved' ? 'Approved. The next daily hub build publishes it.' : 'Dismissed.', 3500);
+	}
+
+	async function decideSocialAll(decision) {
+		const P = S.external['social-proposals'];
+		const n = ((P && P.proposals) || []).length;
+		if (!n) return;
+		if (!confirmRun((decision === 'approved' ? 'approve' : 'dismiss') + ' all ' + n + ' waiting social proposals'))
+			return;
+		S.pending['social:all'] = true;
+		render();
+		const out = await call('social-decide-all', { decision }).catch((error) => ({ ok: false, error: error.message }));
+		S.pending['social:all'] = false;
+		if (!out.ok && out.total == null) {
+			toast('Not saved: ' + out.error, 6000);
+			render();
+			return;
+		}
+		if (P) P.proposals = [];
+		render();
+		toast(out.message || 'Done.', 5000);
+		loadExternal(['social-proposals']);
 	}
 
 	async function postNow() {
@@ -4495,10 +4551,15 @@ export function mountJarvis({
 		const note = N.auto
 			? 'Auto-send is on: a notice goes out by itself to its top address once its Live Report is public. Send or drop one here to decide now.'
 			: 'Auto-send is off: each notice waits for you.';
+		const ready = list.filter((n) => n.state === 'ready').length;
+		const bulk = list.length
+			? `<div class="jv-actions"><button type="button" class="jv-btn" data-notice-decide-all="send"${!ready || S.pending['notice:all'] ? ' disabled' : ''}>Send all ready · ${fmt(ready)}</button><button type="button" class="jv-btn" data-notice-decide-all="drop"${S.pending['notice:all'] ? ' disabled' : ''}>Drop All · ${fmt(list.length)}</button></div>`
+			: '';
 		return panel(
 			'outreach-approvals',
 			'Approvals' + (list.length ? ' (' + list.length + ')' : ''),
-			`<p class="jv-note">${esc(note)}</p>` +
+			`<p class="jv-note">${esc(note)} Send all ready / Drop All act on every matching notice at once (#4579).</p>` +
+				bulk +
 				(list.length
 					? `<ul class="jv-approvals">${items}</ul>`
 					: '<p class="jv-empty">No owner notices are waiting.</p>'),
@@ -4517,6 +4578,26 @@ export function mountJarvis({
 				})),
 			}
 		);
+	}
+
+	async function decideNoticeAll(act) {
+		const send = act === 'send';
+		const N = S.external.notices;
+		const list = (N && N.notices) || [];
+		const n = send ? list.filter((x) => x.state === 'ready').length : list.length;
+		if (!n) return;
+		if (!confirmRun((send ? 'send all ' + n + ' ready' : 'drop all ' + n) + ' owner notices')) return;
+		S.pending['notice:all'] = true;
+		render();
+		const out = await call('notice-decide-all', { send }).catch((error) => ({ ok: false, error: error.message }));
+		S.pending['notice:all'] = false;
+		if (!out.ok && out.total == null) {
+			toast('Not saved: ' + out.error, 6000);
+			render();
+			return;
+		}
+		toast(out.message || 'Done.', 6000);
+		loadExternal(['notices']);
 	}
 
 	function pickNotice(t) {
@@ -7389,7 +7470,7 @@ export function mountJarvis({
 		const g = t.gate;
 		const side = (s, k) =>
 			s[k]
-				? `<a href="${esc(s[k])}" target="_blank" rel="noopener"><img src="${esc(s[k])}" alt="${esc(s.page)}, ${k}" loading="lazy" width="320" height="200"><span>${k === 'before' ? 'Before' : 'After'}</span></a>`
+				? `<a href="${esc(s[k])}" target="_blank" rel="noopener"><img src="${esc(s[k])}" alt="${esc(s.page)}, ${k}" width="320" height="200"><span>${k === 'before' ? 'Before' : 'After'}</span></a>`
 				: `<span class="jv-shot-none">${k === 'before' ? 'New page' : 'Page removed'}</span>`;
 		const shots = g.shots
 			.map(
@@ -7489,8 +7570,11 @@ export function mountJarvis({
 			'No worker runs yet.'
 		);
 		const gated = (w.tasks || []).filter((t) => t.gate && t.gate.waiting);
+		const gateBulk = gated.length
+			? `<div class="jv-actions"><button type="button" class="jv-btn" data-worker-decide-all="approve"${S.pending['worker:all'] ? ' disabled' : ''}>Approve All at the gate · ${gated.length}</button></div>`
+			: '';
 		const gates = gated.length
-			? `<h4 class="jv-sub">At the gate · ${gated.length}</h4>${gated.map(workerGate).join('')}`
+			? `<h4 class="jv-sub">At the gate · ${gated.length}</h4>${gateBulk}${gated.map(workerGate).join('')}`
 			: '';
 		return panel(
 			'github-worker',
@@ -7536,6 +7620,26 @@ export function mountJarvis({
 			out.url ? { url: out.url, link: 'Open the PR' } : null
 		);
 		if (out.ok || out.stale) loadWorker();
+	}
+
+	async function workerDecideAll() {
+		const gated = ((S.worker && S.worker.tasks) || []).filter((t) => t.gate && t.gate.waiting);
+		if (!gated.length) return;
+		if (
+			!confirmRun(
+				'approve all ' + gated.length + ' worker PRs at the gate (each merges once CI is green and the countdown ends)'
+			)
+		)
+			return;
+		S.pending['worker:all'] = true;
+		render();
+		const out = await call('worker-decide-all', { decision: 'approve' }).catch((error) => ({
+			ok: false,
+			error: error.message,
+		}));
+		S.pending['worker:all'] = false;
+		toast(out.message || (out.ok === false ? 'Not saved: ' + out.error : 'Done.'), 7000);
+		loadWorker();
 	}
 
 	async function workerCursor(id) {
@@ -7903,7 +8007,7 @@ export function mountJarvis({
 				{ label: 'Approved accounts', value: c.approved || 0 },
 				{ label: 'Posted, last 7 days', value: weekTotal },
 			]) +
-			`<div class="jv-actions"><button type="button" class="jv-btn${o.settings.paused ? ' is-primary' : ' danger'}" data-ot-pause="${o.settings.paused ? 'off' : 'on'}">${o.settings.paused ? 'Resume owner tags' : 'Pause owner tags'}</button><button type="button" class="jv-btn${o.settings.live ? '' : ' is-primary'}" data-ot-live="${o.settings.live ? 'off' : 'on'}">${o.settings.live ? 'Back to a dry run' : 'Go live'}</button><button type="button" class="jv-btn${o.settings.editCaptions ? '' : ' is-primary'}" data-ot-captions="${o.settings.editCaptions ? 'off' : 'on'}" title="Edit posted captions to @mention owners where the network allows; Facebook and YouTube keep comments.">${o.settings.editCaptions ? 'Caption edits on' : 'Try caption edits'}</button><button type="button" class="jv-btn" data-ot-run${S.pending['ot:run'] ? ' disabled' : ''}>${S.pending['ot:run'] ? 'Running…' : 'Run now'}</button></div>` +
+			`<div class="jv-actions"><button type="button" class="jv-btn${o.settings.paused ? ' is-primary' : ' danger'}" data-ot-pause="${o.settings.paused ? 'off' : 'on'}">${o.settings.paused ? 'Resume owner tags' : 'Pause owner tags'}</button><button type="button" class="jv-btn${o.settings.live ? '' : ' is-primary'}" data-ot-live="${o.settings.live ? 'off' : 'on'}">${o.settings.live ? 'Back to a dry run' : 'Go live'}</button><button type="button" class="jv-btn${o.settings.editCaptions ? '' : ' is-primary'}" data-ot-captions="${o.settings.editCaptions ? 'off' : 'on'}" title="Edit posted captions to @mention owners where the network allows; Facebook and YouTube keep comments.">${o.settings.editCaptions ? 'Caption edits on' : 'Try caption edits'}</button><button type="button" class="jv-btn" data-ot-run${S.pending['ot:run'] ? ' disabled' : ''}>${S.pending['ot:run'] ? 'Running…' : 'Run now'}</button>${(c.suggested || 0) > 0 ? `<button type="button" class="jv-btn" data-ot-decide-all="approve"${S.pending['ot:all'] ? ' disabled' : ''}>Approve All suggested · ${fmt(c.suggested)}</button>` : ''}</div>` +
 			(S.otNote || o.note
 				? `<p class="jv-note">${S.otNote ? 'This run: ' : 'Last run: '}${esc(S.otNote || o.note)}</p>`
 				: '') +
@@ -8277,6 +8381,19 @@ export function mountJarvis({
             <p class="jv-prop-why">${esc(meta(d))}</p>${d.about ? `<p class="jv-prop-why">${esc(d.about)}${d.why ? ' · ' + esc(d.why) : ''}</p>` : ''}${egReportLine(d)}`;
 		const draftOf = (d) => (S.egDrafts[d.key] !== undefined ? S.egDrafts[d.key] : d.actions.reply.draft);
 		const waitingList = g.waiting.filter(egKeep);
+		const fieldWaiting = g.waiting.filter((d) => !egIsScout(d));
+		const approveNets = Object.keys(
+			fieldWaiting.reduce((m, d) => {
+				if (d.network) m[d.network] = (m[d.network] || 0) + 1;
+				return m;
+			}, {})
+		).sort((a, b) => net(a).localeCompare(net(b)));
+		const approveAllMenu = fieldWaiting.length
+			? `<div class="jv-menu"><button type="button" class="jv-btn" data-menu="eg-approve-all"${S.pending['eg:approve-all'] ? ' disabled' : ''}>${S.pending['eg:approve-all'] ? 'Approving…' : 'Approve All ▾'}</button><div class="jv-menu-list" data-list="eg-approve-all" hidden>
+            <button type="button" data-eg-approve-all="all">All · ${fmt(fieldWaiting.length)}</button>
+            ${approveNets.map((k) => `<button type="button" data-eg-approve-all="${esc(k)}">${esc(net(k))} · ${fmt(fieldWaiting.filter((d) => d.network === k).length)}</button>`).join('')}
+          </div></div>`
+			: '';
 		const shown = S.egAll ? waitingList : waitingList.slice(0, EG_SHOWN);
 		const more =
 			waitingList.length > EG_SHOWN
@@ -8284,6 +8401,7 @@ export function mountJarvis({
 				: '';
 		const waitingBody =
 			egFilter(g.waiting) +
+			(approveAllMenu ? `<div class="jv-actions">${approveAllMenu}</div>` : '') +
 			(waitingList.length
 				? `<ol class="jv-props">${shown
 						.map(
@@ -8606,7 +8724,7 @@ export function mountJarvis({
 			]) +
 			`<div class="jv-grid">${briefPanel('engagement')}
             ${panel('engagement-pulse', `System pulse${pulse ? ' · ' + (pulse.label || pulse.level) : ''}`, pulseBody, { wide: true, data: (pulse && pulse.kpis) || [], note: 'Green / yellow / red across mode, scout and Mac heartbeats, Reddit sync, action success, approval queue and daily caps (#4561). Dry run logs likes/reposts/follows; approved replies still post. Do not flip Go live on every network at once — API nets first.' })}
-            ${panel('engagement-waiting', `Replies waiting for you${g.waiting.length ? ' · ' + g.waiting.length : ''}`, waitingBody, { wide: true, data: g.waiting.map((d) => ({ network: d.network, url: d.url, author: who(d), score: d.score, draft: d.actions.reply.draft, expires: d.actions.reply.expiresAt })), note: "Approve tells Jarvis to send a field reply (never a clipboard paste). Trend drafts (scout-drafts.json, #3814) use Save (no post): the decision is stored and nothing goes to any network. Your edit goes when you changed the text. A draft in a language other than English shows Gemini's English translation under it (#2630). Field drafts expire 6 hours after the scout found the post, or a day for an answer to a comment on our reply. No draft is made in a conversation we already answered; on Bluesky, Mastodon and YouTube the poster also checks the post itself before it sends, and comments on our replies, posts and clips there come back here to like and answer. An approved field reply posts at once on Bluesky, Mastodon and YouTube (in a dry run too); on X, LinkedIn, Meta and TikTok it waits for the Mac's browser agent (#1991). A profile-campaign message with no fresh post goes under their latest post of the last year (#3461)." })}
+            ${panel('engagement-waiting', `Replies waiting for you${g.waiting.length ? ' · ' + g.waiting.length : ''}`, waitingBody, { wide: true, data: g.waiting.map((d) => ({ network: d.network, url: d.url, author: who(d), score: d.score, draft: d.actions.reply.draft, expires: d.actions.reply.expiresAt })), note: "Approve tells Jarvis to send a field reply (never a clipboard paste). Approve All approves every waiting field reply on a network (or all networks) at once (#4579). Trend drafts (scout-drafts.json, #3814) use Save (no post): the decision is stored and nothing goes to any network. Your edit goes when you changed the text. A draft in a language other than English shows Gemini's English translation under it (#2630). Field drafts expire 6 hours after the scout found the post, or a day for an answer to a comment on our reply. No draft is made in a conversation we already answered; on Bluesky, Mastodon and YouTube the poster also checks the post itself before it sends, and comments on our replies, posts and clips there come back here to like and answer. An approved field reply posts at once on Bluesky, Mastodon and YouTube (in a dry run too); on X, LinkedIn, Meta and TikTok it waits for the Mac's browser agent (#1991). A profile-campaign message with no fresh post goes under their latest post of the last year (#3461)." })}
             ${panel('engagement-meta-scout', 'Meta scout', metaBody, { wide: true, data: meta ? [meta] : [], note: 'Umbrella run (#3613): cloud scout plus Mac, Reddit, owner-tags and student passes, stored in engagement_meta_runs. Learning (#4237) keeps scoped lessons, odds and questions for Carlos.' })}
             ${panel('engagement-status', 'Scout', statusBody, { wide: true, data: g.runs, note: 'Every 30 minutes. Pause stops every planned action, draft, reply and push at once; the scout keeps reading so the reports stay whole. In a dry run, planned likes, reposts and follows are only logged; Go live carries them out. Gemini (#4561): enable API networks first, then browser canaries — never all at once.' })}
             ${panel('engagement-accounts', 'Accounts', accountsBody, { wide: true, data: accounts, note: "The poster acts as these accounts. Connect signs in on the network's own page and comes back here; Mastodon is marked as a bot when it connects." })}
@@ -8704,6 +8822,45 @@ export function mountJarvis({
 		loadExternal(['engagement']);
 	}
 
+	/** Approve All field replies on one network or every network (#4579). */
+	async function egDecideAll(network) {
+		const g = S.external.engagement;
+		if (!g || !g.waiting) return;
+		const net = String(network || 'all');
+		const field = g.waiting.filter((d) => !(d.campaign === 'scout-trend' || d.noPost === true));
+		const list = net === 'all' ? field : field.filter((d) => d.network === net);
+		if (!list.length) {
+			toast('No waiting field reply' + (net === 'all' ? '' : ' on that network') + '.', 5000);
+			return;
+		}
+		const label =
+			net === 'all' ? 'every network' : ((g.networks || []).find((n) => n.network === net) || {}).name || net;
+		if (
+			!confirmRun(
+				'approve all ' + list.length + ' waiting field ' + (list.length === 1 ? 'reply' : 'replies') + ' on ' + label
+			)
+		)
+			return;
+		S.pending['eg:approve-all'] = true;
+		render();
+		const out = await call('engagement-decide-all', { network: net }).catch((error) => ({
+			ok: false,
+			error: error.message,
+		}));
+		S.pending['eg:approve-all'] = false;
+		if (!out.ok) {
+			toast('Not approved: ' + out.error, 6000);
+			render();
+			return;
+		}
+		const done = new Set((out.results || []).filter((r) => r.ok).map((r) => r.key));
+		g.waiting = g.waiting.filter((x) => !done.has(x.key));
+		done.forEach((k) => delete S.egDrafts[k]);
+		render();
+		toast(out.message || 'Approved.', 7000);
+		loadExternal(['engagement']);
+	}
+
 	async function egSettings(patch, ask) {
 		if (ask && !confirmRun(ask)) return;
 		const out = await call('engagement-settings', { settings: patch }).catch((error) => ({
@@ -8757,6 +8914,23 @@ export function mountJarvis({
 			error: error.message,
 		}));
 		toast(out.ok ? out.message : 'Not saved: ' + out.error, 6000);
+		loadExternal(['engagement']);
+	}
+
+	async function otDecideAll(act) {
+		const decision = act === 'dismiss' ? 'dismiss' : 'approve';
+		const n = (((S.external.engagement || {}).ownerTags || {}).accounts || {}).suggested || 0;
+		if (!n) return;
+		if (!confirmRun((decision === 'approve' ? 'approve' : 'dismiss') + ' all ' + n + ' suggested owner-tag accounts'))
+			return;
+		S.pending['ot:all'] = true;
+		render();
+		const out = await call('owner-tags-decide-all', { decision }).catch((error) => ({
+			ok: false,
+			error: error.message,
+		}));
+		S.pending['ot:all'] = false;
+		toast(out.message || (out.ok === false ? 'Not saved: ' + out.error : 'Done.'), 6000);
 		loadExternal(['engagement']);
 	}
 
@@ -11958,6 +12132,30 @@ export function mountJarvis({
 		}
 		if (t.dataset.learnDecide) {
 			learnDecide(t.dataset.id, t.dataset.learnDecide);
+			return;
+		}
+		if (t.dataset.egApproveAll) {
+			egDecideAll(t.dataset.egApproveAll);
+			return;
+		}
+		if (t.dataset.csatDecideAll) {
+			decideCsatAll(t.dataset.csatDecideAll);
+			return;
+		}
+		if (t.dataset.socialDecideAll) {
+			decideSocialAll(t.dataset.socialDecideAll);
+			return;
+		}
+		if (t.dataset.noticeDecideAll) {
+			decideNoticeAll(t.dataset.noticeDecideAll);
+			return;
+		}
+		if (t.dataset.otDecideAll) {
+			otDecideAll(t.dataset.otDecideAll);
+			return;
+		}
+		if (t.dataset.workerDecideAll) {
+			workerDecideAll();
 			return;
 		}
 		if (t.dataset.egDecide) {

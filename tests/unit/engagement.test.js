@@ -296,6 +296,26 @@ test("decideReply approves, takes an edit within the network's limit, dismisses,
 	assert.throws(() => E.decideReply({ actions: {} }, 'approve', '', 'c', NOW), /no reply draft/);
 });
 
+test('expiryWarnAt uses Chicago windows: overnight previous night, otherwise one hour before (#4579)', () => {
+	// 2026-12-02 10:00 America/Chicago (CST = UTC-6) → warn at 09:00 Chicago.
+	const morning = Date.parse('2026-12-02T16:00:00Z');
+	assert.equal(E.expiryWarnAt(morning), Date.parse('2026-12-02T15:00:00Z'));
+	assert.equal(E.chicagoParts(morning).hour, 10);
+	// 2026-12-02 03:00 America/Chicago → previous night 20:00 Chicago (2026-12-01).
+	const overnight = Date.parse('2026-12-02T09:00:00Z');
+	assert.equal(E.chicagoParts(overnight).hour, 3);
+	assert.equal(E.expiryWarnAt(overnight), E.chicagoAt(2026, 12, 1, 20, 0));
+	assert.equal(E.needsExpiryWarn({ status: 'waiting', expiresAt: new Date(morning).toISOString() }, morning - 30 * 60 * 1000), true);
+	assert.equal(E.needsExpiryWarn({ status: 'waiting', expiresAt: new Date(morning).toISOString() }, morning - 2 * 3600000), false);
+	assert.equal(
+		E.needsExpiryWarn(
+			{ status: 'waiting', expiresAt: new Date(overnight).toISOString(), expiryWarnedAt: '2026-12-01T20:05:00Z' },
+			E.chicagoAt(2026, 12, 1, 21, 0)
+		),
+		false
+	);
+});
+
 test('rollup, report and the report mail add up across days and against the window before', () => {
 	const docs = [
 		{
@@ -677,6 +697,72 @@ test('a post first seen quiet is decided again once it starts to trend, counted 
 		false
 	);
 	assert.equal(E.rises({ verdict: 'watch' }, { network: 'hn', score: 99 }, E.settings({}), NOW), false);
+});
+
+test('decideAll approves by network or all, and warnExpiring pushes once before expiry (#4579)', async () => {
+	const db = fakeDb();
+	const pushed = [];
+	const deps = {
+		db,
+		fetch: async () => ({ ok: false, status: 503 }),
+		env: {},
+		now: NOW,
+		inc: (n) => ({ inc: n }),
+		push: async (m) => {
+			pushed.push(m);
+		},
+	};
+	const allKey = 'bluesky_aaaaaaaaaaaaaaaaaaaa';
+	const otherKey = 'mastodon_bbbbbbbbbbbbbbbbbbbb';
+	await db.collection('engagement_posts').doc(allKey).set({
+		network: 'bluesky',
+		score: 9,
+		seenAt: hoursAgo(1),
+		actions: { reply: { status: 'waiting', draft: 'Bluesky draft.', expiresAt: hoursAgo(-4) } },
+	});
+	await db.collection('engagement_posts').doc(otherKey).set({
+		network: 'mastodon',
+		score: 8,
+		seenAt: hoursAgo(1),
+		actions: { reply: { status: 'waiting', draft: 'Mastodon draft.', expiresAt: hoursAgo(-4) } },
+	});
+	await db.collection('jarvis_settings').doc('engagement').set({ paused: true });
+	const bulk = await J.decideAll(Object.assign({}, deps, { now: NOW + 800000 }), { network: 'bluesky' }, 'carlos');
+	assert.equal(bulk.approved, 1);
+	assert.equal(bulk.failed, 0);
+	assert.equal(db.data.get('engagement_posts/' + allKey).actions.reply.status, 'approved');
+	assert.equal(db.data.get('engagement_posts/' + otherKey).actions.reply.status, 'waiting');
+	const bulkAll = await J.decideAll(Object.assign({}, deps, { now: NOW + 900000 }), { network: 'all' }, 'carlos');
+	assert.equal(bulkAll.approved, 1);
+	assert.equal(db.data.get('engagement_posts/' + otherKey).actions.reply.status, 'approved');
+
+	const warnDb = fakeDb();
+	const warnPush = [];
+	const expSoon = new Date(NOW + 45 * 60 * 1000).toISOString();
+	await warnDb.collection('engagement_posts').doc('mastodon_cccccccccccccccccccc').set({
+		network: 'mastodon',
+		actions: { reply: { status: 'waiting', draft: 'Soon.', expiresAt: expSoon } },
+	});
+	const warned = await J.warnExpiring({
+		db: warnDb,
+		now: NOW,
+		push: async (m) => {
+			warnPush.push(m);
+		},
+	});
+	assert.equal(warned.warned, 1);
+	assert.equal(warnPush.length, 1);
+	assert.match(warnPush[0].title, /expire/);
+	assert.ok(warnDb.data.get('engagement_posts/mastodon_cccccccccccccccccccc').actions.reply.expiryWarnedAt);
+	const againWarn = await J.warnExpiring({
+		db: warnDb,
+		now: NOW + 60000,
+		push: async (m) => {
+			warnPush.push(m);
+		},
+	});
+	assert.equal(againWarn.warned, 0);
+	assert.equal(warnPush.length, 1);
 });
 
 test('a paused scout reads and counts but drafts and pushes nothing, and expired drafts are counted', async () => {

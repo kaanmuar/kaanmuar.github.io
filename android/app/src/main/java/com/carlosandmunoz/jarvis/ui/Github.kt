@@ -1272,6 +1272,13 @@ private fun WorkerPanel(s: UiState, vm: JarvisViewModel, modifier: Modifier, ask
         val gated = Github.gated(tasks)
         if (gated.isNotEmpty()) {
             Caption("At the gate · ${gated.size}")
+            ActionButton("Approve All at the gate · ${gated.size}", s.ghRows["worker:all"]?.state == "running") {
+                ask("approve all ${gated.size} worker PRs at the gate (each merges once CI is green and the countdown ends)") {
+                    vm.ghRow("worker:all", "worker-decide-all", mapOf("decision" to JsonPrimitive("approve")), "Approving every gated PR…") { out ->
+                        GhResult("done", out.str("message") ?: "Approved.", null, null)
+                    }
+                }
+            }
             gated.forEach { GateCard(it, s, vm, ask, open) }
         }
         Caption("Last tasks")

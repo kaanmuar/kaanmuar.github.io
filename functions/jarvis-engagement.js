@@ -130,6 +130,80 @@ async function expire(deps) {
 	return n;
 }
 
+/**
+ * Warn Carlos before waiting engagement decisions expire (#4579): field replies and trial DMs.
+ * CST windows via E.expiryWarnAt: overnight (1–8am Chicago) → previous night 20:00; otherwise ≥1h before.
+ * One summary push per kind per scout run; marks actions.<kind>.expiryWarnedAt so each fires once.
+ */
+async function warnExpiring(deps) {
+	const { db, now, push } = deps;
+	if (!push) return { warned: 0, replies: 0, dms: 0 };
+	const at = new Date(now).toISOString();
+	let warned = 0;
+	const out = { warned: 0, replies: 0, dms: 0, overnight: false, networks: {} };
+	for (const [action, label, tag] of [
+		['reply', 'replies', 'jarvis-engage-expiry-warn'],
+		['dm', 'DMs', 'jarvis-engage-dm-expiry-warn'],
+	]) {
+		const snap = await db
+			.collection('engagement_posts')
+			.where('actions.' + action + '.status', '==', 'waiting')
+			.limit(200)
+			.get();
+		const due = snap.docs
+			.map((d) => ({ ref: d.ref, key: d.id, doc: Object.assign({ key: d.id }, d.data()) }))
+			.filter((row) => E.needsExpiryWarn((row.doc.actions || {})[action], now));
+		if (!due.length) continue;
+		const byNet = {};
+		due.forEach((row) => {
+			const net = row.doc.network || '?';
+			byNet[net] = (byNet[net] || 0) + 1;
+			out.networks[net] = (out.networks[net] || 0) + 1;
+		});
+		const counts = Object.keys(byNet)
+			.sort()
+			.map((k) => ((E.NETWORKS[k] || {}).name || k) + ' ' + byNet[k])
+			.join(' · ');
+		const overnight = due.some((row) => {
+			const h = E.chicagoParts(Date.parse(((row.doc.actions || {})[action] || {}).expiresAt || '')).hour;
+			return h >= 1 && h <= 8;
+		});
+		if (overnight) out.overnight = true;
+		const n = due.length;
+		const word = action === 'dm' ? (n === 1 ? 'DM' : 'DMs') : n === 1 ? 'reply' : 'replies';
+		await push({
+			kind: 'engagement',
+			title: overnight
+				? n + ' ' + word + ' expire overnight — approve tonight'
+				: n + ' ' + word + ' expire within an hour',
+			body: counts + '. Open Engagement → Approve All, or approve each draft.',
+			lines: due.slice(0, 5).map((row) => {
+				const r = (row.doc.actions || {})[action] || {};
+				const name = (E.NETWORKS[row.doc.network] || {}).name || row.doc.network;
+				return name + ': ' + String(r.draft || row.doc.about || row.doc.title || '').slice(0, 100);
+			}),
+			tab: 'products:engagement',
+			tag,
+			ref:
+				'engagement-expiry-' +
+				action +
+				':' +
+				due
+					.map((row) => row.key)
+					.slice(0, 8)
+					.join(','),
+		}).catch(() => null);
+		for (const row of due) {
+			await row.ref.update({ ['actions.' + action + '.expiryWarnedAt']: at, updatedAt: at });
+		}
+		warned += n;
+		if (action === 'reply') out.replies = n;
+		else out.dms = n;
+	}
+	out.warned = warned;
+	return out;
+}
+
 /** Authors already planned for a follow in the last 30 days, as "network:handle". */
 async function followed(db, now) {
 	const snap = await db
@@ -972,6 +1046,7 @@ async function scout(deps) {
 	const started = Date.now();
 	const conf = await readSettings(db);
 	const expired = await expire(deps).catch(() => 0);
+	const expiryWarn = await warnExpiring(deps).catch(() => ({ warned: 0 }));
 	const creds = await Act.readCreds(db).catch(() => ({}));
 	const site = (deps.site || env.SITE || 'https://carlosandmunoz.com/').replace(/\/?$/, '/');
 	const [read, sweep] = await Promise.all([
@@ -1076,6 +1151,7 @@ async function scout(deps) {
 		drafted: took.drafted,
 		pushed: took.pushed,
 		expired,
+		expiryWarned: (expiryWarn && expiryWarn.warned) || 0,
 		done: sum('done'),
 		dry: sum('dry'),
 		missed: sum('missed'),
@@ -1488,6 +1564,67 @@ async function decideScout(deps, body, by) {
 		status: 'approved',
 		message: 'Saved. Nothing was posted (trending-tag draft stays noPost).',
 	};
+}
+
+/**
+ * Approve every waiting field reply and/or trial DM, or only those on one network (#4579).
+ * body.what: "reply" (default) | "dm" | "all". Skips scout trend drafts (noPost) for replies.
+ * Reuses decide() per key so posting / Mac queue / daily counters stay the same as a single Approve.
+ */
+async function decideAll(deps, body, by) {
+	const { db, now } = deps;
+	const network = String((body && body.network) || 'all')
+		.trim()
+		.toLowerCase();
+	const what = String((body && body.what) || 'reply')
+		.trim()
+		.toLowerCase();
+	if (network && network !== 'all' && !E.NETWORKS[network]) throw new Error('Unknown network: ' + network);
+	if (!['reply', 'dm', 'all'].includes(what)) throw new Error('Approve replies, DMs, or all.');
+	const kinds = what === 'all' ? ['reply', 'dm'] : [what];
+	const results = [];
+	for (const action of kinds) {
+		const snap = await db
+			.collection('engagement_posts')
+			.where('actions.' + action + '.status', '==', 'waiting')
+			.limit(200)
+			.get();
+		const docs = snap.docs
+			.map((d) => Object.assign({ key: d.id }, d.data()))
+			.filter((d) => action !== 'reply' || (d.campaign !== SCOUT_CAMPAIGN && d.noPost !== true))
+			.filter((d) => network === 'all' || !network || d.network === network)
+			.filter((d) => {
+				const exp = Date.parse(((d.actions || {})[action] || {}).expiresAt || '');
+				return !Number.isFinite(exp) || exp >= now;
+			})
+			.sort((a, b) => (b.score || 0) - (a.score || 0) || String(a.key).localeCompare(String(b.key)));
+		for (const d of docs) {
+			try {
+				const payload =
+					action === 'dm' ? { key: d.key, decision: 'approve', what: 'dm' } : { key: d.key, decision: 'approve' };
+				const out = await decide(deps, payload, by);
+				results.push({ key: d.key, network: d.network, what: action, ok: true, status: out.status });
+			} catch (error) {
+				results.push({
+					key: d.key,
+					network: d.network,
+					what: action,
+					ok: false,
+					error: String((error && error.message) || error).slice(0, 160),
+				});
+			}
+		}
+	}
+	const approved = results.filter((r) => r.ok).length;
+	const failed = results.filter((r) => !r.ok).length;
+	const label = network && network !== 'all' ? (E.NETWORKS[network] || {}).name || network : 'every network';
+	const kindLabel = what === 'dm' ? 'DM' : what === 'all' ? 'reply/DM' : 'field reply';
+	const message = !results.length
+		? 'No waiting ' + kindLabel + (network && network !== 'all' ? ' on ' + label : '') + '.'
+		: approved
+			? 'Approved ' + approved + ' on ' + label + (failed ? ' (' + failed + ' could not be approved).' : '.')
+			: 'None approved (' + failed + ' failed).';
+	return { approved, failed, total: results.length, network: network || 'all', what, results, message };
 }
 
 /** Approve, edit or dismiss a waiting reply, or a waiting DM (what: "dm"). Approve always queues or sends; never copies to paste (#3461). Scout trend drafts (#3814) only record a decision and never post. */
@@ -2050,7 +2187,9 @@ module.exports = {
 	resultsTicket,
 	windowOf,
 	decide,
+	decideAll,
 	decideScout,
+	warnExpiring,
 	scoutBrief,
 	loadScoutDrafts,
 	SCOUT_ID,
