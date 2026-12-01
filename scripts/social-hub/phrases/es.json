@@ -2852,6 +2852,10 @@
  "One server setting covers them all.": "Un ajuste del servidor los cubre todos.",
  "One site, one GA4 property, one ⟦1⟧.": "Un sitio, una propiedad GA4, un ⟦1⟧.",
  "One stray comma hides all of it.": "Una coma suelta lo oculta todo.",
+ "One stray comma hides all of…": {
+  "text": "Una coma perdida oculta todo...",
+  "machine": true
+ },
  "One stray comma hides all…": {
   "text": "Una coma perdida lo oculta todo...",
   "machine": true
@@ -3233,6 +3237,10 @@
  },
  "Resize images to at most twice the width they are shown at, and give phones smaller…": {
   "text": "Cambie el tamaño de las imágenes a como máximo el doble del ancho en el que se muestran y haga que los teléfonos sean más pequeños...",
+  "machine": true
+ },
+ "Resize images to at most twice the width they are shown at, and give…": {
+  "text": "Cambie el tamaño de las imágenes a como máximo el doble del ancho en el que se muestran y proporcione...",
   "machine": true
  },
  "Resolve's Michael Johnson outlined a keep-or-cut approach to link building, from qualifying publishers and earning roundup placements to creating linkable assets and a ⟦1⟧-day execution plan.": {

@@ -1,0 +1,62 @@
+Text,Image URL,Tags,Posting Time
+"drainageservice.ie: 73. The gap: framing.
+
+Send frame-ancestors 'self' in the CSP, or X-Frame-Options: SAMEORIGIN, so other…
+
+carlosandmunoz.com/qa-review?live=u-drainageservice-ie&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-drainageservice-ie","https://carlosandmunoz.com/media/social-posts/auto-2026-12-01/feed/01-u-drainageservice-ie.jpg","","2026-12-02 08:35"
+"Scored 55 of 100. The gap: text contrast.
+
+Keep body text at a 4.5:1 contrast ratio or more against its…
+
+carlosandmunoz.com/qa-review?live=u-draingridalasortodoncia-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-draingridalasortodoncia-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-01/feed/02-u-draingridalasortodoncia-com.jpg","","2026-12-03 13:25"
+"drainkingplumbers.ca: 50. The gap: JSON-LD.
+
+Validate each JSON-LD block after every release. One stray comma hides all of…
+
+carlosandmunoz.com/qa-review?live=u-drainkingplumbers-ca&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-drainkingplumbers-ca","https://carlosandmunoz.com/media/social-posts/auto-2026-12-01/feed/03-u-drainkingplumbers-ca.jpg","","2026-12-04 11:35"
+"dralaralavin.com.br: 80. The gap: oversized images.
+
+Resize images to at most twice the width they are shown at, and give…
+
+carlosandmunoz.com/qa-review?live=u-dralaralavin-com-br&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-dralaralavin-com-br","https://carlosandmunoz.com/media/social-posts/auto-2026-12-01/feed/04-u-dralaralavin-com-br.jpg","","2026-12-05 09:50"
+"draluzorozco.com: 65. The gap: form labels.
+
+Give every input a visible label tied to it with for and id. Screen readers announce…
+
+carlosandmunoz.com/qa-review?live=u-draluzorozco-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-draluzorozco-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-01/feed/05-u-draluzorozco-com.jpg","","2026-12-06 16:55"
+"dranarelisloreto.com: 51. The gap: HSTS.
+
+Send Strict-Transport-Security with a max-age of at least a year, so browsers…
+
+carlosandmunoz.com/qa-review?live=u-dranarelisloreto-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-dranarelisloreto-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-01/feed/06-u-dranarelisloreto-com.jpg","","2026-12-07 16:05"
+"drfelixdiaz.com: 54. The gap: form labels.
+
+Give every input a visible label tied to it with for and id. Screen readers announce it…
+
+carlosandmunoz.com/qa-review?live=u-drfelixdiaz-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-drfelixdiaz-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-01/feed/07-u-drfelixdiaz-com.jpg","","2026-12-08 15:30"
+"drfrost.org: 64. The gap: form labels.
+
+Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap…
+
+carlosandmunoz.com/qa-review?live=u-drfrost-org&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-drfrost-org","https://carlosandmunoz.com/media/social-posts/auto-2026-12-01/feed/08-u-drfrost-org.jpg","","2026-12-09 11:15"
+"drjunengomezdiaz.com: 51. The gap: framing.
+
+Send frame-ancestors 'self' in the CSP, or X-Frame-Options: SAMEORIGIN, so…
+
+carlosandmunoz.com/qa-review?live=u-drjunengomezdiaz-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-drjunengomezdiaz-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-01/feed/09-u-drjunengomezdiaz-com.jpg","","2026-12-10 14:10"
+"drleakplumbing.com.au: 74. The gap: link names.
+
+Give every link text that says where it goes. An icon alone needs an…
+
+carlosandmunoz.com/qa-review?live=u-drleakplumbing-com-au&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-drleakplumbing-com-au","https://carlosandmunoz.com/media/social-posts/auto-2026-12-01/feed/10-u-drleakplumbing-com-au.jpg","","2026-12-11 14:25"
+"drsamuelmaximo.com: 75. The gap: the https redirect.
+
+Redirect every http request to https with one permanent 301, then add HSTS.
+
+carlosandmunoz.com/qa-review?live=u-drsamuelmaximo-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-drsamuelmaximo-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-01/feed/11-u-drsamuelmaximo-com.jpg","","2026-12-12 16:10"
+"dsporto.de: 55. The gap: ARIA roles.
+
+Use native HTML elements first. When you use ARIA roles, nest them the way the role requires.
+
+carlosandmunoz.com/qa-review?live=u-dsporto-de&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-dsporto-de
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-01/feed/12-u-dsporto-de.jpg","","2026-12-13 13:00"

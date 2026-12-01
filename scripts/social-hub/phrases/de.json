@@ -1891,6 +1891,10 @@
  "One server setting covers them all.": "Eine Servereinstellung deckt alle ab.",
  "One site, one GA4 property, one ⟦1⟧.": "Eine Website, eine GA4-Property, ein ⟦1⟧.",
  "One stray comma hides all of it.": "Ein verirrtes Komma versteckt alles.",
+ "One stray comma hides all of…": {
+  "text": "Ein verirrtes Komma verbirgt alles ...",
+  "machine": true
+ },
  "One stray comma hides all…": {
   "text": "Ein verirrtes Komma verbirgt alles ...",
   "machine": true
@@ -2135,6 +2139,10 @@
  },
  "Resize images to at most twice the width they are shown at, and give phones smaller…": {
   "text": "Ändern Sie die Größe von Bildern auf höchstens das Doppelte der Breite, in der sie angezeigt werden, und verkleinern Sie die Telefone …",
+  "machine": true
+ },
+ "Resize images to at most twice the width they are shown at, and give…": {
+  "text": "Ändern Sie die Größe von Bildern auf höchstens das Doppelte der Breite, in der sie angezeigt werden, und geben Sie…",
   "machine": true
  },
  "Retire the UA- tag; feed one GA4 property through Tag Manager or gtag, not both.": "Mustern Sie das UA-Tag aus; speisen Sie eine GA4-Property über Tag Manager oder gtag, nicht beides.",

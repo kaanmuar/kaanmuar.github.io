@@ -550,6 +550,10 @@
  "But ⟦1⟧ form controls have no label.": "Ma ⟦1⟧ controlli dei form non hanno label.",
  "But ⟦1⟧ front-end libraries have known flaws.": "Ma ⟦1⟧ librerie front-end hanno vulnerabilità note.",
  "But ⟦1⟧ has Google MX records and no SPF or DMARC record, so anyone can send mail in its name.": "Ma ⟦1⟧ ha record MX di Google e nessun record SPF o DMARC, quindi chiunque può inviare email a suo nome.",
+ "But ⟦1⟧ images are more than twice the size shown.": {
+  "text": "Ma ⟦1⟧ immagini sono più del doppio della dimensione mostrata.",
+  "machine": true
+ },
  "But ⟦1⟧ images below the first screen load straight away.": {
   "text": "Ma ⟦1⟧ immagini sotto la prima schermata vengono caricate immediatamente.",
   "machine": true
@@ -1811,6 +1815,10 @@
  "One server setting covers them all.": "Un’impostazione del server le copre tutte.",
  "One site, one GA4 property, one ⟦1⟧.": "Un sito, una proprietà GA4, un ⟦1⟧.",
  "One stray comma hides all of it.": "Una virgola di troppo nasconde tutto.",
+ "One stray comma hides all of…": {
+  "text": "Una virgola vagante nasconde tutto...",
+  "machine": true
+ },
  "One stray comma hides all…": {
   "text": "Una virgola vagante nasconde tutto...",
   "machine": true
@@ -2041,6 +2049,14 @@
  "Report: ⟦1⟧": "Report: ⟦1⟧",
  "Reporting SEO when GA4 sees less": "Riportare la SEO quando GA4 vede meno",
  "Request your error page and every PDF you link to.": "Richiedi la tua pagina di errore e ogni PDF che colleghi.",
+ "Resize images to at most twice the width they are shown at, and give phones smaller files with srcset.": {
+  "text": "Ridimensiona le immagini fino a un massimo del doppio della larghezza in cui vengono visualizzate e fornisci ai telefoni file più piccoli con srcset.",
+  "machine": true
+ },
+ "Resize images to at most twice the width they are shown at, and give…": {
+  "text": "Ridimensiona le immagini al massimo al doppio della larghezza in cui sono mostrate e dai...",
+  "machine": true
+ },
  "Retire the UA- tag; feed one GA4 property through Tag Manager or gtag, not both.": "Dismetti il tag UA-; alimenta una sola proprietà GA4 tramite Tag Manager o gtag, non entrambi.",
  "Return a real ⟦1⟧ status for unknown paths, with a helpful page, so search engines drop dead URLs.": "Restituisci un vero stato ⟦1⟧ per i percorsi sconosciuti, con una pagina utile, così i motori di ricerca scartano gli URL morti.",
  "Return a real ⟦1⟧ status for unknown URLs, with a helpful page and a search box.": "Restituisci un vero stato ⟦1⟧ per gli URL sconosciuti, con una pagina utile e una casella di ricerca.",
@@ -2446,6 +2462,10 @@
  },
  "The gap: no page analyzed carries JSON-LD naming who runs the site.": "La lacuna: nessuna pagina analizzata ha JSON-LD che dica chi gestisce il sito.",
  "The gap: outdated libraries.": "La lacuna: librerie obsolete.",
+ "The gap: oversized images.": {
+  "text": "Il divario: immagini sovradimensionate.",
+  "machine": true
+ },
  "The gap: page titles.": "La lacuna: i titoli delle pagine.",
  "The gap: schema fields.": "La lacuna: i campi schema.",
  "The gap: search.": {

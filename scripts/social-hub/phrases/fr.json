@@ -1891,6 +1891,10 @@
  "One server setting covers them all.": "Un seul réglage serveur les couvre toutes.",
  "One site, one GA4 property, one ⟦1⟧.": "Un site, une propriété GA4, un ⟦1⟧.",
  "One stray comma hides all of it.": "Une virgule égarée masque tout.",
+ "One stray comma hides all of…": {
+  "text": "Une virgule égarée cache tout…",
+  "machine": true
+ },
  "One stray comma hides all…": {
   "text": "Une virgule égarée cache tout…",
   "machine": true
@@ -2135,6 +2139,10 @@
  },
  "Resize images to at most twice the width they are shown at, and give phones smaller…": {
   "text": "Redimensionnez les images à au plus deux fois la largeur sur laquelle elles sont affichées et réduisez la taille des téléphones…",
+  "machine": true
+ },
+ "Resize images to at most twice the width they are shown at, and give…": {
+  "text": "Redimensionnez les images à au plus deux fois la largeur à laquelle elles sont affichées et donnez…",
   "machine": true
  },
  "Retire the UA- tag; feed one GA4 property through Tag Manager or gtag, not both.": "Retirez la balise UA- ; alimentez une seule propriété GA4 via Tag Manager ou gtag, pas les deux.",
