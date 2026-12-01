@@ -110,22 +110,25 @@ async function huntReddit(limit, now) {
 		}
 	);
 	const hits = [];
-	await withNetwork('reddit', async (page, net) => {
-		for (const { id, q } of queries.slice(0, Math.min(8, queries.length))) {
-			console.log('Reddit search:', q);
-			const posts = await net.read(page, q).catch((e) => {
-				console.log('  fail:', e.message);
-				return [];
+	// One Chrome per query: Reddit's search page sometimes kills the Playwright context mid-run.
+	for (const { id, q } of queries.slice(0, Math.min(8, queries.length))) {
+		console.log('Reddit search:', q);
+		try {
+			const posts = await withNetwork('reddit', async (page, net) => {
+				const got = await net.read(page, q);
+				await pause(1500, 3000);
+				return got;
 			});
-			console.log('  →', posts.length, 'posts');
-			for (const p of posts) {
+			console.log('  →', (posts || []).length, 'posts');
+			for (const p of posts || []) {
 				const hit = toHit(p, id, pack, lex, canon, now);
 				if (hit) hits.push(hit);
 			}
-			await pause(2000, 4000);
-			if (hits.length >= limit * 3) break;
+		} catch (e) {
+			console.log('  fail:', e.message || e);
 		}
-	});
+		if (hits.length >= limit * 3) break;
+	}
 	return hits;
 }
 
@@ -133,7 +136,7 @@ async function huntLinkedIn(limit, now) {
 	const pack = Hound.packOf();
 	const canon = Hound.canonOf();
 	const lex = Hound.lexOf();
-	const booleans = (canon.linkedin_booleans || []).slice(0, 6);
+	const booleans = (canon.linkedin_booleans || []).slice(0, 10);
 	const hits = [];
 	await withNetwork('linkedin', async (page, net) => {
 		for (const q of booleans) {
