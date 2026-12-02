@@ -1097,6 +1097,10 @@
   "text": "Entscheiden Sie pro Bot in ⟦1⟧: Erlauben Sie den Antwortmaschinen, von denen Sie zitiert werden möchten ...",
   "machine": true
  },
+ "Decide per bot in ⟦1⟧: allow the answer engines you want to be cited…": {
+  "text": "Entscheiden Sie pro Bot in ⟦1⟧: Erlauben Sie den Antwortmaschinen, von denen Sie zitiert werden möchten …",
+  "machine": true
+ },
  "Decide per bot in ⟦1⟧: allow the answer engines you want to be…": "Entscheiden Sie pro Bot in ⟦1⟧: Lassen Sie die Answer Engines zu, von denen Sie…",
  "Decide per bot in ⟦1⟧: allow the answer engines you want…": {
   "text": "Entscheiden Sie pro Bot in ⟦1⟧: Lassen Sie die gewünschten Antwort-Engines zu ...",
@@ -1692,6 +1696,10 @@
   "text": "Laden Sie jedes Mess-Tag einmal von einem Ort aus, sodass jeder Besuch einmal zählt.",
   "machine": true
  },
+ "Load each measurement tag once, from one place, so every visit counts…": {
+  "text": "Laden Sie jedes Mess-Tag einmal von einem Ort aus, damit jeder Besuch zählt …",
+  "machine": true
+ },
  "Load each measurement tag once, from one place, so every visit…": {
   "text": "Laden Sie jedes Mess-Tag einmal von einem Ort, also bei jedem Besuch ...",
   "machine": true
@@ -1704,6 +1712,10 @@
  },
  "Load tracking only after a consent choice, or use Consent Mode v2 so tags wait…": {
   "text": "Laden Sie das Tracking erst nach einer Einwilligungsauswahl oder verwenden Sie den Einwilligungsmodus v2, damit die Tags warten …",
+  "machine": true
+ },
+ "Load tracking only after a consent choice, or use Consent Mode v2 so…": {
+  "text": "Laden Sie das Tracking erst nach einer Einwilligungsauswahl oder verwenden Sie den Einwilligungsmodus v2, um …",
   "machine": true
  },
  "Load your page and press Tab once.": "Laden Sie Ihre Seite und drücken Sie einmal die Tabulatortaste.",
@@ -1863,6 +1875,10 @@
  "One attribute fixes every page.": "Ein Attribut repariert jede Seite.",
  "One attribute makes it usable by voice.": "Ein Attribut macht es per Sprache bedienbar.",
  "One attribute per page.": "Ein Attribut pro Seite.",
+ "One automated analysis of public pages on ⟦1⟧ Dec ⟦2⟧, requested through QA-lab URL Review.": {
+  "text": "Eine automatisierte Analyse öffentlicher Seiten am ⟦1⟧ Dezember ⟦2⟧, angefordert durch QA-lab URL Review.",
+  "machine": true
+ },
  "One automated analysis of public pages on ⟦1⟧ Nov ⟦2⟧, one of the most visited sites in its country, from QA-lab URL Review's country sweep.": {
   "text": "Eine automatisierte Analyse öffentlicher Seiten am ⟦1⟧ November ⟦2⟧, einer der meistbesuchten Websites in ihrem Land, aus der Ländersuche von QA-lab URL Review.",
   "machine": true
@@ -2127,6 +2143,10 @@
  "Render the main text on the server, or prerender the start page.": "Rendern Sie den Haupttext auf dem Server oder prerendern Sie die Startseite.",
  "Render the title, a description, and the main text on the server, so crawlers and AI answers can read them.": "Rendern Sie Titel, Beschreibung und Haupttext auf dem Server, damit Crawler und KI-Antworten sie lesen können.",
  "Renew the TLS certificate automatically, and alert well before it expires.": "Erneuern Sie das TLS-Zertifikat automatisch und alarmieren Sie lange vor dem Ablauf.",
+ "Renew the TLS certificate automatically, and alert…": {
+  "text": "Erneuern Sie das TLS-Zertifikat automatisch und benachrichtigen Sie…",
+  "machine": true
+ },
  "Replace ALLOW-FROM with Content-Security-Policy: frame-ancestors 'self' plus the one partner you allow.": "Ersetzen Sie ALLOW-FROM durch Content-Security-Policy: frame-ancestors 'self' plus den einen Partner, den Sie zulassen.",
  "Report link sits in the bio.": "Der Berichtslink steht in der Bio.",
  "Report-Only shows what would be blocked, so you can enforce with confidence a week later.": "Report-Only zeigt, was blockiert würde, damit Sie eine Woche später sicher durchsetzen können.",
@@ -2337,6 +2357,10 @@
   "machine": true
  },
  "SEO ⟦1⟧, GEO ⟦2⟧, Analytics ⟦3⟧, Security ⟦4⟧, A11y ⟦5⟧, Speed ⟦6⟧. ⟦7⟧, ⟦8⟧ page analyzed, ⟦9⟧ Oct ⟦10⟧.": "SEO ⟦1⟧, GEO ⟦2⟧, Analytics ⟦3⟧, Sicherheit ⟦4⟧, A11y ⟦5⟧, Tempo ⟦6⟧. ⟦7⟧, ⟦8⟧ Seite analysiert, ⟦9⟧. Okt. ⟦10⟧.",
+ "SEO ⟦1⟧, GEO ⟦2⟧, Analytics ⟦3⟧, Security ⟦4⟧, A11y ⟦5⟧, Speed ⟦6⟧. ⟦7⟧, ⟦8⟧ pages analyzed, ⟦9⟧ Dec ⟦10⟧.": {
+  "text": "SEO ⟦1⟧, GEO ⟦2⟧, Analytics ⟦3⟧, Sicherheit ⟦4⟧, A11y ⟦5⟧, Geschwindigkeit ⟦6⟧. ⟦7⟧, ⟦8⟧ Seiten analysiert, ⟦9⟧ Dez. ⟦10⟧.",
+  "machine": true
+ },
  "SEO ⟦1⟧, GEO ⟦2⟧, Analytics ⟦3⟧, Security ⟦4⟧, A11y ⟦5⟧, Speed ⟦6⟧. ⟦7⟧, ⟦8⟧ pages analyzed, ⟦9⟧ Nov ⟦10⟧.": {
   "text": "SEO ⟦1⟧, GEO ⟦2⟧, Analytics ⟦3⟧, Sicherheit ⟦4⟧, A11y ⟦5⟧, Geschwindigkeit ⟦6⟧. ⟦7⟧, ⟦8⟧ Seiten analysiert, ⟦9⟧ Nov. ⟦10⟧.",
   "machine": true
@@ -2374,6 +2398,10 @@
  },
  "Serve ⟦1⟧ from the same host as the pages it lists, and…": {
   "text": "Stellen Sie ⟦1⟧ vom selben Host bereit wie die darin aufgelisteten Seiten, und…",
+  "machine": true
+ },
+ "Serve ⟦1⟧ from the same host as the pages…": {
+  "text": "Stellen Sie ⟦1⟧ vom selben Host wie die Seiten bereit …",
   "machine": true
  },
  "Serve a ⟦1⟧ with a Sitemap: line.": "Liefern Sie eine ⟦1⟧ mit einer Sitemap:-Zeile aus.",
@@ -2734,6 +2762,10 @@
  },
  "Tighten the content security policy one directive at a time, starting from…": {
   "text": "Verschärfen Sie die Inhaltssicherheitsrichtlinie Schritt für Schritt, beginnend mit …",
+  "machine": true
+ },
+ "Tighten the content security policy one directive at a time…": {
+  "text": "Verschärfen Sie die Inhaltssicherheitsrichtlinie Schritt für Schritt.",
   "machine": true
  },
  "Time to first byte is a floor for everything else.": "Die Time to First Byte ist die Untergrenze für alles andere.",

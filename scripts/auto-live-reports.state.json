@@ -616,9 +616,5 @@
   "sec-hsts",
   "sec-hsts"
  ],
- "socialPending": {
-  "batch": "auto-2026-12-02",
-  "count": 12,
-  "at": "2026-12-02T09:28:43.720Z"
- }
+ "socialPending": null
 }
