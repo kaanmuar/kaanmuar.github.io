@@ -311,7 +311,8 @@ jobs:
             || { echo "::warning::Google's translator refused; $BATCH keeps the languages the phrasebooks cover."; node scripts/social-hub/translate-captions.js "$BATCH"; }
 
       - name: Slot the day's reviews in the social calendar
-        run: node scripts/social-calendar.js --write --batch "${{ steps.batch.outputs.batch }}"
+        # --move-queued: today's auto batch (and reviews it displaces) follow the near-term calendar on the next buffer-batch --sync (#4619).
+        run: node scripts/social-calendar.js --write --move-queued --batch "${{ steps.batch.outputs.batch }}"
 
       - name: Install the critical CSS builder
         run: |
