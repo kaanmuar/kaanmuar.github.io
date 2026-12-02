@@ -1,6 +1,205 @@
 {
  "runs": [
   {
+   "at": "2026-12-02T02:13:26.229Z",
+   "run": {
+    "id": 46780763484,
+    "url": "https://github.com/kaanmuar/kaanmuar.github.io/actions/runs/46780763484"
+   },
+   "status": "ok",
+   "error": "",
+   "pages": 3239,
+   "scored": 3219,
+   "failed": 20,
+   "below": 1555,
+   "avg": {
+    "mobile": 88,
+    "desktop": 97
+   },
+   "safe": {
+    "branch": "pagespeed/safe-2026-12-02",
+    "files": [
+     "assets/social/feed-de.json",
+     "assets/social/feed-es.json",
+     "assets/social/feed-fr.json",
+     "assets/social/feed-it.json",
+     "assets/social/feed-pt.json",
+     "assets/social/feed.json",
+     "assets/social/rss-de.xml",
+     "assets/social/rss-es.xml",
+     "assets/social/rss-fr.xml",
+     "assets/social/rss-it.xml",
+     "assets/social/rss-pt.xml",
+     "assets/social/rss.xml",
+     "qa-review-social-de.html",
+     "qa-review-social-es.html",
+     "qa-review-social-fr.html",
+     "qa-review-social-it.html",
+     "qa-review-social-pt.html",
+     "qa-review-social.html",
+     "sitemap-social.xml",
+     "social/auto-2026-10-21/01-u-teaminternational-com-de.html",
+     "social/auto-2026-10-21/01-u-teaminternational-com-es.html",
+     "social/auto-2026-10-21/01-u-teaminternational-com-fr.html",
+     "social/auto-2026-10-21/01-u-teaminternational-com-it.html",
+     "social/auto-2026-10-21/01-u-teaminternational-com-pt.html",
+     "social/auto-2026-10-21/01-u-teaminternational-com.html",
+     "social/auto-2026-10-21/02-u-epssura-com-de.html",
+     "social/auto-2026-10-21/02-u-epssura-com-es.html",
+     "social/auto-2026-10-21/02-u-epssura-com-fr.html",
+     "social/auto-2026-10-21/02-u-epssura-com-it.html",
+     "social/auto-2026-10-21/02-u-epssura-com-pt.html",
+     "social/auto-2026-10-21/02-u-epssura-com.html",
+     "social/auto-2026-10-22/01-u-uber-com-de.html",
+     "social/auto-2026-10-22/01-u-uber-com-es.html",
+     "social/auto-2026-10-22/01-u-uber-com-fr.html",
+     "social/auto-2026-10-22/01-u-uber-com-it.html",
+     "social/auto-2026-10-22/01-u-uber-com-pt.html",
+     "social/auto-2026-10-22/01-u-uber-com.html",
+     "social/auto-2026-10-22/02-u-mercadolibre-com-co-de.html",
+     "social/auto-2026-10-22/02-u-mercadolibre-com-co-es.html",
+     "social/auto-2026-10-22/02-u-mercadolibre-com-co-fr.html",
+     "social/auto-2026-10-22/02-u-mercadolibre-com-co-it.html",
+     "social/auto-2026-10-22/02-u-mercadolibre-com-co-pt.html",
+     "social/auto-2026-10-22/02-u-mercadolibre-com-co.html",
+     "social/auto-2026-10-22/03-u-whatsapp-com-de.html",
+     "social/auto-2026-10-22/03-u-whatsapp-com-es.html",
+     "social/auto-2026-10-22/03-u-whatsapp-com-fr.html",
+     "social/auto-2026-10-22/03-u-whatsapp-com-it.html",
+     "social/auto-2026-10-22/03-u-whatsapp-com-pt.html",
+     "social/auto-2026-10-22/03-u-whatsapp-com.html",
+     "social/auto-2026-10-22/04-u-telegram-com-de.html",
+     "social/auto-2026-10-22/04-u-telegram-com-es.html",
+     "social/auto-2026-10-22/04-u-telegram-com-fr.html",
+     "social/auto-2026-10-22/04-u-telegram-com-it.html",
+     "social/auto-2026-10-22/04-u-telegram-com-pt.html",
+     "social/auto-2026-10-22/04-u-telegram-com.html",
+     "social/auto-2026-10-22/05-u-lamega-com-co-de.html",
+     "social/auto-2026-10-22/05-u-lamega-com-co-es.html",
+     "social/auto-2026-10-22/05-u-lamega-com-co-fr.html",
+     "social/auto-2026-10-22/05-u-lamega-com-co-it.html",
+     "social/auto-2026-10-22/05-u-lamega-com-co-pt.html"
+    ],
+    "fixes": [
+     {
+      "page": "social/auto-2026-11-18/18-u-agenciadeviajestravelone-cl-fr.html",
+      "kind": "fonts",
+      "detail": "Preconnected to fonts.gstatic.com."
+     }
+    ],
+    "pages": [
+     {
+      "file": "social/pick/i-made-playwright-3-5x-faster.html",
+      "mobile": {
+       "before": 85,
+       "after": 85,
+       "runs": 5
+      },
+      "desktop": {
+       "before": 99,
+       "after": 98,
+       "runs": 5
+      },
+      "url": "https://carlosandmunoz.com/social/pick/i-made-playwright-3-5x-faster.html"
+     },
+     {
+      "file": "social/auto-2026-11-18/18-u-agenciadeviajestravelone-cl-fr.html",
+      "mobile": {
+       "before": 91,
+       "after": 91,
+       "runs": 5
+      },
+      "desktop": {
+       "before": 100,
+       "after": 100,
+       "runs": 5
+      },
+      "url": "https://carlosandmunoz.com/social/auto-2026-11-18/18-u-agenciadeviajestravelone-cl-fr.html"
+     },
+     {
+      "file": "social/pick/i-made-playwright-3-5x-faster-es.html",
+      "mobile": {
+       "before": 86,
+       "after": 86,
+       "runs": 5
+      },
+      "desktop": {
+       "before": 94,
+       "after": 94,
+       "runs": 5
+      },
+      "url": "https://carlosandmunoz.com/social/pick/i-made-playwright-3-5x-faster-es.html"
+     },
+     {
+      "file": "social/promo-social-hub-2026-10/33-clips-it.html",
+      "mobile": {
+       "before": 94,
+       "after": 94,
+       "runs": 5
+      },
+      "desktop": {
+       "before": 98,
+       "after": 98,
+       "runs": 5
+      },
+      "url": "https://carlosandmunoz.com/social/promo-social-hub-2026-10/33-clips-it.html"
+     },
+     {
+      "file": "social/pick/bolt-s-scooters-are-becoming-accessibility-sensors.html",
+      "mobile": {
+       "before": 76,
+       "after": 76,
+       "runs": 5
+      },
+      "desktop": {
+       "before": 95,
+       "after": 95,
+       "runs": 5
+      },
+      "url": "https://carlosandmunoz.com/social/pick/bolt-s-scooters-are-becoming-accessibility-sensors.html"
+     },
+     {
+      "file": "social/pick/ai-visibility-data-avoid-4-traps-prioritize-the-right-work.html",
+      "mobile": {
+       "before": 75,
+       "after": 75,
+       "runs": 5
+      },
+      "desktop": {
+       "before": 93,
+       "after": 94,
+       "runs": 5
+      },
+      "url": "https://carlosandmunoz.com/social/pick/ai-visibility-data-avoid-4-traps-prioritize-the-right-work.html"
+     }
+    ],
+    "verdict": {
+     "up": false,
+     "reason": "No page rose 3 points or more.",
+     "drops": 0,
+     "rises": 0,
+     "missing": 0
+    },
+    "note": "1 fix was dropped: the pages are generated, and their builder (scripts/regen-generated.sh) wrote them again. Those fixes belong in the builder.",
+    "error": ""
+   },
+   "ai": {
+    "branch": null,
+    "files": [],
+    "fixes": [],
+    "pages": [],
+    "verdict": {
+     "up": false,
+     "reason": "Nothing to change.",
+     "drops": 0,
+     "rises": 0,
+     "missing": 0
+    },
+    "note": "",
+    "error": ""
+   }
+  },
+  {
    "at": "2026-11-30T19:03:07.603Z",
    "run": {
     "id": 46476198956,
