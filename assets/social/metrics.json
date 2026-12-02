@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-01T00:30:06.289Z",
+ "updatedAt": "2026-12-02T09:33:30.242Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -22,9 +22,6 @@
     "views": 6,
     "likes": 2,
     "comments": 2
-   },
-   "facebook": {
-    "likes": 1
    }
   },
   "auto-2026-10-21/02-u-epssura-com": {
@@ -346,7 +343,7 @@
     "views": 2
    },
    "tiktok": {
-    "impressions": 84,
+    "impressions": 86,
     "views": 96,
     "likes": 3,
     "comments": 1
@@ -856,9 +853,10 @@
     "views": 2
    },
    "tiktok": {
-    "impressions": 79,
-    "views": 80,
-    "likes": 2
+    "impressions": 80,
+    "views": 81,
+    "likes": 3,
+    "comments": 1
    },
    "youtube": {
     "views": 4
@@ -873,6 +871,11 @@
    },
    "x": {
     "impressions": 2
+   },
+   "tiktok": {
+    "views": 2,
+    "likes": 1,
+    "comments": 1
    }
   },
   "auto-2026-10-26/06-u-montessori-edu-co": {
@@ -888,7 +891,12 @@
     "impressions": 3
    },
    "youtube": {
-    "views": 2
+    "views": 3
+   },
+   "tiktok": {
+    "views": 1,
+    "likes": 1,
+    "comments": 1
    }
   },
   "auto-2026-10-26/07-u-cgb-edu-co": {
@@ -896,13 +904,14 @@
     "views": 2
    },
    "tiktok": {
+    "impressions": 66,
     "views": 68
    },
    "x": {
     "impressions": 1
    },
    "youtube": {
-    "views": 7
+    "views": 8
    }
   },
   "auto-2026-10-26/08-u-movichhotels-com": {
@@ -911,6 +920,12 @@
    },
    "telegram": {
     "views": 1
+   },
+   "x": {
+    "impressions": 1
+   },
+   "bluesky": {
+    "likes": 1
    }
   },
   "auto-2026-10-26/09-u-hotelestequendama-com-co": {
@@ -922,6 +937,9 @@
    },
    "x": {
     "impressions": 1
+   },
+   "bluesky": {
+    "likes": 1
    }
   },
   "auto-2026-10-26/10-u-zizonline-com": {
@@ -929,7 +947,20 @@
     "views": 1
    },
    "bluesky": {
+    "likes": 2
+   },
+   "linkedin": {
+    "impressions": 1
+   },
+   "tiktok": {
+    "views": 73,
     "likes": 1
+   },
+   "x": {
+    "impressions": 1
+   },
+   "youtube": {
+    "views": 13
    }
   },
   "auto-2026-10-26/11-u-tamiltvserial-com": {
@@ -937,7 +968,24 @@
     "views": 1
    },
    "bluesky": {
-    "likes": 1
+    "likes": 2
+   },
+   "linkedin": {
+    "impressions": 2
+   },
+   "x": {
+    "impressions": 3
+   },
+   "youtube": {
+    "views": 38
+   }
+  },
+  "auto-2026-10-26/12-vs-taknai-com": {
+   "linkedin": {
+    "impressions": 1
+   },
+   "x": {
+    "impressions": 1
    }
   },
   "auto-2026-10-27/01-u-ciedi-edu-co": {
@@ -963,6 +1011,11 @@
    "facebook": {
     "impressions": 1,
     "likes": 1
+   }
+  },
+  "auto-2026-10-27/02-u-ghlhoteles-com": {
+   "linkedin": {
+    "impressions": 1
    }
   },
   "auto-2026-11-02/01-u-edeq-com-co": {
@@ -1147,7 +1200,20 @@
     "views": 1
    },
    "bluesky": {
+    "likes": 2
+   },
+   "linkedin": {
+    "impressions": 1
+   },
+   "tiktok": {
+    "views": 67,
     "likes": 1
+   },
+   "x": {
+    "impressions": 1
+   },
+   "youtube": {
+    "views": 3
    }
   },
   "auto-2026-11-03/09-u-udg-mx": {
@@ -1169,6 +1235,19 @@
     "impressions": 2,
     "likes": 2,
     "shares": 2
+   }
+  },
+  "auto-2026-11-03/10-vs-kabinedasnovinhas-com": {
+   "linkedin": {
+    "impressions": 5,
+    "likes": 1,
+    "comments": 1
+   },
+   "x": {
+    "impressions": 3
+   },
+   "youtube": {
+    "views": 1
    }
   },
   "auto-2026-11-04/01-u-selia-co": {
@@ -1698,7 +1777,7 @@
     "impressions": 1
    },
    "youtube": {
-    "views": 5
+    "views": 6
    }
   },
   "auto-2026-11-15/03-vs-mccabespharmacy-com": {
@@ -2069,6 +2148,7 @@
     "comments": 1
    },
    "tiktok": {
+    "impressions": 37,
     "views": 43,
     "shares": 1
    },
@@ -2084,6 +2164,7 @@
     "views": 2
    },
    "tiktok": {
+    "impressions": 53,
     "views": 60
    },
    "x": {
@@ -2097,12 +2178,29 @@
    },
    "telegram": {
     "views": 1
+   },
+   "x": {
+    "impressions": 2
+   },
+   "bluesky": {
+    "likes": 1
    }
   },
   "auto-2026-11-19/59-u-appacademy-io": {
    "telegram": {
     "views": 3
    },
+   "x": {
+    "impressions": 1
+   },
+   "youtube": {
+    "views": 3
+   },
+   "bluesky": {
+    "likes": 1
+   }
+  },
+  "auto-2026-11-19/65-u-arconstrucciones-com": {
    "x": {
     "impressions": 1
    }
@@ -2157,6 +2255,11 @@
    },
    "youtube": {
     "views": 2
+   },
+   "tiktok": {
+    "views": 1,
+    "likes": 1,
+    "comments": 1
    }
   },
   "auto-2026-11-27/01-u-decathlon-com-py": {
@@ -2181,6 +2284,30 @@
    },
    "x": {
     "impressions": 1
+   },
+   "tiktok": {
+    "views": 1
+   },
+   "bluesky": {
+    "likes": 1
+   }
+  },
+  "auto-2026-11-29/01-u-dentology-com-mx": {
+   "linkedin": {
+    "impressions": 1,
+    "comments": 1
+   },
+   "x": {
+    "impressions": 3
+   },
+   "youtube": {
+    "views": 1
+   },
+   "telegram": {
+    "views": 1
+   },
+   "bluesky": {
+    "likes": 2
    }
   },
   "battle-vs-2026-11/01-vs-seo-scorecard": {
@@ -2983,6 +3110,11 @@
     "likes": 1
    }
   },
+  "launch-2026-10/de/performance": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "launch-2026-10/de/security": {
    "telegram": {
     "views": 1
@@ -3261,6 +3393,11 @@
    }
   },
   "live/2026-11-29": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "live/2026-12-01": {
    "telegram": {
     "views": 1
    }
@@ -3585,7 +3722,7 @@
     "impressions": 2
    },
    "tiktok": {
-    "impressions": 69,
+    "impressions": 70,
     "views": 70,
     "likes": 2,
     "comments": 1
@@ -3768,6 +3905,7 @@
     "views": 3
    },
    "tiktok": {
+    "impressions": 61,
     "views": 62
    },
    "x": {
@@ -3785,10 +3923,14 @@
     "views": 2
    },
    "tiktok": {
+    "impressions": 73,
     "views": 73
    },
    "x": {
     "impressions": 1
+   },
+   "bluesky": {
+    "likes": 1
    }
   },
   "runs-100/17-stanford": {
@@ -3799,7 +3941,14 @@
     "views": 1
    },
    "bluesky": {
+    "likes": 1,
     "shares": 1
+   },
+   "tiktok": {
+    "views": 1
+   },
+   "x": {
+    "impressions": 1
    }
   },
   "runs-100/18-harvard": {
@@ -3808,6 +3957,12 @@
    },
    "telegram": {
     "views": 1
+   },
+   "tiktok": {
+    "views": 1
+   },
+   "bluesky": {
+    "likes": 1
    }
   },
   "runs-100/19-nodejs": {
@@ -3815,7 +3970,41 @@
     "views": 1
    },
    "bluesky": {
-    "likes": 1
+    "likes": 2
+   },
+   "linkedin": {
+    "impressions": 1
+   },
+   "tiktok": {
+    "views": 66,
+    "likes": 2
+   },
+   "x": {
+    "impressions": 1
+   },
+   "youtube": {
+    "views": 4
+   }
+  },
+  "runs-100/20-rust": {
+   "linkedin": {
+    "impressions": 2
+   },
+   "x": {
+    "impressions": 1
+   },
+   "youtube": {
+    "views": 1
+   }
+  },
+  "runs-100/21-kubernetes": {
+   "x": {
+    "impressions": 1
+   }
+  },
+  "runs-100/22-apache": {
+   "linkedin": {
+    "impressions": 1
    }
   },
   "runs-2026-10/01-govuk": {
@@ -4264,7 +4453,7 @@
    },
    "tiktok": {
     "impressions": 92,
-    "views": 102,
+    "views": 105,
     "likes": 3
    },
    "youtube": {
@@ -4382,7 +4571,7 @@
     "impressions": 3
    },
    "telegram": {
-    "views": 317
+    "views": 325
    },
    "reddit": {
     "likes": 1
@@ -4797,16 +4986,16 @@
  },
  "pages": {
   "Facebook Page": {
-   "asked": 238,
-   "answered": 238,
-   "insights": 238
+   "asked": 247,
+   "answered": 247,
+   "insights": 247
   }
  },
  "channels": {
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2026-12-01T00:30:06.289Z",
+   "at": "2026-12-02T09:33:30.242Z",
    "history": [
     {
      "date": "2026-11-05",
@@ -4890,6 +5079,10 @@
     },
     {
      "date": "2026-12-01",
+     "members": 3
+    },
+    {
+     "date": "2026-12-02",
      "members": 3
     }
    ]

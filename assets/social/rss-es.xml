@@ -304,7 +304,9 @@ Informe: https://carlosandmunoz.com/qa-review.html?live=u-arconstrucciones-com
 
 Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
 
-#Accessibility #Chrome #DevOps #QA #A11y #QAlab</description>
+#Accessibility #Chrome #DevOps #QA #A11y #QAlab
+
+https://www.youtube.com/shorts/9c3YQsFb9BA</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/65-u-arconstrucciones-com.jpg" length="242252" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/65-u-arconstrucciones-com.jpg" medium="image" type="image/jpeg"/>
     </item>
@@ -324,7 +326,9 @@ Informe completo: https://carlosandmunoz.com/qa-review.html?live=u-armultiservic
 
 Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
 
-#WebSecurity #SoftwareTesting #Vulnerability #QA #HSTS #QAlab</description>
+#WebSecurity #SoftwareTesting #Vulnerability #QA #HSTS #QAlab
+
+https://www.youtube.com/shorts/O8GmRddWkow</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/71-u-armultiservicios-com-sv.jpg" length="230423" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/71-u-armultiservicios-com-sv.jpg" medium="image" type="image/jpeg"/>
     </item>
@@ -447,6 +451,29 @@ Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
 #SEO #SRE #Automation #QA #BrokenLinks #QAlab</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-29/feed/02-u-dentosmilecl-com.jpg" length="236702" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-29/feed/02-u-dentosmilecl-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>Barrido nocturno: 978 sitios en 71 países, del 24 de noviembre al 30 de noviembre</title>
+      <link>https://carlosandmunoz.com/social/pick/nightly-sweep-978-sites-in-71-countries-nov-24-to-nov-30-es.html</link>
+      <guid isPermaLink="false">pick/nightly-sweep-978-sites-in-71-countries-nov-24-to-nov-30-es</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Recomendado</category>
+      <category>Field sweep</category>
+      <description>Nuestro barrido nocturno revisó 978 sitios web públicos en 71 países la semana pasada (del 24 de noviembre al 30 de noviembre).
+
+Lo que surgió con más frecuencia entre los problemas principales de cada sitio:
+• Texto con muy poco contraste de color: 58% de sitios
+• Sin encabezado HSTS: 52% de sitios
+• Campos de formulario sin etiqueta: 51% de sitios
+
+La mayoría de estas son pequeñas correcciones. Vea un caso completo y su solución en nuestro informe de muestra:
+https://carlosandmunoz.com/qa-review.html?sample=1&amp;week=2026-12-01
+
+¿Ya hiciste una reseña? Su informe se vuelve a abrir gratis durante 7 días.
+
+https://carlosandmunoz.com/qa-review.html?sample=1&amp;week=2026-12-01</description>
+      <enclosure url="https://carlosandmunoz.com/assets/social/sweep-roundup/2026-12-01.jpg" length="120031" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/assets/social/sweep-roundup/2026-12-01.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
       <title>as-klimatechnik.ch: 82. El punto débil: enlaces rotos.</title>
@@ -1002,26 +1029,6 @@ Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
 #SEO #OpenSource #WebDev #QA #SERP #QAlab</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/07-u-artisandob-fr.jpg" length="233830" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/07-u-artisandob-fr.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>bancatlan.hn: 65. El punto débil: etiquetas de formulario.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-21/06-u-bancatlan-hn-es.html</link>
-      <guid isPermaLink="false">auto-2026-11-21/06-u-bancatlan-hn-es</guid>
-      <pubDate>Fri, 27 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Revisión de sitio</category>
-      <category>Requested</category>
-      <description>Todos los enlaces internos abiertos respondieron, y los rastreadores de búsqueda y de respuestas con IA pueden leer la página de inicio. Pero 40 controles de formulario no tienen etiqueta.
-
-Lección: Dale a cada campo una etiqueta visible vinculada con for e id. Los lectores de pantalla la anuncian y el área táctil crece.
-
-Un análisis automatizado de páginas públicas el 21 de noviembre de 2026, solicitado a través de QA-lab URL Review. Una línea base, no un dictamen.
-Consulta el informe completo: https://carlosandmunoz.com/qa-review.html?live=u-bancatlan-hn
-
-Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #DevOps #QA #Forms #A11y #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/06-u-bancatlan-hn.jpg" length="236790" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/06-u-bancatlan-hn.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

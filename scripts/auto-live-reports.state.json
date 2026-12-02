@@ -1,5 +1,5 @@
 {
- "since": "2026-12-01T00:20:42.525Z",
+ "since": "2026-12-02T09:15:53.420Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
@@ -595,14 +595,30 @@
   "drjunengomezdiaz.com": "2026-12-01",
   "drleakplumbing.com.au": "2026-12-01",
   "drsamuelmaximo.com": "2026-12-01",
-  "dsporto.de": "2026-12-01"
+  "dsporto.de": "2026-12-01",
+  "electricista24.pro": "2026-12-02",
+  "electricista24.uy": "2026-12-02",
+  "electricistaadomicilio.com.ar": "2026-12-02",
+  "electricistaautorizadoporute.com.uy": "2026-12-02",
+  "electricistacapfed.com.ar": "2026-12-02",
+  "electricistadeguate.com": "2026-12-02",
+  "electricistaenmontevideo24horas.com.uy": "2026-12-02",
+  "electricistamd-madrid.es": "2026-12-02",
+  "electricistamorillas.com": "2026-12-02",
+  "electricistapanama.com": "2026-12-02",
+  "electricistaquito.com": "2026-12-02",
+  "electricistas-24-horas.localo.site": "2026-12-02"
  },
  "recent": [
-  "ax-aria-required-children",
-  "sec-http",
-  "ax-link-name",
-  "sec-frame",
-  "a11y-labels"
+  "seo-sitemap-offhost",
+  "ax-color-contrast",
+  "an-consent",
+  "sec-hsts",
+  "sec-hsts"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2026-12-02",
+  "count": 12,
+  "at": "2026-12-02T09:28:43.720Z"
+ }
 }

@@ -339,6 +339,19 @@
    ],
    "at": "2026-11-09"
   },
+  "adobecar.com": {
+   "country": "CR",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry CR",
+    "phone +506 2542 4800",
+    "phone +50625424888 (legal/contact page)",
+    "address names CR"
+   ],
+   "at": "2026-12-02"
+  },
   "advanceconstrucciones.com": {
    "country": "AR",
    "scope": "country",
@@ -430,6 +443,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-13"
+  },
+  "agenciadigitalcostarica.com": {
+   "country": "CR",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry CR",
+    "schema.org addressCountry CR (legal/contact page)",
+    "phone +506-4000-0992",
+    "phone +506-4000-0992 (legal/contact page)"
+   ],
+   "at": "2026-12-02"
   },
   "agencyestrategia360.com": {
    "country": "ES",
@@ -3453,6 +3479,19 @@
    ],
    "at": "2026-11-09"
   },
+  "clickdigitalcr.com": {
+   "country": "CR",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry CR",
+    "schema.org addressCountry CR (legal/contact page)",
+    "phone +506 8470 2777",
+    "phone +506 8470 2777 (legal/contact page)"
+   ],
+   "at": "2026-12-02"
+  },
   "clima-power.com": {
    "country": "EC",
    "scope": "country",
@@ -3793,6 +3832,19 @@
     "Google Maps link in SV"
    ],
    "at": "2026-11-09"
+  },
+  "cococreativo.com": {
+   "country": "CR",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry CR",
+    "phone +50688611818",
+    "address names CR",
+    "written in es, spoken in CR"
+   ],
+   "at": "2026-12-02"
   },
   "codigodelsur.com": {
    "country": "UY",
@@ -8807,6 +8859,19 @@
    ],
    "at": "2026-11-09"
   },
+  "hco.com": {
+   "country": "US",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry US (legal/contact page)",
+    "phone +1 3054448800",
+    "phone +1-305-444-8800 (legal/contact page)",
+    "written in en, spoken in US"
+   ],
+   "at": "2026-12-02"
+  },
   "hcsperu.com": {
    "country": "PE",
    "scope": "country",
@@ -8890,6 +8955,16 @@
     "phone +493091611242 (legal/contact page)"
    ],
    "at": "2026-11-10"
+  },
+  "here.com": {
+   "country": "NL",
+   "scope": "country",
+   "confidence": 0.85,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry NL"
+   ],
+   "at": "2026-12-02"
   },
   "herreriarua.com": {
    "country": "VE",
@@ -9090,6 +9165,19 @@
    ],
    "at": "2026-11-09"
   },
+  "homes-costarica.com": {
+   "country": "CR",
+   "scope": "country",
+   "confidence": 0.88,
+   "by": "signals",
+   "evidence": [
+    "phone +(506) 8332 5035",
+    "phone +(506) 8332 5035 (legal/contact page)",
+    "Google Maps link in CR (legal/contact page)",
+    "address names CR"
+   ],
+   "at": "2026-12-02"
+  },
   "honda.com": {
    "country": "",
    "scope": "worldwide",
@@ -9196,6 +9284,16 @@
     "written in es, spoken in VE"
    ],
    "at": "2026-11-20"
+  },
+  "hotelirazu.com": {
+   "country": "CR",
+   "scope": "country",
+   "confidence": 0.85,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry CR"
+   ],
+   "at": "2026-12-02"
   },
   "hotelmiramarperu.com": {
    "country": "PE",
@@ -9702,6 +9800,19 @@
     "RDAP registrant in PE"
    ],
    "at": "2026-11-09"
+  },
+  "inmobiliariacdj.com": {
+   "country": "CR",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry CR",
+    "phone +50650022727",
+    "phone +50650022727 (legal/contact page)",
+    "address names CR"
+   ],
+   "at": "2026-12-02"
   },
   "innovaclimatizacion.com": {
    "country": "GB",
@@ -11295,6 +11406,19 @@
    ],
    "at": "2026-11-09"
   },
+  "logolabstudiocr.com": {
+   "country": "CR",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry CR",
+    "schema.org addressCountry CR (legal/contact page)",
+    "phone +506 7036-4538",
+    "phone +506 7036-4538 (legal/contact page)"
+   ],
+   "at": "2026-12-02"
+  },
   "lolajacknz.com": {
    "country": "NZ",
    "scope": "country",
@@ -12162,6 +12286,19 @@
     "in the CrUX top sites of GM only"
    ],
    "at": "2026-11-09"
+  },
+  "miticofitness.com": {
+   "country": "BO",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry BO",
+    "phone +59177700867",
+    "address names BO",
+    "address names BO (legal/contact page)"
+   ],
+   "at": "2026-12-02"
   },
   "mitsloan.mit.edu": {
    "country": "US",
@@ -15722,6 +15859,19 @@
    ],
    "at": "2026-11-09"
   },
+  "remaxcentralcr.com": {
+   "country": "CR",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry CR",
+    "phone +50640700661",
+    "phone +50640700661 (legal/contact page)",
+    "address names CR"
+   ],
+   "at": "2026-12-02"
+  },
   "remaxhabitat.com": {
    "country": "VE",
    "scope": "country",
@@ -18393,6 +18543,19 @@
    ],
    "at": "2026-11-13"
   },
+  "syscorpla.com": {
+   "country": "CR",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    "phone +50622901573",
+    "address names CR",
+    "locale es-CR",
+    "written in es, spoken in CR"
+   ],
+   "at": "2026-12-02"
+  },
   "sysmkt.com": {
    "country": "BO",
    "scope": "country",
@@ -21056,6 +21219,19 @@
     "phone +221 772775454 (legal/contact page)"
    ],
    "at": "2026-11-09"
+  },
+  "woooweb.com": {
+   "country": "CR",
+   "scope": "country",
+   "confidence": 0.92,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry CR",
+    "phone +50663322884",
+    "phone +506 63322884 (legal/contact page)",
+    "written in es, spoken in CR"
+   ],
+   "at": "2026-12-02"
   },
   "workinbelize.com": {
    "country": "BZ",

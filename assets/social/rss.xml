@@ -304,7 +304,9 @@ Report: https://carlosandmunoz.com/qa-review.html?live=u-arconstrucciones-com
 
 Review your own site: https://carlosandmunoz.com/qa-review.html
 
-#Accessibility #Chrome #DevOps #QA #A11y #QAlab</description>
+#Accessibility #Chrome #DevOps #QA #A11y #QAlab
+
+https://www.youtube.com/shorts/9c3YQsFb9BA</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/65-u-arconstrucciones-com.jpg" length="242252" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/65-u-arconstrucciones-com.jpg" medium="image" type="image/jpeg"/>
     </item>
@@ -324,7 +326,9 @@ Full report: https://carlosandmunoz.com/qa-review.html?live=u-armultiservicios-c
 
 Review your own site: https://carlosandmunoz.com/qa-review.html
 
-#WebSecurity #SoftwareTesting #Vulnerability #QA #HSTS #QAlab</description>
+#WebSecurity #SoftwareTesting #Vulnerability #QA #HSTS #QAlab
+
+https://www.youtube.com/shorts/O8GmRddWkow</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/71-u-armultiservicios-com-sv.jpg" length="230423" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/71-u-armultiservicios-com-sv.jpg" medium="image" type="image/jpeg"/>
     </item>
@@ -447,6 +451,228 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
 #SEO #SRE #Automation #QA #BrokenLinks #QAlab</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-29/feed/02-u-dentosmilecl-com.jpg" length="236702" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-29/feed/02-u-dentosmilecl-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>A focus ring is a measurement, not a decoration: what our own site scored</title>
+      <link>https://carlosandmunoz.com/social/pick/a-focus-ring-is-a-measurement-not-a-decoration-what-our-own-.html</link>
+      <guid isPermaLink="false">pick/a-focus-ring-is-a-measurement-not-a-decoration-what-our-own-</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Analytics</category>
+      <description>Most teams never see their focus ring. Designers click. Developers click. QA clicks. The ring...
+
+Via DEV, by Design Den Solutions, 2026-11-30.
+
+https://dev.to/designden_solutions_89070/a-focus-ring-is-a-measurement-not-a-decoration-what-our-own-site-scored-5751</description>
+      <media:content url="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fouj0iqhjwhsxpz9ruzji.png" medium="image"/>
+    </item>
+    <item>
+      <title>AlexjComeau/marmalade: Stop paying hundreds for AEO / GEO. Open source alternative to Profound, Peec AI and Jam. Find out which brands AI recommends to your buyers.</title>
+      <link>https://carlosandmunoz.com/social/pick/alexjcomeau-marmalade-stop-paying-hundreds-for-aeo-geo-open-.html</link>
+      <guid isPermaLink="false">pick/alexjcomeau-marmalade-stop-paying-hundreds-for-aeo-geo-open-</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>GEO</category>
+      <description>Stop paying hundreds for AEO / GEO. Open source alternative to Profound, Peec AI and Jam. Find out which brands AI recommends to your buyers.
+
+Via GitHub, by AlexjComeau, 2026-11-29.
+
+https://github.com/AlexjComeau/marmalade</description>
+      <media:content url="https://opengraph.githubassets.com/1/AlexjComeau/marmalade" medium="image"/>
+    </item>
+    <item>
+      <title>CVE-2026-114495: codebase-memory-mcp: Heap buffer overflow on artifact import via int-truncated decompression capacity</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-114495-codebase-memory-mcp-heap-buffer-overflow-on-.html</link>
+      <guid isPermaLink="false">pick/cve-2026-114495-codebase-memory-mcp-heap-buffer-overflow-on-</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>### Summary When a repository contains a `.codebase-memory/` artifact, indexing it imports the artifact automatically. Before 0.9.0 the decompression buffer was allocated with the 64-bit `original_size` from the attacker-controlled `artifact.json`, but the capacity handed to the Zstandard decompressor was truncated to `int`. A size with bit 31 set became negative, was sign-extended back to a…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-01. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-8xwq-xv2x-853r</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
+      <title>CVE-2026-114499: codebase-memory-mcp: Catastrophic backtracking in .gitignore glob matching lets a repository stall the indexer</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-114499-codebase-memory-mcp-catastrophic-backtrackin.html</link>
+      <guid isPermaLink="false">pick/cve-2026-114499-codebase-memory-mcp-catastrophic-backtrackin</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>### Summary The indexer's own `.gitignore` matcher implemented `*` and `**` by backtracking without a bound. A pattern crafted with many wildcards, matched against a long path, made the matcher's work grow exponentially, so a repository could stall discovery indefinitely with a single ignore rule. ### Impact Indexing a malicious repository hung the indexing job and, before the daemon isolated…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-01. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-cjhf-76h2-4hwg</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
+      <title>CVE-2026-125160: TYPO3 CMS — TYPO3 CMS Information Disclosure Vulnerability</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-125160-typo3-cms-typo3-cms-information-disclosure-v.html</link>
+      <guid isPermaLink="false">pick/cve-2026-125160-typo3-cms-typo3-cms-information-disclosure-v</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>TYPO3 CMS contains a generation of error message containing sensitive information vulnerability that could allow an unauthenticated remote attacker to disclose upload storage paths and determine the public URL of attacker-uploaded files, potentially enabling cross-site scripting under affected configurations.
+
+Via CISA KEV, by TYPO3, 2026-11-30.
+
+https://www.cve.org/CVERecord?id=CVE-2026-125160</description>
+      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>CVE-2026-137200: Socket.IO: Engine.IO DoS via unhandled upgrade error</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-137200-socket-io-engine-io-dos-via-unhandled-upgrad.html</link>
+      <guid isPermaLink="false">pick/cve-2026-137200-socket-io-engine-io-dos-via-unhandled-upgrad</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>### Summary A Denial-of-Service (DoS) vulnerability exists in Engine.IO server due to **unhandled socket errors** when processing invalid upgrade requests. If a client sends an upgrade request to a non-Engine.IO path and disconnects abruptly (e.g., via `ECONNRESET`) before the destruction timeout fires, the socket emits an error event with no listener attached, causing the Node.js process to…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-01. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-v775-f652-7rv6</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
+      <title>CVE-2026-139996: React Router: Prototype Pollution via Vendored turbo-stream Deserializer</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-139996-react-router-prototype-pollution-via-vendore.html</link>
+      <guid isPermaLink="false">pick/cve-2026-139996-react-router-prototype-pollution-via-vendore</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>A prototype pollution vulnerability in React Router’s data deserialization may allow attacker-controlled serialized data to interfere with application behavior, potentially compromising application integrity or availability. **Affected Modes:** Framework. Exploitation requires attacker influence over serialized data processed by the affected decoder.
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-01. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-qhgm-jj2j-75wj</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
+      <title>CVE-2026-61500: HTTP File Server (HFS) — Rejetto HTTP File Server (HFS) Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG)…</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-61500-http-file-server-hfs-rejetto-http-file-server.html</link>
+      <guid isPermaLink="false">pick/cve-2026-61500-http-file-server-hfs-rejetto-http-file-server</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>Rejetto HTTP File Server (HFS) contains a use of cryptographically weak pseudo-random number generator vulnerability that allows an unauthenticated remote attacker to recover the session-cookie signing key from predictable values in login responses, forge an administrator session cookie, and execute arbitrary code via the server_code configuration feature.
+
+Via CISA KEV, by Rejetto, 2026-11-30.
+
+https://www.cve.org/CVERecord?id=CVE-2026-61500</description>
+      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>Designing Accessible, Low-Bandwidth Search UIs in TypeScript and Modern CSS</title>
+      <link>https://carlosandmunoz.com/social/pick/designing-accessible-low-bandwidth-search-uis-in-typescript-.html</link>
+      <guid isPermaLink="false">pick/designing-accessible-low-bandwidth-search-uis-in-typescript-</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Accessibility</category>
+      <description>Many frontend performance benchmarks assume users are browsing on flagship laptops over symmetric...
+
+Via DEV, by Oliver, 2026-11-27.
+
+https://dev.to/oliver9870/designing-accessible-low-bandwidth-search-uis-in-typescript-and-modern-css-411a</description>
+      <media:content url="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Ff0pofgbr7lbsu2khdkfm.png" medium="image"/>
+    </item>
+    <item>
+      <title>Engineering for Google Project Jarvis: Semantic DOMs, ARIA Trees, and Agentic Checkout</title>
+      <link>https://carlosandmunoz.com/social/pick/engineering-for-google-project-jarvis-semantic-doms-aria-tre.html</link>
+      <guid isPermaLink="false">pick/engineering-for-google-project-jarvis-semantic-doms-aria-tre</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Accessibility</category>
+      <description>Autonomous browser agents are moving from experimental sandboxes into the browser itself. Google...
+
+Via DEV, by Trend Tube, 2026-11-30.
+
+https://webflur.com/blog/google-project-jarvis-autonomous-chrome-agent</description>
+      <media:content url="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fffis9aggyqrzpqip2tqi.png" medium="image"/>
+    </item>
+    <item>
+      <title>Google’s New Documentation Shows How AI Search Ranks Web Pages via @sejournal, @martinibuster</title>
+      <link>https://carlosandmunoz.com/social/pick/google-s-new-documentation-shows-how-ai-search-ranks-web-pag.html</link>
+      <guid isPermaLink="false">pick/google-s-new-documentation-shows-how-ai-search-ranks-web-pag</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>GEO</category>
+      <description>Google's new documentation explains how AI Search ranks web pages and offers insights into SEO best practices for it. The post Google’s New Documentation Shows How AI Search Ranks Web Pages appeared first on Search Engine Journal .
+
+Via Search Engine Journal, by Roger Montti, 2026-11-30.
+
+https://www.searchenginejournal.com/googles-new-documentation-shows-how-ai-search-ranks-web-pages/599343/</description>
+      <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2026/11/google-ai-attribution-239.jpg" medium="image"/>
+    </item>
+    <item>
+      <title>Nightly sweep: 978 sites in 71 countries, Nov 24 to Nov 30</title>
+      <link>https://carlosandmunoz.com/social/pick/nightly-sweep-978-sites-in-71-countries-nov-24-to-nov-30.html</link>
+      <guid isPermaLink="false">pick/nightly-sweep-978-sites-in-71-countries-nov-24-to-nov-30</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Field sweep</category>
+      <description>Our nightly sweep reviewed 978 public websites in 71 countries last week (Nov 24 to Nov 30).
+
+What came up most often among each site's top issues:
+• Text with too little color contrast: 58% of sites
+• No HSTS header: 52% of sites
+• Form fields without a label: 51% of sites
+
+Most of these are small fixes. See one full case and its fix in our sample report:
+https://carlosandmunoz.com/qa-review.html?sample=1&amp;week=2026-12-01
+
+Ran a review already? Your report reopens free for 7 days.
+
+https://carlosandmunoz.com/qa-review.html?sample=1&amp;week=2026-12-01</description>
+      <enclosure url="https://carlosandmunoz.com/assets/social/sweep-roundup/2026-12-01.jpg" length="120031" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/assets/social/sweep-roundup/2026-12-01.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>rootsiemen/seo-agent-tools: 14 AI SEO agents + free clickable SEO checker tools — Technical, Schema, Sitemap, On-Page, Meta Tags, Robots.txt, AI Readiness, Images, Local, Backlinks, Competitor…</title>
+      <link>https://carlosandmunoz.com/social/pick/rootsiemen-seo-agent-tools-14-ai-seo-agents-free-clickable-s.html</link>
+      <guid isPermaLink="false">pick/rootsiemen-seo-agent-tools-14-ai-seo-agents-free-clickable-s</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>SEO</category>
+      <description>14 AI SEO agents + free clickable SEO checker tools — Technical, Schema, Sitemap, On-Page, Meta Tags, Robots.txt, AI Readiness, Images, Local, Backlinks, Competitor, Internal Links, Content Brief and Keyword research. Live on frinjo.me/seo
+
+Via GitHub, by rootsiemen, 2026-11-26.
+
+https://github.com/rootsiemen/seo-agent-tools</description>
+      <media:content url="https://opengraph.githubassets.com/1/rootsiemen/seo-agent-tools" medium="image"/>
+    </item>
+    <item>
+      <title>The 100-Score Trap: What a Second PageSpeed Audit Finds on a &quot;Finished&quot; Static Blog</title>
+      <link>https://carlosandmunoz.com/social/pick/the-100-score-trap-what-a-second-pagespeed-audit-finds-on-a-.html</link>
+      <guid isPermaLink="false">pick/the-100-score-trap-what-a-second-pagespeed-audit-finds-on-a-</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Performance</category>
+      <description>The 100-Score Trap: What a Second PageSpeed Audit Finds on a &quot;Finished&quot; Static Blog The...
+
+Via DEV, by 静亭雅苑, 2026-12-01.
+
+https://dev.to/whjin/the-100-score-trap-what-a-second-pagespeed-audit-finds-on-a-finished-static-blog-4nn</description>
+      <media:content url="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F9vtygwpaagakfxsj3mcv.png" medium="image"/>
+    </item>
+    <item>
+      <title>You Can’t Make Everything Accessible by April, So What Can You Do?</title>
+      <link>https://carlosandmunoz.com/social/pick/you-can-t-make-everything-accessible-by-april-so-what-can-yo.html</link>
+      <guid isPermaLink="false">pick/you-can-t-make-everything-accessible-by-april-so-what-can-yo</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Accessibility</category>
+      <description>April Is on Its Way! For most organizations that fall under the ADA Title II rule, April 26, 2027, is the deadline to make their web content meet WCAG 2.1 A/AA guidelines. At the time I’m writing this, that leaves under 6 months. On top of that, we’re entering the liminal space between holidays here […]
+
+Via WebAIM, by Lyssa Prince, 2026-11-30.
+
+https://webaim.org/blog/you-cant-make-everything-accessible/</description>
+      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
       <title>as-klimatechnik.ch: 82. The gap: broken links.</title>
@@ -701,276 +927,6 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
 #WebSecurity #SoftwareTesting #CyberSecurity #QA #HSTS #QAlab</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/09-u-artisans-bruno-fr.jpg" length="233821" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/09-u-artisans-bruno-fr.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Scored 48 of 100. The gap: JSON-LD.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-21/08-u-bancointernacional-com-ec.html</link>
-      <guid isPermaLink="false">auto-2026-11-21/08-u-bancointernacional-com-ec</guid>
-      <pubDate>Sun, 29 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 11 JSON-LD blocks do not parse.
-
-Takeaway: Validate each JSON-LD block after every release. One stray comma hides all of it.
-
-One automated analysis of public pages on 21 Nov 2026, requested through QA-lab URL Review. An opening read, not a final call.
-Read the complete report: https://carlosandmunoz.com/qa-review.html?live=u-bancointernacional-com-ec
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#StructuredData #DevOps #SoftwareTesting #QA #SEO #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/08-u-bancointernacional-com-ec.jpg" length="230171" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/08-u-bancointernacional-com-ec.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>biodentalroma.it: 74. The gap: text contrast.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-22/07-u-biodentalroma-it.html</link>
-      <guid isPermaLink="false">auto-2026-11-22/07-u-biodentalroma-it</guid>
-      <pubDate>Sun, 29 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But elements must meet minimum color contrast ratio thresholds.
-
-Carry this forward: Keep body text at a 4.5:1 contrast ratio or more against its background.
-
-One automated analysis of public pages on 22 Nov 2026, requested through QA-lab URL Review. A starting point, not a verdict.
-Full report: https://carlosandmunoz.com/qa-review.html?live=u-biodentalroma-it
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #Outage #DevOps #QA #Contrast #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/07-u-biodentalroma-it.jpg" length="237769" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/07-u-biodentalroma-it.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>cng.edu: 51. The gap: ARIA roles.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-27/02-u-cng-edu.html</link>
-      <guid isPermaLink="false">auto-2026-11-27/02-u-cng-edu</guid>
-      <pubDate>Sun, 29 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every external link that was checked answered, and AI answer and search crawlers may read the start page. But certain ARIA roles must be contained by particular parents.
-
-Takeaway: Use native HTML elements first. When you use ARIA roles, nest them the way the role requires.
-
-One automated analysis of public pages on 27 Nov 2026, requested through QA-lab URL Review. A baseline, not a ruling.
-Read the complete report: https://carlosandmunoz.com/qa-review.html?live=u-cng-edu
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #DevOps #SoftwareTesting #QA #ARIA #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-27/feed/02-u-cng-edu.jpg" length="229829" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-27/feed/02-u-cng-edu.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>denner.ch: 74. The gap: alt text.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-28/01-u-denner-ch.html</link>
-      <guid isPermaLink="false">auto-2026-11-28/01-u-denner-ch</guid>
-      <pubDate>Sun, 29 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 267 images have no alt attribute.
-
-What to change: Describe what each image shows in its alt attribute, and use alt=&quot;&quot; on purely decorative ones.
-
-One automated analysis of public pages on 28 Nov 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
-The full report: https://carlosandmunoz.com/qa-review.html?live=u-denner-ch
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #TypeScript #WebAssembly #QA #A11y #QAlab
-
-https://www.youtube.com/shorts/jUfxAILkoE8</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-28/feed/01-u-denner-ch.jpg" length="227080" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-28/feed/01-u-denner-ch.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Build an Accessible Web Component in 60 Lines With Zero Build Step and Headless Behaviors</title>
-      <link>https://carlosandmunoz.com/social/pick/build-an-accessible-web-component-in-60-lines-with-zero-buil.html</link>
-      <guid isPermaLink="false">pick/build-an-accessible-web-component-in-60-lines-with-zero-buil</guid>
-      <pubDate>Sun, 29 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Accessibility</category>
-      <description>Build a zero-build, dark-mode-ready Web Component in 60 lines using @wcomp/elementum signals, headless WAI-ARIA behaviors, and AbortSignal auto-cleanup.
-
-Via DEV, by Ivan, 2026-11-29.
-
-https://dev.to/pinguxx/build-an-accessible-web-component-in-60-lines-with-zero-build-step-and-headless-behaviors-49b3</description>
-      <media:content url="https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fbqn7yts3q85nj732v05a.jpg" medium="image"/>
-    </item>
-    <item>
-      <title>CVE-2026-122247: Budibase: Unauthenticated global-admin &amp; database creation via tenant-confusion bypass of the one-time init guard (`POST /api/global/users/init`)</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-122247-budibase-unauthenticated-global-admin-databa.html</link>
-      <guid isPermaLink="false">pick/cve-2026-122247-budibase-unauthenticated-global-admin-databa</guid>
-      <pubDate>Sun, 29 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>## Description ### Summary On a self-hosted, single-tenant Budibase instance (`multiTenancy:false`), the public bootstrap endpoint `POST /api/global/users/init` remains fully exploitable **after** the instance has been provisioned. Its &quot;already initialised&quot; guard (`checkAnyUserExists()`) is evaluated inside a **tenant-scoped** database context derived from an **attacker-controlled `tenantId`**…
-
-Via GitHub Advisories, by GitHub Advisory, 2026-11-20. Credit: GitHub Advisory Database (CC BY 4.0).
-
-https://github.com/advisories/GHSA-25qc-m4pw-2w8r</description>
-      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
-    </item>
-    <item>
-      <title>CVE-2026-132275: svglib: Exponential resource consumption via nested references in svg2rlg</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-132275-svglib-exponential-resource-consumption-via-.html</link>
-      <guid isPermaLink="false">pick/cve-2026-132275-svglib-exponential-resource-consumption-via-</guid>
-      <pubDate>Sun, 29 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description># Summary `svg2rlg()` expands ` ` references without any limit on the total number of expansions. Only direct cycles are rejected (`CircularRefError`). A group containing N ` ` elements that point to another such group multiplies the work by N per nesting level, so an SVG of about 1.4 KB makes svglib clone and render over 100,000 nodes, taking tens of seconds of CPU time and hundreds of MiB of…
-
-Via GitHub Advisories, by GitHub Advisory, 2026-11-20. Credit: GitHub Advisory Database (CC BY 4.0).
-
-https://github.com/advisories/GHSA-555j-qj3j-c8jv</description>
-      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
-    </item>
-    <item>
-      <title>CVE-2026-132276: wcmatch: Polynomial-time ReDoS when matching untrusted names against multi-star patterns (default flags)</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-132276-wcmatch-polynomial-time-redos-when-matching-.html</link>
-      <guid isPermaLink="false">pick/cve-2026-132276-wcmatch-polynomial-time-redos-when-matching-</guid>
-      <pubDate>Sun, 29 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description># Summary With default flags, a pattern that contains several `*` wildcards takes polynomial time, O(n^k) for k stars, to reject a crafted file name. The pattern is an ordinary developer constant such as `*_*_*_*_*.csv`; only the string being matched comes from the attacker. A 255-byte file name (the maximum on common filesystems) takes 73 s with `fnmatch.fnmatch()` and 86 s with…
-
-Via GitHub Advisories, by GitHub Advisory, 2026-11-20. Credit: GitHub Advisory Database (CC BY 4.0).
-
-https://github.com/advisories/GHSA-53pm-wgxf-c6qf</description>
-      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
-    </item>
-    <item>
-      <title>I Built a WCAG Color Contrast Checker That Runs Entirely in the Browser</title>
-      <link>https://carlosandmunoz.com/social/pick/i-built-a-wcag-color-contrast-checker-that-runs-entirely-in-.html</link>
-      <guid isPermaLink="false">pick/i-built-a-wcag-color-contrast-checker-that-runs-entirely-in-</guid>
-      <pubDate>Sun, 29 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Accessibility</category>
-      <description>Every developer has shipped text that looked fine on their monitor and was unreadable for someone...
-
-Via DEV, by Clicktoolset, 2026-11-28.
-
-https://dev.to/clicktoolset/i-built-a-wcag-color-contrast-checker-that-runs-entirely-in-the-browser-21pf</description>
-      <media:content url="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Frm8g3g40z4vs0p1m132d.png" medium="image"/>
-    </item>
-    <item>
-      <title>When Automatically Restoring Focus Becomes an Accessibility Bug</title>
-      <link>https://carlosandmunoz.com/social/pick/when-automatically-restoring-focus-becomes-an-accessibility-.html</link>
-      <guid isPermaLink="false">pick/when-automatically-restoring-focus-becomes-an-accessibility-</guid>
-      <pubDate>Sun, 29 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Accessibility</category>
-      <description>Focus management is one of those frontend problems that looks relatively simple until you start...
-
-Via DEV, by Tran Manh Dung, 2026-11-29.
-
-https://dev.to/dncmaduro/when-automatically-restoring-focus-becomes-an-accessibility-bug-4l1d</description>
-      <media:content url="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F8mbo9jft1ogyuyzqb48o.png" medium="image"/>
-    </item>
-    <item>
-      <title>affection.org: 48. The gap: HSTS.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-18/10-u-affection-org.html</link>
-      <guid isPermaLink="false">auto-2026-11-18/10-u-affection-org</guid>
-      <pubDate>Sat, 28 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.
-
-What to change: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
-
-One automated analysis of public pages on 18 Nov 2026, requested through QA-lab URL Review. An opening read, not a final call.
-Report: https://carlosandmunoz.com/qa-review.html?live=u-affection-org
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #CyberSecurity #SoftwareTesting #QA #HSTS #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-18/feed/10-u-affection-org.jpg" length="226221" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-18/feed/10-u-affection-org.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>align-jurassic.be: 65. The gap: text contrast.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-19/09-u-align-jurassic-be.html</link>
-      <guid isPermaLink="false">auto-2026-11-19/09-u-align-jurassic-be</guid>
-      <pubDate>Sat, 28 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But elements must meet minimum color contrast ratio thresholds.
-
-The lesson for every team: Keep body text at a 4.5:1 contrast ratio or more against its background.
-
-One automated analysis of public pages on 19 Nov 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
-Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-align-jurassic-be
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #AI #DevOps #QA #Contrast #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/09-u-align-jurassic-be.jpg" length="237063" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/09-u-align-jurassic-be.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>ancasta.com: 51. The gap: text contrast.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-19/41-u-ancasta-com.html</link>
-      <guid isPermaLink="false">auto-2026-11-19/41-u-ancasta-com</guid>
-      <pubDate>Sat, 28 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But elements must meet minimum color contrast ratio thresholds.
-
-Carry this forward: Keep body text at a 4.5:1 contrast ratio or more against its background.
-
-One automated analysis of public pages on 19 Nov 2026, requested through QA-lab URL Review. An opening read, not a final call.
-Full report: https://carlosandmunoz.com/qa-review.html?live=u-ancasta-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #DevOps #SoftwareTesting #QA #Contrast #QAlab
-
-https://www.youtube.com/shorts/P3r8Pe_9XYk</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/41-u-ancasta-com.jpg" length="231454" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/41-u-ancasta-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>anson.ch: 46. The gap: page titles.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-19/47-u-anson-ch.html</link>
-      <guid isPermaLink="false">auto-2026-11-19/47-u-anson-ch</guid>
-      <pubDate>Sat, 28 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 4 pages have no title.
-
-Carry this forward: Give every page a unique title of about 60 characters: the page first, the site second.
-
-One automated analysis of public pages on 19 Nov 2026, requested through QA-lab URL Review. An opening read, not a final call.
-Read the complete report: https://carlosandmunoz.com/qa-review.html?live=u-anson-ch
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#SEO #Automation #AI #QA #Titles #QAlab
-
-https://www.youtube.com/shorts/REZs7sAbFe0</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/47-u-anson-ch.jpg" length="223803" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/47-u-anson-ch.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Scored 53 of 100. The gap: ARIA roles.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-20/08-u-artisanplombierparis-fr.html</link>
-      <guid isPermaLink="false">auto-2026-11-20/08-u-artisanplombierparis-fr</guid>
-      <pubDate>Sat, 28 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But certain ARIA roles must contain particular children.
-
-The lesson for every team: Use native HTML elements first. When you use ARIA roles, nest them the way the role requires.
-
-One automated analysis of public pages on 20 Nov 2026, requested through QA-lab URL Review. An opening read, not a final call.
-Read the complete report: https://carlosandmunoz.com/qa-review.html?live=u-artisanplombierparis-fr
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #SoftwareTesting #Automation #QA #ARIA #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/08-u-artisanplombierparis-fr.jpg" length="237756" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/08-u-artisanplombierparis-fr.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>
