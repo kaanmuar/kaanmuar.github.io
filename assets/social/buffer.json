@@ -29793,5 +29793,11 @@
     "checked": "2026-11-20T01:11:40.574Z"
    }
   ]
+ },
+ "retry": {
+  "auto-2026-12-03": {
+   "since": "2026-12-03T15:51:30.569Z",
+   "error": "The site did not serve https://carlosandmunoz.com/media/social-posts/auto-2026-12-03/feed/01-u-uns-edu-ar.jpg within 60 minutes."
+  }
  }
 }
