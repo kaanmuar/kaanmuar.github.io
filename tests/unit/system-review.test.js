@@ -38,7 +38,7 @@ test('the cause of a failed job is read from its log, with the fix', () => {
 	].join('\n');
 	assert.match(
 		review.causeOf(oversized),
-		/^the Pages artifact is over GitHub's 1 GiB cap .*build-pages\.js wanted\(\); re-running Pages will not help/
+		/^the Pages artifact is over GitHub's 1 GiB cap .*social-release\.js.*re-running will not help/
 	);
 	assert.match(
 		review.causeOf(

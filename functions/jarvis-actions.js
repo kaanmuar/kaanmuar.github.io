@@ -725,8 +725,8 @@ async function autoRun({ db, now, settings, ops }) {
 				await once(
 					'rerun-ci',
 					run.name + ' oversized #' + run.id,
-					"Pages failed because the artifact is over GitHub's 1 GiB cap; re-running will not help until build-pages drops bulk media (#4639).",
-					async () => ({ detail: 'skipped: Pages artifact over 1 GiB (#4639)' })
+					"Pages failed because the artifact is over GitHub's 1 GiB cap; re-running will not help until bulk social stays on Releases (#4639 / #4643).",
+					async () => ({ detail: 'skipped: Pages artifact over 1 GiB (#4639 / #4643)' })
 				);
 				continue;
 			}
