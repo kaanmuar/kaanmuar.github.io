@@ -218,7 +218,7 @@ test.describe('Terms on submit (#1090)', () => {
 		await expect(page.locator('#gate')).toBeHidden();
 	});
 
-	test('a review soft-previews first; Unlock asks for the terms with its address kept, then full-crawls', async ({
+	test('a review soft-previews first; Unlock goes to $29 Starter checkout (pay-before-OAuth)', async ({
 		page,
 	}) => {
 		await prime(page, { terms: false });
@@ -231,23 +231,17 @@ test.describe('Terms on submit (#1090)', () => {
 		await page.locator('#review-btn').click();
 		await expect(page.locator('#gate')).toBeHidden();
 		await expect(page.locator('#soft-unlock-btn')).toBeVisible();
+		await expect(page.locator('#soft-unlock-btn')).toContainText('$29');
 		expect(calls).toContain('/review/preview');
 		expect(calls).not.toContain('/review');
 
 		await page.locator('#soft-unlock-btn').click();
-		await expect(page.locator('#gate')).toBeVisible();
-		await expect(page.locator('#gate-waiting')).toHaveText(
-			'The review of example.com/docs starts as soon as you accept.'
-		);
-		await expect(page.locator('.stage')).toHaveAttribute('inert', '');
-
-		await page.locator('#terms-all').check();
-		await page.locator('#accept').click();
-		await expect(page.locator('#gate')).toBeHidden();
-		await expect(page.locator('.stage')).not.toHaveAttribute('inert', '');
-		await expect(page.locator('#url')).toHaveValue('example.com/docs');
-		await expect.poll(() => calls.includes('/review')).toBe(true);
-		expect(await page.evaluate(() => sessionStorage.getItem('qa-review-terms'))).toBe(TERMS);
+		await page.waitForURL(/qa-review-pay/, { timeout: 15000 });
+		await expect(page).toHaveURL(/softUnlock=1/);
+		await expect(page).toHaveURL(/bundle=starter/);
+		await expect(page).toHaveURL(/example\.com/);
+		const pending = await page.evaluate(() => sessionStorage.getItem('qa-review-soft-unlock'));
+		expect(pending).toMatch(/example\.com\/docs/);
 	});
 
 	test('a shared report opens without the terms', async ({ page }) => {
@@ -293,7 +287,7 @@ test.describe('A first review from the hero (#2756)', () => {
 		await expect(page.locator('#stage-url')).toBeFocused();
 	});
 
-	test('Review can be pressed signed out: soft preview first; Unlock asks for terms, then sign-in', async ({
+	test('Review can be pressed signed out: soft preview first; Unlock opens $29 checkout before sign-in', async ({
 		page,
 	}) => {
 		await prime(page, { terms: false });
@@ -308,11 +302,9 @@ test.describe('A first review from the hero (#2756)', () => {
 		expect(calls).not.toContain('/review');
 
 		await page.locator('#soft-unlock-btn').click();
-		await expect(page.locator('#gate')).toBeVisible();
-		await page.locator('#terms-all').check();
-		await page.locator('#accept').click();
-		await expect(page.locator('#form-status')).toHaveText(/^Sign in to unlock the full site audit/);
-		await expect(page.locator('#sign-in-email')).toBeFocused();
+		await page.waitForURL(/qa-review-pay/, { timeout: 15000 });
+		await expect(page).toHaveURL(/softUnlock=1/);
+		await expect(page).toHaveURL(/bundle=starter/);
 		expect(calls).not.toContain('/review');
 	});
 

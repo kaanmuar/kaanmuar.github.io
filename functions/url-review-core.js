@@ -598,6 +598,10 @@ const LANDING_TAGS = [
 	'fbclid',
 	'ttclid',
 	'li_fat_id',
+	// Buy-click experiment + agency outreach attribution (#4652 / #4650)
+	'arm',
+	'agency',
+	'agencyName',
 ];
 
 // Where the asker landed this visit, in the shape openSource() reads: utm_* tags first, paid ad click IDs, and a bare host.
@@ -822,9 +826,39 @@ function validateSoftPreview(body) {
 						compareWith: '',
 						query: landing.query,
 						referrerHost: landing.referrerHost,
+						experimentArm: experimentArmFromQuery(landing.query),
+						agencyHost: agencyHostFromQuery(landing.query),
 					}
 				: null,
 	};
+}
+
+function experimentArmFromQuery(query) {
+	try {
+		const params = new URLSearchParams(String(query || '').replace(/^\?/, ''));
+		const arm = String(params.get('arm') || params.get('utm_campaign') || '')
+			.replace(/[^A-Za-z0-9._~-]/g, '')
+			.slice(0, 40);
+		return arm;
+	} catch (error) {
+		return '';
+	}
+}
+
+function agencyHostFromQuery(query) {
+	try {
+		const params = new URLSearchParams(String(query || '').replace(/^\?/, ''));
+		const host = String(params.get('agency') || '')
+			.toLowerCase()
+			.replace(/^https?:\/\//, '')
+			.replace(/^www\./, '')
+			.split('/')[0]
+			.replace(/[^a-z0-9.-]/g, '')
+			.slice(0, 80);
+		return host && host.includes('.') ? host : '';
+	} catch (error) {
+		return '';
+	}
 }
 
 async function screenSoftPreview(body, headers) {
@@ -7798,6 +7832,8 @@ function intakeRecord(value, report, meta) {
 		compareWith: value.compareWith || '',
 		query: value.query || '',
 		referrerHost: value.referrerHost || '',
+		...(value.experimentArm ? { experimentArm: String(value.experimentArm).slice(0, 40) } : {}),
+		...(value.agencyHost ? { agencyHost: String(value.agencyHost).slice(0, 80) } : {}),
 		...(value.indexNowKey ? { indexNowKey: value.indexNowKey } : {}),
 		...(value.staging === true ? { staging: true, stagingAttestVersion: value.stagingAttestVersion || '' } : {}),
 		local: localSummary(report),
@@ -9053,6 +9089,8 @@ module.exports = {
 	validateIntake,
 	validateSoftPreview,
 	landingSource,
+	experimentArmFromQuery,
+	agencyHostFromQuery,
 	screenIntake,
 	screenSoftPreview,
 	emailCanReceive,
