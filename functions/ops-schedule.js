@@ -362,6 +362,14 @@ const JOBS = [
 		what: 'Weekly promoter scout (#4151): discover worldwide directories, galleries, awards, launch boards, newsletters and communities that promote tools/sites/startups; enrich submit and contact paths; draft PR report — Carlos approves any outreach, nothing is sent automatically',
 	},
 	{
+		job: 'agency-prospect-scout.yml',
+		host: 'github',
+		repo: 'kaanmuar/qa-lab-outreach',
+		cron: '17 15 * * 1,3,5',
+		gap: 60,
+		what: 'Agency prospect scouts (#4638 / #4641): rotate underfilled metros, discover agencies, enrich pitches/emails, grow private master.csv (Sheets sync is local launchd). Nothing emailed — Carlos contacts from the live Sheet',
+	},
+	{
 		job: 'hound-scouts.yml',
 		host: 'github',
 		cron: '17 */6 * * *',
