@@ -9284,6 +9284,26 @@ async function runSoftPreview(req, res) {
 		await rememberReview(record.status === 'stopped' ? 'stopped' : 'soft-preview', record);
 		const shown = urlReview.previewReport(report);
 		const softLiveBrand = email ? await brandingForEmail(email) : null;
+		// Cold outreach buy-click (#4651): pre-brand soft preview from ?agency= when no Team branding.
+		const agencyHost = String((intake.value && intake.value.agencyHost) || '').slice(0, 80);
+		let prospectBrand = null;
+		if (!softLiveBrand && agencyHost) {
+			let agencyName = '';
+			try {
+				agencyName = String(new URLSearchParams(String(intake.value.query || '').replace(/^\?/, '')).get('agencyName') || '')
+					.replace(/[^\p{L}\p{N} .,&'-]/gu, '')
+					.trim()
+					.slice(0, 80);
+			} catch (error) {
+				agencyName = '';
+			}
+			prospectBrand = {
+				companyName: agencyName || agencyHost,
+				logoDataUrl: '',
+				logoUrl: 'https://' + agencyHost + '/favicon.ico',
+				prospect: true,
+			};
+		}
 		writeLine({
 			type: 'done',
 			report: shown,
@@ -9293,9 +9313,11 @@ async function runSoftPreview(req, res) {
 			priceUsd: 0,
 			softLeft: quota.left,
 			softCap: quota.cap,
+			experimentArm: (intake.value && intake.value.experimentArm) || '',
+			agencyHost: agencyHost || '',
 			branding: softLiveBrand
 				? { companyName: softLiveBrand.companyName, logoDataUrl: softLiveBrand.logoDataUrl || '' }
-				: null,
+				: prospectBrand,
 		});
 		res.end();
 	} catch (error) {
