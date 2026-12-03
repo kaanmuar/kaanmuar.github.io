@@ -12706,9 +12706,10 @@
     "channel": "x",
     "profile": "twitter (qalaburlreview)",
     "id": "6b005e907efc64d5e42a4564",
-    "at": "2026-12-03T21:25:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-02T05:25:44.404Z"
+    "at": "2026-12-03T21:25:07.176Z",
+    "result": "sent",
+    "url": "https://x.com/2110079995007639552/status/2128601446337675742",
+    "checked": "2026-12-03T23:15:51.202Z"
    },
    {
     "channel": "youtube",
@@ -21093,9 +21094,10 @@
     "channel": "x",
     "profile": "twitter (qalaburlreview)",
     "id": "6b0e21b068ba2a84bd35c53c",
-    "at": "2026-12-03T21:25:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-02T05:26:05.272Z",
+    "at": "2026-12-03T21:25:06.481Z",
+    "result": "sent",
+    "url": "https://x.com/2110079995007639552/status/2128601443447763086",
+    "checked": "2026-12-03T23:15:51.202Z",
     "slot": "2026-12-07T22:17:00.000Z"
    },
    {
@@ -21432,9 +21434,10 @@
     "channel": "youtube",
     "profile": "youtube (QA-lab URL Review)",
     "id": "6b0ff4838d0b249d43c08fbd",
-    "at": "2026-12-03T22:11:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-02T10:35:46.822Z"
+    "at": "2026-12-03T22:11:04.551Z",
+    "result": "sent",
+    "url": "https://www.youtube.com/shorts/K_e7-XXo1JI",
+    "checked": "2026-12-03T23:15:51.202Z"
    }
   ],
   "auto-2026-12-02/02-u-electricista24-uy": [
@@ -21459,9 +21462,10 @@
     "channel": "x",
     "profile": "twitter (qalaburlreview)",
     "id": "6b0ff4877118f07589856ed5",
-    "at": "2026-12-03T21:25:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-02T10:35:50.815Z"
+    "at": "2026-12-03T21:25:06.559Z",
+    "result": "sent",
+    "url": "https://x.com/2110079995007639552/status/2128601443712033081",
+    "checked": "2026-12-03T23:15:51.202Z"
    },
    {
     "channel": "youtube",
@@ -21529,9 +21533,10 @@
     "channel": "x",
     "profile": "twitter (qalaburlreview)",
     "id": "6b0ff48c8029845c565ed8d2",
-    "at": "2026-12-03T21:25:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-02T10:35:55.927Z"
+    "at": "2026-12-03T21:25:07.182Z",
+    "result": "sent",
+    "url": "https://x.com/2110079995007639552/status/2128601446371189244",
+    "checked": "2026-12-03T23:15:51.202Z"
    },
    {
     "channel": "youtube",
@@ -21827,10 +21832,10 @@
    {
     "channel": "linkedin",
     "profile": "linkedin (qalab-url-review)",
+    "id": "6b11f82985b86586cc2c6cbd",
     "at": "2026-12-04T14:09:00.000Z",
-    "result": "failed",
-    "error": "Invalid post: Whoops, it looks like you've already got this one scheduled or posted around the same time. We're not able to post the same thing twice so close together.",
-    "checked": "2026-12-03T18:14:49.617Z"
+    "result": "queued",
+    "checked": "2026-12-03T23:15:52.822Z"
    },
    {
     "channel": "tiktok",
@@ -21861,10 +21866,10 @@
    {
     "channel": "linkedin",
     "profile": "linkedin (qalab-url-review)",
+    "id": "6b11f82a7afdbbee147aafeb",
     "at": "2026-12-04T15:32:00.000Z",
-    "result": "failed",
-    "error": "Invalid post: Whoops, it looks like you've already got this one scheduled or posted around the same time. We're not able to post the same thing twice so close together.",
-    "checked": "2026-12-03T18:14:52.950Z"
+    "result": "queued",
+    "checked": "2026-12-03T23:15:53.938Z"
    },
    {
     "channel": "tiktok",
@@ -21895,10 +21900,10 @@
    {
     "channel": "linkedin",
     "profile": "linkedin (qalab-url-review)",
+    "id": "6b11f82bf33bd5fbb8442cd8",
     "at": "2026-12-04T15:32:00.000Z",
-    "result": "failed",
-    "error": "Invalid post: Whoops, it looks like you've already got this one scheduled or posted around the same time. We're not able to post the same thing twice so close together.",
-    "checked": "2026-12-03T18:14:56.366Z"
+    "result": "queued",
+    "checked": "2026-12-03T23:15:54.717Z"
    },
    {
     "channel": "tiktok",
@@ -21929,10 +21934,10 @@
    {
     "channel": "linkedin",
     "profile": "linkedin (qalab-url-review)",
+    "id": "6b11f82c99566d59c8f299b0",
     "at": "2026-12-04T12:44:00.000Z",
-    "result": "failed",
-    "error": "Invalid post: Whoops, it looks like you've already got this one scheduled or posted around the same time. We're not able to post the same thing twice so close together.",
-    "checked": "2026-12-03T18:14:59.573Z"
+    "result": "queued",
+    "checked": "2026-12-03T23:15:56.184Z"
    },
    {
     "channel": "tiktok",
@@ -21963,10 +21968,10 @@
    {
     "channel": "linkedin",
     "profile": "linkedin (qalab-url-review)",
+    "id": "6b11f82d14223b8cae40b15f",
     "at": "2026-12-05T12:39:00.000Z",
-    "result": "failed",
-    "error": "Invalid post: Whoops, it looks like you've already got this one scheduled or posted around the same time. We're not able to post the same thing twice so close together.",
-    "checked": "2026-12-03T18:15:05.558Z"
+    "result": "queued",
+    "checked": "2026-12-03T23:15:56.994Z"
    },
    {
     "channel": "tiktok",
@@ -21997,10 +22002,10 @@
    {
     "channel": "linkedin",
     "profile": "linkedin (qalab-url-review)",
+    "id": "6b11f82f9026e6ba102b34dd",
     "at": "2026-12-05T13:21:00.000Z",
-    "result": "failed",
-    "error": "Invalid post: Whoops, it looks like you've already got this one scheduled or posted around the same time. We're not able to post the same thing twice so close together.",
-    "checked": "2026-12-03T18:15:11.577Z"
+    "result": "queued",
+    "checked": "2026-12-03T23:15:57.830Z"
    },
    {
     "channel": "tiktok",
@@ -22031,10 +22036,10 @@
    {
     "channel": "linkedin",
     "profile": "linkedin (qalab-url-review)",
+    "id": "6b11f82f99566d59c8f29ae9",
     "at": "2026-12-06T13:25:00.000Z",
-    "result": "failed",
-    "error": "Invalid post: Whoops, it looks like you've already got this one scheduled or posted around the same time. We're not able to post the same thing twice so close together.",
-    "checked": "2026-12-03T18:15:16.117Z"
+    "result": "queued",
+    "checked": "2026-12-03T23:15:59.335Z"
    },
    {
     "channel": "tiktok",
@@ -22065,10 +22070,10 @@
    {
     "channel": "linkedin",
     "profile": "linkedin (qalab-url-review)",
+    "id": "6b11f83014223b8cae40b25f",
     "at": "2026-12-06T14:07:00.000Z",
-    "result": "failed",
-    "error": "Invalid post: Whoops, it looks like you've already got this one scheduled or posted around the same time. We're not able to post the same thing twice so close together.",
-    "checked": "2026-12-03T18:15:20.134Z"
+    "result": "queued",
+    "checked": "2026-12-03T23:16:00.190Z"
    },
    {
     "channel": "tiktok",
@@ -22099,10 +22104,10 @@
    {
     "channel": "linkedin",
     "profile": "linkedin (qalab-url-review)",
+    "id": "6b11f831f33bd5fbb8442e23",
     "at": "2026-12-04T12:44:00.000Z",
-    "result": "failed",
-    "error": "Invalid post: Whoops, it looks like you've already got this one scheduled or posted around the same time. We're not able to post the same thing twice so close together.",
-    "checked": "2026-12-03T18:15:24.129Z"
+    "result": "queued",
+    "checked": "2026-12-03T23:16:01.084Z"
    },
    {
     "channel": "tiktok",
@@ -22133,10 +22138,10 @@
    {
     "channel": "linkedin",
     "profile": "linkedin (qalab-url-review)",
+    "id": "6b11f8329026e6ba102b3625",
     "at": "2026-12-07T14:24:00.000Z",
-    "result": "failed",
-    "error": "Invalid post: Whoops, it looks like you've already got this one scheduled or posted around the same time. We're not able to post the same thing twice so close together.",
-    "checked": "2026-12-03T18:15:27.611Z"
+    "result": "queued",
+    "checked": "2026-12-03T23:16:02.144Z"
    },
    {
     "channel": "tiktok",
@@ -22167,10 +22172,10 @@
    {
     "channel": "linkedin",
     "profile": "linkedin (qalab-url-review)",
+    "id": "6b11f8339026e6ba102b367e",
     "at": "2026-12-07T15:07:00.000Z",
-    "result": "failed",
-    "error": "Invalid post: Whoops, it looks like you've already got this one scheduled or posted around the same time. We're not able to post the same thing twice so close together.",
-    "checked": "2026-12-03T18:15:30.970Z"
+    "result": "queued",
+    "checked": "2026-12-03T23:16:02.985Z"
    },
    {
     "channel": "tiktok",
@@ -22201,10 +22206,10 @@
    {
     "channel": "linkedin",
     "profile": "linkedin (qalab-url-review)",
+    "id": "6b11f83485b86586cc2c716a",
     "at": "2026-12-08T14:46:00.000Z",
-    "result": "failed",
-    "error": "Invalid post: Whoops, it looks like you've already got this one scheduled or posted around the same time. We're not able to post the same thing twice so close together.",
-    "checked": "2026-12-03T18:15:34.370Z"
+    "result": "queued",
+    "checked": "2026-12-03T23:16:03.838Z"
    },
    {
     "channel": "tiktok",
@@ -25783,9 +25788,10 @@
     "channel": "x",
     "profile": "twitter (qalaburlreview)",
     "id": "6adfae5dcb109ba5d2834815",
-    "at": "2026-12-03T21:25:00.000Z",
-    "result": "queued",
-    "checked": "2026-11-20T01:11:40.572Z"
+    "at": "2026-12-03T21:25:03.869Z",
+    "result": "sent",
+    "url": "https://x.com/2110079995007639552/status/2128601432022458856",
+    "checked": "2026-12-03T23:15:51.202Z"
    },
    {
     "channel": "youtube",
@@ -29787,11 +29793,5 @@
     "checked": "2026-11-20T01:11:40.574Z"
    }
   ]
- },
- "retry": {
-  "auto-2026-12-03": {
-   "since": "2026-12-03T15:51:30.569Z",
-   "error": "The site did not serve https://carlosandmunoz.com/media/social-posts/auto-2026-12-03/feed/01-u-uns-edu-ar.jpg within 60 minutes."
-  }
  }
 }
