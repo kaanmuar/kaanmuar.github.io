@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-02T09:33:30.242Z",
+ "updatedAt": "2026-12-03T13:59:08.815Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -759,7 +759,7 @@
   },
   "auto-2026-10-25/07-vs-kemik-gt": {
    "telegram": {
-    "views": 1
+    "views": 2
    },
    "linkedin": {
     "impressions": 1
@@ -850,7 +850,7 @@
     "impressions": 3
    },
    "telegram": {
-    "views": 2
+    "views": 3
    },
    "tiktok": {
     "impressions": 80,
@@ -867,12 +867,13 @@
     "impressions": 1
    },
    "telegram": {
-    "views": 1
+    "views": 2
    },
    "x": {
     "impressions": 2
    },
    "tiktok": {
+    "impressions": 1,
     "views": 2,
     "likes": 1,
     "comments": 1
@@ -881,7 +882,7 @@
   "auto-2026-10-26/06-u-montessori-edu-co": {
    "linkedin": {
     "impressions": 11,
-    "likes": 2,
+    "likes": 3,
     "comments": 1
    },
    "telegram": {
@@ -904,7 +905,7 @@
     "views": 2
    },
    "tiktok": {
-    "impressions": 66,
+    "impressions": 68,
     "views": 68
    },
    "x": {
@@ -944,7 +945,7 @@
   },
   "auto-2026-10-26/10-u-zizonline-com": {
    "telegram": {
-    "views": 1
+    "views": 2
    },
    "bluesky": {
     "likes": 2
@@ -953,19 +954,20 @@
     "impressions": 1
    },
    "tiktok": {
-    "views": 73,
+    "impressions": 5,
+    "views": 74,
     "likes": 1
    },
    "x": {
     "impressions": 1
    },
    "youtube": {
-    "views": 13
+    "views": 14
    }
   },
   "auto-2026-10-26/11-u-tamiltvserial-com": {
    "telegram": {
-    "views": 1
+    "views": 2
    },
    "bluesky": {
     "likes": 2
@@ -977,7 +979,7 @@
     "impressions": 3
    },
    "youtube": {
-    "views": 38
+    "views": 37
    }
   },
   "auto-2026-10-26/12-vs-taknai-com": {
@@ -985,7 +987,15 @@
     "impressions": 1
    },
    "x": {
-    "impressions": 1
+    "impressions": 2
+   },
+   "tiktok": {
+    "views": 77,
+    "likes": 2,
+    "comments": 1
+   },
+   "youtube": {
+    "views": 5
    }
   },
   "auto-2026-10-27/01-u-ciedi-edu-co": {
@@ -1016,6 +1026,15 @@
   "auto-2026-10-27/02-u-ghlhoteles-com": {
    "linkedin": {
     "impressions": 1
+   },
+   "tiktok": {
+    "views": 64
+   },
+   "x": {
+    "impressions": 2
+   },
+   "youtube": {
+    "views": 1
    }
   },
   "auto-2026-11-02/01-u-edeq-com-co": {
@@ -1169,7 +1188,7 @@
   },
   "auto-2026-11-03/06-u-vitibet-com": {
    "telegram": {
-    "views": 2
+    "views": 3
    },
    "linkedin": {
     "impressions": 1,
@@ -1185,7 +1204,7 @@
     "impressions": 3
    },
    "telegram": {
-    "views": 2
+    "views": 3
    },
    "bluesky": {
     "likes": 1,
@@ -1197,7 +1216,7 @@
   },
   "auto-2026-11-03/08-u-daniladigital-com-ar": {
    "telegram": {
-    "views": 1
+    "views": 2
    },
    "bluesky": {
     "likes": 2
@@ -1206,14 +1225,15 @@
     "impressions": 1
    },
    "tiktok": {
-    "views": 67,
+    "impressions": 5,
+    "views": 68,
     "likes": 1
    },
    "x": {
     "impressions": 1
    },
    "youtube": {
-    "views": 3
+    "views": 4
    }
   },
   "auto-2026-11-03/09-u-udg-mx": {
@@ -2148,7 +2168,7 @@
     "comments": 1
    },
    "tiktok": {
-    "impressions": 37,
+    "impressions": 43,
     "views": 43,
     "shares": 1
    },
@@ -2164,7 +2184,7 @@
     "views": 2
    },
    "tiktok": {
-    "impressions": 53,
+    "impressions": 60,
     "views": 60
    },
    "x": {
@@ -2203,6 +2223,23 @@
   "auto-2026-11-19/65-u-arconstrucciones-com": {
    "x": {
     "impressions": 1
+   },
+   "tiktok": {
+    "views": 58
+   },
+   "youtube": {
+    "views": 4
+   }
+  },
+  "auto-2026-11-19/71-u-armultiservicios-com-sv": {
+   "tiktok": {
+    "views": 32
+   },
+   "x": {
+    "impressions": 1
+   },
+   "youtube": {
+    "views": 1
    }
   },
   "auto-2026-11-20/01-u-artedentalmvd-com": {
@@ -2286,6 +2323,7 @@
     "impressions": 1
    },
    "tiktok": {
+    "impressions": 1,
     "views": 1
    },
    "bluesky": {
@@ -2304,7 +2342,7 @@
     "views": 1
    },
    "telegram": {
-    "views": 1
+    "views": 2
    },
    "bluesky": {
     "likes": 2
@@ -3064,7 +3102,7 @@
     "impressions": 2
    },
    "telegram": {
-    "views": 2
+    "views": 3
    },
    "tiktok": {
     "impressions": 60,
@@ -3112,7 +3150,7 @@
   },
   "launch-2026-10/de/performance": {
    "telegram": {
-    "views": 1
+    "views": 2
    }
   },
   "launch-2026-10/de/security": {
@@ -3245,7 +3283,7 @@
   },
   "launch-2026-10/pt/performance": {
    "telegram": {
-    "views": 2
+    "views": 3
    }
   },
   "live/2026-11-04": {
@@ -3384,7 +3422,7 @@
   },
   "live/2026-11-27": {
    "telegram": {
-    "views": 2
+    "views": 3
    }
   },
   "live/2026-11-28": {
@@ -3399,7 +3437,12 @@
   },
   "live/2026-12-01": {
    "telegram": {
-    "views": 1
+    "views": 2
+   }
+  },
+  "live/2026-12-02": {
+   "telegram": {
+    "views": 2
    }
   },
   "promo-social-hub-2026-10/01-one-page-en": {
@@ -3905,7 +3948,7 @@
     "views": 3
    },
    "tiktok": {
-    "impressions": 61,
+    "impressions": 62,
     "views": 62
    },
    "x": {
@@ -3967,7 +4010,7 @@
   },
   "runs-100/19-nodejs": {
    "telegram": {
-    "views": 1
+    "views": 2
    },
    "bluesky": {
     "likes": 2
@@ -3976,7 +4019,7 @@
     "impressions": 1
    },
    "tiktok": {
-    "views": 66,
+    "views": 74,
     "likes": 2
    },
    "x": {
@@ -4000,11 +4043,23 @@
   "runs-100/21-kubernetes": {
    "x": {
     "impressions": 1
+   },
+   "tiktok": {
+    "views": 75
    }
   },
   "runs-100/22-apache": {
    "linkedin": {
     "impressions": 1
+   },
+   "tiktok": {
+    "views": 53
+   },
+   "x": {
+    "impressions": 2
+   },
+   "youtube": {
+    "views": 1
    }
   },
   "runs-2026-10/01-govuk": {
@@ -4571,7 +4626,7 @@
     "impressions": 3
    },
    "telegram": {
-    "views": 325
+    "views": 334
    },
    "reddit": {
     "likes": 1
@@ -4995,7 +5050,7 @@
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2026-12-02T09:33:30.242Z",
+   "at": "2026-12-03T13:59:08.815Z",
    "history": [
     {
      "date": "2026-11-05",
@@ -5083,6 +5138,10 @@
     },
     {
      "date": "2026-12-02",
+     "members": 3
+    },
+    {
+     "date": "2026-12-03",
      "members": 3
     }
    ]

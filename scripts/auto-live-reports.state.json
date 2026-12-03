@@ -1,5 +1,5 @@
 {
- "since": "2026-12-02T09:15:53.420Z",
+ "since": "2026-12-03T13:15:53.777Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
@@ -607,14 +607,30 @@
   "electricistamorillas.com": "2026-12-02",
   "electricistapanama.com": "2026-12-02",
   "electricistaquito.com": "2026-12-02",
-  "electricistas-24-horas.localo.site": "2026-12-02"
+  "electricistas-24-horas.localo.site": "2026-12-02",
+  "uns.edu.ar": "2026-12-03",
+  "ucp.br": "2026-12-03",
+  "espace-medicodentaire.com": "2026-12-03",
+  "espacioabierto.cl": "2026-12-03",
+  "espaciom.com": "2026-12-03",
+  "especialistadental.com": "2026-12-03",
+  "especialistasdentales.com.gt": "2026-12-03",
+  "esppra.co.sz": "2026-12-03",
+  "esprit.com.co": "2026-12-03",
+  "essecimpianti.it": "2026-12-03",
+  "esselunga.it": "2026-12-03",
+  "estelarmiraflores.com": "2026-12-03"
  },
  "recent": [
-  "seo-sitemap-offhost",
-  "ax-color-contrast",
-  "an-consent",
-  "sec-hsts",
-  "sec-hsts"
+  "ax-image-alt",
+  "geo-crawlers-partial",
+  "sec-frame",
+  "a11y-alt",
+  "ax-button-name"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2026-12-03",
+  "count": 12,
+  "at": "2026-12-03T13:54:18.901Z"
+ }
 }

@@ -501,6 +501,19 @@
    ],
    "at": "2026-11-09"
   },
+  "aguamarinajoyeria.com": {
+   "country": "CR",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry CR",
+    "phone +506-8883-6116",
+    "Google Maps link in CR",
+    "locale es-CR"
+   ],
+   "at": "2026-12-03"
+  },
   "aircaraibes.com": {
    "country": "GP",
    "scope": "country",
@@ -3676,6 +3689,19 @@
    ],
    "at": "2026-11-09"
   },
+  "clinicaeclatebeauty.com": {
+   "country": "CR",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry CR",
+    "schema.org addressCountry CR (legal/contact page)",
+    "phone +50660198668",
+    "phone +50660198668 (legal/contact page)"
+   ],
+   "at": "2026-12-03"
+  },
   "clinicaelavila.com": {
    "country": "VE",
    "scope": "country",
@@ -4181,6 +4207,19 @@
     "address names CR"
    ],
    "at": "2026-11-29"
+  },
+  "costaricabeerfactory.com": {
+   "country": "CR",
+   "scope": "country",
+   "confidence": 0.94,
+   "by": "signals",
+   "evidence": [
+    "phone +50684479732",
+    "Google Maps link in CR",
+    "address names CR",
+    "locale es-CR"
+   ],
+   "at": "2026-12-03"
   },
   "courantetsolutions.com": {
    "country": "BE",
@@ -5414,6 +5453,19 @@
    ],
    "at": "2026-11-15"
   },
+  "distritodesigncr.com": {
+   "country": "CR",
+   "scope": "country",
+   "confidence": 0.92,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry CR",
+    "phone +506 4082 9108",
+    "phone +50640829108 (legal/contact page)",
+    "written in es, spoken in CR"
+   ],
+   "at": "2026-12-03"
+  },
   "divinatowerhotel.com": {
    "country": "PY",
    "scope": "country",
@@ -5918,6 +5970,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-15"
+  },
+  "edenia.com": {
+   "country": "CR",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry CR",
+    "schema.org addressCountry CR (legal/contact page)",
+    "phone +506 2256-3944",
+    "phone +506 2256-3944 (legal/contact page)"
+   ],
+   "at": "2026-12-03"
   },
   "edifice.io": {
    "country": "FR",
@@ -8758,6 +8823,19 @@
    ],
    "at": "2026-11-09"
   },
+  "hairstudiocr.com": {
+   "country": "CR",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry CR",
+    "phone +50622882921",
+    "locale es-CR",
+    "locale es-CR"
+   ],
+   "at": "2026-12-03"
+  },
   "halloweencostumes.com": {
    "country": "US",
    "scope": "country",
@@ -8999,6 +9077,18 @@
    ],
    "at": "2026-11-27"
   },
+  "herzaabogadoscr.com": {
+   "country": "CR",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry CR",
+    "phone +50663209896",
+    "written in es, spoken in CR"
+   ],
+   "at": "2026-12-03"
+  },
   "hetushu.com": {
    "country": "CN",
    "scope": "country",
@@ -9060,6 +9150,19 @@
     "written in bg (legal/contact page)"
    ],
    "at": "2026-11-09"
+  },
+  "hidalgoelectronica.com": {
+   "country": "CR",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    "phone +50622577923",
+    "phone +50622577923 (legal/contact page)",
+    "RDAP registrant in CR",
+    "locale es-CR"
+   ],
+   "at": "2026-12-03"
   },
   "hidroplomerolopez.com": {
    "country": "MX",
@@ -9635,6 +9738,18 @@
    ],
    "at": "2026-11-11"
   },
+  "imagenesmedicasdrchavarriaestrada.com": {
+   "country": "CR",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry CR",
+    "phone +50622969638",
+    "written in es, spoken in CR"
+   ],
+   "at": "2026-12-03"
+  },
   "imodaquito.com": {
    "country": "EC",
    "scope": "country",
@@ -10182,6 +10297,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-15"
+  },
+  "jararicofirm.com": {
+   "country": "CR",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry CR",
+    "schema.org addressCountry CR (legal/contact page)",
+    "phone +50622210122",
+    "phone +50622210122 (legal/contact page)"
+   ],
+   "at": "2026-12-03"
   },
   "jardinesashic.com": {
    "country": "BO",
@@ -10942,6 +11070,19 @@
    ],
    "at": "2026-11-27"
   },
+  "lacliniquecr.com": {
+   "country": "CR",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry CR",
+    "phone +506-8970-0298",
+    "address names CR",
+    "written in es, spoken in CR"
+   ],
+   "at": "2026-12-03"
+  },
   "ladentisterie.be": {
    "country": "BE",
    "scope": "country",
@@ -11539,6 +11680,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-10"
+  },
+  "luxuzuri.com": {
+   "country": "CR",
+   "scope": "country",
+   "confidence": 0.86,
+   "by": "signals",
+   "evidence": [
+    "phone +50622212233",
+    "phone +50688035732 (legal/contact page)",
+    "address names CR",
+    "locale es-CR"
+   ],
+   "at": "2026-12-03"
   },
   "macintoshelectric.com": {
    "country": "US",
@@ -12716,6 +12870,19 @@
     "written in en, spoken in US"
    ],
    "at": "2026-11-09"
+  },
+  "muebleriaalvarorojas.com": {
+   "country": "CR",
+   "scope": "country",
+   "confidence": 0.93,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry CR",
+    "hreflang only for CR",
+    "hreflang only for CR (legal/contact page)",
+    "written in es, spoken in CR"
+   ],
+   "at": "2026-12-03"
   },
   "multifrio.com.pa": {
    "country": "PA",
@@ -15173,6 +15340,19 @@
    ],
    "at": "2026-11-16"
   },
+  "prestigewings.com": {
+   "country": "CR",
+   "scope": "country",
+   "confidence": 0.86,
+   "by": "signals",
+   "evidence": [
+    "phone +50689307007",
+    "phone +50689307007 (legal/contact page)",
+    "address names CR (legal/contact page)",
+    "locale es-CR"
+   ],
+   "at": "2026-12-03"
+  },
   "primatips.com": {
    "country": "",
    "scope": "worldwide",
@@ -16816,6 +16996,18 @@
     "phone +507) 225-0200 (legal/contact page)"
    ],
    "at": "2026-11-09"
+  },
+  "selectroniccr.com": {
+   "country": "CR",
+   "scope": "country",
+   "confidence": 0.94,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry CR",
+    "address names CR",
+    "written in es, spoken in CR"
+   ],
+   "at": "2026-12-03"
   },
   "selia.co": {
    "country": "CO",
@@ -20411,6 +20603,19 @@
    ],
    "at": "2026-11-13"
   },
+  "valesky.com": {
+   "country": "CR",
+   "scope": "country",
+   "confidence": 0.88,
+   "by": "signals",
+   "evidence": [
+    "phone +50622898585",
+    "phone +50622898585 (legal/contact page)",
+    "Google Maps link in CR (legal/contact page)",
+    "address names CR (legal/contact page)"
+   ],
+   "at": "2026-12-03"
+  },
   "valmo.in": {
    "country": "IN",
    "scope": "country",
@@ -20488,6 +20693,18 @@
     "address names US (legal/contact page)"
    ],
    "at": "2026-11-09"
+  },
+  "vehiculosdecr.com": {
+   "country": "CR",
+   "scope": "country",
+   "confidence": 0.93,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry CR",
+    "locale es-CR",
+    "written in es, spoken in CR"
+   ],
+   "at": "2026-12-03"
   },
   "verywellhealth.com": {
    "country": "US",

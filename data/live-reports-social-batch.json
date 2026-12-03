@@ -1,0 +1,407 @@
+{
+ "batch": "auto-2026-12-03",
+ "at": "2026-12-03T13:54:18.767Z",
+ "posts": [
+  {
+   "id": "u-uns-edu-ar",
+   "host": "uns.edu.ar",
+   "title": [
+    "uns.edu.ar: {overall}.",
+    "*The gap: the https redirect.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But plain http serves the site without redirecting.",
+   "action": "Redirect every http request to https with one permanent 301, then add HSTS.",
+   "tags": [
+    "WebSecurity",
+    "HTTPS",
+    "Redirects"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-02T15:18:54.798Z",
+   "pages": 20,
+   "overall": 44,
+   "areas": {
+    "SEO": 45,
+    "GEO": 69,
+    "Analytics": 74,
+    "Security": 0,
+    "Accessibility": 46,
+    "Performance": 47
+   },
+   "fixLines": [
+    "// SEC-01: http://uns.edu.ar/ redirects to…",
+    "expect([301, 302, 307, 308]).toContain(res.status());",
+    "expect(res.headers().location || \"\").toMatch(/^https:\\/\\//);"
+   ],
+   "caseId": "SEC-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-ucp-br",
+   "host": "ucp.br",
+   "title": [
+    "ucp.br: {overall}.",
+    "*The gap: HSTS.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.",
+   "action": "Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.",
+   "tags": [
+    "WebSecurity",
+    "HSTS",
+    "HTTPS"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-02T15:19:05.720Z",
+   "pages": 20,
+   "overall": 48,
+   "areas": {
+    "SEO": 75,
+    "GEO": 80,
+    "Analytics": 36,
+    "Security": 16,
+    "Accessibility": 29,
+    "Performance": 54
+   },
+   "fixLines": [
+    "// SEC-02: ucp.br sets HSTS",
+    "expect(headers[\"strict-transport-security\"]).toBeTruthy();"
+   ],
+   "caseId": "SEC-02",
+   "status": "pending"
+  },
+  {
+   "id": "u-espace-medicodentaire-com",
+   "host": "espace-medicodentaire.com",
+   "title": [
+    "Scored {overall} of 100.",
+    "*The gap: form labels.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 3 form controls have no label.",
+   "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
+   "tags": [
+    "Accessibility",
+    "Forms",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-03T00:01:30.845Z",
+   "pages": 8,
+   "overall": 67,
+   "areas": {
+    "SEO": 78,
+    "GEO": 80,
+    "Analytics": 89,
+    "Security": 15,
+    "Accessibility": 62,
+    "Performance": 91
+   },
+   "fixLines": [
+    "// FM-01: Fields on…",
+    "await page.goto(BASE + \"/nous-contacter\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "FM-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-espacioabierto-cl",
+   "host": "espacioabierto.cl",
+   "title": [
+    "espacioabierto.cl: {overall}.",
+    "*The gap: HSTS.*"
+   ],
+   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But HSTS is not sent.",
+   "action": "Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.",
+   "tags": [
+    "WebSecurity",
+    "HSTS",
+    "HTTPS"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-03T00:02:07.273Z",
+   "pages": 10,
+   "overall": 57,
+   "areas": {
+    "SEO": 40,
+    "GEO": 77,
+    "Analytics": 89,
+    "Security": 16,
+    "Accessibility": 64,
+    "Performance": 69
+   },
+   "fixLines": [
+    "// SEC-02: espacioabierto.cl sets HSTS",
+    "expect(headers[\"strict-transport-security\"]).toBeTruthy();"
+   ],
+   "caseId": "SEC-02",
+   "status": "pending"
+  },
+  {
+   "id": "u-espaciom-com",
+   "host": "espaciom.com",
+   "title": [
+    "espaciom.com: {overall}.",
+    "*The gap: HSTS.*"
+   ],
+   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But HSTS is not sent.",
+   "action": "Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.",
+   "tags": [
+    "WebSecurity",
+    "HSTS",
+    "HTTPS"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-03T00:02:50.839Z",
+   "pages": 20,
+   "overall": 38,
+   "areas": {
+    "SEO": 47,
+    "GEO": 69,
+    "Analytics": 59,
+    "Security": 0,
+    "Accessibility": 35,
+    "Performance": 31
+   },
+   "fixLines": [
+    "// SEC-02: www.espaciom.com sets HSTS",
+    "expect(headers[\"strict-transport-security\"]).toBeTruthy();"
+   ],
+   "caseId": "SEC-02",
+   "status": "pending"
+  },
+  {
+   "id": "u-especialistadental-com",
+   "host": "especialistadental.com",
+   "title": [
+    "especialistadental.com: {overall}.",
+    "*The gap: alt text.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But images must have alternative text.",
+   "action": "Describe what each image shows in its alt attribute, and use alt=\"\" on purely decorative ones.",
+   "tags": [
+    "Accessibility",
+    "A11y",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-03T00:03:34.209Z",
+   "pages": 7,
+   "overall": 55,
+   "areas": {
+    "SEO": 47,
+    "GEO": 77,
+    "Analytics": 94,
+    "Security": 0,
+    "Accessibility": 43,
+    "Performance": 85
+   },
+   "fixLines": [
+    "// A11Y-01: Images on especialistadental.com…",
+    "await page.goto(BASE + \"/\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "A11Y-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-especialistasdentales-com-gt",
+   "host": "especialistasdentales.com.gt",
+   "title": [
+    "Scored {overall} of 100.",
+    "*The gap: broken links.*"
+   ],
+   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But 2 internal links lead to an error.",
+   "action": "Check your own links after each release, and fix or redirect every one that answers 404.",
+   "tags": [
+    "SEO",
+    "BrokenLinks",
+    "QA"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-03T00:04:32.268Z",
+   "pages": 20,
+   "overall": 50,
+   "areas": {
+    "SEO": 34,
+    "GEO": 83,
+    "Analytics": 54,
+    "Security": 16,
+    "Accessibility": 68,
+    "Performance": 54
+   },
+   "fixLines": [
+    "// FN-06: Every page analyzed on…",
+    "// expect(…) — open the report for the full Playwright sample"
+   ],
+   "caseId": "FN-06",
+   "status": "pending"
+  },
+  {
+   "id": "u-esppra-co-sz",
+   "host": "esppra.co.sz",
+   "title": [
+    "esppra.co.sz: {overall}.",
+    "*The gap: button names.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But buttons must have discernible text.",
+   "action": "Give every button text or an aria-label, so a screen reader can announce it.",
+   "tags": [
+    "Accessibility",
+    "A11y",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-03T00:05:03.213Z",
+   "pages": 20,
+   "overall": 43,
+   "areas": {
+    "SEO": 48,
+    "GEO": 77,
+    "Analytics": 62,
+    "Security": 0,
+    "Accessibility": 18,
+    "Performance": 65
+   },
+   "fixLines": [
+    "Give each icon button visible text or an aria-label."
+   ],
+   "caseId": "",
+   "status": "pending"
+  },
+  {
+   "id": "u-esprit-com-co",
+   "host": "esprit.com.co",
+   "title": [
+    "esprit.com.co: {overall}.",
+    "*The gap: alt text.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 82 images have no alt attribute.",
+   "action": "Describe what each image shows in its alt attribute, and use alt=\"\" on purely decorative ones.",
+   "tags": [
+    "Accessibility",
+    "A11y",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-03T00:06:03.210Z",
+   "pages": 20,
+   "overall": 62,
+   "areas": {
+    "SEO": 85,
+    "GEO": 85,
+    "Analytics": 0,
+    "Security": 69,
+    "Accessibility": 63,
+    "Performance": 54
+   },
+   "fixLines": [
+    "// A11Y-01: Images on www.esprit.com.co expose a…",
+    "await page.goto(BASE + \"/\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "A11Y-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-essecimpianti-it",
+   "host": "essecimpianti.it",
+   "title": [
+    "essecimpianti.it: {overall}.",
+    "*The gap: framing.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But other sites can frame the page.",
+   "action": "Send frame-ancestors 'self' in the CSP, or X-Frame-Options: SAMEORIGIN, so other sites cannot frame your pages.",
+   "tags": [
+    "WebSecurity",
+    "Clickjacking",
+    "HTTPHeaders"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-03T00:07:48.822Z",
+   "pages": 20,
+   "overall": 68,
+   "areas": {
+    "SEO": 70,
+    "GEO": 83,
+    "Analytics": 70,
+    "Security": 53,
+    "Accessibility": 74,
+    "Performance": 62
+   },
+   "fixLines": [
+    "// SEC-04: www.essecimpianti.it sets nosniff and…",
+    "expect([headers[\"x-content-type-options\"]].join(\" \")).toMatch(/nosniff/i);",
+    "expect([headers[\"x-frame-options\"], headers[\"content-security-policy\"]].join(\" \")).toMat"
+   ],
+   "caseId": "SEC-04",
+   "status": "pending"
+  },
+  {
+   "id": "u-esselunga-it",
+   "host": "esselunga.it",
+   "title": [
+    "esselunga.it: {overall}.",
+    "*The gap: AI crawler access.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But some pages are closed to AI answer crawlers.",
+   "action": "Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training crawlers.",
+   "tags": [
+    "GEO",
+    "AISearch",
+    "RobotsTxt"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-03T00:08:23.595Z",
+   "pages": 20,
+   "overall": 52,
+   "areas": {
+    "SEO": 45,
+    "GEO": 77,
+    "Analytics": 92,
+    "Security": 0,
+    "Accessibility": 72,
+    "Performance": 46
+   },
+   "fixLines": [
+    "// GEO-01: AI answer and search crawlers may read…",
+    "expect(await res.text()).not.toMatch(new RegExp(\"^user-agent:\\\\s*(?:OAI-SearchBot|ChatGP"
+   ],
+   "caseId": "GEO-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-estelarmiraflores-com",
+   "host": "estelarmiraflores.com",
+   "title": [
+    "estelarmiraflores.com: {overall}.",
+    "*The gap: alt text.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But images must have alternative text.",
+   "action": "Describe what each image shows in its alt attribute, and use alt=\"\" on purely decorative ones.",
+   "tags": [
+    "Accessibility",
+    "A11y",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-03T00:09:40.969Z",
+   "pages": 20,
+   "overall": 45,
+   "areas": {
+    "SEO": 44,
+    "GEO": 77,
+    "Analytics": 24,
+    "Security": 46,
+    "Accessibility": 50,
+    "Performance": 24
+   },
+   "fixLines": [
+    "// A11Y-01: Images on www.estelarmiraflores.com…",
+    "await page.goto(BASE + \"/es/\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "A11Y-01",
+   "status": "pending"
+  }
+ ]
+}
