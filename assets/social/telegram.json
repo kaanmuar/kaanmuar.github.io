@@ -716,6 +716,17 @@
     "checked": "2026-11-26T04:24:58.219Z"
    }
   ],
+  "auto-2026-11-20/03-u-arteypasioncafe-com": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "188",
+    "at": "2026-12-03T23:24:16.352Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/188",
+    "checked": "2026-12-03T23:24:23.672Z"
+   }
+  ],
   "auto-2026-11-21/01-u-kfintech-com": [
    {
     "channel": "telegram",
@@ -769,6 +780,28 @@
     "result": "sent",
     "url": "https://t.me/qalab_live/183",
     "checked": "2026-12-01T06:12:25.843Z"
+   }
+  ],
+  "auto-2026-12-01/04-u-dralaralavin-com-br": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "189",
+    "at": "2026-12-03T23:24:23.672Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/189",
+    "checked": "2026-12-03T23:24:29.533Z"
+   }
+  ],
+  "auto-2026-12-02/01-u-electricista24-pro": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "187",
+    "at": "2026-12-03T23:22:57.029Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/187",
+    "checked": "2026-12-03T23:24:16.352Z"
    }
   ],
   "compare-2026-11/11-cities": [
@@ -1033,6 +1066,17 @@
     "result": "sent",
     "url": "https://t.me/qalab_live/65",
     "checked": "2026-11-13T18:30:47.326Z"
+   }
+  ],
+  "launch-2026-10/es/exports": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "186",
+    "at": "2026-12-03T23:22:56.130Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/186",
+    "checked": "2026-12-03T23:22:57.029Z"
    }
   ],
   "launch-2026-10/es/performance": [

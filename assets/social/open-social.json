@@ -659,6 +659,25 @@
     "checked": "2026-10-28T15:25:56.600Z"
    }
   ],
+  "auto-2026-10-27/04-u-samsung-com": [
+   {
+    "channel": "instagram-story",
+    "profile": "instagram.com/qaurlreview",
+    "at": "2026-12-03T23:22:55.359Z",
+    "result": "failed",
+    "error": "no feed image media/social-posts/auto-2026-10-27/story/04-u-samsung-com.jpg",
+    "checked": "2026-12-03T23:22:55.360Z"
+   },
+   {
+    "channel": "instagram",
+    "profile": "instagram.com/qaurlreview",
+    "id": "18115838890895352",
+    "at": "2026-12-03T23:21:21.570Z",
+    "result": "sent",
+    "url": "https://www.instagram.com/reel/DggTDQgikYw/",
+    "checked": "2026-12-03T23:22:02.815Z"
+   }
+  ],
   "auto-2026-11-02/01-u-edeq-com-co": [
    {
     "channel": "bluesky",
@@ -2051,6 +2070,34 @@
     "checked": "2026-11-26T04:23:24.965Z"
    }
   ],
+  "auto-2026-11-20/03-u-arteypasioncafe-com": [
+   {
+    "channel": "bluesky",
+    "profile": "qalaburlreview.bsky.social",
+    "id": "at://did:plc:m6w6neqnvwnyvuzevryyuaft/app.bsky.feed.post/3n3sftxhqbf22",
+    "at": "2026-12-03T23:16:25.181Z",
+    "result": "sent",
+    "url": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3n3sftxhqbf22",
+    "checked": "2026-12-03T23:16:45.523Z"
+   },
+   {
+    "channel": "instagram-story",
+    "profile": "instagram.com/qaurlreview",
+    "at": "2026-12-03T23:22:55.360Z",
+    "result": "failed",
+    "error": "no feed image media/social-posts/auto-2026-11-20/story/03-u-arteypasioncafe-com.jpg",
+    "checked": "2026-12-03T23:22:55.360Z"
+   },
+   {
+    "channel": "threads",
+    "profile": "threads.net/@qaurlreview",
+    "id": "18115597847352065",
+    "at": "2026-12-03T23:17:11.716Z",
+    "result": "sent",
+    "url": "https://www.threads.com/@qaurlreview/post/DggSo-gjVUl",
+    "checked": "2026-12-03T23:18:06.040Z"
+   }
+  ],
   "auto-2026-11-21/01-u-kfintech-com": [
    {
     "channel": "bluesky",
@@ -2131,6 +2178,75 @@
     "result": "sent",
     "url": "https://www.threads.com/@qaurlreview/post/DgYnbPNgF9A",
     "checked": "2026-11-30T23:45:48.211Z"
+   }
+  ],
+  "auto-2026-12-01/04-u-dralaralavin-com-br": [
+   {
+    "channel": "bluesky",
+    "profile": "qalaburlreview.bsky.social",
+    "id": "at://did:plc:m6w6neqnvwnyvuzevryyuaft/app.bsky.feed.post/3n3sfugpigw27",
+    "at": "2026-12-03T23:16:45.523Z",
+    "result": "sent",
+    "url": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3n3sfugpigw27",
+    "checked": "2026-12-03T23:17:00.513Z"
+   }
+  ],
+  "auto-2026-12-02/01-u-electricista24-pro": [
+   {
+    "channel": "bluesky",
+    "profile": "qalaburlreview.bsky.social",
+    "id": "at://did:plc:m6w6neqnvwnyvuzevryyuaft/app.bsky.feed.post/3n3sftfcnfu23",
+    "at": "2026-12-03T23:16:08.066Z",
+    "result": "sent",
+    "url": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3n3sftfcnfu23",
+    "checked": "2026-12-03T23:16:25.181Z"
+   }
+  ],
+  "auto-2026-12-02/04-u-electricistaautorizadoporute-com-uy": [
+   {
+    "channel": "instagram-story",
+    "profile": "instagram.com/qaurlreview",
+    "at": "2026-12-03T23:22:55.360Z",
+    "result": "failed",
+    "error": "no feed image media/social-posts/auto-2026-12-02/story/04-u-electricistaautorizadoporute-com-uy.jpg",
+    "checked": "2026-12-03T23:22:55.360Z"
+   },
+   {
+    "channel": "instagram",
+    "profile": "instagram.com/qaurlreview",
+    "id": "17999636364112713",
+    "at": "2026-12-03T23:22:02.815Z",
+    "result": "sent",
+    "url": "https://www.instagram.com/reel/DggTH1mBy2P/",
+    "checked": "2026-12-03T23:22:54.879Z"
+   },
+   {
+    "channel": "threads",
+    "profile": "threads.net/@qaurlreview",
+    "id": "18108047045010478",
+    "at": "2026-12-03T23:18:06.040Z",
+    "result": "sent",
+    "url": "https://www.threads.com/@qaurlreview/post/DggSx_djEVf",
+    "checked": "2026-12-03T23:19:21.487Z"
+   }
+  ],
+  "auto-2026-12-02/10-u-electricistapanama-com": [
+   {
+    "channel": "instagram-story",
+    "profile": "instagram.com/qaurlreview",
+    "at": "2026-12-03T23:22:55.360Z",
+    "result": "failed",
+    "error": "no feed image media/social-posts/auto-2026-12-02/story/10-u-electricistapanama-com.jpg",
+    "checked": "2026-12-03T23:22:55.360Z"
+   },
+   {
+    "channel": "instagram",
+    "profile": "instagram.com/qaurlreview",
+    "id": "18203473132388949",
+    "at": "2026-12-03T23:19:23.372Z",
+    "result": "sent",
+    "url": "https://www.instagram.com/reel/DggS6tlh-6Q/",
+    "checked": "2026-12-03T23:21:10.238Z"
    }
   ],
   "compare-2026-11/01-quiz-berlin-vienna": [
@@ -2848,6 +2964,43 @@
     "result": "sent",
     "url": "https://www.threads.com/@qaurlreview/post/DfsR0bBFdvy",
     "checked": "2026-11-13T18:30:22.690Z"
+   }
+  ],
+  "launch-2026-10/es/exports": [
+   {
+    "channel": "bluesky",
+    "profile": "qalaburlreview.bsky.social",
+    "id": "at://did:plc:m6w6neqnvwnyvuzevryyuaft/app.bsky.feed.post/3n3sfsvoy6t2l",
+    "at": "2026-12-03T23:16:06.288Z",
+    "result": "sent",
+    "url": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3n3sfsvoy6t2l",
+    "checked": "2026-12-03T23:16:08.065Z"
+   },
+   {
+    "channel": "instagram-story",
+    "profile": "instagram.com/qaurlreview",
+    "at": "2026-12-03T23:22:55.360Z",
+    "result": "failed",
+    "error": "no feed image media/social-posts/launch-2026-10/es/exports-story.jpg",
+    "checked": "2026-12-03T23:22:55.360Z"
+   },
+   {
+    "channel": "instagram",
+    "profile": "instagram.com/qaurlreview",
+    "id": "18133328401884301",
+    "at": "2026-12-03T23:21:10.238Z",
+    "result": "sent",
+    "url": "https://www.instagram.com/p/DggTBKLFW3Y/",
+    "checked": "2026-12-03T23:21:21.569Z"
+   },
+   {
+    "channel": "threads",
+    "profile": "threads.net/@qaurlreview",
+    "id": "18120210908015706",
+    "at": "2026-12-03T23:17:01.650Z",
+    "result": "sent",
+    "url": "https://www.threads.com/@qaurlreview/post/DggSiyQDnK7",
+    "checked": "2026-12-03T23:17:11.716Z"
    }
   ],
   "launch-2026-10/es/performance": [
