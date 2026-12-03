@@ -5,9 +5,289 @@
     <link>https://carlosandmunoz.com/qa-review-social-fr.html</link>
     <description>Chaque publication de QA-lab URL Review : conseils, vraies revues de sites et clips courts.</description>
     <language>fr</language>
-    <lastBuildDate>Wed, 02 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 12:00:00 GMT</lastBuildDate>
     <atom:link href="https://carlosandmunoz.com/assets/social/rss-fr.xml" rel="self" type="application/rss+xml"/>
     <image><url>https://carlosandmunoz.com/assets/qa-review-apple-touch-icon.png</url><title>QA-lab URL Review · Social</title><link>https://carlosandmunoz.com/qa-review-social-fr.html</link></image>
+    <item>
+      <title>afluenta.com: 51. Le point faible : la redirection https.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-18/15-u-afluenta-com-fr.html</link>
+      <guid isPermaLink="false">auto-2026-11-18/15-u-afluenta-com-fr</guid>
+      <pubDate>Thu, 03 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Revue de site</category>
+      <category>Requested</category>
+      <description>Chaque page a un titre, et les robots de recherche et de réponses IA peuvent lire la page d’accueil. Mais le http simple sert le site sans rediriger.
+
+Ce qu’il faut changer : Redirigez chaque requête http vers https avec un 301 permanent, puis ajoutez HSTS.
+
+Une analyse automatisée des pages publiques le 18 novembre 2026, demandée via QA-lab URL Review. Une analyse d’ouverture, pas une décision finale.
+Rapport : https://carlosandmunoz.com/qa-review.html?live=u-afluenta-com
+
+Analysez votre propre site : https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #CyberSecurity #SoftwareTesting #QA #HTTPS #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-18/feed/15-u-afluenta-com.jpg" length="234214" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-18/feed/15-u-afluenta-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>Noté 73 sur 100. Le point faible : JSON-LD.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-19/14-u-alldent-zahnzentrum-berlin-de-fr.html</link>
+      <guid isPermaLink="false">auto-2026-11-19/14-u-alldent-zahnzentrum-berlin-de-fr</guid>
+      <pubDate>Thu, 03 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Revue de site</category>
+      <category>Requested</category>
+      <description>Chaque lien interne ouvert a répondu, et les robots de recherche et de réponses IA peuvent lire la page d’accueil. Mais 21 blocs JSON-LD ne s’analysent pas.
+
+La leçon pour chaque équipe : Validez chaque bloc JSON-LD après chaque mise en production. Une virgule égarée masque tout.
+
+Une analyse automatisée des pages publiques le 19 novembre 2026, demandée via QA-lab URL Review. Un point de départ, pas un verdict.
+Rapport complet : https://carlosandmunoz.com/qa-review.html?live=u-alldent-zahnzentrum-berlin-de
+
+Analysez votre propre site : https://carlosandmunoz.com/qa-review.html
+
+#StructuredData #SoftwareTesting #Automation #QA #SEO #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/14-u-alldent-zahnzentrum-berlin-de.jpg" length="232976" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/14-u-alldent-zahnzentrum-berlin-de.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>ascham.nsw.edu.au: 69. Le point faible : les champs schema.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-20/13-u-ascham-nsw-edu-au-fr.html</link>
+      <guid isPermaLink="false">auto-2026-11-20/13-u-ascham-nsw-edu-au-fr</guid>
+      <pubDate>Thu, 03 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Revue de site</category>
+      <category>Requested</category>
+      <description>Chaque lien interne ouvert a répondu, et les robots de recherche et de réponses IA peuvent lire la page d’accueil. Mais 37 éléments de données structurées n’ont pas une propriété attendue par Google.
+
+Appliquez ceci : Remplissez les propriétés requises de chaque type JSON-LD, puis testez-le dans le Rich Results Test.
+
+Une analyse automatisée des pages publiques le 20 novembre 2026, demandée via QA-lab URL Review. Un instantané de départ, pas un verdict.
+Rapport : https://carlosandmunoz.com/qa-review.html?live=u-ascham-nsw-edu-au
+
+Analysez votre propre site : https://carlosandmunoz.com/qa-review.html
+
+#StructuredData #Automation #SRE #QA #SEO #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/13-u-ascham-nsw-edu-au.jpg" length="249024" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/13-u-ascham-nsw-edu-au.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>bancor.com.ar: 65. Le point faible : les liens cassés.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-21/12-u-bancor-com-ar-fr.html</link>
+      <guid isPermaLink="false">auto-2026-11-21/12-u-bancor-com-ar-fr</guid>
+      <pubDate>Thu, 03 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Revue de site</category>
+      <category>Requested</category>
+      <description>Chaque page a un titre, et les robots de recherche et de réponses IA peuvent lire la page d’accueil. Mais 1 lien interne mène à une erreur.
+
+À retenir : Vérifiez vos liens après chaque mise en production, et corrigez ou redirigez tous ceux qui répondent 404.
+
+Une analyse automatisée des pages publiques le 21 novembre 2026, demandée via QA-lab URL Review. Un instantané de départ, pas un verdict.
+Rapport complet : https://carlosandmunoz.com/qa-review.html?live=u-bancor-com-ar
+
+Analysez votre propre site : https://carlosandmunoz.com/qa-review.html
+
+#SEO #DevOps #SoftwareTesting #QA #BrokenLinks #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/12-u-bancor-com-ar.jpg" length="230484" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/12-u-bancor-com-ar.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>bme.hu: 56. Le point faible : HSTS.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-22/11-u-bme-hu-fr.html</link>
+      <guid isPermaLink="false">auto-2026-11-22/11-u-bme-hu-fr</guid>
+      <pubDate>Thu, 03 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Revue de site</category>
+      <category>Requested</category>
+      <description>Chaque lien interne ouvert a répondu, et les robots de recherche et de réponses IA peuvent lire la page d’accueil. Mais HSTS n’est pas envoyé.
+
+Appliquez ceci : Envoyez Strict-Transport-Security avec un max-age d’au moins un an, pour que les navigateurs ne retentent jamais le http simple.
+
+Une analyse automatisée des pages publiques le 22 novembre 2026, demandée via QA-lab URL Review. Un point de départ, pas un verdict.
+Ouvrez le rapport complet : https://carlosandmunoz.com/qa-review.html?live=u-bme-hu
+
+Analysez votre propre site : https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #CyberSecurity #SoftwareTesting #QA #HSTS #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/11-u-bme-hu.jpg" length="221011" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/11-u-bme-hu.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>delasabana.com: 51. Le point faible : les liens cassés.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-28/05-u-delasabana-com-fr.html</link>
+      <guid isPermaLink="false">auto-2026-11-28/05-u-delasabana-com-fr</guid>
+      <pubDate>Thu, 03 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Revue de site</category>
+      <category>Requested</category>
+      <description>Chaque lien externe qui a été vérifié a répondu, et les robots de réponse et de recherche IA peuvent lire la page de démarrage. Mais 3 liens internes mènent à une erreur.
+
+La leçon pour chaque équipe : Vérifiez vos liens après chaque mise en production, et corrigez ou redirigez tous ceux qui répondent 404.
+
+Une analyse automatisée des pages publiques le 28 novembre 2026, demandée via QA-lab URL Review. Une base de départ, pas un verdict définitif.
+Rapport complet : https://carlosandmunoz.com/qa-review.html?live=u-delasabana-com
+
+Analysez votre propre site : https://carlosandmunoz.com/qa-review.html
+
+#SEO #SoftwareTesting #Automation #QA #BrokenLinks #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-28/feed/05-u-delasabana-com.jpg" length="237797" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-28/feed/05-u-delasabana-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>dentymed.fr: 47. Le point faible : les libellés de formulaire.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-29/04-u-dentymed-fr-fr.html</link>
+      <guid isPermaLink="false">auto-2026-11-29/04-u-dentymed-fr-fr</guid>
+      <pubDate>Thu, 03 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Revue de site</category>
+      <category>Requested</category>
+      <description>Chaque lien interne ouvert a répondu, et les robots de recherche et de réponses IA peuvent lire la page d’accueil. Mais 59 champs de formulaire n’ont pas de libellé.
+
+À retenir : Donnez à chaque champ un libellé visible, relié par for et id. Les lecteurs d’écran l’annoncent, et la zone tactile s’agrandit.
+
+Une analyse automatisée des pages publiques le 29 novembre 2026, demandée via QA-lab URL Review. Un instantané de départ, pas un verdict.
+Consultez le rapport complet : https://carlosandmunoz.com/qa-review.html?live=u-dentymed-fr
+
+Analysez votre propre site : https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #DevOps #QA #Forms #A11y #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-29/feed/04-u-dentymed-fr.jpg" length="233552" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-29/feed/04-u-dentymed-fr.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>dralaralavin.com.br: 80. Le fossé : des images surdimensionnées.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-01/04-u-dralaralavin-com-br-fr.html</link>
+      <guid isPermaLink="false">auto-2026-12-01/04-u-dralaralavin-com-br-fr</guid>
+      <pubDate>Thu, 03 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Revue de site</category>
+      <category>Requested</category>
+      <description>Chaque lien interne ouvert a répondu, et les robots de recherche et de réponses IA peuvent lire la page d’accueil. Mais les images 24 sont plus de deux fois plus grandes que celles affichées.
+
+Appliquez ceci : Redimensionnez les images à au plus deux fois la largeur sur laquelle elles sont affichées et donnez aux téléphones des fichiers plus petits avec srcset.
+
+Une analyse automatisée des pages publiques le 30 novembre 2026, demandée via QA-lab URL Review. Un instantané de départ, pas un verdict.
+Consultez le rapport complet : https://carlosandmunoz.com/qa-review.html?live=u-dralaralavin-com-br
+
+Analysez votre propre site : https://carlosandmunoz.com/qa-review.html
+
+#WebPerformance #Automation #QA #Images #PageWeight #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-01/feed/04-u-dralaralavin-com-br.jpg" length="255168" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-01/feed/04-u-dralaralavin-com-br.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>dranarelisloreto.com: 51. Le point faible : HSTS.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-01/06-u-dranarelisloreto-com-fr.html</link>
+      <guid isPermaLink="false">auto-2026-12-01/06-u-dranarelisloreto-com-fr</guid>
+      <pubDate>Thu, 03 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Revue de site</category>
+      <category>Requested</category>
+      <description>Chaque lien interne ouvert a répondu, et les robots de recherche et de réponses IA peuvent lire la page d’accueil. Mais HSTS n’est pas envoyé.
+
+Ce qu’il faut changer : Envoyez Strict-Transport-Security avec un max-age d’au moins un an, pour que les navigateurs ne retentent jamais le http simple.
+
+Une analyse automatisée des pages publiques le 30 novembre 2026, demandée via QA-lab URL Review. Un instantané de départ, pas un verdict.
+Rapport : https://carlosandmunoz.com/qa-review.html?live=u-dranarelisloreto-com
+
+Analysez votre propre site : https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #SoftwareTesting #CyberSecurity #QA #HSTS #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-01/feed/06-u-dranarelisloreto-com.jpg" length="234630" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-01/feed/06-u-dranarelisloreto-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>electricista24.pro: 60. Le point faible : HSTS.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-02/01-u-electricista24-pro-fr.html</link>
+      <guid isPermaLink="false">auto-2026-12-02/01-u-electricista24-pro-fr</guid>
+      <pubDate>Thu, 03 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Revue de site</category>
+      <category>Requested</category>
+      <description>Chaque lien interne ouvert a répondu, et les robots de recherche et de réponses IA peuvent lire la page d’accueil. Mais HSTS n’est pas envoyé.
+
+Ce qu’il faut changer : Envoyez Strict-Transport-Security avec un max-age d’au moins un an, pour que les navigateurs ne retentent jamais le http simple.
+
+Une analyse automatisée des pages publiques le 1 décembre 2026, demandée via QA-lab URL Review. Un premier regard, pas un jugement.
+Rapport complet : https://carlosandmunoz.com/qa-review.html?live=u-electricista24-pro
+
+Analysez votre propre site : https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #DevOps #SoftwareTesting #QA #HSTS #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-02/feed/01-u-electricista24-pro.jpg" length="233281" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-02/feed/01-u-electricista24-pro.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>electricista24.uy: 70. Le point faible : Accès des robots IA.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-02/02-u-electricista24-uy-fr.html</link>
+      <guid isPermaLink="false">auto-2026-12-02/02-u-electricista24-uy-fr</guid>
+      <pubDate>Thu, 03 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Revue de site</category>
+      <category>Requested</category>
+      <description>Chaque lien interne ouvert a répondu, et les robots d’entraînement de modèles sont bloqués volontairement. Mais 1 La réponse de l'IA ou le robot de recherche est bloqué.
+
+Emportez ceci : Décidez robot par robot dans robots.txt : autorisez les moteurs de réponse qui doivent vous citer, et ne bloquez que les robots d’entraînement.
+
+Une analyse automatisée des pages publiques le 1 décembre 2026, demandée via QA-lab URL Review. Une analyse d’ouverture, pas une décision finale.
+Ouvrez le rapport complet : https://carlosandmunoz.com/qa-review.html?live=u-electricista24-uy
+
+Analysez votre propre site : https://carlosandmunoz.com/qa-review.html
+
+#GEO #SoftwareTesting #Automation #QA #AISearch #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-02/feed/02-u-electricista24-uy.jpg" length="243176" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-02/feed/02-u-electricista24-uy.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>Noté 87 sur 100. La lacune : le CSP.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-02/03-u-electricistaadomicilio-com-ar-fr.html</link>
+      <guid isPermaLink="false">auto-2026-12-02/03-u-electricistaadomicilio-com-ar-fr</guid>
+      <pubDate>Thu, 03 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Revue de site</category>
+      <category>Requested</category>
+      <description>Chaque lien interne ouvert a répondu, et les robots de recherche et de réponses IA peuvent lire la page d’accueil. Mais pas de politique de sécurité du contenu.
+
+Appliquez ceci : Renforcez la politique de sécurité du contenu une directive à la fois, en commençant par default-src 'self'.
+
+Une analyse automatisée des pages publiques le 1 décembre 2026, demandée via QA-lab URL Review. Un premier regard, pas un jugement.
+Rapport complet : https://carlosandmunoz.com/qa-review.html?live=u-electricistaadomicilio-com-ar
+
+Analysez votre propre site : https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #CyberSecurity #Vulnerability #QA #CSP #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-02/feed/03-u-electricistaadomicilio-com-ar.jpg" length="235589" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-02/feed/03-u-electricistaadomicilio-com-ar.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>Noté 80 sur 100. Le point faible : le contraste du texte.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-02/04-u-electricistaautorizadoporute-com-uy-fr.html</link>
+      <guid isPermaLink="false">auto-2026-12-02/04-u-electricistaautorizadoporute-com-uy-fr</guid>
+      <pubDate>Thu, 03 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Revue de site</category>
+      <category>Requested</category>
+      <description>Chaque lien interne ouvert a répondu, et les robots de recherche et de réponses IA peuvent lire la page d’accueil. Mais les éléments doivent respecter les seuils minimaux de contraste des couleurs.
+
+Ce qu’il faut changer : Gardez un ratio de contraste d’au moins 4.5:1 entre le texte courant et son arrière-plan.
+
+Une analyse automatisée des pages publiques le 1 décembre 2026, demandée via QA-lab URL Review. Une base de départ, pas un verdict définitif.
+Consultez le rapport complet : https://carlosandmunoz.com/qa-review.html?live=u-electricistaautorizadoporute-com-uy
+
+Analysez votre propre site : https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #Automation #AI #QA #Contrast #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-02/feed/04-u-electricistaautorizadoporute-com-uy.jpg" length="242464" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-02/feed/04-u-electricistaautorizadoporute-com-uy.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>electricistapanama.com: 76. La lacune : le consentement.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-02/10-u-electricistapanama-com-fr.html</link>
+      <guid isPermaLink="false">auto-2026-12-02/10-u-electricistapanama-com-fr</guid>
+      <pubDate>Thu, 03 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Revue de site</category>
+      <category>Requested</category>
+      <description>Chaque page a un titre, et les robots de recherche et de réponses IA peuvent lire la page d’accueil. Mais les balises de suivi se chargent sans outil de consentement dans la page.
+
+La leçon pour chaque équipe : Chargez le suivi uniquement après un choix de consentement, ou utilisez le mode Consentement v2 pour que les balises l'attendent.
+
+Une analyse automatisée des pages publiques le 1 décembre 2026, demandée via QA-lab URL Review. Un instantané de départ, pas un verdict.
+Le rapport complet : https://carlosandmunoz.com/qa-review.html?live=u-electricistapanama-com
+
+Analysez votre propre site : https://carlosandmunoz.com/qa-review.html
+
+#Analytics #SoftwareTesting #Automation #QA #Privacy #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-02/feed/10-u-electricistapanama-com.jpg" length="241149" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-02/feed/10-u-electricistapanama-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
     <item>
       <title>Noté 56 sur 100. Le point faible : les libellés de formulaire.</title>
       <link>https://carlosandmunoz.com/social/auto-2026-11-18/14-u-affordabledentist-sydney-fr.html</link>
@@ -738,294 +1018,6 @@ Analysez votre propre site : https://carlosandmunoz.com/qa-review.html
 #Accessibility #Outage #DevOps #QA #Contrast #QAlab</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/07-u-biodentalroma-it.jpg" length="237769" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/07-u-biodentalroma-it.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>cng.edu: 51. Le point faible : Rôles ARIA.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-27/02-u-cng-edu-fr.html</link>
-      <guid isPermaLink="false">auto-2026-11-27/02-u-cng-edu-fr</guid>
-      <pubDate>Sun, 29 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Revue de site</category>
-      <category>Requested</category>
-      <description>Chaque lien externe qui a été vérifié a répondu, et les robots de réponse et de recherche IA peuvent lire la page de démarrage. Mais certains rôles ARIA doivent être contenus dans des parents précis.
-
-À retenir : Utilisez d'abord les éléments HTML natifs. Lorsque vous utilisez des rôles ARIA, imbriquez-les comme le rôle l'exige.
-
-Une analyse automatisée des pages publiques le 27 novembre 2026, demandée via QA-lab URL Review. Une base de départ, pas un verdict définitif.
-Consultez le rapport complet : https://carlosandmunoz.com/qa-review.html?live=u-cng-edu
-
-Analysez votre propre site : https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #DevOps #SoftwareTesting #QA #ARIA #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-27/feed/02-u-cng-edu.jpg" length="229829" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-27/feed/02-u-cng-edu.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>denner.ch: 74. Le point faible : le texte alt.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-28/01-u-denner-ch-fr.html</link>
-      <guid isPermaLink="false">auto-2026-11-28/01-u-denner-ch-fr</guid>
-      <pubDate>Sun, 29 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Revue de site</category>
-      <category>Requested</category>
-      <description>Chaque lien interne ouvert a répondu, et les robots de recherche et de réponses IA peuvent lire la page d’accueil. Mais 267 images n’ont pas d’attribut alt.
-
-Ce qu’il faut changer : Décrivez ce que montre chaque image dans son attribut alt, et utilisez alt=&quot;&quot; pour les images purement décoratives.
-
-Une analyse automatisée des pages publiques le 28 novembre 2026, demandée via QA-lab URL Review. Un instantané de départ, pas un verdict.
-Le rapport complet : https://carlosandmunoz.com/qa-review.html?live=u-denner-ch
-
-Analysez votre propre site : https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #TypeScript #WebAssembly #QA #A11y #QAlab
-
-https://www.youtube.com/shorts/jUfxAILkoE8</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-28/feed/01-u-denner-ch.jpg" length="227080" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-28/feed/01-u-denner-ch.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>affection.org: 48. Le point faible : HSTS.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-18/10-u-affection-org-fr.html</link>
-      <guid isPermaLink="false">auto-2026-11-18/10-u-affection-org-fr</guid>
-      <pubDate>Sat, 28 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Revue de site</category>
-      <category>Requested</category>
-      <description>Chaque lien interne ouvert a répondu, et les robots de recherche et de réponses IA peuvent lire la page d’accueil. Mais HSTS n’est pas envoyé.
-
-Ce qu’il faut changer : Envoyez Strict-Transport-Security avec un max-age d’au moins un an, pour que les navigateurs ne retentent jamais le http simple.
-
-Une analyse automatisée des pages publiques le 18 novembre 2026, demandée via QA-lab URL Review. Une analyse d’ouverture, pas une décision finale.
-Rapport : https://carlosandmunoz.com/qa-review.html?live=u-affection-org
-
-Analysez votre propre site : https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #CyberSecurity #SoftwareTesting #QA #HSTS #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-18/feed/10-u-affection-org.jpg" length="226221" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-18/feed/10-u-affection-org.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>align-jurassic.be: 65. Le point faible : le contraste du texte.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-19/09-u-align-jurassic-be-fr.html</link>
-      <guid isPermaLink="false">auto-2026-11-19/09-u-align-jurassic-be-fr</guid>
-      <pubDate>Sat, 28 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Revue de site</category>
-      <category>Requested</category>
-      <description>Chaque lien interne ouvert a répondu, et les robots de recherche et de réponses IA peuvent lire la page d’accueil. Mais les éléments doivent respecter les seuils minimaux de contraste des couleurs.
-
-La leçon pour chaque équipe : Gardez un ratio de contraste d’au moins 4.5:1 entre le texte courant et son arrière-plan.
-
-Une analyse automatisée des pages publiques le 19 novembre 2026, demandée via QA-lab URL Review. Un instantané de départ, pas un verdict.
-Ouvrez le rapport complet : https://carlosandmunoz.com/qa-review.html?live=u-align-jurassic-be
-
-Analysez votre propre site : https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #AI #DevOps #QA #Contrast #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/09-u-align-jurassic-be.jpg" length="237063" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/09-u-align-jurassic-be.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>ancasta.com: 51. Le point faible : le contraste du texte.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-19/41-u-ancasta-com-fr.html</link>
-      <guid isPermaLink="false">auto-2026-11-19/41-u-ancasta-com-fr</guid>
-      <pubDate>Sat, 28 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Revue de site</category>
-      <category>Requested</category>
-      <description>Chaque lien interne ouvert a répondu, et les robots de recherche et de réponses IA peuvent lire la page d’accueil. Mais les éléments doivent respecter les seuils minimaux de contraste des couleurs.
-
-Emportez ceci : Gardez un ratio de contraste d’au moins 4.5:1 entre le texte courant et son arrière-plan.
-
-Une analyse automatisée des pages publiques le 19 novembre 2026, demandée via QA-lab URL Review. Une analyse d’ouverture, pas une décision finale.
-Rapport complet : https://carlosandmunoz.com/qa-review.html?live=u-ancasta-com
-
-Analysez votre propre site : https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #DevOps #SoftwareTesting #QA #Contrast #QAlab
-
-https://www.youtube.com/shorts/P3r8Pe_9XYk</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/41-u-ancasta-com.jpg" length="231454" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/41-u-ancasta-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>anson.ch: 46. Le point faible : les titres de page.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-19/47-u-anson-ch-fr.html</link>
-      <guid isPermaLink="false">auto-2026-11-19/47-u-anson-ch-fr</guid>
-      <pubDate>Sat, 28 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Revue de site</category>
-      <category>Requested</category>
-      <description>Chaque lien interne ouvert a répondu, et les robots de recherche et de réponses IA peuvent lire la page d’accueil. Mais 4 pages n’ont pas de titre.
-
-Emportez ceci : Donnez à chaque page un titre unique d’environ 60 caractères : la page d’abord, le site ensuite.
-
-Une analyse automatisée des pages publiques le 19 novembre 2026, demandée via QA-lab URL Review. Une analyse d’ouverture, pas une décision finale.
-Consultez le rapport complet : https://carlosandmunoz.com/qa-review.html?live=u-anson-ch
-
-Analysez votre propre site : https://carlosandmunoz.com/qa-review.html
-
-#SEO #Automation #AI #QA #Titles #QAlab
-
-https://www.youtube.com/shorts/REZs7sAbFe0</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/47-u-anson-ch.jpg" length="223803" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/47-u-anson-ch.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Noté 53 sur 100. Le point faible : Rôles ARIA.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-20/08-u-artisanplombierparis-fr-fr.html</link>
-      <guid isPermaLink="false">auto-2026-11-20/08-u-artisanplombierparis-fr-fr</guid>
-      <pubDate>Sat, 28 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Revue de site</category>
-      <category>Requested</category>
-      <description>Chaque lien interne ouvert a répondu, et les robots de recherche et de réponses IA peuvent lire la page d’accueil. Mais certains rôles ARIA doivent contenir des enfants particuliers.
-
-La leçon pour chaque équipe : Utilisez d'abord les éléments HTML natifs. Lorsque vous utilisez des rôles ARIA, imbriquez-les comme le rôle l'exige.
-
-Une analyse automatisée des pages publiques le 20 novembre 2026, demandée via QA-lab URL Review. Une analyse d’ouverture, pas une décision finale.
-Consultez le rapport complet : https://carlosandmunoz.com/qa-review.html?live=u-artisanplombierparis-fr
-
-Analysez votre propre site : https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #SoftwareTesting #Automation #QA #ARIA #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/08-u-artisanplombierparis-fr.jpg" length="237756" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/08-u-artisanplombierparis-fr.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>bancociudad.com.ar: 42. Le point faible : les noms de liens.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-21/07-u-bancociudad-com-ar-fr.html</link>
-      <guid isPermaLink="false">auto-2026-11-21/07-u-bancociudad-com-ar-fr</guid>
-      <pubDate>Sat, 28 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Revue de site</category>
-      <category>Requested</category>
-      <description>Chaque lien interne ouvert a répondu, et les robots de recherche et de réponses IA peuvent lire la page d’accueil. Mais les liens doivent avoir un texte discernable.
-
-Emportez ceci : Donnez à chaque lien un texte qui dit où il mène. Une icône seule a besoin d’un aria-label.
-
-Une analyse automatisée des pages publiques le 21 novembre 2026, demandée via QA-lab URL Review. Un instantané de départ, pas un verdict.
-Consultez le rapport complet : https://carlosandmunoz.com/qa-review.html?live=u-bancociudad-com-ar
-
-Analysez votre propre site : https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #WebAssembly #OpenSource #QA #A11y #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/07-u-bancociudad-com-ar.jpg" length="235692" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/07-u-bancociudad-com-ar.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>bingwacapital.co.ke: 46. Le point faible : les libellés de formulaire.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-22/06-u-bingwacapital-co-ke-fr.html</link>
-      <guid isPermaLink="false">auto-2026-11-22/06-u-bingwacapital-co-ke-fr</guid>
-      <pubDate>Sat, 28 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Revue de site</category>
-      <category>Requested</category>
-      <description>Chaque lien externe qui a été vérifié a répondu, et les robots de réponse et de recherche IA peuvent lire la page de démarrage. Mais 14 champs de formulaire n’ont pas de libellé.
-
-Appliquez ceci : Donnez à chaque champ un libellé visible, relié par for et id. Les lecteurs d’écran l’annoncent, et la zone tactile s’agrandit.
-
-Une analyse automatisée des pages publiques le 22 novembre 2026, demandée via QA-lab URL Review. Un instantané de départ, pas un verdict.
-Le rapport complet : https://carlosandmunoz.com/qa-review.html?live=u-bingwacapital-co-ke
-
-Analysez votre propre site : https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #SoftwareTesting #Outage #QA #Forms #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/06-u-bingwacapital-co-ke.jpg" length="244377" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/06-u-bingwacapital-co-ke.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>decathlon.com.py: 58. Le point faible : les libellés de formulaire.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-27/01-u-decathlon-com-py-fr.html</link>
-      <guid isPermaLink="false">auto-2026-11-27/01-u-decathlon-com-py-fr</guid>
-      <pubDate>Sat, 28 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Revue de site</category>
-      <category>Requested</category>
-      <description>Chaque lien interne ouvert a répondu, et les robots de recherche et de réponses IA peuvent lire la page d’accueil. Mais 120 champs de formulaire n’ont pas de libellé.
-
-Appliquez ceci : Donnez à chaque champ un libellé visible, relié par for et id. Les lecteurs d’écran l’annoncent, et la zone tactile s’agrandit.
-
-Une analyse automatisée des pages publiques le 27 novembre 2026, demandée via QA-lab URL Review. Un point de départ, pas un verdict.
-Consultez le rapport complet : https://carlosandmunoz.com/qa-review.html?live=u-decathlon-com-py
-
-Analysez votre propre site : https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #SoftwareTesting #Automation #QA #Forms #QAlab
-
-https://www.youtube.com/shorts/fkh0HzKPvZI</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-27/feed/01-u-decathlon-com-py.jpg" length="241526" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-27/feed/01-u-decathlon-com-py.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>afel.cl: 67. Le point faible : le contraste du texte.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-18/09-u-afel-cl-fr.html</link>
-      <guid isPermaLink="false">auto-2026-11-18/09-u-afel-cl-fr</guid>
-      <pubDate>Fri, 27 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Revue de site</category>
-      <category>Requested</category>
-      <description>Chaque lien interne ouvert a répondu, et les robots de recherche et de réponses IA peuvent lire la page d’accueil. Mais les éléments doivent respecter les seuils minimaux de contraste des couleurs.
-
-Ce qu’il faut changer : Gardez un ratio de contraste d’au moins 4.5:1 entre le texte courant et son arrière-plan.
-
-Une analyse automatisée des pages publiques le 18 novembre 2026, demandée via QA-lab URL Review. Un instantané de départ, pas un verdict.
-Rapport : https://carlosandmunoz.com/qa-review.html?live=u-afel-cl
-
-Analysez votre propre site : https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #SoftwareTesting #DevOps #QA #Contrast #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-18/feed/09-u-afel-cl.jpg" length="227371" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-18/feed/09-u-afel-cl.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>alexu.edu.eg: 46. Le point faible : les noms de liens.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-19/08-u-alexu-edu-eg-fr.html</link>
-      <guid isPermaLink="false">auto-2026-11-19/08-u-alexu-edu-eg-fr</guid>
-      <pubDate>Fri, 27 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Revue de site</category>
-      <category>Requested</category>
-      <description>Chaque lien interne ouvert a répondu, et les robots de recherche et de réponses IA peuvent lire la page d’accueil. Mais les liens doivent avoir un texte discernable.
-
-Emportez ceci : Donnez à chaque lien un texte qui dit où il mène. Une icône seule a besoin d’un aria-label.
-
-Une analyse automatisée des pages publiques le 19 novembre 2026, demandée via QA-lab URL Review. Une analyse d’ouverture, pas une décision finale.
-Rapport complet : https://carlosandmunoz.com/qa-review.html?live=u-alexu-edu-eg
-
-Analysez votre propre site : https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #Chrome #DevOps #QA #A11y #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/08-u-alexu-edu-eg.jpg" length="229925" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/08-u-alexu-edu-eg.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>artisandob.fr: 76. L'écart : noindex.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-20/07-u-artisandob-fr-fr.html</link>
-      <guid isPermaLink="false">auto-2026-11-20/07-u-artisandob-fr-fr</guid>
-      <pubDate>Fri, 27 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Revue de site</category>
-      <category>Requested</category>
-      <description>Chaque lien interne ouvert a répondu, et les robots de recherche et de réponses IA peuvent lire la page d’accueil. Mais les pages 3 demandent aux moteurs de recherche de ne pas les indexer.
-
-La leçon pour chaque équipe : Examinez volontairement chaque noindex et supprimez-le des pages que vous souhaitez trouver.
-
-Une analyse automatisée des pages publiques le 20 novembre 2026, demandée via QA-lab URL Review. Un premier regard, pas un jugement.
-Rapport complet : https://carlosandmunoz.com/qa-review.html?live=u-artisandob-fr
-
-Analysez votre propre site : https://carlosandmunoz.com/qa-review.html
-
-#SEO #OpenSource #WebDev #QA #SERP #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/07-u-artisandob-fr.jpg" length="233830" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/07-u-artisandob-fr.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>bancatlan.hn: 65. Le point faible : les libellés de formulaire.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-21/06-u-bancatlan-hn-fr.html</link>
-      <guid isPermaLink="false">auto-2026-11-21/06-u-bancatlan-hn-fr</guid>
-      <pubDate>Fri, 27 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Revue de site</category>
-      <category>Requested</category>
-      <description>Chaque lien interne ouvert a répondu, et les robots de recherche et de réponses IA peuvent lire la page d’accueil. Mais 40 champs de formulaire n’ont pas de libellé.
-
-La leçon : Donnez à chaque champ un libellé visible, relié par for et id. Les lecteurs d’écran l’annoncent, et la zone tactile s’agrandit.
-
-Une analyse automatisée des pages publiques le 21 novembre 2026, demandée via QA-lab URL Review. Une base de départ, pas un verdict définitif.
-Consultez le rapport complet : https://carlosandmunoz.com/qa-review.html?live=u-bancatlan-hn
-
-Analysez votre propre site : https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #DevOps #QA #Forms #A11y #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/06-u-bancatlan-hn.jpg" length="236790" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/06-u-bancatlan-hn.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>
