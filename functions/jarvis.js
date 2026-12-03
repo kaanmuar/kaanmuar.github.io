@@ -45,6 +45,7 @@ const actions = require('./jarvis-actions');
 const calendar = require('./jarvis-calendar');
 const jarvisLog = require('./jarvis-log');
 const dayRows = require('./jarvis-days');
+const systemReview = require('./system-review');
 const ADMIN_URL = ORIGIN + '/admin.html#stats/overview/1';
 
 function rangeDays(value) {
@@ -582,7 +583,7 @@ async function failedRuns(fetchImpl, token, { now }) {
 	const failed = Array.from(newest.values()).filter((r) => ['failure', 'timed_out'].includes(r.conclusion));
 	const prOf = (r) => (r.event === 'pull_request' ? Number(((r.pull_requests || [])[0] || {}).number) || 0 : 0);
 	const main = failed.some(prOf) ? String(((await api.get('branches/main')).commit || {}).sha || '').slice(0, 7) : '';
-	return failed.map((r) =>
+	const out = failed.map((r) =>
 		Object.assign(
 			{
 				id: r.id,
@@ -597,6 +598,28 @@ async function failedRuns(fetchImpl, token, { now }) {
 			prOf(r) ? { pr: prOf(r), main } : {}
 		)
 	);
+	// Pages only (#4639): read the failing job log so auto-actions can skip an oversized artifact re-run.
+	for (const row of out) {
+		if (!/^pages$/i.test(row.name || '')) continue;
+		try {
+			const jobs = ((await api.get('actions/runs/' + row.id + '/jobs?filter=latest')) || {}).jobs || [];
+			const job = jobs.find((j) => j.conclusion === 'failure' || j.conclusion === 'timed_out');
+			if (!job) continue;
+			const res = await fetchImpl('https://api.github.com/repos/' + REPO + '/actions/jobs/' + job.id + '/logs', {
+				headers: {
+					Authorization: 'Bearer ' + token,
+					Accept: 'application/vnd.github+json',
+					'User-Agent': 'qa-lab-jarvis',
+					'X-GitHub-Api-Version': '2022-11-28',
+				},
+				signal: AbortSignal.timeout(20000),
+			});
+			if (res.ok) row.cause = systemReview.causeOf(await res.text());
+		} catch {
+			/* leave cause unset; a stall still re-runs */
+		}
+	}
+	return out;
 }
 
 async function mainSha(fetchImpl, token) {
@@ -1082,6 +1105,7 @@ const VOICE =
 	'clients can ask us to fix findings (fix it yourself with a free re-check, a quote, a fixed-price package paid by PayPal, or a call). ' +
 	'Growth locks (#3475): soft gate lets cold visitors paste a URL for a 1-page preview without OAuth; shared links show overall, six areas and the top finding clear; auto Live Reports already ship a 4-slide carousel and LinkedIn PDF via tips-studio. ' +
 	'Live Reports (#4444): if auto-live-reports keeps cancelling at ~180m on Render cards/stories/clips, state.since is frozen and the public index count stalls; fix with cards_only catch-up (commit cards + advance since, skip clips) and keep social posts ≤ SOCIAL_POSTS_PER_BATCH (12); rival/competitor reviews still get cards. ensureLiveReportsBatch dispatches cards_only after two cancelled runs. opsWatchdog (#4458) flags since older than 2 days or socialPending backlog on main state. ' +
+	"System review (#4639 / #2409): Pages over GitHub's 1 GiB cap is a build-pages wanted() size problem (carousel/loop/story stay out of the artifact), not a deploy stall — do not re-run Pages for it; Buffer YouTube descriptions cannot contain < or > (sanitize on sync); Devvit install after upload needs retries when the version is still building; Tool scout GitHub rate limits pass on the next run; leaked secrets need Carlos to revoke and rotate. " +
 	'Telegram open-social (#3004/#4564): when Telegram answers failed to get HTTP URL content for a release clip or feed/cover image, the runner uploads the bytes (video, cover, photo) instead of giving up; cover is omitted if that fetch fails so the clip can still go out. A ledger-failed post stays due for one more day past the 12h miss window; after that, re-open the slot (bump calendar or clear the failure) and re-run --network telegram --batch <name>. ' +
 	'Hashtag caps stay intentional (Instagram 5, LinkedIn 6, X 2). Refuse Claude-for-social, a parallel Telegram /scan bot, 7-second mute gauge loops, 30-tag walls, and opening GitHub issues on third-party OSS. ' +
 	'Next builds after Slide 3 + first-comment: money (#3482) white-label PDF + co-brand header, Full Stack Starter $29 and Complete $99, Agency CI HMAC webhook on Team/Pro; then channel-split compare (two-day on X/Telegram/Threads, same-carousel on LinkedIn/Instagram); MCP after money; light DOM-verified specs only. ' +

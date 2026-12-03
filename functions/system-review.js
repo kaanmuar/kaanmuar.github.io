@@ -52,12 +52,38 @@ function causeOf(log) {
 	const limited = find(/\b429\b|rate limit|quota exceeded/i);
 	if (limited)
 		return 'hit a rate limit (' + clip(limited, 120) + '): it should pass on the next run; if not, slow it down';
+	// Oversized artifact (#4639): the warning or the build gate — before the deploy timeout that follows it.
+	const oversized = find(
+		/exceeds the allowed size of 1 GB|Pages artifact is [\d.]+ MB over|GitHub Pages caps uploads at 1 GiB/i
+	);
+	if (oversized)
+		return (
+			'the Pages artifact is over GitHub\'s 1 GiB cap (' +
+			clip(oversized.replace(/^##\[(?:error|warning)\]/, ''), 120) +
+			'): drop media/social-posts carousel/loop/story (and more if needed) from scripts/build-pages.js wanted(); re-running Pages will not help (#4639)'
+		);
 	const stalled = find(/Timeout reached, aborting|Creating Pages deployment failed|Failed to create deployment/i);
 	if (stalled)
 		return (
 			"the Pages deployment stalled on GitHub's side (" +
 			clip(stalled.replace(/^##\[error\]/, ''), 100) +
 			"), not in the commit: Jarvis starts Pages again on main's newest commit after the countdown"
+		);
+	const youtubeAngles = find(/YouTube description cannot contain < or >/i);
+	if (youtubeAngles)
+		return (
+			'Buffer refused a YouTube description with < or > (' +
+			clip(youtubeAngles, 100) +
+			'): strip angle brackets from the caption before editPost; social-calendar sanitizes on --sync (#4639)'
+		);
+	const devvitRace = find(
+		/isn't ready to be installed yet|previous version did not finish building remotely|give it a moment to finish/i
+	);
+	if (devvitRace)
+		return (
+			'Devvit install raced the remote build (' +
+			clip(devvitRace, 100) +
+			'): wait and retry `devvit install` (reddit-live.yml retries); re-running immediately often fails the same way (#4639)'
 		);
 	// Three separate finds — avoid held .*social (ReDoS) (#4444).
 	const liveStuck =

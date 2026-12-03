@@ -8,8 +8,10 @@
    untracked (#2242). Pages rebuilds the hub before this copy, so those new pages have to ship or the link check
    fails on them. Functions, scripts, tests, designs, test-framework folders and repo config stay out. In media/,
    the Buffer and alt-text CSVs are upload inputs, not pages; only calendar.csv (read by the admin social hub) and
-   plan.csv (linked from a handoff page) ship. The JavaScript under js/ is then minified (scripts/minify-pages.js).
-   Check the result with scripts/check-pages.js. */
+   plan.csv (linked from a handoff page) ship.    Carousel stills, story cards, and FFmpeg loops under media/social-posts stay out of the artifact (#4639):
+   GitHub Pages caps the upload at 1 GiB; feed and LinkedIn document PDFs still ship for the hub and Buffer.
+   The JavaScript under js/ is then minified (scripts/minify-pages.js). Check the result with scripts/check-pages.js.
+   A build past MAX_BYTES fails before upload so Jarvis names the size fix instead of a deploy stall. */
 
 const fs = require('fs');
 const path = require('path');
@@ -33,11 +35,16 @@ const ROOT_FILES = [
 const ROOT_PATTERNS = [/^[^/]+\.html$/, /^[^/]+\.webmanifest$/, /^sitemap[^/]*\.xml$/, /^llms[^/]*\.txt$/];
 const DIRS = ['.well-known', 'assets', 'css', 'js', 'media', 'presentation', 'social'];
 const MEDIA_CSV = ['calendar.csv', 'plan.csv'];
+// Bulk social renders that are not required on the live hub; keeping them blew past GitHub's 1 GiB Pages cap (#4639).
+const MEDIA_SKIP = /^media\/social-posts\/[^/]+\/(carousel|loop|story)\//;
+// Fail the build under the hard 1 GiB upload limit so deploy never stalls on an oversized artifact.
+const MAX_BYTES = 980 * 1048576;
 
 function wanted(file) {
 	if (!file.includes('/')) return ROOT_FILES.includes(file) || ROOT_PATTERNS.some((re) => re.test(file));
 	if (!DIRS.includes(file.split('/')[0])) return false;
 	if (file.startsWith('media/') && file.endsWith('.csv')) return MEDIA_CSV.includes(path.basename(file));
+	if (MEDIA_SKIP.test(file)) return false;
 	return true;
 }
 
@@ -92,8 +99,20 @@ function main() {
 	console.log(
 		`js/: ${minified.files} files minified, ${(minified.before / 1024).toFixed(0)} KB to ${(minified.after / 1024).toFixed(0)} KB`
 	);
+
+	if (bytes > MAX_BYTES) {
+		const mb = (bytes / 1048576).toFixed(1);
+		const cap = (MAX_BYTES / 1048576).toFixed(0);
+		throw new Error(
+			'Pages artifact is ' +
+				mb +
+				' MB over the ' +
+				cap +
+				' MB gate (GitHub Pages caps uploads at 1 GiB): drop more media/social-posts bulk from wanted(), or host it on Releases/CDN (#4639)'
+		);
+	}
 }
 
 if (require.main === module) main();
 
-module.exports = { selectPagesFiles, wanted };
+module.exports = { selectPagesFiles, wanted, MAX_BYTES, MEDIA_SKIP };

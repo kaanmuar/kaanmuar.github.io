@@ -657,20 +657,29 @@ function metadataInput(service, m) {
 	return Object.keys(out).length ? out : null;
 }
 
+// YouTube rejects descriptions with < or > (#4639); HTML tags in tip captions (e.g. <ul>) must be plain before editPost.
+function youtubeSafeText(text) {
+	return String(text || '')
+		.replace(/<\/?([a-zA-Z][^>\s]*)[^>]*>/g, '$1')
+		.replace(/[<>]/g, '');
+}
+
 // editPost validates the post that results as a whole, so the post goes back as Buffer holds it, with a new time.
 function editInput(post, dueAt) {
 	if (post.metadata && post.metadata.threadCount) throw new Error('a thread: edit it in Buffer');
+	const service = post.channelService || '';
+	const text = service === 'youtube' ? youtubeSafeText(post.text) : post.text;
 	const input = {
 		id: post.id,
 		mode: 'customScheduled',
 		dueAt,
-		text: post.text,
+		text,
 		assets: (post.assets || []).map(assetInput),
 	};
 	if (post.schedulingType) input.schedulingType = post.schedulingType;
 	if (post.tags && post.tags.length) input.tagIds = post.tags.map((tag) => tag.id);
-	const metadata = metadataInput(post.channelService, post.metadata);
-	if (metadata) input.metadata = { [post.channelService]: metadata };
+	const metadata = metadataInput(service, post.metadata);
+	if (metadata) input.metadata = { [service]: metadata };
 	return input;
 }
 
@@ -1028,6 +1037,7 @@ module.exports = {
 	targets,
 	mark,
 	editInput,
+	youtubeSafeText,
 	daily,
 	monthly,
 	readLimits,

@@ -354,6 +354,12 @@ const youtubePost = {
 	},
 };
 
+test('YouTube editPost text drops < and > so Buffer accepts tip captions (#4639)', () => {
+	assert.equal(cal.youtubeSafeText('Use <ul> and <ol> tags.'), 'Use ul and ol tags.');
+	const angled = Object.assign({}, youtubePost, { text: 'Jeder Link. <ul> und <ol> helfen.' });
+	assert.equal(cal.editInput(angled, '2027-01-01T22:10:00.000Z').text, 'Jeder Link. ul und ol helfen.');
+});
+
 test('a Buffer edit sends the whole post back as Buffer holds it, with the new time', () => {
 	assert.deepEqual(cal.editInput(youtubePost, '2027-01-01T22:10:00.000Z'), {
 		id: 'y1',
