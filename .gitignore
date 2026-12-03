@@ -43,6 +43,10 @@ media/social-posts/*/story/
 media/social-posts/*/clip/
 media/social-posts/*/cover/
 media/social-posts/*/voiced/
+# Heavy Buffer/IG assets ride the batch GitHub Release with clips, not Pages (#4643).
+media/social-posts/*/carousel/
+media/social-posts/*/loop/
+media/social-posts/*/document/
 media/buffer-upload/
 # Gemini takes and product screen recordings for scripts/skits-studio
 media/skits/

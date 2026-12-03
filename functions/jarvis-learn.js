@@ -28,7 +28,7 @@ const GROWTH_LOCKS = [
 		id: 'pages-size',
 		topic: 'Pages size',
 		note:
-			'GitHub Pages caps the artifact at 1 GiB. Carousel/loop/story under media/social-posts stay out of build-pages; an oversized failure is not a stall — do not re-run Pages (#4639).',
+			'GitHub Pages caps the artifact at 1 GiB. Carousel/loop/story/document ride the batch GitHub Release with clips; only feed stays on Pages. Oversized ≠ stall — do not re-run Pages (#4639 / #4643).',
 	},
 	{
 		id: 'buffer-youtube',

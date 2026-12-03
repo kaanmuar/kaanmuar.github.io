@@ -8,8 +8,8 @@
    untracked (#2242). Pages rebuilds the hub before this copy, so those new pages have to ship or the link check
    fails on them. Functions, scripts, tests, designs, test-framework folders and repo config stay out. In media/,
    the Buffer and alt-text CSVs are upload inputs, not pages; only calendar.csv (read by the admin social hub) and
-   plan.csv (linked from a handoff page) ship.    Carousel stills, story cards, and FFmpeg loops under media/social-posts stay out of the artifact (#4639):
-   GitHub Pages caps the upload at 1 GiB; feed and LinkedIn document PDFs still ship for the hub and Buffer.
+   plan.csv (linked from a handoff page) ship.    Carousel, loop, story, and LinkedIn document PDFs under media/social-posts stay out of the artifact
+   (#4639 / #4643): they ship on the batch GitHub Release with clips; feed JPGs still ship for the hub.
    The JavaScript under js/ is then minified (scripts/minify-pages.js). Check the result with scripts/check-pages.js.
    A build past MAX_BYTES fails before upload so Jarvis names the size fix instead of a deploy stall. */
 
@@ -35,8 +35,8 @@ const ROOT_FILES = [
 const ROOT_PATTERNS = [/^[^/]+\.html$/, /^[^/]+\.webmanifest$/, /^sitemap[^/]*\.xml$/, /^llms[^/]*\.txt$/];
 const DIRS = ['.well-known', 'assets', 'css', 'js', 'media', 'presentation', 'social'];
 const MEDIA_CSV = ['calendar.csv', 'plan.csv'];
-// Bulk social renders that are not required on the live hub; keeping them blew past GitHub's 1 GiB Pages cap (#4639).
-const MEDIA_SKIP = /^media\/social-posts\/[^/]+\/(carousel|loop|story)\//;
+// Bulk social renders ride Releases (#4643); keeping them on Pages blew past GitHub's 1 GiB cap (#4639).
+const MEDIA_SKIP = /^media\/social-posts\/[^/]+\/(carousel|loop|story|document)\//;
 // Fail the build under the hard 1 GiB upload limit so deploy never stalls on an oversized artifact.
 const MAX_BYTES = 980 * 1048576;
 
