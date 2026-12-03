@@ -328,12 +328,20 @@ jobs:
           chmod +x scripts/commit-live-reports.sh
           scripts/commit-live-reports.sh social "${{ steps.batch.outputs.batch }}" "0" "${{ steps.batch.outputs.social }}"
 
-      - name: Release the clips
+      - name: Release clips and other Buffer media
         if: steps.commit.outputs.pushed == '1'
         run: |
           BATCH="${{ steps.batch.outputs.batch }}"
-          gh release create "$BATCH" media/social-posts/$BATCH/clip/*.mp4 --target main --latest=false \
-            --title "Requested reviews $BATCH" --notes "TikTok and YouTube clips for the $BATCH Live Reports. Posted through Buffer."
+          # Flat names on the Release (scripts/social-release.js); Pages only keeps feed/ (#4643).
+          mapfile -t assets < <(node scripts/social-release.js files "$BATCH" | while IFS=$'\t' read -r file name; do
+            [ -f "$file" ] && printf '%s#%s\n' "$file" "$name"
+          done)
+          if [ "${#assets[@]}" -eq 0 ]; then
+            echo "No release assets for $BATCH."; exit 0
+          fi
+          gh release create "$BATCH" "${assets[@]}" --target main --latest=false \
+            --title "Requested reviews $BATCH" \
+            --notes "Clips, LinkedIn PDFs, carousel stills, loops and stories for $BATCH. Buffer and open-social fetch these; Pages stays light (#4643)."
 
       - name: Wait for a hub rebuild or Pages deploy on main
         if: steps.commit.outputs.pushed == '1'

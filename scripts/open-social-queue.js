@@ -197,19 +197,23 @@ function posts(batch, root = ROOT, network = 'bluesky') {
 			const quiz = Object.keys(captions).find((other) => captions[other].answer === slug);
 			const answer = captions[slug].answer && captions[captions[slug].answer];
 			const clip = socialClip.fromBatch(batch, slug, captions[slug], clips);
+			// Carousel / loop / story ride the batch Release with clips (#4643); feed stays on Pages.
+			const releaseBase = String(process.env.CLIP_BASE || '').replace(/\/$/, '');
+			const siteBase = SITE + '/media/social-posts/' + batch;
 			const slides = [];
 			for (let i = 1; i <= 10; i += 1) {
-				const rel = 'carousel/' + slug + '-' + String(i).padStart(2, '0') + '.jpg';
+				const name = slug + '-' + String(i).padStart(2, '0') + '.jpg';
+				const rel = 'carousel/' + name;
 				if (!fs.existsSync(path.join(dir, rel))) break;
 				slides.push({
-					url: SITE + '/media/social-posts/' + batch + '/' + rel,
+					url: releaseBase ? releaseBase + '/carousel-' + name : siteBase + '/' + rel,
 					file: path.join(dir, rel),
 					alt: captions[slug].alt || captions[slug].title || '',
 				});
 			}
 			// Compare channel-split (#3497): carousel nets use quiz+reveal feed cards when no audit carousel exists.
 			if (slides.length < 2 && quiz && channelSplit.usesPairCarousel(network, slug, captions)) {
-				const pair = channelSplit.pairSlides(SITE + '/media/social-posts/' + batch, slug, captions);
+				const pair = channelSplit.pairSlides(siteBase, slug, captions);
 				if (pair) {
 					pair.forEach((s) =>
 						slides.push({
@@ -228,14 +232,15 @@ function posts(batch, root = ROOT, network = 'bluesky') {
 					else if (network === 'bluesky' || network === 'mastodon') cap.x = merged;
 				}
 			}
-			// Carousel FFmpeg loop (#3498): IG/FB Reels fallback when no matching-language voiced clip.
-			// Loops no longer ship on Pages (#4639); only use a release URL when CLIP_BASE hosts them.
 			const loopRel = 'loop/' + slug + '.mp4';
-			const loopBase = process.env.CLIP_BASE || '';
 			const loop =
-				loopBase && fs.existsSync(path.join(dir, loopRel))
-					? { url: loopBase.replace(/\/?$/, '/') + 'loop-' + slug + '.mp4' }
+				releaseBase && fs.existsSync(path.join(dir, loopRel))
+					? { url: releaseBase + '/loop-' + slug + '.mp4' }
 					: null;
+			const mediaUrl =
+				asset.startsWith('story/') && releaseBase
+					? releaseBase + '/story-' + path.basename(asset)
+					: siteBase + '/' + asset;
 			return Object.assign(
 				{
 					batch,
@@ -243,7 +248,7 @@ function posts(batch, root = ROOT, network = 'bluesky') {
 					cap,
 					at: when[slug].at,
 					image: path.join(dir, asset),
-					url: SITE + '/media/social-posts/' + batch + '/' + asset,
+					url: mediaUrl,
 					clip: clip || undefined,
 				},
 				slides.length >= 2 ? { slides } : {},

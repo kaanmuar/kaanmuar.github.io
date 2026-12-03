@@ -74,8 +74,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          # Feed + captions on the site; clip/story/document go on the batch Release (#4643).
           git add "media/social-posts/$BATCH"
-          git add -f "media/social-posts/$BATCH/story"
           node scripts/build-social-hub.js
           # This commit skips CI, so a hub page in the wrong language would fail every PR after it.
           scripts/social-hub/guard-hub-lang.sh
@@ -101,8 +101,12 @@ jobs:
         env:
           BATCH: ${{ steps.batch.outputs.batch }}
         run: |
-          gh release create "$BATCH" "media/social-posts/$BATCH"/clip/*.mp4 --target main --latest=false \
-            --title "Social inbox $BATCH" --notes "TikTok and YouTube clip shared from Jarvis. Posted through Buffer."
+          mapfile -t assets < <(node scripts/social-release.js files "$BATCH" | while IFS=$'\t' read -r file name; do
+            [ -f "$file" ] && printf '%s#%s\n' "$file" "$name"
+          done)
+          if [ "${#assets[@]}" -eq 0 ]; then echo "No release assets for $BATCH."; exit 0; fi
+          gh release create "$BATCH" "${assets[@]}" --target main --latest=false \
+            --title "Social inbox $BATCH" --notes "Clip and related media for $BATCH. Pages stays light (#4643)."
 
       - name: Wait for the hub page
         env:

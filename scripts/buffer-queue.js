@@ -988,16 +988,21 @@ function inputsFor(channel, slug, cap, base, clipBase, when, batch) {
 			),
 		};
 	};
-	// A LinkedIn document (PDF carousel) once the batch renders one; the feed card is its thumbnail.
-	const document = () =>
-		batch &&
-		fs.existsSync(path.join(ROOT, 'media/social-posts', batch, 'document', slug + '.pdf')) && {
+	// A LinkedIn document (PDF carousel) once the batch renders one; PDF lives on the batch Release (#4643).
+	const document = () => {
+		const pdf = path.join(ROOT, 'media/social-posts', batch || '', 'document', slug + '.pdf');
+		if (!batch || !fs.existsSync(pdf)) return null;
+		const pdfUrl = clipBase
+			? String(clipBase).replace(/\/$/, '') + '/' + slug + '.pdf'
+			: base + '/document/' + slug + '.pdf';
+		return {
 			document: {
-				url: base + '/document/' + slug + '.pdf',
+				url: pdfUrl,
 				title: String(cap.documentTitle || own('title')).slice(0, 58),
 				thumbnailUrl: base + '/feed/' + slug + '.jpg',
 			},
 		};
+	};
 	// Compare channel-split (#3497): LI/IG reveal posts quiz+reveal feed cards as one carousel.
 	const pair = channelSplit.usesPairCarousel('linkedin', slug, captions)
 		? channelSplit.pairSlides(base, slug, captions)
@@ -1036,10 +1041,22 @@ function inputsFor(channel, slug, cap, base, clipBase, when, batch) {
 			const igType = igPair ? 'post' : feed.video ? 'reel' : 'post';
 			return [
 				post('instagram', p.text, feedAssets, serviceMeta('instagram', Object.assign({ type: igType, shouldShareToFeed: true }, p.firstComment ? { firstComment: p.firstComment } : {}), !!(feed && feed.video))),
-				// Story JPGs stay out of the Pages artifact (#4639); feed keeps the slot until stories ship on Releases.
-				post('instagram-story', own('title'), [image('feed')], {
-					instagram: { type: 'story', shouldShareToFeed: false },
-				}),
+				// Story JPGs on the batch Release (#4643); feed is the fallback when CLIP_BASE is unset.
+				post(
+					'instagram-story',
+					own('title'),
+					[
+						clipBase && fs.existsSync(path.join(ROOT, 'media/social-posts', batch || '', 'story', slug + '.jpg'))
+							? {
+									image: {
+										url: String(clipBase).replace(/\/$/, '') + '/story-' + slug + '.jpg',
+										metadata: { altText: cap.alt || '' },
+									},
+								}
+							: image('feed'),
+					],
+					{ instagram: { type: 'story', shouldShareToFeed: false } }
+				),
 			];
 		}
 		case 'twitter': {

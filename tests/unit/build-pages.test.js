@@ -39,7 +39,7 @@ test('the living feature deck under presentation/ ships on Pages (#4117)', () =>
 	assert.equal(files.includes('scripts/feature-deck/changes.js'), false);
 });
 
-test('carousel, loop, and story media stay out of the Pages artifact so it fits under 1 GiB (#4639)', () => {
+test('carousel, loop, story, and document stay out of Pages; feed stays for the hub (#4639 / #4643)', () => {
 	const files = selectPagesFiles(
 		[
 			'media/social-posts/auto-2026-11-19/feed/01-a.jpg',
@@ -52,8 +52,8 @@ test('carousel, loop, and story media stay out of the Pages artifact so it fits 
 		[]
 	);
 	assert.ok(files.includes('media/social-posts/auto-2026-11-19/feed/01-a.jpg'));
-	assert.ok(files.includes('media/social-posts/auto-2026-11-19/document/01-a.pdf'));
 	assert.ok(files.includes('media/calendar.csv'));
+	assert.equal(files.includes('media/social-posts/auto-2026-11-19/document/01-a.pdf'), false);
 	assert.equal(files.includes('media/social-posts/auto-2026-11-19/story/01-a.jpg'), false);
 	assert.equal(files.includes('media/social-posts/auto-2026-11-19/carousel/01-a-01.jpg'), false);
 	assert.equal(files.includes('media/social-posts/auto-2026-11-19/loop/01-a.mp4'), false);

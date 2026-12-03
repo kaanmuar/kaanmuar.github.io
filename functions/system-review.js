@@ -60,7 +60,7 @@ function causeOf(log) {
 		return (
 			'the Pages artifact is over GitHub\'s 1 GiB cap (' +
 			clip(oversized.replace(/^##\[(?:error|warning)\]/, ''), 120) +
-			'): drop media/social-posts carousel/loop/story (and more if needed) from scripts/build-pages.js wanted(); re-running Pages will not help (#4639)'
+			'): keep carousel/loop/story/document on the batch GitHub Release (scripts/social-release.js), not Pages; re-running will not help (#4639 / #4643)'
 		);
 	const stalled = find(/Timeout reached, aborting|Creating Pages deployment failed|Failed to create deployment/i);
 	if (stalled)
