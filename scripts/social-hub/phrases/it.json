@@ -740,6 +740,10 @@
   "machine": true
  },
  "But several links on the home page return ⟦1⟧, among them the giro directo page, the national contact point, and emergencies.": "Ma diversi link della home page restituiscono ⟦1⟧, tra cui la pagina giro directo, il punto di contatto nazionale e le emergenze.",
+ "But some pages are closed to AI answer crawlers.": {
+  "text": "Ma alcune pagine sono chiuse ai crawler delle risposte dell'intelligenza artificiale.",
+  "machine": true
+ },
  "But Strict-Transport-Security sets max-age to ⟦1⟧ days, and http:// reaches https through a temporary ⟦2⟧.": "Ma Strict-Transport-Security imposta max-age a ⟦1⟧ giorni, e http:// arriva a https con un ⟦2⟧ temporaneo.",
  "But Strict-Transport-Security sets max-age=⟦1⟧, about ⟦2⟧ minutes, so browsers forget the https-only rule almost as soon as they learn it.": "Ma Strict-Transport-Security imposta max-age=⟦1⟧, circa ⟦2⟧ minuti, quindi i browser dimenticano la regola solo-https quasi appena la imparano.",
  "But swiper ⟦1⟧ has a known flaw.": {
@@ -950,6 +954,10 @@
  "Check your own links after each release, and fix or redirect every one…": "Controlla i tuoi link dopo ogni release, e correggi o reindirizza ognuno…",
  "Check your own links after each release, and fix or redirect every…": {
   "text": "Controlla i tuoi collegamenti dopo ogni rilascio e correggi o reindirizza ogni...",
+  "machine": true
+ },
+ "Check your own links after each release, and fix or redirect…": {
+  "text": "Controlla i tuoi collegamenti dopo ogni rilascio e correggi o reindirizza...",
   "machine": true
  },
  "Check your response headers for Content-Security-Policy.": "Controlla se le intestazioni di risposta contengono Content-Security-Policy.",

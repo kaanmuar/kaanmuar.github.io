@@ -1000,6 +1000,10 @@
   "text": "Vérifiez vos propres liens après chaque version et corrigez ou redirigez chaque…",
   "machine": true
  },
+ "Check your own links after each release, and fix or redirect…": {
+  "text": "Vérifiez vos propres liens après chaque version et corrigez ou redirigez…",
+  "machine": true
+ },
  "Check your response headers for Content-Security-Policy.": "Vérifiez la présence de Content-Security-Policy dans vos en-têtes de réponse.",
  "Check your tags feed a live property.": "Vérifiez que vos balises alimentent une propriété active.",
  "Checklist card.": "Carte checklist.",
