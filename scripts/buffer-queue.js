@@ -1036,7 +1036,8 @@ function inputsFor(channel, slug, cap, base, clipBase, when, batch) {
 			const igType = igPair ? 'post' : feed.video ? 'reel' : 'post';
 			return [
 				post('instagram', p.text, feedAssets, serviceMeta('instagram', Object.assign({ type: igType, shouldShareToFeed: true }, p.firstComment ? { firstComment: p.firstComment } : {}), !!(feed && feed.video))),
-				post('instagram-story', own('title'), [image('story')], {
+				// Story JPGs stay out of the Pages artifact (#4639); feed keeps the slot until stories ship on Releases.
+				post('instagram-story', own('title'), [image('feed')], {
 					instagram: { type: 'story', shouldShareToFeed: false },
 				}),
 			];
