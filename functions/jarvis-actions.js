@@ -717,6 +717,19 @@ async function autoRun({ db, now, settings, ops }) {
 			}
 			// Pages on main's newest commit publishes only what is merged already, so it skips the countdown (Carlos, #2893).
 			const mainDeploy = Boolean(head) && run.branch === 'main' && PAGES_CI.test(run.name);
+			// Oversized artifact (#4639): re-running or re-dispatching cannot shrink the upload; wait for a build-pages fix.
+			if (
+				PAGES_CI.test(run.name || '') &&
+				/1 GiB|artifact is over|over the \d+ MB gate|drop media\/social-posts/i.test(run.cause || '')
+			) {
+				await once(
+					'rerun-ci',
+					run.name + ' oversized #' + run.id,
+					"Pages failed because the artifact is over GitHub's 1 GiB cap; re-running will not help until build-pages drops bulk media (#4639).",
+					async () => ({ detail: 'skipped: Pages artifact over 1 GiB (#4639)' })
+				);
+				continue;
+			}
 			if (
 				head &&
 				run.branch === 'main' &&

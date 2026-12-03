@@ -32,6 +32,26 @@ test('the cause of a failed job is read from its log, with the fix', () => {
 		/^the Pages deployment stalled on GitHub's side \(Timeout reached, aborting!\), not in the commit/
 	);
 	assert.match(review.causeOf('##[error]Creating Pages deployment failed'), /^the Pages deployment stalled/);
+	const oversized = [
+		'##[warning]Uploaded artifact size of 1726392474 bytes exceeds the allowed size of 1 GB. Deployment might fail.',
+		'##[error]Timeout reached, aborting!',
+	].join('\n');
+	assert.match(
+		review.causeOf(oversized),
+		/^the Pages artifact is over GitHub's 1 GiB cap .*build-pages\.js wanted\(\); re-running Pages will not help/
+	);
+	assert.match(
+		review.causeOf(
+			'failed youtube runs-100/45-debian: Invalid post: YouTube description cannot contain < or > characters.'
+		),
+		/^Buffer refused a YouTube description with < or >.*social-calendar sanitizes/
+	);
+	assert.match(
+		review.causeOf(
+			"Error: An error occurred while installing your app: That version of this app isn't ready to be installed yet - give it a moment to finish processing."
+		),
+		/^Devvit install raced the remote build.*reddit-live\.yml retries/
+	);
 	assert.equal(
 		review.causeOf("npm ci\nError: Cannot find module 'x'\n##[error]Process completed with exit code 1."),
 		"failed: Error: Cannot find module 'x'"

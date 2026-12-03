@@ -24,6 +24,22 @@ const GROWTH_LOCKS = [
 	{ id: 'geo-llms', topic: 'GEO llms.txt', note: 'Check + fix-kit starter (#3479).' },
 	{ id: 'telegram', topic: 'Telegram', note: '@qalab_live is publish-only; drafts stay Jarvis Hub.' },
 	{ id: 'scout-learn', topic: 'Scout learn', note: 'Private Firestore; never auto-edit the arsenal (#4237).' },
+	{
+		id: 'pages-size',
+		topic: 'Pages size',
+		note:
+			'GitHub Pages caps the artifact at 1 GiB. Carousel/loop/story under media/social-posts stay out of build-pages; an oversized failure is not a stall — do not re-run Pages (#4639).',
+	},
+	{
+		id: 'buffer-youtube',
+		topic: 'Buffer YouTube',
+		note: 'YouTube descriptions cannot contain < or >; social-calendar --sync strips them before editPost (#4639).',
+	},
+	{
+		id: 'devvit-install',
+		topic: 'Devvit install',
+		note: 'After upload, install may race the remote build; reddit-live retries with backoff (#4639).',
+	},
 ];
 
 const GUIDES = [

@@ -1050,12 +1050,20 @@ function inputsFor(channel, slug, cap, base, clipBase, when, batch) {
 		}
 		case 'tiktok':
 			return clipBase ? [post('tiktok', linked(cap.tiktok), [video()], serviceMeta('tiktok', null, true))] : [];
-		case 'youtube':
+		case 'youtube': {
+			// YouTube rejects < and > in the description (#4639); tip captions often name HTML tags.
+			const ytText = linked(cap.youtube).replace(/<\/?([a-zA-Z][^>\s]*)[^>]*>/g, '$1').replace(/[<>]/g, '');
 			return clipBase
 				? [
-						post('youtube', linked(cap.youtube), [video()], serviceMeta('youtube', { title: cap.youtubeTitle, categoryId: YOUTUBE_CATEGORY[cap.kind] || '28' }, true)),
+						post(
+							'youtube',
+							ytText,
+							[video()],
+							serviceMeta('youtube', { title: cap.youtubeTitle, categoryId: YOUTUBE_CATEGORY[cap.kind] || '28' }, true)
+						),
 					]
 				: [];
+		}
 		default:
 			return [];
 	}

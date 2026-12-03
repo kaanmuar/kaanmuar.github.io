@@ -229,10 +229,13 @@ function posts(batch, root = ROOT, network = 'bluesky') {
 				}
 			}
 			// Carousel FFmpeg loop (#3498): IG/FB Reels fallback when no matching-language voiced clip.
+			// Loops no longer ship on Pages (#4639); only use a release URL when CLIP_BASE hosts them.
 			const loopRel = 'loop/' + slug + '.mp4';
-			const loop = fs.existsSync(path.join(dir, loopRel))
-				? { url: SITE + '/media/social-posts/' + batch + '/' + loopRel }
-				: null;
+			const loopBase = process.env.CLIP_BASE || '';
+			const loop =
+				loopBase && fs.existsSync(path.join(dir, loopRel))
+					? { url: loopBase.replace(/\/?$/, '/') + 'loop-' + slug + '.mp4' }
+					: null;
 			return Object.assign(
 				{
 					batch,
