@@ -698,5 +698,425 @@
 		"lang": "ko",
 		"status": "reachable",
 		"at": "2026-11-27"
+	},
+	"besuccess.com": {
+		"first": "2026-12-04",
+		"kind": "roundup",
+		"lang": "ko",
+		"status": "reachable",
+		"at": "2026-12-04"
+	},
+	"36kr.com": {
+		"first": "2026-12-04",
+		"kind": "roundup",
+		"lang": "zh",
+		"status": "no_contact",
+		"at": "2026-12-04"
+	},
+	"wamda.com": {
+		"first": "2026-12-04",
+		"kind": "roundup",
+		"lang": "ar",
+		"status": "reachable",
+		"at": "2026-12-04"
+	},
+	"magnitt.com": {
+		"first": "2026-12-04",
+		"kind": "directory",
+		"lang": "ar",
+		"status": "no_contact",
+		"at": "2026-12-04"
+	},
+	"thebootstrappedfounder.com": {
+		"first": "2026-12-04",
+		"kind": "podcast",
+		"lang": "en",
+		"status": "reachable",
+		"at": "2026-12-04"
+	},
+	"startupsfortherestofus.com": {
+		"first": "2026-12-04",
+		"kind": "podcast",
+		"lang": "en",
+		"status": "reachable",
+		"at": "2026-12-04"
+	},
+	"lennyspodcast.com": {
+		"first": "2026-12-04",
+		"kind": "podcast",
+		"lang": "en",
+		"status": "no_contact",
+		"at": "2026-12-04"
+	},
+	"how-i-built-this.simplecast.com": {
+		"first": "2026-12-04",
+		"kind": "podcast",
+		"lang": "en",
+		"status": "no_contact",
+		"at": "2026-12-04"
+	},
+	"webbyawards.com": {
+		"first": "2026-12-04",
+		"kind": "awards",
+		"lang": "en",
+		"status": "reachable",
+		"at": "2026-12-04"
+	},
+	"red-dot.org": {
+		"first": "2026-12-04",
+		"kind": "awards",
+		"lang": "en",
+		"status": "reachable",
+		"at": "2026-12-04"
+	},
+	"betapage.co": {
+		"first": "2026-12-04",
+		"kind": "launch",
+		"lang": "en",
+		"status": "no_contact",
+		"at": "2026-12-04"
+	},
+	"startupdigest.com": {
+		"first": "2026-12-04",
+		"kind": "newsletter",
+		"lang": "en",
+		"status": "no_contact",
+		"at": "2026-12-04"
+	},
+	"hackernewsletter.com": {
+		"first": "2026-12-04",
+		"kind": "newsletter",
+		"lang": "en",
+		"status": "no_contact",
+		"at": "2026-12-04"
+	},
+	"techcrunch.com": {
+		"first": "2026-12-04",
+		"kind": "newsletter",
+		"lang": "en",
+		"status": "reachable",
+		"at": "2026-12-04"
+	},
+	"thenextweb.com": {
+		"first": "2026-12-04",
+		"kind": "roundup",
+		"lang": "en",
+		"status": "reachable",
+		"at": "2026-12-04"
+	},
+	"saasmag.com": {
+		"first": "2026-12-04",
+		"kind": "podcast",
+		"lang": "en",
+		"status": "reachable",
+		"at": "2026-12-04"
+	},
+	"thesaaspodcast.com": {
+		"first": "2026-12-04",
+		"kind": "podcast",
+		"lang": "en",
+		"status": "no_contact",
+		"at": "2026-12-04"
+	},
+	"startupgrind.com": {
+		"first": "2026-12-04",
+		"kind": "podcast",
+		"lang": "en",
+		"status": "reachable",
+		"at": "2026-12-04"
+	},
+	"500.co": {
+		"first": "2026-12-04",
+		"kind": "accelerator",
+		"lang": "en",
+		"status": "reachable",
+		"at": "2026-12-04"
+	},
+	"startupbootcamp.org": {
+		"first": "2026-12-04",
+		"kind": "accelerator",
+		"lang": "en",
+		"status": "reachable",
+		"at": "2026-12-04"
+	},
+	"eloutput.com": {
+		"first": "2026-12-04",
+		"kind": "roundup",
+		"lang": "es",
+		"status": "reachable",
+		"at": "2026-12-04"
+	},
+	"hipertextual.com": {
+		"first": "2026-12-04",
+		"kind": "roundup",
+		"lang": "es",
+		"status": "reachable",
+		"at": "2026-12-04"
+	},
+	"openfuture.org": {
+		"first": "2026-12-04",
+		"kind": "accelerator",
+		"lang": "es",
+		"status": "no_contact",
+		"at": "2026-12-04"
+	},
+	"wayra.com": {
+		"first": "2026-12-04",
+		"kind": "accelerator",
+		"lang": "es",
+		"status": "reachable",
+		"at": "2026-12-04"
+	},
+	"parallel18.com": {
+		"first": "2026-12-04",
+		"kind": "accelerator",
+		"lang": "es",
+		"status": "reachable",
+		"at": "2026-12-04"
+	},
+	"betali.st": {
+		"first": "2026-12-04",
+		"kind": "launch",
+		"lang": "pt",
+		"status": "no_contact",
+		"at": "2026-12-04"
+	},
+	"startupi.com.br": {
+		"first": "2026-12-04",
+		"kind": "roundup",
+		"lang": "pt",
+		"status": "reachable",
+		"at": "2026-12-04"
+	},
+	"pplware.com": {
+		"first": "2026-12-04",
+		"kind": "roundup",
+		"lang": "pt",
+		"status": "no_contact",
+		"at": "2026-12-04"
+	},
+	"canaltech.com.br": {
+		"first": "2026-12-04",
+		"kind": "roundup",
+		"lang": "pt",
+		"status": "reachable",
+		"at": "2026-12-04"
+	},
+	"portugalventures.pt": {
+		"first": "2026-12-04",
+		"kind": "accelerator",
+		"lang": "pt",
+		"status": "reachable",
+		"at": "2026-12-04"
+	},
+	"speckyboy.com": {
+		"first": "2026-12-04",
+		"kind": "gallery",
+		"lang": "de",
+		"status": "reachable",
+		"at": "2026-12-04"
+	},
+	"startuplist.de": {
+		"first": "2026-12-04",
+		"kind": "launch",
+		"lang": "de",
+		"status": "reachable",
+		"at": "2026-12-04"
+	},
+	"deutsche-startups.de": {
+		"first": "2026-12-04",
+		"kind": "launch",
+		"lang": "de",
+		"status": "reachable",
+		"at": "2026-12-04"
+	},
+	"t3n.de": {
+		"first": "2026-12-04",
+		"kind": "newsletter",
+		"lang": "de",
+		"status": "reachable",
+		"at": "2026-12-04"
+	},
+	"startupvalley.news": {
+		"first": "2026-12-04",
+		"kind": "roundup",
+		"lang": "de",
+		"status": "no_contact",
+		"at": "2026-12-04"
+	},
+	"internetworld.de": {
+		"first": "2026-12-04",
+		"kind": "roundup",
+		"lang": "de",
+		"status": "no_contact",
+		"at": "2026-12-04"
+	},
+	"computerbase.de": {
+		"first": "2026-12-04",
+		"kind": "review",
+		"lang": "de",
+		"status": "reachable",
+		"at": "2026-12-04"
+	},
+	"startuprad.io": {
+		"first": "2026-12-04",
+		"kind": "podcast",
+		"lang": "de",
+		"status": "reachable",
+		"at": "2026-12-04"
+	},
+	"hubraum.com": {
+		"first": "2026-12-04",
+		"kind": "accelerator",
+		"lang": "de",
+		"status": "reachable",
+		"at": "2026-12-04"
+	},
+	"rocket-internet.com": {
+		"first": "2026-12-04",
+		"kind": "accelerator",
+		"lang": "de",
+		"status": "reachable",
+		"at": "2026-12-04"
+	},
+	"spinlab.co": {
+		"first": "2026-12-04",
+		"kind": "accelerator",
+		"lang": "de",
+		"status": "reachable",
+		"at": "2026-12-04"
+	},
+	"frenchweb.fr": {
+		"first": "2026-12-04",
+		"kind": "directory",
+		"lang": "fr",
+		"status": "reachable",
+		"at": "2026-12-04"
+	},
+	"startup.info": {
+		"first": "2026-12-04",
+		"kind": "directory",
+		"lang": "fr",
+		"status": "reachable",
+		"at": "2026-12-04"
+	},
+	"ladn.eu": {
+		"first": "2026-12-04",
+		"kind": "directory",
+		"lang": "fr",
+		"status": "reachable",
+		"at": "2026-12-04"
+	},
+	"stationf.co": {
+		"first": "2026-12-04",
+		"kind": "accelerator",
+		"lang": "fr",
+		"status": "reachable",
+		"at": "2026-12-04"
+	},
+	"thefamily.co": {
+		"first": "2026-12-04",
+		"kind": "accelerator",
+		"lang": "fr",
+		"status": "reachable",
+		"at": "2026-12-04"
+	},
+	"europeandesign.org": {
+		"first": "2026-12-04",
+		"kind": "awards",
+		"lang": "it",
+		"status": "reachable",
+		"at": "2026-12-04"
+	},
+	"html.it": {
+		"first": "2026-12-04",
+		"kind": "roundup",
+		"lang": "it",
+		"status": "reachable",
+		"at": "2026-12-04"
+	},
+	"wired.it": {
+		"first": "2026-12-04",
+		"kind": "roundup",
+		"lang": "it",
+		"status": "reachable",
+		"at": "2026-12-04"
+	},
+	"digitalic.it": {
+		"first": "2026-12-04",
+		"kind": "podcast",
+		"lang": "it",
+		"status": "reachable",
+		"at": "2026-12-04"
+	},
+	"h-farm.com": {
+		"first": "2026-12-04",
+		"kind": "accelerator",
+		"lang": "it",
+		"status": "reachable",
+		"at": "2026-12-04"
+	},
+	"lovieawards.eu": {
+		"first": "2026-12-04",
+		"kind": "awards",
+		"lang": "nl",
+		"status": "reachable",
+		"at": "2026-12-04"
+	},
+	"startupdelta.org": {
+		"first": "2026-12-04",
+		"kind": "directory",
+		"lang": "nl",
+		"status": "no_contact",
+		"at": "2026-12-04"
+	},
+	"scaleupnation.nl": {
+		"first": "2026-12-04",
+		"kind": "directory",
+		"lang": "nl",
+		"status": "no_contact",
+		"at": "2026-12-04"
+	},
+	"startupjuncture.com": {
+		"first": "2026-12-04",
+		"kind": "newsletter",
+		"lang": "nl",
+		"status": "reachable",
+		"at": "2026-12-04"
+	},
+	"yesdelft.com": {
+		"first": "2026-12-04",
+		"kind": "accelerator",
+		"lang": "nl",
+		"status": "reachable",
+		"at": "2026-12-04"
+	},
+	"startups.be": {
+		"first": "2026-12-04",
+		"kind": "accelerator",
+		"lang": "nl",
+		"status": "dead",
+		"at": "2026-12-04"
+	},
+	"effie.pl": {
+		"first": "2026-12-04",
+		"kind": "awards",
+		"lang": "pl",
+		"status": "no_contact",
+		"at": "2026-12-04"
+	},
+	"wolvessummit.com": {
+		"first": "2026-12-04",
+		"kind": "launch",
+		"lang": "pl",
+		"status": "reachable",
+		"at": "2026-12-04"
+	},
+	"antyweb.pl": {
+		"first": "2026-12-04",
+		"kind": "newsletter",
+		"lang": "pl",
+		"status": "reachable",
+		"at": "2026-12-04"
 	}
 }
