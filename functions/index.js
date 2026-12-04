@@ -3531,20 +3531,29 @@ async function sendReviewNotes() {
 // Monday to Saturday at 10:00 Bogotá: Ley 2300 de 2023 keeps commercial contact off Sundays and outside daytime hours.
 exports.sendReviewNotes = scheduled(withMail, 'sendReviewNotes', () => sendReviewNotes());
 
+// CSAT mail window: range-only on mail.at so no composite index is needed (#4664). Equality on
+// mail.sent plus a range on mail.at throws 9 FAILED_PRECONDITION without firestore.indexes.json.
+async function loadCsatMailWindow(db, after, before) {
+	const snap = await db
+		.collection('url_reviews')
+		.where('mail.at', '>=', after)
+		.where('mail.at', '<=', before)
+		.limit(80)
+		.get();
+	return snap.docs.filter((doc) => {
+		const mail = (doc.data() || {}).mail;
+		return !!(mail && mail.sent);
+	});
+}
+
 // 24–48h after a report mail, nudge for CSAT if they have not answered (#3556). Same daytime window as notes.
 async function sendCsatReminders() {
 	const csat = require('./url-review-csat');
 	const db = getFirestore();
 	const window = csat.remindWindow(new Date());
-	const snap = await db
-		.collection('url_reviews')
-		.where('mail.sent', '==', true)
-		.where('mail.at', '>=', window.after)
-		.where('mail.at', '<=', window.before)
-		.limit(40)
-		.get();
+	const docs = await loadCsatMailWindow(db, window.after, window.before);
 	let sent = 0;
-	for (const doc of snap.docs) {
+	for (const doc of docs) {
 		const record = Object.assign({ id: doc.id }, doc.data() || {});
 		if (!record.email) continue;
 		const mailedAt = record.mail && record.mail.at ? Date.parse(record.mail.at) : 0;
@@ -3595,7 +3604,7 @@ async function sendCsatReminders() {
 			await doc.ref.set({ csatRemindedAt: new Date().toISOString() }, { merge: true });
 		}
 	}
-	return { sent, scanned: snap.size };
+	return { sent, scanned: docs.length };
 }
 
 exports.sendCsatReminders = scheduled(withMail, 'sendCsatReminders', () => sendCsatReminders());
@@ -3605,15 +3614,9 @@ async function sendCsatRecurrence() {
 	const csat = require('./url-review-csat');
 	const db = getFirestore();
 	const window = csat.recurWindow(new Date());
-	const snap = await db
-		.collection('url_reviews')
-		.where('mail.sent', '==', true)
-		.where('mail.at', '>=', window.after)
-		.where('mail.at', '<=', window.before)
-		.limit(40)
-		.get();
+	const docs = await loadCsatMailWindow(db, window.after, window.before);
 	let sent = 0;
-	for (const doc of snap.docs) {
+	for (const doc of docs) {
 		const record = Object.assign({ id: doc.id }, doc.data() || {});
 		if (!record.email || !record.csatRemindedAt) continue;
 		if (record.csatRecurAt) continue;
@@ -3659,7 +3662,7 @@ async function sendCsatRecurrence() {
 			await doc.ref.set({ csatRecurAt: new Date().toISOString() }, { merge: true });
 		}
 	}
-	return { sent, scanned: snap.size };
+	return { sent, scanned: docs.length };
 }
 
 exports.sendCsatRecurrence = scheduled(withMail, 'sendCsatRecurrence', () => sendCsatRecurrence());
