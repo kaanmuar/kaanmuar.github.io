@@ -9,7 +9,7 @@ const Learn = require('../../functions/scout-learn');
 const NOW = Date.parse('2026-11-22T18:00:00Z');
 
 test('SCOUTS and ask cadences are defined', () => {
-	assert.deepEqual(Learn.SCOUTS, ['tool', 'engagement', 'field-sweep', 'trending', 'hound']);
+	assert.deepEqual(Learn.SCOUTS, ['tool', 'engagement', 'field-sweep', 'trending', 'hound', 'agency-prospect']);
 	for (const scout of Learn.SCOUTS) assert.ok(Learn.ASK_EVERY_MS[scout] >= 86400000);
 	assert.equal(Learn.normalizeScout('field'), 'field-sweep');
 });
@@ -59,6 +59,24 @@ test('field-sweep and trending learnFile expand knowledge under their scopes', (
 		assert.ok(field.asked.some((q) => /field-sweep|source/i.test(q.text)));
 		const trend = Learn.learnFile('trending', { drafts: 2, tags: 2 }, NOW);
 		assert.ok(trend.asked.some((q) => /#3814|trending/i.test(q.text)));
+	} finally {
+		Learn.DIR = prev;
+	}
+});
+
+test('agency-prospect learnFile tracks list growth (#4641)', () => {
+	const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'scout-learn-'));
+	const prev = Learn.DIR;
+	Learn.DIR = dir;
+	try {
+		const learned = Learn.learnFile(
+			'agency-prospect',
+			{ added: 12, rows: 1300, metros: 4, withEmail: 400, sheetOk: true },
+			NOW
+		);
+		assert.ok(learned.asked.some((q) => /agency|domains|metro/i.test(q.text)));
+		assert.ok(learned.slice.odds.some((o) => o.id === 'sheet-growth'));
+		assert.ok(learned.slice.exceptions.some((e) => e.id === 'no-auto-email'));
 	} finally {
 		Learn.DIR = prev;
 	}

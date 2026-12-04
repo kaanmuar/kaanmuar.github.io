@@ -21,8 +21,9 @@ Jarvis **Learn** tab (web + Android) shows all scouts live and lets Carlos decid
 | `field-sweep` | `scripts/field-sweep.js` | Firestore (local cache ok) |
 | `trending` | `scripts/scout-trending-drafts.js` | Firestore (local cache ok) |
 | `hound` | `scripts/hound-scouts.js` | Firestore (+ `hound-scouts-data` / `assets/social/hound-queue.json`) |
+| `agency-prospect` | `qa-lab-outreach` `agency_scout.py` + site `scripts/agency-scout-ingest.js` | Firestore; master.csv + live Sheet in private outreach repo |
 
-Cadence (`ASK_EVERY_MS`): tool 7d, engagement 2d, field-sweep/trending 3d, hound 2d.
+Cadence (`ASK_EVERY_MS`): tool 7d, engagement 2d, field-sweep/trending 3d, hound 2d, agency-prospect 7d.
 
 ## After a run
 

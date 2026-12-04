@@ -12,13 +12,14 @@ const path = require('path');
 
 const DAY = 86400000;
 const DEFAULT_DIR = path.join(__dirname, '..', 'scripts', 'scout-learn');
-const SCOUTS = ['tool', 'engagement', 'field-sweep', 'trending', 'hound'];
+const SCOUTS = ['tool', 'engagement', 'field-sweep', 'trending', 'hound', 'agency-prospect'];
 const ASK_EVERY_MS = {
 	tool: 7 * DAY,
 	engagement: 2 * DAY,
 	'field-sweep': 3 * DAY,
 	trending: 3 * DAY,
 	hound: 2 * DAY,
+	'agency-prospect': 7 * DAY,
 };
 const MAX = { lessons: 12, knowledge: 40, odds: 8, exceptions: 12, questions: 5, asked: 30 };
 
@@ -64,6 +65,12 @@ const OPTIONS = {
 		{ id: 'connect', label: 'Queue LinkedIn' },
 		{ id: 'seed', label: 'Publish seed' },
 		{ id: 'skip', label: 'Skip' },
+		{ id: 'later', label: 'Ask later' },
+	],
+	'agency-prospect': [
+		{ id: 'more-metros', label: 'More metros' },
+		{ id: 'enrich-emails', label: 'Prioritize emails' },
+		{ id: 'hold', label: 'Hold volume' },
 		{ id: 'later', label: 'Ask later' },
 	],
 };
@@ -352,6 +359,53 @@ function analyze(scout, stats, prior, now) {
 				text: 'Run the ' + linkedin + ' LinkedIn boolean searches on the Mac agent this week?',
 				why: 'LinkedIn intent queue',
 			});
+	} else if (scout === 'agency-prospect') {
+		const added = Number(s.added) || 0;
+		const rows = Number(s.rows) || 0;
+		const metros = Number(s.metros) || 0;
+		const emails = Number(s.withEmail) || 0;
+		const sheetOk = !!s.sheetOk;
+		lessons.push(
+			added
+				? added + ' new agency domain' + (added === 1 ? '' : 's') + ' merged this run.'
+				: 'No new domains this pass; metro rotation still advanced.'
+		);
+		if (rows) lessons.push('Master list now at ' + rows + ' agencies.');
+		if (metros) lessons.push(metros + ' metro' + (metros === 1 ? '' : 's') + ' scouted.');
+		odds.push({
+			id: 'sheet-growth',
+			p: added ? Math.min(0.85, 0.4 + added * 0.02) : 0.2,
+			claim: added ? added + ' new rows likely useful for Carlos outreach' : 'quiet discover pass',
+		});
+		exceptions.push({
+			id: 'no-auto-email',
+			reason: 'Agency scout never emails prospects; Carlos contacts from the live Sheet (#4638 / #4641).',
+		});
+		if (!sheetOk)
+			exceptions.push({
+				id: 'sheet-local',
+				reason: 'CI skips Google Sheet sync; live Sheet updates from local launchd / publish with gcloud ADC.',
+			});
+		knowledge.push({
+			key: 'agency:last',
+			text: '+' + added + ' domains · ' + rows + ' master · ' + emails + ' with email · sheet ' + (sheetOk ? 'ok' : 'skipped'),
+			at,
+		});
+		if (added)
+			questions.push({
+				id: 'agency:volume',
+				text:
+					'Agency scout added ' +
+					added +
+					' domains — raise metro count next week, prioritize email enrich, or hold volume?',
+				why: 'list growth vs enrich depth',
+			});
+		else
+			questions.push({
+				id: 'agency:dry',
+				text: 'Agency discover added 0 domains — try more metros, another query pack, or hold until cache/Gemini seeds land?',
+				why: 'dry discover pass',
+			});
 	}
 
 	const lastAsk = prior && prior.askedAt ? Date.parse(prior.askedAt) : 0;
@@ -570,6 +624,7 @@ const SCOUT_SHORT = {
 	'field-sweep': 'Field',
 	trending: 'Trending',
 	hound: 'Hound',
+	'agency-prospect': 'Agency',
 };
 
 /**

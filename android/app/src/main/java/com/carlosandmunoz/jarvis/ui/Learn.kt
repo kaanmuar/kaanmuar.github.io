@@ -29,6 +29,8 @@ private val SCOUT_LABEL = mapOf(
     "engagement" to "Engagement",
     "field-sweep" to "Field sweep",
     "trending" to "Trending",
+    "hound" to "Hound",
+    "agency-prospect" to "Agency prospect",
 )
 
 /** Jarvis > Learn (#4237 / #4240): private scout lessons, decide options, study board and charts. */
@@ -101,9 +103,11 @@ fun LearnScreen(s: UiState, vm: JarvisViewModel, modifier: Modifier = Modifier) 
         LearnScoutPanel("engagement", byId["engagement"])
         LearnScoutPanel("field-sweep", byId["field-sweep"])
         LearnScoutPanel("trending", byId["trending"])
+        LearnScoutPanel("hound", byId["hound"])
+        LearnScoutPanel("agency-prospect", byId["agency-prospect"])
 
         LearnGuidesAppend(s, vm)
-        Muted("Learning is for you and the scouts only — never public posts or tool-scout PR bodies. Cadence: tool 7d · engagement 2d · field & trending 3d. Charts (#4240) read the same private Firestore state.")
+        Muted("Learning is for you and the scouts only — never public posts or tool-scout PR bodies. Cadence: tool 7d · engagement 2d · field & trending 3d · hound 2d · agency 7d. Charts (#4240) read the same private Firestore state.")
     }
 }
 
@@ -251,6 +255,8 @@ private fun LearnScoutPanel(scoutId: String, scout: JsonObject?) {
             "engagement" -> "learn-engagement"
             "field-sweep" -> "learn-field-sweep"
             "trending" -> "learn-trending"
+            "hound" -> "learn-hound"
+            "agency-prospect" -> "learn-agency-prospect"
             else -> return
         },
     ) {
