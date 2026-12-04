@@ -6647,13 +6647,28 @@ async function reviewAccount(req, res, pathName) {
 			res.status(404).json({ error: gate.reason });
 			return;
 		}
-		const built = evidencePdf.page(data, { lang: body.lang || data.lang });
+		const lang = body.lang || data.lang;
+		const built = evidencePdf.page(data, { lang });
 		const pdf = await printHtml(built.html);
 		if (!pdf) {
 			res.status(503).json({ error: 'The evidence PDF did not print. Try again in a moment.' });
 			return;
 		}
-		res.status(200).json({ ok: true, pdf, filename: built.filename });
+		// Structured pack JSON rides with the PDF (#4697). Hash the decoded PDF bytes when printHtml returns base64.
+		let pdfBytes = null;
+		try {
+			pdfBytes = Buffer.from(String(pdf), 'base64');
+		} catch (_) {
+			pdfBytes = null;
+		}
+		const pack = evidencePdf.manifest(data, { lang, pdfBytes: pdfBytes || undefined });
+		res.status(200).json({
+			ok: true,
+			pdf,
+			filename: built.filename,
+			manifest: pack.ok ? pack.pack : null,
+			manifestFilename: pack.ok ? pack.filename : null,
+		});
 		return;
 	}
 	if (pathName.endsWith('/account/deep/run')) {

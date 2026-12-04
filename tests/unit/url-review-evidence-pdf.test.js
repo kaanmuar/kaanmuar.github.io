@@ -132,3 +132,27 @@ test("a report with only a Deep result still lists it", () => {
   assert.equal(gate.ok, true);
   assert.equal(gate.rows.length, 1);
 });
+
+test("evidence pack manifest matches paid rows and hashes HTML (#4697)", () => {
+  const unpaid = evidencePdf.manifest(UNPAID, { lang: "en" });
+  assert.equal(unpaid.ok, false);
+  assert.equal(unpaid.pack, null);
+
+  const built = evidencePdf.manifest(PAID_RECORD, { lang: "en", pdfBytes: Buffer.from("%PDF-1.4") });
+  assert.equal(built.ok, true);
+  assert.equal(built.pack.schema, "qa-lab.evidence-pack.v1");
+  assert.equal(built.pack.kind, "attack-source");
+  assert.equal(built.pack.findings.length, evidencePdf.rows(PAID_RECORD, "en").length);
+  assert.equal(built.pack.integrity.findingCount, built.pack.findings.length);
+  assert.equal(built.pack.integrity.htmlSha256.length, 64);
+  assert.equal(built.pack.integrity.pdfSha256, evidencePdf.hashBytes(Buffer.from("%PDF-1.4")));
+  assert.ok(built.filename.endsWith(".json"));
+  assert.ok(!built.pack.findings.some((row) => row.key === "sec-hsts"));
+});
+
+test("empty attack-source findings yield no pack (#4697)", () => {
+  const empty = JSON.parse(JSON.stringify(PAID_RECORD));
+  empty.report.insights.findings = [{ key: "sec-hsts", severity: "medium", title: "HSTS", evidence: "missing" }];
+  const pack = evidencePdf.manifest(empty, { lang: "en" });
+  assert.equal(pack.ok, false);
+});

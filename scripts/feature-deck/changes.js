@@ -19,6 +19,16 @@
 
 const CHANGES = [
 	{
+		date: '2026-12-04',
+		items: [
+			{
+				face: 'export',
+				t: 'Attack evidence as a JSON pack',
+				d: 'On a paid report with attack-source findings, downloading the evidence PDF also saves a structured JSON pack with the same rows, sources, and integrity hashes for auditors and security buyers.',
+			},
+		],
+	},
+	{
 		date: '2026-12-01',
 		items: [
 			{
