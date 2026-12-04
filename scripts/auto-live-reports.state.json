@@ -1,5 +1,5 @@
 {
- "since": "2026-12-03T13:15:53.777Z",
+ "since": "2026-12-04T12:31:11.657Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
@@ -619,14 +619,30 @@
   "esprit.com.co": "2026-12-03",
   "essecimpianti.it": "2026-12-03",
   "esselunga.it": "2026-12-03",
-  "estelarmiraflores.com": "2026-12-03"
+  "estelarmiraflores.com": "2026-12-03",
+  "felleskjopet.no": "2026-12-04",
+  "ferrettigroup.com": "2026-12-04",
+  "fes-kita.de": "2026-12-04",
+  "fexpocruz.com.bo": "2026-12-04",
+  "ffbb.com": "2026-12-04",
+  "fft.fr": "2026-12-04",
+  "fidelityunited.ae": "2026-12-04",
+  "filinvestland.com": "2026-12-04",
+  "filippadesign.cl": "2026-12-04",
+  "financoop.cl": "2026-12-04",
+  "find247hub.com": "2026-12-04",
+  "finnlines.com": "2026-12-04"
  },
  "recent": [
-  "ax-image-alt",
-  "geo-crawlers-partial",
-  "sec-frame",
-  "a11y-alt",
-  "ax-button-name"
+  "ax-button-name",
+  "seo-title-missing",
+  "sec-hsts",
+  "ax-color-contrast",
+  "sec-http"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2026-12-04",
+  "count": 12,
+  "at": "2026-12-04T19:55:57.094Z"
+ }
 }

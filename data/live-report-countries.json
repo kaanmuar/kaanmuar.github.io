@@ -3058,6 +3058,16 @@
    ],
    "at": "2026-11-09"
   },
+  "centralhotelpanama.com": {
+   "country": "PA",
+   "scope": "country",
+   "confidence": 0.85,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PA"
+   ],
+   "at": "2026-12-04"
+  },
   "centrodental.com.sv": {
    "country": "SV",
    "scope": "country",
@@ -5381,6 +5391,19 @@
    ],
    "at": "2026-11-13"
   },
+  "digikram.com": {
+   "country": "PA",
+   "scope": "country",
+   "confidence": 0.94,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PA",
+    "phone +507-6222-6329",
+    "address names PA",
+    "written in es, spoken in PA"
+   ],
+   "at": "2026-12-04"
+  },
   "digimedia-marketing.com": {
    "country": "PE",
    "scope": "country",
@@ -6524,6 +6547,19 @@
    ],
    "at": "2026-11-10"
   },
+  "elisamoreno.com": {
+   "country": "CR",
+   "scope": "country",
+   "confidence": 0.86,
+   "by": "signals",
+   "evidence": [
+    "phone +506 2240 9257",
+    "phone +50622409257 (legal/contact page)",
+    "address names CR (legal/contact page)",
+    "locale es-CR"
+   ],
+   "at": "2026-12-04"
+  },
   "elizade.net": {
    "country": "NG",
    "scope": "country",
@@ -7258,6 +7294,18 @@
    ],
    "at": "2026-11-10"
   },
+  "expressrentpanama.com": {
+   "country": "PA",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PA",
+    "phone +507-6150-4360",
+    "written in es, spoken in PA"
+   ],
+   "at": "2026-12-04"
+  },
   "facilityvenezuela.com": {
    "country": "VE",
    "scope": "country",
@@ -7546,6 +7594,19 @@
    ],
    "at": "2026-11-19"
   },
+  "fisioterapiarehabilitacionactiva.com": {
+   "country": "CR",
+   "scope": "country",
+   "confidence": 0.94,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry CR",
+    "schema.org addressCountry CR (legal/contact page)",
+    "phone +506 7146 8603",
+    "phone +506 7146 8603 (legal/contact page)"
+   ],
+   "at": "2026-12-04"
+  },
   "fixidentperu.com": {
    "country": "PE",
    "scope": "country",
@@ -7555,6 +7616,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-16"
+  },
+  "flamepages.com": {
+   "country": "BR",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry BR",
+    "CNPJ printed",
+    "address names BR",
+    "hreflang only for BR"
+   ],
+   "at": "2026-12-04"
   },
   "flip-mobile.com": {
    "country": "GP",
@@ -7771,6 +7845,18 @@
    ],
    "at": "2026-11-16"
   },
+  "foreca.com": {
+   "country": "FI",
+   "scope": "country",
+   "confidence": 0.93,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry FI (legal/contact page)",
+    "phone +358 20 1101 730 (legal/contact page)",
+    "address names FI (legal/contact page)"
+   ],
+   "at": "2026-12-04"
+  },
   "fotoscaserasx.com": {
    "country": "",
    "scope": "worldwide",
@@ -7810,6 +7896,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-15"
+  },
+  "frandroid.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.85,
+   "by": "signals",
+   "evidence": [
+    "address names FR (legal/contact page)",
+    "RDAP registrant in FR",
+    "locale fr-FR",
+    "locale fr-FR"
+   ],
+   "at": "2026-12-04"
   },
   "frankkeane.ie": {
    "country": "IE",
@@ -8017,6 +8116,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-16"
+  },
+  "fundaciongenesiscr.org": {
+   "country": "CR",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry CR",
+    "phone +506 8882-2583",
+    "phone +506-2252-1243 (legal/contact page)",
+    "written in es, spoken in CR"
+   ],
+   "at": "2026-12-04"
   },
   "fundacionpolinalecuador.com": {
    "country": "EC",
@@ -8846,6 +8958,19 @@
    ],
    "at": "2026-11-13"
   },
+  "handyplumbingman.com": {
+   "country": "US",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry US",
+    "schema.org addressCountry US (legal/contact page)",
+    "phone +1-650-900-9495",
+    "phone +1-650-900-9495 (legal/contact page)"
+   ],
+   "at": "2026-12-04"
+  },
   "harcourtdentalclinic.ie": {
    "country": "IE",
    "scope": "country",
@@ -9397,6 +9522,19 @@
     "schema.org addressCountry CR"
    ],
    "at": "2026-12-02"
+  },
+  "hotelmagnolia.com": {
+   "country": "PA",
+   "scope": "country",
+   "confidence": 0.94,
+   "by": "signals",
+   "evidence": [
+    "phone +507 6389-4440",
+    "phone +507 6389-4440 (legal/contact page)",
+    "Google Maps link in PA",
+    "Google Maps link in PA (legal/contact page)"
+   ],
+   "at": "2026-12-04"
   },
   "hotelmiramarperu.com": {
    "country": "PE",
@@ -11057,6 +11195,19 @@
    ],
    "at": "2026-11-09"
   },
+  "lacasadelosninoscr.com": {
+   "country": "CR",
+   "scope": "country",
+   "confidence": 0.86,
+   "by": "signals",
+   "evidence": [
+    "phone +506) 2276-7151",
+    "phone +506) 2276-7151 (legal/contact page)",
+    "address names CR",
+    "address names CR (legal/contact page)"
+   ],
+   "at": "2026-12-04"
+  },
   "lacasonahotelboutique.com": {
    "country": "BO",
    "scope": "country",
@@ -11190,6 +11341,19 @@
     "locale es-AR (legal/contact page)"
    ],
    "at": "2026-11-13"
+  },
+  "latino.travel": {
+   "country": "PA",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PA",
+    "schema.org addressCountry PA (legal/contact page)",
+    "phone +507-387-6604",
+    "phone +507-387-6604 (legal/contact page)"
+   ],
+   "at": "2026-12-04"
   },
   "layupcloud.com": {
    "country": "LK",
@@ -11345,6 +11509,19 @@
     "written in pt, spoken in BR"
    ],
    "at": "2026-11-09"
+  },
+  "lianamarin.net": {
+   "country": "CR",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry CR",
+    "schema.org addressCountry CR (legal/contact page)",
+    "phone +50683452155",
+    "phone +50683452155 (legal/contact page)"
+   ],
+   "at": "2026-12-04"
   },
   "libreoffice.org": {
    "country": "",
@@ -11980,6 +12157,19 @@
    ],
    "at": "2026-11-15"
   },
+  "maxialatam.com": {
+   "country": "PA",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PA",
+    "schema.org addressCountry PA (legal/contact page)",
+    "phone +507-6246-9102 (legal/contact page)",
+    "address names PA"
+   ],
+   "at": "2026-12-04"
+  },
   "maxifoot-live.com": {
    "country": "FR",
    "scope": "country",
@@ -12072,6 +12262,19 @@
    ],
    "at": "2026-11-10"
   },
+  "medicalpetscr.com": {
+   "country": "CR",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    "phone +50640708383",
+    "phone +50640708383 (legal/contact page)",
+    "address names CR",
+    "address names CR (legal/contact page)"
+   ],
+   "at": "2026-12-04"
+  },
   "mediclinic.co.za": {
    "country": "ZA",
    "scope": "country",
@@ -12097,6 +12300,19 @@
     "locale pt-PT"
    ],
    "at": "2026-11-09"
+  },
+  "megapolisoutlets.com": {
+   "country": "PA",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PA",
+    "phone +507 6949-0292",
+    "phone +507201-8080 (legal/contact page)",
+    "locale es-PA"
+   ],
+   "at": "2026-12-04"
   },
   "megaxh.com": {
    "country": "",
@@ -13962,6 +14178,17 @@
    ],
    "at": "2026-11-09"
   },
+  "onlishops.com": {
+   "country": "PA",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PA",
+    "written in es, spoken in PA"
+   ],
+   "at": "2026-12-04"
+  },
   "openemis.org": {
    "country": "",
    "scope": "worldwide",
@@ -15049,6 +15276,19 @@
     "locale pt-BR"
    ],
    "at": "2026-11-12"
+  },
+  "pluginncorp.com": {
+   "country": "PA",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PA",
+    "phone +507 214-9486",
+    "Google Maps link in PA",
+    "locale es-PA"
+   ],
+   "at": "2026-12-04"
   },
   "plumber-dublin.ie": {
    "country": "IE",
@@ -16693,6 +16933,18 @@
     "written in es, spoken in GT"
    ],
    "at": "2026-11-09"
+  },
+  "salterrawellnes.com": {
+   "country": "CR",
+   "scope": "country",
+   "confidence": 0.86,
+   "by": "signals",
+   "evidence": [
+    "phone +(506) 6267-5254",
+    "address names CR",
+    "RDAP registrant in CR"
+   ],
+   "at": "2026-12-04"
   },
   "saludbucalfamiliar.com": {
    "country": "CO",
@@ -18678,6 +18930,19 @@
    ],
    "at": "2026-11-15"
   },
+  "switch-soft.com": {
+   "country": "PA",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PA",
+    "phone +507 214-7970",
+    "phone +5072147970 (legal/contact page)",
+    "Google Maps link in PA (legal/contact page)"
+   ],
+   "at": "2026-12-04"
+  },
   "switchsoftware.io": {
    "country": "UY",
    "scope": "country",
@@ -19170,6 +19435,19 @@
    ],
    "at": "2026-11-27"
   },
+  "theagencypanama.com": {
+   "country": "PA",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PA",
+    "phone +507 6011-0467",
+    "phone +50760110467 (legal/contact page)",
+    "address names PA"
+   ],
+   "at": "2026-12-04"
+  },
   "thebridge.tech": {
    "country": "ES",
    "scope": "country",
@@ -19378,6 +19656,19 @@
     "written in en, spoken in IE"
    ],
    "at": "2026-11-09"
+  },
+  "thriveagency.com": {
+   "country": "US",
+   "scope": "country",
+   "confidence": 0.93,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry US",
+    "schema.org addressCountry US (legal/contact page)",
+    "phone +1-866-908-4748",
+    "phone +1-866-908-4748 (legal/contact page)"
+   ],
+   "at": "2026-12-04"
   },
   "tictuk.com": {
    "country": "IL",
@@ -19650,6 +19941,19 @@
    ],
    "at": "2026-11-09"
   },
+  "topdigitalpanama.com": {
+   "country": "PA",
+   "scope": "country",
+   "confidence": 0.88,
+   "by": "signals",
+   "evidence": [
+    "phone +50769269318",
+    "phone +50769269318 (legal/contact page)",
+    "Google Maps link in PA (legal/contact page)",
+    "RDAP registrant in PA"
+   ],
+   "at": "2026-12-04"
+  },
   "topplumbernyc.com": {
    "country": "US",
    "scope": "country",
@@ -19818,6 +20122,19 @@
     "address names FK (legal/contact page)"
    ],
    "at": "2026-11-09"
+  },
+  "trebolmayoreo.com": {
+   "country": "CR",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry CR",
+    "phone +506 8887-3865",
+    "phone +50622560528 (legal/contact page)",
+    "locale es-CR"
+   ],
+   "at": "2026-12-04"
   },
   "treinta.co": {
    "country": "CO",

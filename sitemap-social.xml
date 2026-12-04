@@ -535,6 +535,21 @@
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/launch-2026-10/pt/exports-portrait.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-92542-moby-allows-unprivileged-local-users-to-injec.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/google-updates-guidance-on-ai-seo-with-more-actionable-advic.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <image:image><image:loc>https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/google-ai-seo-258.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/not-the-performance-guy-a-case-study-in-taking-out-the-trash.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <image:image><image:loc>https://calendar.perfplanet.com/wp-content/uploads/2026/11/mark.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://carlosandmunoz.com/social/auto-2026-11-18/15-u-afluenta-com.html</loc>
     <lastmod>2026-12-03</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-11-18/feed/15-u-afluenta-com.jpg</image:loc></image:image>
@@ -743,216 +758,1048 @@
     <loc>https://carlosandmunoz.com/social/auto-2026-12-01/04-u-dralaralavin-com-br.html</loc>
     <lastmod>2026-12-03</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-01/feed/04-u-dralaralavin-com-br.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/Q2efcSJFGvE/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>dralaralavin.com.br: 80. The gap: oversized images.</video:title>
+      <video:description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 24 images are more than twice the size shown.
+
+Apply this: Resize images to at most twice the width they are shown at, and give phones smaller files with srcset.
+
+One automated analysis of public pages on 30 Nov 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
+Read the complete report: https://carlosandmunoz.com/qa-review.html?live=u-dralaralavin-com-br
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#WebPerformance #Automation #QA #Images #PageWeight #QAlab</video:description>
+      <video:player_loc>https://www.youtube.com/embed/Q2efcSJFGvE</video:player_loc>
+      <video:publication_date>2026-12-03</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/auto-2026-12-01/04-u-dralaralavin-com-br-de.html</loc>
     <lastmod>2026-12-03</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-01/feed/04-u-dralaralavin-com-br.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/Q2efcSJFGvE/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>dralaralavin.com.br: 80. Die Lücke: übergroße Bilder.</video:title>
+      <video:description>Jeder geöffnete interne Link hat geantwortet, und KI-Antwort- und Such-Crawler dürfen die Startseite lesen. Aber 24 Bilder sind mehr als doppelt so groß wie angezeigt.
+
+Wenden Sie das an: Ändern Sie die Größe von Bildern auf höchstens das Doppelte der Breite, in der sie angezeigt werden, und geben Sie Telefonen mit srcset kleinere Dateien.
+
+Eine automatisierte Analyse öffentlicher Seiten am 30 November 2026, angefordert durch QA-lab URL Review. Eine Momentaufnahme zum Start, kein Urteil.
+Sehen Sie den vollständigen Bericht: https://carlosandmunoz.com/qa-review.html?live=u-dralaralavin-com-br
+
+Prüfen Sie Ihre eigene Website: https://carlosandmunoz.com/qa-review.html
+
+#WebPerformance #Automation #QA #Images #PageWeight #QAlab</video:description>
+      <video:player_loc>https://www.youtube.com/embed/Q2efcSJFGvE</video:player_loc>
+      <video:publication_date>2026-12-03</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/auto-2026-12-01/04-u-dralaralavin-com-br-es.html</loc>
     <lastmod>2026-12-03</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-01/feed/04-u-dralaralavin-com-br.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/Q2efcSJFGvE/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>dralaralavin.com.br: 80. La brecha: imágenes de gran tamaño.</video:title>
+      <video:description>Todos los enlaces internos abiertos respondieron, y los rastreadores de búsqueda y de respuestas con IA pueden leer la página de inicio. Pero las imágenes de 24 tienen más del doble del tamaño que se muestra.
+
+Aplica esto: Cambie el tamaño de las imágenes a un máximo del doble del ancho en el que se muestran y proporcione a los teléfonos archivos más pequeños con srcset.
+
+Un análisis automatizado de páginas públicas el 30 de noviembre de 2026, solicitado a través de QA-lab URL Review. Una instantánea de partida, no un veredicto.
+Consulta el informe completo: https://carlosandmunoz.com/qa-review.html?live=u-dralaralavin-com-br
+
+Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
+
+#WebPerformance #Automation #QA #Images #PageWeight #QAlab</video:description>
+      <video:player_loc>https://www.youtube.com/embed/Q2efcSJFGvE</video:player_loc>
+      <video:publication_date>2026-12-03</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/auto-2026-12-01/04-u-dralaralavin-com-br-fr.html</loc>
     <lastmod>2026-12-03</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-01/feed/04-u-dralaralavin-com-br.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/Q2efcSJFGvE/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>dralaralavin.com.br: 80. Le fossé : des images surdimensionnées.</video:title>
+      <video:description>Chaque lien interne ouvert a répondu, et les robots de recherche et de réponses IA peuvent lire la page d’accueil. Mais les images 24 sont plus de deux fois plus grandes que celles affichées.
+
+Appliquez ceci : Redimensionnez les images à au plus deux fois la largeur sur laquelle elles sont affichées et donnez aux téléphones des fichiers plus petits avec srcset.
+
+Une analyse automatisée des pages publiques le 30 novembre 2026, demandée via QA-lab URL Review. Un instantané de départ, pas un verdict.
+Consultez le rapport complet : https://carlosandmunoz.com/qa-review.html?live=u-dralaralavin-com-br
+
+Analysez votre propre site : https://carlosandmunoz.com/qa-review.html
+
+#WebPerformance #Automation #QA #Images #PageWeight #QAlab</video:description>
+      <video:player_loc>https://www.youtube.com/embed/Q2efcSJFGvE</video:player_loc>
+      <video:publication_date>2026-12-03</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/auto-2026-12-01/04-u-dralaralavin-com-br-it.html</loc>
     <lastmod>2026-12-03</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-01/feed/04-u-dralaralavin-com-br.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/Q2efcSJFGvE/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>dralaralavin.com.br: 80. Il divario: immagini sovradimensionate.</video:title>
+      <video:description>Ogni link interno aperto ha risposto, e i crawler di ricerca e delle risposte AI possono leggere la pagina iniziale. Ma 24 immagini sono più del doppio della dimensione mostrata.
+
+Applica questo: Ridimensiona le immagini fino a un massimo del doppio della larghezza in cui vengono visualizzate e fornisci ai telefoni file più piccoli con srcset.
+
+Un'analisi automatizzata delle pagine pubbliche il 30 novembre 2026, richiesta tramite QA-lab URL Review. Uno snapshot di partenza, non un verdetto.
+Consulta il report completo: https://carlosandmunoz.com/qa-review.html?live=u-dralaralavin-com-br
+
+Analizza il tuo sito: https://carlosandmunoz.com/qa-review.html
+
+#WebPerformance #Automation #QA #Images #PageWeight #QAlab</video:description>
+      <video:player_loc>https://www.youtube.com/embed/Q2efcSJFGvE</video:player_loc>
+      <video:publication_date>2026-12-03</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/auto-2026-12-01/04-u-dralaralavin-com-br-pt.html</loc>
     <lastmod>2026-12-03</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-01/feed/04-u-dralaralavin-com-br.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/Q2efcSJFGvE/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>dralaralavin.com.br: 80. A lacuna: imagens superdimensionadas.</video:title>
+      <video:description>Todo link interno aberto respondeu, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas as imagens 24 têm mais que o dobro do tamanho mostrado.
+
+Aplique isto: Redimensione as imagens para no máximo o dobro da largura em que são mostradas e forneça aos telefones arquivos menores com srcset.
+
+Uma análise automatizada de páginas públicas em 30 novembro 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Um retrato inicial, não um veredito.
+Consulte o relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-dralaralavin-com-br
+
+Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
+
+#WebPerformance #Automation #QA #Images #PageWeight #QAlab</video:description>
+      <video:player_loc>https://www.youtube.com/embed/Q2efcSJFGvE</video:player_loc>
+      <video:publication_date>2026-12-03</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/auto-2026-12-01/06-u-dranarelisloreto-com.html</loc>
     <lastmod>2026-12-03</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-01/feed/06-u-dranarelisloreto-com.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/0zSgD-L4zto/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>dranarelisloreto.com: 51. The gap: HSTS.</video:title>
+      <video:description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.
+
+What to change: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
+
+One automated analysis of public pages on 30 Nov 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
+Report: https://carlosandmunoz.com/qa-review.html?live=u-dranarelisloreto-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #SoftwareTesting #CyberSecurity #QA #HSTS #QAlab</video:description>
+      <video:player_loc>https://www.youtube.com/embed/0zSgD-L4zto</video:player_loc>
+      <video:publication_date>2026-12-03</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/auto-2026-12-01/06-u-dranarelisloreto-com-de.html</loc>
     <lastmod>2026-12-03</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-01/feed/06-u-dranarelisloreto-com.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/0zSgD-L4zto/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>dranarelisloreto.com: 51. Die Lücke: HSTS.</video:title>
+      <video:description>Jeder geöffnete interne Link hat geantwortet, und KI-Antwort- und Such-Crawler dürfen die Startseite lesen. Doch HSTS wird nicht gesendet.
+
+Was zu ändern ist: Senden Sie Strict-Transport-Security mit einem max-age von mindestens einem Jahr, damit Browser nie wieder einfaches http versuchen.
+
+Eine automatisierte Analyse öffentlicher Seiten am 30 November 2026, angefordert durch QA-lab URL Review. Eine Momentaufnahme zum Start, kein Urteil.
+Bericht: https://carlosandmunoz.com/qa-review.html?live=u-dranarelisloreto-com
+
+Prüfen Sie Ihre eigene Website: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #SoftwareTesting #CyberSecurity #QA #HSTS #QAlab</video:description>
+      <video:player_loc>https://www.youtube.com/embed/0zSgD-L4zto</video:player_loc>
+      <video:publication_date>2026-12-03</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/auto-2026-12-01/06-u-dranarelisloreto-com-es.html</loc>
     <lastmod>2026-12-03</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-01/feed/06-u-dranarelisloreto-com.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/0zSgD-L4zto/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>dranarelisloreto.com: 51. El punto débil: HSTS.</video:title>
+      <video:description>Todos los enlaces internos abiertos respondieron, y los rastreadores de búsqueda y de respuestas con IA pueden leer la página de inicio. Pero no se envía HSTS.
+
+Qué cambiar: Envía Strict-Transport-Security con un max-age de al menos un año, para que los navegadores no vuelvan a probar http sin cifrar.
+
+Un análisis automatizado de páginas públicas el 30 de noviembre de 2026, solicitado a través de QA-lab URL Review. Una instantánea de partida, no un veredicto.
+Informe: https://carlosandmunoz.com/qa-review.html?live=u-dranarelisloreto-com
+
+Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #SoftwareTesting #CyberSecurity #QA #HSTS #QAlab</video:description>
+      <video:player_loc>https://www.youtube.com/embed/0zSgD-L4zto</video:player_loc>
+      <video:publication_date>2026-12-03</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/auto-2026-12-01/06-u-dranarelisloreto-com-fr.html</loc>
     <lastmod>2026-12-03</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-01/feed/06-u-dranarelisloreto-com.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/0zSgD-L4zto/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>dranarelisloreto.com: 51. Le point faible : HSTS.</video:title>
+      <video:description>Chaque lien interne ouvert a répondu, et les robots de recherche et de réponses IA peuvent lire la page d’accueil. Mais HSTS n’est pas envoyé.
+
+Ce qu’il faut changer : Envoyez Strict-Transport-Security avec un max-age d’au moins un an, pour que les navigateurs ne retentent jamais le http simple.
+
+Une analyse automatisée des pages publiques le 30 novembre 2026, demandée via QA-lab URL Review. Un instantané de départ, pas un verdict.
+Rapport : https://carlosandmunoz.com/qa-review.html?live=u-dranarelisloreto-com
+
+Analysez votre propre site : https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #SoftwareTesting #CyberSecurity #QA #HSTS #QAlab</video:description>
+      <video:player_loc>https://www.youtube.com/embed/0zSgD-L4zto</video:player_loc>
+      <video:publication_date>2026-12-03</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/auto-2026-12-01/06-u-dranarelisloreto-com-it.html</loc>
     <lastmod>2026-12-03</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-01/feed/06-u-dranarelisloreto-com.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/0zSgD-L4zto/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>dranarelisloreto.com: 51. La lacuna: HSTS.</video:title>
+      <video:description>Ogni link interno aperto ha risposto, e i crawler di ricerca e delle risposte AI possono leggere la pagina iniziale. Ma HSTS non viene inviato.
+
+Cosa cambiare: Invia Strict-Transport-Security con un max-age di almeno un anno, così i browser non tornano mai su http in chiaro.
+
+Un'analisi automatizzata delle pagine pubbliche il 30 novembre 2026, richiesta tramite QA-lab URL Review. Uno snapshot di partenza, non un verdetto.
+Report: https://carlosandmunoz.com/qa-review.html?live=u-dranarelisloreto-com
+
+Analizza il tuo sito: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #SoftwareTesting #CyberSecurity #QA #HSTS #QAlab</video:description>
+      <video:player_loc>https://www.youtube.com/embed/0zSgD-L4zto</video:player_loc>
+      <video:publication_date>2026-12-03</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/auto-2026-12-01/06-u-dranarelisloreto-com-pt.html</loc>
     <lastmod>2026-12-03</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-01/feed/06-u-dranarelisloreto-com.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/0zSgD-L4zto/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>dranarelisloreto.com: 51. A lacuna: HSTS.</video:title>
+      <video:description>Todo link interno aberto respondeu, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas o HSTS não é enviado.
+
+O que mudar: Envie Strict-Transport-Security com max-age de pelo menos um ano, para que os navegadores nunca mais tentem http simples.
+
+Uma análise automatizada de páginas públicas em 30 novembro 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Um retrato inicial, não um veredito.
+Relatório: https://carlosandmunoz.com/qa-review.html?live=u-dranarelisloreto-com
+
+Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #SoftwareTesting #CyberSecurity #QA #HSTS #QAlab</video:description>
+      <video:player_loc>https://www.youtube.com/embed/0zSgD-L4zto</video:player_loc>
+      <video:publication_date>2026-12-03</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/auto-2026-12-02/01-u-electricista24-pro.html</loc>
     <lastmod>2026-12-03</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-02/feed/01-u-electricista24-pro.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/K_e7-XXo1JI/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>electricista24.pro: 60. The gap: HSTS.</video:title>
+      <video:description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.
+
+What to change: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
+
+One automated analysis of public pages on 1 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
+Full report: https://carlosandmunoz.com/qa-review.html?live=u-electricista24-pro
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #DevOps #SoftwareTesting #QA #HSTS #QAlab</video:description>
+      <video:player_loc>https://www.youtube.com/embed/K_e7-XXo1JI</video:player_loc>
+      <video:publication_date>2026-12-03</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/auto-2026-12-02/01-u-electricista24-pro-de.html</loc>
     <lastmod>2026-12-03</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-02/feed/01-u-electricista24-pro.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/K_e7-XXo1JI/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>electricista24.pro: 60. Die Lücke: HSTS.</video:title>
+      <video:description>Jeder geöffnete interne Link hat geantwortet, und KI-Antwort- und Such-Crawler dürfen die Startseite lesen. Doch HSTS wird nicht gesendet.
+
+Was zu ändern ist: Senden Sie Strict-Transport-Security mit einem max-age von mindestens einem Jahr, damit Browser nie wieder einfaches http versuchen.
+
+Eine automatisierte Analyse öffentlicher Seiten am 1 Dezember 2026, angefordert durch QA-lab URL Review. Ein erster Blick, kein Urteil.
+Vollständiger Bericht: https://carlosandmunoz.com/qa-review.html?live=u-electricista24-pro
+
+Prüfen Sie Ihre eigene Website: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #DevOps #SoftwareTesting #QA #HSTS #QAlab</video:description>
+      <video:player_loc>https://www.youtube.com/embed/K_e7-XXo1JI</video:player_loc>
+      <video:publication_date>2026-12-03</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/auto-2026-12-02/01-u-electricista24-pro-es.html</loc>
     <lastmod>2026-12-03</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-02/feed/01-u-electricista24-pro.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/K_e7-XXo1JI/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>electricista24.pro: 60. El punto débil: HSTS.</video:title>
+      <video:description>Todos los enlaces internos abiertos respondieron, y los rastreadores de búsqueda y de respuestas con IA pueden leer la página de inicio. Pero no se envía HSTS.
+
+Qué cambiar: Envía Strict-Transport-Security con un max-age de al menos un año, para que los navegadores no vuelvan a probar http sin cifrar.
+
+Un análisis automatizado de páginas públicas el 1 de diciembre de 2026, solicitado a través de QA-lab URL Review. Una primera mirada, no un juicio.
+Informe completo: https://carlosandmunoz.com/qa-review.html?live=u-electricista24-pro
+
+Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #DevOps #SoftwareTesting #QA #HSTS #QAlab</video:description>
+      <video:player_loc>https://www.youtube.com/embed/K_e7-XXo1JI</video:player_loc>
+      <video:publication_date>2026-12-03</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/auto-2026-12-02/01-u-electricista24-pro-fr.html</loc>
     <lastmod>2026-12-03</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-02/feed/01-u-electricista24-pro.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/K_e7-XXo1JI/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>electricista24.pro: 60. Le point faible : HSTS.</video:title>
+      <video:description>Chaque lien interne ouvert a répondu, et les robots de recherche et de réponses IA peuvent lire la page d’accueil. Mais HSTS n’est pas envoyé.
+
+Ce qu’il faut changer : Envoyez Strict-Transport-Security avec un max-age d’au moins un an, pour que les navigateurs ne retentent jamais le http simple.
+
+Une analyse automatisée des pages publiques le 1 décembre 2026, demandée via QA-lab URL Review. Un premier regard, pas un jugement.
+Rapport complet : https://carlosandmunoz.com/qa-review.html?live=u-electricista24-pro
+
+Analysez votre propre site : https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #DevOps #SoftwareTesting #QA #HSTS #QAlab</video:description>
+      <video:player_loc>https://www.youtube.com/embed/K_e7-XXo1JI</video:player_loc>
+      <video:publication_date>2026-12-03</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/auto-2026-12-02/01-u-electricista24-pro-it.html</loc>
     <lastmod>2026-12-03</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-02/feed/01-u-electricista24-pro.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/K_e7-XXo1JI/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>electricista24.pro: 60. La lacuna: HSTS.</video:title>
+      <video:description>Ogni link interno aperto ha risposto, e i crawler di ricerca e delle risposte AI possono leggere la pagina iniziale. Ma HSTS non viene inviato.
+
+Cosa cambiare: Invia Strict-Transport-Security con un max-age di almeno un anno, così i browser non tornano mai su http in chiaro.
+
+Un'analisi automatizzata delle pagine pubbliche il 1 dicembre 2026, richiesta tramite QA-lab URL Review. Uno sguardo iniziale, non un giudizio.
+Rapporto completo: https://carlosandmunoz.com/qa-review.html?live=u-electricista24-pro
+
+Analizza il tuo sito: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #DevOps #SoftwareTesting #QA #HSTS #QAlab</video:description>
+      <video:player_loc>https://www.youtube.com/embed/K_e7-XXo1JI</video:player_loc>
+      <video:publication_date>2026-12-03</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/auto-2026-12-02/01-u-electricista24-pro-pt.html</loc>
     <lastmod>2026-12-03</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-02/feed/01-u-electricista24-pro.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/K_e7-XXo1JI/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>electricista24.pro: 60. A lacuna: HSTS.</video:title>
+      <video:description>Todo link interno aberto respondeu, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas o HSTS não é enviado.
+
+O que mudar: Envie Strict-Transport-Security com max-age de pelo menos um ano, para que os navegadores nunca mais tentem http simples.
+
+Uma análise automatizada de páginas públicas em 1 dez 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Um primeiro olhar, não um julgamento.
+Relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-electricista24-pro
+
+Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #DevOps #SoftwareTesting #QA #HSTS #QAlab</video:description>
+      <video:player_loc>https://www.youtube.com/embed/K_e7-XXo1JI</video:player_loc>
+      <video:publication_date>2026-12-03</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/auto-2026-12-02/02-u-electricista24-uy.html</loc>
     <lastmod>2026-12-03</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-02/feed/02-u-electricista24-uy.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/7higlagnoAE/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>electricista24.uy: 70. The gap: AI crawler access.</video:title>
+      <video:description>Every internal link that was opened answered, and model-training crawlers are blocked by choice. But 1 AI answer or search crawler is blocked.
+
+Carry this forward: Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training crawlers.
+
+One automated analysis of public pages on 1 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
+Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-electricista24-uy
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#GEO #SoftwareTesting #Automation #QA #AISearch #QAlab</video:description>
+      <video:player_loc>https://www.youtube.com/embed/7higlagnoAE</video:player_loc>
+      <video:publication_date>2026-12-03</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/auto-2026-12-02/02-u-electricista24-uy-de.html</loc>
     <lastmod>2026-12-03</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-02/feed/02-u-electricista24-uy.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/7higlagnoAE/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>electricista24.uy: 70. Die Lücke: Zugriff für KI-Crawler.</video:title>
+      <video:description>Jeder geöffnete interne Link hat geantwortet, und Crawler für Modelltraining sind bewusst blockiert. Aber 1 KI-Antwort oder Such-Crawler ist blockiert.
+
+Nehmen Sie das mit: Entscheiden Sie in robots.txt pro Bot: Lassen Sie die Antwortmaschinen zu, von denen Sie zitiert werden wollen, und blockieren Sie nur Trainings-Crawler.
+
+Eine automatisierte Analyse öffentlicher Seiten am 1 Dezember 2026, angefordert durch QA-lab URL Review. Eine erste Analyse, kein endgültiger Entscheid.
+Öffnen Sie den vollständigen Bericht: https://carlosandmunoz.com/qa-review.html?live=u-electricista24-uy
+
+Prüfen Sie Ihre eigene Website: https://carlosandmunoz.com/qa-review.html
+
+#GEO #SoftwareTesting #Automation #QA #AISearch #QAlab</video:description>
+      <video:player_loc>https://www.youtube.com/embed/7higlagnoAE</video:player_loc>
+      <video:publication_date>2026-12-03</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/auto-2026-12-02/02-u-electricista24-uy-es.html</loc>
     <lastmod>2026-12-03</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-02/feed/02-u-electricista24-uy.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/7higlagnoAE/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>electricista24.uy: 70. El punto débil: Acceso de rastreadores de IA.</video:title>
+      <video:description>Todos los enlaces internos abiertos respondieron, y los rastreadores de entrenamiento de modelos están bloqueados a propósito. Pero 1 La respuesta de IA o el rastreador de búsqueda están bloqueados.
+
+Lleva esto adelante: Decide bot por bot en robots.txt: permite los motores de respuesta que quieres que te citen y bloquea solo los rastreadores de entrenamiento.
+
+Un análisis automatizado de páginas públicas el 1 de diciembre de 2026, solicitado a través de QA-lab URL Review. Un análisis inicial, no una decisión final.
+Abre el informe completo: https://carlosandmunoz.com/qa-review.html?live=u-electricista24-uy
+
+Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
+
+#GEO #SoftwareTesting #Automation #QA #AISearch #QAlab</video:description>
+      <video:player_loc>https://www.youtube.com/embed/7higlagnoAE</video:player_loc>
+      <video:publication_date>2026-12-03</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/auto-2026-12-02/02-u-electricista24-uy-fr.html</loc>
     <lastmod>2026-12-03</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-02/feed/02-u-electricista24-uy.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/7higlagnoAE/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>electricista24.uy: 70. Le point faible : Accès des robots IA.</video:title>
+      <video:description>Chaque lien interne ouvert a répondu, et les robots d’entraînement de modèles sont bloqués volontairement. Mais 1 La réponse de l'IA ou le robot de recherche est bloqué.
+
+Emportez ceci : Décidez robot par robot dans robots.txt : autorisez les moteurs de réponse qui doivent vous citer, et ne bloquez que les robots d’entraînement.
+
+Une analyse automatisée des pages publiques le 1 décembre 2026, demandée via QA-lab URL Review. Une analyse d’ouverture, pas une décision finale.
+Ouvrez le rapport complet : https://carlosandmunoz.com/qa-review.html?live=u-electricista24-uy
+
+Analysez votre propre site : https://carlosandmunoz.com/qa-review.html
+
+#GEO #SoftwareTesting #Automation #QA #AISearch #QAlab</video:description>
+      <video:player_loc>https://www.youtube.com/embed/7higlagnoAE</video:player_loc>
+      <video:publication_date>2026-12-03</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/auto-2026-12-02/02-u-electricista24-uy-it.html</loc>
     <lastmod>2026-12-03</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-02/feed/02-u-electricista24-uy.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/7higlagnoAE/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>electricista24.uy: 70. La lacuna: Accesso dei crawler AI.</video:title>
+      <video:description>Ogni link interno aperto ha risposto, e i crawler di training dei modelli sono bloccati per scelta. Ma 1 La risposta AI o il crawler di ricerca sono bloccati.
+
+Porta avanti questo: Decidi bot per bot in robots.txt: consenti i motori di risposta da cui vuoi essere citato e blocca solo i crawler di training.
+
+Un'analisi automatizzata delle pagine pubbliche il 1 dicembre 2026, richiesta tramite QA-lab URL Review. Un’analisi iniziale, non una decisione finale.
+Apri il report completo: https://carlosandmunoz.com/qa-review.html?live=u-electricista24-uy
+
+Analizza il tuo sito: https://carlosandmunoz.com/qa-review.html
+
+#GEO #SoftwareTesting #Automation #QA #AISearch #QAlab</video:description>
+      <video:player_loc>https://www.youtube.com/embed/7higlagnoAE</video:player_loc>
+      <video:publication_date>2026-12-03</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/auto-2026-12-02/02-u-electricista24-uy-pt.html</loc>
     <lastmod>2026-12-03</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-02/feed/02-u-electricista24-uy.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/7higlagnoAE/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>electricista24.uy: 70. A lacuna: Acesso de crawlers de IA.</video:title>
+      <video:description>Todo link interno aberto respondeu, e os crawlers de treinamento de modelos estão bloqueados por escolha. Mas 1 A resposta da IA ​​ou o rastreador de pesquisa estão bloqueados.
+
+Leve isto adiante: Decida bot a bot no robots.txt: libere os motores de resposta pelos quais você quer ser citado e bloqueie só os crawlers de treinamento.
+
+Uma análise automatizada de páginas públicas em 1 dez 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Uma análise inicial, não uma decisão final.
+Abra o relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-electricista24-uy
+
+Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
+
+#GEO #SoftwareTesting #Automation #QA #AISearch #QAlab</video:description>
+      <video:player_loc>https://www.youtube.com/embed/7higlagnoAE</video:player_loc>
+      <video:publication_date>2026-12-03</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/auto-2026-12-02/03-u-electricistaadomicilio-com-ar.html</loc>
     <lastmod>2026-12-03</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-02/feed/03-u-electricistaadomicilio-com-ar.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/LrvjYoOJwCE/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>Scored 87 of 100. The gap: the CSP.</video:title>
+      <video:description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But no content security policy.
+
+Apply this: Tighten the content security policy one directive at a time, starting from default-src 'self'.
+
+One automated analysis of public pages on 1 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
+Full report: https://carlosandmunoz.com/qa-review.html?live=u-electricistaadomicilio-com-ar
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #CyberSecurity #Vulnerability #QA #CSP #QAlab</video:description>
+      <video:player_loc>https://www.youtube.com/embed/LrvjYoOJwCE</video:player_loc>
+      <video:publication_date>2026-12-03</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/auto-2026-12-02/03-u-electricistaadomicilio-com-ar-de.html</loc>
     <lastmod>2026-12-03</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-02/feed/03-u-electricistaadomicilio-com-ar.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/LrvjYoOJwCE/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>Erzielte 87 von 100. Die Lücke: das CSP.</video:title>
+      <video:description>Jeder geöffnete interne Link hat geantwortet, und KI-Antwort- und Such-Crawler dürfen die Startseite lesen. Aber keine Inhaltssicherheitsrichtlinie.
+
+Wenden Sie das an: Verschärfen Sie die Inhaltssicherheitsrichtlinie Schritt für Schritt, beginnend mit default-src „self“.
+
+Eine automatisierte Analyse öffentlicher Seiten am 1 Dezember 2026, angefordert durch QA-lab URL Review. Ein erster Blick, kein Urteil.
+Vollständiger Bericht: https://carlosandmunoz.com/qa-review.html?live=u-electricistaadomicilio-com-ar
+
+Prüfen Sie Ihre eigene Website: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #CyberSecurity #Vulnerability #QA #CSP #QAlab</video:description>
+      <video:player_loc>https://www.youtube.com/embed/LrvjYoOJwCE</video:player_loc>
+      <video:publication_date>2026-12-03</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/auto-2026-12-02/03-u-electricistaadomicilio-com-ar-es.html</loc>
     <lastmod>2026-12-03</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-02/feed/03-u-electricistaadomicilio-com-ar.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/LrvjYoOJwCE/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>Anotó 87 de 100. La brecha: el CSP.</video:title>
+      <video:description>Todos los enlaces internos abiertos respondieron, y los rastreadores de búsqueda y de respuestas con IA pueden leer la página de inicio. Pero no hay política de seguridad de contenidos.
+
+Aplica esto: Ajuste la política de seguridad de contenido una directiva a la vez, comenzando por default-src 'self'.
+
+Un análisis automatizado de páginas públicas el 1 de diciembre de 2026, solicitado a través de QA-lab URL Review. Una primera mirada, no un juicio.
+Informe completo: https://carlosandmunoz.com/qa-review.html?live=u-electricistaadomicilio-com-ar
+
+Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #CyberSecurity #Vulnerability #QA #CSP #QAlab</video:description>
+      <video:player_loc>https://www.youtube.com/embed/LrvjYoOJwCE</video:player_loc>
+      <video:publication_date>2026-12-03</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/auto-2026-12-02/03-u-electricistaadomicilio-com-ar-fr.html</loc>
     <lastmod>2026-12-03</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-02/feed/03-u-electricistaadomicilio-com-ar.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/LrvjYoOJwCE/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>Noté 87 sur 100. La lacune : le CSP.</video:title>
+      <video:description>Chaque lien interne ouvert a répondu, et les robots de recherche et de réponses IA peuvent lire la page d’accueil. Mais pas de politique de sécurité du contenu.
+
+Appliquez ceci : Renforcez la politique de sécurité du contenu une directive à la fois, en commençant par default-src 'self'.
+
+Une analyse automatisée des pages publiques le 1 décembre 2026, demandée via QA-lab URL Review. Un premier regard, pas un jugement.
+Rapport complet : https://carlosandmunoz.com/qa-review.html?live=u-electricistaadomicilio-com-ar
+
+Analysez votre propre site : https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #CyberSecurity #Vulnerability #QA #CSP #QAlab</video:description>
+      <video:player_loc>https://www.youtube.com/embed/LrvjYoOJwCE</video:player_loc>
+      <video:publication_date>2026-12-03</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/auto-2026-12-02/03-u-electricistaadomicilio-com-ar-it.html</loc>
     <lastmod>2026-12-03</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-02/feed/03-u-electricistaadomicilio-com-ar.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/LrvjYoOJwCE/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>Segnato 87 su 100. Il divario: il CSP.</video:title>
+      <video:description>Ogni link interno aperto ha risposto, e i crawler di ricerca e delle risposte AI possono leggere la pagina iniziale. Ma nessuna politica di sicurezza dei contenuti.
+
+Applica questo: Rafforzare la politica di sicurezza del contenuto una direttiva alla volta, iniziando da default-src 'self'.
+
+Un'analisi automatizzata delle pagine pubbliche il 1 dicembre 2026, richiesta tramite QA-lab URL Review. Uno sguardo iniziale, non un giudizio.
+Rapporto completo: https://carlosandmunoz.com/qa-review.html?live=u-electricistaadomicilio-com-ar
+
+Analizza il tuo sito: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #CyberSecurity #Vulnerability #QA #CSP #QAlab</video:description>
+      <video:player_loc>https://www.youtube.com/embed/LrvjYoOJwCE</video:player_loc>
+      <video:publication_date>2026-12-03</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/auto-2026-12-02/03-u-electricistaadomicilio-com-ar-pt.html</loc>
     <lastmod>2026-12-03</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-02/feed/03-u-electricistaadomicilio-com-ar.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/LrvjYoOJwCE/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>Marcou 87 de 100. A lacuna: o CSP.</video:title>
+      <video:description>Todo link interno aberto respondeu, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas nenhuma política de segurança de conteúdo.
+
+Aplique isto: Aperte a política de segurança de conteúdo, uma diretiva de cada vez, começando por default-src 'self'.
+
+Uma análise automatizada de páginas públicas em 1 dez 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Um primeiro olhar, não um julgamento.
+Relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-electricistaadomicilio-com-ar
+
+Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #CyberSecurity #Vulnerability #QA #CSP #QAlab</video:description>
+      <video:player_loc>https://www.youtube.com/embed/LrvjYoOJwCE</video:player_loc>
+      <video:publication_date>2026-12-03</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/auto-2026-12-02/04-u-electricistaautorizadoporute-com-uy.html</loc>
     <lastmod>2026-12-03</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-02/feed/04-u-electricistaautorizadoporute-com-uy.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/kuFCc8e7C80/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>Scored 80 of 100. The gap: text contrast.</video:title>
+      <video:description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But elements must meet minimum color contrast ratio thresholds.
+
+What to change: Keep body text at a 4.5:1 contrast ratio or more against its background.
+
+One automated analysis of public pages on 1 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.
+Read the complete report: https://carlosandmunoz.com/qa-review.html?live=u-electricistaautorizadoporute-com-uy
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #Automation #AI #QA #Contrast #QAlab</video:description>
+      <video:player_loc>https://www.youtube.com/embed/kuFCc8e7C80</video:player_loc>
+      <video:publication_date>2026-12-03</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/auto-2026-12-02/04-u-electricistaautorizadoporute-com-uy-de.html</loc>
     <lastmod>2026-12-03</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-02/feed/04-u-electricistaautorizadoporute-com-uy.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/kuFCc8e7C80/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>Erzielte 80 von 100. Die Lücke: Textkontrast.</video:title>
+      <video:description>Jeder geöffnete interne Link hat geantwortet, und KI-Antwort- und Such-Crawler dürfen die Startseite lesen. Doch Elemente müssen Mindestwerte beim Farbkontrast erfüllen.
+
+Was zu ändern ist: Halten Sie Fließtext bei einem Kontrastverhältnis von 4.5:1 oder mehr zum Hintergrund.
+
+Eine automatisierte Analyse öffentlicher Seiten am 1 Dezember 2026, angefordert durch QA-lab URL Review. Eine Ausgangslage, kein Urteilsspruch.
+Sehen Sie den vollständigen Bericht: https://carlosandmunoz.com/qa-review.html?live=u-electricistaautorizadoporute-com-uy
+
+Prüfen Sie Ihre eigene Website: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #Automation #AI #QA #Contrast #QAlab</video:description>
+      <video:player_loc>https://www.youtube.com/embed/kuFCc8e7C80</video:player_loc>
+      <video:publication_date>2026-12-03</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/auto-2026-12-02/04-u-electricistaautorizadoporute-com-uy-es.html</loc>
     <lastmod>2026-12-03</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-02/feed/04-u-electricistaautorizadoporute-com-uy.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/kuFCc8e7C80/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>Anotó 80 de 100. El punto débil: contraste del texto.</video:title>
+      <video:description>Todos los enlaces internos abiertos respondieron, y los rastreadores de búsqueda y de respuestas con IA pueden leer la página de inicio. Pero los elementos deben cumplir los umbrales mínimos de contraste de color.
+
+Qué cambiar: Mantén el texto principal con un contraste de 4.5:1 o más respecto a su fondo.
+
+Un análisis automatizado de páginas públicas el 1 de diciembre de 2026, solicitado a través de QA-lab URL Review. Una línea base, no un dictamen.
+Consulta el informe completo: https://carlosandmunoz.com/qa-review.html?live=u-electricistaautorizadoporute-com-uy
+
+Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #Automation #AI #QA #Contrast #QAlab</video:description>
+      <video:player_loc>https://www.youtube.com/embed/kuFCc8e7C80</video:player_loc>
+      <video:publication_date>2026-12-03</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/auto-2026-12-02/04-u-electricistaautorizadoporute-com-uy-fr.html</loc>
     <lastmod>2026-12-03</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-02/feed/04-u-electricistaautorizadoporute-com-uy.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/kuFCc8e7C80/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>Noté 80 sur 100. Le point faible : le contraste du texte.</video:title>
+      <video:description>Chaque lien interne ouvert a répondu, et les robots de recherche et de réponses IA peuvent lire la page d’accueil. Mais les éléments doivent respecter les seuils minimaux de contraste des couleurs.
+
+Ce qu’il faut changer : Gardez un ratio de contraste d’au moins 4.5:1 entre le texte courant et son arrière-plan.
+
+Une analyse automatisée des pages publiques le 1 décembre 2026, demandée via QA-lab URL Review. Une base de départ, pas un verdict définitif.
+Consultez le rapport complet : https://carlosandmunoz.com/qa-review.html?live=u-electricistaautorizadoporute-com-uy
+
+Analysez votre propre site : https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #Automation #AI #QA #Contrast #QAlab</video:description>
+      <video:player_loc>https://www.youtube.com/embed/kuFCc8e7C80</video:player_loc>
+      <video:publication_date>2026-12-03</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/auto-2026-12-02/04-u-electricistaautorizadoporute-com-uy-it.html</loc>
     <lastmod>2026-12-03</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-02/feed/04-u-electricistaautorizadoporute-com-uy.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/kuFCc8e7C80/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>Segnato 80 su 100. La lacuna: il contrasto del testo.</video:title>
+      <video:description>Ogni link interno aperto ha risposto, e i crawler di ricerca e delle risposte AI possono leggere la pagina iniziale. Ma gli elementi devono rispettare le soglie minime di contrasto dei colori.
+
+Cosa cambiare: Mantieni il testo con un rapporto di contrasto di almeno 4.5:1 rispetto allo sfondo.
+
+Un'analisi automatizzata delle pagine pubbliche il 1 dicembre 2026, richiesta tramite QA-lab URL Review. Una linea di base, non un verdetto.
+Consulta il report completo: https://carlosandmunoz.com/qa-review.html?live=u-electricistaautorizadoporute-com-uy
+
+Analizza il tuo sito: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #Automation #AI #QA #Contrast #QAlab</video:description>
+      <video:player_loc>https://www.youtube.com/embed/kuFCc8e7C80</video:player_loc>
+      <video:publication_date>2026-12-03</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/auto-2026-12-02/04-u-electricistaautorizadoporute-com-uy-pt.html</loc>
     <lastmod>2026-12-03</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-02/feed/04-u-electricistaautorizadoporute-com-uy.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/kuFCc8e7C80/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>Marcou 80 de 100. A lacuna: contraste de texto.</video:title>
+      <video:description>Todo link interno aberto respondeu, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas os elementos precisam atingir os limites mínimos de razão de contraste de cor.
+
+O que mudar: Mantenha o texto do corpo com contraste de 4.5:1 ou mais contra o fundo.
+
+Uma análise automatizada de páginas públicas em 1 dez 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Uma linha de base, não um parecer.
+Consulte o relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-electricistaautorizadoporute-com-uy
+
+Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #Automation #AI #QA #Contrast #QAlab</video:description>
+      <video:player_loc>https://www.youtube.com/embed/kuFCc8e7C80</video:player_loc>
+      <video:publication_date>2026-12-03</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/auto-2026-12-02/10-u-electricistapanama-com.html</loc>
     <lastmod>2026-12-03</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-02/feed/10-u-electricistapanama-com.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/LyTUZ3W2_os/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>electricistapanama.com: 76. The gap: consent.</video:title>
+      <video:description>Every page has a title, and AI answer and search crawlers may read the start page. But tracking tags load with no consent tool in the page.
+
+The lesson for every team: Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.
+
+One automated analysis of public pages on 1 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
+The full report: https://carlosandmunoz.com/qa-review.html?live=u-electricistapanama-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Analytics #SoftwareTesting #Automation #QA #Privacy #QAlab</video:description>
+      <video:player_loc>https://www.youtube.com/embed/LyTUZ3W2_os</video:player_loc>
+      <video:publication_date>2026-12-03</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/auto-2026-12-02/10-u-electricistapanama-com-de.html</loc>
     <lastmod>2026-12-03</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-02/feed/10-u-electricistapanama-com.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/LyTUZ3W2_os/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>electricistapanama.com: 76. Die Lücke: Zustimmung.</video:title>
+      <video:description>Jede Seite hat einen Titel, und KI-Antwort- und Such-Crawler dürfen die Startseite lesen. Tracking-Tags werden jedoch ohne Zustimmungstool auf der Seite geladen.
+
+Die Lektion für jedes Team: Laden Sie das Tracking erst nach einer Einwilligungsauswahl oder verwenden Sie den Einwilligungsmodus v2, damit die Tags darauf warten.
+
+Eine automatisierte Analyse öffentlicher Seiten am 1 Dezember 2026, angefordert durch QA-lab URL Review. Eine Momentaufnahme zum Start, kein Urteil.
+Der vollständige Bericht: https://carlosandmunoz.com/qa-review.html?live=u-electricistapanama-com
+
+Prüfen Sie Ihre eigene Website: https://carlosandmunoz.com/qa-review.html
+
+#Analytics #SoftwareTesting #Automation #QA #Privacy #QAlab</video:description>
+      <video:player_loc>https://www.youtube.com/embed/LyTUZ3W2_os</video:player_loc>
+      <video:publication_date>2026-12-03</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/auto-2026-12-02/10-u-electricistapanama-com-es.html</loc>
     <lastmod>2026-12-03</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-02/feed/10-u-electricistapanama-com.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/LyTUZ3W2_os/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>electricistapanama.com: 76. La brecha: el consentimiento.</video:title>
+      <video:description>Cada página tiene título, y los rastreadores de búsqueda y de respuestas con IA pueden leer la página de inicio. Pero las etiquetas de seguimiento se cargan sin una herramienta de consentimiento en la página.
+
+La lección para cualquier equipo: Cargue el seguimiento solo después de una elección de consentimiento, o use el Modo de consentimiento v2 para que las etiquetas lo esperen.
+
+Un análisis automatizado de páginas públicas el 1 de diciembre de 2026, solicitado a través de QA-lab URL Review. Una instantánea de partida, no un veredicto.
+El informe completo: https://carlosandmunoz.com/qa-review.html?live=u-electricistapanama-com
+
+Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
+
+#Analytics #SoftwareTesting #Automation #QA #Privacy #QAlab</video:description>
+      <video:player_loc>https://www.youtube.com/embed/LyTUZ3W2_os</video:player_loc>
+      <video:publication_date>2026-12-03</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/auto-2026-12-02/10-u-electricistapanama-com-fr.html</loc>
     <lastmod>2026-12-03</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-02/feed/10-u-electricistapanama-com.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/LyTUZ3W2_os/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>electricistapanama.com: 76. La lacune : le consentement.</video:title>
+      <video:description>Chaque page a un titre, et les robots de recherche et de réponses IA peuvent lire la page d’accueil. Mais les balises de suivi se chargent sans outil de consentement dans la page.
+
+La leçon pour chaque équipe : Chargez le suivi uniquement après un choix de consentement, ou utilisez le mode Consentement v2 pour que les balises l'attendent.
+
+Une analyse automatisée des pages publiques le 1 décembre 2026, demandée via QA-lab URL Review. Un instantané de départ, pas un verdict.
+Le rapport complet : https://carlosandmunoz.com/qa-review.html?live=u-electricistapanama-com
+
+Analysez votre propre site : https://carlosandmunoz.com/qa-review.html
+
+#Analytics #SoftwareTesting #Automation #QA #Privacy #QAlab</video:description>
+      <video:player_loc>https://www.youtube.com/embed/LyTUZ3W2_os</video:player_loc>
+      <video:publication_date>2026-12-03</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/auto-2026-12-02/10-u-electricistapanama-com-it.html</loc>
     <lastmod>2026-12-03</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-02/feed/10-u-electricistapanama-com.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/LyTUZ3W2_os/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>electricistapanama.com: 76. Il divario: il consenso.</video:title>
+      <video:description>Ogni pagina ha un titolo, e i crawler di ricerca e delle risposte AI possono leggere la pagina iniziale. Ma i tag di monitoraggio vengono caricati senza uno strumento di consenso nella pagina.
+
+La lezione per ogni team: Carica il monitoraggio solo dopo una scelta di consenso oppure utilizza la modalità di consenso v2 in modo che i tag lo attendano.
+
+Un'analisi automatizzata delle pagine pubbliche il 1 dicembre 2026, richiesta tramite QA-lab URL Review. Uno snapshot di partenza, non un verdetto.
+Il report completo: https://carlosandmunoz.com/qa-review.html?live=u-electricistapanama-com
+
+Analizza il tuo sito: https://carlosandmunoz.com/qa-review.html
+
+#Analytics #SoftwareTesting #Automation #QA #Privacy #QAlab</video:description>
+      <video:player_loc>https://www.youtube.com/embed/LyTUZ3W2_os</video:player_loc>
+      <video:publication_date>2026-12-03</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/auto-2026-12-02/10-u-electricistapanama-com-pt.html</loc>
     <lastmod>2026-12-03</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-02/feed/10-u-electricistapanama-com.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/LyTUZ3W2_os/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>electricistapanama.com: 76. A lacuna: consentimento.</video:title>
+      <video:description>Toda página tem título, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas as tags de rastreamento são carregadas sem nenhuma ferramenta de consentimento na página.
+
+A lição para toda equipe: Carregue o rastreamento somente após uma escolha de consentimento ou use o Modo de consentimento v2 para que as tags aguardem.
+
+Uma análise automatizada de páginas públicas em 1 dez 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Um retrato inicial, não um veredito.
+O relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-electricistapanama-com
+
+Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
+
+#Analytics #SoftwareTesting #Automation #QA #Privacy #QAlab</video:description>
+      <video:player_loc>https://www.youtube.com/embed/LyTUZ3W2_os</video:player_loc>
+      <video:publication_date>2026-12-03</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/launch-2026-10/es/exports.html</loc>
     <lastmod>2026-12-03</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/launch-2026-10/es/exports-portrait.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/abethornmerciless-ai-resocket-test-architect-ai-driven-visua.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <image:image><image:loc>https://opengraph.githubassets.com/1/AbethornMerciless/ai-resocket-test-architect</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/ai-search-needs-a-total-addressable-market-so-i-built-one-us.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <image:image><image:loc>https://ipullrank.com/wp-content/uploads/2026/11/TAM01.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/be-careful-what-you-prompt-for-the-risks-of-ai-driven-seo-vi.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <image:image><image:loc>https://cdn.searchenginejournal.com/wp-content/uploads/2026/11/ai-letters-featured-595011-1600x840-1.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/boxiboxi-seo-turbo-seo-turbo-for-claude-audit-fix-publish-se.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <image:image><image:loc>https://opengraph.githubassets.com/1/BoxiBoxi/seo-turbo</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-140237-node-tar-readentry-pending-pax-size-reapplic.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-140250-node-tar-symlink-containment-bypass-via-chai.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-140251-node-tar-async-extraction-deadlocks-permanen.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-141527-addressable-regular-expression-denial-of-ser.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-69180-tastyigniter-forged-webhook-payload-leads-to-.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-77132-typo3-cms-backend-exposes-restricted-page-inf.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/deeper-insights-into-your-search-generative-ai-and-property-.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <image:image><image:loc>https://developers.google.com/static/search/blog/images/social-share-blog.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/google-finally-put-ai-clicks-in-search-console-but-don-t-let.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <image:image><image:loc>https://ipullrank.com/wp-content/uploads/2026/07/Frame-1597879968.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/how-to-be-heard-within-the-ai-search-conversation.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <image:image><image:loc>https://developers.google.com/static/search/blog/images/social-share-blog.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/how-to-build-a-topic-cannibalization-checker-with-claude-moz.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <image:image><image:loc>https://moz.com/images/blog/Blog-OG-images/OG-image-How-to-Build-a-Keyword-Cannibalization-Checker-with-Claude-and-Moz-API-CM-3128.png?w=2400&amp;h=1256&amp;auto=compress%2Cformat&amp;fit=crop&amp;dm=1795439155&amp;s=d493ab63f6e261578775392c5a900838</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/i-renamed-one-button-5-of-9-playwright-locators-broke.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <image:image><image:loc>https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fbygcwir80yz5nufppboy.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/jetoctopus-mcp-gives-ai-what-no-prompt-can-your-real-seo-dat.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <image:image><image:loc>https://cdn.searchenginejournal.com/wp-content/uploads/2026/11/jetoctopus-featured-news-v2-muted-dark-sej.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/keeping-python-desktop-uis-responsive-with-playwright-sync-a.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <image:image><image:loc>https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fwgstwbf2408z5yd3rdyg.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/loophalt-seo-agent-tools-14-ai-seo-agents-free-clickable-seo.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <image:image><image:loc>https://opengraph.githubassets.com/1/loophalt/seo-agent-tools</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/mobile-tabs-part-1-native-apis.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <image:image><image:loc>https://www.tpgi.com/wp-content/uploads/tab1.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/mobile-tabs-part-1-native-apis-2.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <image:image><image:loc>https://www.tpgi.com/wp-content/uploads/tab1.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/mobile-tabs-part-2-react-native.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <image:image><image:loc>https://www.tpgi.com/wp-content/uploads/tab2.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/mobile-tabs-part-3-flutter.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <image:image><image:loc>https://www.tpgi.com/wp-content/uploads/tab3.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/mobile-tabs-part-3-flutter-2.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <image:image><image:loc>https://www.tpgi.com/wp-content/uploads/tab3.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/mocasus-unprompted-art-directed-web-design-engine-anti-slop-.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <image:image><image:loc>https://opengraph.githubassets.com/1/mocasus/unprompted</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/mocking-an-api-you-don-t-own-patching-fetch-xhr-in-the-page-.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <image:image><image:loc>https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fhn109gbu7yg04pbhswni.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/playwright-flaky-tests-in-ci-stop-passed-on-retry-going-gree.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <image:image><image:loc>https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F4df4i9t5b92wmmyhjijh.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/playwright-v1-65-2.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <image:image><image:loc>https://avatars.githubusercontent.com/in/15368?s=60&amp;v=4</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/software-testing-grune-tests-aus-falschen-grunden-sind-schli.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <image:image><image:loc>https://heise.cloudimg.io/v7/_www-heise-de_/imgs/18/5/2/1/0/6/3/7/typische-testfehler-vermeiden-2560x1440-ade3b42090c7f6df.jpeg?height=300&amp;org_if_sml=1&amp;q=75</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/the-panda-style-update-happened-google-called-it-the-novembe.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <image:image><image:loc>https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/google-core-update-530.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/welcome-to-the-ux-speed-museum.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <image:image><image:loc>https://calendar.perfplanet.com/wp-content/uploads/2026/12/sergey.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/welcome-to-the-ux-speed-museum-2.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <image:image><image:loc>https://calendar.perfplanet.com/wp-content/uploads/2026/12/sergey.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/which-parts-of-your-app-deserve-the-most-testing.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <image:image><image:loc>https://storage.ghost.io/c/12/89/12899ca1-4786-4eea-b7e1-9c5268baa48a/content/images/2026/12/which-parts-of-your-app-deserve-the-most-testing-header-1.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/auto-2026-11-18/14-u-affordabledentist-sydney.html</loc>
@@ -5295,31 +6142,127 @@ Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
     <loc>https://carlosandmunoz.com/social/auto-2026-11-20/03-u-arteypasioncafe-com.html</loc>
     <lastmod>2026-11-23</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/03-u-arteypasioncafe-com.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/76tEpj8iwEM/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>arteypasioncafe.com: 75. The gap: framing.</video:title>
+      <video:description>Every external link that was checked answered, and AI answer and search crawlers may read the start page. But other sites can frame the page.
+
+Apply this: Send frame-ancestors 'self' in the CSP, or X-Frame-Options: SAMEORIGIN, so other sites cannot frame your pages.
+
+One automated analysis of public pages on 20 Nov 2026, requested through QA-lab URL Review. A first look, not a judgment.
+Read the complete report: https://carlosandmunoz.com/qa-review.html?live=u-arteypasioncafe-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #CyberSecurity #Vulnerability #QA #Clickjacking #QAlab</video:description>
+      <video:player_loc>https://www.youtube.com/embed/76tEpj8iwEM</video:player_loc>
+      <video:publication_date>2026-11-23</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/auto-2026-11-20/03-u-arteypasioncafe-com-de.html</loc>
     <lastmod>2026-11-23</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/03-u-arteypasioncafe-com.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/76tEpj8iwEM/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>arteypasioncafe.com: 75. Die Lücke: Einbettung.</video:title>
+      <video:description>Jeder überprüfte externe Link wurde beantwortet, und KI-Antwort- und Suchcrawler können die Startseite lesen. Doch andere Websites können die Seite einbetten.
+
+Wenden Sie das an: Senden Sie frame-ancestors 'self' in der CSP oder X-Frame-Options: SAMEORIGIN, damit andere Websites Ihre Seiten nicht einbetten können.
+
+Eine automatisierte Analyse öffentlicher Seiten am 20 November 2026, angefordert durch QA-lab URL Review. Ein erster Blick, kein Urteil.
+Sehen Sie den vollständigen Bericht: https://carlosandmunoz.com/qa-review.html?live=u-arteypasioncafe-com
+
+Prüfen Sie Ihre eigene Website: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #CyberSecurity #Vulnerability #QA #Clickjacking #QAlab</video:description>
+      <video:player_loc>https://www.youtube.com/embed/76tEpj8iwEM</video:player_loc>
+      <video:publication_date>2026-11-23</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/auto-2026-11-20/03-u-arteypasioncafe-com-es.html</loc>
     <lastmod>2026-11-23</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/03-u-arteypasioncafe-com.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/76tEpj8iwEM/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>arteypasioncafe.com: 75. El punto débil: enmarcado.</video:title>
+      <video:description>Todos los enlaces externos que se verificaron respondieron, y los rastreadores de búsqueda y respuestas de IA pueden leer la página de inicio. Pero otros sitios pueden enmarcar la página.
+
+Aplica esto: Envía frame-ancestors 'self' en la CSP, o X-Frame-Options: SAMEORIGIN, así que otros sitios no pueden enmarcar tus páginas.
+
+Un análisis automatizado de páginas públicas el 20 de noviembre de 2026, solicitado a través de QA-lab URL Review. Una primera mirada, no un juicio.
+Consulta el informe completo: https://carlosandmunoz.com/qa-review.html?live=u-arteypasioncafe-com
+
+Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #CyberSecurity #Vulnerability #QA #Clickjacking #QAlab</video:description>
+      <video:player_loc>https://www.youtube.com/embed/76tEpj8iwEM</video:player_loc>
+      <video:publication_date>2026-11-23</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/auto-2026-11-20/03-u-arteypasioncafe-com-fr.html</loc>
     <lastmod>2026-11-23</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/03-u-arteypasioncafe-com.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/76tEpj8iwEM/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>arteypasioncafe.com: 75. Le point faible : l’intégration en iframe.</video:title>
+      <video:description>Chaque lien externe qui a été vérifié a répondu, et les robots de réponse et de recherche IA peuvent lire la page de démarrage. Mais d’autres sites peuvent intégrer la page en iframe.
+
+Appliquez ceci : Envoyez frame-ancestors 'self' dans la CSP, ou X-Frame-Options: SAMEORIGIN, pour que d’autres sites ne puissent pas intégrer vos pages en iframe.
+
+Une analyse automatisée des pages publiques le 20 novembre 2026, demandée via QA-lab URL Review. Un premier regard, pas un jugement.
+Consultez le rapport complet : https://carlosandmunoz.com/qa-review.html?live=u-arteypasioncafe-com
+
+Analysez votre propre site : https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #CyberSecurity #Vulnerability #QA #Clickjacking #QAlab</video:description>
+      <video:player_loc>https://www.youtube.com/embed/76tEpj8iwEM</video:player_loc>
+      <video:publication_date>2026-11-23</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/auto-2026-11-20/03-u-arteypasioncafe-com-it.html</loc>
     <lastmod>2026-11-23</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/03-u-arteypasioncafe-com.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/76tEpj8iwEM/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>arteypasioncafe.com: 75. La lacuna: i frame.</video:title>
+      <video:description>Ogni collegamento esterno che è stato controllato ha risposto e la risposta dell'IA e i crawler di ricerca possono leggere la pagina iniziale. Ma altri siti possono mettere la pagina in un frame.
+
+Applica questo: Invia frame-ancestors 'self' nella CSP, o X-Frame-Options: SAMEORIGIN, così altri siti non possono mettere le tue pagine in un frame.
+
+Un'analisi automatizzata delle pagine pubbliche il 20 novembre 2026, richiesta tramite QA-lab URL Review. Uno sguardo iniziale, non un giudizio.
+Consulta il report completo: https://carlosandmunoz.com/qa-review.html?live=u-arteypasioncafe-com
+
+Analizza il tuo sito: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #CyberSecurity #Vulnerability #QA #Clickjacking #QAlab</video:description>
+      <video:player_loc>https://www.youtube.com/embed/76tEpj8iwEM</video:player_loc>
+      <video:publication_date>2026-11-23</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/auto-2026-11-20/03-u-arteypasioncafe-com-pt.html</loc>
     <lastmod>2026-11-23</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/03-u-arteypasioncafe-com.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/76tEpj8iwEM/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>arteypasioncafe.com: 75. A lacuna: frames.</video:title>
+      <video:description>Cada link externo verificado foi respondido e os rastreadores de resposta e pesquisa da IA ​​​​podem ler a página inicial. Mas outros sites podem colocar a página em frame.
+
+Aplique isto: Envie frame-ancestors 'self' no CSP, ou X-Frame-Options: SAMEORIGIN, para que outros sites não possam colocar suas páginas em frame.
+
+Uma análise automatizada de páginas públicas em 20 novembro 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Um primeiro olhar, não um julgamento.
+Consulte o relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-arteypasioncafe-com
+
+Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #CyberSecurity #Vulnerability #QA #Clickjacking #QAlab</video:description>
+      <video:player_loc>https://www.youtube.com/embed/76tEpj8iwEM</video:player_loc>
+      <video:publication_date>2026-11-23</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/auto-2026-11-21/02-u-juxia-com.html</loc>
@@ -25206,31 +26149,127 @@ Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
     <loc>https://carlosandmunoz.com/social/auto-2026-10-27/04-u-samsung-com.html</loc>
     <lastmod>2026-10-31</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-10-27/feed/04-u-samsung-com.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/EYZoTiIT944/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>samsung.com: 68. The gap: ARIA roles.</video:title>
+      <video:description>Every page has a title, and AI answer and search crawlers may read the start page. But certain ARIA roles must be contained by particular parents.
+
+The lesson for every team: Use native HTML elements first. When you use ARIA roles, nest them the way the role requires.
+
+One automated analysis of public pages on 21 Oct 2026, requested through QA-lab URL Review. A starting point, not a verdict.
+The full report: https://carlosandmunoz.com/qa-review.html?live=u-samsung-com&amp;utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=requested-reviews&amp;utm_content=u-samsung-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #DevOps #Automation #QA #ARIA #QAlab</video:description>
+      <video:player_loc>https://www.youtube.com/embed/EYZoTiIT944</video:player_loc>
+      <video:publication_date>2026-10-31</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/auto-2026-10-27/04-u-samsung-com-de.html</loc>
     <lastmod>2026-10-31</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-10-27/feed/04-u-samsung-com.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/EYZoTiIT944/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>samsung.com: 68. Die Lücke: ARIA-Rollen.</video:title>
+      <video:description>Jede Seite hat einen Titel, und KI-Antwort- und Such-Crawler dürfen die Startseite lesen. Doch bestimmte ARIA-Rollen müssen in bestimmten Elternelementen stehen.
+
+Die Lektion für jedes Team: Verwenden Sie zunächst native HTML-Elemente. Wenn Sie ARIA-Rollen verwenden, verschachteln Sie diese so, wie es die Rolle erfordert.
+
+Eine automatisierte Analyse öffentlicher Seiten am 21. Okt. 2026, angefordert über QA-lab URL Review. Ein Ausgangspunkt, kein Urteil.
+Der vollständige Bericht: https://carlosandmunoz.com/qa-review.html?live=u-samsung-com&amp;utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=requested-reviews&amp;utm_content=u-samsung-com
+
+Prüfen Sie Ihre eigene Website: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #DevOps #Automation #QA #ARIA #QAlab</video:description>
+      <video:player_loc>https://www.youtube.com/embed/EYZoTiIT944</video:player_loc>
+      <video:publication_date>2026-10-31</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/auto-2026-10-27/04-u-samsung-com-es.html</loc>
     <lastmod>2026-10-31</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-10-27/feed/04-u-samsung-com.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/EYZoTiIT944/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>samsung.com: 68. El punto débil: Roles ARIA.</video:title>
+      <video:description>Cada página tiene título, y los rastreadores de búsqueda y de respuestas con IA pueden leer la página de inicio. Pero ciertos roles ARIA deben estar contenidos en padres concretos.
+
+La lección para cualquier equipo: Utilice primero elementos HTML nativos. Cuando utilice roles ARIA, anídelos de la manera que lo requiera el rol.
+
+Un análisis automatizado de páginas públicas el 21 oct. 2026, solicitado a través de QA-lab URL Review. Un punto de partida, no un veredicto.
+El informe completo: https://carlosandmunoz.com/qa-review.html?live=u-samsung-com&amp;utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=requested-reviews&amp;utm_content=u-samsung-com
+
+Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #DevOps #Automation #QA #ARIA #QAlab</video:description>
+      <video:player_loc>https://www.youtube.com/embed/EYZoTiIT944</video:player_loc>
+      <video:publication_date>2026-10-31</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/auto-2026-10-27/04-u-samsung-com-fr.html</loc>
     <lastmod>2026-10-31</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-10-27/feed/04-u-samsung-com.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/EYZoTiIT944/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>samsung.com: 68. Le point faible : Rôles ARIA.</video:title>
+      <video:description>Chaque page a un titre, et les robots de recherche et de réponses IA peuvent lire la page d’accueil. Mais certains rôles ARIA doivent être contenus dans des parents précis.
+
+La leçon pour chaque équipe : Utilisez d'abord les éléments HTML natifs. Lorsque vous utilisez des rôles ARIA, imbriquez-les comme le rôle l'exige.
+
+Une analyse automatisée des pages publiques, le 21 oct. 2026, demandée via QA-lab URL Review. Un point de départ, pas un verdict.
+Le rapport complet : https://carlosandmunoz.com/qa-review.html?live=u-samsung-com&amp;utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=requested-reviews&amp;utm_content=u-samsung-com
+
+Analysez votre propre site : https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #DevOps #Automation #QA #ARIA #QAlab</video:description>
+      <video:player_loc>https://www.youtube.com/embed/EYZoTiIT944</video:player_loc>
+      <video:publication_date>2026-10-31</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/auto-2026-10-27/04-u-samsung-com-it.html</loc>
     <lastmod>2026-10-31</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-10-27/feed/04-u-samsung-com.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/EYZoTiIT944/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>samsung.com: 68. La lacuna: Ruoli dell'ARIA.</video:title>
+      <video:description>Ogni pagina ha un titolo, e i crawler di ricerca e delle risposte AI possono leggere la pagina iniziale. Ma alcuni ruoli ARIA devono stare dentro genitori specifici.
+
+La lezione per ogni team: Utilizza prima gli elementi HTML nativi. Quando utilizzi i ruoli ARIA, nidificali nel modo richiesto dal ruolo.
+
+Un’analisi automatica di pagine pubbliche: 21 ott. 2026, richiesta tramite QA-lab URL Review. Un punto di partenza, non un verdetto.
+Il report completo: https://carlosandmunoz.com/qa-review.html?live=u-samsung-com&amp;utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=requested-reviews&amp;utm_content=u-samsung-com
+
+Analizza il tuo sito: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #DevOps #Automation #QA #ARIA #QAlab</video:description>
+      <video:player_loc>https://www.youtube.com/embed/EYZoTiIT944</video:player_loc>
+      <video:publication_date>2026-10-31</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/auto-2026-10-27/04-u-samsung-com-pt.html</loc>
     <lastmod>2026-10-31</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-10-27/feed/04-u-samsung-com.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/EYZoTiIT944/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>samsung.com: 68. A lacuna: Funções ARIA.</video:title>
+      <video:description>Toda página tem título, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas certos papéis ARIA precisam estar contidos em elementos pais específicos.
+
+A lição para toda equipe: Use elementos HTML nativos primeiro. Ao usar funções ARIA, aninhe-as da maneira exigida pela função.
+
+Uma análise automatizada de páginas públicas em 21 out. 2026, solicitada pelo QA-lab URL Review. Um ponto de partida, não um veredito.
+O relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-samsung-com&amp;utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=requested-reviews&amp;utm_content=u-samsung-com
+
+Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #DevOps #Automation #QA #ARIA #QAlab</video:description>
+      <video:player_loc>https://www.youtube.com/embed/EYZoTiIT944</video:player_loc>
+      <video:publication_date>2026-10-31</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/compare-2026-11/06-quiz-govuk-usagov.html</loc>
