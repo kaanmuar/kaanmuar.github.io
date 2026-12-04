@@ -37,7 +37,11 @@ async function metaFromDb(db) {
 async function recentMetaRuns(db, limit) {
 	if (!db) return [];
 	try {
-		const snap = await db.collection('engagement_meta_runs').orderBy('at', 'desc').limit(limit || 6).get();
+		const snap = await db
+			.collection('engagement_meta_runs')
+			.orderBy('at', 'desc')
+			.limit(limit || 6)
+			.get();
 		return snap.docs.map((d) => {
 			const row = d.data();
 			return {
@@ -219,14 +223,15 @@ async function source(ctx) {
 			at: (agency && agency.scout && agency.scout.at) || (agency && agency.at) || '',
 			ok: !!(agency && agency.scout),
 			status: agency && agency.scout ? 'ok' : 'stale',
-			note: agency && agency.campaign
-				? 'buy-click ' +
-					(agency.campaign.statusLabel || agency.campaign.status || '') +
-					' · sent ' +
-					(agency.campaign.sent || 0) +
-					' · replies ' +
-					(agency.campaign.replies || 0)
-				: '',
+			note:
+				agency && agency.campaign
+					? 'buy-click ' +
+						(agency.campaign.statusLabel || agency.campaign.status || '') +
+						' · sent ' +
+						(agency.campaign.sent || 0) +
+						' · replies ' +
+						(agency.campaign.replies || 0)
+					: '',
 		},
 	];
 

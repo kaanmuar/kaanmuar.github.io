@@ -55,8 +55,7 @@ function parseName(name) {
 	const raw = String(name || '').trim();
 	const m = /^(W\d+)\s+([A-Z])-([a-z]{2})\s+(\S.*)$/.exec(raw);
 	if (m) return { week: m[1], sequence: m[2], lang: m[3], region: m[4] };
-	if (/^Agency buy-click/i.test(raw))
-		return { week: 'Agency', sequence: 'Agency', lang: 'multi', region: 'Worldwide' };
+	if (/^Agency buy-click/i.test(raw)) return { week: 'Agency', sequence: 'Agency', lang: 'multi', region: 'Worldwide' };
 	return { week: '', sequence: '', lang: '', region: '' };
 }
 
@@ -466,7 +465,11 @@ async function campaignList(ctx) {
 const AGENCY_CAMPAIGN = 'Agency buy-click HTML';
 
 async function agencyOutreach(ctx) {
-	const sync = await ctx.db.collection('jarvis_settings').doc('marketing_sync').get().catch(() => null);
+	const sync = await ctx.db
+		.collection('jarvis_settings')
+		.doc('marketing_sync')
+		.get()
+		.catch(() => null);
 	const fromSync = sync && sync.exists && sync.data() && sync.data().agency ? sync.data().agency : null;
 	let campaign = null;
 	try {

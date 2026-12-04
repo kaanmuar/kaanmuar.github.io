@@ -5699,7 +5699,11 @@ export function mountJarvis({
 					{ label: 'Replies', value: agCamp ? agCamp.replies : '—', alert: !!(agCamp && agCamp.replies) },
 					{ label: 'Bounced', value: agCamp ? agCamp.bounced : '—', alert: !!(agCamp && agCamp.bounced) },
 					{ label: 'Sheet contacted', value: agSheet ? agSheet.contacted_instantly : '—' },
-					{ label: 'Contact issues', value: agSheet ? agSheet.contact_issue : '—', alert: !!(agSheet && agSheet.contact_issue) },
+					{
+						label: 'Contact issues',
+						value: agSheet ? agSheet.contact_issue : '—',
+						alert: !!(agSheet && agSheet.contact_issue),
+					},
 					{ label: 'No email (manual)', value: agSheet ? agSheet.no_email : '—' },
 					{ label: 'Scout rows', value: agScout ? agScout.masterRows : '—' },
 				]) +
