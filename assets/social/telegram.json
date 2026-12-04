@@ -254,6 +254,17 @@
     "checked": "2026-11-30T23:49:00.719Z"
    }
   ],
+  "auto-2026-10-27/04-u-samsung-com": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "193",
+    "at": "2026-12-04T02:12:48.839Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/193",
+    "checked": "2026-12-04T02:12:54.255Z"
+   }
+  ],
   "auto-2026-11-03/02-u-iteso-mx": [
    {
     "channel": "telegram",
@@ -802,6 +813,28 @@
     "result": "sent",
     "url": "https://t.me/qalab_live/187",
     "checked": "2026-12-03T23:24:16.352Z"
+   }
+  ],
+  "auto-2026-12-02/02-u-electricista24-uy": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "190",
+    "at": "2026-12-04T02:12:32.546Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/190",
+    "checked": "2026-12-04T02:12:38.511Z"
+   }
+  ],
+  "auto-2026-12-02/04-u-electricistaautorizadoporute-com-uy": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "191",
+    "at": "2026-12-04T02:12:38.511Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/191",
+    "checked": "2026-12-04T02:12:43.748Z"
    }
   ],
   "compare-2026-11/11-cities": [
@@ -1650,6 +1683,17 @@
     "result": "sent",
     "url": "https://t.me/qalab_live/179",
     "checked": "2026-11-30T23:48:56.659Z"
+   }
+  ],
+  "runs-100/26-stripedocs": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "192",
+    "at": "2026-12-04T02:12:43.748Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/192",
+    "checked": "2026-12-04T02:12:48.839Z"
    }
   ],
   "runs-2026-10/01-govuk": [
