@@ -4257,7 +4257,7 @@ export function mountJarvis({
 			body +
 				`<div class="jv-actions"><button type="button" class="jv-btn" data-act="social-post-now"${S.pending['social-post-now'] ? ' disabled' : ''}>Post now</button></div>`,
 			{
-				note: 'Post now runs the Buffer queue (the batches a spent daily limit held back) and the Facebook Page queue instead of waiting for their nightly slots. Auto Live Report posts also render a 4-slide carousel and a LinkedIn document PDF (Buffer attaches document/{slug}.pdf when present; Instagram prefers the four stills). The Reddit app run is shown only: the app posts each batch in r/QALabLiveReports on its own daily task. Growth (#3475): keep hashtag caps (IG 5 / LI 6 / X 2); put UTMs in the first comment where the network supports it; refuse a parallel Telegram /scan bot and 7s mute gauge loops; next carousel work is Slide 3 with case id + Playwright + DOM crop. Telegram open-social (#3004/#4564): on failed to get HTTP URL content the runner uploads video/cover/photo bytes; ledger-failed posts get one more day past the 12h miss window, then bump the slot or clear the failure and re-run --network telegram --batch <name>.',
+				note: 'Post now runs the Buffer queue (the batches a spent daily limit held back) and the Facebook Page queue instead of waiting for their nightly slots. Auto Live Report posts also render a 4-slide carousel and a LinkedIn document PDF on the batch GitHub Release ({slug}.pdf — never Pages /document/ after #4643; Buffer media scout #4681 remedia’s stranded docs every 6h; queue falls back to the feed JPG when the PDF is missing). Instagram prefers the four stills. The Reddit app run is shown only: the app posts each batch in r/QALabLiveReports on its own daily task. Growth (#3475): keep hashtag caps (IG 5 / LI 6 / X 2); put UTMs in the first comment where the network supports it; refuse a parallel Telegram /scan bot and 7s mute gauge loops; next carousel work is Slide 3 with case id + Playwright + DOM crop. Telegram open-social (#3004/#4564): on failed to get HTTP URL content the runner uploads video/cover/photo bytes; ledger-failed posts get one more day past the 12h miss window, then bump the slot or clear the failure and re-run --network telegram --batch <name>.',
 			}
 		);
 	}
@@ -8158,6 +8158,8 @@ export function mountJarvis({
 			engagement: 'Engagement',
 			'field-sweep': 'Field sweep',
 			trending: 'Trending',
+			hound: 'Hound',
+			'buffer-media': 'Buffer media',
 		};
 		const qCard = (q) => {
 			const opts = (q.options || [])
@@ -8223,6 +8225,21 @@ export function mountJarvis({
 						(byScout.trending.runs ? ' · ' + fmt(byScout.trending.runs) + ' runs' : ''),
 					scoutBody(byScout.trending),
 					{ wide: true, data: [byScout.trending] }
+				),
+			byScout.hound &&
+				panel(
+					'learn-hound',
+					(SCOUT_LABEL.hound || 'hound') + (byScout.hound.runs ? ' · ' + fmt(byScout.hound.runs) + ' runs' : ''),
+					scoutBody(byScout.hound),
+					{ wide: true, data: [byScout.hound] }
+				),
+			byScout['buffer-media'] &&
+				panel(
+					'learn-buffer-media',
+					(SCOUT_LABEL['buffer-media'] || 'buffer-media') +
+						(byScout['buffer-media'].runs ? ' · ' + fmt(byScout['buffer-media'].runs) + ' runs' : ''),
+					scoutBody(byScout['buffer-media']),
+					{ wide: true, data: [byScout['buffer-media']] }
 				),
 		]
 			.filter(Boolean)
@@ -8361,7 +8378,7 @@ export function mountJarvis({
 		if (!scouts.length && !open.length)
 			return (
 				statsKpis +
-				`<div class="jv-grid">${briefPanel('learn')}${panel('learn-empty', 'Learn', '<p class="jv-empty">No scout has learned yet. After the next tool, engagement, field-sweep or trending run, lessons and questions land here (Firestore, private).</p>', { wide: true })}${chartPanels}${guidesExtra}</div>`
+				`<div class="jv-grid">${briefPanel('learn')}${panel('learn-empty', 'Learn', '<p class="jv-empty">No scout has learned yet. After the next tool, engagement, field-sweep, trending, hound or buffer-media run, lessons and questions land here (Firestore, private).</p>', { wide: true })}${chartPanels}${guidesExtra}</div>`
 			);
 		return (
 			statsKpis +
@@ -8372,7 +8389,7 @@ export function mountJarvis({
             ${chartPanels}
             ${scoutPanels}
             ${guidesExtra}
-        </div><p class="jv-note">Learning is for you and the scouts only — never public hub posts or tool-scout draft PR bodies. Cadence: tool 7d · engagement 2d · field-sweep & trending 3d. Charts (#4240) read the same private Firestore state.</p>`
+        </div><p class="jv-note">Learning is for you and the scouts only — never public hub posts or tool-scout draft PR bodies. Cadence: tool 7d · engagement 2d · field-sweep & trending 3d · hound 2d · buffer-media 1d. Charts (#4240) read the same private Firestore state.</p>`
 		);
 	}
 

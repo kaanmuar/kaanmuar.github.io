@@ -1370,4 +1370,6 @@ module.exports = {
 	sentLinkedInDocuments,
 	clearSentLinkedIn,
 	withLiveAssets,
+	bufferPosts,
+	takenBy,
 };
