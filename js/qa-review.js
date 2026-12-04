@@ -1741,6 +1741,7 @@
 		pass: cc.verdict('pass'),
 		person: cc.verdict('person'),
 	};
+	const historyKit = window.QAReviewHistory;
 	const AREA_NOTE = {};
 	['SEO', 'GEO', 'Analytics', 'Security', 'Accessibility', 'Performance'].forEach((name) => {
 		AREA_NOTE[name] = cc.areaNote(name);
@@ -2101,12 +2102,40 @@
 			});
 	}
 
+	function historyAreaChips(model) {
+		if (!model || !model.areas.length) return '';
+		return (
+			'<p class="history-areas"><span class="meta-line">' +
+			esc(rc.t('historyAreas')) +
+			'</span>' +
+			model.areas
+				.map(
+					(row) =>
+						'<span class="history-area ' +
+						row.tone +
+						'"><span>' +
+						esc(cc.area(row.name)) +
+						'</span> <b>' +
+						row.before +
+						' → ' +
+						row.now +
+						'</b> <span class="delta ' +
+						(row.tone === 'flat' ? '' : row.tone) +
+						'">' +
+						esc(historyKit.signed(row.delta)) +
+						'</span></span>'
+				)
+				.join('') +
+			'</p>'
+		);
+	}
+
 	function historyBlock(history) {
-		if (!history) return '';
+		const model = historyKit.summarize(history);
+		if (!model) return '';
 		const when = history.previousAt
 			? new Date(history.previousAt).toLocaleDateString(rc.lang)
 			: rc.t('historyLastReview');
-		const change = history.now - history.before;
 		const list = (rows, more) =>
 			rows.length
 				? '<ul>' +
@@ -2121,23 +2150,23 @@
 			'<div class="history"><p><strong>' +
 			esc(rc.t('historySince', { date: when })) +
 			'</strong> ' +
-			esc(rc.t('historyScore', { before: history.before, now: history.now })) +
+			esc(rc.t('historyScore', { before: model.before, now: model.now })) +
 			' <span class="delta ' +
-			(change > 0 ? 'up' : change < 0 ? 'down' : '') +
+			(model.tone === 'flat' ? '' : model.tone) +
 			'">' +
-			(change > 0 ? '+' : '') +
-			change +
+			esc(historyKit.signed(model.delta)) +
 			'</span>. ' +
-			esc(rc.t('historyCounts', { fixed: history.fixedCount, fresh: history.freshCount, still: history.still })) +
+			esc(rc.t('historyCounts', { fixed: model.fixed, fresh: model.fresh, still: model.still })) +
 			'</p>' +
+			historyAreaChips(model) +
 			'<div class="exec-cols history-cols"><div><h3>' +
 			esc(rc.t('historyFixedTitle')) +
 			'</h3>' +
-			list(history.fixed || [], history.fixedCount || 0) +
+			list(history.fixed || [], model.fixed) +
 			'</div><div><h3>' +
 			esc(rc.t('historyNewTitle')) +
 			'</h3>' +
-			list(history.fresh || [], history.freshCount || 0) +
+			list(history.fresh || [], model.fresh) +
 			'</div></div></div>'
 		);
 	}
