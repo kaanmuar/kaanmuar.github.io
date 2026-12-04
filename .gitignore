@@ -109,3 +109,4 @@ presentation/*.pptx
 # GeoIP and heartbeat Workers (#4031, #4032): cf build output and the cached account id
 .cloudflare/
 workers/uptime-check/.cloudflare/
+tmp/

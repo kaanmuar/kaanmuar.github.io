@@ -4473,6 +4473,58 @@
 			});
 	}
 
+	// The few findings to fix first, in plain words with the ways to get each one fixed (#4696).
+	function paintFixQueue(ins) {
+		const node = slot('fix-queue');
+		const ff = window.QAReviewFixFirst;
+		if (!node || !ff) return;
+		const lang = String(document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
+		const words = ff.book(lang);
+		const findings = ins.findings || [];
+		const top = ff.queue(findings);
+		if (!top.length) {
+			node.innerHTML = '<p class="muted">' + esc(rc.t('fixNone')) + '</p>';
+			return;
+		}
+		const rest = ff.openCount(findings) - top.length;
+		const fix = window.QAReviewFix;
+		node.innerHTML =
+			'<p class="muted" data-note>' +
+			esc(ff.fill(words.lede, { n: top.length })) +
+			'</p><ol class="fix-list fix-queue-list">' +
+			top
+				.map(
+					(item, index) =>
+						'<li data-queue-id="' +
+						esc(item.id) +
+						'"><span class="fix-rank">' +
+						(index + 1) +
+						'</span><div>' +
+						verdictBadge(item.verdict, item.severity) +
+						'<span class="badge">' +
+						areaFace(item.area) +
+						esc(cc.area(item.area)) +
+						'</span><strong>' +
+						esc(said(item, 'title')) +
+						'</strong><p class="fix-queue-why"><span class="fix-queue-label">' +
+						esc(words.why) +
+						'</span> ' +
+						esc(ff.impact(item, lang)) +
+						'</p><p class="meta-line">' +
+						esc(ff.effort(item, lang)) +
+						(item.count > 1 ? ' · ' + esc(rc.t('places', { n: item.count })) : '') +
+						'</p>' +
+						'<div class="fix-queue-actions">' +
+						(window.QAReviewAsk && QAReviewAsk.cardLink ? QAReviewAsk.cardLink(item.id) : '') +
+						(fix ? fix.cardLinks(item) : '') +
+						(fix && fix.packageLink ? fix.packageLink(item) : '') +
+						'</div></div></li>'
+				)
+				.join('') +
+			'</ol>' +
+			(rest > 0 ? '<p class="meta-line">' + esc(ff.fill(words.more, { n: rest })) + '</p>' : '');
+	}
+
 	function paintFixFirst(ins, paid) {
 		const top = (ins.findings || []).filter((item) => item.rank).slice(0, slotRoot ? undefined : 10);
 		slot('fix-first').innerHTML = top.length
@@ -6625,6 +6677,7 @@
 		setInsightsVisible(!!ins);
 		if (!ins) return;
 		paintExec(report, ins, paid);
+		paintFixQueue(ins);
 		paintHealth(ins, paid);
 		paintFixFirst(ins, open);
 		paintBrowser(report);
@@ -6637,6 +6690,10 @@
 		paintFindings(ins, open);
 		paintFixKit(ins, paid);
 	}
+
+	document.addEventListener('qa-review-fix-packages', () => {
+		if (!slotRoot && current && current.report && current.report.insights) paintFixQueue(current.report.insights);
+	});
 
 	const folds = [];
 

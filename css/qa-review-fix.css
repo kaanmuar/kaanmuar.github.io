@@ -6,6 +6,14 @@
 .fix-card-link:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
 .fix-card-link[data-fix-request] { color: var(--text); }
 
+/* Fix-first action queue at the top of the report (#4696). */
+.fix-queue-list li > div > strong { display: block; margin-top: 6px; }
+.fix-queue-why { margin: 4px 0 0; font-size: 14px; }
+.fix-queue-label { font-weight: 600; color: var(--muted); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; margin-right: 4px; }
+.fix-queue-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; }
+.fix-queue-actions:empty { display: none; }
+.fix-queue-actions .ask-about, .fix-queue-actions .fix-card-links { margin-top: 0; }
+
 .fix-offer { margin: 28px 0 12px; padding: 22px; border: 1px solid var(--look-edge, var(--line)); border-radius: var(--look-radius, 22px); background: var(--look-card, color-mix(in srgb, var(--card) 92%, transparent)); }
 .fix-offer[hidden] { display: none; }
 .fix-offer h2 { margin: 0 0 6px; }
