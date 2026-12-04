@@ -819,10 +819,10 @@
    {
     "channel": "telegram-story",
     "profile": "Telegram @qalab_live",
-    "at": "2026-12-04T05:29:33.508Z",
+    "at": "2026-12-04T05:38:19.949Z",
     "result": "failed",
     "error": "no feed image media/social-posts/auto-2026-12-02/story/01-u-electricista24-pro.jpg",
-    "checked": "2026-12-04T05:29:33.547Z"
+    "checked": "2026-12-04T05:38:20.010Z"
    },
    {
     "channel": "telegram",
@@ -871,10 +871,10 @@
    {
     "channel": "telegram-story",
     "profile": "Telegram @qalab_live",
-    "at": "2026-12-04T05:29:33.547Z",
+    "at": "2026-12-04T05:38:20.010Z",
     "result": "failed",
     "error": "no feed image media/social-posts/auto-2026-12-02/story/10-u-electricistapanama-com.jpg",
-    "checked": "2026-12-04T05:29:33.547Z"
+    "checked": "2026-12-04T05:38:20.010Z"
    },
    {
     "channel": "telegram",
@@ -1749,10 +1749,10 @@
    {
     "channel": "telegram-story",
     "profile": "Telegram @qalab_live",
-    "at": "2026-12-04T05:29:33.449Z",
+    "at": "2026-12-04T05:38:19.878Z",
     "result": "failed",
     "error": "no feed image media/social-posts/runs-100/story/26-stripedocs.jpg",
-    "checked": "2026-12-04T05:29:33.508Z"
+    "checked": "2026-12-04T05:38:19.949Z"
    },
    {
     "channel": "telegram",
