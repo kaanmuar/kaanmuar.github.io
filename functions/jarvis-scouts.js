@@ -37,7 +37,11 @@ async function metaFromDb(db) {
 async function recentMetaRuns(db, limit) {
 	if (!db) return [];
 	try {
-		const snap = await db.collection('engagement_meta_runs').orderBy('at', 'desc').limit(limit || 6).get();
+		const snap = await db
+			.collection('engagement_meta_runs')
+			.orderBy('at', 'desc')
+			.limit(limit || 6)
+			.get();
 		return snap.docs.map((d) => {
 			const row = d.data();
 			return {
@@ -161,6 +165,13 @@ async function source(ctx) {
 
 	const trending = await trendingStub(ctx.db, needs);
 	const hound = await houndStub(ctx.db, needs);
+	let agency = null;
+	try {
+		const snap = ctx.db ? await ctx.db.collection('jarvis_settings').doc('marketing_sync').get() : null;
+		agency = snap && snap.exists && snap.data() && snap.data().agency ? snap.data().agency : null;
+	} catch (error) {
+		needs.push('agency scout: ' + clean(error));
+	}
 	const runs = await recentMetaRuns(ctx.db, 8);
 	const candidateList = tools && Array.isArray(tools.candidates) ? tools.candidates : [];
 	const toolRows = candidateList.length
@@ -206,6 +217,22 @@ async function source(ctx) {
 			ok: hound.ok !== false,
 			status: hound.ok === false ? 'stale' : 'ok',
 		},
+		{
+			scout: 'agency',
+			label: 'Agency prospect scout',
+			at: (agency && agency.scout && agency.scout.at) || (agency && agency.at) || '',
+			ok: !!(agency && agency.scout),
+			status: agency && agency.scout ? 'ok' : 'stale',
+			note:
+				agency && agency.campaign
+					? 'buy-click ' +
+						(agency.campaign.statusLabel || agency.campaign.status || '') +
+						' · sent ' +
+						(agency.campaign.sent || 0) +
+						' · replies ' +
+						(agency.campaign.replies || 0)
+					: '',
+		},
 	];
 
 	const kpis = [
@@ -213,8 +240,40 @@ async function source(ctx) {
 		{ label: 'Tool PR', value: tools && tools.run ? tools.run.pr : null },
 		{ label: 'Trending drafts', value: trending.drafts },
 		{ label: 'Hound queued', value: hound.queued },
+		{ label: 'Agency rows', value: agency && agency.scout ? agency.scout.masterRows : null },
 		{ label: 'Scout actions', value: RUN_ACTIONS.length },
 	];
+
+	const agencyRows = agency
+		? [
+				{
+					label: 'Master rows',
+					note: String((agency.scout && agency.scout.masterRows) || ''),
+					status: 'ok',
+				},
+				{
+					label: 'Buy-click campaign',
+					note:
+						((agency.campaign && (agency.campaign.statusLabel || agency.campaign.status)) || '—') +
+						' · sent ' +
+						((agency.campaign && agency.campaign.sent) || 0) +
+						' · replies ' +
+						((agency.campaign && agency.campaign.replies) || 0),
+					status: agency.campaign ? 'ok' : 'stale',
+					url: agency.sheetUrl || '',
+				},
+				{
+					label: 'Sheet contact_issue',
+					note: String((agency.sheet && agency.sheet.contact_issue) || 0),
+					status: agency.sheet && agency.sheet.contact_issue ? 'stale' : 'ok',
+				},
+				{
+					label: 'No email (manual)',
+					note: String((agency.sheet && agency.sheet.no_email) || 0),
+					status: 'ok',
+				},
+			]
+		: [];
 
 	return {
 		ok: true,
@@ -244,6 +303,15 @@ async function source(ctx) {
 			link: hound.link || null,
 			summary: hound.link && hound.link.purpose,
 		}),
+		agency: block(agencyRows, {
+			at: (agency && agency.at) || (agency && agency.scout && agency.scout.at) || '',
+			masterRows: agency && agency.scout ? agency.scout.masterRows : 0,
+			campaign: agency && agency.campaign ? agency.campaign : null,
+			sheet: agency && agency.sheet ? agency.sheet : null,
+			summary: agency
+				? 'Agency prospect scout + Instantly buy-click (#4638 / #4656).'
+				: 'No agency-jarvis.json in the last outreach sync yet.',
+		}),
 		handoff: block([]),
 		digest: block(runs, { summary: runs.length ? 'Latest meta scout runs.' : 'No digest yet.' }),
 		runs,
@@ -252,6 +320,7 @@ async function source(ctx) {
 		links: block([
 			{ label: 'Engagement tab', url: ORIGIN + '/admin.html#stats/engagement/1' },
 			{ label: 'Learn tab', url: ORIGIN + '/admin.html#stats/learn/1' },
+			{ label: 'Marketing · agency', url: ORIGIN + '/admin.html#stats/marketing/7' },
 			{ label: 'Tool scout parent', url: 'https://github.com/' + REPO + '/issues/3828' },
 			{ label: 'Trending #3814', url: 'https://github.com/' + REPO + '/issues/3814' },
 			{ label: 'Hound #4581', url: 'https://github.com/' + REPO + '/issues/4581' },

@@ -7,8 +7,9 @@ const SCOUT_LABEL = {
 	engagement: 'Engagement',
 	'field-sweep': 'Field sweep',
 	trending: 'Trending',
+	agency: 'Agency prospects',
 };
-const CADENCE = { tool: 7, engagement: 2, 'field-sweep': 3, trending: 3 };
+const CADENCE = { tool: 7, engagement: 2, 'field-sweep': 3, trending: 3, agency: 1 };
 const rowsOf = (block) => (block && Array.isArray(block.rows) ? block.rows : Array.isArray(block) ? block : []);
 
 export function view(ctx) {
@@ -39,7 +40,9 @@ export function view(ctx) {
 		const days = Math.round((cadence[s.scout] || CADENCE[s.scout] * 86400000 || 0) / 86400000) || CADENCE[s.scout] || 0;
 		const lessons = (s.lessons || []).map((l) => `<li>${esc(typeof l === 'string' ? l : l.text || '')}</li>`).join('');
 		const odds = (s.odds || [])
-			.map((o) => `<li><span class="jv-chip">${Math.round((o.p || 0) * 100)}%</span> ${esc(o.claim || o.id || '')}</li>`)
+			.map(
+				(o) => `<li><span class="jv-chip">${Math.round((o.p || 0) * 100)}%</span> ${esc(o.claim || o.id || '')}</li>`
+			)
 			.join('');
 		return `<p class="jv-note">Private · ask every ${fmt(days)} day${days === 1 ? '' : 's'} · updated ${esc(when(s.at) || '—')}</p>
             ${lessons ? `<h4>Lessons</h4><ul>${lessons}</ul>` : ''}
@@ -50,12 +53,26 @@ export function view(ctx) {
 	const byScout = Object.fromEntries(scouts.map((s) => [s.scout, s]));
 
 	const head = kpis([
-		{ label: 'Open asks', value: tot.open != null ? tot.open : learn && (learn.waiting || open.length), alert: open.length > 0 },
+		{
+			label: 'Open asks',
+			value: tot.open != null ? tot.open : learn && (learn.waiting || open.length),
+			alert: open.length > 0,
+		},
 		{ label: 'Scouts', value: tot.scouts != null ? tot.scouts : scouts.length },
 		{ label: 'Learn runs', value: tot.runs || 0 },
-		{ label: 'Engagement waiting', value: engagement ? engagement.waiting && engagement.waiting.length : '—', alert: engagement && engagement.waiting && engagement.waiting.length > 0 },
-		{ label: 'Scout jobs ok', value: health && health.jobs ? health.jobs.filter((j) => j.ok).length + '/' + health.jobs.length : '—' },
-		{ label: 'Updated', value: learn && learn.at ? when(learn.at) : scoutsSnap && scoutsSnap.at ? when(scoutsSnap.at) : '—' },
+		{
+			label: 'Engagement waiting',
+			value: engagement ? engagement.waiting && engagement.waiting.length : '—',
+			alert: engagement && engagement.waiting && engagement.waiting.length > 0,
+		},
+		{
+			label: 'Scout jobs ok',
+			value: health && health.jobs ? health.jobs.filter((j) => j.ok).length + '/' + health.jobs.length : '—',
+		},
+		{
+			label: 'Updated',
+			value: learn && learn.at ? when(learn.at) : scoutsSnap && scoutsSnap.at ? when(scoutsSnap.at) : '—',
+		},
 	]);
 
 	const healthRows = rowsOf(scoutsSnap && scoutsSnap.health);
@@ -65,7 +82,11 @@ export function view(ctx) {
 					[
 						['Scout', (r) => esc(SCOUT_LABEL[r.scout] || r.scout || r.label)],
 						['Last run', (r) => esc(when(r.at))],
-						['Status', (r) => `<span class="jv-chip ${r.ok === false ? 'c-slow' : 'c-fast'}">${esc(r.ok === false ? 'stale' : 'ok')}</span>`],
+						[
+							'Status',
+							(r) =>
+								`<span class="jv-chip ${r.ok === false ? 'c-slow' : 'c-fast'}">${esc(r.ok === false ? 'stale' : 'ok')}</span>`,
+						],
 					],
 					healthRows,
 					'No scout health rows.'
@@ -86,18 +107,44 @@ export function view(ctx) {
 		? kpis([
 				{ label: 'Paused', value: engagement.paused ? 'yes' : 'no', alert: engagement.paused },
 				{ label: 'Live', value: engagement.live ? 'yes' : 'dry run' },
-				{ label: 'Waiting replies', value: (engagement.waiting || []).length, alert: (engagement.waiting || []).length > 0 },
+				{
+					label: 'Waiting replies',
+					value: (engagement.waiting || []).length,
+					alert: (engagement.waiting || []).length > 0,
+				},
 				{ label: 'Last scout', value: engagement.runs && engagement.runs.length ? when(engagement.runs[0].at) : '—' },
-			]) + `<div class="jv-actions"><button type="button" class="jv-btn" data-go="engagement">Open Engagement</button><button type="button" class="jv-btn" data-run="engagementScout">Run engagement scout</button></div>`
+			]) +
+			`<div class="jv-actions"><button type="button" class="jv-btn" data-go="engagement">Open Engagement</button><button type="button" class="jv-btn" data-run="engagementScout">Run engagement scout</button></div>`
 		: waiting('engagement', 'Reading engagement scout…');
 
-	const toolsBody = byScout.tool
-		? scoutBody(byScout.tool)
-		: waiting('scout-learn', 'Reading tool scout lessons…');
+	const toolsBody = byScout.tool ? scoutBody(byScout.tool) : waiting('scout-learn', 'Reading tool scout lessons…');
 
 	const trendingBody = byScout.trending
 		? scoutBody(byScout.trending)
 		: `<p class="jv-empty">Trending scout has not learned yet (#3814 drafts).</p>`;
+
+	const agencyBlock = scoutsSnap && scoutsSnap.agency;
+	const agencyRows = rowsOf(agencyBlock);
+	const agencyBody =
+		agencyBlock && (agencyRows.length || agencyBlock.summary)
+			? (agencyBlock.summary ? `<p class="jv-note">${esc(agencyBlock.summary)}</p>` : '') +
+				(agencyRows.length
+					? table(
+							[
+								['Item', (r) => esc(r.label)],
+								['Detail', (r) => esc(r.note || '')],
+								[
+									'Status',
+									(r) =>
+										`<span class="jv-chip ${r.status === 'stale' ? 'c-slow' : 'c-fast'}">${esc(r.status || 'ok')}</span>`,
+								],
+							],
+							agencyRows,
+							'No agency scout rows.'
+						)
+					: '') +
+				`<div class="jv-actions"><button type="button" class="jv-btn" data-go="marketing">Open Marketing · agency</button></div>`
+			: `<p class="jv-empty">Agency prospect scout appears after outreach sync uploads agency-jarvis.json (#4659).</p>`;
 
 	const handoffBody = open.length
 		? `<ul class="jv-learn-qs">${open.map(qCard).join('')}</ul>`
@@ -150,17 +197,20 @@ export function view(ctx) {
         ${panel('scouts-health', 'Scout health', healthBody, { wide: true, data: healthRows })}
         ${panel('scouts-engagement', 'Engagement scout', engagementBody, { wide: true })}
         ${panel(
-			'scouts-tools',
-			(SCOUT_LABEL.tool || 'tool') + (byScout.tool && byScout.tool.runs ? ' · ' + fmt(byScout.tool.runs) + ' runs' : ''),
-			toolsBody,
-			{ wide: true, data: byScout.tool ? [byScout.tool] : [] }
-		)}
+					'scouts-tools',
+					(SCOUT_LABEL.tool || 'tool') +
+						(byScout.tool && byScout.tool.runs ? ' · ' + fmt(byScout.tool.runs) + ' runs' : ''),
+					toolsBody,
+					{ wide: true, data: byScout.tool ? [byScout.tool] : [] }
+				)}
         ${panel(
-			'scouts-trending',
-			(SCOUT_LABEL.trending || 'trending') + (byScout.trending && byScout.trending.runs ? ' · ' + fmt(byScout.trending.runs) + ' runs' : ''),
-			trendingBody,
-			{ wide: true, data: byScout.trending ? [byScout.trending] : [] }
-		)}
+					'scouts-trending',
+					(SCOUT_LABEL.trending || 'trending') +
+						(byScout.trending && byScout.trending.runs ? ' · ' + fmt(byScout.trending.runs) + ' runs' : ''),
+					trendingBody,
+					{ wide: true, data: byScout.trending ? [byScout.trending] : [] }
+				)}
+        ${panel('scouts-agency', 'Agency prospects + buy-click', agencyBody, { wide: true, data: agencyRows })}
         ${panel('scouts-handoff', `Handoff${open.length ? ' · ' + open.length : ''}`, handoffBody, { wide: true, data: open })}
         ${panel('scouts-digest', 'Digest', digestBody, { wide: true, data: asked })}
         ${panel('scouts-links', 'Links', linksBody)}

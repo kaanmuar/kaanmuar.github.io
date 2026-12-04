@@ -49,6 +49,15 @@ fun ScoutsScreen(s: UiState, vm: JarvisViewModel, modifier: Modifier = Modifier)
             ExtRowList(block.objs("rows"), "Trending drafts queue (#3814).")
         }
 
+        ExtSectionPanel("scouts-agency", "Agency prospects + buy-click", data.obj("agency"), "Agency scout idle until outreach sync.") { block ->
+            block.str("summary")?.let { Muted(it) }
+            KpiPairs(listOf(
+                KpiData("Master rows", fmt(block.num("masterRows"))),
+                KpiData("Updated", ago(block.str("at")) ?: "—"),
+            ))
+            ExtRowList(block.objs("rows"), "Agency scout + Instantly buy-click (#4638 / #4656).")
+        }
+
         ExtSectionPanel("scouts-handoff", "Handoffs", data.obj("handoff"), "No handoffs queued.") { block ->
             ExtRowList(block.objs("rows"), "Scout → Jarvis handoff notes.")
         }
