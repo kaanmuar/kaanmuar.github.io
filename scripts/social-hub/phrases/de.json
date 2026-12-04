@@ -3019,5 +3019,12 @@
  "zhtyyx/codex-seo:": "zhtyyx/codex-seo:",
  "zhuyansen/new-term-radar:": "zhuyansen/new-term-radar:",
  "Zoom is how many people read.": "Viele Menschen lesen nur mit Zoom.",
- "Zoom to ⟦1⟧, Narrow to ⟦2⟧ px, Page title, Link text, Language.": "Zoom auf ⟦1⟧, Breite ⟦2⟧ px, Seitentitel, Linktext, Sprache."
+ "Zoom to ⟦1⟧, Narrow to ⟦2⟧ px, Page title, Link text, Language.": "Zoom auf ⟦1⟧, Breite ⟦2⟧ px, Seitentitel, Linktext, Sprache.",
+  "Your site looks fine to you — the public URL often says something else. Drop a URL for a soft preview — no account needed.": "Ihre Website sieht für Sie gut aus — die öffentliche URL sagt oft etwas anderes. Beliebige URL für eine Soft-Vorschau — kein Konto nötig.",
+  "Your site looks fine to you — the public URL often says something else.": "Ihre Website sieht für Sie gut aus — die öffentliche URL sagt oft etwas anderes.",
+  "Drop a URL for a soft preview — no account needed.": "Beliebige URL für eine Soft-Vorschau — kein Konto nötig.",
+  "Looks fine to you. The public URL may not.": "Sieht für Sie gut aus. Die öffentliche URL oft nicht.",
+  "Looks fine to you.": "Sieht für Sie gut aus.",
+  "The public URL may not.": "Die öffentliche URL oft nicht.",
+  "Drop any URL for a soft preview — no account needed.": "Beliebige URL für eine Soft-Vorschau — kein Konto nötig."
 }
