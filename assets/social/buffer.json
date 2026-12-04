@@ -1842,17 +1842,19 @@
     "channel": "x",
     "profile": "twitter (qalaburlreview)",
     "id": "6ae1c7c926cf140c4c84fae9",
-    "at": "2026-12-04T00:01:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-02T05:25:46.586Z"
+    "at": "2026-12-04T00:03:02.463Z",
+    "result": "sent",
+    "url": "https://x.com/2110079995007639552/status/2128641187867242732",
+    "checked": "2026-12-04T02:08:16.814Z"
    },
    {
     "channel": "youtube",
     "profile": "youtube (QA-lab URL Review)",
     "id": "6ae1c7c526cf140c4c84f886",
-    "at": "2026-12-04T01:10:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-02T05:25:51.895Z"
+    "at": "2026-12-04T01:10:04.134Z",
+    "result": "sent",
+    "url": "https://www.youtube.com/shorts/EYZoTiIT944",
+    "checked": "2026-12-04T02:08:16.814Z"
    }
   ],
   "auto-2026-10-27/05-u-ag-org": [
@@ -12698,9 +12700,10 @@
     "channel": "tiktok",
     "profile": "tiktok (qalaburlreview)",
     "id": "6b005e8e44831c50e4d2f8cb",
-    "at": "2026-12-04T01:45:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-02T05:25:55.178Z"
+    "at": "2026-12-04T01:47:00.420Z",
+    "result": "sent",
+    "url": "https://tiktok.com/@qalaburlreview/video/7715258989742771508",
+    "checked": "2026-12-04T02:08:16.814Z"
    },
    {
     "channel": "x",
@@ -12715,9 +12718,10 @@
     "channel": "youtube",
     "profile": "youtube (QA-lab URL Review)",
     "id": "6b005e8ffc5b97f0f814bc5b",
-    "at": "2026-12-04T00:12:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-02T05:25:49.975Z"
+    "at": "2026-12-04T00:13:28.206Z",
+    "result": "sent",
+    "url": "https://www.youtube.com/shorts/76tEpj8iwEM",
+    "checked": "2026-12-04T02:08:16.814Z"
    }
   ],
   "auto-2026-11-20/04-u-artificearcondicionado-com-br": [
@@ -21085,9 +21089,10 @@
     "channel": "tiktok",
     "profile": "tiktok (qalaburlreview)",
     "id": "6b0e21ae7378ab8d190688e2",
-    "at": "2026-12-04T01:45:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-02T05:26:13.233Z",
+    "at": "2026-12-04T01:48:58.094Z",
+    "result": "sent",
+    "url": "https://tiktok.com/@qalaburlreview/video/7715259333331766529",
+    "checked": "2026-12-04T02:08:16.814Z",
     "slot": "2026-12-08T01:50:00.000Z"
    },
    {
@@ -21104,9 +21109,10 @@
     "channel": "youtube",
     "profile": "youtube (QA-lab URL Review)",
     "id": "6b0e21af9c075e0c0e29d7a3",
-    "at": "2026-12-04T00:12:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-02T05:26:09.309Z",
+    "at": "2026-12-04T00:13:16.474Z",
+    "result": "sent",
+    "url": "https://www.youtube.com/shorts/Q2efcSJFGvE",
+    "checked": "2026-12-04T02:08:16.814Z",
     "slot": "2026-12-08T00:28:00.000Z"
    }
   ],
@@ -21172,18 +21178,20 @@
     "channel": "x",
     "profile": "twitter (qalaburlreview)",
     "id": "6b0e21b596b3c445a8ab8c87",
-    "at": "2026-12-04T00:01:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-02T05:26:07.389Z",
+    "at": "2026-12-04T00:03:08.629Z",
+    "result": "sent",
+    "url": "https://x.com/2110079995007639552/status/2128641214362661092",
+    "checked": "2026-12-04T02:08:16.814Z",
     "slot": "2026-12-08T22:24:00.000Z"
    },
    {
     "channel": "youtube",
     "profile": "youtube (QA-lab URL Review)",
     "id": "6b0e21b568ba2a84bd35c722",
-    "at": "2026-12-04T01:10:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-02T05:26:11.334Z",
+    "at": "2026-12-04T01:10:06.321Z",
+    "result": "sent",
+    "url": "https://www.youtube.com/shorts/0zSgD-L4zto",
+    "checked": "2026-12-04T02:08:16.814Z",
     "slot": "2026-12-09T00:17:00.000Z"
    }
   ],
@@ -21417,9 +21425,10 @@
     "channel": "tiktok",
     "profile": "tiktok (qalaburlreview)",
     "id": "6b0ff4827118f07589856d41",
-    "at": "2026-12-03T23:45:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-02T10:35:45.351Z"
+    "at": "2026-12-03T23:47:02.229Z",
+    "result": "sent",
+    "url": "https://tiktok.com/@qalaburlreview/video/7715228042326445333",
+    "checked": "2026-12-04T02:08:16.814Z"
    },
    {
     "channel": "x",
@@ -21454,9 +21463,10 @@
     "channel": "tiktok",
     "profile": "tiktok (qalaburlreview)",
     "id": "6b0ff486df958c3605388ddc",
-    "at": "2026-12-04T01:45:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-02T10:35:49.513Z"
+    "at": "2026-12-04T01:46:57.634Z",
+    "result": "sent",
+    "url": "https://tiktok.com/@qalaburlreview/video/7715259007312694548",
+    "checked": "2026-12-04T02:08:16.814Z"
    },
    {
     "channel": "x",
@@ -21471,9 +21481,10 @@
     "channel": "youtube",
     "profile": "youtube (QA-lab URL Review)",
     "id": "6b0ff4867118f07589856e5e",
-    "at": "2026-12-04T00:12:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-02T10:35:50.219Z"
+    "at": "2026-12-04T00:13:40.426Z",
+    "result": "sent",
+    "url": "https://www.youtube.com/shorts/7higlagnoAE",
+    "checked": "2026-12-04T02:08:16.814Z"
    }
   ],
   "auto-2026-12-02/03-u-electricistaadomicilio-com-ar": [
@@ -21498,17 +21509,19 @@
     "channel": "x",
     "profile": "twitter (qalaburlreview)",
     "id": "6b0ff4890234c2341dfedf1a",
-    "at": "2026-12-04T00:01:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-02T10:35:53.393Z"
+    "at": "2026-12-04T00:03:08.786Z",
+    "result": "sent",
+    "url": "https://x.com/2110079995007639552/status/2128641215033639294",
+    "checked": "2026-12-04T02:08:16.814Z"
    },
    {
     "channel": "youtube",
     "profile": "youtube (QA-lab URL Review)",
     "id": "6b0ff489df958c3605388f87",
-    "at": "2026-12-04T01:10:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-02T10:35:52.790Z"
+    "at": "2026-12-04T01:10:03.880Z",
+    "result": "sent",
+    "url": "https://www.youtube.com/shorts/LrvjYoOJwCE",
+    "checked": "2026-12-04T02:08:16.814Z"
    }
   ],
   "auto-2026-12-02/04-u-electricistaautorizadoporute-com-uy": [
@@ -21525,9 +21538,10 @@
     "channel": "tiktok",
     "profile": "tiktok (qalaburlreview)",
     "id": "6b0ff48b8029845c565ed873",
-    "at": "2026-12-04T01:45:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-02T10:35:54.483Z"
+    "at": "2026-12-04T01:49:01.688Z",
+    "result": "sent",
+    "url": "https://tiktok.com/@qalaburlreview/video/7715259379456544021",
+    "checked": "2026-12-04T02:08:16.814Z"
    },
    {
     "channel": "x",
@@ -21542,9 +21556,10 @@
     "channel": "youtube",
     "profile": "youtube (QA-lab URL Review)",
     "id": "6b0ff48b52e309830765e582",
-    "at": "2026-12-04T00:12:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-02T10:35:55.263Z"
+    "at": "2026-12-04T00:13:40.292Z",
+    "result": "sent",
+    "url": "https://www.youtube.com/shorts/kuFCc8e7C80",
+    "checked": "2026-12-04T02:08:16.814Z"
    }
   ],
   "auto-2026-12-02/05-u-electricistacapfed-com-ar": [
@@ -21747,17 +21762,19 @@
     "channel": "x",
     "profile": "twitter (qalaburlreview)",
     "id": "6b0ff49f8d0b249d43c09a40",
-    "at": "2026-12-04T00:01:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-02T10:36:14.294Z"
+    "at": "2026-12-04T00:03:09.040Z",
+    "result": "sent",
+    "url": "https://x.com/2110079995007639552/status/2128641215503462755",
+    "checked": "2026-12-04T02:08:16.814Z"
    },
    {
     "channel": "youtube",
     "profile": "youtube (QA-lab URL Review)",
     "id": "6b0ff49e7118f075898578f2",
-    "at": "2026-12-04T01:10:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-02T10:36:13.514Z"
+    "at": "2026-12-04T01:10:04.637Z",
+    "result": "sent",
+    "url": "https://www.youtube.com/shorts/LyTUZ3W2_os",
+    "checked": "2026-12-04T02:08:16.814Z"
    }
   ],
   "auto-2026-12-02/11-u-electricistaquito-com": [
@@ -25715,17 +25732,19 @@
     "channel": "x",
     "profile": "twitter (qalaburlreview)",
     "id": "6adfae5bd8cf9332778da25f",
-    "at": "2026-12-04T00:01:00.000Z",
-    "result": "queued",
-    "checked": "2026-11-20T01:11:40.572Z"
+    "at": "2026-12-04T00:03:04.958Z",
+    "result": "sent",
+    "url": "https://x.com/2110079995007639552/status/2128641198189383907",
+    "checked": "2026-12-04T02:08:16.814Z"
    },
    {
     "channel": "youtube",
     "profile": "youtube (QA-lab URL Review)",
     "id": "6ad864f354546f4bd5378089",
-    "at": "2026-12-04T01:10:00.000Z",
-    "result": "queued",
-    "checked": "2026-11-20T01:11:40.577Z"
+    "at": "2026-12-04T01:10:04.109Z",
+    "result": "sent",
+    "url": "https://www.youtube.com/shorts/hWGUolCXLZw",
+    "checked": "2026-12-04T02:08:16.814Z"
    }
   ],
   "runs-100/25-githubdocs": [
@@ -25780,9 +25799,10 @@
     "channel": "tiktok",
     "profile": "tiktok (qalaburlreview)",
     "id": "6ad876ee107f38fcbb2b29ac",
-    "at": "2026-12-04T01:45:00.000Z",
-    "result": "queued",
-    "checked": "2026-11-20T01:11:40.576Z"
+    "at": "2026-12-04T01:45:58.709Z",
+    "result": "sent",
+    "url": "https://tiktok.com/@qalaburlreview/video/7715258977948290324",
+    "checked": "2026-12-04T02:08:16.814Z"
    },
    {
     "channel": "x",
@@ -25798,8 +25818,9 @@
     "profile": "youtube (QA-lab URL Review)",
     "id": "6ad86573143ff97caeb69ba3",
     "at": "2026-12-04T00:12:00.000Z",
-    "result": "queued",
-    "checked": "2026-11-20T01:11:40.577Z"
+    "result": "failed",
+    "error": "YouTube rejected the video description. Remove any < or > characters, keep it to 5,000 characters or fewer, and retry the post.",
+    "checked": "2026-12-04T02:08:16.814Z"
    }
   ],
   "runs-100/27-cloudflare": [
@@ -29793,11 +29814,5 @@
     "checked": "2026-11-20T01:11:40.574Z"
    }
   ]
- },
- "retry": {
-  "auto-2026-12-03": {
-   "since": "2026-12-03T15:51:30.569Z",
-   "error": "The site did not serve https://carlosandmunoz.com/media/social-posts/auto-2026-12-03/feed/01-u-uns-edu-ar.jpg within 60 minutes."
-  }
  }
 }
