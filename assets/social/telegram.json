@@ -919,6 +919,17 @@
     "checked": "2026-12-04T05:29:26.323Z"
    }
   ],
+  "auto-2026-12-03/01-u-uns-edu-ar": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "205",
+    "at": "2026-12-04T20:12:54.823Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/205",
+    "checked": "2026-12-04T20:13:01.663Z"
+   }
+  ],
   "auto-2026-12-03/04-u-espacioabierto-cl": [
    {
     "channel": "telegram",
