@@ -10,6 +10,8 @@
    Images: a post matched to its batch post (buffer-queue.js matchPost) takes <site>/media/social-posts/<batch>/feed/<slug>.jpg.
    Clips: a TikTok or YouTube post is matched by its text or title to the clip's voiced copy in <batch>/voiced.json,
    so the new clip speaks the language the post is written in, and takes <slug>.mp4 from the <batch> release.
+   LinkedIn documents (#4679): a site `/document/*.pdf` (or a Release PDF that 404s) is pointed at
+   `<release>/<slug>.pdf`, or at the feed JPG when that PDF is missing — Pages no longer hosts documents (#4643).
    A post that matches nothing, has more than one asset, is due within 30 minutes, or whose new file does not answer
    200 is listed and left as it is. Calls share --sync's budget (15-minute windows, a reserve of the daily and 30-day calls). */
 
@@ -72,10 +74,26 @@ function plan(posts, { batches, index, voiced, now, site = SITE, repo = REPO }) 
 		const slot = SLOT[post.channelService];
 		const assets = post.assets || [];
 		const hosts = assets.map((a) => mediaHost(a.source));
-		if (!slot || !assets.length || hosts.every((h) => h === 'site' || h === 'release')) continue;
+		const document = assets[0] && assets[0].type === 'document';
+		const bufferCopy = hosts.some((h) => h !== 'site' && h !== 'release');
+		// Buffer copies always; LinkedIn site documents after Pages-light (#4679).
+		if (!slot || !assets.length) continue;
+		if (!bufferCopy && !(document && hosts[0] === 'site')) continue;
 		const row = { post, slot, name: null };
 		const video = assets[0].type === 'video';
-		if (video) {
+		if (document) {
+			const name = matchPost(index, post, slot);
+			const [batch, slug] = String(name || '').split('/');
+			if (name && batches.includes(batch) && slug) {
+				const releasePdf = 'https://github.com/' + repo + '/releases/download/' + batch + '/' + slug + '.pdf';
+				Object.assign(row, {
+					name,
+					url: releasePdf,
+					feedUrl: site + '/media/social-posts/' + batch + '/feed/' + slug + '.jpg',
+					document: true,
+				});
+			}
+		} else if (video) {
 			const v = voicedMatch(voiced, post, slot);
 			if (v)
 				Object.assign(row, {
@@ -107,8 +125,16 @@ function withUrl(input, url) {
 				? { video: Object.assign({}, a.video, { url }) }
 				: a.image
 					? { image: Object.assign({}, a.image, { url }) }
-					: a
+					: a.document
+						? { document: Object.assign({}, a.document, { url }) }
+						: a
 		),
+	});
+}
+
+function withFeedImage(input, feedUrl, title) {
+	return Object.assign({}, input, {
+		assets: [{ image: { url: feedUrl, metadata: { altText: title || '' } } }],
 	});
 }
 
@@ -154,26 +180,40 @@ async function main() {
 		}
 		if (!live.has(row.url))
 			live.set(row.url, Boolean(((await fetch(row.url, { method: 'HEAD' }).catch(() => null)) || {}).ok));
-		if (!live.get(row.url)) {
+		let targetUrl = row.url;
+		let asFeed = false;
+		if (!live.get(row.url) && row.document && row.feedUrl) {
+			if (!live.has(row.feedUrl))
+				live.set(row.feedUrl, Boolean(((await fetch(row.feedUrl, { method: 'HEAD' }).catch(() => null)) || {}).ok));
+			if (live.get(row.feedUrl)) {
+				targetUrl = row.feedUrl;
+				asFeed = true;
+			}
+		}
+		if (!live.get(row.url) && !asFeed) {
 			count(row, 'left');
 			console.log('left ' + label + ': ' + row.url + ' does not answer');
 			continue;
 		}
 		if (dry) {
 			count(row, 'would point');
-			console.log('would point ' + label + ' at ' + row.url);
+			console.log('would point ' + label + ' at ' + targetUrl + (asFeed ? ' (feed fallback)' : ''));
 			continue;
 		}
 		let r;
 		try {
-			r = await call(EDIT, { input: withUrl(editInput(row.post, row.post.dueAt), row.url) });
+			const baseInput = editInput(row.post, row.post.dueAt);
+			const title =
+				row.post.assets && row.post.assets[0] && row.post.assets[0].document && row.post.assets[0].document.title;
+			const input = asFeed ? withFeedImage(baseInput, targetUrl, title) : withUrl(baseInput, targetUrl);
+			r = await call(EDIT, { input });
 		} catch (error) {
 			r = { editPost: { message: error.message } };
 		}
 		if (!r) break;
 		if (r.editPost.post) {
 			count(row, 'pointed');
-			console.log('pointed ' + label + ' at ' + row.url);
+			console.log('pointed ' + label + ' at ' + targetUrl + (asFeed ? ' (feed fallback)' : ''));
 		} else {
 			failed += 1;
 			count(row, 'failed');
@@ -193,4 +233,4 @@ if (require.main === module)
 		process.exit(1);
 	});
 
-module.exports = { plan, withUrl, voicedMatch };
+module.exports = { plan, withUrl, withFeedImage, voicedMatch };
