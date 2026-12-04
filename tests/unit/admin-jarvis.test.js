@@ -3148,11 +3148,11 @@ test("social: subreddit members come from the Reddit ledger like Telegram's, wit
 test('social: Jarvis can start the Bluesky and Mastodon poster with the Buffer and Page ones, and watches the Reddit app', () => {
 	assert.deepEqual(
 		social.WORKFLOWS.map((w) => w.file),
-		['buffer-batch.yml', 'facebook-page.yml', 'open-social.yml', 'reddit-live.yml']
+		['buffer-batch.yml', 'buffer-media-scout.yml', 'facebook-page.yml', 'open-social.yml', 'reddit-live.yml']
 	);
 	assert.deepEqual(
 		social.WORKFLOWS.filter((w) => !w.watch).map((w) => w.file),
-		['buffer-batch.yml', 'facebook-page.yml', 'open-social.yml']
+		['buffer-batch.yml', 'buffer-media-scout.yml', 'facebook-page.yml', 'open-social.yml']
 	);
 	social.WORKFLOWS.forEach((w) =>
 		assert.ok(fs.existsSync(path.join(__dirname, '../../.github/workflows', w.file)), w.file)
