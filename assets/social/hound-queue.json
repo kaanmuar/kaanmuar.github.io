@@ -1,10 +1,10 @@
 {
-	"at": "2026-12-01T18:02:50.521Z",
-	"date": "2026-12-01",
-	"ticket": 4581,
+	"at": "2026-12-04T01:04:04.492Z",
+	"date": "2026-12-04",
+	"ticket": 4599,
 	"humanGate": true,
 	"noAutoSend": true,
-	"count": 16,
+	"count": 1,
 	"linkedin": [
 		{
 			"scout_id": "hound-linkedin-intent",
@@ -89,333 +89,31 @@
 	],
 	"items": [
 		{
-			"key": "ef842d6555bae83b97fb",
-			"scout_id": "hound-geo-ghost",
-			"platform": "reddit",
-			"thread_url": "https://www.reddit.com/r/aeo/comments/1w8n72k/how_can_i_get_my_company_mentioned_in_chatgpt/",
-			"author_handle": "aeo-asker",
-			"intent_heat_score": 73,
-			"suggested_sku": "geo_llms",
-			"suggested_seed_id": "seed_03",
-			"title": "How can I get my company mentioned in ChatGPT answers and AI overviews?",
-			"drafted_reply_en": "",
-			"distress_quotes": [
-				"chatgpt doesn't",
-				"doesn't mention",
-				"mentioned in chatgpt",
-				"ai overview"
-			],
-			"signal_tags": [
-				"distress",
-				"geo",
-				"foreign-seed"
-			]
-		},
-		{
-			"key": "f95287a2d496f75c1fcb",
-			"scout_id": "hound-deliverability-bleed",
-			"platform": "reddit",
-			"thread_url": "https://www.reddit.com/r/SaaS/comments/1r75dwv/how_to_improve_my_email_deliverability/",
-			"author_handle": "saas-mail",
-			"intent_heat_score": 64,
-			"suggested_sku": "email_dns",
-			"suggested_seed_id": "seed_04",
-			"title": "How to improve my email deliverability??",
-			"drafted_reply_en": "",
-			"distress_quotes": [
-				"going to spam",
-				"deliverability"
-			],
-			"signal_tags": [
-				"distress",
-				"deliverability",
-				"foreign-seed"
-			]
-		},
-		{
-			"key": "1a1b78862f7ef5ce05f0",
-			"scout_id": "hound-geo-ghost",
-			"platform": "reddit",
-			"thread_url": "https://www.reddit.com/r/Brand24Official/comments/1wv2p8x/how_to_improve_your_brands_visibility_in_chatgpt/",
-			"author_handle": "brand-vis",
-			"intent_heat_score": 52,
-			"suggested_sku": "geo_llms",
-			"suggested_seed_id": "seed_03",
-			"title": "How to improve your brand's visibility in ChatGPT?",
-			"drafted_reply_en": "",
-			"distress_quotes": [
-				"visibility in chatgpt",
-				"not showing up",
-				"get more visibility",
-				"get more visibility"
-			],
-			"signal_tags": [
-				"distress",
-				"geo",
-				"foreign-seed"
-			]
-		},
-		{
-			"key": "37d0195d6c3810788ec8",
-			"scout_id": "hound-deliverability-bleed",
-			"platform": "reddit",
-			"thread_url": "https://www.reddit.com/r/coldemail/comments/1hhrk4m/how_i_warmed_up_my_email_for_free_a_stepbystep/",
-			"author_handle": "cold-warmup",
-			"intent_heat_score": 50,
-			"suggested_sku": "email_dns",
-			"suggested_seed_id": "seed_04",
-			"title": "How I Warmed Up My Email for Free",
-			"drafted_reply_en": "",
-			"distress_quotes": [
-				"deliverability"
-			],
-			"signal_tags": [
-				"distress",
-				"deliverability",
-				"foreign-seed"
-			]
-		},
-		{
-			"key": "e5c506efb86872b3dce4",
-			"scout_id": "hound-linkedin-intent",
-			"platform": "linkedin",
-			"thread_url": "https://www.linkedin.com/feed/update/urn:li:activity:7533521497655685120/",
-			"author_handle": "mariam-hamzat14",
-			"intent_heat_score": 52,
-			"suggested_sku": "full_report_19",
-			"suggested_seed_id": "seed_01",
-			"title": "Booked a meeting for a coaching business in the US with a Parent which converted immediately in just 2 days. Here's what",
-			"drafted_reply_en": "",
-			"distress_quotes": [],
-			"signal_tags": [
-				"linkedin-boolean"
-			],
-			"mac": true
-		},
-		{
-			"key": "451b260a4ec06231985d",
-			"scout_id": "hound-linkedin-intent",
-			"platform": "linkedin",
-			"thread_url": "https://www.linkedin.com/feed/update/urn:li:activity:7533424859524182016/",
-			"author_handle": "naomi-omosun-922395150",
-			"intent_heat_score": 66,
-			"suggested_sku": "full_report_19",
-			"suggested_seed_id": "seed_01",
-			"title": "A funnel audit shouldn’t leave you with 20 problems and no idea where to start. If I’m reviewing your funnel, I want you",
-			"drafted_reply_en": "",
-			"distress_quotes": [],
-			"signal_tags": [
-				"linkedin-boolean"
-			],
-			"mac": true
-		},
-		{
-			"key": "d6aa889c54793889b7f7",
-			"scout_id": "hound-linkedin-intent",
-			"platform": "linkedin",
-			"thread_url": "https://www.linkedin.com/feed/update/urn:li:activity:7533387303453364224/",
-			"author_handle": "avenza-blockchain",
+			"key": "dcb82c28f3d52c66218d",
+			"lead_id": "5067b4f1-4fd0-4af0-a824-625dd2edb1e9",
+			"scout_id": "hound-seo-meta-share",
+			"platform": "rss",
+			"thread_url": "https://www.searchenginejournal.com/google-openai-and-microsoft-now-report-ai-visibility-and-each-one-counts-something-different/599330/",
+			"author_handle": "",
 			"intent_heat_score": 48,
-			"suggested_sku": "full_report_19",
-			"suggested_seed_id": "seed_01",
-			"title": "Most audit findings could have been fixed before the audit started. Before you book one, check these 7: 1. The code is f",
-			"drafted_reply_en": "",
-			"distress_quotes": [],
-			"signal_tags": [
-				"linkedin-boolean"
-			],
-			"mac": true
-		},
-		{
-			"key": "3a26458a0c9ca8f53662",
-			"scout_id": "hound-linkedin-intent",
-			"platform": "linkedin",
-			"thread_url": "https://www.linkedin.com/feed/update/urn:li:activity:7533495395629477890/",
-			"author_handle": "kateshvchnk",
-			"intent_heat_score": 51,
-			"suggested_sku": "full_report_19",
-			"suggested_seed_id": "seed_01",
-			"title": "Google Search Console may finally show us clicks from AI Overviews and AI Mode. About time! (SEO and GEO folks, we've be",
-			"drafted_reply_en": "",
-			"distress_quotes": [
-				"ai overview"
-			],
-			"signal_tags": [
-				"distress",
-				"geo",
-				"linkedin-boolean"
-			],
-			"mac": true
-		},
-		{
-			"key": "1faf6c7f4cc36b67946d",
-			"scout_id": "hound-linkedin-intent",
-			"platform": "linkedin",
-			"thread_url": "https://www.linkedin.com/feed/update/urn:li:activity:7533542794045329408/",
-			"author_handle": "vinqdigital",
-			"intent_heat_score": 50,
-			"suggested_sku": "full_report_19",
-			"suggested_seed_id": "seed_01",
-			"title": "A page can rank first and still lose the click. A randomized field experiment (1,065 US desktop Chrome users) tested wha",
-			"drafted_reply_en": "",
-			"distress_quotes": [
-				"ai overview"
-			],
-			"signal_tags": [
-				"distress",
-				"geo",
-				"linkedin-boolean"
-			],
-			"mac": true
-		},
-		{
-			"key": "c7478c5543d8633d5625",
-			"scout_id": "hound-linkedin-intent",
-			"platform": "linkedin",
-			"thread_url": "https://www.linkedin.com/feed/update/urn:li:activity:7533563520529997824/",
-			"author_handle": "kenrona",
-			"intent_heat_score": 45,
-			"suggested_sku": "full_report_19",
-			"suggested_seed_id": "seed_01",
-			"title": "I like Charlie's (from MIQ) take on where AI is going to take the ads business. I would recreate the argument, it is the",
-			"drafted_reply_en": "",
-			"distress_quotes": [
-				"ai overview"
-			],
-			"signal_tags": [
-				"distress",
-				"geo",
-				"linkedin-boolean"
-			],
-			"mac": true
-		},
-		{
-			"key": "1ec6e767b981cce9f1d8",
-			"scout_id": "hound-linkedin-intent",
-			"platform": "linkedin",
-			"thread_url": "https://www.linkedin.com/feed/update/urn:li:activity:7533530369002807296/",
-			"author_handle": "arturo-zavala-jr",
-			"intent_heat_score": 55,
-			"suggested_sku": "full_report_19",
-			"suggested_seed_id": "seed_01",
-			"title": "On Nov 10 I asked Claude 10 questions my customers ask, like \"Who's the best AI consultant in Tampa?\" It named Legacy Fo",
-			"drafted_reply_en": "",
+			"suggested_sku": "seo_meta",
+			"suggested_seed_id": "seed_02",
+			"cluster_id": "seed:seed_02",
+			"title": "Google, OpenAI, And Microsoft Now Report AI Visibility, And Each One Counts Something Different via @sejournal, @DuaneForrester",
+			"drafted_reply_en": "Worth checking whether the surface machines see (crawl, share unfurl, headers, speed) matches what you intend — happy to compare notes on what usually breaks first.",
 			"distress_quotes": [
 				"ai visibility"
 			],
 			"signal_tags": [
 				"distress",
-				"geo",
-				"linkedin-boolean"
+				"geo"
 			],
-			"mac": true
-		},
-		{
-			"key": "be827b36bfb40d8d2629",
-			"scout_id": "hound-linkedin-intent",
-			"platform": "linkedin",
-			"thread_url": "https://www.linkedin.com/feed/update/urn:li:activity:7533263850599530496/",
-			"author_handle": "guardiandigital",
-			"intent_heat_score": 46,
-			"suggested_sku": "full_report_19",
-			"suggested_seed_id": "seed_01",
-			"title": "DMARC can reduce impersonation risk and still leave a company exposed to BEC. That is not a failure of DMARC. It is a re",
-			"drafted_reply_en": "",
-			"distress_quotes": [],
-			"signal_tags": [
-				"linkedin-boolean"
-			],
-			"mac": true
-		},
-		{
-			"key": "e1d52efbee83803cad41",
-			"scout_id": "hound-linkedin-intent",
-			"platform": "linkedin",
-			"thread_url": "https://www.linkedin.com/feed/update/urn:li:activity:7533540333469597696/",
-			"author_handle": "jonathan-serle",
-			"intent_heat_score": 45,
-			"suggested_sku": "full_report_19",
-			"suggested_seed_id": "seed_01",
-			"title": "The deadline moved. The work didn't. In April the Department of Justice pushed back the ADA Title II web accessibility d",
-			"drafted_reply_en": "",
-			"distress_quotes": [
-				"wcag"
-			],
-			"signal_tags": [
-				"distress",
-				"linkedin-boolean"
-			],
-			"mac": true
-		},
-		{
-			"key": "b840ab5c631542068996",
-			"scout_id": "hound-linkedin-intent",
-			"platform": "linkedin",
-			"thread_url": "https://www.linkedin.com/feed/update/urn:li:activity:7533532110951747584/",
-			"author_handle": "clym",
-			"intent_heat_score": 61,
-			"suggested_sku": "full_report_19",
-			"suggested_seed_id": "seed_01",
-			"title": "Here is a realistic way to use a WCAG checklist without stalling. Start at Level A, where any failure creates a critical",
-			"drafted_reply_en": "",
-			"distress_quotes": [
-				"wcag"
-			],
-			"signal_tags": [
-				"distress",
-				"linkedin-boolean"
-			],
-			"mac": true
-		},
-		{
-			"key": "76b0852221c516ca4f61",
-			"scout_id": "hound-linkedin-intent",
-			"platform": "linkedin",
-			"thread_url": "https://www.linkedin.com/feed/update/urn:li:activity:7533532138596401152/",
-			"author_handle": "ranaahson",
-			"intent_heat_score": 67,
-			"suggested_sku": "full_report_19",
-			"suggested_seed_id": "seed_01",
-			"title": "Selling software to a US federal agency? Section 508 is still pinned to WCAG 2.0 A and AA, and it reaches documents, nat",
-			"drafted_reply_en": "",
-			"distress_quotes": [
-				"wcag"
-			],
-			"signal_tags": [
-				"distress",
-				"linkedin-boolean"
-			],
-			"mac": true
-		},
-		{
-			"key": "d9467b455fe97ece353f",
-			"scout_id": "hound-linkedin-intent",
-			"platform": "linkedin",
-			"thread_url": "https://www.linkedin.com/feed/update/urn:li:activity:7533524108442009600/",
-			"author_handle": "guardit-ai",
-			"intent_heat_score": 48,
-			"suggested_sku": "full_report_19",
-			"suggested_seed_id": "seed_01",
-			"title": "There is now a gap between the AI your firm is deploying and the evidence your auditors will demand. It opened in two pl",
-			"drafted_reply_en": "",
-			"distress_quotes": [],
-			"signal_tags": [
-				"linkedin-boolean"
-			],
-			"mac": true
+			"soft_preview_url": "https://carlosandmunoz.com/qa-review.html?from=hound&lid=5067b4f1-4fd0-4af0-a824-625dd2edb1e9",
+			"sla_due_at": "2026-12-04T05:04:04.492Z",
+			"state": "queued"
 		}
 	],
 	"notes": [
-		"reddit: no OAuth (set REDDIT_CLIENT_ID/SECRET); skipped",
-		"mac-hunt:7 new",
-		"mac-hunt:5 new",
-		"mac-hunt:0 new",
-		"mac-hunt:0 new",
-		"mac-hunt:0 new",
-		"mac-hunt:0 new",
-		"mac-hunt:0 new",
-		"mac-hunt:0 new",
-		"mac-hunt:0 new",
-		"mac-hunt:0 new"
+		"reddit: no OAuth (set REDDIT_CLIENT_ID/SECRET); skipped"
 	]
 }
