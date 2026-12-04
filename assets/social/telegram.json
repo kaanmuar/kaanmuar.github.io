@@ -1271,6 +1271,17 @@
     "checked": "2026-11-15T21:57:03.413Z"
    }
   ],
+  "launch-2026-10/pt/exports": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "204",
+    "at": "2026-12-04T17:28:39.318Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/204",
+    "checked": "2026-12-04T17:28:40.478Z"
+   }
+  ],
   "launch-2026-10/pt/performance": [
    {
     "channel": "telegram",
