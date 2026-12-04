@@ -5136,5 +5136,12 @@
   "machine": true
  },
  "Zoom is how many people read.": "Mucha gente lee con zoom.",
- "Zoom to ⟦1⟧, Narrow to ⟦2⟧ px, Page title, Link text, Language.": "Zoom al ⟦1⟧, ancho de ⟦2⟧ px, título de la página, texto de los enlaces, idioma."
+ "Zoom to ⟦1⟧, Narrow to ⟦2⟧ px, Page title, Link text, Language.": "Zoom al ⟦1⟧, ancho de ⟦2⟧ px, título de la página, texto de los enlaces, idioma.",
+  "Your site looks fine to you — the public URL often says something else. Drop a URL for a soft preview — no account needed.": "Tu sitio te parece bien — la URL pública suele decir otra cosa. Pega una URL para una vista previa suave — sin cuenta.",
+  "Your site looks fine to you — the public URL often says something else.": "Tu sitio te parece bien — la URL pública suele decir otra cosa.",
+  "Drop a URL for a soft preview — no account needed.": "Pega una URL para una vista previa suave — sin cuenta.",
+  "Looks fine to you. The public URL may not.": "Te parece bien. La URL pública puede no.",
+  "Looks fine to you.": "Te parece bien.",
+  "The public URL may not.": "La URL pública puede no.",
+  "Drop any URL for a soft preview — no account needed.": "Pega cualquier URL para una vista previa suave — sin cuenta."
 }
