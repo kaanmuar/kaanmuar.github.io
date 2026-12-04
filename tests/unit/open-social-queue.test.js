@@ -382,7 +382,11 @@ test('Telegram is one brand channel with its own ledger, ready once the bot toke
 	assert.deepEqual(q.ROUTES['telegram-story'], { slot: 'instagram-story', caption: null });
 	assert.equal(q.perRun('telegram'), q.PER_RUN_TELEGRAM);
 	assert.equal(q.perRun('telegram-story'), q.TELEGRAM_STORIES_PER_DAY);
-	assert.equal(q.NETWORKS['telegram-story']({ TELEGRAM_BOT_TOKEN: 't', TELEGRAM_CHANNEL: '@qalab_live' }).ready, true);
+	assert.equal(q.NETWORKS['telegram-story']({ TELEGRAM_BOT_TOKEN: 't', TELEGRAM_CHANNEL: '@qalab_live' }).ready, false);
+	assert.match(
+		q.NETWORKS['telegram-story']({ TELEGRAM_BOT_TOKEN: 't', TELEGRAM_CHANNEL: '@qalab_live' }).skipWhy,
+		/#4667/
+	);
 });
 
 test('a brand channel posts each post in its own language', async () => {
