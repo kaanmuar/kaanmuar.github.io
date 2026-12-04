@@ -998,7 +998,7 @@ function telegram(env = process.env, story = false) {
 		return {
 			ready: false,
 			skipWhy:
-				'Telegram channel Stories post from the Mac engagement agent (node scripts/engagement-browser/agent.js stories, #4667)',
+				'Telegram Stories for @qalab_live and its discussion chat post from the Mac engagement agent (agent.js stories, #4667 / #4676)',
 			async login() {
 				return 'Telegram stories (Mac)';
 			},
