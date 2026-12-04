@@ -965,6 +965,10 @@
   "text": "Vérifiez les versions de la bibliothèque frontale par rapport à une liste de défauts connus sur chaque version et mettez à niveau celles qui sont…",
   "machine": true
  },
+ "Check front-end library versions against a known-flaw list on every release, and upgrade the ones that…": {
+  "text": "Vérifiez les versions de la bibliothèque frontale par rapport à une liste de défauts connus sur chaque version et mettez à niveau celles qui…",
+  "machine": true
+ },
  "Check front-end library versions against a known-flaw list on every release, and upgrade the…": {
   "text": "Vérifiez les versions de la bibliothèque frontale par rapport à une liste de défauts connus sur chaque version et mettez à niveau le…",
   "machine": true
@@ -1155,6 +1159,8 @@
  "Don't let the CMS fill it from the latest post.": "Ne laissez pas le CMS le remplir avec le dernier article.",
  "Drafts plans from your own data and never posts or changes anything without your yes.": "Rédige des plans à partir de vos propres données et ne publie ni ne modifie jamais rien sans votre accord.",
  "Drafts plans from your own data and never posts or…": "Rédige des plans à partir de vos propres données et ne publie ni…",
+ "Drop a URL for a soft preview — no account needed.": "Déposez une URL pour un aperçu soft — sans compte.",
+ "Drop any URL for a soft preview — no account needed.": "Déposez une URL pour un aperçu soft — sans compte.",
  "Drop maximum-scale and user-scalable from the viewport so people can zoom to ⟦1⟧.": "Retirez maximum-scale et user-scalable du viewport pour qu’on puisse zoomer jusqu’à ⟦1⟧.",
  "Drop maximum-scale and user-scalable=no from the viewport tag.": "Retirez maximum-scale et user-scalable=no de la balise viewport.",
  "Drop maximum-scale and user-scalable=no from the viewport, so people with low vision can enlarge text.": "Retirez maximum-scale et user-scalable=no du viewport, pour que les malvoyants puissent agrandir le texte.",
@@ -1728,6 +1734,8 @@
  "Lonely Planet's home is ⟦1⟧ MB of HTML.": "L’accueil de Lonely Planet pèse ⟦1⟧ Mo de HTML.",
  "Look at the server before the front end.": "Regardez le serveur avant le front-end.",
  "Look for this today:": "Cherchez ceci aujourd’hui :",
+ "Looks fine to you.": "Ça a l’air bien pour vous.",
+ "Looks fine to you. The public URL may not.": "Ça a l’air bien pour vous. L’URL publique, pas toujours.",
  "Low-vision visitors rely on zoom.": "Les visiteurs malvoyants comptent sur le zoom.",
  "Lowercase, no spaces, one naming sheet.": "Minuscules, sans espaces, une seule feuille de nommage.",
  "Made-up paths get a real ⟦1⟧, the page text is in the HTML, and the start page declares Spanish for Colombia.": "Les chemins inventés reçoivent une vraie ⟦1⟧, le texte de la page est dans le HTML, et la page de démarrage déclare l’espagnol de Colombie.",
@@ -2712,6 +2720,7 @@
  "The post How Can I Tell If My Images Are Optimized For Multimodal Search? – Ask an SEO appeared first on Search Engine Journal .": "L’article Comment savoir si mes images sont optimisées pour la recherche multimodale ? – Ask an SEO a d’abord été publié sur Search Engine Journal .",
  "The post Spam Guide Update, Restaurant Controls & AI Mode Revenue – SEO Pulse appeared first on Search Engine Journal .": "L’article Mise à jour du guide sur le spam, contrôles pour les restaurants et revenus d’AI Mode – SEO Pulse a d’abord été publié sur Search Engine Journal .",
  "The post What Search Console Can Still Tell You When Indexing Data Lags appeared first on Search Engine Journal .": "L’article Ce que la Search Console peut encore vous apprendre quand les données d’indexation sont en retard a d’abord été publié sur Search Engine Journal .",
+ "The public URL may not.": "L’URL publique, pas toujours.",
  "The Rijksmuseum's HSTS lasts ⟦1⟧ days.": "Le HSTS du Rijksmuseum dure ⟦1⟧ jours.",
  "The score below it is one lab run on a simulated phone.": "Le score en dessous vient d'un seul test en labo sur un téléphone simulé.",
  "The sitemap is a hint.": "Le sitemap est une indication.",
@@ -2817,6 +2826,10 @@
  "Unicode still loads Universal Analytics.": "Unicode charge encore Universal Analytics.",
  "Univalle's English link returns a ⟦1⟧.": "Le lien anglais d’Univalle renvoie un ⟦1⟧.",
  "Universal Cart, UCP, WebMCP, intelligent eyewear: the agentic web is arriving.": "Universal Cart, UCP, WebMCP, lunettes intelligentes : le web agentique arrive.",
+ "Unknown paths answer ⟦1⟧, and AI answer and search crawlers may read the start page.": {
+  "text": "Les chemins inconnus répondent ⟦1⟧, et les robots de réponse et de recherche IA peuvent lire la page de démarrage.",
+  "machine": true
+ },
  "URL Review vs SEO audits.": {
   "text": "Révision d’URL vs audits SEO.",
   "machine": true
@@ -3016,15 +3029,10 @@
  "Your guess:": "Votre pronostic :",
  "Your Lighthouse score is not your visitors.": "Votre score Lighthouse ne reflète pas vos visiteurs.",
  "Your share card is a first impression.": "Votre carte de partage, c’est une première impression.",
+ "Your site looks fine to you — the public URL often says something else.": "Votre site vous paraît correct — l’URL publique dit souvent autre chose.",
+ "Your site looks fine to you — the public URL often says something else. Drop a URL for a soft preview — no account needed.": "Votre site vous paraît correct — l’URL publique dit souvent autre chose. Déposez une URL pour un aperçu soft — sans compte.",
  "zhtyyx/codex-seo:": "zhtyyx/codex-seo :",
  "zhuyansen/new-term-radar:": "zhuyansen/new-term-radar:",
  "Zoom is how many people read.": "Beaucoup de gens lisent en zoomant.",
- "Zoom to ⟦1⟧, Narrow to ⟦2⟧ px, Page title, Link text, Language.": "Zoom à ⟦1⟧, largeur de ⟦2⟧ px, titre de la page, texte des liens, langue.",
-  "Your site looks fine to you — the public URL often says something else. Drop a URL for a soft preview — no account needed.": "Votre site vous paraît correct — l’URL publique dit souvent autre chose. Déposez une URL pour un aperçu soft — sans compte.",
-  "Your site looks fine to you — the public URL often says something else.": "Votre site vous paraît correct — l’URL publique dit souvent autre chose.",
-  "Drop a URL for a soft preview — no account needed.": "Déposez une URL pour un aperçu soft — sans compte.",
-  "Looks fine to you. The public URL may not.": "Ça a l’air bien pour vous. L’URL publique, pas toujours.",
-  "Looks fine to you.": "Ça a l’air bien pour vous.",
-  "The public URL may not.": "L’URL publique, pas toujours.",
-  "Drop any URL for a soft preview — no account needed.": "Déposez une URL pour un aperçu soft — sans compte."
+ "Zoom to ⟦1⟧, Narrow to ⟦2⟧ px, Page title, Link text, Language.": "Zoom à ⟦1⟧, largeur de ⟦2⟧ px, titre de la page, texte des liens, langue."
 }

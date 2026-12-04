@@ -1286,6 +1286,10 @@
   "text": "Verifique las versiones de la biblioteca de front-end con una lista de fallas conocidas en cada versión y actualice las que sean...",
   "machine": true
  },
+ "Check front-end library versions against a known-flaw list on every release, and upgrade the ones that…": {
+  "text": "Verifique las versiones de la biblioteca de front-end con una lista de fallas conocidas en cada versión y actualice las que...",
+  "machine": true
+ },
  "Check front-end library versions against a known-flaw list on every release, and upgrade the…": {
   "text": "Verifique las versiones de la biblioteca de front-end con una lista de fallas conocidas en cada versión y actualice...",
   "machine": true
@@ -1585,6 +1589,8 @@
   "text": "Extraído de datos de Google Search Console para ⟦1⟧ marcas, aproximadamente ⟦2⟧ mil millones de impresiones y ⟦3⟧ millones de clics al mes durante ~⟦4⟧ meses.",
   "machine": true
  },
+ "Drop a URL for a soft preview — no account needed.": "Pega una URL para una vista previa suave — sin cuenta.",
+ "Drop any URL for a soft preview — no account needed.": "Pega cualquier URL para una vista previa suave — sin cuenta.",
  "Drop maximum-scale and user-scalable from the viewport so people can zoom to ⟦1⟧.": "Quita maximum-scale y user-scalable del viewport para que la gente pueda ampliar al ⟦1⟧.",
  "Drop maximum-scale and user-scalable=no from the viewport tag.": "Quita maximum-scale y user-scalable=no de la etiqueta viewport.",
  "Drop maximum-scale and user-scalable=no from the viewport, so people with low vision can enlarge text.": "Quita maximum-scale y user-scalable=no del viewport, para que las personas con baja visión puedan ampliar el texto.",
@@ -2597,6 +2603,8 @@
  "Lonely Planet's home is ⟦1⟧ MB of HTML.": "La portada de Lonely Planet pesa ⟦1⟧ MB de HTML.",
  "Look at the server before the front end.": "Revisa el servidor antes que el front end.",
  "Look for this today:": "Busca esto hoy:",
+ "Looks fine to you.": "Te parece bien.",
+ "Looks fine to you. The public URL may not.": "Te parece bien. La URL pública puede no.",
  "Low-vision visitors rely on zoom.": "Los visitantes con baja visión dependen del zoom.",
  "lowdevco/claude-seo:": {
   "text": "lowdevco/claude-seo:",
@@ -4198,6 +4206,7 @@
   "text": "La publicación Cuando la actualización del complemento de WordPress es un riesgo para la seguridad:",
   "machine": true
  },
+ "The public URL may not.": "La URL pública puede no.",
  "The Rijksmuseum's HSTS lasts ⟦1⟧ days.": "El HSTS del Rijksmuseum dura ⟦1⟧ días.",
  "The score below it is one lab run on a simulated phone.": "La puntuación de abajo es una sola prueba de laboratorio en un teléfono simulado.",
  "The Screen Reader Read My Whole Answer ⟦1⟧ Times:": {
@@ -4414,6 +4423,10 @@
  "Univalle's English link returns a ⟦1⟧.": "El enlace en inglés de Univalle devuelve un ⟦1⟧.",
  "Universal Cart, UCP, WebMCP, intelligent eyewear: the agentic web is arriving.": {
   "text": "Universal Cart, UCP, WebMCP, gafas inteligentes: la web agente está llegando.",
+  "machine": true
+ },
+ "Unknown paths answer ⟦1⟧, and AI answer and search crawlers may read the start page.": {
+  "text": "Las rutas desconocidas responden ⟦1⟧, y los rastreadores de búsqueda y respuestas de IA pueden leer la página de inicio.",
   "machine": true
  },
  "URL Review vs SEO audits.": {
@@ -5122,6 +5135,8 @@
   "machine": true
  },
  "Your share card is a first impression.": "Tu tarjeta al compartir es una primera impresión.",
+ "Your site looks fine to you — the public URL often says something else.": "Tu sitio te parece bien — la URL pública suele decir otra cosa.",
+ "Your site looks fine to you — the public URL often says something else. Drop a URL for a soft preview — no account needed.": "Tu sitio te parece bien — la URL pública suele decir otra cosa. Pega una URL para una vista previa suave — sin cuenta.",
  "Your title, canonical and links look fine in DevTools but are missing or different in the raw HTML.": {
   "text": "Su título, contenido canónico y enlaces se ven bien en DevTools pero faltan o son diferentes en el HTML sin formato.",
   "machine": true
@@ -5136,12 +5151,5 @@
   "machine": true
  },
  "Zoom is how many people read.": "Mucha gente lee con zoom.",
- "Zoom to ⟦1⟧, Narrow to ⟦2⟧ px, Page title, Link text, Language.": "Zoom al ⟦1⟧, ancho de ⟦2⟧ px, título de la página, texto de los enlaces, idioma.",
-  "Your site looks fine to you — the public URL often says something else. Drop a URL for a soft preview — no account needed.": "Tu sitio te parece bien — la URL pública suele decir otra cosa. Pega una URL para una vista previa suave — sin cuenta.",
-  "Your site looks fine to you — the public URL often says something else.": "Tu sitio te parece bien — la URL pública suele decir otra cosa.",
-  "Drop a URL for a soft preview — no account needed.": "Pega una URL para una vista previa suave — sin cuenta.",
-  "Looks fine to you. The public URL may not.": "Te parece bien. La URL pública puede no.",
-  "Looks fine to you.": "Te parece bien.",
-  "The public URL may not.": "La URL pública puede no.",
-  "Drop any URL for a soft preview — no account needed.": "Pega cualquier URL para una vista previa suave — sin cuenta."
+ "Zoom to ⟦1⟧, Narrow to ⟦2⟧ px, Page title, Link text, Language.": "Zoom al ⟦1⟧, ancho de ⟦2⟧ px, título de la página, texto de los enlaces, idioma."
 }

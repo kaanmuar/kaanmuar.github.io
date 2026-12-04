@@ -640,9 +640,5 @@
   "ax-color-contrast",
   "sec-http"
  ],
- "socialPending": {
-  "batch": "auto-2026-12-04",
-  "count": 12,
-  "at": "2026-12-04T19:55:57.094Z"
- }
+ "socialPending": null
 }
