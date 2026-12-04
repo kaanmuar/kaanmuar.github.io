@@ -738,6 +738,17 @@
     "checked": "2026-12-03T23:24:23.672Z"
    }
   ],
+  "auto-2026-11-20/09-u-artisans-bruno-fr": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "198",
+    "at": "2026-12-04T15:22:21.464Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/198",
+    "checked": "2026-12-04T15:22:28.366Z"
+   }
+  ],
   "auto-2026-11-21/01-u-kfintech-com": [
    {
     "channel": "telegram",
@@ -815,6 +826,17 @@
     "checked": "2026-12-04T05:29:13.709Z"
    }
   ],
+  "auto-2026-12-01/08-u-drfrost-org": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "199",
+    "at": "2026-12-04T15:22:28.366Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/199",
+    "checked": "2026-12-04T15:22:34.428Z"
+   }
+  ],
   "auto-2026-12-02/01-u-electricista24-pro": [
    {
     "channel": "telegram-story",
@@ -867,6 +889,17 @@
     "checked": "2026-12-04T02:12:43.748Z"
    }
   ],
+  "auto-2026-12-02/06-u-electricistadeguate-com": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "200",
+    "at": "2026-12-04T15:22:34.428Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/200",
+    "checked": "2026-12-04T15:22:39.851Z"
+   }
+  ],
   "auto-2026-12-02/10-u-electricistapanama-com": [
    {
     "channel": "telegram-story",
@@ -884,6 +917,28 @@
     "result": "sent",
     "url": "https://t.me/qalab_live/196",
     "checked": "2026-12-04T05:29:26.323Z"
+   }
+  ],
+  "auto-2026-12-03/04-u-espacioabierto-cl": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "201",
+    "at": "2026-12-04T15:22:39.851Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/201",
+    "checked": "2026-12-04T15:22:45.273Z"
+   }
+  ],
+  "auto-2026-12-03/09-u-esprit-com-co": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "202",
+    "at": "2026-12-04T15:22:45.273Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/202",
+    "checked": "2026-12-04T15:22:50.692Z"
    }
   ],
   "compare-2026-11/11-cities": [
@@ -1762,6 +1817,17 @@
     "result": "sent",
     "url": "https://t.me/qalab_live/192",
     "checked": "2026-12-04T02:12:48.839Z"
+   }
+  ],
+  "runs-100/28-webdev": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "203",
+    "at": "2026-12-04T15:22:50.692Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/203",
+    "checked": "2026-12-04T15:22:56.612Z"
    }
   ],
   "runs-2026-10/01-govuk": [
