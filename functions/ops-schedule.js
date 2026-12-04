@@ -369,6 +369,13 @@ const JOBS = [
 		what: 'Inverse-funnel hound loop (#4599): intent hunts + queue (assets/social/hound-queue.json) and lead state machine (assets/social/hound-leads.json); human SLA triage via node scripts/hound-scouts/triage.js; soft preview links ?from=hound&lid= — never auto-send',
 	},
 	{
+		job: 'buffer-media-scout.yml',
+		host: 'github',
+		cron: '47 */6 * * *',
+		gap: 8,
+		what: 'Buffer media scout (#4681): HEAD scheduled LinkedIn documents + ledger media failures; remedia stranded Pages /document/ PDFs via buffer-batch.yml; teaches Jarvis the Release/feed playbook (#4643 / #4679)',
+	},
+	{
 		job: 'creative-intel.yml',
 		host: 'github',
 		cron: '15 14 * * 5',

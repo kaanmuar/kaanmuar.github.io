@@ -12,13 +12,14 @@ const path = require('path');
 
 const DAY = 86400000;
 const DEFAULT_DIR = path.join(__dirname, '..', 'scripts', 'scout-learn');
-const SCOUTS = ['tool', 'engagement', 'field-sweep', 'trending', 'hound'];
+const SCOUTS = ['tool', 'engagement', 'field-sweep', 'trending', 'hound', 'buffer-media'];
 const ASK_EVERY_MS = {
 	tool: 7 * DAY,
 	engagement: 2 * DAY,
 	'field-sweep': 3 * DAY,
 	trending: 3 * DAY,
 	hound: 2 * DAY,
+	'buffer-media': 1 * DAY,
 };
 const MAX = { lessons: 12, knowledge: 40, odds: 8, exceptions: 12, questions: 5, asked: 30 };
 
@@ -66,6 +67,12 @@ const OPTIONS = {
 		{ id: 'skip', label: 'Skip' },
 		{ id: 'later', label: 'Ask later' },
 	],
+	'buffer-media': [
+		{ id: 'remedia', label: 'Run remedia' },
+		{ id: 'ticket', label: 'Ticket it' },
+		{ id: 'ignore', label: 'Ignore' },
+		{ id: 'later', label: 'Ask later' },
+	],
 };
 
 function withOptions(scout, q) {
@@ -93,6 +100,7 @@ function emptyState(scout) {
 function normalizeScout(name) {
 	const s = text(name, 40);
 	if (s === 'field') return 'field-sweep';
+	if (s === 'buffer' || s === 'buffer-doc' || s === 'linkedin-media') return 'buffer-media';
 	return SCOUTS.includes(s) ? s : 'tool';
 }
 
@@ -318,8 +326,10 @@ function analyze(scout, stats, prior, now) {
 				(hounds === 1 ? '' : 's') +
 				'.'
 		);
-		if (drafts) lessons.push(drafts + ' problem-first reply draft' + (drafts === 1 ? '' : 's') + ' waiting on the human gate.');
-		if (linkedin) lessons.push(linkedin + ' LinkedIn boolean hunt' + (linkedin === 1 ? '' : 's') + ' ready for the Mac agent.');
+		if (drafts)
+			lessons.push(drafts + ' problem-first reply draft' + (drafts === 1 ? '' : 's') + ' waiting on the human gate.');
+		if (linkedin)
+			lessons.push(linkedin + ' LinkedIn boolean hunt' + (linkedin === 1 ? '' : 's') + ' ready for the Mac agent.');
 		if (topHeat) lessons.push('Hottest intent heat this run: ' + topHeat + '.');
 		odds.push({
 			id: 'hound-convert',
@@ -330,7 +340,8 @@ function analyze(scout, stats, prior, now) {
 		});
 		exceptions.push({
 			id: 'human-gate-hound',
-			reason: 'Hound scouts never auto-post, email, or LinkedIn-connect; Carlos approves from the report / hound-queue.json.',
+			reason:
+				'Hound scouts never auto-post, email, or LinkedIn-connect; Carlos approves from the report / hound-queue.json.',
 		});
 		knowledge.push({
 			key: 'hound:last',
@@ -351,6 +362,77 @@ function analyze(scout, stats, prior, now) {
 				id: 'hound:linkedin',
 				text: 'Run the ' + linkedin + ' LinkedIn boolean searches on the Mac agent this week?',
 				why: 'LinkedIn intent queue',
+			});
+	} else if (scout === 'buffer-media') {
+		const siteDocs = Number(s.siteDocs) || 0;
+		const deadAssets = Number(s.deadAssets) || 0;
+		const ledgerFails = Number(s.ledgerFails) || 0;
+		const batches = Array.isArray(s.batches) ? s.batches.filter(Boolean) : [];
+		const total = Number(s.total) || siteDocs + deadAssets + ledgerFails;
+		if (total)
+			lessons.push(
+				total +
+					' Buffer media finding' +
+					(total === 1 ? '' : 's') +
+					' (' +
+					siteDocs +
+					' site docs, ' +
+					deadAssets +
+					' scheduled dead, ' +
+					ledgerFails +
+					' ledger fails).'
+			);
+		else lessons.push('Buffer media clean: no stranded LinkedIn documents or media failures this run.');
+		if (batches.length) lessons.push('Remedia batches: ' + batches.join(', ') + '.');
+		odds.push({
+			id: 'remedia-clears',
+			p: batches.length ? Math.min(0.9, 0.55 + batches.length * 0.08) : 0.12,
+			claim: batches.length
+				? 'remedia on ' +
+					batches.length +
+					' batch' +
+					(batches.length === 1 ? '' : 'es') +
+					' should clear most scheduled document 404s'
+				: 'low chance of a send-time media failure from this scan',
+		});
+		exceptions.push({
+			id: 'sent-docs-manual',
+			reason:
+				'Sent LinkedIn documents cannot be remedia’d; delete in the LinkedIn UI → --clear-sent-linkedin → --batch (#4246).',
+		});
+		exceptions.push({
+			id: 'pages-no-docs',
+			reason: 'Pages never hosts /document/*.pdf after #4643; Release flat {slug}.pdf or feed JPG only (#4679).',
+		});
+		knowledge.push({
+			key: 'buffer-media:playbook',
+			text: 'LinkedIn PDF carousel: upload missing {slug}.pdf to the batch Release, then buffer-batch.yml mode=remedia for those batches. Queue uses withLiveAssets feed fallback when the Release PDF 404s. Do not re-run Pages for missing docs.',
+			at,
+		});
+		if (batches.length)
+			knowledge.push({
+				key: 'buffer-media:last-batches',
+				text: 'Last remedia list: ' + batches.join(', '),
+				at,
+			});
+		if (batches.length)
+			questions.push({
+				id: 'buffer-media:remedia',
+				text:
+					'Run remedia for ' +
+					batches.join(', ') +
+					' (buffer-batch.yml mode=remedia), ticket a systemic Pages-path regression, or ignore this scan?',
+				why: 'stranded LinkedIn document media',
+			});
+		else if (ledgerFails)
+			questions.push({
+				id: 'buffer-media:ledger',
+				text:
+					ledgerFails +
+					' ledger media failure' +
+					(ledgerFails === 1 ? '' : 's') +
+					' — retry in Buffer, remedia nearby batches, or ticket?',
+				why: 'ledger media failures',
 			});
 	}
 
@@ -570,6 +652,7 @@ const SCOUT_SHORT = {
 	'field-sweep': 'Field',
 	trending: 'Trending',
 	hound: 'Hound',
+	'buffer-media': 'Buffer media',
 };
 
 /**
