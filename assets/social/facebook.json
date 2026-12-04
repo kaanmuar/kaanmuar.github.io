@@ -51,8 +51,9 @@
     "profile": "Facebook Page",
     "id": "4699756786914561",
     "at": "2026-12-04T20:31:15.329Z",
-    "result": "queued",
-    "checked": "2026-12-04T20:11:23.289Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/4699756786914561",
+    "checked": "2026-12-04T20:58:31.581Z"
    }
   ],
   "auto-2026-10-22/04-u-telegram-com": [
@@ -2481,6 +2482,126 @@
     "at": "2026-12-08T21:42:00.000Z",
     "result": "queued",
     "checked": "2026-12-04T20:11:23.313Z"
+   }
+  ],
+  "auto-2026-12-04/01-u-felleskjopet-no": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "122117235567532027",
+    "at": "2026-12-05T21:30:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-04T20:58:40.021Z"
+   }
+  ],
+  "auto-2026-12-04/02-u-ferrettigroup-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "122117235657532027",
+    "at": "2026-12-05T17:17:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-04T20:58:47.362Z"
+   }
+  ],
+  "auto-2026-12-04/03-u-fes-kita-de": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "122117235729532027",
+    "at": "2026-12-05T17:17:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-04T20:58:55.766Z"
+   }
+  ],
+  "auto-2026-12-04/04-u-fexpocruz-com-bo": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "122117235801532027",
+    "at": "2026-12-05T18:41:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-04T20:59:03.517Z"
+   }
+  ],
+  "auto-2026-12-04/05-u-ffbb-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "122117235939532027",
+    "at": "2026-12-06T18:55:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-04T20:59:15.355Z"
+   }
+  ],
+  "auto-2026-12-04/06-u-fft-fr": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "122117236089532027",
+    "at": "2026-12-06T20:21:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-04T20:59:22.498Z"
+   }
+  ],
+  "auto-2026-12-04/07-u-fidelityunited-ae": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "122117236185532027",
+    "at": "2026-12-07T20:14:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-04T20:59:30.210Z"
+   }
+  ],
+  "auto-2026-12-04/08-u-filinvestland-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "122117236263532027",
+    "at": "2026-12-05T18:41:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-04T20:59:37.175Z"
+   }
+  ],
+  "auto-2026-12-04/09-u-filippadesign-cl": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "122117236401532027",
+    "at": "2026-12-07T21:37:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-04T20:59:44.626Z"
+   }
+  ],
+  "auto-2026-12-04/10-u-financoop-cl": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "122117236557532027",
+    "at": "2026-12-08T21:42:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-04T20:59:53.325Z"
+   }
+  ],
+  "auto-2026-12-04/11-u-find247hub-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "122117236635532027",
+    "at": "2026-12-08T23:06:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-04T21:00:01.103Z"
+   }
+  ],
+  "auto-2026-12-04/12-u-finnlines-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "122117236719532027",
+    "at": "2026-12-09T22:58:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-04T21:00:08.157Z"
    }
   ],
   "battle-vs-2026-11/01-vs-seo-scorecard": [
