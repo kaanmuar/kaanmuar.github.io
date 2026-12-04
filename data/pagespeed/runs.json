@@ -1,6 +1,76 @@
 {
  "runs": [
   {
+   "at": "2026-12-04T07:57:12.075Z",
+   "run": {
+    "id": 47282072795,
+    "url": "https://github.com/kaanmuar/kaanmuar.github.io/actions/runs/47282072795"
+   },
+   "status": "ok",
+   "error": "",
+   "pages": 3424,
+   "scored": 3375,
+   "failed": 49,
+   "below": 1296,
+   "avg": {
+    "mobile": 89,
+    "desktop": 97
+   },
+   "safe": {
+    "branch": "pagespeed/safe-2026-12-04",
+    "files": [
+     "index.html"
+    ],
+    "fixes": [
+     {
+      "page": "index.html",
+      "kind": "lazy",
+      "detail": "Lazy-loaded 6 images or frames that start below 1.5 screens on phone and desktop."
+     }
+    ],
+    "pages": [
+     {
+      "file": "index.html",
+      "mobile": {
+       "before": 69,
+       "after": 70,
+       "runs": 5
+      },
+      "desktop": {
+       "before": 96,
+       "after": 96,
+       "runs": 5
+      },
+      "url": "https://carlosandmunoz.com/"
+     }
+    ],
+    "verdict": {
+     "up": false,
+     "reason": "No page rose 3 points or more.",
+     "drops": 0,
+     "rises": 0,
+     "missing": 0
+    },
+    "note": "",
+    "error": ""
+   },
+   "ai": {
+    "branch": null,
+    "files": [],
+    "fixes": [],
+    "pages": [],
+    "verdict": {
+     "up": false,
+     "reason": "Nothing to change.",
+     "drops": 0,
+     "rises": 0,
+     "missing": 0
+    },
+    "note": "",
+    "error": ""
+   }
+  },
+  {
    "at": "2026-12-03T07:19:07.749Z",
    "run": {
     "id": 47045600355,
