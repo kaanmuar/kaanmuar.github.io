@@ -89,6 +89,7 @@ service cloud.firestore {
             'qa_review_account_verify', 'qa_review_account_bulk', 'qa_review_account_compare', 'qa_review_account_delete',
             'qa_review_account_export', 'qa_review_account_fold', 'qa_review_account_multi',
             'qa_review_vs_lang', 'qa_review_vs_cta',
+            'first_value_action', 'paywall_viewed', 'category_tab_switched', 'finding_feedback_submitted',
             'hub_open', 'hub_play', 'hub_copy', 'hub_share', 'hub_download', 'hub_report',
             'post_play', 'post_copy', 'post_share', 'post_download', 'post_report', 'post_related'
           ])
