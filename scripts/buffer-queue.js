@@ -233,6 +233,9 @@ function batchIndex(root = path.join(ROOT, 'media/social-posts')) {
 					index.set('/media/social-posts/' + batch + '/' + sub + '/' + slug + '.jpg', name)
 				);
 				index.set('/releases/download/' + batch + '/' + slug + '.mp4', name);
+				// LinkedIn document PDFs: Pages path (pre-#4643) and Release flat name (#4679 remedia).
+				index.set('/media/social-posts/' + batch + '/document/' + slug + '.pdf', name);
+				index.set('/releases/download/' + batch + '/' + slug + '.pdf', name);
 				texts(cap, name);
 			}
 		}
