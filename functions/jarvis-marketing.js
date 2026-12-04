@@ -49,12 +49,15 @@ const listOf = (map) =>
 		.map((label) => ({ label, value: map[label] }))
 		.sort((a, b) => b.value - a.value || a.label.localeCompare(b.label));
 
-// "W1 E-pt Brazil" → { week: "W1", sequence: "E", lang: "pt", region: "Brazil" }; other names keep only the name.
+// "W1 E-pt Brazil" → { week: "W1", sequence: "E", lang: "pt", region: "Brazil" }.
+// Agency buy-click HTML (#4656) is a named Instantly campaign outside the week×seq pattern.
 function parseName(name) {
-	const m = /^(W\d+)\s+([A-Z])-([a-z]{2})\s+(\S.*)$/.exec(String(name || '').trim());
-	return m
-		? { week: m[1], sequence: m[2], lang: m[3], region: m[4] }
-		: { week: '', sequence: '', lang: '', region: '' };
+	const raw = String(name || '').trim();
+	const m = /^(W\d+)\s+([A-Z])-([a-z]{2})\s+(\S.*)$/.exec(raw);
+	if (m) return { week: m[1], sequence: m[2], lang: m[3], region: m[4] };
+	if (/^Agency buy-click/i.test(raw))
+		return { week: 'Agency', sequence: 'Agency', lang: 'multi', region: 'Worldwide' };
+	return { week: '', sequence: '', lang: '', region: '' };
 }
 
 function windowOf(schedule) {
@@ -439,7 +442,89 @@ async function campaignList(ctx) {
 		instantly(ctx, 'campaigns/analytics').catch(() => []),
 		leadCounts(ctx).catch(() => null),
 	]);
-	return campaignRows(list.items, Array.isArray(analytics) ? analytics : analytics.items, ctx.now, counts);
+	const items = Array.isArray(analytics) ? analytics : (analytics && analytics.items) || [];
+	const byId = {};
+	items.forEach((a) => {
+		if (a && a.campaign_id) byId[a.campaign_id] = a;
+	});
+	// Instantly's unfiltered analytics list often omits evergreen/named campaigns (#4659).
+	const missing = ((list && list.items) || []).filter((c) => c && c.id && !byId[c.id]).map((c) => c.id);
+	for (const id of missing.slice(0, 25)) {
+		try {
+			const extra = await instantly(ctx, 'campaigns/analytics?ids=' + encodeURIComponent(id));
+			const arr = Array.isArray(extra) ? extra : (extra && extra.items) || [];
+			arr.forEach((a) => {
+				if (a && a.campaign_id) byId[a.campaign_id] = a;
+			});
+		} catch (_) {
+			/* keep going */
+		}
+	}
+	return campaignRows(list.items, Object.values(byId), ctx.now, counts);
+}
+
+const AGENCY_CAMPAIGN = 'Agency buy-click HTML';
+
+async function agencyOutreach(ctx) {
+	const sync = await ctx.db.collection('jarvis_settings').doc('marketing_sync').get().catch(() => null);
+	const fromSync = sync && sync.exists && sync.data() && sync.data().agency ? sync.data().agency : null;
+	let campaign = null;
+	try {
+		needKey(ctx);
+		const list = await instantly(ctx, 'campaigns?limit=100');
+		const hit = ((list && list.items) || []).find((c) => String(c.name || '') === AGENCY_CAMPAIGN);
+		if (hit) {
+			const analRaw = await instantly(ctx, 'campaigns/analytics?ids=' + encodeURIComponent(hit.id)).catch(() => []);
+			const anal = (Array.isArray(analRaw) ? analRaw : (analRaw && analRaw.items) || [])[0] || {};
+			campaign = {
+				id: String(hit.id || ''),
+				name: String(hit.name || AGENCY_CAMPAIGN),
+				status: CAMPAIGN_STATUS[String(hit.status)] || 'status ' + hit.status,
+				dailyLimit: Number(hit.daily_limit) || 0,
+				mailboxes: hit.email_list || [],
+				window: windowOf(hit.campaign_schedule || {}),
+				leads: Number(anal.leads_count) || 0,
+				contacted: Number(anal.contacted_count) || 0,
+				sent: Number(anal.emails_sent_count) || 0,
+				opened: Number(anal.open_count_unique || anal.open_count) || 0,
+				replies: Number(anal.reply_count_unique || anal.reply_count) || 0,
+				bounced: Number(anal.bounced_count) || 0,
+				interested: Number(anal.total_interested || anal.total_opportunities) || 0,
+			};
+		}
+	} catch (error) {
+		if (!fromSync) throw error;
+	}
+	const sheet = (fromSync && fromSync.sheet) || {};
+	const scout = (fromSync && fromSync.scout) || {};
+	return {
+		at: (fromSync && fromSync.at) || new Date(ctx.now).toISOString(),
+		sheetUrl: (fromSync && fromSync.sheetUrl) || '',
+		note: (fromSync && fromSync.note) || '',
+		campaign: campaign || (fromSync && fromSync.campaign) || null,
+		sheet: {
+			rows: Number(sheet.rows) || 0,
+			contacted_instantly: Number(sheet.contacted_instantly) || 0,
+			contact_issue: Number(sheet.contact_issue) || 0,
+			no_email: Number(sheet.no_email) || 0,
+			ready_manual: Number(sheet.ready_manual) || 0,
+		},
+		scout: {
+			at: scout.at || '',
+			masterRows: Number(scout.masterRows) || 0,
+			launchd: scout.launchd || '',
+			actions: scout.actions || '',
+			report: scout.report || '',
+		},
+		links: [
+			{ label: 'Live Sheet', url: (fromSync && fromSync.sheetUrl) || '' },
+			{ label: 'Instantly Unibox', url: 'https://app.instantly.ai/app/unibox' },
+			{
+				label: 'Campaign in Instantly',
+				url: campaign && campaign.id ? 'https://app.instantly.ai/app/campaign/' + campaign.id : '',
+			},
+		].filter((l) => l.url),
+	};
 }
 
 const ready = (r, now) =>
@@ -498,6 +583,7 @@ async function marketing(ctx) {
 			needKey(ctx);
 			return campaignList(ctx);
 		}),
+		part('agency', () => agencyOutreach(ctx)),
 		part('sent', async () => {
 			needKey(ctx);
 			const [emails, leads, list, done] = await Promise.all([
@@ -710,6 +796,7 @@ function syncRows(doc, commands, now) {
 		jobs: arr(d.jobs, 10),
 		paused: arr(d.paused, 40),
 		kpis: arr((d.kpis || {}).weeks, 30),
+		agency: d.agency && typeof d.agency === 'object' ? d.agency : null,
 		commands: { pending: items.filter((c) => c.status === 'pending').length, items: items.slice(0, 30) },
 	};
 }
@@ -940,6 +1027,7 @@ module.exports = {
 	noteRows,
 	parseName,
 	windowOf,
+	agencyOutreach,
 	campaignAct,
 	mailboxAct,
 	block,

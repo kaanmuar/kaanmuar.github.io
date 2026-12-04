@@ -426,7 +426,20 @@ function paused(dir) {
 	}));
 }
 
+function agency(dir) {
+	// #4659: agency buy-click Instantly + scout snapshot for Jarvis Marketing / Scouts.
+	const file = path.join(dir, 'prospects', 'agencies', 'reports', 'agency-jarvis.json');
+	if (!fs.existsSync(file)) return null;
+	try {
+		const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+		return data && typeof data === 'object' ? data : null;
+	} catch (_) {
+		return null;
+	}
+}
+
 function snapshot(dir, state, now) {
+	const agencySnap = agency(dir);
 	return {
 		at: new Date(now).toISOString(),
 		host: process.env.GITHUB_ACTIONS ? 'GitHub Actions' : os.hostname(),
@@ -438,6 +451,7 @@ function snapshot(dir, state, now) {
 		jobs: jobs(state),
 		paused: paused(dir),
 		kpis: kpis(dir),
+		agency: agencySnap || undefined,
 	};
 }
 

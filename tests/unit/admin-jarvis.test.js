@@ -3645,6 +3645,12 @@ test('marketing (#1722): campaigns read their week, sequence, language, region, 
 		region: 'Brazil',
 	});
 	assert.deepEqual(marketingSrc.parseName('Newsletter'), { week: '', sequence: '', lang: '', region: '' });
+	assert.deepEqual(marketingSrc.parseName('Agency buy-click HTML'), {
+		week: 'Agency',
+		sequence: 'Agency',
+		lang: 'multi',
+		region: 'Worldwide',
+	});
 	assert.equal(
 		marketingSrc.windowOf({
 			schedules: [

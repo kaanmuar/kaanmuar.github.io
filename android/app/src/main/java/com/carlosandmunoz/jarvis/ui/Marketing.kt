@@ -364,6 +364,36 @@ fun MarketingScreen(s: UiState, vm: JarvisViewModel) {
         Muted("Send again forwards the same email, with its original text, from the mailbox that sent it: to the same address, or to another contact at the organisation.")
     }
 
+    val agency = mk.obj("agency")?.takeIf { it.isOk() } ?: sy?.obj("agency")
+    Panel("Agency buy-click + scout", id = "marketing-agency") {
+        if (agency == null) {
+            Muted(mk.obj("agency").str("error") ?: "Pull down for agency Instantly + scout progress (#4659).")
+            return@Panel
+        }
+        val uri = LocalUriHandler.current
+        val camp = agency.obj("campaign")
+        val sheet = agency.obj("sheet")
+        val scout = agency.obj("scout")
+        KpiPairs(listOf(
+            KpiData("Status", camp?.str("status") ?: camp?.str("statusLabel") ?: "—"),
+            KpiData("Leads", fmt(camp?.num("leads"))),
+            KpiData("Sent", fmt(camp?.num("sent"))),
+            KpiData("Opened", fmt(camp?.num("opened"))),
+            KpiData("Replies", fmt(camp?.num("replies")), alert = (camp?.num("replies") ?: 0.0) > 0),
+            KpiData("Bounced", fmt(camp?.num("bounced")), alert = (camp?.num("bounced") ?: 0.0) > 0),
+            KpiData("Sheet contacted", fmt(sheet?.num("contacted_instantly"))),
+            KpiData("Contact issues", fmt(sheet?.num("contact_issue")), alert = (sheet?.num("contact_issue") ?: 0.0) > 0),
+            KpiData("No email", fmt(sheet?.num("no_email"))),
+            KpiData("Scout rows", fmt(scout?.num("masterRows"))),
+        ))
+        camp?.str("name")?.let { Muted("$it · ${camp.str("window").orEmpty()} · daily ${fmt(camp.num("dailyLimit"))}") }
+        agency.str("note")?.takeIf { it.isNotBlank() }?.let { Muted(it) }
+        scout?.str("at")?.takeIf { it.isNotBlank() }?.let { Muted("Scout report $it · ${scout.str("actions").orEmpty()}") }
+        agency.str("sheetUrl")?.takeIf { it.isNotBlank() }?.let { url ->
+            TextButton({ runCatching { uri.openUri(url) } }) { Text("Live Sheet", color = J.cyan, fontSize = 13.sp) }
+        }
+    }
+
     Panel("Campaigns (Instantly)" + (camps?.objs("rows")?.size?.let { " · $it" } ?: ""), id = "marketing-campaigns") {
         if (camps == null) { Muted(mk.obj("campaigns").str("error") ?: ext.obj("marketing").str("error") ?: "Pull down to read the campaigns."); return@Panel }
         CampaignRows(camps, s, vm, ::ask)

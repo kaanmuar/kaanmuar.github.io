@@ -7,8 +7,9 @@ const SCOUT_LABEL = {
 	engagement: 'Engagement',
 	'field-sweep': 'Field sweep',
 	trending: 'Trending',
+	agency: 'Agency prospects',
 };
-const CADENCE = { tool: 7, engagement: 2, 'field-sweep': 3, trending: 3 };
+const CADENCE = { tool: 7, engagement: 2, 'field-sweep': 3, trending: 3, agency: 1 };
 const rowsOf = (block) => (block && Array.isArray(block.rows) ? block.rows : Array.isArray(block) ? block : []);
 
 export function view(ctx) {
@@ -99,6 +100,29 @@ export function view(ctx) {
 		? scoutBody(byScout.trending)
 		: `<p class="jv-empty">Trending scout has not learned yet (#3814 drafts).</p>`;
 
+	const agencyBlock = scoutsSnap && scoutsSnap.agency;
+	const agencyRows = rowsOf(agencyBlock);
+	const agencyBody =
+		agencyBlock && (agencyRows.length || agencyBlock.summary)
+			? (agencyBlock.summary ? `<p class="jv-note">${esc(agencyBlock.summary)}</p>` : '') +
+				(agencyRows.length
+					? table(
+							[
+								['Item', (r) => esc(r.label)],
+								['Detail', (r) => esc(r.note || '')],
+								[
+									'Status',
+									(r) =>
+										`<span class="jv-chip ${r.status === 'stale' ? 'c-slow' : 'c-fast'}">${esc(r.status || 'ok')}</span>`,
+								],
+							],
+							agencyRows,
+							'No agency scout rows.'
+						)
+					: '') +
+				`<div class="jv-actions"><button type="button" class="jv-btn" data-go="marketing">Open Marketing · agency</button></div>`
+			: `<p class="jv-empty">Agency prospect scout appears after outreach sync uploads agency-jarvis.json (#4659).</p>`;
+
 	const handoffBody = open.length
 		? `<ul class="jv-learn-qs">${open.map(qCard).join('')}</ul>`
 		: '<p class="jv-empty">No open questions. Scouts ask on their cadence when something needs a decision.</p>';
@@ -161,6 +185,7 @@ export function view(ctx) {
 			trendingBody,
 			{ wide: true, data: byScout.trending ? [byScout.trending] : [] }
 		)}
+        ${panel('scouts-agency', 'Agency prospects + buy-click', agencyBody, { wide: true, data: agencyRows })}
         ${panel('scouts-handoff', `Handoff${open.length ? ' · ' + open.length : ''}`, handoffBody, { wide: true, data: open })}
         ${panel('scouts-digest', 'Digest', digestBody, { wide: true, data: asked })}
         ${panel('scouts-links', 'Links', linksBody)}

@@ -5685,6 +5685,38 @@ export function mountJarvis({
 					)
 				: '<p class="jv-empty">The weekly KPI tracker is empty.</p>';
 
+		const agency = mk.agency && mk.agency.ok ? mk.agency : sy && sy.agency ? sy.agency : null;
+		const agCamp = agency && agency.campaign;
+		const agSheet = agency && agency.sheet;
+		const agScout = agency && agency.scout;
+		const agencyBody = !agency
+			? wait('marketing', 'Reading agency buy-click + scout…')
+			: stats([
+					{ label: 'Status', value: agCamp ? agCamp.status || agCamp.statusLabel : '—' },
+					{ label: 'Leads queued', value: agCamp ? agCamp.leads : '—' },
+					{ label: 'Sent', value: agCamp ? agCamp.sent : '—' },
+					{ label: 'Opened', value: agCamp ? agCamp.opened : '—' },
+					{ label: 'Replies', value: agCamp ? agCamp.replies : '—', alert: !!(agCamp && agCamp.replies) },
+					{ label: 'Bounced', value: agCamp ? agCamp.bounced : '—', alert: !!(agCamp && agCamp.bounced) },
+					{ label: 'Sheet contacted', value: agSheet ? agSheet.contacted_instantly : '—' },
+					{ label: 'Contact issues', value: agSheet ? agSheet.contact_issue : '—', alert: !!(agSheet && agSheet.contact_issue) },
+					{ label: 'No email (manual)', value: agSheet ? agSheet.no_email : '—' },
+					{ label: 'Scout rows', value: agScout ? agScout.masterRows : '—' },
+				]) +
+				(agCamp
+					? `<p class="jv-note">${esc(agCamp.name || 'Agency buy-click HTML')} · ${esc(agCamp.window || '')} · daily ${fmt(agCamp.dailyLimit || 0)}</p>`
+					: '') +
+				(agency.note ? `<p class="jv-note">${esc(agency.note)}</p>` : '') +
+				(agScout && agScout.at
+					? `<p class="jv-note">Scout last report ${esc(agScout.at)}${agScout.actions ? ' · ' + esc(agScout.actions) : ''}</p>`
+					: '') +
+				((agency.links || [])
+					.map((l) => `<a class="jv-link" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`)
+					.join(' · ') ||
+					(agency.sheetUrl
+						? `<a class="jv-link" href="${esc(agency.sheetUrl)}" target="_blank" rel="noopener">Live Sheet</a>`
+						: ''));
+
 		return (
 			head +
 			kpis([
@@ -5694,8 +5726,18 @@ export function mountJarvis({
 				{ label: 'LinkedIn sent today', value: li ? liSent + ' / ' + li.items.length : '—' },
 				{ label: 'Do not contact', value: sy ? sy.dnc.length : '—' },
 				{ label: 'Outreach synced', value: sy && sy.at ? when(sy.at) : '—', alert: !!(sy && sy.stale) },
+				{
+					label: 'Agency buy-click sent',
+					value: agCamp ? agCamp.sent : '—',
+					alert: !!(agCamp && agCamp.status === 'active' && !agCamp.sent),
+				},
 			]) +
 			`<div class="jv-grid">
+            ${panel('marketing-agency', 'Agency buy-click + scout', agencyBody, {
+							wide: true,
+							data: agency,
+							note: 'Instantly campaign Agency buy-click HTML (#4656) plus Sheet contact_status and the agency prospect scout (#4638). Replies land in Unibox and Marketing → Replies after the outreach sync.',
+						})}
             ${panel('marketing-sync', 'Outreach sync', syncBody, { data: cmds, note: 'The qa-lab-outreach Action runs what you ask here within a few minutes, and uploads the outreach folder after each job and every 3 hours. Replies and blocks go to Instantly at once.' })}
             ${panel('marketing-jobs', 'Outreach jobs', jobsBody, { data: sy && sy.jobs })}
             ${panel('marketing-leads', `Leads to approve${week ? ' · ' + esc(week.week) : ''}`, leadsBody, { wide: true, data: weekRows, note: 'With each outreach sync (at most once an hour) Jarvis translates top findings, re-runs the review of a site with no Live Report (twice at most) and approves complete leads. Rows marked "needs you" are the ones it cannot settle: use their buttons. Upload stays with you: the Mac sends the approved rows to their Instantly campaigns.' })}
