@@ -10,13 +10,13 @@
    every 30 minutes and it posts what has come due, at most PER_RUN per network a run (Telegram PER_RUN_TELEGRAM,
    #4661). Bluesky, Mastodon and Threads post each feed image with its x caption at the post's calendar.csv x slot;
    Instagram posts the feed image with its instagram caption at the instagram slot, and the story image at the
-   instagram-story slot (ROUTES). Telegram also posts portrait story art at those instagram-story slots as
-   telegram-story (channel photos, capped at TELEGRAM_STORIES_PER_DAY to match the boost level). A slot more than
-   MISSED_MS old is left alone, so connecting a network does not flood it with the backlog. A network whose secrets
-   are missing is skipped (Threads names THREADS_TOKEN when that is why). Threads Graph calls retry 5xx/429 via
-   scripts/threads-api.js (#3841). Threads also uses its composer (scripts/threads-compose.js, #2701): a topic, the
-   clip from the batch's release when it speaks the caption's language, polls in our reply under a quiz, GIFs,
-   quotes, spoilers, location tags and long-form text.
+   instagram-story slot (ROUTES). Real Telegram channel Stories (#4667) post from the Mac engagement agent
+   (WebK admin MTProto); open-social's telegram-story route is skipped in CI so it does not fall back to channel
+   photos. A slot more than MISSED_MS old is left alone, so connecting a network does not flood it with the backlog.
+   A network whose secrets are missing is skipped (Threads names THREADS_TOKEN when that is why). Threads Graph
+   calls retry 5xx/429 via scripts/threads-api.js (#3841). Threads also uses its composer (scripts/threads-compose.js,
+   #2701): a topic, the clip from the batch's release when it speaks the caption's language, polls in our reply under
+   a quiz, GIFs, quotes, spoilers, location tags and long-form text.
    Bluesky, Mastodon, Telegram and Instagram use theirs (scripts/open-social-compose.js): videos and reels, polls,
    quotes and replies, content warnings and link cards, each falling back to the plain card.
 
@@ -990,10 +990,26 @@ async function telegramUpload(chat, body, fields) {
 
 // The @qalab_live channel (TELEGRAM_BOT_TOKEN, TELEGRAM_CHANNEL), where scripts/telegram-live.js posts the Live Reports.
 // A bot cannot read a channel's history, so the ledger alone keeps a post from going out twice.
-// story=true posts portrait story art as a channel photo (Bot API cannot post channel Stories; #4661).
+// story=true is skipped here: real channel Stories need Carlos's WebK admin session on the Mac (#4667).
 function telegram(env = process.env, story = false) {
 	const chat = env.TELEGRAM_CHANNEL || '';
 	let user = '';
+	if (story) {
+		return {
+			ready: false,
+			skipWhy:
+				'Telegram channel Stories post from the Mac engagement agent (node scripts/engagement-browser/agent.js stories, #4667)',
+			async login() {
+				return 'Telegram stories (Mac)';
+			},
+			async recent() {
+				return [];
+			},
+			async post() {
+				throw new Error('telegram-story is Mac-only (#4667)');
+			},
+		};
+	}
 	async function call(method, body) {
 		const form = body instanceof FormData;
 		const res = await fetch(
