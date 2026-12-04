@@ -56,6 +56,8 @@ const BY_FUNCTION = {
 	sweep: list(SCAN),
 	// pastRerunReviews (#3458): same review browser as the sweep, plus SendGrid for the follow-up note.
 	pastRerunReviews: list(SCAN, MAIL),
+	// watchReviews (#1135): the review browser and its keys, plus SendGrid for the change alert.
+	watchReviews: list(SCAN, MAIL),
 	// placesProspects (#2120): Places Text Search for local-business prospects.
 	prospects: list(['PLACES_KEY']),
 	// wordfenceFeed (#3086): the free Wordfence Intelligence key (wordfence.com, Account > Integrations).

@@ -1,0 +1,323 @@
+'use strict';
+/* Scheduled monitoring (#1135, related #534): a signed-in owner asks for a daily or weekly re-review of one site, and
+   gets one mail only when the new run is worse than the last one. Skeleton MVP: no payment; entitlement() is the one
+   place pricing and credits plug in later (pricing TBD).
+
+   url_review_watches/<id>, id = first 32 hex of sha256(email:host):
+   { uid, email, host, cadence: 'daily'|'weekly', lang, enabled, alertEmail, lastRunAt, lastReportId, nextRunAt,
+     lastAlertAt, lastAlertReportId, retryAfter, failCount, leaseUntil, disabledReason, createdAt, updatedAt }
+   `uid` is the sign-in provider uid and can be '' for email-link sessions, so the owner key is `email` (the same key
+   the account export and delete use). In the MVP alertEmail is always the signed-in address: a watch never mails a
+   third party.
+
+   The tick (index.js watchReviews) is a dry run until WATCH_LIVE=1: it picks due rows and reports them, with no crawl.
+   Live, it reuses the review intake the past-report re-run uses and saves each run as a url_reviews row linked to the
+   previous one (watchOf). The mail follows the existing watch-mail gate (CONTINUOUS_WATCH_MAIL_SEND=on). Everything
+   here is pure or takes its I/O through `deps`, so the tests need no Firestore. */
+const crypto = require('crypto');
+
+const COLLECTION = 'url_review_watches';
+const CADENCES = ['daily', 'weekly'];
+const LANGS = ['en', 'es', 'pt', 'de', 'fr', 'it'];
+const HOUR = 3600000;
+const INTERVAL_MS = { daily: 24 * HOUR, weekly: 7 * 24 * HOUR };
+// A tick that runs a little early still counts, so a watch is not pushed a whole tick later every cycle.
+const SLACK_MS = HOUR;
+const LEASE_MS = 20 * 60000;
+const RETRY_MS = 6 * HOUR;
+const MAX_FAILS = 5;
+const MAX_PER_OWNER = 3;
+// Scores wobble by a point or two between runs; mail only for a real drop.
+const MIN_DROP = 3;
+const MIN_AREA_DROP = 10;
+
+const emailOf = (value) => {
+	const e = String(value || '')
+		.trim()
+		.toLowerCase();
+	return /^[^\s@/]+@[^\s@/][^\s@/.]*\.[^\s@/]+$/.test(e) && e.length <= 200 ? e : '';
+};
+
+function bareOf(host) {
+	return String(host || '')
+		.trim()
+		.toLowerCase()
+		.replace(/^https?:\/\//, '')
+		.replace(/^www\./, '')
+		.split(/[/?#]/)[0]
+		.split(':')[0];
+}
+
+// A public hostname only: at least one dot, letters in the last label (so no IP literal), no localhost.
+function validHost(bare) {
+	return (
+		bare.length <= 253 &&
+		/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]{1,62}$/.test(bare) &&
+		!/\.(?:local|localhost|internal|lan|home|test|invalid)$/.test(bare)
+	);
+}
+
+function idOf(email, host) {
+	return crypto
+		.createHash('sha256')
+		.update(emailOf(email) + ':' + bareOf(host))
+		.digest('hex')
+		.slice(0, 32);
+}
+
+const msOf = (value) =>
+	value && typeof value.toDate === 'function' ? value.toDate().getTime() : Date.parse(value || '') || 0;
+
+/** What the account API accepts for one watch. `owner` is the signed-in session: { email, uid }. */
+function clean(body, owner) {
+	const b = body || {};
+	const email = emailOf(owner && owner.email);
+	if (!email) return { ok: false, error: 'Sign in to watch a site.' };
+	const host = bareOf(b.host);
+	if (!validHost(host)) return { ok: false, error: 'Give the site as a public host name, like example.com.' };
+	const cadence = b.cadence == null || b.cadence === '' ? 'weekly' : String(b.cadence).toLowerCase();
+	if (!CADENCES.includes(cadence)) return { ok: false, error: 'Cadence is daily or weekly.' };
+	return {
+		ok: true,
+		id: idOf(email, host),
+		email,
+		uid: String((owner && owner.uid) || ''),
+		host,
+		cadence,
+		lang: LANGS.includes(b.lang) ? b.lang : 'en',
+		enabled: b.enabled !== false && b.enabled !== 'false',
+	};
+}
+
+/** Pricing stub. Later: read the owner's pass or credits here. `rows` are the owner's existing watch rows. */
+function entitlement(rows, host, env) {
+	const e = env || {};
+	const cap = Number(e.WATCH_MAX_PER_OWNER) > 0 ? Number(e.WATCH_MAX_PER_OWNER) : MAX_PER_OWNER;
+	const active = (rows || []).filter((row) => row.enabled === true && row.host !== host).length;
+	if (active >= cap) return { ok: false, plan: 'mvp-free', cap, why: 'You can watch up to ' + cap + ' sites for now.' };
+	return { ok: true, plan: 'mvp-free', cap, priceTbd: true };
+}
+
+/** The next doc to write for a set request; keeps the run history when the row already exists. */
+function upsert(existing, input, now) {
+	const at = new Date(now).toISOString();
+	const row = existing || {};
+	const turnedOn = input.enabled && row.enabled !== true;
+	return Object.assign({}, row, {
+		uid: input.uid || row.uid || '',
+		email: input.email,
+		alertEmail: input.email,
+		host: input.host,
+		cadence: input.cadence,
+		lang: input.lang || row.lang || 'en',
+		enabled: input.enabled,
+		lastRunAt: row.lastRunAt || '',
+		lastReportId: row.lastReportId || '',
+		// A new or re-enabled watch is due on the next tick; the first run is the baseline and mails nothing.
+		nextRunAt: turnedOn || !row.nextRunAt ? at : row.nextRunAt,
+		failCount: turnedOn ? 0 : row.failCount || 0,
+		retryAfter: turnedOn ? '' : row.retryAfter || '',
+		disabledReason: input.enabled ? '' : 'owner',
+		createdAt: row.createdAt || at,
+		updatedAt: at,
+	});
+}
+
+/** The row as the account API shows it: no uid, no lease. */
+function publicWatch(row) {
+	const r = row || {};
+	return {
+		id: r.id || idOf(r.email, r.host),
+		host: r.host || '',
+		cadence: r.cadence || 'weekly',
+		enabled: r.enabled === true,
+		alertEmail: r.alertEmail || '',
+		lastRunAt: r.lastRunAt || '',
+		lastReportId: r.lastReportId || '',
+		nextRunAt: r.nextRunAt || '',
+		lastAlertAt: r.lastAlertAt || '',
+		disabledReason: r.disabledReason || '',
+	};
+}
+
+function isDue(row, now) {
+	const r = row || {};
+	const at = Number(now) || Date.now();
+	if (r.enabled !== true || !CADENCES.includes(r.cadence) || !validHost(bareOf(r.host)) || !emailOf(r.alertEmail))
+		return false;
+	if (msOf(r.leaseUntil) > at) return false;
+	if (msOf(r.retryAfter) > at) return false;
+	const last = msOf(r.lastRunAt);
+	if (!last) return true;
+	return at - last >= INTERVAL_MS[r.cadence] - SLACK_MS;
+}
+
+/** Due rows, never-run first, then the longest wait; at most `limit`. */
+function dueWatches(rows, now, limit) {
+	const at = Number(now) || Date.now();
+	return (rows || [])
+		.filter((row) => isDue(row, at))
+		.sort((a, b) => msOf(a.lastRunAt) - msOf(b.lastRunAt) || String(a.id).localeCompare(String(b.id)))
+		.slice(0, Math.max(0, limit == null ? 5 : limit));
+}
+
+/**
+ * Whether a compareRuns result is bad enough to mail: the overall score fell by MIN_DROP or more, an area fell by
+ * MIN_AREA_DROP or more, or a finding is newly failing or risky. A null comparison (first run, or a report with
+ * no score) never alerts.
+ */
+function deltaGate(cmp, opts) {
+	const o = opts || {};
+	const minDrop = Number(o.minDrop) > 0 ? Number(o.minDrop) : MIN_DROP;
+	const minArea = Number(o.minAreaDrop) > 0 ? Number(o.minAreaDrop) : MIN_AREA_DROP;
+	if (!cmp) return { alert: false, reasons: [] };
+	const reasons = [];
+	if (cmp.before - cmp.now >= minDrop) reasons.push({ code: 'drop', before: cmp.before, now: cmp.now });
+	Object.keys(cmp.areas || {}).forEach((area) => {
+		const row = cmp.areas[area];
+		if (row && row.before - row.now >= minArea)
+			reasons.push({ code: 'area', area, before: row.before, now: row.now });
+	});
+	if (cmp.freshCount > 0) reasons.push({ code: 'fresh', count: cmp.freshCount, titles: cmp.fresh || [] });
+	return { alert: reasons.length > 0, reasons };
+}
+
+function ranPatch(row, record, now, extra) {
+	const at = new Date(now).toISOString();
+	return Object.assign(
+		{
+			lastRunAt: at,
+			lastReportId: record.id,
+			nextRunAt: new Date(now + INTERVAL_MS[row.cadence]).toISOString(),
+			failCount: 0,
+			retryAfter: '',
+			leaseUntil: '',
+			updatedAt: at,
+		},
+		extra || {}
+	);
+}
+
+function failedPatch(row, error, now) {
+	const fails = (Number(row.failCount) || 0) + 1;
+	const at = new Date(now).toISOString();
+	const patch = {
+		failCount: fails,
+		retryAfter: new Date(now + RETRY_MS).toISOString(),
+		lastError: String(error || 'review failed').slice(0, 160),
+		leaseUntil: '',
+		updatedAt: at,
+	};
+	if (fails >= MAX_FAILS) Object.assign(patch, { enabled: false, disabledReason: 'failing' });
+	return patch;
+}
+
+/**
+ * One watch, end to end. deps:
+ *   review(host, row)          -> a finished url_reviews-shaped record (status, id, report, lang, ...)
+ *   loadPrior(id)              -> the stored record for lastReportId, or null
+ *   save(record)               -> persists the new record
+ *   sendAlert({row, record, prior, cmp, gate}) -> { sent: boolean, why?: string }
+ *   compare(prior, report)     -> compareRuns
+ *   now()                      -> ms
+ * Returns { outcome, patch }: outcome is baseline | quiet | alerted | held | failed.
+ */
+async function runWatch(row, deps) {
+	const now = deps.now ? deps.now() : Date.now();
+	let record;
+	try {
+		record = await deps.review(row.host, row);
+	} catch (error) {
+		return { outcome: 'failed', patch: failedPatch(row, error && error.message, now) };
+	}
+	if (!record || record.status !== 'complete' || !record.report)
+		return { outcome: 'failed', patch: failedPatch(row, 'review did not complete', now) };
+
+	record.watchOf = row.lastReportId || '';
+	record.watchSubId = row.id;
+	await deps.save(record);
+
+	const prior = row.lastReportId ? await deps.loadPrior(row.lastReportId) : null;
+	if (!prior || !prior.report) return { outcome: 'baseline', patch: ranPatch(row, record, now), record };
+
+	const cmp = deps.compare(prior.report, record.report);
+	const gate = deltaGate(cmp);
+	if (!gate.alert) return { outcome: 'quiet', patch: ranPatch(row, record, now), record, cmp, gate };
+
+	let sent = { sent: false, why: 'no-sender' };
+	try {
+		sent = await deps.sendAlert({ row, record, prior, cmp, gate });
+	} catch (error) {
+		sent = { sent: false, why: String((error && error.message) || error).slice(0, 80) };
+	}
+	const at = new Date(now).toISOString();
+	return {
+		outcome: sent.sent ? 'alerted' : 'held',
+		patch: ranPatch(
+			row,
+			record,
+			now,
+			sent.sent ? { lastAlertAt: at, lastAlertReportId: record.id } : { heldAlertWhy: sent.why || '' }
+		),
+		record,
+		cmp,
+		gate,
+	};
+}
+
+/**
+ * One scheduled tick over the watch rows. dryRun lists what is due and touches nothing. deps adds:
+ *   claim(row)                 -> true when this tick holds the lease
+ *   finish(row, patch)         -> writes the patch
+ *   room()                     -> false when the tick is out of time
+ * opts: { live, limit, now }
+ */
+async function tick(rows, deps, opts) {
+	const o = opts || {};
+	const now = o.now || Date.now();
+	const due = dueWatches(rows, now, o.limit);
+	if (!o.live) {
+		return {
+			live: false,
+			due: due.length,
+			notes: due.map((row) => 'dry-run: would re-review ' + row.host + ' (' + row.cadence + ')'),
+		};
+	}
+	const notes = [];
+	let ran = 0;
+	for (const row of due) {
+		if (deps.room && !deps.room()) break;
+		if (!(await deps.claim(row))) continue;
+		const result = await runWatch(row, deps);
+		await deps.finish(row, result.patch);
+		ran += 1;
+		notes.push(row.host + ' ' + result.outcome);
+	}
+	return { live: true, due: due.length, ran, notes };
+}
+
+module.exports = {
+	COLLECTION,
+	CADENCES,
+	INTERVAL_MS,
+	SLACK_MS,
+	LEASE_MS,
+	RETRY_MS,
+	MAX_FAILS,
+	MAX_PER_OWNER,
+	MIN_DROP,
+	MIN_AREA_DROP,
+	emailOf,
+	bareOf,
+	validHost,
+	idOf,
+	clean,
+	entitlement,
+	upsert,
+	publicWatch,
+	isDue,
+	dueWatches,
+	deltaGate,
+	runWatch,
+	tick,
+};

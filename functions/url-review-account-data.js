@@ -15,6 +15,7 @@ const BY_EMAIL = [
 	['alerts', 'url_review_alerts'],
 	['failures', 'url_review_failures'],
 	['reruns', 'url_review_reruns'],
+	['watches', 'url_review_watches'],
 	['coupons', 'url_review_coupons'],
 	['redemptions', 'url_review_redemptions'],
 	['stopLinks', 'url_review_stop_links'],

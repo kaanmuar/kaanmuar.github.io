@@ -238,6 +238,7 @@ const JOB_NAMES = {
 	opsWatchdog: 'Daily system review',
 	sweepReviews: 'Country sweep',
 	pastRerunReviews: 'Past-report re-run',
+	watchReviews: 'Scheduled watches',
 	outreachSweep: 'Outreach sweep',
 	rivalSweep: 'Rival sweep',
 	placesProspects: 'Places prospects',

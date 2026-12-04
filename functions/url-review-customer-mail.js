@@ -2707,6 +2707,131 @@ function sharedOpenMail(record, at) {
 	};
 }
 
+// Scheduled-watch alert (#1135): only when a re-run shows a score drop or a new failing finding. `reasons` come from
+// url-review-watch-schedule.deltaGate; `delta` is url-review-watch-mail-delta.attachSections or null.
+const WATCH_ALERT = {
+	en: {
+		subject: '{host} changed since the last check: {before} to {now}',
+		title: 'Your watched site changed',
+		lead: 'The scheduled re-check of {host} found something worth a look.',
+		drop: 'The overall score fell from {before} to {now}.',
+		area: '{area} fell from {before} to {now}.',
+		fresh: '{n} new failing or risky finding(s): {titles}',
+		button: 'Open your account',
+		once: 'You get this mail only when something gets worse. Turn the watch off from your account.',
+	},
+	es: {
+		subject: '{host} cambió desde la última revisión: {before} a {now}',
+		title: 'Tu sitio vigilado cambió',
+		lead: 'La nueva revisión programada de {host} encontró algo que vale la pena mirar.',
+		drop: 'La puntuación general bajó de {before} a {now}.',
+		area: '{area} bajó de {before} a {now}.',
+		fresh: '{n} hallazgo(s) nuevo(s) en fallo o riesgo: {titles}',
+		button: 'Abrir tu cuenta',
+		once: 'Recibes este correo solo cuando algo empeora. Apaga la vigilancia desde tu cuenta.',
+	},
+	pt: {
+		subject: '{host} mudou desde a última verificação: {before} para {now}',
+		title: 'Seu site vigiado mudou',
+		lead: 'A nova verificação agendada de {host} encontrou algo que merece atenção.',
+		drop: 'A pontuação geral caiu de {before} para {now}.',
+		area: '{area} caiu de {before} para {now}.',
+		fresh: '{n} novo(s) achado(s) em falha ou risco: {titles}',
+		button: 'Abrir sua conta',
+		once: 'Você recebe este e-mail só quando algo piora. Desligue a vigilância na sua conta.',
+	},
+	de: {
+		subject: '{host} hat sich seit der letzten Prüfung verändert: {before} auf {now}',
+		title: 'Ihre überwachte Website hat sich verändert',
+		lead: 'Die geplante erneute Prüfung von {host} hat etwas gefunden, das einen Blick wert ist.',
+		drop: 'Die Gesamtpunktzahl sank von {before} auf {now}.',
+		area: '{area} sank von {before} auf {now}.',
+		fresh: '{n} neue(r) Befund(e) mit Fehler oder Risiko: {titles}',
+		button: 'Ihr Konto öffnen',
+		once: 'Sie erhalten diese Mail nur, wenn etwas schlechter wird. Schalten Sie die Überwachung in Ihrem Konto aus.',
+	},
+	fr: {
+		subject: '{host} a changé depuis la dernière vérification : {before} à {now}',
+		title: 'Votre site surveillé a changé',
+		lead: 'La nouvelle vérification programmée de {host} a relevé quelque chose qui mérite un coup d’œil.',
+		drop: 'Le score global est passé de {before} à {now}.',
+		area: '{area} est passé de {before} à {now}.',
+		fresh: '{n} nouveau(x) constat(s) en échec ou à risque : {titles}',
+		button: 'Ouvrir votre compte',
+		once: 'Vous ne recevez ce mail que lorsque quelque chose se dégrade. Désactivez la surveillance depuis votre compte.',
+	},
+	it: {
+		subject: '{host} è cambiato dall’ultimo controllo: da {before} a {now}',
+		title: 'Il tuo sito monitorato è cambiato',
+		lead: 'Il nuovo controllo programmato di {host} ha trovato qualcosa che merita attenzione.',
+		drop: 'Il punteggio complessivo è sceso da {before} a {now}.',
+		area: '{area} è sceso da {before} a {now}.',
+		fresh: '{n} nuovo/i risultato/i in errore o a rischio: {titles}',
+		button: 'Apri il tuo account',
+		once: 'Ricevi questa email solo quando qualcosa peggiora. Disattiva il monitoraggio dal tuo account.',
+	},
+};
+
+function watchAlertMail(record, options) {
+	const o = options || {};
+	const code = langOf(record && record.lang);
+	const t = WATCH_ALERT[code];
+	const host = (record && record.report && record.report.host) || o.host || '';
+	const cmp = o.cmp || {};
+	const subjectVars = { host, before: cmp.before, now: cmp.now };
+	const lines = (o.reasons || []).map((reason) => {
+		if (reason.code === 'drop') return fill(t.drop, { before: reason.before, now: reason.now });
+		if (reason.code === 'area')
+			return fill(t.area, { area: reason.area, before: reason.before, now: reason.now });
+		return fill(t.fresh, { n: reason.count, titles: (reason.titles || []).slice(0, 3).join('; ') });
+	});
+	const link = pageUrl(code, { report: record && record.id, utm_campaign: 'watch-alert' });
+	const why = fill(COPY[code].why, { host });
+	const delta = o.delta || null;
+	const list = lines
+		.map(
+			(line) =>
+				'<p style="margin:0 0 10px;font-size:15px;line-height:23px;color:' + TEXT.body + ';">' + esc(line) + '</p>'
+		)
+		.join('');
+	const inner =
+		fusion.band('QA-lab URL Review', esc(t.title)) +
+		bodyCell('22px 28px 22px', true, 'font-family:Arial,Helvetica,sans-serif;') +
+		'<p style="margin:0 0 14px;font-size:16px;line-height:25px;color:' +
+		TEXT.body +
+		';">' +
+		esc(fill(t.lead, { host })) +
+		'</p>' +
+		list +
+		(delta && delta.mailHtml ? '<div style="margin:6px 0 18px;">' + delta.mailHtml + '</div>' : '') +
+		button(link, t.button, true) +
+		'<p style="margin:6px 0 0;font-size:13px;line-height:19px;color:' +
+		TEXT.muted +
+		';">' +
+		esc(t.once) +
+		'</p>' +
+		'</td></tr>';
+	return {
+		lang: code,
+		subject: fill(t.subject, subjectVars),
+		text: [
+			t.title,
+			'',
+			fill(t.lead, { host }),
+			'',
+			lines.join('\n'),
+			delta && delta.text ? '\n' + delta.text : '',
+			'',
+			t.button + ': ' + link,
+			'',
+			t.once,
+			'',
+			footerText(COPY[code], why, { stopUrl: o.stopUrl }),
+		].join('\n'),
+		html: shell(code, fill(t.lead, { host }), inner, footerHtml(COPY[code], why, { stopUrl: o.stopUrl })),
+	};
+}
+
 const RECEIPT = {
 	en: {
 		subject: 'Your QA-lab URL Review receipt: {item}, US${amount}',
@@ -3054,6 +3179,7 @@ module.exports = {
 	PROMISE,
 	signInMail,
 	sharedOpenMail,
+	watchAlertMail,
 	receiptMail,
 	stopPage,
 	pageUrl,

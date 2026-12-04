@@ -23,6 +23,12 @@ const JOBS = [
 		what: "Finished-report re-run (#3458): one new review per past site (visitor, sweep, rival), sharing the sweep day's 96 cap; one follow-up mail with 50% (2 uses) only to addresses we already wrote to who did not opt out (PAST_RERUN_LIVE=1)",
 	},
 	{
+		job: 'watchReviews',
+		cron: '*/30 8-19 * * 1-6',
+		gap: 50,
+		what: "Scheduled watches (#1135): re-review the sites signed-in owners watch (daily or weekly, up to 2 a tick, capped per day) and mail the owner only when the score drops or a finding newly fails; a dry run until WATCH_LIVE=1, mail also needs CONTINUOUS_WATCH_MAIL_SEND=on",
+	},
+	{
 		job: 'outreachSweep',
 		cron: '*/15 * * * *',
 		gap: 20,
@@ -426,6 +432,11 @@ const BUDGETS = {
 		env: 'OUTREACH_CONCURRENCY',
 		value: 4,
 		why: 'Outreach-lane reviews a tick runs at once (#3166), 1 to 4; the per-day caps, not this, set the review browser bill',
+	},
+	watchPerDay: {
+		env: 'WATCH_PER_DAY',
+		value: 24,
+		why: 'Scheduled watches (#1135): one passive review each in the review browser, daytime only; ~$0.01 a review. Pricing is TBD, so the cap, not a charge, bounds the spend',
 	},
 	ownerNoticesPerDay: {
 		env: 'OWNER_NOTICES_PER_DAY',
