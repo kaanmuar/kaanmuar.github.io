@@ -22,6 +22,11 @@ const CHANGES = [
 		date: '2026-12-04',
 		items: [
 			{
+				face: 'history',
+				t: 'Since your last review',
+				d: 'A paid re-review of the same site shows overall and per-area score changes, plus how many findings were fixed or newly opened since the previous run.',
+			},
+			{
 				face: 'export',
 				t: 'Attack evidence as a JSON pack',
 				d: 'On a paid report with attack-source findings, downloading the evidence PDF also saves a structured JSON pack with the same rows, sources, and integrity hashes for auditors and security buyers.',
