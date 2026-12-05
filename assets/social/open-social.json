@@ -2138,10 +2138,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-05T05:36:41.715Z",
+    "at": "2026-12-05T06:09:47.468Z",
     "result": "failed",
     "error": "no feed image media/social-posts/auto-2026-11-20/story/04-u-artificearcondicionado-com-br.jpg",
-    "checked": "2026-12-05T05:36:41.716Z"
+    "checked": "2026-12-05T06:09:47.630Z"
    },
    {
     "channel": "instagram",
@@ -2175,10 +2175,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-05T05:36:41.763Z",
+    "at": "2026-12-05T06:09:47.756Z",
     "result": "failed",
     "error": "no feed image media/social-posts/auto-2026-11-20/story/09-u-artisans-bruno-fr.jpg",
-    "checked": "2026-12-05T05:36:41.814Z"
+    "checked": "2026-12-05T06:09:47.870Z"
    },
    {
     "channel": "instagram",
@@ -2430,10 +2430,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-05T05:36:41.643Z",
+    "at": "2026-12-05T06:09:47.324Z",
     "result": "failed",
     "error": "no feed image media/social-posts/auto-2026-12-02/story/10-u-electricistapanama-com.jpg",
-    "checked": "2026-12-05T05:36:41.715Z"
+    "checked": "2026-12-05T06:09:47.468Z"
    },
    {
     "channel": "instagram",
@@ -2478,12 +2478,21 @@
   ],
   "auto-2026-12-03/03-u-espace-medicodentaire-com": [
    {
+    "channel": "bluesky",
+    "profile": "qalaburlreview.bsky.social",
+    "id": "at://did:plc:m6w6neqnvwnyvuzevryyuaft/app.bsky.feed.post/3n3vnexovyx26",
+    "at": "2026-12-05T06:09:12.034Z",
+    "result": "sent",
+    "url": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3n3vnexovyx26",
+    "checked": "2026-12-05T06:09:30.925Z"
+   },
+   {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-05T05:36:41.716Z",
+    "at": "2026-12-05T06:09:47.630Z",
     "result": "failed",
     "error": "no feed image media/social-posts/auto-2026-12-03/story/03-u-espace-medicodentaire-com.jpg",
-    "checked": "2026-12-05T05:36:41.716Z"
+    "checked": "2026-12-05T06:09:47.630Z"
    },
    {
     "channel": "instagram",
@@ -2528,10 +2537,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-05T05:36:41.814Z",
+    "at": "2026-12-05T06:09:47.870Z",
     "result": "failed",
     "error": "no feed image media/social-posts/auto-2026-12-03/story/09-u-esprit-com-co.jpg",
-    "checked": "2026-12-05T05:36:41.883Z"
+    "checked": "2026-12-05T06:09:48.007Z"
    },
    {
     "channel": "instagram",
@@ -3426,10 +3435,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-05T05:36:41.716Z",
+    "at": "2026-12-05T06:09:47.630Z",
     "result": "failed",
     "error": "no feed image media/social-posts/launch-2026-10/pt/exports-story.jpg",
-    "checked": "2026-12-05T05:36:41.763Z"
+    "checked": "2026-12-05T06:09:47.755Z"
    },
    {
     "channel": "instagram",
@@ -3830,6 +3839,17 @@
     "result": "sent",
     "url": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3n3spiu4ozm22",
     "checked": "2026-12-04T02:09:28.782Z"
+   }
+  ],
+  "runs-100/27-cloudflare": [
+   {
+    "channel": "bluesky",
+    "profile": "qalaburlreview.bsky.social",
+    "id": "at://did:plc:m6w6neqnvwnyvuzevryyuaft/app.bsky.feed.post/3n3vnfhbypc22",
+    "at": "2026-12-05T06:09:30.925Z",
+    "result": "sent",
+    "url": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3n3vnfhbypc22",
+    "checked": "2026-12-05T06:09:46.197Z"
    }
   ],
   "runs-100/28-webdev": [
