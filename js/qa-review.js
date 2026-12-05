@@ -6598,7 +6598,13 @@
 								: '') +
 							(!slotRoot && window.QAReviewAsk && QAReviewAsk.cardLink ? QAReviewAsk.cardLink(item.id) : '') +
 							(!slotRoot && window.QAReviewFix ? QAReviewFix.cardLinks(item) : '') +
-							(current && current.report && current.report.insights === ins && !item.teaser ? feedbackRow(item) : '') +
+							(paid &&
+							current &&
+							current.report &&
+							current.report.insights === ins &&
+							!item.teaser
+								? feedbackRow(item)
+								: '') +
 							'</div>'
 					)
 					.join('')
