@@ -24,7 +24,6 @@ const CADENCE = {
 	'agency-prospect': 7,
 	agency: 1,
 };
-const LEARN_PANEL_SCOUTS = ['tool', 'trending', 'field-sweep', 'hound', 'buffer-media', 'promoter', 'agency-prospect'];
 const rowsOf = (block) => (block && Array.isArray(block.rows) ? block.rows : Array.isArray(block) ? block : []);
 
 export function view(ctx) {
@@ -132,16 +131,14 @@ export function view(ctx) {
 			`<div class="jv-actions"><button type="button" class="jv-btn" data-go="engagement">Open Engagement</button><button type="button" class="jv-btn" data-run="engagementScout">Run engagement scout</button></div>`
 		: waiting('engagement', 'Reading engagement scout…');
 
-	const learnPanel = (id) => {
+	const learnBody = (id) => {
 		const s = byScout[id];
-		const title = (SCOUT_LABEL[id] || id) + (s && s.runs ? ' · ' + fmt(s.runs) + ' runs' : '');
-		const body = s
-			? scoutBody(s)
-			: id === 'tool'
-				? waiting('scout-learn', 'Reading tool scout lessons…')
-				: `<p class="jv-empty">${esc(SCOUT_LABEL[id] || id)} has not learned yet.</p>`;
-		return panel('scouts-' + id, title, body, { wide: true, data: s ? [s] : [] });
+		if (s) return scoutBody(s);
+		if (id === 'tool') return waiting('scout-learn', 'Reading tool scout lessons…');
+		return `<p class="jv-empty">${esc(SCOUT_LABEL[id] || id)} has not learned yet.</p>`;
 	};
+	const learnTitle = (id) =>
+		(SCOUT_LABEL[id] || id) + (byScout[id] && byScout[id].runs ? ' · ' + fmt(byScout[id].runs) + ' runs' : '');
 
 	const agencyBlock = scoutsSnap && scoutsSnap.agency;
 	const agencyRows = rowsOf(agencyBlock);
@@ -217,7 +214,13 @@ export function view(ctx) {
 		`<div class="jv-grid">${briefPanel('scouts')}${goalsPanel('scouts')}
         ${panel('scouts-health', 'Scout health', healthBody, { wide: true, data: healthRows })}
         ${panel('scouts-engagement', 'Engagement scout', engagementBody, { wide: true })}
-        ${LEARN_PANEL_SCOUTS.map(learnPanel).join('')}
+        ${panel('scouts-tools', learnTitle('tool'), learnBody('tool'), { wide: true, data: byScout.tool ? [byScout.tool] : [] })}
+        ${panel('scouts-trending', learnTitle('trending'), learnBody('trending'), { wide: true, data: byScout.trending ? [byScout.trending] : [] })}
+        ${panel('scouts-field-sweep', learnTitle('field-sweep'), learnBody('field-sweep'), { wide: true, data: byScout['field-sweep'] ? [byScout['field-sweep']] : [] })}
+        ${panel('scouts-hound', learnTitle('hound'), learnBody('hound'), { wide: true, data: byScout.hound ? [byScout.hound] : [] })}
+        ${panel('scouts-buffer-media', learnTitle('buffer-media'), learnBody('buffer-media'), { wide: true, data: byScout['buffer-media'] ? [byScout['buffer-media']] : [] })}
+        ${panel('scouts-promoter', learnTitle('promoter'), learnBody('promoter'), { wide: true, data: byScout.promoter ? [byScout.promoter] : [] })}
+        ${panel('scouts-agency-prospect', learnTitle('agency-prospect'), learnBody('agency-prospect'), { wide: true, data: byScout['agency-prospect'] ? [byScout['agency-prospect']] : [] })}
         ${panel('scouts-agency', 'Agency prospects + buy-click', agencyBody, { wide: true, data: agencyRows })}
         ${panel('scouts-handoff', `Handoff${open.length ? ' · ' + open.length : ''}`, handoffBody, { wide: true, data: open })}
         ${panel('scouts-digest', 'Digest', digestBody, { wide: true, data: asked })}

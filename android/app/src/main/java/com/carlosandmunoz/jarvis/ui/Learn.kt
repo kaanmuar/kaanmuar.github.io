@@ -261,6 +261,8 @@ private fun LearnScoutPanel(scoutId: String, scout: JsonObject?) {
             "trending" -> "learn-trending"
             "hound" -> "learn-hound"
             "buffer-media" -> "learn-buffer-media"
+            "promoter" -> "learn-promoter"
+            "agency-prospect" -> "learn-agency-prospect"
             else -> return
         },
     ) {
