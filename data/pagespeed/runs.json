@@ -1,6 +1,53 @@
 {
  "runs": [
   {
+   "at": "2026-12-05T16:15:03.777Z",
+   "run": {
+    "id": 47532868343,
+    "url": "https://github.com/kaanmuar/kaanmuar.github.io/actions/runs/47532868343"
+   },
+   "status": "ok",
+   "error": "",
+   "pages": 3588,
+   "scored": 3571,
+   "failed": 17,
+   "below": 1680,
+   "avg": {
+    "mobile": 88,
+    "desktop": 97
+   },
+   "safe": {
+    "branch": null,
+    "files": [],
+    "fixes": [],
+    "pages": [],
+    "verdict": {
+     "up": false,
+     "reason": "Nothing to change.",
+     "drops": 0,
+     "rises": 0,
+     "missing": 0
+    },
+    "note": "",
+    "error": ""
+   },
+   "ai": {
+    "branch": null,
+    "files": [],
+    "fixes": [],
+    "pages": [],
+    "verdict": {
+     "up": false,
+     "reason": "Nothing to change.",
+     "drops": 0,
+     "rises": 0,
+     "missing": 0
+    },
+    "note": "",
+    "error": ""
+   }
+  },
+  {
    "at": "2026-12-04T07:57:12.075Z",
    "run": {
     "id": 47282072795,
