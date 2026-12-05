@@ -1095,6 +1095,17 @@
     "checked": "2026-12-04T15:22:50.692Z"
    }
   ],
+  "auto-2026-12-04/01-u-felleskjopet-no": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "229",
+    "at": "2026-12-05T22:52:48.809Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/229",
+    "checked": "2026-12-05T22:52:50.788Z"
+   }
+  ],
   "auto-2026-12-04/02-u-ferrettigroup-com": [
    {
     "channel": "telegram",
@@ -1823,6 +1834,17 @@
     "result": "sent",
     "url": "https://t.me/qalab_live/213",
     "checked": "2026-12-05T16:07:02.248Z"
+   }
+  ],
+  "problem-seeds-2026-12/02-seed-03-geo-citations": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "228",
+    "at": "2026-12-05T22:52:43.477Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/228",
+    "checked": "2026-12-05T22:52:48.809Z"
    }
   ],
   "promo-social-hub-2026-10/11-clips-pt": [
