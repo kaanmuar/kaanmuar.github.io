@@ -70,6 +70,7 @@
    "fixLines.0": "// SEO-03: Um mapa do site para french-stream.net é…",
    "fixLines.1": "esperar(aguardar res.text()).toMatch(/^sitemap:/im);",
    "caseId": "SEO-03",
+   "status": "pendente",
    "counter": "Revisão solicitada",
    "actionLabel": "Lição",
    "footRight": "Analisado em 5 de dezembro de 2026",
@@ -90,6 +91,7 @@
    "fixLines.0": "// FN-06: Jede Seite analysiert auf…",
    "fixLines.1": "//expect(…) – Öffnen Sie den Bericht für das vollständige Playwright-Beispiel",
    "caseId": "FN-06",
+   "status": "ausstehend",
    "counter": "Angeforderte Überprüfung",
    "actionLabel": "Lektion",
    "footRight": "Analysiert am 5. Dezember 2026",
@@ -108,6 +110,7 @@
    "body": "Chaque lien interne ouvert répond, et les robots de réponse et de recherche IA peuvent lire la page de démarrage. Mais les liens doivent avoir un texte visible.",
    "action": "Donnez à chaque lien un texte indiquant où il va. Une icône seule a besoin d’une étiquette aria.",
    "fixLines.0": "Donnez à chaque lien un texte, ou une étiquette aria lorsqu'il ne contient qu'une icône.",
+   "status": "en attente",
    "counter": "Examen demandé",
    "actionLabel": "Leçon",
    "footRight": "Analysé le 5 décembre 2026",
@@ -118,7 +121,7 @@
    "visual.areas.5.0": "Vitesse",
    "visual.note": "freundlichezaehne.at · 9 pages analysées · 5 décembre 2026",
    "cat.label": "Analyse réelle · demandé",
-   "cap.youtube": "Chaque lien interne ouvert répond, et les robots de réponse et de recherche IA peuvent lire la page de démarrage. Mais les liens doivent avoir un texte visible.\n\nAppliquez ceci : donnez à chaque lien un texte indiquant où il va. Une icône seule a besoin d’une étiquette aria.\n\nUne analyse automatisée des pages publiques le 5 décembre 2026, demandée via QA-lab URL Review. Un premier regard, pas un jugement.\n\nRapport complet : https://carlosandmunoz.com/qa-review.html?live=u-freundlichezaehne-at&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-freundlichezaehne-at\n\nExaminez votre propre site : https://carlosandmunoz.com/qa-review.html\n\nAvis demandés · QA-lab URL Review\n\n#Accessibility #Programming #SoftwareTesting #QA #A11y #WebDev #LearnOnYouTube #WCAG #Frontend #TestAutomation #InclusiveDesign #QAlab"
+   "cap.youtube": "Chaque lien interne ouvert répond, et les robots de réponse et de recherche IA peuvent lire la page de démarrage. Mais les liens doivent avoir un texte visible.\n\nAppliquez ceci : donnez à chaque lien un texte indiquant où il va. Une icône seule a besoin d’une étiquette aria.\n\nUne analyse automatisée des pages publiques le 5 décembre 2026, demandée via QA-lab URL Review. Un premier regard, pas un jugement.\n\nRapport complet : https://carlosandmunoz.com/qa-review.html?live=u-freundlichezaehne-at&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-freundlichezaehne-at\n\nExaminez votre propre site : https://carlosandmunoz.com/qa-review.html\n\nAvis demandés · QA-lab URL Review\n\n#Accessibility #Programming #JavaScript #QA #A11y #WebDev #LearnOnYouTube #WCAG #Frontend #TestAutomation #InclusiveDesign #QAlab"
   },
   "u-friendsweek-com": {
    "title.0": "friendsweek.com: 74.",
@@ -128,6 +131,7 @@
    "fixLines.0": "// SEC-02: friendsweek.com imposta HSTS",
    "fixLines.1": "wait(headers[\"strict-transport-security\"]).toBeTruthy();",
    "caseId": "SEC-02",
+   "status": "in attesa di",
    "counter": "Revisione richiesta",
    "actionLabel": "Lezione",
    "footRight": "Analizzato il 5 dicembre 2026",
@@ -138,7 +142,7 @@
    "visual.areas.5.0": "Velocità",
    "visual.note": "friendsweek.com · 6 pagine analizzate · 5 dicembre 2026",
    "cat.label": "Analisi reale · richiesto",
-   "cap.youtube": "Ogni collegamento interno aperto ha risposto e la risposta dell'IA e i crawler di ricerca possono leggere la pagina iniziale. Ma l'HSTS non viene inviato.\n\nPorta avanti questo concetto: invia Strict-Transport-Security con un'età massima di almeno un anno, in modo che i browser non provino mai più un semplice http.\n\nUn'analisi automatizzata delle pagine pubbliche il 5 dicembre 2026, richiesta tramite QA-lab URL Review. Una lettura di apertura, non una chiamata finale.\n\nRapporto completo: https://carlosandmunoz.com/qa-review.html?live=u-friendsweek-com&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-friendsweek-com\n\nControlla il tuo sito: https://carlosandmunoz.com/qa-review.html\n\nRevisioni richieste · QA-lab URL Review\n\n#WebSecurity #CyberSecurity #Vulnerability #QA #HSTS #HTTPS #LearnOnYouTube #TechTips #QualityAssurance #InfoSec #TestAutomation #QAlab"
+   "cap.youtube": "Ogni collegamento interno aperto ha risposto e la risposta dell'IA e i crawler di ricerca possono leggere la pagina iniziale. Ma l'HSTS non viene inviato.\n\nPorta avanti questo concetto: invia Strict-Transport-Security con un'età massima di almeno un anno, in modo che i browser non provino mai più un semplice http.\n\nUn'analisi automatizzata delle pagine pubbliche il 5 dicembre 2026, richiesta tramite QA-lab URL Review. Una lettura di apertura, non una chiamata finale.\n\nRapporto completo: https://carlosandmunoz.com/qa-review.html?live=u-friendsweek-com&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-friendsweek-com\n\nControlla il tuo sito: https://carlosandmunoz.com/qa-review.html\n\nRevisioni richieste · QA-lab URL Review\n\n#WebSecurity #Vulnerability #SoftwareTesting #QA #HSTS #HTTPS #LearnOnYouTube #TechTips #QualityAssurance #InfoSec #TestAutomation #QAlab"
   },
   "u-frimpiantiroma-it": {
    "title.0": "frimpiantiroma.it: 59.",
@@ -147,6 +151,7 @@
    "action": "Use native HTML elements first. When you use ARIA roles, nest them the way the role requires.",
    "fixLines.0": "// Gap: Certain ARIA roles must be contained by…",
    "fixLines.1": "Use native HTML elements first. When you use ARIA roles, nest them the w",
+   "status": "pending",
    "counter": "Requested review",
    "actionLabel": "Lesson",
    "footRight": "Analyzed on 5 Dec 2026",
@@ -168,6 +173,7 @@
    "fixLines.1": "aguarde page.goto(BASE + \"/\");",
    "fixLines.2": "esperar(encontrado).toBe(0);",
    "caseId": "FM-01",
+   "status": "pendente",
    "counter": "Revisão solicitada",
    "actionLabel": "Lição",
    "footRight": "Analisado em 5 de dezembro de 2026",
@@ -189,6 +195,7 @@
    "fixLines.1": "erwarten([301, 302, 307, 308]).toContain(res.status());",
    "fixLines.2": "erwarten(res.headers().location || \"\").toMatch(/^https:\\/\\//);",
    "caseId": "SEC-01",
+   "status": "ausstehend",
    "counter": "Angeforderte Überprüfung",
    "actionLabel": "Lektion",
    "footRight": "Analysiert am 5. Dezember 2026",
@@ -199,7 +206,7 @@
    "visual.areas.5.0": "Geschwindigkeit",
    "visual.note": "friocentro.com · 9 Seiten analysiert · 5. Dez. 2026",
    "cat.label": "Echte Prüfung · angefordert",
-   "cap.youtube": "Jeder geöffnete interne Link wurde beantwortet, und KI-Antwort- und Suchcrawler können die Startseite lesen. Aber einfaches http stellt die Site ohne Umleitung bereit.\n\nLektion: Leiten Sie jede HTTP-Anfrage mit einer permanenten 301 auf https um und fügen Sie dann HSTS hinzu.\n\nEine automatisierte Analyse öffentlicher Seiten am 5. Dezember 2026, angefordert über QA-lab URL Review. Eine Grundlinie, keine Entscheidung.\n\nÖffnen Sie den vollständigen Bericht: https://carlosandmunoz.com/qa-review.html?live=u-friocentro-com&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-friocentro-com\n\nÜberprüfen Sie Ihre eigene Website: https://carlosandmunoz.com/qa-review.html\n\nAngeforderte Bewertungen · QA-lab URL Review\n\n#WebSecurity #DevOps #SoftwareTesting #QA #HTTPS #Redirects #WebDevelopment #Coding #AppSec #TechnicalSEO #Testing #QAlab"
+   "cap.youtube": "Jeder geöffnete interne Link wurde beantwortet, und KI-Antwort- und Suchcrawler können die Startseite lesen. Aber einfaches http stellt die Site ohne Umleitung bereit.\n\nLektion: Leiten Sie jede HTTP-Anfrage mit einer permanenten 301 auf https um und fügen Sie dann HSTS hinzu.\n\nEine automatisierte Analyse öffentlicher Seiten am 5. Dezember 2026, angefordert über QA-lab URL Review. Eine Grundlinie, keine Entscheidung.\n\nÖffnen Sie den vollständigen Bericht: https://carlosandmunoz.com/qa-review.html?live=u-friocentro-com&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-friocentro-com\n\nÜberprüfen Sie Ihre eigene Website: https://carlosandmunoz.com/qa-review.html\n\nAngeforderte Bewertungen · QA-lab URL Review\n\n#WebSecurity #DevOps #CyberSecurity #QA #HTTPS #Redirects #WebDevelopment #Coding #AppSec #TechnicalSEO #Testing #QAlab"
   },
   "u-friocostaca-com": {
    "title.0": "friocostaca.com : 61.",
@@ -207,6 +214,7 @@
    "body": "Chaque lien externe qui a été vérifié a répondu, et les robots de réponse et de recherche IA peuvent lire la page de démarrage. Mais les liens doivent avoir un texte visible.",
    "action": "Donnez à chaque lien un texte indiquant où il va. Une icône seule a besoin d’une étiquette aria.",
    "fixLines.0": "Donnez à chaque lien un texte, ou une étiquette aria lorsqu'il ne contient qu'une icône.",
+   "status": "en attente",
    "counter": "Examen demandé",
    "actionLabel": "Leçon",
    "footRight": "Analysé le 5 décembre 2026",
@@ -217,7 +225,7 @@
    "visual.areas.5.0": "Vitesse",
    "visual.note": "friocostaca.com · 5 pages analysées · 5 décembre 2026",
    "cat.label": "Analyse réelle · demandé",
-   "cap.youtube": "Chaque lien externe qui a été vérifié a répondu, et les robots de réponse et de recherche IA peuvent lire la page de démarrage. Mais les liens doivent avoir un texte visible.\n\nLa leçon pour chaque équipe : donnez à chaque lien un texte indiquant où il va. Une icône seule a besoin d’une étiquette aria.\n\nUne analyse automatisée des pages publiques le 5 décembre 2026, demandée via QA-lab URL Review. Un point de départ, pas un verdict.\n\nRapport complet : https://carlosandmunoz.com/qa-review.html?live=u-friocostaca-com&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-friocostaca-com\n\nExaminez votre propre site : https://carlosandmunoz.com/qa-review.html\n\nAvis demandés · QA-lab URL Review\n\n#Accessibility #JavaScript #WebAssembly #QA #A11y #WebDev #Coding #Programming #DigitalAccessibility #QAEngineer #UXDesign #QAlab"
+   "cap.youtube": "Chaque lien externe qui a été vérifié a répondu, et les robots de réponse et de recherche IA peuvent lire la page de démarrage. Mais les liens doivent avoir un texte visible.\n\nLa leçon pour chaque équipe : donnez à chaque lien un texte indiquant où il va. Une icône seule a besoin d’une étiquette aria.\n\nUne analyse automatisée des pages publiques le 5 décembre 2026, demandée via QA-lab URL Review. Un point de départ, pas un verdict.\n\nRapport complet : https://carlosandmunoz.com/qa-review.html?live=u-friocostaca-com&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-friocostaca-com\n\nExaminez votre propre site : https://carlosandmunoz.com/qa-review.html\n\nAvis demandés · QA-lab URL Review\n\n#Accessibility #SoftwareTesting #WebAssembly #QA #A11y #WebDev #Coding #Programming #DigitalAccessibility #QAEngineer #UXDesign #QAlab"
   },
   "u-friomania-com": {
    "title.0": "friomania.com: 72.",
@@ -227,6 +235,7 @@
    "fixLines.0": "// SEC-02: friomania.com imposta HSTS",
    "fixLines.1": "wait(headers[\"strict-transport-security\"]).toBeTruthy();",
    "caseId": "SEC-02",
+   "status": "in attesa di",
    "counter": "Revisione richiesta",
    "actionLabel": "Lezione",
    "footRight": "Analizzato il 5 dicembre 2026",
@@ -237,7 +246,7 @@
    "visual.areas.5.0": "Velocità",
    "visual.note": "friomania.com · 4 pagine analizzate · 5 dicembre 2026",
    "cat.label": "Analisi reale · richiesto",
-   "cap.youtube": "Ogni collegamento interno aperto ha risposto e la risposta dell'IA e i crawler di ricerca possono leggere la pagina iniziale. Ma l'HSTS non viene inviato.\n\nLa lezione per ogni team: inviare Strict-Transport-Security con un'età massima di almeno un anno, in modo che i browser non riprovino mai più il semplice http.\n\nUn'analisi automatizzata delle pagine pubbliche il 5 dicembre 2026, richiesta tramite QA-lab URL Review. Un primo sguardo, non un giudizio.\n\nIl rapporto completo: https://carlosandmunoz.com/qa-review.html?live=u-friomania-com&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-friomania-com\n\nControlla il tuo sito: https://carlosandmunoz.com/qa-review.html\n\nRevisioni richieste · QA-lab URL Review\n\n#WebSecurity #SoftwareTesting #CyberSecurity #QA #HSTS #HTTPS #Coding #Programming #InfoSec #TestAutomation #AppSec #QAlab"
+   "cap.youtube": "Ogni collegamento interno aperto ha risposto e la risposta dell'IA e i crawler di ricerca possono leggere la pagina iniziale. Ma l'HSTS non viene inviato.\n\nLa lezione per ogni team: inviare Strict-Transport-Security con un'età massima di almeno un anno, in modo che i browser non riprovino mai più il semplice http.\n\nUn'analisi automatizzata delle pagine pubbliche il 5 dicembre 2026, richiesta tramite QA-lab URL Review. Un primo sguardo, non un giudizio.\n\nIl rapporto completo: https://carlosandmunoz.com/qa-review.html?live=u-friomania-com&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-friomania-com\n\nControlla il tuo sito: https://carlosandmunoz.com/qa-review.html\n\nRevisioni richieste · QA-lab URL Review\n\n#WebSecurity #CyberSecurity #Vulnerability #QA #HSTS #HTTPS #Coding #Programming #InfoSec #TestAutomation #AppSec #QAlab"
   },
   "u-friomaxsrl-com": {
    "title.0": "friomaxsrl.com: 60.",
@@ -248,6 +257,7 @@
    "fixLines.1": "await page.goto(BASE + \"/\");",
    "fixLines.2": "await expect(page).toHaveTitle(/\\S/);",
    "caseId": "FN-02",
+   "status": "pending",
    "counter": "Requested review",
    "actionLabel": "Lesson",
    "footRight": "Analyzed on 5 Dec 2026",
@@ -520,6 +530,11 @@
   "en\u0000friomaxsrl.com": "friomaxsrl.com",
   "en\u000020 pages analyzed": "20 pages analyzed",
   "en\u0000Carry this forward: Give every page a unique title of about 60 characters: the page first, the site second.": "Carry this forward: Give every page a unique title of about 60 characters: the page first, the site second.",
-  "en\u0000The full report:": "The full report:"
+  "en\u0000The full report:": "The full report:",
+  "pt\u0000pending": "pendente",
+  "de\u0000pending": "ausstehend",
+  "fr\u0000pending": "en attente",
+  "it\u0000pending": "in attesa di",
+  "es\u0000pending": "pendiente"
  }
 }

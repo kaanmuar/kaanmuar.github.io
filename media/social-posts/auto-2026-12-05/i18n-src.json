@@ -22,6 +22,7 @@
     "fixLines.0": "// SEO-03: A sitemap for french-stream.net is…",
     "fixLines.1": "expect(await res.text()).toMatch(/^sitemap:/im);",
     "caseId": "SEO-03",
+    "status": "pending",
     "counter": "Requested review",
     "actionLabel": "Lesson",
     "footRight": "Analyzed on 5 Dec 2026",
@@ -45,6 +46,7 @@
     "fixLines.0": "// FN-06: Every page analyzed on…",
     "fixLines.1": "// expect(…) — open the report for the full Playwright sample",
     "caseId": "FN-06",
+    "status": "pending",
     "counter": "Requested review",
     "actionLabel": "Lesson",
     "footRight": "Analyzed on 5 Dec 2026",
@@ -66,6 +68,7 @@
     "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But links must have discernible text.",
     "action": "Give every link text that says where it goes. An icon alone needs an aria-label.",
     "fixLines.0": "Give each link text, or an aria-label when it only holds an icon.",
+    "status": "pending",
     "counter": "Requested review",
     "actionLabel": "Lesson",
     "footRight": "Analyzed on 5 Dec 2026",
@@ -76,7 +79,7 @@
     "visual.areas.5.0": "Speed",
     "visual.note": "freundlichezaehne.at · 9 pages analyzed · 5 Dec 2026",
     "cat.label": "Real run · requested",
-    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But links must have discernible text.\n\nApply this: Give every link text that says where it goes. An icon alone needs an aria-label.\n\nOne automated analysis of public pages on 5 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.\n\nFull report: https://carlosandmunoz.com/qa-review.html?live=u-freundlichezaehne-at&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-freundlichezaehne-at\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#Accessibility #Programming #SoftwareTesting #QA #A11y #WebDev #LearnOnYouTube #WCAG #Frontend #TestAutomation #InclusiveDesign #QAlab"
+    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But links must have discernible text.\n\nApply this: Give every link text that says where it goes. An icon alone needs an aria-label.\n\nOne automated analysis of public pages on 5 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.\n\nFull report: https://carlosandmunoz.com/qa-review.html?live=u-freundlichezaehne-at&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-freundlichezaehne-at\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#Accessibility #Programming #JavaScript #QA #A11y #WebDev #LearnOnYouTube #WCAG #Frontend #TestAutomation #InclusiveDesign #QAlab"
    }
   },
   "u-friendsweek-com": {
@@ -89,6 +92,7 @@
     "fixLines.0": "// SEC-02: friendsweek.com sets HSTS",
     "fixLines.1": "expect(headers[\"strict-transport-security\"]).toBeTruthy();",
     "caseId": "SEC-02",
+    "status": "pending",
     "counter": "Requested review",
     "actionLabel": "Lesson",
     "footRight": "Analyzed on 5 Dec 2026",
@@ -99,7 +103,7 @@
     "visual.areas.5.0": "Speed",
     "visual.note": "friendsweek.com · 6 pages analyzed · 5 Dec 2026",
     "cat.label": "Real run · requested",
-    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.\n\nCarry this forward: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.\n\nOne automated analysis of public pages on 5 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.\n\nFull report: https://carlosandmunoz.com/qa-review.html?live=u-friendsweek-com&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-friendsweek-com\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#WebSecurity #CyberSecurity #Vulnerability #QA #HSTS #HTTPS #LearnOnYouTube #TechTips #QualityAssurance #InfoSec #TestAutomation #QAlab"
+    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.\n\nCarry this forward: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.\n\nOne automated analysis of public pages on 5 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.\n\nFull report: https://carlosandmunoz.com/qa-review.html?live=u-friendsweek-com&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-friendsweek-com\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#WebSecurity #Vulnerability #SoftwareTesting #QA #HSTS #HTTPS #LearnOnYouTube #TechTips #QualityAssurance #InfoSec #TestAutomation #QAlab"
    }
   },
   "u-frimpiantiroma-it": {
@@ -111,6 +115,7 @@
     "action": "Use native HTML elements first. When you use ARIA roles, nest them the way the role requires.",
     "fixLines.0": "// Gap: Certain ARIA roles must be contained by…",
     "fixLines.1": "Use native HTML elements first. When you use ARIA roles, nest them the w",
+    "status": "pending",
     "counter": "Requested review",
     "actionLabel": "Lesson",
     "footRight": "Analyzed on 5 Dec 2026",
@@ -134,6 +139,7 @@
     "fixLines.0": "// A11Y-01: Images on www.frioaire.com expose a…",
     "fixLines.1": "await page.goto(BASE + \"/\");",
     "fixLines.2": "expect(found).toBe(0);",
+    "status": "pending",
     "counter": "Requested review",
     "actionLabel": "Lesson",
     "footRight": "Analyzed on 5 Dec 2026",
@@ -144,7 +150,7 @@
     "visual.areas.5.0": "Speed",
     "visual.note": "frioaire.com · 20 pages analyzed · 5 Dec 2026",
     "cat.label": "Real run · requested",
-    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 700 images have no alt attribute.\n\nLesson: Describe what each image shows in its alt attribute, and use alt=\"\" on purely decorative ones.\n\nOne automated analysis of public pages on 5 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.\n\nRead the complete report: https://carlosandmunoz.com/qa-review.html?live=u-frioaire-com&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-frioaire-com\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#Accessibility #SoftwareTesting #JavaScript #QA #A11y #WebDev #Coding #Programming #UXDesign #WebDesign #SDET #QAlab"
+    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 700 images have no alt attribute.\n\nLesson: Describe what each image shows in its alt attribute, and use alt=\"\" on purely decorative ones.\n\nOne automated analysis of public pages on 5 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.\n\nRead the complete report: https://carlosandmunoz.com/qa-review.html?live=u-frioaire-com&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-frioaire-com\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#Accessibility #JavaScript #SoftwareTesting #QA #A11y #WebDev #Coding #Programming #UXDesign #WebDesign #SDET #QAlab"
    }
   },
   "u-friocaf-cl": {
@@ -158,6 +164,7 @@
     "fixLines.1": "await page.goto(BASE + \"/\");",
     "fixLines.2": "expect(found).toBe(0);",
     "caseId": "FM-01",
+    "status": "pending",
     "counter": "Requested review",
     "actionLabel": "Lesson",
     "footRight": "Analyzed on 5 Dec 2026",
@@ -182,6 +189,7 @@
     "fixLines.1": "expect([301, 302, 307, 308]).toContain(res.status());",
     "fixLines.2": "expect(res.headers().location || \"\").toMatch(/^https:\\/\\//);",
     "caseId": "SEC-01",
+    "status": "pending",
     "counter": "Requested review",
     "actionLabel": "Lesson",
     "footRight": "Analyzed on 5 Dec 2026",
@@ -192,7 +200,7 @@
     "visual.areas.5.0": "Speed",
     "visual.note": "friocentro.com · 9 pages analyzed · 5 Dec 2026",
     "cat.label": "Real run · requested",
-    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But plain http serves the site without redirecting.\n\nLesson: Redirect every http request to https with one permanent 301, then add HSTS.\n\nOne automated analysis of public pages on 5 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.\n\nOpen the full report: https://carlosandmunoz.com/qa-review.html?live=u-friocentro-com&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-friocentro-com\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#WebSecurity #DevOps #SoftwareTesting #QA #HTTPS #Redirects #WebDevelopment #Coding #AppSec #TechnicalSEO #Testing #QAlab"
+    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But plain http serves the site without redirecting.\n\nLesson: Redirect every http request to https with one permanent 301, then add HSTS.\n\nOne automated analysis of public pages on 5 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.\n\nOpen the full report: https://carlosandmunoz.com/qa-review.html?live=u-friocentro-com&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-friocentro-com\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#WebSecurity #DevOps #CyberSecurity #QA #HTTPS #Redirects #WebDevelopment #Coding #AppSec #TechnicalSEO #Testing #QAlab"
    }
   },
   "u-friocostaca-com": {
@@ -203,6 +211,7 @@
     "body": "Every external link that was checked answered, and AI answer and search crawlers may read the start page. But links must have discernible text.",
     "action": "Give every link text that says where it goes. An icon alone needs an aria-label.",
     "fixLines.0": "Give each link text, or an aria-label when it only holds an icon.",
+    "status": "pending",
     "counter": "Requested review",
     "actionLabel": "Lesson",
     "footRight": "Analyzed on 5 Dec 2026",
@@ -213,7 +222,7 @@
     "visual.areas.5.0": "Speed",
     "visual.note": "friocostaca.com · 5 pages analyzed · 5 Dec 2026",
     "cat.label": "Real run · requested",
-    "cap.youtube": "Every external link that was checked answered, and AI answer and search crawlers may read the start page. But links must have discernible text.\n\nThe lesson for every team: Give every link text that says where it goes. An icon alone needs an aria-label.\n\nOne automated analysis of public pages on 5 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.\n\nFull report: https://carlosandmunoz.com/qa-review.html?live=u-friocostaca-com&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-friocostaca-com\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#Accessibility #JavaScript #WebAssembly #QA #A11y #WebDev #Coding #Programming #DigitalAccessibility #QAEngineer #UXDesign #QAlab"
+    "cap.youtube": "Every external link that was checked answered, and AI answer and search crawlers may read the start page. But links must have discernible text.\n\nThe lesson for every team: Give every link text that says where it goes. An icon alone needs an aria-label.\n\nOne automated analysis of public pages on 5 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.\n\nFull report: https://carlosandmunoz.com/qa-review.html?live=u-friocostaca-com&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-friocostaca-com\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#Accessibility #SoftwareTesting #WebAssembly #QA #A11y #WebDev #Coding #Programming #DigitalAccessibility #QAEngineer #UXDesign #QAlab"
    }
   },
   "u-friomania-com": {
@@ -226,6 +235,7 @@
     "fixLines.0": "// SEC-02: friomania.com sets HSTS",
     "fixLines.1": "expect(headers[\"strict-transport-security\"]).toBeTruthy();",
     "caseId": "SEC-02",
+    "status": "pending",
     "counter": "Requested review",
     "actionLabel": "Lesson",
     "footRight": "Analyzed on 5 Dec 2026",
@@ -236,7 +246,7 @@
     "visual.areas.5.0": "Speed",
     "visual.note": "friomania.com · 4 pages analyzed · 5 Dec 2026",
     "cat.label": "Real run · requested",
-    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.\n\nThe lesson for every team: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.\n\nOne automated analysis of public pages on 5 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.\n\nThe full report: https://carlosandmunoz.com/qa-review.html?live=u-friomania-com&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-friomania-com\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#WebSecurity #SoftwareTesting #CyberSecurity #QA #HSTS #HTTPS #Coding #Programming #InfoSec #TestAutomation #AppSec #QAlab"
+    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.\n\nThe lesson for every team: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.\n\nOne automated analysis of public pages on 5 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.\n\nThe full report: https://carlosandmunoz.com/qa-review.html?live=u-friomania-com&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-friomania-com\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#WebSecurity #CyberSecurity #Vulnerability #QA #HSTS #HTTPS #Coding #Programming #InfoSec #TestAutomation #AppSec #QAlab"
    }
   },
   "u-friomaxsrl-com": {
@@ -250,6 +260,7 @@
     "fixLines.1": "await page.goto(BASE + \"/\");",
     "fixLines.2": "await expect(page).toHaveTitle(/\\S/);",
     "caseId": "FN-02",
+    "status": "pending",
     "counter": "Requested review",
     "actionLabel": "Lesson",
     "footRight": "Analyzed on 5 Dec 2026",
@@ -271,6 +282,7 @@
     "body": "Every page has a title, and AI answer and search crawlers may read the start page. But buttons must have discernible text.",
     "action": "Give every button text or an aria-label, so a screen reader can announce it.",
     "fixLines.0": "Give each icon button visible text or an aria-label.",
+    "status": "pending",
     "counter": "Requested review",
     "actionLabel": "Lesson",
     "footRight": "Analyzed on 5 Dec 2026",
@@ -281,7 +293,7 @@
     "visual.areas.5.0": "Speed",
     "visual.note": "friopanama.com · 20 pages analyzed · 5 Dec 2026",
     "cat.label": "Real run · requested",
-    "cap.youtube": "Every page has a title, and AI answer and search crawlers may read the start page. But buttons must have discernible text.\n\nWhat to change: Give every button text or an aria-label, so a screen reader can announce it.\n\nOne automated analysis of public pages on 5 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.\n\nFull report: https://carlosandmunoz.com/qa-review.html?live=u-friopanama-com&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-friopanama-com\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#Accessibility #Programming #SoftwareTesting #QA #A11y #WebDev #LearnOnYouTube #TechTips #WebDevelopment #QualityAssurance #WCAG #QAlab"
+    "cap.youtube": "Every page has a title, and AI answer and search crawlers may read the start page. But buttons must have discernible text.\n\nWhat to change: Give every button text or an aria-label, so a screen reader can announce it.\n\nOne automated analysis of public pages on 5 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.\n\nFull report: https://carlosandmunoz.com/qa-review.html?live=u-friopanama-com&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-friopanama-com\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#Accessibility #Programming #JavaScript #QA #A11y #WebDev #LearnOnYouTube #TechTips #WebDevelopment #SoftwareTesting #QualityAssurance #QAlab"
    }
   }
  }
