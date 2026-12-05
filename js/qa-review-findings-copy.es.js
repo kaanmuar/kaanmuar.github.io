@@ -1176,7 +1176,7 @@
       "a11y.renderedPages_other": "{n} páginas renderizadas",
       "a11y.example": ", por ejemplo {list}",
       "a11y.on": "En {pages}.",
-      "ax.evidence": "axe-core {version} encontró {elements} en {pages}{example}. Impacto: {impact}.",
+      "ax.evidence": "axe-core {version} encontró {elements}{locator} en {pages}{example}. Impacto: {impact}.",
       "ax.impact.critical": "crítico",
       "ax.impact.serious": "grave",
       "ax.impact.moderate": "moderado",
