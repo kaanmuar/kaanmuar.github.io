@@ -735,6 +735,9 @@
         .exec-cols .meta-line { display: block; margin: 0; }
         .history { border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 12px; }
         .history p { margin: 0; }
+        .history-areas { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 8px; }
+        .history-area { display: inline-flex; gap: 6px; align-items: baseline; padding: 2px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel-2); font-size: 12px; }
+        .history-area b { font-weight: 600; }
         .history-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .delta { font-size: 12px; font-weight: 700; color: var(--muted); }
         .delta.up { color: var(--green); } .delta.down { color: var(--red); }
@@ -2360,7 +2363,8 @@
 <script src="js/qa-review-compare-copy.js?v=20261110-3350" defer></script>
 <script src="js/qa-review-batch-copy.js?v=20261120-3999" defer></script>
 <script src="js/qa-review-batch.js?v=20261120-3999" defer></script>
-<script src="js/qa-review-report-copy.js?v=20261125-4329" defer></script>
+<script src="js/qa-review-report-copy.js?v=20261204-3495" defer></script>
+<script src="js/qa-review-history.js?v=20261204-3495" defer></script>
 <script src="js/qa-review-unlock-gate.js?v=20261127-4432" defer></script>
 <script src="js/qa-review-sticky-unlock.js?v=20261127-4464" defer></script>
 <script src="js/qa-review-findings-copy.fr.js?v=20261118-3779" defer></script>
@@ -2371,7 +2375,7 @@
 <script src="js/qa-review-collapsed-report.js?v=20261127-4463" defer></script>
 <script src="js/qa-review-statuscard.js?v=20261127-4430" defer></script>
 <script src="js/qa-review-entry-mobile.js?v=20261127-4462" defer></script>
-<script src="js/qa-review.js?v=20261204-4697" defer></script><script src="js/qa-review-benchmark.js?v=20261128b" defer></script>
+<script src="js/qa-review.js?v=20261204-3495" defer></script><script src="js/qa-review-benchmark.js?v=20261128b" defer></script>
 <script src="js/qa-review-multi.js?v=20261120-3826" defer></script>
 <script src="js/url-suggest.js?v=20261120-3988" defer></script>
 <script src="js/qa-review-live.js?v=20261110d" defer></script>
