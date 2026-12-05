@@ -22,6 +22,11 @@ const CHANGES = [
 		date: '2026-12-04',
 		items: [
 			{
+				face: 'fixfirst',
+				t: 'Fix first on the report',
+				d: 'A paid report opens with a short Fix first list: the top open findings in plain words, with effort and a path to ask or buy a fix.',
+			},
+			{
 				face: 'history',
 				t: 'Since your last review',
 				d: 'A paid re-review of the same site shows overall and per-area score changes, plus how many findings were fixed or newly opened since the previous run.',
