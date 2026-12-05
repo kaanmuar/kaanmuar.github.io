@@ -1,7 +1,9 @@
 'use strict';
 
-/* Attack-source evidence PDF for paid reports only (#3925). */
+/* Attack-source evidence PDF for paid reports only (#3925).
+ * Structured evidence pack manifest (#4697) rides alongside the PDF. */
 
+const crypto = require('crypto');
 const targeted = require('./url-review-targeted');
 const watchCases = require('./url-review-watch');
 const findingsCopy = require('./url-review-findings-copy');
@@ -540,12 +542,90 @@ function page(record, options) {
 	return { html, filename: 'qa-lab-' + slug + '-' + label(lang, 'file') + '.pdf' };
 }
 
+function hashBytes(buf) {
+	if (buf == null || buf === '') return '';
+	const raw = Buffer.isBuffer(buf) ? buf : Buffer.from(String(buf), typeof buf === 'string' ? 'utf8' : undefined);
+	return crypto.createHash('sha256').update(raw).digest('hex');
+}
+
+// Auditor-ready JSON next to the PDF (#4697). Paid reports only; same gate as meta().
+function manifest(record, opts) {
+	const options = opts || {};
+	const lang = customerMail.langOf(options.lang || (record && record.lang) || 'en');
+	const gate = meta(record);
+	if (!gate.ok) {
+		return { ok: false, reason: gate.reason, pack: null };
+	}
+	const report = (record && record.report) || {};
+	const host = String(report.host || '').trim();
+	const id = String((record && record.id) || report.id || '')
+		.replace(/[^a-f0-9]/g, '')
+		.slice(0, 32);
+	const targetedBlock = report.targeted && typeof report.targeted === 'object' ? report.targeted : null;
+	const deepBlock = record && record.deep && typeof record.deep === 'object' ? record.deep : null;
+	const built = page(record, { lang });
+	const htmlSha256 = hashBytes(built.html);
+	const pdfSha256 = options.pdfBytes ? hashBytes(options.pdfBytes) : '';
+	const findings = gate.rows.map((row) => ({
+		key: row.key,
+		title: row.title,
+		severity: row.level,
+		source: row.source || '',
+		observedUtc: row.time || '',
+		detail: row.evidence || '',
+		deep: !!row.deep,
+	}));
+	const pack = {
+		schema: 'qa-lab.evidence-pack.v1',
+		kind: 'attack-source',
+		generatedAt: new Date().toISOString(),
+		lang,
+		report: {
+			id: id || null,
+			host,
+			fetchedAt: toUtcIso(report.fetchedAt) || null,
+			paid: true,
+		},
+		sources: {
+			read: Array.isArray(targetedBlock && targetedBlock.sourcesRead) ? targetedBlock.sourcesRead.slice() : [],
+			skipped: Array.isArray(targetedBlock && targetedBlock.sourcesSkipped) ? targetedBlock.sourcesSkipped.slice() : [],
+			deepRead: Array.isArray(deepBlock && deepBlock.sourcesRead) ? deepBlock.sourcesRead.slice() : [],
+			attributions: []
+				.concat(
+					Array.isArray(targetedBlock && targetedBlock.attributions) ? targetedBlock.attributions : [],
+					Array.isArray(deepBlock && deepBlock.attributions) ? deepBlock.attributions : []
+				)
+				.filter(Boolean),
+		},
+		findings,
+		integrity: {
+			htmlSha256,
+			pdfSha256: pdfSha256 || null,
+			findingCount: findings.length,
+		},
+		pdfFilename: built.filename,
+	};
+	const slug =
+		host
+			.replace(/[^a-z0-9.-]/gi, '-')
+			.replace(/-+/g, '-')
+			.slice(0, 60) || 'site';
+	return {
+		ok: true,
+		pack,
+		filename: 'qa-lab-' + slug + '-' + label(lang, 'file') + '.json',
+		json: JSON.stringify(pack, null, 2),
+	};
+}
+
 module.exports = {
 	FINDING_KEYS,
 	SOURCE_HINTS,
 	rows,
 	meta,
 	page,
+	manifest,
+	hashBytes,
 	paidReport,
 	checksRead,
 	sourcesForKey,

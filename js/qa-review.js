@@ -5850,6 +5850,16 @@
 		}
 	}
 
+	function triggerDownload(blob, filename) {
+		const link = document.createElement('a');
+		link.href = URL.createObjectURL(blob);
+		link.download = filename;
+		document.body.appendChild(link);
+		link.click();
+		link.remove();
+		setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+	}
+
 	async function downloadEvidencePdf() {
 		const button = document.getElementById('targeted-evidence-pdf');
 		if (!button || !current || !current.paid || !current.report) return;
@@ -5863,15 +5873,17 @@
 				setStatus(rc.t('evidencePdfFailed'), true);
 				return;
 			}
-			const link = document.createElement('a');
-			link.href = URL.createObjectURL(
-				new Blob([Uint8Array.from(atob(data.pdf), (ch) => ch.charCodeAt(0))], { type: 'application/pdf' })
+			triggerDownload(
+				new Blob([Uint8Array.from(atob(data.pdf), (ch) => ch.charCodeAt(0))], { type: 'application/pdf' }),
+				data.filename || 'qa-lab-attack-evidence.pdf'
 			);
-			link.download = data.filename || 'qa-lab-attack-evidence.pdf';
-			document.body.appendChild(link);
-			link.click();
-			link.remove();
-			setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+			// Auditor JSON pack (#4697) next to the PDF when the server returns it.
+			if (data.manifest && typeof data.manifest === 'object') {
+				triggerDownload(
+					new Blob([JSON.stringify(data.manifest, null, 2)], { type: 'application/json' }),
+					data.manifestFilename || 'qa-lab-attack-evidence.json'
+				);
+			}
 			setStatus(rc.t('evidencePdfDone'), false);
 			if (window.SiteAnalytics) SiteAnalytics.trackEvent('qa_review_evidence_pdf', 'URL Review', 'pdf');
 		} catch (error) {
