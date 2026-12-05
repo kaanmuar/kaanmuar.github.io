@@ -2533,6 +2533,9 @@ async function githubGet(path, token) {
 	return res.json();
 }
 
+const liveReportsBatch = require('./live-reports-batch');
+const liveReportsScout = require('./live-reports-scout');
+
 async function ensureLiveReportsBatch() {
 	const token = await githubApp.token();
 	if (!token) {
@@ -2550,72 +2553,37 @@ async function ensureLiveReportsBatch() {
 	} catch (error) {
 		state = {};
 	}
-	const socialPending = !!(state.socialPending && state.socialPending.count > 0);
-	const runs = await githubGet(
+	const runsToday = await githubGet(
 		repo + '/actions/workflows/' + LIVE_REPORTS_WORKFLOW + '/runs?per_page=20&created=%3E%3D' + today,
 		token
 	);
-	const underway = runs.workflow_runs.filter((run) => run.status !== 'completed');
-	if (underway.length) {
+	const underway = (runsToday.workflow_runs || []).filter((run) => run.status !== 'completed');
+	const recent = await githubGet(repo + '/actions/workflows/' + LIVE_REPORTS_WORKFLOW + '/runs?per_page=10', token);
+	const verdict = liveReportsBatch.diagnose({
+		state,
+		runs: recent.workflow_runs || [],
+		hasCardsToday: hasCards,
+		underway,
+	});
+	const inputs = liveReportsBatch.dispatchInputs(verdict.action);
+	if (!inputs) {
 		console.log(
-			'Live Reports watchdog: batch auto-' +
-				today +
-				' is not on main yet, but run ' +
-				underway[0].html_url +
-				' is ' +
-				underway[0].status +
+			'Live Reports watchdog: ' +
+				verdict.why +
+				(verdict.action === 'wait' ? ' (' + (underway[0] && underway[0].html_url) + ')' : '') +
 				'.'
 		);
 		return null;
 	}
-	// Cards on main but clips still pending: finish social without re-ingest (#4457).
-	if (hasCards && socialPending) {
-		await github(
-			repo + '/actions/workflows/' + LIVE_REPORTS_WORKFLOW + '/dispatches',
-			{ ref: 'main', inputs: { social_only: 'true' } },
-			token
-		);
-		console.log('Live Reports watchdog: dispatched social_only for pending clips (auto-' + today + ').');
-		return null;
-	}
-	// Same-day catch-up when since is stale even though (auto-TODAY) already landed (#4483).
-	if (hasCards) {
-		const catchUp = require('../scripts/auto-live-reports').needsSameDayCatchUp(state);
-		if (!catchUp) {
-			console.log('Live Reports watchdog: batch auto-' + today + ' is on main.');
-			return null;
-		}
-		console.log(
-			'Live Reports watchdog: auto-' + today + ' on main but since is stale; dispatching same-day catch-up (#4483).'
-		);
-		await github(
-			repo + '/actions/workflows/' + LIVE_REPORTS_WORKFLOW + '/dispatches',
-			{ ref: 'main', inputs: { backup: 'true', cards_only: 'false' } },
-			token
-		);
-		return null;
-	}
-	// When recent runs die at the 180m render timeout (conclusion cancelled), dispatch cards-only so
-	// assets/live-reports and state.since still commit; social catches up once the cursor is small again (#4444).
-	const recent = await githubGet(repo + '/actions/workflows/' + LIVE_REPORTS_WORKFLOW + '/runs?per_page=10', token);
-	const cardsOnly = require('../scripts/auto-live-reports').needsCardsOnly(recent.workflow_runs || []);
-	await github(
-		repo + '/actions/workflows/' + LIVE_REPORTS_WORKFLOW + '/dispatches',
-		{
-			ref: 'main',
-			inputs: {
-				backup: 'true',
-				cards_only: cardsOnly ? 'true' : 'false',
-				social_only: 'false',
-			},
-		},
-		token
-	);
-	const finished = runs.workflow_runs.map((run) => run.event + ' ' + run.conclusion).join(', ') || 'none';
+	await github(repo + '/actions/workflows/' + LIVE_REPORTS_WORKFLOW + '/dispatches', { ref: 'main', inputs }, token);
+	const finished = (runsToday.workflow_runs || []).map((run) => run.event + ' ' + run.conclusion).join(', ') || 'none';
 	console.log(
-		'Live Reports watchdog: dispatched batch auto-' +
+		'Live Reports watchdog: dispatched ' +
+			verdict.action +
+			' for auto-' +
 			today +
-			(cardsOnly ? ' cards-only' : '') +
+			' — ' +
+			verdict.why +
 			" (today's earlier runs: " +
 			finished +
 			').'
@@ -2624,6 +2592,32 @@ async function ensureLiveReportsBatch() {
 }
 
 exports.ensureLiveReportsBatch = scheduled(withMailAndGithub, 'ensureLiveReportsBatch', () => ensureLiveReportsBatch());
+
+// Daytime Live Reports scout (#4723): watch public index + cursor + CI, dispatch when quiet/stuck, learn privately.
+async function liveReportsScoutJob() {
+	const token = await githubApp.token();
+	if (!token) {
+		console.log('Live Reports scout: no GitHub token is set.');
+		return null;
+	}
+	const out = await liveReportsScout.run({
+		token,
+		fetchImpl: fetch,
+		githubGet: (path) => githubGet(path, token),
+		dispatch: (inputs) =>
+			github(
+				'/repos/' + BUG_REPO + '/actions/workflows/' + LIVE_REPORTS_WORKFLOW + '/dispatches',
+				{ ref: 'main', inputs },
+				token
+			),
+		db: getFirestore(),
+		now: Date.now(),
+	});
+	console.log('Live Reports scout: ' + (out && out.summary ? out.summary : JSON.stringify(out)));
+	return out;
+}
+
+exports.liveReportsScout = scheduled(withMailAndGithub, 'liveReportsScout', () => liveReportsScoutJob());
 
 // The same for the Facebook queue: Cloud Scheduler starts it unless today's run (UTC) succeeded or is underway.
 const FACEBOOK_WORKFLOW = 'facebook-page.yml';

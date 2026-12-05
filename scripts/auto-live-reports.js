@@ -44,28 +44,13 @@ const COMPARE_POSTS_PER_BATCH = 2;
 // past this hits the workflow's 180m timeout, commit never runs, and state.since freezes (#4444).
 const SOCIAL_POSTS_PER_BATCH = 12;
 
-// Recent auto-live-reports runs: two or more cancelled / timed_out means the render backlog is stuck
-// and the next dispatch should be cards-only so cards + state.since still advance (#4444).
-function needsCardsOnly(runs) {
-	const recent = (runs || []).filter((run) => run && run.status === 'completed').slice(0, 4);
-	const stuck = recent.filter((run) => run.conclusion === 'cancelled' || run.conclusion === 'timed_out');
-	return stuck.length >= 2;
-}
-
-// Hours since state.since. Missing/invalid since → Infinity so catch-up still runs (#4483).
-function sinceLagHours(state, now = Date.now()) {
-	const t = Date.parse(state && state.since);
-	if (!Number.isFinite(t)) return Infinity;
-	return (now - t) / 36e5;
-}
-
-// After (auto-TODAY) lands, schedule/backup used to skip the rest of the UTC day even when
-// more reviews arrived after state.since. Re-run cards when the cursor is older than lagHours.
-const SAME_DAY_CATCHUP_HOURS = 4;
-function needsSameDayCatchUp(state, { lagHours = SAME_DAY_CATCHUP_HOURS, now = Date.now() } = {}) {
-	if (state && state.socialPending && state.socialPending.count > 0) return false;
-	return sinceLagHours(state, now) > lagHours;
-}
+// Shared with Cloud Functions (functions/live-reports-batch.js) so Firebase can load them (#4723).
+const {
+	needsCardsOnly,
+	sinceLagHours,
+	SAME_DAY_CATCHUP_HOURS,
+	needsSameDayCatchUp,
+} = require('../functions/live-reports-batch');
 
 function clearSocialPending(state) {
 	const next = state && typeof state === 'object' ? Object.assign({}, state) : {};
@@ -732,9 +717,7 @@ function output(values) {
 async function main() {
 	const opts = args();
 	if (opts['clear-social-pending']) {
-		const cleared = clearSocialPending(
-			fs.existsSync(STATE) ? JSON.parse(fs.readFileSync(STATE, 'utf8')) : {}
-		);
+		const cleared = clearSocialPending(fs.existsSync(STATE) ? JSON.parse(fs.readFileSync(STATE, 'utf8')) : {});
 		fs.writeFileSync(STATE, JSON.stringify(cleared, null, 1) + '\n');
 		output({ social_pending: '0', batch: '' });
 		return;

@@ -26,7 +26,7 @@ const JOBS = [
 		job: 'watchReviews',
 		cron: '*/30 8-19 * * 1-6',
 		gap: 50,
-		what: "Scheduled watches (#1135): re-review the sites signed-in owners watch (daily or weekly, up to 2 a tick, capped per day) and mail the owner only when the score drops or a finding newly fails; a dry run until WATCH_LIVE=1, mail also needs CONTINUOUS_WATCH_MAIL_SEND=on",
+		what: 'Scheduled watches (#1135): re-review the sites signed-in owners watch (daily or weekly, up to 2 a tick, capped per day) and mail the owner only when the score drops or a finding newly fails; a dry run until WATCH_LIVE=1, mail also needs CONTINUOUS_WATCH_MAIL_SEND=on',
 	},
 	{
 		job: 'outreachSweep',
@@ -69,6 +69,12 @@ const JOBS = [
 		cron: '0 6 * * *',
 		gap: 26,
 		what: "Start the Live Reports workflow once the night's sweep is done (GitHub fires its own slots hours late)",
+	},
+	{
+		job: 'liveReportsScout',
+		cron: '20 7,11,15,19 * * *',
+		gap: 6,
+		what: 'Live Reports scout (#4723): watch public index + state.since + auto-live-reports CI; dispatch cards_only / social_only / full when quiet or stuck; learn privately',
 	},
 	{ job: 'diagnoseReviewFailures', cron: '0 6 * * *', gap: 26, what: "Probe why yesterday's failed reviews failed" },
 	{ job: 'rerunReviewFailures', cron: '30 6 * * *', gap: 26, what: 'Re-run failed reviews a fix now covers' },
