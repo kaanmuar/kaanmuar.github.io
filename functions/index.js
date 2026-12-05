@@ -4246,6 +4246,23 @@ exports.outreachSweep = require('firebase-functions/v2/scheduler').onSchedule(
 	() => track('outreachSweep', () => outreachSweep())
 );
 
+// One passive review with every optional check the deployment has a key for; the past-report re-run (#3458) and the
+// scheduled watch (#1135) both run it.
+function reviewSiteOnce(url) {
+	return urlReview.reviewTarget(url, {
+		mentions: false,
+		browse: browseForReview,
+		pagespeed: process.env.PAGESPEED_KEY ? (page) => urlReview.pageSpeed(page, process.env.PAGESPEED_KEY) : undefined,
+		crux:
+			process.env.CRUX_KEY || process.env.PAGESPEED_KEY
+				? (page) => urlReview.cruxHistory(page, process.env.CRUX_KEY || process.env.PAGESPEED_KEY)
+				: undefined,
+		webrisk: process.env.WEBRISK_KEY ? (page) => urlReview.webRisk(page, process.env.WEBRISK_KEY) : undefined,
+		doh: lookalikes.doh,
+		places: findPlaces(),
+	});
+}
+
 // Finished-report re-run (#3458): daytime ticks so the night country sweep keeps the browser first; both share
 // sweepPerDay via url_review_sweep/state. Off until PAST_RERUN_LIVE=1 and the campaign doc is status running.
 async function pastRerunReviews() {
@@ -4320,20 +4337,7 @@ async function pastRerunReviews() {
 				frameworks: ['Playwright'],
 				lang: claimed.lang || 'en',
 			};
-			const report = await urlReview.reviewTarget(value.url, {
-				mentions: false,
-				browse: browseForReview,
-				pagespeed: process.env.PAGESPEED_KEY
-					? (page) => urlReview.pageSpeed(page, process.env.PAGESPEED_KEY)
-					: undefined,
-				crux:
-					process.env.CRUX_KEY || process.env.PAGESPEED_KEY
-						? (page) => urlReview.cruxHistory(page, process.env.CRUX_KEY || process.env.PAGESPEED_KEY)
-						: undefined,
-				webrisk: process.env.WEBRISK_KEY ? (page) => urlReview.webRisk(page, process.env.WEBRISK_KEY) : undefined,
-				doh: lookalikes.doh,
-				places: findPlaces(),
-			});
+			const report = await reviewSiteOnce(value.url);
 			const record = Object.assign(urlReview.intakeRecord(value, report, {}), {
 				source: 'rerun-past',
 				pastRerun: { priorId: claimed.priorId || '', bare, kind: claimed.kind || '' },
@@ -4419,6 +4423,115 @@ exports.pastRerunReviews = require('firebase-functions/v2/scheduler').onSchedule
 		secrets: SECRETS.pastRerunReviews,
 	},
 	() => track('pastRerunReviews', () => pastRerunReviews())
+);
+
+// Scheduled watches (#1135): re-review what signed-in owners watch and mail only a change for the worse. A dry run
+// (lists what is due, no crawl) until WATCH_LIVE=1; the mail has its own switch, CONTINUOUS_WATCH_MAIL_SEND=on.
+const watchSchedule = require('./url-review-watch-schedule');
+
+async function sendWatchAlert(db, { row, record, prior, cmp, gate }) {
+	const email = row.alertEmail;
+	const open = watchMailIdem.cronGate({ env: process.env, email });
+	if (!open.ok) return { sent: false, why: open.why };
+	const stopped = await db
+		.collection('url_review_notes')
+		.where('email', '==', email)
+		.where('status', '==', 'follow-stop')
+		.limit(1)
+		.get();
+	if (!stopped.empty) return { sent: false, why: 'stopped' };
+	const stopUrl = await stopLinkFor(email, record.lang);
+	const delta = watchMailDelta.attachSections(prior, record, record.lang);
+	const mail = customerMail.watchAlertMail(record, { cmp, reasons: gate.reasons, delta, stopUrl, host: row.host });
+	const idem = await watchMailIdem.sendOnce({
+		db,
+		email,
+		watchId: row.id,
+		windowKey: record.id,
+		stopUrl,
+		env: process.env,
+		send: ({ mergeMailHeaders }) => sendAskerMail(email, mergeMailHeaders(mail), stopUrl, 'url-review-watch-alert'),
+	});
+	return { sent: watchMailIdem.mailedFromIdem(idem), why: idem.why || idem.state || '' };
+}
+
+async function watchReviews() {
+	const db = getFirestore();
+	const live = process.env.WATCH_LIVE === '1' && process.env.SWEEP_LIVE === '1';
+	const stateRef = db.collection('url_review_watch_state').doc('daily');
+	const day = new Date().toISOString().slice(0, 10);
+	const snap = await db.collection(watchSchedule.COLLECTION).where('enabled', '==', true).limit(500).get();
+	const rows = snap.docs.map((doc) => Object.assign({ id: doc.id }, doc.data()));
+	const state = (await stateRef.get()).data() || {};
+	const done = state.day === day ? Number(state.done) || 0 : 0;
+	const room = Math.max(0, ops.budget('watchPerDay', process.env) - done);
+	const started = Date.now();
+	let ran = 0;
+	const result = await watchSchedule.tick(
+		rows,
+		{
+			room: () => ran < room && sweep.roomForReview(Date.now() - started),
+			claim: (row) =>
+				db.runTransaction(async (tx) => {
+					const ref = db.collection(watchSchedule.COLLECTION).doc(row.id);
+					const fresh = await tx.get(ref);
+					if (!fresh.exists || !watchSchedule.isDue(Object.assign({ id: row.id }, fresh.data()), Date.now())) return false;
+					tx.set(ref, { leaseUntil: new Date(Date.now() + watchSchedule.LEASE_MS).toISOString() }, { merge: true });
+					return true;
+				}),
+			finish: async (row, patch) => {
+				ran += 1;
+				await db.collection(watchSchedule.COLLECTION).doc(row.id).set(patch, { merge: true });
+				await stateRef.set({ day, done: done + ran }, { merge: true });
+			},
+			review: async (host, row) => {
+				const value = {
+					url: 'https://' + host + '/',
+					name: 'Scheduled watch',
+					email: row.alertEmail,
+					reason: 'Scheduled watch (#1135): the owner asked for a ' + row.cadence + ' re-review',
+					reasonCode: 'watch',
+					frameworks: ['Playwright'],
+					lang: row.lang || 'en',
+				};
+				const report = await reviewSiteOnce(value.url);
+				// Free while pricing is TBD: paid/free only open the report in full for its owner.
+				return Object.assign(urlReview.intakeRecord(value, report, {}), {
+					source: 'watch',
+					paid: true,
+					free: true,
+					priceUsd: 0,
+				});
+			},
+			save: async (record) => {
+				await db.collection('url_reviews').doc(record.id).set(record);
+				await countReviewed(record.report);
+				await saveReviewThreats(record);
+			},
+			loadPrior: async (id) => {
+				const prior = await db.collection('url_reviews').doc(id).get();
+				return prior.exists ? prior.data() : null;
+			},
+			compare: (prior, report) => urlReview.compareRuns(prior, report),
+			sendAlert: (input) => sendWatchAlert(db, input),
+		},
+		{ live, limit: Math.min(2, room || 0) }
+	);
+	const head = (live ? 'live' : 'dry run (set WATCH_LIVE=1 and SWEEP_LIVE=1)') + ': ' + result.due + ' due';
+	return [head].concat(result.notes).join('; ');
+}
+
+exports.watchReviews = require('firebase-functions/v2/scheduler').onSchedule(
+	{
+		schedule: ops.cron('watchReviews'),
+		timeZone: ops.TIME_ZONE,
+		timeoutSeconds: sweep.TICK_SECONDS,
+		memory: '2GiB',
+		maxInstances: 1,
+		secrets: SECRETS.watchReviews,
+		retryConfig: { retryCount: 0 },
+	},
+	() => track('watchReviews', () => watchReviews())
 );
 
 // Local-business prospects from Google Maps for tonight's sweep (#2120); see functions/url-review-prospects.js.
@@ -6568,6 +6681,40 @@ async function reviewAccount(req, res, pathName) {
 				}),
 			})
 		);
+		return;
+	}
+	if (pathName.endsWith('/account/watch') || pathName.endsWith('/account/watch/set')) {
+		const mine = (
+			await db.collection(watchSchedule.COLLECTION).where('email', '==', signedIn.email).limit(50).get()
+		).docs.map((doc) => Object.assign({ id: doc.id }, doc.data()));
+		const list = () => ({
+			watches: mine.map(watchSchedule.publicWatch),
+			plan: watchSchedule.entitlement(mine, '', process.env),
+			cadences: watchSchedule.CADENCES,
+		});
+		if (pathName.endsWith('/account/watch')) {
+			res.status(200).json(list());
+			return;
+		}
+		const input = watchSchedule.clean(req.body, signedIn);
+		if (!input.ok) {
+			res.status(400).json({ error: input.error });
+			return;
+		}
+		const existing = mine.find((row) => row.id === input.id) || null;
+		if (input.enabled) {
+			const plan = watchSchedule.entitlement(mine, input.host, process.env);
+			if (!plan.ok) {
+				res.status(402).json({ error: plan.why, plan });
+				return;
+			}
+		} else if (!existing) {
+			res.status(404).json({ error: 'No watch for that site.' });
+			return;
+		}
+		const next = watchSchedule.upsert(existing, input, Date.now());
+		await db.collection(watchSchedule.COLLECTION).doc(input.id).set(next, { merge: true });
+		res.status(200).json({ ok: true, watch: watchSchedule.publicWatch(Object.assign({ id: input.id }, next)) });
 		return;
 	}
 	if (pathName.endsWith('/account/branding') && req.method === 'POST') {
