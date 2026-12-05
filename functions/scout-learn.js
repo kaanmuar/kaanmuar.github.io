@@ -12,7 +12,7 @@ const path = require('path');
 
 const DAY = 86400000;
 const DEFAULT_DIR = path.join(__dirname, '..', 'scripts', 'scout-learn');
-const SCOUTS = ['tool', 'engagement', 'field-sweep', 'trending', 'hound', 'buffer-media'];
+const SCOUTS = ['tool', 'engagement', 'field-sweep', 'trending', 'hound', 'buffer-media', 'promoter', 'agency-prospect'];
 const ASK_EVERY_MS = {
 	tool: 7 * DAY,
 	engagement: 2 * DAY,
@@ -20,6 +20,8 @@ const ASK_EVERY_MS = {
 	trending: 3 * DAY,
 	hound: 2 * DAY,
 	'buffer-media': 1 * DAY,
+	promoter: 7 * DAY,
+	'agency-prospect': 7 * DAY,
 };
 const MAX = { lessons: 12, knowledge: 40, odds: 8, exceptions: 12, questions: 5, asked: 30 };
 
@@ -73,6 +75,18 @@ const OPTIONS = {
 		{ id: 'ignore', label: 'Ignore' },
 		{ id: 'later', label: 'Ask later' },
 	],
+	promoter: [
+		{ id: 'draft', label: 'Draft intros' },
+		{ id: 'expand-kinds', label: 'Expand kinds' },
+		{ id: 'skip', label: 'Skip batch' },
+		{ id: 'later', label: 'Ask later' },
+	],
+	'agency-prospect': [
+		{ id: 'more-metros', label: 'More metros' },
+		{ id: 'enrich-emails', label: 'Prioritize emails' },
+		{ id: 'hold', label: 'Hold volume' },
+		{ id: 'later', label: 'Ask later' },
+	],
 };
 
 function withOptions(scout, q) {
@@ -101,6 +115,8 @@ function normalizeScout(name) {
 	const s = text(name, 40);
 	if (s === 'field') return 'field-sweep';
 	if (s === 'buffer' || s === 'buffer-doc' || s === 'linkedin-media') return 'buffer-media';
+	if (s === 'agency' || s === 'agencies') return 'agency-prospect';
+	if (s === 'promoters') return 'promoter';
 	return SCOUTS.includes(s) ? s : 'tool';
 }
 
@@ -434,6 +450,101 @@ function analyze(scout, stats, prior, now) {
 					' — retry in Buffer, remedia nearby batches, or ticket?',
 				why: 'ledger media failures',
 			});
+	} else if (scout === 'promoter') {
+		const candidates = Number(s.candidates) || 0;
+		const reachable = Number(s.reachable) || 0;
+		const discovered = Number(s.discovered) || 0;
+		const langs = Array.isArray(s.langs) ? s.langs.filter(Boolean) : [];
+		lessons.push(
+			candidates
+				? candidates +
+					' promoter candidate' +
+					(candidates === 1 ? '' : 's') +
+					' (' +
+					reachable +
+					' reachable with email/submit/contact).'
+				: 'Promoter scout found no new candidates this week.'
+		);
+		if (discovered) lessons.push(discovered + ' AI-discovered host' + (discovered === 1 ? '' : 's') + ' after judge.');
+		if (langs.length) lessons.push('Languages in report: ' + langs.join(', ') + '.');
+		odds.push({
+			id: 'promoter-outreach',
+			p: reachable ? Math.min(0.75, 0.25 + reachable * 0.03) : 0.12,
+			claim: reachable
+				? reachable + ' reachable hosts may deserve a drafted intro'
+				: 'quiet week; low chance of useful outreach from this batch',
+		});
+		exceptions.push({
+			id: 'human-gate-promoter',
+			reason: 'Promoter scout never emails; Carlos drafts and sends intros himself (#4151).',
+		});
+		knowledge.push({
+			key: 'promoter:last',
+			text: candidates + ' candidates / ' + reachable + ' reachable / ' + discovered + ' discovered',
+			at,
+		});
+		if (reachable)
+			questions.push({
+				id: 'promoter:outreach',
+				text:
+					'Draft intros for any of the ' +
+					reachable +
+					' reachable promoters, expand kinds/langs next week, or skip this batch?',
+				why: 'human-gated outreach',
+			});
+		else
+			questions.push({
+				id: 'promoter:kinds',
+				text: 'No reachable promoters — expand kinds/langs, reseeds, or hold until next Thursday?',
+				why: 'dry promoter pass',
+			});
+	} else if (scout === 'agency-prospect') {
+		const added = Number(s.added) || 0;
+		const rows = Number(s.rows) || 0;
+		const metros = Number(s.metros) || 0;
+		const emails = Number(s.withEmail) || 0;
+		const sheetOk = !!s.sheetOk;
+		lessons.push(
+			added
+				? added + ' new agency domain' + (added === 1 ? '' : 's') + ' merged this run.'
+				: 'No new domains this pass; metro rotation still advanced.'
+		);
+		if (rows) lessons.push('Master list now at ' + rows + ' agencies.');
+		if (metros) lessons.push(metros + ' metro' + (metros === 1 ? '' : 's') + ' scouted.');
+		odds.push({
+			id: 'sheet-growth',
+			p: added ? Math.min(0.85, 0.4 + added * 0.02) : 0.2,
+			claim: added ? added + ' new rows likely useful for Carlos outreach' : 'quiet discover pass',
+		});
+		exceptions.push({
+			id: 'no-auto-email',
+			reason: 'Agency scout never emails prospects; Carlos contacts from the live Sheet (#4638 / #4641). Instantly buy-click stays operational-only.',
+		});
+		if (!sheetOk)
+			exceptions.push({
+				id: 'sheet-local',
+				reason: 'CI skips Google Sheet sync; live Sheet updates from local launchd / publish with gcloud ADC.',
+			});
+		knowledge.push({
+			key: 'agency-prospect:last',
+			text: '+' + added + ' domains · ' + rows + ' master · ' + emails + ' with email · sheet ' + (sheetOk ? 'ok' : 'skipped'),
+			at,
+		});
+		if (added)
+			questions.push({
+				id: 'agency-prospect:volume',
+				text:
+					'Agency scout added ' +
+					added +
+					' domains — raise metro count next week, prioritize email enrich, or hold volume?',
+				why: 'list growth vs enrich depth',
+			});
+		else
+			questions.push({
+				id: 'agency-prospect:dry',
+				text: 'Agency discover added 0 domains — try more metros, another query pack, or hold until cache/Gemini seeds land?',
+				why: 'dry discover pass',
+			});
 	}
 
 	const lastAsk = prior && prior.askedAt ? Date.parse(prior.askedAt) : 0;
@@ -653,6 +764,8 @@ const SCOUT_SHORT = {
 	trending: 'Trending',
 	hound: 'Hound',
 	'buffer-media': 'Buffer media',
+	promoter: 'Promoter',
+	'agency-prospect': 'Agency',
 };
 
 /**
@@ -840,7 +953,7 @@ async function answer(db, { id, status, note, option }, by, nowMs) {
 	const qid = text(id, 120);
 	if (!qid) throw new Error('Which scout question?');
 	const scoutHint = String(qid).split(':')[0];
-	const scout = normalizeScout(scoutHint === 'field' ? 'field-sweep' : scoutHint);
+	const scout = normalizeScout(scoutHint);
 	const prior = await loadDb(db, scout);
 	const found = (prior.openQuestions || []).find((q) => q.id === qid);
 	if (option === 'later') {
