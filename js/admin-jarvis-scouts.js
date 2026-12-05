@@ -7,9 +7,24 @@ const SCOUT_LABEL = {
 	engagement: 'Engagement',
 	'field-sweep': 'Field sweep',
 	trending: 'Trending',
-	agency: 'Agency prospects',
+	hound: 'Hound',
+	'buffer-media': 'Buffer media',
+	promoter: 'Promoter',
+	'agency-prospect': 'Agency prospect',
+	agency: 'Agency buy-click',
 };
-const CADENCE = { tool: 7, engagement: 2, 'field-sweep': 3, trending: 3, agency: 1 };
+const CADENCE = {
+	tool: 7,
+	engagement: 2,
+	'field-sweep': 3,
+	trending: 3,
+	hound: 2,
+	'buffer-media': 1,
+	promoter: 7,
+	'agency-prospect': 7,
+	agency: 1,
+};
+const LEARN_PANEL_SCOUTS = ['tool', 'trending', 'field-sweep', 'hound', 'buffer-media', 'promoter', 'agency-prospect'];
 const rowsOf = (block) => (block && Array.isArray(block.rows) ? block.rows : Array.isArray(block) ? block : []);
 
 export function view(ctx) {
@@ -85,7 +100,7 @@ export function view(ctx) {
 						[
 							'Status',
 							(r) =>
-								`<span class="jv-chip ${r.ok === false ? 'c-slow' : 'c-fast'}">${esc(r.ok === false ? 'stale' : 'ok')}</span>`,
+								`<span class="jv-chip ${r.ok === false ? 'c-slow' : 'c-fast'}">${esc(r.status || (r.ok === false ? 'stale' : 'ok'))}</span>`,
 						],
 					],
 					healthRows,
@@ -117,11 +132,16 @@ export function view(ctx) {
 			`<div class="jv-actions"><button type="button" class="jv-btn" data-go="engagement">Open Engagement</button><button type="button" class="jv-btn" data-run="engagementScout">Run engagement scout</button></div>`
 		: waiting('engagement', 'Reading engagement scout…');
 
-	const toolsBody = byScout.tool ? scoutBody(byScout.tool) : waiting('scout-learn', 'Reading tool scout lessons…');
-
-	const trendingBody = byScout.trending
-		? scoutBody(byScout.trending)
-		: `<p class="jv-empty">Trending scout has not learned yet (#3814 drafts).</p>`;
+	const learnPanel = (id) => {
+		const s = byScout[id];
+		const title = (SCOUT_LABEL[id] || id) + (s && s.runs ? ' · ' + fmt(s.runs) + ' runs' : '');
+		const body = s
+			? scoutBody(s)
+			: id === 'tool'
+				? waiting('scout-learn', 'Reading tool scout lessons…')
+				: `<p class="jv-empty">${esc(SCOUT_LABEL[id] || id)} has not learned yet.</p>`;
+		return panel('scouts-' + id, title, body, { wide: true, data: s ? [s] : [] });
+	};
 
 	const agencyBlock = scoutsSnap && scoutsSnap.agency;
 	const agencyRows = rowsOf(agencyBlock);
@@ -168,17 +188,18 @@ export function view(ctx) {
 	const linksBody = `<ul class="jv-facts">
         <li><button type="button" class="jv-link" data-go="engagement">Engagement tab</button></li>
         <li><button type="button" class="jv-link" data-go="github">GitHub · tool scout</button></li>
-        <li><a href="https://github.com/kaanmuar/kaanmuar.github.io/blob/main/.cursor/rules/scout-learn.mdc" target="_blank" rel="noopener">scout-learn rule</a></li>
+        <li><a href="https://github.com/kaanmuar/kaanmuar.github.io/blob/main/.cursor/skills/scout-learn/SKILL.md" target="_blank" rel="noopener">scout-learn skill</a></li>
         <li><a href="https://github.com/kaanmuar/kaanmuar.github.io/blob/main/.cursor/rules/tool-arsenal.mdc" target="_blank" rel="noopener">tool arsenal</a></li>
+        <li><a href="https://github.com/kaanmuar/kaanmuar.github.io/actions/workflows/tool-scout.yml" target="_blank" rel="noopener">Tool scout workflow</a></li>
     </ul>`;
 
 	const actionsBody = `<div class="jv-actions">
         <button type="button" class="jv-btn" data-run="engagementScout">Run engagement scout</button>
-        <button type="button" class="jv-btn" data-run="toolScout">Run tool scout</button>
+        <a class="jv-btn" href="https://github.com/kaanmuar/kaanmuar.github.io/actions/workflows/tool-scout.yml" target="_blank" rel="noopener">Tool scout workflow</a>
         <button type="button" class="jv-btn" data-go="learn">Playbook locks</button>
         <button type="button" class="jv-btn" data-act="export-csv">Export this tab (CSV)</button>
     </div>
-    <p class="jv-note">Learning is private to you and the scouts — never public hub posts or tool-scout draft PR bodies. Cadence: tool 7d · engagement 2d · field-sweep & trending 3d.</p>`;
+    <p class="jv-note">Learning is private to you and the scouts — never public hub posts or tool-scout draft PR bodies. Cadence: tool 7d · engagement 2d · field-sweep & trending 3d · hound 2d · buffer-media 1d · promoter & agency-prospect 7d.</p>`;
 
 	if (!learn && !scoutsSnap) {
 		return (
@@ -196,20 +217,7 @@ export function view(ctx) {
 		`<div class="jv-grid">${briefPanel('scouts')}${goalsPanel('scouts')}
         ${panel('scouts-health', 'Scout health', healthBody, { wide: true, data: healthRows })}
         ${panel('scouts-engagement', 'Engagement scout', engagementBody, { wide: true })}
-        ${panel(
-					'scouts-tools',
-					(SCOUT_LABEL.tool || 'tool') +
-						(byScout.tool && byScout.tool.runs ? ' · ' + fmt(byScout.tool.runs) + ' runs' : ''),
-					toolsBody,
-					{ wide: true, data: byScout.tool ? [byScout.tool] : [] }
-				)}
-        ${panel(
-					'scouts-trending',
-					(SCOUT_LABEL.trending || 'trending') +
-						(byScout.trending && byScout.trending.runs ? ' · ' + fmt(byScout.trending.runs) + ' runs' : ''),
-					trendingBody,
-					{ wide: true, data: byScout.trending ? [byScout.trending] : [] }
-				)}
+        ${LEARN_PANEL_SCOUTS.map(learnPanel).join('')}
         ${panel('scouts-agency', 'Agency prospects + buy-click', agencyBody, { wide: true, data: agencyRows })}
         ${panel('scouts-handoff', `Handoff${open.length ? ' · ' + open.length : ''}`, handoffBody, { wide: true, data: open })}
         ${panel('scouts-digest', 'Digest', digestBody, { wide: true, data: asked })}

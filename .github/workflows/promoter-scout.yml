@@ -44,8 +44,21 @@ jobs:
           set -euo pipefail
           if git fetch -q --depth=1 origin promoter-scout-data; then
             git show FETCH_HEAD:seen.json > scripts/promoter-scout/seen.json
+            mkdir -p scripts/scout-learn
+            git show FETCH_HEAD:promoter.json > scripts/scout-learn/promoter.json 2>/dev/null || true
           else
             echo "No memory branch yet; every candidate counts as new."
+          fi
+      - name: Firestore credentials for scout-learn
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          set -euo pipefail
+          if [ -n "${FIREBASE_SERVICE_ACCOUNT:-}" ]; then
+            printf '%s' "$FIREBASE_SERVICE_ACCOUNT" >"$RUNNER_TEMP/firebase-sa.json"
+            echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/firebase-sa.json" >>"$GITHUB_ENV"
+          else
+            echo "::warning::FIREBASE_SERVICE_ACCOUNT missing; promoter learn relies on promoter-scout-data only."
           fi
       - name: Scout promoters and enrich contacts
         id: scout
@@ -112,7 +125,15 @@ jobs:
           parent=""
           if git fetch -q --depth=1 origin promoter-scout-data; then
             parent=$(git rev-parse FETCH_HEAD)
-            if git show "$parent:seen.json" | cmp -s - scripts/promoter-scout/seen.json; then
+            seen_same=0
+            learn_same=0
+            if git show "$parent:seen.json" | cmp -s - scripts/promoter-scout/seen.json; then seen_same=1; fi
+            if [ -f scripts/scout-learn/promoter.json ]; then
+              if git show "$parent:promoter.json" 2>/dev/null | cmp -s - scripts/scout-learn/promoter.json; then learn_same=1; fi
+            else
+              learn_same=1
+            fi
+            if [ "$seen_same" = 1 ] && [ "$learn_same" = 1 ]; then
               echo "Memory unchanged."
               exit 0
             fi
@@ -120,6 +141,7 @@ jobs:
           fi
           add() { GIT_INDEX_FILE="$idx" git update-index --add --cacheinfo "100644,$(git hash-object -w "$1"),$2"; }
           add scripts/promoter-scout/seen.json seen.json
+          if [ -f scripts/scout-learn/promoter.json ]; then add scripts/scout-learn/promoter.json promoter.json; fi
           if [ -f "scripts/promoter-scout/reports/$DATE.md" ]; then add "scripts/promoter-scout/reports/$DATE.md" "report-$DATE.md"; fi
           tree=$(GIT_INDEX_FILE="$idx" git write-tree)
           commit=$(git commit-tree "$tree" ${parent:+-p "$parent"} -m "Promoter scout memory $DATE (#4151)")
