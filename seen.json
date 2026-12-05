@@ -1,0 +1,85 @@
+{
+	"keys": {
+		"ef842d6555bae83b97fb": {
+			"at": "2026-12-02T21:34:13.925Z",
+			"scout": "hound-geo-ghost",
+			"heat": 73
+		},
+		"f95287a2d496f75c1fcb": {
+			"at": "2026-12-02T21:34:13.925Z",
+			"scout": "hound-deliverability-bleed",
+			"heat": 64
+		},
+		"502578c51a54e4801c2d": {
+			"at": "2026-12-02T21:34:13.925Z",
+			"scout": "hound-geo-ghost",
+			"heat": 59
+		},
+		"1a1b78862f7ef5ce05f0": {
+			"at": "2026-12-02T21:34:13.925Z",
+			"scout": "hound-geo-ghost",
+			"heat": 52
+		},
+		"09678b68e552ff8d73d4": {
+			"at": "2026-12-02T21:34:13.925Z",
+			"scout": "hound-migration-switch",
+			"heat": 52
+		},
+		"37d0195d6c3810788ec8": {
+			"at": "2026-12-02T21:34:13.925Z",
+			"scout": "hound-deliverability-bleed",
+			"heat": 50
+		},
+		"c8c82402cd98c9e25b41": {
+			"at": "2026-12-02T21:34:13.925Z",
+			"scout": "hound-hunger-visibility",
+			"heat": 49
+		},
+		"0d39a009773ced52e825": {
+			"at": "2026-12-02T21:34:13.925Z",
+			"scout": "hound-headers-trust",
+			"heat": 49
+		},
+		"85da99c8bc9530e01a9c": {
+			"at": "2026-12-02T21:34:13.925Z",
+			"scout": "hound-perf-bounce",
+			"heat": 46
+		},
+		"dae5e382d25d8b58fae9": {
+			"at": "2026-12-02T21:34:13.925Z",
+			"scout": "hound-seo-meta-share",
+			"heat": 45
+		},
+		"dcb82c28f3d52c66218d": {
+			"at": "2026-12-04T01:04:04.490Z",
+			"scout": "hound-seo-meta-share",
+			"heat": 48
+		},
+		"794a41fb6b2479035aef": {
+			"at": "2026-12-04T14:48:35.073Z",
+			"scout": "hound-a11y-risk",
+			"heat": 50
+		},
+		"8379b9c6470ff2b1f658": {
+			"at": "2026-12-04T14:48:35.073Z",
+			"scout": "hound-hunger-visibility",
+			"heat": 48
+		},
+		"6e9d46a24be5fca84689": {
+			"at": "2026-12-04T14:48:35.073Z",
+			"scout": "hound-seo-meta-share",
+			"heat": 48
+		},
+		"6c218e5f6c1e73731c3b": {
+			"at": "2026-12-05T00:56:47.524Z",
+			"scout": "hound-seo-meta-share",
+			"heat": 49
+		},
+		"ae567fcffec4e1426063": {
+			"at": "2026-12-05T15:35:25.769Z",
+			"scout": "hound-headers-trust",
+			"heat": 62
+		}
+	},
+	"at": "2026-12-05T16:06:12.827Z"
+}
