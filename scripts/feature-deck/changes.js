@@ -22,6 +22,16 @@ const CHANGES = [
 		date: '2026-12-04',
 		items: [
 			{
+				face: 'verdicts',
+				t: 'Each finding says how sure it is',
+				d: 'Every open finding now carries a small label next to its severity: confirmed, likely or heuristic. Confirmed means a threat list or a direct check proves it. Heuristic means an inference that may be wrong. Scores do not change.',
+			},
+			{
+				face: 'summary',
+				t: 'Tell us when a finding is wrong',
+				d: 'Signed-in owners can mark a finding as not accurate or helpful right on the report. Only the finding type and a scrambled site code are kept, never your email, so the checks can be tuned.',
+			},
+			{
 				face: 'fixfirst',
 				t: 'Fix first on the report',
 				d: 'A paid report opens with a short Fix first list: the top open findings in plain words, with effort and a path to ask or buy a fix.',

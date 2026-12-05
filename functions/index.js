@@ -7939,6 +7939,58 @@ exports.reviewUrl = functions
 			res.status(200).send(customerMail.stopPage(link.lang, 'done', link.email));
 			return;
 		}
+		if (pathName.endsWith('/finding-feedback')) {
+			// Signed-in report page: mark one finding not accurate, helpful or won't fix (#4694). Keeps the rule id, the
+			// feedback type and a hash of the host; never the email or the URL.
+			if (req.method !== 'POST') {
+				res.status(405).json({ error: 'POST only.' });
+				return;
+			}
+			try {
+				const confidence = require('./url-review-confidence');
+				const db = getFirestore();
+				const body = req.body || {};
+				const signedIn = await reviewAuth.checkSession(
+					reviewAuth.firestoreStore(db),
+					Object.assign({}, body, { touch: false })
+				);
+				if (!signedIn || !signedIn.email) {
+					res.status(401).json({ error: 'Sign in to send feedback on a finding.' });
+					return;
+				}
+				const reviewId = String(body.reportId || body.reviewId || '')
+					.replace(/[^A-Za-z0-9]/g, '')
+					.slice(0, 40);
+				const parsed = confidence.readFeedback(body);
+				if (!reviewId || !parsed) {
+					res.status(400).json({ error: 'Pick a finding and a feedback type.' });
+					return;
+				}
+				const reviewSnap = await db.collection('url_reviews').doc(reviewId).get();
+				const review = reviewSnap.exists ? reviewSnap.data() : null;
+				if (!review || String(review.email || '').toLowerCase() !== String(signedIn.email).toLowerCase()) {
+					res.status(403).json({ error: 'Only the account that ran this review can send feedback on it.' });
+					return;
+				}
+				const insights = (review.report && review.report.insights) || {};
+				const finding = (insights.findings || []).find((item) => item && item.key === parsed.ruleId);
+				if (!finding) {
+					res.status(400).json({ error: 'That finding is not in this review.' });
+					return;
+				}
+				const row = confidence.recordFrom(parsed, {
+					host: (review.report && review.report.host) || review.host,
+					confidence: finding.confidence,
+					lang: body.lang || review.lang,
+				});
+				await db.collection('url_review_finding_feedback').doc(confidence.docIdFor(reviewId, parsed.ruleId)).set(row);
+				res.status(200).json({ ok: true, rule_id: row.rule_id, feedback_type: row.feedback_type });
+			} catch (error) {
+				console.error('Finding feedback failed:', error);
+				res.status(500).json({ error: 'Feedback did not save. Try again in a moment.' });
+			}
+			return;
+		}
 		if (pathName.indexOf('/csat/session') !== -1) {
 			// Signed-in report page submit (#3556).
 			if (req.method !== 'POST') {
