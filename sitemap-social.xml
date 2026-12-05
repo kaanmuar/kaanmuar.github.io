@@ -600,6 +600,51 @@
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/launch-2026-10/de/exports-portrait.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://carlosandmunoz.com/social/pick/a-b-testing-without-hurting-seo-or-core-web-vitals-a-practic.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <image:image><image:loc>https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fqs7k4hiplfpoei5ceeoc.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-142595-mongoose-sanitizefilter-bypass-via-mongodb-i.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/dev-log-32-hardening-the-mesh-a-week-of-interop-spec-complia.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <image:image><image:loc>https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fveng0x8ekxlwhgfexjvc.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/devtools-trace-papercuts-you-and-your-agent-should-know-abou.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <image:image><image:loc>https://s.w.org/images/core/emoji/17.0.2/72x72/1f916.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/google-openai-and-microsoft-now-report-ai-visibility-and-eac.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <image:image><image:loc>https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/duane-forrester-analytics-featured-599330-1600x840-1.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/google-s-core-update-saw-blog-traffic-fall-as-store-pages-ga.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <image:image><image:loc>https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/blog-rankings-core-update.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/how-to-be-an-effective-seo-mentor-whiteboard-friday.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <image:image><image:loc>https://moz.com/images/blog/Blog-OG-images/How-to-Be-an-Effective-SEO-Mentor-Social_Card.png?w=1200&amp;h=630&amp;q=82&amp;auto=format&amp;fit=crop&amp;dm=1744391619&amp;s=c910ba14e602fa5b4d9133c8a9c0112e</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/speculation-rules-in-next-js-prerendering-hard-navigations-w.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <image:image><image:loc>https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fv25wxpxsvbf6dqwrb4hq.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/the-future-of-web-performance-11-questions-in-search-of-answ.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <image:image><image:loc>https://calendar.perfplanet.com/wp-content/uploads/2026/12/tammy.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://carlosandmunoz.com/social/problem-seeds-2026-12/01-seed-01-traffic-flat.html</loc>
     <lastmod>2026-12-05</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/01-seed-01-traffic-flat.jpg</image:loc></image:image>
@@ -1180,9 +1225,59 @@
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/launch-2026-10/pt/exports-portrait.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-137198-cross-spawn-argument-injection-on-windows-vi.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-139934-azure-api-management-apim-microsoft-azure-ap.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <image:image><image:loc>https://carlosandmunoz.com/assets/share/qa-review-social.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-144419-istio-authorizationpolicy-method-rules-are-b.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-144421-istio-istiod-crash-via-authorizationpolicy-w.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-80325-pingidm-ping-identity-pingidm-incorrect-permi.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <image:image><image:loc>https://carlosandmunoz.com/assets/share/qa-review-social.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-80325-pingidm-ping-identity-pingidm-incorrect-permi-2.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <image:image><image:loc>https://carlosandmunoz.com/assets/share/qa-review-social.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-80326-pingidm-ping-identity-pingidm-improper-preser.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <image:image><image:loc>https://carlosandmunoz.com/assets/share/qa-review-social.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-87887-acronis-backup-acronis-acronis-backup-incorre.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <image:image><image:loc>https://carlosandmunoz.com/assets/share/qa-review-social.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://carlosandmunoz.com/social/pick/cve-2026-92542-moby-allows-unprivileged-local-users-to-injec.html</loc>
     <lastmod>2026-12-04</lastmod>
     <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/debugging-core-web-vitals-with-real-user-attribution-instead.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <image:image><image:loc>https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fsocial.crawlfoundry.com%2Fuploads%2F2026%2F10%2F02%2Fd010b91b8502b11102e4889c249cc6fdba.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/google-s-generative-ai-click-reports-in-gsc-what-you-can-do-.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <image:image><image:loc>https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/click-report-288.jpeg</image:loc></image:image>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/pick/google-updates-guidance-on-ai-seo-with-more-actionable-advic.html</loc>
@@ -1190,9 +1285,24 @@
     <image:image><image:loc>https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/google-ai-seo-258.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://carlosandmunoz.com/social/pick/macos-27-3-new-accessibility-permission-warning.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <image:image><image:loc>https://wojciechkulik.pl/images/covers/accessibility-permission.jpeg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://carlosandmunoz.com/social/pick/not-the-performance-guy-a-case-study-in-taking-out-the-trash.html</loc>
     <lastmod>2026-12-04</lastmod>
     <image:image><image:loc>https://calendar.perfplanet.com/wp-content/uploads/2026/11/mark.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/w3c-workshop-report-ai-and-society-mini-workshop.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <image:image><image:loc>https://www.w3.org/assets/website-2021/images/w3c-opengraph-image.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/why-google-keeps-choosing-a-different-canonical-when-to-let-.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <image:image><image:loc>https://cdn.searchenginejournal.com/wp-content/uploads/2024/06/ask-an-seo-helen-904.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/auto-2026-11-18/15-u-afluenta-com.html</loc>

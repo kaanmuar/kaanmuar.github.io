@@ -389,6 +389,132 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-04/feed/08-u-filinvestland-com.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
+      <title>A/B testing without hurting SEO or Core Web Vitals: a practical guide for developers</title>
+      <link>https://carlosandmunoz.com/social/pick/a-b-testing-without-hurting-seo-or-core-web-vitals-a-practic.html</link>
+      <guid isPermaLink="false">pick/a-b-testing-without-hurting-seo-or-core-web-vitals-a-practic</guid>
+      <pubDate>Sat, 05 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>SEO</category>
+      <description>Conversion rate optimisation (CRO) and SEO often get handled by different people. The CRO team adds a...
+
+Via DEV, by Hitesh Singh, 2026-12-01.
+
+https://dev.to/webconsultingie/ab-testing-without-hurting-seo-or-core-web-vitals-a-practical-guide-for-developers-elc</description>
+      <media:content url="https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fqs7k4hiplfpoei5ceeoc.png" medium="image"/>
+    </item>
+    <item>
+      <title>CVE-2026-142595: Mongoose: `sanitizeFilter` bypass via MongoDB internal top-level query operators such as `$_internalSchemaXor`</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-142595-mongoose-sanitizefilter-bypass-via-mongodb-i.html</link>
+      <guid isPermaLink="false">pick/cve-2026-142595-mongoose-sanitizefilter-bypass-via-mongodb-i</guid>
+      <pubDate>Sat, 05 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>### Summary Mongoose's `sanitizeFilter` option is meant to block query selector injection. Before this fix, it only refused four top-level operators by name: `$jsonSchema`, `$where`, `$expr` and `$text`. Any other top-level `$` operator was passed to MongoDB unchanged. That includes undocumented internal operators like `$_internalSchemaXor` and `$_internalSchemaCond`, which take sub-filters, and…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-04. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-25v4-hrwm-qj9f</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
+      <title>Dev log # 32 Hardening the Mesh: A Week of Interop, Spec Compliance, and p2p Refactors</title>
+      <link>https://carlosandmunoz.com/social/pick/dev-log-32-hardening-the-mesh-a-week-of-interop-spec-complia.html</link>
+      <guid isPermaLink="false">pick/dev-log-32-hardening-the-mesh-a-week-of-interop-spec-complia</guid>
+      <pubDate>Sat, 05 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Standards</category>
+      <description>TL;DR I didn't realize how much I’d missed the deep-end of protocol work until this week....
+
+Via DEV, by Yash Kumar Saini, 2026-12-04.
+
+https://app.notion.com/p/Week-of-2026-11-16-14-repos-45-PRs-42c293ab6e6281d9a188c58a5e4d16d3</description>
+      <media:content url="https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fveng0x8ekxlwhgfexjvc.png" medium="image"/>
+    </item>
+    <item>
+      <title>DevTools trace papercuts you and your agent should know about</title>
+      <link>https://carlosandmunoz.com/social/pick/devtools-trace-papercuts-you-and-your-agent-should-know-abou.html</link>
+      <guid isPermaLink="false">pick/devtools-trace-papercuts-you-and-your-agent-should-know-abou</guid>
+      <pubDate>Sat, 05 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Performance</category>
+      <description>As a performance engineer, I’ve seen tens of thousands of traces over the years. And yet I’ve been bitten by some, let’s call them quirks, that misguide you into fixing issues that aren’t performance issues. Not just me. Agents also run into this and claim performance improvements when, in reality, it’s just overhead from profiling. […]
+
+Via Web Performance Calendar, by Jacob GroÃ, 2026-12-04.
+
+https://calendar.perfplanet.com/2026/devtools-papercuts/</description>
+      <media:content url="https://s.w.org/images/core/emoji/17.0.2/72x72/1f916.png" medium="image"/>
+    </item>
+    <item>
+      <title>Google, OpenAI, And Microsoft Now Report AI Visibility, And Each One Counts Something Different via @sejournal, @DuaneForrester</title>
+      <link>https://carlosandmunoz.com/social/pick/google-openai-and-microsoft-now-report-ai-visibility-and-eac.html</link>
+      <guid isPermaLink="false">pick/google-openai-and-microsoft-now-report-ai-visibility-and-eac</guid>
+      <pubDate>Sat, 05 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>SEO</category>
+      <description>Search Console, ChatGPT’s Business Hub, and Bing Webmaster Tools Ai visibility first-party count – why the three will never agree. The post Google, OpenAI, And Microsoft Now Report AI Visibility, And Each One Counts Something Different appeared first on Search Engine Journal .
+
+Via Search Engine Journal, by Duane Forrester, 2026-12-03.
+
+https://www.searchenginejournal.com/google-openai-and-microsoft-now-report-ai-visibility-and-each-one-counts-something-different/599330/</description>
+      <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/duane-forrester-analytics-featured-599330-1600x840-1.webp" medium="image"/>
+    </item>
+    <item>
+      <title>Google’s Core Update Saw Blog Traffic Fall As Store Pages Gained via @sejournal, @MattGSouthern</title>
+      <link>https://carlosandmunoz.com/social/pick/google-s-core-update-saw-blog-traffic-fall-as-store-pages-ga.html</link>
+      <guid isPermaLink="false">pick/google-s-core-update-saw-blog-traffic-fall-as-store-pages-ga</guid>
+      <pubDate>Sat, 05 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>SEO</category>
+      <description>Across one agency's client sites, blog posts lost rankings in the core update's first two weeks while product and category pages gained clicks. The post Google’s Core Update Saw Blog Traffic Fall As Store Pages Gained appeared first on Search Engine Journal .
+
+Via Search Engine Journal, by Matt G. Southern, 2026-12-04.
+
+https://www.searchenginejournal.com/googles-core-update-saw-blog-traffic-fall-as-store-pages-gained/600168/</description>
+      <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/blog-rankings-core-update.jpg" medium="image"/>
+    </item>
+    <item>
+      <title>How to Be an Effective SEO Mentor — Whiteboard Friday</title>
+      <link>https://carlosandmunoz.com/social/pick/how-to-be-an-effective-seo-mentor-whiteboard-friday.html</link>
+      <guid isPermaLink="false">pick/how-to-be-an-effective-seo-mentor-whiteboard-friday</guid>
+      <pubDate>Sat, 05 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>SEO</category>
+      <description>When you're set up for success, being a mentor can be a rewarding experience for you and your mentee. Miracle’s in-depth framework presented in this week’s Whiteboard Friday covers considerations like building trust, setting boundaries, and the qualities that make a great mentor.
+
+Via Moz, by Miracle Inameti-Archibong, 2026-12-04.
+
+https://moz.com/blog/how-to-be-an-effective-mentor-whiteboard-friday</description>
+      <media:content url="https://moz.com/images/blog/Blog-OG-images/How-to-Be-an-Effective-SEO-Mentor-Social_Card.png?w=1200&amp;h=630&amp;q=82&amp;auto=format&amp;fit=crop&amp;dm=1744391619&amp;s=c910ba14e602fa5b4d9133c8a9c0112e" medium="image"/>
+    </item>
+    <item>
+      <title>Speculation Rules in Next.js: Prerendering Hard Navigations Without Breaking Analytics or CSP — Field Notes</title>
+      <link>https://carlosandmunoz.com/social/pick/speculation-rules-in-next-js-prerendering-hard-navigations-w.html</link>
+      <guid isPermaLink="false">pick/speculation-rules-in-next-js-prerendering-hard-navigations-w</guid>
+      <pubDate>Sat, 05 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Performance</category>
+      <description>Headline: The Speculation Rules API is a JSON block ( ) that...
+
+Via DEV, by Ahmed Mahmoud, 2026-11-30.
+
+https://www.devya.dev/blogs/speculation-rules-api-prefetch-prerender-nextjs-field-notes</description>
+      <media:content url="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fv25wxpxsvbf6dqwrb4hq.png" medium="image"/>
+    </item>
+    <item>
+      <title>The future of web performance: 11 questions in search of answers</title>
+      <link>https://carlosandmunoz.com/social/pick/the-future-of-web-performance-11-questions-in-search-of-answ.html</link>
+      <guid isPermaLink="false">pick/the-future-of-web-performance-11-questions-in-search-of-answ</guid>
+      <pubDate>Sat, 05 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Performance</category>
+      <description>At performance.now() last month, I said: “Every interesting, helpful, and important web performance development of the past sixteen years was driven by curious human beings who asked good questions.” I’m a curious person. I hope I ask good questions. This post contains a few of them. To be clear, I’m not going to answer any […]
+
+Via Web Performance Calendar, by Tammy Everts, 2026-12-03.
+
+https://calendar.perfplanet.com/2026/the-future-of-web-performance-11-questions-in-search-of-answers/</description>
+      <media:content url="https://calendar.perfplanet.com/wp-content/uploads/2026/12/tammy.png" medium="image"/>
+    </item>
+    <item>
       <title>Traffic is flat and conversions slipped.</title>
       <link>https://carlosandmunoz.com/social/problem-seeds-2026-12/01-seed-01-traffic-flat.html</link>
       <guid isPermaLink="false">problem-seeds-2026-12/01-seed-01-traffic-flat</guid>
@@ -803,186 +929,18 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-03/feed/09-u-esprit-com-co.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
-      <title>CVE-2026-92542: Moby allows unprivileged local users to inject frames into encrypted Swarm overlay networks</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-92542-moby-allows-unprivileged-local-users-to-injec.html</link>
-      <guid isPermaLink="false">pick/cve-2026-92542-moby-allows-unprivileged-local-users-to-injec</guid>
+      <title>CVE-2026-137198: cross-spawn: Argument injection on Windows via backslashes before a double quote</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-137198-cross-spawn-argument-injection-on-windows-vi.html</link>
+      <guid isPermaLink="false">pick/cve-2026-137198-cross-spawn-argument-injection-on-windows-vi</guid>
       <pubDate>Fri, 04 Dec 2026 12:00:00 GMT</pubDate>
       <category>Pick</category>
       <category>Security</category>
-      <description>The firewall rules which mark VXLAN datagrams for encryption indiscriminately match both authentic VXLAN datagrams sent from the kernel and forged datagrams sent by user processes. Any packet sent from the host network namespace of a Linux Swarm node is encrypted with the overlay-network IPsec parameters which meets the following criteria: - UDP datagram - Destination port is the Swarm data-path…
+      <description>### Impact On Windows, when `cross-spawn` runs a command through `cmd.exe`, it quotes each argument and doubles the backslashes that precede a double quote or the end of the argument, so that they aren't taken as escaping the quote. Since `7.0.4`, `7.0.5` and `6.0.6`, which changed the regular expressions to fix a ReDoS vulnerability (GHSA-3xgq-45jj-v275), backslash runs weren't doubled…
 
-Via GitHub Advisories, by GitHub Advisory, 2026-12-03. Credit: GitHub Advisory Database (CC BY 4.0).
+Via GitHub Advisories, by GitHub Advisory, 2026-12-04. Credit: GitHub Advisory Database (CC BY 4.0).
 
-https://github.com/advisories/GHSA-6m9p-4h64-m6vh</description>
+https://github.com/advisories/GHSA-m6qr-m48x-3xhh</description>
       <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
-    </item>
-    <item>
-      <title>Google Updates Guidance On AI SEO With More Actionable Advice via @sejournal, @martinibuster</title>
-      <link>https://carlosandmunoz.com/social/pick/google-updates-guidance-on-ai-seo-with-more-actionable-advic.html</link>
-      <guid isPermaLink="false">pick/google-updates-guidance-on-ai-seo-with-more-actionable-advic</guid>
-      <pubDate>Fri, 04 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>SEO</category>
-      <description>Google expands its AI SEO guidance with actionable tips for improving AI search visibility. The post Google Updates Guidance On AI SEO With More Actionable Advice appeared first on Search Engine Journal .
-
-Via Search Engine Journal, by Roger Montti, 2026-12-03.
-
-https://www.searchenginejournal.com/google-updates-guidance-on-ai-seo-with-more-actionable-advice/600030/</description>
-      <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/google-ai-seo-258.jpg" medium="image"/>
-    </item>
-    <item>
-      <title>Not the Performance Guy: A Case Study in Taking Out the Trash</title>
-      <link>https://carlosandmunoz.com/social/pick/not-the-performance-guy-a-case-study-in-taking-out-the-trash.html</link>
-      <guid isPermaLink="false">pick/not-the-performance-guy-a-case-study-in-taking-out-the-trash</guid>
-      <pubDate>Fri, 04 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Accessibility</category>
-      <description>As a developer, I’ve always thought of myself as the “accessibility guy,” not the “performance guy.” Semantic HTML and clean CSS were my bread and butter. Sure, accessibility and performance tend to overlap — you can’t think about alt text without looking at the nuances of elements, you inherently reach for and […]
-
-Via Web Performance Calendar, by Mark Kimmerle, 2026-12-01.
-
-https://calendar.perfplanet.com/2026/not-the-performance-guy-taking-out-the-trash/</description>
-      <media:content url="https://calendar.perfplanet.com/wp-content/uploads/2026/11/mark.png" medium="image"/>
-    </item>
-    <item>
-      <title>afluenta.com: 51. The gap: the https redirect.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-18/15-u-afluenta-com.html</link>
-      <guid isPermaLink="false">auto-2026-11-18/15-u-afluenta-com</guid>
-      <pubDate>Thu, 03 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every page has a title, and AI answer and search crawlers may read the start page. But plain http serves the site without redirecting.
-
-What to change: Redirect every http request to https with one permanent 301, then add HSTS.
-
-One automated analysis of public pages on 18 Nov 2026, requested through QA-lab URL Review. An opening read, not a final call.
-Report: https://carlosandmunoz.com/qa-review.html?live=u-afluenta-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #CyberSecurity #SoftwareTesting #QA #HTTPS #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-18/feed/15-u-afluenta-com.jpg" length="234214" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-18/feed/15-u-afluenta-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Scored 73 of 100. The gap: JSON-LD.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-19/14-u-alldent-zahnzentrum-berlin-de.html</link>
-      <guid isPermaLink="false">auto-2026-11-19/14-u-alldent-zahnzentrum-berlin-de</guid>
-      <pubDate>Thu, 03 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 21 JSON-LD blocks do not parse.
-
-The lesson for every team: Validate each JSON-LD block after every release. One stray comma hides all of it.
-
-One automated analysis of public pages on 19 Nov 2026, requested through QA-lab URL Review. A starting point, not a verdict.
-Full report: https://carlosandmunoz.com/qa-review.html?live=u-alldent-zahnzentrum-berlin-de
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#StructuredData #SoftwareTesting #Automation #QA #SEO #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/14-u-alldent-zahnzentrum-berlin-de.jpg" length="232976" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/14-u-alldent-zahnzentrum-berlin-de.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>ascham.nsw.edu.au: 69. The gap: schema fields.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-20/13-u-ascham-nsw-edu-au.html</link>
-      <guid isPermaLink="false">auto-2026-11-20/13-u-ascham-nsw-edu-au</guid>
-      <pubDate>Thu, 03 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 37 structured data items miss a property Google expects.
-
-Apply this: Fill the required properties of each JSON-LD type, then test it in the Rich Results Test.
-
-One automated analysis of public pages on 20 Nov 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
-Report: https://carlosandmunoz.com/qa-review.html?live=u-ascham-nsw-edu-au
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#StructuredData #Automation #SRE #QA #SEO #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/13-u-ascham-nsw-edu-au.jpg" length="249024" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/13-u-ascham-nsw-edu-au.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>bancor.com.ar: 65. The gap: broken links.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-21/12-u-bancor-com-ar.html</link>
-      <guid isPermaLink="false">auto-2026-11-21/12-u-bancor-com-ar</guid>
-      <pubDate>Thu, 03 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every page has a title, and AI answer and search crawlers may read the start page. But 1 internal link leads to an error.
-
-Takeaway: Check your own links after each release, and fix or redirect every one that answers 404.
-
-One automated analysis of public pages on 21 Nov 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
-Full report: https://carlosandmunoz.com/qa-review.html?live=u-bancor-com-ar
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#SEO #DevOps #SoftwareTesting #QA #BrokenLinks #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/12-u-bancor-com-ar.jpg" length="230484" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/12-u-bancor-com-ar.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>bme.hu: 56. The gap: HSTS.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-22/11-u-bme-hu.html</link>
-      <guid isPermaLink="false">auto-2026-11-22/11-u-bme-hu</guid>
-      <pubDate>Thu, 03 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.
-
-Apply this: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
-
-One automated analysis of public pages on 22 Nov 2026, requested through QA-lab URL Review. A starting point, not a verdict.
-Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-bme-hu
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #CyberSecurity #SoftwareTesting #QA #HSTS #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/11-u-bme-hu.jpg" length="221011" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/11-u-bme-hu.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>delasabana.com: 51. The gap: broken links.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-28/05-u-delasabana-com.html</link>
-      <guid isPermaLink="false">auto-2026-11-28/05-u-delasabana-com</guid>
-      <pubDate>Thu, 03 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every external link that was checked answered, and AI answer and search crawlers may read the start page. But 3 internal links lead to an error.
-
-The lesson for every team: Check your own links after each release, and fix or redirect every one that answers 404.
-
-One automated analysis of public pages on 28 Nov 2026, requested through QA-lab URL Review. A baseline, not a ruling.
-Full report: https://carlosandmunoz.com/qa-review.html?live=u-delasabana-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#SEO #SoftwareTesting #Automation #QA #BrokenLinks #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-28/feed/05-u-delasabana-com.jpg" length="237797" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-28/feed/05-u-delasabana-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>dentymed.fr: 47. The gap: form labels.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-29/04-u-dentymed-fr.html</link>
-      <guid isPermaLink="false">auto-2026-11-29/04-u-dentymed-fr</guid>
-      <pubDate>Thu, 03 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 59 form controls have no label.
-
-Takeaway: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.
-
-One automated analysis of public pages on 29 Nov 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
-Read the complete report: https://carlosandmunoz.com/qa-review.html?live=u-dentymed-fr
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #DevOps #QA #Forms #A11y #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-29/feed/04-u-dentymed-fr.jpg" length="233552" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-29/feed/04-u-dentymed-fr.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>
