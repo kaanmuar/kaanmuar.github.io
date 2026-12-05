@@ -9,7 +9,17 @@ const Learn = require('../../functions/scout-learn');
 const NOW = Date.parse('2026-11-22T18:00:00Z');
 
 test('SCOUTS and ask cadences are defined', () => {
-	assert.deepEqual(Learn.SCOUTS, ['tool', 'engagement', 'field-sweep', 'trending', 'hound', 'buffer-media', 'promoter', 'agency-prospect']);
+	assert.deepEqual(Learn.SCOUTS, [
+		'tool',
+		'engagement',
+		'field-sweep',
+		'trending',
+		'hound',
+		'buffer-media',
+		'promoter',
+		'agency-prospect',
+		'live-reports',
+	]);
 	for (const scout of Learn.SCOUTS) assert.ok(Learn.ASK_EVERY_MS[scout] >= 86400000);
 	assert.equal(Learn.normalizeScout('field'), 'field-sweep');
 	assert.equal(Learn.normalizeScout('agency'), 'agency-prospect');
@@ -45,7 +55,11 @@ test('ask cadence suppresses new questions until the window passes', () => {
 	Learn.DIR = dir;
 	try {
 		Learn.learnFile('engagement', { fresh: 1, drafted: 1, needs: ['Mac agent: not paired'] }, NOW);
-		const again = Learn.learnFile('engagement', { fresh: 2, drafted: 6, needs: ['Mac agent: not paired'] }, NOW + 3600000);
+		const again = Learn.learnFile(
+			'engagement',
+			{ fresh: 2, drafted: 6, needs: ['Mac agent: not paired'] },
+			NOW + 3600000
+		);
 		assert.equal(again.asked.length, 0);
 	} finally {
 		Learn.DIR = prev;
@@ -94,7 +108,9 @@ test('analyze is pure and jarvisSlice is bounded', () => {
 	const a = Learn.analyze('tool', { drift: 0, candidates: 0 }, Learn.emptyState('tool'), NOW);
 	assert.equal(a.askDue, true);
 	assert.ok(a.lessons.some((l) => /clean|quiet|no new/i.test(l)));
-	const slice = Learn.jarvisSlice(Object.assign(Learn.emptyState('tool'), { runs: 3, lessons: ['a', 'b'], openQuestions: [{ id: '1', text: 'q' }] }));
+	const slice = Learn.jarvisSlice(
+		Object.assign(Learn.emptyState('tool'), { runs: 3, lessons: ['a', 'b'], openQuestions: [{ id: '1', text: 'q' }] })
+	);
 	assert.equal(slice.runs, 3);
 	assert.equal(slice.openQuestions.length, 1);
 });
@@ -112,7 +128,11 @@ test('board builds study stats and chart series (#4240)', () => {
 		),
 		Learn.jarvisSlice(Object.assign(Learn.emptyState('engagement'), { runs: 2, lessons: ['c'], openQuestions: [] })),
 	];
-	const asked = [{ option: 'ticket', status: 'answered' }, { option: 'later', status: 'later' }, { option: 'skip', status: 'dismissed' }];
+	const asked = [
+		{ option: 'ticket', status: 'answered' },
+		{ option: 'later', status: 'later' },
+		{ option: 'skip', status: 'dismissed' },
+	];
 	const runs = [
 		{ at: '2026-11-20T12:00:00Z', questions: [{ id: '1' }] },
 		{ at: '2026-11-21T12:00:00Z', questions: [] },

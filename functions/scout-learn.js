@@ -12,7 +12,7 @@ const path = require('path');
 
 const DAY = 86400000;
 const DEFAULT_DIR = path.join(__dirname, '..', 'scripts', 'scout-learn');
-const SCOUTS = ['tool', 'engagement', 'field-sweep', 'trending', 'hound', 'buffer-media', 'promoter', 'agency-prospect'];
+const SCOUTS = ['tool', 'engagement', 'field-sweep', 'trending', 'hound', 'buffer-media', 'promoter', 'agency-prospect', 'live-reports'];
 const ASK_EVERY_MS = {
 	tool: 7 * DAY,
 	engagement: 2 * DAY,
@@ -22,6 +22,7 @@ const ASK_EVERY_MS = {
 	'buffer-media': 1 * DAY,
 	promoter: 7 * DAY,
 	'agency-prospect': 7 * DAY,
+	'live-reports': 2 * DAY,
 };
 const MAX = { lessons: 12, knowledge: 40, odds: 8, exceptions: 12, questions: 5, asked: 30 };
 
@@ -85,6 +86,12 @@ const OPTIONS = {
 		{ id: 'more-metros', label: 'More metros' },
 		{ id: 'enrich-emails', label: 'Prioritize emails' },
 		{ id: 'hold', label: 'Hold volume' },
+		{ id: 'later', label: 'Ask later' },
+	],
+	'live-reports': [
+		{ id: 'dispatch', label: 'Dispatch catch-up' },
+		{ id: 'cards-only', label: 'Cards only' },
+		{ id: 'ignore', label: 'Ignore' },
 		{ id: 'later', label: 'Ask later' },
 	],
 };

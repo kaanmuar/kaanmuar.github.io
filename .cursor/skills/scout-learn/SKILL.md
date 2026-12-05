@@ -25,10 +25,12 @@ Jarvis **Learn** tab (web + Android) shows all scouts live and lets Carlos decid
 | `buffer-media` | `scripts/buffer-media-scout.js` | Firestore (CI `FIREBASE_SERVICE_ACCOUNT`) |
 | `promoter` | `scripts/promoter-scout.js` | Firestore (+ `promoter-scout-data`); outreach stays human-gated |
 | `agency-prospect` | `scripts/agency-scout-ingest.js` (stats from `qa-lab-outreach`) | Firestore; Instantly buy-click stays operational-only (`marketing_sync.agency`) |
+| `live-reports` | `functions/live-reports-scout.js` (+ `scripts/live-reports-scout.js`) | Firestore `jarvis_settings/scout-learn-live-reports` |
 
-Cadence (`ASK_EVERY_MS`): tool 7d, engagement 2d, field-sweep/trending 3d, hound 2d, buffer-media 1d, promoter/agency-prospect 7d.
+Cadence (`ASK_EVERY_MS`): tool 7d, engagement 2d, field-sweep/trending 3d, hound 2d, buffer-media 1d, promoter/agency-prospect 7d, live-reports 2d.
 
 **Coverage contract (#4714):** every `SCOUTS` id must appear in Jarvis health rows, Learn labels/panels (web+Android), and (for CLI scouts) a post-run `learnFile`+`syncFile` path with Firestore creds in CI. Aliases: `agency`→`agency-prospect`, `field`→`field-sweep`, `buffer`→`buffer-media`.
+
 
 ## After a run
 

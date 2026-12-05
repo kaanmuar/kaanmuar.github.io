@@ -8162,6 +8162,7 @@ export function mountJarvis({
 			'buffer-media': 'Buffer media',
 			promoter: 'Promoter',
 			'agency-prospect': 'Agency prospect',
+			'live-reports': 'Live Reports',
 		};
 		const qCard = (q) => {
 			const opts = (q.options || [])
@@ -8258,6 +8259,14 @@ export function mountJarvis({
 						(byScout['agency-prospect'].runs ? ' · ' + fmt(byScout['agency-prospect'].runs) + ' runs' : ''),
 					scoutBody(byScout['agency-prospect']),
 					{ wide: true, data: [byScout['agency-prospect']] }
+				),
+			byScout['live-reports'] &&
+				panel(
+					'learn-live-reports',
+					(SCOUT_LABEL['live-reports'] || 'live-reports') +
+						(byScout['live-reports'].runs ? ' · ' + fmt(byScout['live-reports'].runs) + ' runs' : ''),
+					scoutBody(byScout['live-reports']),
+					{ wide: true, data: [byScout['live-reports']] }
 				),
 		]
 			.filter(Boolean)
@@ -8396,7 +8405,7 @@ export function mountJarvis({
 		if (!scouts.length && !open.length)
 			return (
 				statsKpis +
-				`<div class="jv-grid">${briefPanel('learn')}${panel('learn-empty', 'Learn', '<p class="jv-empty">No scout has learned yet. After the next tool, engagement, field-sweep, trending, hound, buffer-media, promoter or agency-prospect run, lessons and questions land here (Firestore, private).</p>', { wide: true })}${chartPanels}${guidesExtra}</div>`
+				`<div class="jv-grid">${briefPanel('learn')}${panel('learn-empty', 'Learn', '<p class="jv-empty">No scout has learned yet. After the next tool, engagement, field-sweep, trending, hound, buffer-media, promoter, agency-prospect or live-reports run, lessons and questions land here (Firestore, private).</p>', { wide: true })}${chartPanels}${guidesExtra}</div>`
 			);
 		return (
 			statsKpis +
@@ -8407,7 +8416,7 @@ export function mountJarvis({
             ${chartPanels}
             ${scoutPanels}
             ${guidesExtra}
-        </div><p class="jv-note">Learning is for you and the scouts only — never public hub posts or tool-scout draft PR bodies. Cadence: tool 7d · engagement 2d · field-sweep & trending 3d · hound 2d · buffer-media 1d · promoter & agency-prospect 7d. Charts (#4240) read the same private Firestore state.</p>`
+        </div><p class="jv-note">Learning is for you and the scouts only — never public hub posts or tool-scout draft PR bodies. Cadence: tool 7d · engagement 2d · field-sweep & trending 3d · hound 2d · buffer-media 1d · promoter & agency-prospect 7d · live-reports 2d. Charts (#4240) read the same private Firestore state.</p>`
 		);
 	}
 

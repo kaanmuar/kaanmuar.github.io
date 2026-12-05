@@ -1,5 +1,5 @@
 'use strict';
-// Jarvis > Scouts tab (#4242): engagement, tool, trending, field-sweep, hound, buffer-media, promoter, agency-prospect.
+// Jarvis > Scouts tab (#4242): engagement, tool, trending, field-sweep, hound, buffer-media, promoter, agency-prospect, live-reports.
 const ORIGIN = 'https://carlosandmunoz.com';
 const REPO = 'kaanmuar/kaanmuar.github.io';
 const Learn = require('./scout-learn');
@@ -36,6 +36,14 @@ const RUN_ACTIONS = [
 		label: 'Agency prospect (outreach repo)',
 		note: 'Runs in kaanmuar/qa-lab-outreach; ingest via scripts/agency-scout-ingest.js.',
 		url: 'https://github.com/kaanmuar/qa-lab-outreach/actions',
+	},
+	{
+		id: 'liveReportsScout',
+		job: 'liveReportsScout',
+		label: 'Run Live Reports scout',
+		op: 'run-job',
+		key: 'scouts:live-reports',
+		note: 'Watch index + since + CI; dispatch cards_only / social_only / full (#4723).',
 	},
 ];
 
@@ -269,6 +277,23 @@ async function source(ctx) {
 			},
 		],
 	});
+	const liveReports = await learnStub(ctx.db, 'live-reports', needs, {
+		link: {
+			label: 'live-reports-scout.js',
+			url: 'https://github.com/' + REPO + '/blob/main/functions/live-reports-scout.js',
+			purpose: 'Watch public index + state.since + CI; dispatch catch-up when quiet or stuck (#4723).',
+		},
+		rows: (stats) => [
+			{
+				id: 'live-reports-last',
+				label:
+					(stats.acted ? 'acted ' + stats.acted : 'watched') +
+					(Number.isFinite(stats.count) ? ' · count ' + stats.count : ''),
+				note: stats.why || stats.since || '',
+				status: stats.ok === false ? 'stale' : 'ok',
+			},
+		],
+	});
 	let agency = null;
 	try {
 		const snap = ctx.db ? await ctx.db.collection('jarvis_settings').doc('marketing_sync').get() : null;
@@ -310,6 +335,7 @@ async function source(ctx) {
 			agencyProspect.latest || '',
 			agencyProspect.ok !== false && !!agencyProspect.runs
 		),
+		rowHealth('live-reports', 'Live Reports', liveReports.latest || '', liveReports.ok !== false && !!liveReports.runs),
 		rowHealth(
 			'agency',
 			'Agency buy-click (ops)',
@@ -335,6 +361,7 @@ async function source(ctx) {
 		{ label: 'Buffer findings', value: Number(bufferMedia.stats.findings) || Number(bufferMedia.stats.total) || null },
 		{ label: 'Promoter reachable', value: Number(promoter.stats.reachable) || null },
 		{ label: 'Agency rows', value: agency && agency.scout ? agency.scout.masterRows : null },
+		{ label: 'Live Reports count', value: Number(liveReports.stats.count) || null },
 		{ label: 'Scout actions', value: RUN_ACTIONS.length },
 	];
 
@@ -429,6 +456,14 @@ async function source(ctx) {
 			link: agencyProspect.link || null,
 			summary: agencyProspect.link && agencyProspect.link.purpose,
 		}),
+		'live-reports': block(liveReports.rows || [], {
+			ok: liveReports.ok !== false,
+			at: liveReports.latest,
+			latest: liveReports.latest,
+			runs: liveReports.runs,
+			link: liveReports.link || null,
+			summary: liveReports.link && liveReports.link.purpose,
+		}),
 		agency: block(agencyRows, {
 			at: (agency && agency.at) || (agency && agency.scout && agency.scout.at) || '',
 			masterRows: agency && agency.scout ? agency.scout.masterRows : 0,
@@ -453,6 +488,7 @@ async function source(ctx) {
 			{ label: 'Buffer media #4681', url: 'https://github.com/' + REPO + '/issues/4681' },
 			{ label: 'Promoter #4151', url: 'https://github.com/' + REPO + '/issues/4151' },
 			{ label: 'Agency #4641', url: 'https://github.com/' + REPO + '/issues/4641' },
+			{ label: 'Live Reports #4723', url: 'https://github.com/' + REPO + '/issues/4723' },
 			{
 				label: 'Scout learn skill',
 				url: 'https://github.com/' + REPO + '/blob/main/.cursor/skills/scout-learn/SKILL.md',
