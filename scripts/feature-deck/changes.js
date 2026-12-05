@@ -19,6 +19,16 @@
 
 const CHANGES = [
 	{
+		date: '2026-12-05',
+		items: [
+			{
+				face: 'export',
+				t: 'Attack evidence as SARIF for pipelines',
+				d: 'On a paid report with attack-source findings, downloading the evidence PDF also saves a SARIF file next to the JSON pack, with the same rows and site link, for security tools and auditors.',
+			},
+		],
+	},
+	{
 		date: '2026-12-04',
 		items: [
 			{
