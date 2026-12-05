@@ -1868,7 +1868,23 @@
 		return 'var(--red)';
 	}
 
-	function verdictBadge(verdict, severity) {
+	const CONFIDENCE_TIERS = ['confirmed', 'likely', 'heuristic'];
+
+	function confidenceBadge(verdict, confidence) {
+		if ((verdict !== 'fail' && verdict !== 'risk') || CONFIDENCE_TIERS.indexOf(confidence) === -1) return '';
+		const label = rc.word('confidence', confidence);
+		return (
+			'<span class="badge conf conf-' +
+			esc(confidence) +
+			'" title="' +
+			esc(rc.t('confidenceTip', { tier: label })) +
+			'">' +
+			esc(label) +
+			'</span>'
+		);
+	}
+
+	function verdictBadge(verdict, severity, confidence) {
 		if (!verdict) return '<span class="badge">' + esc(rc.t('caseProposed')) + '</span>';
 		return (
 			'<span class="badge v-' +
@@ -1876,8 +1892,71 @@
 			'">' +
 			esc(VERDICT_LABEL[verdict] || verdict) +
 			'</span>' +
-			(severity && severity !== 'info' ? '<span class="badge">' + esc(rc.word('severity', severity)) + '</span>' : '')
+			(severity && severity !== 'info' ? '<span class="badge">' + esc(rc.word('severity', severity)) + '</span>' : '') +
+			confidenceBadge(verdict, confidence)
 		);
+	}
+
+	function feedbackRow(item) {
+		if (item.verdict !== 'fail' && item.verdict !== 'risk') return '';
+		return (
+			'<p class="meta-line finding-feedback" data-rule="' +
+			esc(item.key || '') +
+			'"><span>' +
+			esc(rc.t('fbAsk')) +
+			'</span> <button type="button" class="btn btn-ghost" data-feedback="false_positive">' +
+			esc(rc.t('fbFalse')) +
+			'</button> <button type="button" class="btn btn-ghost" data-feedback="helpful">' +
+			esc(rc.t('fbHelpful')) +
+			'</button><span class="fb-msg" role="status"></span></p>'
+		);
+	}
+
+	async function sendFindingFeedback(button) {
+		const row = button.closest('.finding-feedback');
+		const msg = row && row.querySelector('.fb-msg');
+		const report = current && current.report;
+		if (!row || !msg || !report || !report.id) return;
+		if (!window.ReviewAuth || !ReviewAuth.signedIn()) {
+			msg.textContent = rc.t('fbSignIn');
+			if (window.ReviewAuth) ReviewAuth.focus();
+			return;
+		}
+		row.querySelectorAll('button').forEach((node) => {
+			node.disabled = true;
+		});
+		try {
+			const res = await fetch(endpoint() + '/finding-feedback', {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify(
+					Object.assign(
+						{
+							reportId: report.id,
+							ruleId: row.getAttribute('data-rule'),
+							feedbackType: button.getAttribute('data-feedback'),
+							lang: document.documentElement.lang,
+						},
+						ReviewAuth.proof()
+					)
+				),
+			});
+			const body = await res.json().catch(() => ({}));
+			if (!res.ok) throw new Error(body.error || rc.t('csatError'));
+			row.querySelectorAll('button').forEach((node) => {
+				node.classList.toggle('on', node === button);
+			});
+			msg.textContent = rc.t('fbThanks');
+			if (window.ProductEvents)
+				ProductEvents.findingFeedback(row.getAttribute('data-rule'), button.getAttribute('data-feedback'), {
+					reportId: report.id,
+				});
+		} catch (error) {
+			msg.textContent = error.message || rc.t('csatError');
+		}
+		row.querySelectorAll('button').forEach((node) => {
+			node.disabled = false;
+		});
 	}
 
 	function setInsightsVisible(on) {
@@ -4540,7 +4619,7 @@
 							'><span class="fix-rank">' +
 							item.rank +
 							'</span><div>' +
-							verdictBadge(item.verdict, item.severity) +
+							verdictBadge(item.verdict, item.severity, item.confidence) +
 							'<span class="badge">' +
 							areaFace(item.area) +
 							esc(cc.area(item.area)) +
@@ -6400,7 +6479,7 @@
 								'"><summary><span class="id">' +
 								esc(item.id) +
 								'</span>' +
-								verdictBadge(item.verdict, item.severity) +
+								verdictBadge(item.verdict, item.severity, item.confidence) +
 								'<strong>' +
 								esc(said(item, 'title')) +
 								'</strong></summary><p class="muted">' +
@@ -6500,7 +6579,7 @@
 							'"><div><span class="id">' +
 							esc(item.id) +
 							'</span>' +
-							verdictBadge(item.verdict, item.severity) +
+							verdictBadge(item.verdict, item.severity, item.confidence) +
 							'<span class="badge">' +
 							areaFace(item.area) +
 							esc(cc.area(item.area)) +
@@ -6519,11 +6598,21 @@
 								: '') +
 							(!slotRoot && window.QAReviewAsk && QAReviewAsk.cardLink ? QAReviewAsk.cardLink(item.id) : '') +
 							(!slotRoot && window.QAReviewFix ? QAReviewFix.cardLinks(item) : '') +
-							findingFeedback(item, paid) +
+							(paid &&
+							current &&
+							current.report &&
+							current.report.insights === ins &&
+							!item.teaser
+								? feedbackRow(item)
+								: '') +
 							'</div>'
 					)
 					.join('')
 			: '<p class="muted">' + esc(rc.t('noMatch')) + '</p>';
+		slot('findings').onclick = (event) => {
+			const button = event.target.closest('button[data-feedback]');
+			if (button) sendFindingFeedback(button);
+		};
 	}
 
 	function dnsLabel(row) {

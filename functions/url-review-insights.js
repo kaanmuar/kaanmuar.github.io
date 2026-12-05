@@ -27,6 +27,7 @@ const waterfall = require('./url-review-har');
 const pageGraph = require('./url-review-page-graph');
 const cyberPassive = require('./url-review-cyber-passive');
 const trustGrade = require('./url-review-trust-grade');
+const confidence = require('./url-review-confidence');
 const contentGap = require('./url-review-content-gap');
 const outcomes = require('./url-review-outcomes');
 
@@ -2162,6 +2163,7 @@ function analyze(input) {
 			area,
 			verdict,
 			severity: verdict === 'pass' ? 'info' : severity,
+			confidence: confidence.tierFor(key),
 			title: text(title, 'title'),
 			evidence: text(evidence, 'evidence'),
 			fix: text(fix, 'fix'),

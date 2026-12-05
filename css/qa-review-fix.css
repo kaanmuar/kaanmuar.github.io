@@ -73,3 +73,12 @@
   .fix-field input, .fix-field select, .fix-field textarea { font-size: 16px; }
   .fix-actions .btn { width: 100%; }
 }
+
+.badge.conf { font-weight: 500; opacity: .85; cursor: help; }
+.badge.conf-confirmed { color: var(--red); }
+.badge.conf-likely { color: var(--amber); }
+.badge.conf-heuristic { color: var(--muted, currentColor); border-style: dashed; }
+.finding-feedback { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.finding-feedback .btn { padding: 2px 10px; font-size: 12px; min-height: 28px; }
+.finding-feedback .btn.on { border-color: currentColor; font-weight: 600; }
+.finding-feedback .fb-msg { font-size: 12px; }
