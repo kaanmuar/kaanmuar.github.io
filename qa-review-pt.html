@@ -1148,9 +1148,12 @@
         .offer-secondary a:hover, .offer-secondary a:focus-visible { text-decoration-thickness: 2px; }
         .offer-local-compare { margin-top: 6px; }
         label, legend { display: block; font-size: 12px; font-weight: 600; margin: 12px 0 6px; }
-        input[type="text"], input[type="email"], textarea { width: 100%; border: 1px solid var(--line); background: var(--panel); color: var(--text); border-radius: 8px; padding: 10px 12px; font: inherit; }
+        input[type="text"], input[type="email"], textarea, select.scope-select { width: 100%; border: 1px solid var(--line); background: var(--panel); color: var(--text); border-radius: 8px; padding: 10px 12px; font: inherit; }
         textarea { min-height: 72px; resize: vertical; }
-        input.invalid, textarea.invalid, .url-row.invalid, .reasons.invalid, .fws.invalid { border-color: var(--red); }
+        input.invalid, textarea.invalid, select.invalid, .url-row.invalid, .reasons.invalid, .fws.invalid, .scope-pick.invalid { border-color: var(--red); }
+        .scope-pick { display: flex; align-items: center; gap: 10px; margin-top: 8px; max-width: 280px; }
+        .scope-pick .scope-select { flex: 1; min-width: 0; max-width: 100%; }
+        .scope-pick .price-tag { flex: none; white-space: nowrap; }
         .field-error { color: var(--red); font-size: 12px; min-height: 1em; margin: 4px 0 0; }
         .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
         .reasons { border: 1px solid var(--line); border-radius: 16px; padding: 8px 12px 12px; margin-top: 12px; background: color-mix(in srgb, var(--panel) 70%, transparent); }
@@ -1925,6 +1928,24 @@
                         <p lang="pt" translate="no">O pagamento vem antes dessa revisão. O valor aparece nesse momento. A análise pública continua sem fazer login.</p>
                         <p lang="pt" translate="no">Quando essa revisão funciona, o QA-lab registra o site como seu, então suas revisões dele também incluem uma conversa curta com o chatbot dele. Para verificar um site você mesmo, adicione um registro DNS ou uma tag na página inicial pela <a href="qa-review-account.html#verify">página da sua conta</a>.</p>
                     </div>
+                    <div id="focus-note" class="verify-note" hidden>
+                        <p id="focus-note-text"></p>
+                    </div>
+                    <div id="redesign-box" hidden>
+                        <label for="redesign-url" lang="pt" translate="no">URL do novo design para comparar</label>
+                        <div class="url-row notranslate" id="redesign-url-field">
+                            <span>https://</span>
+                            <input id="redesign-url" name="redesignUrl" type="text" inputmode="url" spellcheck="false" autocapitalize="none" placeholder="redesign.example.com" disabled>
+                        </div>
+                        <p class="scope-note muted" id="redesign-note" lang="pt" translate="no">Cole o endereço do novo design ou do ambiente de teste. A revisão continua analisando a URL acima; isso fica registrado com o seu motivo.</p>
+                        <p class="field-error" id="redesignUrl-error"></p>
+                    </div>
+                    <div id="release-box" hidden>
+                        <label for="release-label" lang="pt" translate="no">Lançamento ou marco</label>
+                        <input id="release-label" name="releaseLabel" type="text" autocomplete="off" placeholder="2.4 launch or Sprint 12" disabled>
+                        <p class="scope-note muted" id="release-note" lang="pt" translate="no">Opcional. Um rótulo curto ajuda você a achar esta revisão depois.</p>
+                        <p class="field-error" id="releaseLabel-error"></p>
+                    </div>
                     <div id="client-box" hidden>
                         <div class="grid-2">
                             <div>
@@ -1967,23 +1988,15 @@
                 <div class="rg-body">
                     <fieldset class="scope" id="page-scope">
                         <legend lang="pt" translate="no">Páginas</legend>
-                        <div class="fws" id="page-picker"></div>
+                        <div class="scope-pick" id="page-picker"></div>
                     </fieldset>
                     <fieldset class="scope" id="depth-scope">
                         <legend lang="pt" translate="no">Links de profundidade</legend>
-                        <div class="fws" id="depth-picker"></div>
+                        <div class="scope-pick" id="depth-picker"></div>
                     </fieldset>
                     <fieldset class="scope" id="lang-scope">
                         <legend lang="pt" translate="no">Idioma</legend>
-                        <div class="fws" id="lang-picker">
-                            <label lang="pt" translate="no"><input type="radio" name="pageLang" value="" checked disabled> Padrão do site</label>
-                            <label lang="pt" translate="no"><input type="radio" name="pageLang" value="en" disabled> Inglês</label>
-                            <label lang="pt" translate="no"><input type="radio" name="pageLang" value="es" disabled> Espanhol</label>
-                            <label lang="pt" translate="no"><input type="radio" name="pageLang" value="pt" disabled> Português</label>
-                            <label lang="pt" translate="no"><input type="radio" name="pageLang" value="de" disabled> Alemão</label>
-                            <label lang="pt" translate="no"><input type="radio" name="pageLang" value="fr" disabled> Francês</label>
-                            <label lang="pt" translate="no"><input type="radio" name="pageLang" value="it" disabled> Italiano</label>
-                        </div>
+                        <div class="scope-pick" id="lang-picker"></div>
                     </fieldset>
                     <label class="check" id="section-row" lang="pt" translate="no"><input id="stay-section" name="section" type="checkbox" disabled> Ficar nesta seção</label>
                     <p class="scope-note muted" id="section-note">Adicione um caminho, como example.com/docs, para manter as páginas seguintes nessa seção. Só com o host, o site inteiro é revisado.</p>
