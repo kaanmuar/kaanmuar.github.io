@@ -19,6 +19,16 @@
 
 const CHANGES = [
 	{
+		date: '2026-12-05',
+		items: [
+			{
+				face: 'privacy',
+				t: 'Consent proof on analytics findings',
+				d: 'On a paid report, analytics and consent findings can show a before-and-after table from the browser pass: which trackers sent requests and which cookies appeared before any choice, and what still fired after Reject.',
+			},
+		],
+	},
+	{
 		date: '2026-12-04',
 		items: [
 			{
