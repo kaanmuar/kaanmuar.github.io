@@ -760,6 +760,17 @@
     "checked": "2026-12-04T15:22:28.366Z"
    }
   ],
+  "auto-2026-11-20/10-u-as-klimatechnik-ch": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "214",
+    "at": "2026-12-05T16:07:02.248Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/214",
+    "checked": "2026-12-05T16:07:07.913Z"
+   }
+  ],
   "auto-2026-11-21/01-u-kfintech-com": [
    {
     "channel": "telegram",
@@ -859,6 +870,17 @@
     "checked": "2026-12-04T15:22:34.428Z"
    }
   ],
+  "auto-2026-12-01/09-u-drjunengomezdiaz-com": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "215",
+    "at": "2026-12-05T16:07:07.913Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/215",
+    "checked": "2026-12-05T16:07:15.582Z"
+   }
+  ],
   "auto-2026-12-02/01-u-electricista24-pro": [
    {
     "channel": "telegram-story",
@@ -933,6 +955,17 @@
     "checked": "2026-12-04T15:22:39.851Z"
    }
   ],
+  "auto-2026-12-02/07-u-electricistaenmontevideo24horas-com-uy": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "216",
+    "at": "2026-12-05T16:07:15.582Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/216",
+    "checked": "2026-12-05T16:07:21.420Z"
+   }
+  ],
   "auto-2026-12-02/10-u-electricistapanama-com": [
    {
     "channel": "telegram-story",
@@ -996,6 +1029,17 @@
     "checked": "2026-12-04T15:22:45.273Z"
    }
   ],
+  "auto-2026-12-03/05-u-espaciom-com": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "217",
+    "at": "2026-12-05T16:07:21.420Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/217",
+    "checked": "2026-12-05T16:07:27.141Z"
+   }
+  ],
   "auto-2026-12-03/09-u-esprit-com-co": [
    {
     "channel": "telegram",
@@ -1005,6 +1049,28 @@
     "result": "sent",
     "url": "https://t.me/qalab_live/202",
     "checked": "2026-12-04T15:22:50.692Z"
+   }
+  ],
+  "auto-2026-12-04/02-u-ferrettigroup-com": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "218",
+    "at": "2026-12-05T16:07:27.141Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/218",
+    "checked": "2026-12-05T16:07:29.222Z"
+   }
+  ],
+  "auto-2026-12-04/03-u-fes-kita-de": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "219",
+    "at": "2026-12-05T16:07:29.222Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/219",
+    "checked": "2026-12-05T16:07:31.409Z"
    }
   ],
   "compare-2026-11/11-cities": [
@@ -1657,6 +1723,17 @@
     "url": "https://t.me/qalab_live/206",
     "checked": "2026-12-04T21:00:08.981Z",
     "hash": "e24d39a66b5f"
+   }
+  ],
+  "problem-seeds-2026-12/01-seed-01-traffic-flat": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "213",
+    "at": "2026-12-05T16:06:55.164Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/213",
+    "checked": "2026-12-05T16:07:02.248Z"
    }
   ],
   "promo-social-hub-2026-10/11-clips-pt": [
