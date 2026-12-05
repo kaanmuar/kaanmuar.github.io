@@ -62,7 +62,7 @@ function fulfillSoftPreview(route, cors, overrides) {
 	});
 }
 
-// Soft gate: Review soft-runs; Unlock opens terms / sign-in / client checks / pricing / full crawl.
+// Soft gate: Review soft-runs; Unlock goes pay-first ($29 Starter) (#4650).
 async function softThenUnlock(page, expect) {
 	const unlock = page.locator('#unlock-offer #soft-unlock-btn');
 	if (!(await unlock.isVisible().catch(() => false))) {
@@ -70,6 +70,9 @@ async function softThenUnlock(page, expect) {
 		await expect(unlock).toBeVisible({ timeout: 20000 });
 	}
 	await unlock.click();
+	await page.waitForURL(/qa-review-pay/, { timeout: 15000 });
+	await expect(page).toHaveURL(/softUnlock=1/);
+	await expect(page).toHaveURL(/bundle=starter/);
 }
 
 async function softPreviewFromHero(page, expect, url) {
