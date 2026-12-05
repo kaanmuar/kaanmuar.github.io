@@ -1,6 +1,6 @@
 {
 	"version": 1,
-	"at": "2026-12-05T15:56:40.167Z",
+	"at": "2026-12-05T16:04:16.358Z",
 	"siteDocs": 0,
 	"deadAssets": 0,
 	"ledgerFails": 0,
@@ -13,7 +13,7 @@
 	"learn": {
 		"scout": "buffer-media",
 		"runs": 1,
-		"at": "2026-12-05T15:56:40.167Z",
+		"at": "2026-12-05T16:04:16.358Z",
 		"private": true,
 		"cadenceMs": 86400000,
 		"lessons": [
@@ -41,7 +41,7 @@
 			{
 				"key": "buffer-media:playbook",
 				"text": "LinkedIn PDF carousel: upload missing {slug}.pdf to the batch Release, then buffer-batch.yml mode=remedia for those batches. Queue uses withLiveAssets feed fallback when the Release PDF 404s. Do not re-run Pages for missing docs.",
-				"at": "2026-12-05T15:56:40.167Z"
+				"at": "2026-12-05T16:04:16.358Z"
 			}
 		],
 		"asked": [],
