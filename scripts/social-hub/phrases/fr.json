@@ -263,6 +263,10 @@
   "text": "Un court fil de discussion X/Threads : quels sont les avantages des audits SEO, ce que couvre l'examen d'URL à la place, une répartition honnête et le tableau de comparaison.",
   "machine": true
  },
+ "A sitemap answers with valid URLs, and AI answer and search crawlers may read the start page.": {
+  "text": "Un plan du site répond avec des URL valides, et les robots de réponse et de recherche IA peuvent lire la page de démarrage.",
+  "machine": true
+ },
  "A sitemap helps search engines discover your pages.": "Un sitemap aide les moteurs de recherche à découvrir vos pages.",
  "A sitemap index in ⟦1⟧, framing limited to its origin, and GA4.": "Un index de sitemaps dans ⟦1⟧, l’intégration en iframe limitée à son origine, et GA4.",
  "A sitemap index, pages that name their language, and robots meta that allows large previews.": "Un index de sitemaps, des pages qui déclarent leur langue et une meta robots qui autorise les grands aperçus.",

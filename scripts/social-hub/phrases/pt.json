@@ -263,6 +263,10 @@
   "text": "Um pequeno tópico X / Threads: quais são as vantagens das auditorias de SEO, o que a revisão de URL cobre, uma divisão honesta e a tabela de comparação.",
   "machine": true
  },
+ "A sitemap answers with valid URLs, and AI answer and search crawlers may read the start page.": {
+  "text": "Um mapa do site responde com URLs válidos, e os rastreadores de resposta e pesquisa de IA podem ler a página inicial.",
+  "machine": true
+ },
  "A sitemap helps search engines discover your pages.": "Um sitemap ajuda os buscadores a descobrir suas páginas.",
  "A sitemap index in ⟦1⟧, framing limited to its origin, and GA4.": "Um índice de sitemaps em ⟦1⟧, framing limitado à própria origem e GA4.",
  "A sitemap index, pages that name their language, and robots meta that allows large previews.": "Um índice de sitemaps, páginas que declaram o idioma e robots meta que permite prévias grandes.",

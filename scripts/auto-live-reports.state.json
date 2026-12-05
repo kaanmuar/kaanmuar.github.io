@@ -652,9 +652,5 @@
   "ax-link-name",
   "sec-http"
  ],
- "socialPending": {
-  "batch": "auto-2026-12-05",
-  "count": 12,
-  "at": "2026-12-05T19:36:54.362Z"
- }
+ "socialPending": null
 }
