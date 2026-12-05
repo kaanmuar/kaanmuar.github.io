@@ -16,9 +16,11 @@ test('ai source returns playbooks and nested panels without peer', async () => {
 test('scouts source returns health and actions', async () => {
 	const out = await scouts.source({ now: Date.parse('2026-11-22T12:00:00Z') });
 	assert.equal(out.ok, true);
-	assert.ok(out.health.rows.length >= 3);
+	assert.ok(out.health.rows.length >= 8);
 	assert.equal(out.actions.rows.length, scouts.RUN_ACTIONS.length);
 	assert.ok(out.links.rows.some((l) => /engagement/i.test(l.url)));
+	assert.ok(out.health.rows.some((r) => r.scout === 'field-sweep'));
+	assert.ok(out.health.rows.some((r) => r.scout === 'buffer-media'));
 });
 
 test('learn guides source keeps growth locks and does not replace scout-learn', async () => {

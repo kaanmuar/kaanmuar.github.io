@@ -22,6 +22,7 @@ const DIR = path.join(__dirname, 'promoter-scout');
 const SEEDS = path.join(DIR, 'seeds.json');
 const KINDS = path.join(DIR, 'kinds.json');
 const SEEN = path.join(DIR, 'seen.json');
+const Learn = require('../functions/scout-learn');
 const REPORTS = path.join(DIR, 'reports');
 
 const UA = 'Mozilla/5.0 (compatible; QA-lab-promoter-scout/1.0; +https://carlosandmunoz.com)';
@@ -565,7 +566,26 @@ async function run(opts) {
 			`findings=${allRows.length > 0}\ncandidates=${allRows.length}\nreachable=${reachable}\n`
 		);
 	}
-	return { candidates: allRows.length, reachable, discovered: discovered.length, body, rows: allRows };
+	const langs = (opts.scoutLangs || opts.langs || []).filter(Boolean);
+	const learned = Learn.learnFile(
+		'promoter',
+		{
+			candidates: allRows.length,
+			reachable,
+			discovered: discovered.length,
+			langs: langs.length ? langs : (opts.seedsOnly ? [] : scoutLangs),
+		},
+		Date.now()
+	);
+	await Learn.syncFile('promoter').catch(() => null);
+	return {
+		candidates: allRows.length,
+		reachable,
+		discovered: discovered.length,
+		body,
+		rows: allRows,
+		learned: learned && learned.slice,
+	};
 }
 
 /** Rebuild promoter rows from the outreach CSV (quoted fields). */

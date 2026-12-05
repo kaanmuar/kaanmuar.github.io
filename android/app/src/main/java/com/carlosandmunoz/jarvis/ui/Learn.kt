@@ -31,6 +31,9 @@ private val SCOUT_LABEL = mapOf(
     "trending" to "Trending",
     "hound" to "Hound",
     "buffer-media" to "Buffer media",
+    "promoter" to "Promoter",
+    "agency-prospect" to "Agency prospect",
+    "live-reports" to "Live Reports",
 )
 
 /** Jarvis > Learn (#4237 / #4240): private scout lessons, decide options, study board and charts. */
@@ -69,11 +72,11 @@ fun LearnScreen(s: UiState, vm: JarvisViewModel, modifier: Modifier = Modifier) 
 
         if (scouts.isEmpty() && open.isEmpty()) {
             Panel("Learn", id = "learn-empty") {
-                Muted("No scout has learned yet. After the next tool, engagement, field-sweep or trending run, lessons and questions land here (Firestore, private).")
+                Muted("No scout has learned yet. After the next tool, engagement, field-sweep, trending, hound, buffer-media, promoter, agency-prospect or live-reports run, lessons and questions land here (Firestore, private).")
             }
             LearnCharts(board)
             LearnGuidesAppend(s, vm)
-            Muted("Learning is for you and the scouts only — never public posts or tool-scout PR bodies. Cadence: tool 7d · engagement 2d · field & trending 3d · hound 2d · buffer-media 1d.")
+            Muted("Learning is for you and the scouts only — never public posts or tool-scout PR bodies. Cadence: tool 7d · engagement 2d · field & trending 3d · hound 2d · buffer-media 1d · promoter & agency-prospect 7d · live-reports 2d.")
             return@Column
         }
 
@@ -105,9 +108,12 @@ fun LearnScreen(s: UiState, vm: JarvisViewModel, modifier: Modifier = Modifier) 
         LearnScoutPanel("trending", byId["trending"])
         LearnScoutPanel("hound", byId["hound"])
         LearnScoutPanel("buffer-media", byId["buffer-media"])
+        LearnScoutPanel("promoter", byId["promoter"])
+        LearnScoutPanel("agency-prospect", byId["agency-prospect"])
+        LearnScoutPanel("live-reports", byId["live-reports"])
 
         LearnGuidesAppend(s, vm)
-        Muted("Learning is for you and the scouts only — never public posts or tool-scout PR bodies. Cadence: tool 7d · engagement 2d · field & trending 3d · hound 2d · buffer-media 1d. Charts (#4240) read the same private Firestore state.")
+        Muted("Learning is for you and the scouts only — never public posts or tool-scout PR bodies. Cadence: tool 7d · engagement 2d · field & trending 3d · hound 2d · buffer-media 1d · promoter & agency-prospect 7d · live-reports 2d. Charts (#4240) read the same private Firestore state.")
     }
 }
 
@@ -257,6 +263,9 @@ private fun LearnScoutPanel(scoutId: String, scout: JsonObject?) {
             "trending" -> "learn-trending"
             "hound" -> "learn-hound"
             "buffer-media" -> "learn-buffer-media"
+            "promoter" -> "learn-promoter"
+            "agency-prospect" -> "learn-agency-prospect"
+            "live-reports" -> "learn-live-reports"
             else -> return
         },
     ) {

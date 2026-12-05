@@ -216,8 +216,7 @@ async function runsBetween(gh, from, to) {
 
 const done = (run) => run.status === 'completed';
 // Live Reports (#4444): the 180m job timeout marks the run cancelled, not failed — still treat it as red.
-const liveReportsTimeout = (run) =>
-	run.conclusion === 'cancelled' && /live reports/i.test(String(run.name || ''));
+const liveReportsTimeout = (run) => run.conclusion === 'cancelled' && /live reports/i.test(String(run.name || ''));
 const decided = (run) => done(run) && (!QUIET.includes(run.conclusion) || liveReportsTimeout(run));
 const failed = (run) => done(run) && (FAIL.includes(run.conclusion) || liveReportsTimeout(run));
 const green = (run) => done(run) && run.conclusion === 'success';
@@ -846,13 +845,17 @@ async function scoutPart(gh, open, now, db) {
 		.map((i) => ({ number: i.number, title: String(i.title || '').slice(0, 160), url: i.html_url || '' }));
 	let learn = null;
 	try {
-		// Sync private tool-scout cache from the data branch into Firestore when present.
+		// Sync private CLI learn caches from data branches into Firestore when present (#4714).
 		if (db) {
-			const file = await gh.get('repos/' + REPO + '/contents/tool.json?ref=tool-scout-data').catch(() => null);
-			if (file && file.content) {
-				const raw = JSON.parse(Buffer.from(file.content, 'base64').toString('utf8'));
-				if (raw && raw.runs > 0) await Learn.upsertState(db, Object.assign({ scout: 'tool', private: true }, raw));
-			}
+			const pullLearn = async (scout, ref, file) => {
+				const row = await gh.get('repos/' + REPO + '/contents/' + file + '?ref=' + ref).catch(() => null);
+				if (!(row && row.content)) return;
+				const raw = JSON.parse(Buffer.from(row.content, 'base64').toString('utf8'));
+				if (raw && raw.runs > 0) await Learn.upsertState(db, Object.assign({ scout, private: true }, raw));
+			};
+			await pullLearn('tool', 'tool-scout-data', 'tool.json');
+			await pullLearn('hound', 'hound-scouts-data', 'hound.json');
+			await pullLearn('promoter', 'promoter-scout-data', 'promoter.json');
 			const fromDb = await Learn.loadDb(db, 'tool');
 			if (fromDb.runs > 0 || (fromDb.openQuestions || []).length) learn = Learn.jarvisSlice(fromDb);
 		}

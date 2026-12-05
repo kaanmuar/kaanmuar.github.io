@@ -144,7 +144,14 @@ async function run({ fetchImpl, githubGet, dispatch, db, now = Date.now(), dry =
 		acted = 'dry:' + verdict.action;
 	}
 
-	const slice = learnSlice(verdict, acted);
+	const slice = Object.assign(learnSlice(verdict, acted), {
+		count: verdict.facts && verdict.facts.count,
+		since: verdict.facts && verdict.facts.since,
+		why: verdict.why,
+		ok: verdict.ok,
+		acted,
+		action: verdict.action,
+	});
 	if (db) {
 		try {
 			const learned = await Learn.learnDb(db, 'live-reports', slice, now);

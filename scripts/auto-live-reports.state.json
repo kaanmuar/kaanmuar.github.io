@@ -1,5 +1,5 @@
 {
- "since": "2026-12-04T12:31:11.657Z",
+ "since": "2026-12-05T13:15:34.603Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
@@ -631,14 +631,30 @@
   "filippadesign.cl": "2026-12-04",
   "financoop.cl": "2026-12-04",
   "find247hub.com": "2026-12-04",
-  "finnlines.com": "2026-12-04"
+  "finnlines.com": "2026-12-04",
+  "french-stream.net": "2026-12-05",
+  "freshconfort.com": "2026-12-05",
+  "freundlichezaehne.at": "2026-12-05",
+  "friendsweek.com": "2026-12-05",
+  "frimpiantiroma.it": "2026-12-05",
+  "frioaire.com": "2026-12-05",
+  "friocaf.cl": "2026-12-05",
+  "friocentro.com": "2026-12-05",
+  "friocostaca.com": "2026-12-05",
+  "friomania.com": "2026-12-05",
+  "friomaxsrl.com": "2026-12-05",
+  "friopanama.com": "2026-12-05"
  },
  "recent": [
   "ax-button-name",
   "seo-title-missing",
   "sec-hsts",
-  "ax-color-contrast",
+  "ax-link-name",
   "sec-http"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2026-12-05",
+  "count": 12,
+  "at": "2026-12-05T19:36:54.362Z"
+ }
 }
