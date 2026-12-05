@@ -37,6 +37,10 @@ Each run is stored as an ordinary `url_reviews` row (`source: 'watch'`, `watchOf
 
 No Stripe, PayPal or pass check. `entitlement()` is the stub: free `mvp-free` plan, up to 3 enabled watches per owner (`WATCH_MAX_PER_OWNER`). Pass, credit and retention rules plug in there. Watch reports are saved `paid`/`free` so the owner can open them in full; that flag is the other place pricing will need to change.
 
+## Account UI
+
+Signed-in panel on `qa-review-account.html` (`js/qa-review-watch-account.js`): list watches, add a host with daily/weekly cadence, turn a watch on or off, change cadence. Uses the same `/account/watch` and `/account/watch/set` routes. Entitlement copy still reflects the free `mvp-free` stub.
+
 ## Not in the MVP
 
-Downtime, TLS or domain expiry and robots/noindex alerts; a light (non-full) run; account-page UI; per-watch alert thresholds; a Firestore index for the due query (the tick reads up to 500 enabled rows and filters in memory).
+Downtime, TLS or domain expiry and robots/noindex alerts; a light (non-full) run; per-watch alert thresholds; a Firestore index for the due query (the tick reads up to 500 enabled rows and filters in memory); paid entitlement beyond the free cap of three.

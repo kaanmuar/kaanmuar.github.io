@@ -26,6 +26,11 @@ const CHANGES = [
 				t: 'Attack evidence as SARIF for pipelines',
 				d: 'On a paid report with attack-source findings, downloading the evidence PDF also saves a SARIF file next to the JSON pack, with the same rows and site link, for security tools and auditors.',
 			},
+			{
+				face: 'history',
+				t: 'Watch a site from your account',
+				d: 'Signed-in owners can schedule a daily or weekly re-review of up to three sites and get one email only when the new run is worse than the last.',
+			},
 		],
 	},
 	{
