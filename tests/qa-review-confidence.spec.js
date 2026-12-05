@@ -76,7 +76,13 @@ async function open(page, { lang = 'en', signedIn = true } = {}) {
 			return json(signed.ok ? 200 : signed.status, signed);
 		}
 		if (where === '/review/open')
-			return json(200, { report: tiered(), frameworks: require('../functions/url-review-core').FRAMEWORKS, paid: true });
+			return json(200, {
+				report: tiered(),
+				frameworks: require('../functions/url-review-core').FRAMEWORKS,
+				paid: true,
+				mutedRules: ['sec-leak-0'],
+				wontFixRules: [],
+			});
 		if (where === '/finding-feedback') {
 			sent.push(body);
 			return json(200, { ok: true, rule_id: body.ruleId, feedback_type: body.feedbackType });
@@ -120,12 +126,24 @@ test.describe('Finding confidence tiers and feedback (#4694)', () => {
 		await expect(card.getByRole('button', { name: 'Not accurate' })).toHaveClass(/on/);
 		await card.getByRole('button', { name: 'Helpful' }).click();
 		await expect(card.getByRole('button', { name: 'Helpful' })).toHaveClass(/on/);
-		expect(sent).toHaveLength(2);
+		await card.getByRole('button', { name: "Won't fix" }).click();
+		await expect(card.getByRole('button', { name: "Won't fix" })).toHaveClass(/on/);
+		expect(sent).toHaveLength(3);
 		expect(sent[0]).toMatchObject({ reportId: ID, ruleId: 'sec-hsts', feedbackType: 'false_positive' });
 		expect(sent[1]).toMatchObject({ reportId: ID, ruleId: 'sec-hsts', feedbackType: 'helpful' });
+		expect(sent[2]).toMatchObject({ reportId: ID, ruleId: 'sec-hsts', feedbackType: 'wont_fix' });
 		expect(JSON.stringify(sent)).not.toMatch(/ana@example\.com/);
 		await page.locator('#finding-filters [data-verdict="pass"]').click();
 		await expect(page.locator('#findings .finding-feedback')).toHaveCount(0);
+	});
+
+	test('muted findings stay out of the list; Mute hides after submit', async ({ page }) => {
+		const sent = await open(page);
+		await expect(page.locator('#findings .finding', { has: page.locator('.id', { hasText: /^F-07$/ }) })).toHaveCount(0);
+		const card = page.locator('#findings .finding', { has: page.locator('.id', { hasText: /^F-08$/ }) });
+		await card.getByRole('button', { name: 'Mute' }).click();
+		await expect(card).toHaveCount(0);
+		expect(sent.some((row) => row.feedbackType === 'mute' && row.ruleId === 'pf-cls')).toBe(true);
 	});
 
 	test('the labels read in the page language', async ({ page }) => {
@@ -134,5 +152,7 @@ test.describe('Finding confidence tiers and feedback (#4694)', () => {
 		await expect(card.locator('.badge.conf')).toHaveText('heuristisch');
 		await expect(card.getByRole('button', { name: 'Nicht zutreffend' })).toBeVisible();
 		await expect(card.getByRole('button', { name: 'Hilfreich' })).toBeVisible();
+		await expect(card.getByRole('button', { name: 'Ausblenden' })).toBeVisible();
+		await expect(card.getByRole('button', { name: 'Werde ich nicht beheben' })).toBeVisible();
 	});
 });
