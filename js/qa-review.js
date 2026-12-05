@@ -867,6 +867,7 @@
 		box.hidden = false;
 		document.body.classList.add('gate-open');
 		if (window.SiteAnalytics) SiteAnalytics.trackEvent('soft_quota_hit', 'URL Review', signed ? 'signed-in' : 'anon');
+		if (window.ProductEvents) ProductEvents.paywallViewed('soft_quota');
 	}
 
 	function closeSoftQuota() {
@@ -6421,6 +6422,12 @@
 			.join('');
 	}
 
+	// Minimal false-positive flag on a readable open finding (#4693; the review flow lands with #4694).
+	function findingFeedback(item, readable) {
+		if (!window.ProductEvents || !(readable || item.teaser)) return '';
+		return item.verdict === 'fail' || item.verdict === 'risk' ? ProductEvents.feedbackButton(item) : '';
+	}
+
 	function paintFindings(ins, paid) {
 		if (slotRoot) return paintFindingGroups(ins, paid);
 		const all = ins.findings || [];
@@ -6464,8 +6471,16 @@
 		bar.onclick = (event) => {
 			const button = event.target.closest('button');
 			if (!button) return;
-			if (button.hasAttribute('data-area')) filter.area = button.getAttribute('data-area');
-			if (button.hasAttribute('data-verdict')) filter.verdict = button.getAttribute('data-verdict');
+			if (button.hasAttribute('data-area')) {
+				const next = button.getAttribute('data-area');
+				if (window.ProductEvents && next !== filter.area) ProductEvents.categoryTabSwitched('finding_area', next);
+				filter.area = next;
+			}
+			if (button.hasAttribute('data-verdict')) {
+				const next = button.getAttribute('data-verdict');
+				if (window.ProductEvents && next !== filter.verdict) ProductEvents.categoryTabSwitched('finding_verdict', next);
+				filter.verdict = next;
+			}
 			paintFindings(ins, paid);
 		};
 		const shown = all.filter(
@@ -6504,6 +6519,7 @@
 								: '') +
 							(!slotRoot && window.QAReviewAsk && QAReviewAsk.cardLink ? QAReviewAsk.cardLink(item.id) : '') +
 							(!slotRoot && window.QAReviewFix ? QAReviewFix.cardLinks(item) : '') +
+							findingFeedback(item, paid) +
 							'</div>'
 					)
 					.join('')
@@ -7258,6 +7274,16 @@
 
 	window.QAReviewSections = { paint: paintColumn, caseGroups, esc, scoreColor, gradeOf, fade: fadeText, endpoint };
 
+	// First value and paywall funnel events (#4693); each is sent once per report or session by ProductEvents.
+	function noteProductEvents(payload, report) {
+		if (!window.ProductEvents || payload.sample) return;
+		const soft = !!(payload.softPreview || report.softPreview);
+		ProductEvents.firstValueAction(soft ? 'soft_preview' : 'report_viewed');
+		if (!payload.paid) {
+			ProductEvents.paywallViewed(soft ? 'soft_preview' : report.preview ? 'frost_preview' : 'unpaid_report', report.id);
+		}
+	}
+
 	function render(payload) {
 		const report = payload.report;
 		if (!report) return;
@@ -7280,6 +7306,7 @@
 		}
 		current = payload;
 		liveId = report.id;
+		noteProductEvents(payload, report);
 		if (!sample) remember(report.id);
 		if (window.QAReviewAsk) QAReviewAsk.show(payload);
 		if (window.QAReviewRun) QAReviewRun.show(payload);
@@ -7365,7 +7392,9 @@
 		document.getElementById('layer-filters').onclick = (event) => {
 			const button = event.target.closest('button');
 			if (!button) return;
-			layer = button.getAttribute('data-layer');
+			const next = button.getAttribute('data-layer');
+			if (window.ProductEvents && next !== layer) ProductEvents.categoryTabSwitched('case_layer', next);
+			layer = next;
 			render(current);
 		};
 		const picked = new Set(payload.frameworks || selectedFrameworks());
@@ -8257,6 +8286,8 @@
 
 	function openPay(body) {
 		if (window.SiteAnalytics) SiteAnalytics.trackEvent('qa_review_pay_open', 'URL Review', 'report');
+		if (window.ProductEvents)
+			ProductEvents.paywallViewed('pay_sheet', (body && body.id) || (current && current.report && current.report.id));
 		const list = (body && body.frameworks) || (current && current.frameworks) || selectedFrameworks();
 		const tools = body && body.frameworks && body.frameworks.length ? body.tools || [] : selectedTools();
 		const usd = (body && body.priceUsd) || reviewUsd(list, tools);
