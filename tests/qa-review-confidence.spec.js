@@ -24,7 +24,7 @@ function tiered() {
 	return report;
 }
 
-async function open(page, { lang = 'en', signedIn = true } = {}) {
+async function open(page, { lang = 'en', signedIn = true, mutedRules = [], wontFixRules = [] } = {}) {
 	const store = auth.memoryStore();
 	const started = await auth.startEmail(store, { email: 'ana@example.com', deviceKey: ANA, ip: '1.1.1.1' });
 	const me = Object.assign(await auth.finishEmail(store, { id: started.id, code: started.code, deviceKey: ANA }), {
@@ -80,8 +80,8 @@ async function open(page, { lang = 'en', signedIn = true } = {}) {
 				report: tiered(),
 				frameworks: require('../functions/url-review-core').FRAMEWORKS,
 				paid: true,
-				mutedRules: ['sec-leak-0'],
-				wontFixRules: [],
+				mutedRules,
+				wontFixRules,
 			});
 		if (where === '/finding-feedback') {
 			sent.push(body);
@@ -138,7 +138,7 @@ test.describe('Finding confidence tiers and feedback (#4694)', () => {
 	});
 
 	test('muted findings stay out of the list; Mute hides after submit', async ({ page }) => {
-		const sent = await open(page);
+		const sent = await open(page, { mutedRules: ['sec-leak-0'] });
 		await expect(page.locator('#findings .finding', { has: page.locator('.id', { hasText: /^F-07$/ }) })).toHaveCount(0);
 		const card = page.locator('#findings .finding', { has: page.locator('.id', { hasText: /^F-08$/ }) });
 		await card.getByRole('button', { name: 'Mute' }).click();
