@@ -59,7 +59,8 @@ test('SARIF 2.1.0 shape: tool.driver and one result per evidence row', () => {
 		assert.ok(['error', 'warning', 'note'].includes(result.level));
 		assert.ok(result.message && result.message.text);
 		const loc = result.locations && result.locations[0];
-		assert.ok(loc.physicalLocation.artifactLocation.uri.includes('shop.example.com'));
+		const uri = loc.physicalLocation.artifactLocation.uri;
+		assert.equal(new URL(uri).hostname, 'shop.example.com');
 	}
 	assert.ok(built.filename.endsWith('.sarif.json'));
 	const parsed = JSON.parse(built.json);
