@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-05T19:40:48.209Z",
+ "updatedAt": "2026-12-06T00:17:16.171Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -124,9 +124,6 @@
     "views": 96,
     "likes": 2,
     "comments": 1
-   },
-   "facebook": {
-    "likes": 1
    }
   },
   "auto-2026-10-22/05-u-lamega-com-co": {
@@ -506,9 +503,6 @@
     "views": 3,
     "likes": 2,
     "comments": 1
-   },
-   "facebook": {
-    "likes": 1
    }
   },
   "auto-2026-10-24/01-u-grupoexito-com-co": {
@@ -2232,7 +2226,7 @@
     "impressions": 1
    },
    "tiktok": {
-    "impressions": 58,
+    "impressions": 59,
     "views": 59
    },
    "youtube": {
@@ -2270,7 +2264,7 @@
   },
   "auto-2026-11-20/03-u-arteypasioncafe-com": {
    "tiktok": {
-    "views": 51,
+    "views": 76,
     "likes": 2,
     "comments": 1
    },
@@ -2283,6 +2277,9 @@
   },
   "auto-2026-11-20/04-u-artificearcondicionado-com-br": {
    "telegram": {
+    "views": 1
+   },
+   "tiktok": {
     "views": 1
    }
   },
@@ -2297,6 +2294,15 @@
    },
    "bluesky": {
     "likes": 1
+   }
+  },
+  "auto-2026-11-20/15-u-asegurus-com": {
+   "linkedin": {
+    "impressions": 1,
+    "comments": 1
+   },
+   "telegram": {
+    "views": 1
    }
   },
   "auto-2026-11-21/01-u-kfintech-com": {
@@ -2400,6 +2406,7 @@
   },
   "auto-2026-12-01/02-u-draingridalasortodoncia-com": {
    "tiktok": {
+    "impressions": 64,
     "views": 64
    },
    "x": {
@@ -2408,6 +2415,7 @@
   },
   "auto-2026-12-01/03-u-drainkingplumbers-ca": {
    "tiktok": {
+    "impressions": 87,
     "views": 88,
     "likes": 1,
     "comments": 1
@@ -2418,7 +2426,7 @@
   },
   "auto-2026-12-01/04-u-dralaralavin-com-br": {
    "tiktok": {
-    "views": 21,
+    "views": 32,
     "likes": 1,
     "comments": 1
    },
@@ -2431,6 +2439,7 @@
   },
   "auto-2026-12-01/05-u-draluzorozco-com": {
    "tiktok": {
+    "impressions": 17,
     "views": 20
    },
    "x": {
@@ -2468,6 +2477,14 @@
     "likes": 1
    }
   },
+  "auto-2026-12-01/10-u-drleakplumbing-com-au": {
+   "telegram": {
+    "views": 1
+   },
+   "bluesky": {
+    "likes": 1
+   }
+  },
   "auto-2026-12-01/11-u-drsamuelmaximo-com": {
    "x": {
     "impressions": 1
@@ -2491,7 +2508,7 @@
   },
   "auto-2026-12-02/02-u-electricista24-uy": {
    "tiktok": {
-    "views": 30,
+    "views": 44,
     "likes": 1,
     "comments": 1
    },
@@ -2524,7 +2541,7 @@
   },
   "auto-2026-12-02/04-u-electricistaautorizadoporute-com-uy": {
    "tiktok": {
-    "views": 19,
+    "views": 33,
     "likes": 1,
     "comments": 1
    },
@@ -2546,6 +2563,9 @@
   "auto-2026-12-02/06-u-electricistadeguate-com": {
    "telegram": {
     "views": 2
+   },
+   "x": {
+    "impressions": 5
    }
   },
   "auto-2026-12-02/07-u-electricistaenmontevideo24horas-com-uy": {
@@ -2554,6 +2574,11 @@
    },
    "bluesky": {
     "likes": 1
+   }
+  },
+  "auto-2026-12-02/08-u-electricistamd-madrid-es": {
+   "telegram": {
+    "views": 1
    }
   },
   "auto-2026-12-02/10-u-electricistapanama-com": {
@@ -2571,11 +2596,24 @@
   "auto-2026-12-03/01-u-uns-edu-ar": {
    "telegram": {
     "views": 2
+   },
+   "linkedin": {
+    "impressions": 1,
+    "views": 3,
+    "comments": 1
    }
   },
   "auto-2026-12-03/02-u-ucp-br": {
    "telegram": {
     "views": 1
+   },
+   "linkedin": {
+    "impressions": 3,
+    "views": 2,
+    "comments": 1
+   },
+   "x": {
+    "impressions": 1
    }
   },
   "auto-2026-12-03/03-u-espace-medicodentaire-com": {
@@ -2584,6 +2622,11 @@
    },
    "bluesky": {
     "likes": 1
+   },
+   "linkedin": {
+    "impressions": 4,
+    "views": 5,
+    "comments": 1
    }
   },
   "auto-2026-12-03/04-u-espacioabierto-cl": {
@@ -2594,11 +2637,29 @@
   "auto-2026-12-03/05-u-espaciom-com": {
    "telegram": {
     "views": 1
+   },
+   "linkedin": {
+    "impressions": 1,
+    "comments": 1
+   }
+  },
+  "auto-2026-12-03/06-u-especialistadental-com": {
+   "telegram": {
+    "views": 1
    }
   },
   "auto-2026-12-03/09-u-esprit-com-co": {
    "telegram": {
     "views": 2
+   },
+   "linkedin": {
+    "impressions": 1,
+    "comments": 1
+   }
+  },
+  "auto-2026-12-04/01-u-felleskjopet-no": {
+   "telegram": {
+    "views": 1
    }
   },
   "auto-2026-12-04/02-u-ferrettigroup-com": {
@@ -2607,6 +2668,16 @@
    }
   },
   "auto-2026-12-04/03-u-fes-kita-de": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "auto-2026-12-04/04-u-fexpocruz-com-bo": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "auto-2026-12-04/08-u-filinvestland-com": {
    "telegram": {
     "views": 1
    }
@@ -3411,6 +3482,11 @@
     "likes": 1
    }
   },
+  "launch-2026-10/de/exports": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "launch-2026-10/de/performance": {
    "telegram": {
     "views": 2
@@ -3728,7 +3804,22 @@
     "views": 2
    }
   },
+  "live/2026-12-05": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "problem-seeds-2026-12/01-seed-01-traffic-flat": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "problem-seeds-2026-12/02-seed-03-geo-citations": {
+   "linkedin": {
+    "impressions": 2,
+    "views": 3,
+    "comments": 1
+   },
    "telegram": {
     "views": 1
    }
@@ -4338,7 +4429,7 @@
     "impressions": 1
    },
    "tiktok": {
-    "impressions": 75,
+    "impressions": 76,
     "views": 76,
     "likes": 1,
     "comments": 1
@@ -4364,6 +4455,7 @@
     "impressions": 3
    },
    "tiktok": {
+    "impressions": 69,
     "views": 69,
     "likes": 1,
     "comments": 1
@@ -4394,6 +4486,7 @@
     "impressions": 1
    },
    "tiktok": {
+    "impressions": 64,
     "views": 65,
     "likes": 1,
     "comments": 1
@@ -4407,7 +4500,7 @@
     "impressions": 1
    },
    "tiktok": {
-    "views": 43,
+    "views": 74,
     "likes": 1,
     "comments": 1
    },
@@ -4424,11 +4517,23 @@
   "runs-100/27-cloudflare": {
    "telegram": {
     "views": 1
+   },
+   "linkedin": {
+    "impressions": 1
+   },
+   "x": {
+    "impressions": 1
    }
   },
   "runs-100/28-webdev": {
    "telegram": {
     "views": 2
+   },
+   "linkedin": {
+    "impressions": 2
+   },
+   "x": {
+    "impressions": 1
    }
   },
   "runs-2026-10/01-govuk": {
@@ -5410,16 +5515,16 @@
  },
  "pages": {
   "Facebook Page": {
-   "asked": 280,
-   "answered": 280,
-   "insights": 280
+   "asked": 297,
+   "answered": 297,
+   "insights": 297
   }
  },
  "channels": {
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2026-12-05T19:40:48.209Z",
+   "at": "2026-12-06T00:17:16.171Z",
    "history": [
     {
      "date": "2026-11-05",
@@ -5519,6 +5624,10 @@
     },
     {
      "date": "2026-12-05",
+     "members": 3
+    },
+    {
+     "date": "2026-12-06",
      "members": 3
     }
    ]
