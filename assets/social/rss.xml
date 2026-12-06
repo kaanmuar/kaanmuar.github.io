@@ -817,6 +817,20 @@ https://dev.to/webconsultingie/ab-testing-without-hurting-seo-or-core-web-vitals
       <media:content url="https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fqs7k4hiplfpoei5ceeoc.png" medium="image"/>
     </item>
     <item>
+      <title>Automating the same task in a mobile app and on the web: Appium vs Playwright, side by side</title>
+      <link>https://carlosandmunoz.com/social/pick/automating-the-same-task-in-a-mobile-app-and-on-the-web-appi.html</link>
+      <guid isPermaLink="false">pick/automating-the-same-task-in-a-mobile-app-and-on-the-web-appi</guid>
+      <pubDate>Sat, 05 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Testing</category>
+      <description>Updated December 2026 Appium and Playwright solve the same problem for different targets. Appium...
+
+Via DEV, by KSENIIA SHILOVA, 2026-12-03.
+
+https://dev.to/ksu9999/automating-the-same-task-in-a-mobile-app-and-on-the-web-appium-vs-playwright-side-by-side-4k8j</description>
+      <media:content url="https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fw86p1vq87ecc00omnmvr.png" medium="image"/>
+    </item>
+    <item>
       <title>CVE-2026-140229: node-tar: Denial of service via unbounded memory allocation bypassing maxDecompressionRatio</title>
       <link>https://carlosandmunoz.com/social/pick/cve-2026-140229-node-tar-denial-of-service-via-unbounded-mem.html</link>
       <guid isPermaLink="false">pick/cve-2026-140229-node-tar-denial-of-service-via-unbounded-mem</guid>
@@ -927,20 +941,6 @@ Via Search Engine Journal, by Duane Forrester, 2026-12-03.
 
 https://www.searchenginejournal.com/google-openai-and-microsoft-now-report-ai-visibility-and-each-one-counts-something-different/599330/</description>
       <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/duane-forrester-analytics-featured-599330-1600x840-1.webp" medium="image"/>
-    </item>
-    <item>
-      <title>Google Reveals AI Click Data &amp; How It Picks Sources – SEO Pulse via @sejournal, @MattGSouthern</title>
-      <link>https://carlosandmunoz.com/social/pick/google-reveals-ai-click-data-how-it-picks-sources-seo-pulse-.html</link>
-      <guid isPermaLink="false">pick/google-reveals-ai-click-data-how-it-picks-sources-seo-pulse-</guid>
-      <pubDate>Sat, 05 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>SEO</category>
-      <description>Search Console shows AI clicks, docs explain how AI search picks pages, and a 410 note, Favorites, and a Discover roadmap fill out the week. The post Google Reveals AI Click Data &amp; How It Picks Sources – SEO Pulse appeared first on Search Engine Journal .
-
-Via Search Engine Journal, by Matt G. Southern, 2026-12-05.
-
-https://www.searchenginejournal.com/seo-pulse-google-ai-click-data-how-it-picks-sources/600184/</description>
-      <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/seo-pulse-ai-clicks-featured-1600x840-1.jpg" medium="image"/>
     </item>
   </channel>
 </rss>

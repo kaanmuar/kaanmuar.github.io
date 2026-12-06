@@ -1190,6 +1190,11 @@
     <image:image><image:loc>https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fqs7k4hiplfpoei5ceeoc.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://carlosandmunoz.com/social/pick/automating-the-same-task-in-a-mobile-app-and-on-the-web-appi.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <image:image><image:loc>https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fw86p1vq87ecc00omnmvr.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://carlosandmunoz.com/social/pick/cve-2026-140229-node-tar-denial-of-service-via-unbounded-mem.html</loc>
     <lastmod>2026-12-05</lastmod>
     <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
@@ -1235,9 +1240,24 @@
     <image:image><image:loc>https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/seo-pulse-ai-clicks-featured-1600x840-1.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://carlosandmunoz.com/social/pick/google-s-ai-distillation-reports-add-new-context-to-serp-poi.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <image:image><image:loc>https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/google-serp-poisoning-582.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://carlosandmunoz.com/social/pick/google-s-core-update-saw-blog-traffic-fall-as-store-pages-ga.html</loc>
     <lastmod>2026-12-05</lastmod>
     <image:image><image:loc>https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/blog-rankings-core-update.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/gsc-average-position-dropped-on-nov-28-scrapers-are-the-like.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <image:image><image:loc>https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/ranking-drop-470.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/how-a-zero-llm-playwright-crawler-caught-real-bugs-in-direct.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <image:image><image:loc>https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Ftfd9krvvlzktevc56jj7.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/pick/how-to-be-an-effective-seo-mentor-whiteboard-friday.html</loc>
@@ -1250,6 +1270,11 @@
     <image:image><image:loc>https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F3a5vxjmeyii2w6bdfrlo.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://carlosandmunoz.com/social/pick/our-client-side-image-resizer-had-a-silent-heic-fallback-and.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <image:image><image:loc>https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F9nv6b5h28fot3y6fo7tc.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://carlosandmunoz.com/social/pick/speculation-rules-in-next-js-prerendering-hard-navigations-w.html</loc>
     <lastmod>2026-12-05</lastmod>
     <image:image><image:loc>https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fv25wxpxsvbf6dqwrb4hq.png</image:loc></image:image>
@@ -1258,6 +1283,11 @@
     <loc>https://carlosandmunoz.com/social/pick/the-future-of-web-performance-11-questions-in-search-of-answ.html</loc>
     <lastmod>2026-12-05</lastmod>
     <image:image><image:loc>https://calendar.perfplanet.com/wp-content/uploads/2026/12/tammy.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/your-ai-shopping-assistant-chooses-from-what-the-store-hands.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <image:image><image:loc>https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/ai-shopping-assistant-109.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/problem-seeds-2026-12/01-seed-01-traffic-flat.html</loc>

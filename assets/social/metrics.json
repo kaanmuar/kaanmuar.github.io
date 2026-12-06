@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-06T00:17:16.171Z",
+ "updatedAt": "2026-12-06T11:09:01.282Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -2660,6 +2660,9 @@
   "auto-2026-12-04/01-u-felleskjopet-no": {
    "telegram": {
     "views": 1
+   },
+   "bluesky": {
+    "likes": 1
    }
   },
   "auto-2026-12-04/02-u-ferrettigroup-com": {
@@ -5100,7 +5103,7 @@
     "impressions": 3
    },
    "telegram": {
-    "views": 350
+    "views": 352
    },
    "reddit": {
     "likes": 1
@@ -5515,16 +5518,16 @@
  },
  "pages": {
   "Facebook Page": {
-   "asked": 297,
-   "answered": 297,
-   "insights": 297
+   "asked": 295,
+   "answered": 295,
+   "insights": 295
   }
  },
  "channels": {
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2026-12-06T00:17:16.171Z",
+   "at": "2026-12-06T11:09:01.282Z",
    "history": [
     {
      "date": "2026-11-05",

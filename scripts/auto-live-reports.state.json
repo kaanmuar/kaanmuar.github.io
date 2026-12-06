@@ -1,5 +1,5 @@
 {
- "since": "2026-12-05T13:15:34.603Z",
+ "since": "2026-12-06T11:00:54.028Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
@@ -643,14 +643,30 @@
   "friocostaca.com": "2026-12-05",
   "friomania.com": "2026-12-05",
   "friomaxsrl.com": "2026-12-05",
-  "friopanama.com": "2026-12-05"
+  "friopanama.com": "2026-12-05",
+  "globalbank.com.pa": "2026-12-06",
+  "getezone.com": "2026-12-06",
+  "getmeru.com": "2026-12-06",
+  "gezip.net": "2026-12-06",
+  "gimytw.cc": "2026-12-06",
+  "ginklai.lt": "2026-12-06",
+  "gipstk.com": "2026-12-06",
+  "giratorio.cl": "2026-12-06",
+  "gitana.lt": "2026-12-06",
+  "givamblog.com": "2026-12-06",
+  "gk-lueftung.ch": "2026-12-06",
+  "glajumedia.com": "2026-12-06"
  },
  "recent": [
-  "ax-button-name",
-  "seo-title-missing",
   "sec-hsts",
   "ax-link-name",
-  "sec-http"
+  "ax-color-contrast",
+  "seo-sitemap-offhost",
+  "a11y-labels"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2026-12-06",
+  "count": 12,
+  "at": "2026-12-06T11:04:03.803Z"
+ }
 }
