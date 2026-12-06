@@ -19,6 +19,16 @@
 
 const CHANGES = [
 	{
+		date: '2026-12-05',
+		items: [
+			{
+				face: 'summary',
+				t: 'Wider and deeper reviews, in menus',
+				d: 'Pages, depth and language are dropdowns now. You can ask for up to 200 pages and 10 links deep, and some review reasons open a short extra field or note.',
+			},
+		],
+	},
+	{
 		date: '2026-12-04',
 		items: [
 			{
