@@ -2854,6 +2854,7 @@ const reviewCompare = require('./url-review-compare');
 const compareMail = require('./url-review-compare-mail');
 const reviewMulti = require('./url-review-multi');
 const evidencePdf = require('./url-review-evidence-pdf');
+const evidenceSarif = require('./url-review-evidence-sarif');
 const reviewDeep = require('./url-review-deep');
 const reviewBatch = require('./url-review-batch');
 const batchMail = require('./url-review-batch-mail');
@@ -6803,12 +6804,15 @@ async function reviewAccount(req, res, pathName) {
 			pdfBytes = null;
 		}
 		const pack = evidencePdf.manifest(data, { lang, pdfBytes: pdfBytes || undefined });
+		const sarifOut = evidenceSarif.sarif(data, { lang });
 		res.status(200).json({
 			ok: true,
 			pdf,
 			filename: built.filename,
 			manifest: pack.ok ? pack.pack : null,
 			manifestFilename: pack.ok ? pack.filename : null,
+			sarif: sarifOut.ok ? sarifOut.log : null,
+			sarifFilename: sarifOut.ok ? sarifOut.filename : null,
 		});
 		return;
 	}
