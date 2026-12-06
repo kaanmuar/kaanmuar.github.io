@@ -1165,10 +1165,11 @@
    {
     "channel": "telegram",
     "profile": "Telegram @qalab_live",
-    "at": "2026-12-06T21:37:16.240Z",
-    "result": "failed",
-    "error": "Telegram sendVideo 429: Too Many Requests: retry after 28",
-    "checked": "2026-12-06T21:37:16.786Z"
+    "id": "253",
+    "at": "2026-12-06T23:08:15.204Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/253",
+    "checked": "2026-12-06T23:08:21.753Z"
    }
   ],
   "auto-2026-12-03/09-u-esprit-com-co": [
@@ -1241,10 +1242,11 @@
    {
     "channel": "telegram",
     "profile": "Telegram @qalab_live",
-    "at": "2026-12-06T21:37:16.786Z",
-    "result": "failed",
-    "error": "Telegram sendVideo 429: Too Many Requests: retry after 27",
-    "checked": "2026-12-06T21:37:17.355Z"
+    "id": "254",
+    "at": "2026-12-06T23:08:21.753Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/254",
+    "checked": "2026-12-06T23:08:23.319Z"
    }
   ],
   "auto-2026-12-04/08-u-filinvestland-com": [
@@ -1273,10 +1275,11 @@
    {
     "channel": "telegram",
     "profile": "Telegram @qalab_live",
-    "at": "2026-12-06T21:37:17.355Z",
-    "result": "failed",
-    "error": "Telegram sendVideo 429: Too Many Requests: retry after 27",
-    "checked": "2026-12-06T21:37:17.996Z"
+    "id": "255",
+    "at": "2026-12-06T23:08:23.319Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/255",
+    "checked": "2026-12-06T23:08:28.314Z"
    }
   ],
   "auto-2026-12-05/07-u-friocaf-cl": [
@@ -1596,6 +1599,17 @@
     "result": "sent",
     "url": "https://t.me/qalab_live/112",
     "checked": "2026-11-19T18:43:31.464Z"
+   }
+  ],
+  "launch-2026-10/fr/exports": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "257",
+    "at": "2026-12-06T23:08:31.977Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/257",
+    "checked": "2026-12-06T23:08:33.100Z"
    }
   ],
   "launch-2026-10/fr/security": [
@@ -2014,10 +2028,11 @@
    {
     "channel": "telegram",
     "profile": "Telegram @qalab_live",
-    "at": "2026-12-06T21:37:17.996Z",
-    "result": "failed",
-    "error": "Telegram sendVideo 429: Too Many Requests: retry after 26",
-    "checked": "2026-12-06T21:37:18.551Z"
+    "id": "256",
+    "at": "2026-12-06T23:08:28.314Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/256",
+    "checked": "2026-12-06T23:08:31.977Z"
    }
   ],
   "promo-social-hub-2026-10/11-clips-pt": [
