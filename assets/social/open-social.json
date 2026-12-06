@@ -2212,10 +2212,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-06T15:11:47.632Z",
+    "at": "2026-12-06T16:15:18.397Z",
     "result": "failed",
     "error": "no feed image media/social-posts/auto-2026-11-20/story/10-u-as-klimatechnik-ch.jpg",
-    "checked": "2026-12-06T15:11:47.698Z"
+    "checked": "2026-12-06T16:15:18.550Z"
    },
    {
     "channel": "instagram",
@@ -2249,10 +2249,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-06T15:11:47.565Z",
+    "at": "2026-12-06T16:15:18.240Z",
     "result": "failed",
     "error": "no feed image media/social-posts/auto-2026-11-20/story/15-u-asegurus-com.jpg",
-    "checked": "2026-12-06T15:11:47.632Z"
+    "checked": "2026-12-06T16:15:18.397Z"
    },
    {
     "channel": "instagram",
@@ -2271,6 +2271,16 @@
     "result": "sent",
     "url": "https://www.threads.com/@qaurlreview/post/DglNu_QD8mt",
     "checked": "2026-12-05T21:11:27.839Z"
+   }
+  ],
+  "auto-2026-11-20/21-u-asianetnews-com": [
+   {
+    "channel": "instagram-story",
+    "profile": "instagram.com/qaurlreview",
+    "at": "2026-12-06T16:15:18.550Z",
+    "result": "failed",
+    "error": "no feed image media/social-posts/auto-2026-11-20/story/21-u-asianetnews-com.jpg",
+    "checked": "2026-12-06T16:15:18.673Z"
    }
   ],
   "auto-2026-11-21/01-u-kfintech-com": [
@@ -2725,10 +2735,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-06T15:11:47.462Z",
+    "at": "2026-12-06T16:15:18.122Z",
     "result": "failed",
     "error": "no feed image media/social-posts/auto-2026-12-04/story/02-u-ferrettigroup-com.jpg",
-    "checked": "2026-12-06T15:11:47.565Z"
+    "checked": "2026-12-06T16:15:18.240Z"
    },
    {
     "channel": "instagram",
@@ -2784,10 +2794,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-06T15:11:47.361Z",
+    "at": "2026-12-06T16:15:17.935Z",
     "result": "failed",
     "error": "no feed image media/social-posts/auto-2026-12-04/story/08-u-filinvestland-com.jpg",
-    "checked": "2026-12-06T15:11:47.462Z"
+    "checked": "2026-12-06T16:15:18.122Z"
    },
    {
     "channel": "instagram",
