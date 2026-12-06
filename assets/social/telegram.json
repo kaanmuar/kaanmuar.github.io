@@ -1859,6 +1859,17 @@
     "checked": "2026-12-05T22:52:48.809Z"
    }
   ],
+  "problem-seeds-2026-12/03-seed-04-email-spam": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "231",
+    "at": "2026-12-06T15:11:48.207Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/231",
+    "checked": "2026-12-06T15:11:53.726Z"
+   }
+  ],
   "promo-social-hub-2026-10/11-clips-pt": [
    {
     "channel": "telegram",
