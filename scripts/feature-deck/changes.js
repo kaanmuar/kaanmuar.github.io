@@ -19,6 +19,16 @@
 
 const CHANGES = [
 	{
+		date: '2026-12-05',
+		items: [
+			{
+				face: 'summary',
+				t: 'Mute or defer a finding',
+				d: 'Signed-in owners can mark a finding as won’t fix or mute it for this site. Muted findings drop off your report lists on later reviews; scores stay the same.',
+			},
+		],
+	},
+	{
 		date: '2026-12-04',
 		items: [
 			{
