@@ -15,6 +15,8 @@
 	const EXTRA_PRICE = 5;
 	const COMPARE_USD = 9;
 	const RUN_PAID_KEY = 'qa-review-run-paid';
+	// Soft unlock pay-first (#4650): resume terms → OAuth → crawl after checkout.
+	const SOFT_UNLOCK_KEY = 'qa-review-soft-unlock';
 	const FIXLIST_USD = 5;
 	const DEEP_USD = 19;
 	const FIXLIST_KEY = 'qa-review-fixlist';
@@ -825,6 +827,22 @@
 	}
 
 	function softPreviewBody(url, runId, turnstileToken) {
+		const landing =
+			window.QaConsent && QaConsent.landing
+				? QaConsent.landing()
+				: { query: location.search || '', referrerHost: '' };
+		// Preserve buy-click arm/agency even if consent landing stripped them (#4652).
+		try {
+			const kept = new URLSearchParams(String((landing && landing.query) || '').replace(/^\?/, ''));
+			const live = buyClickParams();
+			if (live.arm && !kept.get('arm')) kept.set('arm', live.arm);
+			if (live.agency && !kept.get('agency')) kept.set('agency', live.agency);
+			if (live.agencyName && !kept.get('agencyName')) kept.set('agencyName', live.agencyName);
+			const q = kept.toString();
+			landing.query = q ? '?' + q : '';
+		} catch (error) {
+			/* keep consent landing as-is */
+		}
 		return JSON.stringify(
 			Object.assign(window.ReviewAuth ? ReviewAuth.proof() : {}, {
 				url,
@@ -834,7 +852,7 @@
 				company: (document.getElementById('hp-note') || { value: '' }).value,
 				lang: document.documentElement.lang || 'en',
 				pageLang: selectedPageLang(),
-				landing: window.QaConsent && QaConsent.landing ? QaConsent.landing() : null,
+				landing,
 				turnstileToken: turnstileToken || '',
 			})
 		);
@@ -940,12 +958,18 @@
 			if (payload.softLeft != null) softLeft = Number(payload.softLeft);
 			if (payload.softCap != null) softCap = Number(payload.softCap);
 			paintSoftRunLabels();
-			if (window.SiteAnalytics)
-				SiteAnalytics.trackEvent('soft_preview_shown', 'URL Review', payload.report && payload.report.host);
+			trackBuy('soft_preview_shown', payload.report && payload.report.host);
+			if (payload.experimentArm) payload.experimentArm = payload.experimentArm;
 			render(payload);
 			if (payload.report.id) {
 				try {
-					const next = location.pathname + '?report=' + encodeURIComponent(payload.report.id);
+					const params = new URLSearchParams(location.search || '');
+					params.set('report', payload.report.id);
+					const meta = buyClickParams();
+					if (meta.arm) params.set('arm', meta.arm);
+					if (meta.agency) params.set('agency', meta.agency);
+					if (meta.agencyName) params.set('agencyName', meta.agencyName);
+					const next = location.pathname + '?' + params.toString();
 					if (location.pathname + location.search !== next) history.replaceState(null, '', next);
 				} catch (error) {
 					/* share link still works from the Share control */
@@ -1714,17 +1738,89 @@
 	}
 
 	// Agency live white-label (#3494): toolbar logo + paid-line match the PDF co-brand defaults.
+	// Soft-preview prospect brand (#4651) may use logoUrl (favicon) when no data URL is stored.
 	function applyLiveBrand(brand) {
 		const logo = dash.querySelector('.report-toolbar .logo');
 		if (logo) {
-			logo.src = brand && brand.logoDataUrl ? brand.logoDataUrl : DEFAULT_MARK;
+			logo.src =
+				brand && brand.logoDataUrl
+					? brand.logoDataUrl
+					: brand && brand.logoUrl
+						? brand.logoUrl
+						: DEFAULT_MARK;
 			logo.alt = brand && brand.companyName ? brand.companyName : '';
+			logo.onerror = () => {
+				if (logo.src !== DEFAULT_MARK) logo.src = DEFAULT_MARK;
+			};
 		}
 		const paidLine = document.getElementById('paid-line');
 		if (paidLine) {
 			paidLine.textContent =
-				brand && brand.companyName ? brand.companyName + ' · ' + QA_BYLINE + ' URL Review' : PAID_LINE;
+				brand && brand.companyName
+					? brand.prospect
+						? 'Prepared for ' + brand.companyName + ' · ' + QA_BYLINE + ' URL Review'
+						: brand.companyName + ' · ' + QA_BYLINE + ' URL Review'
+					: PAID_LINE;
 		}
+		paintClientSeesToggle(brand);
+	}
+
+	function paintClientSeesToggle(brand) {
+		let row = document.getElementById('client-sees-toggle');
+		if (!(brand && brand.companyName && (current && (current.softPreview || (current.report && current.report.softPreview))))) {
+			if (row) row.hidden = true;
+			return;
+		}
+		if (!row) {
+			row = document.createElement('label');
+			row.id = 'client-sees-toggle';
+			row.className = 'client-sees-toggle';
+			row.innerHTML =
+				'<input type="checkbox" id="client-sees-check"> <span>Your client sees this</span>';
+			const toolbar = dash.querySelector('.report-toolbar');
+			if (toolbar) toolbar.appendChild(row);
+			else return;
+			row.querySelector('input').addEventListener('change', (event) => {
+				dash.classList.toggle('client-sees', !!event.target.checked);
+				if (window.SiteAnalytics)
+					SiteAnalytics.trackEvent(
+						'buy_click_client_sees',
+						'URL Review',
+						event.target.checked ? 'on' : 'off'
+					);
+			});
+		}
+		row.hidden = false;
+	}
+
+	function buyClickParams() {
+		try {
+			const params = new URLSearchParams(location.search || '');
+			return {
+				arm: String(params.get('arm') || params.get('utm_campaign') || '')
+					.replace(/[^A-Za-z0-9._~-]/g, '')
+					.slice(0, 40),
+				agency: String(params.get('agency') || '')
+					.toLowerCase()
+					.replace(/^https?:\/\//, '')
+					.replace(/^www\./, '')
+					.split('/')[0]
+					.replace(/[^a-z0-9.-]/g, '')
+					.slice(0, 80),
+				agencyName: String(params.get('agencyName') || '')
+					.replace(/[^\p{L}\p{N} .,&'-]/gu, '')
+					.trim()
+					.slice(0, 80),
+			};
+		} catch (error) {
+			return { arm: '', agency: '', agencyName: '' };
+		}
+	}
+
+	function trackBuy(eventName, label) {
+		const meta = buyClickParams();
+		const tag = [meta.arm || 'control', label || ''].filter(Boolean).join(':');
+		if (window.SiteAnalytics) SiteAnalytics.trackEvent(eventName, 'URL Review', tag.slice(0, 100));
 	}
 
 	const cc = window.QAReviewCompareCopy;
@@ -8159,7 +8255,64 @@
 			setStatus('Paste a public URL before unlocking.', true);
 			return;
 		}
-		continueSoftUnlock();
+		// Buy-click (#4650): pay Starter $29 before terms/OAuth, then resume crawl.
+		selectedBundleId = 'starter';
+		prepareUnlockIntake(softUnlockUrl);
+		const starter = FULL_STACK.starter;
+		reviewForm.querySelectorAll('input[name="fw"]').forEach((el) => {
+			el.checked = starter.frameworks.indexOf(el.value) !== -1;
+		});
+		reviewForm.querySelectorAll('input[name="tool"]').forEach((el) => {
+			el.checked = starter.tools.indexOf(el.value) !== -1;
+		});
+		const meta = buyClickParams();
+		const reportId = (current && current.report && current.report.id) || '';
+		try {
+			sessionStorage.setItem(
+				SOFT_UNLOCK_KEY,
+				JSON.stringify({
+					url: softUnlockUrl,
+					reportId,
+					arm: meta.arm || 'pay-first',
+					agency: meta.agency || '',
+					agencyName: meta.agencyName || '',
+					at: Date.now(),
+				})
+			);
+			sessionStorage.setItem(
+				RUN_PAID_KEY,
+				JSON.stringify({
+					frameworks: starter.frameworks.slice(),
+					tools: starter.tools.slice(),
+					pages: selectedPages(),
+					depth: selectedDepth(),
+					paid: false,
+					softUnlock: true,
+					bundle: 'starter',
+				})
+			);
+		} catch (error) {
+			/* pay page still works; resume may need a second click */
+		}
+		trackBuy('buy_click', reportId || softUnlockUrl);
+		const extra = {
+			frameworks: starter.frameworks.slice(),
+			tools: starter.tools.slice(),
+			pages: selectedPages(),
+			depth: selectedDepth(),
+			bundle: 'starter',
+		};
+		const href = payQuery('new-run', extra);
+		const join = href.indexOf('?') === -1 ? '?' : '&';
+		location.href =
+			href +
+			join +
+			'softUnlock=1' +
+			(reportId ? '&reportId=' + encodeURIComponent(reportId) : '') +
+			(meta.arm ? '&arm=' + encodeURIComponent(meta.arm) : '&arm=pay-first') +
+			(meta.agency ? '&agency=' + encodeURIComponent(meta.agency) : '') +
+			'&url=' +
+			encodeURIComponent(softUnlockUrl);
 	}
 
 	function continueSoftUnlock() {
@@ -8169,15 +8322,46 @@
 			return;
 		}
 		if (!signedIn()) {
-			setStatus('Sign in to unlock the full site audit.', true);
+			setStatus('Sign in to finish unlocking your paid full audit.', true);
 			if (window.ReviewAuth) ReviewAuth.focus();
 			document.getElementById('intake').scrollIntoView({ block: 'start', behavior: 'smooth' });
 			return;
 		}
 		const target = softUnlockUrl;
 		softUnlockUrl = '';
-		if (window.SiteAnalytics) SiteAnalytics.trackEvent('soft_unlock_ok', 'URL Review', target);
+		try {
+			sessionStorage.removeItem(SOFT_UNLOCK_KEY);
+		} catch (error) {
+			/* ignore */
+		}
+		trackBuy('soft_unlock_ok', target);
 		runFullCrawl(target);
+	}
+
+	function resumeSoftUnlockAfterPay() {
+		let pending = null;
+		try {
+			pending = JSON.parse(sessionStorage.getItem(SOFT_UNLOCK_KEY) || 'null');
+		} catch (error) {
+			pending = null;
+		}
+		if (!pending || !pending.url) return false;
+		const ask = {
+			frameworks: FULL_STACK.starter.frameworks.slice(),
+			tools: FULL_STACK.starter.tools.slice(),
+			pages: selectedPages(),
+			depth: selectedDepth(),
+		};
+		if (!paidAhead(ask)) return false;
+		selectedBundleId = 'starter';
+		softUnlockUrl = String(pending.url || '')
+			.replace(/^https?:\/\//i, '')
+			.replace(/^\/+/, '');
+		if (!softUnlockUrl) return false;
+		trackBuy('soft_unlock_resume', softUnlockUrl);
+		setStatus('Payment received. Accept the terms and sign in to start the full crawl.', false);
+		continueSoftUnlock();
+		return true;
 	}
 
 	async function runFullCrawl(rawUrl) {
@@ -8322,16 +8506,26 @@
 			host.setAttribute('translate', 'no');
 		}
 		if ((current.softPreview || report.softPreview) && host.id === 'unlock-offer') {
+			const brandName =
+				(current.branding && current.branding.companyName) || buyClickParams().agencyName || '';
+			const forLine = brandName
+				? 'Prepared for ' + esc(brandName) + '. '
+				: '';
 			host.innerHTML =
 				'<div class="offer-row">' +
-				'<button type="button" class="offer offer-full" data-offer="soft-unlock" id="soft-unlock-btn"><b>Unlock full site audit</b><span>Sign in and accept the terms to queue a full crawl of this URL.</span></button></div>';
+				'<button type="button" class="offer offer-full" data-offer="soft-unlock" id="soft-unlock-btn">' +
+				'<b>Unlock full report · $29</b>' +
+				'<span>' +
+				forLine +
+				'Full crawl + every fix + white-label report you can send a client. Agencies bill this at $300–$800. Bill at $400, cost $29.</span></button></div>' +
+				'<p class="offer-secondary"><a href="#intake" data-offer="team-upsell">White-label for all clients → Team</a></p>';
 			const unlock = host.querySelector('[data-offer="soft-unlock"]');
 			if (unlock)
 				unlock.onclick = () => {
 					const raw = (urlInput.value || report.requestedUrl || report.url || report.host || '')
 						.replace(/^https?:\/\//i, '')
 						.replace(/^\/+/, '');
-					if (window.SiteAnalytics) SiteAnalytics.trackEvent('soft_unlock_start', 'URL Review', report.host || raw);
+					trackBuy('soft_unlock_start', report.host || raw);
 					beginSoftUnlock(raw || report.host || '');
 				};
 			return;
@@ -10472,5 +10666,15 @@
 	if (paintPages || paintReviews) {
 		loadReviewed();
 		window.setInterval(loadReviewed, 2 * 60 * 1000);
+	}
+
+	// After Starter checkout (#4650), resume soft unlock → terms → OAuth → full crawl.
+	try {
+		const params = new URLSearchParams(location.search || '');
+		if (params.get('softUnlock') === '1' || sessionStorage.getItem(SOFT_UNLOCK_KEY)) {
+			window.setTimeout(() => resumeSoftUnlockAfterPay(), 400);
+		}
+	} catch (error) {
+		/* ignore */
 	}
 })();
