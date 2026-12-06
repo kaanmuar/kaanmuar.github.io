@@ -2773,6 +2773,126 @@
     "checked": "2026-12-06T01:42:41.453Z"
    }
   ],
+  "auto-2026-12-06/01-u-globalbank-com-pa": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "924218520779961",
+    "at": "2026-12-07T17:26:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-06T12:02:11.386Z"
+   }
+  ],
+  "auto-2026-12-06/02-u-getezone-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1137830392465015",
+    "at": "2026-12-07T20:14:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-06T12:02:18.563Z"
+   }
+  ],
+  "auto-2026-12-06/03-u-getmeru-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1154819174067948",
+    "at": "2026-12-07T21:37:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-06T12:02:27.734Z"
+   }
+  ],
+  "auto-2026-12-06/04-u-gezip-net": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1507836671238260",
+    "at": "2026-12-08T21:42:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-06T12:02:35.912Z"
+   }
+  ],
+  "auto-2026-12-06/05-u-gimytw-cc": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "at": "2026-12-08T23:06:00.000Z",
+    "result": "failed",
+    "error": "Graph 400: gimytw.cc",
+    "checked": "2026-12-06T12:02:47.481Z"
+   }
+  ],
+  "auto-2026-12-06/06-u-ginklai-lt": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1897862401347096",
+    "at": "2026-12-07T20:14:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-06T12:02:56.302Z"
+   }
+  ],
+  "auto-2026-12-06/07-u-gipstk-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1424725219734255",
+    "at": "2026-12-09T22:58:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-06T12:03:06.052Z"
+   }
+  ],
+  "auto-2026-12-06/08-u-giratorio-cl": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "4283242875308409",
+    "at": "2026-12-09T17:24:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-06T12:03:14.039Z"
+   }
+  ],
+  "auto-2026-12-06/09-u-gitana-lt": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "990052840492250",
+    "at": "2026-12-10T17:52:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-06T12:03:21.784Z"
+   }
+  ],
+  "auto-2026-12-06/10-u-givamblog-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1145834335117748",
+    "at": "2026-12-10T19:16:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-06T12:03:29.765Z"
+   }
+  ],
+  "auto-2026-12-06/11-u-gk-lueftung-ch": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "4954790558081626",
+    "at": "2026-12-11T18:39:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-06T12:03:37.887Z"
+   }
+  ],
+  "auto-2026-12-06/12-u-glajumedia-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1832895104614045",
+    "at": "2026-12-07T21:37:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-06T12:03:46.277Z"
+   }
+  ],
   "battle-vs-2026-11/01-vs-seo-scorecard": [
    {
     "channel": "facebook",
@@ -3308,8 +3428,9 @@
     "profile": "Facebook Page",
     "id": "1149366437848169",
     "at": "2026-12-06T02:02:41.554Z",
-    "result": "queued",
-    "checked": "2026-12-06T01:42:53.646Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1149366437848169",
+    "checked": "2026-12-06T12:02:00.543Z"
    }
   ],
   "promo-social-hub-2026-10/06-copy-caption-es": [
