@@ -2138,10 +2138,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-05T22:52:42.423Z",
+    "at": "2026-12-06T01:42:45.719Z",
     "result": "failed",
     "error": "no feed image media/social-posts/auto-2026-11-20/story/04-u-artificearcondicionado-com-br.jpg",
-    "checked": "2026-12-05T22:52:42.523Z"
+    "checked": "2026-12-06T01:42:45.806Z"
    },
    {
     "channel": "instagram",
@@ -2175,10 +2175,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-05T22:52:42.657Z",
+    "at": "2026-12-06T01:42:45.996Z",
     "result": "failed",
     "error": "no feed image media/social-posts/auto-2026-11-20/story/09-u-artisans-bruno-fr.jpg",
-    "checked": "2026-12-05T22:52:42.725Z"
+    "checked": "2026-12-06T01:42:46.083Z"
    },
    {
     "channel": "instagram",
@@ -2212,10 +2212,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-05T22:52:42.831Z",
+    "at": "2026-12-06T01:42:46.419Z",
     "result": "failed",
     "error": "no feed image media/social-posts/auto-2026-11-20/story/10-u-as-klimatechnik-ch.jpg",
-    "checked": "2026-12-05T22:52:42.911Z"
+    "checked": "2026-12-06T01:42:46.516Z"
    },
    {
     "channel": "instagram",
@@ -2249,10 +2249,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-05T22:52:42.831Z",
+    "at": "2026-12-06T01:42:46.343Z",
     "result": "failed",
     "error": "no feed image media/social-posts/auto-2026-11-20/story/15-u-asegurus-com.jpg",
-    "checked": "2026-12-05T22:52:42.831Z"
+    "checked": "2026-12-06T01:42:46.419Z"
    },
    {
     "channel": "instagram",
@@ -2607,10 +2607,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-05T22:52:42.523Z",
+    "at": "2026-12-06T01:42:45.806Z",
     "result": "failed",
     "error": "no feed image media/social-posts/auto-2026-12-03/story/03-u-espace-medicodentaire-com.jpg",
-    "checked": "2026-12-05T22:52:42.590Z"
+    "checked": "2026-12-06T01:42:45.903Z"
    },
    {
     "channel": "instagram",
@@ -2677,10 +2677,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-05T22:52:42.726Z",
+    "at": "2026-12-06T01:42:46.083Z",
     "result": "failed",
     "error": "no feed image media/social-posts/auto-2026-12-03/story/09-u-esprit-com-co.jpg",
-    "checked": "2026-12-05T22:52:42.779Z"
+    "checked": "2026-12-06T01:42:46.176Z"
    },
    {
     "channel": "instagram",
@@ -2701,6 +2701,17 @@
     "checked": "2026-12-04T15:22:19.361Z"
    }
   ],
+  "auto-2026-12-04/01-u-felleskjopet-no": [
+   {
+    "channel": "bluesky",
+    "profile": "qalaburlreview.bsky.social",
+    "id": "at://did:plc:m6w6neqnvwnyvuzevryyuaft/app.bsky.feed.post/3n3xowvkekm27",
+    "at": "2026-12-06T01:42:42.578Z",
+    "result": "sent",
+    "url": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3n3xowvkekm27",
+    "checked": "2026-12-06T01:42:44.643Z"
+   }
+  ],
   "auto-2026-12-04/02-u-ferrettigroup-com": [
    {
     "channel": "bluesky",
@@ -2714,10 +2725,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-05T22:52:42.780Z",
+    "at": "2026-12-06T01:42:46.261Z",
     "result": "failed",
     "error": "no feed image media/social-posts/auto-2026-12-04/story/02-u-ferrettigroup-com.jpg",
-    "checked": "2026-12-05T22:52:42.831Z"
+    "checked": "2026-12-06T01:42:46.343Z"
    },
    {
     "channel": "instagram",
@@ -2773,10 +2784,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-05T22:52:42.780Z",
+    "at": "2026-12-06T01:42:46.176Z",
     "result": "failed",
     "error": "no feed image media/social-posts/auto-2026-12-04/story/08-u-filinvestland-com.jpg",
-    "checked": "2026-12-05T22:52:42.780Z"
+    "checked": "2026-12-06T01:42:46.261Z"
    },
    {
     "channel": "instagram",
@@ -3682,10 +3693,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-05T22:52:42.590Z",
+    "at": "2026-12-06T01:42:45.903Z",
     "result": "failed",
     "error": "no feed image media/social-posts/launch-2026-10/pt/exports-story.jpg",
-    "checked": "2026-12-05T22:52:42.657Z"
+    "checked": "2026-12-06T01:42:45.996Z"
    },
    {
     "channel": "instagram",
