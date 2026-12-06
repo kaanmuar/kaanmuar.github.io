@@ -664,9 +664,5 @@
   "seo-sitemap-offhost",
   "a11y-labels"
  ],
- "socialPending": {
-  "batch": "auto-2026-12-06",
-  "count": 12,
-  "at": "2026-12-06T11:04:03.803Z"
- }
+ "socialPending": null
 }
