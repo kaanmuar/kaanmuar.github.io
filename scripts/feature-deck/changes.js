@@ -19,6 +19,16 @@
 
 const CHANGES = [
 	{
+		date: '2026-12-05',
+		items: [
+			{
+				face: 'history',
+				t: 'Watch a site from your account',
+				d: 'Signed-in owners can schedule a daily or weekly re-review of up to three sites and get one email only when the new run is worse than the last.',
+			},
+		],
+	},
+	{
 		date: '2026-12-04',
 		items: [
 			{
