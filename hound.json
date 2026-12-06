@@ -1,0 +1,85 @@
+{
+	"scout": "hound",
+	"runs": 3,
+	"at": "2026-12-06T08:06:01.526Z",
+	"private": true,
+	"lessons": [
+		"0 inverse-funnel leads queued from 200 raw hits across 11 hounds.",
+		"10 LinkedIn boolean hunts ready for the Mac agent.",
+		"0 inverse-funnel leads queued from 200 raw hits across 11 hounds.",
+		"10 LinkedIn boolean hunts ready for the Mac agent.",
+		"0 inverse-funnel leads queued from 184 raw hits across 11 hounds.",
+		"10 LinkedIn boolean hunts ready for the Mac agent."
+	],
+	"knowledge": [
+		{
+			"key": "hound:last",
+			"text": "0 queued / 200 hits / topHeat 0 / LI 10",
+			"at": "2026-12-06T08:06:01.526Z"
+		}
+	],
+	"exceptions": [
+		{
+			"id": "human-gate-hound",
+			"reason": "Hound scouts never auto-post, email, or LinkedIn-connect; Carlos approves from the report / hound-queue.json."
+		},
+		{
+			"id": "human-gate-hound",
+			"reason": "Hound scouts never auto-post, email, or LinkedIn-connect; Carlos approves from the report / hound-queue.json."
+		},
+		{
+			"id": "human-gate-hound",
+			"reason": "Hound scouts never auto-post, email, or LinkedIn-connect; Carlos approves from the report / hound-queue.json."
+		}
+	],
+	"odds": [
+		{
+			"id": "hound-convert",
+			"p": 0.12,
+			"claim": "quiet hunt; low chance of a paid unlock from this run alone"
+		}
+	],
+	"openQuestions": [
+		{
+			"at": "2026-12-06T00:03:19.665Z",
+			"scout": "hound",
+			"id": "hound:linkedin",
+			"text": "Run the 10 LinkedIn boolean searches on the Mac agent this week?",
+			"why": "LinkedIn intent queue",
+			"options": [
+				{
+					"id": "reply",
+					"label": "Approve reply"
+				},
+				{
+					"id": "connect",
+					"label": "Queue LinkedIn"
+				},
+				{
+					"id": "seed",
+					"label": "Publish seed"
+				},
+				{
+					"id": "skip",
+					"label": "Skip"
+				},
+				{
+					"id": "later",
+					"label": "Ask later"
+				}
+			],
+			"private": true
+		}
+	],
+	"asked": [],
+	"askedAt": "2026-12-06T00:03:19.665Z",
+	"lastStats": {
+		"hits": 200,
+		"queued": 0,
+		"drafts": 0,
+		"hounds": 11,
+		"linkedin": 10,
+		"notes": 1,
+		"topHeat": 0
+	}
+}
