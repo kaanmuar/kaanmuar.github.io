@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-06T19:33:14.828Z",
+ "updatedAt": "2026-12-06T20:25:17.549Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -146,9 +146,6 @@
     "views": 15,
     "likes": 2,
     "comments": 1
-   },
-   "facebook": {
-    "likes": 1
    }
   },
   "auto-2026-10-22/06-u-cognizant-com": {
@@ -5621,16 +5618,16 @@
  },
  "pages": {
   "Facebook Page": {
-   "asked": 305,
-   "answered": 305,
-   "insights": 305
+   "asked": 306,
+   "answered": 306,
+   "insights": 306
   }
  },
  "channels": {
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2026-12-06T19:33:14.828Z",
+   "at": "2026-12-06T20:25:17.549Z",
    "history": [
     {
      "date": "2026-11-05",
