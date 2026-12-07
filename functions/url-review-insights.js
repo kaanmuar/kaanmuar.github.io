@@ -29,6 +29,7 @@ const cyberPassive = require('./url-review-cyber-passive');
 const secretScan = require('./url-review-secrets');
 const trustGrade = require('./url-review-trust-grade');
 const confidence = require('./url-review-confidence');
+const consentProof = require('../js/qa-review-consent-proof.js');
 const contentGap = require('./url-review-content-gap');
 const outcomes = require('./url-review-outcomes');
 
@@ -4864,6 +4865,7 @@ function analyze(input) {
 		);
 
 	if (browsed) browserChecks(browsed, add, { findings, tags, consentTools, face, renderedCrawl: !!home.renderedLinks });
+	if (browsed && browsed.consent) consentProof.attach(findings, browsed.consent);
 
 	// Rank and score.
 	const pageBytes = browsed && browsed.start && browsed.start.bytes;
