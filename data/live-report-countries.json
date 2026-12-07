@@ -5827,6 +5827,19 @@
    ],
    "at": "2026-11-15"
   },
+  "dominicanadeseguros.com": {
+   "country": "DO",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry DO",
+    "schema.org addressCountry DO (legal/contact page)",
+    "phone +1-809-535-1030",
+    "phone +1-809-535-1030 (legal/contact page)"
+   ],
+   "at": "2026-12-07"
+  },
   "dominicanewsonline.com": {
    "country": "DM",
    "scope": "country",
@@ -5970,6 +5983,19 @@
     "written in es, spoken in VE"
    ],
    "at": "2026-11-09"
+  },
+  "dratactuk.com": {
+   "country": "DO",
+   "scope": "country",
+   "confidence": 0.9,
+   "by": "signals",
+   "evidence": [
+    "phone +18095348118",
+    "phone +18095348118 (legal/contact page)",
+    "address names DO (legal/contact page)",
+    "RDAP registrant in DO"
+   ],
+   "at": "2026-12-07"
   },
   "drfelixdiaz.com": {
    "country": "VE",
@@ -16892,6 +16918,19 @@
    ],
    "at": "2026-11-19"
   },
+  "reliefrd.com": {
+   "country": "DO",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    "phone +18097847319",
+    "phone +18097847319 (legal/contact page)",
+    "address names DO",
+    "address names DO (legal/contact page)"
+   ],
+   "at": "2026-12-07"
+  },
   "remax-diamondrealty-guam.com": {
    "country": "GU",
    "scope": "country",
@@ -18360,6 +18399,19 @@
     "in the CrUX top sites of LR only (and 3 more)"
    ],
    "at": "2026-11-09"
+  },
+  "signos-framework.com": {
+   "country": "DO",
+   "scope": "country",
+   "confidence": 0.86,
+   "by": "signals",
+   "evidence": [
+    "phone +1 (809) 344-3322",
+    "phone +1 (809) 344-3322 (legal/contact page)",
+    "address names DO",
+    "address names DO (legal/contact page)"
+   ],
+   "at": "2026-12-07"
   },
   "simplon.co": {
    "country": "FR",

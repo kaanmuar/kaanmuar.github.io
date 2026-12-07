@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-07T11:08:24.727Z",
+ "updatedAt": "2026-12-07T16:28:36.298Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -726,7 +726,7 @@
   },
   "auto-2026-10-25/07-vs-kemik-gt": {
    "telegram": {
-    "views": 2
+    "views": 3
    },
    "linkedin": {
     "impressions": 1
@@ -1026,6 +1026,9 @@
     "likes": 1
    },
    "linkedin": {
+    "impressions": 1
+   },
+   "x": {
     "impressions": 1
    }
   },
@@ -2344,11 +2347,21 @@
   "auto-2026-11-20/16-u-asekose-am": {
    "telegram": {
     "views": 1
+   },
+   "x": {
+    "impressions": 16
    }
   },
   "auto-2026-11-20/21-u-asianetnews-com": {
    "telegram": {
     "views": 1
+   },
+   "linkedin": {
+    "impressions": 1,
+    "comments": 1
+   },
+   "x": {
+    "impressions": 2
    }
   },
   "auto-2026-11-21/01-u-kfintech-com": {
@@ -2558,6 +2571,9 @@
   "auto-2026-12-01/12-u-dsporto-de": {
    "telegram": {
     "views": 1
+   },
+   "x": {
+    "impressions": 1
    }
   },
   "auto-2026-12-02/01-u-electricista24-pro": {
@@ -2662,6 +2678,9 @@
   "auto-2026-12-02/09-u-electricistamorillas-com": {
    "telegram": {
     "views": 1
+   },
+   "x": {
+    "impressions": 13
    }
   },
   "auto-2026-12-02/10-u-electricistapanama-com": {
@@ -2697,7 +2716,7 @@
    },
    "linkedin": {
     "impressions": 3,
-    "views": 2,
+    "views": 3,
     "comments": 1
    },
    "x": {
@@ -2775,6 +2794,9 @@
    "linkedin": {
     "impressions": 1,
     "comments": 1
+   },
+   "x": {
+    "impressions": 1
    }
   },
   "auto-2026-12-03/09-u-esprit-com-co": {
@@ -2788,7 +2810,7 @@
   },
   "auto-2026-12-04/01-u-felleskjopet-no": {
    "telegram": {
-    "views": 1
+    "views": 2
    },
    "bluesky": {
     "likes": 1
@@ -2833,7 +2855,14 @@
   },
   "auto-2026-12-05/01-u-french-stream-net": {
    "telegram": {
-    "views": 1
+    "views": 2
+   },
+   "linkedin": {
+    "impressions": 1,
+    "comments": 1
+   },
+   "x": {
+    "impressions": 5
    }
   },
   "auto-2026-12-05/02-u-freshconfort-com": {
@@ -2843,11 +2872,17 @@
    "linkedin": {
     "impressions": 1,
     "comments": 1
+   },
+   "x": {
+    "impressions": 1
    }
   },
   "auto-2026-12-05/03-u-freundlichezaehne-at": {
    "telegram": {
     "views": 1
+   },
+   "x": {
+    "impressions": 1
    }
   },
   "auto-2026-12-05/07-u-friocaf-cl": {
@@ -3160,7 +3195,7 @@
   },
   "compare-2026-11b/01-quiz-medellin-universities": {
    "telegram": {
-    "views": 4
+    "views": 5
    },
    "linkedin": {
     "impressions": 3,
@@ -3214,7 +3249,7 @@
   },
   "compare-2026-11b/03-quiz-newspapers": {
    "telegram": {
-    "views": 2
+    "views": 3
    },
    "tiktok": {
     "impressions": 94,
@@ -3415,7 +3450,7 @@
     "shares": 1
    },
    "telegram": {
-    "views": 2
+    "views": 3
    },
    "x": {
     "impressions": 2
@@ -3946,12 +3981,12 @@
   },
   "live/2026-11-21": {
    "telegram": {
-    "views": 2
+    "views": 3
    }
   },
   "live/2026-11-22": {
    "telegram": {
-    "views": 2
+    "views": 3
    }
   },
   "live/2026-11-27": {
@@ -3996,7 +4031,7 @@
   },
   "live/2026-12-06": {
    "telegram": {
-    "views": 1
+    "views": 2
    }
   },
   "live/2026-12-07": {
@@ -4032,7 +4067,7 @@
     "comments": 1
    },
    "x": {
-    "impressions": 1
+    "impressions": 3
    }
   },
   "problem-seeds-2026-12/03-seed-04-email-spam": {
@@ -4044,7 +4079,7 @@
    },
    "linkedin": {
     "impressions": 1,
-    "views": 3,
+    "views": 4,
     "comments": 1
    },
    "x": {
@@ -4056,9 +4091,12 @@
     "views": 1
    },
    "linkedin": {
-    "impressions": 2,
-    "views": 1,
+    "impressions": 6,
+    "views": 3,
     "comments": 1
+   },
+   "x": {
+    "impressions": 4
    }
   },
   "promo-social-hub-2026-10/01-one-page-en": {
@@ -4446,7 +4484,7 @@
   },
   "runs-100/09-msf": {
    "telegram": {
-    "views": 2
+    "views": 3
    },
    "linkedin": {
     "impressions": 1
@@ -4478,7 +4516,7 @@
   },
   "runs-100/11-guardian": {
    "telegram": {
-    "views": 1
+    "views": 2
    },
    "linkedin": {
     "impressions": 4
@@ -4889,7 +4927,7 @@
   },
   "runs-2026-10/06-transmilenio": {
    "telegram": {
-    "views": 1
+    "views": 2
    },
    "x": {
     "impressions": 2
@@ -4908,7 +4946,7 @@
     "impressions": 2
    },
    "telegram": {
-    "views": 2
+    "views": 3
    },
    "tiktok": {
     "views": 2,
@@ -5759,7 +5797,7 @@
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2026-12-07T11:08:24.727Z",
+   "at": "2026-12-07T16:28:36.298Z",
    "history": [
     {
      "date": "2026-11-05",

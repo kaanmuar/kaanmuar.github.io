@@ -10,6 +10,7 @@ const findingsCopy = require('./url-review-findings-copy');
 const customerMail = require('./url-review-customer-mail');
 const playbooks = require('./url-review-playbooks');
 const complianceMap = require('./url-review-compliance-map');
+const stagingGate = require('./url-review-staging-gate');
 
 // The deployed revision, so an auditor can tie the pack to the code that produced it.
 function toolVersion(opts) {
@@ -447,8 +448,15 @@ const PDF_STYLE =
 	'.book{break-inside:avoid}.phase{margin:2mm 0 0}ul,ol{margin:1mm 0 0;padding-left:5mm}' +
 	'.checks{font-size:9pt;color:#3f5c60;margin:0 0 2mm}.foot{margin-top:6mm;padding-top:3mm;border-top:1px solid #d4e2e3;font-size:8pt;color:#5a7174}';
 
+// A staging run's PDF carries the mark under the title and faintly across every printed page (#4713).
+const STAGING_STYLE =
+	'.stg{display:inline-block;margin:0 0 4mm;padding:1.5mm 3mm;border:1.5px solid #b3261e;color:#b3261e;font-weight:700;font-size:9pt;letter-spacing:.12em}' +
+	'.wm{position:fixed;top:45%;left:0;right:0;text-align:center;font-size:54pt;font-weight:700;letter-spacing:.08em;color:rgba(179,38,30,.08);transform:rotate(-28deg);pointer-events:none}';
+
 function page(record, options) {
 	const opts = options || {};
+	const stagingRun = stagingGate.isStaging(record);
+	const mark = stagingRun ? stagingGate.WATERMARK : '';
 	const lang = customerMail.langOf(opts.lang || (record && record.lang));
 	const report = (record && record.report) || {};
 	const targetedBlock = report.targeted || {};
@@ -486,16 +494,20 @@ function page(record, options) {
 		'<!DOCTYPE html><html lang="' +
 		lang +
 		'"><head><meta charset="utf-8"><title>' +
+		(mark ? mark + ' · ' : '') +
 		customerMail.esc(label(lang, 'title')) +
 		' · ' +
 		customerMail.esc(host) +
 		'</title><style>' +
 		PDF_STYLE +
 		complianceMap.STYLE +
+		(mark ? STAGING_STYLE : '') +
 		'</style></head><body>' +
+		(mark ? '<div class="wm" aria-hidden="true">' + mark + '</div>' : '') +
 		'<h1>' +
 		customerMail.esc(label(lang, 'title')) +
 		'</h1>' +
+		(mark ? '<p class="stg">' + mark + '</p>' : '') +
 		'<p class="meta"><strong>' +
 		customerMail.esc(label(lang, 'host')) +
 		':</strong> ' +
@@ -548,7 +560,7 @@ function page(record, options) {
 			.replace(/[^a-z0-9.-]/gi, '-')
 			.replace(/-+/g, '-')
 			.slice(0, 60) || 'site';
-	return { html, filename: 'qa-lab-' + slug + '-' + label(lang, 'file') + '.pdf' };
+	return { html, filename: 'qa-lab-' + (mark ? 'staging-' : '') + slug + '-' + label(lang, 'file') + '.pdf' };
 }
 
 function hashBytes(buf) {

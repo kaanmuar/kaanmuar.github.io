@@ -12,6 +12,7 @@ const { mailAuthChecks, dmarcRepair, dmarcPolicy, dkimChecks, dkimState } = requ
 const blocklists = require('./url-review-blocklists');
 const exposedFiles = require('./url-review-exposed');
 const lookalikes = require('./url-review-lookalikes');
+const stagingGate = require('./url-review-staging-gate');
 const subdomains = require('./url-review-subdomains');
 const hackSigns = require('./url-review-hack-signs');
 const targeted = require('./url-review-targeted');
@@ -2155,6 +2156,8 @@ function analyze(input) {
 	const findings = [];
 	// title, evidence and fix are English strings or say() messages; messages are kept so the page can translate them.
 	const add = (area, verdict, severity, key, title, evidence, fix, opts) => {
+		const level = input.staging === true ? stagingGate.stagingSeverity(key, severity) : severity;
+		if (level === null) return;
 		const extra = opts || {};
 		const msg = {};
 		const text = (value, field) => {
@@ -2166,7 +2169,7 @@ function analyze(input) {
 			key,
 			area,
 			verdict,
-			severity: verdict === 'pass' ? 'info' : severity,
+			severity: verdict === 'pass' ? 'info' : level,
 			confidence: confidence.tierFor(key),
 			title: text(title, 'title'),
 			evidence: text(evidence, 'evidence'),

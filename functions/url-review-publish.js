@@ -6,7 +6,9 @@
    (report.chatTalk and any talk-* finding) ever leave here, nor any exposed-files (sec-exposed*) finding;
    a report with an exposed file is held back whole, since its summary may name it.
    A host whose owner asked to be left out goes in Firestore url_review_unlisted/<host>; an asker who
-   ticked "Don't publish" leaves `unlisted: true` on that one record. */
+   ticked "Don't publish" leaves `unlisted: true` on that one record. A staging review is never published (#4713). */
+
+const stagingGate = require('./url-review-staging-gate');
 
 const MIN_PAGES = 2;
 const OWN_HOSTS = [
@@ -41,6 +43,7 @@ function heldReason(record, unlisted) {
 	if (!host || !/^[a-z0-9.-]+\.[a-z]{2,}$/.test(host) || /^\d+(\.\d+){3}$/.test(host)) return 'not-public';
 	if (RESERVED.test(host) || under(host, OWN_HOSTS)) return 'own-or-test';
 	if (record.test === true) return 'test-run';
+	if (stagingGate.isStaging(record)) return 'staging';
 	if (record.unlisted === true) return 'asker-opted-out';
 	if (under(host, unlisted || [])) return 'unlisted';
 	const score = report.insights && report.insights.score;

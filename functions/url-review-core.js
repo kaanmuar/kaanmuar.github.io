@@ -41,9 +41,12 @@ const geoCitation = require('./url-review-geo-citation');
 const { ipBlocked } = require('./url-review-ip');
 const hackSigns = require('./url-review-hack-signs');
 const paymentScripts = require('./url-review-payment-scripts');
+const stagingGate = require('./url-review-staging-gate');
 const watchCases = require('./url-review-watch');
 const indexnowWire = require('./url-review-indexnow-wire');
 const targeted = require('./url-review-targeted');
+const staging = require('./url-review-staging');
+const stagingAuth = require('./url-review-staging-auth');
 /* Lazy: Live reports and other light importers only need iconData (#3713). verified-spec
    pulls htmlparser2/css-select, which those jobs do not install. */
 const verifiedSpec = () => require('./url-review-verified-spec');
@@ -648,6 +651,9 @@ function validateIntake(body) {
 		src.depth == null ? INCLUDED_DEPTH : src.depth
 	);
 	if (!scope) fieldError(errors, 'scope', 'Choose 20, 40, 60, 80, 100, 150, or 200 pages, and 2 to 10 links deep.');
+	const stagingAsk = staging.readIntake(src);
+	stagingAsk.errors.forEach((row) => fieldError(errors, row.field, row.message));
+	const kept = scope && stagingAsk.staging ? staging.capScope(scope.pages, scope.depth) : scope;
 	let target = null;
 	try {
 		target = preformatUrl(src.url);
@@ -700,9 +706,10 @@ function validateIntake(body) {
 						reasonCode,
 						frameworks: picked,
 						tools: normalizeTools(src.tools),
-						pages: scope ? scope.pages : INCLUDED_PAGES,
-						depth: scope ? scope.depth : INCLUDED_DEPTH,
+						pages: kept ? kept.pages : INCLUDED_PAGES,
+						depth: kept ? kept.depth : INCLUDED_DEPTH,
 						url: target.toString(),
+						...(stagingAsk.staging ? { staging: true, stagingAttestVersion: staging.ATTEST_VERSION } : {}),
 						termsVersion: src.termsVersion,
 						deviceId: clean(src.deviceId, 80),
 						clientName,
@@ -727,7 +734,8 @@ function validateIntake(body) {
 						compareWith,
 						query: landing.query,
 						referrerHost: landing.referrerHost,
-						indexNowKey: clean(String(src.indexNowKey || '').replace(/[^a-f0-9]/gi, ''), 64),
+						// A staging host is never pinged to indexers (#4713).
+						indexNowKey: stagingAsk.staging ? '' : clean(String(src.indexNowKey || '').replace(/[^a-f0-9]/gi, ''), 64),
 					}
 				: null,
 	};
@@ -1765,7 +1773,8 @@ function requestAttempt(target, pinned, isStopped, keepPartial, acceptLanguage, 
 					{ connection: 'close' },
 					acceptLanguage ? { 'accept-language': acceptLanguage } : {},
 					cookie ? { cookie } : {},
-					extraHeaders || {}
+					extraHeaders || {},
+					stagingAuth.originHeaders(target) || {}
 				),
 				ca: chain ? tls.rootCertificates.concat(chain.pem) : undefined,
 				lookup: pinnedLookup(pinned),
@@ -1936,6 +1945,7 @@ function httpsUpgrade(next, upgrades) {
 // One http hop's Location, only when it stays on the same host and names a different address. The body is discarded.
 async function httpNext(target, isStopped, acceptLanguage, agent) {
 	try {
+		staging.assertAllowed(target);
 		const pinned = await assertPublic(target.hostname);
 		const res = await requestOnce(target, pinned, isStopped, false, acceptLanguage, agent);
 		const location = header(res.headers, 'location');
@@ -1999,6 +2009,7 @@ async function fetchPublic(raw, isStopped, onPulse, keepPartial, acceptLanguage,
 				error.code = 'STOPPED';
 				throw error;
 			}
+			staging.assertAllowed(current);
 			const pinned = await assertPublic(current.hostname);
 			if (onPulse) onPulse('The name ' + current.hostname + ' resolved. Requesting the page.');
 			let res;
@@ -6264,9 +6275,31 @@ async function reviewTarget(rawUrl, hooks) {
 			hooks.log("This rescue checks the site as a person's Chrome, without the review's name in its user agent.");
 		return READ_AS.run('chrome', () => reviewTarget(rawUrl, hooks));
 	}
+	if (hooks && hooks.staging === true && !staging.current()) {
+		const lock = staging.lockFor(normalizeUrl(rawUrl));
+		if (!lock) throw new Error('Enter a valid https URL.');
+		const access = hooks.stagingAuth && hooks.stagingAuth.headers ? hooks.stagingAuth : null;
+		const browserLock = { origin: lock.origin };
+		if (access) Object.assign(lock, { headers: access.headers, secrets: access.secrets });
+		const browse =
+			typeof hooks.browse === 'function'
+				? (job, ...rest) =>
+						hooks.browse(
+							Object.assign({}, job, {
+								passive: true,
+								staging: browserLock,
+								...(access ? { stagingAuth: stagingAuth.seal(access, lock.origin, process.env.BROWSER_KEY) } : {}),
+							}),
+							...rest
+						)
+				: hooks.browse;
+		return staging.run(lock, () => reviewTarget(rawUrl, Object.assign({}, hooks, { browse, stagingAuth: null })));
+	}
 	const controls = hooks || {};
+	const stagingLock = staging.current();
 	const lines = [];
-	const note = (text) => {
+	const note = (raw) => {
+		const text = stagingLock ? stagingAuth.scrubText(raw, stagingLock) : raw;
 		lines.push({ at: new Date().toISOString(), text });
 		if (controls.log) controls.log(text);
 	};
@@ -6289,8 +6322,15 @@ async function reviewTarget(rawUrl, hooks) {
 			: "Pages are requested in the site's own language."
 	);
 	// A competitor's site gets passive checks only; the browser refuses typing and opening the chat as well.
-	const passive = controls.passive === true;
-	if (passive) note('This is a competitor run: the browser types into no field and does not open the chat.');
+	// A staging run is passive as well, and reads only its own origin.
+	const passive = controls.passive === true || !!stagingLock;
+	if (stagingLock)
+		note(
+			'Staging mode: only ' +
+				stagingLock.origin +
+				' is read, with GET and HEAD. Sign-out, delete, admin, billing and password-reset paths are skipped, nothing is typed or submitted, the chat is not opened and outbound links are not followed.'
+		);
+	else if (passive) note('This is a competitor run: the browser types into no field and does not open the chat.');
 	let first;
 	let slowFirst = false;
 	try {
@@ -6544,7 +6584,8 @@ async function reviewTarget(rawUrl, hooks) {
 				keep(url) &&
 				pagePath(url) !== pagePath(first.url) &&
 				!/\.(pdf|zip|jpe?g|png|gif|webp|svg|mp4|mp3|docx?|xlsx?)(\?|$)/i.test(url) &&
-				(!robots.length || robotsAllows(pagePath(url), robots))
+				(!robots.length || robotsAllows(pagePath(url), robots)) &&
+				!(stagingLock && staging.refusal(url, stagingLock.origin))
 		)
 		.slice(0, 2);
 	const hackPromise =
@@ -6808,6 +6849,10 @@ async function reviewTarget(rawUrl, hooks) {
 				note('Skipping ' + path + ': robots.txt disallows it.');
 				continue;
 			}
+			if (stagingLock && staging.refusal(next, stagingLock.origin)) {
+				note('Skipping ' + path + ': staging mode does not open it.');
+				continue;
+			}
 			try {
 				note('Opening ' + path + '.');
 				const child = await fetchPublic(next, halt, note, true, acceptLanguage);
@@ -6958,7 +7003,7 @@ async function reviewTarget(rawUrl, hooks) {
 		});
 		note('Chat conversation: ' + talked.note);
 	} else if (chat) {
-		const status = passive ? 'competitor' : 'needs-proof';
+		const status = stagingLock ? 'staging' : passive ? 'competitor' : 'needs-proof';
 		talked = { ran: false, status, note: chatTalk.STATUS_NOTE[status], turns: [], checks: [] };
 	}
 	let cases = propose(
@@ -6998,7 +7043,7 @@ async function reviewTarget(rawUrl, hooks) {
 					})
 					.catch(() => null);
 	const paymentPromise =
-		stopped || firstChallenge
+		stopped || stagingLock || firstChallenge
 			? Promise.resolve(null)
 			: paymentScripts
 					.look({
@@ -7017,9 +7062,8 @@ async function reviewTarget(rawUrl, hooks) {
 							})),
 					})
 					.catch(() => null);
-	const outboundPromise = stopped
-		? Promise.resolve(null)
-		: checkOutbound(pages, halt, deadline - 15000).catch(() => null);
+	const outboundPromise =
+		stopped || stagingLock ? Promise.resolve(null) : checkOutbound(pages, halt, deadline - 15000).catch(() => null);
 	const wordpressPromise = stopped
 		? Promise.resolve(null)
 		: withTimeout(
@@ -7205,6 +7249,7 @@ async function reviewTarget(rawUrl, hooks) {
 	);
 	try {
 		analysis = insights.analyze({
+			staging: !!stagingLock,
 			browser,
 			pagespeed: speed && speed.ok ? speed : null,
 			crux,
@@ -7331,6 +7376,7 @@ async function reviewTarget(rawUrl, hooks) {
 		finalUrl: first.url,
 		host: origin.hostname,
 		agent: USER_AGENT,
+		...(stagingLock ? { staging: { origin: stagingLock.origin, methods: ['GET', 'HEAD'] } } : {}),
 		limits: {
 			maxPages: chosen.pages,
 			maxDepth: chosen.depth,
@@ -7645,7 +7691,7 @@ function checksSummary(report) {
 function intakeRecord(value, report, meta) {
 	const now = Date.now();
 	const softPreview = !!(value && value.softPreview);
-	const retainMs = softPreview ? SOFT_PREVIEW_RETAIN_MS : RETAIN_MS;
+	const retainMs = softPreview ? SOFT_PREVIEW_RETAIN_MS : stagingGate.retainMs(value, RETAIN_MS);
 	const fixed = [];
 	const kept = storable(report, fixed);
 	const record = {
@@ -7692,11 +7738,12 @@ function intakeRecord(value, report, meta) {
 		section: value.section === true,
 		targeted: value.targeted !== false,
 		followUp: value.followUp === true,
-		unlisted: softPreview ? true : value.unlisted === true,
+		unlisted: softPreview || value.staging === true ? true : value.unlisted === true,
 		compareWith: value.compareWith || '',
 		query: value.query || '',
 		referrerHost: value.referrerHost || '',
 		...(value.indexNowKey ? { indexNowKey: value.indexNowKey } : {}),
+		...(value.staging === true ? { staging: true, stagingAttestVersion: value.stagingAttestVersion || '' } : {}),
 		local: localSummary(report),
 		checks: checksSummary(report),
 		report: kept,
