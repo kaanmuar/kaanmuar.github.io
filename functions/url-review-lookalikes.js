@@ -26,7 +26,7 @@ const RESOLVERS = [
 	{ base: 'https://cloudflare-dns.com/dns-query', breaker: 'doh-cloudflare' },
 	{ base: 'https://dns.google/resolve', breaker: 'doh-google' },
 ];
-const TYPE = { A: 1, NS: 2, MX: 15, AAAA: 28 };
+const TYPE = { A: 1, NS: 2, CNAME: 5, MX: 15, AAAA: 28 };
 
 // dnstwist's qwerty, qwertz and azerty layouts, merged: each key with the keys around it.
 const LAYOUTS = [

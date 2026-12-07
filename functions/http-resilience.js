@@ -128,6 +128,8 @@ const breakers = {
 	identitytoolkit: createBreaker({ name: 'identitytoolkit', threshold: 5, coolDownMs: 30000 }),
 	'doh-cloudflare': createBreaker({ name: 'doh-cloudflare', threshold: 5, coolDownMs: 30000 }),
 	'doh-google': createBreaker({ name: 'doh-google', threshold: 5, coolDownMs: 30000 }),
+	crtsh: createBreaker({ name: 'crtsh', threshold: 3, coolDownMs: 120000 }),
+	certspotter: createBreaker({ name: 'certspotter', threshold: 3, coolDownMs: 120000 }),
 };
 
 const isTimeout = (error) => !!error && (error.name === 'TimeoutError' || error.name === 'AbortError');

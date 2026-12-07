@@ -34,6 +34,7 @@ const mailAuth = require('./url-review-mail-auth');
 const blocklists = require('./url-review-blocklists');
 const { registrable, registryDomain } = require('./url-review-suffix');
 const lookalikes = require('./url-review-lookalikes');
+const subdomains = require('./url-review-subdomains');
 const geoCitation = require('./url-review-geo-citation');
 const { ipBlocked } = require('./url-review-ip');
 const hackSigns = require('./url-review-hack-signs');
@@ -5871,6 +5872,19 @@ async function gatherExtras(first, robotsText, robotsGroups, halt, note, lookups
 					null
 				).catch(() => null)
 			: Promise.resolve(undefined);
+	const subdomainJob =
+		lookups && typeof lookups.doh === 'function'
+			? withTimeout(
+					subdomains.find(origin.hostname, {
+						doh: lookups.doh,
+						halt,
+						certspotterKey: process.env.CERTSPOTTER_KEY || '',
+						fetchPage: (address) => fetchExtra(address, halt),
+					}),
+					subdomains.LIMITS.budgetMs + 10000,
+					null
+				).catch(() => null)
+			: Promise.resolve(undefined);
 	const shareImageUrl =
 		lookups && lookups.inspect && lookups.inspect.social && /^https:\/\//i.test(lookups.inspect.social.ogImage || '')
 			? lookups.inspect.social.ogImage
@@ -6152,6 +6166,8 @@ async function gatherExtras(first, robotsText, robotsGroups, halt, note, lookups
 							: '') +
 						'.'
 		);
+	const subdomainFound = await subdomainJob;
+	if (subdomainFound !== undefined) say(subdomains.summary(subdomainFound));
 	const trim = (item) =>
 		item
 			? {
@@ -6164,6 +6180,7 @@ async function gatherExtras(first, robotsText, robotsGroups, halt, note, lookups
 			: null;
 	const out = {
 		lookalikes: lookalikeFound || null,
+		subdomains: subdomainFound || null,
 		sitemap,
 		llms: trim(llms),
 		llmsFull: trim(llmsFull),
