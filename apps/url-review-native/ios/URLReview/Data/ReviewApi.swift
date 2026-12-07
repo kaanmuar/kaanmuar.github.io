@@ -1,6 +1,7 @@
 import Foundation
 
 /// Thin HTTPS client for QA-lab URL Review (Wave 1.5). Mirrors `packages/qa-lab-mcp`.
+/// Auth, pay stubs, frost/unlock rules: `apps/url-review-native/docs/AUTH_PAY_DEMO.md` (#4496, #4501).
 enum ReviewApi {
     static let prodRunURL = URL(string: "https://us-central1-carlosm-interactive-cv.cloudfunctions.net/reviewRun")!
     static let prodReviewURL = URL(string: "https://us-central1-carlosm-interactive-cv.cloudfunctions.net/reviewUrl")!

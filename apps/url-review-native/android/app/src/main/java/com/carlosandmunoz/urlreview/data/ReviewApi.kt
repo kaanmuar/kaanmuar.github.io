@@ -12,6 +12,7 @@ import java.security.SecureRandom
 /**
  * Thin HTTPS client for QA-lab URL Review (Wave 1.5).
  * Endpoints mirror [packages/qa-lab-mcp](https://github.com/kaanmuar/kaanmuar.github.io/tree/main/packages/qa-lab-mcp).
+ * Auth, pay stubs, frost/unlock rules: apps/url-review-native/docs/AUTH_PAY_DEMO.md (#4496, #4501).
  */
 object ReviewApi {
     const val PROD_RUN_URL =
