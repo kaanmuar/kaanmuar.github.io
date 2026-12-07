@@ -43,7 +43,8 @@ const RULES = [
 		severity: 'critical',
 		kind: 'key',
 		brand: 'OpenAI',
-		re: /\bsk-(?:proj-|svcacct-|admin-)?[A-Za-z0-9_-]{16,200}T3BlbkFJ[A-Za-z0-9_-]{16,200}/g,
+		// The lookbehind keeps a match from starting inside a longer token, so recheck sees no polynomial backtracking.
+		re: /(?<![A-Za-z0-9_-])sk-(?:proj-|svcacct-|admin-)?[A-Za-z0-9_-]{16,200}T3BlbkFJ[A-Za-z0-9_-]{16,200}/g,
 	},
 	{
 		type: 'anthropic-key',
@@ -160,7 +161,8 @@ const RULES = [
 		kind: 'adminToken',
 		brand: 'JWT',
 		check: jwtAdmin,
-		re: /\beyJ[A-Za-z0-9_-]{8,1000}\.eyJ[A-Za-z0-9_-]{8,4000}\.[A-Za-z0-9_-]{16,1000}/g,
+		// Lookbehind instead of \b: a match cannot start inside a longer token, which keeps the scan linear (recheck).
+		re: /(?<![A-Za-z0-9_-])eyJ[A-Za-z0-9_-]{8,1000}\.eyJ[A-Za-z0-9_-]{8,4000}\.[A-Za-z0-9_-]{16,1000}/g,
 	},
 	{
 		type: 'stripe-publishable',
