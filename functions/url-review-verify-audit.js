@@ -4,6 +4,8 @@
    client read and write. A row keeps who (a hash of the account email, never the address), the host, the method, the UTC
    time and a summary of the evidence: the TXT names or homepage that were checked and a short fingerprint of the token.
    The token itself is never stored. expireAt is set for a Firestore TTL policy (RETAIN_MS).
+   Each owner-gated active request a review sends (#4779, url-review-cors-redirect.js) is a "probe" row whose method is
+   the check (cors, redirect); its evidence is the path, the redirect parameter name, the status and whether it flagged.
    isStale / freshness give the re-verification window: a proof older than STALE_MS (the 30-day site proof life) is stale. */
 const crypto = require('crypto');
 const ownerProofs = require('./url-review-owner-proof');
@@ -12,8 +14,10 @@ const COLLECTION = 'url_review_verify_audit';
 const VERSION = 1;
 const RETAIN_MS = 2 * 365 * 24 * 60 * 60 * 1000;
 const STALE_MS = ownerProofs.SITE_MS;
-const EVENTS = new Set(['verified', 'revoked']);
+const EVENTS = new Set(['verified', 'revoked', 'probe']);
 const METHODS = new Set(['dns', 'meta', 'operator']);
+const PROBES = new Set(['cors', 'redirect']);
+const PROOFS = new Set(['own', 'credentials', 'site']);
 const SOURCES = new Set(['account', 'review', 'desk']);
 
 const sha256 = (text) => crypto.createHash('sha256').update(text).digest('hex');
@@ -37,6 +41,15 @@ function evidenceOf(method, input, host) {
 		return { record: 'TXT', names, prefix: ownerProofs.PREFIX, tokenFp: fp };
 	}
 	if (method === 'meta') return { record: 'meta', page: 'https://' + host + '/', name: 'qa-lab-verify', tokenFp: fp };
+	if (PROBES.has(method))
+		return {
+			record: 'probe',
+			path: String(input.path || '/').slice(0, 200),
+			param: String(input.param || '').slice(0, 40),
+			status: Number(input.status) || 0,
+			flagged: !!input.flagged,
+			proof: PROOFS.has(input.proof) ? input.proof : '',
+		};
 	return { record: 'desk', byHash: emailHash(input.by) };
 }
 
@@ -44,11 +57,12 @@ function evidenceOf(method, input, host) {
  * One audit row, or null when the event cannot be attributed (bad host, email, method or event).
  * input: { event: 'verified'|'revoked', method: 'dns'|'meta'|'operator', source: 'account'|'review'|'desk',
  *          host, email, token?, txtNames?, by? (operator email) }
+ *     or: { event: 'probe', method: 'cors'|'redirect', source: 'review', host, email, path, param?, status, flagged, proof }
  */
 function auditRecord(input, now) {
 	const src = input || {};
 	const event = EVENTS.has(src.event) ? src.event : '';
-	const method = METHODS.has(src.method) ? src.method : '';
+	const method = (event === 'probe' ? PROBES : METHODS).has(src.method) ? src.method : '';
 	const host = ownerProofs.hostOf(src.host);
 	const who = emailHash(src.email);
 	if (!event || !method || !host || !who) return null;

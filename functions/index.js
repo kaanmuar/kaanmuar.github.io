@@ -3034,6 +3034,12 @@ async function rememberSiteProof(email, host, how, source) {
 	});
 	return row;
 }
+
+// Owner-gated active probes (#4779) write one audit row each; a review without this callback sends none.
+function probeAuditFor(email) {
+	return (row) =>
+		verifyAudit.appendAudit(getFirestore(), Object.assign({}, row, { event: 'probe', source: 'review', email }));
+}
 const ownerContactSearch = require('./url-review-owner-contacts');
 const REVIEW_FN_URL =
 	process.env.REVIEW_FN_URL || 'https://us-central1-carlosm-interactive-cv.cloudfunctions.net/reviewUrl';
@@ -9983,7 +9989,7 @@ async function runReviewWith(req, res, placeOf, stagingAuth) {
     const report = await urlReview.reviewTarget(intake.value.url, {
       log: (text) => writeLine({ type: "log", text }),
       stopped: () => stopped,
-      asker: { reasonCode: intake.value.reasonCode, email: intake.value.email, proofs: await ownerProofRows(intake.value.email), siteToken: siteTokenFor(intake.value.email), ownerReports: ownerReportsLoader(intake.value.email) },
+      asker: { reasonCode: intake.value.reasonCode, email: intake.value.email, proofs: await ownerProofRows(intake.value.email), siteToken: siteTokenFor(intake.value.email), ownerReports: ownerReportsLoader(intake.value.email), auditProbe: probeAuditFor(intake.value.email) },
       maxPages: intake.value.pages,
       maxDepth: intake.value.depth,
       pageLang: intake.value.pageLang,
@@ -10822,6 +10828,7 @@ exports.jarvisReviewRun = functions
 					proofs: await ownerProofRows(value.email),
 					siteToken: siteTokenFor(value.email),
 					ownerReports: ownerReportsLoader(value.email),
+					auditProbe: probeAuditFor(value.email),
 				},
 				browse: browseForReview,
 				pagespeed: process.env.PAGESPEED_KEY
@@ -10922,6 +10929,7 @@ exports.fixRereview = functions
 					proofs: await ownerProofRows(goal.email),
 					siteToken: siteTokenFor(goal.email),
 					ownerReports: ownerReportsLoader(goal.email),
+					auditProbe: probeAuditFor(goal.email),
 				},
 				indexNowKey: (original.intake && original.intake.indexNowKey) || '',
 				indexNow:

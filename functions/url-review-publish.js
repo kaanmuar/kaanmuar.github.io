@@ -3,8 +3,9 @@
    The daily Live Reports job (scripts/auto-live-reports.js) reads GET /publishable on reviewUrl.
    It gets the newest complete review per host since a date, already filtered and trimmed: no
    requester name, email, reason, IP, device, page list, log, engine internals, or chat conversation
-   (report.chatTalk and any talk-* finding) ever leave here, nor any exposed-files (sec-exposed*) finding;
-   a report with an exposed file is held back whole, since its summary may name it.
+   (report.chatTalk and any talk-* finding) ever leave here, nor any exposed-files (sec-exposed*) or owner-probe CORS /
+   open-redirect (sec-cors, sec-open-redirect) finding; a report with one that failed is held back whole, since its
+   summary may name it.
    A host whose owner asked to be left out goes in Firestore url_review_unlisted/<host>; an asker who
    ticked "Don't publish" leaves `unlisted: true` on that one record. A staging review is never published (#4713). */
 
@@ -62,6 +63,12 @@ function heldReason(record, unlisted) {
 		return 'threat-listed';
 	if ((report.insights.findings || []).some((f) => /^sec-exposed-/.test(String(f.key || '')) && f.verdict === 'fail'))
 		return 'exposed-files';
+	if (
+		(report.insights.findings || []).some(
+			(f) => (f.key === 'sec-cors' || f.key === 'sec-open-redirect') && f.verdict === 'fail'
+		)
+	)
+		return 'owner-probe';
 	const limits = report.limits || {};
 	const read = limits.pagesRead || (report.pages || []).length;
 	// Reviews before #2016 set timedOut when PageSpeed ran past the deadline, even with every page read.
@@ -116,7 +123,7 @@ function publicReport(report) {
 	const findings = (ins.findings || [])
 		.filter(
 			(f) =>
-				!/^(talk-|sec-exposed|sec-kev$|sec-osv$|sec-drop$|sec-feodo$|sec-breach-news$|sec-cert-anomaly$|sec-targeted$|sec-dmarc-data$|sec-tlsrpt-data$)/.test(
+				!/^(talk-|sec-exposed|sec-cors$|sec-open-redirect$|sec-kev$|sec-osv$|sec-drop$|sec-feodo$|sec-breach-news$|sec-cert-anomaly$|sec-targeted$|sec-dmarc-data$|sec-tlsrpt-data$)/.test(
 					String(f.key || '')
 				)
 		)

@@ -30,6 +30,7 @@ const caseRank = require('./url-review-cases');
 const chatTalk = require('./url-review-chat-talk');
 const ownerProofs = require('./url-review-owner-proof');
 const exposedFiles = require('./url-review-exposed');
+const corsRedirect = require('./url-review-cors-redirect');
 const localProfile = require('./url-review-local');
 const mailAuth = require('./url-review-mail-auth');
 const tlsGrade = require('./url-review-tls-grade');
@@ -507,6 +508,16 @@ async function proveOwner(asker, hostname, deps) {
 		Object.assign({ resolveTxt: (name) => dns.resolveTxt(name), fetchHome: fetchHomepage, registrable }, deps)
 	);
 	return found.ok ? { kind: 'site', how: found.how, checked: true } : { kind: '', how: '', checked: false };
+}
+
+// Active probes (CORS and open redirect, #4779) need the site proof for this exact host: the DNS TXT or homepage token
+// checked in this run, or an unexpired site row rememberSiteProof stored. The "own" mailbox reason and operator
+// "credentials" rows never open them, even when proveOwner accepted the asker for them.
+function siteProven(asker, hostname, proof, now) {
+	if (proof && proof.kind === 'site') return true;
+	const src = asker || {};
+	const rows = [].concat(src.proofs || []).filter((row) => row && row.kind === 'site');
+	return ownerProofs.validFor(rows, src.email, hostname, now) === 'site';
 }
 
 const PROOF_NOTE = {
@@ -7081,6 +7092,48 @@ async function reviewTarget(rawUrl, hooks) {
 	extras.wordpress = await wordpressPromise;
 	if (extras.wordpress) note(wordpress.note(extras.wordpress));
 	extras.exposed = await withTimeout(exposedPromise, exposedFiles.BUDGET_MS + 10000, null);
+	// Owner-verified CORS and open-redirect probes (#4779): only on the exact-host site proof, each request audited.
+	const auditProbe = controls.asker && controls.asker.auditProbe;
+	if (
+		siteProven(controls.asker, origin.hostname, proof) &&
+		!passive &&
+		!stopped &&
+		!halt() &&
+		typeof auditProbe === 'function'
+	) {
+		const steps = corsRedirect.plan({
+			origin: origin.origin,
+			html: first.body,
+			links: pages.reduce((all, page) => all.concat((page.inspect && page.inspect.links) || []), []),
+		});
+		extras.corsRedirect = await withTimeout(
+			corsRedirect.probe(steps, {
+				get: async (url, opts) => {
+					const target = new URL(url);
+					return corsRedirect.read(target, {
+						lookup: pinnedLookup(await assertPublic(target.hostname)),
+						agent: USER_AGENT,
+						origin: opts.origin,
+					});
+				},
+				audit: (row) =>
+					auditProbe(Object.assign({ method: row.check, host: ownerProofs.hostOf(origin.hostname), proof: 'site' }, row)),
+				allowed: (path) => !robots.length || robotsAllows(path, robots),
+				halt,
+			}),
+			corsRedirect.BUDGET_MS + 5000,
+			null
+		).catch(() => null);
+		if (extras.corsRedirect)
+			note(
+				'As the verified owner, sent ' +
+					extras.corsRedirect.requests +
+					' CORS and redirect test requests' +
+					(extras.corsRedirect.found.length
+						? '; ' + extras.corsRedirect.found.map((row) => row.path).join(', ') + ' answered permissively.'
+						: '; none answered permissively.')
+			);
+	}
 	extras.hackSigns = await withTimeout(hackPromise, 5000, null);
 	if (!stopped && !firstChallenge) note(hackSigns.line(extras.hackSigns));
 	if (!stopped && !softPreview && controls.targeted === false)
@@ -8979,6 +9032,7 @@ module.exports = {
 	emailCanReceive,
 	mailboxMatchesHost,
 	ownerProof,
+	siteProven,
 	proveOwner,
 	fetchHomepage,
 	emailSyntax,
