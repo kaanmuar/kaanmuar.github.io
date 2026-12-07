@@ -20,6 +20,7 @@ const HELD_WORDS = {
 	'safe-browsing-flagged': "Google's Safe Browsing lists flag the site or a script it loads",
 	'threat-listed': 'URLhaus, PhishStats or Cloudflare lists the site as phishing or malware',
 	'exposed-files': 'the site serves exposed files such as .git, .env or backups',
+	'owner-probe': "the owner's CORS or open-redirect check found a problem",
 	'no-score': 'the review has no score',
 	'timed-out': 'the review ran out of time',
 	'too-few-pages': 'fewer than ' + publish.MIN_PAGES + ' pages were analyzed',

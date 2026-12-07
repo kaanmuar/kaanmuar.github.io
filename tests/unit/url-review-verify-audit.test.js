@@ -143,10 +143,10 @@ test('firestore.rules deny every client read and write on the audit collection',
 	assert.doesNotMatch(block, /if (true|isOwner)/);
 });
 
-test('functions/index.js appends audit rows where proofs are saved or withdrawn', () => {
+test('functions/index.js appends audit rows where proofs are saved or withdrawn, and for owner probes', () => {
 	const index = fs.readFileSync(path.join(__dirname, '..', '..', 'functions', 'index.js'), 'utf8');
 	const calls = index.match(/verifyAudit\.appendAudit\(/g) || [];
-	assert.equal(calls.length, 3, 'site proof save, desk operator proof, desk revoke');
+	assert.equal(calls.length, 4, 'site proof save, desk operator proof, desk revoke, owner probe (#4779)');
 	assert.match(index, /rememberSiteProof\(signedIn\.email, host, found\.how, 'account'\)/);
 	assert.match(index, /rememberSiteProof\([^)]*"review"\)/);
 	assert.doesNotMatch(index, /collection\(verifyAudit\.COLLECTION\)\.(doc|set|update|delete)/);

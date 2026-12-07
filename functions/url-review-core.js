@@ -30,6 +30,7 @@ const caseRank = require('./url-review-cases');
 const chatTalk = require('./url-review-chat-talk');
 const ownerProofs = require('./url-review-owner-proof');
 const exposedFiles = require('./url-review-exposed');
+const corsRedirect = require('./url-review-cors-redirect');
 const localProfile = require('./url-review-local');
 const mailAuth = require('./url-review-mail-auth');
 const tlsGrade = require('./url-review-tls-grade');
@@ -7035,6 +7036,42 @@ async function reviewTarget(rawUrl, hooks) {
 	extras.wordpress = await wordpressPromise;
 	if (extras.wordpress) note(wordpress.note(extras.wordpress));
 	extras.exposed = await withTimeout(exposedPromise, exposedFiles.BUDGET_MS + 10000, null);
+	// Owner-verified CORS and open-redirect probes (#4779): the same proof as the exposed files, each request audited.
+	const auditProbe = controls.asker && controls.asker.auditProbe;
+	if (proof && proof.kind && !passive && !stopped && !halt() && typeof auditProbe === 'function') {
+		const steps = corsRedirect.plan({
+			origin: origin.origin,
+			html: first.body,
+			links: pages.reduce((all, page) => all.concat((page.inspect && page.inspect.links) || []), []),
+		});
+		extras.corsRedirect = await withTimeout(
+			corsRedirect.probe(steps, {
+				get: async (url, opts) => {
+					const target = new URL(url);
+					return corsRedirect.read(target, {
+						lookup: pinnedLookup(await assertPublic(target.hostname)),
+						agent: USER_AGENT,
+						origin: opts.origin,
+					});
+				},
+				audit: (row) =>
+					auditProbe(Object.assign({ method: row.check, host: ownerProofs.hostOf(origin.hostname), proof: proof.kind }, row)),
+				allowed: (path) => !robots.length || robotsAllows(path, robots),
+				halt,
+			}),
+			corsRedirect.BUDGET_MS + 5000,
+			null
+		).catch(() => null);
+		if (extras.corsRedirect)
+			note(
+				'As the verified owner, sent ' +
+					extras.corsRedirect.requests +
+					' CORS and redirect test requests' +
+					(extras.corsRedirect.found.length
+						? '; ' + extras.corsRedirect.found.map((row) => row.path).join(', ') + ' answered permissively.'
+						: '; none answered permissively.')
+			);
+	}
 	extras.hackSigns = await withTimeout(hackPromise, 5000, null);
 	if (!stopped && !firstChallenge) note(hackSigns.line(extras.hackSigns));
 	if (!stopped && !softPreview && controls.targeted === false)

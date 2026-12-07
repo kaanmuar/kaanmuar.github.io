@@ -1181,6 +1181,27 @@ const EN = {
 	'sec-exposed-locked.evidence':
 		'QA-lab looks for a public /.git folder, .env file, backups and folder listings only on a site whose owner has verified it.',
 	'sec-exposed-locked.fix': 'Verify the site on your account page, then run the review again.',
+	'sec-cors.title': "Other websites may read answers from the site in a visitor's browser",
+	'sec-cors.evidence': '{list}. QA-lab sent each one a request from the made-up origin {origin}.',
+	'sec-cors.reflect': 'allows that origin',
+	'sec-cors.reflect-credentials': 'allows that origin, with cookies',
+	'sec-cors.wildcard-credentials': 'allows every origin (*), with cookies',
+	'sec-cors.null-credentials': 'allows the null origin, with cookies',
+	'sec-cors.fix':
+		'Send Access-Control-Allow-Origin only for origins on a fixed list you trust, never copied from the request, and send Access-Control-Allow-Credentials: true only for those.',
+	'sec-cors.pass.title': 'Unknown websites may not read answers from the site',
+	'sec-cors.pass.evidence_one': '{n} address was asked from the made-up origin {origin}, and it did not allow it.',
+	'sec-cors.pass.evidence_other': '{n} addresses were asked from the made-up origin {origin}, and none allowed it.',
+	'sec-open-redirect.title': 'A link on the site sends visitors to any address it is given',
+	'sec-open-redirect.evidence':
+		'{list}. With that parameter set to {target}, an address QA-lab made up, the site redirected there.',
+	'sec-open-redirect.fix':
+		'Accept only paths on your own site, or hosts from a fixed list, in redirect parameters, and send anything else to the home page.',
+	'sec-open-redirect.pass.title': 'Redirect parameters stay on the site',
+	'sec-open-redirect.pass.evidence_one':
+		'{n} link with a redirect parameter was tried with an outside address, and it did not send the visitor there.',
+	'sec-open-redirect.pass.evidence_other':
+		'{n} links with a redirect parameter were tried with an outside address, and none sent the visitor there.',
 	'sec-exposed-git.title': "The site's Git folder can be downloaded",
 	'sec-exposed-git.fix':
 		'Block /.git/ in the server config, keep it out of the web root, and rotate every password and key that was ever committed.',
