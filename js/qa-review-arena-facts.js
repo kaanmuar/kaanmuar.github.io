@@ -41,6 +41,31 @@
 	// First match wins. status: wip | done | fail | skip | risk
 	// `pass` = stages to mark done only after this fact (passed). Never tick on wip.
 	const FACTS = [
+		// —— Lines added to the review since Nov 20 (#4788). Anchored, so they cannot shadow older rules. ——
+		// IndexNow runs after the report is built; it is optional, so a failed ping is a risk, never a fail.
+		{ re: /^IndexNow URLs submitted/, stage: 'save', pose: 'work', status: 'wip' },
+		{ re: /^IndexNow took \d+ page/, stage: 'save', pose: 'work', status: 'done' },
+		{
+			re: /^IndexNow: key file at .+ did not verify|^IndexNow failed|^IndexNow: the optional ping did not finish/,
+			stage: 'save',
+			pose: 'work',
+			status: 'risk',
+		},
+		{ re: /^IndexNow/, stage: 'save', pose: 'work', status: 'skip' },
+		// Search-grounded AI answer check (GEO). It has no station of its own, so it reports on Cases.
+		{ re: /^For ".+", a grounded AI answer cited /, stage: 'cases', pose: 'work', status: 'done' },
+		{ re: /^For ".+", a grounded AI answer did not cite /, stage: 'cases', pose: 'work', status: 'risk' },
+		{ re: /^The grounded AI citation check was skipped/, stage: 'cases', pose: 'work', status: 'skip' },
+		{ re: /^The grounded AI citation check did not finish/, stage: 'cases', pose: 'work', status: 'risk' },
+		// Headless Chrome refused the site's certificate: the TLS check and the browser pass both failed.
+		{
+			re: /^Headless Chrome could not verify the site's certificate/,
+			stages: ['dns', 'browser'],
+			pose: 'fail',
+			anomaly: 'fail',
+			status: 'fail',
+		},
+
 		// —— Unexpected / control → robot pods ——
 		{ re: /^Stop requested|^Stop was requested/, anomaly: 'stop', pose: 'stop' },
 		{
