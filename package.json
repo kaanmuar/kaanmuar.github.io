@@ -84,11 +84,12 @@
     "cypress-axe": {
       "cypress": "$cypress"
     },
-    "minimatch": "11.0.4",
+    "minimatch": "11.0.10",
     "glob": "14.0.6",
     "codeceptjs": {
       "uuid": "11.1.1"
-    }
+    },
+    "ws": "8.23.0"
   },
   "dependencies": {
     "@atproto/lex-client": "^0.6.1",

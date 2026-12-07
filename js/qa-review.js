@@ -6491,6 +6491,7 @@
 								'</strong></summary><p class="muted">' +
 								fadeText(said(item, 'evidence'), paid || item.teaser) +
 								'</p>' +
+								(paid && !item.teaser ? consentProofBlock(item) : '') +
 								(item.fix ? '<p class="fix-line">' + fadeText(said(item, 'fix'), paid || item.teaser) + '</p>' : '') +
 								((item.pages || []).length
 									? '<p class="meta-line notranslate" translate="no">' + moreList(item.pages, ' · ') + '</p>'
@@ -6505,6 +6506,16 @@
 				);
 			})
 			.join('');
+	}
+
+	function consentProofBlock(item) {
+		const kit = window.QAReviewConsentProof;
+		if (!kit) return '';
+		let proof = item.consentProof;
+		if (!proof && current && current.report && current.report.browser && current.report.browser.consent) {
+			proof = kit.forFinding(item.key, current.report.browser.consent);
+		}
+		return proof ? kit.html(proof, { t: rc.t.bind(rc), esc }) : '';
 	}
 
 	// Minimal false-positive flag on a readable open finding (#4693; the review flow lands with #4694).
@@ -6595,6 +6606,7 @@
 							'</strong><p class="muted">' +
 							fadeText(said(item, 'evidence'), paid || item.teaser) +
 							'</p>' +
+							(paid && !item.teaser ? consentProofBlock(item) : '') +
 							(item.fix ? '<p class="fix-line">' + fadeText(said(item, 'fix'), paid || item.teaser) + '</p>' : '') +
 							((item.pages || []).length
 								? '<p class="meta-line notranslate" translate="no">' + moreList(item.pages, ' · ') + '</p>'

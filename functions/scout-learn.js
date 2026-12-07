@@ -12,7 +12,18 @@ const path = require('path');
 
 const DAY = 86400000;
 const DEFAULT_DIR = path.join(__dirname, '..', 'scripts', 'scout-learn');
-const SCOUTS = ['tool', 'engagement', 'field-sweep', 'trending', 'hound', 'buffer-media', 'promoter', 'agency-prospect', 'live-reports'];
+const SCOUTS = [
+	'tool',
+	'engagement',
+	'field-sweep',
+	'trending',
+	'hound',
+	'buffer-media',
+	'promoter',
+	'agency-prospect',
+	'live-reports',
+	'pages-weight',
+];
 const ASK_EVERY_MS = {
 	tool: 7 * DAY,
 	engagement: 2 * DAY,
@@ -23,6 +34,7 @@ const ASK_EVERY_MS = {
 	promoter: 7 * DAY,
 	'agency-prospect': 7 * DAY,
 	'live-reports': 2 * DAY,
+	'pages-weight': 7 * DAY,
 };
 const MAX = { lessons: 12, knowledge: 40, odds: 8, exceptions: 12, questions: 5, asked: 30 };
 
@@ -94,6 +106,12 @@ const OPTIONS = {
 		{ id: 'ignore', label: 'Ignore' },
 		{ id: 'later', label: 'Ask later' },
 	],
+	'pages-weight': [
+		{ id: 'offload', label: 'Offload to Release' },
+		{ id: 'ticket', label: 'Ticket it' },
+		{ id: 'ignore', label: 'Ignore' },
+		{ id: 'later', label: 'Ask later' },
+	],
 };
 
 function withOptions(scout, q) {
@@ -124,6 +142,7 @@ function normalizeScout(name) {
 	if (s === 'buffer' || s === 'buffer-doc' || s === 'linkedin-media') return 'buffer-media';
 	if (s === 'agency' || s === 'agencies') return 'agency-prospect';
 	if (s === 'promoters') return 'promoter';
+	if (s === 'pages' || s === 'pages-size') return 'pages-weight';
 	return SCOUTS.includes(s) ? s : 'tool';
 }
 
@@ -552,6 +571,60 @@ function analyze(scout, stats, prior, now) {
 				text: 'Agency discover added 0 domains — try more metros, another query pack, or hold until cache/Gemini seeds land?',
 				why: 'dry discover pass',
 			});
+	} else if (scout === 'pages-weight') {
+		const mb = (b) => (Number(b) / 1048576).toFixed(1) + ' MB';
+		const level = String(s.level || 'missing');
+		const bytes = Number(s.bytes) || 0;
+		const top = String(s.top || '');
+		if (bytes)
+			lessons.push(
+				'Pages artifact ' +
+					mb(bytes) +
+					' (' +
+					(Number(s.pct) || 0) +
+					'% of 1 GiB)' +
+					(top ? '; heaviest ' + top + ' ' + mb(s.topBytes) : '') +
+					'.'
+			);
+		if (level === 'over' || level === 'warn')
+			lessons.push(
+				'Heavy group goes to the batch GitHub Release (social-release.js / CLIP_BASE) and MEDIA_SKIP — never re-run Pages for size (#4643 / #4740).'
+			);
+		if (level === 'stale')
+			lessons.push('Weight report is stale: Pages has not deployed for days; read the newest Pages run cause first.');
+		if (level === 'missing')
+			lessons.push('No weight report on the live site yet; the next Pages deploy writes assets/pages-weight.json.');
+		if (Number.isFinite(s.perDay))
+			odds.push({
+				id: 'pages-runway',
+				p: Number.isFinite(s.daysToGate) ? Math.max(0.05, Math.min(0.95, 1 - s.daysToGate / 60)) : 0.05,
+				claim: Number.isFinite(s.daysToGate)
+					? 'Pages reaches the 980 MB gate in ~' + s.daysToGate + ' days at ' + mb(s.perDay) + '/day'
+					: 'Pages is not growing (' + mb(s.perDay) + '/day)',
+			});
+		exceptions.push({
+			id: 'pages-no-rerun',
+			reason:
+				'Oversized is not a stall: re-running Pages cannot shrink the artifact; only a commit that offloads media can (#4639).',
+		});
+		knowledge.push({
+			key: 'pages-weight:last',
+			text: level + ' · ' + mb(bytes) + (top ? ' · top ' + top : '') + (s.acted ? ' · ' + s.acted : ''),
+			at,
+		});
+		if ((level === 'warn' || level === 'over') && top)
+			questions.push({
+				id: 'pages-weight:offload:' + top,
+				text:
+					'Pages is ' +
+					mb(bytes) +
+					' and ' +
+					top +
+					' is the heaviest (' +
+					mb(s.topBytes) +
+					'). Offload it to the batch Release, ticket it, or ignore?',
+				why: level === 'over' ? 'over the gate — Pages will not deploy' : 'past the warning or under 14 days of runway',
+			});
 	}
 
 	const lastAsk = prior && prior.askedAt ? Date.parse(prior.askedAt) : 0;
@@ -773,6 +846,8 @@ const SCOUT_SHORT = {
 	'buffer-media': 'Buffer media',
 	promoter: 'Promoter',
 	'agency-prospect': 'Agency',
+	'live-reports': 'Live Reports',
+	'pages-weight': 'Pages weight',
 };
 
 /**
