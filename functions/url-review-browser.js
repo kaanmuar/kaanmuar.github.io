@@ -25,6 +25,7 @@ const {
 	PROBE: LIBRARY_PROBE,
 } = require('./url-review-libraries');
 const secretScan = require('./url-review-secrets');
+const staging = require('./url-review-staging');
 
 const AGENT_TAG = 'CarlosMunozReview/1.0 (+https://carlosandmunoz.com/qa-review.html)';
 const NAV_MS = 20000;
@@ -920,7 +921,7 @@ function canaryOf() {
 // Types a test address into one contact field without submitting, then blurs it. Requests carrying it are blocked in prepare().
 // A competitor run is strictly passive: nothing is typed into the site and its chat is never opened.
 function passiveJob(job) {
-	return !!(job && job.passive === true);
+	return !!(job && (job.passive === true || job.staging));
 }
 
 function refusePassive(job, action) {
@@ -1010,7 +1011,7 @@ async function steady(page, read, moved) {
 	}
 }
 
-async function prepare(context, ua, rec, viewport, acceptLanguage) {
+async function prepare(context, ua, rec, viewport, acceptLanguage, lock) {
 	const page = await context.newPage();
 	await page.setViewport(viewport);
 	await page.setUserAgent(ua);
@@ -1035,6 +1036,19 @@ async function prepare(context, ua, rec, viewport, acceptLanguage) {
 		if (hidden) {
 			req.abort('blockedbyclient').catch(() => {});
 			return;
+		}
+		if (lock) {
+			let mainFrame = false;
+			try {
+				mainFrame = req.frame() === page.mainFrame();
+			} catch (error) {
+				mainFrame = false;
+			}
+			const navigation = req.isNavigationRequest();
+			if (staging.browserRule(lock, { method: req.method(), url: raw, navigation, mainFrame })) {
+				req.abort('blockedbyclient').catch(() => {});
+				return;
+			}
 		}
 		if (rec) rec.request(req);
 		if (rec && rec.typed(req)) {
@@ -1373,7 +1387,9 @@ async function runAxe(page, rules) {
 							return match ? match[1].trim().slice(0, 80) : '';
 						};
 						return {
-							selector: String((node.target || []).join(' ')).trim().slice(0, 120),
+							selector: String((node.target || []).join(' '))
+								.trim()
+								.slice(0, 120),
 							role: attr('role'),
 							name: attr('aria-label') || attr('alt') || '',
 						};
@@ -2565,6 +2581,8 @@ async function talk(job, log) {
 }
 
 async function browse(job, log, onStart) {
+	if (job && job.kind === 'chat' && staging.jobLock(job) !== null)
+		return { ok: false, error: 'No conversation runs in staging mode.' };
 	if (job && job.kind === 'chat') return talk(job, log);
 	const say =
 		typeof log === 'function'
@@ -2582,7 +2600,11 @@ async function browse(job, log, onStart) {
 	const start = String((job && job.url) || '');
 	if (!/^https:\/\//i.test(start) || blockedHost(start) || (await privateAddress(new URL(start).hostname)))
 		return { ok: false, error: 'The start address was refused.' };
-	const extra = ((job && job.paths) || []).filter((url) => /^https:\/\//i.test(url) && !blockedHost(url)).slice(0, 2);
+	const lock = staging.jobLock(job);
+	if (lock === false) return { ok: false, error: 'The staging lock does not match the start address.' };
+	const extra = ((job && job.paths) || [])
+		.filter((url) => /^https:\/\//i.test(url) && !blockedHost(url) && !(lock && staging.refusal(url, lock.origin)))
+		.slice(0, 2);
 	const acceptLanguage = /^[a-z]{2}$/.test(String((job && job.acceptLanguage) || '')) ? String(job.acceptLanguage) : '';
 	const timing = {};
 	let mark = Date.now();
@@ -2615,13 +2637,19 @@ async function browse(job, log, onStart) {
 			pages: [],
 		};
 		const passive = passiveJob(job);
-		if (passive) result.passive = { reason: 'competitor', skipped: ['typing', 'chat-open'] };
+		if (passive) result.passive = { reason: lock ? 'staging' : 'competitor', skipped: ['typing', 'chat-open'] };
 		say(
 			result.engine +
 				' is up. Loading ' +
 				pathOf(start) +
 				' at 1280×800 with no stored cookies.' +
-				(passive ? ' This is a competitor run: nothing is typed into the site and its chat is not opened.' : '')
+				(lock
+					? ' Staging mode: only ' +
+						lock.origin +
+						' is opened, with GET and HEAD; nothing is typed into the site and its chat is not opened.'
+					: passive
+						? ' This is a competitor run: nothing is typed into the site and its chat is not opened.'
+						: '')
 		);
 
 		// Cold visit on a desktop width: no stored choice, nothing clicked.
@@ -2629,7 +2657,7 @@ async function browse(job, log, onStart) {
 		const visit = async () => {
 			coldContext = await browser.createBrowserContext();
 			rec = recorder(true, true);
-			page = await prepare(coldContext, ua, rec, { width: 1280, height: 800 }, acceptLanguage);
+			page = await prepare(coldContext, ua, rec, { width: 1280, height: 800 }, acceptLanguage, lock);
 			try {
 				const cdp = await page.createCDPSession();
 				cdp.on('Network.requestWillBeSent', (event) => rec.wire(event.requestId, event.request.url));
@@ -3070,7 +3098,8 @@ async function browse(job, log, onStart) {
 				phoneUa,
 				null,
 				{ width: 390, height: 844, isMobile: true, hasTouch: true, deviceScaleFactor: 1 },
-				acceptLanguage
+				acceptLanguage,
+				lock
 			);
 			const phoneVisit = async () => {
 				await open(phone, start);
@@ -3251,7 +3280,7 @@ async function browse(job, log, onStart) {
 			say('Opening ' + pathOf(url) + ' for axe-core and the text comparison.');
 			const context = await browser.createBrowserContext();
 			const pageRec = recorder(true);
-			const other = await prepare(context, ua, pageRec, { width: 1280, height: 800 }, acceptLanguage);
+			const other = await prepare(context, ua, pageRec, { width: 1280, height: 800 }, acceptLanguage, lock);
 			try {
 				const { got, seen, axe, imgs } = await withinBudget(
 					(async () => {
