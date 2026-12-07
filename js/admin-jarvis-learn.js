@@ -3,7 +3,7 @@
  */
 const FALLBACK_GUIDES = [
 	{ title: 'QA-lab growth locks', url: 'https://github.com/kaanmuar/kaanmuar.github.io/blob/main/.cursor/rules/qa-lab-growth.mdc', area: 'playbook' },
-	{ title: 'Scout learn loop', url: 'https://github.com/kaanmuar/kaanmuar.github.io/blob/main/.cursor/rules/scout-learn.mdc', area: 'scouts' },
+	{ title: 'Scout learn loop', url: 'https://github.com/kaanmuar/kaanmuar.github.io/blob/main/.cursor/skills/scout-learn/SKILL.md', area: 'scouts' },
 	{ title: 'Tool arsenal', url: 'https://github.com/kaanmuar/kaanmuar.github.io/blob/main/.cursor/rules/tool-arsenal.mdc', area: 'tools' },
 ];
 

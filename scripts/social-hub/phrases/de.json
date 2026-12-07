@@ -263,6 +263,10 @@
   "text": "Ein kurzer X/Threads-Thread: Worin SEO-Audits gewinnen, was die URL-Überprüfung stattdessen abdeckt, eine ehrliche Aufteilung und die Vergleichstabelle.",
   "machine": true
  },
+ "A sitemap answers with valid URLs, and AI answer and search crawlers may read the start page.": {
+  "text": "Eine Sitemap antwortet mit gültigen URLs und KI-Antwort- und Suchcrawler können die Startseite lesen.",
+  "machine": true
+ },
  "A sitemap helps search engines discover your pages.": "Eine Sitemap hilft Suchmaschinen, Ihre Seiten zu entdecken.",
  "A sitemap index in ⟦1⟧, framing limited to its origin, and GA4.": "Ein Sitemap-Index in ⟦1⟧, Framing nur vom eigenen Origin und GA4.",
  "A sitemap index, pages that name their language, and robots meta that allows large previews.": "Ein Sitemap-Index, Seiten, die ihre Sprache angeben, und ein robots-Meta-Tag, das große Vorschauen erlaubt.",
@@ -1202,6 +1206,10 @@
  "Every ebook page has its own title, description, and share card, and pages pass Core Web Vitals for real visitors.": "Jede E-Book-Seite hat eigenen Titel, eigene Beschreibung und Share-Card, und die Seiten bestehen die Core Web Vitals bei echten Besuchern.",
  "Every external link that was checked answered, and AI answer and search crawlers may read the start page.": {
   "text": "Jeder überprüfte externe Link wurde beantwortet, und KI-Antwort- und Suchcrawler können die Startseite lesen.",
+  "machine": true
+ },
+ "Every external link that was checked answered, and model-training crawlers are blocked by choice.": {
+  "text": "Jeder externe Link, der überprüft wurde, wurde beantwortet, und Modelltrainings-Crawler werden freiwillig blockiert.",
   "machine": true
  },
  "Every hop costs a round trip, and crawlers can stop following a long chain before they reach the page.": "Jeder Sprung kostet einen Roundtrip, und Crawler können einer langen Kette folgen aufhören, bevor sie die Seite erreichen.",

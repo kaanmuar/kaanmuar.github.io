@@ -26,7 +26,7 @@ const JOBS = [
 		job: 'watchReviews',
 		cron: '*/30 8-19 * * 1-6',
 		gap: 50,
-		what: "Scheduled watches (#1135): re-review the sites signed-in owners watch (daily or weekly, up to 2 a tick, capped per day) and mail the owner only when the score drops or a finding newly fails; a dry run until WATCH_LIVE=1, mail also needs CONTINUOUS_WATCH_MAIL_SEND=on",
+		what: 'Scheduled watches (#1135): re-review the sites signed-in owners watch (daily or weekly, up to 2 a tick, capped per day) and mail the owner only when the score drops or a finding newly fails; a dry run until WATCH_LIVE=1, mail also needs CONTINUOUS_WATCH_MAIL_SEND=on',
 	},
 	{
 		job: 'outreachSweep',
@@ -69,6 +69,12 @@ const JOBS = [
 		cron: '0 6 * * *',
 		gap: 26,
 		what: "Start the Live Reports workflow once the night's sweep is done (GitHub fires its own slots hours late)",
+	},
+	{
+		job: 'liveReportsScout',
+		cron: '20 7,11,15,19 * * *',
+		gap: 6,
+		what: 'Live Reports scout (#4723): watch public index + state.since + auto-live-reports CI; dispatch cards_only / social_only / full when quiet or stuck; learn privately',
 	},
 	{ job: 'diagnoseReviewFailures', cron: '0 6 * * *', gap: 26, what: "Probe why yesterday's failed reviews failed" },
 	{ job: 'rerunReviewFailures', cron: '30 6 * * *', gap: 26, what: 'Re-run failed reviews a fix now covers' },
@@ -366,6 +372,14 @@ const JOBS = [
 		cron: '41 16 * * 4',
 		gap: 8 * 24,
 		what: 'Weekly promoter scout (#4151): discover worldwide directories, galleries, awards, launch boards, newsletters and communities that promote tools/sites/startups; enrich submit and contact paths; draft PR report — Carlos approves any outreach, nothing is sent automatically',
+	},
+	{
+		job: 'agency-prospect-scout.yml',
+		host: 'github',
+		repo: 'kaanmuar/qa-lab-outreach',
+		cron: '17 15 * * 1,3,5',
+		gap: 60,
+		what: 'Agency prospect scouts (#4638 / #4641): rotate underfilled metros, discover agencies, enrich pitches/emails, grow private master.csv (Sheets sync is local launchd). Nothing emailed — Carlos contacts from the live Sheet',
 	},
 	{
 		job: 'hound-scouts.yml',

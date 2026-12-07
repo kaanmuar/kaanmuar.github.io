@@ -1,0 +1,66 @@
+Text,Image URL,Tags,Posting Time
+"french-stream.net: 43. The gap: the sitemap host.
+
+Serve sitemap.xml from the same host as the pages it lists, and name it in…
+
+carlosandmunoz.com/qa-review?live=u-french-stream-net&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-french-stream-net","https://carlosandmunoz.com/media/social-posts/auto-2026-12-05/feed/01-u-french-stream-net.jpg","","2026-12-06 08:35"
+"freshconfort.com: 57. The gap: broken links.
+
+Check your own links after each release, and fix or redirect every one that answers…
+
+carlosandmunoz.com/qa-review?live=u-freshconfort-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-freshconfort-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-05/feed/02-u-freshconfort-com.jpg","","2026-12-07 13:25"
+"freundlichezaehne.at: 64. The gap: link names.
+
+Give every link text that says where it goes. An icon alone needs an…
+
+carlosandmunoz.com/qa-review?live=u-freundlichezaehne-at&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-freundlichezaehne-at","https://carlosandmunoz.com/media/social-posts/auto-2026-12-05/feed/03-u-freundlichezaehne-at.jpg","","2026-12-08 11:35"
+"friendsweek.com: 74. The gap: HSTS.
+
+Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain…
+
+carlosandmunoz.com/qa-review?live=u-friendsweek-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-friendsweek-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-05/feed/04-u-friendsweek-com.jpg","","2026-12-09 09:50"
+"frimpiantiroma.it: 59. The gap: ARIA roles.
+
+Use native HTML elements first. When you use ARIA roles, nest them the way the role…
+
+carlosandmunoz.com/qa-review?live=u-frimpiantiroma-it&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-frimpiantiroma-it","https://carlosandmunoz.com/media/social-posts/auto-2026-12-05/feed/05-u-frimpiantiroma-it.jpg","","2026-12-10 16:55"
+"frioaire.com: 68. The gap: alt text.
+
+Describe what each image shows in its alt attribute, and use alt="""" on purely decorative ones.
+
+carlosandmunoz.com/qa-review?live=u-frioaire-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-frioaire-com
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-05/feed/06-u-frioaire-com.jpg","","2026-12-11 16:05"
+"friocaf.cl: 57. The gap: form labels.
+
+Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap…
+
+carlosandmunoz.com/qa-review?live=u-friocaf-cl&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-friocaf-cl","https://carlosandmunoz.com/media/social-posts/auto-2026-12-05/feed/07-u-friocaf-cl.jpg","","2026-12-12 15:30"
+"friocentro.com: 44. The gap: the https redirect.
+
+Redirect every http request to https with one permanent 301, then add HSTS.
+
+carlosandmunoz.com/qa-review?live=u-friocentro-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-friocentro-com
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-05/feed/08-u-friocentro-com.jpg","","2026-12-13 11:15"
+"friocostaca.com: 61. The gap: link names.
+
+Give every link text that says where it goes. An icon alone needs an aria-label.
+
+carlosandmunoz.com/qa-review?live=u-friocostaca-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-friocostaca-com
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-05/feed/09-u-friocostaca-com.jpg","","2026-12-14 14:10"
+"friomania.com: 72. The gap: HSTS.
+
+Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http…
+
+carlosandmunoz.com/qa-review?live=u-friomania-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-friomania-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-05/feed/10-u-friomania-com.jpg","","2026-12-15 14:25"
+"friomaxsrl.com: 60. The gap: page titles.
+
+Give every page a unique title of about 60 characters: the page first, the site second.
+
+carlosandmunoz.com/qa-review?live=u-friomaxsrl-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-friomaxsrl-com
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-05/feed/11-u-friomaxsrl-com.jpg","","2026-12-16 16:10"
+"friopanama.com: 49. The gap: button names.
+
+Give every button text or an aria-label, so a screen reader can announce it.
+
+carlosandmunoz.com/qa-review?live=u-friopanama-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-friopanama-com
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-05/feed/12-u-friopanama-com.jpg","","2026-12-17 13:00"

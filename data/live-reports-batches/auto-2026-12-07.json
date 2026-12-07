@@ -1,0 +1,407 @@
+{
+ "batch": "auto-2026-12-07",
+ "at": "2026-12-07T00:21:38.827Z",
+ "posts": [
+  {
+   "id": "u-guampdn-com",
+   "host": "guampdn.com",
+   "title": [
+    "guampdn.com: {overall}.",
+    "*The gap: AI crawler access.*"
+   ],
+   "body": "Every internal link that was opened answered, and model-training crawlers are blocked by choice. But 3 AI answer or search crawlers are blocked.",
+   "action": "Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training crawlers.",
+   "tags": [
+    "GEO",
+    "AISearch",
+    "RobotsTxt"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-07T00:03:48.189Z",
+   "pages": 20,
+   "overall": 53,
+   "areas": {
+    "SEO": 55,
+    "GEO": 47,
+    "Analytics": 67,
+    "Security": 61,
+    "Accessibility": 28,
+    "Performance": 62
+   },
+   "fixLines": [
+    "// GEO-01: AI answer and search crawlers may read…",
+    "expect(await res.text()).not.toMatch(new RegExp(\"^user-agent:\\\\s*(?:OAI-SearchBot|ChatGP"
+   ],
+   "caseId": "GEO-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-guatemaladental-com",
+   "host": "guatemaladental.com",
+   "title": [
+    "guatemaladental.com: {overall}.",
+    "*The gap: HSTS.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.",
+   "action": "Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.",
+   "tags": [
+    "WebSecurity",
+    "HSTS",
+    "HTTPS"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-07T00:04:44.194Z",
+   "pages": 20,
+   "overall": 60,
+   "areas": {
+    "SEO": 48,
+    "GEO": 88,
+    "Analytics": 81,
+    "Security": 39,
+    "Accessibility": 52,
+    "Performance": 62
+   },
+   "fixLines": [
+    "// SEC-02: guatemaladental.com sets HSTS",
+    "expect(headers[\"strict-transport-security\"]).toBeTruthy();"
+   ],
+   "caseId": "SEC-02",
+   "status": "pending"
+  },
+  {
+   "id": "u-guernseysports-com",
+   "host": "guernseysports.com",
+   "title": [
+    "guernseysports.com: {overall}.",
+    "*The gap: alt text.*"
+   ],
+   "body": "Every internal link that was opened answered, and model-training crawlers are blocked by choice. But 437 images have no alt attribute.",
+   "action": "Describe what each image shows in its alt attribute, and use alt=\"\" on purely decorative ones.",
+   "tags": [
+    "Accessibility",
+    "A11y",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-07T00:05:53.100Z",
+   "pages": 20,
+   "overall": 59,
+   "areas": {
+    "SEO": 61,
+    "GEO": 47,
+    "Analytics": 100,
+    "Security": 77,
+    "Accessibility": 29,
+    "Performance": 46
+   },
+   "fixLines": [
+    "// A11Y-01: Images on guernseysports.com expose a…",
+    "await page.goto(BASE + \"/directory/\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "A11Y-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-guerrastribales-es",
+   "host": "guerrastribales.es",
+   "title": [
+    "guerrastribales.es: {overall}.",
+    "*The gap: form labels.*"
+   ],
+   "body": "Every external link that was checked answered, and AI answer and search crawlers may read the start page. But 2 form controls have no label.",
+   "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
+   "tags": [
+    "Accessibility",
+    "Forms",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-07T00:06:28.883Z",
+   "pages": 20,
+   "overall": 69,
+   "areas": {
+    "SEO": 53,
+    "GEO": 88,
+    "Analytics": 97,
+    "Security": 46,
+    "Accessibility": 53,
+    "Performance": 85
+   },
+   "fixLines": [
+    "// FM-01: Fields on…",
+    "await page.goto(BASE + \"/page/recovery\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "FM-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-gurk-elektrobau-de",
+   "host": "gurk-elektrobau.de",
+   "title": [
+    "gurk-elektrobau.de: {overall}.",
+    "*The gap: text contrast.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But elements must meet minimum color contrast ratio thresholds.",
+   "action": "Keep body text at a 4.5:1 contrast ratio or more against its background.",
+   "tags": [
+    "Accessibility",
+    "Contrast",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-07T00:08:34.681Z",
+   "pages": 20,
+   "overall": 77,
+   "areas": {
+    "SEO": 78,
+    "GEO": 77,
+    "Analytics": 97,
+    "Security": 54,
+    "Accessibility": 82,
+    "Performance": 80
+   },
+   "fixLines": [
+    "// A11Y-04: Text contrast and keyboard focus on…",
+    "await page.goto(BASE + path);",
+    "await page.evaluate(axe);"
+   ],
+   "caseId": "A11Y-04",
+   "status": "pending"
+  },
+  {
+   "id": "u-guyer-ch",
+   "host": "guyer.ch",
+   "title": [
+    "guyer.ch: {overall}.",
+    "*The gap: button names.*"
+   ],
+   "body": "Every external link that was checked answered, and model-training crawlers are blocked by choice. But buttons must have discernible text.",
+   "action": "Give every button text or an aria-label, so a screen reader can announce it.",
+   "tags": [
+    "Accessibility",
+    "A11y",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-07T00:09:37.564Z",
+   "pages": 20,
+   "overall": 63,
+   "areas": {
+    "SEO": 65,
+    "GEO": 55,
+    "Analytics": 89,
+    "Security": 61,
+    "Accessibility": 27,
+    "Performance": 85
+   },
+   "fixLines": [
+    "Give each icon button visible text or an aria-label."
+   ],
+   "caseId": "",
+   "status": "pending"
+  },
+  {
+   "id": "u-hachette-com-au",
+   "host": "hachette.com.au",
+   "title": [
+    "hachette.com.au: {overall}.",
+    "*The gap: form labels.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 47 form controls have no label.",
+   "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
+   "tags": [
+    "Accessibility",
+    "Forms",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-07T00:10:33.104Z",
+   "pages": 20,
+   "overall": 51,
+   "areas": {
+    "SEO": 71,
+    "GEO": 88,
+    "Analytics": 47,
+    "Security": 31,
+    "Accessibility": 44,
+    "Performance": 31
+   },
+   "fixLines": [
+    "// FM-01: Fields on…",
+    "await page.goto(BASE + \"/the-bookish-type\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "FM-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-haciendoviajes-com-ar",
+   "host": "haciendoviajes.com.ar",
+   "title": [
+    "haciendoviajes.com.ar: {overall}.",
+    "*The gap: HSTS.*"
+   ],
+   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But HSTS is not sent.",
+   "action": "Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.",
+   "tags": [
+    "WebSecurity",
+    "HSTS",
+    "HTTPS"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-07T00:11:20.778Z",
+   "pages": 20,
+   "overall": 19,
+   "areas": {
+    "SEO": 0,
+    "GEO": 77,
+    "Analytics": 48,
+    "Security": 0,
+    "Accessibility": 0,
+    "Performance": 0
+   },
+   "fixLines": [
+    "// SEC-02: www.haciendoviajes.com.ar sets HSTS",
+    "expect(headers[\"strict-transport-security\"]).toBeTruthy();"
+   ],
+   "caseId": "SEC-02",
+   "status": "pending"
+  },
+  {
+   "id": "u-halloweencostumes-com",
+   "host": "halloweencostumes.com",
+   "title": [
+    "halloweencostumes.com: {overall}.",
+    "*The gap: the sitemap host.*"
+   ],
+   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But 645 sitemap URLs point at another host or scheme.",
+   "action": "Serve sitemap.xml from the same host as the pages it lists, and name it in robots.txt.",
+   "tags": [
+    "SEO",
+    "Sitemap",
+    "RobotsTxt"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-07T00:15:35.383Z",
+   "pages": 20,
+   "overall": 72,
+   "areas": {
+    "SEO": 61,
+    "GEO": 77,
+    "Analytics": 86,
+    "Security": 61,
+    "Accessibility": 64,
+    "Performance": 85
+   },
+   "fixLines": [
+    "// SEO-03: A sitemap for…",
+    "expect(await res.text()).toMatch(/^sitemap:/im);"
+   ],
+   "caseId": "SEO-03",
+   "status": "pending"
+  },
+  {
+   "id": "u-hadawebshop-hu",
+   "host": "hadawebshop.hu",
+   "title": [
+    "hadawebshop.hu: {overall}.",
+    "*The gap: text contrast.*"
+   ],
+   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But elements must meet minimum color contrast ratio thresholds.",
+   "action": "Keep body text at a 4.5:1 contrast ratio or more against its background.",
+   "tags": [
+    "Accessibility",
+    "Contrast",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-07T00:16:20.303Z",
+   "pages": 20,
+   "overall": 45,
+   "areas": {
+    "SEO": 76,
+    "GEO": 80,
+    "Analytics": 0,
+    "Security": 46,
+    "Accessibility": 41,
+    "Performance": 17
+   },
+   "fixLines": [
+    "// A11Y-04: Text contrast and keyboard focus on…",
+    "await page.goto(BASE + path);",
+    "await page.evaluate(axe);"
+   ],
+   "caseId": "A11Y-04",
+   "status": "pending"
+  },
+  {
+   "id": "u-halfords-com",
+   "host": "halfords.com",
+   "title": [
+    "halfords.com: {overall}.",
+    "*The gap: form labels.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 36 form controls have no label.",
+   "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
+   "tags": [
+    "Accessibility",
+    "Forms",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-07T00:18:42.325Z",
+   "pages": 20,
+   "overall": 52,
+   "areas": {
+    "SEO": 64,
+    "GEO": 80,
+    "Analytics": 32,
+    "Security": 0,
+    "Accessibility": 55,
+    "Performance": 85
+   },
+   "fixLines": [
+    "// FM-01: Fields on…",
+    "await page.goto(BASE + \"/great-offers/deals-and-offers/\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "FM-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-handypayhaiti-com",
+   "host": "handypayhaiti.com",
+   "title": [
+    "handypayhaiti.com: {overall}.",
+    "*The gap: AI crawler access.*"
+   ],
+   "body": "Every internal link that was opened answered, and model-training crawlers are blocked by choice. But 1 AI answer or search crawler is blocked.",
+   "action": "Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training crawlers.",
+   "tags": [
+    "GEO",
+    "AISearch",
+    "RobotsTxt"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-07T00:19:04.043Z",
+   "pages": 20,
+   "overall": 59,
+   "areas": {
+    "SEO": 56,
+    "GEO": 58,
+    "Analytics": 62,
+    "Security": 46,
+    "Accessibility": 67,
+    "Performance": 69
+   },
+   "fixLines": [
+    "// GEO-01: AI answer and search crawlers may read…",
+    "expect(await res.text()).not.toMatch(new RegExp(\"^user-agent:\\\\s*(?:OAI-SearchBot|ChatGP"
+   ],
+   "caseId": "GEO-01",
+   "status": "pending"
+  }
+ ]
+}

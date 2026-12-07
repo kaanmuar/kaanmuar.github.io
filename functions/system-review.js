@@ -3,7 +3,9 @@
    own (jarvis-actions.js); what is left needs Carlos, so each problem names the fix.
    run({ fetch, token, now }) -> { problems: [{ job, why }], rows: [{ label, value }] }. A source GitHub will not
    show the app (a missing permission) becomes a row that says so, never a problem. */
+const liveReportsBatch = require('./live-reports-batch');
 const REPO = 'kaanmuar/kaanmuar.github.io';
+const LIVE_INDEX = 'https://carlosandmunoz.com/assets/live-reports/index.json';
 const DAY = 864e5;
 const STALE_PR_DAYS = 7;
 const MAX_LOGS = 5;
@@ -58,7 +60,7 @@ function causeOf(log) {
 	);
 	if (oversized)
 		return (
-			'the Pages artifact is over GitHub\'s 1 GiB cap (' +
+			"the Pages artifact is over GitHub's 1 GiB cap (" +
 			clip(oversized.replace(/^##\[(?:error|warning)\]/, ''), 120) +
 			'): keep carousel/loop/story/document on the batch GitHub Release (scripts/social-release.js), not Pages; re-running will not help (#4639 / #4643)'
 		);
@@ -90,10 +92,7 @@ function causeOf(log) {
 		find(/The job has exceeded the maximum execution time/i) ||
 		find(/Render cards, stories, and clips/i) ||
 		find(/social=\d{2,}/);
-	if (
-		liveStuck &&
-		/Render cards|auto-live|Live reports|social=\d+|cards=\d+/i.test(String(log || ''))
-	)
+	if (liveStuck && /Render cards|auto-live|Live reports|social=\d+|cards=\d+/i.test(String(log || '')))
 		return (
 			'Live Reports render timed out before commit (' +
 			clip(liveStuck, 100) +
@@ -259,8 +258,7 @@ async function run({ fetch, token, now, liveReportsState: stateOverride }) {
 	// Dependabot's update runs (event "dynamic") each carry their own name, so no later run ever replaces a failed one;
 	// its alert counts below stand for them. Live Reports (#4444): a 180m job timeout marks the run cancelled, not
 	// failed — still keep that newest cancelled run so the stuck cursor surfaces.
-	const liveReportsCancelled = (r) =>
-		r.conclusion === 'cancelled' && /live reports/i.test(String(r.name || ''));
+	const liveReportsCancelled = (r) => r.conclusion === 'cancelled' && /live reports/i.test(String(r.name || ''));
 	(runs.workflow_runs || []).forEach((r) => {
 		if (r.event === 'dynamic') return;
 		if (['cancelled', 'skipped'].includes(r.conclusion) && !liveReportsCancelled(r)) return;
@@ -278,7 +276,9 @@ async function run({ fetch, token, now, liveReportsState: stateOverride }) {
 			const job =
 				jobs.find((j) => j.conclusion === 'failure' || j.conclusion === 'timed_out') ||
 				(liveReportsCancelled(r) &&
-					jobs.find((j) => j.conclusion === 'cancelled' && String(j.name || '').toLowerCase() === 'publish')) ||
+					jobs.find(
+						(j) => j.conclusion === 'cancelled' && /^(publish|cards|social)$/i.test(String(j.name || '').trim())
+					)) ||
 				null;
 			if (job) {
 				const res = await fetch('https://api.github.com/repos/' + REPO + '/actions/jobs/' + job.id + '/logs', {
@@ -330,6 +330,44 @@ async function run({ fetch, token, now, liveReportsState: stateOverride }) {
 		problems.push(...slo.problems);
 		rows.push(slo.row);
 	}
+
+	// Public index age (#4723): catch a quiet site even when state.since still looks fresh.
+	try {
+		const res = await fetch(LIVE_INDEX, {
+			headers: { Accept: 'application/json', 'User-Agent': 'qa-lab-jarvis' },
+			signal: AbortSignal.timeout(10000),
+		});
+		if (res.ok) {
+			const index = await res.json();
+			const age = liveReportsBatch.indexAgeHours(index, now);
+			rows.push({
+				label: 'Live Reports index',
+				value:
+					(Number(index.count) || 0) +
+					' sites, generated ' +
+					(index.generatedAt || '?') +
+					' (' +
+					Math.round(age) +
+					'h ago)',
+			});
+			if (age > liveReportsBatch.INDEX_STALE_HOURS) {
+				problems.push({
+					job: 'Live Reports',
+					why:
+						'public index is ' +
+						Math.round(age) +
+						'h old at count ' +
+						(index.count || '?') +
+						': run ensureLiveReportsBatch / liveReportsScout (or dispatch auto-live-reports) so the daily batch lands (#4723)',
+				});
+			}
+		} else {
+			rows.push({ label: 'Live Reports index', value: 'answered ' + res.status });
+		}
+	} catch (error) {
+		rows.push({ label: 'Live Reports index', value: 'unread: ' + clip(error.message, 80) });
+	}
+
 	return { problems, rows };
 }
 
@@ -342,4 +380,5 @@ module.exports = {
 	run,
 	STALE_PR_DAYS,
 	LIVE_REPORTS_SINCE_LAG_DAYS,
+	LIVE_INDEX,
 };

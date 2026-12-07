@@ -14,7 +14,7 @@ import com.carlosandmunoz.jarvis.data.obj
 import com.carlosandmunoz.jarvis.data.objs
 import com.carlosandmunoz.jarvis.data.str
 
-/** Jarvis > Scouts (#4242): tool, engagement, field and trending scouts from snapshot external.scouts. */
+/** Jarvis > Scouts (#4242): engagement, tool, trending, field-sweep, hound, buffer-media, agency. */
 @Composable
 fun ScoutsScreen(s: UiState, vm: JarvisViewModel, modifier: Modifier = Modifier) {
     Column(modifier = modifier.fillMaxWidth()) {
@@ -47,6 +47,40 @@ fun ScoutsScreen(s: UiState, vm: JarvisViewModel, modifier: Modifier = Modifier)
 
         ExtSectionPanel("scouts-trending", "Trending", data.obj("trending"), "Trending scout idle.") { block ->
             ExtRowList(block.objs("rows"), "Trending drafts queue (#3814).")
+        }
+
+        ExtSectionPanel("scouts-field-sweep", "Field sweep", data.obj("field-sweep"), "Field sweep idle.") { block ->
+            block.str("summary")?.let { Muted(it) }
+            ExtRowList(block.objs("rows"), "Daily proposals for the social hub.")
+        }
+
+        ExtSectionPanel("scouts-hound", "Hound pack", data.obj("hound"), "Hound pack idle.") { block ->
+            block.str("summary")?.let { Muted(it) }
+            KpiPairs(listOf(
+                KpiData("Queued", fmt(block.num("queued"))),
+                KpiData("Updated", ago(block.str("at")) ?: "—"),
+            ))
+            ExtRowList(block.objs("rows"), "Inverse-funnel leads (#4581 / #4599).")
+        }
+
+        ExtSectionPanel("scouts-buffer-media", "Buffer media", data.obj("buffer-media"), "Buffer media scout idle.") { block ->
+            block.str("summary")?.let { Muted(it) }
+            ExtRowList(block.objs("rows"), "LinkedIn document / ledger media watch (#4681).")
+        }
+
+        ExtSectionPanel("scouts-promoter", "Promoter", data.obj("promoter"), "Promoter scout idle.") { block ->
+            block.str("summary")?.let { Muted(it) }
+            ExtRowList(block.objs("rows"), "Directories/galleries outreach targets (#4151).")
+        }
+
+        ExtSectionPanel("scouts-agency-prospect", "Agency prospect (learn)", data.obj("agency-prospect"), "Agency learn idle until ingest.") { block ->
+            block.str("summary")?.let { Muted(it) }
+            ExtRowList(block.objs("rows"), "Private Sheet growth (#4638 / #4641).")
+        }
+
+        ExtSectionPanel("scouts-live-reports", "Live Reports", data.obj("live-reports"), "Live Reports scout idle.") { block ->
+            block.str("summary")?.let { Muted(it) }
+            ExtRowList(block.objs("rows"), "Index + since + CI watch; catch-up dispatch (#4723).")
         }
 
         ExtSectionPanel("scouts-agency", "Agency prospects + buy-click", data.obj("agency"), "Agency scout idle until outreach sync.") { block ->

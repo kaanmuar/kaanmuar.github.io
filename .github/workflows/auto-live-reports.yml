@@ -332,16 +332,22 @@ jobs:
         if: steps.commit.outputs.pushed == '1'
         run: |
           BATCH="${{ steps.batch.outputs.batch }}"
-          # Flat names on the Release (scripts/social-release.js); Pages only keeps feed/ (#4643).
-          mapfile -t assets < <(node scripts/social-release.js files "$BATCH" | while IFS=$'\t' read -r file name; do
-            [ -f "$file" ] && printf '%s#%s\n' "$file" "$name"
-          done)
+          # Stage under flat basenames — gh release create uses basename as the asset name, so
+          # clip/<slug>.mp4 and loop/<slug>.mp4 would collide without this (#4728 / #4643).
+          STAGE=$(mktemp -d)
+          mapfile -t assets < <(node scripts/social-release.js stage "$BATCH" "$STAGE")
           if [ "${#assets[@]}" -eq 0 ]; then
             echo "No release assets for $BATCH."; exit 0
           fi
-          gh release create "$BATCH" "${assets[@]}" --target main --latest=false \
-            --title "Requested reviews $BATCH" \
-            --notes "Clips, LinkedIn PDFs, carousel stills, loops and stories for $BATCH. Buffer and open-social fetch these; Pages stays light (#4643)."
+          NOTES="Clips, LinkedIn PDFs, carousel stills, loops and stories for $BATCH. Buffer and open-social fetch these; Pages stays light (#4643)."
+          if gh release view "$BATCH" >/dev/null 2>&1; then
+            # Re-runs after a partial upload: replace existing assets instead of create (#4728).
+            gh release upload "$BATCH" "${assets[@]}" --clobber
+          else
+            gh release create "$BATCH" "${assets[@]}" --target main --latest=false \
+              --title "Requested reviews $BATCH" \
+              --notes "$NOTES"
+          fi
 
       - name: Wait for a hub rebuild or Pages deploy on main
         if: steps.commit.outputs.pushed == '1'
