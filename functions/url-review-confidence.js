@@ -55,6 +55,7 @@ const MAPPING = {
 		'sec-mta-sts',
 		'sec-tlsrpt',
 		'sec-caa',
+		'sec-dnssec',
 		'sec-bimi',
 		'a11y-alt',
 		'a11y-contrast',

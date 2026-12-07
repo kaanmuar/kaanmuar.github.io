@@ -27,6 +27,7 @@ const waterfall = require('./url-review-har');
 const pageGraph = require('./url-review-page-graph');
 const cyberPassive = require('./url-review-cyber-passive');
 const trustGrade = require('./url-review-trust-grade');
+const tlsGrade = require('./url-review-tls-grade');
 const confidence = require('./url-review-confidence');
 const consentProof = require('../js/qa-review-consent-proof.js');
 const contentGap = require('./url-review-content-gap');
@@ -4212,6 +4213,7 @@ function analyze(input) {
 			{ effort: 'minutes' }
 		);
 	}
+	tlsGrade.tlsGradeFindings(extras.tlsGrade, { hsts: hdr.hsts, altSvc: (face.rawHeaders || {}).altSvc }, add);
 	const sec = extras.securityTxt || null;
 	trustGrade.securityTxtFindings(sec, add);
 	if (sec) {
@@ -5512,6 +5514,7 @@ function fixKit(ctx) {
 		helmet: trustGrade.helmetSnippet(headers.filter((row) => row.missing).map((row) => row.name)),
 		dns: dnsRecords,
 		mtaSts,
+		tlsConfig: tlsGrade.tlsConfigSnippet(ctx.extras.tlsGrade, hdr.hsts),
 		libraries: libraryUpgrades,
 		privacyNotice,
 		imprint,
