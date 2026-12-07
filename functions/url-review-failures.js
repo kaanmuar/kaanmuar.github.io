@@ -1,5 +1,7 @@
 // Saved logs of failed and stopped URL reviews, and the daily diagnosis of each failure.
 
+const stagingGate = require('./url-review-staging-gate');
+
 const KEEP_DAYS = 90;
 const MAX_LINES = 1500;
 const LINE_CHARS = 400;
@@ -395,7 +397,7 @@ function failureRecord(input) {
 			...(run.staging === true ? { staging: true } : {}),
 		},
 		fixes: runningFixes(),
-		expireAt: new Date(ended + KEEP_DAYS * 86400000),
+		expireAt: new Date(ended + stagingGate.retainMs(run, KEEP_DAYS * 86400000)),
 	};
 	if (record.kind === 'failed') record.diagnosedAt = null;
 	if (run.source === 'sweep') {
