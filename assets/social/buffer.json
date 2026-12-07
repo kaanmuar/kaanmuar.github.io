@@ -23890,6 +23890,40 @@
     "checked": "2026-12-07T01:15:05.243Z"
    }
   ],
+  "auto-2026-12-07/01-u-harcourtdentalclinic-ie": [
+   {
+    "channel": "linkedin",
+    "profile": "linkedin (qalab-url-review)",
+    "id": "6b16a0231dc6df33c0574d88",
+    "at": "2026-12-08T13:22:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T12:01:32.281Z"
+   },
+   {
+    "channel": "tiktok",
+    "profile": "tiktok (qalaburlreview)",
+    "id": "6b169feaa9bc98d39db51dff",
+    "at": "2026-12-08T23:25:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T12:00:31.687Z"
+   },
+   {
+    "channel": "x",
+    "profile": "twitter (qalaburlreview)",
+    "id": "6b16a017525e89171c61ab1a",
+    "at": "2026-12-08T17:11:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T12:01:15.847Z"
+   },
+   {
+    "channel": "youtube",
+    "profile": "youtube (QA-lab URL Review)",
+    "at": "2026-12-08T22:18:00.000Z",
+    "result": "failed",
+    "error": "Buffer 200: [{\"message\":\"The operation was aborted due to timeout\",\"path\":[\"createPost\"],\"extensions\":{\"request\":{\"method\":\"POST\",\"body\":\"{\\\"query\\\":\\\"mutation($_createPost_input:CreatePostInput!){createPost(input:$_createPost_input){__typename ...on PostActionSuccess{post{id dueAt}}...on MutationError{message}",
+    "checked": "2026-12-07T12:00:45.698Z"
+   }
+  ],
   "auto-2026-12-07/02-u-guatemaladental-com": [
    {
     "channel": "linkedin",
@@ -23922,6 +23956,40 @@
     "at": "2026-12-07T23:28:00.000Z",
     "result": "queued",
     "checked": "2026-12-07T01:15:09.002Z"
+   }
+  ],
+  "auto-2026-12-07/02-u-harleystreetdentalstudio-com": [
+   {
+    "channel": "linkedin",
+    "profile": "linkedin (qalab-url-review)",
+    "id": "6b16a043fbe82883f882c165",
+    "at": "2026-12-08T14:46:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T12:02:10.614Z"
+   },
+   {
+    "channel": "tiktok",
+    "profile": "tiktok (qalaburlreview)",
+    "id": "6b16a02f8263a50bd96962c0",
+    "at": "2026-12-09T01:25:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T12:01:40.867Z"
+   },
+   {
+    "channel": "x",
+    "profile": "twitter (qalaburlreview)",
+    "id": "6b16a03e4d9e3a0d2184bd7d",
+    "at": "2026-12-08T22:24:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T12:01:56.841Z"
+   },
+   {
+    "channel": "youtube",
+    "profile": "youtube (QA-lab URL Review)",
+    "id": "6b16a034a9bc98d39db5795a",
+    "at": "2026-12-09T00:17:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T12:01:55.786Z"
    }
   ],
   "auto-2026-12-07/03-u-guernseysports-com": [
@@ -23958,6 +24026,40 @@
     "checked": "2026-12-07T01:15:12.632Z"
    }
   ],
+  "auto-2026-12-07/03-u-hartak-am": [
+   {
+    "channel": "linkedin",
+    "profile": "linkedin (qalab-url-review)",
+    "id": "6b16a04f5720d5019c23669e",
+    "at": "2026-12-08T15:29:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T12:02:22.947Z"
+   },
+   {
+    "channel": "tiktok",
+    "profile": "tiktok (qalaburlreview)",
+    "id": "6b16a045a9bc98d39db58ea8",
+    "at": "2026-12-09T02:26:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T12:02:11.728Z"
+   },
+   {
+    "channel": "x",
+    "profile": "twitter (qalaburlreview)",
+    "id": "6b16a04d8263a50bd969a9de",
+    "at": "2026-12-09T00:57:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T12:02:16.264Z"
+   },
+   {
+    "channel": "youtube",
+    "profile": "youtube (QA-lab URL Review)",
+    "id": "6b16a0475720d5019c2355fd",
+    "at": "2026-12-09T01:17:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T12:02:14.266Z"
+   }
+  ],
   "auto-2026-12-07/04-u-guerrastribales-es": [
    {
     "channel": "linkedin",
@@ -23990,6 +24092,40 @@
     "at": "2026-12-09T00:17:00.000Z",
     "result": "queued",
     "checked": "2026-12-07T01:15:15.743Z"
+   }
+  ],
+  "auto-2026-12-07/04-u-hartvannederland-nl": [
+   {
+    "channel": "linkedin",
+    "profile": "linkedin (qalab-url-review)",
+    "id": "6b16a057525e89171c61f4b1",
+    "at": "2026-12-09T15:26:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T12:02:31.603Z"
+   },
+   {
+    "channel": "tiktok",
+    "profile": "tiktok (qalaburlreview)",
+    "id": "6b16a0538263a50bd969b534",
+    "at": "2026-12-10T02:34:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T12:02:24.002Z"
+   },
+   {
+    "channel": "x",
+    "profile": "twitter (qalaburlreview)",
+    "id": "6b16a0568263a50bd969be88",
+    "at": "2026-12-10T01:07:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T12:02:29.047Z"
+   },
+   {
+    "channel": "youtube",
+    "profile": "youtube (QA-lab URL Review)",
+    "id": "6b16a054a9bc98d39db5b67f",
+    "at": "2026-12-10T01:28:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T12:02:27.951Z"
    }
   ],
   "auto-2026-12-07/05-u-gurk-elektrobau-de": [
@@ -24026,6 +24162,40 @@
     "checked": "2026-12-07T01:15:18.274Z"
    }
   ],
+  "auto-2026-12-07/05-u-haskovo-net": [
+   {
+    "channel": "linkedin",
+    "profile": "linkedin (qalab-url-review)",
+    "id": "6b16a05c8263a50bd969c573",
+    "at": "2026-12-08T14:46:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T12:02:36.261Z"
+   },
+   {
+    "channel": "tiktok",
+    "profile": "tiktok (qalaburlreview)",
+    "id": "6b16a0594d9e3a0d2184e9ae",
+    "at": "2026-12-09T01:25:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T12:02:32.383Z"
+   },
+   {
+    "channel": "x",
+    "profile": "twitter (qalaburlreview)",
+    "id": "6b16a05b5720d5019c2382b1",
+    "at": "2026-12-08T22:24:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T12:02:34.638Z"
+   },
+   {
+    "channel": "youtube",
+    "profile": "youtube (QA-lab URL Review)",
+    "id": "6b16a05afbe82883f882ff23",
+    "at": "2026-12-09T00:17:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T12:02:33.358Z"
+   }
+  ],
   "auto-2026-12-07/06-u-guyer-ch": [
    {
     "channel": "linkedin",
@@ -24058,6 +24228,40 @@
     "at": "2026-12-09T01:17:00.000Z",
     "result": "queued",
     "checked": "2026-12-07T01:15:21.143Z"
+   }
+  ],
+  "auto-2026-12-07/06-u-hassconsult-com": [
+   {
+    "channel": "linkedin",
+    "profile": "linkedin (qalab-url-review)",
+    "id": "6b16a060fbe82883f8830976",
+    "at": "2026-12-09T12:37:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T12:02:39.824Z"
+   },
+   {
+    "channel": "tiktok",
+    "profile": "tiktok (qalaburlreview)",
+    "id": "6b16a05d8263a50bd969c63b",
+    "at": "2026-12-09T22:35:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T12:02:37.101Z"
+   },
+   {
+    "channel": "x",
+    "profile": "twitter (qalaburlreview)",
+    "id": "6b16a05f4d9e3a0d2184ece1",
+    "at": "2026-12-09T14:41:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T12:02:38.711Z"
+   },
+   {
+    "channel": "youtube",
+    "profile": "youtube (QA-lab URL Review)",
+    "id": "6b16a05e8263a50bd969c730",
+    "at": "2026-12-09T21:29:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T12:02:37.995Z"
    }
   ],
   "auto-2026-12-07/07-u-hachette-com-au": [
@@ -24094,6 +24298,40 @@
     "checked": "2026-12-07T01:15:23.903Z"
    }
   ],
+  "auto-2026-12-07/07-u-hauptstadt-elektriker-de": [
+   {
+    "channel": "linkedin",
+    "profile": "linkedin (qalab-url-review)",
+    "id": "6b16a0638263a50bd969cb04",
+    "at": "2026-12-10T12:52:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T12:02:43.511Z"
+   },
+   {
+    "channel": "tiktok",
+    "profile": "tiktok (qalaburlreview)",
+    "id": "6b16a0614d9e3a0d2184ef7e",
+    "at": "2026-12-10T22:15:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T12:02:40.403Z"
+   },
+   {
+    "channel": "x",
+    "profile": "twitter (qalaburlreview)",
+    "id": "6b16a0625720d5019c238c48",
+    "at": "2026-12-10T14:49:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T12:02:42.352Z"
+   },
+   {
+    "channel": "youtube",
+    "profile": "youtube (QA-lab URL Review)",
+    "id": "6b16a0625720d5019c2389d8",
+    "at": "2026-12-10T21:12:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T12:02:41.591Z"
+   }
+  ],
   "auto-2026-12-07/08-u-haciendoviajes-com-ar": [
    {
     "channel": "linkedin",
@@ -24126,6 +24364,40 @@
     "at": "2026-12-09T21:29:00.000Z",
     "result": "queued",
     "checked": "2026-12-07T01:15:26.510Z"
+   }
+  ],
+  "auto-2026-12-07/08-u-hauptstadtklima-de": [
+   {
+    "channel": "linkedin",
+    "profile": "linkedin (qalab-url-review)",
+    "id": "6b16a0674d9e3a0d2184f45c",
+    "at": "2026-12-10T13:33:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T12:02:47.284Z"
+   },
+   {
+    "channel": "tiktok",
+    "profile": "tiktok (qalaburlreview)",
+    "id": "6b16a0658263a50bd969cca4",
+    "at": "2026-12-10T23:16:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T12:02:44.196Z"
+   },
+   {
+    "channel": "x",
+    "profile": "twitter (qalaburlreview)",
+    "id": "6b16a066fbe82883f8830f8a",
+    "at": "2026-12-10T17:25:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T12:02:46.244Z"
+   },
+   {
+    "channel": "youtube",
+    "profile": "youtube (QA-lab URL Review)",
+    "id": "6b16a0655720d5019c238f46",
+    "at": "2026-12-10T22:11:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T12:02:45.367Z"
    }
   ],
   "auto-2026-12-07/09-u-halloweencostumes-com": [
@@ -24162,6 +24434,40 @@
     "checked": "2026-12-07T01:15:28.658Z"
    }
   ],
+  "auto-2026-12-07/09-u-havergal-on-ca": [
+   {
+    "channel": "linkedin",
+    "profile": "linkedin (qalab-url-review)",
+    "id": "6b16a06bfbe82883f88317ae",
+    "at": "2026-12-11T13:43:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T12:02:50.773Z"
+   },
+   {
+    "channel": "tiktok",
+    "profile": "tiktok (qalaburlreview)",
+    "id": "6b16a0685720d5019c2392b5",
+    "at": "2026-12-11T23:21:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T12:02:47.985Z"
+   },
+   {
+    "channel": "x",
+    "profile": "twitter (qalaburlreview)",
+    "id": "6b16a06a4d9e3a0d2184f635",
+    "at": "2026-12-11T17:31:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T12:02:49.484Z"
+   },
+   {
+    "channel": "youtube",
+    "profile": "youtube (QA-lab URL Review)",
+    "id": "6b16a0695720d5019c23932a",
+    "at": "2026-12-11T22:43:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T12:02:48.753Z"
+   }
+  ],
   "auto-2026-12-07/10-u-hadawebshop-hu": [
    {
     "channel": "linkedin",
@@ -24194,6 +24500,40 @@
     "at": "2026-12-10T22:11:00.000Z",
     "result": "queued",
     "checked": "2026-12-07T01:15:31.046Z"
+   }
+  ],
+  "auto-2026-12-07/10-u-healthwave-ie": [
+   {
+    "channel": "linkedin",
+    "profile": "linkedin (qalab-url-review)",
+    "id": "6b16a06ea9bc98d39db5d3db",
+    "at": "2026-12-11T14:24:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T12:02:53.765Z"
+   },
+   {
+    "channel": "tiktok",
+    "profile": "tiktok (qalaburlreview)",
+    "id": "6b16a06c8263a50bd969d6ca",
+    "at": "2026-12-12T00:20:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T12:02:51.366Z"
+   },
+   {
+    "channel": "x",
+    "profile": "twitter (qalaburlreview)",
+    "id": "6b16a06d4d9e3a0d2184f8db",
+    "at": "2026-12-11T20:06:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T12:02:52.721Z"
+   },
+   {
+    "channel": "youtube",
+    "profile": "youtube (QA-lab URL Review)",
+    "id": "6b16a06c8263a50bd969d701",
+    "at": "2026-12-11T23:43:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T12:02:52.243Z"
    }
   ],
   "auto-2026-12-07/11-u-halfords-com": [
@@ -24230,6 +24570,40 @@
     "checked": "2026-12-07T01:15:33.451Z"
    }
   ],
+  "auto-2026-12-07/11-u-hayat-ba": [
+   {
+    "channel": "linkedin",
+    "profile": "linkedin (qalab-url-review)",
+    "id": "6b16a0714d9e3a0d2184fadd",
+    "at": "2026-12-08T15:29:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T12:02:57.601Z"
+   },
+   {
+    "channel": "tiktok",
+    "profile": "tiktok (qalaburlreview)",
+    "id": "6b16a06ffbe82883f88319cd",
+    "at": "2026-12-09T02:26:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T12:02:54.533Z"
+   },
+   {
+    "channel": "x",
+    "profile": "twitter (qalaburlreview)",
+    "id": "6b16a071a9bc98d39db5d526",
+    "at": "2026-12-09T00:57:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T12:02:56.540Z"
+   },
+   {
+    "channel": "youtube",
+    "profile": "youtube (QA-lab URL Review)",
+    "id": "6b16a0708263a50bd969d9aa",
+    "at": "2026-12-09T01:17:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T12:02:55.562Z"
+   }
+  ],
   "auto-2026-12-07/12-u-handypayhaiti-com": [
    {
     "channel": "linkedin",
@@ -24262,6 +24636,40 @@
     "at": "2026-12-11T22:43:00.000Z",
     "result": "queued",
     "checked": "2026-12-07T01:15:36.159Z"
+   }
+  ],
+  "auto-2026-12-07/12-u-hbs-edu": [
+   {
+    "channel": "linkedin",
+    "profile": "linkedin (qalab-url-review)",
+    "id": "6b16a075fbe82883f8831d1c",
+    "at": "2026-12-12T14:24:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T12:03:00.881Z"
+   },
+   {
+    "channel": "tiktok",
+    "profile": "tiktok (qalaburlreview)",
+    "id": "6b16a073525e89171c621c38",
+    "at": "2026-12-13T00:41:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T12:02:58.352Z"
+   },
+   {
+    "channel": "x",
+    "profile": "twitter (qalaburlreview)",
+    "id": "6b16a0748263a50bd969dd33",
+    "at": "2026-12-12T19:50:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T12:02:59.889Z"
+   },
+   {
+    "channel": "youtube",
+    "profile": "youtube (QA-lab URL Review)",
+    "id": "6b16a073fbe82883f8831bde",
+    "at": "2026-12-12T23:48:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T12:02:59.289Z"
    }
   ],
   "battle-vs-2026-11/01-vs-seo-scorecard": [
