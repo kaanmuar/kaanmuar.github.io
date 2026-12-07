@@ -1,0 +1,73 @@
+Text,Image URL,Tags,Posting Time
+"Impressions climb, clicks stay near zero.
+
+Search Console can show a healthy impression line while the blue link loses the click. Titles that match the page in the browser often fail in the SERP: truncated titles, vague meta descriptions, or a brand name that eats the offer.
+
+Apply this: Your site looks fine to you — the public URL often says something else. Drop a URL for a soft preview — no account needed.
+
+https://carlosandmunoz.com/qa-review.html?utm_source=facebook&utm_medium=social&utm_campaign=problem-seeds-2026-12b&utm_content=seed-02-gsc-clicks&utm_term=seo_meta
+
+#SEO #Automation #QA #QAlab","https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12b/feed/01-seed-02-gsc-clicks.jpg","","2026-12-11 17:10"
+"After the domain move, HTTP and HTTPS still fight.
+
+Migrations leave mixed content, www/non-www hops, and chains that burn crawl budget. Buyers hit an insecure interstitial; crawlers follow three redirects before the canonical finally answers.
+
+Apply this: Your site looks fine to you — the public URL often says something else. Drop a URL for a soft preview — no account needed.
+
+https://carlosandmunoz.com/qa-review.html?utm_source=facebook&utm_medium=social&utm_campaign=problem-seeds-2026-12b&utm_content=seed-07-tls-chains&utm_term=tls_redirects
+
+#HTTPS #CyberSecurity #QA #QAlab","https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12b/feed/02-seed-07-tls-chains.jpg","","2026-12-12 15:50"
+"Before a full cleanup, see the public page.
+
+Teams argue from screenshots and staging. A soft preview of the live URL shows what gauges and the top finding look like to anyone — no account, no commit to a cleanup plan yet.
+
+Lesson: Your site looks fine to you — the public URL often says something else. Drop a URL for a soft preview — no account needed.
+
+https://carlosandmunoz.com/qa-review.html?utm_source=facebook&utm_medium=social&utm_campaign=problem-seeds-2026-12b&utm_content=seed-10-soft-preview&utm_term=soft_preview
+
+#QA #JavaScript #URLReview #QAlab","https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12b/feed/03-seed-10-soft-preview.jpg","","2026-12-13 13:30"
+"AI agents in the IDE ship blind without a URL check.
+
+MCP wiring fails on auth scopes, schema drift, and tools that never see the deployed page. A preview_url step before merge catches what unit tests never load: the public HTML, headers and robots the agent just changed.
+
+Lesson: Your site looks fine to you — the public URL often says something else. Drop a URL for a soft preview — no account needed.
+
+https://carlosandmunoz.com/qa-review.html?utm_source=facebook&utm_medium=social&utm_campaign=problem-seeds-2026-12b&utm_content=seed-14-mcp-auth&utm_term=mcp
+
+#MCP #Automation #QA #QAlab","https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12b/feed/04-seed-14-mcp-auth.jpg","","2026-12-14 12:45"
+"New product page, one pre-launch pass.
+
+Launch day needs speed, SEO, headers and DNS checked together — not five tools and a spreadsheet. One public-page pass names what blocks ship versus what can wait a week.
+
+Lesson: Your site looks fine to you — the public URL often says something else. Drop a URL for a soft preview — no account needed.
+
+https://carlosandmunoz.com/qa-review.html?utm_source=facebook&utm_medium=social&utm_campaign=problem-seeds-2026-12b&utm_content=seed-15-full-stack&utm_term=full_stack
+
+#Launch #SoftwareTesting #QA #QAlab","https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12b/feed/05-seed-15-full-stack.jpg","","2026-12-15 14:55"
+"Password resets land in Promotions or spam.
+
+Transactional mail fails when the From domain, DKIM selector and DMARC policy disagree — often after a ESP change or a new subdomain for receipts. Users never see the reset; support tickets rise instead.
+
+The lesson for every team: Your site looks fine to you — the public URL often says something else. Drop a URL for a soft preview — no account needed.
+
+https://carlosandmunoz.com/qa-review.html?utm_source=facebook&utm_medium=social&utm_campaign=problem-seeds-2026-12b&utm_content=seed-18-txn-mail&utm_term=email_dns
+
+#Email #CyberSecurity #QA #QAlab","https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12b/feed/06-seed-18-txn-mail.jpg","","2026-12-16 12:15"
+"Chat and analytics ate the page score.
+
+Third-party tags often run before the hero paints. Chat widgets, pixels and tag managers stack on mobile until LCP and INP fall — then bounce gets blamed on “bad traffic.”
+
+Carry this forward: Your site looks fine to you — the public URL often says something else. Drop a URL for a soft preview — no account needed.
+
+https://carlosandmunoz.com/qa-review.html?utm_source=facebook&utm_medium=social&utm_campaign=problem-seeds-2026-12b&utm_content=seed-19-third-party&utm_term=perf
+
+#WebPerformance #DevOps #QA #QAlab","https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12b/feed/07-seed-19-third-party.jpg","","2026-12-17 13:55"
+"Keyboard and contrast keep failing audits.
+
+Most audit noise is predictable: icon buttons without names, low-contrast secondary CTAs, and forms that skip labels. Fixing those three closes a large share of WCAG fails before any overlay widget.
+
+Lesson: Your site looks fine to you — the public URL often says something else. Drop a URL for a soft preview — no account needed.
+
+https://carlosandmunoz.com/qa-review.html?utm_source=facebook&utm_medium=social&utm_campaign=problem-seeds-2026-12b&utm_content=seed-20-a11y-quick&utm_term=a11y
+
+#Accessibility #JavaScript #QA #QAlab","https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12b/feed/08-seed-20-a11y-quick.jpg","","2026-12-18 13:50"
