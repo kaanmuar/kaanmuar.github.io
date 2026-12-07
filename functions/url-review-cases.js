@@ -150,6 +150,14 @@ const AXE_KEYS = {
 const MAX_AXE = 10;
 const MAX_RETEST = 24;
 
+// Selector-sized axe findings use ax-{rule}--{locator}; cases still key the rule alone (#4708).
+function axeCaseKeys(findingKey) {
+	const key = String(findingKey || '');
+	if (!key.startsWith('ax-')) return [key];
+	const split = key.indexOf('--');
+	return split === -1 ? [key] : [key, key.slice(0, split)];
+}
+
 function worse(a, b) {
 	if (!a) return true;
 	const va = VERDICT_ORDER[a.verdict] || 0;
@@ -409,7 +417,9 @@ function refine(cases, options) {
 			const target = byId.get(ALIASES[id] || id);
 			if (target && fits(target, finding)) targets.add(target);
 		});
-		if (byKey.has(finding.key)) targets.add(byKey.get(finding.key));
+		axeCaseKeys(finding.key).forEach((key) => {
+			if (byKey.has(key)) targets.add(byKey.get(key));
+		});
 		if (!targets.size) {
 			if (open(finding.verdict)) orphans.push(finding);
 			return;
@@ -423,7 +433,9 @@ function refine(cases, options) {
 		if (!item.verdict || worse({ verdict: item.verdict, severity: item.severity || 'info' }, finding))
 			Object.assign(item, { verdict: finding.verdict, severity: finding.severity });
 		item.finding = finding.id;
-		const told = /^ax-/.test(finding.key || '') && (item.keys || []).indexOf(finding.key) !== -1;
+		const told =
+			/^ax-/.test(finding.key || '') &&
+			axeCaseKeys(finding.key).some((key) => (item.keys || []).indexOf(key) !== -1);
 		if (open(finding.verdict) && finding.evidence && !told && String(item.why || '').indexOf(finding.evidence) === -1)
 			item.why = sentence(item.why) + ' Seen on ' + host + ': ' + sentence(finding.evidence);
 	});

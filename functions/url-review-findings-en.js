@@ -1423,7 +1423,7 @@ const EN = {
 	'a11y.renderedPages_other': '{n} rendered pages',
 	'a11y.example': ', for example {list}',
 	'a11y.on': 'On {pages}.',
-	'ax.evidence': 'axe-core {version} found {elements} on {pages}{example}. Impact: {impact}.',
+	'ax.evidence': 'axe-core {version} found {elements}{locator} on {pages}{example}. Impact: {impact}.',
 	'ax.impact.critical': 'critical',
 	'ax.impact.serious': 'serious',
 	'ax.impact.moderate': 'moderate',
