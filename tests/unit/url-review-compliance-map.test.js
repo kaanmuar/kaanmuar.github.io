@@ -208,7 +208,13 @@ test("variant filters the same map to one framework and keeps the disclaimer", (
   const all = cmap.pack(rec).pack;
   assert.equal(all.variant, "all");
   assert.equal(all.controls.length, cmap.CONTROLS.length);
-  const cases = { nis2: "NIS2", gdpr: "GDPR", pci: "PCI DSS 4.0.1", insurance: "Cyber insurance" };
+  const cases = {
+    nis2: "NIS2",
+    gdpr: "GDPR",
+    pci: "PCI DSS 4.0.1",
+    insurance: "Cyber insurance",
+    artex: "ARTEX / FBI FLASH",
+  };
   Object.keys(cases).forEach((variant) => {
     const packed = cmap.pack(rec, { variant }).pack;
     assert.equal(packed.variant, variant);

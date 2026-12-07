@@ -7,7 +7,7 @@
 
 const customerMail = require('./url-review-customer-mail');
 
-const MAP_VERSION = '2026-12-07';
+const MAP_VERSION = '2026-12-08';
 const SCHEMA = 'qa-lab.control-map.v1';
 const LANGS = ['en', 'es', 'pt', 'de', 'fr', 'it'];
 const STATUSES = ['evidenced', 'gap', 'not_checked'];
@@ -32,7 +32,11 @@ const FAMILIES = {
 	cookies: { keys: ['sec-cookies'], feeds: [] },
 	consent: { keys: ['an-consent', 'an-privacy'], feeds: [] },
 	mail: { keys: ['sec-spf', 'sec-dkim', 'sec-dmarc', 'sec-mta-sts', 'sec-tlsrpt'], feeds: [] },
-	exposure: { keys: ['sec-exposed', 'sec-leak', 'sec-version'], feeds: [] },
+	exposure: { keys: ['sec-exposed', 'sec-leak', 'sec-version', 'sec-secrets'], feeds: [] },
+	secrets: { keys: ['sec-secrets'], feeds: [] },
+	subdomains: { keys: ['sec-subdomain'], feeds: ['CertSpotter CT'] },
+	corsRedirect: { keys: ['sec-cors', 'sec-open-redirect'], feeds: [] },
+	aiChat: { keys: ['talk-ai'], feeds: [] },
 	components: { keys: ['sec-libraries', 'sec-wordpress', 'sec-osv', 'sec-linked-risk'], feeds: ['OSV.dev'] },
 	kev: { keys: ['sec-kev'], feeds: ['CISA KEV'] },
 	reputation: {
@@ -63,9 +67,10 @@ const NIS2 = 'NIS2';
 const GDPR = 'GDPR';
 const PCI = 'PCI DSS 4.0.1';
 const INS = 'Cyber insurance';
+const ARTEX = 'ARTEX / FBI FLASH';
 
-// Evidence PDF views (#4796): one framework's rows from the same map. No variant means every control.
-const VARIANTS = { nis2: [NIS2], insurance: [INS], pci: [PCI], gdpr: [GDPR] };
+// Evidence PDF views (#4796, #4800): one framework's rows from the same map. No variant means every control.
+const VARIANTS = { nis2: [NIS2], insurance: [INS], pci: [PCI], gdpr: [GDPR], artex: [ARTEX] };
 
 const CONTROLS = [
 	{ id: 'nis2-21-2-a', framework: NIS2, ref: 'Art. 21(2)(a)', families: ['offsite'] },
@@ -107,6 +112,46 @@ const CONTROLS = [
 	{ id: 'ins-reputation', framework: INS, ref: 'Reputation', families: ['reputation'] },
 	{ id: 'ins-targeted', framework: INS, ref: 'Targeting', families: ['targeted'] },
 	{ id: 'ins-privacy', framework: INS, ref: 'Privacy', families: ['cookies', 'consent'], note: 'consentLaw' },
+	// FBI IC3 FLASH 261113 / ARTEX themes — pointers at existing perimeter checks only (#4800).
+	{
+		id: 'artex-periphery',
+		framework: ARTEX,
+		ref: 'Peripheral hosts',
+		families: ['subdomains', 'exposure', 'targeted'],
+		note: 'artexFlash',
+	},
+	{
+		id: 'artex-secrets',
+		framework: ARTEX,
+		ref: 'Public credentials',
+		families: ['secrets', 'exposure'],
+		note: 'artexFlash',
+	},
+	{
+		id: 'artex-web-edge',
+		framework: ARTEX,
+		ref: 'CORS / redirects',
+		families: ['corsRedirect'],
+		note: 'artexFlash',
+	},
+	{ id: 'artex-ai-bots', framework: ARTEX, ref: 'AI / chatbots', families: ['aiChat'], note: 'artexFlash' },
+	{ id: 'artex-transport', framework: ARTEX, ref: 'Public TLS', families: ['transport'], note: 'artexFlash' },
+	{ id: 'artex-scripts', framework: ARTEX, ref: 'Third-party scripts', families: ['scripts'], note: 'artexFlash' },
+	{
+		id: 'artex-reputation',
+		framework: ARTEX,
+		ref: 'Reputation signals',
+		families: ['reputation'],
+		note: 'artexFlash',
+	},
+	{ id: 'artex-identity', framework: ARTEX, ref: 'Cloud identity / MFA', families: ['mfa'], note: 'artexFlash' },
+	{
+		id: 'artex-internal',
+		framework: ARTEX,
+		ref: 'Internal / VPN / EDR',
+		families: ['offsite'],
+		note: 'artexFlash',
+	},
 ];
 
 // Our own short names, in the six URL Review languages: en, es, pt, de, fr, it.
@@ -343,6 +388,78 @@ const TOPIC = {
 		'Cookies et consentement au suivi',
 		'Cookie e consenso al tracciamento',
 	],
+	'artex-periphery': [
+		'Peripheral and partner-facing hosts',
+		'Hosts periféricos y de socios',
+		'Hosts periféricos e de parceiros',
+		'Periphere und partnerseitige Hosts',
+		'Hôtes périphériques et partenaires',
+		'Host periferici e dei partner',
+	],
+	'artex-secrets': [
+		'Credentials left on public pages',
+		'Credenciales dejadas en páginas públicas',
+		'Credenciais deixadas em páginas públicas',
+		'Zugangsdaten auf öffentlichen Seiten',
+		'Identifiants laissés sur des pages publiques',
+		'Credenziali lasciate su pagine pubbliche',
+	],
+	'artex-web-edge': [
+		'Open CORS and open redirects',
+		'CORS abierto y redirecciones abiertas',
+		'CORS aberto e redirecionamentos abertos',
+		'Offenes CORS und offene Weiterleitungen',
+		'CORS ouvert et redirections ouvertes',
+		'CORS aperto e redirect aperti',
+	],
+	'artex-ai-bots': [
+		'Public chatbot and AI endpoints',
+		'Chatbots y extremos de IA públicos',
+		'Chatbots e endpoints de IA públicos',
+		'Öffentliche Chatbots und KI-Endpunkte',
+		'Chatbots et points d’IA publics',
+		'Chatbot e endpoint IA pubblici',
+	],
+	'artex-transport': [
+		'Public TLS and HTTPS posture',
+		'Postura TLS y HTTPS pública',
+		'Postura TLS e HTTPS pública',
+		'Öffentliche TLS- und HTTPS-Lage',
+		'Posture TLS et HTTPS publique',
+		'Postura TLS e HTTPS pubblica',
+	],
+	'artex-scripts': [
+		'Third-party and payment scripts',
+		'Scripts de terceros y de pago',
+		'Scripts de terceiros e de pagamento',
+		'Drittanbieter- und Zahlungsskripte',
+		'Scripts tiers et de paiement',
+		'Script di terzi e di pagamento',
+	],
+	'artex-reputation': [
+		'Blocklists and compromise signals',
+		'Listas de bloqueo y señales de compromiso',
+		'Listas de bloqueio e sinais de comprometimento',
+		'Sperrlisten und Kompromittierungszeichen',
+		'Listes de blocage et signes de compromission',
+		'Blocklist e segnali di compromissione',
+	],
+	'artex-identity': [
+		'Cloud identity and MFA (not visible here)',
+		'Identidad en la nube y MFA (no visible aquí)',
+		'Identidade na nuvem e MFA (não visível aqui)',
+		'Cloud-Identität und MFA (hier nicht sichtbar)',
+		'Identité cloud et MFA (non visible ici)',
+		'Identità cloud e MFA (non visibile qui)',
+	],
+	'artex-internal': [
+		'Internal network, VPN and EDR (not visible here)',
+		'Red interna, VPN y EDR (no visible aquí)',
+		'Rede interna, VPN e EDR (não visível aqui)',
+		'Internes Netz, VPN und EDR (hier nicht sichtbar)',
+		'Réseau interne, VPN et EDR (non visible ici)',
+		'Rete interna, VPN ed EDR (non visibile qui)',
+	],
 };
 
 // What each family shows, and what it does not. Order: en, es, pt, de, fr, it.
@@ -471,6 +588,78 @@ const FAMILY_COPY = {
 			'Dateien außerhalb der geprüften Pfade, andere Hosts oder interne Freigaben.',
 			'Les fichiers hors des chemins testés, d’autres hôtes ni les partages internes.',
 			'File fuori dai percorsi verificati, altri host né condivisioni interne.',
+		],
+	},
+	secrets: {
+		shows: [
+			'Secret keys and tokens left in public pages and the scripts they load (payment, cloud, AI, chat, email, code hosting). The report names the type and where it was seen, never the secret.',
+			'Claves y tokens secretos dejados en páginas públicas y en los scripts que cargan (pago, nube, IA, chat, correo, hosting de código). El informe nombra el tipo y dónde se vio, nunca el secreto.',
+			'Chaves e tokens secretos deixados em páginas públicas e nos scripts que carregam (pagamento, nuvem, IA, chat, e-mail, alojamento de código). O relatório nomeia o tipo e onde foi visto, nunca o segredo.',
+			'Geheimschlüssel und Tokens in öffentlichen Seiten und den geladenen Skripten (Zahlung, Cloud, KI, Chat, E-Mail, Code-Hosting). Der Bericht nennt Typ und Fundort, nie das Geheimnis.',
+			'Clés et jetons secrets laissés dans les pages publiques et les scripts chargés (paiement, cloud, IA, chat, e-mail, hébergement de code). Le rapport nomme le type et l’endroit, jamais le secret.',
+			'Chiavi e token segreti lasciati in pagine pubbliche e negli script caricati (pagamenti, cloud, IA, chat, email, hosting del codice). Il report indica tipo e punto, mai il segreto.',
+		],
+		not: [
+			'Secrets only in private repos, CI variables, vaults or servers we cannot read.',
+			'Secretos solo en repos privados, variables de CI, bóvedas o servidores que no podemos leer.',
+			'Segredos só em repositórios privados, variáveis de CI, cofres ou servidores que não conseguimos ler.',
+			'Geheimnisse nur in privaten Repos, CI-Variablen, Tresoren oder Servern, die wir nicht lesen.',
+			'Les secrets seulement dans des dépôts privés, variables CI, coffres ou serveurs illisibles pour nous.',
+			'Segreti solo in repo privati, variabili CI, vault o server che non possiamo leggere.',
+		],
+	},
+	subdomains: {
+		shows: [
+			'Subdomains from public certificate logs and whether their DNS still points at a deleted or unclaimed service (for example old GitHub Pages, Heroku or S3).',
+			'Subdominios de registros públicos de certificados y si su DNS sigue apuntando a un servicio borrado o sin reclamar (p. ej. GitHub Pages, Heroku o S3 antiguos).',
+			'Subdomínios de registos públicos de certificados e se o DNS ainda aponta para um serviço apagado ou não reclamado (p. ex. GitHub Pages, Heroku ou S3 antigos).',
+			'Subdomains aus öffentlichen Zertifikatslogs und ob DNS noch auf einen gelöschten oder unbeanspruchten Dienst zeigt (z. B. altes GitHub Pages, Heroku oder S3).',
+			'Sous-domaines issus des journaux publics de certificats et si le DNS pointe encore vers un service supprimé ou non réclamé (ex. ancien GitHub Pages, Heroku ou S3).',
+			'Sottodomini dai log pubblici dei certificati e se il DNS punta ancora a un servizio eliminato o non rivendicato (es. vecchio GitHub Pages, Heroku o S3).',
+		],
+		not: [
+			'Private DNS, intranet names, or hosts never seen in Certificate Transparency.',
+			'DNS privado, nombres de intranet ni hosts que no aparezcan en Certificate Transparency.',
+			'DNS privado, nomes de intranet nem hosts nunca vistos no Certificate Transparency.',
+			'Privates DNS, Intranet-Namen oder Hosts, die nie in Certificate Transparency vorkommen.',
+			'Le DNS privé, les noms d’intranet ni les hôtes absents de Certificate Transparency.',
+			'DNS privato, nomi intranet né host mai visti in Certificate Transparency.',
+		],
+	},
+	corsRedirect: {
+		shows: [
+			'Owner-proven checks for open CORS that lets other sites read private responses, and for redirects that send visitors to a chosen address.',
+			'Comprobaciones con prueba de propiedad de CORS abierto que deja a otros sitios leer respuestas privadas, y de redirecciones que envían a una dirección elegida.',
+			'Verificações com prova de propriedade de CORS aberto que deixa outros sites ler respostas privadas, e de redirecionamentos que enviam para um endereço escolhido.',
+			'Eigentümergeprüfte Tests auf offenes CORS, das anderen Seiten private Antworten zeigt, und auf Weiterleitungen zu einer gewählten Adresse.',
+			'Contrôles avec preuve de propriété pour un CORS ouvert laissant d’autres sites lire des réponses privées, et des redirections vers une adresse choisie.',
+			'Controlli con prova di proprietà su CORS aperto che lascia altri siti leggere risposte private, e su redirect verso un indirizzo scelto.',
+		],
+		not: [
+			'Authenticated APIs we did not open, or redirect chains behind a login.',
+			'APIs autenticadas que no abrimos ni cadenas de redirección tras un inicio de sesión.',
+			'APIs autenticadas que não abrimos nem cadeias de redirecionamento atrás de login.',
+			'Authentifizierte APIs, die wir nicht geöffnet haben, oder Weiterleitungsketten hinter einem Login.',
+			'Les API authentifiées non ouvertes ni les chaînes de redirection derrière une connexion.',
+			'API autenticate non aperte né catene di redirect dietro login.',
+		],
+	},
+	aiChat: {
+		shows: [
+			'When ownership is proven, fixed chatbot probes: human handoff, repeat answers, policy refusals and prompt-injection resistance—without changing the live chat.',
+			'Con prueba de propiedad, sondeos fijos al chatbot: traspaso a humano, respuestas repetidas, rechazos de política y resistencia a inyección de prompts, sin cambiar el chat en vivo.',
+			'Com prova de propriedade, sondas fixas ao chatbot: passagem a humano, respostas repetidas, recusas de política e resistência a injeção de prompts, sem alterar o chat ao vivo.',
+			'Bei Eigentumsnachweis feste Chatbot-Sonden: Menschenübergabe, wiederholte Antworten, Richtlinienablehnung und Prompt-Injection-Widerstand—ohne den Live-Chat zu ändern.',
+			'Avec preuve de propriété, sondes chatbot fixes : transfert humain, réponses répétées, refus de politique et résistance à l’injection de prompts—sans modifier le chat en direct.',
+			'Con prova di proprietà, sonde chatbot fisse: passaggio a un umano, risposte ripetute, rifiuti di policy e resistenza all’injection di prompt—senza cambiare la chat live.',
+		],
+		not: [
+			'Whether an offensive AI agent (for example ARTEX) is attacking you, or the safety of private model deployments.',
+			'Si un agente de IA ofensivo (p. ej. ARTEX) le ataca, ni la seguridad de despliegues privados de modelos.',
+			'Se um agente de IA ofensivo (p. ex. ARTEX) o ataca, nem a segurança de implementações privadas de modelos.',
+			'Ob ein offensiver KI-Agent (z. B. ARTEX) Sie angreift oder wie sicher private Modell-Deployments sind.',
+			'Si un agent d’IA offensif (ex. ARTEX) vous attaque, ni la sécurité de déploiements privés de modèles.',
+			'Se un agente IA offensivo (es. ARTEX) vi attacca, né la sicurezza di deploy privati di modelli.',
 		],
 	},
 	components: {
@@ -620,6 +809,14 @@ const NOTE_COPY = {
 		'Les règles de consentement relèvent de l’ePrivacy et des bases légales du RGPD, pas de l’art. 32.',
 		'Le regole sul consenso derivano da ePrivacy e dalle basi giuridiche del GDPR, non dall’art. 32.',
 	],
+	artexFlash: [
+		'Mapped to themes in FBI IC3 FLASH 261113 (ARTEX). This pack does not detect ARTEX itself and is not a statement that you are protected from agentic attacks.',
+		'Relacionado con temas del FBI IC3 FLASH 261113 (ARTEX). Este paquete no detecta ARTEX ni afirma que esté protegido frente a ataques agénticos.',
+		'Ligado a temas do FBI IC3 FLASH 261113 (ARTEX). Este pacote não deteta ARTEX nem afirma que está protegido contra ataques agénticos.',
+		'An Themen aus FBI IC3 FLASH 261113 (ARTEX) angelehnt. Dieses Paket erkennt ARTEX nicht und besagt nicht, dass Sie vor agentischen Angriffen geschützt sind.',
+		'Aligné sur des thèmes du FBI IC3 FLASH 261113 (ARTEX). Ce dossier ne détecte pas ARTEX et n’affirme pas que vous êtes protégé contre des attaques agentiques.',
+		'Allineato a temi del FBI IC3 FLASH 261113 (ARTEX). Questo pacchetto non rileva ARTEX e non afferma che siate protetti da attacchi agentici.',
+	],
 };
 
 const LABEL = {
@@ -639,9 +836,9 @@ const LABEL = {
 		feeds: 'Feeds used',
 		view: 'View',
 		status: { evidenced: 'Evidenced', gap: 'Gap found', not_checked: 'Not checked' },
-		frameworks: { [INS]: 'Cyber insurance' },
+		frameworks: { [INS]: 'Cyber insurance', [ARTEX]: 'ARTEX / FBI FLASH' },
 		disclaimer:
-			'This is a dated, external, read-only review of public pages. It is not an audit, a certification or a statement of compliance with NIS2, GDPR, PCI DSS or any insurance policy. Control references are pointers for your assessor; the official texts govern. "Evidenced" only means the check saw the expected signal on the pages read at that time.',
+			'This is a dated, external, read-only review of public pages. It is not an audit, a certification or a statement of compliance with NIS2, GDPR, PCI DSS, any insurance policy, or FBI IC3 FLASH 261113 (ARTEX). Control references are pointers for your assessor; the official texts govern. "Evidenced" only means the check saw the expected signal on the pages read at that time. An ARTEX view maps perimeter checks to that advisory’s themes; it does not detect ARTEX or claim you are safe from agentic attacks.',
 	},
 	es: {
 		title: 'Mapa de controles para auditores y aseguradoras',
@@ -659,9 +856,9 @@ const LABEL = {
 		feeds: 'Fuentes usadas',
 		view: 'Vista',
 		status: { evidenced: 'Evidenciado', gap: 'Brecha', not_checked: 'No comprobado' },
-		frameworks: { [INS]: 'Ciberseguro' },
+		frameworks: { [INS]: 'Ciberseguro', [ARTEX]: 'ARTEX / FBI FLASH' },
 		disclaimer:
-			'Es una revisión fechada, externa y de solo lectura de páginas públicas. No es una auditoría, una certificación ni una declaración de cumplimiento de NIS2, el RGPD, PCI DSS ni de ninguna póliza de seguro. Las referencias de control orientan a su evaluador; rigen los textos oficiales. «Evidenciado» solo significa que la comprobación vio la señal esperada en las páginas leídas en ese momento.',
+			'Es una revisión fechada, externa y de solo lectura de páginas públicas. No es una auditoría, una certificación ni una declaración de cumplimiento de NIS2, el RGPD, PCI DSS, ninguna póliza de seguro ni el FBI IC3 FLASH 261113 (ARTEX). Las referencias de control orientan a su evaluador; rigen los textos oficiales. «Evidenciado» solo significa que la comprobación vio la señal esperada en las páginas leídas en ese momento. La vista ARTEX relaciona comprobaciones de perímetro con temas de ese aviso; no detecta ARTEX ni afirma protección frente a ataques agénticos.',
 	},
 	pt: {
 		title: 'Mapa de controlos para auditores e seguradoras',
@@ -678,9 +875,9 @@ const LABEL = {
 		feeds: 'Fontes usadas',
 		view: 'Vista',
 		status: { evidenced: 'Evidenciado', gap: 'Lacuna', not_checked: 'Não verificado' },
-		frameworks: { [INS]: 'Seguro cibernético' },
+		frameworks: { [INS]: 'Seguro cibernético', [ARTEX]: 'ARTEX / FBI FLASH' },
 		disclaimer:
-			'É uma revisão datada, externa e só de leitura de páginas públicas. Não é uma auditoria, uma certificação nem uma declaração de conformidade com a NIS2, o RGPD, o PCI DSS ou qualquer apólice de seguro. As referências de controlo orientam o seu avaliador; prevalecem os textos oficiais. «Evidenciado» significa apenas que a verificação viu o sinal esperado nas páginas lidas nesse momento.',
+			'É uma revisão datada, externa e só de leitura de páginas públicas. Não é uma auditoria, uma certificação nem uma declaração de conformidade com a NIS2, o RGPD, o PCI DSS, qualquer apólice de seguro ou o FBI IC3 FLASH 261113 (ARTEX). As referências de controlo orientam o seu avaliador; prevalecem os textos oficiais. «Evidenciado» significa apenas que a verificação viu o sinal esperado nas páginas lidas nesse momento. A vista ARTEX liga verificações de perímetro a temas desse aviso; não deteta ARTEX nem afirma proteção contra ataques agénticos.',
 	},
 	de: {
 		title: 'Kontrollzuordnung für Prüfer und Versicherer',
@@ -697,9 +894,9 @@ const LABEL = {
 		feeds: 'Genutzte Quellen',
 		view: 'Ansicht',
 		status: { evidenced: 'Belegt', gap: 'Lücke', not_checked: 'Nicht geprüft' },
-		frameworks: { [INS]: 'Cyberversicherung' },
+		frameworks: { [INS]: 'Cyberversicherung', [ARTEX]: 'ARTEX / FBI FLASH' },
 		disclaimer:
-			'Dies ist eine datierte, externe, nur lesende Prüfung öffentlicher Seiten. Sie ist kein Audit, keine Zertifizierung und keine Konformitätserklärung zu NIS2, DSGVO, PCI DSS oder einer Versicherungspolice. Kontrollverweise sind Hinweise für Ihre Prüfer; maßgeblich sind die offiziellen Texte. „Belegt“ heißt nur, dass die Prüfung das erwartete Signal auf den damals gelesenen Seiten gesehen hat.',
+			'Dies ist eine datierte, externe, nur lesende Prüfung öffentlicher Seiten. Sie ist kein Audit, keine Zertifizierung und keine Konformitätserklärung zu NIS2, DSGVO, PCI DSS, einer Versicherungspolice oder FBI IC3 FLASH 261113 (ARTEX). Kontrollverweise sind Hinweise für Ihre Prüfer; maßgeblich sind die offiziellen Texte. „Belegt“ heißt nur, dass die Prüfung das erwartete Signal auf den damals gelesenen Seiten gesehen hat. Die ARTEX-Ansicht ordnet Perimeter-Prüfungen Themen dieses Hinweises zu; sie erkennt ARTEX nicht und behauptet keinen Schutz vor agentischen Angriffen.',
 	},
 	fr: {
 		title: 'Correspondance des contrôles pour auditeurs et assureurs',
@@ -717,9 +914,9 @@ const LABEL = {
 		feeds: 'Sources utilisées',
 		view: 'Vue',
 		status: { evidenced: 'Constaté', gap: 'Écart', not_checked: 'Non vérifié' },
-		frameworks: { [INS]: 'Cyberassurance' },
+		frameworks: { [INS]: 'Cyberassurance', [ARTEX]: 'ARTEX / FBI FLASH' },
 		disclaimer:
-			'Il s’agit d’une analyse datée, externe et en lecture seule de pages publiques. Ce n’est ni un audit, ni une certification, ni une déclaration de conformité à NIS2, au RGPD, à PCI DSS ou à une police d’assurance. Les références de contrôle orientent votre évaluateur ; les textes officiels font foi. « Constaté » signifie seulement que la vérification a vu le signal attendu sur les pages lues à ce moment-là.',
+			'Il s’agit d’une analyse datée, externe et en lecture seule de pages publiques. Ce n’est ni un audit, ni une certification, ni une déclaration de conformité à NIS2, au RGPD, à PCI DSS, à une police d’assurance ou au FBI IC3 FLASH 261113 (ARTEX). Les références de contrôle orientent votre évaluateur ; les textes officiels font foi. « Constaté » signifie seulement que la vérification a vu le signal attendu sur les pages lues à ce moment-là. La vue ARTEX mappe des contrôles de périmètre aux thèmes de cet avis ; elle ne détecte pas ARTEX et n’affirme pas une protection contre des attaques agentiques.',
 	},
 	it: {
 		title: 'Mappa dei controlli per auditor e assicuratori',
@@ -737,9 +934,9 @@ const LABEL = {
 		feeds: 'Fonti usate',
 		view: 'Vista',
 		status: { evidenced: 'Comprovato', gap: 'Lacuna', not_checked: 'Non verificato' },
-		frameworks: { [INS]: 'Assicurazione cyber' },
+		frameworks: { [INS]: 'Assicurazione cyber', [ARTEX]: 'ARTEX / FBI FLASH' },
 		disclaimer:
-			'È una revisione datata, esterna e in sola lettura di pagine pubbliche. Non è un audit, una certificazione né una dichiarazione di conformità a NIS2, GDPR, PCI DSS o a una polizza assicurativa. I riferimenti ai controlli orientano il vostro valutatore; fanno fede i testi ufficiali. «Comprovato» significa solo che la verifica ha visto il segnale atteso nelle pagine lette in quel momento.',
+			'È una revisione datata, esterna e in sola lettura di pagine pubbliche. Non è un audit, una certificazione né una dichiarazione di conformità a NIS2, GDPR, PCI DSS, a una polizza assicurativa o al FBI IC3 FLASH 261113 (ARTEX). I riferimenti ai controlli orientano il vostro valutatore; fanno fede i testi ufficiali. «Comprovato» significa solo che la verifica ha visto il segnale atteso nelle pagine lette in quel momento. La vista ARTEX mappa controlli di perimetro ai temi di quell’avviso; non rileva ARTEX e non afferma protezione da attacchi agentici.',
 	},
 };
 
