@@ -49,7 +49,7 @@ const PROVIDERS = [
 	{
 		id: 'aws-s3',
 		name: 'Amazon S3',
-		target: /(^|\.)s3([.-][a-z0-9]+)*\.amazonaws\.com(\.cn)?$/,
+		target: /(?:^|\.)s3(?:[.-][a-z0-9]{1,20}){0,4}\.amazonaws\.com(?:\.cn)?$/,
 		nx: false,
 		body: /<Code>NoSuchBucket<\/Code>|The specified bucket does not exist/i,
 	},
@@ -95,13 +95,37 @@ function provider(target) {
 	return PROVIDERS.find((item) => item.target.test(host)) || null;
 }
 
+// The body of every double-quoted string of 1 to 2000 characters in a text, escapes kept as written. A scanner, not a
+// regex, so a long run of quotes and backslashes cannot backtrack (recheck, #3965).
+function* jsonStrings(text) {
+	const s = String(text || '');
+	let i = 0;
+	while (i < s.length) {
+		const open = s.indexOf('"', i);
+		if (open < 0) return;
+		let j = open + 1;
+		let closed = false;
+		while (j < s.length && j - open <= 2001) {
+			if (s[j] === '\\') j += 2;
+			else if (s[j] === '"') {
+				closed = true;
+				break;
+			} else j += 1;
+		}
+		if (closed) {
+			if (j > open + 1) yield s.slice(open + 1, j);
+			i = j + 1;
+		} else i = open + 1;
+	}
+}
+
 // Every host name under site in a CT reply (crt.sh name_value / common_name, CertSpotter dns_names). The reply is
 // read as text and every JSON string is tried, so a reply cut at the byte cap still gives the names before the cut.
 function namesFromCt(text, site) {
 	const out = new Set();
 	const tail = '.' + site;
-	for (const match of String(text || '').matchAll(/"((?:[^"\\]|\\.){1,2000})"/g)) {
-		let value = match[1];
+	for (const raw of jsonStrings(text)) {
+		let value = raw;
 		try {
 			value = JSON.parse('"' + value + '"');
 		} catch (error) {
