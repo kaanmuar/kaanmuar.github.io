@@ -1,0 +1,203 @@
+"use strict";
+
+const { test } = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const cmap = require("../../functions/url-review-compliance-map");
+const evidencePdf = require("../../functions/url-review-evidence-pdf");
+
+const TARGETED = {
+  checkedAt: "2026-11-19T12:00:00.000Z",
+  sourcesRead: ["CISA KEV", "OSV.dev", "Network DROP", "Feodo Tracker"],
+  sourcesSkipped: ["CertSpotter CT (Deep check)"],
+  kevHits: [],
+  items: []
+};
+
+function record(findings, extra) {
+  return Object.assign(
+    {
+      id: "abc123",
+      paid: true,
+      status: "complete",
+      lang: "en",
+      report: {
+        id: "abc123",
+        host: "shop.example.com",
+        finalUrl: "https://shop.example.com/",
+        fetchedAt: "2026-11-19T12:00:00.000Z",
+        targeted: JSON.parse(JSON.stringify(TARGETED)),
+        insights: { findings }
+      }
+    },
+    extra || {}
+  );
+}
+
+function control(packed, id) {
+  return packed.controls.find((row) => row.id === id);
+}
+
+const ALL_PASS = [
+  { key: "sec-hsts", verdict: "pass", severity: "info" },
+  { key: "sec-tls", verdict: "pass", severity: "info" },
+  { key: "sec-csp", verdict: "pass", severity: "info" },
+  { key: "sec-sri", verdict: "pass", severity: "info" },
+  { key: "sec-frame", verdict: "pass", severity: "info" },
+  { key: "sec-cookies", verdict: "pass", severity: "info" },
+  { key: "sec-spf", verdict: "pass", severity: "info" },
+  { key: "sec-dmarc", verdict: "pass", severity: "info" },
+  { key: "sec-exposed", verdict: "pass", severity: "info" },
+  { key: "sec-securitytxt", verdict: "pass", severity: "info" }
+];
+
+test("a free or stopped report gets no control pack", () => {
+  assert.equal(cmap.pack(record(ALL_PASS, { paid: false })).ok, false);
+  assert.equal(cmap.pack(record(ALL_PASS, { status: "stopped" })).ok, false);
+  assert.equal(cmap.pack(null).ok, false);
+});
+
+test("MFA and off-site controls are never evidenced, even when every check passes", () => {
+  const packed = cmap.pack(record(ALL_PASS)).pack;
+  ["ins-mfa", "nis2-21-2-j", "ins-backups", "ins-edr", "nis2-21-2-a", "gdpr-32-1-c"].forEach((id) => {
+    const row = control(packed, id);
+    assert.equal(row.status, "not_checked", id);
+    assert.equal(row.checkable, false, id);
+    assert.ok(row.notShown.length, id);
+  });
+  assert.match(control(packed, "ins-mfa").notShown.join(" "), /never reports it as evidenced/);
+});
+
+test("a failing HSTS finding is a gap on every transport control; passes are evidenced", () => {
+  const gap = cmap.pack(record([{ key: "sec-hsts", verdict: "fail", severity: "medium" }])).pack;
+  ["nis2-21-2-h", "gdpr-32-1-a", "pci-4-2-1", "ins-encryption"].forEach((id) => {
+    assert.equal(control(gap, id).status, "gap", id);
+    assert.deepEqual(control(gap, id).findings, [{ key: "sec-hsts", verdict: "fail", severity: "medium" }]);
+  });
+  const ok = cmap.pack(record(ALL_PASS)).pack;
+  assert.equal(control(ok, "pci-4-2-1").status, "evidenced");
+});
+
+test("a review with no matching finding and no feed leaves checkable controls not checked", () => {
+  const rec = record([]);
+  delete rec.report.targeted;
+  const packed = cmap.pack(rec).pack;
+  packed.controls.forEach((row) => assert.equal(row.status, "not_checked", row.id));
+  assert.deepEqual(packed.feeds, []);
+});
+
+test("a read KEV feed with no hit is evidenced with its date; a KEV hit is a gap listing the CVE", () => {
+  const clean = cmap.pack(record([])).pack;
+  const patching = control(clean, "ins-patching");
+  assert.equal(patching.status, "evidenced");
+  assert.deepEqual(
+    patching.feeds.map((f) => f.name),
+    ["OSV.dev", "CISA KEV"]
+  );
+  assert.equal(patching.feeds[1].checkedAt, "2026-11-19T12:00:00.000Z");
+
+  const hit = record([{ key: "sec-kev", verdict: "fail", severity: "critical" }]);
+  hit.report.targeted.kevHits = [{ cve: "CVE-2024-9999", software: "jquery", added: "2026-01-15" }];
+  const packed = cmap.pack(hit).pack;
+  assert.equal(control(packed, "ins-patching").status, "gap");
+  const kev = packed.feeds.find((f) => f.name === "CISA KEV");
+  assert.deepEqual(kev.entries, [{ cve: "CVE-2024-9999", added: "2026-01-15" }]);
+});
+
+test("feeds come only from sourcesRead, never invented", () => {
+  const rec = record([]);
+  rec.report.targeted.sourcesRead = ["CISA KEV"];
+  const names = cmap.pack(rec).pack.feeds.map((f) => f.name);
+  assert.deepEqual(names, ["CISA KEV"]);
+});
+
+test("family keys match by exact key or dash suffix only", () => {
+  assert.equal(cmap.keyInFamily("sec-exposed-git", "exposure"), true);
+  assert.equal(cmap.keyInFamily("sec-tls-chain", "transport"), true);
+  assert.equal(cmap.keyInFamily("sec-tlsrpt", "transport"), false);
+  assert.equal(cmap.keyInFamily("sec-csp-bypass", "scripts"), true);
+});
+
+test("every family key is a finding key URL Review really produces", () => {
+  const dir = path.join(__dirname, "../../functions");
+  const src = fs
+    .readdirSync(dir)
+    .filter((f) => /^url-review-.*\.js$/.test(f) && f !== "url-review-compliance-map.js")
+    .map((f) => fs.readFileSync(path.join(dir, f), "utf8"))
+    .join("\n");
+  Object.keys(cmap.FAMILIES).forEach((family) => {
+    cmap.FAMILIES[family].keys.forEach((key) => {
+      assert.ok(src.includes("'" + key), family + ": " + key);
+    });
+  });
+});
+
+test("every control has its own short name, and every family says what it does not show, in six languages", () => {
+  cmap.CONTROLS.forEach((c) => {
+    assert.equal(cmap.TOPIC[c.id].length, 6, c.id);
+    cmap.TOPIC[c.id].forEach((t) => assert.ok(t, c.id));
+    c.families.forEach((f) => assert.ok(cmap.FAMILIES[f], c.id + " → " + f));
+    if (c.note) assert.equal(cmap.NOTE_COPY[c.note].length, 6, c.note);
+  });
+  Object.keys(cmap.FAMILIES).forEach((f) => {
+    const copy = cmap.FAMILY_COPY[f];
+    assert.equal(copy.not.length, 6, f);
+    copy.not.forEach((t) => assert.ok(t, f));
+    if (cmap.FAMILIES[f].checkable !== false) copy.shows.forEach((t) => assert.ok(t, f));
+  });
+  cmap.LANGS.forEach((lang) => {
+    const packed = cmap.pack(record(ALL_PASS, { lang })).pack;
+    assert.equal(packed.lang, lang);
+    assert.ok(packed.disclaimer.length > 80, lang);
+    if (lang !== "en") assert.notEqual(packed.disclaimer, cmap.LABEL.en.disclaimer, lang);
+  });
+});
+
+test("the English copy never claims compliance or certification outside the disclaimer", () => {
+  const en = [];
+  Object.values(cmap.TOPIC).forEach((list) => en.push(list[0]));
+  Object.values(cmap.FAMILY_COPY).forEach((c) => en.push(c.shows[0], c.not[0]));
+  Object.values(cmap.NOTE_COPY).forEach((list) => en.push(list[0]));
+  en.forEach((line) => assert.doesNotMatch(line, /complian|complies|certified|certification|guarantee/i, line));
+  assert.match(cmap.LABEL.en.disclaimer, /not an audit, a certification or a statement of compliance/);
+});
+
+test("the pack names the URL, UTC review time, tool and map version, and a disclaimer", () => {
+  const packed = cmap.pack(record(ALL_PASS), { toolVersion: "rev-42", now: "2026-12-06T10:00:00Z" }).pack;
+  assert.equal(packed.schema, "qa-lab.control-map.v1");
+  assert.equal(packed.reviewedUrl, "https://shop.example.com/");
+  assert.equal(packed.reviewedAt, "2026-11-19T12:00:00.000Z");
+  assert.equal(packed.generatedAt, "2026-12-06T10:00:00.000Z");
+  assert.deepEqual(packed.tool, { name: "QA-lab URL Review", version: "rev-42" });
+  assert.equal(packed.mapVersion, cmap.MAP_VERSION);
+  assert.equal(packed.controls.length, cmap.CONTROLS.length);
+  const sum = packed.summary.evidenced + packed.summary.gap + packed.summary.not_checked;
+  assert.equal(sum, packed.controls.length);
+});
+
+test("the HTML section escapes values and starts on a new page", () => {
+  const rec = record(ALL_PASS);
+  rec.report.finalUrl = "https://shop.example.com/<script>";
+  const out = cmap.html(cmap.pack(rec).pack);
+  assert.ok(out.includes('class="cmap"'));
+  assert.ok(!out.includes("<script>"));
+  assert.ok(out.includes("&lt;script&gt;"));
+  assert.match(cmap.STYLE, /break-before:page/);
+});
+
+test("the paid evidence PDF and its JSON manifest carry the control mapping", () => {
+  const rec = record([
+    { key: "sec-kev", area: "Security", verdict: "fail", severity: "critical", title: "KEV", evidence: "CVE" },
+    { key: "sec-hsts", area: "Security", verdict: "fail", severity: "medium", title: "HSTS", evidence: "missing" }
+  ]);
+  rec.report.targeted.kevHits = [{ cve: "CVE-2024-9999", software: "jquery", added: "2026-01-15" }];
+  const built = evidencePdf.page(rec, { lang: "de", toolVersion: "rev-42" });
+  assert.ok(built.html.includes('class="cmap"'));
+  assert.ok(built.html.includes("Kontrollzuordnung"));
+  const out = evidencePdf.manifest(rec, { lang: "de", toolVersion: "rev-42" });
+  assert.equal(out.ok, true);
+  assert.equal(out.pack.controls.schema, "qa-lab.control-map.v1");
+  assert.equal(out.pack.controls.tool.version, "rev-42");
+  assert.equal(out.pack.integrity.htmlSha256, evidencePdf.hashBytes(built.html));
+});

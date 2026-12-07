@@ -3520,7 +3520,7 @@ test('functions/.env.example or functions/secrets.js lists every key the functio
 	const dir = path.join(__dirname, '../../functions');
 	const listed = new Set(fs.readFileSync(path.join(dir, '.env.example'), 'utf8').match(/^[A-Z0-9_]+(?==)/gm));
 	const secrets = new Set(require('../../functions/secrets').ALL);
-	const runtime = new Set(['GCLOUD_PROJECT', 'GCP_PROJECT']);
+	const runtime = new Set(['GCLOUD_PROJECT', 'GCP_PROJECT', 'K_REVISION']);
 	const read = new Set();
 	fs.readdirSync(dir)
 		.filter((name) => name.endsWith('.js'))

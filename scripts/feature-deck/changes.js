@@ -19,6 +19,16 @@
 
 const CHANGES = [
 	{
+		date: '2026-12-06',
+		items: [
+			{
+				face: 'export',
+				t: 'Control map for auditors and insurers',
+				d: 'The paid evidence PDF and JSON pack now add a page that points NIS2, GDPR, PCI DSS and common cyber-insurance questions at the checks we ran: what each check shows, what it cannot show, and the sources and dates used. It never claims compliance, and MFA is always marked as not checkable.',
+			},
+		],
+	},
+	{
 		date: '2026-12-05',
 		items: [
 			{
