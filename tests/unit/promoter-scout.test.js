@@ -1,3 +1,5 @@
+const fs = require('fs');
+const path = require('path');
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const scout = require('../../scripts/promoter-scout');
@@ -110,4 +112,18 @@ test('ops-schedule lists the weekly promoter scout job', () => {
 	const job = ops.JOBS.find((j) => j.job === 'promoter-scout.yml');
 	assert.ok(job);
 	assert.match(job.what, /#4151/);
+});
+
+test('promoter workflow wires learn + Firestore (#4714)', () => {
+	const flow = fs.readFileSync(path.join(__dirname, '../../.github/workflows/promoter-scout.yml'), 'utf8');
+	assert.match(flow, /FIREBASE_SERVICE_ACCOUNT/);
+	assert.match(flow, /scripts\/scout-learn\/promoter\.json/);
+	assert.match(flow, /promoter\.json/);
+});
+
+test('promoter analyze is registered in scout-learn', () => {
+	const Learn = require('../../functions/scout-learn');
+	assert.ok(Learn.SCOUTS.includes('promoter'));
+	const a = Learn.analyze('promoter', { candidates: 2, reachable: 1, discovered: 1 }, Learn.emptyState('promoter'), Date.parse('2026-11-22T18:00:00Z'));
+	assert.ok(a.exceptions.some((e) => e.id === 'human-gate-promoter'));
 });

@@ -6131,6 +6131,12 @@
 					data.manifestFilename || 'qa-lab-attack-evidence.json'
 				);
 			}
+			if (data.sarif && typeof data.sarif === 'object') {
+				triggerDownload(
+					new Blob([JSON.stringify(data.sarif, null, 2)], { type: 'application/sarif+json' }),
+					data.sarifFilename || 'qa-lab-attack-evidence.sarif.json'
+				);
+			}
 			setStatus(rc.t('evidencePdfDone'), false);
 			if (window.SiteAnalytics) SiteAnalytics.trackEvent('qa_review_evidence_pdf', 'URL Review', 'pdf');
 		} catch (error) {
