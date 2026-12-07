@@ -17,6 +17,7 @@ const { say } = require('./url-review-findings-en');
 // is picked by the finding's severity, then by its verdict.
 const DEDUCT = {
 	'sec-backdoored': 60,
+	'sec-secrets': { critical: 40, high: 25 },
 	'sec-http': { fail: 20, risk: 5 },
 	'sec-hsts': { fail: 20, risk: 5 },
 	'sec-tls-protocol': 20,

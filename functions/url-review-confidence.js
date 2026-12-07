@@ -37,6 +37,7 @@ const MAPPING = {
 		'sec-kev',
 		'sec-osv',
 		'sec-libraries',
+		'sec-secrets',
 		'sec-version',
 		'sec-wordpress',
 		'sec-seo-spam',

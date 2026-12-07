@@ -27,6 +27,7 @@ const actMap = require('./url-review-act-map');
 const waterfall = require('./url-review-har');
 const pageGraph = require('./url-review-page-graph');
 const cyberPassive = require('./url-review-cyber-passive');
+const secretScan = require('./url-review-secrets');
 const trustGrade = require('./url-review-trust-grade');
 const tlsGrade = require('./url-review-tls-grade');
 const confidence = require('./url-review-confidence');
@@ -4144,6 +4145,7 @@ function analyze(input) {
 			{ count: noSri.length, effort: 'minutes' }
 		);
 	cyberPassive.findings({ csp: [hdr.csp, hdr.metaCsp], read }, add);
+	const secrets = secretScan.findings({ read, browsed }, add);
 	const mixed = read.filter((page) => (page.inspect.signals && page.inspect.signals.mixed) > 0);
 	if (mixed.length)
 		add(
@@ -4390,7 +4392,7 @@ function analyze(input) {
 	hackSigns.findings(extras.hackSigns, add);
 	targeted.addFindings(extras.targeted, add);
 	(input.alerts || [])
-		.filter((alert) => alert.level === 'Leak')
+		.filter((alert) => alert.level === 'Leak' && !secrets.leaks.some((hit) => hit.type === alert.secret))
 		.forEach((alert, index) => {
 			add('Security', 'fail', 'critical', 'sec-leak-' + index, alert.title, alert.detail, say('sec-leak.fix'), {
 				effort: 'hours',
