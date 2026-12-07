@@ -30,6 +30,7 @@ const actMap = require('./url-review-act-map');
 const waterfall = require('./url-review-har');
 const pageGraph = require('./url-review-page-graph');
 const cyberPassive = require('./url-review-cyber-passive');
+const paymentScripts = require('./url-review-payment-scripts');
 const secretScan = require('./url-review-secrets');
 const trustGrade = require('./url-review-trust-grade');
 const tlsGrade = require('./url-review-tls-grade');
@@ -4150,6 +4151,7 @@ function analyze(input) {
 			{ count: noSri.length, effort: 'minutes' }
 		);
 	cyberPassive.findings({ csp: [hdr.csp, hdr.metaCsp], read }, add);
+	paymentScripts.findings(extras.paymentScripts, add);
 	const secrets = secretScan.findings({ read, browsed }, add);
 	const mixed = read.filter((page) => (page.inspect.signals && page.inspect.signals.mixed) > 0);
 	if (mixed.length)

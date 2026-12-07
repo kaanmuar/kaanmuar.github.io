@@ -7,7 +7,7 @@
 
 const customerMail = require('./url-review-customer-mail');
 
-const MAP_VERSION = '2026-12-06';
+const MAP_VERSION = '2026-12-07';
 const SCHEMA = 'qa-lab.control-map.v1';
 const LANGS = ['en', 'es', 'pt', 'de', 'fr', 'it'];
 const STATUSES = ['evidenced', 'gap', 'not_checked'];
@@ -28,7 +28,7 @@ const FAMILIES = {
 		],
 		feeds: [],
 	},
-	scripts: { keys: ['sec-csp', 'sec-sri', 'sec-linked-script'], feeds: [] },
+	scripts: { keys: ['sec-csp', 'sec-sri', 'sec-linked-script', 'sec-payment-scripts'], feeds: [] },
 	cookies: { keys: ['sec-cookies'], feeds: [] },
 	consent: { keys: ['an-consent', 'an-privacy'], feeds: [] },
 	mail: { keys: ['sec-spf', 'sec-dkim', 'sec-dmarc', 'sec-mta-sts', 'sec-tlsrpt'], feeds: [] },
