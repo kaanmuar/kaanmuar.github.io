@@ -77,7 +77,13 @@ test.describe('the sealed hand-off to the browser', () => {
 		assert.equal(access.open(sealed, 'https://other.example.com', KEY, now), null);
 		assert.equal(access.open(sealed, ORIGIN, 'another-key', now), null);
 		assert.equal(access.open(sealed, ORIGIN, KEY, now + access.TTL_MS + 1), null);
-		const flipped = sealed.slice(0, -2) + (sealed.endsWith('A') ? 'B' : 'A') + sealed.slice(-1);
+		// Flip a mid-token base64url char until the string actually changes (edge chars can be no-ops).
+		let flipped = sealed;
+		for (let i = Math.floor(sealed.length / 2); i < sealed.length && flipped === sealed; i++) {
+			const ch = sealed[i] === 'A' ? 'B' : 'A';
+			flipped = sealed.slice(0, i) + ch + sealed.slice(i + 1);
+		}
+		assert.notEqual(flipped, sealed);
 		assert.equal(access.open(flipped, ORIGIN, KEY, now), null);
 	});
 
