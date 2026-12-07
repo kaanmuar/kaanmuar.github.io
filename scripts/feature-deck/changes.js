@@ -23,6 +23,11 @@ const CHANGES = [
 		eg: 'Owner-proven sites get deeper security probes; everyone gets TLS, leaked-key, subdomain and control-map checks.',
 		items: [
 			{
+				face: 'export',
+				t: 'ARTEX / FBI FLASH evidence view',
+				d: 'The paid evidence download can focus on themes from the FBI’s ARTEX advisory: peripheral hosts, public credentials, CORS and redirects, chatbots, TLS and scripts. It maps checks we already run, says what we cannot see inside your network, and never claims you are certified or safe from agentic attacks.',
+			},
+			{
 				face: 'ai',
 				t: 'Chatbot safety checks when you prove ownership',
 				d: 'When you prove you own the site, a review runs a fixed set of chatbot probes—human handoff, repeat answers, policy refusals and prompt-injection resistance—and reports which ones the bot failed, without changing the live chat.',
