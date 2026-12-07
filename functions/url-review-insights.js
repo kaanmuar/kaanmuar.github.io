@@ -29,7 +29,7 @@ const cyberPassive = require('./url-review-cyber-passive');
 const secretScan = require('./url-review-secrets');
 const trustGrade = require('./url-review-trust-grade');
 const confidence = require('./url-review-confidence');
-const consentProof = require('../js/qa-review-consent-proof.js');
+const consentProof = require('./qa-review-consent-proof');
 const contentGap = require('./url-review-content-gap');
 const outcomes = require('./url-review-outcomes');
 

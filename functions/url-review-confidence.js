@@ -14,7 +14,8 @@ const crypto = require('crypto');
 
 const TIERS = ['confirmed', 'likely', 'heuristic'];
 const DEFAULT_TIER = 'heuristic';
-const FEEDBACK_TYPES = ['false_positive', 'wont_fix', 'helpful'];
+const FEEDBACK_TYPES = ['false_positive', 'wont_fix', 'helpful', 'mute'];
+const DOMAIN_SCOPED_TYPES = ['mute', 'wont_fix'];
 
 // Rule key families. The longest family that matches the whole key, or the key up to a '-' boundary, wins, so
 // 'sec-exposed-locked' (likely) beats 'sec-exposed' (confirmed) and 'sec-leak-3' falls under 'sec-leak'.
@@ -162,6 +163,18 @@ function readFeedback(body) {
 	return { ruleId, feedbackType: type };
 }
 
+function isDomainScoped(type) {
+	return DOMAIN_SCOPED_TYPES.indexOf(type) !== -1;
+}
+
+/** Hash of the signed-in owner; never stored in plain text. */
+function ownerHash(email) {
+	const bare = String(email || '')
+		.trim()
+		.toLowerCase();
+	return bare ? crypto.createHash('sha256').update('url-review-feedback-owner:' + bare).digest('hex').slice(0, 32) : '';
+}
+
 /** One vote per review and rule, so a changed mind replaces the earlier vote instead of adding a second. */
 function docIdFor(reviewId, ruleId) {
 	return crypto
@@ -171,9 +184,39 @@ function docIdFor(reviewId, ruleId) {
 		.slice(0, 40);
 }
 
+/** Mute and won't-fix persist per owner, rule and site (domain_hash on the row). */
+function docIdForDomain(ruleId, host, email) {
+	const domain = domainHash(host);
+	const owner = ownerHash(email);
+	if (!domain || !owner || !ruleId) return '';
+	return crypto
+		.createHash('sha256')
+		.update('url-review-feedback-domain:' + owner + ':' + domain + ':' + ruleId)
+		.digest('hex')
+		.slice(0, 40);
+}
+
+function docIdForStore(parsed, context) {
+	const ctx = context || {};
+	if (isDomainScoped(parsed.feedbackType)) return docIdForDomain(parsed.ruleId, ctx.host, ctx.email);
+	return docIdFor(ctx.reviewId, parsed.ruleId);
+}
+
+function findingRuleIds(findings) {
+	const keys = [];
+	const seen = new Set();
+	(findings || []).forEach((item) => {
+		const id = ruleIdOf(item && item.key);
+		if (!id || seen.has(id)) return;
+		seen.add(id);
+		keys.push(id);
+	});
+	return keys;
+}
+
 function recordFrom(parsed, context) {
 	const ctx = context || {};
-	return {
+	const row = {
 		rule_id: parsed.ruleId,
 		feedback_type: parsed.feedbackType,
 		domain_hash: domainHash(ctx.host),
@@ -183,6 +226,15 @@ function recordFrom(parsed, context) {
 			.slice(0, 5),
 		createdAt: ctx.now || new Date().toISOString(),
 	};
+	if (isDomainScoped(parsed.feedbackType)) row.owner_hash = ownerHash(ctx.email);
+	return row;
+}
+
+/** Stub numerator for a future false-positive-rate signal; scores stay unchanged until ranking consumes it. */
+function fprStubRate(entry) {
+	const signal = entry.false_positive + entry.mute;
+	const denom = entry.false_positive + entry.mute + entry.helpful + entry.wont_fix;
+	return denom ? Math.round((signal / denom) * 1000) / 1000 : 0;
 }
 
 /** Per rule: votes, false positives and the false-positive share, to find the rules that need tuning. */
@@ -191,12 +243,14 @@ function ruleStats(rows) {
 	(rows || []).forEach((row) => {
 		const id = ruleIdOf(row && row.rule_id);
 		if (!id || FEEDBACK_TYPES.indexOf(row.feedback_type) === -1) return;
-		const entry = stats[id] || (stats[id] = { total: 0, false_positive: 0, wont_fix: 0, helpful: 0, rate: 0 });
+		const entry = stats[id] || (stats[id] = { total: 0, false_positive: 0, wont_fix: 0, helpful: 0, mute: 0, rate: 0, fprStub: 0 });
 		entry.total += 1;
 		entry[row.feedback_type] += 1;
 	});
 	Object.keys(stats).forEach((id) => {
-		stats[id].rate = Math.round((stats[id].false_positive / stats[id].total) * 1000) / 1000;
+		const entry = stats[id];
+		entry.rate = Math.round((entry.false_positive / entry.total) * 1000) / 1000;
+		entry.fprStub = fprStubRate(entry);
 	});
 	return stats;
 }
@@ -205,13 +259,20 @@ module.exports = {
 	TIERS,
 	DEFAULT_TIER,
 	FEEDBACK_TYPES,
+	DOMAIN_SCOPED_TYPES,
 	MAPPING,
 	tierFor,
 	isTier,
 	ruleIdOf,
 	domainHash,
+	ownerHash,
+	isDomainScoped,
 	readFeedback,
 	docIdFor,
+	docIdForDomain,
+	docIdForStore,
+	findingRuleIds,
 	recordFrom,
+	fprStubRate,
 	ruleStats,
 };

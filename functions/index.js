@@ -677,6 +677,42 @@ async function bookingAccess() {
 	}
 }
 
+async function loadDomainFindingFeedback(db, confidence, email, host, findings) {
+	const owner = confidence.ownerHash(email);
+	const domain = confidence.domainHash(host);
+	const keys = confidence.findingRuleIds(findings);
+	if (!owner || !domain || !keys.length) return { mutedRules: [], wontFixRules: [] };
+	const col = db.collection('url_review_finding_feedback');
+	const snaps = await Promise.all(keys.map((ruleId) => col.doc(confidence.docIdForDomain(ruleId, host, email)).get()));
+	const mutedRules = [];
+	const wontFixRules = [];
+	snaps.forEach((snap, index) => {
+		if (!snap.exists) return;
+		const type = (snap.data() || {}).feedback_type;
+		if (type === 'mute') mutedRules.push(keys[index]);
+		else if (type === 'wont_fix') wontFixRules.push(keys[index]);
+	});
+	return { mutedRules, wontFixRules };
+}
+
+async function loadDomainFindingFeedback(db, confidence, email, host, findings) {
+	const owner = confidence.ownerHash(email);
+	const domain = confidence.domainHash(host);
+	const keys = confidence.findingRuleIds(findings);
+	if (!owner || !domain || !keys.length) return { mutedRules: [], wontFixRules: [] };
+	const col = db.collection('url_review_finding_feedback');
+	const snaps = await Promise.all(keys.map((ruleId) => col.doc(confidence.docIdForDomain(ruleId, host, email)).get()));
+	const mutedRules = [];
+	const wontFixRules = [];
+	snaps.forEach((snap, index) => {
+		if (!snap.exists) return;
+		const type = (snap.data() || {}).feedback_type;
+		if (type === 'mute') mutedRules.push(keys[index]);
+		else if (type === 'wont_fix') wontFixRules.push(keys[index]);
+	});
+	return { mutedRules, wontFixRules };
+}
+
 async function bookingConnectUrl() {
 	const { clientId } = bookingKeys();
 	if (!clientId) throw new Error('Set GOOGLE_CALENDAR_CLIENT_ID in functions/.env and redeploy first.');
@@ -8109,8 +8145,8 @@ exports.reviewUrl = functions
 			return;
 		}
 		if (pathName.endsWith('/finding-feedback')) {
-			// Signed-in report page: mark one finding not accurate, helpful or won't fix (#4694). Keeps the rule id, the
-			// feedback type and a hash of the host; never the email or the URL.
+			// Signed-in report page: mark one finding not accurate, helpful, won't fix or muted (#4694). Keeps the rule id,
+			// the feedback type and a hash of the host; never the email or the URL.
 			if (req.method !== 'POST') {
 				res.status(405).json({ error: 'POST only.' });
 				return;
@@ -8147,12 +8183,19 @@ exports.reviewUrl = functions
 					res.status(400).json({ error: 'That finding is not in this review.' });
 					return;
 				}
+				const host = (review.report && review.report.host) || review.host;
 				const row = confidence.recordFrom(parsed, {
-					host: (review.report && review.report.host) || review.host,
+					host,
 					confidence: finding.confidence,
 					lang: body.lang || review.lang,
+					email: signedIn.email,
 				});
-				await db.collection('url_review_finding_feedback').doc(confidence.docIdFor(reviewId, parsed.ruleId)).set(row);
+				const docId = confidence.docIdForStore(parsed, { reviewId, host, email: signedIn.email });
+				if (!docId) {
+					res.status(400).json({ error: 'Pick a finding and a feedback type.' });
+					return;
+				}
+				await db.collection('url_review_finding_feedback').doc(docId).set(row);
 				res.status(200).json({ ok: true, rule_id: row.rule_id, feedback_type: row.feedback_type });
 			} catch (error) {
 				console.error('Finding feedback failed:', error);
@@ -9351,6 +9394,14 @@ exports.reviewUrl = functions
 			const comparisons = data.report && !data.report.compare ? await comparisonsFrom(id, data.email) : [];
 			const versus = req.method === 'POST' ? await versusFrom(Object.assign({ id }, data), opening, proof) : null;
 			const brand = await brandingForEmail(data.email);
+			const confidence = require('./url-review-confidence');
+			const domainFeedback = await loadDomainFindingFeedback(
+				getFirestore(),
+				confidence,
+				data.email,
+				data.report && data.report.host,
+				data.report && data.report.insights && data.report.insights.findings
+			);
 			res.status(200).json(
 				Object.assign(
 					{
@@ -9365,6 +9416,8 @@ exports.reviewUrl = functions
 						attackOwnerNoticeSentAt: data.attackOwnerNoticeSentAt || '',
 						ownerNoticeOffer: ownerNoticeOffer.showOffer(data.report, { paid: true }),
 						branding: brand ? { companyName: brand.companyName, logoDataUrl: brand.logoDataUrl || '' } : null,
+						mutedRules: domainFeedback.mutedRules,
+						wontFixRules: domainFeedback.wontFixRules,
 					},
 					versus ? { versus } : {}
 				)
