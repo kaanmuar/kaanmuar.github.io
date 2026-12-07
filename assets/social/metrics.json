@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-07T16:28:36.298Z",
+ "updatedAt": "2026-12-07T20:27:41.026Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -2284,7 +2284,7 @@
   },
   "auto-2026-11-20/03-u-arteypasioncafe-com": {
    "tiktok": {
-    "impressions": 68,
+    "impressions": 76,
     "views": 76,
     "likes": 2,
     "comments": 1
@@ -2301,6 +2301,7 @@
     "views": 2
    },
    "tiktok": {
+    "impressions": 1,
     "views": 4,
     "likes": 1
    }
@@ -2485,7 +2486,7 @@
   },
   "auto-2026-12-01/04-u-dralaralavin-com-br": {
    "tiktok": {
-    "impressions": 28,
+    "impressions": 32,
     "views": 32,
     "likes": 1,
     "comments": 1
@@ -2537,7 +2538,7 @@
     "likes": 1
    },
    "tiktok": {
-    "views": 1,
+    "views": 3,
     "likes": 1,
     "comments": 1
    },
@@ -2591,7 +2592,7 @@
   },
   "auto-2026-12-02/02-u-electricista24-uy": {
    "tiktok": {
-    "impressions": 36,
+    "impressions": 44,
     "views": 44,
     "likes": 1,
     "comments": 1
@@ -2625,7 +2626,7 @@
   },
   "auto-2026-12-02/04-u-electricistaautorizadoporute-com-uy": {
    "tiktok": {
-    "impressions": 27,
+    "impressions": 33,
     "views": 33,
     "likes": 1,
     "comments": 1
@@ -3276,7 +3277,7 @@
    },
    "tiktok": {
     "impressions": 91,
-    "views": 93,
+    "views": 94,
     "likes": 3,
     "comments": 1
    },
@@ -4062,7 +4063,7 @@
     "views": 1
    },
    "tiktok": {
-    "views": 1,
+    "views": 2,
     "likes": 1,
     "comments": 1
    },
@@ -4771,9 +4772,9 @@
     "impressions": 1
    },
    "tiktok": {
-    "impressions": 60,
-    "views": 89,
-    "likes": 1,
+    "impressions": 78,
+    "views": 95,
+    "likes": 2,
     "comments": 1
    },
    "x": {
@@ -5376,7 +5377,7 @@
     "impressions": 3
    },
    "telegram": {
-    "views": 357
+    "views": 359
    },
    "reddit": {
     "likes": 1
@@ -5797,7 +5798,7 @@
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2026-12-07T16:28:36.298Z",
+   "at": "2026-12-07T20:27:41.026Z",
    "history": [
     {
      "date": "2026-11-05",
