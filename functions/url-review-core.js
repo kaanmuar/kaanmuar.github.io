@@ -18,6 +18,7 @@ const linkText = require('./url-review-link-text');
 const focusOrder = require('./url-review-focus-order');
 const pageGraph = require('./url-review-page-graph');
 const cyberPassive = require('./url-review-cyber-passive');
+const secretScan = require('./url-review-secrets');
 const linkedRisk = require('./url-review-linked-risk');
 const resilience = require('./http-resilience');
 const { legalLinks, germanSpeaking } = require('./url-review-legal');
@@ -3056,6 +3057,7 @@ function inspect(html, headers, pageUrl) {
 		wordpress: wordpress.fromHtml(html, pageUrl),
 		piiLinks,
 		sri: { cross: crossScripts.length, missing: sriMissing, audit: cyberPassive.auditSri(sriTags) },
+		secrets: secretScan.scan(html, pageUrl),
 		scriptUrls,
 		resources: {
 			scripts: foreignHosts(scripts, 30),
@@ -4723,9 +4725,12 @@ function buildAlerts(html, inspect, path) {
 	const alerts = [];
 	const headers = (inspect && inspect.headers) || {};
 	const body = String(html || '');
-	const push = (level, title, detail) => {
+	// secret: the url-review-secrets type the alert overlaps, so the findings list names a key once.
+	const push = (level, title, detail, secret) => {
 		if (alerts.length >= 8) return;
-		alerts.push({ id: 'AL-' + String(alerts.length + 1).padStart(2, '0'), level, title, detail });
+		const row = { id: 'AL-' + String(alerts.length + 1).padStart(2, '0'), level, title, detail };
+		if (secret) row.secret = secret;
+		alerts.push(row);
 	};
 	if (/AKIA[0-9A-Z]{16}/.test(body))
 		push(
@@ -4733,7 +4738,8 @@ function buildAlerts(html, inspect, path) {
 			'A cloud-key shape is in the public HTML',
 			'The page ' +
 				path +
-				' contains a string shaped like a cloud access key. This report does not copy that string. If it is a real key, rotate it and take it off the page.'
+				' contains a string shaped like a cloud access key. This report does not copy that string. If it is a real key, rotate it and take it off the page.',
+			'aws-access-key'
 		);
 	if (/-----BEGIN [A-Z ]*PRIVATE KEY-----/.test(body))
 		push(
@@ -4741,7 +4747,8 @@ function buildAlerts(html, inspect, path) {
 			'A private-key block is in the public HTML',
 			'The page ' +
 				path +
-				' contains a private-key header. This report does not copy the block. Remove it and rotate anything it protected.'
+				' contains a private-key header. This report does not copy the block. Remove it and rotate anything it protected.',
+			'private-key'
 		);
 	if (/sk_live_[0-9a-zA-Z]{8,}/.test(body))
 		push(
@@ -4749,7 +4756,8 @@ function buildAlerts(html, inspect, path) {
 			'A live payment-key shape is in the public HTML',
 			'The page ' +
 				path +
-				' contains a string shaped like a live payment secret. This report does not copy it. Rotate the key and take it off the page.'
+				' contains a string shaped like a live payment secret. This report does not copy it. Rotate the key and take it off the page.',
+			'stripe-secret'
 		);
 	if (/Traceback \(most recent call last\)|SQLSTATE\[|Fatal error:/.test(body))
 		push(

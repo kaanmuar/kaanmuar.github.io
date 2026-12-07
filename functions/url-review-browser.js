@@ -24,6 +24,7 @@ const {
 	fromGlobals: libraryFromGlobals,
 	PROBE: LIBRARY_PROBE,
 } = require('./url-review-libraries');
+const secretScan = require('./url-review-secrets');
 
 const AGENT_TAG = 'CarlosMunozReview/1.0 (+https://carlosandmunoz.com/qa-review.html)';
 const NAV_MS = 20000;
@@ -466,6 +467,7 @@ function recorder(pageHttps, readLibraries) {
 		chats: {},
 		wires: new Map(),
 		libs: new Map(),
+		secrets: [],
 		reads: [],
 		errors: [],
 		errorCount: 0,
@@ -544,6 +546,10 @@ function recorder(pageHttps, readLibraries) {
 			libraryFromGlobals(globals, pageUrl).forEach(addLib);
 			return [...state.libs.values()];
 		},
+		// Secret shapes in the script files read above (url-review-secrets.js); call after libraries().
+		secrets() {
+			return state.secrets.slice();
+		},
 		request(req) {
 			const raw = req.url();
 			if (/^(data|blob):/.test(raw)) return;
@@ -588,7 +594,10 @@ function recorder(pageHttps, readLibraries) {
 				state.reads.push(
 					res
 						.text()
-						.then((text) => libraryFromContent(text, res.url()).forEach(addLib))
+						.then((text) => {
+							libraryFromContent(text, res.url()).forEach(addLib);
+							state.secrets = secretScan.merge([state.secrets, secretScan.scan(text, res.url())]);
+						})
 						.catch(() => {})
 				);
 			}
@@ -2870,6 +2879,7 @@ async function browse(job, log, onStart) {
 			globals = {};
 		}
 		result.libraries = await rec.libraries(globals, first.finalUrl);
+		result.secrets = rec.secrets();
 		lap('libraries');
 		if (result.libraries.length)
 			say(

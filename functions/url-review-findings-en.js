@@ -910,6 +910,25 @@ const EN = {
 		'Matched: {list} ({name}). Scripts from there can run attacker-chosen code for every visitor.',
 	'sec-backdoored.fix':
 		'Remove the script tag today, or self-host a clean copy of the library; then check the page for injected code.',
+	'sec-secrets.title_one': '{n} secret key or token is readable in the public pages or scripts',
+	'sec-secrets.title_other': '{n} secret keys or tokens are readable in the public pages or scripts',
+	'sec-secrets.evidence':
+		'Found: {list}. Any visitor or bot can copy these. This report keeps only the type, where it was seen and at most the last 4 characters.',
+	'sec-secrets.item': '{brand} {kind} in {where} (ends in {tail})',
+	'sec-secrets.item.noTail': '{brand} {kind} in {where}',
+	'sec-secrets.kind.key': 'secret key',
+	'sec-secrets.kind.token': 'access token',
+	'sec-secrets.kind.privateKey': 'private key block',
+	'sec-secrets.kind.serviceAccount': 'service account file',
+	'sec-secrets.kind.webhook': 'webhook address',
+	'sec-secrets.kind.adminToken': 'token with admin rights',
+	'sec-secrets.fix':
+		"Revoke each key at its provider today and issue a new one, then keep it on the server: call the provider from your backend or a serverless function, never from the browser. Check the provider's logs for use you did not make.",
+	'sec-secrets-public.title_one': '{n} public-by-design key is in the pages or scripts',
+	'sec-secrets-public.title_other': '{n} public-by-design keys are in the pages or scripts',
+	'sec-secrets-public.evidence':
+		'Seen: {list}. These keys are meant to ship to browsers, so this is not a leak. Restrict each one to your domains and to the APIs you use in the provider console.',
+	'sec-secrets-public.item': '{brand} in {where}',
 	'sec-sri-gaps.title_one': '{n} subresource integrity gap on third-party files',
 	'sec-sri-gaps.title_other': '{n} subresource integrity gaps on third-party files',
 	'sec-sri-gaps.evidence': '{list}.',
