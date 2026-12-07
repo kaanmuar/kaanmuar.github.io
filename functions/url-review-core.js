@@ -44,6 +44,7 @@ const watchCases = require('./url-review-watch');
 const indexnowWire = require('./url-review-indexnow-wire');
 const targeted = require('./url-review-targeted');
 const staging = require('./url-review-staging');
+const stagingAuth = require('./url-review-staging-auth');
 /* Lazy: Live reports and other light importers only need iconData (#3713). verified-spec
    pulls htmlparser2/css-select, which those jobs do not install. */
 const verifiedSpec = () => require('./url-review-verified-spec');
@@ -1769,7 +1770,8 @@ function requestAttempt(target, pinned, isStopped, keepPartial, acceptLanguage, 
 					{ connection: 'close' },
 					acceptLanguage ? { 'accept-language': acceptLanguage } : {},
 					cookie ? { cookie } : {},
-					extraHeaders || {}
+					extraHeaders || {},
+					stagingAuth.originHeaders(target) || {}
 				),
 				ca: chain ? tls.rootCertificates.concat(chain.pem) : undefined,
 				lookup: pinnedLookup(pinned),
@@ -6273,16 +6275,28 @@ async function reviewTarget(rawUrl, hooks) {
 	if (hooks && hooks.staging === true && !staging.current()) {
 		const lock = staging.lockFor(normalizeUrl(rawUrl));
 		if (!lock) throw new Error('Enter a valid https URL.');
+		const access = hooks.stagingAuth && hooks.stagingAuth.headers ? hooks.stagingAuth : null;
+		const browserLock = { origin: lock.origin };
+		if (access) Object.assign(lock, { headers: access.headers, secrets: access.secrets });
 		const browse =
 			typeof hooks.browse === 'function'
-				? (job, ...rest) => hooks.browse(Object.assign({}, job, { passive: true, staging: lock }), ...rest)
+				? (job, ...rest) =>
+						hooks.browse(
+							Object.assign({}, job, {
+								passive: true,
+								staging: browserLock,
+								...(access ? { stagingAuth: stagingAuth.seal(access, lock.origin, process.env.BROWSER_KEY) } : {}),
+							}),
+							...rest
+						)
 				: hooks.browse;
-		return staging.run(lock, () => reviewTarget(rawUrl, Object.assign({}, hooks, { browse })));
+		return staging.run(lock, () => reviewTarget(rawUrl, Object.assign({}, hooks, { browse, stagingAuth: null })));
 	}
 	const controls = hooks || {};
 	const stagingLock = staging.current();
 	const lines = [];
-	const note = (text) => {
+	const note = (raw) => {
+		const text = stagingLock ? stagingAuth.scrubText(raw, stagingLock) : raw;
 		lines.push({ at: new Date().toISOString(), text });
 		if (controls.log) controls.log(text);
 	};

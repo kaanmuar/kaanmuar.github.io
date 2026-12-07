@@ -26,6 +26,7 @@ const {
 } = require('./url-review-libraries');
 const secretScan = require('./url-review-secrets');
 const staging = require('./url-review-staging');
+const stagingAccess = require('./url-review-staging-auth');
 
 const AGENT_TAG = 'CarlosMunozReview/1.0 (+https://carlosandmunoz.com/qa-review.html)';
 const NAV_MS = 20000;
@@ -1055,7 +1056,10 @@ async function prepare(context, ua, rec, viewport, acceptLanguage, lock) {
 			req.abort('blockedbyclient').catch(() => {});
 			return;
 		}
-		req.continue().catch(() => {});
+		const access = lock && lock.headers && staging.originOf(raw) === lock.origin ? lock.headers : null;
+		Promise.resolve(
+			access ? req.continue({ headers: Object.assign({}, req.headers(), access) }) : req.continue()
+		).catch(() => {});
 	});
 	if (rec) {
 		page.on('response', (res) => rec.response(res));
@@ -2584,11 +2588,12 @@ async function browse(job, log, onStart) {
 	if (job && job.kind === 'chat' && staging.jobLock(job) !== null)
 		return { ok: false, error: 'No conversation runs in staging mode.' };
 	if (job && job.kind === 'chat') return talk(job, log);
+	let secretHolder = null;
 	const say =
 		typeof log === 'function'
 			? (text) => {
 					try {
-						log(text);
+						log(secretHolder ? stagingAccess.scrubText(text, secretHolder) : text);
 					} catch (error) {
 						/* a closed log must not stop the pass */
 					}
@@ -2602,6 +2607,12 @@ async function browse(job, log, onStart) {
 		return { ok: false, error: 'The start address was refused.' };
 	const lock = staging.jobLock(job);
 	if (lock === false) return { ok: false, error: 'The staging lock does not match the start address.' };
+	if (lock && job.stagingAuth) {
+		const headers = stagingAccess.open(job.stagingAuth, lock.origin, process.env.BROWSER_KEY);
+		if (!headers) return { ok: false, error: 'The staging access expired or does not match this site.' };
+		Object.assign(lock, { headers, secrets: Object.values(headers) });
+		secretHolder = lock;
+	}
 	const extra = ((job && job.paths) || [])
 		.filter((url) => /^https:\/\//i.test(url) && !blockedHost(url) && !(lock && staging.refusal(url, lock.origin)))
 		.slice(0, 2);
@@ -2805,7 +2816,7 @@ async function browse(job, log, onStart) {
 			Object.assign(result.start, {
 				finalUrl: first.finalUrl,
 				docStatus: first.docStatus,
-				headers: headersOf(first.docHeaders),
+				headers: lock ? stagingAccess.scrubHeaders(headersOf(first.docHeaders)) : headersOf(first.docHeaders),
 				html: html.slice(0, HTML_MAX),
 				htmlCut: html.length > HTML_MAX,
 			});
@@ -3341,6 +3352,7 @@ async function browse(job, log, onStart) {
 		return result;
 	} finally {
 		await browser.close().catch(() => {});
+		stagingAccess.wipe(lock);
 	}
 }
 
