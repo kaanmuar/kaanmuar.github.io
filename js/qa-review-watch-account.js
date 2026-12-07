@@ -29,6 +29,23 @@
 			saved: 'Watch saved.',
 			disabled: 'Watch turned off.',
 			capHit: 'You already watch the maximum number of sites.',
+			waitTitle: 'Need more than three sites?',
+			waitIntro:
+				'The free plan watches up to three sites. Pick the size you would want and join the waitlist. Nothing is charged and no plan is being sold yet.',
+			tierStarter: 'Starter',
+			tierGrowth: 'Growth',
+			tierAgency: 'Agency',
+			tierSites: '{n} sites · Est.',
+			tierCustom: 'Custom size · Est.',
+			tierNote: 'Preview tiers. Sizes and pricing are estimates and may change.',
+			alertPref: 'Alerts',
+			alertEmail: 'Email',
+			alertSlack: 'Slack (later)',
+			join: 'Join waitlist',
+			joining: 'Joining…',
+			joined: 'You are on the waitlist. We will email you when this opens. You were not charged.',
+			joinFailed: 'The waitlist did not save. Try again in a moment.',
+			close: 'Close',
 		},
 		es: {
 			title: 'Vigilar un sitio',
@@ -58,6 +75,23 @@
 			saved: 'Vigilancia guardada.',
 			disabled: 'Vigilancia apagada.',
 			capHit: 'Ya vigilas el máximo de sitios.',
+			waitTitle: '¿Necesitas más de tres sitios?',
+			waitIntro:
+				'El plan gratis vigila hasta tres sitios. Elige el tamaño que querrías y únete a la lista de espera. No se cobra nada y aún no se vende ningún plan.',
+			tierStarter: 'Starter',
+			tierGrowth: 'Growth',
+			tierAgency: 'Agency',
+			tierSites: '{n} sitios · Est.',
+			tierCustom: 'Tamaño a medida · Est.',
+			tierNote: 'Niveles de vista previa. Los tamaños y precios son estimados y pueden cambiar.',
+			alertPref: 'Alertas',
+			alertEmail: 'Correo',
+			alertSlack: 'Slack (más adelante)',
+			join: 'Unirme a la lista de espera',
+			joining: 'Uniendo…',
+			joined: 'Estás en la lista de espera. Te escribiremos cuando se abra. No se te cobró nada.',
+			joinFailed: 'No se guardó la lista de espera. Inténtalo de nuevo en un momento.',
+			close: 'Cerrar',
 		},
 		pt: {
 			title: 'Vigiar um site',
@@ -87,6 +121,23 @@
 			saved: 'Vigília salva.',
 			disabled: 'Vigília desligada.',
 			capHit: 'Você já vigia o máximo de sites.',
+			waitTitle: 'Precisa de mais de três sites?',
+			waitIntro:
+				'O plano grátis vigia até três sites. Escolha o tamanho que gostaria e entre na lista de espera. Nada é cobrado e nenhum plano está à venda ainda.',
+			tierStarter: 'Starter',
+			tierGrowth: 'Growth',
+			tierAgency: 'Agency',
+			tierSites: '{n} sites · Est.',
+			tierCustom: 'Tamanho sob medida · Est.',
+			tierNote: 'Níveis de prévia. Tamanhos e preços são estimativas e podem mudar.',
+			alertPref: 'Alertas',
+			alertEmail: 'E-mail',
+			alertSlack: 'Slack (em breve)',
+			join: 'Entrar na lista de espera',
+			joining: 'Entrando…',
+			joined: 'Você está na lista de espera. Avisaremos por e-mail quando abrir. Nada foi cobrado.',
+			joinFailed: 'A lista de espera não foi salva. Tente de novo em instantes.',
+			close: 'Fechar',
 		},
 		de: {
 			title: 'Eine Site beobachten',
@@ -116,6 +167,23 @@
 			saved: 'Beobachtung gespeichert.',
 			disabled: 'Beobachtung ausgeschaltet.',
 			capHit: 'Sie beobachten bereits die Höchstzahl an Sites.',
+			waitTitle: 'Mehr als drei Sites nötig?',
+			waitIntro:
+				'Der kostenlose Plan beobachtet bis zu drei Sites. Wählen Sie die gewünschte Größe und tragen Sie sich in die Warteliste ein. Es wird nichts berechnet und noch kein Tarif verkauft.',
+			tierStarter: 'Starter',
+			tierGrowth: 'Growth',
+			tierAgency: 'Agency',
+			tierSites: '{n} Sites · ca.',
+			tierCustom: 'Individuelle Größe · ca.',
+			tierNote: 'Vorschau-Stufen. Größen und Preise sind Schätzungen und können sich ändern.',
+			alertPref: 'Benachrichtigungen',
+			alertEmail: 'E-Mail',
+			alertSlack: 'Slack (später)',
+			join: 'Auf die Warteliste',
+			joining: 'Wird eingetragen…',
+			joined: 'Sie stehen auf der Warteliste. Wir melden uns per E-Mail, sobald es startet. Es wurde nichts berechnet.',
+			joinFailed: 'Die Warteliste wurde nicht gespeichert. Versuchen Sie es gleich noch einmal.',
+			close: 'Schließen',
 		},
 		fr: {
 			title: 'Surveiller un site',
@@ -145,6 +213,23 @@
 			saved: 'Surveillance enregistrée.',
 			disabled: 'Surveillance arrêtée.',
 			capHit: 'Vous surveillez déjà le maximum de sites.',
+			waitTitle: 'Besoin de plus de trois sites ?',
+			waitIntro:
+				"Le forfait gratuit surveille jusqu'à trois sites. Choisissez la taille souhaitée et rejoignez la liste d'attente. Rien n'est facturé et aucun forfait n'est encore vendu.",
+			tierStarter: 'Starter',
+			tierGrowth: 'Growth',
+			tierAgency: 'Agency',
+			tierSites: '{n} sites · est.',
+			tierCustom: 'Taille sur mesure · est.',
+			tierNote: 'Niveaux en aperçu. Les tailles et les prix sont des estimations et peuvent changer.',
+			alertPref: 'Alertes',
+			alertEmail: 'E-mail',
+			alertSlack: 'Slack (plus tard)',
+			join: "Rejoindre la liste d'attente",
+			joining: 'Inscription…',
+			joined: "Vous êtes sur la liste d'attente. Nous vous écrirons à l'ouverture. Rien n'a été facturé.",
+			joinFailed: "La liste d'attente n'a pas été enregistrée. Réessayez dans un instant.",
+			close: 'Fermer',
 		},
 		it: {
 			title: 'Controlla un sito',
@@ -174,6 +259,23 @@
 			saved: 'Controllo salvato.',
 			disabled: 'Controllo spento.',
 			capHit: 'Controlli già il numero massimo di siti.',
+			waitTitle: 'Ti servono più di tre siti?',
+			waitIntro:
+				"Il piano gratuito controlla fino a tre siti. Scegli la dimensione che vorresti e unisciti alla lista d'attesa. Non viene addebitato nulla e nessun piano è ancora in vendita.",
+			tierStarter: 'Starter',
+			tierGrowth: 'Growth',
+			tierAgency: 'Agency',
+			tierSites: '{n} siti · stima',
+			tierCustom: 'Dimensione su misura · stima',
+			tierNote: 'Livelli di anteprima. Dimensioni e prezzi sono stime e possono cambiare.',
+			alertPref: 'Avvisi',
+			alertEmail: 'Email',
+			alertSlack: 'Slack (in futuro)',
+			join: "Unisciti alla lista d'attesa",
+			joining: 'Iscrizione…',
+			joined: "Sei nella lista d'attesa. Ti scriveremo quando si apre. Non è stato addebitato nulla.",
+			joinFailed: "La lista d'attesa non è stata salvata. Riprova tra poco.",
+			close: 'Chiudi',
 		},
 	};
 
@@ -310,9 +412,134 @@
 		const data = await response.json().catch(() => ({}));
 		if (!response.ok) {
 			say(data.error || (response.status === 402 ? copy.capHit : copy.failed), 'bad');
+			if (response.status === 402 && path === '/account/watch/set') openWaitlist();
 			return null;
 		}
 		return data;
+	}
+
+	// Free cap reached (#4795): preview tiers + waitlist. Stores interest only; nothing is billed.
+	const TIERS = [
+		{ id: 'starter', cap: 5, name: 'tierStarter' },
+		{ id: 'growth', cap: 20, name: 'tierGrowth' },
+		{ id: 'agency', cap: 0, name: 'tierAgency' },
+	];
+
+	function openWaitlist() {
+		if ($('watch-waitlist')) return;
+		const opener = document.activeElement;
+		const overlay = document.createElement('div');
+		overlay.id = 'watch-waitlist';
+		overlay.className = 'watch-modal';
+		overlay.lang = lang;
+		const box = document.createElement('div');
+		box.className = 'watch-modal-box';
+		box.setAttribute('role', 'dialog');
+		box.setAttribute('aria-modal', 'true');
+		box.setAttribute('aria-labelledby', 'watch-waitlist-title');
+		const title = document.createElement('h3');
+		title.id = 'watch-waitlist-title';
+		title.textContent = copy.waitTitle;
+		const intro = document.createElement('p');
+		intro.className = 'muted';
+		intro.textContent = copy.waitIntro;
+		const tiers = document.createElement('div');
+		tiers.className = 'watch-tiers';
+		TIERS.forEach((tier, i) => {
+			const label = document.createElement('label');
+			label.className = 'watch-tier';
+			const input = document.createElement('input');
+			input.type = 'radio';
+			input.name = 'watch-tier';
+			input.value = tier.id;
+			input.checked = i === 0;
+			const name = document.createElement('strong');
+			name.textContent = copy[tier.name];
+			const size = document.createElement('span');
+			size.className = 'muted small';
+			size.textContent = tier.cap ? copy.tierSites.replace('{n}', String(tier.cap)) : copy.tierCustom;
+			label.append(input, name, size);
+			tiers.appendChild(label);
+		});
+		const note = document.createElement('p');
+		note.className = 'muted small';
+		note.textContent = copy.tierNote;
+		const prefs = document.createElement('div');
+		prefs.className = 'watch-actions';
+		const makeSelect = (label, options) => {
+			const select = document.createElement('select');
+			select.setAttribute('aria-label', label);
+			options.forEach(([value, text]) => {
+				const opt = document.createElement('option');
+				opt.value = value;
+				opt.textContent = text;
+				select.appendChild(opt);
+			});
+			return select;
+		};
+		const cadencePick = makeSelect(copy.cadence, [
+			['weekly', copy.weekly],
+			['daily', copy.daily],
+		]);
+		cadencePick.value = cadenceEl && cadenceEl.value === 'daily' ? 'daily' : 'weekly';
+		const alertPick = makeSelect(copy.alertPref, [
+			['email', copy.alertEmail],
+			['slack-later', copy.alertSlack],
+		]);
+		prefs.append(cadencePick, alertPick);
+		const result = document.createElement('p');
+		result.setAttribute('role', 'status');
+		const buttons = document.createElement('div');
+		buttons.className = 'watch-actions';
+		const join = document.createElement('button');
+		join.type = 'button';
+		join.className = 'btn';
+		join.textContent = copy.join;
+		const close = document.createElement('button');
+		close.type = 'button';
+		close.className = 'btn btn-ghost';
+		close.textContent = copy.close;
+		buttons.append(join, close);
+		box.append(title, intro, tiers, note, prefs, result, buttons);
+		overlay.appendChild(box);
+		document.body.appendChild(overlay);
+
+		const shut = () => {
+			document.removeEventListener('keydown', onKey);
+			overlay.remove();
+			if (opener && typeof opener.focus === 'function') opener.focus();
+		};
+		const onKey = (event) => {
+			if (event.key === 'Escape') shut();
+		};
+		document.addEventListener('keydown', onKey);
+		close.addEventListener('click', shut);
+		overlay.addEventListener('click', (event) => {
+			if (event.target === overlay) shut();
+		});
+		join.addEventListener('click', async () => {
+			const picked = TIERS.find((tier) => tier.id === (box.querySelector('input:checked') || {}).value) || TIERS[0];
+			join.disabled = true;
+			result.textContent = copy.joining;
+			result.className = '';
+			let ok = false;
+			try {
+				const response = await window.account('/account/watch/interest', {
+					requestedTier: picked.id,
+					requestedCap: picked.cap,
+					cadencePref: cadencePick.value,
+					alertPref: alertPick.value,
+				});
+				ok = !!response && response.ok;
+			} catch (error) {
+				ok = false;
+			}
+			result.textContent = ok ? copy.joined : copy.joinFailed;
+			result.className = ok ? 'ok' : 'bad';
+			join.disabled = ok;
+			if (ok && window.SiteAnalytics) SiteAnalytics.trackEvent('qa_review_watch_waitlist', 'URL Review', picked.id);
+		});
+		join.focus();
 	}
 
 	async function load() {

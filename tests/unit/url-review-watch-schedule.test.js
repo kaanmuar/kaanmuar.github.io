@@ -317,3 +317,42 @@ test('the ops table runs the watch tick on Monday to Saturday days with its own 
 	assert.equal(ops.budget('watchPerDay', { WATCH_PER_DAY: '6' }), 6);
 	assert.ok(secrets.watchReviews.includes('SENDGRID_API_KEY') && secrets.watchReviews.includes('BROWSER_KEY'));
 });
+
+test('waitlist interest: cap stays at three, tiers validate, no secrets stored (#4795)', () => {
+	assert.equal(watch.MAX_PER_OWNER, 3);
+	const full = [1, 2, 3].map((n) => row({ id: 'w' + n, host: 'site' + n + '.example.org' }));
+	const plan = watch.entitlement(full, 'new.example.org', {});
+	assert.equal(plan.ok, false);
+	assert.equal(plan.cap, 3);
+
+	const owner = { email: ' Owner@Example.com ', uid: 'u1' };
+	const ok = watch.cleanInterest(
+		{ requestedTier: 'growth', requestedCap: 20, cadencePref: 'daily', alertPref: 'slack-later', card: '4242' },
+		owner
+	);
+	assert.equal(ok.ok, true);
+	assert.equal(ok.email, 'owner@example.com');
+	assert.equal(ok.requestedTier, 'growth');
+	assert.equal(ok.requestedCap, 20);
+	const stored = watch.interestRow(null, ok, NOW);
+	assert.deepEqual(Object.keys(stored).sort(), [
+		'alertPref',
+		'cadencePref',
+		'createdAt',
+		'email',
+		'requestedCap',
+		'requestedTier',
+		'updatedAt',
+	]);
+	const again = watch.interestRow(stored, ok, NOW + HOUR);
+	assert.equal(again.createdAt, stored.createdAt);
+	assert.equal(again.updatedAt, iso(NOW + HOUR));
+
+	assert.equal(watch.cleanInterest({ requestedTier: 'agency' }, owner).requestedCap, 0);
+	assert.equal(watch.cleanInterest({ requestedTier: 'starter' }, owner).cadencePref, 'weekly');
+	assert.equal(watch.cleanInterest({ requestedTier: 'starter', requestedCap: 99 }, owner).ok, false);
+	assert.equal(watch.cleanInterest({ requestedTier: 'enterprise' }, owner).ok, false);
+	assert.equal(watch.cleanInterest({ requestedTier: 'starter', cadencePref: 'hourly' }, owner).ok, false);
+	assert.equal(watch.cleanInterest({ requestedTier: 'starter', alertPref: 'sms' }, owner).ok, false);
+	assert.equal(watch.cleanInterest({ requestedTier: 'starter' }, {}).ok, false);
+});
