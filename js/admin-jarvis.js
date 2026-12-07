@@ -18,7 +18,7 @@ import * as GeoCost from './admin-jarvis-geo-cost.js?v=3283';
 import * as JarvisAi from './admin-jarvis-ai.js?v=4242';
 import * as Legal from './admin-jarvis-legal.js?v=4242';
 import * as Learn from './admin-jarvis-learn.js?v=4242';
-import * as Scouts from './admin-jarvis-scouts.js?v=4242';
+import * as Scouts from './admin-jarvis-scouts.js?v=4740';
 
 const ENDPOINT = 'https://us-central1-carlosm-interactive-cv.cloudfunctions.net/jarvis';
 const DESK = 'https://us-central1-carlosm-interactive-cv.cloudfunctions.net/reviewUrl/desk';
@@ -8163,6 +8163,7 @@ export function mountJarvis({
 			promoter: 'Promoter',
 			'agency-prospect': 'Agency prospect',
 			'live-reports': 'Live Reports',
+			'pages-weight': 'Pages weight',
 		};
 		const qCard = (q) => {
 			const opts = (q.options || [])
@@ -8267,6 +8268,14 @@ export function mountJarvis({
 						(byScout['live-reports'].runs ? ' · ' + fmt(byScout['live-reports'].runs) + ' runs' : ''),
 					scoutBody(byScout['live-reports']),
 					{ wide: true, data: [byScout['live-reports']] }
+				),
+			byScout['pages-weight'] &&
+				panel(
+					'learn-pages-weight',
+					(SCOUT_LABEL['pages-weight'] || 'pages-weight') +
+						(byScout['pages-weight'].runs ? ' · ' + fmt(byScout['pages-weight'].runs) + ' runs' : ''),
+					scoutBody(byScout['pages-weight']),
+					{ wide: true, data: [byScout['pages-weight']] }
 				),
 		]
 			.filter(Boolean)
@@ -8405,7 +8414,7 @@ export function mountJarvis({
 		if (!scouts.length && !open.length)
 			return (
 				statsKpis +
-				`<div class="jv-grid">${briefPanel('learn')}${panel('learn-empty', 'Learn', '<p class="jv-empty">No scout has learned yet. After the next tool, engagement, field-sweep, trending, hound, buffer-media, promoter, agency-prospect or live-reports run, lessons and questions land here (Firestore, private).</p>', { wide: true })}${chartPanels}${guidesExtra}</div>`
+				`<div class="jv-grid">${briefPanel('learn')}${panel('learn-empty', 'Learn', '<p class="jv-empty">No scout has learned yet. After the next tool, engagement, field-sweep, trending, hound, buffer-media, promoter, agency-prospect, live-reports or pages-weight run, lessons and questions land here (Firestore, private).</p>', { wide: true })}${chartPanels}${guidesExtra}</div>`
 			);
 		return (
 			statsKpis +
@@ -8416,7 +8425,7 @@ export function mountJarvis({
             ${chartPanels}
             ${scoutPanels}
             ${guidesExtra}
-        </div><p class="jv-note">Learning is for you and the scouts only — never public hub posts or tool-scout draft PR bodies. Cadence: tool 7d · engagement 2d · field-sweep & trending 3d · hound 2d · buffer-media 1d · promoter & agency-prospect 7d · live-reports 2d. Charts (#4240) read the same private Firestore state.</p>`
+        </div><p class="jv-note">Learning is for you and the scouts only — never public hub posts or tool-scout draft PR bodies. Cadence: tool 7d · engagement 2d · field-sweep & trending 3d · hound 2d · buffer-media 1d · promoter & agency-prospect 7d · live-reports 2d · pages-weight 7d. Charts (#4240) read the same private Firestore state.</p>`
 		);
 	}
 

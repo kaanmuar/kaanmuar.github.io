@@ -7,7 +7,7 @@ Takeaway: Your site looks fine to you — the public URL often says something el
 
 https://carlosandmunoz.com/qa-review.html?utm_source=facebook&utm_medium=social&utm_campaign=problem-seeds-2026-12&utm_content=seed-01-traffic-flat&utm_term=full_report
 
-#WebAnalytics #SEO #QA #QAlab","https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/01-seed-01-traffic-flat.jpg","","2026-12-05 14:35"
+#WebAnalytics #Automation #QA #QAlab","https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/01-seed-01-traffic-flat.jpg","","2026-12-07 14:35"
 "AI answers cite rivals but not you.
 
 ChatGPT, Perplexity and AI Overviews lean on pages they can quote: clear entity names, facts in plain HTML, consistent org schema, and llms.txt where you publish what may be summarized.
@@ -16,7 +16,7 @@ Apply this: Your site looks fine to you — the public URL often says something 
 
 https://carlosandmunoz.com/qa-review.html?utm_source=facebook&utm_medium=social&utm_campaign=problem-seeds-2026-12&utm_content=seed-03-geo-citations&utm_term=geo
 
-#GEO #DevOps #QA #QAlab","https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/02-seed-03-geo-citations.jpg","","2026-12-05 17:25"
+#GEO #SoftwareTesting #QA #QAlab","https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/02-seed-03-geo-citations.jpg","","2026-12-07 17:25"
 "Outbound mail keeps landing in spam.
 
 Cold outreach and even password resets fail when SPF, DKIM and DMARC disagree with the server that actually sends. Alignment matters more than adding a third tool.
@@ -25,7 +25,7 @@ Takeaway: Your site looks fine to you — the public URL often says something el
 
 https://carlosandmunoz.com/qa-review.html?utm_source=facebook&utm_medium=social&utm_campaign=problem-seeds-2026-12&utm_content=seed-04-email-spam&utm_term=email_dns
 
-#Email #CyberSecurity #QA #QAlab","https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/03-seed-04-email-spam.jpg","","2026-12-06 12:45"
+#Email #CyberSecurity #QA #QAlab","https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/03-seed-04-email-spam.jpg","","2026-12-08 12:45"
 "Mobile users leave before the hero loads.
 
 Bounce rate blamed on “bad traffic” is often LCP: a heavy hero image, render-blocking CSS, or third-party tags that run before the headline paints on a throttled phone.
@@ -34,7 +34,7 @@ Takeaway: Your site looks fine to you — the public URL often says something el
 
 https://carlosandmunoz.com/qa-review.html?utm_source=facebook&utm_medium=social&utm_campaign=problem-seeds-2026-12&utm_content=seed-05-mobile-bounce&utm_term=perf
 
-#WebPerformance #DevOps #QA #QAlab","https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/04-seed-05-mobile-bounce.jpg","","2026-12-06 15:55"
+#WebPerformance #QA #CoreWebVitals #QAlab","https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/04-seed-05-mobile-bounce.jpg","","2026-12-08 15:55"
 "Buyers ask about WCAG before you are ready.
 
 SaaS procurement questions land on keyboard traps, missing names on icons, contrast on secondary buttons, and forms without labels — not on overlay widgets.
@@ -43,7 +43,7 @@ What to change: Your site looks fine to you — the public URL often says someth
 
 https://carlosandmunoz.com/qa-review.html?utm_source=facebook&utm_medium=social&utm_campaign=problem-seeds-2026-12&utm_content=seed-06-a11y-buyers&utm_term=a11y
 
-#Accessibility #SoftwareTesting #QA #QAlab","https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/05-seed-06-a11y-buyers.jpg","","2026-12-07 13:25"
+#Accessibility #Automation #QA #QAlab","https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/05-seed-06-a11y-buyers.jpg","","2026-12-09 13:25"
 "Security questionnaires want headers, not padlocks.
 
 HTTPS encrypts the wire; questionnaires ask for HSTS, a content-security-policy, X-Frame-Options or frame-ancestors, and Referrer-Policy — headers many teams never set on marketing sites.
@@ -52,7 +52,7 @@ Apply this: Your site looks fine to you — the public URL often says something 
 
 https://carlosandmunoz.com/qa-review.html?utm_source=facebook&utm_medium=social&utm_campaign=problem-seeds-2026-12&utm_content=seed-08-security-headers&utm_term=security_headers
 
-#WebSecurity #SoftwareTesting #QA #QAlab","https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/06-seed-08-security-headers.jpg","","2026-12-07 15:35"
+#WebSecurity #DevOps #QA #QAlab","https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/06-seed-08-security-headers.jpg","","2026-12-09 15:35"
 "Thirty minutes, five fixes max.
 
 When time is short, teams win by fixing what changes outcomes: broken canonicals, noindex left from staging, mixed content, a missing H1, and analytics firing before consent.
@@ -61,7 +61,7 @@ The lesson for every team: Your site looks fine to you — the public URL often 
 
 https://carlosandmunoz.com/qa-review.html?utm_source=facebook&utm_medium=social&utm_campaign=problem-seeds-2026-12&utm_content=seed-09-fix-five&utm_term=fix_list_5
 
-#QA #WebAssembly #SEO #QAlab","https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/07-seed-09-fix-five.jpg","","2026-12-08 13:00"
+#QA #OpenSource #SEO #QAlab","https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/07-seed-09-fix-five.jpg","","2026-12-10 13:00"
 "Choosing between stacks without side-by-side facts.
 
 Agency pitches sound alike until you compare the same six areas on your URL and a rival’s: SEO, GEO, analytics, security, accessibility and speed on public pages — not slide decks.
@@ -70,7 +70,7 @@ Apply this: Your site looks fine to you — the public URL often says something 
 
 https://carlosandmunoz.com/qa-review.html?utm_source=facebook&utm_medium=social&utm_campaign=problem-seeds-2026-12&utm_content=seed-11-compare-agencies&utm_term=compare_9
 
-#SEO #WebAssembly #QA #QAlab","https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/08-seed-11-compare-agencies.jpg","","2026-12-08 16:25"
+#SEO #OpenSource #QA #QAlab","https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/08-seed-11-compare-agencies.jpg","","2026-12-10 16:25"
 "Search Console drops before rankings follow.
 
 Impressions can fall weeks before average position moves. Catching a deploy that broke structured data, a soft 404, or a redirect chain is cheaper when alerts fire on the crawl stats you already have.
@@ -79,7 +79,7 @@ Apply this: Your site looks fine to you — the public URL often says something 
 
 https://carlosandmunoz.com/qa-review.html?utm_source=facebook&utm_medium=social&utm_campaign=problem-seeds-2026-12&utm_content=seed-12-gsc-drops&utm_term=watch_gsc
 
-#SEO #SoftwareTesting #QA #QAlab","https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/09-seed-12-gsc-drops.jpg","","2026-12-09 12:55"
+#SEO #DevOps #QA #QAlab","https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/09-seed-12-gsc-drops.jpg","","2026-12-11 12:55"
 "Client launches need QA that scales.
 
 Manual checklists do not survive ten client sites shipping on Fridays. A webhook that runs the same public-page checks before go-live catches staging robots, wrong canonicals and header gaps early.
@@ -88,7 +88,7 @@ Lesson: Your site looks fine to you — the public URL often says something else
 
 https://carlosandmunoz.com/qa-review.html?utm_source=facebook&utm_medium=social&utm_campaign=problem-seeds-2026-12&utm_content=seed-13-agency-ci&utm_term=agency_ci
 
-#QA #DevOps #Agency #QAlab","https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/10-seed-13-agency-ci.jpg","","2026-12-09 17:55"
+#QA #SoftwareTesting #Agency #QAlab","https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/10-seed-13-agency-ci.jpg","","2026-12-11 17:55"
 "Top-of-funnel is fine but demos stalled.
 
 Plenty of visitors with flat demo bookings usually means on-page friction: slow first paint, vague hero copy, a form that errors on mobile, or trust signals buried below the fold.
@@ -97,7 +97,7 @@ The lesson for every team: Your site looks fine to you — the public URL often 
 
 https://carlosandmunoz.com/qa-review.html?utm_source=facebook&utm_medium=social&utm_campaign=problem-seeds-2026-12&utm_content=seed-16-demo-stall&utm_term=full_report
 
-#Conversion #Cloudflare #QA #QAlab","https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/11-seed-16-demo-stall.jpg","","2026-12-10 13:35"
+#Conversion #SoftwareTesting #QA #QAlab","https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/11-seed-16-demo-stall.jpg","","2026-12-12 13:35"
 "LLMs summarize rivals and skip your facts.
 
 Category summaries reward structured entity facts: who you are, what you sell, where you operate, with the same wording in HTML, JSON-LD and your public llms guidance — not only in a PDF press kit.
@@ -106,4 +106,4 @@ Lesson: Your site looks fine to you — the public URL often says something else
 
 https://carlosandmunoz.com/qa-review.html?utm_source=facebook&utm_medium=social&utm_campaign=problem-seeds-2026-12&utm_content=seed-17-llms-skip&utm_term=geo
 
-#GEO #DevOps #QA #QAlab","https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/12-seed-17-llms-skip.jpg","","2026-12-10 16:20"
+#GEO #SoftwareTesting #QA #QAlab","https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/12-seed-17-llms-skip.jpg","","2026-12-12 16:20"

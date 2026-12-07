@@ -19,11 +19,13 @@ test('SCOUTS and ask cadences are defined', () => {
 		'promoter',
 		'agency-prospect',
 		'live-reports',
+		'pages-weight',
 	]);
 	for (const scout of Learn.SCOUTS) assert.ok(Learn.ASK_EVERY_MS[scout] >= 86400000);
 	assert.equal(Learn.normalizeScout('field'), 'field-sweep');
 	assert.equal(Learn.normalizeScout('agency'), 'agency-prospect');
 	assert.equal(Learn.normalizeScout('promoters'), 'promoter');
+	assert.equal(Learn.normalizeScout('pages'), 'pages-weight');
 });
 
 test('tool learnFile asks about candidates with decision options (private)', () => {
@@ -147,4 +149,40 @@ test('board builds study stats and chart series (#4240)', () => {
 	assert.equal(b.daily.length, 2);
 	assert.ok(b.study.length >= 2);
 	assert.match(b.study.join(' '), /open ask/i);
+});
+
+test('pages-weight learns size, the no-rerun exception, and asks to offload the heaviest group (#4740)', () => {
+	const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'scout-learn-'));
+	const prev = Learn.DIR;
+	Learn.DIR = dir;
+	try {
+		const learned = Learn.learnFile(
+			'pages-weight',
+			{
+				level: 'warn',
+				bytes: 900 * 1048576,
+				pct: 88,
+				top: 'media/social-posts/*/feed',
+				topBytes: 500 * 1048576,
+				perDay: 1048576,
+				daysToGate: 80,
+			},
+			NOW
+		);
+		const slice = learned.slice;
+		assert.equal(slice.scout, 'pages-weight');
+		assert.match(
+			slice.lessons[0],
+			/^Pages artifact 900\.0 MB \(88% of 1 GiB\); heaviest media\/social-posts\/\*\/feed 500\.0 MB\.$/
+		);
+		assert.ok(slice.exceptions.some((e) => e.id === 'pages-no-rerun'));
+		const q = slice.openQuestions.find((x) => x.id === 'pages-weight:offload:media/social-posts/*/feed');
+		assert.ok(q);
+		assert.deepEqual(
+			q.options.map((o) => o.id),
+			['offload', 'ticket', 'ignore', 'later']
+		);
+	} finally {
+		Learn.DIR = prev;
+	}
 });

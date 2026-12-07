@@ -75,6 +75,7 @@ const BY_FUNCTION = {
 		'FIREBASE_WEB_KEY',
 		'REVIEW_GSC_OAUTH_CLIENT_SECRET',
 		'REVIEW_GSC_TOKEN_ENCRYPTION_KEY',
+		'REVIEW_EVIDENCE_SECRET',
 	]),
 	reviewRun: list(MAIL, SCAN, SITE_TOKEN, ['QA_TEST_KEY', 'TURNSTILE_SECRET_KEY', 'QA_LAB_MCP_KEY']),
 	reviewBrowser: list(BROWSER),
@@ -111,6 +112,8 @@ const BY_FUNCTION = {
 	// The key in the webhook URL each ImprovMX alias posts to (functions/mail-inbound.js); an owner reply to qa@
 	// mails the operator like ownerReplies does (#1899). Gemini drafts when that path files an interested reply (#3670).
 	mailInbound: list(MAIL, GEMINI, ['MAIL_WEBHOOK_KEY']),
+	// SendGrid Event Webhook ECDSA verification key (Mail Settings → Event Webhook → Signed Event Webhook) (#4666).
+	sendgridEvents: list(['SENDGRID_WEBHOOK_PUBLIC_KEY']),
 	// The daily canary mails canary@ through SendGrid (functions/mail-health.js, #1900).
 	mailCanary: list(MAIL),
 	// The engagement scout (#1988): Gemini reads the posts and drafts replies, YouTube search finds the videos, and
