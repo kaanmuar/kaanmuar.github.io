@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-07T00:26:05.684Z",
+ "updatedAt": "2026-12-07T11:08:24.727Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -1024,6 +1024,9 @@
    },
    "bluesky": {
     "likes": 1
+   },
+   "linkedin": {
+    "impressions": 1
    }
   },
   "auto-2026-10-27/04-u-samsung-com": {
@@ -2759,11 +2762,19 @@
   "auto-2026-12-03/07-u-especialistasdentales-com-gt": {
    "telegram": {
     "views": 1
+   },
+   "linkedin": {
+    "impressions": 1,
+    "comments": 1
    }
   },
   "auto-2026-12-03/08-u-esppra-co-sz": {
    "telegram": {
     "views": 1
+   },
+   "linkedin": {
+    "impressions": 1,
+    "comments": 1
    }
   },
   "auto-2026-12-03/09-u-esprit-com-co": {
@@ -2820,9 +2831,18 @@
     "views": 1
    }
   },
+  "auto-2026-12-05/01-u-french-stream-net": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-05/02-u-freshconfort-com": {
    "telegram": {
     "views": 1
+   },
+   "linkedin": {
+    "impressions": 1,
+    "comments": 1
    }
   },
   "auto-2026-12-05/03-u-freundlichezaehne-at": {
@@ -2836,6 +2856,10 @@
    },
    "bluesky": {
     "likes": 1
+   },
+   "linkedin": {
+    "impressions": 1,
+    "comments": 1
    }
   },
   "battle-vs-2026-11/01-vs-seo-scorecard": {
@@ -3975,6 +3999,11 @@
     "views": 1
    }
   },
+  "live/2026-12-07": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "problem-seeds-2026-12/01-seed-01-traffic-flat": {
    "telegram": {
     "views": 1
@@ -4012,11 +4041,24 @@
    },
    "bluesky": {
     "likes": 1
+   },
+   "linkedin": {
+    "impressions": 1,
+    "views": 3,
+    "comments": 1
+   },
+   "x": {
+    "impressions": 1
    }
   },
   "problem-seeds-2026-12/04-seed-05-mobile-bounce": {
    "telegram": {
     "views": 1
+   },
+   "linkedin": {
+    "impressions": 2,
+    "views": 1,
+    "comments": 1
    }
   },
   "promo-social-hub-2026-10/01-one-page-en": {
@@ -5296,7 +5338,7 @@
     "impressions": 3
    },
    "telegram": {
-    "views": 354
+    "views": 357
    },
    "reddit": {
     "likes": 1
@@ -5608,9 +5650,6 @@
    "youtube": {
     "views": 36,
     "likes": 3
-   },
-   "facebook": {
-    "likes": 1
    }
   },
   "tips-horror-headers-2026-10/02-zombie-redirects": {
@@ -5711,16 +5750,16 @@
  },
  "pages": {
   "Facebook Page": {
-   "asked": 313,
-   "answered": 313,
-   "insights": 313
+   "asked": 311,
+   "answered": 311,
+   "insights": 311
   }
  },
  "channels": {
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2026-12-07T00:26:05.684Z",
+   "at": "2026-12-07T11:08:24.727Z",
    "history": [
     {
      "date": "2026-11-05",

@@ -509,6 +509,48 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/11-u-halfords-com.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
+      <title>Complete Crawler List For AI User-Agents (Nov 2026) via @sejournal, @vahandev</title>
+      <link>https://carlosandmunoz.com/social/pick/complete-crawler-list-for-ai-user-agents-nov-2026-via-sejour.html</link>
+      <guid isPermaLink="false">pick/complete-crawler-list-for-ai-user-agents-nov-2026-via-sejour</guid>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>SEO</category>
+      <description>Control AI visibility and server strain with a log-validated index of bots, complete with user-agent strings, official IP ranges, crawl rates, and allowlist/block best practices. The post Complete Crawler List For AI User-Agents (Nov 2026) appeared first on Search Engine Journal .
+
+Via Search Engine Journal, by Vahan Petrosyan, 2026-12-01.
+
+https://www.searchenginejournal.com/complete-crawler-list-for-ai-user-agents-nov-2026/588766/</description>
+      <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2025/11/ai-crawler-152.jpg" medium="image"/>
+    </item>
+    <item>
+      <title>Digital PR Is Not Link Building – 6 Habits To Drop</title>
+      <link>https://carlosandmunoz.com/social/pick/digital-pr-is-not-link-building-6-habits-to-drop.html</link>
+      <guid isPermaLink="false">pick/digital-pr-is-not-link-building-6-habits-to-drop</guid>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>SEO</category>
+      <description>Earn stronger digital PR coverage by replacing link-building habits with relevant pitches, timely stories, and goals that go beyond backlink counts. The post Digital PR Is Not Link Building – 6 Habits To Drop appeared first on Search Engine Journal .
+
+Via Search Engine Journal, by Vince Nero, 2026-12-01.
+
+https://www.searchenginejournal.com/digital-pr-is-not-link-building-6-habits-to-drop/596210/</description>
+      <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2026/11/customer-reviews-featured-596210-1600x840-1.webp" medium="image"/>
+    </item>
+    <item>
+      <title>Negative Search Result Removal: DIY, Lawyer, Or Reputation Firm? via @sejournal, @EraseDotCom</title>
+      <link>https://carlosandmunoz.com/social/pick/negative-search-result-removal-diy-lawyer-or-reputation-firm.html</link>
+      <guid isPermaLink="false">pick/negative-search-result-removal-diy-lawyer-or-reputation-firm</guid>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>SEO</category>
+      <description>A client just sent you a link they want gone. Here's when to handle it yourself, when to call a lawyer, and more. The post Negative Search Result Removal: DIY, Lawyer, Or Reputation Firm? appeared first on Search Engine Journal .
+
+Via Search Engine Journal, by Nicholas Lonski, 2026-12-01.
+
+https://www.searchenginejournal.com/remove-negative-search-results-erase-spa/594582/</description>
+      <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2026/10/featured-image-1-1-776.png" medium="image"/>
+    </item>
+    <item>
       <title>Traffic is flat and conversions slipped.</title>
       <link>https://carlosandmunoz.com/social/problem-seeds-2026-12/01-seed-01-traffic-flat.html</link>
       <guid isPermaLink="false">problem-seeds-2026-12/01-seed-01-traffic-flat</guid>
@@ -923,80 +965,18 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-05/feed/07-u-friocaf-cl.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
-      <title>Lonely Planet's home is 1.8 MB of HTML.</title>
-      <link>https://carlosandmunoz.com/social/runs-100/31-lonelyplanet.html</link>
-      <guid isPermaLink="false">runs-100/31-lonelyplanet</guid>
+      <title>An accessible monthly/yearly pricing toggle in Next.js 16: native radios, useId, and 5 traps I tested</title>
+      <link>https://carlosandmunoz.com/social/pick/an-accessible-monthly-yearly-pricing-toggle-in-next-js-16-na.html</link>
+      <guid isPermaLink="false">pick/an-accessible-monthly-yearly-pricing-toggle-in-next-js-16-na</guid>
       <pubDate>Sun, 06 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Worldwide</category>
-      <description>robots.txt blocks GPTBot from training but lets answer crawlers in, and sitemaps are listed. But every page analyzed ships over 500 KB of HTML, and the home page is 1.8 MB before compression, ahead of any image.
+      <category>Pick</category>
+      <category>Accessibility</category>
+      <description>A pricing toggle that works with Tab and arrow keys, tested on Next.js 16.5: hidden inputs, invisible focus, shared names, and a useSearchParams build error.
 
-The lesson for every team: Move bulky inline data out of the HTML and load it when needed. Smaller documents parse and paint sooner.
+Via DEV, by Nando Septian Husni, 2026-12-06.
 
-One automated analysis of public pages on 19 Oct 2026. A starting point, not a verdict.
-How the review works, step by step: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=lonelyplanet
-
-#WebPerformance #PageWeight #Travel #QA #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/31-lonelyplanet.jpg" length="249208" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/31-lonelyplanet.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>IKEA's home page is 1.9 MB of HTML.</title>
-      <link>https://carlosandmunoz.com/social/runs-100/32-ikea.html</link>
-      <guid isPermaLink="false">runs-100/32-ikea</guid>
-      <pubDate>Sun, 06 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Worldwide</category>
-      <description>security.txt, HSTS, nosniff, a sitemap, and robots.txt open to AI answer crawlers at the root. But all 19 pages analyzed ship more than 500 KB of HTML, and the US home page is 1.9 MB before compression.
-
-The lesson for every team: Measure HTML weight in CI with a budget. Inline state and repeated markup are the usual culprits.
-
-One automated analysis of public pages on 19 Oct 2026. A starting point, not a verdict.
-How the review works, step by step: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=ikea
-
-#WebPerformance #PageWeight #Ecommerce #QA #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/32-ikea.jpg" length="247584" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/32-ikea.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>ag.gov.tt: 47. The gap: AI crawler access.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-18/17-u-ag-gov-tt.html</link>
-      <guid isPermaLink="false">auto-2026-11-18/17-u-ag-gov-tt</guid>
-      <pubDate>Sat, 05 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and model-training crawlers are blocked by choice. But 1 AI answer or search crawler is blocked.
-
-The lesson for every team: Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training crawlers.
-
-One automated analysis of public pages on 18 Nov 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
-Read the complete report: https://carlosandmunoz.com/qa-review.html?live=u-ag-gov-tt
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#GEO #Automation #SEO #QA #AISearch #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-18/feed/17-u-ag-gov-tt.jpg" length="235398" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-18/feed/17-u-ag-gov-tt.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>allo-electricien.be: 82. The gap: framing.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-19/16-u-allo-electricien-be.html</link>
-      <guid isPermaLink="false">auto-2026-11-19/16-u-allo-electricien-be</guid>
-      <pubDate>Sat, 05 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But other sites can frame the page.
-
-Apply this: Send frame-ancestors 'self' in the CSP, or X-Frame-Options: SAMEORIGIN, so other sites cannot frame your pages.
-
-One automated analysis of public pages on 19 Nov 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
-The full report: https://carlosandmunoz.com/qa-review.html?live=u-allo-electricien-be
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #DevOps #SoftwareTesting #QA #Clickjacking #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/16-u-allo-electricien-be.jpg" length="239888" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/16-u-allo-electricien-be.jpg" medium="image" type="image/jpeg"/>
+https://dev.to/nandot12/an-accessible-monthlyyearly-pricing-toggle-in-nextjs-16-native-radios-useid-and-5-traps-i-132m</description>
+      <media:content url="https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fpublic-files.gumroad.com%2Fekvt2hnoqu3jxwbhshz5h41cclvj" medium="image"/>
     </item>
   </channel>
 </rss>

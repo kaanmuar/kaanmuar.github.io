@@ -1,0 +1,408 @@
+{
+ "batch": "auto-2026-12-07",
+ "at": "2026-12-07T11:03:24.967Z",
+ "posts": [
+  {
+   "id": "u-harcourtdentalclinic-ie",
+   "host": "harcourtdentalclinic.ie",
+   "title": [
+    "Scored {overall} of 100.",
+    "*The gap: form labels.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 59 form controls have no label.",
+   "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
+   "tags": [
+    "Accessibility",
+    "Forms",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-07T00:21:15.261Z",
+   "pages": 20,
+   "overall": 55,
+   "areas": {
+    "SEO": 67,
+    "GEO": 80,
+    "Analytics": 59,
+    "Security": 25,
+    "Accessibility": 56,
+    "Performance": 47
+   },
+   "fixLines": [
+    "// FM-01: Fields on…",
+    "await page.goto(BASE + \"/service/dental-implants/\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "FM-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-harleystreetdentalstudio-com",
+   "host": "harleystreetdentalstudio.com",
+   "title": [
+    "Scored {overall} of 100.",
+    "*The gap: HSTS.*"
+   ],
+   "body": "Every internal link that was opened answered, and model-training crawlers are blocked by choice. But HSTS is not sent.",
+   "action": "Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.",
+   "tags": [
+    "WebSecurity",
+    "HSTS",
+    "HTTPS"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-07T00:21:39.990Z",
+   "pages": 20,
+   "overall": 57,
+   "areas": {
+    "SEO": 81,
+    "GEO": 50,
+    "Analytics": 89,
+    "Security": 0,
+    "Accessibility": 55,
+    "Performance": 83
+   },
+   "fixLines": [
+    "// SEC-02: www.harleystreetdentalstudio.com sets…",
+    "expect(headers[\"strict-transport-security\"]).toBeTruthy();"
+   ],
+   "caseId": "SEC-02",
+   "status": "pending"
+  },
+  {
+   "id": "u-hartak-am",
+   "host": "hartak.am",
+   "title": [
+    "hartak.am: {overall}.",
+    "*The gap: framing.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But other sites can frame the page.",
+   "action": "Send frame-ancestors 'self' in the CSP, or X-Frame-Options: SAMEORIGIN, so other sites cannot frame your pages.",
+   "tags": [
+    "WebSecurity",
+    "Clickjacking",
+    "HTTPHeaders"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-07T00:22:14.498Z",
+   "pages": 20,
+   "overall": 68,
+   "areas": {
+    "SEO": 69,
+    "GEO": 77,
+    "Analytics": 54,
+    "Security": 46,
+    "Accessibility": 85,
+    "Performance": 77
+   },
+   "fixLines": [
+    "// SEC-04: hartak.am sets nosniff and a frame…",
+    "expect([headers[\"x-content-type-options\"]].join(\" \")).toMatch(/nosniff/i);",
+    "expect([headers[\"x-frame-options\"], headers[\"content-security-policy\"]].join(\" \")).toMat"
+   ],
+   "caseId": "SEC-04",
+   "status": "pending"
+  },
+  {
+   "id": "u-hartvannederland-nl",
+   "host": "hartvannederland.nl",
+   "title": [
+    "hartvannederland.nl: {overall}.",
+    "*The gap: ARIA roles.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But certain ARIA roles must be contained by particular parents.",
+   "action": "Use native HTML elements first. When you use ARIA roles, nest them the way the role requires.",
+   "tags": [
+    "Accessibility",
+    "ARIA",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-07T00:22:45.380Z",
+   "pages": 20,
+   "overall": 59,
+   "areas": {
+    "SEO": 61,
+    "GEO": 83,
+    "Analytics": 92,
+    "Security": 23,
+    "Accessibility": 46,
+    "Performance": 62
+   },
+   "fixLines": [
+    "// Gap: Certain ARIA roles must be contained by…",
+    "Use native HTML elements first. When you use ARIA roles, nest them the w"
+   ],
+   "caseId": "",
+   "status": "pending"
+  },
+  {
+   "id": "u-haskovo-net",
+   "host": "haskovo.net",
+   "title": [
+    "haskovo.net: {overall}.",
+    "*The gap: the sitemap host.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 174 sitemap URLs point at another host or scheme.",
+   "action": "Serve sitemap.xml from the same host as the pages it lists, and name it in robots.txt.",
+   "tags": [
+    "SEO",
+    "Sitemap",
+    "RobotsTxt"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-07T00:23:23.778Z",
+   "pages": 20,
+   "overall": 57,
+   "areas": {
+    "SEO": 72,
+    "GEO": 77,
+    "Analytics": 70,
+    "Security": 31,
+    "Accessibility": 40,
+    "Performance": 61
+   },
+   "fixLines": [
+    "// SEO-03: A sitemap for haskovo.net is…",
+    "expect(await res.text()).toMatch(/^sitemap:/im);"
+   ],
+   "caseId": "SEO-03",
+   "status": "pending"
+  },
+  {
+   "id": "u-hassconsult-com",
+   "host": "hassconsult.com",
+   "title": [
+    "hassconsult.com: {overall}.",
+    "*The gap: form labels.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 22 form controls have no label.",
+   "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
+   "tags": [
+    "Accessibility",
+    "Forms",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-07T00:23:59.857Z",
+   "pages": 20,
+   "overall": 59,
+   "areas": {
+    "SEO": 53,
+    "GEO": 88,
+    "Analytics": 62,
+    "Security": 15,
+    "Accessibility": 76,
+    "Performance": 70
+   },
+   "fixLines": [
+    "// FM-01: Fields on www.hassconsult.com/insights…",
+    "await page.goto(BASE + \"/insights\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "FM-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-hauptstadt-elektriker-de",
+   "host": "hauptstadt-elektriker.de",
+   "title": [
+    "Scored {overall} of 100.",
+    "*The gap: text contrast.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But elements must meet minimum color contrast ratio thresholds.",
+   "action": "Keep body text at a 4.5:1 contrast ratio or more against its background.",
+   "tags": [
+    "Accessibility",
+    "Contrast",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-07T00:24:26.369Z",
+   "pages": 7,
+   "overall": 73,
+   "areas": {
+    "SEO": 61,
+    "GEO": 80,
+    "Analytics": 97,
+    "Security": 54,
+    "Accessibility": 76,
+    "Performance": 77
+   },
+   "fixLines": [
+    "// A11Y-04: Text contrast and keyboard focus on…",
+    "await page.goto(BASE + path);",
+    "await page.evaluate(axe);"
+   ],
+   "caseId": "A11Y-04",
+   "status": "pending"
+  },
+  {
+   "id": "u-hauptstadtklima-de",
+   "host": "hauptstadtklima.de",
+   "title": [
+    "hauptstadtklima.de: {overall}.",
+    "*The gap: HSTS.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.",
+   "action": "Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.",
+   "tags": [
+    "WebSecurity",
+    "HSTS",
+    "HTTPS"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-07T00:24:44.016Z",
+   "pages": 20,
+   "overall": 56,
+   "areas": {
+    "SEO": 69,
+    "GEO": 69,
+    "Analytics": 97,
+    "Security": 8,
+    "Accessibility": 28,
+    "Performance": 85
+   },
+   "fixLines": [
+    "// SEC-02: hauptstadtklima.de sets HSTS",
+    "expect(headers[\"strict-transport-security\"]).toBeTruthy();"
+   ],
+   "caseId": "SEC-02",
+   "status": "pending"
+  },
+  {
+   "id": "u-havergal-on-ca",
+   "host": "havergal.on.ca",
+   "title": [
+    "havergal.on.ca: {overall}.",
+    "*The gap: ARIA roles.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But certain ARIA roles must be contained by particular parents.",
+   "action": "Use native HTML elements first. When you use ARIA roles, nest them the way the role requires.",
+   "tags": [
+    "Accessibility",
+    "ARIA",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-07T00:25:19.976Z",
+   "pages": 20,
+   "overall": 56,
+   "areas": {
+    "SEO": 62,
+    "GEO": 85,
+    "Analytics": 41,
+    "Security": 61,
+    "Accessibility": 29,
+    "Performance": 54
+   },
+   "fixLines": [
+    "// Gap: Certain ARIA roles must be contained by…",
+    "Use native HTML elements first. When you use ARIA roles, nest them the w"
+   ],
+   "caseId": "",
+   "status": "pending"
+  },
+  {
+   "id": "u-healthwave-ie",
+   "host": "healthwave.ie",
+   "title": [
+    "healthwave.ie: {overall}.",
+    "*The gap: ARIA roles.*"
+   ],
+   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But certain ARIA roles must contain particular children.",
+   "action": "Use native HTML elements first. When you use ARIA roles, nest them the way the role requires.",
+   "tags": [
+    "Accessibility",
+    "ARIA",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-07T00:31:07.985Z",
+   "pages": 20,
+   "overall": 74,
+   "areas": {
+    "SEO": 84,
+    "GEO": 85,
+    "Analytics": 82,
+    "Security": 69,
+    "Accessibility": 41,
+    "Performance": 85
+   },
+   "fixLines": [
+    "// Gap: Certain ARIA roles must contain particular…",
+    "Use native HTML elements first. When you use ARIA roles, nest them the w"
+   ],
+   "caseId": "",
+   "status": "pending"
+  },
+  {
+   "id": "u-hayat-ba",
+   "host": "hayat.ba",
+   "title": [
+    "hayat.ba: {overall}.",
+    "*The gap: AI crawler access.*"
+   ],
+   "body": "Every internal link that was opened answered, and model-training crawlers are blocked by choice. But 4 AI answer or search crawlers are blocked.",
+   "action": "Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training crawlers.",
+   "tags": [
+    "GEO",
+    "AISearch",
+    "RobotsTxt"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-07T00:31:33.898Z",
+   "pages": 20,
+   "overall": 51,
+   "areas": {
+    "SEO": 72,
+    "GEO": 47,
+    "Analytics": 84,
+    "Security": 23,
+    "Accessibility": 70,
+    "Performance": 24
+   },
+   "fixLines": [
+    "// GEO-01: AI answer and search crawlers may read…",
+    "expect(await res.text()).not.toMatch(new RegExp(\"^user-agent:\\\\s*(?:OAI-SearchBot|ChatGP"
+   ],
+   "caseId": "GEO-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-hbs-edu",
+   "host": "hbs.edu",
+   "title": [
+    "hbs.edu: {overall}.",
+    "*The gap: tap targets.*"
+   ],
+   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But all touch targets must be 24px large, or leave sufficient space.",
+   "action": "Make every link and button at least 24 by 24 px, with space between them.",
+   "tags": [
+    "Accessibility",
+    "MobileUX",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-07T00:32:26.807Z",
+   "pages": 20,
+   "overall": 63,
+   "areas": {
+    "SEO": 61,
+    "GEO": 80,
+    "Analytics": 85,
+    "Security": 8,
+    "Accessibility": 82,
+    "Performance": 77
+   },
+   "fixLines": [
+    "// MB-01: www.hbs.edu holds its layout at a 390…",
+    "await page.setViewportSize({ width: 390, height: 844 });",
+    "await page.goto(BASE + \"/\");",
+    "expect(overflow).toBeLessThanOrEqual(1);"
+   ],
+   "caseId": "MB-01",
+   "status": "pending"
+  }
+ ]
+}

@@ -3009,6 +3009,19 @@
    ],
    "at": "2026-11-13"
   },
+  "cataloniahotels.com": {
+   "country": "ES",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry ES",
+    "schema.org addressCountry ES (legal/contact page)",
+    "phone +34932360059",
+    "phone +34932360059 (legal/contact page)"
+   ],
+   "at": "2026-12-07"
+  },
   "cbaruba.org": {
    "country": "AW",
    "scope": "country",
@@ -3590,6 +3603,19 @@
    ],
    "at": "2026-11-09"
   },
+  "ciudaddelsaber.org": {
+   "country": "PA",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    "Google Maps link in PA",
+    "address names PA",
+    "RDAP registrant in PA",
+    "written in es, spoken in PA"
+   ],
+   "at": "2026-12-07"
+  },
   "ciudadredonda.org": {
    "country": "ES",
    "scope": "country",
@@ -3628,6 +3654,19 @@
     "written in es, spoken in PY"
    ],
    "at": "2026-11-09"
+  },
+  "clicinmobiliaria.com": {
+   "country": "DO",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry DO (legal/contact page)",
+    "phone +18295148080",
+    "phone +18295148080 (legal/contact page)",
+    "address names DO (legal/contact page)"
+   ],
+   "at": "2026-12-07"
   },
   "clickdigitalcr.com": {
    "country": "CR",
@@ -6082,6 +6121,19 @@
     "written in bg"
    ],
    "at": "2026-11-09"
+  },
+  "e7visualstudiodr.com": {
+   "country": "DO",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry DO",
+    "schema.org addressCountry DO (legal/contact page)",
+    "address names DO",
+    "address names DO (legal/contact page)"
+   ],
+   "at": "2026-12-07"
   },
   "easyliveauction.com": {
    "country": "GB",
@@ -11712,6 +11764,19 @@
    ],
    "at": "2026-12-04"
   },
+  "lavasquita.com": {
+   "country": "PA",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PA",
+    "schema.org addressCountry PA (legal/contact page)",
+    "phone +507 6785-7713",
+    "phone +507 6785-7713 (legal/contact page)"
+   ],
+   "at": "2026-12-07"
+  },
   "layupcloud.com": {
    "country": "LK",
    "scope": "country",
@@ -16106,6 +16171,19 @@
    ],
    "at": "2026-11-16"
   },
+  "prestapanama.com": {
+   "country": "PA",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PA",
+    "address names PA",
+    "address names PA (legal/contact page)",
+    "locale es-PA"
+   ],
+   "at": "2026-12-07"
+  },
   "prestigewings.com": {
    "country": "CR",
    "scope": "country",
@@ -17760,6 +17838,19 @@
    ],
    "at": "2026-11-09"
   },
+  "schneiderrentacar.com": {
+   "country": "DO",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry DO",
+    "phone +18295969855",
+    "Google Maps link in DO",
+    "locale es-DO"
+   ],
+   "at": "2026-12-07"
+  },
   "scholarshipsads.com": {
    "country": "",
    "scope": "worldwide",
@@ -18722,6 +18813,19 @@
    ],
    "at": "2026-11-09"
   },
+  "softdevrd.com": {
+   "country": "DO",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    "phone +1 (809) 794-8540 (legal/contact page)",
+    "address names DO (legal/contact page)",
+    "locale es-DO",
+    "locale es-DO (legal/contact page)"
+   ],
+   "at": "2026-12-07"
+  },
   "softwareperu1.com": {
    "country": "PE",
    "scope": "country",
@@ -18806,6 +18910,19 @@
     "phone +573209358747 (legal/contact page)"
    ],
    "at": "2026-11-10"
+  },
+  "solufime.com": {
+   "country": "DO",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    "phone +18095938694",
+    "phone +18095938694 (legal/contact page)",
+    "address names DO",
+    "address names DO (legal/contact page)"
+   ],
+   "at": "2026-12-07"
   },
   "sonaca.com": {
    "country": "BE",
@@ -19711,6 +19828,19 @@
    ],
    "at": "2026-11-16"
   },
+  "takum.io": {
+   "country": "DO",
+   "scope": "country",
+   "confidence": 0.88,
+   "by": "signals",
+   "evidence": [
+    "phone +18299907844 (legal/contact page)",
+    "Google Maps link in DO",
+    "Google Maps link in DO (legal/contact page)",
+    "address names DO"
+   ],
+   "at": "2026-12-07"
+  },
   "talabat.com": {
    "country": "AE",
    "scope": "country",
@@ -20402,6 +20532,18 @@
     "written in es, spoken in CR"
    ],
    "at": "2026-11-29"
+  },
+  "tiendasanthonys.com": {
+   "country": "DO",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry DO",
+    "phone +1-809-534-3232",
+    "written in es, spoken in DO"
+   ],
+   "at": "2026-12-07"
   },
   "tiffanyproduction.ba": {
    "country": "BA",

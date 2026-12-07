@@ -1,5 +1,5 @@
 {
- "since": "2026-12-07T00:20:38.848Z",
+ "since": "2026-12-07T11:01:05.509Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
@@ -667,14 +667,30 @@
   "halloweencostumes.com": "2026-12-07",
   "hadawebshop.hu": "2026-12-07",
   "halfords.com": "2026-12-07",
-  "handypayhaiti.com": "2026-12-07"
+  "handypayhaiti.com": "2026-12-07",
+  "harcourtdentalclinic.ie": "2026-12-07",
+  "harleystreetdentalstudio.com": "2026-12-07",
+  "hartak.am": "2026-12-07",
+  "hartvannederland.nl": "2026-12-07",
+  "haskovo.net": "2026-12-07",
+  "hassconsult.com": "2026-12-07",
+  "hauptstadt-elektriker.de": "2026-12-07",
+  "hauptstadtklima.de": "2026-12-07",
+  "havergal.on.ca": "2026-12-07",
+  "healthwave.ie": "2026-12-07",
+  "hayat.ba": "2026-12-07",
+  "hbs.edu": "2026-12-07"
  },
  "recent": [
+  "ax-target-size",
   "geo-crawlers",
-  "a11y-labels",
-  "ax-color-contrast",
-  "seo-sitemap-offhost",
+  "ax-aria-required-children",
+  "ax-aria-required-parent",
   "sec-hsts"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2026-12-07",
+  "count": 12,
+  "at": "2026-12-07T11:03:24.968Z"
+ }
 }
