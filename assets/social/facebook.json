@@ -2906,6 +2906,16 @@
     "checked": "2026-12-07T15:11:29.100Z"
    }
   ],
+  "auto-2026-12-07/01-u-democracyos-org": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1156444933417183",
+    "at": "2026-12-08T18:54:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T17:04:15.286Z"
+   }
+  ],
   "auto-2026-12-07/01-u-guampdn-com": [
    {
     "channel": "facebook",
@@ -2946,6 +2956,16 @@
     "checked": "2026-12-07T15:11:29.100Z"
    }
   ],
+  "auto-2026-12-07/02-u-useboom-ai": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "4461826124068733",
+    "at": "2026-12-08T21:42:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T17:04:27.290Z"
+   }
+  ],
   "auto-2026-12-07/03-u-guernseysports-com": [
    {
     "channel": "facebook",
@@ -2964,6 +2984,16 @@
     "at": "2026-12-08T23:06:00.000Z",
     "result": "queued",
     "checked": "2026-12-07T15:11:29.100Z"
+   }
+  ],
+  "auto-2026-12-07/03-u-portal-unimar-br": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1540036534619531",
+    "at": "2026-12-08T23:06:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T17:04:38.023Z"
    }
   ],
   "auto-2026-12-07/04-u-guerrastribales-es": [
