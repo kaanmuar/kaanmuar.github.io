@@ -2619,6 +2619,29 @@ async function liveReportsScoutJob() {
 
 exports.liveReportsScout = scheduled(withMailAndGithub, 'liveReportsScout', () => liveReportsScoutJob());
 
+const pagesWeightScout = require('./pages-weight-scout');
+const PAGES_WEIGHT_TICKET = 4740;
+
+// Pages weight scout (#4740): warn before the 1 GiB cap, name the Release offload, learn privately.
+async function pagesWeightScoutJob() {
+	const token = await githubApp.token();
+	if (!token) {
+		console.log('Pages weight scout: no GitHub token is set.');
+		return null;
+	}
+	const out = await pagesWeightScout.run({
+		fetchImpl: fetch,
+		githubGet: (path) => githubGet(path, token),
+		fileIssue: (issue) => openBoardIssue(Object.assign({ parent: PAGES_WEIGHT_TICKET }, issue), token),
+		db: getFirestore(),
+		now: Date.now(),
+	});
+	console.log('Pages weight scout: ' + out.summary);
+	return out;
+}
+
+exports.pagesWeightScout = scheduled(withMailAndGithub, 'pagesWeightScout', () => pagesWeightScoutJob());
+
 // The same for the Facebook queue: Cloud Scheduler starts it unless today's run (UTC) succeeded or is underway.
 const FACEBOOK_WORKFLOW = 'facebook-page.yml';
 

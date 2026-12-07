@@ -26,7 +26,7 @@ const GROWTH_LOCKS = [
 	{
 		id: 'pages-size',
 		topic: 'Pages size',
-		note: 'GitHub Pages caps the artifact at 1 GiB. Carousel/loop/story/document ride the batch GitHub Release with clips; only feed stays on Pages. Oversized ≠ stall — do not re-run Pages (#4639 / #4643).',
+		note: 'GitHub Pages caps the artifact at 1 GiB. Carousel/loop/story/document ride the batch GitHub Release with clips; only feed stays on Pages. Oversized ≠ stall — do not re-run Pages (#4639 / #4643). The Pages weight scout (#4740) reads assets/pages-weight.json daily: warn at 850 MB or <14 days runway, gate 980 MB; its issue names the heaviest group → move it to the Release + MEDIA_SKIP + git rm --cached.',
 	},
 	{
 		id: 'buffer-youtube',
