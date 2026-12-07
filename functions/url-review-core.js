@@ -511,9 +511,9 @@ async function proveOwner(asker, hostname, deps) {
 	return found.ok ? { kind: 'site', how: found.how, checked: true } : { kind: '', how: '', checked: false };
 }
 
-// Active probes (CORS and open redirect, #4779) need the site proof for this exact host: the DNS TXT or homepage token
-// checked in this run, or an unexpired site row rememberSiteProof stored. The "own" mailbox reason and operator
-// "credentials" rows never open them, even when proveOwner accepted the asker for them.
+// Active probes (exposed files #4787, CORS and open redirect #4779) need the site proof for this exact host: the DNS TXT
+// or homepage token checked in this run, or an unexpired site row rememberSiteProof stored. The "own" mailbox reason and
+// operator "credentials" rows never open them, even when proveOwner accepted the asker for them.
 function siteProven(asker, hostname, proof, now) {
 	if (proof && proof.kind === 'site') return true;
 	const src = asker || {};
@@ -6661,7 +6661,8 @@ async function reviewTarget(rawUrl, hooks) {
 			? Promise.resolve(null)
 			: proofPromise
 					.then((proof) => {
-						if (!proof || !proof.kind) return { locked: true };
+						// Exact-host site proof only (#4787): mailbox "own" and operator credentials stay locked.
+						if (!siteProven(controls.asker, origin.hostname, proof)) return { locked: true };
 						if (halt()) return null;
 						const readCapped = async (url) => {
 							const target = new URL(url);
