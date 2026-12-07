@@ -29,16 +29,6 @@ const CHANGES = [
 		],
 	},
 	{
-		date: '2026-12-06',
-		items: [
-			{
-				face: 'exposed',
-				t: 'Leaked keys in pages and scripts',
-				d: 'The review now spots secret keys and tokens left in public pages and in the scripts they load, such as payment, AI, cloud, chat, email and code-hosting keys. The report names the key type and where it was seen, never the key. Keys meant to be public are listed as a note, not a leak.',
-			},
-		],
-	},
-	{
 		date: '2026-12-05',
 		items: [
 			{
