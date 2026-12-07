@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const auth = require('../functions/url-review-auth');
 const reviewPromise = require('../functions/url-review-promise');
-const { fulfillSoftPreview, softThenUnlock } = require('./soft-gate');
+const { fulfillSoftPreview, softThenPaidUnlock } = require('./soft-gate');
 
 const TERMS = fs
 	.readFileSync(path.join(__dirname, '../js/qa-review.js'), 'utf8')
@@ -90,7 +90,7 @@ async function openReview(page, file, last) {
 		document.querySelector('input[name="reasonCode"][value="teaching"]').checked = true;
 		document.getElementById('url').value = 'example.com';
 	});
-	await softThenUnlock(page, expect);
+	await softThenPaidUnlock(page, expect);
 	await expect.poll(() => seen.runs).toBe(1);
 	return seen;
 }

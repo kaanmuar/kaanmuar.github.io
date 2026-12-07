@@ -1,7 +1,7 @@
 const { test, expect } = require('./net-guard');
 const auth = require('../functions/url-review-auth');
 const sample = require('../assets/qa-review-sample.json');
-const { fulfillSoftPreview, softThenUnlock, softPreviewFromHero } = require('./soft-gate');
+const { fulfillSoftPreview, softThenPaidUnlock, softPreviewFromHero } = require('./soft-gate');
 
 const ANA = 'a'.repeat(64);
 
@@ -218,9 +218,7 @@ test.describe('Terms on submit (#1090)', () => {
 		await expect(page.locator('#gate')).toBeHidden();
 	});
 
-	test('a review soft-previews first; Unlock goes to $29 Starter checkout (pay-before-OAuth)', async ({
-		page,
-	}) => {
+	test('a review soft-previews first; Unlock goes to $29 Starter checkout (pay-before-OAuth)', async ({ page }) => {
 		await prime(page, { terms: false });
 		const store = await signedIn(page);
 		const calls = await backend(page, store);
@@ -346,7 +344,7 @@ test.describe('A first review from the hero (#2756)', () => {
 		await expect(page.locator('#stage-sample-open')).toBeFocused();
 	});
 
-	test('on a phone Unlock opens the terms at the top, Accept comes into view once all are ticked, and Close stays on screen in a report', async ({
+	test('on a phone Unlock goes to checkout first, the terms open at the top after pay, Accept comes into view once all are ticked, and Close stays on screen in a report', async ({
 		page,
 	}) => {
 		await page.setViewportSize({ width: 390, height: 844 });
@@ -354,7 +352,8 @@ test.describe('A first review from the hero (#2756)', () => {
 		await backend(page);
 		await page.goto('/qa-review.html');
 		await page.locator('#url').fill('example.com');
-		await softThenUnlock(page, expect);
+		// Buy-click (#4650): Unlock pays Starter first (asserted in qa-review-price.spec.js); the terms open after checkout.
+		await softThenPaidUnlock(page, expect, { terms: false });
 		await expect(page.locator('#gate-close')).toBeInViewport();
 		await page.locator('#terms-all').check();
 		await expect(page.locator('#accept')).toBeInViewport();
@@ -422,7 +421,7 @@ test.describe('The You step (#2769)', () => {
 		const you = page.locator('#req-you');
 		await expect(page.locator('#own-note')).toBeVisible();
 		await expect(you).toHaveClass(/\bdone\b/);
-		await softThenUnlock(page, expect);
+		await softThenPaidUnlock(page, expect);
 		await expect(page.locator('#email-error')).toHaveText(
 			'Use an email at the same domain as the site. That shows the mailbox is on that host. It does not prove legal ownership.'
 		);
@@ -449,7 +448,7 @@ test.describe('The You step (#2769)', () => {
 		await page.locator('#url').fill('carlosandmunoz.com');
 		await page.locator('#name').fill('Ana');
 		await page.locator('#reasons input[value="own"]').check();
-		await softThenUnlock(page, expect);
+		await softThenPaidUnlock(page, expect);
 		await expect(page.locator('#email-error')).not.toBeEmpty();
 		await page.locator('#url').fill('example.com');
 		await expect(page.locator('#email-error')).toBeEmpty();
@@ -466,7 +465,7 @@ test.describe('The You step (#2769)', () => {
 		await page.locator('#url').fill('carlosandmunoz.com');
 		await page.locator('#name').fill('Ana');
 		await page.locator('#reasons input[value="own"]').check();
-		await softThenUnlock(page, expect);
+		await softThenPaidUnlock(page, expect);
 		await expect(page.locator('#email-error')).toHaveText(
 			'Usa un correo del mismo dominio que el sitio. Eso muestra que el buzón está en ese host. No prueba la propiedad legal.'
 		);
@@ -481,7 +480,7 @@ test.describe('The You step (#2769)', () => {
 		await expect(page.locator('#sign-in-done')).toBeVisible();
 		await page.locator('#url').fill('example.com');
 		await page.locator('#name').fill('1');
-		await softThenUnlock(page, expect);
+		await softThenPaidUnlock(page, expect);
 		await expect(page.locator('#name-error')).toHaveText('Enter your name.');
 		await expect(page.locator('#req-you')).not.toHaveClass(/\bdone\b/);
 		await page.locator('#name').fill('Ana');
@@ -1101,17 +1100,20 @@ test.describe('Report section index (#2770)', () => {
 			expect(await sheetOpacity(page)).toEqual({ alpha: 1, image: 'none', filter: 'none' });
 			await expect
 				.poll(() =>
-					page.locator('#dash-overlay .kpi').first().evaluate((el) => {
-						const style = getComputedStyle(el);
-						const probe = document.createElement('i');
-						probe.style.color = style.backgroundColor;
-						document.body.appendChild(probe);
-						const alpha = getComputedStyle(probe)
-							.color.match(/[\d.]+/g)
-							.map(Number)[3];
-						probe.remove();
-						return { alpha: alpha === undefined ? 1 : alpha, filter: style.backdropFilter };
-					})
+					page
+						.locator('#dash-overlay .kpi')
+						.first()
+						.evaluate((el) => {
+							const style = getComputedStyle(el);
+							const probe = document.createElement('i');
+							probe.style.color = style.backgroundColor;
+							document.body.appendChild(probe);
+							const alpha = getComputedStyle(probe)
+								.color.match(/[\d.]+/g)
+								.map(Number)[3];
+							probe.remove();
+							return { alpha: alpha === undefined ? 1 : alpha, filter: style.backdropFilter };
+						})
 				)
 				.toEqual({ alpha: 1, filter: 'none' });
 		}
@@ -1126,8 +1128,7 @@ test.describe('Report section index (#2770)', () => {
 		await page.setViewportSize({ width: 1280, height: 900 });
 		await openSample(page);
 		const long =
-			'/v3/signin/identifier?opparams=' +
-			encodeURIComponent('https://accounts.google.com/' + 'x'.repeat(180));
+			'/v3/signin/identifier?opparams=' + encodeURIComponent('https://accounts.google.com/' + 'x'.repeat(180));
 		const sizes = await page.evaluate((path) => {
 			const host = document.querySelector('#report') || document.body;
 			const seo = document.createElement('table');
@@ -1295,14 +1296,14 @@ test.describe('Form errors in the page language (#2837)', () => {
 			// Soft gate (#3478): Unlock validates the You step; frameworks/reason are filled for the full crawl.
 			await page.locator('#name').fill('1');
 			await page.locator('#url').fill('example.com');
-			await softThenUnlock(page, expect);
+			await softThenPaidUnlock(page, expect);
 			await expect(page.locator('#name-error')).toHaveText(say('nameNeeded'));
 			await expect(page.locator('#name-error')).not.toHaveText(EN.word('fieldError', 'nameNeeded'));
 			await expect(page.locator('#form-status')).toHaveText(say('nameNeeded'));
 
 			await page.locator('#name').fill('Ana');
 			// Unlock closed the soft-preview dash to show the name error; soft-run again then Unlock.
-			await softThenUnlock(page, expect);
+			await softThenPaidUnlock(page, expect);
 			await expect(page.locator('#email-error')).toHaveText(say('mailDead'));
 			await expect(page.locator('#url-error')).toHaveText(say('urlPrivate'));
 			await expect(page.locator('#form-status')).toHaveText(say('mailDead'));

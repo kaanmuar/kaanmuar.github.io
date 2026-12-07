@@ -4,7 +4,7 @@ const path = require('path');
 const auth = require('../functions/url-review-auth');
 const offers = require('../functions/url-review-offers');
 const sample = require('../assets/qa-review-sample.json');
-const { fulfillSoftPreview, softThenUnlock } = require('./soft-gate');
+const { fulfillSoftPreview, softThenPaidUnlock } = require('./soft-gate');
 
 const TERMS = fs
 	.readFileSync(path.join(__dirname, '../js/qa-review.js'), 'utf8')
@@ -142,7 +142,7 @@ test.describe('Runs on a pass', () => {
 		const seen = await openReview(page, ON_PASS);
 		await keepFrameworks(page, ['Playwright', 'Cypress']);
 		await fillRequest(page);
-		await softThenUnlock(page, expect);
+		await softThenPaidUnlock(page, expect);
 		await expect.poll(() => seen.runs.length).toBe(1);
 		await expect(page.locator('#run-total')).toBeHidden();
 		expect(seen.quotes).toHaveLength(0);
@@ -190,7 +190,7 @@ test.describe('Runs on a pass', () => {
 		);
 		await keepFrameworks(page, FOUR);
 		await fillRequest(page);
-		await softThenUnlock(page, expect);
+		await softThenPaidUnlock(page, expect);
 		const box = page.locator('#run-total');
 		await expect(box).toBeVisible();
 		await expect(box.locator('#run-total-lines li')).toHaveText([
@@ -246,7 +246,7 @@ test.describe('The pass offered beside a paid total', () => {
 		);
 		await keepFrameworks(page, ['Playwright', 'Cypress', 'Jest']);
 		await fillRequest(page);
-		await softThenUnlock(page, expect);
+		await softThenPaidUnlock(page, expect);
 		const offer = page.locator('#run-total-offer');
 		await expect(offer).toBeVisible();
 		await expect(offer.locator('#run-total-offer-text')).toHaveText(
@@ -267,7 +267,7 @@ test.describe('The pass offered beside a paid total', () => {
 		);
 		await keepFrameworks(page, ['Playwright', 'Cypress', 'Jest']);
 		await fillRequest(page);
-		await softThenUnlock(page, expect);
+		await softThenPaidUnlock(page, expect);
 		await expect(page.locator('#run-total-offer-go')).toBeVisible();
 		await page.evaluate(() => window.ReviewAuth.expire());
 		await page.locator('#run-total-offer-go').click();
@@ -293,7 +293,7 @@ test.describe('The pass offered beside a paid total', () => {
 		);
 		await keepFrameworks(page, ['Playwright', 'Cypress', 'Jest']);
 		await fillRequest(page);
-		await softThenUnlock(page, expect);
+		await softThenPaidUnlock(page, expect);
 		await expect(page.locator('#fw-picker .price-tag')).toHaveCount(3);
 		await expect(page.locator('#run-total-offer-text')).toHaveText(
 			'Your pass is used up or ended. Or 25 runs for 79 USD with the Team pass, for 30 days.'

@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const auth = require('../functions/url-review-auth');
 const sample = require('../assets/qa-review-sample.json');
-const { fulfillSoftPreview, softThenUnlock } = require('./soft-gate');
+const { fulfillSoftPreview, softThenUnlock, softThenPaidUnlock } = require('./soft-gate');
 
 const TERMS = fs
 	.readFileSync(path.join(__dirname, '../js/qa-review.js'), 'utf8')
@@ -284,7 +284,7 @@ test.describe('The static price list is gone', () => {
 		await page.locator('#req-cases > summary').click();
 		await expect(page.getByRole('checkbox', { name: /Cypress.*suma 5 dólares estadounidenses/ })).toBeChecked();
 		await fillRequest(page);
-		await softThenUnlock(page, expect);
+		await softThenPaidUnlock(page, expect);
 		const box = page.locator('#run-total');
 		await expect(box.locator('#run-total-title')).toHaveText('El total de esta revisión');
 		await expect(box.locator('#run-total-saved')).toHaveText('Se guarda en Tus revisiones durante 12 meses.');
