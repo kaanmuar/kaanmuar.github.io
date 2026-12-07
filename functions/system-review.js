@@ -4,6 +4,7 @@
    run({ fetch, token, now }) -> { problems: [{ job, why }], rows: [{ label, value }] }. A source GitHub will not
    show the app (a missing permission) becomes a row that says so, never a problem. */
 const liveReportsBatch = require('./live-reports-batch');
+const pagesWeight = require('./pages-weight-scout');
 const REPO = 'kaanmuar/kaanmuar.github.io';
 const LIVE_INDEX = 'https://carlosandmunoz.com/assets/live-reports/index.json';
 const DAY = 864e5;
@@ -366,6 +367,16 @@ async function run({ fetch, token, now, liveReportsState: stateOverride }) {
 		}
 	} catch (error) {
 		rows.push({ label: 'Live Reports index', value: 'unread: ' + clip(error.message, 80) });
+	}
+
+	// Pages weight (#4740): warn before the 1 GiB cap, from the report each deploy publishes.
+	try {
+		const verdict = pagesWeight.diagnose({ report: await pagesWeight.readReport(fetch), now });
+		rows.push({ label: 'Pages weight', value: clip(verdict.why, 160) });
+		if (['warn', 'over', 'stale'].includes(verdict.level))
+			problems.push({ job: 'Pages weight', why: clip(verdict.why, 320) });
+	} catch (error) {
+		rows.push({ label: 'Pages weight', value: 'unread: ' + clip(error.message, 80) });
 	}
 
 	return { problems, rows };

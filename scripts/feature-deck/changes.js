@@ -31,6 +31,11 @@ const CHANGES = [
 				t: 'Attack evidence as SARIF for pipelines',
 				d: 'On a paid report with attack-source findings, downloading the evidence PDF also saves a SARIF file next to the JSON pack, with the same rows and site link, for security tools and auditors.',
 			},
+			{
+				face: 'privacy',
+				t: 'Consent proof on analytics findings',
+				d: 'On a paid report, analytics and consent findings can show a before-and-after table from the browser pass: which trackers sent requests and which cookies appeared before any choice, and what still fired after Reject.',
+			},
 		],
 	},
 	{

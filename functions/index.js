@@ -2655,6 +2655,29 @@ async function liveReportsScoutJob() {
 
 exports.liveReportsScout = scheduled(withMailAndGithub, 'liveReportsScout', () => liveReportsScoutJob());
 
+const pagesWeightScout = require('./pages-weight-scout');
+const PAGES_WEIGHT_TICKET = 4740;
+
+// Pages weight scout (#4740): warn before the 1 GiB cap, name the Release offload, learn privately.
+async function pagesWeightScoutJob() {
+	const token = await githubApp.token();
+	if (!token) {
+		console.log('Pages weight scout: no GitHub token is set.');
+		return null;
+	}
+	const out = await pagesWeightScout.run({
+		fetchImpl: fetch,
+		githubGet: (path) => githubGet(path, token),
+		fileIssue: (issue) => openBoardIssue(Object.assign({ parent: PAGES_WEIGHT_TICKET }, issue), token),
+		db: getFirestore(),
+		now: Date.now(),
+	});
+	console.log('Pages weight scout: ' + out.summary);
+	return out;
+}
+
+exports.pagesWeightScout = scheduled(withMailAndGithub, 'pagesWeightScout', () => pagesWeightScoutJob());
+
 // The same for the Facebook queue: Cloud Scheduler starts it unless today's run (UTC) succeeded or is underway.
 const FACEBOOK_WORKFLOW = 'facebook-page.yml';
 
@@ -2836,6 +2859,9 @@ async function mailBatchFinished(id, doc, meta) {
 const urlReview = require('./url-review-core');
 const fixDiffWire = require('./url-review-fix-diff-wire');
 const softQuota = require('./url-review-soft-quota');
+const egressCooldown = require('./url-review-egress-cooldown');
+const scrapeGuard = require('./url-review-scrape-guard');
+const evidenceDownload = require('./url-review-evidence-download');
 const lookalikes = require('./url-review-lookalikes');
 const newsWire = require('./news-wire');
 const reviewDesk = require('./url-review-desk');
@@ -2855,6 +2881,34 @@ function reviewClientIp(req) {
 	return String(req.ip || forwarded || '')
 		.trim()
 		.slice(0, 80);
+}
+
+async function guardEgressCrawl(url, source) {
+	if (egressCooldown.skipSource(source)) return;
+	const gate = await egressCooldown.assertCanCrawl(getFirestore(), egressCooldown.hostOfUrl(url), {
+		env: process.env,
+	});
+	if (!gate.ok) {
+		const err = new Error(gate.message);
+		err.status = 429;
+		err.code = gate.code;
+		err.retryAfterSec = gate.retryAfterSec;
+		throw err;
+	}
+}
+
+async function recordEgressCrawl(url, source, reportId) {
+	if (egressCooldown.skipSource(source)) return;
+	const host = egressCooldown.hostOfUrl(url);
+	if (!host) return;
+	await egressCooldown.markCrawled(getFirestore(), host, reportId, { env: process.env });
+}
+
+function reviewFnBase() {
+	return String(process.env.REVIEW_FN_URL || 'https://us-central1-carlosm-interactive-cv.cloudfunctions.net/reviewUrl').replace(
+		/\/$/,
+		''
+	);
 }
 
 // The Places lookup of the Local check (#2067), counted per UTC day in url_review_places for Jarvis > Local (#2118).
@@ -3130,6 +3184,34 @@ async function storePdf(base64, filename) {
 		'?alt=media&token=' +
 		token
 	);
+}
+
+async function evidencePdfForAccount(data, lang) {
+	const gate = evidencePdf.meta(data);
+	if (!gate.ok) return { status: 404, error: gate.reason };
+	if (!evidencePdf.paidReport(data)) {
+		return { status: 402, error: 'This evidence PDF is only for a paid report.', paymentRequired: true };
+	}
+	const built = evidencePdf.page(data, { lang: lang || data.lang });
+	const pdf = await printHtml(built.html);
+	if (!pdf) {
+		return { status: 503, error: 'The evidence PDF did not print. Try again in a moment.' };
+	}
+	let pdfBytes = null;
+	try {
+		pdfBytes = Buffer.from(String(pdf), 'base64');
+	} catch (_) {
+		pdfBytes = null;
+	}
+	const pack = evidencePdf.manifest(data, { lang: lang || data.lang, pdfBytes: pdfBytes || undefined });
+	return {
+		status: 200,
+		ok: true,
+		pdf,
+		filename: built.filename,
+		manifest: pack.ok ? pack.pack : null,
+		manifestFilename: pack.ok ? pack.filename : null,
+	};
 }
 
 /** Resolve url_review_accounts by apiToken.id for MCP auth (#3626). */
@@ -6671,6 +6753,42 @@ async function reviewSignIn(req, res, pathName) {
 	res.status(404).json({ error: 'Not found.' });
 }
 
+async function reviewEvidenceDownloadGet(req, res) {
+	const id = String((req.query && req.query.id) || '')
+		.replace(/[^a-f0-9]/g, '')
+		.slice(0, 32);
+	const token = String((req.query && req.query.token) || '').slice(0, 120);
+	if (!id || !token) {
+		res.status(400).json({ error: 'Missing report id or download token.' });
+		return;
+	}
+	const snap = await getFirestore().collection('url_reviews').doc(id).get();
+	if (!snap.exists) {
+		res.status(404).json({ error: 'That report was not found.' });
+		return;
+	}
+	const data = Object.assign({ id }, snap.data() || {});
+	const verified = evidenceDownload.verifyDownloadToken(token, id, data.email, { env: process.env });
+	if (!verified.ok) {
+		res.status(403).json({ error: 'This evidence link expired or is not valid. Request a new one from your account.' });
+		return;
+	}
+	const lang = (req.query && req.query.lang) || data.lang;
+	const out = await evidencePdfForAccount(data, lang);
+	if (!out.ok) {
+		res.status(out.status || 500).json({ error: out.error, paymentRequired: out.paymentRequired || false });
+		return;
+	}
+	res.status(200).json({
+		ok: true,
+		pdf: out.pdf,
+		filename: out.filename,
+		manifest: out.manifest,
+		manifestFilename: out.manifestFilename,
+		expiresAt: verified.expiresAt,
+	});
+}
+
 // The account page signs in through /auth/*; the session and device key come in the body.
 async function reviewAccount(req, res, pathName) {
 	if (req.method !== 'POST') {
@@ -6816,39 +6934,30 @@ async function reviewAccount(req, res, pathName) {
 			res.status(404).json({ error: 'That report is not under this account.' });
 			return;
 		}
-		if (!evidencePdf.paidReport(data)) {
-			res.status(402).json({ error: 'This evidence PDF is only for a paid report.', paymentRequired: true });
+		const out = await evidencePdfForAccount(data, body.lang);
+		if (!out.ok) {
+			res.status(out.status || 500).json({
+				error: out.error,
+				paymentRequired: out.paymentRequired || false,
+			});
 			return;
 		}
-		const gate = evidencePdf.meta(data);
-		if (!gate.ok) {
-			res.status(404).json({ error: gate.reason });
-			return;
-		}
-		const lang = body.lang || data.lang;
-		const built = evidencePdf.page(data, { lang });
-		const pdf = await printHtml(built.html);
-		if (!pdf) {
-			res.status(503).json({ error: 'The evidence PDF did not print. Try again in a moment.' });
-			return;
-		}
-		// Structured pack JSON rides with the PDF (#4697). Hash the decoded PDF bytes when printHtml returns base64.
-		let pdfBytes = null;
-		try {
-			pdfBytes = Buffer.from(String(pdf), 'base64');
-		} catch (_) {
-			pdfBytes = null;
-		}
-		const pack = evidencePdf.manifest(data, { lang, pdfBytes: pdfBytes || undefined });
-		const sarifOut = evidenceSarif.sarif(data, { lang });
+		const minted = evidenceDownload.mintDownloadToken(id, signedIn.email, { env: process.env });
+		const downloadUrl = minted.ok
+			? evidenceDownload.downloadPath(reviewFnBase(), id, minted.token)
+			: '';
+		const sarifOut = evidenceSarif.sarif(data, { lang: body.lang || data.lang });
 		res.status(200).json({
 			ok: true,
-			pdf,
-			filename: built.filename,
-			manifest: pack.ok ? pack.pack : null,
-			manifestFilename: pack.ok ? pack.filename : null,
+			pdf: out.pdf,
+			filename: out.filename,
+			manifest: out.manifest,
+			manifestFilename: out.manifestFilename,
 			sarif: sarifOut.ok ? sarifOut.log : null,
 			sarifFilename: sarifOut.ok ? sarifOut.filename : null,
+			downloadUrl: downloadUrl || undefined,
+			downloadExpiresAt: minted.ok ? minted.expiresAt : undefined,
+			downloadTtlSec: minted.ok ? minted.ttlSec : undefined,
 		});
 		return;
 	}
@@ -7411,6 +7520,15 @@ exports.reviewUrl = functions
 			return;
 		}
 		if (pathName.indexOf('/account/') !== -1) {
+			if (req.method === 'GET' && pathName.endsWith('/account/evidence/download')) {
+				try {
+					await reviewEvidenceDownloadGet(req, res);
+				} catch (error) {
+					console.error('Evidence download failed:', error);
+					if (!res.headersSent) res.status(500).json({ error: 'The evidence PDF did not download.' });
+				}
+				return;
+			}
 			try {
 				await reviewAccount(req, res, pathName);
 			} catch (error) {
@@ -7835,6 +7953,28 @@ exports.reviewUrl = functions
 			} catch (error) {
 				console.error('Country decisions failed:', error);
 				res.status(503).json({ error: 'The decisions are not available right now.' });
+			}
+			return;
+		}
+		if (req.method === 'GET' && /\/live-reports\/index\.json$/.test(pathName)) {
+			const scrape = await scrapeGuard.takeAnonRead(getFirestore(), reviewClientIp(req), {
+				kind: 'live-index',
+				env: process.env,
+			});
+			if (!scrape.ok) {
+				res.set('Retry-After', String(scrape.retryAfterSec || 60));
+				res.status(429).json({
+					error: scrapeGuard.throttleMessage(scrape.retryAfterSec),
+					code: scrape.code || 'scrape-throttle',
+				});
+				return;
+			}
+			try {
+				const index = await liveReportIndex();
+				res.status(200).json(index || { reports: [] });
+			} catch (error) {
+				console.error('Live reports index failed:', error);
+				res.status(503).json({ error: 'The Live Reports index is not available right now.' });
 			}
 			return;
 		}
@@ -9092,6 +9232,20 @@ exports.reviewUrl = functions
 				res.status(400).json({ error: 'Missing report id.' });
 				return;
 			}
+			if (req.method === 'GET') {
+				const scrape = await scrapeGuard.takeAnonRead(getFirestore(), reviewClientIp(req), {
+					kind: 'review-open',
+					env: process.env,
+				});
+				if (!scrape.ok) {
+					res.set('Retry-After', String(scrape.retryAfterSec || 60));
+					res.status(429).json({
+						error: scrapeGuard.throttleMessage(scrape.retryAfterSec),
+						code: scrape.code || 'scrape-throttle',
+					});
+					return;
+				}
+			}
 			const snap = await getFirestore().collection('url_reviews').doc(id).get();
 			if (!snap.exists) {
 				res.status(404).json({ error: 'That report was not found.' });
@@ -9524,6 +9678,7 @@ async function runSoftPreview(req, res) {
 			depth: urlReview.SOFT_PREVIEW_DEPTH,
 		});
 		writeLine({ type: 'log', text: 'Soft preview of the pasted URL (1 page).' });
+		await guardEgressCrawl(intake.value.url, 'soft-preview');
 		const report = await urlReview.reviewTarget(intake.value.url, {
 			softPreview: true,
 			log: (text) => writeLine({ type: 'log', text }),
@@ -9549,6 +9704,7 @@ async function runSoftPreview(req, res) {
 		});
 		writeLine({ type: 'log', text: 'Saving the soft preview.' });
 		await getFirestore().collection('url_reviews').doc(report.id).set(record);
+		if (record.status !== 'failed') await recordEgressCrawl(intake.value.url, 'soft-preview', report.id);
 		await rememberReview(record.status === 'stopped' ? 'stopped' : 'soft-preview', record);
 		const shown = urlReview.previewReport(report);
 		const softLiveBrand = email ? await brandingForEmail(email) : null;
@@ -9568,7 +9724,12 @@ async function runSoftPreview(req, res) {
 		res.end();
 	} catch (error) {
 		console.error('Soft preview failed:', error);
-		writeLine({ type: 'error', error: error.message || 'The preview failed.' });
+		writeLine({
+			type: 'error',
+			error: error.message || 'The preview failed.',
+			code: error.code || '',
+			retryAfterSec: error.retryAfterSec || 0,
+		});
 		res.end();
 	}
 }
@@ -9767,6 +9928,8 @@ async function runReview(req, res, placeOf) {
     if (decision.pass) writeLine({ type: "log", text: "This run uses your " + decision.pass.name + " pass: " + decision.pass.left + (decision.pass.left === 1 ? " run" : " runs") + " left after it." });
     const asked = (() => { try { return urlReview.registryDomain(new URL(intake.value.url).hostname); } catch (error) { return ""; } })();
     const ranksPromise = base ? reviewMarket.trancoRanks([urlReview.registryDomain(base.report.host), asked]).catch(() => []) : null;
+    const egressSource = testRun ? "test" : "intake";
+    await guardEgressCrawl(intake.value.url, egressSource);
     const report = await urlReview.reviewTarget(intake.value.url, {
       log: (text) => writeLine({ type: "log", text }),
       stopped: () => stopped,
@@ -9828,6 +9991,7 @@ async function runReview(req, res, placeOf) {
     }
     writeLine({ type: "log", text: "Saving the report." });
     await getFirestore().collection("url_reviews").doc(report.id).set(record);
+    if (record.status !== "failed") await recordEgressCrawl(intake.value.url, egressSource, report.id);
     await countReviewed(report);
     await saveReviewThreats(record);
     await rememberReview(record.status === "stopped" ? "stopped" : "report", record);
@@ -9862,6 +10026,23 @@ async function runReview(req, res, placeOf) {
     res.end();
   } catch (error) {
     console.error("URL review failed:", error);
+    if (error && error.code === "egress-cooldown") {
+      writeLine({
+        type: "error",
+        error: error.message,
+        code: error.code,
+        retryAfterSec: error.retryAfterSec || 0,
+      });
+      if (decision.pass) await giveBackPassRun(decision.pass.id, decision.consumeId);
+      else if (usedCredit) {
+        try {
+          await getFirestore().collection("url_reviews").doc(usedCredit.id).delete();
+        } catch (_) {}
+      }
+      if (lockedCredit) await unlockCredit(lockedCredit);
+      res.end();
+      return;
+    }
     const failed = {
       runId,
       name: intake.value.name,
@@ -13123,6 +13304,34 @@ exports.mailCanary = scheduled(
 	'mailCanary',
 	mailCanaryRun
 );
+
+// SendGrid Event Webhook (signed ECDSA) → Firestore email_events for Jarvis bounce/block alerts (#4666).
+const sendgridEvents = require('./sendgrid-events');
+exports.sendgridEvents = functions
+	.runWith({ timeoutSeconds: 60, memory: '256MB', maxInstances: 5, secrets: SECRETS.sendgridEvents })
+	.https.onRequest(async (req, res) => {
+		res.set('X-Robots-Tag', 'noindex');
+		try {
+			const db = getFirestore();
+			const out = await sendgridEvents.handle(req, {
+				publicKey: process.env.SENDGRID_WEBHOOK_PUBLIC_KEY || '',
+				now: Date.now(),
+				store: {
+					async set(id, row) {
+						const expireAt = new Date(Date.now() + 90 * 24 * 3600 * 1000);
+						await db
+							.collection('email_events')
+							.doc(id)
+							.set(Object.assign({}, row, { expireAt }), { merge: true });
+					},
+				},
+			});
+			res.status(out.status).send(out.state === 'ok' ? '' : out.state);
+		} catch (error) {
+			console.error('sendgridEvents failed:', error);
+			res.status(500).send('Failed');
+		}
+	});
 
 // ImprovMX posts each mail to qa@ and the per-channel aliases here as JSON (#1898). A code or a checked confirm
 // link is kept for a day and pushed to Jarvis once; a retry of the same mail finds its row and pushes nothing.
