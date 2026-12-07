@@ -13071,6 +13071,34 @@ exports.mailCanary = scheduled(
 	mailCanaryRun
 );
 
+// SendGrid Event Webhook (signed ECDSA) → Firestore email_events for Jarvis bounce/block alerts (#4666).
+const sendgridEvents = require('./sendgrid-events');
+exports.sendgridEvents = functions
+	.runWith({ timeoutSeconds: 60, memory: '256MB', maxInstances: 5, secrets: SECRETS.sendgridEvents })
+	.https.onRequest(async (req, res) => {
+		res.set('X-Robots-Tag', 'noindex');
+		try {
+			const db = getFirestore();
+			const out = await sendgridEvents.handle(req, {
+				publicKey: process.env.SENDGRID_WEBHOOK_PUBLIC_KEY || '',
+				now: Date.now(),
+				store: {
+					async set(id, row) {
+						const expireAt = new Date(Date.now() + 90 * 24 * 3600 * 1000);
+						await db
+							.collection('email_events')
+							.doc(id)
+							.set(Object.assign({}, row, { expireAt }), { merge: true });
+					},
+				},
+			});
+			res.status(out.status).send(out.state === 'ok' ? '' : out.state);
+		} catch (error) {
+			console.error('sendgridEvents failed:', error);
+			res.status(500).send('Failed');
+		}
+	});
+
 // ImprovMX posts each mail to qa@ and the per-channel aliases here as JSON (#1898). A code or a checked confirm
 // link is kept for a day and pushed to Jarvis once; a retry of the same mail finds its row and pushes nothing.
 // Other mail to qa@ or a face address that matches an owner notice goes into the owner-replies queue (#1899, #2312).
