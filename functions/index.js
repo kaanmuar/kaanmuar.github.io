@@ -2921,6 +2921,7 @@ const ownerMail = require('./url-review-owner-mail');
 const mailFace = require('./mail-face');
 const accountData = require('./url-review-account-data');
 const ownerProofs = require('./url-review-owner-proof');
+const verifyAudit = require('./url-review-verify-audit');
 const dmarcConsent = require('./url-review-dmarc-consent');
 const dmarcStore = require('./url-review-dmarc-store');
 const dmarcInbound = require('./url-review-dmarc-inbound');
@@ -2977,13 +2978,23 @@ function siteTokenFor(email) {
 	return key ? (host) => ownerProofs.siteToken(key, email, host) : null;
 }
 
-async function rememberSiteProof(email, host, how) {
+async function rememberSiteProof(email, host, how, source) {
 	const row = ownerProofs.siteRecord({ email, host, how });
 	if (!row.email || !row.host) return null;
 	await getFirestore()
 		.collection(ownerProofs.COLLECTION)
 		.doc(ownerProofs.docId('site', row.email, row.host))
 		.set(row);
+	const tokenFor = siteTokenFor(row.email);
+	await verifyAudit.appendAudit(getFirestore(), {
+		event: 'verified',
+		method: row.how,
+		source,
+		host: row.host,
+		email: row.email,
+		token: tokenFor ? tokenFor(row.host) : '',
+		txtNames: [row.host, urlReview.registrable(row.host)],
+	});
 	return row;
 }
 const ownerContactSearch = require('./url-review-owner-contacts');
@@ -7057,7 +7068,7 @@ async function reviewAccount(req, res, pathName) {
 			: {};
 		if (pathName.endsWith('/account/verify-check') && host) {
 			const found = await urlReview.proveOwner({ email: signedIn.email, siteToken: tokenFor }, host);
-			if (found.kind === 'site') await rememberSiteProof(signedIn.email, host, found.how);
+			if (found.kind === 'site') await rememberSiteProof(signedIn.email, host, found.how, 'account');
 			res
 				.status(200)
 				.json(
@@ -7742,7 +7753,19 @@ exports.reviewUrl = functions
 						res.status(400).json({ error: 'Which proof?' });
 						return;
 					}
+					const gone = await ref(id).get();
 					await ref(id).delete();
+					if (gone.exists) {
+						const was = gone.data() || {};
+						await verifyAudit.appendAudit(getFirestore(), {
+							event: 'revoked',
+							method: was.kind === 'operator' ? 'operator' : was.how === 'meta' ? 'meta' : 'dns',
+							source: 'desk',
+							host: was.host,
+							email: was.email,
+							by: operator,
+						});
+					}
 					res.status(200).json({ ok: true, id, on: false });
 					return;
 				}
@@ -7753,6 +7776,14 @@ exports.reviewUrl = functions
 				}
 				const id = ownerProofs.docId('operator', row.email, row.host);
 				await ref(id).set(row);
+				await verifyAudit.appendAudit(getFirestore(), {
+					event: 'verified',
+					method: 'operator',
+					source: 'desk',
+					host: row.host,
+					email: row.email,
+					by: operator,
+				});
 				res.status(200).json({ ok: true, proof: ownerProofs.publicRow(id, row) });
 				return;
 			}
@@ -9913,7 +9944,7 @@ async function runReview(req, res, placeOf) {
     }
     if (report.ownerProof && report.ownerProof.checked) {
       try {
-        await rememberSiteProof(intake.value.email, report.ownerProof.host, report.ownerProof.how);
+        await rememberSiteProof(intake.value.email, report.ownerProof.host, report.ownerProof.how, "review");
       } catch (error) {
         console.error("Site verification save failed:", error);
       }
