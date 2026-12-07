@@ -691,9 +691,5 @@
   "ax-target-size",
   "geo-crawlers"
  ],
- "socialPending": {
-  "batch": "auto-2026-12-07",
-  "count": 3,
-  "at": "2026-12-07T16:22:15.866Z"
- }
+ "socialPending": null
 }
