@@ -175,6 +175,7 @@ test('the scout keeps its memory on the tool-scout-data branch, not in the draft
 	assert.ok(!/git add -f[^\n]*seen\.json/.test(flow), 'seen.json never rides on the PR branch');
 	assert.ok(flow.indexOf('Open a draft PR') < flow.indexOf("Save the scout's memory"), 'memory is saved only after the PR is opened');
 	assert.match(flow, /tool\.json/, 'learning memory (#4237) rides on the data branch with seen.json');
+	assert.match(flow, /FIREBASE_SERVICE_ACCOUNT/, 'also syncs learn to Firestore when the secret is set (#4714)');
 });
 
 test('the README status check reads a status line, not a passing mention (#3901)', () => {

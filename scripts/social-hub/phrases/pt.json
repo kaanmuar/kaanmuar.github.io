@@ -263,6 +263,10 @@
   "text": "Um pequeno tópico X / Threads: quais são as vantagens das auditorias de SEO, o que a revisão de URL cobre, uma divisão honesta e a tabela de comparação.",
   "machine": true
  },
+ "A sitemap answers with valid URLs, and AI answer and search crawlers may read the start page.": {
+  "text": "Um mapa do site responde com URLs válidos, e os rastreadores de resposta e pesquisa de IA podem ler a página inicial.",
+  "machine": true
+ },
  "A sitemap helps search engines discover your pages.": "Um sitemap ajuda os buscadores a descobrir suas páginas.",
  "A sitemap index in ⟦1⟧, framing limited to its origin, and GA4.": "Um índice de sitemaps em ⟦1⟧, framing limitado à própria origem e GA4.",
  "A sitemap index, pages that name their language, and robots meta that allows large previews.": "Um índice de sitemaps, páginas que declaram o idioma e robots meta que permite prévias grandes.",
@@ -1202,6 +1206,10 @@
  "Every ebook page has its own title, description, and share card, and pages pass Core Web Vitals for real visitors.": "Cada página de ebook tem título, descrição e card de compartilhamento próprios, e as páginas passam nos Core Web Vitals para visitantes reais.",
  "Every external link that was checked answered, and AI answer and search crawlers may read the start page.": {
   "text": "Cada link externo verificado foi respondido e os rastreadores de resposta e pesquisa da IA ​​​​podem ler a página inicial.",
+  "machine": true
+ },
+ "Every external link that was checked answered, and model-training crawlers are blocked by choice.": {
+  "text": "Cada link externo verificado foi respondido e os rastreadores de treinamento de modelo são bloqueados por escolha.",
   "machine": true
  },
  "Every hop costs a round trip, and crawlers can stop following a long chain before they reach the page.": "Cada salto custa uma ida e volta ao servidor, e os crawlers podem desistir de uma cadeia longa antes de chegar à página.",

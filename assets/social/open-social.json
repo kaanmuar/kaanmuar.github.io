@@ -659,6 +659,17 @@
     "checked": "2026-10-28T15:25:56.600Z"
    }
   ],
+  "auto-2026-10-27/03-u-temu-com": [
+   {
+    "channel": "bluesky",
+    "profile": "qalaburlreview.bsky.social",
+    "id": "at://did:plc:m6w6neqnvwnyvuzevryyuaft/app.bsky.feed.post/3n3zrnsmaaq2b",
+    "at": "2026-12-06T21:36:15.943Z",
+    "result": "sent",
+    "url": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3n3zrnsmaaq2b",
+    "checked": "2026-12-06T21:36:40.982Z"
+   }
+  ],
   "auto-2026-10-27/04-u-samsung-com": [
    {
     "channel": "bluesky",
@@ -2138,10 +2149,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-05T16:35:51.074Z",
+    "at": "2026-12-06T03:54:40.564Z",
     "result": "failed",
     "error": "no feed image media/social-posts/auto-2026-11-20/story/04-u-artificearcondicionado-com-br.jpg",
-    "checked": "2026-12-05T16:35:51.171Z"
+    "checked": "2026-12-06T03:54:40.806Z"
    },
    {
     "channel": "instagram",
@@ -2175,10 +2186,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-05T16:35:51.313Z",
+    "at": "2026-12-06T03:54:41.188Z",
     "result": "failed",
     "error": "no feed image media/social-posts/auto-2026-11-20/story/09-u-artisans-bruno-fr.jpg",
-    "checked": "2026-12-05T16:35:51.372Z"
+    "checked": "2026-12-06T03:54:41.351Z"
    },
    {
     "channel": "instagram",
@@ -2210,6 +2221,23 @@
     "checked": "2026-12-05T16:04:52.966Z"
    },
    {
+    "channel": "instagram-story",
+    "profile": "instagram.com/qaurlreview",
+    "at": "2026-12-06T23:08:13.878Z",
+    "result": "failed",
+    "error": "no feed image media/social-posts/auto-2026-11-20/story/10-u-as-klimatechnik-ch.jpg",
+    "checked": "2026-12-06T23:08:14.019Z"
+   },
+   {
+    "channel": "instagram",
+    "profile": "instagram.com/qaurlreview",
+    "id": "18102974027402559",
+    "at": "2026-12-05T21:11:42.925Z",
+    "result": "sent",
+    "url": "https://www.instagram.com/reel/DglN541hgX2/",
+    "checked": "2026-12-05T21:13:15.471Z"
+   },
+   {
     "channel": "threads",
     "profile": "threads.net/@qaurlreview",
     "id": "18027482450714083",
@@ -2221,12 +2249,113 @@
   ],
   "auto-2026-11-20/15-u-asegurus-com": [
    {
+    "channel": "bluesky",
+    "profile": "qalaburlreview.bsky.social",
+    "id": "at://did:plc:m6w6neqnvwnyvuzevryyuaft/app.bsky.feed.post/3n3x7omokqk2b",
+    "at": "2026-12-05T21:09:25.119Z",
+    "result": "sent",
+    "url": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3n3x7omokqk2b",
+    "checked": "2026-12-05T21:09:40.824Z"
+   },
+   {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-05T16:35:51.539Z",
+    "at": "2026-12-06T23:08:13.734Z",
     "result": "failed",
     "error": "no feed image media/social-posts/auto-2026-11-20/story/15-u-asegurus-com.jpg",
-    "checked": "2026-12-05T16:35:51.621Z"
+    "checked": "2026-12-06T23:08:13.878Z"
+   },
+   {
+    "channel": "instagram",
+    "profile": "instagram.com/qaurlreview",
+    "id": "17990631477091735",
+    "at": "2026-12-05T22:51:07.885Z",
+    "result": "sent",
+    "url": "https://www.instagram.com/reel/DglZQP-Mo6x/",
+    "checked": "2026-12-05T22:52:42.014Z"
+   },
+   {
+    "channel": "threads",
+    "profile": "threads.net/@qaurlreview",
+    "id": "18114180110262582",
+    "at": "2026-12-05T21:10:33.838Z",
+    "result": "sent",
+    "url": "https://www.threads.com/@qaurlreview/post/DglNu_QD8mt",
+    "checked": "2026-12-05T21:11:27.839Z"
+   }
+  ],
+  "auto-2026-11-20/16-u-asekose-am": [
+   {
+    "channel": "bluesky",
+    "profile": "qalaburlreview.bsky.social",
+    "id": "at://did:plc:m6w6neqnvwnyvuzevryyuaft/app.bsky.feed.post/3n3zquzh6rs2o",
+    "at": "2026-12-06T21:35:09.156Z",
+    "result": "sent",
+    "url": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3n3zquzh6rs2o",
+    "checked": "2026-12-06T21:35:10.103Z"
+   },
+   {
+    "channel": "instagram-story",
+    "profile": "instagram.com/qaurlreview",
+    "at": "2026-12-06T23:08:14.382Z",
+    "result": "failed",
+    "error": "no feed image media/social-posts/auto-2026-11-20/story/16-u-asekose-am.jpg",
+    "checked": "2026-12-06T23:08:14.546Z"
+   },
+   {
+    "channel": "instagram",
+    "profile": "instagram.com/qaurlreview",
+    "id": "17987580399066624",
+    "at": "2026-12-06T21:35:09.156Z",
+    "result": "sent",
+    "url": "https://www.instagram.com/reel/Dgn0fsVRTdC/",
+    "checked": "2026-12-06T21:36:42.713Z"
+   },
+   {
+    "channel": "threads",
+    "profile": "threads.net/@qaurlreview",
+    "id": "17896390506686384",
+    "at": "2026-12-06T21:35:09.156Z",
+    "result": "sent",
+    "url": "https://www.threads.com/@qaurlreview/post/Dgn0EB2k3QC",
+    "checked": "2026-12-06T21:36:41.937Z"
+   }
+  ],
+  "auto-2026-11-20/21-u-asianetnews-com": [
+   {
+    "channel": "bluesky",
+    "profile": "qalaburlreview.bsky.social",
+    "id": "at://did:plc:m6w6neqnvwnyvuzevryyuaft/app.bsky.feed.post/3n3zwq3453j2l",
+    "at": "2026-12-06T23:07:05.191Z",
+    "result": "sent",
+    "url": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3n3zwq3453j2l",
+    "checked": "2026-12-06T23:07:33.177Z"
+   },
+   {
+    "channel": "instagram-story",
+    "profile": "instagram.com/qaurlreview",
+    "at": "2026-12-06T23:08:14.019Z",
+    "result": "failed",
+    "error": "no feed image media/social-posts/auto-2026-11-20/story/21-u-asianetnews-com.jpg",
+    "checked": "2026-12-06T23:08:14.020Z"
+   },
+   {
+    "channel": "instagram",
+    "profile": "instagram.com/qaurlreview",
+    "id": "18142020832651312",
+    "at": "2026-12-06T21:35:09.156Z",
+    "result": "sent",
+    "url": "https://www.instagram.com/reel/Dgn0aAytV3t/",
+    "checked": "2026-12-06T21:36:42.713Z"
+   },
+   {
+    "channel": "threads",
+    "profile": "threads.net/@qaurlreview",
+    "id": "18095709692222970",
+    "at": "2026-12-06T21:35:09.156Z",
+    "result": "sent",
+    "url": "https://www.threads.com/@qaurlreview/post/Dgn0RasCeYJ",
+    "checked": "2026-12-06T21:36:41.937Z"
    }
   ],
   "auto-2026-11-21/01-u-kfintech-com": [
@@ -2366,6 +2495,28 @@
     "checked": "2026-12-05T16:05:10.559Z"
    }
   ],
+  "auto-2026-12-01/10-u-drleakplumbing-com-au": [
+   {
+    "channel": "bluesky",
+    "profile": "qalaburlreview.bsky.social",
+    "id": "at://did:plc:m6w6neqnvwnyvuzevryyuaft/app.bsky.feed.post/3n3x7p33vba26",
+    "at": "2026-12-05T21:09:40.825Z",
+    "result": "sent",
+    "url": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3n3x7p33vba26",
+    "checked": "2026-12-05T21:09:56.661Z"
+   }
+  ],
+  "auto-2026-12-01/12-u-dsporto-de": [
+   {
+    "channel": "bluesky",
+    "profile": "qalaburlreview.bsky.social",
+    "id": "at://did:plc:m6w6neqnvwnyvuzevryyuaft/app.bsky.feed.post/3n3zqvpmrss2o",
+    "at": "2026-12-06T21:35:09.156Z",
+    "result": "sent",
+    "url": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3n3zqvpmrss2o",
+    "checked": "2026-12-06T21:35:10.103Z"
+   }
+  ],
   "auto-2026-12-02/01-u-electricista24-pro": [
    {
     "channel": "bluesky",
@@ -2469,6 +2620,28 @@
     "checked": "2026-12-05T16:05:28.004Z"
    }
   ],
+  "auto-2026-12-02/08-u-electricistamd-madrid-es": [
+   {
+    "channel": "bluesky",
+    "profile": "qalaburlreview.bsky.social",
+    "id": "at://did:plc:m6w6neqnvwnyvuzevryyuaft/app.bsky.feed.post/3n3x7pmo3bo22",
+    "at": "2026-12-05T21:09:56.661Z",
+    "result": "sent",
+    "url": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3n3x7pmo3bo22",
+    "checked": "2026-12-05T21:10:14.621Z"
+   }
+  ],
+  "auto-2026-12-02/09-u-electricistamorillas-com": [
+   {
+    "channel": "bluesky",
+    "profile": "qalaburlreview.bsky.social",
+    "id": "at://did:plc:m6w6neqnvwnyvuzevryyuaft/app.bsky.feed.post/3n3zqwbz6ot22",
+    "at": "2026-12-06T21:35:09.156Z",
+    "result": "sent",
+    "url": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3n3zqwbz6ot22",
+    "checked": "2026-12-06T21:35:10.103Z"
+   }
+  ],
   "auto-2026-12-02/10-u-electricistapanama-com": [
    {
     "channel": "bluesky",
@@ -2506,6 +2679,17 @@
     "checked": "2026-12-04T02:11:30.528Z"
    }
   ],
+  "auto-2026-12-02/11-u-electricistaquito-com": [
+   {
+    "channel": "bluesky",
+    "profile": "qalaburlreview.bsky.social",
+    "id": "at://did:plc:m6w6neqnvwnyvuzevryyuaft/app.bsky.feed.post/3n3zwqtv4v72n",
+    "at": "2026-12-06T23:07:33.177Z",
+    "result": "sent",
+    "url": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3n3zwqtv4v72n",
+    "checked": "2026-12-06T23:07:51.110Z"
+   }
+  ],
   "auto-2026-12-03/01-u-uns-edu-ar": [
    {
     "channel": "bluesky",
@@ -2541,10 +2725,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-05T16:35:51.171Z",
+    "at": "2026-12-06T03:54:40.806Z",
     "result": "failed",
     "error": "no feed image media/social-posts/auto-2026-12-03/story/03-u-espace-medicodentaire-com.jpg",
-    "checked": "2026-12-05T16:35:51.242Z"
+    "checked": "2026-12-06T03:54:40.966Z"
    },
    {
     "channel": "instagram",
@@ -2587,6 +2771,39 @@
     "checked": "2026-12-05T16:35:46.395Z"
    }
   ],
+  "auto-2026-12-03/06-u-especialistadental-com": [
+   {
+    "channel": "bluesky",
+    "profile": "qalaburlreview.bsky.social",
+    "id": "at://did:plc:m6w6neqnvwnyvuzevryyuaft/app.bsky.feed.post/3n3x7q5hqfy2i",
+    "at": "2026-12-05T21:10:14.621Z",
+    "result": "sent",
+    "url": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3n3x7q5hqfy2i",
+    "checked": "2026-12-05T21:10:32.070Z"
+   }
+  ],
+  "auto-2026-12-03/07-u-especialistasdentales-com-gt": [
+   {
+    "channel": "bluesky",
+    "profile": "qalaburlreview.bsky.social",
+    "id": "at://did:plc:m6w6neqnvwnyvuzevryyuaft/app.bsky.feed.post/3n3zqwyw3o227",
+    "at": "2026-12-06T21:35:09.156Z",
+    "result": "sent",
+    "url": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3n3zqwyw3o227",
+    "checked": "2026-12-06T21:35:10.103Z"
+   }
+  ],
+  "auto-2026-12-03/08-u-esppra-co-sz": [
+   {
+    "channel": "bluesky",
+    "profile": "qalaburlreview.bsky.social",
+    "id": "at://did:plc:m6w6neqnvwnyvuzevryyuaft/app.bsky.feed.post/3n3zwrex4se2i",
+    "at": "2026-12-06T23:07:51.110Z",
+    "result": "sent",
+    "url": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3n3zwrex4se2i",
+    "checked": "2026-12-06T23:08:09.160Z"
+   }
+  ],
   "auto-2026-12-03/09-u-esprit-com-co": [
    {
     "channel": "bluesky",
@@ -2600,10 +2817,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-05T16:35:51.372Z",
+    "at": "2026-12-06T03:54:41.351Z",
     "result": "failed",
     "error": "no feed image media/social-posts/auto-2026-12-03/story/09-u-esprit-com-co.jpg",
-    "checked": "2026-12-05T16:35:51.456Z"
+    "checked": "2026-12-06T03:54:41.518Z"
    },
    {
     "channel": "instagram",
@@ -2624,6 +2841,17 @@
     "checked": "2026-12-04T15:22:19.361Z"
    }
   ],
+  "auto-2026-12-04/01-u-felleskjopet-no": [
+   {
+    "channel": "bluesky",
+    "profile": "qalaburlreview.bsky.social",
+    "id": "at://did:plc:m6w6neqnvwnyvuzevryyuaft/app.bsky.feed.post/3n3xowvkekm27",
+    "at": "2026-12-06T01:42:42.578Z",
+    "result": "sent",
+    "url": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3n3xowvkekm27",
+    "checked": "2026-12-06T01:42:44.643Z"
+   }
+  ],
   "auto-2026-12-04/02-u-ferrettigroup-com": [
    {
     "channel": "bluesky",
@@ -2637,10 +2865,19 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-05T16:35:51.538Z",
+    "at": "2026-12-06T23:08:13.575Z",
     "result": "failed",
     "error": "no feed image media/social-posts/auto-2026-12-04/story/02-u-ferrettigroup-com.jpg",
-    "checked": "2026-12-05T16:35:51.539Z"
+    "checked": "2026-12-06T23:08:13.734Z"
+   },
+   {
+    "channel": "instagram",
+    "profile": "instagram.com/qaurlreview",
+    "id": "17918088930470901",
+    "at": "2026-12-05T21:13:26.673Z",
+    "result": "sent",
+    "url": "https://www.instagram.com/p/DglN_cLjPIN/",
+    "checked": "2026-12-05T21:13:37.937Z"
    },
    {
     "channel": "threads",
@@ -2663,14 +2900,141 @@
     "checked": "2026-12-05T16:35:50.171Z"
    }
   ],
+  "auto-2026-12-04/04-u-fexpocruz-com-bo": [
+   {
+    "channel": "bluesky",
+    "profile": "qalaburlreview.bsky.social",
+    "id": "at://did:plc:m6w6neqnvwnyvuzevryyuaft/app.bsky.feed.post/3n3xfdfd5o72d",
+    "at": "2026-12-05T22:50:44.448Z",
+    "result": "sent",
+    "url": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3n3xfdfd5o72d",
+    "checked": "2026-12-05T22:50:46.398Z"
+   }
+  ],
+  "auto-2026-12-04/05-u-ffbb-com": [
+   {
+    "channel": "bluesky",
+    "profile": "qalaburlreview.bsky.social",
+    "id": "at://did:plc:m6w6neqnvwnyvuzevryyuaft/app.bsky.feed.post/3n3zrl6sr7x2a",
+    "at": "2026-12-06T21:35:10.103Z",
+    "result": "sent",
+    "url": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3n3zrl6sr7x2a",
+    "checked": "2026-12-06T21:35:12.827Z"
+   }
+  ],
+  "auto-2026-12-04/06-u-fft-fr": [
+   {
+    "channel": "bluesky",
+    "profile": "qalaburlreview.bsky.social",
+    "id": "at://did:plc:m6w6neqnvwnyvuzevryyuaft/app.bsky.feed.post/3n3zwrhp7mo26",
+    "at": "2026-12-06T23:08:09.160Z",
+    "result": "sent",
+    "url": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3n3zwrhp7mo26",
+    "checked": "2026-12-06T23:08:11.585Z"
+   }
+  ],
   "auto-2026-12-04/08-u-filinvestland-com": [
+   {
+    "channel": "bluesky",
+    "profile": "qalaburlreview.bsky.social",
+    "id": "at://did:plc:m6w6neqnvwnyvuzevryyuaft/app.bsky.feed.post/3n3xfdh6gda2l",
+    "at": "2026-12-05T22:50:46.398Z",
+    "result": "sent",
+    "url": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3n3xfdh6gda2l",
+    "checked": "2026-12-05T22:50:48.211Z"
+   },
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-05T16:35:51.456Z",
+    "at": "2026-12-06T23:08:13.414Z",
     "result": "failed",
     "error": "no feed image media/social-posts/auto-2026-12-04/story/08-u-filinvestland-com.jpg",
-    "checked": "2026-12-05T16:35:51.538Z"
+    "checked": "2026-12-06T23:08:13.575Z"
+   },
+   {
+    "channel": "instagram",
+    "profile": "instagram.com/qaurlreview",
+    "id": "18103800485644166",
+    "at": "2026-12-05T21:13:15.471Z",
+    "result": "sent",
+    "url": "https://www.instagram.com/p/DglN-CfDH7e/",
+    "checked": "2026-12-05T21:13:26.673Z"
+   },
+   {
+    "channel": "threads",
+    "profile": "threads.net/@qaurlreview",
+    "id": "17918368515490182",
+    "at": "2026-12-05T21:11:27.840Z",
+    "result": "sent",
+    "url": "https://www.threads.com/@qaurlreview/post/DglNw9pI1px",
+    "checked": "2026-12-05T21:11:41.983Z"
+   }
+  ],
+  "auto-2026-12-05/01-u-french-stream-net": [
+   {
+    "channel": "instagram-story",
+    "profile": "instagram.com/qaurlreview",
+    "at": "2026-12-06T23:08:14.163Z",
+    "result": "failed",
+    "error": "no feed image media/social-posts/auto-2026-12-05/story/01-u-french-stream-net.jpg",
+    "checked": "2026-12-06T23:08:14.382Z"
+   },
+   {
+    "channel": "instagram",
+    "profile": "instagram.com/qaurlreview",
+    "id": "18171571630466758",
+    "at": "2026-12-06T21:35:09.156Z",
+    "result": "sent",
+    "url": "https://www.instagram.com/reel/Dgn0ts6vkUV/",
+    "checked": "2026-12-06T21:36:42.713Z"
+   }
+  ],
+  "auto-2026-12-05/02-u-freshconfort-com": [
+   {
+    "channel": "bluesky",
+    "profile": "qalaburlreview.bsky.social",
+    "id": "at://did:plc:m6w6neqnvwnyvuzevryyuaft/app.bsky.feed.post/3n3zrlw2b7t2v",
+    "at": "2026-12-06T21:35:12.827Z",
+    "result": "sent",
+    "url": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3n3zrlw2b7t2v",
+    "checked": "2026-12-06T21:35:37.962Z"
+   }
+  ],
+  "auto-2026-12-05/07-u-friocaf-cl": [
+   {
+    "channel": "bluesky",
+    "profile": "qalaburlreview.bsky.social",
+    "id": "at://did:plc:m6w6neqnvwnyvuzevryyuaft/app.bsky.feed.post/3n3zrmpt4yu2o",
+    "at": "2026-12-06T21:35:37.962Z",
+    "result": "sent",
+    "url": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3n3zrmpt4yu2o",
+    "checked": "2026-12-06T21:36:15.943Z"
+   },
+   {
+    "channel": "instagram-story",
+    "profile": "instagram.com/qaurlreview",
+    "at": "2026-12-06T23:08:14.020Z",
+    "result": "failed",
+    "error": "no feed image media/social-posts/auto-2026-12-05/story/07-u-friocaf-cl.jpg",
+    "checked": "2026-12-06T23:08:14.163Z"
+   },
+   {
+    "channel": "instagram",
+    "profile": "instagram.com/qaurlreview",
+    "id": "18199226584400470",
+    "at": "2026-12-06T21:35:09.156Z",
+    "result": "sent",
+    "url": "https://www.instagram.com/reel/Dgn0mk7qLwN/",
+    "checked": "2026-12-06T21:36:42.713Z"
+   },
+   {
+    "channel": "threads",
+    "profile": "threads.net/@qaurlreview",
+    "id": "18095966396207212",
+    "at": "2026-12-06T21:35:09.156Z",
+    "result": "sent",
+    "url": "https://www.threads.com/@qaurlreview/post/Dgn0K66iJeK",
+    "checked": "2026-12-06T21:36:41.937Z"
    }
   ],
   "compare-2026-11/01-quiz-berlin-vienna": [
@@ -3331,6 +3695,17 @@
     "checked": "2026-11-18T02:52:52.853Z"
    }
   ],
+  "launch-2026-10/de/exports": [
+   {
+    "channel": "bluesky",
+    "profile": "qalaburlreview.bsky.social",
+    "id": "at://did:plc:m6w6neqnvwnyvuzevryyuaft/app.bsky.feed.post/3n3xfdilnw726",
+    "at": "2026-12-05T22:50:48.211Z",
+    "result": "sent",
+    "url": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3n3xfdilnw726",
+    "checked": "2026-12-05T22:50:49.640Z"
+   }
+  ],
   "launch-2026-10/de/performance": [
    {
     "channel": "bluesky",
@@ -3547,10 +3922,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-05T16:35:51.242Z",
+    "at": "2026-12-06T03:54:40.966Z",
     "result": "failed",
     "error": "no feed image media/social-posts/launch-2026-10/pt/exports-story.jpg",
-    "checked": "2026-12-05T16:35:51.313Z"
+    "checked": "2026-12-06T03:54:41.188Z"
    },
    {
     "channel": "instagram",
@@ -3617,6 +3992,28 @@
     "result": "sent",
     "url": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3n3won5fo7x26",
     "checked": "2026-12-05T16:04:37.828Z"
+   }
+  ],
+  "problem-seeds-2026-12/02-seed-03-geo-citations": [
+   {
+    "channel": "bluesky",
+    "profile": "qalaburlreview.bsky.social",
+    "id": "at://did:plc:m6w6neqnvwnyvuzevryyuaft/app.bsky.feed.post/3n3xfdy5edy2l",
+    "at": "2026-12-05T22:50:49.640Z",
+    "result": "sent",
+    "url": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3n3xfdy5edy2l",
+    "checked": "2026-12-05T22:51:06.282Z"
+   }
+  ],
+  "problem-seeds-2026-12/03-seed-04-email-spam": [
+   {
+    "channel": "bluesky",
+    "profile": "qalaburlreview.bsky.social",
+    "id": "at://did:plc:m6w6neqnvwnyvuzevryyuaft/app.bsky.feed.post/3n3z45k3ary2o",
+    "at": "2026-12-06T15:11:26.983Z",
+    "result": "sent",
+    "url": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3n3z45k3ary2o",
+    "checked": "2026-12-06T15:11:46.095Z"
    }
   ],
   "promo-social-hub-2026-10/01-one-page-en": [

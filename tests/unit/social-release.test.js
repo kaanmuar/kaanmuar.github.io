@@ -36,11 +36,28 @@ test('releaseFiles lists local clip and document paths with flat names', () => {
 	fs.writeFileSync(path.join(dir, 'document', '01-a.pdf'), 'y');
 	try {
 		const rows = release.releaseFiles(batch, root);
-		assert.deepEqual(
-			rows.map((r) => r.name).sort(),
-			['01-a.mp4', '01-a.pdf']
-		);
+		assert.deepEqual(rows.map((r) => r.name).sort(), ['01-a.mp4', '01-a.pdf']);
 	} finally {
 		fs.rmSync(root, { recursive: true, force: true });
+	}
+});
+
+test('stageReleaseFiles copies under flat basenames so clip and loop do not collide (#4728)', () => {
+	const root = fs.mkdtempSync(path.join(os.tmpdir(), 'social-release-'));
+	const stage = fs.mkdtempSync(path.join(os.tmpdir(), 'social-stage-'));
+	const batch = 'b1';
+	const dir = path.join(root, 'media/social-posts', batch);
+	fs.mkdirSync(path.join(dir, 'clip'), { recursive: true });
+	fs.mkdirSync(path.join(dir, 'loop'), { recursive: true });
+	fs.writeFileSync(path.join(dir, 'clip', '01-a.mp4'), 'clip');
+	fs.writeFileSync(path.join(dir, 'loop', '01-a.mp4'), 'loop');
+	try {
+		const staged = release.stageReleaseFiles(batch, stage, root);
+		assert.deepEqual(staged.map((f) => path.basename(f)).sort(), ['01-a.mp4', 'loop-01-a.mp4']);
+		assert.equal(fs.readFileSync(path.join(stage, '01-a.mp4'), 'utf8'), 'clip');
+		assert.equal(fs.readFileSync(path.join(stage, 'loop-01-a.mp4'), 'utf8'), 'loop');
+	} finally {
+		fs.rmSync(root, { recursive: true, force: true });
+		fs.rmSync(stage, { recursive: true, force: true });
 	}
 });

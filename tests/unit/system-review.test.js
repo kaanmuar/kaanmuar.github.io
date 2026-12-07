@@ -122,18 +122,12 @@ test('Live Reports SLO: since lag and socialPending backlog (#4458)', () => {
 	assert.equal(stale.problems[0].job, 'Live Reports');
 	assert.match(stale.problems[0].why, /state\.since is \d+ days behind.*cards_only=true.*#4458, #4444/);
 
-	const backlog = review.liveReportsSlo(
-		{ since: '2026-11-02T00:00:00Z', socialPending: { count: 42 } },
-		NOW
-	);
+	const backlog = review.liveReportsSlo({ since: '2026-11-02T00:00:00Z', socialPending: { count: 42 } }, NOW);
 	assert.equal(backlog.problems.length, 1);
 	assert.match(backlog.problems[0].why, /social backlog socialPending=42.*re-dispatch auto-live-reports.*#4458, #4444/);
 	assert.match(backlog.row.value, /socialPending 42/);
 
-	const both = review.liveReportsSlo(
-		{ since: '2026-10-25T00:00:00Z', socialPending: 9 },
-		NOW
-	);
+	const both = review.liveReportsSlo({ since: '2026-10-25T00:00:00Z', socialPending: 9 }, NOW);
 	assert.equal(both.problems.length, 2);
 	assert.equal(review.socialPendingCount({ socialPending: 3 }), 3);
 	assert.equal(review.socialPendingCount({ socialPending: { count: 7 } }), 7);
@@ -201,6 +195,13 @@ test('run reads the newest finished run per workflow on main and names the faili
 		'/pulls?state=open&per_page=100': [],
 	};
 	const fetch = async (url) => {
+		if (url === review.LIVE_INDEX) {
+			return {
+				ok: true,
+				status: 200,
+				json: async () => ({ count: 4800, generatedAt: '2026-11-03' }),
+			};
+		}
 		const path = url.replace('https://api.github.com/repos/kaanmuar/kaanmuar.github.io', '');
 		if (!(path in replies)) return { ok: false, status: 403, json: async () => ({}) };
 		const body = replies[path];
@@ -229,6 +230,7 @@ test('run reads the newest finished run per workflow on main and names the faili
 			'Code scanning: not readable by the GitHub App (needs Code scanning alerts: read)',
 			'PRs open over 7 days: none',
 			'Live Reports state: since 2026-11-02T00:00:00Z',
+			'Live Reports index: 4800 sites, generated 2026-11-03 (3h ago)',
 		]
 	);
 });
@@ -277,8 +279,5 @@ test('run adds a row, not a crash, when Live Reports state is missing on main', 
 	};
 	const out = await review.run({ fetch, token: 't', now: NOW });
 	assert.deepEqual(out.problems, []);
-	assert.match(
-		out.rows.find((r) => r.label === 'Live Reports state').value,
-		/not readable on main/
-	);
+	assert.match(out.rows.find((r) => r.label === 'Live Reports state').value, /not readable on main/);
 });
