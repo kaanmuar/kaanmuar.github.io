@@ -413,6 +413,8 @@ const KEEP_KEYS = new Set([
 	'edition',
 	'battleFormat',
 	'vsRival',
+	'seedId',
+	'sku',
 ]);
 function strings(node, at, out) {
 	if (typeof node === 'string') {

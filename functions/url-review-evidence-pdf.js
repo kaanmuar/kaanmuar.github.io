@@ -9,6 +9,12 @@ const watchCases = require('./url-review-watch');
 const findingsCopy = require('./url-review-findings-copy');
 const customerMail = require('./url-review-customer-mail');
 const playbooks = require('./url-review-playbooks');
+const complianceMap = require('./url-review-compliance-map');
+
+// The deployed revision, so an auditor can tie the pack to the code that produced it.
+function toolVersion(opts) {
+	return String((opts && opts.toolVersion) || process.env.K_REVISION || '').slice(0, 64);
+}
 
 const FINDING_KEYS = watchCases.TARGETED_KEYS.slice();
 
@@ -459,6 +465,7 @@ function page(record, options) {
 			(line) => (targetedBlock.attributions || []).indexOf(line) === -1
 		)
 	);
+	const controls = complianceMap.pack(record, { lang, toolVersion: toolVersion(opts) });
 	const tableRows = list
 		.map(
 			(row) =>
@@ -484,6 +491,7 @@ function page(record, options) {
 		customerMail.esc(host) +
 		'</title><style>' +
 		PDF_STYLE +
+		complianceMap.STYLE +
 		'</style></head><body>' +
 		'<h1>' +
 		customerMail.esc(label(lang, 'title')) +
@@ -531,6 +539,7 @@ function page(record, options) {
 				customerMail.esc(attr.join(' · ')) +
 				'</div>'
 			: '') +
+		(controls.ok ? complianceMap.html(controls.pack, customerMail.esc) : '') +
 		'<div class="foot">' +
 		customerMail.esc(label(lang, 'footer')) +
 		'</div></body></html>';
@@ -563,7 +572,8 @@ function manifest(record, opts) {
 		.slice(0, 32);
 	const targetedBlock = report.targeted && typeof report.targeted === 'object' ? report.targeted : null;
 	const deepBlock = record && record.deep && typeof record.deep === 'object' ? record.deep : null;
-	const built = page(record, { lang });
+	const built = page(record, { lang, toolVersion: options.toolVersion });
+	const controls = complianceMap.pack(record, { lang, toolVersion: toolVersion(options) });
 	const htmlSha256 = hashBytes(built.html);
 	const pdfSha256 = options.pdfBytes ? hashBytes(options.pdfBytes) : '';
 	const findings = gate.rows.map((row) => ({
@@ -598,6 +608,7 @@ function manifest(record, opts) {
 				.filter(Boolean),
 		},
 		findings,
+		controls: controls.ok ? controls.pack : null,
 		integrity: {
 			htmlSha256,
 			pdfSha256: pdfSha256 || null,
