@@ -429,86 +429,6 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-06/feed/12-u-glajumedia-com.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
-      <title>guatemaladental.com: 60. The gap: HSTS.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-07/02-u-guatemaladental-com.html</link>
-      <guid isPermaLink="false">auto-2026-12-07/02-u-guatemaladental-com</guid>
-      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.
-
-Takeaway: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
-
-One automated analysis of public pages on 7 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
-Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-guatemaladental-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #CyberSecurity #SoftwareTesting #QA #HSTS #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/02-u-guatemaladental-com.jpg" length="236402" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/02-u-guatemaladental-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>guernseysports.com: 59. The gap: alt text.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-07/03-u-guernseysports-com.html</link>
-      <guid isPermaLink="false">auto-2026-12-07/03-u-guernseysports-com</guid>
-      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and model-training crawlers are blocked by choice. But 437 images have no alt attribute.
-
-Takeaway: Describe what each image shows in its alt attribute, and use alt=&quot;&quot; on purely decorative ones.
-
-One automated analysis of public pages on 7 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.
-The full report: https://carlosandmunoz.com/qa-review.html?live=u-guernseysports-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #OpenSource #Programming #QA #A11y #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/03-u-guernseysports-com.jpg" length="234926" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/03-u-guernseysports-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>gurk-elektrobau.de: 77. The gap: text contrast.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-07/05-u-gurk-elektrobau-de.html</link>
-      <guid isPermaLink="false">auto-2026-12-07/05-u-gurk-elektrobau-de</guid>
-      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But elements must meet minimum color contrast ratio thresholds.
-
-Apply this: Keep body text at a 4.5:1 contrast ratio or more against its background.
-
-One automated analysis of public pages on 7 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
-Full report: https://carlosandmunoz.com/qa-review.html?live=u-gurk-elektrobau-de
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #DevOps #SRE #QA #Contrast #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/05-u-gurk-elektrobau-de.jpg" length="240745" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/05-u-gurk-elektrobau-de.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>halfords.com: 52. The gap: form labels.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-07/11-u-halfords-com.html</link>
-      <guid isPermaLink="false">auto-2026-12-07/11-u-halfords-com</guid>
-      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 36 form controls have no label.
-
-Takeaway: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.
-
-One automated analysis of public pages on 7 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
-Report: https://carlosandmunoz.com/qa-review.html?live=u-halfords-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #SRE #Automation #QA #Forms #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/11-u-halfords-com.jpg" length="235715" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/11-u-halfords-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
       <title>Complete Crawler List For AI User-Agents (Nov 2026) via @sejournal, @vahandev</title>
       <link>https://carlosandmunoz.com/social/pick/complete-crawler-list-for-ai-user-agents-nov-2026-via-sejour.html</link>
       <guid isPermaLink="false">pick/complete-crawler-list-for-ai-user-agents-nov-2026-via-sejour</guid>
@@ -977,6 +897,62 @@ Via DEV, by Nando Septian Husni, 2026-12-06.
 
 https://dev.to/nandot12/an-accessible-monthlyyearly-pricing-toggle-in-nextjs-16-native-radios-useid-and-5-traps-i-132m</description>
       <media:content url="https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fpublic-files.gumroad.com%2Fekvt2hnoqu3jxwbhshz5h41cclvj" medium="image"/>
+    </item>
+    <item>
+      <title>Breadcrumbs Component Leveraging Aria</title>
+      <link>https://carlosandmunoz.com/social/pick/breadcrumbs-component-leveraging-aria.html</link>
+      <guid isPermaLink="false">pick/breadcrumbs-component-leveraging-aria</guid>
+      <pubDate>Sun, 06 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Accessibility</category>
+      <description>First, a brief timeline leading up to WAI-ARIA (Web Accessibility Initiative - Accessible Rich...
+
+Via DEV, by David Day, 2026-12-04.
+
+https://dev.to/dday9/breadcrumbs-component-leveraging-aria-2ffp</description>
+      <media:content url="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fo39o3jyf249gxjfdr91v.png" medium="image"/>
+    </item>
+    <item>
+      <title>CVE-2026-144353: filelock: ReadWriteLock can delete a private file from a leftover SQLite journal</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-144353-filelock-readwritelock-can-delete-a-private-.html</link>
+      <guid isPermaLink="false">pick/cve-2026-144353-filelock-readwritelock-can-delete-a-private-</guid>
+      <pubDate>Sun, 06 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>## Impact A `ReadWriteLock` database can retain an untrusted SQLite journal after its directory changes from shared to private. Opening the database can delete an unrelated file that the locking account has permission to read and remove. Changing directory permissions does not remove existing journals. ## Affected versions and fix The confirmed affected version is 4.2.12. Upgrade to filelock…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-04. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-hjx8-83j4-9x3q</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
+      <title>CVE-2026-144383: filelock: Failed async release can unlock under a later holder</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-144383-filelock-failed-async-release-can-unlock-und.html</link>
+      <guid isPermaLink="false">pick/cve-2026-144383-filelock-failed-async-release-can-unlock-und</guid>
+      <pubDate>Sun, 06 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>## Impact An async lock can lose mutual exclusion after executor submission raises during release. A thread pool may already have queued the release. If the application reuses the same lock instance, that release can run during a later hold and allow another process to enter. On Linux, a local account sharing the application’s process and thread quota could trigger the submission failure. ##…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-04. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-8gxc-gmm5-cjc4</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
+      <title>CVE-2026-144385: filelock: ReadWriteLock write holds overlap after WAL header race</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-144385-filelock-readwritelock-write-holds-overlap-a.html</link>
+      <guid isPermaLink="false">pick/cve-2026-144385-filelock-readwritelock-write-holds-overlap-a</guid>
+      <pubDate>Sun, 06 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>## Impact Two `ReadWriteLock` callers can both enter write critical sections if another account can modify their shared SQLite lock database. The overlap can occur when the database changes to write-ahead logging (WAL) while acquisition is waiting. ## Affected versions and fix The confirmed affected version is 4.2.12. Upgrade to filelock `4.3.0` or later. After beginning the transaction, the…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-04. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-vggp-mrgc-7g8j</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
     </item>
   </channel>
 </rss>
