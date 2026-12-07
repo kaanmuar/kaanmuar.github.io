@@ -5,9 +5,503 @@
     <link>https://carlosandmunoz.com/qa-review-social.html</link>
     <description>Every QA-lab URL Review post: tips, real site reviews and short clips.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 06 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 12:00:00 GMT</lastBuildDate>
     <atom:link href="https://carlosandmunoz.com/assets/social/rss.xml" rel="self" type="application/rss+xml"/>
     <image><url>https://carlosandmunoz.com/assets/qa-review-apple-touch-icon.png</url><title>QA-lab URL Review · Social</title><link>https://carlosandmunoz.com/qa-review-social.html</link></image>
+    <item>
+      <title>agenciadrisoft.cl: 68. The gap: tap targets.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-18/19-u-agenciadrisoft-cl.html</link>
+      <guid isPermaLink="false">auto-2026-11-18/19-u-agenciadrisoft-cl</guid>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every page has a title, and AI answer and search crawlers may read the start page. But all touch targets must be 24px large, or leave sufficient space.
+
+Lesson: Make every link and button at least 24 by 24 px, with space between them.
+
+One automated analysis of public pages on 18 Nov 2026, requested through QA-lab URL Review. A starting point, not a verdict.
+Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-agenciadrisoft-cl
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #WebDev #OpenSource #QA #MobileUX #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-18/feed/19-u-agenciadrisoft-cl.jpg" length="238162" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-18/feed/19-u-agenciadrisoft-cl.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>allysstar.co.tz: 55. The gap: HSTS.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-19/18-u-allysstar-co-tz.html</link>
+      <guid isPermaLink="false">auto-2026-11-19/18-u-allysstar-co-tz</guid>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every internal link that was opened answered, and model-training crawlers are blocked by choice. But HSTS is not sent.
+
+Carry this forward: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
+
+One automated analysis of public pages on 19 Nov 2026, requested through QA-lab URL Review. A first look, not a judgment.
+The full report: https://carlosandmunoz.com/qa-review.html?live=u-allysstar-co-tz
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #SoftwareTesting #Vulnerability #QA #HSTS #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/18-u-allysstar-co-tz.jpg" length="226336" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/18-u-allysstar-co-tz.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>leon.tecnm.mx: 41. The gap: ARIA roles.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-20/17-u-leon-tecnm-mx.html</link>
+      <guid isPermaLink="false">auto-2026-11-20/17-u-leon-tecnm-mx</guid>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But certain ARIA roles must be contained by particular parents.
+
+What to change: Use native HTML elements first. When you use ARIA roles, nest them the way the role requires.
+
+One automated analysis of public pages on 20 Nov 2026, requested through QA-lab URL Review. An opening read, not a final call.
+Report: https://carlosandmunoz.com/qa-review.html?live=u-leon-tecnm-mx
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #DevOps #QA #ARIA #A11y #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/17-u-leon-tecnm-mx.jpg" length="233815" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/17-u-leon-tecnm-mx.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>atbuenosaires.com: 41. The gap: form labels.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-20/28-u-atbuenosaires-com.html</link>
+      <guid isPermaLink="false">auto-2026-11-20/28-u-atbuenosaires-com</guid>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 119 form controls have no label.
+
+Lesson: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.
+
+One automated analysis of public pages on 20 Nov 2026, requested through QA-lab URL Review. An opening read, not a final call.
+Report: https://carlosandmunoz.com/qa-review.html?live=u-atbuenosaires-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #SoftwareTesting #QA #Forms #A11y #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/28-u-atbuenosaires-com.jpg" length="237846" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/28-u-atbuenosaires-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>atk-ks.org: 51. The gap: HSTS.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-20/33-u-atk-ks-org.html</link>
+      <guid isPermaLink="false">auto-2026-11-20/33-u-atk-ks-org</guid>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every page has a title, and AI answer and search crawlers may read the start page. But HSTS is not sent.
+
+Apply this: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
+
+One automated analysis of public pages on 20 Nov 2026, requested through QA-lab URL Review. A first look, not a judgment.
+The full report: https://carlosandmunoz.com/qa-review.html?live=u-atk-ks-org
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #DevOps #SoftwareTesting #QA #HSTS #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/33-u-atk-ks-org.jpg" length="218723" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/33-u-atk-ks-org.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>banreservas.com: 47. The gap: the https redirect.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-21/16-u-banreservas-com.html</link>
+      <guid isPermaLink="false">auto-2026-11-21/16-u-banreservas-com</guid>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every page has a title, and AI answer and search crawlers may read the start page. But plain http serves the site without redirecting.
+
+Apply this: Redirect every http request to https with one permanent 301, then add HSTS.
+
+One automated analysis of public pages on 21 Nov 2026, requested through QA-lab URL Review. A baseline, not a ruling.
+Report: https://carlosandmunoz.com/qa-review.html?live=u-banreservas-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #DevOps #Vulnerability #QA #HTTPS #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/16-u-banreservas-com.jpg" length="236196" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/16-u-banreservas-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>bluestacks.com: 73. The gap: button names.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-22/15-u-bluestacks-com.html</link>
+      <guid isPermaLink="false">auto-2026-11-22/15-u-bluestacks-com</guid>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But buttons must have discernible text.
+
+Lesson: Give every button text or an aria-label, so a screen reader can announce it.
+
+One automated analysis of public pages on 22 Nov 2026, requested through QA-lab URL Review. An opening read, not a final call.
+Full report: https://carlosandmunoz.com/qa-review.html?live=u-bluestacks-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #JavaScript #WebDev #QA #A11y #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/15-u-bluestacks-com.jpg" length="238926" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/15-u-bluestacks-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>delifood-stbarth.com: 49. The gap: HSTS.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-28/09-u-delifood-stbarth-com.html</link>
+      <guid isPermaLink="false">auto-2026-11-28/09-u-delifood-stbarth-com</guid>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every page has a title, and AI answer and search crawlers may read the start page. But HSTS is not sent.
+
+Takeaway: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
+
+One automated analysis of public pages on 28 Nov 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
+Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-delifood-stbarth-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #CyberSecurity #Outage #QA #HSTS #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-28/feed/09-u-delifood-stbarth-com.jpg" length="233645" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-28/feed/09-u-delifood-stbarth-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>destapamosmahecha.com: 71. The gap: HSTS.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-29/08-u-destapamosmahecha-com.html</link>
+      <guid isPermaLink="false">auto-2026-11-29/08-u-destapamosmahecha-com</guid>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.
+
+The lesson for every team: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
+
+One automated analysis of public pages on 29 Nov 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
+Full report: https://carlosandmunoz.com/qa-review.html?live=u-destapamosmahecha-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #SRE #CyberSecurity #QA #HSTS #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-29/feed/08-u-destapamosmahecha-com.jpg" length="234873" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-29/feed/08-u-destapamosmahecha-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>Scored 81 of 100. The gap: the sitemap host.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-02/12-u-electricistas-24-horas-localo-site.html</link>
+      <guid isPermaLink="false">auto-2026-12-02/12-u-electricistas-24-horas-localo-site</guid>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 136 sitemap URLs point at another host or scheme.
+
+Lesson: Serve sitemap.xml from the same host as the pages it lists, and name it in robots.txt.
+
+One automated analysis of public pages on 1 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
+Report: https://carlosandmunoz.com/qa-review.html?live=u-electricistas-24-horas-localo-site
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#SEO #AI #DevOps #QA #Sitemap #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-02/feed/12-u-electricistas-24-horas-localo-site.jpg" length="247092" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-02/feed/12-u-electricistas-24-horas-localo-site.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>essecimpianti.it: 68. The gap: framing.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-03/10-u-essecimpianti-it.html</link>
+      <guid isPermaLink="false">auto-2026-12-03/10-u-essecimpianti-it</guid>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But other sites can frame the page.
+
+The lesson for every team: Send frame-ancestors 'self' in the CSP, or X-Frame-Options: SAMEORIGIN, so other sites cannot frame your pages.
+
+One automated analysis of public pages on 3 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.
+The full report: https://carlosandmunoz.com/qa-review.html?live=u-essecimpianti-it
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #DevOps #SoftwareTesting #QA #Clickjacking #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-03/feed/10-u-essecimpianti-it.jpg" length="236862" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-03/feed/10-u-essecimpianti-it.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>esselunga.it: 52. The gap: AI crawler access.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-03/11-u-esselunga-it.html</link>
+      <guid isPermaLink="false">auto-2026-12-03/11-u-esselunga-it</guid>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But some pages are closed to AI answer crawlers.
+
+Takeaway: Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training crawlers.
+
+One automated analysis of public pages on 3 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
+Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-esselunga-it
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#GEO #DevOps #SoftwareTesting #QA #AISearch #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-03/feed/11-u-esselunga-it.jpg" length="239978" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-03/feed/11-u-esselunga-it.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>fidelityunited.ae: 48. The gap: alt text.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-04/07-u-fidelityunited-ae.html</link>
+      <guid isPermaLink="false">auto-2026-12-04/07-u-fidelityunited-ae</guid>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 319 images have no alt attribute.
+
+What to change: Describe what each image shows in its alt attribute, and use alt=&quot;&quot; on purely decorative ones.
+
+One automated analysis of public pages on 4 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
+Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-fidelityunited-ae
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #Programming #WebAssembly #QA #A11y #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-04/feed/07-u-fidelityunited-ae.jpg" length="232452" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-04/feed/07-u-fidelityunited-ae.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>filippadesign.cl: 78. The gap: text contrast.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-04/09-u-filippadesign-cl.html</link>
+      <guid isPermaLink="false">auto-2026-12-04/09-u-filippadesign-cl</guid>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But elements must meet minimum color contrast ratio thresholds.
+
+Carry this forward: Keep body text at a 4.5:1 contrast ratio or more against its background.
+
+One automated analysis of public pages on 4 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
+Report: https://carlosandmunoz.com/qa-review.html?live=u-filippadesign-cl
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #Automation #QA #Contrast #A11y #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-04/feed/09-u-filippadesign-cl.jpg" length="237913" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-04/feed/09-u-filippadesign-cl.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>friendsweek.com: 74. The gap: HSTS.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-05/04-u-friendsweek-com.html</link>
+      <guid isPermaLink="false">auto-2026-12-05/04-u-friendsweek-com</guid>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.
+
+Carry this forward: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
+
+One automated analysis of public pages on 5 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
+Full report: https://carlosandmunoz.com/qa-review.html?live=u-friendsweek-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #SoftwareTesting #DevOps #QA #HSTS #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-05/feed/04-u-friendsweek-com.jpg" length="231536" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-05/feed/04-u-friendsweek-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>frimpiantiroma.it: 59. The gap: ARIA roles.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-05/05-u-frimpiantiroma-it.html</link>
+      <guid isPermaLink="false">auto-2026-12-05/05-u-frimpiantiroma-it</guid>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But certain ARIA roles must be contained by particular parents.
+
+The lesson for every team: Use native HTML elements first. When you use ARIA roles, nest them the way the role requires.
+
+One automated analysis of public pages on 5 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
+Report: https://carlosandmunoz.com/qa-review.html?live=u-frimpiantiroma-it
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #DevOps #Automation #QA #ARIA #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-05/feed/05-u-frimpiantiroma-it.jpg" length="238359" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-05/feed/05-u-frimpiantiroma-it.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>globalbank.com.pa: 57. The gap: TLS.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-06/01-u-globalbank-com-pa.html</link>
+      <guid isPermaLink="false">auto-2026-12-06/01-u-globalbank-com-pa</guid>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But the TLS certificate expires in 13 days.
+
+Carry this forward: Renew the TLS certificate automatically, and alert well before it expires.
+
+One automated analysis of public pages on 6 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.
+Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-globalbank-com-pa
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #CyberSecurity #Vulnerability #QA #TLS #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-06/feed/01-u-globalbank-com-pa.jpg" length="228303" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-06/feed/01-u-globalbank-com-pa.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>getezone.com: 58. The gap: form labels.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-06/02-u-getezone-com.html</link>
+      <guid isPermaLink="false">auto-2026-12-06/02-u-getezone-com</guid>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 2 form controls have no label.
+
+Lesson: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.
+
+One automated analysis of public pages on 6 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
+Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-getezone-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #DevOps #Programming #QA #Forms #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-06/feed/02-u-getezone-com.jpg" length="235599" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-06/feed/02-u-getezone-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>getmeru.com: 61. The gap: link names.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-06/03-u-getmeru-com.html</link>
+      <guid isPermaLink="false">auto-2026-12-06/03-u-getmeru-com</guid>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But links must have discernible text.
+
+Lesson: Give every link text that says where it goes. An icon alone needs an aria-label.
+
+One automated analysis of public pages on 6 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.
+Full report: https://carlosandmunoz.com/qa-review.html?live=u-getmeru-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #JavaScript #SoftwareTesting #QA #A11y #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-06/feed/03-u-getmeru-com.jpg" length="228499" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-06/feed/03-u-getmeru-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>ginklai.lt: 50. The gap: HSTS.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-06/06-u-ginklai-lt.html</link>
+      <guid isPermaLink="false">auto-2026-12-06/06-u-ginklai-lt</guid>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every external link that was checked answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.
+
+Apply this: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
+
+One automated analysis of public pages on 6 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
+The full report: https://carlosandmunoz.com/qa-review.html?live=u-ginklai-lt
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #SoftwareTesting #CyberSecurity #QA #HSTS #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-06/feed/06-u-ginklai-lt.jpg" length="222926" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-06/feed/06-u-ginklai-lt.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>glajumedia.com: 60. The gap: HSTS.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-06/12-u-glajumedia-com.html</link>
+      <guid isPermaLink="false">auto-2026-12-06/12-u-glajumedia-com</guid>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every page has a title, and AI answer and search crawlers may read the start page. But HSTS is not sent.
+
+Lesson: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
+
+One automated analysis of public pages on 6 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
+Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-glajumedia-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #CyberSecurity #Vulnerability #QA #HSTS #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-06/feed/12-u-glajumedia-com.jpg" length="229770" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-06/feed/12-u-glajumedia-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>Buyers ask about WCAG before you are ready.</title>
+      <link>https://carlosandmunoz.com/social/problem-seeds-2026-12/05-seed-06-a11y-buyers.html</link>
+      <guid isPermaLink="false">problem-seeds-2026-12/05-seed-06-a11y-buyers</guid>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Problem seed</category>
+      <category>A11y</category>
+      <description>SaaS procurement questions land on keyboard traps, missing names on icons, contrast on secondary buttons, and forms without labels — not on overlay widgets.
+
+What to change: Your site looks fine to you — the public URL often says something else. Drop a URL for a soft preview — no account needed.
+
+Soft preview: https://carlosandmunoz.com/qa-review.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=problem-seeds-2026-12&amp;utm_content=seed-06-a11y-buyers&amp;utm_term=a11y
+
+A first look, not a judgment.
+
+#Accessibility #DevOps #QA #WCAG #SaaS #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/05-seed-06-a11y-buyers.jpg" length="236039" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/05-seed-06-a11y-buyers.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>Security questionnaires want headers, not padlocks.</title>
+      <link>https://carlosandmunoz.com/social/problem-seeds-2026-12/06-seed-08-security-headers.html</link>
+      <guid isPermaLink="false">problem-seeds-2026-12/06-seed-08-security-headers</guid>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Problem seed</category>
+      <category>Security</category>
+      <description>HTTPS encrypts the wire; questionnaires ask for HSTS, a content-security-policy, X-Frame-Options or frame-ancestors, and Referrer-Policy — headers many teams never set on marketing sites.
+
+Apply this: Your site looks fine to you — the public URL often says something else. Drop a URL for a soft preview — no account needed.
+
+Soft preview: https://carlosandmunoz.com/qa-review.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=problem-seeds-2026-12&amp;utm_content=seed-08-security-headers&amp;utm_term=security_headers
+
+An opening read, not a final call.
+
+#WebSecurity #CyberSecurity #DevOps #QA #HTTPS #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/06-seed-08-security-headers.jpg" length="257007" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/06-seed-08-security-headers.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>75,000 free books, no Book markup.</title>
+      <link>https://carlosandmunoz.com/social/runs-100/33-gutenberg.html</link>
+      <guid isPermaLink="false">runs-100/33-gutenberg</guid>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Worldwide</category>
+      <description>Every ebook page has its own title, description, and share card, and pages pass Core Web Vitals for real visitors. But no page analyzed carries JSON-LD, so nothing tells search or AI which pages are books.
+
+The lesson for every team: Add Book JSON-LD to each title page: name, author, inLanguage, and url. AI answers cite what they can parse.
+
+One automated analysis of public pages on 19 Oct 2026. A starting point, not a verdict.
+How the review works, step by step: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=gutenberg
+
+#StructuredData #GEO #OpenKnowledge #QA #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/33-gutenberg.jpg" length="245923" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/33-gutenberg.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>Creative Commons moves to https with 302.</title>
+      <link>https://carlosandmunoz.com/social/runs-100/34-creativecommons.html</link>
+      <guid isPermaLink="false">runs-100/34-creativecommons</guid>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Worldwide</category>
+      <description>A sitemap index, pages that name their language, and robots meta that allows large previews. But http:// reaches https through a temporary 302, and no page analyzed sends Strict-Transport-Security.
+
+The lesson for every team: Use a 301 from http to https, then add Strict-Transport-Security so browsers skip http next time.
+
+One automated analysis of public pages on 19 Oct 2026. A starting point, not a verdict.
+How the review works, step by step: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=creativecommons
+
+#WebSecurity #HTTPS #HSTS #QA #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/34-creativecommons.jpg" length="253164" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/34-creativecommons.jpg" medium="image" type="image/jpeg"/>
+    </item>
     <item>
       <title>asianhospital.com: 47. The gap: form labels.</title>
       <link>https://carlosandmunoz.com/social/auto-2026-11-20/22-u-asianhospital-com.html</link>
@@ -501,446 +995,6 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
 #Accessibility #OpenSource #WebDev #QA #A11y #QAlab</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/21-u-asianetnews-com.jpg" length="237377" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/21-u-asianetnews-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>bankofguam.com: 60. The gap: HSTS.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-21/14-u-bankofguam-com.html</link>
-      <guid isPermaLink="false">auto-2026-11-21/14-u-bankofguam-com</guid>
-      <pubDate>Sat, 05 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.
-
-Carry this forward: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
-
-One automated analysis of public pages on 21 Nov 2026, requested through QA-lab URL Review. A first look, not a judgment.
-Report: https://carlosandmunoz.com/qa-review.html?live=u-bankofguam-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #Vulnerability #SoftwareTesting #QA #HSTS #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/14-u-bankofguam-com.jpg" length="232457" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/14-u-bankofguam-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>blogger.com: 50. The gap: page titles.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-22/13-u-blogger-com.html</link>
-      <guid isPermaLink="false">auto-2026-11-22/13-u-blogger-com</guid>
-      <pubDate>Sat, 05 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 2 pages have no title.
-
-Apply this: Give every page a unique title of about 60 characters: the page first, the site second.
-
-One automated analysis of public pages on 22 Nov 2026, requested through QA-lab URL Review. A baseline, not a ruling.
-Read the complete report: https://carlosandmunoz.com/qa-review.html?live=u-blogger-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#SEO #SoftwareTesting #Outage #QA #Titles #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/13-u-blogger-com.jpg" length="229505" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/13-u-blogger-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>delica.com.py: 66. The gap: HSTS.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-28/07-u-delica-com-py.html</link>
-      <guid isPermaLink="false">auto-2026-11-28/07-u-delica-com-py</guid>
-      <pubDate>Sat, 05 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.
-
-The lesson for every team: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
-
-One automated analysis of public pages on 28 Nov 2026, requested through QA-lab URL Review. A baseline, not a ruling.
-Full report: https://carlosandmunoz.com/qa-review.html?live=u-delica-com-py
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #DevOps #CyberSecurity #QA #HSTS #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-28/feed/07-u-delica-com-py.jpg" length="228866" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-28/feed/07-u-delica-com-py.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>derheizmann.at: 73. The gap: link names.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-29/06-u-derheizmann-at.html</link>
-      <guid isPermaLink="false">auto-2026-11-29/06-u-derheizmann-at</guid>
-      <pubDate>Sat, 05 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But links must have discernible text.
-
-Lesson: Give every link text that says where it goes. An icon alone needs an aria-label.
-
-One automated analysis of public pages on 29 Nov 2026, requested through QA-lab URL Review. A baseline, not a ruling.
-Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-derheizmann-at
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #WebDev #CSS #QA #A11y #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-29/feed/06-u-derheizmann-at.jpg" length="236225" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-29/feed/06-u-derheizmann-at.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>drjunengomezdiaz.com: 51. The gap: framing.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-01/09-u-drjunengomezdiaz-com.html</link>
-      <guid isPermaLink="false">auto-2026-12-01/09-u-drjunengomezdiaz-com</guid>
-      <pubDate>Sat, 05 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But other sites can frame the page.
-
-Apply this: Send frame-ancestors 'self' in the CSP, or X-Frame-Options: SAMEORIGIN, so other sites cannot frame your pages.
-
-One automated analysis of public pages on 30 Nov 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
-The full report: https://carlosandmunoz.com/qa-review.html?live=u-drjunengomezdiaz-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #SoftwareTesting #CyberSecurity #QA #Clickjacking #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-01/feed/09-u-drjunengomezdiaz-com.jpg" length="241593" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-01/feed/09-u-drjunengomezdiaz-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>drleakplumbing.com.au: 74. The gap: link names.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-01/10-u-drleakplumbing-com-au.html</link>
-      <guid isPermaLink="false">auto-2026-12-01/10-u-drleakplumbing-com-au</guid>
-      <pubDate>Sat, 05 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But links must have discernible text.
-
-What to change: Give every link text that says where it goes. An icon alone needs an aria-label.
-
-One automated analysis of public pages on 30 Nov 2026, requested through QA-lab URL Review. A first look, not a judgment.
-Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-drleakplumbing-com-au
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #CSS #WebDev #QA #A11y #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-01/feed/10-u-drleakplumbing-com-au.jpg" length="242427" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-01/feed/10-u-drleakplumbing-com-au.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Scored 75 of 100. The gap: TLS.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-02/07-u-electricistaenmontevideo24horas-com-uy.html</link>
-      <guid isPermaLink="false">auto-2026-12-02/07-u-electricistaenmontevideo24horas-com-uy</guid>
-      <pubDate>Sat, 05 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But the TLS certificate expires in 7 days.
-
-Lesson: Renew the TLS certificate automatically, and alert well before it expires.
-
-One automated analysis of public pages on 1 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.
-Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-electricistaenmontevideo24horas-com-uy
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #SoftwareTesting #CyberSecurity #QA #TLS #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-02/feed/07-u-electricistaenmontevideo24horas-com-uy.jpg" length="228746" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-02/feed/07-u-electricistaenmontevideo24horas-com-uy.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Scored 77 of 100. The gap: HSTS.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-02/08-u-electricistamd-madrid-es.html</link>
-      <guid isPermaLink="false">auto-2026-12-02/08-u-electricistamd-madrid-es</guid>
-      <pubDate>Sat, 05 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.
-
-The lesson for every team: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
-
-One automated analysis of public pages on 1 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
-Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-electricistamd-madrid-es
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #DevOps #SoftwareTesting #QA #HSTS #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-02/feed/08-u-electricistamd-madrid-es.jpg" length="231110" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-02/feed/08-u-electricistamd-madrid-es.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>espaciom.com: 38. The gap: HSTS.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-03/05-u-espaciom-com.html</link>
-      <guid isPermaLink="false">auto-2026-12-03/05-u-espaciom-com</guid>
-      <pubDate>Sat, 05 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every page has a title, and AI answer and search crawlers may read the start page. But HSTS is not sent.
-
-Carry this forward: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
-
-One automated analysis of public pages on 3 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.
-Report: https://carlosandmunoz.com/qa-review.html?live=u-espaciom-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #CyberSecurity #DevOps #QA #HSTS #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-03/feed/05-u-espaciom-com.jpg" length="220759" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-03/feed/05-u-espaciom-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>especialistadental.com: 55. The gap: alt text.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-03/06-u-especialistadental-com.html</link>
-      <guid isPermaLink="false">auto-2026-12-03/06-u-especialistadental-com</guid>
-      <pubDate>Sat, 05 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But images must have alternative text.
-
-Lesson: Describe what each image shows in its alt attribute, and use alt=&quot;&quot; on purely decorative ones.
-
-One automated analysis of public pages on 3 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
-Report: https://carlosandmunoz.com/qa-review.html?live=u-especialistadental-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #WordPress #Programming #QA #A11y #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-03/feed/06-u-especialistadental-com.jpg" length="240590" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-03/feed/06-u-especialistadental-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>felleskjopet.no: 74. The gap: ARIA roles.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-04/01-u-felleskjopet-no.html</link>
-      <guid isPermaLink="false">auto-2026-12-04/01-u-felleskjopet-no</guid>
-      <pubDate>Sat, 05 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But certain ARIA roles must contain particular children.
-
-The lesson for every team: Use native HTML elements first. When you use ARIA roles, nest them the way the role requires.
-
-One automated analysis of public pages on 4 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
-Read the complete report: https://carlosandmunoz.com/qa-review.html?live=u-felleskjopet-no
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #SoftwareTesting #QA #ARIA #A11y #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-04/feed/01-u-felleskjopet-no.jpg" length="240401" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-04/feed/01-u-felleskjopet-no.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>ferrettigroup.com: 59. The gap: HSTS.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-04/02-u-ferrettigroup-com.html</link>
-      <guid isPermaLink="false">auto-2026-12-04/02-u-ferrettigroup-com</guid>
-      <pubDate>Sat, 05 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.
-
-The lesson for every team: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
-
-One automated analysis of public pages on 4 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
-Read the complete report: https://carlosandmunoz.com/qa-review.html?live=u-ferrettigroup-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #CyberSecurity #SoftwareTesting #QA #HSTS #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-04/feed/02-u-ferrettigroup-com.jpg" length="230790" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-04/feed/02-u-ferrettigroup-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>fes-kita.de: 72. The gap: text contrast.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-04/03-u-fes-kita-de.html</link>
-      <guid isPermaLink="false">auto-2026-12-04/03-u-fes-kita-de</guid>
-      <pubDate>Sat, 05 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But elements must meet minimum color contrast ratio thresholds.
-
-The lesson for every team: Keep body text at a 4.5:1 contrast ratio or more against its background.
-
-One automated analysis of public pages on 4 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
-The full report: https://carlosandmunoz.com/qa-review.html?live=u-fes-kita-de
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #SoftwareTesting #QA #Contrast #A11y #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-04/feed/03-u-fes-kita-de.jpg" length="234061" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-04/feed/03-u-fes-kita-de.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>fexpocruz.com.bo: 57. The gap: form labels.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-04/04-u-fexpocruz-com-bo.html</link>
-      <guid isPermaLink="false">auto-2026-12-04/04-u-fexpocruz-com-bo</guid>
-      <pubDate>Sat, 05 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 4 form controls have no label.
-
-Apply this: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.
-
-One automated analysis of public pages on 4 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
-Read the complete report: https://carlosandmunoz.com/qa-review.html?live=u-fexpocruz-com-bo
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #SoftwareTesting #QA #Forms #A11y #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-04/feed/04-u-fexpocruz-com-bo.jpg" length="239223" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-04/feed/04-u-fexpocruz-com-bo.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>filinvestland.com: 59. The gap: the https redirect.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-04/08-u-filinvestland-com.html</link>
-      <guid isPermaLink="false">auto-2026-12-04/08-u-filinvestland-com</guid>
-      <pubDate>Sat, 05 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But plain http serves the site without redirecting.
-
-Takeaway: Redirect every http request to https with one permanent 301, then add HSTS.
-
-One automated analysis of public pages on 4 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
-Read the complete report: https://carlosandmunoz.com/qa-review.html?live=u-filinvestland-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #SEO #CyberSecurity #QA #HTTPS #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-04/feed/08-u-filinvestland-com.jpg" length="243760" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-04/feed/08-u-filinvestland-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>A/B testing without hurting SEO or Core Web Vitals: a practical guide for developers</title>
-      <link>https://carlosandmunoz.com/social/pick/a-b-testing-without-hurting-seo-or-core-web-vitals-a-practic.html</link>
-      <guid isPermaLink="false">pick/a-b-testing-without-hurting-seo-or-core-web-vitals-a-practic</guid>
-      <pubDate>Sat, 05 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>SEO</category>
-      <description>Conversion rate optimisation (CRO) and SEO often get handled by different people. The CRO team adds a...
-
-Via DEV, by Hitesh Singh, 2026-12-01.
-
-https://dev.to/webconsultingie/ab-testing-without-hurting-seo-or-core-web-vitals-a-practical-guide-for-developers-elc</description>
-      <media:content url="https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fqs7k4hiplfpoei5ceeoc.png" medium="image"/>
-    </item>
-    <item>
-      <title>Automating the same task in a mobile app and on the web: Appium vs Playwright, side by side</title>
-      <link>https://carlosandmunoz.com/social/pick/automating-the-same-task-in-a-mobile-app-and-on-the-web-appi.html</link>
-      <guid isPermaLink="false">pick/automating-the-same-task-in-a-mobile-app-and-on-the-web-appi</guid>
-      <pubDate>Sat, 05 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Testing</category>
-      <description>Updated December 2026 Appium and Playwright solve the same problem for different targets. Appium...
-
-Via DEV, by KSENIIA SHILOVA, 2026-12-03.
-
-https://dev.to/ksu9999/automating-the-same-task-in-a-mobile-app-and-on-the-web-appium-vs-playwright-side-by-side-4k8j</description>
-      <media:content url="https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fw86p1vq87ecc00omnmvr.png" medium="image"/>
-    </item>
-    <item>
-      <title>CVE-2026-140229: node-tar: Denial of service via unbounded memory allocation bypassing maxDecompressionRatio</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-140229-node-tar-denial-of-service-via-unbounded-mem.html</link>
-      <guid isPermaLink="false">pick/cve-2026-140229-node-tar-denial-of-service-via-unbounded-mem</guid>
-      <pubDate>Sat, 05 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>### Summary The `maxDecompressionRatio` guard `tar` added for GHSA-23hp-3jrh-7fpw is evaluated *after* node zlib has already materialized the inflated output, so it observes an allocation rather than bounding one. A remote, unauthenticated party who can hand `tar.t()`/`tar.x()` an archive can deny service with 65,608 bytes, at stock settings. ### Details The check runs from the decompressor's…
-
-Via GitHub Advisories, by GitHub Advisory, 2026-12-05. Credit: GitHub Advisory Database (CC BY 4.0).
-
-https://github.com/advisories/GHSA-9239-v992-p74f</description>
-      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
-    </item>
-    <item>
-      <title>CVE-2026-142595: Mongoose: `sanitizeFilter` bypass via MongoDB internal top-level query operators such as `$_internalSchemaXor`</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-142595-mongoose-sanitizefilter-bypass-via-mongodb-i.html</link>
-      <guid isPermaLink="false">pick/cve-2026-142595-mongoose-sanitizefilter-bypass-via-mongodb-i</guid>
-      <pubDate>Sat, 05 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>### Summary Mongoose's `sanitizeFilter` option is meant to block query selector injection. Before this fix, it only refused four top-level operators by name: `$jsonSchema`, `$where`, `$expr` and `$text`. Any other top-level `$` operator was passed to MongoDB unchanged. That includes undocumented internal operators like `$_internalSchemaXor` and `$_internalSchemaCond`, which take sub-filters, and…
-
-Via GitHub Advisories, by GitHub Advisory, 2026-12-04. Credit: GitHub Advisory Database (CC BY 4.0).
-
-https://github.com/advisories/GHSA-25v4-hrwm-qj9f</description>
-      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
-    </item>
-    <item>
-      <title>CVE-2026-144341: filelock: Readable database oplock delays async cancellation on Windows</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-144341-filelock-readable-database-oplock-delays-asy.html</link>
-      <guid isPermaLink="false">pick/cve-2026-144341-filelock-readable-database-oplock-delays-asy</guid>
-      <pubDate>Sat, 05 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>## Impact On Windows, another local account with read access to a SQLite lock database can delay cancellation of an `AsyncReadWriteLock` acquisition. The task and application shutdown can wait past the task deadline, up to the lock's own timeout. Older databases and deliberately shared databases may grant the necessary access. ## Affected versions and mitigation Confirmed affected: `= 4.2.12`…
-
-Via GitHub Advisories, by GitHub Advisory, 2026-12-04. Credit: GitHub Advisory Database (CC BY 4.0).
-
-https://github.com/advisories/GHSA-x9cq-qqfm-8972</description>
-      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
-    </item>
-    <item>
-      <title>CVE-2026-144388: filelock: Temporary-directory exhaustion can expose files through strict lock publication</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-144388-filelock-temporary-directory-exhaustion-can-.html</link>
-      <guid isPermaLink="false">pick/cve-2026-144388-filelock-temporary-directory-exhaustion-can-</guid>
-      <pubDate>Sat, 05 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>## Impact On Unix, temporary-directory exhaustion during filelock import can disable a safeguard in `StrictSoftFileLock` publication. A local account with rename access to entries in a shared, non-sticky lock directory can gain read access to a file on the same filesystem. The confirmed case involved a world-readable file whose enclosing directory prevented access. ## Affected version and…
-
-Via GitHub Advisories, by GitHub Advisory, 2026-12-04. Credit: GitHub Advisory Database (CC BY 4.0).
-
-https://github.com/advisories/GHSA-8f2v-28m2-26xx</description>
-      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
-    </item>
-    <item>
-      <title>CVE-2026-145371: Istio: istiod crash (DoS) via an endpointless DNS ServiceEntry attached to a waypoint</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-145371-istio-istiod-crash-dos-via-an-endpointless-d.html</link>
-      <guid isPermaLink="false">pick/cve-2026-145371-istio-istiod-crash-dos-via-an-endpointless-d</guid>
-      <pubDate>Sat, 05 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>### Summary In ambient mode, a DNS or DNS_ROUND_ROBIN ServiceEntry that is enrolled in a waypoint but resolves to no endpoints makes istiod panic with a nil pointer dereference while generating the waypoint's inbound clusters. Any user who can create a ServiceEntry in a namespace that uses a waypoint can trigger it with namespace-scoped permissions alone, and istiod crash-loops until the…
-
-Via GitHub Advisories, by GitHub Advisory, 2026-12-04. Credit: GitHub Advisory Database (CC BY 4.0).
-
-https://github.com/advisories/GHSA-g435-phf9-7g5m</description>
-      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
-    </item>
-    <item>
-      <title>Dev log # 32 Hardening the Mesh: A Week of Interop, Spec Compliance, and p2p Refactors</title>
-      <link>https://carlosandmunoz.com/social/pick/dev-log-32-hardening-the-mesh-a-week-of-interop-spec-complia.html</link>
-      <guid isPermaLink="false">pick/dev-log-32-hardening-the-mesh-a-week-of-interop-spec-complia</guid>
-      <pubDate>Sat, 05 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Standards</category>
-      <description>TL;DR I didn't realize how much I’d missed the deep-end of protocol work until this week....
-
-Via DEV, by Yash Kumar Saini, 2026-12-04.
-
-https://app.notion.com/p/Week-of-2026-11-16-14-repos-45-PRs-42c293ab6e6281d9a188c58a5e4d16d3</description>
-      <media:content url="https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fveng0x8ekxlwhgfexjvc.png" medium="image"/>
-    </item>
-    <item>
-      <title>DevTools trace papercuts you and your agent should know about</title>
-      <link>https://carlosandmunoz.com/social/pick/devtools-trace-papercuts-you-and-your-agent-should-know-abou.html</link>
-      <guid isPermaLink="false">pick/devtools-trace-papercuts-you-and-your-agent-should-know-abou</guid>
-      <pubDate>Sat, 05 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Performance</category>
-      <description>As a performance engineer, I’ve seen tens of thousands of traces over the years. And yet I’ve been bitten by some, let’s call them quirks, that misguide you into fixing issues that aren’t performance issues. Not just me. Agents also run into this and claim performance improvements when, in reality, it’s just overhead from profiling. […]
-
-Via Web Performance Calendar, by Jacob GroÃ, 2026-12-04.
-
-https://calendar.perfplanet.com/2026/devtools-papercuts/</description>
-      <media:content url="https://s.w.org/images/core/emoji/17.0.2/72x72/1f916.png" medium="image"/>
-    </item>
-    <item>
-      <title>Google, OpenAI, And Microsoft Now Report AI Visibility, And Each One Counts Something Different via @sejournal, @DuaneForrester</title>
-      <link>https://carlosandmunoz.com/social/pick/google-openai-and-microsoft-now-report-ai-visibility-and-eac.html</link>
-      <guid isPermaLink="false">pick/google-openai-and-microsoft-now-report-ai-visibility-and-eac</guid>
-      <pubDate>Sat, 05 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>SEO</category>
-      <description>Search Console, ChatGPT’s Business Hub, and Bing Webmaster Tools Ai visibility first-party count – why the three will never agree. The post Google, OpenAI, And Microsoft Now Report AI Visibility, And Each One Counts Something Different appeared first on Search Engine Journal .
-
-Via Search Engine Journal, by Duane Forrester, 2026-12-03.
-
-https://www.searchenginejournal.com/google-openai-and-microsoft-now-report-ai-visibility-and-each-one-counts-something-different/599330/</description>
-      <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/duane-forrester-analytics-featured-599330-1600x840-1.webp" medium="image"/>
     </item>
   </channel>
 </rss>

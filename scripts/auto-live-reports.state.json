@@ -1,5 +1,5 @@
 {
- "since": "2026-12-06T11:00:54.028Z",
+ "since": "2026-12-07T00:20:38.848Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
@@ -655,14 +655,30 @@
   "gitana.lt": "2026-12-06",
   "givamblog.com": "2026-12-06",
   "gk-lueftung.ch": "2026-12-06",
-  "glajumedia.com": "2026-12-06"
+  "glajumedia.com": "2026-12-06",
+  "guampdn.com": "2026-12-07",
+  "guatemaladental.com": "2026-12-07",
+  "guernseysports.com": "2026-12-07",
+  "guerrastribales.es": "2026-12-07",
+  "gurk-elektrobau.de": "2026-12-07",
+  "guyer.ch": "2026-12-07",
+  "hachette.com.au": "2026-12-07",
+  "haciendoviajes.com.ar": "2026-12-07",
+  "halloweencostumes.com": "2026-12-07",
+  "hadawebshop.hu": "2026-12-07",
+  "halfords.com": "2026-12-07",
+  "handypayhaiti.com": "2026-12-07"
  },
  "recent": [
-  "sec-hsts",
-  "ax-link-name",
+  "geo-crawlers",
+  "a11y-labels",
   "ax-color-contrast",
   "seo-sitemap-offhost",
-  "a11y-labels"
+  "sec-hsts"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2026-12-07",
+  "count": 12,
+  "at": "2026-12-07T00:21:38.828Z"
+ }
 }

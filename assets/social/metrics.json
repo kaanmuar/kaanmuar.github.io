@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-06T20:25:17.549Z",
+ "updatedAt": "2026-12-07T00:26:05.684Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -543,9 +543,6 @@
     "views": 6,
     "likes": 2,
     "comments": 2
-   },
-   "facebook": {
-    "likes": 1
    }
   },
   "auto-2026-10-24/03-u-nibo-com-br": {
@@ -1019,6 +1016,14 @@
    },
    "youtube": {
     "views": 1
+   }
+  },
+  "auto-2026-10-27/03-u-temu-com": {
+   "telegram": {
+    "views": 1
+   },
+   "bluesky": {
+    "likes": 1
    }
   },
   "auto-2026-10-27/04-u-samsung-com": {
@@ -2333,6 +2338,16 @@
     "impressions": 2
    }
   },
+  "auto-2026-11-20/16-u-asekose-am": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "auto-2026-11-20/21-u-asianetnews-com": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-11-21/01-u-kfintech-com": {
    "telegram": {
     "views": 2
@@ -2512,6 +2527,10 @@
    },
    "x": {
     "impressions": 1
+   },
+   "linkedin": {
+    "impressions": 1,
+    "comments": 1
    }
   },
   "auto-2026-12-01/10-u-drleakplumbing-com-au": {
@@ -2530,6 +2549,11 @@
     "impressions": 1
    },
    "youtube": {
+    "views": 1
+   }
+  },
+  "auto-2026-12-01/12-u-dsporto-de": {
+   "telegram": {
     "views": 1
    }
   },
@@ -2626,6 +2650,15 @@
   "auto-2026-12-02/08-u-electricistamd-madrid-es": {
    "telegram": {
     "views": 1
+   },
+   "linkedin": {
+    "impressions": 1,
+    "comments": 1
+   }
+  },
+  "auto-2026-12-02/09-u-electricistamorillas-com": {
+   "telegram": {
+    "views": 1
    }
   },
   "auto-2026-12-02/10-u-electricistapanama-com": {
@@ -2638,6 +2671,11 @@
    "tiktok": {
     "likes": 1,
     "comments": 1
+   }
+  },
+  "auto-2026-12-02/11-u-electricistaquito-com": {
+   "telegram": {
+    "views": 1
    }
   },
   "auto-2026-12-03/01-u-uns-edu-ar": {
@@ -2718,6 +2756,16 @@
     "impressions": 1
    }
   },
+  "auto-2026-12-03/07-u-especialistasdentales-com-gt": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "auto-2026-12-03/08-u-esppra-co-sz": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-03/09-u-esprit-com-co": {
    "telegram": {
     "views": 2
@@ -2750,9 +2798,44 @@
     "views": 1
    }
   },
+  "auto-2026-12-04/05-u-ffbb-com": {
+   "telegram": {
+    "views": 1
+   },
+   "bluesky": {
+    "likes": 1
+   }
+  },
+  "auto-2026-12-04/06-u-fft-fr": {
+   "telegram": {
+    "views": 1
+   },
+   "bluesky": {
+    "likes": 2,
+    "comments": 1
+   }
+  },
   "auto-2026-12-04/08-u-filinvestland-com": {
    "telegram": {
     "views": 1
+   }
+  },
+  "auto-2026-12-05/02-u-freshconfort-com": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "auto-2026-12-05/03-u-freundlichezaehne-at": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "auto-2026-12-05/07-u-friocaf-cl": {
+   "telegram": {
+    "views": 1
+   },
+   "bluesky": {
+    "likes": 1
    }
   },
   "battle-vs-2026-11/01-vs-seo-scorecard": {
@@ -3677,6 +3760,11 @@
     "likes": 1
    }
   },
+  "launch-2026-10/fr/exports": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "launch-2026-10/fr/security": {
    "telegram": {
     "views": 1
@@ -3924,6 +4012,11 @@
    },
    "bluesky": {
     "likes": 1
+   }
+  },
+  "problem-seeds-2026-12/04-seed-05-mobile-bounce": {
+   "telegram": {
+    "views": 1
    }
   },
   "promo-social-hub-2026-10/01-one-page-en": {
@@ -5618,16 +5711,16 @@
  },
  "pages": {
   "Facebook Page": {
-   "asked": 306,
-   "answered": 306,
-   "insights": 306
+   "asked": 313,
+   "answered": 313,
+   "insights": 313
   }
  },
  "channels": {
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2026-12-06T20:25:17.549Z",
+   "at": "2026-12-07T00:26:05.684Z",
    "history": [
     {
      "date": "2026-11-05",
@@ -5731,6 +5824,10 @@
     },
     {
      "date": "2026-12-06",
+     "members": 3
+    },
+    {
+     "date": "2026-12-07",
      "members": 3
     }
    ]

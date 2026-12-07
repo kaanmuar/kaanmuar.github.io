@@ -8892,6 +8892,19 @@
    ],
    "at": "2026-11-09"
   },
+  "gomezseweranddrain.com": {
+   "country": "US",
+   "scope": "country",
+   "confidence": 0.86,
+   "by": "signals",
+   "evidence": [
+    "phone +14088497292",
+    "RDAP registrant in US",
+    "written in en, spoken in US",
+    "locale en-US"
+   ],
+   "at": "2026-12-07"
+  },
   "gonzalezycasado.com": {
    "country": "ES",
    "scope": "country",
@@ -9216,6 +9229,19 @@
     "locale es-CR"
    ],
    "at": "2026-12-03"
+  },
+  "halfords.com": {
+   "country": "GB",
+   "scope": "country",
+   "confidence": 0.91,
+   "by": "signals",
+   "evidence": [
+    "phone +44) 01527 513011 (legal/contact page)",
+    "address names GB (legal/contact page)",
+    "locale en-GB",
+    "locale en-GB"
+   ],
+   "at": "2026-12-07"
   },
   "halloweencostumes.com": {
    "country": "US",
