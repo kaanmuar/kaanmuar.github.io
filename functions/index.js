@@ -6885,6 +6885,19 @@ async function reviewAccount(req, res, pathName) {
 		res.status(200).json({ ok: true, watch: watchSchedule.publicWatch(Object.assign({ id: input.id }, next)) });
 		return;
 	}
+	if (pathName.endsWith('/account/watch/interest')) {
+		// Waitlist for bigger watch tiers (#4795): stores interest only, no billing.
+		const input = watchSchedule.cleanInterest(req.body, signedIn);
+		if (!input.ok) {
+			res.status(400).json({ error: input.error });
+			return;
+		}
+		const ref = db.collection(watchSchedule.INTEREST_COLLECTION).doc(input.id);
+		const prior = await ref.get();
+		await ref.set(watchSchedule.interestRow(prior.exists ? prior.data() : null, input, Date.now()), { merge: true });
+		res.status(200).json({ ok: true, requestedTier: input.requestedTier });
+		return;
+	}
 	if (pathName.endsWith('/account/branding') && req.method === 'POST') {
 		const snap = await db.collection('url_reviews').where('email', '==', signedIn.email).limit(200).get();
 		const file = reviewOffers.accountFile(

@@ -98,6 +98,52 @@ function entitlement(rows, host, env) {
 	return { ok: true, plan: 'mvp-free', cap, priceTbd: true };
 }
 
+/* Waitlist for bigger watch tiers (#4795). The free cap stays MAX_PER_OWNER; owners who hit it can say which preview
+   tier they would want. No billing, no payment data: one row per owner, url_review_watch_interest/<id>, id = first 32 hex
+   of sha256(email). Caps here are the preview "Est." sizes, 0 is a custom (Agency) size. */
+const INTEREST_COLLECTION = 'url_review_watch_interest';
+const TIER_CAPS = { starter: 5, growth: 20, agency: 0 };
+const ALERT_PREFS = ['email', 'slack-later'];
+
+/** What the interest endpoint accepts. `owner` is the signed-in session: { email, uid }. */
+function cleanInterest(body, owner) {
+	const b = body || {};
+	const email = emailOf(owner && owner.email);
+	if (!email) return { ok: false, error: 'Sign in to join the waitlist.' };
+	const tier = String(b.requestedTier || '').toLowerCase();
+	if (!Object.prototype.hasOwnProperty.call(TIER_CAPS, tier))
+		return { ok: false, error: 'Pick Starter, Growth or Agency.' };
+	const cap = b.requestedCap == null || b.requestedCap === '' ? TIER_CAPS[tier] : Number(b.requestedCap);
+	if (cap !== TIER_CAPS[tier]) return { ok: false, error: 'That site count does not match the tier.' };
+	const cadence = b.cadencePref == null || b.cadencePref === '' ? 'weekly' : String(b.cadencePref).toLowerCase();
+	if (!CADENCES.includes(cadence)) return { ok: false, error: 'Cadence is daily or weekly.' };
+	const alert = b.alertPref == null || b.alertPref === '' ? 'email' : String(b.alertPref).toLowerCase();
+	if (!ALERT_PREFS.includes(alert)) return { ok: false, error: 'Alerts are email or Slack later.' };
+	return {
+		ok: true,
+		id: crypto.createHash('sha256').update(email).digest('hex').slice(0, 32),
+		email,
+		requestedTier: tier,
+		requestedCap: cap,
+		cadencePref: cadence,
+		alertPref: alert,
+	};
+}
+
+/** The next interest doc; a repeat request updates the row and keeps its first createdAt. */
+function interestRow(existing, input, now) {
+	const at = new Date(now).toISOString();
+	return {
+		email: input.email,
+		requestedTier: input.requestedTier,
+		requestedCap: input.requestedCap,
+		cadencePref: input.cadencePref,
+		alertPref: input.alertPref,
+		createdAt: (existing && existing.createdAt) || at,
+		updatedAt: at,
+	};
+}
+
 /** The next doc to write for a set request; keeps the run history when the row already exists. */
 function upsert(existing, input, now) {
 	const at = new Date(now).toISOString();
@@ -313,6 +359,11 @@ module.exports = {
 	idOf,
 	clean,
 	entitlement,
+	INTEREST_COLLECTION,
+	TIER_CAPS,
+	ALERT_PREFS,
+	cleanInterest,
+	interestRow,
 	upsert,
 	publicWatch,
 	isDue,

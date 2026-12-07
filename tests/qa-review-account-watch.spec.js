@@ -8,6 +8,7 @@ test('account page lists watches and can add or turn one off (#1135)', async ({ 
 	const started = await auth.startEmail(store, { email: 'ana@example.com', deviceKey: ANA, ip: '1.1.1.1' });
 	const signed = await auth.finishEmail(store, { id: started.id, code: started.code, deviceKey: ANA });
 	const watches = [];
+	const interest = [];
 	await page.addInitScript(
 		({ session }) => {
 			localStorage.setItem('qa-review-analytics', 'necessary');
@@ -91,6 +92,10 @@ test('account page lists watches and can add or turn one off (#1135)', async ({ 
 			else watches[idx] = Object.assign({}, watches[idx], row);
 			return json(200, { ok: true, watch: watches[idx < 0 ? watches.length - 1 : idx] });
 		}
+		if (path === '/account/watch/interest') {
+			interest.push(body);
+			return json(200, { ok: true, requestedTier: body.requestedTier });
+		}
 		return json(200, path === '/auth/providers' ? { providers: [{ id: 'email' }] } : { items: [] });
 	});
 
@@ -118,4 +123,22 @@ test('account page lists watches and can add or turn one off (#1135)', async ({ 
 
 	await page.locator('#watch-list button').click();
 	await expect(page.locator('#watch-list .watch-badge')).toHaveText(/Off/i);
+
+	// The free cap (#4795): a fourth site opens the waitlist modal, which stores interest only.
+	for (const host of ['b.example.com', 'c.example.com', 'd.example.com', 'e.example.com']) {
+		await page.locator('#watch-host').fill(host);
+		await page.locator('#watch-add').click();
+		await page.waitForTimeout(300);
+	}
+	const modal = page.locator('#watch-waitlist');
+	await expect(modal).toBeVisible({ timeout: 20000 });
+	await expect(modal).toContainText(/Est\./);
+	await modal.getByText('Growth').click();
+	await modal.getByRole('button', { name: /Join waitlist/i }).click();
+	await expect(modal).toContainText(/not charged/i);
+	expect(interest).toHaveLength(1);
+	expect(interest[0].requestedTier).toBe('growth');
+	expect(interest[0].requestedCap).toBe(20);
+	await modal.getByRole('button', { name: /Close/i }).click();
+	await expect(modal).toHaveCount(0);
 });
