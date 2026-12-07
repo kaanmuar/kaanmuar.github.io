@@ -135,6 +135,10 @@ test('readFeedback takes a rule id and a known type, and nothing else', () => {
 		ruleId: 'sec-csp',
 		feedbackType: 'wont_fix',
 	});
+	assert.deepEqual(confidence.readFeedback({ ruleId: 'sec-csp', feedbackType: 'mute' }), {
+		ruleId: 'sec-csp',
+		feedbackType: 'mute',
+	});
 	assert.equal(confidence.readFeedback({ ruleId: 'sec-csp', feedbackType: 'spam' }), null);
 	assert.equal(confidence.readFeedback({ ruleId: 'not a rule', feedbackType: 'helpful' }), null);
 	assert.equal(confidence.readFeedback(null), null);
@@ -170,6 +174,36 @@ test('docIdFor gives one vote per review and rule', () => {
 	assert.notEqual(confidence.docIdFor('abc124', 'sec-csp'), first);
 });
 
+test('domain-scoped feedback uses one doc per owner, site and rule', () => {
+	const domain = confidence.docIdForDomain('sec-hsts', 'shop.example', 'ana@example.com');
+	assert.match(domain, /^[a-f0-9]{40}$/);
+	assert.equal(confidence.docIdForDomain('sec-hsts', 'shop.example', 'ana@example.com'), domain);
+	assert.notEqual(confidence.docIdForDomain('sec-csp', 'shop.example', 'ana@example.com'), domain);
+	assert.notEqual(confidence.docIdForDomain('sec-hsts', 'shop.example', 'bob@example.com'), domain);
+	assert.equal(
+		confidence.docIdForStore({ ruleId: 'sec-hsts', feedbackType: 'mute' }, { host: 'shop.example', email: 'ana@example.com' }),
+		domain
+	);
+	assert.equal(
+		confidence.docIdForStore({ ruleId: 'sec-hsts', feedbackType: 'false_positive' }, { reviewId: 'r1', host: 'shop.example', email: 'ana@example.com' }),
+		confidence.docIdFor('r1', 'sec-hsts')
+	);
+});
+
+test('recordFrom stores owner_hash only for mute and wont_fix', () => {
+	const mute = confidence.recordFrom(confidence.readFeedback({ ruleId: 'sec-csp', feedbackType: 'mute' }), {
+		host: 'shop.example',
+		email: 'ana@example.com',
+	});
+	assert.equal(mute.owner_hash, confidence.ownerHash('ana@example.com'));
+	assert.doesNotMatch(JSON.stringify(mute), /ana@/);
+	const fp = confidence.recordFrom(confidence.readFeedback({ ruleId: 'sec-csp', feedbackType: 'false_positive' }), {
+		host: 'shop.example',
+		email: 'ana@example.com',
+	});
+	assert.equal(fp.owner_hash, undefined);
+});
+
 test('ruleStats counts votes and the false-positive share per rule', () => {
 	const stats = confidence.ruleStats([
 		{ rule_id: 'sec-csp', feedback_type: 'false_positive' },
@@ -180,7 +214,13 @@ test('ruleStats counts votes and the false-positive share per rule', () => {
 		{ rule_id: 'pf-lcp', feedback_type: 'bogus' },
 		{ rule_id: '', feedback_type: 'helpful' },
 	]);
-	assert.deepEqual(stats['sec-csp'], { total: 4, false_positive: 2, wont_fix: 1, helpful: 1, rate: 0.5 });
-	assert.deepEqual(stats['pf-lcp'], { total: 1, false_positive: 0, wont_fix: 0, helpful: 1, rate: 0 });
+	assert.deepEqual(stats['sec-csp'], { total: 4, false_positive: 2, wont_fix: 1, helpful: 1, mute: 0, rate: 0.5, fprStub: 0.5 });
+	assert.deepEqual(stats['pf-lcp'], { total: 1, false_positive: 0, wont_fix: 0, helpful: 1, mute: 0, rate: 0, fprStub: 0 });
+	const muted = confidence.ruleStats([
+		{ rule_id: 'sec-csp', feedback_type: 'mute' },
+		{ rule_id: 'sec-csp', feedback_type: 'false_positive' },
+		{ rule_id: 'sec-csp', feedback_type: 'helpful' },
+	]);
+	assert.equal(muted['sec-csp'].fprStub, 0.667);
 	assert.equal(Object.keys(stats).length, 2);
 });

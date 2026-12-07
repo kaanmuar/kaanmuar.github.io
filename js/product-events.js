@@ -20,7 +20,7 @@
 	const FIRST_VALUE_ACTIONS = ['report_viewed', 'soft_preview', 'export', 'share'];
 	const PAYWALL_SURFACES = ['soft_preview', 'frost_preview', 'unpaid_report', 'pay_sheet', 'soft_quota'];
 	const TAB_GROUPS = ['case_layer', 'finding_area', 'finding_verdict'];
-	const FEEDBACK_VERDICTS = ['false_positive'];
+	const FEEDBACK_VERDICTS = ['false_positive', 'wont_fix', 'mute', 'helpful'];
 
 	function slug(value) {
 		return String(value == null ? '' : value)
