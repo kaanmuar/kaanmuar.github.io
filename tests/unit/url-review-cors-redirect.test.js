@@ -13,6 +13,8 @@ const audit = require('../../functions/url-review-verify-audit');
 const publish = require('../../functions/url-review-publish');
 const { english } = require('../../functions/url-review-findings-en');
 const { COPY } = require('../../js/qa-review-findings-copy');
+const core = require('../../functions/url-review-core');
+const ownerProofs = require('../../functions/url-review-owner-proof');
 
 const ORIGIN = 'https://shop.example.com';
 const PROBE = probes.PROBE_ORIGIN;
@@ -114,6 +116,29 @@ test('plan: homepage CORS first, never more than six requests, all on the review
 	assert.equal(steps.filter((s) => s.check === 'redirect').length, 2);
 	assert.ok(steps.every((s) => new URL(s.url).hostname === 'shop.example.com'));
 	assert.deepEqual(probes.plan({ origin: 'nope' }), []);
+});
+
+test('gate: only the exact-host site proof opens the probes, never the "own" mailbox or operator proof', () => {
+	const now = Date.parse('2026-12-07T12:00:00Z');
+	const host = 'shop.example.com';
+	const email = 'ana@example.com';
+	const own = { reasonCode: 'own', email, proofs: [] };
+	assert.equal(core.ownerProof(own, host, now), 'own');
+	assert.equal(core.siteProven(own, host, { kind: 'own', how: '', checked: false }, now), false);
+
+	const operator = ownerProofs.operatorRecord({ email, host, by: 'carlos@example.com' }, now);
+	const desk = { reasonCode: 'credentials', email, proofs: [operator] };
+	assert.equal(core.ownerProof(desk, host, now), 'credentials');
+	assert.equal(core.siteProven(desk, host, { kind: 'credentials' }, now), false);
+
+	const site = ownerProofs.siteRecord({ email, host, how: 'dns' }, now);
+	assert.equal(core.siteProven({ reasonCode: 'own', email, proofs: [site] }, host, { kind: 'own' }, now), true);
+	assert.equal(core.siteProven({ email, proofs: [operator, site] }, host, { kind: 'credentials' }, now), true);
+	assert.equal(core.siteProven({ email, proofs: [site] }, 'other.example.com', { kind: 'own' }, now), false);
+	assert.equal(core.siteProven({ email: 'bo@example.com', proofs: [site] }, host, null, now), false);
+	assert.equal(core.siteProven({ email, proofs: [site] }, host, null, now + 31 * 24 * 60 * 60 * 1000), false);
+	assert.equal(core.siteProven(own, host, { kind: 'site', how: 'meta', checked: true }, now), true);
+	assert.equal(core.siteProven(null, host, null, now), false);
 });
 
 function fakeSite(answers) {

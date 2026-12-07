@@ -507,6 +507,16 @@ async function proveOwner(asker, hostname, deps) {
 	return found.ok ? { kind: 'site', how: found.how, checked: true } : { kind: '', how: '', checked: false };
 }
 
+// Active probes (CORS and open redirect, #4779) need the site proof for this exact host: the DNS TXT or homepage token
+// checked in this run, or an unexpired site row rememberSiteProof stored. The "own" mailbox reason and operator
+// "credentials" rows never open them, even when proveOwner accepted the asker for them.
+function siteProven(asker, hostname, proof, now) {
+	if (proof && proof.kind === 'site') return true;
+	const src = asker || {};
+	const rows = [].concat(src.proofs || []).filter((row) => row && row.kind === 'site');
+	return ownerProofs.validFor(rows, src.email, hostname, now) === 'site';
+}
+
 const PROOF_NOTE = {
 	own: (host) => "The asker's mailbox is on " + registrable(host) + ', so',
 	credentials: (host) => 'QA-lab recorded a verified signed-in run of ' + host + ' for this account, so',
@@ -7036,9 +7046,15 @@ async function reviewTarget(rawUrl, hooks) {
 	extras.wordpress = await wordpressPromise;
 	if (extras.wordpress) note(wordpress.note(extras.wordpress));
 	extras.exposed = await withTimeout(exposedPromise, exposedFiles.BUDGET_MS + 10000, null);
-	// Owner-verified CORS and open-redirect probes (#4779): the same proof as the exposed files, each request audited.
+	// Owner-verified CORS and open-redirect probes (#4779): only on the exact-host site proof, each request audited.
 	const auditProbe = controls.asker && controls.asker.auditProbe;
-	if (proof && proof.kind && !passive && !stopped && !halt() && typeof auditProbe === 'function') {
+	if (
+		siteProven(controls.asker, origin.hostname, proof) &&
+		!passive &&
+		!stopped &&
+		!halt() &&
+		typeof auditProbe === 'function'
+	) {
 		const steps = corsRedirect.plan({
 			origin: origin.origin,
 			html: first.body,
@@ -7055,7 +7071,7 @@ async function reviewTarget(rawUrl, hooks) {
 					});
 				},
 				audit: (row) =>
-					auditProbe(Object.assign({ method: row.check, host: ownerProofs.hostOf(origin.hostname), proof: proof.kind }, row)),
+					auditProbe(Object.assign({ method: row.check, host: ownerProofs.hostOf(origin.hostname), proof: 'site' }, row)),
 				allowed: (path) => !robots.length || robotsAllows(path, robots),
 				halt,
 			}),
@@ -8967,6 +8983,7 @@ module.exports = {
 	emailCanReceive,
 	mailboxMatchesHost,
 	ownerProof,
+	siteProven,
 	proveOwner,
 	fetchHomepage,
 	emailSyntax,
