@@ -1,145 +1,37 @@
 Text,Image URL,Tags,Posting Time
-"Scored 55 of 100. The gap: form labels.
+"democracyos.org: 53. The gap: form labels.
 
-Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 59 form controls have no label.
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 7 form controls have no label.
 
-Carry this forward: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.
+Apply this: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.
 
-One automated analysis of public pages on 7 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
-https://carlosandmunoz.com/qa-review.html?live=u-harcourtdentalclinic-ie
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #DevOps #QA #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/01-u-harcourtdentalclinic-ie.jpg","","2026-12-08 17:10"
-"Scored 57 of 100. The gap: HSTS.
-
-Every internal link that was opened answered, and model-training crawlers are blocked by choice. But HSTS is not sent.
-
-Apply this: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
-
-One automated analysis of public pages on 7 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
-https://carlosandmunoz.com/qa-review.html?live=u-harleystreetdentalstudio-com
+One automated analysis of public pages on 7 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.
+https://carlosandmunoz.com/qa-review.html?live=u-democracyos-org
 
 Review your own site: https://carlosandmunoz.com/qa-review.html
 
-#WebSecurity #CyberSecurity #QA #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/02-u-harleystreetdentalstudio-com.jpg","","2026-12-09 15:50"
-"hartak.am: 68. The gap: framing.
+#Accessibility #DevOps #QA #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/01-u-democracyos-org.jpg","","2026-12-08 17:10"
+"useboom.ai: 69. The gap: framing.
 
 Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But other sites can frame the page.
 
-The lesson for every team: Send frame-ancestors 'self' in the CSP, or X-Frame-Options: SAMEORIGIN, so other sites cannot frame your pages.
-
-One automated analysis of public pages on 7 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.
-https://carlosandmunoz.com/qa-review.html?live=u-hartak-am
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #CyberSecurity #QA #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/03-u-hartak-am.jpg","","2026-12-10 13:30"
-"hartvannederland.nl: 59. The gap: ARIA roles.
-
-Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But certain ARIA roles must be contained by particular parents.
-
-The lesson for every team: Use native HTML elements first. When you use ARIA roles, nest them the way the role requires.
-
-One automated analysis of public pages on 7 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
-https://carlosandmunoz.com/qa-review.html?live=u-hartvannederland-nl
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #DevOps #QA #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/04-u-hartvannederland-nl.jpg","","2026-12-11 12:45"
-"haskovo.net: 57. The gap: the sitemap host.
-
-Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 174 sitemap URLs point at another host or scheme.
-
-Lesson: Serve sitemap.xml from the same host as the pages it lists, and name it in robots.txt.
+Takeaway: Send frame-ancestors 'self' in the CSP, or X-Frame-Options: SAMEORIGIN, so other sites cannot frame your pages.
 
 One automated analysis of public pages on 7 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.
-https://carlosandmunoz.com/qa-review.html?live=u-haskovo-net
+https://carlosandmunoz.com/qa-review.html?live=u-useboom-ai
 
 Review your own site: https://carlosandmunoz.com/qa-review.html
 
-#SEO #DevOps #QA #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/05-u-haskovo-net.jpg","","2026-12-12 14:55"
-"hassconsult.com: 59. The gap: form labels.
-
-Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 22 form controls have no label.
-
-Takeaway: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.
-
-One automated analysis of public pages on 7 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
-https://carlosandmunoz.com/qa-review.html?live=u-hassconsult-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #SoftwareTesting #QA #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/06-u-hassconsult-com.jpg","","2026-12-13 12:15"
-"Scored 73 of 100. The gap: text contrast.
-
-Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But elements must meet minimum color contrast ratio thresholds.
-
-Takeaway: Keep body text at a 4.5:1 contrast ratio or more against its background.
-
-One automated analysis of public pages on 7 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
-https://carlosandmunoz.com/qa-review.html?live=u-hauptstadt-elektriker-de
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #SoftwareTesting #QA #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/07-u-hauptstadt-elektriker-de.jpg","","2026-12-14 13:55"
-"hauptstadtklima.de: 56. The gap: HSTS.
+#WebSecurity #DataBreach #QA #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/02-u-useboom-ai.jpg","","2026-12-09 15:50"
+"portal.unimar.br: 52. The gap: HSTS.
 
 Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.
 
-Apply this: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
-
-One automated analysis of public pages on 7 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
-https://carlosandmunoz.com/qa-review.html?live=u-hauptstadtklima-de
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #DevOps #QA #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/08-u-hauptstadtklima-de.jpg","","2026-12-15 13:50"
-"havergal.on.ca: 56. The gap: ARIA roles.
-
-Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But certain ARIA roles must be contained by particular parents.
-
-Takeaway: Use native HTML elements first. When you use ARIA roles, nest them the way the role requires.
-
-One automated analysis of public pages on 7 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.
-https://carlosandmunoz.com/qa-review.html?live=u-havergal-on-ca
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #SoftwareTesting #QA #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/09-u-havergal-on-ca.jpg","","2026-12-16 13:45"
-"healthwave.ie: 74. The gap: ARIA roles.
-
-Every page has a title, and AI answer and search crawlers may read the start page. But certain ARIA roles must contain particular children.
-
-The lesson for every team: Use native HTML elements first. When you use ARIA roles, nest them the way the role requires.
-
-One automated analysis of public pages on 7 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.
-https://carlosandmunoz.com/qa-review.html?live=u-healthwave-ie
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #SoftwareTesting #QA #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/10-u-healthwave-ie.jpg","","2026-12-17 16:50"
-"hayat.ba: 51. The gap: AI crawler access.
-
-Every internal link that was opened answered, and model-training crawlers are blocked by choice. But 4 AI answer or search crawlers are blocked.
-
-Carry this forward: Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training crawlers.
+The lesson for every team: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
 
 One automated analysis of public pages on 7 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.
-https://carlosandmunoz.com/qa-review.html?live=u-hayat-ba
+https://carlosandmunoz.com/qa-review.html?live=u-portal-unimar-br
 
 Review your own site: https://carlosandmunoz.com/qa-review.html
 
-#GEO #SoftwareTesting #QA #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/11-u-hayat-ba.jpg","","2026-12-18 15:05"
-"hbs.edu: 63. The gap: tap targets.
-
-Every page has a title, and AI answer and search crawlers may read the start page. But all touch targets must be 24px large, or leave sufficient space.
-
-What to change: Make every link and button at least 24 by 24 px, with space between them.
-
-One automated analysis of public pages on 7 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
-https://carlosandmunoz.com/qa-review.html?live=u-hbs-edu
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #DevOps #QA #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/12-u-hbs-edu.jpg","","2026-12-19 13:45"
+#WebSecurity #SoftwareTesting #QA #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/03-u-portal-unimar-br.jpg","","2026-12-10 13:30"
