@@ -28,7 +28,7 @@ const FAMILIES = {
 		],
 		feeds: [],
 	},
-	scripts: { keys: ['sec-csp', 'sec-sri', 'sec-linked-script'], feeds: [] },
+	scripts: { keys: ['sec-csp', 'sec-sri', 'sec-linked-script', 'sec-payment-scripts'], feeds: [] },
 	cookies: { keys: ['sec-cookies'], feeds: [] },
 	consent: { keys: ['an-consent', 'an-privacy'], feeds: [] },
 	mail: { keys: ['sec-spf', 'sec-dkim', 'sec-dmarc', 'sec-mta-sts', 'sec-tlsrpt'], feeds: [] },

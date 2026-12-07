@@ -40,6 +40,7 @@ const subdomains = require('./url-review-subdomains');
 const geoCitation = require('./url-review-geo-citation');
 const { ipBlocked } = require('./url-review-ip');
 const hackSigns = require('./url-review-hack-signs');
+const paymentScripts = require('./url-review-payment-scripts');
 const watchCases = require('./url-review-watch');
 const indexnowWire = require('./url-review-indexnow-wire');
 const targeted = require('./url-review-targeted');
@@ -5933,7 +5934,9 @@ async function gatherExtras(first, robotsText, robotsGroups, halt, note, lookups
 		}),
 		55000,
 		geoCitation.trimGeoCitationPayload({ ok: false, error: 'timeout', citations: [] }, geoHost, '', undefined)
-	).catch(() => geoCitation.trimGeoCitationPayload({ ok: false, error: 'job failed', citations: [] }, geoHost, '', undefined));
+	).catch(() =>
+		geoCitation.trimGeoCitationPayload({ ok: false, error: 'job failed', citations: [] }, geoHost, '', undefined)
+	);
 	// Live handshakes and DoH only where the caller wired live DNS (lookups.doh), as the lookalike check does.
 	const tlsGradeJob =
 		lookups && typeof lookups.doh === 'function'
@@ -6994,6 +6997,26 @@ async function reviewTarget(rawUrl, hooks) {
 						customer: controls.customer === true,
 					})
 					.catch(() => null);
+	const paymentPromise =
+		stopped || firstChallenge
+			? Promise.resolve(null)
+			: paymentScripts
+					.look({
+						url: first.url,
+						html: first.body,
+						csp: header(first.headers, 'content-security-policy'),
+						pages,
+						allowed: (url) => !robots.length || robotsAllows(pagePath(url), robots),
+						fetch: (url) =>
+							fetchPublic(url, halt, null, false, acceptLanguage).then((res) => ({
+								url: res.url,
+								status: res.status,
+								body: String(res.body || '').slice(0, paymentScripts.MAX_HTML),
+								csp: header(res.headers, 'content-security-policy'),
+								html: /text\/html|application\/xhtml/i.test(header(res.headers, 'content-type')),
+							})),
+					})
+					.catch(() => null);
 	const outboundPromise = stopped
 		? Promise.resolve(null)
 		: checkOutbound(pages, halt, deadline - 15000).catch(() => null);
@@ -7037,6 +7060,8 @@ async function reviewTarget(rawUrl, hooks) {
 	extras.exposed = await withTimeout(exposedPromise, exposedFiles.BUDGET_MS + 10000, null);
 	extras.hackSigns = await withTimeout(hackPromise, 5000, null);
 	if (!stopped && !firstChallenge) note(hackSigns.line(extras.hackSigns));
+	extras.paymentScripts = await withTimeout(paymentPromise, paymentScripts.BUDGET_MS + 10000, null);
+	if (extras.paymentScripts) note(paymentScripts.line(extras.paymentScripts));
 	if (!stopped && !softPreview && controls.targeted === false)
 		note('Attack and exploit source checks were switched off for this run.');
 	if (!stopped && !softPreview && controls.targeted !== false) {
