@@ -2055,6 +2055,7 @@ async function rerunFailure(group) {
 				section: options.section === true,
 				targeted: options.targeted === false ? false : undefined,
 				passive: !!(group.intake && group.intake.reasonCode === 'compare'),
+				staging: !!(group.intake && group.intake.staging === true),
 				indexNowKey: (group.intake && group.intake.indexNowKey) || '',
 				indexNow:
 					group.intake && group.intake.indexNowKey ? { key: group.intake.indexNowKey } : undefined,
@@ -9971,6 +9972,7 @@ async function runReview(req, res, placeOf) {
       section: intake.value.section,
       targeted: intake.value.targeted === false ? false : undefined,
       passive: !!intake.value.compareWith,
+      staging: intake.value.staging === true,
       indexNowKey: intake.value.indexNowKey,
       indexNow: intake.value.indexNowKey ? { key: intake.value.indexNowKey } : undefined,
       customer: true,
@@ -10889,6 +10891,7 @@ exports.fixRereview = functions
 			const report = await urlReview.reviewTarget(goal.url, {
 				log: () => {},
 				stopped: () => Date.now() - startedAt > 420000,
+				staging: original.staging === true,
 				maxPages: goal.options.pages,
 				maxDepth: goal.options.depth,
 				pageLang: goal.options.pageLang,

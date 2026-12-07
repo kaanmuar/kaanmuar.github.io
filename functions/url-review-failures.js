@@ -213,7 +213,7 @@ const FIXES = [
 		at: '2026-11-22T07:15:00Z',
 		ref: '#2880',
 		label:
-			'A host that opens TCP but sends no answer, and whose headless Chrome navigation times out too, is the site\'s own state',
+			"A host that opens TCP but sends no answer, and whose headless Chrome navigation times out too, is the site's own state",
 	},
 ];
 const fixKey = (fix) => fix.cause + ' ' + fix.ref;
@@ -392,6 +392,7 @@ function failureRecord(input) {
 			followUp: run.followUp === true,
 			unlisted: run.unlisted === true,
 			deviceId: clip(run.deviceId, 80),
+			...(run.staging === true ? { staging: true } : {}),
 		},
 		fixes: runningFixes(),
 		expireAt: new Date(ended + KEEP_DAYS * 86400000),
