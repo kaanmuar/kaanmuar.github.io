@@ -3,7 +3,15 @@
    Upsert is PUT /v3/marketing/contacts; createSingleSend drafts only (schedule stays a manual ops step). */
 const SG = 'https://api.sendgrid.com/v3';
 
-const emailOk = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(value || '').trim());
+function emailOk(value) {
+	const s = String(value || '').trim();
+	if (s.length > 254 || /\s/.test(s)) return false;
+	const at = s.indexOf('@');
+	if (at < 1 || at !== s.lastIndexOf('@')) return false;
+	const domain = s.slice(at + 1);
+	const dot = domain.lastIndexOf('.');
+	return dot > 0 && dot < domain.length - 1;
+}
 
 function contactPayload(contacts, opts) {
 	const listIds = (opts && opts.listIds) || [];

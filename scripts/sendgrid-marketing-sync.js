@@ -35,8 +35,10 @@ async function loadReviews() {
 		const file = fixture.slice('--fixture='.length);
 		return JSON.parse(fs.readFileSync(path.resolve(file), 'utf8'));
 	}
-	const { initializeApp, applicationDefault } = require(path.join(ROOT, 'functions/node_modules/firebase-admin/app'));
-	const { getFirestore } = require(path.join(ROOT, 'functions/node_modules/firebase-admin/firestore'));
+	const adminPath = path.join(ROOT, 'functions/node_modules');
+	module.paths.unshift(adminPath);
+	const { initializeApp, applicationDefault } = require('firebase-admin/app');
+	const { getFirestore } = require('firebase-admin/firestore');
 	try {
 		initializeApp({ credential: applicationDefault() });
 	} catch (error) {
