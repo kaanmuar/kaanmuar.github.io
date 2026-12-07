@@ -32,6 +32,11 @@ const CHANGES = [
 		date: '2026-12-05',
 		items: [
 			{
+				face: 'summary',
+				t: 'Wider and deeper reviews, in menus',
+				d: 'Pages, depth and language are dropdowns now. You can ask for up to 200 pages and 10 links deep, and some review reasons open a short extra field or note.',
+			},
+			{
 				face: 'a11y',
 				t: 'Accessibility gaps grouped by selector',
 				d: 'When automated WCAG checks find many similar issues, the report now rolls them up by CSS selector (or by role and name when there is no selector). Each group shows how many elements match and a few examples, so remediation teams can ticket one fix at a time.',

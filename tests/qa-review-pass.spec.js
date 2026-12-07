@@ -133,10 +133,8 @@ test.describe('Runs on a pass', () => {
 		await keepFrameworks(page, FOUR);
 		await expect(page.locator('#fw-picker .price-tag')).toHaveCount(1);
 		await expect(page.locator('#fw-picker .price-tag [aria-hidden="true"]')).toHaveText('+$5');
-		await page.locator('#page-picker label:has(input[value="40"])').click();
-		await expect(page.locator('#page-picker label:has(input[value="40"]) .price-tag [aria-hidden="true"]')).toHaveText(
-			'+$5'
-		);
+		await page.locator('#page-picker select').selectOption('40');
+		await expect(page.locator('#page-picker .price-tag [aria-hidden="true"]')).toHaveText('+$5');
 		await expect(page.locator('#depth-picker .price-tag')).toHaveCount(0);
 	});
 
@@ -458,7 +456,21 @@ test.describe('The pass card on the account page', () => {
 	test('the Freelancer pass pay page names SE Ranking and Ahrefs', async ({ page }) => {
 		const store = await signIn(page);
 		await mock(page, store, (where) =>
-			where === '/checkout/quote' ? [200, { usd: 29, cop: 116000, rate: 4000, count: 1, frameworks: [], tools: [], plan: 'freelancer', pass: PLANS[0] }] : null
+			where === '/checkout/quote'
+				? [
+						200,
+						{
+							usd: 29,
+							cop: 116000,
+							rate: 4000,
+							count: 1,
+							frameworks: [],
+							tools: [],
+							plan: 'freelancer',
+							pass: PLANS[0],
+						},
+					]
+				: null
 		);
 		await page.goto('/qa-review-pay.html?purpose=pass&plan=freelancer');
 		await expect(page.locator('#pay-copy')).toContainText('SE Ranking Core is 129 USD a month');

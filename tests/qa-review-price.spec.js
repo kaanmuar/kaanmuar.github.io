@@ -108,9 +108,13 @@ async function fillRequest(page) {
 }
 
 const tag = (page, name, value) =>
-	page.locator(
-		`#${name === 'fw' ? 'fw-picker' : name === 'pages' ? 'page-picker' : 'depth-picker'} label:has(input[value="${value}"]) .price-tag [aria-hidden="true"]`
-	);
+	name === 'fw'
+		? page.locator(`#fw-picker label:has(input[value="${value}"]) .price-tag [aria-hidden="true"]`)
+		: page.locator(`#${name === 'pages' ? 'page-picker' : 'depth-picker'} .price-tag [aria-hidden="true"]`);
+
+async function pickScope(page, name, value) {
+	await page.locator(`#${name === 'pages' ? 'page-picker' : 'depth-picker'} select`).selectOption(String(value));
+}
 
 test.describe('Price tags on the review form', () => {
 	test('a returning browser sees +$19 on the first ticked framework and +$5 on each after it, and the scope it picked', async ({
@@ -129,25 +133,25 @@ test.describe('Price tags on the review form', () => {
 		await page.locator('#req-cases > summary').click();
 		await expect(page.getByRole('checkbox', { name: /Cypress.*adds 5 US dollars/ })).toBeChecked();
 		await expect(page.locator('#page-picker .price-tag, #depth-picker .price-tag')).toHaveCount(0);
-		await page.locator('#page-picker label:has(input[value="60"])').click();
-		await page.locator('#depth-picker label:has(input[value="4"])').click();
+		await pickScope(page, 'pages', 60);
+		await pickScope(page, 'depth', 4);
 		await expect(tag(page, 'pages', '60')).toHaveText('+$9');
 		await expect(tag(page, 'depth', '4')).toHaveText('+$7');
 		await expect(page.locator('#page-picker .price-tag')).toHaveCount(1);
-		await page.locator('#page-picker label:has(input[value="20"])').click();
+		await pickScope(page, 'pages', 20);
 		await expect(page.locator('#page-picker .price-tag')).toHaveCount(0);
 	});
 
 	test('a first run tags no framework, only a wider or deeper read', async ({ page }) => {
 		await open(page, { standing: FIRST });
-		await page.locator('#page-picker label:has(input[value="40"])').click();
+		await pickScope(page, 'pages', 40);
 		await expect(tag(page, 'pages', '40')).toHaveText('+$5');
 		await expect(page.locator('#fw-picker .price-tag')).toHaveCount(0);
 	});
 
 	test('a free account sees no tag at all', async ({ page }) => {
 		await open(page, { standing: { billing: 'run', free: true, percent: 0 } });
-		await page.locator('#page-picker label:has(input[value="100"])').click();
+		await pickScope(page, 'pages', 100);
 		await expect(page.locator('#review-form .price-tag')).toHaveCount(0);
 	});
 });

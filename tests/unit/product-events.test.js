@@ -217,7 +217,7 @@ test('qa-review.js emits each product event at a real call site', () => {
 	assert.match(source, /ProductEvents\.firstValueAction\(/);
 	assert.match(source, /ProductEvents\.paywallViewed\('soft_quota'\)/);
 	assert.match(source, /ProductEvents\.paywallViewed\('pay_sheet'/);
-	assert.match(source, /ProductEvents\.paywallViewed\(soft \? 'soft_preview'/);
+	assert.match(source, /ProductEvents\.paywallViewed\(\s*soft \? 'soft_preview'/);
 	assert.match(source, /ProductEvents\.categoryTabSwitched\('case_layer'/);
 	assert.match(source, /ProductEvents\.categoryTabSwitched\('finding_area'/);
 	assert.match(source, /ProductEvents\.categoryTabSwitched\('finding_verdict'/);

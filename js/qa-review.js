@@ -7,10 +7,12 @@
 	// scripts/build-sample-langs.js writes assets/qa-review-sample.<lang>.json for each of these.
 	const SAMPLE_LANGS = ['es', 'pt', 'de', 'fr', 'it'];
 	const TERMS_VERSION = '2026-11-19a';
-	const PAGE_CHOICES = [20, 40, 60, 80, 100];
-	const DEPTH_CHOICES = [2, 3, 4, 5];
-	const PAGE_CENTS = { 20: 0, 40: 500, 60: 900, 80: 1200, 100: 1500 };
-	const DEPTH_CENTS = { 2: 0, 3: 400, 4: 700, 5: 1000 };
+	const PAGE_CHOICES = [20, 40, 60, 80, 100, 150, 200];
+	const DEPTH_CHOICES = [2, 3, 4, 5, 6, 7, 8, 9, 10];
+	const PAGE_CENTS = { 20: 0, 40: 500, 60: 900, 80: 1200, 100: 1500, 150: 2000, 200: 2500 };
+	const DEPTH_CENTS = { 2: 0, 3: 400, 4: 700, 5: 1000, 6: 1300, 7: 1600, 8: 1900, 9: 2200, 10: 2500 };
+	const PAGE_LANG_CHOICES = ['', 'en', 'es', 'pt', 'de', 'fr', 'it'];
+	const REASON_FOCUS = ['tech', 'a11y', 'security', 'performance', 'teaching', 'allowed'];
 	const PRICE = 19;
 	const EXTRA_PRICE = 5;
 	const COMPARE_USD = 9;
@@ -300,7 +302,7 @@
 	}
 
 	function fields() {
-		return [...app.querySelectorAll('input, textarea, button')].filter((el) => el.id !== 'stop-btn');
+		return [...app.querySelectorAll('input, textarea, select, button')].filter((el) => el.id !== 'stop-btn');
 	}
 
 	function signedIn() {
@@ -487,40 +489,59 @@
 	}
 
 	function paintScope() {
-		document.getElementById('page-picker').innerHTML = PAGE_CHOICES.map(
-			(count) =>
-				'<label><input type="radio" name="pages" value="' +
-				count +
-				'"' +
-				(count === 20 ? ' checked' : '') +
-				' disabled> ' +
-				count +
-				'</label>'
-		).join('');
-		document.getElementById('depth-picker').innerHTML = DEPTH_CHOICES.map(
-			(count) =>
-				'<label><input type="radio" name="depth" value="' +
-				count +
-				'"' +
-				(count === 2 ? ' checked' : '') +
-				' disabled> ' +
-				count +
-				'</label>'
-		).join('');
+		const copy = window.QAReviewReportCopy;
+		const pageSelect =
+			'<select id="scope-pages" name="pages" class="scope-select" disabled aria-label="' +
+			esc(copy.t('scopePagesLabel')) +
+			'">' +
+			PAGE_CHOICES.map(
+				(count) => '<option value="' + count + '"' + (count === 20 ? ' selected' : '') + '>' + count + '</option>'
+			).join('') +
+			'</select>';
+		const depthSelect =
+			'<select id="scope-depth" name="depth" class="scope-select" disabled aria-label="' +
+			esc(copy.t('scopeDepthLabel')) +
+			'">' +
+			DEPTH_CHOICES.map(
+				(count) => '<option value="' + count + '"' + (count === 2 ? ' selected' : '') + '>' + count + '</option>'
+			).join('') +
+			'</select>';
+		const langSelect =
+			'<select id="scope-lang" name="pageLang" class="scope-select" disabled aria-label="' +
+			esc(copy.t('scopeLangLabel')) +
+			'">' +
+			PAGE_LANG_CHOICES.map((code) => {
+				const label = code ? pageLangName(code) : copy.t('scopeSiteDefault');
+				const attrs = !copy.english && code ? ' lang="' + copy.lang + '" translate="no"' : '';
+				return (
+					'<option value="' +
+					esc(code) +
+					'"' +
+					(code === '' ? ' selected' : '') +
+					attrs +
+					'>' +
+					esc(label) +
+					'</option>'
+				);
+			}).join('') +
+			'</select>';
+		document.getElementById('page-picker').innerHTML = pageSelect;
+		document.getElementById('depth-picker').innerHTML = depthSelect;
+		document.getElementById('lang-picker').innerHTML = langSelect;
 	}
 
 	function selectedPages() {
-		const picked = reviewForm.querySelector('input[name="pages"]:checked');
+		const picked = reviewForm.querySelector('select[name="pages"]');
 		return picked ? Number(picked.value) : 20;
 	}
 
 	function selectedDepth() {
-		const picked = reviewForm.querySelector('input[name="depth"]:checked');
+		const picked = reviewForm.querySelector('select[name="depth"]');
 		return picked ? Number(picked.value) : 2;
 	}
 
 	function selectedPageLang() {
-		const picked = reviewForm.querySelector('input[name="pageLang"]:checked');
+		const picked = reviewForm.querySelector('select[name="pageLang"]');
 		return picked ? picked.value : '';
 	}
 
@@ -640,6 +661,7 @@
 
 	function syncReasonExtras() {
 		const code = reasonCode();
+		const copy = window.QAReviewReportCopy;
 		const other = code === 'other';
 		reasonBox.disabled = !other;
 		reasonBox.required = other;
@@ -647,6 +669,19 @@
 		document.getElementById('client-box').hidden = code !== 'client';
 		document.getElementById('verify-note').hidden = code !== 'verify';
 		document.getElementById('credential-note').hidden = code !== 'credentials';
+		const redesignBox = document.getElementById('redesign-box');
+		if (redesignBox) redesignBox.hidden = code !== 'redesign';
+		if (code !== 'redesign') clearField('redesignUrl');
+		const releaseBox = document.getElementById('release-box');
+		if (releaseBox) releaseBox.hidden = code !== 'release';
+		if (code !== 'release') clearField('releaseLabel');
+		const focusNote = document.getElementById('focus-note');
+		const focusText = document.getElementById('focus-note-text');
+		if (focusNote && focusText) {
+			const focus = REASON_FOCUS.indexOf(code) !== -1 ? code : '';
+			focusNote.hidden = !focus;
+			focusText.textContent = focus ? copy.word('reasonNote', focus) : '';
+		}
 		if (code && window.SiteAnalytics) SiteAnalytics.trackEvent('qa_review_reason', 'URL Review', code);
 	}
 	document.getElementById('reasons').addEventListener('change', syncReasonExtras);
@@ -671,9 +706,7 @@
 					? !QAReviewBatch.parseList(QAReviewBatch.listText()).error
 					: !!urlInput.value.trim(),
 			cases: names.length > 0,
-			scope:
-				!!reviewForm.querySelector('input[name="pages"]:checked') &&
-				!!reviewForm.querySelector('input[name="depth"]:checked'),
+			scope: !!selectedPages() && !!selectedDepth(),
 		};
 		const missing = [];
 		reviewForm.querySelectorAll('.req-group').forEach((group, i) => {
@@ -721,7 +754,7 @@
 			ReviewAuth.focus();
 			return;
 		}
-		const target = [...group.querySelectorAll('input:not([type=hidden]), textarea')].find(
+		const target = [...group.querySelectorAll('input:not([type=hidden]), textarea, select')].find(
 			(el) =>
 				!el.disabled &&
 				!el.readOnly &&
@@ -1104,7 +1137,13 @@
 
 	function fieldInput(name) {
 		return document.getElementById(
-			{ clientName: 'client-name', clientEmail: 'client-email', clientUrl: 'client-url' }[name] || name
+			{
+				clientName: 'client-name',
+				clientEmail: 'client-email',
+				clientUrl: 'client-url',
+				redesignUrl: 'redesign-url',
+				releaseLabel: 'release-label',
+			}[name] || name
 		);
 	}
 
@@ -1118,12 +1157,27 @@
 		if (input) input.classList.remove('invalid');
 		if (name === 'url') document.getElementById('url-field').classList.remove('invalid');
 		if (name === 'clientUrl') document.getElementById('client-url-field').classList.remove('invalid');
+		if (name === 'redesignUrl') {
+			const field = document.getElementById('redesign-url-field');
+			if (field) field.classList.remove('invalid');
+		}
 		if (name === 'reason') document.getElementById('reasons').classList.remove('invalid');
 		if (name === 'frameworks') document.getElementById('fw-picker').classList.remove('invalid');
 	}
 
 	function markFields(errors) {
-		['name', 'email', 'reason', 'url', 'frameworks', 'clientName', 'clientEmail', 'clientUrl'].forEach(clearField);
+		[
+			'name',
+			'email',
+			'reason',
+			'url',
+			'frameworks',
+			'clientName',
+			'clientEmail',
+			'clientUrl',
+			'redesignUrl',
+			'releaseLabel',
+		].forEach(clearField);
 		(errors || []).forEach((item) => {
 			const error = document.getElementById(item.field + '-error');
 			if (error && !error.textContent) {
@@ -1135,6 +1189,10 @@
 			if (input) input.classList.add('invalid');
 			if (item.field === 'url') document.getElementById('url-field').classList.add('invalid');
 			if (item.field === 'clientUrl') document.getElementById('client-url-field').classList.add('invalid');
+			if (item.field === 'redesignUrl') {
+				const field = document.getElementById('redesign-url-field');
+				if (field) field.classList.add('invalid');
+			}
 			if (item.field === 'reason') document.getElementById('reasons').classList.add('invalid');
 			if (item.field === 'frameworks') document.getElementById('fw-picker').classList.add('invalid');
 			openStepOf(error);
@@ -1172,6 +1230,11 @@
 			)
 				errors.push({ field: 'clientEmail', message: say('clientEmailNeeded') });
 			if (!clientHost || /\s/.test(clientHost)) errors.push({ field: 'clientUrl', message: say('clientUrlNeeded') });
+		}
+		if (code === 'redesign') {
+			const redesignHost = (document.getElementById('redesign-url') || { value: '' }).value.trim();
+			if (redesignHost && /\s/.test(redesignHost))
+				errors.push({ field: 'redesignUrl', message: say('redesignUrlNeeded') });
 		}
 		if (code === 'own' && ownMailMismatch(email, host)) errors.push({ field: 'email', message: say('ownMailDomain') });
 		if (!host || /\s/.test(host)) errors.push({ field: 'url', message: say('urlNeeded') });
@@ -1749,7 +1812,14 @@
 	});
 	// Faces (#3826): built by scripts/faces/build.mjs; the page theme picks one of the pair.
 	const FACE_V = '20261119';
-	const FACE_AREA = { SEO: 'seo', GEO: 'ai', Analytics: 'analytics', Security: 'sec', Accessibility: 'a11y', Performance: 'perf' };
+	const FACE_AREA = {
+		SEO: 'seo',
+		GEO: 'ai',
+		Analytics: 'analytics',
+		Security: 'sec',
+		Accessibility: 'a11y',
+		Performance: 'perf',
+	};
 	const faceImgs = (id, size) =>
 		['', '-light']
 			.map(
@@ -1789,7 +1859,15 @@
 	};
 	const LINE_LEVEL = { critical: 'lvl-critical', high: 'lvl-high', watch: 'lvl-watch', info: 'lvl-info' };
 	const lineFace = (id, size) =>
-		'<img class="face face-line" src="assets/faces/line/' + id + '.svg?v=' + FACE_V + '" alt="" width="' + size + '" height="' + size + '" loading="lazy" decoding="async">';
+		'<img class="face face-line" src="assets/faces/line/' +
+		id +
+		'.svg?v=' +
+		FACE_V +
+		'" alt="" width="' +
+		size +
+		'" height="' +
+		size +
+		'" loading="lazy" decoding="async">';
 	let findingFilter = { area: 'All', verdict: 'open' };
 
 	// The section painters draw into the report on this page, or, while slotRoot is set, into one column
@@ -2103,11 +2181,7 @@
 			.join('');
 		if (!chips) return '';
 		return (
-			'<div class="verdict-chips outcome-strip" aria-label="' +
-			esc(rc.t('outcomesTitle')) +
-			'">' +
-			chips +
-			'</div>'
+			'<div class="verdict-chips outcome-strip" aria-label="' + esc(rc.t('outcomesTitle')) + '">' + chips + '</div>'
 		);
 	}
 
@@ -3952,7 +4026,9 @@
 		// "The site is mine" is checked per row against the mail domain, so check every host here (#3979).
 		const email = document.getElementById('email').value.trim();
 		const foreign =
-			reasonCode() === 'own' ? parsed.urls.filter((row) => ownMailMismatch(email, row.host)).map((row) => row.host) : [];
+			reasonCode() === 'own'
+				? parsed.urls.filter((row) => ownMailMismatch(email, row.host)).map((row) => row.host)
+				: [];
 		if (foreign.length) {
 			fieldErrors.push({
 				field: 'email',
@@ -4613,7 +4689,9 @@
 		const node = slot('fix-queue');
 		const ff = window.QAReviewFixFirst;
 		if (!node || !ff) return;
-		const lang = String(document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
+		const lang = String(document.documentElement.lang || 'en')
+			.slice(0, 2)
+			.toLowerCase();
 		const words = ff.book(lang);
 		const findings = (ins.findings || []).filter((item) => !findingMuted(item));
 		const top = ff.queue(findings);
@@ -5416,7 +5494,7 @@
 	function hasGscInsights(ins) {
 		const extras = (ins && ins.extras) || {};
 		if (extras.gsc) return true;
-		return (ins && ins.findings || []).some((row) => row && /^seo-gsc-/.test(row.key || ''));
+		return ((ins && ins.findings) || []).some((row) => row && /^seo-gsc-/.test(row.key || ''));
 	}
 
 	function geoGscConnectCard(ins) {
@@ -5961,9 +6039,7 @@
 				method: 'POST',
 				credentials: 'include',
 				headers: { 'content-type': 'application/json' },
-				body: JSON.stringify(
-					Object.assign(ReviewAuth.proof(), { id: reportId, attackOffer: true, send: true })
-				),
+				body: JSON.stringify(Object.assign(ReviewAuth.proof(), { id: reportId, attackOffer: true, send: true })),
 			});
 			const body = await res.json().catch(() => ({}));
 			if (!res.ok) throw new Error(body.error || rc.t('targetedOwnerNoticeFail'));
@@ -5993,9 +6069,9 @@
 	];
 
 	function attackSourceFindings(report) {
-		return (report && report.insights && Array.isArray(report.insights.findings) ? report.insights.findings : []).filter(
-			(row) => row && ATTACK_FINDING_KEYS.indexOf(String(row.key || '')) !== -1
-		);
+		return (
+			report && report.insights && Array.isArray(report.insights.findings) ? report.insights.findings : []
+		).filter((row) => row && ATTACK_FINDING_KEYS.indexOf(String(row.key || '')) !== -1);
 	}
 
 	// The Deep check (#3946): offered on a paid report, run once after it is bought, shown inside the Threat picture.
@@ -6006,9 +6082,13 @@
 		const result = src.deep && typeof src.deep === 'object' && src.deep.checkedAt ? src.deep : null;
 		const bought = (src.addons || []).indexOf('deep') !== -1;
 		if (result) {
-			const hits = (Array.isArray(result.findings) ? result.findings : []).filter((row) => row && row.verdict !== 'pass');
+			const hits = (Array.isArray(result.findings) ? result.findings : []).filter(
+				(row) => row && row.verdict !== 'pass'
+			);
 			const read = (Array.isArray(result.sourcesRead) ? result.sourcesRead : []).map(cleanTargetedText).filter(Boolean);
-			const skipped = (Array.isArray(result.sourcesSkipped) ? result.sourcesSkipped : []).map(cleanTargetedText).filter(Boolean);
+			const skipped = (Array.isArray(result.sourcesSkipped) ? result.sourcesSkipped : [])
+				.map(cleanTargetedText)
+				.filter(Boolean);
 			return (
 				'<div class="targeted-deep" id="targeted-deep"><h3>' +
 				esc(rc.t('deepTitle')) +
@@ -6034,7 +6114,13 @@
 			);
 		}
 		if (bought) {
-			return '<div class="targeted-deep" id="targeted-deep"><h3>' + esc(rc.t('deepTitle')) + '</h3><p class="meta-line" id="targeted-deep-status">' + esc(rc.t('deepRunning')) + '</p></div>';
+			return (
+				'<div class="targeted-deep" id="targeted-deep"><h3>' +
+				esc(rc.t('deepTitle')) +
+				'</h3><p class="meta-line" id="targeted-deep-status">' +
+				esc(rc.t('deepRunning')) +
+				'</p></div>'
+			);
 		}
 		// Offered only while the server says it can run the check (a CertSpotter key is set); the server refuses the sale otherwise.
 		if (!report || !report.id || src.deepAvailable !== true) return '';
@@ -6123,12 +6209,7 @@
 		if (!head || !box) return;
 		const t = report && report.targeted;
 		const show = Boolean(
-			paid === true &&
-				!report.preview &&
-				!report.live &&
-				!(current && current.sample) &&
-				t &&
-				typeof t === 'object'
+			paid === true && !report.preview && !report.live && !(current && current.sample) && t && typeof t === 'object'
 		);
 		head.hidden = !show;
 		box.hidden = !show;
@@ -6180,9 +6261,7 @@
 		const mentions = (t.context && Number(t.context.cyberMentions15m)) || Number(t.mentions15m) || 0;
 		if (mentions > 0 && hosting.country) {
 			metaParts.push(
-				'<span>' +
-					esc(rc.t('targetedMentions', { n: mentions, country: targetedRegion(hosting.country) })) +
-					'</span>'
+				'<span>' + esc(rc.t('targetedMentions', { n: mentions, country: targetedRegion(hosting.country) })) + '</span>'
 			);
 		}
 		const items = Array.isArray(t.items) ? t.items : [];
@@ -6209,10 +6288,7 @@
 						const lastRaw = item.last_seen || item.lastSeen || '';
 						const first = firstRaw ? String(firstRaw).slice(0, 10) : '';
 						const last = lastRaw ? String(lastRaw).slice(0, 10) : '';
-						const dates =
-							first || last
-								? rc.t('targetedDates', { first: first || last, last: last || first })
-								: '';
+						const dates = first || last ? rc.t('targetedDates', { first: first || last, last: last || first }) : '';
 						return (
 							'<article class="targeted-item lvl-' +
 							esc(lvl) +
@@ -6257,7 +6333,9 @@
 			? '<div class="targeted-owner-offer">' +
 				(sentAt
 					? '<p class="meta-line targeted-owner-status">' + esc(rc.t('targetedOwnerNoticeSent')) + '</p>'
-					: '<p class="meta-line">' + esc(rc.t('targetedOwnerNoticeHint')) + '</p>' +
+					: '<p class="meta-line">' +
+						esc(rc.t('targetedOwnerNoticeHint')) +
+						'</p>' +
 						'<button type="button" class="btn btn-ghost targeted-owner-btn" data-act="owner-notice-offer">' +
 						esc(rc.t('targetedOwnerNoticeBtn')) +
 						'</button>' +
@@ -6300,7 +6378,8 @@
 			offerBtn.addEventListener('click', () => sendAttackOwnerNotice(report.id, offerBtn, offerNote));
 		}
 		const deepSrc = payload || current || {};
-		if ((deepSrc.addons || []).indexOf('deep') !== -1 && !(deepSrc.deep && deepSrc.deep.checkedAt)) runDeepCheck(report, paid, payload);
+		if ((deepSrc.addons || []).indexOf('deep') !== -1 && !(deepSrc.deep && deepSrc.deep.checkedAt))
+			runDeepCheck(report, paid, payload);
 		const evidenceBtn = document.getElementById('targeted-evidence-pdf');
 		if (evidenceBtn && !evidenceBtn.dataset.wired) {
 			evidenceBtn.dataset.wired = '1';
@@ -6672,11 +6751,7 @@
 								: '') +
 							(!slotRoot && window.QAReviewAsk && QAReviewAsk.cardLink ? QAReviewAsk.cardLink(item.id) : '') +
 							(!slotRoot && window.QAReviewFix ? QAReviewFix.cardLinks(item) : '') +
-							(paid &&
-							current &&
-							current.report &&
-							current.report.insights === ins &&
-							!item.teaser
+							(paid && current && current.report && current.report.insights === ins && !item.teaser
 								? feedbackRow(item)
 								: '') +
 							'</div>'
@@ -6893,8 +6968,16 @@
 		button.setAttribute('aria-controls', panel.id);
 		const label = document.createElement('span');
 		while (heading.firstChild) label.appendChild(heading.firstChild);
-		if (heading.dataset.line) label.insertAdjacentHTML('afterbegin', '<span class="fold-face" aria-hidden="true">' + lineFace(heading.dataset.line, 22) + '</span>');
-		else if (heading.dataset.face) label.insertAdjacentHTML('afterbegin', '<span class="fold-face" aria-hidden="true">' + faceImgs(heading.dataset.face, 22) + '</span>');
+		if (heading.dataset.line)
+			label.insertAdjacentHTML(
+				'afterbegin',
+				'<span class="fold-face" aria-hidden="true">' + lineFace(heading.dataset.line, 22) + '</span>'
+			);
+		else if (heading.dataset.face)
+			label.insertAdjacentHTML(
+				'afterbegin',
+				'<span class="fold-face" aria-hidden="true">' + faceImgs(heading.dataset.face, 22) + '</span>'
+			);
 		const icon = document.createElement('span');
 		icon.className = 'fold-icon';
 		icon.setAttribute('aria-hidden', 'true');
@@ -7443,7 +7526,10 @@
 		const soft = !!(payload.softPreview || report.softPreview);
 		ProductEvents.firstValueAction(soft ? 'soft_preview' : 'report_viewed');
 		if (!payload.paid) {
-			ProductEvents.paywallViewed(soft ? 'soft_preview' : report.preview ? 'frost_preview' : 'unpaid_report', report.id);
+			ProductEvents.paywallViewed(
+				soft ? 'soft_preview' : report.preview ? 'frost_preview' : 'unpaid_report',
+				report.id
+			);
 		}
 	}
 
@@ -7853,6 +7939,8 @@
 				clientName: document.getElementById('client-name').value,
 				clientEmail: document.getElementById('client-email').value,
 				clientUrl: document.getElementById('client-url').value,
+				redesignUrl: (document.getElementById('redesign-url') || { value: '' }).value,
+				releaseLabel: (document.getElementById('release-label') || { value: '' }).value,
 				url,
 				compareWith: compare ? compare.id : '',
 				frameworks: compare ? compare.frameworks : selectedFrameworks(),
@@ -8669,10 +8757,15 @@
 				!on ? 0 : pass ? (n > pass.frameworks ? EXTRA_PRICE : 0) : n === 1 ? PRICE : EXTRA_PRICE
 			);
 		});
-		reviewForm.querySelectorAll('input[name="pages"], input[name="depth"]').forEach((box) => {
-			const steps = box.name === 'pages' ? PAGE_CENTS : DEPTH_CENTS;
-			const included = pass ? steps[box.name === 'pages' ? pass.pages : pass.depth] || 0 : 0;
-			setTag(box.closest('label'), paid && box.checked ? Math.max(0, (steps[box.value] || 0) - included) / 100 : 0);
+		['pages', 'depth'].forEach((name) => {
+			const select = reviewForm.querySelector('select[name="' + name + '"]');
+			if (!select) return;
+			const steps = name === 'pages' ? PAGE_CENTS : DEPTH_CENTS;
+			const included = pass ? steps[name === 'pages' ? pass.pages : pass.depth] || 0 : 0;
+			setTag(
+				select.closest('.scope-pick') || select.parentElement,
+				paid ? Math.max(0, (steps[select.value] || 0) - included) / 100 : 0
+			);
 		});
 		paintCompareTags();
 	}

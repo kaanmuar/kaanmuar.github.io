@@ -106,10 +106,10 @@ function scheduleCents(count) {
 	return total;
 }
 
-const PAGE_CHOICES = [20, 40, 60, 80, 100];
-const DEPTH_CHOICES = [2, 3, 4, 5];
-const PAGE_CENTS = { 20: 0, 40: 500, 60: 900, 80: 1200, 100: 1500 };
-const DEPTH_CENTS = { 2: 0, 3: 400, 4: 700, 5: 1000 };
+const PAGE_CHOICES = [20, 40, 60, 80, 100, 150, 200];
+const DEPTH_CHOICES = [2, 3, 4, 5, 6, 7, 8, 9, 10];
+const PAGE_CENTS = { 20: 0, 40: 500, 60: 900, 80: 1200, 100: 1500, 150: 2000, 200: 2500 };
+const DEPTH_CENTS = { 2: 0, 3: 400, 4: 700, 5: 1000, 6: 1300, 7: 1600, 8: 1900, 9: 2200, 10: 2500 };
 const INCLUDED_PAGES = 20;
 const INCLUDED_DEPTH = 2;
 // Soft-gate free preview: exact pasted URL only (#3478 / #12B), shorter wall clock (#35A).
@@ -271,8 +271,8 @@ const readHeaders = () =>
 	READ_AS.getStore() === 'chrome'
 		? Object.assign({}, CHROME_HEADERS)
 		: { 'user-agent': USER_AGENT, accept: 'text/html,application/xhtml+xml;q=0.9,*/*;q=0.8' };
-const MAX_PAGES = 100;
-const MAX_DEPTH = 5;
+const MAX_PAGES = 200;
+const MAX_DEPTH = 10;
 const MAX_BYTES = 2000000;
 const PAGE_TIMEOUT_MS = 8000;
 // Still "took too long", so the start page is tried in headless Chrome before the review gives up.
@@ -306,8 +306,7 @@ function browserCertDetail(browsed, view) {
 }
 
 function refusedBrowserCertMessage(detail, plainStatus, notePlainOk) {
-	const body =
-		"Headless Chrome could not verify the site's certificate (" + (detail || 'certificate error') + ').';
+	const body = "Headless Chrome could not verify the site's certificate (" + (detail || 'certificate error') + ').';
 	return notePlainOk && plainStatus >= 200 && plainStatus < 300
 		? body + ' The plain request returned status ' + plainStatus + '.'
 		: body;
@@ -645,7 +644,7 @@ function validateIntake(body) {
 		src.pages == null ? INCLUDED_PAGES : src.pages,
 		src.depth == null ? INCLUDED_DEPTH : src.depth
 	);
-	if (!scope) fieldError(errors, 'scope', 'Choose 20, 40, 60, 80, or 100 pages, and 2, 3, 4, or 5 links deep.');
+	if (!scope) fieldError(errors, 'scope', 'Choose 20, 40, 60, 80, 100, 150, or 200 pages, and 2 to 10 links deep.');
 	let target = null;
 	try {
 		target = preformatUrl(src.url);
@@ -659,6 +658,15 @@ function validateIntake(body) {
 			'Use an email at the same domain as the site. That shows the mailbox is on that host. It does not prove legal ownership.'
 		);
 	}
+	let redesignUrl = '';
+	if (known && known.id === 'redesign' && String(src.redesignUrl || '').trim()) {
+		try {
+			redesignUrl = preformatUrl(src.redesignUrl).toString();
+		} catch (error) {
+			fieldError(errors, 'redesignUrl', error.message || 'Enter the redesign URL to compare.');
+		}
+	}
+	const releaseLabel = known && known.id === 'release' ? clean(src.releaseLabel, 120) : '';
 	const compareWith =
 		known && known.id === 'compare'
 			? String(src.compareWith || '')
@@ -667,7 +675,16 @@ function validateIntake(body) {
 			: '';
 	if (known && known.id === 'compare' && !compareWith)
 		fieldError(errors, 'reason', 'Start a comparison from one of your reports.');
-	const reason = known && known.id === 'other' ? reasonText : known ? known.label : '';
+	const reason =
+		known && known.id === 'other'
+			? reasonText
+			: known && known.id === 'redesign' && redesignUrl
+				? known.label + ' · ' + redesignUrl
+				: known && known.id === 'release' && releaseLabel
+					? known.label + ' · ' + releaseLabel
+					: known
+						? known.label
+						: '';
 	const landing = landingSource(src.landing);
 	return {
 		errors,
@@ -688,6 +705,8 @@ function validateIntake(body) {
 						clientName,
 						clientEmail,
 						clientUrl,
+						redesignUrl,
+						releaseLabel,
 						ownership: known && known.id === 'own' ? 'mailbox-domain' : '',
 						lang:
 							['en', 'es', 'pt', 'de', 'fr', 'it'].indexOf(
@@ -1033,7 +1052,7 @@ function normalizeScope(pages, depth) {
 function priceForScope(pages, depth) {
 	const scope = normalizeScope(pages, depth);
 	if (!scope) {
-		const error = new Error('Choose 20, 40, 60, 80, or 100 pages, and 2, 3, 4, or 5 links deep.');
+		const error = new Error('Choose 20, 40, 60, 80, 100, 150, or 200 pages, and 2 to 10 links deep.');
 		error.status = 400;
 		throw error;
 	}
@@ -6140,8 +6159,22 @@ async function gatherExtras(first, robotsText, robotsGroups, halt, note, lookups
 				return 'The grounded AI citation check did not finish' + (cite.error ? ' (' + cite.error + ')' : '') + '.';
 			const topic = cite.topic || geoHost;
 			return cite.cited
-				? 'For "' + topic + '", a grounded AI answer cited ' + cite.brandHost + ' (' + cite.share + '% of ' + cite.citations.length + ' sources).'
-				: 'For "' + topic + '", a grounded AI answer did not cite ' + cite.brandHost + ' (' + cite.citations.length + ' other sources named).';
+				? 'For "' +
+						topic +
+						'", a grounded AI answer cited ' +
+						cite.brandHost +
+						' (' +
+						cite.share +
+						'% of ' +
+						cite.citations.length +
+						' sources).'
+				: 'For "' +
+						topic +
+						'", a grounded AI answer did not cite ' +
+						cite.brandHost +
+						' (' +
+						cite.citations.length +
+						' other sources named).';
 		}),
 	]);
 	const lookalikeFound = await lookalikeJob;
@@ -6344,11 +6377,7 @@ async function reviewTarget(rawUrl, hooks) {
 			const certDetail = browserCertDetail(browsed, view);
 			if (certDetail) {
 				const error = new Error(
-					refusedBrowserCertMessage(
-						certDetail,
-						first.status,
-						!slowFirst && !firstChallenge && !guarded(first.status)
-					)
+					refusedBrowserCertMessage(certDetail, first.status, !slowFirst && !firstChallenge && !guarded(first.status))
 				);
 				error.status = 422;
 				throw error;
@@ -7360,7 +7389,9 @@ async function reviewTarget(rawUrl, hooks) {
 			}
 		} catch (error) {
 			console.error('URL review IndexNow wire failed:', error);
-			note('IndexNow: the optional ping did not finish (' + String((error && error.message) || error).slice(0, 120) + ').');
+			note(
+				'IndexNow: the optional ping did not finish (' + String((error && error.message) || error).slice(0, 120) + ').'
+			);
 		}
 	}
 	if (result.browser && result.browser.shots && JSON.stringify(result).length > 850000) delete result.browser.shots;
@@ -8710,7 +8741,9 @@ function previewReport(report, options) {
 	if (Array.isArray(ins.findings)) {
 		ins.findings = ins.findings.filter(
 			(item) =>
-				!/^sec-(kev|osv|drop|feodo|breach-news|cert-anomaly|targeted|dmarc-data|tlsrpt-data)$/.test(String((item && item.key) || ''))
+				!/^sec-(kev|osv|drop|feodo|breach-news|cert-anomaly|targeted|dmarc-data|tlsrpt-data)$/.test(
+					String((item && item.key) || '')
+				)
 		);
 	}
 	// Comparison columns pass { sample: false }: every finding frosts. Shared single-report opens keep one teaser (#3477).
