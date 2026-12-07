@@ -19,6 +19,16 @@
 
 const CHANGES = [
 	{
+		date: '2026-12-06',
+		items: [
+			{
+				face: 'sec',
+				t: 'Subdomains someone could take over',
+				d: 'A review now reads your subdomains from public certificate logs and checks their DNS. It flags any that still point at a deleted or unclaimed service, such as an old GitHub Pages site, Heroku app or S3 bucket, and says to remove the record or reclaim the service.',
+			},
+		],
+	},
+	{
 		date: '2026-12-05',
 		items: [
 			{

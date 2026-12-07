@@ -49,7 +49,7 @@ const PROVIDERS = [
 	{
 		id: 'aws-s3',
 		name: 'Amazon S3',
-		target: /(^|\.)s3([.-][a-z0-9-]+)*\.amazonaws\.com(\.cn)?$/,
+		target: /(^|\.)s3([.-][a-z0-9]+)*\.amazonaws\.com(\.cn)?$/,
 		nx: false,
 		body: /<Code>NoSuchBucket<\/Code>|The specified bucket does not exist/i,
 	},
