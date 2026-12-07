@@ -23,6 +23,11 @@ const CHANGES = [
 		eg: 'Owner-proven sites get deeper security probes; everyone gets TLS, leaked-key, subdomain and control-map checks.',
 		items: [
 			{
+				face: 'sec',
+				t: 'Watch pilot for people on the waitlist',
+				d: 'When you hit the free three-site watch cap, joining the waitlist can invite a complimentary pilot with a higher site limit. Pricing stays open; the pilot is for feedback, not a paid plan.',
+			},
+			{
 				face: 'export',
 				t: 'ARTEX / FBI FLASH evidence view',
 				d: 'The paid evidence download can focus on themes from the FBI’s ARTEX advisory: peripheral hosts, public credentials, CORS and redirects, chatbots, TLS and scripts. It maps checks we already run, says what we cannot see inside your network, and never claims you are certified or safe from agentic attacks.',

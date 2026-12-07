@@ -2772,6 +2772,98 @@ const WATCH_ALERT = {
 	},
 };
 
+/** Waitlist confirmation + optional 30-day pilot / feedback-call offer (#4802). English only for now. */
+function watchPilotOfferMail(options) {
+	const o = options || {};
+	const tier = String(o.requestedTier || 'starter');
+	const cap = o.requestedCap > 0 ? String(o.requestedCap) : 'a custom';
+	const cadence = o.cadencePref === 'daily' ? 'daily' : 'weekly';
+	const account = pageUrl('en', { account: 'watch', utm_campaign: 'watch-pilot-offer' });
+	const subject = 'You are on the URL Review watch waitlist';
+	const lead =
+		'Thanks for telling us you want more than three watched sites. We noted ' +
+		tier +
+		' (' +
+		cap +
+		' sites, ' +
+		cadence +
+		'). Pricing is not set yet — if you want, we can open a complimentary 30-day pilot with a higher site cap and daily checks in exchange for a short feedback call.';
+	const text = [
+		subject,
+		'',
+		lead,
+		'',
+		'Your account: ' + account,
+		'',
+		'No charge. Reply to this email if you want the pilot.',
+		'',
+		footerText(COPY.en, 'QA-lab URL Review watch waitlist', { stopUrl: o.stopUrl }),
+	].join('\n');
+	const inner =
+		fusion.band('QA-lab URL Review', esc(subject)) +
+		bodyCell('22px 28px 22px', true, 'font-family:Arial,Helvetica,sans-serif;') +
+		'<p style="margin:0 0 14px;font-size:16px;line-height:25px;color:' +
+		TEXT.body +
+		';">' +
+		esc(lead) +
+		'</p>' +
+		button(account, 'Open your account', true) +
+		'<p style="margin:12px 0 0;font-size:13px;line-height:19px;color:' +
+		TEXT.muted +
+		';">' +
+		esc('No charge. Reply to this email if you want the pilot.') +
+		'</p></td></tr>';
+	return {
+		lang: 'en',
+		subject,
+		text,
+		html: shell('en', lead, inner, footerHtml(COPY.en, 'QA-lab URL Review watch waitlist', { stopUrl: o.stopUrl })),
+	};
+}
+
+/** Desk-activated pilot confirmation (#4802). */
+function watchPilotActiveMail(options) {
+	const o = options || {};
+	const cap = String(o.cap || 10);
+	const cadence = o.cadenceAllow === 'weekly' ? 'weekly' : 'daily';
+	const until = String(o.expiresAt || '').slice(0, 10) || 'the end of your pilot';
+	const account = pageUrl('en', { account: 'watch', utm_campaign: 'watch-pilot-active' });
+	const subject = 'Your URL Review watch pilot is on';
+	const lead =
+		'You can watch up to ' +
+		cap +
+		' sites until ' +
+		until +
+		'. Prefer ' +
+		cadence +
+		' checks. This pilot is complimentary — no payment — while we learn what a paid plan should include.';
+	const text = [
+		subject,
+		'',
+		lead,
+		'',
+		'Manage watches: ' + account,
+		'',
+		footerText(COPY.en, 'QA-lab URL Review watch pilot', { stopUrl: o.stopUrl }),
+	].join('\n');
+	const inner =
+		fusion.band('QA-lab URL Review', esc(subject)) +
+		bodyCell('22px 28px 22px', true, 'font-family:Arial,Helvetica,sans-serif;') +
+		'<p style="margin:0 0 14px;font-size:16px;line-height:25px;color:' +
+		TEXT.body +
+		';">' +
+		esc(lead) +
+		'</p>' +
+		button(account, 'Manage watches', true) +
+		'</td></tr>';
+	return {
+		lang: 'en',
+		subject,
+		text,
+		html: shell('en', lead, inner, footerHtml(COPY.en, 'QA-lab URL Review watch pilot', { stopUrl: o.stopUrl })),
+	};
+}
+
 function watchAlertMail(record, options) {
 	const o = options || {};
 	const code = langOf(record && record.lang);
@@ -3180,6 +3272,8 @@ module.exports = {
 	signInMail,
 	sharedOpenMail,
 	watchAlertMail,
+	watchPilotOfferMail,
+	watchPilotActiveMail,
 	receiptMail,
 	stopPage,
 	pageUrl,

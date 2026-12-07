@@ -89,13 +89,103 @@ function clean(body, owner) {
 	};
 }
 
-/** Pricing stub. Later: read the owner's pass or credits here. `rows` are the owner's existing watch rows. */
-function entitlement(rows, host, env) {
+const PILOT_MS = 30 * 24 * HOUR;
+const PILOT_STATUSES = ['waitlisted', 'invited', 'active_30d', 'completed', 'expired'];
+const PILOT_DEFAULT_CAP = 10;
+
+/** Read concierge pilot fields from url_review_accounts (#4802). Expired pilots fall back to free. */
+function accountWatch(account, now) {
+	const a = account || {};
+	const at = Number(now) || Date.now();
+	const expires = msOf(a.watchPilotExpiresAt);
+	const active = a.watchPilot === true && (!expires || expires > at);
+	const limit = Number(a.watchSiteLimit);
+	return {
+		pilot: active,
+		cap: active && limit > 0 ? Math.floor(limit) : 0,
+		expiresAt: active && expires ? new Date(expires).toISOString() : '',
+		cadenceAllow: CADENCES.includes(a.watchCadenceAllow) ? a.watchCadenceAllow : '',
+	};
+}
+
+/**
+ * Pricing stub + concierge pilot (#4802). `rows` are the owner's watches. Optional `account` is the
+ * url_review_accounts doc (watchPilot / watchSiteLimit). Env WATCH_MAX_PER_OWNER still overrides the free floor.
+ */
+function entitlement(rows, host, env, account, now) {
 	const e = env || {};
-	const cap = Number(e.WATCH_MAX_PER_OWNER) > 0 ? Number(e.WATCH_MAX_PER_OWNER) : MAX_PER_OWNER;
+	const pilot = accountWatch(account, now);
+	const freeCap = Number(e.WATCH_MAX_PER_OWNER) > 0 ? Number(e.WATCH_MAX_PER_OWNER) : MAX_PER_OWNER;
+	const cap = pilot.pilot && pilot.cap > 0 ? pilot.cap : freeCap;
 	const active = (rows || []).filter((row) => row.enabled === true && row.host !== host).length;
-	if (active >= cap) return { ok: false, plan: 'mvp-free', cap, why: 'You can watch up to ' + cap + ' sites for now.' };
-	return { ok: true, plan: 'mvp-free', cap, priceTbd: true };
+	const plan = pilot.pilot ? 'pilot' : 'mvp-free';
+	if (active >= cap)
+		return {
+			ok: false,
+			plan,
+			cap,
+			pilot: pilot.pilot,
+			pilotExpiresAt: pilot.expiresAt,
+			why: 'You can watch up to ' + cap + ' sites for now.',
+			priceTbd: !pilot.pilot,
+		};
+	return {
+		ok: true,
+		plan,
+		cap,
+		pilot: pilot.pilot,
+		pilotExpiresAt: pilot.expiresAt,
+		priceTbd: !pilot.pilot,
+	};
+}
+
+/** Desk / admin body to start or end a 30-day watch pilot (no Stripe). */
+function cleanPilotActivate(body) {
+	const b = body || {};
+	const email = emailOf(b.email);
+	if (!email) return { ok: false, error: 'That address is missing.' };
+	if (b.on === false)
+		return { ok: true, email, on: false, watchSiteLimit: 0, cadenceAllow: '', days: 0 };
+	const cap = b.watchSiteLimit == null || b.watchSiteLimit === '' ? PILOT_DEFAULT_CAP : Number(b.watchSiteLimit);
+	if (!(cap >= 4 && cap <= 50 && Math.floor(cap) === cap))
+		return { ok: false, error: 'Pilot site limit is a whole number from 4 to 50.' };
+	const cadence = b.cadenceAllow == null || b.cadenceAllow === '' ? 'daily' : String(b.cadenceAllow).toLowerCase();
+	if (!CADENCES.includes(cadence)) return { ok: false, error: 'Cadence is daily or weekly.' };
+	const days = b.days == null || b.days === '' ? 30 : Number(b.days);
+	if (!(days >= 7 && days <= 90)) return { ok: false, error: 'Pilot length is 7 to 90 days.' };
+	return { ok: true, email, on: true, watchSiteLimit: cap, cadenceAllow: cadence, days: Math.floor(days) };
+}
+
+/** Account + interest patches when the desk activates or ends a pilot. `clear` lists fields to delete. */
+function pilotActivatePatch(input, now) {
+	const at = Number(now) || Date.now();
+	const iso = new Date(at).toISOString();
+	if (!input || !input.on) {
+		return {
+			account: { watchPilot: false },
+			clear: ['watchSiteLimit', 'watchCadenceAllow', 'watchPilotExpiresAt', 'watchPilotStartedAt'],
+			interest: { pilotStatus: 'expired', pilotEndedAt: iso, updatedAt: iso },
+			expiresAt: '',
+		};
+	}
+	const expiresAt = new Date(at + input.days * 24 * HOUR).toISOString();
+	return {
+		account: {
+			watchPilot: true,
+			watchSiteLimit: input.watchSiteLimit,
+			watchCadenceAllow: input.cadenceAllow,
+			watchPilotStartedAt: iso,
+			watchPilotExpiresAt: expiresAt,
+		},
+		clear: [],
+		interest: {
+			pilotStatus: 'active_30d',
+			pilotStartedAt: iso,
+			pilotExpiresAt: expiresAt,
+			updatedAt: iso,
+		},
+		expiresAt,
+	};
 }
 
 /* Waitlist for bigger watch tiers (#4795). The free cap stays MAX_PER_OWNER; owners who hit it can say which preview
@@ -130,18 +220,31 @@ function cleanInterest(body, owner) {
 	};
 }
 
-/** The next interest doc; a repeat request updates the row and keeps its first createdAt. */
+/** The next interest doc; a repeat request updates the row and keeps its first createdAt / pilot fields. */
 function interestRow(existing, input, now) {
 	const at = new Date(now).toISOString();
+	const prior = existing || {};
+	const status = PILOT_STATUSES.includes(prior.pilotStatus) ? prior.pilotStatus : 'waitlisted';
 	return {
 		email: input.email,
 		requestedTier: input.requestedTier,
 		requestedCap: input.requestedCap,
 		cadencePref: input.cadencePref,
 		alertPref: input.alertPref,
-		createdAt: (existing && existing.createdAt) || at,
+		pilotStatus: status === 'expired' || status === 'completed' ? 'waitlisted' : status,
+		createdAt: prior.createdAt || at,
 		updatedAt: at,
+		pilotStartedAt: prior.pilotStartedAt || '',
+		pilotExpiresAt: prior.pilotExpiresAt || '',
+		pilotInvitedAt: prior.pilotInvitedAt || '',
+		notes: prior.notes || '',
 	};
+}
+
+/** Mark waitlist as invited after the offer mail goes out. */
+function interestInvitedPatch(now) {
+	const at = new Date(now).toISOString();
+	return { pilotStatus: 'invited', pilotInvitedAt: at, updatedAt: at };
 }
 
 /** The next doc to write for a set request; keeps the run history when the row already exists. */
@@ -353,17 +456,24 @@ module.exports = {
 	MAX_PER_OWNER,
 	MIN_DROP,
 	MIN_AREA_DROP,
+	PILOT_MS,
+	PILOT_STATUSES,
+	PILOT_DEFAULT_CAP,
 	emailOf,
 	bareOf,
 	validHost,
 	idOf,
 	clean,
+	accountWatch,
 	entitlement,
+	cleanPilotActivate,
+	pilotActivatePatch,
 	INTEREST_COLLECTION,
 	TIER_CAPS,
 	ALERT_PREFS,
 	cleanInterest,
 	interestRow,
+	interestInvitedPatch,
 	upsert,
 	publicWatch,
 	isDue,
