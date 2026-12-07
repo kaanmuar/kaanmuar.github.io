@@ -20,7 +20,23 @@
 const CHANGES = [
 	{
 		date: '2026-12-07',
+		eg: 'Owner-proven sites get deeper security probes; everyone gets TLS, leaked-key, subdomain and control-map checks.',
 		items: [
+			{
+				face: 'ai',
+				t: 'Chatbot safety checks when you prove ownership',
+				d: 'When you prove you own the site, a review runs a fixed set of chatbot probes—human handoff, repeat answers, policy refusals and prompt-injection resistance—and reports which ones the bot failed, without changing the live chat.',
+			},
+			{
+				face: 'sec',
+				t: 'CORS and open-redirect checks when you prove ownership',
+				d: 'After you prove you own the site, a review looks for open CORS that lets other sites read private responses and for redirects that send visitors to a chosen address. Findings stay off shared and unpaid views.',
+			},
+			{
+				face: 'sec',
+				t: 'Payment-page scripts for PCI evidence',
+				d: 'A review now lists the scripts that load on payment and checkout pages, notes which lack an integrity check, and maps them to PCI DSS 6.4.3 and 11.6.1 so owners and auditors can see what runs where money moves.',
+			},
 			{
 				face: 'export',
 				t: 'Evidence PDF for one framework',
