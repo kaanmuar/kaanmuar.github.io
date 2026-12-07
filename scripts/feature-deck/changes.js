@@ -26,6 +26,21 @@ const CHANGES = [
 				t: 'TLS versions, ciphers and DNSSEC in the security check',
 				d: 'A review now says which TLS version and cipher the site picks, whether it still accepts TLS 1.0 or 1.1, whether its key exchange is post-quantum, whether HSTS is ready for preload and whether DNSSEC is on or broken, with server lines to fix it.',
 			},
+			{
+				face: 'exposed',
+				t: 'Leaked keys in pages and scripts',
+				d: 'The review now spots secret keys and tokens left in public pages and in the scripts they load, such as payment, AI, cloud, chat, email and code-hosting keys. The report names the key type and where it was seen, never the key. Keys meant to be public are listed as a note, not a leak.',
+			},
+			{
+				face: 'sec',
+				t: 'Subdomains someone could take over',
+				d: 'A review now reads your subdomains from public certificate logs and checks their DNS. It flags any that still point at a deleted or unclaimed service, such as an old GitHub Pages site, Heroku app or S3 bucket, and says to remove the record or reclaim the service.',
+			},
+			{
+				face: 'export',
+				t: 'Control map for auditors and insurers',
+				d: 'The paid evidence PDF and JSON pack now add a page that points NIS2, GDPR, PCI DSS and common cyber-insurance questions at the checks we ran: what each check shows, what it cannot show, and the sources and dates used. It never claims compliance, and MFA is always marked as not checkable.',
+			},
 		],
 	},
 	{
