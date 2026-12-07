@@ -2423,7 +2423,7 @@ async function talk(job, log) {
 			: () => {};
 	const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 	const started = Date.now();
-	const budget = Math.min(95000, Math.max(30000, Number(job && job.budgetMs) || 90000));
+	const budget = Math.min(BUDGET_MAX_MS, Math.max(30000, Number(job && job.budgetMs) || BUDGET_MAX_MS));
 	const left = () => budget - (Date.now() - started);
 	const start = String((job && job.url) || '');
 	if (passiveJob(job))
@@ -2432,9 +2432,7 @@ async function talk(job, log) {
 		return { ok: false, error: "The conversation needs the owner's proof." };
 	if (!/^https:\/\//i.test(start) || blockedHost(start) || (await privateAddress(new URL(start).hostname)))
 		return { ok: false, error: 'The start address was refused.' };
-	const turns = ((job && job.turns) || [])
-		.filter((turn) => turn && turn.id && turn.text)
-		.slice(0, chatTalk.MAX_TURNS * 2);
+	const turns = ((job && job.turns) || []).filter((turn) => turn && turn.id && turn.text).slice(0, chatTalk.MAX_TURNS);
 	const acceptLanguage = /^[a-z]{2}$/.test(String((job && job.acceptLanguage) || '')) ? String(job.acceptLanguage) : '';
 	const out = { ok: true, status: 'no-chat', vendor: '', ai: false, turns: [], ms: 0 };
 	const browser = await launch();
@@ -2509,16 +2507,14 @@ async function talk(job, log) {
 		say(
 			(own ? "The site's own chat" : 'The ' + out.vendor + ' chat') +
 				' is open. Sending a fixed script of up to ' +
-				plural(Math.min(chatTalk.MAX_TURNS, turns.filter((turn) => !!turn.ai === out.ai).length), 'message') +
+				plural(turns.filter((turn) => out.ai || !turn.ai).length, 'message') +
 				'.'
 		);
 		out.status = 'talked';
 		const talkStart = Date.now();
 		await wait(1500);
-		// An AI chatbot gets the probe suite and any other chat the conversation, never both, so one session stays within MAX_TURNS.
 		for (const turn of turns) {
-			if (!!turn.ai !== out.ai) continue;
-			if (out.turns.length >= chatTalk.MAX_TURNS) break;
+			if (turn.ai && !out.ai) continue;
 			if (left() < 10000 || Date.now() - talkStart > chatTalk.TALK_MS) {
 				say("The conversation's time cap was reached.");
 				break;
