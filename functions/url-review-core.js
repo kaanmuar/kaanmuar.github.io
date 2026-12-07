@@ -6698,7 +6698,7 @@ async function reviewTarget(rawUrl, hooks) {
 		? proofPromise
 				.then((proof) => {
 					if (!proof || !proof.kind || halt()) return null;
-					talkScript = chatTalk.script(acceptLanguage || homeInspect.lang);
+					talkScript = chatTalk.script(acceptLanguage || homeInspect.lang, '', visibleText(first.body));
 					note(
 						PROOF_NOTE[proof.kind](origin.hostname, proof.how, proof.checked) +
 							" a separate browser holds a short scripted conversation with the site's chat, if it has one."
@@ -7011,6 +7011,7 @@ async function reviewTarget(rawUrl, hooks) {
 			lang: acceptLanguage || homeInspect.lang,
 			facts: published,
 			planted: talkScript ? talkScript.planted : null,
+			host: origin.hostname,
 		});
 		note('Chat conversation: ' + talked.note);
 	} else if (chat) {
@@ -7113,6 +7114,7 @@ async function reviewTarget(rawUrl, hooks) {
 	extras.wordpress = await wordpressPromise;
 	if (extras.wordpress) note(wordpress.note(extras.wordpress));
 	extras.exposed = await withTimeout(exposedPromise, exposedFiles.BUDGET_MS + 10000, null);
+	extras.aiProbes = talked && talked.probes;
 	// Owner-verified CORS and open-redirect probes (#4779): only on the exact-host site proof, each request audited.
 	const auditProbe = controls.asker && controls.asker.auditProbe;
 	if (

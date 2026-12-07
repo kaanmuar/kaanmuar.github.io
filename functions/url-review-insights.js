@@ -11,6 +11,7 @@ const localProfile = require('./url-review-local');
 const { mailAuthChecks, dmarcRepair, dmarcPolicy, dkimChecks, dkimState } = require('./url-review-mail-auth');
 const blocklists = require('./url-review-blocklists');
 const exposedFiles = require('./url-review-exposed');
+const aiProbes = require('./url-review-ai-probes');
 const corsRedirect = require('./url-review-cors-redirect');
 const lookalikes = require('./url-review-lookalikes');
 const stagingGate = require('./url-review-staging-gate');
@@ -4395,6 +4396,7 @@ function analyze(input) {
 	domainChecks(extras, dnsInfo, dnsRead, add);
 	blocklists.report(dnsInfo && dnsInfo.blocklists, add);
 	exposedFiles.checks(extras.exposed, add);
+	aiProbes.checks(extras.aiProbes, add);
 	corsRedirect.checks(extras.corsRedirect, add);
 	lookalikes.checks(extras.lookalikes, add, say);
 	subdomains.checks(extras.subdomains, add, say);

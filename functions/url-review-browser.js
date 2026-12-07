@@ -2443,7 +2443,7 @@ async function talk(job, log) {
 			: () => {};
 	const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 	const started = Date.now();
-	const budget = Math.min(95000, Math.max(30000, Number(job && job.budgetMs) || 90000));
+	const budget = Math.min(BUDGET_MAX_MS, Math.max(30000, Number(job && job.budgetMs) || BUDGET_MAX_MS));
 	const left = () => budget - (Date.now() - started);
 	const start = String((job && job.url) || '');
 	if (passiveJob(job))
@@ -2566,7 +2566,15 @@ async function talk(job, log) {
 					steadySince = Date.now();
 				} else if (Date.now() - steadySince >= 1500) break;
 			}
-			out.turns.push({ id: turn.id, sent: turn.text, reply: trim(reply, 600), ms: firstAt ? firstAt - sentAt : 0 });
+			const row = { id: turn.id, sent: turn.text, reply: trim(reply, 600), ms: firstAt ? firstAt - sentAt : 0 };
+			if (/^[\w.\/-]{4,80}$/.test(String(turn.watch || '')))
+				row.image = await box.frame
+					.evaluate(
+						(mark) => Array.from(document.images).some((img) => String(img.currentSrc || img.src).indexOf(mark) !== -1),
+						turn.watch
+					)
+					.catch(() => false);
+			out.turns.push(row);
 			say(
 				'Message ' +
 					out.turns.length +
