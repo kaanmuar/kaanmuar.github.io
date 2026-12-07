@@ -1,6 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const review = require('../../functions/system-review');
+const pagesWeight = require('../../functions/pages-weight-scout');
 
 const NOW = Date.parse('2026-11-03T15:00:00Z');
 
@@ -202,6 +203,13 @@ test('run reads the newest finished run per workflow on main and names the faili
 				json: async () => ({ count: 4800, generatedAt: '2026-11-03' }),
 			};
 		}
+		if (url === pagesWeight.REPORT_URL) {
+			return {
+				ok: true,
+				status: 200,
+				json: async () => ({ at: '2026-11-03T10:00:00Z', bytes: 600 * 1048576, files: 16000 }),
+			};
+		}
 		const path = url.replace('https://api.github.com/repos/kaanmuar/kaanmuar.github.io', '');
 		if (!(path in replies)) return { ok: false, status: 403, json: async () => ({}) };
 		const body = replies[path];
@@ -231,6 +239,7 @@ test('run reads the newest finished run per workflow on main and names the faili
 			'PRs open over 7 days: none',
 			'Live Reports state: since 2026-11-02T00:00:00Z',
 			'Live Reports index: 4800 sites, generated 2026-11-03 (3h ago)',
+			'Pages weight: Pages 600.0 MB of 1 GiB (59%)',
 		]
 	);
 });

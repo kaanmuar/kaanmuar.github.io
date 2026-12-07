@@ -31,6 +31,11 @@ const CHANGES = [
 				t: 'Watch a site from your account',
 				d: 'Signed-in owners can schedule a daily or weekly re-review of up to three sites and get one email only when the new run is worse than the last.',
 			},
+			{
+				face: 'privacy',
+				t: 'Consent proof on analytics findings',
+				d: 'On a paid report, analytics and consent findings can show a before-and-after table from the browser pass: which trackers sent requests and which cookies appeared before any choice, and what still fired after Reject.',
+			},
 		],
 	},
 	{

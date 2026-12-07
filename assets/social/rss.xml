@@ -509,42 +509,42 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/11-u-halfords-com.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
-      <title>Buyers ask about WCAG before you are ready.</title>
-      <link>https://carlosandmunoz.com/social/problem-seeds-2026-12/05-seed-06-a11y-buyers.html</link>
-      <guid isPermaLink="false">problem-seeds-2026-12/05-seed-06-a11y-buyers</guid>
+      <title>Traffic is flat and conversions slipped.</title>
+      <link>https://carlosandmunoz.com/social/problem-seeds-2026-12/01-seed-01-traffic-flat.html</link>
+      <guid isPermaLink="false">problem-seeds-2026-12/01-seed-01-traffic-flat</guid>
       <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
       <category>Problem seed</category>
-      <category>A11y</category>
-      <description>SaaS procurement questions land on keyboard traps, missing names on icons, contrast on secondary buttons, and forms without labels — not on overlay widgets.
+      <category>Analytics</category>
+      <description>After a redesign or a deploy, conversions often fall before rankings do. The usual suspects are a canonical that changed, tracking that fires twice, a hero that no longer states the offer, or a form that moved behind a slow script.
 
-What to change: Your site looks fine to you — the public URL often says something else. Drop a URL for a soft preview — no account needed.
+Takeaway: Your site looks fine to you — the public URL often says something else. Drop a URL for a soft preview — no account needed.
 
-Soft preview: https://carlosandmunoz.com/qa-review.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=problem-seeds-2026-12&amp;utm_content=seed-06-a11y-buyers&amp;utm_term=a11y
+Soft preview: https://carlosandmunoz.com/qa-review.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=problem-seeds-2026-12&amp;utm_content=seed-01-traffic-flat&amp;utm_term=full_report
 
-A first look, not a judgment.
+A snapshot to start from, not a verdict.
 
-#Accessibility #DevOps #QA #WCAG #SaaS #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/05-seed-06-a11y-buyers.jpg" length="236039" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/05-seed-06-a11y-buyers.jpg" medium="image" type="image/jpeg"/>
+#WebAnalytics #SoftwareTesting #DevOps #QA #Conversion #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/01-seed-01-traffic-flat.jpg" length="252725" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/01-seed-01-traffic-flat.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
-      <title>Security questionnaires want headers, not padlocks.</title>
-      <link>https://carlosandmunoz.com/social/problem-seeds-2026-12/06-seed-08-security-headers.html</link>
-      <guid isPermaLink="false">problem-seeds-2026-12/06-seed-08-security-headers</guid>
+      <title>AI answers cite rivals but not you.</title>
+      <link>https://carlosandmunoz.com/social/problem-seeds-2026-12/02-seed-03-geo-citations.html</link>
+      <guid isPermaLink="false">problem-seeds-2026-12/02-seed-03-geo-citations</guid>
       <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
       <category>Problem seed</category>
-      <category>Security</category>
-      <description>HTTPS encrypts the wire; questionnaires ask for HSTS, a content-security-policy, X-Frame-Options or frame-ancestors, and Referrer-Policy — headers many teams never set on marketing sites.
+      <category>GEO</category>
+      <description>ChatGPT, Perplexity and AI Overviews lean on pages they can quote: clear entity names, facts in plain HTML, consistent org schema, and llms.txt where you publish what may be summarized.
 
 Apply this: Your site looks fine to you — the public URL often says something else. Drop a URL for a soft preview — no account needed.
 
-Soft preview: https://carlosandmunoz.com/qa-review.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=problem-seeds-2026-12&amp;utm_content=seed-08-security-headers&amp;utm_term=security_headers
+Soft preview: https://carlosandmunoz.com/qa-review.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=problem-seeds-2026-12&amp;utm_content=seed-03-geo-citations&amp;utm_term=geo
 
-An opening read, not a final call.
+A baseline, not a ruling.
 
-#WebSecurity #CyberSecurity #DevOps #QA #HTTPS #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/06-seed-08-security-headers.jpg" length="257007" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/06-seed-08-security-headers.jpg" medium="image" type="image/jpeg"/>
+#GEO #DevOps #Automation #QA #AISearch #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/02-seed-03-geo-citations.jpg" length="242231" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/02-seed-03-geo-citations.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
       <title>75,000 free books, no Book markup.</title>
@@ -923,44 +923,6 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-05/feed/07-u-friocaf-cl.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
-      <title>Outbound mail keeps landing in spam.</title>
-      <link>https://carlosandmunoz.com/social/problem-seeds-2026-12/03-seed-04-email-spam.html</link>
-      <guid isPermaLink="false">problem-seeds-2026-12/03-seed-04-email-spam</guid>
-      <pubDate>Sun, 06 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Problem seed</category>
-      <category>Security</category>
-      <description>Cold outreach and even password resets fail when SPF, DKIM and DMARC disagree with the server that actually sends. Alignment matters more than adding a third tool.
-
-Takeaway: Your site looks fine to you — the public URL often says something else. Drop a URL for a soft preview — no account needed.
-
-Soft preview: https://carlosandmunoz.com/qa-review.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=problem-seeds-2026-12&amp;utm_content=seed-04-email-spam&amp;utm_term=email_dns
-
-A snapshot to start from, not a verdict.
-
-#Email #DevOps #SoftwareTesting #QA #DNS #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/03-seed-04-email-spam.jpg" length="229694" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/03-seed-04-email-spam.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Mobile users leave before the hero loads.</title>
-      <link>https://carlosandmunoz.com/social/problem-seeds-2026-12/04-seed-05-mobile-bounce.html</link>
-      <guid isPermaLink="false">problem-seeds-2026-12/04-seed-05-mobile-bounce</guid>
-      <pubDate>Sun, 06 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Problem seed</category>
-      <category>Perf</category>
-      <description>Bounce rate blamed on “bad traffic” is often LCP: a heavy hero image, render-blocking CSS, or third-party tags that run before the headline paints on a throttled phone.
-
-Takeaway: Your site looks fine to you — the public URL often says something else. Drop a URL for a soft preview — no account needed.
-
-Soft preview: https://carlosandmunoz.com/qa-review.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=problem-seeds-2026-12&amp;utm_content=seed-05-mobile-bounce&amp;utm_term=perf
-
-A baseline, not a ruling.
-
-#WebPerformance #DevOps #SoftwareTesting #QA #CoreWebVitals #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/04-seed-05-mobile-bounce.jpg" length="241160" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/04-seed-05-mobile-bounce.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
       <title>Lonely Planet's home is 1.8 MB of HTML.</title>
       <link>https://carlosandmunoz.com/social/runs-100/31-lonelyplanet.html</link>
       <guid isPermaLink="false">runs-100/31-lonelyplanet</guid>
@@ -995,6 +957,46 @@ How the review works, step by step: https://carlosandmunoz.com/qa-review-guide.h
 #WebPerformance #PageWeight #Ecommerce #QA #QAlab</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/32-ikea.jpg" length="247584" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/32-ikea.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>ag.gov.tt: 47. The gap: AI crawler access.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-18/17-u-ag-gov-tt.html</link>
+      <guid isPermaLink="false">auto-2026-11-18/17-u-ag-gov-tt</guid>
+      <pubDate>Sat, 05 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every internal link that was opened answered, and model-training crawlers are blocked by choice. But 1 AI answer or search crawler is blocked.
+
+The lesson for every team: Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training crawlers.
+
+One automated analysis of public pages on 18 Nov 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
+Read the complete report: https://carlosandmunoz.com/qa-review.html?live=u-ag-gov-tt
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#GEO #Automation #SEO #QA #AISearch #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-18/feed/17-u-ag-gov-tt.jpg" length="235398" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-18/feed/17-u-ag-gov-tt.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>allo-electricien.be: 82. The gap: framing.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-19/16-u-allo-electricien-be.html</link>
+      <guid isPermaLink="false">auto-2026-11-19/16-u-allo-electricien-be</guid>
+      <pubDate>Sat, 05 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But other sites can frame the page.
+
+Apply this: Send frame-ancestors 'self' in the CSP, or X-Frame-Options: SAMEORIGIN, so other sites cannot frame your pages.
+
+One automated analysis of public pages on 19 Nov 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
+The full report: https://carlosandmunoz.com/qa-review.html?live=u-allo-electricien-be
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #DevOps #SoftwareTesting #QA #Clickjacking #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/16-u-allo-electricien-be.jpg" length="239888" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/16-u-allo-electricien-be.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>
