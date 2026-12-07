@@ -6593,6 +6593,7 @@ async function readBrowserStream(body, log, onStart) {
 }
 
 const reviewAuth = require('./url-review-auth');
+const stagingAccess = require('./url-review-staging-auth');
 const reviewVisits = require('./url-review-visits');
 const reviewPhrase = require('./url-review-phrase');
 const reviewOAuth = require('./url-review-oauth');
@@ -9767,6 +9768,21 @@ async function runSoftPreview(req, res) {
 }
 
 async function runReview(req, res, placeOf) {
+  // Staging access leaves the body before anything reads it; it lives only in this run's memory (#4712).
+  const access = stagingAccess.takeAuth(req.body || {});
+  if (access.errors.length) {
+    res.status(400).json({ error: access.errors[0].message, fields: access.errors });
+    return;
+  }
+  try {
+    await runReviewWith(req, res, placeOf, access.auth);
+  } finally {
+    stagingAccess.wipe(access.auth);
+  }
+}
+
+async function runReviewWith(req, res, placeOf, stagingAuth) {
+  const hide = (text) => (stagingAuth ? stagingAccess.scrubText(text, stagingAuth) : text);
   const signedIn = await reviewAuth.checkAuth(
     reviewAuth.firestoreStore(getFirestore()),
     req.body || {},
@@ -9926,14 +9942,16 @@ async function runReview(req, res, placeOf) {
   const runLines = [];
   // A customer's review in Jarvis's Processes (#2548); sandbox test runs stay out.
   const reviewProcess = (state, extra) => testRun ? null : jarvisProcess(jarvisProcesses.reviewRow(runId || "t" + runStarted, state, Object.assign({ url: intake.value.url, startedAt: new Date(runStarted).toISOString() }, extra)));
-  const writeLine = (payload) => {
+  const writeLine = (raw) => {
+    const payload = stagingAuth && typeof raw.text === "string" ? Object.assign({}, raw, { text: hide(raw.text) }) : raw;
     if (payload.type === "log" && runLines.length < 5000) runLines.push({ t: Date.now() - runStarted, text: payload.text });
     if (!res.writableEnded) res.write(JSON.stringify(payload) + "\n");
   };
   // Answers the inconclusive promise the failure was saved with, or null.
   const saveRunLog = async (kind, error) => {
     try {
-      const record = reviewFailures.failureRecord(Object.assign({}, intake.value, { kind, runId, error, lines: runLines, startedAt: runStarted, endedAt: Date.now() }));
+      const shownError = stagingAuth && error ? { message: hide(error.message), code: error.code, status: error.status, stack: hide(error.stack) } : error;
+      const record = reviewFailures.failureRecord(Object.assign({}, intake.value, { kind, runId, error: shownError, lines: runLines, startedAt: runStarted, endedAt: Date.now() }));
       const promise = kind === "failed" ? await promiseFor(record) : null;
       if (promise) record.promise = promise;
       const col = getFirestore().collection("url_review_failures");
@@ -9973,6 +9991,7 @@ async function runReview(req, res, placeOf) {
       targeted: intake.value.targeted === false ? false : undefined,
       passive: !!intake.value.compareWith,
       staging: intake.value.staging === true,
+      stagingAuth: intake.value.staging === true ? stagingAuth : null,
       indexNowKey: intake.value.indexNowKey,
       indexNow: intake.value.indexNowKey ? { key: intake.value.indexNowKey } : undefined,
       customer: true,
@@ -10058,7 +10077,7 @@ async function runReview(req, res, placeOf) {
     }
     res.end();
   } catch (error) {
-    console.error("URL review failed:", error);
+    console.error("URL review failed:", stagingAuth ? hide(error && error.stack) : error);
     if (error && error.code === "egress-cooldown") {
       writeLine({
         type: "error",
@@ -10083,7 +10102,7 @@ async function runReview(req, res, placeOf) {
       requestedUrl: intake.value.url,
       clientUrl: intake.value.clientUrl,
       status: "failed",
-      reason: error.message || "The review failed.",
+      reason: hide(error.message) || "The review failed.",
       creditId: decision.consumeId || ""
     };
     await rememberReview("failed", failed);
@@ -10101,7 +10120,7 @@ async function runReview(req, res, placeOf) {
     }
     const promise = await saveRunLog("failed", error);
     await mailReviewedSites(ip, failed);
-    writeLine(reviewPromise.errorLine(error.message, promise));
+    writeLine(reviewPromise.errorLine(hide(error.message), promise));
     res.end();
   } finally {
     if (stopTimer) clearInterval(stopTimer);
