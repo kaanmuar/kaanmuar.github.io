@@ -1,5 +1,5 @@
 'use strict';
-// Jarvis > Scouts tab (#4242): engagement, tool, trending, field-sweep, hound, buffer-media, promoter, agency-prospect, live-reports.
+// Jarvis > Scouts tab (#4242): engagement, tool, trending, field-sweep, hound, buffer-media, promoter, agency-prospect, live-reports, pages-weight.
 const ORIGIN = 'https://carlosandmunoz.com';
 const REPO = 'kaanmuar/kaanmuar.github.io';
 const Learn = require('./scout-learn');
@@ -44,6 +44,14 @@ const RUN_ACTIONS = [
 		op: 'run-job',
 		key: 'scouts:live-reports',
 		note: 'Watch index + since + CI; dispatch cards_only / social_only / full (#4723).',
+	},
+	{
+		id: 'pagesWeightScout',
+		job: 'pagesWeightScout',
+		label: 'Run Pages weight scout',
+		op: 'run-job',
+		key: 'scouts:pages-weight',
+		note: 'Pages artifact vs the 1 GiB cap; heaviest group and its Release offload (#4740).',
 	},
 ];
 
@@ -294,6 +302,25 @@ async function source(ctx) {
 			},
 		],
 	});
+	const pagesWeight = await learnStub(ctx.db, 'pages-weight', needs, {
+		link: {
+			label: 'pages-weight-scout.js',
+			url: 'https://github.com/' + REPO + '/blob/main/functions/pages-weight-scout.js',
+			purpose: "Pages artifact vs GitHub's 1 GiB cap; heavy groups ride the batch Release (#4643 / #4740).",
+		},
+		rows: (stats) => [
+			{
+				id: 'pages-weight-last',
+				label:
+					(Number(stats.bytes) ? (Number(stats.bytes) / 1048576).toFixed(1) + ' MB' : 'no report') +
+					(Number.isFinite(stats.pct) ? ' · ' + stats.pct + '% of 1 GiB' : '') +
+					(stats.acted ? ' · ' + stats.acted : ''),
+				note: stats.why || '',
+				status: stats.ok === false ? 'stale' : 'ok',
+				url: 'https://carlosandmunoz.com/assets/pages-weight.json',
+			},
+		],
+	});
 	let agency = null;
 	try {
 		const snap = ctx.db ? await ctx.db.collection('jarvis_settings').doc('marketing_sync').get() : null;
@@ -336,6 +363,7 @@ async function source(ctx) {
 			agencyProspect.ok !== false && !!agencyProspect.runs
 		),
 		rowHealth('live-reports', 'Live Reports', liveReports.latest || '', liveReports.ok !== false && !!liveReports.runs),
+		rowHealth('pages-weight', 'Pages weight', pagesWeight.latest || '', pagesWeight.ok !== false && !!pagesWeight.runs),
 		rowHealth(
 			'agency',
 			'Agency buy-click (ops)',
@@ -362,6 +390,10 @@ async function source(ctx) {
 		{ label: 'Promoter reachable', value: Number(promoter.stats.reachable) || null },
 		{ label: 'Agency rows', value: agency && agency.scout ? agency.scout.masterRows : null },
 		{ label: 'Live Reports count', value: Number(liveReports.stats.count) || null },
+		{
+			label: 'Pages MB',
+			value: Number(pagesWeight.stats.bytes) ? Math.round(Number(pagesWeight.stats.bytes) / 1048576) : null,
+		},
 		{ label: 'Scout actions', value: RUN_ACTIONS.length },
 	];
 
@@ -464,6 +496,14 @@ async function source(ctx) {
 			link: liveReports.link || null,
 			summary: liveReports.link && liveReports.link.purpose,
 		}),
+		'pages-weight': block(pagesWeight.rows || [], {
+			ok: pagesWeight.ok !== false,
+			at: pagesWeight.latest,
+			latest: pagesWeight.latest,
+			runs: pagesWeight.runs,
+			link: pagesWeight.link || null,
+			summary: pagesWeight.link && pagesWeight.link.purpose,
+		}),
 		agency: block(agencyRows, {
 			at: (agency && agency.at) || (agency && agency.scout && agency.scout.at) || '',
 			masterRows: agency && agency.scout ? agency.scout.masterRows : 0,
@@ -489,6 +529,7 @@ async function source(ctx) {
 			{ label: 'Promoter #4151', url: 'https://github.com/' + REPO + '/issues/4151' },
 			{ label: 'Agency #4641', url: 'https://github.com/' + REPO + '/issues/4641' },
 			{ label: 'Live Reports #4723', url: 'https://github.com/' + REPO + '/issues/4723' },
+			{ label: 'Pages weight #4740', url: 'https://github.com/' + REPO + '/issues/4740' },
 			{
 				label: 'Scout learn skill',
 				url: 'https://github.com/' + REPO + '/blob/main/.cursor/skills/scout-learn/SKILL.md',
