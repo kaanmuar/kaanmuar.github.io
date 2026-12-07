@@ -32,6 +32,11 @@ const CHANGES = [
 		date: '2026-12-05',
 		items: [
 			{
+				face: 'summary',
+				t: 'Mute or defer a finding',
+				d: 'Signed-in owners can mark a finding as won’t fix or mute it for this site. Muted findings drop off your report lists on later reviews; scores stay the same.',
+			},
+			{
 				face: 'export',
 				t: 'Attack evidence as SARIF for pipelines',
 				d: 'On a paid report with attack-source findings, downloading the evidence PDF also saves a SARIF file next to the JSON pack, with the same rows and site link, for security tools and auditors.',
