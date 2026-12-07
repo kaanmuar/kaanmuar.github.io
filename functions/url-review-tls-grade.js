@@ -6,19 +6,24 @@
    - One handshake pinned to TLS 1.0 and one pinned to TLS 1.1 tell whether the server still accepts them. That is
      three handshakes per host at most, all to the one public address the host name resolved to (url-review-ip.js
      refuses private and reserved ones), each capped at HANDSHAKE_MS.
+   - On an OpenSSL older than 3.5, a TLS 1.3 server also gets one raw ClientHello (url-review-tls-pq-wire.js) that
+     lists X25519MLKEM768 first with only an X25519 key share; the reply to it is read and the socket destroyed, so
+     it is a fourth connection but never a fourth handshake (#4803).
    - HSTS preload readiness is read from the Strict-Transport-Security header the review already fetched.
    - DNSSEC: the zone's DNSKEY asked of 1.1.1.1 over DoH with DO set. AD means signed and validated; SERVFAIL that
      turns into an answer with CD set means the chain is broken.
-   Post-quantum key exchange is only reported when OpenSSL could offer it (3.5 or later); on an older OpenSSL a
-   classical group says nothing about the server, so the state is "unknown" and findings say it was not checked
-   (#4794). Anything that does not answer in time is "skipped" or "unknown", never an error. Runs in Node
-   (Cloud Functions), not in a Worker: request.cf there describes the visitor, not the reviewed host. */
+   Post-quantum key exchange is read from the negotiated group when OpenSSL could offer it (3.5 or later), else from
+   that raw hello; when neither answers, a classical group says nothing about the server, so the state is "unknown"
+   and findings say it was not checked (#4794). Anything that does not answer in time is "skipped" or "unknown",
+   never an error. Runs in Node (Cloud Functions), not in a Worker: request.cf there describes the visitor, not the
+   reviewed host. */
 
 const tls = require('tls');
 const net = require('net');
 const dns = require('dns').promises;
 const { ipBlocked } = require('./url-review-ip');
 const { say } = require('./url-review-findings-en');
+const { probePqWire } = require('./url-review-tls-pq-wire');
 
 const HANDSHAKE_MS = 4000;
 const DOH_MS = 3000;
@@ -199,7 +204,8 @@ async function readDnssec(zone, fetchImpl) {
 	return { zone: name, state: unchecked && unchecked.status === 0 ? 'broken' : 'skipped', keys: 0 };
 }
 
-/* hostname: the reviewed host. opts: { zone, halt, connect, lookup, fetch, versions } (the last four for tests).
+/* hostname: the reviewed host. opts: { zone, halt, connect, rawConnect, lookup, fetch, versions } (the last five for
+   tests).
    Returns the facts tlsGradeFindings reads; skipped names the step that stopped the TLS part, if any. */
 async function readTlsGrade(hostname, opts) {
 	const o = opts || {};
@@ -245,6 +251,11 @@ async function readTlsGrade(hostname, opts) {
 			out.weak = cipherWeakness(main.cipher);
 			out.pq = pqState(main.eph, openssl);
 			out.alpn = main.alpn;
+			if (!offersPq && out.protocol === 'TLSv1.3' && !halt()) {
+				const wire = await probePqWire(o.rawConnect, { host: pinned, servername, ms: HANDSHAKE_MS });
+				out.handshakes += 1;
+				if (wire.state !== 'unknown') out.pq = wire;
+			}
 			for (const version of LEGACY) {
 				if (out.protocol === version) out.legacy[version] = 'accepted';
 				else if (!halt()) {

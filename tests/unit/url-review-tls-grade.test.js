@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const { EventEmitter } = require('node:events');
 
 const grade = require('../../functions/url-review-tls-grade');
+const wire = require('../../functions/url-review-tls-pq-wire');
 const core = require('../../functions/url-review-core');
 const insights = require('../../functions/url-review-insights');
 const { trustGrade } = require('../../functions/url-review-trust-grade');
@@ -40,6 +41,61 @@ function fakeConnect(answer) {
 			if (reply.hang) return;
 			if (reply.error) socket.emit('error', Object.assign(new Error(reply.error), { code: reply.error }));
 			else onSecure();
+		});
+		return socket;
+	};
+	return { connect, calls };
+}
+
+const HRR_RANDOM = Buffer.from('cf21ad74e59a6111be1d8c021e65b891c2a211167abb8c5e079e09e2c8a8339c', 'hex');
+const be16 = (n) => Buffer.from([n >> 8, n & 0xff]);
+
+/* A plaintext server reply record: ServerHello (or HelloRetryRequest) selecting TLS 1.3 and key_share group. */
+function serverHello({ retry, group, version, record }) {
+	const ext = [Buffer.concat([be16(43), be16(2), be16(version || 0x0304)])];
+	if (group)
+		ext.push(
+			Buffer.concat([
+				be16(51),
+				be16(retry ? 2 : 36),
+				be16(group),
+				retry ? Buffer.alloc(0) : Buffer.concat([be16(32), Buffer.alloc(32, 7)]),
+			])
+		);
+	const exts = Buffer.concat(ext);
+	const body = Buffer.concat([
+		be16(0x0303),
+		retry ? HRR_RANDOM : Buffer.alloc(32, 1),
+		Buffer.from([0]),
+		be16(0x1301),
+		Buffer.from([0]),
+		be16(exts.length),
+		exts,
+	]);
+	const hs = Buffer.concat([Buffer.from([2, 0, body.length >> 8, body.length & 0xff]), body]);
+	return Buffer.concat([Buffer.from([record || 0x16, 3, 3]), be16(hs.length), hs]);
+}
+
+/* A net.connect stand-in. reply: Buffer(s) sent as data after the hello is written, 'hang', or an error code. */
+function fakeRaw(reply) {
+	const calls = [];
+	const connect = (options, onConnect) => {
+		const socket = new EventEmitter();
+		const call = { options, written: [], destroyed: false };
+		calls.push(call);
+		socket.write = (chunk) => {
+			call.written.push(chunk);
+			if (typeof reply !== 'string')
+				setImmediate(() => [].concat(reply).forEach((chunk) => socket.emit('data', chunk)));
+		};
+		socket.destroy = () => {
+			call.destroyed = true;
+		};
+		setImmediate(() => {
+			if (reply === 'hang') return;
+			if (typeof reply === 'string' && reply !== 'hang')
+				socket.emit('error', Object.assign(new Error(reply), { code: reply }));
+			else onConnect();
 		});
 		return socket;
 	};
@@ -127,14 +183,19 @@ test.describe('cipher, post-quantum and HSTS preload readers (#1124)', () => {
 test.describe('readTlsGrade handshakes (#1124)', () => {
 	test('three handshakes at most, all to the pinned public address, like a browser hello', async () => {
 		const fake = fakeConnect(modern());
+		const raw = fakeRaw('ECONNREFUSED');
 		const out = await grade.readTlsGrade('shop.example.com', {
 			connect: fake.connect,
+			rawConnect: raw.connect,
 			lookup: PUBLIC,
 			versions: OLD_SSL,
 			fetch: null,
 		});
 		assert.equal(fake.calls.length, 3);
-		assert.equal(out.handshakes, 3);
+		assert.equal(raw.calls.length, 1);
+		assert.equal(raw.calls[0].options.host, '93.184.216.34');
+		assert.equal(raw.calls[0].options.port, 443);
+		assert.equal(out.handshakes, 4);
 		fake.calls.forEach((call) => {
 			assert.equal(call.host, '93.184.216.34');
 			assert.equal(call.servername, 'shop.example.com');
@@ -216,8 +277,113 @@ test.describe('readTlsGrade handshakes (#1124)', () => {
 		const fake = fakeConnect((options) =>
 			options.maxVersion ? { error: 'ERR_SSL_NO_PROTOCOLS_AVAILABLE' } : modern()(options)
 		);
-		const out = await grade.readTlsGrade('shop.example.com', { connect: fake.connect, lookup: PUBLIC });
+		const out = await grade.readTlsGrade('shop.example.com', {
+			connect: fake.connect,
+			rawConnect: fakeRaw('ECONNREFUSED').connect,
+			lookup: PUBLIC,
+		});
 		assert.deepEqual(out.legacy, { TLSv1: 'unknown', 'TLSv1.1': 'unknown' });
+	});
+});
+
+test.describe('post-quantum raw ClientHello for OpenSSL before 3.5 (#4803)', () => {
+	const reply = (...args) => wire.parseServerHello(serverHello(...args));
+
+	test('the hello prefers X25519MLKEM768, then X25519 and secp256r1, with only an X25519 share', () => {
+		const record = wire.buildClientHello('shop.example.com', (n) => Buffer.alloc(n, 9));
+		assert.equal(record[0], 0x16);
+		assert.equal(record.readUInt16BE(3), record.length - 5);
+		const hex = record.toString('hex');
+		assert.ok(hex.includes('000a000800' + '06' + '11ec001d0017'), 'supported_groups');
+		assert.ok(hex.includes('002b0003020304'), 'supported_versions TLS 1.3');
+		assert.ok(hex.includes('00330026' + '0024' + '001d0020' + '09'.repeat(32)), 'one 32-byte X25519 share');
+		assert.equal(hex.split('001d0020').length, 2, 'no second key share');
+		assert.ok(record.includes(Buffer.from('shop.example.com')), 'server_name');
+		assert.ok(!wire.buildClientHello('', (n) => Buffer.alloc(n, 9)).includes(Buffer.from('shop')), 'no SNI for an IP');
+	});
+
+	test('a HelloRetryRequest for 0x11EC and a ServerHello with 0x11EC are hybrid', () => {
+		assert.deepEqual(reply({ retry: true, group: 0x11ec }), { state: 'hybrid', group: 'X25519MLKEM768' });
+		assert.deepEqual(reply({ group: 0x11ec }), { state: 'hybrid', group: 'X25519MLKEM768' });
+	});
+
+	test('a ServerHello that picked X25519 while ML-KEM was offered is classic', () => {
+		assert.deepEqual(reply({ group: 0x001d }), { state: 'classic', group: 'X25519' });
+		assert.deepEqual(reply({ group: 0x0017 }), { state: 'classic', group: 'prime256v1' });
+	});
+
+	test('other retries, TLS 1.2 replies, alerts and junk stay unknown', () => {
+		const unknown = { state: 'unknown', group: '' };
+		assert.deepEqual(reply({ retry: true, group: 0x001d }), unknown);
+		assert.deepEqual(reply({ group: 0x001d, version: 0x0303 }), unknown);
+		assert.deepEqual(reply({ group: 0x0099 }), unknown);
+		assert.deepEqual(wire.parseServerHello(Buffer.from([0x15, 3, 3, 0, 2, 2, 40])), unknown);
+		assert.deepEqual(wire.parseServerHello(Buffer.from([0x16, 3, 3, 0, 4, 2, 0, 0, 1])), unknown);
+		assert.equal(wire.parseServerHello(serverHello({ group: 0x001d }).subarray(0, 20)), null);
+		assert.equal(wire.parseServerHello(Buffer.alloc(3)), null);
+	});
+
+	test('the probe writes one hello, reads a reply split across packets, and destroys the socket', async () => {
+		const full = serverHello({ retry: true, group: 0x11ec });
+		const raw = fakeRaw([full.subarray(0, 7), full.subarray(7)]);
+		const out = await wire.probePqWire(raw.connect, { host: '93.184.216.34', servername: 'shop.example.com' });
+		assert.deepEqual(out, { state: 'hybrid', group: 'X25519MLKEM768' });
+		assert.equal(raw.calls[0].written.length, 1);
+		assert.equal(raw.calls[0].written[0][0], 0x16);
+		assert.equal(raw.calls[0].destroyed, true);
+	});
+
+	test('a silent server times out to unknown', async (t) => {
+		t.mock.timers.enable({ apis: ['setTimeout'] });
+		const raw = fakeRaw('hang');
+		const pending = wire.probePqWire(raw.connect, { host: '93.184.216.34', ms: wire.WIRE_MS });
+		t.mock.timers.tick(wire.WIRE_MS);
+		assert.deepEqual(await pending, { state: 'unknown', group: '' });
+		assert.equal(raw.calls[0].destroyed, true);
+	});
+
+	test('readTlsGrade on OpenSSL 3.0 grades hybrid, classic and unknown from the raw hello', async () => {
+		const run = async (rawReply, answer) => {
+			const fake = fakeConnect(answer || modern());
+			const raw = fakeRaw(rawReply);
+			const out = await grade.readTlsGrade('shop.example.com', {
+				connect: fake.connect,
+				rawConnect: raw.connect,
+				lookup: PUBLIC,
+				versions: OLD_SSL,
+			});
+			return { out, raw, fake };
+		};
+		const hybrid = await run(serverHello({ retry: true, group: 0x11ec }));
+		assert.deepEqual(hybrid.out.pq, { state: 'hybrid', group: 'X25519MLKEM768' });
+		assert.equal(hybrid.out.handshakes, 4);
+		assert.equal(hybrid.fake.calls.length, 3);
+		assert.deepEqual((await run(serverHello({ group: 0x001d }))).out.pq, { state: 'classic', group: 'X25519' });
+		const silent = await run('ECONNRESET');
+		assert.deepEqual(silent.out.pq, { state: 'unknown', group: 'X25519' });
+		const tls12 = await run(serverHello({ group: 0x001d }), () => ({ protocol: 'TLSv1.2', cipher: ECDHE_GCM }));
+		assert.equal(tls12.raw.calls.length, 0, 'a server below TLS 1.3 is not sent the raw hello');
+	});
+
+	test('OpenSSL 3.5+ uses its own group list and sends no raw hello; a private address is never dialled', async () => {
+		const fake = fakeConnect(modern());
+		const raw = fakeRaw(serverHello({ group: 0x001d }));
+		const out = await grade.readTlsGrade('shop.example.com', {
+			connect: fake.connect,
+			rawConnect: raw.connect,
+			lookup: PUBLIC,
+			versions: NEW_SSL,
+		});
+		assert.equal(raw.calls.length, 0);
+		assert.equal(out.handshakes, 3);
+		assert.deepEqual(out.pq, { state: 'classic', group: 'X25519' });
+		await grade.readTlsGrade('intranet.example.com', {
+			connect: fake.connect,
+			rawConnect: raw.connect,
+			lookup: async () => [{ address: '10.0.0.5', family: 4 }],
+			versions: OLD_SSL,
+		});
+		assert.equal(raw.calls.length, 0);
 	});
 });
 
