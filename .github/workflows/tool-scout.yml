@@ -45,6 +45,17 @@ jobs:
           else
             echo "No memory branch yet; every candidate counts as new."
           fi
+      - name: Firestore credentials for scout-learn
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          set -euo pipefail
+          if [ -n "${FIREBASE_SERVICE_ACCOUNT:-}" ]; then
+            printf '%s' "$FIREBASE_SERVICE_ACCOUNT" >"$RUNNER_TEMP/firebase-sa.json"
+            echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/firebase-sa.json" >>"$GITHUB_ENV"
+          else
+            echo "::warning::FIREBASE_SERVICE_ACCOUNT missing; tool learn still lands via tool-scout-data → Jarvis github-work."
+          fi
       - name: Audit the arsenal and scout new repos
         id: scout
         env:

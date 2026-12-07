@@ -201,6 +201,7 @@ const RISKY_JOBS = [
 	'sendReviewNotes',
 	'dispatchFacebookQueue',
 	'ensureLiveReportsBatch',
+	'liveReportsScout',
 	'jarvisWatch',
 	'ownerTags',
 ];

@@ -9,9 +9,21 @@ const Learn = require('../../functions/scout-learn');
 const NOW = Date.parse('2026-11-22T18:00:00Z');
 
 test('SCOUTS and ask cadences are defined', () => {
-	assert.deepEqual(Learn.SCOUTS, ['tool', 'engagement', 'field-sweep', 'trending', 'hound', 'buffer-media']);
+	assert.deepEqual(Learn.SCOUTS, [
+		'tool',
+		'engagement',
+		'field-sweep',
+		'trending',
+		'hound',
+		'buffer-media',
+		'promoter',
+		'agency-prospect',
+		'live-reports',
+	]);
 	for (const scout of Learn.SCOUTS) assert.ok(Learn.ASK_EVERY_MS[scout] >= 86400000);
 	assert.equal(Learn.normalizeScout('field'), 'field-sweep');
+	assert.equal(Learn.normalizeScout('agency'), 'agency-prospect');
+	assert.equal(Learn.normalizeScout('promoters'), 'promoter');
 });
 
 test('tool learnFile asks about candidates with decision options (private)', () => {
@@ -43,7 +55,11 @@ test('ask cadence suppresses new questions until the window passes', () => {
 	Learn.DIR = dir;
 	try {
 		Learn.learnFile('engagement', { fresh: 1, drafted: 1, needs: ['Mac agent: not paired'] }, NOW);
-		const again = Learn.learnFile('engagement', { fresh: 2, drafted: 6, needs: ['Mac agent: not paired'] }, NOW + 3600000);
+		const again = Learn.learnFile(
+			'engagement',
+			{ fresh: 2, drafted: 6, needs: ['Mac agent: not paired'] },
+			NOW + 3600000
+		);
 		assert.equal(again.asked.length, 0);
 	} finally {
 		Learn.DIR = prev;
@@ -64,11 +80,37 @@ test('field-sweep and trending learnFile expand knowledge under their scopes', (
 	}
 });
 
+test('promoter and agency-prospect learnFile stay human-gated (#4714 / #4641)', () => {
+	const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'scout-learn-'));
+	const prev = Learn.DIR;
+	Learn.DIR = dir;
+	try {
+		const promo = Learn.learnFile('promoter', { candidates: 8, reachable: 5, discovered: 3, langs: ['en', 'es'] }, NOW);
+		assert.ok(promo.asked.some((q) => /promoter|reachable|intro/i.test(q.text)));
+		assert.ok(promo.slice.exceptions.some((e) => e.id === 'human-gate-promoter'));
+		assert.ok(promo.asked[0].id.startsWith('promoter:'));
+		const agency = Learn.learnFile(
+			'agency-prospect',
+			{ added: 12, rows: 1300, metros: 4, withEmail: 400, sheetOk: true },
+			NOW
+		);
+		assert.ok(agency.asked.some((q) => /agency|domains|metro/i.test(q.text)));
+		assert.ok(agency.slice.odds.some((o) => o.id === 'sheet-growth'));
+		assert.ok(agency.slice.exceptions.some((e) => e.id === 'no-auto-email'));
+		assert.ok(agency.asked[0].id.startsWith('agency-prospect:'));
+		assert.equal(Learn.normalizeScout(agency.asked[0].id.split(':')[0]), 'agency-prospect');
+	} finally {
+		Learn.DIR = prev;
+	}
+});
+
 test('analyze is pure and jarvisSlice is bounded', () => {
 	const a = Learn.analyze('tool', { drift: 0, candidates: 0 }, Learn.emptyState('tool'), NOW);
 	assert.equal(a.askDue, true);
 	assert.ok(a.lessons.some((l) => /clean|quiet|no new/i.test(l)));
-	const slice = Learn.jarvisSlice(Object.assign(Learn.emptyState('tool'), { runs: 3, lessons: ['a', 'b'], openQuestions: [{ id: '1', text: 'q' }] }));
+	const slice = Learn.jarvisSlice(
+		Object.assign(Learn.emptyState('tool'), { runs: 3, lessons: ['a', 'b'], openQuestions: [{ id: '1', text: 'q' }] })
+	);
 	assert.equal(slice.runs, 3);
 	assert.equal(slice.openQuestions.length, 1);
 });
@@ -86,7 +128,11 @@ test('board builds study stats and chart series (#4240)', () => {
 		),
 		Learn.jarvisSlice(Object.assign(Learn.emptyState('engagement'), { runs: 2, lessons: ['c'], openQuestions: [] })),
 	];
-	const asked = [{ option: 'ticket', status: 'answered' }, { option: 'later', status: 'later' }, { option: 'skip', status: 'dismissed' }];
+	const asked = [
+		{ option: 'ticket', status: 'answered' },
+		{ option: 'later', status: 'later' },
+		{ option: 'skip', status: 'dismissed' },
+	];
 	const runs = [
 		{ at: '2026-11-20T12:00:00Z', questions: [{ id: '1' }] },
 		{ at: '2026-11-21T12:00:00Z', questions: [] },

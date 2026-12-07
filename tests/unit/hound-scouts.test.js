@@ -98,4 +98,11 @@ describe('hound-scouts files present', () => {
 		assert.ok(fs.existsSync(path.join(ROOT, 'scripts/hound-scouts/canon.json')));
 		assert.ok(fs.existsSync(path.join(ROOT, 'scripts/hound-scouts/lexicons.json')));
 	});
+
+	it('workflow restores/saves learn JSON and wires Firestore credentials (#4714)', () => {
+		const flow = fs.readFileSync(path.join(ROOT, '.github/workflows/hound-scouts.yml'), 'utf8');
+		assert.match(flow, /FIREBASE_SERVICE_ACCOUNT/);
+		assert.match(flow, /scripts\/scout-learn\/hound\.json/);
+		assert.match(flow, /hound\.json/);
+	});
 });
