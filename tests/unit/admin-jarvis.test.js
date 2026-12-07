@@ -1910,11 +1910,29 @@ test('email: refusals that name a blocklist are counted by list', async () => {
 		if (/suppression/.test(url)) return json([]);
 		return json([]);
 	};
-	const out = await sources.email({ fetch, env: { SENDGRID_API_KEY: 'k' }, now: NOW.getTime(), days: 7 });
+	const out = await sources.email({
+		fetch,
+		env: { SENDGRID_API_KEY: 'k' },
+		now: NOW.getTime(),
+		days: 7,
+		recentEmailEvents: [
+			{
+				isAlert: true,
+				event: 'bounce',
+				email: 'face@carlosandmunoz.com',
+				ts: NOW.toISOString(),
+				reason: '551 5.7.1 Your IP is black listed by SpamCop.org',
+				ip: '149.72.40.63',
+				category: ['mail-canary'],
+			},
+		],
+	});
 	assert.deepEqual(out.blocklisted, [
-		{ label: 'spamcop', value: 1 },
+		{ label: 'spamcop', value: 2 },
 		{ label: 'unnamed blocklist', value: 1 },
 	]);
+	assert.equal(out.recentAlerts.length, 1);
+	assert.equal(out.recentAlerts[0].event, 'bounce');
 	const rows = core.briefing({
 		external: {
 			email: Object.assign(out, {
@@ -1925,7 +1943,7 @@ test('email: refusals that name a blocklist are counted by list', async () => {
 	});
 	assert.equal(
 		rows.find((r) => r.key === 'email:blocklist').text,
-		'2 emails were refused because the sending IP is on spamcop, unnamed blocklist.'
+		'3 emails were refused because the sending IP is on spamcop, unnamed blocklist.'
 	);
 });
 
