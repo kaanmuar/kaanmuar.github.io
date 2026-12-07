@@ -1546,6 +1546,29 @@
 		paintTags();
 	}
 
+	// A staging review carries its STAGING / PRE-PROD mark above the report, in print as well (#4713).
+	function paintStagingMark(report) {
+		const modal = dash && dash.querySelector('.dash-modal');
+		if (!modal) return;
+		let mark = modal.querySelector('.staging-mark');
+		const origin = report && report.staging && report.staging.origin;
+		if (!origin) {
+			if (mark) mark.remove();
+			return;
+		}
+		if (!mark) {
+			mark = document.createElement('p');
+			mark.className = 'staging-mark';
+			mark.setAttribute('role', 'note');
+			mark.setAttribute('translate', 'no');
+			mark.style.cssText =
+				'margin:0 0 12px;padding:6px 12px;border:2px solid #b3261e;border-radius:6px;color:#b3261e;font-weight:700;letter-spacing:.12em;text-align:center';
+			const toolbar = modal.querySelector('.report-toolbar');
+			modal.insertBefore(mark, toolbar ? toolbar.nextSibling : modal.firstChild);
+		}
+		mark.textContent = 'STAGING / PRE-PROD · ' + origin;
+	}
+
 	function paintAlarm(report, open) {
 		const box = slot('alarm');
 		const list = slot('alarm-list');
@@ -7580,6 +7603,7 @@
 		document.body.style.overflow = 'hidden';
 		const state = report.status === 'stopped' ? 'Stopped' : 'Complete';
 		const paid = !!payload.paid;
+		paintStagingMark(report);
 		paintVisuals(report, paid);
 		paintInsights(report, paid, fixed);
 		if (window.QAReviewPrediction) {

@@ -40,6 +40,7 @@ const subdomains = require('./url-review-subdomains');
 const geoCitation = require('./url-review-geo-citation');
 const { ipBlocked } = require('./url-review-ip');
 const hackSigns = require('./url-review-hack-signs');
+const stagingGate = require('./url-review-staging-gate');
 const watchCases = require('./url-review-watch');
 const indexnowWire = require('./url-review-indexnow-wire');
 const targeted = require('./url-review-targeted');
@@ -731,7 +732,8 @@ function validateIntake(body) {
 						compareWith,
 						query: landing.query,
 						referrerHost: landing.referrerHost,
-						indexNowKey: clean(String(src.indexNowKey || '').replace(/[^a-f0-9]/gi, ''), 64),
+						// A staging host is never pinged to indexers (#4713).
+						indexNowKey: stagingAsk.staging ? '' : clean(String(src.indexNowKey || '').replace(/[^a-f0-9]/gi, ''), 64),
 					}
 				: null,
 	};
@@ -7210,6 +7212,7 @@ async function reviewTarget(rawUrl, hooks) {
 	);
 	try {
 		analysis = insights.analyze({
+			staging: !!stagingLock,
 			browser,
 			pagespeed: speed && speed.ok ? speed : null,
 			crux,
@@ -7651,7 +7654,7 @@ function checksSummary(report) {
 function intakeRecord(value, report, meta) {
 	const now = Date.now();
 	const softPreview = !!(value && value.softPreview);
-	const retainMs = softPreview ? SOFT_PREVIEW_RETAIN_MS : RETAIN_MS;
+	const retainMs = softPreview ? SOFT_PREVIEW_RETAIN_MS : stagingGate.retainMs(value, RETAIN_MS);
 	const fixed = [];
 	const kept = storable(report, fixed);
 	const record = {
@@ -7698,7 +7701,7 @@ function intakeRecord(value, report, meta) {
 		section: value.section === true,
 		targeted: value.targeted !== false,
 		followUp: value.followUp === true,
-		unlisted: softPreview ? true : value.unlisted === true,
+		unlisted: softPreview || value.staging === true ? true : value.unlisted === true,
 		compareWith: value.compareWith || '',
 		query: value.query || '',
 		referrerHost: value.referrerHost || '',
