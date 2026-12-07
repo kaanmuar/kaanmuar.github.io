@@ -5078,6 +5078,7 @@ namespace QaLab
 					'# Serve as text/plain at https://mta-sts.<your domain>/.well-known/mta-sts.txt, with no redirect.\n# Keep mode: testing until TLS-RPT reports are clean, then change it to enforce and bump the id in the _mta-sts TXT record.\n' +
 					kit.mtaSts,
 			});
+		if (kit.tlsConfig) files.push({ path: 'fix-kit/tls-server.conf', content: kit.tlsConfig });
 		if ((kit.libraries || []).length)
 			files.push({
 				path: 'fix-kit/library-upgrades.md',
