@@ -208,6 +208,16 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
+    // Owner-verification audit (#4749): written only by Cloud Functions (Admin SDK); no client may read or change it.
+    match /url_review_verify_audit/{id} {
+      allow read, write: if false;
+    }
+
+    // Hound lead mirror (#4744): written by scripts/hound-scouts/leads-mirror.js and read by Jarvis through Cloud Functions (Admin SDK); no client access.
+    match /hound_leads/{id} {
+      allow read, write: if false;
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }

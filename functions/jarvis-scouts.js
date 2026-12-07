@@ -131,6 +131,68 @@ async function learnStub(db, scout, needs, extra) {
 	}
 }
 
+// Lead mirror rows (#4745): hound_leads is written by scripts/hound-scouts/leads-mirror.js (#4744). Read-only here; one
+// bounded read, no per-lead drafts. Open = not paid/rejected/expired; overdue = still waiting on a human past its SLA.
+const HOUND_CLOSED = ['paid', 'rejected', 'expired'];
+async function houndLeadRows(db, needs, now) {
+	const at = Number(now) || Date.now();
+	try {
+		const snap = await db
+			.collection('hound_leads')
+			.select('state', 'sla_due_at', 'intent_heat_score', 'title', 'soft_preview_url')
+			.limit(300)
+			.get();
+		const leads = snap.docs.map((d) => Object.assign({ id: d.id }, d.data()));
+		if (!leads.length) {
+			return [
+				{
+					id: 'hound-leads-empty',
+					label: 'No leads mirrored yet',
+					note: 'Run node scripts/hound-scouts/leads-mirror.js --apply after triage.',
+					status: 'stale',
+				},
+			];
+		}
+		const byState = {};
+		const open = leads.filter((l) => !HOUND_CLOSED.includes(l.state));
+		leads.forEach((l) => {
+			byState[l.state] = (byState[l.state] || 0) + 1;
+		});
+		const overdue = open
+			.filter((l) => (l.state === 'queued' || l.state === 'scored') && Date.parse(l.sla_due_at) < at)
+			.sort((a, b) => Date.parse(a.sla_due_at) - Date.parse(b.sla_due_at));
+		const states = Object.keys(byState)
+			.sort()
+			.map((k) => k + ' ' + byState[k])
+			.join(' · ');
+		const rows = [
+			{
+				id: 'hound-leads',
+				label: open.length + ' open lead' + (open.length === 1 ? '' : 's') + ' / ' + leads.length + ' total',
+				note: states,
+				status: overdue.length ? 'review' : 'ok',
+			},
+		];
+		if (overdue.length) {
+			const oldest = overdue[0];
+			rows.push({
+				id: 'hound-sla',
+				label: overdue.length + ' past SLA',
+				note:
+					'oldest ' +
+					Math.round((at - Date.parse(oldest.sla_due_at)) / 3600000) +
+					'h late: ' +
+					String(oldest.title || '').slice(0, 80),
+				status: 'review',
+			});
+		}
+		return rows;
+	} catch (error) {
+		needs.push('hound leads: ' + clean(error));
+		return [];
+	}
+}
+
 async function houndStub(db, needs) {
 	const link = {
 		label: 'hound-scouts.js',
@@ -150,6 +212,7 @@ async function houndStub(db, needs) {
 			},
 		],
 	});
+	if (db) out.rows = (out.rows || []).concat(await houndLeadRows(db, needs));
 	return Object.assign(out, { queued: Number(out.stats.queued) || 0 });
 }
 

@@ -19,12 +19,34 @@
 
 const CHANGES = [
 	{
+		date: '2026-12-07',
+		items: [
+			{
+				face: 'tls',
+				t: 'TLS versions, ciphers and DNSSEC in the security check',
+				d: 'A review now says which TLS version and cipher the site picks, whether it still accepts TLS 1.0 or 1.1, whether its key exchange is post-quantum, whether HSTS is ready for preload and whether DNSSEC is on or broken, with server lines to fix it.',
+			},
+		],
+	},
+	{
 		date: '2026-12-05',
 		items: [
 			{
 				face: 'summary',
 				t: 'Wider and deeper reviews, in menus',
 				d: 'Pages, depth and language are dropdowns now. You can ask for up to 200 pages and 10 links deep, and some review reasons open a short extra field or note.',
+			},
+			{
+				face: 'a11y',
+				t: 'Accessibility gaps grouped by selector',
+				d: 'When automated WCAG checks find many similar issues, the report now rolls them up by CSS selector (or by role and name when there is no selector). Each group shows how many elements match and a few examples, so remediation teams can ticket one fix at a time.',
+			},
+			{
+				face: 'summary',
+				t: 'Mute or defer a finding',
+				d: 'Signed-in owners can mark a finding as won’t fix or mute it for this site. Muted findings drop off your report lists on later reviews; scores stay the same.',
+			},
+			{
 				face: 'export',
 				t: 'Attack evidence as SARIF for pipelines',
 				d: 'On a paid report with attack-source findings, downloading the evidence PDF also saves a SARIF file next to the JSON pack, with the same rows and site link, for security tools and auditors.',

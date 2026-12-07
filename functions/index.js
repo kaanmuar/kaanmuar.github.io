@@ -677,6 +677,42 @@ async function bookingAccess() {
 	}
 }
 
+async function loadDomainFindingFeedback(db, confidence, email, host, findings) {
+	const owner = confidence.ownerHash(email);
+	const domain = confidence.domainHash(host);
+	const keys = confidence.findingRuleIds(findings);
+	if (!owner || !domain || !keys.length) return { mutedRules: [], wontFixRules: [] };
+	const col = db.collection('url_review_finding_feedback');
+	const snaps = await Promise.all(keys.map((ruleId) => col.doc(confidence.docIdForDomain(ruleId, host, email)).get()));
+	const mutedRules = [];
+	const wontFixRules = [];
+	snaps.forEach((snap, index) => {
+		if (!snap.exists) return;
+		const type = (snap.data() || {}).feedback_type;
+		if (type === 'mute') mutedRules.push(keys[index]);
+		else if (type === 'wont_fix') wontFixRules.push(keys[index]);
+	});
+	return { mutedRules, wontFixRules };
+}
+
+async function loadDomainFindingFeedback(db, confidence, email, host, findings) {
+	const owner = confidence.ownerHash(email);
+	const domain = confidence.domainHash(host);
+	const keys = confidence.findingRuleIds(findings);
+	if (!owner || !domain || !keys.length) return { mutedRules: [], wontFixRules: [] };
+	const col = db.collection('url_review_finding_feedback');
+	const snaps = await Promise.all(keys.map((ruleId) => col.doc(confidence.docIdForDomain(ruleId, host, email)).get()));
+	const mutedRules = [];
+	const wontFixRules = [];
+	snaps.forEach((snap, index) => {
+		if (!snap.exists) return;
+		const type = (snap.data() || {}).feedback_type;
+		if (type === 'mute') mutedRules.push(keys[index]);
+		else if (type === 'wont_fix') wontFixRules.push(keys[index]);
+	});
+	return { mutedRules, wontFixRules };
+}
+
 async function bookingConnectUrl() {
 	const { clientId } = bookingKeys();
 	if (!clientId) throw new Error('Set GOOGLE_CALENDAR_CLIENT_ID in functions/.env and redeploy first.');
@@ -2921,6 +2957,7 @@ const ownerMail = require('./url-review-owner-mail');
 const mailFace = require('./mail-face');
 const accountData = require('./url-review-account-data');
 const ownerProofs = require('./url-review-owner-proof');
+const verifyAudit = require('./url-review-verify-audit');
 const dmarcConsent = require('./url-review-dmarc-consent');
 const dmarcStore = require('./url-review-dmarc-store');
 const dmarcInbound = require('./url-review-dmarc-inbound');
@@ -2977,13 +3014,23 @@ function siteTokenFor(email) {
 	return key ? (host) => ownerProofs.siteToken(key, email, host) : null;
 }
 
-async function rememberSiteProof(email, host, how) {
+async function rememberSiteProof(email, host, how, source) {
 	const row = ownerProofs.siteRecord({ email, host, how });
 	if (!row.email || !row.host) return null;
 	await getFirestore()
 		.collection(ownerProofs.COLLECTION)
 		.doc(ownerProofs.docId('site', row.email, row.host))
 		.set(row);
+	const tokenFor = siteTokenFor(row.email);
+	await verifyAudit.appendAudit(getFirestore(), {
+		event: 'verified',
+		method: row.how,
+		source,
+		host: row.host,
+		email: row.email,
+		token: tokenFor ? tokenFor(row.host) : '',
+		txtNames: [row.host, urlReview.registrable(row.host)],
+	});
 	return row;
 }
 const ownerContactSearch = require('./url-review-owner-contacts');
@@ -7057,7 +7104,7 @@ async function reviewAccount(req, res, pathName) {
 			: {};
 		if (pathName.endsWith('/account/verify-check') && host) {
 			const found = await urlReview.proveOwner({ email: signedIn.email, siteToken: tokenFor }, host);
-			if (found.kind === 'site') await rememberSiteProof(signedIn.email, host, found.how);
+			if (found.kind === 'site') await rememberSiteProof(signedIn.email, host, found.how, 'account');
 			res
 				.status(200)
 				.json(
@@ -7742,7 +7789,19 @@ exports.reviewUrl = functions
 						res.status(400).json({ error: 'Which proof?' });
 						return;
 					}
+					const gone = await ref(id).get();
 					await ref(id).delete();
+					if (gone.exists) {
+						const was = gone.data() || {};
+						await verifyAudit.appendAudit(getFirestore(), {
+							event: 'revoked',
+							method: was.kind === 'operator' ? 'operator' : was.how === 'meta' ? 'meta' : 'dns',
+							source: 'desk',
+							host: was.host,
+							email: was.email,
+							by: operator,
+						});
+					}
 					res.status(200).json({ ok: true, id, on: false });
 					return;
 				}
@@ -7753,6 +7812,14 @@ exports.reviewUrl = functions
 				}
 				const id = ownerProofs.docId('operator', row.email, row.host);
 				await ref(id).set(row);
+				await verifyAudit.appendAudit(getFirestore(), {
+					event: 'verified',
+					method: 'operator',
+					source: 'desk',
+					host: row.host,
+					email: row.email,
+					by: operator,
+				});
 				res.status(200).json({ ok: true, proof: ownerProofs.publicRow(id, row) });
 				return;
 			}
@@ -8078,8 +8145,8 @@ exports.reviewUrl = functions
 			return;
 		}
 		if (pathName.endsWith('/finding-feedback')) {
-			// Signed-in report page: mark one finding not accurate, helpful or won't fix (#4694). Keeps the rule id, the
-			// feedback type and a hash of the host; never the email or the URL.
+			// Signed-in report page: mark one finding not accurate, helpful, won't fix or muted (#4694). Keeps the rule id,
+			// the feedback type and a hash of the host; never the email or the URL.
 			if (req.method !== 'POST') {
 				res.status(405).json({ error: 'POST only.' });
 				return;
@@ -8116,12 +8183,19 @@ exports.reviewUrl = functions
 					res.status(400).json({ error: 'That finding is not in this review.' });
 					return;
 				}
+				const host = (review.report && review.report.host) || review.host;
 				const row = confidence.recordFrom(parsed, {
-					host: (review.report && review.report.host) || review.host,
+					host,
 					confidence: finding.confidence,
 					lang: body.lang || review.lang,
+					email: signedIn.email,
 				});
-				await db.collection('url_review_finding_feedback').doc(confidence.docIdFor(reviewId, parsed.ruleId)).set(row);
+				const docId = confidence.docIdForStore(parsed, { reviewId, host, email: signedIn.email });
+				if (!docId) {
+					res.status(400).json({ error: 'Pick a finding and a feedback type.' });
+					return;
+				}
+				await db.collection('url_review_finding_feedback').doc(docId).set(row);
 				res.status(200).json({ ok: true, rule_id: row.rule_id, feedback_type: row.feedback_type });
 			} catch (error) {
 				console.error('Finding feedback failed:', error);
@@ -9320,6 +9394,14 @@ exports.reviewUrl = functions
 			const comparisons = data.report && !data.report.compare ? await comparisonsFrom(id, data.email) : [];
 			const versus = req.method === 'POST' ? await versusFrom(Object.assign({ id }, data), opening, proof) : null;
 			const brand = await brandingForEmail(data.email);
+			const confidence = require('./url-review-confidence');
+			const domainFeedback = await loadDomainFindingFeedback(
+				getFirestore(),
+				confidence,
+				data.email,
+				data.report && data.report.host,
+				data.report && data.report.insights && data.report.insights.findings
+			);
 			res.status(200).json(
 				Object.assign(
 					{
@@ -9334,6 +9416,8 @@ exports.reviewUrl = functions
 						attackOwnerNoticeSentAt: data.attackOwnerNoticeSentAt || '',
 						ownerNoticeOffer: ownerNoticeOffer.showOffer(data.report, { paid: true }),
 						branding: brand ? { companyName: brand.companyName, logoDataUrl: brand.logoDataUrl || '' } : null,
+						mutedRules: domainFeedback.mutedRules,
+						wontFixRules: domainFeedback.wontFixRules,
 					},
 					versus ? { versus } : {}
 				)
@@ -9913,7 +9997,7 @@ async function runReview(req, res, placeOf) {
     }
     if (report.ownerProof && report.ownerProof.checked) {
       try {
-        await rememberSiteProof(intake.value.email, report.ownerProof.host, report.ownerProof.how);
+        await rememberSiteProof(intake.value.email, report.ownerProof.host, report.ownerProof.how, "review");
       } catch (error) {
         console.error("Site verification save failed:", error);
       }
