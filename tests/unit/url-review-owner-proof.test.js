@@ -1,6 +1,7 @@
 /**
  * Owner proofs besides the mailbox (#667): a desk-recorded credentials run and the owner's
- * qa-lab-verify token in DNS or on the homepage. Each one unlocks the chat conversation and the exposed-files probes (#3085); nothing else does.
+ * qa-lab-verify token in DNS or on the homepage. Each one unlocks the chat conversation (#3085). Exposed-files probes
+ * need the exact-host site proof only (#4787); mailbox "own" and operator credentials do not open them.
  *
  *   npm run test:review
  */

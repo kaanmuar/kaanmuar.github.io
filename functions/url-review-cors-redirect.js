@@ -1,8 +1,9 @@
 'use strict';
 
 /* CORS misconfiguration and open redirect (#4779). Like the exposed-files probes (url-review-exposed.js) these run only
-   after core.proveOwner found a proof for the reviewed host, and only when the caller writes every probe to the
-   owner-verification audit (url-review-verify-audit.js, event "probe"). Live Reports never carry the findings.
+   after core.siteProven for the reviewed host (exact-host DNS TXT or homepage token; never mailbox "own" or operator
+   credentials), and only when the caller writes every probe to the owner-verification audit
+   (url-review-verify-audit.js, event "probe"). Live Reports never carry the findings.
    At most MAX_REQUESTS plain GETs, all to the reviewed host itself, with no cookie or credentials, never redirected:
    - CORS: the homepage and up to MAX_API same-host API-looking URLs from the fetched HTML, each sent with
      Origin: PROBE_ORIGIN, a made-up origin that does not resolve. A finding needs that origin echoed back in

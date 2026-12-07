@@ -118,7 +118,7 @@ test('plan: homepage CORS first, never more than six requests, all on the review
 	assert.deepEqual(probes.plan({ origin: 'nope' }), []);
 });
 
-test('gate: only the exact-host site proof opens the probes, never the "own" mailbox or operator proof', () => {
+test('gate: only the exact-host site proof opens CORS/redirect and exposed-files probes, never the "own" mailbox or operator proof', () => {
 	const now = Date.parse('2026-12-07T12:00:00Z');
 	const host = 'shop.example.com';
 	const email = 'ana@example.com';
