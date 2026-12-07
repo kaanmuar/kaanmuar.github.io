@@ -19,6 +19,16 @@
 
 const CHANGES = [
 	{
+		date: '2026-12-07',
+		items: [
+			{
+				face: 'tls',
+				t: 'TLS versions, ciphers and DNSSEC in the security check',
+				d: 'A review now says which TLS version and cipher the site picks, whether it still accepts TLS 1.0 or 1.1, whether its key exchange is post-quantum, whether HSTS is ready for preload and whether DNSSEC is on or broken, with server lines to fix it.',
+			},
+		],
+	},
+	{
 		date: '2026-12-05',
 		items: [
 			{
