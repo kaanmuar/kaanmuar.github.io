@@ -58,3 +58,29 @@ test('carousel, loop, story, and document stay out of Pages; feed stays for the 
 	assert.equal(files.includes('media/social-posts/auto-2026-11-19/carousel/01-a-01.jpg'), false);
 	assert.equal(files.includes('media/social-posts/auto-2026-11-19/loop/01-a.mp4'), false);
 });
+
+test('the weight report groups social renders by kind and lists the heaviest first (#4740)', () => {
+	const { weightGroup, weightReport, WARN_BYTES, MAX_BYTES } = require('../../scripts/build-pages');
+	assert.equal(weightGroup('index.html'), '(root)');
+	assert.equal(weightGroup('js/a.js'), 'js');
+	assert.equal(weightGroup('media/clips/a.mp4'), 'media/clips');
+	assert.equal(weightGroup('media/social-posts/auto-2026-11-19/feed/01-a.jpg'), 'media/social-posts/*/feed');
+	assert.equal(weightGroup('media/social-posts/auto-2026-11-19/posts.json'), 'media/social-posts');
+	const report = weightReport(
+		[
+			{ file: 'index.html', bytes: 10 },
+			{ file: 'media/social-posts/a/feed/1.jpg', bytes: 300 },
+			{ file: 'media/social-posts/b/feed/2.jpg', bytes: 200 },
+			{ file: 'media/clips/c.mp4', bytes: 400 },
+		],
+		Date.parse('2026-12-06T00:00:00Z')
+	);
+	assert.equal(report.at, '2026-12-06T00:00:00.000Z');
+	assert.equal(report.bytes, 910);
+	assert.equal(report.files, 4);
+	assert.deepEqual(report.groups[0], { group: 'media/social-posts/*/feed', bytes: 500, files: 2 });
+	assert.deepEqual(report.largest[0], { file: 'media/clips/c.mp4', bytes: 400 });
+	assert.equal(report.warnBytes, WARN_BYTES);
+	assert.equal(report.gateBytes, MAX_BYTES);
+	assert.ok(WARN_BYTES < MAX_BYTES);
+});
