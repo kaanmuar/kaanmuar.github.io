@@ -2668,8 +2668,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122117488911532027",
     "at": "2026-12-06T23:08:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-06T23:06:48.849Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/photo.php?fbid=122117488911532027&set=a.122093419455532027&type=3",
+    "checked": "2026-12-07T01:15:42.898Z"
    }
   ],
   "auto-2026-12-05/02-u-freshconfort-com": [
@@ -2903,6 +2904,126 @@
     "at": "2026-12-07T21:37:00.000Z",
     "result": "queued",
     "checked": "2026-12-06T23:07:00.278Z"
+   }
+  ],
+  "auto-2026-12-07/01-u-guampdn-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1521993310027704",
+    "at": "2026-12-08T18:54:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T01:15:51.204Z"
+   }
+  ],
+  "auto-2026-12-07/02-u-guatemaladental-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1699744755136806",
+    "at": "2026-12-07T20:14:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T01:16:01.027Z"
+   }
+  ],
+  "auto-2026-12-07/03-u-guernseysports-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1458724892989497",
+    "at": "2026-12-07T21:37:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T01:16:10.916Z"
+   }
+  ],
+  "auto-2026-12-07/04-u-guerrastribales-es": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1939773650322006",
+    "at": "2026-12-08T21:42:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T01:16:19.508Z"
+   }
+  ],
+  "auto-2026-12-07/05-u-gurk-elektrobau-de": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1217267547544774",
+    "at": "2026-12-07T20:14:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T01:16:29.034Z"
+   }
+  ],
+  "auto-2026-12-07/06-u-guyer-ch": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2000791881306866",
+    "at": "2026-12-08T23:06:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T01:16:36.232Z"
+   }
+  ],
+  "auto-2026-12-07/07-u-hachette-com-au": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2227881717802113",
+    "at": "2026-12-09T22:58:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T01:16:43.530Z"
+   }
+  ],
+  "auto-2026-12-07/08-u-haciendoviajes-com-ar": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1868884367759970",
+    "at": "2026-12-09T17:24:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T01:16:51.121Z"
+   }
+  ],
+  "auto-2026-12-07/09-u-halloweencostumes-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "3476236752557164",
+    "at": "2026-12-10T17:52:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T01:17:01.168Z"
+   }
+  ],
+  "auto-2026-12-07/10-u-hadawebshop-hu": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "4317374805219851",
+    "at": "2026-12-10T19:16:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T01:17:13.281Z"
+   }
+  ],
+  "auto-2026-12-07/11-u-halfords-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1708920754141742",
+    "at": "2026-12-07T21:37:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T01:17:22.699Z"
+   }
+  ],
+  "auto-2026-12-07/12-u-handypayhaiti-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1150737934596916",
+    "at": "2026-12-11T18:39:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-07T01:17:33.093Z"
    }
   ],
   "battle-vs-2026-11/01-vs-seo-scorecard": [
