@@ -24,19 +24,16 @@ const WORDS = new Set([
 	'cart',
 	'checkout',
 	'basket',
-	'pay',
 	'payment',
 	'kasse',
 	'panier',
 	'carrito',
 	'pagamento',
+	'pagamentos',
 	'warenkorb',
 	'paiement',
 	'pago',
 	'zahlung',
-	'carrello',
-	'carrinho',
-	'cassa',
 ]);
 // Links that change state when followed (add to cart, empty the cart, payment callbacks) are never requested.
 const SKIP_WORDS = new Set([
@@ -386,13 +383,24 @@ function inventory(input) {
 		const limited = CSP_RANK[csp] >= CSP_RANK.listed;
 		if (!rows.has(host)) {
 			if (rows.size >= MAX_HOSTS) return;
-			rows.set(host, { host, scripts: 0, sri: 0, limited: 0, bare: 0, csp, known: kindOf(host), skim: false });
+			rows.set(host, {
+				host,
+				scripts: 0,
+				sri: 0,
+				limited: 0,
+				bare: 0,
+				exposed: 0,
+				csp,
+				known: kindOf(host),
+				skim: false,
+			});
 		}
 		const row = rows.get(host);
 		row.scripts += 1;
 		if (tag.integrity) row.sri += 1;
 		if (limited) row.limited += 1;
 		if (!tag.integrity && !limited) row.bare += 1;
+		if (!tag.integrity && ['none', 'open', 'listed'].indexOf(csp) !== -1) row.exposed += 1;
 		if (CSP_RANK[csp] < CSP_RANK[row.csp]) row.csp = csp;
 	});
 	found.frames.forEach((src) => {
@@ -402,7 +410,8 @@ function inventory(input) {
 	const fieldReaders = readsFields(found);
 	const scripts = [...rows.values()];
 	scripts.forEach((row) => {
-		row.skim = !row.known && fieldReaders;
+		// Pinned (integrity) or CSP-blocked scripts never count: only an unpinned script the CSP does not block does.
+		row.skim = !row.known && fieldReaders && row.exposed > 0;
 	});
 	return {
 		path: base.pathname.slice(0, 120),
@@ -565,7 +574,7 @@ function findings(result, add) {
 		add(
 			'Security',
 			'risk',
-			'high',
+			'medium',
 			'sec-payment-scripts',
 			say('sec-payment-scripts.skim.title', { n: sum.skim.length }),
 			evidence,

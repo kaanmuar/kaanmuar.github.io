@@ -17,7 +17,7 @@ const HOME = `<!doctype html><html><head><title>Shop</title></head><body>
 </nav></body></html>`;
 
 const CHECKOUT = `<!doctype html><html><head>
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' js.stripe.com https://*.googletagmanager.com">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' js.stripe.com https://*.googletagmanager.com evil-stats.example">
 <script src="/assets/app.js?v=2"></script>
 <script src="https://cdn.shop.example/bundle.js"></script>
 <script src="https://js.stripe.com/v3/?key=pk_live_secret"></script>
@@ -71,6 +71,16 @@ test('candidates: the start page counts when it embeds a card-form provider, and
 	);
 });
 
+test('candidates: pay-per-view, payroll and a bare "pay" are not payment pages; whole payment words are', () => {
+	const html =
+		'<a href="/pay-per-view">Watch</a><a href="/payroll">Payroll</a><a href="/pay">Pay</a><a href="/learn">Pay now</a>' +
+		'<a href="/pagamentos">x</a><a href="/mi-carrito">y</a><a href="/payments">z</a>';
+	assert.deepEqual(
+		pay.candidates({ url: 'https://shop.example/', html, pages: [] }).map((item) => item.path),
+		['/pagamentos', '/mi-carrito', '/payments']
+	);
+});
+
 test('candidates: a site with no payment words or providers yields nothing', () => {
 	const html = '<a href="/about">About</a><a href="/display">Display</a><a href="/paypal-guide">Guide</a>';
 	assert.deepEqual(pay.candidates({ url: 'https://blog.example/', html, pages: [] }), []);
@@ -95,9 +105,10 @@ test('inventory: third-party hosts only, with SRI, CSP state, known kind and ski
 	assert.equal(byHost['www.googletagmanager.com'].known, 'analytics');
 	assert.equal(byHost['cdn.unknown-cdn.example'].sri, 1);
 	assert.equal(byHost['cdn.unknown-cdn.example'].csp, 'refused');
-	assert.equal(byHost['evil-stats.example'].csp, 'refused');
+	assert.equal(byHost['evil-stats.example'].csp, 'listed');
 	assert.equal(byHost['evil-stats.example'].skim, true);
 	assert.equal(byHost['js.stripe.com'].skim, false);
+	assert.equal(byHost['cdn.unknown-cdn.example'].skim, false, 'a pinned script never counts');
 	assert.ok(!JSON.stringify(page).includes('?'), 'no query strings in the inventory');
 	assert.ok(!/secret|s3cr3t|GTM-X1|commented/.test(JSON.stringify(page)));
 });
@@ -199,7 +210,7 @@ test('look: returns null with no payment page, counts failed fetches, and stops 
 	);
 });
 
-test('findings: a skimming indicator is a high risk with hosts only and the not-a-PCI-assessment line', () => {
+test('findings: a skimming indicator is a medium (watch) risk with hosts only and the not-a-PCI-assessment line', () => {
 	const page = pay.inventory({ url: 'https://shop.example/checkout', html: CHECKOUT, status: 200 });
 	const rows = collector();
 	const sum = pay.findings({ pages: [page] }, rows.add);
@@ -207,18 +218,39 @@ test('findings: a skimming indicator is a high risk with hosts only and the not-
 	const row = rows[0];
 	assert.equal(row.key, 'sec-payment-scripts');
 	assert.equal(row.status, 'risk');
-	assert.equal(row.severity, 'high');
-	assert.deepEqual(sum.skim, ['cdn.unknown-cdn.example', 'evil-stats.example']);
+	assert.equal(row.severity, 'medium');
+	assert.deepEqual(sum.skim, ['evil-stats.example']);
 	const text = render(EN, row.evidence);
 	assert.match(text, /Payment pages read: \/checkout\./);
 	assert.match(text, /Third-party scripts: 4 from 4 hosts/);
-	assert.match(text, /Skimming indicators: 2\./);
+	assert.match(text, /Skimming indicators: 1\./);
 	assert.match(text, /evil-stats\.example/);
 	assert.match(text, /not a PCI assessment/);
 	assert.match(text, /were not read/);
 	assert.ok(!/https?:\/\/|\?/.test(text), 'no full addresses or query strings: ' + text);
-	assert.match(render(EN, row.title), /2 unknown script hosts/);
+	assert.match(render(EN, row.title), /1 unknown script host/);
 	assert.match(render(EN, row.fix), /6\.4\.3/);
+});
+
+test('skimming flag needs a bare unknown script, no CSP block, and inline code reading field values', () => {
+	const reader = '<input onchange="x = this.value">';
+	const flag = (script, csp, extra) =>
+		pay.inventory({
+			url: 'https://shop.example/cart',
+			html: script + (extra === undefined ? reader : extra),
+			csp,
+			status: 200,
+		}).scripts[0].skim;
+	const bare = '<script src="https://odd.example/a.js"></script>';
+	assert.equal(flag(bare, ''), true);
+	assert.equal(flag(bare, "script-src 'self' odd.example"), true, 'CSP allows the unknown host, so it is not blocked');
+	assert.equal(flag(bare, "script-src 'self'"), false, 'CSP blocks the host');
+	assert.equal(
+		flag('<script src="https://odd.example/a.js" integrity="sha384-abc" crossorigin="anonymous"></script>', ''),
+		false
+	);
+	assert.equal(flag(bare, '', '<button onclick="menu()">m</button>'), false, 'no field reads');
+	assert.equal(flag('<script src="https://js.stripe.com/v3/"></script>', ''), false, 'known host');
 });
 
 test('findings: bare scripts from unknown hosts are medium, bare known hosts low, pinned pass, none pass', () => {
@@ -247,7 +279,7 @@ test('line: one English progress note', () => {
 	const page = pay.inventory({ url: 'https://shop.example/checkout', html: CHECKOUT, status: 200 });
 	assert.equal(
 		pay.line({ pages: [page] }),
-		'Read 1 payment page (/checkout): 4 third-party scripts from 4 hosts, 2 with skimming indicators.'
+		'Read 1 payment page (/checkout): 4 third-party scripts from 4 hosts, 1 with skimming indicators.'
 	);
 	assert.equal(pay.line(null), '');
 });

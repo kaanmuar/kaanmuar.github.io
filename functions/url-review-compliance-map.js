@@ -7,7 +7,7 @@
 
 const customerMail = require('./url-review-customer-mail');
 
-const MAP_VERSION = '2026-12-06';
+const MAP_VERSION = '2026-12-07';
 const SCHEMA = 'qa-lab.control-map.v1';
 const LANGS = ['en', 'es', 'pt', 'de', 'fr', 'it'];
 const STATUSES = ['evidenced', 'gap', 'not_checked'];
