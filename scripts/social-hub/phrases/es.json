@@ -1664,6 +1664,10 @@
   "text": "Todos los enlaces externos que se verificaron respondieron, y los rastreadores de búsqueda y respuestas de IA pueden leer la página de inicio.",
   "machine": true
  },
+ "Every external link that was checked answered, and model-training crawlers are blocked by choice.": {
+  "text": "Todos los enlaces externos que se verificaron respondieron y los rastreadores de entrenamiento de modelos se bloquean por elección.",
+  "machine": true
+ },
  "Every hop costs a round trip, and crawlers can stop following a long chain before they reach the page.": "Cada salto cuesta un viaje de ida y vuelta, y los rastreadores pueden dejar de seguir una cadena larga antes de llegar a la página.",
  "Every image analyzed has alt text, ⟦1⟧ is published, HSTS is preloaded, and ⟦2⟧ blocks GPTBot, CCBot and Google-Extended while answer bots may read.": "Cada imagen analizada tiene texto alt, ⟦1⟧ está publicado, HSTS tiene preload y ⟦2⟧ bloquea a GPTBot, CCBot y Google-Extended mientras los bots de respuestas pueden leer.",
  "Every image analyzed has alt text, every page a meta description, cookies are Secure, and an ⟦1⟧ is published.": "Cada imagen analizada tiene texto alt, cada página una meta description, las cookies son Secure y hay un ⟦1⟧ publicado.",

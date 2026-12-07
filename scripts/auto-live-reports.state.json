@@ -676,9 +676,5 @@
   "seo-sitemap-offhost",
   "sec-hsts"
  ],
- "socialPending": {
-  "batch": "auto-2026-12-07",
-  "count": 12,
-  "at": "2026-12-07T00:21:38.828Z"
- }
+ "socialPending": null
 }
