@@ -1,5 +1,5 @@
 {
- "since": "2026-12-07T11:01:05.509Z",
+ "since": "2026-12-07T15:19:02.097Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
@@ -679,14 +679,21 @@
   "havergal.on.ca": "2026-12-07",
   "healthwave.ie": "2026-12-07",
   "hayat.ba": "2026-12-07",
-  "hbs.edu": "2026-12-07"
+  "hbs.edu": "2026-12-07",
+  "democracyos.org": "2026-12-07",
+  "useboom.ai": "2026-12-07",
+  "portal.unimar.br": "2026-12-07"
  },
  "recent": [
+  "sec-hsts",
+  "sec-frame",
+  "a11y-labels",
   "ax-target-size",
-  "geo-crawlers",
-  "ax-aria-required-children",
-  "ax-aria-required-parent",
-  "sec-hsts"
+  "geo-crawlers"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2026-12-07",
+  "count": 3,
+  "at": "2026-12-07T16:22:15.866Z"
+ }
 }
