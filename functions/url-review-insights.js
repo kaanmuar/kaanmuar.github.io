@@ -12,6 +12,7 @@ const { mailAuthChecks, dmarcRepair, dmarcPolicy, dkimChecks, dkimState } = requ
 const blocklists = require('./url-review-blocklists');
 const exposedFiles = require('./url-review-exposed');
 const lookalikes = require('./url-review-lookalikes');
+const subdomains = require('./url-review-subdomains');
 const hackSigns = require('./url-review-hack-signs');
 const targeted = require('./url-review-targeted');
 const geoAgent = require('./url-review-geo-agent');
@@ -4389,6 +4390,7 @@ function analyze(input) {
 	blocklists.report(dnsInfo && dnsInfo.blocklists, add);
 	exposedFiles.checks(extras.exposed, add);
 	lookalikes.checks(extras.lookalikes, add, say);
+	subdomains.checks(extras.subdomains, add, say);
 	hackSigns.findings(extras.hackSigns, add);
 	targeted.addFindings(extras.targeted, add);
 	(input.alerts || [])

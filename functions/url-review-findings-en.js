@@ -1241,6 +1241,32 @@ const EN = {
 	'sec-lookalike.pass.title': 'No lookalike of your domain has a website or a mail server',
 	'sec-lookalike.pass.evidence':
 		'{n} misspellings, swapped letters, lookalike characters and other endings of {domain} were checked over DNS.',
+	'sec-subdomain.takeover.title_one': 'A subdomain of yours can be taken over',
+	'sec-subdomain.takeover.title_other': '{n} subdomains of yours can be taken over',
+	'sec-subdomain.dangling.title_one': 'A subdomain of yours points at a name that no longer exists',
+	'sec-subdomain.dangling.title_other': '{n} subdomains of yours point at names that no longer exist',
+	'sec-subdomain.row': '{name} → {target} ({notes})',
+	'sec-subdomain.note.free': 'the {provider} name is free for anyone to claim',
+	'sec-subdomain.note.unregistered': 'nobody holds the domain {domain}, so anyone can register it',
+	'sec-subdomain.note.unclaimed': '{provider} answers that nothing is set up there',
+	'sec-subdomain.note.gone': 'the name it points at no longer exists',
+	'sec-subdomain.takeover.evidence_one':
+		'{list}. Public certificate logs list {listed} names under {domain}; of the {checked} checked over DNS, {n} is an alias (CNAME) to an outside service that nobody holds there now. Whoever claims that name on the service can serve pages, set cookies and get certificates on your subdomain.',
+	'sec-subdomain.takeover.evidence_other':
+		'{list}. Public certificate logs list {listed} names under {domain}; of the {checked} checked over DNS, {n} are aliases (CNAME) to outside services that nobody holds there now. Whoever claims one of those names on the service can serve pages, set cookies and get certificates on your subdomain.',
+	'sec-subdomain.dangling.evidence_one':
+		'{list}. Of the {checked} subdomains of {domain} from public certificate logs checked over DNS, {n} is an alias (CNAME) to a name that no longer exists. It does nothing now, but it can be taken over if that name is ever registered or set up again.',
+	'sec-subdomain.dangling.evidence_other':
+		'{list}. Of the {checked} subdomains of {domain} from public certificate logs checked over DNS, {n} are aliases (CNAME) to names that no longer exist. They do nothing now, but they can be taken over if those names are ever registered or set up again.',
+	'sec-subdomain.takeover.fix':
+		'Remove the DNS record (CNAME) of each subdomain listed, or reclaim the service it points at by setting it up again with the same name under your own account. Do it now: anyone can claim it first. Then add "remove the DNS record" to your steps for shutting a service down.',
+	'sec-subdomain.dangling.fix':
+		'Remove the DNS record (CNAME) of each subdomain listed, or point it at a service you still use.',
+	'sec-subdomain.pass.title': 'No subdomain points at an outside service nobody holds',
+	'sec-subdomain.pass.evidence_one':
+		'{n} subdomain of {domain} from public certificate logs was checked over DNS for aliases to deleted or unclaimed services.',
+	'sec-subdomain.pass.evidence_other':
+		'{n} subdomains of {domain} from public certificate logs were checked over DNS for aliases to deleted or unclaimed services.',
 	'list.andSerial': ', and ',
 	'an.banner.none': 'No cookie banner appeared',
 	'an.banner.generic': 'A cookie banner was showing',
