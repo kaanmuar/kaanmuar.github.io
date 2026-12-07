@@ -31,6 +31,7 @@ const ownerProofs = require('./url-review-owner-proof');
 const exposedFiles = require('./url-review-exposed');
 const localProfile = require('./url-review-local');
 const mailAuth = require('./url-review-mail-auth');
+const tlsGrade = require('./url-review-tls-grade');
 const blocklists = require('./url-review-blocklists');
 const { registrable, registryDomain } = require('./url-review-suffix');
 const lookalikes = require('./url-review-lookalikes');
@@ -3080,6 +3081,7 @@ function inspect(html, headers, pageUrl) {
 		rawHeaders: {
 			permissions: clean(header(headers, 'permissions-policy') || header(headers, 'feature-policy'), 300),
 			poweredBy: clean(header(headers, 'x-powered-by'), 120),
+			altSvc: clean(header(headers, 'alt-svc'), 300),
 		},
 		headers: {
 			csp: header(headers, 'content-security-policy'),
@@ -5905,6 +5907,15 @@ async function gatherExtras(first, robotsText, robotsGroups, halt, note, lookups
 		55000,
 		geoCitation.trimGeoCitationPayload({ ok: false, error: 'timeout', citations: [] }, geoHost, '', undefined)
 	).catch(() => geoCitation.trimGeoCitationPayload({ ok: false, error: 'job failed', citations: [] }, geoHost, '', undefined));
+	// Live handshakes and DoH only where the caller wired live DNS (lookups.doh), as the lookalike check does.
+	const tlsGradeJob =
+		lookups && typeof lookups.doh === 'function'
+			? withTimeout(
+					tlsGrade.readTlsGrade(origin.hostname, { zone: registryDomain(origin.hostname), halt }),
+					15000,
+					null
+				).catch(() => null)
+			: Promise.resolve(null);
 	const catalogPath = '/.well-known/ai-catalog.json';
 	const homePath = pagePath(first.url);
 	const [
@@ -6191,6 +6202,7 @@ async function gatherExtras(first, robotsText, robotsGroups, halt, note, lookups
 		soft404,
 		httpRedirect,
 		tls,
+		tlsGrade: await tlsGradeJob,
 		dns: dnsInfo,
 		domain: domainInfo,
 		safeBrowsing: safeBrowsing && safeBrowsing.ok ? safeBrowsing : null,

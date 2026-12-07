@@ -23,11 +23,13 @@ const headOrder = require('./url-review-head-order');
 const linkText = require('./url-review-link-text');
 const focusOrder = require('./url-review-focus-order');
 const axtree = require('./url-review-axtree');
+const a11yGroups = require('./url-review-a11y-groups');
 const actMap = require('./url-review-act-map');
 const waterfall = require('./url-review-har');
 const pageGraph = require('./url-review-page-graph');
 const cyberPassive = require('./url-review-cyber-passive');
 const trustGrade = require('./url-review-trust-grade');
+const tlsGrade = require('./url-review-tls-grade');
 const confidence = require('./url-review-confidence');
 const consentProof = require('./qa-review-consent-proof');
 const contentGap = require('./url-review-content-gap');
@@ -1245,62 +1247,60 @@ function browserChecks(b, add, ctx) {
 	// Accessibility: axe-core on the rendered pages, and the phone width.
 	const axe = b.axe && b.axe.ran ? b.axe : null;
 	if (axe) {
-		const rules = new Map();
-		axe.pages.forEach((page) =>
-			(page.violations || []).forEach((rule) => {
-				const row = rules.get(rule.id) || {
-					id: rule.id,
-					impact: rule.impact,
-					help: rule.help,
-					helpUrl: rule.helpUrl,
-					nodes: 0,
-					pages: [],
-					targets: rule.targets || [],
-				};
-				row.nodes += rule.nodes;
-				if (row.pages.indexOf(page.path) === -1) row.pages.push(page.path);
-				const order = ['minor', 'moderate', 'serious', 'critical'];
-				if (order.indexOf(rule.impact) > order.indexOf(row.impact)) row.impact = rule.impact;
-				rules.set(rule.id, row);
-			})
-		);
-		const order = { critical: 4, serious: 3, moderate: 2, minor: 1 };
-		const list = [...rules.values()]
-			.sort((x, y) => order[y.impact] - order[x.impact] || y.nodes - x.nodes)
-			.slice(0, 10);
-		list.forEach((rule) => {
-			const raw = AXE_RAW[rule.id];
+		const groups = a11yGroups.groupAxePages(axe.pages);
+		const perRule = a11yGroups.countGroupsPerRule(groups);
+		const ruleIds = new Set(groups.map((row) => row.ruleId));
+		groups.slice(0, 10).forEach((group) => {
+			const raw = AXE_RAW[group.ruleId];
 			if (raw && ctx.findings.some((item) => item.key === raw && item.verdict !== 'pass')) return;
-			const [verdict, severity] = AXE_SEVERITY[rule.impact] || AXE_SEVERITY.minor;
+			const [verdict, severity] = AXE_SEVERITY[group.impact] || AXE_SEVERITY.minor;
+			const examples = group.samples.length
+				? group.samples
+				: group.selector
+					? [group.selector]
+					: group.name
+						? ['role ' + (group.role || 'node') + ' named “' + group.name + '”']
+						: [];
+			const locatorHint = group.selector
+				? ' matching ' + group.selector
+				: group.role || group.name
+					? ' matching role ' +
+						(group.role || 'node') +
+						(group.name ? ' named “' + group.name + '”' : '')
+					: '';
 			add(
 				'Accessibility',
 				verdict,
 				severity,
-				'ax-' + rule.id,
-				AXE_FIX.has(rule.id) ? say('ax-title.' + rule.id) : rule.help,
+				a11yGroups.findingKey(group.ruleId, group.locator, perRule.get(group.ruleId) || 1),
+				AXE_FIX.has(group.ruleId) ? say('ax-title.' + group.ruleId) : group.help,
 				say('ax.evidence', {
 					version: axe.version,
-					elements: say('a11y.elements', { n: rule.nodes }),
-					pages: some(rule.pages, 3),
-					example: rule.targets.length
-						? say('a11y.example', { list: { items: rule.targets.slice(0, 2), join: 'and' } })
+					elements: say('a11y.elements', { n: group.count }),
+					pages: some(group.pages, 3),
+					example: examples.length
+						? say('a11y.example', { list: { items: examples.slice(0, 2), join: 'and' } })
 						: '',
-					impact: say('ax.impact.' + rule.impact),
+					impact: say('ax.impact.' + group.impact),
+					locator: locatorHint,
 				}),
-				AXE_FIX.has(rule.id) ? say('ax-fix.' + rule.id) : say('ax.guide', { url: rule.helpUrl }),
+				AXE_FIX.has(group.ruleId) ? say('ax-fix.' + group.ruleId) : say('ax.guide', { url: group.helpUrl }),
 				Object.assign(
 					{
-						pages: rule.pages,
-						count: rule.nodes,
-						effort: rule.nodes > 20 ? 'hours' : 'minutes',
-						cases: AXE_CASES[rule.id] || [],
+						pages: group.pages,
+						count: group.count,
+						selector: group.selector,
+						samples: group.samples,
+						axeRule: group.ruleId,
+						effort: group.count > 20 ? 'hours' : 'minutes',
+						cases: AXE_CASES[group.ruleId] || [],
 					},
-					actMap.enrich(rule.id)
+					actMap.enrich(group.ruleId)
 				)
 			);
 		});
 		const checked = axe.pages.length;
-		if (!rules.has('color-contrast'))
+		if (!ruleIds.has('color-contrast'))
 			add(
 				'Accessibility',
 				'pass',
@@ -1311,7 +1311,7 @@ function browserChecks(b, add, ctx) {
 				'',
 				{ cases: ['A11Y-04'] }
 			);
-		if (!rules.size)
+		if (!ruleIds.size)
 			add(
 				'Accessibility',
 				'pass',
@@ -2176,6 +2176,9 @@ function analyze(input) {
 		};
 		if (extra.standards) finding.standards = extra.standards;
 		if (extra.standardTags) finding.standardTags = extra.standardTags;
+		if (extra.selector != null) finding.selector = extra.selector;
+		if (extra.samples && extra.samples.length) finding.samples = extra.samples.slice(0, 5);
+		if (extra.axeRule) finding.axeRule = extra.axeRule;
 		if (Object.keys(msg).length) finding.msg = msg;
 		findings.push(finding);
 	};
@@ -4213,6 +4216,7 @@ function analyze(input) {
 			{ effort: 'minutes' }
 		);
 	}
+	tlsGrade.tlsGradeFindings(extras.tlsGrade, { hsts: hdr.hsts, altSvc: (face.rawHeaders || {}).altSvc }, add);
 	const sec = extras.securityTxt || null;
 	trustGrade.securityTxtFindings(sec, add);
 	if (sec) {
@@ -5514,6 +5518,7 @@ function fixKit(ctx) {
 		helmet: trustGrade.helmetSnippet(headers.filter((row) => row.missing).map((row) => row.name)),
 		dns: dnsRecords,
 		mtaSts,
+		tlsConfig: tlsGrade.tlsConfigSnippet(ctx.extras.tlsGrade, hdr.hsts),
 		libraries: libraryUpgrades,
 		privacyNotice,
 		imprint,

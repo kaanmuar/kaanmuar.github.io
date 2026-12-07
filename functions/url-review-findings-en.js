@@ -938,6 +938,55 @@ const EN = {
 		'It sends its certificate without {name}. Browsers fetch the missing certificate themselves, but apps, API clients, payment and webhook callers, curl and many crawlers refuse the connection with "unable to verify the first certificate".',
 	'sec-tls-chain.fix':
 		'Install the full chain on the server: the site certificate followed by the intermediate bundle from the certificate authority.',
+	'sec-tls-protocol.pass.title': 'The server negotiates {protocol}',
+	'sec-tls-protocol.old.title': 'The server picks {protocol}, which browsers no longer accept',
+	'sec-tls-protocol.evidence': 'A browser-like handshake got {protocol} with {cipher}, key exchange {group}.{notes}',
+	'sec-tls-protocol.old.fix': 'Turn on TLS 1.2 and TLS 1.3 on the server or CDN, and turn off TLS 1.0 and 1.1.',
+	'sec-tls-protocol.pqUnknown':
+		' Post-quantum key exchange: unknown, because this reviewer\'s OpenSSL {openssl} cannot offer X25519MLKEM768.',
+	'sec-tls-protocol.h2': ' HTTP/2 is offered over ALPN.',
+	'sec-tls-protocol.h3': ' Alt-Svc advertises HTTP/3.',
+	'sec-tls-legacy.title': 'The server still accepts {list}',
+	'sec-tls-legacy.evidence':
+		'A handshake pinned to {list} completed. Browsers dropped these versions in 2020, PCI DSS forbids them, and scanners flag them.',
+	'sec-tls-legacy.fix':
+		'Set the minimum protocol to TLS 1.2: ssl_protocols TLSv1.2 TLSv1.3; in nginx, or Minimum TLS Version 1.2 at the CDN.',
+	'sec-tls-legacy.pass.title': 'TLS 1.0 and 1.1 are refused',
+	'sec-tls-legacy.pass.evidence': 'Handshakes pinned to TLS 1.0 and to TLS 1.1 were both turned down.',
+	'sec-tls-cipher.title': 'The server prefers an outdated cipher, {cipher}',
+	'sec-tls-cipher.evidence': 'A modern client offered strong suites and got this one: {list}.',
+	'sec-tls-cipher.reason.null': 'NULL encryption sends traffic in the clear',
+	'sec-tls-cipher.reason.export': 'EXPORT suites use keys short enough to break in minutes',
+	'sec-tls-cipher.reason.rc4': 'RC4 has known biases that leak plaintext',
+	'sec-tls-cipher.reason.des': 'DES and 3DES use 64-bit blocks open to the Sweet32 attack',
+	'sec-tls-cipher.reason.cbc': 'CBC mode, behind several padding-oracle attacks; AES-GCM and ChaCha20 replace it',
+	'sec-tls-cipher.reason.rsa':
+		'static RSA key exchange, so a stolen server key decrypts recorded traffic (no forward secrecy)',
+	'sec-tls-cipher.fix':
+		'Prefer ECDHE with AES-GCM or ChaCha20-Poly1305, and remove RC4, 3DES, NULL, EXPORT and static-RSA suites.',
+	'sec-tls-pq.pass.title': 'The key exchange is post-quantum hybrid ({group})',
+	'sec-tls-pq.title': 'The key exchange is not post-quantum yet',
+	'sec-tls-pq.evidence':
+		'The server picked {group} although the review offered X25519MLKEM768, as current Chrome, Firefox and Safari do. Traffic recorded today could be decrypted once quantum computers break {group}.',
+	'sec-tls-pq.fix':
+		'Turn on X25519MLKEM768: OpenSSL 3.5 or later with ssl_ecdh_curve X25519MLKEM768:X25519:prime256v1; in nginx, or a CDN that offers it.',
+	'sec-hsts-preload.pass.title': 'HSTS is ready for the browser preload list',
+	'sec-hsts-preload.title': 'HSTS asks for preload but does not qualify',
+	'sec-hsts-preload.evidence': 'The header says preload but lacks {list}, so hstspreload.org would refuse it.',
+	'sec-hsts-preload.missing.maxAge': 'a max-age of at least 31536000',
+	'sec-hsts-preload.missing.includeSubDomains': 'includeSubDomains',
+	'sec-hsts-preload.fix':
+		'Send Strict-Transport-Security: max-age=31536000; includeSubDomains; preload, check that every subdomain serves HTTPS, then submit the domain at hstspreload.org.',
+	'sec-dnssec.pass.title': 'DNSSEC signs {zone} and the chain validates',
+	'sec-dnssec.title': 'DNSSEC is off for {zone}',
+	'sec-dnssec.evidence':
+		'A validating resolver (1.1.1.1) answered for {zone} without the authenticated-data flag, so DNS answers for the site can be forged on the way.',
+	'sec-dnssec.fix': 'Turn on DNSSEC at your DNS host, then add the DS record it gives you at the registrar.',
+	'sec-dnssec.broken.title': 'DNSSEC is broken for {zone}',
+	'sec-dnssec.broken.evidence':
+		'1.1.1.1 answered SERVFAIL for {zone} with validation on, and answered once checking was turned off, so the DS record at the registrar does not match the zone keys. Visitors whose resolver validates cannot reach the site.',
+	'sec-dnssec.broken.fix':
+		'Publish the DNSKEY that matches the DS record at the registrar, or remove the stale DS record, then recheck at dnsviz.net.',
 	'sec-securitytxt.expired.title': 'security.txt has expired',
 	'sec-securitytxt.expired.evidence': 'Expires: {date}. Researchers may ignore an expired file.',
 	'sec-securitytxt.expired.fix': 'Update the Expires field.',
@@ -1449,7 +1498,7 @@ const EN = {
 	'a11y.renderedPages_other': '{n} rendered pages',
 	'a11y.example': ', for example {list}',
 	'a11y.on': 'On {pages}.',
-	'ax.evidence': 'axe-core {version} found {elements} on {pages}{example}. Impact: {impact}.',
+	'ax.evidence': 'axe-core {version} found {elements}{locator} on {pages}{example}. Impact: {impact}.',
 	'ax.impact.critical': 'critical',
 	'ax.impact.serious': 'serious',
 	'ax.impact.moderate': 'moderate',

@@ -19,18 +19,23 @@
 
 const CHANGES = [
 	{
-		date: '2026-12-06',
+		date: '2026-12-07',
 		items: [
 			{
-				face: 'sec',
-				t: 'Subdomains someone could take over',
-				d: 'A review now reads your subdomains from public certificate logs and checks their DNS. It flags any that still point at a deleted or unclaimed service, such as an old GitHub Pages site, Heroku app or S3 bucket, and says to remove the record or reclaim the service.',
+				face: 'tls',
+				t: 'TLS versions, ciphers and DNSSEC in the security check',
+				d: 'A review now says which TLS version and cipher the site picks, whether it still accepts TLS 1.0 or 1.1, whether its key exchange is post-quantum, whether HSTS is ready for preload and whether DNSSEC is on or broken, with server lines to fix it.',
 			},
 		],
 	},
 	{
 		date: '2026-12-05',
 		items: [
+			{
+				face: 'a11y',
+				t: 'Accessibility gaps grouped by selector',
+				d: 'When automated WCAG checks find many similar issues, the report now rolls them up by CSS selector (or by role and name when there is no selector). Each group shows how many elements match and a few examples, so remediation teams can ticket one fix at a time.',
+			},
 			{
 				face: 'summary',
 				t: 'Mute or defer a finding',

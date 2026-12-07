@@ -10,14 +10,14 @@ const SLOGAN = {
 			'Your site looks fine to you — the public URL often says something else. Drop a URL for a soft preview — no account needed.',
 	},
 	es: {
-		short: 'Te parece bien. La URL pública puede no.',
+		short: 'A ti te parece bien. La URL pública, quizá no.',
 		long: 'Tu sitio te parece bien — la URL pública suele decir otra cosa.',
 		endNote: 'Pega cualquier URL para una vista previa suave — sin cuenta.',
 		invite:
 			'Tu sitio te parece bien — la URL pública suele decir otra cosa. Pega una URL para una vista previa suave — sin cuenta.',
 	},
 	pt: {
-		short: 'Parece bem para você. A URL pública pode não.',
+		short: 'Para você parece bem. A URL pública, talvez não.',
 		long: 'Seu site parece bem para você — a URL pública costuma dizer outra coisa.',
 		endNote: 'Cole qualquer URL para uma prévia suave — sem conta.',
 		invite:
