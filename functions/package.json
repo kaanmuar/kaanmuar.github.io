@@ -14,10 +14,10 @@
 		"firebase-admin": "^14.5.1",
 		"firebase-functions": "^7.4.0",
 		"htmlparser2": "^12.0.0",
-		"imapflow": "^2.12.1",
-		"mailparser": "^3.14.5",
+		"imapflow": "^2.12.2",
+		"mailparser": "^3.15.2",
 		"puppeteer-core": "^25.18.1",
-		"satori": "^0.63.2",
+		"satori": "^0.64.3",
 		"web-push": "^4.0.0"
 	},
 	"overrides": {
