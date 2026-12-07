@@ -23030,25 +23030,28 @@
     "channel": "tiktok",
     "profile": "tiktok (qalaburlreview)",
     "id": "6b149a771c202fc1dc32431f",
-    "at": "2026-12-07T02:28:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-05T23:12:54.480Z"
+    "at": "2026-12-07T02:29:44.491Z",
+    "result": "sent",
+    "url": "https://tiktok.com/@qalaburlreview/video/7716382829520702772",
+    "checked": "2026-12-07T04:18:59.316Z"
    },
    {
     "channel": "x",
     "profile": "twitter (qalaburlreview)",
     "id": "6b149a786f7991d6c5f036d6",
-    "at": "2026-12-07T01:27:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-05T23:12:56.038Z"
+    "at": "2026-12-07T01:27:06.682Z",
+    "result": "sent",
+    "url": "https://x.com/2110079995007639552/status/2129749508846239759",
+    "checked": "2026-12-07T04:18:59.316Z"
    },
    {
     "channel": "youtube",
     "profile": "youtube (QA-lab URL Review)",
     "id": "6b149a778f3fff7d729abe27",
     "at": "2026-12-07T01:28:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-05T23:12:55.208Z"
+    "result": "failed",
+    "error": "YouTube has prevented this video from publishing due to the youtube account being suspended.",
+    "checked": "2026-12-07T04:18:59.316Z"
    }
   ],
   "auto-2026-12-05/02-u-freshconfort-com": [
@@ -25936,9 +25939,10 @@
     "channel": "tiktok",
     "profile": "tiktok (qalaburlreview)",
     "id": "6b0f1be97b49d47061888579",
-    "at": "2026-12-07T01:30:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-05T12:32:10.561Z"
+    "at": "2026-12-07T01:34:15.033Z",
+    "result": "sent",
+    "url": "https://tiktok.com/@qalaburlreview/video/7716367438639631617",
+    "checked": "2026-12-07T04:18:59.316Z"
    },
    {
     "channel": "x",
@@ -25971,10 +25975,10 @@
    {
     "channel": "tiktok",
     "profile": "tiktok (qalaburlreview)",
-    "id": "6b0f1beca411b89602e55394",
+    "id": "6b1633b6c54b0ff2c98385c1",
     "at": "2026-12-09T23:50:00.000Z",
     "result": "queued",
-    "checked": "2026-12-07T02:26:57.482Z"
+    "checked": "2026-12-07T04:19:00.273Z"
    },
    {
     "channel": "x",
@@ -26005,10 +26009,10 @@
    {
     "channel": "tiktok",
     "profile": "tiktok (qalaburlreview)",
-    "id": "6b0f1bef710f7c470f01e888",
+    "id": "6b1633b7c54b0ff2c9838615",
     "at": "2026-12-10T01:20:00.000Z",
     "result": "queued",
-    "checked": "2026-12-07T02:26:58.192Z"
+    "checked": "2026-12-07T04:19:02.948Z"
    },
    {
     "channel": "x",
@@ -26073,10 +26077,10 @@
    {
     "channel": "tiktok",
     "profile": "tiktok (qalaburlreview)",
-    "id": "6b0f1bf5a411b89602e55b38",
+    "id": "6b1633b9c706e62d562f55f3",
     "at": "2026-12-11T02:15:00.000Z",
     "result": "queued",
-    "checked": "2026-12-07T02:27:03.552Z"
+    "checked": "2026-12-07T04:19:04.370Z"
    },
    {
     "channel": "x",
@@ -26107,10 +26111,10 @@
    {
     "channel": "tiktok",
     "profile": "tiktok (qalaburlreview)",
-    "id": "6b0f1bf87b49d47061888bf1",
+    "id": "6b1633ba33eb5c4cdc705d6b",
     "at": "2026-12-11T23:45:00.000Z",
     "result": "queued",
-    "checked": "2026-12-07T02:27:07.711Z"
+    "checked": "2026-12-07T04:19:05.509Z"
    },
    {
     "channel": "x",
@@ -26141,10 +26145,10 @@
    {
     "channel": "tiktok",
     "profile": "tiktok (qalaburlreview)",
-    "id": "6b0f1bfa7b49d47061888cae",
+    "id": "6b1633bbe32eb2caf2136579",
     "at": "2026-12-12T01:45:00.000Z",
     "result": "queued",
-    "checked": "2026-12-07T02:27:09.122Z"
+    "checked": "2026-12-07T04:19:06.479Z"
    },
    {
     "channel": "x",
@@ -26175,10 +26179,10 @@
    {
     "channel": "tiktok",
     "profile": "tiktok (qalaburlreview)",
-    "id": "6b0f1bfdb1ec587c36806e3d",
+    "id": "6b1633bc214dac02093b4362",
     "at": "2026-12-12T23:00:00.000Z",
     "result": "queued",
-    "checked": "2026-12-07T02:27:13.481Z"
+    "checked": "2026-12-07T04:19:07.445Z"
    },
    {
     "channel": "x",
@@ -26209,10 +26213,10 @@
    {
     "channel": "tiktok",
     "profile": "tiktok (qalaburlreview)",
-    "id": "6b0f1c00710f7c470f01f4cc",
+    "id": "6b1633bd1a952c2c384c6dd5",
     "at": "2026-12-13T01:55:00.000Z",
     "result": "queued",
-    "checked": "2026-12-07T02:27:15.011Z"
+    "checked": "2026-12-07T04:19:08.416Z"
    },
    {
     "channel": "x",
