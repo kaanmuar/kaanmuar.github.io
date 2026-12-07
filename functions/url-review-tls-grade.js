@@ -10,9 +10,9 @@
    - DNSSEC: the zone's DNSKEY asked of 1.1.1.1 over DoH with DO set. AD means signed and validated; SERVFAIL that
      turns into an answer with CD set means the chain is broken.
    Post-quantum key exchange is only reported when OpenSSL could offer it (3.5 or later); on an older OpenSSL a
-   classical group says nothing about the server, so the state is "unknown". Anything that does not answer in time
-   is "skipped" or "unknown", never an error. Runs in Node (Cloud Functions), not in a Worker: request.cf there
-   describes the visitor, not the reviewed host. */
+   classical group says nothing about the server, so the state is "unknown" and findings say it was not checked
+   (#4794). Anything that does not answer in time is "skipped" or "unknown", never an error. Runs in Node
+   (Cloud Functions), not in a Worker: request.cf there describes the visitor, not the reviewed host. */
 
 const tls = require('tls');
 const net = require('net');
@@ -357,6 +357,16 @@ function tlsGradeFindings(grade, headers, add) {
 			say('sec-tls-pq.evidence', { group: g.pq.group }),
 			say('sec-tls-pq.fix'),
 			{ effort: 'hours' }
+		);
+	else if (g.pq && g.pq.state === 'unknown')
+		add(
+			'Security',
+			'person',
+			'info',
+			'sec-tls-pq',
+			say('sec-tls-pq.unknown.title'),
+			say('sec-tls-pq.unknown.evidence', { openssl: g.openssl || 'unknown' }),
+			''
 		);
 	const preload = hstsPreload(hdr.hsts);
 	if (preload && preload.ready)

@@ -979,7 +979,7 @@ const EN = {
 	'sec-tls-protocol.evidence': 'A browser-like handshake got {protocol} with {cipher}, key exchange {group}.{notes}',
 	'sec-tls-protocol.old.fix': 'Turn on TLS 1.2 and TLS 1.3 on the server or CDN, and turn off TLS 1.0 and 1.1.',
 	'sec-tls-protocol.pqUnknown':
-		' Post-quantum key exchange: unknown, because this reviewer\'s OpenSSL {openssl} cannot offer X25519MLKEM768.',
+		' Post-quantum key exchange was not checked: this reviewer\'s OpenSSL {openssl} cannot offer X25519MLKEM768, so a classical group here says nothing about the server.',
 	'sec-tls-protocol.h2': ' HTTP/2 is offered over ALPN.',
 	'sec-tls-protocol.h3': ' Alt-Svc advertises HTTP/3.',
 	'sec-tls-legacy.title': 'The server still accepts {list}',
@@ -1006,6 +1006,9 @@ const EN = {
 		'The server picked {group} although the review offered X25519MLKEM768, as current Chrome, Firefox and Safari do. Traffic recorded today could be decrypted once quantum computers break {group}.',
 	'sec-tls-pq.fix':
 		'Turn on X25519MLKEM768: OpenSSL 3.5 or later with ssl_ecdh_curve X25519MLKEM768:X25519:prime256v1; in nginx, or a CDN that offers it.',
+	'sec-tls-pq.unknown.title': 'Post-quantum key exchange was not checked on this run',
+	'sec-tls-pq.unknown.evidence':
+		'This reviewer\'s OpenSSL {openssl} cannot offer X25519MLKEM768. A classical key-exchange group does not mean the server lacks post-quantum support; we simply could not ask.',
 	'sec-hsts-preload.pass.title': 'HSTS is ready for the browser preload list',
 	'sec-hsts-preload.title': 'HSTS asks for preload but does not qualify',
 	'sec-hsts-preload.evidence': 'The header says preload but lacks {list}, so hstspreload.org would refuse it.',

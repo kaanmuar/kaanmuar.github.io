@@ -274,7 +274,7 @@ test.describe('findings, fix kit and trust grade (#1124)', () => {
 		dnssec: { zone: 'example.com', state: 'signed', keys: 2 },
 	};
 
-	test('a hardened site gets passes only, and says honestly that post-quantum is unknown', () => {
+	test('a hardened site gets passes, and says honestly that post-quantum was not checked (#4794)', () => {
 		const rows = collect(base, {
 			hsts: 'max-age=63072000; includeSubDomains; preload',
 			altSvc: 'h3=":443"; ma=86400',
@@ -284,6 +284,7 @@ test.describe('findings, fix kit and trust grade (#1124)', () => {
 			[
 				['sec-tls-protocol', 'pass'],
 				['sec-tls-legacy', 'pass'],
+				['sec-tls-pq', 'person'],
 				['sec-hsts-preload', 'pass'],
 				['sec-dnssec', 'pass'],
 			]
@@ -291,8 +292,10 @@ test.describe('findings, fix kit and trust grade (#1124)', () => {
 		assert.ok(rows.every((row) => row.area === 'Security'));
 		assert.equal(
 			english(rows[0].evidence),
-			"A browser-like handshake got TLS 1.3 with TLS_AES_128_GCM_SHA256, key exchange X25519. Post-quantum key exchange: unknown, because this reviewer's OpenSSL 3.0.15+quic cannot offer X25519MLKEM768. HTTP/2 is offered over ALPN. Alt-Svc advertises HTTP/3."
+			"A browser-like handshake got TLS 1.3 with TLS_AES_128_GCM_SHA256, key exchange X25519. Post-quantum key exchange was not checked: this reviewer's OpenSSL 3.0.15+quic cannot offer X25519MLKEM768, so a classical group here says nothing about the server. HTTP/2 is offered over ALPN. Alt-Svc advertises HTTP/3."
 		);
+		assert.equal(english(rows[2].title), 'Post-quantum key exchange was not checked on this run');
+		assert.match(english(rows[2].evidence), /could not ask/);
 		assert.equal(grade.tlsConfigSnippet(base, 'max-age=63072000; includeSubDomains; preload'), '');
 	});
 
@@ -353,7 +356,7 @@ test.describe('findings, fix kit and trust grade (#1124)', () => {
 		const ids = Object.keys(EN).filter((id) =>
 			/^sec-(tls-(protocol|legacy|cipher|pq)|hsts-preload|dnssec)[.]/.test(id)
 		);
-		assert.equal(ids.length, 38);
+		assert.equal(ids.length, 40);
 		const slots = (text) => (String(text).match(/\{\w+\}/g) || []).sort().join(',');
 		const old = Object.assign({}, base, {
 			protocol: 'TLSv1.1',
