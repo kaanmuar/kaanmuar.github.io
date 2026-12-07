@@ -6855,9 +6855,11 @@ async function reviewAccount(req, res, pathName) {
 		const mine = (
 			await db.collection(watchSchedule.COLLECTION).where('email', '==', signedIn.email).limit(50).get()
 		).docs.map((doc) => Object.assign({ id: doc.id }, doc.data()));
+		const accountSnap = await db.collection('url_review_accounts').doc(signedIn.email).get();
+		const accountRow = accountSnap.exists ? accountSnap.data() : null;
 		const list = () => ({
 			watches: mine.map(watchSchedule.publicWatch),
-			plan: watchSchedule.entitlement(mine, '', process.env),
+			plan: watchSchedule.entitlement(mine, '', process.env, accountRow),
 			cadences: watchSchedule.CADENCES,
 		});
 		if (pathName.endsWith('/account/watch')) {
@@ -6871,7 +6873,7 @@ async function reviewAccount(req, res, pathName) {
 		}
 		const existing = mine.find((row) => row.id === input.id) || null;
 		if (input.enabled) {
-			const plan = watchSchedule.entitlement(mine, input.host, process.env);
+			const plan = watchSchedule.entitlement(mine, input.host, process.env, accountRow);
 			if (!plan.ok) {
 				res.status(402).json({ error: plan.why, plan });
 				return;
@@ -6886,7 +6888,7 @@ async function reviewAccount(req, res, pathName) {
 		return;
 	}
 	if (pathName.endsWith('/account/watch/interest')) {
-		// Waitlist for bigger watch tiers (#4795): stores interest only, no billing.
+		// Waitlist for bigger watch tiers (#4795 / #4802): stores interest only, no billing; may mail a pilot offer.
 		const input = watchSchedule.cleanInterest(req.body, signedIn);
 		if (!input.ok) {
 			res.status(400).json({ error: input.error });
@@ -6894,8 +6896,30 @@ async function reviewAccount(req, res, pathName) {
 		}
 		const ref = db.collection(watchSchedule.INTEREST_COLLECTION).doc(input.id);
 		const prior = await ref.get();
-		await ref.set(watchSchedule.interestRow(prior.exists ? prior.data() : null, input, Date.now()), { merge: true });
-		res.status(200).json({ ok: true, requestedTier: input.requestedTier });
+		const row = watchSchedule.interestRow(prior.exists ? prior.data() : null, input, Date.now());
+		await ref.set(row, { merge: true });
+		let invited = false;
+		if (row.pilotStatus === 'waitlisted') {
+			try {
+				const gate = watchMailIdem.cronGate({ env: process.env, email: input.email });
+				if (gate.ok) {
+					const stopUrl = await stopLinkFor(input.email, 'en');
+					const mail = customerMail.watchPilotOfferMail({
+						email: input.email,
+						requestedTier: input.requestedTier,
+						requestedCap: input.requestedCap,
+						cadencePref: input.cadencePref,
+						stopUrl,
+					});
+					await sendAskerMail(input.email, mail, stopUrl, 'url-review-watch-pilot-offer');
+					await ref.set(watchSchedule.interestInvitedPatch(Date.now()), { merge: true });
+					invited = true;
+				}
+			} catch (error) {
+				console.error('Watch pilot offer mail failed:', error);
+			}
+		}
+		res.status(200).json({ ok: true, requestedTier: input.requestedTier, invited });
 		return;
 	}
 	if (pathName.endsWith('/account/branding') && req.method === 'POST') {
@@ -7586,6 +7610,7 @@ exports.reviewUrl = functions
 			['/desk/data', 'data'],
 			['/desk/pass', 'pass'],
 			['/desk/free', 'free'],
+			['/desk/watch-pilot', 'watch-pilot'],
 			['/desk/rerun', 'rerun'],
 			['/desk/unlist', 'unlist'],
 			['/desk/notice', 'notice'],
@@ -7955,6 +7980,60 @@ exports.reviewUrl = functions
 					});
 				}
 				res.status(200).json({ ok: true, email: key, on: !(req.body && req.body.on === false) });
+				return;
+			}
+			if (deskName === 'watch-pilot' && req.method === 'POST') {
+				// Concierge 30-day watch pilot (#4802): raises per-account cap; no Stripe.
+				const input = watchSchedule.cleanPilotActivate(req.body);
+				if (!input.ok) {
+					res.status(400).json({ error: input.error });
+					return;
+				}
+				const patch = watchSchedule.pilotActivatePatch(input, Date.now());
+				const accountRef = getFirestore().collection('url_review_accounts').doc(input.email);
+				const accountWrite = Object.assign({}, patch.account);
+				(patch.clear || []).forEach((key) => {
+					accountWrite[key] = FieldValue.delete();
+				});
+				accountWrite.watchPilotBy = operator;
+				accountWrite.watchPilotNote = String((req.body && req.body.note) || '')
+					.trim()
+					.slice(0, 120);
+				await accountRef.set(accountWrite, { merge: true });
+				const interestId = require('crypto')
+					.createHash('sha256')
+					.update(input.email)
+					.digest('hex')
+					.slice(0, 32);
+				await getFirestore()
+					.collection(watchSchedule.INTEREST_COLLECTION)
+					.doc(interestId)
+					.set(Object.assign({ email: input.email }, patch.interest), { merge: true });
+				if (input.on) {
+					try {
+						const gate = watchMailIdem.cronGate({ env: process.env, email: input.email });
+						if (gate.ok) {
+							const stopUrl = await stopLinkFor(input.email, 'en');
+							const mail = customerMail.watchPilotActiveMail({
+								email: input.email,
+								cap: input.watchSiteLimit,
+								cadenceAllow: input.cadenceAllow,
+								expiresAt: patch.expiresAt,
+								stopUrl,
+							});
+							await sendAskerMail(input.email, mail, stopUrl, 'url-review-watch-pilot-active');
+						}
+					} catch (error) {
+						console.error('Watch pilot active mail failed:', error);
+					}
+				}
+				res.status(200).json({
+					ok: true,
+					email: input.email,
+					on: input.on,
+					cap: input.on ? input.watchSiteLimit : watchSchedule.MAX_PER_OWNER,
+					expiresAt: patch.expiresAt || '',
+				});
 				return;
 			}
 			if (deskName === 'pass' && req.method === 'POST') {

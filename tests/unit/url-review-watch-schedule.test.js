@@ -121,11 +121,43 @@ test('the delta gate alerts on a real score drop, an area drop or a new failing 
 
 test('entitlement is a free MVP plan capped per owner, and flags pricing as TBD', () => {
 	const rows = [row({ id: '1', host: 'a.com' }), row({ id: '2', host: 'b.com' }), row({ id: '3', host: 'c.com' })];
-	assert.deepEqual(watch.entitlement([], 'a.com', {}), { ok: true, plan: 'mvp-free', cap: 3, priceTbd: true });
+	assert.deepEqual(watch.entitlement([], 'a.com', {}), {
+		ok: true,
+		plan: 'mvp-free',
+		cap: 3,
+		pilot: false,
+		pilotExpiresAt: '',
+		priceTbd: true,
+	});
 	assert.equal(watch.entitlement(rows, 'd.com', {}).ok, false);
 	assert.equal(watch.entitlement(rows, 'a.com', {}).ok, true, 'changing an existing watch is not a new one');
 	assert.equal(watch.entitlement(rows.map((r) => Object.assign(r, { enabled: false })), 'd.com', {}).ok, true);
 	assert.equal(watch.entitlement(rows, 'd.com', { WATCH_MAX_PER_OWNER: '5' }).ok, true);
+});
+
+test('concierge pilot raises the cap from the account doc until it expires (#4802)', () => {
+	const rows = [1, 2, 3, 4].map((n) => row({ id: 'w' + n, host: 'h' + n + '.com' }));
+	const active = {
+		watchPilot: true,
+		watchSiteLimit: 10,
+		watchPilotExpiresAt: iso(NOW + 7 * 24 * HOUR),
+	};
+	const plan = watch.entitlement(rows, 'new.com', {}, active, NOW);
+	assert.equal(plan.ok, true);
+	assert.equal(plan.plan, 'pilot');
+	assert.equal(plan.cap, 10);
+	assert.equal(plan.priceTbd, false);
+	assert.equal(watch.entitlement(rows, 'new.com', {}, { watchPilot: true, watchSiteLimit: 10, watchPilotExpiresAt: iso(NOW - HOUR) }, NOW).cap, 3);
+	const on = watch.cleanPilotActivate({ email: 'Owner@Example.com', watchSiteLimit: 12, cadenceAllow: 'daily', days: 30 });
+	assert.equal(on.ok, true);
+	assert.equal(on.email, 'owner@example.com');
+	const patch = watch.pilotActivatePatch(on, NOW);
+	assert.equal(patch.account.watchPilot, true);
+	assert.equal(patch.account.watchSiteLimit, 12);
+	assert.equal(patch.interest.pilotStatus, 'active_30d');
+	const off = watch.pilotActivatePatch(watch.cleanPilotActivate({ email: 'owner@example.com', on: false }), NOW);
+	assert.equal(off.account.watchPilot, false);
+	assert.ok(off.clear.includes('watchSiteLimit'));
 });
 
 test('upsert makes a new watch due at once, keeps the run history, and records an owner switch-off', () => {
@@ -335,11 +367,17 @@ test('waitlist interest: cap stays at three, tiers validate, no secrets stored (
 	assert.equal(ok.requestedTier, 'growth');
 	assert.equal(ok.requestedCap, 20);
 	const stored = watch.interestRow(null, ok, NOW);
+	assert.equal(stored.pilotStatus, 'waitlisted');
 	assert.deepEqual(Object.keys(stored).sort(), [
 		'alertPref',
 		'cadencePref',
 		'createdAt',
 		'email',
+		'notes',
+		'pilotExpiresAt',
+		'pilotInvitedAt',
+		'pilotStartedAt',
+		'pilotStatus',
 		'requestedCap',
 		'requestedTier',
 		'updatedAt',
@@ -347,6 +385,7 @@ test('waitlist interest: cap stays at three, tiers validate, no secrets stored (
 	const again = watch.interestRow(stored, ok, NOW + HOUR);
 	assert.equal(again.createdAt, stored.createdAt);
 	assert.equal(again.updatedAt, iso(NOW + HOUR));
+	assert.equal(watch.interestInvitedPatch(NOW).pilotStatus, 'invited');
 
 	assert.equal(watch.cleanInterest({ requestedTier: 'agency' }, owner).requestedCap, 0);
 	assert.equal(watch.cleanInterest({ requestedTier: 'starter' }, owner).cadencePref, 'weekly');
