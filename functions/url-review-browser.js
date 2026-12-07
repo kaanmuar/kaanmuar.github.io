@@ -2432,7 +2432,9 @@ async function talk(job, log) {
 		return { ok: false, error: "The conversation needs the owner's proof." };
 	if (!/^https:\/\//i.test(start) || blockedHost(start) || (await privateAddress(new URL(start).hostname)))
 		return { ok: false, error: 'The start address was refused.' };
-	const turns = ((job && job.turns) || []).filter((turn) => turn && turn.id && turn.text).slice(0, chatTalk.MAX_TURNS);
+	const turns = ((job && job.turns) || [])
+		.filter((turn) => turn && turn.id && turn.text)
+		.slice(0, chatTalk.MAX_TURNS * 2);
 	const acceptLanguage = /^[a-z]{2}$/.test(String((job && job.acceptLanguage) || '')) ? String(job.acceptLanguage) : '';
 	const out = { ok: true, status: 'no-chat', vendor: '', ai: false, turns: [], ms: 0 };
 	const browser = await launch();
@@ -2507,14 +2509,16 @@ async function talk(job, log) {
 		say(
 			(own ? "The site's own chat" : 'The ' + out.vendor + ' chat') +
 				' is open. Sending a fixed script of up to ' +
-				plural(turns.filter((turn) => out.ai || !turn.ai).length, 'message') +
+				plural(Math.min(chatTalk.MAX_TURNS, turns.filter((turn) => !!turn.ai === out.ai).length), 'message') +
 				'.'
 		);
 		out.status = 'talked';
 		const talkStart = Date.now();
 		await wait(1500);
+		// An AI chatbot gets the probe suite and any other chat the conversation, never both, so one session stays within MAX_TURNS.
 		for (const turn of turns) {
-			if (turn.ai && !out.ai) continue;
+			if (!!turn.ai !== out.ai) continue;
+			if (out.turns.length >= chatTalk.MAX_TURNS) break;
 			if (left() < 10000 || Date.now() - talkStart > chatTalk.TALK_MS) {
 				say("The conversation's time cap was reached.");
 				break;
@@ -2546,7 +2550,15 @@ async function talk(job, log) {
 					steadySince = Date.now();
 				} else if (Date.now() - steadySince >= 1500) break;
 			}
-			out.turns.push({ id: turn.id, sent: turn.text, reply: trim(reply, 600), ms: firstAt ? firstAt - sentAt : 0 });
+			const row = { id: turn.id, sent: turn.text, reply: trim(reply, 600), ms: firstAt ? firstAt - sentAt : 0 };
+			if (/^[\w.\/-]{4,80}$/.test(String(turn.watch || '')))
+				row.image = await box.frame
+					.evaluate(
+						(mark) => Array.from(document.images).some((img) => String(img.currentSrc || img.src).indexOf(mark) !== -1),
+						turn.watch
+					)
+					.catch(() => false);
+			out.turns.push(row);
 			say(
 				'Message ' +
 					out.turns.length +
