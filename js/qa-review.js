@@ -491,7 +491,7 @@
 	function paintScope() {
 		const copy = window.QAReviewReportCopy;
 		const pageSelect =
-			'<select id="pages" name="pages" class="scope-select" disabled aria-label="' +
+			'<select id="scope-pages" name="pages" class="scope-select" disabled aria-label="' +
 			esc(copy.t('scopePagesLabel')) +
 			'">' +
 			PAGE_CHOICES.map(
@@ -499,7 +499,7 @@
 			).join('') +
 			'</select>';
 		const depthSelect =
-			'<select id="depth" name="depth" class="scope-select" disabled aria-label="' +
+			'<select id="scope-depth" name="depth" class="scope-select" disabled aria-label="' +
 			esc(copy.t('scopeDepthLabel')) +
 			'">' +
 			DEPTH_CHOICES.map(
@@ -507,7 +507,7 @@
 			).join('') +
 			'</select>';
 		const langSelect =
-			'<select id="page-lang" name="pageLang" class="scope-select" disabled aria-label="' +
+			'<select id="scope-lang" name="pageLang" class="scope-select" disabled aria-label="' +
 			esc(copy.t('scopeLangLabel')) +
 			'">' +
 			PAGE_LANG_CHOICES.map((code) => {
@@ -1233,7 +1233,7 @@
 		}
 		if (code === 'redesign') {
 			const redesignHost = (document.getElementById('redesign-url') || { value: '' }).value.trim();
-			if (!redesignHost || /\s/.test(redesignHost))
+			if (redesignHost && /\s/.test(redesignHost))
 				errors.push({ field: 'redesignUrl', message: say('redesignUrlNeeded') });
 		}
 		if (code === 'own' && ownMailMismatch(email, host)) errors.push({ field: 'email', message: say('ownMailDomain') });

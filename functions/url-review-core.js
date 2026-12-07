@@ -658,7 +658,7 @@ function validateIntake(body) {
 		);
 	}
 	let redesignUrl = '';
-	if (known && known.id === 'redesign') {
+	if (known && known.id === 'redesign' && String(src.redesignUrl || '').trim()) {
 		try {
 			redesignUrl = preformatUrl(src.redesignUrl).toString();
 		} catch (error) {
