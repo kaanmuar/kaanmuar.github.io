@@ -1357,6 +1357,18 @@ async function runAxe(page, rules) {
 				async (tags, only) => {
 					const runOnly = only && only.length ? { type: 'rule', values: only } : { type: 'tag', values: tags };
 					const result = await window.axe.run(document, { runOnly, resultTypes: ['violations'] });
+					const nodeMeta = (node) => {
+						const html = String(node.html || '');
+						const attr = (name) => {
+							const match = html.match(new RegExp(name + '=["\']([^"\']*)', 'i'));
+							return match ? match[1].trim().slice(0, 80) : '';
+						};
+						return {
+							selector: String((node.target || []).join(' ')).trim().slice(0, 120),
+							role: attr('role'),
+							name: attr('aria-label') || attr('alt') || '',
+						};
+					};
 					return {
 						version: window.axe.version,
 						passes: (result.passes || []).length,
@@ -1366,7 +1378,8 @@ async function runAxe(page, rules) {
 							help: rule.help,
 							helpUrl: rule.helpUrl,
 							nodes: rule.nodes.length,
-							targets: rule.nodes.slice(0, 3).map((node) => String((node.target || []).join(' ')).slice(0, 120)),
+							hits: rule.nodes.map(nodeMeta),
+							targets: rule.nodes.slice(0, 3).map((node) => nodeMeta(node).selector),
 						})),
 					};
 				},

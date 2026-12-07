@@ -9,11 +9,14 @@ const { SLOGAN, uiEnd } = require('../seed-slogan');
 
 const KIND = 'problem_seed';
 const BATCH = 'problem-seeds-2026-12b';
+// Pinned so the hand-filled i18n.json keeps each clip in the language it was translated for.
+const LANG_OFFSET = 10;
 const CAMPAIGN = BATCH;
 const GUIDE = SITE + '/qa-review.html';
 const PROBLEM = { counter: 'Site problem', actionLabel: 'Worth a look' };
 const UI = uiEnd();
 const INVITE = SLOGAN.en.invite;
+const OWN_LINE = { en: INVITE };
 
 const SEEDS = [
 	{
@@ -104,7 +107,7 @@ const SEEDS = [
 		sku: 'email_dns',
 		title: ['Password resets land', '*in Promotions or spam.*'],
 		body:
-			'Transactional mail fails when the From domain, DKIM selector and DMARC policy disagree — often after a ESP change or a new subdomain for receipts. Users never see the reset; support tickets rise instead.',
+			'Transactional mail fails when the From domain, DKIM selector and DMARC policy disagree — often after an ESP change or a new subdomain for receipts. Users never see the reset; support tickets rise instead.',
 		more: 'Marketing can look fine while auth and invoice mail quietly fail alignment checks.',
 		check: [
 			['From domain', 'Matches the DKIM signing domain', 'risk'],
@@ -204,7 +207,7 @@ function captions(tip) {
 		telegram: [head, '', tip.body, '', INVITE, '', preview, '', tags('telegram')].join('\n'),
 		instagram: [head, '', tip.body, '', lead, '', lines.guideBio(tip), '', tags('instagram')].join('\n'),
 		facebook: [head, '', tip.body, '', lead, '', link('facebook', tip), '', tags('facebook')].join('\n'),
-		tiktok: head + ' ' + INVITE + ' ' + tags('tiktok'),
+		tiktok: head + ' ' + (SLOGAN[tip.lang] || SLOGAN.en).invite + ' ' + tags('tiktok'),
 		youtubeTitle: (head + ' #Shorts').slice(0, 100),
 		youtube: [tip.body, '', lead, '']
 			.concat(
@@ -226,7 +229,9 @@ module.exports = {
 	CATS,
 	KIND,
 	BATCH,
+	LANG_OFFSET,
 	UI,
+	OWN_LINE,
 	TIPS,
 	captions,
 	link,
