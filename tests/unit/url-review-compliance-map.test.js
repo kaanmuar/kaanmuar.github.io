@@ -201,3 +201,39 @@ test("the paid evidence PDF and its JSON manifest carry the control mapping", ()
   assert.equal(out.pack.controls.tool.version, "rev-42");
   assert.equal(out.pack.integrity.htmlSha256, evidencePdf.hashBytes(built.html));
 });
+
+test("variant filters the same map to one framework and keeps the disclaimer", () => {
+  const rec = record(ALL_PASS);
+  const count = (fw) => cmap.CONTROLS.filter((c) => c.framework === fw).length;
+  const all = cmap.pack(rec).pack;
+  assert.equal(all.variant, "all");
+  assert.equal(all.controls.length, cmap.CONTROLS.length);
+  const cases = { nis2: "NIS2", gdpr: "GDPR", pci: "PCI DSS 4.0.1", insurance: "Cyber insurance" };
+  Object.keys(cases).forEach((variant) => {
+    const packed = cmap.pack(rec, { variant }).pack;
+    assert.equal(packed.variant, variant);
+    assert.equal(packed.controls.length, count(cases[variant]));
+    assert.ok(packed.controls.every((c) => c.framework === cases[variant]));
+    assert.equal(packed.summary.evidenced + packed.summary.gap + packed.summary.not_checked, packed.controls.length);
+    assert.equal(packed.disclaimer, cmap.LABEL.en.disclaimer);
+    const out = cmap.html(packed);
+    assert.ok(out.includes('class="disclaimer"'));
+    assert.ok(out.includes(cmap.LABEL.en.title + " · "));
+  });
+  assert.equal(cmap.pack(rec, { variant: "bogus" }).pack.controls.length, cmap.CONTROLS.length);
+  assert.equal(cmap.pack(rec, { frameworks: ["NIS2", "GDPR"] }).pack.controls.length, count("NIS2") + count("GDPR"));
+  assert.ok(!cmap.html(all).includes(cmap.LABEL.en.title + " · "));
+});
+
+test("the evidence PDF and manifest take the variant", () => {
+  const rec = record([
+    { key: "sec-kev", area: "Security", verdict: "fail", severity: "critical", title: "KEV", evidence: "CVE" }
+  ]);
+  rec.report.targeted.kevHits = [{ cve: "CVE-2024-9999", software: "jquery", added: "2026-01-15" }];
+  const built = evidencePdf.page(rec, { variant: "nis2" });
+  assert.ok(built.html.includes("Control mapping for auditors and insurers · NIS2"));
+  assert.ok(!built.html.includes("<strong>PCI DSS 4.0.1</strong>"));
+  assert.ok(built.html.includes('class="disclaimer"'));
+  const out = evidencePdf.manifest(rec, { variant: "pci" });
+  assert.equal(out.pack.controls.variant, "pci");
+});

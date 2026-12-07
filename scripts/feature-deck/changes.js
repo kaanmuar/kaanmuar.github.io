@@ -22,6 +22,11 @@ const CHANGES = [
 		date: '2026-12-07',
 		items: [
 			{
+				face: 'export',
+				t: 'Evidence PDF for one framework',
+				d: 'The evidence download on a paid report now has a picker: NIS2, GDPR, PCI DSS, cyber insurance or all of them. The PDF and its JSON pack then list only that framework\'s controls. It still says it is not an audit or a statement of compliance.',
+			},
+			{
 				face: 'tls',
 				t: 'TLS versions, ciphers and DNSSEC in the security check',
 				d: 'A review now says which TLS version and cipher the site picks, whether it still accepts TLS 1.0 or 1.1, whether its key exchange is post-quantum, whether HSTS is ready for preload and whether DNSSEC is on or broken, with server lines to fix it.',

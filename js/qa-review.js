@@ -6193,7 +6193,10 @@
 		const prior = button.textContent;
 		button.textContent = busy;
 		try {
-			const data = await batchPost('/account/evidence/pdf', { id: current.report.id || current.id });
+			const data = await batchPost('/account/evidence/pdf', {
+				id: current.report.id || current.id,
+				variant: (document.getElementById('targeted-evidence-variant') || {}).value || 'all',
+			});
 			if (!data.pdf) {
 				setStatus(rc.t('evidencePdfFailed'), true);
 				return;
@@ -6373,7 +6376,12 @@
 				? QaReviewPlaybooks.reportHtml(attackKeys, rc.lang || 'en', esc)
 				: '';
 		const pdfBtn = attackSourceFindings(report).length
-			? '<p class="no-print targeted-pdf-row"><button type="button" class="btn btn-ghost" id="targeted-evidence-pdf">' +
+			? '<p class="no-print targeted-pdf-row"><label>' +
+				esc(rc.t('evidenceVariant')) +
+				' <select id="targeted-evidence-variant"><option value="all">' +
+				esc(rc.t('evidenceVariantAll')) +
+				'</option><option value="nis2">NIS2</option><option value="gdpr">GDPR</option>' +
+				'<option value="pci">PCI DSS</option><option value="insurance">Cyber insurance</option></select></label> <button type="button" class="btn btn-ghost" id="targeted-evidence-pdf">' +
 				esc(rc.t('evidencePdf')) +
 				'</button></p>'
 			: '';

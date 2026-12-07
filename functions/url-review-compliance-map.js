@@ -64,6 +64,9 @@ const GDPR = 'GDPR';
 const PCI = 'PCI DSS 4.0.1';
 const INS = 'Cyber insurance';
 
+// Evidence PDF views (#4796): one framework's rows from the same map. No variant means every control.
+const VARIANTS = { nis2: [NIS2], insurance: [INS], pci: [PCI], gdpr: [GDPR] };
+
 const CONTROLS = [
 	{ id: 'nis2-21-2-a', framework: NIS2, ref: 'Art. 21(2)(a)', families: ['offsite'] },
 	{ id: 'nis2-21-2-b', framework: NIS2, ref: 'Art. 21(2)(b)', families: ['disclosure', 'targeted'] },
@@ -634,6 +637,7 @@ const LABEL = {
 		colNot: 'What it does not show',
 		colFindings: 'Finding ids',
 		feeds: 'Feeds used',
+		view: 'View',
 		status: { evidenced: 'Evidenced', gap: 'Gap found', not_checked: 'Not checked' },
 		frameworks: { [INS]: 'Cyber insurance' },
 		disclaimer:
@@ -653,6 +657,7 @@ const LABEL = {
 		colNot: 'Qué no muestra',
 		colFindings: 'Ids de hallazgos',
 		feeds: 'Fuentes usadas',
+		view: 'Vista',
 		status: { evidenced: 'Evidenciado', gap: 'Brecha', not_checked: 'No comprobado' },
 		frameworks: { [INS]: 'Ciberseguro' },
 		disclaimer:
@@ -671,6 +676,7 @@ const LABEL = {
 		colNot: 'O que não mostra',
 		colFindings: 'Ids dos achados',
 		feeds: 'Fontes usadas',
+		view: 'Vista',
 		status: { evidenced: 'Evidenciado', gap: 'Lacuna', not_checked: 'Não verificado' },
 		frameworks: { [INS]: 'Seguro cibernético' },
 		disclaimer:
@@ -689,6 +695,7 @@ const LABEL = {
 		colNot: 'Was sie nicht zeigt',
 		colFindings: 'Befund-IDs',
 		feeds: 'Genutzte Quellen',
+		view: 'Ansicht',
 		status: { evidenced: 'Belegt', gap: 'Lücke', not_checked: 'Nicht geprüft' },
 		frameworks: { [INS]: 'Cyberversicherung' },
 		disclaimer:
@@ -708,6 +715,7 @@ const LABEL = {
 		colNot: 'Ce qu’elle ne montre pas',
 		colFindings: 'Ids des constats',
 		feeds: 'Sources utilisées',
+		view: 'Vue',
 		status: { evidenced: 'Constaté', gap: 'Écart', not_checked: 'Non vérifié' },
 		frameworks: { [INS]: 'Cyberassurance' },
 		disclaimer:
@@ -727,6 +735,7 @@ const LABEL = {
 		colNot: 'Cosa non mostra',
 		colFindings: 'Id dei rilievi',
 		feeds: 'Fonti usate',
+		view: 'Vista',
 		status: { evidenced: 'Comprovato', gap: 'Lacuna', not_checked: 'Non verificato' },
 		frameworks: { [INS]: 'Assicurazione cyber' },
 		disclaimer:
@@ -755,6 +764,13 @@ function statusLabel(lang, status) {
 
 function frameworkLabel(lang, framework) {
 	return label(lang, 'frameworks')[framework] || framework;
+}
+
+function variantOf(value) {
+	const key = String(value || '')
+		.trim()
+		.toLowerCase();
+	return VARIANTS[key] ? key : 'all';
 }
 
 function keyInFamily(key, family) {
@@ -882,7 +898,9 @@ function pack(record, opts) {
 	if (!paidReport(record)) return { ok: false, reason: 'The control mapping is only for a paid report.', pack: null };
 	const lang = langOf(options.lang || record.lang);
 	const report = record.report || {};
-	const rows = evaluate(record);
+	const variant = variantOf(options.variant);
+	const only = Array.isArray(options.frameworks) && options.frameworks.length ? options.frameworks : VARIANTS[variant];
+	const rows = evaluate(record).filter((row) => !only || only.indexOf(row.control.framework) !== -1);
 	const summary = { evidenced: 0, gap: 0, not_checked: 0 };
 	const feedsUsed = {};
 	const controls = rows.map((row) => {
@@ -916,6 +934,8 @@ function pack(record, opts) {
 			schema: SCHEMA,
 			mapVersion: MAP_VERSION,
 			lang,
+			variant,
+			frameworks: only ? only.slice() : null,
 			reviewedUrl: reviewedUrl(report),
 			host: String(report.host || ''),
 			reportId: id || null,
@@ -974,15 +994,18 @@ function html(packed, esc) {
 				'</td></tr>'
 		)
 		.join('');
+	const view = packed.frameworks ? packed.frameworks.map((f) => frameworkLabel(lang, f)).join(', ') : '';
 	const feeds = packed.feeds
 		.map((f) => e(f.name) + (f.checkedAt ? ' (' + e(stamp(f.checkedAt)) + ' UTC)' : ''))
 		.join(' · ');
 	return (
 		'<section class="cmap"><h2>' +
-		e(label(lang, 'title')) +
+		e(label(lang, 'title') + (view ? ' · ' + view : '')) +
 		'</h2><p class="checks">' +
 		e(label(lang, 'intro')) +
-		'</p><p class="meta"><strong>' +
+		'</p><p class="meta">' +
+		(view ? '<strong>' + e(label(lang, 'view')) + ':</strong> ' + e(view) + ' · ' : '') +
+		'<strong>' +
 		e(label(lang, 'reviewedUrl')) +
 		':</strong> ' +
 		e(packed.reviewedUrl) +
@@ -1020,6 +1043,7 @@ module.exports = {
 	SCHEMA,
 	LANGS,
 	STATUSES,
+	VARIANTS,
 	FAMILIES,
 	CONTROLS,
 	TOPIC,
@@ -1027,6 +1051,7 @@ module.exports = {
 	NOTE_COPY,
 	LABEL,
 	STYLE,
+	variantOf,
 	keyInFamily,
 	familyStatus,
 	controlStatus,

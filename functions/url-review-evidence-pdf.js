@@ -473,7 +473,7 @@ function page(record, options) {
 			(line) => (targetedBlock.attributions || []).indexOf(line) === -1
 		)
 	);
-	const controls = complianceMap.pack(record, { lang, toolVersion: toolVersion(opts) });
+	const controls = complianceMap.pack(record, { lang, variant: opts && opts.variant, toolVersion: toolVersion(opts) });
 	const tableRows = list
 		.map(
 			(row) =>
@@ -584,8 +584,8 @@ function manifest(record, opts) {
 		.slice(0, 32);
 	const targetedBlock = report.targeted && typeof report.targeted === 'object' ? report.targeted : null;
 	const deepBlock = record && record.deep && typeof record.deep === 'object' ? record.deep : null;
-	const built = page(record, { lang, toolVersion: options.toolVersion });
-	const controls = complianceMap.pack(record, { lang, toolVersion: toolVersion(options) });
+	const built = page(record, { lang, variant: options.variant, toolVersion: options.toolVersion });
+	const controls = complianceMap.pack(record, { lang, variant: options.variant, toolVersion: toolVersion(options) });
 	const htmlSha256 = hashBytes(built.html);
 	const pdfSha256 = options.pdfBytes ? hashBytes(options.pdfBytes) : '';
 	const findings = gate.rows.map((row) => ({
