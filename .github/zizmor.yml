@@ -1,5 +1,5 @@
 # #3833 baseline: existing workflow issues we are not pinning or rewriting in this ticket.
-# The zizmor job still runs with min-severity high; these rows quiet low-confidence noise only.
+# Since #4749 the zizmor job fails on any high-severity finding left after these rows; lower ones are annotations.
 
 rules:
   artipacked:
@@ -21,10 +21,12 @@ rules:
       - creative-intel.yml
       - domain-index.yml
   unpinned-uses:
-    ignore:
-      # Pin sweep tracked separately; Pages workflow uses @v tags today (#3833 baseline).
-      - pages.yml
-      - preflight-index.yml
+    # #4749: GitHub's own actions/* may stay on version tags (pages.yml, preflight-index.yml today); any other
+    # (third-party) action must be pinned to a full commit SHA, and the blocking zizmor gate fails otherwise.
+    config:
+      policies:
+        "actions/*": ref-pin
+        "*": hash-pin
   dangerous-triggers:
     ignore:
       # Intentional cross-workflow hooks; harden in a follow-up (#3833 baseline).

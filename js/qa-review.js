@@ -1897,19 +1897,70 @@
 		);
 	}
 
+	function domainFeedbackSets() {
+		return {
+			muted: new Set((current && current.mutedRules) || []),
+			wontFix: new Set((current && current.wontFixRules) || []),
+		};
+	}
+
+	function findingMuted(item) {
+		const key = item && item.key;
+		return !!(key && domainFeedbackSets().muted.has(key));
+	}
+
+	function feedbackBtn(type, label, on) {
+		return (
+			'<button type="button" class="btn btn-ghost' +
+			(on ? ' on' : '') +
+			'" data-feedback="' +
+			esc(type) +
+			'">' +
+			esc(label) +
+			'</button>'
+		);
+	}
+
 	function feedbackRow(item) {
 		if (item.verdict !== 'fail' && item.verdict !== 'risk') return '';
+		const sets = domainFeedbackSets();
+		const rule = item.key || '';
 		return (
 			'<p class="meta-line finding-feedback" data-rule="' +
-			esc(item.key || '') +
+			esc(rule) +
 			'"><span>' +
 			esc(rc.t('fbAsk')) +
-			'</span> <button type="button" class="btn btn-ghost" data-feedback="false_positive">' +
-			esc(rc.t('fbFalse')) +
-			'</button> <button type="button" class="btn btn-ghost" data-feedback="helpful">' +
-			esc(rc.t('fbHelpful')) +
-			'</button><span class="fb-msg" role="status"></span></p>'
+			'</span> ' +
+			feedbackBtn('false_positive', rc.t('fbFalse'), false) +
+			' ' +
+			feedbackBtn('helpful', rc.t('fbHelpful'), false) +
+			' ' +
+			feedbackBtn('wont_fix', rc.t('fbWontFix'), sets.wontFix.has(rule)) +
+			' ' +
+			feedbackBtn('mute', rc.t('fbMute'), sets.muted.has(rule)) +
+			'<span class="fb-msg" role="status"></span></p>'
 		);
+	}
+
+	function refreshFindingViews() {
+		if (!current || !current.report || !current.report.insights) return;
+		const open = fixListOpen(current.report.id);
+		const readable = current.paid || open;
+		paintFixQueue(current.report.insights);
+		paintFixFirst(current.report.insights, readable);
+		paintFindings(current.report.insights, readable);
+	}
+
+	function rememberDomainFeedback(ruleId, type) {
+		if (!current || !ruleId) return;
+		if (type === 'mute') {
+			current.mutedRules = current.mutedRules || [];
+			if (current.mutedRules.indexOf(ruleId) === -1) current.mutedRules.push(ruleId);
+		}
+		if (type === 'wont_fix') {
+			current.wontFixRules = current.wontFixRules || [];
+			if (current.wontFixRules.indexOf(ruleId) === -1) current.wontFixRules.push(ruleId);
+		}
 	}
 
 	async function sendFindingFeedback(button) {
@@ -1947,8 +1998,12 @@
 				node.classList.toggle('on', node === button);
 			});
 			msg.textContent = rc.t('fbThanks');
+			const ruleId = row.getAttribute('data-rule');
+			const feedbackType = button.getAttribute('data-feedback');
+			rememberDomainFeedback(ruleId, feedbackType);
+			if (feedbackType === 'mute') refreshFindingViews();
 			if (window.ProductEvents)
-				ProductEvents.findingFeedback(row.getAttribute('data-rule'), button.getAttribute('data-feedback'), {
+				ProductEvents.findingFeedback(ruleId, feedbackType, {
 					reportId: report.id,
 				});
 		} catch (error) {
@@ -4560,7 +4615,7 @@
 		if (!node || !ff) return;
 		const lang = String(document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
 		const words = ff.book(lang);
-		const findings = ins.findings || [];
+		const findings = (ins.findings || []).filter((item) => !findingMuted(item));
 		const top = ff.queue(findings);
 		if (!top.length) {
 			node.innerHTML = '<p class="muted">' + esc(rc.t('fixNone')) + '</p>';
@@ -4606,7 +4661,7 @@
 	}
 
 	function paintFixFirst(ins, paid) {
-		const top = (ins.findings || []).filter((item) => item.rank).slice(0, slotRoot ? undefined : 10);
+		const top = (ins.findings || []).filter((item) => item.rank && !findingMuted(item)).slice(0, slotRoot ? undefined : 10);
 		slot('fix-first').innerHTML = top.length
 			? '<p class="muted" data-note>' +
 				esc(rc.t('fixIntro')) +
@@ -6581,6 +6636,7 @@
 		};
 		const shown = all.filter(
 			(item) =>
+				!findingMuted(item) &&
 				(filter.area === 'All' || item.area === filter.area) &&
 				(filter.verdict === 'all' ||
 					(filter.verdict === 'open'
