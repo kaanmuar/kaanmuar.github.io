@@ -429,84 +429,46 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-06/feed/12-u-glajumedia-com.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
-      <title>guatemaladental.com: 60. The gap: HSTS.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-07/02-u-guatemaladental-com.html</link>
-      <guid isPermaLink="false">auto-2026-12-07/02-u-guatemaladental-com</guid>
+      <title>Complete Crawler List For AI User-Agents (Nov 2026) via @sejournal, @vahandev</title>
+      <link>https://carlosandmunoz.com/social/pick/complete-crawler-list-for-ai-user-agents-nov-2026-via-sejour.html</link>
+      <guid isPermaLink="false">pick/complete-crawler-list-for-ai-user-agents-nov-2026-via-sejour</guid>
       <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.
+      <category>Pick</category>
+      <category>SEO</category>
+      <description>Control AI visibility and server strain with a log-validated index of bots, complete with user-agent strings, official IP ranges, crawl rates, and allowlist/block best practices. The post Complete Crawler List For AI User-Agents (Nov 2026) appeared first on Search Engine Journal .
 
-Takeaway: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
+Via Search Engine Journal, by Vahan Petrosyan, 2026-12-01.
 
-One automated analysis of public pages on 7 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
-Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-guatemaladental-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #CyberSecurity #SoftwareTesting #QA #HSTS #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/02-u-guatemaladental-com.jpg" length="236402" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/02-u-guatemaladental-com.jpg" medium="image" type="image/jpeg"/>
+https://www.searchenginejournal.com/complete-crawler-list-for-ai-user-agents-nov-2026/588766/</description>
+      <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2025/11/ai-crawler-152.jpg" medium="image"/>
     </item>
     <item>
-      <title>guernseysports.com: 59. The gap: alt text.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-07/03-u-guernseysports-com.html</link>
-      <guid isPermaLink="false">auto-2026-12-07/03-u-guernseysports-com</guid>
+      <title>Digital PR Is Not Link Building – 6 Habits To Drop</title>
+      <link>https://carlosandmunoz.com/social/pick/digital-pr-is-not-link-building-6-habits-to-drop.html</link>
+      <guid isPermaLink="false">pick/digital-pr-is-not-link-building-6-habits-to-drop</guid>
       <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and model-training crawlers are blocked by choice. But 437 images have no alt attribute.
+      <category>Pick</category>
+      <category>SEO</category>
+      <description>Earn stronger digital PR coverage by replacing link-building habits with relevant pitches, timely stories, and goals that go beyond backlink counts. The post Digital PR Is Not Link Building – 6 Habits To Drop appeared first on Search Engine Journal .
 
-Takeaway: Describe what each image shows in its alt attribute, and use alt=&quot;&quot; on purely decorative ones.
+Via Search Engine Journal, by Vince Nero, 2026-12-01.
 
-One automated analysis of public pages on 7 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.
-The full report: https://carlosandmunoz.com/qa-review.html?live=u-guernseysports-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #OpenSource #Programming #QA #A11y #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/03-u-guernseysports-com.jpg" length="234926" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/03-u-guernseysports-com.jpg" medium="image" type="image/jpeg"/>
+https://www.searchenginejournal.com/digital-pr-is-not-link-building-6-habits-to-drop/596210/</description>
+      <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2026/11/customer-reviews-featured-596210-1600x840-1.webp" medium="image"/>
     </item>
     <item>
-      <title>gurk-elektrobau.de: 77. The gap: text contrast.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-07/05-u-gurk-elektrobau-de.html</link>
-      <guid isPermaLink="false">auto-2026-12-07/05-u-gurk-elektrobau-de</guid>
+      <title>Negative Search Result Removal: DIY, Lawyer, Or Reputation Firm? via @sejournal, @EraseDotCom</title>
+      <link>https://carlosandmunoz.com/social/pick/negative-search-result-removal-diy-lawyer-or-reputation-firm.html</link>
+      <guid isPermaLink="false">pick/negative-search-result-removal-diy-lawyer-or-reputation-firm</guid>
       <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But elements must meet minimum color contrast ratio thresholds.
+      <category>Pick</category>
+      <category>SEO</category>
+      <description>A client just sent you a link they want gone. Here's when to handle it yourself, when to call a lawyer, and more. The post Negative Search Result Removal: DIY, Lawyer, Or Reputation Firm? appeared first on Search Engine Journal .
 
-Apply this: Keep body text at a 4.5:1 contrast ratio or more against its background.
+Via Search Engine Journal, by Nicholas Lonski, 2026-12-01.
 
-One automated analysis of public pages on 7 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
-Full report: https://carlosandmunoz.com/qa-review.html?live=u-gurk-elektrobau-de
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #DevOps #SRE #QA #Contrast #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/05-u-gurk-elektrobau-de.jpg" length="240745" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/05-u-gurk-elektrobau-de.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>halfords.com: 52. The gap: form labels.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-07/11-u-halfords-com.html</link>
-      <guid isPermaLink="false">auto-2026-12-07/11-u-halfords-com</guid>
-      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 36 form controls have no label.
-
-Takeaway: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.
-
-One automated analysis of public pages on 7 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
-Report: https://carlosandmunoz.com/qa-review.html?live=u-halfords-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #SRE #Automation #QA #Forms #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/11-u-halfords-com.jpg" length="235715" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/11-u-halfords-com.jpg" medium="image" type="image/jpeg"/>
+https://www.searchenginejournal.com/remove-negative-search-results-erase-spa/594582/</description>
+      <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2026/10/featured-image-1-1-776.png" medium="image"/>
     </item>
     <item>
       <title>Traffic is flat and conversions slipped.</title>
@@ -923,80 +885,74 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-05/feed/07-u-friocaf-cl.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
-      <title>Lonely Planet's home is 1.8 MB of HTML.</title>
-      <link>https://carlosandmunoz.com/social/runs-100/31-lonelyplanet.html</link>
-      <guid isPermaLink="false">runs-100/31-lonelyplanet</guid>
+      <title>An accessible monthly/yearly pricing toggle in Next.js 16: native radios, useId, and 5 traps I tested</title>
+      <link>https://carlosandmunoz.com/social/pick/an-accessible-monthly-yearly-pricing-toggle-in-next-js-16-na.html</link>
+      <guid isPermaLink="false">pick/an-accessible-monthly-yearly-pricing-toggle-in-next-js-16-na</guid>
       <pubDate>Sun, 06 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Worldwide</category>
-      <description>robots.txt blocks GPTBot from training but lets answer crawlers in, and sitemaps are listed. But every page analyzed ships over 500 KB of HTML, and the home page is 1.8 MB before compression, ahead of any image.
+      <category>Pick</category>
+      <category>Accessibility</category>
+      <description>A pricing toggle that works with Tab and arrow keys, tested on Next.js 16.5: hidden inputs, invisible focus, shared names, and a useSearchParams build error.
 
-The lesson for every team: Move bulky inline data out of the HTML and load it when needed. Smaller documents parse and paint sooner.
+Via DEV, by Nando Septian Husni, 2026-12-06.
 
-One automated analysis of public pages on 19 Oct 2026. A starting point, not a verdict.
-How the review works, step by step: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=lonelyplanet
-
-#WebPerformance #PageWeight #Travel #QA #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/31-lonelyplanet.jpg" length="249208" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/31-lonelyplanet.jpg" medium="image" type="image/jpeg"/>
+https://dev.to/nandot12/an-accessible-monthlyyearly-pricing-toggle-in-nextjs-16-native-radios-useid-and-5-traps-i-132m</description>
+      <media:content url="https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fpublic-files.gumroad.com%2Fekvt2hnoqu3jxwbhshz5h41cclvj" medium="image"/>
     </item>
     <item>
-      <title>IKEA's home page is 1.9 MB of HTML.</title>
-      <link>https://carlosandmunoz.com/social/runs-100/32-ikea.html</link>
-      <guid isPermaLink="false">runs-100/32-ikea</guid>
+      <title>Breadcrumbs Component Leveraging Aria</title>
+      <link>https://carlosandmunoz.com/social/pick/breadcrumbs-component-leveraging-aria.html</link>
+      <guid isPermaLink="false">pick/breadcrumbs-component-leveraging-aria</guid>
       <pubDate>Sun, 06 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Worldwide</category>
-      <description>security.txt, HSTS, nosniff, a sitemap, and robots.txt open to AI answer crawlers at the root. But all 19 pages analyzed ship more than 500 KB of HTML, and the US home page is 1.9 MB before compression.
+      <category>Pick</category>
+      <category>Accessibility</category>
+      <description>First, a brief timeline leading up to WAI-ARIA (Web Accessibility Initiative - Accessible Rich...
 
-The lesson for every team: Measure HTML weight in CI with a budget. Inline state and repeated markup are the usual culprits.
+Via DEV, by David Day, 2026-12-04.
 
-One automated analysis of public pages on 19 Oct 2026. A starting point, not a verdict.
-How the review works, step by step: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=ikea
-
-#WebPerformance #PageWeight #Ecommerce #QA #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/32-ikea.jpg" length="247584" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/32-ikea.jpg" medium="image" type="image/jpeg"/>
+https://dev.to/dday9/breadcrumbs-component-leveraging-aria-2ffp</description>
+      <media:content url="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fo39o3jyf249gxjfdr91v.png" medium="image"/>
     </item>
     <item>
-      <title>ag.gov.tt: 47. The gap: AI crawler access.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-18/17-u-ag-gov-tt.html</link>
-      <guid isPermaLink="false">auto-2026-11-18/17-u-ag-gov-tt</guid>
-      <pubDate>Sat, 05 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and model-training crawlers are blocked by choice. But 1 AI answer or search crawler is blocked.
+      <title>CVE-2026-144353: filelock: ReadWriteLock can delete a private file from a leftover SQLite journal</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-144353-filelock-readwritelock-can-delete-a-private-.html</link>
+      <guid isPermaLink="false">pick/cve-2026-144353-filelock-readwritelock-can-delete-a-private-</guid>
+      <pubDate>Sun, 06 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>## Impact A `ReadWriteLock` database can retain an untrusted SQLite journal after its directory changes from shared to private. Opening the database can delete an unrelated file that the locking account has permission to read and remove. Changing directory permissions does not remove existing journals. ## Affected versions and fix The confirmed affected version is 4.2.12. Upgrade to filelock…
 
-The lesson for every team: Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training crawlers.
+Via GitHub Advisories, by GitHub Advisory, 2026-12-04. Credit: GitHub Advisory Database (CC BY 4.0).
 
-One automated analysis of public pages on 18 Nov 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
-Read the complete report: https://carlosandmunoz.com/qa-review.html?live=u-ag-gov-tt
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#GEO #Automation #SEO #QA #AISearch #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-18/feed/17-u-ag-gov-tt.jpg" length="235398" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-18/feed/17-u-ag-gov-tt.jpg" medium="image" type="image/jpeg"/>
+https://github.com/advisories/GHSA-hjx8-83j4-9x3q</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
     </item>
     <item>
-      <title>allo-electricien.be: 82. The gap: framing.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-19/16-u-allo-electricien-be.html</link>
-      <guid isPermaLink="false">auto-2026-11-19/16-u-allo-electricien-be</guid>
-      <pubDate>Sat, 05 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But other sites can frame the page.
+      <title>CVE-2026-144383: filelock: Failed async release can unlock under a later holder</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-144383-filelock-failed-async-release-can-unlock-und.html</link>
+      <guid isPermaLink="false">pick/cve-2026-144383-filelock-failed-async-release-can-unlock-und</guid>
+      <pubDate>Sun, 06 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>## Impact An async lock can lose mutual exclusion after executor submission raises during release. A thread pool may already have queued the release. If the application reuses the same lock instance, that release can run during a later hold and allow another process to enter. On Linux, a local account sharing the application’s process and thread quota could trigger the submission failure. ##…
 
-Apply this: Send frame-ancestors 'self' in the CSP, or X-Frame-Options: SAMEORIGIN, so other sites cannot frame your pages.
+Via GitHub Advisories, by GitHub Advisory, 2026-12-04. Credit: GitHub Advisory Database (CC BY 4.0).
 
-One automated analysis of public pages on 19 Nov 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
-The full report: https://carlosandmunoz.com/qa-review.html?live=u-allo-electricien-be
+https://github.com/advisories/GHSA-8gxc-gmm5-cjc4</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
+      <title>CVE-2026-144385: filelock: ReadWriteLock write holds overlap after WAL header race</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-144385-filelock-readwritelock-write-holds-overlap-a.html</link>
+      <guid isPermaLink="false">pick/cve-2026-144385-filelock-readwritelock-write-holds-overlap-a</guid>
+      <pubDate>Sun, 06 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>## Impact Two `ReadWriteLock` callers can both enter write critical sections if another account can modify their shared SQLite lock database. The overlap can occur when the database changes to write-ahead logging (WAL) while acquisition is waiting. ## Affected versions and fix The confirmed affected version is 4.2.12. Upgrade to filelock `4.3.0` or later. After beginning the transaction, the…
 
-Review your own site: https://carlosandmunoz.com/qa-review.html
+Via GitHub Advisories, by GitHub Advisory, 2026-12-04. Credit: GitHub Advisory Database (CC BY 4.0).
 
-#WebSecurity #DevOps #SoftwareTesting #QA #Clickjacking #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/16-u-allo-electricien-be.jpg" length="239888" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/16-u-allo-electricien-be.jpg" medium="image" type="image/jpeg"/>
+https://github.com/advisories/GHSA-vggp-mrgc-7g8j</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
     </item>
   </channel>
 </rss>

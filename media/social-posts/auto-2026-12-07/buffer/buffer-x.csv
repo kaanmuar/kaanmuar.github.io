@@ -1,64 +1,63 @@
 Text,Image URL,Tags,Posting Time
-"guampdn.com: 53. The gap: AI crawler access.
-
-Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only…
-
-carlosandmunoz.com/qa-review?live=u-guampdn-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-guampdn-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/01-u-guampdn-com.jpg","","2026-12-08 08:35"
-"guatemaladental.com: 60. The gap: HSTS.
-
-Send Strict-Transport-Security with a max-age of at least a year, so browsers never…
-
-carlosandmunoz.com/qa-review?live=u-guatemaladental-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-guatemaladental-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/02-u-guatemaladental-com.jpg","","2026-12-09 13:25"
-"guernseysports.com: 59. The gap: alt text.
-
-Describe what each image shows in its alt attribute, and use alt="""" on purely…
-
-carlosandmunoz.com/qa-review?live=u-guernseysports-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-guernseysports-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/03-u-guernseysports-com.jpg","","2026-12-10 11:35"
-"guerrastribales.es: 69. The gap: form labels.
+"Scored 55 of 100. The gap: form labels.
 
 Give every input a visible label tied to it with for and id. Screen readers…
 
-carlosandmunoz.com/qa-review?live=u-guerrastribales-es&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-guerrastribales-es","https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/04-u-guerrastribales-es.jpg","","2026-12-11 09:50"
-"gurk-elektrobau.de: 77. The gap: text contrast.
+carlosandmunoz.com/qa-review?live=u-harcourtdentalclinic-ie&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-harcourtdentalclinic-ie","https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/01-u-harcourtdentalclinic-ie.jpg","","2026-12-08 08:35"
+"Scored 57 of 100. The gap: HSTS.
 
-Keep body text at a 4.5:1 contrast ratio or more against its background.
+Send Strict-Transport-Security with a max-age of at least a year, so…
 
-carlosandmunoz.com/qa-review?live=u-gurk-elektrobau-de&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-gurk-elektrobau-de
-#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/05-u-gurk-elektrobau-de.jpg","","2026-12-12 16:55"
-"guyer.ch: 63. The gap: button names.
+carlosandmunoz.com/qa-review?live=u-harleystreetdentalstudio-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-harleystreetdentalstudio-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/02-u-harleystreetdentalstudio-com.jpg","","2026-12-09 13:25"
+"hartak.am: 68. The gap: framing.
 
-Give every button text or an aria-label, so a screen reader can announce it.
+Send frame-ancestors 'self' in the CSP, or X-Frame-Options: SAMEORIGIN, so other sites cannot frame your pages.
 
-https://carlosandmunoz.com/qa-review.html?live=u-guyer-ch&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-guyer-ch
-#Accessibility #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/06-u-guyer-ch.jpg","","2026-12-13 16:05"
-"hachette.com.au: 51. The gap: form labels.
+carlosandmunoz.com/qa-review?live=u-hartak-am&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-hartak-am","https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/03-u-hartak-am.jpg","","2026-12-10 11:35"
+"hartvannederland.nl: 59. The gap: ARIA roles.
+
+Use native HTML elements first. When you use ARIA roles, nest them the way the…
+
+carlosandmunoz.com/qa-review?live=u-hartvannederland-nl&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-hartvannederland-nl","https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/04-u-hartvannederland-nl.jpg","","2026-12-11 09:50"
+"haskovo.net: 57. The gap: the sitemap host.
+
+Serve sitemap.xml from the same host as the pages it lists, and name it in robots.txt.
+
+carlosandmunoz.com/qa-review?live=u-haskovo-net&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-haskovo-net
+#SEO #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/05-u-haskovo-net.jpg","","2026-12-12 16:55"
+"hassconsult.com: 59. The gap: form labels.
 
 Give every input a visible label tied to it with for and id. Screen readers announce it…
 
-carlosandmunoz.com/qa-review?live=u-hachette-com-au&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-hachette-com-au","https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/07-u-hachette-com-au.jpg","","2026-12-14 15:30"
-"haciendoviajes.com.ar: 19. The gap: HSTS.
-
-Send Strict-Transport-Security with a max-age of at least a year, so browsers…
-
-carlosandmunoz.com/qa-review?live=u-haciendoviajes-com-ar&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-haciendoviajes-com-ar","https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/08-u-haciendoviajes-com-ar.jpg","","2026-12-15 11:15"
-"halloweencostumes.com: 72. The gap: the sitemap host.
-
-Serve sitemap.xml from the same host as the pages it lists, and…
-
-carlosandmunoz.com/qa-review?live=u-halloweencostumes-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-halloweencostumes-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/09-u-halloweencostumes-com.jpg","","2026-12-16 14:10"
-"hadawebshop.hu: 45. The gap: text contrast.
+carlosandmunoz.com/qa-review?live=u-hassconsult-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-hassconsult-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/06-u-hassconsult-com.jpg","","2026-12-13 16:05"
+"Scored 73 of 100. The gap: text contrast.
 
 Keep body text at a 4.5:1 contrast ratio or more against its background.
 
-https://carlosandmunoz.com/qa-review.html?live=u-hadawebshop-hu&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-hadawebshop-hu
-#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/10-u-hadawebshop-hu.jpg","","2026-12-17 14:25"
-"halfords.com: 52. The gap: form labels.
+carlosandmunoz.com/qa-review?live=u-hauptstadt-elektriker-de&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-hauptstadt-elektriker-de","https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/07-u-hauptstadt-elektriker-de.jpg","","2026-12-14 15:30"
+"hauptstadtklima.de: 56. The gap: HSTS.
 
-Give every input a visible label tied to it with for and id. Screen readers announce it, and the…
+Send Strict-Transport-Security with a max-age of at least a year, so browsers never try…
 
-carlosandmunoz.com/qa-review?live=u-halfords-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-halfords-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/11-u-halfords-com.jpg","","2026-12-18 16:10"
-"handypayhaiti.com: 59. The gap: AI crawler access.
+carlosandmunoz.com/qa-review?live=u-hauptstadtklima-de&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-hauptstadtklima-de","https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/08-u-hauptstadtklima-de.jpg","","2026-12-15 11:15"
+"havergal.on.ca: 56. The gap: ARIA roles.
 
-Decide per bot in robots.txt: allow the answer engines you want to be cited…
+Use native HTML elements first. When you use ARIA roles, nest them the way the role requires.
 
-carlosandmunoz.com/qa-review?live=u-handypayhaiti-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-handypayhaiti-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/12-u-handypayhaiti-com.jpg","","2026-12-19 13:00"
+carlosandmunoz.com/qa-review?live=u-havergal-on-ca&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-havergal-on-ca","https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/09-u-havergal-on-ca.jpg","","2026-12-16 14:10"
+"healthwave.ie: 74. The gap: ARIA roles.
+
+Use native HTML elements first. When you use ARIA roles, nest them the way the role requires.
+
+carlosandmunoz.com/qa-review?live=u-healthwave-ie&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-healthwave-ie","https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/10-u-healthwave-ie.jpg","","2026-12-17 14:25"
+"hayat.ba: 51. The gap: AI crawler access.
+
+Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training…
+
+carlosandmunoz.com/qa-review?live=u-hayat-ba&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-hayat-ba","https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/11-u-hayat-ba.jpg","","2026-12-18 16:10"
+"hbs.edu: 63. The gap: tap targets.
+
+Make every link and button at least 24 by 24 px, with space between them.
+
+https://carlosandmunoz.com/qa-review.html?live=u-hbs-edu&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-hbs-edu
+#Accessibility #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/12-u-hbs-edu.jpg","","2026-12-19 13:00"
