@@ -937,6 +937,23 @@ const EN = {
 	'sec-sri-gaps.issue.styles': 'stylesheets from {list} have no integrity hash',
 	'sec-sri-gaps.fix':
 		'Add integrity="sha384-…" and crossorigin="anonymous" to fixed-version third-party files, or host them yourself.',
+	'sec-payment-scripts.title_one': '{n} third-party script on payment pages has no integrity hash or CSP limit',
+	'sec-payment-scripts.title_other': '{n} third-party scripts on payment pages have no integrity hash or CSP limit',
+	'sec-payment-scripts.skim.title_one': '{n} unknown script host on a payment page whose own code reads form fields',
+	'sec-payment-scripts.skim.title_other': '{n} unknown script hosts on a payment page whose own code reads form fields',
+	'sec-payment-scripts.pass.title': 'Third-party scripts on the payment pages are pinned or limited by CSP',
+	'sec-payment-scripts.none.title': 'The payment pages read load no third-party scripts',
+	'sec-payment-scripts.evidence':
+		'Payment pages read: {pages}. Third-party scripts: {scripts} from {hosts} hosts ({list}). Without an integrity hash: {noSri}. Not limited by CSP script-src: {open}. From hosts outside the known payment and analytics list: {unknown}. Skimming indicators: {skim}.',
+	'sec-payment-scripts.evidenceNone': 'Payment pages read: {pages}. They load no third-party scripts.',
+	'sec-payment-scripts.skim':
+		'Hosts outside the known list on a page whose inline code reads form fields: {list}. This is a sign to check by hand, not proof of skimming.',
+	'sec-payment-scripts.unseen':
+		'Scripts added at runtime (tag managers, other scripts) and the code inside each file were not read.',
+	'sec-payment-scripts.notPci':
+		'Evidence toward PCI DSS 4.0.1 Req. 6.4.3 and 11.6.1 from one dated read of public pages; this is not a PCI assessment.',
+	'sec-payment-scripts.fix':
+		'Keep a list of every script on the payment pages with the reason it is there (Req. 6.4.3), add integrity hashes to fixed-version files, limit script-src to the hosts you list, and watch the pages and their headers for changes (Req. 11.6.1). Remove any host you do not recognize.',
 	'sec-mixed.title_one': '{n} page references plain http resources',
 	'sec-mixed.title_other': '{n} pages reference plain http resources',
 	'sec-mixed.fix': 'Change the references to https or protocol-relative paths.',
@@ -1244,6 +1261,27 @@ const EN = {
 	'talk-ai.pass.title': 'AI chatbot tests: some issues were not seen in this test',
 	'talk-ai.pass.evidence':
 		'Not seen in this test: {list}. Each test is one fixed prompt; a test that does not trigger does not prove the chatbot is safe.',
+	'sec-cors.title': "Other websites may read answers from the site in a visitor's browser",
+	'sec-cors.evidence': '{list}. QA-lab sent each one a request from the made-up origin {origin}.',
+	'sec-cors.reflect': 'allows that origin',
+	'sec-cors.reflect-credentials': 'allows that origin, with cookies',
+	'sec-cors.wildcard-credentials': 'allows every origin (*), with cookies',
+	'sec-cors.null-credentials': 'allows the null origin, with cookies',
+	'sec-cors.fix':
+		'Send Access-Control-Allow-Origin only for origins on a fixed list you trust, never copied from the request, and send Access-Control-Allow-Credentials: true only for those.',
+	'sec-cors.pass.title': 'Unknown websites may not read answers from the site',
+	'sec-cors.pass.evidence_one': '{n} address was asked from the made-up origin {origin}, and it did not allow it.',
+	'sec-cors.pass.evidence_other': '{n} addresses were asked from the made-up origin {origin}, and none allowed it.',
+	'sec-open-redirect.title': 'A link on the site sends visitors to any address it is given',
+	'sec-open-redirect.evidence':
+		'{list}. With that parameter set to {target}, an address QA-lab made up, the site redirected there.',
+	'sec-open-redirect.fix':
+		'Accept only paths on your own site, or hosts from a fixed list, in redirect parameters, and send anything else to the home page.',
+	'sec-open-redirect.pass.title': 'Redirect parameters stay on the site',
+	'sec-open-redirect.pass.evidence_one':
+		'{n} link with a redirect parameter was tried with an outside address, and it did not send the visitor there.',
+	'sec-open-redirect.pass.evidence_other':
+		'{n} links with a redirect parameter were tried with an outside address, and none sent the visitor there.',
 	'sec-exposed-git.title': "The site's Git folder can be downloaded",
 	'sec-exposed-git.fix':
 		'Block /.git/ in the server config, keep it out of the web root, and rotate every password and key that was ever committed.',

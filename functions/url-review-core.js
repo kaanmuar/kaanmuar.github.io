@@ -30,6 +30,7 @@ const caseRank = require('./url-review-cases');
 const chatTalk = require('./url-review-chat-talk');
 const ownerProofs = require('./url-review-owner-proof');
 const exposedFiles = require('./url-review-exposed');
+const corsRedirect = require('./url-review-cors-redirect');
 const localProfile = require('./url-review-local');
 const mailAuth = require('./url-review-mail-auth');
 const tlsGrade = require('./url-review-tls-grade');
@@ -40,9 +41,13 @@ const subdomains = require('./url-review-subdomains');
 const geoCitation = require('./url-review-geo-citation');
 const { ipBlocked } = require('./url-review-ip');
 const hackSigns = require('./url-review-hack-signs');
+const paymentScripts = require('./url-review-payment-scripts');
+const stagingGate = require('./url-review-staging-gate');
 const watchCases = require('./url-review-watch');
 const indexnowWire = require('./url-review-indexnow-wire');
 const targeted = require('./url-review-targeted');
+const staging = require('./url-review-staging');
+const stagingAuth = require('./url-review-staging-auth');
 /* Lazy: Live reports and other light importers only need iconData (#3713). verified-spec
    pulls htmlparser2/css-select, which those jobs do not install. */
 const verifiedSpec = () => require('./url-review-verified-spec');
@@ -506,6 +511,16 @@ async function proveOwner(asker, hostname, deps) {
 	return found.ok ? { kind: 'site', how: found.how, checked: true } : { kind: '', how: '', checked: false };
 }
 
+// Active probes (CORS and open redirect, #4779) need the site proof for this exact host: the DNS TXT or homepage token
+// checked in this run, or an unexpired site row rememberSiteProof stored. The "own" mailbox reason and operator
+// "credentials" rows never open them, even when proveOwner accepted the asker for them.
+function siteProven(asker, hostname, proof, now) {
+	if (proof && proof.kind === 'site') return true;
+	const src = asker || {};
+	const rows = [].concat(src.proofs || []).filter((row) => row && row.kind === 'site');
+	return ownerProofs.validFor(rows, src.email, hostname, now) === 'site';
+}
+
 const PROOF_NOTE = {
 	own: (host) => "The asker's mailbox is on " + registrable(host) + ', so',
 	credentials: (host) => 'QA-lab recorded a verified signed-in run of ' + host + ' for this account, so',
@@ -647,6 +662,9 @@ function validateIntake(body) {
 		src.depth == null ? INCLUDED_DEPTH : src.depth
 	);
 	if (!scope) fieldError(errors, 'scope', 'Choose 20, 40, 60, 80, 100, 150, or 200 pages, and 2 to 10 links deep.');
+	const stagingAsk = staging.readIntake(src);
+	stagingAsk.errors.forEach((row) => fieldError(errors, row.field, row.message));
+	const kept = scope && stagingAsk.staging ? staging.capScope(scope.pages, scope.depth) : scope;
 	let target = null;
 	try {
 		target = preformatUrl(src.url);
@@ -699,9 +717,10 @@ function validateIntake(body) {
 						reasonCode,
 						frameworks: picked,
 						tools: normalizeTools(src.tools),
-						pages: scope ? scope.pages : INCLUDED_PAGES,
-						depth: scope ? scope.depth : INCLUDED_DEPTH,
+						pages: kept ? kept.pages : INCLUDED_PAGES,
+						depth: kept ? kept.depth : INCLUDED_DEPTH,
 						url: target.toString(),
+						...(stagingAsk.staging ? { staging: true, stagingAttestVersion: staging.ATTEST_VERSION } : {}),
 						termsVersion: src.termsVersion,
 						deviceId: clean(src.deviceId, 80),
 						clientName,
@@ -726,7 +745,8 @@ function validateIntake(body) {
 						compareWith,
 						query: landing.query,
 						referrerHost: landing.referrerHost,
-						indexNowKey: clean(String(src.indexNowKey || '').replace(/[^a-f0-9]/gi, ''), 64),
+						// A staging host is never pinged to indexers (#4713).
+						indexNowKey: stagingAsk.staging ? '' : clean(String(src.indexNowKey || '').replace(/[^a-f0-9]/gi, ''), 64),
 					}
 				: null,
 	};
@@ -1764,7 +1784,8 @@ function requestAttempt(target, pinned, isStopped, keepPartial, acceptLanguage, 
 					{ connection: 'close' },
 					acceptLanguage ? { 'accept-language': acceptLanguage } : {},
 					cookie ? { cookie } : {},
-					extraHeaders || {}
+					extraHeaders || {},
+					stagingAuth.originHeaders(target) || {}
 				),
 				ca: chain ? tls.rootCertificates.concat(chain.pem) : undefined,
 				lookup: pinnedLookup(pinned),
@@ -1935,6 +1956,7 @@ function httpsUpgrade(next, upgrades) {
 // One http hop's Location, only when it stays on the same host and names a different address. The body is discarded.
 async function httpNext(target, isStopped, acceptLanguage, agent) {
 	try {
+		staging.assertAllowed(target);
 		const pinned = await assertPublic(target.hostname);
 		const res = await requestOnce(target, pinned, isStopped, false, acceptLanguage, agent);
 		const location = header(res.headers, 'location');
@@ -1998,6 +2020,7 @@ async function fetchPublic(raw, isStopped, onPulse, keepPartial, acceptLanguage,
 				error.code = 'STOPPED';
 				throw error;
 			}
+			staging.assertAllowed(current);
 			const pinned = await assertPublic(current.hostname);
 			if (onPulse) onPulse('The name ' + current.hostname + ' resolved. Requesting the page.');
 			let res;
@@ -5933,7 +5956,9 @@ async function gatherExtras(first, robotsText, robotsGroups, halt, note, lookups
 		}),
 		55000,
 		geoCitation.trimGeoCitationPayload({ ok: false, error: 'timeout', citations: [] }, geoHost, '', undefined)
-	).catch(() => geoCitation.trimGeoCitationPayload({ ok: false, error: 'job failed', citations: [] }, geoHost, '', undefined));
+	).catch(() =>
+		geoCitation.trimGeoCitationPayload({ ok: false, error: 'job failed', citations: [] }, geoHost, '', undefined)
+	);
 	// Live handshakes and DoH only where the caller wired live DNS (lookups.doh), as the lookalike check does.
 	const tlsGradeJob =
 		lookups && typeof lookups.doh === 'function'
@@ -6261,9 +6286,31 @@ async function reviewTarget(rawUrl, hooks) {
 			hooks.log("This rescue checks the site as a person's Chrome, without the review's name in its user agent.");
 		return READ_AS.run('chrome', () => reviewTarget(rawUrl, hooks));
 	}
+	if (hooks && hooks.staging === true && !staging.current()) {
+		const lock = staging.lockFor(normalizeUrl(rawUrl));
+		if (!lock) throw new Error('Enter a valid https URL.');
+		const access = hooks.stagingAuth && hooks.stagingAuth.headers ? hooks.stagingAuth : null;
+		const browserLock = { origin: lock.origin };
+		if (access) Object.assign(lock, { headers: access.headers, secrets: access.secrets });
+		const browse =
+			typeof hooks.browse === 'function'
+				? (job, ...rest) =>
+						hooks.browse(
+							Object.assign({}, job, {
+								passive: true,
+								staging: browserLock,
+								...(access ? { stagingAuth: stagingAuth.seal(access, lock.origin, process.env.BROWSER_KEY) } : {}),
+							}),
+							...rest
+						)
+				: hooks.browse;
+		return staging.run(lock, () => reviewTarget(rawUrl, Object.assign({}, hooks, { browse, stagingAuth: null })));
+	}
 	const controls = hooks || {};
+	const stagingLock = staging.current();
 	const lines = [];
-	const note = (text) => {
+	const note = (raw) => {
+		const text = stagingLock ? stagingAuth.scrubText(raw, stagingLock) : raw;
 		lines.push({ at: new Date().toISOString(), text });
 		if (controls.log) controls.log(text);
 	};
@@ -6286,8 +6333,15 @@ async function reviewTarget(rawUrl, hooks) {
 			: "Pages are requested in the site's own language."
 	);
 	// A competitor's site gets passive checks only; the browser refuses typing and opening the chat as well.
-	const passive = controls.passive === true;
-	if (passive) note('This is a competitor run: the browser types into no field and does not open the chat.');
+	// A staging run is passive as well, and reads only its own origin.
+	const passive = controls.passive === true || !!stagingLock;
+	if (stagingLock)
+		note(
+			'Staging mode: only ' +
+				stagingLock.origin +
+				' is read, with GET and HEAD. Sign-out, delete, admin, billing and password-reset paths are skipped, nothing is typed or submitted, the chat is not opened and outbound links are not followed.'
+		);
+	else if (passive) note('This is a competitor run: the browser types into no field and does not open the chat.');
 	let first;
 	let slowFirst = false;
 	try {
@@ -6541,7 +6595,8 @@ async function reviewTarget(rawUrl, hooks) {
 				keep(url) &&
 				pagePath(url) !== pagePath(first.url) &&
 				!/\.(pdf|zip|jpe?g|png|gif|webp|svg|mp4|mp3|docx?|xlsx?)(\?|$)/i.test(url) &&
-				(!robots.length || robotsAllows(pagePath(url), robots))
+				(!robots.length || robotsAllows(pagePath(url), robots)) &&
+				!(stagingLock && staging.refusal(url, stagingLock.origin))
 		)
 		.slice(0, 2);
 	const hackPromise =
@@ -6805,6 +6860,10 @@ async function reviewTarget(rawUrl, hooks) {
 				note('Skipping ' + path + ': robots.txt disallows it.');
 				continue;
 			}
+			if (stagingLock && staging.refusal(next, stagingLock.origin)) {
+				note('Skipping ' + path + ': staging mode does not open it.');
+				continue;
+			}
 			try {
 				note('Opening ' + path + '.');
 				const child = await fetchPublic(next, halt, note, true, acceptLanguage);
@@ -6956,7 +7015,7 @@ async function reviewTarget(rawUrl, hooks) {
 		});
 		note('Chat conversation: ' + talked.note);
 	} else if (chat) {
-		const status = passive ? 'competitor' : 'needs-proof';
+		const status = stagingLock ? 'staging' : passive ? 'competitor' : 'needs-proof';
 		talked = { ran: false, status, note: chatTalk.STATUS_NOTE[status], turns: [], checks: [] };
 	}
 	let cases = propose(
@@ -6995,9 +7054,28 @@ async function reviewTarget(rawUrl, hooks) {
 						customer: controls.customer === true,
 					})
 					.catch(() => null);
-	const outboundPromise = stopped
-		? Promise.resolve(null)
-		: checkOutbound(pages, halt, deadline - 15000).catch(() => null);
+	const paymentPromise =
+		stopped || stagingLock || firstChallenge
+			? Promise.resolve(null)
+			: paymentScripts
+					.look({
+						url: first.url,
+						html: first.body,
+						csp: header(first.headers, 'content-security-policy'),
+						pages,
+						allowed: (url) => !robots.length || robotsAllows(pagePath(url), robots),
+						fetch: (url) =>
+							fetchPublic(url, halt, null, false, acceptLanguage).then((res) => ({
+								url: res.url,
+								status: res.status,
+								body: String(res.body || '').slice(0, paymentScripts.MAX_HTML),
+								csp: header(res.headers, 'content-security-policy'),
+								html: /text\/html|application\/xhtml/i.test(header(res.headers, 'content-type')),
+							})),
+					})
+					.catch(() => null);
+	const outboundPromise =
+		stopped || stagingLock ? Promise.resolve(null) : checkOutbound(pages, halt, deadline - 15000).catch(() => null);
 	const wordpressPromise = stopped
 		? Promise.resolve(null)
 		: withTimeout(
@@ -7037,8 +7115,52 @@ async function reviewTarget(rawUrl, hooks) {
 	if (extras.wordpress) note(wordpress.note(extras.wordpress));
 	extras.exposed = await withTimeout(exposedPromise, exposedFiles.BUDGET_MS + 10000, null);
 	extras.aiProbes = talked && talked.probes;
+	// Owner-verified CORS and open-redirect probes (#4779): only on the exact-host site proof, each request audited.
+	const auditProbe = controls.asker && controls.asker.auditProbe;
+	if (
+		siteProven(controls.asker, origin.hostname, proof) &&
+		!passive &&
+		!stopped &&
+		!halt() &&
+		typeof auditProbe === 'function'
+	) {
+		const steps = corsRedirect.plan({
+			origin: origin.origin,
+			html: first.body,
+			links: pages.reduce((all, page) => all.concat((page.inspect && page.inspect.links) || []), []),
+		});
+		extras.corsRedirect = await withTimeout(
+			corsRedirect.probe(steps, {
+				get: async (url, opts) => {
+					const target = new URL(url);
+					return corsRedirect.read(target, {
+						lookup: pinnedLookup(await assertPublic(target.hostname)),
+						agent: USER_AGENT,
+						origin: opts.origin,
+					});
+				},
+				audit: (row) =>
+					auditProbe(Object.assign({ method: row.check, host: ownerProofs.hostOf(origin.hostname), proof: 'site' }, row)),
+				allowed: (path) => !robots.length || robotsAllows(path, robots),
+				halt,
+			}),
+			corsRedirect.BUDGET_MS + 5000,
+			null
+		).catch(() => null);
+		if (extras.corsRedirect)
+			note(
+				'As the verified owner, sent ' +
+					extras.corsRedirect.requests +
+					' CORS and redirect test requests' +
+					(extras.corsRedirect.found.length
+						? '; ' + extras.corsRedirect.found.map((row) => row.path).join(', ') + ' answered permissively.'
+						: '; none answered permissively.')
+			);
+	}
 	extras.hackSigns = await withTimeout(hackPromise, 5000, null);
 	if (!stopped && !firstChallenge) note(hackSigns.line(extras.hackSigns));
+	extras.paymentScripts = await withTimeout(paymentPromise, paymentScripts.BUDGET_MS + 10000, null);
+	if (extras.paymentScripts) note(paymentScripts.line(extras.paymentScripts));
 	if (!stopped && !softPreview && controls.targeted === false)
 		note('Attack and exploit source checks were switched off for this run.');
 	if (!stopped && !softPreview && controls.targeted !== false) {
@@ -7182,6 +7304,7 @@ async function reviewTarget(rawUrl, hooks) {
 	);
 	try {
 		analysis = insights.analyze({
+			staging: !!stagingLock,
 			browser,
 			pagespeed: speed && speed.ok ? speed : null,
 			crux,
@@ -7308,6 +7431,7 @@ async function reviewTarget(rawUrl, hooks) {
 		finalUrl: first.url,
 		host: origin.hostname,
 		agent: USER_AGENT,
+		...(stagingLock ? { staging: { origin: stagingLock.origin, methods: ['GET', 'HEAD'] } } : {}),
 		limits: {
 			maxPages: chosen.pages,
 			maxDepth: chosen.depth,
@@ -7622,7 +7746,7 @@ function checksSummary(report) {
 function intakeRecord(value, report, meta) {
 	const now = Date.now();
 	const softPreview = !!(value && value.softPreview);
-	const retainMs = softPreview ? SOFT_PREVIEW_RETAIN_MS : RETAIN_MS;
+	const retainMs = softPreview ? SOFT_PREVIEW_RETAIN_MS : stagingGate.retainMs(value, RETAIN_MS);
 	const fixed = [];
 	const kept = storable(report, fixed);
 	const record = {
@@ -7669,11 +7793,12 @@ function intakeRecord(value, report, meta) {
 		section: value.section === true,
 		targeted: value.targeted !== false,
 		followUp: value.followUp === true,
-		unlisted: softPreview ? true : value.unlisted === true,
+		unlisted: softPreview || value.staging === true ? true : value.unlisted === true,
 		compareWith: value.compareWith || '',
 		query: value.query || '',
 		referrerHost: value.referrerHost || '',
 		...(value.indexNowKey ? { indexNowKey: value.indexNowKey } : {}),
+		...(value.staging === true ? { staging: true, stagingAttestVersion: value.stagingAttestVersion || '' } : {}),
 		local: localSummary(report),
 		checks: checksSummary(report),
 		report: kept,
@@ -8932,6 +9057,7 @@ module.exports = {
 	emailCanReceive,
 	mailboxMatchesHost,
 	ownerProof,
+	siteProven,
 	proveOwner,
 	fetchHomepage,
 	emailSyntax,

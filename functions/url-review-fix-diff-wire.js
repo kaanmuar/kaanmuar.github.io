@@ -4,6 +4,7 @@
    Builds git/CMS bodies via url-review-fix-diff-desk; never auto-approves or publishes. Off by default. */
 
 const fixDiffDesk = require('./url-review-fix-diff-desk');
+const stagingGate = require('./url-review-staging-gate');
 
 const ENV_KEY = 'URL_REVIEW_FIX_DIFF_ENQUEUE';
 
@@ -208,7 +209,7 @@ async function enqueueFromReport(db, report, options) {
 
 /** record wrapper used from Firebase after saveReviewThreats */
 async function enqueueFromRecord(db, record, hooks) {
-	if (!record || record.status !== 'complete' || !record.report) return null;
+	if (!record || record.status !== 'complete' || !record.report || stagingGate.isStaging(record)) return null;
 	return enqueueFromReport(db, record.report, {
 		hooks,
 		env: process.env,

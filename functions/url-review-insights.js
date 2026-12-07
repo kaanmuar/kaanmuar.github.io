@@ -12,7 +12,9 @@ const { mailAuthChecks, dmarcRepair, dmarcPolicy, dkimChecks, dkimState } = requ
 const blocklists = require('./url-review-blocklists');
 const exposedFiles = require('./url-review-exposed');
 const aiProbes = require('./url-review-ai-probes');
+const corsRedirect = require('./url-review-cors-redirect');
 const lookalikes = require('./url-review-lookalikes');
+const stagingGate = require('./url-review-staging-gate');
 const subdomains = require('./url-review-subdomains');
 const hackSigns = require('./url-review-hack-signs');
 const targeted = require('./url-review-targeted');
@@ -29,6 +31,7 @@ const actMap = require('./url-review-act-map');
 const waterfall = require('./url-review-har');
 const pageGraph = require('./url-review-page-graph');
 const cyberPassive = require('./url-review-cyber-passive');
+const paymentScripts = require('./url-review-payment-scripts');
 const secretScan = require('./url-review-secrets');
 const trustGrade = require('./url-review-trust-grade');
 const tlsGrade = require('./url-review-tls-grade');
@@ -2155,6 +2158,8 @@ function analyze(input) {
 	const findings = [];
 	// title, evidence and fix are English strings or say() messages; messages are kept so the page can translate them.
 	const add = (area, verdict, severity, key, title, evidence, fix, opts) => {
+		const level = input.staging === true ? stagingGate.stagingSeverity(key, severity) : severity;
+		if (level === null) return;
 		const extra = opts || {};
 		const msg = {};
 		const text = (value, field) => {
@@ -2166,7 +2171,7 @@ function analyze(input) {
 			key,
 			area,
 			verdict,
-			severity: verdict === 'pass' ? 'info' : severity,
+			severity: verdict === 'pass' ? 'info' : level,
 			confidence: confidence.tierFor(key),
 			title: text(title, 'title'),
 			evidence: text(evidence, 'evidence'),
@@ -4147,6 +4152,7 @@ function analyze(input) {
 			{ count: noSri.length, effort: 'minutes' }
 		);
 	cyberPassive.findings({ csp: [hdr.csp, hdr.metaCsp], read }, add);
+	paymentScripts.findings(extras.paymentScripts, add);
 	const secrets = secretScan.findings({ read, browsed }, add);
 	const mixed = read.filter((page) => (page.inspect.signals && page.inspect.signals.mixed) > 0);
 	if (mixed.length)
@@ -4391,6 +4397,7 @@ function analyze(input) {
 	blocklists.report(dnsInfo && dnsInfo.blocklists, add);
 	exposedFiles.checks(extras.exposed, add);
 	aiProbes.checks(extras.aiProbes, add);
+	corsRedirect.checks(extras.corsRedirect, add);
 	lookalikes.checks(extras.lookalikes, add, say);
 	subdomains.checks(extras.subdomains, add, say);
 	hackSigns.findings(extras.hackSigns, add);

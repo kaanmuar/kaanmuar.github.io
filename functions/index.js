@@ -2055,6 +2055,7 @@ async function rerunFailure(group) {
 				section: options.section === true,
 				targeted: options.targeted === false ? false : undefined,
 				passive: !!(group.intake && group.intake.reasonCode === 'compare'),
+				staging: !!(group.intake && group.intake.staging === true),
 				indexNowKey: (group.intake && group.intake.indexNowKey) || '',
 				indexNow:
 					group.intake && group.intake.indexNowKey ? { key: group.intake.indexNowKey } : undefined,
@@ -3032,6 +3033,12 @@ async function rememberSiteProof(email, host, how, source) {
 		txtNames: [row.host, urlReview.registrable(row.host)],
 	});
 	return row;
+}
+
+// Owner-gated active probes (#4779) write one audit row each; a review without this callback sends none.
+function probeAuditFor(email) {
+	return (row) =>
+		verifyAudit.appendAudit(getFirestore(), Object.assign({}, row, { event: 'probe', source: 'review', email }));
 }
 const ownerContactSearch = require('./url-review-owner-contacts');
 const REVIEW_FN_URL =
@@ -6592,6 +6599,7 @@ async function readBrowserStream(body, log, onStart) {
 }
 
 const reviewAuth = require('./url-review-auth');
+const stagingAccess = require('./url-review-staging-auth');
 const reviewVisits = require('./url-review-visits');
 const reviewPhrase = require('./url-review-phrase');
 const reviewOAuth = require('./url-review-oauth');
@@ -9766,6 +9774,21 @@ async function runSoftPreview(req, res) {
 }
 
 async function runReview(req, res, placeOf) {
+  // Staging access leaves the body before anything reads it; it lives only in this run's memory (#4712).
+  const access = stagingAccess.takeAuth(req.body || {});
+  if (access.errors.length) {
+    res.status(400).json({ error: access.errors[0].message, fields: access.errors });
+    return;
+  }
+  try {
+    await runReviewWith(req, res, placeOf, access.auth);
+  } finally {
+    stagingAccess.wipe(access.auth);
+  }
+}
+
+async function runReviewWith(req, res, placeOf, stagingAuth) {
+  const hide = (text) => (stagingAuth ? stagingAccess.scrubText(text, stagingAuth) : text);
   const signedIn = await reviewAuth.checkAuth(
     reviewAuth.firestoreStore(getFirestore()),
     req.body || {},
@@ -9925,14 +9948,16 @@ async function runReview(req, res, placeOf) {
   const runLines = [];
   // A customer's review in Jarvis's Processes (#2548); sandbox test runs stay out.
   const reviewProcess = (state, extra) => testRun ? null : jarvisProcess(jarvisProcesses.reviewRow(runId || "t" + runStarted, state, Object.assign({ url: intake.value.url, startedAt: new Date(runStarted).toISOString() }, extra)));
-  const writeLine = (payload) => {
+  const writeLine = (raw) => {
+    const payload = stagingAuth && typeof raw.text === "string" ? Object.assign({}, raw, { text: hide(raw.text) }) : raw;
     if (payload.type === "log" && runLines.length < 5000) runLines.push({ t: Date.now() - runStarted, text: payload.text });
     if (!res.writableEnded) res.write(JSON.stringify(payload) + "\n");
   };
   // Answers the inconclusive promise the failure was saved with, or null.
   const saveRunLog = async (kind, error) => {
     try {
-      const record = reviewFailures.failureRecord(Object.assign({}, intake.value, { kind, runId, error, lines: runLines, startedAt: runStarted, endedAt: Date.now() }));
+      const shownError = stagingAuth && error ? { message: hide(error.message), code: error.code, status: error.status, stack: hide(error.stack) } : error;
+      const record = reviewFailures.failureRecord(Object.assign({}, intake.value, { kind, runId, error: shownError, lines: runLines, startedAt: runStarted, endedAt: Date.now() }));
       const promise = kind === "failed" ? await promiseFor(record) : null;
       if (promise) record.promise = promise;
       const col = getFirestore().collection("url_review_failures");
@@ -9964,22 +9989,24 @@ async function runReview(req, res, placeOf) {
     const report = await urlReview.reviewTarget(intake.value.url, {
       log: (text) => writeLine({ type: "log", text }),
       stopped: () => stopped,
-      asker: { reasonCode: intake.value.reasonCode, email: intake.value.email, proofs: await ownerProofRows(intake.value.email), siteToken: siteTokenFor(intake.value.email), ownerReports: ownerReportsLoader(intake.value.email) },
+      asker: { reasonCode: intake.value.reasonCode, email: intake.value.email, proofs: await ownerProofRows(intake.value.email), siteToken: siteTokenFor(intake.value.email), ownerReports: ownerReportsLoader(intake.value.email), auditProbe: probeAuditFor(intake.value.email) },
       maxPages: intake.value.pages,
       maxDepth: intake.value.depth,
       pageLang: intake.value.pageLang,
       section: intake.value.section,
       targeted: intake.value.targeted === false ? false : undefined,
       passive: !!intake.value.compareWith,
+      staging: intake.value.staging === true,
+      stagingAuth: intake.value.staging === true ? stagingAuth : null,
       indexNowKey: intake.value.indexNowKey,
       indexNow: intake.value.indexNowKey ? { key: intake.value.indexNowKey } : undefined,
       customer: true,
       browse: browseForReview,
       pagespeed: process.env.PAGESPEED_KEY ? (url) => urlReview.pageSpeed(url, process.env.PAGESPEED_KEY) : undefined,
       crux: process.env.CRUX_KEY || process.env.PAGESPEED_KEY ? (url) => urlReview.cruxHistory(url, process.env.CRUX_KEY || process.env.PAGESPEED_KEY) : undefined,
-      webrisk: process.env.WEBRISK_KEY ? (url) => urlReview.webRisk(url, process.env.WEBRISK_KEY) : undefined,
+      webrisk: process.env.WEBRISK_KEY && intake.value.staging !== true ? (url) => urlReview.webRisk(url, process.env.WEBRISK_KEY) : undefined,
       doh: lookalikes.doh,
-      places: findPlaces()
+      places: intake.value.staging === true ? undefined : findPlaces()
     });
     const record = urlReview.intakeRecord(intake.value, report, Object.assign({
       ip,
@@ -10056,7 +10083,7 @@ async function runReview(req, res, placeOf) {
     }
     res.end();
   } catch (error) {
-    console.error("URL review failed:", error);
+    console.error("URL review failed:", stagingAuth ? hide(error && error.stack) : error);
     if (error && error.code === "egress-cooldown") {
       writeLine({
         type: "error",
@@ -10081,7 +10108,7 @@ async function runReview(req, res, placeOf) {
       requestedUrl: intake.value.url,
       clientUrl: intake.value.clientUrl,
       status: "failed",
-      reason: error.message || "The review failed.",
+      reason: hide(error.message) || "The review failed.",
       creditId: decision.consumeId || ""
     };
     await rememberReview("failed", failed);
@@ -10099,7 +10126,7 @@ async function runReview(req, res, placeOf) {
     }
     const promise = await saveRunLog("failed", error);
     await mailReviewedSites(ip, failed);
-    writeLine(reviewPromise.errorLine(error.message, promise));
+    writeLine(reviewPromise.errorLine(hide(error.message), promise));
     res.end();
   } finally {
     if (stopTimer) clearInterval(stopTimer);
@@ -10801,6 +10828,7 @@ exports.jarvisReviewRun = functions
 					proofs: await ownerProofRows(value.email),
 					siteToken: siteTokenFor(value.email),
 					ownerReports: ownerReportsLoader(value.email),
+					auditProbe: probeAuditFor(value.email),
 				},
 				browse: browseForReview,
 				pagespeed: process.env.PAGESPEED_KEY
@@ -10889,6 +10917,7 @@ exports.fixRereview = functions
 			const report = await urlReview.reviewTarget(goal.url, {
 				log: () => {},
 				stopped: () => Date.now() - startedAt > 420000,
+				staging: original.staging === true,
 				maxPages: goal.options.pages,
 				maxDepth: goal.options.depth,
 				pageLang: goal.options.pageLang,
@@ -10900,6 +10929,7 @@ exports.fixRereview = functions
 					proofs: await ownerProofRows(goal.email),
 					siteToken: siteTokenFor(goal.email),
 					ownerReports: ownerReportsLoader(goal.email),
+					auditProbe: probeAuditFor(goal.email),
 				},
 				indexNowKey: (original.intake && original.intake.indexNowKey) || '',
 				indexNow:

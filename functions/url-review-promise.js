@@ -45,11 +45,12 @@ const clip = (value, max) =>
 const lower = (value) => clip(value, 160).toLowerCase();
 
 // Site-side causes keep their own message, as the asker or the site fixes those; a comparison keeps its own flow.
+// A staging run is never re-run on its own: its access was one-shot and the run must keep its origin lock (#4711).
 function promised(record) {
 	const row = record || {};
 	const cause = row.cause && row.cause.id;
 	if (row.kind !== 'failed' || row.source === 'sweep' || !row.email || !cause) return false;
-	if ((row.intake || {}).reasonCode === 'compare') return false;
+	if ((row.intake || {}).reasonCode === 'compare' || (row.intake || {}).staging === true) return false;
 	return !reviewFailures.siteSide(row, cause);
 }
 
