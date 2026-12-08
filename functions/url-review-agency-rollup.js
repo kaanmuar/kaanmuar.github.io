@@ -246,8 +246,9 @@ function filename(brand, ext, now) {
 	const day = isoOf(now || Date.now()).slice(0, 10);
 	const name = String((brand && brand.companyName) || 'qa-lab')
 		.toLowerCase()
-		.replace(/[^a-z0-9]+/g, '-')
-		.replace(/^-+/, '').replace(/-+$/, '')
+		.split(/[^a-z0-9]+/)
+		.filter(Boolean)
+		.join('-')
 		.slice(0, 40);
 	return (name || 'qa-lab') + '-multi-site-summary-' + day + '.' + ext;
 }
