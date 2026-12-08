@@ -214,6 +214,7 @@ test("variant filters the same map to one framework and keeps the disclaimer", (
     pci: "PCI DSS 4.0.1",
     insurance: "Cyber insurance",
     artex: "ARTEX / FBI FLASH",
+    owasp: "OWASP Top 10:2025",
   };
   Object.keys(cases).forEach((variant) => {
     const packed = cmap.pack(rec, { variant }).pack;
@@ -242,4 +243,61 @@ test("the evidence PDF and manifest take the variant", () => {
   assert.ok(built.html.includes('class="disclaimer"'));
   const out = evidencePdf.manifest(rec, { variant: "pci" });
   assert.equal(out.pack.controls.variant, "pci");
+});
+
+test("OWASP Top 10:2025 view lists A01-A10, reuses existing finding keys and claims only real coverage", () => {
+  assert.notEqual(cmap.MAP_VERSION, "2026-12-08");
+  assert.deepEqual(cmap.VARIANTS.owasp, ["OWASP Top 10:2025"]);
+  const rec = record([
+    { key: "sec-cors", verdict: "fail", severity: "high" },
+    { key: "sec-hsts", verdict: "pass", severity: "info" },
+    { key: "sec-sri", verdict: "pass", severity: "info" },
+    { key: "sec-frame", verdict: "pass", severity: "info" }
+  ]);
+  const packed = cmap.pack(rec, { variant: "owasp" }).pack;
+  assert.equal(packed.variant, "owasp");
+  assert.deepEqual(
+    packed.controls.map((c) => c.ref),
+    ["A01", "A02", "A03", "A04", "A05", "A06", "A07", "A08", "A09", "A10"].map((a) => a + ":2025")
+  );
+  const status = (id) => control(packed, id).status;
+  assert.equal(status("owasp-a01"), "gap");
+  assert.equal(status("owasp-a02"), "evidenced");
+  assert.equal(status("owasp-a03"), "evidenced");
+  assert.equal(status("owasp-a04"), "evidenced");
+  assert.equal(status("owasp-a08"), "evidenced");
+  // Nothing we run maps to these themes from outside: never evidenced.
+  ["owasp-a05", "owasp-a06", "owasp-a07", "owasp-a09", "owasp-a10"].forEach((id) =>
+    assert.equal(status(id), "not_checked", id)
+  );
+  // Injection only with owner-proven chatbot probes; no SSRF claim anywhere.
+  assert.deepEqual(cmap.CONTROLS.find((c) => c.id === "owasp-a05").families, ["aiChat"]);
+  const a01 = control(packed, "owasp-a01").notShown.join(" ");
+  assert.match(a01, /SSRF/);
+  assert.match(a01, /do not test or claim/);
+  cmap.CONTROLS.filter((c) => c.framework === "OWASP Top 10:2025").forEach((c) => {
+    assert.ok(/^owasp/.test(c.note), c.id);
+    cmap.LANGS.forEach((lang, at) => {
+      assert.match(cmap.NOTE_COPY[c.note][at], /OWASP Top 10:2025|OWASP/, c.id + " " + lang);
+    });
+  });
+});
+
+test("the disclaimer names OWASP Top 10:2025 as pointers, not certification, and the NIS2 transposition note, in every language", () => {
+  assert.match(cmap.LABEL.en.disclaimer, /OWASP Top 10:2025 view points checks at themes/);
+  assert.match(cmap.LABEL.en.disclaimer, /not a security rating, a certification/);
+  assert.match(cmap.LABEL.en.disclaimer, /2022\/2555/);
+  cmap.LANGS.forEach((lang) => {
+    assert.match(cmap.LABEL[lang].disclaimer, /OWASP Top 10:2025/, lang);
+    assert.match(cmap.LABEL[lang].disclaimer, /2022\/2555/, lang);
+    assert.equal(cmap.LABEL[lang].frameworks["OWASP Top 10:2025"], "OWASP Top 10:2025", lang);
+  });
+  const out = cmap.html(cmap.pack(record(ALL_PASS), { variant: "owasp" }).pack);
+  assert.ok(out.includes("<strong>OWASP Top 10:2025</strong>"));
+  assert.ok(out.includes("A03:2025"));
+});
+
+test("the review page offers the OWASP view in the evidence picker", () => {
+  const src = fs.readFileSync(path.join(__dirname, "../../js/qa-review.js"), "utf8");
+  assert.ok(src.includes('<option value="owasp">OWASP Top 10:2025</option>'));
 });

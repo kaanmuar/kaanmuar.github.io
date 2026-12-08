@@ -6478,7 +6478,8 @@
 				esc(rc.t('evidenceVariantAll')) +
 				'</option><option value="nis2">NIS2</option><option value="gdpr">GDPR</option>' +
 				'<option value="pci">PCI DSS</option><option value="insurance">Cyber insurance</option>' +
-				'<option value="artex">ARTEX / FBI FLASH</option></select></label> <button type="button" class="btn btn-ghost" id="targeted-evidence-pdf">' +
+				'<option value="artex">ARTEX / FBI FLASH</option>' +
+				'<option value="owasp">OWASP Top 10:2025</option></select></label> <button type="button" class="btn btn-ghost" id="targeted-evidence-pdf">' +
 				esc(rc.t('evidencePdf')) +
 				'</button></p>'
 			: '';
