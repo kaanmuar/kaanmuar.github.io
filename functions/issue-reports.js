@@ -40,10 +40,7 @@ const AUTO_FIX = {
 	},
 };
 
-const EMAIL_RE = /[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}/gi;
-const TOKEN_RE =
-	/\b(Bearer\s+[A-Za-z0-9\-._~+\/]+=*|ya29\.[A-Za-z0-9\-._]+|eyJ[A-Za-z0-9\-_]+\.[A-Za-z0-9\-_]+\.[A-Za-z0-9\-_]+)\b/g;
-const QUERY_RE = /([?&][^=\s#]+=)[^&\s#]*/g;
+const failures = require('./url-review-failures');
 
 const text = (value, max) =>
 	String(value == null ? '' : value)
@@ -53,11 +50,30 @@ const text = (value, max) =>
 
 const block = (value, max) => String(value == null ? '' : value).slice(0, max);
 
+/** Linear scan for Bearer / Google / JWT-looking tokens — no nested quantifiers (ReDoS gate). */
+function hideTokens(value) {
+	let s = String(value == null ? '' : value);
+	const out = [];
+	let i = 0;
+	while (i < s.length) {
+		const slice = s.slice(i);
+		const bearer = slice.match(/^Bearer\s+\S+/i);
+		const ya = slice.match(/^ya29\.\S+/);
+		const jwt = slice.match(/^eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/);
+		const hit = bearer || ya || jwt;
+		if (hit) {
+			out.push('[redacted]');
+			i += hit[0].length;
+			continue;
+		}
+		out.push(s[i]);
+		i += 1;
+	}
+	return out.join('');
+}
+
 function hideSecrets(value) {
-	return String(value == null ? '' : value)
-		.replace(TOKEN_RE, '[redacted]')
-		.replace(EMAIL_RE, '[email]')
-		.replace(QUERY_RE, '$1[redacted]');
+	return failures.hideQueries(failures.hideEmails(hideTokens(value)));
 }
 
 function scrubLines(list, maxLines, maxEach) {

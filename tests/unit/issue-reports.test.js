@@ -20,13 +20,13 @@ test('normalize redacts emails, tokens and query strings from the public pack', 
 		{ ip: '1.2.3.4' }
 	);
 	assert.equal(privatePack.user.email, 'user@example.com');
-	assert.match(publicPack.page.url, /\[redacted\]/);
+	assert.match(publicPack.page.url, /\?…|\?\[redacted\]/);
 	assert.doesNotMatch(publicPack.page.url, /secret-value/);
 	assert.match(publicPack.context.lastError, /\[redacted\]/);
 	assert.match(publicPack.context.lastError, /\[email\]/);
 	assert.equal(publicPack.user.uidSuffix, '456789');
 	assert.equal(publicPack.diagnostics.consent, true);
-	assert.match(publicPack.diagnostics.console[0], /\[redacted\]/);
+	assert.match(publicPack.diagnostics.console[0], /\?…|\[redacted\]/);
 	assert.equal(privatePack.ip, '1.2.3.4');
 });
 
