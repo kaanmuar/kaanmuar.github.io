@@ -2382,10 +2382,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-08T14:14:54.902Z",
+    "at": "2026-12-08T15:02:11.155Z",
     "result": "failed",
     "error": "no feed image media/social-posts/auto-2026-11-20/story/22-u-asianhospital-com.jpg",
-    "checked": "2026-12-08T14:14:55.072Z"
+    "checked": "2026-12-08T15:02:11.356Z"
    },
    {
     "channel": "instagram",
@@ -2410,10 +2410,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-08T14:14:55.072Z",
+    "at": "2026-12-08T15:02:11.356Z",
     "result": "failed",
     "error": "no feed image media/social-posts/auto-2026-11-20/story/27-u-asplomberie-be.jpg",
-    "checked": "2026-12-08T14:14:55.213Z"
+    "checked": "2026-12-08T15:02:11.572Z"
    },
    {
     "channel": "instagram",
@@ -3221,10 +3221,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-08T14:14:54.560Z",
+    "at": "2026-12-08T15:02:10.720Z",
     "result": "failed",
     "error": "no feed image media/social-posts/auto-2026-12-06/story/06-u-ginklai-lt.jpg",
-    "checked": "2026-12-08T14:14:54.748Z"
+    "checked": "2026-12-08T15:02:10.942Z"
    },
    {
     "channel": "instagram",
@@ -3249,10 +3249,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-08T14:14:54.748Z",
+    "at": "2026-12-08T15:02:10.943Z",
     "result": "failed",
     "error": "no feed image media/social-posts/auto-2026-12-06/story/12-u-glajumedia-com.jpg",
-    "checked": "2026-12-08T14:14:54.902Z"
+    "checked": "2026-12-08T15:02:11.155Z"
    },
    {
     "channel": "instagram",
@@ -4036,6 +4036,26 @@
     "result": "sent",
     "url": "https://www.threads.com/@qaurlreview/post/DggSiyQDnK7",
     "checked": "2026-12-03T23:17:11.716Z"
+   }
+  ],
+  "launch-2026-10/es/layers": [
+   {
+    "channel": "bluesky",
+    "profile": "qalaburlreview.bsky.social",
+    "id": "at://did:plc:m6w6neqnvwnyvuzevryyuaft/app.bsky.feed.post/3n464jtjxxp27",
+    "at": "2026-12-08T15:01:55.415Z",
+    "result": "sent",
+    "url": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3n464jtjxxp27",
+    "checked": "2026-12-08T15:01:56.797Z"
+   },
+   {
+    "channel": "threads",
+    "profile": "threads.net/@qaurlreview",
+    "id": "18259001056308537",
+    "at": "2026-12-08T15:01:58.124Z",
+    "result": "sent",
+    "url": "https://www.threads.com/@qaurlreview/post/DgsR3TmEVfr",
+    "checked": "2026-12-08T15:02:10.046Z"
    }
   ],
   "launch-2026-10/es/performance": [

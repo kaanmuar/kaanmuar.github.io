@@ -1766,6 +1766,17 @@
     "checked": "2026-12-03T23:22:57.029Z"
    }
   ],
+  "launch-2026-10/es/layers": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "278",
+    "at": "2026-12-08T15:02:12.068Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/278",
+    "checked": "2026-12-08T15:02:13.177Z"
+   }
+  ],
   "launch-2026-10/es/performance": [
    {
     "channel": "telegram",
