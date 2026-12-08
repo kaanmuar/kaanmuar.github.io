@@ -3204,6 +3204,16 @@
     "checked": "2026-12-08T04:56:21.656Z"
    }
   ],
+  "auto-2026-12-08/01-u-hslu-ch": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1639428017956959",
+    "at": "2026-12-09T20:11:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-08T11:57:43.274Z"
+   }
+  ],
   "auto-2026-12-08/02-u-hornybank-com": [
    {
     "channel": "facebook",
@@ -3212,6 +3222,16 @@
     "at": "2026-12-08T21:42:00.000Z",
     "result": "queued",
     "checked": "2026-12-08T04:56:21.656Z"
+   }
+  ],
+  "auto-2026-12-08/02-u-huawei-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "30663216716600116",
+    "at": "2026-12-09T22:58:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-08T11:57:53.323Z"
    }
   ],
   "auto-2026-12-08/03-u-hostalprovidencia-com": [
@@ -3224,6 +3244,16 @@
     "checked": "2026-12-08T04:56:21.656Z"
    }
   ],
+  "auto-2026-12-08/03-u-hubspot-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "3105957579748461",
+    "at": "2026-12-09T17:24:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-08T11:58:04.509Z"
+   }
+  ],
   "auto-2026-12-08/04-u-hotbot-com": [
    {
     "channel": "facebook",
@@ -3232,6 +3262,16 @@
     "at": "2026-12-08T23:06:00.000Z",
     "result": "queued",
     "checked": "2026-12-08T04:56:21.656Z"
+   }
+  ],
+  "auto-2026-12-08/04-u-hundred-org": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2208803086697075",
+    "at": "2026-12-09T22:58:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-08T11:58:14.368Z"
    }
   ],
   "auto-2026-12-08/05-u-hotel-argentino-com-ar": [
@@ -3244,6 +3284,16 @@
     "checked": "2026-12-08T04:56:21.656Z"
    }
   ],
+  "auto-2026-12-08/05-u-hurtigruten-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2376552956415129",
+    "at": "2026-12-10T17:52:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-08T11:58:24.867Z"
+   }
+  ],
   "auto-2026-12-08/06-u-hoteldosmundos-com-ar": [
    {
     "channel": "facebook",
@@ -3252,6 +3302,16 @@
     "at": "2026-12-09T17:24:00.000Z",
     "result": "queued",
     "checked": "2026-12-08T04:56:21.657Z"
+   }
+  ],
+  "auto-2026-12-08/06-u-huinid-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1101864869540605",
+    "at": "2026-12-10T19:16:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-08T11:58:34.278Z"
    }
   ],
   "auto-2026-12-08/07-u-hotelmarbella-com-ar": [
@@ -3264,6 +3324,16 @@
     "checked": "2026-12-08T04:56:21.657Z"
    }
   ],
+  "auto-2026-12-08/07-u-huisvestingcuracao-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1482390303404576",
+    "at": "2026-12-11T18:39:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-08T11:58:42.669Z"
+   }
+  ],
   "auto-2026-12-08/08-u-hotelmiramarperu-com": [
    {
     "channel": "facebook",
@@ -3272,6 +3342,16 @@
     "at": "2026-12-10T19:16:00.000Z",
     "result": "queued",
     "checked": "2026-12-08T04:56:21.657Z"
+   }
+  ],
+  "auto-2026-12-08/08-u-hujanamal-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1663274482211690",
+    "at": "2026-12-11T20:03:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-08T11:58:51.359Z"
    }
   ],
   "auto-2026-12-08/09-u-hotelpanamericano-com-pe": [
@@ -3284,6 +3364,16 @@
     "checked": "2026-12-08T04:56:21.657Z"
    }
   ],
+  "auto-2026-12-08/09-u-humanitairehub-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1762488541875760",
+    "at": "2026-12-12T20:47:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-08T11:59:03.525Z"
+   }
+  ],
   "auto-2026-12-08/10-u-hoteltremobellavista-com": [
    {
     "channel": "facebook",
@@ -3292,6 +3382,16 @@
     "at": "2026-12-09T22:58:00.000Z",
     "result": "queued",
     "checked": "2026-12-08T04:56:21.657Z"
+   }
+  ],
+  "auto-2026-12-08/10-u-hurtigrutensvalbard-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2320922638762688",
+    "at": "2026-12-09T17:24:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-08T11:59:15.031Z"
    }
   ],
   "auto-2026-12-08/11-u-hotienergietec-at": [
@@ -3304,6 +3404,16 @@
     "checked": "2026-12-08T04:56:21.657Z"
    }
   ],
+  "auto-2026-12-08/11-u-hvc-com-do": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2393317784776148",
+    "at": "2026-12-12T22:13:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-08T11:59:25.123Z"
+   }
+  ],
   "auto-2026-12-08/12-u-hottg-com": [
    {
     "channel": "facebook",
@@ -3312,6 +3422,16 @@
     "at": "2026-12-11T20:03:00.000Z",
     "result": "queued",
     "checked": "2026-12-08T04:56:21.657Z"
+   }
+  ],
+  "auto-2026-12-08/12-u-hvo-com-ar": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2079853172691090",
+    "at": "2026-12-13T22:06:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-08T11:59:34.278Z"
    }
   ],
   "battle-vs-2026-11/01-vs-seo-scorecard": [
@@ -3941,8 +4061,9 @@
     "profile": "Facebook Page",
     "id": "1613865067090921",
     "at": "2026-12-08T05:16:21.765Z",
-    "result": "queued",
-    "checked": "2026-12-08T04:56:30.397Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1613865067090921",
+    "checked": "2026-12-08T11:57:31.783Z"
    }
   ],
   "promo-social-hub-2026-10/11-clips-pt": [
@@ -5365,8 +5486,9 @@
     "profile": "Facebook Page",
     "id": "1140742668699681",
     "at": "2026-12-08T05:46:30.524Z",
-    "result": "queued",
-    "checked": "2026-12-08T04:56:39.554Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1140742668699681",
+    "checked": "2026-12-08T11:57:31.783Z"
    }
   ],
   "tips-horror-headers-2026-10/03-haunted-404": [
