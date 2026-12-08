@@ -852,10 +852,11 @@
    {
     "channel": "telegram",
     "profile": "Telegram @qalab_live",
-    "at": "2026-12-08T00:19:47.354Z",
-    "result": "failed",
-    "error": "Telegram sendVideo 429: Too Many Requests: retry after 12",
-    "checked": "2026-12-08T00:19:48.525Z"
+    "id": "273",
+    "at": "2026-12-08T02:57:48.136Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/273",
+    "checked": "2026-12-08T02:57:54.222Z"
    }
   ],
   "auto-2026-11-21/01-u-kfintech-com": [
@@ -1252,10 +1253,11 @@
    {
     "channel": "telegram",
     "profile": "Telegram @qalab_live",
-    "at": "2026-12-08T00:19:48.525Z",
-    "result": "failed",
-    "error": "Telegram sendVideo 429: Too Many Requests: retry after 11",
-    "checked": "2026-12-08T00:19:49.707Z"
+    "id": "274",
+    "at": "2026-12-08T02:57:54.222Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/274",
+    "checked": "2026-12-08T02:57:59.646Z"
    }
   ],
   "auto-2026-12-04/01-u-felleskjopet-no": [
@@ -1350,10 +1352,11 @@
    {
     "channel": "telegram",
     "profile": "Telegram @qalab_live",
-    "at": "2026-12-08T00:19:49.707Z",
-    "result": "failed",
-    "error": "Telegram sendVideo 429: Too Many Requests: retry after 10",
-    "checked": "2026-12-08T00:19:51.029Z"
+    "id": "275",
+    "at": "2026-12-08T02:57:59.646Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/275",
+    "checked": "2026-12-08T02:58:01.252Z"
    }
   ],
   "auto-2026-12-05/01-u-french-stream-net": [
@@ -1404,10 +1407,11 @@
    {
     "channel": "telegram",
     "profile": "Telegram @qalab_live",
-    "at": "2026-12-08T00:19:51.029Z",
-    "result": "failed",
-    "error": "Telegram sendVideo 429: Too Many Requests: retry after 9",
-    "checked": "2026-12-08T00:19:52.078Z"
+    "id": "276",
+    "at": "2026-12-08T02:58:01.252Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/276",
+    "checked": "2026-12-08T02:58:06.760Z"
    }
   ],
   "auto-2026-12-05/07-u-friocaf-cl": [
@@ -1804,6 +1808,17 @@
     "result": "sent",
     "url": "https://t.me/qalab_live/145",
     "checked": "2026-11-27T00:20:45.410Z"
+   }
+  ],
+  "launch-2026-10/it/exports": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "277",
+    "at": "2026-12-08T02:58:06.760Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/277",
+    "checked": "2026-12-08T02:58:07.900Z"
    }
   ],
   "launch-2026-10/it/security": [
