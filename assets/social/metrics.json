@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-08T00:26:29.889Z",
+ "updatedAt": "2026-12-08T16:27:46.740Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -159,9 +159,6 @@
     "impressions": 61,
     "views": 67,
     "likes": 3
-   },
-   "facebook": {
-    "likes": 1
    },
    "x": {
     "impressions": 8,
@@ -567,9 +564,6 @@
     "views": 7,
     "likes": 2,
     "comments": 1
-   },
-   "facebook": {
-    "likes": 1
    },
    "bluesky": {
     "likes": 1
@@ -1029,7 +1023,7 @@
     "impressions": 1
    },
    "x": {
-    "impressions": 1
+    "impressions": 2
    }
   },
   "auto-2026-10-27/04-u-samsung-com": {
@@ -1054,6 +1048,12 @@
   "auto-2026-10-27/05-u-ag-org": {
    "linkedin": {
     "impressions": 5
+   },
+   "telegram": {
+    "views": 1
+   },
+   "x": {
+    "impressions": 1
    }
   },
   "auto-2026-11-02/01-u-edeq-com-co": {
@@ -1299,6 +1299,12 @@
   "auto-2026-11-03/11-vs-vivastreet-ie": {
    "linkedin": {
     "impressions": 5
+   },
+   "telegram": {
+    "views": 1
+   },
+   "x": {
+    "impressions": 7
    }
   },
   "auto-2026-11-04/01-u-selia-co": {
@@ -2381,14 +2387,23 @@
   },
   "auto-2026-11-20/22-u-asianhospital-com": {
    "linkedin": {
-    "impressions": 39,
+    "impressions": 41,
     "comments": 1
+   },
+   "telegram": {
+    "views": 1
    }
   },
   "auto-2026-11-20/27-u-asplomberie-be": {
    "linkedin": {
     "impressions": 3,
     "comments": 1
+   },
+   "telegram": {
+    "views": 1
+   },
+   "x": {
+    "impressions": 1
    }
   },
   "auto-2026-11-21/01-u-kfintech-com": {
@@ -2639,7 +2654,7 @@
   },
   "auto-2026-12-02/03-u-electricistaadomicilio-com-ar": {
    "x": {
-    "impressions": 1
+    "impressions": 2
    },
    "telegram": {
     "views": 2
@@ -2731,6 +2746,12 @@
    "linkedin": {
     "impressions": 1,
     "comments": 1
+   },
+   "telegram": {
+    "views": 1
+   },
+   "x": {
+    "impressions": 1
    }
   },
   "auto-2026-12-03/01-u-uns-edu-ar": {
@@ -2749,7 +2770,7 @@
    },
    "linkedin": {
     "impressions": 3,
-    "views": 3,
+    "views": 4,
     "comments": 1
    },
    "x": {
@@ -2841,11 +2862,22 @@
     "comments": 1
    }
   },
+  "auto-2026-12-03/10-u-essecimpianti-it": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-03/11-u-esselunga-it": {
    "linkedin": {
     "impressions": 31,
     "views": 8,
     "comments": 1
+   },
+   "telegram": {
+    "views": 1
+   },
+   "x": {
+    "impressions": 2
    }
   },
   "auto-2026-12-04/01-u-felleskjopet-no": {
@@ -2888,7 +2920,17 @@
     "comments": 1
    }
   },
+  "auto-2026-12-04/07-u-fidelityunited-ae": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-04/08-u-filinvestland-com": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "auto-2026-12-04/09-u-filippadesign-cl": {
    "telegram": {
     "views": 1
    }
@@ -2902,7 +2944,7 @@
     "comments": 1
    },
    "x": {
-    "impressions": 5
+    "impressions": 8
    }
   },
   "auto-2026-12-05/02-u-freshconfort-com": {
@@ -2925,10 +2967,21 @@
     "impressions": 1
    }
   },
+  "auto-2026-12-05/04-u-friendsweek-com": {
+   "telegram": {
+    "views": 1
+   },
+   "x": {
+    "impressions": 7
+   }
+  },
   "auto-2026-12-05/05-u-frimpiantiroma-it": {
    "linkedin": {
     "impressions": 4,
     "comments": 1
+   },
+   "telegram": {
+    "views": 1
    }
   },
   "auto-2026-12-05/07-u-friocaf-cl": {
@@ -2947,29 +3000,69 @@
    "linkedin": {
     "impressions": 3,
     "comments": 1
+   },
+   "telegram": {
+    "views": 1
    }
   },
   "auto-2026-12-06/02-u-getezone-com": {
    "linkedin": {
-    "impressions": 14,
+    "impressions": 24,
     "comments": 1
+   },
+   "telegram": {
+    "views": 1
+   }
+  },
+  "auto-2026-12-06/03-u-getmeru-com": {
+   "telegram": {
+    "views": 1
+   },
+   "x": {
+    "impressions": 2
    }
   },
   "auto-2026-12-06/06-u-ginklai-lt": {
    "linkedin": {
     "impressions": 2,
     "comments": 1
+   },
+   "telegram": {
+    "views": 1
+   },
+   "x": {
+    "impressions": 6
    }
   },
   "auto-2026-12-06/12-u-glajumedia-com": {
    "linkedin": {
     "impressions": 5,
     "comments": 1
+   },
+   "telegram": {
+    "views": 1
+   },
+   "x": {
+    "impressions": 7
+   }
+  },
+  "auto-2026-12-07/02-u-guatemaladental-com": {
+   "x": {
+    "impressions": 4
    }
   },
   "auto-2026-12-07/03-u-guernseysports-com": {
    "linkedin": {
-    "impressions": 2,
+    "impressions": 7,
+    "comments": 1
+   },
+   "x": {
+    "impressions": 1
+   }
+  },
+  "auto-2026-12-07/05-u-gurk-elektrobau-de": {
+   "linkedin": {
+    "impressions": 1,
     "comments": 1
    }
   },
@@ -3888,6 +3981,11 @@
     "views": 2
    }
   },
+  "launch-2026-10/es/layers": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "launch-2026-10/es/performance": {
    "telegram": {
     "views": 1
@@ -3912,6 +4010,11 @@
    },
    "bluesky": {
     "likes": 2
+   }
+  },
+  "launch-2026-10/it/exports": {
+   "telegram": {
+    "views": 1
    }
   },
   "launch-2026-10/it/security": {
@@ -4121,6 +4224,11 @@
     "views": 1
    }
   },
+  "live/2026-12-08": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "problem-seeds-2026-12/01-seed-01-traffic-flat": {
    "telegram": {
     "views": 1
@@ -4183,7 +4291,7 @@
     "comments": 1
    },
    "x": {
-    "impressions": 4
+    "impressions": 6
    }
   },
   "promo-social-hub-2026-10/01-one-page-en": {
@@ -4208,9 +4316,6 @@
    }
   },
   "promo-social-hub-2026-10/06-copy-caption-es": {
-   "facebook": {
-    "likes": 1
-   },
    "linkedin": {
     "impressions": 10,
     "likes": 2,
@@ -5460,7 +5565,7 @@
     "impressions": 3
    },
    "telegram": {
-    "views": 360
+    "views": 361
    },
    "reddit": {
     "likes": 1
@@ -5793,9 +5898,6 @@
     "views": 4,
     "likes": 2,
     "comments": 1
-   },
-   "facebook": {
-    "likes": 1
    }
   },
   "tips-horror-headers-2026-10/03-haunted-404": {
@@ -5872,16 +5974,16 @@
  },
  "pages": {
   "Facebook Page": {
-   "asked": 331,
-   "answered": 331,
-   "insights": 331
+   "asked": 333,
+   "answered": 333,
+   "insights": 333
   }
  },
  "channels": {
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2026-12-08T00:26:29.889Z",
+   "at": "2026-12-08T16:27:46.740Z",
    "history": [
     {
      "date": "2026-11-05",

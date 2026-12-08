@@ -804,6 +804,10 @@
   "text": "Einige Seiten sind jedoch für KI-Antwortcrawler gesperrt.",
   "machine": true
  },
+ "But SPF needs more than ⟦1⟧ DNS lookups, so it fails everywhere.": {
+  "text": "Da SPF jedoch mehr als ⟦1⟧ DNS-Suchvorgänge benötigt, schlägt es überall fehl.",
+  "machine": true
+ },
  "But Strict-Transport-Security sets max-age to ⟦1⟧ days, and http:// reaches https through a temporary ⟦2⟧.": "Doch Strict-Transport-Security setzt max-age auf ⟦1⟧ Tage, und http:// erreicht https über eine temporäre ⟦2⟧.",
  "But Strict-Transport-Security sets max-age=⟦1⟧, about ⟦2⟧ minutes, so browsers forget the https-only rule almost as soon as they learn it.": "Doch Strict-Transport-Security setzt max-age=⟦1⟧, rund ⟦2⟧ Minuten, also vergessen Browser die Nur-https-Regel fast sofort wieder.",
  "But swiper ⟦1⟧ has a known flaw.": {
@@ -1003,6 +1007,10 @@
  },
  "Check front-end library versions against a known-flaw list on every release, and upgrade the ones that…": {
   "text": "Überprüfen Sie die Front-End-Bibliotheksversionen bei jeder Veröffentlichung anhand einer Liste bekannter Fehler und aktualisieren Sie diejenigen, die…",
+  "machine": true
+ },
+ "Check front-end library versions against a known-flaw list on every release, and upgrade the ones…": {
+  "text": "Überprüfen Sie bei jeder Veröffentlichung die Versionen der Front-End-Bibliothek anhand einer Liste bekannter Fehler und aktualisieren Sie diese…",
   "machine": true
  },
  "Check front-end library versions against a known-flaw list on every release, and upgrade the…": {
@@ -1484,6 +1492,10 @@
  "His advice is to encode brackets and use the same form in every link, canonical tag, sitemap and piece of structured data.": "Sein Rat: eckige Klammern kodieren und in jedem Link, Canonical-Tag, Sitemap und in den strukturierten Daten dieselbe Form verwenden.",
  "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads.": {
   "text": "Halten Sie jedes Tag bis zur Zustimmung zurück oder setzen Sie den Google Consent Mode v2 standardmäßig auf „Verweigert“, bevor ein Tag geladen wird.",
+  "machine": true
+ },
+ "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads…": {
+  "text": "Halten Sie jedes Tag bis zur Zustimmung zurück oder stellen Sie die Standardeinstellung für den Google Consent Mode v2 auf „Verweigert“ ein, bevor ein Tag geladen wird.",
   "machine": true
  },
  "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before…": {

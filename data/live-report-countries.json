@@ -708,6 +708,19 @@
    ],
    "at": "2026-11-13"
   },
+  "ajenglishforeveryone.com": {
+   "country": "DO",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry DO",
+    "phone +18096015661",
+    "written in es, spoken in DO",
+    "hreflang DO"
+   ],
+   "at": "2026-12-08"
+  },
   "albacinema.com.gt": {
    "country": "GT",
    "scope": "country",
@@ -2951,6 +2964,16 @@
    ],
    "at": "2026-11-19"
   },
+  "casabravard.com": {
+   "country": "DO",
+   "scope": "country",
+   "confidence": 0.85,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry DO"
+   ],
+   "at": "2026-12-08"
+  },
   "casacourses.com": {
    "country": "MA",
    "scope": "country",
@@ -3479,6 +3502,19 @@
     "written in es, spoken in EC"
    ],
    "at": "2026-11-09"
+  },
+  "chipax.com": {
+   "country": "CL",
+   "scope": "country",
+   "confidence": 0.93,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry CL",
+    "locale es-CL",
+    "locale es-CL (legal/contact page)",
+    "written in es, spoken in CL"
+   ],
+   "at": "2026-12-08"
   },
   "choice-route.com": {
    "country": "",
@@ -7946,6 +7982,19 @@
     "RDAP registrant in FO"
    ],
    "at": "2026-11-09"
+  },
+  "fmtransportrd.com": {
+   "country": "DO",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry DO",
+    "phone +1-829-633-9252",
+    "locale es-DO",
+    "locale es-DO"
+   ],
+   "at": "2026-12-08"
   },
   "fonreps.com": {
    "country": "ES",
@@ -13283,6 +13332,19 @@
     "address names NI (legal/contact page)"
    ],
    "at": "2026-11-09"
+  },
+  "monkeymatrdind.com": {
+   "country": "DO",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    "phone +18096382725",
+    "address names DO",
+    "locale es-DO",
+    "locale es-DO"
+   ],
+   "at": "2026-12-08"
   },
   "mono.la": {
    "country": "",
@@ -20786,6 +20848,18 @@
    ],
    "at": "2026-11-09"
   },
+  "topcattools.com": {
+   "country": "DO",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry DO",
+    "phone +18095321311",
+    "written in es, spoken in DO"
+   ],
+   "at": "2026-12-08"
+  },
   "topdigitalpanama.com": {
    "country": "PA",
    "scope": "country",
@@ -21894,6 +21968,19 @@
    ],
    "at": "2026-12-03"
   },
+  "velociuslc.com": {
+   "country": "DO",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry DO",
+    "address names DO",
+    "locale es-DO",
+    "written in es, spoken in DO"
+   ],
+   "at": "2026-12-08"
+  },
   "verywellhealth.com": {
    "country": "US",
    "scope": "country",
@@ -22558,6 +22645,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-16"
+  },
+  "widookgroup.com": {
+   "country": "DO",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry DO",
+    "phone +1 849 571 4043",
+    "phone +1(849) 571-4043 (legal/contact page)",
+    "address names DO (legal/contact page)"
+   ],
+   "at": "2026-12-08"
   },
   "wikidex.net": {
    "country": "ES",

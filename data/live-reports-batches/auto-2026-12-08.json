@@ -1,214 +1,46 @@
 {
  "batch": "auto-2026-12-08",
- "at": "2026-12-08T00:21:48.965Z",
+ "at": "2026-12-08T16:22:07.868Z",
  "posts": [
   {
-   "id": "u-hotelestequendama-com-co",
-   "host": "hotelestequendama.com.co",
+   "id": "u-unsl-edu-ar",
+   "host": "unsl.edu.ar",
    "title": [
-    "Scored {overall} of 100.",
-    "*The gap: JSON-LD.*"
+    "unsl.edu.ar: {overall}.",
+    "*The gap: form labels.*"
    ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 4 JSON-LD blocks do not parse.",
-   "action": "Validate each JSON-LD block after every release. One stray comma hides all of it.",
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 42 form controls have no label.",
+   "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
    "tags": [
-    "StructuredData",
-    "SEO",
-    "GEO"
+    "Accessibility",
+    "Forms",
+    "A11y"
    ],
    "scope": "Requested",
-   "fetchedAt": "2026-12-08T00:02:04.005Z",
+   "fetchedAt": "2026-12-08T15:18:54.149Z",
    "pages": 20,
-   "overall": 36,
-   "areas": {
-    "SEO": 73,
-    "GEO": 80,
-    "Analytics": 0,
-    "Security": 45,
-    "Accessibility": 0,
-    "Performance": 9
-   },
-   "fixLines": [
-    "// CT-04: Structured data on…",
-    "await page.goto(BASE + \"/tequendama-hotel-medellin.html\");",
-    "expect(found).toBeGreaterThanOrEqual(1);"
-   ],
-   "caseId": "CT-04",
-   "status": "pending"
-  },
-  {
-   "id": "u-hornybank-com",
-   "host": "hornybank.com",
-   "title": [
-    "hornybank.com: {overall}.",
-    "*The gap: page titles.*"
-   ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 3 pages have no title.",
-   "action": "Give every page a unique title of about 60 characters: the page first, the site second.",
-   "tags": [
-    "SEO",
-    "Titles",
-    "SERP"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-08T00:02:58.293Z",
-   "pages": 20,
-   "overall": 57,
-   "areas": {
-    "SEO": 46,
-    "GEO": 85,
-    "Analytics": 82,
-    "Security": 7,
-    "Accessibility": 57,
-    "Performance": 77
-   },
-   "fixLines": [
-    "// FN-02: www.hornybank.com has a title",
-    "await page.goto(BASE + \"/\");",
-    "await expect(page).toHaveTitle(/\\S/);"
-   ],
-   "caseId": "FN-02",
-   "status": "pending"
-  },
-  {
-   "id": "u-hostalprovidencia-com",
-   "host": "hostalprovidencia.com",
-   "title": [
-    "hostalprovidencia.com: {overall}.",
-    "*The gap: HSTS.*"
-   ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.",
-   "action": "Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.",
-   "tags": [
-    "WebSecurity",
-    "HSTS",
-    "HTTPS"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-08T00:03:29.623Z",
-   "pages": 20,
-   "overall": 46,
-   "areas": {
-    "SEO": 40,
-    "GEO": 85,
-    "Analytics": 74,
-    "Security": 15,
-    "Accessibility": 0,
-    "Performance": 72
-   },
-   "fixLines": [
-    "// SEC-02: www.hostalprovidencia.com sets HSTS",
-    "expect(headers[\"strict-transport-security\"]).toBeTruthy();"
-   ],
-   "caseId": "SEC-02",
-   "status": "pending"
-  },
-  {
-   "id": "u-hotbot-com",
-   "host": "hotbot.com",
-   "title": [
-    "hotbot.com: {overall}.",
-    "*The gap: outdated libraries.*"
-   ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But next.js 16.2.5 has known flaws.",
-   "action": "Check front-end library versions against a known-flaw list on every release, and upgrade the ones that are flagged.",
-   "tags": [
-    "WebSecurity",
-    "Dependencies",
-    "JavaScript"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-08T00:03:57.211Z",
-   "pages": 20,
-   "overall": 52,
-   "areas": {
-    "SEO": 59,
-    "GEO": 85,
-    "Analytics": 76,
-    "Security": 1,
-    "Accessibility": 19,
-    "Performance": 88
-   },
-   "fixLines": [
-    "// SEC-10: Front-end libraries on www.hotbot.com…",
-    "// expect(…) — open the report for the full Playwright sample"
-   ],
-   "caseId": "SEC-10",
-   "status": "pending"
-  },
-  {
-   "id": "u-hotel-argentino-com-ar",
-   "host": "hotel-argentino.com.ar",
-   "title": [
-    "hotel-argentino.com.ar: {overall}.",
-    "*The gap: meta descriptions.*"
-   ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 20 pages have no meta description.",
-   "action": "Write a description of about 150 characters for each key page, so you choose the snippet, not the crawler.",
-   "tags": [
-    "SEO",
-    "MetaDescription",
-    "SERP"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-08T00:04:29.549Z",
-   "pages": 20,
-   "overall": 49,
+   "overall": 51,
    "areas": {
     "SEO": 61,
-    "GEO": 69,
-    "Analytics": 44,
-    "Security": 30,
-    "Accessibility": 26,
-    "Performance": 69
+    "GEO": 83,
+    "Analytics": 89,
+    "Security": 0,
+    "Accessibility": 57,
+    "Performance": 31
    },
    "fixLines": [
-    "// CT-01: The meta description on…",
-    "await page.goto(BASE + \"/\");",
-    "const metas = page.locator('meta[name=\"description\"]');",
-    "expect(description.length).toBeGreaterThanOrEqual(50);",
-    "expect(description.length).toBeLessThanOrEqual(160);"
+    "// FM-01: Fields on…",
+    "await page.goto(BASE + \"/ubicaciones?tipo=oficinas\");",
+    "expect(found).toBe(0);"
    ],
-   "caseId": "CT-01",
+   "caseId": "FM-01",
    "status": "pending"
   },
   {
-   "id": "u-hoteldosmundos-com-ar",
-   "host": "hoteldosmundos.com.ar",
+   "id": "u-chipax-com",
+   "host": "chipax.com",
    "title": [
-    "hoteldosmundos.com.ar: {overall}.",
-    "*The gap: duplicate tags.*"
-   ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But analytics may count some visits twice.",
-   "action": "Load each measurement tag once, from one place, so every visit counts once.",
-   "tags": [
-    "Analytics",
-    "GA4",
-    "Measurement"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-08T00:05:49.169Z",
-   "pages": 5,
-   "overall": 66,
-   "areas": {
-    "SEO": 69,
-    "GEO": 77,
-    "Analytics": 28,
-    "Security": 69,
-    "Accessibility": 62,
-    "Performance": 85
-   },
-   "fixLines": [
-    "Keep one GA4 property per site and load gtag.js once, or manage it only inside Tag Manager."
-   ],
-   "caseId": "",
-   "status": "pending"
-  },
-  {
-   "id": "u-hotelmarbella-com-ar",
-   "host": "hotelmarbella.com.ar",
-   "title": [
-    "hotelmarbella.com.ar: {overall}.",
+    "chipax.com: {overall}.",
     "*The gap: framing.*"
    ],
    "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But other sites can frame the page.",
@@ -219,192 +51,23 @@
     "HTTPHeaders"
    ],
    "scope": "Requested",
-   "fetchedAt": "2026-12-08T00:07:13.430Z",
-   "pages": 11,
-   "overall": 57,
+   "fetchedAt": "2026-12-08T15:19:00.365Z",
+   "pages": 20,
+   "overall": 69,
    "areas": {
-    "SEO": 75,
-    "GEO": 83,
-    "Analytics": 89,
-    "Security": 7,
-    "Accessibility": 37,
-    "Performance": 70
+    "SEO": 97,
+    "GEO": 91,
+    "Analytics": 59,
+    "Security": 61,
+    "Accessibility": 26,
+    "Performance": 77
    },
    "fixLines": [
-    "// SEC-04: www.hotelmarbella.com.ar sets nosniff…",
+    "// SEC-04: www.chipax.com sets nosniff and a…",
     "expect([headers[\"x-content-type-options\"]].join(\" \")).toMatch(/nosniff/i);",
     "expect([headers[\"x-frame-options\"], headers[\"content-security-policy\"]].join(\" \")).toMat"
    ],
    "caseId": "SEC-04",
-   "status": "pending"
-  },
-  {
-   "id": "u-hotelmiramarperu-com",
-   "host": "hotelmiramarperu.com",
-   "title": [
-    "hotelmiramarperu.com: {overall}.",
-    "*The gap: form labels.*"
-   ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 11 form controls have no label.",
-   "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
-   "tags": [
-    "Accessibility",
-    "Forms",
-    "A11y"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-08T00:07:54.585Z",
-   "pages": 9,
-   "overall": 39,
-   "areas": {
-    "SEO": 78,
-    "GEO": 77,
-    "Analytics": 62,
-    "Security": 0,
-    "Accessibility": 0,
-    "Performance": 32
-   },
-   "fixLines": [
-    "// FM-01: Fields on…",
-    "await page.goto(BASE + \"/solicitud-evento/\");",
-    "expect(found).toBe(0);"
-   ],
-   "caseId": "FM-01",
-   "status": "pending"
-  },
-  {
-   "id": "u-hotelpanamericano-com-pe",
-   "host": "hotelpanamericano.com.pe",
-   "title": [
-    "Scored {overall} of 100.",
-    "*The gap: HSTS.*"
-   ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.",
-   "action": "Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.",
-   "tags": [
-    "WebSecurity",
-    "HSTS",
-    "HTTPS"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-08T00:08:35.297Z",
-   "pages": 16,
-   "overall": 48,
-   "areas": {
-    "SEO": 53,
-    "GEO": 77,
-    "Analytics": 89,
-    "Security": 0,
-    "Accessibility": 30,
-    "Performance": 54
-   },
-   "fixLines": [
-    "// SEC-02: hotelpanamericano.com.pe sets HSTS",
-    "expect(headers[\"strict-transport-security\"]).toBeTruthy();"
-   ],
-   "caseId": "SEC-02",
-   "status": "pending"
-  },
-  {
-   "id": "u-hoteltremobellavista-com",
-   "host": "hoteltremobellavista.com",
-   "title": [
-    "Scored {overall} of 100.",
-    "*The gap: alt text.*"
-   ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 98 images have no alt attribute.",
-   "action": "Describe what each image shows in its alt attribute, and use alt=\"\" on purely decorative ones.",
-   "tags": [
-    "Accessibility",
-    "A11y",
-    "WebDev"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-08T00:09:10.211Z",
-   "pages": 20,
-   "overall": 51,
-   "areas": {
-    "SEO": 67,
-    "GEO": 80,
-    "Analytics": 92,
-    "Security": 0,
-    "Accessibility": 31,
-    "Performance": 54
-   },
-   "fixLines": [
-    "// A11Y-01: Images on www.hoteltremobellavista.com…",
-    "await page.goto(BASE + \"/opiniones.html\");",
-    "expect(found).toBe(0);"
-   ],
-   "caseId": "A11Y-01",
-   "status": "pending"
-  },
-  {
-   "id": "u-hotienergietec-at",
-   "host": "hotienergietec.at",
-   "title": [
-    "hotienergietec.at: {overall}.",
-    "*The gap: the https redirect.*"
-   ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But plain http serves the site without redirecting.",
-   "action": "Redirect every http request to https with one permanent 301, then add HSTS.",
-   "tags": [
-    "WebSecurity",
-    "HTTPS",
-    "Redirects"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-08T00:09:41.936Z",
-   "pages": 20,
-   "overall": 51,
-   "areas": {
-    "SEO": 41,
-    "GEO": 80,
-    "Analytics": 47,
-    "Security": 24,
-    "Accessibility": 34,
-    "Performance": 85
-   },
-   "fixLines": [
-    "// SEC-01: http://hotienergietec.at/ redirects to…",
-    "expect([301, 302, 307, 308]).toContain(res.status());",
-    "expect(res.headers().location || \"\").toMatch(/^https:\\/\\//);"
-   ],
-   "caseId": "SEC-01",
-   "status": "pending"
-  },
-  {
-   "id": "u-hottg-com",
-   "host": "hottg.com",
-   "title": [
-    "hottg.com: {overall}.",
-    "*The gap: form labels.*"
-   ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 20 form controls have no label.",
-   "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
-   "tags": [
-    "Accessibility",
-    "Forms",
-    "A11y"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-08T00:15:37.991Z",
-   "pages": 20,
-   "overall": 54,
-   "areas": {
-    "SEO": 43,
-    "GEO": 83,
-    "Analytics": 62,
-    "Security": 23,
-    "Accessibility": 35,
-    "Performance": 85
-   },
-   "fixLines": [
-    "// FM-01: Fields on www.hottg.com have labels",
-    "await page.goto(BASE + \"/\");",
-    "expect(found).toBe(0);"
-   ],
-   "caseId": "FM-01",
    "status": "pending"
   }
  ]
