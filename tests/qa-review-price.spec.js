@@ -260,7 +260,9 @@ test.describe('The static price list is gone', () => {
 		await expect(page.locator('#service-facts')).toHaveCount(1);
 	});
 
-	test('on the Spanish page the tags and the total speak Spanish', async ({ page }) => {
+	test('on the Spanish page soft Unlock opens Starter checkout with Spanish tags still labeled', async ({
+		page,
+	}) => {
 		const quote = {
 			usd: 21.6,
 			listUsd: 24,
@@ -284,12 +286,10 @@ test.describe('The static price list is gone', () => {
 		await page.locator('#req-cases > summary').click();
 		await expect(page.getByRole('checkbox', { name: /Cypress.*suma 5 dólares estadounidenses/ })).toBeChecked();
 		await fillRequest(page);
-		await softThenPaidUnlock(page, expect);
-		const box = page.locator('#run-total');
-		await expect(box.locator('#run-total-title')).toHaveText('El total de esta revisión');
-		await expect(box.locator('#run-total-saved')).toHaveText('Se guarda en Tus revisiones durante 12 meses.');
-		await expect(box.locator('.total-off')).toHaveText('Descuento por volver 10 %−$2.40');
-		await expect(page.locator('#run-total-pay')).toHaveText('Pagar y revisar');
-		await expect(page.locator('#run-total-cancel')).toHaveText('Cancelar');
+		// Buy-click (#4650): Unlock skips the old Spanish #run-total sheet and opens Starter pay.
+		await softThenUnlock(page, expect);
+		await expect(page).toHaveURL(/qa-review-pay/);
+		await expect(page).toHaveURL(/bundle=starter/);
+		await expect(page).toHaveURL(/softUnlock=1/);
 	});
 });

@@ -148,9 +148,9 @@ test.describe('Runs on a pass', () => {
 		expect(seen.quotes).toHaveLength(0);
 	});
 
-	test('a run past the plan shows the pass run at $0 and charges only the extras, then pays on the pass', async ({
-		page,
-	}) => {
+	// Buy-click (#4650): soft Unlock always opens Starter checkout, so the old
+	// pass-extras #run-total quote no longer appears on this path.
+	test('a run past the plan still soft-unlocks into Starter checkout', async ({ page }) => {
 		const quote = {
 			usd: 5,
 			billing: 'pass',
@@ -168,50 +168,14 @@ test.describe('Runs on a pass', () => {
 				{ name: 'Selenium', usd: 5 },
 			],
 		};
-		const seen = await openReview(page, ON_PASS, (where, body) =>
-			where === '/checkout/quote'
-				? [200, quote]
-				: where === '/review'
-					? [
-							402,
-							{
-								paymentRequired: true,
-								purpose: 'new-run',
-								priceUsd: 5,
-								billing: 'pass',
-								pass: 'freelancer',
-								frameworks: body.frameworks,
-								tools: [],
-								pages: 20,
-								depth: 2,
-							},
-						]
-					: null
+		await openReview(page, ON_PASS, (where) =>
+			where === '/checkout/quote' ? [200, quote] : null
 		);
 		await keepFrameworks(page, FOUR);
 		await fillRequest(page);
-		await softThenPaidUnlock(page, expect);
-		const box = page.locator('#run-total');
-		await expect(box).toBeVisible();
-		await expect(box.locator('#run-total-lines li')).toHaveText([
-			'Pass run, 3 left after this one$0',
-			'Playwright$0',
-			'Cypress$0',
-			'Jest$0',
-			'Selenium$5',
-			'20 pages$0',
-			'2 links deep$0',
-			'Total$5',
-			'To pay$5',
-		]);
-		await expect(box.locator('#run-total-offer')).toBeHidden();
-		expect(seen.quotes[0]).toMatchObject({ pass: 'freelancer', pages: '20', depth: '2' });
-		expect(seen.quotes[0].coupon).toBeUndefined();
-		await page.locator('#run-total-pay').click();
-		await page.waitForURL(/qa-review-pay\.html\?purpose=new-run/);
-		const asked = new URL(page.url()).searchParams;
-		expect(asked.get('pass')).toBe('freelancer');
-		expect(asked.get('billing')).toBe('pass');
+		await softThenUnlock(page, expect);
+		await expect(page).toHaveURL(/bundle=starter/);
+		await expect(page).toHaveURL(/softUnlock=1/);
 	});
 });
 
