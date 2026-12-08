@@ -8855,6 +8855,12 @@
 			});
 			const body = await res.json();
 			if (res.ok && body.report && body.paid) {
+				if (body.campaignClaimed) {
+					if (window.SiteAnalytics)
+						SiteAnalytics.trackEvent('blow_push_free_claim', 'URL Review', report.id || 'claim');
+					if (window.ProductEvents && ProductEvents.paywallViewed)
+						ProductEvents.paywallViewed('blow_push_free_claim', report.id);
+				}
 				render(body);
 				setStatus(
 					body.campaignClaimed
