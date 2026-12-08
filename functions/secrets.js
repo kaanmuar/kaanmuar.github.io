@@ -76,6 +76,7 @@ const BY_FUNCTION = {
 		'REVIEW_GSC_OAUTH_CLIENT_SECRET',
 		'REVIEW_GSC_TOKEN_ENCRYPTION_KEY',
 		'REVIEW_EVIDENCE_SECRET',
+		// REVIEW_SHARE_SECRET is optional (#4830); url-review-share.js falls back to REVIEW_EVIDENCE_SECRET.
 	]),
 	reviewRun: list(MAIL, SCAN, SITE_TOKEN, ['QA_TEST_KEY', 'TURNSTILE_SECRET_KEY', 'QA_LAB_MCP_KEY']),
 	reviewBrowser: list(BROWSER),

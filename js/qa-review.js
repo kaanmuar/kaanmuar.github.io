@@ -7769,6 +7769,7 @@
 		if (!report) return;
 		const sample = !!payload.sample;
 		if (
+			!payload.shared &&
 			!sample &&
 			!payload.paid &&
 			!report.preview &&
@@ -7785,6 +7786,8 @@
 			return;
 		}
 		current = payload;
+		window.__qaReviewCurrent = payload;
+		document.body.classList.toggle('share-readonly', !!payload.shared);
 		liveId = report.id;
 		noteProductEvents(payload, report);
 		if (!sample) remember(report.id);
@@ -7810,7 +7813,7 @@
 		dash.classList.add('open');
 		document.body.style.overflow = 'hidden';
 		const state = report.status === 'stopped' ? 'Stopped' : 'Complete';
-		const paid = !!payload.paid;
+		const paid = !!payload.paid || !!payload.shared;
 		paintStagingMark(report);
 		paintVisuals(report, paid);
 		paintInsights(report, paid, fixed);
@@ -7998,10 +8001,13 @@
 				.join('') || '<p class="muted">' + esc(rc.t('casesNone')) + '</p>';
 		paintWatch(report, paid);
 		paintCsat(report, sample);
-		const link = location.origin + location.pathname + '?report=' + encodeURIComponent(report.id);
+		const link = payload.shared
+			? location.href
+			: location.origin + location.pathname + '?report=' + encodeURIComponent(report.id);
 		document.getElementById('share-link').textContent = link;
 		protectNames(dash);
 		paintIndex();
+		if (window.QAReviewShare) QAReviewShare.onRender(payload);
 	}
 
 	// Post-report CSAT on the live dashboard for the signed-in asker (#3556).
@@ -9998,6 +10004,10 @@
 
 	const sharedWith = new URLSearchParams(location.search);
 	const shared = sharedWith.get('report');
+	const shareSnapshotId = String(sharedWith.get('share') || '')
+		.replace(/[^a-f0-9]/g, '')
+		.slice(0, 32);
+	const shareSnapshotToken = String(sharedWith.get('token') || '').slice(0, 200);
 	// From the account page: ?vs= paints the pair of saved reviews the server built, and ?compare= readies a new competitor.
 	function showSharedCompare(body) {
 		const card = document.getElementById('compare');
@@ -10036,6 +10046,41 @@
 		} catch (error) {
 			/* the saved copy stays on the page */
 		}
+	}
+
+	if (shareSnapshotId && shareSnapshotToken) {
+		dismissGate();
+		setStatus('Opening the shared snapshot…', false);
+		fetch(
+			endpoint() +
+				'/review/share?id=' +
+				encodeURIComponent(shareSnapshotId) +
+				'&token=' +
+				encodeURIComponent(shareSnapshotToken),
+			{ credentials: 'omit' }
+		)
+			.then((res) => res.json().then((body) => ({ res, body })))
+			.then(({ res, body }) => {
+				if (!res.ok || !body.report) throw new Error(body.error || 'That shared report was not found.');
+				render({
+					report: body.report,
+					frameworks: [],
+					paid: true,
+					shared: true,
+					expiresAt: body.expiresAt || '',
+				});
+				setStatus(
+					body.expiresAt
+						? 'Read-only snapshot for ' +
+								(body.report.host || 'this site') +
+								'. Link expires ' +
+								body.expiresAt.slice(0, 10) +
+								' (UTC).'
+						: 'Read-only snapshot for ' + (body.report.host || 'this site') + '.',
+					false
+				);
+			})
+			.catch((error) => setStatus(error.message, true));
 	}
 
 	if (shared) {
