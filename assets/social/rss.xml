@@ -389,6 +389,20 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/03-u-portal-unimar-br.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
+      <title>AgriciDaniel/on-page-vision-pro: Full-page CRO, visual hierarchy, accessibility, and on-page SEO/GEO audit studio built with Express, React 19, Playwright, sharp, and Gemini 4 + Nano Banana 2.1.</title>
+      <link>https://carlosandmunoz.com/social/pick/agricidaniel-on-page-vision-pro-full-page-cro-visual-hierarc.html</link>
+      <guid isPermaLink="false">pick/agricidaniel-on-page-vision-pro-full-page-cro-visual-hierarc</guid>
+      <pubDate>Tue, 08 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Testing</category>
+      <description>Full-page CRO, visual hierarchy, accessibility, and on-page SEO/GEO audit studio built with Express, React 19, Playwright, sharp, and Gemini 4 + Nano Banana 2.1.
+
+Via GitHub, by AgriciDaniel, 2026-11-27.
+
+https://github.com/AgriciDaniel/on-page-vision-pro</description>
+      <media:content url="https://opengraph.githubassets.com/1/AgriciDaniel/on-page-vision-pro" medium="image"/>
+    </item>
+    <item>
       <title>ARIA Snapshots: The Assertion Layer Your Locators Are Missing</title>
       <link>https://carlosandmunoz.com/social/pick/aria-snapshots-the-assertion-layer-your-locators-are-missing.html</link>
       <guid isPermaLink="false">pick/aria-snapshots-the-assertion-layer-your-locators-are-missing</guid>
@@ -415,6 +429,34 @@ Via Search Engine Journal, by Katie Morton, 2026-12-07.
 
 https://www.searchenginejournal.com/what-belongs-in-your-2027-ai-search-plan-free-sej-live-event/599745/</description>
       <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/sej-live.webp" medium="image"/>
+    </item>
+    <item>
+      <title>Chrome DevTools Performance Tracks for Web Components</title>
+      <link>https://carlosandmunoz.com/social/pick/chrome-devtools-performance-tracks-for-web-components.html</link>
+      <guid isPermaLink="false">pick/chrome-devtools-performance-tracks-for-web-components</guid>
+      <pubDate>Tue, 08 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Performance</category>
+      <description>When I’m staring at a slow page, I usually open the Performance panel in Chrome DevTools and record a profile, click around and use the page and then look over the results in the timeline view, where I study the different tracks for network requests and for the main thread, to see if I can […]
+
+Via Web Performance Calendar, by Den Odell, 2026-12-07.
+
+https://calendar.perfplanet.com/2026/tuppence-devtools-web-components/</description>
+      <media:content url="https://calendar.perfplanet.com/wp-content/uploads/2026/12/den-scaled.png" medium="image"/>
+    </item>
+    <item>
+      <title>CVE-2026-115875: EverOS: Path traversal in the knowledge document upload via unvalidated filename</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-115875-everos-path-traversal-in-the-knowledge-docum.html</link>
+      <guid isPermaLink="false">pick/cve-2026-115875-everos-path-traversal-in-the-knowledge-docum</guid>
+      <pubDate>Tue, 08 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>**Action: upgrade to `everos` 1.2.1.** Every release except `1.1.4` is affected — see the table below for the exact ranges. ### Impact The knowledge document upload used the client-supplied filename to build the path where the original file is stored, without validating it. A filename containing `..` or an absolute path could therefore place the uploaded bytes outside the document directory —…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-07. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-grm3-hcqf-hm28</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
     </item>
     <item>
       <title>CVE-2026-140118: node-tar: Uncapped linkpath drives quadratic getDirs in async path reservation causing uncatchable OOM DoS</title>
@@ -885,66 +927,6 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
 #Accessibility #Programming #WebAssembly #QA #A11y #QAlab</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-04/feed/07-u-fidelityunited-ae.jpg" length="232452" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-04/feed/07-u-fidelityunited-ae.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>filippadesign.cl: 78. The gap: text contrast.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-04/09-u-filippadesign-cl.html</link>
-      <guid isPermaLink="false">auto-2026-12-04/09-u-filippadesign-cl</guid>
-      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But elements must meet minimum color contrast ratio thresholds.
-
-Carry this forward: Keep body text at a 4.5:1 contrast ratio or more against its background.
-
-One automated analysis of public pages on 4 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
-Report: https://carlosandmunoz.com/qa-review.html?live=u-filippadesign-cl
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #Automation #QA #Contrast #A11y #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-04/feed/09-u-filippadesign-cl.jpg" length="237913" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-04/feed/09-u-filippadesign-cl.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>friendsweek.com: 74. The gap: HSTS.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-05/04-u-friendsweek-com.html</link>
-      <guid isPermaLink="false">auto-2026-12-05/04-u-friendsweek-com</guid>
-      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.
-
-Carry this forward: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
-
-One automated analysis of public pages on 5 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
-Full report: https://carlosandmunoz.com/qa-review.html?live=u-friendsweek-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #SoftwareTesting #DevOps #QA #HSTS #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-05/feed/04-u-friendsweek-com.jpg" length="231536" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-05/feed/04-u-friendsweek-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>frimpiantiroma.it: 59. The gap: ARIA roles.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-05/05-u-frimpiantiroma-it.html</link>
-      <guid isPermaLink="false">auto-2026-12-05/05-u-frimpiantiroma-it</guid>
-      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But certain ARIA roles must be contained by particular parents.
-
-The lesson for every team: Use native HTML elements first. When you use ARIA roles, nest them the way the role requires.
-
-One automated analysis of public pages on 5 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
-Report: https://carlosandmunoz.com/qa-review.html?live=u-frimpiantiroma-it
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #DevOps #Automation #QA #ARIA #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-05/feed/05-u-frimpiantiroma-it.jpg" length="238359" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-05/feed/05-u-frimpiantiroma-it.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

@@ -1,5 +1,5 @@
 {
- "since": "2026-12-08T11:00:36.142Z",
+ "since": "2026-12-08T15:19:00.519Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
@@ -704,14 +704,20 @@
   "humanitairehub.com": "2026-12-08",
   "hurtigrutensvalbard.com": "2026-12-08",
   "hvc.com.do": "2026-12-08",
-  "hvo.com.ar": "2026-12-08"
+  "hvo.com.ar": "2026-12-08",
+  "unsl.edu.ar": "2026-12-08",
+  "chipax.com": "2026-12-08"
  },
  "recent": [
+  "sec-frame",
+  "a11y-labels",
   "sec-libraries",
   "sec-hsts",
-  "sec-spf-lookups",
-  "ax-aria-required-children",
-  "sec-hsts"
+  "sec-spf-lookups"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2026-12-08",
+  "count": 2,
+  "at": "2026-12-08T16:22:07.868Z"
+ }
 }

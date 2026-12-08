@@ -5424,6 +5424,39 @@
    "image": "https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/sej-live.webp",
    "youtube": "",
    "cat": "GEO"
+  },
+  {
+   "id": "pick/chrome-devtools-performance-tracks-for-web-components",
+   "date": "2026-12-08",
+   "lang": "en",
+   "title": "Chrome DevTools Performance Tracks for Web Components",
+   "text": "When I’m staring at a slow page, I usually open the Performance panel in Chrome DevTools and record a profile, click around and use the page and then look over the results in the timeline view, where I study the different tracks for network requests and for the main thread, to see if I can […]\n\nVia Web Performance Calendar, by Den Odell, 2026-12-07.",
+   "url": "https://calendar.perfplanet.com/2026/tuppence-devtools-web-components/",
+   "image": "https://calendar.perfplanet.com/wp-content/uploads/2026/12/den-scaled.png",
+   "youtube": "",
+   "cat": "Performance"
+  },
+  {
+   "id": "pick/cve-2026-115875-everos-path-traversal-in-the-knowledge-docum",
+   "date": "2026-12-08",
+   "lang": "en",
+   "title": "CVE-2026-115875: EverOS: Path traversal in the knowledge document upload via unvalidated filename",
+   "text": "**Action: upgrade to `everos` 1.2.1.** Every release except `1.1.4` is affected — see the table below for the exact ranges. ### Impact The knowledge document upload used the client-supplied filename to build the path where the original file is stored, without validating it. A filename containing `..` or an absolute path could therefore place the uploaded bytes outside the document directory —…\n\nVia GitHub Advisories, by GitHub Advisory, 2026-12-07. Credit: GitHub Advisory Database (CC BY 4.0).",
+   "url": "https://github.com/advisories/GHSA-grm3-hcqf-hm28",
+   "image": "https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png",
+   "youtube": "",
+   "cat": "Security"
+  },
+  {
+   "id": "pick/agricidaniel-on-page-vision-pro-full-page-cro-visual-hierarc",
+   "date": "2026-12-08",
+   "lang": "en",
+   "title": "AgriciDaniel/on-page-vision-pro: Full-page CRO, visual hierarchy, accessibility, and on-page SEO/GEO audit studio built with Express, React 19, Playwright, sharp, and Gemini 4 + Nano Banana 2.1.",
+   "text": "Full-page CRO, visual hierarchy, accessibility, and on-page SEO/GEO audit studio built with Express, React 19, Playwright, sharp, and Gemini 4 + Nano Banana 2.1.\n\nVia GitHub, by AgriciDaniel, 2026-11-27.",
+   "url": "https://github.com/AgriciDaniel/on-page-vision-pro",
+   "image": "https://opengraph.githubassets.com/1/AgriciDaniel/on-page-vision-pro",
+   "youtube": "",
+   "cat": "Testing"
   }
  ],
  "decisions": {
@@ -5438,6 +5471,7 @@
   "0576321fdc03": "approved",
   "06961cc502f7": "approved",
   "06bc81fc60ef": "approved",
+  "06e86c31b2b9": "approved",
   "08e73ac4ee3c": "approved",
   "098612819f0d": "approved",
   "09b66576abb7": "approved",
@@ -5540,6 +5574,7 @@
   "36c329655a3e": "approved",
   "37334e20d2ba": "approved",
   "37543f1bd2cd": "approved",
+  "37c13c09477d": "approved",
   "3818f0700833": "approved",
   "382504315744": "approved",
   "3a443a3fd91c": "approved",
@@ -5698,6 +5733,7 @@
   "8ed7e287ee16": "approved",
   "90683225ef1c": "approved",
   "90d81f27e703": "approved",
+  "90fdb3e6e48b": "approved",
   "92225b3ff1de": "approved",
   "938293bb33fd": "approved",
   "93d374412652": "approved",

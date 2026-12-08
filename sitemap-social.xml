@@ -595,6 +595,11 @@
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/launch-2026-10/es/layers-portrait.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://carlosandmunoz.com/social/pick/agricidaniel-on-page-vision-pro-full-page-cro-visual-hierarc.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <image:image><image:loc>https://opengraph.githubassets.com/1/AgriciDaniel/on-page-vision-pro</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://carlosandmunoz.com/social/pick/aria-snapshots-the-assertion-layer-your-locators-are-missing.html</loc>
     <lastmod>2026-12-08</lastmod>
     <image:image><image:loc>https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fgaryparker.dev%2Fblog%2Faria-snapshots-assertion-layer%2Fopengraph-image</image:loc></image:image>
@@ -603,6 +608,16 @@
     <loc>https://carlosandmunoz.com/social/pick/before-you-finalize-your-2027-search-plan-join-us-free-event.html</loc>
     <lastmod>2026-12-08</lastmod>
     <image:image><image:loc>https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/sej-live.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/chrome-devtools-performance-tracks-for-web-components.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <image:image><image:loc>https://calendar.perfplanet.com/wp-content/uploads/2026/12/den-scaled.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-115875-everos-path-traversal-in-the-knowledge-docum.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/pick/cve-2026-140118-node-tar-uncapped-linkpath-drives-quadratic-.html</loc>

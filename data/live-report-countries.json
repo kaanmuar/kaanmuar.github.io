@@ -3503,6 +3503,19 @@
    ],
    "at": "2026-11-09"
   },
+  "chipax.com": {
+   "country": "CL",
+   "scope": "country",
+   "confidence": 0.93,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry CL",
+    "locale es-CL",
+    "locale es-CL (legal/contact page)",
+    "written in es, spoken in CL"
+   ],
+   "at": "2026-12-08"
+  },
   "choice-route.com": {
    "country": "",
    "scope": "worldwide",
@@ -21954,6 +21967,19 @@
     "written in es, spoken in CR"
    ],
    "at": "2026-12-03"
+  },
+  "velociuslc.com": {
+   "country": "DO",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry DO",
+    "address names DO",
+    "locale es-DO",
+    "written in es, spoken in DO"
+   ],
+   "at": "2026-12-08"
   },
   "verywellhealth.com": {
    "country": "US",
