@@ -14689,7 +14689,7 @@ exports.jarvis = functions
 						ua: cleanText(body.ua || (req.headers && req.headers['user-agent']) || '', 300),
 					}
 				);
-			else if (op === 'github-act') out = await jarvisGithubAct(body, operator);
+			} else if (op === 'github-act') out = await jarvisGithubAct(body, operator);
 			else if (op === 'log')
 				out = await jarvisLog.read(getFirestore(), {
 					since: body.since,
