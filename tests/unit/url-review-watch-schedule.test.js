@@ -692,7 +692,7 @@ test('interestIdOf matches the interest doc id and the pilot reminder mail reads
 	assert.match(customerMail.watchPilotReminderMail({ daysLeft: 1, expiresAt: '2026-12-08' }).subject, /ends tomorrow/);
 });
 
-test('pilot offer / active / reminder mails are localized in all six languages (#4824)', () => {
+test('pilot offer / active / reminder mails are localized in all six languages (#4821 / #4824)', () => {
 	const stopUrl = 'https://example.com/stop?t=abc';
 	const builds = (lang) => [
 		customerMail.watchPilotOfferMail({ lang, requestedTier: 'growth', requestedCap: 20, cadencePref: 'daily', stopUrl }),
@@ -730,10 +730,33 @@ test('pilot offer / active / reminder mails are localized in all six languages (
 	assert.match(es[0].text, /Tu cuenta: https:\/\/\S+account=watch/, 'links the account page');
 });
 
-test('pilot mails fall back to English for a missing or unknown language (#4824)', () => {
-	assert.equal(customerMail.watchPilotOfferMail({ requestedTier: 'starter', requestedCap: 5 }).lang, 'en');
-	assert.equal(customerMail.watchPilotActiveMail({ lang: 'xx' }).lang, 'en');
-	assert.equal(customerMail.watchPilotReminderMail({ lang: 'ES-mx', daysLeft: 3 }).lang, 'es');
+test('pilot mails fall back to English for a missing or unknown language (#4821 / #4824)', () => {
+	const warns = [];
+	const prev = console.warn;
+	console.warn = (...args) => warns.push(args.join(' '));
+	try {
+		assert.equal(customerMail.watchPilotOfferMail({ requestedTier: 'starter', requestedCap: 5 }).lang, 'en');
+		assert.equal(customerMail.watchPilotActiveMail({ lang: 'xx' }).lang, 'en');
+		assert.equal(customerMail.watchPilotReminderMail({ lang: 'ES-mx', daysLeft: 3 }).lang, 'es');
+		assert.ok(warns.some((line) => line.includes('unknown mail lang') && line.includes('xx')));
+		assert.equal(warns.filter((line) => line.includes('unknown mail lang')).length, 1);
+	} finally {
+		console.warn = prev;
+	}
+});
+
+test('mailBook falls back to English and warns when a watch copy locale is missing (#4821)', () => {
+	const book = { en: { subject: 'English only' }, es: { subject: 'Solo español' } };
+	const warns = [];
+	const prev = console.warn;
+	console.warn = (...args) => warns.push(args.join(' '));
+	try {
+		assert.equal(customerMail.mailBook(book, 'es', 'watch-pilot').subject, 'Solo español');
+		assert.equal(customerMail.mailBook(book, 'pt', 'watch-pilot').subject, 'English only');
+		assert.ok(warns.some((line) => line.includes('watch-pilot') && line.includes('pt')));
+	} finally {
+		console.warn = prev;
+	}
 });
 
 test('interest language is kept and reaches the pilot reminder (#4824)', () => {
