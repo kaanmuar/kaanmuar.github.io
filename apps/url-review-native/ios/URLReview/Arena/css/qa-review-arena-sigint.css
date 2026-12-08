@@ -1,4 +1,4 @@
-/* A2 SIGINT Wall: dark ops matrix, hairline grid, honest spline traces. */
+/* A2 SIGINT Wall: matrix grid, nodes, traces, telemetry rail, monitor strip. */
 .sw-root {
 	--sw-bg: #050810;
 	--sw-grid: rgba(72, 168, 196, 0.12);
@@ -39,9 +39,9 @@
 	margin-bottom: 12px;
 }
 .sw-badge {
-	padding: 2px 8px;
+	padding: 2px 10px;
 	font-size: 10px;
-	letter-spacing: 0.18em;
+	letter-spacing: 0.2em;
 	text-transform: uppercase;
 	color: var(--sw-wip);
 	border: 1px solid var(--sw-line);
@@ -56,6 +56,13 @@
 	color: var(--sw-dim);
 }
 .sw-count { margin: 0; font-weight: 600; }
+
+.sw-main {
+	display: grid;
+	grid-template-columns: 1fr minmax(130px, 160px);
+	gap: 10px;
+	align-items: stretch;
+}
 
 .sw-wall {
 	position: relative;
@@ -103,11 +110,7 @@
 	text-align: center;
 	color: var(--sw-dim);
 }
-.sw-nodes {
-	display: flex;
-	flex-direction: column;
-	gap: 6px;
-}
+.sw-nodes { display: flex; flex-direction: column; gap: 6px; }
 
 .sw-node {
 	display: grid;
@@ -150,14 +153,6 @@
 .sw-node[data-status='done'] { --sw-c: var(--sw-done); border-color: rgba(62, 232, 168, 0.45); }
 .sw-node[data-status='fail'] { --sw-c: var(--sw-fail); border-style: dashed; }
 .sw-node[data-status='risk'] { --sw-c: var(--sw-risk); }
-.sw-node[data-status='risk'] .sw-node-dot::after {
-	content: '';
-	position: absolute;
-	width: 6px;
-	height: 6px;
-	border-radius: 50%;
-	box-shadow: 0 0 0 2px var(--sw-risk);
-}
 .sw-node[data-status='skip'] {
 	--sw-c: var(--sw-skip);
 	opacity: 0.55;
@@ -165,7 +160,6 @@
 	border-style: dashed;
 }
 .sw-node[data-status='skip'] .sw-node-label { text-decoration: line-through; }
-
 .sw-node[data-status='done'] .sw-node-state,
 .sw-node[data-status='wip'] .sw-node-state,
 .sw-node[data-status='fail'] .sw-node-state,
@@ -178,6 +172,81 @@
 	background: rgba(160, 210, 220, 0.06);
 }
 
+/* Telemetry rail */
+.sw-telem {
+	padding: 10px;
+	border: 1px solid var(--sw-line);
+	border-radius: 4px;
+	background: rgba(3, 8, 14, 0.92);
+	min-height: 200px;
+}
+.sw-telem-title {
+	margin: 0 0 10px;
+	font-size: 10px;
+	font-weight: 600;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: var(--sw-dim);
+	writing-mode: horizontal-tb;
+}
+.sw-telem-body { display: flex; flex-direction: column; gap: 8px; }
+.sw-telem-wait {
+	margin: 0;
+	font-size: 11px;
+	color: var(--sw-dim);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+.sw-telem-counter {
+	padding: 6px 8px;
+	border: 1px solid var(--sw-line);
+	border-radius: 3px;
+	background: rgba(0, 0, 0, 0.35);
+}
+.sw-telem-val {
+	display: block;
+	font-size: 18px;
+	font-weight: 700;
+	color: var(--sw-wip);
+	line-height: 1.1;
+}
+.sw-telem-src {
+	display: block;
+	margin-top: 2px;
+	font-size: 9px;
+	color: var(--sw-dim);
+	text-transform: uppercase;
+	letter-spacing: 0.1em;
+}
+
+.sw-monitor {
+	display: flex;
+	gap: 10px;
+	align-items: baseline;
+	margin-top: 10px;
+	padding: 8px 10px;
+	border: 1px solid var(--sw-line);
+	border-radius: 3px;
+	background: rgba(0, 0, 0, 0.45);
+	font-size: 11px;
+	overflow: hidden;
+}
+.sw-monitor-label {
+	flex: 0 0 auto;
+	font-size: 9px;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	color: var(--sw-wip);
+}
+.sw-monitor-line {
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	color: var(--sw-ink);
+}
+
 .sw-root.is-soft .sw-col-map,
 .sw-root.is-soft .sw-col-render,
 .sw-root.is-soft .sw-col-threat,
@@ -188,7 +257,8 @@
 
 .sw-root.freeze .sw-node[data-status='wip'] .sw-node-dot { animation: none; }
 .sw-root.freeze .sw-trace[data-live] { animation: none; }
-.sw-root.freeze .sw-wall { filter: saturate(0.4); border-color: var(--sw-risk); }
+.sw-root.freeze .sw-main { filter: saturate(0.4); }
+.sw-root.freeze .sw-wall { border-color: var(--sw-risk); }
 
 .sw-detail {
 	margin-top: 10px;
@@ -232,6 +302,7 @@
 
 @media (max-width: 720px) {
 	.sw-root { padding: 10px; }
+	.sw-main { grid-template-columns: 1fr; }
 	.sw-grid { grid-template-columns: 1fr; }
 }
 
@@ -242,4 +313,21 @@
 		animation: none !important;
 		transition: none !important;
 	}
+}
+/* Auditor: STOP stencil when run freezes (no skip remap) */
+.freeze::after,
+.is-freeze::after,
+.pb-freeze::after {
+	content: "STOP";
+	position: absolute;
+	right: 12px;
+	top: 12px;
+	z-index: 5;
+	padding: 2px 8px;
+	font: 700 11px/1.2 ui-monospace, Menlo, monospace;
+	letter-spacing: 0.14em;
+	color: #f0c85a;
+	border: 1px solid rgba(240, 200, 90, 0.55);
+	background: rgba(14, 16, 21, 0.75);
+	pointer-events: none;
 }

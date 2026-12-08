@@ -1,5 +1,5 @@
-/* A3 Caseboard skin for the Live Arena: cork evidence board with pinned cards and schematic threads.
-   Reads the same model as ReviewConsole; nothing here is invented. Entry: ReviewCaseboard.mount(wrap, getModel). */
+/* A3 Caseboard skin: white evidence cards on cork, threads, honest PASS/RISK/FAIL counts.
+   Entry: ReviewCaseboard.mount(wrap, getModel) -> { sync(), destroy(), snapshot() }. */
 (function () {
 	'use strict';
 
@@ -32,6 +32,21 @@
 		return map;
 	}
 
+	function tally(m, ids) {
+		var pass = 0;
+		var risk = 0;
+		var fail = 0;
+		ids.forEach(function (id) {
+			var raw = (m.stages && m.stages[id]) || 'idle';
+			if (raw === 'active' || raw === 'running') raw = 'wip';
+			else if (raw === 'pass') raw = 'done';
+			if (raw === 'done') pass++;
+			else if (raw === 'risk') risk++;
+			else if (raw === 'fail') fail++;
+		});
+		return { pass: pass, risk: risk, fail: fail };
+	}
+
 	function create(wrap, getModel, opts) {
 		var labels = labelMap();
 		var P = { cards: {}, sig: '', open: '', destroyed: false, link: null, order: [], threadRaf: 0, prevStatus: {} };
@@ -43,13 +58,13 @@
 		}
 
 		var root = h('section', { class: 'cb-root', 'aria-label': 'Caseboard evidence review' });
-		var count = h('p', { class: 'cb-count', role: 'status' });
 		var host = h('span', { class: 'cb-host' });
+		var hdrCounts = h('p', { class: 'cb-hdr-counts', role: 'status' });
 		var softBadge = h('span', { class: 'cb-soft-badge', hidden: 'hidden', text: 'Frosted' });
 		var head = h('header', { class: 'cb-head' }, [
 			h('span', { class: 'cb-badge', text: 'Caseboard' }),
 			host,
-			count,
+			hdrCounts,
 			softBadge
 		]);
 		var board = h('div', { class: 'cb-board' });
@@ -60,11 +75,23 @@
 		board.appendChild(threads);
 		board.appendChild(columns);
 		var drawer = h('aside', { class: 'cb-drawer', hidden: 'hidden', 'aria-live': 'polite' });
+		var foot = h('footer', { class: 'cb-foot', role: 'status' });
 		root.appendChild(head);
 		root.appendChild(board);
 		root.appendChild(drawer);
+		root.appendChild(foot);
 		wrap.appendChild(root);
-		E = { root: root, count: count, host: host, softBadge: softBadge, board: board, threads: threads, columns: columns, drawer: drawer };
+		E = {
+			root: root,
+			host: host,
+			hdrCounts: hdrCounts,
+			softBadge: softBadge,
+			board: board,
+			threads: threads,
+			columns: columns,
+			drawer: drawer,
+			foot: foot
+		};
 
 		function statusOf(id, m) {
 			var raw = (m.stages && m.stages[id]) || 'idle';
@@ -223,8 +250,11 @@
 				c.el.setAttribute('data-status', st);
 				c.el.classList.toggle('is-face-down', face);
 				c.state.textContent = face ? 'Preview' : STATUS_TEXT[st];
-				c.flag.hidden = st !== 'risk';
+				c.flag.hidden = st !== 'risk' && st !== 'fail';
+				if (st === 'fail') c.flag.textContent = 'Evidence Flag';
+				else if (st === 'risk') c.flag.textContent = 'Risk Flag';
 				c.tab.classList.toggle('is-fail', st === 'fail');
+				c.tab.classList.toggle('is-pass', st === 'done');
 			}
 			P.prevStatus[id] = st;
 			c.el.setAttribute('aria-expanded', P.open === id ? 'true' : 'false');
@@ -243,15 +273,20 @@
 			var soft = log.some(function (r) { return SOFT_RE.test(String(r.raw || r.text || '')); });
 			var stopped = m.anomaly === 'stop' || m.run === 'stopping' || m.run === 'stopped';
 			var ids = Object.keys(P.cards);
-			var confirmed = 0;
+			var counts = tally(m, ids);
+
 			ids.forEach(function (id) {
 				var st = statusOf(id, m);
-				if (st === 'done') confirmed++;
 				paintCard(id, st, soft && st === 'idle', m);
 			});
+
 			E.root.className = 'cb-root' + (soft ? ' is-soft' : '') + (stopped ? ' freeze' : '') + (m.run ? ' run-' + m.run : '');
-			E.count.textContent = 'Confirmed ' + confirmed + ' of ' + ids.length;
 			E.host.textContent = m.host || '';
+			E.hdrCounts.textContent = 'PASS ' + counts.pass + ' · RISK ' + counts.risk + ' · FAIL ' + counts.fail;
+			E.foot.textContent =
+				'Stages ' + ids.length +
+				' · Evidence cards ' + ids.length +
+				' · Pass ' + counts.pass + ' / Risk ' + counts.risk + ' / Fail ' + counts.fail;
 			E.softBadge.hidden = soft ? false : true;
 			renderDrawer(m);
 			scheduleThreads();
@@ -277,7 +312,14 @@
 			snapshot: function () {
 				var s = {};
 				Object.keys(P.cards).forEach(function (id) { s[id] = P.cards[id].st; });
-				return { statuses: s, open: P.open, count: E.count.textContent, soft: E.root.classList.contains('is-soft'), frozen: E.root.classList.contains('freeze') };
+				return {
+					statuses: s,
+					open: P.open,
+					hdr: E.hdrCounts.textContent,
+					footer: E.foot.textContent,
+					soft: E.root.classList.contains('is-soft'),
+					frozen: E.root.classList.contains('freeze')
+				};
 			}
 		};
 	}

@@ -1,5 +1,5 @@
-/* A2 SIGINT Wall: dark ops matrix with stage nodes and honest spline traces.
-   Same model as the console; nothing invented. Entry: ReviewSigint.mount(wrap, getModel) -> { sync(), destroy(), snapshot() }. */
+/* A2 SIGINT Wall: ACQUIRE→SYNTH nodes, SVG traces, telemetry rail, monitor strip. FACTS only.
+   Entry: ReviewSigint.mount(wrap, getModel) -> { sync(), destroy(), snapshot() }. */
 (function () {
 	'use strict';
 
@@ -13,6 +13,7 @@
 	];
 	var STATUS_TEXT = { idle: 'Waiting', wip: 'Working', done: 'Confirmed', fail: 'Failed', risk: 'Risk', skip: 'Skipped' };
 	var TRACE_ON = { wip: 1, done: 1, fail: 1, risk: 1 };
+	var NUM_RE = /-?\d+(?:\.\d+)?%?/g;
 	var live = null;
 
 	function h(tag, attrs, kids) {
@@ -51,6 +52,24 @@
 		return out.filter(function (c) { return c.ids.length; });
 	}
 
+	function extractTelemetry(log) {
+		var seen = {};
+		var out = [];
+		var lines = log || [];
+		for (var i = lines.length - 1; i >= 0 && out.length < 8; i--) {
+			var txt = String(lines[i].text || lines[i].raw || '');
+			var nums = txt.match(NUM_RE);
+			if (!nums) continue;
+			nums.forEach(function (n) {
+				var key = n;
+				if (seen[key]) return;
+				seen[key] = 1;
+				out.unshift({ value: n, stage: lines[i].stage || '' });
+			});
+		}
+		return out;
+	}
+
 	function create(wrap, source, opts) {
 		var api = resolveSource(source);
 		var getModel = function () { return (api.model ? api.model() : {}) || {}; };
@@ -69,10 +88,11 @@
 
 		var root = h('section', { class: 'sw-root', 'aria-label': 'SIGINT operations wall' });
 		var head = h('header', { class: 'sw-head' }, [
-			h('span', { class: 'sw-badge', text: 'SIGINT' }),
+			h('span', { class: 'sw-badge', text: 'SIGINT WALL' }),
 			h('span', { class: 'sw-host' }),
 			h('p', { class: 'sw-count', role: 'status' })
 		]);
+		var main = h('div', { class: 'sw-main' });
 		var wall = h('div', { class: 'sw-wall' });
 		var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
 		svg.setAttribute('class', 'sw-traces');
@@ -82,11 +102,27 @@
 		var grid = h('div', { class: 'sw-grid' });
 		wall.appendChild(svg);
 		wall.appendChild(grid);
+
+		var telem = h('aside', { class: 'sw-telem', 'aria-label': 'Telemetry' }, [
+			h('h2', { class: 'sw-telem-title', text: 'Telemetry' }),
+			h('div', { class: 'sw-telem-body' })
+		]);
+
+		main.appendChild(wall);
+		main.appendChild(telem);
+
+		var monitor = h('footer', { class: 'sw-monitor', 'aria-live': 'polite' }, [
+			h('span', { class: 'sw-monitor-label', text: 'MONITOR' }),
+			h('span', { class: 'sw-monitor-line' })
+		]);
 		var detail = h('aside', { class: 'sw-detail', hidden: 'hidden', 'aria-live': 'polite' });
+
 		root.appendChild(head);
-		root.appendChild(wall);
+		root.appendChild(main);
+		root.appendChild(monitor);
 		root.appendChild(detail);
 		wrap.appendChild(root);
+
 		E = {
 			root: root,
 			host: head.querySelector('.sw-host'),
@@ -95,6 +131,8 @@
 			svg: svg,
 			g: g,
 			grid: grid,
+			telemBody: telem.querySelector('.sw-telem-body'),
+			monitorLine: monitor.querySelector('.sw-monitor-line'),
 			detail: detail
 		};
 
@@ -103,7 +141,6 @@
 			if (raw === 'active' || raw === 'running') raw = 'wip';
 			else if (raw === 'pass') raw = 'done';
 			if (STATUS_TEXT[raw] == null) raw = 'idle';
-			if (raw === 'wip' && (m.run === 'stopped' || m.run === 'failed')) return 'skip';
 			return raw;
 		}
 
@@ -136,11 +173,7 @@
 						h('span', { class: 'sw-node-state' })
 					]);
 					btn.addEventListener('click', function () { toggle(id); });
-					P.nodes[id] = {
-						el: btn,
-						state: btn.querySelector('.sw-node-state'),
-						st: 'idle'
-					};
+					P.nodes[id] = { el: btn, state: btn.querySelector('.sw-node-state'), st: 'idle' };
 					stack.appendChild(btn);
 				});
 				col.appendChild(stack);
@@ -177,6 +210,31 @@
 				class: 'sw-d-line',
 				text: ln ? (ln.time ? ln.time + '  ' : '') + (ln.text || ln.raw || '') : 'No log line for this stage yet.'
 			}));
+		}
+
+		function paintTelemetry(m) {
+			var items = extractTelemetry(m.log);
+			E.telemBody.textContent = '';
+			if (!items.length) {
+				E.telemBody.appendChild(h('p', { class: 'sw-telem-wait', text: 'Awaiting signal' }));
+				return;
+			}
+			items.forEach(function (item) {
+				E.telemBody.appendChild(h('div', { class: 'sw-telem-counter' }, [
+					h('span', { class: 'sw-telem-val', text: item.value }),
+					h('span', { class: 'sw-telem-src', text: item.stage || 'log' })
+				]));
+			});
+		}
+
+		function paintMonitor(m) {
+			var log = m.log || [];
+			if (!log.length) {
+				E.monitorLine.textContent = 'No signal yet.';
+				return;
+			}
+			var r = log[log.length - 1];
+			E.monitorLine.textContent = (r.time ? r.time + '  ' : '') + (r.text || r.raw || '');
 		}
 
 		function nodeCenter(el) {
@@ -253,6 +311,8 @@
 			E.root.className = 'sw-root' + (soft ? ' is-soft' : '') + (stopped ? ' freeze' : '') + (m.run ? ' run-' + m.run : '');
 			E.count.textContent = 'Confirmed ' + confirmed + ' of ' + ids.length;
 			E.host.textContent = m.host || '';
+			paintTelemetry(m);
+			paintMonitor(m);
 			renderDetail(m);
 			paintTraces(m);
 		}

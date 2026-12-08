@@ -1,7 +1,4 @@
-/* Monolith Stack: angled glass panes in CSS 3D perspective (no WebGL). Same honest model as the console.
-   Entry: ReviewMonolith.mount(wrap, getModel) -> { sync(), destroy(), snapshot() }.
-   getModel() -> { run, anomaly, stages: { id: idle|wip|done|risk|fail|skip }, log: [{ n, stage, raw, text }] }.
-   Styles: css/qa-review-arena-monolith.css (injected once via link[data-ra-monolith]). */
+/* Monolith Stack: isometric glass tower + detached risk slab. Pure CSS 3D (no WebGL). */
 (function () {
 	'use strict';
 
@@ -47,6 +44,8 @@
 			panes: {},
 			shown: {},
 			link: null,
+			riskList: null,
+			expandedPane: '',
 		};
 
 		if (!document.querySelector('link[data-ra-monolith]')) {
@@ -62,19 +61,25 @@
 		root.innerHTML =
 			'<header class="mo-head"><span class="mo-run"></span><span class="mo-count" role="status"></span><span class="mo-soft" hidden>Soft preview</span></header>' +
 			'<div class="mo-stage" aria-hidden="true"></div>' +
+			'<div class="mo-theater">' +
 			'<div class="mo-stack"></div>' +
+			'<aside class="mo-risk-slab" hidden><h3 class="mo-risk-title">Risk layer</h3><ul class="mo-risk-list"></ul></aside>' +
+			'</div>' +
 			'<aside class="mo-detail" aria-live="polite"><b class="mo-d-name"></b><span class="mo-d-state"></span><p class="mo-d-line"></p></aside>';
 		const E = {
 			run: root.querySelector('.mo-run'),
 			count: root.querySelector('.mo-count'),
 			soft: root.querySelector('.mo-soft'),
 			stack: root.querySelector('.mo-stack'),
+			risk: root.querySelector('.mo-risk-slab'),
+			riskList: root.querySelector('.mo-risk-list'),
 			etch: root.querySelector('.mo-stage'),
 			name: root.querySelector('.mo-d-name'),
 			state: root.querySelector('.mo-d-state'),
 			line: root.querySelector('.mo-d-line'),
 			detail: root.querySelector('.mo-detail'),
 		};
+		R.riskList = E.riskList;
 
 		function paneFor(id) {
 			return PANES.find((p) => p.stages.indexOf(id) >= 0) || PANES[PANES.length - 1];
@@ -88,7 +93,6 @@
 			pane.setAttribute('aria-label', p.label);
 			pane.appendChild(el('h3', 'mo-pane-title', p.label));
 			const chips = el('div', 'mo-chips');
-			p.list = [];
 			pane.appendChild(chips);
 			E.stack.appendChild(pane);
 			R.panes[p.id] = { el: pane, chips: chips, shown: '' };
@@ -107,11 +111,8 @@
 			btn.appendChild(el('span', 'mo-chip-state', STATUS_WORD.idle));
 			host.chips.appendChild(btn);
 			R.chips[d.id] = btn;
-			p.list = p.list || [];
-			if (p.list.indexOf(d.id) < 0) p.list.push(d.id);
 		});
 
-		// Stages outside PANES fold into Verdict pane.
 		defs.forEach((d) => {
 			if (!R.chips[d.id]) {
 				const host = R.panes.verdict;
@@ -129,7 +130,7 @@
 
 		function statusOf(id, m) {
 			const raw = (m.stages && m.stages[id]) || 'idle';
-			if (raw === 'wip' && (m.run === 'stopped' || m.run === 'failed')) return 'skip';
+			if (raw === 'wip' && m.run === 'failed') return 'skip';
 			return STATUS_WORD[raw] ? raw : 'idle';
 		}
 
@@ -190,6 +191,32 @@
 			E.line.textContent = R.last[id] || 'No log line for this stage yet.';
 		}
 
+		function paintRiskSlab(m) {
+			const items = [];
+			defIds.forEach((id) => {
+				const s = statusOf(id, m);
+				if (s === 'risk' || s === 'fail') items.push({ id: id, s: s, label: labelOf[id] || id });
+			});
+			if (!items.length) {
+				E.risk.hidden = true;
+				root.classList.remove('has-risk-slab');
+				return;
+			}
+			E.risk.hidden = false;
+			root.classList.add('has-risk-slab');
+			const key = items.map((x) => x.id + x.s).join('|');
+			if (R.shown.riskKey !== key) {
+				R.shown.riskKey = key;
+				E.riskList.textContent = '';
+				items.forEach((it) => {
+					const li = el('li', 'mo-risk-item');
+					li.setAttribute('data-status', it.s);
+					li.textContent = it.label + ' — ' + STATUS_WORD[it.s];
+					E.riskList.appendChild(li);
+				});
+			}
+		}
+
 		function render() {
 			const m = model();
 			track(m);
@@ -221,13 +248,20 @@
 				const agg = aggregatePane(ids, m);
 				const allIdle = ids.every((id) => statusOf(id, m) === 'idle');
 				const compressed = R.soft && allIdle && p.id !== 'network';
-				const key = agg + (compressed ? '+ice' : '');
+				const hasFail = ids.some((id) => statusOf(id, m) === 'fail');
+				const hasRisk = ids.some((id) => statusOf(id, m) === 'risk');
+				const extracted = hasFail || (agg === 'fail') || (hasRisk && agg === 'risk');
+				const key = agg + (compressed ? '+ice' : '') + (extracted ? '+out' : '');
 				if (host.shown !== key) {
 					host.shown = key;
 					host.el.setAttribute('data-status', agg);
 					host.el.classList.toggle('is-compressed', compressed);
+					host.el.classList.toggle('is-extracted', hasFail);
+					host.el.classList.toggle('is-risk-out', hasRisk && !hasFail);
 				}
 			});
+
+			paintRiskSlab(m);
 
 			root.classList.toggle('freeze', stopped);
 			root.classList.toggle('is-soft', R.soft);
@@ -241,6 +275,15 @@
 		}
 
 		function onClick(e) {
+			const paneHdr = e.target.closest && e.target.closest('.mo-pane-title');
+			if (paneHdr && root.contains(paneHdr)) {
+				const pane = paneHdr.closest('.mo-pane');
+				const pid = pane && pane.getAttribute('data-pane');
+				if (pid && window.matchMedia('(max-width: 720px)').matches) {
+					pane.classList.toggle('is-expanded');
+				}
+				return;
+			}
 			const b = e.target.closest && e.target.closest('.mo-chip');
 			if (!b || !root.contains(b)) return;
 			const id = b.getAttribute('data-stage');
@@ -250,7 +293,7 @@
 				if (R.chips[d]) R.chips[d].setAttribute('aria-pressed', String(d === R.selected));
 			});
 			const st = statusOf(id, model());
-			if (st === 'fail' && R.selected === id) {
+			if ((st === 'fail' || st === 'risk') && R.selected === id) {
 				const pane = paneFor(id);
 				R.panes[pane.id].el.classList.add('is-expanded');
 			}
@@ -299,9 +342,7 @@
 		panes: PANES.map((p) => ({ id: p.id, label: p.label, stages: p.stages.slice() })),
 		mount(wrap, getModel, opts) {
 			if (live) live.destroy();
-			const source = typeof getModel === 'function' ? getModel : getModel;
-			const options = opts || (getModel && typeof getModel === 'object' ? { css: getModel.css } : null);
-			live = create(wrap, source, options);
+			live = create(wrap, typeof getModel === 'function' ? getModel : getModel, opts || (getModel && typeof getModel === 'object' ? { css: getModel.css } : null));
 			return live;
 		},
 		sync() {

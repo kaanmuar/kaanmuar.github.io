@@ -13,14 +13,14 @@
 	const SKIN_KEY = 'qa-review-arena-skin';
 	const SKIN_FORCE_KEY = 'qa-review-arena-skin-force';
 	const BASE = 'assets/review-arena/v3/';
-	const VER = '?v=20261208c';
-	const CONSOLE_VER = '?v=20261208c';
-	const SIT_VER = '?v=20261208c';
-	const PRISM_VER = '?v=20261208c';
-	const SIGINT_VER = '?v=20261208c';
-	const CASE_VER = '?v=20261208c';
-	const MONO_VER = '?v=20261208c';
-	const LATTICE_VER = '?v=20261208c';
+	const VER = '?v=20261208d';
+	const CONSOLE_VER = '?v=20261208d';
+	const SIT_VER = '?v=20261208d';
+	const PRISM_VER = '?v=20261208d';
+	const SIGINT_VER = '?v=20261208d';
+	const CASE_VER = '?v=20261208d';
+	const MONO_VER = '?v=20261208d';
+	const LATTICE_VER = '?v=20261208d';
 	// Valid skins. board: which entity list / stages the skin plays on. loader: optional renderer library.
 	const SKINS = {
 		lab: { board: 'lab' },
