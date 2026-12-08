@@ -84,8 +84,9 @@
     "profile": "Facebook Page",
     "id": "1173581715209265",
     "at": "2026-12-08T00:31:20.767Z",
-    "result": "queued",
-    "checked": "2026-12-08T00:11:28.460Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1173581715209265",
+    "checked": "2026-12-08T01:34:54.895Z"
    }
   ],
   "auto-2026-10-22/07-u-zipdev-com": [
@@ -259,8 +260,9 @@
     "profile": "Facebook Page",
     "id": "2342336139894743",
     "at": "2026-12-08T01:01:28.647Z",
-    "result": "queued",
-    "checked": "2026-12-08T00:11:36.360Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/2342336139894743",
+    "checked": "2026-12-08T01:34:54.895Z"
    }
   ],
   "auto-2026-10-24/04-u-kreuzwort-raetsel-net": [
@@ -3190,6 +3192,126 @@
     "at": "2026-12-12T20:47:00.000Z",
     "result": "queued",
     "checked": "2026-12-07T15:11:29.101Z"
+   }
+  ],
+  "auto-2026-12-08/01-u-hotelestequendama-com-co": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1190514516652283",
+    "at": "2026-12-09T20:11:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-08T01:35:04.271Z"
+   }
+  ],
+  "auto-2026-12-08/02-u-hornybank-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1502500345278103",
+    "at": "2026-12-08T21:42:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-08T01:35:12.939Z"
+   }
+  ],
+  "auto-2026-12-08/03-u-hostalprovidencia-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "4637756129824960",
+    "at": "2026-12-08T21:42:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-08T01:35:23.032Z"
+   }
+  ],
+  "auto-2026-12-08/04-u-hotbot-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2274714810105033",
+    "at": "2026-12-08T23:06:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-08T01:35:32.060Z"
+   }
+  ],
+  "auto-2026-12-08/05-u-hotel-argentino-com-ar": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1109611255449431",
+    "at": "2026-12-09T22:58:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-08T01:35:40.278Z"
+   }
+  ],
+  "auto-2026-12-08/06-u-hoteldosmundos-com-ar": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1654354909758731",
+    "at": "2026-12-09T17:24:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-08T01:35:46.618Z"
+   }
+  ],
+  "auto-2026-12-08/07-u-hotelmarbella-com-ar": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1749792929842031",
+    "at": "2026-12-10T17:52:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-08T01:35:55.162Z"
+   }
+  ],
+  "auto-2026-12-08/08-u-hotelmiramarperu-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "960437967005658",
+    "at": "2026-12-10T19:16:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-08T01:36:03.940Z"
+   }
+  ],
+  "auto-2026-12-08/09-u-hotelpanamericano-com-pe": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "29901058129491320",
+    "at": "2026-12-08T23:06:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-08T01:36:11.644Z"
+   }
+  ],
+  "auto-2026-12-08/10-u-hoteltremobellavista-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1004628322260004",
+    "at": "2026-12-09T22:58:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-08T01:36:20.152Z"
+   }
+  ],
+  "auto-2026-12-08/11-u-hotienergietec-at": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "3021362288211236",
+    "at": "2026-12-11T18:39:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-08T01:36:28.547Z"
+   }
+  ],
+  "auto-2026-12-08/12-u-hottg-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1860405161634808",
+    "at": "2026-12-11T20:03:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-08T01:36:35.780Z"
    }
   ],
   "battle-vs-2026-11/01-vs-seo-scorecard": [
