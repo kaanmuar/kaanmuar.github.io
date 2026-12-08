@@ -715,9 +715,5 @@
   "sec-hsts",
   "sec-spf-lookups"
  ],
- "socialPending": {
-  "batch": "auto-2026-12-08",
-  "count": 2,
-  "at": "2026-12-08T16:22:07.868Z"
- }
+ "socialPending": null
 }
