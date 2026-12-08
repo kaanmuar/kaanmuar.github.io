@@ -730,3 +730,63 @@ test('interest language is kept and reaches the pilot reminder (#4824)', () => {
 	assert.equal(rows[0].lang, 'es');
 	assert.equal(watch.pilotsNeedingReminder(rows, NOW)[0].lang, 'es');
 });
+
+test('alert rules keep prior categories when omitted and reject junk (#4831)', () => {
+	const owner = { email: 'owner@example.com', uid: 'u1' };
+	const base = watch.clean({ host: 'shop.example.com', cadence: 'weekly' }, owner);
+	assert.equal(base.ok, true);
+	assert.equal(base.alertCategories, undefined);
+	const withRules = watch.clean(
+		{ host: 'shop.example.com', alertCategories: ['secrets', 'payment'], alertMinVerdict: 'fail' },
+		owner
+	);
+	assert.deepEqual(withRules.alertCategories, ['secrets', 'payment']);
+	assert.equal(withRules.alertMinVerdict, 'fail');
+	assert.equal(watch.clean({ host: 'shop.example.com', alertCategories: ['cors'] }, owner).ok, false);
+	assert.equal(watch.clean({ host: 'shop.example.com', alertMinVerdict: 'info' }, owner).ok, false);
+	const kept = watch.upsert(
+		{ alertCategories: ['secrets'], alertMinVerdict: 'fail', enabled: true, host: 'shop.example.com' },
+		base,
+		NOW
+	);
+	assert.deepEqual(kept.alertCategories, ['secrets']);
+	assert.equal(kept.alertMinVerdict, 'fail');
+	const pub = watch.publicWatch(kept);
+	assert.deepEqual(pub.alertCategories, ['secrets']);
+	assert.equal(pub.alertMinVerdict, 'fail');
+});
+
+test('delta gate honors alert category and min-verdict filters (#4831)', () => {
+	const before = withFindings([find('sec-secrets', 'pass', 'ok')]);
+	const after = withFindings([
+		find('sec-secrets', 'risk', 'Maybe secret'),
+		find('sec-tls-protocol', 'fail', 'Old TLS'),
+	]);
+	const all = gateOf(before, after);
+	assert.equal(all.alert, true);
+	assert.ok(all.reasons.some((r) => r.group === 'secrets'));
+	assert.ok(all.reasons.some((r) => r.group === 'tls'));
+
+	const secretsOnly = gateOf(before, after, { alertCategories: ['secrets'], alertMinVerdict: 'risk' });
+	assert.deepEqual(
+		secretsOnly.reasons.map((r) => r.group),
+		['secrets']
+	);
+
+	const failOnly = gateOf(before, after, { alertCategories: ['secrets', 'tls'], alertMinVerdict: 'fail' });
+	assert.deepEqual(
+		failOnly.reasons.map((r) => r.group + ':' + r.verdict),
+		['tls:fail']
+	);
+
+	const scoreQuiet = watch.deltaGate(core.compareRuns({ id: 'p', report: report(80, ['a'], { SEO: 80, Security: 80 }), insights: report(80, ['a'], { SEO: 80, Security: 80 }).insights }, report(70, ['a'], { SEO: 70, Security: 70 })), {
+		alertCategories: ['secrets'],
+	});
+	assert.equal(scoreQuiet.alert, false, 'score drop silenced when score category off');
+
+	const scoreOn = watch.deltaGate(core.compareRuns({ id: 'p', report: report(80, ['a'], { SEO: 80, Security: 80 }), insights: report(80, ['a'], { SEO: 80, Security: 80 }).insights }, report(70, ['a'], { SEO: 70, Security: 70 })), {
+		alertCategories: ['score'],
+	});
+	assert.equal(scoreOn.alert, true);
+	assert.equal(scoreOn.reasons[0].code, 'drop');
+});
