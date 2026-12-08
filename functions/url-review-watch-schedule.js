@@ -15,6 +15,7 @@
    previous one (watchOf). The mail follows the existing watch-mail gate (CONTINUOUS_WATCH_MAIL_SEND=on). Everything
    here is pure or takes its I/O through `deps`, so the tests need no Firestore. */
 const crypto = require('crypto');
+const watchFindings = require('./url-review-watch-findings');
 
 const COLLECTION = 'url_review_watches';
 const CADENCES = ['daily', 'weekly'];
@@ -313,7 +314,8 @@ function dueWatches(rows, now, limit) {
 /**
  * Whether a compareRuns result is bad enough to mail: the overall score fell by MIN_DROP or more, an area fell by
  * MIN_AREA_DROP or more, or a finding is newly failing or risky. A null comparison (first run, or a report with
- * no score) never alerts.
+ * no score) never alerts. With opts.before / opts.after (the two stored reports) it also names high-value findings
+ * (new secrets, subdomain takeover, TLS regressions) and flags a changed payment-script inventory (#4811).
  */
 function deltaGate(cmp, opts) {
 	const o = opts || {};
@@ -327,7 +329,20 @@ function deltaGate(cmp, opts) {
 		if (row && row.before - row.now >= minArea)
 			reasons.push({ code: 'area', area, before: row.before, now: row.now });
 	});
-	if (cmp.freshCount > 0) reasons.push({ code: 'fresh', count: cmp.freshCount, titles: cmp.fresh || [] });
+	// Finding-level reasons (#4811) need the two stored reports: o.before (prior run) and o.after (this run).
+	const named = o.before && o.after ? watchFindings.findingReasons(o.before, o.after) : [];
+	const claimed = new Set(named.filter((r) => r.code === 'key').map((r) => r.title));
+	if (named.some((r) => r.code === 'payment')) {
+		const item = ((o.after.insights || {}).findings || []).find((f) => f && f.key === watchFindings.PAYMENT_KEY);
+		if (item && item.title) claimed.add(String(item.title));
+	}
+	named.forEach((reason) => reasons.push(reason));
+	if (cmp.freshCount > 0) {
+		const titles = cmp.fresh || [];
+		const left = titles.filter((title) => !claimed.has(title));
+		const count = cmp.freshCount - (titles.length - left.length);
+		if (count > 0) reasons.push({ code: 'fresh', count, titles: left });
+	}
 	return { alert: reasons.length > 0, reasons };
 }
 
@@ -390,7 +405,7 @@ async function runWatch(row, deps) {
 	if (!prior || !prior.report) return { outcome: 'baseline', patch: ranPatch(row, record, now), record };
 
 	const cmp = deps.compare(prior.report, record.report);
-	const gate = deltaGate(cmp);
+	const gate = deltaGate(cmp, { before: prior.report, after: record.report });
 	if (!gate.alert) return { outcome: 'quiet', patch: ranPatch(row, record, now), record, cmp, gate };
 
 	let sent = { sent: false, why: 'no-sender' };

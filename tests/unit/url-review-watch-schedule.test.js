@@ -119,6 +119,155 @@ test('the delta gate alerts on a real score drop, an area drop or a new failing 
 	assert.equal(watch.deltaGate(cmp(base, report(78, ['a'], { SEO: 78, Security: 78 })), { minDrop: 2 }).alert, true);
 });
 
+// Finding-level watch alerts (#4811)
+const find = (key, verdict, title, extra) =>
+	Object.assign({ key, verdict, title: title || 'Finding ' + key, severity: 'high' }, extra);
+const withFindings = (findings, overall) => ({
+	id: 'r' + findings.length + (overall || 80),
+	host: 'shop.example.org',
+	insights: { score: { overall: overall || 80, areas: { Security: { score: overall || 80 } } }, findings },
+});
+const gateOf = (before, after, opts) =>
+	watch.deltaGate(core.compareRuns({ id: 'p', report: before, insights: before.insights }, after), {
+		before,
+		after,
+		...opts,
+	});
+
+test('the delta gate names a new secret, subdomain takeover or TLS regression even at the same score', () => {
+	const before = withFindings([find('sec-secrets', 'pass', 'ok')]);
+	const secret = gateOf(before, withFindings([find('sec-secrets', 'fail', '1 secret in page source')]));
+	assert.equal(secret.alert, true);
+	assert.deepEqual(secret.reasons, [
+		{ code: 'key', group: 'secrets', key: 'sec-secrets', title: '1 secret in page source', verdict: 'fail', was: '' },
+	]);
+
+	const take = gateOf(before, withFindings([find('sec-subdomain-takeover', 'fail', 'Takeover'), find('sec-subdomain-dangling', 'risk')]));
+	assert.deepEqual(
+		take.reasons.map((r) => [r.code, r.group, r.key]),
+		[
+			['key', 'takeover', 'sec-subdomain-takeover'],
+			['key', 'takeover', 'sec-subdomain-dangling'],
+		]
+	);
+
+	const tls = gateOf(before, withFindings([find('sec-tls-protocol', 'risk', 'Old TLS'), find('sec-leak-0', 'fail', 'Leak')]));
+	assert.deepEqual(tls.reasons.map((r) => r.group + ':' + r.key).sort(), ['secrets:sec-leak-0', 'tls:sec-tls-protocol']);
+});
+
+test('high-value keys do not alert when already open, fixed, passing or outside the watched groups', () => {
+	const open = withFindings([find('sec-secrets', 'fail')]);
+	assert.equal(gateOf(open, withFindings([find('sec-secrets', 'fail')])).alert, false, 'still failing, not new');
+	assert.equal(gateOf(open, withFindings([find('sec-secrets', 'pass')])).alert, false, 'fixed');
+	assert.equal(gateOf(open, withFindings([find('sec-secrets-public', 'pass')])).alert, false, 'public keys are a pass');
+	const quiet = withFindings([]);
+	assert.equal(gateOf(quiet, withFindings([find('seo-title', 'risk')])).reasons[0].code, 'fresh', 'other keys stay generic');
+	assert.equal(gateOf(quiet, withFindings([find('sec-tls', 'pass')])).alert, false);
+	assert.equal(watch.deltaGate(core.compareRuns(open, open)).alert, false, 'no reports passed, no finding reasons');
+});
+
+test('a risk that turns into a fail on a watched key alerts as a regression', () => {
+	const g = gateOf(withFindings([find('sec-tls', 'risk', 'Expires in 20 days')]), withFindings([find('sec-tls', 'fail', 'Expires in 5 days')]));
+	assert.equal(g.alert, true);
+	assert.equal(g.reasons[0].code, 'key');
+	assert.equal(g.reasons[0].was, 'risk');
+	assert.equal(g.reasons[0].verdict, 'fail');
+});
+
+test('the generic fresh reason skips titles already named, but keeps the rest', () => {
+	const g = gateOf(
+		withFindings([]),
+		withFindings([find('sec-secrets', 'fail', 'Secret'), find('seo-title', 'risk', 'Title'), find('seo-desc', 'risk', 'Desc')])
+	);
+	assert.deepEqual(g.reasons.map((r) => r.code), ['key', 'fresh']);
+	const fresh = g.reasons[1];
+	assert.equal(fresh.count, 2);
+	assert.deepEqual(fresh.titles, ['Title', 'Desc']);
+});
+
+const pay = (evidence, verdict, pages) =>
+	find('sec-payment-scripts', verdict || 'pass', 'Payment scripts', { evidence, pages: pages || ['/checkout'], severity: 'info' });
+const EV_A = 'Payment pages read: /checkout. Third-party scripts: 2 from 2 hosts (js.stripe.com, cdn.example.net). No integrity hash: 1.';
+
+test('a changed payment-script inventory alerts even when every verdict stays pass', () => {
+	const before = withFindings([pay(EV_A)]);
+	assert.equal(gateOf(before, withFindings([pay(EV_A)])).alert, false, 'same inventory');
+	assert.equal(gateOf(before, withFindings([pay(EV_A, 'pass', ['/checkout'])])).alert, false);
+
+	const added = gateOf(before, withFindings([pay(EV_A.replace('2 from 2 hosts (js.stripe.com, cdn.example.net)', '3 from 3 hosts (js.stripe.com, cdn.example.net, evil.example.io)'))]));
+	assert.equal(added.alert, true);
+	assert.equal(added.reasons.length, 1);
+	assert.equal(added.reasons[0].code, 'payment');
+	assert.match(added.reasons[0].before, /^[0-9a-f]{12}$/);
+	assert.notEqual(added.reasons[0].before, added.reasons[0].now);
+
+	const sri = gateOf(before, withFindings([pay(EV_A.replace('integrity hash: 1', 'integrity hash: 2'))]));
+	assert.equal(sri.reasons[0].code, 'payment', 'a dropped integrity hash changes the signature');
+
+	const pages = gateOf(before, withFindings([pay(EV_A, 'pass', ['/checkout', '/cart'])]));
+	assert.equal(pages.reasons[0].code, 'payment', 'a new payment page changes it');
+});
+
+test('the payment signature ignores page order and needs the finding in both runs', () => {
+	const findings = require('../../functions/url-review-watch-findings');
+	const a = withFindings([pay(EV_A, 'pass', ['/b', '/a'])]);
+	const b = withFindings([pay(EV_A, 'pass', ['/a', '/b'])]);
+	assert.equal(findings.paymentSignature(a), findings.paymentSignature(b));
+	assert.equal(findings.paymentSignature(withFindings([])), '');
+	assert.equal(findings.paymentReason(withFindings([]), a), null, 'first sighting is not a change');
+	assert.equal(findings.paymentReason(a, withFindings([])), null, 'page vanished is not a script change');
+	assert.equal(gateOf(withFindings([]), a).alert, false);
+});
+
+test('a payment finding that turns risky is named once as a payment change, not twice', () => {
+	const g = gateOf(withFindings([pay(EV_A)]), withFindings([pay(EV_A + ' Skimming indicators: 1.', 'risk')]));
+	assert.deepEqual(g.reasons.map((r) => r.code), ['payment']);
+});
+
+test('runWatch passes both reports to the gate so a finding-level alert reaches the sender', async () => {
+	const priorRec = { id: 'old', report: withFindings([find('sec-secrets', 'pass')]) };
+	const newRec = { id: 'new', status: 'complete', lang: 'en', report: withFindings([find('sec-secrets', 'fail', 'Secret leaked')]) };
+	let seen = null;
+	const result = await watch.runWatch(row({ lastReportId: 'old' }), {
+		now: () => NOW,
+		review: async () => newRec,
+		loadPrior: async () => priorRec,
+		save: async () => {},
+		compare: core.compareRuns,
+		sendAlert: async (input) => {
+			seen = input;
+			return { sent: true };
+		},
+	});
+	assert.equal(result.outcome, 'alerted');
+	assert.equal(seen.gate.reasons[0].code, 'key');
+});
+
+test('the alert mail names secrets, takeover, TLS and payment changes in every language', () => {
+	const before = withFindings([pay(EV_A)]);
+	const after = withFindings([
+		find('sec-secrets', 'fail', 'Secret leaked'),
+		find('sec-subdomain-takeover', 'fail', 'Takeover on old.example.org'),
+		find('sec-tls-protocol', 'risk', 'TLS 1.0 still offered'),
+		pay(EV_A.replace('hosts (', 'hosts (new.example.io, ')),
+	]);
+	const cmp = core.compareRuns({ id: 'p', insights: before.insights }, after);
+	const gate = watch.deltaGate(cmp, { before, after });
+	assert.deepEqual(gate.reasons.map((r) => r.code), ['key', 'key', 'key', 'payment']);
+	['en', 'es', 'pt', 'de', 'fr', 'it'].forEach((lang) => {
+		const mail = customerMail.watchAlertMail({ id: 'new', lang, report: after }, { cmp, reasons: gate.reasons, stopUrl: 'https://stop/x' });
+		assert.match(mail.text, /Secret leaked/);
+		assert.match(mail.text, /Takeover on old\.example\.org/);
+		assert.match(mail.text, /TLS 1\.0 still offered/);
+		assert.doesNotMatch(mail.html + mail.text, /\{\w+\}|undefined/, 'no unfilled placeholder in ' + lang);
+	});
+	const en = customerMail.watchAlertMail({ id: 'new', lang: 'en', report: after }, { cmp, reasons: gate.reasons });
+	assert.match(en.text, /New secret exposed: Secret leaked/);
+	assert.match(en.text, /Subdomain takeover risk: Takeover/);
+	assert.match(en.text, /TLS regression: TLS 1\.0/);
+	assert.match(en.text, /payment pages changed/);
+});
+
 test('entitlement is a free MVP plan capped per owner, and flags pricing as TBD', () => {
 	const rows = [row({ id: '1', host: 'a.com' }), row({ id: '2', host: 'b.com' }), row({ id: '3', host: 'c.com' })];
 	assert.deepEqual(watch.entitlement([], 'a.com', {}), {
