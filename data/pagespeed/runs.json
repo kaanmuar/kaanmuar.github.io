@@ -1,6 +1,53 @@
 {
  "runs": [
   {
+   "at": "2026-12-08T19:16:25.063Z",
+   "run": {
+    "id": 48117833798,
+    "url": "https://github.com/kaanmuar/kaanmuar.github.io/actions/runs/48117833798"
+   },
+   "status": "ok",
+   "error": "",
+   "pages": 4030,
+   "scored": 4013,
+   "failed": 17,
+   "below": 1091,
+   "avg": {
+    "mobile": 92,
+    "desktop": 97
+   },
+   "safe": {
+    "branch": null,
+    "files": [],
+    "fixes": [],
+    "pages": [],
+    "verdict": {
+     "up": false,
+     "reason": "Nothing to change.",
+     "drops": 0,
+     "rises": 0,
+     "missing": 0
+    },
+    "note": "1 fix was dropped: the pages are generated, and their builder (scripts/regen-generated.sh) wrote them again. Those fixes belong in the builder.",
+    "error": ""
+   },
+   "ai": {
+    "branch": null,
+    "files": [],
+    "fixes": [],
+    "pages": [],
+    "verdict": {
+     "up": false,
+     "reason": "Nothing to change.",
+     "drops": 0,
+     "rises": 0,
+     "missing": 0
+    },
+    "note": "",
+    "error": ""
+   }
+  },
+  {
    "at": "2026-12-07T19:28:14.061Z",
    "run": {
     "id": 47883199029,
