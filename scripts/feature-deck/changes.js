@@ -42,7 +42,11 @@ const CHANGES = [
 				t: 'Watch pilot expiry reminders',
 				d: 'If you are on a complimentary watch pilot, you get a short reminder before it ends so you can keep watching or step back to the free three-site cap. Pricing is still open.',
 			},
-
+			{
+				face: 'sec',
+				t: 'Watch alert rules by category',
+				d: 'On each watched site you can pick which changes mail you—secrets, takeover, TLS, payment scripts or score drops—and whether risk findings count or only fails. Quieter digests; history still records everything.',
+			},
 			{
 				face: 'sec',
 				t: 'Watch pilot for people on the waitlist',
