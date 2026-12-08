@@ -4890,15 +4890,16 @@ function analyze(input) {
 	carbonModel.findings(carbon, add);
 	// Opt-in customer Search Console decay + cannibalization (#4361, #4362, #4375).
 	const gscInput = extras.gsc || input.gsc || null;
+	let cannibalMapReport = null;
 	if (gscInput) {
 		const reviewedPaths =
 			gscInput.reviewedPaths && gscInput.reviewedPaths.length
 				? gscInput.reviewedPaths
 				: indexable.map((row) => row.path).filter(Boolean);
-		gscOutcomes.findings(
-			reviewedPaths.length ? Object.assign({}, gscInput, { reviewedPaths }) : gscInput,
-			add
-		);
+		const gscPayload =
+			reviewedPaths.length ? Object.assign({}, gscInput, { reviewedPaths }) : gscInput;
+		gscOutcomes.findings(gscPayload, add);
+		cannibalMapReport = gscOutcomes.cannibalMap(gscPayload);
 	}
 	const headReport = headOrder.findings(face.headOrder, add);
 	linkText.findings(face.linkText, add);
@@ -5059,6 +5060,9 @@ function analyze(input) {
 		contentGap: contentGapReport
 			? { summary: contentGapReport.summary, rows: contentGapReport.rows.slice(0, 100) }
 			: null,
+		cannibalMap: cannibalMapReport
+			? { version: cannibalMapReport.version, queries: cannibalMapReport.queries, byQuery: cannibalMapReport.byQuery }
+			: null,
 	};
 	const findingState = (key) => (findings.find((item) => item.key === key) || {}).verdict || 'unknown';
 	const security = {
@@ -5216,6 +5220,7 @@ function analyze(input) {
 		waterfall: waterfallReport,
 		pageGraph: graphReport,
 		contentGap: contentGapReport,
+		cannibalMap: cannibalMapReport,
 		graph: { nodes: nodes.slice(0, 120), edges: edges.filter((edge) => edge.s < 120 && edge.t < 120) },
 		fixkit: fixKit({
 			home,
