@@ -544,3 +544,126 @@ test('waitlist interest: cap stays at three, tiers validate, no secrets stored (
 	assert.equal(watch.cleanInterest({ requestedTier: 'starter', alertPref: 'sms' }, owner).ok, false);
 	assert.equal(watch.cleanInterest({ requestedTier: 'starter' }, {}).ok, false);
 });
+
+// Desk list + expiry reminders (#4813)
+const DAY = 24 * HOUR;
+const pilotAccount = (email, extra) =>
+	Object.assign(
+		{
+			id: email,
+			watchPilot: true,
+			watchSiteLimit: 10,
+			watchCadenceAllow: 'daily',
+			watchPilotStartedAt: iso(NOW - 23 * DAY),
+			watchPilotExpiresAt: iso(NOW + 7 * DAY - HOUR),
+		},
+		extra
+	);
+const interestDoc = (email, extra) =>
+	Object.assign(
+		{ email, requestedTier: 'growth', requestedCap: 20, cadencePref: 'daily', pilotStatus: 'waitlisted', createdAt: iso(NOW - 3 * DAY) },
+		extra
+	);
+
+test('pilotDeskRows merges waitlist and active pilots, expiry first (#4813)', () => {
+	const rows = watch.pilotDeskRows(
+		[
+			interestDoc('wait@example.com'),
+			interestDoc('older@example.com', { createdAt: iso(NOW - 9 * DAY) }),
+			interestDoc('late@example.com', { pilotStatus: 'active_30d' }),
+			interestDoc('soon@example.com', { pilotStatus: 'active_30d' }),
+			interestDoc('gone@example.com', { pilotStatus: 'active_30d' }),
+			interestDoc('inv@example.com', { pilotStatus: 'invited' }),
+		],
+		[
+			pilotAccount('late@example.com', { watchPilotExpiresAt: iso(NOW + 20 * DAY) }),
+			pilotAccount('soon@example.com'),
+			pilotAccount('gone@example.com', { watchPilotExpiresAt: iso(NOW - DAY) }),
+			pilotAccount('nopilot@example.com', { watchPilot: false }),
+		],
+		NOW
+	);
+	assert.deepEqual(
+		rows.map((r) => r.email + ':' + r.status),
+		[
+			'soon@example.com:active_30d',
+			'late@example.com:active_30d',
+			'inv@example.com:invited',
+			'older@example.com:waitlisted',
+			'wait@example.com:waitlisted',
+			'gone@example.com:expired',
+		]
+	);
+	const soon = rows[0];
+	assert.equal(soon.pilot, true);
+	assert.equal(soon.cap, 10);
+	assert.equal(soon.cadenceAllow, 'daily');
+	assert.equal(soon.daysLeft, 7);
+	assert.equal(soon.requestedTier, 'growth');
+	const gone = rows.find((r) => r.email === 'gone@example.com');
+	assert.equal(gone.pilot, false);
+	assert.equal(gone.daysLeft, null);
+	assert.equal(rows.find((r) => r.email === 'wait@example.com').cap, 0);
+});
+
+test('pilotDeskRows lists an account pilot with no interest row and ignores bad rows', () => {
+	const rows = watch.pilotDeskRows([{ email: '' }, null], [pilotAccount('solo@example.com'), { id: 'bad', watchPilot: true }], NOW);
+	assert.equal(rows.length, 1);
+	assert.equal(rows[0].email, 'solo@example.com');
+	assert.equal(rows[0].status, 'active_30d');
+	assert.deepEqual(watch.pilotDeskRows(null, null, NOW), []);
+});
+
+test('pilotsNeedingReminder picks T-7 once per expiry (#4813)', () => {
+	const rows = watch.pilotDeskRows(
+		[interestDoc('a@example.com', { pilotStatus: 'active_30d' })],
+		[
+			pilotAccount('a@example.com'),
+			pilotAccount('far@example.com', { watchPilotExpiresAt: iso(NOW + 12 * DAY) }),
+			pilotAccount('over@example.com', { watchPilotExpiresAt: iso(NOW - HOUR) }),
+			pilotAccount('new@example.com', { watchPilotStartedAt: iso(NOW - HOUR), watchPilotExpiresAt: iso(NOW + 7 * DAY - 2 * HOUR) }),
+		],
+		NOW
+	);
+	const due = watch.pilotsNeedingReminder(rows, NOW);
+	assert.deepEqual(due.map((d) => d.email), ['a@example.com']);
+	assert.equal(due[0].days, 7);
+	assert.equal(due[0].daysLeft, 7);
+	assert.equal(due[0].key, watch.pilotReminderKey(7, iso(NOW + 7 * DAY - HOUR)));
+	const sent = rows.map((r) => Object.assign({}, r, { reminders: r.email === 'a@example.com' ? [due[0].key] : [] }));
+	assert.deepEqual(watch.pilotsNeedingReminder(sent, NOW), [], 'already reminded');
+	const extended = sent
+		.filter((r) => r.email === 'a@example.com')
+		.map((r) => Object.assign({}, r, { pilotExpiresAt: iso(NOW + 6 * DAY) }));
+	assert.equal(watch.pilotsNeedingReminder(extended, NOW).length, 1, 'a new expiry re-arms the reminder');
+});
+
+test('pilotsNeedingReminder adds T-1 only when asked and skips a missed T-7 (#4813)', () => {
+	const mk = (hoursLeft, reminders) =>
+		watch.pilotDeskRows(
+			[interestDoc('t@example.com', { pilotStatus: 'active_30d', pilotReminders: reminders || [] })],
+			[pilotAccount('t@example.com', { watchPilotExpiresAt: iso(NOW + hoursLeft * HOUR) })],
+			NOW
+		);
+	assert.equal(watch.pilotsNeedingReminder(mk(20), NOW).length, 1, 'default windows: T-7 covers it');
+	assert.equal(watch.pilotsNeedingReminder(mk(20), NOW)[0].days, 7);
+	const t1 = watch.pilotsNeedingReminder(mk(20), NOW, { windows: [7, 1] });
+	assert.equal(t1.length, 1);
+	assert.equal(t1[0].days, 1, 'one reminder at the tightest window, not T-7 and T-1');
+	assert.equal(t1[0].daysLeft, 1);
+	const done = mk(20, [watch.pilotReminderKey(7, iso(NOW + 20 * HOUR))]);
+	assert.equal(watch.pilotsNeedingReminder(done, NOW).length, 0, 'T-7 sent; default windows stay quiet');
+	assert.equal(watch.pilotsNeedingReminder(done, NOW, { windows: [7, 1] }).length, 1, 'T-1 still goes');
+	assert.equal(watch.pilotsNeedingReminder(mk(5 * 24), NOW, { windows: [7, 1] })[0].days, 7);
+	assert.deepEqual(watch.pilotsNeedingReminder(null, NOW), []);
+});
+
+test('interestIdOf matches the interest doc id and the pilot reminder mail reads right (#4813)', () => {
+	assert.equal(watch.interestIdOf('Owner@Example.com'), watch.cleanInterest({ requestedTier: 'starter' }, { email: 'owner@example.com' }).id);
+	const mail = customerMail.watchPilotReminderMail({ daysLeft: 7, expiresAt: '2026-12-14T10:00:00.000Z', freeCap: 3, stopUrl: 'https://example.com/stop' });
+	assert.match(mail.subject, /ends in 7 days/);
+	assert.match(mail.text, /2026-12-14/);
+	assert.match(mail.text, /free limit of 3/);
+	assert.match(mail.html, /Manage watches/);
+	assert.match(customerMail.watchPilotReminderMail({ daysLeft: 1, expiresAt: '2026-12-08' }).subject, /ends tomorrow/);
+});

@@ -248,6 +248,133 @@ function interestInvitedPatch(now) {
 	return { pilotStatus: 'invited', pilotInvitedAt: at, updatedAt: at };
 }
 
+/* Desk list + expiry reminders for the concierge pilot (#4813). Pure: callers read Firestore and pass plain rows. */
+const DAY_MS = 24 * HOUR;
+const PILOT_STATUS_ORDER = { active_30d: 0, invited: 1, waitlisted: 2, expired: 3, completed: 4 };
+
+/**
+ * Merge waitlist interest rows with url_review_accounts docs that have watchPilot set into one desk list, keyed by
+ * email. `status` follows the interest row, except an account pilot whose expiry has passed reads `expired`.
+ * Active pilots come first, soonest expiry first, then invited, then waitlisted (oldest first).
+ */
+function pilotDeskRows(interest, accounts, now) {
+	const at = Number(now) || Date.now();
+	const byEmail = new Map();
+	const slot = (email) => {
+		if (!byEmail.has(email)) byEmail.set(email, { email });
+		return byEmail.get(email);
+	};
+	(interest || []).forEach((i) => {
+		const email = emailOf(i && i.email);
+		if (!email) return;
+		Object.assign(slot(email), {
+			status: PILOT_STATUSES.includes(i.pilotStatus) ? i.pilotStatus : 'waitlisted',
+			requestedTier: i.requestedTier || '',
+			requestedCap: Number(i.requestedCap) || 0,
+			cadencePref: i.cadencePref || '',
+			createdAt: i.createdAt || '',
+			pilotStartedAt: i.pilotStartedAt || '',
+			pilotExpiresAt: i.pilotExpiresAt || '',
+			pilotInvitedAt: i.pilotInvitedAt || '',
+			reminders: Array.isArray(i.pilotReminders) ? i.pilotReminders.map(String) : [],
+		});
+	});
+	(accounts || []).forEach((a) => {
+		const email = emailOf((a && (a.email || a.id)) || '');
+		if (!email || !a || a.watchPilot !== true) return;
+		const row = slot(email);
+		const expires = msOf(a.watchPilotExpiresAt);
+		const live = !expires || expires > at;
+		Object.assign(row, {
+			accountPilot: true,
+			cap: Number(a.watchSiteLimit) > 0 ? Math.floor(Number(a.watchSiteLimit)) : 0,
+			cadenceAllow: CADENCES.includes(a.watchCadenceAllow) ? a.watchCadenceAllow : '',
+			pilotStartedAt: a.watchPilotStartedAt ? new Date(msOf(a.watchPilotStartedAt)).toISOString() : row.pilotStartedAt || '',
+			pilotExpiresAt: expires ? new Date(expires).toISOString() : row.pilotExpiresAt || '',
+			note: String(a.watchPilotNote || ''),
+			status: live ? 'active_30d' : 'expired',
+		});
+	});
+	return Array.from(byEmail.values())
+		.map((row) => {
+			const expires = msOf(row.pilotExpiresAt);
+			const active = row.status === 'active_30d' && row.accountPilot === true && (!expires || expires > at);
+			return Object.assign(
+				{
+					requestedTier: '',
+					requestedCap: 0,
+					cadencePref: '',
+					cap: 0,
+					cadenceAllow: '',
+					createdAt: '',
+					pilotStartedAt: '',
+					pilotExpiresAt: '',
+					pilotInvitedAt: '',
+					note: '',
+					reminders: [],
+					accountPilot: false,
+				},
+				row,
+				{
+					pilot: active,
+					daysLeft: expires && active ? Math.max(0, Math.ceil((expires - at) / DAY_MS)) : null,
+				}
+			);
+		})
+		.sort((a, b) => {
+			const order = (PILOT_STATUS_ORDER[a.status] || 0) - (PILOT_STATUS_ORDER[b.status] || 0);
+			if (order) return order;
+			if (a.status === 'active_30d') return (msOf(a.pilotExpiresAt) || Infinity) - (msOf(b.pilotExpiresAt) || Infinity);
+			return msOf(a.createdAt) - msOf(b.createdAt) || a.email.localeCompare(b.email);
+		});
+}
+
+/** Dedupe key stored on the interest row and used as the mail window: `<days>@<expiresAt>`. A new expiry re-arms it. */
+function pilotReminderKey(days, expiresAt) {
+	return days + '@' + (new Date(msOf(expiresAt) || 0).toISOString());
+}
+
+/**
+ * Active pilots that should get an expiry reminder now. `rows` come from pilotDeskRows. `opts.windows` lists the
+ * reminder points in days (default [7]; pass [7, 1] for T-1 too). A row gets only its tightest window it has reached,
+ * so a missed T-7 does not stack on T-1. Skips pilots with no expiry, expired ones, ones started under 24h ago (a
+ * short pilot would otherwise be reminded the moment it opens), and keys already in row.reminders.
+ */
+function pilotsNeedingReminder(rows, now, opts) {
+	const at = Number(now) || Date.now();
+	const windows = ((opts && opts.windows) || [7])
+		.map(Number)
+		.filter((d) => d > 0)
+		.sort((a, b) => a - b);
+	const out = [];
+	(rows || []).forEach((row) => {
+		if (!row || !row.pilot || !emailOf(row.email)) return;
+		const expires = msOf(row.pilotExpiresAt);
+		if (!expires || expires <= at) return;
+		const started = msOf(row.pilotStartedAt);
+		if (started && at - started < DAY_MS) return;
+		const left = expires - at;
+		const days = windows.find((d) => left <= d * DAY_MS);
+		if (!days) return;
+		const key = pilotReminderKey(days, row.pilotExpiresAt);
+		if ((row.reminders || []).includes(key)) return;
+		out.push({
+			email: emailOf(row.email),
+			days,
+			key,
+			expiresAt: new Date(expires).toISOString(),
+			daysLeft: Math.max(1, Math.ceil(left / DAY_MS)),
+			cap: row.cap || 0,
+		});
+	});
+	return out;
+}
+
+/** The interest id used by cleanInterest / the desk activate route: first 32 hex of sha256(email). */
+function interestIdOf(email) {
+	return crypto.createHash('sha256').update(emailOf(email)).digest('hex').slice(0, 32);
+}
+
 /** The next doc to write for a set request; keeps the run history when the row already exists. */
 function upsert(existing, input, now) {
 	const at = new Date(now).toISOString();
@@ -489,6 +616,10 @@ module.exports = {
 	cleanInterest,
 	interestRow,
 	interestInvitedPatch,
+	pilotDeskRows,
+	pilotReminderKey,
+	pilotsNeedingReminder,
+	interestIdOf,
 	upsert,
 	publicWatch,
 	isDue,

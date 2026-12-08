@@ -4586,6 +4586,65 @@ async function sendWatchAlert(db, { row, record, prior, cmp, gate }) {
 	return { sent: watchMailIdem.mailedFromIdem(idem), why: idem.why || idem.state || '' };
 }
 
+// Concierge pilot desk list + expiry reminders (#4813). No billing; reminder mail uses the watch-mail gate.
+async function readWatchPilots(db, now) {
+	const [interestSnap, accountSnap] = await Promise.all([
+		db.collection(watchSchedule.INTEREST_COLLECTION).limit(500).get(),
+		db.collection('url_review_accounts').where('watchPilot', '==', true).limit(200).get(),
+	]);
+	const interest = interestSnap.docs.map((doc) => doc.data() || {});
+	const accounts = accountSnap.docs.map((doc) => Object.assign({ id: doc.id }, doc.data()));
+	return watchSchedule.pilotDeskRows(interest, accounts, now);
+}
+
+async function sendPilotReminders(db, now) {
+	const rows = await readWatchPilots(db, now);
+	const due = watchSchedule.pilotsNeedingReminder(rows, now, { windows: [7, 1] });
+	let sent = 0;
+	for (const item of due) {
+		try {
+			if (!watchMailIdem.cronGate({ env: process.env, email: item.email }).ok) continue;
+			const stopped = await db
+				.collection('url_review_notes')
+				.where('email', '==', item.email)
+				.where('status', '==', 'follow-stop')
+				.limit(1)
+				.get();
+			if (!stopped.empty) continue;
+			const stopUrl = await stopLinkFor(item.email, 'en');
+			const mail = customerMail.watchPilotReminderMail({
+				email: item.email,
+				daysLeft: item.daysLeft,
+				expiresAt: item.expiresAt,
+				freeCap: watchSchedule.MAX_PER_OWNER,
+				stopUrl,
+			});
+			const idem = await watchMailIdem.sendOnce({
+				db,
+				email: item.email,
+				watchId: 'pilot-' + item.email,
+				windowKey: item.key,
+				stopUrl,
+				env: process.env,
+				send: ({ mergeMailHeaders }) =>
+					sendAskerMail(item.email, mergeMailHeaders(mail), stopUrl, 'url-review-watch-pilot-reminder'),
+			});
+			if (!watchMailIdem.mailedFromIdem(idem)) continue;
+			sent += 1;
+			await db
+				.collection(watchSchedule.INTEREST_COLLECTION)
+				.doc(watchSchedule.interestIdOf(item.email))
+				.set(
+					{ email: item.email, pilotReminders: FieldValue.arrayUnion(item.key), pilotRemindedAt: new Date(now).toISOString() },
+					{ merge: true }
+				);
+		} catch (error) {
+			console.error('Watch pilot reminder failed:', error);
+		}
+	}
+	return { due: due.length, sent };
+}
+
 async function watchReviews() {
 	const db = getFirestore();
 	const live = process.env.WATCH_LIVE === '1' && process.env.SWEEP_LIVE === '1';
@@ -4649,7 +4708,15 @@ async function watchReviews() {
 		{ live, limit: Math.min(2, room || 0) }
 	);
 	const head = (live ? 'live' : 'dry run (set WATCH_LIVE=1 and SWEEP_LIVE=1)') + ': ' + result.due + ' due';
-	return [head].concat(result.notes).join('; ');
+	const notes = result.notes.slice();
+	try {
+		// Pilot expiry reminders ride the watch tick; the mail is gated by CONTINUOUS_WATCH_MAIL_SEND=on (#4813).
+		const reminders = await sendPilotReminders(db, Date.now());
+		if (reminders.due) notes.push('pilot reminders: ' + reminders.sent + '/' + reminders.due + ' sent');
+	} catch (error) {
+		console.error('Watch pilot reminders failed:', error);
+	}
+	return [head].concat(notes).join('; ');
 }
 
 exports.watchReviews = require('firebase-functions/v2/scheduler').onSchedule(
@@ -7610,6 +7677,7 @@ exports.reviewUrl = functions
 			['/desk/data', 'data'],
 			['/desk/pass', 'pass'],
 			['/desk/free', 'free'],
+			['/desk/watch-pilot/data', 'watch-pilot-data'],
 			['/desk/watch-pilot', 'watch-pilot'],
 			['/desk/rerun', 'rerun'],
 			['/desk/unlist', 'unlist'],
@@ -7980,6 +8048,26 @@ exports.reviewUrl = functions
 					});
 				}
 				res.status(200).json({ ok: true, email: key, on: !(req.body && req.body.on === false) });
+				return;
+			}
+			if (deskName === 'watch-pilot-data' && req.method === 'GET') {
+				try {
+					const now = Date.now();
+					const rows = await readWatchPilots(getFirestore(), now);
+					res.status(200).json({
+						now: new Date(now).toISOString(),
+						counts: {
+							waitlisted: rows.filter((r) => r.status === 'waitlisted').length,
+							invited: rows.filter((r) => r.status === 'invited').length,
+							active: rows.filter((r) => r.pilot).length,
+						},
+						reminders: watchSchedule.pilotsNeedingReminder(rows, now, { windows: [7, 1] }).length,
+						rows,
+					});
+				} catch (error) {
+					console.error('Desk watch pilot read failed:', error);
+					res.status(500).json({ error: 'Could not read the watch pilot list.' });
+				}
 				return;
 			}
 			if (deskName === 'watch-pilot' && req.method === 'POST') {
