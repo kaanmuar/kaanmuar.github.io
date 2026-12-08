@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-08T00:26:29.889Z",
+ "updatedAt": "2026-12-08T11:09:13.418Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -159,9 +159,6 @@
     "impressions": 61,
     "views": 67,
     "likes": 3
-   },
-   "facebook": {
-    "likes": 1
    },
    "x": {
     "impressions": 8,
@@ -567,9 +564,6 @@
     "views": 7,
     "likes": 2,
     "comments": 1
-   },
-   "facebook": {
-    "likes": 1
    },
    "bluesky": {
     "likes": 1
@@ -1054,6 +1048,9 @@
   "auto-2026-10-27/05-u-ag-org": {
    "linkedin": {
     "impressions": 5
+   },
+   "telegram": {
+    "views": 1
    }
   },
   "auto-2026-11-02/01-u-edeq-com-co": {
@@ -1299,6 +1296,9 @@
   "auto-2026-11-03/11-vs-vivastreet-ie": {
    "linkedin": {
     "impressions": 5
+   },
+   "telegram": {
+    "views": 1
    }
   },
   "auto-2026-11-04/01-u-selia-co": {
@@ -2383,12 +2383,18 @@
    "linkedin": {
     "impressions": 39,
     "comments": 1
+   },
+   "telegram": {
+    "views": 1
    }
   },
   "auto-2026-11-20/27-u-asplomberie-be": {
    "linkedin": {
     "impressions": 3,
     "comments": 1
+   },
+   "telegram": {
+    "views": 1
    }
   },
   "auto-2026-11-21/01-u-kfintech-com": {
@@ -2731,6 +2737,9 @@
    "linkedin": {
     "impressions": 1,
     "comments": 1
+   },
+   "telegram": {
+    "views": 1
    }
   },
   "auto-2026-12-03/01-u-uns-edu-ar": {
@@ -2841,11 +2850,19 @@
     "comments": 1
    }
   },
+  "auto-2026-12-03/10-u-essecimpianti-it": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-03/11-u-esselunga-it": {
    "linkedin": {
     "impressions": 31,
     "views": 8,
     "comments": 1
+   },
+   "telegram": {
+    "views": 1
    }
   },
   "auto-2026-12-04/01-u-felleskjopet-no": {
@@ -2888,7 +2905,17 @@
     "comments": 1
    }
   },
+  "auto-2026-12-04/07-u-fidelityunited-ae": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-04/08-u-filinvestland-com": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "auto-2026-12-04/09-u-filippadesign-cl": {
    "telegram": {
     "views": 1
    }
@@ -2925,10 +2952,18 @@
     "impressions": 1
    }
   },
+  "auto-2026-12-05/04-u-friendsweek-com": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-05/05-u-frimpiantiroma-it": {
    "linkedin": {
     "impressions": 4,
     "comments": 1
+   },
+   "telegram": {
+    "views": 1
    }
   },
   "auto-2026-12-05/07-u-friocaf-cl": {
@@ -2947,24 +2982,41 @@
    "linkedin": {
     "impressions": 3,
     "comments": 1
+   },
+   "telegram": {
+    "views": 1
    }
   },
   "auto-2026-12-06/02-u-getezone-com": {
    "linkedin": {
     "impressions": 14,
     "comments": 1
+   },
+   "telegram": {
+    "views": 1
+   }
+  },
+  "auto-2026-12-06/03-u-getmeru-com": {
+   "telegram": {
+    "views": 1
    }
   },
   "auto-2026-12-06/06-u-ginklai-lt": {
    "linkedin": {
     "impressions": 2,
     "comments": 1
+   },
+   "telegram": {
+    "views": 1
    }
   },
   "auto-2026-12-06/12-u-glajumedia-com": {
    "linkedin": {
     "impressions": 5,
     "comments": 1
+   },
+   "telegram": {
+    "views": 1
    }
   },
   "auto-2026-12-07/03-u-guernseysports-com": {
@@ -3914,6 +3966,11 @@
     "likes": 2
    }
   },
+  "launch-2026-10/it/exports": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "launch-2026-10/it/security": {
    "telegram": {
     "views": 2
@@ -4117,6 +4174,11 @@
    }
   },
   "live/2026-12-07": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "live/2026-12-08": {
    "telegram": {
     "views": 1
    }
@@ -5460,7 +5522,7 @@
     "impressions": 3
    },
    "telegram": {
-    "views": 360
+    "views": 361
    },
    "reddit": {
     "likes": 1
@@ -5881,7 +5943,7 @@
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2026-12-08T00:26:29.889Z",
+   "at": "2026-12-08T11:09:13.418Z",
    "history": [
     {
      "date": "2026-11-05",

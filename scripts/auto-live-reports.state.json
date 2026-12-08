@@ -1,5 +1,5 @@
 {
- "since": "2026-12-08T00:20:58.866Z",
+ "since": "2026-12-08T11:00:36.142Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
@@ -34,7 +34,7 @@
   "idmji.org": "2026-10-25",
   "vs:subastasventura.com": "2026-10-25",
   "vs:kemik.gt": "2026-10-25",
-  "hubspot.com": "2026-10-26",
+  "hubspot.com": "2026-12-08",
   "thekeyinmobiliaria.com": "2026-10-26",
   "millanenlinea.com": "2026-10-26",
   "cng.edu": "2026-11-27",
@@ -693,14 +693,29 @@
   "hotelpanamericano.com.pe": "2026-12-08",
   "hoteltremobellavista.com": "2026-12-08",
   "hotienergietec.at": "2026-12-08",
-  "hottg.com": "2026-12-08"
+  "hottg.com": "2026-12-08",
+  "hslu.ch": "2026-12-08",
+  "huawei.com": "2026-12-08",
+  "hundred.org": "2026-12-08",
+  "hurtigruten.com": "2026-12-08",
+  "huinid.com": "2026-12-08",
+  "huisvestingcuracao.com": "2026-12-08",
+  "hujanamal.com": "2026-12-08",
+  "humanitairehub.com": "2026-12-08",
+  "hurtigrutensvalbard.com": "2026-12-08",
+  "hvc.com.do": "2026-12-08",
+  "hvo.com.ar": "2026-12-08"
  },
  "recent": [
-  "a11y-labels",
-  "sec-http",
-  "a11y-alt",
+  "sec-libraries",
   "sec-hsts",
-  "a11y-labels"
+  "sec-spf-lookups",
+  "ax-aria-required-children",
+  "sec-hsts"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2026-12-08",
+  "count": 12,
+  "at": "2026-12-08T11:03:14.279Z"
+ }
 }
