@@ -6324,6 +6324,49 @@
 		}
 	}
 
+	// Scope note for the active probes (#4823): passive checks need no proof; CORS, open-redirect and AI chatbot probes need
+	// ownership. Shown only when one of those findings exists or the run was gated or proven. Never a pentest/protection claim.
+	const ACTIVE_PROBE_KEY = /^(sec-cors|sec-open-redirect|talk-ai-)/;
+
+	function probeScopeState(report) {
+		if (!report || report.softPreview || report.preview) return null;
+		const findings = report.insights && Array.isArray(report.insights.findings) ? report.insights.findings : [];
+		const hasFindings = findings.some((row) => row && ACTIVE_PROBE_KEY.test(String(row.key || '')));
+		const proof = report.ownerProof && report.ownerProof.kind ? report.ownerProof : null;
+		const gated = !!(report.chatTalk && report.chatTalk.status === 'needs-proof');
+		if (!hasFindings && !proof && !gated) return null;
+		return { proof: proof, gated: gated && !proof };
+	}
+
+	function paintProbeScope(report) {
+		const anchor = document.getElementById('security');
+		if (!anchor) return;
+		let box = document.getElementById('probe-scope');
+		const state = slotRoot ? null : probeScopeState(report);
+		if (!state) {
+			if (box) box.remove();
+			return;
+		}
+		if (!box) {
+			box = document.createElement('p');
+			box.id = 'probe-scope';
+			box.className = 'meta-line probe-scope';
+			anchor.insertAdjacentElement('afterend', box);
+		}
+		let status = '';
+		if (state.proof) {
+			const host = state.proof.host || (report && report.host) || '';
+			status =
+				state.proof.kind === 'site'
+					? rc.t('probeScopeSite', { host: host })
+					: rc.t('probeScopeLimited', {
+							host: host,
+							how: rc.t(state.proof.kind === 'own' ? 'probeScopeHowOwn' : 'probeScopeHowCredentials'),
+						});
+		} else if (state.gated) status = rc.t('probeScopeNone');
+		box.textContent = rc.t('probeScopeNote') + (status ? ' ' + status : '');
+	}
+
 	function paintTargeted(report, paid, payload) {
 		if (slotRoot) return;
 		const head = document.getElementById('targeted-head');
@@ -7715,6 +7758,7 @@
 			QAReviewPrediction.onReport({ report: report, paid: paid, ins: report.insights, sample: sample });
 		}
 		paintTargeted(report, paid, payload);
+		paintProbeScope(report);
 		const offer = document.getElementById('unlock-offer');
 		paintOffer(offer, !paid && !sample);
 		if (payload.softPreview || report.softPreview) payBox.hidden = true;
