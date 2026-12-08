@@ -47,10 +47,12 @@ jobs:
         run: ./gradlew --console=plain testDebugUnitTest assembleDebug
 
       # PRs use the debug keystore; catches #4232 (Sentry DatabaseInstrumentation + R8) before merge.
+      # Dependabot PRs read Dependabot secrets, not Actions secrets (#4842), so they get a placeholder key:
+      # this APK is only inspected, never shipped.
       - name: Release build without Sentry bytecode instrumentation
         if: github.event_name == 'pull_request'
         env:
-          JARVIS_FIREBASE_AUTH_KEY: ${{ secrets.JARVIS_FIREBASE_AUTH_KEY }}
+          JARVIS_FIREBASE_AUTH_KEY: ${{ secrets.JARVIS_FIREBASE_AUTH_KEY || (github.actor == 'dependabot[bot]' && 'ci-placeholder-dependabot-pr-build' || '') }}
         run: |
           if [ -z "${JARVIS_FIREBASE_AUTH_KEY:-}" ]; then
             echo "::error::Set repo secret JARVIS_FIREBASE_AUTH_KEY so PR release builds can gate #4232."
