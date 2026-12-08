@@ -27,6 +27,7 @@ test('offer copy keys exist in six languages (#4308)', () => {
 			'offerFreeSignIn',
 			'offerFreeSignInBody',
 			'offerFreeSignInStatus',
+			'offerFreeSoftHint',
 		]) {
 			assert.ok(copy.t(key), lang + ' missing ' + key);
 		}
@@ -36,6 +37,7 @@ test('offer copy keys exist in six languages (#4308)', () => {
 	assert.match(en.t('offerLocalCompareLead'), /9 USD/);
 	assert.match(en.t('offerLocalCompareNote'), /BrightLocal/);
 	assert.match(en.t('offerFreeSignIn'), /Sign in to open your free report/);
+	assert.match(en.t('offerFreeSoftHint'), /Soft preview is not the free unlock/);
 });
 
 test('paintOffer paints fix-list primary and local compare hook (#4308)', () => {
@@ -48,4 +50,5 @@ test('paintOffer paints fix-list primary and local compare hook (#4308)', () => 
 	assert.ok(source.includes('offer offer-full" data-offer="fixlist"'), 'fix list must be offer-full');
 	assert.ok(source.includes('data-offer="free-sign-in"'), 'campaign free unlock must offer sign-in');
 	assert.ok(source.includes('campaignFree'), 'campaignFree must drive unlock-offer');
+	assert.ok(source.includes('offerFreeSoftHint'), 'soft path must clarify soft ≠ free unlock (#4879)');
 });

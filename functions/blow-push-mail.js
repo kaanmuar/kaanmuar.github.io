@@ -66,16 +66,79 @@ const COPY = {
 	},
 };
 
-function copyOf(lang) {
+/** Day-3 nudge for people who got wave-1 mail but have not claimed (#4879). */
+const DAY3 = {
+	en: {
+		subject: 'Your free URL Review unlock is still waiting',
+		preheader: 'Soft preview now. Sign in once when the full report is ready.',
+		hello: 'Hi',
+		lead: 'Quick nudge: you can start a soft preview of any public URL without an account. When the full report is ready, sign in or create an account once — view, download, export and share free on this push.',
+		cta: 'Run your free first report',
+		more: 'Soft preview is not the free unlock. The frost lifts after sign-in on the ready full report — once per email on this campaign.',
+		bye: '— Carlos, QA-lab URL Review',
+	},
+	es: {
+		subject: 'Tu desbloqueo gratis de URL Review sigue esperando',
+		preheader: 'Vista previa suave ahora. Inicia sesión una vez cuando el informe esté listo.',
+		hello: 'Hola',
+		lead: 'Un recordatorio: puedes empezar una vista previa suave de cualquier URL pública sin cuenta. Cuando el informe completo esté listo, inicia sesión o crea una cuenta una vez — ver, descargar, exportar y compartir gratis en este impulso.',
+		cta: 'Abrir tu primer informe gratis',
+		more: 'La vista previa suave no es el desbloqueo gratis. La escarcha se levanta tras iniciar sesión en el informe completo listo — una vez por correo en esta campaña.',
+		bye: '— Carlos, QA-lab URL Review',
+	},
+	pt: {
+		subject: 'Seu desbloqueio grátis de URL Review ainda espera',
+		preheader: 'Prévia suave agora. Entre uma vez quando o relatório estiver pronto.',
+		hello: 'Olá',
+		lead: 'Lembrete rápido: você pode começar uma prévia suave de qualquer URL pública sem conta. Quando o relatório completo estiver pronto, entre ou crie uma conta uma vez — ver, baixar, exportar e compartilhar grátis neste impulso.',
+		cta: 'Abrir seu primeiro relatório grátis',
+		more: 'A prévia suave não é o desbloqueio grátis. O gelo sai depois de entrar no relatório completo pronto — uma vez por e-mail nesta campanha.',
+		bye: '— Carlos, QA-lab URL Review',
+	},
+	de: {
+		subject: 'Ihre Gratis-Freischaltung für URL Review wartet noch',
+		preheader: 'Soft-Preview jetzt. Einmal anmelden, wenn der Bericht fertig ist.',
+		hello: 'Hallo',
+		lead: 'Kurzer Reminder: Soft-Preview einer öffentlichen URL geht ohne Konto. Wenn der vollständige Bericht fertig ist, einmal anmelden oder Konto erstellen — ansehen, downloaden, exportieren und teilen gratis in diesem Push.',
+		cta: 'Gratis-Erstbericht starten',
+		more: 'Soft-Preview ist nicht die Gratis-Freischaltung. Der Frost fällt nach Anmeldung am fertigen Vollbericht — einmal pro E-Mail in dieser Kampagne.',
+		bye: '— Carlos, QA-lab URL Review',
+	},
+	fr: {
+		subject: 'Votre déblocage gratuit URL Review vous attend encore',
+		preheader: 'Aperçu soft maintenant. Connectez-vous une fois quand le rapport est prêt.',
+		hello: 'Bonjour',
+		lead: 'Petit rappel : vous pouvez lancer un aperçu soft d’une URL publique sans compte. Quand le rapport complet est prêt, connectez-vous ou créez un compte une fois — voir, télécharger, exporter et partager gratuitement pour cette campagne.',
+		cta: 'Lancer votre premier rapport gratuit',
+		more: 'L’aperçu soft n’est pas le déblocage gratuit. Le givre tombe après connexion sur le rapport complet prêt — une fois par e-mail pour cette campagne.',
+		bye: '— Carlos, QA-lab URL Review',
+	},
+	it: {
+		subject: 'Il tuo sblocco gratis di URL Review ti aspetta ancora',
+		preheader: 'Soft preview ora. Accedi una volta quando il report è pronto.',
+		hello: 'Ciao',
+		lead: 'Promemoria: puoi avviare una soft preview di qualsiasi URL pubblica senza account. Quando il report completo è pronto, accedi o crea un account una volta — vedere, scaricare, esportare e condividere gratis in questo push.',
+		cta: 'Apri il tuo primo report gratis',
+		more: 'La soft preview non è lo sblocco gratis. Il frost si toglie dopo l’accesso sul report completo pronto — una volta per email in questa campagna.',
+		bye: '— Carlos, QA-lab URL Review',
+	},
+};
+
+function copyOf(lang, wave) {
 	const code = langOf(lang);
-	return COPY[code] || COPY.en;
+	const pack = String(wave || '') === 'day3' ? DAY3 : COPY;
+	return pack[code] || pack.en || COPY.en;
 }
 
 function blowPushMail(lang, vars) {
-	const w = copyOf(lang);
 	const v = vars || {};
+	const wave = v.wave || 'wave1';
+	const w = copyOf(lang, wave);
 	const code = langOf(lang);
-	const url = pageUrl(code, { utm_campaign: CAMPAIGN, utm_source: 'email', utm_medium: 'recontact' });
+	const url = pageUrl(code, {
+		utm_campaign: CAMPAIGN,
+		utm_content: wave === 'day3' ? 'day3' : 'recontact',
+	});
 	const stop = v.stopUrl || SITE + '/qa-review-legal.html';
 	const title = esc(w.subject);
 	const html =
@@ -124,7 +187,7 @@ function blowPushMail(lang, vars) {
 		'\n\nUnsubscribe: ' +
 		stop +
 		'\n';
-	return { subject: w.subject, preheader: w.preheader, html, text, url, campaign: CAMPAIGN };
+	return { subject: w.subject, preheader: w.preheader, html, text, url, campaign: CAMPAIGN, wave };
 }
 
-module.exports = { CAMPAIGN, COPY, blowPushMail, copyOf };
+module.exports = { CAMPAIGN, COPY, DAY3, blowPushMail, copyOf };

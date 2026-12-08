@@ -1,0 +1,40 @@
+{
+  "campaign": "blow-push-free-first-2026-12",
+  "ticket": 4879,
+  "rules": [
+    "Soft preview alone is not the free full report.",
+    "Full unlock: when the report is ready, sign in or create an account once.",
+    "Not forever-free — this push’s first unlocked report only.",
+    "Never invent coupons or forever-free claims."
+  ],
+  "replies": {
+    "en": {
+      "is_it_free": [
+        "Yes — soft preview can start with no account. When the full report is ready, sign in or create an account once and it opens free to view, download, export and share.",
+        "One free full unlock on this push: sign in when the report is ready. Soft preview alone stays frosted."
+      ],
+      "how_it_works": [
+        "Paste a public URL. Soft preview can start without an account. When the report is ready, sign in once — full findings, download, export and share unlock free for that first report.",
+        "Run the live URL → wait until ready → sign in / create account → full lab report opens free once on this push."
+      ],
+      "vs_lighthouse": [
+        "Lighthouse is great for lab speed scores. URL Review covers six areas on the live public pages — SEO, security, a11y, GEO, analytics and more — then lets you export and share the full report.",
+        "Use Lighthouse for Core Web Vitals; use URL Review when you need ranked findings across the stack and a printable export."
+      ]
+    },
+    "es": {
+      "is_it_free": [
+        "Sí — la vista previa suave puede empezar sin cuenta. Cuando el informe completo esté listo, inicia sesión o crea una cuenta una vez y se abre gratis para ver, descargar, exportar y compartir.",
+        "Un desbloqueo completo gratis en este impulso: inicia sesión cuando el informe esté listo. La vista previa suave sola sigue con escarcha."
+      ],
+      "how_it_works": [
+        "Pega una URL pública. La vista previa suave puede empezar sin cuenta. Cuando el informe esté listo, inicia sesión una vez — hallazgos, descarga, exportación y compartir se abren gratis en ese primer informe.",
+        "Revisa la URL en vivo → espera a que esté listo → inicia sesión / crea cuenta → el informe lab completo se abre gratis una vez en este impulso."
+      ],
+      "vs_lighthouse": [
+        "Lighthouse mide velocidad en laboratorio. URL Review cubre seis áreas en las páginas públicas en vivo — SEO, seguridad, a11y, GEO, analytics y más — y te deja exportar y compartir el informe completo.",
+        "Usa Lighthouse para Core Web Vitals; usa URL Review cuando necesites hallazgos priorizados y un export imprimible."
+      ]
+    }
+  }
+}
