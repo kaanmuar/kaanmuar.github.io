@@ -7866,8 +7866,11 @@
 		if (payload.softPreview || report.softPreview) payBox.hidden = true;
 		// Soft preview uses Unlock, not the paid reopen quote (#3478).
 		if (!paid && !sample && !payload.softPreview && !(report && report.softPreview)) {
-			loadFullQuote().then((quote) => {
-				if (quote && current === payload) paintOffer(offer, true);
+			claimFreeIfReady(payload).then((opened) => {
+				if (opened || current !== payload) return;
+				loadFullQuote().then((quote) => {
+					if (quote && current === payload) paintOffer(offer, true);
+				});
 			});
 		}
 		paintCompare(report, sample);
@@ -8834,6 +8837,39 @@
 		);
 	}
 
+	// Blow-push free first (#4864): after sign-in, re-open claims one unpaid completed report.
+	async function claimFreeIfReady(payload) {
+		const report = payload && payload.report;
+		if (!report || !report.id || payload.paid || payload.shared || payload.softPreview || report.softPreview)
+			return false;
+		if (!(window.ReviewAuth && ReviewAuth.signedIn && ReviewAuth.signedIn())) return false;
+		try {
+			const coupon = window.ReviewDeal ? ReviewDeal.code() : '';
+			const res = await fetch(endpoint() + '/review/open', {
+				method: 'POST',
+				credentials: 'include',
+				headers: { 'content-type': 'application/json' },
+				body: JSON.stringify(
+					Object.assign(window.ReviewAuth ? ReviewAuth.proof() : {}, { id: report.id, coupon })
+				),
+			});
+			const body = await res.json();
+			if (res.ok && body.report && body.paid) {
+				render(body);
+				setStatus(
+					body.campaignClaimed
+						? 'Your free report is open — view, download, export and share.'
+						: 'Report ready.',
+					false
+				);
+				return true;
+			}
+		} catch (error) {
+			/* keep the frosted report */
+		}
+		return false;
+	}
+
 	// Soft-gate unlock (#3478 / #29B), or the two paid ways to read an unpaid stored report.
 	function paintOffer(host, show) {
 		if (!host) return;
@@ -8853,6 +8889,25 @@
 			const forLine = brandName
 				? 'Prepared for ' + esc(brandName) + '. '
 				: '';
+			const signedIn = !!(window.ReviewAuth && ReviewAuth.signedIn && ReviewAuth.signedIn());
+			if (!signedIn) {
+				host.innerHTML =
+					'<div class="offer-row">' +
+					'<button type="button" class="offer offer-full" data-offer="free-sign-in" id="free-sign-in-btn">' +
+					'<b>' +
+					esc(rc.t('offerFreeSignIn')) +
+					'</b><span>' +
+					forLine +
+					esc(rc.t('offerFreeSignInBody')) +
+					'</span></button></div>';
+				const go = host.querySelector('[data-offer="free-sign-in"]');
+				if (go)
+					go.onclick = () => {
+						setStatus(rc.t('offerFreeSignInStatus'), false);
+						if (window.ReviewAuth) ReviewAuth.focus();
+					};
+				return;
+			}
 			host.innerHTML =
 				'<div class="offer-row">' +
 				'<button type="button" class="offer offer-full" data-offer="soft-unlock" id="soft-unlock-btn">' +
@@ -8869,6 +8924,23 @@
 						.replace(/^\/+/, '');
 					trackBuy('soft_unlock_start', report.host || raw);
 					beginSoftUnlock(raw || report.host || '');
+				};
+			return;
+		}
+		if (current.campaignFree && host.id === 'unlock-offer') {
+			host.innerHTML =
+				'<div class="offer-row">' +
+				'<button type="button" class="offer offer-full" data-offer="free-sign-in" id="free-sign-in-btn">' +
+				'<b>' +
+				esc(rc.t('offerFreeSignIn')) +
+				'</b><span>' +
+				esc(rc.t('offerFreeSignInBody')) +
+				'</span></button></div>';
+			const go = host.querySelector('[data-offer="free-sign-in"]');
+			if (go)
+				go.onclick = () => {
+					setStatus(rc.t('offerFreeSignInStatus'), false);
+					if (window.ReviewAuth) ReviewAuth.focus();
 				};
 			return;
 		}
@@ -10154,6 +10226,7 @@
 							report: body.preview,
 							frameworks: body.frameworks || [],
 							paid: false,
+							campaignFree: !!body.campaignFree,
 							branding: body.branding || null,
 						});
 					setStatus(
@@ -10161,14 +10234,23 @@
 							? 'This report of ' +
 								(body.host || 'this site') +
 								' is below: scores and the top finding stay readable; the rest sits under the frost. '
-							: '') + (body.error || 'Sign in with the account that ran this report to read it in full.'),
+							: '') +
+							(body.campaignFree
+								? body.error ||
+									'Sign in or create an account to open your free report — view, download, export and share.'
+								: body.error || 'Sign in with the account that ran this report to read it in full.'),
 						true
 					);
 					if (window.ReviewAuth) ReviewAuth.focus();
 					return;
 				}
 				if (res.status === 402 || body.paymentRequired) {
-					if (body.preview) render(lockedPayload(body));
+					if (body.preview)
+						render(
+							Object.assign(lockedPayload(body), {
+								campaignFree: !!body.campaignFree,
+							})
+						);
 					if (body.insights) {
 						setStatus(
 							'The fix list of ' +
@@ -10176,6 +10258,15 @@
 								' is open below. The cases stay under the frost until the full report is paid.',
 							false
 						);
+						return;
+					}
+					if (body.campaignFree) {
+						paintOffer(document.getElementById('unlock-offer'), true);
+						setStatus(
+							'Sign in or create an account to open your free report — view, download, export and share.',
+							true
+						);
+						if (window.ReviewAuth) ReviewAuth.focus();
 						return;
 					}
 					openPay(body);
@@ -10212,6 +10303,11 @@
 			});
 		openShared();
 	}
+
+	if (window.ReviewAuth)
+		ReviewAuth.onChange((on) => {
+			if (on && current && current.report && !current.paid) claimFreeIfReady(current);
+		});
 
 	const CASE_LAYERS = [
 		'Functional',

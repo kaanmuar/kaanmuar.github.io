@@ -2967,6 +2967,7 @@ const dmarcInbound = require('./url-review-dmarc-inbound');
 const domainOffer = require('./url-review-domain-offer');
 const outreachTrials = require('./outreach-trials');
 const outreachSend = require('./outreach-send');
+const campaignClaim = require('./url-review-campaign-claim');
 const fixRequests = require('./url-review-fix-requests');
 const fixDiffDesk = require('./url-review-fix-diff-desk');
 const indexnowDeskWire = require('./url-review-indexnow-desk-wire');
@@ -9714,7 +9715,7 @@ exports.reviewUrl = functions
 				return;
 			}
 			const data = snap.data() || {};
-			const free = data.free === true || (await hasFreeRuns(data.email));
+			let free = data.free === true || (await hasFreeRuns(data.email));
 			// A GET carries no session, so a bare link always lands on the preview.
 			const proof = req.method === 'GET' ? {} : { session: opening.session, deviceKey: opening.deviceKey };
 			const access = await reviewAuth.reportAccess(
@@ -9728,6 +9729,27 @@ exports.reviewUrl = functions
 				res.status(404).json({ error: access.error });
 				return;
 			}
+			const campaignOn = campaignClaim.active(process.env);
+			// Blow-push free first (#4864): signed-in owner claims one unpaid completed report before 402.
+			let claimedFree = false;
+			if (!access.ok && !access.locked && access.email && req.method === 'POST') {
+				try {
+					const claimed = await campaignClaim.claim(getFirestore(), {
+						email: access.email,
+						reportId: id,
+						row: Object.assign({ id }, data),
+					});
+					if (claimed && claimed.ok) {
+						Object.assign(data, claimed.patch || { paid: true, free: true, priceUsd: 0 });
+						data.paid = true;
+						data.free = true;
+						free = true;
+						claimedFree = true;
+					}
+				} catch (error) {
+					console.error('Campaign free claim failed for ' + id + ':', error);
+				}
+			}
 			if (access.locked) {
 				if (access.status === 403) {
 					try {
@@ -9738,9 +9760,12 @@ exports.reviewUrl = functions
 				}
 				const lockedBrand = await brandingForEmail(data.email);
 				res.status(access.status).json({
-					error: access.error,
+					error: campaignOn
+						? 'Sign in or create an account to open your free report — view, download, export and share.'
+						: access.error,
 					signIn: true,
 					locked: true,
+					campaignFree: campaignOn,
 					id,
 					host: data.report.host,
 					status: data.status || '',
@@ -9752,7 +9777,7 @@ exports.reviewUrl = functions
 				});
 				return;
 			}
-			if (!access.ok) {
+			if (!access.ok && !claimedFree) {
 				let priced = { usd: urlReview.PRICE_PER_FRAMEWORK, frameworks: [] };
 				try {
 					priced = urlReview.priceForReport(
@@ -9815,6 +9840,7 @@ exports.reviewUrl = functions
 							addons,
 							preview: data.report ? urlReview.previewReport(data.report) : null,
 							branding: softBrandJson,
+							campaignFree: campaignOn,
 						},
 						fixList,
 						dealFields(deal)
@@ -9840,6 +9866,7 @@ exports.reviewUrl = functions
 						frameworks: data.frameworks || [],
 						paid: true,
 						free,
+						campaignClaimed: claimedFree || undefined,
 						addons: data.addons || [],
 						addonLayers: data.addonLayers || [],
 						deep: data.deep || null,
