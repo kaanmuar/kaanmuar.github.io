@@ -46,6 +46,7 @@ const stagingGate = require('./url-review-staging-gate');
 const watchCases = require('./url-review-watch');
 const fixVerify = require('./url-review-fix-verify');
 const indexnowWire = require('./url-review-indexnow-wire');
+const indexnowContentGapWire = require('./url-review-indexnow-content-gap-wire');
 const targeted = require('./url-review-targeted');
 const staging = require('./url-review-staging');
 const stagingAuth = require('./url-review-staging-auth');
@@ -7578,6 +7579,27 @@ async function reviewTarget(rawUrl, hooks) {
 			console.error('URL review IndexNow wire failed:', error);
 			note(
 				'IndexNow: the optional ping did not finish (' + String((error && error.message) || error).slice(0, 120) + ').'
+			);
+		}
+		try {
+			const gapOut = await indexnowContentGapWire.attachAfterReview({
+				hooks: controls,
+				report: result,
+				proof,
+				origin: origin.origin,
+				note,
+				env: process.env,
+			});
+			if (gapOut) {
+				if (!result.extras) result.extras = {};
+				result.extras.indexnowContentGap = gapOut;
+			}
+		} catch (error) {
+			console.error('URL review IndexNow content-gap wire failed:', error);
+			note(
+				'IndexNow content-gap: the optional ping did not finish (' +
+					String((error && error.message) || error).slice(0, 120) +
+					').'
 			);
 		}
 	}
