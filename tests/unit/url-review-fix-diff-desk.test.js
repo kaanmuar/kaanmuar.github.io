@@ -91,6 +91,74 @@ test('deskDecide approves or rejects pending packs only', async () => {
 	assert.equal(missing.out.statusCode, 404);
 });
 
+test('findingIdsForRereview resolves rule keys to report finding ids (#4854)', () => {
+	const report = {
+		insights: {
+			findings: [
+				{ id: 'F-07', key: 'sec-hsts', verdict: 'fail' },
+				{ id: 'F-03', key: 'sec-dmarc', verdict: 'fail' },
+			],
+		},
+	};
+	assert.deepEqual(fixDiffDesk.findingIdsForRereview(report, 'F-07'), ['F-07']);
+	assert.deepEqual(fixDiffDesk.findingIdsForRereview(report, 'sec-hsts'), ['F-07']);
+	assert.deepEqual(fixDiffDesk.findingIdsForRereview(report, 'sec-dmarc'), ['F-03']);
+	assert.deepEqual(fixDiffDesk.findingIdsForRereview(report, 'geo-llms'), []);
+	assert.deepEqual(fixDiffDesk.CYBER_FINDING_KEYS, ['sec-hsts', 'sec-dmarc']);
+});
+
+test('deskQueueRereview resolves finding key before queueing (#4854)', async () => {
+	const fixRereview = require('../../functions/url-review-fix-rereview');
+	const report = {
+		id: 'cafebabecafebabecafebabecafebabe',
+		host: 'shop.example.com',
+		email: 'owner@example.com',
+		insights: {
+			findings: [{ id: 'F-07', key: 'sec-hsts', verdict: 'fail', severity: 'medium', title: 'HSTS' }],
+		},
+	};
+	const approved = Object.assign(
+		fixDiffDesk.recordFromBody(
+			{
+				kind: 'git',
+				findingId: 'sec-hsts',
+				path: 'public/_headers',
+				before: '',
+				after: '/*\n  Strict-Transport-Security: max-age=31536000\n',
+				reportId: 'cafebabecafebabecafebabecafebabe',
+			},
+			NOW
+		),
+		{ status: 'approved', decidedAt: new Date(NOW).toISOString(), decidedBy: 'ops@example.com' }
+	);
+	const data = {
+		url_reviews: new Map([['cafebabecafebabecafebabecafebabe', { email: 'owner@example.com', lang: 'en', report }]]),
+		[fixDiffDesk.COLLECTION]: new Map([['p1', approved]]),
+		[fixRereview.COLLECTION]: new Map(),
+	};
+	const db = {
+		data,
+		collection: (name) => ({
+			doc: (id) => ({
+				id,
+				get: async () => ({ exists: data[name].has(id), data: () => data[name].get(id) }),
+				create: async (row) => {
+					if (data[name].has(id)) throw new Error('exists');
+					data[name].set(id, row);
+				},
+				update: async (patch) => data[name].set(id, Object.assign({}, data[name].get(id), patch)),
+			}),
+		}),
+	};
+	const res = response();
+	await fixDiffDesk.deskQueueRereview({ body: { id: 'p1' } }, res, 'ops@example.com', { db, nowMs: NOW + 5000 });
+	assert.equal(res.out.statusCode, 200);
+	assert.equal(res.out.body.ok, true);
+	const saved = data[fixRereview.COLLECTION].get('pack-p1');
+	assert.equal(saved.findings[0].id, 'F-07');
+	assert.equal(saved.findings[0].key, 'sec-hsts');
+});
+
 test('enqueue stores a row for the desk list', async () => {
 	const db = memoryDb();
 	const out = await fixDiffDesk.enqueue(

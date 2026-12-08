@@ -1,6 +1,6 @@
 'use strict';
 
-/* Enqueue surgical fix-diff desk packs from selected SEO findings (#4391 / epic #4360).
+/* Enqueue surgical fix-diff desk packs from selected findings (#4391 / #4854 / epic #4360).
    Builds git/CMS bodies via url-review-fix-diff-desk; never auto-approves or publishes. Off by default. */
 
 const fixDiffDesk = require('./url-review-fix-diff-desk');
@@ -10,6 +10,9 @@ const ENV_KEY = 'URL_REVIEW_FIX_DIFF_ENQUEUE';
 
 /** Finding keys we can turn into desk-ready surgical packs today (seo-meta slice). */
 const DEFAULT_SEO_KEYS = ['geo-llms', 'seo-title-missing'];
+/** Security slice (#4854): HTTP headers and mail DNS the fix kit already drafts. */
+const DEFAULT_CYBER_KEYS = ['sec-hsts', 'sec-dmarc'];
+const DEFAULT_ENQUEUE_KEYS = DEFAULT_SEO_KEYS.concat(DEFAULT_CYBER_KEYS);
 
 function truthy(value) {
 	if (value === true || value === 1) return true;
@@ -49,13 +52,21 @@ function wireEligible(hooks, env) {
 
 function selectedKeys(hooks) {
 	const opts = fixDiffOpts(hooks) || {};
-	const list = Array.isArray(opts.keys) ? opts.keys : DEFAULT_SEO_KEYS;
+	const list = Array.isArray(opts.keys) ? opts.keys : DEFAULT_ENQUEUE_KEYS;
 	return list.map((key) => String(key || '').trim()).filter(Boolean);
 }
 
 function findingKey(finding) {
 	if (!finding || typeof finding !== 'object') return '';
 	return String(finding.key || finding.id || '').trim();
+}
+
+/** Stored on desk rows so re-review can match report.insights.findings by id. */
+function packFindingId(finding) {
+	if (!finding || typeof finding !== 'object') return '';
+	const id = String(finding.id || '').trim();
+	if (id) return id;
+	return findingKey(finding);
 }
 
 function isOpen(finding) {
@@ -84,7 +95,7 @@ function packForGeoLlms(finding, ctx) {
 	const before = llms.html ? '' : String(llms.body || '');
 	return {
 		kind: 'git',
-		findingId: findingKey(finding) || 'geo-llms',
+		findingId: packFindingId(finding) || 'geo-llms',
 		path: 'llms.txt',
 		before,
 		after,
@@ -108,7 +119,7 @@ function packForTitleMissing(finding, ctx) {
 		'</ul><p>Give each page a unique title aligned with its H1 or main heading.</p>';
 	return {
 		kind: 'cms',
-		findingId: findingKey(finding) || 'seo-title-missing',
+		findingId: packFindingId(finding) || 'seo-title-missing',
 		title: 'Add missing page titles',
 		bodyHtml,
 		host: ctx.host,
@@ -118,9 +129,88 @@ function packForTitleMissing(finding, ctx) {
 	};
 }
 
+function hstsHeaderValue(fixkit) {
+	const headers = Array.isArray(fixkit && fixkit.headers) ? fixkit.headers : [];
+	const row = headers.find((item) => item.name === 'Strict-Transport-Security');
+	return (row && row.value) || 'max-age=31536000; includeSubDomains';
+}
+
+function gitPathForHsts(fixkit) {
+	const hosting = String((fixkit && fixkit.hosting) || '').toLowerCase();
+	if (hosting === 'netlify' || hosting === 'cloudflare') return 'public/_headers';
+	if (fixkit && fixkit.helmet) return 'middleware/security-headers.js';
+	return 'public/_headers';
+}
+
+function hstsAfterText(fixkit) {
+	const hosting = String((fixkit && fixkit.hosting) || '').toLowerCase();
+	const value = hstsHeaderValue(fixkit);
+	if (hosting === 'netlify' || hosting === 'cloudflare') {
+		return '/*\n  Strict-Transport-Security: ' + value + '\n';
+	}
+	const helmet = String((fixkit && fixkit.helmet) || '').trim();
+	if (helmet) return helmet;
+	return (
+		'// npm install helmet\n' +
+		'const helmet = require("helmet");\n' +
+		'app.use(helmet({ strictTransportSecurity: { maxAge: 31536000, includeSubDomains: true } }));\n'
+	);
+}
+
+function packForSecHsts(finding, ctx) {
+	const fixkit = (ctx && ctx.fixkit) || {};
+	const after = hstsAfterText(fixkit).trim();
+	if (!after) return null;
+	return {
+		kind: 'git',
+		findingId: packFindingId(finding) || 'sec-hsts',
+		path: gitPathForHsts(fixkit),
+		before: '',
+		after: after.endsWith('\n') ? after : after + '\n',
+		host: ctx.host,
+		reportId: ctx.reportId,
+		url: ctx.origin,
+		note: 'Queued from review finding sec-hsts (#4854).',
+	};
+}
+
+function dmarcDnsRow(fixkit, host) {
+	const dns = Array.isArray(fixkit && fixkit.dns) ? fixkit.dns : [];
+	const name = '_dmarc.' + String(host || '').replace(/^www\./, '');
+	const direct = dns.find((item) => String(item.name || '').toLowerCase() === name.toLowerCase());
+	if (direct && direct.value) return direct;
+	return dns.find((item) => /^_dmarc\./i.test(String(item.name || '')) && item.value);
+}
+
+function packForSecDmarc(finding, ctx) {
+	const row = dmarcDnsRow(ctx.fixkit, ctx.host);
+	if (!row || !String(row.value || '').trim()) return null;
+	const after =
+		'; Add or replace this TXT at your DNS host (not in the web repo).\n' +
+		row.name +
+		' ' +
+		(row.type || 'TXT') +
+		' "' +
+		String(row.value).trim() +
+		'"\n';
+	return {
+		kind: 'git',
+		findingId: packFindingId(finding) || 'sec-dmarc',
+		path: 'dns/dmarc.txt',
+		before: '',
+		after,
+		host: ctx.host,
+		reportId: ctx.reportId,
+		url: ctx.origin,
+		note: 'Queued from review finding sec-dmarc (#4854).',
+	};
+}
+
 const PACK_BUILDERS = {
 	'geo-llms': packForGeoLlms,
 	'seo-title-missing': packForTitleMissing,
+	'sec-hsts': packForSecHsts,
+	'sec-dmarc': packForSecDmarc,
 };
 
 /** Pure: bodies ready for fixDiffDesk.enqueue / recordFromBody. */
@@ -158,7 +248,7 @@ function logLine(out) {
 	if (!out || !out.enabled) return 'Fix-diff desk: skipped (opt-in off).';
 	if (out.reason === 'no-db') return 'Fix-diff desk: skipped (no Firestore).';
 	if (out.reason === 'not-complete') return 'Fix-diff desk: skipped (review not complete).';
-	if (out.reason === 'no-matching-findings') return 'Fix-diff desk: no matching open SEO findings.';
+	if (out.reason === 'no-matching-findings') return 'Fix-diff desk: no matching open findings.';
 	if (out.ok && out.enqueued && out.enqueued.length)
 		return (
 			'Fix-diff desk: queued ' +
@@ -220,9 +310,12 @@ async function enqueueFromRecord(db, record, hooks) {
 module.exports = {
 	ENV_KEY,
 	DEFAULT_SEO_KEYS,
+	DEFAULT_CYBER_KEYS,
+	DEFAULT_ENQUEUE_KEYS,
 	PACK_BUILDERS,
 	wireEligible,
 	selectedKeys,
+	packFindingId,
 	packBodiesFromReport,
 	enqueueBodies,
 	enqueueFromReport,
