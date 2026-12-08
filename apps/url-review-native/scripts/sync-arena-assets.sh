@@ -27,7 +27,11 @@ JS_FILES=(
 	qa-review-arena-facts.js
 	qa-review-arena-status.js
 	qa-review-arena-situation.js
+	qa-review-arena-sigint.js
+	qa-review-arena-caseboard.js
 	qa-review-arena-prism.js
+	qa-review-arena-monolith.js
+	qa-review-arena-lattice.js
 	qa-review-arena-atlas.js
 	qa-review-arena-motion.js
 	qa-review-console.js
@@ -38,7 +42,11 @@ CSS_FILES=(
 	qa-review-arena.css
 	qa-review-console.css
 	qa-review-arena-situation.css
+	qa-review-arena-sigint.css
+	qa-review-arena-caseboard.css
 	qa-review-arena-prism.css
+	qa-review-arena-monolith.css
+	qa-review-arena-lattice.css
 )
 
 rm -rf "$ANDROID" "$IOS"

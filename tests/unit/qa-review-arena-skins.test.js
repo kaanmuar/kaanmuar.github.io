@@ -7,39 +7,46 @@ require("../../js/qa-review-arena-facts.js");
 const facts = globalThis.ReviewArenaFacts;
 const src = fs.readFileSync(path.join(__dirname, "../../js/qa-review-arena.js"), "utf8");
 
-const SKINS = ["lab", "console", "situation", "prism"];
+const SKINS = ["lab", "console", "situation", "sigint", "caseboard", "prism", "monolith", "lattice"];
 
 test("facts load and expose stagesForSkin", () => {
 	assert.ok(facts && Array.isArray(facts.STAGES) && facts.STAGES.length);
 	assert.equal(typeof facts.stagesForSkin, "function");
 });
 
-test("situation and prism play on the console board, lab on the lab board", () => {
+test("intel/glass skins play on the console board, lab on the lab board", () => {
 	const ids = (skin) => facts.stagesForSkin(skin).map((s) => s.id).join();
-	assert.equal(ids("situation"), ids("console"));
-	assert.equal(ids("prism"), ids("console"));
+	for (const skin of ["situation", "sigint", "caseboard", "prism", "monolith", "lattice"]) {
+		assert.equal(ids(skin), ids("console"), skin);
+	}
 	assert.notEqual(ids("lab"), ids("console"));
 });
 
-test("arena SKINS registry lists exactly lab|console|situation|prism (no Jarvis, #3746)", () => {
+test("arena SKINS registry lists all eight live skins (no Jarvis, #3746)", () => {
 	const block = src.match(/const SKINS = \{([\s\S]*?)\n\t\};/);
 	assert.ok(block, "SKINS registry present");
 	const keys = [...block[1].matchAll(/^\t\t(\w+): \{/gm)].map((m) => m[1]);
 	assert.deepEqual(keys, SKINS);
 	assert.match(block[1], /situation: \{ board: 'console', loader: 'situation' \}/);
+	assert.match(block[1], /sigint: \{ board: 'console', loader: 'sigint' \}/);
+	assert.match(block[1], /caseboard: \{ board: 'console', loader: 'caseboard' \}/);
 	assert.match(block[1], /prism: \{ board: 'console', loader: 'prism' \}/);
+	assert.match(block[1], /monolith: \{ board: 'console', loader: 'monolith' \}/);
+	assert.match(block[1], /lattice: \{ board: 'console', loader: 'lattice' \}/);
 	assert.match(block[1], /lab: \{ board: 'lab' \}/);
 	assert.doesNotMatch(src, /jarvis/i);
 });
 
-test("arena keeps the session key and loads situation/prism assets on demand", () => {
+test("arena keeps the session key and loads Set A/B assets on demand", () => {
 	assert.match(src, /const SKIN_KEY = 'qa-review-arena-skin'/);
 	assert.match(src, /const SKIN_FORCE_KEY = 'qa-review-arena-skin-force'/);
-	assert.match(src, /css\/qa-review-arena-situation\.css/);
-	assert.match(src, /js\/qa-review-arena-situation\.js/);
 	assert.match(src, /global: 'ReviewSituation'/);
+	assert.match(src, /global: 'ReviewSigint'/);
+	assert.match(src, /global: 'ReviewCaseboard'/);
 	assert.match(src, /global: 'ReviewPrism'/);
-	assert.match(src, /\?v=20261208b/);
+	assert.match(src, /global: 'ReviewMonolith'/);
+	assert.match(src, /global: 'ReviewLattice'/);
+	assert.match(src, /\?v=20261208c/);
 	assert.match(src, /rollSkinForRun/);
 });
 

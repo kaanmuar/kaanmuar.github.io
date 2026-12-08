@@ -23,8 +23,8 @@ const CHANGES = [
 		items: [
 			{
 				face: 'browser',
-				t: 'Four looks for the live review',
-				d: 'Live Review Arena now has Situation Room and Prism skins alongside Lab and Console; each URL review run picks one of the live skins at random.',
+				t: 'Eight looks for the live review',
+				d: 'Each URL review run picks one Live Arena look at random: Lab, Console, Situation Room, SIGINT Wall, Caseboard, Prism Bench, Monolith Stack, or Crystal Lattice — all driven by the real review log.',
 			},
 		],
 	},

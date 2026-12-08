@@ -1,35 +1,47 @@
-/* Live review arena. Skins (lab | console | situation | prism); each URL review run rolls one at random (#4851).
-   All skins are driven only by the real review log lines:
+/* Live review arena. Skins (lab | console | situation | sigint | caseboard | prism | monolith | lattice);
+   each URL review run rolls one at random (#4851). All skins are driven only by the real review log lines:
    - lab: a small 2D game engine over reference art. Every item was cut out of the reference once
      (scripts/review-arena-build.py) and is an entity with its own state machine
      (idle / wip / done / fail / risk / skip) and motion set (js/qa-review-arena-motion.js).
    - console: the review monitor (js/qa-review-console.js), drawn natively in HTML and SVG so text and
      characters stay sharp at any size. This file only feeds it state; it loads on demand.
-   - situation / prism: alternate renderers (js/qa-review-arena-situation.js, js/qa-review-arena-prism.js) that
-     share the console board and load on demand like the console. If one is missing, the console draws. */
+   - situation / sigint / caseboard / prism / monolith / lattice: alternate renderers that share the
+     console board and load on demand. If one is missing, the console draws. */
 (function () {
 	'use strict';
 
 	const SKIN_KEY = 'qa-review-arena-skin';
 	const SKIN_FORCE_KEY = 'qa-review-arena-skin-force';
 	const BASE = 'assets/review-arena/v3/';
-	const VER = '?v=20261208b';
-	const CONSOLE_VER = '?v=20261208b';
-	const SIT_VER = '?v=20261208b';
-	const PRISM_VER = '?v=20261208b';
+	const VER = '?v=20261208c';
+	const CONSOLE_VER = '?v=20261208c';
+	const SIT_VER = '?v=20261208c';
+	const PRISM_VER = '?v=20261208c';
+	const SIGINT_VER = '?v=20261208c';
+	const CASE_VER = '?v=20261208c';
+	const MONO_VER = '?v=20261208c';
+	const LATTICE_VER = '?v=20261208c';
 	// Valid skins. board: which entity list / stages the skin plays on. loader: optional renderer library.
 	const SKINS = {
 		lab: { board: 'lab' },
 		console: { board: 'console' },
 		situation: { board: 'console', loader: 'situation' },
+		sigint: { board: 'console', loader: 'sigint' },
+		caseboard: { board: 'console', loader: 'caseboard' },
 		prism: { board: 'console', loader: 'prism' },
+		monolith: { board: 'console', loader: 'monolith' },
+		lattice: { board: 'console', loader: 'lattice' },
 	};
 	const SKIN_IDS = Object.keys(SKINS);
 	// Renderer libraries mounted into the .ra wrap. The console is the default for every board.
 	const LOADERS = {
 		console: { global: 'ReviewConsole', css: 'css/qa-review-console.css' + CONSOLE_VER, js: 'js/qa-review-console.js' + CONSOLE_VER },
 		situation: { global: 'ReviewSituation', css: 'css/qa-review-arena-situation.css' + SIT_VER, js: 'js/qa-review-arena-situation.js' + SIT_VER },
+		sigint: { global: 'ReviewSigint', css: 'css/qa-review-arena-sigint.css' + SIGINT_VER, js: 'js/qa-review-arena-sigint.js' + SIGINT_VER },
+		caseboard: { global: 'ReviewCaseboard', css: 'css/qa-review-arena-caseboard.css' + CASE_VER, js: 'js/qa-review-arena-caseboard.js' + CASE_VER },
 		prism: { global: 'ReviewPrism', css: 'css/qa-review-arena-prism.css' + PRISM_VER, js: 'js/qa-review-arena-prism.js' + PRISM_VER },
+		monolith: { global: 'ReviewMonolith', css: 'css/qa-review-arena-monolith.css' + MONO_VER, js: 'js/qa-review-arena-monolith.js' + MONO_VER },
+		lattice: { global: 'ReviewLattice', css: 'css/qa-review-arena-lattice.css' + LATTICE_VER, js: 'js/qa-review-arena-lattice.js' + LATTICE_VER },
 	};
 	const W = 1280;
 	const H = 720;
