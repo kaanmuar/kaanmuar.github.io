@@ -389,66 +389,6 @@ Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/03-u-portal-unimar-br.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
-      <title>hornybank.com: 57. El punto débil: títulos de página.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-08/02-u-hornybank-com-es.html</link>
-      <guid isPermaLink="false">auto-2026-12-08/02-u-hornybank-com-es</guid>
-      <pubDate>Tue, 08 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Revisión de sitio</category>
-      <category>Requested</category>
-      <description>Todos los enlaces internos abiertos respondieron, y los rastreadores de búsqueda y de respuestas con IA pueden leer la página de inicio. Pero 3 páginas no tienen título.
-
-Qué cambiar: Dale a cada página un título único de unos 60 caracteres: primero la página, después el sitio.
-
-Un análisis automatizado de páginas públicas el 8 de diciembre de 2026, solicitado a través de QA-lab URL Review. Un punto de partida, no un veredicto.
-El informe completo: https://carlosandmunoz.com/qa-review.html?live=u-hornybank-com
-
-Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
-
-#SEO #Outage #DevOps #QA #Titles #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-08/feed/02-u-hornybank-com.jpg" length="231089" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-08/feed/02-u-hornybank-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>hostalprovidencia.com: 46. El punto débil: HSTS.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-08/03-u-hostalprovidencia-com-es.html</link>
-      <guid isPermaLink="false">auto-2026-12-08/03-u-hostalprovidencia-com-es</guid>
-      <pubDate>Tue, 08 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Revisión de sitio</category>
-      <category>Requested</category>
-      <description>Todos los enlaces internos abiertos respondieron, y los rastreadores de búsqueda y de respuestas con IA pueden leer la página de inicio. Pero no se envía HSTS.
-
-Conclusión: Envía Strict-Transport-Security con un max-age de al menos un año, para que los navegadores no vuelvan a probar http sin cifrar.
-
-Un análisis automatizado de páginas públicas el 8 de diciembre de 2026, solicitado a través de QA-lab URL Review. Una instantánea de partida, no un veredicto.
-El informe completo: https://carlosandmunoz.com/qa-review.html?live=u-hostalprovidencia-com
-
-Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #Vulnerability #Outage #QA #HSTS #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-08/feed/03-u-hostalprovidencia-com.jpg" length="236056" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-08/feed/03-u-hostalprovidencia-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Anotó 48 de 100. El punto débil: HSTS.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-08/09-u-hotelpanamericano-com-pe-es.html</link>
-      <guid isPermaLink="false">auto-2026-12-08/09-u-hotelpanamericano-com-pe-es</guid>
-      <pubDate>Tue, 08 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Revisión de sitio</category>
-      <category>Requested</category>
-      <description>Todos los enlaces internos abiertos respondieron, y los rastreadores de búsqueda y de respuestas con IA pueden leer la página de inicio. Pero no se envía HSTS.
-
-La lección para cualquier equipo: Envía Strict-Transport-Security con un max-age de al menos un año, para que los navegadores no vuelvan a probar http sin cifrar.
-
-Un análisis automatizado de páginas públicas el 8 de diciembre de 2026, solicitado a través de QA-lab URL Review. Una primera mirada, no un juicio.
-Informe completo: https://carlosandmunoz.com/qa-review.html?live=u-hotelpanamericano-com-pe
-
-Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #CyberSecurity #Vulnerability #QA #HSTS #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-08/feed/09-u-hotelpanamericano-com-pe.jpg" length="227759" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-08/feed/09-u-hotelpanamericano-com-pe.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
       <title>La mayoría de los planes de prueba cubren lo funcional y olvidan los otros veinte tipos.</title>
       <link>https://carlosandmunoz.com/social/launch-2026-10/es/layers.html</link>
       <guid isPermaLink="false">launch-2026-10/es/layers</guid>
@@ -1000,6 +940,66 @@ Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
 #WebSecurity #SoftwareTesting #CyberSecurity #QA #Clickjacking #QAlab</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/27-u-asplomberie-be.jpg" length="236913" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/27-u-asplomberie-be.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>banquedesepreuves.com: 59. El punto débil: HSTS.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-21/15-u-banquedesepreuves-com-es.html</link>
+      <guid isPermaLink="false">auto-2026-11-21/15-u-banquedesepreuves-com-es</guid>
+      <pubDate>Sun, 06 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Revisión de sitio</category>
+      <category>Requested</category>
+      <description>Todos los enlaces internos abiertos respondieron, y los rastreadores de búsqueda y de respuestas con IA pueden leer la página de inicio. Pero no se envía HSTS.
+
+Lleva esto adelante: Envía Strict-Transport-Security con un max-age de al menos un año, para que los navegadores no vuelvan a probar http sin cifrar.
+
+Un análisis automatizado de páginas públicas el 21 de noviembre de 2026, solicitado a través de QA-lab URL Review. Una instantánea de partida, no un veredicto.
+Informe completo: https://carlosandmunoz.com/qa-review.html?live=u-banquedesepreuves-com
+
+Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #CyberSecurity #DevOps #QA #HSTS #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/15-u-banquedesepreuves-com.jpg" length="237494" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/15-u-banquedesepreuves-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>bloorwestdental.ca: 64. El punto débil: HSTS.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-22/14-u-bloorwestdental-ca-es.html</link>
+      <guid isPermaLink="false">auto-2026-11-22/14-u-bloorwestdental-ca-es</guid>
+      <pubDate>Sun, 06 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Revisión de sitio</category>
+      <category>Requested</category>
+      <description>Todos los enlaces internos abiertos respondieron, y los rastreadores de búsqueda y de respuestas con IA pueden leer la página de inicio. Pero no se envía HSTS.
+
+Aplica esto: Envía Strict-Transport-Security con un max-age de al menos un año, para que los navegadores no vuelvan a probar http sin cifrar.
+
+Un análisis automatizado de páginas públicas el 22 de noviembre de 2026, solicitado a través de QA-lab URL Review. Una primera mirada, no un juicio.
+Informe completo: https://carlosandmunoz.com/qa-review.html?live=u-bloorwestdental-ca
+
+Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #CyberSecurity #SoftwareTesting #QA #HSTS #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/14-u-bloorwestdental-ca.jpg" length="234104" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/14-u-bloorwestdental-ca.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>Anotó 57 de 100. El punto débil: nombres de botones.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-28/08-u-delicatessengourmetpremium-com-es.html</link>
+      <guid isPermaLink="false">auto-2026-11-28/08-u-delicatessengourmetpremium-com-es</guid>
+      <pubDate>Sun, 06 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Revisión de sitio</category>
+      <category>Requested</category>
+      <description>Todos los enlaces internos abiertos respondieron, y los rastreadores de búsqueda y de respuestas con IA pueden leer la página de inicio. Pero los botones deben tener texto discernible.
+
+Qué cambiar: Dale a cada botón texto o un aria-label, para que un lector de pantalla pueda anunciarlo.
+
+Un análisis automatizado de páginas públicas el 28 de noviembre de 2026, solicitado a través de QA-lab URL Review. Una primera mirada, no un juicio.
+El informe completo: https://carlosandmunoz.com/qa-review.html?live=u-delicatessengourmetpremium-com
+
+Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #DevOps #Programming #QA #A11y #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-28/feed/08-u-delicatessengourmetpremium-com.jpg" length="238998" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-28/feed/08-u-delicatessengourmetpremium-com.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

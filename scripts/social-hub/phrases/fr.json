@@ -784,6 +784,10 @@
   "text": "Mais certaines pages sont fermées aux robots d’exploration de réponses IA.",
   "machine": true
  },
+ "But SPF needs more than ⟦1⟧ DNS lookups, so it fails everywhere.": {
+  "text": "Mais SPF a besoin de plus de ⟦1⟧ recherches DNS, donc il échoue partout.",
+  "machine": true
+ },
  "But Strict-Transport-Security sets max-age to ⟦1⟧ days, and http:// reaches https through a temporary ⟦2⟧.": "Mais Strict-Transport-Security fixe max-age à ⟦1⟧ jours, et http:// passe à https via une ⟦2⟧ temporaire.",
  "But Strict-Transport-Security sets max-age=⟦1⟧, about ⟦2⟧ minutes, so browsers forget the https-only rule almost as soon as they learn it.": "Mais Strict-Transport-Security fixe max-age=⟦1⟧, environ ⟦2⟧ minutes : les navigateurs oublient la règle https presque aussitôt apprise.",
  "But swiper ⟦1⟧ has a known flaw.": {
@@ -971,6 +975,10 @@
  },
  "Check front-end library versions against a known-flaw list on every release, and upgrade the ones that…": {
   "text": "Vérifiez les versions de la bibliothèque frontale par rapport à une liste de défauts connus sur chaque version et mettez à niveau celles qui…",
+  "machine": true
+ },
+ "Check front-end library versions against a known-flaw list on every release, and upgrade the ones…": {
+  "text": "Vérifiez les versions de la bibliothèque frontale par rapport à une liste de défauts connus sur chaque version et mettez à niveau celles-ci…",
   "machine": true
  },
  "Check front-end library versions against a known-flaw list on every release, and upgrade the…": {
@@ -1448,6 +1456,10 @@
  "His advice is to encode brackets and use the same form in every link, canonical tag, sitemap and piece of structured data.": "Son conseil : encoder les crochets et utiliser la même forme dans chaque lien, balise canonical, sitemap et donnée structurée.",
  "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads.": {
   "text": "Conservez chaque balise jusqu'à ce que vous obteniez le consentement, ou définissez les paramètres par défaut du mode de consentement de Google v2 sur refusé avant le chargement de toute balise.",
+  "machine": true
+ },
+ "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads…": {
+  "text": "Conservez chaque balise jusqu'à ce que vous obteniez le consentement, ou définissez les paramètres par défaut du mode de consentement de Google v2 sur refusé avant le chargement d'une balise…",
   "machine": true
  },
  "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before…": {

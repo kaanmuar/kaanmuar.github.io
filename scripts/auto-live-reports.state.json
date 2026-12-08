@@ -713,9 +713,5 @@
   "ax-aria-required-children",
   "sec-hsts"
  ],
- "socialPending": {
-  "batch": "auto-2026-12-08",
-  "count": 12,
-  "at": "2026-12-08T11:03:14.279Z"
- }
+ "socialPending": null
 }

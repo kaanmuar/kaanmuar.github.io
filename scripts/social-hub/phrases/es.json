@@ -1118,6 +1118,10 @@
   "text": "Pero algunas páginas están cerradas a los rastreadores de respuestas de IA.",
   "machine": true
  },
+ "But SPF needs more than ⟦1⟧ DNS lookups, so it fails everywhere.": {
+  "text": "Pero SPF necesita más de ⟦1⟧ búsquedas de DNS, por lo que falla en todas partes.",
+  "machine": true
+ },
  "But Strict-Transport-Security sets max-age to ⟦1⟧ days, and http:// reaches https through a temporary ⟦2⟧.": "Pero Strict-Transport-Security fija max-age en ⟦1⟧ días, y http:// llega a https con un ⟦2⟧ temporal.",
  "But Strict-Transport-Security sets max-age=⟦1⟧, about ⟦2⟧ minutes, so browsers forget the https-only rule almost as soon as they learn it.": "Pero Strict-Transport-Security fija max-age=⟦1⟧, unos ⟦2⟧ minutos, así que los navegadores olvidan la regla de solo https casi en cuanto la aprenden.",
  "But swiper ⟦1⟧ has a known flaw.": {
@@ -1324,6 +1328,10 @@
  },
  "Check front-end library versions against a known-flaw list on every release, and upgrade the ones that…": {
   "text": "Verifique las versiones de la biblioteca de front-end con una lista de fallas conocidas en cada versión y actualice las que...",
+  "machine": true
+ },
+ "Check front-end library versions against a known-flaw list on every release, and upgrade the ones…": {
+  "text": "Verifique las versiones de la biblioteca de front-end con una lista de fallas conocidas en cada versión y actualícelas...",
   "machine": true
  },
  "Check front-end library versions against a known-flaw list on every release, and upgrade the…": {
@@ -2154,6 +2162,10 @@
  "His advice is to encode brackets and use the same form in every link, canonical tag, sitemap and piece of structured data.": "Su consejo: codificar los corchetes y usar la misma forma en cada enlace, etiqueta canonical, sitemap y dato estructurado.",
  "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads.": {
   "text": "Mantenga cada etiqueta hasta que se dé el consentimiento o configure el modo de consentimiento de Google v2 como predeterminado en denegado antes de que se cargue cualquier etiqueta.",
+  "machine": true
+ },
+ "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads…": {
+  "text": "Mantenga todas las etiquetas hasta que se dé el consentimiento, o configure los valores predeterminados del Modo de consentimiento de Google v2 en denegado antes de que se cargue cualquier etiqueta...",
   "machine": true
  },
  "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before…": {
