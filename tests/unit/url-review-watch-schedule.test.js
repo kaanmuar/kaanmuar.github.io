@@ -309,6 +309,29 @@ test('concierge pilot raises the cap from the account doc until it expires (#480
 	assert.ok(off.clear.includes('watchSiteLimit'));
 });
 
+test('pilotDeskActivateDefaults picks waitlist tier caps for desk activate (#4852)', () => {
+	assert.deepEqual(watch.pilotDeskActivateDefaults({ requestedTier: 'starter', cadencePref: 'weekly' }), {
+		watchSiteLimit: 5,
+		cadenceAllow: 'weekly',
+		days: 30,
+	});
+	assert.deepEqual(watch.pilotDeskActivateDefaults({ requestedTier: 'growth', requestedCap: 20 }), {
+		watchSiteLimit: 20,
+		cadenceAllow: 'daily',
+		days: 30,
+	});
+	assert.deepEqual(watch.pilotDeskActivateDefaults({ requestedTier: 'agency', requestedCap: 0 }), {
+		watchSiteLimit: 10,
+		cadenceAllow: 'daily',
+		days: 30,
+	});
+	assert.deepEqual(watch.pilotDeskActivateDefaults({ cap: 14, cadenceAllow: 'weekly' }), {
+		watchSiteLimit: 14,
+		cadenceAllow: 'weekly',
+		days: 30,
+	});
+});
+
 test('upsert makes a new watch due at once, keeps the run history, and records an owner switch-off', () => {
 	const input = watch.clean({ host: 'x.com', cadence: 'daily' }, { email: 'o@x.com', uid: '' });
 	const made = watch.upsert(null, input, NOW);

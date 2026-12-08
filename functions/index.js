@@ -8265,7 +8265,11 @@ exports.reviewUrl = functions
 			if (deskName === 'watch-pilot-data' && req.method === 'GET') {
 				try {
 					const now = Date.now();
-					const rows = await readWatchPilots(getFirestore(), now);
+					const rows = (await readWatchPilots(getFirestore(), now)).map((row) =>
+						Object.assign({}, row, {
+							activateDefaults: row.pilot ? null : watchSchedule.pilotDeskActivateDefaults(row),
+						})
+					);
 					res.status(200).json({
 						now: new Date(now).toISOString(),
 						counts: {

@@ -1324,9 +1324,90 @@ const PAGE = `<!DOCTYPE html>
         if (item.note) parts.push(item.note);
         meta.textContent = parts.filter(Boolean).join(" · ");
         block.appendChild(meta);
+        if (item.pilot) {
+          const end = document.createElement("button");
+          end.type = "button";
+          end.textContent = "End pilot";
+          end.addEventListener("click", () => {
+            if (!confirm("End the watch pilot for " + item.email + "? Their cap goes back to the free limit.")) return;
+            setWatchPilot({ email: item.email, on: false }, end);
+          });
+          block.appendChild(end);
+        } else if (item.status === "waitlisted" || item.status === "invited" || item.status === "expired") {
+          const defs = item.activateDefaults || { watchSiteLimit: 10, cadenceAllow: "daily", days: 30 };
+          const tools = document.createElement("div");
+          tools.className = "tools";
+          const cap = Object.assign(document.createElement("input"), {
+            type: "number",
+            min: "4",
+            max: "50",
+            step: "1",
+            value: String(defs.watchSiteLimit || 10),
+          });
+          cap.setAttribute("aria-label", "Pilot site cap for " + item.email);
+          const cadence = document.createElement("select");
+          cadence.setAttribute("aria-label", "Pilot cadence for " + item.email);
+          ["daily", "weekly"].forEach((value) => {
+            const option = document.createElement("option");
+            option.value = value;
+            option.textContent = value + " checks";
+            option.selected = value === (defs.cadenceAllow || "daily");
+            cadence.appendChild(option);
+          });
+          const days = Object.assign(document.createElement("input"), {
+            type: "number",
+            min: "7",
+            max: "90",
+            step: "1",
+            value: String(defs.days || 30),
+          });
+          days.setAttribute("aria-label", "Pilot length in days for " + item.email);
+          const note = Object.assign(document.createElement("input"), {
+            type: "text",
+            placeholder: "Desk note (optional)",
+            maxLength: 120,
+            value: item.note || "",
+          });
+          note.setAttribute("aria-label", "Pilot note for " + item.email);
+          const go = document.createElement("button");
+          go.type = "button";
+          go.textContent = "Activate pilot";
+          go.addEventListener("click", () =>
+            setWatchPilot(
+              {
+                email: item.email,
+                on: true,
+                watchSiteLimit: cap.value,
+                cadenceAllow: cadence.value,
+                days: days.value,
+                note: note.value.trim(),
+                lang: item.lang || "",
+              },
+              go
+            )
+          );
+          [cap, cadence, days, note, go].forEach((el) => tools.appendChild(el));
+          block.appendChild(tools);
+        }
         pilotListEl.appendChild(block);
       });
       if (!(pilotData.rows || []).length) pilotListEl.appendChild(Object.assign(node("p", "Nobody is on the waitlist or in a pilot."), { className: "empty" }));
+    }
+    async function setWatchPilot(body, button) {
+      if (button) button.disabled = true;
+      const response = await fetch(deskBase() + "/desk/watch-pilot", {
+        method: "POST",
+        credentials: "include",
+        headers: await deskHeaders(),
+        body: JSON.stringify(body),
+      });
+      if (!response.ok) {
+        const err = await response.json().catch(() => ({}));
+        alert(err.error || "The pilot did not save.");
+        if (button) button.disabled = false;
+        return;
+      }
+      await loadPilots();
     }
     function renderReruns() {
       rerunsEl.replaceChildren();
