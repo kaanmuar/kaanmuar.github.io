@@ -6351,6 +6351,7 @@
 			const data = await batchPost('/account/evidence/pdf', {
 				id: current.report.id || current.id,
 				variant: (document.getElementById('targeted-evidence-variant') || {}).value || 'all',
+				audience: (document.getElementById('targeted-evidence-audience') || {}).value || 'technical',
 			});
 			if (!data.pdf) {
 				setStatus(rc.t('evidencePdfFailed'), true);
@@ -6581,7 +6582,13 @@
 				'</option><option value="nis2">NIS2</option><option value="gdpr">GDPR</option>' +
 				'<option value="pci">PCI DSS</option><option value="insurance">Cyber insurance</option>' +
 				'<option value="artex">ARTEX / FBI FLASH</option>' +
-				'<option value="owasp">OWASP Top 10:2025</option></select></label> <button type="button" class="btn btn-ghost" id="targeted-evidence-pdf">' +
+				'<option value="owasp">OWASP Top 10:2025</option></select></label> <label>' +
+				esc(rc.t('evidenceAudience')) +
+				' <select id="targeted-evidence-audience"><option value="technical">' +
+				esc(rc.t('evidenceAudienceTechnical')) +
+				'</option><option value="executive">' +
+				esc(rc.t('evidenceAudienceExecutive')) +
+				'</option></select></label> <button type="button" class="btn btn-ghost" id="targeted-evidence-pdf">' +
 				esc(rc.t('evidencePdf')) +
 				'</button></p>'
 			: '';

@@ -19,6 +19,36 @@ function toolVersion(opts) {
 
 const FINDING_KEYS = watchCases.TARGETED_KEYS.slice();
 
+const SEV_RANK = { critical: 0, high: 1, medium: 2, low: 3, info: 4 };
+const EXEC_MAX_ROWS = 8;
+const EXEC_EVIDENCE_MAX = 160;
+
+function normalizeAudience(audience) {
+	const key = String(audience || 'technical').toLowerCase();
+	return key === 'executive' ? 'executive' : 'technical';
+}
+
+function shortenText(text, max) {
+	const s = String(text || '').trim();
+	if (s.length <= max) return s;
+	return s.slice(0, Math.max(0, max - 1)).trimEnd() + '…';
+}
+
+function sortBySeverity(list) {
+	return list.slice().sort((a, b) => {
+		const ra = SEV_RANK[String(a.level || 'low').toLowerCase()];
+		const rb = SEV_RANK[String(b.level || 'low').toLowerCase()];
+		return (ra == null ? 9 : ra) - (rb == null ? 9 : rb);
+	});
+}
+
+function rowsForAudience(list, audience) {
+	if (normalizeAudience(audience) !== 'executive') return list;
+	return sortBySeverity(list)
+		.slice(0, EXEC_MAX_ROWS)
+		.map((row) => Object.assign({}, row, { evidence: shortenText(row.evidence, EXEC_EVIDENCE_MAX) }));
+}
+
 // Names must match `sourcesRead` in url-review-targeted.js — never invent others.
 const SOURCE_HINTS = {
 	'sec-kev': ['CISA KEV', 'FIRST EPSS'],
@@ -33,6 +63,8 @@ const SOURCE_HINTS = {
 const LABEL = {
 	en: {
 		title: 'Attack-source evidence',
+		titleExecutive: 'Attack-source executive summary',
+		nextActions: 'Next actions',
 		host: 'Host',
 		runDate: 'Review run (UTC)',
 		checksRead: 'Sources checked',
@@ -52,6 +84,8 @@ const LABEL = {
 	},
 	es: {
 		title: 'Evidencia de fuentes de ataque',
+		titleExecutive: 'Resumen ejecutivo de fuentes de ataque',
+		nextActions: 'Próximos pasos',
 		host: 'Sitio',
 		runDate: 'Revisión (UTC)',
 		checksRead: 'Fuentes consultadas',
@@ -71,6 +105,8 @@ const LABEL = {
 	},
 	pt: {
 		title: 'Evidências de fontes de ataque',
+		titleExecutive: 'Resumo executivo de fontes de ataque',
+		nextActions: 'Próximas ações',
 		host: 'Site',
 		runDate: 'Revisão (UTC)',
 		checksRead: 'Fontes consultadas',
@@ -90,6 +126,8 @@ const LABEL = {
 	},
 	de: {
 		title: 'Angriffsquellen-Nachweise',
+		titleExecutive: 'Angriffsquellen — Managementkurzüberblick',
+		nextActions: 'Nächste Schritte',
 		host: 'Website',
 		runDate: 'Prüfung (UTC)',
 		checksRead: 'Gelesene Quellen',
@@ -109,6 +147,8 @@ const LABEL = {
 	},
 	fr: {
 		title: 'Preuves des sources d’attaque',
+		titleExecutive: 'Synthèse exécutive des sources d’attaque',
+		nextActions: 'Prochaines actions',
 		host: 'Site',
 		runDate: 'Analyse (UTC)',
 		checksRead: 'Sources lues',
@@ -128,6 +168,8 @@ const LABEL = {
 	},
 	it: {
 		title: 'Evidenze dalle fonti di attacco',
+		titleExecutive: 'Sintesi esecutiva delle fonti di attacco',
+		nextActions: 'Azioni successive',
 		host: 'Sito',
 		runDate: 'Revisione (UTC)',
 		checksRead: 'Fonti lette',
@@ -193,6 +235,50 @@ function sourceLines(lang, block) {
 	if (read.length) out.push(label(lang, 'sourcesReadLabel') + ': ' + read.join(', ') + '.');
 	if (skipped.length) out.push(label(lang, 'sourcesSkippedLabel') + ': ' + skipped.join(', ') + '.');
 	return out;
+}
+
+// Executive PDFs name fewer sources and skip deep duplicate lines (#4838).
+function checksForPage(lang, targetedBlock, deepBlock, audience) {
+	if (normalizeAudience(audience) !== 'executive') {
+		return sourceLines(lang, targetedBlock).concat(
+			deepBlock ? sourceLines(lang, deepBlock).map((line) => label(lang, 'deepTag') + ' · ' + line) : []
+		);
+	}
+	const read = Array.isArray(targetedBlock && targetedBlock.sourcesRead) ? targetedBlock.sourcesRead : [];
+	if (!read.length) return [label(lang, 'noSources')];
+	const cap = 4;
+	const names = read.length > cap ? read.slice(0, cap).join(', ') + '…' : read.join(', ');
+	const tail = read.length > cap ? ' (' + read.length + ')' : '';
+	return [label(lang, 'sourcesReadLabel') + ': ' + names + tail + '.'];
+}
+
+function nextActionsBlock(record, lang, audience) {
+	if (normalizeAudience(audience) !== 'executive') return '';
+	const report = (record && record.report) || {};
+	const findings = report.insights && Array.isArray(report.insights.findings) ? report.insights.findings : [];
+	const open = findings.filter(
+		(row) => row && (row.verdict === 'fail' || row.verdict === 'risk') && row.severity !== 'info'
+	);
+	const ranked = sortBySeverity(
+		open.map((row) => ({
+			level: row.severity || 'low',
+			title: findingLine(lang, row, 'title'),
+		}))
+	);
+	const titles = ranked
+		.map((row) => row.title)
+		.filter(Boolean)
+		.filter((title, index, list) => list.indexOf(title) === index)
+		.slice(0, 8);
+	if (!titles.length) return '';
+	const esc = customerMail.esc;
+	return (
+		'<h2>' +
+		esc(label(lang, 'nextActions')) +
+		'</h2><ol class="fixrows">' +
+		titles.map((title) => '<li>' + esc(title) + '</li>').join('') +
+		'</ol>'
+	);
 }
 
 function sourcesForKey(key, targeted) {
@@ -356,7 +442,8 @@ function trustLabel(lang, key) {
 	return (TRUST_LABEL[code] || TRUST_LABEL.en)[key] || TRUST_LABEL.en[key];
 }
 
-function trustBlock(report, lang) {
+function trustBlock(report, lang, audience) {
+	const exec = normalizeAudience(audience) === 'executive';
 	const ins = report && report.insights;
 	const trust = ins && ins.trust;
 	if (!trust || !trust.grade) return '';
@@ -393,7 +480,7 @@ function trustBlock(report, lang) {
 		(trust.capped ? ' · ' + esc(trustLabel(lang, 'capped')) : '') +
 		'</p>' +
 		(fix ? '<h3>' + esc(trustLabel(lang, 'fixFirst')) + '</h3><ol class="fixrows">' + fix + '</ol>' : '') +
-		(helmet ? '<h3>' + esc(trustLabel(lang, 'helmet')) + '</h3><pre>' + esc(helmet) + '</pre>' : '')
+		(helmet && !exec ? '<h3>' + esc(trustLabel(lang, 'helmet')) + '</h3><pre>' + esc(helmet) + '</pre>' : '')
 	);
 }
 
@@ -455,19 +542,20 @@ const STAGING_STYLE =
 
 function page(record, options) {
 	const opts = options || {};
+	const audience = normalizeAudience(opts.audience);
+	const executive = audience === 'executive';
+	const titleKey = executive ? 'titleExecutive' : 'title';
 	const stagingRun = stagingGate.isStaging(record);
 	const mark = stagingRun ? stagingGate.WATERMARK : '';
 	const lang = customerMail.langOf(opts.lang || (record && record.lang));
 	const report = (record && record.report) || {};
 	const targetedBlock = report.targeted || {};
-	const list = rows(record, lang);
+	const list = rowsForAudience(rows(record, lang), audience);
 	const runAt = stamp(report.fetchedAt || targetedBlock.checkedAt || (record && record.createdAt));
 	const host = String(report.host || '');
 	const id = String(report.id || (record && record.id) || '');
 	const deepBlock = record && record.deep && typeof record.deep === 'object' ? record.deep : null;
-	const checks = sourceLines(lang, targetedBlock).concat(
-		deepBlock ? sourceLines(lang, deepBlock).map((line) => label(lang, 'deepTag') + ' · ' + line) : []
-	);
+	const checks = checksForPage(lang, targetedBlock, deepBlock, audience);
 	const attr = (Array.isArray(targetedBlock.attributions) ? targetedBlock.attributions : []).concat(
 		(deepBlock && Array.isArray(deepBlock.attributions) ? deepBlock.attributions : []).filter(
 			(line) => (targetedBlock.attributions || []).indexOf(line) === -1
@@ -495,7 +583,7 @@ function page(record, options) {
 		lang +
 		'"><head><meta charset="utf-8"><title>' +
 		(mark ? mark + ' · ' : '') +
-		customerMail.esc(label(lang, 'title')) +
+		customerMail.esc(label(lang, titleKey)) +
 		' · ' +
 		customerMail.esc(host) +
 		'</title><style>' +
@@ -505,7 +593,7 @@ function page(record, options) {
 		'</style></head><body>' +
 		(mark ? '<div class="wm" aria-hidden="true">' + mark + '</div>' : '') +
 		'<h1>' +
-		customerMail.esc(label(lang, 'title')) +
+		customerMail.esc(label(lang, titleKey)) +
 		'</h1>' +
 		(mark ? '<p class="stg">' + mark + '</p>' : '') +
 		'<p class="meta"><strong>' +
@@ -535,16 +623,17 @@ function page(record, options) {
 		'</th></tr></thead><tbody>' +
 		tableRows +
 		'</tbody></table>' +
-		trustBlock(report, lang) +
-		playbookBlock(list, lang) +
-		(list.length
+		nextActionsBlock(record, lang, audience) +
+		trustBlock(report, lang, audience) +
+		(executive ? '' : playbookBlock(list, lang)) +
+		(list.length && !executive
 			? '<div class="foot"><strong>' +
 				customerMail.esc(label(lang, 'attribution')) +
 				' (IRM):</strong> ' +
 				customerMail.esc(playbooks.attribution(lang)) +
 				'</div>'
 			: '') +
-		(attr.length
+		(attr.length && !executive
 			? '<div class="foot"><strong>' +
 				customerMail.esc(label(lang, 'attribution')) +
 				':</strong> ' +
@@ -584,11 +673,18 @@ function manifest(record, opts) {
 		.slice(0, 32);
 	const targetedBlock = report.targeted && typeof report.targeted === 'object' ? report.targeted : null;
 	const deepBlock = record && record.deep && typeof record.deep === 'object' ? record.deep : null;
-	const built = page(record, { lang, variant: options.variant, toolVersion: options.toolVersion });
+	const audience = normalizeAudience(options.audience);
+	const built = page(record, {
+		lang,
+		variant: options.variant,
+		toolVersion: options.toolVersion,
+		audience,
+	});
 	const controls = complianceMap.pack(record, { lang, variant: options.variant, toolVersion: toolVersion(options) });
 	const htmlSha256 = hashBytes(built.html);
 	const pdfSha256 = options.pdfBytes ? hashBytes(options.pdfBytes) : '';
-	const findings = gate.rows.map((row) => ({
+	const manifestRows = rowsForAudience(gate.rows, audience);
+	const findings = manifestRows.map((row) => ({
 		key: row.key,
 		title: row.title,
 		severity: row.level,
@@ -602,6 +698,7 @@ function manifest(record, opts) {
 		kind: 'attack-source',
 		generatedAt: new Date().toISOString(),
 		lang,
+		audience,
 		report: {
 			id: id || null,
 			host,
@@ -644,6 +741,10 @@ function manifest(record, opts) {
 module.exports = {
 	FINDING_KEYS,
 	SOURCE_HINTS,
+	normalizeAudience,
+	rowsForAudience,
+	EXEC_MAX_ROWS,
+	EXEC_EVIDENCE_MAX,
 	rows,
 	meta,
 	page,

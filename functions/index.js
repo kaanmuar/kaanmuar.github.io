@@ -3206,13 +3206,14 @@ async function storePdf(base64, filename) {
 	);
 }
 
-async function evidencePdfForAccount(data, lang, variant) {
+async function evidencePdfForAccount(data, lang, variant, audience) {
 	const gate = evidencePdf.meta(data);
 	if (!gate.ok) return { status: 404, error: gate.reason };
 	if (!evidencePdf.paidReport(data)) {
 		return { status: 402, error: 'This evidence PDF is only for a paid report.', paymentRequired: true };
 	}
-	const built = evidencePdf.page(data, { lang: lang || data.lang, variant });
+	const audienceNorm = evidencePdf.normalizeAudience(audience);
+	const built = evidencePdf.page(data, { lang: lang || data.lang, variant, audience: audienceNorm });
 	const pdf = await printHtml(built.html);
 	if (!pdf) {
 		return { status: 503, error: 'The evidence PDF did not print. Try again in a moment.' };
@@ -3223,7 +3224,12 @@ async function evidencePdfForAccount(data, lang, variant) {
 	} catch (_) {
 		pdfBytes = null;
 	}
-	const pack = evidencePdf.manifest(data, { lang: lang || data.lang, variant, pdfBytes: pdfBytes || undefined });
+	const pack = evidencePdf.manifest(data, {
+		lang: lang || data.lang,
+		variant,
+		audience: audienceNorm,
+		pdfBytes: pdfBytes || undefined,
+	});
 	return {
 		status: 200,
 		ok: true,
@@ -6863,7 +6869,12 @@ async function reviewEvidenceDownloadGet(req, res) {
 		return;
 	}
 	const lang = (req.query && req.query.lang) || data.lang;
-	const out = await evidencePdfForAccount(data, lang, req.query && req.query.variant);
+	const out = await evidencePdfForAccount(
+		data,
+		lang,
+		req.query && req.query.variant,
+		req.query && req.query.audience
+	);
 	if (!out.ok) {
 		res.status(out.status || 500).json({ error: out.error, paymentRequired: out.paymentRequired || false });
 		return;
@@ -7223,7 +7234,7 @@ async function reviewAccount(req, res, pathName) {
 			res.status(404).json({ error: 'That report is not under this account.' });
 			return;
 		}
-		const out = await evidencePdfForAccount(data, body.lang, body.variant);
+		const out = await evidencePdfForAccount(data, body.lang, body.variant, body.audience);
 		if (!out.ok) {
 			res.status(out.status || 500).json({
 				error: out.error,
