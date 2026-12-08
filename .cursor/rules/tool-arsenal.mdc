@@ -50,6 +50,7 @@ Before any third-party `.cursor/skills/*`, `SKILL.md` or MCP server is copied in
 | CLI-Anything | github.com/HKUDS/CLI-Anything (Apache-2.0) | Pattern only, not installed. | Its `HARNESS.md` pattern for wrapping `ticket.sh` as an agent CLI. Do not install per-app CLIs from its hub. |
 | documenso | github.com/documenso/documenso (AGPL-3.0) | Defer. | Only if fixed-price packages need signed terms. Postgres and Docker app. |
 | ArtCraft | github.com/storytold/artcraft (MIT or Apache-2.0) | No. Carlos declined. | Not used. |
+| Claude Code CLI + Claude.app | Anthropic commercial; npm `@anthropic-ai/claude-code@2.1.337` (pin); Claude.app 18.x on Carlos's Mac | Personal end-user (#4808). CLI on PATH: `/opt/homebrew/bin/claude`. Desktop does not auto-login the CLI — one `claude login` needed. | Off-ticket reasoning / second opinion / personal drafts only. **Not** wired into Cursor MCP (`.cursor/mcp.json` stays Cloudflare-only). Ticketed implementation stays in Cursor worktrees. Do not embed Anthropic SDKs into customer product code without a separate commercial licence check. |
 
 ## Queued Backlog Evaluations (Nov 19, 2026 — `#3828`)
 Tickets filed in priority order (`B -> C -> D -> A`); use only inside each ticket's worktree/PR once picked up.
