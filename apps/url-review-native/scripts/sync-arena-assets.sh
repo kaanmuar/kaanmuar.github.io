@@ -25,6 +25,9 @@ IOS="$ROOT/ios/URLReview/Arena"
 JS_FILES=(
 	qa-review-progress.js
 	qa-review-arena-facts.js
+	qa-review-arena-status.js
+	qa-review-arena-situation.js
+	qa-review-arena-prism.js
 	qa-review-arena-atlas.js
 	qa-review-arena-motion.js
 	qa-review-console.js
@@ -34,6 +37,8 @@ CSS_FILES=(
 	qa-review-progress.css
 	qa-review-arena.css
 	qa-review-console.css
+	qa-review-arena-situation.css
+	qa-review-arena-prism.css
 )
 
 rm -rf "$ANDROID" "$IOS"

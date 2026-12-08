@@ -373,7 +373,7 @@
 
 	function stagesForSkin(skin) {
 		return STAGES.filter(function (s) {
-			if (skin === 'console') return s.console !== false;
+			if (skin === 'console' || skin === 'situation' || skin === 'prism') return s.console !== false;
 			return s.lab !== false;
 		});
 	}
