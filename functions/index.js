@@ -4612,9 +4612,10 @@ async function sendPilotReminders(db, now) {
 				.limit(1)
 				.get();
 			if (!stopped.empty) continue;
-			const stopUrl = await stopLinkFor(item.email, 'en');
+			const stopUrl = await stopLinkFor(item.email, item.lang);
 			const mail = customerMail.watchPilotReminderMail({
 				email: item.email,
+				lang: item.lang,
 				daysLeft: item.daysLeft,
 				expiresAt: item.expiresAt,
 				freeCap: watchSchedule.MAX_PER_OWNER,
@@ -6971,9 +6972,10 @@ async function reviewAccount(req, res, pathName) {
 			try {
 				const gate = watchMailIdem.cronGate({ env: process.env, email: input.email });
 				if (gate.ok) {
-					const stopUrl = await stopLinkFor(input.email, 'en');
+					const stopUrl = await stopLinkFor(input.email, row.lang || 'en');
 					const mail = customerMail.watchPilotOfferMail({
 						email: input.email,
+						lang: row.lang || 'en',
 						requestedTier: input.requestedTier,
 						requestedCap: input.requestedCap,
 						cadencePref: input.cadencePref,
@@ -8142,9 +8144,18 @@ exports.reviewUrl = functions
 					try {
 						const gate = watchMailIdem.cronGate({ env: process.env, email: input.email });
 						if (gate.ok) {
-							const stopUrl = await stopLinkFor(input.email, 'en');
+							// Language the owner picked on the waitlist (#4824); the desk request may override it.
+							const interestSnap = await getFirestore()
+								.collection(watchSchedule.INTEREST_COLLECTION)
+								.doc(interestId)
+								.get();
+							const pilotLang = customerMail.langOf(
+								(req.body && req.body.lang) || (interestSnap.exists && interestSnap.data().lang) || 'en'
+							);
+							const stopUrl = await stopLinkFor(input.email, pilotLang);
 							const mail = customerMail.watchPilotActiveMail({
 								email: input.email,
+								lang: pilotLang,
 								cap: input.watchSiteLimit,
 								cadenceAllow: input.cadenceAllow,
 								expiresAt: patch.expiresAt,
