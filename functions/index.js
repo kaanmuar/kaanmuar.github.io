@@ -2941,6 +2941,7 @@ async function mailBatchFinished(id, doc, meta) {
 }
 
 const urlReview = require('./url-review-core');
+const gscLiveFetch = require('./url-review-gsc-fetch');
 const fixDiffWire = require('./url-review-fix-diff-wire');
 const softQuota = require('./url-review-soft-quota');
 const egressCooldown = require('./url-review-egress-cooldown');
@@ -10585,7 +10586,15 @@ async function runReviewWith(req, res, placeOf, stagingAuth) {
       crux: process.env.CRUX_KEY || process.env.PAGESPEED_KEY ? (url) => urlReview.cruxHistory(url, process.env.CRUX_KEY || process.env.PAGESPEED_KEY) : undefined,
       webrisk: process.env.WEBRISK_KEY && intake.value.staging !== true ? (url) => urlReview.webRisk(url, process.env.WEBRISK_KEY) : undefined,
       doh: lookalikes.doh,
-      places: intake.value.staging === true ? undefined : findPlaces()
+      places: intake.value.staging === true ? undefined : findPlaces(),
+      gscExtras: (reviewUrl) =>
+        gscLiveFetch.fetchCustomerGscExtras({
+          store: reviewAuth.firestoreStore(getFirestore()),
+          email: signedIn.email,
+          env: process.env,
+          reviewUrl,
+          fetch
+        })
     });
     const record = urlReview.intakeRecord(intake.value, report, Object.assign({
       ip,
