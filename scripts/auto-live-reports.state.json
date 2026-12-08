@@ -1,5 +1,5 @@
 {
- "since": "2026-12-07T15:19:02.097Z",
+ "since": "2026-12-08T00:20:58.866Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
@@ -42,7 +42,7 @@
   "montessori.edu.co": "2026-10-26",
   "cgb.edu.co": "2026-10-26",
   "movichhotels.com": "2026-10-26",
-  "hotelestequendama.com.co": "2026-10-26",
+  "hotelestequendama.com.co": "2026-12-08",
   "zizonline.com": "2026-10-26",
   "tamiltvserial.com": "2026-10-26",
   "vs:taknai.com": "2026-10-26",
@@ -682,14 +682,29 @@
   "hbs.edu": "2026-12-07",
   "democracyos.org": "2026-12-07",
   "useboom.ai": "2026-12-07",
-  "portal.unimar.br": "2026-12-07"
+  "portal.unimar.br": "2026-12-07",
+  "hornybank.com": "2026-12-08",
+  "hostalprovidencia.com": "2026-12-08",
+  "hotbot.com": "2026-12-08",
+  "hotel-argentino.com.ar": "2026-12-08",
+  "hoteldosmundos.com.ar": "2026-12-08",
+  "hotelmarbella.com.ar": "2026-12-08",
+  "hotelmiramarperu.com": "2026-12-08",
+  "hotelpanamericano.com.pe": "2026-12-08",
+  "hoteltremobellavista.com": "2026-12-08",
+  "hotienergietec.at": "2026-12-08",
+  "hottg.com": "2026-12-08"
  },
  "recent": [
-  "sec-hsts",
-  "sec-frame",
   "a11y-labels",
-  "ax-target-size",
-  "geo-crawlers"
+  "sec-http",
+  "a11y-alt",
+  "sec-hsts",
+  "a11y-labels"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2026-12-08",
+  "count": 12,
+  "at": "2026-12-08T00:21:49.031Z"
+ }
 }

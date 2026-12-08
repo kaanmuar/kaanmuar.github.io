@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-07T20:27:41.026Z",
+ "updatedAt": "2026-12-08T00:26:29.889Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -1051,6 +1051,11 @@
     "comments": 1
    }
   },
+  "auto-2026-10-27/05-u-ag-org": {
+   "linkedin": {
+    "impressions": 5
+   }
+  },
   "auto-2026-11-02/01-u-edeq-com-co": {
    "linkedin": {
     "impressions": 8,
@@ -1289,6 +1294,11 @@
    "tiktok": {
     "likes": 1,
     "comments": 1
+   }
+  },
+  "auto-2026-11-03/11-vs-vivastreet-ie": {
+   "linkedin": {
+    "impressions": 5
    }
   },
   "auto-2026-11-04/01-u-selia-co": {
@@ -2351,6 +2361,10 @@
    },
    "x": {
     "impressions": 16
+   },
+   "linkedin": {
+    "impressions": 1,
+    "comments": 1
    }
   },
   "auto-2026-11-20/21-u-asianetnews-com": {
@@ -2363,6 +2377,18 @@
    },
    "x": {
     "impressions": 2
+   }
+  },
+  "auto-2026-11-20/22-u-asianhospital-com": {
+   "linkedin": {
+    "impressions": 39,
+    "comments": 1
+   }
+  },
+  "auto-2026-11-20/27-u-asplomberie-be": {
+   "linkedin": {
+    "impressions": 3,
+    "comments": 1
    }
   },
   "auto-2026-11-21/01-u-kfintech-com": {
@@ -2701,6 +2727,12 @@
     "views": 1
    }
   },
+  "auto-2026-12-02/12-u-electricistas-24-horas-localo-site": {
+   "linkedin": {
+    "impressions": 1,
+    "comments": 1
+   }
+  },
   "auto-2026-12-03/01-u-uns-edu-ar": {
    "telegram": {
     "views": 2
@@ -2809,6 +2841,13 @@
     "comments": 1
    }
   },
+  "auto-2026-12-03/11-u-esselunga-it": {
+   "linkedin": {
+    "impressions": 31,
+    "views": 8,
+    "comments": 1
+   }
+  },
   "auto-2026-12-04/01-u-felleskjopet-no": {
    "telegram": {
     "views": 2
@@ -2886,6 +2925,12 @@
     "impressions": 1
    }
   },
+  "auto-2026-12-05/05-u-frimpiantiroma-it": {
+   "linkedin": {
+    "impressions": 4,
+    "comments": 1
+   }
+  },
   "auto-2026-12-05/07-u-friocaf-cl": {
    "telegram": {
     "views": 1
@@ -2895,6 +2940,42 @@
    },
    "linkedin": {
     "impressions": 1,
+    "comments": 1
+   }
+  },
+  "auto-2026-12-06/01-u-globalbank-com-pa": {
+   "linkedin": {
+    "impressions": 3,
+    "comments": 1
+   }
+  },
+  "auto-2026-12-06/02-u-getezone-com": {
+   "linkedin": {
+    "impressions": 14,
+    "comments": 1
+   }
+  },
+  "auto-2026-12-06/06-u-ginklai-lt": {
+   "linkedin": {
+    "impressions": 2,
+    "comments": 1
+   }
+  },
+  "auto-2026-12-06/12-u-glajumedia-com": {
+   "linkedin": {
+    "impressions": 5,
+    "comments": 1
+   }
+  },
+  "auto-2026-12-07/03-u-guernseysports-com": {
+   "linkedin": {
+    "impressions": 2,
+    "comments": 1
+   }
+  },
+  "auto-2026-12-07/11-u-halfords-com": {
+   "linkedin": {
+    "impressions": 4,
     "comments": 1
    }
   },
@@ -4051,6 +4132,11 @@
    },
    "x": {
     "impressions": 1
+   },
+   "linkedin": {
+    "impressions": 18,
+    "views": 9,
+    "comments": 1
    }
   },
   "problem-seeds-2026-12/02-seed-03-geo-citations": {
@@ -4092,8 +4178,8 @@
     "views": 1
    },
    "linkedin": {
-    "impressions": 6,
-    "views": 3,
+    "impressions": 7,
+    "views": 4,
     "comments": 1
    },
    "x": {
@@ -5208,9 +5294,6 @@
    "youtube": {
     "views": 6,
     "likes": 2
-   },
-   "facebook": {
-    "likes": 1
    }
   },
   "tips-2026-10/04-slowest-page": {
@@ -5377,7 +5460,7 @@
     "impressions": 3
    },
    "telegram": {
-    "views": 359
+    "views": 360
    },
    "reddit": {
     "likes": 1
@@ -5789,16 +5872,16 @@
  },
  "pages": {
   "Facebook Page": {
-   "asked": 311,
-   "answered": 311,
-   "insights": 311
+   "asked": 331,
+   "answered": 331,
+   "insights": 331
   }
  },
  "channels": {
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2026-12-07T20:27:41.026Z",
+   "at": "2026-12-08T00:26:29.889Z",
    "history": [
     {
      "date": "2026-11-05",
@@ -5906,6 +5989,10 @@
     },
     {
      "date": "2026-12-07",
+     "members": 3
+    },
+    {
+     "date": "2026-12-08",
      "members": 3
     }
    ]
