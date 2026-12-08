@@ -8001,10 +8001,8 @@
 				.join('') || '<p class="muted">' + esc(rc.t('casesNone')) + '</p>';
 		paintWatch(report, paid);
 		paintCsat(report, sample);
-		const link = payload.shared
-			? location.href
-			: location.origin + location.pathname + '?report=' + encodeURIComponent(report.id);
-		document.getElementById('share-link').textContent = link;
+		const link = location.origin + location.pathname + '?report=' + encodeURIComponent(report.id);
+		document.getElementById('share-link').textContent = payload.shared ? location.href : link;
 		protectNames(dash);
 		paintIndex();
 		if (window.QAReviewShare) QAReviewShare.onRender(payload);
