@@ -1,4 +1,5 @@
-/* Live review arena. Skins (lab | console | situation | prism), all driven only by the real review log lines:
+/* Live review arena. Skins (lab | console | situation | prism); each URL review run rolls one at random (#4851).
+   All skins are driven only by the real review log lines:
    - lab: a small 2D game engine over reference art. Every item was cut out of the reference once
      (scripts/review-arena-build.py) and is an entity with its own state machine
      (idle / wip / done / fail / risk / skip) and motion set (js/qa-review-arena-motion.js).
