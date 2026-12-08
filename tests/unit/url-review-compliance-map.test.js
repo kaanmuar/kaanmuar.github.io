@@ -246,7 +246,7 @@ test("the evidence PDF and manifest take the variant", () => {
 });
 
 test("OWASP Top 10:2025 view lists A01-A10, reuses existing finding keys and claims only real coverage", () => {
-  assert.notEqual(cmap.MAP_VERSION, "2026-12-08");
+  assert.notEqual(cmap.MAP_VERSION, "2026-12-08.2");
   assert.deepEqual(cmap.VARIANTS.owasp, ["OWASP Top 10:2025"]);
   const rec = record([
     { key: "sec-cors", verdict: "fail", severity: "high" },
@@ -256,10 +256,8 @@ test("OWASP Top 10:2025 view lists A01-A10, reuses existing finding keys and cla
   ]);
   const packed = cmap.pack(rec, { variant: "owasp" }).pack;
   assert.equal(packed.variant, "owasp");
-  assert.deepEqual(
-    packed.controls.map((c) => c.ref),
-    ["A01", "A02", "A03", "A04", "A05", "A06", "A07", "A08", "A09", "A10"].map((a) => a + ":2025")
-  );
+  assert.deepEqual(packed.controls.map((c) => c.ref), Object.values(cmap.OWASP_REF));
+  packed.controls.forEach((c) => assert.match(c.ref, /A\d{2}:2025 — /));
   const status = (id) => control(packed, id).status;
   assert.equal(status("owasp-a01"), "gap");
   assert.equal(status("owasp-a02"), "evidenced");
@@ -287,6 +285,8 @@ test("the disclaimer names OWASP Top 10:2025 as pointers, not certification, and
   assert.match(cmap.LABEL.en.disclaimer, /OWASP Top 10:2025 view points checks at themes/);
   assert.match(cmap.LABEL.en.disclaimer, /not a security rating, a certification/);
   assert.match(cmap.LABEL.en.disclaimer, /2022\/2555/);
+  assert.match(cmap.LABEL.en.disclaimer, /never shows NIS2 readiness/);
+  assert.match(cmap.LABEL.en.disclaimer, /application deadlines/);
   cmap.LANGS.forEach((lang) => {
     assert.match(cmap.LABEL[lang].disclaimer, /OWASP Top 10:2025/, lang);
     assert.match(cmap.LABEL[lang].disclaimer, /2022\/2555/, lang);
@@ -294,7 +294,16 @@ test("the disclaimer names OWASP Top 10:2025 as pointers, not certification, and
   });
   const out = cmap.html(cmap.pack(record(ALL_PASS), { variant: "owasp" }).pack);
   assert.ok(out.includes("<strong>OWASP Top 10:2025</strong>"));
-  assert.ok(out.includes("A03:2025"));
+  assert.ok(out.includes("Software Supply Chain Failures"));
+});
+
+test("every NIS2 control row carries the framing note in six languages", () => {
+  cmap.CONTROLS.filter((c) => c.framework === "NIS2").forEach((c) => {
+    assert.equal(c.note, "nis2Framing", c.id);
+    assert.equal(cmap.NOTE_COPY.nis2Framing.length, 6);
+    cmap.NOTE_COPY.nis2Framing.forEach((line) => assert.match(line, /NIS2|nis2/i, c.id));
+    assert.match(cmap.NOTE_COPY.nis2Framing[0], /does not prove NIS2 readiness or that you meet those obligations/);
+  });
 });
 
 test("the review page offers the OWASP view in the evidence picker", () => {
