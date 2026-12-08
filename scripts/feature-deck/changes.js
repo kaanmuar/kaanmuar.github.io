@@ -23,6 +23,11 @@ const CHANGES = [
 		eg: 'Owner-proven sites get deeper security probes; everyone gets TLS, leaked-key, subdomain and control-map checks.',
 		items: [
 			{
+				face: 'export',
+				t: 'One summary sheet for all your client sites',
+				d: 'Team and Pro accounts can download a single CSV or PDF that lists every site they watch, or their recent paid reports, with score, date and the number of serious findings. The PDF carries your company name and logo when you have set them.',
+			},
+			{
 				face: 'tls',
 				t: 'OCSP stapling and IPv6 in the TLS check',
 				d: 'A review now says whether the certificate came with an OCSP staple when the server advertises a responder, and whether an IPv6 address for the host answers with the same TLS version as IPv4 when the runner can reach it.',

@@ -2937,6 +2937,7 @@ function findPlaces() {
 const REVIEW_ALERT_TO = 'qa@carlosandmunoz.com';
 const customerMail = require('./url-review-customer-mail');
 const reviewAgency = require('./url-review-agency');
+const agencyRollup = require('./url-review-agency-rollup');
 const reviewApiToken = require('./url-review-api-token');
 const launchMail = require('./launch-mail');
 const reviewOffers = require('./url-review-offers');
@@ -7036,6 +7037,46 @@ async function reviewAccount(req, res, pathName) {
 		await db.collection('url_review_accounts').doc(signedIn.email).set({ agencyCi: made }, { merge: true });
 		const pub = reviewAgency.publicWebhook({ agencyCi: made });
 		res.status(200).json({ ok: true, agencyCi: Object.assign({}, pub, { secret: made.secret }) });
+		return;
+	}
+	if (pathName.endsWith('/account/agency/rollup')) {
+		// Agency lite (#4814): one CSV / printable summary across watched sites and recent paid reports. Team/Pro only.
+		const snap = await db.collection('url_reviews').where('email', '==', signedIn.email).limit(200).get();
+		const records = snap.docs.map((doc) => Object.assign({ id: doc.id }, doc.data()));
+		const file = reviewOffers.accountFile(records, signedIn.email, Date.now(), {});
+		if (!reviewAgency.agencyEligible(file.passDetail)) {
+			res.status(403).json({ error: 'The multi-site summary is on the Team and Pro passes.' });
+			return;
+		}
+		const watchRows = (
+			await db.collection(watchSchedule.COLLECTION).where('email', '==', signedIn.email).limit(50).get()
+		).docs.map((doc) => doc.data());
+		const accountSnap = await db.collection('url_review_accounts').doc(signedIn.email).get();
+		const brand = reviewAgency.pdfBrand(reviewAgency.brandingOf(accountSnap.exists ? accountSnap.data() : null));
+		const body = req.body || {};
+		const only = body.scope === 'recent';
+		const hosts = only ? [] : watchRows.filter((row) => row.enabled === true).map((row) => row.host);
+		const rows = agencyRollup.pick(records, hosts);
+		const format = ['csv', 'pdf', 'html', 'json'].includes(body.format) ? body.format : 'json';
+		const out = { ok: true, sites: rows.length, rows };
+		if (format === 'csv' || format === 'json') {
+			out.csv = agencyRollup.csv(rows);
+			out.csvFilename = agencyRollup.filename(brand, 'csv');
+		}
+		if (format === 'html' || format === 'pdf') {
+			const page = agencyRollup.html(rows, { brand });
+			out.filename = agencyRollup.filename(brand, format);
+			if (format === 'html') out.html = page;
+			else {
+				const pdf = await printHtml(page);
+				if (!pdf) {
+					res.status(503).json({ error: 'The PDF is not ready. Download the CSV or try again in a moment.' });
+					return;
+				}
+				out.pdf = pdf;
+			}
+		}
+		res.status(200).json(out);
 		return;
 	}
 	if (pathName.endsWith('/account/evidence/pdf')) {
