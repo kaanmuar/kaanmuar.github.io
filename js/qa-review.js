@@ -11187,4 +11187,31 @@
 	} catch (error) {
 		/* ignore */
 	}
+
+
+	// Report an issue (#4877): structured packet for Jarvis / Cursor.
+	if (window.IssueReport) {
+		IssueReport.installQaLab({
+			getContext: () => {
+				const who = window.ReviewAuth && ReviewAuth.who ? ReviewAuth.who() : { name: '', email: '' };
+				const proof = window.ReviewAuth && ReviewAuth.proof ? ReviewAuth.proof() : {};
+				return {
+					surface: 'qa-lab',
+					category: 'review',
+					signedIn: signedIn(),
+					name: who.name || (name && name.value) || '',
+					email: who.email || (email && email.value) || '',
+					uid: '',
+					provider: '',
+					deviceId: deviceId(),
+					pageUrl: location.href.split('#')[0],
+					route: location.pathname,
+					lang: document.documentElement.lang || 'en',
+					reviewId: (proof && proof.session) || '',
+					lastError: (status && status.classList.contains('bad') && status.textContent) || '',
+				};
+			},
+		});
+	}
+
 })();

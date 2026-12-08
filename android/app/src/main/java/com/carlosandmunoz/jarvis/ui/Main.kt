@@ -807,6 +807,7 @@ fun SettingsScreen(s: UiState, vm: JarvisViewModel, lockOn: Boolean, setLock: (B
                 Row { ActionButton("Check for updates", "update" in s.running) { vm.checkUpdate() } }
                 Muted("Jarvis updates itself: it checks every six hours and as soon as a new release is published.")
                 KeyRow("Web dashboard", "open", url = "https://carlosandmunoz.com/admin.html#stats/overview/${s.days}")
+                KeyRow("Report an issue", "open", url = "https://carlosandmunoz.com/admin.html#stats/overview/${s.days}?reportIssue=1")
                 KeyRow("Releases", "open", url = "https://github.com/kaanmuar/kaanmuar.github.io/releases")
             }
             Devices(s)
