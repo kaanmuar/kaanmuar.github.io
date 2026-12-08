@@ -564,11 +564,50 @@ function callerIp(context) {
 	return String(req.ip || forwarded || '').slice(0, 80);
 }
 
+const issueReports = require('./issue-reports');
+
+async function fileUserIssueReport(payload, meta) {
+	const token = await githubApp.token();
+	if (!token) throw new Error('GitHub is not configured to open an issue.');
+	const out = await issueReports.submit(payload, meta, {
+		db: getFirestore(),
+		FieldValue,
+		openIssue: (issue) => openBoardIssue(issue, token),
+	});
+	if (out.autoFix && out.prompt && out.githubIssue) {
+		try {
+			await jarvisGithubFix.launchAgent(jarvisGithubCtx(Date.now()), {
+				prompt: out.prompt,
+				pr: out.githubIssue,
+				name: 'User issue #' + out.githubIssue,
+				branch: 'main',
+			});
+			await getFirestore()
+				.collection(issueReports.COLLECTION)
+				.doc(out.reportId)
+				.set({ status: 'agent', agentAt: FieldValue.serverTimestamp() }, { merge: true });
+			out.agent = true;
+		} catch (error) {
+			console.error('User issue #' + out.githubIssue + ' filed, but @cursor was not asked:', error);
+			out.agent = false;
+			out.agentError = String((error && error.message) || error).slice(0, 200);
+		}
+	}
+	return out;
+}
+
 exports.submitGuardedForm = functions
-	.runWith({ secrets: SECRETS.turnstile, maxInstances: 10 })
+	.runWith({ secrets: SECRETS.turnstileWithGithub, maxInstances: 10 })
 	.https.onCall(async (data, context) => {
 		const payload = data || {};
-		const kind = payload.kind === 'rating' ? 'rating' : payload.kind === 'message' ? 'message' : '';
+		const kind =
+			payload.kind === 'rating'
+				? 'rating'
+				: payload.kind === 'message'
+					? 'message'
+					: payload.kind === 'issue'
+						? 'issue'
+						: '';
 		if (!kind) throw new functions.https.HttpsError('invalid-argument', 'Unknown form.');
 		const ip = callerIp(context);
 		if (!(await formGuard.takeFormSlot(getFirestore(), ip))) {
@@ -589,6 +628,50 @@ exports.submitGuardedForm = functions
 				throw new functions.https.HttpsError('unavailable', 'The bot check could not run. Try again in a minute.');
 			}
 			throw new functions.https.HttpsError('permission-denied', 'The bot check did not pass.');
+		}
+
+		if (kind === 'issue') {
+			const email = cleanText(payload.email, 120).toLowerCase();
+			if (email) {
+				if (!/^[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$/.test(email)) {
+					throw new functions.https.HttpsError('invalid-argument', 'Check the email.');
+				}
+				const blocked = await getFirestore()
+					.doc('blocked_senders/' + email)
+					.get();
+				if (blocked.exists) throw new functions.https.HttpsError('failed-precondition', 'Could not send.');
+			}
+			try {
+				const out = await fileUserIssueReport(payload, {
+					ip,
+					email,
+					name: cleanText(payload.name, 120),
+					uid: cleanText(payload.uid || (context.auth && context.auth.uid) || '', 128),
+					provider: cleanText(payload.provider, 40),
+					ua: cleanText((context.rawRequest && context.rawRequest.headers['user-agent']) || '', 300),
+					surface: cleanText(payload.surface, 40) || 'qa-lab',
+					pageUrl: cleanText(payload.pageUrl, 500),
+					route: cleanText(payload.route, 200),
+					lang: cleanText(payload.lang, 16),
+					deviceId: cleanText(payload.deviceId, 80),
+					build: cleanText(payload.build, 80),
+					timezone: cleanText(payload.timezone, 80),
+				});
+				return {
+					ok: true,
+					reportId: out.reportId,
+					githubIssue: out.githubIssue,
+					githubUrl: out.githubUrl,
+					autoFix: !!out.autoFix,
+					agent: !!out.agent,
+				};
+			} catch (error) {
+				if (String((error && error.message) || '').indexOf('invalid:') === 0) {
+					throw new functions.https.HttpsError('invalid-argument', 'Check the report.');
+				}
+				console.error('Report an issue failed:', error);
+				throw new functions.https.HttpsError('internal', 'Could not file the report.');
+			}
 		}
 
 		const email = cleanText(payload.email, 120).toLowerCase();
@@ -14612,6 +14695,24 @@ exports.jarvis = functions
 			} else if (op === 'github-agent') {
 				out = await jarvisGithubAgent(jarvisGithubCtx(now), body);
 				await jarvisGithubFresh();
+			} else if (op === 'report-issue') {
+				out = await fileUserIssueReport(
+					Object.assign({}, body, { surface: body.surface || 'jarvis', category: body.category || 'jarvis' }),
+					{
+						email: cleanText(body.email || operator || '', 120),
+						name: cleanText(body.name || 'Carlos', 120),
+						uid: cleanText(body.uid || '', 128),
+						provider: cleanText(body.provider || 'admin', 40),
+						surface: 'jarvis',
+						pageUrl: cleanText(body.pageUrl || 'https://carlosandmunoz.com/admin.html#stats', 500),
+						route: cleanText(body.route || 'jarvis', 200),
+						lang: cleanText(body.lang || 'en', 16),
+						deviceId: cleanText(body.deviceId, 80),
+						build: cleanText(body.build, 80),
+						timezone: cleanText(body.timezone, 80),
+						ua: cleanText(body.ua || (req.headers && req.headers['user-agent']) || '', 300),
+					}
+				);
 			} else if (op === 'github-act') out = await jarvisGithubAct(body, operator);
 			else if (op === 'log')
 				out = await jarvisLog.read(getFirestore(), {
