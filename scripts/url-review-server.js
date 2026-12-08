@@ -20,6 +20,7 @@ const phraser = require('../functions/url-review-phrase');
 const accountData = require('../functions/url-review-account-data');
 const oauth = require('../functions/url-review-oauth');
 const gscOauth = require('../functions/url-review-gsc-oauth');
+const gscLiveFetch = require('../functions/url-review-gsc-fetch');
 const GSC_REDIRECT_PAGE = 'http://127.0.0.1:8765/qa-review.html';
 const fixOffers = require('../functions/url-review-fix-offers');
 const fixCheckout = require('../functions/url-review-fix-checkout');
@@ -2161,6 +2162,16 @@ const server = http.createServer(async (req, res) => {
 					: undefined,
 			webrisk: process.env.WEBRISK_KEY ? (url) => core.webRisk(url, process.env.WEBRISK_KEY) : undefined,
 			places: process.env.PLACES_KEY ? (request) => core.placesSearch(request, process.env.PLACES_KEY) : undefined,
+			gscExtras: intake.value.email
+				? (reviewUrl) =>
+						gscLiveFetch.fetchCustomerGscExtras({
+							store: signIns,
+							email: intake.value.email,
+							env: process.env,
+							reviewUrl,
+							fetch,
+						})
+				: undefined,
 		});
 		const record = core.intakeRecord(intake.value, report, {
 			ip: identity.ip,
