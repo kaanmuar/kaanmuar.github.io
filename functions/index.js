@@ -2863,6 +2863,7 @@ const softQuota = require('./url-review-soft-quota');
 const egressCooldown = require('./url-review-egress-cooldown');
 const scrapeGuard = require('./url-review-scrape-guard');
 const evidenceDownload = require('./url-review-evidence-download');
+const reviewShare = require('./url-review-share');
 const lookalikes = require('./url-review-lookalikes');
 const newsWire = require('./news-wire');
 const reviewDesk = require('./url-review-desk');
@@ -6877,6 +6878,54 @@ async function reviewEvidenceDownloadGet(req, res) {
 	});
 }
 
+async function reviewShareGet(req, res) {
+	const id = String((req.query && req.query.id) || '')
+		.replace(/[^a-f0-9]/g, '')
+		.slice(0, 32);
+	const token = String((req.query && req.query.token) || '').slice(0, 200);
+	if (!id || !token) {
+		res.status(400).json({ error: 'Missing report id or share token.' });
+		return;
+	}
+	const verified = reviewShare.verifyShareToken(token, id, { env: process.env });
+	if (!verified.ok) {
+		res.status(403).json({ error: 'This share link expired or is not valid.' });
+		return;
+	}
+	const db = getFirestore();
+	const shareSnap = await db.collection('url_review_shares').doc(verified.jti).get();
+	if (!shareSnap.exists) {
+		res.status(403).json({ error: 'This share link expired or is not valid.' });
+		return;
+	}
+	const shareRow = shareSnap.data() || {};
+	if (reviewShare.shareRevoked(shareRow)) {
+		res.status(403).json({ error: 'This share link was revoked.' });
+		return;
+	}
+	if (String(shareRow.reportId || '') !== id) {
+		res.status(403).json({ error: 'This share link is not valid for this report.' });
+		return;
+	}
+	const reviewSnap = await db.collection('url_reviews').doc(id).get();
+	if (!reviewSnap.exists) {
+		res.status(404).json({ error: 'That report was not found.' });
+		return;
+	}
+	const data = reviewSnap.data() || {};
+	if (!data.report) {
+		res.status(404).json({ error: 'That report was not found.' });
+		return;
+	}
+	res.status(200).json({
+		ok: true,
+		shared: true,
+		id,
+		expiresAt: verified.expiresAt,
+		report: reviewPublish.publicReport(Object.assign({ id }, data.report)),
+	});
+}
+
 // The account page signs in through /auth/*; the session and device key come in the body.
 async function reviewAccount(req, res, pathName) {
 	if (req.method !== 'POST') {
@@ -7079,6 +7128,80 @@ async function reviewAccount(req, res, pathName) {
 			}
 		}
 		res.status(200).json(out);
+		return;
+	}
+	if (pathName.endsWith('/account/report/share/revoke')) {
+		const body = req.body || {};
+		const jti = String(body.jti || '')
+			.replace(/[^a-f0-9]/g, '')
+			.slice(0, 32);
+		if (!jti) {
+			res.status(400).json({ error: 'Missing share id.' });
+			return;
+		}
+		const ref = db.collection('url_review_shares').doc(jti);
+		const shareSnap = await ref.get();
+		if (!shareSnap.exists) {
+			res.status(404).json({ error: 'That share link was not found.' });
+			return;
+		}
+		const row = shareSnap.data() || {};
+		if (String(row.ownerEmail || '') !== String(signedIn.email).toLowerCase()) {
+			res.status(404).json({ error: 'That share link was not found.' });
+			return;
+		}
+		const patch = reviewShare.revokeSharePatch(Date.now());
+		await ref.set(patch, { merge: true });
+		res.status(200).json({ ok: true, jti, revokedAt: patch.revokedAt });
+		return;
+	}
+	if (pathName.endsWith('/account/report/share')) {
+		const body = req.body || {};
+		const id = String(body.id || '')
+			.replace(/[^a-f0-9]/g, '')
+			.slice(0, 32);
+		if (!id) {
+			res.status(400).json({ error: 'Missing report id.' });
+			return;
+		}
+		const snap = await db.collection('url_reviews').doc(id).get();
+		if (!snap.exists) {
+			res.status(404).json({ error: 'That report was not found.' });
+			return;
+		}
+		const data = Object.assign({ id }, snap.data() || {});
+		if (String(data.email || '').toLowerCase() !== String(signedIn.email).toLowerCase()) {
+			res.status(404).json({ error: 'That report is not under this account.' });
+			return;
+		}
+		const status = String(data.status || '');
+		if (status !== 'done' && status !== 'stopped') {
+			res.status(422).json({ error: 'Share links are only for a finished report.' });
+			return;
+		}
+		const minted = reviewShare.mintShareToken(id, signedIn.email, {
+			env: process.env,
+			ttlDays: body.ttlDays != null ? body.ttlDays : body.ttl,
+		});
+		if (!minted.ok) {
+			res.status(503).json({ error: 'Share links are not available right now. Try again in a moment.' });
+			return;
+		}
+		const row = reviewShare.shareRow(minted);
+		if (!row) {
+			res.status(500).json({ error: 'The share link did not save. Try again in a moment.' });
+			return;
+		}
+		await db.collection('url_review_shares').doc(minted.jti).set(row);
+		const shareUrl = reviewShare.sharePagePath(REVIEW_OAUTH_PAGE, id, minted.token);
+		res.status(200).json({
+			ok: true,
+			jti: minted.jti,
+			shareUrl,
+			apiUrl: reviewShare.sharePath(reviewFnBase(), id, minted.token),
+			expiresAt: minted.expiresAt,
+			ttlDays: minted.ttlDays,
+		});
 		return;
 	}
 	if (pathName.endsWith('/account/evidence/pdf')) {
@@ -8741,7 +8864,16 @@ exports.reviewUrl = functions
 		}
 		return;
 	}
-	if (pathName.indexOf('/review/fix/') !== -1 && (await fixRequests.route(req, res, pathName, fixDeps()))) return;
+		if (req.method === 'GET' && pathName.endsWith('/review/share')) {
+			try {
+				await reviewShareGet(req, res);
+			} catch (error) {
+				console.error('Report share failed:', error);
+				if (!res.headersSent) res.status(500).json({ error: 'The shared report did not load.' });
+			}
+			return;
+		}
+		if (pathName.indexOf('/review/fix/') !== -1 && (await fixRequests.route(req, res, pathName, fixDeps()))) return;
 		if (req.method === 'POST' && pathName.endsWith('/review/owner-notice')) {
 			const body = req.body || {};
 			if (body.attackOffer !== true) {

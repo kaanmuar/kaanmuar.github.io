@@ -53,6 +53,11 @@ const CHANGES = [
 				d: 'On each watched site you can pick which changes mail you—secrets, takeover, TLS, payment scripts or score drops—and whether risk findings count or only fails. Quieter digests; history still records everything.',
 			},
 			{
+				face: 'export',
+				t: 'Share a read-only report link',
+				d: 'On a finished report you can mint a read-only link that expires in 7 or 30 days, copy it for a client or developer, and revoke it later. Shared views strip operator notes; they never unlock edits or payments.',
+			},
+			{
 				face: 'sec',
 				t: 'Watch pilot for people on the waitlist',
 				d: 'When you hit the free three-site watch cap, joining the waitlist can invite a complimentary pilot with a higher site limit. Pricing stays open; the pilot is for feedback, not a paid plan.',
