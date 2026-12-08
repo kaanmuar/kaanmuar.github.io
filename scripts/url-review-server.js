@@ -14,6 +14,7 @@ const desk = require('../functions/url-review-desk');
 const offers = require('../functions/url-review-offers');
 const compare = require('../functions/url-review-compare');
 const auth = require('../functions/url-review-auth');
+const campaignClaim = require('../functions/url-review-campaign-claim');
 const apiToken = require('../functions/url-review-api-token');
 const phraser = require('../functions/url-review-phrase');
 const accountData = require('../functions/url-review-account-data');
@@ -1036,14 +1037,59 @@ const server = http.createServer(async (req, res) => {
 			found.free === true,
 			req.method === 'GET' ? null : localAuthOpts(req)
 		);
+		const campaignOn = campaignClaim.active(process.env);
+		let claimedFree = false;
+		let live = found;
+		if (!access.ok && !access.locked && access.email && req.method === 'POST') {
+			try {
+				const claims = (global.__blowPushClaims = global.__blowPushClaims || new Map());
+				const claimed = await campaignClaim.claim(
+					{
+						collection: (name) => ({
+							doc: (docId) => ({ id: docId, path: name + '/' + docId, _col: name }),
+						}),
+						runTransaction: async (fn) => {
+							const writes = [];
+							const tx = {
+								get: async (ref) => {
+									if (ref._col === 'url_reviews') {
+										const row = readStore().find((item) => item && item.id === ref.id);
+										return { exists: !!row, data: () => Object.assign({}, row) };
+									}
+									const mark = claims.get(ref.id);
+									return { exists: !!mark, data: () => Object.assign({}, mark) };
+								},
+								set: (ref, data, opts) => writes.push({ ref, data, merge: !!(opts && opts.merge) }),
+							};
+							const out = await fn(tx);
+							for (const write of writes) {
+								if (write.ref._col === 'url_reviews') updateRecord(write.ref.id, write.data);
+								else claims.set(write.ref.id, Object.assign({}, write.data));
+							}
+							return out;
+						},
+					},
+					{ email: access.email, reportId: found.id, row: Object.assign({}, found) }
+				);
+				if (claimed && claimed.ok) {
+					claimedFree = true;
+					live = Object.assign({}, found, claimed.patch || { paid: true, free: true, priceUsd: 0 });
+				}
+			} catch (error) {
+				console.error('Campaign free claim failed:', error);
+			}
+		}
 		if (access.locked) {
 			sendJson(
 				res,
 				access.status,
 				{
-					error: access.error,
+					error: campaignOn
+						? 'Sign in or create an account to open your free report — view, download, export and share.'
+						: access.error,
 					signIn: true,
 					locked: true,
+					campaignFree: campaignOn,
 					id: found.id,
 					host: found.report.host,
 					status: found.status,
@@ -1056,7 +1102,7 @@ const server = http.createServer(async (req, res) => {
 			return;
 		}
 		const addons = addonsOf(found.id);
-		if (!access.ok) {
+		if (!access.ok && !claimedFree) {
 			let priced = { usd: core.PRICE_PER_FRAMEWORK, frameworks: [] };
 			try {
 				priced = core.priceForReport(
@@ -1108,6 +1154,7 @@ const server = http.createServer(async (req, res) => {
 						status: found.status,
 						addons,
 						preview: core.previewReport(found.report),
+						campaignFree: campaignOn,
 					},
 					addons.indexOf('fixlist') !== -1 ? { insights: found.report.insights || null } : {}
 				),
@@ -1123,14 +1170,21 @@ const server = http.createServer(async (req, res) => {
 			: null;
 		const otherOpen = other && (await auth.reportAccess(signIns, proof, other, other.free === true)).ok;
 		const pair = other
-			? compare.savedComparison([found, other], found.email, [found.id, other.id], (row) => row === found || otherOpen)
+			? compare.savedComparison([live, other], live.email, [live.id, other.id], (row) => row === live || otherOpen)
 			: null;
 		const versus = pair && pair.list && pair.list[0] && pair.list[0].compare;
 		sendJson(
 			res,
 			200,
 			Object.assign(
-				{ report: found.report, frameworks: found.frameworks, paid: true, addons },
+				{
+					report: live.report,
+					frameworks: live.frameworks,
+					paid: true,
+					free: live.free === true,
+					campaignClaimed: claimedFree || undefined,
+					addons,
+				},
 				versus ? { versus } : {}
 			),
 			origin,
