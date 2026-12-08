@@ -289,6 +289,7 @@
       targetedOwnerNoticeBusy: "Sending the owner notice…",
       targetedOwnerNoticeSent: "Owner notice sent. It follows the same Live Reports notice rules as any other site.",
       targetedOwnerNoticeFail: "The owner notice did not go out.",
+      clientOwnerNoticeHint: "One email to an address published by the site. It sends only the standard Live Reports owner notice—no attack or targeted findings from your paid report.",
       targetedStatus: {
         clear: "No public attack or exploit signal found",
         info: "Context only",
@@ -612,6 +613,7 @@
       targetedOwnerNoticeBusy: "Enviando el aviso al propietario…",
       targetedOwnerNoticeSent: "Aviso al propietario enviado. Sigue las mismas reglas que cualquier otro aviso de Live Reports.",
       targetedOwnerNoticeFail: "El aviso al propietario no se envió.",
+      clientOwnerNoticeHint: "Un correo a una dirección que el sitio publica. Envía solo el aviso estándar de Live Reports al propietario, sin hallazgos de ataque ni de focalización de tu informe pagado.",
       targetedStatus: {
         clear: "No se encontró ninguna señal pública de ataque ni exploit",
         info: "Solo contexto",
@@ -936,6 +938,7 @@
       targetedOwnerNoticeBusy: "Enviando o aviso ao proprietário…",
       targetedOwnerNoticeSent: "Aviso ao proprietário enviado. Segue as mesmas regras de qualquer outro aviso do Live Reports.",
       targetedOwnerNoticeFail: "O aviso ao proprietário não foi enviado.",
+      clientOwnerNoticeHint: "Um e-mail para um endereço que o site publica. Envia apenas o aviso padrão de Live Reports ao proprietário, sem achados de ataque ou de alvo do seu relatório pago.",
       targetedStatus: {
         clear: "Nenhum sinal público de ataque ou exploit encontrado",
         info: "Apenas contexto",
@@ -1260,6 +1263,7 @@
       targetedOwnerNoticeBusy: "Eigentümerhinweis wird gesendet…",
       targetedOwnerNoticeSent: "Eigentümerhinweis gesendet. Er folgt denselben Regeln wie jeder andere Live-Reports-Hinweis.",
       targetedOwnerNoticeFail: "Der Eigentümerhinweis wurde nicht gesendet.",
+      clientOwnerNoticeHint: "Eine E-Mail an eine vom Betreiber veröffentlichte Adresse. Es geht nur der übliche Live-Reports-Hinweis raus—ohne Angriffs- oder Targeting-Befunde aus Ihrem bezahlten Bericht.",
       targetedStatus: {
         clear: "Kein öffentliches Angriffs- oder Exploit-Signal gefunden",
         info: "Nur Kontext",
@@ -1582,6 +1586,7 @@
       targetedOwnerNoticeBusy: "Envoi de l'avis au propriétaire…",
       targetedOwnerNoticeSent: "Avis au propriétaire envoyé. Il suit les mêmes règles que tout autre avis Live Reports.",
       targetedOwnerNoticeFail: "L'avis au propriétaire n'a pas été envoyé.",
+      clientOwnerNoticeHint: "Un e-mail à une adresse publiée par le site. Il envoie seulement l'avis propriétaire standard de Live Reports—sans signaux d'attaque ni de ciblage de votre rapport payant.",
       targetedStatus: {
         clear: "Aucun signal public d’attaque ou d’exploit trouvé",
         info: "Contexte uniquement",
@@ -1906,6 +1911,7 @@
       targetedOwnerNoticeBusy: "Invio dell'avviso al proprietario…",
       targetedOwnerNoticeSent: "Avviso al proprietario inviato. Segue le stesse regole di qualsiasi altro avviso Live Reports.",
       targetedOwnerNoticeFail: "L'avviso al proprietario non è stato inviato.",
+      clientOwnerNoticeHint: "Un'email a un indirizzo pubblicato dal sito. Invia solo l'avviso standard Live Reports al proprietario, senza segnali di attacco o di targeting dal tuo report pagato.",
       targetedStatus: {
         clear: "Nessun segnale pubblico di attacco o exploit rilevato",
         info: "Solo contesto",
