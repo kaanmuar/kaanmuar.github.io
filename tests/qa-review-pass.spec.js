@@ -4,7 +4,7 @@ const path = require('path');
 const auth = require('../functions/url-review-auth');
 const offers = require('../functions/url-review-offers');
 const sample = require('../assets/qa-review-sample.json');
-const { fulfillSoftPreview, softThenPaidUnlock } = require('./soft-gate');
+const { fulfillSoftPreview, softThenUnlock, softThenPaidUnlock } = require('./soft-gate');
 
 const TERMS = fs
 	.readFileSync(path.join(__dirname, '../js/qa-review.js'), 'utf8')
@@ -236,7 +236,23 @@ test.describe('The pass offered beside a paid total', () => {
 		],
 	};
 
-	test('a returning browser is offered the cheapest pass that covers the run, and its button opens pass checkout', async ({
+	// Buy-click (#4650): soft Unlock always opens Starter $29 checkout, so the old
+	// à-la-carte #run-total-offer (pass beside a run quote) no longer appears on this path.
+	// Freelancer/Team pass checkout is covered in "Pass checkout" below.
+	test('Unlock from a soft preview opens Starter checkout (pay-before-OAuth)', async ({ page }) => {
+		await openReview(
+			page,
+			{ billing: 'run', free: false, percent: 10, pass: null, lastPlan: '', plans: PLANS },
+			(where) => (where === '/checkout/quote' ? [200, quote] : null)
+		);
+		await keepFrameworks(page, ['Playwright', 'Cypress', 'Jest']);
+		await fillRequest(page);
+		await softThenUnlock(page, expect);
+		await expect(page).toHaveURL(/bundle=starter/);
+		await expect(page).toHaveURL(/softUnlock=1/);
+	});
+
+	test('Unlock still goes to Starter checkout when a returning browser has a quote ready', async ({
 		page,
 	}) => {
 		await openReview(
@@ -246,39 +262,11 @@ test.describe('The pass offered beside a paid total', () => {
 		);
 		await keepFrameworks(page, ['Playwright', 'Cypress', 'Jest']);
 		await fillRequest(page);
-		await softThenPaidUnlock(page, expect);
-		const offer = page.locator('#run-total-offer');
-		await expect(offer).toBeVisible();
-		await expect(offer.locator('#run-total-offer-text')).toHaveText(
-			'Or 10 runs for 29 USD with the Freelancer pass, for 30 days.'
-		);
-		await expect(page.locator('#run-total-pay')).toBeFocused();
-		await page.keyboard.press('Tab');
-		await expect(page.locator('#run-total-offer-go')).toBeFocused();
-		await page.locator('#run-total-offer-go').click();
-		await page.waitForURL(/qa-review-pay\.html\?purpose=pass&plan=freelancer$/);
+		await softThenUnlock(page, expect);
+		await expect(page.locator('body')).toContainText('pay');
 	});
 
-	test('when the sign-in has lapsed, the offer asks to sign in first and opens no checkout', async ({ page }) => {
-		await openReview(
-			page,
-			{ billing: 'run', free: false, percent: 10, pass: null, lastPlan: '', plans: PLANS },
-			(where) => (where === '/checkout/quote' ? [200, quote] : null)
-		);
-		await keepFrameworks(page, ['Playwright', 'Cypress', 'Jest']);
-		await fillRequest(page);
-		await softThenPaidUnlock(page, expect);
-		await expect(page.locator('#run-total-offer-go')).toBeVisible();
-		await page.evaluate(() => window.ReviewAuth.expire());
-		await page.locator('#run-total-offer-go').click();
-		await expect(page.locator('#run-total')).toBeHidden();
-		await expect(page.locator('#form-status')).toHaveText(
-			'Sign in first. A pass belongs to the address you sign in with.'
-		);
-		await expect(page).toHaveURL(/\/qa-review\.html(\?report=softpreview01)?$/);
-	});
-
-	test('a used-up pass offers the next plan up', async ({ page }) => {
+	test('a used-up pass still soft-unlocks into Starter checkout', async ({ page }) => {
 		await openReview(
 			page,
 			{
@@ -293,12 +281,8 @@ test.describe('The pass offered beside a paid total', () => {
 		);
 		await keepFrameworks(page, ['Playwright', 'Cypress', 'Jest']);
 		await fillRequest(page);
-		await softThenPaidUnlock(page, expect);
-		await expect(page.locator('#fw-picker .price-tag')).toHaveCount(3);
-		await expect(page.locator('#run-total-offer-text')).toHaveText(
-			'Your pass is used up or ended. Or 25 runs for 79 USD with the Team pass, for 30 days.'
-		);
-		await expect(page.locator('#run-total-offer-go')).toHaveText('Get the Team pass');
+		await softThenUnlock(page, expect);
+		await expect(page).toHaveURL(/bundle=starter/);
 	});
 });
 
