@@ -522,6 +522,7 @@ test('waitlist interest: cap stays at three, tiers validate, no secrets stored (
 		'cadencePref',
 		'createdAt',
 		'email',
+		'lang',
 		'notes',
 		'pilotExpiresAt',
 		'pilotInvitedAt',
@@ -666,4 +667,66 @@ test('interestIdOf matches the interest doc id and the pilot reminder mail reads
 	assert.match(mail.text, /free limit of 3/);
 	assert.match(mail.html, /Manage watches/);
 	assert.match(customerMail.watchPilotReminderMail({ daysLeft: 1, expiresAt: '2026-12-08' }).subject, /ends tomorrow/);
+});
+
+test('pilot offer / active / reminder mails are localized in all six languages (#4824)', () => {
+	const stopUrl = 'https://example.com/stop?t=abc';
+	const builds = (lang) => [
+		customerMail.watchPilotOfferMail({ lang, requestedTier: 'growth', requestedCap: 20, cadencePref: 'daily', stopUrl }),
+		customerMail.watchPilotOfferMail({ lang, requestedTier: 'agency', requestedCap: 0, cadencePref: 'weekly', stopUrl }),
+		customerMail.watchPilotActiveMail({ lang, cap: 12, cadenceAllow: 'weekly', expiresAt: '2026-12-14T10:00:00.000Z', stopUrl }),
+		customerMail.watchPilotActiveMail({ lang, stopUrl }),
+		customerMail.watchPilotReminderMail({ lang, daysLeft: 7, expiresAt: '2026-12-14T10:00:00.000Z', freeCap: 3, stopUrl }),
+		customerMail.watchPilotReminderMail({ lang, daysLeft: 1, stopUrl }),
+	];
+	const englishSubjects = builds('en').map((m) => m.subject);
+	['en', 'es', 'pt', 'de', 'fr', 'it'].forEach((lang) => {
+		builds(lang).forEach((mail, i) => {
+			const where = lang + ' mail #' + i;
+			assert.equal(mail.lang, lang, where);
+			assert.ok(mail.subject && mail.text && mail.html, where + ' has subject, text and html');
+			[mail.subject, mail.text, mail.html].forEach((part) =>
+				assert.doesNotMatch(part, /\{\w+\}|undefined|\[object/, where + ' has no unfilled slot')
+			);
+			assert.ok(mail.text.includes(stopUrl), where + ' keeps the stop link');
+			assert.ok(mail.html.includes('stop?t=abc'), where + ' keeps the stop link in html');
+			assert.ok(mail.html.includes('<html lang="' + lang + '"'), where + ' html lang');
+			if (lang !== 'en') assert.notEqual(mail.subject, englishSubjects[i], where + ' subject is translated');
+		});
+	});
+	const es = builds('es');
+	assert.match(es[0].text, /growth \(20 sitios, revisiones diarias\)/);
+	assert.match(es[1].text, /un número de sitios personalizado, revisiones semanales/);
+	assert.match(es[2].text, /hasta 12 sitios hasta el 2026-12-14/);
+	assert.match(es[3].text, /hasta el final de tu piloto/);
+	assert.match(es[4].subject, /termina en 7 días/);
+	assert.match(es[4].text, /el 2026-12-14/);
+	assert.match(es[4].text, /límite gratuito de 3 sitios/);
+	assert.match(es[5].subject, /termina mañana/);
+	assert.match(es[5].text, /pronto/);
+	assert.match(es[0].text, /Tu cuenta: https:\/\/\S+account=watch/, 'links the account page');
+});
+
+test('pilot mails fall back to English for a missing or unknown language (#4824)', () => {
+	assert.equal(customerMail.watchPilotOfferMail({ requestedTier: 'starter', requestedCap: 5 }).lang, 'en');
+	assert.equal(customerMail.watchPilotActiveMail({ lang: 'xx' }).lang, 'en');
+	assert.equal(customerMail.watchPilotReminderMail({ lang: 'ES-mx', daysLeft: 3 }).lang, 'es');
+});
+
+test('interest language is kept and reaches the pilot reminder (#4824)', () => {
+	const owner = { email: 'owner@example.com' };
+	const es = watch.cleanInterest({ requestedTier: 'starter', lang: 'es' }, owner);
+	assert.equal(es.lang, 'es');
+	assert.equal(watch.cleanInterest({ requestedTier: 'starter', lang: 'xx' }, owner).lang, '');
+	const row = watch.interestRow(null, es, NOW);
+	assert.equal(row.lang, 'es');
+	const repeat = watch.interestRow(row, watch.cleanInterest({ requestedTier: 'growth' }, owner), NOW + HOUR);
+	assert.equal(repeat.lang, 'es', 'a repeat request without lang keeps the stored one');
+	const rows = watch.pilotDeskRows(
+		[Object.assign({}, row, { pilotStatus: 'active_30d' })],
+		[{ id: 'owner@example.com', watchPilot: true, watchSiteLimit: 10, watchPilotStartedAt: iso(NOW - 25 * DAY), watchPilotExpiresAt: iso(NOW + 5 * DAY) }],
+		NOW
+	);
+	assert.equal(rows[0].lang, 'es');
+	assert.equal(watch.pilotsNeedingReminder(rows, NOW)[0].lang, 'es');
 });

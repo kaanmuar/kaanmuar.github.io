@@ -529,6 +529,7 @@
 					requestedCap: picked.cap,
 					cadencePref: cadencePick.value,
 					alertPref: alertPick.value,
+					lang,
 				});
 				ok = !!response && response.ok;
 			} catch (error) {

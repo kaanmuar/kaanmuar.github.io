@@ -218,6 +218,7 @@ function cleanInterest(body, owner) {
 		requestedCap: cap,
 		cadencePref: cadence,
 		alertPref: alert,
+		lang: LANGS.includes(b.lang) ? b.lang : '',
 	};
 }
 
@@ -232,6 +233,7 @@ function interestRow(existing, input, now) {
 		requestedCap: input.requestedCap,
 		cadencePref: input.cadencePref,
 		alertPref: input.alertPref,
+		lang: LANGS.includes(input.lang) ? input.lang : LANGS.includes(prior.lang) ? prior.lang : '',
 		pilotStatus: status === 'expired' || status === 'completed' ? 'waitlisted' : status,
 		createdAt: prior.createdAt || at,
 		updatedAt: at,
@@ -272,6 +274,7 @@ function pilotDeskRows(interest, accounts, now) {
 			requestedTier: i.requestedTier || '',
 			requestedCap: Number(i.requestedCap) || 0,
 			cadencePref: i.cadencePref || '',
+			lang: LANGS.includes(i.lang) ? i.lang : '',
 			createdAt: i.createdAt || '',
 			pilotStartedAt: i.pilotStartedAt || '',
 			pilotExpiresAt: i.pilotExpiresAt || '',
@@ -304,6 +307,7 @@ function pilotDeskRows(interest, accounts, now) {
 					requestedTier: '',
 					requestedCap: 0,
 					cadencePref: '',
+					lang: '',
 					cap: 0,
 					cadenceAllow: '',
 					createdAt: '',
@@ -365,6 +369,7 @@ function pilotsNeedingReminder(rows, now, opts) {
 			expiresAt: new Date(expires).toISOString(),
 			daysLeft: Math.max(1, Math.ceil(left / DAY_MS)),
 			cap: row.cap || 0,
+			lang: LANGS.includes(row.lang) ? row.lang : 'en',
 		});
 	});
 	return out;
