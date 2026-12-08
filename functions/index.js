@@ -8927,8 +8927,16 @@ exports.reviewUrl = functions
 		if (pathName.indexOf('/review/fix/') !== -1 && (await fixRequests.route(req, res, pathName, fixDeps()))) return;
 		if (req.method === 'POST' && pathName.endsWith('/review/owner-notice')) {
 			const body = req.body || {};
-			if (body.attackOffer !== true) {
-				res.status(400).json({ error: 'Set attackOffer to true to send the owner notice from this report.' });
+			const clientOffer = body.clientOwnerNotice === true;
+			const attackOffer = body.attackOffer === true;
+			if (!clientOffer && !attackOffer) {
+				res.status(400).json({
+					error: 'Set attackOffer or clientOwnerNotice to true to send the owner notice from this report.',
+				});
+				return;
+			}
+			if (clientOffer && attackOffer) {
+				res.status(400).json({ error: 'Send either the attack owner notice or the client owner notice, not both.' });
 				return;
 			}
 			const id = String(body.id || '')
@@ -8942,16 +8950,26 @@ exports.reviewUrl = functions
 				res.status(access.status).json({ error: access.error, signIn: !!access.signIn });
 				return;
 			}
-			const out = await ownerNoticeOffer.sendFromAsker(row, access.email, {
+			const deps = {
 				db: getFirestore(),
 				queueOwnerNotice,
 				decideOwnerNotice,
-				markSent: (reviewId) =>
-					getFirestore()
-						.collection('url_reviews')
-						.doc(reviewId)
-						.set({ attackOwnerNoticeSentAt: new Date().toISOString() }, { merge: true }),
-			});
+			};
+			const out = clientOffer
+				? await ownerNoticeOffer.sendClientFromAsker(row, access.email, Object.assign(deps, {
+						markSent: (reviewId) =>
+							getFirestore()
+								.collection('url_reviews')
+								.doc(reviewId)
+								.set({ clientOwnerNoticeSentAt: new Date().toISOString() }, { merge: true }),
+					}))
+				: await ownerNoticeOffer.sendFromAsker(row, access.email, Object.assign(deps, {
+						markSent: (reviewId) =>
+							getFirestore()
+								.collection('url_reviews')
+								.doc(reviewId)
+								.set({ attackOwnerNoticeSentAt: new Date().toISOString() }, { merge: true }),
+					}));
 			if (out.error) {
 				const status = /Only the account that ran this review/.test(out.error) ? 403 : 409;
 				res.status(status).json({ error: out.error });
@@ -9872,7 +9890,13 @@ exports.reviewUrl = functions
 						deep: data.deep || null,
 						deepAvailable: reviewDeep.available(process.env),
 						attackOwnerNoticeSentAt: data.attackOwnerNoticeSentAt || '',
-						ownerNoticeOffer: ownerNoticeOffer.showOffer(data.report, { paid: true }),
+						clientOwnerNoticeSentAt: data.clientOwnerNoticeSentAt || '',
+						reasonCode: data.reasonCode || '',
+						agencyHost: data.agencyHost || '',
+						ownerNoticeOffer: ownerNoticeOffer.clientAgencyContext(data)
+							? false
+							: ownerNoticeOffer.showOffer(data.report, { paid: true }),
+						ownerNoticeClientOffer: ownerNoticeOffer.showClientOffer(data.report, data, { paid: true }),
 						branding: brand ? { companyName: brand.companyName, logoDataUrl: brand.logoDataUrl || '' } : null,
 						mutedRules: domainFeedback.mutedRules,
 						wontFixRules: domainFeedback.wontFixRules,
