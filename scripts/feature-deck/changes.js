@@ -19,6 +19,16 @@
 
 const CHANGES = [
 	{
+		date: '2026-12-08',
+		items: [
+			{
+				face: 'browser',
+				t: 'Four looks for the live review',
+				d: 'Live Review Arena now has Situation Room and Prism skins alongside Lab and Console; each URL review run picks one of the live skins at random.',
+			},
+		],
+	},
+	{
 		date: '2026-12-07',
 		eg: 'Owner-proven sites get deeper security probes; everyone gets TLS, leaked-key, subdomain and control-map checks.',
 		items: [

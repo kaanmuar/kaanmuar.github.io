@@ -10,11 +10,12 @@
 	'use strict';
 
 	const SKIN_KEY = 'qa-review-arena-skin';
+	const SKIN_FORCE_KEY = 'qa-review-arena-skin-force';
 	const BASE = 'assets/review-arena/v3/';
-	const VER = '?v=20261208a';
-	const CONSOLE_VER = '?v=20261208a';
-	const SIT_VER = '?v=20261208a';
-	const PRISM_VER = '?v=20261208a';
+	const VER = '?v=20261208b';
+	const CONSOLE_VER = '?v=20261208b';
+	const SIT_VER = '?v=20261208b';
+	const PRISM_VER = '?v=20261208b';
 	// Valid skins. board: which entity list / stages the skin plays on. loader: optional renderer library.
 	const SKINS = {
 		lab: { board: 'lab' },
@@ -144,17 +145,41 @@
 		return SKIN_IDS[Math.floor(Math.random() * SKIN_IDS.length)];
 	}
 
+	function storeSkin(skin) {
+		try {
+			sessionStorage.setItem(SKIN_KEY, skin);
+		} catch (e) {
+			/* storage is optional */
+		}
+	}
+
+	function skinForced() {
+		try {
+			return sessionStorage.getItem(SKIN_FORCE_KEY) === '1';
+		} catch (e) {
+			return false;
+		}
+	}
+
 	function pickSkin() {
 		try {
 			let skin = sessionStorage.getItem(SKIN_KEY);
 			if (!Object.prototype.hasOwnProperty.call(SKINS, skin)) {
 				skin = randomSkin();
-				sessionStorage.setItem(SKIN_KEY, skin);
+				storeSkin(skin);
 			}
 			return skin;
 		} catch (e) {
 			return randomSkin();
 		}
+	}
+
+	// Every URL review run rolls a live skin unless QA forced one (setSkin / forceSkin / force key).
+	function rollSkinForRun() {
+		if (skinForced()) return pickSkin();
+		const skin = randomSkin();
+		storeSkin(skin);
+		return skin;
 	}
 
 	// situation / prism play on the console board.
@@ -327,7 +352,18 @@
 	}
 
 	function start(options) {
-		state.skin = pickSkin();
+		const want = options && options.skin;
+		if (want && Object.prototype.hasOwnProperty.call(SKINS, want)) {
+			storeSkin(want);
+			try {
+				sessionStorage.setItem(SKIN_FORCE_KEY, '1');
+			} catch (e) {
+				/* optional */
+			}
+			state.skin = want;
+		} else {
+			state.skin = rollSkinForRun();
+		}
 		state.run = 'running';
 		state.pose = 'work';
 		state.anomaly = '';
@@ -1888,14 +1924,23 @@
 		},
 		forceSkin: function (skin) {
 			if (Object.prototype.hasOwnProperty.call(SKINS, skin)) {
+				storeSkin(skin);
 				try {
-					sessionStorage.setItem(SKIN_KEY, skin);
+					sessionStorage.setItem(SKIN_FORCE_KEY, '1');
 				} catch (e) {
 					/* optional */
 				}
 				state.skin = skin;
 			}
 		},
+		clearSkinForce: function () {
+			try {
+				sessionStorage.removeItem(SKIN_FORCE_KEY);
+			} catch (e) {
+				/* optional */
+			}
+		},
+		rollSkinForRun: rollSkinForRun,
 	};
 
 	boot();

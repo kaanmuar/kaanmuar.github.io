@@ -34,11 +34,13 @@ test("arena SKINS registry lists exactly lab|console|situation|prism (no Jarvis,
 
 test("arena keeps the session key and loads situation/prism assets on demand", () => {
 	assert.match(src, /const SKIN_KEY = 'qa-review-arena-skin'/);
+	assert.match(src, /const SKIN_FORCE_KEY = 'qa-review-arena-skin-force'/);
 	assert.match(src, /css\/qa-review-arena-situation\.css/);
 	assert.match(src, /js\/qa-review-arena-situation\.js/);
 	assert.match(src, /global: 'ReviewSituation'/);
 	assert.match(src, /global: 'ReviewPrism'/);
-	assert.match(src, /\?v=20261208a/);
+	assert.match(src, /\?v=20261208b/);
+	assert.match(src, /rollSkinForRun/);
 });
 
 test("pickSkin and setSkin run against a stubbed browser (random pick, invalid re-pick)", () => {
@@ -61,6 +63,9 @@ test("pickSkin and setSkin run against a stubbed browser (random pick, invalid r
 			setItem: (k, v) => {
 				store[k] = String(v);
 			},
+			removeItem: (k) => {
+				delete store[k];
+			},
 		},
 		performance: { now: () => 0 },
 		setTimeout: () => 0,
@@ -81,8 +86,16 @@ test("pickSkin and setSkin run against a stubbed browser (random pick, invalid r
 	assert.equal(arena.pickSkin(), "prism");
 	assert.equal(arena.setSkin("situation"), "situation");
 	assert.equal(store["qa-review-arena-skin"], "situation");
+	assert.equal(store["qa-review-arena-skin-force"], "1");
 	assert.equal(arena.setSkin("jarvis"), "situation");
 	assert.ok(arena.stages().includes("webrisk"), "situation uses the console board");
 	assert.equal(arena.setSkin("lab"), "lab");
 	assert.ok(arena.stages().includes("security"), "lab uses the lab board");
+	assert.equal(arena.rollSkinForRun(), "lab", "forced skin sticks across runs");
+	arena.clearSkinForce();
+	assert.equal(store["qa-review-arena-skin-force"], undefined);
+	const rolled = new Set();
+	for (let i = 0; i < 40; i++) rolled.add(arena.rollSkinForRun());
+	assert.ok(rolled.size >= 2, "unforced runs re-roll among live skins");
+	for (const id of rolled) assert.ok(SKINS.includes(id));
 });
