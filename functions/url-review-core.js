@@ -44,6 +44,7 @@ const hackSigns = require('./url-review-hack-signs');
 const paymentScripts = require('./url-review-payment-scripts');
 const stagingGate = require('./url-review-staging-gate');
 const watchCases = require('./url-review-watch');
+const fixVerify = require('./url-review-fix-verify');
 const indexnowWire = require('./url-review-indexnow-wire');
 const targeted = require('./url-review-targeted');
 const staging = require('./url-review-staging');
@@ -8692,6 +8693,7 @@ function compareRuns(previous, report) {
 		fresh: fresh.slice(0, 12),
 		freshCount: fresh.length,
 		still: [...is.keys()].filter((key) => was.has(key)).length,
+		fixVerify: fixVerify.diff(previous, report),
 	};
 }
 
