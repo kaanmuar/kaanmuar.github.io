@@ -21,6 +21,14 @@ function quotedHeaderValue(value) {
 	return String(value).replace(/\\/g, '\\\\').replace(/"/g, '\\"');
 }
 
+function quotedJsSingleQuoted(value) {
+	return String(value)
+		.replace(/\\/g, '\\\\')
+		.replace(/'/g, "\\'")
+		.replace(/\r/g, '\\r')
+		.replace(/\n/g, '\\n');
+}
+
 function hasNextStyleMiddleware(technologies) {
 	const names = (technologies || []).map((item) => String(item.name || '').toLowerCase());
 	return names.some((name) => /next(\.js)?/.test(name) || name.includes('nuxt'));
@@ -160,7 +168,7 @@ function hstsAfterText(fixkit, target) {
 			'export function middleware(request: NextRequest) {\n' +
 			'  const response = NextResponse.next();\n' +
 			"  response.headers.set('Strict-Transport-Security', '" +
-			value.replace(/'/g, "\\'") +
+			quotedJsSingleQuoted(value) +
 			"');\n" +
 			'  return response;\n' +
 			'}\n'

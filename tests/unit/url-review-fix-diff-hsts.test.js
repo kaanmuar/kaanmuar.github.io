@@ -30,3 +30,11 @@ test('buildHstsFixDiff never labels server-derived hosting as certain', () => {
 	assert.equal(built.target.confidence, 'low');
 	assert.doesNotMatch(built.confidenceNote, /certain|verified repo/i);
 });
+
+test('middleware.ts HSTS snippet escapes backslashes and quotes (#4870 CodeQL)', () => {
+	const fixkit = {
+		headers: [{ name: 'Strict-Transport-Security', value: "max-age=1; o'b\\trail", missing: true }],
+	};
+	const text = hsts.hstsAfterText(fixkit, { path: 'middleware.ts' });
+	assert.match(text, /o\\'b\\\\trail/);
+});
