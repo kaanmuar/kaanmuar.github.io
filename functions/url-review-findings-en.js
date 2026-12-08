@@ -1009,6 +1009,22 @@ const EN = {
 	'sec-tls-pq.unknown.title': 'Post-quantum key exchange was not checked on this run',
 	'sec-tls-pq.unknown.evidence':
 		'This reviewer\'s OpenSSL {openssl} cannot offer X25519MLKEM768. A classical key-exchange group does not mean the server lacks post-quantum support; we simply could not ask.',
+	'sec-tls-ocsp.pass.title': 'The server staples an OCSP response',
+	'sec-tls-ocsp.title': 'The server does not staple an OCSP response',
+	'sec-tls-ocsp.evidence':
+		'The certificate names an OCSP responder ({responder}), and a handshake that asked for a stapled response got none. Clients that check revocation must contact that responder themselves, which is slower and tells the authority which site they visit.',
+	'sec-tls-ocsp.fix':
+		'Turn on OCSP stapling: ssl_stapling on; and ssl_stapling_verify on; in nginx, SSLUseStapling on in Apache, or a CDN that staples.',
+	'sec-tls-ipv6.pass.title': 'IPv6 ({address}) negotiates {protocol}, the same as IPv4',
+	'sec-tls-ipv6.mismatch.title': 'IPv6 and IPv4 negotiate different TLS versions',
+	'sec-tls-ipv6.mismatch.evidence':
+		'The IPv4 address negotiated {v4}, but the IPv6 address {address} negotiated {v6}. Visitors on IPv6 get a different TLS setup, which usually means a second server or load balancer configured separately.',
+	'sec-tls-ipv6.mismatch.fix':
+		'Give the IPv6 address the same TLS configuration as IPv4 (minimum version, ciphers, certificate), or remove the AAAA record if IPv6 is not served.',
+	'sec-tls-ipv6.down.title': 'The AAAA record points at an IPv6 address that refuses TLS',
+	'sec-tls-ipv6.down.evidence':
+		'{address} is published in DNS, but a TLS handshake to it failed ({code}). Visitors on IPv6 may wait for a timeout before falling back to IPv4.',
+	'sec-tls-ipv6.down.fix': 'Make the server listen on IPv6 port 443, or remove the AAAA record until it does.',
 	'sec-hsts-preload.pass.title': 'HSTS is ready for the browser preload list',
 	'sec-hsts-preload.title': 'HSTS asks for preload but does not qualify',
 	'sec-hsts-preload.evidence': 'The header says preload but lacks {list}, so hstspreload.org would refuse it.',

@@ -6,6 +6,13 @@
    - One handshake pinned to TLS 1.0 and one pinned to TLS 1.1 tell whether the server still accepts them. That is
      three handshakes per host at most, all to the one public address the host name resolved to (url-review-ip.js
      refuses private and reserved ones), each capped at HANDSHAKE_MS.
+   - The browser-like handshake also sets requestOCSP, so Node emits 'OCSPResponse' with the stapled response, or null
+     when the server stapled nothing; the leaf certificate's Authority Information Access says whether it names an
+     OCSP responder at all. A staple is only expected from a certificate that has one (#4812). Must-Staple is not
+     exposed by Node, so it is not read.
+   - When the host also has AAAA records, one more handshake goes to the first public IPv6 address and its protocol
+     is compared with the IPv4 one (#4812). A runner without IPv6 egress cannot tell a dead address from its own
+     missing route, so only a refusal or a failed handshake counts as unreachable; the rest is "unknown".
    - On an OpenSSL older than 3.5, a TLS 1.3 server also gets one raw ClientHello (url-review-tls-pq-wire.js) that
      lists X25519MLKEM768 first with only an X25519 key share; the reply to it is read and the socket destroyed, so
      it is a fourth connection but never a fourth handshake (#4803).
@@ -39,6 +46,9 @@ const PROTOCOL_NAME = {
 	'TLSv1.2': 'TLS 1.2',
 	'TLSv1.3': 'TLS 1.3',
 };
+
+// An IPv6 address that answered by refusing the connection or the handshake. A missing route or silence is not one.
+const answeredNo = (code) => code === 'ECONNREFUSED' || code === 'ECONNRESET' || /^ERR_SSL_/.test(code || '');
 
 // This runner's OpenSSL would not send the hello at all, so the server was never asked.
 const CLIENT_REFUSED = new Set([
@@ -120,6 +130,27 @@ function legacyVerdict(result, version) {
 	return 'unknown';
 }
 
+/* The OCSP responder URL in the leaf certificate's Authority Information Access, '' when it names none or this
+   socket cannot show the certificate. */
+function ocspResponder(socket) {
+	try {
+		const cert = typeof socket.getPeerCertificate === 'function' ? socket.getPeerCertificate() : null;
+		const uri = cert && cert.infoAccess && cert.infoAccess['OCSP - URI'];
+		const first = Array.isArray(uri) ? uri[0] : uri;
+		return typeof first === 'string' ? first.slice(0, 200) : '';
+	} catch (error) {
+		return '';
+	}
+}
+
+/* staple: true when the handshake carried an OCSP response, false when it carried none, undefined when Node never
+   said. responder: ocspResponder(). A missing staple only counts against a certificate that names a responder. */
+function ocspState(staple, responder) {
+	if (staple === undefined) return 'unknown';
+	if (staple) return 'stapled';
+	return responder ? 'missing' : 'unneeded';
+}
+
 function handshake(connect, options, ms) {
 	return new Promise((resolve) => {
 		let socket = null;
@@ -136,16 +167,24 @@ function handshake(connect, options, ms) {
 			resolve(value);
 		};
 		const timer = setTimeout(() => finish({ ok: false, code: 'TIMEOUT' }), ms);
+		// undefined until Node emits 'OCSPResponse' (only when requestOCSP is set), then the staple or null.
+		let staple;
 		try {
-			socket = connect(Object.assign({ port: 443, rejectUnauthorized: false }, options), () =>
+			socket = connect(Object.assign({ port: 443, rejectUnauthorized: false }, options), () => {
+				const responder = options.requestOCSP ? ocspResponder(socket) : '';
 				finish({
 					ok: true,
 					protocol: socket.getProtocol(),
 					cipher: socket.getCipher(),
 					eph: typeof socket.getEphemeralKeyInfo === 'function' ? socket.getEphemeralKeyInfo() : null,
 					alpn: socket.alpnProtocol || '',
-				})
-			);
+					ocsp: ocspState(staple, responder),
+					responder,
+				});
+			});
+			socket.on('OCSPResponse', (response) => {
+				staple = response && response.length ? true : false;
+			});
 			socket.on('error', (error) => finish({ ok: false, code: (error && error.code) || 'ERR' }));
 		} catch (error) {
 			finish({ ok: false, code: (error && error.code) || 'ERR' });
@@ -166,6 +205,30 @@ async function publicAddress(hostname, lookup) {
 	if (!rows || !rows.length) throw new Error('no address');
 	if (rows.some((row) => ipBlocked(row.address))) throw new Error('private address');
 	return (rows.find((row) => row.family === 4) || rows[0]).address;
+}
+
+/* The public IPv6 addresses the host publishes: AAAA rows from the same lookup the IPv4 address came from, plus a
+   dedicated AAAA query. { addresses, blocked } where blocked is true when any of them is private or reserved, in
+   which case none is dialled. Never throws; a host with no AAAA gives no addresses. */
+async function ipv6Addresses(hostname, lookup, resolve6) {
+	const host = String(hostname || '')
+		.toLowerCase()
+		.replace(/^\[|\]$/g, '')
+		.replace(/\.$/, '');
+	if (!host || net.isIP(host)) return { addresses: [], blocked: false };
+	const found = [];
+	try {
+		(await lookup(host)).forEach((row) => row && row.family === 6 && found.push(row.address));
+	} catch (error) {
+		/* the IPv4 side reports it */
+	}
+	try {
+		(await resolve6(host)).forEach((address) => typeof address === 'string' && found.push(address));
+	} catch (error) {
+		/* ENODATA and ENOTFOUND both mean no AAAA */
+	}
+	const addresses = Array.from(new Set(found.map((address) => address.toLowerCase())));
+	return { addresses, blocked: addresses.some((address) => ipBlocked(address)) };
 }
 
 // One DoH question as JSON. Null when the resolver did not answer.
@@ -204,13 +267,53 @@ async function readDnssec(zone, fetchImpl) {
 	return { zone: name, state: unchecked && unchecked.status === 0 ? 'broken' : 'skipped', keys: 0 };
 }
 
-/* hostname: the reviewed host. opts: { zone, halt, connect, rawConnect, lookup, fetch, versions } (the last five for
-   tests).
+/* One handshake to the first public IPv6 address, set against the IPv4 one in out.protocol. Writes out.ipv6:
+   state 'none' (no AAAA), 'blocked' (a private AAAA, never dialled), 'only' (the host has no IPv4, so the main
+   handshake already was IPv6), 'same' or 'mismatch' (reachable; same protocol as IPv4 or not), 'down' (the address
+   answered with a refusal or a failed handshake) and 'unknown' (no route from this runner, or no answer in time). */
+async function probeIpv6(out, ctx) {
+	if (net.isIP(String(ctx.hostname || ''))) return;
+	if (net.isIP(ctx.pinned) === 6) {
+		out.ipv6 = { state: 'only', address: ctx.pinned, protocol: out.protocol, ipv4: '', code: '' };
+		return;
+	}
+	const found = await ipv6Addresses(ctx.hostname, ctx.lookup, ctx.resolve6);
+	if (!found.addresses.length) {
+		out.ipv6 = { state: 'none', address: '', protocol: '', ipv4: out.protocol, code: '' };
+		return;
+	}
+	if (found.blocked) {
+		out.ipv6 = { state: 'blocked', address: '', protocol: '', ipv4: out.protocol, code: '' };
+		return;
+	}
+	const address = found.addresses[0];
+	const probe = await handshake(
+		ctx.connect,
+		Object.assign(
+			{ host: address, servername: ctx.servername, ALPNProtocols: ['h2', 'http/1.1'] },
+			ctx.offersPq ? { ecdhCurve: PQ_GROUPS } : {}
+		),
+		HANDSHAKE_MS
+	);
+	out.handshakes += 1;
+	const base = { address, protocol: '', ipv4: out.protocol, code: probe.code || '' };
+	if (probe.ok) {
+		const protocol = String(probe.protocol || '');
+		out.ipv6 = Object.assign(base, { state: protocol === out.protocol ? 'same' : 'mismatch', protocol });
+	} else
+		out.ipv6 = Object.assign(base, {
+			state: answeredNo(probe.code) && !CLIENT_REFUSED.has(probe.code) ? 'down' : 'unknown',
+		});
+}
+
+/* hostname: the reviewed host. opts: { zone, halt, connect, rawConnect, lookup, resolve6, fetch, versions } (the
+   last six for tests; without resolve6 an injected lookup is the only AAAA source, so a test never queries DNS).
    Returns the facts tlsGradeFindings reads; skipped names the step that stopped the TLS part, if any. */
 async function readTlsGrade(hostname, opts) {
 	const o = opts || {};
 	const connect = o.connect || tls.connect;
 	const lookup = o.lookup || ((host) => dns.lookup(host, { all: true, verbatim: true }));
+	const resolve6 = o.resolve6 || (o.lookup ? async () => [] : (host) => dns.resolve6(host));
 	const halt = typeof o.halt === 'function' ? o.halt : () => false;
 	const openssl = String((o.versions || process.versions).openssl || '');
 	const offersPq = opensslOffersMlkem(openssl);
@@ -222,6 +325,8 @@ async function readTlsGrade(hostname, opts) {
 		pq: { state: 'unknown', group: '' },
 		alpn: '',
 		legacy: { TLSv1: 'unknown', 'TLSv1.1': 'unknown' },
+		ocsp: { state: 'unknown', responder: '' },
+		ipv6: { state: 'skipped', address: '', protocol: '', ipv4: '', code: '' },
 		handshakes: 0,
 		skipped: '',
 		dnssec: { zone: o.zone || '', state: 'skipped', keys: 0 },
@@ -238,7 +343,7 @@ async function readTlsGrade(hostname, opts) {
 		const main = await handshake(
 			connect,
 			Object.assign(
-				{ host: pinned, servername, ALPNProtocols: ['h2', 'http/1.1'] },
+				{ host: pinned, servername, ALPNProtocols: ['h2', 'http/1.1'], requestOCSP: true },
 				offersPq ? { ecdhCurve: PQ_GROUPS } : {}
 			),
 			HANDSHAKE_MS
@@ -251,6 +356,7 @@ async function readTlsGrade(hostname, opts) {
 			out.weak = cipherWeakness(main.cipher);
 			out.pq = pqState(main.eph, openssl);
 			out.alpn = main.alpn;
+			out.ocsp = { state: main.ocsp || 'unknown', responder: main.responder || '' };
 			if (!offersPq && out.protocol === 'TLSv1.3' && !halt()) {
 				const wire = await probePqWire(o.rawConnect, { host: pinned, servername, ms: HANDSHAKE_MS });
 				out.handshakes += 1;
@@ -274,6 +380,7 @@ async function readTlsGrade(hostname, opts) {
 					out.legacy[version] = legacyVerdict(probe, version);
 				}
 			}
+			if (!halt()) await probeIpv6(out, { connect, lookup, resolve6, hostname, pinned, servername, offersPq });
 		}
 	} else if (pinned) out.skipped = 'halted';
 	out.dnssec = await dnssecJob;
@@ -379,6 +486,56 @@ function tlsGradeFindings(grade, headers, add) {
 			say('sec-tls-pq.unknown.evidence', { openssl: g.openssl || 'unknown' }),
 			''
 		);
+	const ocsp = g.ocsp || {};
+	if (ocsp.state === 'stapled') add('Security', 'pass', 'info', 'sec-tls-ocsp', say('sec-tls-ocsp.pass.title'), '', '');
+	else if (ocsp.state === 'missing')
+		add(
+			'Security',
+			'risk',
+			'low',
+			'sec-tls-ocsp',
+			say('sec-tls-ocsp.title'),
+			say('sec-tls-ocsp.evidence', { responder: ocsp.responder || 'unknown' }),
+			say('sec-tls-ocsp.fix'),
+			{ effort: 'minutes' }
+		);
+	const v6 = g.ipv6 || {};
+	if (v6.state === 'same')
+		add(
+			'Security',
+			'pass',
+			'info',
+			'sec-tls-ipv6',
+			say('sec-tls-ipv6.pass.title', { address: v6.address, protocol: protocolName(v6.protocol) }),
+			'',
+			''
+		);
+	else if (v6.state === 'mismatch')
+		add(
+			'Security',
+			'risk',
+			(RANK[v6.protocol] == null ? 4 : RANK[v6.protocol]) < RANK['TLSv1.2'] ? 'medium' : 'low',
+			'sec-tls-ipv6',
+			say('sec-tls-ipv6.mismatch.title'),
+			say('sec-tls-ipv6.mismatch.evidence', {
+				v4: protocolName(v6.ipv4),
+				address: v6.address,
+				v6: protocolName(v6.protocol),
+			}),
+			say('sec-tls-ipv6.mismatch.fix'),
+			{ effort: 'hours' }
+		);
+	else if (v6.state === 'down')
+		add(
+			'Security',
+			'risk',
+			'medium',
+			'sec-tls-ipv6',
+			say('sec-tls-ipv6.down.title'),
+			say('sec-tls-ipv6.down.evidence', { address: v6.address, code: v6.code || 'no answer' }),
+			say('sec-tls-ipv6.down.fix'),
+			{ effort: 'hours' }
+		);
 	const preload = hstsPreload(hdr.hsts);
 	if (preload && preload.ready)
 		add('Security', 'pass', 'info', 'sec-hsts-preload', say('sec-hsts-preload.pass.title'), '', '');
@@ -432,7 +589,8 @@ function tlsConfigSnippet(grade, hsts) {
 	const classic = !!(g.pq && g.pq.state === 'classic');
 	const preload = hstsPreload(hsts);
 	const wantPreload = !!(preload && preload.preload && !preload.ready);
-	if (!legacy && !oldProtocol && !weak && !classic && !wantPreload) return '';
+	const stapling = !!(g.ocsp && g.ocsp.state === 'missing');
+	if (!legacy && !oldProtocol && !weak && !classic && !wantPreload && !stapling) return '';
 	const lines = ['# nginx: put inside the server { listen 443 ssl; ... } block, test with nginx -t, then reload.'];
 	if (legacy || oldProtocol) lines.push('ssl_protocols TLSv1.2 TLSv1.3;');
 	if (weak || legacy || oldProtocol)
@@ -441,6 +599,7 @@ function tlsConfigSnippet(grade, hsts) {
 			'ssl_prefer_server_ciphers off;'
 		);
 	if (classic) lines.push('# Needs OpenSSL 3.5 or later.', 'ssl_ecdh_curve X25519MLKEM768:X25519:prime256v1;');
+	if (stapling) lines.push('ssl_stapling on;', 'ssl_stapling_verify on;', 'resolver 1.1.1.1;');
 	if (wantPreload)
 		lines.push('add_header Strict-Transport-Security "max-age=31536000; includeSubDomains; preload" always;');
 	lines.push('', '# Behind a CDN, set the same in its dashboard: minimum TLS version 1.2, TLS 1.3 on.');
@@ -456,8 +615,11 @@ module.exports = {
 	hstsPreload,
 	altSvcH3,
 	legacyVerdict,
+	ocspState,
+	ocspResponder,
 	handshake,
 	publicAddress,
+	ipv6Addresses,
 	readDnssec,
 	readTlsGrade,
 	tlsGradeFindings,

@@ -37,10 +37,17 @@ function fakeConnect(answer) {
 		socket.getCipher = () => reply.cipher;
 		socket.getEphemeralKeyInfo = () => reply.eph || {};
 		socket.alpnProtocol = reply.alpn || false;
+		socket.getPeerCertificate = () => ({
+			infoAccess: reply.responder ? { 'OCSP - URI': [reply.responder] } : undefined,
+		});
 		setImmediate(() => {
 			if (reply.hang) return;
 			if (reply.error) socket.emit('error', Object.assign(new Error(reply.error), { code: reply.error }));
-			else onSecure();
+			else {
+				// Node emits 'OCSPResponse' before the secure callback, only for a client that set requestOCSP.
+				if (options.requestOCSP && reply.staple !== undefined) socket.emit('OCSPResponse', reply.staple);
+				onSecure();
+			}
 		});
 		return socket;
 	};
@@ -520,9 +527,9 @@ test.describe('findings, fix kit and trust grade (#1124)', () => {
 
 	test('every new line reads in all six languages with the same slots', () => {
 		const ids = Object.keys(EN).filter((id) =>
-			/^sec-(tls-(protocol|legacy|cipher|pq)|hsts-preload|dnssec)[.]/.test(id)
+			/^sec-(tls-(protocol|legacy|cipher|pq|ocsp|ipv6)|hsts-preload|dnssec)[.]/.test(id)
 		);
-		assert.equal(ids.length, 40);
+		assert.equal(ids.length, 51);
 		const slots = (text) => (String(text).match(/\{\w+\}/g) || []).sort().join(',');
 		const old = Object.assign({}, base, {
 			protocol: 'TLSv1.1',
@@ -530,9 +537,16 @@ test.describe('findings, fix kit and trust grade (#1124)', () => {
 			pq: { state: 'classic', group: 'X25519' },
 			legacy: { TLSv1: 'accepted', 'TLSv1.1': 'accepted' },
 			dnssec: { zone: 'example.com', state: 'unsigned' },
+			ocsp: { state: 'missing', responder: 'http://ocsp.example.test' },
+			ipv6: { state: 'mismatch', address: '2606:4700::1', protocol: 'TLSv1.1', ipv4: 'TLSv1.3', code: '' },
+		});
+		const down = Object.assign({}, base, { ipv6: { state: 'down', address: '2606:4700::1', code: 'ECONNREFUSED' } });
+		const good = Object.assign({}, base, {
+			ocsp: { state: 'stapled', responder: 'http://ocsp.example.test' },
+			ipv6: { state: 'same', address: '2606:4700::1', protocol: 'TLSv1.3' },
 		});
 		const messages = collect(old, { hsts: 'max-age=1; preload' })
-			.concat(collect(base, {}))
+			.concat(collect(base, {}), collect(down, {}), collect(good, {}))
 			.flatMap((row) => [row.title, row.evidence, row.fix])
 			.filter((value) => value && typeof value === 'object');
 		for (const lang of ['es', 'pt', 'de', 'fr', 'it']) {
@@ -576,5 +590,251 @@ test.describe('findings, fix kit and trust grade (#1124)', () => {
 		assert.ok(!without.findings.some((item) => /^sec-(tls-(protocol|legacy|cipher|pq)|dnssec)$/.test(item.key)));
 		assert.doesNotMatch(without.fixkit.tlsConfig, /ssl_protocols/);
 		assert.match(without.fixkit.tlsConfig, /includeSubDomains; preload" always;/);
+	});
+});
+
+test.describe('OCSP stapling and IPv6 reachability (#4812)', () => {
+	const V6 = '2606:4700:4700::1111';
+	const BOTH = async () => [
+		{ address: '93.184.216.34', family: 4 },
+		{ address: V6, family: 6 },
+	];
+	const run = (answer, opts) => {
+		const fake = fakeConnect(answer);
+		const promise = grade.readTlsGrade(
+			'shop.example.com',
+			Object.assign({ connect: fake.connect, lookup: PUBLIC, versions: NEW_SSL }, opts)
+		);
+		return promise.then((out) => ({ out, fake }));
+	};
+	const tls13 = (extra) => (options) =>
+		options.maxVersion
+			? { error: 'ERR_SSL_TLSV1_ALERT_PROTOCOL_VERSION' }
+			: Object.assign({ protocol: 'TLSv1.3', cipher: TLS13, eph: { name: 'X25519' }, alpn: 'h2' }, extra);
+	const collect = (g) => {
+		const rows = [];
+		grade.tlsGradeFindings(g, {}, (area, verdict, severity, key, title, evidence, fix) =>
+			rows.push({ verdict, severity, key, title, evidence, fix })
+		);
+		return rows;
+	};
+
+	test('only the browser-like handshake asks for a stapled OCSP response', async () => {
+		const { fake } = await run(tls13());
+		assert.equal(fake.calls[0].requestOCSP, true);
+		fake.calls.slice(1).forEach((call) => assert.equal(call.requestOCSP, undefined));
+	});
+
+	test('a staple is stapled; none from a certificate with a responder is missing; none without one is not needed', async () => {
+		const stapled = await run(tls13({ staple: Buffer.from('der'), responder: 'http://ocsp.example.test' }));
+		assert.deepEqual(stapled.out.ocsp, { state: 'stapled', responder: 'http://ocsp.example.test' });
+		const missing = await run(tls13({ staple: null, responder: 'http://ocsp.example.test' }));
+		assert.deepEqual(missing.out.ocsp, { state: 'missing', responder: 'http://ocsp.example.test' });
+		const unneeded = await run(tls13({ staple: null }));
+		assert.deepEqual(unneeded.out.ocsp, { state: 'unneeded', responder: '' });
+		const silent = await run(tls13({ responder: 'http://ocsp.example.test' }));
+		assert.equal(silent.out.ocsp.state, 'unknown', 'Node never reported, so nothing is claimed');
+		assert.equal(grade.ocspState(true, ''), 'stapled');
+		assert.equal(grade.ocspState(undefined, 'http://x'), 'unknown');
+		assert.equal(grade.ocspResponder({}), '', 'a socket that cannot show the certificate names no responder');
+		assert.equal(
+			grade.ocspResponder({ getPeerCertificate: () => ({ infoAccess: { 'OCSP - URI': 'http://a' } }) }),
+			'http://a'
+		);
+		assert.equal(
+			grade.ocspResponder({
+				getPeerCertificate: () => {
+					throw new Error('closed');
+				},
+			}),
+			''
+		);
+	});
+
+	test('OCSP findings: pass when stapled, a low risk with a fix when missing, silent otherwise', () => {
+		const stapled = collect({ ocsp: { state: 'stapled' } });
+		assert.deepEqual(
+			stapled.map((row) => [row.key, row.verdict, row.severity]),
+			[['sec-tls-ocsp', 'pass', 'info']]
+		);
+		const [row] = collect({ ocsp: { state: 'missing', responder: 'http://ocsp.example.test' } });
+		assert.deepEqual([row.key, row.verdict, row.severity], ['sec-tls-ocsp', 'risk', 'low']);
+		assert.match(english(row.evidence), /names an OCSP responder \(http:\/\/ocsp\.example\.test\)/);
+		assert.match(english(row.fix), /ssl_stapling on;/);
+		assert.deepEqual(collect({ ocsp: { state: 'unneeded' } }), []);
+		assert.deepEqual(collect({ ocsp: { state: 'unknown' } }), []);
+		const kit = grade.tlsConfigSnippet({ ocsp: { state: 'missing' } }, '');
+		assert.match(kit, /^ssl_stapling on;$/m);
+		assert.match(kit, /^ssl_stapling_verify on;$/m);
+		assert.equal(grade.tlsConfigSnippet({ ocsp: { state: 'stapled' } }, ''), '');
+	});
+
+	test('a host without AAAA is not probed over IPv6 and adds no finding', async () => {
+		const { out, fake } = await run(tls13());
+		assert.equal(out.ipv6.state, 'none');
+		assert.equal(fake.calls.length, 3);
+		assert.equal(out.handshakes, 3);
+		assert.deepEqual(
+			collect(out).filter((row) => row.key === 'sec-tls-ipv6'),
+			[]
+		);
+	});
+
+	test('AAAA from the lookup is dialled with the same hello, and the same protocol is a pass', async () => {
+		const { out, fake } = await run(tls13(), { lookup: BOTH });
+		assert.equal(fake.calls.length, 4);
+		assert.equal(fake.calls[3].host, V6);
+		assert.equal(fake.calls[3].servername, 'shop.example.com');
+		assert.deepEqual(fake.calls[3].ALPNProtocols, ['h2', 'http/1.1']);
+		assert.equal(fake.calls[3].requestOCSP, undefined);
+		assert.equal(fake.calls[0].host, '93.184.216.34', 'the main handshake stays on IPv4');
+		assert.equal(out.handshakes, 4);
+		assert.deepEqual(out.ipv6, { state: 'same', address: V6, protocol: 'TLSv1.3', ipv4: 'TLSv1.3', code: '' });
+		const [row] = collect(out).filter((item) => item.key === 'sec-tls-ipv6');
+		assert.equal(row.verdict, 'pass');
+		assert.equal(english(row.title), 'IPv6 (' + V6 + ') negotiates TLS 1.3, the same as IPv4');
+	});
+
+	test('the AAAA query is used when the lookup returned only IPv4 rows', async () => {
+		const asked = [];
+		const { out } = await run(tls13(), {
+			resolve6: async (host) => {
+				asked.push(host);
+				return [V6.toUpperCase(), V6];
+			},
+		});
+		assert.deepEqual(asked, ['shop.example.com']);
+		assert.equal(out.ipv6.state, 'same');
+		assert.equal(out.ipv6.address, V6.toLowerCase(), 'duplicates and case collapse to one address');
+		const none = await run(tls13(), {
+			resolve6: async () => {
+				throw Object.assign(new Error('queryAaaa ENODATA'), { code: 'ENODATA' });
+			},
+		});
+		assert.equal(none.out.ipv6.state, 'none');
+	});
+
+	test('a different protocol over IPv6 is a mismatch, medium when IPv6 is below TLS 1.2', async () => {
+		const answer = (options) =>
+			options.maxVersion
+				? { error: 'ERR_SSL_TLSV1_ALERT_PROTOCOL_VERSION' }
+				: options.host === V6
+					? { protocol: 'TLSv1.2', cipher: ECDHE_GCM }
+					: tls13()(options);
+		const { out } = await run(answer, { lookup: BOTH });
+		assert.deepEqual(out.ipv6, { state: 'mismatch', address: V6, protocol: 'TLSv1.2', ipv4: 'TLSv1.3', code: '' });
+		const [row] = collect(out).filter((item) => item.key === 'sec-tls-ipv6');
+		assert.deepEqual([row.verdict, row.severity], ['risk', 'low']);
+		assert.equal(
+			english(row.evidence),
+			'The IPv4 address negotiated TLS 1.3, but the IPv6 address ' +
+				V6 +
+				' negotiated TLS 1.2. Visitors on IPv6 get a different TLS setup, which usually means a second server or load balancer configured separately.'
+		);
+		const [old] = collect({ ipv6: { state: 'mismatch', address: V6, protocol: 'TLSv1', ipv4: 'TLSv1.3' } });
+		assert.equal(old.severity, 'medium');
+	});
+
+	test('a refusal on IPv6 is down; no route or silence is unknown, never a finding', async () => {
+		const failing = (code) => (options) => (options.host === V6 ? { error: code } : tls13()(options));
+		const refused = await run(failing('ECONNREFUSED'), { lookup: BOTH });
+		assert.equal(refused.out.ipv6.state, 'down');
+		assert.equal(refused.out.ipv6.code, 'ECONNREFUSED');
+		const [row] = collect(refused.out).filter((item) => item.key === 'sec-tls-ipv6');
+		assert.deepEqual([row.verdict, row.severity], ['risk', 'medium']);
+		assert.match(english(row.evidence), /failed \(ECONNREFUSED\)/);
+		assert.equal((await run(failing('ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR'), { lookup: BOTH })).out.ipv6.state, 'down');
+		for (const code of [
+			'ENETUNREACH',
+			'EHOSTUNREACH',
+			'EADDRNOTAVAIL',
+			'ETIMEDOUT',
+			'ERR_SSL_NO_PROTOCOLS_AVAILABLE',
+		]) {
+			const { out } = await run(failing(code), { lookup: BOTH });
+			assert.equal(out.ipv6.state, 'unknown', code);
+			assert.deepEqual(
+				collect(out).filter((item) => item.key === 'sec-tls-ipv6'),
+				[],
+				code
+			);
+		}
+		const hung = await run((options) => (options.host === V6 ? { error: 'TIMEOUT' } : tls13()(options)), {
+			lookup: BOTH,
+		});
+		assert.equal(hung.out.ipv6.state, 'unknown');
+	});
+
+	test('a private AAAA is never dialled', async () => {
+		const lookup = async () => [{ address: '93.184.216.34', family: 4 }];
+		const { out, fake } = await run(tls13(), { lookup, resolve6: async () => ['fd00::1'] });
+		assert.equal(out.ipv6.state, 'blocked');
+		assert.equal(fake.calls.length, 3);
+		assert.ok(fake.calls.every((call) => call.host === '93.184.216.34'));
+		assert.deepEqual(
+			collect(out).filter((row) => row.key === 'sec-tls-ipv6'),
+			[]
+		);
+	});
+
+	test('an IPv6-only host is reported as such with no second handshake, and an IP literal is not resolved', async () => {
+		const v6only = await run(tls13(), { lookup: async () => [{ address: V6, family: 6 }] });
+		assert.equal(v6only.out.ipv6.state, 'only');
+		assert.equal(v6only.fake.calls.length, 3);
+		assert.deepEqual(
+			collect(v6only.out).filter((row) => row.key === 'sec-tls-ipv6'),
+			[]
+		);
+		const fake = fakeConnect(tls13());
+		const literal = await grade.readTlsGrade('93.184.216.34', {
+			connect: fake.connect,
+			lookup: async () => {
+				throw new Error('literals are not looked up');
+			},
+			versions: NEW_SSL,
+		});
+		assert.equal(literal.ipv6.state, 'skipped');
+		assert.equal(fake.calls.length, 3);
+	});
+
+	test('a halted review, or a dead IPv4 handshake, skips the IPv6 probe', async () => {
+		let polls = 0;
+		const { out, fake } = await run(tls13(), { lookup: BOTH, halt: () => ++polls > 3 });
+		assert.equal(out.ipv6.state, 'skipped');
+		assert.equal(fake.calls.length, 3);
+		const dead = await run(() => ({ error: 'ECONNREFUSED' }), { lookup: BOTH });
+		assert.equal(dead.out.skipped, 'handshake');
+		assert.equal(dead.out.ipv6.state, 'skipped');
+		assert.equal(dead.fake.calls.length, 1);
+	});
+
+	test('analyze turns extras.tlsGrade OCSP and IPv6 facts into Security findings', () => {
+		const url = 'https://shop.example.com/';
+		const html =
+			'<!doctype html><html lang="en"><head><title>Shop</title></head><body><main><h1>Shop</h1></main></body></html>';
+		const page = {
+			url,
+			path: '/',
+			status: 200,
+			ms: 120,
+			depth: 0,
+			inspect: core.analyzeHtml(html, { 'content-type': 'text/html' }, url),
+		};
+		const tlsGrade = {
+			openssl: '3.5.1',
+			protocol: 'TLSv1.3',
+			cipher: 'TLS_AES_128_GCM_SHA256',
+			weak: null,
+			pq: { state: 'hybrid', group: 'X25519MLKEM768' },
+			alpn: 'h2',
+			legacy: { TLSv1: 'refused', 'TLSv1.1': 'refused' },
+			ocsp: { state: 'missing', responder: 'http://ocsp.example.test' },
+			ipv6: { state: 'down', address: V6, code: 'ECONNREFUSED' },
+			dnssec: { zone: 'example.com', state: 'signed', keys: 2 },
+		};
+		const result = insights.analyze({ pages: [page], extras: { tlsGrade } });
+		assert.equal(result.findings.find((item) => item.key === 'sec-tls-ocsp').verdict, 'risk');
+		assert.equal(result.findings.find((item) => item.key === 'sec-tls-ipv6').verdict, 'risk');
+		assert.match(result.fixkit.tlsConfig, /ssl_stapling on;/);
 	});
 });

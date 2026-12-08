@@ -23,6 +23,11 @@ const CHANGES = [
 		eg: 'Owner-proven sites get deeper security probes; everyone gets TLS, leaked-key, subdomain and control-map checks.',
 		items: [
 			{
+				face: 'tls',
+				t: 'OCSP stapling and IPv6 in the TLS check',
+				d: 'A review now says whether the certificate came with an OCSP staple when the server advertises a responder, and whether an IPv6 address for the host answers with the same TLS version as IPv4 when the runner can reach it.',
+			},
+			{
 				face: 'login',
 				t: 'Pay first, then sign in for the full report',
 				d: 'On a soft preview, Unlock full report for US$29 opens Starter checkout before terms or Google sign-in. After payment, the same run continues into the full crawl so agencies can buy before they log in.',
