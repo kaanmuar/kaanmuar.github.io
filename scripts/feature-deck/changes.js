@@ -25,6 +25,11 @@ const CHANGES = [
 				t: 'Executive or technical evidence PDF',
 				d: 'When you download attack-source evidence, choose a short executive summary for leadership or the full technical pack auditors expect. The control-framework view stays the same.',
 			},
+			{
+				face: 'bulk',
+				t: 'Bigger bulk queue for agency accounts',
+				d: 'Watch-pilot and Team or Pro accounts can paste up to fifteen https addresses per bulk review, with a clearer done count on each row. When the batch finishes, Team and Pro accounts can download a multi-site CSV from the same finished reports.',
+			},
 		],
 	},
 	{

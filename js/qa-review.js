@@ -4190,11 +4190,11 @@
 			if (window.ReviewAuth) ReviewAuth.focus();
 			return;
 		}
-		const parsed = bc.parseList(bc.listText(), { leadUrl: bc.leadUrl() });
+		const parsed = bc.parseList(bc.listText(), { leadUrl: bc.leadUrl(), max: bc.batchMax() });
 		if (parsed.error) {
 			const msg =
 				(parsed.problems || []).map(bc.problemText).join(' ') ||
-				batchCopy(parsed.code || 'fixList', { max: bc.BATCH_MAX });
+				batchCopy(parsed.code || 'fixList', { max: bc.batchMax() });
 			setStatus(msg, true);
 			document.getElementById('batch-error').textContent = msg;
 			return;
@@ -4273,6 +4273,8 @@
 				name: document.getElementById('name').value,
 			});
 			batch = started.batch;
+			if (bc.setLimits)
+				bc.setLimits({ batchMax: started.batchMax || batch.batchMax, agency: started.agency });
 		} catch (error) {
 			const body = error.body || {};
 			activeRun = '';
@@ -4507,6 +4509,36 @@
 		} catch (error) {
 			setStatus(error.message || batchCopy('fixList'), true);
 		}
+	}
+
+	async function downloadBatchAgencyRollup() {
+		const panel = document.getElementById('batch-panel');
+		const id =
+			(location.search.match(/[?&]batch=([A-Za-z0-9]+)/) || [])[1] ||
+			(window.QAReviewBatch && QAReviewBatch.rememberedId());
+		if (!id) return;
+		setStatus(batchCopy('agencyRollupBusy'), false);
+		try {
+			const batch = await batchPost('/account/batch/open', { id });
+			const reportIds = batch.doneIds || [];
+			const hosts =
+				batch.doneHosts ||
+				(batch.rows || []).filter((row) => row.state === 'done').map((row) => row.host);
+			if (!reportIds.length) return;
+			const body = await batchPost('/account/agency/rollup', {
+				scope: 'batch',
+				format: 'csv',
+				reportIds,
+				hosts,
+			});
+			const csv = body.csv || '';
+			const name = body.csvFilename || 'qa-lab-multi-site-summary.csv';
+			triggerDownload(new Blob([csv], { type: 'text/csv;charset=utf-8' }), name);
+			setStatus(batchCopy('agencyRollupHint'), false);
+		} catch (error) {
+			setStatus(error.message || batchCopy('agencyRollupHint'), true);
+		}
+		if (panel) panel.hidden = false;
 	}
 
 	async function saveBatchComparison() {
@@ -9015,10 +9047,18 @@
 							pass: body.pass && body.pass.plan ? body.pass : null,
 							lastPlan: body.lastPlan || '',
 							plans: Array.isArray(body.plans) ? body.plans : [],
+							batchMax: Number(body.batchMax) || 6,
+							agency: body.agency === true,
 						}
 					: null;
 			if (res.ok && body.softLeft != null) softLeft = Number(body.softLeft);
 			if (res.ok && body.softCap != null) softCap = Number(body.softCap);
+			if (res.ok && window.QAReviewBatch && QAReviewBatch.setLimits) {
+				QAReviewBatch.setLimits({
+					batchMax: Number(body.batchMax) || 6,
+					agency: body.agency === true,
+				});
+			}
 		} catch (error) {
 			standing = null;
 		}
@@ -10823,6 +10863,8 @@
 			});
 		const batchCompare = document.getElementById('batch-save-compare');
 		if (batchCompare) batchCompare.addEventListener('click', saveBatchComparison);
+		const batchRollup = document.getElementById('batch-agency-rollup');
+		if (batchRollup) batchRollup.addEventListener('click', downloadBatchAgencyRollup);
 	}
 	const batchParam = new URLSearchParams(location.search).get('batch');
 	if (batchParam) {

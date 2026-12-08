@@ -1869,13 +1869,16 @@
                         <p class="field-error" id="batch-error"></p>
                         <div id="batch-panel" hidden>
                             <h3 id="batch-panel-title" data-batch-copy="panelTitle">Bulk review</h3>
+                            <p id="batch-panel-progress" class="muted small" aria-live="polite"></p>
                             <p id="batch-panel-status" role="status"></p>
                             <ol id="batch-panel-rows"></ol>
                             <div id="batch-panel-actions">
                                 <button class="btn btn-ghost" id="batch-stop" type="button" hidden data-batch-copy="stop">Stop batch</button>
                                 <button class="btn btn-ghost" id="batch-save-compare" type="button" hidden data-batch-copy="saveCompare">Save comparison</button>
+                                <button class="btn btn-ghost" id="batch-agency-rollup" type="button" hidden data-batch-copy="agencyRollup">Multi-site summary</button>
                             </div>
                             <p class="muted" data-batch-copy="saveCompareHint">Save the finished reports side by side.</p>
+                            <p class="muted" id="batch-agency-rollup-hint" hidden data-batch-copy="agencyRollupHint">Download a CSV summary of the finished reports for your clients.</p>
                         </div>
                     </div>
                 </div>
