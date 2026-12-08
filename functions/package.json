@@ -8,7 +8,7 @@
 	"dependencies": {
 		"@resvg/resvg-js": "^2.6.2",
 		"@sendgrid/mail": "^8.1.6",
-		"@sparticuz/chromium": "^153.0.0",
+		"@sparticuz/chromium": "^158.0.0",
 		"axe-core": "^4.14.1",
 		"css-select": "^7.0.0",
 		"firebase-admin": "^14.5.1",
