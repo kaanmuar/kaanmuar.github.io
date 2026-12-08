@@ -2717,6 +2717,9 @@ const WATCH_ALERT = {
 		drop: 'The overall score fell from {before} to {now}.',
 		area: '{area} fell from {before} to {now}.',
 		fresh: '{n} new failing or risky finding(s): {titles}',
+		key: '{label}: {title}',
+		payment: 'The third-party scripts on your payment pages changed since the last check. Compare them with your script list.',
+		groups: { secrets: 'New secret exposed', takeover: 'Subdomain takeover risk', tls: 'TLS regression' },
 		button: 'Open your account',
 		once: 'You get this mail only when something gets worse. Turn the watch off from your account.',
 	},
@@ -2727,6 +2730,9 @@ const WATCH_ALERT = {
 		drop: 'La puntuación general bajó de {before} a {now}.',
 		area: '{area} bajó de {before} a {now}.',
 		fresh: '{n} hallazgo(s) nuevo(s) en fallo o riesgo: {titles}',
+		key: '{label}: {title}',
+		payment: 'Los scripts de terceros de tus páginas de pago cambiaron desde la última revisión. Compáralos con tu lista de scripts.',
+		groups: { secrets: 'Nuevo secreto expuesto', takeover: 'Riesgo de toma de subdominio', tls: 'Regresión de TLS' },
 		button: 'Abrir tu cuenta',
 		once: 'Recibes este correo solo cuando algo empeora. Apaga la vigilancia desde tu cuenta.',
 	},
@@ -2737,6 +2743,9 @@ const WATCH_ALERT = {
 		drop: 'A pontuação geral caiu de {before} para {now}.',
 		area: '{area} caiu de {before} para {now}.',
 		fresh: '{n} novo(s) achado(s) em falha ou risco: {titles}',
+		key: '{label}: {title}',
+		payment: 'Os scripts de terceiros das suas páginas de pagamento mudaram desde a última verificação. Compare-os com a sua lista de scripts.',
+		groups: { secrets: 'Novo segredo exposto', takeover: 'Risco de tomada de subdomínio', tls: 'Regressão de TLS' },
 		button: 'Abrir sua conta',
 		once: 'Você recebe este e-mail só quando algo piora. Desligue a vigilância na sua conta.',
 	},
@@ -2747,6 +2756,9 @@ const WATCH_ALERT = {
 		drop: 'Die Gesamtpunktzahl sank von {before} auf {now}.',
 		area: '{area} sank von {before} auf {now}.',
 		fresh: '{n} neue(r) Befund(e) mit Fehler oder Risiko: {titles}',
+		key: '{label}: {title}',
+		payment: 'Die Skripte von Dritten auf Ihren Zahlungsseiten haben sich seit der letzten Prüfung geändert. Vergleichen Sie sie mit Ihrer Skriptliste.',
+		groups: { secrets: 'Neues Geheimnis offengelegt', takeover: 'Risiko der Subdomain-Übernahme', tls: 'TLS-Rückschritt' },
 		button: 'Ihr Konto öffnen',
 		once: 'Sie erhalten diese Mail nur, wenn etwas schlechter wird. Schalten Sie die Überwachung in Ihrem Konto aus.',
 	},
@@ -2757,6 +2769,9 @@ const WATCH_ALERT = {
 		drop: 'Le score global est passé de {before} à {now}.',
 		area: '{area} est passé de {before} à {now}.',
 		fresh: '{n} nouveau(x) constat(s) en échec ou à risque : {titles}',
+		key: '{label} : {title}',
+		payment: 'Les scripts tiers de vos pages de paiement ont changé depuis la dernière vérification. Comparez-les à votre liste de scripts.',
+		groups: { secrets: 'Nouveau secret exposé', takeover: 'Risque de prise de contrôle de sous-domaine', tls: 'Régression TLS' },
 		button: 'Ouvrir votre compte',
 		once: 'Vous ne recevez ce mail que lorsque quelque chose se dégrade. Désactivez la surveillance depuis votre compte.',
 	},
@@ -2767,6 +2782,9 @@ const WATCH_ALERT = {
 		drop: 'Il punteggio complessivo è sceso da {before} a {now}.',
 		area: '{area} è sceso da {before} a {now}.',
 		fresh: '{n} nuovo/i risultato/i in errore o a rischio: {titles}',
+		key: '{label}: {title}',
+		payment: 'Gli script di terze parti delle tue pagine di pagamento sono cambiati dall’ultimo controllo. Confrontali con il tuo elenco di script.',
+		groups: { secrets: 'Nuovo segreto esposto', takeover: 'Rischio di takeover del sottodominio', tls: 'Regressione TLS' },
 		button: 'Apri il tuo account',
 		once: 'Ricevi questa email solo quando qualcosa peggiora. Disattiva il monitoraggio dal tuo account.',
 	},
@@ -2875,6 +2893,9 @@ function watchAlertMail(record, options) {
 		if (reason.code === 'drop') return fill(t.drop, { before: reason.before, now: reason.now });
 		if (reason.code === 'area')
 			return fill(t.area, { area: reason.area, before: reason.before, now: reason.now });
+		if (reason.code === 'key')
+			return fill(t.key, { label: t.groups[reason.group] || reason.group, title: reason.title });
+		if (reason.code === 'payment') return t.payment;
 		return fill(t.fresh, { n: reason.count, titles: (reason.titles || []).slice(0, 3).join('; ') });
 	});
 	const link = pageUrl(code, { report: record && record.id, utm_campaign: 'watch-alert' });
