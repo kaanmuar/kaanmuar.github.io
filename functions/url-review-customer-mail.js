@@ -2882,6 +2882,47 @@ function watchPilotActiveMail(options) {
 	};
 }
 
+/** Pilot expiry reminder, sent at T-7 (and optionally T-1) days (#4813). English only for now. */
+function watchPilotReminderMail(options) {
+	const o = options || {};
+	const left = Math.max(1, Number(o.daysLeft) || 7);
+	const until = String(o.expiresAt || '').slice(0, 10) || 'soon';
+	const account = pageUrl('en', { account: 'watch', utm_campaign: 'watch-pilot-reminder' });
+	const subject =
+		left <= 1 ? 'Your URL Review watch pilot ends tomorrow' : 'Your URL Review watch pilot ends in ' + left + ' days';
+	const lead =
+		'Your complimentary watch pilot ends on ' +
+		until +
+		'. After that you go back to the free limit of ' +
+		String(o.freeCap || 3) +
+		' watched sites; nothing is charged and nothing is deleted. Reply to this email if you want to talk about what comes next or share feedback.';
+	const text = [
+		subject,
+		'',
+		lead,
+		'',
+		'Manage watches: ' + account,
+		'',
+		footerText(COPY.en, 'QA-lab URL Review watch pilot', { stopUrl: o.stopUrl }),
+	].join('\n');
+	const inner =
+		fusion.band('QA-lab URL Review', esc(subject)) +
+		bodyCell('22px 28px 22px', true, 'font-family:Arial,Helvetica,sans-serif;') +
+		'<p style="margin:0 0 14px;font-size:16px;line-height:25px;color:' +
+		TEXT.body +
+		';">' +
+		esc(lead) +
+		'</p>' +
+		button(account, 'Manage watches', true) +
+		'</td></tr>';
+	return {
+		lang: 'en',
+		subject,
+		text,
+		html: shell('en', lead, inner, footerHtml(COPY.en, 'QA-lab URL Review watch pilot', { stopUrl: o.stopUrl })),
+	};
+}
+
 function watchAlertMail(record, options) {
 	const o = options || {};
 	const code = langOf(record && record.lang);
@@ -3295,6 +3336,7 @@ module.exports = {
 	watchAlertMail,
 	watchPilotOfferMail,
 	watchPilotActiveMail,
+	watchPilotReminderMail,
 	receiptMail,
 	stopPage,
 	pageUrl,

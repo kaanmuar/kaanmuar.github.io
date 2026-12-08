@@ -836,6 +836,12 @@ const PAGE = `<!DOCTYPE html>
       </div>
       <div id="free-list"></div>
     </section>
+    <section id="pilot-block">
+      <h2>Watch pilots</h2>
+      <p class="empty">Waitlist and 30-day pilots for bigger watch caps (#4802). Complimentary, no payment. Expiry reminders (T-7 and T-1) go out on the watch tick when watch mail is on.</p>
+      <div id="pilot-stats" class="stats"></div>
+      <div id="pilot-list"></div>
+    </section>
     <section>
       <h2>Owner proofs</h2>
       <p class="empty">Mark a site as verified for an account after a signed-in run with the owner's credentials worked. That account's reviews of the host then hold a short scripted conversation with the site's chatbot. Only who marked it, when, the host and the account email are kept, for a year. Never paste a password here. Sites the owner verified with a DNS record or a homepage tag are listed too, for 30 days.</p>
@@ -976,6 +982,10 @@ const PAGE = `<!DOCTYPE html>
     const offersEl = document.getElementById("offers");
     const notesEl = document.getElementById("notes");
     const freeListEl = document.getElementById("free-list");
+    const pilotStatsEl = document.getElementById("pilot-stats");
+    const pilotListEl = document.getElementById("pilot-list");
+    let pilotData = { rows: [], counts: {} };
+    let lastPilotAt = 0;
     const proofListEl = document.getElementById("proof-list");
     const rerunsEl = document.getElementById("reruns");
     const noticesEl = document.getElementById("owner-notices");
@@ -1282,6 +1292,42 @@ const PAGE = `<!DOCTYPE html>
       });
       if (!(data.freeRuns || []).length) freeListEl.appendChild(Object.assign(node("p", "No address has free runs."), { className: "empty" }));
     }
+    async function loadPilots() {
+      const body = await deskFetch("/desk/watch-pilot/data");
+      if (!body) return;
+      lastPilotAt = Date.now();
+      pilotData = body;
+      renderPilots();
+    }
+    function renderPilots() {
+      const counts = pilotData.counts || {};
+      pilotStatsEl.replaceChildren();
+      [["Active", counts.active || 0], ["Invited", counts.invited || 0], ["Waitlisted", counts.waitlisted || 0], ["Reminders due", pilotData.reminders || 0]].forEach((chip) => {
+        const el = document.createElement("span");
+        el.className = "stat";
+        el.appendChild(node("b", chip[1] + " "));
+        el.appendChild(document.createTextNode(chip[0]));
+        pilotStatsEl.appendChild(el);
+      });
+      pilotListEl.replaceChildren();
+      (pilotData.rows || []).forEach((item) => {
+        const block = document.createElement("div");
+        block.className = "alert";
+        block.appendChild(node("b", item.email));
+        const meta = document.createElement("div");
+        meta.className = "meta";
+        const parts = [item.status];
+        if (item.pilot) parts.push("cap " + text(item.cap), (item.cadenceAllow || "—") + " checks");
+        else if (item.requestedTier) parts.push("wants " + item.requestedTier + (item.requestedCap ? " (" + item.requestedCap + ")" : ""));
+        if (item.pilotExpiresAt) parts.push((item.pilot ? "expires " : "expired ") + when(item.pilotExpiresAt) + (item.daysLeft != null ? " (" + item.daysLeft + " d left)" : ""));
+        if (!item.pilot && item.createdAt) parts.push("joined " + when(item.createdAt));
+        if (item.note) parts.push(item.note);
+        meta.textContent = parts.filter(Boolean).join(" · ");
+        block.appendChild(meta);
+        pilotListEl.appendChild(block);
+      });
+      if (!(pilotData.rows || []).length) pilotListEl.appendChild(Object.assign(node("p", "Nobody is on the waitlist or in a pilot."), { className: "empty" }));
+    }
     function renderReruns() {
       rerunsEl.replaceChildren();
       const labels = { held: "Held for you", sent: "Sent", dropped: "Dropped", failed: "Failed again" };
@@ -1584,6 +1630,7 @@ const PAGE = `<!DOCTYPE html>
       if (!body) return;
       data = body;
       render();
+      if (!lastPilotAt || Date.now() - lastPilotAt > 30000) loadPilots();
       if (!lastThreatsAt || Date.now() - lastThreatsAt > 30000) loadThreats();
       if (!lastFixDiffAt || Date.now() - lastFixDiffAt > 30000) loadFixDiffPacks();
       if (!lastMapAt || Date.now() - lastMapAt > 60000) loadDeskMaps();

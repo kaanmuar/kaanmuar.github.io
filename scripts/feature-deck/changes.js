@@ -34,6 +34,12 @@ const CHANGES = [
 			},
 			{
 				face: 'sec',
+				t: 'Watch pilot expiry reminders',
+				d: 'If you are on a complimentary watch pilot, you get a short reminder before it ends so you can keep watching or step back to the free three-site cap. Pricing is still open.',
+			},
+
+			{
+				face: 'sec',
 				t: 'Watch pilot for people on the waitlist',
 				d: 'When you hit the free three-site watch cap, joining the waitlist can invite a complimentary pilot with a higher site limit. Pricing stays open; the pilot is for feedback, not a paid plan.',
 			},
