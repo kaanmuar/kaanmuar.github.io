@@ -1,11 +1,13 @@
 #!/usr/bin/env node
-/* Blow-push free-first recontact (#4862): mail past follow-up reviewers and prior outreach contacts.
+/* Blow-push free-first recontact (#4862 / #4879): mail past follow-up reviewers and prior outreach contacts.
    No coupon — #4864 unlocks on sign-in. Opt-outs honored. One send per address under
-   url_review_campaigns/blow-push-free-first-2026-12/sends.
+   url_review_campaigns/blow-push-free-first-2026-12/sends (wave1). Day-3 nudge uses
+   sends-day3 for people already in sends who have not claimed.
 
-   node scripts/blow-push-recontact.js                     dry run
-   node scripts/blow-push-recontact.js --test-owner         one copy to the owner
-   node scripts/blow-push-recontact.js --send --confirm blow-push-free-first-2026-12 [--limit 150]
+   node scripts/blow-push-recontact.js                     dry run (wave1 leftover)
+   node scripts/blow-push-recontact.js --wave day3         dry run day-3 retarget
+   node scripts/blow-push-recontact.js --test-owner [--wave day3]
+   node scripts/blow-push-recontact.js --send --confirm blow-push-free-first-2026-12 [--wave day3] [--limit 150]
 */
 'use strict';
 
@@ -24,6 +26,7 @@ const MAX = 150;
 const OWNER = 'kaanmuar@gmail.com';
 const CAMPAIGN = 'blow-push-free-first-2026-12';
 const OUTREACH_STAGES = new Set(['offered', 'claimed', 'trial_ended', 'discount_sent']);
+const CLAIMS = 'url_review_campaign_claims';
 
 const argv = process.argv.slice(2);
 const flag = (name) => argv.includes(name);
@@ -31,6 +34,8 @@ const value = (name) => {
 	const i = argv.indexOf(name);
 	return i > -1 ? argv[i + 1] : '';
 };
+const WAVE = value('--wave') === 'day3' ? 'day3' : 'wave1';
+const SENDS_COL = WAVE === 'day3' ? 'sends-day3' : 'sends';
 
 const env = {};
 fs.readFileSync(path.join(FN, '.env'), 'utf8')
@@ -80,25 +85,70 @@ function message(from, to, built, stopUrl) {
 		subject: built.subject,
 		text: built.text,
 		html: built.html,
-		categories: [CAMPAIGN],
+		categories: [CAMPAIGN, WAVE === 'day3' ? CAMPAIGN + '-day3' : CAMPAIGN + '-wave1'],
 		trackingSettings: { clickTracking: { enable: false, enableText: false }, openTracking: { enable: false } },
 		headers: { 'List-Unsubscribe': '<' + stopUrl + '>', 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' },
 	};
 }
 
-async function alreadySent(store) {
-	const snap = await store.collection('url_review_campaigns').doc(CAMPAIGN).collection('sends').select().get();
+async function alreadySent(store, col) {
+	const snap = await store.collection('url_review_campaigns').doc(CAMPAIGN).collection(col || 'sends').select().get();
 	return new Set(snap.docs.map((d) => d.id));
 }
 
+async function claimedEmails(store) {
+	const snap = await store.collection(CLAIMS).where('campaignId', '==', CAMPAIGN).select('email').get();
+	const out = new Set();
+	snap.docs.forEach((doc) => {
+		const email = launch.emailOf((doc.data() || {}).email);
+		if (email) out.add(email);
+	});
+	return out;
+}
+
 async function audience(store) {
+	if (WAVE === 'day3') {
+		const [wave1, day3, stops, claimed] = await Promise.all([
+			store.collection('url_review_campaigns').doc(CAMPAIGN).collection('sends').get(),
+			alreadySent(store, 'sends-day3'),
+			launch.optOuts(store),
+			claimedEmails(store),
+		]);
+		const byEmail = new Map();
+		wave1.docs.forEach((doc) => {
+			const row = doc.data() || {};
+			if (row.state !== 'sent') return;
+			const email = launch.emailOf(row.email);
+			if (!email) return;
+			if (launch.optedOut(email, stops)) return;
+			if (day3.has(hashOf(email))) return;
+			if (claimed.has(email)) return;
+			byEmail.set(email, {
+				email,
+				lang: row.lang || 'en',
+				name: row.name || '',
+				host: row.host || '',
+				source: row.source || 'wave1',
+				at: Date.parse(row.at || 0) || 0,
+			});
+		});
+		return {
+			list: [...byEmail.values()].sort((a, b) => (b.at || 0) - (a.at || 0)),
+			stops: stops.size,
+			sent: day3.size,
+			claimed: claimed.size,
+			rows: wave1.size,
+			wave: WAVE,
+		};
+	}
+
 	const [snap, stops, sent, outreach] = await Promise.all([
 		store
 			.collection('url_reviews')
 			.select('email', 'status', 'source', 'lang', 'createdAt', 'test', 'sweep', 'followUp', 'report.host', 'name')
 			.get(),
 		launch.optOuts(store),
-		alreadySent(store),
+		alreadySent(store, 'sends'),
 		peopleLib.listAll(store, { kind: 'company' }).catch(() => []),
 	]);
 	const fromReviews = launch.recipients(
@@ -131,6 +181,7 @@ async function audience(store) {
 		stops: stops.size,
 		sent: sent.size,
 		rows: snap.size,
+		wave: WAVE,
 	};
 }
 
@@ -144,13 +195,17 @@ async function dryRun() {
 		bySource[p.source] = (bySource[p.source] || 0) + 1;
 	});
 	console.log(
-		'DRY RUN blow-push: ' +
+		'DRY RUN blow-push ' +
+			WAVE +
+			': ' +
 			found.list.length +
 			' to mail (' +
 			found.stops +
 			' opt-outs, ' +
 			found.sent +
-			' already sent). Sources ' +
+			' already sent' +
+			(found.claimed != null ? ', ' + found.claimed + ' claimed' : '') +
+			'). Sources ' +
 			JSON.stringify(bySource) +
 			' langs ' +
 			JSON.stringify(byLang)
@@ -161,10 +216,10 @@ async function dryRun() {
 async function testOwner() {
 	const { sgMail, from } = mailer();
 	const stopUrl = REVIEW_FN_URL + '/notes/stop?t=blow-push-test';
-	const built = mail.blowPushMail('en', { stopUrl, name: 'Carlos' });
-	built.subject = '[TEST] ' + built.subject;
+	const built = mail.blowPushMail('en', { stopUrl, name: 'Carlos', wave: WAVE });
+	built.subject = '[TEST' + (WAVE === 'day3' ? ' day3' : '') + '] ' + built.subject;
 	await sgMail.send(message(from, OWNER, built, stopUrl));
-	console.log('Test blow-push mail sent to ' + mask(OWNER));
+	console.log('Test blow-push ' + WAVE + ' mail sent to ' + mask(OWNER));
 }
 
 async function send() {
@@ -176,10 +231,16 @@ async function send() {
 	const found = await audience(store);
 	const limit = Math.max(1, Math.min(MAX, Number(value('--limit')) || MAX));
 	const batch = found.list.slice(0, limit);
-	const tally = { sent: 0, failed: 0 };
-	console.log('SEND blow-push: ' + batch.length + ' of ' + found.list.length + ', pause ' + PAUSE_MS / 1000 + 's');
+	const tally = { sent: 0, failed: 0, wave: WAVE };
+	console.log(
+		'SEND blow-push ' + WAVE + ': ' + batch.length + ' of ' + found.list.length + ', pause ' + PAUSE_MS / 1000 + 's'
+	);
 	for (const person of batch) {
-		const ref = store.collection('url_review_campaigns').doc(CAMPAIGN).collection('sends').doc(hashOf(person.email));
+		const ref = store
+			.collection('url_review_campaigns')
+			.doc(CAMPAIGN)
+			.collection(SENDS_COL)
+			.doc(hashOf(person.email));
 		try {
 			const token = crypto.randomBytes(16).toString('hex');
 			await store
@@ -192,13 +253,18 @@ async function send() {
 					expireAt: new Date(Date.now() + KEEP_MS),
 				});
 			const stopUrl = REVIEW_FN_URL + '/notes/stop?t=' + token;
-			const built = mail.blowPushMail(person.lang || 'en', { stopUrl, name: person.name || '' });
+			const built = mail.blowPushMail(person.lang || 'en', {
+				stopUrl,
+				name: person.name || '',
+				wave: WAVE,
+			});
 			await sgMail.send(message(from, person.email, built, stopUrl));
 			await ref.set({
 				email: person.email,
 				lang: person.lang || 'en',
 				source: person.source || '',
 				host: person.host || '',
+				wave: WAVE,
 				state: 'sent',
 				at: new Date().toISOString(),
 			});
@@ -207,6 +273,7 @@ async function send() {
 			await ref
 				.set({
 					email: person.email,
+					wave: WAVE,
 					state: 'failed',
 					error: String(emailError(error)),
 					at: new Date().toISOString(),
@@ -219,7 +286,7 @@ async function send() {
 	await sgMail.send({
 		to: OWNER,
 		from,
-		subject: 'Blow-push recontact: ' + tally.sent + ' sent, ' + tally.failed + ' failed',
+		subject: 'Blow-push ' + WAVE + ': ' + tally.sent + ' sent, ' + tally.failed + ' failed',
 		text: JSON.stringify(tally) + '. Left: ' + (found.list.length - batch.length),
 		categories: [CAMPAIGN + '-summary'],
 	});

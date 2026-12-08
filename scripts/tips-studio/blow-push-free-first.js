@@ -50,7 +50,7 @@ const SEEDS = [
 		id: 'free-01-once',
 		cat: 'QA',
 		sku: 'full_report',
-		title: ['One free run.', '*Full report. Nothing blurred.*'],
+		title: ['Paste the live URL.', '*Sign in once when ready.*'],
 		body:
 			'Paste a public URL and run the review. When the report is ready, sign in or create an account — for once the full report opens free: every finding shown, download, export and share.',
 		more: 'Soft preview can start with no account. The full unlock waits for sign-in when the report is ready. Not forever-free — this push’s first unlocked report.',
@@ -83,7 +83,7 @@ const SEEDS = [
 		id: 'free-04-agency',
 		cat: 'QA',
 		sku: 'agency_ci',
-		title: ['Show clients the findings,', '*not just the pitch.*'],
+		title: ['Agency decks need', '*findings, not frost.*'],
 		body:
 			'Agencies need more than a screenshot. One free first full URL Review gives downloadable scores, findings and printable evidence you can put in the deck — then keep running on a pass.',
 		more: 'Compare a rival URL the same day when you need side-by-side facts, not slide poetry.',
@@ -127,7 +127,7 @@ const SEEDS = [
 		id: 'free-08-dev',
 		cat: 'Perf',
 		sku: 'perf',
-		title: ['Green Lighthouse.', '*Red live report.*'],
+		title: ['Green Lighthouse.', '*Still missing the fix list.*'],
 		body:
 			'Lab 100s hide what field users feel. Free first full URL Review pairs speed with SEO, security and a11y on real public pages — export the cases into GitHub before the next PR.',
 		more: 'Download the report, attach the PDF to the issue, close the “looks fine locally” debate.',

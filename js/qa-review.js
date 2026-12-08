@@ -8957,12 +8957,8 @@
 				forLine +
 				'Full crawl + every fix + white-label report you can send a client. Agencies bill this at $300–$800. Bill at $400, cost $29.</span></button></div>' +
 				(signedIn
-					? '<p class="offer-secondary"><a href="#intake" data-offer="team-upsell">White-label for all clients → Team</a></p>'
-					: '<p class="offer-secondary"><button type="button" class="linkish" data-offer="free-sign-in" id="free-sign-in-btn">' +
-						esc(rc.t('offerFreeSignIn')) +
-						'</button> — ' +
-						esc(rc.t('offerFreeSignInBody')) +
-						'</p>');
+					? '<p class="offer-secondary"><a href="#inplace" data-offer="team-upsell">White-label for all clients → Team</a></p>'
+					: '<p class="offer-secondary" id="free-soft-hint">' + esc(rc.t('offerFreeSoftHint')) + '</p>');
 			const unlock = host.querySelector('[data-offer="soft-unlock"]');
 			if (unlock)
 				unlock.onclick = () => {
@@ -8971,12 +8967,6 @@
 						.replace(/^\/+/, '');
 					trackBuy('soft_unlock_start', report.host || raw);
 					beginSoftUnlock(raw || report.host || '');
-				};
-			const freeGo = host.querySelector('[data-offer="free-sign-in"]');
-			if (freeGo)
-				freeGo.onclick = () => {
-					setStatus(rc.t('offerFreeSignInStatus'), false);
-					if (window.ReviewAuth) ReviewAuth.focus();
 				};
 			return;
 		}

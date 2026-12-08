@@ -14,6 +14,15 @@ test('hook templates pick a stable line per kind and seed (#3559)', () => {
 	assert.ok(hooks.titleLines('audit', 3).length >= 1);
 });
 
+test('blow-push A/B hook kinds include LinkedIn, X and Reels (#4879)', () => {
+	assert.ok(hooks.kinds().includes('freeLinkedIn'));
+	assert.ok(hooks.kinds().includes('freeX'));
+	assert.ok(hooks.kinds().includes('freeReels'));
+	assert.ok(hooks.HOOKS.freeLinkedIn.length >= 3);
+	assert.ok(hooks.HOOKS.freeX.every((line) => line.length <= 120));
+	assert.ok(hooks.HOOKS.freeReels.every((line) => line.split(/\s+/).length <= 12));
+});
+
 test('reply velocity scores comments over hours (#3559)', () => {
 	assert.ok(velocity.score(4, 2) > velocity.score(4, 24));
 	assert.equal(velocity.commentsOf({ linkedin: { comments: 2 }, x: { comments: 1 } }), 3);
