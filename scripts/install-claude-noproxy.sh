@@ -2,7 +2,7 @@
 # Install ~/.local/bin/claude → scripts/claude.sh so every shell (and Cursor agents
 # that inherit PATH) bypass the Cursor sandbox egress proxy (#4846).
 set -euo pipefail
-ROOT=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)
+ROOT=$(CDPATH='' cd -- "$(dirname "$0")/.." && pwd)
 SRC="$ROOT/scripts/claude.sh"
 DEST="${HOME}/.local/bin/claude"
 mkdir -p "${HOME}/.local/bin"

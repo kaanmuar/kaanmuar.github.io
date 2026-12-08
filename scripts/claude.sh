@@ -11,8 +11,6 @@
 # On PATH:       install via scripts/install-claude-noproxy.sh → ~/.local/bin/claude
 set -euo pipefail
 
-ROOT=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)
-
 # Prefer a real Homebrew / npm binary — never re-enter this wrapper.
 resolve_real() {
 	local c p me
@@ -21,7 +19,7 @@ resolve_real() {
 	for c in /opt/homebrew/bin/claude /usr/local/bin/claude; do
 		[ -x "$c" ] || continue
 		# Skip if someone replaced brew's path with our symlink.
-		[ "$(basename "$(ls -l "$c" 2>/dev/null | awk '{print $NF}')")" = "claude.sh" ] && continue
+		[ "$(basename "$(readlink "$c" 2>/dev/null || true)")" = "claude.sh" ] && continue
 		if head -c 200 "$c" 2>/dev/null | grep -q 'Claude Code without Cursor'; then
 			continue
 		fi
