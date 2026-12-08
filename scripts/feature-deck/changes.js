@@ -16,8 +16,17 @@
 // Only put a change here once it is live. Words: no internal ticket numbers, no code names.
 // Each item must trace to a commit on main that shipped it. Do not add items from plans or drafts.
 // #4142 (in flight): lenient HTTP parser retry for bad CSP header line feeds — no visitor-facing deck line until live.
-
 const CHANGES = [
+	{
+		date: '2026-12-08',
+		items: [
+			{
+				face: 'export',
+				t: 'Executive or technical evidence PDF',
+				d: 'When you download attack-source evidence, choose a short executive summary for leadership or the full technical pack auditors expect. The control-framework view stays the same.',
+			},
+		],
+	},
 	{
 		date: '2026-12-07',
 		eg: 'Owner-proven sites get deeper security probes; everyone gets TLS, leaked-key, subdomain and control-map checks.',
