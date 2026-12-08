@@ -23,6 +23,11 @@ const CHANGES = [
 		eg: 'Owner-proven sites get deeper security probes; everyone gets TLS, leaked-key, subdomain and control-map checks.',
 		items: [
 			{
+				face: 'login',
+				t: 'Pay first, then sign in for the full report',
+				d: 'On a soft preview, Unlock full report for US$29 opens Starter checkout before terms or Google sign-in. After payment, the same run continues into the full crawl so agencies can buy before they log in.',
+			},
+			{
 				face: 'sec',
 				t: 'Watch pilot for people on the waitlist',
 				d: 'When you hit the free three-site watch cap, joining the waitlist can invite a complimentary pilot with a higher site limit. Pricing stays open; the pilot is for feedback, not a paid plan.',
