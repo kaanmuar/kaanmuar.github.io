@@ -8890,24 +8890,6 @@
 				? 'Prepared for ' + esc(brandName) + '. '
 				: '';
 			const signedIn = !!(window.ReviewAuth && ReviewAuth.signedIn && ReviewAuth.signedIn());
-			if (!signedIn) {
-				host.innerHTML =
-					'<div class="offer-row">' +
-					'<button type="button" class="offer offer-full" data-offer="free-sign-in" id="free-sign-in-btn">' +
-					'<b>' +
-					esc(rc.t('offerFreeSignIn')) +
-					'</b><span>' +
-					forLine +
-					esc(rc.t('offerFreeSignInBody')) +
-					'</span></button></div>';
-				const go = host.querySelector('[data-offer="free-sign-in"]');
-				if (go)
-					go.onclick = () => {
-						setStatus(rc.t('offerFreeSignInStatus'), false);
-						if (window.ReviewAuth) ReviewAuth.focus();
-					};
-				return;
-			}
 			host.innerHTML =
 				'<div class="offer-row">' +
 				'<button type="button" class="offer offer-full" data-offer="soft-unlock" id="soft-unlock-btn">' +
@@ -8915,7 +8897,13 @@
 				'<span>' +
 				forLine +
 				'Full crawl + every fix + white-label report you can send a client. Agencies bill this at $300–$800. Bill at $400, cost $29.</span></button></div>' +
-				'<p class="offer-secondary"><a href="#intake" data-offer="team-upsell">White-label for all clients → Team</a></p>';
+				(signedIn
+					? '<p class="offer-secondary"><a href="#intake" data-offer="team-upsell">White-label for all clients → Team</a></p>'
+					: '<p class="offer-secondary"><button type="button" class="linkish" data-offer="free-sign-in" id="free-sign-in-btn">' +
+						esc(rc.t('offerFreeSignIn')) +
+						'</button> — ' +
+						esc(rc.t('offerFreeSignInBody')) +
+						'</p>');
 			const unlock = host.querySelector('[data-offer="soft-unlock"]');
 			if (unlock)
 				unlock.onclick = () => {
@@ -8924,6 +8912,12 @@
 						.replace(/^\/+/, '');
 					trackBuy('soft_unlock_start', report.host || raw);
 					beginSoftUnlock(raw || report.host || '');
+				};
+			const freeGo = host.querySelector('[data-offer="free-sign-in"]');
+			if (freeGo)
+				freeGo.onclick = () => {
+					setStatus(rc.t('offerFreeSignInStatus'), false);
+					if (window.ReviewAuth) ReviewAuth.focus();
 				};
 			return;
 		}
