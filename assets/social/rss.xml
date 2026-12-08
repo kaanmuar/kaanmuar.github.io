@@ -389,6 +389,86 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/03-u-portal-unimar-br.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
+      <title>hornybank.com: 57. The gap: page titles.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-08/02-u-hornybank-com.html</link>
+      <guid isPermaLink="false">auto-2026-12-08/02-u-hornybank-com</guid>
+      <pubDate>Tue, 08 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 3 pages have no title.
+
+What to change: Give every page a unique title of about 60 characters: the page first, the site second.
+
+One automated analysis of public pages on 8 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.
+The full report: https://carlosandmunoz.com/qa-review.html?live=u-hornybank-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#SEO #Outage #DevOps #QA #Titles #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-08/feed/02-u-hornybank-com.jpg" length="231089" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-08/feed/02-u-hornybank-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>hostalprovidencia.com: 46. The gap: HSTS.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-08/03-u-hostalprovidencia-com.html</link>
+      <guid isPermaLink="false">auto-2026-12-08/03-u-hostalprovidencia-com</guid>
+      <pubDate>Tue, 08 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.
+
+Takeaway: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
+
+One automated analysis of public pages on 8 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
+The full report: https://carlosandmunoz.com/qa-review.html?live=u-hostalprovidencia-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #Vulnerability #Outage #QA #HSTS #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-08/feed/03-u-hostalprovidencia-com.jpg" length="236056" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-08/feed/03-u-hostalprovidencia-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>hotbot.com: 52. The gap: outdated libraries.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-08/04-u-hotbot-com.html</link>
+      <guid isPermaLink="false">auto-2026-12-08/04-u-hotbot-com</guid>
+      <pubDate>Tue, 08 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But next.js 16.2.5 has known flaws.
+
+Apply this: Check front-end library versions against a known-flaw list on every release, and upgrade the ones that are flagged.
+
+One automated analysis of public pages on 8 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
+Report: https://carlosandmunoz.com/qa-review.html?live=u-hotbot-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #CyberSecurity #Vulnerability #QA #Dependencies #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-08/feed/04-u-hotbot-com.jpg" length="235631" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-08/feed/04-u-hotbot-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>Scored 48 of 100. The gap: HSTS.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-08/09-u-hotelpanamericano-com-pe.html</link>
+      <guid isPermaLink="false">auto-2026-12-08/09-u-hotelpanamericano-com-pe</guid>
+      <pubDate>Tue, 08 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.
+
+The lesson for every team: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
+
+One automated analysis of public pages on 8 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
+Full report: https://carlosandmunoz.com/qa-review.html?live=u-hotelpanamericano-com-pe
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #CyberSecurity #Vulnerability #QA #HSTS #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-08/feed/09-u-hotelpanamericano-com-pe.jpg" length="227759" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-08/feed/09-u-hotelpanamericano-com-pe.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
       <title>Outbound mail keeps landing in spam.</title>
       <link>https://carlosandmunoz.com/social/problem-seeds-2026-12/03-seed-04-email-spam.html</link>
       <guid isPermaLink="false">problem-seeds-2026-12/03-seed-04-email-spam</guid>
@@ -909,76 +989,6 @@ Via Search Engine Journal, by Vince Nero, 2026-12-01.
 
 https://www.searchenginejournal.com/digital-pr-is-not-link-building-6-habits-to-drop/596210/</description>
       <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2026/11/customer-reviews-featured-596210-1600x840-1.webp" medium="image"/>
-    </item>
-    <item>
-      <title>Negative Search Result Removal: DIY, Lawyer, Or Reputation Firm? via @sejournal, @EraseDotCom</title>
-      <link>https://carlosandmunoz.com/social/pick/negative-search-result-removal-diy-lawyer-or-reputation-firm.html</link>
-      <guid isPermaLink="false">pick/negative-search-result-removal-diy-lawyer-or-reputation-firm</guid>
-      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>SEO</category>
-      <description>A client just sent you a link they want gone. Here's when to handle it yourself, when to call a lawyer, and more. The post Negative Search Result Removal: DIY, Lawyer, Or Reputation Firm? appeared first on Search Engine Journal .
-
-Via Search Engine Journal, by Nicholas Lonski, 2026-12-01.
-
-https://www.searchenginejournal.com/remove-negative-search-results-erase-spa/594582/</description>
-      <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2026/10/featured-image-1-1-776.png" medium="image"/>
-    </item>
-    <item>
-      <title>Traffic is flat and conversions slipped.</title>
-      <link>https://carlosandmunoz.com/social/problem-seeds-2026-12/01-seed-01-traffic-flat.html</link>
-      <guid isPermaLink="false">problem-seeds-2026-12/01-seed-01-traffic-flat</guid>
-      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Problem seed</category>
-      <category>Analytics</category>
-      <description>After a redesign or a deploy, conversions often fall before rankings do. The usual suspects are a canonical that changed, tracking that fires twice, a hero that no longer states the offer, or a form that moved behind a slow script.
-
-Takeaway: Your site looks fine to you — the public URL often says something else. Drop a URL for a soft preview — no account needed.
-
-Soft preview: https://carlosandmunoz.com/qa-review.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=problem-seeds-2026-12&amp;utm_content=seed-01-traffic-flat&amp;utm_term=full_report
-
-A snapshot to start from, not a verdict.
-
-#WebAnalytics #SoftwareTesting #DevOps #QA #Conversion #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/01-seed-01-traffic-flat.jpg" length="252725" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/01-seed-01-traffic-flat.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>AI answers cite rivals but not you.</title>
-      <link>https://carlosandmunoz.com/social/problem-seeds-2026-12/02-seed-03-geo-citations.html</link>
-      <guid isPermaLink="false">problem-seeds-2026-12/02-seed-03-geo-citations</guid>
-      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Problem seed</category>
-      <category>GEO</category>
-      <description>ChatGPT, Perplexity and AI Overviews lean on pages they can quote: clear entity names, facts in plain HTML, consistent org schema, and llms.txt where you publish what may be summarized.
-
-Apply this: Your site looks fine to you — the public URL often says something else. Drop a URL for a soft preview — no account needed.
-
-Soft preview: https://carlosandmunoz.com/qa-review.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=problem-seeds-2026-12&amp;utm_content=seed-03-geo-citations&amp;utm_term=geo
-
-A baseline, not a ruling.
-
-#GEO #DevOps #Automation #QA #AISearch #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/02-seed-03-geo-citations.jpg" length="242231" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/02-seed-03-geo-citations.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>75,000 free books, no Book markup.</title>
-      <link>https://carlosandmunoz.com/social/runs-100/33-gutenberg.html</link>
-      <guid isPermaLink="false">runs-100/33-gutenberg</guid>
-      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Worldwide</category>
-      <description>Every ebook page has its own title, description, and share card, and pages pass Core Web Vitals for real visitors. But no page analyzed carries JSON-LD, so nothing tells search or AI which pages are books.
-
-The lesson for every team: Add Book JSON-LD to each title page: name, author, inLanguage, and url. AI answers cite what they can parse.
-
-One automated analysis of public pages on 19 Oct 2026. A starting point, not a verdict.
-How the review works, step by step: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=gutenberg
-
-#StructuredData #GEO #OpenKnowledge #QA #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/33-gutenberg.jpg" length="245923" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/33-gutenberg.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

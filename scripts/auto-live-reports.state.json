@@ -702,9 +702,5 @@
   "sec-hsts",
   "a11y-labels"
  ],
- "socialPending": {
-  "batch": "auto-2026-12-08",
-  "count": 12,
-  "at": "2026-12-08T00:21:49.031Z"
- }
+ "socialPending": null
 }
