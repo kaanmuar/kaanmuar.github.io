@@ -7117,8 +7117,18 @@ async function reviewAccount(req, res, pathName) {
 		const brand = reviewAgency.pdfBrand(reviewAgency.brandingOf(accountSnap.exists ? accountSnap.data() : null));
 		const body = req.body || {};
 		const only = body.scope === 'recent';
-		const hosts = only ? [] : watchRows.filter((row) => row.enabled === true).map((row) => row.host);
-		const rows = agencyRollup.pick(records, hosts);
+		const batchScope = body.scope === 'batch';
+		let hosts;
+		if (batchScope && Array.isArray(body.hosts) && body.hosts.length) {
+			hosts = body.hosts.map((value) => String(value || '')).filter(Boolean);
+		} else {
+			hosts = only ? [] : watchRows.filter((row) => row.enabled === true).map((row) => row.host);
+		}
+		const pickOpts = {};
+		if (batchScope && Array.isArray(body.reportIds) && body.reportIds.length) {
+			pickOpts.reportIds = body.reportIds;
+		}
+		const rows = agencyRollup.pick(records, hosts, pickOpts);
 		const format = ['csv', 'pdf', 'html', 'json'].includes(body.format) ? body.format : 'json';
 		const out = { ok: true, sites: rows.length, rows };
 		if (format === 'csv' || format === 'json') {
@@ -7592,17 +7602,37 @@ async function openPeerGroup(req, res) {
 	res.status(200).json(reviewPeers.payloadOf(id, doc, rows, viewer));
 }
 
+async function accountBatchLimits(db, email, now) {
+	const at = Number(now) || Date.now();
+	const accountSnap = await db.collection('url_review_accounts').doc(email).get();
+	const account = accountSnap.exists ? accountSnap.data() : null;
+	const free = await hasFreeRuns(email);
+	let passDetail = null;
+	if (!free) {
+		passDetail = reviewOffers.passFor(await passRowsFor(email), email, at);
+	}
+	const batchMax = reviewBatch.maxForAccount(account, passDetail, at);
+	const agency = reviewAgency.agencyEligible(passDetail);
+	return { account, batchMax, agency };
+}
+
 // Bulk URL review batches (#3737): create from a pasted/file list, patch each row, stop, open, list.
 async function reviewBatchRoutes(req, res, pathName, db, signedIn) {
 	const body = req.body || {};
 	const email = signedIn.email;
+	const limits = await accountBatchLimits(db, email);
 	if (pathName.endsWith('/account/batch/parse')) {
-		const parsed = reviewBatch.parseList(body.text, { leadUrl: body.leadUrl });
+		const parsed = reviewBatch.parseList(body.text, { leadUrl: body.leadUrl, max: limits.batchMax });
+		if (!parsed.error) Object.assign(parsed, { batchMax: limits.batchMax, agency: limits.agency });
 		res.status(parsed.error ? 400 : 200).json(parsed);
 		return;
 	}
+	if (pathName.endsWith('/account/batch/limits')) {
+		res.status(200).json({ ok: true, batchMax: limits.batchMax, agency: limits.agency });
+		return;
+	}
 	if (pathName.endsWith('/account/batch/start')) {
-		const parsed = reviewBatch.parseList(body.text, { leadUrl: body.leadUrl });
+		const parsed = reviewBatch.parseList(body.text, { leadUrl: body.leadUrl, max: limits.batchMax });
 		if (parsed.error) {
 			res.status(400).json(parsed);
 			return;
@@ -7626,7 +7656,12 @@ async function reviewBatchRoutes(req, res, pathName, db, signedIn) {
 			leadReportId: body.leadReportId,
 		});
 		const ref = await db.collection(reviewBatch.COLLECTION).add(saved);
-		res.status(200).json({ ok: true, batch: reviewBatch.payloadOf(ref.id, saved) });
+		res.status(200).json({
+			ok: true,
+			batch: reviewBatch.payloadOf(ref.id, saved, { batchMax: limits.batchMax }),
+			batchMax: limits.batchMax,
+			agency: limits.agency,
+		});
 		return;
 	}
 	if (pathName.endsWith('/account/batch/list')) {
@@ -9036,6 +9071,13 @@ exports.reviewUrl = functions
 				const standing = urlReview.standingFor(rows, { deviceId, ip });
 				const passes = signedIn.ok && !free ? await passRowsFor(signedIn.email) : [];
 				const soft = await softQuota.peekSoftQuota(getFirestore(), { ip, email: signedIn.ok ? signedIn.email : '' });
+				let batchMax = reviewBatch.BATCH_MAX_FREE;
+				let agency = false;
+				if (signedIn.ok) {
+					const limits = await accountBatchLimits(getFirestore(), signedIn.email);
+					batchMax = limits.batchMax;
+					agency = limits.agency;
+				}
 				res.status(200).json({
 					billing: standing.billing,
 					free,
@@ -9048,6 +9090,8 @@ exports.reviewUrl = functions
 					softLeft: soft.left,
 					softCap: soft.cap,
 					softSignedIn: soft.signedIn,
+					batchMax,
+					agency,
 				});
 			} catch (error) {
 				console.error('Standing lookup failed:', error);
