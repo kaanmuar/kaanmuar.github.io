@@ -103,9 +103,33 @@ test('packBodiesFromReport builds git HSTS pack from paid fixture (#4854)', () =
 	assert.equal(bodies[0].path, 'public/_headers');
 	assert.equal(bodies[0].findingId, 'F-07');
 	assert.match(bodies[0].after, /Strict-Transport-Security: max-age=31536000/);
+	assert.match(bodies[0].note, /medium confidence/i);
 	const row = fixDiffDesk.recordFromBody(bodies[0], NOW);
 	assert.equal(row.error, undefined);
 	assert.match(row.patch, /finding F-07/);
+});
+
+test('packBodiesFromReport routes HSTS packs by hosting heuristic (#4868)', () => {
+	const vercel = wire.packBodiesFromReport(load('report-sec-hsts-vercel.json'), {})[0];
+	assert.equal(vercel.path, 'vercel.json');
+	assert.match(vercel.after, /"Strict-Transport-Security"/);
+
+	const firebase = wire.packBodiesFromReport(load('report-sec-hsts-firebase.json'), {})[0];
+	assert.equal(firebase.path, 'firebase.json');
+	assert.match(firebase.after, /"hosting"/);
+
+	const nginx = wire.packBodiesFromReport(load('report-sec-hsts-nginx.json'), {})[0];
+	assert.equal(nginx.path, 'nginx/site.conf');
+	assert.match(nginx.after, /add_header Strict-Transport-Security/);
+	assert.match(nginx.note, /low confidence/i);
+
+	const apache = wire.packBodiesFromReport(load('report-sec-hsts-apache.json'), {})[0];
+	assert.equal(apache.path, '.htaccess');
+	assert.match(apache.after, /Header always set Strict-Transport-Security/);
+
+	const nextMw = wire.packBodiesFromReport(load('report-sec-hsts-vercel-next.json'), {})[0];
+	assert.equal(nextMw.path, 'middleware.ts');
+	assert.match(nextMw.after, /NextResponse/);
 });
 
 test('packBodiesFromReport builds git DMARC dns pack (#4854)', () => {

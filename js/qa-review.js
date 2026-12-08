@@ -6226,7 +6226,15 @@
 		return String(raw == null ? '' : raw).replace(banned, 'Threat list');
 	}
 
+	function ownerNoticeClientOfferOn(paid, payload) {
+		if (paid !== true || !payload || payload.sample) return false;
+		if (payload.ownerNoticeClientOffer === true) return true;
+		if (payload.ownerNoticeClientOffer === false) return false;
+		return payload.reasonCode === 'client' || payload.reasonCode === 'agency-ci' || !!payload.agencyHost;
+	}
+
 	function ownerNoticeOfferOn(report, paid, payload) {
+		if (ownerNoticeClientOfferOn(paid, payload)) return false;
 		if (paid !== true || !report || report.preview || report.live || (payload && payload.sample)) return false;
 		if (payload && payload.ownerNoticeOffer === true) return true;
 		if (payload && payload.ownerNoticeOffer === false) return false;
@@ -6239,21 +6247,38 @@
 		);
 	}
 
-	async function sendAttackOwnerNotice(reportId, button, noteEl) {
+	function ownerNoticeOfferKind(paid, payload) {
+		if (ownerNoticeClientOfferOn(paid, payload)) return 'client';
+		if (ownerNoticeOfferOn(payload && payload.report, paid, payload)) return 'attack';
+		return '';
+	}
+
+	async function sendAttackOwnerNotice(reportId, button, noteEl, kind) {
 		if (!reportId || !window.ReviewAuth || !ReviewAuth.signedIn()) return;
 		const prev = button.disabled;
 		button.disabled = true;
 		if (noteEl) noteEl.textContent = rc.t('targetedOwnerNoticeBusy');
+		const client = kind === 'client';
 		try {
 			const res = await fetch(endpoint() + '/review/owner-notice', {
 				method: 'POST',
 				credentials: 'include',
 				headers: { 'content-type': 'application/json' },
-				body: JSON.stringify(Object.assign(ReviewAuth.proof(), { id: reportId, attackOffer: true, send: true })),
+				body: JSON.stringify(
+					Object.assign(ReviewAuth.proof(), {
+						id: reportId,
+						send: true,
+						attackOffer: client ? false : true,
+						clientOwnerNotice: client,
+					})
+				),
 			});
 			const body = await res.json().catch(() => ({}));
 			if (!res.ok) throw new Error(body.error || rc.t('targetedOwnerNoticeFail'));
-			if (current) current.attackOwnerNoticeSentAt = new Date().toISOString();
+			if (current) {
+				if (client) current.clientOwnerNoticeSentAt = new Date().toISOString();
+				else current.attackOwnerNoticeSentAt = new Date().toISOString();
+			}
 			if (noteEl) {
 				noteEl.hidden = false;
 				noteEl.textContent = rc.t('targetedOwnerNoticeSent');
@@ -6465,13 +6490,39 @@
 		const box = document.getElementById('targeted');
 		if (!head || !box) return;
 		const t = report && report.targeted;
+		const clientOffer = ownerNoticeClientOfferOn(paid, payload || current);
 		const show = Boolean(
 			paid === true && !report.preview && !report.live && !(current && current.sample) && t && typeof t === 'object'
 		);
+		const showClientOnly = clientOffer && !show;
 		head.hidden = !show;
-		box.hidden = !show;
-		if (!show) {
+		box.hidden = !show && !showClientOnly;
+		if (!show && !showClientOnly) {
 			box.innerHTML = '';
+			return;
+		}
+		if (showClientOnly) {
+			const sentOnly =
+				(payload && payload.clientOwnerNoticeSentAt) || (current && current.clientOwnerNoticeSentAt);
+			box.innerHTML =
+				'<div class="targeted-owner-offer">' +
+				(sentOnly
+					? '<p class="meta-line targeted-owner-status">' + esc(rc.t('targetedOwnerNoticeSent')) + '</p>'
+					: '<p class="meta-line">' +
+						esc(rc.t('clientOwnerNoticeHint')) +
+						'</p>' +
+						'<button type="button" class="btn btn-ghost targeted-owner-btn" data-act="owner-notice-offer">' +
+						esc(rc.t('targetedOwnerNoticeBtn')) +
+						'</button>' +
+						'<p class="meta-line targeted-owner-status" hidden></p>') +
+				'</div>';
+			const offerBtnOnly = box.querySelector('[data-act="owner-notice-offer"]');
+			const offerNoteOnly = box.querySelector('.targeted-owner-status');
+			if (offerBtnOnly && report && report.id) {
+				offerBtnOnly.addEventListener('click', () =>
+					sendAttackOwnerNotice(report.id, offerBtnOnly, offerNoteOnly, 'client')
+				);
+			}
 			return;
 		}
 		const statusKey = ['clear', 'info', 'watch', 'high', 'critical'].includes(t.status)
@@ -6584,14 +6635,16 @@
 		if (read.length) foot.push('<span>' + esc(rc.t('targetedSources', { list: read.join(', ') })) + '</span>');
 		if (skipped.length) foot.push('<span>' + esc(rc.t('targetedSkipped', { list: skipped.join(', ') })) + '</span>');
 		if (attr.length) foot.push('<span>' + esc(rc.t('targetedAttr', { list: attr.join(' · ') })) + '</span>');
-		const offer = ownerNoticeOfferOn(report, paid, payload);
-		const sentAt = (payload && payload.attackOwnerNoticeSentAt) || (current && current.attackOwnerNoticeSentAt);
-		const offerHtml = offer
+		const offerKind = ownerNoticeOfferKind(paid, Object.assign({}, payload || current, { report: report }));
+		const sentAt = clientOffer
+			? (payload && payload.clientOwnerNoticeSentAt) || (current && current.clientOwnerNoticeSentAt)
+			: (payload && payload.attackOwnerNoticeSentAt) || (current && current.attackOwnerNoticeSentAt);
+		const offerHtml = offerKind
 			? '<div class="targeted-owner-offer">' +
 				(sentAt
 					? '<p class="meta-line targeted-owner-status">' + esc(rc.t('targetedOwnerNoticeSent')) + '</p>'
 					: '<p class="meta-line">' +
-						esc(rc.t('targetedOwnerNoticeHint')) +
+						esc(rc.t(offerKind === 'client' ? 'clientOwnerNoticeHint' : 'targetedOwnerNoticeHint')) +
 						'</p>' +
 						'<button type="button" class="btn btn-ghost targeted-owner-btn" data-act="owner-notice-offer">' +
 						esc(rc.t('targetedOwnerNoticeBtn')) +
@@ -6645,7 +6698,7 @@
 		const offerBtn = box.querySelector('[data-act="owner-notice-offer"]');
 		const offerNote = box.querySelector('.targeted-owner-status');
 		if (offerBtn && report && report.id) {
-			offerBtn.addEventListener('click', () => sendAttackOwnerNotice(report.id, offerBtn, offerNote));
+			offerBtn.addEventListener('click', () => sendAttackOwnerNotice(report.id, offerBtn, offerNote, offerKind));
 		}
 		const deepSrc = payload || current || {};
 		if ((deepSrc.addons || []).indexOf('deep') !== -1 && !(deepSrc.deep && deepSrc.deep.checkedAt))
@@ -11177,4 +11230,31 @@
 	} catch (error) {
 		/* ignore */
 	}
+
+
+	// Report an issue (#4877): structured packet for Jarvis / Cursor.
+	if (window.IssueReport) {
+		IssueReport.installQaLab({
+			getContext: () => {
+				const who = window.ReviewAuth && ReviewAuth.who ? ReviewAuth.who() : { name: '', email: '' };
+				const proof = window.ReviewAuth && ReviewAuth.proof ? ReviewAuth.proof() : {};
+				return {
+					surface: 'qa-lab',
+					category: 'review',
+					signedIn: signedIn(),
+					name: who.name || (name && name.value) || '',
+					email: who.email || (email && email.value) || '',
+					uid: '',
+					provider: '',
+					deviceId: deviceId(),
+					pageUrl: location.href.split('#')[0],
+					route: location.pathname,
+					lang: document.documentElement.lang || 'en',
+					reviewId: (proof && proof.session) || '',
+					lastError: (status && status.classList.contains('bad') && status.textContent) || '',
+				};
+			},
+		});
+	}
+
 })();

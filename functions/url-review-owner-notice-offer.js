@@ -30,6 +30,32 @@ function showOffer(report, ctx) {
 	return criticalAttackFindings(report).length > 0;
 }
 
+// Client-request and agency outreach: standard owner notice only (#4872, #3850 item 4).
+function clientAgencyContext(record) {
+	const row = record || {};
+	const code = String(row.reasonCode || '').toLowerCase();
+	if (code === 'client' || code === 'agency-ci') return true;
+	if (row.agencyHost) return true;
+	return false;
+}
+
+function showClientOffer(report, record, ctx) {
+	const opts = ctx || {};
+	if (!clientAgencyContext(record)) return false;
+	if (opts.paid !== true || opts.preview || opts.live || opts.sample) return false;
+	if (!report || report.preview) return false;
+	return !ownerNotice.skipReason(record, {});
+}
+
+function stripAttackNoticeFields(patch) {
+	const out = Object.assign({}, patch || {});
+	out.attackOffer = false;
+	out.attackFindings = [];
+	delete out.attackOfferAt;
+	delete out.attackOfferBy;
+	return out;
+}
+
 function attackMailFindings(report) {
 	return criticalAttackFindings(report).map((row) => {
 		const key = String(row.key || '');
@@ -64,8 +90,68 @@ function refuseReason(record, email) {
 	return '';
 }
 
+function refuseClientReason(record, email) {
+	const row = record || {};
+	const report = row.report;
+	if (!report || !report.host) return 'That report was not found.';
+	if (!row.paid) return 'Only a paid report can send this notice.';
+	if (
+		String(row.email || '')
+			.trim()
+			.toLowerCase() !==
+		String(email || '')
+			.trim()
+			.toLowerCase()
+	) {
+		return 'Only the account that ran this review can send the owner notice.';
+	}
+	if (!clientAgencyContext(row)) return 'This owner notice path is only for client-request and agency reviews.';
+	if (!showClientOffer(report, row, { paid: true })) {
+		const held = ownerNotice.skipReason(row, {});
+		return held || 'This report cannot send an owner notice right now.';
+	}
+	return '';
+}
+
+async function sendClientFromAsker(record, email, deps) {
+	const d = deps || {};
+	const problem = refuseClientReason(record, email);
+	if (problem) return { error: problem };
+	const db = d.db;
+	const queue = d.queueOwnerNotice;
+	const decide = d.decideOwnerNotice;
+	if (!db || !queue || !decide) return { error: 'The owner notice is not available right now.' };
+	const report = record.report;
+	const domain = ownerNotice.domainOf(report.host);
+	const ref = db.collection('url_review_owner_notices').doc(domain);
+	await queue(record, { search: false });
+	await ref.set(
+		stripAttackNoticeFields({
+			clientOffer: true,
+			clientOfferAt: new Date().toISOString(),
+			clientOfferBy: String(email || '')
+				.trim()
+				.toLowerCase(),
+		}),
+		{ merge: true }
+	);
+	const out = await decide(
+		domain,
+		true,
+		'',
+		'report:' +
+			String(email || '')
+				.trim()
+				.toLowerCase()
+	);
+	if (out.error) return out;
+	if (d.markSent && record.id) await d.markSent(record.id);
+	return out;
+}
+
 async function sendFromAsker(record, email, deps) {
 	const d = deps || {};
+	if (clientAgencyContext(record)) return { error: 'Use the client owner notice for agency and client-request reviews.' };
 	const problem = refuseReason(record, email);
 	if (problem) return { error: problem };
 	const db = d.db;
@@ -112,8 +198,13 @@ module.exports = {
 	SOURCE_BY_KEY,
 	criticalAttackFindings,
 	showOffer,
+	clientAgencyContext,
+	showClientOffer,
+	stripAttackNoticeFields,
 	attackMailFindings,
 	refuseReason,
+	refuseClientReason,
+	sendClientFromAsker,
 	sendFromAsker,
 	autoSendPaths,
 };

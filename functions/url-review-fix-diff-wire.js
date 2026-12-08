@@ -4,6 +4,7 @@
    Builds git/CMS bodies via url-review-fix-diff-desk; never auto-approves or publishes. Off by default. */
 
 const fixDiffDesk = require('./url-review-fix-diff-desk');
+const hstsFixDiff = require('./url-review-fix-diff-hsts');
 const stagingGate = require('./url-review-staging-gate');
 
 const ENV_KEY = 'URL_REVIEW_FIX_DIFF_ENQUEUE';
@@ -129,48 +130,23 @@ function packForTitleMissing(finding, ctx) {
 	};
 }
 
-function hstsHeaderValue(fixkit) {
-	const headers = Array.isArray(fixkit && fixkit.headers) ? fixkit.headers : [];
-	const row = headers.find((item) => item.name === 'Strict-Transport-Security');
-	return (row && row.value) || 'max-age=31536000; includeSubDomains';
-}
-
-function gitPathForHsts(fixkit) {
-	const hosting = String((fixkit && fixkit.hosting) || '').toLowerCase();
-	if (hosting === 'netlify' || hosting === 'cloudflare') return 'public/_headers';
-	if (fixkit && fixkit.helmet) return 'middleware/security-headers.js';
-	return 'public/_headers';
-}
-
-function hstsAfterText(fixkit) {
-	const hosting = String((fixkit && fixkit.hosting) || '').toLowerCase();
-	const value = hstsHeaderValue(fixkit);
-	if (hosting === 'netlify' || hosting === 'cloudflare') {
-		return '/*\n  Strict-Transport-Security: ' + value + '\n';
-	}
-	const helmet = String((fixkit && fixkit.helmet) || '').trim();
-	if (helmet) return helmet;
-	return (
-		'// npm install helmet\n' +
-		'const helmet = require("helmet");\n' +
-		'app.use(helmet({ strictTransportSecurity: { maxAge: 31536000, includeSubDomains: true } }));\n'
-	);
-}
-
 function packForSecHsts(finding, ctx) {
 	const fixkit = (ctx && ctx.fixkit) || {};
-	const after = hstsAfterText(fixkit).trim();
-	if (!after) return null;
+	const built = hstsFixDiff.buildHstsFixDiff(fixkit, { technologies: ctx.technologies });
+	if (!built.after || !built.after.trim()) return null;
+	const note =
+		'Queued from review finding sec-hsts (#4854 / #4868). ' +
+		built.confidenceNote.slice(0, 180);
 	return {
 		kind: 'git',
 		findingId: packFindingId(finding) || 'sec-hsts',
-		path: gitPathForHsts(fixkit),
+		path: built.path,
 		before: '',
-		after: after.endsWith('\n') ? after : after + '\n',
+		after: built.after,
 		host: ctx.host,
 		reportId: ctx.reportId,
 		url: ctx.origin,
-		note: 'Queued from review finding sec-hsts (#4854).',
+		note,
 	};
 }
 
@@ -231,6 +207,7 @@ function packBodiesFromReport(report, hooks) {
 		reportId: String(report.id || '').replace(/[^a-f0-9]/g, '').slice(0, 32),
 		fixkit: insights.fixkit || null,
 		extras: insights.extras || report.extras || {},
+		technologies: Array.isArray(report.technologies) ? report.technologies : [],
 	};
 	const bodies = [];
 	for (const finding of findings) {
