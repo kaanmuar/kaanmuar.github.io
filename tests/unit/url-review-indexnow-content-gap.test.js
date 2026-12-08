@@ -47,7 +47,7 @@ test('urlsFromContentGap skips keep rows and caps URLs', () => {
 	const out = gap.urlsFromContentGap(many, ORIGIN, 5);
 	assert.equal(out.urls.length, 5);
 	assert.equal(out.capped, 9);
-	assert.ok(out.urls.every((u) => u.startsWith(ORIGIN)));
+	assert.ok(out.urls.every((u) => new URL(u).origin === 'https://shop.example.com'));
 	assert.deepEqual(gap.urlsFromContentGap(GAP_REPORT, ORIGIN, 10).urls, [
 		ORIGIN + '/dup',
 		ORIGIN + '/thin',

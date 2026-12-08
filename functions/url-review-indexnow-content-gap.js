@@ -27,12 +27,19 @@ function normalizeOrigin(origin) {
 	return out;
 }
 
+function stripTrailingSlashes(path) {
+	let out = String(path || '');
+	while (out.length > 1 && out.endsWith('/')) out = out.slice(0, -1);
+	return out;
+}
+
 function pathToUrl(origin, path) {
 	const base = normalizeOrigin(origin);
 	const rel = String(path || '/').trim() || '/';
 	const joined = rel.startsWith('/') ? rel : '/' + rel;
 	if (joined === '/') return base + '/';
-	return base + joined.replace(/\/+$/, '') || base + '/';
+	const trimmed = stripTrailingSlashes(joined);
+	return base + (trimmed || '/');
 }
 
 function cleanKey(value) {
