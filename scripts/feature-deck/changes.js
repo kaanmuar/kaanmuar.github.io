@@ -50,6 +50,11 @@ const CHANGES = [
 			},
 			{
 				face: 'export',
+				t: 'OWASP Top 10:2025 evidence view',
+				d: 'The paid evidence download has an OWASP Top 10:2025 view that points the checks we already run at the themes they touch and marks the rest as not visible from outside; it is a pointer list, never a rating or certification.',
+			},
+			{
+				face: 'export',
 				t: 'ARTEX / FBI FLASH evidence view',
 				d: 'The paid evidence download can focus on themes from the FBI’s ARTEX advisory: peripheral hosts, public credentials, CORS and redirects, chatbots, TLS and scripts. It maps checks we already run, says what we cannot see inside your network, and never claims you are certified or safe from agentic attacks.',
 			},
