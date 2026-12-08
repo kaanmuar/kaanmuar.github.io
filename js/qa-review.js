@@ -2458,6 +2458,63 @@
 		);
 	}
 
+	function fixVerifyList(items, count) {
+		return items && items.length
+			? '<ul>' +
+					items
+						.slice(0, 5)
+						.map((item) => '<li>' + esc(item.title || item.key || '') + '</li>')
+						.join('') +
+					'</ul>' +
+					(count > 5 ? '<p class="meta-line">' + esc(rc.t('historyMore', { n: count - 5 })) + '</p>' : '')
+			: '<p class="muted">' + esc(rc.t('none')) + '</p>';
+	}
+
+	function fixVerifyBlock(history) {
+		const pack = history && history.fixVerify;
+		const counts = pack && pack.counts;
+		if (!counts) return '';
+		const total = counts.resolved + counts.persisted + counts.regressed + counts.neu;
+		if (!total) return '';
+		const summary = String(pack.clientSummary || '');
+		return (
+			'<section class="fix-verify" aria-labelledby="fix-verify-title"><h3 id="fix-verify-title">' +
+			esc(rc.t('fixVerifyTitle')) +
+			'</h3><p class="meta-line">' +
+			esc(
+				rc.t('fixVerifyCounts', {
+					resolved: counts.resolved,
+					persisted: counts.persisted,
+					regressed: counts.regressed,
+					neu: counts.neu,
+				})
+			) +
+			'</p><p class="no-print"><button type="button" class="btn btn-ghost" data-fix-verify-copy>' +
+			esc(rc.t('fixVerifyCopy')) +
+			'</button> <span class="meta-line" data-fix-verify-note hidden></span></p>' +
+			'<pre class="fix-verify-summary" hidden aria-hidden="true">' +
+			esc(summary) +
+			'</pre>' +
+			'<div class="exec-cols history-cols fix-verify-cols"><div><h4>' +
+			esc(rc.t('fixVerifyResolvedTitle')) +
+			'</h4>' +
+			fixVerifyList(pack.resolved, counts.resolved) +
+			'</div><div><h4>' +
+			esc(rc.t('fixVerifyPersistedTitle')) +
+			'</h4>' +
+			fixVerifyList(pack.persisted, counts.persisted) +
+			'</div><div><h4>' +
+			esc(rc.t('fixVerifyRegressedTitle')) +
+			'</h4>' +
+			fixVerifyList(pack.regressed, counts.regressed) +
+			'</div><div><h4>' +
+			esc(rc.t('fixVerifyNewTitle')) +
+			'</h4>' +
+			fixVerifyList(pack.neu, counts.neu) +
+			'</div></div></section>'
+		);
+	}
+
 	function historyBlock(history) {
 		const model = historyKit.summarize(history);
 		if (!model) return '';
@@ -2495,7 +2552,9 @@
 			esc(rc.t('historyNewTitle')) +
 			'</h3>' +
 			list(history.fresh || [], model.fresh) +
-			'</div></div></div>'
+			'</div></div>' +
+			fixVerifyBlock(history) +
+			'</div>'
 		);
 	}
 
@@ -9279,6 +9338,24 @@
 			window.getSelection().selectAllChildren(code);
 			note.textContent = rc.t('inconCopyFailed');
 			if (window.SiteAnalytics) SiteAnalytics.trackEvent('qa_review_apology_copy', 'URL Review', 'selected');
+		}
+	});
+	document.addEventListener('click', async (event) => {
+		const button = event.target.closest && event.target.closest('[data-fix-verify-copy]');
+		if (!button) return;
+		const section = button.closest('.fix-verify');
+		const pre = section && section.querySelector('.fix-verify-summary');
+		const note = section && section.querySelector('[data-fix-verify-note]');
+		if (!pre || !note) return;
+		try {
+			await navigator.clipboard.writeText(pre.textContent || '');
+			note.hidden = false;
+			note.textContent = rc.t('fixVerifyCopied');
+			if (window.SiteAnalytics) SiteAnalytics.trackEvent('qa_review_fix_verify_copy', 'URL Review', 'copied');
+		} catch (error) {
+			note.hidden = false;
+			note.textContent = rc.t('fixVerifyCopyFailed');
+			if (window.SiteAnalytics) SiteAnalytics.trackEvent('qa_review_fix_verify_copy', 'URL Review', 'failed');
 		}
 	});
 	inconBox.addEventListener('click', (event) => {

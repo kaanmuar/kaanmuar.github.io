@@ -24,6 +24,11 @@ const CHANGES = [
 		items: [
 			{
 				face: 'export',
+				t: 'Fix verification on re-scan',
+				d: 'When you run another review of the same site, the report shows which problems are resolved, still open, regressed, or new — and you can copy a plain-language summary for your client.',
+			},
+			{
+				face: 'export',
 				t: 'One summary sheet for all your client sites',
 				d: 'Team and Pro accounts can download a single CSV or PDF that lists every site they watch, or their recent paid reports, with score, date and the number of serious findings. The PDF carries your company name and logo when you have set them.',
 			},
