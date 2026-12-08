@@ -13,6 +13,8 @@ const fixRereview = require('./url-review-fix-rereview');
 const COLLECTION = 'url_review_fix_diff_packs';
 const STATUSES = ['pending', 'approved', 'rejected'];
 const KINDS = ['git', 'cms'];
+/** Keys auto-enqueued for cyber fix packs when wire defaults apply (#4854). */
+const CYBER_FINDING_KEYS = ['sec-hsts', 'sec-dmarc'];
 
 function clip(value, max) {
 	const text = String(value == null ? '' : value)
@@ -103,6 +105,29 @@ function summarize(items) {
 		if (item && Object.prototype.hasOwnProperty.call(counts, item.status)) counts[item.status]++;
 	}
 	return { total: (items || []).length, byStatus: counts };
+}
+
+function previewTarget(row) {
+	const kind = String((row && row.kind) || '')
+		.trim()
+		.toLowerCase();
+	if (kind === 'cms') return row.title || '—';
+	return row.path || '—';
+}
+
+/** Map a desk row finding ref (id or rule key) to report finding ids for fixOffers.requestRecord. */
+function findingIdsForRereview(report, findingRef) {
+	const ref = String(findingRef || '').trim();
+	if (!ref) return [];
+	const findings = (report && report.insights && report.insights.findings) || [];
+	const upper = ref.toUpperCase();
+	const byId = findings.find((f) => String(f.id || '').toUpperCase() === upper);
+	if (byId && byId.id) return [String(byId.id)];
+	const byKey = findings.filter((f) => String(f.key || '') === ref);
+	const ids = byKey.map((f) => f.id).filter(Boolean);
+	if (ids.length) return ids.map(String);
+	if (/^F-\d+/i.test(ref)) return [ref];
+	return [];
 }
 
 async function deskRows(db, deps) {
@@ -217,7 +242,13 @@ async function deskQueueRereview(req, res, operator, deps) {
 	if (!snap.exists) return fail(res, 404, 'That fix pack is not saved.');
 	const row = snap.data() || {};
 	if (row.status !== 'approved') return fail(res, 400, 'Only approved packs can queue a re-review.');
-	const out = await deskOutcomes.queueOperatorRereview(deps.db, Object.assign({ id }, deskRow(id, row)), operator, deps);
+	let pack = Object.assign({ id }, deskRow(id, row));
+	if (pack.reportId && pack.findingId) {
+		const original = await deskOutcomes.loadReportRow(deps.db, pack.reportId);
+		const resolved = findingIdsForRereview(original && original.report, pack.findingId);
+		if (resolved.length) pack = Object.assign({}, pack, { findingId: resolved[0] });
+	}
+	const out = await deskOutcomes.queueOperatorRereview(deps.db, pack, operator, deps);
 	if (out.error) return fail(res, out.rereview ? 409 : 400, out.error);
 	let rereview = null;
 	try {
@@ -244,8 +275,11 @@ module.exports = {
 	COLLECTION,
 	STATUSES,
 	KINDS,
+	CYBER_FINDING_KEYS,
 	recordFromBody,
 	deskRow,
+	previewTarget,
+	findingIdsForRereview,
 	summarize,
 	deskRows,
 	decisionPatch,
