@@ -3,11 +3,12 @@
 /**
  * Seed Firestore review_engine/config with Blindar C+ brain knobs (#4922).
  *
- * Omits aiProbePrompts (large; git defaults in url-review-ai-probe-prompts.js apply until overridden).
+ * By default omits aiProbePrompts. Pass --with-prompts to merge the full probe pack into Firestore.
  *
  * Usage:
  *   node scripts/blindar-seed-brain.js           # merge-write (default fields only)
  *   node scripts/blindar-seed-brain.js --dry-run
+ *   node scripts/blindar-seed-brain.js --with-prompts
  *
  * Auth: GOOGLE_APPLICATION_CREDENTIALS or gcloud application-default credentials.
  * Project: GCLOUD_PROJECT, GCP_PROJECT, or carlosm-interactive-cv.
@@ -27,9 +28,9 @@ function plain(obj) {
 	return JSON.parse(JSON.stringify(obj));
 }
 
-function buildPayload() {
+function buildPayload(withPrompts) {
 	const d = DEFAULTS;
-	return {
+	const payload = {
 		version: d.version,
 		canary: d.canary,
 		areaWeight: plain(d.areaWeight),
@@ -39,9 +40,15 @@ function buildPayload() {
 		rescueIntro: [...d.rescueIntro],
 		blindar: '#4922',
 		updatedAt: new Date().toISOString(),
-		aiProbePromptsNote:
-			'Not seeded; defaults from functions/url-review-ai-probe-prompts.js until a smaller override is needed.',
 	};
+	if (withPrompts) {
+		payload.aiProbePrompts = plain(d.aiProbePrompts);
+		payload.aiProbePromptsNote = 'Seeded from url-review-ai-probe-prompts.js via --with-prompts.';
+	} else {
+		payload.aiProbePromptsNote =
+			'Not seeded; defaults from functions/url-review-ai-probe-prompts.js until a smaller override is needed.';
+	}
+	return payload;
 }
 
 function summarize(payload) {
@@ -51,6 +58,7 @@ function summarize(payload) {
 		if (typeof payload[k] === 'object' && payload[k] !== null && !Array.isArray(payload[k])) {
 			return `  ${k}: ${JSON.stringify(payload[k])}`;
 		}
+		if (k === 'aiProbePrompts') return `  ${k}: langs=${Object.keys(payload[k]||{}).join(',')}`;
 		if (k === 'aiProbePromptsNote') return `  ${k}: (note)`;
 		return `  ${k}: ${JSON.stringify(payload[k])}`;
 	});
@@ -59,7 +67,8 @@ function summarize(payload) {
 
 async function main() {
 	const dry = process.argv.includes('--dry-run');
-	const payload = buildPayload();
+	const withPrompts = process.argv.includes('--with-prompts');
+	const payload = buildPayload(withPrompts);
 
 	console.log('project:', PROJECT);
 	console.log('doc:', DOC_PATH);
