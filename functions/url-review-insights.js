@@ -42,6 +42,7 @@ const contentGap = require('./url-review-content-gap');
 const seoLane = require('./url-review-seo');
 const seoGeoAggregate = require('./url-review-seo-geo-aggregate');
 const { hostOf, blockedAnswer, botCheckSaid } = seoLane;
+const mediaLane = require('./url-review-media');
 const outcomes = require('./url-review-outcomes');
 const brain = require('./url-review-config');
 const originsLane = require('./url-review-privacy-origins');
@@ -266,38 +267,6 @@ function cspDirectives(value) {
 
 function framesGuarded(xfo) {
 	return !!xfo && !/allow-from/i.test(xfo);
-}
-
-const IMAGE_MIN = 30720;
-const OLD_IMAGE = /^image\/(jpeg|png|gif)$/i;
-
-function imageName(src) {
-	let name = String(src || '');
-	try {
-		name = decodeURIComponent(new URL(name).pathname.split('/').filter(Boolean).pop() || name);
-	} catch (error) {
-		/* keep the raw address */
-	}
-	return name.length > 40 ? name.slice(0, 39) + '…' : name;
-}
-
-function kbOf(bytes) {
-	return Math.round((bytes || 0) / 1024) + ' KB';
-}
-
-// One row per image address across the browsed pages, with every page it was seen on.
-function browsedImages(browsed) {
-	const seen = new Map();
-	const lists = [[(browsed.start && browsed.start.finalPath) || '/', browsed.start && browsed.start.images]].concat(
-		(browsed.pages || []).map((page) => [page.path, page.images])
-	);
-	lists.forEach(([path, rows]) =>
-		(rows || []).forEach((row) => {
-			if (seen.has(row.src)) seen.get(row.src).pages.push(path);
-			else seen.set(row.src, Object.assign({ pages: [path] }, row));
-		})
-	);
-	return [...seen.values()];
 }
 
 const COOP_GUARDED = ['same-origin', 'same-origin-allow-popups', 'noopener-allow-popups'];
@@ -3961,156 +3930,7 @@ function analyze(input) {
 			say('pf-blocking.fix'),
 			{ count: blocking, effort: 'minutes', cases: ['PF-02'] }
 		);
-	const noSize = face.signals ? face.signals.imgNoSize || 0 : 0;
-	if (noSize > 3)
-		add(
-			'Performance',
-			'risk',
-			'low',
-			'pf-cls',
-			say('pf-cls.title', { n: noSize }),
-			say('pf-cls.evidence'),
-			say('pf-cls.fix'),
-			{ count: noSize, effort: 'hours', cases: ['VIS-01'] }
-		);
-	if (browsed && browsed.start && Array.isArray(browsed.start.images)) {
-		const imgs = browsedImages(browsed);
-		const imgPages = (list) => [
-			...new Set(
-				[].concat.apply(
-					[],
-					list.map((row) => row.pages)
-				)
-			),
-		];
-		const where = (row) => say('pf-img.where', { name: imageName(row.src), page: row.pages[0] });
-		const checked = say('pagesN', { n: imgPages(imgs).length || 1 });
-		const oversized = imgs
-			.filter((row) => row.bytes >= IMAGE_MIN && row.nw > 2 * row.w)
-			.map((row) =>
-				Object.assign(
-					{ save: Math.round(row.bytes * Math.max(0, 1 - (4 * row.w * row.h) / (row.nw * row.nh || 1))) },
-					row
-				)
-			)
-			.sort((a, b) => b.save - a.save);
-		const sizeSave = oversized.reduce((sum, row) => sum + row.save, 0);
-		if (oversized.length)
-			add(
-				'Performance',
-				'risk',
-				sizeSave > 512000 ? 'medium' : 'low',
-				'pf-img-size',
-				say('pf-img-size.title', { n: oversized.length }),
-				say('pf-img-size.evidence', {
-					list: some(
-						oversized.map((row) =>
-							say('pf-img-size.row', {
-								where: where(row),
-								nw: row.nw,
-								nh: row.nh,
-								w: row.w,
-								h: row.h,
-								kb: kbOf(row.bytes),
-								save: kbOf(row.save),
-							})
-						),
-						4
-					),
-					save: kbOf(sizeSave),
-				}),
-				say('pf-img-size.fix'),
-				{ pages: imgPages(oversized), count: oversized.length, effort: 'hours' }
-			);
-		else
-			add(
-				'Performance',
-				'pass',
-				'info',
-				'pf-img-size',
-				say('pf-img-size.pass.title'),
-				say('pf-img-size.pass.evidence', { pages: checked }),
-				''
-			);
-		const oldFormat = imgs
-			.filter((row) => row.bytes >= IMAGE_MIN && OLD_IMAGE.test(row.mime))
-			.map((row) => Object.assign({ save: Math.round(row.bytes * 0.3) }, row))
-			.sort((a, b) => b.save - a.save);
-		const formatSave = oldFormat.reduce((sum, row) => sum + row.save, 0);
-		if (oldFormat.length)
-			add(
-				'Performance',
-				'risk',
-				formatSave > 512000 ? 'medium' : 'low',
-				'pf-img-format',
-				say('pf-img-format.title', { n: oldFormat.length }),
-				say('pf-img-format.evidence', {
-					list: some(
-						oldFormat.map((row) =>
-							say('pf-img-format.row', {
-								where: where(row),
-								type: row.mime.replace(/^image\//i, '').toUpperCase(),
-								kb: kbOf(row.bytes),
-							})
-						),
-						4
-					),
-					save: kbOf(formatSave),
-				}),
-				say('pf-img-format.fix'),
-				{ pages: imgPages(oldFormat), count: oldFormat.length, effort: 'hours' }
-			);
-		else
-			add(
-				'Performance',
-				'pass',
-				'info',
-				'pf-img-format',
-				say('pf-img-format.pass.title'),
-				say('pf-img-format.pass.evidence', { pages: checked }),
-				''
-			);
-		const lcpLazy = imgs.find((row) => row.lcp && row.lazy);
-		const eager = imgs.filter((row) => row.top > row.fold && !row.lazy);
-		const eagerText = say('pf-img-lazy.eager', { n: eager.length });
-		if (lcpLazy)
-			add(
-				'Performance',
-				'risk',
-				'medium',
-				'pf-img-lazy',
-				say('pf-img-lazy.title'),
-				say('pf-img-lazy.evidence', {
-					where: where(lcpLazy),
-					also: eager.length > 3 ? say('pf-img-lazy.also', { eager: eagerText }) : '',
-				}),
-				say('pf-img-lazy.fix', { also: eager.length > 3 ? say('pf-img-lazy.alsoFix') : '' }),
-				{ pages: lcpLazy.pages, effort: 'minutes' }
-			);
-		else if (eager.length > 3)
-			add(
-				'Performance',
-				'risk',
-				'low',
-				'pf-img-lazy',
-				eagerText,
-				say('pf-img-lazy.eager.evidence', { list: some(eager.map(where), 4) }),
-				say('pf-img-lazy.eager.fix'),
-				{ pages: imgPages(eager), count: eager.length, effort: 'minutes' }
-			);
-		else
-			add(
-				'Performance',
-				'pass',
-				'info',
-				'pf-img-lazy',
-				say('pf-img-lazy.pass.title'),
-				say('pf-img-lazy.pass.evidence', {
-					eager: eager.length ? say('pf-img-lazy.within', { eager: eagerText }) : say('pf-img-lazy.none'),
-				}),
-				''
-			);
-	}
+	mediaLane.findings(mediaLane.summarizeMedia({ browsed, face }), add);
 	const back = browsed && browsed.backForward;
 	if (back && back.ran) {
 		const blockers = (back.reasons || [])
