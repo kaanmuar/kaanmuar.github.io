@@ -13,6 +13,7 @@ const SCOUT_LABEL = {
 	'agency-prospect': 'Agency prospect',
 	'live-reports': 'Live Reports',
 	'pages-weight': 'Pages weight',
+	'repo-clones': 'Repo clones',
 	agency: 'Agency buy-click',
 };
 const CADENCE = {
@@ -26,6 +27,7 @@ const CADENCE = {
 	'agency-prospect': 7,
 	'live-reports': 2,
 	'pages-weight': 7,
+	'repo-clones': 7,
 	agency: 1,
 };
 const rowsOf = (block) => (block && Array.isArray(block.rows) ? block.rows : Array.isArray(block) ? block : []);
@@ -200,7 +202,7 @@ export function view(ctx) {
         <button type="button" class="jv-btn" data-go="learn">Playbook locks</button>
         <button type="button" class="jv-btn" data-act="export-csv">Export this tab (CSV)</button>
     </div>
-    <p class="jv-note">Learning is private to you and the scouts — never public hub posts or tool-scout draft PR bodies. Cadence: tool 7d · engagement 2d · field-sweep & trending 3d · hound 2d · buffer-media 1d · promoter & agency-prospect 7d · live-reports 2d · pages-weight 7d.</p>`;
+    <p class="jv-note">Learning is private to you and the scouts — never public hub posts or tool-scout draft PR bodies. Cadence: tool 7d · engagement 2d · field-sweep & trending 3d · hound 2d · buffer-media 1d · promoter & agency-prospect 7d · live-reports 2d · pages-weight 7d · repo-clones 7d.</p>`;
 
 	if (!learn && !scoutsSnap) {
 		return (
@@ -227,6 +229,7 @@ export function view(ctx) {
         ${panel('scouts-agency-prospect', learnTitle('agency-prospect'), learnBody('agency-prospect'), { wide: true, data: byScout['agency-prospect'] ? [byScout['agency-prospect']] : [] })}
         ${panel('scouts-live-reports', learnTitle('live-reports'), learnBody('live-reports'), { wide: true, data: byScout['live-reports'] ? [byScout['live-reports']] : [] })}
         ${panel('scouts-pages-weight', learnTitle('pages-weight'), learnBody('pages-weight'), { wide: true, data: byScout['pages-weight'] ? [byScout['pages-weight']] : [] })}
+        ${panel('scouts-repo-clones', learnTitle('repo-clones'), learnBody('repo-clones'), { wide: true, data: byScout['repo-clones'] ? [byScout['repo-clones']] : [] })}
         ${panel('scouts-agency', 'Agency prospects + buy-click', agencyBody, { wide: true, data: agencyRows })}
         ${panel('scouts-handoff', `Handoff${open.length ? ' · ' + open.length : ''}`, handoffBody, { wide: true, data: open })}
         ${panel('scouts-digest', 'Digest', digestBody, { wide: true, data: asked })}

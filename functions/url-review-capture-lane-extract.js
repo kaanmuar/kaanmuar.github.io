@@ -79,6 +79,26 @@ function evidenceSuffix(captureSummary, lane) {
 	return '';
 }
 
+/** One-shot helper: append the lane bundle note to the first actionable finding evidence string. */
+function attachBundleNote(captureSummary, lane) {
+	let bundleNote = evidenceSuffix(captureSummary, lane);
+	return function withBundle(text) {
+		if (!bundleNote) return text;
+		const suffix = bundleNote;
+		bundleNote = '';
+		return english(text) + suffix;
+	};
+}
+
+/** Wrap add() so the first fail/risk finding in `area` gets the capture bundle suffix. */
+function bundleAdd(add, withBundle, area) {
+	const lane = String(area || '');
+	return (a, verdict, severity, key, title, evidence, fix, opts) => {
+		if (a === lane && (verdict === 'fail' || verdict === 'risk')) evidence = withBundle(evidence);
+		add(a, verdict, severity, key, title, evidence, fix, opts);
+	};
+}
+
 module.exports = {
 	laneReady,
 	partsForLane,
@@ -86,4 +106,6 @@ module.exports = {
 	evidenceSuffix,
 	domEvidenceSuffix,
 	privacyEvidenceSuffix,
+	attachBundleNote,
+	bundleAdd,
 };

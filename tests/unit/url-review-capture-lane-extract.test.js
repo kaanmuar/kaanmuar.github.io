@@ -46,7 +46,31 @@ test('extractForLane returns only hinted populated artifacts', () => {
 test('evidenceSuffix is empty until the lane is ready', () => {
 	const sum = bundle.summarize(RICH);
 	assert.match(laneExtract.evidenceSuffix(sum, 'seo'), /capture bundle/);
+	assert.match(laneExtract.evidenceSuffix(sum, 'geo'), /capture bundle/);
+	assert.match(laneExtract.evidenceSuffix(sum, 'forms'), /capture bundle/);
 	assert.match(laneExtract.evidenceSuffix(sum, 'privacy'), /HAR entries/);
 	const blank = bundle.summarize(bundle.emptyBundle());
 	assert.equal(laneExtract.evidenceSuffix(blank, 'seo'), '');
+});
+
+test('attachBundleNote and bundleAdd append once on first actionable finding', () => {
+	const sum = {
+		ok: true,
+		lanes: { geo: { ready: true, parts: ['dom'], missing: [] } },
+		counts: { domHtmlChars: 800 },
+	};
+	const withBundle = laneExtract.attachBundleNote(sum, 'geo');
+	const rows = [];
+	const add = (area, verdict, severity, key, title, evidence) => {
+		rows.push({ area, verdict, key, evidence });
+	};
+	const geoAdd = laneExtract.bundleAdd(add, withBundle, 'GEO');
+	geoAdd('GEO', 'pass', 'info', 'geo-pass', 't', 'plain pass evidence');
+	geoAdd('GEO', 'fail', 'high', 'geo-fail', 't', 'plain fail evidence');
+	geoAdd('GEO', 'risk', 'low', 'geo-risk', 't', 'plain risk evidence');
+	assert.equal(rows[0].evidence, 'plain pass evidence');
+	assert.match(rows[1].evidence, /plain fail evidence/);
+	assert.match(rows[1].evidence, /capture bundle/i);
+	assert.match(rows[1].evidence, /800/);
+	assert.equal(rows[2].evidence, 'plain risk evidence');
 });
