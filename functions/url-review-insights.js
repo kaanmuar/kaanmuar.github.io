@@ -38,6 +38,7 @@ const tlsGrade = require('./url-review-tls-grade');
 const confidence = require('./url-review-confidence');
 const consentProof = require('./qa-review-consent-proof');
 const contentGap = require('./url-review-content-gap');
+const seo = require('./url-review-seo');
 const outcomes = require('./url-review-outcomes');
 
 const BROWSER_READ_NOTE = english(say('warn.browserRead'));
@@ -1109,19 +1110,17 @@ function libraryChecks(ctx, add) {
 	const [verdict, severity] = LIB_SEVERITY[flawed[0].worst] || LIB_SEVERITY.medium;
 	const evidence = say('sec-libraries.evidence', {
 		rows: {
-			items: flawed
-				.slice(0, 4)
-				.map((row, index) =>
-					say('sec-libraries.row', {
-						name: row.name,
-						version: row.version,
-						where: where(row),
-						flaws: say('sec-libraries.flaws', { n: row.flaws }),
-						worst: worst(row),
-						ids: row.ids.length ? say('sec-libraries.ids', { list: { items: row.ids } }) : '',
-						summary: index === 0 && row.summary ? ' ' + row.summary.replace(/\.?$/, '.') : '',
-					})
-				),
+			items: flawed.slice(0, 4).map((row, index) =>
+				say('sec-libraries.row', {
+					name: row.name,
+					version: row.version,
+					where: where(row),
+					flaws: say('sec-libraries.flaws', { n: row.flaws }),
+					worst: worst(row),
+					ids: row.ids.length ? say('sec-libraries.ids', { list: { items: row.ids } }) : '',
+					summary: index === 0 && row.summary ? ' ' + row.summary.replace(/\.?$/, '.') : '',
+				})
+			),
 			sep: ' ',
 		},
 		more: flawed.length > 4 ? say('sec-libraries.more', { n: flawed.length - 4 }) : '',
@@ -1269,9 +1268,7 @@ function browserChecks(b, add, ctx) {
 			const locatorHint = group.selector
 				? ' matching ' + group.selector
 				: group.role || group.name
-					? ' matching role ' +
-						(group.role || 'node') +
-						(group.name ? ' named “' + group.name + '”' : '')
+					? ' matching role ' + (group.role || 'node') + (group.name ? ' named “' + group.name + '”' : '')
 					: '';
 			add(
 				'Accessibility',
@@ -1283,9 +1280,7 @@ function browserChecks(b, add, ctx) {
 					version: axe.version,
 					elements: say('a11y.elements', { n: group.count }),
 					pages: some(group.pages, 3),
-					example: examples.length
-						? say('a11y.example', { list: { items: examples.slice(0, 2), join: 'and' } })
-						: '',
+					example: examples.length ? say('a11y.example', { list: { items: examples.slice(0, 2), join: 'and' } }) : '',
 					impact: say('ax.impact.' + group.impact),
 					locator: locatorHint,
 				}),
@@ -2598,170 +2593,7 @@ function analyze(input) {
 		);
 	}
 	const noindexPaths = new Set(allNoindex.map((row) => row.path));
-	const noCanonical = read.filter(
-		(page) => !(page.inspect.seo && page.inspect.seo.canonicalAbs) && !noindexPaths.has(page.path || pathOf(page.url))
-	);
-	if (noCanonical.length && read.length) {
-		add(
-			'SEO',
-			'risk',
-			'low',
-			'seo-canonical-missing',
-			say('seo-canonical-missing.title', { n: noCanonical.length }),
-			say('seo-canonical-missing.evidence', {
-				list: some(
-					noCanonical.map((page) => page.path),
-					4
-				),
-			}),
-			say('seo-canonical-missing.fix'),
-			{ pages: noCanonical.map((page) => page.path), effort: 'minutes', cases: ['CT-02'] }
-		);
-	}
-
-	const untitled = read.filter((page) => !page.inspect.title);
-	if (untitled.length) {
-		add(
-			'SEO',
-			'fail',
-			'high',
-			'seo-title-missing',
-			say('seo-title-missing.title', { n: untitled.length }),
-			say('listDot', {
-				list: some(
-					untitled.map((page) => page.path),
-					4
-				),
-			}),
-			say('seo-title-missing.fix'),
-			{ pages: untitled.map((page) => page.path), effort: 'minutes', cases: ['FN-02', 'FN-07'] }
-		);
-	} else if (read.length)
-		add(
-			'SEO',
-			'pass',
-			'info',
-			'seo-title-missing',
-			say('seo-title-missing.pass.title'),
-			say('pagesChecked', { n: read.length }),
-			'',
-			{ cases: ['FN-02', 'FN-07'] }
-		);
-	const groupBy = (getter) => {
-		const map = new Map();
-		read.forEach((page) => {
-			if (!indexablePaths.has(page.path)) return;
-			const value = getter(page);
-			if (!value) return;
-			if (!map.has(value)) map.set(value, { paths: [], urls: new Set() });
-			const entry = map.get(value);
-			entry.paths.push(page.path);
-			entry.urls.add(normal(page.url));
-		});
-		return [...map.entries()]
-			.filter((pair) => pair[1].urls.size > 1)
-			.map(([value, entry]) => ({ value, paths: entry.paths }));
-	};
-	const dupTitles = groupBy((page) => page.inspect.title);
-	const dupDescriptions = groupBy((page) => page.inspect.description);
-	if (dupTitles.length) {
-		add(
-			'SEO',
-			'risk',
-			'medium',
-			'seo-duplicate-titles',
-			say('seo-duplicate-titles.title', { n: dupTitles.length }),
-			say('listDot', {
-				list: {
-					items: dupTitles
-						.slice(0, 3)
-						.map((item) => say('seo-duplicate.row', { value: item.value.slice(0, 70), pages: some(item.paths, 3) })),
-					sep: '. ',
-				},
-			}),
-			say('seo-duplicate-titles.fix'),
-			{
-				pages: [].concat.apply(
-					[],
-					dupTitles.map((item) => item.paths)
-				),
-				effort: 'hours',
-				cases: ['FN-08'],
-			}
-		);
-	}
-	const noDescription = read.filter((page) => !page.inspect.description);
-	if (noDescription.length) {
-		add(
-			'SEO',
-			'risk',
-			'medium',
-			'seo-description-missing',
-			say('seo-description-missing.title', { n: noDescription.length }),
-			say('seo-description-missing.evidence', {
-				list: some(
-					noDescription.map((page) => page.path),
-					4
-				),
-			}),
-			say('seo-description-missing.fix'),
-			{ pages: noDescription.map((page) => page.path), effort: 'hours', cases: ['CT-01'] }
-		);
-	} else if (read.length)
-		add(
-			'SEO',
-			'pass',
-			'info',
-			'seo-description-missing',
-			say('seo-description-missing.pass.title'),
-			say('pagesChecked', { n: read.length }),
-			'',
-			{ cases: ['CT-01'] }
-		);
-	if (dupDescriptions.length) {
-		add(
-			'SEO',
-			'risk',
-			'low',
-			'seo-duplicate-descriptions',
-			say('seo-duplicate-descriptions.title', { n: dupDescriptions.length }),
-			say('listDot', {
-				list: {
-					items: dupDescriptions
-						.slice(0, 2)
-						.map((item) => say('seo-duplicate.rowCut', { value: item.value.slice(0, 70), pages: some(item.paths, 3) })),
-					sep: '. ',
-				},
-			}),
-			say('seo-duplicate-descriptions.fix'),
-			{
-				pages: [].concat.apply(
-					[],
-					dupDescriptions.map((item) => item.paths)
-				),
-				effort: 'hours',
-				cases: ['CT-01'],
-			}
-		);
-	}
-	const longTitles = read.filter((page) => (page.inspect.title || '').length > 65);
-	if (longTitles.length) {
-		add(
-			'SEO',
-			'risk',
-			'low',
-			'seo-title-length',
-			say('seo-title-length.title', { n: longTitles.length }),
-			say('seo-title-length.evidence', {
-				list: some(
-					longTitles.map((page) => say('pathNote', { path: page.path, note: page.inspect.title.length })),
-					4
-				),
-			}),
-			say('seo-title-length.fix'),
-			{ pages: longTitles.map((page) => page.path), effort: 'minutes' }
-		);
-	}
+	seo.metaFindings(read, add, { indexablePaths, noindexPaths });
 	const thin = read.filter(
 		(page) => page.depth > 0 && indexablePaths.has(page.path) && (page.inspect.words || 0) < 150
 	);
@@ -3161,15 +2993,13 @@ function analyze(input) {
 			say('geo-crawlers.title', { n: answerBlocked.length }),
 			say('geo-crawlers.evidence', {
 				list: {
-					items: answerBlocked
-						.slice(0, 5)
-						.map((bot) =>
-							say('geo-crawlers.row', {
-								token: bot.token,
-								product: bot.product,
-								rule: bot.rule ? say('geo-crawlers.by', { rule: bot.rule }) : '',
-							})
-						),
+					items: answerBlocked.slice(0, 5).map((bot) =>
+						say('geo-crawlers.row', {
+							token: bot.token,
+							product: bot.product,
+							rule: bot.rule ? say('geo-crawlers.by', { rule: bot.rule }) : '',
+						})
+					),
 				},
 			}),
 			say('geo-crawlers.fix'),
@@ -3257,10 +3087,7 @@ function analyze(input) {
 	const geoAgentReports = geoAgent.findings({ extras, pages }, add);
 	const cite = extras.geoCitation;
 	if (cite && cite.ok && cite.citations && cite.citations.length) {
-		geoCitation.findings(
-			{ brandHost: cite.brandHost || host, topic: cite.topic, citations: cite.citations },
-			add
-		);
+		geoCitation.findings({ brandHost: cite.brandHost || host, topic: cite.topic, citations: cite.citations }, add);
 	}
 	const llmsReport = geoAgentReports.llms;
 	const homeSchema = (face.schema && face.schema.items) || [];
@@ -4896,8 +4723,7 @@ function analyze(input) {
 			gscInput.reviewedPaths && gscInput.reviewedPaths.length
 				? gscInput.reviewedPaths
 				: indexable.map((row) => row.path).filter(Boolean);
-		const gscPayload =
-			reviewedPaths.length ? Object.assign({}, gscInput, { reviewedPaths }) : gscInput;
+		const gscPayload = reviewedPaths.length ? Object.assign({}, gscInput, { reviewedPaths }) : gscInput;
 		gscOutcomes.findings(gscPayload, add);
 		cannibalMapReport = gscOutcomes.cannibalMap(gscPayload);
 	}
@@ -5212,7 +5038,10 @@ function analyze(input) {
 		analytics,
 		security,
 		trust: trustGrade.trustGrade(findings),
-		outcomes: outcomes.build({ findings: ordered, score: { overall, grade: grade(overall), areas, totals, severities } }),
+		outcomes: outcomes.build({
+			findings: ordered,
+			score: { overall, grade: grade(overall), areas, totals, severities },
+		}),
 		chat,
 		carbon,
 		headOrder: headReport,
