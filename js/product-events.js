@@ -21,6 +21,19 @@
 	const PAYWALL_SURFACES = ['soft_preview', 'frost_preview', 'unpaid_report', 'pay_sheet', 'soft_quota'];
 	const TAB_GROUPS = ['case_layer', 'finding_area', 'finding_verdict'];
 	const FEEDBACK_VERDICTS = ['false_positive', 'wont_fix', 'mute', 'helpful'];
+	const VERIFY_INDEXNOW_PATHS = ['desk', 'content_gap'];
+	const VERIFY_INDEXNOW_PHASES = ['enqueue', 'approve'];
+	const VERIFY_INDEXNOW_STATUS_BUCKETS = ['none', 'ok_2xx', 'throttled_429', 'client_4xx', 'server_5xx', 'other'];
+	const VERIFY_INDEXNOW_LATENCY_BUCKETS = ['unknown', 'lt_250ms', 'lt_1s', 'lt_5s', 'gte_5s'];
+
+	function verifyIndexNowLabel(params) {
+		const p = params || {};
+		if (!VERIFY_INDEXNOW_PATHS.includes(p.path)) return null;
+		if (!VERIFY_INDEXNOW_PHASES.includes(p.phase)) return null;
+		if (!VERIFY_INDEXNOW_STATUS_BUCKETS.includes(p.status_bucket)) return null;
+		if (!VERIFY_INDEXNOW_LATENCY_BUCKETS.includes(p.latency_bucket)) return null;
+		return p.path + ':' + p.phase + ':' + p.status_bucket + ':' + p.latency_bucket;
+	}
 
 	function slug(value) {
 		return String(value == null ? '' : value)
@@ -59,6 +72,10 @@
 				return FEEDBACK_VERDICTS.includes(p.verdict) && finding ? p.verdict + ':' + finding : null;
 			},
 		},
+		fix_diff_verify_indexnow_submitted: { kind: 'run', label: verifyIndexNowLabel },
+		fix_diff_verify_indexnow_throttled: { kind: 'run', label: verifyIndexNowLabel },
+		fix_diff_verify_indexnow_rejected: { kind: 'run', label: verifyIndexNowLabel },
+		fix_diff_verify_indexnow_skipped_unchanged: { kind: 'run', label: verifyIndexNowLabel },
 	};
 
 	function names() {

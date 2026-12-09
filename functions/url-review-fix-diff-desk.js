@@ -238,6 +238,7 @@ async function deskDecide(req, res, operator, deps) {
 				fetch: deps && deps.fetch,
 				nowMs: deps.nowMs,
 				key: body.indexNowKey || body.key,
+				db: deps.db,
 				operator,
 				note: deps && deps.note,
 			});
