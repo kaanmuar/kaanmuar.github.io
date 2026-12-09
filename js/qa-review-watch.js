@@ -2561,6 +2561,129 @@
 		];
 	}
 
+	function playwrightGeo(watch, by, line) {
+		const item = by.geo && by.geo[0];
+		if (!item) return [];
+		const keys = keep(item.data.keys || [], SAFE.key, 12);
+		const paths = item.data.paths && item.data.paths.length ? keep(item.data.paths, SAFE.path, 6) : ['/'];
+		const homePaths =
+			paths.indexOf('/') !== -1 ? paths : ['/'].concat(paths.filter((path) => path !== '/')).slice(0, 2);
+		const llmsPaths = paths.filter((path) => /llms\.txt$/i.test(path));
+		const wantLlms = keys.some((key) => key === 'geo-llms' || /^geo-llms-/.test(key));
+		const wantCrawlers = keys.indexOf('geo-crawlers') !== -1 || keys.indexOf('geo-crawlers-partial') !== -1;
+		const wantJsOnly = keys.indexOf('geo-js-only') !== -1;
+		const wantEntity =
+			keys.indexOf('geo-entity') !== -1 ||
+			keys.indexOf('geo-entity-present') !== -1 ||
+			keys.indexOf('geo-entity-none') !== -1;
+		const wantNoai = keys.indexOf('geo-noai') !== -1;
+		if (!wantLlms && !wantCrawlers && !wantJsOnly && !wantEntity && !wantNoai) return [];
+		const tests = [];
+		const label = ids(by.geo);
+		if (wantCrawlers) {
+			tests.push(
+				'test(' + q(label + ' · answer crawlers in robots.txt') + ', async ({ request }) => {',
+				'  const robots = await request.get(BASE + "/robots.txt");',
+				'  expect(robots.ok(), "robots.txt status").toBeTruthy();',
+				'  const body = await robots.text();',
+				'  const tokens = ["OAI-SearchBot", "Claude-SearchBot", "PerplexityBot"];',
+				'  const lines = body.split(/\\r?\\n/);',
+				'  let agent = "*";',
+				'  const blocked = [];',
+				'  for (const raw of lines) {',
+				'    const row = raw.trim();',
+				'    if (!row || row.startsWith("#")) continue;',
+				'    const ua = row.match(/^User-agent:\\s*(.+)$/i);',
+				'    if (ua) { agent = ua[1].trim(); continue; }',
+				'    const dis = row.match(/^Disallow:\\s*(.*)$/i);',
+				'    if (!dis) continue;',
+				'    const path = dis[1].trim();',
+				'    if (tokens.includes(agent) && (path === "/" || path === "/*")) blocked.push(agent);',
+				'  }',
+				'  expect(blocked, "answer bots blocked at /").toEqual([]);',
+				'});',
+				''
+			);
+		}
+		if (wantLlms) {
+			const targets = llmsPaths.length ? llmsPaths : ['/llms.txt'];
+			tests.push(
+				'for (const path of ' + JSON.stringify(targets) + ') {',
+				'  test(' + q(label + ' · llms.txt on ') + ' + path, async ({ request }) => {',
+				'    const res = await request.get(BASE + path);',
+				'    expect(res.ok(), "llms.txt status on " + path).toBeTruthy();',
+				'    expect((await res.text()).trim().length, "llms.txt body on " + path).toBeGreaterThan(0);',
+				'  });',
+				'}',
+				''
+			);
+		}
+		if (wantJsOnly) {
+			tests.push(
+				'for (const path of ' + JSON.stringify(homePaths) + ') {',
+				'  test(' + q(label + ' · server-rendered text on ') + ' + path, async ({ page }) => {',
+				'    await page.goto(BASE + path, { waitUntil: "domcontentloaded" });',
+				'    const chars = await page.evaluate(() => (document.body && document.body.innerText || "").replace(/\\s+/g, " ").trim().length);',
+				'    expect(chars, "visible text on " + path).toBeGreaterThanOrEqual(300);',
+				'  });',
+				'}',
+				''
+			);
+		}
+		if (wantEntity) {
+			tests.push(
+				'for (const path of ' + JSON.stringify(homePaths) + ') {',
+				'  test(' + q(label + ' · structured entity on ') + ' + path, async ({ page }) => {',
+				'    await page.goto(BASE + path, { waitUntil: "domcontentloaded" });',
+				'    const types = await page.evaluate(() => {',
+				'      const out = [];',
+				'      document.querySelectorAll(\'script[type="application/ld+json"]\').forEach((node) => {',
+				'        try {',
+				'          const data = JSON.parse(node.textContent || "");',
+				'          const rows = Array.isArray(data) ? data : [data];',
+				'          rows.forEach((row) => { if (row && row["@type"]) out.push(String(row["@type"])); });',
+				'        } catch (_) {}',
+				'      });',
+				'      return out;',
+				'    });',
+				'    expect(types.some((type) => /Organization|LocalBusiness|Corporation|WebSite/i.test(type)), "JSON-LD entity on " + path).toBe(true);',
+				'  });',
+				'}',
+				''
+			);
+		}
+		if (wantNoai) {
+			tests.push(
+				'for (const path of ' + JSON.stringify(homePaths) + ') {',
+				'  test(' + q(label + ' · no noai on ') + ' + path, async ({ page }) => {',
+				'    await page.goto(BASE + path, { waitUntil: "domcontentloaded" });',
+				'    const noai = await page.locator(\'meta[name="robots"]\').evaluateAll((els) =>',
+				'      els.some((el) => (el.getAttribute("content") || "").toLowerCase().includes("noai"))',
+				'    );',
+				'    expect(noai, "noai meta on " + path).toBe(false);',
+				'  });',
+				'}',
+				''
+			);
+		}
+		return [
+			{
+				path: 'playwright/qa-lab-geo.spec.js',
+				content: [
+					'// ' + line + ' · AI visibility on ' + watch.base + ' (' + label + ')',
+					'// npm i -D @playwright/test && npx playwright install chromium && npx playwright test playwright/qa-lab-geo.spec.js',
+					'const { test, expect } = require("@playwright/test");',
+					'',
+					'const BASE = ' + q(watch.base) + ';',
+					'',
+				]
+					.concat(tests)
+					.join('\n'),
+			},
+		];
+	}
+
+
 
 	// The pinned cases of a paid fix, as the Playwright suite qa-review-scripts.js writes for them.
 	function pinnedSuite(report, watch, scripts) {
@@ -2627,6 +2750,7 @@
 			'playwright/qa-lab-watch.spec.js',
 			'playwright/qa-lab-seo.spec.js',
 			'playwright/qa-lab-forms.spec.js',
+			'playwright/qa-lab-geo.spec.js',
 			'playwright/qa-lab-media.spec.js',
 			'playwright/qa-lab-perf.spec.js',
 			'axe/qa-lab-axe.spec.js',
@@ -2675,6 +2799,8 @@
 			'npm i -D @playwright/test && npx playwright install chromium && npx playwright test playwright/qa-lab-seo.spec.js',
 		'playwright/qa-lab-forms.spec.js':
 			'npm i -D @playwright/test && npx playwright install chromium && npx playwright test playwright/qa-lab-forms.spec.js',
+		'playwright/qa-lab-geo.spec.js':
+			'npm i -D @playwright/test && npx playwright install chromium && npx playwright test playwright/qa-lab-geo.spec.js',
 		'playwright/qa-lab-media.spec.js':
 			'npm i -D @playwright/test && npx playwright install chromium && npx playwright test playwright/qa-lab-media.spec.js',
 		'axe/qa-lab-axe.spec.js':
@@ -2707,6 +2833,7 @@
 		out.push(...playwrightWatch(watch, by, line));
 		out.push(...playwrightSeo(watch, by, line));
 		out.push(...playwrightForms(watch, by, line));
+		out.push(...playwrightGeo(watch, by, line));
 		out.push(...playwrightMedia(watch, by, line));
 		out.push(...playwrightPerf(watch, by, line));
 		out.push(...pinnedSuite(report, watch, opts.scripts));
