@@ -111,6 +111,8 @@ escape_via_launchctl() {
 		printf_clean_env
 		printf 'cd %q; set +e; ' "$PWD"
 		printf_claude_argv "$real" "$@"
+		# Deferred: $ec expands in the launchctl child, not here.
+		# shellcheck disable=SC2016
 		printf '; ec=$?; exit "$ec"'
 	} > "${TMPDIR:-/tmp}/claude-launchctl.$$.cmd"
 	cmd=$(cat "${TMPDIR:-/tmp}/claude-launchctl.$$.cmd")
@@ -145,6 +147,8 @@ escape_via_osascript() {
 		printf 'cd %q; set +e; ' "$PWD"
 		printf_claude_argv "$real" "$@"
 		# Keep do shell script successful so we can read stdout + exit marker.
+		# Deferred: $ec expands in the osascript child, not here.
+		# shellcheck disable=SC2016
 		printf '; ec=$?; printf "\\n__CLAUDE_EC:%%s" "$ec"'
 	} > "${TMPDIR:-/tmp}/claude-inline.$$.cmd"
 	cmd=$(cat "${TMPDIR:-/tmp}/claude-inline.$$.cmd")
