@@ -2950,6 +2950,7 @@ const fixDiffWire = require('./url-review-fix-diff-wire');
 const softQuota = require('./url-review-soft-quota');
 const egressCooldown = require('./url-review-egress-cooldown');
 const scrapeGuard = require('./url-review-scrape-guard');
+const reviewRunGuard = require('./url-review-run-guard');
 const evidenceDownload = require('./url-review-evidence-download');
 const reviewShare = require('./url-review-share');
 const lookalikes = require('./url-review-lookalikes');
@@ -10388,6 +10389,22 @@ async function runReviewWith(req, res, placeOf, stagingAuth) {
   if (!signedIn.ok) {
     res.status(signedIn.status).json({ error: signedIn.error, signIn: true, apiToken: !!signedIn.apiToken });
     return;
+  }
+  // Blindar C+ (#4955): in-function IP rate limit (cloudfunctions.net bypasses site CF WAF).
+  {
+    const rate = await reviewRunGuard.takeReviewStart(getFirestore(), reviewClientIp(req), {
+      skip: signedIn.via === 'api-token',
+    });
+    if (!rate.ok) {
+      res.set('Retry-After', String(rate.retryAfterSec || 60));
+      res.status(429).json({
+        error: 'rate-limit',
+        code: rate.code || 'review-rate',
+        message: reviewRunGuard.throttleMessage(rate.retryAfterSec || 60),
+        retryAfterSec: rate.retryAfterSec || 60,
+      });
+      return;
+    }
   }
   // Blindar C+ (#4923): optional Turnstile on full runs (off until BLINDAR_REVIEW_TURNSTILE=1 + client mint #4928).
   if (process.env.BLINDAR_REVIEW_TURNSTILE === '1' && signedIn.via !== 'api-token') {
