@@ -994,6 +994,10 @@
   "machine": true
  },
  "Check front-end library versions against a known-flaw list on every release…": "Vérifiez les versions des bibliothèques front-end avec une liste de failles connues à chaque release…",
+ "Check front-end library versions against a known-flaw…": {
+  "text": "Vérifiez les versions de la bibliothèque frontale par rapport à une faille connue…",
+  "machine": true
+ },
  "Check it today:": "Vérifiez-le aujourd’hui :",
  "Check it:": "Vérifiez :",
  "Check labels, contrast and headings on your public pages first.": "Vérifiez d'abord les libellés, le contraste et les titres de vos pages publiques.",

@@ -329,86 +329,6 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-08/feed/02-u-chipax-com.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
-      <title>imactions.agency: 62. The gap: HSTS.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-09/02-u-imactions-agency.html</link>
-      <guid isPermaLink="false">auto-2026-12-09/02-u-imactions-agency</guid>
-      <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.
-
-Takeaway: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
-
-One automated analysis of public pages on 9 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
-Report: https://carlosandmunoz.com/qa-review.html?live=u-imactions-agency
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #Outage #Vulnerability #QA #HSTS #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/02-u-imactions-agency.jpg" length="231843" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/02-u-imactions-agency.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>immosuchmaschine.at: 65. The gap: AI crawler access.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-09/03-u-immosuchmaschine-at.html</link>
-      <guid isPermaLink="false">auto-2026-12-09/03-u-immosuchmaschine-at</guid>
-      <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and the start page reads well without JavaScript. But 2 AI answer or search crawlers are blocked.
-
-Carry this forward: Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training crawlers.
-
-One automated analysis of public pages on 9 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
-Full report: https://carlosandmunoz.com/qa-review.html?live=u-immosuchmaschine-at
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#GEO #DevOps #Outage #QA #AISearch #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/03-u-immosuchmaschine-at.jpg" length="248021" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/03-u-immosuchmaschine-at.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>impacto.com.pe: 44. The gap: the sitemap host.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-09/04-u-impacto-com-pe.html</link>
-      <guid isPermaLink="false">auto-2026-12-09/04-u-impacto-com-pe</guid>
-      <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and model-training crawlers are blocked by choice. But 1436 sitemap URLs point at another host or scheme.
-
-Lesson: Serve sitemap.xml from the same host as the pages it lists, and name it in robots.txt.
-
-One automated analysis of public pages on 9 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.
-Read the complete report: https://carlosandmunoz.com/qa-review.html?live=u-impacto-com-pe
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#SEO #DevOps #Outage #QA #Sitemap #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/04-u-impacto-com-pe.jpg" length="241289" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/04-u-impacto-com-pe.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Scored 47 of 100. The gap: the https redirect.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-09/09-u-importacionesclimatec-com.html</link>
-      <guid isPermaLink="false">auto-2026-12-09/09-u-importacionesclimatec-com</guid>
-      <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But plain http serves the site without redirecting.
-
-Lesson: Redirect every http request to https with one permanent 301, then add HSTS.
-
-One automated analysis of public pages on 9 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.
-Full report: https://carlosandmunoz.com/qa-review.html?live=u-importacionesclimatec-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #Outage #Vulnerability #QA #HTTPS #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/09-u-importacionesclimatec-com.jpg" length="240845" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/09-u-importacionesclimatec-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
       <title>Catch the Damage When AI Regenerates a Section: Screenshot Tests in Playwright</title>
       <link>https://carlosandmunoz.com/social/pick/catch-the-damage-when-ai-regenerates-a-section-screenshot-te.html</link>
       <guid isPermaLink="false">pick/catch-the-damage-when-ai-regenerates-a-section-screenshot-te</guid>
@@ -974,6 +894,62 @@ Via GitHub, by AgriciDaniel, 2026-11-27.
 
 https://github.com/AgriciDaniel/on-page-vision-pro</description>
       <media:content url="https://opengraph.githubassets.com/1/AgriciDaniel/on-page-vision-pro" medium="image"/>
+    </item>
+    <item>
+      <title>AI Migrated Your Test Suite. Would You Notice a Missing Test?</title>
+      <link>https://carlosandmunoz.com/social/pick/ai-migrated-your-test-suite-would-you-notice-a-missing-test.html</link>
+      <guid isPermaLink="false">pick/ai-migrated-your-test-suite-would-you-notice-a-missing-test</guid>
+      <pubDate>Tue, 08 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Testing</category>
+      <description>Ask an AI coding assistant to move a Cypress or Selenium suite to Playwright, and a few seconds later...
+
+Via DEV, by Muhammad Usman, 2026-12-08.
+
+https://dev.to/muhammad_usman_sqa/ai-migrated-your-test-suite-would-you-notice-a-missing-test-56jm</description>
+      <media:content url="https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fzynwhgj6t8c0yl2niyqb.png" medium="image"/>
+    </item>
+    <item>
+      <title>ARIA Snapshots: The Assertion Layer Your Locators Are Missing</title>
+      <link>https://carlosandmunoz.com/social/pick/aria-snapshots-the-assertion-layer-your-locators-are-missing.html</link>
+      <guid isPermaLink="false">pick/aria-snapshots-the-assertion-layer-your-locators-are-missing</guid>
+      <pubDate>Tue, 08 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Accessibility</category>
+      <description>Four suites, three rounds of UI drift, five invisible accessibility regressions. The suite that survived best noticed least — and ARIA snapshots were the only assertions that caught everything.
+
+Via DEV, by Gary Parker, 2026-12-07.
+
+https://garyparker.dev/blog/aria-snapshots-assertion-layer</description>
+      <media:content url="https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fgaryparker.dev%2Fblog%2Faria-snapshots-assertion-layer%2Fopengraph-image" medium="image"/>
+    </item>
+    <item>
+      <title>Before You Finalize Your 2027 Search Plan, Join Us [Free Event]</title>
+      <link>https://carlosandmunoz.com/social/pick/before-you-finalize-your-2027-search-plan-join-us-free-event.html</link>
+      <guid isPermaLink="false">pick/before-you-finalize-your-2027-search-plan-join-us-free-event</guid>
+      <pubDate>Tue, 08 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>GEO</category>
+      <description>Join SEJ's Newsroom, December 9, to decide what to keep in your AI search plan, what to fund in 2027, and how to measure results. The post Before You Finalize Your 2027 Search Plan, Join Us [Free Event] appeared first on Search Engine Journal .
+
+Via Search Engine Journal, by Katie Morton, 2026-12-07.
+
+https://www.searchenginejournal.com/what-belongs-in-your-2027-ai-search-plan-free-sej-live-event/599745/</description>
+      <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/sej-live.webp" medium="image"/>
+    </item>
+    <item>
+      <title>Build effective systems with Cypress Cloud</title>
+      <link>https://carlosandmunoz.com/social/pick/build-effective-systems-with-cypress-cloud.html</link>
+      <guid isPermaLink="false">pick/build-effective-systems-with-cypress-cloud</guid>
+      <pubDate>Tue, 08 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Testing</category>
+      <description>Cypress Cloud now gives you what you need to automate around your test runs, from completing runs programmatically to re-running only the tests that failed last time. Learn eight small systems you can build on top of it, each with an example, a diagram, and links to the docs.
+
+Via Cypress, by The Cypress Team, 2026-12-08.
+
+https://www.cypress.io/blog/build-effective-systems-with-cypress-cloud/</description>
+      <media:content url="https://storage.ghost.io/c/12/89/12899ca1-4786-4eea-b7e1-9c5268baa48a/content/images/2026/12/Build-effect-systems-with-cypress-cloud-1.png" medium="image"/>
     </item>
   </channel>
 </rss>

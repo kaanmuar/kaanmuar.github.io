@@ -736,9 +736,5 @@
   "sec-frame",
   "a11y-labels"
  ],
- "socialPending": {
-  "batch": "auto-2026-12-09",
-  "count": 12,
-  "at": "2026-12-09T11:04:18.375Z"
- }
+ "socialPending": null
 }

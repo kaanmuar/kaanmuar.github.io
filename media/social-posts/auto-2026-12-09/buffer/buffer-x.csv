@@ -1,48 +1,63 @@
 Text,Image URL,Tags,Posting Time
-"ilumel.com: 49. The gap: form labels.
+"importwagen.ad: 42. The gap: form labels.
 
-Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap…
+Give every input a visible label tied to it with for and id. Screen readers announce it, and…
 
-carlosandmunoz.com/qa-review?live=u-ilumel-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-ilumel-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/01-u-ilumel-com.jpg","","2026-12-10 08:35"
-"imactions.agency: 62. The gap: HSTS.
+carlosandmunoz.com/qa-review?live=u-importwagen-ad&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-importwagen-ad","https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/01-u-importwagen-ad.jpg","","2026-12-10 08:35"
+"Scored 68 of 100. The gap: outdated libraries.
 
-Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain…
+Check front-end library versions against a known-flaw…
 
-carlosandmunoz.com/qa-review?live=u-imactions-agency&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-imactions-agency","https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/02-u-imactions-agency.jpg","","2026-12-11 13:25"
-"immosuchmaschine.at: 65. The gap: AI crawler access.
+carlosandmunoz.com/qa-review?live=u-impulseelectricalenterprise-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-impulseelectricalenterprise-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/02-u-impulseelectricalenterprise-com.jpg","","2026-12-11 13:25"
+"in4s.net: 36. The gap: AI crawler access.
 
-Decide per bot in robots.txt: allow the answer engines you want to be…
+Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training…
 
-carlosandmunoz.com/qa-review?live=u-immosuchmaschine-at&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-immosuchmaschine-at","https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/03-u-immosuchmaschine-at.jpg","","2026-12-12 11:35"
-"impacto.com.pe: 44. The gap: the sitemap host.
+carlosandmunoz.com/qa-review?live=u-in4s-net&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-in4s-net","https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/03-u-in4s-net.jpg","","2026-12-12 11:35"
+"inadeh.edu.pa: 38. The gap: the sitemap host.
 
 Serve sitemap.xml from the same host as the pages it lists, and name it in robots.txt.
 
-carlosandmunoz.com/qa-review?live=u-impacto-com-pe&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-impacto-com-pe","https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/04-u-impacto-com-pe.jpg","","2026-12-13 09:50"
-"impactodental.pe: 48. The gap: security.
+carlosandmunoz.com/qa-review?live=u-inadeh-edu-pa&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-inadeh-edu-pa","https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/04-u-inadeh-edu-pa.jpg","","2026-12-13 09:50"
+"inclima.es: 46. The gap: HSTS.
 
-Fix the first security item in the report, then run the review again.
+Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
 
-carlosandmunoz.com/qa-review?live=u-impactodental-pe&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-impactodental-pe
-#WebSecurity #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/05-u-impactodental-pe.jpg","","2026-12-14 16:55"
-"impactpool.org: 70. The gap: page titles.
+carlosandmunoz.com/qa-review?live=u-inclima-es&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-inclima-es
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/05-u-inclima-es.jpg","","2026-12-14 16:55"
+"index-education.com: 48. The gap: alt text.
 
-Give every page a unique title of about 60 characters: the page first, the site second.
+Describe what each image shows in its alt attribute, and use alt="""" on purely…
 
-carlosandmunoz.com/qa-review?live=u-impactpool-org&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-impactpool-org
-#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/06-u-impactpool-org.jpg","","2026-12-15 16:05"
-"Scored 61 of 100. The gap: framing.
+carlosandmunoz.com/qa-review?live=u-index-education-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-index-education-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/06-u-index-education-com.jpg","","2026-12-15 16:05"
+"indianatravelperu.com: 44. The gap: framing.
 
 Send frame-ancestors 'self' in the CSP, or X-Frame-Options: SAMEORIGIN, so…
 
-carlosandmunoz.com/qa-review?live=u-implantesdenicaragua-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-implantesdenicaragua-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/07-u-implantesdenicaragua-com.jpg","","2026-12-16 15:30"
-"Scored 40 of 100. The gap: HSTS.
+carlosandmunoz.com/qa-review?live=u-indianatravelperu-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-indianatravelperu-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/07-u-indianatravelperu-com.jpg","","2026-12-16 15:30"
+"indianschoolsohar.com: 56. The gap: form labels.
 
-Send Strict-Transport-Security with a max-age of at least a year, so…
+Give every input a visible label tied to it with for and id. Screen…
 
-carlosandmunoz.com/qa-review?live=u-implantesyortodoncia-com-uy&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-implantesyortodoncia-com-uy","https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/08-u-implantesyortodoncia-com-uy.jpg","","2026-12-17 11:15"
-"Scored 47 of 100. The gap: the https redirect.
+carlosandmunoz.com/qa-review?live=u-indianschoolsohar-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-indianschoolsohar-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/08-u-indianschoolsohar-com.jpg","","2026-12-17 11:15"
+"inexchange.com: 57. The gap: framing.
 
-Redirect every http request to https with one permanent 301, then…
+Send frame-ancestors 'self' in the CSP, or X-Frame-Options: SAMEORIGIN, so other sites cannot…
 
-carlosandmunoz.com/qa-review?live=u-importacionesclimatec-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-importacionesclimatec-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/09-u-importacionesclimatec-com.jpg","","2026-12-18 14:10"
+carlosandmunoz.com/qa-review?live=u-inexchange-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-inexchange-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/09-u-inexchange-com.jpg","","2026-12-18 14:10"
+"infasepro.it: 61. The gap: broken links.
+
+Check your own links after each release, and fix or redirect every one that answers 404.
+
+carlosandmunoz.com/qa-review?live=u-infasepro-it&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-infasepro-it
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/10-u-infasepro-it.jpg","","2026-12-19 14:25"
+"infoedu.uz: 74. The gap: AI crawler access.
+
+Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only…
+
+carlosandmunoz.com/qa-review?live=u-infoedu-uz&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-infoedu-uz","https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/11-u-infoedu-uz.jpg","","2026-12-20 16:10"
+"infotechtutoriais.com: 59. The gap: framing.
+
+Send frame-ancestors 'self' in the CSP, or X-Frame-Options: SAMEORIGIN, so…
+
+carlosandmunoz.com/qa-review?live=u-infotechtutoriais-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-infotechtutoriais-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/12-u-infotechtutoriais-com.jpg","","2026-12-21 13:00"
