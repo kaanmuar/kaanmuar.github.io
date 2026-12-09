@@ -271,8 +271,9 @@
     "profile": "Facebook Page",
     "id": "2297944197718333",
     "at": "2026-12-09T02:30:05.562Z",
-    "result": "queued",
-    "checked": "2026-12-09T02:10:20.453Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/2297944197718333",
+    "checked": "2026-12-09T12:10:16.556Z"
    }
   ],
   "auto-2026-10-24/05-u-roottcostore-com": [
@@ -3486,6 +3487,16 @@
     "checked": "2026-12-09T02:10:38.929Z"
    }
   ],
+  "auto-2026-12-09/01-u-importwagen-ad": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1395270295856749",
+    "at": "2026-12-10T22:03:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-09T12:10:27.430Z"
+   }
+  ],
   "auto-2026-12-09/02-u-imactions-agency": [
    {
     "channel": "facebook",
@@ -3494,6 +3505,16 @@
     "at": "2026-12-09T22:58:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T02:10:38.929Z"
+   }
+  ],
+  "auto-2026-12-09/02-u-impulseelectricalenterprise-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1163855312718489",
+    "at": "2026-12-10T17:52:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-09T12:10:37.236Z"
    }
   ],
   "auto-2026-12-09/03-u-immosuchmaschine-at": [
@@ -3506,6 +3527,16 @@
     "checked": "2026-12-09T02:10:38.929Z"
    }
   ],
+  "auto-2026-12-09/03-u-in4s-net": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1295870372753602",
+    "at": "2026-12-10T17:52:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-09T12:10:45.437Z"
+   }
+  ],
   "auto-2026-12-09/04-u-impacto-com-pe": [
    {
     "channel": "facebook",
@@ -3514,6 +3545,16 @@
     "at": "2026-12-09T17:24:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T02:10:38.929Z"
+   }
+  ],
+  "auto-2026-12-09/04-u-inadeh-edu-pa": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1757071742647375",
+    "at": "2026-12-10T19:16:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-09T12:10:55.097Z"
    }
   ],
   "auto-2026-12-09/05-u-impactodental-pe": [
@@ -3526,6 +3567,16 @@
     "checked": "2026-12-09T02:10:38.929Z"
    }
   ],
+  "auto-2026-12-09/05-u-inclima-es": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1474087988266539",
+    "at": "2026-12-11T18:39:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-09T12:11:05.246Z"
+   }
+  ],
   "auto-2026-12-09/06-u-impactpool-org": [
    {
     "channel": "facebook",
@@ -3534,6 +3585,16 @@
     "at": "2026-12-10T19:16:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T02:10:38.929Z"
+   }
+  ],
+  "auto-2026-12-09/06-u-index-education-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1771490653944002",
+    "at": "2026-12-11T20:03:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-09T12:11:14.547Z"
    }
   ],
   "auto-2026-12-09/07-u-implantesdenicaragua-com": [
@@ -3546,6 +3607,16 @@
     "checked": "2026-12-09T02:10:38.929Z"
    }
   ],
+  "auto-2026-12-09/07-u-indianatravelperu-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1712015103655000",
+    "at": "2026-12-12T22:13:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-09T12:11:25.682Z"
+   }
+  ],
   "auto-2026-12-09/08-u-implantesyortodoncia-com-uy": [
    {
     "channel": "facebook",
@@ -3556,6 +3627,16 @@
     "checked": "2026-12-09T02:10:38.929Z"
    }
   ],
+  "auto-2026-12-09/08-u-indianschoolsohar-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "4060918474202932",
+    "at": "2026-12-13T23:30:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-09T12:11:35.965Z"
+   }
+  ],
   "auto-2026-12-09/09-u-importacionesclimatec-com": [
    {
     "channel": "facebook",
@@ -3564,6 +3645,46 @@
     "at": "2026-12-09T17:24:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T02:10:38.929Z"
+   }
+  ],
+  "auto-2026-12-09/09-u-inexchange-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2228397874429338",
+    "at": "2026-12-10T19:16:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-09T12:11:46.027Z"
+   }
+  ],
+  "auto-2026-12-09/10-u-infasepro-it": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "3054500834910820",
+    "at": "2026-12-14T23:12:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-09T12:11:56.144Z"
+   }
+  ],
+  "auto-2026-12-09/11-u-infoedu-uz": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1418222143556077",
+    "at": "2026-12-14T17:35:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-09T12:12:05.040Z"
+   }
+  ],
+  "auto-2026-12-09/12-u-infotechtutoriais-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1846024846595416",
+    "at": "2026-12-15T17:54:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-09T12:12:14.887Z"
    }
   ],
   "battle-vs-2026-11/01-vs-seo-scorecard": [
@@ -5772,8 +5893,9 @@
     "profile": "Facebook Page",
     "id": "1163685899979780",
     "at": "2026-12-09T03:30:39.029Z",
-    "result": "queued",
-    "checked": "2026-12-09T02:10:52.790Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1163685899979780",
+    "checked": "2026-12-09T12:10:16.556Z"
    }
   ],
   "tips-horror-headers-2026-10/04-cursed-alt": [
