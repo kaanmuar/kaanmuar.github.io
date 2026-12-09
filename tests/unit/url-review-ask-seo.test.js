@@ -22,6 +22,11 @@ const KEYS = [
 	'geoNone',
 	'geoClear',
 	'geoFound',
+	'askForms',
+	'formsTitle',
+	'formsNone',
+	'formsClear',
+	'formsFound',
 ];
 
 // A report the watch card wrote seo and geo cases for (functions/url-review-watch.js).
@@ -31,8 +36,23 @@ function watched(rep) {
 		cases: [
 			{ id: 'WT-01', kind: 'seo', verdict: 'risk', keys: ['seo-title-length'] },
 			{ id: 'WT-02', kind: 'geo', verdict: 'risk', keys: ['geo-rendered'] },
+			{ id: 'WT-03', kind: 'forms', verdict: 'fail', keys: ['forms-label'] },
 		],
 	};
+	return rep;
+}
+
+function withFormsFinding(rep) {
+	rep.insights.findings.push({
+		id: 'F-99',
+		key: 'forms-label',
+		area: 'Forms',
+		verdict: 'fail',
+		severity: 'medium',
+		title: 'Some form fields have no usable label',
+		evidence: '',
+		fix: 'Add labels',
+	});
 	return rep;
 }
 
@@ -80,6 +100,13 @@ test('ask answers search (SEO) and AI-crawler (GEO) questions from the saved fin
 	assert.equal(ask.answer(Object.assign(report(), { preview: true }), 'Do AI crawlers see me?').intent, 'closed');
 	assert.match(words(ask.answer(rep, 'Que perjudica mi SEO?', { lang: 'es' })), /hallazgos de búsqueda \(SEO\)/);
 	assert.match(words(ask.answer(rep, 'Sehen KI-Crawler meine Seite?', { lang: 'de' })), /Befunde zu KI-Antworten/);
+
+	const forms = withFormsFinding(watched(report()));
+	assert.equal(ask.intentOf('Are my forms usable on mobile?'), 'forms');
+	const formsOut = ask.answer(forms, 'Are my forms usable on mobile?');
+	assert.equal(formsOut.intent, 'forms');
+	assert.match(words(formsOut), /forms or layout findings are open/);
+	assert.match(words(formsOut), /F-99/);
 });
 
 test('the SEO and GEO asks are offered only for open findings of that family, never in a preview', () => {
@@ -100,6 +127,12 @@ test('the SEO and GEO asks are offered only for open findings of that family, ne
 	const frosted = Object.assign(watched(report()), { preview: true });
 	assert.ok(!ask.suggestions(frosted, 'en').includes(en.askSeo));
 	assert.ok(!ask.suggestions(frosted, 'en').includes(en.askGeo));
+
+	const formsRep = withFormsFinding(watched(report()));
+	assert.ok(ask.suggestions(formsRep, 'en').includes(en.askForms));
+	const cleanForms = withFormsFinding(watched(report()));
+	cleanForms.insights.findings.find((row) => row.key === 'forms-label').verdict = 'pass';
+	assert.ok(!ask.suggestions(cleanForms, 'en').includes(en.askForms));
 });
 
 test('every language has the SEO and GEO asks and each suggested question reaches its own answer', () => {
@@ -110,5 +143,6 @@ test('every language has the SEO and GEO asks and each suggested question reache
 		const rep = report();
 		assert.equal(ask.answer(rep, ask.T[lang].askSeo, { lang }).intent, 'seo', lang);
 		assert.equal(ask.answer(rep, ask.T[lang].askGeo, { lang }).intent, 'geo', lang);
+		assert.equal(ask.intentOf(ask.T[lang].askForms), 'forms', lang + ' askForms');
 	});
 });
