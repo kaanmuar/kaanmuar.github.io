@@ -14,6 +14,7 @@ const PASSIVE_KEYS = new Set(['sec-csp-bypass', 'sec-backdoored', 'sec-sri-gaps'
 const MAX_CANNIBAL = 10;
 const MAX_GAP = 12;
 const MAX_FIX_DIFF = 8;
+const ACTIVE_PROBE_KEY = /^(sec-cors|sec-open-redirect|talk-ai-)/;
 
 const PROOF_LABELS = {
 	site: 'Site DNS verified',
@@ -141,6 +142,100 @@ function proofBadgeLabel(kind) {
 	return PROOF_LABELS[k] || 'Owner verified';
 }
 
+function ownerProofHeaderLabel(report) {
+	const proof = (report && report.ownerProof) || null;
+	if (!proof || !proof.kind) return '';
+	let label = proofBadgeLabel(proof.kind);
+	if (proof.kind === 'site') {
+		label += proof.checked ? ' · verified this run' : ' · on file';
+	}
+	return label;
+}
+
+function probeScopeState(report) {
+	if (!report || report.softPreview || report.preview) return null;
+	const findings = (report.insights && Array.isArray(report.insights.findings) ? report.insights.findings : []) || [];
+	const hasActiveFindings = findings.some((row) => row && ACTIVE_PROBE_KEY.test(String(row.key || '')));
+	const proof = report.ownerProof && report.ownerProof.kind ? report.ownerProof : null;
+	const gated = !!(report.chatTalk && report.chatTalk.status === 'needs-proof');
+	if (!hasActiveFindings && !proof && !gated) return null;
+	return { proof: proof, gated: gated && !proof, hasActiveFindings: hasActiveFindings };
+}
+
+function probeScopeChipLabels(state) {
+	if (!state) return [];
+	const chips = ['Passive checks ran'];
+	if (state.proof && state.proof.kind === 'site') {
+		chips.push(state.hasActiveFindings ? 'Active probes ran' : 'Active probes allowed');
+	} else if (state.proof) {
+		chips.push('Active probes partial');
+	} else if (state.gated) {
+		chips.push('Active probes skipped');
+	} else if (state.hasActiveFindings) {
+		chips.push('Active probes ran');
+	}
+	return chips;
+}
+
+function feedbackDemoteSummary(report) {
+	const findings = (report && report.insights && report.insights.findings) || [];
+	const demoted = findings.filter(
+		(row) => row && typeof row.feedbackDemote === 'number' && row.feedbackDemote < 1
+	);
+	if (!demoted.length) return null;
+	return {
+		count: demoted.length,
+		floor: Math.min(...demoted.map((row) => row.feedbackDemote)),
+	};
+}
+
+function feedbackDemoteNote(summary) {
+	if (!summary || !summary.count) return '';
+	const n = summary.count;
+	const floorPct = Math.round((summary.floor || 0.35) * 100);
+	return (
+		'Desk rule feedback (ruleStats) soft-demoted priority for ' +
+		n +
+		' finding' +
+		(n === 1 ? '' : 's') +
+		' on this report (floor ~' +
+		floorPct +
+		'% of scored priority). Findings were not removed.'
+	);
+}
+
+function reportContextMeta(report) {
+	const probe = probeScopeState(report);
+	const demote = feedbackDemoteSummary(report);
+	const ownerProofLabel = ownerProofHeaderLabel(report);
+	const probeChips = probeScopeChipLabels(probe);
+	const note = feedbackDemoteNote(demote);
+	if (!ownerProofLabel && !probeChips.length && !note) return null;
+	return {
+		ownerProofLabel: ownerProofLabel,
+		probeChips: probeChips,
+		feedbackDemoteCount: demote ? demote.count : 0,
+		feedbackDemoteNote: note,
+	};
+}
+
+function reportContextHtml(meta) {
+	if (!meta) return '';
+	const chips = [];
+	if (meta.ownerProofLabel) {
+		chips.push('<span class="badge badge-proof">' + esc(meta.ownerProofLabel) + '</span>');
+	}
+	(meta.probeChips || []).forEach((label) => {
+		chips.push('<span class="badge badge-scope">' + esc(label) + '</span>');
+	});
+	let out = '';
+	if (chips.length) out += '<div class="report-chips" role="list">' + chips.join('') + '</div>';
+	if (meta.feedbackDemoteNote) {
+		out += '<p class="note demote-note">' + esc(meta.feedbackDemoteNote) + '</p>';
+	}
+	return out;
+}
+
 function fixDiffSnippets(report) {
 	const findings = (report && report.insights && report.insights.findings) || [];
 	const hooks = { fixDiffEnqueue: { enabled: true, keys: fixDiffWire.DEFAULT_ENQUEUE_KEYS } };
@@ -199,6 +294,7 @@ function payload(report, options) {
 		score: scoreOf(r),
 		grade: gradeOf(r),
 		statement: String(r.statement || (r.insights && r.insights.summary) || '').slice(0, 1200),
+		reportContext: reportContextMeta(r),
 		sections: {
 			gscCannibal: cannibalSection(r),
 			indexNowGap: contentGapSection(r),
@@ -343,7 +439,8 @@ function html(data, brand) {
 		'h2{font-size:15px;margin:0;text-transform:uppercase;letter-spacing:.04em}h3{font-size:13px;margin:0 0 6px}' +
 		'.badge{font-size:10px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;border-radius:4px;padding:3px 7px;border:1px solid #c5cad6;color:#445}' +
 		'.badge-lock{background:#fff4e5;border-color:#e8c98e}.badge-proof{background:#eef7f2;border-color:#9fd4b8}.badge-ready{background:#eef2fb;border-color:#b8c5e8}' +
-		'.badge-clear{background:#f4f6f9;border-color:#d9dde6}.no-print{margin:0 0 18px}.no-print button{font:inherit;padding:8px 14px;cursor:pointer;border:1px solid #14213d;background:#fff;border-radius:6px}' +
+		'.badge-clear{background:#f4f6f9;border-color:#d9dde6}.badge-scope{background:#f4f6fa;border-color:#c8d0df}' +
+		'.report-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.demote-note{margin:0 0 14px}.no-print{margin:0 0 18px}.no-print button{font:inherit;padding:8px 14px;cursor:pointer;border:1px solid #14213d;background:#fff;border-radius:6px}' +
 		'.lede{color:#333;margin:12px 0 18px}.facts{display:flex;flex-wrap:wrap;gap:20px;margin:0 0 16px}.facts b{display:block;font-size:18px}' +
 		'.blk{margin:0 0 22px;padding:14px 0 0;border-top:1px solid #d9dde6}table{border-collapse:collapse;width:100%;font-size:13px}' +
 		'th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #e6e9f0}th{font-size:11px;color:#555;text-transform:uppercase}' +
@@ -362,6 +459,7 @@ function html(data, brand) {
 		'<p class="lede">' +
 		esc(data.statement) +
 		'</p>' +
+		reportContextHtml(data.reportContext) +
 		'<div class="facts"><div><span class="muted">Health</span><b>' +
 		esc(scoreLine) +
 		'</b></div><div><span class="muted">Checked</span><b>' +
@@ -411,4 +509,9 @@ module.exports = {
 	ownerProofKind,
 	fixDiffSnippets,
 	proofBadgeLabel,
+	probeScopeState,
+	probeScopeChipLabels,
+	feedbackDemoteSummary,
+	reportContextMeta,
+	reportContextHtml,
 };

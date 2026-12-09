@@ -48,6 +48,40 @@ test('briefPagePath builds agency-outcome-brief share URL', () => {
 	assert.match(url, /agency-outcome-brief\.html\?share=abc123/);
 });
 
+test('reportContext includes owner-proof and probe-scope chips when proof is on the report', () => {
+	const data = brief.payload({
+		host: 'shop.example.com',
+		ownerProof: { kind: 'site', how: 'dns', checked: true },
+		insights: {
+			findings: [{ key: 'sec-cors-wildcard', verdict: 'risk', title: 'CORS' }],
+			score: { overall: 70, grade: 'C' },
+		},
+	});
+	assert.ok(data.reportContext);
+	assert.match(data.reportContext.ownerProofLabel, /Site DNS verified/);
+	assert.deepEqual(data.reportContext.probeChips, ['Passive checks ran', 'Active probes ran']);
+});
+
+test('reportContext notes ruleStats soft demotion when feedbackDemote is set', () => {
+	const data = brief.payload({
+		host: 'shop.example.com',
+		ownerProof: { kind: 'own' },
+		insights: {
+			findings: [
+				{ key: 'seo-title', verdict: 'fail', title: 'Title', feedbackDemote: 0.42 },
+				{ key: 'seo-meta', verdict: 'pass', title: 'Meta' },
+			],
+			score: { overall: 70, grade: 'C' },
+		},
+	});
+	assert.equal(data.reportContext.feedbackDemoteCount, 1);
+	assert.match(data.reportContext.feedbackDemoteNote, /ruleStats/);
+	const page = brief.html(data);
+	assert.match(page, /report-chips/);
+	assert.match(page, /demote-note/);
+	assert.match(page, /soft-demoted priority/);
+});
+
 test('html is print-ready and hides internal finding keys', () => {
 	const data = brief.payload({
 		host: 'shop.example.com',
