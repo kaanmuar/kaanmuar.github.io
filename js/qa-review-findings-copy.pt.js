@@ -1719,6 +1719,8 @@
       "media-wide.fix":
         "Use CSS responsivo (max-width: 100%) ou larguras intrínsecas menores em imagens, vídeo e incorporações.",
       "media-bundle.shots": " Capturas de tela do viewport no pacote de captura: {list}.",
+      "capture-bundle.dom": " Instantâneo DOM no pacote de captura ({n} caracteres).",
+      "capture-bundle.privacy": " Captura de rede no pacote: {har} entradas HAR, {cookies} cookie(s).",
       "pf-img.where": "{name} em {page}",
       "pf-img-size.title_one": "{n} imagem tem mais que o dobro do tamanho exibido",
       "pf-img-size.title_other": "{n} imagens têm mais que o dobro do tamanho exibido",

@@ -1719,6 +1719,8 @@
       "media-wide.fix":
         "Utilisez du CSS adaptatif (max-width: 100 %) ou des largeurs intrinsèques plus petites sur les images, la vidéo et les intégrations.",
       "media-bundle.shots": " Captures d’écran du viewport dans le lot de capture : {list}.",
+      "capture-bundle.dom": " Instantané DOM dans le lot de capture ({n} caractères).",
+      "capture-bundle.privacy": " Capture réseau dans le lot : {har} entrées HAR, {cookies} cookie(s).",
       "pf-img.where": "{name} sur {page}",
       "pf-img-size.title_one": "{n} image fait plus du double de la taille affichée",
       "pf-img-size.title_other": "{n} images font plus du double de la taille affichée",

@@ -1719,6 +1719,8 @@
       "media-wide.fix":
         "Nutzen Sie responsives CSS (max-width: 100%) oder kleinere intrinsische Breiten bei Bildern, Video und Embeds.",
       "media-bundle.shots": " Viewport-Screenshots im Erfassungspaket: {list}.",
+      "capture-bundle.dom": " DOM-Snapshot im Erfassungspaket ({n} Zeichen).",
+      "capture-bundle.privacy": " Netzwerkerfassung im Paket: {har} HAR-Einträge, {cookies} Cookie(s).",
       "pf-img.where": "{name} auf {page}",
       "pf-img-size.title_one": "{n} Bild ist mehr als doppelt so groß wie angezeigt",
       "pf-img-size.title_other": "{n} Bilder sind mehr als doppelt so groß wie angezeigt",

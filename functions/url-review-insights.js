@@ -1246,7 +1246,7 @@ function browserChecks(b, add, ctx) {
 
 	bannerJudgeChecks(consent && consent.judge, consent, add);
 	// Passive third-party origins already seen on this visit (#4932 / #4927); no probe.
-	originsLane.findings(b.origins, add, { banner: bannerLine(consent) });
+	originsLane.findings(b.origins, add, { banner: bannerLine(consent), captureBundle: b.captureBundle });
 	if (b.chat && (b.chat.found || []).length) chatChecks(b.chat, consent, add);
 	if (b.watch && b.watch.before) watchChecks(b.watch, consent, add);
 
@@ -2380,7 +2380,11 @@ function analyze(input) {
 		);
 	}
 	const noindexPaths = new Set(allNoindex.map((row) => row.path));
-	const seoMeta = seoLane.metaFindings(read, add, { indexablePaths, noindexPaths });
+	const seoMeta = seoLane.metaFindings(read, add, {
+		indexablePaths,
+		noindexPaths,
+		captureBundle: browsed && browsed.captureBundle,
+	});
 	const dupTitles = (seoMeta && seoMeta.dupTitles) || [];
 	const dupDescriptions = (seoMeta && seoMeta.dupDescriptions) || [];
 	const thin = read.filter(

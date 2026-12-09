@@ -5,8 +5,9 @@
    Extracted from url-review-insights.js so the SEO lane can grow like the cyber modules
    (unit tests, watch kinds, fix-diff packs) without living only inside analyze(). */
 
-const { say, some } = require('./url-review-findings-en');
+const { say, some, english } = require('./url-review-findings-en');
 const localProfile = require('./url-review-local');
+const captureLane = require('./url-review-capture-lane-extract');
 
 const TITLE_MAX = 65;
 
@@ -58,6 +59,13 @@ function metaFindings(pages, add, opts) {
 	const indexablePaths = options.indexablePaths || new Set(read.map(pagePath));
 	const noindexPaths = options.noindexPaths || new Set();
 	const emitted = [];
+	let bundleNote = captureLane.evidenceSuffix(options.captureBundle, 'seo');
+	const withBundle = (text) => {
+		if (!bundleNote) return text;
+		const suffix = bundleNote;
+		bundleNote = '';
+		return english(text) + suffix;
+	};
 
 	const noCanonical = read.filter(
 		(page) => !(page.inspect.seo && page.inspect.seo.canonicalAbs) && !noindexPaths.has(pagePath(page))
@@ -69,12 +77,14 @@ function metaFindings(pages, add, opts) {
 			'low',
 			'seo-canonical-missing',
 			say('seo-canonical-missing.title', { n: noCanonical.length }),
-			say('seo-canonical-missing.evidence', {
-				list: some(
-					noCanonical.map((page) => pagePath(page)),
-					4
-				),
-			}),
+			withBundle(
+				say('seo-canonical-missing.evidence', {
+					list: some(
+						noCanonical.map((page) => pagePath(page)),
+						4
+					),
+				})
+			),
 			say('seo-canonical-missing.fix'),
 			{ pages: noCanonical.map(pagePath), effort: 'minutes', cases: ['CT-02'] }
 		);
@@ -89,12 +99,14 @@ function metaFindings(pages, add, opts) {
 			'high',
 			'seo-title-missing',
 			say('seo-title-missing.title', { n: untitled.length }),
-			say('listDot', {
-				list: some(
-					untitled.map((page) => pagePath(page)),
-					4
-				),
-			}),
+			withBundle(
+				say('listDot', {
+					list: some(
+						untitled.map((page) => pagePath(page)),
+						4
+					),
+				})
+			),
 			say('seo-title-missing.fix'),
 			{ pages: untitled.map(pagePath), effort: 'minutes', cases: ['FN-02', 'FN-07'] }
 		);

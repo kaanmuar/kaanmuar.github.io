@@ -403,6 +403,7 @@ module.exports = {
 	validate,
 	summarize,
 	mergeLaneHints,
+	partPopulated,
 	consoleRowsFromRecorder,
 	storageFromPage,
 	harFromWaterfall,
