@@ -9,19 +9,24 @@ const OPEN = ['fail', 'risk'];
 const LANES = {
 	privacy: {
 		kind: 'privacy',
-		keys: ['an-privacy', 'an-chat-privacy', 'an-chat-consent', 'an-chat-reject'],
+		keys: [
+			'an-privacy',
+			'an-chat-privacy',
+			'an-chat-consent',
+			'an-chat-reject',
+			'an-origins',
+			'an-origins-cookies',
+		],
 		keyPrefixes: ['an-cookie'],
-		deferred: 'privacy origins + outcomes (#4932, #4927, #4950)',
+		deferred: 'privacy outcomes detail (#4927)',
 	},
 	forms: {
 		kind: 'forms',
 		keys: ['forms-label', 'forms-submit', 'forms-input-type', 'ux-overflow'],
-		deferred: 'forms UX extract wired (#4925)',
 	},
 	seo: {
 		kind: 'seo',
 		keyPrefixes: ['seo-', 'geo-'],
-		deferred: 'SEO/GEO aggregate + hreflang (#4905, #4910, #4924, #4944)',
 	},
 	media: {
 		kind: 'media',
@@ -63,18 +68,25 @@ function openFindings(report, lane) {
 	return (Array.isArray(list) ? list : []).filter((row) => isOpen(row, lane));
 }
 
-/** Stub pick: reserved open-count only; no manifest rows until consumers exist. */
+/** Open findings for a lane; media stays stub until watch kinds land (#4947). */
 function pick(report, kind) {
 	const lane = laneDef(kind);
 	if (!lane) return { status: 'unknown', kind: String(kind || ''), findings: [], reservedOpenCount: 0 };
-	const reserved = openFindings(report, lane).length;
-	return {
-		status: 'stub',
-		kind: lane.kind,
-		findings: [],
-		reservedOpenCount: reserved,
-		deferred: lane.deferred,
-	};
+	const findings = openFindings(report, lane);
+	const reserved = findings.length;
+	if (lane.kind === 'media') {
+		return {
+			status: 'stub',
+			kind: lane.kind,
+			findings: [],
+			reservedOpenCount: reserved,
+			deferred: lane.deferred,
+		};
+	}
+	if (!reserved) {
+		return { status: 'empty', kind: lane.kind, findings: [], reservedOpenCount: 0 };
+	}
+	return { status: 'filled', kind: lane.kind, findings, reservedOpenCount: reserved };
 }
 
 function pickAll(report) {
@@ -85,22 +97,32 @@ function pickAll(report) {
 	return out;
 }
 
-function stubManifestSection(lanePick) {
+function manifestSection(lanePick) {
 	if (!lanePick || lanePick.status === 'unknown') return null;
-	return {
+	const section = {
 		kind: lanePick.kind,
 		status: lanePick.status,
-		findings: [],
 		reservedOpenCount: lanePick.reservedOpenCount || 0,
-		deferred: lanePick.deferred || '',
+		findings:
+			lanePick.status === 'filled'
+				? lanePick.findings.map((row) => ({
+						key: row.key,
+						severity: row.severity || 'low',
+						title: String(row.title || '').trim() || row.key,
+						detail: String(row.evidence || '').trim(),
+						fix: String(row.fix || '').trim(),
+					}))
+				: [],
 	};
+	if (lanePick.deferred) section.deferred = lanePick.deferred;
+	return section;
 }
 
-/** Minimal JSON hooks riding on the attack-source / perf evidence pack manifest. */
+/** JSON lane hooks riding on the attack-source / perf evidence pack manifest (raw finding text). */
 function manifestLanes(report) {
 	const lanes = {};
 	for (const kind of KIND_ORDER) {
-		lanes[kind] = stubManifestSection(pick(report, kind));
+		lanes[kind] = manifestSection(pick(report, kind));
 	}
 	return lanes;
 }
@@ -117,5 +139,5 @@ module.exports = {
 	pick,
 	pickAll,
 	manifestLanes,
-	stubManifestSection,
+	manifestSection,
 };
