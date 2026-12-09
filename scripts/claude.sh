@@ -26,8 +26,8 @@ resolve_real() {
 	for c in /opt/homebrew/bin/claude /usr/local/bin/claude; do
 		[ -x "$c" ] || continue
 		# Skip if someone replaced brew's path with our symlink.
-		[ "$(basename "$(readlink "$c" 2> /dev/null || true)")" = "claude.sh" ] && continue
-		if head -c 200 "$c" 2> /dev/null | grep -q 'Claude Code without Cursor'; then
+		[ "$(basename "$(readlink "$c" 2>/dev/null || true)")" = "claude.sh" ] && continue
+		if head -c 200 "$c" 2>/dev/null | grep -q 'Claude Code without Cursor'; then
 			continue
 		fi
 		echo "$c"
@@ -37,14 +37,14 @@ resolve_real() {
 	while IFS= read -r p; do
 		[ -x "$p" ] || continue
 		case "$p" in
-			"$me" | "$HOME/.local/bin/claude" | "$HOME/bin/claude" | */scripts/claude.sh) continue ;;
+		"$me" | "$HOME/.local/bin/claude" | "$HOME/bin/claude" | */scripts/claude.sh) continue ;;
 		esac
-		if head -c 200 "$p" 2> /dev/null | grep -q 'Claude Code without Cursor'; then
+		if head -c 200 "$p" 2>/dev/null | grep -q 'Claude Code without Cursor'; then
 			continue
 		fi
 		echo "$p"
 		return 0
-	done < <(type -aP claude 2> /dev/null || true)
+	done < <(type -aP claude 2>/dev/null || true)
 	return 1
 }
 
@@ -54,7 +54,7 @@ in_cursor_agent_sandbox() {
 	[ "${CURSOR_SANDBOX:-}" = seatbelt ] && return 0
 	[ -n "${__CURSOR_SANDBOX_ENV_RESTORE:-}" ] && return 0
 	case "${HTTPS_PROXY:-}${HTTP_PROXY:-}${ALL_PROXY:-}${https_proxy:-}${http_proxy:-}${all_proxy:-}" in
-		*127.0.0.1* | *\[::1\]*) return 0 ;;
+	*127.0.0.1* | *\[::1\]*) return 0 ;;
 	esac
 	return 1
 }
@@ -80,7 +80,7 @@ printf_claude_argv() {
 	printf '%q' "$real"
 	for a in "$@"; do
 		case "$a" in
-			--mcp-config | --mcp-config=*) has_mcp_config=1 ;;
+		--mcp-config | --mcp-config=*) has_mcp_config=1 ;;
 		esac
 	done
 	# Project MCP connectors hang through Cursor's proxy; ignore them unless
@@ -103,7 +103,7 @@ escape_via_launchctl() {
 	local uid cmd
 	uid=$(id -u)
 
-	if ! command -v launchctl > /dev/null 2>&1; then
+	if ! command -v launchctl >/dev/null 2>&1; then
 		return 1
 	fi
 
@@ -114,7 +114,7 @@ escape_via_launchctl() {
 		# Deferred: $ec expands in the launchctl child, not here.
 		# shellcheck disable=SC2016
 		printf '; ec=$?; exit "$ec"'
-	} > "${TMPDIR:-/tmp}/claude-launchctl.$$.cmd"
+	} >"${TMPDIR:-/tmp}/claude-launchctl.$$.cmd"
 	cmd=$(cat "${TMPDIR:-/tmp}/claude-launchctl.$$.cmd")
 	rm -f "${TMPDIR:-/tmp}/claude-launchctl.$$.cmd"
 
@@ -137,7 +137,7 @@ escape_via_osascript() {
 	shift
 	local cmd result ec
 
-	if ! command -v osascript > /dev/null 2>&1; then
+	if ! command -v osascript >/dev/null 2>&1; then
 		echo "claude.sh: Cursor sandbox blocks Anthropic and osascript is missing; run Claude in Terminal.app" >&2
 		return 1
 	fi
@@ -150,11 +150,11 @@ escape_via_osascript() {
 		# Deferred: $ec expands in the osascript child, not here.
 		# shellcheck disable=SC2016
 		printf '; ec=$?; printf "\\n__CLAUDE_EC:%%s" "$ec"'
-	} > "${TMPDIR:-/tmp}/claude-inline.$$.cmd"
+	} >"${TMPDIR:-/tmp}/claude-inline.$$.cmd"
 	cmd=$(cat "${TMPDIR:-/tmp}/claude-inline.$$.cmd")
 	rm -f "${TMPDIR:-/tmp}/claude-inline.$$.cmd"
 
-	if ! result=$(osascript -e "do shell script \"$(as_quote "$cmd")\"" 2> /dev/null); then
+	if ! result=$(osascript -e "do shell script \"$(as_quote "$cmd")\"" 2>/dev/null); then
 		return 1
 	fi
 
@@ -173,7 +173,7 @@ escape_cursor_sandbox() {
 	# Prefer launchctl: osascript often degrades under CURSOR_SANDBOX=seatbelt
 	# ("Connection invalid" / hung -p). Do not re-run Claude via osascript after a
 	# real launchctl child exit — that would double-bill a -p consult.
-	if command -v launchctl > /dev/null 2>&1; then
+	if command -v launchctl >/dev/null 2>&1; then
 		set +e
 		escape_via_launchctl "$real" "$@"
 		ec=$?

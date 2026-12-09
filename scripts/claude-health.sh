@@ -15,12 +15,12 @@ JSON_ONLY=0
 QUICK=0
 for a in "$@"; do
 	case "$a" in
-		--json) JSON_ONLY=1 ;;
-		--quick) QUICK=1 ;;
-		-h | --help)
-			sed -n '2,12p' "$0"
-			exit 0
-			;;
+	--json) JSON_ONLY=1 ;;
+	--quick) QUICK=1 ;;
+	-h | --help)
+		sed -n '2,12p' "$0"
+		exit 0
+		;;
 	esac
 done
 
@@ -55,9 +55,9 @@ emit() {
 		"$ts" \
 		"$stage" \
 		"$WRAPPER" \
-		"$(printf '%s' "${version:-}" | python3 -c 'import json,sys; print(json.dumps(sys.stdin.read().strip()))' 2> /dev/null || printf '""')" \
-		"$(printf '%s' "${detail:-}" | python3 -c 'import json,sys; print(json.dumps(sys.stdin.read().strip()))' 2> /dev/null || printf '""')" \
-		"$(printf '%s' "${print_out:-}" | python3 -c 'import json,sys; print(json.dumps(sys.stdin.read().strip()[:200]))' 2> /dev/null || printf '""')")
+		"$(printf '%s' "${version:-}" | python3 -c 'import json,sys; print(json.dumps(sys.stdin.read().strip()))' 2>/dev/null || printf '""')" \
+		"$(printf '%s' "${detail:-}" | python3 -c 'import json,sys; print(json.dumps(sys.stdin.read().strip()))' 2>/dev/null || printf '""')" \
+		"$(printf '%s' "${print_out:-}" | python3 -c 'import json,sys; print(json.dumps(sys.stdin.read().strip()[:200]))' 2>/dev/null || printf '""')")
 	if [ "$JSON_ONLY" = 1 ]; then
 		printf '%s\n' "$line"
 	else
@@ -78,31 +78,31 @@ log "claude-health: version $version"
 stage=dns
 # Prefer escaped DNS: node lookup fails under seatbelt even when Claude works via launchctl.
 dns_out=
-if dns_out=$(launchctl asuser "$(id -u)" /bin/bash -lc 'unset HTTP_PROXY HTTPS_PROXY ALL_PROXY http_proxy https_proxy all_proxy; export NO_PROXY=*; dig +short api.anthropic.com | head -1' 2> /dev/null); then
+if dns_out=$(launchctl asuser "$(id -u)" /bin/bash -lc 'unset HTTP_PROXY HTTPS_PROXY ALL_PROXY http_proxy https_proxy all_proxy; export NO_PROXY=*; dig +short api.anthropic.com | head -1' 2>/dev/null); then
 	:
-elif dns_out=$(osascript -e 'do shell script "unset HTTP_PROXY HTTPS_PROXY ALL_PROXY http_proxy https_proxy all_proxy; export NO_PROXY=*; dig +short api.anthropic.com | head -1"' 2> /dev/null); then
+elif dns_out=$(osascript -e 'do shell script "unset HTTP_PROXY HTTPS_PROXY ALL_PROXY http_proxy https_proxy all_proxy; export NO_PROXY=*; dig +short api.anthropic.com | head -1"' 2>/dev/null); then
 	:
 else
 	# Last resort: direct (works when Shell already has required_permissions all).
-	dns_out=$(dig +short api.anthropic.com 2> /dev/null | head -1 || true)
+	dns_out=$(dig +short api.anthropic.com 2>/dev/null | head -1 || true)
 fi
 case "$dns_out" in
-	'' | *"timed out"* | *"not found"*)
-		fail dns "api.anthropic.com did not resolve (ENOTFOUND). Re-run with Shell required_permissions:[\"all\"] (#4846)."
-		;;
+'' | *"timed out"* | *"not found"*)
+	fail dns "api.anthropic.com did not resolve (ENOTFOUND). Re-run with Shell required_permissions:[\"all\"] (#4846)."
+	;;
 esac
 detail="dns=$dns_out"
 log "claude-health: dns $dns_out"
 
 stage=api
 api_code=
-api_code=$(launchctl asuser "$(id -u)" /bin/bash -lc 'unset HTTP_PROXY HTTPS_PROXY ALL_PROXY http_proxy https_proxy all_proxy; export NO_PROXY=*; curl -sS -o /dev/null -w "%{http_code}" --max-time 15 https://api.anthropic.com/' 2> /dev/null || true)
-[ -n "$api_code" ] || api_code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 15 https://api.anthropic.com/ 2> /dev/null || echo 000)
+api_code=$(launchctl asuser "$(id -u)" /bin/bash -lc 'unset HTTP_PROXY HTTPS_PROXY ALL_PROXY http_proxy https_proxy all_proxy; export NO_PROXY=*; curl -sS -o /dev/null -w "%{http_code}" --max-time 15 https://api.anthropic.com/' 2>/dev/null || true)
+[ -n "$api_code" ] || api_code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 15 https://api.anthropic.com/ 2>/dev/null || echo 000)
 case "$api_code" in
-	200 | 404 | 401 | 403) detail="$detail api_http=$api_code" ;;
-	*)
-		fail api "api.anthropic.com HTTP $api_code (want 200/404/401). Proxy/seatbelt still blocking?"
-		;;
+200 | 404 | 401 | 403) detail="$detail api_http=$api_code" ;;
+*)
+	fail api "api.anthropic.com HTTP $api_code (want 200/404/401). Proxy/seatbelt still blocking?"
+	;;
 esac
 log "claude-health: api HTTP $api_code"
 
@@ -121,12 +121,12 @@ print_out=$(/usr/bin/perl -e 'alarm 90; exec @ARGV' "$WRAPPER" -p 'reply with ex
 ec=$?
 set -e
 case "$print_out" in
-	*OK*)
-		ok=1
-		stage=ok
-		detail="$detail print_ec=$ec"
-		emit
-		exit 0
-		;;
+*OK*)
+	ok=1
+	stage=ok
+	detail="$detail print_ec=$ec"
+	emit
+	exit 0
+	;;
 esac
 fail print "print failed ec=$ec out=${print_out:0:240}. If ENOTFOUND/proxy: Shell required_permissions:[\"all\"] (#4846)."

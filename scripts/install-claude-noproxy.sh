@@ -9,7 +9,7 @@ DEST="${DEST_DIR}/claude"
 mkdir -p "$DEST_DIR"
 chmod +x "$SRC"
 # Copy (not symlink to a worktree) so the fix survives worktree remove (#4846).
-if ! cp "$SRC" "$DEST" 2> /dev/null; then
+if ! cp "$SRC" "$DEST" 2>/dev/null; then
 	# Cursor agent seatbelt / macOS provenance can block writes to ~/.local/bin.
 	# Fall back to ~/bin (add to PATH) or ask for a Terminal install.
 	mkdir -p "${HOME}/bin"
