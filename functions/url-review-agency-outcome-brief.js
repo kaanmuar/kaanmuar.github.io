@@ -6,11 +6,20 @@
  * into a white-label HTML snapshot. Pure helpers only — callers load the report.
  */
 const indexnowGap = require('./url-review-indexnow-content-gap');
+const fixDiff = require('./url-review-fix-diff');
+const fixDiffWire = require('./url-review-fix-diff-wire');
 
 const VERSION = 1;
 const PASSIVE_KEYS = new Set(['sec-csp-bypass', 'sec-backdoored', 'sec-sri-gaps']);
 const MAX_CANNIBAL = 10;
 const MAX_GAP = 12;
+const MAX_FIX_DIFF = 8;
+
+const PROOF_LABELS = {
+	site: 'Site DNS verified',
+	own: 'Mailbox on domain',
+	credentials: 'Operator verified',
+};
 
 function esc(value) {
 	return String(value == null ? '' : value)
@@ -126,12 +135,43 @@ function contentGapSection(report) {
 	};
 }
 
+function proofBadgeLabel(kind) {
+	const k = String(kind || '').trim();
+	if (!k) return '';
+	return PROOF_LABELS[k] || 'Owner verified';
+}
+
+function fixDiffSnippets(report) {
+	const findings = (report && report.insights && report.insights.findings) || [];
+	const hooks = { fixDiffEnqueue: { enabled: true, keys: fixDiffWire.DEFAULT_ENQUEUE_KEYS } };
+	const bodies = fixDiffWire.packBodiesFromReport(report || {}, hooks);
+	const out = [];
+	bodies.forEach((body) => {
+		const patch = fixDiff.buildFixPatch({
+			findingId: '',
+			path: body.path,
+			before: body.before,
+			after: body.after,
+		});
+		if (!patch || !patch.trim()) return;
+		out.push({ title: String(body.path || 'Suggested patch').slice(0, 160), patch });
+	});
+	findings
+		.filter((f) => f && PASSIVE_KEYS.has(f.key) && f.verdict !== 'pass')
+		.forEach((f) => {
+			const patch = String(f.fix || '').trim();
+			if (!patch) return;
+			if (out.some((row) => row.patch === patch)) return;
+			out.push({ title: String(f.title || 'Remediation').slice(0, 160), patch });
+		});
+	return out.slice(0, MAX_FIX_DIFF);
+}
+
 function passiveSection(report) {
 	const findings = (report && report.insights && report.insights.findings) || [];
 	const items = findings
 		.filter((f) => f && PASSIVE_KEYS.has(f.key))
 		.map((f) => ({
-			key: f.key,
 			verdict: f.verdict || '',
 			severity: f.severity || '',
 			title: f.title || f.msg || '',
@@ -164,21 +204,64 @@ function payload(report, options) {
 			indexNowGap: contentGapSection(r),
 			passiveCyber: passiveSection(r),
 		},
+		fixDiffSnippets: fixDiffSnippets(r),
 	};
 }
 
-function sectionBlock(title, section, bodyHtml) {
+function sectionScopeBadge(section, readyLabel) {
+	if (section.status === 'locked') {
+		return '<span class="badge badge-lock">Owner proof required</span>';
+	}
+	if (section.ownerProof) {
+		return '<span class="badge badge-proof">' + esc(proofBadgeLabel(section.ownerProof)) + '</span>';
+	}
+	if (section.status === 'ready' && readyLabel) {
+		return '<span class="badge badge-ready">' + esc(readyLabel) + '</span>';
+	}
+	if (section.status === 'clear') {
+		return '<span class="badge badge-clear">Clear</span>';
+	}
+	return '';
+}
+
+function sectionBlock(title, section, bodyHtml, badgeHtml) {
 	const locked = section.status === 'locked';
 	const note = section.note ? '<p class="note">' + esc(section.note) + '</p>' : '';
 	const lock = locked ? '<p class="lock">Owner-proof required for live data in this section.</p>' : '';
+	const badge = badgeHtml || sectionScopeBadge(section);
 	return (
-		'<section class="blk"><h2>' +
+		'<section class="blk"><div class="blk-head"><h2>' +
 		esc(title) +
 		'</h2>' +
+		(badge || '') +
+		'</div>' +
 		lock +
 		note +
 		bodyHtml +
 		'</section>'
+	);
+}
+
+function fixDiffBlock(snippets) {
+	if (!snippets || !snippets.length) return '';
+	const body =
+		'<div class="fix-diff-list">' +
+		snippets
+			.map(
+				(row) =>
+					'<article class="fix-snippet"><h3>' +
+					esc(row.title) +
+					'</h3><pre class="fix-diff">' +
+					esc(row.patch) +
+					'</pre></article>'
+			)
+			.join('') +
+		'</div>';
+	return sectionBlock(
+		'Suggested fix diffs',
+		{ status: 'ready', note: 'Review-only snippets; nothing is applied automatically.' },
+		body,
+		'<span class="badge badge-ready">FIX_DIFF</span>'
 	);
 }
 
@@ -239,9 +322,7 @@ function html(data, brand) {
 						esc(item.severity || item.verdict) +
 						'</strong> ' +
 						esc(item.title) +
-						' <span class="muted">(' +
-						esc(item.key) +
-						')</span></li>'
+						'</li>'
 				)
 				.join('') +
 			'</ul>';
@@ -258,13 +339,20 @@ function html(data, brand) {
 		'body{font:14px/1.5 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#14213d;margin:28px;max-width:920px}' +
 		'header{display:flex;gap:16px;align-items:center;border-bottom:2px solid #14213d;padding-bottom:14px;margin-bottom:20px}' +
 		'.logo{max-height:52px;max-width:160px}.eyebrow{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#555}' +
-		'h1{font-size:22px;margin:4px 0 0}h2{font-size:15px;margin:0 0 8px;text-transform:uppercase;letter-spacing:.04em}' +
+		'h1{font-size:22px;margin:4px 0 0}.blk-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 8px}' +
+		'h2{font-size:15px;margin:0;text-transform:uppercase;letter-spacing:.04em}h3{font-size:13px;margin:0 0 6px}' +
+		'.badge{font-size:10px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;border-radius:4px;padding:3px 7px;border:1px solid #c5cad6;color:#445}' +
+		'.badge-lock{background:#fff4e5;border-color:#e8c98e}.badge-proof{background:#eef7f2;border-color:#9fd4b8}.badge-ready{background:#eef2fb;border-color:#b8c5e8}' +
+		'.badge-clear{background:#f4f6f9;border-color:#d9dde6}.no-print{margin:0 0 18px}.no-print button{font:inherit;padding:8px 14px;cursor:pointer;border:1px solid #14213d;background:#fff;border-radius:6px}' +
 		'.lede{color:#333;margin:12px 0 18px}.facts{display:flex;flex-wrap:wrap;gap:20px;margin:0 0 16px}.facts b{display:block;font-size:18px}' +
 		'.blk{margin:0 0 22px;padding:14px 0 0;border-top:1px solid #d9dde6}table{border-collapse:collapse;width:100%;font-size:13px}' +
 		'th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #e6e9f0}th{font-size:11px;color:#555;text-transform:uppercase}' +
 		'code{font-size:12px}.note,.lock{font-size:13px;color:#555}.lock{font-style:italic}' +
-		'.muted{color:#666;font-size:12px}footer{margin-top:28px;font-size:11px;color:#666}' +
-		'</style></head><body><header>' +
+		'.fix-snippet{margin:0 0 12px}.fix-diff{margin:0;padding:10px 12px;background:#f6f8fc;border:1px solid #e0e5ef;border-radius:6px;font:12px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word;overflow-x:auto}' +
+		'.muted{color:#666;font-size:12px}.internal,.debug{display:none!important}footer{margin-top:28px;font-size:11px;color:#666}' +
+		'@media print{body{margin:0;max-width:none;color:#12181f}.no-print{display:none!important}a{color:inherit;text-decoration:none}' +
+		'.blk,.fix-snippet,header{break-inside:avoid}.badge,.fix-diff{-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{margin:14mm 12mm 18mm}}' +
+		'</style></head><body><div class="no-print"><button type="button" onclick="window.print()">Print or save as PDF</button></div><header>' +
 		logo +
 		'<div><div class="eyebrow">' +
 		eyebrow +
@@ -279,9 +367,10 @@ function html(data, brand) {
 		'</b></div><div><span class="muted">Checked</span><b>' +
 		esc(data.fetchedAt ? String(data.fetchedAt).slice(0, 10) : '—') +
 		'</b></div></div>' +
-		sectionBlock('Search Console cannibalization', cannibal, cannibalBody) +
+		sectionBlock('Search Console cannibalization', cannibal, cannibalBody, sectionScopeBadge(cannibal, 'GSC connected')) +
 		sectionBlock('IndexNow content-gap deltas', gap, gapBody) +
-		sectionBlock('Passive security posture', passive, passiveBody) +
+		sectionBlock('Passive security posture', passive, passiveBody, '<span class="badge badge-scope badge-clear">Passive crawl</span>') +
+		fixDiffBlock(data.fixDiffSnippets) +
 		'<footer>' +
 		byline +
 		' · read-only executive snapshot · generated ' +
@@ -320,4 +409,6 @@ module.exports = {
 	briefPagePath,
 	hasGsc,
 	ownerProofKind,
+	fixDiffSnippets,
+	proofBadgeLabel,
 };
