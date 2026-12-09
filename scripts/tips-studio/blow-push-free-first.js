@@ -25,12 +25,12 @@ const CATS = Object.assign({}, BASE_CATS, {
 });
 
 const INVITE = {
-	en: 'For once: when your report is ready, sign in or create an account — the full report opens free to view, download, export and share.',
-	es: 'Por esta vez: cuando tu informe esté listo, inicia sesión o crea una cuenta — el informe completo se abre gratis para ver, descargar, exportar y compartir.',
-	pt: 'Por esta vez: quando seu relatório estiver pronto, entre ou crie uma conta — o relatório completo abre grátis para ver, baixar, exportar e compartilhar.',
-	de: 'Dieses eine Mal: Sobald Ihr Bericht fertig ist, melden Sie sich an oder erstellen Sie ein Konto — der vollständige Bericht öffnet sich kostenlos zum Ansehen, Download, Export und Teilen.',
-	fr: 'Pour une fois : quand votre rapport est prêt, connectez-vous ou créez un compte — le rapport complet s’ouvre gratuitement pour voir, télécharger, exporter et partager.',
-	it: 'Per una volta: quando il report è pronto, accedi o crea un account — il report completo si apre gratis per vedere, scaricare, esportare e condividere.',
+	en: 'For once: the full report opens free to view, download, export and share — take the chance. Try it out.',
+	es: 'Por esta vez: el informe completo se abre gratis para ver, descargar, exportar y compartir — aprovecha. Pruébalo.',
+	pt: 'Por esta vez: o relatório completo abre grátis para ver, baixar, exportar e compartilhar — aproveite. Experimente.',
+	de: 'Dieses eine Mal: der vollständige Bericht öffnet sich kostenlos zum Ansehen, Download, Export und Teilen — nutzen Sie die Chance.',
+	fr: 'Pour une fois : le rapport complet s’ouvre gratuitement pour voir, télécharger, exporter et partager — saisissez l’occasion.',
+	it: 'Per una volta: il report completo si apre gratis per vedere, scaricare, esportare e condividere — cogli l’occasione.',
 };
 
 const OWN_LINE = INVITE;
@@ -52,9 +52,10 @@ const SEEDS = [
 		sku: 'full_report',
 		title: ['One free run.', '*Full report. Nothing blurred.*'],
 		body:
-			'Paste a public URL and run the review. When the report is ready, sign in or create an account — for once the full report opens free: every finding shown, download, export and share.',
+			'Paste a public URL. Full lab report free once this push — every finding shown, download, export and share. Take the chance.',
 		more: 'Soft preview can start with no account. The full unlock waits for sign-in when the report is ready. Not forever-free — this push’s first unlocked report.',
-		tags: ['QA', 'WebDev', 'FreeTrial'],
+		// Topic words that map in social-tags TOPIC_OF (not vanity hashtags) so tagLine can hitch related + trending.
+		tags: ['QA', 'WebDev', 'SEO', 'Analytics', 'SoftwareTesting'],
 		angle: 'fomo',
 	},
 	{
@@ -63,9 +64,9 @@ const SEEDS = [
 		sku: 'full_report',
 		title: ['Tired of frosted', '*previews that hide the fix?*'],
 		body:
-			'Most free scanners stop at a teaser. Here, when the report is ready you sign in or create an account — for once the full lab report opens: six areas, ranked findings, export and share.',
+			'Most free scanners stop at a teaser. Here the full lab report opens free once — six areas, ranked findings, export and share. Try it out.',
 		more: 'Soft preview can show gauges with no account. Full unlock is sign-in when the report is ready, not the soft preview alone.',
-		tags: ['QA', 'SoftwareTesting', 'WebDev'],
+		tags: ['QA', 'SoftwareTesting', 'WebDev', 'SEO', 'Accessibility'],
 		angle: 'rivalry',
 	},
 	{
@@ -74,20 +75,20 @@ const SEEDS = [
 		sku: 'full_report',
 		title: ['Ship Friday.', '*Know Monday what broke.*'],
 		body:
-			'Founders guess which deploy hurt SEO, speed or forms. Drop the live URL once — free first full report — and see security, a11y, GEO and analytics on the same public pages buyers hit.',
+			'Founders guess which deploy hurt SEO, speed or forms. Drop the live URL once — free first full report — security, a11y, GEO and analytics on the pages buyers hit. Take the chance.',
 		more: 'Print the PDF for the standup. Export the cases into the backlog before the next release train.',
-		tags: ['SEO', 'Startup', 'WebPerformance'],
+		tags: ['SEO', 'GEO', 'WebPerformance', 'Security', 'Analytics', 'Startup'],
 		angle: 'founder',
 	},
 	{
 		id: 'free-04-agency',
 		cat: 'QA',
 		sku: 'agency_ci',
-		title: ['Show clients the findings,', '*not just the pitch.*'],
+		title: ['Agency decks need', '*findings, not frost.*'],
 		body:
 			'Agencies need more than a screenshot. One free first full URL Review gives downloadable scores, findings and printable evidence you can put in the deck — then keep running on a pass.',
 		more: 'Compare a rival URL the same day when you need side-by-side facts, not slide poetry.',
-		tags: ['Agency', 'QA', 'SEO'],
+		tags: ['QA', 'SEO', 'SoftwareTesting', 'WebDev', 'Agency'],
 		angle: 'agency',
 	},
 	{
@@ -98,7 +99,7 @@ const SEEDS = [
 		body:
 			'HTTPS encrypts the wire. Buyers ask for headers, lookalikes and public-page risk. First full report free this push: security area open, exportable, printable — not a one-line green badge.',
 		more: 'Soft preview names the top finding with no account. The free full run shows the rest.',
-		tags: ['CyberSecurity', 'WebSecurity', 'DevOps'],
+		tags: ['Security', 'WebSecurity', 'HTTPS', 'HSTS', 'CSP', 'QA'],
 		angle: 'security',
 	},
 	{
@@ -109,7 +110,7 @@ const SEEDS = [
 		body:
 			'If ChatGPT and AI Overviews quote rivals, the public HTML may be the reason. Free first full report: GEO with the other five areas, downloadable so you can share the gap with content.',
 		more: 'llms.txt and plain-HTML facts show up in the same run as SEO and speed — one export, six languages of captions on the social side.',
-		tags: ['GEO', 'AISearch', 'SEO'],
+		tags: ['GEO', 'AISearch', 'SEO', 'LLM', 'ChatGPT'],
 		angle: 'geo',
 	},
 	{
@@ -120,18 +121,18 @@ const SEEDS = [
 		body:
 			'Local businesses and indie shops rarely see what a phone on slow 4G sees. One free full report: speed, forms, a11y and tracking on the public URL — print it for the team that never opens DevTools.',
 		more: 'Soft preview needs no account. Sign in when the report is ready for the free full unlock.',
-		tags: ['WebAnalytics', 'Mobile', 'LocalBusiness'],
+		tags: ['Analytics', 'GA4', 'WebPerformance', 'Accessibility', 'Mobile'],
 		angle: 'local',
 	},
 	{
 		id: 'free-08-dev',
 		cat: 'Perf',
 		sku: 'perf',
-		title: ['Green Lighthouse.', '*Red live report.*'],
+		title: ['Green Lighthouse.', '*Still missing the fix list.*'],
 		body:
 			'Lab 100s hide what field users feel. Free first full URL Review pairs speed with SEO, security and a11y on real public pages — export the cases into GitHub before the next PR.',
 		more: 'Download the report, attach the PDF to the issue, close the “looks fine locally” debate.',
-		tags: ['WebPerformance', 'Lighthouse', 'DevTools'],
+		tags: ['WebPerformance', 'CoreWebVitals', 'Lighthouse', 'SEO', 'Security', 'JavaScript'],
 		angle: 'developer',
 	},
 	{
@@ -142,7 +143,7 @@ const SEEDS = [
 		body:
 			'Students and bootcamps: put a public project through the same six areas agencies buy. First full report free on this push — downloadable proof for your README, not a screenshot of PageSpeed.',
 		more: 'Keep the export. When a hiring manager asks how you test, show the findings list.',
-		tags: ['WebDev', 'Student', 'QA'],
+		tags: ['QA', 'WebDev', 'SoftwareTesting', 'JavaScript', 'Accessibility'],
 		angle: 'student',
 	},
 	{
@@ -153,7 +154,7 @@ const SEEDS = [
 		body:
 			'After you sign in when the report is ready, it is not a teaser link. Open every finding, export the cases, download or share — same unlock paying customers get, once on this push.',
 		more: 'Soft preview stays free for gauges. Full unlock needs sign-in on the ready report (product #4864).',
-		tags: ['QA', 'Productivity', 'WebDev'],
+		tags: ['QA', 'WebDev', 'SEO', 'Analytics', 'SoftwareTesting'],
 		angle: 'curiosity',
 	},
 	{
@@ -164,7 +165,7 @@ const SEEDS = [
 		body:
 			'Public pages leak headers, mixed content, lookalike risk and broken trust signals. One free full pass shows it before a buyer’s scanner does — full text, not frost.',
 		more: 'Share the printable report with whoever owns DNS and the CMS. Fix once; re-review later.',
-		tags: ['CyberSecurity', 'InfoSec', 'WebSecurity'],
+		tags: ['Security', 'WebSecurity', 'HTTPS', 'MixedContent', 'QA'],
 		angle: 'fear',
 	},
 	{
@@ -173,15 +174,19 @@ const SEEDS = [
 		sku: 'full_report',
 		title: ['One URL.', '*One free full report.*'],
 		body:
-			'Click. Paste. When the report is ready, sign in or create an account — first full lab report free to view, download, export and share. This push only.',
+			'Click. Paste. First full lab report free once this push — view, download, export and share. Take the chance.',
 		more: 'Six languages on the feed. Same offer. Same QA-lab URL Review.',
-		tags: ['QA', 'FreeTrial', 'WebDev'],
+		tags: ['QA', 'WebDev', 'SEO', 'GEO', 'Analytics'],
 		angle: 'one-free',
 	},
 ];
 
 const TIPS = SEEDS.map((seed) => {
+	const area = seed.cat;
 	const { angle, cat: _areaCat, ...rest } = seed;
+	// Fold the area into tags so social-tags topicsOf/tagLine hitch SEO/GEO/Security/… even though
+	// the Fusion chip stays the Free series (cat: Free → CATS.Free).
+	const tags = Array.from(new Set([].concat(area || [], rest.tags || [])));
 	return Object.assign(
 		{
 			kind: KIND,
@@ -200,7 +205,7 @@ const TIPS = SEEDS.map((seed) => {
 			angle,
 		},
 		rest,
-		{ cat: 'Free' }
+		{ tags, cat: 'Free' }
 	);
 });
 
