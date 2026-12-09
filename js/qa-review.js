@@ -1699,6 +1699,11 @@
 
 	// A staging review carries its STAGING / PRE-PROD mark above the report, in print as well (#4713).
 	function paintStagingMark(report) {
+		const reportRoot = document.getElementById('report');
+		if (reportRoot) {
+			if (report && report.staging) reportRoot.dataset.staging = '1';
+			else delete reportRoot.dataset.staging;
+		}
 		const modal = dash && dash.querySelector('.dash-modal');
 		if (!modal) return;
 		let mark = modal.querySelector('.staging-mark');
@@ -8120,11 +8125,6 @@
 		const state = report.status === 'stopped' ? 'Stopped' : 'Complete';
 		const paid = !!payload.paid || !!payload.shared;
 		paintStagingMark(report);
-		const reportRoot = document.getElementById('report');
-		if (reportRoot) {
-			if (report.staging) reportRoot.dataset.staging = '1';
-			else delete reportRoot.dataset.staging;
-		}
 		paintVisuals(report, paid);
 		paintInsights(report, paid, fixed);
 		if (window.QAReviewPrediction) {
