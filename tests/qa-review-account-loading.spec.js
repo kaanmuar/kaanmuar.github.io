@@ -52,18 +52,21 @@ test('the account page shows a loading indicator while saved reviews load', asyn
 			return json(checked.ok ? 200 : checked.status, checked);
 		}
 		if (path === '/account/runs') {
-			await new Promise((resolve) => setTimeout(resolve, 800));
+			await new Promise((resolve) => setTimeout(resolve, 2500));
 			const file = offers.accountFile(records, 'ana@example.com', at);
 			return json(200, Object.assign({}, file, { comparisons: [], batches: [] }));
 		}
 		return json(200, path === '/auth/providers' ? { providers: [{ id: 'email' }] } : { items: [] });
 	});
-	await page.goto('/qa-review-account.html');
 	const loading = page.locator('#file-loading');
-	await expect(loading).toBeVisible({ timeout: 10000 });
-	await expect(loading).toContainText(/Loading your reviews/i);
-	await expect(page.locator('#file')).toHaveAttribute('aria-busy', 'true');
+	const file = page.locator('#file');
+	await page.goto('/qa-review-account.html');
+	await expect(async () => {
+		await expect(loading).toBeVisible();
+		await expect(loading).toContainText(/Loading your reviews/i);
+		await expect(file).toHaveAttribute('aria-busy', 'true');
+	}).toPass({ timeout: 10000 });
 	await expect(loading).toBeHidden({ timeout: 20000 });
-	await expect(page.locator('#file')).not.toHaveAttribute('aria-busy', 'true');
+	await expect(file).not.toHaveAttribute('aria-busy', 'true');
 	await expect(page.locator('#list .run')).toHaveCount(1);
 });

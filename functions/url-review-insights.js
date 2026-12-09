@@ -3883,7 +3883,10 @@ function analyze(input) {
 			say('pf-blocking.fix'),
 			{ count: blocking, effort: 'minutes', cases: ['PF-02'] }
 		);
-	mediaLane.findings(mediaLane.summarizeMedia({ browsed, face }), add);
+	mediaLane.findings(
+		mediaLane.summarizeMedia({ browsed, face, captureBundle: browsed && browsed.captureBundle }),
+		add
+	);
 	const back = browsed && browsed.backForward;
 	if (back && back.ran) {
 		const blockers = (back.reasons || [])

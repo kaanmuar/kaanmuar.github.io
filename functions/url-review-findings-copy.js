@@ -1717,6 +1717,7 @@
         "En el HTML tal como se entrega, el ancho es de al menos {px} px en: {list}. Eso puede forzar desplazamiento lateral antes de que los estilos lo limiten.",
       "media-wide.fix":
         "Usa CSS adaptable (max-width: 100%) o anchos intrínsecos más pequeños en imágenes, video e incrustaciones.",
+      "media-bundle.shots": " Capturas de pantalla del viewport en el paquete de captura: {list}.",
       "pf-img.where": "{name} en {page}",
       "pf-img-size.title_one": "{n} imagen mide más del doble del tamaño mostrado",
       "pf-img-size.title_other": "{n} imágenes miden más del doble del tamaño mostrado",
@@ -3523,6 +3524,7 @@
         "No HTML como entregue, a largura é de pelo menos {px} px em: {list}. Isso pode forçar rolagem lateral antes que os estilos limitem.",
       "media-wide.fix":
         "Use CSS responsivo (max-width: 100%) ou larguras intrínsecas menores em imagens, vídeo e incorporações.",
+      "media-bundle.shots": " Capturas de tela do viewport no pacote de captura: {list}.",
       "pf-img.where": "{name} em {page}",
       "pf-img-size.title_one": "{n} imagem tem mais que o dobro do tamanho exibido",
       "pf-img-size.title_other": "{n} imagens têm mais que o dobro do tamanho exibido",
@@ -5329,6 +5331,7 @@
         "Im ausgelieferten HTML ist die Breite mindestens {px} px bei: {list}. Das kann seitliches Scrollen erzwingen, bevor Styles es begrenzen.",
       "media-wide.fix":
         "Nutzen Sie responsives CSS (max-width: 100%) oder kleinere intrinsische Breiten bei Bildern, Video und Embeds.",
+      "media-bundle.shots": " Viewport-Screenshots im Erfassungspaket: {list}.",
       "pf-img.where": "{name} auf {page}",
       "pf-img-size.title_one": "{n} Bild ist mehr als doppelt so groß wie angezeigt",
       "pf-img-size.title_other": "{n} Bilder sind mehr als doppelt so groß wie angezeigt",
@@ -7135,6 +7138,7 @@
         "Dans le HTML tel qu’il est livré, la largeur est d’au moins {px} px sur : {list}. Cela peut forcer un défilement latéral avant que les styles ne le limitent.",
       "media-wide.fix":
         "Utilisez du CSS adaptatif (max-width: 100 %) ou des largeurs intrinsèques plus petites sur les images, la vidéo et les intégrations.",
+      "media-bundle.shots": " Captures d’écran du viewport dans le lot de capture : {list}.",
       "pf-img.where": "{name} sur {page}",
       "pf-img-size.title_one": "{n} image fait plus du double de la taille affichée",
       "pf-img-size.title_other": "{n} images font plus du double de la taille affichée",
@@ -8941,6 +8945,7 @@
         "Nell’HTML così come arriva, la larghezza è almeno {px} px su: {list}. Questo può forzare lo scroll laterale prima che gli stili lo limitino.",
       "media-wide.fix":
         "Usa CSS responsive (max-width: 100%) o larghezze intrinseche più piccole su immagini, video e incorporazioni.",
+      "media-bundle.shots": " Screenshot del viewport nel bundle di acquisizione: {list}.",
       "pf-img.where": "{name} su {page}",
       "pf-img-size.title_one": "{n} immagine è più del doppio della dimensione mostrata",
       "pf-img-size.title_other": "{n} immagini sono più del doppio della dimensione mostrata",
