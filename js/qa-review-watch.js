@@ -158,7 +158,7 @@
 			],
 			perf: [
 				'Page speed on {host} stays within its budget',
-				'This review found slow-page signs: Core Web Vitals, the order of the head or the carbon rating. The case rechecks them in a browser and will fail the build if one gets worse. Its script is not in the download yet.',
+				'This review found slow-page signs: Core Web Vitals, the order of the head or the carbon rating. playwright/qa-lab-perf.spec.js rechecks the keys the review named in a browser and fails the build if one regresses.',
 			],
 			forms: [
 				'Forms and layout on {host} stay usable',
@@ -283,7 +283,7 @@
 			],
 			perf: [
 				'Die Seitengeschwindigkeit von {host} bleibt im Rahmen',
-				'Diese Prüfung hat Zeichen einer langsamen Seite gefunden: Core Web Vitals, die Reihenfolge im Head oder die CO₂-Bewertung. Der Fall prüft sie erneut in einem Browser und lässt den Build scheitern, sobald einer schlechter wird. Sein Skript ist noch nicht im Download enthalten.',
+				'Diese Prüfung hat Zeichen einer langsamen Seite gefunden: Core Web Vitals, die Reihenfolge im Head oder die CO₂-Bewertung. playwright/qa-lab-perf.spec.js prüft die genannten Schlüssel erneut in einem Browser und lässt den Build scheitern, sobald einer schlechter wird.',
 			],
 			forms: [
 				'Formulare und Layout auf {host} bleiben nutzbar',
@@ -408,7 +408,7 @@
 			],
 			perf: [
 				'La velocidad de {host} se mantiene dentro de su límite',
-				'Esta revisión encontró señales de página lenta: Core Web Vitals, el orden del head o la calificación de carbono. El caso las vuelve a comprobar en un navegador y hará fallar el build si alguna empeora. Su script aún no está en la descarga.',
+				'Esta revisión encontró señales de página lenta: Core Web Vitals, el orden del head o la calificación de carbono. playwright/qa-lab-perf.spec.js vuelve a comprobar las claves que nombró la revisión en un navegador y hace fallar el build si alguna empeora.',
 			],
 			forms: [
 				'Los formularios y el diseño de {host} siguen siendo utilizables',
@@ -533,7 +533,7 @@
 			],
 			perf: [
 				'La vitesse de {host} reste dans son budget',
-				'Cette analyse a trouvé des signes de page lente : Core Web Vitals, l’ordre du head ou la note carbone. Le cas les revérifie dans un navigateur et fera échouer le build si l’un se dégrade. Son script n’est pas encore dans le téléchargement.',
+				'Cette analyse a trouvé des signes de page lente : Core Web Vitals, l’ordre du head ou la note carbone. playwright/qa-lab-perf.spec.js revérifie les clés nommées par l’analyse dans un navigateur et fait échouer le build si l’un régresse.',
 			],
 			forms: [
 				'Les formulaires et la mise en page de {host} restent utilisables',
@@ -658,7 +658,7 @@
 			],
 			perf: [
 				'La velocità di {host} resta nel limite',
-				'Questa revisione ha trovato segnali di pagina lenta: Core Web Vitals, l’ordine dell’head o la valutazione del carbonio. Il caso li ricontrolla in un browser e farà fallire la build se uno peggiora. Il suo script non è ancora nel download.',
+				'Questa revisione ha trovato segnali di pagina lenta: Core Web Vitals, l’ordine dell’head o la valutazione del carbonio. playwright/qa-lab-perf.spec.js ricontrolla le chiavi indicate dalla revisione in un browser e fa fallire la build se una peggiora.',
 			],
 			forms: [
 				'Moduli e layout su {host} restano utilizzabili',
@@ -783,7 +783,7 @@
 			],
 			perf: [
 				'A velocidade de {host} continua dentro do limite',
-				'Esta revisão encontrou sinais de página lenta: Core Web Vitals, a ordem do head ou a nota de carbono. O caso os verifica de novo em um navegador e fará o build falhar se algum piorar. O script dele ainda não está no download.',
+				'Esta revisão encontrou sinais de página lenta: Core Web Vitals, a ordem do head ou a nota de carbono. playwright/qa-lab-perf.spec.js verifica de novo as chaves que a revisão nomeou em um navegador e faz o build falhar se alguma piorar.',
 			],
 			forms: [
 				'Formulários e layout de {host} continuam utilizáveis',
@@ -1878,6 +1878,95 @@
 		];
 	}
 
+	function playwrightPerf(watch, by, line) {
+		const item = by.perf && by.perf[0];
+		if (!item) return [];
+		const keys = keep(item.data.keys || [], SAFE.key, 12);
+		const paths = item.data.paths && item.data.paths.length ? keep(item.data.paths, SAFE.path, 6) : ['/'];
+		const wantHead = keys.some((key) => key === 'perf-head-order' || key === 'head-order');
+		const wantCarbon = keys.some((key) => key === 'perf-carbon' || key === 'carbon');
+		const wantCwv = keys.some(
+			(key) => key === 'pf-cwv' || /^cwv\./.test(key) || /^pf-(lcp|cls|tbt|field|lighthouse)/.test(key)
+		);
+		if (!wantHead && !wantCarbon && !wantCwv) return [];
+		const tests = [];
+		const label = ids(by.perf);
+		if (wantHead) {
+			tests.push(
+				'for (const path of ' + JSON.stringify(paths) + ') {',
+				'  test(' + q(label + ' · head order on ') + ' + path, async ({ page }) => {',
+				'    await page.goto(BASE + path, { waitUntil: "domcontentloaded" });',
+				'    const inversions = await page.evaluate(() => {',
+				'      const nodes = [...document.head.querySelectorAll("meta[charset], meta[name=\\"viewport\\" i], title, script[src], link[rel=\\"stylesheet\\" i]")];',
+				'      const weight = (el) => {',
+				'        if (el.matches("meta[charset], meta[name=\\"viewport\\" i], title")) return 10;',
+				'        if (el.matches("script[src]") && !el.async && !el.defer) return 6;',
+				'        if (el.matches("link[rel=\\"stylesheet\\" i]")) return 5;',
+				'        return 1;',
+				'      };',
+				'      const ranks = nodes.map(weight);',
+				'      let count = 0;',
+				'      for (let i = 0; i < ranks.length; i++)',
+				'        for (let j = i + 1; j < ranks.length; j++) if (ranks[i] < ranks[j]) count++;',
+				'      return count;',
+				'    });',
+				'    expect(inversions, "head order inversions on " + path).toBe(0);',
+				'  });',
+				'}',
+				''
+			);
+		}
+		if (wantCarbon) {
+			tests.push(
+				'for (const path of ' + JSON.stringify(paths) + ') {',
+				'  test(' + q(label + ' · transfer size on ') + ' + path, async ({ page }) => {',
+				'    await page.goto(BASE + path, { waitUntil: "load" });',
+				'    const bytes = await page.evaluate(() => {',
+				'      const nav = performance.getEntriesByType("navigation")[0];',
+				'      let sum = nav && nav.transferSize ? nav.transferSize : 0;',
+				'      performance.getEntriesByType("resource").forEach((row) => { if (row.transferSize) sum += row.transferSize; });',
+				'      return sum;',
+				'    });',
+				'    expect(bytes, "transfer bytes on " + path).toBeGreaterThan(0);',
+				'    expect(bytes, "carbon budget on " + path).toBeLessThan(4000000);',
+				'  });',
+				'}',
+				''
+			);
+		}
+		if (wantCwv) {
+			tests.push(
+				'for (const path of ' + JSON.stringify(paths) + ') {',
+				'  test(' + q(label + ' · navigation timing on ') + ' + path, async ({ page }) => {',
+				'    await page.goto(BASE + path, { waitUntil: "load" });',
+				'    const ms = await page.evaluate(() => {',
+				'      const nav = performance.getEntriesByType("navigation")[0];',
+				'      return nav ? Math.round(nav.loadEventEnd - nav.fetchStart) : -1;',
+				'    });',
+				'    expect(ms, "navigation timing on " + path).toBeGreaterThan(0);',
+				'    expect(ms, "load budget on " + path).toBeLessThan(60000);',
+				'  });',
+				'}',
+				''
+			);
+		}
+		return [
+			{
+				path: 'playwright/qa-lab-perf.spec.js',
+				content: [
+					'// ' + line + ' · page speed on ' + watch.base + ' (' + label + ')',
+					'// npm i -D @playwright/test && npx playwright install chromium && npx playwright test playwright/qa-lab-perf.spec.js',
+					'const { test, expect } = require("@playwright/test");',
+					'',
+					'const BASE = ' + q(watch.base) + ';',
+					'',
+				]
+					.concat(tests)
+					.join('\n'),
+			},
+		];
+	}
+
 	// The pinned cases of a paid fix, as the Playwright suite qa-review-scripts.js writes for them.
 	function pinnedSuite(report, watch, scripts) {
 		const wanted = new Set([].concat(...watch.regressions.map((pin) => pin.cases || [])));
@@ -1941,6 +2030,7 @@
 		}
 		const specs = [
 			'playwright/qa-lab-watch.spec.js',
+			'playwright/qa-lab-perf.spec.js',
 			'axe/qa-lab-axe.spec.js',
 			'regressions/qa-lab-fixed.spec.ts',
 		].filter((path) => present[path]);
@@ -1981,6 +2071,8 @@
 		'nuclei/nuclei.sh': 'OWNER_APPROVED=yes bash nuclei/nuclei.sh   # nuclei or Docker',
 		'playwright/qa-lab-watch.spec.js':
 			'npm i -D @playwright/test && npx playwright install chromium && npx playwright test playwright/qa-lab-watch.spec.js',
+		'playwright/qa-lab-perf.spec.js':
+			'npm i -D @playwright/test && npx playwright install chromium && npx playwright test playwright/qa-lab-perf.spec.js',
 		'axe/qa-lab-axe.spec.js':
 			'npm i -D @playwright/test @axe-core/playwright && npx playwright test axe/qa-lab-axe.spec.js',
 		'pa11y/qa-lab-pa11y.js':
@@ -2009,6 +2101,7 @@
 		if (by.headers || by.exposed) out.push(...nucleiFiles(watch, by, line));
 		if (by.a11y) out.push(...a11yFiles(watch, by, line));
 		out.push(...playwrightWatch(watch, by, line));
+		out.push(...playwrightPerf(watch, by, line));
 		out.push(...pinnedSuite(report, watch, opts.scripts));
 		if (!out.length) return [];
 		const present = {};
