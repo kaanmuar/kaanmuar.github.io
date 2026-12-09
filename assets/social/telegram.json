@@ -903,6 +903,17 @@
     "checked": "2026-12-09T01:25:21.074Z"
    }
   ],
+  "auto-2026-11-20/39-u-aucklanddental-co-nz": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "297",
+    "at": "2026-12-09T15:21:55.537Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/297",
+    "checked": "2026-12-09T15:22:01.891Z"
+   }
+  ],
   "auto-2026-11-21/01-u-kfintech-com": [
    {
     "channel": "telegram",
@@ -1524,6 +1535,17 @@
     "checked": "2026-12-09T01:25:28.584Z"
    }
   ],
+  "auto-2026-12-05/10-u-friomania-com": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "298",
+    "at": "2026-12-09T15:22:01.891Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/298",
+    "checked": "2026-12-09T15:22:06.656Z"
+   }
+  ],
   "auto-2026-12-06/01-u-globalbank-com-pa": [
    {
     "channel": "telegram",
@@ -1588,6 +1610,17 @@
     "result": "sent",
     "url": "https://t.me/qalab_live/268",
     "checked": "2026-12-08T00:19:42.942Z"
+   }
+  ],
+  "auto-2026-12-06/08-u-giratorio-cl": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "299",
+    "at": "2026-12-09T15:22:06.656Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/299",
+    "checked": "2026-12-09T15:22:11.767Z"
    }
   ],
   "auto-2026-12-06/12-u-glajumedia-com": [
@@ -2736,6 +2769,17 @@
     "result": "sent",
     "url": "https://t.me/qalab_live/203",
     "checked": "2026-12-04T15:22:56.612Z"
+   }
+  ],
+  "runs-100/29-louvre": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "300",
+    "at": "2026-12-09T15:22:11.767Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/300",
+    "checked": "2026-12-09T15:22:17.598Z"
    }
   ],
   "runs-2026-10/01-govuk": [
