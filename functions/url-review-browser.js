@@ -18,6 +18,7 @@ const chatTalk = require('./url-review-chat-talk');
 const har = require('./url-review-har');
 const axtreeCdp = require('./url-review-axtree-cdp');
 const { registrable: siteOf } = require('./url-review-suffix');
+const { summarizeOrigins } = require('./url-review-origins');
 const {
 	fromUrl: libraryFromUrl,
 	fromContent: libraryFromContent,
@@ -3050,6 +3051,8 @@ async function browse(job, log, onStart) {
 				' mixed-content requests on the desktop visit.'
 		);
 		result.consent = consent;
+		// Passive watch summary of third-party origins already seen on this visit (#4927); no probe, no extra request.
+		result.origins = summarizeOrigins(result, host);
 		result.watch = watched;
 		if (chats.length) {
 			result.chat = {
