@@ -157,14 +157,59 @@ function analyze(scout, stats, prior, now) {
 	const questions = [];
 
 	if (scout === 'tool') {
-		const drift = Number(s.drift) || 0;
+		const teaching =
+			s.teach === true ||
+			(Array.isArray(s.knowledge) && s.knowledge.length) ||
+			(Array.isArray(s.lessons) && s.lessons.length) ||
+			Array.isArray(s.drift) ||
+			Array.isArray(s.traps) ||
+			Array.isArray(s.flags);
+		let drift = 0;
+		if (Array.isArray(s.drift)) {
+			s.drift.forEach((d) => {
+				if (d && d.id && (d.note || d.text))
+					knowledge.push({
+						key: 'ci:' + text(d.id, 40),
+						text: text(d.note || d.text, 240),
+						at,
+					});
+			});
+		} else drift = Number(s.drift) || 0;
 		const candidates = Number(s.candidates) || 0;
-		const traps = Number(s.traps) || 0;
-		const flags = Number(s.flags) || 0;
+		let traps = 0;
+		if (Array.isArray(s.traps)) {
+			s.traps.forEach((t) => {
+				if (t && t.id && (t.note || t.text))
+					knowledge.push({
+						key: 'tool:trap:' + text(t.id, 40),
+						text: text(t.note || t.text, 240),
+						at,
+					});
+			});
+		} else traps = Number(s.traps) || 0;
+		let flags = 0;
+		if (Array.isArray(s.flags)) {
+			s.flags.forEach((f) => {
+				if (f && f.id && (f.note || f.text))
+					knowledge.push({
+						key: 'tool:flag:' + text(f.id, 40),
+						text: text(f.note || f.text, 240),
+						at,
+					});
+			});
+		} else flags = Number(s.flags) || 0;
+		clip(s.knowledge, 12).forEach((k) => {
+			if (k && k.key && (k.text || k.note))
+				knowledge.push({ key: text(k.key, 60), text: text(k.text || k.note, 240), at });
+		});
+		clip(s.lessons, MAX.lessons).forEach((l) => {
+			if (typeof l === 'string' && l.trim()) lessons.push(text(l, 240));
+		});
 		if (drift) lessons.push(drift + ' arsenal drift row' + (drift === 1 ? '' : 's') + ' need a human look.');
 		if (candidates)
 			lessons.push(candidates + ' new candidate' + (candidates === 1 ? '' : 's') + '; ticket only what fits a corner.');
-		if (!drift && !candidates) lessons.push('Arsenal checked clean; no new usable candidates this week.');
+		if (!drift && !candidates && !teaching)
+			lessons.push('Arsenal checked clean; no new usable candidates this week.');
 		if (traps)
 			lessons.push(traps + ' trap/unknown license hit' + (traps === 1 ? '' : 's') + ' kept out of the usable list.');
 		if (flags) lessons.push(flags + ' README flag' + (flags === 1 ? '' : 's') + ' on permissive/attribution hits.');
@@ -186,6 +231,12 @@ function analyze(scout, stats, prior, now) {
 				knowledge.push({
 					key: 'tool:corner:' + c.id,
 					text: 'Corner ' + c.id + ' (' + text(c.name, 60) + '): ' + c.usable + ' usable, ' + (c.traps || 0) + ' traps',
+					at,
+				});
+			else if (c && c.id && (c.note || c.text))
+				knowledge.push({
+					key: 'tool:corner:' + c.id,
+					text: text(c.note || c.text, 240),
 					at,
 				});
 		});
