@@ -17,6 +17,7 @@ const { legalLinks, LEGAL_ANY } = require('./url-review-legal');
 const chatTalk = require('./url-review-chat-talk');
 const har = require('./url-review-har');
 const axtreeCdp = require('./url-review-axtree-cdp');
+const consentJudge = require('./url-review-consent-judge');
 const { registrable: siteOf } = require('./url-review-suffix');
 const {
 	fromUrl: libraryFromUrl,
@@ -1492,9 +1493,47 @@ async function findBanner(page) {
 				reject = buttonsIn(root.shadowRoot || root).find((node) => visible(node) && pattern.test(label(node))) || null;
 			}
 			if (!root) return { found: false, name: '', rejectLabel: '', clicked: false };
+			// The first layer as the DOM shows it (#1127): the accept and reject buttons with their size, a visible
+			// "Manage" button, and the purpose checkboxes with their state. Read from the same DOM; nothing is fetched.
+			let layer = null;
+			if (root.tagName !== 'IFRAME') {
+				const scope = root.shadowRoot || root;
+				const ACCEPT =
+					/^(accept|accept all|allow all|allow|agree|i agree|ok|got it|aceptar|aceptar todo|aceptar todas|akzeptieren|alle akzeptieren|accepter|tout accepter|accetta|accetta tutto|aceitar|aceitar todos|consentir)\b/i;
+				const MANAGE =
+					/manage|settings|customi[sz]e|preferences|options|configur|ajust|einstell|param[eè]tres|personali|gestisci|preferenz|gerenciar|op[çc]|prefer[eê]ncias/i;
+				const area = (node) => {
+					const rect = node.getBoundingClientRect();
+					return Math.round(rect.width * rect.height);
+				};
+				const all = buttonsIn(scope);
+				const shown = all.filter(visible);
+				const acceptNode = shown.find((node) => ACCEPT.test(label(node))) || null;
+				const manageNode = shown.find((node) => !pattern.test(label(node)) && MANAGE.test(label(node))) || null;
+				layer = {
+					accept: acceptNode ? { label: label(acceptNode).slice(0, 60), area: area(acceptNode), visible: true } : null,
+					reject: reject ? { label: label(reject).slice(0, 60), area: area(reject), visible: true } : null,
+					rejectHidden:
+						!reject &&
+						all.some(
+							(node) =>
+								!visible(node) &&
+								pattern.test((node.textContent || '').replace(/\s+/g, ' ').trim())
+						),
+					manage: manageNode ? { label: label(manageNode).slice(0, 60), area: area(manageNode) } : null,
+					boxes: Array.from(scope.querySelectorAll('input[type=checkbox]')).map((box) => ({
+						label:
+							(box.labels && box.labels[0] && box.labels[0].innerText) ||
+							box.getAttribute('aria-label') ||
+							box.name ||
+							'',
+						checked: !!box.checked,
+					})),
+				};
+			}
 			const rejectLabel = reject ? label(reject).slice(0, 60) : '';
 			if (reject) reject.setAttribute('data-qa-reject', '1');
-			return { found: true, name, rejectLabel, clicked: false };
+			return { found: true, name, rejectLabel, clicked: false, layer };
 		},
 		CMPS,
 		REJECT_TEXT
@@ -2875,6 +2914,8 @@ async function browse(job, log, onStart) {
 		const consent = {
 			banner: banner.found ? banner.name || UNNAMED_BANNER : '',
 			rejectLabel: banner.rejectLabel,
+			// How the first layer weighs Reject against Accept, and any pre-ticked boxes (#1127).
+			judge: banner.found && banner.layer ? consentJudge.judgeBanner(banner.layer) : null,
 			rejected: false,
 			before: {
 				vendors: rec.vendors('before'),

@@ -109,26 +109,6 @@ Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/45-u-autoairejimenez-com.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
-      <title>avellanedaropa.com: 53. El punto débil: etiquetas de formulario.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-20/51-u-avellanedaropa-com-es.html</link>
-      <guid isPermaLink="false">auto-2026-11-20/51-u-avellanedaropa-com-es</guid>
-      <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Revisión de sitio</category>
-      <category>Requested</category>
-      <description>Todos los enlaces internos abiertos respondieron, y los rastreadores de búsqueda y de respuestas con IA pueden leer la página de inicio. Pero 49 controles de formulario no tienen etiqueta.
-
-Lleva esto adelante: Dale a cada campo una etiqueta visible vinculada con for e id. Los lectores de pantalla la anuncian y el área táctil crece.
-
-Un análisis automatizado de páginas públicas el 20 de noviembre de 2026, solicitado a través de QA-lab URL Review. Una primera mirada, no un juicio.
-Consulta el informe completo: https://carlosandmunoz.com/qa-review.html?live=u-avellanedaropa-com
-
-Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #Automation #DevOps #QA #Forms #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/51-u-avellanedaropa-com.jpg" length="244127" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/51-u-avellanedaropa-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
       <title>bas.com.ar: 69. El punto débil: etiquetas de formulario.</title>
       <link>https://carlosandmunoz.com/social/auto-2026-11-21/18-u-bas-com-ar-es.html</link>
       <guid isPermaLink="false">auto-2026-11-21/18-u-bas-com-ar-es</guid>
@@ -427,25 +407,6 @@ Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
 #WebSecurity #Outage #Vulnerability #QA #HTTPS #QAlab</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/09-u-importacionesclimatec-com.jpg" length="240845" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/09-u-importacionesclimatec-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Una carrera gratis. Informe completo. Nada borroso.</title>
-      <link>https://carlosandmunoz.com/social/blow-push-free-first-2026-12/01-free-01-once-es.html</link>
-      <guid isPermaLink="false">blow-push-free-first-2026-12/01-free-01-once-es</guid>
-      <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Buena práctica</category>
-      <category>Free</category>
-      <description>Pegue una URL pública y ejecute la revisión. Cuando el informe esté listo, inicie sesión o cree una cuenta; por una vez, el informe completo se abre de forma gratuita: se muestran todos los hallazgos, se descargan, se exportan y se comparten.
-
-Prueba esto:  Por una vez: cuando su informe esté listo, inicie sesión o cree una cuenta; el informe completo se abre de forma gratuita para verlo, descargarlo, exportarlo y compartirlo.
-
-https://carlosandmunoz.com/qa-review.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=blow-push-free-first-2026-12&amp;utm_content=free-01-once&amp;utm_term=full_report
-
-Una línea base, no un dictamen.
-
-#QA #JavaScript #DevOps #WebDev #FreeTrial #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/blow-push-free-first-2026-12/feed/01-free-01-once.jpg" length="250631" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/blow-push-free-first-2026-12/feed/01-free-01-once.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
       <title>El HTML de la FAO es rápido. Los visitantes siguen esperando.</title>
@@ -864,6 +825,63 @@ Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/03-u-portal-unimar-br.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
+      <title>Una carrera gratis. Informe completo. Nada borroso.</title>
+      <link>https://carlosandmunoz.com/social/blow-push-free-first-2026-12/01-free-01-once-es.html</link>
+      <guid isPermaLink="false">blow-push-free-first-2026-12/01-free-01-once-es</guid>
+      <pubDate>Tue, 08 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Buena práctica</category>
+      <category>Free</category>
+      <description>Pegue una URL pública y ejecute la revisión. Cuando el informe esté listo, inicie sesión o cree una cuenta; por una vez, el informe completo se abre de forma gratuita: se muestran todos los hallazgos, se descargan, se exportan y se comparten.
+
+Prueba esto:  Por una vez: cuando su informe esté listo, inicie sesión o cree una cuenta; el informe completo se abre de forma gratuita para verlo, descargarlo, exportarlo y compartirlo.
+
+https://carlosandmunoz.com/qa-review.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=blow-push-free-first-2026-12&amp;utm_content=free-01-once&amp;utm_term=full_report
+
+Una línea base, no un dictamen.
+
+#QA #JavaScript #DevOps #WebDev #FreeTrial #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/blow-push-free-first-2026-12/feed/01-free-01-once.jpg" length="250631" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/blow-push-free-first-2026-12/feed/01-free-01-once.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>¿Estás cansado de las vistas previas escarchadas que ocultan la solución?</title>
+      <link>https://carlosandmunoz.com/social/blow-push-free-first-2026-12/02-free-02-frost-off-es.html</link>
+      <guid isPermaLink="false">blow-push-free-first-2026-12/02-free-02-frost-off-es</guid>
+      <pubDate>Tue, 08 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Buena práctica</category>
+      <category>Free</category>
+      <description>La mayoría de los escáneres gratuitos se detienen en un adelanto. Aquí, cuando el informe esté listo, puede iniciar sesión o crear una cuenta, una vez que se abra el informe de laboratorio completo: seis áreas, resultados clasificados, exportar y compartir.
+
+Haz esto a continuación:  Por una vez: cuando su informe esté listo, inicie sesión o cree una cuenta; el informe completo se abre de forma gratuita para verlo, descargarlo, exportarlo y compartirlo.
+
+https://carlosandmunoz.com/qa-review.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=blow-push-free-first-2026-12&amp;utm_content=free-02-frost-off&amp;utm_term=full_report
+
+Una primera mirada, no un juicio.
+
+#QA #Programming #WebDev #SoftwareTesting #SoftwareEngineering #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/blow-push-free-first-2026-12/feed/02-free-02-frost-off.jpg" length="252944" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/blow-push-free-first-2026-12/feed/02-free-02-frost-off.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>Envío el viernes. Sepa el lunes qué se rompió.</title>
+      <link>https://carlosandmunoz.com/social/blow-push-free-first-2026-12/03-free-03-founder-es.html</link>
+      <guid isPermaLink="false">blow-push-free-first-2026-12/03-free-03-founder-es</guid>
+      <pubDate>Tue, 08 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Buena práctica</category>
+      <category>Free</category>
+      <description>Los fundadores adivinan qué implementación perjudica el SEO, la velocidad o los formularios. Suelte la URL activa una vez (primer informe completo gratuito) y vea la seguridad, a11y, GEO y análisis en las mismas páginas públicas a las que acceden los compradores.
+
+Haz esto a continuación:  Por una vez: cuando su informe esté listo, inicie sesión o cree una cuenta; el informe completo se abre de forma gratuita para verlo, descargarlo, exportarlo y compartirlo.
+
+https://carlosandmunoz.com/qa-review.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=blow-push-free-first-2026-12&amp;utm_content=free-03-founder&amp;utm_term=full_report
+
+Una primera mirada, no un juicio.
+
+#SEO #Outage #SoftwareTesting #QA #Startup #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/blow-push-free-first-2026-12/feed/03-free-03-founder.jpg" length="252357" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/blow-push-free-first-2026-12/feed/03-free-03-founder.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
       <title>La mayoría de los planes de prueba cubren lo funcional y olvidan los otros veinte tipos.</title>
       <link>https://carlosandmunoz.com/social/launch-2026-10/es/layers.html</link>
       <guid isPermaLink="false">launch-2026-10/es/layers</guid>
@@ -979,26 +997,6 @@ Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
 #Accessibility #DevOps #QA #ARIA #A11y #QAlab</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/17-u-leon-tecnm-mx.jpg" length="233815" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/17-u-leon-tecnm-mx.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>atbuenosaires.com: 41. El punto débil: etiquetas de formulario.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-20/28-u-atbuenosaires-com-es.html</link>
-      <guid isPermaLink="false">auto-2026-11-20/28-u-atbuenosaires-com-es</guid>
-      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Revisión de sitio</category>
-      <category>Requested</category>
-      <description>Todos los enlaces internos abiertos respondieron, y los rastreadores de búsqueda y de respuestas con IA pueden leer la página de inicio. Pero 119 controles de formulario no tienen etiqueta.
-
-Lección: Dale a cada campo una etiqueta visible vinculada con for e id. Los lectores de pantalla la anuncian y el área táctil crece.
-
-Un análisis automatizado de páginas públicas el 20 de noviembre de 2026, solicitado a través de QA-lab URL Review. Un análisis inicial, no una decisión final.
-Informe: https://carlosandmunoz.com/qa-review.html?live=u-atbuenosaires-com
-
-Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #SoftwareTesting #QA #Forms #A11y #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/28-u-atbuenosaires-com.jpg" length="237846" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/28-u-atbuenosaires-com.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>
