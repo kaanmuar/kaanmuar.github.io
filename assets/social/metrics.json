@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-08T22:42:52.269Z",
+ "updatedAt": "2026-12-09T00:13:05.410Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -1059,6 +1059,9 @@
   "auto-2026-10-27/06-u-onepagelove-com": {
    "linkedin": {
     "impressions": 11
+   },
+   "telegram": {
+    "views": 1
    }
   },
   "auto-2026-10-27/07-u-bbva-com-co": {
@@ -2420,6 +2423,9 @@
    "linkedin": {
     "impressions": 14,
     "comments": 1
+   },
+   "telegram": {
+    "views": 1
    }
   },
   "auto-2026-11-20/33-u-atk-ks-org": {
@@ -2902,6 +2908,11 @@
     "impressions": 2
    }
   },
+  "auto-2026-12-03/12-u-estelarmiraflores-com": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-04/01-u-felleskjopet-no": {
    "telegram": {
     "views": 2
@@ -2957,6 +2968,14 @@
     "views": 1
    }
   },
+  "auto-2026-12-04/10-u-financoop-cl": {
+   "telegram": {
+    "views": 1
+   },
+   "bluesky": {
+    "likes": 1
+   }
+  },
   "auto-2026-12-05/01-u-french-stream-net": {
    "telegram": {
     "views": 2
@@ -3010,6 +3029,9 @@
    "linkedin": {
     "impressions": 1,
     "comments": 1
+   },
+   "telegram": {
+    "views": 1
    }
   },
   "auto-2026-12-05/07-u-friocaf-cl": {
@@ -3060,6 +3082,9 @@
    "linkedin": {
     "impressions": 1,
     "comments": 1
+   },
+   "telegram": {
+    "views": 1
    }
   },
   "auto-2026-12-06/06-u-ginklai-lt": {
@@ -3110,6 +3135,11 @@
   "auto-2026-12-07/02-u-guatemaladental-com": {
    "x": {
     "impressions": 4
+   }
+  },
+  "auto-2026-12-07/02-u-useboom-ai": {
+   "telegram": {
+    "views": 1
    }
   },
   "auto-2026-12-07/03-u-guernseysports-com": {
@@ -6078,16 +6108,16 @@
  },
  "pages": {
   "Facebook Page": {
-   "asked": 336,
-   "answered": 336,
-   "insights": 336
+   "asked": 358,
+   "answered": 358,
+   "insights": 358
   }
  },
  "channels": {
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2026-12-08T22:42:52.269Z",
+   "at": "2026-12-09T00:13:05.410Z",
    "history": [
     {
      "date": "2026-11-05",
@@ -6199,6 +6229,10 @@
     },
     {
      "date": "2026-12-08",
+     "members": 3
+    },
+    {
+     "date": "2026-12-09",
      "members": 3
     }
    ]

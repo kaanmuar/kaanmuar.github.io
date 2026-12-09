@@ -1,5 +1,5 @@
 {
- "since": "2026-12-08T15:19:00.519Z",
+ "since": "2026-12-09T00:07:04.932Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
@@ -706,14 +706,27 @@
   "hvc.com.do": "2026-12-08",
   "hvo.com.ar": "2026-12-08",
   "unsl.edu.ar": "2026-12-08",
-  "chipax.com": "2026-12-08"
+  "chipax.com": "2026-12-08",
+  "ilumel.com": "2026-12-09",
+  "imactions.agency": "2026-12-09",
+  "immosuchmaschine.at": "2026-12-09",
+  "impacto.com.pe": "2026-12-09",
+  "impactodental.pe": "2026-12-09",
+  "impactpool.org": "2026-12-09",
+  "implantesdenicaragua.com": "2026-12-09",
+  "implantesyortodoncia.com.uy": "2026-12-09",
+  "importacionesclimatec.com": "2026-12-09"
  },
  "recent": [
-  "sec-frame",
-  "a11y-labels",
-  "sec-libraries",
+  "sec-http",
   "sec-hsts",
-  "sec-spf-lookups"
+  "sec-frame",
+  "seo-title-missing",
+  "sec-blocklist-0"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2026-12-09",
+  "count": 9,
+  "at": "2026-12-09T00:07:58.138Z"
+ }
 }
