@@ -10616,6 +10616,7 @@ async function runReviewWith(req, res, placeOf, stagingAuth) {
     const egressSource = testRun ? "test" : "intake";
     await guardEgressCrawl(intake.value.url, egressSource);
     const report = await urlReview.reviewTarget(intake.value.url, {
+      firestore: getFirestore(),
       log: (text) => writeLine({ type: "log", text }),
       stopped: () => stopped,
       asker: { reasonCode: intake.value.reasonCode, email: intake.value.email, proofs: await ownerProofRows(intake.value.email), siteToken: siteTokenFor(intake.value.email), ownerReports: ownerReportsLoader(intake.value.email), auditProbe: probeAuditFor(intake.value.email) },

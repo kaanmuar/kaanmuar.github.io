@@ -54,6 +54,24 @@ Rollback for either flag: delete the line, set `0`, or any non-truthy value (`en
 
 ---
 
+## `URL_REVIEW_RULESTATS_DEMOTE`
+
+**Where read:** `url-review-finding-feedback-prioritize.js` (`enabled`, `loadStatsMap`).
+
+**Where wired:** `url-review-core.js` loads cached rollup stats before `insights.analyze()` when `controls.firestore` is set (customer `runReviewWith` in `index.js`). `url-review-insights.js` applies a soft priority multiplier to actionable findings only.
+
+**Preconditions:**
+
+| Gate | Detail |
+|------|--------|
+| Opt-in | `URL_REVIEW_RULESTATS_DEMOTE=1` |
+| Data | Firestore `url_review_finding_feedback` (same rollup as desk #4900) |
+| Threshold | ≥3 votes per rule and `fprStub` ≥ 0.55 before demotion applies |
+
+**Safety:** Re-sorts actionable rows only; findings stay in the report. Priority floor is 35% of the computed score (`feedbackDemote` field when applied).
+
+---
+
 ## Enable on production `reviewUrl`
 
 1. In **`functions/.env`** (gitignored), set:

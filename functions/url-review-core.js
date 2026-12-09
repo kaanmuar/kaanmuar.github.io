@@ -46,6 +46,7 @@ const hackSigns = require('./url-review-hack-signs');
 const paymentScripts = require('./url-review-payment-scripts');
 const stagingGate = require('./url-review-staging-gate');
 const watchCases = require('./url-review-watch');
+const feedbackPrioritize = require('./url-review-finding-feedback-prioritize');
 const askWire = require('./url-review-ask');
 const fixVerify = require('./url-review-fix-verify');
 const indexnowWire = require('./url-review-indexnow-wire');
@@ -7373,6 +7374,14 @@ async function reviewTarget(rawUrl, hooks) {
 			', and the background checks.'
 	);
 	try {
+		const ruleFeedbackStats =
+			controls.ruleFeedbackStats != null
+				? controls.ruleFeedbackStats
+				: await feedbackPrioritize.statsForRun({
+						db: controls.firestore,
+						env: process.env,
+						hooks: controls,
+					});
 		analysis = insights.analyze({
 			staging: !!stagingLock,
 			browser,
@@ -7385,6 +7394,7 @@ async function reviewTarget(rawUrl, hooks) {
 			technologies: technologiesFound,
 			homeText: homeText(first.body),
 			limits: { maxPages: chosen.pages, maxDepth: chosen.depth, pagesRead: pages.length, timedOut },
+			ruleFeedbackStats: ruleFeedbackStats || undefined,
 		});
 		note(
 			'Scored ' +
