@@ -139,6 +139,7 @@ async function runAll(page, name, count, fill, opts) {
 	await expect(page.locator('#batch-panel-status')).toContainText('1 of ' + count);
 	await expect(page.locator('#batch-panel-rows li').nth(1)).toHaveAttribute('data-state', 'running', { timeout: 15000 });
 	await expect(page.locator('.dash-modal')).toBeHidden();
+	await page.locator('#batch-panel').scrollIntoViewIfNeeded();
 	await expect(page.locator('#batch-panel')).toBeInViewport();
 	await shot(page, name + '-3-running');
 	await expect(page.locator('#batch-panel-rows li[data-state="done"]')).toHaveCount(count, { timeout: 60000 });

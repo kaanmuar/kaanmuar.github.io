@@ -716,6 +716,8 @@
         .grade { display: inline-grid; place-content: center; min-width: 30px; height: 30px; padding: 0 6px; border-radius: 9px; font-weight: 700; color: #fff; font-size: 15px; }
         .grade-A { background: var(--green); } .grade-B { background: color-mix(in srgb, var(--green) 60%, var(--amber)); } .grade-C { background: var(--amber); } .grade-D { background: color-mix(in srgb, var(--amber) 45%, var(--red)); } .grade-F { background: var(--red); }
         .health-summary { min-width: 0; font-size: 1.05rem; margin: 0 0 8px; overflow-wrap: anywhere; }
+        .probe-scope { margin: 0 0 10px; }
+        .probe-scope .meta-line { margin: 6px 0 0; }
         .verdict-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 4px; }
         .vchip { border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; font-size: 12px; background: var(--card); }
         .vchip b { font-size: 14px; margin-right: 4px; }
@@ -1782,13 +1784,13 @@
                 <div>
                     <p class="eyebrow" data-live-eyebrow lang="de" translate="no">Live-Berichte</p>
                     <h2 id="live-title" class="live-title" data-live-title lang="de" translate="no">Echte Websites. Echte Prüfungen. <em>Öffnen Sie jeden Bericht.</em></h2>
-                    <p class="live-lede" data-live-lede lang="de" translate="no"><b>5691 öffentliche Websites</b>, analysiert mit derselben Prüfung, die jeder starten kann: Regierungsportale, Redaktionen, Banken, Universitäten, Open-Source-Projekte und Verkehrsbetriebe. Blättern Sie durch das Karussell, filtern Sie nach Branche oder Land und öffnen Sie einen Bericht. Von Nutzern angefragte Prüfungen kommen täglich gesammelt hinzu. Websites auf einer Phishing- oder Malware-Liste werden nie veröffentlicht. Nur ansehen und teilen.</p>
+                    <p class="live-lede" data-live-lede lang="de" translate="no"><b>5780 öffentliche Websites</b>, analysiert mit derselben Prüfung, die jeder starten kann: Regierungsportale, Redaktionen, Banken, Universitäten, Open-Source-Projekte und Verkehrsbetriebe. Blättern Sie durch das Karussell, filtern Sie nach Branche oder Land und öffnen Sie einen Bericht. Von Nutzern angefragte Prüfungen kommen täglich gesammelt hinzu. Websites auf einer Phishing- oder Malware-Liste werden nie veröffentlicht. Nur ansehen und teilen.</p>
                     <p class="live-follow" data-live-follow lang="de" translate="no">Jeden Tag neue Berichte auf <a href="https://t.me/qalab_live" rel="noopener" target="_blank">Telegram</a> und <a href="https://www.reddit.com/r/QALabLiveReports/" rel="noopener" target="_blank">Reddit</a>.</p>
                 </div>
             </header>
             <div class="live-filters-slot" data-live-filters></div>
         </div>
-        <div class="live-main" data-live-app><noscript><p class="live-lede" lang="de" translate="no">Live Reports brauchen JavaScript zum Öffnen. Stand 9. Dezember 2026 umfasst die Reihe 5691 öffentliche Websites in 27 Branchen, seit dem 19. Oktober 2026 mit derselben Prüfung analysiert, die jeder starten kann; neue Prüfungen kommen in einem täglichen Stapel hinzu. Der durchschnittliche Gesamtwert liegt bei 61 von 100: SEO 66, GEO 83, Analytics 68, Sicherheit 37, Barrierefreiheit 56 und Performance 64. Die höchsten Gesamtwerte haben sevielectro.com 96, MDN Web Docs 95, CA.gov 92 und GOV.UK 92. Die Reihe umfasst Regierungsportale wie GOV.UK, GOV.CO und die Alcaldía de Bogotá; Regionalregierungen wie CA.gov, die Generalitat de Catalunya und die Gobernación del Valle del Cauca; Redaktionen wie BBC, The Guardian und El País; Banken wie Bancolombia und Davivienda; Universitäten wie MIT, Stanford und die Universidad de los Andes; Open-Source-Projekte wie Python.org, Node.js und Kubernetes; und Verkehrssysteme wie TransMilenio und die Metro de Medellín. Jeder Bericht ist eine automatisierte Analyse öffentlicher Seiten, ein Ausgangspunkt und kein Urteil.</p></noscript></div>
+        <div class="live-main" data-live-app><noscript><p class="live-lede" lang="de" translate="no">Live Reports brauchen JavaScript zum Öffnen. Stand 9. Dezember 2026 umfasst die Reihe 5780 öffentliche Websites in 27 Branchen, seit dem 19. Oktober 2026 mit derselben Prüfung analysiert, die jeder starten kann; neue Prüfungen kommen in einem täglichen Stapel hinzu. Der durchschnittliche Gesamtwert liegt bei 61 von 100: SEO 66, GEO 83, Analytics 68, Sicherheit 37, Barrierefreiheit 56 und Performance 64. Die höchsten Gesamtwerte haben sevielectro.com 96, MDN Web Docs 95, CA.gov 92 und GOV.UK 92. Die Reihe umfasst Regierungsportale wie GOV.UK, GOV.CO und die Alcaldía de Bogotá; Regionalregierungen wie CA.gov, die Generalitat de Catalunya und die Gobernación del Valle del Cauca; Redaktionen wie BBC, The Guardian und El País; Banken wie Bancolombia und Davivienda; Universitäten wie MIT, Stanford und die Universidad de los Andes; Open-Source-Projekte wie Python.org, Node.js und Kubernetes; und Verkehrssysteme wie TransMilenio und die Metro de Medellín. Jeder Bericht ist eine automatisierte Analyse öffentlicher Seiten, ein Ausgangspunkt und kein Urteil.</p></noscript></div>
     </div>
 </section>
 <main id="review-app" tabindex="-1">
@@ -2401,6 +2403,7 @@
 <script src="js/qa-review-history.js?v=20261204-3495" defer></script>
 <script src="js/qa-review-unlock-gate.js?v=20261127-4432" defer></script>
 <script src="js/qa-review-share.js?v=20261207-4830" defer></script>
+<script src="js/qa-review-agency-brief.js?v=20261209-5015" defer></script>
 <script src="js/qa-review-sticky-unlock.js?v=20261127-4464" defer></script>
 <script src="js/qa-review-findings-copy.de.js?v=20261118-3779" defer></script>
 <script src="js/qa-review-watch.js?v=20261119-3850" defer></script>

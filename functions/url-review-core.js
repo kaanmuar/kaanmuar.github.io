@@ -17,6 +17,7 @@ const headOrder = require('./url-review-head-order');
 const linkText = require('./url-review-link-text');
 const focusOrder = require('./url-review-focus-order');
 const formsUx = require('./url-review-forms-ux');
+const mediaLane = require('./url-review-media');
 const pageGraph = require('./url-review-page-graph');
 const cyberPassive = require('./url-review-cyber-passive');
 const secretScan = require('./url-review-secrets');
@@ -45,6 +46,7 @@ const hackSigns = require('./url-review-hack-signs');
 const paymentScripts = require('./url-review-payment-scripts');
 const stagingGate = require('./url-review-staging-gate');
 const watchCases = require('./url-review-watch');
+const feedbackPrioritize = require('./url-review-finding-feedback-prioritize');
 const askWire = require('./url-review-ask');
 const fixVerify = require('./url-review-fix-verify');
 const indexnowWire = require('./url-review-indexnow-wire');
@@ -503,16 +505,23 @@ async function fetchHomepage(host) {
 
 // ownerProof, then a live site-verification check when the caller gave a token for this account (asker.siteToken).
 async function proveOwner(asker, hostname, deps) {
-	const kind = ownerProof(asker, hostname);
-	if (kind) return { kind, how: '', checked: false };
+	const src = asker || {};
+	const atNow = (deps && deps.now) || Date.now();
+	const kind = ownerProof(asker, hostname, atNow);
+	if (kind === 'own') return { kind, how: '', checked: false, at: '' };
+	if (kind) {
+		const row = ownerProofs.rowFor(src.proofs, src.email, hostname, kind, atNow);
+		return { kind, how: (row && row.how) || '', checked: false, at: (row && row.at) || '' };
+	}
 	const token = asker && typeof asker.siteToken === 'function' ? asker.siteToken(hostname) : '';
-	if (!token) return { kind: '', how: '', checked: false };
+	if (!token) return { kind: '', how: '', checked: false, at: '' };
 	const found = await ownerProofs.checkSite(
 		token,
 		hostname,
 		Object.assign({ resolveTxt: (name) => dns.resolveTxt(name), fetchHome: fetchHomepage, registrable }, deps)
 	);
-	return found.ok ? { kind: 'site', how: found.how, checked: true } : { kind: '', how: '', checked: false };
+	const at = new Date(atNow).toISOString();
+	return found.ok ? { kind: 'site', how: found.how, checked: true, at } : { kind: '', how: '', checked: false, at: '' };
 }
 
 // Active probes (exposed files #4787, CORS and open redirect #4779) need the site proof for this exact host: the DNS TXT
@@ -3130,6 +3139,7 @@ function inspect(html, headers, pageUrl) {
 		linkText: linkText.analyze(html),
 		focusOrder: focusOrder.analyze(html),
 		formsUx: formsUx.analyze(html),
+		media: mediaLane.analyze(html),
 		minhash: pageGraph.minhash(text),
 		socialLinks,
 		mailtos,
@@ -7371,6 +7381,14 @@ async function reviewTarget(rawUrl, hooks) {
 			', and the background checks.'
 	);
 	try {
+		const ruleFeedbackStats =
+			controls.ruleFeedbackStats != null
+				? controls.ruleFeedbackStats
+				: await feedbackPrioritize.statsForRun({
+						db: controls.firestore,
+						env: process.env,
+						hooks: controls,
+					});
 		analysis = insights.analyze({
 			staging: !!stagingLock,
 			browser,
@@ -7383,6 +7401,7 @@ async function reviewTarget(rawUrl, hooks) {
 			technologies: technologiesFound,
 			homeText: homeText(first.body),
 			limits: { maxPages: chosen.pages, maxDepth: chosen.depth, pagesRead: pages.length, timedOut },
+			ruleFeedbackStats: ruleFeedbackStats || undefined,
 		});
 		note(
 			'Scored ' +
@@ -7591,6 +7610,7 @@ async function reviewTarget(rawUrl, hooks) {
 			how: proof.how || '',
 			host: ownerProofs.hostOf(origin.hostname),
 			checked: proof.checked === true,
+			at: proof.at || '',
 		};
 	// Light DOM-verified Playwright sample (#3481): after the full crawl only, never soft preview.
 	if (!softPreview && !stopped) verifiedSpec().applyToReport(result, pages);
@@ -7635,7 +7655,14 @@ async function reviewTarget(rawUrl, hooks) {
 			);
 		}
 	}
-	if (result.browser && result.browser.shots && JSON.stringify(result).length > 850000) delete result.browser.shots;
+	if (result.browser && result.browser.shots) {
+		if (
+			result.browser.captureBundleZip ||
+			result.browser.captureBundleZipRef ||
+			JSON.stringify(result).length > 850000
+		)
+			delete result.browser.shots;
+	}
 	return result;
 }
 

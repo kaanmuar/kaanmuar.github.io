@@ -56,10 +56,23 @@ const TARGETED_KEYS = [
 // The search, AI-answer and speed findings (#4906). seo-* and geo-* are whole families; perf takes only the findings a retest can
 // read back from the page: Core Web Vitals (the pf-cwv placeholder and the cwv.* wording keys), the head order and the carbon rating.
 const PERF_KEYS = ['pf-cwv', 'perf-head-order', 'perf-carbon', 'head-order', 'carbon'];
+// The SEO findings a Playwright retest can read back from the page or robots.txt (#4994).
+const SEO_KEYS = [
+	'seo-title-missing',
+	'seo-description-missing',
+	'seo-canonical-missing',
+	'seo-canonical-away',
+	'seo-noindex',
+	'seo-title-length',
+	'seo-hreflang',
+	'seo-sitemap',
+];
 // Outside hosts and their pre-choice cookies from the passive origins watch (#4932).
-const PRIVACY_KEYS = ['an-origins', 'an-origins-cookies'];
+const PRIVACY_KEYS = ['an-origins', 'an-origins-cookies', 'an-origins-storage'];
 // The form and layout smells (#4937): forms-label, forms-submit, forms-input-type (a whole family) and the one ux-overflow finding.
 const FORMS_KEYS = ['ux-overflow'];
+// Media and layout on browsed pages (#4945, #4935, parent #4904): media-* plus image weight, format, lazy and CLS (pf-img-*, pf-cls).
+const MEDIA_KEYS = ['pf-cls'];
 const KIND_TOOLS = {
 	lists: ['curl'],
 	linked: ['Playwright', 'curl'],
@@ -77,6 +90,7 @@ const KIND_TOOLS = {
 	perf: ['Playwright'],
 	forms: ['Playwright'],
 	privacy: ['Playwright'],
+	media: ['Playwright'],
 };
 
 function isOpen(finding) {
@@ -92,6 +106,14 @@ function worst(list) {
 			(a, b) =>
 				(b.verdict === 'fail') - (a.verdict === 'fail') || (SEVERITY[b.severity] || 0) - (SEVERITY[a.severity] || 0)
 		)[0];
+}
+
+/** Best actionable rank among the findings in one case (#4985, #4978). */
+function bestRank(opened) {
+	const ranks = (opened || [])
+		.map((f) => f.rank)
+		.filter((r) => Number.isFinite(r) && r > 0);
+	return ranks.length ? Math.min(...ranks) : null;
 }
 
 function kindOf(key) {
@@ -112,6 +134,7 @@ function kindOf(key) {
 	if (/^cwv\./.test(k) || PERF_KEYS.indexOf(k) !== -1) return 'perf';
 	if (/^forms-/.test(k) || FORMS_KEYS.indexOf(k) !== -1) return 'forms';
 	if (PRIVACY_KEYS.indexOf(k) !== -1) return 'privacy';
+	if (/^media-/.test(k) || /^pf-img-/.test(k) || MEDIA_KEYS.indexOf(k) !== -1) return 'media';
 	return '';
 }
 
@@ -122,6 +145,7 @@ function privacyData(browser, opened) {
 		scripts: Number(row.scripts) || 0,
 		frames: Number(row.frames) || 0,
 		cookies: Number(row.cookies) || 0,
+		storage: Number(row.storage) || 0,
 	}));
 	return Object.assign({ keys: uniq(opened.map((f) => f.key)) }, hosts.length ? { hosts } : {});
 }
@@ -365,10 +389,11 @@ function build(findings, extras, ctx) {
 				{ chain: opened.some((f) => f.key === 'sec-tls-chain') }
 			);
 		else if (kind === 'targeted') data = targetedData(extras, opened, host, extras && extras.tls);
-		else if (kind === 'seo' || kind === 'geo' || kind === 'perf' || kind === 'forms') data = pageData(opened);
+		else if (kind === 'seo' || kind === 'geo' || kind === 'perf' || kind === 'forms' || kind === 'media') data = pageData(opened);
 		else if (kind === 'privacy') data = privacyData(opts.browser, opened);
 		else data = a11yData(opts.browser, opened);
 		const top = worst(opened);
+		const rank = bestRank(opened);
 		cases.push(
 			Object.assign(
 				{
@@ -381,6 +406,7 @@ function build(findings, extras, ctx) {
 					tools: KIND_TOOLS[kind].slice(),
 					data,
 				},
+				rank != null ? { rank } : {},
 				kind === 'exposed' ? { owners: true } : {}
 			)
 		);
@@ -507,8 +533,10 @@ module.exports = {
 	kindOf,
 	KIND_TOOLS,
 	PERF_KEYS,
+	SEO_KEYS,
 	PRIVACY_KEYS,
 	FORMS_KEYS,
+	MEDIA_KEYS,
 	HEADER_KEYS,
 	TARGETED_KEYS,
 	SAFE_BROWSING_REVIEW,

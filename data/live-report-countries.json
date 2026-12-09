@@ -2711,6 +2711,17 @@
    ],
    "at": "2026-11-19"
   },
+  "calcalicoffee.com": {
+   "country": "US",
+   "scope": "country",
+   "confidence": 0.87,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry US",
+    "hreflang US"
+   ],
+   "at": "2026-12-09"
+  },
   "calderasgaspromin.com": {
    "country": "ES",
    "scope": "country",
@@ -2832,6 +2843,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-13"
+  },
+  "candid.org": {
+   "country": "US",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry US",
+    "schema.org addressCountry US (legal/contact page)",
+    "phone +1-212-620-4230",
+    "phone +1-212-620-4230 (legal/contact page)"
+   ],
+   "at": "2026-12-09"
   },
   "candy.ai": {
    "country": "MT",
@@ -2963,6 +2987,17 @@
     "address names EC"
    ],
    "at": "2026-11-19"
+  },
+  "casabaristacoffee.com": {
+   "country": "DO",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry DO",
+    "written in es, spoken in DO"
+   ],
+   "at": "2026-12-09"
   },
   "casabravard.com": {
    "country": "DO",
@@ -4109,6 +4144,19 @@
     "hreflang PA"
    ],
    "at": "2026-12-06"
+  },
+  "codigo-go.com": {
+   "country": "GT",
+   "scope": "country",
+   "confidence": 0.88,
+   "by": "signals",
+   "evidence": [
+    "phone +50225079054",
+    "phone +50225079054 (legal/contact page)",
+    "Google Maps link in GT (legal/contact page)",
+    "RDAP registrant in GT"
+   ],
+   "at": "2026-12-09"
   },
   "codigodelsur.com": {
    "country": "UY",
@@ -9936,6 +9984,18 @@
    ],
    "at": "2026-11-29"
   },
+  "hotelescitadin.com": {
+   "country": "GT",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry GT",
+    "phone +502 35662328",
+    "address names GT"
+   ],
+   "at": "2026-12-09"
+  },
   "hotelgrandgalaxie.com": {
    "country": "VE",
    "scope": "country",
@@ -15489,6 +15549,19 @@
    ],
    "at": "2026-11-09"
   },
+  "physiosportrd.com": {
+   "country": "DO",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry DO",
+    "phone +18495163032",
+    "phone +1 (849) 516-3032 (legal/contact page)",
+    "Google Maps link in DO (legal/contact page)"
+   ],
+   "at": "2026-12-09"
+  },
   "pictoa.com": {
    "country": "",
    "scope": "worldwide",
@@ -16921,6 +16994,18 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-13"
+  },
+  "refriseis.com": {
+   "country": "DO",
+   "scope": "country",
+   "confidence": 0.93,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry DO",
+    "hreflang only for DO",
+    "written in es, spoken in DO"
+   ],
+   "at": "2026-12-09"
   },
   "regionalstudies.com.pk": {
    "country": "PK",
@@ -20282,6 +20367,17 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-16"
+  },
+  "tfhotel.com": {
+   "country": "GT",
+   "scope": "country",
+   "confidence": 0.86,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry GT",
+    "written in es, spoken in GT"
+   ],
+   "at": "2026-12-09"
   },
   "tgramsearch.com": {
    "country": "RU",

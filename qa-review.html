@@ -716,6 +716,8 @@
         .grade { display: inline-grid; place-content: center; min-width: 30px; height: 30px; padding: 0 6px; border-radius: 9px; font-weight: 700; color: #fff; font-size: 15px; }
         .grade-A { background: var(--green); } .grade-B { background: color-mix(in srgb, var(--green) 60%, var(--amber)); } .grade-C { background: var(--amber); } .grade-D { background: color-mix(in srgb, var(--amber) 45%, var(--red)); } .grade-F { background: var(--red); }
         .health-summary { min-width: 0; font-size: 1.05rem; margin: 0 0 8px; overflow-wrap: anywhere; }
+        .probe-scope { margin: 0 0 10px; }
+        .probe-scope .meta-line { margin: 6px 0 0; }
         .verdict-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 4px; }
         .vchip { border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; font-size: 12px; background: var(--card); }
         .vchip b { font-size: 14px; margin-right: 4px; }
@@ -1788,7 +1790,7 @@
             </header>
             <div class="live-filters-slot" data-live-filters></div>
         </div>
-        <div class="live-main" data-live-app><noscript><p class="live-lede">Live reports need JavaScript to open. As of December 9, 2026, the series holds 5691 public sites in 27 sectors, analyzed since October 19, 2026, by the same review anyone can run; new reviews are added in a daily batch. The average overall score is 61 out of 100: SEO 66, GEO 83, analytics 68, security 37, accessibility 56, and performance 64. The highest overall scores are sevielectro.com 96, MDN Web Docs 95, CA.gov 92, and GOV.UK 92. The series covers government portals such as GOV.UK, GOV.CO, and Alcaldía de Bogotá; regional governments such as CA.gov, Generalitat de Catalunya, and Gobernación del Valle del Cauca; newsrooms such as BBC, The Guardian, and El País; banks such as Bancolombia and Davivienda; universities such as MIT, Stanford, and Universidad de los Andes; open-source projects such as Python.org, Node.js, and Kubernetes; and transit systems such as TransMilenio and Metro de Medellín. Each report is one automated analysis of public pages, a starting point and not a verdict.</p></noscript></div>
+        <div class="live-main" data-live-app><noscript><p class="live-lede">Live reports need JavaScript to open. As of December 9, 2026, the series holds 5780 public sites in 27 sectors, analyzed since October 19, 2026, by the same review anyone can run; new reviews are added in a daily batch. The average overall score is 61 out of 100: SEO 66, GEO 83, analytics 68, security 37, accessibility 56, and performance 64. The highest overall scores are sevielectro.com 96, MDN Web Docs 95, CA.gov 92, and GOV.UK 92. The series covers government portals such as GOV.UK, GOV.CO, and Alcaldía de Bogotá; regional governments such as CA.gov, Generalitat de Catalunya, and Gobernación del Valle del Cauca; newsrooms such as BBC, The Guardian, and El País; banks such as Bancolombia and Davivienda; universities such as MIT, Stanford, and Universidad de los Andes; open-source projects such as Python.org, Node.js, and Kubernetes; and transit systems such as TransMilenio and Metro de Medellín. Each report is one automated analysis of public pages, a starting point and not a verdict.</p></noscript></div>
     </div>
 </section>
 <main id="review-app" tabindex="-1">
@@ -2400,6 +2402,7 @@
 <script src="js/qa-review-history.js?v=20261204-3495" defer></script>
 <script src="js/qa-review-unlock-gate.js?v=20261127-4432" defer></script>
 <script src="js/qa-review-share.js?v=20261207-4830" defer></script>
+<script src="js/qa-review-agency-brief.js?v=20261209-5015" defer></script>
 <script src="js/qa-review-sticky-unlock.js?v=20261127-4464" defer></script>
 <script src="js/qa-review-findings-copy.en.js?v=20261118-3779" defer></script>
 <script src="js/qa-review-watch.js?v=20261119-3850" defer></script>

@@ -1498,6 +1498,14 @@ const EN = {
 	'an-origins-cookies.pass.title': 'Few outside hosts set cookies before a choice',
 	'an-origins-cookies.pass.evidence_one': '{banner}. Before any choice, {n} outside host set cookies.',
 	'an-origins-cookies.pass.evidence_other': '{banner}. Before any choice, {n} outside hosts set cookies.',
+	'an-origins-storage.title': '{n} outside hosts use frame storage before the visitor chooses',
+	'an-origins-storage.evidence':
+		'{banner}. Before any choice, these outside hosts had non-empty local or session storage in their frames: {list}. That storage can remember a visitor across visits on that origin.',
+	'an-origins-storage.fix':
+		'Hold the embedded content or tag behind each host until consent, or remove it. Document storage you keep in the privacy notice.',
+	'an-origins-storage.pass.title': 'Few outside hosts use frame storage before a choice',
+	'an-origins-storage.pass.evidence_one': '{banner}. Before any choice, {n} outside host had non-empty frame storage.',
+	'an-origins-storage.pass.evidence_other': '{banner}. Before any choice, {n} outside hosts had non-empty frame storage.',
 	'legal.linked.text': '"{text}" on {path} leads to {href}.',
 	'legal.linked': 'A link on {path} leads to {href}.',
 	'legal.none': 'None of the {pages} analyzed links {what}',
@@ -2085,6 +2093,20 @@ const EN = {
 	'pf-cls.title_other': '{n} images have no width or height',
 	'pf-cls.evidence': 'The layout jumps when they load, which hurts Cumulative Layout Shift.',
 	'pf-cls.fix': 'Set width and height (or aspect-ratio) on images.',
+	'media-alt-link.title_one': '{n} linked image uses an empty alt',
+	'media-alt-link.title_other': '{n} linked images use an empty alt',
+	'media-alt-link.evidence':
+		'In the HTML as delivered, these images sit inside links but have alt="", so screen readers skip them: {list}.',
+	'media-alt-link.fix':
+		'Give each linked image alt text that says where the link goes, or mark the image decorative and put the link text on the anchor.',
+	'media-wide.title_one': '{n} embedded asset is wider than a phone screen in the HTML',
+	'media-wide.title_other': '{n} embedded assets are wider than a phone screen in the HTML',
+	'media-wide.evidence':
+		'In the HTML as delivered, width is at least {px} px on: {list}. That can force sideways scrolling before styles cap it.',
+	'media-wide.fix': 'Use responsive CSS (max-width: 100%) or smaller intrinsic widths on images, video, and embeds.',
+	'media-bundle.shots': ' Viewport screenshots in the capture bundle: {list}.',
+	'capture-bundle.dom': ' DOM snapshot in the capture bundle ({n} characters).',
+	'capture-bundle.privacy': ' Network capture in the bundle: {har} HAR entries, {cookies} cookie(s).',
 	'pf-img.where': '{name} on {page}',
 	'pf-img-size.title_one': '{n} image is more than twice the size shown',
 	'pf-img-size.title_other': '{n} images are more than twice the size shown',

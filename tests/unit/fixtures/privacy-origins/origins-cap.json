@@ -1,0 +1,46 @@
+{
+  "id": "origins-cap",
+  "site": "news.example",
+  "browser": {
+    "start": {
+      "thirdParty": {
+        "scripts": [
+          "h00.extra.test",
+          "h01.extra.test",
+          "h02.extra.test",
+          "h03.extra.test",
+          "h04.extra.test",
+          "h05.extra.test",
+          "h06.extra.test",
+          "h07.extra.test",
+          "h08.extra.test",
+          "h09.extra.test",
+          "h10.extra.test",
+          "h11.extra.test",
+          "h12.extra.test",
+          "h13.extra.test",
+          "h14.extra.test",
+          "h15.extra.test",
+          "h16.extra.test",
+          "h17.extra.test",
+          "h18.extra.test",
+          "h19.extra.test",
+          "h20.extra.test",
+          "h21.extra.test",
+          "h22.extra.test"
+        ],
+        "frames": []
+      }
+    },
+    "consent": { "before": { "cookies": [] } }
+  },
+  "summary": {
+    "count": 23,
+    "sites": 1,
+    "capped": true,
+    "hostCount": 20
+  },
+  "findings": [
+    { "area": "Analytics", "key": "an-origins", "verdict": "risk", "severity": "medium" }
+  ]
+}

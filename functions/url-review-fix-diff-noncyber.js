@@ -1,7 +1,15 @@
 'use strict';
 
-/* Non-cyber fix-diff pack builders (#4946 / parent #4904).
+/* Non-cyber fix-diff pack builders (#4946 / #4986 / parent #4904).
    Full generators for keys stable on main; CMS stubs + track hooks for wave-4 / open PR slices. */
+
+/** High-frequency non-cyber keys with deterministic CMS packs (#4986); opt in via fixDiffEnqueue.keys. */
+const HIGH_FREQUENCY_NONCYBER_KEYS = [
+	'forms-label',
+	'forms-submit',
+	'an-origins-cookies',
+	'an-origins',
+];
 
 /** Keys with desk-ready surgical packs today (same as former wire SEO slice). */
 const DEFAULT_NONCYBER_KEYS = [
@@ -94,6 +102,81 @@ function findingEvidenceSnippet(finding) {
 		.slice(0, 1200);
 }
 
+function findingFixSnippet(finding) {
+	return String((finding && finding.fix) || '')
+		.replace(/\s+/g, ' ')
+		.trim()
+		.slice(0, 1200);
+}
+
+function originsSummaryFromCtx(ctx) {
+	const extras = (ctx && ctx.extras) || {};
+	if (extras.origins && typeof extras.origins === 'object') return extras.origins;
+	const browser = extras.browser;
+	if (browser && browser.origins && typeof browser.origins === 'object') return browser.origins;
+	return null;
+}
+
+function hostStringsFromFinding(finding) {
+	const raw = finding && finding.hosts;
+	if (!Array.isArray(raw)) return [];
+	return raw.map((item) => String(item || '').trim()).filter(Boolean).slice(0, 40);
+}
+
+function cookieHostStringsFromCtx(ctx) {
+	const summary = originsSummaryFromCtx(ctx);
+	const hosts = summary && Array.isArray(summary.hosts) ? summary.hosts : [];
+	return hosts
+		.filter((row) => row && row.cookies > 0)
+		.map((row) => String(row.host || '').trim())
+		.filter(Boolean)
+		.slice(0, 40);
+}
+
+function originHostStringsFromCtx(ctx) {
+	const summary = originsSummaryFromCtx(ctx);
+	const hosts = summary && Array.isArray(summary.hosts) ? summary.hosts : [];
+	return hosts
+		.map((row) => String((row && row.host) || '').trim())
+		.filter(Boolean)
+		.slice(0, 40);
+}
+
+function flattenFormsUxLabelSamples(formsUx) {
+	const label = formsUx && formsUx.label;
+	const samples = (label && label.samples) || {};
+	return []
+		.concat(samples.none || [], samples.placeholder || [], samples.orphan || [])
+		.map((item) => String(item || '').trim())
+		.filter(Boolean)
+		.slice(0, 12);
+}
+
+function packForGuidanceCms(finding, ctx, opts) {
+	const key = opts.key;
+	const evidence = findingEvidenceSnippet(finding);
+	const fix = findingFixSnippet(finding);
+	if (!evidence && !(opts.bullets && opts.bullets.length)) return null;
+	const bullets = Array.isArray(opts.bullets) ? opts.bullets.filter(Boolean) : [];
+	const listHtml = bullets.length
+		? '<ul>' + bullets.map((item) => '<li>' + item + '</li>').join('') + '</ul>'
+		: '';
+	const bodyHtml =
+		(evidence ? '<p>' + escapeHtml(evidence) + '</p>' : '') +
+		listHtml +
+		(fix ? '<p><strong>Recommended fix</strong> ' + escapeHtml(fix) + '</p>' : '');
+	return {
+		kind: 'cms',
+		findingId: packFindingId(finding) || key,
+		title: opts.title || findingTitle(finding, key),
+		bodyHtml,
+		host: ctx.host,
+		reportId: ctx.reportId,
+		url: ctx.origin,
+		note: 'Queued from review finding ' + key + ' (#4986).',
+	};
+}
+
 function packForGeoLlms(finding, ctx) {
 	const after = String((ctx.fixkit && ctx.fixkit.llmsTxt) || '').trim();
 	if (!after) return null;
@@ -159,6 +242,58 @@ function packForCanonicalMissing(finding, ctx) {
 	});
 }
 
+function packForFormsLabel(finding, ctx) {
+	const samples =
+		(finding.samples && finding.samples.length
+			? finding.samples
+			: flattenFormsUxLabelSamples(ctx.extras && ctx.extras.formsUx)) || [];
+	const bullets = samples.map((item) => '<code>' + escapeHtml(item) + '</code>');
+	return packForGuidanceCms(finding, ctx, {
+		key: 'forms-label',
+		title: 'Label form fields on the start page',
+		bullets,
+	});
+}
+
+function packForFormsSubmit(finding, ctx) {
+	const formsUx = (ctx.extras && ctx.extras.formsUx) || {};
+	const submit = formsUx.submit || {};
+	const samples = (submit.samples && [].concat(submit.samples.none || [], submit.samples.dead || [])) || [];
+	const bullets = samples
+		.filter(Boolean)
+		.slice(0, 12)
+		.map((item) => '<code>' + escapeHtml(item) + '</code>');
+	return packForGuidanceCms(finding, ctx, {
+		key: 'forms-submit',
+		title: 'Fix submit controls on the start page',
+		bullets,
+	});
+}
+
+function packForAnOrigins(finding, ctx) {
+	const hosts = hostStringsFromFinding(finding).length
+		? hostStringsFromFinding(finding)
+		: originHostStringsFromCtx(ctx);
+	const bullets = hosts.map((host) => '<code>' + escapeHtml(host) + '</code>');
+	return packForGuidanceCms(finding, ctx, {
+		key: 'an-origins',
+		title: 'Review third-party hosts on the start page',
+		bullets,
+	});
+}
+
+function packForAnOriginsCookies(finding, ctx) {
+	const hosts = hostStringsFromFinding(finding).length
+		? hostStringsFromFinding(finding)
+		: cookieHostStringsFromCtx(ctx);
+	const bullets = hosts.map((host) => '<code>' + escapeHtml(host) + '</code>');
+	return packForGuidanceCms(finding, ctx, {
+		key: 'an-origins-cookies',
+		title: 'Hold third-party cookies until consent',
+		bullets,
+	});
+}
+
 /** CMS stub so desk can queue intent before a full git/CMS generator lands. */
 function packDeferredStub(key, finding, ctx) {
 	const hook = DEFERRED_PACK_HOOKS[key];
@@ -191,6 +326,10 @@ const IMPLEMENTED_PACK_BUILDERS = {
 	'seo-title-missing': packForTitleMissing,
 	'seo-description-missing': packForDescriptionMissing,
 	'seo-canonical-missing': packForCanonicalMissing,
+	'forms-label': packForFormsLabel,
+	'forms-submit': packForFormsSubmit,
+	'an-origins': packForAnOrigins,
+	'an-origins-cookies': packForAnOriginsCookies,
 };
 
 const PACK_BUILDERS = Object.assign({}, IMPLEMENTED_PACK_BUILDERS);
@@ -199,6 +338,7 @@ for (const key of DEFERRED_PACK_KEYS) {
 }
 
 module.exports = {
+	HIGH_FREQUENCY_NONCYBER_KEYS,
 	DEFAULT_NONCYBER_KEYS,
 	DEFAULT_SEO_KEYS: DEFAULT_NONCYBER_KEYS,
 	DEFERRED_PACK_HOOKS,
@@ -207,5 +347,7 @@ module.exports = {
 	PACK_BUILDERS,
 	packForGeoLlms,
 	packForTitleMissing,
+	packForFormsLabel,
+	packForAnOriginsCookies,
 	packDeferredStub,
 };

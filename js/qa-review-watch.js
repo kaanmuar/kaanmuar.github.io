@@ -24,6 +24,27 @@
 		Playwright: 'playwright.svg',
 	};
 	const LOGO_VERSION = '20261110';
+	const FACE_V = '20261119';
+	// Watch case kind → line-light face id (js/qa-review.js LINE_KIND values; #4971, #4985, #4993).
+	const WATCH_LINE_FACE = {
+		lists: 'phishing',
+		linked: 'linked',
+		hacked: 'hack',
+		lookalike: 'lookalike',
+		exposed: 'exposed',
+		mail: 'mail',
+		blocklist: 'spam',
+		headers: 'sec',
+		tls: 'tls',
+		a11y: 'a11y',
+		targeted: 'targeted',
+		seo: 'seo',
+		geo: 'geo',
+		perf: 'perf',
+		forms: 'forms',
+		privacy: 'privacy',
+		media: 'media',
+	};
 	const KINDS = [
 		'lists',
 		'linked',
@@ -41,6 +62,7 @@
 		'perf',
 		'forms',
 		'privacy',
+		'media',
 	];
 	const WARN_DAYS = 21;
 	const BOT_UA =
@@ -90,10 +112,14 @@
 				perf: 'Page speed',
 				forms: 'Forms and layout',
 				privacy: 'Outside hosts',
+				media: 'Media and images',
 				regression: 'Fix regression',
 			},
 			verdict: { fail: 'fails', risk: 'at risk', person: 'needs a person', pass: 'passes', gone: 'no longer flagged' },
 			owners: 'Owners only',
+			filterAll: 'All lanes',
+			filterLanesAria: 'Filter watch cases by lane',
+			rankChip: 'Action rank #{n}',
 			lists: [
 				'Off {lists} after the cleanup',
 				'This review found {host} on a phishing or malware list. Clean the site, then ask each list for a review at its link. The case fails while any list still names the site.',
@@ -150,7 +176,7 @@
 			targetedSourcesNote: 'Sources read at review: {list}',
 			seo: [
 				'Search basics on {host} stay in place',
-				'This review found search problems such as a missing title or description, a noindex tag or a broken sitemap. The case rechecks the pages and keys the review named and will fail the build if a problem returns. Its script is not in the download yet.',
+				'This review found search problems such as a missing title or description, a noindex tag or a broken sitemap. playwright/qa-lab-seo.spec.js rechecks the keys the review named in a browser and fails the build if one regresses.',
 			],
 			geo: [
 				'AI crawlers keep seeing {host}',
@@ -158,7 +184,7 @@
 			],
 			perf: [
 				'Page speed on {host} stays within its budget',
-				'This review found slow-page signs: Core Web Vitals, the order of the head or the carbon rating. The case rechecks them in a browser and will fail the build if one gets worse. Its script is not in the download yet.',
+				'This review found slow-page signs: Core Web Vitals, the order of the head or the carbon rating. playwright/qa-lab-perf.spec.js rechecks the keys the review named in a browser and fails the build if one regresses.',
 			],
 			forms: [
 				'Forms and layout on {host} stay usable',
@@ -167,6 +193,10 @@
 			privacy: [
 				'Outside hosts on {host} stay listed and held',
 				'This review counted outside hosts that loaded on the first visit or set cookies before a choice. The case rechecks those hosts in a browser and will fail the build if the set grows or pre-choice cookies return. Its script is not in the download yet.',
+			],
+			media: [
+				'Media and images on {host} stay within budget',
+				'This review found media problems on the browsed pages, such as oversized images, old formats, lazy-loading on the hero, linked images with empty alt text, wide embedded media or images without width and height. The case rechecks the keys the review named in a browser and will fail the build if one returns. Its script is not in the download yet.',
 			],
 			fixTitle: 'Fixed by your fix package: keep it fixed',
 			fixIntro:
@@ -209,6 +239,7 @@
 				perf: 'Seitengeschwindigkeit',
 				forms: 'Formulare und Layout',
 				privacy: 'Externe Hosts',
+				media: 'Medien und Bilder',
 				regression: 'Rückfall nach Behebung',
 			},
 			verdict: {
@@ -219,6 +250,9 @@
 				gone: 'nicht mehr gemeldet',
 			},
 			owners: 'Nur für Inhaber',
+			filterAll: 'Alle Bereiche',
+			filterLanesAria: 'Watch-Fälle nach Bereich filtern',
+			rankChip: 'Maßnahmen-Rang #{n}',
 			lists: [
 				'Nach der Bereinigung nicht mehr auf {lists}',
 				'Diese Prüfung hat {host} auf einer Phishing- oder Malware-Liste gefunden. Bereinigen Sie die Website und beantragen Sie dann bei jeder Liste über ihren Link eine Überprüfung. Der Fall schlägt fehl, solange eine Liste die Website noch nennt.',
@@ -275,7 +309,7 @@
 			targetedSourcesNote: 'Gelesene Quellen: {list}',
 			seo: [
 				'Die Suchgrundlagen von {host} bleiben erhalten',
-				'Diese Prüfung hat Suchprobleme gefunden, etwa einen fehlenden Titel oder eine fehlende Beschreibung, ein noindex-Tag oder eine defekte Sitemap. Der Fall prüft die genannten Seiten und Schlüssel erneut und lässt den Build scheitern, sobald ein Problem zurückkehrt. Sein Skript ist noch nicht im Download enthalten.',
+				'Diese Prüfung hat Suchprobleme gefunden, etwa einen fehlenden Titel oder eine fehlende Beschreibung, ein noindex-Tag oder eine defekte Sitemap. playwright/qa-lab-seo.spec.js prüft die genannten Schlüssel erneut in einem Browser und lässt den Build scheitern, sobald einer schlechter wird.',
 			],
 			geo: [
 				'KI-Crawler sehen {host} weiterhin',
@@ -283,7 +317,7 @@
 			],
 			perf: [
 				'Die Seitengeschwindigkeit von {host} bleibt im Rahmen',
-				'Diese Prüfung hat Zeichen einer langsamen Seite gefunden: Core Web Vitals, die Reihenfolge im Head oder die CO₂-Bewertung. Der Fall prüft sie erneut in einem Browser und lässt den Build scheitern, sobald einer schlechter wird. Sein Skript ist noch nicht im Download enthalten.',
+				'Diese Prüfung hat Zeichen einer langsamen Seite gefunden: Core Web Vitals, die Reihenfolge im Head oder die CO₂-Bewertung. playwright/qa-lab-perf.spec.js prüft die genannten Schlüssel erneut in einem Browser und lässt den Build scheitern, sobald einer schlechter wird.',
 			],
 			forms: [
 				'Formulare und Layout auf {host} bleiben nutzbar',
@@ -292,6 +326,10 @@
 			privacy: [
 				'Externe Hosts auf {host} bleiben erfasst und zurückgehalten',
 				'Diese Prüfung hat externe Hosts gezählt, die beim ersten Besuch geladen oder vor einer Auswahl Cookies gesetzt haben. Der Fall prüft diese Hosts im Browser erneut und lässt den Build scheitern, wenn die Menge wächst oder Cookies vor der Auswahl zurückkehren. Sein Skript ist noch nicht im Download.',
+			],
+			media: [
+				'Medien und Bilder auf {host} bleiben im Rahmen',
+				'Diese Prüfung hat Medienprobleme auf den besuchten Seiten gefunden, etwa übergroße Bilder, alte Formate, Lazy-Loading auf dem Hero, verlinkte Bilder mit leerem Alt-Text, breites eingebettetes Medium oder Bilder ohne Breite und Höhe. Der Fall prüft die benannten Schlüssel erneut in einem Browser und lässt den Build scheitern, sobald eines zurückkehrt. Sein Skript ist noch nicht im Download enthalten.',
 			],
 			fixTitle: 'Durch Ihr Behebungspaket behoben: so soll es bleiben',
 			fixIntro:
@@ -334,6 +372,7 @@
 				perf: 'Velocidad de página',
 				forms: 'Formularios y diseño',
 				privacy: 'Hosts externos',
+				media: 'Medios e imágenes',
 				regression: 'Regresión de un arreglo',
 			},
 			verdict: {
@@ -344,6 +383,9 @@
 				gone: 'ya no aparece',
 			},
 			owners: 'Solo propietarios',
+			filterAll: 'Todos los carriles',
+			filterLanesAria: 'Filtrar casos de vigilancia por carril',
+			rankChip: 'Prioridad #{n}',
 			lists: [
 				'Fuera de {lists} tras la limpieza',
 				'Esta revisión encontró {host} en una lista de phishing o malware. Limpia el sitio y luego pide a cada lista una revisión en su enlace. El caso falla mientras alguna lista siga nombrando el sitio.',
@@ -400,7 +442,7 @@
 			targetedSourcesNote: 'Fuentes leídas en la revisión: {list}',
 			seo: [
 				'Lo básico de búsqueda de {host} se mantiene',
-				'Esta revisión encontró problemas de búsqueda, como un título o una descripción ausentes, una etiqueta noindex o un sitemap roto. El caso vuelve a comprobar las páginas y claves señaladas y hará fallar el build si un problema regresa. Su script aún no está en la descarga.',
+				'Esta revisión encontró problemas de búsqueda, como un título o una descripción ausentes, una etiqueta noindex o un sitemap roto. playwright/qa-lab-seo.spec.js vuelve a comprobar las claves que nombró la revisión en un navegador y hace fallar el build si alguna empeora.',
 			],
 			geo: [
 				'Los rastreadores de IA siguen viendo {host}',
@@ -408,7 +450,7 @@
 			],
 			perf: [
 				'La velocidad de {host} se mantiene dentro de su límite',
-				'Esta revisión encontró señales de página lenta: Core Web Vitals, el orden del head o la calificación de carbono. El caso las vuelve a comprobar en un navegador y hará fallar el build si alguna empeora. Su script aún no está en la descarga.',
+				'Esta revisión encontró señales de página lenta: Core Web Vitals, el orden del head o la calificación de carbono. playwright/qa-lab-perf.spec.js vuelve a comprobar las claves que nombró la revisión en un navegador y hace fallar el build si alguna empeora.',
 			],
 			forms: [
 				'Los formularios y el diseño de {host} siguen siendo utilizables',
@@ -417,6 +459,10 @@
 			privacy: [
 				'Los hosts externos en {host} siguen listados y retenidos',
 				'Esta revisión contó hosts externos que cargaron en la primera visita o colocaron cookies antes de una elección. El caso los vuelve a comprobar en un navegador y falla la compilación si el conjunto crece o vuelven las cookies previas a la elección. Su script aún no está en la descarga.',
+			],
+			media: [
+				'La multimedia y las imágenes de {host} siguen dentro de su límite',
+				'Esta revisión encontró problemas de multimedia en las páginas recorridas, como imágenes demasiado grandes, formatos antiguos, lazy-loading en el héroe, imágenes enlazadas con alt vacío, multimedia incrustada demasiado ancha o imágenes sin ancho y alto. El caso vuelve a comprobar las claves señaladas en un navegador y hará fallar el build si una regresa. Su script aún no está en la descarga.',
 			],
 			fixTitle: 'Arreglado con tu paquete: que siga arreglado',
 			fixIntro:
@@ -459,6 +505,7 @@
 				perf: 'Vitesse de page',
 				forms: 'Formulaires et mise en page',
 				privacy: 'Hôtes externes',
+				media: 'Médias et images',
 				regression: 'Régression d’un correctif',
 			},
 			verdict: {
@@ -469,6 +516,9 @@
 				gone: 'n’est plus signalé',
 			},
 			owners: 'Propriétaires uniquement',
+			filterAll: 'Tous les volets',
+			filterLanesAria: 'Filtrer les cas de surveillance par volet',
+			rankChip: 'Priorité #{n}',
 			lists: [
 				'Retiré de {lists} après le nettoyage',
 				'Cette analyse a trouvé {host} sur une liste de phishing ou de malware. Nettoyez le site, puis demandez à chaque liste un réexamen via son lien. Le cas échoue tant qu’une liste nomme encore le site.',
@@ -525,7 +575,7 @@
 			targetedSourcesNote: 'Sources lues lors de l’analyse : {list}',
 			seo: [
 				'Les bases de recherche de {host} restent en place',
-				'Cette analyse a trouvé des problèmes de recherche, comme un titre ou une description absents, une balise noindex ou un sitemap cassé. Le cas revérifie les pages et les clés signalées et fera échouer le build si un problème revient. Son script n’est pas encore dans le téléchargement.',
+				'Cette analyse a trouvé des problèmes de recherche, comme un titre ou une description absents, une balise noindex ou un sitemap cassé. playwright/qa-lab-seo.spec.js revérifie les clés nommées par l’analyse dans un navigateur et fait échouer le build si l’un régresse.',
 			],
 			geo: [
 				'Les robots d’IA continuent de voir {host}',
@@ -533,7 +583,7 @@
 			],
 			perf: [
 				'La vitesse de {host} reste dans son budget',
-				'Cette analyse a trouvé des signes de page lente : Core Web Vitals, l’ordre du head ou la note carbone. Le cas les revérifie dans un navigateur et fera échouer le build si l’un se dégrade. Son script n’est pas encore dans le téléchargement.',
+				'Cette analyse a trouvé des signes de page lente : Core Web Vitals, l’ordre du head ou la note carbone. playwright/qa-lab-perf.spec.js revérifie les clés nommées par l’analyse dans un navigateur et fait échouer le build si l’un régresse.',
 			],
 			forms: [
 				'Les formulaires et la mise en page de {host} restent utilisables',
@@ -542,6 +592,10 @@
 			privacy: [
 				'Les hôtes externes sur {host} restent listés et retenus',
 				'Cette revue a compté les hôtes externes chargés dès la première visite ou qui ont déposé des cookies avant un choix. Le cas les revérifie dans un navigateur et fait échouer le build si l’ensemble grandit ou si des cookies avant choix reviennent. Son script n’est pas encore dans le téléchargement.',
+			],
+			media: [
+				'Les médias et images de {host} restent dans la limite',
+				'Cette analyse a trouvé des problèmes de médias sur les pages parcourues, comme des images trop lourdes, des formats anciens, du lazy-loading sur le hero, des images liées avec un alt vide, des médias intégrés trop larges ou des images sans largeur ni hauteur. Le cas revérifie les clés nommées dans un navigateur et fera échouer le build si l’un revient. Son script n’est pas encore dans le téléchargement.',
 			],
 			fixTitle: 'Corrigé par votre forfait : que ça le reste',
 			fixIntro:
@@ -584,6 +638,7 @@
 				perf: 'Velocità della pagina',
 				forms: 'Moduli e layout',
 				privacy: 'Host esterni',
+				media: 'Media e immagini',
 				regression: 'Regressione di una correzione',
 			},
 			verdict: {
@@ -594,6 +649,9 @@
 				gone: 'non più segnalato',
 			},
 			owners: 'Solo proprietari',
+			filterAll: 'Tutte le linee',
+			filterLanesAria: 'Filtra i casi watch per linea',
+			rankChip: 'Priorità #{n}',
 			lists: [
 				'Fuori da {lists} dopo la pulizia',
 				'Questa revisione ha trovato {host} in una lista di phishing o malware. Pulisci il sito, poi chiedi a ogni lista una revisione dal suo link. Il caso fallisce finché una lista nomina ancora il sito.',
@@ -650,7 +708,7 @@
 			targetedSourcesNote: 'Fonti lette nella revisione: {list}',
 			seo: [
 				'Le basi di ricerca di {host} restano a posto',
-				'Questa revisione ha trovato problemi di ricerca, come un titolo o una descrizione mancanti, un tag noindex o una sitemap rotta. Il caso ricontrolla le pagine e le chiavi indicate e farà fallire la build se un problema ritorna. Il suo script non è ancora nel download.',
+				'Questa revisione ha trovato problemi di ricerca, come un titolo o una descrizione mancanti, un tag noindex o una sitemap rotta. playwright/qa-lab-seo.spec.js ricontrolla le chiavi indicate dalla revisione in un browser e fa fallire la build se una peggiora.',
 			],
 			geo: [
 				'I crawler IA continuano a vedere {host}',
@@ -658,7 +716,7 @@
 			],
 			perf: [
 				'La velocità di {host} resta nel limite',
-				'Questa revisione ha trovato segnali di pagina lenta: Core Web Vitals, l’ordine dell’head o la valutazione del carbonio. Il caso li ricontrolla in un browser e farà fallire la build se uno peggiora. Il suo script non è ancora nel download.',
+				'Questa revisione ha trovato segnali di pagina lenta: Core Web Vitals, l’ordine dell’head o la valutazione del carbonio. playwright/qa-lab-perf.spec.js ricontrolla le chiavi indicate dalla revisione in un browser e fa fallire la build se una peggiora.',
 			],
 			forms: [
 				'Moduli e layout su {host} restano utilizzabili',
@@ -667,6 +725,10 @@
 			privacy: [
 				'Gli host esterni su {host} restano elencati e trattenuti',
 				'Questa revisione ha contato gli host esterni caricati alla prima visita o che hanno impostato cookie prima di una scelta. Il caso li ricontrolla in un browser e fa fallire la build se l’insieme cresce o tornano cookie prima della scelta. Lo script non è ancora nel download.',
+			],
+			media: [
+				'Media e immagini su {host} restano nei limiti',
+				'Questa revisione ha trovato problemi multimediali sulle pagine visitate, come immagini sovradimensionate, formati vecchi, lazy-loading sull’hero, immagini collegate con alt vuoto, media incorporati troppo larghi o immagini senza larghezza e altezza. Il caso ricontrolla le chiavi indicate in un browser e farà fallire la build se uno ritorna. Il suo script non è ancora nel download.',
 			],
 			fixTitle: 'Corretto con il tuo pacchetto: che resti corretto',
 			fixIntro:
@@ -709,6 +771,7 @@
 				perf: 'Velocidade da página',
 				forms: 'Formulários e layout',
 				privacy: 'Hosts externos',
+				media: 'Mídia e imagens',
 				regression: 'Regressão de uma correção',
 			},
 			verdict: {
@@ -719,6 +782,9 @@
 				gone: 'não aparece mais',
 			},
 			owners: 'Só proprietários',
+			filterAll: 'Todas as faixas',
+			filterLanesAria: 'Filtrar casos de watch por faixa',
+			rankChip: 'Prioridade #{n}',
 			lists: [
 				'Fora de {lists} após a limpeza',
 				'Esta revisão encontrou {host} em uma lista de phishing ou malware. Limpe o site e depois peça a cada lista uma revisão pelo link dela. O caso falha enquanto alguma lista ainda citar o site.',
@@ -775,7 +841,7 @@
 			targetedSourcesNote: 'Fontes lidas na revisão: {list}',
 			seo: [
 				'O básico de busca de {host} continua no lugar',
-				'Esta revisão encontrou problemas de busca, como título ou descrição ausentes, uma tag noindex ou um sitemap quebrado. O caso verifica de novo as páginas e chaves indicadas e fará o build falhar se um problema voltar. O script dele ainda não está no download.',
+				'Esta revisão encontrou problemas de busca, como título ou descrição ausentes, uma tag noindex ou um sitemap quebrado. playwright/qa-lab-seo.spec.js verifica de novo as chaves que a revisão nomeou em um navegador e faz o build falhar se alguma piorar.',
 			],
 			geo: [
 				'Os rastreadores de IA continuam vendo {host}',
@@ -783,7 +849,7 @@
 			],
 			perf: [
 				'A velocidade de {host} continua dentro do limite',
-				'Esta revisão encontrou sinais de página lenta: Core Web Vitals, a ordem do head ou a nota de carbono. O caso os verifica de novo em um navegador e fará o build falhar se algum piorar. O script dele ainda não está no download.',
+				'Esta revisão encontrou sinais de página lenta: Core Web Vitals, a ordem do head ou a nota de carbono. playwright/qa-lab-perf.spec.js verifica de novo as chaves que a revisão nomeou em um navegador e faz o build falhar se alguma piorar.',
 			],
 			forms: [
 				'Formulários e layout de {host} continuam utilizáveis',
@@ -792,6 +858,10 @@
 			privacy: [
 				'Os hosts externos em {host} continuam listados e retidos',
 				'Esta revisão contou hosts externos que carregaram na primeira visita ou definiram cookies antes de uma escolha. O caso os reverifica no navegador e falha o build se o conjunto crescer ou cookies pré-escolha voltarem. O script ainda não está no download.',
+			],
+			media: [
+				'Mídia e imagens de {host} continuam dentro do limite',
+				'Esta revisão encontrou problemas de mídia nas páginas percorridas, como imagens grandes demais, formatos antigos, lazy-loading no hero, imagens linkadas com alt vazio, mídia incorporada larga demais ou imagens sem largura e altura. O caso verifica de novo as chaves indicadas em um navegador e fará o build falhar se uma voltar. O script dele ainda não está no download.',
 			],
 			fixTitle: 'Corrigido pelo seu pacote: que continue corrigido',
 			fixIntro:
@@ -1028,7 +1098,7 @@
 				'</p>'
 			);
 		}
-		if (['exposed', 'a11y', 'seo', 'geo', 'perf', 'forms'].indexOf(item.kind) !== -1 && (data.paths || []).length) {
+		if (['exposed', 'a11y', 'seo', 'geo', 'perf', 'forms', 'media'].indexOf(item.kind) !== -1 && (data.paths || []).length) {
 			return '<p class="muted case-pages" translate="no">' + esc(data.paths.join(', ')) + '</p>';
 		}
 		if (item.kind === 'privacy' && (data.hosts || []).length) {
@@ -1046,6 +1116,80 @@
 			);
 		}
 		return '';
+	}
+
+	function lineFace(id, size) {
+		return (
+			'<img class="face face-line" src="assets/faces/line/' +
+			esc(id) +
+			'.svg?v=' +
+			FACE_V +
+			'" alt="" width="' +
+			size +
+			'" height="' +
+			size +
+			'" loading="lazy" decoding="async">'
+		);
+	}
+
+	function rankByFindingId(report) {
+		const map = {};
+		const findings = (report && report.insights && report.insights.findings) || [];
+		findings.forEach((row) => {
+			if (row && row.id && Number.isFinite(row.rank) && row.rank > 0) map[row.id] = row.rank;
+		});
+		return map;
+	}
+
+	function caseRank(item, rankById) {
+		if (Number.isFinite(item.rank) && item.rank > 0) return item.rank;
+		const ids = item.findings || [];
+		const ranks = ids.map((id) => rankById[id]).filter((r) => Number.isFinite(r) && r > 0);
+		return ranks.length ? Math.min(...ranks) : null;
+	}
+
+	function kindChip(item, book) {
+		const face = WATCH_LINE_FACE[item.kind];
+		const label = book.kind[item.kind] || item.kind;
+		if (face) {
+			return '<span class="badge watch-kind-chip">' + lineFace(face, 16) + esc(label) + '</span>';
+		}
+		return '<span class="badge">' + esc(label) + '</span>';
+	}
+
+	function rankChip(rank, book) {
+		if (!Number.isFinite(rank) || rank <= 0) return '';
+		return (
+			'<span class="badge watch-rank-chip" title="' +
+			esc(fill(book.rankChip, { n: rank })) +
+			'">#' +
+			rank +
+			'</span>'
+		);
+	}
+
+	function laneFilters(cases, book) {
+		if (!cases || cases.length < 2) return '';
+		const kinds = cases
+			.map((item) => item.kind)
+			.filter((kind, index, list) => list.indexOf(kind) === index)
+			.sort((a, b) => KINDS.indexOf(a) - KINDS.indexOf(b));
+		if (kinds.length < 2) return '';
+		const button = (lane, label, face) =>
+			'<button type="button" class="watch-lane-chip" data-watch-lane="' +
+			esc(lane) +
+			'" aria-pressed="false">' +
+			(face ? lineFace(face, 14) : '') +
+			esc(label) +
+			'</button>';
+		return (
+			'<div class="watch-lane-filters filters" role="group" aria-label="' +
+			esc(book.filterLanesAria) +
+			'">' +
+			button('all', book.filterAll, '') +
+			kinds.map((kind) => button(kind, book.kind[kind] || kind, WATCH_LINE_FACE[kind] || '')).join('') +
+			'</div>'
+		);
 	}
 
 	function badge(verdict, book) {
@@ -1066,6 +1210,7 @@
 		const open = !!opts.paid && !(report && report.preview);
 		const fade = typeof opts.fade === 'function' ? opts.fade : esc;
 		const line = typeof opts.line === 'function' ? opts.line : (msg, fallback) => fallback;
+		const rankById = rankByFindingId(report);
 		const used = new Set();
 		watch.cases.forEach((item) => (item.tools || []).forEach((tool) => used.add(tool)));
 		watch.regressions.forEach((item) => (item.tools || []).forEach((tool) => used.add(tool)));
@@ -1089,16 +1234,20 @@
 		const cards = watch.cases
 			.map((item) => {
 				const said = words(item, watch, book);
+				const rank = caseRank(item, rankById);
 				return (
 					'<article class="case watch-case" data-kind="' +
 					esc(item.kind) +
-					'"><div><span class="id">' +
+					'"' +
+					(rank != null ? ' data-rank="' + rank + '"' : '') +
+					'><div class="watch-card-head"><span class="id">' +
 					esc(item.id) +
-					'</span> ' +
-					esc(book.kind[item.kind]) +
+					'</span><span class="watch-card-chips">' +
+					kindChip(item, book) +
+					rankChip(rank, book) +
 					badge(item.verdict, book) +
 					(item.owners ? '<span class="tag watch-owners">' + esc(book.owners) + '</span>' : '') +
-					'</div><strong>' +
+					'</span></div><strong>' +
 					fade(said.title) +
 					'</strong><p class="muted">' +
 					fade(said.why) +
@@ -1161,6 +1310,7 @@
 			'</p><div class="watch-tools">' +
 			groups +
 			'</div>' +
+			laneFilters(watch.cases, book) +
 			cards +
 			pins +
 			'<div class="watch-foot">' +
@@ -1878,6 +2028,663 @@
 		];
 	}
 
+	function playwrightPerf(watch, by, line) {
+		const item = by.perf && by.perf[0];
+		if (!item) return [];
+		const keys = keep(item.data.keys || [], SAFE.key, 12);
+		const paths = item.data.paths && item.data.paths.length ? keep(item.data.paths, SAFE.path, 6) : ['/'];
+		const wantHead = keys.some((key) => key === 'perf-head-order' || key === 'head-order');
+		const wantCarbon = keys.some((key) => key === 'perf-carbon' || key === 'carbon');
+		const wantCwv = keys.some(
+			(key) => key === 'pf-cwv' || /^cwv\./.test(key) || /^pf-(lcp|cls|tbt|field|lighthouse)/.test(key)
+		);
+		if (!wantHead && !wantCarbon && !wantCwv) return [];
+		const tests = [];
+		const label = ids(by.perf);
+		if (wantHead) {
+			tests.push(
+				'for (const path of ' + JSON.stringify(paths) + ') {',
+				'  test(' + q(label + ' · head order on ') + ' + path, async ({ page }) => {',
+				'    await page.goto(BASE + path, { waitUntil: "domcontentloaded" });',
+				'    const inversions = await page.evaluate(() => {',
+				'      const nodes = [...document.head.querySelectorAll("meta[charset], meta[name=\\"viewport\\" i], title, script[src], link[rel=\\"stylesheet\\" i]")];',
+				'      const weight = (el) => {',
+				'        if (el.matches("meta[charset], meta[name=\\"viewport\\" i], title")) return 10;',
+				'        if (el.matches("script[src]") && !el.async && !el.defer) return 6;',
+				'        if (el.matches("link[rel=\\"stylesheet\\" i]")) return 5;',
+				'        return 1;',
+				'      };',
+				'      const ranks = nodes.map(weight);',
+				'      let count = 0;',
+				'      for (let i = 0; i < ranks.length; i++)',
+				'        for (let j = i + 1; j < ranks.length; j++) if (ranks[i] < ranks[j]) count++;',
+				'      return count;',
+				'    });',
+				'    expect(inversions, "head order inversions on " + path).toBe(0);',
+				'  });',
+				'}',
+				''
+			);
+		}
+		if (wantCarbon) {
+			tests.push(
+				'for (const path of ' + JSON.stringify(paths) + ') {',
+				'  test(' + q(label + ' · transfer size on ') + ' + path, async ({ page }) => {',
+				'    await page.goto(BASE + path, { waitUntil: "load" });',
+				'    const bytes = await page.evaluate(() => {',
+				'      const nav = performance.getEntriesByType("navigation")[0];',
+				'      let sum = nav && nav.transferSize ? nav.transferSize : 0;',
+				'      performance.getEntriesByType("resource").forEach((row) => { if (row.transferSize) sum += row.transferSize; });',
+				'      return sum;',
+				'    });',
+				'    expect(bytes, "transfer bytes on " + path).toBeGreaterThan(0);',
+				'    expect(bytes, "carbon budget on " + path).toBeLessThan(4000000);',
+				'  });',
+				'}',
+				''
+			);
+		}
+		if (wantCwv) {
+			tests.push(
+				'for (const path of ' + JSON.stringify(paths) + ') {',
+				'  test(' + q(label + ' · navigation timing on ') + ' + path, async ({ page }) => {',
+				'    await page.goto(BASE + path, { waitUntil: "load" });',
+				'    const ms = await page.evaluate(() => {',
+				'      const nav = performance.getEntriesByType("navigation")[0];',
+				'      return nav ? Math.round(nav.loadEventEnd - nav.fetchStart) : -1;',
+				'    });',
+				'    expect(ms, "navigation timing on " + path).toBeGreaterThan(0);',
+				'    expect(ms, "load budget on " + path).toBeLessThan(60000);',
+				'  });',
+				'}',
+				''
+			);
+		}
+		return [
+			{
+				path: 'playwright/qa-lab-perf.spec.js',
+				content: [
+					'// ' + line + ' · page speed on ' + watch.base + ' (' + label + ')',
+					'// npm i -D @playwright/test && npx playwright install chromium && npx playwright test playwright/qa-lab-perf.spec.js',
+					'const { test, expect } = require("@playwright/test");',
+					'',
+					'const BASE = ' + q(watch.base) + ';',
+					'',
+				]
+					.concat(tests)
+					.join('\n'),
+			},
+		];
+	}
+
+	function playwrightSeo(watch, by, line) {
+		const item = by.seo && by.seo[0];
+		if (!item) return [];
+		const keys = keep(item.data.keys || [], SAFE.key, 12);
+		const paths = item.data.paths && item.data.paths.length ? keep(item.data.paths, SAFE.path, 6) : ['/'];
+		const wantTitle = keys.indexOf('seo-title-missing') !== -1;
+		const wantDescription = keys.indexOf('seo-description-missing') !== -1;
+		const wantCanonical = keys.indexOf('seo-canonical-missing') !== -1;
+		const wantCanonicalSelf = keys.indexOf('seo-canonical-away') !== -1;
+		const wantNoindex = keys.indexOf('seo-noindex') !== -1;
+		const wantTitleLength = keys.indexOf('seo-title-length') !== -1;
+		const wantHreflang = keys.indexOf('seo-hreflang') !== -1;
+		const wantSitemap = keys.some((key) => key === 'seo-sitemap' || /^seo-sitemap-/.test(key));
+		if (
+			!wantTitle &&
+			!wantDescription &&
+			!wantCanonical &&
+			!wantCanonicalSelf &&
+			!wantNoindex &&
+			!wantTitleLength &&
+			!wantHreflang &&
+			!wantSitemap
+		)
+			return [];
+		const tests = [];
+		const label = ids(by.seo);
+		if (wantTitle) {
+			tests.push(
+				'for (const path of ' + JSON.stringify(paths) + ') {',
+				'  test(' + q(label + ' · title on ') + ' + path, async ({ page }) => {',
+				'    await page.goto(BASE + path, { waitUntil: "domcontentloaded" });',
+				'    expect((await page.title()).trim().length, "title on " + path).toBeGreaterThan(0);',
+				'  });',
+				'}',
+				''
+			);
+		}
+		if (wantDescription) {
+			tests.push(
+				'for (const path of ' + JSON.stringify(paths) + ') {',
+				'  test(' + q(label + ' · meta description on ') + ' + path, async ({ page }) => {',
+				'    await page.goto(BASE + path, { waitUntil: "domcontentloaded" });',
+				'    const text = await page.locator(\'meta[name="description"]\').first().getAttribute("content");',
+				'    expect((text || "").trim().length, "meta description on " + path).toBeGreaterThan(0);',
+				'  });',
+				'}',
+				''
+			);
+		}
+		if (wantCanonical) {
+			tests.push(
+				'for (const path of ' + JSON.stringify(paths) + ') {',
+				'  test(' + q(label + ' · canonical on ') + ' + path, async ({ page }) => {',
+				'    await page.goto(BASE + path, { waitUntil: "domcontentloaded" });',
+				'    const href = await page.locator(\'link[rel="canonical"]\').first().getAttribute("href");',
+				'    expect((href || "").trim().length, "canonical on " + path).toBeGreaterThan(0);',
+				'  });',
+				'}',
+				''
+			);
+		}
+		if (wantCanonicalSelf) {
+			tests.push(
+				'for (const path of ' + JSON.stringify(paths) + ') {',
+				'  test(' + q(label + ' · canonical self on ') + ' + path, async ({ page }) => {',
+				'    await page.goto(BASE + path, { waitUntil: "domcontentloaded" });',
+				'    const href = await page.locator(\'link[rel="canonical"]\').first().getAttribute("href");',
+				'    const canonical = new URL(href || "", BASE + path).href;',
+				'    expect(canonical, "canonical self on " + path).toBe(new URL(BASE + path).href);',
+				'  });',
+				'}',
+				''
+			);
+		}
+		if (wantNoindex) {
+			tests.push(
+				'for (const path of ' + JSON.stringify(paths) + ') {',
+				'  test(' + q(label + ' · indexable on ') + ' + path, async ({ page }) => {',
+				'    await page.goto(BASE + path, { waitUntil: "domcontentloaded" });',
+				'    const robots = (await page.locator(\'meta[name="robots"]\').first().getAttribute("content")) || "";',
+				'    expect(robots.toLowerCase().includes("noindex"), "noindex on " + path).toBe(false);',
+				'  });',
+				'}',
+				''
+			);
+		}
+		if (wantTitleLength) {
+			tests.push(
+				'for (const path of ' + JSON.stringify(paths) + ') {',
+				'  test(' + q(label + ' · title length on ') + ' + path, async ({ page }) => {',
+				'    await page.goto(BASE + path, { waitUntil: "domcontentloaded" });',
+				'    expect((await page.title()).trim().length, "title length on " + path).toBeLessThanOrEqual(60);',
+				'  });',
+				'}',
+				''
+			);
+		}
+		if (wantHreflang) {
+			tests.push(
+				'for (const path of ' + JSON.stringify(paths) + ') {',
+				'  test(' + q(label + ' · hreflang on ') + ' + path, async ({ page }) => {',
+				'    await page.goto(BASE + path, { waitUntil: "domcontentloaded" });',
+				'    const count = await page.locator(\'link[rel="alternate"][hreflang]\').count();',
+				'    expect(count, "hreflang on " + path).toBeGreaterThan(0);',
+				'  });',
+				'}',
+				''
+			);
+		}
+		if (wantSitemap) {
+			tests.push(
+				'test(' + q(label + ' · sitemap answers') + ', async ({ request }) => {',
+				'  const robots = await request.get(BASE + "/robots.txt");',
+				'  expect(robots.ok(), "robots.txt status").toBeTruthy();',
+				'  const body = await robots.text();',
+				'  const line = body.split(/\\r?\\n/).map((row) => row.trim()).find((row) => /^sitemap:/i.test(row));',
+				'  expect(line, "sitemap line in robots.txt").toBeTruthy();',
+				'  const raw = line.replace(/^sitemap:\\s*/i, "").trim();',
+				'  const url = /^https?:/i.test(raw) ? raw : new URL(raw, BASE).href;',
+				'  const map = await request.get(url);',
+				'  expect(map.ok(), "sitemap fetch " + url).toBeTruthy();',
+				'});',
+				''
+			);
+		}
+		return [
+			{
+				path: 'playwright/qa-lab-seo.spec.js',
+				content: [
+					'// ' + line + ' · search basics on ' + watch.base + ' (' + label + ')',
+					'// npm i -D @playwright/test && npx playwright install chromium && npx playwright test playwright/qa-lab-seo.spec.js',
+					'const { test, expect } = require("@playwright/test");',
+					'',
+					'const BASE = ' + q(watch.base) + ';',
+					'',
+				]
+					.concat(tests)
+					.join('\n'),
+			},
+		];
+	}
+
+	function playwrightForms(watch, by, line) {
+		const item = by.forms && by.forms[0];
+		if (!item) return [];
+		const keys = keep(item.data.keys || [], SAFE.key, 12);
+		const paths = item.data.paths && item.data.paths.length ? keep(item.data.paths, SAFE.path, 6) : ['/'];
+		const wantLabel = keys.indexOf('forms-label') !== -1;
+		const wantSubmit = keys.indexOf('forms-submit') !== -1;
+		const wantInputType = keys.indexOf('forms-input-type') !== -1;
+		const wantOverflow = keys.indexOf('ux-overflow') !== -1;
+		if (!wantLabel && !wantSubmit && !wantInputType && !wantOverflow) return [];
+		const tests = [];
+		const label = ids(by.forms);
+		if (wantLabel) {
+			tests.push(
+				'for (const path of ' + JSON.stringify(paths) + ') {',
+				'  test(' + q(label + ' · field labels on ') + ' + path, async ({ page }) => {',
+				'    await page.goto(BASE + path, { waitUntil: "domcontentloaded" });',
+				'    const unnamed = await page.evaluate(() => {',
+				'      const visible = (el) => {',
+				'        const style = getComputedStyle(el);',
+				'        if (style.display === "none" || style.visibility === "hidden" || el.hidden) return false;',
+				'        const box = el.getBoundingClientRect();',
+				'        return box.width > 0 && box.height > 0;',
+				'      };',
+				'      const ids = new Set([...document.querySelectorAll("[id]")].map((node) => node.id));',
+				'      const labelFor = new Map();',
+				'      document.querySelectorAll("label[for]").forEach((node) => {',
+				'        const id = node.getAttribute("for");',
+				'        const text = (node.innerText || "").replace(/\\s+/g, " ").trim();',
+				'        if (id && text) labelFor.set(id, text);',
+				'      });',
+				'      const bad = [];',
+				'      document.querySelectorAll("input, select, textarea").forEach((el) => {',
+				'        const type = (el.getAttribute("type") || "").toLowerCase();',
+				'        if (["hidden", "submit", "button", "reset", "image"].includes(type)) return;',
+				'        if (!visible(el)) return;',
+				'        if ((el.getAttribute("aria-label") || "").trim()) return;',
+				'        const refs = (el.getAttribute("aria-labelledby") || "").split(/\\s+/).filter(Boolean);',
+				'        if (refs.some((id) => ids.has(id) && (document.getElementById(id).innerText || "").trim())) return;',
+				'        if ((el.getAttribute("title") || "").trim()) return;',
+				'        const wrap = el.closest("label");',
+				'        if (wrap && (wrap.innerText || "").replace(/\\s+/g, " ").trim()) return;',
+				'        if (el.id && labelFor.has(el.id)) return;',
+				'        if ((el.getAttribute("placeholder") || "").trim()) {',
+				'          bad.push("placeholder:" + (el.id || el.name || el.tagName.toLowerCase()));',
+				'          return;',
+				'        }',
+				'        bad.push(el.id || el.name || el.tagName.toLowerCase());',
+				'      });',
+				'      return bad;',
+				'    });',
+				'    expect(unnamed, "unnamed fields on " + path).toEqual([]);',
+				'  });',
+				'}',
+				''
+			);
+		}
+		if (wantSubmit) {
+			tests.push(
+				'for (const path of ' + JSON.stringify(paths) + ') {',
+				'  test(' + q(label + ' · form submit on ') + ' + path, async ({ page }) => {',
+				'    await page.goto(BASE + path, { waitUntil: "domcontentloaded" });',
+				'    const bad = await page.evaluate(() => {',
+				'      const out = [];',
+				'      document.querySelectorAll("form").forEach((form, index) => {',
+				'        const fields = [...form.querySelectorAll("input, select, textarea")].filter((el) => {',
+				'          const type = (el.getAttribute("type") || "").toLowerCase();',
+				'          return !["hidden", "submit", "button", "reset", "image"].includes(type) && !el.hidden;',
+				'        });',
+				'        if (fields.length < 2) return;',
+				'        if (/^search$/i.test(form.getAttribute("role") || "")) return;',
+				'        if (fields.some((el) => (el.getAttribute("type") || "").toLowerCase() === "search")) return;',
+				'        if (form.getAttribute("onsubmit")) return;',
+				'        const submits = [...form.querySelectorAll("button, input[type=submit], input[type=image]")].filter((el) => {',
+				'          if (el.tagName === "BUTTON") {',
+				'            const type = (el.getAttribute("type") || "").toLowerCase();',
+				'            return type !== "button" && type !== "reset" && type !== "menu";',
+				'          }',
+				'          return true;',
+				'        });',
+				'        const where = form.id ? "form#" + form.id : "form " + (index + 1);',
+				'        if (!submits.length) { out.push(where + ":no-submit"); return; }',
+				'        if (submits.every((el) => el.disabled)) out.push(where + ":disabled");',
+				'        const action = (form.getAttribute("action") || "").trim().toLowerCase();',
+				'        if (/^(#|javascript:|about:blank)/.test(action) && !form.getAttribute("onsubmit")) out.push(where + ":dead");',
+				'      });',
+				'      return out;',
+				'    });',
+				'    expect(bad, "broken submit paths on " + path).toEqual([]);',
+				'  });',
+				'}',
+				''
+			);
+		}
+		if (wantInputType) {
+			tests.push(
+				'for (const path of ' + JSON.stringify(paths) + ') {',
+				'  test(' + q(label + ' · input types on ') + ' + path, async ({ page }) => {',
+				'    await page.goto(BASE + path, { waitUntil: "domcontentloaded" });',
+				'    const bad = await page.evaluate(() => {',
+				'      const want = (el) => {',
+				'        const hint = [el.name, el.id, el.getAttribute("autocomplete") || ""].join(" ").toLowerCase();',
+				'        if (/e-?mail/.test(hint)) return "email";',
+				'        if (/(?:^|[^a-z])(?:tel|telephone|phone|mobile)(?:[^a-z]|$)|tel-national/.test(hint)) return "tel";',
+				'        if (/passw(?:or)?d|(?:^|[^a-z])pwd(?:[^a-z]|$)/.test(hint)) return "password";',
+				'        return "";',
+				'      };',
+				'      const out = [];',
+				'      document.querySelectorAll("input").forEach((el) => {',
+				'        const type = (el.getAttribute("type") || "text").toLowerCase();',
+				'        if (type !== "text" && type !== "") return;',
+				'        const need = want(el);',
+				'        if (need) out.push((el.id || el.name || "input") + ":want-" + need);',
+				'      });',
+				'      return out;',
+				'    });',
+				'    expect(bad, "wrong input types on " + path).toEqual([]);',
+				'  });',
+				'}',
+				''
+			);
+		}
+		if (wantOverflow) {
+			tests.push(
+				'for (const path of ' + JSON.stringify(paths) + ') {',
+				'  test(' + q(label + ' · phone overflow on ') + ' + path, async ({ page }) => {',
+				'    await page.setViewportSize({ width: 390, height: 844 });',
+				'    await page.goto(BASE + path, { waitUntil: "load" });',
+				'    const problem = await page.evaluate(() => {',
+				'      const root = document.documentElement;',
+				'      const overflow = root.scrollWidth > root.clientWidth + 1;',
+				'      const meta = document.querySelector(\'meta[name="viewport"]\');',
+				'      const content = (meta && meta.getAttribute("content")) || "";',
+				'      const match = /(?:^|[,;\\s])width\\s*=\\s*(\\d{3,5})/i.exec(content);',
+				'      const fixed = match ? parseInt(match[1], 10) : 0;',
+				'      if (overflow) return "horizontal-scroll";',
+				'      if (fixed >= 500) return "viewport-width-" + fixed;',
+				'      return "";',
+				'    });',
+				'    expect(problem, "phone overflow on " + path).toBe("");',
+				'  });',
+				'}',
+				''
+			);
+		}
+		return [
+			{
+				path: 'playwright/qa-lab-forms.spec.js',
+				content: [
+					'// ' + line + ' · forms and layout on ' + watch.base + ' (' + label + ')',
+					'// npm i -D @playwright/test && npx playwright install chromium && npx playwright test playwright/qa-lab-forms.spec.js',
+					'const { test, expect } = require("@playwright/test");',
+					'',
+					'const BASE = ' + q(watch.base) + ';',
+					'',
+				]
+					.concat(tests)
+					.join('\n'),
+			},
+		];
+	}
+
+	function playwrightMedia(watch, by, line) {
+		const item = by.media && by.media[0];
+		if (!item) return [];
+		const keys = keep(item.data.keys || [], SAFE.key, 12);
+		const paths = item.data.paths && item.data.paths.length ? keep(item.data.paths, SAFE.path, 6) : ['/'];
+		const wantAltLink = keys.indexOf('media-alt-link') !== -1;
+		const wantWide = keys.indexOf('media-wide') !== -1;
+		const wantImgSize = keys.indexOf('pf-img-size') !== -1;
+		const wantImgFormat = keys.indexOf('pf-img-format') !== -1;
+		const wantImgLazy = keys.indexOf('pf-img-lazy') !== -1;
+		const wantCls = keys.indexOf('pf-cls') !== -1;
+		if (!wantAltLink && !wantWide && !wantImgSize && !wantImgFormat && !wantImgLazy && !wantCls) return [];
+		const tests = [];
+		const label = ids(by.media);
+		if (wantAltLink) {
+			tests.push(
+				'for (const path of ' + JSON.stringify(paths) + ') {',
+				'  test(' + q(label + ' · linked image alt on ') + ' + path, async ({ page }) => {',
+				'    await page.goto(BASE + path, { waitUntil: "domcontentloaded" });',
+				'    const empty = await page.evaluate(() =>',
+				'      [...document.querySelectorAll("a img")].filter((img) => !String(img.getAttribute("alt") || "").trim()).map((img) => img.currentSrc || img.src)',
+				'    );',
+				'    expect(empty, "linked images with empty alt on " + path).toEqual([]);',
+				'  });',
+				'}',
+				''
+			);
+		}
+		if (wantWide) {
+			tests.push(
+				'for (const path of ' + JSON.stringify(paths) + ') {',
+				'  test(' + q(label + ' · intrinsic media width on ') + ' + path, async ({ page }) => {',
+				'    await page.goto(BASE + path, { waitUntil: "domcontentloaded" });',
+				'    const wide = await page.evaluate(() => {',
+				'      const phone = 430;',
+				'      const widePx = (el) => {',
+				'        const raw = el.getAttribute("width");',
+				'        const n = raw ? parseInt(raw, 10) : 0;',
+				'        return Number.isFinite(n) && n > phone ? n : 0;',
+				'      };',
+				'      return [...document.querySelectorAll("img[width], video[width], iframe[width], embed[width]")]',
+				'        .map((el) => ({ tag: el.tagName, px: widePx(el) }))',
+				'        .filter((row) => row.px > phone)',
+				'        .map((row) => row.tag + " width=" + row.px);',
+				'    });',
+				'    expect(wide, "media wider than a phone screen on " + path).toEqual([]);',
+				'  });',
+				'}',
+				''
+			);
+		}
+		if (wantImgSize) {
+			tests.push(
+				'for (const path of ' + JSON.stringify(paths) + ') {',
+				'  test(' + q(label + ' · image transfer size on ') + ' + path, async ({ page }) => {',
+				'    await page.goto(BASE + path, { waitUntil: "load" });',
+				'    const heavy = await page.evaluate(() => {',
+				'      const budget = 500000;',
+				'      return performance.getEntriesByType("resource")',
+				'        .filter((row) => /image\\//i.test(row.initiatorType || "") || /\\.(avif|gif|jpe?g|png|svg|webp)(\\?|$)/i.test(row.name))',
+				'        .filter((row) => row.transferSize && row.transferSize > budget)',
+				'        .map((row) => row.name + " " + row.transferSize + "b");',
+				'    });',
+				'    expect(heavy, "heavy images on " + path).toEqual([]);',
+				'  });',
+				'}',
+				''
+			);
+		}
+		if (wantImgFormat) {
+			tests.push(
+				'for (const path of ' + JSON.stringify(paths) + ') {',
+				'  test(' + q(label + ' · modern image formats on ') + ' + path, async ({ page }) => {',
+				'    await page.goto(BASE + path, { waitUntil: "load" });',
+				'    const legacy = await page.evaluate(() => {',
+				'      const floor = 50000;',
+				'      return performance.getEntriesByType("resource")',
+				'        .filter((row) => /\\.(jpe?g|png)(\\?|$)/i.test(row.name))',
+				'        .filter((row) => row.transferSize && row.transferSize >= floor)',
+				'        .map((row) => row.name);',
+				'    });',
+				'    expect(legacy, "large JPEG or PNG on " + path).toEqual([]);',
+				'  });',
+				'}',
+				''
+			);
+		}
+		if (wantImgLazy) {
+			tests.push(
+				'for (const path of ' + JSON.stringify(paths) + ') {',
+				'  test(' + q(label + ' · hero lazy loading on ') + ' + path, async ({ page }) => {',
+				'    await page.goto(BASE + path, { waitUntil: "domcontentloaded" });',
+				'    const lazyAbove = await page.evaluate(() => {',
+				'      const fold = window.innerHeight || 800;',
+				'      return [...document.querySelectorAll("img")].filter((img) => {',
+				'        const box = img.getBoundingClientRect();',
+				'        return box.top < fold && box.bottom > 0 && img.loading === "lazy";',
+				'      }).map((img) => img.currentSrc || img.src);',
+				'    });',
+				'    expect(lazyAbove, "lazy-loaded hero images on " + path).toEqual([]);',
+				'  });',
+				'}',
+				''
+			);
+		}
+		if (wantCls) {
+			tests.push(
+				'for (const path of ' + JSON.stringify(paths) + ') {',
+				'  test(' + q(label + ' · image dimensions on ') + ' + path, async ({ page }) => {',
+				'    await page.goto(BASE + path, { waitUntil: "domcontentloaded" });',
+				'    const missing = await page.evaluate(() =>',
+				'      [...document.querySelectorAll("img")].filter((img) => {',
+				'        const w = img.getAttribute("width");',
+				'        const h = img.getAttribute("height");',
+				'        return !(String(w || "").trim() && String(h || "").trim());',
+				'      }).map((img) => img.currentSrc || img.src)',
+				'    );',
+				'    expect(missing, "images without width and height on " + path).toEqual([]);',
+				'  });',
+				'}',
+				''
+			);
+		}
+		return [
+			{
+				path: 'playwright/qa-lab-media.spec.js',
+				content: [
+					'// ' + line + ' · media and images on ' + watch.base + ' (' + label + ')',
+					'// npm i -D @playwright/test && npx playwright install chromium && npx playwright test playwright/qa-lab-media.spec.js',
+					'const { test, expect } = require("@playwright/test");',
+					'',
+					'const BASE = ' + q(watch.base) + ';',
+					'',
+				]
+					.concat(tests)
+					.join('\n'),
+			},
+		];
+	}
+
+	function playwrightGeo(watch, by, line) {
+		const item = by.geo && by.geo[0];
+		if (!item) return [];
+		const keys = keep(item.data.keys || [], SAFE.key, 12);
+		const paths = item.data.paths && item.data.paths.length ? keep(item.data.paths, SAFE.path, 6) : ['/'];
+		const homePaths =
+			paths.indexOf('/') !== -1 ? paths : ['/'].concat(paths.filter((path) => path !== '/')).slice(0, 2);
+		const llmsPaths = paths.filter((path) => /llms\.txt$/i.test(path));
+		const wantLlms = keys.some((key) => key === 'geo-llms' || /^geo-llms-/.test(key));
+		const wantCrawlers = keys.indexOf('geo-crawlers') !== -1 || keys.indexOf('geo-crawlers-partial') !== -1;
+		const wantJsOnly = keys.indexOf('geo-js-only') !== -1;
+		const wantEntity =
+			keys.indexOf('geo-entity') !== -1 ||
+			keys.indexOf('geo-entity-present') !== -1 ||
+			keys.indexOf('geo-entity-none') !== -1;
+		const wantNoai = keys.indexOf('geo-noai') !== -1;
+		if (!wantLlms && !wantCrawlers && !wantJsOnly && !wantEntity && !wantNoai) return [];
+		const tests = [];
+		const label = ids(by.geo);
+		if (wantCrawlers) {
+			tests.push(
+				'test(' + q(label + ' · answer crawlers in robots.txt') + ', async ({ request }) => {',
+				'  const robots = await request.get(BASE + "/robots.txt");',
+				'  expect(robots.ok(), "robots.txt status").toBeTruthy();',
+				'  const body = await robots.text();',
+				'  const tokens = ["OAI-SearchBot", "Claude-SearchBot", "PerplexityBot"];',
+				'  const lines = body.split(/\\r?\\n/);',
+				'  let agent = "*";',
+				'  const blocked = [];',
+				'  for (const raw of lines) {',
+				'    const row = raw.trim();',
+				'    if (!row || row.startsWith("#")) continue;',
+				'    const ua = row.match(/^User-agent:\\s*(.+)$/i);',
+				'    if (ua) { agent = ua[1].trim(); continue; }',
+				'    const dis = row.match(/^Disallow:\\s*(.*)$/i);',
+				'    if (!dis) continue;',
+				'    const path = dis[1].trim();',
+				'    if (tokens.includes(agent) && (path === "/" || path === "/*")) blocked.push(agent);',
+				'  }',
+				'  expect(blocked, "answer bots blocked at /").toEqual([]);',
+				'});',
+				''
+			);
+		}
+		if (wantLlms) {
+			const targets = llmsPaths.length ? llmsPaths : ['/llms.txt'];
+			tests.push(
+				'for (const path of ' + JSON.stringify(targets) + ') {',
+				'  test(' + q(label + ' · llms.txt on ') + ' + path, async ({ request }) => {',
+				'    const res = await request.get(BASE + path);',
+				'    expect(res.ok(), "llms.txt status on " + path).toBeTruthy();',
+				'    expect((await res.text()).trim().length, "llms.txt body on " + path).toBeGreaterThan(0);',
+				'  });',
+				'}',
+				''
+			);
+		}
+		if (wantJsOnly) {
+			tests.push(
+				'for (const path of ' + JSON.stringify(homePaths) + ') {',
+				'  test(' + q(label + ' · server-rendered text on ') + ' + path, async ({ page }) => {',
+				'    await page.goto(BASE + path, { waitUntil: "domcontentloaded" });',
+				'    const chars = await page.evaluate(() => (document.body && document.body.innerText || "").replace(/\\s+/g, " ").trim().length);',
+				'    expect(chars, "visible text on " + path).toBeGreaterThanOrEqual(300);',
+				'  });',
+				'}',
+				''
+			);
+		}
+		if (wantEntity) {
+			tests.push(
+				'for (const path of ' + JSON.stringify(homePaths) + ') {',
+				'  test(' + q(label + ' · structured entity on ') + ' + path, async ({ page }) => {',
+				'    await page.goto(BASE + path, { waitUntil: "domcontentloaded" });',
+				'    const types = await page.evaluate(() => {',
+				'      const out = [];',
+				'      document.querySelectorAll(\'script[type="application/ld+json"]\').forEach((node) => {',
+				'        try {',
+				'          const data = JSON.parse(node.textContent || "");',
+				'          const rows = Array.isArray(data) ? data : [data];',
+				'          rows.forEach((row) => { if (row && row["@type"]) out.push(String(row["@type"])); });',
+				'        } catch (_) {}',
+				'      });',
+				'      return out;',
+				'    });',
+				'    expect(types.some((type) => /Organization|LocalBusiness|Corporation|WebSite/i.test(type)), "JSON-LD entity on " + path).toBe(true);',
+				'  });',
+				'}',
+				''
+			);
+		}
+		if (wantNoai) {
+			tests.push(
+				'for (const path of ' + JSON.stringify(homePaths) + ') {',
+				'  test(' + q(label + ' · no noai on ') + ' + path, async ({ page }) => {',
+				'    await page.goto(BASE + path, { waitUntil: "domcontentloaded" });',
+				'    const noai = await page.locator(\'meta[name="robots"]\').evaluateAll((els) =>',
+				'      els.some((el) => (el.getAttribute("content") || "").toLowerCase().includes("noai"))',
+				'    );',
+				'    expect(noai, "noai meta on " + path).toBe(false);',
+				'  });',
+				'}',
+				''
+			);
+		}
+		return [
+			{
+				path: 'playwright/qa-lab-geo.spec.js',
+				content: [
+					'// ' + line + ' · AI visibility on ' + watch.base + ' (' + label + ')',
+					'// npm i -D @playwright/test && npx playwright install chromium && npx playwright test playwright/qa-lab-geo.spec.js',
+					'const { test, expect } = require("@playwright/test");',
+					'',
+					'const BASE = ' + q(watch.base) + ';',
+					'',
+				]
+					.concat(tests)
+					.join('\n'),
+			},
+		];
+	}
+
+
+
 	// The pinned cases of a paid fix, as the Playwright suite qa-review-scripts.js writes for them.
 	function pinnedSuite(report, watch, scripts) {
 		const wanted = new Set([].concat(...watch.regressions.map((pin) => pin.cases || [])));
@@ -1941,6 +2748,11 @@
 		}
 		const specs = [
 			'playwright/qa-lab-watch.spec.js',
+			'playwright/qa-lab-seo.spec.js',
+			'playwright/qa-lab-forms.spec.js',
+			'playwright/qa-lab-geo.spec.js',
+			'playwright/qa-lab-media.spec.js',
+			'playwright/qa-lab-perf.spec.js',
 			'axe/qa-lab-axe.spec.js',
 			'regressions/qa-lab-fixed.spec.ts',
 		].filter((path) => present[path]);
@@ -1981,6 +2793,16 @@
 		'nuclei/nuclei.sh': 'OWNER_APPROVED=yes bash nuclei/nuclei.sh   # nuclei or Docker',
 		'playwright/qa-lab-watch.spec.js':
 			'npm i -D @playwright/test && npx playwright install chromium && npx playwright test playwright/qa-lab-watch.spec.js',
+		'playwright/qa-lab-perf.spec.js':
+			'npm i -D @playwright/test && npx playwright install chromium && npx playwright test playwright/qa-lab-perf.spec.js',
+		'playwright/qa-lab-seo.spec.js':
+			'npm i -D @playwright/test && npx playwright install chromium && npx playwright test playwright/qa-lab-seo.spec.js',
+		'playwright/qa-lab-forms.spec.js':
+			'npm i -D @playwright/test && npx playwright install chromium && npx playwright test playwright/qa-lab-forms.spec.js',
+		'playwright/qa-lab-geo.spec.js':
+			'npm i -D @playwright/test && npx playwright install chromium && npx playwright test playwright/qa-lab-geo.spec.js',
+		'playwright/qa-lab-media.spec.js':
+			'npm i -D @playwright/test && npx playwright install chromium && npx playwright test playwright/qa-lab-media.spec.js',
 		'axe/qa-lab-axe.spec.js':
 			'npm i -D @playwright/test @axe-core/playwright && npx playwright test axe/qa-lab-axe.spec.js',
 		'pa11y/qa-lab-pa11y.js':
@@ -2009,6 +2831,11 @@
 		if (by.headers || by.exposed) out.push(...nucleiFiles(watch, by, line));
 		if (by.a11y) out.push(...a11yFiles(watch, by, line));
 		out.push(...playwrightWatch(watch, by, line));
+		out.push(...playwrightSeo(watch, by, line));
+		out.push(...playwrightForms(watch, by, line));
+		out.push(...playwrightGeo(watch, by, line));
+		out.push(...playwrightMedia(watch, by, line));
+		out.push(...playwrightPerf(watch, by, line));
 		out.push(...pinnedSuite(report, watch, opts.scripts));
 		if (!out.length) return [];
 		const present = {};
@@ -2039,7 +2866,7 @@
 		return out;
 	}
 
-	const api = { html, files, words, bookFor, TOOL_GROUPS, LOGOS, COPY, KINDS, ZAP_RULES };
+	const api = { html, files, words, bookFor, TOOL_GROUPS, LOGOS, COPY, KINDS, ZAP_RULES, WATCH_LINE_FACE };
 	if (typeof module === 'object' && module.exports) module.exports = api;
 	else root.QAReviewWatch = api;
 })(typeof window !== 'undefined' ? window : globalThis);
