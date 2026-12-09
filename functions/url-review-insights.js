@@ -40,6 +40,7 @@ const confidence = require('./url-review-confidence');
 const consentProof = require('./qa-review-consent-proof');
 const contentGap = require('./url-review-content-gap');
 const seoLane = require('./url-review-seo');
+const seoGeoAggregate = require('./url-review-seo-geo-aggregate');
 const { hostOf, blockedAnswer, botCheckSaid } = seoLane;
 const outcomes = require('./url-review-outcomes');
 const brain = require('./url-review-config');
@@ -4191,6 +4192,8 @@ function analyze(input) {
 
 	if (browsed) browserChecks(browsed, add, { findings, tags, consentTools, face, renderedCrawl: !!home.renderedLinks });
 	if (browsed && browsed.consent) consentProof.attach(findings, browsed.consent);
+
+	seoGeoAggregate.findings(findings, add);
 
 	// Rank and score.
 	const pageBytes = browsed && browsed.start && browsed.start.bytes;

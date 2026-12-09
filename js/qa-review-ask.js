@@ -1075,7 +1075,7 @@
   }
 
   // Search (seo-*), AI-answer (geo-*) and forms/UX findings, the same families the watch kinds cover (#4906, #4937). Open ones only.
-  const TOPIC_KEY = { seo: /^seo-/, geo: /^geo-/, forms: /^(forms-|ux-overflow$)/ };
+  const TOPIC_KEY = { seo: /^seo-(?!extract$)/, geo: /^geo-(?!extract$)/, forms: /^(forms-|ux-overflow$)/ };
 
   function watchHas(report, kind) {
     return !!(report && report.watch && (report.watch.cases || []).some((item) => item && item.kind === kind));

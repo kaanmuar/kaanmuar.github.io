@@ -45,6 +45,7 @@ const hackSigns = require('./url-review-hack-signs');
 const paymentScripts = require('./url-review-payment-scripts');
 const stagingGate = require('./url-review-staging-gate');
 const watchCases = require('./url-review-watch');
+const askWire = require('./url-review-ask');
 const fixVerify = require('./url-review-fix-verify');
 const indexnowWire = require('./url-review-indexnow-wire');
 const indexnowContentGapWire = require('./url-review-indexnow-content-gap-wire');
@@ -7562,6 +7563,7 @@ async function reviewTarget(rawUrl, hooks) {
 	};
 	if (talked) result.chatTalk = talked;
 	if (watch) result.watch = watch;
+	result.afterReportAsk = askWire.afterReportPrompts(result);
 	if (extras.targeted) {
 		result.targeted = {
 			host: extras.targeted.host,

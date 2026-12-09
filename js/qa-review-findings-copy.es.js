@@ -276,6 +276,20 @@
       "seo-viewport.fix": "Agrega <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">.",
       "seo-viewport.pass.title": "La página de inicio define un viewport móvil",
       "seo-viewport.pass.evidence": "Hay una etiqueta meta viewport.",
+      "seo-extract.title_one": "{n} comprobación de extracto de búsqueda está abierta",
+      "seo-extract.title_other": "{n} comprobaciones de extracto de búsqueda están abiertas",
+      "seo-extract.evidence": "{list}",
+      "seo-extract.fix":
+        "Corrija las comprobaciones de la lista: títulos y descripciones, canónicas, enlaces, sitemap, datos estructurados y tarjetas para compartir.",
+      "seo-extract.pass.title": "Las comprobaciones de extracto de búsqueda pasan",
+      "seo-extract.pass.evidence": "Se ejecutaron {n} comprobaciones de extracto y ninguna está abierta.",
+      "geo-extract.title_one": "{n} comprobación de extracto de respuestas de IA está abierta",
+      "geo-extract.title_other": "{n} comprobaciones de extracto de respuestas de IA están abiertas",
+      "geo-extract.evidence": "{list}",
+      "geo-extract.fix":
+        "Corrija las comprobaciones de la lista: llms.txt, ai-catalog.json, markdown para agentes, WebMCP y citas fundamentadas.",
+      "geo-extract.pass.title": "Las comprobaciones de extracto de respuestas de IA pasan",
+      "geo-extract.pass.evidence": "Se ejecutaron {n} comprobaciones de extracto y ninguna está abierta.",
 
       "seo-links-js.title": "La mayoría de los enlaces aparecen solo después de ejecutar JavaScript",
       "seo-links-js.links_one": "{n} enlace del mismo host",
