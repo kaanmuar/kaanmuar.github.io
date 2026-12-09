@@ -2085,6 +2085,17 @@
     "checked": "2026-12-04T17:28:40.478Z"
    }
   ],
+  "launch-2026-10/pt/layers": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "301",
+    "at": "2026-12-09T18:17:05.594Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/301",
+    "checked": "2026-12-09T18:17:07.065Z"
+   }
+  ],
   "launch-2026-10/pt/performance": [
    {
     "channel": "telegram",
@@ -2498,6 +2509,17 @@
     "result": "sent",
     "url": "https://t.me/qalab_live/256",
     "checked": "2026-12-06T23:08:31.977Z"
+   }
+  ],
+  "problem-seeds-2026-12/05-seed-06-a11y-buyers": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "302",
+    "at": "2026-12-09T18:17:07.065Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/302",
+    "checked": "2026-12-09T18:17:13.892Z"
    }
   ],
   "promo-social-hub-2026-10/11-clips-pt": [
