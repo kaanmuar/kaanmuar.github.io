@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Arena — intel/ops + glassy 3D (#4839)</title>
+<style>
+  :root { --bg:#070b10; --ink:#e8eef2; --muted:#8aa0aa; --line:#1e2a33; --accent:#5ec8d4; }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 15px/1.45 "IBM Plex Sans", "Segoe UI", sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding: 28px 24px 12px; border-bottom:1px solid var(--line); }
+  header h1 { margin:0 0 6px; font-size: 1.3rem; }
+  header p { margin:0; color:var(--muted); max-width: 70rem; }
+  h2.sec { margin: 24px 24px 8px; font-size: 1rem; letter-spacing:.04em; text-transform:uppercase; color:var(--accent); }
+  .note { margin: 12px 24px; padding: 10px 12px; border:1px solid var(--line); border-radius:8px; color:var(--muted); }
+  .grid { display:grid; gap:18px; padding: 8px 24px 32px; grid-template-columns: 1fr; }
+  @media (min-width: 980px) { .grid { grid-template-columns: 1fr 1fr 1fr; } }
+  article { border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#0a1016; }
+  article h3 { margin:0; padding:12px 14px 2px; font-size:1rem; }
+  article .meta { padding:0 14px 10px; color:var(--muted); font-size:.85rem; }
+  .badge { display:inline-block; margin-left:6px; padding:2px 7px; border-radius:999px; border:1px solid var(--line); color:var(--accent); font-size:.7rem; vertical-align:middle; }
+  img { width:100%; display:block; border-top:1px solid var(--line); }
+  footer { padding: 0 24px 40px; color:var(--muted); font-size:.85rem; }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Live Arena proposals · intel/ops + glassy 3D · #4839</h1>
+  <p>Combat styles rejected. Two new sets for review (Claude + Gemini). Progress still only from real review FACTS — confirmed-step counts, never fake percentages.</p>
+</header>
+<p class="note"><strong>Prototype first if approved:</strong> Situation Room (A1) + Prism Bench (B1). Crystal Lattice stays high-risk for live mobile — better as report/hero video unless GPU budget is proven. Arsenal glass/shader libs (#3826) only if self-hosted.</p>
+
+<h2 class="sec">Set A — Intelligence / strategist / CIA–FBI ops</h2>
+<div class="grid">
+  <article>
+    <h3>A1 · Situation Room <span class="badge">first</span></h3>
+    <p class="meta">Glass briefing table. Dossiers and verification stamps light from real log lines.</p>
+    <img src="intel-situation-room.jpg" alt="Situation Room intel arena mock">
+  </article>
+  <article>
+    <h3>A2 · SIGINT Wall</h3>
+    <p class="meta">Signal matrix: hairline grid, phosphor traces, severed spline on fail.</p>
+    <img src="intel-sigint-wall.jpg" alt="SIGINT Wall arena mock">
+  </article>
+  <article>
+    <h3>A3 · Caseboard</h3>
+    <p class="meta">Evidence cards and dependency threads for redirects and checks.</p>
+    <img src="intel-caseboard.jpg" alt="Caseboard arena mock">
+  </article>
+</div>
+
+<h2 class="sec">Set B — Glassy / opaque / crystal / angled 3D</h2>
+<div class="grid">
+  <article>
+    <h3>B1 · Prism Bench <span class="badge">first</span></h3>
+    <p class="meta">Faceted prisms frost→clear. CSS geometry; no WebGL required.</p>
+    <img src="glass-prism-bench.jpg" alt="Prism Bench glassy arena mock">
+  </article>
+  <article>
+    <h3>B2 · Monolith Stack</h3>
+    <p class="meta">Angled translucent panes in Z-depth; flatten on mobile.</p>
+    <img src="glass-monolith-stack.jpg" alt="Monolith Stack glassy arena mock">
+  </article>
+  <article>
+    <h3>B3 · Crystal Lattice</h3>
+    <p class="meta">Growing refractive lattice. Heaviest — prefer offline/report unless profiled.</p>
+    <img src="glass-crystal-lattice.jpg" alt="Crystal Lattice glassy arena mock">
+  </article>
+</div>
+
+<footer>
+  Spec: <a href="DESIGN-INTEL-GLASS.md">DESIGN-INTEL-GLASS.md</a> ·
+  Process map: <a href="process-map.html">process-map.html</a> ·
+  Edge behaviors: <a href="BEHAVIORS-EDGE.md">BEHAVIORS-EDGE.md</a> ·
+  Gemini: <a href="https://gemini.google.com/app/5fc403d3489b6e91">5fc403d3489b6e91</a> ·
+  Prior sets: <a href="index.html">quiet</a> · <a href="index-action.html">combat (demoted)</a>
+</footer>
+</body>
+</html>

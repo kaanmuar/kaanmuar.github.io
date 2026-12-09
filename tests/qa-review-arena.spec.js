@@ -11,7 +11,10 @@ async function prime(page, skin) {
 				sessionStorage.setItem('qa-review-terms', version);
 				localStorage.setItem('hasSeenReviewTour', 'true');
 				localStorage.setItem('qa-review-analytics', 'necessary');
-				if (skin) sessionStorage.setItem('qa-review-arena-skin', skin);
+				if (skin) {
+					sessionStorage.setItem('qa-review-arena-skin', skin);
+					sessionStorage.setItem('qa-review-arena-skin-force', '1');
+				}
 			} catch (e) {
 				/* storage is optional */
 			}

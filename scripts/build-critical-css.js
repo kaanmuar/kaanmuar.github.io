@@ -270,15 +270,62 @@ function inline(html, page, lib = deps()) {
 	return out + '\n' + pad + asyncScript(head, page) + source.slice(at);
 }
 
+/** Exact versions CI should install: package-lock when present, else package.json floor (#4954). */
+function pinnedDeps() {
+	const lockPath = path.join(ROOT, 'package-lock.json');
+	let lockPkgs = null;
+	if (fs.existsSync(lockPath)) {
+		try {
+			lockPkgs = require(lockPath).packages || {};
+		} catch {
+			lockPkgs = null;
+		}
+	}
+	const dev = require(path.join(ROOT, 'package.json')).devDependencies || {};
+	return DEPS.map((name) => {
+		const fromLock = lockPkgs && lockPkgs['node_modules/' + name] && lockPkgs['node_modules/' + name].version;
+		const fromPkg = String(dev[name] || 'latest').replace(/^[\^~]/, '');
+		return { name, version: fromLock || fromPkg };
+	});
+}
+
 function main() {
 	const args = process.argv.slice(2);
 	if (args.includes('--deps')) {
-		const dev = require(path.join(ROOT, 'package.json')).devDependencies || {};
-		console.log(DEPS.map((name) => `${name}@${String(dev[name] || 'latest').replace(/^[\^~]/, '')}`).join(' '));
+		console.log(pinnedDeps().map((d) => `${d.name}@${d.version}`).join(' '));
 		return;
 	}
 	const check = args.includes('--check');
 	const lib = deps();
+	const pinned = pinnedDeps();
+	const pkgVersion = (name) => {
+		try {
+			let dir = path.dirname(require.resolve(name));
+			for (;;) {
+				const pj = path.join(dir, 'package.json');
+				if (fs.existsSync(pj)) {
+					const j = JSON.parse(fs.readFileSync(pj, 'utf8'));
+					if (j.name === name) return j.version;
+				}
+				const parent = path.dirname(dir);
+				if (parent === dir) break;
+				dir = parent;
+			}
+		} catch {
+			/* missing */
+		}
+		return 'missing';
+	};
+	const resolved = pinned.map((d) => {
+		const got = pkgVersion(d.name);
+		return {
+			name: d.name,
+			got,
+			want: d.version,
+			drift: Boolean(d.version && got !== d.version && got !== 'missing'),
+		};
+	});
+	const verNote = resolved.map((d) => `${d.name}@${d.got}`).join(' ');
 	const stale = [];
 	for (const page of PAGES) {
 		const file = path.join(ROOT, page);
@@ -289,13 +336,23 @@ function main() {
 		if (!check) fs.writeFileSync(file, next);
 	}
 	if (check && stale.length) {
-		console.error('Critical CSS is stale; run node scripts/build-critical-css.js\n' + stale.join('\n'));
+		const drift = resolved
+			.filter((d) => d.drift)
+			.map((d) => `${d.name} ${d.got} (CI installs ${d.name}@${d.want} via --deps)`)
+			.join('; ');
+		console.error(
+			'Critical CSS is stale; run node scripts/build-critical-css.js\n' +
+				stale.join('\n') +
+				'\n' +
+				verNote +
+				(drift ? `\nVersion drift: ${drift} — rebuild with NODE_PATH from --deps` : '')
+		);
 		process.exit(1);
 	}
 	console.log(
 		check
-			? `Critical CSS matches its stylesheets (${PAGES.length} pages)`
-			: `Critical CSS: rebuilt ${stale.length} of ${PAGES.length} pages`
+			? `Critical CSS matches its stylesheets (${PAGES.length} pages; ${verNote})`
+			: `Critical CSS: rebuilt ${stale.length} of ${PAGES.length} pages (${verNote})`
 	);
 }
 

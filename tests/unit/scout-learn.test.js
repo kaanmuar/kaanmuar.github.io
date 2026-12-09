@@ -106,6 +106,41 @@ test('promoter and agency-prospect learnFile stay human-gated (#4714 / #4641)', 
 	}
 });
 
+test('tool learnFile merges teach knowledge without a quiet-week lesson (#4839)', () => {
+	const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'scout-learn-'));
+	const prev = Learn.DIR;
+	Learn.DIR = dir;
+	try {
+		const learned = Learn.learnFile(
+			'tool',
+			{
+				teach: true,
+				drift: [
+					{
+						id: 'critical-css-deps',
+						note: 'Critical CSS CI uses --deps (caret-stripped); local node_modules lag makes --check lie.',
+					},
+				],
+				knowledge: [
+					{
+						key: 'ci:qa-review-lang-rebuild',
+						text: 'After merging main that edits qa-review.html, always rebuild review langs before push.',
+					},
+				],
+				flags: [{ id: 'arena-4839', note: 'Arena: plate>CSS, FACTS scrims, pin lab skin in Playwright.' }],
+			},
+			NOW
+		);
+		assert.ok(!learned.slice.lessons.some((l) => /Arsenal checked clean/i.test(l)));
+		const keys = learned.state.knowledge.map((k) => k.key);
+		assert.ok(keys.includes('ci:critical-css-deps'));
+		assert.ok(keys.includes('ci:qa-review-lang-rebuild'));
+		assert.ok(keys.includes('tool:flag:arena-4839'));
+	} finally {
+		Learn.DIR = prev;
+	}
+});
+
 test('analyze is pure and jarvisSlice is bounded', () => {
 	const a = Learn.analyze('tool', { drift: 0, candidates: 0 }, Learn.emptyState('tool'), NOW);
 	assert.equal(a.askDue, true);

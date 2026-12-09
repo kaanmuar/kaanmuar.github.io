@@ -21,6 +21,11 @@ const CHANGES = [
 		date: '2026-12-08',
 		items: [
 			{
+				face: 'browser',
+				t: 'Eight looks for the live review',
+				d: 'Each URL review run picks one Live Arena look at random: Lab, Console, Situation Room, SIGINT Wall, Caseboard, Prism Bench, Monolith Stack, or Crystal Lattice — all driven by the real review log.',
+			},
+			{
 				face: 'export',
 				t: 'Executive or technical evidence PDF',
 				d: 'When you download attack-source evidence, choose a short executive summary for leadership or the full technical pack auditors expect. The control-framework view stays the same.',
