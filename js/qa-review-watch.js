@@ -2486,6 +2486,7 @@
 		const specs = [
 			'playwright/qa-lab-watch.spec.js',
 			'playwright/qa-lab-seo.spec.js',
+			'playwright/qa-lab-forms.spec.js',
 			'playwright/qa-lab-perf.spec.js',
 			'axe/qa-lab-axe.spec.js',
 			'regressions/qa-lab-fixed.spec.ts',
