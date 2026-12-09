@@ -1,19 +1,20 @@
 'use strict';
 
-/* Enqueue surgical fix-diff desk packs from selected findings (#4391 / #4854 / epic #4360).
+/* Enqueue surgical fix-diff desk packs from selected findings (#4391 / #4854 / #4946 / epic #4360).
    Builds git/CMS bodies via url-review-fix-diff-desk; never auto-approves or publishes. Off by default. */
 
 const fixDiffDesk = require('./url-review-fix-diff-desk');
-const hstsFixDiff = require('./url-review-fix-diff-hsts');
+const noncyberFixDiff = require('./url-review-fix-diff-noncyber');
+const cyberFixDiff = require('./url-review-fix-diff-cyber');
 const stagingGate = require('./url-review-staging-gate');
 
 const ENV_KEY = 'URL_REVIEW_FIX_DIFF_ENQUEUE';
 
-/** Finding keys we can turn into desk-ready surgical packs today (seo-meta slice, #4905). */
-const DEFAULT_SEO_KEYS = ['geo-llms', 'seo-title-missing', 'seo-description-missing', 'seo-canonical-missing'];
-/** Security slice (#4854): HTTP headers and mail DNS the fix kit already drafts. */
-const DEFAULT_CYBER_KEYS = ['sec-hsts', 'sec-dmarc'];
+const DEFAULT_SEO_KEYS = noncyberFixDiff.DEFAULT_SEO_KEYS;
+const DEFAULT_CYBER_KEYS = cyberFixDiff.DEFAULT_CYBER_KEYS;
 const DEFAULT_ENQUEUE_KEYS = DEFAULT_SEO_KEYS.concat(DEFAULT_CYBER_KEYS);
+
+const PACK_BUILDERS = Object.assign({}, noncyberFixDiff.PACK_BUILDERS, cyberFixDiff.PACK_BUILDERS);
 
 function truthy(value) {
 	if (value === true || value === 1) return true;
@@ -81,138 +82,6 @@ function clipHost(value) {
 		.slice(0, 120);
 }
 
-function escapeHtml(text) {
-	return String(text || '')
-		.replace(/&/g, '&amp;')
-		.replace(/</g, '&lt;')
-		.replace(/>/g, '&gt;')
-		.replace(/"/g, '&quot;');
-}
-
-function packForGeoLlms(finding, ctx) {
-	const after = String((ctx.fixkit && ctx.fixkit.llmsTxt) || '').trim();
-	if (!after) return null;
-	const llms = (ctx.extras && ctx.extras.llms) || {};
-	const before = llms.html ? '' : String(llms.body || '');
-	return {
-		kind: 'git',
-		findingId: packFindingId(finding) || 'geo-llms',
-		path: 'llms.txt',
-		before,
-		after,
-		host: ctx.host,
-		reportId: ctx.reportId,
-		url: ctx.origin,
-		note: 'Queued from review finding geo-llms (#4391).',
-	};
-}
-
-function packForSeoPages(finding, ctx, opts) {
-	const pages = Array.isArray(finding.pages) ? finding.pages.filter(Boolean) : [];
-	if (!pages.length) return null;
-	const key = opts.key;
-	const items = pages
-		.slice(0, 40)
-		.map((path) => '<li><code>' + escapeHtml(path) + '</code></li>')
-		.join('');
-	return {
-		kind: 'cms',
-		findingId: packFindingId(finding) || key,
-		title: opts.title,
-		bodyHtml: '<p>' + opts.intro + '</p><ul>' + items + '</ul><p>' + opts.outro + '</p>',
-		host: ctx.host,
-		reportId: ctx.reportId,
-		url: ctx.origin,
-		note: 'Queued from review finding ' + key + ' (#4905).',
-	};
-}
-
-function packForTitleMissing(finding, ctx) {
-	return packForSeoPages(finding, ctx, {
-		key: 'seo-title-missing',
-		title: 'Add missing page titles',
-		intro: 'These indexable pages had no &lt;title&gt; in the crawl:',
-		outro: 'Give each page a unique title aligned with its H1 or main heading.',
-	});
-}
-
-function packForDescriptionMissing(finding, ctx) {
-	return packForSeoPages(finding, ctx, {
-		key: 'seo-description-missing',
-		title: 'Add missing meta descriptions',
-		intro: 'These pages had no meta description in the crawl:',
-		outro: 'Write a unique description for each page that matches the content.',
-	});
-}
-
-function packForCanonicalMissing(finding, ctx) {
-	return packForSeoPages(finding, ctx, {
-		key: 'seo-canonical-missing',
-		title: 'Add canonical URLs',
-		intro: 'These indexable pages had no absolute canonical in the crawl:',
-		outro: 'Point each page at its preferred absolute URL with a rel=canonical link.',
-	});
-}
-
-function packForSecHsts(finding, ctx) {
-	const fixkit = (ctx && ctx.fixkit) || {};
-	const built = hstsFixDiff.buildHstsFixDiff(fixkit, { technologies: ctx.technologies });
-	if (!built.after || !built.after.trim()) return null;
-	const note = 'Queued from review finding sec-hsts (#4854 / #4868). ' + built.confidenceNote.slice(0, 180);
-	return {
-		kind: 'git',
-		findingId: packFindingId(finding) || 'sec-hsts',
-		path: built.path,
-		before: '',
-		after: built.after,
-		host: ctx.host,
-		reportId: ctx.reportId,
-		url: ctx.origin,
-		note,
-	};
-}
-
-function dmarcDnsRow(fixkit, host) {
-	const dns = Array.isArray(fixkit && fixkit.dns) ? fixkit.dns : [];
-	const name = '_dmarc.' + String(host || '').replace(/^www\./, '');
-	const direct = dns.find((item) => String(item.name || '').toLowerCase() === name.toLowerCase());
-	if (direct && direct.value) return direct;
-	return dns.find((item) => /^_dmarc\./i.test(String(item.name || '')) && item.value);
-}
-
-function packForSecDmarc(finding, ctx) {
-	const row = dmarcDnsRow(ctx.fixkit, ctx.host);
-	if (!row || !String(row.value || '').trim()) return null;
-	const after =
-		'; Add or replace this TXT at your DNS host (not in the web repo).\n' +
-		row.name +
-		' ' +
-		(row.type || 'TXT') +
-		' "' +
-		String(row.value).trim() +
-		'"\n';
-	return {
-		kind: 'git',
-		findingId: packFindingId(finding) || 'sec-dmarc',
-		path: 'dns/dmarc.txt',
-		before: '',
-		after,
-		host: ctx.host,
-		reportId: ctx.reportId,
-		url: ctx.origin,
-		note: 'Queued from review finding sec-dmarc (#4854).',
-	};
-}
-
-const PACK_BUILDERS = {
-	'geo-llms': packForGeoLlms,
-	'seo-title-missing': packForTitleMissing,
-	'seo-description-missing': packForDescriptionMissing,
-	'seo-canonical-missing': packForCanonicalMissing,
-	'sec-hsts': packForSecHsts,
-	'sec-dmarc': packForSecDmarc,
-};
-
 /** Pure: bodies ready for fixDiffDesk.enqueue / recordFromBody. */
 function packBodiesFromReport(report, hooks) {
 	const insights = (report && report.insights) || {};
@@ -228,9 +97,7 @@ function packBodiesFromReport(report, hooks) {
 	const ctx = {
 		host,
 		origin,
-		reportId: String(report.id || '')
-			.replace(/[^a-f0-9]/g, '')
-			.slice(0, 32),
+		reportId: String(report.id || '').replace(/[^a-f0-9]/g, '').slice(0, 32),
 		fixkit: insights.fixkit || null,
 		extras: insights.extras || report.extras || {},
 		technologies: Array.isArray(report.technologies) ? report.technologies : [],
