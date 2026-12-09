@@ -114,6 +114,51 @@ const SCENARIOS = [
 		confidenceMin: 0.5,
 	},
 	{
+		scenarioId: 'cold-forms-label',
+		findingIds: ['forms-label'],
+		tier: 'cold_safe',
+		consequence:
+			'Fields named only by placeholder or with a broken label for/id pair slow completion and fail quick HTML checks.',
+		channelAllow: ['email', 'linkedin', 'leave_behind'],
+		mediaKind: 'evidence_card',
+		copyHooks: {
+			subjectHint: 'A form on {host} ships without a usable label in the HTML',
+			bodyLine: 'The start page HTML leaves at least one control without a proper label or for/id tie.',
+			cta: 'Open the report for the field list and pair each input with a visible label.',
+		},
+		confidenceMin: 0.5,
+	},
+	{
+		scenarioId: 'cold-forms-submit',
+		findingIds: ['forms-submit'],
+		tier: 'cold_safe',
+		consequence:
+			'A form with several fields but no submit button, or a dead action URL, blocks visitors who do not rely on scripted submit.',
+		channelAllow: ['email', 'linkedin', 'leave_behind'],
+		mediaKind: 'evidence_card',
+		copyHooks: {
+			subjectHint: 'A form on {host} may have no working way to send it',
+			bodyLine: 'The delivered HTML shows a multi-field form without a submit control or with a placeholder action.',
+			cta: 'See which form in the report needs a real submit button or action.',
+		},
+		confidenceMin: 0.5,
+	},
+	{
+		scenarioId: 'cold-forms-overflow',
+		findingIds: ['ux-overflow'],
+		tier: 'cold_safe',
+		consequence:
+			'Fixed pixel widths in the start page HTML can force sideways scrolling on phones before stylesheets load.',
+		channelAllow: ['email', 'linkedin', 'leave_behind'],
+		mediaKind: 'evidence_card',
+		copyHooks: {
+			subjectHint: 'Fixed-width blocks on {host} can overflow a phone screen',
+			bodyLine: 'Inline or attribute widths on the start page exceed a typical mobile viewport.',
+			cta: 'Use the report list to replace fixed widths with responsive layout.',
+		},
+		confidenceMin: 0.5,
+	},
+	{
 		scenarioId: 'cold-a11y-alt',
 		findingIds: ['a11y-alt'],
 		tier: 'cold_safe',
@@ -285,6 +330,22 @@ const SCENARIOS = [
 			bodyLine:
 				'Unsized images on the landing template jumped the page during paint, hurting layout stability on phones.',
 			cta: 'Set width and height (or aspect-ratio) on each flagged image in the report.',
+		},
+		confidenceMin: 0.5,
+	},
+	{
+		scenarioId: 'cold-b2b-forms-submit',
+		vertical: 'b2b-lead-gen',
+		findingIds: ['forms-submit'],
+		tier: 'cold_safe',
+		consequence:
+			'Demo-request or PDF-gate forms without a submit control add friction before a lead is captured.',
+		channelAllow: ['email', 'linkedin', 'leave_behind'],
+		mediaKind: 'evidence_card',
+		copyHooks: {
+			subjectHint: 'A lead form on {host} may not send from plain HTML',
+			bodyLine: 'The main conversion form on the start page has no submit button or posts to a dead action.',
+			cta: 'Fix the gated form in the report so a visible submit works without JavaScript.',
 		},
 		confidenceMin: 0.5,
 	},
