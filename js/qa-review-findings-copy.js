@@ -1671,6 +1671,18 @@
       "pf-cls.title_other": "{n} imágenes no tienen ancho ni alto",
       "pf-cls.evidence": "El diseño salta cuando cargan, lo que empeora el Cumulative Layout Shift.",
       "pf-cls.fix": "Define width y height (o aspect-ratio) en las imágenes.",
+      "media-alt-link.title_one": "{n} imagen enlazada usa alt vacío",
+      "media-alt-link.title_other": "{n} imágenes enlazadas usan alt vacío",
+      "media-alt-link.evidence":
+        "En el HTML tal como se entrega, estas imágenes están dentro de enlaces pero tienen alt=\"\", así que los lectores de pantalla las omiten: {list}.",
+      "media-alt-link.fix":
+        "Pon en cada imagen enlazada un alt que diga a dónde va el enlace, o marca la imagen como decorativa y pon el texto del enlace en el ancla.",
+      "media-wide.title_one": "{n} recurso incrustado es más ancho que una pantalla de celular en el HTML",
+      "media-wide.title_other": "{n} recursos incrustados son más anchos que una pantalla de celular en el HTML",
+      "media-wide.evidence":
+        "En el HTML tal como se entrega, el ancho es de al menos {px} px en: {list}. Eso puede forzar desplazamiento lateral antes de que los estilos lo limiten.",
+      "media-wide.fix":
+        "Usa CSS adaptable (max-width: 100%) o anchos intrínsecos más pequeños en imágenes, video e incrustaciones.",
       "pf-img.where": "{name} en {page}",
       "pf-img-size.title_one": "{n} imagen mide más del doble del tamaño mostrado",
       "pf-img-size.title_other": "{n} imágenes miden más del doble del tamaño mostrado",
@@ -3431,6 +3443,18 @@
       "pf-cls.title_other": "{n} imagens não têm largura nem altura",
       "pf-cls.evidence": "O layout pula quando elas carregam, o que piora o Cumulative Layout Shift.",
       "pf-cls.fix": "Defina width e height (ou aspect-ratio) nas imagens.",
+      "media-alt-link.title_one": "{n} imagem com link usa alt vazio",
+      "media-alt-link.title_other": "{n} imagens com link usam alt vazio",
+      "media-alt-link.evidence":
+        "No HTML como entregue, essas imagens ficam dentro de links, mas têm alt=\"\", então leitores de tela as ignoram: {list}.",
+      "media-alt-link.fix":
+        "Dê a cada imagem com link um alt que diga para onde o link vai, ou marque a imagem como decorativa e coloque o texto do link no âncora.",
+      "media-wide.title_one": "{n} recurso incorporado é mais largo que a tela de um celular no HTML",
+      "media-wide.title_other": "{n} recursos incorporados são mais largos que a tela de um celular no HTML",
+      "media-wide.evidence":
+        "No HTML como entregue, a largura é de pelo menos {px} px em: {list}. Isso pode forçar rolagem lateral antes que os estilos limitem.",
+      "media-wide.fix":
+        "Use CSS responsivo (max-width: 100%) ou larguras intrínsecas menores em imagens, vídeo e incorporações.",
       "pf-img.where": "{name} em {page}",
       "pf-img-size.title_one": "{n} imagem tem mais que o dobro do tamanho exibido",
       "pf-img-size.title_other": "{n} imagens têm mais que o dobro do tamanho exibido",
@@ -5191,6 +5215,18 @@
       "pf-cls.title_other": "{n} Bilder haben keine Breite oder Höhe",
       "pf-cls.evidence": "Das Layout springt, wenn sie laden, und das verschlechtert den Cumulative Layout Shift.",
       "pf-cls.fix": "Setzen Sie width und height (oder aspect-ratio) bei Bildern.",
+      "media-alt-link.title_one": "{n} verlinktes Bild hat ein leeres alt",
+      "media-alt-link.title_other": "{n} verlinkte Bilder haben ein leeres alt",
+      "media-alt-link.evidence":
+        "Im ausgelieferten HTML stecken diese Bilder in Links, haben aber alt=\"\", sodass Screenreader sie überspringen: {list}.",
+      "media-alt-link.fix":
+        "Geben Sie jedem verlinkten Bild alt-Text, der sagt, wohin der Link führt, oder markieren Sie das Bild als dekorativ und setzen Sie den Linktext auf den Anker.",
+      "media-wide.title_one": "{n} eingebettetes Element ist im HTML breiter als ein Smartphone-Bildschirm",
+      "media-wide.title_other": "{n} eingebettete Elemente sind im HTML breiter als ein Smartphone-Bildschirm",
+      "media-wide.evidence":
+        "Im ausgelieferten HTML ist die Breite mindestens {px} px bei: {list}. Das kann seitliches Scrollen erzwingen, bevor Styles es begrenzen.",
+      "media-wide.fix":
+        "Nutzen Sie responsives CSS (max-width: 100%) oder kleinere intrinsische Breiten bei Bildern, Video und Embeds.",
       "pf-img.where": "{name} auf {page}",
       "pf-img-size.title_one": "{n} Bild ist mehr als doppelt so groß wie angezeigt",
       "pf-img-size.title_other": "{n} Bilder sind mehr als doppelt so groß wie angezeigt",
@@ -6951,6 +6987,18 @@
       "pf-cls.title_other": "{n} images n’ont ni largeur ni hauteur",
       "pf-cls.evidence": "La mise en page saute quand elles se chargent, ce qui dégrade le Cumulative Layout Shift.",
       "pf-cls.fix": "Définissez width et height (ou aspect-ratio) sur les images.",
+      "media-alt-link.title_one": "{n} image liée a un alt vide",
+      "media-alt-link.title_other": "{n} images liées ont un alt vide",
+      "media-alt-link.evidence":
+        "Dans le HTML tel qu’il est livré, ces images sont dans des liens mais ont alt=\"\", donc les lecteurs d’écran les ignorent : {list}.",
+      "media-alt-link.fix":
+        "Donnez à chaque image liée un alt qui dit où va le lien, ou marquez l’image comme décorative et mettez le texte du lien sur l’ancre.",
+      "media-wide.title_one": "{n} ressource intégrée est plus large qu’un écran de téléphone dans le HTML",
+      "media-wide.title_other": "{n} ressources intégrées sont plus larges qu’un écran de téléphone dans le HTML",
+      "media-wide.evidence":
+        "Dans le HTML tel qu’il est livré, la largeur est d’au moins {px} px sur : {list}. Cela peut forcer un défilement latéral avant que les styles ne le limitent.",
+      "media-wide.fix":
+        "Utilisez du CSS adaptatif (max-width: 100 %) ou des largeurs intrinsèques plus petites sur les images, la vidéo et les intégrations.",
       "pf-img.where": "{name} sur {page}",
       "pf-img-size.title_one": "{n} image fait plus du double de la taille affichée",
       "pf-img-size.title_other": "{n} images font plus du double de la taille affichée",
@@ -8711,6 +8759,18 @@
       "pf-cls.title_other": "{n} immagini non hanno larghezza né altezza",
       "pf-cls.evidence": "Il layout salta quando si caricano, e questo peggiora il Cumulative Layout Shift.",
       "pf-cls.fix": "Imposta width e height (o aspect-ratio) sulle immagini.",
+      "media-alt-link.title_one": "{n} immagine con link ha alt vuoto",
+      "media-alt-link.title_other": "{n} immagini con link hanno alt vuoto",
+      "media-alt-link.evidence":
+        "Nell’HTML così come arriva, queste immagini sono dentro i link ma hanno alt=\"\", quindi gli screen reader le saltano: {list}.",
+      "media-alt-link.fix":
+        "Dai a ogni immagine con link un alt che dica dove va il link, oppure segna l’immagine come decorativa e metti il testo del link sull’ancora.",
+      "media-wide.title_one": "{n} risorsa incorporata è più larga di uno schermo da smartphone nell’HTML",
+      "media-wide.title_other": "{n} risorse incorporate sono più larghe di uno schermo da smartphone nell’HTML",
+      "media-wide.evidence":
+        "Nell’HTML così come arriva, la larghezza è almeno {px} px su: {list}. Questo può forzare lo scroll laterale prima che gli stili lo limitino.",
+      "media-wide.fix":
+        "Usa CSS responsive (max-width: 100%) o larghezze intrinseche più piccole su immagini, video e incorporazioni.",
       "pf-img.where": "{name} su {page}",
       "pf-img-size.title_one": "{n} immagine è più del doppio della dimensione mostrata",
       "pf-img-size.title_other": "{n} immagini sono più del doppio della dimensione mostrata",

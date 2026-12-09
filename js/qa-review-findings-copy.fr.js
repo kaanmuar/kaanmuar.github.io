@@ -1672,6 +1672,18 @@
       "pf-cls.title_other": "{n} images n’ont ni largeur ni hauteur",
       "pf-cls.evidence": "La mise en page saute quand elles se chargent, ce qui dégrade le Cumulative Layout Shift.",
       "pf-cls.fix": "Définissez width et height (ou aspect-ratio) sur les images.",
+      "media-alt-link.title_one": "{n} image liée a un alt vide",
+      "media-alt-link.title_other": "{n} images liées ont un alt vide",
+      "media-alt-link.evidence":
+        "Dans le HTML tel qu’il est livré, ces images sont dans des liens mais ont alt=\"\", donc les lecteurs d’écran les ignorent : {list}.",
+      "media-alt-link.fix":
+        "Donnez à chaque image liée un alt qui dit où va le lien, ou marquez l’image comme décorative et mettez le texte du lien sur l’ancre.",
+      "media-wide.title_one": "{n} ressource intégrée est plus large qu’un écran de téléphone dans le HTML",
+      "media-wide.title_other": "{n} ressources intégrées sont plus larges qu’un écran de téléphone dans le HTML",
+      "media-wide.evidence":
+        "Dans le HTML tel qu’il est livré, la largeur est d’au moins {px} px sur : {list}. Cela peut forcer un défilement latéral avant que les styles ne le limitent.",
+      "media-wide.fix":
+        "Utilisez du CSS adaptatif (max-width: 100 %) ou des largeurs intrinsèques plus petites sur les images, la vidéo et les intégrations.",
       "pf-img.where": "{name} sur {page}",
       "pf-img-size.title_one": "{n} image fait plus du double de la taille affichée",
       "pf-img-size.title_other": "{n} images font plus du double de la taille affichée",
