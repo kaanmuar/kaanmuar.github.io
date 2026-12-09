@@ -1191,6 +1191,8 @@
         .fw-group-name { flex-basis: 100%; margin: 6px 0 0; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
         .scope { border: 0; margin: 16px 0 0; padding: 0; }
         #req-scope .scope:first-child { margin-top: 0; }
+        .staging-mount { display: grid; gap: 10px; margin: 0 0 14px; }
+        .staging-auth-fields { display: grid; gap: 8px; margin: 10px 0 0 1.25rem; }
         .scope legend { font-weight: 650; padding: 0; }
         .scope-note { margin: 8px 0 0; }
         .alarm { margin: 16px 0; padding: 14px 16px 6px; border-radius: 18px; background: #14110c; color: #f7f3ea; border: 1px solid #c4a574; }
@@ -1999,6 +2001,7 @@
             <details class="term-group req-group" id="req-scope" data-step="scope" open style="--i: 4">
                 <summary><svg class="tg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l4 4v12a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M16 3v4h4"/><path d="M4 7v13a1 1 0 0 0 1 1h11"/></svg><span class="tg-text"><b class="tg-title" lang="pt" translate="no">Páginas a revisar</b><span class="tg-gist" lang="pt" translate="no">Quantas páginas abrir, com que profundidade, em que idioma e se deve ficar neste caminho.</span><span class="rg-meta" translate="no"></span></span><span class="tg-count" aria-hidden="true">5</span></summary>
                 <div class="rg-body">
+                    <div id="staging-mount" class="staging-mount"></div>
                     <fieldset class="scope" id="page-scope">
                         <legend lang="pt" translate="no">Páginas</legend>
                         <div class="scope-pick" id="page-picker"></div>
@@ -2394,6 +2397,7 @@
 <script src="js/qa-review-batch-copy.js?v=20261120-3999" defer></script>
 <script src="js/qa-review-batch.js?v=20261120-3999" defer></script>
 <script src="js/qa-review-report-copy.js?v=20261208-4893" defer></script>
+<script src="js/qa-review-staging-intake.js?v=20261208-4695" defer></script>
 <script src="js/qa-review-history.js?v=20261204-3495" defer></script>
 <script src="js/qa-review-unlock-gate.js?v=20261127-4432" defer></script>
 <script src="js/qa-review-share.js?v=20261207-4830" defer></script>
