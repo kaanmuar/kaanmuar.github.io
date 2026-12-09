@@ -10,6 +10,7 @@ concurrency:
   cancel-in-progress: true
 permissions:
   contents: read
+  issues: write
 jobs:
   scout:
     runs-on: ubuntu-latest
@@ -24,8 +25,8 @@ jobs:
         run: |
           DATE=$(date -u +%F)
           mkdir -p scripts/repo-clone-scout/reports
-          node scripts/repo-clone-scout.js --date "$DATE"
-          echo "::notice::Blindar clone scout finished for $DATE. Human gate: review report; ticket commercial clones on #4903."
+          node scripts/repo-clone-scout.js --date "$DATE" --alert
+          echo "::notice::Blindar clone scout finished for $DATE. --alert opens issues on canary/high fingerprint hits (#4957)."
       - name: Upload report
         if: always()
         uses: actions/upload-artifact@v4

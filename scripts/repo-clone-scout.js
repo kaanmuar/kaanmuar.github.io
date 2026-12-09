@@ -37,12 +37,21 @@ const FINGERPRINTS = [
 
 const OWN = new Set([OUR_REPO.toLowerCase(), 'kaanmuar/kaanmuar.github.io'.toLowerCase()]);
 
+/** Score / reason gate for auto-issue (#4957). Fork-only shells stay human-gated. */
+const ALERT_SCORE = 70;
+
 function parseArgs(argv) {
-	const out = { dryRun: false, date: new Date().toISOString().slice(0, 10), json: false };
+	const out = {
+		dryRun: false,
+		date: new Date().toISOString().slice(0, 10),
+		json: false,
+		alert: false,
+	};
 	for (let i = 2; i < argv.length; i++) {
 		const a = argv[i];
 		if (a === '--dry-run') out.dryRun = true;
 		else if (a === '--json') out.json = true;
+		else if (a === '--alert') out.alert = true;
 		else if (a === '--date') out.date = String(argv[++i] || out.date);
 		else if (a === '--help' || a === '-h') out.help = true;
 	}
@@ -245,6 +254,7 @@ async function learn(stats) {
 				clones: stats.ranked,
 				forkCount: stats.forks.length,
 				hitCount: stats.ranked.length,
+				alertCount: (stats.alerts && stats.alerts.length) || 0,
 				blindar: true,
 			},
 			Date.now()
@@ -256,22 +266,167 @@ async function learn(stats) {
 	}
 }
 
+/**
+ * Hits that warrant an auto-issue (#4957).
+ * - Canary fingerprint always alerts.
+ * - Other product fingerprints at ALERT_SCORE+ alert.
+ * - Pure personal forks (fork reason only, no fingerprint) stay silent for humans.
+ */
+function alertCandidates(data) {
+	const ranked = (data && data.ranked) || [];
+	const fpHits = (data && data.fingerprintHits) || [];
+	const canaryRepos = new Set(
+		fpHits.filter((h) => h && h.id === 'blindar-canary' && h.repo).map((h) => String(h.repo).toLowerCase())
+	);
+	const productRepos = new Set(
+		fpHits
+			.filter((h) => h && h.id && h.id !== 'blindar-canary' && h.id !== 'repo-name' && h.repo)
+			.map((h) => String(h.repo).toLowerCase())
+	);
+	return ranked.filter((h) => {
+		const name = (h.repo && h.repo.full_name) || '';
+		if (!name || isOurs(name)) return false;
+		const key = name.toLowerCase();
+		if (canaryRepos.has(key)) return true;
+		const reasons = h.reasons || [];
+		if (reasons.includes('fingerprint') && productRepos.has(key) && h.score >= ALERT_SCORE) return true;
+		if (h.score >= 90 && reasons.includes('fingerprint')) return true;
+		return false;
+	});
+}
+
+function alertIssueBody(hit, date) {
+	const name = hit.repo.full_name;
+	const url = hit.repo.html_url || 'https://github.com/' + name;
+	const reasons = (hit.reasons || []).join(', ');
+	const detail = (hit.details || []).slice(0, 5).join('; ');
+	return [
+		`Blindar clone scout auto-alert for \`${name}\` (${date}).`,
+		'',
+		`- Repo: ${url}`,
+		`- Score: ${hit.score}`,
+		`- Reasons: ${reasons}`,
+		`- Detail: ${detail || '_n/a_'}`,
+		'',
+		'Parent: #4903 / #4957. Human gate: confirm commercial clone vs empty CV fork, then ticket or close.',
+		'',
+		'_Opened by `scripts/repo-clone-scout.js --alert`. Not legal advice._',
+	].join('\n');
+}
+
+function findOpenAlertIssue(repoName) {
+	const q = `repo:${OUR_REPO} is:issue is:open in:title Blindar clone alert ${repoName}`;
+	try {
+		const data = ghJson([`-X`, `GET`, `search/issues?q=${encodeURIComponent(q)}&per_page=5`]);
+		const items = (data && data.items) || [];
+		const needle = repoName.toLowerCase();
+		return (
+			items.find((it) =>
+				String(it.title || '')
+					.toLowerCase()
+					.includes(needle)
+			) || null
+		);
+	} catch (_) {
+		return null;
+	}
+}
+
+function openAlertIssue(hit, date) {
+	const name = hit.repo.full_name;
+	const existing = findOpenAlertIssue(name);
+	if (existing) {
+		return { created: false, number: existing.number, url: existing.html_url, repo: name };
+	}
+	const payload = JSON.stringify({
+		title: `Blindar clone alert: ${name}`,
+		body: alertIssueBody(hit, date),
+		labels: ['kind:request', 'area:ops'],
+	});
+	const r = spawnSync('gh', ['api', '-X', 'POST', `repos/${OUR_REPO}/issues`, '--input', '-'], {
+		encoding: 'utf8',
+		maxBuffer: 8 * 1024 * 1024,
+		input: payload,
+	});
+	if (r.status !== 0) {
+		const err = (r.stderr || r.stdout || '').trim() || `gh api failed (${r.status})`;
+		throw new Error(err);
+	}
+	const created = JSON.parse((r.stdout || '').trim() || '{}');
+	return {
+		created: true,
+		number: created && created.number,
+		url: created && created.html_url,
+		repo: name,
+	};
+}
+
+function notifyAlerts(data, opts) {
+	const alerts = alertCandidates(data);
+	data.alerts = alerts;
+	if (!opts.alert || opts.dryRun || !alerts.length) {
+		return { alerts, opened: [] };
+	}
+	const opened = [];
+	for (const hit of alerts) {
+		try {
+			opened.push(openAlertIssue(hit, data.at));
+		} catch (e) {
+			opened.push({
+				created: false,
+				error: String(e.message || e),
+				repo: hit.repo.full_name,
+			});
+		}
+	}
+	return { alerts, opened };
+}
+
 async function main(argv) {
 	const opts = parseArgs(argv);
 	if (opts.help) {
-		process.stdout.write('Usage: node scripts/repo-clone-scout.js [--dry-run] [--date YYYY-MM-DD] [--json]\n');
+		process.stdout.write(
+			'Usage: node scripts/repo-clone-scout.js [--dry-run] [--date YYYY-MM-DD] [--json] [--alert]\n'
+		);
 		return 0;
 	}
 
 	const data = collect(opts);
+	const notify = notifyAlerts(data, opts);
 	const md = reportMarkdown(data);
 
 	if (opts.json) {
 		process.stdout.write(
-			JSON.stringify({ forks: data.forks.length, hits: data.ranked.length, ranked: data.ranked }, null, 2) + '\n'
+			JSON.stringify(
+				{
+					forks: data.forks.length,
+					hits: data.ranked.length,
+					alerts: notify.alerts.length,
+					opened: notify.opened,
+					ranked: data.ranked,
+				},
+				null,
+				2
+			) + '\n'
 		);
 	} else {
 		process.stdout.write(md + '\n');
+		if (notify.alerts.length) {
+			process.stdout.write(`## Alerts (${notify.alerts.length})\n\n`);
+			for (const h of notify.alerts) {
+				process.stdout.write(`- score ${h.score}: ${h.repo.full_name} (${(h.reasons || []).join(', ')})\n`);
+			}
+			process.stdout.write('\n');
+		}
+		if (notify.opened.length) {
+			process.stdout.write('## Issues\n\n');
+			for (const o of notify.opened) {
+				if (o.error) process.stdout.write(`- ${o.repo}: error ${o.error}\n`);
+				else if (o.created) process.stdout.write(`- opened #${o.number}: ${o.url}\n`);
+				else process.stdout.write(`- existing #${o.number}: ${o.url}\n`);
+			}
+			process.stdout.write('\n');
+		}
 	}
 
 	if (!opts.dryRun) {
@@ -286,12 +441,16 @@ async function main(argv) {
 module.exports = {
 	OUR_REPO,
 	FINGERPRINTS,
+	ALERT_SCORE,
 	parseArgs,
 	normalizeRepo,
 	scoreHit,
 	isOurs,
 	reportMarkdown,
 	collect,
+	alertCandidates,
+	alertIssueBody,
+	notifyAlerts,
 };
 
 if (require.main === module) {
