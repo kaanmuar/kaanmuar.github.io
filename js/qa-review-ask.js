@@ -94,7 +94,12 @@
       geoTitle: "AI crawlers",
       geoNone: "This report has no saved AI-answer check.",
       geoClear: "No AI-answer (GEO) finding is open in this report.",
-      geoFound: "{n} AI-answer (GEO) findings are open in this report:"
+      geoFound: "{n} AI-answer (GEO) findings are open in this report:",
+      askForms: "Are my forms usable on mobile?",
+      formsTitle: "Forms and layout",
+      formsNone: "This report has no saved forms and layout check.",
+      formsClear: "No forms or layout finding is open in this report.",
+      formsFound: "{n} forms or layout findings are open in this report:"
     },
     es: {
       open: "Preguntar al informe", title: "Respuestas solo de este informe", close: "Cerrar", send: "Preguntar",
@@ -181,7 +186,12 @@
       geoTitle: "Rastreadores de IA",
       geoNone: "Este informe no tiene una comprobación guardada de respuestas de IA.",
       geoClear: "Ningún hallazgo de respuestas de IA (GEO) está abierto en este informe.",
-      geoFound: "{n} hallazgos de respuestas de IA (GEO) están abiertos en este informe:"
+      geoFound: "{n} hallazgos de respuestas de IA (GEO) están abiertos en este informe:",
+      askForms: "¿Mis formularios son utilizables en el móvil?",
+      formsTitle: "Formularios y diseño",
+      formsNone: "Este informe no tiene una comprobación guardada de formularios y diseño.",
+      formsClear: "Ningún hallazgo de formularios o diseño está abierto en este informe.",
+      formsFound: "{n} hallazgos de formularios o diseño están abiertos en este informe:"
     },
     pt: {
       open: "Perguntar ao relatório", title: "Respostas só deste relatório", close: "Fechar", send: "Perguntar",
@@ -268,7 +278,12 @@
       geoTitle: "Rastreadores de IA",
       geoNone: "Este relatório não tem uma verificação salva de respostas de IA.",
       geoClear: "Nenhum achado de respostas de IA (GEO) está aberto neste relatório.",
-      geoFound: "{n} achados de respostas de IA (GEO) estão abertos neste relatório:"
+      geoFound: "{n} achados de respostas de IA (GEO) estão abertos neste relatório:",
+      askForms: "Meus formulários são utilizáveis no celular?",
+      formsTitle: "Formulários e layout",
+      formsNone: "Este relatório não tem uma verificação salva de formulários e layout.",
+      formsClear: "Nenhum achado de formulários ou layout está aberto neste relatório.",
+      formsFound: "{n} achados de formulários ou layout estão abertos neste relatório:"
     },
     de: {
       open: "Den Bericht fragen", title: "Antworten nur aus diesem Bericht", close: "Schließen", send: "Fragen",
@@ -355,7 +370,12 @@
       geoTitle: "KI-Crawler",
       geoNone: "Dieser Bericht enthält keine gespeicherte Prüfung für KI-Antworten.",
       geoClear: "In diesem Bericht ist kein Befund zu KI-Antworten (GEO) offen.",
-      geoFound: "In diesem Bericht sind {n} Befunde zu KI-Antworten (GEO) offen:"
+      geoFound: "In diesem Bericht sind {n} Befunde zu KI-Antworten (GEO) offen:",
+      askForms: "Sind meine Formulare auf dem Handy nutzbar?",
+      formsTitle: "Formulare und Layout",
+      formsNone: "Dieser Bericht hat keine gespeicherte Prüfung für Formulare und Layout.",
+      formsClear: "In diesem Bericht ist kein Formular- oder Layout-Befund offen.",
+      formsFound: "In diesem Bericht sind {n} Formular- oder Layout-Befunde offen:"
     },
     fr: {
       open: "Interroger le rapport", title: "Réponses tirées de ce rapport uniquement", close: "Fermer", send: "Demander",
@@ -442,7 +462,12 @@
       geoTitle: "Robots d’IA",
       geoNone: "Ce rapport ne contient pas de contrôle enregistré des réponses d’IA.",
       geoClear: "Aucun constat sur les réponses d’IA (GEO) n’est ouvert dans ce rapport.",
-      geoFound: "{n} constats sur les réponses d’IA (GEO) sont ouverts dans ce rapport :"
+      geoFound: "{n} constats sur les réponses d’IA (GEO) sont ouverts dans ce rapport :",
+      askForms: "Mes formulaires sont-ils utilisables sur mobile ?",
+      formsTitle: "Formulaires et mise en page",
+      formsNone: "Ce rapport n’a pas de contrôle enregistré pour les formulaires et la mise en page.",
+      formsClear: "Aucun constat de formulaire ou de mise en page n’est ouvert dans ce rapport.",
+      formsFound: "{n} constats de formulaire ou de mise en page sont ouverts dans ce rapport :"
     },
     it: {
       open: "Chiedi al report", title: "Risposte solo da questo report", close: "Chiudi", send: "Chiedi",
@@ -529,7 +554,12 @@
       geoTitle: "Crawler IA",
       geoNone: "Questo report non ha un controllo salvato sulle risposte dell’IA.",
       geoClear: "Nessun risultato sulle risposte dell’IA (GEO) è aperto in questo report.",
-      geoFound: "{n} risultati sulle risposte dell’IA (GEO) sono aperti in questo report:"
+      geoFound: "{n} risultati sulle risposte dell’IA (GEO) sono aperti in questo report:",
+      askForms: "I miei moduli sono utilizzabili su mobile?",
+      formsTitle: "Moduli e layout",
+      formsNone: "Questo report non ha un controllo salvato su moduli e layout.",
+      formsClear: "Nessun risultato su moduli o layout è aperto in questo report.",
+      formsFound: "{n} risultati su moduli o layout sono aperti in questo report:"
     }
   };
   const SEVERITY_RANK = { critical: 5, high: 4, medium: 3, low: 2, info: 1 };
@@ -561,6 +591,7 @@
     ["listed", /\b(listed|lists?|blocklist\w*|blacklist\w*|blocked|delist\w*|lista\w*|listas|bloqueo|bloqueada|bloqueio|gelistet|sperrliste\w*|liste\w*|listee?s?|blocage)\b/],
     ["geo", /\b(ai|llms?|gpt|chatgpt|gemini|perplexity|claude|geo|ia|ki|crawlers?|rastreador\w*|robots? d ia)\b/],
     ["seo", /\b(seo|titles?|titulo\w*|titel|titre|titolo|descriptions?|descripcion|descricao|beschreibung|meta|sitemap\w*|hreflang|noindex|index\w*|canonical\w*|snippets?|search|google|busca\w*|busqueda|suche|recherche|ricerca|referencement)\b/],
+    ["forms", /\b(forms?|formulario\w*|formular\w*|formulaire\w*|modul\w*|labels?|etiquet\w*|rotul\w*|placeholder|submit|overflow|reflow|viewport|ux-overflow|utilizable|utilizavel|nutzbar|utilisable|utilizzabil\w*)\b/],
     ["export", /\b(github|jira|issues?|tickets?|export\w*|esporta\w*)\b/],
     ["playwright", /\b(playwright|scripts?|specs?|tests?|testfall|prueba|teste)\b/],
     ["fix", /\b(fix\w*|repair|solve|stack|hosting|config\w*|arregl\w*|corrig\w*|soluc\w*|correc\w*|correz\w*|korrektur\w*|beheb\w*|repar\w*|risolv\w*)\b/],
@@ -597,7 +628,7 @@
   function intentOf(question) {
     const words = plain(question).replace(/github pages|github\.com/g, " ");
     const named = idsIn(question).length > 0;
-    const found = INTENTS.find(([name, pattern]) => !(named && (name === "first" || name === "listed" || name === "geo" || name === "seo")) && pattern.test(words));
+    const found = INTENTS.find(([name, pattern]) => !(named && (name === "first" || name === "listed" || name === "geo" || name === "seo" || name === "forms")) && pattern.test(words));
     return found ? found[0] : "";
   }
 
@@ -675,6 +706,7 @@
     // Like the attack asks, these appear only when the report saved the matching check: a watch case of that kind and an open finding behind it.
     if (!report.preview && watchHas(report, "seo") && openTopic(report, "seo").length) asks.push(L.askSeo);
     if (!report.preview && watchHas(report, "geo") && openTopic(report, "geo").length) asks.push(L.askGeo);
+    if (!report.preview && watchHas(report, "forms") && openTopic(report, "forms").length) asks.push(L.askForms);
     return asks;
   }
 
@@ -1042,8 +1074,8 @@
     return { intent: "listed", title: L.listedTitle, parts };
   }
 
-  // Search (seo-*) and AI-answer (geo-*) findings, the same two families the watch kinds cover (#4906). Open ones only.
-  const TOPIC_KEY = { seo: /^seo-/, geo: /^geo-/ };
+  // Search (seo-*), AI-answer (geo-*) and forms/UX findings, the same families the watch kinds cover (#4906, #4937). Open ones only.
+  const TOPIC_KEY = { seo: /^seo-/, geo: /^geo-/, forms: /^(forms-|ux-overflow$)/ };
 
   function watchHas(report, kind) {
     return !!(report && report.watch && (report.watch.cases || []).some((item) => item && item.kind === kind));
@@ -1091,7 +1123,7 @@
       out.suggest = suggestions(report, opts.lang);
       return out;
     }
-    if ((intent === "seo" || intent === "geo") && !idsIn(asked).length) {
+    if ((intent === "seo" || intent === "geo" || intent === "forms") && !idsIn(asked).length) {
       const out = explainTopic(L, report, intent, asked);
       if (!out.suggest) out.suggest = suggestions(report, opts.lang);
       return out;

@@ -90,6 +90,10 @@ const OPEN = {
 		finding('perf-head-order', 'risk', { area: 'Performance' }),
 		finding('perf-carbon', 'risk', { area: 'Performance' }),
 	],
+	forms: [
+		finding('forms-label', 'fail', { area: 'Forms', pages: ['/'] }),
+		finding('ux-overflow', 'risk', { area: 'Forms' }),
+	],
 };
 
 const EXTRAS = {
@@ -185,6 +189,15 @@ test('targeted finding keys map to the targeted kind', () => {
 	assert.equal(watchCases.kindOf('sec-threatlists'), 'lists');
 });
 
+test('forms and layout finding keys map to the forms kind (#4937)', () => {
+	['forms-label', 'forms-submit', 'forms-input-type', 'ux-overflow'].forEach((key) =>
+		assert.equal(watchCases.kindOf(key), 'forms', key)
+	);
+	watchCases.FORMS_KEYS.forEach((key) => assert.equal(watchCases.kindOf(key), 'forms', key));
+	assert.equal(watchCases.kindOf('a11y-labels'), 'a11y');
+	assert.ok(watchCases.KIND_TOOLS.forms.length, 'forms has no tools');
+});
+
 test('search, AI-answer and speed finding keys map to seo, geo and perf (#4906)', () => {
 	['seo-title-missing', 'seo-sitemap', 'seo-broken-links', 'seo-title-length'].forEach((key) =>
 		assert.equal(watchCases.kindOf(key), 'seo', key)
@@ -202,7 +215,7 @@ test('search, AI-answer and speed finding keys map to seo, geo and perf (#4906)'
 	);
 	assert.equal(watchCases.kindOf('sec-seo-spam'), 'hacked');
 	assert.equal(watchCases.kindOf('pf-lcp'), '');
-	['seo', 'geo', 'perf'].forEach((kind) => assert.ok(watchCases.KIND_TOOLS[kind].length, kind + ' has no tools'));
+	['seo', 'geo', 'perf', 'forms'].forEach((kind) => assert.ok(watchCases.KIND_TOOLS[kind].length, kind + ' has no tools'));
 });
 
 test.describe('watch cases on the server', () => {
@@ -269,12 +282,14 @@ test.describe('watch cases on the server', () => {
 		);
 	});
 
-	test('seo, geo and perf cases keep the keys and pages their findings named (#4906)', () => {
+	test('seo, geo, perf and forms cases keep the keys and pages their findings named (#4906, #4937)', () => {
 		const built = watchCases.build(ALL, EXTRAS, CTX);
 		const of = (kind) => built.cases.find((item) => item.kind === kind);
 		assert.deepEqual(of('seo').data, { keys: ['seo-title-missing', 'seo-sitemap'], paths: ['/', '/about'] });
 		assert.deepEqual(of('geo').data, { keys: ['geo-crawlers', 'geo-llms'], paths: ['/llms.txt'] });
 		assert.deepEqual(of('perf').data, { keys: ['perf-head-order', 'perf-carbon'] }, 'no page list when none was named');
+		assert.deepEqual(of('forms').data, { keys: ['forms-label', 'ux-overflow'], paths: ['/'] });
+		assert.equal(of('forms').verdict, 'fail');
 		assert.equal(of('seo').verdict, 'fail');
 		assert.equal(of('perf').verdict, 'risk');
 		// Passing findings of the same family open no case.
@@ -398,18 +413,18 @@ test.describe('the watch subsection on the page', () => {
 		});
 	});
 
-	test('seo, geo and perf cases render with their own label and words in every language (#4906)', () => {
-		const built = report(watchCases.build([].concat(OPEN.seo, OPEN.geo, OPEN.perf), EXTRAS, CTX));
+	test('seo, geo, perf and forms cases render with their own label and words in every language (#4906, #4937)', () => {
+		const built = report(watchCases.build([].concat(OPEN.seo, OPEN.geo, OPEN.perf, OPEN.forms), EXTRAS, CTX));
 		assert.deepEqual(
 			built.watch.cases.map((item) => item.kind),
-			['seo', 'geo', 'perf']
+			['seo', 'geo', 'perf', 'forms']
 		);
 		Object.keys(watch.COPY).forEach((lang) => {
 			const book = watch.COPY[lang];
-			['seo', 'geo', 'perf'].forEach((kind) => assert.ok(book.kind[kind], lang + ' has no label for ' + kind));
+			['seo', 'geo', 'perf', 'forms'].forEach((kind) => assert.ok(book.kind[kind], lang + ' has no label for ' + kind));
 			const markup = watch.html(built, { lang, paid: true });
-			assert.equal((markup.match(/class="case watch-case"/g) || []).length, 3, lang);
-			['seo', 'geo', 'perf'].forEach((kind) => {
+			assert.equal((markup.match(/class="case watch-case"/g) || []).length, 4, lang);
+			['seo', 'geo', 'perf', 'forms'].forEach((kind) => {
 				assert.ok(markup.indexOf('data-kind="' + kind + '"') !== -1, lang + ' ' + kind);
 				assert.ok(markup.indexOf(book[kind][0].replace('{host}', HOST)) !== -1, lang + ' title of ' + kind);
 			});
