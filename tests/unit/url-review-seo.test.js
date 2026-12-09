@@ -275,3 +275,141 @@ test('viewportFindings fails without a viewport signal and passes with one', () 
 		[['seo-viewport', 'pass']]
 	);
 });
+
+function schemaPage(path, schema) {
+	return { path, url: 'https://acme.test' + path, inspect: { schema } };
+}
+
+test('schemaFindings reports parse errors and missing required props in order', () => {
+	const { findings, add } = sink();
+	seo.schemaFindings(
+		[
+			schemaPage('/', { errors: 1, items: [{ types: ['Organization'], props: ['name'] }] }),
+			schemaPage('/p', { errors: 0, items: [{ types: ['Product'], props: ['name', 'offers'] }] }),
+		],
+		add
+	);
+	assert.deepEqual(
+		findings.map((f) => [f.key, f.verdict, f.severity]),
+		[
+			['seo-schema-parse', 'fail', 'medium'],
+			['seo-schema-props', 'risk', 'medium'],
+		]
+	);
+	assert.deepEqual(findings[0].pages, ['/']);
+	assert.equal(findings[1].count, 1);
+});
+
+test('schemaFindings flags absent markup and passes clean markup', () => {
+	const none = sink();
+	seo.schemaFindings([schemaPage('/', { errors: 0, items: [] })], none.add);
+	assert.deepEqual(
+		none.findings.map((f) => [f.key, f.verdict, f.severity]),
+		[['seo-schema', 'risk', 'low']]
+	);
+	const ok = sink();
+	seo.schemaFindings(
+		[schemaPage('/', { errors: 0, items: [{ types: ['Organization'], props: ['name', 'url'] }] })],
+		ok.add
+	);
+	assert.deepEqual(
+		ok.findings.map((f) => [f.key, f.verdict]),
+		[['seo-schema', 'pass']]
+	);
+});
+
+test('schemaFindings treats local business subtypes as LocalBusiness', () => {
+	const { findings, add } = sink();
+	seo.schemaFindings([schemaPage('/', { errors: 0, items: [{ types: ['Dentist'], props: ['name'] }] })], add);
+	assert.deepEqual(
+		findings.map((f) => f.key),
+		['seo-schema-props']
+	);
+});
+
+const FULL_SOCIAL = {
+	ogTitle: 't',
+	ogDescription: 'd',
+	ogImage: 'https://acme.test/og.png',
+	ogUrl: 'https://acme.test/',
+	twitterCard: 'summary',
+};
+
+function socialInput(face, extras) {
+	return { face, home: { url: 'https://acme.test/' }, extras: extras || {} };
+}
+
+test('socialFindings passes with full tags and an icon', () => {
+	const { findings, add } = sink();
+	seo.socialFindings(
+		socialInput({
+			social: FULL_SOCIAL,
+			icon: 'https://acme.test/favicon.ico',
+			seo: { canonicalAbs: 'https://acme.test/' },
+		}),
+		add
+	);
+	assert.deepEqual(
+		findings.map((f) => [f.key, f.verdict]),
+		[['seo-social', 'pass']]
+	);
+});
+
+test('socialFindings lists missing tags, severity follows og:image, and flags the favicon', () => {
+	const { findings, add } = sink();
+	seo.socialFindings(socialInput({ social: { ogTitle: 't' } }), add);
+	assert.deepEqual(
+		findings.map((f) => [f.key, f.verdict, f.severity]),
+		[
+			['seo-social', 'risk', 'medium'],
+			['seo-favicon', 'risk', 'low'],
+		]
+	);
+	const low = sink();
+	seo.socialFindings(
+		socialInput({ social: Object.assign({}, FULL_SOCIAL, { ogDescription: '' }), icon: 'x' }),
+		low.add
+	);
+	assert.deepEqual(
+		low.findings.map((f) => [f.key, f.severity]),
+		[['seo-social', 'low']]
+	);
+});
+
+test('socialFindings flags og:url away from canonical and a broken or heavy share image', () => {
+	const away = sink();
+	seo.socialFindings(
+		socialInput(
+			{
+				social: Object.assign({}, FULL_SOCIAL, { ogUrl: 'https://acme.test/other' }),
+				icon: 'x',
+				seo: { canonicalAbs: 'https://acme.test/' },
+			},
+			{ shareImage: { status: 404 } }
+		),
+		away.add
+	);
+	assert.deepEqual(
+		away.findings.map((f) => [f.key, f.verdict, f.severity]),
+		[
+			['seo-social', 'pass', 'info'],
+			['seo-social-url', 'risk', 'low'],
+			['seo-social-image', 'fail', 'medium'],
+		]
+	);
+	const heavy = sink();
+	seo.socialFindings(
+		socialInput(
+			{ social: FULL_SOCIAL, icon: 'x' },
+			{ shareImage: { status: 200, contentType: 'image/png', bytes: 400 * 1024 } }
+		),
+		heavy.add
+	);
+	assert.deepEqual(
+		heavy.findings.map((f) => [f.key, f.verdict, f.severity]),
+		[
+			['seo-social', 'pass', 'info'],
+			['seo-social-image', 'risk', 'low'],
+		]
+	);
+});

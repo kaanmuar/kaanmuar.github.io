@@ -98,24 +98,6 @@ const SEVERITY_RANK = { critical: 5, high: 4, medium: 3, low: 2, info: 1 };
 const EFFORT_COST = { minutes: 1, hours: 1.25, days: 1.6 };
 const VERDICT_ORDER = { fail: 4, risk: 3, person: 2, pass: 1 };
 
-const REQUIRED_PROPS = {
-	Organization: ['name', 'url'],
-	LocalBusiness: ['name', 'address'],
-	Person: ['name'],
-	WebSite: ['name', 'url'],
-	Article: ['headline', 'author', 'datePublished'],
-	BlogPosting: ['headline', 'author', 'datePublished'],
-	NewsArticle: ['headline', 'author', 'datePublished'],
-	Product: ['name', ['offers', 'review', 'aggregateRating']],
-	BreadcrumbList: ['itemListElement'],
-	FAQPage: ['mainEntity'],
-	Event: ['name', 'startDate', 'location'],
-	Recipe: ['name', 'image'],
-	JobPosting: ['title', 'datePosted', 'hiringOrganization'],
-	SoftwareApplication: ['name', ['offers', 'aggregateRating']],
-	VideoObject: ['name', 'thumbnailUrl', 'uploadDate'],
-};
-
 const COOKIELESS = ['Plausible', 'Fathom', 'Cloudflare Web Analytics', 'Umami', 'Vercel Analytics'];
 const AD_TAGS = [
 	'Google Ads',
@@ -2421,162 +2403,11 @@ function analyze(input) {
 		});
 	}
 
-	// Structured data.
-	const schemaErrors = read.reduce((sum, page) => sum + ((page.inspect.schema && page.inspect.schema.errors) || 0), 0);
-	const schemaGaps = [];
-	const schemaTypes = new Set();
-	read.forEach((page) => {
-		((page.inspect.schema && page.inspect.schema.items) || []).forEach((item) => {
-			(item.types || []).forEach((type) => schemaTypes.add(type));
-			(item.types || []).forEach((type) => {
-				const need = REQUIRED_PROPS[type] || (localProfile.isLocalType(type) ? REQUIRED_PROPS.LocalBusiness : null);
-				if (!need) return;
-				const missing = need
-					.filter((prop) =>
-						Array.isArray(prop) ? !prop.some((one) => item.props.indexOf(one) !== -1) : item.props.indexOf(prop) === -1
-					)
-					.map((prop) => (Array.isArray(prop) ? { items: prop, join: 'or' } : prop));
-				if (missing.length)
-					schemaGaps.push(say('seo-schema.gap', { path: page.path, type, props: { items: missing } }));
-			});
-		});
-	});
-	if (schemaErrors) {
-		const brokenOn = read.filter((page) => page.inspect.schema && page.inspect.schema.errors).map((page) => page.path);
-		add(
-			'SEO',
-			'fail',
-			'medium',
-			'seo-schema-parse',
-			say('seo-schema-parse.title', { n: schemaErrors }),
-			say('seo-schema-parse.evidence', { list: some(brokenOn, 4) }),
-			say('seo-schema-parse.fix'),
-			{ pages: brokenOn, count: schemaErrors, effort: 'minutes', cases: ['CT-04'] }
-		);
-	}
-	if (schemaGaps.length) {
-		add(
-			'SEO',
-			'risk',
-			'medium',
-			'seo-schema-props',
-			say('seo-schema-props.title', { n: schemaGaps.length }),
-			say('listDot', { list: some(schemaGaps, 3) }),
-			say('seo-schema-props.fix'),
-			{ count: schemaGaps.length, effort: 'hours', cases: ['CT-04'] }
-		);
-	}
-	if (!schemaTypes.size) {
-		add(
-			'SEO',
-			'risk',
-			'low',
-			'seo-schema',
-			say('seo-schema.title'),
-			say('seo-schema.evidence'),
-			say('seo-schema.fix'),
-			{ effort: 'hours', cases: ['CT-04'] }
-		);
-	} else if (!schemaErrors && !schemaGaps.length) {
-		add(
-			'SEO',
-			'pass',
-			'info',
-			'seo-schema',
-			say('seo-schema.pass.title'),
-			say('seo-schema.pass.evidence', { list: some([...schemaTypes], 6) }),
-			'',
-			{ cases: ['CT-04'] }
-		);
-	}
+	const { schemaTypes } = seoLane.schemaFindings(read, add);
 	localChecks(extras.local, host, add);
 
-	// Social previews.
 	const social = face.social || {};
-	const socialMissing = [];
-	if (!social.ogTitle) socialMissing.push('og:title');
-	if (!social.ogDescription) socialMissing.push('og:description');
-	if (!social.ogImage) socialMissing.push('og:image');
-	if (!social.ogUrl) socialMissing.push('og:url');
-	if (!social.twitterCard) socialMissing.push('twitter:card');
-	if (social.ogImage && !/^https:\/\//i.test(social.ogImage)) socialMissing.push(say('seo-social.httpsImage'));
-	if (socialMissing.length) {
-		add(
-			'SEO',
-			'risk',
-			socialMissing.indexOf('og:image') !== -1 ? 'medium' : 'low',
-			'seo-social',
-			say('seo-social.title', { list: some(socialMissing, 5) }),
-			say('seo-social.evidence'),
-			say('seo-social.fix'),
-			{ effort: 'minutes', cases: ['CT-03'] }
-		);
-	} else {
-		add('SEO', 'pass', 'info', 'seo-social', say('seo-social.pass.title'), say('seo-social.pass.evidence'), '', {
-			cases: ['CT-03'],
-		});
-	}
-	if (social.ogUrl && face.seo && face.seo.canonicalAbs && normal(social.ogUrl) !== normal(face.seo.canonicalAbs)) {
-		add(
-			'SEO',
-			'risk',
-			'low',
-			'seo-social-url',
-			say('seo-social-url.title'),
-			say('seo-social-url.evidence', {
-				ogUrl: shownAgainst(social.ogUrl, home.url),
-				canonical: shownAgainst(face.seo.canonicalAbs, home.url),
-			}),
-			say('seo-social-url.fix'),
-			{ effort: 'minutes', cases: ['CT-03'] }
-		);
-	}
-	const shareImage = extras.shareImage || null;
-	if (shareImage && social.ogImage) {
-		const notImage = shareImage.contentType && !/^image\//i.test(shareImage.contentType);
-		if (!shareImage.status || shareImage.status >= 400 || notImage) {
-			add(
-				'SEO',
-				'fail',
-				'medium',
-				'seo-social-image',
-				say('seo-social-image.broken.title'),
-				say('seo-social-image.broken.evidence', {
-					url: shownAgainst(social.ogImage, home.url),
-					detail: notImage
-						? say('seo-social-image.broken.notImage', { type: shareImage.contentType })
-						: say('seo-social-image.broken.status', { status: shareImage.status || say('noAnswer') }),
-				}),
-				say('seo-social-image.broken.fix'),
-				{ effort: 'minutes', cases: ['CT-03'] }
-			);
-		} else if (shareImage.overLimit || shareImage.bytes > 300 * 1024) {
-			add(
-				'SEO',
-				'risk',
-				'low',
-				'seo-social-image',
-				say('seo-social-image.large.title'),
-				say('seo-social-image.large.evidence', {
-					url: shownAgainst(social.ogImage, home.url),
-					kb: Math.max(301, Math.round((shareImage.bytes || 307200) / 1024)),
-				}),
-				say('seo-social-image.large.fix'),
-				{ effort: 'minutes', cases: ['CT-03'] }
-			);
-		}
-	}
-	if (!face.icon)
-		add(
-			'SEO',
-			'risk',
-			'low',
-			'seo-favicon',
-			say('seo-favicon.title'),
-			say('seo-favicon.evidence'),
-			say('seo-favicon.fix'),
-			{ effort: 'minutes' }
-		);
+	seoLane.socialFindings({ face, home, extras }, add);
 
 	const soft = extras.soft404 || {};
 	if (soft.status === 200) {
