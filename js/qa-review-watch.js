@@ -39,6 +39,7 @@
 		'seo',
 		'geo',
 		'perf',
+		'forms',
 	];
 	const WARN_DAYS = 21;
 	const BOT_UA =
@@ -86,6 +87,7 @@
 				seo: 'Search basics',
 				geo: 'AI answers',
 				perf: 'Page speed',
+				forms: 'Forms and layout',
 				regression: 'Fix regression',
 			},
 			verdict: { fail: 'fails', risk: 'at risk', person: 'needs a person', pass: 'passes', gone: 'no longer flagged' },
@@ -156,6 +158,10 @@
 				'Page speed on {host} stays within its budget',
 				'This review found slow-page signs: Core Web Vitals, the order of the head or the carbon rating. The case rechecks them in a browser and will fail the build if one gets worse. Its script is not in the download yet.',
 			],
+			forms: [
+				'Forms and layout on {host} stay usable',
+				'This review found form problems on the start page, such as fields without labels, forms with no submit path, wrong input types or fixed widths that overflow a phone. The case rechecks the keys the review named in a browser and will fail the build if one returns. Its script is not in the download yet.',
+			],
 			fixTitle: 'Fixed by your fix package: keep it fixed',
 			fixIntro:
 				'The re-review marked these findings fixed. Each pin reruns its cases every day, so a fix cannot quietly come undone.',
@@ -195,6 +201,7 @@
 				seo: 'Suchgrundlagen',
 				geo: 'KI-Antworten',
 				perf: 'Seitengeschwindigkeit',
+				forms: 'Formulare und Layout',
 				regression: 'Rückfall nach Behebung',
 			},
 			verdict: {
@@ -271,6 +278,10 @@
 				'Die Seitengeschwindigkeit von {host} bleibt im Rahmen',
 				'Diese Prüfung hat Zeichen einer langsamen Seite gefunden: Core Web Vitals, die Reihenfolge im Head oder die CO₂-Bewertung. Der Fall prüft sie erneut in einem Browser und lässt den Build scheitern, sobald einer schlechter wird. Sein Skript ist noch nicht im Download enthalten.',
 			],
+			forms: [
+				'Formulare und Layout auf {host} bleiben nutzbar',
+				'Diese Prüfung hat Formularprobleme auf der Startseite gefunden, etwa Felder ohne Label, Formulare ohne Absenden-Weg, falsche Eingabetypen oder feste Breiten, die auf dem Handy überlaufen. Der Fall prüft die benannten Schlüssel erneut in einem Browser und lässt den Build scheitern, sobald eines zurückkehrt. Sein Skript ist noch nicht im Download enthalten.',
+			],
 			fixTitle: 'Durch Ihr Behebungspaket behoben: so soll es bleiben',
 			fixIntro:
 				'Die erneute Prüfung hat diese Befunde als behoben markiert. Jede Fixierung führt ihre Fälle täglich erneut aus, damit eine Behebung nicht unbemerkt verloren geht.',
@@ -310,6 +321,7 @@
 				seo: 'Básicos de búsqueda',
 				geo: 'Respuestas de IA',
 				perf: 'Velocidad de página',
+				forms: 'Formularios y diseño',
 				regression: 'Regresión de un arreglo',
 			},
 			verdict: {
@@ -386,6 +398,10 @@
 				'La velocidad de {host} se mantiene dentro de su límite',
 				'Esta revisión encontró señales de página lenta: Core Web Vitals, el orden del head o la calificación de carbono. El caso las vuelve a comprobar en un navegador y hará fallar el build si alguna empeora. Su script aún no está en la descarga.',
 			],
+			forms: [
+				'Los formularios y el diseño de {host} siguen siendo utilizables',
+				'Esta revisión encontró problemas de formulario en la página de inicio, como campos sin etiqueta, formularios sin forma de envío, tipos de entrada equivocados o anchos fijos que desbordan un celular. El caso vuelve a comprobar las claves señaladas en un navegador y hará fallar el build si una regresa. Su script aún no está en la descarga.',
+			],
 			fixTitle: 'Arreglado con tu paquete: que siga arreglado',
 			fixIntro:
 				'La nueva revisión marcó estos hallazgos como arreglados. Cada fijación vuelve a ejecutar sus casos cada día, para que un arreglo no se deshaga sin que nadie lo note.',
@@ -425,6 +441,7 @@
 				seo: 'Bases du référencement',
 				geo: 'Réponses d’IA',
 				perf: 'Vitesse de page',
+				forms: 'Formulaires et mise en page',
 				regression: 'Régression d’un correctif',
 			},
 			verdict: {
@@ -501,6 +518,10 @@
 				'La vitesse de {host} reste dans son budget',
 				'Cette analyse a trouvé des signes de page lente : Core Web Vitals, l’ordre du head ou la note carbone. Le cas les revérifie dans un navigateur et fera échouer le build si l’un se dégrade. Son script n’est pas encore dans le téléchargement.',
 			],
+			forms: [
+				'Les formulaires et la mise en page de {host} restent utilisables',
+				'Cette analyse a trouvé des problèmes de formulaire sur la page d’accueil, comme des champs sans étiquette, des formulaires sans moyen d’envoi, de mauvais types de saisie ou des largeurs fixes qui débordent d’un mobile. Le cas revérifie les clés signalées dans un navigateur et fera échouer le build si l’un revient. Son script n’est pas encore dans le téléchargement.',
+			],
 			fixTitle: 'Corrigé par votre forfait : que ça le reste',
 			fixIntro:
 				'La nouvelle analyse a marqué ces constats comme corrigés. Chaque épingle relance ses cas chaque jour, pour qu’un correctif ne se défasse pas en silence.',
@@ -540,6 +561,7 @@
 				seo: 'Basi della ricerca',
 				geo: 'Risposte dell’IA',
 				perf: 'Velocità della pagina',
+				forms: 'Moduli e layout',
 				regression: 'Regressione di una correzione',
 			},
 			verdict: {
@@ -616,6 +638,10 @@
 				'La velocità di {host} resta nel limite',
 				'Questa revisione ha trovato segnali di pagina lenta: Core Web Vitals, l’ordine dell’head o la valutazione del carbonio. Il caso li ricontrolla in un browser e farà fallire la build se uno peggiora. Il suo script non è ancora nel download.',
 			],
+			forms: [
+				'Moduli e layout su {host} restano utilizzabili',
+				'Questa revisione ha trovato problemi di modulo nella home page, come campi senza etichetta, moduli senza percorso di invio, tipi di input sbagliati o larghezze fisse che traboccano da un telefono. Il caso ricontrolla le chiavi indicate in un browser e farà fallire la build se uno ritorna. Il suo script non è ancora nel download.',
+			],
 			fixTitle: 'Corretto con il tuo pacchetto: che resti corretto',
 			fixIntro:
 				'La nuova revisione ha segnato questi rilievi come corretti. Ogni blocco riesegue i suoi casi ogni giorno, così una correzione non si annulla in silenzio.',
@@ -655,6 +681,7 @@
 				seo: 'Básicos de busca',
 				geo: 'Respostas de IA',
 				perf: 'Velocidade da página',
+				forms: 'Formulários e layout',
 				regression: 'Regressão de uma correção',
 			},
 			verdict: {
@@ -730,6 +757,10 @@
 			perf: [
 				'A velocidade de {host} continua dentro do limite',
 				'Esta revisão encontrou sinais de página lenta: Core Web Vitals, a ordem do head ou a nota de carbono. O caso os verifica de novo em um navegador e fará o build falhar se algum piorar. O script dele ainda não está no download.',
+			],
+			forms: [
+				'Formulários e layout de {host} continuam utilizáveis',
+				'Esta revisão encontrou problemas de formulário na página inicial, como campos sem rótulo, formulários sem caminho de envio, tipos de entrada errados ou larguras fixas que estouram em um celular. O caso verifica de novo as chaves indicadas em um navegador e fará o build falhar se uma voltar. O script dele ainda não está no download.',
 			],
 			fixTitle: 'Corrigido pelo seu pacote: que continue corrigido',
 			fixIntro:
@@ -966,7 +997,7 @@
 				'</p>'
 			);
 		}
-		if (['exposed', 'a11y', 'seo', 'geo', 'perf'].indexOf(item.kind) !== -1 && (data.paths || []).length) {
+		if (['exposed', 'a11y', 'seo', 'geo', 'perf', 'forms'].indexOf(item.kind) !== -1 && (data.paths || []).length) {
 			return '<p class="muted case-pages" translate="no">' + esc(data.paths.join(', ')) + '</p>';
 		}
 		if (item.kind === 'targeted' && (data.sources || []).length) {
