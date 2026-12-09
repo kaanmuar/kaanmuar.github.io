@@ -42,6 +42,7 @@ const consentProof = require('./qa-review-consent-proof');
 const contentGap = require('./url-review-content-gap');
 const seoLane = require('./url-review-seo');
 const seoGeoAggregate = require('./url-review-seo-geo-aggregate');
+const findingRank = require('./url-review-finding-rank');
 const { hostOf, blockedAnswer, botCheckSaid } = seoLane;
 const outcomes = require('./url-review-outcomes');
 const brain = require('./url-review-config');
@@ -154,6 +155,27 @@ function pathOf(value) {
 	} catch (error) {
 		return String(value || '');
 	}
+}
+
+/** Crawl rows for finding-rank pageValue (#4975, #4966). */
+function pageByPathFromCrawl(home, indexability, fullSitemap, origin) {
+	const startPath = (home && (home.path || pathOf(home.url))) || '/';
+	const out = {};
+	for (const row of indexability || []) {
+		const path = row.path;
+		if (!path) continue;
+		const abs = origin ? normal(origin + path) : path;
+		const inSitemap =
+			fullSitemap && fullSitemap.size ? fullSitemap.has(abs) || fullSitemap.has(normal(path)) : undefined;
+		out[path] = {
+			path,
+			depth: row.depth || 0,
+			isStart: path === startPath,
+			inSitemap,
+		};
+	}
+	if (!out[startPath]) out[startPath] = { path: startPath, depth: 0, isStart: true };
+	return out;
 }
 
 // The path alone when the address stays on the page's scheme, host, and port; otherwise the whole URL.
@@ -4166,8 +4188,34 @@ function analyze(input) {
 		})
 		.filter((row) => row.indexable);
 	const graphReport = pageGraph.findings(graphRows, add);
-	const actionable = findings.filter((item) => item.verdict === 'fail' || item.verdict === 'risk');
-	actionable.forEach((item) => {
+	const actionableCandidates = findings.filter((item) => item.verdict === 'fail' || item.verdict === 'risk');
+	const nonCyber = [];
+	const cyber = [];
+	for (const item of actionableCandidates) {
+		if (findingRank.isNonCyberLane(item.area)) nonCyber.push(item);
+		else cyber.push(item);
+	}
+	const rankContext = { pageByPath: pageByPathFromCrawl(home, indexability, fullSitemap, origin) };
+	const rankedNonCyber = findingRank.rank(nonCyber, rankContext);
+	const nonCyberOrdered = [];
+	const nonCyberPool = nonCyber.slice();
+	for (const copy of rankedNonCyber) {
+		const idx = nonCyberPool.findIndex(
+			(item) =>
+				item.key === copy.key &&
+				item.area === copy.area &&
+				item.verdict === copy.verdict &&
+				item.severity === copy.severity
+		);
+		if (idx < 0) continue;
+		const orig = nonCyberPool.splice(idx, 1)[0];
+		orig.gateBand = copy.gateBand;
+		orig.pageValue = copy.pageValue;
+		orig.impactScore = copy.impactScore;
+		orig.priority = copy.impactScore;
+		nonCyberOrdered.push(orig);
+	}
+	cyber.forEach((item) => {
 		const reach = 1 + Math.log2((item.count || item.pages.length || 1) + 1) * 0.3;
 		item.priority =
 			Math.round(
@@ -4176,7 +4224,9 @@ function analyze(input) {
 					10
 			) / 10;
 	});
-	actionable.sort((a, b) => b.priority - a.priority || SEVERITY_RANK[b.severity] - SEVERITY_RANK[a.severity]);
+	cyber.sort((a, b) => b.priority - a.priority || SEVERITY_RANK[b.severity] - SEVERITY_RANK[a.severity]);
+	// Non-cyber first (impact×page value), then cyber (effort-weighted priority).
+	const actionable = nonCyberOrdered.concat(cyber);
 	actionable.forEach((item, index) => {
 		item.rank = index + 1;
 	});
@@ -4793,6 +4843,7 @@ function fixKit(ctx) {
 
 module.exports = {
 	analyze,
+	pageByPathFromCrawl,
 	scoreFindings,
 	parseRobotsFull,
 	robotsVerdict,
