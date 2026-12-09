@@ -1719,6 +1719,8 @@
       "media-wide.fix":
         "Usa CSS responsive (max-width: 100%) o larghezze intrinseche più piccole su immagini, video e incorporazioni.",
       "media-bundle.shots": " Screenshot del viewport nel bundle di acquisizione: {list}.",
+      "capture-bundle.dom": " Istantanea DOM nel bundle di acquisizione ({n} caratteri).",
+      "capture-bundle.privacy": " Cattura di rete nel bundle: {har} voci HAR, {cookies} cookie.",
       "pf-img.where": "{name} su {page}",
       "pf-img-size.title_one": "{n} immagine è più del doppio della dimensione mostrata",
       "pf-img-size.title_other": "{n} immagini sono più del doppio della dimensione mostrata",

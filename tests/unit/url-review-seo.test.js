@@ -22,6 +22,25 @@ function page(path, fields) {
 	return { path, url: 'https://acme.test' + path, inspect };
 }
 
+test('metaFindings appends capture bundle DOM note when the SEO lane is ready', () => {
+	const findings = collect(
+		[page('/', { title: '', description: 'Welcome.', seo: { canonicalAbs: 'https://acme.test/' } })],
+		{
+			captureBundle: {
+				ok: true,
+				lanes: { seo: { ready: true, parts: ['dom'], missing: [] } },
+				counts: { domHtmlChars: 1200 },
+			},
+		}
+	);
+	const row = findings.find((f) => f.key === 'seo-title-missing' && f.verdict === 'fail');
+	assert.ok(row);
+	const { english } = require('../../functions/url-review-findings-en');
+	const evidence = english(row.evidence);
+	assert.match(evidence, /capture bundle/i);
+	assert.match(evidence, /1200/);
+});
+
 test('metaFindings flags missing titles and descriptions', () => {
 	const findings = collect([
 		page('/', { title: '', description: '' }),

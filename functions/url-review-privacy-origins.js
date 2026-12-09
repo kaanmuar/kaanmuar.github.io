@@ -8,8 +8,9 @@
      count, sites, capped, hosts: [{ host, scripts, frames, cookies, storage }]
    }
    findings(origins, add, opts) raises an-origins / an-origins-cookies / an-origins-storage from that summary. */
-const { say, some } = require('./url-review-findings-en');
+const { say, some, english } = require('./url-review-findings-en');
 const { registrable } = require('./url-review-suffix');
+const captureLane = require('./url-review-capture-lane-extract');
 
 const ORIGINS_CAP = 20;
 const HOST = /^[a-z0-9.-]{1,253}$/;
@@ -81,6 +82,13 @@ function findings(origins, add, opts) {
 	const options = opts || {};
 	const banner = options.banner || say('an.banner.none');
 	const emitted = [];
+	let bundleNote = captureLane.evidenceSuffix(options.captureBundle, 'privacy');
+	const withBundle = (text) => {
+		if (!bundleNote) return text;
+		const suffix = bundleNote;
+		bundleNote = '';
+		return english(text) + suffix;
+	};
 	const sitesLabel = say(report.sites === 1 ? 'an-origins.sites_one' : 'an-origins.sites_other', {
 		n: report.sites,
 	});
@@ -92,7 +100,7 @@ function findings(origins, add, opts) {
 			report.count >= ORIGINS_RISK_AT * 2 ? 'medium' : 'low',
 			'an-origins',
 			say('an-origins.title', { n: report.count }),
-			say('an-origins.evidence', { n: report.count, sites: sitesLabel, list: hostList(hosts) }),
+			withBundle(say('an-origins.evidence', { n: report.count, sites: sitesLabel, list: hostList(hosts) })),
 			say('an-origins.fix'),
 			{
 				effort: 'hours',

@@ -113,6 +113,29 @@ test('third-party frame storage is counted per host', () => {
 	assert.equal(out.hosts[0].storage, 2);
 });
 
+test('findings appends capture bundle privacy note when the lane is ready', () => {
+	const many = [];
+	for (let i = 0; i < origins.ORIGINS_RISK_AT; i += 1) {
+		many.push({ host: 't' + i + '.example', scripts: 1, frames: 0, cookies: 0 });
+	}
+	let evidence = '';
+	origins.findings(
+		{ count: many.length, sites: many.length, hosts: many },
+		(layer, verdict, severity, key, title, ev) => {
+			if (key === 'an-origins') evidence = ev;
+		},
+		{
+			captureBundle: {
+				ok: true,
+				lanes: { privacy: { ready: true, parts: ['har', 'storage'], missing: [] } },
+				counts: { harEntries: 12, cookies: 3 },
+			},
+		}
+	);
+	assert.match(english(evidence), /HAR entries/);
+	assert.match(english(evidence), /12/);
+});
+
 test('findings: few hosts pass; many hosts and multi cookie hosts risk (#4932)', () => {
 	const rows = [];
 	origins.findings(
