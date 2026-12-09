@@ -4,7 +4,12 @@
    Full generators for keys stable on main; CMS stubs + track hooks for wave-4 / open PR slices. */
 
 /** Keys with desk-ready surgical packs today (same as former wire SEO slice). */
-const DEFAULT_NONCYBER_KEYS = ['geo-llms', 'seo-title-missing'];
+const DEFAULT_NONCYBER_KEYS = [
+	'geo-llms',
+	'seo-title-missing',
+	'seo-description-missing',
+	'seo-canonical-missing',
+];
 
 /**
  * Deferred tracks — wire `buildPack` when origins/forms/media/seo waves land.
@@ -107,27 +112,51 @@ function packForGeoLlms(finding, ctx) {
 	};
 }
 
-function packForTitleMissing(finding, ctx) {
+function packForSeoPages(finding, ctx, opts) {
 	const pages = Array.isArray(finding.pages) ? finding.pages.filter(Boolean) : [];
 	if (!pages.length) return null;
+	const key = opts.key;
 	const items = pages
 		.slice(0, 40)
 		.map((path) => '<li><code>' + escapeHtml(path) + '</code></li>')
 		.join('');
-	const bodyHtml =
-		'<p>These indexable pages had no &lt;title&gt; in the crawl:</p><ul>' +
-		items +
-		'</ul><p>Give each page a unique title aligned with its H1 or main heading.</p>';
 	return {
 		kind: 'cms',
-		findingId: packFindingId(finding) || 'seo-title-missing',
-		title: 'Add missing page titles',
-		bodyHtml,
+		findingId: packFindingId(finding) || key,
+		title: opts.title,
+		bodyHtml: '<p>' + opts.intro + '</p><ul>' + items + '</ul><p>' + opts.outro + '</p>',
 		host: ctx.host,
 		reportId: ctx.reportId,
 		url: ctx.origin,
-		note: 'Queued from review finding seo-title-missing (#4391).',
+		note: 'Queued from review finding ' + key + ' (#4905).',
 	};
+}
+
+function packForTitleMissing(finding, ctx) {
+	return packForSeoPages(finding, ctx, {
+		key: 'seo-title-missing',
+		title: 'Add missing page titles',
+		intro: 'These indexable pages had no &lt;title&gt; in the crawl:',
+		outro: 'Give each page a unique title aligned with its H1 or main heading.',
+	});
+}
+
+function packForDescriptionMissing(finding, ctx) {
+	return packForSeoPages(finding, ctx, {
+		key: 'seo-description-missing',
+		title: 'Add missing meta descriptions',
+		intro: 'These pages had no meta description in the crawl:',
+		outro: 'Write a unique description for each page that matches the content.',
+	});
+}
+
+function packForCanonicalMissing(finding, ctx) {
+	return packForSeoPages(finding, ctx, {
+		key: 'seo-canonical-missing',
+		title: 'Add canonical URLs',
+		intro: 'These indexable pages had no absolute canonical in the crawl:',
+		outro: 'Point each page at its preferred absolute URL with a rel=canonical link.',
+	});
 }
 
 /** CMS stub so desk can queue intent before a full git/CMS generator lands. */
@@ -160,6 +189,8 @@ function packDeferredStub(key, finding, ctx) {
 const IMPLEMENTED_PACK_BUILDERS = {
 	'geo-llms': packForGeoLlms,
 	'seo-title-missing': packForTitleMissing,
+	'seo-description-missing': packForDescriptionMissing,
+	'seo-canonical-missing': packForCanonicalMissing,
 };
 
 const PACK_BUILDERS = Object.assign({}, IMPLEMENTED_PACK_BUILDERS);

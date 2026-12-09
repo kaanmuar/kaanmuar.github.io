@@ -14,7 +14,12 @@ function load(name) {
 }
 
 test('DEFAULT_NONCYBER_KEYS matches wire default SEO enqueue slice', () => {
-	assert.deepEqual(noncyber.DEFAULT_NONCYBER_KEYS, ['geo-llms', 'seo-title-missing']);
+	assert.deepEqual(noncyber.DEFAULT_NONCYBER_KEYS, [
+		'geo-llms',
+		'seo-title-missing',
+		'seo-description-missing',
+		'seo-canonical-missing',
+	]);
 	assert.deepEqual(wire.DEFAULT_SEO_KEYS, noncyber.DEFAULT_NONCYBER_KEYS);
 });
 
