@@ -316,7 +316,7 @@ test.describe('A first review from the hero (#2756)', () => {
 		await expect(page.locator('#sign-in-done')).toBeVisible();
 		await page.locator('#url').fill('example.com');
 		await page.locator('#name').fill('Ana');
-		await page.locator('#reasons input[type="radio"]').first().check();
+		await page.locator('select[name="reasonCode"]').selectOption({ index: 1 });
 		await expect(page.locator('#review-needs')).toBeHidden();
 	});
 
@@ -417,7 +417,7 @@ test.describe('The You step (#2769)', () => {
 		await expect(page.locator('#sign-in-done')).toBeVisible();
 		await page.locator('#url').fill('carlosandmunoz.com');
 		await page.locator('#name').fill('Ana');
-		await page.locator('#reasons input[value="own"]').check();
+		await page.locator('select[name="reasonCode"]').selectOption('own');
 		const you = page.locator('#req-you');
 		await expect(page.locator('#own-note')).toBeVisible();
 		await expect(you).toHaveClass(/\bdone\b/);
@@ -430,7 +430,7 @@ test.describe('The You step (#2769)', () => {
 		await expect(you.locator('.tg-count')).not.toHaveText('✓');
 		await expect(page.locator('#review-needs button[data-step="you"]')).toBeVisible();
 
-		await page.locator('#reasons input[value="redesign"]').check();
+		await page.locator('select[name="reasonCode"]').selectOption('redesign');
 		await expect(page.locator('#email-error')).toBeEmpty();
 		await expect(page.locator('#own-note')).toBeHidden();
 		await expect(you).toHaveClass(/\bdone\b/);
@@ -447,7 +447,7 @@ test.describe('The You step (#2769)', () => {
 		await expect(page.locator('#sign-in-done')).toBeVisible();
 		await page.locator('#url').fill('carlosandmunoz.com');
 		await page.locator('#name').fill('Ana');
-		await page.locator('#reasons input[value="own"]').check();
+		await page.locator('select[name="reasonCode"]').selectOption('own');
 		await softThenPaidUnlock(page, expect);
 		await expect(page.locator('#email-error')).not.toBeEmpty();
 		await page.locator('#url').fill('example.com');
@@ -464,7 +464,7 @@ test.describe('The You step (#2769)', () => {
 		await expect(page.locator('#sign-in-done')).toBeVisible();
 		await page.locator('#url').fill('carlosandmunoz.com');
 		await page.locator('#name').fill('Ana');
-		await page.locator('#reasons input[value="own"]').check();
+		await page.locator('select[name="reasonCode"]').selectOption('own');
 		await softThenPaidUnlock(page, expect);
 		await expect(page.locator('#email-error')).toHaveText(
 			'Usa un correo del mismo dominio que el sitio. Eso muestra que el buzón está en ese host. No prueba la propiedad legal.'
