@@ -97,6 +97,14 @@ function worst(list) {
 		)[0];
 }
 
+/** Best actionable rank among the findings in one case (#4985, #4978). */
+function bestRank(opened) {
+	const ranks = (opened || [])
+		.map((f) => f.rank)
+		.filter((r) => Number.isFinite(r) && r > 0);
+	return ranks.length ? Math.min(...ranks) : null;
+}
+
 function kindOf(key) {
 	const k = String(key || '');
 	if (k === 'sec-threatlists' || k === 'sec-safebrowsing') return 'lists';
@@ -374,6 +382,7 @@ function build(findings, extras, ctx) {
 		else if (kind === 'privacy') data = privacyData(opts.browser, opened);
 		else data = a11yData(opts.browser, opened);
 		const top = worst(opened);
+		const rank = bestRank(opened);
 		cases.push(
 			Object.assign(
 				{
@@ -386,6 +395,7 @@ function build(findings, extras, ctx) {
 					tools: KIND_TOOLS[kind].slice(),
 					data,
 				},
+				rank != null ? { rank } : {},
 				kind === 'exposed' ? { owners: true } : {}
 			)
 		);

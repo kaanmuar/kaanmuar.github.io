@@ -525,8 +525,13 @@ test('seo, geo, perf and media cases render with their own label and words in ev
 		});
 		assert.ok(watch.html(built, { lang: 'en', paid: true }).indexOf('/about') !== -1, 'pages show to a paid report');
 		assert.ok(watch.html(built, { lang: 'en', paid: false }).indexOf('/about') === -1, 'and not to an unpaid one');
-		// No scripts yet: the kinds add no files to the download.
-		assert.deepEqual(watch.files(built), []);
+		// Perf ships playwright/qa-lab-perf.spec.js; seo, geo and media still add no other scripts (#4968).
+		assert.deepEqual(
+			watch.files(built)
+				.map((file) => file.path)
+				.sort(),
+			['.github/workflows/qa-lab-watch.yml', 'README.md', 'playwright/qa-lab-perf.spec.js'].sort()
+		);
 	});
 
 	test('counts read as words, one or many, in every language', () => {
@@ -568,6 +573,27 @@ test('seo, geo, perf and media cases render with their own label and words in ev
 	test('a report without watch facts renders nothing', () => {
 		assert.equal(watch.html({ host: HOST, cases: [] }, { lang: 'en', paid: true }), '');
 		assert.deepEqual(watch.files({ host: HOST, cases: [] }), []);
+	});
+
+	test('watch cases carry best finding rank and LINE_KIND face chips with lane filter (#4985)', () => {
+		const findings = [
+			finding('seo-title-missing', 'fail', { area: 'SEO', pages: ['/'], rank: 2 }),
+			finding('geo-llms', 'risk', { area: 'GEO', rank: 5 }),
+			finding('perf-carbon', 'risk', { area: 'Performance', rank: 3 }),
+		];
+		const built = report(watchCases.build(findings, EXTRAS, CTX));
+		const seoCase = built.watch.cases.find((item) => item.kind === 'seo');
+		assert.equal(seoCase.rank, 2);
+		const markup = watch.html(built, { lang: 'en', paid: true });
+		assert.match(markup, /watch-lane-filters/);
+		assert.match(markup, /data-watch-lane="seo"/);
+		assert.match(markup, /watch-kind-chip/);
+		assert.match(markup, /assets\/faces\/line\/seo\.svg/);
+		assert.match(markup, /watch-rank-chip[^>]*>#2</);
+		assert.match(markup, /data-rank="2"/);
+		Object.values(watch.WATCH_LINE_FACE).forEach((id) =>
+			assert.ok(fs.existsSync(path.join(__dirname, '../../assets/faces/line', id + '.svg')), id)
+		);
 	});
 });
 

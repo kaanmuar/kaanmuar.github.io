@@ -24,6 +24,20 @@
 		Playwright: 'playwright.svg',
 	};
 	const LOGO_VERSION = '20261110';
+	const FACE_V = '20261119';
+	// Watch case kind → line-light face id (js/qa-review.js LINE_KIND values; #4971, #4985).
+	const WATCH_LINE_FACE = {
+		lookalike: 'lookalike',
+		exposed: 'exposed',
+		hacked: 'hack',
+		blocklist: 'spam',
+		seo: 'seo',
+		geo: 'geo',
+		perf: 'perf',
+		forms: 'forms',
+		privacy: 'privacy',
+		media: 'media',
+	};
 	const KINDS = [
 		'lists',
 		'linked',
@@ -96,6 +110,9 @@
 			},
 			verdict: { fail: 'fails', risk: 'at risk', person: 'needs a person', pass: 'passes', gone: 'no longer flagged' },
 			owners: 'Owners only',
+			filterAll: 'All lanes',
+			filterLanesAria: 'Filter watch cases by lane',
+			rankChip: 'Action rank #{n}',
 			lists: [
 				'Off {lists} after the cleanup',
 				'This review found {host} on a phishing or malware list. Clean the site, then ask each list for a review at its link. The case fails while any list still names the site.',
@@ -226,6 +243,9 @@
 				gone: 'nicht mehr gemeldet',
 			},
 			owners: 'Nur für Inhaber',
+			filterAll: 'Alle Bereiche',
+			filterLanesAria: 'Watch-Fälle nach Bereich filtern',
+			rankChip: 'Maßnahmen-Rang #{n}',
 			lists: [
 				'Nach der Bereinigung nicht mehr auf {lists}',
 				'Diese Prüfung hat {host} auf einer Phishing- oder Malware-Liste gefunden. Bereinigen Sie die Website und beantragen Sie dann bei jeder Liste über ihren Link eine Überprüfung. Der Fall schlägt fehl, solange eine Liste die Website noch nennt.',
@@ -356,6 +376,9 @@
 				gone: 'ya no aparece',
 			},
 			owners: 'Solo propietarios',
+			filterAll: 'Todos los carriles',
+			filterLanesAria: 'Filtrar casos de vigilancia por carril',
+			rankChip: 'Prioridad #{n}',
 			lists: [
 				'Fuera de {lists} tras la limpieza',
 				'Esta revisión encontró {host} en una lista de phishing o malware. Limpia el sitio y luego pide a cada lista una revisión en su enlace. El caso falla mientras alguna lista siga nombrando el sitio.',
@@ -486,6 +509,9 @@
 				gone: 'n’est plus signalé',
 			},
 			owners: 'Propriétaires uniquement',
+			filterAll: 'Tous les volets',
+			filterLanesAria: 'Filtrer les cas de surveillance par volet',
+			rankChip: 'Priorité #{n}',
 			lists: [
 				'Retiré de {lists} après le nettoyage',
 				'Cette analyse a trouvé {host} sur une liste de phishing ou de malware. Nettoyez le site, puis demandez à chaque liste un réexamen via son lien. Le cas échoue tant qu’une liste nomme encore le site.',
@@ -616,6 +642,9 @@
 				gone: 'non più segnalato',
 			},
 			owners: 'Solo proprietari',
+			filterAll: 'Tutte le linee',
+			filterLanesAria: 'Filtra i casi watch per linea',
+			rankChip: 'Priorità #{n}',
 			lists: [
 				'Fuori da {lists} dopo la pulizia',
 				'Questa revisione ha trovato {host} in una lista di phishing o malware. Pulisci il sito, poi chiedi a ogni lista una revisione dal suo link. Il caso fallisce finché una lista nomina ancora il sito.',
@@ -746,6 +775,9 @@
 				gone: 'não aparece mais',
 			},
 			owners: 'Só proprietários',
+			filterAll: 'Todas as faixas',
+			filterLanesAria: 'Filtrar casos de watch por faixa',
+			rankChip: 'Prioridade #{n}',
 			lists: [
 				'Fora de {lists} após a limpeza',
 				'Esta revisão encontrou {host} em uma lista de phishing ou malware. Limpe o site e depois peça a cada lista uma revisão pelo link dela. O caso falha enquanto alguma lista ainda citar o site.',
@@ -1079,6 +1111,80 @@
 		return '';
 	}
 
+	function lineFace(id, size) {
+		return (
+			'<img class="face face-line" src="assets/faces/line/' +
+			esc(id) +
+			'.svg?v=' +
+			FACE_V +
+			'" alt="" width="' +
+			size +
+			'" height="' +
+			size +
+			'" loading="lazy" decoding="async">'
+		);
+	}
+
+	function rankByFindingId(report) {
+		const map = {};
+		const findings = (report && report.insights && report.insights.findings) || [];
+		findings.forEach((row) => {
+			if (row && row.id && Number.isFinite(row.rank) && row.rank > 0) map[row.id] = row.rank;
+		});
+		return map;
+	}
+
+	function caseRank(item, rankById) {
+		if (Number.isFinite(item.rank) && item.rank > 0) return item.rank;
+		const ids = item.findings || [];
+		const ranks = ids.map((id) => rankById[id]).filter((r) => Number.isFinite(r) && r > 0);
+		return ranks.length ? Math.min(...ranks) : null;
+	}
+
+	function kindChip(item, book) {
+		const face = WATCH_LINE_FACE[item.kind];
+		const label = book.kind[item.kind] || item.kind;
+		if (face) {
+			return '<span class="badge watch-kind-chip">' + lineFace(face, 16) + esc(label) + '</span>';
+		}
+		return '<span class="badge">' + esc(label) + '</span>';
+	}
+
+	function rankChip(rank, book) {
+		if (!Number.isFinite(rank) || rank <= 0) return '';
+		return (
+			'<span class="badge watch-rank-chip" title="' +
+			esc(fill(book.rankChip, { n: rank })) +
+			'">#' +
+			rank +
+			'</span>'
+		);
+	}
+
+	function laneFilters(cases, book) {
+		if (!cases || cases.length < 2) return '';
+		const kinds = cases
+			.map((item) => item.kind)
+			.filter((kind, index, list) => list.indexOf(kind) === index)
+			.sort((a, b) => KINDS.indexOf(a) - KINDS.indexOf(b));
+		if (kinds.length < 2) return '';
+		const button = (lane, label, face) =>
+			'<button type="button" class="watch-lane-chip" data-watch-lane="' +
+			esc(lane) +
+			'" aria-pressed="false">' +
+			(face ? lineFace(face, 14) : '') +
+			esc(label) +
+			'</button>';
+		return (
+			'<div class="watch-lane-filters filters" role="group" aria-label="' +
+			esc(book.filterLanesAria) +
+			'">' +
+			button('all', book.filterAll, '') +
+			kinds.map((kind) => button(kind, book.kind[kind] || kind, WATCH_LINE_FACE[kind] || '')).join('') +
+			'</div>'
+		);
+	}
+
 	function badge(verdict, book) {
 		return (
 			'<span class="tag watch-verdict watch-' + esc(verdict) + '">' + esc(book.verdict[verdict] || verdict) + '</span>'
@@ -1097,6 +1203,7 @@
 		const open = !!opts.paid && !(report && report.preview);
 		const fade = typeof opts.fade === 'function' ? opts.fade : esc;
 		const line = typeof opts.line === 'function' ? opts.line : (msg, fallback) => fallback;
+		const rankById = rankByFindingId(report);
 		const used = new Set();
 		watch.cases.forEach((item) => (item.tools || []).forEach((tool) => used.add(tool)));
 		watch.regressions.forEach((item) => (item.tools || []).forEach((tool) => used.add(tool)));
@@ -1120,16 +1227,20 @@
 		const cards = watch.cases
 			.map((item) => {
 				const said = words(item, watch, book);
+				const rank = caseRank(item, rankById);
 				return (
 					'<article class="case watch-case" data-kind="' +
 					esc(item.kind) +
-					'"><div><span class="id">' +
+					'"' +
+					(rank != null ? ' data-rank="' + rank + '"' : '') +
+					'><div class="watch-card-head"><span class="id">' +
 					esc(item.id) +
-					'</span> ' +
-					esc(book.kind[item.kind]) +
+					'</span><span class="watch-card-chips">' +
+					kindChip(item, book) +
+					rankChip(rank, book) +
 					badge(item.verdict, book) +
 					(item.owners ? '<span class="tag watch-owners">' + esc(book.owners) + '</span>' : '') +
-					'</div><strong>' +
+					'</span></div><strong>' +
 					fade(said.title) +
 					'</strong><p class="muted">' +
 					fade(said.why) +
@@ -1192,6 +1303,7 @@
 			'</p><div class="watch-tools">' +
 			groups +
 			'</div>' +
+			laneFilters(watch.cases, book) +
 			cards +
 			pins +
 			'<div class="watch-foot">' +
@@ -2163,7 +2275,7 @@
 		return out;
 	}
 
-	const api = { html, files, words, bookFor, TOOL_GROUPS, LOGOS, COPY, KINDS, ZAP_RULES };
+	const api = { html, files, words, bookFor, TOOL_GROUPS, LOGOS, COPY, KINDS, ZAP_RULES, WATCH_LINE_FACE };
 	if (typeof module === 'object' && module.exports) module.exports = api;
 	else root.QAReviewWatch = api;
 })(typeof window !== 'undefined' ? window : globalThis);
