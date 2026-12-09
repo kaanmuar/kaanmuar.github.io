@@ -890,6 +890,10 @@
       "sec-securitytxt-quality.issue.plainHttpContact": "una riga Contact usa http non cifrato (\"{detail}\")",
       "sec-securitytxt-quality.issue.canonicalMismatch": "la riga Canonical (\"{detail}\") non corrisponde all'indirizzo da cui il file viene servito",
       "sec-securitytxt-quality.issue.wrongType": "il file viene servito come {detail} invece di text/plain",
+      "sec-securitytxt-quality.issue.badEncryption": "la riga Encryption (\"{detail}\") non è un link a una chiave; usa un indirizzo https:, dns: o openpgp4fpr:",
+      "sec-securitytxt-quality.issue.plainHttpLink": "una riga di link usa http non cifrato (\"{detail}\")",
+      "sec-securitytxt-quality.issue.multipleLanguages": "ci sono {detail} righe Preferred-Languages, ma ne è ammessa una sola",
+      "sec-securitytxt-quality.issue.badLanguages": "la riga Preferred-Languages (\"{detail}\") non è un elenco di codici lingua separati da virgole, come en, es",
       "sec-securitytxt-quality.fix": "Correggi le righe indicate. Il kit di correzioni contiene una bozza con Contact, Expires e Canonical.",
 
       "sec-spf.missing.title": "Il dominio riceve posta ma non pubblica un record SPF",
