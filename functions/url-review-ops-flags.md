@@ -1,0 +1,70 @@
+# URL review ops flags (#4894)
+
+Plain env vars on the **`reviewUrl`** function (`functions/.env`, listed in `functions/.env.example`). They are **not** Secret Manager secrets. Firebase loads `functions/.env` on deploy; remove any name in `functions/secrets.js` `ALL` from `.env` first, or deploy refuses the duplicate.
+
+Rollback for either flag: delete the line, set `0`, or any non-truthy value (`enabled()` treats only `1` / `true` / `yes` / `on` as on), then redeploy `reviewUrl`.
+
+---
+
+## `URL_REVIEW_FIX_DIFF_ENQUEUE`
+
+**Where read:** `url-review-fix-diff-wire.js` (`ENV_KEY`, `enabled`, `wireEligible`).
+
+**Where wired:** After a review is saved, `functions/index.js` → `saveReviewThreats()` → `fixDiffWire.enqueueFromRecord()` (Firestore desk queue `url_review_fix_diff_packs`).
+
+**Preconditions (all required):**
+
+| Gate | Detail |
+|------|--------|
+| Opt-in | `URL_REVIEW_FIX_DIFF_ENQUEUE=1` or `hooks.fixDiffEnqueue.enabled` (env `0` wins over hooks) |
+| Run type | Full crawl only — not `passive`, not `softPreview` |
+| Staging | Staging reviews are skipped (`url-review-staging-gate`) |
+| Status | `record.status === 'complete'` with a saved report |
+| Findings | Open (`fail` / `risk`) keys in the default or hook list: `geo-llms`, `seo-title-missing`, `sec-hsts`, `sec-dmarc` |
+
+**Safety:** Builds git/CMS **preview** packs for the operator desk only. Approve/Reject is manual; nothing is merged, published, or mailed automatically (`url-review-fix-diff-desk.js`).
+
+**Observability:** Review log line from `fixDiffWire.logLine` (e.g. “Fix-diff desk: queued N pack(s)…” or “skipped (opt-in off)”).
+
+---
+
+## `URL_REVIEW_INDEXNOW_CONTENT_GAP`
+
+**Where read:** `url-review-indexnow-content-gap.js`; wire in `url-review-indexnow-content-gap-wire.js`.
+
+**Where wired:** End of a successful full crawl in `url-review-core.js` → `indexnowContentGapWire.attachAfterReview()` (after the main customer IndexNow wire). Result may appear on `report.extras.indexnowContentGap`.
+
+**Preconditions (all required):**
+
+| Gate | Detail |
+|------|--------|
+| Opt-in | `URL_REVIEW_INDEXNOW_CONTENT_GAP=1` or hook `indexNowContentGap` / `indexNow` with `enabled: true` |
+| Owner proof | `report.ownerProof.kind` (or ctx proof) — **no ping without verified owner** |
+| Customer key | IndexNow key on the review run (`controls.indexNowKey` / hooks); key file verified at the site root (`url-review-indexnow-customer.verifyIndexNowKey`) |
+| Run type | Full crawl only — not `passive`, not `softPreview` |
+| URLs | Actionable content-gap paths (not `keep` rows); cap `URL_REVIEW_INDEXNOW_CONTENT_GAP_MAX` (default **10**) per review |
+
+**Rate / volume:** At most one IndexNow submit per completed review, bounded by the URL cap. Staging is excluded from IndexNow elsewhere (`url-review-staging-gate`). Site crawl pacing uses the separate egress cooldown (`url-review-egress-cooldown.js`), not this flag.
+
+**Safety:** External notify only (IndexNow ping). Does not change the customer site.
+
+**Observability:** Crawl notes from `gap.logFor` (e.g. “pinged N URLs” or “skipped (owner proof required)”).
+
+**Optional:** `URL_REVIEW_INDEXNOW_CONTENT_GAP_MAX=<n>` — raise/lower the per-review URL cap (default 10).
+
+---
+
+## Enable on production `reviewUrl`
+
+1. In **`functions/.env`** (gitignored), set:
+   ```bash
+   URL_REVIEW_FIX_DIFF_ENQUEUE=1
+   URL_REVIEW_INDEXNOW_CONTENT_GAP=1
+   ```
+2. Confirm `.env` has **no** lines whose names appear in `functions/secrets.js` `ALL` (move those to Secret Manager / `functions/.secret.local` for local runs).
+3. From a deploy tree that includes the updated `.env`:
+   ```bash
+   firebase deploy --only functions:reviewUrl --project carlosm-interactive-cv
+   ```
+
+Recommended defaults in **`functions/.env.example`** are `1` for both when operator desk enqueue and owner-verified content-gap IndexNow should be on in prod.
