@@ -1066,6 +1066,10 @@ const EN = {
 	'sec-securitytxt-quality.issue.canonicalMismatch':
 		'the Canonical line ("{detail}") does not match the address the file is served from',
 	'sec-securitytxt-quality.issue.wrongType': 'the file is served as {detail} instead of text/plain',
+	'sec-securitytxt-quality.issue.badEncryption': 'the Encryption line ("{detail}") is not a link to a key; use an https:, dns: or openpgp4fpr: address',
+	'sec-securitytxt-quality.issue.plainHttpLink': 'a link line uses unencrypted http ("{detail}")',
+	'sec-securitytxt-quality.issue.multipleLanguages': 'there are {detail} Preferred-Languages lines, and only one is allowed',
+	'sec-securitytxt-quality.issue.badLanguages': 'the Preferred-Languages line ("{detail}") is not a comma-separated list of language tags such as en, es',
 	'sec-securitytxt-quality.fix': 'Fix the lines above. The fix kit has a draft with Contact, Expires and Canonical.',
 
 	'sec-spf.missing.title': 'The domain receives mail but publishes no SPF record',

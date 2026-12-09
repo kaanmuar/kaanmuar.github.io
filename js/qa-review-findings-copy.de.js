@@ -890,6 +890,10 @@
       "sec-securitytxt-quality.issue.plainHttpContact": "eine Contact-Zeile nutzt unverschlüsseltes http („{detail}“)",
       "sec-securitytxt-quality.issue.canonicalMismatch": "die Zeile Canonical („{detail}“) passt nicht zur Adresse, unter der die Datei ausgeliefert wird",
       "sec-securitytxt-quality.issue.wrongType": "die Datei wird als {detail} statt als text/plain ausgeliefert",
+      "sec-securitytxt-quality.issue.badEncryption": "die Zeile Encryption („{detail}“) ist kein Link auf einen Schlüssel; nutzen Sie eine https:-, dns:- oder openpgp4fpr:-Adresse",
+      "sec-securitytxt-quality.issue.plainHttpLink": "eine Link-Zeile nutzt unverschlüsseltes http („{detail}“)",
+      "sec-securitytxt-quality.issue.multipleLanguages": "es gibt {detail} Zeilen Preferred-Languages, erlaubt ist nur eine",
+      "sec-securitytxt-quality.issue.badLanguages": "die Zeile Preferred-Languages („{detail}“) ist keine kommagetrennte Liste von Sprachcodes wie en, es",
       "sec-securitytxt-quality.fix": "Korrigieren Sie die genannten Zeilen. Das Fix-Kit enthält einen Entwurf mit Contact, Expires und Canonical.",
 
       "sec-spf.missing.title": "Die Domain empfängt E-Mails, veröffentlicht aber keinen SPF-Eintrag",

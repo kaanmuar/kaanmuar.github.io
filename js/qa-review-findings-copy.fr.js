@@ -890,6 +890,10 @@
       "sec-securitytxt-quality.issue.plainHttpContact": "une ligne Contact utilise http non chiffré (« {detail} »)",
       "sec-securitytxt-quality.issue.canonicalMismatch": "la ligne Canonical (« {detail} ») ne correspond pas à l’adresse qui sert le fichier",
       "sec-securitytxt-quality.issue.wrongType": "le fichier est servi en {detail} au lieu de text/plain",
+      "sec-securitytxt-quality.issue.badEncryption": "la ligne Encryption (« {detail} ») n’est pas un lien vers une clé ; utilisez une adresse https:, dns: ou openpgp4fpr:",
+      "sec-securitytxt-quality.issue.plainHttpLink": "une ligne de lien utilise http non chiffré (« {detail} »)",
+      "sec-securitytxt-quality.issue.multipleLanguages": "il y a {detail} lignes Preferred-Languages alors qu’une seule est permise",
+      "sec-securitytxt-quality.issue.badLanguages": "la ligne Preferred-Languages (« {detail} ») n’est pas une liste de codes de langue séparés par des virgules, comme en, es",
       "sec-securitytxt-quality.fix": "Corrigez les lignes indiquées. Le kit de correctifs contient un brouillon avec Contact, Expires et Canonical.",
 
       "sec-spf.missing.title": "Le domaine reçoit du courrier mais ne publie pas d’enregistrement SPF",
