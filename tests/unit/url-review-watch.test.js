@@ -498,7 +498,7 @@ test.describe('the watch subsection on the page', () => {
 			watch.html(built, { lang: 'en', paid: true }).indexOf('tags.example') !== -1,
 			'privacy hosts show to a paid report'
 		);
-		// Perf, SEO and forms ship Playwright specs; geo and privacy still add no other scripts (#4968, #4994, #5001).
+		// Perf, SEO, forms and GEO ship Playwright specs; privacy still adds no other scripts (#4968, #4994, #5001, #4999).
 		assert.deepEqual(
 			watch.files(built)
 				.map((file) => file.path)
@@ -507,6 +507,7 @@ test.describe('the watch subsection on the page', () => {
 				'.github/workflows/qa-lab-watch.yml',
 				'README.md',
 				'playwright/qa-lab-forms.spec.js',
+				'playwright/qa-lab-geo.spec.js',
 				'playwright/qa-lab-perf.spec.js',
 				'playwright/qa-lab-seo.spec.js',
 			].sort()
@@ -532,7 +533,7 @@ test.describe('the watch subsection on the page', () => {
 		});
 		assert.ok(watch.html(built, { lang: 'en', paid: true }).indexOf('/about') !== -1, 'pages show to a paid report');
 		assert.ok(watch.html(built, { lang: 'en', paid: false }).indexOf('/about') === -1, 'and not to an unpaid one');
-		// Perf, SEO and media ship Playwright specs; geo still add no other scripts (#4994, #5003).
+		// Perf, SEO, GEO and media ship Playwright specs (#4994, #4999, #5003).
 		assert.deepEqual(
 			watch.files(built)
 				.map((file) => file.path)
@@ -540,6 +541,7 @@ test.describe('the watch subsection on the page', () => {
 			[
 				'.github/workflows/qa-lab-watch.yml',
 				'README.md',
+				'playwright/qa-lab-geo.spec.js',
 				'playwright/qa-lab-media.spec.js',
 				'playwright/qa-lab-perf.spec.js',
 				'playwright/qa-lab-seo.spec.js',
@@ -725,6 +727,7 @@ test.describe('watch scripts', () => {
 			'playwright/qa-lab-seo.spec.js',
 			'playwright/qa-lab-perf.spec.js',
 			'playwright/qa-lab-forms.spec.js',
+			'playwright/qa-lab-geo.spec.js',
 			'playwright/qa-lab-media.spec.js',
 			'regressions/qa-lab-fixed.spec.ts',
 			'.github/workflows/qa-lab-watch.yml',
@@ -814,6 +817,14 @@ test.describe('watch scripts', () => {
 		assert.ok(byPath.get('README.md').indexOf('playwright/qa-lab-forms.spec.js') !== -1);
 		const flow = loadYaml(byPath.get('.github/workflows/qa-lab-watch.yml'));
 		assert.ok(JSON.stringify(flow.jobs.browser).indexOf('qa-lab-forms.spec.js') !== -1);
+	});
+	test('the geo watch spec covers llms.txt and answer crawlers from pageData keys (#4999)', () => {
+		const geo = byPath.get('playwright/qa-lab-geo.spec.js');
+		assert.ok(geo.indexOf('llms.txt body on ') !== -1);
+		assert.ok(geo.indexOf('answer bots blocked at /') !== -1);
+		assert.ok(byPath.get('README.md').indexOf('playwright/qa-lab-geo.spec.js') !== -1);
+		const flow = loadYaml(byPath.get('.github/workflows/qa-lab-watch.yml'));
+		assert.ok(JSON.stringify(flow.jobs.browser).indexOf('qa-lab-geo.spec.js') !== -1);
 	});
 
 	test('values a site could plant never reach a script', () => {
