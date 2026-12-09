@@ -20,12 +20,14 @@ test('SCOUTS and ask cadences are defined', () => {
 		'agency-prospect',
 		'live-reports',
 		'pages-weight',
+		'repo-clones',
 	]);
 	for (const scout of Learn.SCOUTS) assert.ok(Learn.ASK_EVERY_MS[scout] >= 86400000);
 	assert.equal(Learn.normalizeScout('field'), 'field-sweep');
 	assert.equal(Learn.normalizeScout('agency'), 'agency-prospect');
 	assert.equal(Learn.normalizeScout('promoters'), 'promoter');
 	assert.equal(Learn.normalizeScout('pages'), 'pages-weight');
+	assert.equal(Learn.normalizeScout('clones'), 'repo-clones');
 });
 
 test('tool learnFile asks about candidates with decision options (private)', () => {
@@ -217,6 +219,45 @@ test('pages-weight learns size, the no-rerun exception, and asks to offload the 
 			q.options.map((o) => o.id),
 			['offload', 'ticket', 'ignore', 'later']
 		);
+	} finally {
+		Learn.DIR = prev;
+	}
+});
+
+test('repo-clones learns Blindar hits without touching the tool scout (#4988)', () => {
+	const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'scout-learn-'));
+	const prev = Learn.DIR;
+	Learn.DIR = dir;
+	try {
+		const learned = Learn.learnFile(
+			'repo-clones',
+			{
+				forkCount: 2,
+				hitCount: 1,
+				alertCount: 1,
+				clones: [
+					{
+						score: 80,
+						reasons: ['fingerprint'],
+						repo: { full_name: 'evil/engine', html_url: 'https://github.com/evil/engine' },
+					},
+				],
+				blindar: true,
+			},
+			NOW
+		);
+		const slice = learned.slice;
+		assert.equal(slice.scout, 'repo-clones');
+		assert.match(slice.lessons[0], /2 fork/);
+		assert.ok(slice.exceptions.some((e) => e.id === 'repo-clones-human-gate'));
+		const q = slice.openQuestions.find((x) => String(x.id).startsWith('repo-clones:alert:'));
+		assert.ok(q);
+		assert.deepEqual(
+			q.options.map((o) => o.id),
+			['ticket', 'ignore', 'later']
+		);
+		assert.equal(fs.existsSync(path.join(dir, 'tool.json')), false);
+		assert.equal(fs.existsSync(path.join(dir, 'repo-clones.json')), true);
 	} finally {
 		Learn.DIR = prev;
 	}
