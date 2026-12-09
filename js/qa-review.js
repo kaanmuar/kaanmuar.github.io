@@ -5731,6 +5731,87 @@
 		);
 	}
 
+	function cannibalMapRows(ins) {
+		const map = (ins && ins.cannibalMap) || null;
+		if (!map) return { rows: [], total: 0 };
+		if (Array.isArray(map.rows) && map.rows.length) {
+			return { rows: map.rows.slice(0, 20), total: map.queries || map.rows.length };
+		}
+		const byQuery = map.byQuery || ((ins.seo && ins.seo.cannibalMap && ins.seo.cannibalMap.byQuery) || null);
+		if (!byQuery) return { rows: [], total: map.queries || 0 };
+		const keys = Object.keys(byQuery).slice(0, 20);
+		return {
+			rows: keys.map((query) => ({
+				query,
+				owner: byQuery[query].owner,
+				rivals: byQuery[query].rivals || [],
+			})),
+			total: map.queries || Object.keys(byQuery).length,
+		};
+	}
+
+	function gscInsightsPanel(ins) {
+		if (!hasGscInsights(ins)) return '';
+		const decay = (ins.findings || []).find((row) => row && row.key === 'seo-gsc-decay');
+		const cannibalFinding = (ins.findings || []).find((row) => row && row.key === 'seo-gsc-cannibal');
+		const cannibal = cannibalMapRows(ins);
+		const rows = cannibal.rows;
+		const more = cannibal.total > rows.length ? cannibal.total - rows.length : 0;
+		const decayState = !decay ? 'unknown' : decay.verdict === 'pass' ? 'pass' : decay.verdict === 'fail' ? 'fail' : 'risk';
+		let cannibalBody = '';
+		if (rows.length) {
+			cannibalBody =
+				'<table class="mini-table"><thead><tr><th>' +
+				esc(rc.t('thGscQuery')) +
+				'</th><th>' +
+				esc(rc.t('thGscOwner')) +
+				'</th><th>' +
+				esc(rc.t('thGscRivals')) +
+				'</th></tr></thead><tbody>' +
+				rows
+					.map(
+						(row) =>
+							'<tr><td class="notranslate" translate="no">' +
+							esc(row.query) +
+							'</td><td class="notranslate" translate="no">' +
+							esc(row.owner || '—') +
+							'</td><td class="notranslate" translate="no">' +
+							esc((row.rivals || []).join(', ') || '—') +
+							'</td></tr>'
+					)
+					.join('') +
+				'</tbody></table>' +
+				(more ? '<p class="meta-line">' + esc(rc.t('gscCannibalMore', { n: more })) + '</p>' : '') +
+				'<p class="muted" data-note>' +
+				esc(rc.t('gscCannibalNote')) +
+				'</p>';
+		} else {
+			cannibalBody = '<p class="muted">' + esc(rc.t('gscCannibalNone')) + '</p>';
+		}
+		return (
+			'<article class="card" data-part="gsc-insights" style="margin-top:12px"><h3>' +
+			esc(rc.t('gscPanelTitle')) +
+			'</h3>' +
+			(decay
+				? '<div class="checks-grid" style="margin-bottom:12px"><div class="check-tile ' +
+					decayState +
+					'"><b>' +
+					esc(rc.t('gscDecayHeading')) +
+					'</b>' +
+					esc(said(decay, 'title')) +
+					'</div></div>'
+				: '') +
+			'<h4 style="margin:0 0 8px;font-size:14px">' +
+			esc(rc.t('gscCannibalHeading')) +
+			'</h4>' +
+			cannibalBody +
+			(cannibalFinding && cannibalFinding.fix && cannibalFinding.verdict !== 'pass'
+				? '<p class="fix-line">' + esc(said(cannibalFinding, 'fix')) + '</p>'
+				: '') +
+			'</article>'
+		);
+	}
+
 	function paintGeo(ins, report) {
 		const geo = ins.geo || {};
 		const view = geo.aiView || {};
@@ -5990,7 +6071,8 @@
 			((seo.schemaTypes || []).length
 				? '<p class="meta-line">' + esc(rc.t('schemaTypes', { list: seo.schemaTypes.join(', ') })) + '</p>'
 				: '') +
-			'</article>';
+			'</article>' +
+			gscInsightsPanel(ins);
 	}
 
 	function paintGraph(ins) {
