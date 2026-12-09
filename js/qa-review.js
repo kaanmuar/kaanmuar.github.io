@@ -338,6 +338,7 @@
 		});
 		reasonBox.disabled = true;
 		syncSection();
+		syncStaging();
 		stopBtn.disabled = true;
 		reviewBtn.disabled = false;
 	}
@@ -532,6 +533,115 @@
 		document.getElementById('lang-picker').innerHTML = langSelect;
 	}
 
+	function stagingCaps() {
+		return window.QAReviewStagingIntake ? QAReviewStagingIntake.CAPS : { pages: 40, depth: 3 };
+	}
+
+	function paintStagingIntake() {
+		const mount = document.getElementById('staging-mount');
+		const copy = window.QAReviewReportCopy;
+		if (!mount || !copy || mount.dataset.built) return;
+		mount.dataset.built = '1';
+		const caps = stagingCaps();
+		const kindRow = (value, label) =>
+			'<label class="check"><input type="radio" name="stagingAuthKind" value="' +
+			value +
+			'"' +
+			(value === 'none' ? ' checked' : '') +
+			' disabled> ' +
+			esc(label) +
+			'</label>';
+		mount.innerHTML =
+			'<label class="check" id="staging-mode-row"><input id="staging-mode" name="stagingMode" type="checkbox" disabled> ' +
+			esc(copy.t('stagingMode')) +
+			'</label>' +
+			'<p class="scope-note muted" id="staging-mode-note" hidden>' +
+			esc(copy.t('stagingModeNote')) +
+			'</p>' +
+			'<div id="staging-panel" hidden>' +
+			'<p class="scope-note muted" id="staging-caps-note">' +
+			esc(copy.t('stagingCaps', { pages: caps.pages, depth: caps.depth })) +
+			'</p>' +
+			'<label class="check"><input id="staging-attest" name="stagingAttest" type="checkbox" disabled> ' +
+			esc(copy.t('stagingAttest')) +
+			'</label>' +
+			'<fieldset class="scope" id="staging-auth"><legend>' +
+			esc(copy.t('stagingAuthLegend')) +
+			'</legend>' +
+			kindRow('none', copy.t('stagingAuthNone')) +
+			kindRow('basic', copy.t('stagingAuthBasic')) +
+			kindRow('cf-access', copy.t('stagingAuthCf')) +
+			'<div class="staging-auth-fields" id="staging-basic-fields" hidden>' +
+			'<label for="staging-basic-user">' +
+			esc(copy.t('stagingBasicUser')) +
+			'</label><input id="staging-basic-user" name="stagingBasicUser" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" disabled>' +
+			'<label for="staging-basic-pass">' +
+			esc(copy.t('stagingBasicPass')) +
+			'</label><input id="staging-basic-pass" name="stagingBasicPass" type="password" autocomplete="off" disabled>' +
+			'</div>' +
+			'<div class="staging-auth-fields" id="staging-cf-fields" hidden>' +
+			'<label for="staging-cf-id">' +
+			esc(copy.t('stagingCfId')) +
+			'</label><input id="staging-cf-id" name="stagingCfId" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" disabled>' +
+			'<label for="staging-cf-secret">' +
+			esc(copy.t('stagingCfSecret')) +
+			'</label><input id="staging-cf-secret" name="stagingCfSecret" type="password" autocomplete="off" disabled>' +
+			'</div></fieldset>' +
+			'<p class="scope-note muted">' +
+			esc(copy.t('stagingSecretNote')) +
+			'</p>' +
+			'<p class="scope-note muted" id="staging-cyber-muted">' +
+			esc(copy.t('stagingCyberNote')) +
+			'</p>' +
+			'<p class="field-error" id="stagingAttest-error" data-field="stagingAttest"></p>' +
+			'<p class="field-error" id="stagingAuth-error" data-field="stagingAuth"></p>' +
+			'</div>';
+		mount.addEventListener('change', (event) => {
+			if (!event.target) return;
+			if (event.target.id === 'staging-mode' || event.target.name === 'stagingAuthKind') syncStaging();
+			if (event.target.id === 'staging-mode' && window.SiteAnalytics)
+				SiteAnalytics.trackEvent('qa_review_staging', 'URL Review', event.target.checked ? 'on' : 'off');
+		});
+		syncStaging();
+	}
+
+	function syncStaging() {
+		const mode = document.getElementById('staging-mode');
+		const panel = document.getElementById('staging-panel');
+		const modeNote = document.getElementById('staging-mode-note');
+		if (!mode || !panel) return;
+		const on = mode.checked === true;
+		panel.hidden = !on;
+		if (modeNote) modeNote.hidden = !on;
+		const cyber = document.getElementById('cyber-sources');
+		const cyberNote = document.getElementById('cyber-note');
+		const stagingCyber = document.getElementById('staging-cyber-muted');
+		if (cyber && on) {
+			cyber.checked = false;
+			cyber.disabled = true;
+		} else if (cyber && !on && signedIn()) cyber.disabled = false;
+		if (cyberNote) cyberNote.hidden = on;
+		if (stagingCyber) stagingCyber.hidden = !on;
+		if (on && window.QAReviewStagingIntake) {
+			const caps = QAReviewStagingIntake.CAPS;
+			const pages = reviewForm.querySelector('select[name="pages"]');
+			const depth = reviewForm.querySelector('select[name="depth"]');
+			const clamped = QAReviewStagingIntake.clampScope(selectedPages(), selectedDepth());
+			if (pages && Number(pages.value) > caps.pages) pages.value = String(clamped.pages);
+			if (depth && Number(depth.value) > caps.depth) depth.value = String(clamped.depth);
+		}
+		const kind = (reviewForm.querySelector('input[name="stagingAuthKind"]:checked') || { value: 'none' }).value;
+		const basic = document.getElementById('staging-basic-fields');
+		const cf = document.getElementById('staging-cf-fields');
+		if (basic) basic.hidden = kind !== 'basic' || !on;
+		if (cf) cf.hidden = kind !== 'cf-access' || !on;
+	}
+
+	function stagingIntakeBody() {
+		if (!window.QAReviewStagingIntake) return {};
+		return QAReviewStagingIntake.extras(QAReviewStagingIntake.read(document));
+	}
+
 	function selectedPages() {
 		const picked = reviewForm.querySelector('select[name="pages"]');
 		return picked ? Number(picked.value) : 20;
@@ -591,6 +701,8 @@
 			lang ? pageLangName(lang) : copy.t('scopeSite'),
 		];
 		if (document.getElementById('stay-section').checked) parts.push(copy.t('scopeSection'));
+		if (document.getElementById('staging-mode') && document.getElementById('staging-mode').checked)
+			parts.push(copy.t('scopeStaging'));
 		return parts.join(', ');
 	}
 
@@ -614,6 +726,7 @@
 
 	paintFrameworks();
 	paintScope();
+	paintStagingIntake();
 	paintReasons();
 	protectNames(document.body);
 	const termsAll = document.getElementById('terms-all');
@@ -1167,6 +1280,8 @@
 				clientUrl: 'client-url',
 				redesignUrl: 'redesign-url',
 				releaseLabel: 'release-label',
+				stagingAttest: 'staging-attest',
+				stagingAuth: 'staging-auth',
 			}[name] || name
 		);
 	}
@@ -1187,6 +1302,10 @@
 		}
 		if (name === 'reason') document.getElementById('reasons').classList.remove('invalid');
 		if (name === 'frameworks') document.getElementById('fw-picker').classList.remove('invalid');
+		if (name === 'stagingAttest' || name === 'stagingAuth') {
+			const panel = document.getElementById('staging-panel');
+			if (panel) panel.classList.remove('invalid');
+		}
 	}
 
 	function markFields(errors) {
@@ -1201,6 +1320,8 @@
 			'clientUrl',
 			'redesignUrl',
 			'releaseLabel',
+			'stagingAttest',
+			'stagingAuth',
 		].forEach(clearField);
 		(errors || []).forEach((item) => {
 			const error = document.getElementById(item.field + '-error');
@@ -1219,6 +1340,10 @@
 			}
 			if (item.field === 'reason') document.getElementById('reasons').classList.add('invalid');
 			if (item.field === 'frameworks') document.getElementById('fw-picker').classList.add('invalid');
+			if (item.field === 'stagingAttest' || item.field === 'stagingAuth') {
+				const panel = document.getElementById('staging-panel');
+				if (panel) panel.classList.add('invalid');
+			}
 			openStepOf(error);
 		});
 		paintSteps();
@@ -1263,6 +1388,8 @@
 		if (code === 'own' && ownMailMismatch(email, host)) errors.push({ field: 'email', message: say('ownMailDomain') });
 		if (!host || /\s/.test(host)) errors.push({ field: 'url', message: say('urlNeeded') });
 		if (!selectedFrameworks().length) errors.push({ field: 'frameworks', message: say('frameworksNeeded') });
+		if (window.QAReviewStagingIntake)
+			QAReviewStagingIntake.clientErrors(QAReviewStagingIntake.read(document), say).forEach((item) => errors.push(item));
 		return errors.map((item) => Object.assign(item, { local: true }));
 	}
 
@@ -7993,6 +8120,11 @@
 		const state = report.status === 'stopped' ? 'Stopped' : 'Complete';
 		const paid = !!payload.paid || !!payload.shared;
 		paintStagingMark(report);
+		const reportRoot = document.getElementById('report');
+		if (reportRoot) {
+			if (report.staging) reportRoot.dataset.staging = '1';
+			else delete reportRoot.dataset.staging;
+		}
 		paintVisuals(report, paid);
 		paintInsights(report, paid, fixed);
 		if (window.QAReviewPrediction) {
@@ -8367,7 +8499,6 @@
 				depth: compare ? compare.depth : selectedDepth(),
 				pageLang: selectedPageLang(),
 				section: document.getElementById('stay-section').checked === true,
-				targeted: (document.getElementById('cyber-sources') || { checked: true }).checked !== false,
 				deviceId: deviceId(),
 				runId: runId,
 				openedAt: openedAt,
@@ -8378,7 +8509,14 @@
 				unlisted: document.getElementById('no-publish').checked === true,
 				landing: window.QaConsent && QaConsent.landing ? QaConsent.landing() : null,
 				testKey: testKey(),
-			})
+			},
+				stagingIntakeBody(),
+				{
+					targeted:
+						stagingIntakeBody().staging === true
+							? false
+							: (document.getElementById('cyber-sources') || { checked: true }).checked !== false,
+				})
 		);
 	}
 
