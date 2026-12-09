@@ -242,6 +242,157 @@ function summarize(bundle) {
 	return { ok: validation.ok, lanes, counts, warnings };
 }
 
+const { toHar } = require('./url-review-har');
+
+const SHOT_META = Object.freeze([
+	['desktop', 'desktop.jpg', 640, 400],
+	['mobile', 'mobile.jpg', 390, 844],
+	['tablet', 'tablet.jpg', 384, 512],
+]);
+
+/** Map recorder console/page errors to bundle console rows. */
+function consoleRowsFromRecorder(rec) {
+	const samples = (rec && rec.state && rec.state.errors) || [];
+	return samples.map((text) => ({ type: 'error', text: String(text) }));
+}
+
+/** First-party cookies plus local/session key names from the start page (one evaluate). */
+async function storageFromPage(page, cookies) {
+	const storage = { cookies: Array.isArray(cookies) ? cookies : [], local: [], session: [] };
+	if (!page || typeof page.evaluate !== 'function') return storage;
+	try {
+		const rows = await page.evaluate(() => {
+			const read = (store) => {
+				const out = [];
+				try {
+					for (let i = 0; i < store.length && out.length < 50; i++) {
+						const key = store.key(i);
+						if (key) out.push({ key: String(key).slice(0, 80) });
+					}
+				} catch (error) {
+					/* cross-origin frame */
+				}
+				return out;
+			};
+			return { local: read(localStorage), session: read(sessionStorage) };
+		});
+		if (rows && Array.isArray(rows.local)) storage.local = rows.local;
+		if (rows && Array.isArray(rows.session)) storage.session = rows.session;
+	} catch (error) {
+		/* keep cookies only */
+	}
+	return storage;
+}
+
+function harFromWaterfall(waterfall, title) {
+	let entries = [];
+	if (waterfall && typeof waterfall.entries === 'function') entries = waterfall.entries();
+	else if (Array.isArray(waterfall)) entries = waterfall;
+	if (!entries.length) return null;
+	return toHar(entries, { title: title || '' });
+}
+
+function domFromBrowserStart(start) {
+	if (!start || !isPlainObject(start)) return null;
+	const html = start.html != null ? String(start.html) : '';
+	const url = start.finalUrl || start.url || '';
+	if (!html.length && !url) return null;
+	return { html, url: String(url) };
+}
+
+/** Metadata plus optional base64 JPEG payloads for zip packing. */
+function screenshotsFromShots(shots) {
+	if (!shots || !isPlainObject(shots)) return [];
+	const out = [];
+	for (const [key, name, width, height] of SHOT_META) {
+		const dataUrl = shots[key];
+		if (!dataUrl || typeof dataUrl !== 'string') continue;
+		const match = /^data:image\/jpeg;base64,(.+)$/i.exec(dataUrl);
+		const base64 = match ? match[1] : dataUrl.replace(/^data:[^,]+,/, '');
+		out.push({ name, viewport: key, width, height, base64 });
+	}
+	return out;
+}
+
+/** Assemble the shared five-part bundle from an existing browser pass (no I/O). */
+function bundleFromBrowserStart({ start, waterfall, consoleRows, storage, shots }) {
+	const bundle = emptyBundle();
+	bundle.dom = domFromBrowserStart(start);
+	bundle.har = harFromWaterfall(waterfall != null ? waterfall : start && start.waterfall, start && start.finalPath);
+	bundle.storage =
+		storage && isPlainObject(storage) && Array.isArray(storage.cookies)
+			? {
+					cookies: storage.cookies,
+					local: Array.isArray(storage.local) ? storage.local : [],
+					session: Array.isArray(storage.session) ? storage.session : [],
+				}
+			: emptyBundle().storage;
+	bundle.console = Array.isArray(consoleRows) ? consoleRows : [];
+	bundle.screenshots = screenshotsFromShots(shots);
+	return bundle;
+}
+
+function bundleJsonForZip(bundle) {
+	return {
+		version: bundle.version,
+		dom: bundle.dom,
+		har: bundle.har,
+		storage: bundle.storage,
+		console: bundle.console,
+		screenshots: (bundle.screenshots || []).map((row) => {
+			const { base64, ...meta } = row;
+			return meta;
+		}),
+	};
+}
+
+/** Zip bundle.json plus screenshot files; returns base64 payload for optional report attachment. */
+function packCaptureBundleZip(bundle) {
+	const { strToU8, zipSync } = require('fflate');
+	const files = Object.create(null);
+	files['bundle.json'] = strToU8(JSON.stringify(bundleJsonForZip(bundle)));
+	const entries = ['bundle.json'];
+	for (const row of bundle.screenshots || []) {
+		if (!row || !row.base64 || !row.name) continue;
+		const path = 'screenshots/' + row.name;
+		entries.push(path);
+		files[path] = Buffer.from(String(row.base64), 'base64');
+	}
+	const zipped = zipSync(files, { level: 1 });
+	return {
+		bytes: zipped.byteLength || zipped.length,
+		base64: Buffer.from(zipped).toString('base64'),
+		entries,
+	};
+}
+
+const CAPTURE_ZIP_BASE64_MAX = 400000;
+
+/** Validate, summarize, and optionally attach zip to a browser result object. */
+async function attachCaptureBundleToResult(result, { page, rec, waterfall, cookies, shots, allowZip = true }) {
+	if (!result || !isPlainObject(result)) return null;
+	const storage = page ? await storageFromPage(page, cookies || []) : { cookies: cookies || [], local: [], session: [] };
+	const raw = bundleFromBrowserStart({
+		start: result.start,
+		waterfall,
+		consoleRows: rec ? consoleRowsFromRecorder(rec) : [],
+		storage,
+		shots: shots != null ? shots : result.shots,
+	});
+	const summary = summarize(raw);
+	result.captureBundle = summary;
+	if (allowZip && summary.ok && (summary.counts.screenshots > 0 || summary.counts.domHtmlChars > 0)) {
+		try {
+			const zip = packCaptureBundleZip(raw);
+			if (zip.base64.length <= CAPTURE_ZIP_BASE64_MAX) result.captureBundleZip = zip;
+			else result.captureBundleZipSkipped = { reason: 'size', bytes: zip.bytes };
+		} catch (error) {
+			result.captureBundleZipSkipped = { reason: 'zip_error', message: String((error && error.message) || error).slice(0, 80) };
+		}
+	}
+	return summary;
+}
+
 module.exports = {
 	BUNDLE_VERSION,
 	PARTS,
@@ -252,4 +403,13 @@ module.exports = {
 	validate,
 	summarize,
 	mergeLaneHints,
+	consoleRowsFromRecorder,
+	storageFromPage,
+	harFromWaterfall,
+	screenshotsFromShots,
+	bundleFromBrowserStart,
+	bundleJsonForZip,
+	packCaptureBundleZip,
+	attachCaptureBundleToResult,
+	CAPTURE_ZIP_BASE64_MAX,
 };

@@ -1667,6 +1667,17 @@
     "checked": "2026-12-09T01:25:40.436Z"
    }
   ],
+  "auto-2026-12-08/01-u-unsl-edu-ar": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "303",
+    "at": "2026-12-09T20:19:25.554Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/303",
+    "checked": "2026-12-09T20:19:32.418Z"
+   }
+  ],
   "blow-push-free-first-2026-12/01-free-01-once": [
    {
     "channel": "telegram",

@@ -116,3 +116,51 @@ test('mergeLaneHints ignores unknown artifact names', () => {
 	const merged = bundle.mergeLaneHints({ forms: ['dom', 'not-a-part', 'dom'] });
 	assert.deepEqual(merged.forms, ['dom']);
 });
+
+test('bundleFromBrowserStart assembles dom, har, storage, console, and screenshots', () => {
+	const tinyJpeg = Buffer.from('/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAb/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIQAxAAAAGfAP/EABQQAQAAAAAAAAAAAAAAAAAAAAD/2gAIAQEAAQUCf//EABQRAQAAAAAAAAAAAAAAAAAAAAD/2gAIAQMBAT8Bf//EABQRAQAAAAAAAAAAAAAAAAAAAAD/2gAIAQIBAT8Bf//Z', 'base64').toString('base64');
+	const built = bundle.bundleFromBrowserStart({
+		start: {
+			url: 'https://acme.test/',
+			finalUrl: 'https://acme.test/',
+			finalPath: '/',
+			html: '<!doctype html><title>Acme</title>',
+			waterfall: [{ started: 0, url: 'https://acme.test/', status: 200 }],
+		},
+		consoleRows: [{ type: 'error', text: 'TypeError: x is not a function' }],
+		storage: { cookies: [{ name: 'sid' }], local: [{ key: 'theme' }], session: [] },
+		shots: { desktop: 'data:image/jpeg;base64,' + tinyJpeg },
+	});
+	assert.equal(bundle.validate(built).ok, true);
+	const sum = bundle.summarize(built);
+	assert.equal(sum.lanes.media.ready, true);
+	assert.equal(sum.lanes.seo.ready, true);
+	assert.equal(sum.counts.screenshots, 1);
+});
+
+test('consoleRowsFromRecorder maps error samples', () => {
+	const rows = bundle.consoleRowsFromRecorder({ state: { errors: ['boom', 'again'] } });
+	assert.deepEqual(rows, [
+		{ type: 'error', text: 'boom' },
+		{ type: 'error', text: 'again' },
+	]);
+});
+
+test('packCaptureBundleZip lists bundle.json and screenshot paths', () => {
+	const tinyJpeg = Buffer.from('/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAb/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIQAxAAAAGfAP/EABQQAQAAAAAAAAAAAAAAAAAAAAD/2gAIAQEAAQUCf//EABQRAQAAAAAAAAAAAAAAAAAAAAD/2gAIAQMBAT8Bf//EABQRAQAAAAAAAAAAAAAAAAAAAAD/2gAIAQIBAT8Bf//Z', 'base64').toString('base64');
+	const raw = bundle.bundleFromBrowserStart({
+		start: { url: 'https://acme.test/', html: '<html></html>', finalPath: '/' },
+		storage: bundle.emptyBundle().storage,
+		shots: { desktop: 'data:image/jpeg;base64,' + tinyJpeg },
+	});
+	const zip = bundle.packCaptureBundleZip(raw);
+	assert.ok(zip.bytes > 80);
+	assert.deepEqual(zip.entries, ['bundle.json', 'screenshots/desktop.jpg']);
+	const { unzipSync, strFromU8 } = require('fflate');
+	const files = unzipSync(Buffer.from(zip.base64, 'base64'));
+	assert.ok(files['bundle.json']);
+	const parsed = JSON.parse(strFromU8(files['bundle.json']));
+	assert.equal(parsed.version, bundle.BUNDLE_VERSION);
+	assert.equal(parsed.screenshots[0].name, 'desktop.jpg');
+	assert.equal(parsed.screenshots[0].base64, undefined);
+});

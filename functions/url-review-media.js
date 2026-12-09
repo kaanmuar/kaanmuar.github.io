@@ -5,7 +5,7 @@
    a11y-alt / axe; here we flag empty alts on linked images and wide embedded media in the markup. Image weight,
    format, and lazy findings use the same keys as before (pf-img-*, pf-cls), extracted from url-review-insights.js. */
 
-const { say, some } = require('./url-review-findings-en');
+const { say, some, english } = require('./url-review-findings-en');
 
 const SCAN_LIMIT = 400000;
 const MAX_TAGS = 12000;
@@ -175,6 +175,18 @@ function mergeBrowsedImages(browsed) {
 	return [...seen.values()];
 }
 
+function mediaLaneReady(captureBundle) {
+	return !!(captureBundle && captureBundle.lanes && captureBundle.lanes.media && captureBundle.lanes.media.ready);
+}
+
+function shotEvidenceSuffix(captureBundle) {
+	if (!mediaLaneReady(captureBundle)) return '';
+	const n = (captureBundle.counts && captureBundle.counts.screenshots) || 0;
+	if (!n) return '';
+	const names = ['desktop.jpg', 'mobile.jpg', 'tablet.jpg'].slice(0, n);
+	return english(say('media-bundle.shots', { list: names.join(', ') }));
+}
+
 function imgPages(list) {
 	return [
 		...new Set(
@@ -187,15 +199,17 @@ function imgPages(list) {
 }
 
 /** Roll up passive media signals the browser pass and read crawl already captured. */
-function summarizeMedia({ browsed, face }) {
+function summarizeMedia({ browsed, face, captureBundle }) {
 	const signals = (face && face.signals) || {};
 	const images =
 		browsed && browsed.start && Array.isArray(browsed.start.images) ? mergeBrowsedImages(browsed) : [];
+	const bundle = captureBundle || (browsed && browsed.captureBundle) || null;
 	return {
 		imgNoSize: signals.imgNoSize || 0,
 		images,
 		html: (face && face.media) || null,
 		mobile: browsed && browsed.mobile && !browsed.mobile.error ? browsed.mobile : null,
+		captureBundle: bundle,
 	};
 }
 
@@ -203,6 +217,7 @@ function findings(report, add) {
 	if (typeof add !== 'function') return { keys: [] };
 	const emitted = [];
 	const data = report || {};
+	const shotNote = shotEvidenceSuffix(data.captureBundle);
 
 	if (data.imgNoSize > IMG_NO_SIZE_AT) {
 		add(
@@ -239,23 +254,25 @@ function findings(report, add) {
 				sizeSave > 512000 ? 'medium' : 'low',
 				'pf-img-size',
 				say('pf-img-size.title', { n: oversized.length }),
-				say('pf-img-size.evidence', {
-					list: some(
-						oversized.map((row) =>
-							say('pf-img-size.row', {
-								where: where(row),
-								nw: row.nw,
-								nh: row.nh,
-								w: row.w,
-								h: row.h,
-								kb: kbOf(row.bytes),
-								save: kbOf(row.save),
-							})
+				english(
+					say('pf-img-size.evidence', {
+						list: some(
+							oversized.map((row) =>
+								say('pf-img-size.row', {
+									where: where(row),
+									nw: row.nw,
+									nh: row.nh,
+									w: row.w,
+									h: row.h,
+									kb: kbOf(row.bytes),
+									save: kbOf(row.save),
+								})
+							),
+							4
 						),
-						4
-					),
-					save: kbOf(sizeSave),
-				}),
+						save: kbOf(sizeSave),
+					})
+				) + shotNote,
 				say('pf-img-size.fix'),
 				{ pages: imgPages(oversized), count: oversized.length, effort: 'hours' }
 			);
@@ -380,7 +397,7 @@ function findings(report, add) {
 			html.wide.count >= 3 ? 'medium' : 'low',
 			'media-wide',
 			say('media-wide.title', { n: html.wide.count }),
-			say('media-wide.evidence', { list: some(html.wide.samples, 4), px: WIDE_PX }),
+			english(say('media-wide.evidence', { list: some(html.wide.samples, 4), px: WIDE_PX })) + shotNote,
 			say('media-wide.fix'),
 			{ count: html.wide.count, effort: 'hours', cases: ['MB-01', 'VIS-02'] }
 		);

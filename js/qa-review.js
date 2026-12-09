@@ -8388,6 +8388,7 @@
 		protectNames(dash);
 		paintIndex();
 		if (window.QAReviewShare) QAReviewShare.onRender(payload);
+		if (window.QAReviewAgencyBrief) QAReviewAgencyBrief.onRender(payload);
 	}
 
 	// Post-report CSAT on the live dashboard for the signed-in asker (#3556).
