@@ -2097,7 +2097,7 @@
 			)
 			.join('');
 	const areaFace = (area) => (FACE_AREA[area] ? faceImgs(FACE_AREA[area], 14) : '');
-	// Cyber side (#3826, line light): one line face per attack kind and per threat level. One file each, with its own colours in both themes.
+	// Line-light faces (#3826 cyber kinds; #4970 non-cyber lanes). Synced in functions/url-review-desk.js; tests/unit/check-faces.test.js.
 	const LINE_KIND = {
 		'known-exploit-software': 'exploit',
 		'c2-indicator': 'malware',
@@ -2114,6 +2114,12 @@
 		'ransomware-news': 'ransomware',
 		'attack-trend': 'cybermap',
 		'ddos-context': 'ddos',
+		seo: 'seo',
+		geo: 'geo',
+		perf: 'perf',
+		forms: 'forms',
+		privacy: 'privacy',
+		media: 'media',
 	};
 	const LINE_LEVEL = { critical: 'lvl-critical', high: 'lvl-high', watch: 'lvl-watch', info: 'lvl-info' };
 	const lineFace = (id, size) =>
