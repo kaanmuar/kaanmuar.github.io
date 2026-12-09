@@ -99,7 +99,12 @@
       formsTitle: "Forms and layout",
       formsNone: "This report has no saved forms and layout check.",
       formsClear: "No forms or layout finding is open in this report.",
-      formsFound: "{n} forms or layout findings are open in this report:"
+      formsFound: "{n} forms or layout findings are open in this report:",
+      askMedia: "Are my images slowing the page down?",
+      mediaTitle: "Media and images",
+      mediaNone: "This report has no saved media and images check.",
+      mediaClear: "No media or image finding is open in this report.",
+      mediaFound: "{n} media or image findings are open in this report:"
     },
     es: {
       open: "Preguntar al informe", title: "Respuestas solo de este informe", close: "Cerrar", send: "Preguntar",
@@ -191,7 +196,12 @@
       formsTitle: "Formularios y diseño",
       formsNone: "Este informe no tiene una comprobación guardada de formularios y diseño.",
       formsClear: "Ningún hallazgo de formularios o diseño está abierto en este informe.",
-      formsFound: "{n} hallazgos de formularios o diseño están abiertos en este informe:"
+      formsFound: "{n} hallazgos de formularios o diseño están abiertos en este informe:",
+      askMedia: "¿Mis imágenes están ralentizando la página?",
+      mediaTitle: "Multimedia e imágenes",
+      mediaNone: "Este informe no tiene una comprobación guardada de multimedia e imágenes.",
+      mediaClear: "Ningún hallazgo de multimedia o imágenes está abierto en este informe.",
+      mediaFound: "{n} hallazgos de multimedia o imágenes están abiertos en este informe:"
     },
     pt: {
       open: "Perguntar ao relatório", title: "Respostas só deste relatório", close: "Fechar", send: "Perguntar",
@@ -283,7 +293,12 @@
       formsTitle: "Formulários e layout",
       formsNone: "Este relatório não tem uma verificação salva de formulários e layout.",
       formsClear: "Nenhum achado de formulários ou layout está aberto neste relatório.",
-      formsFound: "{n} achados de formulários ou layout estão abertos neste relatório:"
+      formsFound: "{n} achados de formulários ou layout estão abertos neste relatório:",
+      askMedia: "Minhas imagens estão deixando a página lenta?",
+      mediaTitle: "Mídia e imagens",
+      mediaNone: "Este relatório não tem uma verificação salva de mídia e imagens.",
+      mediaClear: "Nenhum achado de mídia ou imagens está aberto neste relatório.",
+      mediaFound: "{n} achados de mídia ou imagens estão abertos neste relatório:"
     },
     de: {
       open: "Den Bericht fragen", title: "Antworten nur aus diesem Bericht", close: "Schließen", send: "Fragen",
@@ -375,7 +390,12 @@
       formsTitle: "Formulare und Layout",
       formsNone: "Dieser Bericht hat keine gespeicherte Prüfung für Formulare und Layout.",
       formsClear: "In diesem Bericht ist kein Formular- oder Layout-Befund offen.",
-      formsFound: "In diesem Bericht sind {n} Formular- oder Layout-Befunde offen:"
+      formsFound: "In diesem Bericht sind {n} Formular- oder Layout-Befunde offen:",
+      askMedia: "Verlangsamen meine Bilder die Seite?",
+      mediaTitle: "Medien und Bilder",
+      mediaNone: "Dieser Bericht hat keine gespeicherte Prüfung für Medien und Bilder.",
+      mediaClear: "In diesem Bericht ist kein Medien- oder Bildbefund offen.",
+      mediaFound: "In diesem Bericht sind {n} Medien- oder Bildbefunde offen:"
     },
     fr: {
       open: "Interroger le rapport", title: "Réponses tirées de ce rapport uniquement", close: "Fermer", send: "Demander",
@@ -467,7 +487,12 @@
       formsTitle: "Formulaires et mise en page",
       formsNone: "Ce rapport n’a pas de contrôle enregistré pour les formulaires et la mise en page.",
       formsClear: "Aucun constat de formulaire ou de mise en page n’est ouvert dans ce rapport.",
-      formsFound: "{n} constats de formulaire ou de mise en page sont ouverts dans ce rapport :"
+      formsFound: "{n} constats de formulaire ou de mise en page sont ouverts dans ce rapport :",
+      askMedia: "Mes images ralentissent-elles la page ?",
+      mediaTitle: "Médias et images",
+      mediaNone: "Ce rapport n’a pas de contrôle enregistré pour les médias et les images.",
+      mediaClear: "Aucun constat sur les médias ou les images n’est ouvert dans ce rapport.",
+      mediaFound: "{n} constats sur les médias ou les images sont ouverts dans ce rapport :"
     },
     it: {
       open: "Chiedi al report", title: "Risposte solo da questo report", close: "Chiudi", send: "Chiedi",
@@ -559,7 +584,12 @@
       formsTitle: "Moduli e layout",
       formsNone: "Questo report non ha un controllo salvato su moduli e layout.",
       formsClear: "Nessun risultato su moduli o layout è aperto in questo report.",
-      formsFound: "{n} risultati su moduli o layout sono aperti in questo report:"
+      formsFound: "{n} risultati su moduli o layout sono aperti in questo report:",
+      askMedia: "Le mie immagini rallentano la pagina?",
+      mediaTitle: "Media e immagini",
+      mediaNone: "Questo report non ha un controllo salvato su media e immagini.",
+      mediaClear: "Nessun risultato su media o immagini è aperto in questo report.",
+      mediaFound: "{n} risultati su media o immagini sono aperti in questo report:"
     }
   };
   const SEVERITY_RANK = { critical: 5, high: 4, medium: 3, low: 2, info: 1 };
@@ -592,6 +622,7 @@
     ["geo", /\b(ai|llms?|gpt|chatgpt|gemini|perplexity|claude|geo|ia|ki|crawlers?|rastreador\w*|robots? d ia)\b/],
     ["seo", /\b(seo|titles?|titulo\w*|titel|titre|titolo|descriptions?|descripcion|descricao|beschreibung|meta|sitemap\w*|hreflang|noindex|index\w*|canonical\w*|snippets?|search|google|busca\w*|busqueda|suche|recherche|ricerca|referencement)\b/],
     ["forms", /\b(forms?|formulario\w*|formular\w*|formulaire\w*|modul\w*|labels?|etiquet\w*|rotul\w*|placeholder|submit|overflow|reflow|viewport|ux-overflow|utilizable|utilizavel|nutzbar|utilisable|utilizzabil\w*)\b/],
+    ["media", /\b(images?|imagen\w*|immagin\w*|bild\w*|imag\w*|foto\w*|webp|avif|lazy|srcset|oversized|multimedia|mídia|midia|medien|médias|video|iframe|embed|wide|pf-img|layout shift|cls|bildgröße|peso de imag|rallent)\b/],
     ["export", /\b(github|jira|issues?|tickets?|export\w*|esporta\w*)\b/],
     ["playwright", /\b(playwright|scripts?|specs?|tests?|testfall|prueba|teste)\b/],
     ["fix", /\b(fix\w*|repair|solve|stack|hosting|config\w*|arregl\w*|corrig\w*|soluc\w*|correc\w*|correz\w*|korrektur\w*|beheb\w*|repar\w*|risolv\w*)\b/],
@@ -628,7 +659,7 @@
   function intentOf(question) {
     const words = plain(question).replace(/github pages|github\.com/g, " ");
     const named = idsIn(question).length > 0;
-    const found = INTENTS.find(([name, pattern]) => !(named && (name === "first" || name === "listed" || name === "geo" || name === "seo" || name === "forms")) && pattern.test(words));
+    const found = INTENTS.find(([name, pattern]) => !(named && (name === "first" || name === "listed" || name === "geo" || name === "seo" || name === "forms" || name === "media")) && pattern.test(words));
     return found ? found[0] : "";
   }
 
@@ -707,6 +738,7 @@
     if (!report.preview && watchHas(report, "seo") && openTopic(report, "seo").length) asks.push(L.askSeo);
     if (!report.preview && watchHas(report, "geo") && openTopic(report, "geo").length) asks.push(L.askGeo);
     if (!report.preview && watchHas(report, "forms") && openTopic(report, "forms").length) asks.push(L.askForms);
+    if (!report.preview && watchHas(report, "media") && openTopic(report, "media").length) asks.push(L.askMedia);
     return asks;
   }
 
@@ -1075,7 +1107,7 @@
   }
 
   // Search (seo-*), AI-answer (geo-*) and forms/UX findings, the same families the watch kinds cover (#4906, #4937). Open ones only.
-  const TOPIC_KEY = { seo: /^seo-(?!extract$)/, geo: /^geo-(?!extract$)/, forms: /^(forms-|ux-overflow$)/ };
+  const TOPIC_KEY = { seo: /^seo-(?!extract$)/, geo: /^geo-(?!extract$)/, forms: /^(forms-|ux-overflow$)/, media: /^(media-|pf-img-|pf-cls$)/ };
 
   function watchHas(report, kind) {
     return !!(report && report.watch && (report.watch.cases || []).some((item) => item && item.kind === kind));
@@ -1123,7 +1155,7 @@
       out.suggest = suggestions(report, opts.lang);
       return out;
     }
-    if ((intent === "seo" || intent === "geo" || intent === "forms") && !idsIn(asked).length) {
+    if ((intent === "seo" || intent === "geo" || intent === "forms" || intent === "media") && !idsIn(asked).length) {
       const out = explainTopic(L, report, intent, asked);
       if (!out.suggest) out.suggest = suggestions(report, opts.lang);
       return out;

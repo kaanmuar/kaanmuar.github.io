@@ -60,6 +60,8 @@ const PERF_KEYS = ['pf-cwv', 'perf-head-order', 'perf-carbon', 'head-order', 'ca
 const PRIVACY_KEYS = ['an-origins', 'an-origins-cookies'];
 // The form and layout smells (#4937): forms-label, forms-submit, forms-input-type (a whole family) and the one ux-overflow finding.
 const FORMS_KEYS = ['ux-overflow'];
+// Media and layout on browsed pages (#4945, #4935, parent #4904): media-* plus image weight, format, lazy and CLS (pf-img-*, pf-cls).
+const MEDIA_KEYS = ['pf-cls'];
 const KIND_TOOLS = {
 	lists: ['curl'],
 	linked: ['Playwright', 'curl'],
@@ -77,6 +79,7 @@ const KIND_TOOLS = {
 	perf: ['Playwright'],
 	forms: ['Playwright'],
 	privacy: ['Playwright'],
+	media: ['Playwright'],
 };
 
 function isOpen(finding) {
@@ -112,6 +115,7 @@ function kindOf(key) {
 	if (/^cwv\./.test(k) || PERF_KEYS.indexOf(k) !== -1) return 'perf';
 	if (/^forms-/.test(k) || FORMS_KEYS.indexOf(k) !== -1) return 'forms';
 	if (PRIVACY_KEYS.indexOf(k) !== -1) return 'privacy';
+	if (/^media-/.test(k) || /^pf-img-/.test(k) || MEDIA_KEYS.indexOf(k) !== -1) return 'media';
 	return '';
 }
 
@@ -365,7 +369,7 @@ function build(findings, extras, ctx) {
 				{ chain: opened.some((f) => f.key === 'sec-tls-chain') }
 			);
 		else if (kind === 'targeted') data = targetedData(extras, opened, host, extras && extras.tls);
-		else if (kind === 'seo' || kind === 'geo' || kind === 'perf' || kind === 'forms') data = pageData(opened);
+		else if (kind === 'seo' || kind === 'geo' || kind === 'perf' || kind === 'forms' || kind === 'media') data = pageData(opened);
 		else if (kind === 'privacy') data = privacyData(opts.browser, opened);
 		else data = a11yData(opts.browser, opened);
 		const top = worst(opened);
@@ -509,6 +513,7 @@ module.exports = {
 	PERF_KEYS,
 	PRIVACY_KEYS,
 	FORMS_KEYS,
+	MEDIA_KEYS,
 	HEADER_KEYS,
 	TARGETED_KEYS,
 	SAFE_BROWSING_REVIEW,
