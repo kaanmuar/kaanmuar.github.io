@@ -10708,6 +10708,7 @@ async function runReviewWith(req, res, placeOf, stagingAuth) {
       passive: !!intake.value.compareWith,
       staging: intake.value.staging === true,
       stagingAuth: intake.value.staging === true ? stagingAuth : null,
+      baselineUrl: intake.value.baselineUrl || "",
       indexNowKey: intake.value.indexNowKey,
       indexNow: intake.value.indexNowKey ? { key: intake.value.indexNowKey } : undefined,
       customer: true,

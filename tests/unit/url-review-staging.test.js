@@ -132,6 +132,15 @@ test.describe('the staging intake', () => {
 		assert.equal(out.value.depth, staging.CAPS.depth);
 	});
 
+	test('staging accepts optional baselineUrl for production parity', () => {
+		const attested = { staging: true, stagingAttest: true, stagingAttestVersion: staging.ATTEST_VERSION };
+		const out = core.validateIntake(
+			body(Object.assign({ baselineUrl: 'https://www.example.com/pricing' }, attested))
+		);
+		assert.equal(out.errors.length, 0);
+		assert.equal(out.value.baselineUrl, 'https://www.example.com/pricing');
+	});
+
 	test('staging refuses comparisons and URL credentials', () => {
 		const attested = { staging: true, stagingAttest: true, stagingAttestVersion: staging.ATTEST_VERSION };
 		const compare = core.validateIntake(

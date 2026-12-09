@@ -28,6 +28,13 @@ test('extras posts staging, attestation, and optional basic auth', () => {
 	assert.equal(body.stagingAttest, true);
 	assert.equal(body.stagingAttestVersion, staging.ATTEST_VERSION);
 	assert.deepEqual(body.stagingAuth, { kind: 'basic', username: 'qa', password: 'secret' });
+	const withBaseline = intake.extras({
+		staging: true,
+		attest: true,
+		authKind: 'none',
+		baselineUrl: 'https://www.example.com/',
+	});
+	assert.equal(withBaseline.baselineUrl, 'https://www.example.com/');
 	const parsed = intake.extras({ staging: false, attest: false, authKind: 'none' });
 	assert.equal('staging' in parsed, false);
 });

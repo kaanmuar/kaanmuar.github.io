@@ -10,7 +10,7 @@
 
 	function read(doc) {
 		const d = doc || (typeof document !== 'undefined' ? document : null);
-		if (!d) return { staging: false, attest: false, authKind: 'none', basic: { username: '', password: '' }, cf: { clientId: '', clientSecret: '' } };
+		if (!d) return { staging: false, attest: false, authKind: 'none', baselineUrl: '', basic: { username: '', password: '' }, cf: { clientId: '', clientSecret: '' } };
 		const staging = d.getElementById('staging-mode') && d.getElementById('staging-mode').checked === true;
 		const picked = d.querySelector('input[name="stagingAuthKind"]:checked');
 		return {
@@ -25,6 +25,7 @@
 				clientId: (d.getElementById('staging-cf-id') || { value: '' }).value,
 				clientSecret: (d.getElementById('staging-cf-secret') || { value: '' }).value,
 			},
+			baselineUrl: (d.getElementById('staging-baseline-url') || { value: '' }).value,
 		};
 	}
 
@@ -45,6 +46,8 @@
 			const clientSecret = String((state.cf && state.cf.clientSecret) || '').trim();
 			if (clientId || clientSecret) out.stagingAuth = { kind: 'cf-access', clientId, clientSecret };
 		}
+		const baselineUrl = String((state && state.baselineUrl) || '').trim();
+		if (baselineUrl) out.baselineUrl = baselineUrl;
 		return out;
 	}
 
