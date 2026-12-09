@@ -2683,6 +2683,145 @@
 		];
 	}
 
+	function playwrightPrivacy(watch, by, line) {
+		const item = by.privacy && by.privacy[0];
+		if (!item) return [];
+		const keys = keep(item.data.keys || [], SAFE.key, 12);
+		const hosts = (item.data.hosts || [])
+			.filter((row) => row && SAFE.host(row.host))
+			.slice(0, 12)
+			.map((row) => ({
+				host: row.host,
+				scripts: Math.min(Number(row.scripts) || 0, 99),
+				frames: Math.min(Number(row.frames) || 0, 99),
+				cookies: Math.min(Number(row.cookies) || 0, 99),
+				storage: Math.min(Number(row.storage) || 0, 99),
+			}));
+		const wantOrigins = keys.indexOf('an-origins') !== -1;
+		const wantCookies = keys.indexOf('an-origins-cookies') !== -1;
+		const wantStorage = keys.indexOf('an-origins-storage') !== -1;
+		if (!wantOrigins && !wantCookies && !wantStorage) return [];
+		if (!hosts.length) return [];
+		const site = SAFE.host(watch.domain) ? watch.domain : watch.host;
+		const baselineHosts = hosts.map((row) => row.host);
+		const cookieBaseline = hosts.filter((row) => row.cookies > 0).length;
+		const storageBaseline = hosts.filter((row) => row.storage > 0).length;
+		const tests = [];
+		const label = ids(by.privacy);
+		const collectHostsFn = [
+			'async function thirdPartyHosts(page) {',
+			'  return page.evaluate((site) => {',
+			'    const third = (host) => {',
+			'      const h = String(host || "").toLowerCase().replace(/^\\./, "");',
+			'      return h && h !== site && !h.endsWith("." + site);',
+			'    };',
+			'    const hosts = new Set();',
+			'    document.querySelectorAll("script[src], iframe[src]").forEach((el) => {',
+			'      try {',
+			'        const h = new URL(el.src, location.href).hostname;',
+			'        if (third(h)) hosts.add(h);',
+			'      } catch (_) {}',
+			'    });',
+			'    performance.getEntriesByType("resource").forEach((row) => {',
+			'      try {',
+			'        const h = new URL(row.name).hostname;',
+			'        if (third(h) && (row.initiatorType === "script" || row.initiatorType === "iframe")) hosts.add(h);',
+			'      } catch (_) {}',
+			'    });',
+			'    return [...hosts].sort();',
+			'  }, site);',
+			'}',
+			'',
+		];
+		if (wantOrigins) {
+			tests.push(
+				...collectHostsFn,
+				'test(' + q(label + ' · outside hosts on /') + ', async ({ page }) => {',
+				'  await page.goto(BASE + "/", { waitUntil: "networkidle" });',
+				'  const seen = await thirdPartyHosts(page);',
+				'  const extra = seen.filter((host) => ' + JSON.stringify(baselineHosts) + '.indexOf(host) === -1);',
+				'  expect(extra, "new outside hosts").toEqual([]);',
+				'  expect(seen.length, "outside host count").toBeLessThanOrEqual(' + baselineHosts.length + ');',
+				'});',
+				''
+			);
+		}
+		if (wantCookies) {
+			tests.push(
+				'test(' + q(label + ' · pre-choice cookies on /') + ', async ({ page, context }) => {',
+				'  await page.goto(BASE + "/", { waitUntil: "domcontentloaded" });',
+				'  await page.waitForTimeout(2500);',
+				'  const site = ' + q(site) + ';',
+				'  const third = (domain) => {',
+				'    const d = String(domain || "").replace(/^\\./, "").toLowerCase();',
+				'    return d && d !== site && !d.endsWith("." + site);',
+				'  };',
+				'  const consent = /^(Optanon|CookieConsent|euconsent|didomi|cmplz_|cookieyes|uc_|_iub|osano|notice_|cookielawinfo|cookie_consent|consent)/i;',
+				'  const cookies = await context.cookies();',
+				'  const domains = [',
+				'    ...new Set(',
+				'      cookies',
+				'        .filter((cookie) => third(cookie.domain) && !consent.test(cookie.name || ""))',
+				'        .map((cookie) => String(cookie.domain || "").replace(/^\\./, "").toLowerCase())',
+				'    ),',
+				'  ];',
+				'  expect(domains.length, "third-party cookie hosts before choice").toBeLessThanOrEqual(' + cookieBaseline + ');',
+				'});',
+				''
+			);
+		}
+		if (wantStorage) {
+			tests.push(
+				'test(' + q(label + ' · frame storage before choice on /') + ', async ({ page }) => {',
+				'  await page.goto(BASE + "/", { waitUntil: "domcontentloaded" });',
+				'  const site = ' + q(site) + ';',
+				'  let withStorage = 0;',
+				'  for (const frame of page.frames()) {',
+				'    let hostname = "";',
+				'    try {',
+				'      hostname = await frame.evaluate(() => location.hostname || "");',
+				'    } catch (_) {',
+				'      continue;',
+				'    }',
+				'    const domain = String(hostname || "").toLowerCase();',
+				'    if (!domain || domain === site || domain.endsWith("." + site)) continue;',
+				'    const local = await frame.evaluate(() => {',
+				'      try {',
+				'        return localStorage.length;',
+				'      } catch (_) {',
+				'        return 0;',
+				'      }',
+				'    });',
+				'    const session = await frame.evaluate(() => {',
+				'      try {',
+				'        return sessionStorage.length;',
+				'      } catch (_) {',
+				'        return 0;',
+				'      }',
+				'    });',
+				'    if (local > 0 || session > 0) withStorage += 1;',
+				'  }',
+				'  expect(withStorage, "third-party frames with storage").toBeLessThanOrEqual(' + storageBaseline + ');',
+				'});',
+				''
+			);
+		}
+		return [
+			{
+				path: 'playwright/qa-lab-privacy.spec.js',
+				content: [
+					'// ' + line + ' · outside hosts on ' + watch.base + ' (' + label + ')',
+					'// npm i -D @playwright/test && npx playwright install chromium && npx playwright test playwright/qa-lab-privacy.spec.js',
+					'const { test, expect } = require("@playwright/test");',
+					'',
+					'const BASE = ' + q(watch.base) + ';',
+					'',
+				]
+					.concat(tests)
+					.join('\n'),
+			},
+		];
+	}
 
 
 	// The pinned cases of a paid fix, as the Playwright suite qa-review-scripts.js writes for them.
@@ -2752,6 +2891,7 @@
 			'playwright/qa-lab-forms.spec.js',
 			'playwright/qa-lab-geo.spec.js',
 			'playwright/qa-lab-media.spec.js',
+			'playwright/qa-lab-privacy.spec.js',
 			'playwright/qa-lab-perf.spec.js',
 			'axe/qa-lab-axe.spec.js',
 			'regressions/qa-lab-fixed.spec.ts',
@@ -2803,6 +2943,8 @@
 			'npm i -D @playwright/test && npx playwright install chromium && npx playwright test playwright/qa-lab-geo.spec.js',
 		'playwright/qa-lab-media.spec.js':
 			'npm i -D @playwright/test && npx playwright install chromium && npx playwright test playwright/qa-lab-media.spec.js',
+		'playwright/qa-lab-privacy.spec.js':
+			'npm i -D @playwright/test && npx playwright install chromium && npx playwright test playwright/qa-lab-privacy.spec.js',
 		'axe/qa-lab-axe.spec.js':
 			'npm i -D @playwright/test @axe-core/playwright && npx playwright test axe/qa-lab-axe.spec.js',
 		'pa11y/qa-lab-pa11y.js':
@@ -2835,6 +2977,7 @@
 		out.push(...playwrightForms(watch, by, line));
 		out.push(...playwrightGeo(watch, by, line));
 		out.push(...playwrightMedia(watch, by, line));
+		out.push(...playwrightPrivacy(watch, by, line));
 		out.push(...playwrightPerf(watch, by, line));
 		out.push(...pinnedSuite(report, watch, opts.scripts));
 		if (!out.length) return [];
