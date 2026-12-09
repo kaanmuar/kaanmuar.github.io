@@ -5795,6 +5795,8 @@ function freeRunKey(email) {
 async function hasFreeRuns(email) {
 	const key = freeRunKey(email);
 	if (!key) return false;
+	// Operator account: every report opens in full (paid disclosure) without a per-report unlock.
+	if (key === OWNER_EMAIL) return true;
 	const listed = String(process.env.FREE_RUN_EMAILS || '')
 		.split(',')
 		.map(freeRunKey)
