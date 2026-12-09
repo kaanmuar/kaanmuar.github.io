@@ -1,5 +1,5 @@
 {
- "since": "2026-12-09T00:07:04.932Z",
+ "since": "2026-12-09T11:01:03.919Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
@@ -715,14 +715,30 @@
   "impactpool.org": "2026-12-09",
   "implantesdenicaragua.com": "2026-12-09",
   "implantesyortodoncia.com.uy": "2026-12-09",
-  "importacionesclimatec.com": "2026-12-09"
+  "importacionesclimatec.com": "2026-12-09",
+  "importwagen.ad": "2026-12-09",
+  "impulseelectricalenterprise.com": "2026-12-09",
+  "in4s.net": "2026-12-09",
+  "inadeh.edu.pa": "2026-12-09",
+  "inclima.es": "2026-12-09",
+  "index-education.com": "2026-12-09",
+  "indianatravelperu.com": "2026-12-09",
+  "indianschoolsohar.com": "2026-12-09",
+  "inexchange.com": "2026-12-09",
+  "infasepro.it": "2026-12-09",
+  "infoedu.uz": "2026-12-09",
+  "infotechtutoriais.com": "2026-12-09"
  },
  "recent": [
-  "sec-http",
-  "sec-hsts",
   "sec-frame",
-  "seo-title-missing",
-  "sec-blocklist-0"
+  "geo-crawlers",
+  "seo-broken-links",
+  "sec-frame",
+  "a11y-labels"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2026-12-09",
+  "count": 12,
+  "at": "2026-12-09T11:04:18.375Z"
+ }
 }

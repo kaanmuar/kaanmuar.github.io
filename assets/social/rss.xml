@@ -409,6 +409,34 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/09-u-importacionesclimatec-com.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
+      <title>Catch the Damage When AI Regenerates a Section: Screenshot Tests in Playwright</title>
+      <link>https://carlosandmunoz.com/social/pick/catch-the-damage-when-ai-regenerates-a-section-screenshot-te.html</link>
+      <guid isPermaLink="false">pick/catch-the-damage-when-ai-regenerates-a-section-screenshot-te</guid>
+      <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Testing</category>
+      <description>Disclosure: I work on VibUI, a paid library of website prompts. It's linked once, at the very...
+
+Via DEV, by riona he, 2026-12-02.
+
+https://dev.to/riona_he_211b12cf8ae69e74/catch-the-damage-when-ai-regenerates-a-section-screenshot-tests-in-playwright-237h</description>
+      <media:content url="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fwr060ouevbnxcpjxboel.png" medium="image"/>
+    </item>
+    <item>
+      <title>Google Announces December 2026 Spam Update via @sejournal, @martinibuster</title>
+      <link>https://carlosandmunoz.com/social/pick/google-announces-december-2026-spam-update-via-sejournal-mar.html</link>
+      <guid isPermaLink="false">pick/google-announces-december-2026-spam-update-via-sejournal-mar</guid>
+      <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>SEO</category>
+      <description>Google's December spam update comes with new guidance on why some ranking losses cannot be reversed. The post Google Announces December 2026 Spam Update appeared first on Search Engine Journal .
+
+Via Search Engine Journal, by Roger Montti, 2026-12-08.
+
+https://www.searchenginejournal.com/google-announces-december-2026-spam-update/600601/</description>
+      <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/google-december-2026-spam-update-817.jpg" medium="image"/>
+    </item>
+    <item>
       <title>Buyers ask about WCAG before you are ready.</title>
       <link>https://carlosandmunoz.com/social/problem-seeds-2026-12/05-seed-06-a11y-buyers.html</link>
       <guid isPermaLink="false">problem-seeds-2026-12/05-seed-06-a11y-buyers</guid>
@@ -920,6 +948,20 @@ A first look, not a judgment.
       <media:content url="https://carlosandmunoz.com/media/social-posts/blow-push-free-first-2026-12/feed/03-free-03-founder.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
+      <title>2027 SEO &amp; AI Search Trends: Top Predictions from 19 Industry Experts</title>
+      <link>https://carlosandmunoz.com/social/pick/2027-seo-ai-search-trends-top-predictions-from-19-industry-e.html</link>
+      <guid isPermaLink="false">pick/2027-seo-ai-search-trends-top-predictions-from-19-industry-e</guid>
+      <pubDate>Tue, 08 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>SEO</category>
+      <description>Where should you focus your SEO efforts in 2027? 19 experts share their predictions and explain how to prepare for search changes in 2027.
+
+Via Moz, by Chima Mmeje, 2026-12-07.
+
+https://moz.com/blog/2027-ai-seo-top-trends-predictions</description>
+      <media:content url="https://moz.com/images/blog/Blog-OG-images/OG-Image-2027-SEO-Predictions-CM-3137.png?w=1200&amp;h=630&amp;q=82&amp;auto=format&amp;fit=crop&amp;dm=1796327504&amp;s=0efe3f2824bfc0954ca7f432cf3961fb" medium="image"/>
+    </item>
+    <item>
       <title>AgriciDaniel/on-page-vision-pro: Full-page CRO, visual hierarchy, accessibility, and on-page SEO/GEO audit studio built with Express, React 19, Playwright, sharp, and Gemini 4 + Nano Banana 2.1.</title>
       <link>https://carlosandmunoz.com/social/pick/agricidaniel-on-page-vision-pro-full-page-cro-visual-hierarc.html</link>
       <guid isPermaLink="false">pick/agricidaniel-on-page-vision-pro-full-page-cro-visual-hierarc</guid>
@@ -932,48 +974,6 @@ Via GitHub, by AgriciDaniel, 2026-11-27.
 
 https://github.com/AgriciDaniel/on-page-vision-pro</description>
       <media:content url="https://opengraph.githubassets.com/1/AgriciDaniel/on-page-vision-pro" medium="image"/>
-    </item>
-    <item>
-      <title>ARIA Snapshots: The Assertion Layer Your Locators Are Missing</title>
-      <link>https://carlosandmunoz.com/social/pick/aria-snapshots-the-assertion-layer-your-locators-are-missing.html</link>
-      <guid isPermaLink="false">pick/aria-snapshots-the-assertion-layer-your-locators-are-missing</guid>
-      <pubDate>Tue, 08 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Accessibility</category>
-      <description>Four suites, three rounds of UI drift, five invisible accessibility regressions. The suite that survived best noticed least — and ARIA snapshots were the only assertions that caught everything.
-
-Via DEV, by Gary Parker, 2026-12-07.
-
-https://garyparker.dev/blog/aria-snapshots-assertion-layer</description>
-      <media:content url="https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fgaryparker.dev%2Fblog%2Faria-snapshots-assertion-layer%2Fopengraph-image" medium="image"/>
-    </item>
-    <item>
-      <title>Before You Finalize Your 2027 Search Plan, Join Us [Free Event]</title>
-      <link>https://carlosandmunoz.com/social/pick/before-you-finalize-your-2027-search-plan-join-us-free-event.html</link>
-      <guid isPermaLink="false">pick/before-you-finalize-your-2027-search-plan-join-us-free-event</guid>
-      <pubDate>Tue, 08 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>GEO</category>
-      <description>Join SEJ's Newsroom, December 9, to decide what to keep in your AI search plan, what to fund in 2027, and how to measure results. The post Before You Finalize Your 2027 Search Plan, Join Us [Free Event] appeared first on Search Engine Journal .
-
-Via Search Engine Journal, by Katie Morton, 2026-12-07.
-
-https://www.searchenginejournal.com/what-belongs-in-your-2027-ai-search-plan-free-sej-live-event/599745/</description>
-      <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/sej-live.webp" medium="image"/>
-    </item>
-    <item>
-      <title>Chrome DevTools Performance Tracks for Web Components</title>
-      <link>https://carlosandmunoz.com/social/pick/chrome-devtools-performance-tracks-for-web-components.html</link>
-      <guid isPermaLink="false">pick/chrome-devtools-performance-tracks-for-web-components</guid>
-      <pubDate>Tue, 08 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Performance</category>
-      <description>When I’m staring at a slow page, I usually open the Performance panel in Chrome DevTools and record a profile, click around and use the page and then look over the results in the timeline view, where I study the different tracks for network requests and for the main thread, to see if I can […]
-
-Via Web Performance Calendar, by Den Odell, 2026-12-07.
-
-https://calendar.perfplanet.com/2026/tuppence-devtools-web-components/</description>
-      <media:content url="https://calendar.perfplanet.com/wp-content/uploads/2026/12/den-scaled.png" medium="image"/>
     </item>
   </channel>
 </rss>
