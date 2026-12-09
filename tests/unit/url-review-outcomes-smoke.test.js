@@ -138,15 +138,15 @@ test('smoke: audit → fix-diff enqueue → pending desk row (#4398)', async () 
 		note: (text) => lines.push(text),
 	});
 	assert.equal(out.ok, true);
-	assert.equal(out.enqueued.length, 2);
+	assert.equal(out.enqueued.length, 3);
 	const geoEnqueue = out.enqueued.find((row) => row.findingId === 'geo-llms');
 	assert.ok(geoEnqueue);
 	assert.equal(geoEnqueue.kind, 'git');
 	assert.ok(out.enqueued.some((row) => row.findingId === 'F-02' && row.kind === 'git'));
-	assert.ok(lines.some((line) => /queued 2 packs/.test(line)));
+	assert.ok(lines.some((line) => /queued 3 packs/.test(line)));
 
 	const rows = await fixDiffDesk.deskRows(db);
-	assert.equal(rows.length, 2);
+	assert.equal(rows.length, 3);
 	const row = rows.find((item) => item.findingId === 'geo-llms');
 	assert.ok(row);
 	assert.equal(row.status, 'pending');
@@ -157,7 +157,7 @@ test('smoke: audit → fix-diff enqueue → pending desk row (#4398)', async () 
 	assert.equal(row.decidedAt, '');
 	const raw = db.data[fixDiffDesk.COLLECTION].get(row.id);
 	assert.equal(raw.status, 'pending');
-	assert.deepEqual(fixDiffDesk.summarize(rows).byStatus, { pending: 2, approved: 0, rejected: 0 });
+	assert.deepEqual(fixDiffDesk.summarize(rows).byStatus, { pending: 3, approved: 0, rejected: 0 });
 });
 
 test('smoke: desk pending → approved Firestore-like transition (#4398)', async () => {

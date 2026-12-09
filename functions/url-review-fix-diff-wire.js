@@ -9,8 +9,8 @@ const stagingGate = require('./url-review-staging-gate');
 
 const ENV_KEY = 'URL_REVIEW_FIX_DIFF_ENQUEUE';
 
-/** Finding keys we can turn into desk-ready surgical packs today (seo-meta slice). */
-const DEFAULT_SEO_KEYS = ['geo-llms', 'seo-title-missing'];
+/** Finding keys we can turn into desk-ready surgical packs today (seo-meta slice, #4905). */
+const DEFAULT_SEO_KEYS = ['geo-llms', 'seo-title-missing', 'seo-description-missing', 'seo-canonical-missing'];
 /** Security slice (#4854): HTTP headers and mail DNS the fix kit already drafts. */
 const DEFAULT_CYBER_KEYS = ['sec-hsts', 'sec-dmarc'];
 const DEFAULT_ENQUEUE_KEYS = DEFAULT_SEO_KEYS.concat(DEFAULT_CYBER_KEYS);
@@ -107,36 +107,58 @@ function packForGeoLlms(finding, ctx) {
 	};
 }
 
-function packForTitleMissing(finding, ctx) {
+function packForSeoPages(finding, ctx, opts) {
 	const pages = Array.isArray(finding.pages) ? finding.pages.filter(Boolean) : [];
 	if (!pages.length) return null;
+	const key = opts.key;
 	const items = pages
 		.slice(0, 40)
 		.map((path) => '<li><code>' + escapeHtml(path) + '</code></li>')
 		.join('');
-	const bodyHtml =
-		'<p>These indexable pages had no &lt;title&gt; in the crawl:</p><ul>' +
-		items +
-		'</ul><p>Give each page a unique title aligned with its H1 or main heading.</p>';
 	return {
 		kind: 'cms',
-		findingId: packFindingId(finding) || 'seo-title-missing',
-		title: 'Add missing page titles',
-		bodyHtml,
+		findingId: packFindingId(finding) || key,
+		title: opts.title,
+		bodyHtml: '<p>' + opts.intro + '</p><ul>' + items + '</ul><p>' + opts.outro + '</p>',
 		host: ctx.host,
 		reportId: ctx.reportId,
 		url: ctx.origin,
-		note: 'Queued from review finding seo-title-missing (#4391).',
+		note: 'Queued from review finding ' + key + ' (#4905).',
 	};
+}
+
+function packForTitleMissing(finding, ctx) {
+	return packForSeoPages(finding, ctx, {
+		key: 'seo-title-missing',
+		title: 'Add missing page titles',
+		intro: 'These indexable pages had no &lt;title&gt; in the crawl:',
+		outro: 'Give each page a unique title aligned with its H1 or main heading.',
+	});
+}
+
+function packForDescriptionMissing(finding, ctx) {
+	return packForSeoPages(finding, ctx, {
+		key: 'seo-description-missing',
+		title: 'Add missing meta descriptions',
+		intro: 'These pages had no meta description in the crawl:',
+		outro: 'Write a unique description for each page that matches the content.',
+	});
+}
+
+function packForCanonicalMissing(finding, ctx) {
+	return packForSeoPages(finding, ctx, {
+		key: 'seo-canonical-missing',
+		title: 'Add canonical URLs',
+		intro: 'These indexable pages had no absolute canonical in the crawl:',
+		outro: 'Point each page at its preferred absolute URL with a rel=canonical link.',
+	});
 }
 
 function packForSecHsts(finding, ctx) {
 	const fixkit = (ctx && ctx.fixkit) || {};
 	const built = hstsFixDiff.buildHstsFixDiff(fixkit, { technologies: ctx.technologies });
 	if (!built.after || !built.after.trim()) return null;
-	const note =
-		'Queued from review finding sec-hsts (#4854 / #4868). ' +
-		built.confidenceNote.slice(0, 180);
+	const note = 'Queued from review finding sec-hsts (#4854 / #4868). ' + built.confidenceNote.slice(0, 180);
 	return {
 		kind: 'git',
 		findingId: packFindingId(finding) || 'sec-hsts',
@@ -185,6 +207,8 @@ function packForSecDmarc(finding, ctx) {
 const PACK_BUILDERS = {
 	'geo-llms': packForGeoLlms,
 	'seo-title-missing': packForTitleMissing,
+	'seo-description-missing': packForDescriptionMissing,
+	'seo-canonical-missing': packForCanonicalMissing,
 	'sec-hsts': packForSecHsts,
 	'sec-dmarc': packForSecDmarc,
 };
@@ -204,7 +228,9 @@ function packBodiesFromReport(report, hooks) {
 	const ctx = {
 		host,
 		origin,
-		reportId: String(report.id || '').replace(/[^a-f0-9]/g, '').slice(0, 32),
+		reportId: String(report.id || '')
+			.replace(/[^a-f0-9]/g, '')
+			.slice(0, 32),
 		fixkit: insights.fixkit || null,
 		extras: insights.extras || report.extras || {},
 		technologies: Array.isArray(report.technologies) ? report.technologies : [],

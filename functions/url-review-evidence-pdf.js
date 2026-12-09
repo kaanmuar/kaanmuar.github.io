@@ -11,6 +11,7 @@ const customerMail = require('./url-review-customer-mail');
 const playbooks = require('./url-review-playbooks');
 const complianceMap = require('./url-review-compliance-map');
 const stagingGate = require('./url-review-staging-gate');
+const perfEvidence = require('./url-review-perf-evidence');
 
 // The deployed revision, so an auditor can tie the pack to the code that produced it.
 function toolVersion(opts) {
@@ -80,6 +81,18 @@ const LABEL = {
 		attribution: 'Attribution',
 		footer: 'QA-lab URL Review · paid report only',
 		file: 'attack-evidence',
+		perfTitle: 'Performance evidence',
+		perfFile: 'perf-evidence',
+		colFix: 'Fix',
+		headOrderTitle: 'Suggested <head> order',
+		headOrderNote:
+			'Same weights the review scored the head with: charset, viewport and title first, then preconnects, async scripts, styles, blocking scripts, preloads, deferred scripts.',
+		headOrderMove: 'Move',
+		headOrderPos: 'from position {from} to {to}',
+		headOrderCut: 'The head is longer than the list the review kept; only the first elements are placed.',
+		headOrderScore: 'Order score {score}/100 · {inversions} out-of-order pairs in {total} elements',
+		carbonTitle: 'Page weight and carbon',
+		carbonLine: '{kb} kB · {rating} · {grams} g CO2e per view (estimate, not scored)',
 		sev: { critical: 'critical', high: 'high', medium: 'medium', low: 'low', info: 'info' },
 	},
 	es: {
@@ -101,6 +114,18 @@ const LABEL = {
 		attribution: 'Atribución',
 		footer: 'QA-lab URL Review · solo informe de pago',
 		file: 'evidencia-ataque',
+		perfTitle: 'Evidencia de rendimiento',
+		perfFile: 'evidencia-rendimiento',
+		colFix: 'Solución',
+		headOrderTitle: 'Orden sugerido de <head>',
+		headOrderNote:
+			'Mismos pesos con que la revisión puntuó el head: charset, viewport y título primero, luego preconnect, scripts async, estilos, scripts bloqueantes, precargas y scripts diferidos.',
+		headOrderMove: 'Mover',
+		headOrderPos: 'de la posición {from} a la {to}',
+		headOrderCut: 'El head es más largo que la lista que guardó la revisión; solo se ordenan los primeros elementos.',
+		headOrderScore: 'Puntuación de orden {score}/100 · {inversions} pares desordenados en {total} elementos',
+		carbonTitle: 'Peso de página y carbono',
+		carbonLine: '{kb} kB · {rating} · {grams} g CO2e por visita (estimación, sin puntuar)',
 		sev: { critical: 'crítico', high: 'alto', medium: 'medio', low: 'bajo', info: 'informativo' },
 	},
 	pt: {
@@ -366,6 +391,125 @@ function rows(record, lang) {
 	return base.concat(deepRows(record, lang));
 }
 
+function fill(text, vars) {
+	return String(text).replace(/\{(\w+)\}/g, (_, name) => (vars[name] == null ? '' : String(vars[name])));
+}
+
+// The perf lane's evidence (#4926): open Core Web Vitals, <head> order and carbon findings, localised, plus the
+// structured blocks behind them. Executive audiences get the findings only (shorter, no reorder list).
+function perf(record, lang, audience) {
+	const report = (record && record.report) || {};
+	const picked = perfEvidence.pick(report);
+	const executive = normalizeAudience(audience) === 'executive';
+	const list = picked.findings.map((finding) => ({
+		key: finding.key,
+		kind: perfEvidence.kindOf(finding.key),
+		title: findingLine(lang, finding, 'title'),
+		level: finding.severity || 'low',
+		evidence: findingLine(lang, finding, 'evidence'),
+		fix: findingLine(lang, finding, 'fix'),
+	}));
+	const rowsOut = executive
+		? sortBySeverity(list)
+				.slice(0, EXEC_MAX_ROWS)
+				.map((row) =>
+					Object.assign({}, row, {
+						evidence: shortenText(row.evidence, EXEC_EVIDENCE_MAX),
+						fix: shortenText(row.fix, EXEC_EVIDENCE_MAX),
+					})
+				)
+		: sortBySeverity(list);
+	return {
+		rows: rowsOut,
+		carbon: picked.carbon,
+		headOrder: picked.headOrder,
+		headOrderFix: executive ? null : picked.headOrderFix,
+	};
+}
+
+function perfBlock(data, lang) {
+	if (!data.rows.length) return '';
+	const esc = customerMail.esc;
+	const head = (key) => '<th>' + esc(label(lang, key)) + '</th>';
+	let out =
+		'<h2>' +
+		esc(label(lang, 'perfTitle')) +
+		'</h2><table><thead><tr>' +
+		head('colFinding') +
+		head('colLevel') +
+		head('colDetail') +
+		head('colFix') +
+		'</tr></thead><tbody>' +
+		data.rows
+			.map(
+				(row) =>
+					'<tr><td>' +
+					esc(row.title) +
+					'</td><td class="lvl">' +
+					esc(sevLabel(lang, row.level)) +
+					'</td><td>' +
+					esc(row.evidence) +
+					'</td><td>' +
+					esc(row.fix) +
+					'</td></tr>'
+			)
+			.join('') +
+		'</tbody></table>';
+	if (data.carbon) {
+		out +=
+			'<p class="checks"><strong>' +
+			esc(label(lang, 'carbonTitle')) +
+			':</strong> ' +
+			esc(
+				fill(label(lang, 'carbonLine'), {
+					kb: Math.max(1, Math.round(data.carbon.bytes / 1000)),
+					rating: data.carbon.rating,
+					grams: data.carbon.grams,
+				})
+			) +
+			'</p>';
+	}
+	if (data.headOrder) {
+		out +=
+			'<p class="checks">' +
+			esc(
+				fill(label(lang, 'headOrderScore'), {
+					score: data.headOrder.score,
+					inversions: data.headOrder.inversions,
+					total: data.headOrder.total,
+				})
+			) +
+			'</p>';
+	}
+	if (data.headOrderFix) {
+		const fix = data.headOrderFix;
+		out +=
+			'<h3>' +
+			esc(label(lang, 'headOrderTitle')) +
+			'</h3><p class="checks">' +
+			esc(label(lang, 'headOrderNote')) +
+			'</p>' +
+			(fix.truncated ? '<p class="checks">' + esc(label(lang, 'headOrderCut')) + '</p>' : '') +
+			'<ol class="fixrows">' +
+			fix.moves
+				.slice()
+				.sort((a, b) => a.to - b.to)
+				.map(
+					(move) =>
+						'<li>' +
+						esc(label(lang, 'headOrderMove')) +
+						' <code>' +
+						esc(move.snippet) +
+						'</code> ' +
+						esc(fill(label(lang, 'headOrderPos'), { from: move.from, to: move.to })) +
+						'</li>'
+				)
+				.join('') +
+			'</ol>';
+	}
+	return out;
+}
+
 function paidReport(record) {
 	return !!record && record.paid === true && record.status !== 'stopped';
 }
@@ -375,7 +519,8 @@ function meta(record) {
 		return { ok: false, reason: 'This evidence PDF is only for a paid report.', rows: [] };
 	}
 	const list = rows(record, record.lang);
-	if (!list.length) {
+	// A paid report with only open perf findings still gets the pack (#4926).
+	if (!list.length && !perf(record, record.lang, 'technical').rows.length) {
 		return { ok: false, reason: 'This report has no attack-source findings to list.', rows: [] };
 	}
 	return { ok: true, rows: list };
@@ -544,13 +689,16 @@ function page(record, options) {
 	const opts = options || {};
 	const audience = normalizeAudience(opts.audience);
 	const executive = audience === 'executive';
-	const titleKey = executive ? 'titleExecutive' : 'title';
 	const stagingRun = stagingGate.isStaging(record);
 	const mark = stagingRun ? stagingGate.WATERMARK : '';
 	const lang = customerMail.langOf(opts.lang || (record && record.lang));
 	const report = (record && record.report) || {};
 	const targetedBlock = report.targeted || {};
 	const list = rowsForAudience(rows(record, lang), audience);
+	const perfData = perf(record, lang, audience);
+	// A report with open perf findings and no attack-source rows is a perf evidence pack (#4926).
+	const perfOnly = !list.length && perfData.rows.length > 0;
+	const titleKey = perfOnly ? 'perfTitle' : executive ? 'titleExecutive' : 'title';
 	const runAt = stamp(report.fetchedAt || targetedBlock.checkedAt || (record && record.createdAt));
 	const host = String(report.host || '');
 	const id = String(report.id || (record && record.id) || '');
@@ -606,23 +754,28 @@ function page(record, options) {
 		customerMail.esc(runAt) +
 		(id ? ' · <code>' + customerMail.esc(id) + '</code>' : '') +
 		'</p>' +
-		'<h2>' +
-		customerMail.esc(label(lang, 'checksRead')) +
-		'</h2>' +
-		checks.map((line) => '<p class="checks">' + customerMail.esc(line) + '</p>').join('') +
-		'<table><thead><tr><th>' +
-		customerMail.esc(label(lang, 'colFinding')) +
-		'</th><th>' +
-		customerMail.esc(label(lang, 'colLevel')) +
-		'</th><th>' +
-		customerMail.esc(label(lang, 'colSource')) +
-		'</th><th>' +
-		customerMail.esc(label(lang, 'colTime')) +
-		'</th><th>' +
-		customerMail.esc(label(lang, 'colDetail')) +
-		'</th></tr></thead><tbody>' +
-		tableRows +
-		'</tbody></table>' +
+		(perfOnly
+			? ''
+			: '<h2>' +
+				customerMail.esc(label(lang, 'checksRead')) +
+				'</h2>' +
+				checks.map((line) => '<p class="checks">' + customerMail.esc(line) + '</p>').join('')) +
+		(perfOnly
+			? ''
+			: '<table><thead><tr><th>' +
+				customerMail.esc(label(lang, 'colFinding')) +
+				'</th><th>' +
+				customerMail.esc(label(lang, 'colLevel')) +
+				'</th><th>' +
+				customerMail.esc(label(lang, 'colSource')) +
+				'</th><th>' +
+				customerMail.esc(label(lang, 'colTime')) +
+				'</th><th>' +
+				customerMail.esc(label(lang, 'colDetail')) +
+				'</th></tr></thead><tbody>' +
+				tableRows +
+				'</tbody></table>') +
+		perfBlock(perfData, lang) +
 		nextActionsBlock(record, lang, audience) +
 		trustBlock(report, lang, audience) +
 		(executive ? '' : playbookBlock(list, lang)) +
@@ -649,7 +802,10 @@ function page(record, options) {
 			.replace(/[^a-z0-9.-]/gi, '-')
 			.replace(/-+/g, '-')
 			.slice(0, 60) || 'site';
-	return { html, filename: 'qa-lab-' + (mark ? 'staging-' : '') + slug + '-' + label(lang, 'file') + '.pdf' };
+	return {
+		html,
+		filename: 'qa-lab-' + (mark ? 'staging-' : '') + slug + '-' + label(lang, perfOnly ? 'perfFile' : 'file') + '.pdf',
+	};
 }
 
 function hashBytes(buf) {
@@ -693,9 +849,11 @@ function manifest(record, opts) {
 		detail: row.evidence || '',
 		deep: !!row.deep,
 	}));
+	const perfData = perf(record, lang, audience);
+	const perfOnly = !findings.length && perfData.rows.length > 0;
 	const pack = {
 		schema: 'qa-lab.evidence-pack.v1',
-		kind: 'attack-source',
+		kind: perfOnly ? 'perf' : 'attack-source',
 		generatedAt: new Date().toISOString(),
 		lang,
 		audience,
@@ -717,11 +875,27 @@ function manifest(record, opts) {
 				.filter(Boolean),
 		},
 		findings,
+		perf: perfData.rows.length
+			? {
+					findings: perfData.rows.map((row) => ({
+						key: row.key,
+						kind: row.kind,
+						title: row.title,
+						severity: row.level,
+						detail: row.evidence,
+						fix: row.fix,
+					})),
+					carbon: perfData.carbon,
+					headOrder: perfData.headOrder,
+					headOrderFix: perfData.headOrderFix,
+				}
+			: null,
 		controls: controls.ok ? controls.pack : null,
 		integrity: {
 			htmlSha256,
 			pdfSha256: pdfSha256 || null,
 			findingCount: findings.length,
+			perfFindingCount: perfData.rows.length,
 		},
 		pdfFilename: built.filename,
 	};
@@ -733,13 +907,15 @@ function manifest(record, opts) {
 	return {
 		ok: true,
 		pack,
-		filename: 'qa-lab-' + slug + '-' + label(lang, 'file') + '.json',
+		filename: 'qa-lab-' + slug + '-' + label(lang, perfOnly ? 'perfFile' : 'file') + '.json',
 		json: JSON.stringify(pack, null, 2),
 	};
 }
 
 module.exports = {
 	FINDING_KEYS,
+	PERF_KEYS: perfEvidence.PERF_KEYS,
+	perf,
 	SOURCE_HINTS,
 	normalizeAudience,
 	rowsForAudience,
