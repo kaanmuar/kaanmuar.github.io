@@ -75,17 +75,18 @@ Allowed **origins** only; mutations and expensive reads require **Turnstile** + 
 **This week**
 
 - [x] Frame **C+** on #4903; land legal trio; Pages allowlist ships LICENSE/NOTICE/AI_TRAINING_POLICY.
-- [x] `node scripts/repo-clone-scout.js --dry-run` — forks only (2); canary fingerprint live.
-- [ ] CF checklist both zones (Carlos ops).
-- [x] Spike #4922: brain config + probe prompts + rescue intro; #4923: origins tightened + gated Turnstile.
+- [x] Clone scout `--dry-run` + weekly `--alert` ([#4957](https://github.com/kaanmuar/kaanmuar.github.io/issues/4957)); canary fingerprint live.
+- [x] CF `ai_training=disallow` + robots Content-Signal (ops).
+- [x] Spike #4922: brain config + probe prompts + rescue intro; #4923: origins + Turnstile client/server live.
 
 **This month**
 
 - [x] shield-check workflow on PRs; #4922 prompt packs on brain (Firestore override ready).
-- [ ] #4923 client mint (#4928) then redeploy with `BLINDAR_REVIEW_TURNSTILE=1` in `functions/.env` (documented in `.env.example`).
+- [x] #4923 client mint ([#4928](https://github.com/kaanmuar/kaanmuar.github.io/issues/4928)) + `BLINDAR_REVIEW_TURNSTILE=1` deployed.
+- [x] #4955 review-start IP rate limit (Functions-side, 10/min + 60/hr) — [#4965](https://github.com/kaanmuar/kaanmuar.github.io/pull/4965) deployed.
 - [ ] First human-reviewed scout report; scout-learn reviewed in Jarvis.
 - [x] Ops: `npm run blindar:seed-brain` → live `review_engine/config` (re-run after knob changes).
-- [ ] Counsel wants no source in git → schedule Option B; don’t pretend C+ is B.
+- [ ] Counsel wants no source in git → schedule Option B; don’t pretend C+ is B. (#4908 stays Design.)
 
 ## Success (C+)
 
