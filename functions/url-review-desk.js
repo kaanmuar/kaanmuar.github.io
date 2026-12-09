@@ -2191,7 +2191,13 @@ const PAGE = `<!DOCTYPE html>
       "cert-anomaly": "lookalike",
       "ransomware-news": "ransomware",
       "attack-trend": "cybermap",
-      "ddos-context": "ddos"
+      "ddos-context": "ddos",
+      seo: "seo",
+      geo: "geo",
+      perf: "perf",
+      forms: "forms",
+      privacy: "privacy",
+      media: "media"
     };
     const LINE_LEVEL = { critical: "lvl-critical", high: "lvl-high", watch: "lvl-watch", info: "lvl-info" };
     // The global tab's news themes read as the report's news kinds.
