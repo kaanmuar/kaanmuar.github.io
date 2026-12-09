@@ -1568,6 +1568,39 @@
     "checked": "2026-12-08T23:15:02.748Z"
    }
   ],
+  "blow-push-free-first-2026-12/01-free-01-once": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "287",
+    "at": "2026-12-09T00:17:20.686Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/287",
+    "checked": "2026-12-09T00:17:27.019Z"
+   }
+  ],
+  "blow-push-free-first-2026-12/02-free-02-frost-off": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "288",
+    "at": "2026-12-09T00:17:27.019Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/288",
+    "checked": "2026-12-09T00:17:32.374Z"
+   }
+  ],
+  "blow-push-free-first-2026-12/03-free-03-founder": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "289",
+    "at": "2026-12-09T00:17:32.374Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/289",
+    "checked": "2026-12-09T00:17:37.032Z"
+   }
+  ],
   "compare-2026-11/11-cities": [
    {
     "channel": "telegram",
