@@ -8,7 +8,7 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 const FUNCTIONS = path.join(ROOT, 'functions');
 // Browser modules functions also run; the copy under functions/ must match the one pages load.
-const SHARED = ['qa-review-consent-proof.js'];
+const SHARED = ['qa-review-consent-proof.js', 'product-events.js'];
 
 function sources(dir) {
 	return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {

@@ -3,7 +3,7 @@
 /* VERIFY→IndexNow telemetry for fix-diff verify loop (#5052 / #5028). Pure counters + product-event labels;
    server writes optional site_events rows. No host or URL in labels. */
 
-const productEvents = require('../js/product-events.js');
+const productEvents = require('./product-events.js');
 
 const PATHS = ['desk', 'content_gap'];
 const PHASES = ['enqueue', 'approve'];
