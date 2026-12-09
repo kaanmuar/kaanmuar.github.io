@@ -39,6 +39,8 @@ const tlsGrade = require('./url-review-tls-grade');
 const confidence = require('./url-review-confidence');
 const consentProof = require('./qa-review-consent-proof');
 const contentGap = require('./url-review-content-gap');
+const seoLane = require('./url-review-seo');
+const { hostOf, blockedAnswer, botCheckSaid } = seoLane;
 const outcomes = require('./url-review-outcomes');
 
 const BROWSER_READ_NOTE = english(say('warn.browserRead'));
@@ -97,24 +99,6 @@ const SEVERITY_RANK = { critical: 5, high: 4, medium: 3, low: 2, info: 1 };
 const EFFORT_COST = { minutes: 1, hours: 1.25, days: 1.6 };
 const VERDICT_ORDER = { fail: 4, risk: 3, person: 2, pass: 1 };
 
-const REQUIRED_PROPS = {
-	Organization: ['name', 'url'],
-	LocalBusiness: ['name', 'address'],
-	Person: ['name'],
-	WebSite: ['name', 'url'],
-	Article: ['headline', 'author', 'datePublished'],
-	BlogPosting: ['headline', 'author', 'datePublished'],
-	NewsArticle: ['headline', 'author', 'datePublished'],
-	Product: ['name', ['offers', 'review', 'aggregateRating']],
-	BreadcrumbList: ['itemListElement'],
-	FAQPage: ['mainEntity'],
-	Event: ['name', 'startDate', 'location'],
-	Recipe: ['name', 'image'],
-	JobPosting: ['title', 'datePosted', 'hiringOrganization'],
-	SoftwareApplication: ['name', ['offers', 'aggregateRating']],
-	VideoObject: ['name', 'thumbnailUrl', 'uploadDate'],
-};
-
 const COOKIELESS = ['Plausible', 'Fathom', 'Cloudflare Web Analytics', 'Umami', 'Vercel Analytics'];
 const AD_TAGS = [
 	'Google Ads',
@@ -145,14 +129,6 @@ const ANALYTICS_CONNECT = {
 	Mixpanel: ['https://api-js.mixpanel.com'],
 	'Cloudflare Web Analytics': ['https://cloudflareinsights.com'],
 };
-
-function hostOf(value) {
-	try {
-		return new URL(value).hostname.toLowerCase();
-	} catch (error) {
-		return '';
-	}
-}
 
 function normal(value) {
 	try {
@@ -185,27 +161,11 @@ function shownAgainst(value, base) {
 	}
 }
 
-// Answers aimed at automated readers: a bot check, a refusal, or a rate limit. They say nothing about the page.
-function blockedAnswer(page) {
-	return !!page.challenge || page.status === 403 || page.status === 429 || (page.status === 503 && !!page.retryAfter);
-}
-
 function blockedReason(page) {
 	if (page.challenge) return botCheck(page.challenge);
 	if (page.status === 429) return '429, rate limited';
 	if (page.status === 503) return '503 with Retry-After';
 	return page.status + ', refused';
-}
-
-function botCheckSaid(vendor) {
-	return say(/^[aeiou]/i.test(vendor) ? 'botCheck.an' : 'botCheck.a', { vendor });
-}
-
-function blockedReasonSaid(page) {
-	if (page.challenge) return botCheckSaid(page.challenge);
-	if (page.status === 429) return say('blocked.429');
-	if (page.status === 503) return say('blocked.503');
-	return say('blocked.refused', { status: page.status });
 }
 
 function plural(count, one, many) {
@@ -1153,19 +1113,17 @@ function libraryChecks(ctx, add) {
 	const [verdict, severity] = LIB_SEVERITY[flawed[0].worst] || LIB_SEVERITY.medium;
 	const evidence = say('sec-libraries.evidence', {
 		rows: {
-			items: flawed
-				.slice(0, 4)
-				.map((row, index) =>
-					say('sec-libraries.row', {
-						name: row.name,
-						version: row.version,
-						where: where(row),
-						flaws: say('sec-libraries.flaws', { n: row.flaws }),
-						worst: worst(row),
-						ids: row.ids.length ? say('sec-libraries.ids', { list: { items: row.ids } }) : '',
-						summary: index === 0 && row.summary ? ' ' + row.summary.replace(/\.?$/, '.') : '',
-					})
-				),
+			items: flawed.slice(0, 4).map((row, index) =>
+				say('sec-libraries.row', {
+					name: row.name,
+					version: row.version,
+					where: where(row),
+					flaws: say('sec-libraries.flaws', { n: row.flaws }),
+					worst: worst(row),
+					ids: row.ids.length ? say('sec-libraries.ids', { list: { items: row.ids } }) : '',
+					summary: index === 0 && row.summary ? ' ' + row.summary.replace(/\.?$/, '.') : '',
+				})
+			),
 			sep: ' ',
 		},
 		more: flawed.length > 4 ? say('sec-libraries.more', { n: flawed.length - 4 }) : '',
@@ -1314,9 +1272,7 @@ function browserChecks(b, add, ctx) {
 			const locatorHint = group.selector
 				? ' matching ' + group.selector
 				: group.role || group.name
-					? ' matching role ' +
-						(group.role || 'node') +
-						(group.name ? ' named “' + group.name + '”' : '')
+					? ' matching role ' + (group.role || 'node') + (group.name ? ' named “' + group.name + '”' : '')
 					: '';
 			add(
 				'Accessibility',
@@ -1328,9 +1284,7 @@ function browserChecks(b, add, ctx) {
 					version: axe.version,
 					elements: say('a11y.elements', { n: group.count }),
 					pages: some(group.pages, 3),
-					example: examples.length
-						? say('a11y.example', { list: { items: examples.slice(0, 2), join: 'and' } })
-						: '',
+					example: examples.length ? say('a11y.example', { list: { items: examples.slice(0, 2), join: 'and' } }) : '',
 					impact: say('ax.impact.' + group.impact),
 					locator: locatorHint,
 				}),
@@ -2339,48 +2293,7 @@ function analyze(input) {
 	});
 
 	// SEO
-	const linked = pages.filter((page) => page.depth > 0);
-	const blocked = linked.filter(blockedAnswer);
-	const broken = pages
-		.map((page, index) => ({ page, index }))
-		.filter(({ page }) => page.depth > 0 && page.status >= 400 && !blockedAnswer(page));
-	const unanswered = pages.filter((page) => page.depth > 0 && !page.status && !page.challenge);
-	if (unanswered.length) {
-		add(
-			'SEO',
-			'person',
-			'info',
-			'seo-unanswered-links',
-			say('seo-unanswered-links.title', { n: unanswered.length }),
-			say('seo-unanswered-links.evidence', {
-				list: {
-					items: unanswered
-						.slice(0, 5)
-						.map((page) => say('pathError', { path: page.path || page.url, error: page.error || say('noAnswer') })),
-					sep: '. ',
-				},
-			}),
-			say('seo-unanswered-links.fix'),
-			{ pages: unanswered.map((page) => page.path || page.url), cases: ['FN-06', 'LK-01'] }
-		);
-	}
-	if (blocked.length) {
-		add(
-			'SEO',
-			'person',
-			'info',
-			'seo-blocked-links',
-			say('seo-blocked-links.title', { n: blocked.length }),
-			say('seo-blocked-links.evidence', {
-				list: some(
-					blocked.map((page) => say('pathNote', { path: page.path || page.url, note: blockedReasonSaid(page) })),
-					4
-				),
-			}),
-			say('seo-blocked-links.fix'),
-			{ pages: blocked.map((page) => page.path || page.url), cases: ['FN-06', 'LK-01'] }
-		);
-	}
+	const { linked, blocked } = seoLane.linkFindings({ pages, sources, outbound: extras.outbound }, add);
 	const partialRead = linked.length >= 2 && blocked.length * 2 > linked.length;
 	const warningMsgs = [];
 	if (home.readInBrowser)
@@ -2402,180 +2315,6 @@ function analyze(input) {
 			say('warn.partial', { blocked: blocked.length, linked: say('linkedPagesN', { n: linked.length }) })
 		);
 	const warnings = warningMsgs.map(english);
-	if (broken.length) {
-		add(
-			'SEO',
-			'fail',
-			'high',
-			'seo-broken-links',
-			say('seo-broken-links.title', { n: broken.length }),
-			say('listDot', {
-				list: {
-					items: broken.slice(0, 5).map(({ page, index }) =>
-						say('seo-broken-links.row', {
-							path: page.path || page.url,
-							status: page.status || page.error || say('nothing'),
-							from: sources.get(index) ? say('linkedFrom', { list: some(sources.get(index), 2) }) : '',
-						})
-					),
-					sep: '. ',
-				},
-			}),
-			say('seo-broken-links.fix'),
-			{ pages: broken.map(({ page }) => page.path || page.url), effort: 'hours', cases: ['FN-06', 'LK-01'] }
-		);
-	} else if (pages.length > 1 && !unanswered.length && !blocked.length) {
-		add(
-			'SEO',
-			'pass',
-			'info',
-			'seo-broken-links',
-			say('seo-broken-links.pass.title'),
-			say('seo-broken-links.pass.evidence', { n: pages.length - 1 }),
-			'',
-			{ cases: ['FN-06', 'LK-01'] }
-		);
-	}
-	const outbound = extras.outbound;
-	if (outbound && (outbound.checked || outbound.httpCount)) {
-		const ofKind = (kind) => (outbound.rows || []).filter((row) => row.kind === kind);
-		const linkedFrom = (row) => (row.from && row.from.length ? say('linkedFrom', { list: some(row.from, 2) }) : '');
-		const fromPages = (list) => [
-			...new Set(
-				[].concat.apply(
-					[],
-					list.map((row) => row.from || [])
-				)
-			),
-		];
-		const checked = say('seo-external.checked', {
-			n: outbound.checked,
-			of: outbound.found > outbound.checked ? say('seo-external.of', { found: outbound.found }) : '',
-		});
-		const dead = ofKind('broken');
-		if (dead.length)
-			add(
-				'SEO',
-				'risk',
-				'medium',
-				'seo-external-links',
-				say('seo-external-links.title', { n: dead.length }),
-				say('seo-external-links.evidence', {
-					list: {
-						items: dead
-							.slice(0, 5)
-							.map((row) =>
-								row.error
-									? say('seo-external.gave', { url: row.url, error: row.error, from: linkedFrom(row) })
-									: say('seo-external.answered', { url: row.url, status: row.status, from: linkedFrom(row) })
-							),
-						sep: '. ',
-					},
-					checked,
-				}),
-				say('seo-external-links.fix'),
-				{ pages: fromPages(dead), count: dead.length, effort: 'hours' }
-			);
-		else if (outbound.checked)
-			add(
-				'SEO',
-				'pass',
-				'info',
-				'seo-external-links',
-				say('seo-external-links.pass.title'),
-				say('seo-external-links.pass.evidence', { n: outbound.ok || 0, checked }),
-				''
-			);
-		const moved = ofKind('moved');
-		if (moved.length)
-			add(
-				'SEO',
-				'risk',
-				'low',
-				'seo-external-moved',
-				say('seo-external-moved.title', { n: moved.length }),
-				say('seo-external-moved.evidence', {
-					list: some(
-						moved.map((row) =>
-							say('seo-external-moved.row', {
-								url: row.url,
-								final: row.final || say('seo-external-moved.http'),
-								from: linkedFrom(row),
-							})
-						),
-						4
-					),
-				}),
-				say('seo-external-moved.fix'),
-				{ pages: fromPages(moved), count: moved.length, effort: 'hours' }
-			);
-		const refused = ofKind('blocked');
-		if (refused.length)
-			add(
-				'SEO',
-				'person',
-				'info',
-				'seo-external-blocked',
-				say('seo-external-blocked.title', { n: refused.length }),
-				say('seo-external-blocked.evidence', {
-					list: some(
-						refused.map((row) => say('seo-external.answered', { url: row.url, status: row.status, from: '' })),
-						4
-					),
-				}),
-				say('seo-external-blocked.fix'),
-				{ pages: fromPages(refused), count: refused.length }
-			);
-		if (outbound.httpCount)
-			add(
-				'SEO',
-				'risk',
-				'low',
-				'seo-external-http',
-				say('seo-external-http.title', { n: outbound.httpCount }),
-				say('seo-external-http.evidence', {
-					list: some(
-						(outbound.http || []).map((row) => say('urlFrom', { url: row.url, from: linkedFrom(row) })),
-						4
-					),
-				}),
-				say('seo-external-http.fix'),
-				{ pages: fromPages(outbound.http || []), count: outbound.httpCount, effort: 'minutes' }
-			);
-	}
-
-	const redirected = pages.filter((page) => page.depth > 0 && page.hops > 0 && !blockedAnswer(page));
-	if (redirected.length) {
-		add(
-			'SEO',
-			'risk',
-			'low',
-			'seo-internal-redirects',
-			say('seo-internal-redirects.title', { n: redirected.length }),
-			say('seo-internal-redirects.evidence', {
-				list: {
-					items: redirected
-						.slice(0, 4)
-						.map((page) => say('pathArrow', { from: pathOf(page.requested || ''), to: page.path })),
-				},
-			}),
-			say('seo-internal-redirects.fix'),
-			{ pages: redirected.map((page) => page.path), effort: 'minutes' }
-		);
-	}
-
-	if ((home.hops || 0) >= 2) {
-		add(
-			'SEO',
-			'risk',
-			'low',
-			'seo-redirect-chain',
-			say('seo-redirect-chain.title', { hops: home.hops }),
-			say('seo-redirect-chain.evidence', { hops: home.hops, path: home.path }),
-			say('seo-redirect-chain.fix'),
-			{ effort: 'minutes' }
-		);
-	}
 
 	const allNoindex = indexability.filter((row) => row.reason === 'noindex');
 	const fullSitemap =
@@ -2643,170 +2382,9 @@ function analyze(input) {
 		);
 	}
 	const noindexPaths = new Set(allNoindex.map((row) => row.path));
-	const noCanonical = read.filter(
-		(page) => !(page.inspect.seo && page.inspect.seo.canonicalAbs) && !noindexPaths.has(page.path || pathOf(page.url))
-	);
-	if (noCanonical.length && read.length) {
-		add(
-			'SEO',
-			'risk',
-			'low',
-			'seo-canonical-missing',
-			say('seo-canonical-missing.title', { n: noCanonical.length }),
-			say('seo-canonical-missing.evidence', {
-				list: some(
-					noCanonical.map((page) => page.path),
-					4
-				),
-			}),
-			say('seo-canonical-missing.fix'),
-			{ pages: noCanonical.map((page) => page.path), effort: 'minutes', cases: ['CT-02'] }
-		);
-	}
-
-	const untitled = read.filter((page) => !page.inspect.title);
-	if (untitled.length) {
-		add(
-			'SEO',
-			'fail',
-			'high',
-			'seo-title-missing',
-			say('seo-title-missing.title', { n: untitled.length }),
-			say('listDot', {
-				list: some(
-					untitled.map((page) => page.path),
-					4
-				),
-			}),
-			say('seo-title-missing.fix'),
-			{ pages: untitled.map((page) => page.path), effort: 'minutes', cases: ['FN-02', 'FN-07'] }
-		);
-	} else if (read.length)
-		add(
-			'SEO',
-			'pass',
-			'info',
-			'seo-title-missing',
-			say('seo-title-missing.pass.title'),
-			say('pagesChecked', { n: read.length }),
-			'',
-			{ cases: ['FN-02', 'FN-07'] }
-		);
-	const groupBy = (getter) => {
-		const map = new Map();
-		read.forEach((page) => {
-			if (!indexablePaths.has(page.path)) return;
-			const value = getter(page);
-			if (!value) return;
-			if (!map.has(value)) map.set(value, { paths: [], urls: new Set() });
-			const entry = map.get(value);
-			entry.paths.push(page.path);
-			entry.urls.add(normal(page.url));
-		});
-		return [...map.entries()]
-			.filter((pair) => pair[1].urls.size > 1)
-			.map(([value, entry]) => ({ value, paths: entry.paths }));
-	};
-	const dupTitles = groupBy((page) => page.inspect.title);
-	const dupDescriptions = groupBy((page) => page.inspect.description);
-	if (dupTitles.length) {
-		add(
-			'SEO',
-			'risk',
-			'medium',
-			'seo-duplicate-titles',
-			say('seo-duplicate-titles.title', { n: dupTitles.length }),
-			say('listDot', {
-				list: {
-					items: dupTitles
-						.slice(0, 3)
-						.map((item) => say('seo-duplicate.row', { value: item.value.slice(0, 70), pages: some(item.paths, 3) })),
-					sep: '. ',
-				},
-			}),
-			say('seo-duplicate-titles.fix'),
-			{
-				pages: [].concat.apply(
-					[],
-					dupTitles.map((item) => item.paths)
-				),
-				effort: 'hours',
-				cases: ['FN-08'],
-			}
-		);
-	}
-	const noDescription = read.filter((page) => !page.inspect.description);
-	if (noDescription.length) {
-		add(
-			'SEO',
-			'risk',
-			'medium',
-			'seo-description-missing',
-			say('seo-description-missing.title', { n: noDescription.length }),
-			say('seo-description-missing.evidence', {
-				list: some(
-					noDescription.map((page) => page.path),
-					4
-				),
-			}),
-			say('seo-description-missing.fix'),
-			{ pages: noDescription.map((page) => page.path), effort: 'hours', cases: ['CT-01'] }
-		);
-	} else if (read.length)
-		add(
-			'SEO',
-			'pass',
-			'info',
-			'seo-description-missing',
-			say('seo-description-missing.pass.title'),
-			say('pagesChecked', { n: read.length }),
-			'',
-			{ cases: ['CT-01'] }
-		);
-	if (dupDescriptions.length) {
-		add(
-			'SEO',
-			'risk',
-			'low',
-			'seo-duplicate-descriptions',
-			say('seo-duplicate-descriptions.title', { n: dupDescriptions.length }),
-			say('listDot', {
-				list: {
-					items: dupDescriptions
-						.slice(0, 2)
-						.map((item) => say('seo-duplicate.rowCut', { value: item.value.slice(0, 70), pages: some(item.paths, 3) })),
-					sep: '. ',
-				},
-			}),
-			say('seo-duplicate-descriptions.fix'),
-			{
-				pages: [].concat.apply(
-					[],
-					dupDescriptions.map((item) => item.paths)
-				),
-				effort: 'hours',
-				cases: ['CT-01'],
-			}
-		);
-	}
-	const longTitles = read.filter((page) => (page.inspect.title || '').length > 65);
-	if (longTitles.length) {
-		add(
-			'SEO',
-			'risk',
-			'low',
-			'seo-title-length',
-			say('seo-title-length.title', { n: longTitles.length }),
-			say('seo-title-length.evidence', {
-				list: some(
-					longTitles.map((page) => say('pathNote', { path: page.path, note: page.inspect.title.length })),
-					4
-				),
-			}),
-			say('seo-title-length.fix'),
-			{ pages: longTitles.map((page) => page.path), effort: 'minutes' }
-		);
-	}
+	const seoMeta = seoLane.metaFindings(read, add, { indexablePaths, noindexPaths });
+	const dupTitles = (seoMeta && seoMeta.dupTitles) || [];
+	const dupDescriptions = (seoMeta && seoMeta.dupDescriptions) || [];
 	const thin = read.filter(
 		(page) => page.depth > 0 && indexablePaths.has(page.path) && (page.inspect.words || 0) < 150
 	);
@@ -2830,125 +2408,10 @@ function analyze(input) {
 	const contentGapReport = contentGap.findings(read, add, { indexablePaths });
 
 	// Sitemap compared with the crawl.
-	const sitemap = extras.sitemap || {};
-	const sitemapSet = new Set((sitemap.urls || []).map(normal));
-	const sitemapReport = {
-		found: !!(sitemap.urls && sitemap.urls.length),
-		source: sitemap.source || '',
-		count: (sitemap.urls || []).length,
-		status: sitemap.status || 0,
-		partial: !!sitemap.partial,
-		notListed: [],
-		listedNotIndexable: [],
-		notLinked: [],
-		offHost: 0,
-	};
-	if (sitemapReport.found) {
-		sitemapReport.offHost = (sitemap.urls || []).filter((url) => hostOf(url) !== host).length;
-		// A partial read cannot prove a page is absent from the rest of the sitemap.
-		if (!sitemapReport.partial)
-			sitemapReport.notListed = indexable
-				.filter((row) => !sitemapSet.has(normal(origin + row.path)))
-				.map((row) => row.path)
-				.slice(0, 40);
-		const listedRows = indexability
-			.filter((row) => !row.indexable && sitemapSet.has(normal(origin + row.path)))
-			.slice(0, 40);
-		sitemapReport.listedNotIndexable = listedRows.map((row) => row.path + ' (' + row.reason + ')');
-		const linked = new Set();
-		pages.forEach((page) => ((page.inspect && page.inspect.links) || []).forEach((link) => linked.add(normal(link))));
-		linked.add(normal(home.url));
-		sitemapReport.notLinked = (sitemap.urls || [])
-			.filter((url) => hostOf(url) === host && !linked.has(normal(url)))
-			.map(pathOf)
-			.slice(0, 40);
-		if (sitemapReport.listedNotIndexable.length) {
-			add(
-				'SEO',
-				'risk',
-				'medium',
-				'seo-sitemap-dirty',
-				say('seo-sitemap-dirty.title', { n: listedRows.length }),
-				say('listDot', {
-					list: some(
-						listedRows.map((row) => say('pathNote', { path: row.path, note: row.reasonMsg || row.reason })),
-						4
-					),
-				}),
-				say('seo-sitemap-dirty.fix'),
-				{ pages: sitemapReport.listedNotIndexable, effort: 'minutes', cases: ['SEO-03'] }
-			);
-		}
-		if (sitemapReport.notListed.length) {
-			add(
-				'SEO',
-				'risk',
-				'low',
-				'seo-sitemap-missing-pages',
-				say('seo-sitemap-missing-pages.title', { n: sitemapReport.notListed.length }),
-				say('listDot', { list: some(sitemapReport.notListed, 4) }),
-				say('seo-sitemap-missing-pages.fix'),
-				{ pages: sitemapReport.notListed, effort: 'minutes', cases: ['SEO-03'] }
-			);
-		}
-		if (sitemapReport.offHost) {
-			const offHosts = {};
-			(sitemap.urls || [])
-				.map(hostOf)
-				.filter((name) => name !== host)
-				.forEach((name) => {
-					offHosts[name] = (offHosts[name] || 0) + 1;
-				});
-			const offRows = Object.keys(offHosts)
-				.sort((a, b) => offHosts[b] - offHosts[a])
-				.map((name) => say('pathNote', { path: name || say('seo-sitemap-offhost.unreadable'), note: offHosts[name] }));
-			add(
-				'SEO',
-				'risk',
-				'medium',
-				'seo-sitemap-offhost',
-				say('seo-sitemap-offhost.title', { n: sitemapReport.offHost }),
-				say('seo-sitemap-offhost.evidence', { source: pathOf(sitemapReport.source), list: some(offRows, 3), host }),
-				say('seo-sitemap-offhost.fix'),
-				{ count: sitemapReport.offHost, effort: 'minutes', cases: ['SEO-03'] }
-			);
-		}
-		if (!sitemapReport.listedNotIndexable.length && !sitemapReport.notListed.length && !sitemapReport.offHost) {
-			if (sitemapReport.partial)
-				add(
-					'SEO',
-					'pass',
-					'info',
-					'seo-sitemap',
-					say('seo-sitemap.partial.title'),
-					say('seo-sitemap.partial.evidence', { n: sitemapReport.count, source: pathOf(sitemapReport.source) }),
-					'',
-					{ cases: ['SEO-03'] }
-				);
-			else
-				add(
-					'SEO',
-					'pass',
-					'info',
-					'seo-sitemap',
-					say('seo-sitemap.pass.title'),
-					say('seo-sitemap.pass.evidence', { n: sitemapReport.count, source: pathOf(sitemapReport.source) }),
-					'',
-					{ cases: ['SEO-03'] }
-				);
-		}
-	} else {
-		add(
-			'SEO',
-			'risk',
-			'medium',
-			'seo-sitemap',
-			say('seo-sitemap.title'),
-			robots.sitemaps.length ? say('seo-sitemap.named', { url: robots.sitemaps[0] }) : say('seo-sitemap.none'),
-			say('seo-sitemap.fix'),
-			{ effort: 'hours', cases: ['SEO-03'] }
-		);
-	}
+	const sitemapReport = seoLane.sitemapFindings(
+		{ pages, home, indexable, indexability, origin, host, robots, sitemap: extras.sitemap },
+		add
+	);
 
 	// Language alternates.
 	const hreflangIssues = [];
@@ -2985,162 +2448,11 @@ function analyze(input) {
 		});
 	}
 
-	// Structured data.
-	const schemaErrors = read.reduce((sum, page) => sum + ((page.inspect.schema && page.inspect.schema.errors) || 0), 0);
-	const schemaGaps = [];
-	const schemaTypes = new Set();
-	read.forEach((page) => {
-		((page.inspect.schema && page.inspect.schema.items) || []).forEach((item) => {
-			(item.types || []).forEach((type) => schemaTypes.add(type));
-			(item.types || []).forEach((type) => {
-				const need = REQUIRED_PROPS[type] || (localProfile.isLocalType(type) ? REQUIRED_PROPS.LocalBusiness : null);
-				if (!need) return;
-				const missing = need
-					.filter((prop) =>
-						Array.isArray(prop) ? !prop.some((one) => item.props.indexOf(one) !== -1) : item.props.indexOf(prop) === -1
-					)
-					.map((prop) => (Array.isArray(prop) ? { items: prop, join: 'or' } : prop));
-				if (missing.length)
-					schemaGaps.push(say('seo-schema.gap', { path: page.path, type, props: { items: missing } }));
-			});
-		});
-	});
-	if (schemaErrors) {
-		const brokenOn = read.filter((page) => page.inspect.schema && page.inspect.schema.errors).map((page) => page.path);
-		add(
-			'SEO',
-			'fail',
-			'medium',
-			'seo-schema-parse',
-			say('seo-schema-parse.title', { n: schemaErrors }),
-			say('seo-schema-parse.evidence', { list: some(brokenOn, 4) }),
-			say('seo-schema-parse.fix'),
-			{ pages: brokenOn, count: schemaErrors, effort: 'minutes', cases: ['CT-04'] }
-		);
-	}
-	if (schemaGaps.length) {
-		add(
-			'SEO',
-			'risk',
-			'medium',
-			'seo-schema-props',
-			say('seo-schema-props.title', { n: schemaGaps.length }),
-			say('listDot', { list: some(schemaGaps, 3) }),
-			say('seo-schema-props.fix'),
-			{ count: schemaGaps.length, effort: 'hours', cases: ['CT-04'] }
-		);
-	}
-	if (!schemaTypes.size) {
-		add(
-			'SEO',
-			'risk',
-			'low',
-			'seo-schema',
-			say('seo-schema.title'),
-			say('seo-schema.evidence'),
-			say('seo-schema.fix'),
-			{ effort: 'hours', cases: ['CT-04'] }
-		);
-	} else if (!schemaErrors && !schemaGaps.length) {
-		add(
-			'SEO',
-			'pass',
-			'info',
-			'seo-schema',
-			say('seo-schema.pass.title'),
-			say('seo-schema.pass.evidence', { list: some([...schemaTypes], 6) }),
-			'',
-			{ cases: ['CT-04'] }
-		);
-	}
+	const { schemaTypes } = seoLane.schemaFindings(read, add);
 	localChecks(extras.local, host, add);
 
-	// Social previews.
 	const social = face.social || {};
-	const socialMissing = [];
-	if (!social.ogTitle) socialMissing.push('og:title');
-	if (!social.ogDescription) socialMissing.push('og:description');
-	if (!social.ogImage) socialMissing.push('og:image');
-	if (!social.ogUrl) socialMissing.push('og:url');
-	if (!social.twitterCard) socialMissing.push('twitter:card');
-	if (social.ogImage && !/^https:\/\//i.test(social.ogImage)) socialMissing.push(say('seo-social.httpsImage'));
-	if (socialMissing.length) {
-		add(
-			'SEO',
-			'risk',
-			socialMissing.indexOf('og:image') !== -1 ? 'medium' : 'low',
-			'seo-social',
-			say('seo-social.title', { list: some(socialMissing, 5) }),
-			say('seo-social.evidence'),
-			say('seo-social.fix'),
-			{ effort: 'minutes', cases: ['CT-03'] }
-		);
-	} else {
-		add('SEO', 'pass', 'info', 'seo-social', say('seo-social.pass.title'), say('seo-social.pass.evidence'), '', {
-			cases: ['CT-03'],
-		});
-	}
-	if (social.ogUrl && face.seo && face.seo.canonicalAbs && normal(social.ogUrl) !== normal(face.seo.canonicalAbs)) {
-		add(
-			'SEO',
-			'risk',
-			'low',
-			'seo-social-url',
-			say('seo-social-url.title'),
-			say('seo-social-url.evidence', {
-				ogUrl: shownAgainst(social.ogUrl, home.url),
-				canonical: shownAgainst(face.seo.canonicalAbs, home.url),
-			}),
-			say('seo-social-url.fix'),
-			{ effort: 'minutes', cases: ['CT-03'] }
-		);
-	}
-	const shareImage = extras.shareImage || null;
-	if (shareImage && social.ogImage) {
-		const notImage = shareImage.contentType && !/^image\//i.test(shareImage.contentType);
-		if (!shareImage.status || shareImage.status >= 400 || notImage) {
-			add(
-				'SEO',
-				'fail',
-				'medium',
-				'seo-social-image',
-				say('seo-social-image.broken.title'),
-				say('seo-social-image.broken.evidence', {
-					url: shownAgainst(social.ogImage, home.url),
-					detail: notImage
-						? say('seo-social-image.broken.notImage', { type: shareImage.contentType })
-						: say('seo-social-image.broken.status', { status: shareImage.status || say('noAnswer') }),
-				}),
-				say('seo-social-image.broken.fix'),
-				{ effort: 'minutes', cases: ['CT-03'] }
-			);
-		} else if (shareImage.overLimit || shareImage.bytes > 300 * 1024) {
-			add(
-				'SEO',
-				'risk',
-				'low',
-				'seo-social-image',
-				say('seo-social-image.large.title'),
-				say('seo-social-image.large.evidence', {
-					url: shownAgainst(social.ogImage, home.url),
-					kb: Math.max(301, Math.round((shareImage.bytes || 307200) / 1024)),
-				}),
-				say('seo-social-image.large.fix'),
-				{ effort: 'minutes', cases: ['CT-03'] }
-			);
-		}
-	}
-	if (!face.icon)
-		add(
-			'SEO',
-			'risk',
-			'low',
-			'seo-favicon',
-			say('seo-favicon.title'),
-			say('seo-favicon.evidence'),
-			say('seo-favicon.fix'),
-			{ effort: 'minutes' }
-		);
+	seoLane.socialFindings({ face, home, extras }, add);
 
 	const soft = extras.soft404 || {};
 	if (soft.status === 200) {
@@ -3167,22 +2479,7 @@ function analyze(input) {
 		);
 	}
 
-	if (!(face.signals && face.signals.viewport)) {
-		add(
-			'SEO',
-			'fail',
-			'high',
-			'seo-viewport',
-			say('seo-viewport.title'),
-			say('seo-viewport.evidence'),
-			say('seo-viewport.fix'),
-			{ effort: 'minutes', cases: ['MB-01', 'VIS-02'] }
-		);
-	} else {
-		add('SEO', 'pass', 'info', 'seo-viewport', say('seo-viewport.pass.title'), say('seo-viewport.pass.evidence'), '', {
-			cases: ['MB-01', 'VIS-02'],
-		});
-	}
+	seoLane.viewportFindings(face, add);
 
 	// GEO
 	const crawlers = AI_BOTS.map((bot) => {
@@ -3206,15 +2503,13 @@ function analyze(input) {
 			say('geo-crawlers.title', { n: answerBlocked.length }),
 			say('geo-crawlers.evidence', {
 				list: {
-					items: answerBlocked
-						.slice(0, 5)
-						.map((bot) =>
-							say('geo-crawlers.row', {
-								token: bot.token,
-								product: bot.product,
-								rule: bot.rule ? say('geo-crawlers.by', { rule: bot.rule }) : '',
-							})
-						),
+					items: answerBlocked.slice(0, 5).map((bot) =>
+						say('geo-crawlers.row', {
+							token: bot.token,
+							product: bot.product,
+							rule: bot.rule ? say('geo-crawlers.by', { rule: bot.rule }) : '',
+						})
+					),
 				},
 			}),
 			say('geo-crawlers.fix'),
@@ -3302,10 +2597,7 @@ function analyze(input) {
 	const geoAgentReports = geoAgent.findings({ extras, pages }, add);
 	const cite = extras.geoCitation;
 	if (cite && cite.ok && cite.citations && cite.citations.length) {
-		geoCitation.findings(
-			{ brandHost: cite.brandHost || host, topic: cite.topic, citations: cite.citations },
-			add
-		);
+		geoCitation.findings({ brandHost: cite.brandHost || host, topic: cite.topic, citations: cite.citations }, add);
 	}
 	const llmsReport = geoAgentReports.llms;
 	const homeSchema = (face.schema && face.schema.items) || [];
@@ -4941,8 +4233,7 @@ function analyze(input) {
 			gscInput.reviewedPaths && gscInput.reviewedPaths.length
 				? gscInput.reviewedPaths
 				: indexable.map((row) => row.path).filter(Boolean);
-		const gscPayload =
-			reviewedPaths.length ? Object.assign({}, gscInput, { reviewedPaths }) : gscInput;
+		const gscPayload = reviewedPaths.length ? Object.assign({}, gscInput, { reviewedPaths }) : gscInput;
 		gscOutcomes.findings(gscPayload, add);
 		cannibalMapReport = gscOutcomes.cannibalMap(gscPayload);
 	}
@@ -5259,7 +4550,10 @@ function analyze(input) {
 		analytics,
 		security,
 		trust: trustGrade.trustGrade(findings),
-		outcomes: outcomes.build({ findings: ordered, score: { overall, grade: grade(overall), areas, totals, severities } }),
+		outcomes: outcomes.build({
+			findings: ordered,
+			score: { overall, grade: grade(overall), areas, totals, severities },
+		}),
 		chat,
 		carbon,
 		headOrder: headReport,
