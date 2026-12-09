@@ -24,6 +24,15 @@ const GAP_REPORT = {
 	},
 };
 
+test('URL_REVIEW_INDEXNOW_CONTENT_GAP is documented in functions/.env.example with prod default 1 (#4894)', () => {
+	const text = require('node:fs').readFileSync(
+		require('node:path').join(__dirname, '../../functions/.env.example'),
+		'utf8'
+	);
+	assert.match(text, /^URL_REVIEW_INDEXNOW_CONTENT_GAP=1$/m);
+	assert.match(text, /url-review-ops-flags\.md/);
+});
+
 test('enabled is off by default and on with URL_REVIEW_INDEXNOW_CONTENT_GAP=1', () => {
 	assert.equal(gap.enabled({ env: {} }), false);
 	assert.equal(gap.enabled({ env: { URL_REVIEW_INDEXNOW_CONTENT_GAP: '1' } }), true);

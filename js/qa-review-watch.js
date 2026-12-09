@@ -24,7 +24,23 @@
 		Playwright: 'playwright.svg',
 	};
 	const LOGO_VERSION = '20261110';
-	const KINDS = ['lists', 'linked', 'hacked', 'lookalike', 'exposed', 'mail', 'blocklist', 'headers', 'tls', 'a11y', 'targeted'];
+	const KINDS = [
+		'lists',
+		'linked',
+		'hacked',
+		'lookalike',
+		'exposed',
+		'mail',
+		'blocklist',
+		'headers',
+		'tls',
+		'a11y',
+		'targeted',
+		'seo',
+		'geo',
+		'perf',
+		'forms',
+	];
 	const WARN_DAYS = 21;
 	const BOT_UA =
 		'Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.6723.116 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)';
@@ -68,6 +84,10 @@
 				tls: 'Certificate and uptime',
 				a11y: 'Accessibility',
 				targeted: 'Attack and exploit sources',
+				seo: 'Search basics',
+				geo: 'AI answers',
+				perf: 'Page speed',
+				forms: 'Forms and layout',
 				regression: 'Fix regression',
 			},
 			verdict: { fail: 'fails', risk: 'at risk', person: 'needs a person', pass: 'passes', gone: 'no longer flagged' },
@@ -126,6 +146,22 @@
 			],
 			targetedSources: ' (sources read at review: {list})',
 			targetedSourcesNote: 'Sources read at review: {list}',
+			seo: [
+				'Search basics on {host} stay in place',
+				'This review found search problems such as a missing title or description, a noindex tag or a broken sitemap. The case rechecks the pages and keys the review named and will fail the build if a problem returns. Its script is not in the download yet.',
+			],
+			geo: [
+				'AI crawlers keep seeing {host}',
+				'This review found problems that hide the site from AI answers, such as blocked AI crawlers, a missing llms.txt or content that only appears after JavaScript. The case rechecks them and will fail the build if one returns. Its script is not in the download yet.',
+			],
+			perf: [
+				'Page speed on {host} stays within its budget',
+				'This review found slow-page signs: Core Web Vitals, the order of the head or the carbon rating. The case rechecks them in a browser and will fail the build if one gets worse. Its script is not in the download yet.',
+			],
+			forms: [
+				'Forms and layout on {host} stay usable',
+				'This review found form problems on the start page, such as fields without labels, forms with no submit path, wrong input types or fixed widths that overflow a phone. The case rechecks the keys the review named in a browser and will fail the build if one returns. Its script is not in the download yet.',
+			],
 			fixTitle: 'Fixed by your fix package: keep it fixed',
 			fixIntro:
 				'The re-review marked these findings fixed. Each pin reruns its cases every day, so a fix cannot quietly come undone.',
@@ -162,6 +198,10 @@
 				tls: 'Zertifikat und Erreichbarkeit',
 				a11y: 'Barrierefreiheit',
 				targeted: 'Angriffs- und Exploit-Quellen',
+				seo: 'Suchgrundlagen',
+				geo: 'KI-Antworten',
+				perf: 'Seitengeschwindigkeit',
+				forms: 'Formulare und Layout',
 				regression: 'Rückfall nach Behebung',
 			},
 			verdict: {
@@ -226,6 +266,22 @@
 			],
 			targetedSources: ' (gelesene Quellen: {list})',
 			targetedSourcesNote: 'Gelesene Quellen: {list}',
+			seo: [
+				'Die Suchgrundlagen von {host} bleiben erhalten',
+				'Diese Prüfung hat Suchprobleme gefunden, etwa einen fehlenden Titel oder eine fehlende Beschreibung, ein noindex-Tag oder eine defekte Sitemap. Der Fall prüft die genannten Seiten und Schlüssel erneut und lässt den Build scheitern, sobald ein Problem zurückkehrt. Sein Skript ist noch nicht im Download enthalten.',
+			],
+			geo: [
+				'KI-Crawler sehen {host} weiterhin',
+				'Diese Prüfung hat Probleme gefunden, die die Website vor KI-Antworten verbergen, etwa gesperrte KI-Crawler, eine fehlende llms.txt oder Inhalte, die erst nach JavaScript erscheinen. Der Fall prüft sie erneut und lässt den Build scheitern, sobald eines zurückkehrt. Sein Skript ist noch nicht im Download enthalten.',
+			],
+			perf: [
+				'Die Seitengeschwindigkeit von {host} bleibt im Rahmen',
+				'Diese Prüfung hat Zeichen einer langsamen Seite gefunden: Core Web Vitals, die Reihenfolge im Head oder die CO₂-Bewertung. Der Fall prüft sie erneut in einem Browser und lässt den Build scheitern, sobald einer schlechter wird. Sein Skript ist noch nicht im Download enthalten.',
+			],
+			forms: [
+				'Formulare und Layout auf {host} bleiben nutzbar',
+				'Diese Prüfung hat Formularprobleme auf der Startseite gefunden, etwa Felder ohne Label, Formulare ohne Absenden-Weg, falsche Eingabetypen oder feste Breiten, die auf dem Handy überlaufen. Der Fall prüft die benannten Schlüssel erneut in einem Browser und lässt den Build scheitern, sobald eines zurückkehrt. Sein Skript ist noch nicht im Download enthalten.',
+			],
 			fixTitle: 'Durch Ihr Behebungspaket behoben: so soll es bleiben',
 			fixIntro:
 				'Die erneute Prüfung hat diese Befunde als behoben markiert. Jede Fixierung führt ihre Fälle täglich erneut aus, damit eine Behebung nicht unbemerkt verloren geht.',
@@ -262,6 +318,10 @@
 				tls: 'Certificado y disponibilidad',
 				a11y: 'Accesibilidad',
 				targeted: 'Fuentes de ataque y exploits',
+				seo: 'Básicos de búsqueda',
+				geo: 'Respuestas de IA',
+				perf: 'Velocidad de página',
+				forms: 'Formularios y diseño',
 				regression: 'Regresión de un arreglo',
 			},
 			verdict: {
@@ -326,6 +386,22 @@
 			],
 			targetedSources: ' (fuentes leídas en la revisión: {list})',
 			targetedSourcesNote: 'Fuentes leídas en la revisión: {list}',
+			seo: [
+				'Lo básico de búsqueda de {host} se mantiene',
+				'Esta revisión encontró problemas de búsqueda, como un título o una descripción ausentes, una etiqueta noindex o un sitemap roto. El caso vuelve a comprobar las páginas y claves señaladas y hará fallar el build si un problema regresa. Su script aún no está en la descarga.',
+			],
+			geo: [
+				'Los rastreadores de IA siguen viendo {host}',
+				'Esta revisión encontró problemas que ocultan el sitio a las respuestas de IA, como rastreadores de IA bloqueados, un llms.txt ausente o contenido que solo aparece con JavaScript. El caso los vuelve a comprobar y hará fallar el build si alguno regresa. Su script aún no está en la descarga.',
+			],
+			perf: [
+				'La velocidad de {host} se mantiene dentro de su límite',
+				'Esta revisión encontró señales de página lenta: Core Web Vitals, el orden del head o la calificación de carbono. El caso las vuelve a comprobar en un navegador y hará fallar el build si alguna empeora. Su script aún no está en la descarga.',
+			],
+			forms: [
+				'Los formularios y el diseño de {host} siguen siendo utilizables',
+				'Esta revisión encontró problemas de formulario en la página de inicio, como campos sin etiqueta, formularios sin forma de envío, tipos de entrada equivocados o anchos fijos que desbordan un celular. El caso vuelve a comprobar las claves señaladas en un navegador y hará fallar el build si una regresa. Su script aún no está en la descarga.',
+			],
 			fixTitle: 'Arreglado con tu paquete: que siga arreglado',
 			fixIntro:
 				'La nueva revisión marcó estos hallazgos como arreglados. Cada fijación vuelve a ejecutar sus casos cada día, para que un arreglo no se deshaga sin que nadie lo note.',
@@ -362,6 +438,10 @@
 				tls: 'Certificat et disponibilité',
 				a11y: 'Accessibilité',
 				targeted: 'Sources d’attaque et d’exploit',
+				seo: 'Bases du référencement',
+				geo: 'Réponses d’IA',
+				perf: 'Vitesse de page',
+				forms: 'Formulaires et mise en page',
 				regression: 'Régression d’un correctif',
 			},
 			verdict: {
@@ -426,6 +506,22 @@
 			],
 			targetedSources: ' (sources lues lors de l’analyse : {list})',
 			targetedSourcesNote: 'Sources lues lors de l’analyse : {list}',
+			seo: [
+				'Les bases de recherche de {host} restent en place',
+				'Cette analyse a trouvé des problèmes de recherche, comme un titre ou une description absents, une balise noindex ou un sitemap cassé. Le cas revérifie les pages et les clés signalées et fera échouer le build si un problème revient. Son script n’est pas encore dans le téléchargement.',
+			],
+			geo: [
+				'Les robots d’IA continuent de voir {host}',
+				'Cette analyse a trouvé des problèmes qui cachent le site aux réponses d’IA, comme des robots d’IA bloqués, un llms.txt absent ou un contenu qui n’apparaît qu’avec JavaScript. Le cas les revérifie et fera échouer le build si l’un revient. Son script n’est pas encore dans le téléchargement.',
+			],
+			perf: [
+				'La vitesse de {host} reste dans son budget',
+				'Cette analyse a trouvé des signes de page lente : Core Web Vitals, l’ordre du head ou la note carbone. Le cas les revérifie dans un navigateur et fera échouer le build si l’un se dégrade. Son script n’est pas encore dans le téléchargement.',
+			],
+			forms: [
+				'Les formulaires et la mise en page de {host} restent utilisables',
+				'Cette analyse a trouvé des problèmes de formulaire sur la page d’accueil, comme des champs sans étiquette, des formulaires sans moyen d’envoi, de mauvais types de saisie ou des largeurs fixes qui débordent d’un mobile. Le cas revérifie les clés signalées dans un navigateur et fera échouer le build si l’un revient. Son script n’est pas encore dans le téléchargement.',
+			],
 			fixTitle: 'Corrigé par votre forfait : que ça le reste',
 			fixIntro:
 				'La nouvelle analyse a marqué ces constats comme corrigés. Chaque épingle relance ses cas chaque jour, pour qu’un correctif ne se défasse pas en silence.',
@@ -462,6 +558,10 @@
 				tls: 'Certificato e disponibilità',
 				a11y: 'Accessibilità',
 				targeted: 'Fonti di attacco ed exploit',
+				seo: 'Basi della ricerca',
+				geo: 'Risposte dell’IA',
+				perf: 'Velocità della pagina',
+				forms: 'Moduli e layout',
 				regression: 'Regressione di una correzione',
 			},
 			verdict: {
@@ -526,6 +626,22 @@
 			],
 			targetedSources: ' (fonti lette nella revisione: {list})',
 			targetedSourcesNote: 'Fonti lette nella revisione: {list}',
+			seo: [
+				'Le basi di ricerca di {host} restano a posto',
+				'Questa revisione ha trovato problemi di ricerca, come un titolo o una descrizione mancanti, un tag noindex o una sitemap rotta. Il caso ricontrolla le pagine e le chiavi indicate e farà fallire la build se un problema ritorna. Il suo script non è ancora nel download.',
+			],
+			geo: [
+				'I crawler IA continuano a vedere {host}',
+				'Questa revisione ha trovato problemi che nascondono il sito alle risposte dell’IA, come crawler IA bloccati, un llms.txt mancante o contenuti che compaiono solo con JavaScript. Il caso li ricontrolla e farà fallire la build se uno ritorna. Il suo script non è ancora nel download.',
+			],
+			perf: [
+				'La velocità di {host} resta nel limite',
+				'Questa revisione ha trovato segnali di pagina lenta: Core Web Vitals, l’ordine dell’head o la valutazione del carbonio. Il caso li ricontrolla in un browser e farà fallire la build se uno peggiora. Il suo script non è ancora nel download.',
+			],
+			forms: [
+				'Moduli e layout su {host} restano utilizzabili',
+				'Questa revisione ha trovato problemi di modulo nella home page, come campi senza etichetta, moduli senza percorso di invio, tipi di input sbagliati o larghezze fisse che traboccano da un telefono. Il caso ricontrolla le chiavi indicate in un browser e farà fallire la build se uno ritorna. Il suo script non è ancora nel download.',
+			],
 			fixTitle: 'Corretto con il tuo pacchetto: che resti corretto',
 			fixIntro:
 				'La nuova revisione ha segnato questi rilievi come corretti. Ogni blocco riesegue i suoi casi ogni giorno, così una correzione non si annulla in silenzio.',
@@ -562,6 +678,10 @@
 				tls: 'Certificado e disponibilidade',
 				a11y: 'Acessibilidade',
 				targeted: 'Fontes de ataque e exploit',
+				seo: 'Básicos de busca',
+				geo: 'Respostas de IA',
+				perf: 'Velocidade da página',
+				forms: 'Formulários e layout',
 				regression: 'Regressão de uma correção',
 			},
 			verdict: {
@@ -626,6 +746,22 @@
 			],
 			targetedSources: ' (fontes lidas na revisão: {list})',
 			targetedSourcesNote: 'Fontes lidas na revisão: {list}',
+			seo: [
+				'O básico de busca de {host} continua no lugar',
+				'Esta revisão encontrou problemas de busca, como título ou descrição ausentes, uma tag noindex ou um sitemap quebrado. O caso verifica de novo as páginas e chaves indicadas e fará o build falhar se um problema voltar. O script dele ainda não está no download.',
+			],
+			geo: [
+				'Os rastreadores de IA continuam vendo {host}',
+				'Esta revisão encontrou problemas que escondem o site das respostas de IA, como rastreadores de IA bloqueados, um llms.txt ausente ou conteúdo que só aparece com JavaScript. O caso os verifica de novo e fará o build falhar se algum voltar. O script dele ainda não está no download.',
+			],
+			perf: [
+				'A velocidade de {host} continua dentro do limite',
+				'Esta revisão encontrou sinais de página lenta: Core Web Vitals, a ordem do head ou a nota de carbono. O caso os verifica de novo em um navegador e fará o build falhar se algum piorar. O script dele ainda não está no download.',
+			],
+			forms: [
+				'Formulários e layout de {host} continuam utilizáveis',
+				'Esta revisão encontrou problemas de formulário na página inicial, como campos sem rótulo, formulários sem caminho de envio, tipos de entrada errados ou larguras fixas que estouram em um celular. O caso verifica de novo as chaves indicadas em um navegador e fará o build falhar se uma voltar. O script dele ainda não está no download.',
+			],
 			fixTitle: 'Corrigido pelo seu pacote: que continue corrigido',
 			fixIntro:
 				'A nova revisão marcou estes achados como corrigidos. Cada fixação executa os seus casos todo dia, para que uma correção não se desfaça sem ninguém ver.',
@@ -861,7 +997,7 @@
 				'</p>'
 			);
 		}
-		if ((item.kind === 'exposed' || item.kind === 'a11y') && (data.paths || []).length) {
+		if (['exposed', 'a11y', 'seo', 'geo', 'perf', 'forms'].indexOf(item.kind) !== -1 && (data.paths || []).length) {
 			return '<p class="muted case-pages" translate="no">' + esc(data.paths.join(', ')) + '</p>';
 		}
 		if (item.kind === 'targeted' && (data.sources || []).length) {
@@ -1140,8 +1276,8 @@
 			if (ips.length) {
 				lines.push(shArray('TARGET_IPS', ips));
 				lines.push(
-					'feodo=$(fetch_feed \'https://feodotracker.abuse.ch/downloads/ipblocklist_recommended.json\')',
-					'drop=$(fetch_feed \'https://www.spamhaus.org/drop/drop_v4.json\')',
+					"feodo=$(fetch_feed 'https://feodotracker.abuse.ch/downloads/ipblocklist_recommended.json')",
+					"drop=$(fetch_feed 'https://www.spamhaus.org/drop/drop_v4.json')",
 					'for ip in "${TARGET_IPS[@]}"; do',
 					'  if [ -n "$feodo" ] && printf \'%s\' "$feodo" | grep -Fq "$ip"; then fail "$ip still appears on the Feodo Tracker blocklist"; else pass "$ip not on the Feodo Tracker blocklist"; fi',
 					'  if [ -n "$drop" ] && printf \'%s\' "$drop" | grep -Fq "$ip"; then fail "$ip still appears in the Spamhaus DROP feed"; else pass "$ip not seen in the Spamhaus DROP feed"; fi',
@@ -1151,7 +1287,7 @@
 			if (asn) {
 				lines.push(
 					'ASN=' + asn,
-					'asndrop=$(fetch_feed \'https://www.spamhaus.org/drop/asndrop.json\')',
+					"asndrop=$(fetch_feed 'https://www.spamhaus.org/drop/asndrop.json')",
 					'if [ -n "$asndrop" ] && printf \'%s\' "$asndrop" | grep -Fq \'"asn": \'$ASN; then fail "AS$ASN still appears in the Spamhaus ASN-DROP feed"; else pass "AS$ASN not seen in the Spamhaus ASN-DROP feed"; fi'
 				);
 			}

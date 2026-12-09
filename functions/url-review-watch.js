@@ -53,6 +53,11 @@ const TARGETED_KEYS = [
 	'sec-cert-anomaly',
 	'sec-targeted',
 ];
+// The search, AI-answer and speed findings (#4906). seo-* and geo-* are whole families; perf takes only the findings a retest can
+// read back from the page: Core Web Vitals (the pf-cwv placeholder and the cwv.* wording keys), the head order and the carbon rating.
+const PERF_KEYS = ['pf-cwv', 'perf-head-order', 'perf-carbon', 'head-order', 'carbon'];
+// The form and layout smells (#4937): forms-label, forms-submit, forms-input-type (a whole family) and the one ux-overflow finding.
+const FORMS_KEYS = ['ux-overflow'];
 const KIND_TOOLS = {
 	lists: ['curl'],
 	linked: ['Playwright', 'curl'],
@@ -65,6 +70,10 @@ const KIND_TOOLS = {
 	tls: ['curl'],
 	a11y: ['axe', 'Pa11y'],
 	targeted: ['curl', 'dig'],
+	seo: ['curl', 'Playwright'],
+	geo: ['curl'],
+	perf: ['Playwright'],
+	forms: ['Playwright'],
 };
 
 function isOpen(finding) {
@@ -95,6 +104,10 @@ function kindOf(key) {
 	if (TLS_KEYS.indexOf(k) !== -1) return 'tls';
 	if (A11Y_KEYS.indexOf(k) !== -1 || (/^ax-/.test(k) && k !== 'ax-clean')) return 'a11y';
 	if (TARGETED_KEYS.indexOf(k) !== -1) return 'targeted';
+	if (/^seo-/.test(k)) return 'seo';
+	if (/^geo-/.test(k)) return 'geo';
+	if (/^cwv\./.test(k) || PERF_KEYS.indexOf(k) !== -1) return 'perf';
+	if (/^forms-/.test(k) || FORMS_KEYS.indexOf(k) !== -1) return 'forms';
 	return '';
 }
 
@@ -295,6 +308,12 @@ function targetedData(extras, opened, host, tls) {
 	return data;
 }
 
+// The keys a search, AI-answer, speed or forms case rechecks, and the pages those findings named. No page list when none was named.
+function pageData(opened) {
+	const paths = uniq([].concat(...opened.map((f) => f.pages || [])));
+	return Object.assign({ keys: uniq(opened.map((f) => f.key)) }, paths.length ? { paths } : {});
+}
+
 /**
  * The watch cases for one review. findings: insights findings (with ids); extras: the raw check results the review kept
  * (threatLists, linkedRisk, hackSigns, lookalikes, exposed, dns with mailAuth and blocklists, tls); ctx: { host, base, browser }.
@@ -331,6 +350,7 @@ function build(findings, extras, ctx) {
 				{ chain: opened.some((f) => f.key === 'sec-tls-chain') }
 			);
 		else if (kind === 'targeted') data = targetedData(extras, opened, host, extras && extras.tls);
+		else if (kind === 'seo' || kind === 'geo' || kind === 'perf' || kind === 'forms') data = pageData(opened);
 		else data = a11yData(opts.browser, opened);
 		const top = worst(opened);
 		cases.push(
@@ -469,6 +489,8 @@ module.exports = {
 	withRegressions,
 	kindOf,
 	KIND_TOOLS,
+	PERF_KEYS,
+	FORMS_KEYS,
 	HEADER_KEYS,
 	TARGETED_KEYS,
 	SAFE_BROWSING_REVIEW,

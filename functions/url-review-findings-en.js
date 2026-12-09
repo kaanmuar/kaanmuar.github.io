@@ -1066,6 +1066,10 @@ const EN = {
 	'sec-securitytxt-quality.issue.canonicalMismatch':
 		'the Canonical line ("{detail}") does not match the address the file is served from',
 	'sec-securitytxt-quality.issue.wrongType': 'the file is served as {detail} instead of text/plain',
+	'sec-securitytxt-quality.issue.badEncryption': 'the Encryption line ("{detail}") is not a link to a key; use an https:, dns: or openpgp4fpr: address',
+	'sec-securitytxt-quality.issue.plainHttpLink': 'a link line uses unencrypted http ("{detail}")',
+	'sec-securitytxt-quality.issue.multipleLanguages': 'there are {detail} Preferred-Languages lines, and only one is allowed',
+	'sec-securitytxt-quality.issue.badLanguages': 'the Preferred-Languages line ("{detail}") is not a comma-separated list of language tags such as en, es',
 	'sec-securitytxt-quality.fix': 'Fix the lines above. The fix kit has a draft with Contact, Expires and Canonical.',
 
 	'sec-spf.missing.title': 'The domain receives mail but publishes no SPF record',
@@ -1501,6 +1505,14 @@ const EN = {
 	'an-firing.person.title': 'Whether tags fire before a choice needs a browser run',
 	'an-firing.person.evidence':
 		'A raw HTML analysis can see the tags but not the requests they send. The browser run records every hit before and after consent.',
+	'an-banner-choice.title': 'Reject is harder to find than Accept',
+	'an-banner-choice.evidence': '{banner}. Accept takes one click. Reject is {detail}.',
+	'an-banner-choice.fix': 'Give Reject the same weight as Accept: one click, on the first layer, at the same size and style.',
+	'an-banner-choice.pass.title': 'Reject is as easy as Accept',
+	'an-banner-choice.pass.evidence': '{banner}. Accept and Reject each take one click on the first layer.',
+	'an-banner-prechecked.title': 'Non-essential cookie boxes come pre-ticked',
+	'an-banner-prechecked.evidence': '{banner}. {n} non-essential purpose box(es) start checked: {names}.',
+	'an-banner-prechecked.fix': 'Leave every non-essential purpose box unticked until the visitor ticks it.',
 	'an-reject.title': 'Tracking continues after Reject',
 	'an-reject.cookies': 'new cookies {list}',
 	'an-reject.evidence': 'After pressing "{label}" and reloading, {seen} still appeared.',
@@ -1751,6 +1763,42 @@ const EN = {
 	'a11y-linktext.pass.evidence': 'None of the {n} links checked is named only “read more”, “click here” or the like.',
 	'a11y-linktext.name': '“{text}” ({count}×)',
 	'a11y-linktext.name.many': '“{text}” ({count}×, going to {targets} different pages)',
+	'forms-label.title': 'Some form fields on the start page have no usable label',
+	'forms-label.evidence':
+		'In the HTML as delivered, {bad} of {total} fields are not named by a label: {parts}. A screen reader announces an unnamed field, and a placeholder vanishes as soon as someone types (WCAG 3.3.2, 4.1.2).',
+	'forms-label.fix':
+		'Give each field a visible <label for> (or wrap the field in a label). Use aria-label only when no visible text fits, and keep a placeholder as a hint, not as the name.',
+	'forms-label.part.none': '{count} with no name at all ({examples})',
+	'forms-label.part.placeholder': '{count} named only by a placeholder ({examples})',
+	'forms-label.part.orphan': '{count} <label for> pointing at an id no field has ({examples})',
+	'forms-label.part.broken': '{count} unnamed field(s) use an aria-labelledby that points at nothing',
+	'forms-label.pass.title': 'Every form field on the start page has a label',
+	'forms-label.pass.evidence':
+		'All {total} visible fields have a label, aria-label or aria-labelledby in the HTML as delivered. This reads attributes only, not what the label says.',
+	'forms-submit.title': 'A form on the start page may have no working way to send it',
+	'forms-submit.evidence':
+		'Of {forms} form(s) in the HTML as delivered: {parts}. A script may add or enable the button, so confirm in a browser.',
+	'forms-submit.fix':
+		'Give each form a <button type="submit"> that is enabled on load (show validation messages instead of disabling it) and an action that points at the endpoint that handles it.',
+	'forms-submit.part.none': '{count} with several fields and no submit button ({examples})',
+	'forms-submit.part.dead': '{count} with action="#" or javascript: and no onsubmit handler ({examples})',
+	'forms-submit.part.disabled': '{count} whose only submit button is disabled from the start ({examples})',
+	'forms-submit.pass.title': 'Each form on the start page has a submit button',
+	'forms-submit.pass.evidence':
+		'All {forms} form(s) have an enabled submit button, or are single-field or search forms, in the HTML as delivered.',
+	'forms-input-type.title': 'Some form fields use the wrong input type for what they ask',
+	'forms-input-type.evidence':
+		'{count} field(s) ask for an email address, phone number or password but are plain text fields ({rows}). Phones show the wrong keyboard, and browsers cannot validate or autofill them (WCAG 1.3.5).',
+	'forms-input-type.fix':
+		'Use type="email", type="tel" or type="password", with the matching autocomplete value ("email", "tel", "current-password").',
+	'forms-input-type.row': '{field} should be type={want}',
+	'ux-overflow.title': 'Fixed widths on the start page can overflow a phone screen',
+	'ux-overflow.evidence':
+		'In the HTML as delivered: {rows}. A phone is about 360 to 430 px wide, so fixed sizes this large can force sideways scrolling (WCAG 1.4.10). Stylesheets are not read, so a cap in CSS would clear this.',
+	'ux-overflow.fix':
+		'Use max-width: 100% or relative units (%, rem, minmax()) instead of fixed pixel widths, and width=device-width in the viewport tag.',
+	'ux-overflow.row': '<{tag}> fixed at {px}px',
+	'ux-overflow.viewport': 'the viewport tag fixes the page width at {px}px',
 	'a11y-axtree.pass.title': 'The accessibility tree shows no issues we check for',
 	'a11y-axtree.pass.evidence':
 		'Read {n} nodes from the browser’s own accessibility tree (out-of-band CDP). Automated tree checks catch only some real issues.',

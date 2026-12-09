@@ -96,6 +96,43 @@ test("securityTxtAudit follows RFC 9116", () => {
   assert.deepEqual(audit("# comment\r\nContact: https://b.co/report\r\nContact: tel:+1-555-0100\r\nExpires: 2027-01-01T00:00:00Z\r\n-----BEGIN PGP SIGNED MESSAGE-----\r\n"), []);
 });
 
+test("securityTxtAudit also checks Expires format, Encryption, web links and Preferred-Languages (#4907)", () => {
+  const base = "Contact: mailto:a@b.co\nExpires: 2027-01-01T00:00:00Z\n";
+  const audit = (extra, over) => ids(trust.securityTxtAudit(sec(base + extra, over), NOW));
+  assert.deepEqual(ids(trust.securityTxtAudit(sec("Contact: mailto:a@b.co\nExpires: Jan 1 2027\n"), NOW)), ["badExpires"]);
+  assert.deepEqual(ids(trust.securityTxtAudit(sec("Contact: mailto:a@b.co\nExpires: 2027-01-01\n"), NOW)), ["badExpires"]);
+  assert.deepEqual(ids(trust.securityTxtAudit(sec("Contact: mailto:a@b.co\nExpires: 2027-01-01T00:00:00+02:00\n"), NOW)), []);
+  assert.deepEqual(audit("Encryption: https://b.co/pgp.asc\nEncryption: openpgp4fpr:5F2DE18D3AFE0FD7A1F2F07660E4B5E1A1C0A7F2\nEncryption: dns:5a3a._openpgpkey.b.co?type=OPENPGPKEY\n"), []);
+  assert.deepEqual(audit("Encryption: 5F2D E18D 3AFE\n"), ["badEncryption"]);
+  assert.deepEqual(audit("Encryption: -----BEGIN PGP PUBLIC KEY BLOCK-----\n"), ["badEncryption"]);
+  assert.deepEqual(audit("Policy: http://b.co/policy\n"), ["plainHttpLink"]);
+  assert.deepEqual(audit("Hiring: https://b.co/jobs\nAcknowledgments: https://b.co/thanks\nPolicy: https://b.co/policy\n"), []);
+  assert.deepEqual(audit("Preferred-Languages: en, es, fr-CA\n"), []);
+  assert.deepEqual(audit("Preferred-Languages: en\nPreferred-Languages: es\n"), ["multipleLanguages"]);
+  assert.deepEqual(audit("Preferred-Languages: English and Spanish\n"), ["badLanguages"]);
+  const link = trust.securityTxtAudit(sec(base + "Acknowledgments: http://b.co/thanks\n"), NOW).issues[0];
+  assert.equal(link.detail, "Acknowledgments: http://b.co/thanks");
+});
+
+test("the new security.txt issues read in all six languages and the six copy files agree", () => {
+  const keys = ["badEncryption", "plainHttpLink", "multipleLanguages", "badLanguages"].map((id) => "sec-securitytxt-quality.issue." + id);
+  const fs = require("fs");
+  const path = require("path");
+  const root = path.join(__dirname, "../..");
+  keys.forEach((key) => {
+    ["es", "pt", "de", "fr", "it"].forEach((lang) => {
+      const text = fs.readFileSync(path.join(root, "js/qa-review-findings-copy." + lang + ".js"), "utf8");
+      assert.ok(text.includes('"' + key + '"'), lang + " " + key);
+    });
+  });
+  const en = fs.readFileSync(path.join(root, "functions/url-review-findings-en.js"), "utf8");
+  keys.forEach((key) => assert.ok(en.includes("'" + key + "'"), "en " + key));
+  const rows = collect((add) => trust.securityTxtFindings(sec("Contact: mailto:a@b.co\nExpires: 2027-01-01T00:00:00Z\nEncryption: abc\nPreferred-Languages: en\nPreferred-Languages: es\n"), add, NOW));
+  const text = String(english(rows[0].evidence));
+  assert.match(text, /not a link to a key/);
+  assert.match(text, /2 Preferred-Languages lines/);
+});
+
 test("securityTxtFindings adds one low risk finding listing every issue, and nothing for a good file", () => {
   assert.deepEqual(collect((add) => trust.securityTxtFindings(sec(GOOD), add, NOW)), []);
   const rows = collect((add) => trust.securityTxtFindings(sec("Contact: http://b.co/x\n"), add, NOW));

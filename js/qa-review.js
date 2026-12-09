@@ -348,6 +348,7 @@
 		});
 		reasonBox.disabled = true;
 		syncSection();
+		syncStaging();
 		stopBtn.disabled = true;
 		reviewBtn.disabled = false;
 	}
@@ -542,6 +543,115 @@
 		document.getElementById('lang-picker').innerHTML = langSelect;
 	}
 
+	function stagingCaps() {
+		return window.QAReviewStagingIntake ? QAReviewStagingIntake.CAPS : { pages: 40, depth: 3 };
+	}
+
+	function paintStagingIntake() {
+		const mount = document.getElementById('staging-mount');
+		const copy = window.QAReviewReportCopy;
+		if (!mount || !copy || mount.dataset.built) return;
+		mount.dataset.built = '1';
+		const caps = stagingCaps();
+		const kindRow = (value, label) =>
+			'<label class="check"><input type="radio" name="stagingAuthKind" value="' +
+			value +
+			'"' +
+			(value === 'none' ? ' checked' : '') +
+			' disabled> ' +
+			esc(label) +
+			'</label>';
+		mount.innerHTML =
+			'<label class="check" id="staging-mode-row"><input id="staging-mode" name="stagingMode" type="checkbox" disabled> ' +
+			esc(copy.t('stagingMode')) +
+			'</label>' +
+			'<p class="scope-note muted" id="staging-mode-note" hidden>' +
+			esc(copy.t('stagingModeNote')) +
+			'</p>' +
+			'<div id="staging-panel" hidden>' +
+			'<p class="scope-note muted" id="staging-caps-note">' +
+			esc(copy.t('stagingCaps', { pages: caps.pages, depth: caps.depth })) +
+			'</p>' +
+			'<label class="check"><input id="staging-attest" name="stagingAttest" type="checkbox" disabled> ' +
+			esc(copy.t('stagingAttest')) +
+			'</label>' +
+			'<fieldset class="scope" id="staging-auth"><legend>' +
+			esc(copy.t('stagingAuthLegend')) +
+			'</legend>' +
+			kindRow('none', copy.t('stagingAuthNone')) +
+			kindRow('basic', copy.t('stagingAuthBasic')) +
+			kindRow('cf-access', copy.t('stagingAuthCf')) +
+			'<div class="staging-auth-fields" id="staging-basic-fields" hidden>' +
+			'<label for="staging-basic-user">' +
+			esc(copy.t('stagingBasicUser')) +
+			'</label><input id="staging-basic-user" name="stagingBasicUser" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" disabled>' +
+			'<label for="staging-basic-pass">' +
+			esc(copy.t('stagingBasicPass')) +
+			'</label><input id="staging-basic-pass" name="stagingBasicPass" type="password" autocomplete="off" disabled>' +
+			'</div>' +
+			'<div class="staging-auth-fields" id="staging-cf-fields" hidden>' +
+			'<label for="staging-cf-id">' +
+			esc(copy.t('stagingCfId')) +
+			'</label><input id="staging-cf-id" name="stagingCfId" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" disabled>' +
+			'<label for="staging-cf-secret">' +
+			esc(copy.t('stagingCfSecret')) +
+			'</label><input id="staging-cf-secret" name="stagingCfSecret" type="password" autocomplete="off" disabled>' +
+			'</div></fieldset>' +
+			'<p class="scope-note muted">' +
+			esc(copy.t('stagingSecretNote')) +
+			'</p>' +
+			'<p class="scope-note muted" id="staging-cyber-muted">' +
+			esc(copy.t('stagingCyberNote')) +
+			'</p>' +
+			'<p class="field-error" id="stagingAttest-error" data-field="stagingAttest"></p>' +
+			'<p class="field-error" id="stagingAuth-error" data-field="stagingAuth"></p>' +
+			'</div>';
+		mount.addEventListener('change', (event) => {
+			if (!event.target) return;
+			if (event.target.id === 'staging-mode' || event.target.name === 'stagingAuthKind') syncStaging();
+			if (event.target.id === 'staging-mode' && window.SiteAnalytics)
+				SiteAnalytics.trackEvent('qa_review_staging', 'URL Review', event.target.checked ? 'on' : 'off');
+		});
+		syncStaging();
+	}
+
+	function syncStaging() {
+		const mode = document.getElementById('staging-mode');
+		const panel = document.getElementById('staging-panel');
+		const modeNote = document.getElementById('staging-mode-note');
+		if (!mode || !panel) return;
+		const on = mode.checked === true;
+		panel.hidden = !on;
+		if (modeNote) modeNote.hidden = !on;
+		const cyber = document.getElementById('cyber-sources');
+		const cyberNote = document.getElementById('cyber-note');
+		const stagingCyber = document.getElementById('staging-cyber-muted');
+		if (cyber && on) {
+			cyber.checked = false;
+			cyber.disabled = true;
+		} else if (cyber && !on && signedIn()) cyber.disabled = false;
+		if (cyberNote) cyberNote.hidden = on;
+		if (stagingCyber) stagingCyber.hidden = !on;
+		if (on && window.QAReviewStagingIntake) {
+			const caps = QAReviewStagingIntake.CAPS;
+			const pages = reviewForm.querySelector('select[name="pages"]');
+			const depth = reviewForm.querySelector('select[name="depth"]');
+			const clamped = QAReviewStagingIntake.clampScope(selectedPages(), selectedDepth());
+			if (pages && Number(pages.value) > caps.pages) pages.value = String(clamped.pages);
+			if (depth && Number(depth.value) > caps.depth) depth.value = String(clamped.depth);
+		}
+		const kind = (reviewForm.querySelector('input[name="stagingAuthKind"]:checked') || { value: 'none' }).value;
+		const basic = document.getElementById('staging-basic-fields');
+		const cf = document.getElementById('staging-cf-fields');
+		if (basic) basic.hidden = kind !== 'basic' || !on;
+		if (cf) cf.hidden = kind !== 'cf-access' || !on;
+	}
+
+	function stagingIntakeBody() {
+		if (!window.QAReviewStagingIntake) return {};
+		return QAReviewStagingIntake.extras(QAReviewStagingIntake.read(document));
+	}
+
 	function selectedPages() {
 		const picked = reviewForm.querySelector('select[name="pages"]');
 		return picked ? Number(picked.value) : 20;
@@ -601,6 +711,8 @@
 			lang ? pageLangName(lang) : copy.t('scopeSite'),
 		];
 		if (document.getElementById('stay-section').checked) parts.push(copy.t('scopeSection'));
+		if (document.getElementById('staging-mode') && document.getElementById('staging-mode').checked)
+			parts.push(copy.t('scopeStaging'));
 		return parts.join(', ');
 	}
 
@@ -624,6 +736,7 @@
 
 	paintFrameworks();
 	paintScope();
+	paintStagingIntake();
 	paintReasons();
 	protectNames(document.body);
 	const termsAll = document.getElementById('terms-all');
@@ -1175,6 +1288,8 @@
 				clientUrl: 'client-url',
 				redesignUrl: 'redesign-url',
 				releaseLabel: 'release-label',
+				stagingAttest: 'staging-attest',
+				stagingAuth: 'staging-auth',
 			}[name] || name
 		);
 	}
@@ -1195,6 +1310,10 @@
 		}
 		if (name === 'reason') document.getElementById('reasons').classList.remove('invalid');
 		if (name === 'frameworks') document.getElementById('fw-picker').classList.remove('invalid');
+		if (name === 'stagingAttest' || name === 'stagingAuth') {
+			const panel = document.getElementById('staging-panel');
+			if (panel) panel.classList.remove('invalid');
+		}
 	}
 
 	function markFields(errors) {
@@ -1209,6 +1328,8 @@
 			'clientUrl',
 			'redesignUrl',
 			'releaseLabel',
+			'stagingAttest',
+			'stagingAuth',
 		].forEach(clearField);
 		(errors || []).forEach((item) => {
 			const error = document.getElementById(item.field + '-error');
@@ -1227,6 +1348,10 @@
 			}
 			if (item.field === 'reason') document.getElementById('reasons').classList.add('invalid');
 			if (item.field === 'frameworks') document.getElementById('fw-picker').classList.add('invalid');
+			if (item.field === 'stagingAttest' || item.field === 'stagingAuth') {
+				const panel = document.getElementById('staging-panel');
+				if (panel) panel.classList.add('invalid');
+			}
 			openStepOf(error);
 		});
 		paintSteps();
@@ -1271,6 +1396,10 @@
 		if (code === 'own' && ownMailMismatch(email, host)) errors.push({ field: 'email', message: say('ownMailDomain') });
 		if (!host || /\s/.test(host)) errors.push({ field: 'url', message: say('urlNeeded') });
 		if (!selectedFrameworks().length) errors.push({ field: 'frameworks', message: say('frameworksNeeded') });
+		if (window.QAReviewStagingIntake)
+			QAReviewStagingIntake.clientErrors(QAReviewStagingIntake.read(document), say).forEach((item) =>
+				errors.push(item)
+			);
 		return errors.map((item) => Object.assign(item, { local: true }));
 	}
 
@@ -1580,6 +1709,11 @@
 
 	// A staging review carries its STAGING / PRE-PROD mark above the report, in print as well (#4713).
 	function paintStagingMark(report) {
+		const reportRoot = document.getElementById('report');
+		if (reportRoot) {
+			if (report && report.staging) reportRoot.dataset.staging = '1';
+			else delete reportRoot.dataset.staging;
+		}
 		const modal = dash && dash.querySelector('.dash-modal');
 		if (!modal) return;
 		let mark = modal.querySelector('.staging-mark');
@@ -5728,6 +5862,93 @@
 		);
 	}
 
+	function cannibalMapRows(ins) {
+		const map = (ins && ins.cannibalMap) || null;
+		if (!map) return { rows: [], total: 0 };
+		if (Array.isArray(map.rows) && map.rows.length) {
+			return { rows: map.rows.slice(0, 20), total: map.queries || map.rows.length };
+		}
+		const byQuery = map.byQuery || (ins.seo && ins.seo.cannibalMap && ins.seo.cannibalMap.byQuery) || null;
+		if (!byQuery) return { rows: [], total: map.queries || 0 };
+		const keys = Object.keys(byQuery).slice(0, 20);
+		return {
+			rows: keys.map((query) => ({
+				query,
+				owner: byQuery[query].owner,
+				rivals: byQuery[query].rivals || [],
+			})),
+			total: map.queries || Object.keys(byQuery).length,
+		};
+	}
+
+	function gscInsightsPanel(ins) {
+		if (!hasGscInsights(ins)) return '';
+		const decay = (ins.findings || []).find((row) => row && row.key === 'seo-gsc-decay');
+		const cannibalFinding = (ins.findings || []).find((row) => row && row.key === 'seo-gsc-cannibal');
+		const cannibal = cannibalMapRows(ins);
+		const rows = cannibal.rows;
+		const more = cannibal.total > rows.length ? cannibal.total - rows.length : 0;
+		const decayState = !decay
+			? 'unknown'
+			: decay.verdict === 'pass'
+				? 'pass'
+				: decay.verdict === 'fail'
+					? 'fail'
+					: 'risk';
+		let cannibalBody = '';
+		if (rows.length) {
+			cannibalBody =
+				'<table class="mini-table"><thead><tr><th>' +
+				esc(rc.t('thGscQuery')) +
+				'</th><th>' +
+				esc(rc.t('thGscOwner')) +
+				'</th><th>' +
+				esc(rc.t('thGscRivals')) +
+				'</th></tr></thead><tbody>' +
+				rows
+					.map(
+						(row) =>
+							'<tr><td class="notranslate" translate="no">' +
+							esc(row.query) +
+							'</td><td class="notranslate" translate="no">' +
+							esc(row.owner || '—') +
+							'</td><td class="notranslate" translate="no">' +
+							esc((row.rivals || []).join(', ') || '—') +
+							'</td></tr>'
+					)
+					.join('') +
+				'</tbody></table>' +
+				(more ? '<p class="meta-line">' + esc(rc.t('gscCannibalMore', { n: more })) + '</p>' : '') +
+				'<p class="muted" data-note>' +
+				esc(rc.t('gscCannibalNote')) +
+				'</p>';
+		} else {
+			cannibalBody = '<p class="muted">' + esc(rc.t('gscCannibalNone')) + '</p>';
+		}
+		return (
+			'<article class="card" data-part="gsc-insights" style="margin-top:12px"><h3>' +
+			esc(rc.t('gscPanelTitle')) +
+			'</h3>' +
+			(decay
+				? '<div class="checks-grid" style="margin-bottom:12px"><div class="check-tile ' +
+					decayState +
+					'"><b>' +
+					esc(rc.t('gscDecayHeading')) +
+					'</b>' +
+					esc(said(decay, 'title')) +
+					'</div></div>'
+				: '') +
+			'<h4 style="margin:0 0 8px;font-size:14px">' +
+			esc(rc.t('gscCannibalHeading')) +
+			'</h4>' +
+			cannibalBody +
+			(cannibalFinding && cannibalFinding.fix && cannibalFinding.verdict !== 'pass'
+				? '<p class="fix-line">' + esc(said(cannibalFinding, 'fix')) + '</p>'
+				: '') +
+			'</article>'
+		);
+	}
+
 	function paintGeo(ins, report) {
 		const geo = ins.geo || {};
 		const view = geo.aiView || {};
@@ -5987,7 +6208,8 @@
 			((seo.schemaTypes || []).length
 				? '<p class="meta-line">' + esc(rc.t('schemaTypes', { list: seo.schemaTypes.join(', ') })) + '</p>'
 				: '') +
-			'</article>';
+			'</article>' +
+			gscInsightsPanel(ins);
 	}
 
 	function paintGraph(ins) {
@@ -7840,10 +8062,14 @@
 	window.QAReviewSections = { paint: paintColumn, caseGroups, esc, scoreColor, gradeOf, fade: fadeText, endpoint };
 
 	// First value and paywall funnel events (#4693); each is sent once per report or session by ProductEvents.
+	function noteProductFirstValue(action) {
+		if (window.ProductEvents) ProductEvents.firstValueAction(action);
+	}
+
 	function noteProductEvents(payload, report) {
 		if (!window.ProductEvents || payload.sample) return;
 		const soft = !!(payload.softPreview || report.softPreview);
-		ProductEvents.firstValueAction(soft ? 'soft_preview' : 'report_viewed');
+		noteProductFirstValue(soft ? 'soft_preview' : 'report_viewed');
 		if (!payload.paid) {
 			ProductEvents.paywallViewed(
 				soft ? 'soft_preview' : report.preview ? 'frost_preview' : 'unpaid_report',
@@ -8257,39 +8483,48 @@
 
 	function reviewBody(compare, url, runId, turnstileToken) {
 		return JSON.stringify(
-			Object.assign(ReviewAuth.proof(), {
-				termsAccepted: true,
-				termsVersion: TERMS_VERSION,
-				name: document.getElementById('name').value,
-				email: document.getElementById('email').value,
-				reasonCode: compare ? 'compare' : reasonCode(),
-				reason: reasonBox.value,
-				clientName: document.getElementById('client-name').value,
-				clientEmail: document.getElementById('client-email').value,
-				clientUrl: document.getElementById('client-url').value,
-				redesignUrl: (document.getElementById('redesign-url') || { value: '' }).value,
-				releaseLabel: (document.getElementById('release-label') || { value: '' }).value,
-				url,
-				compareWith: compare ? compare.id : '',
-				frameworks: compare ? compare.frameworks : selectedFrameworks(),
-				tools: compare ? compare.tools : selectedTools(),
-				pages: compare ? compare.pages : selectedPages(),
-				depth: compare ? compare.depth : selectedDepth(),
-				pageLang: selectedPageLang(),
-				section: document.getElementById('stay-section').checked === true,
-				targeted: (document.getElementById('cyber-sources') || { checked: true }).checked !== false,
-				deviceId: deviceId(),
-				runId: runId,
-				openedAt: openedAt,
-				company: (document.getElementById('hp-note') || { value: '' }).value,
-				lang: document.documentElement.lang || 'en',
-				coupon: window.ReviewDeal ? ReviewDeal.code() : '',
-				followUp: document.getElementById('follow-up').checked === true,
-				unlisted: document.getElementById('no-publish').checked === true,
-				landing: window.QaConsent && QaConsent.landing ? QaConsent.landing() : null,
-				testKey: testKey(),
-				turnstileToken: turnstileToken || '',
-			})
+			Object.assign(
+				ReviewAuth.proof(),
+				{
+					termsAccepted: true,
+					termsVersion: TERMS_VERSION,
+					name: document.getElementById('name').value,
+					email: document.getElementById('email').value,
+					reasonCode: compare ? 'compare' : reasonCode(),
+					reason: reasonBox.value,
+					clientName: document.getElementById('client-name').value,
+					clientEmail: document.getElementById('client-email').value,
+					clientUrl: document.getElementById('client-url').value,
+					redesignUrl: (document.getElementById('redesign-url') || { value: '' }).value,
+					releaseLabel: (document.getElementById('release-label') || { value: '' }).value,
+					url,
+					compareWith: compare ? compare.id : '',
+					frameworks: compare ? compare.frameworks : selectedFrameworks(),
+					tools: compare ? compare.tools : selectedTools(),
+					pages: compare ? compare.pages : selectedPages(),
+					depth: compare ? compare.depth : selectedDepth(),
+					pageLang: selectedPageLang(),
+					section: document.getElementById('stay-section').checked === true,
+					deviceId: deviceId(),
+					runId: runId,
+					openedAt: openedAt,
+					company: (document.getElementById('hp-note') || { value: '' }).value,
+					lang: document.documentElement.lang || 'en',
+					coupon: window.ReviewDeal ? ReviewDeal.code() : '',
+					followUp: document.getElementById('follow-up').checked === true,
+					unlisted: document.getElementById('no-publish').checked === true,
+					landing: window.QaConsent && QaConsent.landing ? QaConsent.landing() : null,
+					testKey: testKey(),
+					turnstileToken: turnstileToken || '',
+				},
+				stagingIntakeBody(),
+				{
+					targeted:
+						stagingIntakeBody().staging === true
+							? false
+							: (document.getElementById('cyber-sources') || { checked: true }).checked !== false,
+				}
+			)
 		);
 	}
 
@@ -8947,8 +9182,6 @@
 				if (body.campaignClaimed) {
 					if (window.SiteAnalytics)
 						SiteAnalytics.trackEvent('blow_push_free_claim', 'URL Review', report.id || 'claim');
-					if (window.ProductEvents && ProductEvents.paywallViewed)
-						ProductEvents.paywallViewed('blow_push_free_claim', report.id);
 				}
 				render(body);
 				setStatus(
@@ -9909,6 +10142,7 @@
 	}
 	document.getElementById('download-json').addEventListener('click', () => {
 		spend('json', () => {
+			noteProductFirstValue('export');
 			const report = current.paid ? current.report : clipDeep(current.report);
 			const body = current.paid ? { attribution: fileBanner(), report: report } : { watermark: MARK, report: report };
 			download('url-review-' + current.report.id + '.json', JSON.stringify(body, null, 2), 'application/json');
@@ -9916,6 +10150,7 @@
 	});
 	document.getElementById('download-text').addEventListener('click', () => {
 		spend('text', () => {
+			noteProductFirstValue('export');
 			const report = current.report;
 			const clip = (text) => (current.paid ? String(text || '') : clipText(text));
 			const lines = [
@@ -9985,6 +10220,7 @@
 		if (!button || !current) return;
 		const net = button.getAttribute('data-net');
 		spend('share', () => {
+			noteProductFirstValue('share');
 			const url = document.getElementById('share-link').textContent || location.href;
 			if (window.SiteAnalytics) SiteAnalytics.trackEvent('qa_review_share', 'URL Review', net);
 			if (net === 'system' && navigator.share) {
@@ -10528,6 +10764,7 @@
 	}
 
 	function exportFile(report, layers, kind) {
+		noteProductFirstValue('export');
 		const rows = caseRows(report, layers);
 		const sign = signOf(report);
 		const id = report.id || 'report';

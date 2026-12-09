@@ -796,6 +796,10 @@
  },
  "But that HTML holds no readable text and no h1: the content is drawn by JavaScript, which most AI crawlers do not run.": "Mais ce HTML ne contient ni texte lisible ni h1 : le contenu est dessiné par JavaScript, que la plupart des crawlers IA n’exécutent pas.",
  "But the ⟦1⟧ tag has no lang attribute, so screen readers guess which voice to use.": "Mais la balise ⟦1⟧ n’a pas d’attribut lang : les lecteurs d’écran devinent quelle voix utiliser.",
+ "But the Barracuda spam blocklist lists the web and mail server ⟦1⟧ (⟦2⟧).": {
+  "text": "Mais la liste de blocage du spam Barracuda répertorie le serveur Web et de messagerie ⟦1⟧ (⟦2⟧).",
+  "machine": true
+ },
  "But the canonical is /content/epm/⟦1⟧, an internal CMS path that redirects to a ⟦2⟧.": "Mais le canonical est /content/epm/⟦1⟧, un chemin interne du CMS qui redirige vers une ⟦2⟧.",
  "But the ci_session_sede_electronica cookie is set without Secure, and no HSTS backs it up.": "Mais le cookie ci_session_sede_electronica est posé sans Secure, et aucun HSTS ne le protège.",
  "But the Consent Mode default sets analytics_storage and ad_storage to granted before a visitor chooses.": "Mais le Consent Mode par défaut met analytics_storage et ad_storage sur granted avant que le visiteur choisisse.",
@@ -2151,6 +2155,10 @@
  "Redirect every http request to https with one permanent ⟦1⟧, then add HSTS.": "Redirigez chaque requête http vers https avec un ⟦1⟧ permanent, puis ajoutez HSTS.",
  "Redirect every http request to https with one permanent ⟦1⟧, then add…": {
   "text": "Redirigez chaque requête http vers https avec un ⟦1⟧ permanent, puis ajoutez…",
+  "machine": true
+ },
+ "Redirect every http request to https with one permanent ⟦1⟧, then…": {
+  "text": "Redirigez chaque requête http vers https avec un ⟦1⟧ permanent, puis…",
   "machine": true
  },
  "Redirect every http request to https with one permanent…": {

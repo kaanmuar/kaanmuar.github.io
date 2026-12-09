@@ -1,0 +1,48 @@
+Text,Image URL,Tags,Posting Time
+"ilumel.com: 49. The gap: form labels.
+
+Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap…
+
+carlosandmunoz.com/qa-review?live=u-ilumel-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-ilumel-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/01-u-ilumel-com.jpg","","2026-12-10 08:35"
+"imactions.agency: 62. The gap: HSTS.
+
+Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain…
+
+carlosandmunoz.com/qa-review?live=u-imactions-agency&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-imactions-agency","https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/02-u-imactions-agency.jpg","","2026-12-11 13:25"
+"immosuchmaschine.at: 65. The gap: AI crawler access.
+
+Decide per bot in robots.txt: allow the answer engines you want to be…
+
+carlosandmunoz.com/qa-review?live=u-immosuchmaschine-at&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-immosuchmaschine-at","https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/03-u-immosuchmaschine-at.jpg","","2026-12-12 11:35"
+"impacto.com.pe: 44. The gap: the sitemap host.
+
+Serve sitemap.xml from the same host as the pages it lists, and name it in robots.txt.
+
+carlosandmunoz.com/qa-review?live=u-impacto-com-pe&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-impacto-com-pe","https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/04-u-impacto-com-pe.jpg","","2026-12-13 09:50"
+"impactodental.pe: 48. The gap: security.
+
+Fix the first security item in the report, then run the review again.
+
+carlosandmunoz.com/qa-review?live=u-impactodental-pe&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-impactodental-pe
+#WebSecurity #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/05-u-impactodental-pe.jpg","","2026-12-14 16:55"
+"impactpool.org: 70. The gap: page titles.
+
+Give every page a unique title of about 60 characters: the page first, the site second.
+
+carlosandmunoz.com/qa-review?live=u-impactpool-org&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-impactpool-org
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/06-u-impactpool-org.jpg","","2026-12-15 16:05"
+"Scored 61 of 100. The gap: framing.
+
+Send frame-ancestors 'self' in the CSP, or X-Frame-Options: SAMEORIGIN, so…
+
+carlosandmunoz.com/qa-review?live=u-implantesdenicaragua-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-implantesdenicaragua-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/07-u-implantesdenicaragua-com.jpg","","2026-12-16 15:30"
+"Scored 40 of 100. The gap: HSTS.
+
+Send Strict-Transport-Security with a max-age of at least a year, so…
+
+carlosandmunoz.com/qa-review?live=u-implantesyortodoncia-com-uy&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-implantesyortodoncia-com-uy","https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/08-u-implantesyortodoncia-com-uy.jpg","","2026-12-17 11:15"
+"Scored 47 of 100. The gap: the https redirect.
+
+Redirect every http request to https with one permanent 301, then…
+
+carlosandmunoz.com/qa-review?live=u-importacionesclimatec-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-importacionesclimatec-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/09-u-importacionesclimatec-com.jpg","","2026-12-18 14:10"

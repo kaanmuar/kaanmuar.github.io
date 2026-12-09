@@ -121,3 +121,32 @@ test('groundedCitationCheck returns not configured without fetch', async () => {
 	assert.equal(result.ok, false);
 	assert.match(result.error, /fetch not configured/);
 });
+test('scoreShareOfVoice counts distinct source sites, not repeated chunks from one site', () => {
+	const items = [
+		{ uri: 'https://acme.test/' },
+		{ uri: 'https://www.acme.test/pricing' },
+		{ uri: 'https://acme.test/blog/post' },
+		{ uri: 'https://rival.test/' },
+	];
+	const voice = geo.scoreShareOfVoice(items, 'acme.test');
+	assert.equal(voice.total, 2);
+	assert.equal(voice.brandCount, 1);
+	assert.equal(voice.share, 50);
+	assert.equal(voice.cited, true);
+});
+
+test('findings miss tip lists each peer site once', () => {
+	const rows = collectFinding({
+		brandHost: 'acme.test',
+		topic: 'widgets',
+		citations: [
+			{ uri: 'https://rival.test/a' },
+			{ uri: 'https://rival.test/b' },
+			{ uri: 'https://rival.test/c' },
+			{ uri: 'https://other.test/' },
+		],
+	});
+	assert.equal(rows[0].key, 'geo-citation-miss');
+	assert.equal(rows[0].evidence.split('rival.test').length - 1, 1);
+	assert.match(rows[0].evidence, /2 /);
+});

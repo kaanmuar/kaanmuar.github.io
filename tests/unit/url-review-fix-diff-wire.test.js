@@ -40,11 +40,23 @@ function memoryDb() {
 	};
 }
 
+test('URL_REVIEW_FIX_DIFF_ENQUEUE is documented in functions/.env.example with prod default 1 (#4894)', () => {
+	const text = require('node:fs').readFileSync(
+		require('node:path').join(__dirname, '../../functions/.env.example'),
+		'utf8'
+	);
+	assert.match(text, /^URL_REVIEW_FIX_DIFF_ENQUEUE=1$/m);
+	assert.match(text, /url-review-ops-flags\.md/);
+});
+
 test('wireEligible is off without URL_REVIEW_FIX_DIFF_ENQUEUE and without hooks.enabled', () => {
 	assert.equal(wire.wireEligible({}, {}), false);
 	assert.equal(wire.wireEligible({ fixDiffEnqueue: { keys: ['geo-llms'] } }, {}), false);
 	assert.equal(wire.wireEligible({ fixDiffEnqueue: { enabled: true } }, { URL_REVIEW_FIX_DIFF_ENQUEUE: '0' }), false);
-	assert.equal(wire.wireEligible({ passive: true, fixDiffEnqueue: { enabled: true } }, { URL_REVIEW_FIX_DIFF_ENQUEUE: '1' }), false);
+	assert.equal(
+		wire.wireEligible({ passive: true, fixDiffEnqueue: { enabled: true } }, { URL_REVIEW_FIX_DIFF_ENQUEUE: '1' }),
+		false
+	);
 });
 
 test('wireEligible opens when env or hooks opt in', () => {
@@ -57,6 +69,13 @@ test('default enqueue keys include cyber findings (#4854)', () => {
 	assert.deepEqual(wire.DEFAULT_CYBER_KEYS, ['sec-hsts', 'sec-dmarc']);
 	assert.ok(wire.DEFAULT_ENQUEUE_KEYS.includes('sec-hsts'));
 	assert.ok(wire.selectedKeys({}).includes('sec-dmarc'));
+});
+
+test('default SEO enqueue keys include description and canonical (#4905)', () => {
+	assert.ok(wire.DEFAULT_SEO_KEYS.includes('seo-description-missing'));
+	assert.ok(wire.DEFAULT_SEO_KEYS.includes('seo-canonical-missing'));
+	assert.ok(wire.PACK_BUILDERS['seo-description-missing']);
+	assert.ok(wire.PACK_BUILDERS['seo-canonical-missing']);
 });
 
 test('packBodiesFromReport builds git llms.txt pack from fixture', () => {
