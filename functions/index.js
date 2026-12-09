@@ -2766,6 +2766,57 @@ async function pagesWeightScoutJob() {
 
 exports.pagesWeightScout = scheduled(withMailAndGithub, 'pagesWeightScout', () => pagesWeightScoutJob());
 
+const urlRunScout = require('./url-run-scout');
+const URL_RUN_SCOUT_TICKET = 5044;
+const withUrlRunScout = functions.runWith({
+	timeoutSeconds: 300,
+	memory: '1GB',
+	secrets: SECRETS.urlRunScout,
+});
+
+// URL-run health scout (#5044): canary plain/Chrome probe + soft preview; alert on 403/bot-protection.
+async function urlRunScoutJob() {
+	const token = await githubApp.token();
+	if (!token) {
+		console.log('URL run scout: no GitHub token is set.');
+		return null;
+	}
+	const out = await urlRunScout.run({
+		probeRead: (url) => urlReview.probeRead(url),
+		browseProbe: async (url) => {
+			const browsed = await urlReview.probeRead(url, { readAs: 'chrome' });
+			return {
+				ok: !browsed.error && Number(browsed.status) < 400,
+				docStatus: browsed.status,
+				status: browsed.status,
+				challenge: !!browsed.challenge,
+				error: browsed.error || '',
+			};
+		},
+		softPreview: async (url) => {
+			const report = await urlReview.reviewTarget(url, {
+				softPreview: true,
+				asker: { reasonCode: 'url-run-scout' },
+				maxPages: urlReview.SOFT_PREVIEW_PAGES,
+				maxDepth: urlReview.SOFT_PREVIEW_DEPTH,
+			});
+			return {
+				report: report || {},
+				record: { status: (report && report.status) || 'complete', error: (report && report.error) || '' },
+			};
+		},
+		githubGet: (path) => githubGet(path, token),
+		fileIssue: (issue) => openBoardIssue(Object.assign({ parent: URL_RUN_SCOUT_TICKET }, issue), token),
+		db: getFirestore(),
+		canary: process.env.URL_RUN_SCOUT_CANARY || urlRunScout.DEFAULT_CANARY,
+		now: Date.now(),
+	});
+	console.log('URL run scout: ' + (out && out.summary ? out.summary : JSON.stringify(out)));
+	return out;
+}
+
+exports.urlRunScout = scheduled(withUrlRunScout, 'urlRunScout', () => urlRunScoutJob());
+
 // The same for the Facebook queue: Cloud Scheduler starts it unless today's run (UTC) succeeded or is underway.
 const FACEBOOK_WORKFLOW = 'facebook-page.yml';
 

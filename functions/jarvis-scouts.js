@@ -46,6 +46,14 @@ const RUN_ACTIONS = [
 		note: 'Watch index + since + CI; dispatch cards_only / social_only / full (#4723).',
 	},
 	{
+		id: 'urlRunScout',
+		job: 'urlRunScout',
+		label: 'Run URL-run health scout',
+		op: 'run-job',
+		key: 'scouts:url-run',
+		note: 'Canary probe + soft preview; alert on 403/bot-protection (#5044).',
+	},
+	{
 		id: 'pagesWeightScout',
 		job: 'pagesWeightScout',
 		label: 'Run Pages weight scout',
@@ -390,6 +398,23 @@ async function source(ctx) {
 			},
 		],
 	});
+	const urlRun = await learnStub(ctx.db, 'url-run', needs, {
+		link: {
+			label: 'url-run-scout.js',
+			url: 'https://github.com/' + REPO + '/blob/main/functions/url-run-scout.js',
+			purpose: 'Canary probe + soft preview; alert on 403/bot-protection holding URL report runs (#5044).',
+		},
+		rows: (stats) => [
+			{
+				id: 'url-run-last',
+				label:
+					(stats.level || (stats.ok === false ? 'unhealthy' : 'ok')) +
+					(stats.acted ? ' · ' + stats.acted : ''),
+				note: stats.why || stats.canary || '',
+				status: stats.ok === false ? 'stale' : 'ok',
+			},
+		],
+	});
 	const repoClones = await learnStub(ctx.db, 'repo-clones', needs, {
 		link: {
 			label: 'repo-clone-scout.js',
@@ -462,6 +487,7 @@ async function source(ctx) {
 		),
 		rowHealth('live-reports', 'Live Reports', liveReports.latest || '', liveReports.ok !== false && !!liveReports.runs),
 		rowHealth('pages-weight', 'Pages weight', pagesWeight.latest || '', pagesWeight.ok !== false && !!pagesWeight.runs),
+		rowHealth('url-run', 'URL run', urlRun.latest || '', urlRun.ok !== false && !!urlRun.runs),
 		rowHealth('repo-clones', 'Repo clones', repoClones.latest || '', repoClones.ok !== false && !!repoClones.runs),
 		rowHealth(
 			'agency',
@@ -493,6 +519,7 @@ async function source(ctx) {
 			label: 'Pages MB',
 			value: Number(pagesWeight.stats.bytes) ? Math.round(Number(pagesWeight.stats.bytes) / 1048576) : null,
 		},
+		{ label: 'URL run ok', value: urlRun.stats && urlRun.stats.ok === false ? 0 : urlRun.runs ? 1 : null },
 		{ label: 'Scout actions', value: RUN_ACTIONS.length },
 	];
 
@@ -602,6 +629,14 @@ async function source(ctx) {
 			runs: pagesWeight.runs,
 			link: pagesWeight.link || null,
 			summary: pagesWeight.link && pagesWeight.link.purpose,
+		}),
+		'url-run': block(urlRun.rows || [], {
+			ok: urlRun.ok !== false,
+			at: urlRun.latest,
+			latest: urlRun.latest,
+			runs: urlRun.runs,
+			link: urlRun.link || null,
+			summary: urlRun.link && urlRun.link.purpose,
 		}),
 		'repo-clones': block(repoClones.rows || [], {
 			ok: repoClones.ok !== false,

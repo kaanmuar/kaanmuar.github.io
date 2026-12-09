@@ -255,6 +255,7 @@ const JOB_NAMES = {
 	threatFeeds: 'Threat feeds',
 	ensureLiveReportsBatch: 'Live Reports morning dispatch',
 	liveReportsScout: 'Live Reports scout',
+	urlRunScout: 'URL-run health scout',
 	pagesWeightScout: 'Pages weight scout',
 };
 

@@ -20,6 +20,7 @@ test('SCOUTS and ask cadences are defined', () => {
 		'agency-prospect',
 		'live-reports',
 		'pages-weight',
+		'url-run',
 		'repo-clones',
 	]);
 	for (const scout of Learn.SCOUTS) assert.ok(Learn.ASK_EVERY_MS[scout] >= 86400000);
@@ -27,6 +28,7 @@ test('SCOUTS and ask cadences are defined', () => {
 	assert.equal(Learn.normalizeScout('agency'), 'agency-prospect');
 	assert.equal(Learn.normalizeScout('promoters'), 'promoter');
 	assert.equal(Learn.normalizeScout('pages'), 'pages-weight');
+	assert.equal(Learn.normalizeScout('url-run-scout'), 'url-run');
 	assert.equal(Learn.normalizeScout('clones'), 'repo-clones');
 });
 
@@ -218,6 +220,37 @@ test('pages-weight learns size, the no-rerun exception, and asks to offload the 
 		assert.deepEqual(
 			q.options.map((o) => o.id),
 			['offload', 'ticket', 'ignore', 'later']
+		);
+	} finally {
+		Learn.DIR = prev;
+	}
+});
+
+test('url-run learns a soft-403 and asks to fix (#5044)', () => {
+	const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'scout-learn-'));
+	const prev = Learn.DIR;
+	Learn.DIR = dir;
+	try {
+		const learned = Learn.learnFile(
+			'url-run',
+			{
+				ok: false,
+				level: 'soft-403',
+				why: 'Soft preview failed: Forbidden',
+				canary: 'https://example.com/',
+				acted: 'filed issue #1',
+			},
+			NOW
+		);
+		const slice = learned.slice;
+		assert.equal(slice.scout, 'url-run');
+		assert.ok(slice.lessons.some((l) => /soft-403/i.test(l)));
+		assert.ok(slice.exceptions.some((e) => e.id === 'url-run-example-canary'));
+		const q = slice.openQuestions.find((x) => x.id === 'url-run:soft-403');
+		assert.ok(q);
+		assert.deepEqual(
+			q.options.map((o) => o.id),
+			['fix', 'ticket', 'ignore', 'later']
 		);
 	} finally {
 		Learn.DIR = prev;
