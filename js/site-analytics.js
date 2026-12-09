@@ -31,6 +31,7 @@
 		qa_review_start: 'run',
 		qa_review_done: 'run',
 		qa_review_stop: 'click',
+		qa_review_agency_brief: 'export',
 		qa_review_share: 'click',
 		qa_review_pay_open: 'click',
 		qa_review_pay_view: 'click',

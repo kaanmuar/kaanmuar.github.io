@@ -1,0 +1,49 @@
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const brief = require('../../functions/url-review-agency-outcome-brief');
+
+const GSC_MAP = {
+	version: 1,
+	queries: 1,
+	byQuery: {
+		widgets: { owner: '/', rivals: ['/blog/widgets'] },
+	},
+};
+
+test('payload locks GSC without extras.gsc', () => {
+	const data = brief.payload({ host: 'shop.example.com', insights: { score: { overall: 72, grade: 'C' } } });
+	assert.equal(data.sections.gscCannibal.status, 'locked');
+});
+
+test('payload includes cannibal rows when GSC connected', () => {
+	const data = brief.payload({
+		host: 'shop.example.com',
+		extras: { gsc: { ok: true } },
+		insights: { cannibalMap: GSC_MAP, score: { overall: 80, grade: 'B' } },
+	});
+	assert.equal(data.sections.gscCannibal.status, 'ready');
+	assert.equal(data.sections.gscCannibal.rows[0].query, 'widgets');
+});
+
+test('payload locks IndexNow gap without owner proof', () => {
+	const data = brief.payload({
+		host: 'shop.example.com',
+		insights: { contentGap: { rows: [{ path: '/new', action: 'create' }] } },
+	});
+	assert.equal(data.sections.indexNowGap.status, 'locked');
+});
+
+test('html escapes host and includes branding eyebrow', () => {
+	const data = brief.payload({ host: 'safe.example.com', statement: 'Summary <test>' });
+	const page = brief.html(data, { companyName: 'Acme Agency', byline: 'By Acme' });
+	assert.match(page, /Acme Agency/);
+	assert.match(page, /Summary &lt;test&gt;/);
+	assert.doesNotMatch(page, /<test>/);
+});
+
+test('briefPagePath builds agency-outcome-brief share URL', () => {
+	const url = brief.briefPagePath('https://carlosandmunoz.com/agency-outcome-brief.html', 'abc123', 'tok.en');
+	assert.match(url, /agency-outcome-brief\.html\?share=abc123/);
+});
