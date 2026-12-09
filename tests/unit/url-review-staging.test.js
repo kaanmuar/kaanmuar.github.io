@@ -141,6 +141,22 @@ test.describe('the staging intake', () => {
 		assert.equal(out.value.baselineUrl, 'https://www.example.com/pricing');
 	});
 
+	test('staging intake resolves baselineUrl and omits it when empty', () => {
+		const attested = { staging: true, stagingAttest: true, stagingAttestVersion: staging.ATTEST_VERSION };
+		const normalized = core.validateIntake(
+			body(Object.assign({ baselineUrl: 'WWW.example.com/pricing/' }, attested))
+		);
+		assert.equal(normalized.errors.length, 0);
+		assert.equal(normalized.value.baselineUrl, 'https://www.example.com/pricing');
+		const bare = core.validateIntake(body(attested));
+		assert.equal(bare.errors.length, 0);
+		assert.equal('baselineUrl' in bare.value, false);
+		const cred = core.validateIntake(
+			body(Object.assign({ baselineUrl: 'https://u:p@www.example.com/' }, attested))
+		);
+		assert.ok(cred.errors.some((row) => row.field === 'baselineUrl'));
+	});
+
 	test('staging refuses comparisons and URL credentials', () => {
 		const attested = { staging: true, stagingAttest: true, stagingAttestVersion: staging.ATTEST_VERSION };
 		const compare = core.validateIntake(
