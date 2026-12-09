@@ -329,86 +329,6 @@ Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-08/feed/02-u-chipax-com.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
-      <title>imactions.agency: 62. A lacuna: HSTS.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-09/02-u-imactions-agency-pt.html</link>
-      <guid isPermaLink="false">auto-2026-12-09/02-u-imactions-agency-pt</guid>
-      <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Análise de site</category>
-      <category>Requested</category>
-      <description>Todo link interno aberto respondeu, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas o HSTS não é enviado.
-
-Conclusão: Envie Strict-Transport-Security com max-age de pelo menos um ano, para que os navegadores nunca mais tentem http simples.
-
-Uma análise automatizada de páginas públicas em 9 dez 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Uma análise inicial, não uma decisão final.
-Relatório: https://carlosandmunoz.com/qa-review.html?live=u-imactions-agency
-
-Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #Outage #Vulnerability #QA #HSTS #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/02-u-imactions-agency.jpg" length="231843" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/02-u-imactions-agency.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>immosuchmaschine.at: 65. A lacuna: Acesso de crawlers de IA.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-09/03-u-immosuchmaschine-at-pt.html</link>
-      <guid isPermaLink="false">auto-2026-12-09/03-u-immosuchmaschine-at-pt</guid>
-      <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Análise de site</category>
-      <category>Requested</category>
-      <description>Cada link interno aberto foi respondido e a página inicial pode ser lida bem sem JavaScript. Mas 2 crawlers de busca ou de respostas de IA estão bloqueados.
-
-Leve isto adiante: Decida bot a bot no robots.txt: libere os motores de resposta pelos quais você quer ser citado e bloqueie só os crawlers de treinamento.
-
-Uma análise automatizada de páginas públicas em 9 dez 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Uma análise inicial, não uma decisão final.
-Relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-immosuchmaschine-at
-
-Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
-
-#GEO #DevOps #Outage #QA #AISearch #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/03-u-immosuchmaschine-at.jpg" length="248021" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/03-u-immosuchmaschine-at.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>impacto.com.pe: 44. A lacuna: o host do mapa do site.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-09/04-u-impacto-com-pe-pt.html</link>
-      <guid isPermaLink="false">auto-2026-12-09/04-u-impacto-com-pe-pt</guid>
-      <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Análise de site</category>
-      <category>Requested</category>
-      <description>Todo link interno aberto respondeu, e os crawlers de treinamento de modelos estão bloqueados por escolha. Mas os URLs do mapa do site 1436 apontam para outro host ou esquema.
-
-Lição: Sirva sitemap.xml do mesmo host das páginas listadas e nomeie-o em robots.txt.
-
-Uma análise automatizada de páginas públicas em 9 dez 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Um ponto de partida, não um veredito.
-Consulte o relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-impacto-com-pe
-
-Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
-
-#SEO #DevOps #Outage #QA #Sitemap #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/04-u-impacto-com-pe.jpg" length="241289" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/04-u-impacto-com-pe.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Marcou 47 de 100. A lacuna: o redirecionamento para https.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-09/09-u-importacionesclimatec-com-pt.html</link>
-      <guid isPermaLink="false">auto-2026-12-09/09-u-importacionesclimatec-com-pt</guid>
-      <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Análise de site</category>
-      <category>Requested</category>
-      <description>Todo link interno aberto respondeu, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas o http simples serve o site sem redirecionar.
-
-Lição: Redirecione toda requisição http para https com um único 301 permanente e depois adicione HSTS.
-
-Uma análise automatizada de páginas públicas em 9 dez 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Uma linha de base, não um parecer.
-Relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-importacionesclimatec-com
-
-Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #Outage #Vulnerability #QA #HTTPS #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/09-u-importacionesclimatec-com.jpg" length="240845" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/09-u-importacionesclimatec-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
       <title>A maioria dos planos de teste cobre o funcional e esquece os outros vinte tipos.</title>
       <link>https://carlosandmunoz.com/social/launch-2026-10/pt/layers.html</link>
       <guid isPermaLink="false">launch-2026-10/pt/layers</guid>
@@ -997,6 +917,86 @@ Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
 #Accessibility #DevOps #QA #ARIA #A11y #QAlab</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/17-u-leon-tecnm-mx.jpg" length="233815" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/17-u-leon-tecnm-mx.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>atbuenosaires.com: 41. A lacuna: rótulos de formulário.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-20/28-u-atbuenosaires-com-pt.html</link>
+      <guid isPermaLink="false">auto-2026-11-20/28-u-atbuenosaires-com-pt</guid>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Análise de site</category>
+      <category>Requested</category>
+      <description>Todo link interno aberto respondeu, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas 119 controles de formulário não têm rótulo.
+
+Lição: Dê a cada campo um rótulo visível ligado a ele com for e id. Leitores de tela o anunciam, e a área de toque cresce.
+
+Uma análise automatizada de páginas públicas em 20 novembro 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Uma análise inicial, não uma decisão final.
+Relatório: https://carlosandmunoz.com/qa-review.html?live=u-atbuenosaires-com
+
+Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #SoftwareTesting #QA #Forms #A11y #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/28-u-atbuenosaires-com.jpg" length="237846" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/28-u-atbuenosaires-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>atk-ks.org: 51. A lacuna: HSTS.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-20/33-u-atk-ks-org-pt.html</link>
+      <guid isPermaLink="false">auto-2026-11-20/33-u-atk-ks-org-pt</guid>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Análise de site</category>
+      <category>Requested</category>
+      <description>Toda página tem título, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas o HSTS não é enviado.
+
+Aplique isto: Envie Strict-Transport-Security com max-age de pelo menos um ano, para que os navegadores nunca mais tentem http simples.
+
+Uma análise automatizada de páginas públicas em 20 novembro 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Um primeiro olhar, não um julgamento.
+O relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-atk-ks-org
+
+Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #DevOps #SoftwareTesting #QA #HSTS #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/33-u-atk-ks-org.jpg" length="218723" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/33-u-atk-ks-org.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>banreservas.com: 47. A lacuna: o redirecionamento para https.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-21/16-u-banreservas-com-pt.html</link>
+      <guid isPermaLink="false">auto-2026-11-21/16-u-banreservas-com-pt</guid>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Análise de site</category>
+      <category>Requested</category>
+      <description>Toda página tem título, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas o http simples serve o site sem redirecionar.
+
+Aplique isto: Redirecione toda requisição http para https com um único 301 permanente e depois adicione HSTS.
+
+Uma análise automatizada de páginas públicas em 21 novembro 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Uma linha de base, não um parecer.
+Relatório: https://carlosandmunoz.com/qa-review.html?live=u-banreservas-com
+
+Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #DevOps #Vulnerability #QA #HTTPS #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/16-u-banreservas-com.jpg" length="236196" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/16-u-banreservas-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>bluestacks.com: 73. A lacuna: nomes de botões.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-22/15-u-bluestacks-com-pt.html</link>
+      <guid isPermaLink="false">auto-2026-11-22/15-u-bluestacks-com-pt</guid>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Análise de site</category>
+      <category>Requested</category>
+      <description>Todo link interno aberto respondeu, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas os botões precisam ter texto discernível.
+
+Lição: Dê a todo botão um texto ou aria-label, para que o leitor de tela possa anunciá-lo.
+
+Uma análise automatizada de páginas públicas em 22 novembro 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Uma análise inicial, não uma decisão final.
+Relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-bluestacks-com
+
+Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #JavaScript #WebDev #QA #A11y #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/15-u-bluestacks-com.jpg" length="238926" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/15-u-bluestacks-com.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

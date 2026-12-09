@@ -1216,6 +1216,12 @@
       "an-origins-cookies.pass.title": "Pochi host esterni impostano cookie prima di una scelta",
       "an-origins-cookies.pass.evidence_one": "{banner}. Prima di qualsiasi scelta, {n} host esterno ha impostato cookie.",
       "an-origins-cookies.pass.evidence_other": "{banner}. Prima di qualsiasi scelta, {n} host esterni hanno impostato cookie.",
+      "an-origins-storage.title": "{n} host esterni usano storage nei frame prima che il visitatore scelga",
+      "an-origins-storage.evidence": "{banner}. Prima di qualsiasi scelta, questi host esterni avevano storage locale o di sessione non vuoto nei loro frame: {list}. Quello storage può ricordare un visitatore tra visite su quell’origine.",
+      "an-origins-storage.fix": "Trattieni il contenuto incorporato o il tag dietro ogni host fino al consenso, oppure rimuovilo. Documenta nello privacy notice lo storage che mantieni.",
+      "an-origins-storage.pass.title": "Pochi host esterni usano storage nei frame prima di una scelta",
+      "an-origins-storage.pass.evidence_one": "{banner}. Prima di qualsiasi scelta, {n} host esterno aveva storage non vuoto in un frame.",
+      "an-origins-storage.pass.evidence_other": "{banner}. Prima di qualsiasi scelta, {n} host esterni avevano storage non vuoto nei frame.",
       "legal.linked.text": "«{text}» su {path} porta a {href}.",
       "legal.linked": "Un link su {path} porta a {href}.",
       "legal.none": "Nessuna delle pagine analizzate ({pages}) rimanda a {what}",
@@ -1700,6 +1706,18 @@
       "pf-cls.title_other": "{n} immagini non hanno larghezza né altezza",
       "pf-cls.evidence": "Il layout salta quando si caricano, e questo peggiora il Cumulative Layout Shift.",
       "pf-cls.fix": "Imposta width e height (o aspect-ratio) sulle immagini.",
+      "media-alt-link.title_one": "{n} immagine con link ha alt vuoto",
+      "media-alt-link.title_other": "{n} immagini con link hanno alt vuoto",
+      "media-alt-link.evidence":
+        "Nell’HTML così come arriva, queste immagini sono dentro i link ma hanno alt=\"\", quindi gli screen reader le saltano: {list}.",
+      "media-alt-link.fix":
+        "Dai a ogni immagine con link un alt che dica dove va il link, oppure segna l’immagine come decorativa e metti il testo del link sull’ancora.",
+      "media-wide.title_one": "{n} risorsa incorporata è più larga di uno schermo da smartphone nell’HTML",
+      "media-wide.title_other": "{n} risorse incorporate sono più larghe di uno schermo da smartphone nell’HTML",
+      "media-wide.evidence":
+        "Nell’HTML così come arriva, la larghezza è almeno {px} px su: {list}. Questo può forzare lo scroll laterale prima che gli stili lo limitino.",
+      "media-wide.fix":
+        "Usa CSS responsive (max-width: 100%) o larghezze intrinseche più piccole su immagini, video e incorporazioni.",
       "pf-img.where": "{name} su {page}",
       "pf-img-size.title_one": "{n} immagine è più del doppio della dimensione mostrata",
       "pf-img-size.title_other": "{n} immagini sono più del doppio della dimensione mostrata",

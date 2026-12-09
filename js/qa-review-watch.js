@@ -24,6 +24,20 @@
 		Playwright: 'playwright.svg',
 	};
 	const LOGO_VERSION = '20261110';
+	const FACE_V = '20261119';
+	// Watch case kind → line-light face id (js/qa-review.js LINE_KIND values; #4971, #4985).
+	const WATCH_LINE_FACE = {
+		lookalike: 'lookalike',
+		exposed: 'exposed',
+		hacked: 'hack',
+		blocklist: 'spam',
+		seo: 'seo',
+		geo: 'geo',
+		perf: 'perf',
+		forms: 'forms',
+		privacy: 'privacy',
+		media: 'media',
+	};
 	const KINDS = [
 		'lists',
 		'linked',
@@ -41,6 +55,7 @@
 		'perf',
 		'forms',
 		'privacy',
+		'media',
 	];
 	const WARN_DAYS = 21;
 	const BOT_UA =
@@ -90,10 +105,14 @@
 				perf: 'Page speed',
 				forms: 'Forms and layout',
 				privacy: 'Outside hosts',
+				media: 'Media and images',
 				regression: 'Fix regression',
 			},
 			verdict: { fail: 'fails', risk: 'at risk', person: 'needs a person', pass: 'passes', gone: 'no longer flagged' },
 			owners: 'Owners only',
+			filterAll: 'All lanes',
+			filterLanesAria: 'Filter watch cases by lane',
+			rankChip: 'Action rank #{n}',
 			lists: [
 				'Off {lists} after the cleanup',
 				'This review found {host} on a phishing or malware list. Clean the site, then ask each list for a review at its link. The case fails while any list still names the site.',
@@ -158,7 +177,7 @@
 			],
 			perf: [
 				'Page speed on {host} stays within its budget',
-				'This review found slow-page signs: Core Web Vitals, the order of the head or the carbon rating. The case rechecks them in a browser and will fail the build if one gets worse. Its script is not in the download yet.',
+				'This review found slow-page signs: Core Web Vitals, the order of the head or the carbon rating. playwright/qa-lab-perf.spec.js rechecks the keys the review named in a browser and fails the build if one regresses.',
 			],
 			forms: [
 				'Forms and layout on {host} stay usable',
@@ -167,6 +186,10 @@
 			privacy: [
 				'Outside hosts on {host} stay listed and held',
 				'This review counted outside hosts that loaded on the first visit or set cookies before a choice. The case rechecks those hosts in a browser and will fail the build if the set grows or pre-choice cookies return. Its script is not in the download yet.',
+			],
+			media: [
+				'Media and images on {host} stay within budget',
+				'This review found media problems on the browsed pages, such as oversized images, old formats, lazy-loading on the hero, linked images with empty alt text, wide embedded media or images without width and height. The case rechecks the keys the review named in a browser and will fail the build if one returns. Its script is not in the download yet.',
 			],
 			fixTitle: 'Fixed by your fix package: keep it fixed',
 			fixIntro:
@@ -209,6 +232,7 @@
 				perf: 'Seitengeschwindigkeit',
 				forms: 'Formulare und Layout',
 				privacy: 'Externe Hosts',
+				media: 'Medien und Bilder',
 				regression: 'Rückfall nach Behebung',
 			},
 			verdict: {
@@ -219,6 +243,9 @@
 				gone: 'nicht mehr gemeldet',
 			},
 			owners: 'Nur für Inhaber',
+			filterAll: 'Alle Bereiche',
+			filterLanesAria: 'Watch-Fälle nach Bereich filtern',
+			rankChip: 'Maßnahmen-Rang #{n}',
 			lists: [
 				'Nach der Bereinigung nicht mehr auf {lists}',
 				'Diese Prüfung hat {host} auf einer Phishing- oder Malware-Liste gefunden. Bereinigen Sie die Website und beantragen Sie dann bei jeder Liste über ihren Link eine Überprüfung. Der Fall schlägt fehl, solange eine Liste die Website noch nennt.',
@@ -283,7 +310,7 @@
 			],
 			perf: [
 				'Die Seitengeschwindigkeit von {host} bleibt im Rahmen',
-				'Diese Prüfung hat Zeichen einer langsamen Seite gefunden: Core Web Vitals, die Reihenfolge im Head oder die CO₂-Bewertung. Der Fall prüft sie erneut in einem Browser und lässt den Build scheitern, sobald einer schlechter wird. Sein Skript ist noch nicht im Download enthalten.',
+				'Diese Prüfung hat Zeichen einer langsamen Seite gefunden: Core Web Vitals, die Reihenfolge im Head oder die CO₂-Bewertung. playwright/qa-lab-perf.spec.js prüft die genannten Schlüssel erneut in einem Browser und lässt den Build scheitern, sobald einer schlechter wird.',
 			],
 			forms: [
 				'Formulare und Layout auf {host} bleiben nutzbar',
@@ -292,6 +319,10 @@
 			privacy: [
 				'Externe Hosts auf {host} bleiben erfasst und zurückgehalten',
 				'Diese Prüfung hat externe Hosts gezählt, die beim ersten Besuch geladen oder vor einer Auswahl Cookies gesetzt haben. Der Fall prüft diese Hosts im Browser erneut und lässt den Build scheitern, wenn die Menge wächst oder Cookies vor der Auswahl zurückkehren. Sein Skript ist noch nicht im Download.',
+			],
+			media: [
+				'Medien und Bilder auf {host} bleiben im Rahmen',
+				'Diese Prüfung hat Medienprobleme auf den besuchten Seiten gefunden, etwa übergroße Bilder, alte Formate, Lazy-Loading auf dem Hero, verlinkte Bilder mit leerem Alt-Text, breites eingebettetes Medium oder Bilder ohne Breite und Höhe. Der Fall prüft die benannten Schlüssel erneut in einem Browser und lässt den Build scheitern, sobald eines zurückkehrt. Sein Skript ist noch nicht im Download enthalten.',
 			],
 			fixTitle: 'Durch Ihr Behebungspaket behoben: so soll es bleiben',
 			fixIntro:
@@ -334,6 +365,7 @@
 				perf: 'Velocidad de página',
 				forms: 'Formularios y diseño',
 				privacy: 'Hosts externos',
+				media: 'Medios e imágenes',
 				regression: 'Regresión de un arreglo',
 			},
 			verdict: {
@@ -344,6 +376,9 @@
 				gone: 'ya no aparece',
 			},
 			owners: 'Solo propietarios',
+			filterAll: 'Todos los carriles',
+			filterLanesAria: 'Filtrar casos de vigilancia por carril',
+			rankChip: 'Prioridad #{n}',
 			lists: [
 				'Fuera de {lists} tras la limpieza',
 				'Esta revisión encontró {host} en una lista de phishing o malware. Limpia el sitio y luego pide a cada lista una revisión en su enlace. El caso falla mientras alguna lista siga nombrando el sitio.',
@@ -408,7 +443,7 @@
 			],
 			perf: [
 				'La velocidad de {host} se mantiene dentro de su límite',
-				'Esta revisión encontró señales de página lenta: Core Web Vitals, el orden del head o la calificación de carbono. El caso las vuelve a comprobar en un navegador y hará fallar el build si alguna empeora. Su script aún no está en la descarga.',
+				'Esta revisión encontró señales de página lenta: Core Web Vitals, el orden del head o la calificación de carbono. playwright/qa-lab-perf.spec.js vuelve a comprobar las claves que nombró la revisión en un navegador y hace fallar el build si alguna empeora.',
 			],
 			forms: [
 				'Los formularios y el diseño de {host} siguen siendo utilizables',
@@ -417,6 +452,10 @@
 			privacy: [
 				'Los hosts externos en {host} siguen listados y retenidos',
 				'Esta revisión contó hosts externos que cargaron en la primera visita o colocaron cookies antes de una elección. El caso los vuelve a comprobar en un navegador y falla la compilación si el conjunto crece o vuelven las cookies previas a la elección. Su script aún no está en la descarga.',
+			],
+			media: [
+				'La multimedia y las imágenes de {host} siguen dentro de su límite',
+				'Esta revisión encontró problemas de multimedia en las páginas recorridas, como imágenes demasiado grandes, formatos antiguos, lazy-loading en el héroe, imágenes enlazadas con alt vacío, multimedia incrustada demasiado ancha o imágenes sin ancho y alto. El caso vuelve a comprobar las claves señaladas en un navegador y hará fallar el build si una regresa. Su script aún no está en la descarga.',
 			],
 			fixTitle: 'Arreglado con tu paquete: que siga arreglado',
 			fixIntro:
@@ -459,6 +498,7 @@
 				perf: 'Vitesse de page',
 				forms: 'Formulaires et mise en page',
 				privacy: 'Hôtes externes',
+				media: 'Médias et images',
 				regression: 'Régression d’un correctif',
 			},
 			verdict: {
@@ -469,6 +509,9 @@
 				gone: 'n’est plus signalé',
 			},
 			owners: 'Propriétaires uniquement',
+			filterAll: 'Tous les volets',
+			filterLanesAria: 'Filtrer les cas de surveillance par volet',
+			rankChip: 'Priorité #{n}',
 			lists: [
 				'Retiré de {lists} après le nettoyage',
 				'Cette analyse a trouvé {host} sur une liste de phishing ou de malware. Nettoyez le site, puis demandez à chaque liste un réexamen via son lien. Le cas échoue tant qu’une liste nomme encore le site.',
@@ -533,7 +576,7 @@
 			],
 			perf: [
 				'La vitesse de {host} reste dans son budget',
-				'Cette analyse a trouvé des signes de page lente : Core Web Vitals, l’ordre du head ou la note carbone. Le cas les revérifie dans un navigateur et fera échouer le build si l’un se dégrade. Son script n’est pas encore dans le téléchargement.',
+				'Cette analyse a trouvé des signes de page lente : Core Web Vitals, l’ordre du head ou la note carbone. playwright/qa-lab-perf.spec.js revérifie les clés nommées par l’analyse dans un navigateur et fait échouer le build si l’un régresse.',
 			],
 			forms: [
 				'Les formulaires et la mise en page de {host} restent utilisables',
@@ -542,6 +585,10 @@
 			privacy: [
 				'Les hôtes externes sur {host} restent listés et retenus',
 				'Cette revue a compté les hôtes externes chargés dès la première visite ou qui ont déposé des cookies avant un choix. Le cas les revérifie dans un navigateur et fait échouer le build si l’ensemble grandit ou si des cookies avant choix reviennent. Son script n’est pas encore dans le téléchargement.',
+			],
+			media: [
+				'Les médias et images de {host} restent dans la limite',
+				'Cette analyse a trouvé des problèmes de médias sur les pages parcourues, comme des images trop lourdes, des formats anciens, du lazy-loading sur le hero, des images liées avec un alt vide, des médias intégrés trop larges ou des images sans largeur ni hauteur. Le cas revérifie les clés nommées dans un navigateur et fera échouer le build si l’un revient. Son script n’est pas encore dans le téléchargement.',
 			],
 			fixTitle: 'Corrigé par votre forfait : que ça le reste',
 			fixIntro:
@@ -584,6 +631,7 @@
 				perf: 'Velocità della pagina',
 				forms: 'Moduli e layout',
 				privacy: 'Host esterni',
+				media: 'Media e immagini',
 				regression: 'Regressione di una correzione',
 			},
 			verdict: {
@@ -594,6 +642,9 @@
 				gone: 'non più segnalato',
 			},
 			owners: 'Solo proprietari',
+			filterAll: 'Tutte le linee',
+			filterLanesAria: 'Filtra i casi watch per linea',
+			rankChip: 'Priorità #{n}',
 			lists: [
 				'Fuori da {lists} dopo la pulizia',
 				'Questa revisione ha trovato {host} in una lista di phishing o malware. Pulisci il sito, poi chiedi a ogni lista una revisione dal suo link. Il caso fallisce finché una lista nomina ancora il sito.',
@@ -658,7 +709,7 @@
 			],
 			perf: [
 				'La velocità di {host} resta nel limite',
-				'Questa revisione ha trovato segnali di pagina lenta: Core Web Vitals, l’ordine dell’head o la valutazione del carbonio. Il caso li ricontrolla in un browser e farà fallire la build se uno peggiora. Il suo script non è ancora nel download.',
+				'Questa revisione ha trovato segnali di pagina lenta: Core Web Vitals, l’ordine dell’head o la valutazione del carbonio. playwright/qa-lab-perf.spec.js ricontrolla le chiavi indicate dalla revisione in un browser e fa fallire la build se una peggiora.',
 			],
 			forms: [
 				'Moduli e layout su {host} restano utilizzabili',
@@ -667,6 +718,10 @@
 			privacy: [
 				'Gli host esterni su {host} restano elencati e trattenuti',
 				'Questa revisione ha contato gli host esterni caricati alla prima visita o che hanno impostato cookie prima di una scelta. Il caso li ricontrolla in un browser e fa fallire la build se l’insieme cresce o tornano cookie prima della scelta. Lo script non è ancora nel download.',
+			],
+			media: [
+				'Media e immagini su {host} restano nei limiti',
+				'Questa revisione ha trovato problemi multimediali sulle pagine visitate, come immagini sovradimensionate, formati vecchi, lazy-loading sull’hero, immagini collegate con alt vuoto, media incorporati troppo larghi o immagini senza larghezza e altezza. Il caso ricontrolla le chiavi indicate in un browser e farà fallire la build se uno ritorna. Il suo script non è ancora nel download.',
 			],
 			fixTitle: 'Corretto con il tuo pacchetto: che resti corretto',
 			fixIntro:
@@ -709,6 +764,7 @@
 				perf: 'Velocidade da página',
 				forms: 'Formulários e layout',
 				privacy: 'Hosts externos',
+				media: 'Mídia e imagens',
 				regression: 'Regressão de uma correção',
 			},
 			verdict: {
@@ -719,6 +775,9 @@
 				gone: 'não aparece mais',
 			},
 			owners: 'Só proprietários',
+			filterAll: 'Todas as faixas',
+			filterLanesAria: 'Filtrar casos de watch por faixa',
+			rankChip: 'Prioridade #{n}',
 			lists: [
 				'Fora de {lists} após a limpeza',
 				'Esta revisão encontrou {host} em uma lista de phishing ou malware. Limpe o site e depois peça a cada lista uma revisão pelo link dela. O caso falha enquanto alguma lista ainda citar o site.',
@@ -783,7 +842,7 @@
 			],
 			perf: [
 				'A velocidade de {host} continua dentro do limite',
-				'Esta revisão encontrou sinais de página lenta: Core Web Vitals, a ordem do head ou a nota de carbono. O caso os verifica de novo em um navegador e fará o build falhar se algum piorar. O script dele ainda não está no download.',
+				'Esta revisão encontrou sinais de página lenta: Core Web Vitals, a ordem do head ou a nota de carbono. playwright/qa-lab-perf.spec.js verifica de novo as chaves que a revisão nomeou em um navegador e faz o build falhar se alguma piorar.',
 			],
 			forms: [
 				'Formulários e layout de {host} continuam utilizáveis',
@@ -792,6 +851,10 @@
 			privacy: [
 				'Os hosts externos em {host} continuam listados e retidos',
 				'Esta revisão contou hosts externos que carregaram na primeira visita ou definiram cookies antes de uma escolha. O caso os reverifica no navegador e falha o build se o conjunto crescer ou cookies pré-escolha voltarem. O script ainda não está no download.',
+			],
+			media: [
+				'Mídia e imagens de {host} continuam dentro do limite',
+				'Esta revisão encontrou problemas de mídia nas páginas percorridas, como imagens grandes demais, formatos antigos, lazy-loading no hero, imagens linkadas com alt vazio, mídia incorporada larga demais ou imagens sem largura e altura. O caso verifica de novo as chaves indicadas em um navegador e fará o build falhar se uma voltar. O script dele ainda não está no download.',
 			],
 			fixTitle: 'Corrigido pelo seu pacote: que continue corrigido',
 			fixIntro:
@@ -1028,7 +1091,7 @@
 				'</p>'
 			);
 		}
-		if (['exposed', 'a11y', 'seo', 'geo', 'perf', 'forms'].indexOf(item.kind) !== -1 && (data.paths || []).length) {
+		if (['exposed', 'a11y', 'seo', 'geo', 'perf', 'forms', 'media'].indexOf(item.kind) !== -1 && (data.paths || []).length) {
 			return '<p class="muted case-pages" translate="no">' + esc(data.paths.join(', ')) + '</p>';
 		}
 		if (item.kind === 'privacy' && (data.hosts || []).length) {
@@ -1046,6 +1109,80 @@
 			);
 		}
 		return '';
+	}
+
+	function lineFace(id, size) {
+		return (
+			'<img class="face face-line" src="assets/faces/line/' +
+			esc(id) +
+			'.svg?v=' +
+			FACE_V +
+			'" alt="" width="' +
+			size +
+			'" height="' +
+			size +
+			'" loading="lazy" decoding="async">'
+		);
+	}
+
+	function rankByFindingId(report) {
+		const map = {};
+		const findings = (report && report.insights && report.insights.findings) || [];
+		findings.forEach((row) => {
+			if (row && row.id && Number.isFinite(row.rank) && row.rank > 0) map[row.id] = row.rank;
+		});
+		return map;
+	}
+
+	function caseRank(item, rankById) {
+		if (Number.isFinite(item.rank) && item.rank > 0) return item.rank;
+		const ids = item.findings || [];
+		const ranks = ids.map((id) => rankById[id]).filter((r) => Number.isFinite(r) && r > 0);
+		return ranks.length ? Math.min(...ranks) : null;
+	}
+
+	function kindChip(item, book) {
+		const face = WATCH_LINE_FACE[item.kind];
+		const label = book.kind[item.kind] || item.kind;
+		if (face) {
+			return '<span class="badge watch-kind-chip">' + lineFace(face, 16) + esc(label) + '</span>';
+		}
+		return '<span class="badge">' + esc(label) + '</span>';
+	}
+
+	function rankChip(rank, book) {
+		if (!Number.isFinite(rank) || rank <= 0) return '';
+		return (
+			'<span class="badge watch-rank-chip" title="' +
+			esc(fill(book.rankChip, { n: rank })) +
+			'">#' +
+			rank +
+			'</span>'
+		);
+	}
+
+	function laneFilters(cases, book) {
+		if (!cases || cases.length < 2) return '';
+		const kinds = cases
+			.map((item) => item.kind)
+			.filter((kind, index, list) => list.indexOf(kind) === index)
+			.sort((a, b) => KINDS.indexOf(a) - KINDS.indexOf(b));
+		if (kinds.length < 2) return '';
+		const button = (lane, label, face) =>
+			'<button type="button" class="watch-lane-chip" data-watch-lane="' +
+			esc(lane) +
+			'" aria-pressed="false">' +
+			(face ? lineFace(face, 14) : '') +
+			esc(label) +
+			'</button>';
+		return (
+			'<div class="watch-lane-filters filters" role="group" aria-label="' +
+			esc(book.filterLanesAria) +
+			'">' +
+			button('all', book.filterAll, '') +
+			kinds.map((kind) => button(kind, book.kind[kind] || kind, WATCH_LINE_FACE[kind] || '')).join('') +
+			'</div>'
+		);
 	}
 
 	function badge(verdict, book) {
@@ -1066,6 +1203,7 @@
 		const open = !!opts.paid && !(report && report.preview);
 		const fade = typeof opts.fade === 'function' ? opts.fade : esc;
 		const line = typeof opts.line === 'function' ? opts.line : (msg, fallback) => fallback;
+		const rankById = rankByFindingId(report);
 		const used = new Set();
 		watch.cases.forEach((item) => (item.tools || []).forEach((tool) => used.add(tool)));
 		watch.regressions.forEach((item) => (item.tools || []).forEach((tool) => used.add(tool)));
@@ -1089,16 +1227,20 @@
 		const cards = watch.cases
 			.map((item) => {
 				const said = words(item, watch, book);
+				const rank = caseRank(item, rankById);
 				return (
 					'<article class="case watch-case" data-kind="' +
 					esc(item.kind) +
-					'"><div><span class="id">' +
+					'"' +
+					(rank != null ? ' data-rank="' + rank + '"' : '') +
+					'><div class="watch-card-head"><span class="id">' +
 					esc(item.id) +
-					'</span> ' +
-					esc(book.kind[item.kind]) +
+					'</span><span class="watch-card-chips">' +
+					kindChip(item, book) +
+					rankChip(rank, book) +
 					badge(item.verdict, book) +
 					(item.owners ? '<span class="tag watch-owners">' + esc(book.owners) + '</span>' : '') +
-					'</div><strong>' +
+					'</span></div><strong>' +
 					fade(said.title) +
 					'</strong><p class="muted">' +
 					fade(said.why) +
@@ -1161,6 +1303,7 @@
 			'</p><div class="watch-tools">' +
 			groups +
 			'</div>' +
+			laneFilters(watch.cases, book) +
 			cards +
 			pins +
 			'<div class="watch-foot">' +
@@ -1878,6 +2021,95 @@
 		];
 	}
 
+	function playwrightPerf(watch, by, line) {
+		const item = by.perf && by.perf[0];
+		if (!item) return [];
+		const keys = keep(item.data.keys || [], SAFE.key, 12);
+		const paths = item.data.paths && item.data.paths.length ? keep(item.data.paths, SAFE.path, 6) : ['/'];
+		const wantHead = keys.some((key) => key === 'perf-head-order' || key === 'head-order');
+		const wantCarbon = keys.some((key) => key === 'perf-carbon' || key === 'carbon');
+		const wantCwv = keys.some(
+			(key) => key === 'pf-cwv' || /^cwv\./.test(key) || /^pf-(lcp|cls|tbt|field|lighthouse)/.test(key)
+		);
+		if (!wantHead && !wantCarbon && !wantCwv) return [];
+		const tests = [];
+		const label = ids(by.perf);
+		if (wantHead) {
+			tests.push(
+				'for (const path of ' + JSON.stringify(paths) + ') {',
+				'  test(' + q(label + ' · head order on ') + ' + path, async ({ page }) => {',
+				'    await page.goto(BASE + path, { waitUntil: "domcontentloaded" });',
+				'    const inversions = await page.evaluate(() => {',
+				'      const nodes = [...document.head.querySelectorAll("meta[charset], meta[name=\\"viewport\\" i], title, script[src], link[rel=\\"stylesheet\\" i]")];',
+				'      const weight = (el) => {',
+				'        if (el.matches("meta[charset], meta[name=\\"viewport\\" i], title")) return 10;',
+				'        if (el.matches("script[src]") && !el.async && !el.defer) return 6;',
+				'        if (el.matches("link[rel=\\"stylesheet\\" i]")) return 5;',
+				'        return 1;',
+				'      };',
+				'      const ranks = nodes.map(weight);',
+				'      let count = 0;',
+				'      for (let i = 0; i < ranks.length; i++)',
+				'        for (let j = i + 1; j < ranks.length; j++) if (ranks[i] < ranks[j]) count++;',
+				'      return count;',
+				'    });',
+				'    expect(inversions, "head order inversions on " + path).toBe(0);',
+				'  });',
+				'}',
+				''
+			);
+		}
+		if (wantCarbon) {
+			tests.push(
+				'for (const path of ' + JSON.stringify(paths) + ') {',
+				'  test(' + q(label + ' · transfer size on ') + ' + path, async ({ page }) => {',
+				'    await page.goto(BASE + path, { waitUntil: "load" });',
+				'    const bytes = await page.evaluate(() => {',
+				'      const nav = performance.getEntriesByType("navigation")[0];',
+				'      let sum = nav && nav.transferSize ? nav.transferSize : 0;',
+				'      performance.getEntriesByType("resource").forEach((row) => { if (row.transferSize) sum += row.transferSize; });',
+				'      return sum;',
+				'    });',
+				'    expect(bytes, "transfer bytes on " + path).toBeGreaterThan(0);',
+				'    expect(bytes, "carbon budget on " + path).toBeLessThan(4000000);',
+				'  });',
+				'}',
+				''
+			);
+		}
+		if (wantCwv) {
+			tests.push(
+				'for (const path of ' + JSON.stringify(paths) + ') {',
+				'  test(' + q(label + ' · navigation timing on ') + ' + path, async ({ page }) => {',
+				'    await page.goto(BASE + path, { waitUntil: "load" });',
+				'    const ms = await page.evaluate(() => {',
+				'      const nav = performance.getEntriesByType("navigation")[0];',
+				'      return nav ? Math.round(nav.loadEventEnd - nav.fetchStart) : -1;',
+				'    });',
+				'    expect(ms, "navigation timing on " + path).toBeGreaterThan(0);',
+				'    expect(ms, "load budget on " + path).toBeLessThan(60000);',
+				'  });',
+				'}',
+				''
+			);
+		}
+		return [
+			{
+				path: 'playwright/qa-lab-perf.spec.js',
+				content: [
+					'// ' + line + ' · page speed on ' + watch.base + ' (' + label + ')',
+					'// npm i -D @playwright/test && npx playwright install chromium && npx playwright test playwright/qa-lab-perf.spec.js',
+					'const { test, expect } = require("@playwright/test");',
+					'',
+					'const BASE = ' + q(watch.base) + ';',
+					'',
+				]
+					.concat(tests)
+					.join('\n'),
+			},
+		];
+	}
+
 	// The pinned cases of a paid fix, as the Playwright suite qa-review-scripts.js writes for them.
 	function pinnedSuite(report, watch, scripts) {
 		const wanted = new Set([].concat(...watch.regressions.map((pin) => pin.cases || [])));
@@ -1941,6 +2173,7 @@
 		}
 		const specs = [
 			'playwright/qa-lab-watch.spec.js',
+			'playwright/qa-lab-perf.spec.js',
 			'axe/qa-lab-axe.spec.js',
 			'regressions/qa-lab-fixed.spec.ts',
 		].filter((path) => present[path]);
@@ -1981,6 +2214,8 @@
 		'nuclei/nuclei.sh': 'OWNER_APPROVED=yes bash nuclei/nuclei.sh   # nuclei or Docker',
 		'playwright/qa-lab-watch.spec.js':
 			'npm i -D @playwright/test && npx playwright install chromium && npx playwright test playwright/qa-lab-watch.spec.js',
+		'playwright/qa-lab-perf.spec.js':
+			'npm i -D @playwright/test && npx playwright install chromium && npx playwright test playwright/qa-lab-perf.spec.js',
 		'axe/qa-lab-axe.spec.js':
 			'npm i -D @playwright/test @axe-core/playwright && npx playwright test axe/qa-lab-axe.spec.js',
 		'pa11y/qa-lab-pa11y.js':
@@ -2009,6 +2244,7 @@
 		if (by.headers || by.exposed) out.push(...nucleiFiles(watch, by, line));
 		if (by.a11y) out.push(...a11yFiles(watch, by, line));
 		out.push(...playwrightWatch(watch, by, line));
+		out.push(...playwrightPerf(watch, by, line));
 		out.push(...pinnedSuite(report, watch, opts.scripts));
 		if (!out.length) return [];
 		const present = {};
@@ -2039,7 +2275,7 @@
 		return out;
 	}
 
-	const api = { html, files, words, bookFor, TOOL_GROUPS, LOGOS, COPY, KINDS, ZAP_RULES };
+	const api = { html, files, words, bookFor, TOOL_GROUPS, LOGOS, COPY, KINDS, ZAP_RULES, WATCH_LINE_FACE };
 	if (typeof module === 'object' && module.exports) module.exports = api;
 	else root.QAReviewWatch = api;
 })(typeof window !== 'undefined' ? window : globalThis);

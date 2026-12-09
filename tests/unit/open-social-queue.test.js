@@ -133,7 +133,10 @@ test('Threads posts at the x slot; Instagram at its own feed and story slots, wi
 	assert.deepEqual(at(q.posts('b2', root, 'threads')), [['01-a', '2026-10-28T02:05:00.000Z']]);
 	assert.deepEqual(at(q.posts('b2', root, 'instagram')), [['01-a', '2026-10-27T20:45:00.000Z']]);
 	const [story] = q.posts('b2', root, 'instagram-story');
-	assert.equal(story.url, 'https://carlosandmunoz.com/media/social-posts/b2/story/01-a.jpg');
+	assert.equal(
+		story.url,
+		'https://github.com/kaanmuar/kaanmuar.github.io/releases/download/b2/story-01-a.jpg'
+	);
 	assert.equal(q.caption(story, 'instagram-story'), '');
 	const [feed] = q.posts('b2', root, 'instagram');
 	assert.match(

@@ -1216,6 +1216,12 @@
       "an-origins-cookies.pass.title": "Pocos hosts externos colocan cookies antes de una elección",
       "an-origins-cookies.pass.evidence_one": "{banner}. Antes de cualquier elección, {n} host externo colocó cookies.",
       "an-origins-cookies.pass.evidence_other": "{banner}. Antes de cualquier elección, {n} hosts externos colocaron cookies.",
+      "an-origins-storage.title": "{n} hosts externos usan almacenamiento en marcos antes de que el visitante elija",
+      "an-origins-storage.evidence": "{banner}. Antes de cualquier elección, estos hosts externos tenían almacenamiento local o de sesión no vacío en sus marcos: {list}. Ese almacenamiento puede recordar a un visitante entre visitas en ese origen.",
+      "an-origins-storage.fix": "Retén el contenido incrustado o la etiqueta detrás de cada host hasta el consentimiento, o elimínala. Documenta en el aviso de privacidad el almacenamiento que conserves.",
+      "an-origins-storage.pass.title": "Pocos hosts externos usan almacenamiento en marcos antes de una elección",
+      "an-origins-storage.pass.evidence_one": "{banner}. Antes de cualquier elección, {n} host externo tenía almacenamiento no vacío en un marco.",
+      "an-origins-storage.pass.evidence_other": "{banner}. Antes de cualquier elección, {n} hosts externos tenían almacenamiento no vacío en marcos.",
       "legal.linked.text": "«{text}» en {path} lleva a {href}.",
       "legal.linked": "Un enlace en {path} lleva a {href}.",
       "legal.none": "Ninguna de las páginas analizadas ({pages}) enlaza {what}",
@@ -1700,6 +1706,18 @@
       "pf-cls.title_other": "{n} imágenes no tienen ancho ni alto",
       "pf-cls.evidence": "El diseño salta cuando cargan, lo que empeora el Cumulative Layout Shift.",
       "pf-cls.fix": "Define width y height (o aspect-ratio) en las imágenes.",
+      "media-alt-link.title_one": "{n} imagen enlazada usa alt vacío",
+      "media-alt-link.title_other": "{n} imágenes enlazadas usan alt vacío",
+      "media-alt-link.evidence":
+        "En el HTML tal como se entrega, estas imágenes están dentro de enlaces pero tienen alt=\"\", así que los lectores de pantalla las omiten: {list}.",
+      "media-alt-link.fix":
+        "Pon en cada imagen enlazada un alt que diga a dónde va el enlace, o marca la imagen como decorativa y pon el texto del enlace en el ancla.",
+      "media-wide.title_one": "{n} recurso incrustado es más ancho que una pantalla de celular en el HTML",
+      "media-wide.title_other": "{n} recursos incrustados son más anchos que una pantalla de celular en el HTML",
+      "media-wide.evidence":
+        "En el HTML tal como se entrega, el ancho es de al menos {px} px en: {list}. Eso puede forzar desplazamiento lateral antes de que los estilos lo limiten.",
+      "media-wide.fix":
+        "Usa CSS adaptable (max-width: 100%) o anchos intrínsecos más pequeños en imágenes, video e incrustaciones.",
       "pf-img.where": "{name} en {page}",
       "pf-img-size.title_one": "{n} imagen mide más del doble del tamaño mostrado",
       "pf-img-size.title_other": "{n} imágenes miden más del doble del tamaño mostrado",

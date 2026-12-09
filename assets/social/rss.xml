@@ -329,84 +329,32 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-08/feed/02-u-chipax-com.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
-      <title>imactions.agency: 62. The gap: HSTS.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-09/02-u-imactions-agency.html</link>
-      <guid isPermaLink="false">auto-2026-12-09/02-u-imactions-agency</guid>
+      <title>Catch the Damage When AI Regenerates a Section: Screenshot Tests in Playwright</title>
+      <link>https://carlosandmunoz.com/social/pick/catch-the-damage-when-ai-regenerates-a-section-screenshot-te.html</link>
+      <guid isPermaLink="false">pick/catch-the-damage-when-ai-regenerates-a-section-screenshot-te</guid>
       <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.
+      <category>Pick</category>
+      <category>Testing</category>
+      <description>Disclosure: I work on VibUI, a paid library of website prompts. It's linked once, at the very...
 
-Takeaway: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
+Via DEV, by riona he, 2026-12-02.
 
-One automated analysis of public pages on 9 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
-Report: https://carlosandmunoz.com/qa-review.html?live=u-imactions-agency
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #Outage #Vulnerability #QA #HSTS #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/02-u-imactions-agency.jpg" length="231843" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/02-u-imactions-agency.jpg" medium="image" type="image/jpeg"/>
+https://dev.to/riona_he_211b12cf8ae69e74/catch-the-damage-when-ai-regenerates-a-section-screenshot-tests-in-playwright-237h</description>
+      <media:content url="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fwr060ouevbnxcpjxboel.png" medium="image"/>
     </item>
     <item>
-      <title>immosuchmaschine.at: 65. The gap: AI crawler access.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-09/03-u-immosuchmaschine-at.html</link>
-      <guid isPermaLink="false">auto-2026-12-09/03-u-immosuchmaschine-at</guid>
+      <title>Google Announces December 2026 Spam Update via @sejournal, @martinibuster</title>
+      <link>https://carlosandmunoz.com/social/pick/google-announces-december-2026-spam-update-via-sejournal-mar.html</link>
+      <guid isPermaLink="false">pick/google-announces-december-2026-spam-update-via-sejournal-mar</guid>
       <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and the start page reads well without JavaScript. But 2 AI answer or search crawlers are blocked.
+      <category>Pick</category>
+      <category>SEO</category>
+      <description>Google's December spam update comes with new guidance on why some ranking losses cannot be reversed. The post Google Announces December 2026 Spam Update appeared first on Search Engine Journal .
 
-Carry this forward: Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training crawlers.
+Via Search Engine Journal, by Roger Montti, 2026-12-08.
 
-One automated analysis of public pages on 9 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
-Full report: https://carlosandmunoz.com/qa-review.html?live=u-immosuchmaschine-at
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#GEO #DevOps #Outage #QA #AISearch #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/03-u-immosuchmaschine-at.jpg" length="248021" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/03-u-immosuchmaschine-at.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>impacto.com.pe: 44. The gap: the sitemap host.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-09/04-u-impacto-com-pe.html</link>
-      <guid isPermaLink="false">auto-2026-12-09/04-u-impacto-com-pe</guid>
-      <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and model-training crawlers are blocked by choice. But 1436 sitemap URLs point at another host or scheme.
-
-Lesson: Serve sitemap.xml from the same host as the pages it lists, and name it in robots.txt.
-
-One automated analysis of public pages on 9 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.
-Read the complete report: https://carlosandmunoz.com/qa-review.html?live=u-impacto-com-pe
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#SEO #DevOps #Outage #QA #Sitemap #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/04-u-impacto-com-pe.jpg" length="241289" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/04-u-impacto-com-pe.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Scored 47 of 100. The gap: the https redirect.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-09/09-u-importacionesclimatec-com.html</link>
-      <guid isPermaLink="false">auto-2026-12-09/09-u-importacionesclimatec-com</guid>
-      <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But plain http serves the site without redirecting.
-
-Lesson: Redirect every http request to https with one permanent 301, then add HSTS.
-
-One automated analysis of public pages on 9 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.
-Full report: https://carlosandmunoz.com/qa-review.html?live=u-importacionesclimatec-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #Outage #Vulnerability #QA #HTTPS #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/09-u-importacionesclimatec-com.jpg" length="240845" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/09-u-importacionesclimatec-com.jpg" medium="image" type="image/jpeg"/>
+https://www.searchenginejournal.com/google-announces-december-2026-spam-update/600601/</description>
+      <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/google-december-2026-spam-update-817.jpg" medium="image"/>
     </item>
     <item>
       <title>Buyers ask about WCAG before you are ready.</title>
@@ -920,6 +868,20 @@ A first look, not a judgment.
       <media:content url="https://carlosandmunoz.com/media/social-posts/blow-push-free-first-2026-12/feed/03-free-03-founder.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
+      <title>2027 SEO &amp; AI Search Trends: Top Predictions from 19 Industry Experts</title>
+      <link>https://carlosandmunoz.com/social/pick/2027-seo-ai-search-trends-top-predictions-from-19-industry-e.html</link>
+      <guid isPermaLink="false">pick/2027-seo-ai-search-trends-top-predictions-from-19-industry-e</guid>
+      <pubDate>Tue, 08 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>SEO</category>
+      <description>Where should you focus your SEO efforts in 2027? 19 experts share their predictions and explain how to prepare for search changes in 2027.
+
+Via Moz, by Chima Mmeje, 2026-12-07.
+
+https://moz.com/blog/2027-ai-seo-top-trends-predictions</description>
+      <media:content url="https://moz.com/images/blog/Blog-OG-images/OG-Image-2027-SEO-Predictions-CM-3137.png?w=1200&amp;h=630&amp;q=82&amp;auto=format&amp;fit=crop&amp;dm=1796327504&amp;s=0efe3f2824bfc0954ca7f432cf3961fb" medium="image"/>
+    </item>
+    <item>
       <title>AgriciDaniel/on-page-vision-pro: Full-page CRO, visual hierarchy, accessibility, and on-page SEO/GEO audit studio built with Express, React 19, Playwright, sharp, and Gemini 4 + Nano Banana 2.1.</title>
       <link>https://carlosandmunoz.com/social/pick/agricidaniel-on-page-vision-pro-full-page-cro-visual-hierarc.html</link>
       <guid isPermaLink="false">pick/agricidaniel-on-page-vision-pro-full-page-cro-visual-hierarc</guid>
@@ -932,6 +894,20 @@ Via GitHub, by AgriciDaniel, 2026-11-27.
 
 https://github.com/AgriciDaniel/on-page-vision-pro</description>
       <media:content url="https://opengraph.githubassets.com/1/AgriciDaniel/on-page-vision-pro" medium="image"/>
+    </item>
+    <item>
+      <title>AI Migrated Your Test Suite. Would You Notice a Missing Test?</title>
+      <link>https://carlosandmunoz.com/social/pick/ai-migrated-your-test-suite-would-you-notice-a-missing-test.html</link>
+      <guid isPermaLink="false">pick/ai-migrated-your-test-suite-would-you-notice-a-missing-test</guid>
+      <pubDate>Tue, 08 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Testing</category>
+      <description>Ask an AI coding assistant to move a Cypress or Selenium suite to Playwright, and a few seconds later...
+
+Via DEV, by Muhammad Usman, 2026-12-08.
+
+https://dev.to/muhammad_usman_sqa/ai-migrated-your-test-suite-would-you-notice-a-missing-test-56jm</description>
+      <media:content url="https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fzynwhgj6t8c0yl2niyqb.png" medium="image"/>
     </item>
     <item>
       <title>ARIA Snapshots: The Assertion Layer Your Locators Are Missing</title>
@@ -962,18 +938,18 @@ https://www.searchenginejournal.com/what-belongs-in-your-2027-ai-search-plan-fre
       <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/sej-live.webp" medium="image"/>
     </item>
     <item>
-      <title>Chrome DevTools Performance Tracks for Web Components</title>
-      <link>https://carlosandmunoz.com/social/pick/chrome-devtools-performance-tracks-for-web-components.html</link>
-      <guid isPermaLink="false">pick/chrome-devtools-performance-tracks-for-web-components</guid>
+      <title>Build effective systems with Cypress Cloud</title>
+      <link>https://carlosandmunoz.com/social/pick/build-effective-systems-with-cypress-cloud.html</link>
+      <guid isPermaLink="false">pick/build-effective-systems-with-cypress-cloud</guid>
       <pubDate>Tue, 08 Dec 2026 12:00:00 GMT</pubDate>
       <category>Pick</category>
-      <category>Performance</category>
-      <description>When I’m staring at a slow page, I usually open the Performance panel in Chrome DevTools and record a profile, click around and use the page and then look over the results in the timeline view, where I study the different tracks for network requests and for the main thread, to see if I can […]
+      <category>Testing</category>
+      <description>Cypress Cloud now gives you what you need to automate around your test runs, from completing runs programmatically to re-running only the tests that failed last time. Learn eight small systems you can build on top of it, each with an example, a diagram, and links to the docs.
 
-Via Web Performance Calendar, by Den Odell, 2026-12-07.
+Via Cypress, by The Cypress Team, 2026-12-08.
 
-https://calendar.perfplanet.com/2026/tuppence-devtools-web-components/</description>
-      <media:content url="https://calendar.perfplanet.com/wp-content/uploads/2026/12/den-scaled.png" medium="image"/>
+https://www.cypress.io/blog/build-effective-systems-with-cypress-cloud/</description>
+      <media:content url="https://storage.ghost.io/c/12/89/12899ca1-4786-4eea-b7e1-9c5268baa48a/content/images/2026/12/Build-effect-systems-with-cypress-cloud-1.png" medium="image"/>
     </item>
   </channel>
 </rss>

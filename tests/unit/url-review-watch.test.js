@@ -94,6 +94,11 @@ const OPEN = {
 		finding('forms-label', 'fail', { area: 'Forms', pages: ['/'] }),
 		finding('ux-overflow', 'risk', { area: 'Forms' }),
 	],
+	media: [
+		finding('pf-img-size', 'fail', { area: 'Media', pages: ['/', '/about'] }),
+		finding('media-alt-link', 'risk', { area: 'Media' }),
+		finding('pf-cls', 'risk', { area: 'Media', pages: ['/'] }),
+	],
 };
 
 const EXTRAS = {
@@ -212,13 +217,14 @@ test('search, AI-answer and speed finding keys map to seo, geo and perf (#4906)'
 	watchCases.PRIVACY_KEYS.forEach((key) => assert.equal(watchCases.kindOf(key), 'privacy', key));
 	assert.equal(watchCases.kindOf('an-origins'), 'privacy');
 	assert.equal(watchCases.kindOf('an-origins-cookies'), 'privacy');
+	assert.equal(watchCases.kindOf('an-origins-storage'), 'privacy');
 	// Neighbours that look alike stay where they were.
 	['seoul', 'xseo-title', 'pf-lcp', 'perf-waterfall', 'sec-headers', 'an-banner-choice', '', null].forEach((key) =>
 		assert.equal(watchCases.kindOf(key), '', String(key))
 	);
 	assert.equal(watchCases.kindOf('sec-seo-spam'), 'hacked');
 	assert.equal(watchCases.kindOf('pf-lcp'), '');
-	['seo', 'geo', 'perf', 'forms', 'privacy'].forEach((kind) =>
+	['seo', 'geo', 'perf', 'forms', 'privacy', 'media'].forEach((kind) =>
 		assert.ok(watchCases.KIND_TOOLS[kind].length, kind + ' has no tools')
 	);
 });
@@ -248,6 +254,16 @@ test('privacy origins case carries hosts from the browser watch (#4932)', () => 
 		['cdn.example', 'ads.example']
 	);
 });
+
+test('media finding keys map to the media kind (#4945, #4935)', () => {
+	['media-alt-link', 'media-wide', 'pf-img-size', 'pf-img-format', 'pf-img-lazy', 'pf-cls'].forEach((key) =>
+		assert.equal(watchCases.kindOf(key), 'media', key)
+	);
+	watchCases.MEDIA_KEYS.forEach((key) => assert.equal(watchCases.kindOf(key), 'media', key));
+	assert.equal(watchCases.kindOf('a11y-alt'), 'a11y', 'missing alt stays on accessibility');
+	assert.ok(watchCases.KIND_TOOLS.media.length, 'media has no tools');
+});
+
 
 test.describe('watch cases on the server', () => {
 	test('nothing is written without an open finding', () => {
@@ -481,8 +497,41 @@ test.describe('the watch subsection on the page', () => {
 			watch.html(built, { lang: 'en', paid: true }).indexOf('tags.example') !== -1,
 			'privacy hosts show to a paid report'
 		);
-		// No scripts yet: the kinds add no files to the download.
-		assert.deepEqual(watch.files(built), []);
+		// Perf ships playwright/qa-lab-perf.spec.js; seo, geo, forms and privacy still add no other scripts (#4968).
+		assert.deepEqual(
+			watch.files(built)
+				.map((file) => file.path)
+				.sort(),
+			['.github/workflows/qa-lab-watch.yml', 'README.md', 'playwright/qa-lab-perf.spec.js'].sort()
+		);
+	});
+
+test('seo, geo, perf and media cases render with their own label and words in every language (#4906, #4945)', () => {
+		const built = report(watchCases.build([].concat(OPEN.seo, OPEN.geo, OPEN.perf, OPEN.media), EXTRAS, CTX));
+		assert.deepEqual(
+			built.watch.cases.map((item) => item.kind),
+			['seo', 'geo', 'perf', 'media']
+		);
+		Object.keys(watch.COPY).forEach((lang) => {
+			const book = watch.COPY[lang];
+			['seo', 'geo', 'perf', 'media'].forEach((kind) => assert.ok(book.kind[kind], lang + ' has no label for ' + kind));
+			const markup = watch.html(built, { lang, paid: true });
+			assert.equal((markup.match(/class="case watch-case"/g) || []).length, 4, lang);
+			['seo', 'geo', 'perf', 'media'].forEach((kind) => {
+				assert.ok(markup.indexOf('data-kind="' + kind + '"') !== -1, lang + ' ' + kind);
+				assert.ok(markup.indexOf(book[kind][0].replace('{host}', HOST)) !== -1, lang + ' title of ' + kind);
+			});
+			assert.doesNotMatch(markup, /\{host\}|\{n/, lang);
+		});
+		assert.ok(watch.html(built, { lang: 'en', paid: true }).indexOf('/about') !== -1, 'pages show to a paid report');
+		assert.ok(watch.html(built, { lang: 'en', paid: false }).indexOf('/about') === -1, 'and not to an unpaid one');
+		// Perf ships playwright/qa-lab-perf.spec.js; seo, geo and media still add no other scripts (#4968).
+		assert.deepEqual(
+			watch.files(built)
+				.map((file) => file.path)
+				.sort(),
+			['.github/workflows/qa-lab-watch.yml', 'README.md', 'playwright/qa-lab-perf.spec.js'].sort()
+		);
 	});
 
 	test('counts read as words, one or many, in every language', () => {
@@ -524,6 +573,27 @@ test.describe('the watch subsection on the page', () => {
 	test('a report without watch facts renders nothing', () => {
 		assert.equal(watch.html({ host: HOST, cases: [] }, { lang: 'en', paid: true }), '');
 		assert.deepEqual(watch.files({ host: HOST, cases: [] }), []);
+	});
+
+	test('watch cases carry best finding rank and LINE_KIND face chips with lane filter (#4985)', () => {
+		const findings = [
+			finding('seo-title-missing', 'fail', { area: 'SEO', pages: ['/'], rank: 2 }),
+			finding('geo-llms', 'risk', { area: 'GEO', rank: 5 }),
+			finding('perf-carbon', 'risk', { area: 'Performance', rank: 3 }),
+		];
+		const built = report(watchCases.build(findings, EXTRAS, CTX));
+		const seoCase = built.watch.cases.find((item) => item.kind === 'seo');
+		assert.equal(seoCase.rank, 2);
+		const markup = watch.html(built, { lang: 'en', paid: true });
+		assert.match(markup, /watch-lane-filters/);
+		assert.match(markup, /data-watch-lane="seo"/);
+		assert.match(markup, /watch-kind-chip/);
+		assert.match(markup, /assets\/faces\/line\/seo\.svg/);
+		assert.match(markup, /watch-rank-chip[^>]*>#2</);
+		assert.match(markup, /data-rank="2"/);
+		Object.values(watch.WATCH_LINE_FACE).forEach((id) =>
+			assert.ok(fs.existsSync(path.join(__dirname, '../../assets/faces/line', id + '.svg')), id)
+		);
 	});
 });
 
@@ -598,6 +668,7 @@ test.describe('watch scripts', () => {
 			'pa11y/.pa11yci.json',
 			'pa11y/qa-lab-pa11y.js',
 			'playwright/qa-lab-watch.spec.js',
+			'playwright/qa-lab-perf.spec.js',
 			'regressions/qa-lab-fixed.spec.ts',
 			'.github/workflows/qa-lab-watch.yml',
 		].forEach((file) => assert.ok(byPath.has(file), file + ' is missing'));
@@ -659,6 +730,15 @@ test.describe('watch scripts', () => {
 	test('the pinned fix reruns its case in Playwright', () => {
 		assert.ok(byPath.get('regressions/qa-lab-fixed.spec.ts').indexOf('SEC-03') !== -1);
 		assert.ok(byPath.get('README.md').indexOf('RG-01') !== -1);
+	});
+
+	test('the perf watch spec covers head order and carbon from pageData keys (#4968)', () => {
+		const perf = byPath.get('playwright/qa-lab-perf.spec.js');
+		assert.ok(perf.indexOf('head order inversions') !== -1);
+		assert.ok(perf.indexOf('carbon budget') !== -1);
+		assert.ok(byPath.get('README.md').indexOf('playwright/qa-lab-perf.spec.js') !== -1);
+		const flow = loadYaml(byPath.get('.github/workflows/qa-lab-watch.yml'));
+		assert.ok(JSON.stringify(flow.jobs.browser).indexOf('qa-lab-perf.spec.js') !== -1);
 	});
 
 	test('values a site could plant never reach a script', () => {
