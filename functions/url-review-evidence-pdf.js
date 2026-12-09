@@ -12,6 +12,7 @@ const playbooks = require('./url-review-playbooks');
 const complianceMap = require('./url-review-compliance-map');
 const stagingGate = require('./url-review-staging-gate');
 const perfEvidence = require('./url-review-perf-evidence');
+const noncyberEvidence = require('./url-review-noncyber-evidence');
 
 // The deployed revision, so an auditor can tie the pack to the code that produced it.
 function toolVersion(opts) {
@@ -890,6 +891,7 @@ function manifest(record, opts) {
 					headOrderFix: perfData.headOrderFix,
 				}
 			: null,
+		lanes: noncyberEvidence.manifestLanes(report),
 		controls: controls.ok ? controls.pack : null,
 		integrity: {
 			htmlSha256,
@@ -915,6 +917,7 @@ function manifest(record, opts) {
 module.exports = {
 	FINDING_KEYS,
 	PERF_KEYS: perfEvidence.PERF_KEYS,
+	NONCYBER_KINDS: noncyberEvidence.registeredKinds(),
 	perf,
 	SOURCE_HINTS,
 	normalizeAudience,
