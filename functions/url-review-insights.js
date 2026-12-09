@@ -38,8 +38,8 @@ const tlsGrade = require('./url-review-tls-grade');
 const confidence = require('./url-review-confidence');
 const consentProof = require('./qa-review-consent-proof');
 const contentGap = require('./url-review-content-gap');
-const seo = require('./url-review-seo');
-const { hostOf, blockedAnswer, botCheckSaid } = seo;
+const seoLane = require('./url-review-seo');
+const { hostOf, blockedAnswer, botCheckSaid } = seoLane;
 const outcomes = require('./url-review-outcomes');
 
 const BROWSER_READ_NOTE = english(say('warn.browserRead'));
@@ -2266,7 +2266,7 @@ function analyze(input) {
 	});
 
 	// SEO
-	const { linked, blocked } = seo.linkFindings({ pages, sources, outbound: extras.outbound }, add);
+	const { linked, blocked } = seoLane.linkFindings({ pages, sources, outbound: extras.outbound }, add);
 	const partialRead = linked.length >= 2 && blocked.length * 2 > linked.length;
 	const warningMsgs = [];
 	if (home.readInBrowser)
@@ -2355,7 +2355,9 @@ function analyze(input) {
 		);
 	}
 	const noindexPaths = new Set(allNoindex.map((row) => row.path));
-	seo.metaFindings(read, add, { indexablePaths, noindexPaths });
+	const seoMeta = seoLane.metaFindings(read, add, { indexablePaths, noindexPaths });
+	const dupTitles = (seoMeta && seoMeta.dupTitles) || [];
+	const dupDescriptions = (seoMeta && seoMeta.dupDescriptions) || [];
 	const thin = read.filter(
 		(page) => page.depth > 0 && indexablePaths.has(page.path) && (page.inspect.words || 0) < 150
 	);
@@ -2379,7 +2381,7 @@ function analyze(input) {
 	const contentGapReport = contentGap.findings(read, add, { indexablePaths });
 
 	// Sitemap compared with the crawl.
-	const sitemapReport = seo.sitemapFindings(
+	const sitemapReport = seoLane.sitemapFindings(
 		{ pages, home, indexable, indexability, origin, host, robots, sitemap: extras.sitemap },
 		add
 	);
@@ -2601,7 +2603,7 @@ function analyze(input) {
 		);
 	}
 
-	seo.viewportFindings(face, add);
+	seoLane.viewportFindings(face, add);
 
 	// GEO
 	const crawlers = AI_BOTS.map((bot) => {
