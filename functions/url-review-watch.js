@@ -56,6 +56,17 @@ const TARGETED_KEYS = [
 // The search, AI-answer and speed findings (#4906). seo-* and geo-* are whole families; perf takes only the findings a retest can
 // read back from the page: Core Web Vitals (the pf-cwv placeholder and the cwv.* wording keys), the head order and the carbon rating.
 const PERF_KEYS = ['pf-cwv', 'perf-head-order', 'perf-carbon', 'head-order', 'carbon'];
+// The SEO findings a Playwright retest can read back from the page or robots.txt (#4994).
+const SEO_KEYS = [
+	'seo-title-missing',
+	'seo-description-missing',
+	'seo-canonical-missing',
+	'seo-canonical-away',
+	'seo-noindex',
+	'seo-title-length',
+	'seo-hreflang',
+	'seo-sitemap',
+];
 // Outside hosts and their pre-choice cookies from the passive origins watch (#4932).
 const PRIVACY_KEYS = ['an-origins', 'an-origins-cookies', 'an-origins-storage'];
 // The form and layout smells (#4937): forms-label, forms-submit, forms-input-type (a whole family) and the one ux-overflow finding.
@@ -522,6 +533,7 @@ module.exports = {
 	kindOf,
 	KIND_TOOLS,
 	PERF_KEYS,
+	SEO_KEYS,
 	PRIVACY_KEYS,
 	FORMS_KEYS,
 	MEDIA_KEYS,
