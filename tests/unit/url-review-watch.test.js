@@ -498,7 +498,7 @@ test.describe('the watch subsection on the page', () => {
 			watch.html(built, { lang: 'en', paid: true }).indexOf('tags.example') !== -1,
 			'privacy hosts show to a paid report'
 		);
-		// Perf and SEO ship Playwright specs; geo, forms and privacy still add no other scripts (#4968, #4994).
+		// Perf, SEO and forms ship Playwright specs; geo and privacy still add no other scripts (#4968, #4994, #5001).
 		assert.deepEqual(
 			watch.files(built)
 				.map((file) => file.path)
@@ -506,13 +506,14 @@ test.describe('the watch subsection on the page', () => {
 			[
 				'.github/workflows/qa-lab-watch.yml',
 				'README.md',
+				'playwright/qa-lab-forms.spec.js',
 				'playwright/qa-lab-perf.spec.js',
 				'playwright/qa-lab-seo.spec.js',
 			].sort()
 		);
 	});
 
-test('seo, geo, perf and media cases render with their own label and words in every language (#4906, #4945)', () => {
+	test('seo, geo, perf and media cases render with their own label and words in every language (#4906, #4945)', () => {
 		const built = report(watchCases.build([].concat(OPEN.seo, OPEN.geo, OPEN.perf, OPEN.media), EXTRAS, CTX));
 		assert.deepEqual(
 			built.watch.cases.map((item) => item.kind),
@@ -709,6 +710,7 @@ test.describe('watch scripts', () => {
 			'playwright/qa-lab-watch.spec.js',
 			'playwright/qa-lab-seo.spec.js',
 			'playwright/qa-lab-perf.spec.js',
+			'playwright/qa-lab-forms.spec.js',
 			'regressions/qa-lab-fixed.spec.ts',
 			'.github/workflows/qa-lab-watch.yml',
 		].forEach((file) => assert.ok(byPath.has(file), file + ' is missing'));
@@ -788,6 +790,15 @@ test.describe('watch scripts', () => {
 		assert.ok(byPath.get('README.md').indexOf('playwright/qa-lab-seo.spec.js') !== -1);
 		const flow = loadYaml(byPath.get('.github/workflows/qa-lab-watch.yml'));
 		assert.ok(JSON.stringify(flow.jobs.browser).indexOf('qa-lab-seo.spec.js') !== -1);
+	});
+
+	test('the forms watch spec covers labels and overflow from pageData keys (#5001)', () => {
+		const forms = byPath.get('playwright/qa-lab-forms.spec.js');
+		assert.ok(forms.indexOf('unnamed fields on ') !== -1);
+		assert.ok(forms.indexOf('phone overflow on ') !== -1);
+		assert.ok(byPath.get('README.md').indexOf('playwright/qa-lab-forms.spec.js') !== -1);
+		const flow = loadYaml(byPath.get('.github/workflows/qa-lab-watch.yml'));
+		assert.ok(JSON.stringify(flow.jobs.browser).indexOf('qa-lab-forms.spec.js') !== -1);
 	});
 
 	test('values a site could plant never reach a script', () => {

@@ -2259,6 +2259,169 @@
 		];
 	}
 
+	function playwrightForms(watch, by, line) {
+		const item = by.forms && by.forms[0];
+		if (!item) return [];
+		const keys = keep(item.data.keys || [], SAFE.key, 12);
+		const paths = item.data.paths && item.data.paths.length ? keep(item.data.paths, SAFE.path, 6) : ['/'];
+		const wantLabel = keys.indexOf('forms-label') !== -1;
+		const wantSubmit = keys.indexOf('forms-submit') !== -1;
+		const wantInputType = keys.indexOf('forms-input-type') !== -1;
+		const wantOverflow = keys.indexOf('ux-overflow') !== -1;
+		if (!wantLabel && !wantSubmit && !wantInputType && !wantOverflow) return [];
+		const tests = [];
+		const label = ids(by.forms);
+		if (wantLabel) {
+			tests.push(
+				'for (const path of ' + JSON.stringify(paths) + ') {',
+				'  test(' + q(label + ' · field labels on ') + ' + path, async ({ page }) => {',
+				'    await page.goto(BASE + path, { waitUntil: "domcontentloaded" });',
+				'    const unnamed = await page.evaluate(() => {',
+				'      const visible = (el) => {',
+				'        const style = getComputedStyle(el);',
+				'        if (style.display === "none" || style.visibility === "hidden" || el.hidden) return false;',
+				'        const box = el.getBoundingClientRect();',
+				'        return box.width > 0 && box.height > 0;',
+				'      };',
+				'      const ids = new Set([...document.querySelectorAll("[id]")].map((node) => node.id));',
+				'      const labelFor = new Map();',
+				'      document.querySelectorAll("label[for]").forEach((node) => {',
+				'        const id = node.getAttribute("for");',
+				'        const text = (node.innerText || "").replace(/\\s+/g, " ").trim();',
+				'        if (id && text) labelFor.set(id, text);',
+				'      });',
+				'      const bad = [];',
+				'      document.querySelectorAll("input, select, textarea").forEach((el) => {',
+				'        const type = (el.getAttribute("type") || "").toLowerCase();',
+				'        if (["hidden", "submit", "button", "reset", "image"].includes(type)) return;',
+				'        if (!visible(el)) return;',
+				'        if ((el.getAttribute("aria-label") || "").trim()) return;',
+				'        const refs = (el.getAttribute("aria-labelledby") || "").split(/\\s+/).filter(Boolean);',
+				'        if (refs.some((id) => ids.has(id) && (document.getElementById(id).innerText || "").trim())) return;',
+				'        if ((el.getAttribute("title") || "").trim()) return;',
+				'        const wrap = el.closest("label");',
+				'        if (wrap && (wrap.innerText || "").replace(/\\s+/g, " ").trim()) return;',
+				'        if (el.id && labelFor.has(el.id)) return;',
+				'        if ((el.getAttribute("placeholder") || "").trim()) {',
+				'          bad.push("placeholder:" + (el.id || el.name || el.tagName.toLowerCase()));',
+				'          return;',
+				'        }',
+				'        bad.push(el.id || el.name || el.tagName.toLowerCase());',
+				'      });',
+				'      return bad;',
+				'    });',
+				'    expect(unnamed, "unnamed fields on " + path).toEqual([]);',
+				'  });',
+				'}',
+				''
+			);
+		}
+		if (wantSubmit) {
+			tests.push(
+				'for (const path of ' + JSON.stringify(paths) + ') {',
+				'  test(' + q(label + ' · form submit on ') + ' + path, async ({ page }) => {',
+				'    await page.goto(BASE + path, { waitUntil: "domcontentloaded" });',
+				'    const bad = await page.evaluate(() => {',
+				'      const out = [];',
+				'      document.querySelectorAll("form").forEach((form, index) => {',
+				'        const fields = [...form.querySelectorAll("input, select, textarea")].filter((el) => {',
+				'          const type = (el.getAttribute("type") || "").toLowerCase();',
+				'          return !["hidden", "submit", "button", "reset", "image"].includes(type) && !el.hidden;',
+				'        });',
+				'        if (fields.length < 2) return;',
+				'        if (/^search$/i.test(form.getAttribute("role") || "")) return;',
+				'        if (fields.some((el) => (el.getAttribute("type") || "").toLowerCase() === "search")) return;',
+				'        if (form.getAttribute("onsubmit")) return;',
+				'        const submits = [...form.querySelectorAll("button, input[type=submit], input[type=image]")].filter((el) => {',
+				'          if (el.tagName === "BUTTON") {',
+				'            const type = (el.getAttribute("type") || "").toLowerCase();',
+				'            return type !== "button" && type !== "reset" && type !== "menu";',
+				'          }',
+				'          return true;',
+				'        });',
+				'        const where = form.id ? "form#" + form.id : "form " + (index + 1);',
+				'        if (!submits.length) { out.push(where + ":no-submit"); return; }',
+				'        if (submits.every((el) => el.disabled)) out.push(where + ":disabled");',
+				'        const action = (form.getAttribute("action") || "").trim().toLowerCase();',
+				'        if (/^(#|javascript:|about:blank)/.test(action) && !form.getAttribute("onsubmit")) out.push(where + ":dead");',
+				'      });',
+				'      return out;',
+				'    });',
+				'    expect(bad, "broken submit paths on " + path).toEqual([]);',
+				'  });',
+				'}',
+				''
+			);
+		}
+		if (wantInputType) {
+			tests.push(
+				'for (const path of ' + JSON.stringify(paths) + ') {',
+				'  test(' + q(label + ' · input types on ') + ' + path, async ({ page }) => {',
+				'    await page.goto(BASE + path, { waitUntil: "domcontentloaded" });',
+				'    const bad = await page.evaluate(() => {',
+				'      const want = (el) => {',
+				'        const hint = [el.name, el.id, el.getAttribute("autocomplete") || ""].join(" ").toLowerCase();',
+				'        if (/e-?mail/.test(hint)) return "email";',
+				'        if (/(?:^|[^a-z])(?:tel|telephone|phone|mobile)(?:[^a-z]|$)|tel-national/.test(hint)) return "tel";',
+				'        if (/passw(?:or)?d|(?:^|[^a-z])pwd(?:[^a-z]|$)/.test(hint)) return "password";',
+				'        return "";',
+				'      };',
+				'      const out = [];',
+				'      document.querySelectorAll("input").forEach((el) => {',
+				'        const type = (el.getAttribute("type") || "text").toLowerCase();',
+				'        if (type !== "text" && type !== "") return;',
+				'        const need = want(el);',
+				'        if (need) out.push((el.id || el.name || "input") + ":want-" + need);',
+				'      });',
+				'      return out;',
+				'    });',
+				'    expect(bad, "wrong input types on " + path).toEqual([]);',
+				'  });',
+				'}',
+				''
+			);
+		}
+		if (wantOverflow) {
+			tests.push(
+				'for (const path of ' + JSON.stringify(paths) + ') {',
+				'  test(' + q(label + ' · phone overflow on ') + ' + path, async ({ page }) => {',
+				'    await page.setViewportSize({ width: 390, height: 844 });',
+				'    await page.goto(BASE + path, { waitUntil: "load" });',
+				'    const problem = await page.evaluate(() => {',
+				'      const root = document.documentElement;',
+				'      const overflow = root.scrollWidth > root.clientWidth + 1;',
+				'      const meta = document.querySelector(\'meta[name="viewport"]\');',
+				'      const content = (meta && meta.getAttribute("content")) || "";',
+				'      const match = /(?:^|[,;\\s])width\\s*=\\s*(\\d{3,5})/i.exec(content);',
+				'      const fixed = match ? parseInt(match[1], 10) : 0;',
+				'      if (overflow) return "horizontal-scroll";',
+				'      if (fixed >= 500) return "viewport-width-" + fixed;',
+				'      return "";',
+				'    });',
+				'    expect(problem, "phone overflow on " + path).toBe("");',
+				'  });',
+				'}',
+				''
+			);
+		}
+		return [
+			{
+				path: 'playwright/qa-lab-forms.spec.js',
+				content: [
+					'// ' + line + ' · forms and layout on ' + watch.base + ' (' + label + ')',
+					'// npm i -D @playwright/test && npx playwright install chromium && npx playwright test playwright/qa-lab-forms.spec.js',
+					'const { test, expect } = require("@playwright/test");',
+					'',
+					'const BASE = ' + q(watch.base) + ';',
+					'',
+				]
+					.concat(tests)
+					.join('\n'),
+			},
+		];
+	}
+
+
 	// The pinned cases of a paid fix, as the Playwright suite qa-review-scripts.js writes for them.
 	function pinnedSuite(report, watch, scripts) {
 		const wanted = new Set([].concat(...watch.regressions.map((pin) => pin.cases || [])));
@@ -2323,6 +2486,7 @@
 		const specs = [
 			'playwright/qa-lab-watch.spec.js',
 			'playwright/qa-lab-seo.spec.js',
+			'playwright/qa-lab-forms.spec.js',
 			'playwright/qa-lab-perf.spec.js',
 			'axe/qa-lab-axe.spec.js',
 			'regressions/qa-lab-fixed.spec.ts',
@@ -2368,6 +2532,8 @@
 			'npm i -D @playwright/test && npx playwright install chromium && npx playwright test playwright/qa-lab-perf.spec.js',
 		'playwright/qa-lab-seo.spec.js':
 			'npm i -D @playwright/test && npx playwright install chromium && npx playwright test playwright/qa-lab-seo.spec.js',
+		'playwright/qa-lab-forms.spec.js':
+			'npm i -D @playwright/test && npx playwright install chromium && npx playwright test playwright/qa-lab-forms.spec.js',
 		'axe/qa-lab-axe.spec.js':
 			'npm i -D @playwright/test @axe-core/playwright && npx playwright test axe/qa-lab-axe.spec.js',
 		'pa11y/qa-lab-pa11y.js':
@@ -2397,6 +2563,7 @@
 		if (by.a11y) out.push(...a11yFiles(watch, by, line));
 		out.push(...playwrightWatch(watch, by, line));
 		out.push(...playwrightSeo(watch, by, line));
+		out.push(...playwrightForms(watch, by, line));
 		out.push(...playwrightPerf(watch, by, line));
 		out.push(...pinnedSuite(report, watch, opts.scripts));
 		if (!out.length) return [];
