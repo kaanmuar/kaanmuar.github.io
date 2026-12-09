@@ -7,6 +7,15 @@
 .watch-tools .fw-group { gap: 6px 10px; }
 .watch-tool { display: inline-flex; padding: 3px 9px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; opacity: .55; }
 .watch-tool.on { opacity: 1; border-color: color-mix(in srgb, var(--cyan) 45%, var(--line)); }
+.watch-lane-filters { margin: 4px 0 10px; }
+.watch-lane-filters .watch-lane-chip { display: inline-flex; align-items: center; gap: 4px; }
+.watch-lane-filters .face-line { flex: none; }
+.watch-card-head { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin-bottom: 2px; }
+.watch-card-chips { display: inline-flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; }
+.watch-kind-chip { display: inline-flex; align-items: center; gap: 4px; }
+.watch-kind-chip .face-line { flex: none; }
+.watch-rank-chip { font-variant-numeric: tabular-nums; }
+.watch-case[hidden] { display: none !important; }
 .watch-case .watch-verdict.watch-pass, .watch-case .watch-verdict.watch-gone { color: var(--green, #3fb950); }
 .watch-case .watch-verdict.watch-fail { color: var(--red); }
 .watch-owners { color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; }

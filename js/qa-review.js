@@ -8456,6 +8456,53 @@
 		};
 	}
 
+	function watchLaneFromUrl() {
+		const hash = location.hash || '';
+		if (hash === '#watch') return 'all';
+		const fromHash = hash.match(/^#watch=([a-z]+)$/);
+		if (fromHash) return fromHash[1];
+		const q = new URLSearchParams(location.search).get('watch');
+		return q && /^[a-z]+$/.test(q) ? q : 'all';
+	}
+
+	function syncWatchLaneFilter(box) {
+		const filters = box.querySelector('.watch-lane-filters');
+		if (!filters) return;
+		const lane = watchLaneFromUrl();
+		const safe = lane === 'all' || filters.querySelector('[data-watch-lane="' + lane + '"]') ? lane : 'all';
+		box.querySelectorAll('.watch-case:not(.watch-pin)').forEach((card) => {
+			card.hidden = safe !== 'all' && card.dataset.kind !== safe;
+		});
+		filters.querySelectorAll('[data-watch-lane]').forEach((btn) => {
+			const on = btn.getAttribute('data-watch-lane') === safe;
+			btn.classList.toggle('on', on);
+			btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+		});
+	}
+
+	function wireWatchLaneFilter(box) {
+		const filters = box.querySelector('.watch-lane-filters');
+		if (!filters) return;
+		syncWatchLaneFilter(box);
+		if (filters.dataset.wired) return;
+		filters.dataset.wired = '1';
+		filters.onclick = (event) => {
+			const btn = event.target.closest('[data-watch-lane]');
+			if (!btn) return;
+			const pick = btn.getAttribute('data-watch-lane');
+			const nextHash = pick === 'all' ? '#watch' : '#watch=' + pick;
+			if (location.hash !== nextHash) history.replaceState(null, '', location.pathname + location.search + nextHash);
+			syncWatchLaneFilter(box);
+		};
+		if (!window.__qaWatchLaneHash) {
+			window.__qaWatchLaneHash = true;
+			window.addEventListener('hashchange', () => {
+				const host = document.getElementById('watch-cases');
+				if (host && !host.hidden) syncWatchLaneFilter(host);
+			});
+		}
+	}
+
 	// The Cases card's watch subsection (#3391): retests for the newer checks, fix regressions and their scripts.
 	function paintWatch(report, paid) {
 		const box = document.getElementById('watch-cases');
@@ -8470,6 +8517,7 @@
 			: '';
 		box.innerHTML = markup;
 		box.hidden = !markup;
+		wireWatchLaneFilter(box);
 		const button = document.getElementById('watch-download');
 		if (!button) return;
 		button.onclick = () => {
