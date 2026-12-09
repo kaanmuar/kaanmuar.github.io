@@ -43,6 +43,7 @@ const contentGap = require('./url-review-content-gap');
 const seoLane = require('./url-review-seo');
 const seoGeoAggregate = require('./url-review-seo-geo-aggregate');
 const findingRank = require('./url-review-finding-rank');
+const feedbackPrioritize = require('./url-review-finding-feedback-prioritize');
 const { hostOf, blockedAnswer, botCheckSaid } = seoLane;
 const mediaLane = require('./url-review-media');
 const outcomes = require('./url-review-outcomes');
@@ -4053,6 +4054,10 @@ function analyze(input) {
 	actionable.forEach((item, index) => {
 		item.rank = index + 1;
 	});
+	const ruleFeedbackStats = input.ruleFeedbackStats || (input.extras && input.extras.ruleFeedbackStats);
+	if (ruleFeedbackStats && typeof ruleFeedbackStats === 'object' && Object.keys(ruleFeedbackStats).length) {
+		feedbackPrioritize.applyToActionable(actionable, ruleFeedbackStats);
+	}
 	const ordered = actionable.concat(
 		findings.filter((item) => item.verdict === 'person'),
 		findings.filter((item) => item.verdict === 'pass')
