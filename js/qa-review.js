@@ -798,7 +798,7 @@
 		const select = document.createElement('select');
 		select.id = 'reason-code';
 		select.name = 'reasonCode';
-		select.className = 'scope-select brand-select';
+		select.classList.add('scope-select', 'brand-select');
 		select.disabled = true;
 		select.setAttribute('aria-label', legend ? legend.textContent : copy.word('fieldError', 'reasonPick'));
 		const blank = document.createElement('option');

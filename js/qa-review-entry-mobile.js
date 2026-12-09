@@ -11,7 +11,9 @@
 	}
 
 	function ensureBrandRow(copy, doc) {
-		const brand = copy.querySelector('.stage-brand') || copy;
+		if (!copy || typeof copy.querySelector !== 'function') return;
+		const nested = copy.querySelector('.stage-brand');
+		const brand = nested && typeof nested.querySelector === 'function' ? nested : copy;
 		const eyebrow = brand.querySelector(':scope > .eyebrow, .eyebrow');
 		if (!eyebrow || brand.querySelector('.entry-brand-row')) return;
 		const row = doc.createElement('div');
