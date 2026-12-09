@@ -2610,7 +2610,7 @@ function analyze(input) {
 		[],
 		read.map((page) => (page.inspect.schema && page.inspect.schema.items) || [])
 	);
-	const { entity, entityPage } = geoEntity.findings({ home, read, face }, add);
+	const { entity, entityPage, socialLinks } = geoEntity.findings({ home, read, face }, add);
 	const questionHeads = read.reduce((sum, page) => sum + (page.inspect.questionHeadings || 0), 0);
 	const answerPage = read.find(
 		(page) =>

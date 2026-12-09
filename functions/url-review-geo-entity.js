@@ -111,7 +111,7 @@ function findings(input, add) {
 			{ cases: ['GEO-04'], effort: 'minutes' }
 		);
 	}
-	return { entity, entityPage };
+	return { entity, entityPage, socialLinks };
 }
 
 module.exports = {
