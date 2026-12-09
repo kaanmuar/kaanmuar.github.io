@@ -11,7 +11,18 @@ function words(result) {
 	return result.parts.map((part) => (part.kind === 'list' ? part.items.join(' ') : part.text)).join(' ');
 }
 
-const KEYS = ['askSeo', 'seoTitle', 'seoNone', 'seoClear', 'seoFound', 'askGeo', 'geoTitle', 'geoNone', 'geoClear', 'geoFound'];
+const KEYS = [
+	'askSeo',
+	'seoTitle',
+	'seoNone',
+	'seoClear',
+	'seoFound',
+	'askGeo',
+	'geoTitle',
+	'geoNone',
+	'geoClear',
+	'geoFound',
+];
 
 // A report the watch card wrote seo and geo cases for (functions/url-review-watch.js).
 function watched(rep) {

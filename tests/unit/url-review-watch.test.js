@@ -82,8 +82,14 @@ const OPEN = {
 		finding('seo-title-missing', 'fail', { area: 'SEO', pages: ['/', '/about'] }),
 		finding('seo-sitemap', 'risk', { area: 'SEO' }),
 	],
-	geo: [finding('geo-crawlers', 'fail', { area: 'GEO' }), finding('geo-llms', 'risk', { area: 'GEO', pages: ['/llms.txt'] })],
-	perf: [finding('perf-head-order', 'risk', { area: 'Performance' }), finding('perf-carbon', 'risk', { area: 'Performance' })],
+	geo: [
+		finding('geo-crawlers', 'fail', { area: 'GEO' }),
+		finding('geo-llms', 'risk', { area: 'GEO', pages: ['/llms.txt'] }),
+	],
+	perf: [
+		finding('perf-head-order', 'risk', { area: 'Performance' }),
+		finding('perf-carbon', 'risk', { area: 'Performance' }),
+	],
 };
 
 const EXTRAS = {
@@ -183,7 +189,9 @@ test('search, AI-answer and speed finding keys map to seo, geo and perf (#4906)'
 	['seo-title-missing', 'seo-sitemap', 'seo-broken-links', 'seo-title-length'].forEach((key) =>
 		assert.equal(watchCases.kindOf(key), 'seo', key)
 	);
-	['geo-llms', 'geo-crawlers', 'geo-js-only', 'geo-entity'].forEach((key) => assert.equal(watchCases.kindOf(key), 'geo', key));
+	['geo-llms', 'geo-crawlers', 'geo-js-only', 'geo-entity'].forEach((key) =>
+		assert.equal(watchCases.kindOf(key), 'geo', key)
+	);
 	['cwv.lcp', 'cwv.fix.inp', 'pf-cwv', 'perf-head-order', 'head-order', 'perf-carbon', 'carbon'].forEach((key) =>
 		assert.equal(watchCases.kindOf(key), 'perf', key)
 	);
