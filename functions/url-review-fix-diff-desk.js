@@ -7,6 +7,7 @@
 
 const fixDiff = require('./url-review-fix-diff');
 const outcomesSnapshot = require('./url-review-outcomes-snapshot');
+const fixDiffVerify = require('./url-review-fix-diff-verify-wire');
 const deskOutcomes = require('./url-review-fix-diff-desk-outcomes');
 const fixRereview = require('./url-review-fix-rereview');
 
@@ -229,6 +230,21 @@ async function deskDecide(req, res, operator, deps) {
 		rereview = null;
 	}
 	const verify = deskOutcomes.verifyView(Object.assign({ id }, merged), { rereview });
+	if (merged.status === 'approved') {
+		try {
+			await fixDiffVerify.afterApprove(deps.db, Object.assign({ id }, deskRow(id, merged)), {
+				env: (deps && deps.env) || process.env,
+				hooks: (deps && deps.hooks) || {},
+				fetch: deps && deps.fetch,
+				nowMs: deps.nowMs,
+				key: body.indexNowKey || body.key,
+				operator,
+				note: deps && deps.note,
+			});
+		} catch (error) {
+			console.error('Fix-diff verify loop after approve failed:', error);
+		}
+	}
 	const pack = Object.assign(deskRow(id, merged), { outcomes, verify });
 	res.status(200).json({ ok: true, pack, outcomes, verify });
 }
