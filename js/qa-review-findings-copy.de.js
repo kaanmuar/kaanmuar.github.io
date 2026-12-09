@@ -1646,6 +1646,18 @@
       "pf-cls.title_other": "{n} Bilder haben keine Breite oder Höhe",
       "pf-cls.evidence": "Das Layout springt, wenn sie laden, und das verschlechtert den Cumulative Layout Shift.",
       "pf-cls.fix": "Setzen Sie width und height (oder aspect-ratio) bei Bildern.",
+      "media-alt-link.title_one": "{n} verlinktes Bild hat ein leeres alt",
+      "media-alt-link.title_other": "{n} verlinkte Bilder haben ein leeres alt",
+      "media-alt-link.evidence":
+        "Im ausgelieferten HTML stecken diese Bilder in Links, haben aber alt=\"\", sodass Screenreader sie überspringen: {list}.",
+      "media-alt-link.fix":
+        "Geben Sie jedem verlinkten Bild alt-Text, der sagt, wohin der Link führt, oder markieren Sie das Bild als dekorativ und setzen Sie den Linktext auf den Anker.",
+      "media-wide.title_one": "{n} eingebettetes Element ist im HTML breiter als ein Smartphone-Bildschirm",
+      "media-wide.title_other": "{n} eingebettete Elemente sind im HTML breiter als ein Smartphone-Bildschirm",
+      "media-wide.evidence":
+        "Im ausgelieferten HTML ist die Breite mindestens {px} px bei: {list}. Das kann seitliches Scrollen erzwingen, bevor Styles es begrenzen.",
+      "media-wide.fix":
+        "Nutzen Sie responsives CSS (max-width: 100%) oder kleinere intrinsische Breiten bei Bildern, Video und Embeds.",
       "pf-img.where": "{name} auf {page}",
       "pf-img-size.title_one": "{n} Bild ist mehr als doppelt so groß wie angezeigt",
       "pf-img-size.title_other": "{n} Bilder sind mehr als doppelt so groß wie angezeigt",

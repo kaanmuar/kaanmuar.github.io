@@ -1646,6 +1646,18 @@
       "pf-cls.title_other": "{n} immagini non hanno larghezza né altezza",
       "pf-cls.evidence": "Il layout salta quando si caricano, e questo peggiora il Cumulative Layout Shift.",
       "pf-cls.fix": "Imposta width e height (o aspect-ratio) sulle immagini.",
+      "media-alt-link.title_one": "{n} immagine con link ha alt vuoto",
+      "media-alt-link.title_other": "{n} immagini con link hanno alt vuoto",
+      "media-alt-link.evidence":
+        "Nell’HTML così come arriva, queste immagini sono dentro i link ma hanno alt=\"\", quindi gli screen reader le saltano: {list}.",
+      "media-alt-link.fix":
+        "Dai a ogni immagine con link un alt che dica dove va il link, oppure segna l’immagine come decorativa e metti il testo del link sull’ancora.",
+      "media-wide.title_one": "{n} risorsa incorporata è più larga di uno schermo da smartphone nell’HTML",
+      "media-wide.title_other": "{n} risorse incorporate sono più larghe di uno schermo da smartphone nell’HTML",
+      "media-wide.evidence":
+        "Nell’HTML così come arriva, la larghezza è almeno {px} px su: {list}. Questo può forzare lo scroll laterale prima che gli stili lo limitino.",
+      "media-wide.fix":
+        "Usa CSS responsive (max-width: 100%) o larghezze intrinseche più piccole su immagini, video e incorporazioni.",
       "pf-img.where": "{name} su {page}",
       "pf-img-size.title_one": "{n} immagine è più del doppio della dimensione mostrata",
       "pf-img-size.title_other": "{n} immagini sono più del doppio della dimensione mostrata",
