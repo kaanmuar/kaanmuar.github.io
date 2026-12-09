@@ -1,15 +1,15 @@
 {
- "batch": "auto-2026-12-08",
- "at": "2026-12-08T16:22:07.868Z",
+ "batch": "auto-2026-12-09",
+ "at": "2026-12-09T00:07:58.138Z",
  "posts": [
   {
-   "id": "u-unsl-edu-ar",
-   "host": "unsl.edu.ar",
+   "id": "u-ilumel-com",
+   "host": "ilumel.com",
    "title": [
-    "unsl.edu.ar: {overall}.",
+    "ilumel.com: {overall}.",
     "*The gap: form labels.*"
    ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 42 form controls have no label.",
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 60 form controls have no label.",
    "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
    "tags": [
     "Accessibility",
@@ -17,30 +17,196 @@
     "A11y"
    ],
    "scope": "Requested",
-   "fetchedAt": "2026-12-08T15:18:54.149Z",
+   "fetchedAt": "2026-12-09T00:01:01.472Z",
    "pages": 20,
-   "overall": 51,
+   "overall": 49,
    "areas": {
-    "SEO": 61,
-    "GEO": 83,
-    "Analytics": 89,
-    "Security": 0,
-    "Accessibility": 57,
-    "Performance": 31
+    "SEO": 80,
+    "GEO": 80,
+    "Analytics": 56,
+    "Security": 23,
+    "Accessibility": 0,
+    "Performance": 62
    },
    "fixLines": [
-    "// FM-01: Fields on…",
-    "await page.goto(BASE + \"/ubicaciones?tipo=oficinas\");",
+    "// FM-01: Fields on ilumel.com have labels",
+    "await page.goto(BASE + \"/\");",
     "expect(found).toBe(0);"
    ],
    "caseId": "FM-01",
    "status": "pending"
   },
   {
-   "id": "u-chipax-com",
-   "host": "chipax.com",
+   "id": "u-imactions-agency",
+   "host": "imactions.agency",
    "title": [
-    "chipax.com: {overall}.",
+    "imactions.agency: {overall}.",
+    "*The gap: HSTS.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.",
+   "action": "Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.",
+   "tags": [
+    "WebSecurity",
+    "HSTS",
+    "HTTPS"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-09T00:01:33.218Z",
+   "pages": 20,
+   "overall": 62,
+   "areas": {
+    "SEO": 100,
+    "GEO": 88,
+    "Analytics": 64,
+    "Security": 39,
+    "Accessibility": 0,
+    "Performance": 85
+   },
+   "fixLines": [
+    "// SEC-02: imactions.agency sets HSTS",
+    "expect(headers[\"strict-transport-security\"]).toBeTruthy();"
+   ],
+   "caseId": "SEC-02",
+   "status": "pending"
+  },
+  {
+   "id": "u-immosuchmaschine-at",
+   "host": "immosuchmaschine.at",
+   "title": [
+    "immosuchmaschine.at: {overall}.",
+    "*The gap: AI crawler access.*"
+   ],
+   "body": "Every internal link that was opened answered, and the start page reads well without JavaScript. But 2 AI answer or search crawlers are blocked.",
+   "action": "Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training crawlers.",
+   "tags": [
+    "GEO",
+    "AISearch",
+    "RobotsTxt"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-09T00:03:04.933Z",
+   "pages": 20,
+   "overall": 65,
+   "areas": {
+    "SEO": 85,
+    "GEO": 55,
+    "Analytics": 100,
+    "Security": 61,
+    "Accessibility": 6,
+    "Performance": 88
+   },
+   "fixLines": [
+    "// GEO-01: AI answer and search crawlers may read…",
+    "expect(await res.text()).not.toMatch(new RegExp(\"^user-agent:\\\\s*(?:OAI-SearchBot|ChatGP"
+   ],
+   "caseId": "GEO-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-impacto-com-pe",
+   "host": "impacto.com.pe",
+   "title": [
+    "impacto.com.pe: {overall}.",
+    "*The gap: the sitemap host.*"
+   ],
+   "body": "Every internal link that was opened answered, and model-training crawlers are blocked by choice. But 1436 sitemap URLs point at another host or scheme.",
+   "action": "Serve sitemap.xml from the same host as the pages it lists, and name it in robots.txt.",
+   "tags": [
+    "SEO",
+    "Sitemap",
+    "RobotsTxt"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-09T00:03:33.734Z",
+   "pages": 20,
+   "overall": 44,
+   "areas": {
+    "SEO": 53,
+    "GEO": 39,
+    "Analytics": 70,
+    "Security": 39,
+    "Accessibility": 0,
+    "Performance": 69
+   },
+   "fixLines": [
+    "// SEO-03: A sitemap for impacto.com.pe is…",
+    "expect(await res.text()).toMatch(/^sitemap:/im);"
+   ],
+   "caseId": "SEO-03",
+   "status": "pending"
+  },
+  {
+   "id": "u-impactodental-pe",
+   "host": "impactodental.pe",
+   "title": [
+    "impactodental.pe: {overall}.",
+    "*The gap: security.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But the Barracuda spam blocklist lists the web and mail server mail.impactodental.pe (66.198.247.13).",
+   "action": "Fix the first security item in the report, then run the review again.",
+   "tags": [
+    "WebSecurity",
+    "QA",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-09T00:03:55.254Z",
+   "pages": 20,
+   "overall": 48,
+   "areas": {
+    "SEO": 62,
+    "GEO": 80,
+    "Analytics": 54,
+    "Security": 0,
+    "Accessibility": 23,
+    "Performance": 77
+   },
+   "fixLines": [
+    "// Gap: The Barracuda spam blocklist lists the web and…",
+    "Fix the first security item in the report, then run the review again."
+   ],
+   "caseId": "",
+   "status": "pending"
+  },
+  {
+   "id": "u-impactpool-org",
+   "host": "impactpool.org",
+   "title": [
+    "impactpool.org: {overall}.",
+    "*The gap: page titles.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 1 page has no title.",
+   "action": "Give every page a unique title of about 60 characters: the page first, the site second.",
+   "tags": [
+    "SEO",
+    "Titles",
+    "SERP"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-09T00:04:28.561Z",
+   "pages": 20,
+   "overall": 70,
+   "areas": {
+    "SEO": 31,
+    "GEO": 85,
+    "Analytics": 84,
+    "Security": 77,
+    "Accessibility": 69,
+    "Performance": 77
+   },
+   "fixLines": [
+    "// FN-02: www.impactpool.org has a title",
+    "await page.goto(BASE + \"/\");",
+    "await expect(page).toHaveTitle(/\\S/);"
+   ],
+   "caseId": "FN-02",
+   "status": "pending"
+  },
+  {
+   "id": "u-implantesdenicaragua-com",
+   "host": "implantesdenicaragua.com",
+   "title": [
+    "Scored {overall} of 100.",
     "*The gap: framing.*"
    ],
    "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But other sites can frame the page.",
@@ -51,23 +217,90 @@
     "HTTPHeaders"
    ],
    "scope": "Requested",
-   "fetchedAt": "2026-12-08T15:19:00.365Z",
-   "pages": 20,
-   "overall": 69,
+   "fetchedAt": "2026-12-09T00:05:18.046Z",
+   "pages": 17,
+   "overall": 61,
    "areas": {
-    "SEO": 97,
-    "GEO": 91,
-    "Analytics": 59,
-    "Security": 61,
-    "Accessibility": 26,
-    "Performance": 77
+    "SEO": 45,
+    "GEO": 80,
+    "Analytics": 92,
+    "Security": 46,
+    "Accessibility": 31,
+    "Performance": 83
    },
    "fixLines": [
-    "// SEC-04: www.chipax.com sets nosniff and a…",
+    "// SEC-04: implantesdenicaragua.com sets nosniff…",
     "expect([headers[\"x-content-type-options\"]].join(\" \")).toMatch(/nosniff/i);",
     "expect([headers[\"x-frame-options\"], headers[\"content-security-policy\"]].join(\" \")).toMat"
    ],
    "caseId": "SEC-04",
+   "status": "pending"
+  },
+  {
+   "id": "u-implantesyortodoncia-com-uy",
+   "host": "implantesyortodoncia.com.uy",
+   "title": [
+    "Scored {overall} of 100.",
+    "*The gap: HSTS.*"
+   ],
+   "body": "Every internal link that was opened answered, and model-training crawlers are blocked by choice. But HSTS is not sent.",
+   "action": "Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.",
+   "tags": [
+    "WebSecurity",
+    "HSTS",
+    "HTTPS"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-09T00:06:22.453Z",
+   "pages": 20,
+   "overall": 40,
+   "areas": {
+    "SEO": 80,
+    "GEO": 61,
+    "Analytics": 43,
+    "Security": 0,
+    "Accessibility": 15,
+    "Performance": 47
+   },
+   "fixLines": [
+    "// SEC-02: www.implantesyortodoncia.com.uy sets…",
+    "expect(headers[\"strict-transport-security\"]).toBeTruthy();"
+   ],
+   "caseId": "SEC-02",
+   "status": "pending"
+  },
+  {
+   "id": "u-importacionesclimatec-com",
+   "host": "importacionesclimatec.com",
+   "title": [
+    "Scored {overall} of 100.",
+    "*The gap: the https redirect.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But plain http serves the site without redirecting.",
+   "action": "Redirect every http request to https with one permanent 301, then add HSTS.",
+   "tags": [
+    "WebSecurity",
+    "HTTPS",
+    "Redirects"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-09T00:07:04.872Z",
+   "pages": 20,
+   "overall": 47,
+   "areas": {
+    "SEO": 72,
+    "GEO": 85,
+    "Analytics": 62,
+    "Security": 0,
+    "Accessibility": 15,
+    "Performance": 62
+   },
+   "fixLines": [
+    "// SEC-01: http://www.importacionesclimatec.com/…",
+    "expect([301, 302, 307, 308]).toContain(res.status());",
+    "expect(res.headers().location || \"\").toMatch(/^https:\\/\\//);"
+   ],
+   "caseId": "SEC-01",
    "status": "pending"
   }
  ]

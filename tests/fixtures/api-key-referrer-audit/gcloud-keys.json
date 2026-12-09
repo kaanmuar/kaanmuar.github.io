@@ -1,0 +1,43 @@
+[
+	{
+		"displayName": "Browser key (auto created by Firebase)",
+		"uid": "d190b4f1-e073-4836-ba16-7c069d821ddd",
+		"restrictions": {
+			"browserKeyRestrictions": {
+				"allowedReferrers": [
+					"https://carlosandmunoz.com/*",
+					"https://www.carlosandmunoz.com/*",
+					"https://qalabreview.com/*",
+					"https://www.qalabreview.com/*",
+					"https://carlosm-interactive-cv.web.app/*",
+					"https://carlosm-interactive-cv.firebaseapp.com/*",
+					"http://localhost/*",
+					"http://127.0.0.1/*",
+					"http://localhost:8765/*",
+					"http://localhost:8768/*",
+					"http://localhost:8642/*",
+					"http://127.0.0.1:8765/*",
+					"http://127.0.0.1:8768/*",
+					"http://127.0.0.1:8642/*"
+				]
+			},
+			"apiTargets": [{ "service": "identitytoolkit.googleapis.com" }]
+		}
+	},
+	{
+		"displayName": "Gemini API Key",
+		"uid": "aaaa-bbbb",
+		"restrictions": {
+			"apiTargets": [{ "service": "generativelanguage.googleapis.com" }]
+		}
+	},
+	{
+		"displayName": "Android key (auto created by Firebase)",
+		"uid": "7e78a240-9bf1-4357-9ac0-4af88eebaa43",
+		"restrictions": {
+			"androidKeyRestrictions": {
+				"allowedApplications": [{ "packageName": "com.carlosandmunoz.jarvis", "sha1Fingerprint": "dc14ae12b82e6aa872ed5634d4ded648d2cc92b8" }]
+			}
+		}
+	}
+]

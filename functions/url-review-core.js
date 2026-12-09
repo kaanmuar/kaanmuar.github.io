@@ -46,6 +46,7 @@ const stagingGate = require('./url-review-staging-gate');
 const watchCases = require('./url-review-watch');
 const fixVerify = require('./url-review-fix-verify');
 const indexnowWire = require('./url-review-indexnow-wire');
+const indexnowContentGapWire = require('./url-review-indexnow-content-gap-wire');
 const targeted = require('./url-review-targeted');
 const staging = require('./url-review-staging');
 const stagingAuth = require('./url-review-staging-auth');
@@ -6623,6 +6624,21 @@ async function reviewTarget(rawUrl, hooks) {
 				sitemap: sitemapPromise,
 				acceptLanguage,
 			}).catch(() => ({}));
+	const gscExtrasPromise =
+		stopped ||
+		passive ||
+		softPreview ||
+		!controls.asker ||
+		!controls.asker.email ||
+		typeof controls.gscExtras !== 'function'
+			? Promise.resolve(null)
+			: withTimeout(
+					Promise.resolve()
+						.then(() => controls.gscExtras(first.url))
+						.catch(() => null),
+					22000,
+					null
+				);
 	const canBrowse = !stopped && !readInBrowser && typeof controls.browse === 'function';
 	const browsePaths = (homeInspect.links || [])
 		.filter(
@@ -7129,6 +7145,19 @@ async function reviewTarget(rawUrl, hooks) {
 	} catch (error) {
 		extras = {};
 	}
+	const gscLive = await gscExtrasPromise;
+	if (gscLive && gscLive.ok) {
+		extras.gsc = gscLive;
+		note(
+			'Search Console analytics for ' +
+				gscLive.siteUrl +
+				' (' +
+				gscLive.current.length +
+				' pages this window, ' +
+				gscLive.queryPages.length +
+				' query×page rows).'
+		);
+	}
 	// Owner-verified DMARC / TLS-RPT verdicts (#3777): only for a proven owner, never a competitor run, and only the verdicts
 	// (never stored counts) go on extras.dns, where mail-auth turns them into the sec-dmarc-data / sec-tlsrpt-data findings.
 	if (
@@ -7578,6 +7607,27 @@ async function reviewTarget(rawUrl, hooks) {
 			console.error('URL review IndexNow wire failed:', error);
 			note(
 				'IndexNow: the optional ping did not finish (' + String((error && error.message) || error).slice(0, 120) + ').'
+			);
+		}
+		try {
+			const gapOut = await indexnowContentGapWire.attachAfterReview({
+				hooks: controls,
+				report: result,
+				proof,
+				origin: origin.origin,
+				note,
+				env: process.env,
+			});
+			if (gapOut) {
+				if (!result.extras) result.extras = {};
+				result.extras.indexnowContentGap = gapOut;
+			}
+		} catch (error) {
+			console.error('URL review IndexNow content-gap wire failed:', error);
+			note(
+				'IndexNow content-gap: the optional ping did not finish (' +
+					String((error && error.message) || error).slice(0, 120) +
+					').'
 			);
 		}
 	}

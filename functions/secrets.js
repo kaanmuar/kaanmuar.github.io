@@ -42,6 +42,8 @@ const list = (...groups) => [...new Set(groups.flat())];
 const BY_FUNCTION = {
 	mail: list(MAIL),
 	turnstile: list(['TURNSTILE_SECRET_KEY']),
+	// submitGuardedForm kind=issue (#4877): Turnstile plus the app token that opens the board issue.
+	turnstileWithGithub: list(['TURNSTILE_SECRET_KEY'], GITHUB),
 	booking: list(MAIL, ['TURNSTILE_SECRET_KEY', 'GOOGLE_CALENDAR_CLIENT_SECRET']),
 	mailWithGithub: list(MAIL, GITHUB),
 	diagnoseReviewFailures: list(BROWSER),

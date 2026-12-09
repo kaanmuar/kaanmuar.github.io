@@ -4190,11 +4190,11 @@
 			if (window.ReviewAuth) ReviewAuth.focus();
 			return;
 		}
-		const parsed = bc.parseList(bc.listText(), { leadUrl: bc.leadUrl() });
+		const parsed = bc.parseList(bc.listText(), { leadUrl: bc.leadUrl(), max: bc.batchMax() });
 		if (parsed.error) {
 			const msg =
 				(parsed.problems || []).map(bc.problemText).join(' ') ||
-				batchCopy(parsed.code || 'fixList', { max: bc.BATCH_MAX });
+				batchCopy(parsed.code || 'fixList', { max: bc.batchMax() });
 			setStatus(msg, true);
 			document.getElementById('batch-error').textContent = msg;
 			return;
@@ -4273,6 +4273,8 @@
 				name: document.getElementById('name').value,
 			});
 			batch = started.batch;
+			if (bc.setLimits)
+				bc.setLimits({ batchMax: started.batchMax || batch.batchMax, agency: started.agency });
 		} catch (error) {
 			const body = error.body || {};
 			activeRun = '';
@@ -4507,6 +4509,36 @@
 		} catch (error) {
 			setStatus(error.message || batchCopy('fixList'), true);
 		}
+	}
+
+	async function downloadBatchAgencyRollup() {
+		const panel = document.getElementById('batch-panel');
+		const id =
+			(location.search.match(/[?&]batch=([A-Za-z0-9]+)/) || [])[1] ||
+			(window.QAReviewBatch && QAReviewBatch.rememberedId());
+		if (!id) return;
+		setStatus(batchCopy('agencyRollupBusy'), false);
+		try {
+			const batch = await batchPost('/account/batch/open', { id });
+			const reportIds = batch.doneIds || [];
+			const hosts =
+				batch.doneHosts ||
+				(batch.rows || []).filter((row) => row.state === 'done').map((row) => row.host);
+			if (!reportIds.length) return;
+			const body = await batchPost('/account/agency/rollup', {
+				scope: 'batch',
+				format: 'csv',
+				reportIds,
+				hosts,
+			});
+			const csv = body.csv || '';
+			const name = body.csvFilename || 'qa-lab-multi-site-summary.csv';
+			triggerDownload(new Blob([csv], { type: 'text/csv;charset=utf-8' }), name);
+			setStatus(batchCopy('agencyRollupHint'), false);
+		} catch (error) {
+			setStatus(error.message || batchCopy('agencyRollupHint'), true);
+		}
+		if (panel) panel.hidden = false;
 	}
 
 	async function saveBatchComparison() {
@@ -6194,7 +6226,15 @@
 		return String(raw == null ? '' : raw).replace(banned, 'Threat list');
 	}
 
+	function ownerNoticeClientOfferOn(paid, payload) {
+		if (paid !== true || !payload || payload.sample) return false;
+		if (payload.ownerNoticeClientOffer === true) return true;
+		if (payload.ownerNoticeClientOffer === false) return false;
+		return payload.reasonCode === 'client' || payload.reasonCode === 'agency-ci' || !!payload.agencyHost;
+	}
+
 	function ownerNoticeOfferOn(report, paid, payload) {
+		if (ownerNoticeClientOfferOn(paid, payload)) return false;
 		if (paid !== true || !report || report.preview || report.live || (payload && payload.sample)) return false;
 		if (payload && payload.ownerNoticeOffer === true) return true;
 		if (payload && payload.ownerNoticeOffer === false) return false;
@@ -6207,21 +6247,38 @@
 		);
 	}
 
-	async function sendAttackOwnerNotice(reportId, button, noteEl) {
+	function ownerNoticeOfferKind(paid, payload) {
+		if (ownerNoticeClientOfferOn(paid, payload)) return 'client';
+		if (ownerNoticeOfferOn(payload && payload.report, paid, payload)) return 'attack';
+		return '';
+	}
+
+	async function sendAttackOwnerNotice(reportId, button, noteEl, kind) {
 		if (!reportId || !window.ReviewAuth || !ReviewAuth.signedIn()) return;
 		const prev = button.disabled;
 		button.disabled = true;
 		if (noteEl) noteEl.textContent = rc.t('targetedOwnerNoticeBusy');
+		const client = kind === 'client';
 		try {
 			const res = await fetch(endpoint() + '/review/owner-notice', {
 				method: 'POST',
 				credentials: 'include',
 				headers: { 'content-type': 'application/json' },
-				body: JSON.stringify(Object.assign(ReviewAuth.proof(), { id: reportId, attackOffer: true, send: true })),
+				body: JSON.stringify(
+					Object.assign(ReviewAuth.proof(), {
+						id: reportId,
+						send: true,
+						attackOffer: client ? false : true,
+						clientOwnerNotice: client,
+					})
+				),
 			});
 			const body = await res.json().catch(() => ({}));
 			if (!res.ok) throw new Error(body.error || rc.t('targetedOwnerNoticeFail'));
-			if (current) current.attackOwnerNoticeSentAt = new Date().toISOString();
+			if (current) {
+				if (client) current.clientOwnerNoticeSentAt = new Date().toISOString();
+				else current.attackOwnerNoticeSentAt = new Date().toISOString();
+			}
 			if (noteEl) {
 				noteEl.hidden = false;
 				noteEl.textContent = rc.t('targetedOwnerNoticeSent');
@@ -6351,6 +6408,7 @@
 			const data = await batchPost('/account/evidence/pdf', {
 				id: current.report.id || current.id,
 				variant: (document.getElementById('targeted-evidence-variant') || {}).value || 'all',
+				audience: (document.getElementById('targeted-evidence-audience') || {}).value || 'technical',
 			});
 			if (!data.pdf) {
 				setStatus(rc.t('evidencePdfFailed'), true);
@@ -6432,13 +6490,39 @@
 		const box = document.getElementById('targeted');
 		if (!head || !box) return;
 		const t = report && report.targeted;
+		const clientOffer = ownerNoticeClientOfferOn(paid, payload || current);
 		const show = Boolean(
 			paid === true && !report.preview && !report.live && !(current && current.sample) && t && typeof t === 'object'
 		);
+		const showClientOnly = clientOffer && !show;
 		head.hidden = !show;
-		box.hidden = !show;
-		if (!show) {
+		box.hidden = !show && !showClientOnly;
+		if (!show && !showClientOnly) {
 			box.innerHTML = '';
+			return;
+		}
+		if (showClientOnly) {
+			const sentOnly =
+				(payload && payload.clientOwnerNoticeSentAt) || (current && current.clientOwnerNoticeSentAt);
+			box.innerHTML =
+				'<div class="targeted-owner-offer">' +
+				(sentOnly
+					? '<p class="meta-line targeted-owner-status">' + esc(rc.t('targetedOwnerNoticeSent')) + '</p>'
+					: '<p class="meta-line">' +
+						esc(rc.t('clientOwnerNoticeHint')) +
+						'</p>' +
+						'<button type="button" class="btn btn-ghost targeted-owner-btn" data-act="owner-notice-offer">' +
+						esc(rc.t('targetedOwnerNoticeBtn')) +
+						'</button>' +
+						'<p class="meta-line targeted-owner-status" hidden></p>') +
+				'</div>';
+			const offerBtnOnly = box.querySelector('[data-act="owner-notice-offer"]');
+			const offerNoteOnly = box.querySelector('.targeted-owner-status');
+			if (offerBtnOnly && report && report.id) {
+				offerBtnOnly.addEventListener('click', () =>
+					sendAttackOwnerNotice(report.id, offerBtnOnly, offerNoteOnly, 'client')
+				);
+			}
 			return;
 		}
 		const statusKey = ['clear', 'info', 'watch', 'high', 'critical'].includes(t.status)
@@ -6551,14 +6635,16 @@
 		if (read.length) foot.push('<span>' + esc(rc.t('targetedSources', { list: read.join(', ') })) + '</span>');
 		if (skipped.length) foot.push('<span>' + esc(rc.t('targetedSkipped', { list: skipped.join(', ') })) + '</span>');
 		if (attr.length) foot.push('<span>' + esc(rc.t('targetedAttr', { list: attr.join(' · ') })) + '</span>');
-		const offer = ownerNoticeOfferOn(report, paid, payload);
-		const sentAt = (payload && payload.attackOwnerNoticeSentAt) || (current && current.attackOwnerNoticeSentAt);
-		const offerHtml = offer
+		const offerKind = ownerNoticeOfferKind(paid, Object.assign({}, payload || current, { report: report }));
+		const sentAt = clientOffer
+			? (payload && payload.clientOwnerNoticeSentAt) || (current && current.clientOwnerNoticeSentAt)
+			: (payload && payload.attackOwnerNoticeSentAt) || (current && current.attackOwnerNoticeSentAt);
+		const offerHtml = offerKind
 			? '<div class="targeted-owner-offer">' +
 				(sentAt
 					? '<p class="meta-line targeted-owner-status">' + esc(rc.t('targetedOwnerNoticeSent')) + '</p>'
 					: '<p class="meta-line">' +
-						esc(rc.t('targetedOwnerNoticeHint')) +
+						esc(rc.t(offerKind === 'client' ? 'clientOwnerNoticeHint' : 'targetedOwnerNoticeHint')) +
 						'</p>' +
 						'<button type="button" class="btn btn-ghost targeted-owner-btn" data-act="owner-notice-offer">' +
 						esc(rc.t('targetedOwnerNoticeBtn')) +
@@ -6581,7 +6667,13 @@
 				'</option><option value="nis2">NIS2</option><option value="gdpr">GDPR</option>' +
 				'<option value="pci">PCI DSS</option><option value="insurance">Cyber insurance</option>' +
 				'<option value="artex">ARTEX / FBI FLASH</option>' +
-				'<option value="owasp">OWASP Top 10:2025</option></select></label> <button type="button" class="btn btn-ghost" id="targeted-evidence-pdf">' +
+				'<option value="owasp">OWASP Top 10:2025</option></select></label> <label>' +
+				esc(rc.t('evidenceAudience')) +
+				' <select id="targeted-evidence-audience"><option value="technical">' +
+				esc(rc.t('evidenceAudienceTechnical')) +
+				'</option><option value="executive">' +
+				esc(rc.t('evidenceAudienceExecutive')) +
+				'</option></select></label> <button type="button" class="btn btn-ghost" id="targeted-evidence-pdf">' +
 				esc(rc.t('evidencePdf')) +
 				'</button></p>'
 			: '';
@@ -6606,7 +6698,7 @@
 		const offerBtn = box.querySelector('[data-act="owner-notice-offer"]');
 		const offerNote = box.querySelector('.targeted-owner-status');
 		if (offerBtn && report && report.id) {
-			offerBtn.addEventListener('click', () => sendAttackOwnerNotice(report.id, offerBtn, offerNote));
+			offerBtn.addEventListener('click', () => sendAttackOwnerNotice(report.id, offerBtn, offerNote, offerKind));
 		}
 		const deepSrc = payload || current || {};
 		if ((deepSrc.addons || []).indexOf('deep') !== -1 && !(deepSrc.deep && deepSrc.deep.checkedAt))
@@ -7827,8 +7919,11 @@
 		if (payload.softPreview || report.softPreview) payBox.hidden = true;
 		// Soft preview uses Unlock, not the paid reopen quote (#3478).
 		if (!paid && !sample && !payload.softPreview && !(report && report.softPreview)) {
-			loadFullQuote().then((quote) => {
-				if (quote && current === payload) paintOffer(offer, true);
+			claimFreeIfReady(payload).then((opened) => {
+				if (opened || current !== payload) return;
+				loadFullQuote().then((quote) => {
+					if (quote && current === payload) paintOffer(offer, true);
+				});
 			});
 		}
 		paintCompare(report, sample);
@@ -8795,6 +8890,45 @@
 		);
 	}
 
+	// Blow-push free first (#4864): after sign-in, re-open claims one unpaid completed report.
+	async function claimFreeIfReady(payload) {
+		const report = payload && payload.report;
+		if (!report || !report.id || payload.paid || payload.shared || payload.softPreview || report.softPreview)
+			return false;
+		if (!(window.ReviewAuth && ReviewAuth.signedIn && ReviewAuth.signedIn())) return false;
+		try {
+			const coupon = window.ReviewDeal ? ReviewDeal.code() : '';
+			const res = await fetch(endpoint() + '/review/open', {
+				method: 'POST',
+				credentials: 'include',
+				headers: { 'content-type': 'application/json' },
+				body: JSON.stringify(
+					Object.assign(window.ReviewAuth ? ReviewAuth.proof() : {}, { id: report.id, coupon })
+				),
+			});
+			const body = await res.json();
+			if (res.ok && body.report && body.paid) {
+				if (body.campaignClaimed) {
+					if (window.SiteAnalytics)
+						SiteAnalytics.trackEvent('blow_push_free_claim', 'URL Review', report.id || 'claim');
+					if (window.ProductEvents && ProductEvents.paywallViewed)
+						ProductEvents.paywallViewed('blow_push_free_claim', report.id);
+				}
+				render(body);
+				setStatus(
+					body.campaignClaimed
+						? 'Your free report is open — view, download, export and share.'
+						: 'Report ready.',
+					false
+				);
+				return true;
+			}
+		} catch (error) {
+			/* keep the frosted report */
+		}
+		return false;
+	}
+
 	// Soft-gate unlock (#3478 / #29B), or the two paid ways to read an unpaid stored report.
 	function paintOffer(host, show) {
 		if (!host) return;
@@ -8814,6 +8948,7 @@
 			const forLine = brandName
 				? 'Prepared for ' + esc(brandName) + '. '
 				: '';
+			const signedIn = !!(window.ReviewAuth && ReviewAuth.signedIn && ReviewAuth.signedIn());
 			host.innerHTML =
 				'<div class="offer-row">' +
 				'<button type="button" class="offer offer-full" data-offer="soft-unlock" id="soft-unlock-btn">' +
@@ -8821,7 +8956,13 @@
 				'<span>' +
 				forLine +
 				'Full crawl + every fix + white-label report you can send a client. Agencies bill this at $300–$800. Bill at $400, cost $29.</span></button></div>' +
-				'<p class="offer-secondary"><a href="#intake" data-offer="team-upsell">White-label for all clients → Team</a></p>';
+				(signedIn
+					? '<p class="offer-secondary"><a href="#intake" data-offer="team-upsell">White-label for all clients → Team</a></p>'
+					: '<p class="offer-secondary"><button type="button" class="linkish" data-offer="free-sign-in" id="free-sign-in-btn">' +
+						esc(rc.t('offerFreeSignIn')) +
+						'</button> — ' +
+						esc(rc.t('offerFreeSignInBody')) +
+						'</p>');
 			const unlock = host.querySelector('[data-offer="soft-unlock"]');
 			if (unlock)
 				unlock.onclick = () => {
@@ -8830,6 +8971,29 @@
 						.replace(/^\/+/, '');
 					trackBuy('soft_unlock_start', report.host || raw);
 					beginSoftUnlock(raw || report.host || '');
+				};
+			const freeGo = host.querySelector('[data-offer="free-sign-in"]');
+			if (freeGo)
+				freeGo.onclick = () => {
+					setStatus(rc.t('offerFreeSignInStatus'), false);
+					if (window.ReviewAuth) ReviewAuth.focus();
+				};
+			return;
+		}
+		if (current.campaignFree && host.id === 'unlock-offer') {
+			host.innerHTML =
+				'<div class="offer-row">' +
+				'<button type="button" class="offer offer-full" data-offer="free-sign-in" id="free-sign-in-btn">' +
+				'<b>' +
+				esc(rc.t('offerFreeSignIn')) +
+				'</b><span>' +
+				esc(rc.t('offerFreeSignInBody')) +
+				'</span></button></div>';
+			const go = host.querySelector('[data-offer="free-sign-in"]');
+			if (go)
+				go.onclick = () => {
+					setStatus(rc.t('offerFreeSignInStatus'), false);
+					if (window.ReviewAuth) ReviewAuth.focus();
 				};
 			return;
 		}
@@ -9008,10 +9172,18 @@
 							pass: body.pass && body.pass.plan ? body.pass : null,
 							lastPlan: body.lastPlan || '',
 							plans: Array.isArray(body.plans) ? body.plans : [],
+							batchMax: Number(body.batchMax) || 6,
+							agency: body.agency === true,
 						}
 					: null;
 			if (res.ok && body.softLeft != null) softLeft = Number(body.softLeft);
 			if (res.ok && body.softCap != null) softCap = Number(body.softCap);
+			if (res.ok && window.QAReviewBatch && QAReviewBatch.setLimits) {
+				QAReviewBatch.setLimits({
+					batchMax: Number(body.batchMax) || 6,
+					agency: body.agency === true,
+				});
+			}
 		} catch (error) {
 			standing = null;
 		}
@@ -10107,6 +10279,7 @@
 							report: body.preview,
 							frameworks: body.frameworks || [],
 							paid: false,
+							campaignFree: !!body.campaignFree,
 							branding: body.branding || null,
 						});
 					setStatus(
@@ -10114,14 +10287,23 @@
 							? 'This report of ' +
 								(body.host || 'this site') +
 								' is below: scores and the top finding stay readable; the rest sits under the frost. '
-							: '') + (body.error || 'Sign in with the account that ran this report to read it in full.'),
+							: '') +
+							(body.campaignFree
+								? body.error ||
+									'Sign in or create an account to open your free report — view, download, export and share.'
+								: body.error || 'Sign in with the account that ran this report to read it in full.'),
 						true
 					);
 					if (window.ReviewAuth) ReviewAuth.focus();
 					return;
 				}
 				if (res.status === 402 || body.paymentRequired) {
-					if (body.preview) render(lockedPayload(body));
+					if (body.preview)
+						render(
+							Object.assign(lockedPayload(body), {
+								campaignFree: !!body.campaignFree,
+							})
+						);
 					if (body.insights) {
 						setStatus(
 							'The fix list of ' +
@@ -10129,6 +10311,15 @@
 								' is open below. The cases stay under the frost until the full report is paid.',
 							false
 						);
+						return;
+					}
+					if (body.campaignFree) {
+						paintOffer(document.getElementById('unlock-offer'), true);
+						setStatus(
+							'Sign in or create an account to open your free report — view, download, export and share.',
+							true
+						);
+						if (window.ReviewAuth) ReviewAuth.focus();
 						return;
 					}
 					openPay(body);
@@ -10165,6 +10356,11 @@
 			});
 		openShared();
 	}
+
+	if (window.ReviewAuth)
+		ReviewAuth.onChange((on) => {
+			if (on && current && current.report && !current.paid) claimFreeIfReady(current);
+		});
 
 	const CASE_LAYERS = [
 		'Functional',
@@ -10816,6 +11012,8 @@
 			});
 		const batchCompare = document.getElementById('batch-save-compare');
 		if (batchCompare) batchCompare.addEventListener('click', saveBatchComparison);
+		const batchRollup = document.getElementById('batch-agency-rollup');
+		if (batchRollup) batchRollup.addEventListener('click', downloadBatchAgencyRollup);
 	}
 	const batchParam = new URLSearchParams(location.search).get('batch');
 	if (batchParam) {
@@ -11042,4 +11240,31 @@
 	} catch (error) {
 		/* ignore */
 	}
+
+
+	// Report an issue (#4877): structured packet for Jarvis / Cursor.
+	if (window.IssueReport) {
+		IssueReport.installQaLab({
+			getContext: () => {
+				const who = window.ReviewAuth && ReviewAuth.who ? ReviewAuth.who() : { name: '', email: '' };
+				const proof = window.ReviewAuth && ReviewAuth.proof ? ReviewAuth.proof() : {};
+				return {
+					surface: 'qa-lab',
+					category: 'review',
+					signedIn: signedIn(),
+					name: who.name || (name && name.value) || '',
+					email: who.email || (email && email.value) || '',
+					uid: '',
+					provider: '',
+					deviceId: deviceId(),
+					pageUrl: location.href.split('#')[0],
+					route: location.pathname,
+					lang: document.documentElement.lang || 'en',
+					reviewId: (proof && proof.session) || '',
+					lastError: (status && status.classList.contains('bad') && status.textContent) || '',
+				};
+			},
+		});
+	}
+
 })();

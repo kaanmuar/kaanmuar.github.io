@@ -16,7 +16,6 @@
 // Only put a change here once it is live. Words: no internal ticket numbers, no code names.
 // Each item must trace to a commit on main that shipped it. Do not add items from plans or drafts.
 // #4142 (in flight): lenient HTTP parser retry for bad CSP header line feeds — no visitor-facing deck line until live.
-
 const CHANGES = [
 	{
 		date: '2026-12-08',
@@ -25,6 +24,16 @@ const CHANGES = [
 				face: 'browser',
 				t: 'Eight looks for the live review',
 				d: 'Each URL review run picks one Live Arena look at random: Lab, Console, Situation Room, SIGINT Wall, Caseboard, Prism Bench, Monolith Stack, or Crystal Lattice — all driven by the real review log.',
+			},
+			{
+				face: 'export',
+				t: 'Executive or technical evidence PDF',
+				d: 'When you download attack-source evidence, choose a short executive summary for leadership or the full technical pack auditors expect. The control-framework view stays the same.',
+			},
+			{
+				face: 'bulk',
+				t: 'Bigger bulk queue for agency accounts',
+				d: 'Watch-pilot and Team or Pro accounts can paste up to fifteen https addresses per bulk review, with a clearer done count on each row. When the batch finishes, Team and Pro accounts can download a multi-site CSV from the same finished reports.',
 			},
 		],
 	},

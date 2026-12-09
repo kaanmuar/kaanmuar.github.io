@@ -2,13 +2,13 @@
 
 /* Control mapping for the paid evidence pack (#3850): which URL Review checks give an insurer or
  * auditor a dated pointer for NIS2 Art. 21(2), GDPR Art. 32, PCI DSS 4.0.1 and common cyber-insurance
- * questions, plus theme pointers for the FBI ARTEX advisory and OWASP Top 10:2025 (#4825). Control ids are
+ * questions, plus theme pointers for the FBI ARTEX advisory and OWASP Top 10:2025 (#4825, #4822). Control ids are
  * references only; every description here is our own wording. Nothing in this file may claim compliance or
  * certification, and MFA is never reported as evidenced. */
 
 const customerMail = require('./url-review-customer-mail');
 
-const MAP_VERSION = '2026-12-08.2';
+const MAP_VERSION = '2026-12-08.3';
 const SCHEMA = 'qa-lab.control-map.v1';
 const LANGS = ['en', 'es', 'pt', 'de', 'fr', 'it'];
 const STATUSES = ['evidenced', 'gap', 'not_checked'];
@@ -72,24 +72,38 @@ const ARTEX = 'ARTEX / FBI FLASH';
 
 // Evidence PDF views (#4796, #4800): one framework's rows from the same map. No variant means every control.
 const OWASP = 'OWASP Top 10:2025';
+// Public OWASP Top 10:2025 category titles (#4822); descriptions elsewhere are our own wording.
+const OWASP_REF = {
+	a01: 'A01:2025 — Broken Access Control',
+	a02: 'A02:2025 — Security Misconfiguration',
+	a03: 'A03:2025 — Software Supply Chain Failures',
+	a04: 'A04:2025 — Cryptographic Failures',
+	a05: 'A05:2025 — Injection',
+	a06: 'A06:2025 — Insecure Design',
+	a07: 'A07:2025 — Identification and Authentication Failures',
+	a08: 'A08:2025 — Software or Data Integrity Failures',
+	a09: 'A09:2025 — Security Logging and Alerting Failures',
+	a10: 'A10:2025 — Mishandling of Exceptional Conditions',
+};
 const VARIANTS = { nis2: [NIS2], insurance: [INS], pci: [PCI], gdpr: [GDPR], artex: [ARTEX], owasp: [OWASP] };
 
 const CONTROLS = [
-	{ id: 'nis2-21-2-a', framework: NIS2, ref: 'Art. 21(2)(a)', families: ['offsite'] },
-	{ id: 'nis2-21-2-b', framework: NIS2, ref: 'Art. 21(2)(b)', families: ['disclosure', 'targeted'] },
-	{ id: 'nis2-21-2-c', framework: NIS2, ref: 'Art. 21(2)(c)', families: ['offsite'] },
-	{ id: 'nis2-21-2-d', framework: NIS2, ref: 'Art. 21(2)(d)', families: ['components', 'kev', 'scripts'] },
+	{ id: 'nis2-21-2-a', framework: NIS2, ref: 'Art. 21(2)(a)', families: ['offsite'], note: 'nis2Framing' },
+	{ id: 'nis2-21-2-b', framework: NIS2, ref: 'Art. 21(2)(b)', families: ['disclosure', 'targeted'], note: 'nis2Framing' },
+	{ id: 'nis2-21-2-c', framework: NIS2, ref: 'Art. 21(2)(c)', families: ['offsite'], note: 'nis2Framing' },
+	{ id: 'nis2-21-2-d', framework: NIS2, ref: 'Art. 21(2)(d)', families: ['components', 'kev', 'scripts'], note: 'nis2Framing' },
 	{
 		id: 'nis2-21-2-e',
 		framework: NIS2,
 		ref: 'Art. 21(2)(e)',
 		families: ['components', 'kev', 'exposure', 'headers', 'disclosure'],
+		note: 'nis2Framing',
 	},
-	{ id: 'nis2-21-2-f', framework: NIS2, ref: 'Art. 21(2)(f)', families: ['offsite'] },
-	{ id: 'nis2-21-2-g', framework: NIS2, ref: 'Art. 21(2)(g)', families: ['offsite'] },
-	{ id: 'nis2-21-2-h', framework: NIS2, ref: 'Art. 21(2)(h)', families: ['transport'] },
-	{ id: 'nis2-21-2-i', framework: NIS2, ref: 'Art. 21(2)(i)', families: ['offsite'] },
-	{ id: 'nis2-21-2-j', framework: NIS2, ref: 'Art. 21(2)(j)', families: ['mfa'] },
+	{ id: 'nis2-21-2-f', framework: NIS2, ref: 'Art. 21(2)(f)', families: ['offsite'], note: 'nis2Framing' },
+	{ id: 'nis2-21-2-g', framework: NIS2, ref: 'Art. 21(2)(g)', families: ['offsite'], note: 'nis2Framing' },
+	{ id: 'nis2-21-2-h', framework: NIS2, ref: 'Art. 21(2)(h)', families: ['transport'], note: 'nis2Framing' },
+	{ id: 'nis2-21-2-i', framework: NIS2, ref: 'Art. 21(2)(i)', families: ['offsite'], note: 'nis2Framing' },
+	{ id: 'nis2-21-2-j', framework: NIS2, ref: 'Art. 21(2)(j)', families: ['mfa'], note: 'nis2Framing' },
 	{ id: 'gdpr-32-1-a', framework: GDPR, ref: 'Art. 32(1)(a)', families: ['transport'] },
 	{
 		id: 'gdpr-32-1-b',
@@ -159,31 +173,31 @@ const CONTROLS = [
 	{
 		id: 'owasp-a01',
 		framework: OWASP,
-		ref: 'A01:2025',
+		ref: OWASP_REF.a01,
 		families: ['corsRedirect', 'exposure'],
 		note: 'owaspAccess',
 	},
 	{
 		id: 'owasp-a02',
 		framework: OWASP,
-		ref: 'A02:2025',
+		ref: OWASP_REF.a02,
 		families: ['headers', 'cookies', 'exposure', 'subdomains'],
 		note: 'owaspPointer',
 	},
 	{
 		id: 'owasp-a03',
 		framework: OWASP,
-		ref: 'A03:2025',
+		ref: OWASP_REF.a03,
 		families: ['components', 'kev', 'scripts'],
 		note: 'owaspPointer',
 	},
-	{ id: 'owasp-a04', framework: OWASP, ref: 'A04:2025', families: ['transport'], note: 'owaspPointer' },
-	{ id: 'owasp-a05', framework: OWASP, ref: 'A05:2025', families: ['aiChat'], note: 'owaspInjection' },
-	{ id: 'owasp-a06', framework: OWASP, ref: 'A06:2025', families: ['offsite'], note: 'owaspPointer' },
-	{ id: 'owasp-a07', framework: OWASP, ref: 'A07:2025', families: ['mfa'], note: 'owaspPointer' },
-	{ id: 'owasp-a08', framework: OWASP, ref: 'A08:2025', families: ['scripts'], note: 'owaspPointer' },
-	{ id: 'owasp-a09', framework: OWASP, ref: 'A09:2025', families: ['offsite'], note: 'owaspPointer' },
-	{ id: 'owasp-a10', framework: OWASP, ref: 'A10:2025', families: ['offsite'], note: 'owaspPointer' },
+	{ id: 'owasp-a04', framework: OWASP, ref: OWASP_REF.a04, families: ['transport'], note: 'owaspPointer' },
+	{ id: 'owasp-a05', framework: OWASP, ref: OWASP_REF.a05, families: ['aiChat'], note: 'owaspInjection' },
+	{ id: 'owasp-a06', framework: OWASP, ref: OWASP_REF.a06, families: ['offsite'], note: 'owaspPointer' },
+	{ id: 'owasp-a07', framework: OWASP, ref: OWASP_REF.a07, families: ['mfa'], note: 'owaspPointer' },
+	{ id: 'owasp-a08', framework: OWASP, ref: OWASP_REF.a08, families: ['scripts'], note: 'owaspPointer' },
+	{ id: 'owasp-a09', framework: OWASP, ref: OWASP_REF.a09, families: ['offsite'], note: 'owaspPointer' },
+	{ id: 'owasp-a10', framework: OWASP, ref: OWASP_REF.a10, families: ['offsite'], note: 'owaspPointer' },
 ];
 
 // Our own short names, in the six URL Review languages: en, es, pt, de, fr, it.
@@ -921,6 +935,14 @@ const NOTE_COPY = {
 		'Les règles de consentement relèvent de l’ePrivacy et des bases légales du RGPD, pas de l’art. 32.',
 		'Le regole sul consenso derivano da ePrivacy e dalle basi giuridiche del GDPR, non dall’art. 32.',
 	],
+	nis2Framing: [
+		'NIS2 Art. 21(2) pointer only. National laws, sector rules and supervisor guidance define your obligations; this public-page read does not prove NIS2 readiness or that you meet those obligations over time, before or after application deadlines for essential or important entities.',
+		'Referencia solo al art. 21(2) de NIS2. Las leyes nacionales, normas sectoriales y guías de supervisores definen sus obligaciones; esta lectura de páginas públicas no prueba preparación ni cumplimiento continuo de NIS2, antes ni después de los plazos de aplicación para entidades esenciales o importantes.',
+		'Referência apenas ao art. 21(2) da NIS2. As leis nacionais, regras setoriais e orientações dos supervisores definem as suas obrigações; esta leitura de páginas públicas não prova prontidão nem conformidade contínua com a NIS2, antes nem depois dos prazos de aplicação para entidades essenciais ou importantes.',
+		'Nur ein Verweis auf NIS2 Art. 21 Abs. 2. Nationale Gesetze, Branchenregeln und Aufsichtsleitfäden definieren Ihre Pflichten; diese Prüfung öffentlicher Seiten belegt weder NIS2-Bereitschaft noch fortlaufende Konformität, weder vor noch nach Anwendungsfristen für wesentliche oder wichtige Einrichtungen.',
+		'Renvoi à l’art. 21, par. 2 de NIS2 uniquement. Les lois nationales, règles sectorielles et consignes des autorités définissent vos obligations ; cette lecture de pages publiques ne prouve ni préparation ni conformité continue à NIS2, avant ni après les délais d’application pour entités essentielles ou importantes.',
+		'Solo riferimento all’art. 21, par. 2 NIS2. Leggi nazionali, regole di settore e indicazioni delle autorità definiscono gli obblighi; questa lettura di pagine pubbliche non prova prontezza né conformità continua a NIS2, prima né dopo le scadenze di applicazione per entità essenziali o importanti.',
+	],
 	artexFlash: [
 		'Mapped to themes in FBI IC3 FLASH 261113 (ARTEX). This pack does not detect ARTEX itself and is not a statement that you are protected from agentic attacks.',
 		'Relacionado con temas del FBI IC3 FLASH 261113 (ARTEX). Este paquete no detecta ARTEX ni afirma que esté protegido frente a ataques agénticos.',
@@ -974,7 +996,7 @@ const LABEL = {
 		status: { evidenced: 'Evidenced', gap: 'Gap found', not_checked: 'Not checked' },
 		frameworks: { [INS]: 'Cyber insurance', [ARTEX]: 'ARTEX / FBI FLASH', [OWASP]: 'OWASP Top 10:2025' },
 		disclaimer:
-			'This is a dated, external, read-only review of public pages. It is not an audit, a certification or a statement of compliance with NIS2, GDPR, PCI DSS, any insurance policy, or FBI IC3 FLASH 261113 (ARTEX). Control references are pointers for your assessor; the official texts govern. "Evidenced" only means the check saw the expected signal on the pages read at that time. An ARTEX view maps perimeter checks to that advisory’s themes; it does not detect ARTEX or claim you are safe from agentic attacks. An OWASP Top 10:2025 view points checks at themes of that awareness list; it is not a security rating, a certification or proof that those risks are absent. NIS2 pointers cite Art. 21(2) of Directive (EU) 2022/2555; national transposition laws and supervisor guidance differ by country and change, so check the version that applies to you.',
+			'This is a dated, external, read-only review of public pages. It is not an audit, a certification or a statement of compliance with NIS2, GDPR, PCI DSS, any insurance policy, or FBI IC3 FLASH 261113 (ARTEX). Control references are pointers for your assessor; the official texts govern. "Evidenced" only means the check saw the expected signal on the pages read at that time. An ARTEX view maps perimeter checks to that advisory’s themes; it does not detect ARTEX or claim you are safe from agentic attacks. An OWASP Top 10:2025 view points checks at themes of that awareness list; it is not a security rating, a certification or proof that those risks are absent. NIS2 pointers cite Art. 21(2) of Directive (EU) 2022/2555; national transposition laws and supervisor guidance differ by country and change, so check the version that applies to you. It never shows NIS2 readiness or whether you meet those obligations, regardless of application deadlines for essential or important entities.',
 	},
 	es: {
 		title: 'Mapa de controles para auditores y aseguradoras',
@@ -994,7 +1016,7 @@ const LABEL = {
 		status: { evidenced: 'Evidenciado', gap: 'Brecha', not_checked: 'No comprobado' },
 		frameworks: { [INS]: 'Ciberseguro', [ARTEX]: 'ARTEX / FBI FLASH', [OWASP]: 'OWASP Top 10:2025' },
 		disclaimer:
-			'Es una revisión fechada, externa y de solo lectura de páginas públicas. No es una auditoría, una certificación ni una declaración de cumplimiento de NIS2, el RGPD, PCI DSS, ninguna póliza de seguro ni el FBI IC3 FLASH 261113 (ARTEX). Las referencias de control orientan a su evaluador; rigen los textos oficiales. «Evidenciado» solo significa que la comprobación vio la señal esperada en las páginas leídas en ese momento. La vista ARTEX relaciona comprobaciones de perímetro con temas de ese aviso; no detecta ARTEX ni afirma protección frente a ataques agénticos. La vista OWASP Top 10:2025 relaciona comprobaciones con temas de esa lista de concienciación; no es una calificación de seguridad, una certificación ni prueba de que esos riesgos no existan. Las referencias NIS2 citan el art. 21(2) de la Directiva (UE) 2022/2555; las leyes nacionales de transposición y las guías de los supervisores varían según el país y cambian, así que consulte la versión que le aplica.',
+			'Es una revisión fechada, externa y de solo lectura de páginas públicas. No es una auditoría, una certificación ni una declaración de cumplimiento de NIS2, el RGPD, PCI DSS, ninguna póliza de seguro ni el FBI IC3 FLASH 261113 (ARTEX). Las referencias de control orientan a su evaluador; rigen los textos oficiales. «Evidenciado» solo significa que la comprobación vio la señal esperada en las páginas leídas en ese momento. La vista ARTEX relaciona comprobaciones de perímetro con temas de ese aviso; no detecta ARTEX ni afirma protección frente a ataques agénticos. La vista OWASP Top 10:2025 relaciona comprobaciones con temas de esa lista de concienciación; no es una calificación de seguridad, una certificación ni prueba de que esos riesgos no existan. Las referencias NIS2 citan el art. 21(2) de la Directiva (UE) 2022/2555; las leyes nacionales de transposición y las guías de los supervisores varían según el país y cambian, así que consulte la versión que le aplica. Nunca muestra preparación para NIS2 ni si cumple esas obligaciones, con independencia de los plazos de aplicación para entidades esenciales o importantes.',
 	},
 	pt: {
 		title: 'Mapa de controlos para auditores e seguradoras',
@@ -1013,7 +1035,7 @@ const LABEL = {
 		status: { evidenced: 'Evidenciado', gap: 'Lacuna', not_checked: 'Não verificado' },
 		frameworks: { [INS]: 'Seguro cibernético', [ARTEX]: 'ARTEX / FBI FLASH', [OWASP]: 'OWASP Top 10:2025' },
 		disclaimer:
-			'É uma revisão datada, externa e só de leitura de páginas públicas. Não é uma auditoria, uma certificação nem uma declaração de conformidade com a NIS2, o RGPD, o PCI DSS, qualquer apólice de seguro ou o FBI IC3 FLASH 261113 (ARTEX). As referências de controlo orientam o seu avaliador; prevalecem os textos oficiais. «Evidenciado» significa apenas que a verificação viu o sinal esperado nas páginas lidas nesse momento. A vista ARTEX liga verificações de perímetro a temas desse aviso; não deteta ARTEX nem afirma proteção contra ataques agénticos. A vista OWASP Top 10:2025 liga verificações a temas dessa lista de sensibilização; não é uma classificação de segurança, uma certificação nem prova de que esses riscos não existem. As referências NIS2 citam o art. 21(2) da Diretiva (UE) 2022/2555; as leis nacionais de transposição e as orientações dos supervisores variam por país e mudam, pelo que consulte a versão que lhe é aplicável.',
+			'É uma revisão datada, externa e só de leitura de páginas públicas. Não é uma auditoria, uma certificação nem uma declaração de conformidade com a NIS2, o RGPD, o PCI DSS, qualquer apólice de seguro ou o FBI IC3 FLASH 261113 (ARTEX). As referências de controlo orientam o seu avaliador; prevalecem os textos oficiais. «Evidenciado» significa apenas que a verificação viu o sinal esperado nas páginas lidas nesse momento. A vista ARTEX liga verificações de perímetro a temas desse aviso; não deteta ARTEX nem afirma proteção contra ataques agénticos. A vista OWASP Top 10:2025 liga verificações a temas dessa lista de sensibilização; não é uma classificação de segurança, uma certificação nem prova de que esses riscos não existem. As referências NIS2 citam o art. 21(2) da Diretiva (UE) 2022/2555; as leis nacionais de transposição e as orientações dos supervisores variam por país e mudam, pelo que consulte a versão que lhe é aplicável. Nunca mostra prontidão para a NIS2 nem se cumprem essas obrigações, independentemente dos prazos de aplicação para entidades essenciais ou importantes.',
 	},
 	de: {
 		title: 'Kontrollzuordnung für Prüfer und Versicherer',
@@ -1032,7 +1054,7 @@ const LABEL = {
 		status: { evidenced: 'Belegt', gap: 'Lücke', not_checked: 'Nicht geprüft' },
 		frameworks: { [INS]: 'Cyberversicherung', [ARTEX]: 'ARTEX / FBI FLASH', [OWASP]: 'OWASP Top 10:2025' },
 		disclaimer:
-			'Dies ist eine datierte, externe, nur lesende Prüfung öffentlicher Seiten. Sie ist kein Audit, keine Zertifizierung und keine Konformitätserklärung zu NIS2, DSGVO, PCI DSS, einer Versicherungspolice oder FBI IC3 FLASH 261113 (ARTEX). Kontrollverweise sind Hinweise für Ihre Prüfer; maßgeblich sind die offiziellen Texte. „Belegt“ heißt nur, dass die Prüfung das erwartete Signal auf den damals gelesenen Seiten gesehen hat. Die ARTEX-Ansicht ordnet Perimeter-Prüfungen Themen dieses Hinweises zu; sie erkennt ARTEX nicht und behauptet keinen Schutz vor agentischen Angriffen. Die Ansicht OWASP Top 10:2025 ordnet Prüfungen Themen dieser Aufklärungsliste zu; sie ist keine Sicherheitsbewertung, keine Zertifizierung und kein Beleg dafür, dass diese Risiken fehlen. NIS2-Verweise zitieren Art. 21 Abs. 2 der Richtlinie (EU) 2022/2555; nationale Umsetzungsgesetze und Aufsichtsleitfäden unterscheiden sich je Land und ändern sich, prüfen Sie daher die für Sie geltende Fassung.',
+			'Dies ist eine datierte, externe, nur lesende Prüfung öffentlicher Seiten. Sie ist kein Audit, keine Zertifizierung und keine Konformitätserklärung zu NIS2, DSGVO, PCI DSS, einer Versicherungspolice oder FBI IC3 FLASH 261113 (ARTEX). Kontrollverweise sind Hinweise für Ihre Prüfer; maßgeblich sind die offiziellen Texte. „Belegt“ heißt nur, dass die Prüfung das erwartete Signal auf den damals gelesenen Seiten gesehen hat. Die ARTEX-Ansicht ordnet Perimeter-Prüfungen Themen dieses Hinweises zu; sie erkennt ARTEX nicht und behauptet keinen Schutz vor agentischen Angriffen. Die Ansicht OWASP Top 10:2025 ordnet Prüfungen Themen dieser Aufklärungsliste zu; sie ist keine Sicherheitsbewertung, keine Zertifizierung und kein Beleg dafür, dass diese Risiken fehlen. NIS2-Verweise zitieren Art. 21 Abs. 2 der Richtlinie (EU) 2022/2555; nationale Umsetzungsgesetze und Aufsichtsleitfäden unterscheiden sich je Land und ändern sich, prüfen Sie daher die für Sie geltende Fassung. Sie zeigt weder NIS2-Bereitschaft noch ob Sie diese Pflichten erfüllen, unabhängig von Anwendungsfristen für wesentliche oder wichtige Einrichtungen.',
 	},
 	fr: {
 		title: 'Correspondance des contrôles pour auditeurs et assureurs',
@@ -1052,7 +1074,7 @@ const LABEL = {
 		status: { evidenced: 'Constaté', gap: 'Écart', not_checked: 'Non vérifié' },
 		frameworks: { [INS]: 'Cyberassurance', [ARTEX]: 'ARTEX / FBI FLASH', [OWASP]: 'OWASP Top 10:2025' },
 		disclaimer:
-			'Il s’agit d’une analyse datée, externe et en lecture seule de pages publiques. Ce n’est ni un audit, ni une certification, ni une déclaration de conformité à NIS2, au RGPD, à PCI DSS, à une police d’assurance ou au FBI IC3 FLASH 261113 (ARTEX). Les références de contrôle orientent votre évaluateur ; les textes officiels font foi. « Constaté » signifie seulement que la vérification a vu le signal attendu sur les pages lues à ce moment-là. La vue ARTEX mappe des contrôles de périmètre aux thèmes de cet avis ; elle ne détecte pas ARTEX et n’affirme pas une protection contre des attaques agentiques. La vue OWASP Top 10:2025 rattache des vérifications à des thèmes de cette liste de sensibilisation ; ce n’est ni une note de sécurité, ni une certification, ni la preuve que ces risques sont absents. Les renvois NIS2 citent l’art. 21, par. 2 de la directive (UE) 2022/2555 ; les lois nationales de transposition et les consignes des autorités de supervision diffèrent selon le pays et évoluent, vérifiez donc la version qui vous concerne.',
+			'Il s’agit d’une analyse datée, externe et en lecture seule de pages publiques. Ce n’est ni un audit, ni une certification, ni une déclaration de conformité à NIS2, au RGPD, à PCI DSS, à une police d’assurance ou au FBI IC3 FLASH 261113 (ARTEX). Les références de contrôle orientent votre évaluateur ; les textes officiels font foi. « Constaté » signifie seulement que la vérification a vu le signal attendu sur les pages lues à ce moment-là. La vue ARTEX mappe des contrôles de périmètre aux thèmes de cet avis ; elle ne détecte pas ARTEX et n’affirme pas une protection contre des attaques agentiques. La vue OWASP Top 10:2025 rattache des vérifications à des thèmes de cette liste de sensibilisation ; ce n’est ni une note de sécurité, ni une certification, ni la preuve que ces risques sont absents. Les renvois NIS2 citent l’art. 21, par. 2 de la directive (UE) 2022/2555 ; les lois nationales de transposition et les consignes des autorités de supervision diffèrent selon le pays et évoluent, vérifiez donc la version qui vous concerne. Elle n’indique jamais une préparation NIS2 ni si vous respectez ces obligations, quel que soit le délai d’application pour les entités essentielles ou importantes.',
 	},
 	it: {
 		title: 'Mappa dei controlli per auditor e assicuratori',
@@ -1072,7 +1094,7 @@ const LABEL = {
 		status: { evidenced: 'Comprovato', gap: 'Lacuna', not_checked: 'Non verificato' },
 		frameworks: { [INS]: 'Assicurazione cyber', [ARTEX]: 'ARTEX / FBI FLASH', [OWASP]: 'OWASP Top 10:2025' },
 		disclaimer:
-			'È una revisione datata, esterna e in sola lettura di pagine pubbliche. Non è un audit, una certificazione né una dichiarazione di conformità a NIS2, GDPR, PCI DSS, a una polizza assicurativa o al FBI IC3 FLASH 261113 (ARTEX). I riferimenti ai controlli orientano il vostro valutatore; fanno fede i testi ufficiali. «Comprovato» significa solo che la verifica ha visto il segnale atteso nelle pagine lette in quel momento. La vista ARTEX mappa controlli di perimetro ai temi di quell’avviso; non rileva ARTEX e non afferma protezione da attacchi agentici. La vista OWASP Top 10:2025 collega verifiche a temi di quell’elenco di sensibilizzazione; non è un punteggio di sicurezza, una certificazione né la prova che quei rischi siano assenti. I riferimenti NIS2 citano l’art. 21, par. 2 della direttiva (UE) 2022/2555; le leggi nazionali di recepimento e le indicazioni delle autorità di vigilanza variano per paese e cambiano, quindi verificate la versione applicabile.',
+			'È una revisione datata, esterna e in sola lettura di pagine pubbliche. Non è un audit, una certificazione né una dichiarazione di conformità a NIS2, GDPR, PCI DSS, a una polizza assicurativa o al FBI IC3 FLASH 261113 (ARTEX). I riferimenti ai controlli orientano il vostro valutatore; fanno fede i testi ufficiali. «Comprovato» significa solo che la verifica ha visto il segnale atteso nelle pagine lette in quel momento. La vista ARTEX mappa controlli di perimetro ai temi di quell’avviso; non rileva ARTEX e non afferma protezione da attacchi agentici. La vista OWASP Top 10:2025 collega verifiche a temi di quell’elenco di sensibilizzazione; non è un punteggio di sicurezza, una certificazione né la prova che quei rischi siano assenti. I riferimenti NIS2 citano l’art. 21, par. 2 della direttiva (UE) 2022/2555; le leggi nazionali di recepimento e le indicazioni delle autorità di vigilanza variano per paese e cambiano, quindi verificate la versione applicabile. Non mostra mai prontezza NIS2 né se rispettate quegli obblighi, indipendentemente dalle scadenze di applicazione per entità essenziali o importanti.',
 	},
 };
 
@@ -1376,6 +1398,7 @@ module.exports = {
 	SCHEMA,
 	LANGS,
 	STATUSES,
+	OWASP_REF,
 	VARIANTS,
 	FAMILIES,
 	CONTROLS,

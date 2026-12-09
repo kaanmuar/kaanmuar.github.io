@@ -123,3 +123,78 @@ test("no scheduled job sends attack-offer notices on its own (#3926)", () => {
   assert.ok(!jobs.some((job) => /attack|3926|owner-notice-offer/i.test(job)));
   assert.deepEqual(offer.autoSendPaths(), [{ file: "functions/ops-schedule.js", job: "sendOwnerNotices" }]);
 });
+
+test("clientAgencyContext and showClientOffer gate the safe path (#4872)", () => {
+  const row = record();
+  assert.equal(offer.clientAgencyContext(row), false);
+  assert.equal(offer.showClientOffer(row.report, row, { paid: true }), false);
+  const client = record({ reasonCode: "client" });
+  assert.equal(offer.clientAgencyContext(client), true);
+  assert.equal(offer.showClientOffer(client.report, client, { paid: true }), true);
+  assert.equal(offer.showOffer(client.report, { paid: true }), true);
+});
+
+test("stripAttackNoticeFields clears attack rows; attack send keeps them (#4872, #3926)", () => {
+  const stripped = offer.stripAttackNoticeFields({
+    attackOffer: true,
+    attackFindings: [{ title: "KEV", level: "critical", source: "CISA KEV", fix: "Patch" }],
+    attackOfferAt: "2026-01-01",
+    clientOffer: true,
+  });
+  assert.equal(stripped.attackOffer, false);
+  assert.deepEqual(stripped.attackFindings, []);
+  assert.equal(stripped.attackOfferAt, undefined);
+  assert.equal(stripped.clientOffer, true);
+
+  const notice = {
+    host: "shop.acme.co",
+    domain: "acme.co",
+    lang: "en",
+    email: "security@acme.co",
+    source: "security.txt",
+    attackOffer: true,
+    attackFindings: offer.attackMailFindings(report()),
+  };
+  const attackMail = ownerMail.noticeMail(
+    notice,
+    { id: "u-shop", read: "2026-11-19", overall: 50, grade: "F" },
+    { claim: "https://x/claim", unlist: "https://x/unlist", stop: "https://x/stop", live: "https://x/live" },
+    report().insights
+  );
+  assert.match(attackMail.text, /KEV CVE found/);
+
+  const safe = ownerMail.noticeMail(
+    Object.assign({}, notice, stripped),
+    { id: "u-shop", read: "2026-11-19", overall: 50, grade: "F" },
+    { claim: "https://x/claim", unlist: "https://x/unlist", stop: "https://x/stop", live: "https://x/live" },
+    report().insights
+  );
+  assert.doesNotMatch(safe.text, /KEV CVE found/);
+  assert.doesNotMatch(safe.text, /attack or exploit signals/i);
+});
+
+test("sendFromAsker blocks client reviews; sendClientFromAsker never sets attack rows (#4872)", async () => {
+  const client = record({ reasonCode: "client" });
+  const blocked = await offer.sendFromAsker(client, "payer@client.com", {
+    db: { collection: () => ({ doc: () => ({ set: async () => {} }) }) },
+    queueOwnerNotice: async () => {},
+    decideOwnerNotice: async () => ({ status: "sent" }),
+  });
+  assert.match(blocked.error, /client owner notice/i);
+
+  let merged = null;
+  let queued = 0;
+  const out = await offer.sendClientFromAsker(client, "payer@client.com", {
+    db: { collection: () => ({ doc: () => ({ set: async (_patch) => { merged = _patch; } }) }) },
+    queueOwnerNotice: async () => {
+      queued += 1;
+    },
+    decideOwnerNotice: async () => ({ status: "sent" }),
+    markSent: async () => {},
+  });
+  assert.equal(out.status, "sent");
+  assert.equal(queued, 1);
+  assert.equal(merged.attackOffer, false);
+  assert.deepEqual(merged.attackFindings, []);
+  assert.equal(merged.clientOffer, true);
+});

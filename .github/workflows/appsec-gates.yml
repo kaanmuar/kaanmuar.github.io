@@ -28,7 +28,7 @@ jobs:
       contents: read
     steps:
     - name: Harden the runner (audit)
-      uses: step-security/harden-runner@0634a2670c59f64b4a01f0f96f84700a4088b9f0 # v2.12.0
+      uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
       with:
         egress-policy: audit
     - name: Check out repository
@@ -37,7 +37,7 @@ jobs:
         persist-credentials: false
     - name: Annotate workflow findings (low and up, warn-only)
       continue-on-error: true
-      uses: zizmorcore/zizmor-action@45d7276c9ca790aabd705e31ca99c6185c3e76dd # v0.8.1
+      uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
       with:
         inputs: .github/workflows
         collect: workflows
@@ -47,7 +47,7 @@ jobs:
         annotations: true
     # Blocking: template injection, pull_request_target misuse, unpinned third-party actions and other high findings.
     - name: Gate on high-severity workflow findings
-      uses: zizmorcore/zizmor-action@45d7276c9ca790aabd705e31ca99c6185c3e76dd # v0.8.1
+      uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
       with:
         inputs: .github/workflows
         collect: workflows
@@ -63,7 +63,7 @@ jobs:
       contents: read
     steps:
     - name: Harden the runner (audit)
-      uses: step-security/harden-runner@0634a2670c59f64b4a01f0f96f84700a4088b9f0 # v2.12.0
+      uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
       with:
         egress-policy: audit
     - name: Check out repository
@@ -71,7 +71,7 @@ jobs:
       with:
         persist-credentials: false
     - name: Set up Node.js
-      uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
       with:
         node-version: '22'
     - name: Install OSV-Scanner
@@ -116,7 +116,7 @@ jobs:
       contents: read
     steps:
     - name: Harden the runner (audit)
-      uses: step-security/harden-runner@0634a2670c59f64b4a01f0f96f84700a4088b9f0 # v2.12.0
+      uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
       with:
         egress-policy: audit
     - name: Check out repository
@@ -124,7 +124,7 @@ jobs:
       with:
         persist-credentials: false
     - name: Set up Node.js
-      uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
       with:
         node-version: '22'
     - name: ReDoS scan (functions and workers)

@@ -53,6 +53,12 @@ test('wireEligible opens when env or hooks opt in', () => {
 	assert.equal(wire.ENV_KEY, 'URL_REVIEW_FIX_DIFF_ENQUEUE');
 });
 
+test('default enqueue keys include cyber findings (#4854)', () => {
+	assert.deepEqual(wire.DEFAULT_CYBER_KEYS, ['sec-hsts', 'sec-dmarc']);
+	assert.ok(wire.DEFAULT_ENQUEUE_KEYS.includes('sec-hsts'));
+	assert.ok(wire.selectedKeys({}).includes('sec-dmarc'));
+});
+
 test('packBodiesFromReport builds git llms.txt pack from fixture', () => {
 	const report = load('report-geo-llms.json');
 	const bodies = wire.packBodiesFromReport(report, {});
@@ -89,6 +95,53 @@ test('enqueueFromReport returns null when the gate is closed', async () => {
 	assert.equal(out, null);
 });
 
+test('packBodiesFromReport builds git HSTS pack from paid fixture (#4854)', () => {
+	const report = load('report-sec-hsts.json');
+	const bodies = wire.packBodiesFromReport(report, {});
+	assert.equal(bodies.length, 1);
+	assert.equal(bodies[0].kind, 'git');
+	assert.equal(bodies[0].path, 'public/_headers');
+	assert.equal(bodies[0].findingId, 'F-07');
+	assert.match(bodies[0].after, /Strict-Transport-Security: max-age=31536000/);
+	assert.match(bodies[0].note, /medium confidence/i);
+	const row = fixDiffDesk.recordFromBody(bodies[0], NOW);
+	assert.equal(row.error, undefined);
+	assert.match(row.patch, /finding F-07/);
+});
+
+test('packBodiesFromReport routes HSTS packs by hosting heuristic (#4868)', () => {
+	const vercel = wire.packBodiesFromReport(load('report-sec-hsts-vercel.json'), {})[0];
+	assert.equal(vercel.path, 'vercel.json');
+	assert.match(vercel.after, /"Strict-Transport-Security"/);
+
+	const firebase = wire.packBodiesFromReport(load('report-sec-hsts-firebase.json'), {})[0];
+	assert.equal(firebase.path, 'firebase.json');
+	assert.match(firebase.after, /"hosting"/);
+
+	const nginx = wire.packBodiesFromReport(load('report-sec-hsts-nginx.json'), {})[0];
+	assert.equal(nginx.path, 'nginx/site.conf');
+	assert.match(nginx.after, /add_header Strict-Transport-Security/);
+	assert.match(nginx.note, /low confidence/i);
+
+	const apache = wire.packBodiesFromReport(load('report-sec-hsts-apache.json'), {})[0];
+	assert.equal(apache.path, '.htaccess');
+	assert.match(apache.after, /Header always set Strict-Transport-Security/);
+
+	const nextMw = wire.packBodiesFromReport(load('report-sec-hsts-vercel-next.json'), {})[0];
+	assert.equal(nextMw.path, 'middleware.ts');
+	assert.match(nextMw.after, /NextResponse/);
+});
+
+test('packBodiesFromReport builds git DMARC dns pack (#4854)', () => {
+	const report = load('report-sec-dmarc.json');
+	const bodies = wire.packBodiesFromReport(report, {});
+	assert.equal(bodies.length, 1);
+	assert.equal(bodies[0].kind, 'git');
+	assert.equal(bodies[0].path, 'dns/dmarc.txt');
+	assert.equal(bodies[0].findingId, 'F-03');
+	assert.match(bodies[0].after, /v=DMARC1; p=none/);
+});
+
 test('enqueueFromReport stores desk rows when opted in', async () => {
 	const db = memoryDb();
 	const report = load('report-geo-llms.json');
@@ -104,4 +157,17 @@ test('enqueueFromReport stores desk rows when opted in', async () => {
 	const rows = await fixDiffDesk.deskRows(db);
 	assert.equal(rows.length, 1);
 	assert.equal(rows[0].status, 'pending');
+});
+
+test('enqueueFromReport queues cyber packs on paid report when opted in (#4854)', async () => {
+	const db = memoryDb();
+	const report = load('report-sec-hsts.json');
+	const out = await wire.enqueueFromReport(db, report, {
+		env: { URL_REVIEW_FIX_DIFF_ENQUEUE: '1' },
+		nowMs: NOW,
+	});
+	assert.equal(out.ok, true);
+	assert.equal(out.enqueued.length, 1);
+	assert.equal(out.enqueued[0].findingId, 'F-07');
+	assert.equal(out.enqueued[0].kind, 'git');
 });

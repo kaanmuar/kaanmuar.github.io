@@ -77,7 +77,23 @@ function summarize(record, options) {
 // Newest paid report per host. With watched hosts, only those hosts are listed (a watched host with no paid report
 // gets a blank row, so the sheet shows the gap). With none, every host with a paid report is listed.
 function pick(records, watchedHosts, options) {
-	const max = Math.min((options && options.max) || MAX_ROWS, MAX_ROWS);
+	const opts = options || {};
+	const max = Math.min(opts.max || MAX_ROWS, MAX_ROWS);
+	const reportIds = (Array.isArray(opts.reportIds) ? opts.reportIds : [])
+		.map((id) =>
+			String(id || '')
+				.replace(/[^A-Za-z0-9]/g, '')
+				.slice(0, 40)
+		)
+		.filter(Boolean);
+	if (reportIds.length) {
+		const want = new Set(reportIds);
+		return clean(
+			(Array.isArray(records) ? records : [])
+				.filter((rec) => rec && want.has(String(rec.id || '').slice(0, 40)))
+				.map((rec) => summarize(rec, { watched: false }))
+		).slice(0, max);
+	}
 	const watched = (Array.isArray(watchedHosts) ? watchedHosts : []).map(bareOf).filter(Boolean);
 	const watchSet = new Set(watched);
 	const latest = new Map();

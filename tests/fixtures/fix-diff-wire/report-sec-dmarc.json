@@ -1,0 +1,28 @@
+{
+  "id": "deadbeefdeadbeefdeadbeefdeadbeef",
+  "status": "complete",
+  "host": "mail.example.com",
+  "finalUrl": "https://mail.example.com/",
+  "limits": { "pagesRead": 20, "passive": false },
+  "insights": {
+    "findings": [
+      {
+        "id": "F-03",
+        "key": "sec-dmarc",
+        "area": "Security",
+        "verdict": "fail",
+        "severity": "medium"
+      }
+    ],
+    "fixkit": {
+      "hosting": "Cloudflare",
+      "dns": [
+        {
+          "name": "_dmarc.mail.example.com",
+          "type": "TXT",
+          "value": "v=DMARC1; p=none; rua=mailto:dmarc@mail.example.com"
+        }
+      ]
+    }
+  }
+}

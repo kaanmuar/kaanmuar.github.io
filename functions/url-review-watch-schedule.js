@@ -194,6 +194,25 @@ function cleanPilotActivate(body) {
 	return { ok: true, email, on: true, watchSiteLimit: cap, cadenceAllow: cadence, days: Math.floor(days) };
 }
 
+/** Suggested cap, cadence, and length when the desk activates a pilot from a list row (#4852). */
+function pilotDeskActivateDefaults(row) {
+	const r = row || {};
+	let cap = Number(r.cap);
+	if (!(cap >= 4 && cap <= 50 && Math.floor(cap) === cap)) {
+		const requested = Number(r.requestedCap);
+		if (requested >= 4 && requested <= 50 && Math.floor(requested) === requested) cap = requested;
+		else if (r.requestedTier === 'starter') cap = TIER_CAPS.starter;
+		else if (r.requestedTier === 'growth') cap = TIER_CAPS.growth;
+		else cap = PILOT_DEFAULT_CAP;
+	}
+	const cadence = CADENCES.includes(r.cadenceAllow)
+		? r.cadenceAllow
+		: CADENCES.includes(r.cadencePref)
+			? r.cadencePref
+			: 'daily';
+	return { watchSiteLimit: cap, cadenceAllow: cadence, days: 30 };
+}
+
 /** Account + interest patches when the desk activates or ends a pilot. `clear` lists fields to delete. */
 function pilotActivatePatch(input, now) {
 	const at = Number(now) || Date.now();
@@ -701,6 +720,7 @@ module.exports = {
 	accountWatch,
 	entitlement,
 	cleanPilotActivate,
+	pilotDeskActivateDefaults,
 	pilotActivatePatch,
 	INTEREST_COLLECTION,
 	TIER_CAPS,

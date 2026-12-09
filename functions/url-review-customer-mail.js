@@ -906,10 +906,23 @@ const FILLER_WORDS =
 	);
 
 function langOf(value) {
-	const code = String(value || '')
-		.slice(0, 2)
-		.toLowerCase();
+	const raw = String(value || '');
+	const code = raw.slice(0, 2).toLowerCase();
+	if (raw && LANGS.indexOf(code) === -1) {
+		console.warn('url-review-customer-mail: unknown mail lang "' + raw + '", using en');
+	}
 	return LANGS.indexOf(code) === -1 ? 'en' : code;
+}
+
+// Watch/pilot copy books: use `code` when present, otherwise English with a warn (#4821).
+function mailBook(book, code, name) {
+	const row = book && book[code];
+	if (row) return row;
+	if (code !== 'en' && book && book.en) {
+		console.warn('url-review-customer-mail: missing ' + name + ' copy for "' + code + '", using en');
+		return book.en;
+	}
+	return row || (book && book.en);
 }
 
 const FINDING_COPY = {};
@@ -2790,7 +2803,7 @@ const WATCH_ALERT = {
 	},
 };
 
-// Concierge watch pilot mails (#4802 / #4813 / #4824): offer, activation, expiry reminder in the six mail languages.
+// Concierge watch pilot mails (#4802 / #4813 / #4821 / #4824): offer, activation, expiry reminder in the six mail languages.
 // `{...}` slots are filled in watchPilotCopy(); `checks` is the cadence noun phrase, `when`/`until` the date phrase.
 const WATCH_PILOT = {
 	en: {
@@ -2971,7 +2984,7 @@ const WATCH_PILOT = {
 
 // One pilot mail: band + lead + button (+ optional muted line) + the shared customer-mail footer with the stop link.
 function watchPilotBuild(code, parts) {
-	const t = WATCH_PILOT[code];
+	const t = mailBook(WATCH_PILOT, code, 'watch-pilot');
 	const why = parts.offer ? t.whyWaitlist : t.whyPilot;
 	const account = pageUrl(code, { account: 'watch', utm_campaign: parts.campaign });
 	const text = [
@@ -3015,7 +3028,7 @@ function watchPilotBuild(code, parts) {
 function watchPilotOfferMail(options) {
 	const o = options || {};
 	const code = langOf(o.lang);
-	const t = WATCH_PILOT[code];
+	const t = mailBook(WATCH_PILOT, code, 'watch-pilot');
 	const cadence = o.cadencePref === 'daily' ? 'daily' : 'weekly';
 	const size = o.requestedCap > 0 ? fill(t.sites, { n: o.requestedCap }) : t.customSites;
 	return watchPilotBuild(code, {
@@ -3034,7 +3047,7 @@ function watchPilotOfferMail(options) {
 function watchPilotActiveMail(options) {
 	const o = options || {};
 	const code = langOf(o.lang);
-	const t = WATCH_PILOT[code];
+	const t = mailBook(WATCH_PILOT, code, 'watch-pilot');
 	const cadence = o.cadenceAllow === 'weekly' ? 'weekly' : 'daily';
 	const date = String(o.expiresAt || '').slice(0, 10);
 	return watchPilotBuild(code, {
@@ -3055,7 +3068,7 @@ function watchPilotActiveMail(options) {
 function watchPilotReminderMail(options) {
 	const o = options || {};
 	const code = langOf(o.lang);
-	const t = WATCH_PILOT[code];
+	const t = mailBook(WATCH_PILOT, code, 'watch-pilot');
 	const left = Math.max(1, Number(o.daysLeft) || 7);
 	const date = String(o.expiresAt || '').slice(0, 10);
 	return watchPilotBuild(code, {
@@ -3074,7 +3087,7 @@ function watchPilotReminderMail(options) {
 function watchAlertMail(record, options) {
 	const o = options || {};
 	const code = langOf(record && record.lang);
-	const t = WATCH_ALERT[code];
+	const t = mailBook(WATCH_ALERT, code, 'watch-alert');
 	const host = (record && record.report && record.report.host) || o.host || '';
 	const cmp = o.cmp || {};
 	const subjectVars = { host, before: cmp.before, now: cmp.now };
@@ -3459,6 +3472,7 @@ module.exports = {
 	AREAS,
 	COPY,
 	langOf,
+	mailBook,
 	esc,
 	fill,
 	button,
