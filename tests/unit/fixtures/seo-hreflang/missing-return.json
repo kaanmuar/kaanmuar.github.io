@@ -1,0 +1,18 @@
+{
+  "id": "missing-return",
+  "pages": [
+    {
+      "path": "/en",
+      "hreflang": [
+        { "lang": "en", "path": "/en" },
+        { "lang": "de", "path": "/de" }
+      ]
+    },
+    {
+      "path": "/de",
+      "hreflang": [{ "lang": "de", "path": "/de" }]
+    }
+  ],
+  "finding": { "verdict": "risk", "severity": "medium", "key": "seo-hreflang", "issueCount": 1 },
+  "issues": [{ "id": "seo-hreflang.noBack", "vars": { "target": "/de", "path": "/en" } }]
+}
