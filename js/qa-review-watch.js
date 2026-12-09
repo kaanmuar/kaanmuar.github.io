@@ -41,6 +41,7 @@
 		'perf',
 		'forms',
 		'privacy',
+		'media',
 	];
 	const WARN_DAYS = 21;
 	const BOT_UA =
@@ -90,6 +91,7 @@
 				perf: 'Page speed',
 				forms: 'Forms and layout',
 				privacy: 'Outside hosts',
+				media: 'Media and images',
 				regression: 'Fix regression',
 			},
 			verdict: { fail: 'fails', risk: 'at risk', person: 'needs a person', pass: 'passes', gone: 'no longer flagged' },
@@ -168,6 +170,10 @@
 				'Outside hosts on {host} stay listed and held',
 				'This review counted outside hosts that loaded on the first visit or set cookies before a choice. The case rechecks those hosts in a browser and will fail the build if the set grows or pre-choice cookies return. Its script is not in the download yet.',
 			],
+			media: [
+				'Media and images on {host} stay within budget',
+				'This review found media problems on the browsed pages, such as oversized images, old formats, lazy-loading on the hero, linked images with empty alt text, wide embedded media or images without width and height. The case rechecks the keys the review named in a browser and will fail the build if one returns. Its script is not in the download yet.',
+			],
 			fixTitle: 'Fixed by your fix package: keep it fixed',
 			fixIntro:
 				'The re-review marked these findings fixed. Each pin reruns its cases every day, so a fix cannot quietly come undone.',
@@ -209,6 +215,7 @@
 				perf: 'Seitengeschwindigkeit',
 				forms: 'Formulare und Layout',
 				privacy: 'Externe Hosts',
+				media: 'Medien und Bilder',
 				regression: 'Rückfall nach Behebung',
 			},
 			verdict: {
@@ -293,6 +300,10 @@
 				'Externe Hosts auf {host} bleiben erfasst und zurückgehalten',
 				'Diese Prüfung hat externe Hosts gezählt, die beim ersten Besuch geladen oder vor einer Auswahl Cookies gesetzt haben. Der Fall prüft diese Hosts im Browser erneut und lässt den Build scheitern, wenn die Menge wächst oder Cookies vor der Auswahl zurückkehren. Sein Skript ist noch nicht im Download.',
 			],
+			media: [
+				'Medien und Bilder auf {host} bleiben im Rahmen',
+				'Diese Prüfung hat Medienprobleme auf den besuchten Seiten gefunden, etwa übergroße Bilder, alte Formate, Lazy-Loading auf dem Hero, verlinkte Bilder mit leerem Alt-Text, breites eingebettetes Medium oder Bilder ohne Breite und Höhe. Der Fall prüft die benannten Schlüssel erneut in einem Browser und lässt den Build scheitern, sobald eines zurückkehrt. Sein Skript ist noch nicht im Download enthalten.',
+			],
 			fixTitle: 'Durch Ihr Behebungspaket behoben: so soll es bleiben',
 			fixIntro:
 				'Die erneute Prüfung hat diese Befunde als behoben markiert. Jede Fixierung führt ihre Fälle täglich erneut aus, damit eine Behebung nicht unbemerkt verloren geht.',
@@ -334,6 +345,7 @@
 				perf: 'Velocidad de página',
 				forms: 'Formularios y diseño',
 				privacy: 'Hosts externos',
+				media: 'Medios e imágenes',
 				regression: 'Regresión de un arreglo',
 			},
 			verdict: {
@@ -418,6 +430,10 @@
 				'Los hosts externos en {host} siguen listados y retenidos',
 				'Esta revisión contó hosts externos que cargaron en la primera visita o colocaron cookies antes de una elección. El caso los vuelve a comprobar en un navegador y falla la compilación si el conjunto crece o vuelven las cookies previas a la elección. Su script aún no está en la descarga.',
 			],
+			media: [
+				'La multimedia y las imágenes de {host} siguen dentro de su límite',
+				'Esta revisión encontró problemas de multimedia en las páginas recorridas, como imágenes demasiado grandes, formatos antiguos, lazy-loading en el héroe, imágenes enlazadas con alt vacío, multimedia incrustada demasiado ancha o imágenes sin ancho y alto. El caso vuelve a comprobar las claves señaladas en un navegador y hará fallar el build si una regresa. Su script aún no está en la descarga.',
+			],
 			fixTitle: 'Arreglado con tu paquete: que siga arreglado',
 			fixIntro:
 				'La nueva revisión marcó estos hallazgos como arreglados. Cada fijación vuelve a ejecutar sus casos cada día, para que un arreglo no se deshaga sin que nadie lo note.',
@@ -459,6 +475,7 @@
 				perf: 'Vitesse de page',
 				forms: 'Formulaires et mise en page',
 				privacy: 'Hôtes externes',
+				media: 'Médias et images',
 				regression: 'Régression d’un correctif',
 			},
 			verdict: {
@@ -543,6 +560,10 @@
 				'Les hôtes externes sur {host} restent listés et retenus',
 				'Cette revue a compté les hôtes externes chargés dès la première visite ou qui ont déposé des cookies avant un choix. Le cas les revérifie dans un navigateur et fait échouer le build si l’ensemble grandit ou si des cookies avant choix reviennent. Son script n’est pas encore dans le téléchargement.',
 			],
+			media: [
+				'Les médias et images de {host} restent dans la limite',
+				'Cette analyse a trouvé des problèmes de médias sur les pages parcourues, comme des images trop lourdes, des formats anciens, du lazy-loading sur le hero, des images liées avec un alt vide, des médias intégrés trop larges ou des images sans largeur ni hauteur. Le cas revérifie les clés nommées dans un navigateur et fera échouer le build si l’un revient. Son script n’est pas encore dans le téléchargement.',
+			],
 			fixTitle: 'Corrigé par votre forfait : que ça le reste',
 			fixIntro:
 				'La nouvelle analyse a marqué ces constats comme corrigés. Chaque épingle relance ses cas chaque jour, pour qu’un correctif ne se défasse pas en silence.',
@@ -584,6 +605,7 @@
 				perf: 'Velocità della pagina',
 				forms: 'Moduli e layout',
 				privacy: 'Host esterni',
+				media: 'Media e immagini',
 				regression: 'Regressione di una correzione',
 			},
 			verdict: {
@@ -668,6 +690,10 @@
 				'Gli host esterni su {host} restano elencati e trattenuti',
 				'Questa revisione ha contato gli host esterni caricati alla prima visita o che hanno impostato cookie prima di una scelta. Il caso li ricontrolla in un browser e fa fallire la build se l’insieme cresce o tornano cookie prima della scelta. Lo script non è ancora nel download.',
 			],
+			media: [
+				'Media e immagini su {host} restano nei limiti',
+				'Questa revisione ha trovato problemi multimediali sulle pagine visitate, come immagini sovradimensionate, formati vecchi, lazy-loading sull’hero, immagini collegate con alt vuoto, media incorporati troppo larghi o immagini senza larghezza e altezza. Il caso ricontrolla le chiavi indicate in un browser e farà fallire la build se uno ritorna. Il suo script non è ancora nel download.',
+			],
 			fixTitle: 'Corretto con il tuo pacchetto: che resti corretto',
 			fixIntro:
 				'La nuova revisione ha segnato questi rilievi come corretti. Ogni blocco riesegue i suoi casi ogni giorno, così una correzione non si annulla in silenzio.',
@@ -709,6 +735,7 @@
 				perf: 'Velocidade da página',
 				forms: 'Formulários e layout',
 				privacy: 'Hosts externos',
+				media: 'Mídia e imagens',
 				regression: 'Regressão de uma correção',
 			},
 			verdict: {
@@ -792,6 +819,10 @@
 			privacy: [
 				'Os hosts externos em {host} continuam listados e retidos',
 				'Esta revisão contou hosts externos que carregaram na primeira visita ou definiram cookies antes de uma escolha. O caso os reverifica no navegador e falha o build se o conjunto crescer ou cookies pré-escolha voltarem. O script ainda não está no download.',
+			],
+			media: [
+				'Mídia e imagens de {host} continuam dentro do limite',
+				'Esta revisão encontrou problemas de mídia nas páginas percorridas, como imagens grandes demais, formatos antigos, lazy-loading no hero, imagens linkadas com alt vazio, mídia incorporada larga demais ou imagens sem largura e altura. O caso verifica de novo as chaves indicadas em um navegador e fará o build falhar se uma voltar. O script dele ainda não está no download.',
 			],
 			fixTitle: 'Corrigido pelo seu pacote: que continue corrigido',
 			fixIntro:
@@ -1028,7 +1059,7 @@
 				'</p>'
 			);
 		}
-		if (['exposed', 'a11y', 'seo', 'geo', 'perf', 'forms'].indexOf(item.kind) !== -1 && (data.paths || []).length) {
+		if (['exposed', 'a11y', 'seo', 'geo', 'perf', 'forms', 'media'].indexOf(item.kind) !== -1 && (data.paths || []).length) {
 			return '<p class="muted case-pages" translate="no">' + esc(data.paths.join(', ')) + '</p>';
 		}
 		if (item.kind === 'privacy' && (data.hosts || []).length) {

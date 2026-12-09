@@ -94,6 +94,11 @@ const OPEN = {
 		finding('forms-label', 'fail', { area: 'Forms', pages: ['/'] }),
 		finding('ux-overflow', 'risk', { area: 'Forms' }),
 	],
+	media: [
+		finding('pf-img-size', 'fail', { area: 'Media', pages: ['/', '/about'] }),
+		finding('media-alt-link', 'risk', { area: 'Media' }),
+		finding('pf-cls', 'risk', { area: 'Media', pages: ['/'] }),
+	],
 };
 
 const EXTRAS = {
@@ -218,7 +223,7 @@ test('search, AI-answer and speed finding keys map to seo, geo and perf (#4906)'
 	);
 	assert.equal(watchCases.kindOf('sec-seo-spam'), 'hacked');
 	assert.equal(watchCases.kindOf('pf-lcp'), '');
-	['seo', 'geo', 'perf', 'forms', 'privacy'].forEach((kind) =>
+	['seo', 'geo', 'perf', 'forms', 'privacy', 'media'].forEach((kind) =>
 		assert.ok(watchCases.KIND_TOOLS[kind].length, kind + ' has no tools')
 	);
 });
@@ -248,6 +253,16 @@ test('privacy origins case carries hosts from the browser watch (#4932)', () => 
 		['cdn.example', 'ads.example']
 	);
 });
+
+test('media finding keys map to the media kind (#4945, #4935)', () => {
+	['media-alt-link', 'media-wide', 'pf-img-size', 'pf-img-format', 'pf-img-lazy', 'pf-cls'].forEach((key) =>
+		assert.equal(watchCases.kindOf(key), 'media', key)
+	);
+	watchCases.MEDIA_KEYS.forEach((key) => assert.equal(watchCases.kindOf(key), 'media', key));
+	assert.equal(watchCases.kindOf('a11y-alt'), 'a11y', 'missing alt stays on accessibility');
+	assert.ok(watchCases.KIND_TOOLS.media.length, 'media has no tools');
+});
+
 
 test.describe('watch cases on the server', () => {
 	test('nothing is written without an open finding', () => {
@@ -481,6 +496,29 @@ test.describe('the watch subsection on the page', () => {
 			watch.html(built, { lang: 'en', paid: true }).indexOf('tags.example') !== -1,
 			'privacy hosts show to a paid report'
 		);
+		// No scripts yet: the kinds add no files to the download.
+		assert.deepEqual(watch.files(built), []);
+	});
+
+test('seo, geo, perf and media cases render with their own label and words in every language (#4906, #4945)', () => {
+		const built = report(watchCases.build([].concat(OPEN.seo, OPEN.geo, OPEN.perf, OPEN.media), EXTRAS, CTX));
+		assert.deepEqual(
+			built.watch.cases.map((item) => item.kind),
+			['seo', 'geo', 'perf', 'media']
+		);
+		Object.keys(watch.COPY).forEach((lang) => {
+			const book = watch.COPY[lang];
+			['seo', 'geo', 'perf', 'media'].forEach((kind) => assert.ok(book.kind[kind], lang + ' has no label for ' + kind));
+			const markup = watch.html(built, { lang, paid: true });
+			assert.equal((markup.match(/class="case watch-case"/g) || []).length, 4, lang);
+			['seo', 'geo', 'perf', 'media'].forEach((kind) => {
+				assert.ok(markup.indexOf('data-kind="' + kind + '"') !== -1, lang + ' ' + kind);
+				assert.ok(markup.indexOf(book[kind][0].replace('{host}', HOST)) !== -1, lang + ' title of ' + kind);
+			});
+			assert.doesNotMatch(markup, /\{host\}|\{n/, lang);
+		});
+		assert.ok(watch.html(built, { lang: 'en', paid: true }).indexOf('/about') !== -1, 'pages show to a paid report');
+		assert.ok(watch.html(built, { lang: 'en', paid: false }).indexOf('/about') === -1, 'and not to an unpaid one');
 		// No scripts yet: the kinds add no files to the download.
 		assert.deepEqual(watch.files(built), []);
 	});
