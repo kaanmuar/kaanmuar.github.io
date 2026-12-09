@@ -40,6 +40,7 @@
 		'geo',
 		'perf',
 		'forms',
+		'media',
 	];
 	const WARN_DAYS = 21;
 	const BOT_UA =
@@ -88,6 +89,7 @@
 				geo: 'AI answers',
 				perf: 'Page speed',
 				forms: 'Forms and layout',
+				media: 'Media and images',
 				regression: 'Fix regression',
 			},
 			verdict: { fail: 'fails', risk: 'at risk', person: 'needs a person', pass: 'passes', gone: 'no longer flagged' },
@@ -162,6 +164,10 @@
 				'Forms and layout on {host} stay usable',
 				'This review found form problems on the start page, such as fields without labels, forms with no submit path, wrong input types or fixed widths that overflow a phone. The case rechecks the keys the review named in a browser and will fail the build if one returns. Its script is not in the download yet.',
 			],
+			media: [
+				'Media and images on {host} stay within budget',
+				'This review found media problems on the browsed pages, such as oversized images, old formats, lazy-loading on the hero, linked images with empty alt text, wide embedded media or images without width and height. The case rechecks the keys the review named in a browser and will fail the build if one returns. Its script is not in the download yet.',
+			],
 			fixTitle: 'Fixed by your fix package: keep it fixed',
 			fixIntro:
 				'The re-review marked these findings fixed. Each pin reruns its cases every day, so a fix cannot quietly come undone.',
@@ -202,6 +208,7 @@
 				geo: 'KI-Antworten',
 				perf: 'Seitengeschwindigkeit',
 				forms: 'Formulare und Layout',
+				media: 'Medien und Bilder',
 				regression: 'Rückfall nach Behebung',
 			},
 			verdict: {
@@ -282,6 +289,10 @@
 				'Formulare und Layout auf {host} bleiben nutzbar',
 				'Diese Prüfung hat Formularprobleme auf der Startseite gefunden, etwa Felder ohne Label, Formulare ohne Absenden-Weg, falsche Eingabetypen oder feste Breiten, die auf dem Handy überlaufen. Der Fall prüft die benannten Schlüssel erneut in einem Browser und lässt den Build scheitern, sobald eines zurückkehrt. Sein Skript ist noch nicht im Download enthalten.',
 			],
+			media: [
+				'Medien und Bilder auf {host} bleiben im Rahmen',
+				'Diese Prüfung hat Medienprobleme auf den besuchten Seiten gefunden, etwa übergroße Bilder, alte Formate, Lazy-Loading auf dem Hero, verlinkte Bilder mit leerem Alt-Text, breites eingebettetes Medium oder Bilder ohne Breite und Höhe. Der Fall prüft die benannten Schlüssel erneut in einem Browser und lässt den Build scheitern, sobald eines zurückkehrt. Sein Skript ist noch nicht im Download enthalten.',
+			],
 			fixTitle: 'Durch Ihr Behebungspaket behoben: so soll es bleiben',
 			fixIntro:
 				'Die erneute Prüfung hat diese Befunde als behoben markiert. Jede Fixierung führt ihre Fälle täglich erneut aus, damit eine Behebung nicht unbemerkt verloren geht.',
@@ -322,6 +333,7 @@
 				geo: 'Respuestas de IA',
 				perf: 'Velocidad de página',
 				forms: 'Formularios y diseño',
+				media: 'Medios e imágenes',
 				regression: 'Regresión de un arreglo',
 			},
 			verdict: {
@@ -402,6 +414,10 @@
 				'Los formularios y el diseño de {host} siguen siendo utilizables',
 				'Esta revisión encontró problemas de formulario en la página de inicio, como campos sin etiqueta, formularios sin forma de envío, tipos de entrada equivocados o anchos fijos que desbordan un celular. El caso vuelve a comprobar las claves señaladas en un navegador y hará fallar el build si una regresa. Su script aún no está en la descarga.',
 			],
+			media: [
+				'La multimedia y las imágenes de {host} siguen dentro de su límite',
+				'Esta revisión encontró problemas de multimedia en las páginas recorridas, como imágenes demasiado grandes, formatos antiguos, lazy-loading en el héroe, imágenes enlazadas con alt vacío, multimedia incrustada demasiado ancha o imágenes sin ancho y alto. El caso vuelve a comprobar las claves señaladas en un navegador y hará fallar el build si una regresa. Su script aún no está en la descarga.',
+			],
 			fixTitle: 'Arreglado con tu paquete: que siga arreglado',
 			fixIntro:
 				'La nueva revisión marcó estos hallazgos como arreglados. Cada fijación vuelve a ejecutar sus casos cada día, para que un arreglo no se deshaga sin que nadie lo note.',
@@ -442,6 +458,7 @@
 				geo: 'Réponses d’IA',
 				perf: 'Vitesse de page',
 				forms: 'Formulaires et mise en page',
+				media: 'Médias et images',
 				regression: 'Régression d’un correctif',
 			},
 			verdict: {
@@ -522,6 +539,10 @@
 				'Les formulaires et la mise en page de {host} restent utilisables',
 				'Cette analyse a trouvé des problèmes de formulaire sur la page d’accueil, comme des champs sans étiquette, des formulaires sans moyen d’envoi, de mauvais types de saisie ou des largeurs fixes qui débordent d’un mobile. Le cas revérifie les clés signalées dans un navigateur et fera échouer le build si l’un revient. Son script n’est pas encore dans le téléchargement.',
 			],
+			media: [
+				'Les médias et images de {host} restent dans la limite',
+				'Cette analyse a trouvé des problèmes de médias sur les pages parcourues, comme des images trop lourdes, des formats anciens, du lazy-loading sur le hero, des images liées avec un alt vide, des médias intégrés trop larges ou des images sans largeur ni hauteur. Le cas revérifie les clés nommées dans un navigateur et fera échouer le build si l’un revient. Son script n’est pas encore dans le téléchargement.',
+			],
 			fixTitle: 'Corrigé par votre forfait : que ça le reste',
 			fixIntro:
 				'La nouvelle analyse a marqué ces constats comme corrigés. Chaque épingle relance ses cas chaque jour, pour qu’un correctif ne se défasse pas en silence.',
@@ -562,6 +583,7 @@
 				geo: 'Risposte dell’IA',
 				perf: 'Velocità della pagina',
 				forms: 'Moduli e layout',
+				media: 'Media e immagini',
 				regression: 'Regressione di una correzione',
 			},
 			verdict: {
@@ -642,6 +664,10 @@
 				'Moduli e layout su {host} restano utilizzabili',
 				'Questa revisione ha trovato problemi di modulo nella home page, come campi senza etichetta, moduli senza percorso di invio, tipi di input sbagliati o larghezze fisse che traboccano da un telefono. Il caso ricontrolla le chiavi indicate in un browser e farà fallire la build se uno ritorna. Il suo script non è ancora nel download.',
 			],
+			media: [
+				'Media e immagini su {host} restano nei limiti',
+				'Questa revisione ha trovato problemi multimediali sulle pagine visitate, come immagini sovradimensionate, formati vecchi, lazy-loading sull’hero, immagini collegate con alt vuoto, media incorporati troppo larghi o immagini senza larghezza e altezza. Il caso ricontrolla le chiavi indicate in un browser e farà fallire la build se uno ritorna. Il suo script non è ancora nel download.',
+			],
 			fixTitle: 'Corretto con il tuo pacchetto: che resti corretto',
 			fixIntro:
 				'La nuova revisione ha segnato questi rilievi come corretti. Ogni blocco riesegue i suoi casi ogni giorno, così una correzione non si annulla in silenzio.',
@@ -682,6 +708,7 @@
 				geo: 'Respostas de IA',
 				perf: 'Velocidade da página',
 				forms: 'Formulários e layout',
+				media: 'Mídia e imagens',
 				regression: 'Regressão de uma correção',
 			},
 			verdict: {
@@ -761,6 +788,10 @@
 			forms: [
 				'Formulários e layout de {host} continuam utilizáveis',
 				'Esta revisão encontrou problemas de formulário na página inicial, como campos sem rótulo, formulários sem caminho de envio, tipos de entrada errados ou larguras fixas que estouram em um celular. O caso verifica de novo as chaves indicadas em um navegador e fará o build falhar se uma voltar. O script dele ainda não está no download.',
+			],
+			media: [
+				'Mídia e imagens de {host} continuam dentro do limite',
+				'Esta revisão encontrou problemas de mídia nas páginas percorridas, como imagens grandes demais, formatos antigos, lazy-loading no hero, imagens linkadas com alt vazio, mídia incorporada larga demais ou imagens sem largura e altura. O caso verifica de novo as chaves indicadas em um navegador e fará o build falhar se uma voltar. O script dele ainda não está no download.',
 			],
 			fixTitle: 'Corrigido pelo seu pacote: que continue corrigido',
 			fixIntro:
@@ -997,7 +1028,7 @@
 				'</p>'
 			);
 		}
-		if (['exposed', 'a11y', 'seo', 'geo', 'perf', 'forms'].indexOf(item.kind) !== -1 && (data.paths || []).length) {
+		if (['exposed', 'a11y', 'seo', 'geo', 'perf', 'forms', 'media'].indexOf(item.kind) !== -1 && (data.paths || []).length) {
 			return '<p class="muted case-pages" translate="no">' + esc(data.paths.join(', ')) + '</p>';
 		}
 		if (item.kind === 'targeted' && (data.sources || []).length) {
