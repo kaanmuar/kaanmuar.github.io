@@ -14,6 +14,11 @@ const RICH = {
 	screenshots: [],
 };
 
+const RICH_MEDIA = {
+	...RICH,
+	screenshots: [{ name: 'desktop.jpg' }, { name: 'mobile.jpg' }],
+};
+
 test('laneReady follows captureBundle summary lanes', () => {
 	const sum = bundle.summarize(RICH);
 	assert.equal(laneExtract.laneReady(sum, 'seo'), true);
@@ -49,8 +54,14 @@ test('evidenceSuffix is empty until the lane is ready', () => {
 	assert.match(laneExtract.evidenceSuffix(sum, 'geo'), /capture bundle/);
 	assert.match(laneExtract.evidenceSuffix(sum, 'forms'), /capture bundle/);
 	assert.match(laneExtract.evidenceSuffix(sum, 'privacy'), /HAR entries/);
+	const sumMedia = bundle.summarize(RICH_MEDIA);
+	assert.equal(laneExtract.laneReady(sumMedia, 'media'), true);
+	assert.match(laneExtract.evidenceSuffix(sumMedia, 'media'), /Viewport screenshots/);
+	assert.match(laneExtract.evidenceSuffix(sumMedia, 'media'), /desktop\.jpg, mobile\.jpg/);
+	assert.equal(laneExtract.evidenceSuffix(sum, 'media'), '');
 	const blank = bundle.summarize(bundle.emptyBundle());
 	assert.equal(laneExtract.evidenceSuffix(blank, 'seo'), '');
+	assert.equal(laneExtract.evidenceSuffix(blank, 'media'), '');
 });
 
 test('attachBundleNote and bundleAdd append once on first actionable finding', () => {
