@@ -109,6 +109,26 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/45-u-autoairejimenez-com.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
+      <title>avellanedaropa.com: 53. The gap: form labels.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-20/51-u-avellanedaropa-com.html</link>
+      <guid isPermaLink="false">auto-2026-11-20/51-u-avellanedaropa-com</guid>
+      <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 49 form controls have no label.
+
+Carry this forward: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.
+
+One automated analysis of public pages on 20 Nov 2026, requested through QA-lab URL Review. A first look, not a judgment.
+Read the complete report: https://carlosandmunoz.com/qa-review.html?live=u-avellanedaropa-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #Automation #DevOps #QA #Forms #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/51-u-avellanedaropa-com.jpg" length="244127" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/51-u-avellanedaropa-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
       <title>bas.com.ar: 69. The gap: form labels.</title>
       <link>https://carlosandmunoz.com/social/auto-2026-11-21/18-u-bas-com-ar.html</link>
       <guid isPermaLink="false">auto-2026-11-21/18-u-bas-com-ar</guid>
@@ -327,6 +347,105 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
 #WebSecurity #Outage #ZeroDay #QA #Clickjacking #QAlab</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-08/feed/02-u-chipax-com.jpg" length="231929" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-08/feed/02-u-chipax-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>imactions.agency: 62. The gap: HSTS.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-09/02-u-imactions-agency.html</link>
+      <guid isPermaLink="false">auto-2026-12-09/02-u-imactions-agency</guid>
+      <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.
+
+Takeaway: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
+
+One automated analysis of public pages on 9 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
+Report: https://carlosandmunoz.com/qa-review.html?live=u-imactions-agency
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #Outage #Vulnerability #QA #HSTS #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/02-u-imactions-agency.jpg" length="231843" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/02-u-imactions-agency.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>immosuchmaschine.at: 65. The gap: AI crawler access.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-09/03-u-immosuchmaschine-at.html</link>
+      <guid isPermaLink="false">auto-2026-12-09/03-u-immosuchmaschine-at</guid>
+      <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every internal link that was opened answered, and the start page reads well without JavaScript. But 2 AI answer or search crawlers are blocked.
+
+Carry this forward: Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training crawlers.
+
+One automated analysis of public pages on 9 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
+Full report: https://carlosandmunoz.com/qa-review.html?live=u-immosuchmaschine-at
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#GEO #DevOps #Outage #QA #AISearch #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/03-u-immosuchmaschine-at.jpg" length="248021" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/03-u-immosuchmaschine-at.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>impacto.com.pe: 44. The gap: the sitemap host.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-09/04-u-impacto-com-pe.html</link>
+      <guid isPermaLink="false">auto-2026-12-09/04-u-impacto-com-pe</guid>
+      <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every internal link that was opened answered, and model-training crawlers are blocked by choice. But 1436 sitemap URLs point at another host or scheme.
+
+Lesson: Serve sitemap.xml from the same host as the pages it lists, and name it in robots.txt.
+
+One automated analysis of public pages on 9 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.
+Read the complete report: https://carlosandmunoz.com/qa-review.html?live=u-impacto-com-pe
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#SEO #DevOps #Outage #QA #Sitemap #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/04-u-impacto-com-pe.jpg" length="241289" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/04-u-impacto-com-pe.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>Scored 47 of 100. The gap: the https redirect.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-09/09-u-importacionesclimatec-com.html</link>
+      <guid isPermaLink="false">auto-2026-12-09/09-u-importacionesclimatec-com</guid>
+      <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But plain http serves the site without redirecting.
+
+Lesson: Redirect every http request to https with one permanent 301, then add HSTS.
+
+One automated analysis of public pages on 9 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.
+Full report: https://carlosandmunoz.com/qa-review.html?live=u-importacionesclimatec-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #Outage #Vulnerability #QA #HTTPS #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/09-u-importacionesclimatec-com.jpg" length="240845" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/09-u-importacionesclimatec-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>One free run. Full report. Nothing blurred.</title>
+      <link>https://carlosandmunoz.com/social/blow-push-free-first-2026-12/01-free-01-once.html</link>
+      <guid isPermaLink="false">blow-push-free-first-2026-12/01-free-01-once</guid>
+      <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Best practice</category>
+      <category>Free</category>
+      <description>Paste a public URL and run the review. When the report is ready, sign in or create an account — for once the full report opens free: every finding shown, download, export and share.
+
+Try this:  For once: when your report is ready, sign in or create an account — the full report opens free to view, download, export and share.
+
+https://carlosandmunoz.com/qa-review.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=blow-push-free-first-2026-12&amp;utm_content=free-01-once&amp;utm_term=full_report
+
+A baseline, not a ruling.
+
+#QA #JavaScript #DevOps #WebDev #FreeTrial #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/blow-push-free-first-2026-12/feed/01-free-01-once.jpg" length="250631" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/blow-push-free-first-2026-12/feed/01-free-01-once.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
       <title>Buyers ask about WCAG before you are ready.</title>
@@ -783,63 +902,6 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/03-u-portal-unimar-br.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
-      <title>One free run. Full report. Nothing blurred.</title>
-      <link>https://carlosandmunoz.com/social/blow-push-free-first-2026-12/01-free-01-once.html</link>
-      <guid isPermaLink="false">blow-push-free-first-2026-12/01-free-01-once</guid>
-      <pubDate>Tue, 08 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Best practice</category>
-      <category>Free</category>
-      <description>Paste a public URL and run the review. When the report is ready, sign in or create an account — for once the full report opens free: every finding shown, download, export and share.
-
-Try this:  For once: when your report is ready, sign in or create an account — the full report opens free to view, download, export and share.
-
-https://carlosandmunoz.com/qa-review.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=blow-push-free-first-2026-12&amp;utm_content=free-01-once&amp;utm_term=full_report
-
-A baseline, not a ruling.
-
-#QA #JavaScript #DevOps #WebDev #FreeTrial #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/blow-push-free-first-2026-12/feed/01-free-01-once.jpg" length="250631" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/blow-push-free-first-2026-12/feed/01-free-01-once.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Tired of frosted previews that hide the fix?</title>
-      <link>https://carlosandmunoz.com/social/blow-push-free-first-2026-12/02-free-02-frost-off.html</link>
-      <guid isPermaLink="false">blow-push-free-first-2026-12/02-free-02-frost-off</guid>
-      <pubDate>Tue, 08 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Best practice</category>
-      <category>Free</category>
-      <description>Most free scanners stop at a teaser. Here, when the report is ready you sign in or create an account — for once the full lab report opens: six areas, ranked findings, export and share.
-
-Do this next:  For once: when your report is ready, sign in or create an account — the full report opens free to view, download, export and share.
-
-https://carlosandmunoz.com/qa-review.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=blow-push-free-first-2026-12&amp;utm_content=free-02-frost-off&amp;utm_term=full_report
-
-A first look, not a judgment.
-
-#QA #Programming #WebDev #SoftwareTesting #SoftwareEngineering #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/blow-push-free-first-2026-12/feed/02-free-02-frost-off.jpg" length="252944" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/blow-push-free-first-2026-12/feed/02-free-02-frost-off.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Ship Friday. Know Monday what broke.</title>
-      <link>https://carlosandmunoz.com/social/blow-push-free-first-2026-12/03-free-03-founder.html</link>
-      <guid isPermaLink="false">blow-push-free-first-2026-12/03-free-03-founder</guid>
-      <pubDate>Tue, 08 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Best practice</category>
-      <category>Free</category>
-      <description>Founders guess which deploy hurt SEO, speed or forms. Drop the live URL once — free first full report — and see security, a11y, GEO and analytics on the same public pages buyers hit.
-
-Do this next:  For once: when your report is ready, sign in or create an account — the full report opens free to view, download, export and share.
-
-https://carlosandmunoz.com/qa-review.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=blow-push-free-first-2026-12&amp;utm_content=free-03-founder&amp;utm_term=full_report
-
-A first look, not a judgment.
-
-#SEO #Outage #SoftwareTesting #QA #Startup #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/blow-push-free-first-2026-12/feed/03-free-03-founder.jpg" length="252357" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/blow-push-free-first-2026-12/feed/03-free-03-founder.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
       <title>AgriciDaniel/on-page-vision-pro: Full-page CRO, visual hierarchy, accessibility, and on-page SEO/GEO audit studio built with Express, React 19, Playwright, sharp, and Gemini 4 + Nano Banana 2.1.</title>
       <link>https://carlosandmunoz.com/social/pick/agricidaniel-on-page-vision-pro-full-page-cro-visual-hierarc.html</link>
       <guid isPermaLink="false">pick/agricidaniel-on-page-vision-pro-full-page-cro-visual-hierarc</guid>
@@ -907,49 +969,6 @@ https://calendar.perfplanet.com/2026/tuppence-devtools-web-components/</descript
 Via GitHub Advisories, by GitHub Advisory, 2026-12-07. Credit: GitHub Advisory Database (CC BY 4.0).
 
 https://github.com/advisories/GHSA-grm3-hcqf-hm28</description>
-      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
-    </item>
-    <item>
-      <title>CVE-2026-140118: node-tar: Uncapped linkpath drives quadratic getDirs in async path reservation causing uncatchable OOM DoS</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-140118-node-tar-uncapped-linkpath-drives-quadratic-.html</link>
-      <guid isPermaLink="false">pick/cve-2026-140118-node-tar-uncapped-linkpath-drives-quadratic-</guid>
-      <pubDate>Tue, 08 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>## Summary `tar`'s asynchronous extract path (`tar.x`, `tar.extract`, `new Unpack()`) runs an uncapped, quadratic `PathReservations.getDirs()` over `entry.linkpath`. An attacker who supplies a tar archive with a deeply-nested link target (delivered via a GNU `'K'` long-linkpath meta entry, bounded only by `maxMetaEntrySize` = 1 MB) causes O(n^2) CPU work and unbounded transient memory on the…
-
-Via GitHub Advisories, by GitHub Advisory, 2026-12-07. Credit: GitHub Advisory Database (CC BY 4.0).
-
-https://github.com/advisories/GHSA-343g-5v7x-x325</description>
-      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
-    </item>
-    <item>
-      <title>CVE-2026-145693: Exchange Server — Microsoft Exchange Server Improper Neutralization of Input During Web Page Generation (Cross-site…</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-145693-exchange-server-microsoft-exchange-server-im.html</link>
-      <guid isPermaLink="false">pick/cve-2026-145693-exchange-server-microsoft-exchange-server-im</guid>
-      <pubDate>Tue, 08 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>Microsoft Exchange Server contains an improper neutralization of input during web page generation vulnerability in Outlook on the web. An unauthenticated attacker can send a specially crafted email that, when viewed by a user in OWA, can execute attacker-controlled script in the user's session, allowing the attacker to read or send mail as that user.
-
-Via CISA KEV, by Microsoft, 2026-12-07.
-
-https://www.cve.org/CVERecord?id=CVE-2026-145693</description>
-      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>CVE-2026-59972: unzipper: Zip Slip Arbitrary File Write via Sibling-Prefix Path Validation Bypass</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-59972-unzipper-zip-slip-arbitrary-file-write-via-si.html</link>
-      <guid isPermaLink="false">pick/cve-2026-59972-unzipper-zip-slip-arbitrary-file-write-via-si</guid>
-      <pubDate>Tue, 08 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>A path traversal vulnerability exists in `unzipper` (latest version 0.12.3) that allows ZIP archive entries to be written outside the intended extraction directory. Although CVE-2018-1002203 addressed classic `../../` traversal attacks, the current protection relies on a string-prefix check that does not enforce directory boundaries. An attacker can craft archive entries that escape into sibling…
-
-Via GitHub Advisories, by GitHub Advisory, 2026-12-07. Credit: GitHub Advisory Database (CC BY 4.0).
-
-https://github.com/advisories/GHSA-2756-j7rr-9464</description>
       <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
     </item>
   </channel>
