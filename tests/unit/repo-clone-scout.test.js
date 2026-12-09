@@ -50,10 +50,41 @@ test('reportMarkdown lists fork count and fingerprints', () => {
 	assert.match(md, /url-review-core/);
 });
 
-test('parseArgs reads dry-run and date', () => {
-	const o = scout.parseArgs(['node', 'x', '--dry-run', '--date', '2026-12-01']);
+test('parseArgs reads dry-run, date, and alert', () => {
+	const o = scout.parseArgs(['node', 'x', '--dry-run', '--date', '2026-12-01', '--alert']);
 	assert.equal(o.dryRun, true);
 	assert.equal(o.date, '2026-12-01');
+	assert.equal(o.alert, true);
+});
+
+test('alertCandidates ignores bare forks; fires on canary and high fingerprint', () => {
+	const forkOnly = {
+		score: 55,
+		reasons: ['fork'],
+		details: ['Listed as fork'],
+		repo: { full_name: 'Maiiiry/kaanmuar.github.io', html_url: 'https://github.com/Maiiiry/kaanmuar.github.io' },
+	};
+	const canary = {
+		score: 35,
+		reasons: ['fingerprint'],
+		details: ['blindar-canary → NOTICE'],
+		repo: { full_name: 'evil/copy', html_url: 'https://github.com/evil/copy' },
+	};
+	const product = {
+		score: 80,
+		reasons: ['fingerprint'],
+		details: ['product-url-review → functions/url-review-core.js'],
+		repo: { full_name: 'evil/engine', html_url: 'https://github.com/evil/engine' },
+	};
+	const alerts = scout.alertCandidates({
+		ranked: [forkOnly, canary, product],
+		fingerprintHits: [
+			{ id: 'blindar-canary', repo: 'evil/copy', path: 'NOTICE' },
+			{ id: 'product-url-review', repo: 'evil/engine', path: 'functions/url-review-core.js' },
+		],
+	});
+	const names = alerts.map((a) => a.repo.full_name).sort();
+	assert.deepEqual(names, ['evil/copy', 'evil/engine']);
 });
 
 test('FINGERPRINTS stay high-precision product strings', () => {
