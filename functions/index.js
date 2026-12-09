@@ -18,6 +18,10 @@ const mailRetry = require('./mail-retry');
 initializeApp();
 // An optional field left undefined is dropped instead of failing the whole write, such as a finished review's report.
 getFirestore().settings({ ignoreUndefinedProperties: true });
+// Blindar C+ (#4922): optional remote scoring brain (Firestore review_engine/config or BLINDAR_BRAIN_JSON).
+require('./url-review-config')
+	.load(getFirestore())
+	.catch(() => null);
 
 // Keys and tokens are Secret Manager secrets, bound per function in ./secrets.
 // Plain settings such as SENDGRID_FROM are env vars in functions/.env.
@@ -5772,17 +5776,11 @@ async function rememberReview(kind, source) {
 			jarvisMailPush.runMessage(source || {}, note)
 	);
 }
-const REVIEW_ORIGINS = new Set([
-	'https://carlosandmunoz.com',
-	'https://www.carlosandmunoz.com',
-	'https://kaanmuar.github.io',
-	'http://127.0.0.1:8765',
-	'http://localhost:8765',
-]);
+const reviewOrigins = require('./url-review-origins');
+const REVIEW_ORIGINS = reviewOrigins.set();
 
 function reviewOrigin(req) {
-	const origin = String(req.get('origin') || '');
-	return REVIEW_ORIGINS.has(origin) ? origin : 'https://carlosandmunoz.com';
+	return reviewOrigins.pick(req);
 }
 
 function freeRunKey(email) {
@@ -10390,6 +10388,26 @@ async function runReviewWith(req, res, placeOf, stagingAuth) {
   if (!signedIn.ok) {
     res.status(signedIn.status).json({ error: signedIn.error, signIn: true, apiToken: !!signedIn.apiToken });
     return;
+  }
+  // Blindar C+ (#4923): optional Turnstile on full runs (off until BLINDAR_REVIEW_TURNSTILE=1 + client mint #4928).
+  if (process.env.BLINDAR_REVIEW_TURNSTILE === '1' && signedIn.via !== 'api-token') {
+    const body = req.body || {};
+    const mcpOk = urlReview.testKeyMatches(
+      req.get('x-qa-lab-mcp-key') || body.mcpKey,
+      process.env.QA_LAB_MCP_KEY
+    );
+    if (!mcpOk) {
+      const check = await formGuard.verifyTurnstile({
+        secret: process.env.TURNSTILE_SECRET_KEY,
+        token: body.turnstileToken,
+        ip: reviewClientIp(req),
+        action: 'review',
+      });
+      if (!check.ok) {
+        res.status(403).json({ error: 'turnstile', code: 'review-turnstile' });
+        return;
+      }
+    }
   }
   req.body = req.body || {};
   req.body.email = signedIn.email;

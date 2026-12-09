@@ -42,6 +42,7 @@ const contentGap = require('./url-review-content-gap');
 const seoLane = require('./url-review-seo');
 const { hostOf, blockedAnswer, botCheckSaid } = seoLane;
 const outcomes = require('./url-review-outcomes');
+const brain = require('./url-review-config');
 
 const BROWSER_READ_NOTE = english(say('warn.browserRead'));
 const UNTAGGED_READ_NOTE = english(say('warn.untaggedRead'));
@@ -92,8 +93,9 @@ const AI_BOTS = [
 ];
 
 const AREAS = ['SEO', 'GEO', 'Analytics', 'Security', 'Accessibility', 'Performance'];
-const AREA_WEIGHT = { SEO: 1, GEO: 1, Analytics: 0.8, Security: 1.2, Accessibility: 1, Performance: 1 };
-const SEVERITY_POINTS = { critical: 50, high: 30, medium: 15, low: 6, info: 0 };
+// Blindar C+ (#4922): live knobs — brain.live so Firestore/env brain.load() applies after require.
+const AREA_WEIGHT = brain.live((b) => b.areaWeight);
+const SEVERITY_POINTS = brain.live((b) => b.severityPoints);
 const LOW_RISK_CAP = 15;
 const SEVERITY_RANK = { critical: 5, high: 4, medium: 3, low: 2, info: 1 };
 const EFFORT_COST = { minutes: 1, hours: 1.25, days: 1.6 };

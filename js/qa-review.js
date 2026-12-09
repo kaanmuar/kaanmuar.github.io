@@ -166,6 +166,7 @@
 	let turnstileReady = null;
 	let softTurnstileId = null;
 	let softTurnstileMode = null;
+	let softTurnstileAction = null;
 	const COMPARE_KEY = 'qa-review-compare';
 	const fileUses = {};
 
@@ -188,7 +189,10 @@
 		return turnstileReady;
 	}
 
-	async function softTurnstileToken(visible) {
+	async function mintTurnstileToken(opts) {
+		const options = opts || {};
+		const action = options.action || 'soft-preview';
+		const visible = !!options.visible;
 		// Local API skips Siteverify; production needs a token when TURNSTILE_SECRET_KEY is bound.
 		if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return '';
 		const api = await loadTurnstile();
@@ -200,7 +204,7 @@
 		box.hidden = false;
 		box.setAttribute('aria-hidden', visible ? 'false' : 'true');
 		box.classList.toggle('is-visible', !!visible);
-		if (softTurnstileId != null && softTurnstileMode !== mode) {
+		if (softTurnstileId != null && (softTurnstileMode !== mode || softTurnstileAction !== action)) {
 			try {
 				api.remove(softTurnstileId);
 			} catch (error) {
@@ -209,6 +213,7 @@
 			softTurnstileId = null;
 		}
 		softTurnstileMode = mode;
+		softTurnstileAction = action;
 		return new Promise((resolve, reject) => {
 			let settled = false;
 			const finish = (token, error) => {
@@ -231,7 +236,7 @@
 			if (softTurnstileId == null) {
 				softTurnstileId = api.render(box, {
 					sitekey: TURNSTILE_SITEKEY,
-					action: 'soft-preview',
+					action: action,
 					appearance: mode,
 					size: visible ? 'normal' : 'flexible',
 					callback: (token) => {
@@ -250,11 +255,16 @@
 				} catch (error) {
 					softTurnstileId = null;
 					softTurnstileMode = null;
+					softTurnstileAction = null;
 					clearInterval(timer);
-					softTurnstileToken(visible).then(resolve, reject);
+					mintTurnstileToken({ action, visible }).then(resolve, reject);
 				}
 			}
 		});
+	}
+
+	function softTurnstileToken(visible) {
+		return mintTurnstileToken({ action: 'soft-preview', visible });
 	}
 
 	function endpoint() {
@@ -974,9 +984,7 @@
 
 	function softPreviewBody(url, runId, turnstileToken) {
 		const landing =
-			window.QaConsent && QaConsent.landing
-				? QaConsent.landing()
-				: { query: location.search || '', referrerHost: '' };
+			window.QaConsent && QaConsent.landing ? QaConsent.landing() : { query: location.search || '', referrerHost: '' };
 		// Preserve buy-click arm/agency even if consent landing stripped them (#4652).
 		try {
 			const kept = new URLSearchParams(String((landing && landing.query) || '').replace(/^\?/, ''));
@@ -1389,7 +1397,9 @@
 		if (!host || /\s/.test(host)) errors.push({ field: 'url', message: say('urlNeeded') });
 		if (!selectedFrameworks().length) errors.push({ field: 'frameworks', message: say('frameworksNeeded') });
 		if (window.QAReviewStagingIntake)
-			QAReviewStagingIntake.clientErrors(QAReviewStagingIntake.read(document), say).forEach((item) => errors.push(item));
+			QAReviewStagingIntake.clientErrors(QAReviewStagingIntake.read(document), say).forEach((item) =>
+				errors.push(item)
+			);
 		return errors.map((item) => Object.assign(item, { local: true }));
 	}
 
@@ -1960,12 +1970,7 @@
 	function applyLiveBrand(brand) {
 		const logo = dash.querySelector('.report-toolbar .logo');
 		if (logo) {
-			logo.src =
-				brand && brand.logoDataUrl
-					? brand.logoDataUrl
-					: brand && brand.logoUrl
-						? brand.logoUrl
-						: DEFAULT_MARK;
+			logo.src = brand && brand.logoDataUrl ? brand.logoDataUrl : brand && brand.logoUrl ? brand.logoUrl : DEFAULT_MARK;
 			logo.alt = brand && brand.companyName ? brand.companyName : '';
 			logo.onerror = () => {
 				if (logo.src !== DEFAULT_MARK) logo.src = DEFAULT_MARK;
@@ -1985,7 +1990,14 @@
 
 	function paintClientSeesToggle(brand) {
 		let row = document.getElementById('client-sees-toggle');
-		if (!(brand && brand.companyName && (current && (current.softPreview || (current.report && current.report.softPreview))))) {
+		if (
+			!(
+				brand &&
+				brand.companyName &&
+				current &&
+				(current.softPreview || (current.report && current.report.softPreview))
+			)
+		) {
 			if (row) row.hidden = true;
 			return;
 		}
@@ -1993,19 +2005,14 @@
 			row = document.createElement('label');
 			row.id = 'client-sees-toggle';
 			row.className = 'client-sees-toggle';
-			row.innerHTML =
-				'<input type="checkbox" id="client-sees-check"> <span>Your client sees this</span>';
+			row.innerHTML = '<input type="checkbox" id="client-sees-check"> <span>Your client sees this</span>';
 			const toolbar = dash.querySelector('.report-toolbar');
 			if (toolbar) toolbar.appendChild(row);
 			else return;
 			row.querySelector('input').addEventListener('change', (event) => {
 				dash.classList.toggle('client-sees', !!event.target.checked);
 				if (window.SiteAnalytics)
-					SiteAnalytics.trackEvent(
-						'buy_click_client_sees',
-						'URL Review',
-						event.target.checked ? 'on' : 'off'
-					);
+					SiteAnalytics.trackEvent('buy_click_client_sees', 'URL Review', event.target.checked ? 'on' : 'off');
 			});
 		}
 		row.hidden = false;
@@ -4405,8 +4412,7 @@
 				name: document.getElementById('name').value,
 			});
 			batch = started.batch;
-			if (bc.setLimits)
-				bc.setLimits({ batchMax: started.batchMax || batch.batchMax, agency: started.agency });
+			if (bc.setLimits) bc.setLimits({ batchMax: started.batchMax || batch.batchMax, agency: started.agency });
 		} catch (error) {
 			const body = error.body || {};
 			activeRun = '';
@@ -4534,19 +4540,17 @@
 				headers: { 'content-type': 'application/json' },
 				body: JSON.stringify({ runId: runId }),
 			}).catch(() => {});
-			const body = JSON.parse(reviewBody(null, row.url, runId));
-			body.frameworks = batch.frameworks && batch.frameworks.length ? batch.frameworks : body.frameworks;
-			body.tools = batch.tools && batch.tools.length ? batch.tools : body.tools;
-			if (batch.pages) body.pages = batch.pages;
-			if (batch.depth) body.depth = batch.depth;
-			if (body.reasonCode === 'compare') body.reasonCode = 'allowed';
+			const bulkReviewBody = async (opts) => {
+				const body = JSON.parse(await reviewPayload(null, row.url, runId, opts));
+				body.frameworks = batch.frameworks && batch.frameworks.length ? batch.frameworks : body.frameworks;
+				body.tools = batch.tools && batch.tools.length ? batch.tools : body.tools;
+				if (batch.pages) body.pages = batch.pages;
+				if (batch.depth) body.depth = batch.depth;
+				if (body.reasonCode === 'compare') body.reasonCode = 'allowed';
+				return JSON.stringify(body);
+			};
 			try {
-				const res = await fetch(runEndpoint() + '/review', {
-					method: 'POST',
-					credentials: 'include',
-					headers: { 'content-type': 'application/json' },
-					body: JSON.stringify(body),
-				});
+				const res = await requestReview(bulkReviewBody);
 				const payload = await readStream(res, row.url);
 				if (!payload || !payload.report) throw new Error(rc.word('fieldError', 'noReport'));
 				const stopped = payload.report.status === 'stopped';
@@ -4653,9 +4657,7 @@
 		try {
 			const batch = await batchPost('/account/batch/open', { id });
 			const reportIds = batch.doneIds || [];
-			const hosts =
-				batch.doneHosts ||
-				(batch.rows || []).filter((row) => row.state === 'done').map((row) => row.host);
+			const hosts = batch.doneHosts || (batch.rows || []).filter((row) => row.state === 'done').map((row) => row.host);
 			if (!reportIds.length) return;
 			const body = await batchPost('/account/agency/rollup', {
 				scope: 'batch',
@@ -4779,12 +4781,7 @@
 			body: JSON.stringify({ runId: row.runId }),
 		}).catch(() => {});
 		try {
-			const res = await fetch(runEndpoint() + '/review', {
-				method: 'POST',
-				credentials: 'include',
-				headers: { 'content-type': 'application/json' },
-				body: reviewBody(compare, row.url, row.runId),
-			});
+			const res = await requestReview((opts) => reviewPayload(compare, row.url, row.runId, opts));
 			const payload = await readStream(res, row.url);
 			if (!payload || !payload.report) throw new Error(rc.word('fieldError', 'noReport'));
 			payload.reasonCode = 'compare';
@@ -5081,7 +5078,9 @@
 	}
 
 	function paintFixFirst(ins, paid) {
-		const top = (ins.findings || []).filter((item) => item.rank && !findingMuted(item)).slice(0, slotRoot ? undefined : 10);
+		const top = (ins.findings || [])
+			.filter((item) => item.rank && !findingMuted(item))
+			.slice(0, slotRoot ? undefined : 10);
 		slot('fix-first').innerHTML = top.length
 			? '<p class="muted" data-note>' +
 				esc(rc.t('fixIntro')) +
@@ -5869,7 +5868,7 @@
 		if (Array.isArray(map.rows) && map.rows.length) {
 			return { rows: map.rows.slice(0, 20), total: map.queries || map.rows.length };
 		}
-		const byQuery = map.byQuery || ((ins.seo && ins.seo.cannibalMap && ins.seo.cannibalMap.byQuery) || null);
+		const byQuery = map.byQuery || (ins.seo && ins.seo.cannibalMap && ins.seo.cannibalMap.byQuery) || null;
 		if (!byQuery) return { rows: [], total: map.queries || 0 };
 		const keys = Object.keys(byQuery).slice(0, 20);
 		return {
@@ -5889,7 +5888,13 @@
 		const cannibal = cannibalMapRows(ins);
 		const rows = cannibal.rows;
 		const more = cannibal.total > rows.length ? cannibal.total - rows.length : 0;
-		const decayState = !decay ? 'unknown' : decay.verdict === 'pass' ? 'pass' : decay.verdict === 'fail' ? 'fail' : 'risk';
+		const decayState = !decay
+			? 'unknown'
+			: decay.verdict === 'pass'
+				? 'pass'
+				: decay.verdict === 'fail'
+					? 'fail'
+					: 'risk';
 		let cannibalBody = '';
 		if (rows.length) {
 			cannibalBody =
@@ -6716,8 +6721,7 @@
 			return;
 		}
 		if (showClientOnly) {
-			const sentOnly =
-				(payload && payload.clientOwnerNoticeSentAt) || (current && current.clientOwnerNoticeSentAt);
+			const sentOnly = (payload && payload.clientOwnerNoticeSentAt) || (current && current.clientOwnerNoticeSentAt);
 			box.innerHTML =
 				'<div class="targeted-owner-offer">' +
 				(sentOnly
@@ -8477,47 +8481,100 @@
 		};
 	}
 
-	function reviewBody(compare, url, runId) {
+	function reviewBody(compare, url, runId, turnstileToken) {
 		return JSON.stringify(
-			Object.assign(ReviewAuth.proof(), {
-				termsAccepted: true,
-				termsVersion: TERMS_VERSION,
-				name: document.getElementById('name').value,
-				email: document.getElementById('email').value,
-				reasonCode: compare ? 'compare' : reasonCode(),
-				reason: reasonBox.value,
-				clientName: document.getElementById('client-name').value,
-				clientEmail: document.getElementById('client-email').value,
-				clientUrl: document.getElementById('client-url').value,
-				redesignUrl: (document.getElementById('redesign-url') || { value: '' }).value,
-				releaseLabel: (document.getElementById('release-label') || { value: '' }).value,
-				url,
-				compareWith: compare ? compare.id : '',
-				frameworks: compare ? compare.frameworks : selectedFrameworks(),
-				tools: compare ? compare.tools : selectedTools(),
-				pages: compare ? compare.pages : selectedPages(),
-				depth: compare ? compare.depth : selectedDepth(),
-				pageLang: selectedPageLang(),
-				section: document.getElementById('stay-section').checked === true,
-				deviceId: deviceId(),
-				runId: runId,
-				openedAt: openedAt,
-				company: (document.getElementById('hp-note') || { value: '' }).value,
-				lang: document.documentElement.lang || 'en',
-				coupon: window.ReviewDeal ? ReviewDeal.code() : '',
-				followUp: document.getElementById('follow-up').checked === true,
-				unlisted: document.getElementById('no-publish').checked === true,
-				landing: window.QaConsent && QaConsent.landing ? QaConsent.landing() : null,
-				testKey: testKey(),
-			},
+			Object.assign(
+				ReviewAuth.proof(),
+				{
+					termsAccepted: true,
+					termsVersion: TERMS_VERSION,
+					name: document.getElementById('name').value,
+					email: document.getElementById('email').value,
+					reasonCode: compare ? 'compare' : reasonCode(),
+					reason: reasonBox.value,
+					clientName: document.getElementById('client-name').value,
+					clientEmail: document.getElementById('client-email').value,
+					clientUrl: document.getElementById('client-url').value,
+					redesignUrl: (document.getElementById('redesign-url') || { value: '' }).value,
+					releaseLabel: (document.getElementById('release-label') || { value: '' }).value,
+					url,
+					compareWith: compare ? compare.id : '',
+					frameworks: compare ? compare.frameworks : selectedFrameworks(),
+					tools: compare ? compare.tools : selectedTools(),
+					pages: compare ? compare.pages : selectedPages(),
+					depth: compare ? compare.depth : selectedDepth(),
+					pageLang: selectedPageLang(),
+					section: document.getElementById('stay-section').checked === true,
+					deviceId: deviceId(),
+					runId: runId,
+					openedAt: openedAt,
+					company: (document.getElementById('hp-note') || { value: '' }).value,
+					lang: document.documentElement.lang || 'en',
+					coupon: window.ReviewDeal ? ReviewDeal.code() : '',
+					followUp: document.getElementById('follow-up').checked === true,
+					unlisted: document.getElementById('no-publish').checked === true,
+					landing: window.QaConsent && QaConsent.landing ? QaConsent.landing() : null,
+					testKey: testKey(),
+					turnstileToken: turnstileToken || '',
+				},
 				stagingIntakeBody(),
 				{
 					targeted:
 						stagingIntakeBody().staging === true
 							? false
 							: (document.getElementById('cyber-sources') || { checked: true }).checked !== false,
-				})
+				}
+			)
 		);
+	}
+
+	async function reviewPayload(compare, url, runId, opts) {
+		const options = opts || {};
+		let token = '';
+		try {
+			token = await mintTurnstileToken({ action: 'review', visible: !!options.visibleTurnstile });
+		} catch (error) {
+			token = '';
+		}
+		return reviewBody(compare, url, runId, token);
+	}
+
+	function reviewTurnstileError(errBody) {
+		const error = new Error(rc.field(errBody.error) || rc.word('fieldError', 'reviewFailed'));
+		error.fields =
+			errBody.fields && errBody.fields.map((item) => Object.assign({}, item, { message: rc.field(item.message) }));
+		error.paymentRequired = !!errBody.paymentRequired;
+		error.body = errBody;
+		return error;
+	}
+
+	async function requestReview(bodyForOpts) {
+		let options = {};
+		let res = await fetch(runEndpoint() + '/review', {
+			method: 'POST',
+			credentials: 'include',
+			headers: { 'content-type': 'application/json' },
+			body: await bodyForOpts(options),
+		});
+		if (!res.ok) {
+			const errBody = await res.json().catch(() => ({}));
+			if (errBody.code === 'review-turnstile' && !options.visibleTurnstile) {
+				options = { visibleTurnstile: true };
+				res = await fetch(runEndpoint() + '/review', {
+					method: 'POST',
+					credentials: 'include',
+					headers: { 'content-type': 'application/json' },
+					body: await bodyForOpts(options),
+				});
+				if (!res.ok) {
+					const retryBody = await res.json().catch(() => ({}));
+					throw reviewTurnstileError(retryBody);
+				}
+			} else {
+				throw reviewTurnstileError(errBody);
+			}
+		}
+		return res;
 	}
 
 	async function readStream(res, host) {
@@ -8656,12 +8713,9 @@
 			body: JSON.stringify({ runId: runId }),
 		}).catch(() => {});
 		try {
-			const res = await fetch(runEndpoint() + '/review', {
-				method: 'POST',
-				credentials: 'include',
-				headers: { 'content-type': 'application/json' },
-				body: reviewBody(compare, compare ? compare.url : urlInput.value, runId),
-			});
+			const res = await requestReview((opts) =>
+				reviewPayload(compare, compare ? compare.url : urlInput.value, runId, opts)
+			);
 			stopBtn.disabled = false;
 			document.getElementById('compare-stop').disabled = false;
 			const payload = await readStream(res);
@@ -9026,12 +9080,7 @@
 			body: JSON.stringify({ runId: runId }),
 		}).catch(() => {});
 		try {
-			const res = await fetch(runEndpoint() + '/review', {
-				method: 'POST',
-				credentials: 'include',
-				headers: { 'content-type': 'application/json' },
-				body: reviewBody(null, rawUrl, runId),
-			});
+			const res = await requestReview((opts) => reviewPayload(null, rawUrl, runId, opts));
 			stopBtn.disabled = false;
 			const payload = await readStream(res);
 			if (!payload || !payload.report) throw new Error(rc.word('fieldError', 'noReport'));
@@ -9126,9 +9175,7 @@
 				method: 'POST',
 				credentials: 'include',
 				headers: { 'content-type': 'application/json' },
-				body: JSON.stringify(
-					Object.assign(window.ReviewAuth ? ReviewAuth.proof() : {}, { id: report.id, coupon })
-				),
+				body: JSON.stringify(Object.assign(window.ReviewAuth ? ReviewAuth.proof() : {}, { id: report.id, coupon })),
 			});
 			const body = await res.json();
 			if (res.ok && body.report && body.paid) {
@@ -9138,9 +9185,7 @@
 				}
 				render(body);
 				setStatus(
-					body.campaignClaimed
-						? 'Your free report is open — view, download, export and share.'
-						: 'Report ready.',
+					body.campaignClaimed ? 'Your free report is open — view, download, export and share.' : 'Report ready.',
 					false
 				);
 				return true;
@@ -9165,11 +9210,8 @@
 			host.setAttribute('translate', 'no');
 		}
 		if ((current.softPreview || report.softPreview) && host.id === 'unlock-offer') {
-			const brandName =
-				(current.branding && current.branding.companyName) || buyClickParams().agencyName || '';
-			const forLine = brandName
-				? 'Prepared for ' + esc(brandName) + '. '
-				: '';
+			const brandName = (current.branding && current.branding.companyName) || buyClickParams().agencyName || '';
+			const forLine = brandName ? 'Prepared for ' + esc(brandName) + '. ' : '';
 			const signedIn = !!(window.ReviewAuth && ReviewAuth.signedIn && ReviewAuth.signedIn());
 			host.innerHTML =
 				'<div class="offer-row">' +
@@ -11467,7 +11509,6 @@
 		/* ignore */
 	}
 
-
 	// Report an issue (#4877): structured packet for Jarvis / Cursor.
 	if (window.IssueReport) {
 		IssueReport.installQaLab({
@@ -11492,5 +11533,4 @@
 			},
 		});
 	}
-
 })();
