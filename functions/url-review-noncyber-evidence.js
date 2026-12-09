@@ -20,7 +20,7 @@ const LANES = {
 	},
 	seo: {
 		kind: 'seo',
-		keyPrefixes: ['seo-'],
+		keyPrefixes: ['seo-', 'geo-'],
 		deferred: 'SEO/GEO aggregate + hreflang (#4905, #4910, #4924, #4944)',
 	},
 	media: {

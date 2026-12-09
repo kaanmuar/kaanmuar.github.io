@@ -20,6 +20,7 @@ test('stub pick returns minimal shape and defers populated rows', () => {
 				{ key: 'an-privacy', verdict: 'fail', severity: 'high' },
 				{ key: 'forms-label', verdict: 'risk', severity: 'medium' },
 				{ key: 'seo-broken-links', verdict: 'fail', severity: 'medium' },
+				{ key: 'geo-llms', verdict: 'risk', severity: 'low' },
 				{ key: 'sec-kev', verdict: 'fail', severity: 'critical' },
 			],
 		},
@@ -32,7 +33,7 @@ test('stub pick returns minimal shape and defers populated rows', () => {
 	assert.match(privacy.deferred, /#4932/);
 
 	const seo = noncyber.pick(report, 'seo');
-	assert.equal(seo.reservedOpenCount, 1);
+	assert.equal(seo.reservedOpenCount, 2);
 	assert.equal(noncyber.pick(report, 'forms').reservedOpenCount, 1);
 	assert.equal(noncyber.pick(report, 'media').reservedOpenCount, 0);
 });
