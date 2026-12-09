@@ -94,6 +94,9 @@ const LABEL = {
 		headOrderScore: 'Order score {score}/100 · {inversions} out-of-order pairs in {total} elements',
 		carbonTitle: 'Page weight and carbon',
 		carbonLine: '{kb} kB · {rating} · {grams} g CO2e per view (estimate, not scored)',
+		privacyTitle: 'Privacy evidence',
+		formsTitle: 'Forms and layout evidence',
+		seoTitle: 'Search and AI-readiness evidence',
 		sev: { critical: 'critical', high: 'high', medium: 'medium', low: 'low', info: 'info' },
 	},
 	es: {
@@ -127,6 +130,9 @@ const LABEL = {
 		headOrderScore: 'Puntuación de orden {score}/100 · {inversions} pares desordenados en {total} elementos',
 		carbonTitle: 'Peso de página y carbono',
 		carbonLine: '{kb} kB · {rating} · {grams} g CO2e por visita (estimación, sin puntuar)',
+		privacyTitle: 'Evidencia de privacidad',
+		formsTitle: 'Evidencia de formularios y diseño',
+		seoTitle: 'Evidencia de búsqueda y IA',
 		sev: { critical: 'crítico', high: 'alto', medium: 'medio', low: 'bajo', info: 'informativo' },
 	},
 	pt: {
@@ -511,6 +517,115 @@ function perfBlock(data, lang) {
 	return out;
 }
 
+const NONCYBER_PDF_KINDS = ['privacy', 'forms', 'seo'];
+const NONCYBER_TITLE_KEY = {
+	privacy: 'privacyTitle',
+	forms: 'formsTitle',
+	seo: 'seoTitle',
+};
+
+function noncyberRow(lang, finding, audience) {
+	const executive = normalizeAudience(audience) === 'executive';
+	return {
+		key: finding.key,
+		title: findingLine(lang, finding, 'title'),
+		level: finding.severity || 'low',
+		evidence: findingLine(lang, finding, 'evidence'),
+		fix: findingLine(lang, finding, 'fix'),
+		executive,
+	};
+}
+
+function noncyberLaneRows(record, kind, lang, audience) {
+	const report = (record && record.report) || {};
+	const picked = noncyberEvidence.pick(report, kind);
+	if (!picked || picked.status !== 'filled' || !picked.findings.length) return [];
+	let list = sortBySeverity(picked.findings.map((finding) => noncyberRow(lang, finding, audience)));
+	const executive = normalizeAudience(audience) === 'executive';
+	if (executive) {
+		list = list
+			.slice(0, EXEC_MAX_ROWS)
+			.map((row) =>
+				Object.assign({}, row, {
+					evidence: shortenText(row.evidence, EXEC_EVIDENCE_MAX),
+					fix: shortenText(row.fix, EXEC_EVIDENCE_MAX),
+				})
+			);
+	}
+	return list;
+}
+
+function noncyberHasOpen(record) {
+	return NONCYBER_PDF_KINDS.some((kind) => noncyberLaneRows(record, kind, 'en', 'technical').length > 0);
+}
+
+function noncyberManifestLane(record, kind, lang, audience) {
+	const report = (record && record.report) || {};
+	const picked = noncyberEvidence.pick(report, kind);
+	if (!picked || picked.status === 'unknown') return null;
+	const section = {
+		kind: picked.kind,
+		status: picked.status,
+		reservedOpenCount: picked.reservedOpenCount || 0,
+		findings: [],
+	};
+	if (picked.deferred) section.deferred = picked.deferred;
+	if (picked.status === 'filled') {
+		section.findings = noncyberLaneRows(record, kind, lang, audience).map((row) => ({
+			key: row.key,
+			title: row.title,
+			severity: row.level,
+			detail: row.evidence,
+			fix: row.fix,
+		}));
+	}
+	return section;
+}
+
+function noncyberManifestLanes(record, lang, audience) {
+	const lanes = {};
+	for (const kind of noncyberEvidence.registeredKinds()) {
+		lanes[kind] = noncyberManifestLane(record, kind, lang, audience);
+	}
+	return lanes;
+}
+
+function noncyberBlock(record, lang, audience) {
+	const esc = customerMail.esc;
+	const head = (key) => '<th>' + esc(label(lang, key)) + '</th>';
+	let out = '';
+	for (const kind of NONCYBER_PDF_KINDS) {
+		const rows = noncyberLaneRows(record, kind, lang, audience);
+		if (!rows.length) continue;
+		const titleKey = NONCYBER_TITLE_KEY[kind];
+		out +=
+			'<h2>' +
+			esc(label(lang, titleKey)) +
+			'</h2><table><thead><tr>' +
+			head('colFinding') +
+			head('colLevel') +
+			head('colDetail') +
+			head('colFix') +
+			'</tr></thead><tbody>' +
+			rows
+				.map(
+					(row) =>
+						'<tr><td>' +
+						esc(row.title) +
+						'</td><td class="lvl">' +
+						esc(sevLabel(lang, row.level)) +
+						'</td><td>' +
+						esc(row.evidence) +
+						'</td><td>' +
+						esc(row.fix) +
+						'</td></tr>'
+				)
+				.join('') +
+			'</tbody></table>';
+	}
+	return out;
+}
+
 function paidReport(record) {
 	return !!record && record.paid === true && record.status !== 'stopped';
 }
@@ -520,8 +635,8 @@ function meta(record) {
 		return { ok: false, reason: 'This evidence PDF is only for a paid report.', rows: [] };
 	}
 	const list = rows(record, record.lang);
-	// A paid report with only open perf findings still gets the pack (#4926).
-	if (!list.length && !perf(record, record.lang, 'technical').rows.length) {
+	// A paid report with only open perf or non-cyber findings still gets the pack (#4926, #4951).
+	if (!list.length && !perf(record, record.lang, 'technical').rows.length && !noncyberHasOpen(record)) {
 		return { ok: false, reason: 'This report has no attack-source findings to list.', rows: [] };
 	}
 	return { ok: true, rows: list };
@@ -777,6 +892,7 @@ function page(record, options) {
 				tableRows +
 				'</tbody></table>') +
 		perfBlock(perfData, lang) +
+		noncyberBlock(record, lang, audience) +
 		nextActionsBlock(record, lang, audience) +
 		trustBlock(report, lang, audience) +
 		(executive ? '' : playbookBlock(list, lang)) +
@@ -891,7 +1007,7 @@ function manifest(record, opts) {
 					headOrderFix: perfData.headOrderFix,
 				}
 			: null,
-		lanes: noncyberEvidence.manifestLanes(report),
+		lanes: noncyberManifestLanes(record, lang, audience),
 		controls: controls.ok ? controls.pack : null,
 		integrity: {
 			htmlSha256,
@@ -919,6 +1035,8 @@ module.exports = {
 	PERF_KEYS: perfEvidence.PERF_KEYS,
 	NONCYBER_KINDS: noncyberEvidence.registeredKinds(),
 	perf,
+	noncyberHasOpen,
+	noncyberManifestLanes,
 	SOURCE_HINTS,
 	normalizeAudience,
 	rowsForAudience,
