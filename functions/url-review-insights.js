@@ -495,6 +495,49 @@ function bannerLine(consent) {
 		: say('an.banner.named', { name: consent.banner });
 }
 
+// Cookie banner first layer (#1127): Reject must be as easy as Accept, and non-essential purpose boxes start unticked.
+// Judged from the DOM snapshot the browser pass already read (consent.judge); no extra fetch.
+function bannerJudgeChecks(judge, consent, add) {
+	if (!judge || !consent || !consent.banner) return;
+	const banner = bannerLine(consent);
+	const choice = judge.issues.find((item) => item.kind !== 'pre-ticked');
+	if (choice) {
+		const hidden = choice.kind === 'hidden-reject';
+		add(
+			'Analytics',
+			hidden ? 'fail' : 'risk',
+			hidden ? 'high' : 'medium',
+			'an-banner-choice',
+			say('an-banner-choice.title'),
+			say('an-banner-choice.evidence', { banner, detail: choice.detail }),
+			say('an-banner-choice.fix'),
+			{ effort: 'hours', cases: ['AN-01', 'PR-03'] }
+		);
+	} else if (judge.acceptClicks === 1 && judge.rejectClicks === 1) {
+		add(
+			'Analytics',
+			'pass',
+			'info',
+			'an-banner-choice',
+			say('an-banner-choice.pass.title'),
+			say('an-banner-choice.pass.evidence', { banner }),
+			'',
+			{ cases: ['AN-01', 'PR-03'] }
+		);
+	}
+	if (judge.preTicked.length)
+		add(
+			'Analytics',
+			'fail',
+			'high',
+			'an-banner-prechecked',
+			say('an-banner-prechecked.title'),
+			say('an-banner-prechecked.evidence', { banner, n: judge.preTicked.length, names: some(judge.preTicked, 4) }),
+			say('an-banner-prechecked.fix'),
+			{ effort: 'minutes', cases: ['AN-01', 'PR-03'], count: judge.preTicked.length }
+		);
+}
+
 // Chat widgets and AI chatbots: consent, weight on the start page, and the launcher and open widget on a phone.
 function chatChecks(chat, consent, add) {
 	const rows = chat.found;
@@ -1246,6 +1289,7 @@ function browserChecks(b, add, ctx) {
 		}
 	}
 
+	bannerJudgeChecks(consent && consent.judge, consent, add);
 	if (b.chat && (b.chat.found || []).length) chatChecks(b.chat, consent, add);
 	if (b.watch && b.watch.before) watchChecks(b.watch, consent, add);
 
