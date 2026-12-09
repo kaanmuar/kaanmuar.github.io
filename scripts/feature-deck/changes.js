@@ -18,6 +18,21 @@
 // #4142 (in flight): lenient HTTP parser retry for bad CSP header line feeds — no visitor-facing deck line until live.
 const CHANGES = [
 	{
+		date: '2026-12-09',
+		items: [
+			{
+				face: 'login',
+				t: 'Loading state on your reviews',
+				d: 'When you open your account page, a spinner shows while saved reviews load, so accounts with a long history are not left staring at a blank panel.',
+			},
+			{
+				face: 'login',
+				t: 'Steady review cards',
+				d: 'Saved-review cards on your account page no longer tilt when you move the mouse over them.',
+			},
+		],
+	},
+	{
 		date: '2026-12-08',
 		items: [
 			{
