@@ -226,7 +226,9 @@ function posts(batch, root = ROOT, network = 'bluesky') {
 			const answer = captions[slug].answer && captions[captions[slug].answer];
 			const clip = socialClip.fromBatch(batch, slug, captions[slug], clips);
 			// Carousel / loop / story ride the batch Release with clips (#4643); feed stays on Pages.
-			const releaseBase = String(process.env.CLIP_BASE || '').replace(/\/$/, '');
+			// Default CLIP_BASE to the batch release so Instagram stories work when story/ is
+			// gitignored from Pages (404 on SITE) but uploaded as story-<slug>.jpg (#4959).
+			const releaseBase = String(process.env.CLIP_BASE || CLIPS + batch).replace(/\/$/, '');
 			const siteBase = SITE + '/media/social-posts/' + batch;
 			const slides = [];
 			for (let i = 1; i <= 10; i += 1) {
@@ -900,7 +902,6 @@ function instagram(env = process.env, story = false) {
        as for Threads, a refused publish is not retried as a plainer post. */
 		async post(args) {
 			const { url } = args;
-			await served(url);
 			const container = async (params) => {
 				const box = await call('POST', ig + '/media', params);
 				const video = ['REELS', 'VIDEO', 'CAROUSEL'].includes(params.media_type);
@@ -915,8 +916,14 @@ function instagram(env = process.env, story = false) {
 			let creation = '';
 			let uses = [];
 			const plainer = [];
-			if (story) creation = await container({ image_url: url, media_type: 'STORIES' });
-			else {
+			if (story) {
+				// Story JPGs often live on the batch Release (Pages 404s gitignored story/); resolve the
+				// signed release-assets URL so Meta is not blocked by github.com robots (#4959 / #2728).
+				const image = (await released({ url })) || { url };
+				await served(image.url);
+				creation = await container({ image_url: image.url, media_type: 'STORIES' });
+			} else {
+				await served(url);
 				const clip = args.clip && args.clip.lang === args.lang ? await released(args.clip) : null;
 				let refused = null;
 				for (const plan of compose.instagram(Object.assign({}, args, { clip }))) {
