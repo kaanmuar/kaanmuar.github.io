@@ -63,6 +63,8 @@
 	flex-direction: column;
 	justify-content: space-between;
 	padding: calc(var(--u) * 3) calc(var(--u) * 2) calc(var(--u) * 4) calc(var(--u) * 2);
+	border-radius: calc(var(--u) * 4);
+	background: linear-gradient(180deg, rgba(4, 10, 14, 0.62), rgba(4, 10, 14, 0.28));
 }
 .cl-ov-box .cl-k {
 	font-size: calc(var(--u) * 8.6);
@@ -261,6 +263,13 @@
 	font-size: calc(var(--u) * 9.2);
 	font-weight: 500;
 	color: #d9e3e5;
+	padding: calc(var(--u) * 1.5) calc(var(--u) * 3);
+	border-radius: calc(var(--u) * 3);
+	background: rgba(4, 10, 14, 0.55);
+	text-shadow: 0 1px calc(var(--u) * 2) rgba(0, 0, 0, 0.8);
+}
+.cl-ov-box .cl-big {
+	text-shadow: 0 0 calc(var(--u) * 6) rgba(2, 8, 12, 0.9), 0 1px calc(var(--u) * 2) rgba(0, 0, 0, 0.75);
 }
 .cl-hd .cl-hv {
 	display: block;

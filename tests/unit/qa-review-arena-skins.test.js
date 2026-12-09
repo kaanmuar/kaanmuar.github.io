@@ -47,7 +47,7 @@ test("arena keeps the session key and loads Set A/B assets on demand", () => {
 	assert.match(src, /global: 'ReviewPrism'/);
 	assert.match(src, /global: 'ReviewMonolith'/);
 	assert.match(src, /global: 'ReviewLattice'/);
-	assert.match(src, /\?v=20261208k/);
+	assert.match(src, /\?v=20261208l/);
 	assert.match(src, /rollSkinForRun/);
 });
 

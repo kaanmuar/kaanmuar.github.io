@@ -9,7 +9,7 @@
 	'use strict';
 
 	var CSS_HREF = 'css/qa-review-arena-situation.css';
-	var PLATE = 'assets/review-arena/v4-design/situation.jpg?v=20261208k';
+	var PLATE = 'assets/review-arena/v4-design/situation.jpg?v=20261208l';
 	var BUCKETS = [
 		{ id: 'dns', label: 'DNS', ids: ['fields', 'open', 'psi-ask', 'dns'] },
 		{ id: 'tls', label: 'TLS', ids: ['https'] },

@@ -9,7 +9,7 @@
 	'use strict';
 
 	var CSS_HREF = 'css/qa-review-arena-sigint.css';
-	var PLATE = 'assets/review-arena/v4-design/sigint.jpg?v=20261208k';
+	var PLATE = 'assets/review-arena/v4-design/sigint.jpg?v=20261208l';
 	var COLS = [
 		{ id: 'acquire', label: 'ACQUIRE', ids: ['fields', 'https', 'dns', 'open', 'psi-ask'] },
 		{ id: 'map', label: 'MAP', ids: ['robots', 'crawl', 'pages'] },

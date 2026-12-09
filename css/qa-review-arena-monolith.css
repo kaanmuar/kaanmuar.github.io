@@ -69,15 +69,18 @@
 	text-transform: uppercase;
 	color: #d8dde2;
 	letter-spacing: 0.08em;
+	text-shadow: 0 0 calc(var(--u) * 6) rgba(0, 0, 0, 0.9), 0 1px calc(var(--u) * 2) rgba(0, 0, 0, 0.8);
 }
 .mo-head {
 	flex-direction: column;
 	align-items: flex-end;
 	justify-content: flex-start;
 	gap: calc(var(--u) * 3.2);
-	padding-right: calc(var(--u) * 12);
+	padding: calc(var(--u) * 2) calc(var(--u) * 12) calc(var(--u) * 2) calc(var(--u) * 4);
 	font-size: calc(var(--u) * 8);
 	line-height: 1.15;
+	border-radius: calc(var(--u) * 4);
+	background: linear-gradient(270deg, rgba(4, 8, 12, 0.58), rgba(4, 8, 12, 0.12));
 }
 .mo-live {
 	display: flex;
@@ -115,8 +118,10 @@
 .mo-conf {
 	align-items: baseline;
 	gap: calc(var(--u) * 5);
-	padding: 0 calc(var(--u) * 2);
+	padding: calc(var(--u) * 1.5) calc(var(--u) * 3);
 	font-size: calc(var(--u) * 7);
+	border-radius: calc(var(--u) * 3);
+	background: rgba(4, 8, 12, 0.5);
 }
 .mo-conf-k {
 	opacity: 0.6;
@@ -137,6 +142,9 @@
 	font-size: calc(var(--u) * 7.2);
 	color: #cfd4d9;
 	white-space: pre;
+	padding: calc(var(--u) * 1.5) calc(var(--u) * 3);
+	border-radius: calc(var(--u) * 3);
+	background: rgba(4, 8, 12, 0.48);
 }
 .mo-foot.is-now {
 	animation: mo-foot 0.9s ease-out;
