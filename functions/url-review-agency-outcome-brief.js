@@ -236,6 +236,85 @@ function reportContextHtml(meta) {
 	return out;
 }
 
+function clientSummaryMarkdown(data, brand) {
+	const b = brand || {};
+	const company = b.companyName ? String(b.companyName).trim() : 'Agency outcome brief';
+	const host = String((data && data.host) || '').trim() || 'site';
+	const lines = [company + ' — ' + host, ''];
+	if (data && data.statement) {
+		lines.push(String(data.statement).trim());
+		lines.push('');
+	}
+	const scoreLine =
+		data && data.score == null
+			? 'Health: score pending'
+			: 'Health: overall ' + data.score + (data.grade ? ' (grade ' + data.grade + ')' : '');
+	lines.push(scoreLine);
+	if (data && data.fetchedAt) lines.push('Checked: ' + String(data.fetchedAt).slice(0, 10));
+	lines.push('');
+
+	const ctx = data && data.reportContext;
+	if (ctx && (ctx.ownerProofLabel || (ctx.probeChips && ctx.probeChips.length) || ctx.feedbackDemoteNote)) {
+		lines.push('Scope & verification');
+		if (ctx.ownerProofLabel) lines.push('- ' + ctx.ownerProofLabel);
+		(ctx.probeChips || []).forEach((chip) => lines.push('- ' + chip));
+		if (ctx.feedbackDemoteNote) {
+			lines.push('');
+			lines.push(ctx.feedbackDemoteNote);
+		}
+		lines.push('');
+	}
+
+	const sections = (data && data.sections) || {};
+	lines.push('Key findings', '');
+
+	const cannibal = sections.gscCannibal || {};
+	lines.push('Search Console cannibalization');
+	if (cannibal.status === 'ready' && cannibal.rows && cannibal.rows.length) {
+		cannibal.rows.forEach((row) => {
+			const rivals = row.rivals && row.rivals.length ? ', rivals ' + row.rivals.join(', ') : '';
+			lines.push('- Query "' + row.query + '": owner ' + row.owner + rivals);
+		});
+	} else if (cannibal.note) {
+		lines.push(cannibal.note);
+	}
+	lines.push('');
+
+	const gap = sections.indexNowGap || {};
+	lines.push('IndexNow content-gap deltas');
+	if (gap.status === 'locked' && gap.note) {
+		lines.push(gap.note);
+	} else {
+		if (gap.indexnow) {
+			lines.push(
+				gap.indexnow.ok
+					? 'IndexNow pinged ' + (Number(gap.indexnow.submitted) || 0) + ' URL(s).'
+					: 'IndexNow ping was not sent.'
+			);
+		}
+		if (gap.rows && gap.rows.length) {
+			gap.rows.forEach((row) => lines.push('- ' + row.path + ': ' + row.action));
+		} else if (gap.note) {
+			lines.push(gap.note);
+		}
+	}
+	lines.push('');
+
+	const passive = sections.passiveCyber || {};
+	lines.push('Passive security posture');
+	if (passive.items && passive.items.length) {
+		passive.items.forEach((item) => {
+			const tag = String(item.severity || item.verdict || 'finding').trim();
+			lines.push('- ' + tag + ': ' + String(item.title || '').trim());
+		});
+	} else if (passive.note) {
+		lines.push(passive.note);
+	}
+	lines.push('');
+
+	return lines.join('\n').trim();
+}
+
 function fixDiffSnippets(report) {
 	const findings = (report && report.insights && report.insights.findings) || [];
 	const hooks = { fixDiffEnqueue: { enabled: true, keys: fixDiffWire.DEFAULT_ENQUEUE_KEYS } };
@@ -426,6 +505,7 @@ function html(data, brand) {
 
 	const scoreLine =
 		data.score == null ? 'Score pending' : 'Overall ' + data.score + (data.grade ? ' · grade ' + data.grade : '');
+	const summaryText = clientSummaryMarkdown(data, b);
 
 	return (
 		'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
@@ -440,7 +520,7 @@ function html(data, brand) {
 		'.badge{font-size:10px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;border-radius:4px;padding:3px 7px;border:1px solid #c5cad6;color:#445}' +
 		'.badge-lock{background:#fff4e5;border-color:#e8c98e}.badge-proof{background:#eef7f2;border-color:#9fd4b8}.badge-ready{background:#eef2fb;border-color:#b8c5e8}' +
 		'.badge-clear{background:#f4f6f9;border-color:#d9dde6}.badge-scope{background:#f4f6fa;border-color:#c8d0df}' +
-		'.report-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.demote-note{margin:0 0 14px}.no-print{margin:0 0 18px}.no-print button{font:inherit;padding:8px 14px;cursor:pointer;border:1px solid #14213d;background:#fff;border-radius:6px}' +
+		'.report-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.demote-note{margin:0 0 14px}.no-print{margin:0 0 18px;display:flex;flex-wrap:wrap;gap:8px}.no-print button{font:inherit;padding:8px 14px;cursor:pointer;border:1px solid #14213d;background:#fff;border-radius:6px}.client-summary-src{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:pre-wrap;border:0}' +
 		'.lede{color:#333;margin:12px 0 18px}.facts{display:flex;flex-wrap:wrap;gap:20px;margin:0 0 16px}.facts b{display:block;font-size:18px}' +
 		'.blk{margin:0 0 22px;padding:14px 0 0;border-top:1px solid #d9dde6}table{border-collapse:collapse;width:100%;font-size:13px}' +
 		'th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #e6e9f0}th{font-size:11px;color:#555;text-transform:uppercase}' +
@@ -449,7 +529,9 @@ function html(data, brand) {
 		'.muted{color:#666;font-size:12px}.internal,.debug{display:none!important}footer{margin-top:28px;font-size:11px;color:#666}' +
 		'@media print{body{margin:0;max-width:none;color:#12181f}.no-print{display:none!important}a{color:inherit;text-decoration:none}' +
 		'.blk,.fix-snippet,header{break-inside:avoid}.badge,.fix-diff{-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{margin:14mm 12mm 18mm}}' +
-		'</style></head><body><div class="no-print"><button type="button" onclick="window.print()">Print or save as PDF</button></div><header>' +
+		'</style></head><body><div class="no-print"><button type="button" onclick="window.print()">Print or save as PDF</button><button type="button" id="agency-brief-copy">Copy client summary</button></div><textarea id="agency-client-summary" class="client-summary-src" readonly aria-hidden="true" tabindex="-1">' +
+		esc(summaryText) +
+		'</textarea><header>' +
 		logo +
 		'<div><div class="eyebrow">' +
 		eyebrow +
@@ -473,7 +555,7 @@ function html(data, brand) {
 		byline +
 		' · read-only executive snapshot · generated ' +
 		esc(data.generatedAt.slice(0, 19).replace('T', ' ')) +
-		' UTC</footer></body></html>'
+		' UTC</footer><script src="js/agency-outcome-brief-page.js?v=20261209-5051"></script></body></html>'
 	);
 }
 
@@ -514,4 +596,5 @@ module.exports = {
 	feedbackDemoteSummary,
 	reportContextMeta,
 	reportContextHtml,
+	clientSummaryMarkdown,
 };
