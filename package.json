@@ -41,10 +41,11 @@
     "format:md": "prettier --write \"**/*.{md,mdc,html}\"",
     "lab:lines": "node scripts/refresh-lab-lines.js",
     "vendor:three": "node scripts/vendor-three.js",
-    "ops:api-key-referrer-audit": "node scripts/api-key-referrer-audit.js"
+    "ops:api-key-referrer-audit": "node scripts/api-key-referrer-audit.js",
+    "blindar:seed-brain": "node scripts/blindar-seed-brain.js"
   },
   "author": "Carlos A. Muñoz",
-  "license": "ISC",
+  "license": "UNLICENSED",
   "devDependencies": {
     "@biomejs/biome": "^2.6.10",
     "@cucumber/cucumber": "^13.3.0",

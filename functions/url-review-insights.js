@@ -39,6 +39,7 @@ const confidence = require('./url-review-confidence');
 const consentProof = require('./qa-review-consent-proof');
 const contentGap = require('./url-review-content-gap');
 const outcomes = require('./url-review-outcomes');
+const brain = require('./url-review-config');
 
 const BROWSER_READ_NOTE = english(say('warn.browserRead'));
 const UNTAGGED_READ_NOTE = english(say('warn.untaggedRead'));
@@ -89,8 +90,9 @@ const AI_BOTS = [
 ];
 
 const AREAS = ['SEO', 'GEO', 'Analytics', 'Security', 'Accessibility', 'Performance'];
-const AREA_WEIGHT = { SEO: 1, GEO: 1, Analytics: 0.8, Security: 1.2, Accessibility: 1, Performance: 1 };
-const SEVERITY_POINTS = { critical: 50, high: 30, medium: 15, low: 6, info: 0 };
+// Blindar C+ (#4922): live knobs — brain.live so Firestore/env brain.load() applies after require.
+const AREA_WEIGHT = brain.live((b) => b.areaWeight);
+const SEVERITY_POINTS = brain.live((b) => b.severityPoints);
 const LOW_RISK_CAP = 15;
 const SEVERITY_RANK = { critical: 5, high: 4, medium: 3, low: 2, info: 1 };
 const EFFORT_COST = { minutes: 1, hours: 1.25, days: 1.6 };
@@ -1109,19 +1111,17 @@ function libraryChecks(ctx, add) {
 	const [verdict, severity] = LIB_SEVERITY[flawed[0].worst] || LIB_SEVERITY.medium;
 	const evidence = say('sec-libraries.evidence', {
 		rows: {
-			items: flawed
-				.slice(0, 4)
-				.map((row, index) =>
-					say('sec-libraries.row', {
-						name: row.name,
-						version: row.version,
-						where: where(row),
-						flaws: say('sec-libraries.flaws', { n: row.flaws }),
-						worst: worst(row),
-						ids: row.ids.length ? say('sec-libraries.ids', { list: { items: row.ids } }) : '',
-						summary: index === 0 && row.summary ? ' ' + row.summary.replace(/\.?$/, '.') : '',
-					})
-				),
+			items: flawed.slice(0, 4).map((row, index) =>
+				say('sec-libraries.row', {
+					name: row.name,
+					version: row.version,
+					where: where(row),
+					flaws: say('sec-libraries.flaws', { n: row.flaws }),
+					worst: worst(row),
+					ids: row.ids.length ? say('sec-libraries.ids', { list: { items: row.ids } }) : '',
+					summary: index === 0 && row.summary ? ' ' + row.summary.replace(/\.?$/, '.') : '',
+				})
+			),
 			sep: ' ',
 		},
 		more: flawed.length > 4 ? say('sec-libraries.more', { n: flawed.length - 4 }) : '',
@@ -1269,9 +1269,7 @@ function browserChecks(b, add, ctx) {
 			const locatorHint = group.selector
 				? ' matching ' + group.selector
 				: group.role || group.name
-					? ' matching role ' +
-						(group.role || 'node') +
-						(group.name ? ' named “' + group.name + '”' : '')
+					? ' matching role ' + (group.role || 'node') + (group.name ? ' named “' + group.name + '”' : '')
 					: '';
 			add(
 				'Accessibility',
@@ -1283,9 +1281,7 @@ function browserChecks(b, add, ctx) {
 					version: axe.version,
 					elements: say('a11y.elements', { n: group.count }),
 					pages: some(group.pages, 3),
-					example: examples.length
-						? say('a11y.example', { list: { items: examples.slice(0, 2), join: 'and' } })
-						: '',
+					example: examples.length ? say('a11y.example', { list: { items: examples.slice(0, 2), join: 'and' } }) : '',
 					impact: say('ax.impact.' + group.impact),
 					locator: locatorHint,
 				}),
@@ -3161,15 +3157,13 @@ function analyze(input) {
 			say('geo-crawlers.title', { n: answerBlocked.length }),
 			say('geo-crawlers.evidence', {
 				list: {
-					items: answerBlocked
-						.slice(0, 5)
-						.map((bot) =>
-							say('geo-crawlers.row', {
-								token: bot.token,
-								product: bot.product,
-								rule: bot.rule ? say('geo-crawlers.by', { rule: bot.rule }) : '',
-							})
-						),
+					items: answerBlocked.slice(0, 5).map((bot) =>
+						say('geo-crawlers.row', {
+							token: bot.token,
+							product: bot.product,
+							rule: bot.rule ? say('geo-crawlers.by', { rule: bot.rule }) : '',
+						})
+					),
 				},
 			}),
 			say('geo-crawlers.fix'),
@@ -3257,10 +3251,7 @@ function analyze(input) {
 	const geoAgentReports = geoAgent.findings({ extras, pages }, add);
 	const cite = extras.geoCitation;
 	if (cite && cite.ok && cite.citations && cite.citations.length) {
-		geoCitation.findings(
-			{ brandHost: cite.brandHost || host, topic: cite.topic, citations: cite.citations },
-			add
-		);
+		geoCitation.findings({ brandHost: cite.brandHost || host, topic: cite.topic, citations: cite.citations }, add);
 	}
 	const llmsReport = geoAgentReports.llms;
 	const homeSchema = (face.schema && face.schema.items) || [];
@@ -4896,8 +4887,7 @@ function analyze(input) {
 			gscInput.reviewedPaths && gscInput.reviewedPaths.length
 				? gscInput.reviewedPaths
 				: indexable.map((row) => row.path).filter(Boolean);
-		const gscPayload =
-			reviewedPaths.length ? Object.assign({}, gscInput, { reviewedPaths }) : gscInput;
+		const gscPayload = reviewedPaths.length ? Object.assign({}, gscInput, { reviewedPaths }) : gscInput;
 		gscOutcomes.findings(gscPayload, add);
 		cannibalMapReport = gscOutcomes.cannibalMap(gscPayload);
 	}
@@ -5212,7 +5202,10 @@ function analyze(input) {
 		analytics,
 		security,
 		trust: trustGrade.trustGrade(findings),
-		outcomes: outcomes.build({ findings: ordered, score: { overall, grade: grade(overall), areas, totals, severities } }),
+		outcomes: outcomes.build({
+			findings: ordered,
+			score: { overall, grade: grade(overall), areas, totals, severities },
+		}),
 		chat,
 		carbon,
 		headOrder: headReport,

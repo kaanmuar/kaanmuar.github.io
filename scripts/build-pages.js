@@ -25,6 +25,9 @@ const ROOT = path.join(__dirname, '..');
 const ROOT_FILES = [
 	'CNAME',
 	'robots.txt',
+	'LICENSE',
+	'NOTICE',
+	'AI_TRAINING_POLICY.md',
 	'favicon.ico',
 	'favicon.svg',
 	'apple-touch-icon.png',

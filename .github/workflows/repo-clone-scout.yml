@@ -1,0 +1,35 @@
+# Blindar #4903: weekly fork / mimic radar for our public repo.
+# Report-only. Does not edit the arsenal or file issues.
+name: repo-clone-scout
+on:
+  schedule:
+    - cron: '17 14 * * 1'
+  workflow_dispatch:
+concurrency:
+  group: repo-clone-scout
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  scout:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run clone scout
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          DATE=$(date -u +%F)
+          mkdir -p scripts/repo-clone-scout/reports
+          node scripts/repo-clone-scout.js --date "$DATE"
+          echo "::notice::Blindar clone scout finished for $DATE. Human gate: review report; ticket commercial clones on #4903."
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: repo-clone-scout-${{ github.run_id }}
+          path: scripts/repo-clone-scout/reports/
+          if-no-files-found: warn
