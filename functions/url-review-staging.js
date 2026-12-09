@@ -111,6 +111,11 @@ function run(lock, fn) {
 	return lock ? LOCK.run(lock, fn) : fn();
 }
 
+// One-shot fetches (production baseline) while a staging review is active (#5026).
+function withoutGuard(fn) {
+	return LOCK.exit(fn);
+}
+
 function current() {
 	return LOCK.getStore() || null;
 }
@@ -178,4 +183,5 @@ module.exports = {
 	jobLock,
 	readIntake,
 	capScope,
+	withoutGuard,
 };

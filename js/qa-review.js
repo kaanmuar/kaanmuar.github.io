@@ -603,6 +603,14 @@
 			'<p class="scope-note muted" id="staging-cyber-muted">' +
 			esc(copy.t('stagingCyberNote')) +
 			'</p>' +
+			'<label for="staging-baseline-url">' +
+			esc(copy.t('stagingBaselineLabel')) +
+			'</label>' +
+			'<input id="staging-baseline-url" name="baselineUrl" type="url" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://www.example.com/…" disabled>' +
+			'<p class="scope-note muted">' +
+			esc(copy.t('stagingBaselineNote')) +
+			'</p>' +
+			'<p class="field-error" id="baselineUrl-error" data-field="baselineUrl"></p>' +
 			'<p class="field-error" id="stagingAttest-error" data-field="stagingAttest"></p>' +
 			'<p class="field-error" id="stagingAuth-error" data-field="stagingAuth"></p>' +
 			'</div>';
@@ -1290,6 +1298,7 @@
 				releaseLabel: 'release-label',
 				stagingAttest: 'staging-attest',
 				stagingAuth: 'staging-auth',
+				baselineUrl: 'staging-baseline-url',
 			}[name] || name
 		);
 	}
@@ -1330,6 +1339,7 @@
 			'releaseLabel',
 			'stagingAttest',
 			'stagingAuth',
+			'baselineUrl',
 		].forEach(clearField);
 		(errors || []).forEach((item) => {
 			const error = document.getElementById(item.field + '-error');
@@ -1348,7 +1358,7 @@
 			}
 			if (item.field === 'reason') document.getElementById('reasons').classList.add('invalid');
 			if (item.field === 'frameworks') document.getElementById('fw-picker').classList.add('invalid');
-			if (item.field === 'stagingAttest' || item.field === 'stagingAuth') {
+			if (item.field === 'stagingAttest' || item.field === 'stagingAuth' || item.field === 'baselineUrl') {
 				const panel = document.getElementById('staging-panel');
 				if (panel) panel.classList.add('invalid');
 			}
@@ -1733,6 +1743,43 @@
 			modal.insertBefore(mark, toolbar ? toolbar.nextSibling : modal.firstChild);
 		}
 		mark.textContent = 'STAGING / PRE-PROD · ' + origin;
+	}
+
+	function paintStagingParity(report) {
+		const modal = dash && dash.querySelector('.dash-modal');
+		if (!modal) return;
+		let box = modal.querySelector('.staging-parity');
+		const parity = report && report.stagingParity;
+		if (!parity || !parity.baselineUrl) {
+			if (box) box.remove();
+			return;
+		}
+		if (!box) {
+			box = document.createElement('section');
+			box.className = 'staging-parity';
+			box.setAttribute('role', 'note');
+			box.style.cssText = 'margin:0 0 14px;padding:10px 12px;border:1px solid #5c5c5c;border-radius:8px;font-size:.92rem';
+			const mark = modal.querySelector('.staging-mark');
+			modal.insertBefore(box, mark ? mark.nextSibling : modal.querySelector('.report-toolbar'));
+		}
+		const rows = parity.regressions || [];
+		const title = rc.t(parity.ok ? 'stagingParityOk' : 'stagingParityDiff', { baseline: parity.baselineUrl });
+		const list =
+			rows.length === 0
+				? '<p class="muted">' + esc(rc.t('stagingParityNone')) + '</p>'
+				: '<ul>' +
+					rows
+						.map(
+							(item) =>
+								'<li><strong>' +
+								esc(item.kind) +
+								'</strong> ' +
+								esc(item.detail) +
+								'</li>'
+						)
+						.join('') +
+					'</ul>';
+		box.innerHTML = '<h3 style="margin:0 0 6px;font-size:.95rem">' + esc(title) + '</h3>' + list;
 	}
 
 	function paintAlarm(report, open) {
@@ -8194,6 +8241,7 @@
 		const state = report.status === 'stopped' ? 'Stopped' : 'Complete';
 		const paid = !!payload.paid || !!payload.shared;
 		paintStagingMark(report);
+		paintStagingParity(report);
 		paintVisuals(report, paid);
 		paintInsights(report, paid, fixed);
 		if (window.QAReviewPrediction) {

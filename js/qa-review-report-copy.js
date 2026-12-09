@@ -52,6 +52,11 @@
       stagingBasicUser: "Staging username", stagingBasicPass: "Staging password", stagingCfId: "Access client ID", stagingCfSecret: "Access client secret",
       stagingSecretNote: "Usernames, passwords, and tokens are used only for this run and are not saved with the review.",
       stagingCyberNote: "Attack and exploit source checks are toned down on staging hosts.",
+      stagingBaselineLabel: "Production baseline URL (optional)",
+      stagingBaselineNote: "When set, the first staging page is compared with this live URL for noindex, canonical, schema types, and HTTP status.",
+      stagingParityOk: "Staging matches production baseline ({baseline})",
+      stagingParityDiff: "Staging differs from production baseline ({baseline})",
+      stagingParityNone: "No head/meta regressions were flagged on this page.",
       tour: {
         back: "Back", close: "Close", next: "Next", finish: "Finish", step: "Step {n} of {m}.", progress: "Step progress", wait: "Available when this step finishes.",
         terms: ["The disclaimers", "Every control stays off until each box is checked. The disclaimers name the local, national, and international rules. One completed review, a stop, and a single showing of the report are part of that text."],
