@@ -43,6 +43,7 @@ const seoLane = require('./url-review-seo');
 const { hostOf, blockedAnswer, botCheckSaid } = seoLane;
 const outcomes = require('./url-review-outcomes');
 const brain = require('./url-review-config');
+const originsLane = require('./url-review-privacy-origins');
 
 const BROWSER_READ_NOTE = english(say('warn.browserRead'));
 const UNTAGGED_READ_NOTE = english(say('warn.untaggedRead'));
@@ -1251,6 +1252,8 @@ function browserChecks(b, add, ctx) {
 	}
 
 	bannerJudgeChecks(consent && consent.judge, consent, add);
+	// Passive third-party origins already seen on this visit (#4932 / #4927); no probe.
+	originsLane.findings(b.origins, add, { banner: bannerLine(consent) });
 	if (b.chat && (b.chat.found || []).length) chatChecks(b.chat, consent, add);
 	if (b.watch && b.watch.before) watchChecks(b.watch, consent, add);
 

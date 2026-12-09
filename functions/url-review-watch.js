@@ -56,6 +56,8 @@ const TARGETED_KEYS = [
 // The search, AI-answer and speed findings (#4906). seo-* and geo-* are whole families; perf takes only the findings a retest can
 // read back from the page: Core Web Vitals (the pf-cwv placeholder and the cwv.* wording keys), the head order and the carbon rating.
 const PERF_KEYS = ['pf-cwv', 'perf-head-order', 'perf-carbon', 'head-order', 'carbon'];
+// Outside hosts and their pre-choice cookies from the passive origins watch (#4932).
+const PRIVACY_KEYS = ['an-origins', 'an-origins-cookies'];
 // The form and layout smells (#4937): forms-label, forms-submit, forms-input-type (a whole family) and the one ux-overflow finding.
 const FORMS_KEYS = ['ux-overflow'];
 const KIND_TOOLS = {
@@ -74,6 +76,7 @@ const KIND_TOOLS = {
 	geo: ['curl'],
 	perf: ['Playwright'],
 	forms: ['Playwright'],
+	privacy: ['Playwright'],
 };
 
 function isOpen(finding) {
@@ -108,7 +111,19 @@ function kindOf(key) {
 	if (/^geo-/.test(k)) return 'geo';
 	if (/^cwv\./.test(k) || PERF_KEYS.indexOf(k) !== -1) return 'perf';
 	if (/^forms-/.test(k) || FORMS_KEYS.indexOf(k) !== -1) return 'forms';
+	if (PRIVACY_KEYS.indexOf(k) !== -1) return 'privacy';
 	return '';
+}
+
+function privacyData(browser, opened) {
+	const origins = (browser && browser.origins) || {};
+	const hosts = (origins.hosts || []).slice(0, MAX_ROWS).map((row) => ({
+		host: String(row.host || ''),
+		scripts: Number(row.scripts) || 0,
+		frames: Number(row.frames) || 0,
+		cookies: Number(row.cookies) || 0,
+	}));
+	return Object.assign({ keys: uniq(opened.map((f) => f.key)) }, hosts.length ? { hosts } : {});
 }
 
 function uniq(list, max) {
@@ -351,6 +366,7 @@ function build(findings, extras, ctx) {
 			);
 		else if (kind === 'targeted') data = targetedData(extras, opened, host, extras && extras.tls);
 		else if (kind === 'seo' || kind === 'geo' || kind === 'perf' || kind === 'forms') data = pageData(opened);
+		else if (kind === 'privacy') data = privacyData(opts.browser, opened);
 		else data = a11yData(opts.browser, opened);
 		const top = worst(opened);
 		cases.push(
@@ -378,6 +394,7 @@ function preview(watch) {
 	const size = (item) => {
 		const data = item.data || {};
 		if (item.kind === 'targeted') return (data.checks || item.keys || []).length;
+		if (item.kind === 'privacy') return (data.hosts || data.keys || []).length;
 		return (data.lists || data.hosts || data.rows || data.paths || data.targets || data.keys || []).length;
 	};
 	const casePreview = (item) => {
@@ -490,6 +507,7 @@ module.exports = {
 	kindOf,
 	KIND_TOOLS,
 	PERF_KEYS,
+	PRIVACY_KEYS,
 	FORMS_KEYS,
 	HEADER_KEYS,
 	TARGETED_KEYS,

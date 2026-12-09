@@ -209,13 +209,44 @@ test('search, AI-answer and speed finding keys map to seo, geo and perf (#4906)'
 		assert.equal(watchCases.kindOf(key), 'perf', key)
 	);
 	watchCases.PERF_KEYS.forEach((key) => assert.equal(watchCases.kindOf(key), 'perf', key));
+	watchCases.PRIVACY_KEYS.forEach((key) => assert.equal(watchCases.kindOf(key), 'privacy', key));
+	assert.equal(watchCases.kindOf('an-origins'), 'privacy');
+	assert.equal(watchCases.kindOf('an-origins-cookies'), 'privacy');
 	// Neighbours that look alike stay where they were.
-	['seoul', 'xseo-title', 'pf-lcp', 'perf-waterfall', 'sec-headers', '', null].forEach((key) =>
+	['seoul', 'xseo-title', 'pf-lcp', 'perf-waterfall', 'sec-headers', 'an-banner-choice', '', null].forEach((key) =>
 		assert.equal(watchCases.kindOf(key), '', String(key))
 	);
 	assert.equal(watchCases.kindOf('sec-seo-spam'), 'hacked');
 	assert.equal(watchCases.kindOf('pf-lcp'), '');
-	['seo', 'geo', 'perf', 'forms'].forEach((kind) => assert.ok(watchCases.KIND_TOOLS[kind].length, kind + ' has no tools'));
+	['seo', 'geo', 'perf', 'forms', 'privacy'].forEach((kind) =>
+		assert.ok(watchCases.KIND_TOOLS[kind].length, kind + ' has no tools')
+	);
+});
+
+test('privacy origins case carries hosts from the browser watch (#4932)', () => {
+	const built = watchCases.build(
+		[{ id: 'f1', key: 'an-origins', verdict: 'risk', severity: 'low' }],
+		EXTRAS,
+		Object.assign({}, CTX, {
+			browser: {
+				origins: {
+					count: 2,
+					hosts: [
+						{ host: 'cdn.example', scripts: 2, frames: 0, cookies: 0 },
+						{ host: 'ads.example', scripts: 0, frames: 1, cookies: 1 },
+					],
+				},
+			},
+		})
+	);
+	assert.ok(built);
+	const privacy = built.cases.find((item) => item.kind === 'privacy');
+	assert.ok(privacy);
+	assert.deepEqual(privacy.keys, ['an-origins']);
+	assert.deepEqual(
+		privacy.data.hosts.map((row) => row.host),
+		['cdn.example', 'ads.example']
+	);
 });
 
 test.describe('watch cases on the server', () => {
@@ -413,18 +444,32 @@ test.describe('the watch subsection on the page', () => {
 		});
 	});
 
-	test('seo, geo, perf and forms cases render with their own label and words in every language (#4906, #4937)', () => {
-		const built = report(watchCases.build([].concat(OPEN.seo, OPEN.geo, OPEN.perf, OPEN.forms), EXTRAS, CTX));
+	test('seo, geo, perf, forms and privacy cases render with their own label and words in every language (#4906, #4937, #4932)', () => {
+		const built = report(
+			watchCases.build(
+				[].concat(OPEN.seo, OPEN.geo, OPEN.perf, OPEN.forms, [
+					{ id: 'priv1', key: 'an-origins', verdict: 'risk', severity: 'low' },
+				]),
+				EXTRAS,
+				Object.assign({}, CTX, {
+					browser: {
+						origins: { count: 1, hosts: [{ host: 'tags.example', scripts: 1, frames: 0, cookies: 0 }] },
+					},
+				})
+			)
+		);
 		assert.deepEqual(
 			built.watch.cases.map((item) => item.kind),
-			['seo', 'geo', 'perf', 'forms']
+			['seo', 'geo', 'perf', 'forms', 'privacy']
 		);
 		Object.keys(watch.COPY).forEach((lang) => {
 			const book = watch.COPY[lang];
-			['seo', 'geo', 'perf', 'forms'].forEach((kind) => assert.ok(book.kind[kind], lang + ' has no label for ' + kind));
+			['seo', 'geo', 'perf', 'forms', 'privacy'].forEach((kind) =>
+				assert.ok(book.kind[kind], lang + ' has no label for ' + kind)
+			);
 			const markup = watch.html(built, { lang, paid: true });
-			assert.equal((markup.match(/class="case watch-case"/g) || []).length, 4, lang);
-			['seo', 'geo', 'perf', 'forms'].forEach((kind) => {
+			assert.equal((markup.match(/class="case watch-case"/g) || []).length, 5, lang);
+			['seo', 'geo', 'perf', 'forms', 'privacy'].forEach((kind) => {
 				assert.ok(markup.indexOf('data-kind="' + kind + '"') !== -1, lang + ' ' + kind);
 				assert.ok(markup.indexOf(book[kind][0].replace('{host}', HOST)) !== -1, lang + ' title of ' + kind);
 			});
@@ -432,6 +477,10 @@ test.describe('the watch subsection on the page', () => {
 		});
 		assert.ok(watch.html(built, { lang: 'en', paid: true }).indexOf('/about') !== -1, 'pages show to a paid report');
 		assert.ok(watch.html(built, { lang: 'en', paid: false }).indexOf('/about') === -1, 'and not to an unpaid one');
+		assert.ok(
+			watch.html(built, { lang: 'en', paid: true }).indexOf('tags.example') !== -1,
+			'privacy hosts show to a paid report'
+		);
 		// No scripts yet: the kinds add no files to the download.
 		assert.deepEqual(watch.files(built), []);
 	});
