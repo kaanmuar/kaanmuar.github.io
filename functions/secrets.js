@@ -49,6 +49,8 @@ const BY_FUNCTION = {
 	diagnoseReviewFailures: list(BROWSER),
 	rerunReviewFailures: list(MAIL, SCAN, GEMINI),
 	fileReviewFailureBugs: list(GITHUB),
+	// urlRunScout (#5044): canary probe + soft preview; GitHub for the alert issue.
+	urlRunScout: list(GITHUB, SCAN),
 	// legalWatch (#4004): the app token that files the issue under #4004 when a cited law page changed.
 	legalWatch: list(GITHUB),
 	// checkoutReconcile (#3837): PayPal capture compare against recent payment rows.
