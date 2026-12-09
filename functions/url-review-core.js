@@ -16,6 +16,7 @@ const { replaceBlocks } = require('./tag-blocks');
 const headOrder = require('./url-review-head-order');
 const linkText = require('./url-review-link-text');
 const focusOrder = require('./url-review-focus-order');
+const mediaLane = require('./url-review-media');
 const pageGraph = require('./url-review-page-graph');
 const cyberPassive = require('./url-review-cyber-passive');
 const secretScan = require('./url-review-secrets');
@@ -3127,6 +3128,7 @@ function inspect(html, headers, pageUrl) {
 		headOrder: headOrder.analyze(html),
 		linkText: linkText.analyze(html),
 		focusOrder: focusOrder.analyze(html),
+		media: mediaLane.analyze(html),
 		minhash: pageGraph.minhash(text),
 		socialLinks,
 		mailtos,
