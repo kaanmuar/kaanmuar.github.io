@@ -47,3 +47,30 @@ test('briefPagePath builds agency-outcome-brief share URL', () => {
 	const url = brief.briefPagePath('https://carlosandmunoz.com/agency-outcome-brief.html', 'abc123', 'tok.en');
 	assert.match(url, /agency-outcome-brief\.html\?share=abc123/);
 });
+
+test('html is print-ready and hides internal finding keys', () => {
+	const data = brief.payload({
+		host: 'shop.example.com',
+		ownerProof: { kind: 'site' },
+		extras: { gsc: { ok: true } },
+		insights: {
+			cannibalMap: GSC_MAP,
+			findings: [
+				{
+					key: 'sec-csp-bypass',
+					verdict: 'fail',
+					severity: 'high',
+					title: 'CSP bypass pattern',
+					fix: '--- a/.htaccess\n+++ b/.htaccess\n@@\n+Header set Content-Security-Policy "default-src self"',
+				},
+			],
+			score: { overall: 70, grade: 'C' },
+		},
+	});
+	const page = brief.html(data, { companyName: 'Acme' });
+	assert.match(page, /@media print/);
+	assert.match(page, /Print or save as PDF/);
+	assert.match(page, /class="fix-diff"/);
+	assert.match(page, /badge-proof/);
+	assert.doesNotMatch(page, /sec-csp-bypass/);
+});
