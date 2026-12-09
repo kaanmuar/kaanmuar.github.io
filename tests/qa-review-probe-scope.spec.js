@@ -2,7 +2,7 @@ const { test, expect } = require('./net-guard');
 const fs = require('fs');
 const sample = require('../assets/qa-review-sample.json');
 
-// #4823: a short scope note says passive checks need no proof and active probes (CORS, open redirect, AI chatbot) need ownership.
+// #4823 / #4820: scope note and chips show passive vs owner-proven active probes plus proof status when present.
 const TERMS = fs
 	.readFileSync(require('path').join(__dirname, '../js/qa-review.js'), 'utf8')
 	.match(/TERMS_VERSION = ['"]([^'"]+)['"]/)[1];
@@ -67,12 +67,27 @@ test.describe('Passive vs owner-proven active probes scope note (#4823)', () => 
 	test('a site-proven report with a CORS finding states the proof and the pentest disclaimer', async ({ page }) => {
 		await openReport(
 			page,
-			reportWith({ ownerProof: { kind: 'site', how: 'dns', host: 'example.org', checked: true } }, ['sec-cors'])
+			reportWith(
+				{
+					ownerProof: {
+						kind: 'site',
+						how: 'dns',
+						host: 'example.org',
+						checked: true,
+						at: '2026-06-01T12:00:00.000Z',
+					},
+				},
+				['sec-cors']
+			)
 		);
 		const note = page.locator('#probe-scope');
 		await expect(note).toBeVisible();
+		await expect(note.locator('.probe-scope-chips')).toContainText('Passive checks ran');
+		await expect(note.locator('.probe-scope-chips')).toContainText('Active probes ran');
 		await expect(note).toContainText('Passive checks read only public pages');
 		await expect(note).toContainText('site verified for example.org');
+		await expect(note.locator('.probe-scope-when')).toContainText('Proof status:');
+		await expect(note.locator('.probe-scope-when')).toContainText('site verified this run (DNS TXT)');
 		await expect(note).toContainText('not a penetration test');
 		await expect(note).not.toContainText(/artex|guarantee/i);
 	});
@@ -82,12 +97,16 @@ test.describe('Passive vs owner-proven active probes scope note (#4823)', () => 
 			page,
 			reportWith({ ownerProof: { kind: 'own', how: '', host: 'example.org', checked: false } }, ['talk-ai-leak'])
 		);
-		await expect(page.locator('#probe-scope')).toContainText('also need the site token');
+		const note = page.locator('#probe-scope');
+		await expect(note.locator('.probe-scope-chips')).toContainText('Active probes partial');
+		await expect(note).toContainText('also need the site token');
 	});
 
 	test('a chat the run could not talk to without proof says only passive checks ran', async ({ page }) => {
 		await openReport(page, reportWith({ chatTalk: { ran: false, status: 'needs-proof', turns: [], checks: [] } }));
-		await expect(page.locator('#probe-scope')).toContainText('only passive checks ran');
+		const note = page.locator('#probe-scope');
+		await expect(note.locator('.probe-scope-chips')).toContainText('Active probes skipped');
+		await expect(note).toContainText('only passive checks ran');
 	});
 
 	test('a report with no active probe finding and no proof gate shows no note', async ({ page }) => {
