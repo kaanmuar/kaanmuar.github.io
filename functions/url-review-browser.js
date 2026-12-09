@@ -16,6 +16,7 @@ const { ipBlocked } = require('./url-review-ip');
 const { legalLinks, LEGAL_ANY } = require('./url-review-legal');
 const chatTalk = require('./url-review-chat-talk');
 const har = require('./url-review-har');
+const captureBundle = require('./url-review-capture-bundle');
 const axtreeCdp = require('./url-review-axtree-cdp');
 const consentJudge = require('./url-review-consent-judge');
 const { registrable: siteOf } = require('./url-review-suffix');
@@ -2759,6 +2760,9 @@ async function browse(job, log, onStart) {
 
 		// Cold visit on a desktop width: no stored choice, nothing clicked.
 		let coldContext, rec, page, first, images, waterfall;
+		let captureRec = null;
+		let captureWaterfall = null;
+		let captureStorage = null;
 		const visit = async () => {
 			coldContext = await browser.createBrowserContext();
 			rec = recorder(true, true);
@@ -2916,6 +2920,14 @@ async function browse(job, log, onStart) {
 			});
 		}
 		if (job.probe) {
+			const probeCookies = await cookiesOf(coldContext, page, host);
+			await captureBundle.attachCaptureBundleToResult(result, {
+				page,
+				rec,
+				waterfall,
+				cookies: probeCookies,
+				allowZip: false,
+			});
 			result.timing = timing;
 			return result;
 		}
@@ -2926,6 +2938,14 @@ async function browse(job, log, onStart) {
 					first.docStatus +
 					' in plain Chrome, so this pass stops before axe-core and the phone.'
 			);
+			const refuseCookies = await cookiesOf(coldContext, page, host);
+			await captureBundle.attachCaptureBundleToResult(result, {
+				page,
+				rec,
+				waterfall,
+				cookies: refuseCookies,
+				allowZip: false,
+			});
 			result.timing = timing;
 			result.ms = Date.now() - started;
 			return result;
@@ -3167,6 +3187,13 @@ async function browse(job, log, onStart) {
 		result.console = { errors: rec.state.errorCount, samples: rec.state.errors.slice() };
 		result.failed = { count: rec.state.failedCount, samples: rec.state.failed.slice() };
 		result.mixed = { count: rec.state.mixed.length, samples: rec.state.mixed.slice() };
+		captureRec = rec;
+		captureWaterfall = waterfall;
+		try {
+			captureStorage = await captureBundle.storageFromPage(page, beforeCookies);
+		} catch (error) {
+			captureStorage = { cookies: beforeCookies, local: [], session: [] };
+		}
 		if (left() > 12000) {
 			say(
 				'Leaving ' +
@@ -3447,6 +3474,28 @@ async function browse(job, log, onStart) {
 		}
 		lap('extra');
 		say('Closing the browser.');
+		{
+			const raw = captureBundle.bundleFromBrowserStart({
+				start: result.start,
+				waterfall: captureWaterfall,
+				consoleRows: captureBundle.consoleRowsFromRecorder(captureRec),
+				storage: captureStorage,
+				shots: result.shots,
+			});
+			result.captureBundle = captureBundle.summarize(raw);
+			if (result.captureBundle.ok) {
+				try {
+					const zip = captureBundle.packCaptureBundleZip(raw);
+					if (zip.base64.length <= captureBundle.CAPTURE_ZIP_BASE64_MAX) result.captureBundleZip = zip;
+					else result.captureBundleZipSkipped = { reason: 'size', bytes: zip.bytes };
+				} catch (error) {
+					result.captureBundleZipSkipped = {
+						reason: 'zip_error',
+						message: String((error && error.message) || error).slice(0, 80),
+					};
+				}
+			}
+		}
 		result.timing = timing;
 		result.ms = Date.now() - started;
 		return result;

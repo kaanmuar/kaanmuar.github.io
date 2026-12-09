@@ -2104,6 +2104,7 @@ const EN = {
 	'media-wide.evidence':
 		'In the HTML as delivered, width is at least {px} px on: {list}. That can force sideways scrolling before styles cap it.',
 	'media-wide.fix': 'Use responsive CSS (max-width: 100%) or smaller intrinsic widths on images, video, and embeds.',
+	'media-bundle.shots': ' Viewport screenshots in the capture bundle: {list}.',
 	'pf-img.where': '{name} on {page}',
 	'pf-img-size.title_one': '{n} image is more than twice the size shown',
 	'pf-img-size.title_other': '{n} images are more than twice the size shown',

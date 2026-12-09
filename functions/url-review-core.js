@@ -7637,7 +7637,9 @@ async function reviewTarget(rawUrl, hooks) {
 			);
 		}
 	}
-	if (result.browser && result.browser.shots && JSON.stringify(result).length > 850000) delete result.browser.shots;
+	if (result.browser && result.browser.shots) {
+		if (result.browser.captureBundleZip || JSON.stringify(result).length > 850000) delete result.browser.shots;
+	}
 	return result;
 }
 

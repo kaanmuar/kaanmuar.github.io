@@ -1718,6 +1718,7 @@
         "Nell’HTML così come arriva, la larghezza è almeno {px} px su: {list}. Questo può forzare lo scroll laterale prima che gli stili lo limitino.",
       "media-wide.fix":
         "Usa CSS responsive (max-width: 100%) o larghezze intrinseche più piccole su immagini, video e incorporazioni.",
+      "media-bundle.shots": " Screenshot del viewport nel bundle di acquisizione: {list}.",
       "pf-img.where": "{name} su {page}",
       "pf-img-size.title_one": "{n} immagine è più del doppio della dimensione mostrata",
       "pf-img-size.title_other": "{n} immagini sono più del doppio della dimensione mostrata",

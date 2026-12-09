@@ -58,9 +58,11 @@ test('the account page shows a loading indicator while saved reviews load', asyn
 		}
 		return json(200, path === '/auth/providers' ? { providers: [{ id: 'email' }] } : { items: [] });
 	});
-	await page.goto('/qa-review-account.html');
 	const loading = page.locator('#file-loading');
-	await expect(loading).toBeVisible({ timeout: 10000 });
+	await Promise.all([
+		expect(loading).toBeVisible({ timeout: 10000 }),
+		page.goto('/qa-review-account.html'),
+	]);
 	await expect(loading).toContainText(/Loading your reviews/i);
 	await expect(page.locator('#file')).toHaveAttribute('aria-busy', 'true');
 	await expect(loading).toBeHidden({ timeout: 20000 });

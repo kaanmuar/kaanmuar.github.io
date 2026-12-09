@@ -23,4 +23,10 @@ if ! node -e 'require("masto"); require("@atproto/lex-password-session"); requir
 	npm install -s --no-save --prefix "$cache" "masto@$masto_v" "@atproto/lex-password-session@$atproto_v" "@atproto/lex-client@$lex_v"
 	export NODE_PATH="$cache/node_modules${NODE_PATH:+:$NODE_PATH}"
 fi
+if ! node -e 'require("fflate")' 2>/dev/null; then
+	fflate_v=$(node -p "require('./functions/package.json').dependencies.fflate")
+	echo "unit suite: installing fflate@$fflate_v into $cache (#4991)" >&2
+	npm install -s --no-save --prefix "$cache" "fflate@$fflate_v"
+	export NODE_PATH="$cache/node_modules${NODE_PATH:+:$NODE_PATH}"
+fi
 exec node --disable-warning=ExperimentalWarning --test "tests/unit/*.test.js"
