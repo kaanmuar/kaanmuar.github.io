@@ -78,6 +78,12 @@ const OPEN = {
 		finding('sec-feodo', 'fail'),
 		finding('sec-drop', 'fail'),
 	],
+	seo: [
+		finding('seo-title-missing', 'fail', { area: 'SEO', pages: ['/', '/about'] }),
+		finding('seo-sitemap', 'risk', { area: 'SEO' }),
+	],
+	geo: [finding('geo-crawlers', 'fail', { area: 'GEO' }), finding('geo-llms', 'risk', { area: 'GEO', pages: ['/llms.txt'] })],
+	perf: [finding('perf-head-order', 'risk', { area: 'Performance' }), finding('perf-carbon', 'risk', { area: 'Performance' })],
 };
 
 const EXTRAS = {
@@ -173,6 +179,24 @@ test('targeted finding keys map to the targeted kind', () => {
 	assert.equal(watchCases.kindOf('sec-threatlists'), 'lists');
 });
 
+test('search, AI-answer and speed finding keys map to seo, geo and perf (#4906)', () => {
+	['seo-title-missing', 'seo-sitemap', 'seo-broken-links', 'seo-title-length'].forEach((key) =>
+		assert.equal(watchCases.kindOf(key), 'seo', key)
+	);
+	['geo-llms', 'geo-crawlers', 'geo-js-only', 'geo-entity'].forEach((key) => assert.equal(watchCases.kindOf(key), 'geo', key));
+	['cwv.lcp', 'cwv.fix.inp', 'pf-cwv', 'perf-head-order', 'head-order', 'perf-carbon', 'carbon'].forEach((key) =>
+		assert.equal(watchCases.kindOf(key), 'perf', key)
+	);
+	watchCases.PERF_KEYS.forEach((key) => assert.equal(watchCases.kindOf(key), 'perf', key));
+	// Neighbours that look alike stay where they were.
+	['seoul', 'xseo-title', 'pf-lcp', 'perf-waterfall', 'sec-headers', '', null].forEach((key) =>
+		assert.equal(watchCases.kindOf(key), '', String(key))
+	);
+	assert.equal(watchCases.kindOf('sec-seo-spam'), 'hacked');
+	assert.equal(watchCases.kindOf('pf-lcp'), '');
+	['seo', 'geo', 'perf'].forEach((kind) => assert.ok(watchCases.KIND_TOOLS[kind].length, kind + ' has no tools'));
+});
+
 test.describe('watch cases on the server', () => {
 	test('nothing is written without an open finding', () => {
 		assert.equal(watchCases.build([], EXTRAS, CTX), null);
@@ -234,6 +258,27 @@ test.describe('watch cases on the server', () => {
 		assert.deepEqual(
 			built.cases.map((item) => item.id),
 			built.cases.map((item, index) => 'WT-' + String(index + 1).padStart(2, '0'))
+		);
+	});
+
+	test('seo, geo and perf cases keep the keys and pages their findings named (#4906)', () => {
+		const built = watchCases.build(ALL, EXTRAS, CTX);
+		const of = (kind) => built.cases.find((item) => item.kind === kind);
+		assert.deepEqual(of('seo').data, { keys: ['seo-title-missing', 'seo-sitemap'], paths: ['/', '/about'] });
+		assert.deepEqual(of('geo').data, { keys: ['geo-crawlers', 'geo-llms'], paths: ['/llms.txt'] });
+		assert.deepEqual(of('perf').data, { keys: ['perf-head-order', 'perf-carbon'] }, 'no page list when none was named');
+		assert.equal(of('seo').verdict, 'fail');
+		assert.equal(of('perf').verdict, 'risk');
+		// Passing findings of the same family open no case.
+		const passing = [finding('seo-title-missing', 'pass'), finding('geo-llms', 'pass'), finding('perf-carbon', 'pass')];
+		assert.equal(watchCases.build(passing, EXTRAS, CTX), null);
+		// The three kinds are counted in a frosted preview without their keys or pages.
+		const frosted = watchCases.preview(built);
+		assert.equal(frosted.cases.find((item) => item.kind === 'seo').count, 2);
+		assert.equal(frosted.cases.find((item) => item.kind === 'perf').count, 2);
+		const text = JSON.stringify(frosted);
+		['seo-title-missing', '/about', '/llms.txt', 'perf-carbon'].forEach((secret) =>
+			assert.ok(text.indexOf(secret) === -1, secret + ' leaked into the preview')
 		);
 	});
 
@@ -343,6 +388,29 @@ test.describe('the watch subsection on the page', () => {
 			);
 			assert.ok(markup.indexOf('id="watch-download"') !== -1);
 		});
+	});
+
+	test('seo, geo and perf cases render with their own label and words in every language (#4906)', () => {
+		const built = report(watchCases.build([].concat(OPEN.seo, OPEN.geo, OPEN.perf), EXTRAS, CTX));
+		assert.deepEqual(
+			built.watch.cases.map((item) => item.kind),
+			['seo', 'geo', 'perf']
+		);
+		Object.keys(watch.COPY).forEach((lang) => {
+			const book = watch.COPY[lang];
+			['seo', 'geo', 'perf'].forEach((kind) => assert.ok(book.kind[kind], lang + ' has no label for ' + kind));
+			const markup = watch.html(built, { lang, paid: true });
+			assert.equal((markup.match(/class="case watch-case"/g) || []).length, 3, lang);
+			['seo', 'geo', 'perf'].forEach((kind) => {
+				assert.ok(markup.indexOf('data-kind="' + kind + '"') !== -1, lang + ' ' + kind);
+				assert.ok(markup.indexOf(book[kind][0].replace('{host}', HOST)) !== -1, lang + ' title of ' + kind);
+			});
+			assert.doesNotMatch(markup, /\{host\}|\{n/, lang);
+		});
+		assert.ok(watch.html(built, { lang: 'en', paid: true }).indexOf('/about') !== -1, 'pages show to a paid report');
+		assert.ok(watch.html(built, { lang: 'en', paid: false }).indexOf('/about') === -1, 'and not to an unpaid one');
+		// No scripts yet: the kinds add no files to the download.
+		assert.deepEqual(watch.files(built), []);
 	});
 
 	test('counts read as words, one or many, in every language', () => {
