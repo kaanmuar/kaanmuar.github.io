@@ -1467,6 +1467,24 @@ const EN = {
 	'an-recording-reject.fix': 'Map the recorder to a consent category and block it when that category is refused.',
 	'an-recording-reject.pass.title': 'Session recording stops after Reject',
 	'an-recording-reject.pass.evidence': 'After pressing "{label}" and reloading, no session recorder sent data.',
+	'an-origins.title': 'The first visit loads from {n} outside hosts',
+	'an-origins.sites_one': '{n} site',
+	'an-origins.sites_other': '{n} sites',
+	'an-origins.evidence':
+		'The first visit loaded scripts or frames from {n} outside hosts run by {sites}: {list}. Each one learns the visitor\'s address and the page they are on.',
+	'an-origins.fix':
+		'List the outside hosts in the privacy notice, remove tags nobody uses any more, and hold the tracking ones until consent.',
+	'an-origins.pass.title': 'The first visit loads from few outside hosts',
+	'an-origins.pass.evidence_one': 'The first visit loaded from {n} outside host: {list}.',
+	'an-origins.pass.evidence_other': 'The first visit loaded from {n} outside hosts: {list}.',
+	'an-origins-cookies.title': '{n} outside hosts set cookies before the visitor chooses',
+	'an-origins-cookies.evidence':
+		'{banner}. Before any choice, these outside hosts set cookies: {list}. Cookies from outside hosts can follow a visitor from site to site.',
+	'an-origins-cookies.fix':
+		'Find the tag behind each host and hold it until consent, or remove it. Name the ones you keep in the cookie list.',
+	'an-origins-cookies.pass.title': 'Few outside hosts set cookies before a choice',
+	'an-origins-cookies.pass.evidence_one': '{banner}. Before any choice, {n} outside host set cookies.',
+	'an-origins-cookies.pass.evidence_other': '{banner}. Before any choice, {n} outside hosts set cookies.',
 	'legal.linked.text': '"{text}" on {path} leads to {href}.',
 	'legal.linked': 'A link on {path} leads to {href}.',
 	'legal.none': 'None of the {pages} analyzed links {what}',
