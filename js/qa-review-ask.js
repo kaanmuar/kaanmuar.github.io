@@ -84,7 +84,17 @@
       firstTitle: "Start here",
       firstLead: "Start with {ref}.",
       firstNext: "Next: {list}.",
-      firstNone: "Nothing in this report needs fixing first."
+      firstNone: "Nothing in this report needs fixing first.",
+      askSeo: "What is hurting my SEO?",
+      seoTitle: "Search check",
+      seoNone: "This report has no saved search check.",
+      seoClear: "No search (SEO) finding is open in this report.",
+      seoFound: "{n} search (SEO) findings are open in this report:",
+      askGeo: "Do AI crawlers see me?",
+      geoTitle: "AI crawlers",
+      geoNone: "This report has no saved AI-answer check.",
+      geoClear: "No AI-answer (GEO) finding is open in this report.",
+      geoFound: "{n} AI-answer (GEO) findings are open in this report:"
     },
     es: {
       open: "Preguntar al informe", title: "Respuestas solo de este informe", close: "Cerrar", send: "Preguntar",
@@ -161,7 +171,17 @@
       firstTitle: "Empieza aquí",
       firstLead: "Empieza por {ref}.",
       firstNext: "Después: {list}.",
-      firstNone: "Nada en este informe necesita arreglarse primero."
+      firstNone: "Nada en este informe necesita arreglarse primero.",
+      askSeo: "¿Qué perjudica mi SEO?",
+      seoTitle: "Comprobación de búsqueda",
+      seoNone: "Este informe no tiene una comprobación de búsqueda guardada.",
+      seoClear: "Ningún hallazgo de búsqueda (SEO) está abierto en este informe.",
+      seoFound: "{n} hallazgos de búsqueda (SEO) están abiertos en este informe:",
+      askGeo: "¿Me ven los rastreadores de IA?",
+      geoTitle: "Rastreadores de IA",
+      geoNone: "Este informe no tiene una comprobación guardada de respuestas de IA.",
+      geoClear: "Ningún hallazgo de respuestas de IA (GEO) está abierto en este informe.",
+      geoFound: "{n} hallazgos de respuestas de IA (GEO) están abiertos en este informe:"
     },
     pt: {
       open: "Perguntar ao relatório", title: "Respostas só deste relatório", close: "Fechar", send: "Perguntar",
@@ -238,7 +258,17 @@
       firstTitle: "Comece aqui",
       firstLead: "Comece por {ref}.",
       firstNext: "Depois: {list}.",
-      firstNone: "Nada neste relatório precisa ser corrigido primeiro."
+      firstNone: "Nada neste relatório precisa ser corrigido primeiro.",
+      askSeo: "O que prejudica meu SEO?",
+      seoTitle: "Verificação de busca",
+      seoNone: "Este relatório não tem uma verificação de busca salva.",
+      seoClear: "Nenhum achado de busca (SEO) está aberto neste relatório.",
+      seoFound: "{n} achados de busca (SEO) estão abertos neste relatório:",
+      askGeo: "Os rastreadores de IA me veem?",
+      geoTitle: "Rastreadores de IA",
+      geoNone: "Este relatório não tem uma verificação salva de respostas de IA.",
+      geoClear: "Nenhum achado de respostas de IA (GEO) está aberto neste relatório.",
+      geoFound: "{n} achados de respostas de IA (GEO) estão abertos neste relatório:"
     },
     de: {
       open: "Den Bericht fragen", title: "Antworten nur aus diesem Bericht", close: "Schließen", send: "Fragen",
@@ -315,7 +345,17 @@
       firstTitle: "Hier anfangen",
       firstLead: "Beginnen Sie mit {ref}.",
       firstNext: "Danach: {list}.",
-      firstNone: "Nichts in diesem Bericht muss zuerst behoben werden."
+      firstNone: "Nichts in diesem Bericht muss zuerst behoben werden.",
+      askSeo: "Was schadet meinem SEO?",
+      seoTitle: "Suchprüfung",
+      seoNone: "Dieser Bericht enthält keine gespeicherte Suchprüfung.",
+      seoClear: "In diesem Bericht ist kein Suchbefund (SEO) offen.",
+      seoFound: "In diesem Bericht sind {n} Suchbefunde (SEO) offen:",
+      askGeo: "Sehen KI-Crawler meine Seite?",
+      geoTitle: "KI-Crawler",
+      geoNone: "Dieser Bericht enthält keine gespeicherte Prüfung für KI-Antworten.",
+      geoClear: "In diesem Bericht ist kein Befund zu KI-Antworten (GEO) offen.",
+      geoFound: "In diesem Bericht sind {n} Befunde zu KI-Antworten (GEO) offen:"
     },
     fr: {
       open: "Interroger le rapport", title: "Réponses tirées de ce rapport uniquement", close: "Fermer", send: "Demander",
@@ -392,7 +432,17 @@
       firstTitle: "Commencez ici",
       firstLead: "Commencez par {ref}.",
       firstNext: "Ensuite : {list}.",
-      firstNone: "Rien dans ce rapport n’est à corriger en priorité."
+      firstNone: "Rien dans ce rapport n’est à corriger en priorité.",
+      askSeo: "Qu’est-ce qui nuit à mon SEO ?",
+      seoTitle: "Contrôle de recherche",
+      seoNone: "Ce rapport ne contient pas de contrôle de recherche enregistré.",
+      seoClear: "Aucun constat de recherche (SEO) n’est ouvert dans ce rapport.",
+      seoFound: "{n} constats de recherche (SEO) sont ouverts dans ce rapport :",
+      askGeo: "Les robots d’IA me voient-ils ?",
+      geoTitle: "Robots d’IA",
+      geoNone: "Ce rapport ne contient pas de contrôle enregistré des réponses d’IA.",
+      geoClear: "Aucun constat sur les réponses d’IA (GEO) n’est ouvert dans ce rapport.",
+      geoFound: "{n} constats sur les réponses d’IA (GEO) sont ouverts dans ce rapport :"
     },
     it: {
       open: "Chiedi al report", title: "Risposte solo da questo report", close: "Chiudi", send: "Chiedi",
@@ -469,7 +519,17 @@
       firstTitle: "Parti da qui",
       firstLead: "Parti da {ref}.",
       firstNext: "Poi: {list}.",
-      firstNone: "Niente in questo report richiede una correzione prioritaria."
+      firstNone: "Niente in questo report richiede una correzione prioritaria.",
+      askSeo: "Cosa danneggia la mia SEO?",
+      seoTitle: "Controllo di ricerca",
+      seoNone: "Questo report non ha un controllo di ricerca salvato.",
+      seoClear: "Nessun risultato di ricerca (SEO) è aperto in questo report.",
+      seoFound: "{n} risultati di ricerca (SEO) sono aperti in questo report:",
+      askGeo: "I crawler IA vedono il mio sito?",
+      geoTitle: "Crawler IA",
+      geoNone: "Questo report non ha un controllo salvato sulle risposte dell’IA.",
+      geoClear: "Nessun risultato sulle risposte dell’IA (GEO) è aperto in questo report.",
+      geoFound: "{n} risultati sulle risposte dell’IA (GEO) sono aperti in questo report:"
     }
   };
   const SEVERITY_RANK = { critical: 5, high: 4, medium: 3, low: 2, info: 1 };
@@ -499,6 +559,8 @@
   const INTENTS = [
     ["first", /\b(first|start\w*|begin\w*|primero|primeiro|empez\w*|comenz\w*|comec\w*|zuerst|anfangen|beginn\w*|d abord|commenc\w*|prima|inizi\w*|parti)\b/],
     ["listed", /\b(listed|lists?|blocklist\w*|blacklist\w*|blocked|delist\w*|lista\w*|listas|bloqueo|bloqueada|bloqueio|gelistet|sperrliste\w*|liste\w*|listee?s?|blocage)\b/],
+    ["geo", /\b(ai|llms?|gpt|chatgpt|gemini|perplexity|claude|geo|ia|ki|crawlers?|rastreador\w*|robots? d ia)\b/],
+    ["seo", /\b(seo|titles?|titulo\w*|titel|titre|titolo|descriptions?|descripcion|descricao|beschreibung|meta|sitemap\w*|hreflang|noindex|index\w*|canonical\w*|snippets?|search|google|busca\w*|busqueda|suche|recherche|ricerca|referencement)\b/],
     ["export", /\b(github|jira|issues?|tickets?|export\w*|esporta\w*)\b/],
     ["playwright", /\b(playwright|scripts?|specs?|tests?|testfall|prueba|teste)\b/],
     ["fix", /\b(fix\w*|repair|solve|stack|hosting|config\w*|arregl\w*|corrig\w*|soluc\w*|correc\w*|correz\w*|korrektur\w*|beheb\w*|repar\w*|risolv\w*)\b/],
@@ -535,7 +597,7 @@
   function intentOf(question) {
     const words = plain(question).replace(/github pages|github\.com/g, " ");
     const named = idsIn(question).length > 0;
-    const found = INTENTS.find(([name, pattern]) => !(named && (name === "first" || name === "listed")) && pattern.test(words));
+    const found = INTENTS.find(([name, pattern]) => !(named && (name === "first" || name === "listed" || name === "geo" || name === "seo")) && pattern.test(words));
     return found ? found[0] : "";
   }
 
@@ -610,6 +672,9 @@
     if (top) asks.push(fill(L.askExport, { id: top.id }));
     if (report && report.targeted && !report.preview) asks.push(L.askTargeted, L.askListed);
     if (top && report && report.targeted && !report.preview) asks.push(L.askFirst);
+    // Like the attack asks, these appear only when the report saved the matching check: a watch case of that kind and an open finding behind it.
+    if (!report.preview && watchHas(report, "seo") && openTopic(report, "seo").length) asks.push(L.askSeo);
+    if (!report.preview && watchHas(report, "geo") && openTopic(report, "geo").length) asks.push(L.askGeo);
     return asks;
   }
 
@@ -977,6 +1042,30 @@
     return { intent: "listed", title: L.listedTitle, parts };
   }
 
+  // Search (seo-*) and AI-answer (geo-*) findings, the same two families the watch kinds cover (#4906). Open ones only.
+  const TOPIC_KEY = { seo: /^seo-/, geo: /^geo-/ };
+
+  function watchHas(report, kind) {
+    return !!(report && report.watch && (report.watch.cases || []).some((item) => item && item.kind === kind));
+  }
+
+  function openTopic(report, topic) {
+    return openFindings(report).filter((row) => TOPIC_KEY[topic].test(row.key || "")).sort((a, b) => (a.rank || 99) - (b.rank || 99));
+  }
+
+  function explainTopic(L, report, topic, question) {
+    const title = L[topic + "Title"];
+    const seen = findings(report).filter((row) => TOPIC_KEY[topic].test(row.key || ""));
+    if (!seen.length) return { intent: topic, title, parts: [text(L[topic + "None"])] };
+    const open = openTopic(report, topic);
+    if (!open.length) return { intent: topic, title, parts: [text(L[topic + "Clear"])] };
+    const named = byWords(report, question, "finding");
+    const lead = (named && named.kind === "finding" && open.indexOf(named.item) !== -1 && named.item) || open[0];
+    const parts = [text(fill(L[topic + "Found"], { n: open.length })), list(open.slice(0, 6).map((row) => row.id + " · " + row.title))];
+    if (lead.fix) parts.push(text(fill(L.fix, { fix: lead.fix })));
+    return { intent: topic, title, parts, suggest: followUps(L, report, { kind: "finding", item: lead }), ref: lead.id };
+  }
+
   // What to do first: open attack-source findings of high severity lead, then the report's own ranking.
   function explainFirst(L, report) {
     const open = openFindings(report).slice().sort((a, b) => (a.rank || 99) - (b.rank || 99));
@@ -1000,6 +1089,11 @@
     if (intent === "targeted" && !idsIn(asked).length) {
       const out = explainTargeted(L, report);
       out.suggest = suggestions(report, opts.lang);
+      return out;
+    }
+    if ((intent === "seo" || intent === "geo") && !idsIn(asked).length) {
+      const out = explainTopic(L, report, intent, asked);
+      if (!out.suggest) out.suggest = suggestions(report, opts.lang);
       return out;
     }
     if (intent === "listed" || intent === "first") {

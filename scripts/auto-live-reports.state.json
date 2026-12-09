@@ -724,9 +724,5 @@
   "seo-title-missing",
   "sec-blocklist-0"
  ],
- "socialPending": {
-  "batch": "auto-2026-12-09",
-  "count": 9,
-  "at": "2026-12-09T00:07:58.138Z"
- }
+ "socialPending": null
 }

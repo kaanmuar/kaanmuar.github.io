@@ -1066,6 +1066,10 @@ const EN = {
 	'sec-securitytxt-quality.issue.canonicalMismatch':
 		'the Canonical line ("{detail}") does not match the address the file is served from',
 	'sec-securitytxt-quality.issue.wrongType': 'the file is served as {detail} instead of text/plain',
+	'sec-securitytxt-quality.issue.badEncryption': 'the Encryption line ("{detail}") is not a link to a key; use an https:, dns: or openpgp4fpr: address',
+	'sec-securitytxt-quality.issue.plainHttpLink': 'a link line uses unencrypted http ("{detail}")',
+	'sec-securitytxt-quality.issue.multipleLanguages': 'there are {detail} Preferred-Languages lines, and only one is allowed',
+	'sec-securitytxt-quality.issue.badLanguages': 'the Preferred-Languages line ("{detail}") is not a comma-separated list of language tags such as en, es',
 	'sec-securitytxt-quality.fix': 'Fix the lines above. The fix kit has a draft with Contact, Expires and Canonical.',
 
 	'sec-spf.missing.title': 'The domain receives mail but publishes no SPF record',
@@ -1501,6 +1505,14 @@ const EN = {
 	'an-firing.person.title': 'Whether tags fire before a choice needs a browser run',
 	'an-firing.person.evidence':
 		'A raw HTML analysis can see the tags but not the requests they send. The browser run records every hit before and after consent.',
+	'an-banner-choice.title': 'Reject is harder to find than Accept',
+	'an-banner-choice.evidence': '{banner}. Accept takes one click. Reject is {detail}.',
+	'an-banner-choice.fix': 'Give Reject the same weight as Accept: one click, on the first layer, at the same size and style.',
+	'an-banner-choice.pass.title': 'Reject is as easy as Accept',
+	'an-banner-choice.pass.evidence': '{banner}. Accept and Reject each take one click on the first layer.',
+	'an-banner-prechecked.title': 'Non-essential cookie boxes come pre-ticked',
+	'an-banner-prechecked.evidence': '{banner}. {n} non-essential purpose box(es) start checked: {names}.',
+	'an-banner-prechecked.fix': 'Leave every non-essential purpose box unticked until the visitor ticks it.',
 	'an-reject.title': 'Tracking continues after Reject',
 	'an-reject.cookies': 'new cookies {list}',
 	'an-reject.evidence': 'After pressing "{label}" and reloading, {seen} still appeared.',

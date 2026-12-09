@@ -309,6 +309,86 @@ Analizza il tuo sito: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-08/feed/02-u-chipax-com.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
+      <title>imactions.agency: 62. La lacuna: HSTS.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-09/02-u-imactions-agency-it.html</link>
+      <guid isPermaLink="false">auto-2026-12-09/02-u-imactions-agency-it</guid>
+      <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Revisione di sito</category>
+      <category>Requested</category>
+      <description>Ogni link interno aperto ha risposto, e i crawler di ricerca e delle risposte AI possono leggere la pagina iniziale. Ma HSTS non viene inviato.
+
+Conclusione: Invia Strict-Transport-Security con un max-age di almeno un anno, così i browser non tornano mai su http in chiaro.
+
+Un'analisi automatizzata delle pagine pubbliche il 9 dicembre 2026, richiesta tramite QA-lab URL Review. Un’analisi iniziale, non una decisione finale.
+Report: https://carlosandmunoz.com/qa-review.html?live=u-imactions-agency
+
+Analizza il tuo sito: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #Outage #Vulnerability #QA #HSTS #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/02-u-imactions-agency.jpg" length="231843" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/02-u-imactions-agency.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>immosuchmaschine.at: 65. La lacuna: Accesso dei crawler AI.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-09/03-u-immosuchmaschine-at-it.html</link>
+      <guid isPermaLink="false">auto-2026-12-09/03-u-immosuchmaschine-at-it</guid>
+      <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Revisione di sito</category>
+      <category>Requested</category>
+      <description>Ogni collegamento interno aperto ha risposto e la pagina iniziale si legge bene senza JavaScript. Ma 2 crawler di ricerca o di risposte AI sono bloccati.
+
+Porta avanti questo: Decidi bot per bot in robots.txt: consenti i motori di risposta da cui vuoi essere citato e blocca solo i crawler di training.
+
+Un'analisi automatizzata delle pagine pubbliche il 9 dicembre 2026, richiesta tramite QA-lab URL Review. Un’analisi iniziale, non una decisione finale.
+Rapporto completo: https://carlosandmunoz.com/qa-review.html?live=u-immosuchmaschine-at
+
+Analizza il tuo sito: https://carlosandmunoz.com/qa-review.html
+
+#GEO #DevOps #Outage #QA #AISearch #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/03-u-immosuchmaschine-at.jpg" length="248021" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/03-u-immosuchmaschine-at.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>impacto.com.pe: 44. Il divario: l'host della mappa del sito.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-09/04-u-impacto-com-pe-it.html</link>
+      <guid isPermaLink="false">auto-2026-12-09/04-u-impacto-com-pe-it</guid>
+      <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Revisione di sito</category>
+      <category>Requested</category>
+      <description>Ogni link interno aperto ha risposto, e i crawler di training dei modelli sono bloccati per scelta. Ma 1436 URL della mappa del sito puntano a un altro host o schema.
+
+Lezione: Servi sitemap.xml dallo stesso host delle pagine che elenca e nominalo in robots.txt.
+
+Un'analisi automatizzata delle pagine pubbliche il 9 dicembre 2026, richiesta tramite QA-lab URL Review. Un punto di partenza, non un verdetto.
+Consulta il report completo: https://carlosandmunoz.com/qa-review.html?live=u-impacto-com-pe
+
+Analizza il tuo sito: https://carlosandmunoz.com/qa-review.html
+
+#SEO #DevOps #Outage #QA #Sitemap #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/04-u-impacto-com-pe.jpg" length="241289" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/04-u-impacto-com-pe.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>Segnato 47 su 100. La lacuna: il redirect a https.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-09/09-u-importacionesclimatec-com-it.html</link>
+      <guid isPermaLink="false">auto-2026-12-09/09-u-importacionesclimatec-com-it</guid>
+      <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Revisione di sito</category>
+      <category>Requested</category>
+      <description>Ogni link interno aperto ha risposto, e i crawler di ricerca e delle risposte AI possono leggere la pagina iniziale. Ma l’http in chiaro serve il sito senza redirect.
+
+Lezione: Reindirizza ogni richiesta http a https con un solo 301 permanente, poi aggiungi HSTS.
+
+Un'analisi automatizzata delle pagine pubbliche il 9 dicembre 2026, richiesta tramite QA-lab URL Review. Una linea di base, non un verdetto.
+Rapporto completo: https://carlosandmunoz.com/qa-review.html?live=u-importacionesclimatec-com
+
+Analizza il tuo sito: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #Outage #Vulnerability #QA #HTTPS #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/09-u-importacionesclimatec-com.jpg" length="240845" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/09-u-importacionesclimatec-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
       <title>L’HTML della FAO è veloce. I visitatori aspettano comunque.</title>
       <link>https://carlosandmunoz.com/social/runs-100/37-fao-it.html</link>
       <guid isPermaLink="false">runs-100/37-fao-it</guid>
@@ -919,86 +999,6 @@ Analizza il tuo sito: https://carlosandmunoz.com/qa-review.html
 #WebSecurity #SRE #CyberSecurity #QA #HSTS #QAlab</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-29/feed/08-u-destapamosmahecha-com.jpg" length="234873" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-29/feed/08-u-destapamosmahecha-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Segnato 81 su 100. Il divario: l'host della mappa del sito.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-02/12-u-electricistas-24-horas-localo-site-it.html</link>
-      <guid isPermaLink="false">auto-2026-12-02/12-u-electricistas-24-horas-localo-site-it</guid>
-      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Revisione di sito</category>
-      <category>Requested</category>
-      <description>Ogni link interno aperto ha risposto, e i crawler di ricerca e delle risposte AI possono leggere la pagina iniziale. Ma 136 URL della mappa del sito puntano a un altro host o schema.
-
-Lezione: Servi sitemap.xml dallo stesso host delle pagine che elenca e nominalo in robots.txt.
-
-Un'analisi automatizzata delle pagine pubbliche il 1 dicembre 2026, richiesta tramite QA-lab URL Review. Un’analisi iniziale, non una decisione finale.
-Report: https://carlosandmunoz.com/qa-review.html?live=u-electricistas-24-horas-localo-site
-
-Analizza il tuo sito: https://carlosandmunoz.com/qa-review.html
-
-#SEO #AI #DevOps #QA #Sitemap #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-02/feed/12-u-electricistas-24-horas-localo-site.jpg" length="247092" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-02/feed/12-u-electricistas-24-horas-localo-site.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>essecimpianti.it: 68. La lacuna: i frame.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-03/10-u-essecimpianti-it-it.html</link>
-      <guid isPermaLink="false">auto-2026-12-03/10-u-essecimpianti-it-it</guid>
-      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Revisione di sito</category>
-      <category>Requested</category>
-      <description>Ogni link interno aperto ha risposto, e i crawler di ricerca e delle risposte AI possono leggere la pagina iniziale. Ma altri siti possono mettere la pagina in un frame.
-
-La lezione per ogni team: Invia frame-ancestors 'self' nella CSP, o X-Frame-Options: SAMEORIGIN, così altri siti non possono mettere le tue pagine in un frame.
-
-Un'analisi automatizzata delle pagine pubbliche il 3 dicembre 2026, richiesta tramite QA-lab URL Review. Una linea di base, non un verdetto.
-Il report completo: https://carlosandmunoz.com/qa-review.html?live=u-essecimpianti-it
-
-Analizza il tuo sito: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #DevOps #SoftwareTesting #QA #Clickjacking #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-03/feed/10-u-essecimpianti-it.jpg" length="236862" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-03/feed/10-u-essecimpianti-it.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>esselunga.it: 52. La lacuna: Accesso dei crawler AI.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-03/11-u-esselunga-it-it.html</link>
-      <guid isPermaLink="false">auto-2026-12-03/11-u-esselunga-it-it</guid>
-      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Revisione di sito</category>
-      <category>Requested</category>
-      <description>Ogni link interno aperto ha risposto, e i crawler di ricerca e delle risposte AI possono leggere la pagina iniziale. Ma alcune pagine sono chiuse ai crawler delle risposte dell'intelligenza artificiale.
-
-Conclusione: Decidi bot per bot in robots.txt: consenti i motori di risposta da cui vuoi essere citato e blocca solo i crawler di training.
-
-Un'analisi automatizzata delle pagine pubbliche il 3 dicembre 2026, richiesta tramite QA-lab URL Review. Un’analisi iniziale, non una decisione finale.
-Apri il report completo: https://carlosandmunoz.com/qa-review.html?live=u-esselunga-it
-
-Analizza il tuo sito: https://carlosandmunoz.com/qa-review.html
-
-#GEO #DevOps #SoftwareTesting #QA #AISearch #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-03/feed/11-u-esselunga-it.jpg" length="239978" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-03/feed/11-u-esselunga-it.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>fidelityunited.ae: 48. La lacuna: il testo alt.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-04/07-u-fidelityunited-ae-it.html</link>
-      <guid isPermaLink="false">auto-2026-12-04/07-u-fidelityunited-ae-it</guid>
-      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Revisione di sito</category>
-      <category>Requested</category>
-      <description>Ogni link interno aperto ha risposto, e i crawler di ricerca e delle risposte AI possono leggere la pagina iniziale. Ma 319 immagini non hanno l’attributo alt.
-
-Cosa cambiare: Descrivi nell’attributo alt cosa mostra ogni immagine e usa alt=&quot;&quot; su quelle solo decorative.
-
-Un'analisi automatizzata delle pagine pubbliche il 4 dicembre 2026, richiesta tramite QA-lab URL Review. Uno sguardo iniziale, non un giudizio.
-Apri il report completo: https://carlosandmunoz.com/qa-review.html?live=u-fidelityunited-ae
-
-Analizza il tuo sito: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #Programming #WebAssembly #QA #A11y #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-04/feed/07-u-fidelityunited-ae.jpg" length="232452" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-04/feed/07-u-fidelityunited-ae.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

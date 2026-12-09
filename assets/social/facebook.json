@@ -95,8 +95,9 @@
     "profile": "Facebook Page",
     "id": "1698779005201745",
     "at": "2026-12-08T23:30:46.950Z",
-    "result": "queued",
-    "checked": "2026-12-08T23:10:56.087Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1698779005201745",
+    "checked": "2026-12-09T01:17:14.825Z"
    }
   ],
   "auto-2026-10-22/08-u-avvillas-com-co": [
@@ -3474,6 +3475,96 @@
     "at": "2026-12-13T22:06:00.000Z",
     "result": "queued",
     "checked": "2026-12-08T16:11:18.936Z"
+   }
+  ],
+  "auto-2026-12-09/01-u-ilumel-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2291706641724336",
+    "at": "2026-12-10T22:03:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-09T01:17:23.731Z"
+   }
+  ],
+  "auto-2026-12-09/02-u-imactions-agency": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2214765522452629",
+    "at": "2026-12-09T22:58:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-09T01:17:33.260Z"
+   }
+  ],
+  "auto-2026-12-09/03-u-immosuchmaschine-at": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1075759202204433",
+    "at": "2026-12-09T22:58:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-09T01:17:42.815Z"
+   }
+  ],
+  "auto-2026-12-09/04-u-impacto-com-pe": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1697979602029255",
+    "at": "2026-12-09T17:24:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-09T01:17:52.452Z"
+   }
+  ],
+  "auto-2026-12-09/05-u-impactodental-pe": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1012355834754036",
+    "at": "2026-12-10T17:52:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-09T01:18:01.037Z"
+   }
+  ],
+  "auto-2026-12-09/06-u-impactpool-org": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2331347020777597",
+    "at": "2026-12-10T19:16:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-09T01:18:08.874Z"
+   }
+  ],
+  "auto-2026-12-09/07-u-implantesdenicaragua-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "3071345599863350",
+    "at": "2026-12-11T18:39:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-09T01:18:18.139Z"
+   }
+  ],
+  "auto-2026-12-09/08-u-implantesyortodoncia-com-uy": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2184039818893943",
+    "at": "2026-12-11T20:03:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-09T01:18:27.736Z"
+   }
+  ],
+  "auto-2026-12-09/09-u-importacionesclimatec-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1007594092421353",
+    "at": "2026-12-09T17:24:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-09T01:18:36.640Z"
    }
   ],
   "battle-vs-2026-11/01-vs-seo-scorecard": [

@@ -329,6 +329,86 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-08/feed/02-u-chipax-com.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
+      <title>imactions.agency: 62. The gap: HSTS.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-09/02-u-imactions-agency.html</link>
+      <guid isPermaLink="false">auto-2026-12-09/02-u-imactions-agency</guid>
+      <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.
+
+Takeaway: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
+
+One automated analysis of public pages on 9 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
+Report: https://carlosandmunoz.com/qa-review.html?live=u-imactions-agency
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #Outage #Vulnerability #QA #HSTS #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/02-u-imactions-agency.jpg" length="231843" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/02-u-imactions-agency.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>immosuchmaschine.at: 65. The gap: AI crawler access.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-09/03-u-immosuchmaschine-at.html</link>
+      <guid isPermaLink="false">auto-2026-12-09/03-u-immosuchmaschine-at</guid>
+      <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every internal link that was opened answered, and the start page reads well without JavaScript. But 2 AI answer or search crawlers are blocked.
+
+Carry this forward: Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training crawlers.
+
+One automated analysis of public pages on 9 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
+Full report: https://carlosandmunoz.com/qa-review.html?live=u-immosuchmaschine-at
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#GEO #DevOps #Outage #QA #AISearch #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/03-u-immosuchmaschine-at.jpg" length="248021" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/03-u-immosuchmaschine-at.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>impacto.com.pe: 44. The gap: the sitemap host.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-09/04-u-impacto-com-pe.html</link>
+      <guid isPermaLink="false">auto-2026-12-09/04-u-impacto-com-pe</guid>
+      <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every internal link that was opened answered, and model-training crawlers are blocked by choice. But 1436 sitemap URLs point at another host or scheme.
+
+Lesson: Serve sitemap.xml from the same host as the pages it lists, and name it in robots.txt.
+
+One automated analysis of public pages on 9 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.
+Read the complete report: https://carlosandmunoz.com/qa-review.html?live=u-impacto-com-pe
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#SEO #DevOps #Outage #QA #Sitemap #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/04-u-impacto-com-pe.jpg" length="241289" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/04-u-impacto-com-pe.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>Scored 47 of 100. The gap: the https redirect.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-09/09-u-importacionesclimatec-com.html</link>
+      <guid isPermaLink="false">auto-2026-12-09/09-u-importacionesclimatec-com</guid>
+      <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But plain http serves the site without redirecting.
+
+Lesson: Redirect every http request to https with one permanent 301, then add HSTS.
+
+One automated analysis of public pages on 9 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.
+Full report: https://carlosandmunoz.com/qa-review.html?live=u-importacionesclimatec-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #Outage #Vulnerability #QA #HTTPS #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/09-u-importacionesclimatec-com.jpg" length="240845" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/09-u-importacionesclimatec-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
       <title>Buyers ask about WCAG before you are ready.</title>
       <link>https://carlosandmunoz.com/social/problem-seeds-2026-12/05-seed-06-a11y-buyers.html</link>
       <guid isPermaLink="false">problem-seeds-2026-12/05-seed-06-a11y-buyers</guid>
@@ -894,63 +974,6 @@ Via Web Performance Calendar, by Den Odell, 2026-12-07.
 
 https://calendar.perfplanet.com/2026/tuppence-devtools-web-components/</description>
       <media:content url="https://calendar.perfplanet.com/wp-content/uploads/2026/12/den-scaled.png" medium="image"/>
-    </item>
-    <item>
-      <title>CVE-2026-115875: EverOS: Path traversal in the knowledge document upload via unvalidated filename</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-115875-everos-path-traversal-in-the-knowledge-docum.html</link>
-      <guid isPermaLink="false">pick/cve-2026-115875-everos-path-traversal-in-the-knowledge-docum</guid>
-      <pubDate>Tue, 08 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>**Action: upgrade to `everos` 1.2.1.** Every release except `1.1.4` is affected — see the table below for the exact ranges. ### Impact The knowledge document upload used the client-supplied filename to build the path where the original file is stored, without validating it. A filename containing `..` or an absolute path could therefore place the uploaded bytes outside the document directory —…
-
-Via GitHub Advisories, by GitHub Advisory, 2026-12-07. Credit: GitHub Advisory Database (CC BY 4.0).
-
-https://github.com/advisories/GHSA-grm3-hcqf-hm28</description>
-      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
-    </item>
-    <item>
-      <title>CVE-2026-140118: node-tar: Uncapped linkpath drives quadratic getDirs in async path reservation causing uncatchable OOM DoS</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-140118-node-tar-uncapped-linkpath-drives-quadratic-.html</link>
-      <guid isPermaLink="false">pick/cve-2026-140118-node-tar-uncapped-linkpath-drives-quadratic-</guid>
-      <pubDate>Tue, 08 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>## Summary `tar`'s asynchronous extract path (`tar.x`, `tar.extract`, `new Unpack()`) runs an uncapped, quadratic `PathReservations.getDirs()` over `entry.linkpath`. An attacker who supplies a tar archive with a deeply-nested link target (delivered via a GNU `'K'` long-linkpath meta entry, bounded only by `maxMetaEntrySize` = 1 MB) causes O(n^2) CPU work and unbounded transient memory on the…
-
-Via GitHub Advisories, by GitHub Advisory, 2026-12-07. Credit: GitHub Advisory Database (CC BY 4.0).
-
-https://github.com/advisories/GHSA-343g-5v7x-x325</description>
-      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
-    </item>
-    <item>
-      <title>CVE-2026-145693: Exchange Server — Microsoft Exchange Server Improper Neutralization of Input During Web Page Generation (Cross-site…</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-145693-exchange-server-microsoft-exchange-server-im.html</link>
-      <guid isPermaLink="false">pick/cve-2026-145693-exchange-server-microsoft-exchange-server-im</guid>
-      <pubDate>Tue, 08 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>Microsoft Exchange Server contains an improper neutralization of input during web page generation vulnerability in Outlook on the web. An unauthenticated attacker can send a specially crafted email that, when viewed by a user in OWA, can execute attacker-controlled script in the user's session, allowing the attacker to read or send mail as that user.
-
-Via CISA KEV, by Microsoft, 2026-12-07.
-
-https://www.cve.org/CVERecord?id=CVE-2026-145693</description>
-      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>CVE-2026-59972: unzipper: Zip Slip Arbitrary File Write via Sibling-Prefix Path Validation Bypass</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-59972-unzipper-zip-slip-arbitrary-file-write-via-si.html</link>
-      <guid isPermaLink="false">pick/cve-2026-59972-unzipper-zip-slip-arbitrary-file-write-via-si</guid>
-      <pubDate>Tue, 08 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>A path traversal vulnerability exists in `unzipper` (latest version 0.12.3) that allows ZIP archive entries to be written outside the intended extraction directory. Although CVE-2018-1002203 addressed classic `../../` traversal attacks, the current protection relies on a string-prefix check that does not enforce directory boundaries. An attacker can craft archive entries that escape into sibling…
-
-Via GitHub Advisories, by GitHub Advisory, 2026-12-07. Credit: GitHub Advisory Database (CC BY 4.0).
-
-https://github.com/advisories/GHSA-2756-j7rr-9464</description>
-      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
     </item>
   </channel>
 </rss>
