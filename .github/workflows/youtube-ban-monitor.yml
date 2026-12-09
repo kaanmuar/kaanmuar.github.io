@@ -69,4 +69,4 @@ jobs:
           fi
       - name: Commit monitor state
         if: ${{ steps.gate.outputs.skip != 'true' && inputs.dry_run != true }}
-        run: scripts/commit-social-ledgers.sh "YouTube ban monitor #5047"
+        run: scripts/commit-social-ledgers.sh 'YouTube ban monitor 5047'
