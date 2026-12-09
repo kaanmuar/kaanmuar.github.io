@@ -24,9 +24,27 @@
 }
 #run-panel.ra-cinema-on > h2,
 #run-panel.ra-cinema-on > #report-once,
-#run-panel.ra-cinema-on > .compare-run,
 #run-panel.ra-cinema-on > .log-next,
 #run-panel.ra-cinema-on > .rp-sky {
+	display: none !important;
+}
+/* Keep compare-back reachable — cinema used to hide .compare-run and strand compare mode. */
+#run-panel.ra-cinema-on > .compare-run {
+	display: flex !important;
+	position: absolute;
+	z-index: 6;
+	top: max(10px, env(safe-area-inset-top, 0px));
+	left: max(10px, env(safe-area-inset-left, 0px));
+	right: auto;
+	margin: 0;
+	padding: 6px 8px;
+	max-width: min(420px, calc(100% - 20px));
+	border-radius: 10px;
+	border: 1px solid rgba(94, 200, 212, 0.35);
+	background: rgba(5, 13, 17, 0.92);
+	box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+#run-panel.ra-cinema-on > .compare-run[hidden] {
 	display: none !important;
 }
 /* .ra mounts inside .rp — strip the progress chrome, keep the stage. */
@@ -61,9 +79,11 @@
 	gap: 22px;
 }
 @media (max-width: 900px) {
+	/* Keep the 16:9 design plate frame — auto aspect + cover cropped overlays off-screen. */
 	#run-panel.ra-cinema-on .ra {
-		aspect-ratio: auto;
-		min-height: 520px;
+		aspect-ratio: 16 / 9;
+		min-height: 0;
+		width: 100%;
 	}
 	.work:has(#run-panel.ra-cinema-on) .work-side {
 		grid-template-columns: minmax(0, 1fr);

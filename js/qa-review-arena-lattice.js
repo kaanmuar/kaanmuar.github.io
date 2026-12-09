@@ -4,7 +4,7 @@
 (function () {
 	'use strict';
 
-	const PLATE = 'assets/review-arena/v4-design/lattice.jpg';
+	const PLATE = 'assets/review-arena/v4-design/lattice.jpg?v=20261208k';
 	const GW = 1024;
 	const GH = 576;
 	const ACTS = [

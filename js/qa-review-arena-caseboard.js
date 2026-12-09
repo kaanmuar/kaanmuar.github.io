@@ -10,7 +10,7 @@
 	'use strict';
 
 	var CSS_HREF = 'css/qa-review-arena-caseboard.css';
-	var PLATE = 'assets/review-arena/v4-design/caseboard.jpg';
+	var PLATE = 'assets/review-arena/v4-design/caseboard.jpg?v=20261208k';
 	var DW = 1024;
 	var DH = 576;
 	var SVGNS = 'http://www.w3.org/2000/svg';

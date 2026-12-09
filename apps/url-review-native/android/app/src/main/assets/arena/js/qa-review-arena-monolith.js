@@ -7,7 +7,7 @@
 (function () {
 	'use strict';
 
-	const PLATE = 'assets/review-arena/v4-design/monolith.jpg';
+	const PLATE = 'assets/review-arena/v4-design/monolith.jpg?v=20261208k';
 	const GW = 1024;
 	const GH = 576;
 
@@ -291,11 +291,14 @@
 
 		function enter(rec, delay) {
 			rec.slab.style.setProperty('--i', delay || 0);
-			rec.slab.classList.add(rec.risk ? 'is-slide' : 'is-drop');
-			// Entry classes only drive the one-shot fall/slide; drop them when it ends so later status changes don't replay it.
-			rec.fall.addEventListener('animationend', (e) => {
-				if (e.target === rec.fall) rec.slab.classList.remove('is-slide', 'is-drop');
-			});
+			// Reduced motion: skip fall/slide classes (animationend never fires → stuck is-drop).
+			if (!reduced()) {
+				rec.slab.classList.add(rec.risk ? 'is-slide' : 'is-drop');
+				// Entry classes only drive the one-shot fall/slide; drop them when it ends so later status changes don't replay it.
+				rec.fall.addEventListener('animationend', (e) => {
+					if (e.target === rec.fall) rec.slab.classList.remove('is-slide', 'is-drop');
+				});
+			}
 			stack.appendChild(rec.slab);
 			R.slabs[rec.id] = rec;
 		}

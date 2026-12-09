@@ -13,14 +13,14 @@
 	const SKIN_KEY = 'qa-review-arena-skin';
 	const SKIN_FORCE_KEY = 'qa-review-arena-skin-force';
 	const BASE = 'assets/review-arena/v3/';
-	const VER = '?v=20261208j';
-	const CONSOLE_VER = '?v=20261208j';
-	const SIT_VER = '?v=20261208j';
-	const PRISM_VER = '?v=20261208j';
-	const SIGINT_VER = '?v=20261208j';
-	const CASE_VER = '?v=20261208j';
-	const MONO_VER = '?v=20261208j';
-	const LATTICE_VER = '?v=20261208j';
+	const VER = '?v=20261208k';
+	const CONSOLE_VER = '?v=20261208k';
+	const SIT_VER = '?v=20261208k';
+	const PRISM_VER = '?v=20261208k';
+	const SIGINT_VER = '?v=20261208k';
+	const CASE_VER = '?v=20261208k';
+	const MONO_VER = '?v=20261208k';
+	const LATTICE_VER = '?v=20261208k';
 	// Valid skins. board: which entity list / stages the skin plays on. loader: optional renderer library.
 	// cinema: full-bleed stage matching the design JPG frame (not the narrow log column).
 	const SKINS = {
@@ -618,9 +618,10 @@
 		const id = state.buildId;
 		const skin = state.skin;
 		dropConsole();
-		wrap.setAttribute('aria-hidden', 'true');
-		wrap.removeAttribute('role');
-		wrap.removeAttribute('aria-label');
+		// Interactive cinema skins (Monolith/Prism hit targets) must not live under aria-hidden.
+		wrap.removeAttribute('aria-hidden');
+		wrap.setAttribute('role', 'region');
+		wrap.setAttribute('aria-label', 'Live review arena');
 		wrap.textContent = '';
 		state.canvas = null;
 		state.ctx = null;
@@ -628,10 +629,12 @@
 		state.ents = buildEntities();
 		state.bays = {};
 		const panel = document.getElementById('run-panel');
+		const wantCinema = !!(SKINS[skin] && SKINS[skin].cinema);
 		if (panel) {
 			panel.classList.add('ra-console-on');
 			panel.classList.remove('ra-lab-on');
-			panel.classList.toggle('ra-cinema-on', !!(SKINS[skin] && SKINS[skin].cinema));
+			// Cinema only after the intended skin mounts — avoid stranding chrome if the lib falls back.
+			panel.classList.remove('ra-cinema-on');
 		}
 		const loader = SKINS[skin].loader || 'console';
 		// situation / prism fall back to the console when their library is missing.
@@ -640,6 +643,10 @@
 		});
 		lib.then(function (C) {
 			if (!C || id !== state.buildId || state.skin !== skin || state.run === 'idle') return;
+			const mountedSkin = C === window.ReviewConsole ? 'console' : skin;
+			if (panel) {
+				panel.classList.toggle('ra-cinema-on', wantCinema && mountedSkin !== 'console');
+			}
 			state.cons = C.mount(wrap, {
 				model: consoleModel,
 				hud: readHud,

@@ -743,7 +743,8 @@
 .mo-root.freeze .mo-cdot {
 	animation: none !important;
 }
-.mo-root.freeze .mo-slab {
+/* Grayscale the faces only — filter on .mo-slab flattens preserve-3d mid-drop. */
+.mo-root.freeze .mo-slab .mo-face {
 	filter: grayscale(0.55);
 }
 
