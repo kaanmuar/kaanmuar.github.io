@@ -40,6 +40,15 @@ function memoryDb() {
 	};
 }
 
+test('URL_REVIEW_FIX_DIFF_ENQUEUE is documented in functions/.env.example with prod default 1 (#4894)', () => {
+	const text = require('node:fs').readFileSync(
+		require('node:path').join(__dirname, '../../functions/.env.example'),
+		'utf8'
+	);
+	assert.match(text, /^URL_REVIEW_FIX_DIFF_ENQUEUE=1$/m);
+	assert.match(text, /url-review-ops-flags\.md/);
+});
+
 test('wireEligible is off without URL_REVIEW_FIX_DIFF_ENQUEUE and without hooks.enabled', () => {
 	assert.equal(wire.wireEligible({}, {}), false);
 	assert.equal(wire.wireEligible({ fixDiffEnqueue: { keys: ['geo-llms'] } }, {}), false);
