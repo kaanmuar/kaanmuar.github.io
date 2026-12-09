@@ -7926,10 +7926,14 @@
 	window.QAReviewSections = { paint: paintColumn, caseGroups, esc, scoreColor, gradeOf, fade: fadeText, endpoint };
 
 	// First value and paywall funnel events (#4693); each is sent once per report or session by ProductEvents.
+	function noteProductFirstValue(action) {
+		if (window.ProductEvents) ProductEvents.firstValueAction(action);
+	}
+
 	function noteProductEvents(payload, report) {
 		if (!window.ProductEvents || payload.sample) return;
 		const soft = !!(payload.softPreview || report.softPreview);
-		ProductEvents.firstValueAction(soft ? 'soft_preview' : 'report_viewed');
+		noteProductFirstValue(soft ? 'soft_preview' : 'report_viewed');
 		if (!payload.paid) {
 			ProductEvents.paywallViewed(
 				soft ? 'soft_preview' : report.preview ? 'frost_preview' : 'unpaid_report',
@@ -8993,8 +8997,6 @@
 				if (body.campaignClaimed) {
 					if (window.SiteAnalytics)
 						SiteAnalytics.trackEvent('blow_push_free_claim', 'URL Review', report.id || 'claim');
-					if (window.ProductEvents && ProductEvents.paywallViewed)
-						ProductEvents.paywallViewed('blow_push_free_claim', report.id);
 				}
 				render(body);
 				setStatus(
@@ -9960,6 +9962,7 @@
 	}
 	document.getElementById('download-json').addEventListener('click', () => {
 		spend('json', () => {
+			noteProductFirstValue('export');
 			const report = current.paid ? current.report : clipDeep(current.report);
 			const body = current.paid ? { attribution: fileBanner(), report: report } : { watermark: MARK, report: report };
 			download('url-review-' + current.report.id + '.json', JSON.stringify(body, null, 2), 'application/json');
@@ -9967,6 +9970,7 @@
 	});
 	document.getElementById('download-text').addEventListener('click', () => {
 		spend('text', () => {
+			noteProductFirstValue('export');
 			const report = current.report;
 			const clip = (text) => (current.paid ? String(text || '') : clipText(text));
 			const lines = [
@@ -10036,6 +10040,7 @@
 		if (!button || !current) return;
 		const net = button.getAttribute('data-net');
 		spend('share', () => {
+			noteProductFirstValue('share');
 			const url = document.getElementById('share-link').textContent || location.href;
 			if (window.SiteAnalytics) SiteAnalytics.trackEvent('qa_review_share', 'URL Review', net);
 			if (net === 'system' && navigator.share) {
@@ -10579,6 +10584,7 @@
 	}
 
 	function exportFile(report, layers, kind) {
+		noteProductFirstValue('export');
 		const rows = caseRows(report, layers);
 		const sign = signOf(report);
 		const id = report.id || 'report';
