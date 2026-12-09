@@ -214,6 +214,7 @@ test('search, AI-answer and speed finding keys map to seo, geo and perf (#4906)'
 		assert.equal(watchCases.kindOf(key), 'perf', key)
 	);
 	watchCases.PERF_KEYS.forEach((key) => assert.equal(watchCases.kindOf(key), 'perf', key));
+	watchCases.SEO_KEYS.forEach((key) => assert.equal(watchCases.kindOf(key), 'seo', key));
 	watchCases.PRIVACY_KEYS.forEach((key) => assert.equal(watchCases.kindOf(key), 'privacy', key));
 	assert.equal(watchCases.kindOf('an-origins'), 'privacy');
 	assert.equal(watchCases.kindOf('an-origins-cookies'), 'privacy');
@@ -497,12 +498,17 @@ test.describe('the watch subsection on the page', () => {
 			watch.html(built, { lang: 'en', paid: true }).indexOf('tags.example') !== -1,
 			'privacy hosts show to a paid report'
 		);
-		// Perf ships playwright/qa-lab-perf.spec.js; seo, geo, forms and privacy still add no other scripts (#4968).
+		// Perf and SEO ship Playwright specs; geo, forms and privacy still add no other scripts (#4968, #4994).
 		assert.deepEqual(
 			watch.files(built)
 				.map((file) => file.path)
 				.sort(),
-			['.github/workflows/qa-lab-watch.yml', 'README.md', 'playwright/qa-lab-perf.spec.js'].sort()
+			[
+				'.github/workflows/qa-lab-watch.yml',
+				'README.md',
+				'playwright/qa-lab-perf.spec.js',
+				'playwright/qa-lab-seo.spec.js',
+			].sort()
 		);
 	});
 
@@ -525,12 +531,17 @@ test('seo, geo, perf and media cases render with their own label and words in ev
 		});
 		assert.ok(watch.html(built, { lang: 'en', paid: true }).indexOf('/about') !== -1, 'pages show to a paid report');
 		assert.ok(watch.html(built, { lang: 'en', paid: false }).indexOf('/about') === -1, 'and not to an unpaid one');
-		// Perf ships playwright/qa-lab-perf.spec.js; seo, geo and media still add no other scripts (#4968).
+		// Perf and SEO ship Playwright specs; geo and media still add no other scripts (#4994).
 		assert.deepEqual(
 			watch.files(built)
 				.map((file) => file.path)
 				.sort(),
-			['.github/workflows/qa-lab-watch.yml', 'README.md', 'playwright/qa-lab-perf.spec.js'].sort()
+			[
+				'.github/workflows/qa-lab-watch.yml',
+				'README.md',
+				'playwright/qa-lab-perf.spec.js',
+				'playwright/qa-lab-seo.spec.js',
+			].sort()
 		);
 	});
 
@@ -668,6 +679,7 @@ test.describe('watch scripts', () => {
 			'pa11y/.pa11yci.json',
 			'pa11y/qa-lab-pa11y.js',
 			'playwright/qa-lab-watch.spec.js',
+			'playwright/qa-lab-seo.spec.js',
 			'playwright/qa-lab-perf.spec.js',
 			'regressions/qa-lab-fixed.spec.ts',
 			'.github/workflows/qa-lab-watch.yml',
@@ -739,6 +751,15 @@ test.describe('watch scripts', () => {
 		assert.ok(byPath.get('README.md').indexOf('playwright/qa-lab-perf.spec.js') !== -1);
 		const flow = loadYaml(byPath.get('.github/workflows/qa-lab-watch.yml'));
 		assert.ok(JSON.stringify(flow.jobs.browser).indexOf('qa-lab-perf.spec.js') !== -1);
+	});
+
+	test('the seo watch spec covers title and sitemap from pageData keys (#4994)', () => {
+		const seo = byPath.get('playwright/qa-lab-seo.spec.js');
+		assert.ok(seo.indexOf('title on ') !== -1);
+		assert.ok(seo.indexOf('sitemap line in robots.txt') !== -1);
+		assert.ok(byPath.get('README.md').indexOf('playwright/qa-lab-seo.spec.js') !== -1);
+		const flow = loadYaml(byPath.get('.github/workflows/qa-lab-watch.yml'));
+		assert.ok(JSON.stringify(flow.jobs.browser).indexOf('qa-lab-seo.spec.js') !== -1);
 	});
 
 	test('values a site could plant never reach a script', () => {

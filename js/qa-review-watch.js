@@ -169,7 +169,7 @@
 			targetedSourcesNote: 'Sources read at review: {list}',
 			seo: [
 				'Search basics on {host} stay in place',
-				'This review found search problems such as a missing title or description, a noindex tag or a broken sitemap. The case rechecks the pages and keys the review named and will fail the build if a problem returns. Its script is not in the download yet.',
+				'This review found search problems such as a missing title or description, a noindex tag or a broken sitemap. playwright/qa-lab-seo.spec.js rechecks the keys the review named in a browser and fails the build if one regresses.',
 			],
 			geo: [
 				'AI crawlers keep seeing {host}',
@@ -302,7 +302,7 @@
 			targetedSourcesNote: 'Gelesene Quellen: {list}',
 			seo: [
 				'Die Suchgrundlagen von {host} bleiben erhalten',
-				'Diese Prüfung hat Suchprobleme gefunden, etwa einen fehlenden Titel oder eine fehlende Beschreibung, ein noindex-Tag oder eine defekte Sitemap. Der Fall prüft die genannten Seiten und Schlüssel erneut und lässt den Build scheitern, sobald ein Problem zurückkehrt. Sein Skript ist noch nicht im Download enthalten.',
+				'Diese Prüfung hat Suchprobleme gefunden, etwa einen fehlenden Titel oder eine fehlende Beschreibung, ein noindex-Tag oder eine defekte Sitemap. playwright/qa-lab-seo.spec.js prüft die genannten Schlüssel erneut in einem Browser und lässt den Build scheitern, sobald einer schlechter wird.',
 			],
 			geo: [
 				'KI-Crawler sehen {host} weiterhin',
@@ -435,7 +435,7 @@
 			targetedSourcesNote: 'Fuentes leídas en la revisión: {list}',
 			seo: [
 				'Lo básico de búsqueda de {host} se mantiene',
-				'Esta revisión encontró problemas de búsqueda, como un título o una descripción ausentes, una etiqueta noindex o un sitemap roto. El caso vuelve a comprobar las páginas y claves señaladas y hará fallar el build si un problema regresa. Su script aún no está en la descarga.',
+				'Esta revisión encontró problemas de búsqueda, como un título o una descripción ausentes, una etiqueta noindex o un sitemap roto. playwright/qa-lab-seo.spec.js vuelve a comprobar las claves que nombró la revisión en un navegador y hace fallar el build si alguna empeora.',
 			],
 			geo: [
 				'Los rastreadores de IA siguen viendo {host}',
@@ -568,7 +568,7 @@
 			targetedSourcesNote: 'Sources lues lors de l’analyse : {list}',
 			seo: [
 				'Les bases de recherche de {host} restent en place',
-				'Cette analyse a trouvé des problèmes de recherche, comme un titre ou une description absents, une balise noindex ou un sitemap cassé. Le cas revérifie les pages et les clés signalées et fera échouer le build si un problème revient. Son script n’est pas encore dans le téléchargement.',
+				'Cette analyse a trouvé des problèmes de recherche, comme un titre ou une description absents, une balise noindex ou un sitemap cassé. playwright/qa-lab-seo.spec.js revérifie les clés nommées par l’analyse dans un navigateur et fait échouer le build si l’un régresse.',
 			],
 			geo: [
 				'Les robots d’IA continuent de voir {host}',
@@ -701,7 +701,7 @@
 			targetedSourcesNote: 'Fonti lette nella revisione: {list}',
 			seo: [
 				'Le basi di ricerca di {host} restano a posto',
-				'Questa revisione ha trovato problemi di ricerca, come un titolo o una descrizione mancanti, un tag noindex o una sitemap rotta. Il caso ricontrolla le pagine e le chiavi indicate e farà fallire la build se un problema ritorna. Il suo script non è ancora nel download.',
+				'Questa revisione ha trovato problemi di ricerca, come un titolo o una descrizione mancanti, un tag noindex o una sitemap rotta. playwright/qa-lab-seo.spec.js ricontrolla le chiavi indicate dalla revisione in un browser e fa fallire la build se una peggiora.',
 			],
 			geo: [
 				'I crawler IA continuano a vedere {host}',
@@ -834,7 +834,7 @@
 			targetedSourcesNote: 'Fontes lidas na revisão: {list}',
 			seo: [
 				'O básico de busca de {host} continua no lugar',
-				'Esta revisão encontrou problemas de busca, como título ou descrição ausentes, uma tag noindex ou um sitemap quebrado. O caso verifica de novo as páginas e chaves indicadas e fará o build falhar se um problema voltar. O script dele ainda não está no download.',
+				'Esta revisão encontrou problemas de busca, como título ou descrição ausentes, uma tag noindex ou um sitemap quebrado. playwright/qa-lab-seo.spec.js verifica de novo as chaves que a revisão nomeou em um navegador e faz o build falhar se alguma piorar.',
 			],
 			geo: [
 				'Os rastreadores de IA continuam vendo {host}',
@@ -2110,6 +2110,148 @@
 		];
 	}
 
+	function playwrightSeo(watch, by, line) {
+		const item = by.seo && by.seo[0];
+		if (!item) return [];
+		const keys = keep(item.data.keys || [], SAFE.key, 12);
+		const paths = item.data.paths && item.data.paths.length ? keep(item.data.paths, SAFE.path, 6) : ['/'];
+		const wantTitle = keys.indexOf('seo-title-missing') !== -1;
+		const wantDescription = keys.indexOf('seo-description-missing') !== -1;
+		const wantCanonical = keys.indexOf('seo-canonical-missing') !== -1;
+		const wantCanonicalSelf = keys.indexOf('seo-canonical-away') !== -1;
+		const wantNoindex = keys.indexOf('seo-noindex') !== -1;
+		const wantTitleLength = keys.indexOf('seo-title-length') !== -1;
+		const wantHreflang = keys.indexOf('seo-hreflang') !== -1;
+		const wantSitemap = keys.some((key) => key === 'seo-sitemap' || /^seo-sitemap-/.test(key));
+		if (
+			!wantTitle &&
+			!wantDescription &&
+			!wantCanonical &&
+			!wantCanonicalSelf &&
+			!wantNoindex &&
+			!wantTitleLength &&
+			!wantHreflang &&
+			!wantSitemap
+		)
+			return [];
+		const tests = [];
+		const label = ids(by.seo);
+		if (wantTitle) {
+			tests.push(
+				'for (const path of ' + JSON.stringify(paths) + ') {',
+				'  test(' + q(label + ' · title on ') + ' + path, async ({ page }) => {',
+				'    await page.goto(BASE + path, { waitUntil: "domcontentloaded" });',
+				'    expect((await page.title()).trim().length, "title on " + path).toBeGreaterThan(0);',
+				'  });',
+				'}',
+				''
+			);
+		}
+		if (wantDescription) {
+			tests.push(
+				'for (const path of ' + JSON.stringify(paths) + ') {',
+				'  test(' + q(label + ' · meta description on ') + ' + path, async ({ page }) => {',
+				'    await page.goto(BASE + path, { waitUntil: "domcontentloaded" });',
+				'    const text = await page.locator(\'meta[name="description"]\').first().getAttribute("content");',
+				'    expect((text || "").trim().length, "meta description on " + path).toBeGreaterThan(0);',
+				'  });',
+				'}',
+				''
+			);
+		}
+		if (wantCanonical) {
+			tests.push(
+				'for (const path of ' + JSON.stringify(paths) + ') {',
+				'  test(' + q(label + ' · canonical on ') + ' + path, async ({ page }) => {',
+				'    await page.goto(BASE + path, { waitUntil: "domcontentloaded" });',
+				'    const href = await page.locator(\'link[rel="canonical"]\').first().getAttribute("href");',
+				'    expect((href || "").trim().length, "canonical on " + path).toBeGreaterThan(0);',
+				'  });',
+				'}',
+				''
+			);
+		}
+		if (wantCanonicalSelf) {
+			tests.push(
+				'for (const path of ' + JSON.stringify(paths) + ') {',
+				'  test(' + q(label + ' · canonical self on ') + ' + path, async ({ page }) => {',
+				'    await page.goto(BASE + path, { waitUntil: "domcontentloaded" });',
+				'    const href = await page.locator(\'link[rel="canonical"]\').first().getAttribute("href");',
+				'    const canonical = new URL(href || "", BASE + path).href;',
+				'    expect(canonical, "canonical self on " + path).toBe(new URL(BASE + path).href);',
+				'  });',
+				'}',
+				''
+			);
+		}
+		if (wantNoindex) {
+			tests.push(
+				'for (const path of ' + JSON.stringify(paths) + ') {',
+				'  test(' + q(label + ' · indexable on ') + ' + path, async ({ page }) => {',
+				'    await page.goto(BASE + path, { waitUntil: "domcontentloaded" });',
+				'    const robots = (await page.locator(\'meta[name="robots"]\').first().getAttribute("content")) || "";',
+				'    expect(robots.toLowerCase().includes("noindex"), "noindex on " + path).toBe(false);',
+				'  });',
+				'}',
+				''
+			);
+		}
+		if (wantTitleLength) {
+			tests.push(
+				'for (const path of ' + JSON.stringify(paths) + ') {',
+				'  test(' + q(label + ' · title length on ') + ' + path, async ({ page }) => {',
+				'    await page.goto(BASE + path, { waitUntil: "domcontentloaded" });',
+				'    expect((await page.title()).trim().length, "title length on " + path).toBeLessThanOrEqual(60);',
+				'  });',
+				'}',
+				''
+			);
+		}
+		if (wantHreflang) {
+			tests.push(
+				'for (const path of ' + JSON.stringify(paths) + ') {',
+				'  test(' + q(label + ' · hreflang on ') + ' + path, async ({ page }) => {',
+				'    await page.goto(BASE + path, { waitUntil: "domcontentloaded" });',
+				'    const count = await page.locator(\'link[rel="alternate"][hreflang]\').count();',
+				'    expect(count, "hreflang on " + path).toBeGreaterThan(0);',
+				'  });',
+				'}',
+				''
+			);
+		}
+		if (wantSitemap) {
+			tests.push(
+				'test(' + q(label + ' · sitemap answers') + ', async ({ request }) => {',
+				'  const robots = await request.get(BASE + "/robots.txt");',
+				'  expect(robots.ok(), "robots.txt status").toBeTruthy();',
+				'  const body = await robots.text();',
+				'  const line = body.split(/\\r?\\n/).map((row) => row.trim()).find((row) => /^sitemap:/i.test(row));',
+				'  expect(line, "sitemap line in robots.txt").toBeTruthy();',
+				'  const raw = line.replace(/^sitemap:\\s*/i, "").trim();',
+				'  const url = /^https?:/i.test(raw) ? raw : new URL(raw, BASE).href;',
+				'  const map = await request.get(url);',
+				'  expect(map.ok(), "sitemap fetch " + url).toBeTruthy();',
+				'});',
+				''
+			);
+		}
+		return [
+			{
+				path: 'playwright/qa-lab-seo.spec.js',
+				content: [
+					'// ' + line + ' · search basics on ' + watch.base + ' (' + label + ')',
+					'// npm i -D @playwright/test && npx playwright install chromium && npx playwright test playwright/qa-lab-seo.spec.js',
+					'const { test, expect } = require("@playwright/test");',
+					'',
+					'const BASE = ' + q(watch.base) + ';',
+					'',
+				]
+					.concat(tests)
+					.join('\n'),
+			},
+		];
+	}
+
 	// The pinned cases of a paid fix, as the Playwright suite qa-review-scripts.js writes for them.
 	function pinnedSuite(report, watch, scripts) {
 		const wanted = new Set([].concat(...watch.regressions.map((pin) => pin.cases || [])));
@@ -2173,6 +2315,7 @@
 		}
 		const specs = [
 			'playwright/qa-lab-watch.spec.js',
+			'playwright/qa-lab-seo.spec.js',
 			'playwright/qa-lab-perf.spec.js',
 			'axe/qa-lab-axe.spec.js',
 			'regressions/qa-lab-fixed.spec.ts',
@@ -2216,6 +2359,8 @@
 			'npm i -D @playwright/test && npx playwright install chromium && npx playwright test playwright/qa-lab-watch.spec.js',
 		'playwright/qa-lab-perf.spec.js':
 			'npm i -D @playwright/test && npx playwright install chromium && npx playwright test playwright/qa-lab-perf.spec.js',
+		'playwright/qa-lab-seo.spec.js':
+			'npm i -D @playwright/test && npx playwright install chromium && npx playwright test playwright/qa-lab-seo.spec.js',
 		'axe/qa-lab-axe.spec.js':
 			'npm i -D @playwright/test @axe-core/playwright && npx playwright test axe/qa-lab-axe.spec.js',
 		'pa11y/qa-lab-pa11y.js':
@@ -2244,6 +2389,7 @@
 		if (by.headers || by.exposed) out.push(...nucleiFiles(watch, by, line));
 		if (by.a11y) out.push(...a11yFiles(watch, by, line));
 		out.push(...playwrightWatch(watch, by, line));
+		out.push(...playwrightSeo(watch, by, line));
 		out.push(...playwrightPerf(watch, by, line));
 		out.push(...pinnedSuite(report, watch, opts.scripts));
 		if (!out.length) return [];
