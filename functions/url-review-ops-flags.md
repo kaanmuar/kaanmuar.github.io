@@ -28,6 +28,40 @@ Rollback for either flag: delete the line, set `0`, or any non-truthy value (`en
 
 ---
 
+## `URL_REVIEW_FIX_DIFF_VERIFY`
+
+**Where read:** `url-review-fix-diff-verify-wire.js` (`ENV_KEY`, `wireEligible`).
+
+**Where wired:**
+
+- After enqueue: `url-review-fix-diff-wire.js` → `fixDiffVerify.afterEnqueue()` (pending packs).
+- After approve: `url-review-fix-diff-desk.js` → `fixDiffVerify.afterApprove()` (approved packs).
+
+**Preconditions (all required):**
+
+| Gate | Detail |
+|------|--------|
+| Opt-in | `URL_REVIEW_FIX_DIFF_VERIFY=1` or `hooks.fixDiffVerify.enabled` (env `0` wins over hooks) |
+| Run type | Full crawl enqueue path only — not `passive`, not `softPreview` |
+| Pack | At least one enqueued row, or a pack just approved on the desk |
+
+**Capture:** Re-fetches pack target URL(s) (same paths as desk IndexNow) into a minimal `capture_bundle` dom snapshot; writes `verifyLoop` on `url_review_fix_diff_packs`. Pending packs are capture-only.
+
+**IndexNow (when eligible, in addition to capture):**
+
+| Path | When | Also requires |
+|------|------|----------------|
+| Desk | Pack **approved** | `URL_REVIEW_INDEXNOW_DESK=1` + customer IndexNow key (approve body `key` / `indexNowKey`, hook `indexNowKey`, or `URL_REVIEW_INDEXNOW_VERIFY_KEY`) |
+| Content-gap | Enqueue or approve | `URL_REVIEW_INDEXNOW_CONTENT_GAP=1` + verified key (`url-review-indexnow-customer`) |
+
+**Safety:** Read-only fetch for capture; IndexNow reuses existing desk and content-gap guardrails (rate limit, dedupe, key file verify). Does not auto-approve packs or publish fixes.
+
+**Observability:** Server log on failure; optional `note` lines from `fixDiffVerify.logFor` when a caller passes `note`.
+
+**Optional:** `URL_REVIEW_INDEXNOW_VERIFY_KEY=<hex>` — ops key for automated desk IndexNow after approve when the POST body omits a key.
+
+---
+
 ## `URL_REVIEW_INDEXNOW_CONTENT_GAP`
 
 **Where read:** `url-review-indexnow-content-gap.js`; wire in `url-review-indexnow-content-gap-wire.js`.
