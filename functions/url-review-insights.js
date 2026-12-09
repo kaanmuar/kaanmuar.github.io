@@ -25,6 +25,7 @@ const gscOutcomes = require('./url-review-gsc-outcomes');
 const headOrder = require('./url-review-head-order');
 const linkText = require('./url-review-link-text');
 const focusOrder = require('./url-review-focus-order');
+const formsUx = require('./url-review-forms-ux');
 const axtree = require('./url-review-axtree');
 const a11yGroups = require('./url-review-a11y-groups');
 const actMap = require('./url-review-act-map');
@@ -4949,6 +4950,8 @@ function analyze(input) {
 	linkText.findings(face.linkText, add);
 	// Static keyboard-order smells in the start page's HTML (#3831); no browser needed.
 	focusOrder.findings(face.focusOrder, add);
+	// Form label/submit/input-type and fixed-width smells in the same HTML (#4925); a11y-labels already covers unnamed fields.
+	formsUx.findings(face.formsUx, add, { skipLabels: findings.some((item) => item.key === 'a11y-labels') });
 	// Optional out-of-band CDP tree (scripts/axtree-audit.js); Cloud Functions never capture it.
 	const axtreeReport = axtree.findings(input.axtree || extras.axtree, add, { findings });
 	const waterfallReport = waterfall.findings(browsed && browsed.start && browsed.start.waterfall, add);
