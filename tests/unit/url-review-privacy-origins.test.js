@@ -1,9 +1,13 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
 
 const origins = require('../../functions/url-review-privacy-origins');
+const { english, say } = require('../../functions/url-review-findings-en');
 
 const SITE = 'shop.example';
+const GOLDEN = path.join(__dirname, 'fixtures/privacy-origins');
 
 test('no browser pass gives an empty watch', () => {
 	assert.deepEqual(origins.summarizeOrigins(null, SITE), { count: 0, sites: 0, capped: false, hosts: [] });
@@ -159,3 +163,63 @@ test('findings: empty origins emit nothing', () => {
 	origins.findings(null, (...args) => rows.push(args));
 	assert.deepEqual(rows, []);
 });
+
+function loadGoldenCases() {
+	return fs
+		.readdirSync(GOLDEN)
+		.filter((name) => name.endsWith('.json'))
+		.sort()
+		.map((name) => {
+			const row = JSON.parse(fs.readFileSync(path.join(GOLDEN, name), 'utf8'));
+			return { file: name, ...row };
+		});
+}
+
+function collectGoldenFindings(summary, opts) {
+	const rows = [];
+	const out = origins.findings(summary, (area, verdict, severity, key, title, evidence, fix, meta) => {
+		rows.push({
+			area,
+			verdict,
+			severity,
+			key,
+			title: english(title),
+			evidence: english(evidence),
+			fix: fix ? english(fix) : '',
+			meta,
+		});
+	}, opts);
+	return { rows, keys: out.keys };
+}
+
+for (const fx of loadGoldenCases()) {
+	test(`golden privacy-origins fixture: ${fx.id} (#4974)`, () => {
+		const summary = origins.summarizeOrigins(fx.browser, fx.site);
+		assert.equal(summary.count, fx.summary.count, 'count');
+		assert.equal(summary.sites, fx.summary.sites, 'sites');
+		assert.equal(summary.capped, fx.summary.capped, 'capped');
+		if (fx.summary.hosts) {
+			assert.deepEqual(summary.hosts, fx.summary.hosts);
+		}
+		if (typeof fx.summary.hostCount === 'number') {
+			assert.equal(summary.hosts.length, fx.summary.hostCount);
+		}
+
+		const opts =
+			fx.opts && fx.opts.bannerPhrase
+				? { banner: say(fx.opts.bannerPhrase, fx.opts.bannerVars || {}) }
+				: fx.opts;
+		const { rows, keys } = collectGoldenFindings(summary, opts);
+		const expectKeys = (fx.findings || []).map((row) => row.key);
+		assert.deepEqual(keys, expectKeys);
+		assert.deepEqual(
+			rows.map((row) => ({
+				area: row.area,
+				key: row.key,
+				verdict: row.verdict,
+				severity: row.severity,
+			})),
+			fx.findings || []
+		);
+	});
+}
