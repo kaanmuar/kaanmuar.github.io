@@ -2421,6 +2421,146 @@
 		];
 	}
 
+	function playwrightMedia(watch, by, line) {
+		const item = by.media && by.media[0];
+		if (!item) return [];
+		const keys = keep(item.data.keys || [], SAFE.key, 12);
+		const paths = item.data.paths && item.data.paths.length ? keep(item.data.paths, SAFE.path, 6) : ['/'];
+		const wantAltLink = keys.indexOf('media-alt-link') !== -1;
+		const wantWide = keys.indexOf('media-wide') !== -1;
+		const wantImgSize = keys.indexOf('pf-img-size') !== -1;
+		const wantImgFormat = keys.indexOf('pf-img-format') !== -1;
+		const wantImgLazy = keys.indexOf('pf-img-lazy') !== -1;
+		const wantCls = keys.indexOf('pf-cls') !== -1;
+		if (!wantAltLink && !wantWide && !wantImgSize && !wantImgFormat && !wantImgLazy && !wantCls) return [];
+		const tests = [];
+		const label = ids(by.media);
+		if (wantAltLink) {
+			tests.push(
+				'for (const path of ' + JSON.stringify(paths) + ') {',
+				'  test(' + q(label + ' · linked image alt on ') + ' + path, async ({ page }) => {',
+				'    await page.goto(BASE + path, { waitUntil: "domcontentloaded" });',
+				'    const empty = await page.evaluate(() =>',
+				'      [...document.querySelectorAll("a img")].filter((img) => !String(img.getAttribute("alt") || "").trim()).map((img) => img.currentSrc || img.src)',
+				'    );',
+				'    expect(empty, "linked images with empty alt on " + path).toEqual([]);',
+				'  });',
+				'}',
+				''
+			);
+		}
+		if (wantWide) {
+			tests.push(
+				'for (const path of ' + JSON.stringify(paths) + ') {',
+				'  test(' + q(label + ' · intrinsic media width on ') + ' + path, async ({ page }) => {',
+				'    await page.goto(BASE + path, { waitUntil: "domcontentloaded" });',
+				'    const wide = await page.evaluate(() => {',
+				'      const phone = 430;',
+				'      const widePx = (el) => {',
+				'        const raw = el.getAttribute("width");',
+				'        const n = raw ? parseInt(raw, 10) : 0;',
+				'        return Number.isFinite(n) && n > phone ? n : 0;',
+				'      };',
+				'      return [...document.querySelectorAll("img[width], video[width], iframe[width], embed[width]")]',
+				'        .map((el) => ({ tag: el.tagName, px: widePx(el) }))',
+				'        .filter((row) => row.px > phone)',
+				'        .map((row) => row.tag + " width=" + row.px);',
+				'    });',
+				'    expect(wide, "media wider than a phone screen on " + path).toEqual([]);',
+				'  });',
+				'}',
+				''
+			);
+		}
+		if (wantImgSize) {
+			tests.push(
+				'for (const path of ' + JSON.stringify(paths) + ') {',
+				'  test(' + q(label + ' · image transfer size on ') + ' + path, async ({ page }) => {',
+				'    await page.goto(BASE + path, { waitUntil: "load" });',
+				'    const heavy = await page.evaluate(() => {',
+				'      const budget = 500000;',
+				'      return performance.getEntriesByType("resource")',
+				'        .filter((row) => /image\\//i.test(row.initiatorType || "") || /\\.(avif|gif|jpe?g|png|svg|webp)(\\?|$)/i.test(row.name))',
+				'        .filter((row) => row.transferSize && row.transferSize > budget)',
+				'        .map((row) => row.name + " " + row.transferSize + "b");',
+				'    });',
+				'    expect(heavy, "heavy images on " + path).toEqual([]);',
+				'  });',
+				'}',
+				''
+			);
+		}
+		if (wantImgFormat) {
+			tests.push(
+				'for (const path of ' + JSON.stringify(paths) + ') {',
+				'  test(' + q(label + ' · modern image formats on ') + ' + path, async ({ page }) => {',
+				'    await page.goto(BASE + path, { waitUntil: "load" });',
+				'    const legacy = await page.evaluate(() => {',
+				'      const floor = 50000;',
+				'      return performance.getEntriesByType("resource")',
+				'        .filter((row) => /\\.(jpe?g|png)(\\?|$)/i.test(row.name))',
+				'        .filter((row) => row.transferSize && row.transferSize >= floor)',
+				'        .map((row) => row.name);',
+				'    });',
+				'    expect(legacy, "large JPEG or PNG on " + path).toEqual([]);',
+				'  });',
+				'}',
+				''
+			);
+		}
+		if (wantImgLazy) {
+			tests.push(
+				'for (const path of ' + JSON.stringify(paths) + ') {',
+				'  test(' + q(label + ' · hero lazy loading on ') + ' + path, async ({ page }) => {',
+				'    await page.goto(BASE + path, { waitUntil: "domcontentloaded" });',
+				'    const lazyAbove = await page.evaluate(() => {',
+				'      const fold = window.innerHeight || 800;',
+				'      return [...document.querySelectorAll("img")].filter((img) => {',
+				'        const box = img.getBoundingClientRect();',
+				'        return box.top < fold && box.bottom > 0 && img.loading === "lazy";',
+				'      }).map((img) => img.currentSrc || img.src);',
+				'    });',
+				'    expect(lazyAbove, "lazy-loaded hero images on " + path).toEqual([]);',
+				'  });',
+				'}',
+				''
+			);
+		}
+		if (wantCls) {
+			tests.push(
+				'for (const path of ' + JSON.stringify(paths) + ') {',
+				'  test(' + q(label + ' · image dimensions on ') + ' + path, async ({ page }) => {',
+				'    await page.goto(BASE + path, { waitUntil: "domcontentloaded" });',
+				'    const missing = await page.evaluate(() =>',
+				'      [...document.querySelectorAll("img")].filter((img) => {',
+				'        const w = img.getAttribute("width");',
+				'        const h = img.getAttribute("height");',
+				'        return !(String(w || "").trim() && String(h || "").trim());',
+				'      }).map((img) => img.currentSrc || img.src)',
+				'    );',
+				'    expect(missing, "images without width and height on " + path).toEqual([]);',
+				'  });',
+				'}',
+				''
+			);
+		}
+		return [
+			{
+				path: 'playwright/qa-lab-media.spec.js',
+				content: [
+					'// ' + line + ' · media and images on ' + watch.base + ' (' + label + ')',
+					'// npm i -D @playwright/test && npx playwright install chromium && npx playwright test playwright/qa-lab-media.spec.js',
+					'const { test, expect } = require("@playwright/test");',
+					'',
+					'const BASE = ' + q(watch.base) + ';',
+					'',
+				]
+					.concat(tests)
+					.join('\n'),
+			},
+		];
+	}
+
 
 	// The pinned cases of a paid fix, as the Playwright suite qa-review-scripts.js writes for them.
 	function pinnedSuite(report, watch, scripts) {
@@ -2487,6 +2627,7 @@
 			'playwright/qa-lab-watch.spec.js',
 			'playwright/qa-lab-seo.spec.js',
 			'playwright/qa-lab-forms.spec.js',
+			'playwright/qa-lab-media.spec.js',
 			'playwright/qa-lab-perf.spec.js',
 			'axe/qa-lab-axe.spec.js',
 			'regressions/qa-lab-fixed.spec.ts',
@@ -2534,6 +2675,8 @@
 			'npm i -D @playwright/test && npx playwright install chromium && npx playwright test playwright/qa-lab-seo.spec.js',
 		'playwright/qa-lab-forms.spec.js':
 			'npm i -D @playwright/test && npx playwright install chromium && npx playwright test playwright/qa-lab-forms.spec.js',
+		'playwright/qa-lab-media.spec.js':
+			'npm i -D @playwright/test && npx playwright install chromium && npx playwright test playwright/qa-lab-media.spec.js',
 		'axe/qa-lab-axe.spec.js':
 			'npm i -D @playwright/test @axe-core/playwright && npx playwright test axe/qa-lab-axe.spec.js',
 		'pa11y/qa-lab-pa11y.js':
@@ -2564,6 +2707,7 @@
 		out.push(...playwrightWatch(watch, by, line));
 		out.push(...playwrightSeo(watch, by, line));
 		out.push(...playwrightForms(watch, by, line));
+		out.push(...playwrightMedia(watch, by, line));
 		out.push(...playwrightPerf(watch, by, line));
 		out.push(...pinnedSuite(report, watch, opts.scripts));
 		if (!out.length) return [];
