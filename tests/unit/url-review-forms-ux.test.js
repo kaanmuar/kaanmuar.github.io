@@ -66,6 +66,20 @@ test("labels: none, placeholder-only, a label pointing nowhere and a dead aria-l
   assert.ok(report.label.samples.orphan.includes("ghost"));
 });
 
+test("findings appends capture bundle DOM note when the forms lane is ready", () => {
+  const { rows } = run(BAD, {
+    captureBundle: {
+      ok: true,
+      lanes: { forms: { ready: true, parts: ["dom"], missing: [] } },
+      counts: { domHtmlChars: 1500 },
+    },
+  });
+  const row = rows.find((r) => r[3] === "forms-label");
+  const text = english(row[5]);
+  assert.match(text, /capture bundle/i);
+  assert.match(text, /1500/);
+});
+
 test("the label finding is a medium risk with English evidence that names the fields", () => {
   const { rows } = run(BAD);
   const row = rows.find((r) => r[3] === "forms-label");
