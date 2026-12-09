@@ -496,8 +496,13 @@ test.describe('the watch subsection on the page', () => {
 			watch.html(built, { lang: 'en', paid: true }).indexOf('tags.example') !== -1,
 			'privacy hosts show to a paid report'
 		);
-		// No scripts yet: the kinds add no files to the download.
-		assert.deepEqual(watch.files(built), []);
+		// Perf ships playwright/qa-lab-perf.spec.js; seo, geo, forms and privacy still add no other scripts (#4968).
+		assert.deepEqual(
+			watch.files(built)
+				.map((file) => file.path)
+				.sort(),
+			['.github/workflows/qa-lab-watch.yml', 'README.md', 'playwright/qa-lab-perf.spec.js'].sort()
+		);
 	});
 
 test('seo, geo, perf and media cases render with their own label and words in every language (#4906, #4945)', () => {
@@ -636,6 +641,7 @@ test.describe('watch scripts', () => {
 			'pa11y/.pa11yci.json',
 			'pa11y/qa-lab-pa11y.js',
 			'playwright/qa-lab-watch.spec.js',
+			'playwright/qa-lab-perf.spec.js',
 			'regressions/qa-lab-fixed.spec.ts',
 			'.github/workflows/qa-lab-watch.yml',
 		].forEach((file) => assert.ok(byPath.has(file), file + ' is missing'));
@@ -697,6 +703,15 @@ test.describe('watch scripts', () => {
 	test('the pinned fix reruns its case in Playwright', () => {
 		assert.ok(byPath.get('regressions/qa-lab-fixed.spec.ts').indexOf('SEC-03') !== -1);
 		assert.ok(byPath.get('README.md').indexOf('RG-01') !== -1);
+	});
+
+	test('the perf watch spec covers head order and carbon from pageData keys (#4968)', () => {
+		const perf = byPath.get('playwright/qa-lab-perf.spec.js');
+		assert.ok(perf.indexOf('head order inversions') !== -1);
+		assert.ok(perf.indexOf('carbon budget') !== -1);
+		assert.ok(byPath.get('README.md').indexOf('playwright/qa-lab-perf.spec.js') !== -1);
+		const flow = loadYaml(byPath.get('.github/workflows/qa-lab-watch.yml'));
+		assert.ok(JSON.stringify(flow.jobs.browser).indexOf('qa-lab-perf.spec.js') !== -1);
 	});
 
 	test('values a site could plant never reach a script', () => {
