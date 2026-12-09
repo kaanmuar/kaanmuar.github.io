@@ -3054,6 +3054,7 @@ const outreachSend = require('./outreach-send');
 const campaignClaim = require('./url-review-campaign-claim');
 const fixRequests = require('./url-review-fix-requests');
 const fixDiffDesk = require('./url-review-fix-diff-desk');
+const findingFeedbackRollup = require('./url-review-finding-feedback-rollup');
 const indexnowDeskWire = require('./url-review-indexnow-desk-wire');
 const fixCheckout = require('./url-review-fix-checkout');
 const fixRereview = require('./url-review-fix-rereview');
@@ -7981,6 +7982,7 @@ exports.reviewUrl = functions
 			['/desk/notice', 'notice'],
 			['/desk/proof', 'proof'],
 			['/desk/fix', 'fix'],
+			['/desk/finding-feedback/data', 'finding-feedback-data'],
 			['/desk/fix-diff/indexnow', 'fix-diff-indexnow'],
 			['/desk/fix-diff/rereview', 'fix-diff-rereview'],
 			['/desk/fix-diff/data', 'fix-diff-data'],
@@ -8147,6 +8149,16 @@ exports.reviewUrl = functions
 			}
 			if (deskName === 'fix' && req.method === 'POST') {
 				await fixRequests.deskUpdate(req, res, operator, fixDeps());
+				return;
+			}
+			if (deskName === 'finding-feedback-data' && req.method === 'GET') {
+				try {
+					const out = await findingFeedbackRollup.readRollup(getFirestore(), req.query || {});
+					res.status(200).json(out);
+				} catch (error) {
+					console.error('Desk finding-feedback rollup failed:', error);
+					res.status(500).json({ error: 'Could not read finding feedback rollup.' });
+				}
 				return;
 			}
 			if (deskName === 'fix-diff-data' && req.method === 'GET') {

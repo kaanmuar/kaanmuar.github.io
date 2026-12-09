@@ -826,6 +826,28 @@ const PAGE = `<!DOCTYPE html>
       </div>
       <div class="detail" id="fix-diff-detail" hidden></div>
     </section>
+    <section id="finding-feedback-block">
+      <h2>Finding feedback rollup</h2>
+      <p class="empty">Read-only counts from signed-in report feedback (#4694): votes per rule id from url_review_finding_feedback. No email, URL, or host is shown — only aggregated ruleStats for tuning noisy rules.</p>
+      <div class="stats" id="finding-feedback-stats"></div>
+      <div class="tools">
+        <input id="finding-feedback-q" type="search" placeholder="Rule id" aria-label="Filter rules">
+        <select id="finding-feedback-sort" aria-label="Sort rules">
+          <option value="fp">Most false positives</option>
+          <option value="rate">Highest false-positive rate</option>
+          <option value="total">Most votes</option>
+          <option value="rule">Rule id A–Z</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Rule</th><th>Tier</th><th>Votes</th><th>Not accurate</th><th>Rate</th><th>Helpful</th><th>Won't fix</th><th>Muted</th><th>FPR stub</th></tr>
+          </thead>
+          <tbody id="finding-feedback-rows"></tbody>
+        </table>
+      </div>
+    </section>
     <section>
       <h2>Free runs</h2>
       <p class="empty">An address on this list runs as many reviews as it likes, at any size, with the full report open. Nothing is charged.</p>
@@ -996,6 +1018,10 @@ const PAGE = `<!DOCTYPE html>
     const fixDiffStatusEl = document.getElementById("fix-diff-status");
     const fixDiffKindEl = document.getElementById("fix-diff-kind");
     const fixDiffQEl = document.getElementById("fix-diff-q");
+    const findingFeedbackStatsEl = document.getElementById("finding-feedback-stats");
+    const findingFeedbackRowsEl = document.getElementById("finding-feedback-rows");
+    const findingFeedbackQEl = document.getElementById("finding-feedback-q");
+    const findingFeedbackSortEl = document.getElementById("finding-feedback-sort");
     const threatStatsEl = document.getElementById("threat-stats");
     const threatRowsEl = document.getElementById("threat-rows");
     const threatDetailEl = document.getElementById("threat-detail");
@@ -1033,6 +1059,8 @@ const PAGE = `<!DOCTYPE html>
     let fixDiffData = { summary: { total: 0, byStatus: {} }, items: [] };
     let selectedFixDiff = "";
     let lastFixDiffAt = 0;
+    let findingFeedbackData = { summary: {}, rules: [] };
+    let lastFindingFeedbackAt = 0;
     let mapMode = "global";
     let mapWorld = null;
     let mapGlobalData = null;
@@ -1714,6 +1742,7 @@ const PAGE = `<!DOCTYPE html>
       if (!lastPilotAt || Date.now() - lastPilotAt > 30000) loadPilots();
       if (!lastThreatsAt || Date.now() - lastThreatsAt > 30000) loadThreats();
       if (!lastFixDiffAt || Date.now() - lastFixDiffAt > 30000) loadFixDiffPacks();
+      if (!lastFindingFeedbackAt || Date.now() - lastFindingFeedbackAt > 30000) loadFindingFeedback();
       if (!lastMapAt || Date.now() - lastMapAt > 60000) loadDeskMaps();
     }
 
@@ -2085,6 +2114,52 @@ const PAGE = `<!DOCTYPE html>
       renderFixDiffPacks();
     }
 
+    function renderFindingFeedback() {
+      const sum = findingFeedbackData.summary || {};
+      const by = sum.byType || {};
+      const chips = [
+        ["Docs read", sum.docsRead || 0],
+        ["Rules", sum.ruleCount || 0],
+        ["Votes", sum.totalVotes || 0],
+        ["Not accurate", by.false_positive || 0],
+        ["Helpful", by.helpful || 0],
+        ["Won't fix", by.wont_fix || 0],
+        ["Muted", by.mute || 0],
+      ];
+      findingFeedbackStatsEl.replaceChildren();
+      chips.forEach(([label, val]) => {
+        const el = document.createElement("span");
+        el.className = "stat";
+        el.textContent = label + ": " + val;
+        findingFeedbackStatsEl.appendChild(el);
+      });
+      const q = findingFeedbackQEl.value.trim().toLowerCase();
+      const list = (findingFeedbackData.rules || []).filter((row) => !q || String(row.ruleId || "").toLowerCase().includes(q));
+      findingFeedbackRowsEl.replaceChildren();
+      if (!list.length) {
+        const tr = document.createElement("tr");
+        tr.appendChild(Object.assign(document.createElement("td"), { colSpan: 9, textContent: q ? "No rules match that filter." : "No feedback saved yet." }));
+        findingFeedbackRowsEl.appendChild(tr);
+        return;
+      }
+      list.forEach((row) => {
+        const tr = document.createElement("tr");
+        [row.ruleId, row.tier, row.total, row.false_positive, row.rate, row.helpful, row.wont_fix, row.mute, row.fprStub].forEach((val) => {
+          tr.appendChild(Object.assign(document.createElement("td"), { textContent: val == null ? "" : String(val) }));
+        });
+        findingFeedbackRowsEl.appendChild(tr);
+      });
+    }
+
+    async function loadFindingFeedback() {
+      const sort = findingFeedbackSortEl.value || "fp";
+      const body = await deskFetch("/desk/finding-feedback/data?sort=" + encodeURIComponent(sort));
+      if (!body) return;
+      lastFindingFeedbackAt = Date.now();
+      findingFeedbackData = body;
+      renderFindingFeedback();
+    }
+
     async function loadThreats() {
       const body = await deskFetch("/desk/threats/data");
       if (!body) return;
@@ -2392,6 +2467,8 @@ ${SIGN_IN}
     fixDiffQEl.addEventListener("input", renderFixDiffPacks);
     fixDiffStatusEl.addEventListener("change", renderFixDiffPacks);
     fixDiffKindEl.addEventListener("change", renderFixDiffPacks);
+    findingFeedbackQEl.addEventListener("input", renderFindingFeedback);
+    findingFeedbackSortEl.addEventListener("change", loadFindingFeedback);
     mapTabGlobalBtn.addEventListener("click", () => { mapMode = "global"; mapSelectedCc = ""; renderDeskMap(); });
     mapTabOursBtn.addEventListener("click", () => { mapMode = "ours"; mapSelectedCc = ""; renderDeskMap(); });
     mapRangeEl.addEventListener("change", loadDeskMaps);
