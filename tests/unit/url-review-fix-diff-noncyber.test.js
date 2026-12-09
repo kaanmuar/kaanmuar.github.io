@@ -78,3 +78,84 @@ test('packDeferredStub returns null for unknown keys', () => {
 	});
 	assert.equal(out, null);
 });
+
+test('HIGH_FREQUENCY_NONCYBER_KEYS have deterministic CMS builders (#4986)', () => {
+	for (const key of noncyber.HIGH_FREQUENCY_NONCYBER_KEYS) {
+		assert.ok(noncyber.IMPLEMENTED_PACK_BUILDERS[key], key);
+		assert.ok(wire.PACK_BUILDERS[key], 'wire ' + key);
+		assert.equal(typeof wire.PACK_BUILDERS[key], 'function');
+	}
+	assert.deepEqual(noncyber.HIGH_FREQUENCY_NONCYBER_KEYS, [
+		'forms-label',
+		'forms-submit',
+		'an-origins-cookies',
+		'an-origins',
+	]);
+});
+
+test('forms-label pack lists samples from finding or extras.formsUx (#4986)', () => {
+	const ctx = {
+		host: 'example.com',
+		origin: 'https://example.com',
+		reportId: 'abc',
+		extras: {
+			formsUx: {
+				label: {
+					samples: { none: ['input[name=email]'], placeholder: [], orphan: [] },
+				},
+			},
+		},
+	};
+	const body = noncyber.packForFormsLabel(
+		{
+			key: 'forms-label',
+			id: 'F-forms',
+			verdict: 'risk',
+			evidence: '2 of 4 fields lack labels',
+			fix: 'Add a visible label for each field.',
+		},
+		ctx
+	);
+	assert.equal(body.kind, 'cms');
+	assert.match(body.bodyHtml, /input\[name=email\]/);
+	assert.match(body.bodyHtml, /Recommended fix/);
+	const wired = wire.packBodiesFromReport(
+		{
+			id: 'abc',
+			host: 'example.com',
+			finalUrl: 'https://example.com/',
+			insights: {
+				findings: [
+					{
+						key: 'forms-label',
+						id: 'F-forms',
+						verdict: 'risk',
+						evidence: '2 of 4 fields lack labels',
+						fix: 'Add a visible label for each field.',
+					},
+				],
+				extras: ctx.extras,
+			},
+		},
+		{ fixDiffEnqueue: { keys: ['forms-label'] } }
+	);
+	assert.equal(wired.length, 1);
+	assert.equal(wired[0].stub, undefined);
+});
+
+test('an-origins-cookies pack lists cookie hosts from finding.hosts (#4986)', () => {
+	const body = noncyber.packForAnOriginsCookies(
+		{
+			key: 'an-origins-cookies',
+			id: 'F-cookies',
+			verdict: 'risk',
+			hosts: ['tags.example', 'cdn.vendor.net'],
+			evidence: 'Two outside hosts set cookies before any choice.',
+			fix: 'Block each tag until consent.',
+		},
+		{ host: 'shop.test', origin: 'https://shop.test', reportId: 'r1', extras: {} }
+	);
+	assert.equal(body.kind, 'cms');
+	assert.match(body.bodyHtml, /tags\.example/);
+	assert.match(body.bodyHtml, /cdn\.vendor\.net/);
+});
