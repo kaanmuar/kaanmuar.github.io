@@ -25,12 +25,19 @@
 	};
 	const LOGO_VERSION = '20261110';
 	const FACE_V = '20261119';
-	// Watch case kind → line-light face id (js/qa-review.js LINE_KIND values; #4971, #4985).
+	// Watch case kind → line-light face id (js/qa-review.js LINE_KIND values; #4971, #4985, #4993).
 	const WATCH_LINE_FACE = {
+		lists: 'phishing',
+		linked: 'linked',
+		hacked: 'hack',
 		lookalike: 'lookalike',
 		exposed: 'exposed',
-		hacked: 'hack',
+		mail: 'mail',
 		blocklist: 'spam',
+		headers: 'sec',
+		tls: 'tls',
+		a11y: 'a11y',
+		targeted: 'targeted',
 		seo: 'seo',
 		geo: 'geo',
 		perf: 'perf',
