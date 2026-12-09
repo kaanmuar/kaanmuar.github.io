@@ -276,6 +276,20 @@
       "seo-viewport.fix": "Fügen Sie <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> hinzu.",
       "seo-viewport.pass.title": "Die Startseite setzt einen mobilen Viewport",
       "seo-viewport.pass.evidence": "Ein Viewport-Meta-Tag ist vorhanden.",
+      "seo-extract.title_one": "{n} Such-Extraktprüfung ist offen",
+      "seo-extract.title_other": "{n} Such-Extraktprüfungen sind offen",
+      "seo-extract.evidence": "{list}",
+      "seo-extract.fix":
+        "Arbeiten Sie die gelisteten Prüfungen ab: Titel und Beschreibungen, Canonicals, Links, Sitemap, strukturierte Daten und Share-Karten.",
+      "seo-extract.pass.title": "Such-Extraktprüfungen bestehen",
+      "seo-extract.pass.evidence": "{n} Extraktprüfungen liefen in dieser Prüfung und keine ist offen.",
+      "geo-extract.title_one": "{n} KI-Antwort-Extraktprüfung ist offen",
+      "geo-extract.title_other": "{n} KI-Antwort-Extraktprüfungen sind offen",
+      "geo-extract.evidence": "{list}",
+      "geo-extract.fix":
+        "Arbeiten Sie die gelisteten Prüfungen ab: llms.txt, ai-catalog.json, Agent-Markdown, WebMCP und fundierte Zitate.",
+      "geo-extract.pass.title": "KI-Antwort-Extraktprüfungen bestehen",
+      "geo-extract.pass.evidence": "{n} Extraktprüfungen liefen in dieser Prüfung und keine ist offen.",
 
       "seo-links-js.title": "Die meisten Links erscheinen erst, nachdem JavaScript läuft",
       "seo-links-js.links_one": "{n} Link auf denselben Host",

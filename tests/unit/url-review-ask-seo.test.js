@@ -109,6 +109,23 @@ test('ask answers search (SEO) and AI-crawler (GEO) questions from the saved fin
 	assert.match(words(formsOut), /F-99/);
 });
 
+test('topic answers list open per-key findings, not the seo-extract or geo-extract rollup (#4944)', () => {
+	const rep = watched(report());
+	setVerdict(rep, 'seo-title-missing', 'fail');
+	rep.insights.findings.push({
+		id: 'F-98',
+		key: 'seo-extract',
+		area: 'SEO',
+		verdict: 'fail',
+		severity: 'medium',
+		title: '2 search extract checks are open',
+		rank: 1,
+	});
+	const text = words(ask.answer(rep, 'What is hurting my SEO?'));
+	assert.doesNotMatch(text, /seo-extract|extract checks are open in this report:.*extract checks are open/);
+	assert.match(text, /F-09|F-20|title/);
+});
+
 test('the SEO and GEO asks are offered only for open findings of that family, never in a preview', () => {
 	const rep = watched(report());
 	const en = ask.T.en;

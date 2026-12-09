@@ -276,6 +276,20 @@
       "seo-viewport.fix": "Aggiungi <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">.",
       "seo-viewport.pass.title": "La home page imposta un viewport per mobile",
       "seo-viewport.pass.evidence": "È presente un meta tag viewport.",
+      "seo-extract.title_one": "{n} controllo estratto di ricerca è aperto",
+      "seo-extract.title_other": "{n} controlli estratto di ricerca sono aperti",
+      "seo-extract.evidence": "{list}",
+      "seo-extract.fix":
+        "Affronta i controlli elencati: titoli e descrizioni, canonical, link, sitemap, dati strutturati e schede di condivisione.",
+      "seo-extract.pass.title": "I controlli estratto di ricerca superano",
+      "seo-extract.pass.evidence": "Sono stati eseguiti {n} controlli estratto e nessuno è aperto.",
+      "geo-extract.title_one": "{n} controllo estratto risposte IA è aperto",
+      "geo-extract.title_other": "{n} controlli estratto risposte IA sono aperti",
+      "geo-extract.evidence": "{list}",
+      "geo-extract.fix":
+        "Affronta i controlli elencati: llms.txt, ai-catalog.json, markdown per agenti, WebMCP e citazioni fondate.",
+      "geo-extract.pass.title": "I controlli estratto risposte IA superano",
+      "geo-extract.pass.evidence": "Sono stati eseguiti {n} controlli estratto e nessuno è aperto.",
 
       "seo-links-js.title": "La maggior parte dei link compare solo dopo l’esecuzione di JavaScript",
       "seo-links-js.links_one": "{n} link verso lo stesso host",

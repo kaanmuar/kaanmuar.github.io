@@ -276,6 +276,20 @@
       "seo-viewport.fix": "Adicione <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">.",
       "seo-viewport.pass.title": "A página inicial define um viewport para celular",
       "seo-viewport.pass.evidence": "Há uma meta tag viewport.",
+      "seo-extract.title_one": "{n} verificação de extração de busca está aberta",
+      "seo-extract.title_other": "{n} verificações de extração de busca estão abertas",
+      "seo-extract.evidence": "{list}",
+      "seo-extract.fix":
+        "Corrija as verificações listadas: títulos e descrições, canônicas, links, sitemap, dados estruturados e cards de compartilhamento.",
+      "seo-extract.pass.title": "As verificações de extração de busca passam",
+      "seo-extract.pass.evidence": "{n} verificações de extração rodaram nesta revisão e nenhuma está aberta.",
+      "geo-extract.title_one": "{n} verificação de extração de respostas de IA está aberta",
+      "geo-extract.title_other": "{n} verificações de extração de respostas de IA estão abertas",
+      "geo-extract.evidence": "{list}",
+      "geo-extract.fix":
+        "Corrija as verificações listadas: llms.txt, ai-catalog.json, markdown para agentes, WebMCP e citações fundamentadas.",
+      "geo-extract.pass.title": "As verificações de extração de respostas de IA passam",
+      "geo-extract.pass.evidence": "{n} verificações de extração rodaram nesta revisão e nenhuma está aberta.",
 
       "seo-links-js.title": "A maioria dos links só aparece depois que o JavaScript roda",
       "seo-links-js.links_one": "{n} link do mesmo host",
