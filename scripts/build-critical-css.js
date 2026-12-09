@@ -279,6 +279,31 @@ function main() {
 	}
 	const check = args.includes('--check');
 	const lib = deps();
+	const dev = require(path.join(ROOT, 'package.json')).devDependencies || {};
+	const pkgVersion = (name) => {
+		try {
+			let dir = path.dirname(require.resolve(name));
+			for (;;) {
+				const pj = path.join(dir, 'package.json');
+				if (fs.existsSync(pj)) {
+					const j = JSON.parse(fs.readFileSync(pj, 'utf8'));
+					if (j.name === name) return j.version;
+				}
+				const parent = path.dirname(dir);
+				if (parent === dir) break;
+				dir = parent;
+			}
+		} catch {
+			/* missing */
+		}
+		return 'missing';
+	};
+	const resolved = DEPS.map((name) => {
+		const got = pkgVersion(name);
+		const want = String(dev[name] || '').replace(/^[\^~]/, '');
+		return { name, got, want, drift: Boolean(want && got !== want && got !== 'missing') };
+	});
+	const verNote = resolved.map((d) => `${d.name}@${d.got}`).join(' ');
 	const stale = [];
 	for (const page of PAGES) {
 		const file = path.join(ROOT, page);
@@ -289,13 +314,23 @@ function main() {
 		if (!check) fs.writeFileSync(file, next);
 	}
 	if (check && stale.length) {
-		console.error('Critical CSS is stale; run node scripts/build-critical-css.js\n' + stale.join('\n'));
+		const drift = resolved
+			.filter((d) => d.drift)
+			.map((d) => `${d.name} ${d.got} (CI installs ${d.name}@${d.want} via --deps)`)
+			.join('; ');
+		console.error(
+			'Critical CSS is stale; run node scripts/build-critical-css.js\n' +
+				stale.join('\n') +
+				'\n' +
+				verNote +
+				(drift ? `\nVersion drift: ${drift} — rebuild with NODE_PATH from --deps` : '')
+		);
 		process.exit(1);
 	}
 	console.log(
 		check
-			? `Critical CSS matches its stylesheets (${PAGES.length} pages)`
-			: `Critical CSS: rebuilt ${stale.length} of ${PAGES.length} pages`
+			? `Critical CSS matches its stylesheets (${PAGES.length} pages; ${verNote})`
+			: `Critical CSS: rebuilt ${stale.length} of ${PAGES.length} pages (${verNote})`
 	);
 }
 
