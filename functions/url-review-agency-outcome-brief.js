@@ -290,9 +290,16 @@ function html(data, brand) {
 	);
 }
 
+function trimHyphens(value) {
+	let s = String(value || '');
+	while (s.startsWith('-')) s = s.slice(1);
+	while (s.endsWith('-')) s = s.slice(0, -1);
+	return s;
+}
+
 function filename(host, ext) {
 	const bare = hostOf({ host }) || 'site';
-	const safe = bare.replace(/[^a-z0-9.-]+/g, '-').replace(/^-+|-+$/g, '') || 'site';
+	const safe = trimHyphens(bare.replace(/[^a-z0-9.-]+/g, '-')) || 'site';
 	return 'agency-outcome-' + safe + '.' + (ext || 'html');
 }
 
