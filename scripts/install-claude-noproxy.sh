@@ -25,3 +25,5 @@ echo "installed $DEST (copy of $SRC)"
 echo "PATH check: $(command -v claude)"
 # Smoke: must not recurse; doctor should reach api.anthropic.com when network is open.
 "$DEST" --version
+
+# Optional: scripts/claude-health.sh after install (#4846).
