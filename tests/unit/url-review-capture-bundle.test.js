@@ -156,7 +156,7 @@ test('packCaptureBundleZip lists bundle.json and screenshot paths', () => {
 	const zip = bundle.packCaptureBundleZip(raw);
 	assert.ok(zip.bytes > 80);
 	assert.deepEqual(zip.entries, ['bundle.json', 'screenshots/desktop.jpg']);
-	const { unzipSync, strFromU8 } = require('../../functions/node_modules/fflate');
+	const { unzipSync, strFromU8 } = require('fflate');
 	const files = unzipSync(Buffer.from(zip.base64, 'base64'));
 	assert.ok(files['bundle.json']);
 	const parsed = JSON.parse(strFromU8(files['bundle.json']));
