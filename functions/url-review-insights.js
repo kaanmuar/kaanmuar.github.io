@@ -40,6 +40,7 @@ const confidence = require('./url-review-confidence');
 const consentProof = require('./qa-review-consent-proof');
 const contentGap = require('./url-review-content-gap');
 const seoLane = require('./url-review-seo');
+const seoGeoAggregate = require('./url-review-seo-geo-aggregate');
 const { hostOf, blockedAnswer, botCheckSaid } = seoLane;
 const outcomes = require('./url-review-outcomes');
 const brain = require('./url-review-config');
@@ -2418,40 +2419,8 @@ function analyze(input) {
 		add
 	);
 
-	// Language alternates.
-	const hreflangIssues = [];
-	read.forEach((page) => {
-		const alts = (page.inspect.seo && page.inspect.seo.hreflang) || [];
-		if (!alts.length || !indexablePaths.has(page.path)) return;
-		const selfRef = alts.some((alt) => normal(alt.href) === normal(page.url));
-		if (!selfRef) hreflangIssues.push(say('seo-hreflang.noSelf', { path: page.path }));
-		alts.forEach((alt) => {
-			if (!/^(x-default|[a-z]{2,3}(-[a-z]{4})?(-[a-z0-9]{2,4})?)$/i.test(alt.lang))
-				hreflangIssues.push(say('seo-hreflang.badCode', { path: page.path, code: alt.lang }));
-			const target = byUrl.get(normal(alt.href));
-			if (!target || !target.inspect || target === page || !indexablePaths.has(target.path)) return;
-			const back = ((target.inspect.seo && target.inspect.seo.hreflang) || []).some(
-				(other) => normal(other.href) === normal(page.url)
-			);
-			if (!back) hreflangIssues.push(say('seo-hreflang.noBack', { target: target.path, path: page.path }));
-		});
-	});
-	if (hreflangIssues.length) {
-		add(
-			'SEO',
-			'risk',
-			'medium',
-			'seo-hreflang',
-			say('seo-hreflang.title', { n: hreflangIssues.length }),
-			say('listDot', { list: some(hreflangIssues, 3) }),
-			say('seo-hreflang.fix'),
-			{ count: hreflangIssues.length, effort: 'hours', cases: ['SEO-02'] }
-		);
-	} else if (read.some((page) => ((page.inspect.seo && page.inspect.seo.hreflang) || []).length)) {
-		add('SEO', 'pass', 'info', 'seo-hreflang', say('seo-hreflang.pass.title'), say('seo-hreflang.pass.evidence'), '', {
-			cases: ['SEO-02'],
-		});
-	}
+	// Language alternates (#4934).
+	seoLane.hreflangFindings({ read, byUrl, indexablePaths }, add);
 
 	const { schemaTypes } = seoLane.schemaFindings(read, add);
 	localChecks(extras.local, host, add);
@@ -4223,6 +4192,8 @@ function analyze(input) {
 
 	if (browsed) browserChecks(browsed, add, { findings, tags, consentTools, face, renderedCrawl: !!home.renderedLinks });
 	if (browsed && browsed.consent) consentProof.attach(findings, browsed.consent);
+
+	seoGeoAggregate.findings(findings, add);
 
 	// Rank and score.
 	const pageBytes = browsed && browsed.start && browsed.start.bytes;

@@ -142,7 +142,10 @@ test('smoke: audit → fix-diff enqueue → pending desk row (#4398)', async () 
 	const geoEnqueue = out.enqueued.find((row) => row.findingId === 'geo-llms');
 	assert.ok(geoEnqueue);
 	assert.equal(geoEnqueue.kind, 'git');
-	assert.ok(out.enqueued.some((row) => row.findingId === 'F-02' && row.kind === 'git'));
+	// HSTS finding id shifts when aggregate keys (seo-extract / geo-extract) prepend (#4944).
+	const hstsFinding = report.insights.findings.find((row) => row.key === 'sec-hsts');
+	assert.ok(hstsFinding && hstsFinding.id);
+	assert.ok(out.enqueued.some((row) => row.findingId === hstsFinding.id && row.kind === 'git'));
 	assert.ok(lines.some((line) => /queued 3 packs/.test(line)));
 
 	const rows = await fixDiffDesk.deskRows(db);

@@ -851,6 +851,103 @@ function socialFindings(input, add) {
 		);
 }
 
+/* Language alternates (#4934, parent #4904). Moved out of insights.js with the same messages
+   and the same verdicts, and hardened in how the three checks resolve URLs:
+   - self reference and return link match through every address a page was reached by
+     (final URL and the requested one), so a redirect or a trailing-slash/index.html
+     variant is not reported as a missing link;
+   - the return link is resolved to a crawled page before comparing, so the target may
+     point back through any of the source page's aliases;
+   - a repeated <link> is one alternate, and one pair or one bad code is reported once
+     per page however often the tag is repeated;
+   - codes are compared case-insensitively and trimmed.
+   A target that was not crawled, is not indexable, or has no inspect data cannot be
+   checked for a return link and is not reported (nothing was observed). */
+const HREFLANG_CODE = /^(x-default|[a-z]{2,3}(-[a-z]{4})?(-[a-z0-9]{2,4})?)$/i;
+
+function pageAddresses(page) {
+	const set = new Set();
+	if (page && page.url) set.add(normalLink(page.url));
+	if (page && page.requested) set.add(normalLink(page.requested));
+	return set;
+}
+
+function hreflangOf(page) {
+	const alts = (page && page.inspect && page.inspect.seo && page.inspect.seo.hreflang) || [];
+	const seen = new Set();
+	const out = [];
+	alts.forEach((alt) => {
+		if (!alt) return;
+		const lang = String(alt.lang || '')
+			.trim()
+			.toLowerCase();
+		const href = String(alt.href || '');
+		const key = lang + '|' + normalLink(href);
+		if (seen.has(key)) return;
+		seen.add(key);
+		out.push({ lang, href });
+	});
+	return out;
+}
+
+function linksBack(from, to, byUrl) {
+	const mine = pageAddresses(to);
+	return hreflangOf(from).some((alt) => {
+		const key = normalLink(alt.href);
+		return mine.has(key) || byUrl.get(key) === to;
+	});
+}
+
+function hreflangFindings(input, add) {
+	const read = (input && input.read) || [];
+	const indexablePaths = (input && input.indexablePaths) || new Set();
+	let byUrl = input && input.byUrl;
+	if (!byUrl) {
+		byUrl = new Map();
+		read.forEach((page) => {
+			pageAddresses(page).forEach((key) => byUrl.set(key, page));
+		});
+	}
+	const issues = [];
+	read.forEach((page) => {
+		const alts = hreflangOf(page);
+		if (!alts.length || !indexablePaths.has(page.path)) return;
+		const mine = pageAddresses(page);
+		if (!alts.some((alt) => mine.has(normalLink(alt.href)) || byUrl.get(normalLink(alt.href)) === page))
+			issues.push(say('seo-hreflang.noSelf', { path: page.path }));
+		const badCodes = new Set();
+		const noBack = new Set();
+		alts.forEach((alt) => {
+			if (!HREFLANG_CODE.test(alt.lang) && !badCodes.has(alt.lang)) {
+				badCodes.add(alt.lang);
+				issues.push(say('seo-hreflang.badCode', { path: page.path, code: alt.lang }));
+			}
+			const target = byUrl.get(normalLink(alt.href));
+			if (!target || !target.inspect || target === page || !indexablePaths.has(target.path)) return;
+			if (noBack.has(target.path) || linksBack(target, page, byUrl)) return;
+			noBack.add(target.path);
+			issues.push(say('seo-hreflang.noBack', { target: target.path, path: page.path }));
+		});
+	});
+	if (issues.length) {
+		add(
+			'SEO',
+			'risk',
+			'medium',
+			'seo-hreflang',
+			say('seo-hreflang.title', { n: issues.length }),
+			say('listDot', { list: some(issues, 3) }),
+			say('seo-hreflang.fix'),
+			{ count: issues.length, effort: 'hours', cases: ['SEO-02'] }
+		);
+	} else if (read.some((page) => hreflangOf(page).length)) {
+		add('SEO', 'pass', 'info', 'seo-hreflang', say('seo-hreflang.pass.title'), say('seo-hreflang.pass.evidence'), '', {
+			cases: ['SEO-02'],
+		});
+	}
+	return { issues };
+}
+
 module.exports = {
 	TITLE_MAX,
 	normal,
@@ -871,4 +968,7 @@ module.exports = {
 	shownAgainst,
 	schemaFindings,
 	socialFindings,
+	HREFLANG_CODE,
+	hreflangOf,
+	hreflangFindings,
 };

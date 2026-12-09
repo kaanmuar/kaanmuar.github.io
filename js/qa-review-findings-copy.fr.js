@@ -276,6 +276,20 @@
       "seo-viewport.fix": "Ajoutez <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">.",
       "seo-viewport.pass.title": "La page d’accueil définit un viewport mobile",
       "seo-viewport.pass.evidence": "Une balise meta viewport est présente.",
+      "seo-extract.title_one": "{n} contrôle d’extrait de recherche est ouvert",
+      "seo-extract.title_other": "{n} contrôles d’extrait de recherche sont ouverts",
+      "seo-extract.evidence": "{list}",
+      "seo-extract.fix":
+        "Traitez les contrôles listés : titres et descriptions, canoniques, liens, sitemap, données structurées et cartes de partage.",
+      "seo-extract.pass.title": "Les contrôles d’extrait de recherche passent",
+      "seo-extract.pass.evidence": "{n} contrôles d’extrait ont été exécutés et aucun n’est ouvert.",
+      "geo-extract.title_one": "{n} contrôle d’extrait de réponses IA est ouvert",
+      "geo-extract.title_other": "{n} contrôles d’extrait de réponses IA sont ouverts",
+      "geo-extract.evidence": "{list}",
+      "geo-extract.fix":
+        "Traitez les contrôles listés : llms.txt, ai-catalog.json, markdown agent, WebMCP et citations fondées.",
+      "geo-extract.pass.title": "Les contrôles d’extrait de réponses IA passent",
+      "geo-extract.pass.evidence": "{n} contrôles d’extrait ont été exécutés et aucun n’est ouvert.",
 
       "seo-links-js.title": "La plupart des liens n’apparaissent qu’après l’exécution de JavaScript",
       "seo-links-js.links_one": "{n} lien vers le même hôte",

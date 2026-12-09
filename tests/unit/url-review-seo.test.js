@@ -413,3 +413,146 @@ test('socialFindings flags og:url away from canonical and a broken or heavy shar
 		]
 	);
 });
+
+/* hreflang (#4934) */
+
+function alt(lang, path) {
+	return { lang, href: 'https://acme.test' + path };
+}
+
+function hreflangRun(pages, opts) {
+	const findings = [];
+	const add = (area, verdict, severity, key, title, evidence, fix, extra) => {
+		findings.push(Object.assign({ area, verdict, severity, key, title, evidence, fix }, extra || {}));
+	};
+	const out = seo.hreflangFindings(
+		{ read: pages, indexablePaths: new Set((opts && opts.indexable) || pages.map((p) => p.path)), byUrl: opts && opts.byUrl },
+		add
+	);
+	return { findings, issues: out.issues, finding: findings.find((f) => f.key === 'seo-hreflang') };
+}
+
+function hpage(path, alts, extra) {
+	return Object.assign(page(path, { seo: { hreflang: alts } }), extra || {});
+}
+
+test('hreflang: complete bidirectional cluster passes', () => {
+	const en = hpage('/en', [alt('en', '/en'), alt('de', '/de'), alt('x-default', '/en')]);
+	const de = hpage('/de', [alt('en', '/en'), alt('de', '/de')]);
+	const { finding, issues } = hreflangRun([en, de]);
+	assert.equal(issues.length, 0);
+	assert.equal(finding.verdict, 'pass');
+	assert.deepEqual(finding.cases, ['SEO-02']);
+});
+
+test('hreflang: no alternates anywhere emits nothing', () => {
+	const { findings } = hreflangRun([hpage('/a', []), hpage('/b', [])]);
+	assert.equal(findings.length, 0);
+});
+
+test('hreflang: missing return link names the target and the source', () => {
+	const en = hpage('/en', [alt('en', '/en'), alt('de', '/de')]);
+	const de = hpage('/de', [alt('de', '/de')]);
+	const { finding, issues } = hreflangRun([en, de]);
+	assert.equal(finding.verdict, 'risk');
+	assert.equal(finding.count, 1);
+	assert.equal(issues[0].id, 'seo-hreflang.noBack');
+	assert.deepEqual(issues[0].vars, { target: '/de', path: '/en' });
+});
+
+test('hreflang: target without any hreflang counts as a missing return', () => {
+	const en = hpage('/en', [alt('en', '/en'), alt('de', '/de')]);
+	const de = page('/de', {});
+	const { issues } = hreflangRun([en, de]);
+	assert.equal(issues.filter((i) => i.id === 'seo-hreflang.noBack').length, 1);
+});
+
+test('hreflang: both sides missing the return is reported once per direction that links', () => {
+	const en = hpage('/en', [alt('en', '/en'), alt('de', '/de')]);
+	const de = hpage('/de', [alt('de', '/de'), alt('fr', '/fr')]);
+	const fr = hpage('/fr', [alt('fr', '/fr')]);
+	const { issues } = hreflangRun([en, de, fr]);
+	const back = issues.filter((i) => i.id === 'seo-hreflang.noBack').map((i) => i.vars.target + '<-' + i.vars.path);
+	assert.deepEqual(back.sort(), ['/de<-/en', '/fr<-/de']);
+});
+
+test('hreflang: repeated alternate tags are one alternate and report once', () => {
+	const en = hpage('/en', [alt('en', '/en'), alt('de', '/de'), alt('de', '/de'), alt('DE', '/de/'), alt('xx_YY', '/de'), alt('xx_YY', '/de')]);
+	const de = hpage('/de', [alt('de', '/de')]);
+	const { issues } = hreflangRun([en, de]);
+	assert.equal(issues.filter((i) => i.id === 'seo-hreflang.noBack').length, 1);
+	assert.equal(issues.filter((i) => i.id === 'seo-hreflang.badCode').length, 1);
+	assert.equal(issues.find((i) => i.id === 'seo-hreflang.badCode').vars.code, 'xx_yy');
+});
+
+test('hreflang: missing self reference and invalid codes are flagged', () => {
+	const en = hpage('/en', [alt('de', '/de'), alt('english', '/en-x')]);
+	const de = hpage('/de', [alt('en', '/en'), alt('de', '/de')]);
+	const { issues } = hreflangRun([en, de]);
+	const ids = issues.map((i) => i.id);
+	assert.ok(ids.includes('seo-hreflang.noSelf'));
+	assert.ok(ids.includes('seo-hreflang.badCode'));
+});
+
+test('hreflang: valid codes accepted (language, script, region, x-default)', () => {
+	['en', 'en-gb', 'zh-hant', 'zh-hant-tw', 'pt-br', 'x-default', 'EN-US'].forEach((code) => {
+		assert.ok(seo.HREFLANG_CODE.test(code), code);
+	});
+	['en_us', 'english', 'e', 'en-', ''].forEach((code) => {
+		assert.ok(!seo.HREFLANG_CODE.test(code), code);
+	});
+});
+
+test('hreflang: return link through the requested (pre-redirect) address is honoured', () => {
+	const en = hpage('/en', [alt('en', '/en'), alt('de', '/de')], { url: 'https://acme.test/en', requested: 'https://acme.test/start' });
+	const de = hpage('/de', [alt('en', '/start'), alt('de', '/de')]);
+	const { issues, finding } = hreflangRun([en, de]);
+	assert.equal(issues.length, 0);
+	assert.equal(finding.verdict, 'pass');
+});
+
+test('hreflang: self reference through trailing slash and index.html variants', () => {
+	const en = hpage('/en', [
+		{ lang: 'en', href: 'https://acme.test/en/index.html' },
+		{ lang: 'de', href: 'https://acme.test/de/' },
+	]);
+	const de = hpage('/de', [alt('en', '/en/'), alt('de', '/de')]);
+	const { issues } = hreflangRun([en, de]);
+	assert.equal(issues.length, 0);
+});
+
+test('hreflang: un-crawled and non-indexable targets are not checked for a return link', () => {
+	const en = hpage('/en', [alt('en', '/en'), alt('de', '/de'), alt('fr', '/fr')]);
+	const fr = hpage('/fr', []);
+	const { issues } = hreflangRun([en, fr], { indexable: ['/en'] });
+	assert.equal(issues.length, 0);
+});
+
+test('hreflang: pages that are not indexable do not raise findings', () => {
+	const en = hpage('/en', [alt('de', '/de')]);
+	const { findings } = hreflangRun([en], { indexable: [] });
+	assert.equal(findings.find((f) => f.key === 'seo-hreflang').verdict, 'pass');
+});
+
+test('hreflang: a supplied byUrl map resolves targets the page list does not name', () => {
+	const en = hpage('/en', [alt('en', '/en'), alt('de', '/de-old')]);
+	const de = hpage('/de', [alt('de', '/de')]);
+	const byUrl = new Map([
+		['https://acme.test/en', en],
+		['https://acme.test/de-old', de],
+		['https://acme.test/de', de],
+	]);
+	const { issues } = hreflangRun([en, de], { byUrl });
+	assert.equal(issues.length, 1);
+	assert.equal(issues[0].id, 'seo-hreflang.noBack');
+});
+
+test('hreflang: title count carries the issue total and the evidence lists the first three', () => {
+	const en = hpage('/en', [alt('de', '/de'), alt('a_b', '/en'), alt('c_d', '/en'), alt('e_f', '/en')]);
+	const de = hpage('/de', []);
+	const { finding, issues } = hreflangRun([en, de]);
+	assert.equal(finding.count, issues.length);
+	assert.equal(finding.title.vars.n, issues.length);
+	assert.equal(finding.evidence.vars.list.items.length, 3);
+	assert.equal(finding.evidence.vars.list.more, issues.length - 3);
+});
