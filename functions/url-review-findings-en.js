@@ -1498,6 +1498,14 @@ const EN = {
 	'an-origins-cookies.pass.title': 'Few outside hosts set cookies before a choice',
 	'an-origins-cookies.pass.evidence_one': '{banner}. Before any choice, {n} outside host set cookies.',
 	'an-origins-cookies.pass.evidence_other': '{banner}. Before any choice, {n} outside hosts set cookies.',
+	'an-origins-storage.title': '{n} outside hosts use frame storage before the visitor chooses',
+	'an-origins-storage.evidence':
+		'{banner}. Before any choice, these outside hosts had non-empty local or session storage in their frames: {list}. That storage can remember a visitor across visits on that origin.',
+	'an-origins-storage.fix':
+		'Hold the embedded content or tag behind each host until consent, or remove it. Document storage you keep in the privacy notice.',
+	'an-origins-storage.pass.title': 'Few outside hosts use frame storage before a choice',
+	'an-origins-storage.pass.evidence_one': '{banner}. Before any choice, {n} outside host had non-empty frame storage.',
+	'an-origins-storage.pass.evidence_other': '{banner}. Before any choice, {n} outside hosts had non-empty frame storage.',
 	'legal.linked.text': '"{text}" on {path} leads to {href}.',
 	'legal.linked': 'A link on {path} leads to {href}.',
 	'legal.none': 'None of the {pages} analyzed links {what}',

@@ -217,6 +217,7 @@ test('search, AI-answer and speed finding keys map to seo, geo and perf (#4906)'
 	watchCases.PRIVACY_KEYS.forEach((key) => assert.equal(watchCases.kindOf(key), 'privacy', key));
 	assert.equal(watchCases.kindOf('an-origins'), 'privacy');
 	assert.equal(watchCases.kindOf('an-origins-cookies'), 'privacy');
+	assert.equal(watchCases.kindOf('an-origins-storage'), 'privacy');
 	// Neighbours that look alike stay where they were.
 	['seoul', 'xseo-title', 'pf-lcp', 'perf-waterfall', 'sec-headers', 'an-banner-choice', '', null].forEach((key) =>
 		assert.equal(watchCases.kindOf(key), '', String(key))

@@ -57,7 +57,7 @@ const TARGETED_KEYS = [
 // read back from the page: Core Web Vitals (the pf-cwv placeholder and the cwv.* wording keys), the head order and the carbon rating.
 const PERF_KEYS = ['pf-cwv', 'perf-head-order', 'perf-carbon', 'head-order', 'carbon'];
 // Outside hosts and their pre-choice cookies from the passive origins watch (#4932).
-const PRIVACY_KEYS = ['an-origins', 'an-origins-cookies'];
+const PRIVACY_KEYS = ['an-origins', 'an-origins-cookies', 'an-origins-storage'];
 // The form and layout smells (#4937): forms-label, forms-submit, forms-input-type (a whole family) and the one ux-overflow finding.
 const FORMS_KEYS = ['ux-overflow'];
 // Media and layout on browsed pages (#4945, #4935, parent #4904): media-* plus image weight, format, lazy and CLS (pf-img-*, pf-cls).
@@ -126,6 +126,7 @@ function privacyData(browser, opened) {
 		scripts: Number(row.scripts) || 0,
 		frames: Number(row.frames) || 0,
 		cookies: Number(row.cookies) || 0,
+		storage: Number(row.storage) || 0,
 	}));
 	return Object.assign({ keys: uniq(opened.map((f) => f.key)) }, hosts.length ? { hosts } : {});
 }

@@ -1587,6 +1587,52 @@ async function cookiesOf(context, page, host) {
 	});
 }
 
+// Non-empty localStorage/sessionStorage on third-party frames before any consent choice (#4927).
+async function storageOf(page, host) {
+	const site = siteOf(host);
+	const rows = [];
+	for (const frame of page.frames()) {
+		let hostname = '';
+		try {
+			hostname = await frame.evaluate(() => location.hostname || '');
+		} catch (error) {
+			continue;
+		}
+		const domain = String(hostname || '')
+			.replace(/^\./, '')
+			.toLowerCase();
+		if (!domain) continue;
+		const third = !(domain === site || domain.endsWith('.' + site));
+		if (!third) continue;
+		let local = 0;
+		let session = 0;
+		try {
+			local = await frame.evaluate(() => {
+				try {
+					return localStorage.length;
+				} catch (error) {
+					return 0;
+				}
+			});
+			session = await frame.evaluate(() => {
+				try {
+					return sessionStorage.length;
+				} catch (error) {
+					return 0;
+				}
+			});
+		} catch (error) {
+			continue;
+		}
+		if (local > 0)
+			rows.push({ domain: trim(domain, 60), third: true, kind: 'local', keys: Math.min(local, 50) });
+		if (session > 0)
+			rows.push({ domain: trim(domain, 60), third: true, kind: 'session', keys: Math.min(session, 50) });
+		if (rows.length >= 20) break;
+	}
+	return rows;
+}
+
 async function mobileCheck(page) {
 	return page.evaluate(() => {
 		const width = window.innerWidth;
@@ -2911,6 +2957,7 @@ async function browse(job, log, onStart) {
 		);
 		const banner = await reread(() => findBanner(page));
 		const beforeCookies = await cookiesOf(coldContext, page, host);
+		const beforeStorage = await storageOf(page, host);
 		say(bannerSay(banner, beforeCookies));
 		const consent = {
 			banner: banner.found ? banner.name || UNNAMED_BANNER : '',
@@ -2922,6 +2969,7 @@ async function browse(job, log, onStart) {
 				vendors: rec.vendors('before'),
 				cookies: beforeCookies.filter((cookie) => cookie.tracking).slice(0, 20),
 				cookieCount: beforeCookies.length,
+				storage: beforeStorage,
 			},
 			after: null,
 		};
@@ -3428,6 +3476,7 @@ module.exports = {
 	openChat,
 	launcherFacts,
 	cookiesOf,
+	storageOf,
 	CHATS,
 	CHAT_LAUNCHER,
 	ownLauncher,

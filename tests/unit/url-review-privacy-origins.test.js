@@ -26,7 +26,13 @@ test('first-party hosts are dropped and third-party hosts are counted per kind',
 	assert.equal(out.count, 3);
 	assert.equal(out.sites, 3);
 	assert.equal(out.capped, false);
-	assert.deepEqual(out.hosts[0], { host: 'www.google-analytics.com', scripts: 2, frames: 0, cookies: 0 });
+	assert.deepEqual(out.hosts[0], {
+		host: 'www.google-analytics.com',
+		scripts: 2,
+		frames: 0,
+		cookies: 0,
+		storage: 0,
+	});
 	assert.ok(out.hosts.some((h) => h.host === 'facebook.com' && h.cookies === 1));
 	assert.ok(out.hosts.some((h) => h.host === 'widget.example' && h.frames === 1));
 	assert.ok(!out.hosts.some((h) => h.host.endsWith('shop.example')));
@@ -84,6 +90,25 @@ test('busiest hosts sort first, ties by name', () => {
 	);
 });
 
+test('third-party frame storage is counted per host', () => {
+	const out = origins.summarizeOrigins(
+		{
+			start: { thirdParty: { frames: ['widget.example'] } },
+			consent: {
+				before: {
+					storage: [
+						{ domain: 'widget.example', third: true, kind: 'local', keys: 3 },
+						{ domain: 'widget.example', third: true, kind: 'session', keys: 1 },
+					],
+				},
+			},
+		},
+		SITE
+	);
+	assert.equal(out.count, 1);
+	assert.equal(out.hosts[0].storage, 2);
+});
+
 test('findings: few hosts pass; many hosts and multi cookie hosts risk (#4932)', () => {
 	const rows = [];
 	origins.findings(
@@ -112,6 +137,19 @@ test('findings: few hosts pass; many hosts and multi cookie hosts risk (#4932)',
 	assert.equal(rows[0].verdict, 'risk');
 	assert.equal(rows[1].key, 'an-origins-cookies');
 	assert.equal(rows[1].verdict, 'risk');
+});
+
+test('findings: multi storage hosts risk (#4927)', () => {
+	const rows = [];
+	const hosts = [
+		{ host: 'a.example', scripts: 0, frames: 1, cookies: 0, storage: 1 },
+		{ host: 'b.example', scripts: 0, frames: 1, cookies: 0, storage: 1 },
+	];
+	origins.findings({ count: hosts.length, sites: hosts.length, hosts }, (layer, verdict, severity, key) =>
+		rows.push({ layer, verdict, severity, key })
+	);
+	const storage = rows.find((row) => row.key === 'an-origins-storage');
+	assert.equal(storage.verdict, 'risk');
 });
 
 test('findings: empty origins emit nothing', () => {
