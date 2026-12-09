@@ -27,14 +27,15 @@ test("arena SKINS registry lists all eight live skins (no Jarvis, #3746)", () =>
 	assert.ok(block, "SKINS registry present");
 	const keys = [...block[1].matchAll(/^\t\t(\w+): \{/gm)].map((m) => m[1]);
 	assert.deepEqual(keys, SKINS);
-	assert.match(block[1], /situation: \{ board: 'console', loader: 'situation' \}/);
-	assert.match(block[1], /sigint: \{ board: 'console', loader: 'sigint' \}/);
-	assert.match(block[1], /caseboard: \{ board: 'console', loader: 'caseboard' \}/);
-	assert.match(block[1], /prism: \{ board: 'console', loader: 'prism' \}/);
-	assert.match(block[1], /monolith: \{ board: 'console', loader: 'monolith' \}/);
-	assert.match(block[1], /lattice: \{ board: 'console', loader: 'lattice' \}/);
+	assert.match(block[1], /situation: \{ board: 'console', loader: 'situation', cinema: true \}/);
+	assert.match(block[1], /sigint: \{ board: 'console', loader: 'sigint', cinema: true \}/);
+	assert.match(block[1], /caseboard: \{ board: 'console', loader: 'caseboard', cinema: true \}/);
+	assert.match(block[1], /prism: \{ board: 'console', loader: 'prism', cinema: true \}/);
+	assert.match(block[1], /monolith: \{ board: 'console', loader: 'monolith', cinema: true \}/);
+	assert.match(block[1], /lattice: \{ board: 'console', loader: 'lattice', cinema: true \}/);
 	assert.match(block[1], /lab: \{ board: 'lab' \}/);
 	assert.doesNotMatch(src, /jarvis/i);
+	assert.match(src, /ra-cinema-on/);
 });
 
 test("arena keeps the session key and loads Set A/B assets on demand", () => {
@@ -46,7 +47,7 @@ test("arena keeps the session key and loads Set A/B assets on demand", () => {
 	assert.match(src, /global: 'ReviewPrism'/);
 	assert.match(src, /global: 'ReviewMonolith'/);
 	assert.match(src, /global: 'ReviewLattice'/);
-	assert.match(src, /\?v=20261208d/);
+	assert.match(src, /\?v=20261208j/);
 	assert.match(src, /rollSkinForRun/);
 });
 

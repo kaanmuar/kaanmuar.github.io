@@ -13,24 +13,25 @@
 	const SKIN_KEY = 'qa-review-arena-skin';
 	const SKIN_FORCE_KEY = 'qa-review-arena-skin-force';
 	const BASE = 'assets/review-arena/v3/';
-	const VER = '?v=20261208d';
-	const CONSOLE_VER = '?v=20261208d';
-	const SIT_VER = '?v=20261208d';
-	const PRISM_VER = '?v=20261208d';
-	const SIGINT_VER = '?v=20261208d';
-	const CASE_VER = '?v=20261208d';
-	const MONO_VER = '?v=20261208d';
-	const LATTICE_VER = '?v=20261208d';
+	const VER = '?v=20261208j';
+	const CONSOLE_VER = '?v=20261208j';
+	const SIT_VER = '?v=20261208j';
+	const PRISM_VER = '?v=20261208j';
+	const SIGINT_VER = '?v=20261208j';
+	const CASE_VER = '?v=20261208j';
+	const MONO_VER = '?v=20261208j';
+	const LATTICE_VER = '?v=20261208j';
 	// Valid skins. board: which entity list / stages the skin plays on. loader: optional renderer library.
+	// cinema: full-bleed stage matching the design JPG frame (not the narrow log column).
 	const SKINS = {
 		lab: { board: 'lab' },
 		console: { board: 'console' },
-		situation: { board: 'console', loader: 'situation' },
-		sigint: { board: 'console', loader: 'sigint' },
-		caseboard: { board: 'console', loader: 'caseboard' },
-		prism: { board: 'console', loader: 'prism' },
-		monolith: { board: 'console', loader: 'monolith' },
-		lattice: { board: 'console', loader: 'lattice' },
+		situation: { board: 'console', loader: 'situation', cinema: true },
+		sigint: { board: 'console', loader: 'sigint', cinema: true },
+		caseboard: { board: 'console', loader: 'caseboard', cinema: true },
+		prism: { board: 'console', loader: 'prism', cinema: true },
+		monolith: { board: 'console', loader: 'monolith', cinema: true },
+		lattice: { board: 'console', loader: 'lattice', cinema: true },
 	};
 	const SKIN_IDS = Object.keys(SKINS);
 	// Renderer libraries mounted into the .ra wrap. The console is the default for every board.
@@ -566,6 +567,7 @@
 		if (panel) {
 			panel.classList.remove('ra-console-on');
 			panel.classList.remove('ra-lab-on');
+			panel.classList.remove('ra-cinema-on');
 		}
 	}
 
@@ -629,6 +631,7 @@
 		if (panel) {
 			panel.classList.add('ra-console-on');
 			panel.classList.remove('ra-lab-on');
+			panel.classList.toggle('ra-cinema-on', !!(SKINS[skin] && SKINS[skin].cinema));
 		}
 		const loader = SKINS[skin].loader || 'console';
 		// situation / prism fall back to the console when their library is missing.

@@ -50,8 +50,8 @@ CSS_FILES=(
 )
 
 rm -rf "$ANDROID" "$IOS"
-mkdir -p "$ANDROID/js" "$ANDROID/css" "$ANDROID/assets/review-arena/v3"
-mkdir -p "$IOS/js" "$IOS/css" "$IOS/assets/review-arena/v3"
+mkdir -p "$ANDROID/js" "$ANDROID/css" "$ANDROID/assets/review-arena/v3" "$ANDROID/assets/review-arena/v4-design"
+mkdir -p "$IOS/js" "$IOS/css" "$IOS/assets/review-arena/v3" "$IOS/assets/review-arena/v4-design"
 
 cp "$WEB/index.html" "$ANDROID/index.html"
 cp "$WEB/index.html" "$IOS/index.html"
@@ -68,5 +68,9 @@ for f in "${CSS_FILES[@]}"; do
 done
 cp -R "$REPO/assets/review-arena/v3/." "$ANDROID/assets/review-arena/v3/"
 cp -R "$REPO/assets/review-arena/v3/." "$IOS/assets/review-arena/v3/"
+if [ -d "$REPO/assets/review-arena/v4-design" ]; then
+	cp -R "$REPO/assets/review-arena/v4-design/." "$ANDROID/assets/review-arena/v4-design/"
+	cp -R "$REPO/assets/review-arena/v4-design/." "$IOS/assets/review-arena/v4-design/"
+fi
 
 echo "Synced arena → $ANDROID and $IOS ($(du -sh "$ANDROID" | awk '{print $1}') each)"
