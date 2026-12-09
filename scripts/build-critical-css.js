@@ -270,16 +270,34 @@ function inline(html, page, lib = deps()) {
 	return out + '\n' + pad + asyncScript(head, page) + source.slice(at);
 }
 
+/** Exact versions CI should install: package-lock when present, else package.json floor (#4954). */
+function pinnedDeps() {
+	const lockPath = path.join(ROOT, 'package-lock.json');
+	let lockPkgs = null;
+	if (fs.existsSync(lockPath)) {
+		try {
+			lockPkgs = require(lockPath).packages || {};
+		} catch {
+			lockPkgs = null;
+		}
+	}
+	const dev = require(path.join(ROOT, 'package.json')).devDependencies || {};
+	return DEPS.map((name) => {
+		const fromLock = lockPkgs && lockPkgs['node_modules/' + name] && lockPkgs['node_modules/' + name].version;
+		const fromPkg = String(dev[name] || 'latest').replace(/^[\^~]/, '');
+		return { name, version: fromLock || fromPkg };
+	});
+}
+
 function main() {
 	const args = process.argv.slice(2);
 	if (args.includes('--deps')) {
-		const dev = require(path.join(ROOT, 'package.json')).devDependencies || {};
-		console.log(DEPS.map((name) => `${name}@${String(dev[name] || 'latest').replace(/^[\^~]/, '')}`).join(' '));
+		console.log(pinnedDeps().map((d) => `${d.name}@${d.version}`).join(' '));
 		return;
 	}
 	const check = args.includes('--check');
 	const lib = deps();
-	const dev = require(path.join(ROOT, 'package.json')).devDependencies || {};
+	const pinned = pinnedDeps();
 	const pkgVersion = (name) => {
 		try {
 			let dir = path.dirname(require.resolve(name));
@@ -298,10 +316,14 @@ function main() {
 		}
 		return 'missing';
 	};
-	const resolved = DEPS.map((name) => {
-		const got = pkgVersion(name);
-		const want = String(dev[name] || '').replace(/^[\^~]/, '');
-		return { name, got, want, drift: Boolean(want && got !== want && got !== 'missing') };
+	const resolved = pinned.map((d) => {
+		const got = pkgVersion(d.name);
+		return {
+			name: d.name,
+			got,
+			want: d.version,
+			drift: Boolean(d.version && got !== d.version && got !== 'missing'),
+		};
 	});
 	const verNote = resolved.map((d) => `${d.name}@${d.got}`).join(' ');
 	const stale = [];
