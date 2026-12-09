@@ -6666,18 +6666,71 @@
 		}
 	}
 
-	// Scope note for the active probes (#4823): passive checks need no proof; CORS, open-redirect and AI chatbot probes need
-	// ownership. Shown only when one of those findings exists or the run was gated or proven. Never a pentest/protection claim.
+	// Scope note for the active probes (#4823, #4820): passive checks need no proof; CORS, open-redirect and AI chatbot probes
+	// need ownership. Shown when one of those findings exists, the run was gated or proven, or proof metadata is on the report.
+	// Never a pentest/protection claim.
 	const ACTIVE_PROBE_KEY = /^(sec-cors|sec-open-redirect|talk-ai-)/;
 
 	function probeScopeState(report) {
 		if (!report || report.softPreview || report.preview) return null;
 		const findings = report.insights && Array.isArray(report.insights.findings) ? report.insights.findings : [];
-		const hasFindings = findings.some((row) => row && ACTIVE_PROBE_KEY.test(String(row.key || '')));
+		const hasActiveFindings = findings.some((row) => row && ACTIVE_PROBE_KEY.test(String(row.key || '')));
 		const proof = report.ownerProof && report.ownerProof.kind ? report.ownerProof : null;
 		const gated = !!(report.chatTalk && report.chatTalk.status === 'needs-proof');
-		if (!hasFindings && !proof && !gated) return null;
-		return { proof: proof, gated: gated && !proof };
+		if (!hasActiveFindings && !proof && !gated) return null;
+		return { proof: proof, gated: gated && !proof, hasActiveFindings: hasActiveFindings };
+	}
+
+	function probeScopeProofWhen(proof, report) {
+		if (!proof) return '';
+		const raw = proof.at || (proof.checked && report && report.fetchedAt ? report.fetchedAt : '');
+		if (!raw) return '';
+		const when = new Date(raw);
+		if (isNaN(when)) return '';
+		const stamp = when.toLocaleString(rc.lang, {
+			timeZone: 'UTC',
+			day: 'numeric',
+			month: 'short',
+			year: 'numeric',
+			hour: '2-digit',
+			minute: '2-digit',
+		});
+		let status = '';
+		if (proof.kind === 'site') {
+			status = proof.checked
+				? rc.t('probeScopeProofLive', {
+						how: rc.t(proof.how === 'meta' ? 'probeScopeHowMeta' : 'probeScopeHowDns'),
+					})
+				: rc.t('probeScopeProofOnFile');
+		} else if (proof.kind === 'own') status = rc.t('probeScopeProofOwn');
+		else if (proof.kind === 'credentials') status = rc.t('probeScopeProofCredentials');
+		return status ? rc.t('probeScopeProofWhen', { status: status, when: stamp }) : '';
+	}
+
+	function probeScopeChips(state) {
+		const chips = ['<span class="vchip v-pass">' + esc(rc.t('probeScopeChipPassive')) + '</span>'];
+		if (state.proof && state.proof.kind === 'site') {
+			chips.push(
+				'<span class="vchip ' +
+					(state.hasActiveFindings ? 'v-pass' : 'v-person') +
+					'">' +
+					esc(rc.t(state.hasActiveFindings ? 'probeScopeChipActiveRan' : 'probeScopeChipActiveAllowed')) +
+					'</span>'
+			);
+		} else if (state.proof) {
+			chips.push('<span class="vchip v-risk">' + esc(rc.t('probeScopeChipActivePartial')) + '</span>');
+		} else if (state.gated) {
+			chips.push('<span class="vchip s-medium">' + esc(rc.t('probeScopeChipActiveSkipped')) + '</span>');
+		} else if (state.hasActiveFindings) {
+			chips.push('<span class="vchip v-pass">' + esc(rc.t('probeScopeChipActiveRan')) + '</span>');
+		}
+		return (
+			'<div class="verdict-chips probe-scope-chips" aria-label="' +
+			esc(rc.t('probeScopeAria')) +
+			'">' +
+			chips.join('') +
+			'</div>'
+		);
 	}
 
 	function paintProbeScope(report) {
@@ -6690,9 +6743,9 @@
 			return;
 		}
 		if (!box) {
-			box = document.createElement('p');
+			box = document.createElement('section');
 			box.id = 'probe-scope';
-			box.className = 'meta-line probe-scope';
+			box.className = 'probe-scope';
 			anchor.insertAdjacentElement('afterend', box);
 		}
 		let status = '';
@@ -6706,7 +6759,13 @@
 							how: rc.t(state.proof.kind === 'own' ? 'probeScopeHowOwn' : 'probeScopeHowCredentials'),
 						});
 		} else if (state.gated) status = rc.t('probeScopeNone');
-		box.textContent = rc.t('probeScopeNote') + (status ? ' ' + status : '');
+		const whenLine = probeScopeProofWhen(state.proof, report);
+		box.innerHTML =
+			probeScopeChips(state) +
+			'<p class="meta-line">' +
+			esc(rc.t('probeScopeNote') + (status ? ' ' + status : '')) +
+			'</p>' +
+			(whenLine ? '<p class="meta-line probe-scope-when">' + esc(whenLine) + '</p>' : '');
 	}
 
 	function paintTargeted(report, paid, payload) {

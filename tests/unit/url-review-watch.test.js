@@ -532,7 +532,7 @@ test.describe('the watch subsection on the page', () => {
 		});
 		assert.ok(watch.html(built, { lang: 'en', paid: true }).indexOf('/about') !== -1, 'pages show to a paid report');
 		assert.ok(watch.html(built, { lang: 'en', paid: false }).indexOf('/about') === -1, 'and not to an unpaid one');
-		// Perf and SEO ship Playwright specs; geo and media still add no other scripts (#4994).
+		// Perf, SEO and media ship Playwright specs; geo still add no other scripts (#4994, #5003).
 		assert.deepEqual(
 			watch.files(built)
 				.map((file) => file.path)
@@ -540,10 +540,24 @@ test.describe('the watch subsection on the page', () => {
 			[
 				'.github/workflows/qa-lab-watch.yml',
 				'README.md',
+				'playwright/qa-lab-media.spec.js',
 				'playwright/qa-lab-perf.spec.js',
 				'playwright/qa-lab-seo.spec.js',
 			].sort()
 		);
+	});
+
+	test('media-only watch zip ships qa-lab-media.spec.js without perf (#5003)', () => {
+		const built = report(watchCases.build(OPEN.media, EXTRAS, CTX));
+		assert.deepEqual(
+			watch.files(built)
+				.map((file) => file.path)
+				.sort(),
+			['.github/workflows/qa-lab-watch.yml', 'README.md', 'playwright/qa-lab-media.spec.js'].sort()
+		);
+		const media = watch.files(built).find((file) => file.path === 'playwright/qa-lab-media.spec.js').content;
+		assert.ok(media.indexOf('head order inversions') === -1, 'media lane must not reuse perf checks');
+		assert.ok(media.indexOf('carbon budget') === -1, 'media lane must not reuse perf checks');
 	});
 
 	test('counts read as words, one or many, in every language', () => {
@@ -711,6 +725,7 @@ test.describe('watch scripts', () => {
 			'playwright/qa-lab-seo.spec.js',
 			'playwright/qa-lab-perf.spec.js',
 			'playwright/qa-lab-forms.spec.js',
+			'playwright/qa-lab-media.spec.js',
 			'regressions/qa-lab-fixed.spec.ts',
 			'.github/workflows/qa-lab-watch.yml',
 		].forEach((file) => assert.ok(byPath.has(file), file + ' is missing'));
