@@ -359,17 +359,64 @@ function packCaptureBundleZip(bundle) {
 		files[path] = Buffer.from(String(row.base64), 'base64');
 	}
 	const zipped = zipSync(files, { level: 1 });
+	const buffer = Buffer.from(zipped);
 	return {
-		bytes: zipped.byteLength || zipped.length,
-		base64: Buffer.from(zipped).toString('base64'),
+		bytes: buffer.length,
+		base64: buffer.toString('base64'),
 		entries,
+		buffer,
 	};
 }
 
 const CAPTURE_ZIP_BASE64_MAX = 400000;
+const zipStorage = require('./url-review-capture-bundle-storage');
+
+/** Inline base64, object-storage ref, or skipped — shared by attachCaptureBundleToResult and browse(). */
+async function attachCaptureBundleZipToResult(result, raw, options) {
+	const opts = options || {};
+	if (!result || !isPlainObject(result)) return;
+	try {
+		const zip = (opts.packCaptureBundleZip || packCaptureBundleZip)(raw);
+		if (zip.base64.length <= CAPTURE_ZIP_BASE64_MAX) {
+			result.captureBundleZip = { bytes: zip.bytes, base64: zip.base64, entries: zip.entries };
+			delete result.captureBundleZipRef;
+			delete result.captureBundleZipSkipped;
+			return;
+		}
+		const storage = opts.storage != null ? opts.storage : zipStorage.storageFromFirebase();
+		const save = opts.saveCaptureBundleZip || zipStorage.saveCaptureBundleZip;
+		const ref = await save(zip.buffer, {
+			storage,
+			reportId: opts.reportId,
+			entries: zip.entries,
+		});
+		if (ref && ref.path) {
+			result.captureBundleZipRef = ref;
+			result.captureBundleZip = { bytes: zip.bytes, entries: zip.entries };
+			delete result.captureBundleZipSkipped;
+			return;
+		}
+		result.captureBundleZipSkipped = { reason: 'size', bytes: zip.bytes };
+		delete result.captureBundleZip;
+		delete result.captureBundleZipRef;
+	} catch (error) {
+		result.captureBundleZipSkipped = {
+			reason: refReason(error, opts),
+			message: String((error && error.message) || error).slice(0, 80),
+		};
+		delete result.captureBundleZip;
+		delete result.captureBundleZipRef;
+	}
+}
+
+function refReason(error, opts) {
+	if (opts && opts.saveCaptureBundleZip) return 'upload_error';
+	const msg = String((error && error.message) || error);
+	return /empty zip/i.test(msg) ? 'zip_error' : 'upload_error';
+}
 
 /** Validate, summarize, and optionally attach zip to a browser result object. */
-async function attachCaptureBundleToResult(result, { page, rec, waterfall, cookies, shots, allowZip = true }) {
+async function attachCaptureBundleToResult(result, { page, rec, waterfall, cookies, shots, allowZip = true, reportId, zipUploadStorage }) {
 	if (!result || !isPlainObject(result)) return null;
 	const storage = page ? await storageFromPage(page, cookies || []) : { cookies: cookies || [], local: [], session: [] };
 	const raw = bundleFromBrowserStart({
@@ -382,13 +429,7 @@ async function attachCaptureBundleToResult(result, { page, rec, waterfall, cooki
 	const summary = summarize(raw);
 	result.captureBundle = summary;
 	if (allowZip && summary.ok && (summary.counts.screenshots > 0 || summary.counts.domHtmlChars > 0)) {
-		try {
-			const zip = packCaptureBundleZip(raw);
-			if (zip.base64.length <= CAPTURE_ZIP_BASE64_MAX) result.captureBundleZip = zip;
-			else result.captureBundleZipSkipped = { reason: 'size', bytes: zip.bytes };
-		} catch (error) {
-			result.captureBundleZipSkipped = { reason: 'zip_error', message: String((error && error.message) || error).slice(0, 80) };
-		}
+		await attachCaptureBundleZipToResult(result, raw, { reportId, storage: zipUploadStorage });
 	}
 	return summary;
 }
@@ -410,6 +451,7 @@ module.exports = {
 	bundleFromBrowserStart,
 	bundleJsonForZip,
 	packCaptureBundleZip,
+	attachCaptureBundleZipToResult,
 	attachCaptureBundleToResult,
 	CAPTURE_ZIP_BASE64_MAX,
 };

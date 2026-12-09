@@ -3484,16 +3484,7 @@ async function browse(job, log, onStart) {
 			});
 			result.captureBundle = captureBundle.summarize(raw);
 			if (result.captureBundle.ok) {
-				try {
-					const zip = captureBundle.packCaptureBundleZip(raw);
-					if (zip.base64.length <= captureBundle.CAPTURE_ZIP_BASE64_MAX) result.captureBundleZip = zip;
-					else result.captureBundleZipSkipped = { reason: 'size', bytes: zip.bytes };
-				} catch (error) {
-					result.captureBundleZipSkipped = {
-						reason: 'zip_error',
-						message: String((error && error.message) || error).slice(0, 80),
-					};
-				}
+				await captureBundle.attachCaptureBundleZipToResult(result, raw, { reportId: job && job.reportId });
 			}
 		}
 		result.timing = timing;
