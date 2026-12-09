@@ -595,6 +595,34 @@ test('seo, geo, perf and media cases render with their own label and words in ev
 			assert.ok(fs.existsSync(path.join(__dirname, '../../assets/faces/line', id + '.svg')), id)
 		);
 	});
+
+	test('cyber watch kinds map to line faces and rank chips (#4993, #4904)', () => {
+		const cyber = {
+			lists: 'phishing',
+			linked: 'linked',
+			mail: 'mail',
+			headers: 'sec',
+			tls: 'tls',
+			a11y: 'a11y',
+			targeted: 'targeted',
+		};
+		watch.KINDS.filter((kind) => Object.prototype.hasOwnProperty.call(cyber, kind)).forEach((kind) => {
+			assert.equal(watch.WATCH_LINE_FACE[kind], cyber[kind], kind);
+		});
+		const findings = [
+			finding('sec-threatlists', 'fail', { rank: 4 }),
+			finding('sec-csp', 'risk', { rank: 9 }),
+			finding('sec-tls', 'risk', { rank: 6 }),
+			finding('a11y-contrast', 'fail', { area: 'Accessibility', rank: 11 }),
+			finding('sec-kev', 'fail', { rank: 1 }),
+		];
+		const built = report(watchCases.build(findings, EXTRAS, CTX));
+		const markup = watch.html(built, { lang: 'en', paid: true });
+		assert.match(markup, /assets\/faces\/line\/phishing\.svg/);
+		assert.match(markup, /assets\/faces\/line\/sec\.svg/);
+		assert.match(markup, /assets\/faces\/line\/targeted\.svg/);
+		assert.match(markup, /watch-rank-chip[^>]*>#1</);
+	});
 });
 
 function syntaxError(file, content, dir) {
