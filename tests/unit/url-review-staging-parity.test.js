@@ -15,6 +15,44 @@ const SAMPLE = (overrides) =>
 	(overrides.schema || '') +
 	'</head><body><h1>Hi</h1></body></html>';
 
+const resolveBaseline = (raw) => parity.resolveBaselineUrl(raw, core.preformatUrl);
+
+test.describe('resolveBaselineUrl', () => {
+	test('normalizes host casing and bare hosts to https', () => {
+		assert.deepEqual(resolveBaseline('WWW.Example.COM/pricing'), {
+			ok: true,
+			url: 'https://www.example.com/pricing',
+		});
+		assert.deepEqual(resolveBaseline('example.com/pricing/'), {
+			ok: true,
+			url: 'https://example.com/pricing',
+		});
+	});
+
+	test('strips a trailing slash on non-root paths only', () => {
+		assert.equal(resolveBaseline('https://www.example.com/pricing/').url, 'https://www.example.com/pricing');
+		assert.equal(resolveBaseline('https://www.example.com/').url, 'https://www.example.com/');
+		assert.equal(parity.pathnameWithoutTrailingSlash('/docs/guide/'), '/docs/guide');
+	});
+
+	test('rejects credentialed and malformed URLs', () => {
+		const cred = resolveBaseline('https://qa:secret@www.example.com/pricing');
+		assert.equal(cred.ok, false);
+		assert.match(cred.message, /without embedded credentials/i);
+		const privateHost = resolveBaseline('https://localhost/');
+		assert.equal(privateHost.ok, false);
+		assert.match(privateHost.message, /public website/i);
+		const junk = resolveBaseline('not a url');
+		assert.equal(junk.ok, false);
+	});
+
+	test('falls back to empty when unset or whitespace', () => {
+		assert.deepEqual(resolveBaseline(''), { ok: true, url: '' });
+		assert.deepEqual(resolveBaseline('   '), { ok: true, url: '' });
+		assert.deepEqual(resolveBaseline(), { ok: true, url: '' });
+	});
+});
+
 test('snapshot flags noindex and canonical from analyzeHtml', () => {
 	const snap = parity.snapshotFromInspect(
 		core.analyzeHtml(SAMPLE({ canonical: 'https://prod.test/', robots: 'noindex' }), {}, 'https://staging.test/'),
@@ -82,4 +120,18 @@ test('runParityCompare uses fetchBaseline outside staging lock', async () => {
 	});
 	assert.equal(out.ok, true);
 	assert.equal(out.regressions.length, 0);
+});
+
+test('runParityCompare returns null when baselineUrl is unset', async () => {
+	const out = await parity.runParityCompare({
+		baselineUrl: '',
+		stagingInspect: core.analyzeHtml(SAMPLE({}), {}, 'https://staging.test/'),
+		stagingStatus: 200,
+		stagingUrl: 'https://staging.test/',
+		inspectHtml: core.analyzeHtml,
+		fetchBaseline: async () => {
+			throw new Error('baseline fetch should not run');
+		},
+	});
+	assert.equal(out, null);
 });

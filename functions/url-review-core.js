@@ -683,15 +683,10 @@ function validateIntake(body) {
 	const stagingAsk = staging.readIntake(src);
 	stagingAsk.errors.forEach((row) => fieldError(errors, row.field, row.message));
 	let baselineUrl = '';
-	if (stagingAsk.staging && String(src.baselineUrl || '').trim()) {
-		try {
-			const parsed = preformatUrl(src.baselineUrl);
-			if (parsed.username || parsed.password) {
-				fieldError(errors, 'baselineUrl', 'Enter the production URL without embedded credentials.');
-			} else baselineUrl = parsed.toString();
-		} catch (error) {
-			fieldError(errors, 'baselineUrl', error.message || 'Enter a valid https production URL to compare.');
-		}
+	if (stagingAsk.staging) {
+		const resolved = stagingParity.resolveBaselineUrl(src.baselineUrl, preformatUrl);
+		if (!resolved.ok) fieldError(errors, 'baselineUrl', resolved.message);
+		else baselineUrl = resolved.url;
 	}
 	const kept = scope && stagingAsk.staging ? staging.capScope(scope.pages, scope.depth) : scope;
 	let target = null;
@@ -9272,5 +9267,6 @@ module.exports = {
 	iconData,
 	checkShareImage,
 	assertPublic,
+	normalizeUrl,
 	pinnedLookup,
 };

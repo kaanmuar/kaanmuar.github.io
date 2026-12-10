@@ -44,6 +44,42 @@ function snapshotFromInspect(inspect, status, url) {
 	};
 }
 
+const BASELINE_CREDENTIALS_MSG = 'Enter the production URL without embedded credentials.';
+const BASELINE_INVALID_MSG = 'Enter a valid https production URL to compare.';
+
+function pathnameWithoutTrailingSlash(pathname) {
+	const path = pathname || '/';
+	if (path === '/') return '/';
+	return path.replace(/(?<!\/)\/+$/, '') || '/';
+}
+
+/**
+ * Normalize optional production baseline URL for staging parity (#5026 / #5050).
+ * @param {string} raw
+ * @param {function} preformatUrl - url-review-core preformatUrl
+ * @returns {{ ok: true, url: string } | { ok: false, message: string }}
+ */
+function resolveBaselineUrl(raw, preformatUrl) {
+	const trimmed = String(raw || '').trim();
+	if (!trimmed) return { ok: true, url: '' };
+	const format = typeof preformatUrl === 'function' ? preformatUrl : null;
+	if (!format) return { ok: false, message: BASELINE_INVALID_MSG };
+	try {
+		const parsed = format(trimmed);
+		if (parsed.username || parsed.password) {
+			return { ok: false, message: BASELINE_CREDENTIALS_MSG };
+		}
+		parsed.pathname = pathnameWithoutTrailingSlash(parsed.pathname);
+		return { ok: true, url: parsed.toString() };
+	} catch (error) {
+		const msg = (error && error.message) || BASELINE_INVALID_MSG;
+		if (/username and password/i.test(msg)) {
+			return { ok: false, message: BASELINE_CREDENTIALS_MSG };
+		}
+		return { ok: false, message: msg };
+	}
+}
+
 const REGRESSION_KINDS = {
 	STATUS: 'status-shift',
 	NOINDEX_GAIN: 'noindex-on-staging',
@@ -179,6 +215,8 @@ async function runParityCompare(opts) {
 
 module.exports = {
 	REGRESSION_KINDS,
+	pathnameWithoutTrailingSlash,
+	resolveBaselineUrl,
 	snapshotFromInspect,
 	diffSnapshots,
 	runParityCompare,

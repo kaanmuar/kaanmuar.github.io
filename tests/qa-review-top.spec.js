@@ -316,7 +316,7 @@ test.describe('A first review from the hero (#2756)', () => {
 		await expect(page.locator('#sign-in-done')).toBeVisible();
 		await page.locator('#url').fill('example.com');
 		await page.locator('#name').fill('Ana');
-		await page.locator('#reasons input[type="radio"]').first().check();
+		await page.locator('select[name="reasonCode"]').selectOption({ index: 1 });
 		await expect(page.locator('#review-needs')).toBeHidden();
 	});
 
@@ -417,7 +417,7 @@ test.describe('The You step (#2769)', () => {
 		await expect(page.locator('#sign-in-done')).toBeVisible();
 		await page.locator('#url').fill('carlosandmunoz.com');
 		await page.locator('#name').fill('Ana');
-		await page.locator('#reasons input[value="own"]').check();
+		await page.locator('select[name="reasonCode"]').selectOption('own');
 		const you = page.locator('#req-you');
 		await expect(page.locator('#own-note')).toBeVisible();
 		await expect(you).toHaveClass(/\bdone\b/);
@@ -430,7 +430,7 @@ test.describe('The You step (#2769)', () => {
 		await expect(you.locator('.tg-count')).not.toHaveText('✓');
 		await expect(page.locator('#review-needs button[data-step="you"]')).toBeVisible();
 
-		await page.locator('#reasons input[value="redesign"]').check();
+		await page.locator('select[name="reasonCode"]').selectOption('redesign');
 		await expect(page.locator('#email-error')).toBeEmpty();
 		await expect(page.locator('#own-note')).toBeHidden();
 		await expect(you).toHaveClass(/\bdone\b/);
@@ -447,7 +447,7 @@ test.describe('The You step (#2769)', () => {
 		await expect(page.locator('#sign-in-done')).toBeVisible();
 		await page.locator('#url').fill('carlosandmunoz.com');
 		await page.locator('#name').fill('Ana');
-		await page.locator('#reasons input[value="own"]').check();
+		await page.locator('select[name="reasonCode"]').selectOption('own');
 		await softThenPaidUnlock(page, expect);
 		await expect(page.locator('#email-error')).not.toBeEmpty();
 		await page.locator('#url').fill('example.com');
@@ -464,7 +464,7 @@ test.describe('The You step (#2769)', () => {
 		await expect(page.locator('#sign-in-done')).toBeVisible();
 		await page.locator('#url').fill('carlosandmunoz.com');
 		await page.locator('#name').fill('Ana');
-		await page.locator('#reasons input[value="own"]').check();
+		await page.locator('select[name="reasonCode"]').selectOption('own');
 		await softThenPaidUnlock(page, expect);
 		await expect(page.locator('#email-error')).toHaveText(
 			'Usa un correo del mismo dominio que el sitio. Eso muestra que el buzón está en ese host. No prueba la propiedad legal.'
@@ -931,6 +931,36 @@ test.describe('Report section index (#2770)', () => {
 			return hits;
 		});
 
+	// Report finding advice (long contrast-ratio copy) must stay left of the fixed Back to top on phones (#5045).
+	const adviceClearOfBackTop = (page) =>
+		page.evaluate(() => {
+			const fab = document.getElementById('report-top');
+			const box =
+				fab && !fab.hidden && fab.getClientRects().length ? fab.getBoundingClientRect() : null;
+			if (!box) return { ready: false, hits: [] };
+			const hits = [];
+			for (const article of document.querySelectorAll('#report .advice article')) {
+				const pad = parseFloat(getComputedStyle(article).paddingRight);
+				if (pad < 50) hits.push('pad ' + pad.toFixed(1));
+				const walker = document.createTreeWalker(article, NodeFilter.SHOW_TEXT);
+				for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+					if (!node.textContent.trim()) continue;
+					const range = document.createRange();
+					range.selectNodeContents(node);
+					for (const line of range.getClientRects()) {
+						if (
+							line.left < box.right &&
+							box.left < line.right &&
+							line.top < box.bottom &&
+							box.top < line.bottom
+						)
+							hits.push(node.textContent.trim().slice(0, 48));
+					}
+				}
+			}
+			return { ready: true, hits };
+		});
+
 	for (const [lang, backTop] of Object.entries({
 		en: 'Back to top',
 		es: 'Volver arriba',
@@ -966,6 +996,32 @@ test.describe('Report section index (#2770)', () => {
 			await expect(dash).not.toHaveClass(/\bbar-on\b/);
 		});
 	}
+
+	test('on a 320px phone long report advice keeps right inset and stays clear of Back to top (#2968, #5045)', async ({
+		page,
+	}) => {
+		await page.setViewportSize({ width: 320, height: 844 });
+		await openSample(page);
+		const dash = page.locator('#dash-overlay');
+		await dash.evaluate((el) => {
+			const long =
+				[...document.querySelectorAll('#report .advice article')].find((article) =>
+					/(contrast|form controls have no label)/i.test(article.textContent)
+				) || document.getElementById('findings');
+			long.scrollIntoView({ block: 'center' });
+			el.scrollBy(0, 200);
+		});
+		await expect(page.getByRole('button', { name: 'Back to top', exact: true })).toBeVisible();
+		await page.evaluate(() => document.fonts.ready);
+		await expect.poll(() => adviceClearOfBackTop(page)).toEqual({ ready: true, hits: [] });
+		const longPad = await page.evaluate(() => {
+			const article = [...document.querySelectorAll('#report .advice article')].find((el) =>
+				/(contrast|form controls have no label)/i.test(el.textContent)
+			);
+			return article ? parseFloat(getComputedStyle(article).paddingRight) : 0;
+		});
+		expect(longPad).toBeGreaterThanOrEqual(52);
+	});
 
 	test('on wider screens Back to top is the same round icon and covers no report text at 1024 and 1440px (#2968)', async ({
 		page,

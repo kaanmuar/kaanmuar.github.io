@@ -510,15 +510,15 @@ def build(source, code, data):
     s = swap(
         s,
         '<h1 id="studio-title" class="display">\n'
-        "                <span>Can AI search</span>\n"
-        '                <span class="display-em">read and cite</span>\n'
-        "                <span>your site, and does</span>\n"
-        "                <span>your local profile match?</span>",
+        "                    <span>Can AI search</span>\n"
+        '                    <span class="display-em">read and cite</span>\n'
+        "                    <span>your site, and does</span>\n"
+        "                    <span>your local profile match?</span>",
         f'<h1 id="studio-title" class="display" lang="{code}" translate="no">\n'
-        f"                <span>{d[0]}</span>\n"
-        f'                <span class="display-em">{d[1]}</span>\n'
-        f"                <span>{d[2]}</span>\n"
-        f"                <span>{d[3]}</span>",
+        f"                    <span>{d[0]}</span>\n"
+        f'                    <span class="display-em">{d[1]}</span>\n'
+        f"                    <span>{d[2]}</span>\n"
+        f"                    <span>{d[3]}</span>",
     )
     s = structured(s, code)
     s = header(s, code)

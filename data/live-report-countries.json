@@ -2018,6 +2018,19 @@
    ],
    "at": "2026-11-15"
   },
+  "barately.store": {
+   "country": "GT",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry GT",
+    "phone +50242163563",
+    "address names GT",
+    "locale es-GT"
+   ],
+   "at": "2026-12-10"
+  },
   "barralaestrella.com": {
    "country": "PA",
    "scope": "country",
@@ -2454,6 +2467,19 @@
     "registered in the UK printed (legal/contact page)"
    ],
    "at": "2026-11-09"
+  },
+  "bowpi.com": {
+   "country": "GT",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry GT",
+    "schema.org addressCountry GT (legal/contact page)",
+    "phone +502 3566 9894",
+    "phone +502 3566 9894 (legal/contact page)"
+   ],
+   "at": "2026-12-10"
   },
   "brandlyit.com": {
    "country": "AG",
@@ -2892,6 +2918,19 @@
     "in the CrUX top sites of ZA only"
    ],
    "at": "2026-11-09"
+  },
+  "capitalguatemala.com": {
+   "country": "GT",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry GT",
+    "schema.org addressCountry GT (legal/contact page)",
+    "phone +50252137252",
+    "phone +50252137252 (legal/contact page)"
+   ],
+   "at": "2026-12-10"
   },
   "caranddriver.com": {
    "country": "US",
@@ -3661,6 +3700,58 @@
    ],
    "at": "2026-11-09"
   },
+  "citymax-adv.com": {
+   "country": "GT",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry GT",
+    "phone +(502)2235-1717",
+    "phone +(502)2235-1717 (legal/contact page)",
+    "locale es-GT"
+   ],
+   "at": "2026-12-10"
+  },
+  "citymax-dmd.com": {
+   "country": "GT",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry GT",
+    "Google Maps link in GT",
+    "Google Maps link in GT (legal/contact page)",
+    "locale es-GT"
+   ],
+   "at": "2026-12-10"
+  },
+  "citymax-gt.com": {
+   "country": "GT",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry GT",
+    "Google Maps link in GT",
+    "Google Maps link in GT (legal/contact page)",
+    "address names GT"
+   ],
+   "at": "2026-12-10"
+  },
+  "citymax-mix.com": {
+   "country": "GT",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry GT",
+    "Google Maps link in GT",
+    "Google Maps link in GT (legal/contact page)",
+    "locale es-GT"
+   ],
+   "at": "2026-12-10"
+  },
   "cityviewdentaltoronto.com": {
    "country": "CA",
    "scope": "country",
@@ -3751,6 +3842,19 @@
     "phone +506 8470 2777 (legal/contact page)"
    ],
    "at": "2026-12-02"
+  },
+  "clickguatemala.com": {
+   "country": "GT",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    "phone +502 2324-9922",
+    "phone +502-23249922 (legal/contact page)",
+    "address names GT",
+    "address names GT (legal/contact page)"
+   ],
+   "at": "2026-12-10"
   },
   "clima-power.com": {
    "country": "EC",
@@ -6788,6 +6892,19 @@
    ],
    "at": "2026-11-17"
   },
+  "electronicarych.com": {
+   "country": "GT",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    "phone +502 24767800",
+    "phone +50249177168 (legal/contact page)",
+    "address names GT (legal/contact page)",
+    "locale es-GT"
+   ],
+   "at": "2026-12-10"
+  },
   "elektronotdienst.berlin": {
    "country": "DE",
    "scope": "country",
@@ -9235,6 +9352,19 @@
    ],
    "at": "2026-11-13"
   },
+  "grupotalaguatemala.com": {
+   "country": "GT",
+   "scope": "country",
+   "confidence": 0.88,
+   "by": "signals",
+   "evidence": [
+    "phone +502 5460-6061",
+    "phone +502 5460-6061 (legal/contact page)",
+    "Google Maps link in GT (legal/contact page)",
+    "RDAP registrant in GT"
+   ],
+   "at": "2026-12-10"
+  },
   "grupotribaldos.com": {
    "country": "PA",
    "scope": "country",
@@ -10213,6 +10343,18 @@
     "written in es, spoken in CL"
    ],
    "at": "2026-11-14"
+  },
+  "iclcentrolaser.com": {
+   "country": "GT",
+   "scope": "country",
+   "confidence": 0.88,
+   "by": "signals",
+   "evidence": [
+    "phone +50223764611",
+    "Google Maps link in GT",
+    "address names GT"
+   ],
+   "at": "2026-12-10"
   },
   "icmed.ro": {
    "country": "RO",
@@ -15081,6 +15223,19 @@
     "address names PA (legal/contact page)"
    ],
    "at": "2026-12-05"
+  },
+  "paggo.com": {
+   "country": "GT",
+   "scope": "country",
+   "confidence": 0.86,
+   "by": "signals",
+   "evidence": [
+    "phone +50222942220",
+    "phone +50222942220 (legal/contact page)",
+    "address names GT",
+    "RDAP registrant in GT"
+   ],
+   "at": "2026-12-10"
   },
   "paginasamarillas.com.gt": {
    "country": "GT",
@@ -21807,6 +21962,17 @@
    ],
    "at": "2026-11-11"
   },
+  "urbangt.store": {
+   "country": "GT",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry GT",
+    "written in es, spoken in GT"
+   ],
+   "at": "2026-12-10"
+  },
   "urbanomontevideo.com": {
    "country": "UY",
    "scope": "country",
@@ -22121,6 +22287,18 @@
     "in the CrUX top sites of PE only"
    ],
    "at": "2026-11-09"
+  },
+  "viajareslomio.com": {
+   "country": "GT",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry GT",
+    "phone +50223168161",
+    "written in es, spoken in GT"
+   ],
+   "at": "2026-12-10"
   },
   "viber.com": {
    "country": "",
@@ -22846,6 +23024,19 @@
     "in the CrUX top sites of BZ only"
    ],
    "at": "2026-11-09"
+  },
+  "wowmk.com": {
+   "country": "GT",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry GT",
+    "phone +502-6661-5420",
+    "Google Maps link in GT",
+    "written in es, spoken in GT"
+   ],
+   "at": "2026-12-10"
   },
   "wubook.net": {
    "country": "IT",

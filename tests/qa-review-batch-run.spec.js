@@ -107,7 +107,7 @@ async function open(page, { runsLeft = 10, free = false, refuseReason = false } 
 }
 
 async function pickReason(page) {
-	await page.locator('input[name="reasonCode"][value="redesign"]').check({ force: true });
+	await page.locator('select[name="reasonCode"]').selectOption('redesign');
 }
 
 async function shot(page, name) {
@@ -224,7 +224,7 @@ test('"The site is mine" with a mail on another domain names the hosts and start
 	await page.locator('[data-url-mode="many"]').click();
 	await page.locator('#batch-text').fill('https://a.example/\nhttps://shop.other.test/\nhttps://www.example.com/');
 	await page.locator('#name').fill('Ana');
-	await page.locator('input[name="reasonCode"][value="own"]').check({ force: true });
+	await page.locator('select[name="reasonCode"]').selectOption('own');
 	await page.locator('#review-btn').click();
 	await expect(page.locator('#batch-error')).toContainText('a.example, shop.other.test');
 	await expect(page.locator('#batch-error')).not.toContainText('www.example.com');

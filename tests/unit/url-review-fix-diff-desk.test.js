@@ -159,6 +159,40 @@ test('deskQueueRereview resolves finding key before queueing (#4854)', async () 
 	assert.equal(saved.findings[0].key, 'sec-hsts');
 });
 
+test('deskRow surfaces persisted verifyLoop for fix-diff data (#5040)', async () => {
+	const deskOutcomes = require('../../functions/url-review-fix-diff-desk-outcomes');
+	const verifyLoop = {
+		at: '2026-12-01T00:00:00.000Z',
+		phase: 'approve',
+		capture: {
+			ok: true,
+			urls: ['https://shop.example.com/llms.txt'],
+			summaries: [{ ok: true, domHtmlChars: 120, url: 'https://shop.example.com/llms.txt' }],
+		},
+		indexnow: {
+			attempted: true,
+			desk: { ok: true, indexnow: 202 },
+			contentGap: null,
+		},
+	};
+	const row = fixDiffDesk.deskRow('p9', { status: 'approved', verifyLoop });
+	assert.equal(row.verifyLoop.phase, 'approve');
+	assert.equal(row.verifyLoop.capture.urls.length, 1);
+	assert.equal(row.verifyLoop.indexnow.desk.ok, true);
+	const enriched = await deskOutcomes.enrichPackRow(null, row, {});
+	assert.equal(enriched.verifyLoopView.phase, 'approve');
+	assert.equal(enriched.verifyLoopView.capture.ok, true);
+	assert.match(enriched.verifyLoopView.indexnow.desk.label, /OK/);
+	const db = memoryDb({
+		[fixDiffDesk.COLLECTION]: {
+			p9: { status: 'approved', kind: 'git', findingId: 'geo-llms', verifyLoop },
+		},
+	});
+	const rows = await fixDiffDesk.deskRows(db, { enrich: true });
+	assert.equal(rows[0].verifyLoop.phase, 'approve');
+	assert.equal(rows[0].verifyLoopView.tone, 'good');
+});
+
 test('enqueue stores a row for the desk list', async () => {
 	const db = memoryDb();
 	const out = await fixDiffDesk.enqueue(
