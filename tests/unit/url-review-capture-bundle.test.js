@@ -164,3 +164,109 @@ test('packCaptureBundleZip lists bundle.json and screenshot paths', () => {
 	assert.equal(parsed.screenshots[0].name, 'desktop.jpg');
 	assert.equal(parsed.screenshots[0].base64, undefined);
 });
+
+test('domFromBrowserStart truncates oversized html', () => {
+	const huge = 'a'.repeat(bundle.CAPTURE_DOM_HTML_MAX + 99);
+	const dom = bundle.domFromBrowserStart({ html: huge, url: 'https://acme.test/', finalUrl: 'https://acme.test/' });
+	assert.equal(dom.html.length, bundle.CAPTURE_DOM_HTML_MAX);
+	assert.equal(dom.htmlCut, true);
+});
+
+test('fetchCaptureUrl rejects a redirect hop to link-local metadata', async () => {
+	const core = require('../../functions/url-review-core');
+	const fetchFn = async (url) => {
+		if (String(url).startsWith('https://example.com/')) {
+			return {
+				status: 302,
+				headers: { get: (name) => (name === 'location' ? 'https://169.254.169.254/latest/meta-data/' : '') },
+			};
+		}
+		return { status: 200, url, headers: { get: () => 'text/html' }, text: async () => '<html></html>' };
+	};
+	const out = await bundle.fetchCaptureUrl('https://example.com/', {
+		fetch: fetchFn,
+		normalizeUrl: core.normalizeUrl,
+		assertPublic: async () => '93.184.215.14',
+	});
+	assert.equal(out.ok, false);
+	assert.ok(['redirect-invalid', 'redirect-private'].includes(out.reason));
+});
+
+test('fetchCaptureUrl allows a two-hop https chain to www', async () => {
+	const core = require('../../functions/url-review-core');
+	const publicOk = async (host) => {
+		if (host === 'example.com' || host === 'www.example.com') return '93.184.215.14';
+		throw new Error('That host points at a private address.');
+	};
+	const fetchFn = async (url) => {
+		if (url === 'https://example.com/') {
+			return {
+				status: 302,
+				headers: { get: (name) => (name === 'location' ? 'https://www.example.com/' : '') },
+			};
+		}
+		return { status: 200, url, headers: { get: () => 'text/html' }, text: async () => '<html>ok</html>' };
+	};
+	const out = await bundle.fetchCaptureUrl('https://example.com/', {
+		fetch: fetchFn,
+		normalizeUrl: core.normalizeUrl,
+		assertPublic: publicOk,
+	});
+	assert.equal(out.ok, true);
+	assert.equal(out.url, 'https://www.example.com/');
+	assert.equal(out.hops, 1);
+	assert.match(out.body, /ok/);
+});
+
+test('fetchCaptureUrl rejects more than five redirect hops', async () => {
+	const publicOk = async () => '93.184.215.14';
+	let n = 0;
+	const fetchFn = async (url) => {
+		n += 1;
+		if (n <= 6) {
+			return {
+				status: 302,
+				headers: { get: () => 'https://hop' + n + '.public.test/' },
+			};
+		}
+		return { status: 200, url, headers: { get: () => 'text/html' }, text: async () => '<html></html>' };
+	};
+	const normalizeUrl = (raw) => {
+		const parsed = new URL(raw);
+		if (!parsed.hostname.endsWith('.public.test') && parsed.hostname !== 'public.test') {
+			throw new Error('Enter a valid https URL.');
+		}
+		parsed.hash = '';
+		return parsed;
+	};
+	const out = await bundle.fetchCaptureUrl('https://public.test/', {
+		fetch: fetchFn,
+		normalizeUrl,
+		assertPublic: publicOk,
+	});
+	assert.equal(out.ok, false);
+	assert.equal(out.reason, 'too-many-redirects');
+});
+
+test('fetchCaptureUrl rejects an oversized response body', async () => {
+	const publicOk = async () => '93.184.215.14';
+	const fetchFn = async (url) => ({
+		status: 200,
+		url,
+		headers: {
+			get: (name) => (name === 'content-type' ? 'text/html' : name === 'content-length' ? String(bundle.CAPTURE_FETCH_BODY_MAX + 1) : ''),
+		},
+		text: async () => 'x',
+	});
+	const out = await bundle.fetchCaptureUrl('https://public.test/', {
+		fetch: fetchFn,
+		normalizeUrl: (raw) => {
+			const parsed = new URL(raw);
+			parsed.hash = '';
+			return parsed;
+		},
+		assertPublic: publicOk,
+	});
+	assert.equal(out.ok, false);
+	assert.equal(out.reason, 'oversized-body');
+});

@@ -5,6 +5,8 @@ const assert = require('node:assert/strict');
 const wire = require('../../functions/url-review-fix-diff-verify-wire');
 const fixDiffDesk = require('../../functions/url-review-fix-diff-desk');
 
+const testAssertPublic = async () => '93.184.215.14';
+
 const KEY = 'a'.repeat(32);
 const NOW = Date.parse('2026-12-09T20:00:00Z');
 const HTML = '<!doctype html><html><head><title>t</title></head><body><h1>ok</h1></body></html>';
@@ -79,7 +81,7 @@ test('capturePackUrls builds capture_bundle-shaped dom from fetch', async () => 
 		headers: { get: () => 'text/html' },
 	});
 	const pack = { id: 'p1', host: 'shop.example.com', kind: 'git', path: 'llms.txt', status: 'pending' };
-	const out = await wire.capturePackUrls(pack, { fetch: fetchFn });
+	const out = await wire.capturePackUrls(pack, { fetch: fetchFn, assertPublic: testAssertPublic });
 	assert.equal(out.ok, true);
 	assert.equal(out.urls[0], 'https://shop.example.com/llms.txt');
 	assert.equal(out.captures[0].bundle.version, wire.BUNDLE_VERSION);
@@ -126,6 +128,7 @@ test('afterApprove pings IndexNow desk when pack approved and desk flag on', asy
 			env: { URL_REVIEW_FIX_DIFF_VERIFY: '1', URL_REVIEW_INDEXNOW_DESK: '1' },
 			key: KEY,
 			fetch: fetchFn,
+			assertPublic: testAssertPublic,
 			nowMs: NOW,
 			note: (t) => lines.push(t),
 		}
@@ -248,6 +251,7 @@ test('afterEnqueue only captures when verify on (no desk ping for pending)', asy
 		env: { URL_REVIEW_FIX_DIFF_VERIFY: '1', URL_REVIEW_INDEXNOW_DESK: '1' },
 		key: KEY,
 		fetch: fetchFn,
+		assertPublic: testAssertPublic,
 	});
 	assert.equal(batch.results.length, 1);
 	assert.equal(batch.results[0].capture.ok, true);
