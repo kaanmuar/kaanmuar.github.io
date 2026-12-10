@@ -43,6 +43,16 @@ for (let i = 0; i < 5; i++) {
 }
 assert.equal(last.permission, 'deny');
 assert.ok(/CIRCUIT_BREAKER/.test(last.agent_message));
+assert.ok(/cb:once/.test(last.user_message));
+
+// One more identical run after grantOnce
+cb.grantOnce('c1');
+last = cb.check('c1', 'Shell', { command: 'npm test -- --runInBand' });
+assert.equal(last.permission, 'allow');
+assert.ok(/CIRCUIT_ONCE/.test(last.agent_message));
+// Next identical denies again
+last = cb.check('c1', 'Shell', { command: 'npm test -- --runInBand' });
+assert.equal(last.permission, 'deny');
 
 // Poll exempt
 assert.equal(cb.check('c2', 'Shell', { command: 'git status -sb' }), null);

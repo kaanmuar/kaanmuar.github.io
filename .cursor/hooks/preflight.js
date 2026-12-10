@@ -174,8 +174,32 @@ function writeHandoff(input) {
 }
 
 // Scripted requests: short, exact phrasings that need a script, not a model. Prefix "agent:" to skip.
+const circuitBreaker = (() => {
+	try {
+		return require(path.join(__dirname, 'lib', 'circuit-breaker.js'));
+	} catch {
+		return null;
+	}
+})();
+
 const HANDLERS = [
 	[/^(quota|usage|budget)\??$/i, () => plan.quotaLine(plan.readCache(), Date.now())],
+	[
+		/^cb:once\b/i,
+		(_m, input) => {
+			if (!circuitBreaker) return 'Circuit breaker lib missing.';
+			circuitBreaker.grantOnce(input.conversation_id || 'none');
+			return 'Circuit breaker: one more identical tool call allowed. Ask the agent to retry that command.';
+		},
+	],
+	[
+		/^cb:?\s*reset\b/i,
+		(_m, input) => {
+			if (!circuitBreaker) return 'Circuit breaker lib missing.';
+			circuitBreaker.reset(input.conversation_id || 'none');
+			return 'Circuit breaker cleared for this chat.';
+		},
+	],
 	[
 		/^move #?(\d+) to (backlog|next|design|dev|qa|stg|prod|done)$/i,
 		(m) => {
@@ -330,6 +354,22 @@ async function onPrompt(input) {
 		syncDailyFix();
 	} catch {}
 	if (/^agent:/i.test(prompt)) return out({ continue: true });
+
+	// Allow one more identical tool run without leaving the chat (#5072 daily-use escape).
+	if (/^cb:once\b/i.test(prompt) && circuitBreaker) {
+		circuitBreaker.grantOnce(id);
+		const rest = prompt.replace(/^cb:once\s*/i, '').trim();
+		if (!rest) {
+			log({ id, kind: 'cb-once' });
+			return out({
+				continue: false,
+				user_message:
+					'Circuit breaker: one more identical tool call is allowed. Tell the agent to retry (or send `cb:once <your next ask>`).',
+			});
+		}
+		prompt = rest;
+		input = { ...input, prompt: rest };
+	}
 
 	if (prompt.length <= 60) {
 		for (const [re, run] of HANDLERS) {

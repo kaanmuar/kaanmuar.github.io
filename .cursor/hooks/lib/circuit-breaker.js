@@ -27,7 +27,7 @@ function load(id) {
 	try {
 		return JSON.parse(fs.readFileSync(fileFor(id), 'utf8'));
 	} catch {
-		return { sig: '', count: 0, nudged: false, at: 0 };
+		return { sig: '', count: 0, nudged: false, at: 0, allowOnce: false };
 	}
 }
 
@@ -81,15 +81,30 @@ function check(conversationId, toolName, toolInput) {
 		row.nudged = false;
 	}
 	row.at = Date.now();
+
+	// One intentional extra run after hard trip (user said cb:once / force:). Consumed here.
+	if (row.allowOnce && row.count >= HARD) {
+		row.allowOnce = false;
+		row.count = HARD - 1; // re-arm: next identical call hard-denies again
+		save(id, row);
+		return {
+			permission: 'allow',
+			agent_message: `CIRCUIT_ONCE(#5072): allowing one more identical ${toolName}; next repeat will deny again.`,
+		};
+	}
+
 	save(id, row);
 
 	if (row.count >= HARD) {
 		return {
 			permission: 'deny',
-			user_message: `Tool-loop circuit breaker (#5072): ${toolName} repeated ${row.count}× with the same args.`,
+			user_message:
+				`Tool-loop circuit breaker (#5072): ${toolName} repeated ${row.count}× with the same args.\n` +
+				`Need one more run in this chat? Reply \`cb:once\` (or \`force:\`) then ask the agent to retry.\n` +
+				`Or change the command / approach so the signature differs.`,
 			agent_message:
 				`CIRCUIT_BREAKER: identical ${toolName} call repeated ${row.count} times. Stop looping. ` +
-				`State a root-cause hypothesis, change the approach, or ask Carlos. Do not retry the same call.`,
+				`Tell Carlos to send \`cb:once\` for one more identical run, or change the command. Do not retry the same call until then.`,
 		};
 	}
 	if (row.count >= SOFT && !row.nudged) {
@@ -120,4 +135,14 @@ function reset(conversationId) {
 	} catch {}
 }
 
-module.exports = { check, reset, signature, SOFT, HARD };
+/** Grant exactly one more identical call after a hard trip (from beforeSubmitPrompt). */
+function grantOnce(conversationId) {
+	const id = conversationId || 'none';
+	const row = load(id);
+	row.allowOnce = true;
+	row.at = Date.now();
+	save(id, row);
+	return row;
+}
+
+module.exports = { check, reset, grantOnce, signature, SOFT, HARD };

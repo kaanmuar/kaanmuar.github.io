@@ -1,9 +1,19 @@
 #!/usr/bin/env bash
 # #5072 Install auto-handoff libs into ~/.cursor/hooks and patch live CursorQuota bridge.
+# Carlos (macOS) and Juan (Windows): run from a checkout of this repo after pull.
+#   bash scripts/install-token-hooks.sh
+# Requires: node + python3 on PATH. Repo project hooks apply automatically in this workspace;
+# this script installs the *global* sticky/circuit pieces + optional live bridge patch.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-DEST="$HOME/.cursor/hooks"
-BRIDGE="$HOME/Library/Application Support/Cursor/AgentStores/cursor_agent_stores/u452212433/files/cursor-usage/quota-app/bridge"
+DEST="${CURSOR_HOOKS_DIR:-$HOME/.cursor/hooks}"
+if [[ "$(uname -s)" == MINGW* || "$(uname -s)" == MSYS* || "$(uname -s)" == CYGWIN* || -n "${WINDIR:-}" ]]; then
+  # Git-Bash / Windows: AgentStores path differs; bridge patch is best-effort.
+  BRIDGE="${CURSORQUOTA_BRIDGE:-$HOME/AppData/Roaming/Cursor/AgentStores}"
+  echo "Windows install: copying hooks to $DEST (bridge patch skipped unless CURSORQUOTA_BRIDGE points at bridge/)."
+else
+  BRIDGE="${CURSORQUOTA_BRIDGE:-$HOME/Library/Application Support/Cursor/AgentStores/cursor_agent_stores/u452212433/files/cursor-usage/quota-app/bridge}"
+fi
 
 mkdir -p "$DEST/lib"
 cp -R "$ROOT/.cursor/hooks/lib/." "$DEST/lib/"
@@ -34,7 +44,7 @@ if [[ -f "$TP" ]] && ! grep -q 'auto-handoff' "$TP"; then
   echo "NOTE: manually sync token-preflight.js with repo preflight auto-handoff (#5072) if global sticky gate is needed."
 fi
 
-# Ensure bridge archiveSession exists
+# Ensure bridge archiveSession exists (mac live AgentStores path; optional on Juan's PC)
 AH="$BRIDGE/agent-host.mjs"
 if [[ -f "$AH" ]] && ! grep -q 'archiveSession' "$AH"; then
   python3 - <<PY
@@ -67,4 +77,6 @@ if [[ -f "$BRIDGE/server.mjs" && -f "$PATCH" ]]; then
 fi
 
 echo "Installed #5072 token hooks into $DEST"
-echo "Restart CursorQuota bridge / Cursor to pick up bridge route changes."
+echo "Restart Cursor (and CursorQuota bridge on the Mac) to pick up hook/bridge changes."
+echo "Escapes: force:  |  cb:once  |  cb reset  |  quota"
+echo "Juan: pull this branch/main after merge, run this script once, open the repo so project hooks load (#2115)."

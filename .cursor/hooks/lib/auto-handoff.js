@@ -231,6 +231,43 @@ function continuePrompt(handoff) {
 	].join('\n');
 }
 
+async function focusAndForward(successorId, pendingPrompt) {
+	const notes = [];
+	try {
+		await bridgeRequest('POST', `/api/chats/${successorId}/open`, {});
+		notes.push('Focused the successor chat on this Mac.');
+	} catch (e) {
+		notes.push(`Could not auto-focus (${e.message}). Open chat \`${successorId}\` in the Agents sidebar.`);
+	}
+	const pending = String(pendingPrompt || '').trim();
+	if (pending && !/^(force:|cb:once|handoff)\b/i.test(pending) && pending.length > 2) {
+		try {
+			await bridgeRequest('POST', `/api/chats/${successorId}/send`, {
+				text: `Pending request forwarded from the handed-off chat:\n\n${pending}`,
+			});
+			notes.push('Forwarded your pending request into that chat (it will run there).');
+		} catch (e) {
+			notes.push(`Could not forward your request (${e.message}). Paste it into the new chat.`);
+		}
+	}
+	return notes;
+}
+
+function openHints(successorId, handoffPath) {
+	const cfg = bridgeConfig();
+	const lines = [
+		`Successor chat id: \`${successorId}\``,
+		handoffPath && `Handoff note: \`${handoffPath}\``,
+		'Open it: Agents sidebar (newest chat), or CursorQuota phone → that chat, or:',
+	];
+	if (cfg) {
+		lines.push(
+			`\`curl -sS -X POST -H "Authorization: Bearer $CURSORQUOTA_TOKEN" http://127.0.0.1:${cfg.port}/api/chats/${successorId}/open\``
+		);
+	}
+	return lines.filter(Boolean).join('\n');
+}
+
 /**
  * @returns {{ action: 'allow'|'block'|'handoff', message?: string, successorId?: string, force?: boolean }}
  */
@@ -245,13 +282,16 @@ async function maybeHandoff(input, convState, saveConv) {
 		(convState.successorId ? { successorId: convState.successorId, handoffPath: convState.handoffPath } : null);
 
 	if (existing?.successorId && !force) {
+		const notes = await focusAndForward(existing.successorId, stripped);
 		return {
 			action: 'block',
 			successorId: existing.successorId,
 			message:
-				`This chat already handed off to \`${existing.successorId}\` (#5072). Continue there.\n` +
-				(existing.handoffPath ? `Handoff: ${existing.handoffPath}\n` : '') +
-				`Prefix \`force:\` only if you must stay in this chat.`,
+				`This chat already handed off (#5072).\n` +
+				openHints(existing.successorId, existing.handoffPath) +
+				`\n` +
+				notes.join('\n') +
+				`\n\`force:\` keeps working here instead.`,
 		};
 	}
 
@@ -277,16 +317,26 @@ async function maybeHandoff(input, convState, saveConv) {
 	try {
 		const mapped = mapGet(id);
 		if (mapped?.successorId) {
+			const notes = await focusAndForward(mapped.successorId, stripped);
 			return {
 				action: 'block',
 				successorId: mapped.successorId,
-				message: `Handoff already open as \`${mapped.successorId}\`. Use that chat (or \`force:\`).`,
+				message:
+					`Handoff already open.\n` +
+					openHints(mapped.successorId, mapped.handoffPath || handoff.filePath) +
+					`\n` +
+					notes.join('\n'),
 			};
 		}
+		// Seed successor with handoff; forward the user's actual request as a second turn when present.
+		const seed =
+			stripped.trim().length > 2
+				? `${continuePrompt(handoff)}\n\n---\nUser's request that triggered this handoff:\n${stripped}`
+				: continuePrompt(handoff);
 		const created = await bridgeRequest('POST', '/api/handoff', {
 			sourceChatId: id,
 			project: cwd,
-			text: continuePrompt(handoff),
+			text: seed,
 			mode: 'Agent',
 			archiveSourceAfterMs: 45000,
 		});
@@ -295,13 +345,18 @@ async function maybeHandoff(input, convState, saveConv) {
 		mapSet(id, { successorId, handoffPath: handoff.filePath, ticket: handoff.ticket, cwd });
 		convState.successorId = successorId;
 		saveConv(id, convState);
+		try {
+			await bridgeRequest('POST', `/api/chats/${successorId}/open`, {});
+		} catch {}
 		return {
 			action: 'handoff',
 			successorId,
 			message:
-				`Past half-context (~${Math.round(bytes / 2000)}k tokens). Opened new chat \`${successorId}\` with the handoff and will archive this one shortly.\n` +
-				`Handoff file: ${handoff.filePath}\n` +
-				`Continue there. \`force:\` keeps working here.`,
+				`Past half-context (~${Math.round(bytes / 2000)}k tokens). Opened a new chat with the handoff` +
+				(stripped.trim().length > 2 ? ' and your request' : '') +
+				`.\n` +
+				openHints(successorId, handoff.filePath) +
+				`\nThis chat will archive shortly. \`force:\` keeps working here.`,
 		};
 	} catch (err) {
 		// Fail-open: do not sticky-block without a successor.
