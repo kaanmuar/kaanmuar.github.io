@@ -18,6 +18,11 @@ test('wireEligible is off without URL_REVIEW_FIX_DIFF_VERIFY', () => {
 	assert.equal(wire.ENV_KEY, 'URL_REVIEW_FIX_DIFF_VERIFY');
 });
 
+test('hostPathOnly strips scheme query and fragment for persist', () => {
+	assert.equal(wire.hostPathOnly('https://shop.example.com/llms.txt?x=1#frag'), 'shop.example.com/llms.txt');
+	assert.equal(wire.hostPathOnly(''), '');
+});
+
 test('capturePackUrls builds capture_bundle-shaped dom from fetch', async () => {
 	const fetchFn = async (url) => ({
 		status: 200,
@@ -108,6 +113,8 @@ test('afterApprove pings IndexNow desk when pack approved and desk flag on', asy
 	const row = data[fixDiffDesk.COLLECTION].get('p1');
 	assert.ok(row.verifyLoop && row.verifyLoop.phase === 'approve');
 	assert.ok(row.verifyLoop.telemetry && row.verifyLoop.telemetry.counters.submitted === 1);
+	assert.equal(row.verifyLoop.capture.summaries[0].url, 'shop.example.com/llms.txt');
+	assert.ok(!String(row.verifyLoop.capture.summaries[0].url).includes('https://'));
 });
 
 test('afterEnqueue only captures when verify on (no desk ping for pending)', async () => {

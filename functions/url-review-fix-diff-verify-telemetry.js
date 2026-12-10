@@ -8,7 +8,7 @@ const productEvents = require('./product-events.js');
 const PATHS = ['desk', 'content_gap'];
 const PHASES = ['enqueue', 'approve'];
 const OUTCOMES = ['submitted', 'throttled', 'rejected', 'skipped_unchanged'];
-const STATUS_BUCKETS = ['none', 'ok_2xx', 'throttled_429', 'client_4xx', 'server_5xx', 'other'];
+const STATUS_BUCKETS = ['none', 'ok_2xx', 'throttled_429', 'client_422', 'client_4xx', 'server_5xx', 'other'];
 const LATENCY_BUCKETS = ['unknown', 'lt_250ms', 'lt_1s', 'lt_5s', 'gte_5s'];
 
 const EVENT_BY_OUTCOME = {
@@ -36,6 +36,7 @@ function statusBucket(status) {
 	if (!Number.isFinite(s) || s === 0) return 'none';
 	if (s >= 200 && s < 300) return 'ok_2xx';
 	if (s === 429) return 'throttled_429';
+	if (s === 422) return 'client_422';
 	if (s >= 400 && s < 500) return 'client_4xx';
 	if (s >= 500) return 'server_5xx';
 	return 'other';
@@ -55,13 +56,21 @@ function classifyOutcome(ping) {
 	return 'rejected';
 }
 
+/** HTTP status for telemetry buckets (IndexNow body or key-verify precheck). */
+function httpStatusForPing(ping) {
+	if (!ping || typeof ping !== 'object') return null;
+	if (ping.reason === 'key-verification-failed' && ping.key && ping.key.status != null) return ping.key.status;
+	if (ping.indexnow != null) return ping.indexnow;
+	return null;
+}
+
 function eventParams(path, phase, outcome, ping, latencyMs) {
 	if (!PATHS.includes(path) || !PHASES.includes(phase) || !OUTCOMES.includes(outcome)) return null;
 	return {
 		path,
 		phase,
 		outcome,
-		status_bucket: statusBucket(ping && ping.indexnow),
+		status_bucket: statusBucket(httpStatusForPing(ping)),
 		latency_bucket: latencyBucket(latencyMs),
 	};
 }
@@ -108,6 +117,8 @@ function fromIndexNow(indexnow, phase, timings) {
 			submitted: Number(spec.ping.submitted) || 0,
 			indexnow: spec.ping.indexnow != null ? spec.ping.indexnow : null,
 			reason: spec.ping.reason || '',
+			retry_count: Number.isFinite(spec.ping.retry_count) ? spec.ping.retry_count : 0,
+			backoff_exhausted: spec.ping.backoff_exhausted === true,
 		});
 	}
 	return { counters, rows };
@@ -173,6 +184,7 @@ module.exports = {
 	emptyCounters,
 	latencyBucket,
 	statusBucket,
+	httpStatusForPing,
 	classifyOutcome,
 	fromIndexNow,
 	record,

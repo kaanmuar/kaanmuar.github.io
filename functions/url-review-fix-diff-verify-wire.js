@@ -87,6 +87,28 @@ function summarizeBundle(bundle) {
 	};
 }
 
+/** Persisted verifyLoop capture summaries: host + path only (no scheme, query, or fragment). */
+function hostPathOnly(url) {
+	const raw = String(url || '').trim();
+	if (!raw) return '';
+	try {
+		const u = new URL(raw);
+		return u.host + u.pathname;
+	} catch (error) {
+		return raw
+			.replace(/^[a-z][a-z0-9+.-]*:\/\//i, '')
+			.split(/[?#]/)[0]
+			.replace(/^\/\//, '');
+	}
+}
+
+function persistCaptureSummaries(captures) {
+	return (captures || []).map((row) => {
+		const summary = row && row.summary ? row.summary : {};
+		return Object.assign({}, summary, { url: hostPathOnly(summary.url) });
+	});
+}
+
 async function fetchUrl(fetchFn, url) {
 	if (typeof fetchFn !== 'function' || !url) return { ok: false, reason: 'no-fetch' };
 	try {
@@ -246,7 +268,7 @@ async function runForPack(db, pack, options) {
 		telemetry,
 	};
 	await persistVerify(db, pack.id, phase, {
-		capture: { ok: capture.ok, urls: capture.urls, summaries: (capture.captures || []).map((r) => r.summary) },
+		capture: { ok: capture.ok, urls: capture.urls, summaries: persistCaptureSummaries(capture.captures) },
 		indexnow: indexnow
 			? {
 					attempted: indexnow.attempted,
@@ -299,6 +321,8 @@ module.exports = {
 	contentGapIndexNowEligible,
 	bundleFromPage,
 	summarizeBundle,
+	hostPathOnly,
+	persistCaptureSummaries,
 	capturePackUrls,
 	maybeIndexNow,
 	runForPack,
