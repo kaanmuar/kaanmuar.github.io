@@ -12579,6 +12579,25 @@ function jarvisAutoOps(settings, now, th) {
 		refreshPr: async (number) => jarvis.refreshPr(fetch, await gh(), number),
 		mainSha: async () => jarvis.mainSha(fetch, await gh()),
 		dispatch: async (workflow, inputs) => jarvis.dispatchMain(fetch, await gh(), workflow, inputs),
+		dispatchScout: async (workflow, repo) => {
+			const token = await gh();
+			if (!token) throw new Error('No GitHub token is set.');
+			const r = repo || BUG_REPO;
+			const file = String(workflow || '')
+				.split('/')
+				.pop();
+			if (!/^[\w.-]+\.ya?ml$/.test(file)) throw new Error('Unknown scout workflow.');
+			await github('/repos/' + r + '/actions/workflows/' + file + '/dispatches', { ref: 'main' }, token);
+			return { workflow: file, repo: r };
+		},
+		bootstrapScouts: async () => {
+			const Scouts = require('./jarvis-scouts');
+			const snap = await jarvisExternal(['scouts'], 1).catch(() => ({}));
+			const block = snap && snap.scouts;
+			if (!block || block.ok === false || !block.health) return [];
+			const rows = Array.isArray(block.health.rows) ? block.health.rows : [];
+			return Scouts.bootstrapJobs(rows);
+		},
 		reviewFix: async () => {
 			const fix = reviewFailures.FIXES.slice().sort((a, b) => String(b.at).localeCompare(String(a.at)))[0];
 			const run = await db
