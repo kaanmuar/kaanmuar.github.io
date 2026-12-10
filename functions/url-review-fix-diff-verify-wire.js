@@ -5,6 +5,7 @@
    Off by default — URL_REVIEW_FIX_DIFF_VERIFY=1. */
 
 const core = require('./url-review-core');
+const captureBundle = require('./url-review-capture-bundle');
 const fixDiffDesk = require('./url-review-fix-diff-desk');
 const indexnowDesk = require('./url-review-indexnow-desk');
 const indexnowCustomer = require('./url-review-indexnow-customer');
@@ -67,9 +68,10 @@ function emptyStorage() {
 
 /** Minimal capture_bundle JSON (dom-only) until full browser wire lands (#4984). */
 function bundleFromPage(url, status, html, finalUrl) {
+	const dom = captureBundle.domFromBrowserStart({ html, finalUrl, url });
 	return {
 		version: BUNDLE_VERSION,
-		dom: html != null && String(html).length ? { html: String(html), url: finalUrl || url } : null,
+		dom,
 		har: null,
 		storage: emptyStorage(),
 		console: [],
@@ -86,21 +88,16 @@ function summarizeBundle(bundle) {
 	};
 }
 
-async function fetchUrl(fetchFn, url) {
-	if (typeof fetchFn !== 'function' || !url) return { ok: false, reason: 'no-fetch' };
-	try {
-		const res = await fetchFn(url, { signal: AbortSignal.timeout(FETCH_MS), redirect: 'follow' });
-		const status = res.status || 0;
-		const finalUrl = res.url || url;
-		const ctype = String(res.headers && res.headers.get && res.headers.get('content-type')).toLowerCase();
-		let body = '';
-		if (status >= 200 && status < 300 && (!ctype || ctype.includes('text/html') || ctype.includes('text/plain'))) {
-			body = await res.text();
-		}
-		return { ok: status >= 200 && status < 300, status, url: finalUrl, body };
-	} catch (error) {
-		return { ok: false, reason: 'fetch-error', error: String((error && error.message) || error).slice(0, 120) };
-	}
+async function fetchUrl(fetchFn, url, opts) {
+	const hit = await captureBundle.fetchCaptureUrl(url, {
+		fetch: fetchFn,
+		timeoutMs: FETCH_MS,
+		assertPublic: opts && opts.assertPublic,
+		normalizeUrl: opts && opts.normalizeUrl,
+	});
+	if (hit.reason === 'no-fetch' || hit.reason === 'invalid-url') return Object.assign({ ok: false }, hit);
+	if (!hit.ok) return Object.assign({ ok: false, status: hit.status || 0, url: hit.url || url, body: '' }, hit);
+	return { ok: true, status: hit.status, url: hit.url, body: hit.body || '', hops: hit.hops };
 }
 
 /** Build crawl-shaped pages for customer IndexNow from capture results. */
@@ -117,7 +114,7 @@ async function capturePackUrls(pack, options) {
 	const fetchFn = opts.fetch || globalThis.fetch;
 	const captures = [];
 	for (const url of urls) {
-		const hit = await fetchUrl(fetchFn, url);
+		const hit = await fetchUrl(fetchFn, url, opts);
 		const bundle = bundleFromPage(url, hit.status, hit.body, hit.url);
 		captures.push({
 			url: hit.url || url,
