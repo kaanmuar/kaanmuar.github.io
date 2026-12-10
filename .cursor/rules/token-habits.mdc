@@ -26,7 +26,7 @@ Apply in every repo and chat. Tool calls re-read the whole chat; cache reads dom
 ## Enforcement (global hooks / CursorQuota) (#5072)
 - Short asks `quota` / `usage` / `budget` are answered by the token-preflight hook with no model (prefix `agent:` to force the agent).
 - Past ~half context (~180 KB transcript): preflight **auto-opens a successor chat** via CursorQuota `/api/handoff` with a redacted handoff note (includes your pending request), **focuses it**, then **sticky-blocks** this chat. Fail-open if the bridge is down.
-- Escapes: `force:` = stay in this chat; `cb:once` = one more identical tool run after the circuit trips; `cb reset` = clear the breaker.
+- Escapes (type `/` above the chat box — command pills): `/force` stay here; `/cb-once` one more identical tool run; `/cb-reset` clear breaker; `/handoff-status` reprint handoff. Same as typing `force:` / `cb:once` / `cb reset` / `handoff`.
 - `preToolUse` tool-guard: Shell stdout capped (spill under `/tmp/cursor-tool-logs`); identical tool loops soft-nudge then hard-deny.
 - Over 70% plan + expensive model on a question/small ask: switch to a cheaper model (or resend to keep).
 - Install/refresh (Carlos + Juan): `scripts/install-token-hooks.sh` — copies libs into `~/.cursor/hooks`, wires `preToolUse`, patches bridge routes. Team members need the **repo hooks** (this checkout) plus that global install on their machine.

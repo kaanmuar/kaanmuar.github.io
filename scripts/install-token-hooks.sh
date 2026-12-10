@@ -15,11 +15,16 @@ else
   BRIDGE="${CURSORQUOTA_BRIDGE:-$HOME/Library/Application Support/Cursor/AgentStores/cursor_agent_stores/u452212433/files/cursor-usage/quota-app/bridge}"
 fi
 
-mkdir -p "$DEST/lib"
+mkdir -p "$DEST/lib" "$HOME/.cursor/commands"
 cp -R "$ROOT/.cursor/hooks/lib/." "$DEST/lib/"
 cp "$ROOT/.cursor/hooks/tool-guard.js" "$DEST/tool-guard.js"
 chmod +x "$DEST/lib/run-capped.sh" 2>/dev/null || true
 chmod +x "$ROOT/.cursor/hooks/lib/run-capped.sh" 2>/dev/null || true
+# Slash-command pills above the composer (/force, /cb-once, …) — closest to Push/Merge chips.
+if [[ -d "$ROOT/.cursor/commands" ]]; then
+  cp -R "$ROOT/.cursor/commands/." "$HOME/.cursor/commands/"
+  echo "installed slash commands into ~/.cursor/commands (type / in chat)"
+fi
 
 # Wire preToolUse into global hooks.json if missing.
 python3 - <<'PY'
