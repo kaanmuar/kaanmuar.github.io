@@ -7,6 +7,8 @@ const ORIGIN = 'https://shop.example.com';
 const KEY = 'abc123def456';
 const INDEXNOW = 'https://api.indexnow.org/indexnow';
 
+const publicOk = async () => '93.184.215.14';
+
 const reply = (body, status = 200) => ({
 	ok: status >= 200 && status < 300,
 	status,
@@ -48,7 +50,10 @@ test('attachAfterReview returns null when the gate is closed', async () => {
 test('attachAfterReview pings and logs when opted in with owner proof', async () => {
 	const lines = [];
 	const fetchFn = async (url, init) => {
-		if (url.endsWith(KEY + '.txt')) return reply(KEY, 200);
+		if (url.endsWith(KEY + '.txt')) {
+			assert.equal(init && init.redirect, 'manual');
+			return reply(KEY, 200);
+		}
 		if (url === INDEXNOW) return reply('', 200);
 		throw new Error('unexpected');
 	};
@@ -59,6 +64,7 @@ test('attachAfterReview pings and logs when opted in with owner proof', async ()
 		origin: ORIGIN,
 		note: (text) => lines.push(text),
 		fetch: fetchFn,
+		assertPublic: publicOk,
 		env: { URL_REVIEW_INDEXNOW_CONTENT_GAP: '1' },
 	});
 	assert.equal(out.ok, true);

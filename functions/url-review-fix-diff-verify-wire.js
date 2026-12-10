@@ -139,7 +139,7 @@ async function maybeIndexNow(pack, captureOut, options) {
 		out.reason = 'no-key';
 		return out;
 	}
-	const fetchFn = opts.fetch || globalThis.fetch;
+	const fetchFn = opts.fetch || captureBundle.outboundFetch(globalThis.fetch, opts) || globalThis.fetch;
 	const packRow = Object.assign({}, pack, { status: pack.status || 'pending' });
 
 	if (packRow.status === 'approved' && indexnowDesk.enabled({ env, enabled: opts.indexNowDeskEnabled })) {

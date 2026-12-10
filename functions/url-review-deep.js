@@ -5,6 +5,7 @@
    (CertSpotter, one key) and breach-news matches (GDELT). The result is kept on the report as `deep`, apart from
    `report.targeted`, and says only what those sources returned. */
 
+const captureBundle = require('./url-review-capture-bundle');
 const targeted = require('./url-review-targeted');
 const { english } = require('./url-review-findings-en');
 
@@ -58,7 +59,10 @@ async function run(record, options) {
 	const host = hostOf(record);
 	if (!HOST_RE.test(host)) return null;
 	const now = Number.isFinite(opts.now) ? opts.now : Date.now();
-	const fetchImpl = opts.fetch === false ? null : opts.fetch || global.fetch;
+	const fetchImpl =
+		opts.fetch === false
+			? null
+			: opts.fetch || captureBundle.outboundFetch(global.fetch) || global.fetch;
 	const key = opts.certspotterKey || (opts.env && opts.env.CERTSPOTTER_KEY) || '';
 
 	const [feeds, certCheck] = await Promise.all([
