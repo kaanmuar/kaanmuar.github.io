@@ -8,6 +8,7 @@
     "test": "npm run test:review && npm run test:playwright && npm run test:cypress",
     "skills:scan": "node scripts/skill-scan.js",
     "test:review": "scripts/run-test-review.sh",
+    "test:url-review-ops-gates": "scripts/run-test-url-review-ops-gates.sh",
     "test:unit": "npm run test:review",
     "test:full": "npm run test:playwright && npm run test:cypress && npm run test:robot",
     "test:cy": "cypress run",

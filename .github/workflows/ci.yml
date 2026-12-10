@@ -79,6 +79,8 @@ jobs:
         run: scripts/social-hub-build.sh
       - name: URL review scoring, journeys, pricing, guards, and generated scripts
         run: npm run test:review
+      - name: reviewUrl ops flags and capture SSRF regression gate (#5097)
+        run: npm run test:url-review-ops-gates
       - name: style.css matches input.css
         run: node scripts/build-style-css.js --check
       - name: Critical CSS matches the stylesheets
