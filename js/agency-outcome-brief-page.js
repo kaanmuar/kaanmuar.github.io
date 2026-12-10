@@ -10,7 +10,10 @@
 		if (!btn || !ta || btn.dataset.wired) return;
 		btn.dataset.wired = '1';
 		btn.addEventListener('click', () => {
-			const text = ta.value;
+			const text =
+				window.AgencyOutcomeBriefView && AgencyOutcomeBriefView.filteredSummaryText
+					? AgencyOutcomeBriefView.filteredSummaryText()
+					: ta.dataset.fullSummary || ta.value;
 			const done = (ok) => {
 				btn.textContent = ok ? 'Copied' : 'Copy failed';
 				setTimeout(() => {

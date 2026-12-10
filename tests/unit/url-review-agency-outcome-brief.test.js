@@ -3,6 +3,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const brief = require('../../functions/url-review-agency-outcome-brief');
+const briefView = require('../../functions/url-review-agency-outcome-brief-view');
 
 const GSC_MAP = {
 	version: 1,
@@ -46,6 +47,50 @@ test('html escapes host and includes branding eyebrow', () => {
 test('briefPagePath builds agency-outcome-brief share URL', () => {
 	const url = brief.briefPagePath('https://carlosandmunoz.com/agency-outcome-brief.html', 'abc123', 'tok.en');
 	assert.match(url, /agency-outcome-brief\.html\?share=abc123/);
+});
+
+test('briefPagePath appends section/chip view query when filtered', () => {
+	const url = brief.briefPagePath(
+		'https://carlosandmunoz.com/agency-outcome-brief.html',
+		'abc123',
+		'tok.en',
+		{
+			sections: { gsc: true, gap: false, passive: true, fixes: true },
+			chips: { proof: true, probe: false, demote: true },
+		},
+		['gsc', 'gap', 'passive', 'fixes'],
+		['proof', 'probe', 'demote']
+	);
+	assert.match(url, /sections=gsc%2Cpassive%2Cfixes/);
+	assert.match(url, /chips=proof%2Cdemote/);
+});
+
+test('html includes view filters, section keys, and view scripts', () => {
+	const data = brief.payload({
+		host: 'shop.example.com',
+		ownerProof: { kind: 'site', checked: true },
+		insights: {
+			findings: [{ key: 'sec-cors-wildcard', verdict: 'risk', title: 'CORS' }],
+			score: { overall: 70, grade: 'C' },
+		},
+	});
+	const page = brief.html(data);
+	assert.match(page, /data-brief-section="gsc"/);
+	assert.match(page, /data-brief-chip="proof"/);
+	assert.match(page, /id="agency-brief-view"/);
+	assert.match(page, /agency-outcome-brief-view\.js/);
+});
+
+test('brief view params round-trip as section/chip whitelists', () => {
+	const presentSections = ['gsc', 'gap', 'passive'];
+	const presentChips = ['proof', 'probe'];
+	const state = briefView.parseBriefViewSearch('?sections=gsc,passive&chips=proof', presentSections, presentChips);
+	assert.equal(state.sections.gsc, true);
+	assert.equal(state.sections.gap, false);
+	assert.equal(state.chips.probe, false);
+	const q = briefView.serializeBriefViewQuery(state, presentSections, presentChips);
+	assert.equal(q.get('sections'), 'gsc,passive');
+	assert.equal(q.get('chips'), 'proof');
 });
 
 test('reportContext includes owner-proof and probe-scope chips when proof is on the report', () => {
