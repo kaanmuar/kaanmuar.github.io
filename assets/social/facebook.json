@@ -3723,6 +3723,16 @@
     "checked": "2026-12-10T06:12:54.633Z"
    }
   ],
+  "auto-2026-12-10/01-u-jobsicle-mv": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1612354797267831",
+    "at": "2026-12-11T22:52:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-10T11:55:02.817Z"
+   }
+  ],
   "auto-2026-12-10/02-u-isselectricidad-com": [
    {
     "channel": "facebook",
@@ -3731,6 +3741,16 @@
     "at": "2026-12-10T17:52:00.000Z",
     "result": "queued",
     "checked": "2026-12-10T06:12:54.633Z"
+   }
+  ],
+  "auto-2026-12-10/02-u-joetheplumberbrooklyn-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2083991945643169",
+    "at": "2026-12-11T18:39:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-10T11:55:13.971Z"
    }
   ],
   "auto-2026-12-10/03-u-istorela-cl": [
@@ -3743,6 +3763,16 @@
     "checked": "2026-12-10T06:12:54.633Z"
    }
   ],
+  "auto-2026-12-10/03-u-johntheplumber-ca": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1598728512296771",
+    "at": "2026-12-11T18:39:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-10T11:55:24.129Z"
+   }
+  ],
   "auto-2026-12-10/04-u-istyle-om": [
    {
     "channel": "facebook",
@@ -3751,6 +3781,16 @@
     "at": "2026-12-10T19:16:00.000Z",
     "result": "queued",
     "checked": "2026-12-10T06:12:54.633Z"
+   }
+  ],
+  "auto-2026-12-10/04-u-joinusidiomas-com-ar": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1237342338615554",
+    "at": "2026-12-11T20:03:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-10T11:55:34.486Z"
    }
   ],
   "auto-2026-12-10/05-u-isuzuutes-co-nz": [
@@ -3763,6 +3803,16 @@
     "checked": "2026-12-10T06:12:54.633Z"
    }
   ],
+  "auto-2026-12-10/05-u-jotform-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1020469603855064",
+    "at": "2026-12-12T22:13:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-10T11:55:46.754Z"
+   }
+  ],
   "auto-2026-12-10/06-u-italmarket-com-ar": [
    {
     "channel": "facebook",
@@ -3771,6 +3821,16 @@
     "at": "2026-12-11T20:03:00.000Z",
     "result": "queued",
     "checked": "2026-12-10T06:12:54.633Z"
+   }
+  ],
+  "auto-2026-12-10/06-u-journaldesaintbarth-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1162068999894436",
+    "at": "2026-12-13T23:30:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-10T11:55:58.478Z"
    }
   ],
   "auto-2026-12-10/07-u-itc-edu-py": [
@@ -3783,6 +3843,16 @@
     "checked": "2026-12-10T06:12:54.633Z"
    }
   ],
+  "auto-2026-12-10/07-u-journaldugeek-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1841373567834963",
+    "at": "2026-12-14T23:12:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-10T11:56:12.070Z"
+   }
+  ],
   "auto-2026-12-10/08-u-iteso-mx": [
    {
     "channel": "facebook",
@@ -3791,6 +3861,16 @@
     "at": "2026-12-10T19:16:00.000Z",
     "result": "queued",
     "checked": "2026-12-10T06:12:54.633Z"
+   }
+  ],
+  "auto-2026-12-10/08-u-joyn-de": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1447741637107004",
+    "at": "2026-12-11T20:03:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-10T11:56:23.684Z"
    }
   ],
   "auto-2026-12-10/09-u-itoeste-com": [
@@ -3803,6 +3883,16 @@
     "checked": "2026-12-10T06:12:54.633Z"
    }
   ],
+  "auto-2026-12-10/09-u-jpost-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1598905488952246",
+    "at": "2026-12-14T17:35:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-10T11:56:35.859Z"
+   }
+  ],
   "auto-2026-12-10/10-u-itsmanual-com": [
    {
     "channel": "facebook",
@@ -3811,6 +3901,16 @@
     "at": "2026-12-14T23:12:00.000Z",
     "result": "queued",
     "checked": "2026-12-10T06:12:54.633Z"
+   }
+  ],
+  "auto-2026-12-10/10-u-jr-central-co-jp": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1930036451312380",
+    "at": "2026-12-15T17:54:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-10T11:56:46.317Z"
    }
   ],
   "auto-2026-12-10/11-u-itsrever-com": [
@@ -3823,6 +3923,16 @@
     "checked": "2026-12-10T06:12:54.633Z"
    }
   ],
+  "auto-2026-12-10/11-u-jrarcondicionados-com-br": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "4370264553264905",
+    "at": "2026-12-15T19:19:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-10T11:56:55.121Z"
+   }
+  ],
   "auto-2026-12-10/12-u-iucbc-edu-ar": [
    {
     "channel": "facebook",
@@ -3831,6 +3941,16 @@
     "at": "2026-12-15T17:54:00.000Z",
     "result": "queued",
     "checked": "2026-12-10T06:12:54.633Z"
+   }
+  ],
+  "auto-2026-12-10/12-u-jrautomotores-com-ar": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1705493977628000",
+    "at": "2026-12-16T20:58:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-10T11:57:07.228Z"
    }
   ],
   "battle-vs-2026-11/01-vs-seo-scorecard": [
@@ -3861,8 +3981,9 @@
     "profile": "Facebook Page",
     "id": "1209032912080017",
     "at": "2026-12-10T07:02:54.725Z",
-    "result": "queued",
-    "checked": "2026-12-10T06:13:07.587Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1209032912080017",
+    "checked": "2026-12-10T11:54:49.763Z"
    }
   ],
   "blow-push-free-first-2026-12/02-free-02-frost-off": [
@@ -6074,8 +6195,9 @@
     "profile": "Facebook Page",
     "id": "2824670341280985",
     "at": "2026-12-10T07:35:35.600Z",
-    "result": "queued",
-    "checked": "2026-12-10T06:15:45.576Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/2824670341280985",
+    "checked": "2026-12-10T11:54:49.763Z"
    }
   ],
   "tips-horror-headers-2026-10/05-poltergeist-cls": [
