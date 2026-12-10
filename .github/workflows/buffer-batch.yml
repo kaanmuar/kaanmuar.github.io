@@ -33,7 +33,7 @@ on:
       mode:
         description: 'queue a batch, seed the ledger from Buffer, check queued posts, sync queued posts to the calendar, re-queue the batches a spent limit stopped, move es/pt posts to the face that now has a channel, delete scheduled posts not on the hub, delete and requeue listed posts, list where scheduled posts take their media from, or point Buffer-held copies at re-rendered media'
         type: choice
-        options: [queue, seed, check, sync, retry, reroute, delete-unmatched, delete-duplicates, requeue, media, remedia]
+        options: [queue, seed, check, sync, retry, reroute, delete-unmatched, delete-duplicates, requeue, media, remedia, youtube-ban, youtube-ban-monitor]
         default: queue
       batch:
         description: 'Batch folder under media/social-posts, e.g. promo-social-hub-2026-10 (queue; remedia takes batch,batch)'
@@ -80,7 +80,35 @@ jobs:
         with:
           node-version: '22'
       - name: Wait for a hub rebuild or Pages deploy on main
+        if: ${{ env.MODE != 'youtube-ban' && env.MODE != 'youtube-ban-monitor' }}
         run: scripts/hub-wait.sh
+      - name: Escalate YouTube ban to @TeamYouTube (#5047)
+        if: ${{ env.MODE == 'youtube-ban' }}
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: |
+          set -o pipefail
+          if [ "$DRY_RUN" = "true" ]; then
+            node scripts/youtube-ban-x-escalate.js --dry-run | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            node scripts/youtube-ban-x-escalate.js | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: YouTube ban monitor (#5047)
+        if: ${{ env.MODE == 'youtube-ban-monitor' }}
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL: ${{ vars.TELEGRAM_CHANNEL }}
+          YOUTUBE_KEY: ${{ secrets.YOUTUBE_KEY }}
+        run: |
+          set -o pipefail
+          if [ "$DRY_RUN" = "true" ]; then
+            node scripts/youtube-ban-monitor.js --dry-run --once | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            node scripts/youtube-ban-monitor.js --once | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Queue the batches a spent Buffer limit stopped
         if: ${{ github.event_name == 'schedule' || env.MODE == 'retry' }}
         env:
