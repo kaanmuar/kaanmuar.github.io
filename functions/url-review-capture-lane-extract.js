@@ -79,12 +79,23 @@ function mediaEvidenceSuffix(captureSummary) {
 	return english(say('media-bundle.shots', { list: names.join(', ') }));
 }
 
+function perfEvidenceSuffix(captureSummary) {
+	if (!laneReady(captureSummary, 'perf')) return '';
+	const counts = (captureSummary && captureSummary.counts) || {};
+	const har = counts.harEntries || 0;
+	const consoleN = counts.console || 0;
+	const dom = counts.domHtmlChars || 0;
+	if (!har && !consoleN && !dom) return '';
+	return english(say('capture-bundle.perf', { har, console: consoleN, dom }));
+}
+
 /** English suffix for finding evidence when the lane's capture bundle parts are ready. */
 function evidenceSuffix(captureSummary, lane) {
 	const key = normLane(lane);
 	if (key === 'seo' || key === 'geo' || key === 'forms') return domEvidenceSuffix(captureSummary, key);
 	if (key === 'privacy') return privacyEvidenceSuffix(captureSummary);
 	if (key === 'media') return mediaEvidenceSuffix(captureSummary);
+	if (key === 'perf') return perfEvidenceSuffix(captureSummary);
 	return '';
 }
 
@@ -116,6 +127,7 @@ module.exports = {
 	domEvidenceSuffix,
 	privacyEvidenceSuffix,
 	mediaEvidenceSuffix,
+	perfEvidenceSuffix,
 	attachBundleNote,
 	bundleAdd,
 };
