@@ -357,7 +357,7 @@
 /* Flowing report blocks clear the phone Back to top FAB; leave the cover title full width (#2968, #5086). */
 @media (max-width: 800px) {
 	.dash-overlay.open #report :is(.finding, .advice article, .health, .kpis, .health-summary, .case-note, .tick, .list, table) {
-		padding-right: calc(env(safe-area-inset-right, 0px) + 72px);
+		padding-right: calc(env(safe-area-inset-right, 0px) + 80px);
 		box-sizing: border-box;
 	}
 	.dash-overlay.open #fix-offer {
