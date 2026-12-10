@@ -369,6 +369,262 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/09-u-inexchange-com.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
+      <title>burnszilla/burns-gsc: The Ultimate Google Search Console MCP Connector. Adds GA4, Bing and Core Web Vitals; every answer states its coverage. Local or self-hosted.</title>
+      <link>https://carlosandmunoz.com/social/pick/burnszilla-burns-gsc-the-ultimate-google-search-console-mcp-.html</link>
+      <guid isPermaLink="false">pick/burnszilla-burns-gsc-the-ultimate-google-search-console-mcp-</guid>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>SEO</category>
+      <description>The Ultimate Google Search Console MCP Connector. Adds GA4, Bing and Core Web Vitals; every answer states its coverage. Local or self-hosted.
+
+Via GitHub, by burnszilla, 2026-12-08.
+
+https://github.com/burnszilla/burns-gsc</description>
+      <media:content url="https://opengraph.githubassets.com/1/burnszilla/burns-gsc" medium="image"/>
+    </item>
+    <item>
+      <title>CVE-2026-142748: .NET Framework — Microsoft .NET Framework Code Injection Vulnerability</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-142748-net-framework-microsoft-net-framework-code-i.html</link>
+      <guid isPermaLink="false">pick/cve-2026-142748-net-framework-microsoft-net-framework-code-i</guid>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>Microsoft .NET Framework contains a code injection vulnerability in the ASP.NET dynamic compilation pipeline that allows an unauthenticated attacker to execute arbitrary code via a specially crafted HTTP request path processed by an affected application.
+
+Via CISA KEV, by Microsoft, 2026-12-09.
+
+https://www.cve.org/CVERecord?id=CVE-2026-142748</description>
+      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>CVE-2026-144435: AI Guardrails and Red Team — F5 AI Guardrails and Red Team Server-Side Request Forgery Vulnerability</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-144435-ai-guardrails-and-red-team-f5-ai-guardrails-.html</link>
+      <guid isPermaLink="false">pick/cve-2026-144435-ai-guardrails-and-red-team-f5-ai-guardrails-</guid>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>F5 AI Guardrails and F5 AI Red Team contains a server-side request forgery vulnerability. When configured with the non-default CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL setting enabled, an authenticated attacker with high-level administrative access may cause the affected system to send HTTP requests to services on the local network.
+
+Via CISA KEV, by F5, 2026-12-09.
+
+https://www.cve.org/CVERecord?id=CVE-2026-144435</description>
+      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>CVE-2026-23871: WhatsApp — Meta Platforms WhatsApp Improper Input Validation Vulnerability</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-23871-whatsapp-meta-platforms-whatsapp-improper-inp.html</link>
+      <guid isPermaLink="false">pick/cve-2026-23871-whatsapp-meta-platforms-whatsapp-improper-inp</guid>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>Meta Platforms WhatsApp contains an improper input validation that could have caused a target's device to reveal its IP information to an attacker if an attacker sent media from an attacker-controlled URL when a crafted Click to WhatsApp ad-reply message was rendered and displayed in a message thread.
+
+Via CISA KEV, by Meta Platforms, 2026-12-09.
+
+https://www.cve.org/CVERecord?id=CVE-2026-23871</description>
+      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>CVE-2026-52910: Kernel — Linux Kernel BPF Reuseport Race Condition Vulnerability</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-52910-kernel-linux-kernel-bpf-reuseport-race-condit.html</link>
+      <guid isPermaLink="false">pick/cve-2026-52910-kernel-linux-kernel-bpf-reuseport-race-condit</guid>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>Linux Kernel contains a race condition in the BPF reuseport mechanism due to improper synchronization when a cBPF program is detached while existing readers may still access it. This condition can result in use-after-free and memory corruption. An attacker with local access may exploit the vulnerability to escalate privileges and potentially obtain root-level execution.
+
+Via CISA KEV, by Linux, 2026-12-09.
+
+https://www.cve.org/CVERecord?id=CVE-2026-52910</description>
+      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>Generative AI performance data and platform properties in the Search Console API</title>
+      <link>https://carlosandmunoz.com/social/pick/generative-ai-performance-data-and-platform-properties-in-th.html</link>
+      <guid isPermaLink="false">pick/generative-ai-performance-data-and-platform-properties-in-th</guid>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>SEO</category>
+      <description>Today, we're bringing generative AI performance data and platform properties to the Search Console API. Following last week's Search Console reporting updates, this release brings two of the most requested capabilities from the Search ecosystem into the API so developers, SEOs, and creators can work with this data programmatically.
+
+Via Google Search Central, 2026-12-09.
+
+https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms</description>
+      <media:content url="https://developers.google.com/static/search/blog/images/social-share-blog.png" medium="image"/>
+    </item>
+    <item>
+      <title>Google Published New Research On Blocking GEO AI SEO Spam via @sejournal, @martinibuster</title>
+      <link>https://carlosandmunoz.com/social/pick/google-published-new-research-on-blocking-geo-ai-seo-spam-vi.html</link>
+      <guid isPermaLink="false">pick/google-published-new-research-on-blocking-geo-ai-seo-spam-vi</guid>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>GEO</category>
+      <description>Google's SearchInject research identifies a way to detect and exclude content intended to manipulate AI Search. The post Google Published New Research On Blocking GEO AI SEO Spam appeared first on Search Engine Journal .
+
+Via Search Engine Journal, by Roger Montti, 2026-12-09.
+
+https://www.searchenginejournal.com/google-search-inject/600766/</description>
+      <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/google-searchinject-966.jpg" medium="image"/>
+    </item>
+    <item>
+      <title>How to Generate Valid US Addresses for Playwright &amp; Cypress Fixtures (And Avoid the Leading-Zero ZIP Bug)</title>
+      <link>https://carlosandmunoz.com/social/pick/how-to-generate-valid-us-addresses-for-playwright-cypress-fi.html</link>
+      <guid isPermaLink="false">pick/how-to-generate-valid-us-addresses-for-playwright-cypress-fi</guid>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Testing</category>
+      <description>Most checkout and onboarding E2E tests start the same way: somebody hardcodes 123 Main St, Anytown,...
+
+Via DEV, by kunflow, 2026-12-08.
+
+https://dev.to/kunflow_1c0a1df9d67c5da01/how-to-generate-valid-us-addresses-for-playwright-cypress-fixtures-and-avoid-the-leading-zero-586f</description>
+      <media:content url="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fknm8erw85jcn4ej6rwk9.png" medium="image"/>
+    </item>
+    <item>
+      <title>Microsoft Security Advisory CVE-2026-128145 - .NET Denial of Service Vulnerability</title>
+      <link>https://carlosandmunoz.com/social/pick/microsoft-security-advisory-cve-2026-128145-net-denial-of-se.html</link>
+      <guid isPermaLink="false">pick/microsoft-security-advisory-cve-2026-128145-net-denial-of-se</guid>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>## Executive summary Microsoft is releasing this security advisory to provide information about a vulnerability in .NET. This advisory provides guidance on updating affected applications and components. Validating crafted JSON or CBOR input can consume excessive CPU, allowing an unauthenticated attacker to cause a denial of service. ## Announcement Announcement for this issue can be found at…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-10. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-jhxf-6qff-p2jg</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
+      <title>Microsoft Security Advisory CVE-2026-133285 - .NET Denial of Service Vulnerability</title>
+      <link>https://carlosandmunoz.com/social/pick/microsoft-security-advisory-cve-2026-133285-net-denial-of-se.html</link>
+      <guid isPermaLink="false">pick/microsoft-security-advisory-cve-2026-133285-net-denial-of-se</guid>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>## Executive summary Microsoft is releasing this security advisory to provide information about a vulnerability in .NET. This advisory provides guidance on updating affected applications and components. Crafted size metadata for a stored ZIP archive entry can bypass length checks and cause a denial of service. ## Announcement Announcement for this issue can be found at…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-10. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-v6gj-8rrw-2vg5</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
+      <title>Microsoft Security Advisory CVE-2026-133287 - .NET Information Disclosure Vulnerability</title>
+      <link>https://carlosandmunoz.com/social/pick/microsoft-security-advisory-cve-2026-133287-net-information-.html</link>
+      <guid isPermaLink="false">pick/microsoft-security-advisory-cve-2026-133287-net-information-</guid>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>## Executive summary Microsoft is releasing this security advisory to provide information about a vulnerability in .NET. This advisory provides guidance on updating affected applications and components. WinHttpHandler can send default credentials to a different server after following a redirect, disclosing credentials. ## Announcement Announcement for this issue can be found at…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-10. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-8965-ccpx-x224</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
+      <title>Microsoft Security Advisory CVE-2026-133302 - ASP.NET Core Denial of Service Vulnerability</title>
+      <link>https://carlosandmunoz.com/social/pick/microsoft-security-advisory-cve-2026-133302-asp-net-core-den.html</link>
+      <guid isPermaLink="false">pick/microsoft-security-advisory-cve-2026-133302-asp-net-core-den</guid>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>## Executive summary Microsoft is releasing this security advisory to provide information about a vulnerability in ASP.NET Core. This advisory provides guidance on updating affected applications and components. Blazor component output caching can under-account cached content size, allowing memory exhaustion and a denial of service. ## Announcement Announcement for this issue can be found at…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-10. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-vq9m-jrff-ch65</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
+      <title>November Core Update Hit Scaled And Commodity Content – Patterns From 30+ Sites via @sejournal, @marie_haynes</title>
+      <link>https://carlosandmunoz.com/social/pick/november-core-update-hit-scaled-and-commodity-content-patter.html</link>
+      <guid isPermaLink="false">pick/november-core-update-hit-scaled-and-commodity-content-patter</guid>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>SEO</category>
+      <description>Could a competitor swap their logo onto your page without anyone noticing? After the November core update, that's the content losing traffic. The post November Core Update Hit Scaled And Commodity Content – Patterns From 30+ Sites appeared first on Search Engine Journal .
+
+Via Search Engine Journal, by Marie Haynes, 2026-12-09.
+
+https://www.searchenginejournal.com/november-core-update-hit-scaled-and-commodity-content-patterns-from-30-sites/600622/</description>
+      <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/core-update-41.jpeg" medium="image"/>
+    </item>
+    <item>
+      <title>Playwright vs Cypress vs Vitest vs TWD: 209 Integration Tests, One App</title>
+      <link>https://carlosandmunoz.com/social/pick/playwright-vs-cypress-vs-vitest-vs-twd-209-integration-tests.html</link>
+      <guid isPermaLink="false">pick/playwright-vs-cypress-vs-vitest-vs-twd-209-integration-tests</guid>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Testing</category>
+      <description>Cypress is the tool that made me enjoy frontend testing, and it is the reason TWD exists. Playwright...
+
+Via DEV, by Kevin Julián Martínez Escobar, 2026-12-09.
+
+https://www.kevinmartinez.dev/posts/playwright-vs-cypress-vs-vitest-vs-twd-integration-testing/</description>
+      <media:content url="https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fwww.kevinmartinez.dev%2Fposts%2Fintegration-comparison%2Fcover.png" medium="image"/>
+    </item>
+    <item>
+      <title>Software Testing: Eine Testing-Community lebt davon, dass man sich wiedersieht</title>
+      <link>https://carlosandmunoz.com/social/pick/software-testing-eine-testing-community-lebt-davon-dass-man-.html</link>
+      <guid isPermaLink="false">pick/software-testing-eine-testing-community-lebt-davon-dass-man-</guid>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Testing</category>
+      <description>Lokale Testing-Communities halten oft über Jahre hinweg zusammen. Die Gründe dafür untersucht Richard Seidl mit seinen Gästen.
+
+Via heise Developer, 2026-12-09.
+
+https://www.heise.de/blog/Software-Testing-Eine-Testing-Community-lebt-davon-dass-man-sich-wiedersieht-11554201.html</description>
+      <media:content url="https://heise.cloudimg.io/v7/_www-heise-de_/imgs/18/5/2/1/6/3/2/5/testing-community-aufbauen-2560x1440-efda548bbf10cc69.jpeg?height=300&amp;org_if_sml=1&amp;q=75" medium="image"/>
+    </item>
+    <item>
+      <title>The blur event that never fires: keyboard navigation in a virtualised grid</title>
+      <link>https://carlosandmunoz.com/social/pick/the-blur-event-that-never-fires-keyboard-navigation-in-a-vir.html</link>
+      <guid isPermaLink="false">pick/the-blur-event-that-never-fires-keyboard-navigation-in-a-vir</guid>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Accessibility</category>
+      <description>Add roving-tabindex keyboard navigation to a grid and you'll have it working in an afternoon. Add...
+
+Via DEV, by Jayce Li, 2026-12-09.
+
+https://dev.to/juncai_li_935da984029ca0f/the-blur-event-that-never-fires-keyboard-navigation-in-a-virtualised-grid-2nc5</description>
+      <media:content url="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Frv5tf2f118sosh7bu3dl.png" medium="image"/>
+    </item>
+    <item>
+      <title>The Server Got the Exit Beacon. Playwright Didn't See It: 4 Ways to Send on Page Close, Tested in Chrome and Firefox</title>
+      <link>https://carlosandmunoz.com/social/pick/the-server-got-the-exit-beacon-playwright-didn-t-see-it-4-wa.html</link>
+      <guid isPermaLink="false">pick/the-server-got-the-exit-beacon-playwright-didn-t-see-it-4-wa</guid>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Testing</category>
+      <description>In last week's consent test, one of the tags sent a beacon when the visitor left the page. The test...
+
+Via DEV, by FindUtils, 2026-12-09.
+
+https://dev.to/findutils/the-server-got-the-exit-beacon-playwright-didnt-see-it-4-ways-to-send-on-page-close-tested-in-3m9a</description>
+      <media:content url="https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F9kczi5nv2xfn0vlind8i.png" medium="image"/>
+    </item>
+    <item>
+      <title>W3C/GS1 Workshop Report: E-commerce for Humans and AI Agents</title>
+      <link>https://carlosandmunoz.com/social/pick/w3c-gs1-workshop-report-e-commerce-for-humans-and-ai-agents.html</link>
+      <guid isPermaLink="false">pick/w3c-gs1-workshop-report-e-commerce-for-humans-and-ai-agents</guid>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Standards</category>
+      <description>W3C is pleased to announce the report from the W3C/GS1 Workshop on E-commerce for Humans and AI Agents, held on 8–9 September 2026 in Zurich and online.
+
+Via W3C, 2026-12-10.
+
+https://www.w3.org/news/2026/w3c-gs1-workshop-report-e-commerce-for-humans-and-ai-agents/</description>
+      <media:content url="https://www.w3.org/assets/website-2021/images/w3c-opengraph-image.png" medium="image"/>
+    </item>
+    <item>
       <title>Thirty minutes, five fixes max.</title>
       <link>https://carlosandmunoz.com/social/problem-seeds-2026-12/07-seed-09-fix-five.html</link>
       <guid isPermaLink="false">problem-seeds-2026-12/07-seed-09-fix-five</guid>
@@ -641,348 +897,6 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
 #Accessibility #OpenSource #VibeCoding #QA #A11y #QAlab</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-04/feed/12-u-finnlines-com.jpg" length="233491" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-04/feed/12-u-finnlines-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>friocostaca.com: 61. The gap: link names.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-05/09-u-friocostaca-com.html</link>
-      <guid isPermaLink="false">auto-2026-12-05/09-u-friocostaca-com</guid>
-      <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every external link that was checked answered, and AI answer and search crawlers may read the start page. But links must have discernible text.
-
-The lesson for every team: Give every link text that says where it goes. An icon alone needs an aria-label.
-
-One automated analysis of public pages on 5 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.
-Full report: https://carlosandmunoz.com/qa-review.html?live=u-friocostaca-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #WebAssembly #Programming #QA #A11y #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-05/feed/09-u-friocostaca-com.jpg" length="233919" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-05/feed/09-u-friocostaca-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>friomania.com: 72. The gap: HSTS.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-05/10-u-friomania-com.html</link>
-      <guid isPermaLink="false">auto-2026-12-05/10-u-friomania-com</guid>
-      <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.
-
-The lesson for every team: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
-
-One automated analysis of public pages on 5 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
-The full report: https://carlosandmunoz.com/qa-review.html?live=u-friomania-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #Vulnerability #SoftwareTesting #QA #HSTS #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-05/feed/10-u-friomania-com.jpg" length="229616" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-05/feed/10-u-friomania-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>gipstk.com: 46. The gap: broken links.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-06/07-u-gipstk-com.html</link>
-      <guid isPermaLink="false">auto-2026-12-06/07-u-gipstk-com</guid>
-      <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every page has a title, and AI answer and search crawlers may read the start page. But 19 internal links lead to an error.
-
-What to change: Check your own links after each release, and fix or redirect every one that answers 404.
-
-One automated analysis of public pages on 6 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.
-Report: https://carlosandmunoz.com/qa-review.html?live=u-gipstk-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#SEO #Programming #QA #BrokenLinks #TechCommunity #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-06/feed/07-u-gipstk-com.jpg" length="227053" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-06/feed/07-u-gipstk-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>giratorio.cl: 51. The gap: form labels.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-06/08-u-giratorio-cl.html</link>
-      <guid isPermaLink="false">auto-2026-12-06/08-u-giratorio-cl</guid>
-      <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 17 form controls have no label.
-
-The lesson for every team: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.
-
-One automated analysis of public pages on 6 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.
-Full report: https://carlosandmunoz.com/qa-review.html?live=u-giratorio-cl
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #SoftwareTesting #DevOps #QA #Forms #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-06/feed/08-u-giratorio-cl.jpg" length="233029" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-06/feed/08-u-giratorio-cl.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>unsl.edu.ar: 51. The gap: form labels.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-08/01-u-unsl-edu-ar.html</link>
-      <guid isPermaLink="false">auto-2026-12-08/01-u-unsl-edu-ar</guid>
-      <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 42 form controls have no label.
-
-Carry this forward: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.
-
-One automated analysis of public pages on 8 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
-Report: https://carlosandmunoz.com/qa-review.html?live=u-unsl-edu-ar
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #SoftwareTesting #Outage #QA #Forms #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-08/feed/01-u-unsl-edu-ar.jpg" length="232825" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-08/feed/01-u-unsl-edu-ar.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>chipax.com: 69. The gap: framing.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-08/02-u-chipax-com.html</link>
-      <guid isPermaLink="false">auto-2026-12-08/02-u-chipax-com</guid>
-      <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But other sites can frame the page.
-
-Lesson: Send frame-ancestors 'self' in the CSP, or X-Frame-Options: SAMEORIGIN, so other sites cannot frame your pages.
-
-One automated analysis of public pages on 8 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
-Full report: https://carlosandmunoz.com/qa-review.html?live=u-chipax-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #Outage #ZeroDay #QA #Clickjacking #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-08/feed/02-u-chipax-com.jpg" length="231929" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-08/feed/02-u-chipax-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Catch the Damage When AI Regenerates a Section: Screenshot Tests in Playwright</title>
-      <link>https://carlosandmunoz.com/social/pick/catch-the-damage-when-ai-regenerates-a-section-screenshot-te.html</link>
-      <guid isPermaLink="false">pick/catch-the-damage-when-ai-regenerates-a-section-screenshot-te</guid>
-      <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Testing</category>
-      <description>Disclosure: I work on VibUI, a paid library of website prompts. It's linked once, at the very...
-
-Via DEV, by riona he, 2026-12-02.
-
-https://dev.to/riona_he_211b12cf8ae69e74/catch-the-damage-when-ai-regenerates-a-section-screenshot-tests-in-playwright-237h</description>
-      <media:content url="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fwr060ouevbnxcpjxboel.png" medium="image"/>
-    </item>
-    <item>
-      <title>Google Announces December 2026 Spam Update via @sejournal, @martinibuster</title>
-      <link>https://carlosandmunoz.com/social/pick/google-announces-december-2026-spam-update-via-sejournal-mar.html</link>
-      <guid isPermaLink="false">pick/google-announces-december-2026-spam-update-via-sejournal-mar</guid>
-      <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>SEO</category>
-      <description>Google's December spam update comes with new guidance on why some ranking losses cannot be reversed. The post Google Announces December 2026 Spam Update appeared first on Search Engine Journal .
-
-Via Search Engine Journal, by Roger Montti, 2026-12-08.
-
-https://www.searchenginejournal.com/google-announces-december-2026-spam-update/600601/</description>
-      <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/google-december-2026-spam-update-817.jpg" medium="image"/>
-    </item>
-    <item>
-      <title>Buyers ask about WCAG before you are ready.</title>
-      <link>https://carlosandmunoz.com/social/problem-seeds-2026-12/05-seed-06-a11y-buyers.html</link>
-      <guid isPermaLink="false">problem-seeds-2026-12/05-seed-06-a11y-buyers</guid>
-      <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Problem seed</category>
-      <category>A11y</category>
-      <description>SaaS procurement questions land on keyboard traps, missing names on icons, contrast on secondary buttons, and forms without labels — not on overlay widgets.
-
-What to change: Your site looks fine to you — the public URL often says something else. Drop a URL for a soft preview — no account needed.
-
-Soft preview: https://carlosandmunoz.com/qa-review.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=problem-seeds-2026-12&amp;utm_content=seed-06-a11y-buyers&amp;utm_term=a11y
-
-A first look, not a judgment.
-
-#Accessibility #AI #SoftwareTesting #QA #WCAG #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/05-seed-06-a11y-buyers.jpg" length="236039" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/05-seed-06-a11y-buyers.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Security questionnaires want headers, not padlocks.</title>
-      <link>https://carlosandmunoz.com/social/problem-seeds-2026-12/06-seed-08-security-headers.html</link>
-      <guid isPermaLink="false">problem-seeds-2026-12/06-seed-08-security-headers</guid>
-      <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Problem seed</category>
-      <category>Security</category>
-      <description>HTTPS encrypts the wire; questionnaires ask for HSTS, a content-security-policy, X-Frame-Options or frame-ancestors, and Referrer-Policy — headers many teams never set on marketing sites.
-
-Apply this: Your site looks fine to you — the public URL often says something else. Drop a URL for a soft preview — no account needed.
-
-Soft preview: https://carlosandmunoz.com/qa-review.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=problem-seeds-2026-12&amp;utm_content=seed-08-security-headers&amp;utm_term=security_headers
-
-An opening read, not a final call.
-
-#WebSecurity #Automation #CyberSecurity #QA #HTTPS #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/06-seed-08-security-headers.jpg" length="257007" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/06-seed-08-security-headers.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>FAO's HTML is fast. Visitors still wait.</title>
-      <link>https://carlosandmunoz.com/social/runs-100/37-fao.html</link>
-      <guid isPermaLink="false">runs-100/37-fao</guid>
-      <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Worldwide</category>
-      <description>The home page HTML arrives in about 0.2 s, behind preloaded HSTS and a content security policy. But real Chrome visitors wait 4.7 s at the 75th percentile for the largest content to appear.
-
-The lesson for every team: Find your Largest Contentful Paint element, load it early, give it a size, and never lazy-load it.
-
-One automated analysis of public pages on 19 Oct 2026. A starting point, not a verdict.
-How the review works, step by step: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=fao
-
-#WebPerformance #CoreWebVitals #LCP #QA #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/37-fao.jpg" length="242096" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/37-fao.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>WFP's viewport turns off zoom.</title>
-      <link>https://carlosandmunoz.com/social/runs-100/38-wfp.html</link>
-      <guid isPermaLink="false">runs-100/38-wfp</guid>
-      <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Worldwide</category>
-      <description>A content security policy starting at default-src 'self', nosniff, and a sitemap named in robots.txt. But the viewport sets user-scalable=no, which blocks pinch-zoom for people who need larger text.
-
-The lesson for every team: Remove user-scalable=no and maximum-scale from the viewport tag. Let readers zoom.
-
-One automated analysis of public pages on 19 Oct 2026. A starting point, not a verdict.
-How the review works, step by step: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=wfp
-
-#Accessibility #A11y #MobileUX #QA #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/38-wfp.jpg" length="238933" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/38-wfp.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>agenciageo.mx: 86. The gap: the CSP.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-18/20-u-agenciageo-mx.html</link>
-      <guid isPermaLink="false">auto-2026-11-18/20-u-agenciageo-mx</guid>
-      <pubDate>Tue, 08 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But no content security policy.
-
-Carry this forward: Tighten the content security policy one directive at a time, starting from default-src 'self'.
-
-One automated analysis of public pages on 18 Nov 2026, requested through QA-lab URL Review. A first look, not a judgment.
-Report: https://carlosandmunoz.com/qa-review.html?live=u-agenciageo-mx
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #Automation #CyberSecurity #QA #CSP #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-18/feed/20-u-agenciageo-mx.jpg" length="235313" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-18/feed/20-u-agenciageo-mx.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Scored 41 of 100. The gap: the sitemap host.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-19/19-u-almacenestropigas-com-gt.html</link>
-      <guid isPermaLink="false">auto-2026-11-19/19-u-almacenestropigas-com-gt</guid>
-      <pubDate>Tue, 08 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and model-training crawlers are blocked by choice. But 1752 sitemap URLs point at another host or scheme.
-
-Apply this: Serve sitemap.xml from the same host as the pages it lists, and name it in robots.txt.
-
-One automated analysis of public pages on 19 Nov 2026, requested through QA-lab URL Review. A starting point, not a verdict.
-Report: https://carlosandmunoz.com/qa-review.html?live=u-almacenestropigas-com-gt
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#SEO #AI #DevOps #QA #Sitemap #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/19-u-almacenestropigas-com-gt.jpg" length="238919" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/19-u-almacenestropigas-com-gt.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>asel24.com: 71. The gap: meta descriptions.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-20/18-u-asel24-com.html</link>
-      <guid isPermaLink="false">auto-2026-11-20/18-u-asel24-com</guid>
-      <pubDate>Tue, 08 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 20 pages have no meta description.
-
-Takeaway: Write a description of about 150 characters for each key page, so you choose the snippet, not the crawler.
-
-One automated analysis of public pages on 20 Nov 2026, requested through QA-lab URL Review. An opening read, not a final call.
-The full report: https://carlosandmunoz.com/qa-review.html?live=u-asel24-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#SEO #SRE #DevOps #QA #MetaDescription #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/18-u-asel24-com.jpg" length="239149" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/18-u-asel24-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>atmhtml5games.com: 44. The gap: HSTS.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-20/34-u-atmhtml5games-com.html</link>
-      <guid isPermaLink="false">auto-2026-11-20/34-u-atmhtml5games-com</guid>
-      <pubDate>Tue, 08 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.
-
-Carry this forward: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
-
-One automated analysis of public pages on 20 Nov 2026, requested through QA-lab URL Review. A first look, not a judgment.
-Read the complete report: https://carlosandmunoz.com/qa-review.html?live=u-atmhtml5games-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #Vulnerability #DevOps #QA #HSTS #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/34-u-atmhtml5games-com.jpg" length="232565" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/34-u-atmhtml5games-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>aucklanddental.co.nz: 65. The gap: alt text.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-20/39-u-aucklanddental-co-nz.html</link>
-      <guid isPermaLink="false">auto-2026-11-20/39-u-aucklanddental-co-nz</guid>
-      <pubDate>Tue, 08 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But images must have alternative text.
-
-Lesson: Describe what each image shows in its alt attribute, and use alt=&quot;&quot; on purely decorative ones.
-
-One automated analysis of public pages on 20 Nov 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
-Read the complete report: https://carlosandmunoz.com/qa-review.html?live=u-aucklanddental-co-nz
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #DevOps #OpenSource #QA #A11y #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/39-u-aucklanddental-co-nz.jpg" length="240311" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/39-u-aucklanddental-co-nz.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>barryplant.com.au: 55. The gap: link names.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-21/17-u-barryplant-com-au.html</link>
-      <guid isPermaLink="false">auto-2026-11-21/17-u-barryplant-com-au</guid>
-      <pubDate>Tue, 08 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But links must have discernible text.
-
-Apply this: Give every link text that says where it goes. An icon alone needs an aria-label.
-
-One automated analysis of public pages on 21 Nov 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
-Report: https://carlosandmunoz.com/qa-review.html?live=u-barryplant-com-au
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #OpenSource #Programming #QA #A11y #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/17-u-barryplant-com-au.jpg" length="235187" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/17-u-barryplant-com-au.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>
