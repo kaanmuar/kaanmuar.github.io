@@ -25,7 +25,7 @@ test('test:url-review-ops-gates runs the SSRF + ops-flag-matrix suites (#5097)',
 	assert.equal(script, 'scripts/run-test-url-review-ops-gates.sh');
 	const sh = fs.readFileSync(path.join(root, 'scripts/run-test-url-review-ops-gates.sh'), 'utf8');
 	for (const rel of GATE_SUITES) {
-		assert.match(sh, new RegExp(rel.replace(/\./g, '\\.')), rel + ' not in runner');
+		assert.ok(sh.includes(rel), rel + ' not in runner');
 		assert.ok(fs.existsSync(path.join(root, rel)), rel + ' missing on disk');
 	}
 	assert.match(sh, /fflate/);
