@@ -120,3 +120,51 @@ Rollback for either flag: delete the line, set `0`, or any non-truthy value (`en
    ```
 
 Recommended defaults in **`functions/.env.example`** are `1` for both when operator desk enqueue and owner-verified content-gap IndexNow should be on in prod.
+
+---
+
+## Capture bundle zip object storage (#5014 / #5022, ops #5038)
+
+When an oversized `capture_bundle.zip` would exceed inline base64 budget (`CAPTURE_ZIP_BASE64_MAX` in `url-review-capture-bundle.js`), `reviewBrowser` uploads via `saveCaptureBundleZip` in `url-review-capture-bundle-storage.js` and stores `captureBundleZipRef` on the browser result.
+
+| Item | Value |
+|------|--------|
+| Project | `carlosm-interactive-cv` |
+| Bucket | `carlosm-interactive-cv.firebasestorage.app` |
+| Prefix | `url-review-capture-bundles/{reportId}/{token}.zip` |
+| Function | `reviewBrowser` (Gen2, `europe-west1`) |
+| Service account | `review-browser@carlosm-interactive-cv.iam.gserviceaccount.com` |
+| API | Firebase Admin SDK `bucket().file().save()` — **not** client `storage.rules` |
+
+**Staging / pre-prod reviews** use the same `reviewBrowser` identity and prefix. Staging mode (`url-review-staging-gate.js`) does not change storage wiring; IndexNow and fix-diff flags stay off on staging per the flags above.
+
+### IAM (grant once)
+
+Before #5038, `review-browser@…` had **Secret Manager access on `BROWSER_KEY` only** — no bucket storage role, so oversized zip uploads returned `captureBundleZipSkipped.reason === 'upload_error'`. Apply the binding below once per bucket.
+
+```bash
+gcloud storage buckets add-iam-policy-binding gs://carlosm-interactive-cv.firebasestorage.app \
+  --project=carlosm-interactive-cv \
+  --member='serviceAccount:review-browser@carlosm-interactive-cv.iam.gserviceaccount.com' \
+  --role='roles/storage.objectCreator'
+```
+
+Narrower prefix conditions are optional; `objectCreator` on the default Firebase bucket matches how `comparison-pdfs/` uploads work via the `reviewUrl` App Engine default account (`roles/editor`).
+
+### Prove write access
+
+1. **E2E (preferred):** On staging, run a soft-go or desk path whose capture bundle exceeds the inline budget; confirm the saved review's browser payload has `captureBundleZipRef.url` and the URL downloads a valid zip.
+2. **IAM check:** `gcloud projects get-iam-policy carlosm-interactive-cv --flatten=bindings[].members --filter='bindings.members:review-browser@' --format='table(bindings.role)'` should list `roles/storage.objectCreator` on the bucket binding (bucket IAM may not appear in project policy).
+3. **Impersonation dry-run** (needs `roles/iam.serviceAccountTokenCreator` on the operator account):
+
+   ```bash
+   printf probe | gcloud storage cp - \
+     gs://carlosm-interactive-cv.firebasestorage.app/url-review-capture-bundles/_ops-dry-run/probe.txt \
+     --impersonate-service-account=review-browser@carlosm-interactive-cv.iam.gserviceaccount.com
+   gcloud storage rm gs://carlosm-interactive-cv.firebasestorage.app/url-review-capture-bundles/_ops-dry-run/probe.txt \
+     --impersonate-service-account=review-browser@carlosm-interactive-cv.iam.gserviceaccount.com
+   ```
+
+### Lifecycle (optional backlog)
+
+Bucket lifecycle today deletes `comparison-pdfs/` after 1 day. `url-review-capture-bundles/` has no lifecycle rule yet; add one when retention policy is decided (staging retains review rows 72h — align object TTL separately if needed).
