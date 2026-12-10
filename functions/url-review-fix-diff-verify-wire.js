@@ -152,6 +152,8 @@ async function maybeIndexNow(pack, captureOut, options) {
 			key,
 			urls: captureOut && captureOut.urls,
 			operator: opts.operator || 'verify-loop',
+			assertPublic: opts.assertPublic,
+			normalizeUrl: opts.normalizeUrl,
 		});
 		if (out.desk && out.desk.ok) return out;
 	}
@@ -172,6 +174,7 @@ async function maybeIndexNow(pack, captureOut, options) {
 			key,
 			pages,
 			now: opts.nowMs,
+			assertPublic: opts.assertPublic,
 		});
 	}
 	if (!out.reason && !out.attempted) out.reason = 'not-eligible';
