@@ -1,10 +1,10 @@
 {
-	"at": "2026-12-05T00:56:47.527Z",
-	"date": "2026-12-05",
+	"at": "2026-12-10T02:58:42.892Z",
+	"date": "2026-12-10",
 	"ticket": 4599,
 	"humanGate": true,
 	"noAutoSend": true,
-	"count": 1,
+	"count": 2,
 	"linkedin": [
 		{
 			"scout_id": "hound-linkedin-intent",
@@ -89,27 +89,41 @@
 	],
 	"items": [
 		{
-			"key": "6c218e5f6c1e73731c3b",
-			"lead_id": "f7786b85-9930-4493-8246-784d2f88a4c7",
+			"key": "c09824a571427a703bc9",
+			"lead_id": "a821b0c4-3914-4019-8cef-bdc594be0b9a",
 			"scout_id": "hound-seo-meta-share",
 			"platform": "rss",
-			"thread_url": "https://www.searchenginejournal.com/googles-generative-ai-click-reports-in-gsc-what-you-can-do-with-this-information/600094/",
+			"thread_url": "https://www.searchenginejournal.com/why-does-ai-recommend-different-brands-in-different-languages/596879/",
 			"author_handle": "",
 			"intent_heat_score": 49,
 			"suggested_sku": "seo_meta",
 			"suggested_seed_id": "seed_02",
 			"cluster_id": "seed:seed_02",
-			"title": "Google&#8217;s Generative AI Click Reports In GSC: What You Can Do With This Information via @sejournal, @marie_haynes",
+			"title": "Why Does AI Recommend Different Brands In Different Languages?",
 			"drafted_reply_en": "Worth checking whether the surface machines see (crawl, share unfurl, headers, speed) matches what you intend — happy to compare notes on what usually breaks first.",
-			"distress_quotes": [
-				"ai overview"
-			],
-			"signal_tags": [
-				"distress",
-				"geo"
-			],
-			"soft_preview_url": "https://carlosandmunoz.com/qa-review.html?from=hound&lid=f7786b85-9930-4493-8246-784d2f88a4c7",
-			"sla_due_at": "2026-12-05T04:56:47.526Z",
+			"distress_quotes": [],
+			"signal_tags": [],
+			"soft_preview_url": "https://carlosandmunoz.com/qa-review.html?from=hound&lid=a821b0c4-3914-4019-8cef-bdc594be0b9a",
+			"sla_due_at": "2026-12-10T06:58:42.892Z",
+			"state": "queued"
+		},
+		{
+			"key": "2764496df8fe19690c0a",
+			"lead_id": "a0076b2b-b96c-414f-b837-91ceae835d44",
+			"scout_id": "hound-perf-bounce",
+			"platform": "hn",
+			"thread_url": "https://news.ycombinator.com/item?id=50822436",
+			"author_handle": "mroops0111",
+			"intent_heat_score": 46,
+			"suggested_sku": "perf",
+			"suggested_seed_id": "seed_05",
+			"cluster_id": "seed:seed_05",
+			"title": "Show HN: openapi-mcp-gateway – OpenAPI to MCP with per-client OAuth scopes",
+			"drafted_reply_en": "Why do you think users are bouncing before the hero loads? Is it a speed issue?",
+			"distress_quotes": [],
+			"signal_tags": [],
+			"soft_preview_url": "https://carlosandmunoz.com/qa-review.html?from=hound&lid=a0076b2b-b96c-414f-b837-91ceae835d44",
+			"sla_due_at": "2026-12-10T06:58:42.892Z",
 			"state": "queued"
 		}
 	],
