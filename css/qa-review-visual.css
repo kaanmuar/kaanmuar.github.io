@@ -354,9 +354,10 @@
 	padding: 10px 12px;
 }
 
-/* Long finding copy must not sit under the phone's fixed Back to top (#2968). */
+/* Finding + advice copy must not sit under the phone's fixed Back to top (#2968, #5086). */
 @media (max-width: 800px) {
-	.dash-overlay.open #report .advice article {
+	.dash-overlay.open #report .advice article,
+	.dash-overlay.open #report .finding {
 		padding-right: calc(env(safe-area-inset-right, 0px) + 64px);
 	}
 }

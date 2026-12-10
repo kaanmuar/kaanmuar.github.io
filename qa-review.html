@@ -706,9 +706,10 @@
         .tick.off { border-color: color-mix(in srgb, var(--amber) 55%, var(--line)); }
         .advice { display: grid; gap: 8px; }
         .advice article { min-width: 0; padding: 10px 12px; border-left: 3px solid var(--cyan); background: var(--panel); border-radius: 0 12px 12px 0; overflow-wrap: anywhere; }
-        /* Keep finding copy clear of fixed Back to top on phones (#2968, #5045). */
+        /* Keep finding + advice copy clear of fixed Back to top on phones (#2968, #5086). */
         @media (max-width: 800px) {
-            .dash-overlay.open #report .advice article {
+            .dash-overlay.open #report .advice article,
+            .dash-overlay.open #report .finding {
                 padding-right: calc(env(safe-area-inset-right, 0px) + 64px);
             }
         }
