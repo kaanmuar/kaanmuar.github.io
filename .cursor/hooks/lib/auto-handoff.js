@@ -15,6 +15,22 @@ const BRIDGE_JSON = path.join(HOME, 'Library/Application Support/CursorQuota/bri
 const MAP_FILE = path.join(STATE, 'handoff-map.json');
 const THRESHOLD = Number(process.env.PREFLIGHT_HANDOFF_BYTES) || 180000;
 const FORCE_RE = /^\s*force:\s*/i;
+/** True if prompt is/contains a force: escape (slash commands put a description line above it). */
+function hasForce(prompt) {
+	const lines = String(prompt || '')
+		.split(/\r?\n/)
+		.map((l) => l.trim())
+		.filter(Boolean);
+	return lines.some((l) => FORCE_RE.test(l) || /^force:$/i.test(l));
+}
+function stripForce(prompt) {
+	return String(prompt || '')
+		.split(/\r?\n/)
+		.filter((l) => !FORCE_RE.test(l.trim()) && !/^force:$/i.test(l.trim()))
+		.join('\n')
+		.replace(/^\s*Stay in this chat despite sticky handoff[^\n]*\n?/i, '')
+		.trim();
+}
 const SECRET_RE = /(?:api[_-]?key|token|secret|password|authorization|bearer)\s*[:=]\s*['"]?[^\s'"]{8,}/gi;
 
 fs.mkdirSync(HANDOFF_DIR, { recursive: true });
@@ -274,8 +290,8 @@ function openHints(successorId, handoffPath) {
 async function maybeHandoff(input, convState, saveConv) {
 	const id = input.conversation_id || 'none';
 	const prompt = String(input.prompt || '');
-	const force = FORCE_RE.test(prompt);
-	const stripped = force ? prompt.replace(FORCE_RE, '') : prompt;
+	const force = hasForce(prompt);
+	const stripped = force ? stripForce(prompt) : prompt;
 
 	const existing =
 		mapGet(id) ||
@@ -369,14 +385,11 @@ async function maybeHandoff(input, convState, saveConv) {
 	}
 }
 
-function stripForce(prompt) {
-	return String(prompt || '').replace(FORCE_RE, '');
-}
-
 module.exports = {
 	THRESHOLD,
 	FORCE_RE,
 	maybeHandoff,
+	hasForce,
 	stripForce,
 	redact,
 	writeHandoffFile,

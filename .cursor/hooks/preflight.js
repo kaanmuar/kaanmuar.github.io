@@ -182,10 +182,18 @@ const circuitBreaker = (() => {
 	}
 })();
 
+/** Slash commands put a description line above the escape token; match token on its own line. */
+function promptHasLine(prompt, re) {
+	return String(prompt || '')
+		.split(/\r?\n/)
+		.map((l) => l.trim())
+		.some((l) => re.test(l));
+}
+
 const HANDLERS = [
 	[/^(quota|usage|budget)\??$/i, () => plan.quotaLine(plan.readCache(), Date.now())],
 	[
-		/^cb:once\b/i,
+		/(?:^|\n)\s*cb:once\b/i,
 		(_m, input) => {
 			if (!circuitBreaker) return 'Circuit breaker lib missing.';
 			circuitBreaker.grantOnce(input.conversation_id || 'none');
@@ -193,7 +201,7 @@ const HANDLERS = [
 		},
 	],
 	[
-		/^cb:?\s*reset\b/i,
+		/(?:^|\n)\s*cb:?\s*reset\b/i,
 		(_m, input) => {
 			if (!circuitBreaker) return 'Circuit breaker lib missing.';
 			circuitBreaker.reset(input.conversation_id || 'none');
@@ -268,7 +276,7 @@ const HANDLERS = [
 		},
 	],
 	[
-		/^handoff$/i,
+		/(?:^|\n)\s*handoff\s*$/i,
 		(m, input) =>
 			fs.existsSync(file(`handoff-${input.conversation_id}.md`))
 				? fs.readFileSync(file(`handoff-${input.conversation_id}.md`), 'utf8')
@@ -356,9 +364,13 @@ async function onPrompt(input) {
 	if (/^agent:/i.test(prompt)) return out({ continue: true });
 
 	// Allow one more identical tool run without leaving the chat (#5072 daily-use escape).
-	if (/^cb:once\b/i.test(prompt) && circuitBreaker) {
+	if (promptHasLine(prompt, /^cb:once\b/i) && circuitBreaker) {
 		circuitBreaker.grantOnce(id);
-		const rest = prompt.replace(/^cb:once\s*/i, '').trim();
+		const rest = prompt
+			.split(/\r?\n/)
+			.filter((l) => !/^cb:once\b/i.test(l.trim()) && !/^Allow one more identical tool run/i.test(l.trim()))
+			.join('\n')
+			.trim();
 		if (!rest) {
 			log({ id, kind: 'cb-once' });
 			return out({
@@ -371,7 +383,9 @@ async function onPrompt(input) {
 		input = { ...input, prompt: rest };
 	}
 
-	if (prompt.length <= 60) {
+	// Slash-command bodies can be longer than 60 chars (description + token); still script-handle escapes.
+	const scriptable = prompt.length <= 60 || promptHasLine(prompt, /^cb:once\b|^cb:?\s*reset\b|^handoff$/i);
+	if (scriptable) {
 		for (const [re, run] of HANDLERS) {
 			const m = prompt.match(re);
 			if (!m) continue;

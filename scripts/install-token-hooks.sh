@@ -20,10 +20,13 @@ cp -R "$ROOT/.cursor/hooks/lib/." "$DEST/lib/"
 cp "$ROOT/.cursor/hooks/tool-guard.js" "$DEST/tool-guard.js"
 chmod +x "$DEST/lib/run-capped.sh" 2>/dev/null || true
 chmod +x "$ROOT/.cursor/hooks/lib/run-capped.sh" 2>/dev/null || true
-# Slash-command pills above the composer (/force, /cb-once, …) — closest to Push/Merge chips.
+# Slash-command pills above the composer (0-force, 1-cb-once, …) — closest to Push/Merge chips.
+# Cursor shows the first body line as the menu description (YAML description is ignored).
 if [[ -d "$ROOT/.cursor/commands" ]]; then
+  mkdir -p "$HOME/.cursor/commands"
+  rm -f "$HOME/.cursor/commands"/{force,cb-once,cb-reset,handoff-status}.md
   cp -R "$ROOT/.cursor/commands/." "$HOME/.cursor/commands/"
-  echo "installed slash commands into ~/.cursor/commands (type / in chat)"
+  echo "installed slash commands into ~/.cursor/commands (type / — 0-force / 1-cb-once sort first)"
 fi
 
 # Wire preToolUse into global hooks.json if missing.
