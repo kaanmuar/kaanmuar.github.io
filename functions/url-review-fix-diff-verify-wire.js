@@ -9,6 +9,7 @@ const captureBundle = require('./url-review-capture-bundle');
 const fixDiffDesk = require('./url-review-fix-diff-desk');
 const indexnowDesk = require('./url-review-indexnow-desk');
 const indexnowCustomer = require('./url-review-indexnow-customer');
+const verifyTelemetry = require('./url-review-fix-diff-verify-telemetry');
 
 const ENV_KEY = 'URL_REVIEW_FIX_DIFF_VERIFY';
 const CONTENT_GAP_ENV_KEY = 'URL_REVIEW_INDEXNOW_CONTENT_GAP';
@@ -141,9 +142,11 @@ async function maybeIndexNow(pack, captureOut, options) {
 	}
 	const fetchFn = opts.fetch || captureBundle.outboundFetch(globalThis.fetch, opts) || globalThis.fetch;
 	const packRow = Object.assign({}, pack, { status: pack.status || 'pending' });
+	out.timings = { deskMs: null, contentGapMs: null };
 
 	if (packRow.status === 'approved' && indexnowDesk.enabled({ env, enabled: opts.indexNowDeskEnabled })) {
 		out.attempted = true;
+		const deskStart = Date.now();
 		out.desk = await indexnowDesk.pingApprovedPack(packRow, {
 			env,
 			db: opts.db,
@@ -155,6 +158,7 @@ async function maybeIndexNow(pack, captureOut, options) {
 			assertPublic: opts.assertPublic,
 			normalizeUrl: opts.normalizeUrl,
 		});
+		out.timings.deskMs = Date.now() - deskStart;
 		if (out.desk && out.desk.ok) return out;
 	}
 
@@ -166,6 +170,7 @@ async function maybeIndexNow(pack, captureOut, options) {
 		const origin = host ? 'https://' + host : '';
 		const pages = pagesFromCaptures(captureOut.captures);
 		out.attempted = true;
+		const gapStart = Date.now();
 		out.contentGap = await indexnowCustomer.runCustomerIndexNow({
 			env: Object.assign({}, env, { [indexnowCustomer.ENV_KEY]: '1' }),
 			enabled: true,
@@ -176,6 +181,7 @@ async function maybeIndexNow(pack, captureOut, options) {
 			now: opts.nowMs,
 			assertPublic: opts.assertPublic,
 		});
+		out.timings.contentGapMs = Date.now() - gapStart;
 	}
 	if (!out.reason && !out.attempted) out.reason = 'not-eligible';
 	return out;
@@ -223,7 +229,11 @@ async function runForPack(db, pack, options) {
 	const capture = await capturePackUrls(pack, opts);
 	let indexnow = null;
 	if (opts.indexNow !== false) {
-		indexnow = await maybeIndexNow(pack, capture, opts);
+		indexnow = await maybeIndexNow(pack, capture, Object.assign({}, opts, { db }));
+	}
+	let telemetry = null;
+	if (indexnow) {
+		telemetry = await verifyTelemetry.record(db, indexnow, phase, indexnow.timings, hooks);
 	}
 	const ok = capture.ok && (!indexnow || !indexnow.attempted || (indexnow.desk && indexnow.desk.ok) || (indexnow.contentGap && indexnow.contentGap.ok));
 	const result = {
@@ -233,6 +243,7 @@ async function runForPack(db, pack, options) {
 		ok,
 		capture,
 		indexnow,
+		telemetry,
 	};
 	await persistVerify(db, pack.id, phase, {
 		capture: { ok: capture.ok, urls: capture.urls, summaries: (capture.captures || []).map((r) => r.summary) },
@@ -245,6 +256,7 @@ async function runForPack(db, pack, options) {
 						: null,
 				}
 			: null,
+		telemetry: telemetry ? { counters: telemetry.counters, rows: telemetry.rows } : null,
 	});
 	if (opts.note) opts.note(logFor(result));
 	return result;
@@ -293,4 +305,5 @@ module.exports = {
 	afterEnqueue,
 	afterApprove,
 	logFor,
+	verifyTelemetry,
 };

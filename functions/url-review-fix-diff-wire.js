@@ -173,6 +173,7 @@ async function enqueueFromReport(db, report, options) {
 				fetch: opts.fetch,
 				nowMs: opts.nowMs,
 				key: opts.indexNowKey,
+				db,
 				note: opts.note,
 			});
 		} catch (error) {

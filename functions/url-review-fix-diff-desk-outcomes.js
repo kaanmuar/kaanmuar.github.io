@@ -5,6 +5,7 @@
 const outcomesSnapshot = require('./url-review-outcomes-snapshot');
 const fixRereview = require('./url-review-fix-rereview');
 const fixOffers = require('./url-review-fix-offers');
+const verifyTriage = require('./url-review-fix-diff-verify-triage');
 
 const REPORT_BASE = 'https://carlosandmunoz.com/qa-review.html?report=';
 
@@ -150,6 +151,7 @@ function verifyLoopView(loop) {
 	if (ix.desk && ix.desk.ok) tone = 'good';
 	else if (ix.contentGap && ix.contentGap.ok) tone = 'good';
 	else if (ix.attempted && !(ix.desk && ix.desk.ok) && !(ix.contentGap && ix.contentGap.ok)) tone = 'warn';
+	const telemetrySummary = verifyTriage.packTelemetrySummary(loop);
 	return {
 		state: cap.ok ? 'captured' : 'failed',
 		label: 'Verify loop',
@@ -157,6 +159,7 @@ function verifyLoopView(loop) {
 		tone,
 		phase: loop.phase || '',
 		at: loop.at,
+		telemetry: telemetrySummary,
 		capture: {
 			ok: !!cap.ok,
 			urls,
