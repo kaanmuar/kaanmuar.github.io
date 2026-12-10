@@ -23,7 +23,9 @@ Apply in every repo and chat. Tool calls re-read the whole chat; cache reads dom
 - Medium: Sonnet-class; named/likely files before searching; explore subagent for wider search.
 - Large: plan first; strong model for design; subagents for search and CI.
 
-## Enforcement (global hooks / CursorQuota)
+## Enforcement (global hooks / CursorQuota) (#5072)
 - Short asks `quota` / `usage` / `budget` are answered by the token-preflight hook with no model (prefix `agent:` to force the agent).
-- Past ~half context (~200 KB transcript): hand off once to a new chat; do not keep burning the long thread.
+- Past ~half context (~180 KB transcript): preflight **auto-opens a successor chat** via CursorQuota `/api/handoff` with a redacted handoff note, then **sticky-blocks** this chat (prefix `force:` to override). Fail-open if the bridge is down.
+- `preToolUse` tool-guard: Shell stdout capped (spill under `/tmp/cursor-tool-logs`); identical tool loops soft-nudge then hard-deny.
 - Over 70% plan + expensive model on a question/small ask: switch to a cheaper model (or resend to keep).
+- Install/refresh: `scripts/install-token-hooks.sh` (copies libs into `~/.cursor/hooks`, patches bridge routes).
