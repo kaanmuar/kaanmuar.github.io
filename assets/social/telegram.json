@@ -936,6 +936,17 @@
     "checked": "2026-12-09T15:22:01.891Z"
    }
   ],
+  "auto-2026-11-20/40-u-aucorsa-es": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "311",
+    "at": "2026-12-10T15:23:59.476Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/311",
+    "checked": "2026-12-10T15:24:06.908Z"
+   }
+  ],
   "auto-2026-11-21/01-u-kfintech-com": [
    {
     "channel": "telegram",
@@ -1590,6 +1601,17 @@
     "checked": "2026-12-09T15:22:06.656Z"
    }
   ],
+  "auto-2026-12-05/11-u-friomaxsrl-com": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "312",
+    "at": "2026-12-10T15:24:06.908Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/312",
+    "checked": "2026-12-10T15:24:12.556Z"
+   }
+  ],
   "auto-2026-12-06/01-u-globalbank-com-pa": [
    {
     "channel": "telegram",
@@ -1678,6 +1700,17 @@
     "checked": "2026-12-09T15:22:11.767Z"
    }
   ],
+  "auto-2026-12-06/09-u-gitana-lt": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "313",
+    "at": "2026-12-10T15:24:12.556Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/313",
+    "checked": "2026-12-10T15:24:18.334Z"
+   }
+  ],
   "auto-2026-12-06/12-u-glajumedia-com": [
    {
     "channel": "telegram",
@@ -1742,6 +1775,28 @@
     "result": "sent",
     "url": "https://t.me/qalab_live/310",
     "checked": "2026-12-10T13:06:39.242Z"
+   }
+  ],
+  "auto-2026-12-09/02-u-impulseelectricalenterprise-com": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "314",
+    "at": "2026-12-10T15:24:18.334Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/314",
+    "checked": "2026-12-10T15:24:24.358Z"
+   }
+  ],
+  "auto-2026-12-09/03-u-in4s-net": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "315",
+    "at": "2026-12-10T15:24:24.358Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/315",
+    "checked": "2026-12-10T15:24:31.054Z"
    }
   ],
   "blow-push-free-first-2026-12/01-free-01-once": [
@@ -2891,6 +2946,17 @@
     "result": "sent",
     "url": "https://t.me/qalab_live/300",
     "checked": "2026-12-09T15:22:17.598Z"
+   }
+  ],
+  "runs-100/30-rijksmuseum": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "316",
+    "at": "2026-12-10T15:24:31.054Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/316",
+    "checked": "2026-12-10T15:24:37.265Z"
    }
   ],
   "runs-2026-10/01-govuk": [
