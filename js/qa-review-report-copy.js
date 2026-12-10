@@ -22,7 +22,9 @@
         stagingAuthKind: "Choose Basic Auth or a Cloudflare Access service token.", stagingAuthScope: "Access details are taken only for a staging run.",
         stagingAuthUser: "Enter the staging username, without a colon.", stagingAuthPass: "Enter the staging password.",
         stagingAuthCfId: "Enter the Cloudflare Access client ID of the service token.", stagingAuthCfSecret: "Enter the Cloudflare Access client secret of the service token.",
-        stagingCompare: "Staging mode reviews one site; comparisons run on production."
+        stagingCompare: "Staging mode reviews one site; comparisons run on production.",
+        baselineUrlLogin: "Enter the production URL without embedded credentials.",
+        baselineUrlCompare: "Enter a valid https production URL to compare."
       },
       signInToRun: "Sign in above to run a review. The review runs on the device where you sign in.",
       reviewNeeds: "Still needed before Review: {steps}",
@@ -52,6 +54,11 @@
       stagingBasicUser: "Staging username", stagingBasicPass: "Staging password", stagingCfId: "Access client ID", stagingCfSecret: "Access client secret",
       stagingSecretNote: "Usernames, passwords, and tokens are used only for this run and are not saved with the review.",
       stagingCyberNote: "Attack and exploit source checks are toned down on staging hosts.",
+      stagingBaselineLabel: "Production baseline URL (optional)",
+      stagingBaselineNote: "When set, the first staging page is compared with this live URL for noindex, canonical, schema types, and HTTP status.",
+      stagingParityOk: "Staging matches production baseline ({baseline})",
+      stagingParityDiff: "Staging differs from production baseline ({baseline})",
+      stagingParityNone: "No head/meta regressions were flagged on this page.",
       tour: {
         back: "Back", close: "Close", next: "Next", finish: "Finish", step: "Step {n} of {m}.", progress: "Step progress", wait: "Available when this step finishes.",
         terms: ["The disclaimers", "Every control stays off until each box is checked. The disclaimers name the local, national, and international rules. One completed review, a stop, and a single showing of the report are part of that text."],
@@ -376,7 +383,9 @@
         stagingAuthKind: "Elige Basic Auth o un token de servicio de Cloudflare Access.", stagingAuthScope: "Los datos de acceso solo se admiten en una ejecución de staging.",
         stagingAuthUser: "Escribe el usuario de staging, sin dos puntos.", stagingAuthPass: "Escribe la contraseña de staging.",
         stagingAuthCfId: "Escribe el client ID del token de servicio de Cloudflare Access.", stagingAuthCfSecret: "Escribe el client secret del token de servicio de Cloudflare Access.",
-        stagingCompare: "El modo staging revisa un solo sitio; las comparaciones son en producción."
+        stagingCompare: "El modo staging revisa un solo sitio; las comparaciones son en producción.",
+        baselineUrlLogin: "Escribe la URL de producción sin credenciales incrustadas.",
+        baselineUrlCompare: "Escribe una URL https de producción válida para comparar."
       },
       signInToRun: "Inicia sesión arriba para ejecutar una revisión. La revisión se ejecuta en el dispositivo donde inicias sesión.",
       reviewNeeds: "Falta antes de Revisar: {steps}",
@@ -406,6 +415,11 @@
       stagingBasicUser: "Usuario de staging", stagingBasicPass: "Contraseña de staging", stagingCfId: "Client ID de Access", stagingCfSecret: "Client secret de Access",
       stagingSecretNote: "Usuarios, contraseñas y tokens solo se usan en esta ejecución y no se guardan con la revisión.",
       stagingCyberNote: "Las comprobaciones de fuentes de ataques y exploits se atenúan en hosts de staging.",
+      stagingBaselineLabel: "URL de referencia de producción (opcional)",
+      stagingBaselineNote: "Si se indica, la primera página de staging se compara con esta URL en vivo para noindex, canonical, tipos de schema y estado HTTP.",
+      stagingParityOk: "Staging coincide con la referencia de producción ({baseline})",
+      stagingParityDiff: "Staging difiere de la referencia de producción ({baseline})",
+      stagingParityNone: "No se marcaron regresiones de head/meta en esta página.",
       tour: {
         back: "Atrás", close: "Cerrar", next: "Siguiente", finish: "Terminar", step: "Paso {n} de {m}.", progress: "Progreso del paso", wait: "Disponible cuando termine este paso.",
         terms: ["Los avisos legales", "Ningún control se activa hasta que marques cada casilla. Los avisos legales nombran las normas locales, nacionales e internacionales. Una revisión completada, una detención y una sola muestra del informe forman parte de ese texto."],
@@ -731,7 +745,9 @@
         stagingAuthKind: "Escolha Basic Auth ou um token de serviço do Cloudflare Access.", stagingAuthScope: "Os dados de acesso só valem para uma execução de staging.",
         stagingAuthUser: "Digite o usuário de staging, sem dois pontos.", stagingAuthPass: "Digite a senha de staging.",
         stagingAuthCfId: "Digite o client ID do token de serviço do Cloudflare Access.", stagingAuthCfSecret: "Digite o client secret do token de serviço do Cloudflare Access.",
-        stagingCompare: "O modo staging revisa um único site; comparações são em produção."
+        stagingCompare: "O modo staging revisa um único site; comparações são em produção.",
+        baselineUrlLogin: "Digite a URL de produção sem credenciais embutidas.",
+        baselineUrlCompare: "Digite uma URL https de produção válida para comparar."
       },
       signInToRun: "Entre acima para executar uma revisão. A revisão roda no dispositivo em que você entra.",
       reviewNeeds: "Falta antes de Revisar: {steps}",
@@ -761,6 +777,11 @@
       stagingBasicUser: "Usuário de staging", stagingBasicPass: "Senha de staging", stagingCfId: "Client ID do Access", stagingCfSecret: "Client secret do Access",
       stagingSecretNote: "Usuários, senhas e tokens só são usados nesta execução e não são salvos com a revisão.",
       stagingCyberNote: "As verificações de fontes de ataques e exploits são atenuadas em hosts de staging.",
+      stagingBaselineLabel: "URL de referência de produção (opcional)",
+      stagingBaselineNote: "Quando definida, a primeira página de staging é comparada com esta URL ao vivo para noindex, canonical, tipos de schema e status HTTP.",
+      stagingParityOk: "Staging corresponde à referência de produção ({baseline})",
+      stagingParityDiff: "Staging difere da referência de produção ({baseline})",
+      stagingParityNone: "Nenhuma regressão de head/meta foi sinalizada nesta página.",
       tour: {
         back: "Voltar", close: "Fechar", next: "Próximo", finish: "Concluir", step: "Etapa {n} de {m}.", progress: "Progresso da etapa", wait: "Disponível quando esta etapa terminar.",
         terms: ["Os avisos", "Nenhum controle liga até você marcar cada caixa. Os avisos citam as regras locais, nacionais e internacionais. Uma revisão concluída, uma parada e uma única exibição do relatório fazem parte desse texto."],
@@ -1088,7 +1109,9 @@
         stagingAuthKind: "Wählen Sie Basic Auth oder ein Cloudflare-Access-Service-Token.", stagingAuthScope: "Zugangsdaten gelten nur für einen Staging-Lauf.",
         stagingAuthUser: "Geben Sie den Staging-Benutzernamen ohne Doppelpunkt ein.", stagingAuthPass: "Geben Sie das Staging-Passwort ein.",
         stagingAuthCfId: "Geben Sie die Cloudflare-Access-Client-ID des Service-Tokens ein.", stagingAuthCfSecret: "Geben Sie das Cloudflare-Access-Client-Secret des Service-Tokens ein.",
-        stagingCompare: "Der Staging-Modus prüft eine Website; Vergleiche laufen in Produktion."
+        stagingCompare: "Der Staging-Modus prüft eine Website; Vergleiche laufen in Produktion.",
+        baselineUrlLogin: "Geben Sie die Produktions-URL ohne eingebettete Zugangsdaten ein.",
+        baselineUrlCompare: "Geben Sie eine gültige https-Produktions-URL zum Vergleich ein."
       },
       signInToRun: "Melden Sie sich oben an, um eine Prüfung zu starten. Die Prüfung läuft auf dem Gerät, auf dem Sie sich anmelden.",
       reviewNeeds: "Noch offen vor „Prüfen“: {steps}",
@@ -1118,6 +1141,11 @@
       stagingBasicUser: "Staging-Benutzername", stagingBasicPass: "Staging-Passwort", stagingCfId: "Access-Client-ID", stagingCfSecret: "Access-Client-Secret",
       stagingSecretNote: "Benutzernamen, Passwörter und Tokens werden nur für diesen Lauf verwendet und nicht mit der Prüfung gespeichert.",
       stagingCyberNote: "Angriffs- und Exploit-Quellprüfungen werden auf Staging-Hosts abgeschwächt.",
+      stagingBaselineLabel: "Produktions-Baseline-URL (optional)",
+      stagingBaselineNote: "Wenn gesetzt, wird die erste Staging-Seite mit dieser Live-URL für noindex, Canonical, Schema-Typen und HTTP-Status verglichen.",
+      stagingParityOk: "Staging entspricht der Produktions-Baseline ({baseline})",
+      stagingParityDiff: "Staging weicht von der Produktions-Baseline ab ({baseline})",
+      stagingParityNone: "Auf dieser Seite wurden keine Head-/Meta-Regressionen markiert.",
       tour: {
         back: "Zurück", close: "Schließen", next: "Weiter", finish: "Fertig", step: "Schritt {n} von {m}.", progress: "Fortschritt des Schritts", wait: "Verfügbar, sobald dieser Schritt fertig ist.",
         terms: ["Die Hinweise", "Alle Bedienelemente bleiben aus, bis jedes Kästchen angehakt ist. Die Hinweise nennen die lokalen, nationalen und internationalen Regeln. Eine abgeschlossene Prüfung, ein Stopp und eine einmalige Anzeige des Berichts sind Teil dieses Textes."],
@@ -1443,7 +1471,9 @@
         stagingAuthKind: "Choisissez Basic Auth ou un jeton de service Cloudflare Access.", stagingAuthScope: "Les identifiants d’accès ne sont pris que pour une exécution staging.",
         stagingAuthUser: "Saisissez le nom d’utilisateur staging, sans deux-points.", stagingAuthPass: "Saisissez le mot de passe staging.",
         stagingAuthCfId: "Saisissez le client ID du jeton de service Cloudflare Access.", stagingAuthCfSecret: "Saisissez le client secret du jeton de service Cloudflare Access.",
-        stagingCompare: "Le mode staging analyse un seul site ; les comparaisons se font en production."
+        stagingCompare: "Le mode staging analyse un seul site ; les comparaisons se font en production.",
+        baselineUrlLogin: "Saisissez l’URL de production sans identifiants intégrés.",
+        baselineUrlCompare: "Saisissez une URL https de production valide pour comparer."
       },
       signInToRun: "Connectez-vous ci-dessus pour lancer une analyse. L’analyse s’exécute sur l’appareil où vous vous connectez.",
       reviewNeeds: "Reste à remplir avant Analyser : {steps}",
@@ -1473,6 +1503,11 @@
       stagingBasicUser: "Nom d’utilisateur staging", stagingBasicPass: "Mot de passe staging", stagingCfId: "Client ID Access", stagingCfSecret: "Client secret Access",
       stagingSecretNote: "Identifiants et jetons ne servent que pour cette exécution et ne sont pas enregistrés avec l’analyse.",
       stagingCyberNote: "Les contrôles de sources d’attaques et d’exploits sont atténués sur les hôtes de staging.",
+      stagingBaselineLabel: "URL de référence production (facultatif)",
+      stagingBaselineNote: "Si elle est renseignée, la première page staging est comparée à cette URL en ligne pour noindex, canonical, types de schéma et statut HTTP.",
+      stagingParityOk: "Staging correspond à la référence production ({baseline})",
+      stagingParityDiff: "Staging diffère de la référence production ({baseline})",
+      stagingParityNone: "Aucune régression head/meta n’a été signalée sur cette page.",
       tour: {
         back: "Retour", close: "Fermer", next: "Suivant", finish: "Terminer", step: "Étape {n} sur {m}.", progress: "Progression de l’étape", wait: "Disponible quand cette étape se termine.",
         terms: ["Les avertissements", "Aucune commande ne s’active tant que chaque case n’est pas cochée. Les avertissements citent les règles locales, nationales et internationales. Une analyse terminée, un arrêt et un seul affichage du rapport font partie de ce texte."],
@@ -1797,7 +1832,9 @@
         stagingAuthKind: "Scegli Basic Auth o un token di servizio Cloudflare Access.", stagingAuthScope: "I dati di accesso valgono solo per un run di staging.",
         stagingAuthUser: "Inserisci il nome utente di staging, senza due punti.", stagingAuthPass: "Inserisci la password di staging.",
         stagingAuthCfId: "Inserisci il client ID del token di servizio Cloudflare Access.", stagingAuthCfSecret: "Inserisci il client secret del token di servizio Cloudflare Access.",
-        stagingCompare: "La modalità staging analizza un solo sito; i confronti sono in produzione."
+        stagingCompare: "La modalità staging analizza un solo sito; i confronti sono in produzione.",
+        baselineUrlLogin: "Inserisci l’URL di produzione senza credenziali incorporate.",
+        baselineUrlCompare: "Inserisci un URL https di produzione valido da confrontare."
       },
       signInToRun: "Accedi qui sopra per avviare un’analisi. L’analisi si avvia sul dispositivo su cui accedi.",
       reviewNeeds: "Manca prima di Analizza: {steps}",
@@ -1827,6 +1864,11 @@
       stagingBasicUser: "Utente di staging", stagingBasicPass: "Password di staging", stagingCfId: "Client ID Access", stagingCfSecret: "Client secret Access",
       stagingSecretNote: "Utenti, password e token si usano solo per questa esecuzione e non vengono salvati con la revisione.",
       stagingCyberNote: "I controlli su fonti di attacchi ed exploit sono attenuati sugli host di staging.",
+      stagingBaselineLabel: "URL di riferimento produzione (facoltativo)",
+      stagingBaselineNote: "Se impostato, la prima pagina staging viene confrontata con questo URL live per noindex, canonical, tipi di schema e stato HTTP.",
+      stagingParityOk: "Lo staging corrisponde al riferimento produzione ({baseline})",
+      stagingParityDiff: "Lo staging differisce dal riferimento produzione ({baseline})",
+      stagingParityNone: "Su questa pagina non sono state segnalate regressioni head/meta.",
       tour: {
         back: "Indietro", close: "Chiudi", next: "Avanti", finish: "Fine", step: "Passo {n} di {m}.", progress: "Avanzamento del passo", wait: "Disponibile quando questo passo finisce.",
         terms: ["Le avvertenze", "Ogni comando resta spento finché non spunti ogni casella. Le avvertenze nominano le regole locali, nazionali e internazionali. Una revisione completata, uno stop e una sola visualizzazione del report fanno parte di quel testo."],

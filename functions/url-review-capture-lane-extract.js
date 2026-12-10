@@ -71,12 +71,41 @@ function privacyEvidenceSuffix(captureSummary) {
 	return english(say('capture-bundle.privacy', { har, cookies }));
 }
 
+function mediaEvidenceSuffix(captureSummary) {
+	if (!laneReady(captureSummary, 'media')) return '';
+	const n = (captureSummary.counts && captureSummary.counts.screenshots) || 0;
+	if (!n) return '';
+	const names = ['desktop.jpg', 'mobile.jpg', 'tablet.jpg'].slice(0, n);
+	return english(say('media-bundle.shots', { list: names.join(', ') }));
+}
+
 /** English suffix for finding evidence when the lane's capture bundle parts are ready. */
 function evidenceSuffix(captureSummary, lane) {
 	const key = normLane(lane);
 	if (key === 'seo' || key === 'geo' || key === 'forms') return domEvidenceSuffix(captureSummary, key);
 	if (key === 'privacy') return privacyEvidenceSuffix(captureSummary);
+	if (key === 'media') return mediaEvidenceSuffix(captureSummary);
 	return '';
+}
+
+/** One-shot helper: append the lane bundle note to the first actionable finding evidence string. */
+function attachBundleNote(captureSummary, lane) {
+	let bundleNote = evidenceSuffix(captureSummary, lane);
+	return function withBundle(text) {
+		if (!bundleNote) return text;
+		const suffix = bundleNote;
+		bundleNote = '';
+		return english(text) + suffix;
+	};
+}
+
+/** Wrap add() so the first fail/risk finding in `area` gets the capture bundle suffix. */
+function bundleAdd(add, withBundle, area) {
+	const lane = String(area || '');
+	return (a, verdict, severity, key, title, evidence, fix, opts) => {
+		if (a === lane && (verdict === 'fail' || verdict === 'risk')) evidence = withBundle(evidence);
+		add(a, verdict, severity, key, title, evidence, fix, opts);
+	};
 }
 
 module.exports = {
@@ -86,4 +115,7 @@ module.exports = {
 	evidenceSuffix,
 	domEvidenceSuffix,
 	privacyEvidenceSuffix,
+	mediaEvidenceSuffix,
+	attachBundleNote,
+	bundleAdd,
 };

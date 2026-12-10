@@ -99,6 +99,11 @@ const OPEN = {
 		finding('media-alt-link', 'risk', { area: 'Media' }),
 		finding('pf-cls', 'risk', { area: 'Media', pages: ['/'] }),
 	],
+	privacy: [
+		finding('an-origins', 'risk', { area: 'Analytics', severity: 'low' }),
+		finding('an-origins-cookies', 'risk', { area: 'Analytics', severity: 'low' }),
+		finding('an-origins-storage', 'risk', { area: 'Analytics', severity: 'low' }),
+	],
 };
 
 const EXTRAS = {
@@ -179,6 +184,13 @@ const BROWSER = {
 		pages: [
 			{ path: '/contact', violations: [{ id: 'color-contrast' }] },
 			{ path: '/', violations: [] },
+		],
+	},
+	origins: {
+		count: 2,
+		hosts: [
+			{ host: 'tags.example', scripts: 1, frames: 0, cookies: 1, storage: 0 },
+			{ host: 'widget.example', scripts: 0, frames: 1, cookies: 0, storage: 1 },
 		],
 	},
 };
@@ -498,7 +510,7 @@ test.describe('the watch subsection on the page', () => {
 			watch.html(built, { lang: 'en', paid: true }).indexOf('tags.example') !== -1,
 			'privacy hosts show to a paid report'
 		);
-		// Perf, SEO, forms and GEO ship Playwright specs; privacy still adds no other scripts (#4968, #4994, #5001, #4999).
+		// Perf, SEO, forms, GEO and privacy ship Playwright specs; media still adds no other scripts (#4968, #4994, #5001, #4999, #5002).
 		assert.deepEqual(
 			watch.files(built)
 				.map((file) => file.path)
@@ -509,6 +521,7 @@ test.describe('the watch subsection on the page', () => {
 				'playwright/qa-lab-forms.spec.js',
 				'playwright/qa-lab-geo.spec.js',
 				'playwright/qa-lab-perf.spec.js',
+				'playwright/qa-lab-privacy.spec.js',
 				'playwright/qa-lab-seo.spec.js',
 			].sort()
 		);
@@ -729,6 +742,7 @@ test.describe('watch scripts', () => {
 			'playwright/qa-lab-forms.spec.js',
 			'playwright/qa-lab-geo.spec.js',
 			'playwright/qa-lab-media.spec.js',
+			'playwright/qa-lab-privacy.spec.js',
 			'regressions/qa-lab-fixed.spec.ts',
 			'.github/workflows/qa-lab-watch.yml',
 		].forEach((file) => assert.ok(byPath.has(file), file + ' is missing'));
@@ -825,6 +839,39 @@ test.describe('watch scripts', () => {
 		assert.ok(byPath.get('README.md').indexOf('playwright/qa-lab-geo.spec.js') !== -1);
 		const flow = loadYaml(byPath.get('.github/workflows/qa-lab-watch.yml'));
 		assert.ok(JSON.stringify(flow.jobs.browser).indexOf('qa-lab-geo.spec.js') !== -1);
+	});
+
+	test('the privacy watch spec covers outside hosts from privacyData keys (#5002)', () => {
+		const built = report(
+			watchCases.build(
+				[
+					finding('an-origins', 'risk', { area: 'Analytics', severity: 'low' }),
+					finding('an-origins-cookies', 'risk', { area: 'Analytics', severity: 'low' }),
+					finding('an-origins-storage', 'risk', { area: 'Analytics', severity: 'low' }),
+				],
+				EXTRAS,
+				Object.assign({}, CTX, {
+					browser: {
+						origins: {
+							count: 2,
+							hosts: [
+								{ host: 'tags.example', scripts: 1, frames: 0, cookies: 1, storage: 0 },
+								{ host: 'widget.example', scripts: 0, frames: 1, cookies: 0, storage: 1 },
+							],
+						},
+					},
+				})
+			)
+		);
+		const files = watch.files(built, { lang: 'en', scripts });
+		const byPrivacyPath = new Map(files.map((file) => [file.path, file.content]));
+		const privacy = byPrivacyPath.get('playwright/qa-lab-privacy.spec.js');
+		assert.ok(privacy.indexOf('new outside hosts') !== -1);
+		assert.ok(privacy.indexOf('third-party cookie hosts before choice') !== -1);
+		assert.ok(privacy.indexOf('third-party frames with storage') !== -1);
+		assert.ok(byPrivacyPath.get('README.md').indexOf('playwright/qa-lab-privacy.spec.js') !== -1);
+		const flow = loadYaml(byPrivacyPath.get('.github/workflows/qa-lab-watch.yml'));
+		assert.ok(JSON.stringify(flow.jobs.browser).indexOf('qa-lab-privacy.spec.js') !== -1);
 	});
 
 	test('values a site could plant never reach a script', () => {

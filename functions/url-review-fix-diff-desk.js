@@ -7,6 +7,7 @@
 
 const fixDiff = require('./url-review-fix-diff');
 const outcomesSnapshot = require('./url-review-outcomes-snapshot');
+const fixDiffVerify = require('./url-review-fix-diff-verify-wire');
 const deskOutcomes = require('./url-review-fix-diff-desk-outcomes');
 const fixRereview = require('./url-review-fix-rereview');
 
@@ -78,8 +79,38 @@ function recordFromBody(body, nowMs) {
 	return Object.assign(base, { title, bodyHtml, cmsPayload });
 }
 
+/** Desk-safe copy of server-persisted verifyLoop (#5028 / #5040). */
+function deskVerifyLoop(raw) {
+	if (!raw || typeof raw !== 'object') return null;
+	const cap = raw.capture && typeof raw.capture === 'object' ? raw.capture : null;
+	const ix = raw.indexnow && typeof raw.indexnow === 'object' ? raw.indexnow : null;
+	return {
+		at: String(raw.at || ''),
+		phase: String(raw.phase || ''),
+		capture: cap
+			? {
+					ok: !!cap.ok,
+					urls: Array.isArray(cap.urls) ? cap.urls.map(String).slice(0, 32) : [],
+					summaries: Array.isArray(cap.summaries) ? cap.summaries.slice(0, 32) : [],
+				}
+			: null,
+		indexnow: ix
+			? {
+					attempted: !!ix.attempted,
+					desk: ix.desk && typeof ix.desk === 'object'
+						? { ok: !!ix.desk.ok, reason: ix.desk.reason || '', indexnow: ix.desk.indexnow }
+						: null,
+					contentGap: ix.contentGap && typeof ix.contentGap === 'object'
+						? { ok: !!ix.contentGap.ok, reason: ix.contentGap.reason || '', indexnow: ix.contentGap.indexnow }
+						: null,
+				}
+			: null,
+	};
+}
+
 function deskRow(id, data) {
 	const row = data || {};
+	const verifyLoop = deskVerifyLoop(row.verifyLoop);
 	return {
 		id,
 		kind: row.kind || '',
@@ -96,6 +127,7 @@ function deskRow(id, data) {
 		patch: row.patch || '',
 		title: row.title || '',
 		cmsPayload: row.cmsPayload && typeof row.cmsPayload === 'object' ? row.cmsPayload : null,
+		verifyLoop,
 	};
 }
 
@@ -229,8 +261,28 @@ async function deskDecide(req, res, operator, deps) {
 		rereview = null;
 	}
 	const verify = deskOutcomes.verifyView(Object.assign({ id }, merged), { rereview });
-	const pack = Object.assign(deskRow(id, merged), { outcomes, verify });
-	res.status(200).json({ ok: true, pack, outcomes, verify });
+	let loopRow = merged;
+	if (merged.status === 'approved') {
+		try {
+			await fixDiffVerify.afterApprove(deps.db, Object.assign({ id }, deskRow(id, merged)), {
+				env: (deps && deps.env) || process.env,
+				hooks: (deps && deps.hooks) || {},
+				fetch: deps && deps.fetch,
+				nowMs: deps.nowMs,
+				key: body.indexNowKey || body.key,
+				operator,
+				note: deps && deps.note,
+			});
+			const loopSnap = await ref.get();
+			loopRow = Object.assign({}, merged, loopSnap.data() || {});
+		} catch (error) {
+			console.error('Fix-diff verify loop after approve failed:', error);
+		}
+	}
+	const packRow = deskRow(id, loopRow);
+	const verifyLoopView = deskOutcomes.verifyLoopView(packRow.verifyLoop);
+	const pack = Object.assign(packRow, { outcomes, verify, verifyLoopView });
+	res.status(200).json({ ok: true, pack, outcomes, verify, verifyLoopView });
 }
 
 async function deskQueueRereview(req, res, operator, deps) {
@@ -278,6 +330,7 @@ module.exports = {
 	CYBER_FINDING_KEYS,
 	recordFromBody,
 	deskRow,
+	deskVerifyLoop,
 	previewTarget,
 	findingIdsForRereview,
 	summarize,

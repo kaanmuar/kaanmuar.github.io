@@ -4,6 +4,7 @@
    Builds git/CMS bodies via url-review-fix-diff-desk; never auto-approves or publishes. Off by default. */
 
 const fixDiffDesk = require('./url-review-fix-diff-desk');
+const fixDiffVerify = require('./url-review-fix-diff-verify-wire');
 const noncyberFixDiff = require('./url-review-fix-diff-noncyber');
 const cyberFixDiff = require('./url-review-fix-diff-cyber');
 const stagingGate = require('./url-review-staging-gate');
@@ -164,6 +165,20 @@ async function enqueueFromReport(db, report, options) {
 	const { enqueued, failed } = await enqueueBodies(db, list, opts.nowMs);
 	const out = { enabled: true, ok: failed.length === 0, enqueued, failed, skipped: [] };
 	if (opts.note) opts.note(logLine(out));
+	if (out.ok && enqueued.length) {
+		try {
+			await fixDiffVerify.afterEnqueue(db, out, {
+				env,
+				hooks,
+				fetch: opts.fetch,
+				nowMs: opts.nowMs,
+				key: opts.indexNowKey,
+				note: opts.note,
+			});
+		} catch (error) {
+			console.error('Fix-diff verify loop after enqueue failed:', error);
+		}
+	}
 	return out;
 }
 

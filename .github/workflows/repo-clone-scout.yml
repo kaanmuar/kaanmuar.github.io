@@ -1,5 +1,5 @@
-# Blindar #4903: weekly fork / mimic radar for our public repo.
-# Report-only. Does not edit the arsenal or file issues.
+# Blindar #4903 / #4957 / #4988: weekly fork / mimic radar for our public repo.
+# Report + optional GitHub issues (--alert). Learns on repo-clones (not tool).
 name: repo-clone-scout
 on:
   schedule:
@@ -19,6 +19,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Firestore credentials for scout-learn
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          set -euo pipefail
+          if [ -n "${FIREBASE_SERVICE_ACCOUNT:-}" ]; then
+            printf '%s' "$FIREBASE_SERVICE_ACCOUNT" >"$RUNNER_TEMP/firebase-sa.json"
+            echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/firebase-sa.json" >>"$GITHUB_ENV"
+          else
+            echo "::warning::FIREBASE_SERVICE_ACCOUNT missing; repo-clones learn will not sync to Jarvis (#4988)."
+          fi
       - name: Run clone scout
         env:
           GH_TOKEN: ${{ github.token }}
@@ -26,7 +37,7 @@ jobs:
           DATE=$(date -u +%F)
           mkdir -p scripts/repo-clone-scout/reports
           node scripts/repo-clone-scout.js --date "$DATE" --alert
-          echo "::notice::Blindar clone scout finished for $DATE. --alert opens issues on canary/high fingerprint hits (#4957)."
+          echo "::notice::Blindar clone scout finished for $DATE. --alert opens issues on canary/high fingerprint hits (#4957). Learn channel: repo-clones (#4988)."
       - name: Upload report
         if: always()
         uses: actions/upload-artifact@v4

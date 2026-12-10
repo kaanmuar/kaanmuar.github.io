@@ -54,6 +54,7 @@ const indexnowContentGapWire = require('./url-review-indexnow-content-gap-wire')
 const targeted = require('./url-review-targeted');
 const staging = require('./url-review-staging');
 const stagingAuth = require('./url-review-staging-auth');
+const stagingParity = require('./url-review-staging-parity');
 /* Lazy: Live reports and other light importers only need iconData (#3713). verified-spec
    pulls htmlparser2/css-select, which those jobs do not install. */
 const verifiedSpec = () => require('./url-review-verified-spec');
@@ -681,6 +682,12 @@ function validateIntake(body) {
 	if (!scope) fieldError(errors, 'scope', 'Choose 20, 40, 60, 80, 100, 150, or 200 pages, and 2 to 10 links deep.');
 	const stagingAsk = staging.readIntake(src);
 	stagingAsk.errors.forEach((row) => fieldError(errors, row.field, row.message));
+	let baselineUrl = '';
+	if (stagingAsk.staging) {
+		const resolved = stagingParity.resolveBaselineUrl(src.baselineUrl, preformatUrl);
+		if (!resolved.ok) fieldError(errors, 'baselineUrl', resolved.message);
+		else baselineUrl = resolved.url;
+	}
 	const kept = scope && stagingAsk.staging ? staging.capScope(scope.pages, scope.depth) : scope;
 	let target = null;
 	try {
@@ -738,6 +745,7 @@ function validateIntake(body) {
 						depth: kept ? kept.depth : INCLUDED_DEPTH,
 						url: target.toString(),
 						...(stagingAsk.staging ? { staging: true, stagingAttestVersion: staging.ATTEST_VERSION } : {}),
+						...(baselineUrl ? { baselineUrl } : {}),
 						termsVersion: src.termsVersion,
 						deviceId: clean(src.deviceId, 80),
 						clientName,
@@ -6624,6 +6632,37 @@ async function reviewTarget(rawUrl, hooks) {
 	const keep = (url) => !prefix || underSection(url, prefix);
 	const homeInspect = inspect(first.body, first.headers, first.url);
 	homeInspect.headOrder = headOrder.analyze(first.body, { detail: true });
+	let stagingParitySummary = null;
+	const baselineUrl = controls.baselineUrl ? String(controls.baselineUrl).trim() : '';
+	if (stagingLock && baselineUrl) {
+		note('Comparing staging head/meta with production baseline ' + baselineUrl + '.');
+		try {
+			stagingParitySummary = await stagingParity.runParityCompare({
+				baselineUrl,
+				stagingInspect: homeInspect,
+				stagingStatus: first.status,
+				stagingUrl: first.url,
+				inspectHtml: inspect,
+				fetchBaseline: (url) => staging.withoutGuard(() => fetchPublic(url, halt, note, true, acceptLanguage)),
+			});
+			if (stagingParitySummary && stagingParitySummary.error) {
+				note('Production baseline could not be read: ' + stagingParitySummary.error);
+			} else if (stagingParitySummary && stagingParitySummary.regressions && stagingParitySummary.regressions.length) {
+				note(
+					'Staging parity: ' +
+						stagingParitySummary.regressions.length +
+						' difference' +
+						(stagingParitySummary.regressions.length === 1 ? '' : 's') +
+						' vs production (' +
+						stagingParitySummary.regressions.map((row) => row.kind).join(', ') +
+						').'
+				);
+			} else note('Staging parity: head/meta matches the production baseline on this page.');
+		} catch (error) {
+			console.error('Staging parity compare failed:', error);
+			note('Staging parity compare did not finish.');
+		}
+	}
 	const sitemapPromise = stopped
 		? Promise.resolve({ status: 0, urls: [] })
 		: readSitemap(origin.origin, robotsText, halt, acceptLanguage).catch(() => ({ status: 0, urls: [] }));
@@ -7519,6 +7558,7 @@ async function reviewTarget(rawUrl, hooks) {
 		host: origin.hostname,
 		agent: USER_AGENT,
 		...(stagingLock ? { staging: { origin: stagingLock.origin, methods: ['GET', 'HEAD'] } } : {}),
+		...(stagingParitySummary ? { stagingParity: stagingParitySummary } : {}),
 		limits: {
 			maxPages: chosen.pages,
 			maxDepth: chosen.depth,
@@ -9227,5 +9267,6 @@ module.exports = {
 	iconData,
 	checkShareImage,
 	assertPublic,
+	normalizeUrl,
 	pinnedLookup,
 };

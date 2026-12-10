@@ -1358,6 +1358,10 @@
   "text": "Verifique las versiones de la biblioteca de front-end con una lista de fallas conocidas en cada versión y actualice...",
   "machine": true
  },
+ "Check front-end library versions against a known-flaw list on every release, and upgrade…": {
+  "text": "Verifique las versiones de la biblioteca de front-end con una lista de fallas conocidas en cada versión y actualice...",
+  "machine": true
+ },
  "Check front-end library versions against a known-flaw list on every release, and…": {
   "text": "Verifique las versiones de la biblioteca de front-end con una lista de fallas conocidas en cada versión y...",
   "machine": true
@@ -1475,6 +1479,10 @@
  },
  "Confirm this:": "Confirma esto:",
  "Consent means before, too.": "El consentimiento también significa antes.",
+ "Content gap matrix recommends ⟦1⟧ merges, ⟦2⟧ redirects and ⟦3⟧ rewrites, and AI answer and search crawlers may read the start page.": {
+  "text": "La matriz de brecha de contenido recomienda ⟦1⟧ fusiones, ⟦2⟧ redirecciones y ⟦3⟧ reescrituras, y los rastreadores de búsqueda y respuestas de IA pueden leer la página de inicio.",
+  "machine": true
+ },
  "Content-Encoding and SEO:": {
   "text": "Codificación de contenido y SEO:",
   "machine": true
