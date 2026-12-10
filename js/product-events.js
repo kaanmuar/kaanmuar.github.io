@@ -38,7 +38,7 @@
 	function slug(value) {
 		let s = String(value == null ? '' : value)
 			.trim()
-			toLowerCase()
+			.toLowerCase()
 			.replace(/[^a-z0-9]+/g, '_');
 		while (s.startsWith('_')) s = s.slice(1);
 		while (s.endsWith('_')) s = s.slice(0, -1);
