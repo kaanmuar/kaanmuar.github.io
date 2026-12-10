@@ -1,5 +1,5 @@
 {
- "since": "2026-12-10T00:46:31.404Z",
+ "since": "2026-12-10T11:01:01.164Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
@@ -736,14 +736,30 @@
   "itc.edu.py": "2026-12-10",
   "itoeste.com": "2026-12-10",
   "itsmanual.com": "2026-12-10",
-  "iucbc.edu.ar": "2026-12-10"
+  "iucbc.edu.ar": "2026-12-10",
+  "jobsicle.mv": "2026-12-10",
+  "joetheplumberbrooklyn.com": "2026-12-10",
+  "johntheplumber.ca": "2026-12-10",
+  "joinusidiomas.com.ar": "2026-12-10",
+  "jotform.com": "2026-12-10",
+  "journaldesaintbarth.com": "2026-12-10",
+  "journaldugeek.com": "2026-12-10",
+  "joyn.de": "2026-12-10",
+  "jpost.com": "2026-12-10",
+  "jr-central.co.jp": "2026-12-10",
+  "jrarcondicionados.com.br": "2026-12-10",
+  "jrautomotores.com.ar": "2026-12-10"
  },
  "recent": [
-  "sec-libraries",
-  "a11y-labels",
   "sec-hsts",
-  "a11y-labels",
-  "sec-hsts"
+  "sec-hsts",
+  "sec-tls",
+  "sec-http",
+  "seo-sitemap-offhost"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2026-12-10",
+  "count": 12,
+  "at": "2026-12-10T11:02:55.588Z"
+ }
 }
