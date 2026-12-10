@@ -126,22 +126,31 @@ function dedupeFresh(row, nowMs) {
 
 const defaultSleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
+function withBackoffMeta(result, retryCount, backoffExhausted) {
+	return Object.assign({}, result, {
+		retry_count: retryCount,
+		backoff_exhausted: backoffExhausted === true,
+	});
+}
+
 async function submitWithQuotaBackoff(fetchFn, params, opts) {
 	const sleepFn = (opts && opts.sleep) || defaultSleep;
 	const maxAttempts = (opts && opts.retries) != null ? opts.retries : 4;
 	let last;
+	let retryCount = 0;
 	for (let attempt = 0; attempt < maxAttempts; attempt++) {
 		try {
 			last = await customer.submitIndexNow(fetchFn, params);
 		} catch (error) {
 			last = { ok: false, status: 0, error: clean(error) };
 		}
-		if (last.ok) return last;
-		if (last.status !== 429 && last.status !== 422) return last;
-		if (attempt + 1 >= maxAttempts) return last;
+		if (last.ok) return withBackoffMeta(last, retryCount, false);
+		if (last.status !== 429 && last.status !== 422) return withBackoffMeta(last, retryCount, false);
+		if (attempt + 1 >= maxAttempts) return withBackoffMeta(last, retryCount, true);
+		retryCount += 1;
 		await sleepFn(resilience.backoffMs(attempt, { baseMs: 1000, maxMs: 30000 }));
 	}
-	return last;
+	return withBackoffMeta(last, retryCount, true);
 }
 
 async function readDedupe(db, hash) {
@@ -272,6 +281,8 @@ async function pingApprovedPack(pack, options) {
 		out.submitted = urls.length;
 		out.ok = ping.ok;
 		out.urls = urls;
+		out.retry_count = Number.isFinite(ping.retry_count) ? ping.retry_count : 0;
+		out.backoff_exhausted = ping.backoff_exhausted === true;
 		if (!ping.ok && ping.error) out.error = ping.error;
 		await bumpRate(opts.db, pack.host, nowMs, env);
 		await writeDedupe(opts.db, hash, {

@@ -23,7 +23,7 @@
 	const FEEDBACK_VERDICTS = ['false_positive', 'wont_fix', 'mute', 'helpful'];
 	const VERIFY_INDEXNOW_PATHS = ['desk', 'content_gap'];
 	const VERIFY_INDEXNOW_PHASES = ['enqueue', 'approve'];
-	const VERIFY_INDEXNOW_STATUS_BUCKETS = ['none', 'ok_2xx', 'throttled_429', 'client_4xx', 'server_5xx', 'other'];
+	const VERIFY_INDEXNOW_STATUS_BUCKETS = ['none', 'ok_2xx', 'throttled_429', 'client_422', 'client_4xx', 'server_5xx', 'other'];
 	const VERIFY_INDEXNOW_LATENCY_BUCKETS = ['unknown', 'lt_250ms', 'lt_1s', 'lt_5s', 'gte_5s'];
 
 	function verifyIndexNowLabel(params) {
