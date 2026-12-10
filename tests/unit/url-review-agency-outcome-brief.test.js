@@ -108,7 +108,6 @@ test('brief view unknown query tokens yield zero-match state (#5068)', () => {
 	assert.equal(state.sections.gsc, false);
 	assert.equal(state.sections.passive, false);
 });
-
 test('reportContext includes owner-proof and probe-scope chips when proof is on the report', () => {
 	const data = brief.payload({
 		host: 'shop.example.com',

@@ -605,7 +605,7 @@ function html(data, brand) {
 		byline +
 		' · read-only executive snapshot · generated ' +
 		esc(data.generatedAt.slice(0, 19).replace('T', ' ')) +
-		' UTC</footer><script src="js/agency-outcome-brief-view.js?v=20261209-5068"></script><script src="js/agency-outcome-brief-page.js?v=20261209-5068"></script></body></html>'
+		' UTC</footer><script src="js/agency-outcome-brief-view.js?v=20261210-5059"></script><script src="js/agency-outcome-brief-page.js?v=20261210-5059"></script></body></html>'
 	);
 }
 
