@@ -354,11 +354,30 @@
 	padding: 10px 12px;
 }
 
-/* Flowing report blocks clear the phone Back to top FAB; leave the cover title full width (#2968, #5086). */
+/* Flowing report blocks clear the phone Back to top FAB; leave the cover title full width (#2968, #5061, #5086). */
 @media (max-width: 800px) {
-	.dash-overlay.open #report :is(.finding, .advice article, .health, .kpis, .health-summary, .case-note, .tick, .list, table) {
+	.dash-overlay.open #report :is(
+		.finding,
+		.finding-group,
+		.advice,
+		.advice article,
+		#fix-first .fix-list > li,
+		#fix-queue .fix-list > li,
+		#report-visuals > article.card,
+		.health,
+		.kpis,
+		.health-summary,
+		.case-note,
+		.tick,
+		.list,
+		table
+	) {
 		padding-right: calc(env(safe-area-inset-right, 0px) + 72px);
 		box-sizing: border-box;
+	}
+	/* Page inline `.finding { padding: 12px 0 }` must not shrink the FAB lane (#5061). */
+	.dash-overlay.open #report .finding {
+		padding-right: calc(env(safe-area-inset-right, 0px) + 72px);
 	}
 	.dash-overlay.open #fix-offer {
 		max-width: 100%;
