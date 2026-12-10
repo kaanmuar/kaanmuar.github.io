@@ -1031,6 +1031,11 @@
         .graph-legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; background: var(--c); vertical-align: -1px; }
         .graph-detail { min-height: 22px; font-size: 13px; margin: 8px 0 0; }
         .finding { padding: 12px 0; border-bottom: 1px solid var(--line); }
+        @media (max-width: 800px) {
+            .dash-overlay.open #report .finding {
+                padding-right: calc(env(safe-area-inset-right, 0px) + 64px);
+            }
+        }
         .finding:last-child { border-bottom: 0; }
         .finding .id { font-family: "Fira Code", ui-monospace, monospace; font-size: 12px; color: var(--cyan); margin-right: 6px; }
         .finding p { margin: 4px 0 0; }
