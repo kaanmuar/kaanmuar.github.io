@@ -91,7 +91,9 @@
 		style.id = PRINT_STYLE_ID;
 		style.textContent =
 			'.brief-empty{margin:16px 0;padding:14px 16px;border:1px dashed #c5cad6;border-radius:8px;background:#f8f9fc}.brief-empty p{margin:0 0 10px;color:#445}' +
-			'@media print{header,.facts,.lede,.report-chips,.demote-note,.badge-proof{break-inside:avoid-page;page-break-inside:avoid}' +
+			'@media (max-width:480px){.brief-actions{position:sticky;bottom:0;z-index:5;padding-bottom:max(8px,env(safe-area-inset-bottom));background:rgba(255,255,255,.96)}}' +
+			'@media print{.brief-actions{position:static}' +
+			'header,.facts,.lede,.report-chips,.demote-note,.badge-proof{break-inside:avoid-page;page-break-inside:avoid}' +
 			'.blk,.fix-snippet,.fix-diff-list{break-inside:avoid-page;page-break-inside:avoid}.fix-diff{overflow:visible!important;max-height:none!important}' +
 			'.fix-diff-list .fix-snippet:last-child{break-inside:auto;page-break-inside:auto}}';
 		document.head.appendChild(style);
