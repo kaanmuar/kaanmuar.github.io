@@ -236,7 +236,7 @@ function upsertIssue(body, { dryRun }) {
 			'--body-file',
 			file,
 			'--label',
-			'area:Ops',
+			'area:ops',
 		]).trim();
 		const n = Number((url.match(/\/issues\/(\d+)/) || [])[1]);
 		return n || null;
