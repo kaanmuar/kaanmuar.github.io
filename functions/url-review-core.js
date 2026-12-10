@@ -48,6 +48,7 @@ const stagingGate = require('./url-review-staging-gate');
 const watchCases = require('./url-review-watch');
 const feedbackPrioritize = require('./url-review-finding-feedback-prioritize');
 const askWire = require('./url-review-ask');
+const captureBundle = require('./url-review-capture-bundle');
 const fixVerify = require('./url-review-fix-verify');
 const indexnowWire = require('./url-review-indexnow-wire');
 const indexnowContentGapWire = require('./url-review-indexnow-content-gap-wire');
@@ -4952,10 +4953,24 @@ function searchResults(rows, pick) {
 		.filter((item) => /^https?:\/\//i.test(item.url));
 }
 
+let searchOutboundFetch;
+function searchOutbound() {
+	if (!searchOutboundFetch) {
+		const liveFetch = (...args) => global.fetch(...args);
+		searchOutboundFetch =
+			captureBundle.outboundFetch(liveFetch, {
+				core: { assertPublic, normalizeUrl },
+				timeoutMs: 6000,
+			}) || liveFetch;
+	}
+	return searchOutboundFetch;
+}
+
 async function searchJson(url, init) {
 	try {
-		const res = await fetch(url, Object.assign({ signal: AbortSignal.timeout(6000) }, init));
-		return res.ok ? await res.json() : null;
+		const res = await searchOutbound()(url, Object.assign({ signal: AbortSignal.timeout(6000) }, init));
+		if (!res.ok) return null;
+		return await res.json();
 	} catch (error) {
 		return null;
 	}
