@@ -19,6 +19,11 @@ const RICH_MEDIA = {
 	screenshots: [{ name: 'desktop.jpg' }, { name: 'mobile.jpg' }],
 };
 
+const RICH_PERF = {
+	...RICH,
+	console: [{ type: 'warning', text: 'Long task' }],
+};
+
 test('laneReady follows captureBundle summary lanes', () => {
 	const sum = bundle.summarize(RICH);
 	assert.equal(laneExtract.laneReady(sum, 'seo'), true);
@@ -46,6 +51,10 @@ test('extractForLane returns only hinted populated artifacts', () => {
 	const miss = laneExtract.extractForLane(empty, 'seo');
 	assert.equal(miss.ready, false);
 	assert.deepEqual(miss.missing, ['dom']);
+
+	const perfRow = laneExtract.extractForLane(RICH_PERF, 'perf');
+	assert.equal(perfRow.ready, true);
+	assert.deepEqual(Object.keys(perfRow.artifacts).sort(), ['console', 'dom', 'har']);
 });
 
 test('evidenceSuffix is empty until the lane is ready', () => {
@@ -59,9 +68,16 @@ test('evidenceSuffix is empty until the lane is ready', () => {
 	assert.match(laneExtract.evidenceSuffix(sumMedia, 'media'), /Viewport screenshots/);
 	assert.match(laneExtract.evidenceSuffix(sumMedia, 'media'), /desktop\.jpg, mobile\.jpg/);
 	assert.equal(laneExtract.evidenceSuffix(sum, 'media'), '');
+	const sumPerf = bundle.summarize(RICH_PERF);
+	assert.equal(laneExtract.laneReady(sumPerf, 'perf'), true);
+	assert.match(laneExtract.evidenceSuffix(sumPerf, 'perf'), /Performance capture in the bundle/);
+	assert.match(laneExtract.evidenceSuffix(sumPerf, 'perf'), /2 HAR entries/);
+	assert.match(laneExtract.evidenceSuffix(sumPerf, 'perf'), /1 console message/);
+	assert.equal(laneExtract.evidenceSuffix(sum, 'perf'), '');
 	const blank = bundle.summarize(bundle.emptyBundle());
 	assert.equal(laneExtract.evidenceSuffix(blank, 'seo'), '');
 	assert.equal(laneExtract.evidenceSuffix(blank, 'media'), '');
+	assert.equal(laneExtract.evidenceSuffix(blank, 'perf'), '');
 });
 
 test('attachBundleNote and bundleAdd append once on first actionable finding', () => {

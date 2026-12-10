@@ -1721,6 +1721,8 @@
       "media-bundle.shots": " Capturas de pantalla del viewport en el paquete de captura: {list}.",
       "capture-bundle.dom": " Instantánea DOM en el paquete de captura ({n} caracteres).",
       "capture-bundle.privacy": " Captura de red en el paquete: {har} entradas HAR, {cookies} cookie(s).",
+      "capture-bundle.perf":
+        " Captura de rendimiento en el paquete: {har} entradas HAR, {console} mensaje(s) de consola, instantánea DOM ({dom} caracteres).",
       "pf-img.where": "{name} en {page}",
       "pf-img-size.title_one": "{n} imagen mide más del doble del tamaño mostrado",
       "pf-img-size.title_other": "{n} imágenes miden más del doble del tamaño mostrado",

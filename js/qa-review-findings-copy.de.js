@@ -1721,6 +1721,8 @@
       "media-bundle.shots": " Viewport-Screenshots im Erfassungspaket: {list}.",
       "capture-bundle.dom": " DOM-Snapshot im Erfassungspaket ({n} Zeichen).",
       "capture-bundle.privacy": " Netzwerkerfassung im Paket: {har} HAR-Einträge, {cookies} Cookie(s).",
+      "capture-bundle.perf":
+        " Performance-Erfassung im Paket: {har} HAR-Einträge, {console} Konsolenmeldung(en), DOM-Snapshot ({dom} Zeichen).",
       "pf-img.where": "{name} auf {page}",
       "pf-img-size.title_one": "{n} Bild ist mehr als doppelt so groß wie angezeigt",
       "pf-img-size.title_other": "{n} Bilder sind mehr als doppelt so groß wie angezeigt",

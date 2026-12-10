@@ -2107,6 +2107,8 @@ const EN = {
 	'media-bundle.shots': ' Viewport screenshots in the capture bundle: {list}.',
 	'capture-bundle.dom': ' DOM snapshot in the capture bundle ({n} characters).',
 	'capture-bundle.privacy': ' Network capture in the bundle: {har} HAR entries, {cookies} cookie(s).',
+	'capture-bundle.perf':
+		' Performance capture in the bundle: {har} HAR entries, {console} console message(s), DOM snapshot ({dom} characters).',
 	'pf-img.where': '{name} on {page}',
 	'pf-img-size.title_one': '{n} image is more than twice the size shown',
 	'pf-img-size.title_other': '{n} images are more than twice the size shown',
