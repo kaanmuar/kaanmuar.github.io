@@ -22122,6 +22122,18 @@
    ],
    "at": "2026-11-09"
   },
+  "viajareslomio.com": {
+   "country": "GT",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry GT",
+    "phone +50223168161",
+    "written in es, spoken in GT"
+   ],
+   "at": "2026-12-10"
+  },
   "viber.com": {
    "country": "",
    "scope": "worldwide",

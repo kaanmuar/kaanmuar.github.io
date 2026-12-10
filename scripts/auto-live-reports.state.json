@@ -1,5 +1,5 @@
 {
- "since": "2026-12-09T11:01:03.919Z",
+ "since": "2026-12-10T00:46:31.404Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
@@ -68,7 +68,7 @@
   "vs:voicertool.com": "2026-11-02",
   "vs:unn.edu.ng": "2026-11-02",
   "portal.upb.edu.co": "2026-11-03",
-  "iteso.mx": "2026-11-03",
+  "iteso.mx": "2026-12-10",
   "sp.senai.br": "2026-11-03",
   "platzi.com": "2026-11-03",
   "hneu.edu.ua": "2026-11-03",
@@ -85,7 +85,7 @@
   "todoscomemos.com": "2026-11-04",
   "agendapro.com": "2026-11-04",
   "vobi.com.br": "2026-11-04",
-  "itsrever.com": "2026-11-04",
+  "itsrever.com": "2026-12-10",
   "airhelp.com": "2026-11-04",
   "ucentral.edu.co": "2026-11-04",
   "setec.mk": "2026-11-04",
@@ -93,7 +93,7 @@
   "unillanos.edu.co": "2026-11-04",
   "ciqa.edu.mx": "2026-11-04",
   "ebc.mx": "2026-11-04",
-  "ispgaya.pt": "2026-11-04",
+  "ispgaya.pt": "2026-12-10",
   "enae.es": "2026-11-04",
   "houm.com": "2026-11-05",
   "skydropx.com": "2026-11-05",
@@ -727,14 +727,27 @@
   "inexchange.com": "2026-12-09",
   "infasepro.it": "2026-12-09",
   "infoedu.uz": "2026-12-09",
-  "infotechtutoriais.com": "2026-12-09"
+  "infotechtutoriais.com": "2026-12-09",
+  "isselectricidad.com": "2026-12-10",
+  "istorela.cl": "2026-12-10",
+  "istyle.om": "2026-12-10",
+  "isuzuutes.co.nz": "2026-12-10",
+  "italmarket.com.ar": "2026-12-10",
+  "itc.edu.py": "2026-12-10",
+  "itoeste.com": "2026-12-10",
+  "itsmanual.com": "2026-12-10",
+  "iucbc.edu.ar": "2026-12-10"
  },
  "recent": [
-  "sec-frame",
-  "geo-crawlers",
-  "seo-broken-links",
-  "sec-frame",
-  "a11y-labels"
+  "sec-libraries",
+  "a11y-labels",
+  "sec-hsts",
+  "a11y-labels",
+  "sec-hsts"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2026-12-10",
+  "count": 12,
+  "at": "2026-12-10T00:48:09.922Z"
+ }
 }

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-09T16:28:06.183Z",
+ "updatedAt": "2026-12-10T00:55:11.959Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -586,9 +586,6 @@
    }
   },
   "auto-2026-10-24/05-u-roottcostore-com": {
-   "facebook": {
-    "likes": 1
-   },
    "linkedin": {
     "impressions": 9,
     "likes": 3,
@@ -721,7 +718,7 @@
    },
    "tiktok": {
     "impressions": 1,
-    "views": 3,
+    "views": 5,
     "likes": 1,
     "comments": 2
    },
@@ -809,7 +806,7 @@
    },
    "tiktok": {
     "impressions": 80,
-    "views": 81,
+    "views": 82,
     "likes": 3,
     "comments": 1
    },
@@ -3219,6 +3216,12 @@
     "impressions": 2
    }
   },
+  "auto-2026-12-07/03-u-hartak-am": {
+   "linkedin": {
+    "impressions": 1,
+    "comments": 1
+   }
+  },
   "auto-2026-12-07/03-u-portal-unimar-br": {
    "linkedin": {
     "impressions": 2,
@@ -3278,6 +3281,11 @@
    },
    "x": {
     "impressions": 5
+   }
+  },
+  "auto-2026-12-08/01-u-unsl-edu-ar": {
+   "telegram": {
+    "views": 1
    }
   },
   "auto-2026-12-08/02-u-hornybank-com": {
@@ -3706,7 +3714,7 @@
     "views": 2
    },
    "tiktok": {
-    "impressions": 91,
+    "impressions": 92,
     "views": 94,
     "likes": 3,
     "comments": 1
@@ -4291,6 +4299,11 @@
     "views": 2
    }
   },
+  "launch-2026-10/pt/layers": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "launch-2026-10/pt/performance": {
    "telegram": {
     "views": 3
@@ -4556,6 +4569,11 @@
    },
    "bluesky": {
     "likes": 1
+   }
+  },
+  "problem-seeds-2026-12/05-seed-06-a11y-buyers": {
+   "telegram": {
+    "views": 1
    }
   },
   "promo-social-hub-2026-10/01-one-page-en": {
@@ -5227,7 +5245,7 @@
     "impressions": 1
    },
    "tiktok": {
-    "impressions": 78,
+    "impressions": 95,
     "views": 95,
     "likes": 2,
     "comments": 1
@@ -5831,7 +5849,7 @@
     "impressions": 3
    },
    "telegram": {
-    "views": 363
+    "views": 364
    },
    "reddit": {
     "likes": 1
@@ -6237,16 +6255,16 @@
  },
  "pages": {
   "Facebook Page": {
-   "asked": 359,
-   "answered": 359,
-   "insights": 359
+   "asked": 369,
+   "answered": 369,
+   "insights": 369
   }
  },
  "channels": {
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2026-12-09T16:28:06.183Z",
+   "at": "2026-12-10T00:55:11.959Z",
    "history": [
     {
      "date": "2026-11-05",
@@ -6362,6 +6380,10 @@
     },
     {
      "date": "2026-12-09",
+     "members": 3
+    },
+    {
+     "date": "2026-12-10",
      "members": 3
     }
    ]
