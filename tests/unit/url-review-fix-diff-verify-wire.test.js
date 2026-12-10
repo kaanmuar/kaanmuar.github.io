@@ -212,6 +212,7 @@ test('runForPack persists capture_bundle summaries on verifyLoop for enqueue pha
 			env: { URL_REVIEW_FIX_DIFF_VERIFY: '1', URL_REVIEW_INDEXNOW_DESK: '0', URL_REVIEW_INDEXNOW_CONTENT_GAP: '0' },
 			key: KEY,
 			fetch: fetchFn,
+			assertPublic: testAssertPublic,
 			phase: 'enqueue',
 		}
 	);

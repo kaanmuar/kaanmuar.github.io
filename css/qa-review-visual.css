@@ -354,11 +354,14 @@
 	padding: 10px 12px;
 }
 
-/* Finding + advice copy must not sit under the phone's fixed Back to top (#2968, #5086). */
+/* Whole report clears the phone's fixed Back to top FAB (#2968, #5086). */
 @media (max-width: 800px) {
+	.dash-overlay.open #report {
+		padding-right: calc(env(safe-area-inset-right, 0px) + 72px);
+	}
 	.dash-overlay.open #report .advice article,
 	.dash-overlay.open #report .finding {
-		padding-right: calc(env(safe-area-inset-right, 0px) + 64px);
+		padding-right: calc(env(safe-area-inset-right, 0px) + 72px);
 	}
 }
 
