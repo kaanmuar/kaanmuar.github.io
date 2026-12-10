@@ -9267,5 +9267,6 @@ module.exports = {
 	iconData,
 	checkShareImage,
 	assertPublic,
+	normalizeUrl,
 	pinnedLookup,
 };

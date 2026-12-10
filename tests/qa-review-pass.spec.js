@@ -104,7 +104,7 @@ async function fillRequest(page) {
 	await page.evaluate(() => {
 		document.getElementById('name').value = 'Ana Pérez';
 		document.getElementById('email').value = 'ana@example.com';
-		document.querySelector('input[name="reasonCode"][value="teaching"]').checked = true;
+		document.querySelector('select[name="reasonCode"]').value = 'teaching';
 		document.getElementById('url').value = 'example.com';
 	});
 }

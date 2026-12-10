@@ -1,6 +1,6 @@
 'use strict';
 
-/** Agency outcome brief view/chip filters in URL query params (#5059). */
+/** Agency outcome brief view/chip filters in URL query params (#5059 / #5073). */
 const SECTION_KEYS = ['gsc', 'gap', 'passive', 'fixes'];
 const CHIP_KEYS = ['proof', 'probe', 'demote'];
 

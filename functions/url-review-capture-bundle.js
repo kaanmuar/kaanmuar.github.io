@@ -5,6 +5,12 @@
 
 const BUNDLE_VERSION = 1;
 
+const MAX_CAPTURE_REDIRECT_HOPS = 5;
+const CAPTURE_DOM_HTML_MAX = 2000000;
+const CAPTURE_FETCH_BODY_MAX = 2000000;
+const CAPTURE_RESPONSE_HEADERS_MAX = 65536;
+const CAPTURE_REDIRECT_STATUS = new Set([301, 302, 303, 307, 308]);
+
 const PARTS = Object.freeze(['dom', 'har', 'storage', 'console', 'screenshots']);
 
 const REQUIRED_KEYS = Object.freeze(['version', ...PARTS]);
@@ -294,10 +300,112 @@ function harFromWaterfall(waterfall, title) {
 
 function domFromBrowserStart(start) {
 	if (!start || !isPlainObject(start)) return null;
-	const html = start.html != null ? String(start.html) : '';
+	let html = start.html != null ? String(start.html) : '';
 	const url = start.finalUrl || start.url || '';
 	if (!html.length && !url) return null;
-	return { html, url: String(url) };
+	let htmlCut = false;
+	if (html.length > CAPTURE_DOM_HTML_MAX) {
+		html = html.slice(0, CAPTURE_DOM_HTML_MAX);
+		htmlCut = true;
+	}
+	const dom = { html, url: String(url) };
+	if (htmlCut || start.htmlCut) dom.htmlCut = true;
+	return dom;
+}
+
+function headerBytes(headers) {
+	if (!headers) return 0;
+	let size = 0;
+	if (typeof headers.entries === 'function') {
+		for (const [key, value] of headers.entries()) size += String(key).length + String(value).length + 4;
+		return size;
+	}
+	if (typeof headers.get === 'function' && typeof headers.forEach === 'function') {
+		headers.forEach((value, key) => {
+			size += String(key).length + String(value).length + 4;
+		});
+	}
+	return size;
+}
+
+function nextCaptureUrl(location, current, normalizeUrlFn) {
+	const step = new URL(location, current);
+	if (step.protocol === 'http:') step.protocol = 'https:';
+	return normalizeUrlFn(step.toString());
+}
+
+async function publicHost(hostname, assertPublicFn) {
+	await assertPublicFn(hostname);
+}
+
+/** Manual redirect follower for dom-only capture fetches — caps hops and re-checks each public target. */
+async function fetchCaptureUrl(rawUrl, options) {
+	const opts = options || {};
+	const fetchFn = opts.fetch || globalThis.fetch;
+	if (typeof fetchFn !== 'function' || !rawUrl) return { ok: false, reason: 'no-fetch' };
+	const core = opts.core || require('./url-review-core');
+	const normalizeUrlFn = opts.normalizeUrl || core.normalizeUrl;
+	const assertPublicFn = opts.assertPublic || core.assertPublic;
+	const timeoutMs = opts.timeoutMs || 30000;
+	let current;
+	try {
+		current = normalizeUrlFn(rawUrl);
+	} catch (error) {
+		return { ok: false, reason: 'invalid-url', message: String((error && error.message) || error).slice(0, 120) };
+	}
+	try {
+		await publicHost(current.hostname, assertPublicFn);
+	} catch (error) {
+		return { ok: false, reason: 'private-target', message: String((error && error.message) || error).slice(0, 120) };
+	}
+	for (let hop = 0; hop <= MAX_CAPTURE_REDIRECT_HOPS; hop += 1) {
+		let res;
+		try {
+			res = await fetchFn(current.toString(), { signal: AbortSignal.timeout(timeoutMs), redirect: 'manual', headers: opts.headers });
+		} catch (error) {
+			return { ok: false, reason: 'fetch-error', error: String((error && error.message) || error).slice(0, 120), hops: hop };
+		}
+		const status = res.status || 0;
+		if (headerBytes(res.headers) > CAPTURE_RESPONSE_HEADERS_MAX) {
+			return { ok: false, reason: 'oversized-headers', hops: hop, status };
+		}
+		if (CAPTURE_REDIRECT_STATUS.has(status)) {
+			const location = res.headers && res.headers.get && res.headers.get('location');
+			if (!location) return { ok: false, reason: 'redirect-no-location', hops: hop, status };
+			let next;
+			try {
+				next = nextCaptureUrl(location, current, normalizeUrlFn);
+			} catch (error) {
+				return { ok: false, reason: 'redirect-invalid', hops: hop, message: String((error && error.message) || error).slice(0, 120) };
+			}
+			try {
+				await publicHost(next.hostname, assertPublicFn);
+			} catch (error) {
+				return { ok: false, reason: 'redirect-private', hops: hop + 1, message: String((error && error.message) || error).slice(0, 120) };
+			}
+			current = next;
+			continue;
+		}
+		const ctype = String(res.headers && res.headers.get && res.headers.get('content-type')).toLowerCase();
+		let body = '';
+		if (status >= 200 && status < 300 && (!ctype || ctype.includes('text/html') || ctype.includes('text/plain'))) {
+			const len = Number(res.headers && res.headers.get && res.headers.get('content-length'));
+			if (Number.isFinite(len) && len > CAPTURE_FETCH_BODY_MAX) {
+				return { ok: false, reason: 'oversized-body', hops: hop, status };
+			}
+			try {
+				const text = await res.text();
+				if (text.length > CAPTURE_FETCH_BODY_MAX) {
+					return { ok: false, reason: 'oversized-body', hops: hop, status };
+				}
+				body = text;
+			} catch (error) {
+				return { ok: false, reason: 'fetch-error', hops: hop, error: String((error && error.message) || error).slice(0, 120) };
+			}
+		}
+		return { ok: status >= 200 && status < 300, status, url: current.toString(), body, hops: hop };
+	}
+	return { ok: false, reason: 'too-many-redirects', hops: MAX_CAPTURE_REDIRECT_HOPS + 1 };
 }
 
 /** Metadata plus optional base64 JPEG payloads for zip packing. */
@@ -448,6 +556,7 @@ module.exports = {
 	consoleRowsFromRecorder,
 	storageFromPage,
 	harFromWaterfall,
+	domFromBrowserStart,
 	screenshotsFromShots,
 	bundleFromBrowserStart,
 	bundleJsonForZip,
@@ -455,4 +564,9 @@ module.exports = {
 	attachCaptureBundleZipToResult,
 	attachCaptureBundleToResult,
 	CAPTURE_ZIP_BASE64_MAX,
+	MAX_CAPTURE_REDIRECT_HOPS,
+	CAPTURE_DOM_HTML_MAX,
+	CAPTURE_FETCH_BODY_MAX,
+	CAPTURE_RESPONSE_HEADERS_MAX,
+	fetchCaptureUrl,
 };
