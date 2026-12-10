@@ -8,6 +8,7 @@
 const indexnowGap = require('./url-review-indexnow-content-gap');
 const fixDiff = require('./url-review-fix-diff');
 const fixDiffWire = require('./url-review-fix-diff-wire');
+const briefView = require('./url-review-agency-outcome-brief-view');
 
 const VERSION = 1;
 const PASSIVE_KEYS = new Set(['sec-csp-bypass', 'sec-backdoored', 'sec-sri-gaps']);
@@ -223,17 +224,48 @@ function reportContextHtml(meta) {
 	if (!meta) return '';
 	const chips = [];
 	if (meta.ownerProofLabel) {
-		chips.push('<span class="badge badge-proof">' + esc(meta.ownerProofLabel) + '</span>');
+		chips.push('<span class="badge badge-proof" data-brief-chip="proof">' + esc(meta.ownerProofLabel) + '</span>');
 	}
 	(meta.probeChips || []).forEach((label) => {
-		chips.push('<span class="badge badge-scope">' + esc(label) + '</span>');
+		chips.push('<span class="badge badge-scope" data-brief-chip="probe">' + esc(label) + '</span>');
 	});
 	let out = '';
 	if (chips.length) out += '<div class="report-chips" role="list">' + chips.join('') + '</div>';
 	if (meta.feedbackDemoteNote) {
-		out += '<p class="note demote-note">' + esc(meta.feedbackDemoteNote) + '</p>';
+		out += '<p class="note demote-note" data-brief-chip="demote">' + esc(meta.feedbackDemoteNote) + '</p>';
 	}
 	return out;
+}
+
+function briefViewToggleButton(key, kind, label) {
+	return (
+		'<button type="button" class="brief-view-toggle" data-brief-view="' +
+		esc(key) +
+		'" data-brief-view-kind="' +
+		esc(kind) +
+		'" aria-pressed="true">' +
+		esc(label) +
+		'</button>'
+	);
+}
+
+function briefViewToolbarHtml(data) {
+	const ctx = (data && data.reportContext) || null;
+	const snippets = (data && data.fixDiffSnippets) || [];
+	let body = '<div class="brief-view-bar no-print" id="agency-brief-view" role="toolbar" aria-label="Brief view filters">';
+	body += '<span class="brief-view-label">Sections</span>';
+	body += briefViewToggleButton('gsc', 'section', 'GSC');
+	body += briefViewToggleButton('gap', 'section', 'IndexNow');
+	body += briefViewToggleButton('passive', 'section', 'Passive');
+	if (snippets.length) body += briefViewToggleButton('fixes', 'section', 'Fix diffs');
+	if (ctx && (ctx.ownerProofLabel || (ctx.probeChips && ctx.probeChips.length) || ctx.feedbackDemoteNote)) {
+		body += '<span class="brief-view-label">Chips</span>';
+		if (ctx.ownerProofLabel) body += briefViewToggleButton('proof', 'chip', 'Owner proof');
+		if (ctx.probeChips && ctx.probeChips.length) body += briefViewToggleButton('probe', 'chip', 'Probe scope');
+		if (ctx.feedbackDemoteNote) body += briefViewToggleButton('demote', 'chip', 'Demote note');
+	}
+	body += '</div>';
+	return body;
 }
 
 function clientSummaryMarkdown(data, brand) {
@@ -399,13 +431,16 @@ function sectionScopeBadge(section, readyLabel) {
 	return '';
 }
 
-function sectionBlock(title, section, bodyHtml, badgeHtml) {
+function sectionBlock(title, section, bodyHtml, badgeHtml, sectionKey) {
 	const locked = section.status === 'locked';
 	const note = section.note ? '<p class="note">' + esc(section.note) + '</p>' : '';
 	const lock = locked ? '<p class="lock">Owner-proof required for live data in this section.</p>' : '';
 	const badge = badgeHtml || sectionScopeBadge(section);
+	const secAttr = sectionKey ? ' data-brief-section="' + esc(sectionKey) + '"' : '';
 	return (
-		'<section class="blk"><div class="blk-head"><h2>' +
+		'<section class="blk"' +
+		secAttr +
+		'><div class="blk-head"><h2>' +
 		esc(title) +
 		'</h2>' +
 		(badge || '') +
@@ -436,7 +471,8 @@ function fixDiffBlock(snippets) {
 		'Suggested fix diffs',
 		{ status: 'ready', note: 'Review-only snippets; nothing is applied automatically.' },
 		body,
-		'<span class="badge badge-ready">FIX_DIFF</span>'
+		'<span class="badge badge-ready">FIX_DIFF</span>',
+		'fixes'
 	);
 }
 
@@ -520,7 +556,7 @@ function html(data, brand) {
 		'.badge{font-size:10px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;border-radius:4px;padding:3px 7px;border:1px solid #c5cad6;color:#445}' +
 		'.badge-lock{background:#fff4e5;border-color:#e8c98e}.badge-proof{background:#eef7f2;border-color:#9fd4b8}.badge-ready{background:#eef2fb;border-color:#b8c5e8}' +
 		'.badge-clear{background:#f4f6f9;border-color:#d9dde6}.badge-scope{background:#f4f6fa;border-color:#c8d0df}' +
-		'.report-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.demote-note{margin:0 0 14px}.no-print{margin:0 0 18px;display:flex;flex-wrap:wrap;gap:8px}.no-print button{font:inherit;padding:8px 14px;cursor:pointer;border:1px solid #14213d;background:#fff;border-radius:6px}.client-summary-src{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:pre-wrap;border:0}' +
+		'.report-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.demote-note{margin:0 0 14px}.no-print{margin:0 0 18px;display:flex;flex-wrap:wrap;gap:8px}.no-print button{font:inherit;padding:8px 14px;cursor:pointer;border:1px solid #14213d;background:#fff;border-radius:6px}.brief-view-bar{margin:0 0 16px;gap:6px 8px}.brief-view-label{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#555;margin-right:2px}.brief-view-toggle{font:inherit;font-size:12px;padding:5px 10px;border-radius:999px;border:1px solid #c5cad6;background:#f8f9fc;cursor:pointer}.brief-view-toggle.is-off{opacity:.45;background:#fff}.brief-view-off{display:none!important}.client-summary-src{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:pre-wrap;border:0}' +
 		'.lede{color:#333;margin:12px 0 18px}.facts{display:flex;flex-wrap:wrap;gap:20px;margin:0 0 16px}.facts b{display:block;font-size:18px}' +
 		'.blk{margin:0 0 22px;padding:14px 0 0;border-top:1px solid #d9dde6}table{border-collapse:collapse;width:100%;font-size:13px}' +
 		'th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #e6e9f0}th{font-size:11px;color:#555;text-transform:uppercase}' +
@@ -529,7 +565,9 @@ function html(data, brand) {
 		'.muted{color:#666;font-size:12px}.internal,.debug{display:none!important}footer{margin-top:28px;font-size:11px;color:#666}' +
 		'@media print{body{margin:0;max-width:none;color:#12181f}.no-print{display:none!important}a{color:inherit;text-decoration:none}' +
 		'.blk,.fix-snippet,header{break-inside:avoid}.badge,.fix-diff{-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{margin:14mm 12mm 18mm}}' +
-		'</style></head><body><div class="no-print"><button type="button" onclick="window.print()">Print or save as PDF</button><button type="button" id="agency-brief-copy">Copy client summary</button></div><textarea id="agency-client-summary" class="client-summary-src" readonly aria-hidden="true" tabindex="-1">' +
+		'</style></head><body><div class="no-print brief-actions"><button type="button" onclick="window.print()">Print or save as PDF</button><button type="button" id="agency-brief-copy">Copy client summary</button><button type="button" id="agency-brief-link">Copy link with view</button></div>' +
+		briefViewToolbarHtml(data) +
+		'<textarea id="agency-client-summary" class="client-summary-src" readonly aria-hidden="true" tabindex="-1">' +
 		esc(summaryText) +
 		'</textarea><header>' +
 		logo +
@@ -547,15 +585,27 @@ function html(data, brand) {
 		'</b></div><div><span class="muted">Checked</span><b>' +
 		esc(data.fetchedAt ? String(data.fetchedAt).slice(0, 10) : '—') +
 		'</b></div></div>' +
-		sectionBlock('Search Console cannibalization', cannibal, cannibalBody, sectionScopeBadge(cannibal, 'GSC connected')) +
-		sectionBlock('IndexNow content-gap deltas', gap, gapBody) +
-		sectionBlock('Passive security posture', passive, passiveBody, '<span class="badge badge-scope badge-clear">Passive crawl</span>') +
+		sectionBlock(
+			'Search Console cannibalization',
+			cannibal,
+			cannibalBody,
+			sectionScopeBadge(cannibal, 'GSC connected'),
+			'gsc'
+		) +
+		sectionBlock('IndexNow content-gap deltas', gap, gapBody, '', 'gap') +
+		sectionBlock(
+			'Passive security posture',
+			passive,
+			passiveBody,
+			'<span class="badge badge-scope badge-clear">Passive crawl</span>',
+			'passive'
+		) +
 		fixDiffBlock(data.fixDiffSnippets) +
 		'<footer>' +
 		byline +
 		' · read-only executive snapshot · generated ' +
 		esc(data.generatedAt.slice(0, 19).replace('T', ' ')) +
-		' UTC</footer><script src="js/agency-outcome-brief-page.js?v=20261209-5051"></script></body></html>'
+		' UTC</footer><script src="js/agency-outcome-brief-view.js?v=20261209-5068"></script><script src="js/agency-outcome-brief-page.js?v=20261209-5068"></script></body></html>'
 	);
 }
 
@@ -572,13 +622,18 @@ function filename(host, ext) {
 	return 'agency-outcome-' + safe + '.' + (ext || 'html');
 }
 
-function briefPagePath(pageBase, reportId, token) {
+function briefPagePath(pageBase, reportId, token, viewState, presentSections, presentChips) {
 	const root = String(pageBase || 'https://carlosandmunoz.com/agency-outcome-brief.html').split('?')[0];
 	const id = String(reportId || '')
 		.replace(/[^a-f0-9]/g, '')
 		.slice(0, 32);
 	if (!root || !id || !token) return '';
-	return root + '?share=' + encodeURIComponent(id) + '&token=' + encodeURIComponent(token);
+	let url =
+		root + '?share=' + encodeURIComponent(id) + '&token=' + encodeURIComponent(token);
+	if (viewState) {
+		url = briefView.appendViewToShareUrl(url, viewState, presentSections, presentChips);
+	}
+	return url;
 }
 
 module.exports = {
