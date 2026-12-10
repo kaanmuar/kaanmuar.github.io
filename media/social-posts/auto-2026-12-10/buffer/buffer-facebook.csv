@@ -1,145 +1,145 @@
 Text,Image URL,Tags,Posting Time
-"ispgaya.pt: 57. The gap: HSTS.
+"jobsicle.mv: 50. The gap: the sitemap host.
 
-Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 2856 sitemap URLs point at another host or scheme.
 
-Lesson: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
-
-One automated analysis of public pages on 10 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.
-https://carlosandmunoz.com/qa-review.html?live=u-ispgaya-pt
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #ZeroDay #QA #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/01-u-ispgaya-pt.jpg","","2026-12-11 17:10"
-"isselectricidad.com: 67. The gap: Cross-Origin-Opener-Policy.
-
-Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But cross-Origin-Opener-Policy is not sent.
-
-Apply this: Send Cross-Origin-Opener-Policy: same-origin-allow-popups, so windows on other sites lose their handle to the page.
-
-One automated analysis of public pages on 10 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.
-https://carlosandmunoz.com/qa-review.html?live=u-isselectricidad-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #SoftwareTesting #QA #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/02-u-isselectricidad-com.jpg","","2026-12-12 15:50"
-"istorela.cl: 55. The gap: form labels.
-
-Every page has a title, and AI answer and search crawlers may read the start page. But 119 form controls have no label.
-
-Lesson: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.
+Takeaway: Serve sitemap.xml from the same host as the pages it lists, and name it in robots.txt.
 
 One automated analysis of public pages on 10 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
-https://carlosandmunoz.com/qa-review.html?live=u-istorela-cl
+https://carlosandmunoz.com/qa-review.html?live=u-jobsicle-mv
 
 Review your own site: https://carlosandmunoz.com/qa-review.html
 
-#Accessibility #QA #Forms #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/03-u-istorela-cl.jpg","","2026-12-13 13:30"
-"istyle.om: 37. The gap: page titles.
+#SEO #SoftwareTesting #QA #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/01-u-jobsicle-mv.jpg","","2026-12-11 17:10"
+"Scored 56 of 100. The gap: HSTS.
 
-Content gap matrix recommends 2 merges, 0 redirects and 0 rewrites, and AI answer and search crawlers may read the start page. But 1 page has no title.
-
-Carry this forward: Give every page a unique title of about 60 characters: the page first, the site second.
-
-One automated analysis of public pages on 10 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.
-https://carlosandmunoz.com/qa-review.html?live=u-istyle-om
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#SEO #SoftwareTesting #QA #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/04-u-istyle-om.jpg","","2026-12-14 12:45"
-"isuzuutes.co.nz: 42. The gap: HSTS.
-
-Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.
-
-Lesson: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
-
-One automated analysis of public pages on 10 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
-https://carlosandmunoz.com/qa-review.html?live=u-isuzuutes-co-nz
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #ZeroDay #QA #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/05-u-isuzuutes-co-nz.jpg","","2026-12-15 14:55"
-"italmarket.com.ar: 65. The gap: framing.
-
-Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But other sites can frame the page.
-
-Apply this: Send frame-ancestors 'self' in the CSP, or X-Frame-Options: SAMEORIGIN, so other sites cannot frame your pages.
-
-One automated analysis of public pages on 10 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
-https://carlosandmunoz.com/qa-review.html?live=u-italmarket-com-ar
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #CyberSecurity #QA #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/06-u-italmarket-com-ar.jpg","","2026-12-16 12:15"
-"itc.edu.py: 45. The gap: the https redirect.
-
-Every external link that was checked answered, and AI answer and search crawlers may read the start page. But plain http serves the site without redirecting.
-
-Lesson: Redirect every http request to https with one permanent 301, then add HSTS.
-
-One automated analysis of public pages on 10 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.
-https://carlosandmunoz.com/qa-review.html?live=u-itc-edu-py
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #SEO #QA #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/07-u-itc-edu-py.jpg","","2026-12-17 13:55"
-"iteso.mx: 38. The gap: HSTS.
-
-Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.
+Every external link that was checked answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.
 
 The lesson for every team: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
 
-One automated analysis of public pages on 10 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.
-https://carlosandmunoz.com/qa-review.html?live=u-iteso-mx
+One automated analysis of public pages on 10 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.
+https://carlosandmunoz.com/qa-review.html?live=u-joetheplumberbrooklyn-com
 
 Review your own site: https://carlosandmunoz.com/qa-review.html
 
-#WebSecurity #ZeroDay #QA #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/08-u-iteso-mx.jpg","","2026-12-18 13:50"
-"itoeste.com: 48. The gap: form labels.
+#WebSecurity #CyberSecurity #QA #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/02-u-joetheplumberbrooklyn-com.jpg","","2026-12-12 15:50"
+"johntheplumber.ca: 44. The gap: duplicate tags.
 
-Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 40 form controls have no label.
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But analytics may count some visits twice.
 
-Lesson: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.
+Apply this: Load each measurement tag once, from one place, so every visit counts once.
 
 One automated analysis of public pages on 10 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
-https://carlosandmunoz.com/qa-review.html?live=u-itoeste-com
+https://carlosandmunoz.com/qa-review.html?live=u-johntheplumber-ca
 
 Review your own site: https://carlosandmunoz.com/qa-review.html
 
-#Accessibility #QA #Forms #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/09-u-itoeste-com.jpg","","2026-12-19 13:45"
-"itsmanual.com: 49. The gap: HSTS.
+#Analytics #SoftwareTesting #QA #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/03-u-johntheplumber-ca.jpg","","2026-12-13 13:30"
+"joinusidiomas.com.ar: 57. The gap: HSTS.
 
 Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.
 
 Apply this: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
 
-One automated analysis of public pages on 10 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.
-https://carlosandmunoz.com/qa-review.html?live=u-itsmanual-com
+One automated analysis of public pages on 10 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.
+https://carlosandmunoz.com/qa-review.html?live=u-joinusidiomas-com-ar
 
 Review your own site: https://carlosandmunoz.com/qa-review.html
 
-#WebSecurity #ZeroDay #QA #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/10-u-itsmanual-com.jpg","","2026-12-20 16:50"
-"itsrever.com: 39. The gap: form labels.
+#WebSecurity #DevOps #QA #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/04-u-joinusidiomas-com-ar.jpg","","2026-12-14 12:45"
+"jotform.com: 64. The gap: uneven headers.
 
-Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 7 form controls have no label.
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But security headers on the start page are missing on other pages.
+
+Takeaway: Set security headers at the edge, once, so every page and path sends the same ones.
+
+One automated analysis of public pages on 10 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
+https://carlosandmunoz.com/qa-review.html?live=u-jotform-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #CyberSecurity #QA #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/05-u-jotform-com.jpg","","2026-12-15 14:55"
+"Scored 45 of 100. The gap: broken links.
+
+Every external link that was checked answered, and AI answer and search crawlers may read the start page. But 5 internal links lead to an error.
+
+Apply this: Check your own links after each release, and fix or redirect every one that answers 404.
+
+One automated analysis of public pages on 10 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
+https://carlosandmunoz.com/qa-review.html?live=u-journaldesaintbarth-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#SEO #DevOps #QA #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/06-u-journaldesaintbarth-com.jpg","","2026-12-16 12:15"
+"journaldugeek.com: 62. The gap: form labels.
+
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 35 form controls have no label.
 
 What to change: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.
 
-One automated analysis of public pages on 10 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.
-https://carlosandmunoz.com/qa-review.html?live=u-itsrever-com
+One automated analysis of public pages on 10 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
+https://carlosandmunoz.com/qa-review.html?live=u-journaldugeek-com
 
 Review your own site: https://carlosandmunoz.com/qa-review.html
 
-#Accessibility #QA #Forms #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/11-u-itsrever-com.jpg","","2026-12-21 15:05"
-"iucbc.edu.ar: 33. The gap: outdated libraries.
+#Accessibility #SoftwareTesting #QA #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/07-u-journaldugeek-com.jpg","","2026-12-17 13:55"
+"joyn.de: 47. The gap: the sitemap host.
 
-Every page has a title, and AI answer and search crawlers may read the start page. But 2 front-end libraries have known flaws.
+Content gap matrix recommends 1 merges, 0 redirects and 2 rewrites, and AI answer and search crawlers may read the start page. But 726 sitemap URLs point at another host or scheme.
 
-Lesson: Check front-end library versions against a known-flaw list on every release, and upgrade the ones that are flagged.
+The lesson for every team: Serve sitemap.xml from the same host as the pages it lists, and name it in robots.txt.
+
+One automated analysis of public pages on 10 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.
+https://carlosandmunoz.com/qa-review.html?live=u-joyn-de
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#SEO #SoftwareTesting #QA #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/08-u-joyn-de.jpg","","2026-12-18 13:50"
+"jpost.com: 37. The gap: the https redirect.
+
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But plain http serves the site without redirecting.
+
+Apply this: Redirect every http request to https with one permanent 301, then add HSTS.
 
 One automated analysis of public pages on 10 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
-https://carlosandmunoz.com/qa-review.html?live=u-iucbc-edu-ar
+https://carlosandmunoz.com/qa-review.html?live=u-jpost-com
 
 Review your own site: https://carlosandmunoz.com/qa-review.html
 
-#WebSecurity #ZeroDay #QA #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/12-u-iucbc-edu-ar.jpg","","2026-12-22 13:45"
+#WebSecurity #DevOps #QA #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/09-u-jpost-com.jpg","","2026-12-19 13:45"
+"jr-central.co.jp: 34. The gap: TLS.
+
+Every page has a title, and AI answer and search crawlers may read the start page. But the TLS certificate expires in 9 days.
+
+What to change: Renew the TLS certificate automatically, and alert well before it expires.
+
+One automated analysis of public pages on 10 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.
+https://carlosandmunoz.com/qa-review.html?live=u-jr-central-co-jp
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #CyberSecurity #QA #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/10-u-jr-central-co-jp.jpg","","2026-12-20 16:50"
+"Scored 52 of 100. The gap: HSTS.
+
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.
+
+Lesson: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
+
+One automated analysis of public pages on 10 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
+https://carlosandmunoz.com/qa-review.html?live=u-jrarcondicionados-com-br
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #DevOps #QA #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/11-u-jrarcondicionados-com-br.jpg","","2026-12-21 15:05"
+"jrautomotores.com.ar: 46. The gap: HSTS.
+
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.
+
+What to change: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
+
+One automated analysis of public pages on 10 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.
+https://carlosandmunoz.com/qa-review.html?live=u-jrautomotores-com-ar
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #SoftwareTesting #QA #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/12-u-jrautomotores-com-ar.jpg","","2026-12-22 13:45"

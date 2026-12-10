@@ -757,9 +757,5 @@
   "sec-http",
   "seo-sitemap-offhost"
  ],
- "socialPending": {
-  "batch": "auto-2026-12-10",
-  "count": 12,
-  "at": "2026-12-10T11:02:55.588Z"
- }
+ "socialPending": null
 }
