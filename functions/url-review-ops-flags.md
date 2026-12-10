@@ -56,7 +56,7 @@ Rollback for either flag: delete the line, set `0`, or any non-truthy value (`en
 
 **Safety:** Read-only fetch for capture; IndexNow reuses existing desk and content-gap guardrails (rate limit, dedupe, key file verify). Does not auto-approve packs or publish fixes.
 
-**Observability:** Server log on failure; optional `note` lines from `fixDiffVerify.logFor` when a caller passes `note`.
+**Observability:** Server log on failure; optional `note` lines from `fixDiffVerify.logFor` when a caller passes `note`. When IndexNow runs, `verifyLoop.telemetry` on the pack row holds counters (`submitted`, `throttled`, `rejected`, `skipped_unchanged`) plus per-path status/latency buckets; matching product events (`fix_diff_verify_indexnow_*`) are appended to `site_events` (server-only, no host in labels). Disable with `hooks.fixDiffVerify.telemetry: false`.
 
 **Optional:** `URL_REVIEW_INDEXNOW_VERIFY_KEY=<hex>` — ops key for automated desk IndexNow after approve when the POST body omits a key.
 

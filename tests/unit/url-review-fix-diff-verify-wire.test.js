@@ -4,6 +4,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const wire = require('../../functions/url-review-fix-diff-verify-wire');
 const fixDiffDesk = require('../../functions/url-review-fix-diff-desk');
+const indexnowDesk = require('../../functions/url-review-indexnow-desk');
 
 const testAssertPublic = async () => '93.184.215.14';
 
@@ -89,7 +90,11 @@ test('capturePackUrls builds capture_bundle-shaped dom from fetch', async () => 
 });
 
 test('afterApprove pings IndexNow desk when pack approved and desk flag on', async () => {
-	const data = { [fixDiffDesk.COLLECTION]: new Map() };
+	const data = {
+		[fixDiffDesk.COLLECTION]: new Map(),
+		[indexnowDesk.DEDUPE_COLLECTION]: new Map(),
+		[indexnowDesk.RATE_COLLECTION]: new Map(),
+	};
 	const packBody = fixDiffDesk.recordFromBody(
 		{
 			kind: 'git',
@@ -101,13 +106,31 @@ test('afterApprove pings IndexNow desk when pack approved and desk flag on', asy
 		NOW
 	);
 	data[fixDiffDesk.COLLECTION].set('p1', Object.assign({}, packBody, { status: 'approved' }));
+	const store = (name) => {
+		if (!data[name]) data[name] = new Map();
+		return data[name];
+	};
 	const db = {
 		collection: (name) => ({
 			doc: (id) => ({
-				get: async () => ({ exists: data[name].has(id), data: () => data[name].get(id) }),
-				update: async (patch) => data[name].set(id, Object.assign({}, data[name].get(id), patch)),
+				get: async () => {
+					const bag = store(name);
+					return { exists: bag.has(id), data: () => bag.get(id) };
+				},
+				update: async (patch) => store(name).set(id, Object.assign({}, store(name).get(id), patch)),
+				set: async (patch, _opts) => store(name).set(id, Object.assign({}, store(name).get(id), patch)),
 			}),
+			add: async (row) => {
+				const id = 'evt-' + store(name).size;
+				store(name).set(id, row);
+				return { id };
+			},
 		}),
+		runTransaction: async (fn) =>
+			fn({
+				get: async (ref) => ref.get(),
+				set: async (ref, patch, opts) => ref.set(patch, opts),
+			}),
 	};
 	const calls = [];
 	const fetchFn = async (url) => {
@@ -136,11 +159,14 @@ test('afterApprove pings IndexNow desk when pack approved and desk flag on', asy
 	assert.equal(out.ok, true);
 	assert.equal(out.indexnow.desk.ok, true);
 	assert.equal(out.indexnow.desk.indexnow, 202);
+	assert.ok(out.telemetry && out.telemetry.counters.submitted === 1);
+	assert.equal(out.telemetry.rows[0].event, 'fix_diff_verify_indexnow_submitted');
 	assert.ok(calls.some((u) => String(u).includes('indexnow')));
 	const row = data[fixDiffDesk.COLLECTION].get('p1');
 	assertVerifyLoopContract(row.verifyLoop, 'approve');
 	assert.equal(row.verifyLoop.indexnow.attempted, true);
 	assert.equal(row.verifyLoop.indexnow.desk.ok, true);
+	assert.ok(row.verifyLoop.telemetry && row.verifyLoop.telemetry.counters.submitted === 1);
 });
 
 test('maybeIndexNow skips desk and content-gap when IndexNow flags are off', async () => {
