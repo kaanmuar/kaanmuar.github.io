@@ -369,6 +369,86 @@ Prüfen Sie Ihre eigene Website: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/09-u-inexchange-com.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
+      <title>isselectricidad.com: 67. Die Lücke: Cross-Origin-Opener-Policy.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-10/02-u-isselectricidad-com-de.html</link>
+      <guid isPermaLink="false">auto-2026-12-10/02-u-isselectricidad-com-de</guid>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Website-Prüfung</category>
+      <category>Requested</category>
+      <description>Jeder geöffnete interne Link hat geantwortet, und KI-Antwort- und Such-Crawler dürfen die Startseite lesen. Es wird jedoch keine Cross-Origin-Opener-Policy gesendet.
+
+Wenden Sie das an: Senden Sie Cross-Origin-Opener-Policy: same-origin-allow-popups, damit Fenster auf anderen Websites ihren Zugriff auf die Seite verlieren.
+
+Eine automatisierte Analyse öffentlicher Seiten am 10 Dezember 2026, angefordert durch QA-lab URL Review. Ein Ausgangspunkt, kein Urteil.
+Vollständiger Bericht: https://carlosandmunoz.com/qa-review.html?live=u-isselectricidad-com
+
+Prüfen Sie Ihre eigene Website: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #SoftwareTesting #DevOps #QA #HTTPHeaders #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/02-u-isselectricidad-com.jpg" length="253751" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/02-u-isselectricidad-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>istorela.cl: 55. Die Lücke: Formular-Labels.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-10/03-u-istorela-cl-de.html</link>
+      <guid isPermaLink="false">auto-2026-12-10/03-u-istorela-cl-de</guid>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Website-Prüfung</category>
+      <category>Requested</category>
+      <description>Jede Seite hat einen Titel, und KI-Antwort- und Such-Crawler dürfen die Startseite lesen. Doch 119 Formularfelder haben kein Label.
+
+Lektion: Geben Sie jedem Eingabefeld ein sichtbares Label, verknüpft über for und id. Screenreader sagen es an, und die Tippfläche wächst.
+
+Eine automatisierte Analyse öffentlicher Seiten am 10 Dezember 2026, angefordert durch QA-lab URL Review. Eine Momentaufnahme zum Start, kein Urteil.
+Bericht: https://carlosandmunoz.com/qa-review.html?live=u-istorela-cl
+
+Prüfen Sie Ihre eigene Website: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #Automation #SoftwareTesting #QA #Forms #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/03-u-istorela-cl.jpg" length="227487" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/03-u-istorela-cl.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>istyle.om: 37. Die Lücke: Seitentitel.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-10/04-u-istyle-om-de.html</link>
+      <guid isPermaLink="false">auto-2026-12-10/04-u-istyle-om-de</guid>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Website-Prüfung</category>
+      <category>Requested</category>
+      <description>Die Inhaltslückenmatrix empfiehlt 2 Zusammenführungen, 0 Weiterleitungen und 0 Umschreibungen, und KI-Antwort- und Suchcrawler können die Startseite lesen. Doch 1 Seite hat keinen Titel.
+
+Nehmen Sie das mit: Geben Sie jeder Seite einen eindeutigen Titel mit etwa 60 Zeichen: zuerst die Seite, dann die Website.
+
+Eine automatisierte Analyse öffentlicher Seiten am 10 Dezember 2026, angefordert durch QA-lab URL Review. Eine Ausgangslage, kein Urteilsspruch.
+Vollständiger Bericht: https://carlosandmunoz.com/qa-review.html?live=u-istyle-om
+
+Prüfen Sie Ihre eigene Website: https://carlosandmunoz.com/qa-review.html
+
+#SEO #SoftwareTesting #DevOps #QA #Titles #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/04-u-istyle-om.jpg" length="225784" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/04-u-istyle-om.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>iteso.mx: 38. Die Lücke: HSTS.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-10/08-u-iteso-mx-de.html</link>
+      <guid isPermaLink="false">auto-2026-12-10/08-u-iteso-mx-de</guid>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Website-Prüfung</category>
+      <category>Requested</category>
+      <description>Jeder geöffnete interne Link hat geantwortet, und KI-Antwort- und Such-Crawler dürfen die Startseite lesen. Doch HSTS wird nicht gesendet.
+
+Die Lektion für jedes Team: Senden Sie Strict-Transport-Security mit einem max-age von mindestens einem Jahr, damit Browser nie wieder einfaches http versuchen.
+
+Eine automatisierte Analyse öffentlicher Seiten am 10 Dezember 2026, angefordert durch QA-lab URL Review. Ein Ausgangspunkt, kein Urteil.
+Sehen Sie den vollständigen Bericht: https://carlosandmunoz.com/qa-review.html?live=u-iteso-mx
+
+Prüfen Sie Ihre eigene Website: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #SoftwareTesting #DevOps #QA #HSTS #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/08-u-iteso-mx.jpg" length="219766" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/08-u-iteso-mx.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
       <title>Die meisten Testpläne decken das Funktionale ab und vergessen die anderen zwanzig Arten.</title>
       <link>https://carlosandmunoz.com/social/launch-2026-10/de/layers.html</link>
       <guid isPermaLink="false">launch-2026-10/de/layers</guid>
@@ -920,86 +1000,6 @@ Prüfen Sie Ihre eigene Website: https://carlosandmunoz.com/qa-review.html
 #Analytics #Outage #DevOps #QA #Privacy #QAlab</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/16-u-bmelektroservice-at.jpg" length="243736" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/16-u-bmelektroservice-at.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>delika.cl: 57. Die Lücke: Formular-Labels.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-28/10-u-delika-cl-de.html</link>
-      <guid isPermaLink="false">auto-2026-11-28/10-u-delika-cl-de</guid>
-      <pubDate>Tue, 08 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Website-Prüfung</category>
-      <category>Requested</category>
-      <description>Jeder geöffnete interne Link hat geantwortet, und KI-Antwort- und Such-Crawler dürfen die Startseite lesen. Doch 40 Formularfelder haben kein Label.
-
-Was zu ändern ist: Geben Sie jedem Eingabefeld ein sichtbares Label, verknüpft über for und id. Screenreader sagen es an, und die Tippfläche wächst.
-
-Eine automatisierte Analyse öffentlicher Seiten am 28 November 2026, angefordert durch QA-lab URL Review. Ein Ausgangspunkt, kein Urteil.
-Öffnen Sie den vollständigen Bericht: https://carlosandmunoz.com/qa-review.html?live=u-delika-cl
-
-Prüfen Sie Ihre eigene Website: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #DevOps #Outage #QA #Forms #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-28/feed/10-u-delika-cl.jpg" length="231082" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-28/feed/10-u-delika-cl.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>destapedecanerias.com: 46. Die Lücke: Button-Namen.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-29/09-u-destapedecanerias-com-de.html</link>
-      <guid isPermaLink="false">auto-2026-11-29/09-u-destapedecanerias-com-de</guid>
-      <pubDate>Tue, 08 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Website-Prüfung</category>
-      <category>Requested</category>
-      <description>Jeder überprüfte externe Link wurde beantwortet, und KI-Antwort- und Suchcrawler können die Startseite lesen. Doch Buttons brauchen erkennbaren Text.
-
-Nehmen Sie das mit: Geben Sie jedem Button Text oder ein aria-label, damit ein Screenreader ihn ansagen kann.
-
-Eine automatisierte Analyse öffentlicher Seiten am 29 November 2026, angefordert durch QA-lab URL Review. Eine erste Analyse, kein endgültiger Entscheid.
-Öffnen Sie den vollständigen Bericht: https://carlosandmunoz.com/qa-review.html?live=u-destapedecanerias-com
-
-Prüfen Sie Ihre eigene Website: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #WebDev #CSS #QA #A11y #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-29/feed/09-u-destapedecanerias-com.jpg" length="243619" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-29/feed/09-u-destapedecanerias-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>estelarmiraflores.com: 45. Die Lücke: alt-Text.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-03/12-u-estelarmiraflores-com-de.html</link>
-      <guid isPermaLink="false">auto-2026-12-03/12-u-estelarmiraflores-com-de</guid>
-      <pubDate>Tue, 08 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Website-Prüfung</category>
-      <category>Requested</category>
-      <description>Jeder geöffnete interne Link hat geantwortet, und KI-Antwort- und Such-Crawler dürfen die Startseite lesen. Aber Bilder müssen alternativen Text haben.
-
-Die Lektion für jedes Team: Beschreiben Sie im alt-Attribut, was jedes Bild zeigt, und nutzen Sie alt=&quot;&quot; bei rein dekorativen.
-
-Eine automatisierte Analyse öffentlicher Seiten am 3 Dezember 2026, angefordert durch QA-lab URL Review. Eine Ausgangslage, kein Urteilsspruch.
-Öffnen Sie den vollständigen Bericht: https://carlosandmunoz.com/qa-review.html?live=u-estelarmiraflores-com
-
-Prüfen Sie Ihre eigene Website: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #Programming #WebDev #QA #A11y #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-03/feed/12-u-estelarmiraflores-com.jpg" length="237272" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-03/feed/12-u-estelarmiraflores-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>financoop.cl: 47. Die Lücke: HSTS.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-04/10-u-financoop-cl-de.html</link>
-      <guid isPermaLink="false">auto-2026-12-04/10-u-financoop-cl-de</guid>
-      <pubDate>Tue, 08 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Website-Prüfung</category>
-      <category>Requested</category>
-      <description>Jeder geöffnete interne Link hat geantwortet, und KI-Antwort- und Such-Crawler dürfen die Startseite lesen. Doch HSTS wird nicht gesendet.
-
-Fazit: Senden Sie Strict-Transport-Security mit einem max-age von mindestens einem Jahr, damit Browser nie wieder einfaches http versuchen.
-
-Eine automatisierte Analyse öffentlicher Seiten am 4 Dezember 2026, angefordert durch QA-lab URL Review. Ein erster Blick, kein Urteil.
-Der vollständige Bericht: https://carlosandmunoz.com/qa-review.html?live=u-financoop-cl
-
-Prüfen Sie Ihre eigene Website: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #Automation #CyberSecurity #QA #HSTS #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-04/feed/10-u-financoop-cl.jpg" length="223918" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-04/feed/10-u-financoop-cl.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

@@ -989,6 +989,10 @@
   "text": "Vérifiez les versions de la bibliothèque frontale par rapport à une liste de défauts connus sur chaque version et mettez à niveau le…",
   "machine": true
  },
+ "Check front-end library versions against a known-flaw list on every release, and upgrade…": {
+  "text": "Vérifiez les versions de la bibliothèque frontale par rapport à une liste de défauts connus sur chaque version et mettez à niveau…",
+  "machine": true
+ },
  "Check front-end library versions against a known-flaw list on every release, and…": {
   "text": "Vérifiez les versions de la bibliothèque frontale par rapport à une liste de défauts connus sur chaque version, et…",
   "machine": true
@@ -1068,6 +1072,10 @@
  "Complete report: link in bio.": "Rapport complet : lien dans la bio.",
  "Confirm this:": "Confirmez ceci :",
  "Consent means before, too.": "Le consentement, c’est aussi avant.",
+ "Content gap matrix recommends ⟦1⟧ merges, ⟦2⟧ redirects and ⟦3⟧ rewrites, and AI answer and search crawlers may read the start page.": {
+  "text": "La matrice d'écart de contenu recommande ⟦1⟧ fusions, ⟦2⟧ redirections et ⟦3⟧ réécritures, et les robots de réponse et de recherche IA peuvent lire la page de démarrage.",
+  "machine": true
+ },
  "Content-Security-Policy-Report-Only: default-src 'self'; img-src 'self' data: https:; report-to csp.": "Content-Security-Policy-Report-Only: default-src 'self'; img-src 'self' data: https:; report-to csp.",
  "Content-Security-Policy, X-Content-Type-Options, Referrer-Policy, and Permissions-Policy.": "Content-Security-Policy, X-Content-Type-Options, Referrer-Policy et Permissions-Policy.",
  "Contraloría's sitemap sits on port ⟦1⟧.": "Le sitemap de la Contraloría est sur le port ⟦1⟧.",

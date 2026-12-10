@@ -1,0 +1,65 @@
+Text,Image URL,Tags,Posting Time
+"ispgaya.pt: 57. The gap: HSTS.
+
+Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
+
+carlosandmunoz.com/qa-review?live=u-ispgaya-pt&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-ispgaya-pt
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/01-u-ispgaya-pt.jpg","","2026-12-11 08:35"
+"isselectricidad.com: 67. The gap: Cross-Origin-Opener-Policy.
+
+Send Cross-Origin-Opener-Policy: same-origin-allow-popups, so…
+
+carlosandmunoz.com/qa-review?live=u-isselectricidad-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-isselectricidad-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/02-u-isselectricidad-com.jpg","","2026-12-12 13:25"
+"istorela.cl: 55. The gap: form labels.
+
+Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap…
+
+carlosandmunoz.com/qa-review?live=u-istorela-cl&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-istorela-cl","https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/03-u-istorela-cl.jpg","","2026-12-13 11:35"
+"istyle.om: 37. The gap: page titles.
+
+Give every page a unique title of about 60 characters: the page first, the site second.
+
+carlosandmunoz.com/qa-review?live=u-istyle-om&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-istyle-om
+#SEO #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/04-u-istyle-om.jpg","","2026-12-14 09:50"
+"isuzuutes.co.nz: 42. The gap: HSTS.
+
+Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain…
+
+carlosandmunoz.com/qa-review?live=u-isuzuutes-co-nz&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-isuzuutes-co-nz","https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/05-u-isuzuutes-co-nz.jpg","","2026-12-15 16:55"
+"italmarket.com.ar: 65. The gap: framing.
+
+Send frame-ancestors 'self' in the CSP, or X-Frame-Options: SAMEORIGIN, so other sites…
+
+carlosandmunoz.com/qa-review?live=u-italmarket-com-ar&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-italmarket-com-ar","https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/06-u-italmarket-com-ar.jpg","","2026-12-16 16:05"
+"itc.edu.py: 45. The gap: the https redirect.
+
+Redirect every http request to https with one permanent 301, then add HSTS.
+
+carlosandmunoz.com/qa-review?live=u-itc-edu-py&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-itc-edu-py
+#WebSecurity #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/07-u-itc-edu-py.jpg","","2026-12-17 15:30"
+"iteso.mx: 38. The gap: HSTS.
+
+Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
+
+carlosandmunoz.com/qa-review?live=u-iteso-mx&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-iteso-mx
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/08-u-iteso-mx.jpg","","2026-12-18 11:15"
+"itoeste.com: 48. The gap: form labels.
+
+Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap…
+
+carlosandmunoz.com/qa-review?live=u-itoeste-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-itoeste-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/09-u-itoeste-com.jpg","","2026-12-19 14:10"
+"itsmanual.com: 49. The gap: HSTS.
+
+Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http…
+
+carlosandmunoz.com/qa-review?live=u-itsmanual-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-itsmanual-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/10-u-itsmanual-com.jpg","","2026-12-20 14:25"
+"itsrever.com: 39. The gap: form labels.
+
+Give every input a visible label tied to it with for and id. Screen readers announce it, and the…
+
+carlosandmunoz.com/qa-review?live=u-itsrever-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-itsrever-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/11-u-itsrever-com.jpg","","2026-12-21 16:10"
+"iucbc.edu.ar: 33. The gap: outdated libraries.
+
+Check front-end library versions against a known-flaw list on every release, and upgrade…
+
+carlosandmunoz.com/qa-review?live=u-iucbc-edu-ar&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-iucbc-edu-ar","https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/12-u-iucbc-edu-ar.jpg","","2026-12-22 13:00"
