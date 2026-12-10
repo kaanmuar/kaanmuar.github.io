@@ -57,7 +57,8 @@ test('evidenceSuffix is empty until the lane is ready', () => {
 	const sumMedia = bundle.summarize(RICH_MEDIA);
 	assert.equal(laneExtract.laneReady(sumMedia, 'media'), true);
 	assert.match(laneExtract.evidenceSuffix(sumMedia, 'media'), /Viewport screenshots/);
-	assert.match(laneExtract.evidenceSuffix(sumMedia, 'media'), /desktop\.jpg, mobile\.jpg/);
+	assert.match(laneExtract.evidenceSuffix(sumMedia, 'media'), /desktop 640×400/);
+	assert.match(laneExtract.evidenceSuffix(sumMedia, 'media'), /mobile 390×844/);
 	assert.equal(laneExtract.evidenceSuffix(sum, 'media'), '');
 	const blank = bundle.summarize(bundle.emptyBundle());
 	assert.equal(laneExtract.evidenceSuffix(blank, 'seo'), '');
