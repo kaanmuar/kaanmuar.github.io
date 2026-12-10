@@ -1,0 +1,76 @@
+{
+	"scout": "promoter",
+	"runs": 1,
+	"at": "2026-12-10T19:15:19.252Z",
+	"private": true,
+	"lessons": [
+		"21 promoter candidates (16 reachable with email/submit/contact).",
+		"21 AI-discovered hosts after judge.",
+		"Languages in report: en, es, pt, de, fr, it, ja, ko."
+	],
+	"knowledge": [
+		{
+			"key": "promoter:last",
+			"text": "21 candidates / 16 reachable / 21 discovered",
+			"at": "2026-12-10T19:15:19.252Z"
+		}
+	],
+	"exceptions": [
+		{
+			"id": "human-gate-promoter",
+			"reason": "Promoter scout never emails; Carlos drafts and sends intros himself (#4151)."
+		}
+	],
+	"odds": [
+		{
+			"id": "promoter-outreach",
+			"p": 0.73,
+			"claim": "16 reachable hosts may deserve a drafted intro"
+		}
+	],
+	"openQuestions": [
+		{
+			"at": "2026-12-10T19:15:19.252Z",
+			"scout": "promoter",
+			"id": "promoter:outreach",
+			"text": "Draft intros for any of the 16 reachable promoters, expand kinds/langs next week, or skip this batch?",
+			"why": "human-gated outreach",
+			"options": [
+				{
+					"id": "draft",
+					"label": "Draft intros"
+				},
+				{
+					"id": "expand-kinds",
+					"label": "Expand kinds"
+				},
+				{
+					"id": "skip",
+					"label": "Skip batch"
+				},
+				{
+					"id": "later",
+					"label": "Ask later"
+				}
+			],
+			"private": true
+		}
+	],
+	"asked": [],
+	"askedAt": "2026-12-10T19:15:19.252Z",
+	"lastStats": {
+		"candidates": 21,
+		"reachable": 16,
+		"discovered": 21,
+		"langs": [
+			"en",
+			"es",
+			"pt",
+			"de",
+			"fr",
+			"it",
+			"ja",
+			"ko"
+		]
+	}
+}

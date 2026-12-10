@@ -1118,5 +1118,152 @@
 		"lang": "pl",
 		"status": "reachable",
 		"at": "2026-12-04"
+	},
+	"fiap.awards.com": {
+		"first": "2026-12-10",
+		"kind": "awards",
+		"lang": "es",
+		"status": "reachable",
+		"at": "2026-12-10"
+	},
+	"novobrief.com": {
+		"first": "2026-12-10",
+		"kind": "newsletter",
+		"lang": "es",
+		"status": "reachable",
+		"at": "2026-12-10"
+	},
+	"startupguide.com": {
+		"first": "2026-12-10",
+		"kind": "directory",
+		"lang": "pt",
+		"status": "reachable",
+		"at": "2026-12-10"
+	},
+	"observador.pt": {
+		"first": "2026-12-10",
+		"kind": "roundup",
+		"lang": "pt",
+		"status": "reachable",
+		"at": "2026-12-10"
+	},
+	"exame.com": {
+		"first": "2026-12-10",
+		"kind": "roundup",
+		"lang": "pt",
+		"status": "reachable",
+		"at": "2026-12-10"
+	},
+	"seudinheiro.com": {
+		"first": "2026-12-10",
+		"kind": "podcast",
+		"lang": "pt",
+		"status": "reachable",
+		"at": "2026-12-10"
+	},
+	"b9.com.br": {
+		"first": "2026-12-10",
+		"kind": "podcast",
+		"lang": "pt",
+		"status": "reachable",
+		"at": "2026-12-10"
+	},
+	"saasmagazin.de": {
+		"first": "2026-12-10",
+		"kind": "directory",
+		"lang": "de",
+		"status": "no_contact",
+		"at": "2026-12-10"
+	},
+	"unternehmertum.de": {
+		"first": "2026-12-10",
+		"kind": "accelerator",
+		"lang": "de",
+		"status": "reachable",
+		"at": "2026-12-10"
+	},
+	"lyonstartup.com": {
+		"first": "2026-12-10",
+		"kind": "directory",
+		"lang": "fr",
+		"status": "reachable",
+		"at": "2026-12-10"
+	},
+	"korben.info": {
+		"first": "2026-12-10",
+		"kind": "roundup",
+		"lang": "fr",
+		"status": "reachable",
+		"at": "2026-12-10"
+	},
+	"numerama.com": {
+		"first": "2026-12-10",
+		"kind": "roundup",
+		"lang": "fr",
+		"status": "reachable",
+		"at": "2026-12-10"
+	},
+	"journaldunet.com": {
+		"first": "2026-12-10",
+		"kind": "roundup",
+		"lang": "fr",
+		"status": "reachable",
+		"at": "2026-12-10"
+	},
+	"developpez.com": {
+		"first": "2026-12-10",
+		"kind": "roundup",
+		"lang": "fr",
+		"status": "no_contact",
+		"at": "2026-12-10"
+	},
+	"smau.it": {
+		"first": "2026-12-10",
+		"kind": "awards",
+		"lang": "it",
+		"status": "reachable",
+		"at": "2026-12-10"
+	},
+	"mashable.it": {
+		"first": "2026-12-10",
+		"kind": "launch",
+		"lang": "it",
+		"status": "no_contact",
+		"at": "2026-12-10"
+	},
+	"g-mark.org": {
+		"first": "2026-12-10",
+		"kind": "awards",
+		"lang": "ja",
+		"status": "reachable",
+		"at": "2026-12-10"
+	},
+	"r25.jp": {
+		"first": "2026-12-10",
+		"kind": "newsletter",
+		"lang": "ja",
+		"status": "no_contact",
+		"at": "2026-12-10"
+	},
+	"japan.cnet.com": {
+		"first": "2026-12-10",
+		"kind": "roundup",
+		"lang": "ja",
+		"status": "no_contact",
+		"at": "2026-12-10"
+	},
+	"saaskr.com": {
+		"first": "2026-12-10",
+		"kind": "directory",
+		"lang": "ko",
+		"status": "reachable",
+		"at": "2026-12-10"
+	},
+	"venturesquare.net": {
+		"first": "2026-12-10",
+		"kind": "newsletter",
+		"lang": "ko",
+		"status": "reachable",
+		"at": "2026-12-10"
 	}
 }
