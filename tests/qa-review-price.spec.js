@@ -102,7 +102,7 @@ async function fillRequest(page) {
 	await page.evaluate(() => {
 		document.getElementById('name').value = 'Ana Pérez';
 		document.getElementById('email').value = 'ana@example.com';
-		document.querySelector('input[name="reasonCode"][value="teaching"]').checked = true;
+		document.querySelector('select[name="reasonCode"]').value = 'teaching';
 		document.getElementById('url').value = 'example.com';
 	});
 }
@@ -131,6 +131,7 @@ test.describe('Price tags on the review form', () => {
 		await expect(tag(page, 'fw', 'Jest')).toHaveText('+$5');
 		await expect(page.locator('#fw-picker label:has(input[value="Selenium"]) .price-tag')).toHaveCount(0);
 		await page.locator('#req-cases > summary').click();
+		await page.locator('#fw-dd-toggle').click();
 		await expect(page.getByRole('checkbox', { name: /Cypress.*adds 5 US dollars/ })).toBeChecked();
 		await expect(page.locator('#page-picker .price-tag, #depth-picker .price-tag')).toHaveCount(0);
 		await pickScope(page, 'pages', 60);
@@ -284,6 +285,7 @@ test.describe('The static price list is gone', () => {
 		await open(page, { standing: RETURNING, quote, file: '/qa-review-es.html' });
 		await keepFrameworks(page, ['Playwright', 'Cypress']);
 		await page.locator('#req-cases > summary').click();
+		await page.locator('#fw-dd-toggle').click();
 		await expect(page.getByRole('checkbox', { name: /Cypress.*suma 5 dólares estadounidenses/ })).toBeChecked();
 		await fillRequest(page);
 		// Buy-click (#4650): Unlock skips the old Spanish #run-total sheet and opens Starter pay.

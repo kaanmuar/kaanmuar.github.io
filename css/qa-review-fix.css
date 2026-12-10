@@ -66,8 +66,9 @@
 .fix-actions { display: flex; justify-content: flex-end; }
 
 @media (max-width: 560px) {
-  .fix-offer { padding: 16px; }
-  .fix-packs li { flex-direction: column; }
+  .fix-offer { padding: 16px; max-width: 100%; overflow-x: clip; box-sizing: border-box; }
+  .fix-packs { grid-template-columns: minmax(0, 1fr); }
+  .fix-packs li { flex-direction: column; min-width: 0; }
   .fix-sheet { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; border: 0; border-radius: 0; padding: 16px; }
   .fix-row { grid-template-columns: 1fr; }
   .fix-field input, .fix-field select, .fix-field textarea { font-size: 16px; }

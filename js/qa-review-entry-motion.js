@@ -56,8 +56,8 @@
 		const doc = root || document;
 		const stage = doc.querySelector('section.stage');
 		const title = doc.getElementById('studio-title');
-		const eyebrow = stage && stage.querySelector('.stage-copy > .eyebrow');
-		const lede = stage && stage.querySelector('.stage-copy > .lede');
+		const eyebrow = stage && stage.querySelector('.stage-copy .eyebrow');
+		const lede = stage && stage.querySelector('.stage-copy .lede');
 		if (!stage || !title) return null;
 
 		stage.classList.add('entry-motion');
