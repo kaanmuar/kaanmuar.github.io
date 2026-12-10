@@ -82,6 +82,46 @@ test('reportContext notes ruleStats soft demotion when feedbackDemote is set', (
 	assert.match(page, /soft-demoted priority/);
 });
 
+test('clientSummaryMarkdown lists chips, demote note, and section highlights', () => {
+	const data = brief.payload({
+		host: 'shop.example.com',
+		statement: 'Executive summary line.',
+		fetchedAt: '2026-11-14T12:00:00.000Z',
+		ownerProof: { kind: 'site', how: 'dns', checked: true },
+		extras: { gsc: { ok: true } },
+		insights: {
+			cannibalMap: GSC_MAP,
+			findings: [
+				{ key: 'seo-title', verdict: 'fail', title: 'Title', feedbackDemote: 0.42 },
+				{ key: 'sec-csp-bypass', verdict: 'fail', severity: 'high', title: 'CSP bypass pattern' },
+			],
+			score: { overall: 70, grade: 'C' },
+		},
+	});
+	const text = brief.clientSummaryMarkdown(data, { companyName: 'Acme Agency' });
+	assert.match(text, /Acme Agency — shop\.example\.com/);
+	assert.match(text, /Executive summary line\./);
+	assert.match(text, /Site DNS verified/);
+	assert.match(text, /Passive checks ran/);
+	assert.match(text, /ruleStats/);
+	assert.match(text, /Query "widgets"/);
+	assert.match(text, /high: CSP bypass pattern/);
+});
+
+test('html includes copy client summary control and embedded plaintext', () => {
+	const data = brief.payload({
+		host: 'shop.example.com',
+		ownerProof: { kind: 'own' },
+		insights: { score: { overall: 70, grade: 'C' }, findings: [] },
+	});
+	const page = brief.html(data, { companyName: 'Acme' });
+	assert.match(page, /id="agency-brief-copy"/);
+	assert.match(page, /Copy client summary/);
+	assert.match(page, /id="agency-client-summary"/);
+	assert.match(page, /agency-outcome-brief-page\.js/);
+	assert.match(page, /Scope &amp; verification/);
+});
+
 test('html is print-ready and hides internal finding keys', () => {
 	const data = brief.payload({
 		host: 'shop.example.com',
