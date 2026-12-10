@@ -680,11 +680,6 @@
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/08-u-iteso-mx.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://carlosandmunoz.com/social/blow-push-free-first-2026-12/02-free-02-frost-off.html</loc>
-    <lastmod>2026-12-10</lastmod>
-    <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/blow-push-free-first-2026-12/feed/02-free-02-frost-off.jpg</image:loc></image:image>
-  </url>
-  <url>
     <loc>https://carlosandmunoz.com/social/launch-2026-10/de/layers.html</loc>
     <lastmod>2026-12-10</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/launch-2026-10/de/layers-portrait.jpg</image:loc></image:image>
@@ -1888,6 +1883,16 @@
     <loc>https://carlosandmunoz.com/social/blow-push-free-first-2026-12/01-free-01-once.html</loc>
     <lastmod>2026-12-08</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/blow-push-free-first-2026-12/feed/01-free-01-once.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/blow-push-free-first-2026-12/02-free-02-frost-off.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/blow-push-free-first-2026-12/feed/02-free-02-frost-off.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/blow-push-free-first-2026-12/03-free-03-founder.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/blow-push-free-first-2026-12/feed/03-free-03-founder.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/launch-2026-10/es/layers.html</loc>
