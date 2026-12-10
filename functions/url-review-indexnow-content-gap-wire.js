@@ -2,6 +2,7 @@
 
 /* Thin wire: content-gap IndexNow after owner-verified review (#4886). Pattern from url-review-indexnow-wire.js. */
 
+const captureBundle = require('./url-review-capture-bundle');
 const gap = require('./url-review-indexnow-content-gap');
 
 function cleanKey(value) {
@@ -44,12 +45,13 @@ async function attachAfterReview(ctx) {
 	if (!wireEligible(hooks, env, proof, report)) return null;
 	const opts = indexNowOpts(hooks) || {};
 	const key = cleanKey(opts.key || hooks.indexNowKey);
-	const fetchFn = ctx.fetch || globalThis.fetch;
+	const fetchFn = ctx.fetch || captureBundle.outboundFetch(globalThis.fetch) || globalThis.fetch;
 	if (typeof fetchFn !== 'function') return null;
 	const out = await gap.pingContentGap({
 		env,
 		enabled: true,
 		fetch: fetchFn,
+		assertPublic: ctx.assertPublic,
 		origin: ctx.origin,
 		key,
 		report,

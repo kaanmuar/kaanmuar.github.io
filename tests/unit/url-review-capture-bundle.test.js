@@ -270,3 +270,27 @@ test('fetchCaptureUrl rejects an oversized response body', async () => {
 	assert.equal(out.ok, false);
 	assert.equal(out.reason, 'oversized-body');
 });
+
+test('outboundFetch rejects GET redirect to link-local metadata', async () => {
+	const publicOk = async (host) => {
+		if (host === '169.254.169.254') throw new Error('That address is not a public website.');
+		return '93.184.215.14';
+	};
+	let calls = 0;
+	const rawFetch = async (url, init) => {
+		calls += 1;
+		assert.equal(init && init.redirect, 'manual');
+		if (calls === 1) {
+			return {
+				status: 302,
+				headers: { get: (name) => (String(name).toLowerCase() === 'location' ? 'http://169.254.169.254/' : null) },
+				text: async () => '',
+			};
+		}
+		return { status: 200, text: async () => 'ok' };
+	};
+	const fetchFn = bundle.outboundFetch(rawFetch, { assertPublic: publicOk });
+	const res = await fetchFn('https://example.com/key.txt');
+	assert.equal(res.ok, false);
+	assert.equal(res.status, 0);
+});

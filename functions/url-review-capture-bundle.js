@@ -386,7 +386,10 @@ async function fetchCaptureUrl(rawUrl, options) {
 			current = next;
 			continue;
 		}
-		const ctype = String(res.headers && res.headers.get && res.headers.get('content-type')).toLowerCase();
+		let ctype = '';
+		if (res.headers && typeof res.headers.get === 'function') {
+			ctype = String(res.headers.get('content-type') || '').toLowerCase();
+		}
 		let body = '';
 		if (status >= 200 && status < 300 && (!ctype || ctype.includes('text/html') || ctype.includes('text/plain'))) {
 			const len = Number(res.headers && res.headers.get && res.headers.get('content-length'));
@@ -406,6 +409,67 @@ async function fetchCaptureUrl(rawUrl, options) {
 		return { ok: status >= 200 && status < 300, status, url: current.toString(), body, hops: hop };
 	}
 	return { ok: false, reason: 'too-many-redirects', hops: MAX_CAPTURE_REDIRECT_HOPS + 1 };
+}
+
+function responseFromCapture(hit, url) {
+	const status = hit.status || 0;
+	const body = hit.body || '';
+	return {
+		ok: hit.ok,
+		status,
+		headers: { get: () => null },
+		text: async () => body,
+		json: async () => JSON.parse(body || '{}'),
+		url: hit.url || url,
+	};
+}
+
+/** fetch-like wrapper: GET/HEAD use fetchCaptureUrl; other methods pin assertPublic and refuse redirects (#5099). */
+function outboundFetch(fetchFn, options) {
+	const opts = options || {};
+	const baseFetch = fetchFn || globalThis.fetch;
+	if (typeof baseFetch !== 'function') return null;
+	const core = opts.core || require('./url-review-core');
+	const assertPublicFn = opts.assertPublic || core.assertPublic;
+	const normalizeUrlFn = opts.normalizeUrl || core.normalizeUrl;
+	const timeoutMs = opts.timeoutMs || 30000;
+	return async function guardedFetch(url, init) {
+		const method = String((init && init.method) || 'GET').toUpperCase();
+		const isGetLike = method === 'GET' || method === 'HEAD';
+		if (isGetLike && !(init && init.body)) {
+			const hit = await fetchCaptureUrl(url, {
+				fetch: baseFetch,
+				timeoutMs,
+				assertPublic: assertPublicFn,
+				normalizeUrl: normalizeUrlFn,
+				headers: init && init.headers,
+				core,
+			});
+			if (!hit.ok) return responseFromCapture(hit, url);
+			return responseFromCapture(hit, url);
+		}
+		let target;
+		try {
+			target = normalizeUrlFn(url);
+		} catch (error) {
+			return { ok: false, status: 0, text: async () => '', json: async () => ({}) };
+		}
+		try {
+			await publicHost(target.hostname, assertPublicFn);
+		} catch (error) {
+			return { ok: false, status: 0, text: async () => '', json: async () => ({}) };
+		}
+		let res;
+		try {
+			res = await baseFetch(target.toString(), Object.assign({}, init, { redirect: 'manual' }));
+		} catch (error) {
+			return { ok: false, status: 0, text: async () => '', json: async () => ({}) };
+		}
+		if (CAPTURE_REDIRECT_STATUS.has(res.status || 0)) {
+			return { ok: false, status: res.status, text: async () => '', json: async () => ({}) };
+		}
+		return res;
+	};
 }
 
 /** Metadata plus optional base64 JPEG payloads for zip packing. */
@@ -569,4 +633,5 @@ module.exports = {
 	CAPTURE_FETCH_BODY_MAX,
 	CAPTURE_RESPONSE_HEADERS_MAX,
 	fetchCaptureUrl,
+	outboundFetch,
 };
