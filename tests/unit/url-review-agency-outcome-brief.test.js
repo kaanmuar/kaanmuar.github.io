@@ -93,6 +93,21 @@ test('brief view params round-trip as section/chip whitelists', () => {
 	assert.equal(q.get('chips'), 'proof');
 });
 
+test('brief view empty sections param hides every section (#5068)', () => {
+	const presentSections = ['gsc', 'gap'];
+	const state = briefView.parseBriefViewSearch('?sections=', presentSections, []);
+	assert.equal(state.sections.gsc, false);
+	assert.equal(state.sections.gap, false);
+	const q = briefView.serializeBriefViewQuery(state, presentSections, []);
+	assert.equal(q.get('sections'), '');
+});
+
+test('brief view unknown query tokens yield zero-match state (#5068)', () => {
+	const presentSections = ['gsc', 'passive'];
+	const state = briefView.parseBriefViewSearch('?sections=fixes,ghost', presentSections, []);
+	assert.equal(state.sections.gsc, false);
+	assert.equal(state.sections.passive, false);
+});
 test('reportContext includes owner-proof and probe-scope chips when proof is on the report', () => {
 	const data = brief.payload({
 		host: 'shop.example.com',

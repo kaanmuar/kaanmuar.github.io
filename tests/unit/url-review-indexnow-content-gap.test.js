@@ -6,6 +6,8 @@ const ORIGIN = 'https://shop.example.com';
 const KEY = 'abc123def456';
 const INDEXNOW = 'https://api.indexnow.org/indexnow';
 
+const publicOk = async () => '93.184.215.14';
+
 const reply = (body, status = 200) => ({
 	ok: status >= 200 && status < 300,
 	status,
@@ -92,7 +94,10 @@ test('pingContentGap does not call IndexNow without owner proof', async () => {
 test('pingContentGap verifies key and posts content-gap URLs', async () => {
 	let posted;
 	const fetchFn = async (url, init) => {
-		if (url.endsWith(KEY + '.txt')) return reply(KEY, 200);
+		if (url.endsWith(KEY + '.txt')) {
+			assert.equal(init && init.redirect, 'manual');
+			return reply(KEY, 200);
+		}
 		if (url === INDEXNOW) {
 			posted = JSON.parse(init.body);
 			return reply('', 202);
@@ -103,6 +108,7 @@ test('pingContentGap verifies key and posts content-gap URLs', async () => {
 		env: { URL_REVIEW_INDEXNOW_CONTENT_GAP: '1' },
 		enabled: true,
 		fetch: fetchFn,
+		assertPublic: publicOk,
 		origin: ORIGIN,
 		key: KEY,
 		report: GAP_REPORT,

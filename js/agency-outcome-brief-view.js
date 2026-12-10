@@ -1,10 +1,11 @@
-// Agency outcome brief — section/chip view filters + URL permalink (#5059).
+// Agency outcome brief — section/chip view filters + URL permalink (#5059 / #5068).
 (function () {
 	'use strict';
 
 	const SECTION_KEYS = ['gsc', 'gap', 'passive', 'fixes'];
 	const CHIP_KEYS = ['proof', 'probe', 'demote'];
 	const COPY_LINK_LABEL = 'Copy link with view';
+	const PRINT_STYLE_ID = 'agency-brief-print-polish';
 
 	function listPresent(keys, attr) {
 		const out = [];
@@ -58,13 +59,64 @@
 		const params = new URLSearchParams();
 		const secOn = state.secPresent.filter((key) => state.sections[key] !== false);
 		const chipOn = state.chipPresent.filter((key) => state.chips[key] !== false);
-		if (secOn.length && secOn.length < state.secPresent.length) {
+		if (state.secPresent.length && secOn.length < state.secPresent.length) {
 			params.set('sections', secOn.join(','));
 		}
-		if (chipOn.length && chipOn.length < state.chipPresent.length) {
+		if (state.chipPresent.length && chipOn.length < state.chipPresent.length) {
 			params.set('chips', chipOn.join(','));
 		}
 		return params;
+	}
+
+	function isEmptyFilterState(state) {
+		const sectionsOff =
+			state.secPresent.length > 0 && state.secPresent.every((key) => state.sections[key] === false);
+		const chipsOff =
+			state.chipPresent.length > 0 && state.chipPresent.every((key) => state.chips[key] === false);
+		return sectionsOff && (!state.chipPresent.length || chipsOff);
+	}
+
+	function resetState(state) {
+		state.secPresent.forEach((key) => {
+			state.sections[key] = true;
+		});
+		state.chipPresent.forEach((key) => {
+			state.chips[key] = true;
+		});
+	}
+
+	function ensurePrintStyles() {
+		if (document.getElementById(PRINT_STYLE_ID)) return;
+		const style = document.createElement('style');
+		style.id = PRINT_STYLE_ID;
+		style.textContent =
+			'.brief-empty{margin:16px 0;padding:14px 16px;border:1px dashed #c5cad6;border-radius:8px;background:#f8f9fc}.brief-empty p{margin:0 0 10px;color:#445}' +
+			'@media (max-width:480px){.brief-actions{position:sticky;bottom:0;z-index:5;padding-bottom:max(8px,env(safe-area-inset-bottom));background:rgba(255,255,255,.96)}}' +
+			'@media print{.brief-actions{position:static}' +
+			'header,.facts,.lede,.report-chips,.demote-note,.badge-proof{break-inside:avoid-page;page-break-inside:avoid}' +
+			'.blk,.fix-snippet,.fix-diff-list{break-inside:avoid-page;page-break-inside:avoid}.fix-diff{overflow:visible!important;max-height:none!important}' +
+			'.fix-diff-list .fix-snippet:last-child{break-inside:auto;page-break-inside:auto}}';
+		document.head.appendChild(style);
+	}
+
+	function ensureEmptyPanel() {
+		let panel = document.getElementById('agency-brief-empty');
+		if (panel) return panel;
+		panel = document.createElement('div');
+		panel.id = 'agency-brief-empty';
+		panel.className = 'brief-empty no-print';
+		panel.hidden = true;
+		panel.innerHTML =
+			'<p>No sections match the current view filters.</p><button type="button" id="agency-brief-reset">Reset filters</button>';
+		const anchor = document.getElementById('agency-brief-view') || document.querySelector('.brief-actions');
+		if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(panel, anchor.nextSibling);
+		else document.body.insertBefore(panel, document.body.firstChild);
+		return panel;
+	}
+
+	function updateEmptyState(state) {
+		const panel = ensureEmptyPanel();
+		panel.hidden = !isEmptyFilterState(state);
 	}
 
 	function applyState(state) {
@@ -87,6 +139,7 @@
 			btn.classList.toggle('is-off', !on);
 			btn.setAttribute('aria-pressed', on ? 'true' : 'false');
 		});
+		updateEmptyState(state);
 	}
 
 	function syncUrl(state) {
@@ -206,18 +259,41 @@
 		});
 	}
 
+	function wireReset(state) {
+		const btn = document.getElementById('agency-brief-reset');
+		if (!btn || btn.dataset.wired) return;
+		btn.dataset.wired = '1';
+		btn.addEventListener('click', () => {
+			resetState(state);
+			applyState(state);
+			syncUrl(state);
+			if (window.SiteAnalytics) SiteAnalytics.trackEvent('qa_review_agency_brief', 'URL Review', 'view_reset');
+		});
+	}
+
 	function wire() {
 		const bar = document.getElementById('agency-brief-view');
 		if (!bar) return;
+		ensurePrintStyles();
 		const ta = document.getElementById('agency-client-summary');
 		if (ta && !ta.dataset.fullSummary) ta.dataset.fullSummary = ta.value || '';
 		const state = readState();
 		applyState(state);
+		syncUrl(state);
 		wireToggles(state);
 		wireLinkCopy();
+		wireReset(state);
 	}
 
-	window.AgencyOutcomeBriefView = { wire, filteredSummaryText, readState, applyState };
+	window.AgencyOutcomeBriefView = {
+		wire,
+		filteredSummaryText,
+		readState,
+		applyState,
+		isEmptyFilterState,
+		resetState,
+		serializeState,
+	};
 	if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire);
 	else wire();
 })();

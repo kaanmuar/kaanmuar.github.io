@@ -59,10 +59,10 @@ function serializeBriefViewQuery(state, presentSections, presentChips) {
 	const params = new URLSearchParams();
 	const secOn = secPresent.filter((key) => state.sections[key] !== false);
 	const chipOn = chipPresent.filter((key) => state.chips[key] !== false);
-	if (secOn.length && secOn.length < secPresent.length) {
+	if (secPresent.length && secOn.length < secPresent.length) {
 		params.set('sections', secOn.join(','));
 	}
-	if (chipOn.length && chipOn.length < chipPresent.length) {
+	if (chipPresent.length && chipOn.length < chipPresent.length) {
 		params.set('chips', chipOn.join(','));
 	}
 	return params;

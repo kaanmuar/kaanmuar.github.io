@@ -139,7 +139,7 @@ async function maybeIndexNow(pack, captureOut, options) {
 		out.reason = 'no-key';
 		return out;
 	}
-	const fetchFn = opts.fetch || globalThis.fetch;
+	const fetchFn = opts.fetch || captureBundle.outboundFetch(globalThis.fetch, opts) || globalThis.fetch;
 	const packRow = Object.assign({}, pack, { status: pack.status || 'pending' });
 
 	if (packRow.status === 'approved' && indexnowDesk.enabled({ env, enabled: opts.indexNowDeskEnabled })) {
@@ -152,6 +152,8 @@ async function maybeIndexNow(pack, captureOut, options) {
 			key,
 			urls: captureOut && captureOut.urls,
 			operator: opts.operator || 'verify-loop',
+			assertPublic: opts.assertPublic,
+			normalizeUrl: opts.normalizeUrl,
 		});
 		if (out.desk && out.desk.ok) return out;
 	}
@@ -172,6 +174,7 @@ async function maybeIndexNow(pack, captureOut, options) {
 			key,
 			pages,
 			now: opts.nowMs,
+			assertPublic: opts.assertPublic,
 		});
 	}
 	if (!out.reason && !out.attempted) out.reason = 'not-eligible';
