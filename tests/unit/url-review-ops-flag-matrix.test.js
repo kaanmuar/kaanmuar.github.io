@@ -5,6 +5,8 @@
  * Flags: FIX_DIFF_ENQUEUE × INDEXNOW_CONTENT_GAP × RULESTATS_DEMOTE × FIX_DIFF_VERIFY.
  */
 
+const fs = require('node:fs');
+const path = require('node:path');
 const test = require('node:test');
 const assert = require('node:assert/strict');
 
@@ -34,6 +36,15 @@ test('ENV_KEY constants stay pinned to the four live ops flags', () => {
 	assert.equal(ruleStats.ENV_KEY, 'URL_REVIEW_RULESTATS_DEMOTE');
 	assert.equal(verify.ENV_KEY, 'URL_REVIEW_FIX_DIFF_VERIFY');
 	assert.equal(verify.CONTENT_GAP_ENV_KEY, 'URL_REVIEW_INDEXNOW_CONTENT_GAP');
+});
+
+test('four ops flags are listed in .env.example and url-review-ops-flags.md', () => {
+	const envExample = fs.readFileSync(path.join(__dirname, '../../functions/.env.example'), 'utf8');
+	const opsFlags = fs.readFileSync(path.join(__dirname, '../../functions/url-review-ops-flags.md'), 'utf8');
+	for (const key of FLAGS) {
+		assert.match(envExample, new RegExp('^' + key + '=', 'm'), key + ' missing from .env.example');
+		assert.match(opsFlags, new RegExp('`' + key + '`'), key + ' missing from url-review-ops-flags.md');
+	}
 });
 
 test('2^4 matrix: each flag gates only its own eligible/enabled surface', () => {
