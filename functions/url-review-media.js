@@ -175,16 +175,10 @@ function mergeBrowsedImages(browsed) {
 	return [...seen.values()];
 }
 
-function mediaLaneReady(captureBundle) {
-	return !!(captureBundle && captureBundle.lanes && captureBundle.lanes.media && captureBundle.lanes.media.ready);
-}
+const mediaCaptureEvidence = require('./url-review-media-capture-evidence');
 
 function shotEvidenceSuffix(captureBundle) {
-	if (!mediaLaneReady(captureBundle)) return '';
-	const n = (captureBundle.counts && captureBundle.counts.screenshots) || 0;
-	if (!n) return '';
-	const names = ['desktop.jpg', 'mobile.jpg', 'tablet.jpg'].slice(0, n);
-	return english(say('media-bundle.shots', { list: names.join(', ') }));
+	return mediaCaptureEvidence.mediaEvidenceSuffix(captureBundle);
 }
 
 function imgPages(list) {

@@ -1718,6 +1718,8 @@
         "Im ausgelieferten HTML ist die Breite mindestens {px} px bei: {list}. Das kann seitliches Scrollen erzwingen, bevor Styles es begrenzen.",
       "media-wide.fix":
         "Nutzen Sie responsives CSS (max-width: 100%) oder kleinere intrinsische Breiten bei Bildern, Video und Embeds.",
+      "media-bundle.shot": "{viewport} {width}×{height}",
+      "media-bundle.shotFile": "{name} ({width}×{height})",
       "media-bundle.shots": " Viewport-Screenshots im Erfassungspaket: {list}.",
       "capture-bundle.dom": " DOM-Snapshot im Erfassungspaket ({n} Zeichen).",
       "capture-bundle.privacy": " Netzwerkerfassung im Paket: {har} HAR-Einträge, {cookies} Cookie(s).",

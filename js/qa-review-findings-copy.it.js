@@ -1718,6 +1718,8 @@
         "Nell’HTML così come arriva, la larghezza è almeno {px} px su: {list}. Questo può forzare lo scroll laterale prima che gli stili lo limitino.",
       "media-wide.fix":
         "Usa CSS responsive (max-width: 100%) o larghezze intrinseche più piccole su immagini, video e incorporazioni.",
+      "media-bundle.shot": "{viewport} {width}×{height}",
+      "media-bundle.shotFile": "{name} ({width}×{height})",
       "media-bundle.shots": " Screenshot del viewport nel bundle di acquisizione: {list}.",
       "capture-bundle.dom": " Istantanea DOM nel bundle di acquisizione ({n} caratteri).",
       "capture-bundle.privacy": " Cattura di rete nel bundle: {har} voci HAR, {cookies} cookie.",

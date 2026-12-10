@@ -1718,6 +1718,8 @@
         "En el HTML tal como se entrega, el ancho es de al menos {px} px en: {list}. Eso puede forzar desplazamiento lateral antes de que los estilos lo limiten.",
       "media-wide.fix":
         "Usa CSS adaptable (max-width: 100%) o anchos intrínsecos más pequeños en imágenes, video e incrustaciones.",
+      "media-bundle.shot": "{viewport} {width}×{height}",
+      "media-bundle.shotFile": "{name} ({width}×{height})",
       "media-bundle.shots": " Capturas de pantalla del viewport en el paquete de captura: {list}.",
       "capture-bundle.dom": " Instantánea DOM en el paquete de captura ({n} caracteres).",
       "capture-bundle.privacy": " Captura de red en el paquete: {har} entradas HAR, {cookies} cookie(s).",

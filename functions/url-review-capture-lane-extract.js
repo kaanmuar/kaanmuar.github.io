@@ -9,6 +9,7 @@ const {
 	partPopulated,
 } = require('./url-review-capture-bundle');
 const { english, say } = require('./url-review-findings-en');
+const mediaCaptureEvidence = require('./url-review-media-capture-evidence');
 
 function normLane(lane) {
 	return String(lane == null ? '' : lane)
@@ -72,11 +73,7 @@ function privacyEvidenceSuffix(captureSummary) {
 }
 
 function mediaEvidenceSuffix(captureSummary) {
-	if (!laneReady(captureSummary, 'media')) return '';
-	const n = (captureSummary.counts && captureSummary.counts.screenshots) || 0;
-	if (!n) return '';
-	const names = ['desktop.jpg', 'mobile.jpg', 'tablet.jpg'].slice(0, n);
-	return english(say('media-bundle.shots', { list: names.join(', ') }));
+	return mediaCaptureEvidence.mediaEvidenceSuffix(captureSummary);
 }
 
 function perfEvidenceSuffix(captureSummary) {

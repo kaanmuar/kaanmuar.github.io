@@ -128,8 +128,8 @@ test('findings appends viewport shot labels when capture bundle media lane is re
 	});
 	const row = rows.find((r) => r[3] === 'media-wide');
 	assert.ok(row);
-	assert.match(english(row[5]), /desktop\.jpg/);
-	assert.match(english(row[5]), /mobile\.jpg/);
+	assert.match(english(row[5]), /desktop 640×400/);
+	assert.match(english(row[5]), /mobile 390×844/);
 });
 
 test('findings leaves media-wide evidence unchanged without capture bundle', () => {
