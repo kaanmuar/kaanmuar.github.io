@@ -71,11 +71,20 @@ function privacyEvidenceSuffix(captureSummary) {
 	return english(say('capture-bundle.privacy', { har, cookies }));
 }
 
+function mediaEvidenceSuffix(captureSummary) {
+	if (!laneReady(captureSummary, 'media')) return '';
+	const n = (captureSummary.counts && captureSummary.counts.screenshots) || 0;
+	if (!n) return '';
+	const names = ['desktop.jpg', 'mobile.jpg', 'tablet.jpg'].slice(0, n);
+	return english(say('media-bundle.shots', { list: names.join(', ') }));
+}
+
 /** English suffix for finding evidence when the lane's capture bundle parts are ready. */
 function evidenceSuffix(captureSummary, lane) {
 	const key = normLane(lane);
 	if (key === 'seo' || key === 'geo' || key === 'forms') return domEvidenceSuffix(captureSummary, key);
 	if (key === 'privacy') return privacyEvidenceSuffix(captureSummary);
+	if (key === 'media') return mediaEvidenceSuffix(captureSummary);
 	return '';
 }
 
@@ -106,6 +115,7 @@ module.exports = {
 	evidenceSuffix,
 	domEvidenceSuffix,
 	privacyEvidenceSuffix,
+	mediaEvidenceSuffix,
 	attachBundleNote,
 	bundleAdd,
 };
