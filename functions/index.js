@@ -11960,8 +11960,12 @@ async function jarvisCached(op, days, load) {
 async function jarvisExternal(ops, days) {
 	const env = process.env;
 	const now = Date.now();
+	const settings = await jarvis.readSettings(getFirestore()).catch(() => ({}));
 	const load = {
-		health: () => jarvisCached('health', days, () => jarvis.health(getFirestore(), { days, now })),
+		health: () =>
+			jarvisCached('health', days, () =>
+				jarvis.health(getFirestore(), { days, now, thresholds: (settings || {}).thresholds })
+			),
 		jobs: () => jarvisCached('jobs', 0, async () => ({ ok: true, jobs: await jarvis.jobs(fetch) })),
 		github: () => jarvisCached('github', 0, async () => jarvis.github(fetch, await githubApp.token(), { now })),
 		uptime: () =>
@@ -14494,7 +14498,11 @@ exports.jarvis = functions
 				out = body.gone
 					? await jarvisDevice.forget(getFirestore(), body.device)
 					: { devices: await jarvisDevice.list(getFirestore(), now, body.device) };
-			else if (op === 'health') out = await jarvisCached(op, days, () => jarvis.health(getFirestore(), { days, now }));
+			else if (op === 'health')
+				out = await jarvisCached(op, days, async () => {
+					const settings = await jarvis.readSettings(getFirestore()).catch(() => ({}));
+					return jarvis.health(getFirestore(), { days, now, thresholds: (settings || {}).thresholds });
+				});
 			else if (op === 'jobs')
 				out = await jarvisCached(op, 0, async () => ({ ok: true, jobs: await jarvis.jobs(fetch) }));
 			else if (op === 'github')

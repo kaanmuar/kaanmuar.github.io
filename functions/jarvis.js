@@ -126,7 +126,7 @@ async function opsRuns(db, state, now) {
 
 // Failures, alerts, notices, rivals and captures come from the day rollups through a held state (#2101); re-runs
 // and coupons change state and are read live.
-async function health(db, { days, now }) {
+async function health(db, { days, now, thresholds }) {
 	const from = now - rangeDays(days) * DAY;
 	const since = new Date(from).toISOString();
 	const read = async (name, field) => {
@@ -137,11 +137,13 @@ async function health(db, { days, now }) {
 		}
 	};
 	const state = await dayRows.loadState(db, 'health');
-	const [runs, logged, reruns, coupons] = await Promise.all([
+	const verifyTriage = require('./url-review-fix-diff-verify-triage');
+	const [runs, logged, reruns, coupons, siteEvents] = await Promise.all([
 		opsRuns(db, state, now).catch(() => []),
 		dayRows.rows(db, ['failures', 'alerts', 'notices', 'rivals', 'captures'], { from, now, state }).catch(() => ({})),
 		read('url_review_reruns', 'at'),
 		read('url_review_coupons', 'createdAt'),
+		read('site_events', 'createdAt'),
 	]);
 	await dayRows.saveState(db, 'health', state);
 	const { failures = [], alerts = [], notices = [], rivals = [], captures = [] } = logged;
@@ -160,6 +162,9 @@ async function health(db, { days, now }) {
 	notices.forEach((row) => count(noticeStatus, row.unlistedAt ? 'unlisted' : row.status));
 	captures.forEach((row) => count(captureKinds, row.kind));
 	const couponUses = coupons.reduce((sum, row) => sum + (Number(row.uses) || 0), 0);
+	const verifyEvents = siteEvents.filter((row) => verifyTriage.isVerifySiteEvent(row));
+	const verifyTh = core.thresholds(thresholds).verifyIndexNowAlert;
+	const verifyIndexNow = verifyTriage.fromSiteEvents(verifyEvents, { threshold: verifyTh });
 	return {
 		jobs: runs
 			.map((row) => ({
@@ -212,6 +217,7 @@ async function health(db, { days, now }) {
 		rivals: { total: rivals.length },
 		coupons: { total: coupons.length, uses: couponUses },
 		captures: { total: captures.length, kinds: top(captureKinds) },
+		verifyIndexNow: Object.assign({ events: verifyEvents.length }, verifyIndexNow),
 	};
 }
 
