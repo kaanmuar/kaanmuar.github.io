@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-10T16:27:44.277Z",
+ "updatedAt": "2026-12-10T20:28:11.337Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -2466,6 +2466,11 @@
     "views": 1
    }
   },
+  "auto-2026-11-20/45-u-autoairejimenez-com": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-11-21/01-u-kfintech-com": {
    "telegram": {
     "views": 2
@@ -3126,6 +3131,11 @@
     "views": 1
    }
   },
+  "auto-2026-12-05/12-u-friopanama-com": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-06/01-u-globalbank-com-pa": {
    "linkedin": {
     "impressions": 3,
@@ -3212,6 +3222,11 @@
    }
   },
   "auto-2026-12-06/09-u-gitana-lt": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "auto-2026-12-06/10-u-givamblog-com": {
    "telegram": {
     "views": 1
    }
@@ -3495,9 +3510,19 @@
     "impressions": 3
    }
   },
+  "auto-2026-12-09/04-u-inadeh-edu-pa": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-09/09-u-importacionesclimatec-com": {
    "x": {
     "impressions": 1
+   }
+  },
+  "auto-2026-12-09/09-u-inexchange-com": {
+   "telegram": {
+    "views": 1
    }
   },
   "battle-vs-2026-11/01-vs-seo-scorecard": {
@@ -4766,6 +4791,11 @@
     "views": 1
    }
   },
+  "problem-seeds-2026-12/07-seed-09-fix-five": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "promo-social-hub-2026-10/01-one-page-en": {
    "linkedin": {
     "impressions": 7,
@@ -5491,6 +5521,11 @@
    }
   },
   "runs-100/30-rijksmuseum": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "runs-100/31-lonelyplanet": {
    "telegram": {
     "views": 1
    }
@@ -6447,16 +6482,16 @@
  },
  "pages": {
   "Facebook Page": {
-   "asked": 390,
-   "answered": 390,
-   "insights": 390
+   "asked": 402,
+   "answered": 402,
+   "insights": 402
   }
  },
  "channels": {
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2026-12-10T16:27:44.277Z",
+   "at": "2026-12-10T20:28:11.337Z",
    "history": [
     {
      "date": "2026-11-05",
