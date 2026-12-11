@@ -456,7 +456,7 @@ test.describe('pass renewal note', () => {
 			assert.match(mail.subject, /Freelancer/, lang);
 			assert.match(mail.subject, /2026-11-03/, lang);
 			assert.match(mail.text, /\b4\b/, lang);
-			assert.match(mail.text, /https:\/\/carlosandmunoz\.com\/qa-review-account\.html/, lang);
+			assert.match(mail.text, /https:\/\/qalabreview\.com\/qa-review-account\.html/, lang);
 			assert.equal(mail.html, undefined);
 			assert.ok(!/\{\w+\}/.test(mail.text + mail.subject), lang);
 		});

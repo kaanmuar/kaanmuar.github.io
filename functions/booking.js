@@ -5,7 +5,7 @@
    Manager) and Carlos's refresh token, stored by the connect flow in booking_private/google. Nothing here reads
    Firestore except callsSource; the HTTP function in index.js does the rest. */
 
-const SITE = 'https://carlosandmunoz.com';
+const SITE = 'https://qalabreview.com';
 const LANGS = ['en', 'es', 'pt', 'de', 'fr', 'it'];
 const TZ = 'America/Bogota';
 // Bogota keeps UTC-5 all year, so local time is a fixed shift.

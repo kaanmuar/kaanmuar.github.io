@@ -329,7 +329,7 @@ test('a closed inbox that only points at a contact form is auto, not wrong_perso
 
 test('Gemini answer-draft JSON is parsed for the decide page (#3670)', () => {
 	const parsed = replies.parseAnswerDraft(
-		'{"lang":"es","summary":"Wants a price","draft":"Hola, gracias por escribir. Podemos agendar 15 minutos aquí: https://carlosandmunoz.com/book.html.\\n\\nCarlos Munoz\\ncarlosandmunoz.com","english":"Hi, thanks for writing."}'
+		'{"lang":"es","summary":"Wants a price","draft":"Hola, gracias por escribir. Podemos agendar 15 minutos aquí: https://qalabreview.com/book.html.\\n\\nCarlos Munoz\\ncarlosandmunoz.com","english":"Hi, thanks for writing."}'
 	);
 	assert.equal(parsed.lang, 'es');
 	assert.match(parsed.draft, /book\.html/);

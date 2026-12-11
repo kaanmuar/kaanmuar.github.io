@@ -7,7 +7,7 @@
    Firebase deploys functions/ alone, so this mirrors scripts/brand-kit/faces.js and faceOf in scripts/face-route.js;
    tests/unit/mail-face.test.js fails when the copies differ. */
 
-const SITE = 'https://carlosandmunoz.com';
+const SITE = 'https://qalabreview.com';
 const DEFAULT = 'en';
 
 const FACES = {

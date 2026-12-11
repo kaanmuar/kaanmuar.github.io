@@ -18,6 +18,16 @@
 // #4142 (in flight): lenient HTTP parser retry for bad CSP header line feeds — no visitor-facing deck line until live.
 const CHANGES = [
 	{
+		date: '2026-12-11',
+		items: [
+			{
+				face: 'live',
+				t: 'Home on qalabreview.com',
+				d: 'QA-lab URL Review now lives at its own product site. Old review links on the personal site send you there, so the tool reads as a product—not a page on a CV.',
+			},
+		],
+	},
+	{
 		date: '2026-12-10',
 		items: [
 			{

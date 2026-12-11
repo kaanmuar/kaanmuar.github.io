@@ -10,7 +10,7 @@ const booking = require('./booking');
 const { FUSION, TEXT } = fusion;
 
 const LANGS = ['en', 'es', 'pt', 'de', 'fr', 'it'];
-const SITE = 'https://carlosandmunoz.com';
+const SITE = 'https://qalabreview.com';
 const PAGE_FOR = {
 	en: 'qa-review.html',
 	es: 'qa-review-es.html',

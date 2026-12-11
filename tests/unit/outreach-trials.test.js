@@ -41,7 +41,7 @@ test.describe('outreach trials', () => {
 			seq([0, 1, 2, 3, 4, 5])
 		);
 		assert.equal(made.code, 'TRY-ABCDEF');
-		assert.equal(made.url, 'https://carlosandmunoz.com/qa-review-es.html?trial=TRY-ABCDEF');
+		assert.equal(made.url, 'https://qalabreview.com/qa-review-es.html?trial=TRY-ABCDEF');
 		const c = doc(db, 'url_review_coupons/TRY-ABCDEF');
 		assert.deepEqual(
 			[c.trial, c.percent, c.maxUses, c.perEmail, c.uses, c.purposes, c.person, c.locked],
@@ -54,7 +54,7 @@ test.describe('outreach trials', () => {
 			'a trial code takes nothing off at checkout'
 		);
 		const en = await trials.mintTrial(db, { kind: 'company', domain: 'https://www.Acme.com/about', lang: 'xx' }, now);
-		assert.match(en.url, /^https:\/\/carlosandmunoz\.com\/qa-review\.html\?trial=TRY-[A-Z0-9]{6}$/);
+		assert.match(en.url, /^https:\/\/qalabreview\.com\/qa-review\.html\?trial=TRY-[A-Z0-9]{6}$/);
 		assert.deepEqual(
 			[doc(db, 'url_review_coupons/' + en.code).person, doc(db, 'url_review_coupons/' + en.code).locked],
 			['web:acme.com', true]
@@ -381,7 +381,7 @@ test.describe('outreach trials', () => {
 		assert.match(notes[0].note.subject, /40 %/);
 		assert.match(
 			notes[0].note.text,
-			/AFTER-BBBBBB[\s\S]*pass Freelancer[\s\S]*https:\/\/carlosandmunoz\.com\/qa-review-pay-fr\.html\?purpose=pass&plan=freelancer&coupon=AFTER-BBBBBB/
+			/AFTER-BBBBBB[\s\S]*pass Freelancer[\s\S]*https:\/\/qalabreview\.com\/qa-review-pay-fr\.html\?purpose=pass&plan=freelancer&coupon=AFTER-BBBBBB/
 		);
 		const p = doc(db, 'outreach_people/instagram:stu');
 		assert.equal(p.stage, 'discount_sent');
@@ -453,11 +453,11 @@ test.describe('outreach trials', () => {
 	test("the follow-up link opens the trial's pass on the pay page in the person's language with the code filled in", () => {
 		assert.equal(
 			trials.passPayUrl('en', 'AFTER-AAAAAA'),
-			'https://carlosandmunoz.com/qa-review-pay.html?purpose=pass&plan=freelancer&coupon=AFTER-AAAAAA'
+			'https://qalabreview.com/qa-review-pay.html?purpose=pass&plan=freelancer&coupon=AFTER-AAAAAA'
 		);
 		assert.equal(
 			trials.passPayUrl('de', 'AFTER-AAAAAA'),
-			'https://carlosandmunoz.com/qa-review-pay-de.html?purpose=pass&plan=freelancer&coupon=AFTER-AAAAAA'
+			'https://qalabreview.com/qa-review-pay-de.html?purpose=pass&plan=freelancer&coupon=AFTER-AAAAAA'
 		);
 		assert.match(trials.passPayUrl('xx', 'AFTER-AAAAAA'), /\/qa-review-pay\.html\?/);
 	});

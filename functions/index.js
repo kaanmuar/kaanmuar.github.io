@@ -6819,9 +6819,18 @@ const reviewVisits = require('./url-review-visits');
 const reviewPhrase = require('./url-review-phrase');
 const reviewOAuth = require('./url-review-oauth');
 const reviewGscOauth = require('./url-review-gsc-oauth');
-// Each OAuth provider registers exactly this address as its redirect URI.
-const REVIEW_OAUTH_PAGE = 'https://carlosandmunoz.com/qa-review.html';
+// Product home (#5148). Providers must also keep the legacy carlosandmunoz URI registered during cutover.
+const REVIEW_OAUTH_PAGE = 'https://qalabreview.com/qa-review.html';
+const REVIEW_OAUTH_LEGACY_PAGE = 'https://carlosandmunoz.com/qa-review.html';
 const REVIEW_AGENCY_BRIEF_PAGE = 'https://carlosandmunoz.com/agency-outcome-brief.html';
+
+function oauthRedirectPage(req) {
+	const origin = reviewOrigin(req);
+	if (origin === 'https://carlosandmunoz.com' || origin === 'https://www.carlosandmunoz.com') {
+		return REVIEW_OAUTH_LEGACY_PAGE;
+	}
+	return origin.replace(/\/$/, '') + '/qa-review.html';
+}
 
 // TTL deletes an account 12 months after its last sign-in; a manual delete counts too.
 exports.dropReviewAuthUser = functions.firestore
@@ -6944,7 +6953,7 @@ async function reviewSignIn(req, res, pathName) {
 			ip: req.ip,
 			enabled,
 			env: process.env,
-			redirectUri: REVIEW_OAUTH_PAGE,
+			redirectUri: oauthRedirectPage(req),
 		});
 		if (result.ok) res.status(200).json({ ok: true, url: result.url });
 		else res.status(result.status).json({ error: result.error });

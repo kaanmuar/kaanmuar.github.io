@@ -6,6 +6,8 @@
  * or the Functions emulator.
  */
 const PROD = [
+	'https://qalabreview.com',
+	'https://www.qalabreview.com',
 	'https://carlosandmunoz.com',
 	'https://www.carlosandmunoz.com',
 	'http://127.0.0.1:8765',
@@ -28,7 +30,7 @@ function set(env) {
 function pick(req, env) {
 	const origin = String((req && req.get && req.get('origin')) || '');
 	const allowed = set(env);
-	return allowed.has(origin) ? origin : 'https://carlosandmunoz.com';
+	return allowed.has(origin) ? origin : 'https://qalabreview.com';
 }
 
 module.exports = { PROD, list, set, pick };

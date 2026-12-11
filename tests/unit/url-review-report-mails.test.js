@@ -137,7 +137,7 @@ test('a review with neither a score nor findings says nothing came up, without p
 test('the PDF footer and page numbers sit in the page margin, not in a fixed box over the content', () => {
 	const { html } = customerMail.reportPdf(record);
 	assert.doesNotMatch(html, /\.foot\{|class="foot"/);
-	assert.match(html, /@bottom-left\{content:"QA-lab URL Review · carlosandmunoz\.com\/qa-review\.html"/);
+	assert.match(html, /@bottom-left\{content:"QA-lab URL Review · qalabreview\.com\/qa-review\.html"/);
 	assert.match(html, /@bottom-right\{content:"r7Kq2mWx9" "  ·  " counter\(page\) " \/ " counter\(pages\)/);
 	assert.match(customerMail.reportPdf(Object.assign({}, record, { id: 'a"}b' })).html, /content:"ab"/);
 	assert.match(html, /<span class="url">https:\/\/wordpress\.org\/<\/span>/);
@@ -398,7 +398,7 @@ test("a report mail with findings offers the ways to fix them, from the cheapest
 	assert.match(mail.html, /Fixed-price packages from US\$69, paid with PayPal/);
 	assert.match(
 		mail.text,
-		/^See the ways to fix it: https:\/\/carlosandmunoz\.com\/qa-review\.html\?report=r7Kq2mWx9&utm_campaign=report-fix/m
+		/^See the ways to fix it: https:\/\/qalabreview\.com\/qa-review\.html\?report=r7Kq2mWx9&utm_campaign=report-fix/m
 	);
 	assert.match(
 		customerMail.reportMail(Object.assign({}, record, { lang: 'es' }), {}).html,

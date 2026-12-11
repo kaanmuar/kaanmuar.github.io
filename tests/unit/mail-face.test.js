@@ -57,13 +57,13 @@ test('en/de/fr/it mail comes from qalaburlreview@, es/pt from qaurlreview@, and 
 });
 
 test("a face links its language's page and its social hub", () => {
-	assert.equal(mailFace.faceOf('pt').page, 'https://carlosandmunoz.com/qa-review-pt.html');
-	assert.equal(mailFace.faceOf('es').hubUrl, 'https://carlosandmunoz.com/qa-review-social-es.html');
-	assert.equal(mailFace.faceOf('de').page, 'https://carlosandmunoz.com/qa-review-de.html');
-	assert.equal(mailFace.faceOf('en').page, 'https://carlosandmunoz.com/qa-review.html');
+	assert.equal(mailFace.faceOf('pt').page, 'https://qalabreview.com/qa-review-pt.html');
+	assert.equal(mailFace.faceOf('es').hubUrl, 'https://qalabreview.com/qa-review-social-es.html');
+	assert.equal(mailFace.faceOf('de').page, 'https://qalabreview.com/qa-review-de.html');
+	assert.equal(mailFace.faceOf('en').page, 'https://qalabreview.com/qa-review.html');
 	assert.equal(
 		mailFace.faceOf('ja').page,
-		'https://carlosandmunoz.com/qa-review.html',
+		'https://qalabreview.com/qa-review.html',
 		'a language with no page gets English, as its mail does'
 	);
 	for (const id of Object.keys(FACES))
@@ -80,7 +80,7 @@ const links = {
 	claim: 'https://fn/owner?t=x&do=claim',
 	unlist: 'https://fn/owner?t=x&do=unlist',
 	stop: 'https://fn/owner?t=x&do=stop',
-	live: 'https://carlosandmunoz.com/qa-review.html?live=u-acme-co',
+	live: 'https://qalabreview.com/qa-review.html?live=u-acme-co',
 };
 const notice = (lang) => ({
 	email: 'hola@acme.co',

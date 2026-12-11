@@ -173,7 +173,7 @@ function channelDescription() {
 	return (
 		'The newest QA-lab URL reviews of public sites, every day. Open the live reports: ' +
 		app +
-		'\n\nReview your own site: carlosandmunoz.com/qa-review.html\nFollow QA-lab on other networks: carlosandmunoz.com/qalaburlreview.html'
+		'\n\nReview your own site: qalabreview.com/qa-review.html\nFollow QA-lab on other networks: carlosandmunoz.com/qalaburlreview.html'
 	);
 }
 

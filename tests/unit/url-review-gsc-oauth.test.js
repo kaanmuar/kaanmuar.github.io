@@ -8,11 +8,11 @@ const gscCrypto = require('../../functions/url-review-gsc-token-crypto');
 
 const DESKTOP = 'a'.repeat(64);
 const EMAIL = 'owner@example.com';
-const PAGE = 'https://carlosandmunoz.com/qa-review.html';
+const PAGE = 'https://qalabreview.com/qa-review.html';
 const ENV = {
 	REVIEW_GSC_OAUTH_CLIENT_ID: 'gsc-client',
 	REVIEW_GSC_OAUTH_CLIENT_SECRET: 'gsc-secret',
-	REVIEW_GSC_OAUTH_REDIRECT_ORIGINS: 'https://carlosandmunoz.com,http://127.0.0.1:8765',
+	REVIEW_GSC_OAUTH_REDIRECT_ORIGINS: 'https://qalabreview.com,https://carlosandmunoz.com,http://127.0.0.1:8765',
 	REVIEW_GSC_TOKEN_ENCRYPTION_KEY: gscCrypto.generateDevKey(),
 };
 const ENV_NO_ENCRYPTION_KEY = {

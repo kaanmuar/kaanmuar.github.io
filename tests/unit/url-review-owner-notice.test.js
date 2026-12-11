@@ -373,7 +373,7 @@ test('the notice email carries the health score, both buttons, the source and th
 		claim: 'https://fn/owner?t=x&do=claim',
 		unlist: 'https://fn/owner?t=x&do=unlist',
 		stop: 'https://fn/owner?t=x&do=stop',
-		live: 'https://carlosandmunoz.com/qa-review-es.html?live=u-acme-co',
+		live: 'https://qalabreview.com/qa-review-es.html?live=u-acme-co',
 	};
 	for (const lang of notice.LANGS) {
 		const mail = ownerMail.noticeMail(Object.assign({}, row, { lang }), card, links, SCORE);
@@ -466,7 +466,7 @@ test('a notice sent where the owner asked says so, in every language, instead of
 		claim: 'https://fn/owner?t=x&do=claim',
 		unlist: 'https://fn/owner?t=x&do=unlist',
 		stop: 'https://fn/owner?t=x&do=stop',
-		live: 'https://carlosandmunoz.com/qa-review.html?live=u-acme-co',
+		live: 'https://qalabreview.com/qa-review.html?live=u-acme-co',
 	};
 	for (const lang of notice.LANGS) {
 		const mail = ownerMail.noticeMail(Object.assign({}, row, { lang }), card, links, SCORE);

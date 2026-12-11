@@ -328,7 +328,7 @@ const OAUTH_ENV = {
 	REVIEW_OAUTH_TWITCH_SECRET: 't-secret',
 };
 const OAUTH_OPEN = 'email,linkedin,gitlab,discord,twitch,slack';
-const PAGE = 'https://carlosandmunoz.com/qa-review.html';
+const PAGE = 'https://qalabreview.com/qa-review.html';
 
 function providerFetch(user, calls) {
 	return async (url, options) => {
@@ -567,7 +567,7 @@ test('the sign-in email link returns to the page that asked for it', () => {
 	assert.match(customerMail.signInMail('es', sign).text, /\/qa-review-es\.html\?signin=abc/);
 	assert.match(
 		customerMail.signInMail('en', sign, 'https://evil.example/qa-review-account.html').text,
-		/carlosandmunoz\.com\/qa-review\.html\?signin=abc/
+		/qalabreview\.com\/qa-review\.html\?signin=abc/
 	);
 });
 
@@ -614,7 +614,7 @@ test('analytics never receives the sign-in link, OAuth return, or saved report i
 	const vm = require('node:vm');
 	const calls = [];
 	const href =
-		'https://carlosandmunoz.com/qa-review.html?signin=abc&key=secret&state=s1&code=c1&scope=email&iss=x&error=e&error_description=d&error_uri=u&report=r1&utm_source=x';
+		'https://qalabreview.com/qa-review.html?signin=abc&key=secret&state=s1&code=c1&scope=email&iss=x&error=e&error_description=d&error_uri=u&report=r1&utm_source=x';
 	const win = {
 		location: new URL(href),
 		localStorage: { getItem: () => 'allow', setItem() {} },
@@ -647,5 +647,5 @@ test('analytics never receives the sign-in link, OAuth return, or saved report i
 		}
 	);
 	const config = calls.find((args) => args[0] === 'config');
-	assert.equal(config[2].page_location, 'https://carlosandmunoz.com/qa-review.html?utm_source=x');
+	assert.equal(config[2].page_location, 'https://qalabreview.com/qa-review.html?utm_source=x');
 });

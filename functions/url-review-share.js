@@ -105,7 +105,7 @@ function sharePath(baseUrl, reportId, token) {
 }
 
 function sharePagePath(pageBase, reportId, token) {
-	const root = String(pageBase || 'https://carlosandmunoz.com/qa-review.html').split('?')[0];
+	const root = String(pageBase || 'https://qalabreview.com/qa-review.html').split('?')[0];
 	const id = cleanId(reportId);
 	if (!root || !id || !token) return '';
 	return root + '?share=' + encodeURIComponent(id) + '&token=' + encodeURIComponent(token);
