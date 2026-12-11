@@ -53,8 +53,8 @@ const FIRST_COMMENT_NETS = new Set(['linkedin', 'instagram', 'facebook']);
 const DROP_URL = {
 	en: "Drop a public URL in the comments and I'll run a QA-lab sweep on the top ones.",
 	es: 'Deja una URL pública en los comentarios y haré un barrido QA-lab de las primeras.',
-	pt: 'Deixe uma URL pública nos comentários e eu faço um varredura QA-lab nas primeiras.',
-	de: 'Schreib eine öffentliche URL in die Kommentare — ich prüfe die ersten mit QA-lab.',
+	pt: 'Deixe uma URL pública nos comentários e eu faço uma varredura QA-lab nas primeiras.',
+	de: 'Schreiben Sie eine öffentliche URL in die Kommentare, ich prüfe die ersten mit QA-lab.',
 	fr: 'Laissez une URL publique en commentaire : je lancerai un balayage QA-lab sur les premières.',
 	it: 'Lascia un URL pubblico nei commenti e farò uno sweep QA-lab sui primi.',
 };

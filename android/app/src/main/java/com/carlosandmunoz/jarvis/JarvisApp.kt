@@ -27,6 +27,11 @@ class JarvisApp : Application() {
     lateinit var auth: Auth
     lateinit var api: Api
 
+    /** One-shot trusted shortcut action (#4527); only [TrustedOpenActivity] may set it. */
+    @Volatile private var trustedAction: String? = null
+    fun offerTrustedAction(action: String) { trustedAction = action }
+    fun takeTrustedAction(): String? = trustedAction.also { trustedAction = null }
+
     /** This install, so the server keeps one row per device in Settings › Devices. */
     val installId: String by lazy { vault.get("install.id") ?: java.util.UUID.randomUUID().toString().also { vault.put("install.id", it) } }
 

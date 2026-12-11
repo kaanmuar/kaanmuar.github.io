@@ -96,13 +96,13 @@ fun Masonry(columns: Int, modifier: Modifier = Modifier, content: @Composable ()
 
 /** Keeps a centred screen off the fold: the upper half in tabletop, the right half when half open like a book. */
 @Composable
-fun OffTheFold(content: @Composable BoxScope.() -> Unit) {
+fun OffTheFold(modifier: Modifier = Modifier, content: @Composable BoxScope.() -> Unit) {
     val f = LocalForm.current
     val h = f.hinge
     when {
-        h != null && f.tabletop -> Box(Modifier.fillMaxWidth().height(h.top.dp), contentAlignment = Alignment.Center, content = content)
-        h != null && f.posture == Posture.Book -> Box(Modifier.fillMaxSize().padding(start = h.right.dp), contentAlignment = Alignment.Center, content = content)
-        else -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center, content = content)
+        h != null && f.tabletop -> Box(modifier.fillMaxWidth().height(h.top.dp), contentAlignment = Alignment.Center, content = content)
+        h != null && f.posture == Posture.Book -> Box(modifier.fillMaxSize().padding(start = h.right.dp), contentAlignment = Alignment.Center, content = content)
+        else -> Box(modifier.fillMaxSize(), contentAlignment = Alignment.Center, content = content)
     }
 }
 

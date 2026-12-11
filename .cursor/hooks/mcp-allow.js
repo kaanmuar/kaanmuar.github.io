@@ -8,7 +8,17 @@
 const fs = require('node:fs');
 
 /** Servers declared in `.cursor/mcp.json` (plus common aliases). */
-const ALLOW = new Set(['cloudflare', 'user-cloudflare']);
+const ALLOW = new Set([
+	'cloudflare',
+	'user-cloudflare',
+	// Official Hub MCP (#4844): Cursor may prefix with user- / hf- / huggingface_
+	'huggingface',
+	'user-huggingface',
+	'hf',
+	'user-hf',
+	'hf-mcp-server',
+	'user-hf-mcp-server',
+]);
 
 function reply(obj) {
 	process.stdout.write(JSON.stringify(obj));
@@ -42,8 +52,8 @@ function main() {
 
 	reply({
 		permission: 'deny',
-		user_message: `MCP server "${server}" is not on the project allowlist (cloudflare only).`,
-		agent_message: `Denied MCP ${server}/${tool}: add it to .cursor/mcp.json and .cursor/hooks/mcp-allow.js ALLOW if intentional (#3552).`,
+		user_message: `MCP server "${server}" is not on the project allowlist (cloudflare, huggingface).`,
+		agent_message: `Denied MCP ${server}/${tool}: add it to .cursor/mcp.json and .cursor/hooks/mcp-allow.js ALLOW if intentional (#3552 / #4844).`,
 	});
 }
 

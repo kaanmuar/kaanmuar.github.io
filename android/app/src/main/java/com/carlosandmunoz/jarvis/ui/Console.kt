@@ -34,6 +34,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.layout.layoutId
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalUriHandler
@@ -98,10 +104,17 @@ object Console {
 }
 
 @Composable
-private fun Pill(label: String, on: Boolean, color: Color = J.cyan, click: () -> Unit) {
+private fun Pill(label: String, on: Boolean, color: Color = J.cyan, tag: String = label, click: () -> Unit) {
     Text(label, fontFamily = Mono, fontSize = 12.sp, color = if (on) J.bg else color, fontWeight = if (on) FontWeight.SemiBold else FontWeight.Normal,
-        modifier = Modifier.heightIn(min = 36.dp).clip(RoundedCornerShape(18.dp)).background(if (on) J.cyan else Color.Transparent)
-            .border(1.dp, if (on) J.cyan else J.line, RoundedCornerShape(18.dp)).clickable(onClick = click).padding(horizontal = 12.dp, vertical = 9.dp))
+        modifier = Modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(18.dp)).background(if (on) J.cyan else Color.Transparent)
+            .border(1.dp, if (on) J.cyan else J.line, RoundedCornerShape(18.dp))
+            .semantics {
+                role = Role.Tab
+                selected = on
+                contentDescription = if (on) "$label, selected" else label
+                testTag = "console_$tag"
+            }
+            .clickable(onClick = click).padding(horizontal = 12.dp, vertical = 9.dp))
 }
 
 /** Polls the log op every 5 s while it is on screen and the app is in front; Pause holds the lines it shows. */
@@ -139,9 +152,9 @@ fun ConsoleScreen(s: UiState, vm: JarvisViewModel) {
                 Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
                     Console.LEVELS.forEachIndexed { i, l -> Pill(l + if (i < Console.LEVELS.lastIndex) "+" else "", level == l, Console.levelColor(l)) { level = l } }
                     Spacer(Modifier.width(4.dp))
-                    Pill(if (paused) "Resume" else "Pause", paused, J.amber) { if (paused) { paused = false; held = null } else { held = s.log; paused = true } }
+                    Pill(if (paused) "Resume" else "Pause", paused, J.amber, tag = if (paused) "resume" else "pause") { if (paused) { paused = false; held = null } else { held = s.log; paused = true } }
                 }
-                OutlinedTextField(q, { q = it }, label = { Text("Search the log") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(q, { q = it }, label = { Text("Search the log") }, singleLine = true, modifier = Modifier.fillMaxWidth().semantics { testTag = "console_search" })
                 LazyColumn(Modifier.fillMaxWidth().height(tall.dp).clip(RoundedCornerShape(10.dp)).background(Color(0xFF01070C)).border(1.dp, J.line, RoundedCornerShape(10.dp)), state = list) {
                     if (shown.isEmpty()) item {
                         Text(when { s.logError != null && s.log.isEmpty() -> "The log did not load: " + s.logError; s.log.isEmpty() -> "Reading the log…"; else -> "No line matches these filters." },

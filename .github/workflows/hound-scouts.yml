@@ -1,0 +1,139 @@
+# .github/workflows/hound-scouts.yml
+# Inverse-funnel hound pack (#4581): specialized scouts hunt global intent (sell more / get seen / GEO /
+# deliverability / a11y / perf / agency CI), score intent heat, draft problem-first replies, queue LinkedIn
+# boolean searches for the Mac agent. Human gate: nothing is posted, emailed, or connected automatically.
+# Memory (seen.json) lives on the hound-scouts-data branch (#3891 pattern).
+
+name: Hound scouts
+
+on:
+  schedule:
+    # Every 6 hours at :17 UTC
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'Report date (YYYY-MM-DD); empty = today UTC'
+        required: false
+      hounds:
+        description: 'Comma-separated hound ids (empty = all)'
+        required: false
+      skip_drafts:
+        description: 'Skip Workers AI reply drafts'
+        type: boolean
+        default: false
+
+concurrency:
+  group: hound-scouts
+  cancel-in-progress: false
+
+jobs:
+  scout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+      - name: Restore the scout's memory
+        run: |
+          set -euo pipefail
+          if git fetch -q --depth=1 origin hound-scouts-data; then
+            git show FETCH_HEAD:seen.json > scripts/hound-scouts/seen.json
+            mkdir -p scripts/scout-learn
+            git show FETCH_HEAD:hound.json > scripts/scout-learn/hound.json 2>/dev/null || true
+          else
+            echo "No memory branch yet; every candidate counts as new."
+          fi
+      - name: Firestore credentials for scout-learn
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          set -euo pipefail
+          if [ -n "${FIREBASE_SERVICE_ACCOUNT:-}" ]; then
+            printf '%s' "$FIREBASE_SERVICE_ACCOUNT" >"$RUNNER_TEMP/firebase-sa.json"
+            echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/firebase-sa.json" >>"$GITHUB_ENV"
+          else
+            echo "::warning::FIREBASE_SERVICE_ACCOUNT missing; hound learn relies on hound-scouts-data only."
+          fi
+      - name: Run the hound pack
+        id: scout
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREFLIGHT_TOKEN: ${{ secrets.PREFLIGHT_TOKEN }}
+          PREFLIGHT_URL: ${{ secrets.PREFLIGHT_URL }}
+          REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
+          REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
+          REDDIT_REFRESH_TOKEN: ${{ secrets.REDDIT_REFRESH_TOKEN }}
+          INPUT_DATE: ${{ inputs.date }}
+          INPUT_HOUNDS: ${{ inputs.hounds }}
+          SKIP_DRAFTS: ${{ inputs.skip_drafts }}
+        run: |
+          set -euo pipefail
+          DATE="${INPUT_DATE:-$(date -u +%F)}"
+          echo "date=$DATE" >> "$GITHUB_OUTPUT"
+          flags=(run --date "$DATE" --limit 30)
+          if [ "${SKIP_DRAFTS}" = "true" ]; then flags+=(--skip-drafts); fi
+          if [ -n "${INPUT_HOUNDS:-}" ]; then flags+=(--hounds "$INPUT_HOUNDS"); fi
+          node scripts/hound-scouts.js "${flags[@]}"
+      - name: Persist scout memory
+        if: always()
+        run: |
+          set -euo pipefail
+          if [ ! -f scripts/hound-scouts/seen.json ] && [ ! -f scripts/scout-learn/hound.json ]; then exit 0; fi
+          work=$(mktemp -d)
+          [ -f scripts/hound-scouts/seen.json ] && cp scripts/hound-scouts/seen.json "$work/seen.json"
+          [ -f scripts/scout-learn/hound.json ] && cp scripts/scout-learn/hound.json "$work/hound.json"
+          git -C "$work" init -q
+          git -C "$work" checkout -q -b hound-scouts-data
+          git -C "$work" config user.name "github-actions[bot]"
+          git -C "$work" config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          [ -f "$work/seen.json" ] && git -C "$work" add seen.json
+          [ -f "$work/hound.json" ] && git -C "$work" add hound.json
+          git -C "$work" commit -q -m "hound-scouts memory $(date -u +%F)" || exit 0
+          git -C "$work" push -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:hound-scouts-data --force
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Open a draft PR
+        if: steps.scout.outputs.findings == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DATE: ${{ steps.scout.outputs.date }}
+          QUEUED: ${{ steps.scout.outputs.queued }}
+          HITS: ${{ steps.scout.outputs.hits }}
+        run: |
+          set -euo pipefail
+          branch="hound-scouts/$DATE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git switch -q -C "$branch"
+          git add -f "scripts/hound-scouts/reports/$DATE.md" assets/social/hound-queue.json
+          if git diff --cached --quiet; then
+            echo "Nothing new to report."
+            exit 0
+          fi
+          git commit -q -m "Hound scouts $DATE: $QUEUED queued / $HITS hits (#4581)"
+          git push -q -u origin HEAD
+          existing=$(gh pr list --head "$branch" --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            echo "Updated draft PR #$existing"
+            exit 0
+          fi
+          gh pr create --draft --title "Hound scouts $DATE ($QUEUED queued)" --body "$(cat <<EOF
+          ## Summary
+          - Inverse-funnel hound pack (#4581) queued **$QUEUED** intent leads from **$HITS** raw hits.
+          - Human gate only: review \`scripts/hound-scouts/reports/$DATE.md\` and \`assets/social/hound-queue.json\`.
+          - Nothing is posted, emailed, or LinkedIn-connected automatically.
+
+          ## Test plan
+          - [ ] Skim top heat rows; approve replies / Mac LinkedIn booleans / problem seeds worth shipping
+          - [ ] Dismiss noise; note lexicon gaps for the next hunt
+
+          EOF
+          )"

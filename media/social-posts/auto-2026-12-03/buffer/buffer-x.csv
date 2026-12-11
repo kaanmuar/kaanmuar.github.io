@@ -1,0 +1,64 @@
+Text,Image URL,Tags,Posting Time
+"uns.edu.ar: 44. The gap: the https redirect.
+
+Redirect every http request to https with one permanent 301, then add HSTS.
+
+carlosandmunoz.com/qa-review?live=u-uns-edu-ar&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-uns-edu-ar
+#WebSecurity #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-03/feed/01-u-uns-edu-ar.jpg","","2026-12-04 08:35"
+"ucp.br: 48. The gap: HSTS.
+
+Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
+
+carlosandmunoz.com/qa-review?live=u-ucp-br&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-ucp-br
+#WebSecurity #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-03/feed/02-u-ucp-br.jpg","","2026-12-05 13:25"
+"Scored 67 of 100. The gap: form labels.
+
+Give every input a visible label tied to it with for and id. Screen…
+
+carlosandmunoz.com/qa-review?live=u-espace-medicodentaire-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-espace-medicodentaire-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-03/feed/03-u-espace-medicodentaire-com.jpg","","2026-12-06 11:35"
+"espacioabierto.cl: 57. The gap: HSTS.
+
+Send Strict-Transport-Security with a max-age of at least a year, so browsers never try…
+
+carlosandmunoz.com/qa-review?live=u-espacioabierto-cl&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-espacioabierto-cl","https://carlosandmunoz.com/media/social-posts/auto-2026-12-03/feed/04-u-espacioabierto-cl.jpg","","2026-12-07 09:50"
+"espaciom.com: 38. The gap: HSTS.
+
+Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
+
+carlosandmunoz.com/qa-review?live=u-espaciom-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-espaciom-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-03/feed/05-u-espaciom-com.jpg","","2026-12-08 16:55"
+"especialistadental.com: 55. The gap: alt text.
+
+Describe what each image shows in its alt attribute, and use alt="""" on…
+
+carlosandmunoz.com/qa-review?live=u-especialistadental-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-especialistadental-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-03/feed/06-u-especialistadental-com.jpg","","2026-12-09 16:05"
+"Scored 50 of 100. The gap: broken links.
+
+Check your own links after each release, and fix or redirect…
+
+carlosandmunoz.com/qa-review?live=u-especialistasdentales-com-gt&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-especialistasdentales-com-gt","https://carlosandmunoz.com/media/social-posts/auto-2026-12-03/feed/07-u-especialistasdentales-com-gt.jpg","","2026-12-10 15:30"
+"esppra.co.sz: 43. The gap: button names.
+
+Give every button text or an aria-label, so a screen reader can announce it.
+
+carlosandmunoz.com/qa-review?live=u-esppra-co-sz&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-esppra-co-sz
+#Accessibility #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-03/feed/08-u-esppra-co-sz.jpg","","2026-12-11 11:15"
+"esprit.com.co: 62. The gap: alt text.
+
+Describe what each image shows in its alt attribute, and use alt="""" on purely decorative ones.
+
+carlosandmunoz.com/qa-review?live=u-esprit-com-co&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-esprit-com-co","https://carlosandmunoz.com/media/social-posts/auto-2026-12-03/feed/09-u-esprit-com-co.jpg","","2026-12-12 14:10"
+"essecimpianti.it: 68. The gap: framing.
+
+Send frame-ancestors 'self' in the CSP, or X-Frame-Options: SAMEORIGIN, so other sites…
+
+carlosandmunoz.com/qa-review?live=u-essecimpianti-it&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-essecimpianti-it","https://carlosandmunoz.com/media/social-posts/auto-2026-12-03/feed/10-u-essecimpianti-it.jpg","","2026-12-13 14:25"
+"esselunga.it: 52. The gap: AI crawler access.
+
+Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block…
+
+carlosandmunoz.com/qa-review?live=u-esselunga-it&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-esselunga-it","https://carlosandmunoz.com/media/social-posts/auto-2026-12-03/feed/11-u-esselunga-it.jpg","","2026-12-14 16:10"
+"estelarmiraflores.com: 45. The gap: alt text.
+
+Describe what each image shows in its alt attribute, and use alt="""" on…
+
+carlosandmunoz.com/qa-review?live=u-estelarmiraflores-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-estelarmiraflores-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-03/feed/12-u-estelarmiraflores-com.jpg","","2026-12-15 13:00"

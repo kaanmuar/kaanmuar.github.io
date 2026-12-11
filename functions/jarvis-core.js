@@ -13,6 +13,7 @@
 		{ key: 'studio', name: 'QA Studio', short: 'STU' },
 		{ key: 'lab', name: 'QA Lab', short: 'LAB' },
 		{ key: 'review', name: 'URL Review', short: 'URL' },
+		{ key: 'cyber', name: 'Cyber', short: 'CYB' },
 		{ key: 'hub', name: 'Social hub', short: 'HUB' },
 		{ key: 'business', name: 'Business', short: 'BIZ' },
 		{ key: 'outreach', name: 'Outreach', short: 'OUT' },
@@ -696,6 +697,12 @@
 		},
 		fixWaitDays: { value: 1, label: 'Paid fix requests waiting for work: warn after (days)', min: 0, max: 30 },
 		quotaPct: { value: 80, label: 'Review check quotas (Web Risk, URL Scanner) used: warn at (%)', min: 10, max: 100 },
+		verifyIndexNowAlert: {
+			value: 3,
+			label: 'Fix-diff VERIFY IndexNow throttled/rejected/backoff events in range: alert at',
+			min: 1,
+			max: 10000,
+		},
 	};
 
 	// What Jarvis ranks on Brave when the owner has not set searches in Settings.
@@ -1438,7 +1445,7 @@
 	// URL Review after a failure, fix requests and the newer checks (#3329): the lines the briefing, digest and weekly strategy carry.
 	function reviewOpsLines(ext, th) {
 		const out = [];
-		const add = (level, text, key) => out.push({ level, text, key });
+		const add = (level, text, key, product) => out.push({ level, text, key, product });
 		const n = (x, one, many) => `${x} ${x === 1 ? one : many}`;
 		const r = ext.rescue;
 		if (r && r.ok !== false && r.promises) {
@@ -1515,7 +1522,8 @@
 				add(
 					tf.state === 'down' ? 'warn' : 'info',
 					`The cyber threat feeds job is not stored${tf.at ? ` (last attempt ${String(tf.at).slice(0, 10)}: ${tf.detail})` : ''}, so KEV, DROP, Feodo, GDELT and DB-IP GeoIP context may be stale.`,
-					'review:threatfeeds'
+					'review:threatfeeds',
+					'cyber'
 				);
 			const thr = c.threats;
 			if (thr && ((thr.byLevel && thr.byLevel.critical > 0) || thr.pendingDelist > 0)) {
@@ -1526,7 +1534,8 @@
 				add(
 					'alert',
 					`${n((thr.byLevel && thr.byLevel.critical) || 0, 'critical threat finding', 'critical threat findings')} in the internal ledger${thr.pendingDelist ? ` (${thr.pendingDelist} pending delisting)` : ''}${sample ? `: ${sample}` : ''}.`,
-					'review:threats-critical'
+					'review:threats-critical',
+					'cyber'
 				);
 			}
 			const ex = c.exposure;
@@ -1538,7 +1547,8 @@
 				add(
 					ex.totals.directCritical > 0 ? 'alert' : 'warn',
 					`${n(ex.totals.directCustomers, 'customer has', 'customers have')} a report with a critical, high or watch threat finding (${n(ex.totals.directReports, 'report', 'reports')} in ${ex.windowDays} days)${who ? ': ' + who : ''}.`,
-					'review:exposed'
+					'review:exposed',
+					'cyber'
 				);
 			}
 			(c.sources || [])
@@ -1772,6 +1782,9 @@
 			const held = (health.reruns || {}).held || 0;
 			if (held >= th.heldReruns)
 				add('warn', 'systems', `${plural(held, 're-run is', 're-runs are')} held on the desk.`, 'review:held');
+			const vi = health.verifyIndexNow;
+			if (vi && vi.alert && vi.summary)
+				add(vi.level === 'warn' ? 'warn' : 'alert', 'review', vi.summary, vi.key || 'review:verify-indexnow');
 		}
 		const jobs = ext.jobs;
 		if (jobs && jobs.ok !== false)
@@ -2452,7 +2465,7 @@
 				add(i.level, 'systems', i.text, 'addresses:' + i.key);
 			});
 		}
-		reviewOpsLines(ext, th).forEach((b) => add(b.level, 'review', b.text, b.key));
+		reviewOpsLines(ext, th).forEach((b) => add(b.level, b.product || 'review', b.text, b.key));
 		const waiting = CONNECTIONS.reduce((n, c) => n + ((ext[c.key] || {}).needs || []).length, 0);
 		if (waiting)
 			add(
@@ -2626,7 +2639,7 @@
 			impact: 4,
 			levels: ['warn'],
 			title: 'Refresh the hourly threat feeds so KEV, DROP, Feodo, GDELT and DB-IP stay live',
-			tab: 'review',
+			tab: 'cyber',
 		},
 		{
 			prefix: 'review:threats-critical',
@@ -2634,15 +2647,14 @@
 			levels: ['alert'],
 			title: 'Review critical cyber threats and pending delistings on the Review desk',
 			link: 'https://us-central1-carlosm-interactive-cv.cloudfunctions.net/reviewUrl/desk#threats-block',
-			tab: 'review',
+			tab: 'cyber',
 		},
 		{
 			prefix: 'review:exposed',
 			impact: 4,
 			levels: ['warn', 'alert'],
-			title:
-				'Warn the customers whose reports carry a threat finding, from Jarvis > URL Review > Who might be impacted',
-			tab: 'review',
+			title: 'Warn the customers whose reports carry a threat finding, from Jarvis > Cyber > Who might be impacted',
+			tab: 'cyber',
 		},
 		{
 			prefix: 'review:source:',

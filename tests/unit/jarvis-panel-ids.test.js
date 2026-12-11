@@ -13,57 +13,9 @@ const UI = path.join(ROOT, 'android/app/src/main/java/com/carlosandmunoz/jarvis/
 const NOT_TABS = new Set(['Main.kt', 'BriefSheet.kt']);
 
 // Panels only one side draws, per tab. Each name is the id without its "<tab>-".
-const WEB_ONLY = {
-	overview: ['feed', 'rings', 'mix'],
-	// The app's product tabs show no goals and no GA4 card; the app keeps goals on Overview.
-	inbox: ['goals'],
-	cv: ['goals', 'ga4'],
-	studio: ['goals', 'ga4'],
-	lab: ['goals', 'ga4'],
-	review: ['goals', 'ga4', 'reports'],
-	business: ['paypal', 'social-visits'],
-	marketing: [
-		'camp-seq',
-		'channels',
-		'domain',
-		'email',
-		'funnel',
-		'heat',
-		'links',
-		'mailboxes',
-		'output',
-		'outreach-visits',
-		'response',
-		'results',
-		'revenue',
-		'shares',
-		'social-results',
-		'social-visits',
-		'timeline',
-		'top-posts',
-		'weekly',
-		'youtube',
-	],
-	traffic: ['daily'],
-	systems: ['links', 'ops', 'ready'],
-	github: [
-		'agents-daily',
-		'agents-open',
-		'aging',
-		'ahead',
-		'ci-trend',
-		'deploy-last',
-		'drift',
-		'envs',
-		'oldest',
-		'pr-daily',
-		'subissues',
-		'throughput',
-		'wait',
-		'worktrees',
-		'xp',
-	],
-};
+// #4522: native app now draws every former WEB_ONLY panel (Overview feed/rings/mix, product goals/GA4,
+// mailed reports, Marketing analytics, Business/Traffic/Systems/GitHub secondary panels). Keep empty.
+const WEB_ONLY = {};
 const APP_ONLY = {
 	// "$product-…" ids are drawn on every site product tab (Screens.kt PRODUCTS). The web shows the KPIs above its panels and draws
 	// reviews, our runs and ratings inside review-trend and inbox-trend.
@@ -77,6 +29,8 @@ const APP_ONLY = {
 	systems: ['functions'],
 	github: ['health', 'summary', 'workflows'],
 	hub: ['studio'],
+	// The phone lists the cyber briefing lines in their own panel. The web shows them in the shared Briefing panel.
+	cyber: ['brief'],
 	console: ['log'],
 };
 

@@ -34,6 +34,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
@@ -77,9 +80,9 @@ fun SocialHub(s: UiState, vm: JarvisViewModel) {
             { softUrl = it },
             label = { Text("https://your-site.com") },
             singleLine = true,
-            modifier = Modifier.fillMaxWidth().padding(top = 4.dp)
+            modifier = Modifier.fillMaxWidth().padding(top = 4.dp).semantics { testTag = "hub_soft_url" }
         )
-        ActionButton("Soft preview", false) {
+        ActionButton("Soft preview", false, Modifier.semantics { testTag = "hub_soft_preview" }) {
             val host = softUrl.trim().removePrefix("https://").removePrefix("http://").trimStart('/')
             if (host.isBlank()) return@ActionButton
             runCatching { uri.openUri("https://carlosandmunoz.com/qa-review.html?url=${Uri.encode(host)}&from=hub") }
@@ -88,7 +91,7 @@ fun SocialHub(s: UiState, vm: JarvisViewModel) {
 
     Panel("Share a post", id = "hub-share") {
         Muted("A photo or a video with sound and one caption. Gemini drafts each network's post; you check them, then LinkedIn, X and the Facebook Page (plus TikTok and YouTube for video) get it about 30 minutes later. Sharing from the gallery works too: Post with Jarvis.")
-        ActionButton("Choose a photo or video", false) { pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageAndVideo)) }
+        ActionButton("Choose a photo or video", false, Modifier.semantics { testTag = "hub_share_pick_media" }) { pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageAndVideo)) }
         s.shares.orEmpty().filter { it.str("status") != "draft" }.take(5).forEach { p ->
             val status = p.str("status").orEmpty()
             Row(Modifier.fillMaxWidth().padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -148,15 +151,15 @@ fun SocialHub(s: UiState, vm: JarvisViewModel) {
                 }
             }
         }
-        Muted("Post now runs the Buffer queue (batches a spent daily limit held back) and the Facebook Page queue instead of waiting for tonight. Auto Live Report posts also render a 4-slide carousel and a LinkedIn document PDF (Buffer attaches it when present; Instagram prefers the four stills). The Reddit app run is shown only: the app posts each batch in r/QALabLiveReports on its own daily task. Growth (#3475): keep hashtag caps (IG 5 / LI 6 / X 2); put UTMs in the first comment where the network supports it; refuse a parallel Telegram /scan bot and 7s mute gauge loops; next carousel work is Slide 3 with case id + Playwright + DOM crop.")
-        ActionButton("Post now", "post-now" in s.running) { confirm = true }
+        Muted("Post now runs the Buffer queue (batches a spent daily limit held back) and the Facebook Page queue instead of waiting for tonight. Auto Live Report posts also render a 4-slide carousel and a LinkedIn document PDF on the batch GitHub Release ({slug}.pdf — never Pages /document/ after #4643; Buffer media scout #4681 remedia’s stranded docs every 6h). The Reddit app run is shown only: the app posts each batch in r/QALabLiveReports on its own daily task. Growth (#3475): keep hashtag caps (IG 5 / LI 6 / X 2); put UTMs in the first comment where the network supports it; refuse a parallel Telegram /scan bot and 7s mute gauge loops; next carousel work is Slide 3 with case id + Playwright + DOM crop. Telegram open-social (#3004/#4564): on failed to get HTTP URL content the runner uploads video/cover/photo bytes; ledger-failed posts get one more day past the 12h miss window, then bump the slot or clear the failure and re-run --network telegram --batch <name>.")
+        ActionButton("Post now", "post-now" in s.running, Modifier.semantics { testTag = "hub_post_now" }) { confirm = true }
     }
     if (confirm) AlertDialog(
         onDismissRequest = { confirm = false },
         title = { Text("Run the posting queues now?") },
         text = { Text("Starts the Buffer and Facebook Page workflows on GitHub.") },
-        confirmButton = { TextButton({ vm.postNow(); confirm = false }) { Text("Run", color = J.cyan) } },
-        dismissButton = { TextButton({ confirm = false }) { Text("Cancel", color = J.muted) } },
+        confirmButton = { TextButton({ vm.postNow(); confirm = false }, modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = "Run posting queues now"; testTag = "hub_post_now_confirm" }) { Text("Run", color = J.cyan) } },
+        dismissButton = { TextButton({ confirm = false }, modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = "Cancel"; testTag = "hub_post_now_cancel" }) { Text("Cancel", color = J.muted) } },
         containerColor = J.bg,
     )
 
@@ -166,7 +169,11 @@ fun SocialHub(s: UiState, vm: JarvisViewModel) {
     Panel("Post proposals" + if (proposals.isNotEmpty()) " (${proposals.size})" else "", id = "hub-proposals") {
         if (s.proposals == null) Muted("Reading the field sweep proposals…")
         else if (proposals.isEmpty()) Muted("No proposals are waiting.")
-        else Muted("Approve adds it to the hub as a pick; the next daily build publishes it.")
+        else Muted("Approve adds it to the hub as a pick; the next daily build publishes it. Approve All decides every waiting proposal at once (#4579).")
+        if (proposals.size > 1) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            ActionButton("Approve All · ${proposals.size}", "social:all" in s.running) { vm.decideSocialAll("approved") }
+            TextButton({ vm.decideSocialAll("dismissed") }, enabled = "social:all" !in s.running) { Text("Dismiss All", color = J.muted, fontSize = 13.sp) }
+        }
         proposals.forEach { p -> Proposal(p, "social:${p.str("id")}" in s.running, vm) }
     }
 }

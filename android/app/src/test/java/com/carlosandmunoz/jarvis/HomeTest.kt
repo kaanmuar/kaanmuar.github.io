@@ -125,7 +125,7 @@ class HomeTest {
     @Test fun trafficUsesAnalyticsThenCloudflare() {
         val ga = Home.traffic(json("""{"external":{"ga4":{"ok":true,"groups":[{"sessions":1200,"priorSessions":1000},{"sessions":110,"priorSessions":100}],
             "countries":[{"label":"Spain","value":20},{"label":"US","value":300},{"label":"Mexico","value":90},{"label":"Peru","value":5}],"daily":[{"sessions":1},{"sessions":2}]}}}"""))
-        assertEquals("1,310", ga.value)
+        assertEquals("1,310", ga.value) // fmt pins Locale.US (#3296, #1800)
         assertEquals(1, ga.dir)
         assertEquals(listOf("US", "Mexico", "Spain"), ga.countries.map { it.first })
         val cf = Home.traffic(json("""{"external":{"ga4":{"ok":false},"cloudflare":{"ok":true,"uniques":900}}}"""))
@@ -156,4 +156,19 @@ class HomeTest {
     @Test fun nothingWaitingWhenTheListsAreMissing() {
         assertTrue(Home.needs(json("{}"), null, null).isEmpty())
     }
+
+    @Test fun cyberBriefingAndProposalsOpenTheCyberTab() {
+        val snap = json("""{"briefing":[
+            {"level":"alert","product":"review","key":"review:threats-critical","text":"2 critical threat findings."},
+            {"level":"warn","product":"review","key":"review:exposed","text":"1 customer has a report with a threat finding."},
+            {"level":"warn","product":"review","key":"review:quota:webrisk","text":"Web Risk is at 90%."}],
+            "proposals":[{"key":"review:threatfeeds","title":"Refresh the threat feeds","level":"warn","tab":"review"},
+            {"key":"review:fix-paid","title":"Start the paid fix packages","level":"warn","tab":"review"}]}""")
+        val alerts = Home.alerts(snap)
+        assertEquals(listOf("cyber", "cyber", "products:review"), alerts.map { it.tab })
+        assertEquals(listOf("Cyber", "Cyber", "URL Review"), alerts.map { it.label })
+        val needs = Home.needs(snap, null, null)
+        assertEquals(listOf("cyber", "products:review"), needs.map { it.tab })
+    }
+
 }

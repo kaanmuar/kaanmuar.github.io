@@ -461,7 +461,7 @@
   }
   function cardHtml(r) {
     const head = headlineHtml(r.headline);
-    const areas = AREAS.map((a) => '<li><span' + nt() + ">" + esc(areaName(a, true)) + '</span><i><u style="width:' + r.areas[a] + "%;background:" + color(r.areas[a]) + '"></u></i><b>' + r.areas[a] + "</b></li>").join("");
+    const areas = AREAS.map((a) => '<li data-area="' + a + '" data-score="' + r.areas[a] + '"><span' + nt() + ">" + esc(areaName(a, true)) + '</span><i><u style="width:' + r.areas[a] + "%;background:" + color(r.areas[a]) + '"></u></i><b class="notranslate" translate="no">' + r.areas[a] + "</b></li>").join("");
     return '<div class="lc-top"><span class="lc-mono notranslate" translate="no" aria-hidden="true">' + esc(monogram(r.name)) + '</span><div class="lc-id"><b class="lc-name notranslate" translate="no">' + esc(r.name) + '</b><span class="lc-host notranslate">' + esc(r.host) + '</span></div><span class="lc-scope s-' + r.scope.toLowerCase() + '"' + nt() + ">" + esc(t(r.scope.toLowerCase())) + "</span></div>" +
       '<p class="lc-headline">' + head + "</p>" +
       '<div class="lc-score"><div class="lc-ring">' + ringSvg(r.overall, 92, 8) + '<b class="notranslate" translate="no">' + r.overall + "<small>" + esc(r.grade) + '</small></b></div><ul class="lc-areas">' + areas + "</ul></div>" +
@@ -607,6 +607,10 @@
       const far = !state.flat && ad > state.vis + 1;
       if (!far && !el.firstChild) el.innerHTML = cardHtml(r);
       el.classList.toggle("is-active", front);
+      if (!front) {
+        delete el.dataset.pulsed;
+        el.classList.remove("is-pulsing");
+      }
       el.setAttribute("aria-label", t("slide", { i: i + 1, n, name: r.name }));
       el.setAttribute("aria-hidden", state.flat || front ? "false" : "true");
       if (el.firstChild) el.querySelector(".lc-open").tabIndex = state.flat || front ? 0 : -1;
@@ -639,6 +643,64 @@
     const r = state.list[state.active];
     statusEl.setAttribute("aria-live", state.auto && state.visible ? "off" : "polite");
     statusEl.textContent = r ? t("status", { i: state.active + 1, n: state.list.length, name: r.name, score: r.overall, grade: r.grade }) : t("none");
+    // Score ring count-up when a standing card becomes the sweep focus (#5032).
+    if (r) pulseActiveScore(r);
+  }
+
+  function pulseActiveScore(r) {
+    const el = cards.get(r.id);
+    if (!el || !el.firstChild) return;
+    if (el.dataset.pulsed === r.id) return;
+    const label = el.querySelector(".lc-ring b");
+    const circle = el.querySelector(".lc-ring svg circle[stroke-dasharray]");
+    const lanes = [...el.querySelectorAll(".lc-areas li")];
+    if (!label || !circle) return;
+    const target = Math.max(0, Math.min(100, Number(r.overall) || 0));
+    const grade = esc(r.grade);
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const circ = parseFloat(circle.getAttribute("stroke-dasharray")) || 0;
+    const laneTargets = lanes.map((li) => {
+      const score = Math.max(
+        0,
+        Math.min(100, Number(li.getAttribute("data-score") || (r.areas && r.areas[li.getAttribute("data-area")]) || 0))
+      );
+      return {
+        bar: li.querySelector("u"),
+        num: li.querySelector("b"),
+        score: score,
+      };
+    });
+    function paint(curOverall, progress) {
+      label.innerHTML = Math.round(curOverall) + "<small>" + grade + "</small>";
+      if (circ) circle.style.strokeDashoffset = String(circ * (1 - curOverall / 100));
+      laneTargets.forEach((lane) => {
+        const cur = Math.round(progress * lane.score);
+        if (lane.num) lane.num.textContent = String(cur);
+        if (lane.bar) lane.bar.style.width = (progress * lane.score).toFixed(1) + "%";
+      });
+    }
+    el.dataset.pulsed = r.id;
+    if (reduced || !circ) {
+      paint(target, 1);
+      el.classList.remove("is-pulsing");
+      return;
+    }
+    el.classList.add("is-pulsing");
+    const start = performance.now();
+    const dur = 780;
+    paint(0, 0);
+    function tick(now) {
+      if (state.list[state.active] !== r) {
+        el.classList.remove("is-pulsing");
+        return;
+      }
+      const t = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - t, 3);
+      paint(eased * target, eased);
+      if (t < 1) requestAnimationFrame(tick);
+      else el.classList.remove("is-pulsing");
+    }
+    requestAnimationFrame(tick);
   }
 
   function goTo(i, method) {

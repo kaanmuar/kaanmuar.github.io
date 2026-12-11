@@ -4,16 +4,24 @@ const TERMS = require('fs')
 	.readFileSync(require('path').join(__dirname, '../js/qa-review.js'), 'utf8')
 	.match(/TERMS_VERSION = ['"]([^'"]+)['"]/)[1];
 
-async function prime(page) {
-	await page.addInitScript((version) => {
-		try {
-			sessionStorage.setItem('qa-review-terms', version);
-			localStorage.setItem('hasSeenReviewTour', 'true');
-			localStorage.setItem('qa-review-analytics', 'necessary');
-		} catch (e) {
-			/* storage is optional */
-		}
-	}, TERMS);
+async function prime(page, skin) {
+	await page.addInitScript(
+		({ version, skin }) => {
+			try {
+				sessionStorage.setItem('qa-review-terms', version);
+				localStorage.setItem('hasSeenReviewTour', 'true');
+				localStorage.setItem('qa-review-analytics', 'necessary');
+				// Random Set A/B skins are cinema mounts without .rc — pin when a test needs lab/console.
+				if (skin) {
+					sessionStorage.setItem('qa-review-arena-skin', skin);
+					sessionStorage.setItem('qa-review-arena-skin-force', '1');
+				}
+			} catch (e) {
+				/* storage is optional */
+			}
+		},
+		{ version: TERMS, skin }
+	);
 	await page.route(/\/news\?/, (route) =>
 		route.fulfill({
 			contentType: 'application/json',
@@ -34,6 +42,18 @@ test.describe('Review progress', () => {
 		await prime(page);
 		await page.goto('/qa-review.html');
 		await expect(page.locator('#run-panel .rp')).toBeHidden();
+	});
+
+	test('#4433 ReviewProgress.start mounts product ReviewArena (lab or console)', async ({ page }) => {
+		await prime(page, 'lab');
+		await page.goto('/qa-review.html');
+		await page.evaluate(() => window.ReviewProgress.start({ host: 'example.com', pages: 5 }));
+		await expect(page.locator('.rp')).toBeVisible();
+		await page.waitForFunction(() => window.ReviewArena && window.ReviewArena.snapshot().ready);
+		const skin = await page.evaluate(() => window.ReviewArena.snapshot().skin);
+		expect(skin).toBe('lab');
+		await expect(page.locator('.ra--lab .rc')).toBeVisible();
+		await expect(page.locator('.rc[data-skin="lab"] .rc-brandtxt small')).toHaveText(/LAB TRIES/i);
 	});
 
 	test('follows the server lines through the pages and ends at 100 with the report', async ({ page }) => {

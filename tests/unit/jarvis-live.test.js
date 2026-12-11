@@ -272,6 +272,11 @@ test('the jarvis function pushes after the writes that drop a section and on the
 		'outreach-target',
 		'send-report',
 		'engagement-decide',
+		'engagement-decide-all',
+		'social-decide-all',
+		'notice-decide-all',
+		'owner-tags-decide-all',
+		'worker-decide-all',
 	].forEach((op) => assert.ok(ops.includes('"' + op + '"') || ops.includes("'" + op + "'"), op));
 	assert.match(src, /jarvisLivePush\(['"]jarvisWatch['"]\)/);
 	assert.match(src, /async function jarvisNotifyLive/);

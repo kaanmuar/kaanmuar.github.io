@@ -73,18 +73,23 @@ internal fun noticeHeld(state: String?): String? = when (state) {
 
 /** Owner notices waiting for Send or Drop (#1420), ready ones first, one email to each address picked (#1975). */
 @Composable
-fun Approvals(s: UiState, vm: JarvisViewModel, id: String) {
+fun Approvals(s: UiState, vm: JarvisViewModel, id: String, modifier: Modifier = Modifier) {
     LaunchedEffect(Unit) { if (s.notices == null) vm.loadNotices() }
     val list = s.notices.objs("notices")
     val maxTries = s.notices.num("tries")?.toInt() ?: 3
     var confirm by remember { mutableStateOf<Pair<String, List<String>>?>(null) }
-    Panel("Approvals" + if (list.isNotEmpty()) " (${list.size})" else "", id = id) {
+    Panel("Approvals" + if (list.isNotEmpty()) " (${list.size})" else "", modifier = modifier, id = id) {
         when {
             s.notices == null -> Muted(if ("notices" in s.running) "Reading the owner notices waiting for you…" else "Pull down to load the owner notices.")
             list.isEmpty() -> Muted("No owner notices are waiting.")
             else -> {
                 Muted(if (s.notices.bool("auto") == true) "Auto-send is on: a notice goes out by itself to its top address once its Live Report is public. Decide one here to act now."
-                    else "Auto-send is off: each notice waits for you.")
+                    else "Auto-send is off: each notice waits for you. Send all ready / Drop All act on every matching notice (#4579).")
+                val ready = list.count { it.str("state") == "ready" }
+                if (list.isNotEmpty()) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    ActionButton("Send all ready · $ready", "notice:all" in s.running || ready == 0) { vm.decideNoticeAll(true) }
+                    TextButton({ vm.decideNoticeAll(false) }, enabled = "notice:all" !in s.running) { Text("Drop All · ${list.size}", color = J.muted, fontSize = 13.sp) }
+                }
                 list.forEach { n -> Notice(n, maxTries, s, vm) { emails -> confirm = n.str("domain").orEmpty() to emails } }
             }
         }

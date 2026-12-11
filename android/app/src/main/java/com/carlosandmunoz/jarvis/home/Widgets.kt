@@ -3,8 +3,8 @@ package com.carlosandmunoz.jarvis.home
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
-import android.text.format.DateUtils
 import androidx.compose.runtime.Composable
+import com.carlosandmunoz.jarvis.data.agoAt
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -53,8 +53,7 @@ import kotlinx.serialization.json.JsonObject
 internal fun color(argb: Int) = ColorProvider(Color(argb))
 internal val Muted = TextStyle(color = color(Art.MUTED), fontSize = 11.sp)
 internal fun Context.px(dp: Dp) = (dp.value * resources.displayMetrics.density).roundToInt().coerceAtLeast(1)
-private fun ago(at: Long) = if (System.currentTimeMillis() - at < 60_000) "just now"
-    else DateUtils.getRelativeTimeSpanString(at, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS).toString()
+private fun ago(at: Long) = agoAt(at)
 
 /** The glass card every widget sits in: gradient fill, cyan hairline border and corner brackets (drawable/widget_glass). */
 @Composable

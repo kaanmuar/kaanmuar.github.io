@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.view.WindowManager
 import androidx.activity.compose.setContent
 import androidx.biometric.BiometricManager
 import androidx.biometric.BiometricManager.Authenticators.BIOMETRIC_WEAK
@@ -32,6 +33,9 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -57,6 +61,8 @@ class ConfirmActivity : FragmentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // #4528: confirm sheet shows owner/social text — blank Recents while open.
+        window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
         val app = application as JarvisApp
         val fixture = BuildConfig.DEBUG && java.io.File(filesDir, "jarvis/fixture.json").exists()
         val kind = intent.getStringExtra(EXTRA_KIND) ?: return finish()
@@ -94,10 +100,11 @@ class ConfirmActivity : FragmentActivity() {
                             .onFailure { busy = null; error = it.message ?: "Jarvis could not do that." }
                     }
                 }
-                Box(Modifier.fillMaxSize().clickable(remember { MutableInteractionSource() }, null) { finish() }, contentAlignment = Alignment.BottomCenter) {
+                Box(Modifier.fillMaxSize().semantics { contentDescription = "Dismiss"; testTag = "confirm_dismiss_scrim" }.clickable(remember { MutableInteractionSource() }, null) { finish() }, contentAlignment = Alignment.BottomCenter) {
                     Column(
                         Modifier.sheetFit().fillMaxWidth().navigationBarsPadding().padding(12.dp).reveal()
-                            .background(J.bg.copy(alpha = 0.94f), RoundedCornerShape(18.dp)).glass(radius = 18.dp).clickable(remember { MutableInteractionSource() }, null) { }.padding(18.dp)
+                            .background(J.bg.copy(alpha = 0.94f), RoundedCornerShape(18.dp)).glass(radius = 18.dp).clickable(remember { MutableInteractionSource() }, null) { }
+                            .semantics { testTag = "confirm_sheet" }.padding(18.dp)
                     ) {
                         Text(if (notice) "OWNER NOTICE" else if (post) "SOCIAL QUEUE" else "SOCIAL PICK", color = J.cyan, fontFamily = Mono, fontSize = 11.sp, letterSpacing = 2.sp)
                         Spacer(Modifier.height(10.dp))
@@ -117,7 +124,7 @@ class ConfirmActivity : FragmentActivity() {
                                     Spacer(Modifier.width(8.dp))
                                     secondary?.let { c -> ActionButton(if (busy == c.label) c.label + "…" else c.label, busy == c.label) { if (busy == null) run(c) } }
                                     Spacer(Modifier.weight(1f))
-                                    TextButton(onClick = { startActivity(Home.open(this@ConfirmActivity, if (notice) "products:outreach" else "products:hub")); finish() }) { Text("Open", color = J.muted) }
+                                    TextButton(onClick = { startActivity(Home.open(this@ConfirmActivity, if (notice) "products:outreach" else "products:hub")); finish() }, modifier = Modifier.semantics { contentDescription = "Open in Jarvis"; testTag = "confirm_open" }) { Text("Open", color = J.muted) }
                                 }
                             }
                         }

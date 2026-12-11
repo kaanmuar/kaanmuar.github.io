@@ -201,6 +201,7 @@ const RISKY_JOBS = [
 	'sendReviewNotes',
 	'dispatchFacebookQueue',
 	'ensureLiveReportsBatch',
+	'liveReportsScout',
 	'jarvisWatch',
 	'ownerTags',
 ];
@@ -679,6 +680,19 @@ async function autoRun({ db, now, settings, ops }) {
 		for (const run of failed) {
 			handled.add('ci:' + run.name);
 			if (run.attempt > 1 || (run.branch !== 'main' && !JARVIS_BRANCH.test(run.branch || ''))) continue;
+			// Live Reports (#4444): re-running the cancelled publish job just hits 180m again. Dispatch cards_only
+			// so cards and state.since commit; ensureLiveReportsBatch / a later full run cover social.
+			if (/live reports/i.test(run.name || '') && ops.dispatch && run.path) {
+				await onceOrLater(
+					'rerun-ci',
+					run.name + ' #' + run.id,
+					'Live Reports render timed out before commit; starting a cards-only catch-up on main.',
+					risky('rerun-ci', run.name),
+					{ run: run.id, name: run.name, workflow: run.path, cards_only: true },
+					() => ops.dispatch(run.path, { cards_only: 'true', backup: 'true' })
+				);
+				continue;
+			}
 			if (run.pr) {
 				if (!ops.refreshPr) continue;
 				const refresh = async () => {
@@ -704,6 +718,19 @@ async function autoRun({ db, now, settings, ops }) {
 			}
 			// Pages on main's newest commit publishes only what is merged already, so it skips the countdown (Carlos, #2893).
 			const mainDeploy = Boolean(head) && run.branch === 'main' && PAGES_CI.test(run.name);
+			// Oversized artifact (#4639): re-running or re-dispatching cannot shrink the upload; wait for a build-pages fix.
+			if (
+				PAGES_CI.test(run.name || '') &&
+				/1 GiB|artifact is over|over the \d+ MB gate|drop media\/social-posts/i.test(run.cause || '')
+			) {
+				await once(
+					'rerun-ci',
+					run.name + ' oversized #' + run.id,
+					"Pages failed because the artifact is over GitHub's 1 GiB cap; re-running will not help until bulk social stays on Releases (#4639 / #4643).",
+					async () => ({ detail: 'skipped: Pages artifact over 1 GiB (#4639 / #4643)' })
+				);
+				continue;
+			}
 			if (
 				head &&
 				run.branch === 'main' &&

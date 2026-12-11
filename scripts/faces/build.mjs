@@ -19,6 +19,10 @@ const out = (dir) => {
 const badge = out('badge');
 const line = out('line');
 const levels = LEVELS.map(levelItem);
+// Non-cyber watch lanes (#4970): line-light faces only; badge uses area headings.
+const LINE_LANE = new Set(['seo', 'geo', 'perf', 'forms', 'privacy', 'media']);
+// Cyber watch lanes (#4993): reuse security badge designs as line-light chips.
+const LINE_WATCH = new Set(['sec', 'mail', 'tls', 'a11y']);
 let n = 0;
 const write = (dir, name, svg) => {
 	fs.writeFileSync(path.join(dir, `${name}.svg`), svg + '\n');
@@ -28,6 +32,7 @@ const write = (dir, name, svg) => {
 for (const it of [...FULL, ...levels]) {
 	write(badge, it.id, faceSVG(it, 'badge', { size: 64 }));
 	write(badge, `${it.id}-light`, faceSVG(it, 'badge', { size: 64, theme: 'light' }));
-	if (it.group === 'cyber' || it.id.startsWith('lvl-')) write(line, it.id, faceSVG(it, 'line', { size: 64 }));
+	if (it.group === 'cyber' || it.id.startsWith('lvl-') || LINE_LANE.has(it.id) || LINE_WATCH.has(it.id))
+		write(line, it.id, faceSVG(it, 'line', { size: 64 }));
 }
 console.log(`${n} faces in assets/faces`);

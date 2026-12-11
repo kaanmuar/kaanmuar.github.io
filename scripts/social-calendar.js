@@ -27,7 +27,10 @@
    (captions.json date) follows its slot day, so it is live on the hub first; a daily Live Report's hub date never
    moves past its batch day, so the hub stays current while the networks catch up.
    --batch B plans that batch alone into the free slots, as the daily Live Reports job does for its new batch:
-   its top post in lane 1, its other reviews at the back of the backlog. */
+   its top post in lane 1, its other reviews in borrowed lanes 3 and 4. A daily auto-YYYY-MM-DD batch (#4619)
+   evicts older review-backlog stays from those borrowed lanes so today's reviews land in the near term instead of
+   behind months of queued backlog; the evicted posts are re-slotted after. Use --move-queued so already-queued
+   Buffer rows of that batch (and the displaced ones) follow the new calendar on the next --sync. */
 
 const fs = require('fs');
 const path = require('path');
@@ -56,6 +59,7 @@ const LANES = {
 	advice: 4,
 	compare: 4,
 	myth: 4,
+	problem_seed: 4,
 	quiz: 4,
 	skit: 5,
 	live: 5,
@@ -280,6 +284,10 @@ function laneOf(post, day) {
 
 const keepsHub = (batch, date, day) => batch.startsWith('auto-') && date < day;
 const isTop = (post) => post.batch.startsWith('auto-') && /^01-/.test(post.slug);
+/** Daily Live Reports folder name (auto-YYYY-MM-DD), as the Live Reports job passes to --batch (#4619). */
+const isDailyAuto = (batch) => /^auto-\d{4}-\d{2}-\d{2}$/.test(String(batch || ''));
+/** A non-top site review that only sits in borrowed lanes 3/4 while it waits (#1039, #4619). */
+const isReviewBacklog = (post) => post && post.lane === 1 && !isTop(post);
 // The launch set's languages of one topic go out in the clips' order: en, es, pt, de, fr, it.
 const rotation = (post) => Math.max(0, ROTATION.indexOf(post.slug.split('/')[0]));
 const firstDay = (post) =>
@@ -343,6 +351,7 @@ function planOne(posts, { from, batch, moveQueued = false } = {}, cadence = 5) {
 	const stay = posts.filter((post) => onNetworks(post) && !movable(post) && firstDay(post) >= from);
 	// Staying posts keep their day and the lane their slot times were planned in; others sit in their own lane, a
 	// review other than the top one in a borrowed lane first, and double up when none is free.
+	const byId = new Map(posts.map((post) => [post.id, post]));
 	stay
 		.sort((a, b) => firstDay(a).localeCompare(firstDay(b)) || a.id.localeCompare(b.id))
 		.forEach((post) => {
@@ -351,6 +360,25 @@ function planOne(posts, { from, batch, moveQueued = false } = {}, cadence = 5) {
 			const lane = laneOf(post, day) || prefer.find((l) => free(day, l)) || prefer[0];
 			take(day, lane, post);
 		});
+
+	/* Today's daily Live Reports batch must not wait behind months of older borrowed reviews (#4619). Evict those
+	   stays from lanes 3/4 (and a double-up in lane 1), place this batch, then re-slot the evicted ones after. */
+	const deferred = [];
+	if (isDailyAuto(batch)) {
+		[...days.keys()]
+			.filter((day) => day >= from)
+			.sort()
+			.forEach((day) => {
+				const lanes = days.get(day) || {};
+				BORROWED.concat(1).forEach((lane) => {
+					const id = lanes[lane];
+					const post = id && byId.get(id);
+					if (!post || post.batch === batch || !isReviewBacklog(post)) return;
+					delete lanes[lane];
+					deferred.push(post);
+				});
+			});
+	}
 
 	const queue = {};
 	// Posts that share a first day keep the order of the lanes they hold that day, so a second --write changes nothing.
@@ -372,6 +400,20 @@ function planOne(posts, { from, batch, moveQueued = false } = {}, cadence = 5) {
 		moves.push({ post, day, lane, hub: keepsHub(post.batch, post.date, day) ? post.date : day });
 	};
 	const full = (day) => Object.keys(days.get(day) || {}).length >= cadence;
+	const drain = () => {
+		for (let day = from; Object.values(queue).some((q) => q.length); day = addDays(day, 1)) {
+			const first = dayNumber(day) % 4;
+			[2, 3, 4, 5]
+				.slice(first)
+				.concat([2, 3, 4, 5].slice(0, first))
+				.forEach((lane) => {
+					if (free(day, lane) && !full(day) && queue[lane] && queue[lane].length) put(day, lane, queue[lane].shift());
+				});
+			BORROWED.forEach((lane) => {
+				if (free(day, lane) && !full(day) && queue[1] && queue[1].length) put(day, lane, queue[1].shift());
+			});
+		}
+	};
 	// The day's top Live Report: the first free lane 1 slot on or after its own day.
 	tops.forEach((post) => {
 		let day = firstDay(post) > from ? firstDay(post) : from;
@@ -379,17 +421,12 @@ function planOne(posts, { from, batch, moveQueued = false } = {}, cadence = 5) {
 		put(day, 1, post);
 	});
 	// Under five a day, the lane that goes first moves on one a day, so no lane waits behind the others.
-	for (let day = from; Object.values(queue).some((q) => q.length); day = addDays(day, 1)) {
-		const first = dayNumber(day) % 4;
-		[2, 3, 4, 5]
-			.slice(first)
-			.concat([2, 3, 4, 5].slice(0, first))
-			.forEach((lane) => {
-				if (free(day, lane) && !full(day) && queue[lane] && queue[lane].length) put(day, lane, queue[lane].shift());
-			});
-		BORROWED.forEach((lane) => {
-			if (free(day, lane) && !full(day) && queue[1] && queue[1].length) put(day, lane, queue[1].shift());
+	drain();
+	if (deferred.length) {
+		deferred.sort(order).forEach((post) => {
+			(queue[1] = queue[1] || []).push(post);
 		});
+		drain();
 	}
 	return { moves, days };
 }
@@ -620,20 +657,29 @@ function metadataInput(service, m) {
 	return Object.keys(out).length ? out : null;
 }
 
+// YouTube rejects descriptions with < or > (#4639); HTML tags in tip captions (e.g. <ul>) must be plain before editPost.
+function youtubeSafeText(text) {
+	return String(text || '')
+		.replace(/<\/?([a-zA-Z][^>\s]*)[^>]*>/g, '$1')
+		.replace(/[<>]/g, '');
+}
+
 // editPost validates the post that results as a whole, so the post goes back as Buffer holds it, with a new time.
 function editInput(post, dueAt) {
 	if (post.metadata && post.metadata.threadCount) throw new Error('a thread: edit it in Buffer');
+	const service = post.channelService || '';
+	const text = service === 'youtube' ? youtubeSafeText(post.text) : post.text;
 	const input = {
 		id: post.id,
 		mode: 'customScheduled',
 		dueAt,
-		text: post.text,
+		text,
 		assets: (post.assets || []).map(assetInput),
 	};
 	if (post.schedulingType) input.schedulingType = post.schedulingType;
 	if (post.tags && post.tags.length) input.tagIds = post.tags.map((tag) => tag.id);
-	const metadata = metadataInput(post.channelService, post.metadata);
-	if (metadata) input.metadata = { [post.channelService]: metadata };
+	const metadata = metadataInput(service, post.metadata);
+	if (metadata) input.metadata = { [service]: metadata };
 	return input;
 }
 
@@ -991,6 +1037,7 @@ module.exports = {
 	targets,
 	mark,
 	editInput,
+	youtubeSafeText,
 	daily,
 	monthly,
 	readLimits,

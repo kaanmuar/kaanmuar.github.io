@@ -1,0 +1,7 @@
+{
+	"displayName": "Browser key (auto created by Firebase)",
+	"uid": "d190b4f1-e073-4836-ba16-7c069d821ddd",
+	"restrictions": {
+		"apiTargets": [{ "service": "identitytoolkit.googleapis.com" }]
+	}
+}

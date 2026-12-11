@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.imePadding
@@ -39,6 +40,9 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -93,10 +97,11 @@ class ShareActivity : ComponentActivity() {
                         }.onFailure { step = Step.Failed(it.message ?: "Jarvis could not start the review.") }
                     }
                 }
-                Box(Modifier.fillMaxSize().clickable(remember { MutableInteractionSource() }, null) { finish() }, contentAlignment = Alignment.BottomCenter) {
+                Box(Modifier.fillMaxSize().semantics { contentDescription = "Dismiss"; testTag = "share_dismiss_scrim" }.clickable(remember { MutableInteractionSource() }, null) { finish() }, contentAlignment = Alignment.BottomCenter) {
                     Column(
                         Modifier.sheetFit().fillMaxWidth().navigationBarsPadding().imePadding().padding(12.dp).reveal()
-                            .background(J.bg.copy(alpha = 0.94f), RoundedCornerShape(18.dp)).glass(radius = 18.dp).clickable(remember { MutableInteractionSource() }, null) { }.padding(18.dp)
+                            .background(J.bg.copy(alpha = 0.94f), RoundedCornerShape(18.dp)).glass(radius = 18.dp).clickable(remember { MutableInteractionSource() }, null) { }
+                            .semantics { contentDescription = "Review with Jarvis"; testTag = "share_review_sheet" }.padding(18.dp)
                     ) {
                         Text("REVIEW WITH JARVIS", color = J.cyan, fontFamily = Mono, fontSize = 11.sp, letterSpacing = 2.sp)
                         Spacer(Modifier.height(10.dp))
@@ -117,7 +122,7 @@ class ShareActivity : ComponentActivity() {
     private fun Form(url: String, setUrl: (String) -> Unit, lang: String, setLang: (String) -> Unit, step: Step, start: () -> Unit) = Column {
         Text(hostOf(url).ifEmpty { "No link found" }, color = J.text, fontSize = 22.sp, fontWeight = FontWeight.SemiBold)
         Spacer(Modifier.height(8.dp))
-        OutlinedTextField(url, setUrl, singleLine = true, label = { Text("Web address") }, modifier = Modifier.fillMaxWidth(),
+        OutlinedTextField(url, setUrl, singleLine = true, label = { Text("Web address") }, modifier = Modifier.fillMaxWidth().semantics { testTag = "share_review_url" },
             colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = J.cyan, unfocusedBorderColor = J.dim, focusedTextColor = J.text, unfocusedTextColor = J.text, cursorColor = J.cyan, focusedLabelColor = J.cyan, unfocusedLabelColor = J.muted))
         Spacer(Modifier.height(12.dp))
         Text("Report language", color = J.muted, fontSize = 12.sp)
@@ -129,9 +134,9 @@ class ShareActivity : ComponentActivity() {
         Text("Runs as your own review, free, and opens in full in your account. A push with the score arrives in 2 to 7 minutes.", color = J.dim, fontSize = 12.sp)
         if (step is Step.Failed) Text(step.message, color = J.pink, fontSize = 13.sp, modifier = Modifier.padding(top = 8.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
-            ActionButton(if (step is Step.Sending) "Starting…" else "Start review", step is Step.Sending) { if (hostOf(url).isNotEmpty()) start() }
+            ActionButton(if (step is Step.Sending) "Starting…" else "Start review", step is Step.Sending, Modifier.semantics { testTag = "share_review_start" }) { if (hostOf(url).isNotEmpty()) start() }
             Spacer(Modifier.weight(1f))
-            TextButton(onClick = ::finish) { Text("Cancel", color = J.muted) }
+            TextButton(onClick = ::finish, modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = "Cancel review"; testTag = "share_review_cancel" }) { Text("Cancel", color = J.muted) }
         }
     }
 
@@ -149,7 +154,7 @@ class ShareActivity : ComponentActivity() {
     private fun SignedOut() = Column {
         Text("Sign in to Jarvis first", color = J.text, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
         Text("Reviews start as the owner account.", color = J.muted, fontSize = 13.sp)
-        ActionButton("Open Jarvis", false) { startActivity(Home.open(this@ShareActivity, "overview")); finish() }
+        ActionButton("Open Jarvis", false, Modifier.semantics { testTag = "share_review_open_jarvis" }) { startActivity(Home.open(this@ShareActivity, "overview")); finish() }
     }
 
     private fun hostOf(url: String) = runCatching { Uri.parse(if (url.contains("://")) url.trim() else "https://" + url.trim()).host ?: "" }.getOrDefault("")

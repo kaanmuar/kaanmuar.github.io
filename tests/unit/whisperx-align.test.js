@@ -1,11 +1,13 @@
 'use strict';
-// #3714: clean-room word-timing → VTT/SRT merge — fixtures only; never need whisperX installed.
+// #3714 / #4807: clean-room word-timing → VTT/SRT merge — fixtures only; never need whisperX installed.
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
 const {
 	SUPPORTED_LANGS,
+	DEFAULT_MODEL,
+	DEFAULT_COMPUTE_TYPE,
 	DEFAULT_CHUNK,
 	normalizeLang,
 	formatTimestampVtt,
@@ -44,7 +46,10 @@ test('normalizeLang accepts base and BCP-47 style codes', () => {
 	assert.equal(normalizeLang('EN'), 'en');
 	assert.equal(normalizeLang('es-MX'), 'es');
 	assert.equal(normalizeLang('pt_BR'), 'pt');
-	assert.throws(() => normalizeLang('zh'), (err) => err.code === 'LANG');
+	assert.throws(
+		() => normalizeLang('zh'),
+		(err) => err.code === 'LANG'
+	);
 });
 
 test('formatTimestampVtt and formatTimestampSrt', () => {
@@ -113,13 +118,34 @@ test('DEFAULT_CHUNK matches documented packing defaults', () => {
 	assert.deepEqual(DEFAULT_CHUNK, { maxChars: 42, maxDuration: 5, maxWords: 10 });
 });
 
+test('DEFAULT_MODEL and DEFAULT_COMPUTE_TYPE match #4807 turbo path', () => {
+	assert.equal(DEFAULT_MODEL, 'large-v3-turbo');
+	assert.equal(DEFAULT_COMPUTE_TYPE, 'int8');
+});
+
 test('buildWhisperXArgs and buildFasterWhisperArgs document external CLIs', () => {
 	const wx = buildWhisperXArgs('clip.wav', { lang: 'de', outputDir: '/tmp/out', model: 'large-v2' });
-	assert.deepEqual(wx.slice(0, 7), ['clip.wav', '--language', 'de', '--output_dir', '/tmp/out', '--output_format', 'json']);
-	assert.ok(wx.includes('--model'));
+	assert.deepEqual(wx.slice(0, 7), [
+		'clip.wav',
+		'--language',
+		'de',
+		'--output_dir',
+		'/tmp/out',
+		'--output_format',
+		'json',
+	]);
+	assert.equal(wx[wx.indexOf('--model') + 1], 'large-v2');
+
 	const fw = buildFasterWhisperArgs('clip.wav', { lang: 'it', outputDir: '.' });
 	assert.ok(fw.includes('--word_timestamps'));
 	assert.equal(fw[fw.indexOf('--language') + 1], 'it');
+	assert.equal(fw[fw.indexOf('--model') + 1], DEFAULT_MODEL);
+	assert.equal(fw[fw.indexOf('--compute_type') + 1], DEFAULT_COMPUTE_TYPE);
+	assert.equal(fw[fw.indexOf('--vad_filter') + 1], 'true');
+
+	const fwOff = buildFasterWhisperArgs('clip.wav', { lang: 'en', vadFilter: false, computeType: 'float16' });
+	assert.equal(fwOff[fwOff.indexOf('--vad_filter') + 1], 'false');
+	assert.equal(fwOff[fwOff.indexOf('--compute_type') + 1], 'float16');
 });
 
 test('resolveAlignCli returns null when CLIs missing (optional for CI)', () => {
@@ -132,21 +158,45 @@ test('resolveAlignCli returns null when CLIs missing (optional for CI)', () => {
 	assert.equal(resolveAlignCli({ spawnSync: spawn }), null);
 });
 
-test('resolveAlignCli prefers whisperx then faster-whisper', () => {
+test('resolveAlignCli prefers faster-whisper then whisperx', () => {
 	const spawn = mockSpawn([
+		{
+			match: (cmd, args) => (cmd === 'which' || cmd === 'where') && args[0] === 'faster-whisper',
+			result: () => ({ status: 0, stdout: '/opt/bin/faster-whisper\n', stderr: '' }),
+		},
 		{
 			match: (cmd, args) => (cmd === 'which' || cmd === 'where') && args[0] === 'whisperx',
 			result: () => ({ status: 0, stdout: '/opt/bin/whisperx\n', stderr: '' }),
 		},
 	]);
-	assert.deepEqual(resolveAlignCli({ spawnSync: spawn }), { name: 'whisperx', path: '/opt/bin/whisperx' });
+	assert.deepEqual(resolveAlignCli({ spawnSync: spawn }), {
+		name: 'faster-whisper',
+		path: '/opt/bin/faster-whisper',
+	});
+});
+
+test('resolveAlignCli can force whisperx when requested', () => {
+	const spawn = mockSpawn([
+		{
+			match: (cmd, args) => (cmd === 'which' || cmd === 'where') && args[0] === 'whisperx',
+			result: () => ({ status: 0, stdout: '/opt/bin/whisperx\n', stderr: '' }),
+		},
+		{
+			match: (cmd, args) => (cmd === 'which' || cmd === 'where') && args[0] === 'faster-whisper',
+			result: () => ({ status: 0, stdout: '/opt/bin/faster-whisper\n', stderr: '' }),
+		},
+	]);
+	assert.deepEqual(resolveAlignCli({ spawnSync: spawn, cli: 'whisperx' }), {
+		name: 'whisperx',
+		path: '/opt/bin/whisperx',
+	});
 });
 
 test('align dryRun returns CLI args without executing merge of missing JSON', () => {
 	const spawn = mockSpawn([
 		{
-			match: (cmd, args) => (cmd === 'which' || cmd === 'where') && args[0] === 'whisperx',
-			result: () => ({ status: 0, stdout: '/usr/local/bin/whisperx\n', stderr: '' }),
+			match: (cmd, args) => (cmd === 'which' || cmd === 'where') && args[0] === 'faster-whisper',
+			result: () => ({ status: 0, stdout: '/usr/local/bin/faster-whisper\n', stderr: '' }),
 		},
 	]);
 	const result = align('clip.wav', {
@@ -157,8 +207,10 @@ test('align dryRun returns CLI args without executing merge of missing JSON', ()
 		outputDir: '/tmp',
 	});
 	assert.equal(result.dryRun, true);
-	assert.equal(result.cli.path, '/usr/local/bin/whisperx');
+	assert.equal(result.cli.path, '/usr/local/bin/faster-whisper');
 	assert.ok(result.args.includes('clip.wav'));
+	assert.equal(result.args[result.args.indexOf('--model') + 1], DEFAULT_MODEL);
+	assert.equal(result.args[result.args.indexOf('--vad_filter') + 1], 'true');
 });
 
 test('align fails clearly when CLI missing', () => {
@@ -177,11 +229,11 @@ test('align fails clearly when CLI missing', () => {
 test('align merges when CLI mocked and wordsDoc provided', () => {
 	const spawn = mockSpawn([
 		{
-			match: (cmd, args) => (cmd === 'which' || cmd === 'where') && args[0] === 'whisperx',
-			result: () => ({ status: 0, stdout: '/bin/whisperx\n', stderr: '' }),
+			match: (cmd, args) => (cmd === 'which' || cmd === 'where') && args[0] === 'faster-whisper',
+			result: () => ({ status: 0, stdout: '/bin/faster-whisper\n', stderr: '' }),
 		},
 		{
-			match: (cmd) => cmd === '/bin/whisperx',
+			match: (cmd) => cmd === '/bin/faster-whisper',
 			result: () => ({ status: 0, stdout: '', stderr: '' }),
 		},
 	]);
@@ -204,10 +256,23 @@ test('parseArgs reads merge and align flags', () => {
 	assert.equal(m.lang, 'pt');
 	assert.equal(m.out, 'o.srt');
 
-	const a = parseArgs(['align', 'a.wav', '--cli', 'faster-whisper', '--dry-run', '--model', 'small']);
+	const a = parseArgs([
+		'align',
+		'a.wav',
+		'--cli',
+		'faster-whisper',
+		'--dry-run',
+		'--model',
+		'small',
+		'--no-vad',
+		'--compute-type',
+		'float16',
+	]);
 	assert.equal(a.command, 'align');
 	assert.deepEqual(a.positional, ['a.wav']);
 	assert.equal(a.cli, 'faster-whisper');
 	assert.equal(a.dryRun, true);
 	assert.equal(a.model, 'small');
+	assert.equal(a.vadFilter, false);
+	assert.equal(a.computeType, 'float16');
 });

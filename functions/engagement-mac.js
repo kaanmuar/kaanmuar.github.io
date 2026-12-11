@@ -10,7 +10,7 @@
  *                                                                        topic searches in other languages, and
  *                                                                        groups, the Telegram channels and groups and
  *                                                                        subreddits to read (#2614)
- *   engagement-mac-ingest  { posts, reports, comments, errors, signedIn, accounts, agent }  posts it read; scored,
+ *   engagement-mac-ingest  { posts, reports, comments, errors, signedIn, accounts, agent, vault }  posts it read; scored,
  *                                                                        read by Gemini and planned like the scout's
  *                                                                        own; reports: posts read for a site query,
  *                                                                        each with its query, through the report pass
@@ -49,7 +49,7 @@
  *   engagement-mac-linkedin-result { key, date, name, outcome, ok, error, url }  one connect: marks sent in outreach,
  *                                                                        pushes Carlos
  *   engagement-mac-result  { key, action, ok, url, reaction, error, retry, already, card, cardError, target, none,
- *                          mentions, extras }                            what came of one task; already: the post had
+ *                          mentions, extras, botAdd, botError }          what came of one task; already: the post had
  *                                                                        our earlier reply (url), so none was sent;
  *                                                                        card: "attached" or "text"; target: the
  *                                                                        { id, url } a latest task answered; none: it
@@ -57,7 +57,7 @@
  *                                                                        { token, handle, name, linked }; extras:
  *                                                                        "added" or why not, each
  *
- *   engagement_private/mac  { tokenHash, pairedAt, at, read, errors, signedIn, accounts, agent, blocked }
+ *   engagement_private/mac  { tokenHash, pairedAt, at, read, errors, signedIn, accounts, agent, blocked, vault }
  *
  * `agent.js pair` writes tokenHash with the Mac's gcloud sign-in, so no secret is deployed. A queued task is leased
  * for LEASE so a second run never doubles it; one the Mac cannot carry out in ACT_WINDOW turns missed, and in a dry
@@ -70,6 +70,8 @@ const J = require('./jarvis-engagement');
 const R = require('./engagement-reports');
 const Act = require('./engagement-act');
 const Joins = require('./engagement-joins');
+const TgBot = require('./telegram-join-bot');
+const TgInvite = require('./telegram-invites');
 const Communities = require('./student-communities');
 const Students = require('./student-outreach');
 const OwnerTags = require('./owner-tags');
@@ -192,25 +194,40 @@ async function studentLeads(deps, groups, posts, comments) {
 }
 
 /** The push when networks the Mac's last run had signed in read as signed out (#3163), once per sign-out.
- *  tried: networks whose kept session the agent already put back (#3436). Those ask for a sign-in; the rest still name restore-sessions. */
-function signedOutPush(lost, errors, tried) {
+ *  tried: networks whose kept session / vault the agent already put back (#3436, #4523). Those ask for a sign-in or CDP harvest; the rest still name restore-sessions. */
+function signedOutPush(lost, errors, tried, vault) {
 	const name = (k) => (E.NETWORKS[k] || {}).name || k;
 	const done = new Set((tried || []).filter((k) => lost.includes(k)));
 	const open = lost.filter((k) => !done.has(k));
 	const stuck = lost.filter((k) => done.has(k));
+	const v = vault || {};
 	const parts = [];
 	if (open.length)
 		parts.push(
 			'node scripts/engagement-browser/agent.js restore-sessions ' +
 				open.join(',') +
-				', else agent.js login ' +
+				' (uses the storageState vault first, #4523), else agent.js login ' +
 				open.join(',')
 		);
-	if (stuck.length)
-		parts.push(
-			'the agent already put the last session back and it did not hold. Sign in: node scripts/engagement-browser/agent.js login ' +
-				stuck.join(',')
-		);
+	if (stuck.length) {
+		const withVault = stuck.filter((k) => v[k] && v[k].valid);
+		const without = stuck.filter((k) => !withVault.includes(k));
+		if (withVault.length)
+			parts.push(
+				'vault still has cookies for ' +
+					withVault.join(',') +
+					' but live Chrome stayed signed out — harvest from a headed Chrome: agent.js harvest --cdp 9222 ' +
+					withVault.join(',') +
+					', or login ' +
+					withVault.join(',')
+			);
+		if (without.length)
+			parts.push(
+				'the agent already put the last session back and it did not hold. Sign in: node scripts/engagement-browser/agent.js login ' +
+					without.join(',') +
+					' (or harvest --cdp after signing in elsewhere)'
+			);
+	}
 	return {
 		kind: 'alerts',
 		title: 'Engagement agent signed out of ' + lost.map(name).join(', '),
@@ -298,6 +315,12 @@ async function ingest(deps, body) {
 		.map((k) => clip(k, 40))
 		.filter((k) => BROWSER.includes(k) && lost.includes(k));
 	const students = await studentLeads(deps, b.groups, posts, comments);
+	const vault = netMap(b.vault, (v) => ({
+		valid: !!(v && v.valid),
+		reason: clip(v && v.reason, 40),
+		expiresAt: num(v && v.expiresAt),
+		cookies: num(v && v.cookies),
+	}));
 	await macRef(db).set(
 		{
 			at: new Date(now).toISOString(),
@@ -306,6 +329,7 @@ async function ingest(deps, body) {
 			signedIn,
 			accounts: netMap(b.accounts, (v) => clip(v, 120)),
 			blocked: netMap(b.blocked, (v) => clip(v, 30)),
+			vault,
 			agent: clip(b.agent, 40),
 			fresh: r.fresh,
 			engaged: r.engaged,
@@ -317,7 +341,7 @@ async function ingest(deps, body) {
 		{ merge: true }
 	);
 	await J.clearCache(db);
-	if (lost.length && deps.push) await deps.push(signedOutPush(lost, errors, tried)).catch(() => null);
+	if (lost.length && deps.push) await deps.push(signedOutPush(lost, errors, tried, vault)).catch(() => null);
 	return {
 		ok: true,
 		lost,
@@ -573,13 +597,21 @@ async function queue(deps, body) {
 		if (extras && extras.gif) gifs[t.doc.network] -= 1;
 		const profileUrl = profileLatest ? (t.doc.report || {}).profile || t.doc.url : t.doc.url;
 		const drafts = t.action === 'reply' || t.action === 'edit';
+		const tgSay = t.action === 'reply' && (t.doc.campaign === TgBot.CAMPAIGN || t.doc.campaign === TgInvite.CAMPAIGN);
+		const sayId = tgSay
+			? t.doc.campaign === TgInvite.CAMPAIGN
+				? String(
+						((t.doc.telegramInvite || {}).handle || (t.doc.author || {}).handle || '').replace(/^@/, '').split('/')[0]
+					)
+				: String(((t.doc.join || {}).id || t.doc.id || '').split('/')[0])
+			: '';
 		tasks.push(
 			Object.assign(
 				{
 					key: t.key,
 					network: t.doc.network,
 					action: t.action,
-					id: profileLatest ? '' : t.doc.id,
+					id: tgSay ? sayId : profileLatest ? '' : t.doc.id,
 					url: profileUrl,
 					author: { handle: (t.doc.author || {}).handle || '', id: (t.doc.author || {}).id || '' },
 					draft: drafts ? r.draft || '' : '',
@@ -597,7 +629,8 @@ async function queue(deps, body) {
 					: {},
 				card.error ? { cardError: card.error } : {},
 				extras ? { extras } : {},
-				student || {}
+				student || {},
+				tgSay ? { say: true } : {}
 			)
 		);
 	};

@@ -458,14 +458,22 @@ test.describe('Review page language', () => {
 		test(`the reason choices, the section note and the scope summary read in ${code} (#2802)`, async ({ page }) => {
 			await prime(page, code);
 			await page.goto(`/qa-review-${code}.html`);
-			const labels = page.locator('#reasons label');
-			await expect(labels).toHaveCount(ENGLISH_REASONS.length);
-			await expect(page.locator('#reasons label:has(input[value="own"])')).toHaveText(own);
-			await expect(page.locator('#reasons label:has(input[value="other"])')).toHaveText(other);
-			await expect(labels.first()).toHaveAttribute('lang', code);
-			await expect(labels.first()).toHaveAttribute('translate', 'no');
-			const texts = (await labels.allTextContents()).map((text) => text.trim());
+			const select = page.locator('#reasons select[name="reasonCode"]');
+			const options = page.locator('#reasons select[name="reasonCode"] option:not([value=""])');
+			await expect(options).toHaveCount(ENGLISH_REASONS.length);
+			await expect(page.locator('#reasons select[name="reasonCode"] option[value="own"]')).toHaveText(own);
+			await expect(page.locator('#reasons select[name="reasonCode"] option[value="other"]')).toHaveText(other);
+			await expect(page.locator('#reasons select[name="reasonCode"] option[value="own"]')).toHaveAttribute(
+				'lang',
+				code
+			);
+			await expect(page.locator('#reasons select[name="reasonCode"] option[value="own"]')).toHaveAttribute(
+				'translate',
+				'no'
+			);
+			const texts = (await options.allTextContents()).map((text) => text.trim());
 			for (const item of ENGLISH_REASONS) expect(texts, item.id).not.toContain(item.label);
+			await expect(select).toHaveCount(1);
 			await expect(page.locator('#section-note')).not.toContainText('Add a path');
 			await expect(page.locator('#req-scope .rg-meta')).toContainText(scope, { useInnerText: false });
 			await expect(page.locator('#req-scope .rg-meta')).not.toContainText(/deep|site language/, {

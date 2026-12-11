@@ -20,6 +20,7 @@ const HELD_WORDS = {
 	'safe-browsing-flagged': "Google's Safe Browsing lists flag the site or a script it loads",
 	'threat-listed': 'URLhaus, PhishStats or Cloudflare lists the site as phishing or malware',
 	'exposed-files': 'the site serves exposed files such as .git, .env or backups',
+	'owner-probe': "the owner's CORS or open-redirect check found a problem",
 	'no-score': 'the review has no score',
 	'timed-out': 'the review ran out of time',
 	'too-few-pages': 'fewer than ' + publish.MIN_PAGES + ' pages were analyzed',
@@ -478,6 +479,20 @@ const STYLE = `
     .fix-diff-st { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: #e3f5f6; color: var(--teal); font: bold 12px Arial, sans-serif; }
     .fix-diff-st[data-status="pending"] { background: #fff1d6; color: #7a4d00; }
     .fix-diff-st[data-status="rejected"] { background: #fde2e2; color: #8c1d1d; }
+    .fix-diff-outcomes { margin: 10px 0; padding: 10px 12px; border-left: 4px solid #c5e6e8; background: #f4fbfc; font: 14px/1.45 Arial, sans-serif; }
+    .fix-diff-outcomes[data-tone="warn"] { border-color: #e8c76a; background: #fff9eb; }
+    .fix-diff-outcomes[data-tone="good"] { border-color: #7ab8a0; background: #edf8f2; }
+    .fix-diff-outcomes b { display: block; margin-bottom: 4px; }
+    .fix-diff-verify { margin: 12px 0; }
+    .fix-diff-verify ul { margin: 6px 0 0; padding-left: 1.2rem; }
+    .fix-diff-verify li { margin: 4px 0; }
+    .fix-diff-verify-loop { margin: 10px 0; padding: 10px 12px; border-left: 4px solid #c5e6e8; background: #f4fbfc; font: 14px/1.45 Arial, sans-serif; }
+    .fix-diff-verify-loop[data-tone="warn"] { border-color: #e8c76a; background: #fff9eb; }
+    .fix-diff-verify-loop[data-tone="good"] { border-color: #7ab8a0; background: #edf8f2; }
+    .fix-diff-verify-loop b { display: block; margin-bottom: 4px; }
+    .fix-diff-verify-loop ul { margin: 6px 0 0; padding-left: 1.2rem; }
+    .fix-diff-verify-loop li { margin: 3px 0; }
+    .fix-diff-rereview { margin-top: 8px; }
     pre.log { font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: #0b1418; color: #d6ecef; padding: 10px 12px; border-radius: 8px; }
     .threat-lvl { display: inline-block; padding: 2px 8px; border-radius: 999px; font: bold 11px Arial, sans-serif; text-transform: uppercase; letter-spacing: .04em; background: #e3f5f6; color: var(--teal); }
     .threat-lvl[data-level="critical"] { background: #fde2e2; color: #8c1d1d; }
@@ -796,7 +811,7 @@ const PAGE = `<!DOCTYPE html>
     </section>
     <section id="fix-diff-block">
       <h2>Surgical fix packs</h2>
-      <p class="empty">Git diffs and CMS draft payloads queued from outcome fix packs (#4364). Preview only — Approve or Reject records your decision; nothing is merged or published automatically.</p>
+      <p class="empty">Git diffs and CMS draft payloads queued from outcome fix packs (#4364). Preview only — Approve or Reject records your decision; nothing is merged or published automatically. After approve, outcomes snapshot status (when URL_REVIEW_OUTCOMES_SNAPSHOT is on) and the path to a free re-review / before-after appear below.</p>
       <div class="stats" id="fix-diff-stats"></div>
       <div class="tools">
         <select id="fix-diff-status" aria-label="Fix pack status">
@@ -817,6 +832,28 @@ const PAGE = `<!DOCTYPE html>
       </div>
       <div class="detail" id="fix-diff-detail" hidden></div>
     </section>
+    <section id="finding-feedback-block">
+      <h2>Finding feedback rollup</h2>
+      <p class="empty">Read-only counts from signed-in report feedback (#4694): votes per rule id from url_review_finding_feedback. No email, URL, or host is shown — only aggregated ruleStats for tuning noisy rules.</p>
+      <div class="stats" id="finding-feedback-stats"></div>
+      <div class="tools">
+        <input id="finding-feedback-q" type="search" placeholder="Rule id" aria-label="Filter rules">
+        <select id="finding-feedback-sort" aria-label="Sort rules">
+          <option value="fp">Most false positives</option>
+          <option value="rate">Highest false-positive rate</option>
+          <option value="total">Most votes</option>
+          <option value="rule">Rule id A–Z</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Rule</th><th>Tier</th><th>Votes</th><th>Not accurate</th><th>Rate</th><th>Helpful</th><th>Won't fix</th><th>Muted</th><th>FPR stub</th></tr>
+          </thead>
+          <tbody id="finding-feedback-rows"></tbody>
+        </table>
+      </div>
+    </section>
     <section>
       <h2>Free runs</h2>
       <p class="empty">An address on this list runs as many reviews as it likes, at any size, with the full report open. Nothing is charged.</p>
@@ -826,6 +863,12 @@ const PAGE = `<!DOCTYPE html>
         <button id="free-add" type="button">Add</button>
       </div>
       <div id="free-list"></div>
+    </section>
+    <section id="pilot-block">
+      <h2>Watch pilots</h2>
+      <p class="empty">Waitlist and 30-day pilots for bigger watch caps (#4802). Complimentary, no payment. Expiry reminders (T-7 and T-1) go out on the watch tick when watch mail is on.</p>
+      <div id="pilot-stats" class="stats"></div>
+      <div id="pilot-list"></div>
     </section>
     <section>
       <h2>Owner proofs</h2>
@@ -967,6 +1010,10 @@ const PAGE = `<!DOCTYPE html>
     const offersEl = document.getElementById("offers");
     const notesEl = document.getElementById("notes");
     const freeListEl = document.getElementById("free-list");
+    const pilotStatsEl = document.getElementById("pilot-stats");
+    const pilotListEl = document.getElementById("pilot-list");
+    let pilotData = { rows: [], counts: {} };
+    let lastPilotAt = 0;
     const proofListEl = document.getElementById("proof-list");
     const rerunsEl = document.getElementById("reruns");
     const noticesEl = document.getElementById("owner-notices");
@@ -977,6 +1024,10 @@ const PAGE = `<!DOCTYPE html>
     const fixDiffStatusEl = document.getElementById("fix-diff-status");
     const fixDiffKindEl = document.getElementById("fix-diff-kind");
     const fixDiffQEl = document.getElementById("fix-diff-q");
+    const findingFeedbackStatsEl = document.getElementById("finding-feedback-stats");
+    const findingFeedbackRowsEl = document.getElementById("finding-feedback-rows");
+    const findingFeedbackQEl = document.getElementById("finding-feedback-q");
+    const findingFeedbackSortEl = document.getElementById("finding-feedback-sort");
     const threatStatsEl = document.getElementById("threat-stats");
     const threatRowsEl = document.getElementById("threat-rows");
     const threatDetailEl = document.getElementById("threat-detail");
@@ -1014,6 +1065,8 @@ const PAGE = `<!DOCTYPE html>
     let fixDiffData = { summary: { total: 0, byStatus: {} }, items: [] };
     let selectedFixDiff = "";
     let lastFixDiffAt = 0;
+    let findingFeedbackData = { summary: {}, rules: [] };
+    let lastFindingFeedbackAt = 0;
     let mapMode = "global";
     let mapWorld = null;
     let mapGlobalData = null;
@@ -1272,6 +1325,123 @@ const PAGE = `<!DOCTYPE html>
         freeListEl.appendChild(block);
       });
       if (!(data.freeRuns || []).length) freeListEl.appendChild(Object.assign(node("p", "No address has free runs."), { className: "empty" }));
+    }
+    async function loadPilots() {
+      const body = await deskFetch("/desk/watch-pilot/data");
+      if (!body) return;
+      lastPilotAt = Date.now();
+      pilotData = body;
+      renderPilots();
+    }
+    function renderPilots() {
+      const counts = pilotData.counts || {};
+      pilotStatsEl.replaceChildren();
+      [["Active", counts.active || 0], ["Invited", counts.invited || 0], ["Waitlisted", counts.waitlisted || 0], ["Reminders due", pilotData.reminders || 0]].forEach((chip) => {
+        const el = document.createElement("span");
+        el.className = "stat";
+        el.appendChild(node("b", chip[1] + " "));
+        el.appendChild(document.createTextNode(chip[0]));
+        pilotStatsEl.appendChild(el);
+      });
+      pilotListEl.replaceChildren();
+      (pilotData.rows || []).forEach((item) => {
+        const block = document.createElement("div");
+        block.className = "alert";
+        block.appendChild(node("b", item.email));
+        const meta = document.createElement("div");
+        meta.className = "meta";
+        const parts = [item.status];
+        if (item.pilot) parts.push("cap " + text(item.cap), (item.cadenceAllow || "—") + " checks");
+        else if (item.requestedTier) parts.push("wants " + item.requestedTier + (item.requestedCap ? " (" + item.requestedCap + ")" : ""));
+        if (item.pilotExpiresAt) parts.push((item.pilot ? "expires " : "expired ") + when(item.pilotExpiresAt) + (item.daysLeft != null ? " (" + item.daysLeft + " d left)" : ""));
+        if (!item.pilot && item.createdAt) parts.push("joined " + when(item.createdAt));
+        if (item.note) parts.push(item.note);
+        meta.textContent = parts.filter(Boolean).join(" · ");
+        block.appendChild(meta);
+        if (item.pilot) {
+          const end = document.createElement("button");
+          end.type = "button";
+          end.textContent = "End pilot";
+          end.addEventListener("click", () => {
+            if (!confirm("End the watch pilot for " + item.email + "? Their cap goes back to the free limit.")) return;
+            setWatchPilot({ email: item.email, on: false }, end);
+          });
+          block.appendChild(end);
+        } else if (item.status === "waitlisted" || item.status === "invited" || item.status === "expired") {
+          const defs = item.activateDefaults || { watchSiteLimit: 10, cadenceAllow: "daily", days: 30 };
+          const tools = document.createElement("div");
+          tools.className = "tools";
+          const cap = Object.assign(document.createElement("input"), {
+            type: "number",
+            min: "4",
+            max: "50",
+            step: "1",
+            value: String(defs.watchSiteLimit || 10),
+          });
+          cap.setAttribute("aria-label", "Pilot site cap for " + item.email);
+          const cadence = document.createElement("select");
+          cadence.setAttribute("aria-label", "Pilot cadence for " + item.email);
+          ["daily", "weekly"].forEach((value) => {
+            const option = document.createElement("option");
+            option.value = value;
+            option.textContent = value + " checks";
+            option.selected = value === (defs.cadenceAllow || "daily");
+            cadence.appendChild(option);
+          });
+          const days = Object.assign(document.createElement("input"), {
+            type: "number",
+            min: "7",
+            max: "90",
+            step: "1",
+            value: String(defs.days || 30),
+          });
+          days.setAttribute("aria-label", "Pilot length in days for " + item.email);
+          const note = Object.assign(document.createElement("input"), {
+            type: "text",
+            placeholder: "Desk note (optional)",
+            maxLength: 120,
+            value: item.note || "",
+          });
+          note.setAttribute("aria-label", "Pilot note for " + item.email);
+          const go = document.createElement("button");
+          go.type = "button";
+          go.textContent = "Activate pilot";
+          go.addEventListener("click", () =>
+            setWatchPilot(
+              {
+                email: item.email,
+                on: true,
+                watchSiteLimit: cap.value,
+                cadenceAllow: cadence.value,
+                days: days.value,
+                note: note.value.trim(),
+                lang: item.lang || "",
+              },
+              go
+            )
+          );
+          [cap, cadence, days, note, go].forEach((el) => tools.appendChild(el));
+          block.appendChild(tools);
+        }
+        pilotListEl.appendChild(block);
+      });
+      if (!(pilotData.rows || []).length) pilotListEl.appendChild(Object.assign(node("p", "Nobody is on the waitlist or in a pilot."), { className: "empty" }));
+    }
+    async function setWatchPilot(body, button) {
+      if (button) button.disabled = true;
+      const response = await fetch(deskBase() + "/desk/watch-pilot", {
+        method: "POST",
+        credentials: "include",
+        headers: await deskHeaders(),
+        body: JSON.stringify(body),
+      });
+      if (!response.ok) {
+        const err = await response.json().catch(() => ({}));
+        alert(err.error || "The pilot did not save.");
+        if (button) button.disabled = false;
+        return;
+      }
+      await loadPilots();
     }
     function renderReruns() {
       rerunsEl.replaceChildren();
@@ -1575,8 +1745,10 @@ const PAGE = `<!DOCTYPE html>
       if (!body) return;
       data = body;
       render();
+      if (!lastPilotAt || Date.now() - lastPilotAt > 30000) loadPilots();
       if (!lastThreatsAt || Date.now() - lastThreatsAt > 30000) loadThreats();
       if (!lastFixDiffAt || Date.now() - lastFixDiffAt > 30000) loadFixDiffPacks();
+      if (!lastFindingFeedbackAt || Date.now() - lastFindingFeedbackAt > 30000) loadFindingFeedback();
       if (!lastMapAt || Date.now() - lastMapAt > 60000) loadDeskMaps();
     }
 
@@ -1708,6 +1880,109 @@ const PAGE = `<!DOCTYPE html>
       return item.path || "—";
     }
 
+    function paintFixDiffOutcomes(picked, parent) {
+      const panel = Object.assign(document.createElement("div"), { className: "fix-diff-outcomes", hidden: true });
+      const o = picked && picked.outcomes;
+      if (o) {
+        panel.hidden = false;
+        panel.dataset.tone = o.tone || "neutral";
+        panel.appendChild(node("b", o.label || "Outcomes"));
+        panel.appendChild(document.createTextNode(o.detail || ""));
+      }
+      parent.appendChild(panel);
+    }
+
+    function paintFixDiffVerify(picked, parent) {
+      const v = picked && picked.verify;
+      if (!v || picked.status !== "approved") return;
+      const block = document.createElement("div");
+      block.className = "fix-diff-verify";
+      block.appendChild(node("h2", v.title || "Verify fix → outcomes"));
+      const list = document.createElement("ul");
+      (v.steps || []).forEach((step) => {
+        const li = document.createElement("li");
+        if (step.href) {
+          const a = Object.assign(document.createElement("a"), { href: step.href, target: "_blank", rel: "noopener", textContent: step.label });
+          li.appendChild(a);
+          if (step.detail) li.appendChild(document.createTextNode(" — " + step.detail));
+        } else {
+          li.textContent = step.label + (step.detail ? " — " + step.detail : "");
+        }
+        list.appendChild(li);
+      });
+      block.appendChild(list);
+      const rr = v.rereview;
+      if (rr) {
+        const line = node("p", rr.status === "done"
+          ? "Re-review " + when(rr.at) + (rr.result ? ": " + rr.result.fixed + " of " + (rr.result.items && rr.result.items.length) + " fixed." : ".")
+          : rr.status === "failed" ? "Re-review failed " + when(rr.at) + (rr.error ? ": " + rr.error : "")
+          : "Re-review " + rr.status + " since " + when(rr.at));
+        line.className = "meta fix-diff-rereview";
+        block.appendChild(line);
+        if (rr.reportId) {
+          const fresh = Object.assign(document.createElement("a"), { href: "https://carlosandmunoz.com/qa-review.html?report=" + encodeURIComponent(rr.reportId), target: "_blank", rel: "noopener", textContent: " Open the new report" });
+          line.appendChild(fresh);
+        }
+      }
+      if (v.canQueue && (!rr || rr.status === "failed")) {
+        const row = document.createElement("div");
+        row.className = "fix-edit";
+        const go = Object.assign(document.createElement("button"), { type: "button", textContent: "Queue free re-review" });
+        const said = Object.assign(document.createElement("span"), { className: "meta" });
+        go.addEventListener("click", () => queueFixDiffRereview(picked.id, go, said, () => { loadFixDiffPacks(); }));
+        row.append(go, said);
+        block.appendChild(row);
+      }
+      parent.appendChild(block);
+    }
+
+    function paintFixDiffVerifyLoop(picked, parent) {
+      const raw = picked && picked.verifyLoop;
+      const view = picked && picked.verifyLoopView;
+      if ((!raw || !raw.at) && (!view || view.state === "none")) return;
+      const cap = (view && view.capture) || (raw && raw.capture) || null;
+      const ix = (view && view.indexnow) || (raw && raw.indexnow) || null;
+      if (!cap && !ix && !(view && view.phase) && !(raw && raw.phase)) return;
+      const panel = document.createElement("div");
+      panel.className = "fix-diff-verify-loop";
+      panel.dataset.tone = (view && view.tone) || (cap && cap.ok ? "good" : "warn");
+      const title = (view && view.label) || "Verify loop";
+      panel.appendChild(node("b", title));
+      const phase = (view && view.phase) || (raw && raw.phase) || "";
+      const at = (view && view.at) || (raw && raw.at) || "";
+      const lead = (view && view.detail) || (phase ? phase + (at ? " · " + at : "") : at);
+      if (lead) panel.appendChild(document.createTextNode(lead));
+      const list = document.createElement("ul");
+      if (cap) {
+        const li = document.createElement("li");
+        li.textContent = "Capture: " + (cap.ok ? "OK" : "missing HTML") + (cap.urls && cap.urls.length ? " · " + cap.urls.join(", ") : "");
+        list.appendChild(li);
+        (cap.summaries || []).forEach((row) => {
+          const sum = document.createElement("li");
+          sum.className = "meta";
+          sum.textContent = (row.url || "—") + (row.domHtmlChars != null ? " · " + row.domHtmlChars + " chars" : "");
+          list.appendChild(sum);
+        });
+      }
+      if (ix) {
+        if (ix.desk) {
+          const li = document.createElement("li");
+          li.textContent = "IndexNow desk: " + (ix.desk.label || (ix.desk.ok ? "OK" : "not sent") + (ix.desk.indexnow != null ? " (HTTP " + ix.desk.indexnow + ")" : ""));
+          list.appendChild(li);
+        }
+        if (ix.contentGap) {
+          const li = document.createElement("li");
+          li.textContent = "IndexNow content gap: " + (ix.contentGap.label || (ix.contentGap.ok ? "OK" : "not sent") + (ix.contentGap.indexnow != null ? " (HTTP " + ix.contentGap.indexnow + ")" : ""));
+          list.appendChild(li);
+        }
+        if (!ix.desk && !ix.contentGap && !ix.attempted) {
+          list.appendChild(node("li", "IndexNow: not attempted"));
+        }
+      }
+      if (list.childNodes.length) panel.appendChild(list);
+      parent.appendChild(panel);
+    }
+
     function renderFixDiffPacks() {
       const sum = fixDiffData.summary || {};
       const by = (sum.byStatus || {});
@@ -1808,6 +2083,53 @@ const PAGE = `<!DOCTYPE html>
         [noteIn, approveBtn, rejectBtn, msg].forEach((el) => form.appendChild(el));
         fixDiffDetailEl.appendChild(form);
       }
+      paintFixDiffOutcomes(picked, fixDiffDetailEl);
+      paintFixDiffVerifyLoop(picked, fixDiffDetailEl);
+      if (picked.status === "approved") {
+        paintFixDiffVerify(picked, fixDiffDetailEl);
+        const ixForm = document.createElement("form");
+        ixForm.className = "fix-edit";
+        const keyIn = Object.assign(document.createElement("input"), { type: "text", placeholder: "Customer IndexNow key (hex)", autocomplete: "off" });
+        keyIn.setAttribute("aria-label", "Customer IndexNow key");
+        keyIn.style.width = "min(280px, 100%)";
+        const pingBtn = Object.assign(document.createElement("button"), { type: "button", textContent: "Ping IndexNow" });
+        const ixMsg = Object.assign(document.createElement("span"), { className: "meta" });
+        pingBtn.addEventListener("click", () => pingFixDiffIndexNow(picked.id, keyIn.value.trim(), pingBtn, ixMsg));
+        [keyIn, pingBtn, ixMsg].forEach((el) => ixForm.appendChild(el));
+        fixDiffDetailEl.appendChild(ixForm);
+      }
+    }
+
+    async function queueFixDiffRereview(id, button, said, done) {
+      button.disabled = true;
+      said.textContent = "";
+      const res = await fetch(deskBase() + "/desk/fix-diff/rereview", {
+        method: "POST",
+        credentials: "include",
+        headers: await deskHeaders(),
+        body: JSON.stringify({ id: id })
+      });
+      button.disabled = false;
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok) { said.textContent = out.error || "Could not queue."; return; }
+      said.textContent = "Re-review queued.";
+      if (typeof done === "function") done();
+    }
+
+    async function pingFixDiffIndexNow(id, key, button, said) {
+      if (!key) { said.textContent = "Enter the customer IndexNow key."; return; }
+      button.disabled = true;
+      said.textContent = "";
+      const res = await fetch(deskBase() + "/desk/fix-diff/indexnow", {
+        method: "POST",
+        credentials: "include",
+        headers: await deskHeaders(),
+        body: JSON.stringify({ id: id, key: key })
+      });
+      button.disabled = false;
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok) { said.textContent = out.error || out.note || "IndexNow ping failed."; return; }
+      said.textContent = out.note || (out.deduped ? "Already pinged (deduped)." : "IndexNow ping sent.");
     }
 
     async function decideFixDiff(id, decision, note, button, said) {
@@ -1822,7 +2144,19 @@ const PAGE = `<!DOCTYPE html>
       button.disabled = false;
       const out = await res.json().catch(() => ({}));
       if (!res.ok) { said.textContent = out.error || "Could not save."; return; }
-      said.textContent = decision === "approve" ? "Approved (not published)" : "Rejected";
+      if (decision === "approve") {
+        const oc = out.outcomes;
+        said.textContent = "Approved (not published)" + (oc && oc.label ? " · " + oc.label : "");
+        if (out.pack && out.pack.id) {
+          selectedFixDiff = out.pack.id;
+          const merged = (fixDiffData.items || []).map((item) => (item.id === out.pack.id ? out.pack : item));
+          fixDiffData = Object.assign({}, fixDiffData, { items: merged });
+          renderFixDiffPacks();
+          return;
+        }
+      } else {
+        said.textContent = "Rejected";
+      }
       loadFixDiffPacks();
     }
 
@@ -1832,6 +2166,52 @@ const PAGE = `<!DOCTYPE html>
       lastFixDiffAt = Date.now();
       fixDiffData = body;
       renderFixDiffPacks();
+    }
+
+    function renderFindingFeedback() {
+      const sum = findingFeedbackData.summary || {};
+      const by = sum.byType || {};
+      const chips = [
+        ["Docs read", sum.docsRead || 0],
+        ["Rules", sum.ruleCount || 0],
+        ["Votes", sum.totalVotes || 0],
+        ["Not accurate", by.false_positive || 0],
+        ["Helpful", by.helpful || 0],
+        ["Won't fix", by.wont_fix || 0],
+        ["Muted", by.mute || 0],
+      ];
+      findingFeedbackStatsEl.replaceChildren();
+      chips.forEach(([label, val]) => {
+        const el = document.createElement("span");
+        el.className = "stat";
+        el.textContent = label + ": " + val;
+        findingFeedbackStatsEl.appendChild(el);
+      });
+      const q = findingFeedbackQEl.value.trim().toLowerCase();
+      const list = (findingFeedbackData.rules || []).filter((row) => !q || String(row.ruleId || "").toLowerCase().includes(q));
+      findingFeedbackRowsEl.replaceChildren();
+      if (!list.length) {
+        const tr = document.createElement("tr");
+        tr.appendChild(Object.assign(document.createElement("td"), { colSpan: 9, textContent: q ? "No rules match that filter." : "No feedback saved yet." }));
+        findingFeedbackRowsEl.appendChild(tr);
+        return;
+      }
+      list.forEach((row) => {
+        const tr = document.createElement("tr");
+        [row.ruleId, row.tier, row.total, row.false_positive, row.rate, row.helpful, row.wont_fix, row.mute, row.fprStub].forEach((val) => {
+          tr.appendChild(Object.assign(document.createElement("td"), { textContent: val == null ? "" : String(val) }));
+        });
+        findingFeedbackRowsEl.appendChild(tr);
+      });
+    }
+
+    async function loadFindingFeedback() {
+      const sort = findingFeedbackSortEl.value || "fp";
+      const body = await deskFetch("/desk/finding-feedback/data?sort=" + encodeURIComponent(sort));
+      if (!body) return;
+      lastFindingFeedbackAt = Date.now();
+      findingFeedbackData = body;
+      renderFindingFeedback();
     }
 
     async function loadThreats() {
@@ -1865,7 +2245,13 @@ const PAGE = `<!DOCTYPE html>
       "cert-anomaly": "lookalike",
       "ransomware-news": "ransomware",
       "attack-trend": "cybermap",
-      "ddos-context": "ddos"
+      "ddos-context": "ddos",
+      seo: "seo",
+      geo: "geo",
+      perf: "perf",
+      forms: "forms",
+      privacy: "privacy",
+      media: "media"
     };
     const LINE_LEVEL = { critical: "lvl-critical", high: "lvl-high", watch: "lvl-watch", info: "lvl-info" };
     // The global tab's news themes read as the report's news kinds.
@@ -2141,6 +2527,8 @@ ${SIGN_IN}
     fixDiffQEl.addEventListener("input", renderFixDiffPacks);
     fixDiffStatusEl.addEventListener("change", renderFixDiffPacks);
     fixDiffKindEl.addEventListener("change", renderFixDiffPacks);
+    findingFeedbackQEl.addEventListener("input", renderFindingFeedback);
+    findingFeedbackSortEl.addEventListener("change", loadFindingFeedback);
     mapTabGlobalBtn.addEventListener("click", () => { mapMode = "global"; mapSelectedCc = ""; renderDeskMap(); });
     mapTabOursBtn.addEventListener("click", () => { mapMode = "ours"; mapSelectedCc = ""; renderDeskMap(); });
     mapRangeEl.addEventListener("change", loadDeskMaps);

@@ -84,12 +84,12 @@ val SLICES = listOf(J.cyan, J.violet, J.amber, J.green, J.pink, Color(0xFF7AA2FF
 
 /** The deck: readiness, revenue, visits, alerts and uptime from snapshot.wide.deck, in one row when five fit. */
 @Composable
-fun DeckStrip(deck: List<JsonObject>) {
+fun DeckStrip(deck: List<JsonObject>, modifier: Modifier = Modifier) {
     if (deck.isEmpty()) return
     val items = deck.map { k -> KpiData(k.str("label") ?: "", k.prim("value").text(), k.str("delta"), k.num("dir")?.toInt() ?: 0, k.prim("alert")?.content == "true") }
-    BoxWithConstraints(Modifier.fillMaxWidth()) {
+    BoxWithConstraints(modifier.fillMaxWidth()) {
         if (maxWidth >= 520.dp) Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            items.forEach { Kpi(it.label, it.value, it.delta, it.dir, it.alert, Modifier.weight(1f).fillMaxHeight(), labelLines = 2) }
+            items.forEach { Kpi(it.label, it.value, Modifier.weight(1f).fillMaxHeight(), it.delta, it.dir, it.alert, labelLines = 2) }
         } else Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { KpiPairs(items) }
     }
 }
@@ -270,8 +270,8 @@ private fun FramedLineChart(shown: List<Pair<String, List<Double>>>, labels: Lis
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun Legend(items: List<Triple<String, String, Color>>) {
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+fun Legend(items: List<Triple<String, String, Color>>, modifier: Modifier = Modifier) {
+    FlowRow(modifier, horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
         items.forEach { (name, value, color) ->
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.size(8.dp).clip(RoundedCornerShape(2.dp)).background(color))
@@ -284,10 +284,10 @@ fun Legend(items: List<Triple<String, String, Color>>) {
 
 /** A donut with the total in the middle and a legend with each share. */
 @Composable
-fun Donut(rows: List<Pair<String, Double>>, unit: String = "") {
+fun Donut(rows: List<Pair<String, Double>>, unit: String = "", modifier: Modifier = Modifier) {
     val total = rows.sumOf { it.second }
-    if (rows.isEmpty() || total <= 0) { Muted("No data in this range."); return }
-    BoxWithConstraints(Modifier.fillMaxWidth()) {
+    if (rows.isEmpty() || total <= 0) { Muted("No data in this range.", modifier); return }
+    BoxWithConstraints(modifier.fillMaxWidth()) {
         if (maxWidth < 300.dp) Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) { DonutRing(rows, total, unit); DonutLegend(rows, total) }
         else Row(verticalAlignment = Alignment.CenterVertically) { DonutRing(rows, total, unit); Spacer(Modifier.width(14.dp)); Box(Modifier.weight(1f)) { DonutLegend(rows, total) } }
     }
@@ -330,9 +330,9 @@ private fun DonutLegend(rows: List<Pair<String, Double>>, total: Double) {
 
 /** Funnel stages as bars against the biggest stage; a stage whose source is down says so instead of counting 0. */
 @Composable
-fun Funnel(steps: List<Pair<String, Double?>>) {
+fun Funnel(steps: List<Pair<String, Double?>>, modifier: Modifier = Modifier) {
     val top = steps.maxOf { it.second ?: 0.0 }.coerceAtLeast(1.0)
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
         steps.forEachIndexed { i, (label, v) ->
             val prev = steps.getOrNull(i - 1)?.second
             Column {
@@ -341,7 +341,7 @@ fun Funnel(steps: List<Pair<String, Double?>>) {
                     Text(v?.let { fmt(it) } ?: "source down", fontFamily = Mono, fontSize = 13.sp, color = if (v == null) J.amber else J.text)
                     if (v != null && prev != null && prev > 0 && v <= prev) Text("  ${(v / prev * 100).toInt()}%", fontFamily = Mono, fontSize = 11.sp, color = J.dim)
                 }
-                GlowBar(((v ?: 0.0) / top).toFloat(), SLICES[i % SLICES.size])
+                GlowBar(((v ?: 0.0) / top).toFloat(), color = SLICES[i % SLICES.size])
             }
         }
     }
@@ -375,9 +375,9 @@ fun TileMatrix(tiles: List<JsonObject>) {
 
 /** 90 days of hourly uptime checks, one cell a day; a day without checks stays empty instead of counting as up. */
 @Composable
-fun UptimeStrip(days: List<Double?>) {
+fun UptimeStrip(days: List<Double?>, modifier: Modifier = Modifier) {
     if (days.isEmpty()) return
-    Canvas(Modifier.fillMaxWidth().height(30.dp)) {
+    Canvas(modifier.fillMaxWidth().height(30.dp)) {
         val gap = 2f
         val w = (size.width - gap * (days.size - 1)) / days.size
         days.forEachIndexed { i, pct ->
@@ -390,10 +390,10 @@ fun UptimeStrip(days: List<Double?>) {
 /** Panels with nothing to show yet, folded into one row of chips; a tap says why. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun NoDataRow(items: List<Pair<String, String>>) {
+fun NoDataRow(items: List<Pair<String, String>>, modifier: Modifier = Modifier) {
     if (items.isEmpty()) return
     var open by remember { mutableStateOf<String?>(null) }
-    Column(Modifier.layoutId(WIDE).fillMaxWidth().padding(horizontal = 14.dp, vertical = 8.dp)
+    Column(modifier.layoutId(WIDE).fillMaxWidth().padding(horizontal = 14.dp, vertical = 8.dp)
         .border(1.dp, J.line, RoundedCornerShape(12.dp)).padding(horizontal = 12.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text("NO DATA YET", fontFamily = Mono, fontSize = 10.sp, letterSpacing = 1.5.sp, color = J.dim, modifier = Modifier.align(Alignment.CenterVertically))
@@ -415,11 +415,11 @@ class Empties { val items = mutableListOf<Pair<String, String>>(); fun add(title
  * so nothing sits on the hinge; elsewhere the list takes about a third.
  */
 @Composable
-fun ListDetail(list: @Composable ColumnScope.() -> Unit, detail: @Composable ColumnScope.() -> Unit) {
+fun ListDetail(modifier: Modifier = Modifier, list: @Composable ColumnScope.() -> Unit, detail: @Composable ColumnScope.() -> Unit) {
     val hinge = LocalForm.current.hinge?.takeIf { it.vertical }
     val density = LocalDensity.current
     var left by remember { mutableFloatStateOf(0f) }
-    BoxWithConstraints(Modifier.layoutId(WIDE).fillMaxWidth().onGloballyPositioned { left = with(density) { it.positionInWindow().x.toDp().value } }) {
+    BoxWithConstraints(modifier.layoutId(WIDE).fillMaxWidth().onGloballyPositioned { left = with(density) { it.positionInWindow().x.toDp().value } }) {
         val total = maxWidth.value
         val split = hinge?.let { it.left - left }?.takeIf { it in 220f..(total - 280f) }
         val listW = split ?: minOf(300f, total * 0.36f)

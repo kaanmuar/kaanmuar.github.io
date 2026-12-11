@@ -21,10 +21,13 @@ const live = require('./build-live-reports');
 const { siteKind } = require('./tips-studio/site-assets');
 const { tldCountry } = require('./live-report-countries');
 const QAReviewScripts = require('../js/qa-review-scripts');
+const { buildTrackedBatch, retainBatch, BATCH_FILE: SOCIAL_BATCH_TRACKED } = require('./live-reports-social-queue');
 
 const ROOT = path.resolve(__dirname, '..');
 const STATE = path.join(__dirname, 'auto-live-reports.state.json');
 const BATCH_DIR = path.join(ROOT, 'previews/auto-live-reports');
+// Tracked copy of the day's social batch so the social job (and a retry) can render without re-ingest (#4457).
+const SOCIAL_BATCH = SOCIAL_BATCH_TRACKED;
 const ENDPOINT =
 	process.env.PUBLISH_URL || 'https://us-central1-carlosm-interactive-cv.cloudfunctions.net/reviewUrl/publishable';
 const POST_EVERY_DAYS = 30;
@@ -37,6 +40,24 @@ const SWEEP_POSTS_PER_BATCH = 2;
 // Rival-sweep comparisons (functions/url-review-rivals.js): a site and its natural competitors in one
 // post. Each competitor's own review gets a card but no post of its own.
 const COMPARE_POSTS_PER_BATCH = 2;
+// Hard cap on every social post in one run (requested + sweep + versus). Render (~1h per ~16 clips)
+// past this hits the workflow's 180m timeout, commit never runs, and state.since freezes (#4444).
+const SOCIAL_POSTS_PER_BATCH = 12;
+
+// Shared with Cloud Functions (functions/live-reports-batch.js) so Firebase can load them (#4723).
+const {
+	needsCardsOnly,
+	sinceLagHours,
+	SAME_DAY_CATCHUP_HOURS,
+	needsSameDayCatchUp,
+} = require('../functions/live-reports-batch');
+
+function clearSocialPending(state) {
+	const next = state && typeof state === 'object' ? Object.assign({}, state) : {};
+	next.socialPending = null;
+	if (fs.existsSync(SOCIAL_BATCH)) fs.unlinkSync(SOCIAL_BATCH);
+	return next;
+}
 
 // Top finding key: [the gap, in a few words; a lesson that is true for any site; hashtags].
 const LESSONS = {
@@ -695,6 +716,12 @@ function output(values) {
 
 async function main() {
 	const opts = args();
+	if (opts['clear-social-pending']) {
+		const cleared = clearSocialPending(fs.existsSync(STATE) ? JSON.parse(fs.readFileSync(STATE, 'utf8')) : {});
+		fs.writeFileSync(STATE, JSON.stringify(cleared, null, 1) + '\n');
+		output({ social_pending: '0', batch: '' });
+		return;
+	}
 	const state = fs.existsSync(STATE)
 		? JSON.parse(fs.readFileSync(STATE, 'utf8'))
 		: { since: new Date(Date.now() - 864e5).toISOString(), posted: {}, recent: [] };
@@ -708,6 +735,7 @@ async function main() {
 	const removed = live.existingItems().length - items.length;
 	const curated = new Set(items.filter((x) => x.card.series !== 'auto').map((x) => bare(x.card.host)));
 	const today = new Date().toISOString().slice(0, 10);
+	const cardsOnly = !!opts['cards-only'];
 	const batch = [];
 	let added = 0;
 	let held = 0;
@@ -741,6 +769,7 @@ async function main() {
 		if (at >= 0) items.splice(at, 1, built);
 		else items.push(built);
 		added += 1;
+		if (cardsOnly) continue;
 		const restricted = await siteKind(
 			host,
 			(report.pages || []).map((page) => page.title || '')
@@ -753,6 +782,7 @@ async function main() {
 		const last = (state.posted || {})[host];
 		if (last && (Date.parse(today) - Date.parse(last)) / 864e5 < POST_EVERY_DAYS) continue;
 		if (source === 'rivals' || source === 'outreach') continue;
+		if (batch.length >= SOCIAL_POSTS_PER_BATCH) continue;
 		if (swept && sweepPosts >= SWEEP_POSTS_PER_BATCH) continue;
 		if (swept) sweepPosts += 1;
 		const score = report.insights.score;
@@ -777,6 +807,8 @@ async function main() {
 
 	let comparePosts = 0;
 	for (const cmp of payload.comparisons || []) {
+		if (cardsOnly) break;
+		if (batch.length >= SOCIAL_POSTS_PER_BATCH) break;
 		if (comparePosts >= COMPARE_POSTS_PER_BATCH) break;
 		const host = bare(cmp.host);
 		const key = 'vs:' + host;
@@ -812,16 +844,35 @@ async function main() {
 	if (added || removed) live.writeAll(items);
 	fs.mkdirSync(BATCH_DIR, { recursive: true });
 	fs.writeFileSync(path.join(BATCH_DIR, 'batch.json'), JSON.stringify(batch, null, 1) + '\n');
+	const batchId = 'auto-' + today;
+	if (!cardsOnly && batch.length) {
+		const tracked = buildTrackedBatch(batchId, batch);
+		fs.mkdirSync(path.dirname(SOCIAL_BATCH), { recursive: true });
+		fs.writeFileSync(SOCIAL_BATCH, JSON.stringify(tracked, null, 1) + '\n');
+		retainBatch(tracked);
+		state.socialPending = { batch: batchId, count: batch.length, at: new Date().toISOString() };
+	} else if (!cardsOnly) {
+		Object.assign(state, clearSocialPending(state));
+	}
 	if (!opts.from) state.since = payload.until || state.since;
 	fs.writeFileSync(STATE, JSON.stringify(state, null, 1) + '\n');
-	console.log('read ' + (payload.read || 0) + ', held ' + JSON.stringify(payload.held || {}));
+	console.log(
+		'read ' +
+			(payload.read || 0) +
+			', held ' +
+			JSON.stringify(payload.held || {}) +
+			(cardsOnly ? ', cards-only' : '') +
+			(state.socialPending ? ', socialPending=' + state.socialPending.count : '')
+	);
 	output({
 		cards: added,
 		removed,
 		social: batch.length,
 		restricted: held,
-		batch: 'auto-' + today,
+		batch: batchId,
 		total: items.length,
+		cards_only: cardsOnly ? '1' : '0',
+		social_pending: state.socialPending ? String(state.socialPending.count) : '0',
 	});
 }
 
@@ -831,4 +882,19 @@ if (require.main === module)
 		process.exit(1);
 	});
 
-module.exports = { fetchPublishable, mergePages, PAGE, copyFor, caseFix, fixLinesFor, playwrightCarouselLines };
+module.exports = {
+	fetchPublishable,
+	mergePages,
+	PAGE,
+	SOCIAL_POSTS_PER_BATCH,
+	SOCIAL_BATCH,
+	SAME_DAY_CATCHUP_HOURS,
+	needsCardsOnly,
+	sinceLagHours,
+	needsSameDayCatchUp,
+	clearSocialPending,
+	copyFor,
+	caseFix,
+	fixLinesFor,
+	playwrightCarouselLines,
+};

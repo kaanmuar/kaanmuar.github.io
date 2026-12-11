@@ -263,6 +263,10 @@
   "text": "Un court fil de discussion X/Threads : quels sont les avantages des audits SEO, ce que couvre l'examen d'URL à la place, une répartition honnête et le tableau de comparaison.",
   "machine": true
  },
+ "A sitemap answers with valid URLs, and AI answer and search crawlers may read the start page.": {
+  "text": "Un plan du site répond avec des URL valides, et les robots de réponse et de recherche IA peuvent lire la page de démarrage.",
+  "machine": true
+ },
  "A sitemap helps search engines discover your pages.": "Un sitemap aide les moteurs de recherche à découvrir vos pages.",
  "A sitemap index in ⟦1⟧, framing limited to its origin, and GA4.": "Un index de sitemaps dans ⟦1⟧, l’intégration en iframe limitée à son origine, et GA4.",
  "A sitemap index, pages that name their language, and robots meta that allows large previews.": "Un index de sitemaps, des pages qui déclarent leur langue et une meta robots qui autorise les grands aperçus.",
@@ -780,6 +784,10 @@
   "text": "Mais certaines pages sont fermées aux robots d’exploration de réponses IA.",
   "machine": true
  },
+ "But SPF needs more than ⟦1⟧ DNS lookups, so it fails everywhere.": {
+  "text": "Mais SPF a besoin de plus de ⟦1⟧ recherches DNS, donc il échoue partout.",
+  "machine": true
+ },
  "But Strict-Transport-Security sets max-age to ⟦1⟧ days, and http:// reaches https through a temporary ⟦2⟧.": "Mais Strict-Transport-Security fixe max-age à ⟦1⟧ jours, et http:// passe à https via une ⟦2⟧ temporaire.",
  "But Strict-Transport-Security sets max-age=⟦1⟧, about ⟦2⟧ minutes, so browsers forget the https-only rule almost as soon as they learn it.": "Mais Strict-Transport-Security fixe max-age=⟦1⟧, environ ⟦2⟧ minutes : les navigateurs oublient la règle https presque aussitôt apprise.",
  "But swiper ⟦1⟧ has a known flaw.": {
@@ -788,6 +796,10 @@
  },
  "But that HTML holds no readable text and no h1: the content is drawn by JavaScript, which most AI crawlers do not run.": "Mais ce HTML ne contient ni texte lisible ni h1 : le contenu est dessiné par JavaScript, que la plupart des crawlers IA n’exécutent pas.",
  "But the ⟦1⟧ tag has no lang attribute, so screen readers guess which voice to use.": "Mais la balise ⟦1⟧ n’a pas d’attribut lang : les lecteurs d’écran devinent quelle voix utiliser.",
+ "But the Barracuda spam blocklist lists the web and mail server ⟦1⟧ (⟦2⟧).": {
+  "text": "Mais la liste de blocage du spam Barracuda répertorie le serveur Web et de messagerie ⟦1⟧ (⟦2⟧).",
+  "machine": true
+ },
  "But the canonical is /content/epm/⟦1⟧, an internal CMS path that redirects to a ⟦2⟧.": "Mais le canonical est /content/epm/⟦1⟧, un chemin interne du CMS qui redirige vers une ⟦2⟧.",
  "But the ci_session_sede_electronica cookie is set without Secure, and no HSTS backs it up.": "Mais le cookie ci_session_sede_electronica est posé sans Secure, et aucun HSTS ne le protège.",
  "But the Consent Mode default sets analytics_storage and ad_storage to granted before a visitor chooses.": "Mais le Consent Mode par défaut met analytics_storage et ad_storage sur granted avant que le visiteur choisisse.",
@@ -965,8 +977,20 @@
   "text": "Vérifiez les versions de la bibliothèque frontale par rapport à une liste de défauts connus sur chaque version et mettez à niveau celles qui sont…",
   "machine": true
  },
+ "Check front-end library versions against a known-flaw list on every release, and upgrade the ones that…": {
+  "text": "Vérifiez les versions de la bibliothèque frontale par rapport à une liste de défauts connus sur chaque version et mettez à niveau celles qui…",
+  "machine": true
+ },
+ "Check front-end library versions against a known-flaw list on every release, and upgrade the ones…": {
+  "text": "Vérifiez les versions de la bibliothèque frontale par rapport à une liste de défauts connus sur chaque version et mettez à niveau celles-ci…",
+  "machine": true
+ },
  "Check front-end library versions against a known-flaw list on every release, and upgrade the…": {
   "text": "Vérifiez les versions de la bibliothèque frontale par rapport à une liste de défauts connus sur chaque version et mettez à niveau le…",
+  "machine": true
+ },
+ "Check front-end library versions against a known-flaw list on every release, and upgrade…": {
+  "text": "Vérifiez les versions de la bibliothèque frontale par rapport à une liste de défauts connus sur chaque version et mettez à niveau…",
   "machine": true
  },
  "Check front-end library versions against a known-flaw list on every release, and…": {
@@ -974,6 +998,10 @@
   "machine": true
  },
  "Check front-end library versions against a known-flaw list on every release…": "Vérifiez les versions des bibliothèques front-end avec une liste de failles connues à chaque release…",
+ "Check front-end library versions against a known-flaw…": {
+  "text": "Vérifiez les versions de la bibliothèque frontale par rapport à une faille connue…",
+  "machine": true
+ },
  "Check it today:": "Vérifiez-le aujourd’hui :",
  "Check it:": "Vérifiez :",
  "Check labels, contrast and headings on your public pages first.": "Vérifiez d'abord les libellés, le contraste et les titres de vos pages publiques.",
@@ -987,6 +1015,10 @@
  "Check your CMS's public URL setting.": "Vérifiez le réglage d’URL publique de votre CMS.",
  "Check your muted text colour against its background in DevTools.": "Vérifiez la couleur de votre texte atténué face à son arrière-plan dans DevTools.",
  "Check your own links after each release, and fix or redirect every one that answers ⟦1⟧.": "Vérifiez vos liens après chaque mise en production, et corrigez ou redirigez tous ceux qui répondent ⟦1⟧.",
+ "Check your own links after each release, and fix or redirect every one that answers…": {
+  "text": "Vérifiez vos propres liens après chaque version et corrigez ou redirigez tous ceux qui répondent…",
+  "machine": true
+ },
  "Check your own links after each release, and fix or redirect every one that…": {
   "text": "Vérifiez vos propres liens après chaque version et corrigez ou redirigez tous ceux qui…",
   "machine": true
@@ -994,6 +1026,10 @@
  "Check your own links after each release, and fix or redirect every one…": "Vérifiez vos propres liens après chaque release, et corrigez ou redirigez chacun…",
  "Check your own links after each release, and fix or redirect every…": {
   "text": "Vérifiez vos propres liens après chaque version et corrigez ou redirigez chaque…",
+  "machine": true
+ },
+ "Check your own links after each release, and fix or redirect…": {
+  "text": "Vérifiez vos propres liens après chaque version et corrigez ou redirigez…",
   "machine": true
  },
  "Check your response headers for Content-Security-Policy.": "Vérifiez la présence de Content-Security-Policy dans vos en-têtes de réponse.",
@@ -1036,6 +1072,10 @@
  "Complete report: link in bio.": "Rapport complet : lien dans la bio.",
  "Confirm this:": "Confirmez ceci :",
  "Consent means before, too.": "Le consentement, c’est aussi avant.",
+ "Content gap matrix recommends ⟦1⟧ merges, ⟦2⟧ redirects and ⟦3⟧ rewrites, and AI answer and search crawlers may read the start page.": {
+  "text": "La matrice d'écart de contenu recommande ⟦1⟧ fusions, ⟦2⟧ redirections et ⟦3⟧ réécritures, et les robots de réponse et de recherche IA peuvent lire la page de démarrage.",
+  "machine": true
+ },
  "Content-Security-Policy-Report-Only: default-src 'self'; img-src 'self' data: https:; report-to csp.": "Content-Security-Policy-Report-Only: default-src 'self'; img-src 'self' data: https:; report-to csp.",
  "Content-Security-Policy, X-Content-Type-Options, Referrer-Policy, and Permissions-Policy.": "Content-Security-Policy, X-Content-Type-Options, Referrer-Policy et Permissions-Policy.",
  "Contraloría's sitemap sits on port ⟦1⟧.": "Le sitemap de la Contraloría est sur le port ⟦1⟧.",
@@ -1093,6 +1133,10 @@
   "text": "Décidez par bot en ⟦1⟧ : autorisez les moteurs de réponse par lesquels vous souhaitez être cités par…",
   "machine": true
  },
+ "Decide per bot in ⟦1⟧: allow the answer engines you want to be cited…": {
+  "text": "Décidez par bot en ⟦1⟧ : autorisez les moteurs de réponse que vous souhaitez à être cités…",
+  "machine": true
+ },
  "Decide per bot in ⟦1⟧: allow the answer engines you want to be…": "Décidez bot par bot dans ⟦1⟧ : autorisez les moteurs de réponse par lesquels vous voulez être…",
  "Decide per bot in ⟦1⟧: allow the answer engines you want…": {
   "text": "Choisissez par bot en ⟦1⟧ : autorisez les moteurs de réponse que vous souhaitez…",
@@ -1143,6 +1187,8 @@
  "Don't let the CMS fill it from the latest post.": "Ne laissez pas le CMS le remplir avec le dernier article.",
  "Drafts plans from your own data and never posts or changes anything without your yes.": "Rédige des plans à partir de vos propres données et ne publie ni ne modifie jamais rien sans votre accord.",
  "Drafts plans from your own data and never posts or…": "Rédige des plans à partir de vos propres données et ne publie ni…",
+ "Drop a URL for a soft preview — no account needed.": "Déposez une URL pour un aperçu soft — sans compte.",
+ "Drop any URL for a soft preview — no account needed.": "Déposez une URL pour un aperçu soft — sans compte.",
  "Drop maximum-scale and user-scalable from the viewport so people can zoom to ⟦1⟧.": "Retirez maximum-scale et user-scalable du viewport pour qu’on puisse zoomer jusqu’à ⟦1⟧.",
  "Drop maximum-scale and user-scalable=no from the viewport tag.": "Retirez maximum-scale et user-scalable=no de la balise viewport.",
  "Drop maximum-scale and user-scalable=no from the viewport, so people with low vision can enlarge text.": "Retirez maximum-scale et user-scalable=no du viewport, pour que les malvoyants puissent agrandir le texte.",
@@ -1184,6 +1230,10 @@
  "Every ebook page has its own title, description, and share card, and pages pass Core Web Vitals for real visitors.": "Chaque page d’ebook a son propre titre, sa description et sa carte de partage, et les pages passent les Core Web Vitals pour les vrais visiteurs.",
  "Every external link that was checked answered, and AI answer and search crawlers may read the start page.": {
   "text": "Chaque lien externe qui a été vérifié a répondu, et les robots de réponse et de recherche IA peuvent lire la page de démarrage.",
+  "machine": true
+ },
+ "Every external link that was checked answered, and model-training crawlers are blocked by choice.": {
+  "text": "Chaque lien externe vérifié a répondu et les robots de formation de modèles sont bloqués par choix.",
   "machine": true
  },
  "Every hop costs a round trip, and crawlers can stop following a long chain before they reach the page.": "Chaque saut coûte un aller-retour, et les robots d’exploration peuvent abandonner une longue chaîne avant d’atteindre la page.",
@@ -1334,8 +1384,16 @@
   "text": "Donnez à chaque bouton un texte ou une étiquette aria, afin qu'un lecteur d'écran puisse…",
   "machine": true
  },
+ "Give every button text or an aria-label, so a screen reader…": {
+  "text": "Donnez à chaque bouton un texte ou une étiquette aria, donc un lecteur d'écran…",
+  "machine": true
+ },
  "Give every field a ⟦1⟧ or an aria-label.": "Donnez à chaque champ un ⟦1⟧ ou un aria-label.",
  "Give every input a visible label tied to it with for and id.": "Donnez à chaque champ un libellé visible, relié par for et id.",
+ "Give every input a visible label tied to it with for and id…": {
+  "text": "Donnez à chaque entrée une étiquette visible qui lui est liée avec for et id…",
+  "machine": true
+ },
  "Give every link text that says where it goes.": "Donnez à chaque lien un texte qui dit où il mène.",
  "Give every page a canonical link, even when only one address serves it.": "Donnez à chaque page un lien canonical, même si une seule adresse la sert.",
  "Give every page a unique ⟦1⟧.": "Donnez à chaque page un ⟦1⟧ unique.",
@@ -1414,6 +1472,10 @@
  "His advice is to encode brackets and use the same form in every link, canonical tag, sitemap and piece of structured data.": "Son conseil : encoder les crochets et utiliser la même forme dans chaque lien, balise canonical, sitemap et donnée structurée.",
  "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads.": {
   "text": "Conservez chaque balise jusqu'à ce que vous obteniez le consentement, ou définissez les paramètres par défaut du mode de consentement de Google v2 sur refusé avant le chargement de toute balise.",
+  "machine": true
+ },
+ "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads…": {
+  "text": "Conservez chaque balise jusqu'à ce que vous obteniez le consentement, ou définissez les paramètres par défaut du mode de consentement de Google v2 sur refusé avant le chargement d'une balise…",
   "machine": true
  },
  "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before…": {
@@ -1680,6 +1742,10 @@
   "text": "Chargez chaque balise de mesure une fois, à partir d'un seul endroit, afin que chaque visite compte une fois.",
   "machine": true
  },
+ "Load each measurement tag once, from one place, so every visit counts…": {
+  "text": "Chargez chaque balise de mesure une fois, à partir d’un seul endroit, pour que chaque visite compte…",
+  "machine": true
+ },
  "Load each measurement tag once, from one place, so every visit…": {
   "text": "Chargez chaque étiquette de mesure une fois, à partir d’un seul endroit, donc à chaque visite…",
   "machine": true
@@ -1694,12 +1760,18 @@
   "text": "Chargez le suivi uniquement après un choix de consentement, ou utilisez le mode consentement v2 pour que les balises attendent…",
   "machine": true
  },
+ "Load tracking only after a consent choice, or use Consent Mode v2 so…": {
+  "text": "Chargez le suivi uniquement après un choix de consentement, ou utilisez le mode consentement v2 pour…",
+  "machine": true
+ },
  "Load your page and press Tab once.": "Chargez votre page et appuyez une fois sur Tab.",
  "Load your page on a slow connection and watch it settle.": "Chargez votre page sur une connexion lente et regardez-la se stabiliser.",
  "Logos and slogans often grab the h1.": "Logos et slogans s’accaparent souvent le h1.",
  "Lonely Planet's home is ⟦1⟧ MB of HTML.": "L’accueil de Lonely Planet pèse ⟦1⟧ Mo de HTML.",
  "Look at the server before the front end.": "Regardez le serveur avant le front-end.",
  "Look for this today:": "Cherchez ceci aujourd’hui :",
+ "Looks fine to you.": "Ça a l’air bien pour vous.",
+ "Looks fine to you. The public URL may not.": "Ça a l’air bien pour vous. L’URL publique, pas toujours.",
  "Low-vision visitors rely on zoom.": "Les visiteurs malvoyants comptent sur le zoom.",
  "Lowercase, no spaces, one naming sheet.": "Minuscules, sans espaces, une seule feuille de nommage.",
  "Made-up paths get a real ⟦1⟧, the page text is in the HTML, and the start page declares Spanish for Colombia.": "Les chemins inventés reçoivent une vraie ⟦1⟧, le texte de la page est dans le HTML, et la page de démarrage déclare l’espagnol de Colombie.",
@@ -1851,6 +1923,10 @@
  "One attribute fixes every page.": "Un seul attribut corrige toutes les pages.",
  "One attribute makes it usable by voice.": "Un seul attribut le rend utilisable à la voix.",
  "One attribute per page.": "Un attribut par page.",
+ "One automated analysis of public pages on ⟦1⟧ Dec ⟦2⟧, requested through QA-lab URL Review.": {
+  "text": "Une analyse automatisée des pages publiques le ⟦1⟧ décembre ⟦2⟧, demandée via QA-lab URL Review.",
+  "machine": true
+ },
  "One automated analysis of public pages on ⟦1⟧ Nov ⟦2⟧, one of the most visited sites in its country, from QA-lab URL Review's country sweep.": {
   "text": "Une analyse automatisée des pages publiques du ⟦1⟧ novembre ⟦2⟧, l'un des sites les plus visités de son pays, à partir du balayage national de QA-lab URL Review.",
   "machine": true
@@ -1879,6 +1955,10 @@
  "One server setting covers them all.": "Un seul réglage serveur les couvre toutes.",
  "One site, one GA4 property, one ⟦1⟧.": "Un site, une propriété GA4, un ⟦1⟧.",
  "One stray comma hides all of it.": "Une virgule égarée masque tout.",
+ "One stray comma hides all of…": {
+  "text": "Une virgule égarée cache tout…",
+  "machine": true
+ },
  "One stray comma hides all…": {
   "text": "Une virgule égarée cache tout…",
   "machine": true
@@ -2089,6 +2169,10 @@
   "text": "Redirigez chaque requête http vers https avec un ⟦1⟧ permanent, puis ajoutez…",
   "machine": true
  },
+ "Redirect every http request to https with one permanent ⟦1⟧, then…": {
+  "text": "Redirigez chaque requête http vers https avec un ⟦1⟧ permanent, puis…",
+  "machine": true
+ },
  "Redirect every http request to https with one permanent…": {
   "text": "Redirigez chaque requête http vers https avec un permanent…",
   "machine": true
@@ -2111,6 +2195,10 @@
  "Render the main text on the server, or prerender the start page.": "Rendez le texte principal côté serveur, ou pré-rendez la page d’accueil.",
  "Render the title, a description, and the main text on the server, so crawlers and AI answers can read them.": "Rendez le titre, une description et le texte principal côté serveur, pour que robots et réponses IA puissent les lire.",
  "Renew the TLS certificate automatically, and alert well before it expires.": "Renouvelez le certificat TLS automatiquement, et alertez bien avant son expiration.",
+ "Renew the TLS certificate automatically, and alert…": {
+  "text": "Renouvelez automatiquement le certificat TLS et alertez…",
+  "machine": true
+ },
  "Replace ALLOW-FROM with Content-Security-Policy: frame-ancestors 'self' plus the one partner you allow.": "Remplacez ALLOW-FROM par Content-Security-Policy: frame-ancestors 'self' plus le seul partenaire autorisé.",
  "Report link sits in the bio.": "Le lien du rapport est dans la bio.",
  "Report-Only shows what would be blocked, so you can enforce with confidence a week later.": "Report-Only montre ce qui serait bloqué : vous pouvez appliquer en toute confiance une semaine plus tard.",
@@ -2123,6 +2211,10 @@
  },
  "Resize images to at most twice the width they are shown at, and give phones smaller…": {
   "text": "Redimensionnez les images à au plus deux fois la largeur sur laquelle elles sont affichées et réduisez la taille des téléphones…",
+  "machine": true
+ },
+ "Resize images to at most twice the width they are shown at, and give…": {
+  "text": "Redimensionnez les images à au plus deux fois la largeur à laquelle elles sont affichées et donnez…",
   "machine": true
  },
  "Retire the UA- tag; feed one GA4 property through Tag Manager or gtag, not both.": "Retirez la balise UA- ; alimentez une seule propriété GA4 via Tag Manager ou gtag, pas les deux.",
@@ -2317,6 +2409,10 @@
   "machine": true
  },
  "SEO ⟦1⟧, GEO ⟦2⟧, Analytics ⟦3⟧, Security ⟦4⟧, A11y ⟦5⟧, Speed ⟦6⟧. ⟦7⟧, ⟦8⟧ page analyzed, ⟦9⟧ Oct ⟦10⟧.": "SEO ⟦1⟧, GEO ⟦2⟧, Analytics ⟦3⟧, Sécurité ⟦4⟧, A11y ⟦5⟧, Vitesse ⟦6⟧. ⟦7⟧, ⟦8⟧ page analysée, ⟦9⟧ oct. ⟦10⟧.",
+ "SEO ⟦1⟧, GEO ⟦2⟧, Analytics ⟦3⟧, Security ⟦4⟧, A11y ⟦5⟧, Speed ⟦6⟧. ⟦7⟧, ⟦8⟧ pages analyzed, ⟦9⟧ Dec ⟦10⟧.": {
+  "text": "SEO ⟦1⟧, GEO ⟦2⟧, Analytics ⟦3⟧, Sécurité ⟦4⟧, A11y ⟦5⟧, Vitesse ⟦6⟧. ⟦7⟧, ⟦8⟧ pages analysées, ⟦9⟧ décembre ⟦10⟧.",
+  "machine": true
+ },
  "SEO ⟦1⟧, GEO ⟦2⟧, Analytics ⟦3⟧, Security ⟦4⟧, A11y ⟦5⟧, Speed ⟦6⟧. ⟦7⟧, ⟦8⟧ pages analyzed, ⟦9⟧ Nov ⟦10⟧.": {
   "text": "SEO ⟦1⟧, GEO ⟦2⟧, Analytics ⟦3⟧, Sécurité ⟦4⟧, A11y ⟦5⟧, Vitesse ⟦6⟧. ⟦7⟧, ⟦8⟧ pages analysées, ⟦9⟧ novembre ⟦10⟧.",
   "machine": true
@@ -2354,6 +2450,10 @@
  },
  "Serve ⟦1⟧ from the same host as the pages it lists, and…": {
   "text": "Servez ⟦1⟧ du même hôte que les pages qu'il répertorie, et…",
+  "machine": true
+ },
+ "Serve ⟦1⟧ from the same host as the pages…": {
+  "text": "Servir ⟦1⟧ du même hôte que les pages…",
   "machine": true
  },
  "Serve a ⟦1⟧ with a Sitemap: line.": "Servez un ⟦1⟧ avec une ligne « Sitemap: ».",
@@ -2660,6 +2760,7 @@
  "The post How Can I Tell If My Images Are Optimized For Multimodal Search? – Ask an SEO appeared first on Search Engine Journal .": "L’article Comment savoir si mes images sont optimisées pour la recherche multimodale ? – Ask an SEO a d’abord été publié sur Search Engine Journal .",
  "The post Spam Guide Update, Restaurant Controls & AI Mode Revenue – SEO Pulse appeared first on Search Engine Journal .": "L’article Mise à jour du guide sur le spam, contrôles pour les restaurants et revenus d’AI Mode – SEO Pulse a d’abord été publié sur Search Engine Journal .",
  "The post What Search Console Can Still Tell You When Indexing Data Lags appeared first on Search Engine Journal .": "L’article Ce que la Search Console peut encore vous apprendre quand les données d’indexation sont en retard a d’abord été publié sur Search Engine Journal .",
+ "The public URL may not.": "L’URL publique, pas toujours.",
  "The Rijksmuseum's HSTS lasts ⟦1⟧ days.": "Le HSTS du Rijksmuseum dure ⟦1⟧ jours.",
  "The score below it is one lab run on a simulated phone.": "Le score en dessous vient d'un seul test en labo sur un téléphone simulé.",
  "The sitemap is a hint.": "Le sitemap est une indication.",
@@ -2716,6 +2817,10 @@
   "text": "Renforcez la politique de sécurité des contenus une directive à la fois, en commençant par…",
   "machine": true
  },
+ "Tighten the content security policy one directive at a time…": {
+  "text": "Renforcer la politique de sécurité des contenus, une directive à la fois…",
+  "machine": true
+ },
  "Time to first byte is a floor for everything else.": "Le temps jusqu’au premier octet est un plancher pour tout le reste.",
  "Time your server in one line.": "Chronométrez votre serveur en une ligne.",
  "Time your server in one line. curl can report when the first byte of the page arrived. ⟦1⟧ suggests a Time to First Byte of ⟦2⟧ seconds or less for most sites.": "Chronométrez votre serveur en une ligne. curl peut indiquer quand le premier octet de la page est arrivé. ⟦1⟧ conseille un Time to First Byte de ⟦2⟧ seconde ou moins pour la plupart des sites.",
@@ -2761,6 +2866,10 @@
  "Unicode still loads Universal Analytics.": "Unicode charge encore Universal Analytics.",
  "Univalle's English link returns a ⟦1⟧.": "Le lien anglais d’Univalle renvoie un ⟦1⟧.",
  "Universal Cart, UCP, WebMCP, intelligent eyewear: the agentic web is arriving.": "Universal Cart, UCP, WebMCP, lunettes intelligentes : le web agentique arrive.",
+ "Unknown paths answer ⟦1⟧, and AI answer and search crawlers may read the start page.": {
+  "text": "Les chemins inconnus répondent ⟦1⟧, et les robots de réponse et de recherche IA peuvent lire la page de démarrage.",
+  "machine": true
+ },
  "URL Review vs SEO audits.": {
   "text": "Révision d’URL vs audits SEO.",
   "machine": true
@@ -2960,6 +3069,8 @@
  "Your guess:": "Votre pronostic :",
  "Your Lighthouse score is not your visitors.": "Votre score Lighthouse ne reflète pas vos visiteurs.",
  "Your share card is a first impression.": "Votre carte de partage, c’est une première impression.",
+ "Your site looks fine to you — the public URL often says something else.": "Votre site vous paraît correct — l’URL publique dit souvent autre chose.",
+ "Your site looks fine to you — the public URL often says something else. Drop a URL for a soft preview — no account needed.": "Votre site vous paraît correct — l’URL publique dit souvent autre chose. Déposez une URL pour un aperçu soft — sans compte.",
  "zhtyyx/codex-seo:": "zhtyyx/codex-seo :",
  "zhuyansen/new-term-radar:": "zhuyansen/new-term-radar:",
  "Zoom is how many people read.": "Beaucoup de gens lisent en zoomant.",

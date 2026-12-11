@@ -7,14 +7,16 @@
        node scripts/open-social-queue.js [--network <one of NETWORKS>] [--batch <name>] [--dry-run]
 
    Bluesky, Threads and Instagram cannot schedule a post, so no network is scheduled ahead: open-social.yml runs this
-   every 30 minutes and it posts what has come due, at most PER_RUN per network a run. Bluesky, Mastodon and Threads
-   post each feed image with its x caption at the post's calendar.csv x slot; Instagram posts the feed image with its
-   instagram caption at the instagram slot, and the story image at the instagram-story slot (ROUTES). A slot more
-   than MISSED_MS old is left alone, so connecting a network does not flood it with the backlog. A network whose
-   secrets are missing is skipped (Threads names THREADS_TOKEN when that is why). Threads Graph calls retry 5xx/429
-   via scripts/threads-api.js (#3841). Threads also uses its composer (scripts/threads-compose.js, #2701): a topic, the
-   clip from the batch's release when it speaks the caption's language, polls in our reply under a quiz, GIFs,
-   quotes, spoilers, location tags and long-form text.
+   every 30 minutes and it posts what has come due, at most PER_RUN per network a run (Telegram PER_RUN_TELEGRAM,
+   #4661). Bluesky, Mastodon and Threads post each feed image with its x caption at the post's calendar.csv x slot;
+   Instagram posts the feed image with its instagram caption at the instagram slot, and the story image at the
+   instagram-story slot (ROUTES). Real Telegram channel Stories (#4667) post from the Mac engagement agent
+   (WebK admin MTProto); open-social's telegram-story route is skipped in CI so it does not fall back to channel
+   photos. A slot more than MISSED_MS old is left alone, so connecting a network does not flood it with the backlog.
+   A network whose secrets are missing is skipped (Threads names THREADS_TOKEN when that is why). Threads Graph
+   calls retry 5xx/429 via scripts/threads-api.js (#3841). Threads also uses its composer (scripts/threads-compose.js,
+   #2701): a topic, the clip from the batch's release when it speaks the caption's language, polls in our reply under
+   a quiz, GIFs, quotes, spoilers, location tags and long-form text.
    Bluesky, Mastodon, Telegram and Instagram use theirs (scripts/open-social-compose.js): videos and reels, polls,
    quotes and replies, content warnings and link cards, each falling back to the plain card.
 
@@ -30,11 +32,13 @@
    face is not posted again.
 
    Every post goes into the ledger assets/social/open-social.json (scripts/social-ledger.js) as sent or failed. A
-   failed post is tried again on the next run while its slot is within reach. Before posting, each run reads the
-   account's latest posts and skips a post one of them already links to, so a ledger that never reached main does
-   not post twice. Hub first (scripts/hub-gate.js), as for Buffer and the Facebook Page. Exits 1 when a network
-   refused a login or a post, after trying the rest. A post that went out on a plainer plan than its first (the card
-   for a refused clip or poll) counts as posted, and the run's line and a GitHub Actions warning name it (#3006).
+   failed post is tried again on the next run while its slot is within reach, and for FAILED_RETRY_MS more after the
+   12h miss window so a transient Telegram URL-fetch miss (run 46334207422 / #4564) is not dropped forever. Before
+   posting, each run reads the account's latest posts and skips a post one of them already links to, so a ledger that
+   never reached main does not post twice. Hub first (scripts/hub-gate.js), as for Buffer and the Facebook Page.
+   Exits 1 when a network refused a login or a post, after trying the rest. A post that went out on a plainer plan
+   than its first (the card for a refused clip or poll) counts as posted, and the run's line and a GitHub Actions
+   warning name it (#3006).
 
    Bluesky createRecord goes through scripts/bluesky-lex.js (@atproto/lex-client Client, MIT, Node >=22);
    PDS discovery uses extractPdsEndpoint from @atproto/lex-password-session. Other Bluesky XRPC stays plain
@@ -76,7 +80,13 @@ const BSKY_VIDEO = 'https://video.bsky.app';
 const CLIPS =
 	'https://github.com/' + (process.env.GITHUB_REPOSITORY || 'kaanmuar/kaanmuar.github.io') + '/releases/download/';
 const PER_RUN = 4;
+// Telegram clears the shared x-slot backlog faster once calendars are near-term (#4661).
+const PER_RUN_TELEGRAM = 12;
+// Channel boost Level 4 unlocks 4 stories/day; portrait story photos until MTProto Stories exist.
+const TELEGRAM_STORIES_PER_DAY = 4;
 const MISSED_MS = 12 * 3600e3;
+// Extra window for posts already ledger-failed on this network (#4564); never-tried slots still stop at MISSED_MS.
+const FAILED_RETRY_MS = 24 * 3600e3;
 // The calendar.csv slot and the captions.json caption each network posts; a story carries no caption.
 const ROUTES = {
 	bluesky: { slot: 'x', caption: 'x' },
@@ -85,13 +95,35 @@ const ROUTES = {
 	instagram: { slot: 'instagram', caption: 'instagram' },
 	'instagram-story': { slot: 'instagram-story', caption: null },
 	telegram: { slot: 'x', caption: 'x' },
+	'telegram-story': { slot: 'instagram-story', caption: null },
 };
 // Networks with one account for every language: each post goes out in its own language (#2606).
-const BRAND = new Set(['telegram']);
+const BRAND = new Set(['telegram', 'telegram-story']);
 // Networks whose ledger is their own file, shared with the Live Reports posts.
-const LEDGERS = { telegram: 'assets/social/telegram.json' };
+const LEDGERS = {
+	telegram: 'assets/social/telegram.json',
+	'telegram-story': 'assets/social/telegram.json',
+};
 // Networks that skip the launch set (#2606).
 const NO_LAUNCH = new Set(['mastodon']);
+
+function perRun(network) {
+	if (network === 'telegram') return PER_RUN_TELEGRAM;
+	if (network === 'telegram-story') return TELEGRAM_STORIES_PER_DAY;
+	return PER_RUN;
+}
+
+/** How many telegram-story posts already went out on the UTC day of `now`. */
+function telegramStoriesToday(book, now) {
+	const day = new Date(now).toISOString().slice(0, 10);
+	let n = 0;
+	for (const entries of Object.values((book && book.posts) || {})) {
+		for (const e of entries || []) {
+			if (e.channel === 'telegram-story' && e.result === 'sent' && String(e.at || '').slice(0, 10) === day) n += 1;
+		}
+	}
+	return n;
+}
 
 function args() {
 	const out = {};
@@ -193,19 +225,25 @@ function posts(batch, root = ROOT, network = 'bluesky') {
 			const quiz = Object.keys(captions).find((other) => captions[other].answer === slug);
 			const answer = captions[slug].answer && captions[captions[slug].answer];
 			const clip = socialClip.fromBatch(batch, slug, captions[slug], clips);
+			// Carousel / loop / story ride the batch Release with clips (#4643); feed stays on Pages.
+			// Default CLIP_BASE to the batch release so Instagram stories work when story/ is
+			// gitignored from Pages (404 on SITE) but uploaded as story-<slug>.jpg (#4959).
+			const releaseBase = String(process.env.CLIP_BASE || CLIPS + batch).replace(/\/$/, '');
+			const siteBase = SITE + '/media/social-posts/' + batch;
 			const slides = [];
 			for (let i = 1; i <= 10; i += 1) {
-				const rel = 'carousel/' + slug + '-' + String(i).padStart(2, '0') + '.jpg';
+				const name = slug + '-' + String(i).padStart(2, '0') + '.jpg';
+				const rel = 'carousel/' + name;
 				if (!fs.existsSync(path.join(dir, rel))) break;
 				slides.push({
-					url: SITE + '/media/social-posts/' + batch + '/' + rel,
+					url: releaseBase ? releaseBase + '/carousel-' + name : siteBase + '/' + rel,
 					file: path.join(dir, rel),
 					alt: captions[slug].alt || captions[slug].title || '',
 				});
 			}
 			// Compare channel-split (#3497): carousel nets use quiz+reveal feed cards when no audit carousel exists.
 			if (slides.length < 2 && quiz && channelSplit.usesPairCarousel(network, slug, captions)) {
-				const pair = channelSplit.pairSlides(SITE + '/media/social-posts/' + batch, slug, captions);
+				const pair = channelSplit.pairSlides(siteBase, slug, captions);
 				if (pair) {
 					pair.forEach((s) =>
 						slides.push({
@@ -224,11 +262,24 @@ function posts(batch, root = ROOT, network = 'bluesky') {
 					else if (network === 'bluesky' || network === 'mastodon') cap.x = merged;
 				}
 			}
-			// Carousel FFmpeg loop (#3498): IG/FB Reels fallback when no matching-language voiced clip.
 			const loopRel = 'loop/' + slug + '.mp4';
-			const loop = fs.existsSync(path.join(dir, loopRel))
-				? { url: SITE + '/media/social-posts/' + batch + '/' + loopRel }
-				: null;
+			const loop =
+				releaseBase && fs.existsSync(path.join(dir, loopRel))
+					? { url: releaseBase + '/loop-' + slug + '.mp4' }
+					: null;
+			const mediaUrl =
+				asset.startsWith('story/') && releaseBase
+					? releaseBase + '/story-' + path.basename(asset)
+					: siteBase + '/' + asset;
+			const storyRel = 'story/' + slug + '.jpg';
+			const storyFile = path.join(dir, storyRel);
+			const story =
+				network === 'telegram' && fs.existsSync(storyFile)
+					? {
+							url: releaseBase ? releaseBase + '/story-' + slug + '.jpg' : siteBase + '/' + storyRel,
+							file: storyFile,
+						}
+					: null;
 			return Object.assign(
 				{
 					batch,
@@ -236,11 +287,12 @@ function posts(batch, root = ROOT, network = 'bluesky') {
 					cap,
 					at: when[slug].at,
 					image: path.join(dir, asset),
-					url: SITE + '/media/social-posts/' + batch + '/' + asset,
+					url: mediaUrl,
 					clip: clip || undefined,
 				},
 				slides.length >= 2 ? { slides } : {},
 				loop ? { loop } : {},
+				story ? { story } : {},
 				quiz ? { quiz, quizCap: captions[quiz] } : {},
 				answer ? { answerCap: answer } : {}
 			);
@@ -250,6 +302,22 @@ function posts(batch, root = ROOT, network = 'bluesky') {
 // Slots that have come and are not MISSED_MS old, oldest first.
 function due(list, now) {
 	return list.filter((post) => post.at <= now && now - post.at <= MISSED_MS).sort((a, b) => a.at - b.at);
+}
+
+/* Due slots for a live run: within MISSED_MS, or ledger-failed on this network within MISSED_MS + FAILED_RETRY_MS
+   (#4564). Already-sent posts are skipped. Oldest first. */
+function todoFor(network, list, book, now) {
+	return list
+		.filter((post) => {
+			if (post.at > now) return false;
+			const entries = (book && book.posts && book.posts[post.batch + '/' + post.slug]) || [];
+			if (entries.some((e) => e.channel === network && e.result === 'sent')) return false;
+			const age = now - post.at;
+			if (age <= MISSED_MS) return true;
+			const failed = entries.some((e) => e.channel === network && e.result === 'failed');
+			return failed && age <= MISSED_MS + FAILED_RETRY_MS;
+		})
+		.sort((a, b) => a.at - b.at);
 }
 
 const marker = (post) => '/social/' + post.batch + '/' + post.slug + '.html';
@@ -309,6 +377,7 @@ function extras(network, post, face, book) {
 		quote: quiz ? quiz.id : '',
 		slides: post.slides || null,
 		loop: post.loop || null,
+		story: post.story || null,
 		hub: hubUrl(post.batch, post.slug) + '?utm_source=' + network + '&utm_medium=social&utm_campaign=' + post.batch,
 	};
 }
@@ -833,7 +902,6 @@ function instagram(env = process.env, story = false) {
        as for Threads, a refused publish is not retried as a plainer post. */
 		async post(args) {
 			const { url } = args;
-			await served(url);
 			const container = async (params) => {
 				const box = await call('POST', ig + '/media', params);
 				const video = ['REELS', 'VIDEO', 'CAROUSEL'].includes(params.media_type);
@@ -848,8 +916,14 @@ function instagram(env = process.env, story = false) {
 			let creation = '';
 			let uses = [];
 			const plainer = [];
-			if (story) creation = await container({ image_url: url, media_type: 'STORIES' });
-			else {
+			if (story) {
+				// Story JPGs often live on the batch Release (Pages 404s gitignored story/); resolve the
+				// signed release-assets URL so Meta is not blocked by github.com robots (#4959 / #2728).
+				const image = (await released({ url })) || { url };
+				await served(image.url);
+				creation = await container({ image_url: image.url, media_type: 'STORIES' });
+			} else {
+				await served(url);
 				const clip = args.clip && args.clip.lang === args.lang ? await released(args.clip) : null;
 				let refused = null;
 				for (const plan of compose.instagram(Object.assign({}, args, { clip }))) {
@@ -880,34 +954,69 @@ function instagram(env = process.env, story = false) {
 
 // A bot uploads files up to 50 MB; Telegram fetches one by URL only up to 20 MB.
 const TELEGRAM_UPLOAD_MAX = 50 * 1024 * 1024;
+const TELEGRAM_UPLOAD_TYPES = { video: 'video/mp4', photo: 'image/jpeg', cover: 'image/jpeg' };
 
-/* Telegram cannot fetch a release clip by URL: the download redirects to a signed release-assets address that serves
-   it as an application/octet-stream attachment (#3004). The plan's fields as a form, with the clip's bytes as the
-   video; null when the release has no such clip or it is over the upload limit. */
-async function telegramUpload(chat, body) {
-	const res = await fetch(body.video).catch(() => null);
+async function telegramFetchBytes(url, max = TELEGRAM_UPLOAD_MAX) {
+	const res = await fetch(url).catch(() => null);
 	if (!res || !res.ok) return null;
-	if (Number(res.headers.get('content-length')) > TELEGRAM_UPLOAD_MAX) {
+	if (Number(res.headers.get('content-length')) > max) {
 		if (res.body) await res.body.cancel().catch(() => {});
 		return null;
 	}
 	const bytes = Buffer.from(await res.arrayBuffer());
-	if (bytes.length > TELEGRAM_UPLOAD_MAX) return null;
+	return bytes.length > max ? null : bytes;
+}
+
+/* Telegram cannot fetch a release clip by URL: the download redirects to a signed release-assets address that serves
+   it as an application/octet-stream attachment (#3004). It also sometimes cannot fetch our feed/cover JPEGs
+   (run 46334207422 / #4564). Upload the named URL fields as multipart bytes; omit cover when that fetch fails so the
+   clip can still go out. null when a required field (video or photo) is missing or over the upload limit. */
+async function telegramUpload(chat, body, fields) {
 	const form = new FormData();
 	form.append('chat_id', chat);
+	let uploaded = 0;
 	for (const [key, value] of Object.entries(body)) {
-		if (key === 'video')
-			form.append(key, new Blob([bytes], { type: 'video/mp4' }), path.basename(new URL(value).pathname));
-		else form.append(key, typeof value === 'object' ? JSON.stringify(value) : String(value));
+		if (fields.includes(key) && typeof value === 'string' && /^https?:\/\//i.test(value)) {
+			const bytes = await telegramFetchBytes(value);
+			if (!bytes) {
+				if (key === 'cover') continue;
+				return null;
+			}
+			form.append(
+				key,
+				new Blob([bytes], { type: TELEGRAM_UPLOAD_TYPES[key] || 'application/octet-stream' }),
+				path.basename(new URL(value).pathname)
+			);
+			uploaded += 1;
+			continue;
+		}
+		form.append(key, typeof value === 'object' ? JSON.stringify(value) : String(value));
 	}
-	return form;
+	return uploaded ? form : null;
 }
 
 // The @qalab_live channel (TELEGRAM_BOT_TOKEN, TELEGRAM_CHANNEL), where scripts/telegram-live.js posts the Live Reports.
 // A bot cannot read a channel's history, so the ledger alone keeps a post from going out twice.
-function telegram(env = process.env) {
+// story=true is skipped here: real channel Stories need Carlos's WebK admin session on the Mac (#4667).
+function telegram(env = process.env, story = false) {
 	const chat = env.TELEGRAM_CHANNEL || '';
 	let user = '';
+	if (story) {
+		return {
+			ready: false,
+			skipWhy:
+				'Telegram Stories for @qalab_live and its discussion chat post from the Mac engagement agent (agent.js stories, #4667 / #4676)',
+			async login() {
+				return 'Telegram stories (Mac)';
+			},
+			async recent() {
+				return [];
+			},
+			async post() {
+				throw new Error('telegram-story is Mac-only (#4667)');
+			},
+		};
+	}
 	async function call(method, body) {
 		const form = body instanceof FormData;
 		const res = await fetch(
@@ -927,17 +1036,24 @@ function telegram(env = process.env) {
 		}
 		return json.result;
 	}
-	// A clip Telegram refuses to fetch by URL is uploaded instead.
+	// A clip or image Telegram refuses to fetch by URL is uploaded instead (#3004, #4564).
 	async function send(plan) {
 		try {
 			return await call(plan.method, Object.assign({ chat_id: chat }, plan.body));
 		} catch (error) {
-			if (error.status !== 400 || !plan.body.video) throw error;
-			const form = await telegramUpload(chat, plan.body);
-			if (!form) throw Object.assign(new Error(error.message + '; no clip under 50 MB to upload'), { status: 400 });
-			console.log('Telegram could not fetch the clip, uploading it - ' + error.message);
+			if (error.status !== 400) throw error;
+			const fields = plan.body.video ? ['video', 'cover'] : plan.body.photo ? ['photo'] : null;
+			if (!fields) throw error;
+			const form = await telegramUpload(chat, plan.body, fields);
+			const kind = plan.body.video ? 'clip' : 'image';
+			if (!form)
+				throw Object.assign(new Error(error.message + '; no ' + kind + ' under 50 MB to upload'), { status: 400 });
+			console.log('Telegram could not fetch the ' + kind + ', uploading it - ' + error.message);
 			return call(plan.method, form);
 		}
+	}
+	function asMessage(raw) {
+		return Array.isArray(raw) ? raw[0] : raw;
 	}
 	return {
 		ready: Boolean(env.TELEGRAM_BOT_TOKEN && chat),
@@ -954,11 +1070,25 @@ function telegram(env = process.env) {
        plan; any other failure is not retried as a plainer post. */
 		async post(args) {
 			await served(args.url);
+			if (story) {
+				const m = asMessage(
+					await send({
+						uses: ['story'],
+						method: 'sendPhoto',
+						body: { photo: args.url },
+					})
+				);
+				return sent({
+					id: String(m.message_id),
+					url: user ? 'https://t.me/' + user + '/' + m.message_id : '',
+					uses: ['story'],
+				});
+			}
 			let refused = null;
 			const plainer = [];
 			for (const plan of compose.telegram(args)) {
 				try {
-					const m = await send(plan);
+					const m = asMessage(await send(plan));
 					return sent(
 						{ id: String(m.message_id), url: user ? 'https://t.me/' + user + '/' + m.message_id : '', uses: plan.uses },
 						plainer
@@ -981,7 +1111,8 @@ const NETWORKS = {
 	threads,
 	instagram: (env) => instagram(env, false),
 	'instagram-story': (env) => instagram(env, true),
-	telegram,
+	telegram: (env) => telegram(env, false),
+	'telegram-story': (env) => telegram(env, true),
 };
 
 // The face whose language a post speaks, for a brand network that posts every language.
@@ -1084,20 +1215,22 @@ function openOutboxFirestore(env = process.env) {
 async function run(network, client, list, book, { live, now, gate, face = faceRoute.DEFAULT }) {
 	const faceFor = typeof face === 'function' ? face : () => face;
 	const key = (ROUTES[network] || ROUTES.bluesky).caption || 'x';
-	const todo = due(list, now).filter(
-		(post) =>
-			!(book.posts[post.batch + '/' + post.slug] || []).some((e) => e.channel === network && e.result === 'sent')
-	);
+	const limit = perRun(network);
+	let todo = todoFor(network, list, book, now);
+	if (network === 'telegram-story') {
+		const left = Math.max(0, TELEGRAM_STORIES_PER_DAY - telegramStoriesToday(book, now));
+		todo = todo.slice(0, left);
+	}
 	const counts = {
 		posted: 0,
 		already: 0,
 		held: 0,
 		failed: 0,
-		waiting: Math.max(0, todo.length - PER_RUN),
+		waiting: Math.max(0, todo.length - limit),
 		plainer: [],
 	};
 	if (!live) {
-		for (const post of todo.slice(0, PER_RUN)) {
+		for (const post of todo.slice(0, limit)) {
 			const hub = await gate(post.batch, post.slug, post.cap, new Date(now).toISOString());
 			const f = faceFor(post);
 			const text = caption(post, network, f);
@@ -1133,7 +1266,7 @@ async function run(network, client, list, book, { live, now, gate, face = faceRo
 			Object.assign({ channel: network, profile, checked: new Date().toISOString() }, entry)
 		);
 	for (const post of todo) {
-		if (counts.posted >= PER_RUN) break;
+		if (counts.posted >= limit) break;
 		const name = post.batch + '/' + post.slug;
 		const there = recent.find((r) => r.text.includes(marker(post)));
 		if (there) {
@@ -1363,16 +1496,22 @@ if (require.main === module)
 
 module.exports = {
 	PER_RUN,
+	PER_RUN_TELEGRAM,
+	TELEGRAM_STORIES_PER_DAY,
 	MISSED_MS,
+	FAILED_RETRY_MS,
 	ROUTES,
 	NETWORKS,
 	BRAND,
 	LEDGERS,
 	NO_LAUNCH,
+	perRun,
+	telegramStoriesToday,
 	xSlots,
 	allBatches,
 	posts,
 	due,
+	todoFor,
 	caption,
 	ownFace,
 	redditTitle,

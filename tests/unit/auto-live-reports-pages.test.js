@@ -1,8 +1,14 @@
 // auto-live-reports.js reads /publishable page by page (#2038): one request with every review since a stuck cursor
 // ran the function out of memory, and a failed run never moved the cursor.
+// When render times out before commit (#4444), needsCardsOnly tells the watchdog to catch up without clips.
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { fetchPublishable, PAGE } = require('../../scripts/auto-live-reports.js');
+const {
+	fetchPublishable,
+	PAGE,
+	SOCIAL_POSTS_PER_BATCH,
+	needsCardsOnly,
+} = require('../../scripts/auto-live-reports.js');
 
 const page = (since, until, read, host) => ({
 	since,
@@ -45,4 +51,55 @@ test('a page that fails after the first keeps what came back; a first page that 
 		}),
 		/500/
 	);
+});
+
+test('two cancelled Live Reports runs mean the next dispatch should be cards-only (#4444)', () => {
+	assert.equal(SOCIAL_POSTS_PER_BATCH, 12);
+	assert.equal(needsCardsOnly([]), false);
+	assert.equal(
+		needsCardsOnly([
+			{ status: 'completed', conclusion: 'cancelled' },
+			{ status: 'completed', conclusion: 'success' },
+		]),
+		false
+	);
+	assert.equal(
+		needsCardsOnly([
+			{ status: 'completed', conclusion: 'cancelled' },
+			{ status: 'completed', conclusion: 'timed_out' },
+			{ status: 'in_progress', conclusion: null },
+		]),
+		true
+	);
+});
+
+test('needsSameDayCatchUp when since is older than 4h and no social pending (#4483)', () => {
+	const { needsSameDayCatchUp, sinceLagHours, SAME_DAY_CATCHUP_HOURS } = require('../../scripts/auto-live-reports.js');
+	const now = Date.parse('2026-11-27T18:00:00Z');
+	assert.equal(SAME_DAY_CATCHUP_HOURS, 4);
+	assert.equal(sinceLagHours({ since: '2026-11-27T01:22:00Z' }, now) > 4, true);
+	assert.equal(needsSameDayCatchUp({ since: '2026-11-27T01:22:00Z' }, { now }), true);
+	assert.equal(needsSameDayCatchUp({ since: '2026-11-27T16:00:00Z' }, { now }), false);
+	assert.equal(
+		needsSameDayCatchUp({ since: '2026-11-27T01:22:00Z', socialPending: { count: 3 } }, { now }),
+		false
+	);
+	assert.equal(needsSameDayCatchUp({}, { now }), true);
+});
+
+test('clearSocialPending drops the pending marker and the tracked batch file (#4457)', () => {
+	const fs = require('fs');
+	const path = require('path');
+	const os = require('os');
+	const { clearSocialPending, SOCIAL_BATCH } = require('../../scripts/auto-live-reports.js');
+	const dir = path.dirname(SOCIAL_BATCH);
+	fs.mkdirSync(dir, { recursive: true });
+	const existed = fs.existsSync(SOCIAL_BATCH);
+	const prior = existed ? fs.readFileSync(SOCIAL_BATCH, 'utf8') : null;
+	fs.writeFileSync(SOCIAL_BATCH, '{"batch":"auto-test","posts":[1]}\n');
+	const out = clearSocialPending({ since: 'x', socialPending: { batch: 'auto-test', count: 1 } });
+	assert.equal(out.socialPending, null);
+	assert.equal(fs.existsSync(SOCIAL_BATCH), false);
+	if (prior != null) fs.writeFileSync(SOCIAL_BATCH, prior);
+	else if (existed) {/* restored */}
 });

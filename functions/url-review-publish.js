@@ -3,10 +3,13 @@
    The daily Live Reports job (scripts/auto-live-reports.js) reads GET /publishable on reviewUrl.
    It gets the newest complete review per host since a date, already filtered and trimmed: no
    requester name, email, reason, IP, device, page list, log, engine internals, or chat conversation
-   (report.chatTalk and any talk-* finding) ever leave here, nor any exposed-files (sec-exposed*) finding;
-   a report with an exposed file is held back whole, since its summary may name it.
+   (report.chatTalk and any talk-* finding) ever leave here, nor any exposed-files (sec-exposed*) or owner-probe CORS /
+   open-redirect (sec-cors, sec-open-redirect) finding; a report with one that failed is held back whole, since its
+   summary may name it.
    A host whose owner asked to be left out goes in Firestore url_review_unlisted/<host>; an asker who
-   ticked "Don't publish" leaves `unlisted: true` on that one record. */
+   ticked "Don't publish" leaves `unlisted: true` on that one record. A staging review is never published (#4713). */
+
+const stagingGate = require('./url-review-staging-gate');
 
 const MIN_PAGES = 2;
 const OWN_HOSTS = [
@@ -41,6 +44,7 @@ function heldReason(record, unlisted) {
 	if (!host || !/^[a-z0-9.-]+\.[a-z]{2,}$/.test(host) || /^\d+(\.\d+){3}$/.test(host)) return 'not-public';
 	if (RESERVED.test(host) || under(host, OWN_HOSTS)) return 'own-or-test';
 	if (record.test === true) return 'test-run';
+	if (stagingGate.isStaging(record)) return 'staging';
 	if (record.unlisted === true) return 'asker-opted-out';
 	if (under(host, unlisted || [])) return 'unlisted';
 	const score = report.insights && report.insights.score;
@@ -59,6 +63,12 @@ function heldReason(record, unlisted) {
 		return 'threat-listed';
 	if ((report.insights.findings || []).some((f) => /^sec-exposed-/.test(String(f.key || '')) && f.verdict === 'fail'))
 		return 'exposed-files';
+	if (
+		(report.insights.findings || []).some(
+			(f) => (f.key === 'sec-cors' || f.key === 'sec-open-redirect') && f.verdict === 'fail'
+		)
+	)
+		return 'owner-probe';
 	const limits = report.limits || {};
 	const read = limits.pagesRead || (report.pages || []).length;
 	// Reviews before #2016 set timedOut when PageSpeed ran past the deadline, even with every page read.
@@ -104,6 +114,7 @@ function slimCasesForGaps(report, findings) {
 }
 
 function publicReport(report) {
+	const Handles = require('./telegram-handles');
 	const ins = report.insights || {};
 	const geo = ins.geo || {};
 	const psi = report.pagespeed || {};
@@ -112,13 +123,14 @@ function publicReport(report) {
 	const findings = (ins.findings || [])
 		.filter(
 			(f) =>
-				!/^(talk-|sec-exposed|sec-kev$|sec-osv$|sec-drop$|sec-feodo$|sec-breach-news$|sec-cert-anomaly$|sec-targeted$|sec-dmarc-data$|sec-tlsrpt-data$)/.test(
+				!/^(talk-|sec-exposed|sec-cors$|sec-open-redirect$|sec-kev$|sec-osv$|sec-drop$|sec-feodo$|sec-breach-news$|sec-cert-anomaly$|sec-targeted$|sec-dmarc-data$|sec-tlsrpt-data$)/.test(
 					String(f.key || '')
 				)
 		)
 		.map((f) =>
 			pick(f, ['key', 'verdict', 'area', 'severity', 'rank', 'title', 'evidence', 'fix', 'effort', 'msg', 'cases'])
 		);
+	const telegram = Handles.fromSocialLinks((report.observed && report.observed.socialLinks) || []);
 	return {
 		id: report.id,
 		fetchedAt: report.fetchedAt,
@@ -131,6 +143,7 @@ function publicReport(report) {
 			byLayer: (report.counts && report.counts.byLayer) || {},
 		},
 		cases: slimCasesForGaps(report, findings),
+		telegram,
 		observed: {
 			lang: (report.observed && report.observed.lang) || '',
 			signals: pick((report.observed && report.observed.signals) || {}, ['hreflang']),

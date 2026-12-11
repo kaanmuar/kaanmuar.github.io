@@ -249,16 +249,41 @@ const SECTORS = [
 			'clinique médicale',
 			'clinica medica'
 		),
-		peers: [
-			'clinic',
-			'hospital',
-			'telemedicine',
-			'diagnostic-lab',
-			'eye-clinic',
-			'fertility-clinic',
-			'cosmetic-surgery',
-			'mental-health',
-		],
+		peers: ['clinic', 'hospital', 'telemedicine', 'diagnostic-lab', 'fertility-clinic', 'mental-health'],
+	},
+	{
+		// Med-spa / body aesthetic (#4560): booking + trust; keep outreach on UX/forms, never procedures (HWG).
+		key: 'aesthetics',
+		label: 'Aesthetics and medical spas',
+		priority: 81,
+		why: ['bookings', 'leads', 'trust', 'mobile'],
+		reason: 'Consultations and treatments are booked from paid-ad landing pages that break on mobile.',
+		places: t(
+			'medical spa',
+			'clínica estética',
+			'clínica de estética',
+			'Ästhetische Klinik',
+			'centre esthétique',
+			'centro medico estetico'
+		),
+		peers: ['cosmetic-surgery', 'skin-care-clinic'],
+	},
+	{
+		// Apparel / elegance (#4560): split high-SKU fashion out of generic retail.
+		key: 'fashion',
+		label: 'Fashion and apparel',
+		priority: 81,
+		why: ['checkout', 'mobile', 'seo', 'a11y-law'],
+		reason: 'Size and variant pickers on phones decide whether a cart converts; EAA hits fashion e-commerce hard.',
+		places: t(
+			'clothing store',
+			'tienda de ropa',
+			'loja de roupas',
+			'Modegeschäft',
+			'boutique de mode',
+			'negozio di abbigliamento'
+		),
+		peers: ['fashion-retailer', 'apparel-brand', 'footwear-brand', 'cosmetics'],
 	},
 	{
 		key: 'electronics',
@@ -302,34 +327,41 @@ const SECTORS = [
 		peers: ['restaurant-chain', 'fast-food', 'coffee-chain', 'food-delivery'],
 	},
 	{
+		key: 'jewelry',
+		label: 'Jewelry and watches',
+		priority: 80,
+		why: ['checkout', 'trust', 'mobile', 'leads'],
+		reason: 'High-ticket configurators and zoom galleries fail quietly and kill trust before checkout.',
+		places: t('jewelry store', 'joyería', 'joalheria', 'Juwelier', 'bijouterie', 'gioielleria'),
+		peers: ['jewelry-store', 'jewelry-brand', 'watchmaker'],
+	},
+	{
+		key: 'optical',
+		label: 'Opticians and eyewear',
+		priority: 79,
+		why: ['bookings', 'checkout', 'trust'],
+		reason: 'Frame try-on, prescription upload and booking mix retail checkout with clinic trust.',
+		places: t('optician', 'óptica', 'ótica', 'Optiker', 'opticien', 'ottico'),
+		peers: ['optician', 'eye-clinic'],
+	},
+	{
 		key: 'retail',
 		label: 'Stores of all kinds',
-		priority: 80,
+		priority: 78,
 		why: ['checkout', 'seo', 'mobile'],
 		reason: 'Shoppers check stock, hours and prices on the site before they visit or order.',
-		places: t(
-			'boutique',
-			'tienda de ropa',
-			'loja de roupas',
-			'Boutique',
-			'boutique de vêtements',
-			'negozio di abbigliamento'
-		),
+		// Fashion, jewelry and optical have their own sectors (#4560); retail keeps the rest of the high street.
+		places: t('department store', 'almacén', 'loja de departamentos', 'Kaufhaus', 'grand magasin', 'grande magazzino'),
 		peers: [
-			'fashion-retailer',
 			'department-store',
 			'bookstore',
 			'toy-store',
 			'sporting-goods-store',
-			'jewelry-store',
-			'optician',
 			'florist',
 			'pet-store',
 			'bicycle-shop',
 			'convenience-store',
 			'supermarket',
-			'apparel-brand',
-			'footwear-brand',
 		],
 	},
 	{
@@ -575,7 +607,8 @@ const SECTORS = [
 		why: ['bookings', 'mobile', 'seo'],
 		reason: 'Appointments are booked on phones straight from map search.',
 		places: t('hair salon', 'peluquería', 'salão de beleza', 'Friseur', 'salon de coiffure', 'parrucchiere'),
-		peers: ['beauty-salon'],
+		// Nail/barber stay peers (low LTV / Instagram-first); aesthetics sector covers med-spa (#4560).
+		peers: ['beauty-salon', 'nail-salon', 'barber-shop'],
 	},
 	{
 		key: 'drinks',
