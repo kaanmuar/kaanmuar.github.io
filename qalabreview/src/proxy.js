@@ -25,8 +25,21 @@ function rewriteProductHtml(html, requestUrl) {
 	);
 }
 
+// Pin hero readability assets until #5160 lands on Pages (origin lags the PR).
+const HERO_READABILITY = new Set([
+	'/css/qa-review-visual.css',
+	'/js/url-review-hero/landing-boot.js',
+	'/js/url-review-hero/scene.js',
+]);
+const HERO_READABILITY_SHA = '42a1f8bea2';
+
 async function fetchUpstream(request, url) {
-	const upstream = SITE + url.pathname + url.search;
+	const path = url.pathname;
+	if (HERO_READABILITY.has(path)) {
+		const cdn = 'https://cdn.jsdelivr.net/gh/kaanmuar/kaanmuar.github.io@' + HERO_READABILITY_SHA + path + url.search;
+		return fetch(cdn, { cf: { cacheTtl: 60, cacheEverything: true } });
+	}
+	const upstream = SITE + path + url.search;
 	const res = await fetch(upstream, {
 		method: request.method,
 		headers: {
@@ -39,8 +52,8 @@ async function fetchUpstream(request, url) {
 		cf: { cacheTtl: 60, cacheEverything: true },
 	});
 	// Pages/Jekyll still 404s /vendor until main picks up _config include (#5157); keep hero modules live.
-	if (res.status === 404 && url.pathname.startsWith('/vendor/')) {
-		const cdn = 'https://cdn.jsdelivr.net/gh/kaanmuar/kaanmuar.github.io@main' + url.pathname + url.search;
+	if (res.status === 404 && path.startsWith('/vendor/')) {
+		const cdn = 'https://cdn.jsdelivr.net/gh/kaanmuar/kaanmuar.github.io@main' + path + url.search;
 		return fetch(cdn, { cf: { cacheTtl: 86400, cacheEverything: true } });
 	}
 	return res;
