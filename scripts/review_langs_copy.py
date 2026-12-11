@@ -523,11 +523,11 @@ COMPARE_NOTE = {
 
 # The header buttons and the names screen readers give the language and theme toggles (#1410).
 HEADER = {
-    "es": {"lab": "Laboratorio de regresión", "reviews": "Tus revisiones", "tour": "Cómo funciona esta revisión", "report": "Informe", "language": "Idioma", "theme": "Cambiar el modo oscuro"},
-    "pt": {"lab": "Laboratório de regressão", "reviews": "Suas revisões", "tour": "Como funciona esta revisão", "report": "Relatório", "language": "Idioma", "theme": "Alternar o modo escuro"},
-    "de": {"lab": "Regressionslabor", "reviews": "Ihre Prüfungen", "tour": "So funktioniert diese Prüfung", "report": "Bericht", "language": "Sprache", "theme": "Dunkelmodus umschalten"},
-    "fr": {"lab": "Laboratoire de régression", "reviews": "Vos analyses", "tour": "Comment fonctionne cette analyse", "report": "Rapport", "language": "Langue", "theme": "Basculer le mode sombre"},
-    "it": {"lab": "Laboratorio di regressione", "reviews": "Le tue revisioni", "tour": "Come funziona questa revisione", "report": "Report", "language": "Lingua", "theme": "Attiva o disattiva la modalità scura"},
+    "es": {"reviews": "Tus revisiones", "tour": "Cómo funciona esta revisión", "report": "Informe", "language": "Idioma", "theme": "Cambiar el modo oscuro"},
+    "pt": {"reviews": "Suas revisões", "tour": "Como funciona esta revisão", "report": "Relatório", "language": "Idioma", "theme": "Alternar o modo escuro"},
+    "de": {"reviews": "Ihre Prüfungen", "tour": "So funktioniert diese Prüfung", "report": "Bericht", "language": "Sprache", "theme": "Dunkelmodus umschalten"},
+    "fr": {"reviews": "Vos analyses", "tour": "Comment fonctionne cette analyse", "report": "Rapport", "language": "Langue", "theme": "Basculer le mode sombre"},
+    "it": {"reviews": "Le tue revisioni", "tour": "Come funziona questa revisione", "report": "Report", "language": "Lingua", "theme": "Attiva o disattiva la modalità scura"},
 }
 
 # The skip link, the first thing the keyboard reaches on each page.

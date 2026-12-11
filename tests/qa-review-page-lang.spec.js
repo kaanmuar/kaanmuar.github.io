@@ -53,7 +53,7 @@ test.describe('Review page language', () => {
 		await page.goto('/qa-review-es.html');
 		await expect(page.locator('html')).toHaveAttribute('lang', 'es');
 		const top = page.locator('header.topbar');
-		for (const name of ['Laboratorio de regresión', 'Tus revisiones', 'Cómo funciona esta revisión']) {
+		for (const name of ['Tus revisiones', 'Cómo funciona esta revisión']) {
 			await expect(top.getByText(name, { exact: true })).toHaveAttribute('translate', 'no');
 		}
 		await expect(page.locator('#langToggle')).toHaveAttribute('aria-label', 'Idioma');
