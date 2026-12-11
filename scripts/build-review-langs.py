@@ -146,7 +146,6 @@ def header(s, code):
     """The header buttons and the toggle names, hand-written so the page reads in one language before any translator runs."""
     h = HEADER[code]
     mark = f' lang="{code}" translate="no"'
-    s = swap(s, '<a class="btn btn-ghost" href="qa-lab.html">Regression lab</a>', f'<a class="btn btn-ghost" href="qa-lab.html"{mark}>{h["lab"]}</a>')
     s = swap(s, '<a class="btn btn-ghost" href="qa-review-account.html">Your reviews</a>', f'<a class="btn btn-ghost" href="qa-review-account.html"{mark}>{h["reviews"]}</a>', 2)
     s = swap(s, '<button class="btn btn-ghost" id="tour-start-btn" type="button">How this review works</button>', f'<button class="btn btn-ghost" id="tour-start-btn" type="button"{mark}>{h["tour"]}</button>')
     s = swap(s, '<button class="btn btn-ghost" id="share-open" type="button" disabled>Report</button>', f'<button class="btn btn-ghost" id="share-open" type="button" disabled{mark}>{h["report"]}</button>')
