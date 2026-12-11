@@ -31,7 +31,9 @@ function rewriteProductHtml(html, requestUrl) {
 	);
 }
 
-// Pin hero readability assets until #5160 lands on Pages (origin lags the PR).
+/* Pin only scene/CSS/boot until #5160 lands — never HTML.
+   HTML must come from live Pages so #5171/#5172 chrome (no suite/CV/lab,
+   no explorer/cyber stage links) and vs footer stay in effect. */
 const HERO_READABILITY = new Set([
 	'/css/qa-review-visual.css',
 	'/css/qa-review-entry-motion.css',
@@ -39,12 +41,6 @@ const HERO_READABILITY = new Set([
 	'/js/qa-review-entry-phrases.js',
 	'/js/url-review-hero/landing-boot.js',
 	'/js/url-review-hero/scene.js',
-	'/qa-review.html',
-	'/qa-review-es.html',
-	'/qa-review-pt.html',
-	'/qa-review-de.html',
-	'/qa-review-fr.html',
-	'/qa-review-it.html',
 ]);
 const HERO_READABILITY_SHA = '86c7cf6c02732ca6a893b50387ffcad91c10e8c3';
 
