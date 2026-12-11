@@ -7,7 +7,7 @@ const fixRereview = require('./url-review-fix-rereview');
 const fixOffers = require('./url-review-fix-offers');
 const verifyTriage = require('./url-review-fix-diff-verify-triage');
 
-const REPORT_BASE = 'https://carlosandmunoz.com/qa-review.html?report=';
+const REPORT_BASE = 'https://qalabreview.com/qa-review.html?report=';
 
 function cleanPackId(id) {
 	return String(id || '')

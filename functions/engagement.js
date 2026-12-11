@@ -1076,7 +1076,7 @@ function parseAi(text, items) {
 			(ask
 				? t
 				: t
-						.replace(URLS, (u) => (ours && /^(https:\/\/)?carlosandmunoz\.com\b/i.test(u) ? u : ''))
+						.replace(URLS, (u) => (ours && /^(https:\/\/)?(carlosandmunoz|qalabreview)\.com\b/i.test(u) ? u : ''))
 						.replace(/\s{2,}/g, ' ')
 			)
 				.trim()
