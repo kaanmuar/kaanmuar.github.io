@@ -769,9 +769,5 @@
   "a11y-alt",
   "seo-noindex"
  ],
- "socialPending": {
-  "batch": "auto-2026-12-11",
-  "count": 12,
-  "at": "2026-12-11T00:21:46.908Z"
- }
+ "socialPending": null
 }
