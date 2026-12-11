@@ -82,22 +82,22 @@
    {
     "channel": "facebook",
     "profile": "Facebook Page",
-    "id": "1173581715209265",
-    "at": "2026-12-08T00:31:20.767Z",
+    "id": "1384763784723160_122118076605532027",
+    "at": "2026-12-08T00:31:20.000Z",
     "result": "sent",
-    "url": "https://www.facebook.com/reel/1173581715209265",
-    "checked": "2026-12-08T01:34:54.895Z"
+    "url": "https://www.facebook.com/reel/1173581715209265/",
+    "checked": "2026-12-08T13:05:50.258Z"
    }
   ],
   "auto-2026-10-22/07-u-zipdev-com": [
    {
     "channel": "facebook",
     "profile": "Facebook Page",
-    "id": "1384763784723160_122093170929532027",
-    "at": "2026-10-29T22:23:00.000Z",
+    "id": "1384763784723160_122118295497532027",
+    "at": "2026-12-08T23:30:46.000Z",
     "result": "sent",
-    "url": "https://www.facebook.com/photo.php?fbid=122093170929532027&set=a.122093419455532027&type=3",
-    "checked": "2026-10-30T16:07:39.842Z"
+    "url": "https://www.facebook.com/reel/1698779005201745/",
+    "checked": "2026-12-09T02:10:05.410Z"
    }
   ],
   "auto-2026-10-22/08-u-avvillas-com-co": [
@@ -115,11 +115,10 @@
    {
     "channel": "facebook",
     "profile": "Facebook Page",
-    "id": "1384763784723160_122093171037532027",
-    "at": "2026-10-31T17:35:00.000Z",
-    "result": "sent",
-    "url": "https://www.facebook.com/photo.php?fbid=122093171037532027&set=a.122093419455532027&type=3",
-    "checked": "2026-10-31T19:53:12.349Z"
+    "id": "1863194091360251",
+    "at": "2026-12-10T18:36:46.544Z",
+    "result": "queued",
+    "checked": "2026-12-10T18:16:57.679Z"
    }
   ],
   "auto-2026-10-22/10-u-uniminuto-edu": [
@@ -258,33 +257,33 @@
    {
     "channel": "facebook",
     "profile": "Facebook Page",
-    "id": "2342336139894743",
-    "at": "2026-12-08T01:01:28.647Z",
+    "id": "1384763784723160_122118076629532027",
+    "at": "2026-12-08T01:01:29.000Z",
     "result": "sent",
-    "url": "https://www.facebook.com/reel/2342336139894743",
-    "checked": "2026-12-08T01:34:54.895Z"
+    "url": "https://www.facebook.com/reel/2342336139894743/",
+    "checked": "2026-12-08T13:05:50.259Z"
    }
   ],
   "auto-2026-10-24/04-u-kreuzwort-raetsel-net": [
    {
     "channel": "facebook",
     "profile": "Facebook Page",
-    "id": "1384763784723160_122094237915532027",
-    "at": "2026-10-29T23:47:00.000Z",
+    "id": "1384763784723160_122118318717532027",
+    "at": "2026-12-09T02:30:06.000Z",
     "result": "sent",
-    "url": "https://www.facebook.com/photo.php?fbid=122094237915532027&set=a.122093419455532027&type=3",
-    "checked": "2026-10-30T16:07:39.842Z"
+    "url": "https://www.facebook.com/reel/2297944197718333/",
+    "checked": "2026-12-09T13:01:12.805Z"
    }
   ],
   "auto-2026-10-24/05-u-roottcostore-com": [
    {
     "channel": "facebook",
     "profile": "Facebook Page",
-    "id": "1384763784723160_122094238029532027",
-    "at": "2026-10-30T17:30:00.000Z",
+    "id": "1384763784723160_122118496953532027",
+    "at": "2026-12-09T18:33:45.000Z",
     "result": "sent",
-    "url": "https://www.facebook.com/photo.php?fbid=122094238029532027&set=a.122093419455532027&type=3",
-    "checked": "2026-10-30T20:40:08.077Z"
+    "url": "https://www.facebook.com/reel/29242489945423180/",
+    "checked": "2026-12-09T20:03:19.490Z"
    }
   ],
   "auto-2026-10-25/01-u-kemik-gt": [
@@ -591,7 +590,7 @@
     "id": "1384763784723160_122117540823532027",
     "at": "2027-01-03T23:23:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:36.361Z"
+    "checked": "2026-12-10T18:16:57.681Z"
    }
   ],
   "auto-2026-11-02/01-u-edeq-com-co": [
@@ -623,7 +622,7 @@
     "id": "1384763784723160_122114207349532027",
     "at": "2026-12-23T23:26:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:36.361Z"
+    "checked": "2026-12-10T18:16:57.682Z"
    }
   ],
   "auto-2026-11-02/04-u-epa-gov-co": [
@@ -633,7 +632,7 @@
     "id": "1384763784723160_122114521461532027",
     "at": "2026-12-24T23:23:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:36.361Z"
+    "checked": "2026-12-10T18:16:57.682Z"
    }
   ],
   "auto-2026-11-02/05-u-augsburger-allgemeine-de": [
@@ -643,7 +642,7 @@
     "id": "1384763784723160_122114521497532027",
     "at": "2026-12-24T17:46:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:36.361Z"
+    "checked": "2026-12-10T18:16:57.682Z"
    }
   ],
   "auto-2026-11-02/06-u-mercadolibre-com-ec": [
@@ -653,7 +652,7 @@
     "id": "1384763784723160_122114812797532027",
     "at": "2026-12-25T17:24:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:36.361Z"
+    "checked": "2026-12-10T18:16:57.682Z"
    }
   ],
   "auto-2026-11-02/07-vs-voicertool-com": [
@@ -663,7 +662,7 @@
     "id": "1384763784723160_122114813001532027",
     "at": "2026-12-25T18:49:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:36.361Z"
+    "checked": "2026-12-10T18:16:57.682Z"
    }
   ],
   "auto-2026-11-02/08-vs-unn-edu-ng": [
@@ -673,7 +672,7 @@
     "id": "1384763784723160_122115177159532027",
     "at": "2026-12-26T18:43:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:36.361Z"
+    "checked": "2026-12-10T18:16:57.682Z"
    }
   ],
   "auto-2026-11-03/01-u-portal-upb-edu-co": [
@@ -1606,8 +1605,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122112669207532027",
     "at": "2026-12-08T21:42:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-08T00:11:36.373Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/2205404210397013/",
+    "checked": "2026-12-08T23:10:46.716Z"
    }
   ],
   "auto-2026-11-20/39-u-aucklanddental-co-nz": [
@@ -1616,8 +1616,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122112669321532027",
     "at": "2026-12-08T23:06:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-08T00:11:36.373Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1178917487982438/",
+    "checked": "2026-12-08T23:10:46.716Z"
    }
   ],
   "auto-2026-11-20/40-u-aucorsa-es": [
@@ -1626,8 +1627,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122112669471532027",
     "at": "2026-12-09T22:58:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-08T00:11:36.373Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/2157803455103105/",
+    "checked": "2026-12-10T01:49:03.570Z"
    }
   ],
   "auto-2026-11-20/45-u-autoairejimenez-com": [
@@ -1636,8 +1638,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122112669597532027",
     "at": "2026-12-09T17:24:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-08T00:11:36.373Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1643451194225037/",
+    "checked": "2026-12-09T18:13:43.429Z"
    }
   ],
   "auto-2026-11-20/46-u-autocarejersey-com": [
@@ -1646,8 +1649,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122112669681532027",
     "at": "2026-12-10T17:52:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-08T00:11:36.373Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/2189673161920046/",
+    "checked": "2026-12-10T18:16:46.265Z"
    }
   ],
   "auto-2026-11-20/51-u-avellanedaropa-com": [
@@ -1657,7 +1661,7 @@
     "id": "1384763784723160_122112669789532027",
     "at": "2026-12-10T19:16:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:36.373Z"
+    "checked": "2026-12-10T18:16:57.695Z"
    }
   ],
   "auto-2026-11-20/52-u-aventurandoxelmundo-mystrikingly-com": [
@@ -1667,7 +1671,7 @@
     "id": "1384763784723160_122112669981532027",
     "at": "2026-12-11T18:39:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:36.373Z"
+    "checked": "2026-12-10T18:16:57.695Z"
    }
   ],
   "auto-2026-11-20/57-u-azorafly-com": [
@@ -1677,7 +1681,7 @@
     "id": "1384763784723160_122112670077532027",
     "at": "2026-12-11T20:03:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:36.374Z"
+    "checked": "2026-12-10T18:16:57.696Z"
    }
   ],
   "auto-2026-11-20/58-u-azzawizahnaesthetik-at": [
@@ -1687,7 +1691,7 @@
     "id": "1384763784723160_122112670161532027",
     "at": "2026-12-12T20:47:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:36.374Z"
+    "checked": "2026-12-10T18:16:57.696Z"
    }
   ],
   "auto-2026-11-20/63-u-bagnaracentroodontologico-com": [
@@ -1697,7 +1701,7 @@
     "id": "1384763784723160_122112670353532027",
     "at": "2026-12-12T22:13:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:36.374Z"
+    "checked": "2026-12-10T18:16:57.696Z"
    }
   ],
   "auto-2026-11-20/64-u-bahamasair-com": [
@@ -1707,7 +1711,7 @@
     "id": "1384763784723160_122112670437532027",
     "at": "2026-12-13T22:06:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:36.374Z"
+    "checked": "2026-12-10T18:16:57.696Z"
    }
   ],
   "auto-2026-11-20/69-u-uvirtual-unisabana-edu-co": [
@@ -1717,7 +1721,7 @@
     "id": "1384763784723160_122112670581532027",
     "at": "2026-12-13T23:30:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:36.374Z"
+    "checked": "2026-12-10T18:16:57.696Z"
    }
   ],
   "auto-2026-11-20/70-u-bg-com-bo": [
@@ -1727,7 +1731,7 @@
     "id": "1384763784723160_122112670707532027",
     "at": "2026-12-14T23:12:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:36.374Z"
+    "checked": "2026-12-10T18:16:57.696Z"
    }
   ],
   "auto-2026-11-21/01-u-kfintech-com": [
@@ -1748,7 +1752,7 @@
     "id": "1384763784723160_122113034367532027",
     "at": "2026-12-14T17:35:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:36.374Z"
+    "checked": "2026-12-10T18:16:57.696Z"
    }
   ],
   "auto-2026-11-21/03-u-bairesdev-com": [
@@ -1758,7 +1762,7 @@
     "id": "1384763784723160_122113034553532027",
     "at": "2026-12-15T17:54:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:36.374Z"
+    "checked": "2026-12-10T18:16:57.696Z"
    }
   ],
   "auto-2026-11-21/08-u-bancointernacional-com-ec": [
@@ -1768,7 +1772,7 @@
     "id": "1384763784723160_122113034613532027",
     "at": "2026-12-15T19:19:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:36.374Z"
+    "checked": "2026-12-10T18:16:57.696Z"
    }
   ],
   "auto-2026-11-21/09-u-bancoppel-com": [
@@ -1778,7 +1782,7 @@
     "id": "1384763784723160_122113034697532027",
     "at": "2026-12-16T19:34:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:36.374Z"
+    "checked": "2026-12-10T18:16:57.696Z"
    }
   ],
   "auto-2026-11-21/14-u-bankofguam-com": [
@@ -1788,7 +1792,7 @@
     "id": "1384763784723160_122113034799532027",
     "at": "2026-12-16T20:58:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:36.375Z"
+    "checked": "2026-12-10T18:16:57.696Z"
    }
   ],
   "auto-2026-11-21/15-u-banquedesepreuves-com": [
@@ -1798,7 +1802,7 @@
     "id": "1384763784723160_122113034847532027",
     "at": "2026-12-17T20:34:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:36.375Z"
+    "checked": "2026-12-10T18:16:57.696Z"
    }
   ],
   "auto-2026-11-21/20-u-bauwens-de": [
@@ -1808,7 +1812,7 @@
     "id": "1384763784723160_122113035003532027",
     "at": "2026-12-17T21:57:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:36.375Z"
+    "checked": "2026-12-10T18:16:57.697Z"
    }
   ],
   "auto-2026-11-21/21-u-be10x-com": [
@@ -1818,7 +1822,7 @@
     "id": "1384763784723160_122113035039532027",
     "at": "2026-12-18T22:00:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:36.375Z"
+    "checked": "2026-12-10T18:16:57.697Z"
    }
   ],
   "auto-2026-11-21/26-u-bci-cl": [
@@ -1828,7 +1832,7 @@
     "id": "1384763784723160_122113035093532027",
     "at": "2026-12-18T23:25:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:36.375Z"
+    "checked": "2026-12-10T18:16:57.697Z"
    }
   ],
   "auto-2026-11-21/27-u-bcra-gob-ar": [
@@ -1838,7 +1842,7 @@
     "id": "1384763784723160_122113035201532027",
     "at": "2026-12-19T23:23:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:36.375Z"
+    "checked": "2026-12-10T18:16:57.697Z"
    }
   ],
   "auto-2026-11-21/32-u-bebakids-me": [
@@ -1848,7 +1852,7 @@
     "id": "1384763784723160_122113035303532027",
     "at": "2026-12-19T17:46:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:36.375Z"
+    "checked": "2026-12-10T18:16:57.697Z"
    }
   ],
   "auto-2026-11-21/33-u-bedrocklearning-org": [
@@ -1858,7 +1862,7 @@
     "id": "1384763784723160_122113142937532027",
     "at": "2026-12-20T18:06:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:36.375Z"
+    "checked": "2026-12-10T18:16:57.697Z"
    }
   ],
   "auto-2026-11-21/38-u-benattiodontologia-com-br": [
@@ -1868,7 +1872,7 @@
     "id": "1384763784723160_122113143111532027",
     "at": "2026-12-20T19:31:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:36.375Z"
+    "checked": "2026-12-10T18:16:57.697Z"
    }
   ],
   "auto-2026-11-21/39-u-bendita-cl": [
@@ -1878,7 +1882,7 @@
     "id": "1384763784723160_122113523541532027",
     "at": "2026-12-21T18:53:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:36.375Z"
+    "checked": "2026-12-10T18:16:57.697Z"
    }
   ],
   "auto-2026-11-21/44-u-berlin-klimatechnik-de": [
@@ -1888,7 +1892,7 @@
     "id": "1384763784723160_122113523625532027",
     "at": "2026-12-21T20:16:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:36.376Z"
+    "checked": "2026-12-10T18:16:57.697Z"
    }
   ],
   "auto-2026-11-21/45-u-berlin-smile-de": [
@@ -1898,7 +1902,7 @@
     "id": "1384763784723160_122113896777532027",
     "at": "2026-12-22T20:32:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:36.376Z"
+    "checked": "2026-12-10T18:16:57.697Z"
    }
   ],
   "auto-2026-11-21/50-u-berlitz-com": [
@@ -1908,7 +1912,7 @@
     "id": "1384763784723160_122113896819532027",
     "at": "2026-12-22T21:54:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:36.376Z"
+    "checked": "2026-12-10T18:16:57.698Z"
    }
   ],
   "auto-2026-11-21/51-u-bestdentist-com-au": [
@@ -1918,7 +1922,7 @@
     "id": "1384763784723160_122114187951532027",
     "at": "2026-12-23T22:02:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:36.376Z"
+    "checked": "2026-12-10T18:16:57.698Z"
    }
   ],
   "auto-2026-11-21/56-u-bfischool-org": [
@@ -1928,7 +1932,7 @@
     "id": "1384763784723160_122114207379532027",
     "at": "2026-12-23T23:26:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:36.376Z"
+    "checked": "2026-12-10T18:16:57.698Z"
    }
   ],
   "auto-2026-11-21/57-u-bgr-com-ec": [
@@ -1938,7 +1942,7 @@
     "id": "1384763784723160_122114521521532027",
     "at": "2026-12-24T17:46:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:36.376Z"
+    "checked": "2026-12-10T18:16:57.698Z"
    }
   ],
   "auto-2026-11-21/62-u-bienestardentaluy-com": [
@@ -1948,7 +1952,7 @@
     "id": "1384763784723160_122114813031532027",
     "at": "2026-12-25T17:24:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:36.376Z"
+    "checked": "2026-12-10T18:16:57.698Z"
    }
   ],
   "auto-2026-11-22/01-u-haj-gov-bh": [
@@ -1969,7 +1973,7 @@
     "id": "1384763784723160_122114813073532027",
     "at": "2026-12-25T18:49:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:36.376Z"
+    "checked": "2026-12-10T18:16:57.698Z"
    }
   ],
   "auto-2026-11-22/08-u-biosmile-uy": [
@@ -1979,7 +1983,7 @@
     "id": "1384763784723160_122115177201532027",
     "at": "2026-12-26T18:43:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:36.376Z"
+    "checked": "2026-12-10T18:16:57.698Z"
    }
   ],
   "auto-2026-11-22/14-u-bloorwestdental-ca": [
@@ -1989,7 +1993,7 @@
     "id": "1384763784723160_122115177345532027",
     "at": "2026-12-26T20:08:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:36.377Z"
+    "checked": "2026-12-10T18:16:57.698Z"
    }
   ],
   "auto-2026-11-22/20-u-boatlagoonyachting-com": [
@@ -1999,7 +2003,7 @@
     "id": "1384763784723160_122115442803532027",
     "at": "2026-12-27T20:53:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:36.377Z"
+    "checked": "2026-12-10T18:16:57.699Z"
    }
   ],
   "auto-2026-11-22/26-u-bogothai-com": [
@@ -2009,7 +2013,7 @@
     "id": "1384763784723160_122115442833532027",
     "at": "2026-12-27T22:18:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:36.377Z"
+    "checked": "2026-12-10T18:16:57.699Z"
    }
   ],
   "auto-2026-11-22/32-u-boom-com-ec": [
@@ -2019,7 +2023,7 @@
     "id": "1384763784723160_122115775833532027",
     "at": "2026-12-28T21:42:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:36.377Z"
+    "checked": "2026-12-10T18:16:57.699Z"
    }
   ],
   "auto-2026-11-22/38-u-bozogul-at": [
@@ -2029,7 +2033,7 @@
     "id": "1384763784723160_122115833145532027",
     "at": "2026-12-28T23:07:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:36.378Z"
+    "checked": "2026-12-10T18:16:57.699Z"
    }
   ],
   "auto-2026-11-22/44-u-buale-cl": [
@@ -2039,7 +2043,7 @@
     "id": "1384763784723160_122116196547532027",
     "at": "2026-12-29T23:19:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:36.378Z"
+    "checked": "2026-12-10T18:16:57.699Z"
    }
   ],
   "auto-2026-11-22/50-u-bruehwiler-sanitaer-ch": [
@@ -2049,7 +2053,7 @@
     "id": "1384763784723160_122116196577532027",
     "at": "2026-12-29T17:42:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:36.378Z"
+    "checked": "2026-12-10T18:16:57.700Z"
    }
   ],
   "auto-2026-11-22/56-u-bruxellesplombiers-be": [
@@ -2059,7 +2063,7 @@
     "id": "1384763784723160_122116905039532027",
     "at": "2026-12-31T18:56:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:36.378Z"
+    "checked": "2026-12-10T18:16:57.700Z"
    }
   ],
   "auto-2026-11-22/62-u-buenosairesinmob-com-ar": [
@@ -2069,7 +2073,7 @@
     "id": "1384763784723160_122116905093532027",
     "at": "2026-12-31T20:20:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:36.379Z"
+    "checked": "2026-12-10T18:16:57.700Z"
    }
   ],
   "auto-2026-11-27/01-u-decathlon-com-py": [
@@ -2090,7 +2094,7 @@
     "id": "1384763784723160_122116971891532027",
     "at": "2027-01-01T20:13:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:36.379Z"
+    "checked": "2026-12-10T18:16:57.700Z"
    }
   ],
   "auto-2026-11-28/01-u-denner-ch": [
@@ -2111,7 +2115,7 @@
     "id": "1384763784723160_122116971951532027",
     "at": "2027-01-01T21:36:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:36.379Z"
+    "checked": "2026-12-10T18:16:57.700Z"
    }
   ],
   "auto-2026-11-28/08-u-delicatessengourmetpremium-com": [
@@ -2121,7 +2125,7 @@
     "id": "1384763784723160_122117253783532027",
     "at": "2027-01-02T22:22:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:36.379Z"
+    "checked": "2026-12-10T18:16:57.700Z"
    }
   ],
   "auto-2026-11-29/01-u-dentology-com-mx": [
@@ -2142,7 +2146,7 @@
     "id": "1384763784723160_122117315001532027",
     "at": "2027-01-02T23:44:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:36.380Z"
+    "checked": "2026-12-10T18:16:57.701Z"
    }
   ],
   "auto-2026-12-01/01-u-drainageservice-ie": [
@@ -2536,8 +2540,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122116925829532027",
     "at": "2026-12-08T21:42:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-08T00:11:36.381Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1137712635966790/",
+    "checked": "2026-12-08T23:10:46.716Z"
    }
   ],
   "auto-2026-12-04/01-u-felleskjopet-no": [
@@ -2645,8 +2650,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122117236557532027",
     "at": "2026-12-08T21:42:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-08T00:11:36.381Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/photo.php?fbid=122117236557532027&set=a.122093419455532027&type=3",
+    "checked": "2026-12-08T23:10:46.716Z"
    }
   ],
   "auto-2026-12-04/11-u-find247hub-com": [
@@ -2655,8 +2661,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122117236635532027",
     "at": "2026-12-08T23:06:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-08T00:11:36.381Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/photo.php?fbid=122117236635532027&set=a.122093419455532027&type=3",
+    "checked": "2026-12-08T23:10:46.716Z"
    }
   ],
   "auto-2026-12-04/12-u-finnlines-com": [
@@ -2665,8 +2672,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122117236719532027",
     "at": "2026-12-09T22:58:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-08T00:11:36.381Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/photo.php?fbid=122117236719532027&set=a.122093419455532027&type=3",
+    "checked": "2026-12-10T01:49:03.570Z"
    }
   ],
   "auto-2026-12-05/01-u-french-stream-net": [
@@ -2730,8 +2738,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122117520483532027",
     "at": "2026-12-08T21:42:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-08T00:11:36.382Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1473959294079265/",
+    "checked": "2026-12-08T23:10:46.716Z"
    }
   ],
   "auto-2026-12-05/07-u-friocaf-cl": [
@@ -2751,8 +2760,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122117520555532027",
     "at": "2026-12-08T23:06:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-08T00:11:36.382Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1694984398957916/",
+    "checked": "2026-12-08T23:10:46.716Z"
    }
   ],
   "auto-2026-12-05/09-u-friocostaca-com": [
@@ -2761,8 +2771,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122117489925532027",
     "at": "2026-12-09T22:58:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-08T00:11:36.382Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/photo.php?fbid=122117489925532027&set=a.122093419455532027&type=3",
+    "checked": "2026-12-10T01:49:03.570Z"
    }
   ],
   "auto-2026-12-05/10-u-friomania-com": [
@@ -2771,8 +2782,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122117520687532027",
     "at": "2026-12-09T17:24:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-08T00:11:36.382Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1836924144023538/",
+    "checked": "2026-12-09T18:13:43.429Z"
    }
   ],
   "auto-2026-12-05/11-u-friomaxsrl-com": [
@@ -2781,8 +2793,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122117490201532027",
     "at": "2026-12-10T17:52:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-08T00:11:36.382Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/photo.php?fbid=122117490201532027&set=a.122093419455532027&type=3",
+    "checked": "2026-12-10T18:16:46.265Z"
    }
   ],
   "auto-2026-12-05/12-u-friopanama-com": [
@@ -2792,7 +2805,7 @@
     "id": "1384763784723160_122117520753532027",
     "at": "2026-12-10T19:16:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:36.382Z"
+    "checked": "2026-12-10T18:16:57.703Z"
    }
   ],
   "auto-2026-12-06/01-u-globalbank-com-pa": [
@@ -2834,18 +2847,19 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122117650707532027",
     "at": "2026-12-08T21:42:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-08T00:11:36.382Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1507836671238260/",
+    "checked": "2026-12-08T23:10:46.716Z"
    }
   ],
   "auto-2026-12-06/05-u-gimytw-cc": [
    {
     "channel": "facebook",
     "profile": "Facebook Page",
-    "at": "2026-12-08T23:06:00.000Z",
+    "at": "2026-12-10T19:06:57.871Z",
     "result": "failed",
     "error": "Graph 400: gimytw.cc",
-    "checked": "2026-12-08T00:11:47.800Z"
+    "checked": "2026-12-10T18:17:10.637Z"
    }
   ],
   "auto-2026-12-06/06-u-ginklai-lt": [
@@ -2865,8 +2879,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122117650911532027",
     "at": "2026-12-09T22:58:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-08T00:11:47.801Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1424725219734255/",
+    "checked": "2026-12-10T01:49:03.570Z"
    }
   ],
   "auto-2026-12-06/08-u-giratorio-cl": [
@@ -2875,8 +2890,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122117650977532027",
     "at": "2026-12-09T17:24:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-08T00:11:47.801Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/4283242875308409/",
+    "checked": "2026-12-09T18:13:43.429Z"
    }
   ],
   "auto-2026-12-06/09-u-gitana-lt": [
@@ -2885,8 +2901,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122117651013532027",
     "at": "2026-12-10T17:52:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-08T00:11:47.801Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/990052840492250/",
+    "checked": "2026-12-10T18:16:46.265Z"
    }
   ],
   "auto-2026-12-06/10-u-givamblog-com": [
@@ -2896,7 +2913,7 @@
     "id": "1384763784723160_122117651061532027",
     "at": "2026-12-10T19:16:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:47.801Z"
+    "checked": "2026-12-10T18:17:10.637Z"
    }
   ],
   "auto-2026-12-06/11-u-gk-lueftung-ch": [
@@ -2906,7 +2923,7 @@
     "id": "1384763784723160_122117651163532027",
     "at": "2026-12-11T18:39:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:47.801Z"
+    "checked": "2026-12-10T18:17:10.637Z"
    }
   ],
   "auto-2026-12-06/12-u-glajumedia-com": [
@@ -2926,8 +2943,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122118009891532027",
     "at": "2026-12-08T18:54:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-08T00:11:47.801Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1156444933417183/",
+    "checked": "2026-12-08T19:13:39.200Z"
    }
   ],
   "auto-2026-12-07/01-u-guampdn-com": [
@@ -2936,8 +2954,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122117799141532027",
     "at": "2026-12-08T18:54:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-07T06:07:40.341Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1521993310027704/",
+    "checked": "2026-12-08T19:13:39.200Z"
    }
   ],
   "auto-2026-12-07/01-u-harcourtdentalclinic-ie": [
@@ -2946,8 +2965,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122117934315532027",
     "at": "2026-12-08T18:54:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-07T15:11:29.100Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1169990349055728/",
+    "checked": "2026-12-08T19:13:39.200Z"
    }
   ],
   "auto-2026-12-07/02-u-guatemaladental-com": [
@@ -2967,8 +2987,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122117934771532027",
     "at": "2026-12-08T21:42:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-07T15:11:29.100Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/29616215884701925/",
+    "checked": "2026-12-08T23:10:46.716Z"
    }
   ],
   "auto-2026-12-07/02-u-useboom-ai": [
@@ -2977,8 +2998,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122118010131532027",
     "at": "2026-12-08T21:42:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-08T00:11:47.801Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/4461826124068733/",
+    "checked": "2026-12-08T23:10:46.716Z"
    }
   ],
   "auto-2026-12-07/03-u-guernseysports-com": [
@@ -2998,8 +3020,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122117935545532027",
     "at": "2026-12-08T23:06:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-07T15:11:29.100Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1053160467818126/",
+    "checked": "2026-12-08T23:10:46.716Z"
    }
   ],
   "auto-2026-12-07/03-u-portal-unimar-br": [
@@ -3008,8 +3031,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122118010245532027",
     "at": "2026-12-08T23:06:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-08T00:11:47.801Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1540036534619531/",
+    "checked": "2026-12-08T23:10:46.716Z"
    }
   ],
   "auto-2026-12-07/04-u-guerrastribales-es": [
@@ -3018,8 +3042,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122117799471532027",
     "at": "2026-12-08T21:42:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-07T06:07:40.341Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1939773650322006/",
+    "checked": "2026-12-08T23:10:46.716Z"
    }
   ],
   "auto-2026-12-07/04-u-hartvannederland-nl": [
@@ -3028,8 +3053,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122117936205532027",
     "at": "2026-12-09T22:58:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-07T15:11:29.100Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1696165478556899/",
+    "checked": "2026-12-10T01:49:03.570Z"
    }
   ],
   "auto-2026-12-07/05-u-gurk-elektrobau-de": [
@@ -3049,8 +3075,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122117937621532027",
     "at": "2026-12-08T21:42:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-07T15:11:29.100Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1464407005264477/",
+    "checked": "2026-12-08T23:10:46.716Z"
    }
   ],
   "auto-2026-12-07/06-u-guyer-ch": [
@@ -3059,8 +3086,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122117799687532027",
     "at": "2026-12-08T23:06:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-07T06:07:40.341Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/2000791881306866/",
+    "checked": "2026-12-08T23:10:46.716Z"
    }
   ],
   "auto-2026-12-07/06-u-hassconsult-com": [
@@ -3069,8 +3097,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122117938647532027",
     "at": "2026-12-09T17:24:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-07T15:11:29.100Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1434871705075796/",
+    "checked": "2026-12-09T18:13:43.429Z"
    }
   ],
   "auto-2026-12-07/07-u-hachette-com-au": [
@@ -3079,8 +3108,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122117799723532027",
     "at": "2026-12-09T22:58:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-07T06:07:40.341Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/2227881717802113/",
+    "checked": "2026-12-10T01:49:03.570Z"
    }
   ],
   "auto-2026-12-07/07-u-hauptstadt-elektriker-de": [
@@ -3089,8 +3119,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122117938707532027",
     "at": "2026-12-10T17:52:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-07T15:11:29.100Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/2911953109176459/",
+    "checked": "2026-12-10T18:16:46.265Z"
    }
   ],
   "auto-2026-12-07/08-u-haciendoviajes-com-ar": [
@@ -3099,8 +3130,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122117799777532027",
     "at": "2026-12-09T17:24:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-07T06:07:40.341Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1868884367759970/",
+    "checked": "2026-12-09T18:13:43.429Z"
    }
   ],
   "auto-2026-12-07/08-u-hauptstadtklima-de": [
@@ -3119,8 +3151,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122117799861532027",
     "at": "2026-12-10T17:52:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-07T06:07:40.341Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/3476236752557164/",
+    "checked": "2026-12-10T18:16:46.265Z"
    }
   ],
   "auto-2026-12-07/09-u-havergal-on-ca": [
@@ -3170,8 +3203,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122117940477532027",
     "at": "2026-12-08T23:06:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-07T15:11:29.101Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/2690169618094251/",
+    "checked": "2026-12-08T23:10:46.716Z"
    }
   ],
   "auto-2026-12-07/12-u-handypayhaiti-com": [
@@ -3198,120 +3232,736 @@
    {
     "channel": "facebook",
     "profile": "Facebook Page",
-    "id": "1190514516652283",
+    "id": "1384763784723160_122118085875532027",
     "at": "2026-12-09T20:11:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-08T01:35:04.271Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1190514516652283/",
+    "checked": "2026-12-10T01:49:03.570Z"
+   }
+  ],
+  "auto-2026-12-08/01-u-hslu-ch": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118174561532027",
+    "at": "2026-12-09T20:11:00.000Z",
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1639428017956959/",
+    "checked": "2026-12-10T01:49:03.570Z"
+   }
+  ],
+  "auto-2026-12-08/01-u-unsl-edu-ar": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118233307532027",
+    "at": "2026-12-09T20:11:00.000Z",
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1811356499978494/",
+    "checked": "2026-12-10T01:49:03.570Z"
+   }
+  ],
+  "auto-2026-12-08/02-u-chipax-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118233331532027",
+    "at": "2026-12-09T22:58:00.000Z",
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1603861301544128/",
+    "checked": "2026-12-10T01:49:03.570Z"
    }
   ],
   "auto-2026-12-08/02-u-hornybank-com": [
    {
     "channel": "facebook",
     "profile": "Facebook Page",
-    "id": "1502500345278103",
+    "id": "1384763784723160_122118085941532027",
     "at": "2026-12-08T21:42:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-08T01:35:12.939Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1502500345278103/",
+    "checked": "2026-12-08T23:10:46.716Z"
+   }
+  ],
+  "auto-2026-12-08/02-u-huawei-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118174609532027",
+    "at": "2026-12-09T22:58:00.000Z",
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/30663216716600116/",
+    "checked": "2026-12-10T01:49:03.570Z"
    }
   ],
   "auto-2026-12-08/03-u-hostalprovidencia-com": [
    {
     "channel": "facebook",
     "profile": "Facebook Page",
-    "id": "4637756129824960",
+    "id": "1384763784723160_122118085971532027",
     "at": "2026-12-08T21:42:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-08T01:35:23.032Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/4637756129824960/",
+    "checked": "2026-12-08T23:10:46.716Z"
+   }
+  ],
+  "auto-2026-12-08/03-u-hubspot-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118174699532027",
+    "at": "2026-12-09T17:24:00.000Z",
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/3105957579748461/",
+    "checked": "2026-12-09T18:13:43.429Z"
    }
   ],
   "auto-2026-12-08/04-u-hotbot-com": [
    {
     "channel": "facebook",
     "profile": "Facebook Page",
-    "id": "2274714810105033",
+    "id": "1384763784723160_122118086073532027",
     "at": "2026-12-08T23:06:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-08T01:35:32.060Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/2274714810105033/",
+    "checked": "2026-12-08T23:10:46.716Z"
+   }
+  ],
+  "auto-2026-12-08/04-u-hundred-org": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118174759532027",
+    "at": "2026-12-09T22:58:00.000Z",
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/2208803086697075/",
+    "checked": "2026-12-10T01:49:03.570Z"
    }
   ],
   "auto-2026-12-08/05-u-hotel-argentino-com-ar": [
    {
     "channel": "facebook",
     "profile": "Facebook Page",
-    "id": "1109611255449431",
+    "id": "1384763784723160_122118086109532027",
     "at": "2026-12-09T22:58:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-08T01:35:40.278Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1109611255449431/",
+    "checked": "2026-12-10T01:49:03.570Z"
+   }
+  ],
+  "auto-2026-12-08/05-u-hurtigruten-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118174849532027",
+    "at": "2026-12-10T17:52:00.000Z",
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/2376552956415129/",
+    "checked": "2026-12-10T18:16:46.265Z"
    }
   ],
   "auto-2026-12-08/06-u-hoteldosmundos-com-ar": [
    {
     "channel": "facebook",
     "profile": "Facebook Page",
-    "id": "1654354909758731",
+    "id": "1384763784723160_122118086247532027",
     "at": "2026-12-09T17:24:00.000Z",
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1654354909758731/",
+    "checked": "2026-12-09T18:13:43.429Z"
+   }
+  ],
+  "auto-2026-12-08/06-u-huinid-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118174993532027",
+    "at": "2026-12-10T19:16:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T01:35:46.618Z"
+    "checked": "2026-12-08T16:11:18.936Z"
    }
   ],
   "auto-2026-12-08/07-u-hotelmarbella-com-ar": [
    {
     "channel": "facebook",
     "profile": "Facebook Page",
-    "id": "1749792929842031",
+    "id": "1384763784723160_122118086331532027",
     "at": "2026-12-10T17:52:00.000Z",
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1749792929842031/",
+    "checked": "2026-12-10T18:16:46.265Z"
+   }
+  ],
+  "auto-2026-12-08/07-u-huisvestingcuracao-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118175041532027",
+    "at": "2026-12-11T18:39:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T01:35:55.162Z"
+    "checked": "2026-12-08T16:11:18.936Z"
    }
   ],
   "auto-2026-12-08/08-u-hotelmiramarperu-com": [
    {
     "channel": "facebook",
     "profile": "Facebook Page",
-    "id": "960437967005658",
+    "id": "1384763784723160_122118086487532027",
     "at": "2026-12-10T19:16:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T01:36:03.940Z"
+    "checked": "2026-12-08T13:06:02.174Z"
+   }
+  ],
+  "auto-2026-12-08/08-u-hujanamal-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118175137532027",
+    "at": "2026-12-11T20:03:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-08T16:11:18.936Z"
    }
   ],
   "auto-2026-12-08/09-u-hotelpanamericano-com-pe": [
    {
     "channel": "facebook",
     "profile": "Facebook Page",
-    "id": "29901058129491320",
+    "id": "1384763784723160_122118086571532027",
     "at": "2026-12-08T23:06:00.000Z",
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/29901058129491320/",
+    "checked": "2026-12-08T23:10:46.716Z"
+   }
+  ],
+  "auto-2026-12-08/09-u-humanitairehub-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118175299532027",
+    "at": "2026-12-12T20:47:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T01:36:11.644Z"
+    "checked": "2026-12-08T16:11:18.936Z"
    }
   ],
   "auto-2026-12-08/10-u-hoteltremobellavista-com": [
    {
     "channel": "facebook",
     "profile": "Facebook Page",
-    "id": "1004628322260004",
+    "id": "1384763784723160_122118086613532027",
     "at": "2026-12-09T22:58:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-08T01:36:20.152Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1004628322260004/",
+    "checked": "2026-12-10T01:49:03.570Z"
+   }
+  ],
+  "auto-2026-12-08/10-u-hurtigrutensvalbard-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118175401532027",
+    "at": "2026-12-09T17:24:00.000Z",
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/2320922638762688/",
+    "checked": "2026-12-09T18:13:43.429Z"
    }
   ],
   "auto-2026-12-08/11-u-hotienergietec-at": [
    {
     "channel": "facebook",
     "profile": "Facebook Page",
-    "id": "3021362288211236",
+    "id": "1384763784723160_122118086703532027",
     "at": "2026-12-11T18:39:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T01:36:28.547Z"
+    "checked": "2026-12-08T13:06:02.174Z"
+   }
+  ],
+  "auto-2026-12-08/11-u-hvc-com-do": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118175485532027",
+    "at": "2026-12-12T22:13:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-08T16:11:18.936Z"
    }
   ],
   "auto-2026-12-08/12-u-hottg-com": [
    {
     "channel": "facebook",
     "profile": "Facebook Page",
-    "id": "1860405161634808",
+    "id": "1384763784723160_122118086823532027",
     "at": "2026-12-11T20:03:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T01:36:35.780Z"
+    "checked": "2026-12-08T13:06:02.174Z"
+   }
+  ],
+  "auto-2026-12-08/12-u-hvo-com-ar": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118175599532027",
+    "at": "2026-12-13T22:06:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-08T16:11:18.936Z"
+   }
+  ],
+  "auto-2026-12-09/01-u-ilumel-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118312825532027",
+    "at": "2026-12-10T22:03:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-09T02:10:38.929Z"
+   }
+  ],
+  "auto-2026-12-09/01-u-importwagen-ad": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118431961532027",
+    "at": "2026-12-10T22:03:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-10T18:17:10.637Z"
+   }
+  ],
+  "auto-2026-12-09/02-u-imactions-agency": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118312861532027",
+    "at": "2026-12-09T22:58:00.000Z",
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/2214765522452629/",
+    "checked": "2026-12-10T01:49:03.570Z"
+   }
+  ],
+  "auto-2026-12-09/02-u-impulseelectricalenterprise-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118432057532027",
+    "at": "2026-12-10T17:52:00.000Z",
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1163855312718489/",
+    "checked": "2026-12-10T18:16:46.265Z"
+   }
+  ],
+  "auto-2026-12-09/03-u-immosuchmaschine-at": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118312909532027",
+    "at": "2026-12-09T22:58:00.000Z",
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1075759202204433/",
+    "checked": "2026-12-10T01:49:03.570Z"
+   }
+  ],
+  "auto-2026-12-09/03-u-in4s-net": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118432153532027",
+    "at": "2026-12-10T17:52:00.000Z",
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1295870372753602/",
+    "checked": "2026-12-10T18:16:46.265Z"
+   }
+  ],
+  "auto-2026-12-09/04-u-impacto-com-pe": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118312957532027",
+    "at": "2026-12-09T17:24:00.000Z",
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1697979602029255/",
+    "checked": "2026-12-09T18:13:43.429Z"
+   }
+  ],
+  "auto-2026-12-09/04-u-inadeh-edu-pa": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118432213532027",
+    "at": "2026-12-10T19:16:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-10T18:17:10.638Z"
+   }
+  ],
+  "auto-2026-12-09/05-u-impactodental-pe": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118313041532027",
+    "at": "2026-12-10T17:52:00.000Z",
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1012355834754036/",
+    "checked": "2026-12-10T18:16:46.265Z"
+   }
+  ],
+  "auto-2026-12-09/05-u-inclima-es": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118432279532027",
+    "at": "2026-12-11T18:39:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-10T18:17:10.638Z"
+   }
+  ],
+  "auto-2026-12-09/06-u-impactpool-org": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118313077532027",
+    "at": "2026-12-10T19:16:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-09T02:10:38.929Z"
+   }
+  ],
+  "auto-2026-12-09/06-u-index-education-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118432375532027",
+    "at": "2026-12-11T20:03:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-10T18:17:10.638Z"
+   }
+  ],
+  "auto-2026-12-09/07-u-implantesdenicaragua-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118313161532027",
+    "at": "2026-12-11T18:39:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-09T02:10:38.929Z"
+   }
+  ],
+  "auto-2026-12-09/07-u-indianatravelperu-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118432423532027",
+    "at": "2026-12-12T22:13:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-10T18:17:10.638Z"
+   }
+  ],
+  "auto-2026-12-09/08-u-implantesyortodoncia-com-uy": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118313329532027",
+    "at": "2026-12-11T20:03:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-09T02:10:38.929Z"
+   }
+  ],
+  "auto-2026-12-09/08-u-indianschoolsohar-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118432513532027",
+    "at": "2026-12-13T23:30:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-10T18:17:10.638Z"
+   }
+  ],
+  "auto-2026-12-09/09-u-importacionesclimatec-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118313371532027",
+    "at": "2026-12-09T17:24:00.000Z",
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1007594092421353/",
+    "checked": "2026-12-09T18:13:43.429Z"
+   }
+  ],
+  "auto-2026-12-09/09-u-inexchange-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118432597532027",
+    "at": "2026-12-10T19:16:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-10T18:17:10.638Z"
+   }
+  ],
+  "auto-2026-12-09/10-u-infasepro-it": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118432735532027",
+    "at": "2026-12-14T23:12:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-10T18:17:10.638Z"
+   }
+  ],
+  "auto-2026-12-09/11-u-infoedu-uz": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118433077532027",
+    "at": "2026-12-14T17:35:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-10T18:17:10.638Z"
+   }
+  ],
+  "auto-2026-12-09/12-u-infotechtutoriais-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118433137532027",
+    "at": "2026-12-15T17:54:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-10T18:17:10.638Z"
+   }
+  ],
+  "auto-2026-12-10/01-u-ispgaya-pt": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118656841532027",
+    "at": "2026-12-11T22:52:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-10T13:05:47.259Z"
+   }
+  ],
+  "auto-2026-12-10/01-u-jobsicle-mv": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118768903532027",
+    "at": "2026-12-11T22:52:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-10T18:17:10.638Z"
+   }
+  ],
+  "auto-2026-12-10/02-u-isselectricidad-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118656871532027",
+    "at": "2026-12-10T17:52:00.000Z",
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1807750457007756/",
+    "checked": "2026-12-10T18:16:46.265Z"
+   }
+  ],
+  "auto-2026-12-10/02-u-joetheplumberbrooklyn-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118768933532027",
+    "at": "2026-12-11T18:39:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-10T18:17:10.638Z"
+   }
+  ],
+  "auto-2026-12-10/03-u-istorela-cl": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118656949532027",
+    "at": "2026-12-10T17:52:00.000Z",
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1167021049398542/",
+    "checked": "2026-12-10T18:16:46.265Z"
+   }
+  ],
+  "auto-2026-12-10/03-u-johntheplumber-ca": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118768963532027",
+    "at": "2026-12-11T18:39:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-10T18:17:10.638Z"
+   }
+  ],
+  "auto-2026-12-10/04-u-istyle-om": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118656997532027",
+    "at": "2026-12-10T19:16:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-10T13:05:47.259Z"
+   }
+  ],
+  "auto-2026-12-10/04-u-joinusidiomas-com-ar": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118768993532027",
+    "at": "2026-12-11T20:03:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-10T18:17:10.638Z"
+   }
+  ],
+  "auto-2026-12-10/05-u-isuzuutes-co-nz": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118657069532027",
+    "at": "2026-12-11T18:39:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-10T13:05:47.259Z"
+   }
+  ],
+  "auto-2026-12-10/05-u-jotform-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118769221532027",
+    "at": "2026-12-12T22:13:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-10T18:17:10.638Z"
+   }
+  ],
+  "auto-2026-12-10/06-u-italmarket-com-ar": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118657105532027",
+    "at": "2026-12-11T20:03:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-10T13:05:47.259Z"
+   }
+  ],
+  "auto-2026-12-10/06-u-journaldesaintbarth-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118769275532027",
+    "at": "2026-12-13T23:30:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-10T18:17:10.638Z"
+   }
+  ],
+  "auto-2026-12-10/07-u-itc-edu-py": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118657177532027",
+    "at": "2026-12-12T22:13:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-10T13:05:47.259Z"
+   }
+  ],
+  "auto-2026-12-10/07-u-journaldugeek-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118769407532027",
+    "at": "2026-12-14T23:12:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-10T18:17:10.638Z"
+   }
+  ],
+  "auto-2026-12-10/08-u-iteso-mx": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118657261532027",
+    "at": "2026-12-10T19:16:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-10T13:05:47.259Z"
+   }
+  ],
+  "auto-2026-12-10/08-u-joyn-de": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118769473532027",
+    "at": "2026-12-11T20:03:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-10T18:17:10.638Z"
+   }
+  ],
+  "auto-2026-12-10/09-u-itoeste-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118657321532027",
+    "at": "2026-12-13T23:30:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-10T13:05:47.259Z"
+   }
+  ],
+  "auto-2026-12-10/09-u-jpost-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118769593532027",
+    "at": "2026-12-14T17:35:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-10T18:17:10.638Z"
+   }
+  ],
+  "auto-2026-12-10/10-u-itsmanual-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118657357532027",
+    "at": "2026-12-14T23:12:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-10T13:05:47.259Z"
+   }
+  ],
+  "auto-2026-12-10/10-u-jr-central-co-jp": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118769653532027",
+    "at": "2026-12-15T17:54:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-10T18:17:10.638Z"
+   }
+  ],
+  "auto-2026-12-10/11-u-itsrever-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118657501532027",
+    "at": "2026-12-14T17:35:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-10T13:05:47.259Z"
+   }
+  ],
+  "auto-2026-12-10/11-u-jrarcondicionados-com-br": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118769851532027",
+    "at": "2026-12-15T19:19:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-10T18:17:10.638Z"
+   }
+  ],
+  "auto-2026-12-10/12-u-iucbc-edu-ar": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118657561532027",
+    "at": "2026-12-15T17:54:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-10T13:05:47.259Z"
+   }
+  ],
+  "auto-2026-12-10/12-u-jrautomotores-com-ar": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118769923532027",
+    "at": "2026-12-16T20:58:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-10T18:17:10.638Z"
    }
   ],
   "battle-vs-2026-11/01-vs-seo-scorecard": [
@@ -3334,6 +3984,127 @@
     "result": "sent",
     "url": "https://www.facebook.com/reel/1083981804755140/",
     "checked": "2026-11-21T16:08:17.604Z"
+   }
+  ],
+  "blow-push-free-first-2026-12/01-free-01-once": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118708483532027",
+    "at": "2026-12-10T07:02:54.000Z",
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1209032912080017/",
+    "checked": "2026-12-10T13:05:47.259Z"
+   }
+  ],
+  "blow-push-free-first-2026-12/02-free-02-frost-off": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118708519532027",
+    "at": "2026-12-10T20:50:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-10T18:17:10.638Z"
+   }
+  ],
+  "blow-push-free-first-2026-12/03-free-03-founder": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118708603532027",
+    "at": "2026-12-11T18:30:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-10T18:17:10.638Z"
+   }
+  ],
+  "blow-push-free-first-2026-12/04-free-04-agency": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118708657532027",
+    "at": "2026-12-12T17:45:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-10T18:17:10.638Z"
+   }
+  ],
+  "blow-push-free-first-2026-12/05-free-05-security": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118708801532027",
+    "at": "2026-12-13T19:55:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-10T18:17:10.638Z"
+   }
+  ],
+  "blow-push-free-first-2026-12/06-free-06-geo": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118709221532027",
+    "at": "2026-12-14T17:15:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-10T18:17:10.638Z"
+   }
+  ],
+  "blow-push-free-first-2026-12/07-free-07-local": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118709317532027",
+    "at": "2026-12-15T18:55:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-10T18:17:10.639Z"
+   }
+  ],
+  "blow-push-free-first-2026-12/08-free-08-dev": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118709389532027",
+    "at": "2026-12-16T18:50:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-10T18:17:10.639Z"
+   }
+  ],
+  "blow-push-free-first-2026-12/09-free-09-student": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118709485532027",
+    "at": "2026-12-17T18:45:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-10T18:17:10.639Z"
+   }
+  ],
+  "blow-push-free-first-2026-12/10-free-10-print": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118709551532027",
+    "at": "2026-12-18T21:50:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-10T18:17:10.639Z"
+   }
+  ],
+  "blow-push-free-first-2026-12/11-free-11-fear": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118709713532027",
+    "at": "2026-12-19T20:05:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-10T18:17:10.639Z"
+   }
+  ],
+  "blow-push-free-first-2026-12/12-free-12-click": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118709785532027",
+    "at": "2026-12-20T18:45:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-10T18:17:10.639Z"
    }
   ],
   "compare-2026-11/01-quiz-berlin-vienna": [
@@ -3505,11 +4276,11 @@
    {
     "channel": "facebook",
     "profile": "Facebook Page",
-    "id": "1384763784723160_122094970581532027",
-    "at": "2026-10-30T20:00:00.000Z",
+    "id": "1384763784723160_122118519795532027",
+    "at": "2026-12-09T20:53:32.368Z",
     "result": "sent",
-    "url": "https://www.facebook.com/photo.php?fbid=122094970581532027&set=a.122093419455532027&type=3",
-    "checked": "2026-10-30T20:40:08.077Z"
+    "url": "https://www.facebook.com/122094628539532027/posts/122118519795532027",
+    "checked": "2026-12-10T01:49:03.570Z"
    }
   ],
   "digest-2026-11-13/01-this-week": [
@@ -3760,8 +4531,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122117841135532027",
     "at": "2026-12-08T20:55:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-08T00:11:47.803Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1864714547863380/",
+    "checked": "2026-12-08T23:10:46.716Z"
    }
   ],
   "problem-seeds-2026-12/05-seed-06-a11y-buyers": [
@@ -3770,8 +4542,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122117824251532027",
     "at": "2026-12-09T18:25:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-08T00:11:47.803Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/2389651851784427/",
+    "checked": "2026-12-09T20:03:18.946Z"
    }
   ],
   "problem-seeds-2026-12/06-seed-08-security-headers": [
@@ -3780,8 +4553,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122117824335532027",
     "at": "2026-12-09T20:35:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-08T00:11:47.803Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/2358418568291598/",
+    "checked": "2026-12-10T01:49:03.570Z"
    }
   ],
   "problem-seeds-2026-12/07-seed-09-fix-five": [
@@ -3790,8 +4564,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122117824425532027",
     "at": "2026-12-10T18:00:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-08T00:11:47.803Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1020247134468193/",
+    "checked": "2026-12-10T18:16:46.265Z"
    }
   ],
   "problem-seeds-2026-12/08-seed-11-compare-agencies": [
@@ -3801,7 +4576,7 @@
     "id": "1384763784723160_122117824545532027",
     "at": "2026-12-10T21:25:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:47.803Z"
+    "checked": "2026-12-10T18:17:10.640Z"
    }
   ],
   "problem-seeds-2026-12/09-seed-12-gsc-drops": [
@@ -3811,7 +4586,7 @@
     "id": "1384763784723160_122117824647532027",
     "at": "2026-12-11T17:55:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:47.803Z"
+    "checked": "2026-12-10T18:17:10.640Z"
    }
   ],
   "problem-seeds-2026-12/10-seed-13-agency-ci": [
@@ -3821,7 +4596,7 @@
     "id": "1384763784723160_122117824785532027",
     "at": "2026-12-11T22:55:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:47.803Z"
+    "checked": "2026-12-10T18:17:10.640Z"
    }
   ],
   "problem-seeds-2026-12/11-seed-16-demo-stall": [
@@ -3831,7 +4606,7 @@
     "id": "1384763784723160_122117824953532027",
     "at": "2026-12-12T18:35:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:47.803Z"
+    "checked": "2026-12-10T18:17:10.640Z"
    }
   ],
   "problem-seeds-2026-12/12-seed-17-llms-skip": [
@@ -3841,7 +4616,7 @@
     "id": "1384763784723160_122117825097532027",
     "at": "2026-12-12T21:20:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:47.803Z"
+    "checked": "2026-12-10T18:17:10.640Z"
    }
   ],
   "problem-seeds-2026-12b/01-seed-02-gsc-clicks": [
@@ -3851,7 +4626,7 @@
     "id": "1384763784723160_122117841195532027",
     "at": "2026-12-11T22:10:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:47.803Z"
+    "checked": "2026-12-10T18:17:10.640Z"
    }
   ],
   "problem-seeds-2026-12b/02-seed-07-tls-chains": [
@@ -3861,7 +4636,7 @@
     "id": "1384763784723160_122117841333532027",
     "at": "2026-12-12T20:50:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:47.803Z"
+    "checked": "2026-12-10T18:17:10.640Z"
    }
   ],
   "problem-seeds-2026-12b/03-seed-10-soft-preview": [
@@ -3871,7 +4646,7 @@
     "id": "1384763784723160_122117841357532027",
     "at": "2026-12-13T18:30:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:47.803Z"
+    "checked": "2026-12-10T18:17:10.640Z"
    }
   ],
   "problem-seeds-2026-12b/04-seed-14-mcp-auth": [
@@ -3881,7 +4656,7 @@
     "id": "1384763784723160_122117841399532027",
     "at": "2026-12-14T17:45:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:47.803Z"
+    "checked": "2026-12-10T18:17:10.640Z"
    }
   ],
   "problem-seeds-2026-12b/05-seed-15-full-stack": [
@@ -3891,7 +4666,7 @@
     "id": "1384763784723160_122117841501532027",
     "at": "2026-12-15T19:55:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:47.803Z"
+    "checked": "2026-12-10T18:17:10.640Z"
    }
   ],
   "problem-seeds-2026-12b/06-seed-18-txn-mail": [
@@ -3901,7 +4676,7 @@
     "id": "1384763784723160_122117841531532027",
     "at": "2026-12-16T17:15:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:47.803Z"
+    "checked": "2026-12-10T18:17:10.640Z"
    }
   ],
   "problem-seeds-2026-12b/07-seed-19-third-party": [
@@ -3911,7 +4686,7 @@
     "id": "1384763784723160_122117841609532027",
     "at": "2026-12-17T18:55:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:47.804Z"
+    "checked": "2026-12-10T18:17:10.640Z"
    }
   ],
   "problem-seeds-2026-12b/08-seed-20-a11y-quick": [
@@ -3921,7 +4696,7 @@
     "id": "1384763784723160_122117841819532027",
     "at": "2026-12-18T18:50:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:47.804Z"
+    "checked": "2026-12-10T18:17:10.640Z"
    }
   ],
   "promo-social-hub-2026-10/01-one-page-en": [
@@ -3939,11 +4714,11 @@
    {
     "channel": "facebook",
     "profile": "Facebook Page",
-    "id": "1384763784723160_122094628617532027",
-    "at": "2026-10-29T01:05:00.000Z",
+    "id": "1384763784723160_122118112737532027",
+    "at": "2026-12-08T05:16:21.000Z",
     "result": "sent",
-    "url": "https://www.facebook.com/photo.php?fbid=122094628617532027&set=a.122093419455532027&type=3",
-    "checked": "2026-10-29T06:10:57.178Z"
+    "url": "https://www.facebook.com/reel/1613865067090921/",
+    "checked": "2026-12-08T13:06:02.177Z"
    }
   ],
   "promo-social-hub-2026-10/11-clips-pt": [
@@ -4436,8 +5211,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122108172579532027",
     "at": "2026-12-08T21:42:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-08T00:11:47.805Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/photo.php?fbid=122108172579532027&set=a.122093419455532027&type=3",
+    "checked": "2026-12-08T23:10:46.716Z"
    }
   ],
   "runs-100/36-wikimedia": [
@@ -4446,8 +5222,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122108172627532027",
     "at": "2026-12-08T23:06:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-08T00:11:47.805Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/photo.php?fbid=122108172627532027&set=a.122093419455532027&type=3",
+    "checked": "2026-12-08T23:10:46.716Z"
    }
   ],
   "runs-100/37-fao": [
@@ -4456,8 +5233,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122108999085532027",
     "at": "2026-12-09T22:58:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-08T00:11:47.805Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/954870067451203/",
+    "checked": "2026-12-10T01:49:03.570Z"
    }
   ],
   "runs-100/38-wfp": [
@@ -4466,8 +5244,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122108647077532027",
     "at": "2026-12-09T17:24:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-08T00:11:47.805Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/photo.php?fbid=122108647077532027&set=a.122093419455532027&type=3",
+    "checked": "2026-12-09T18:13:43.429Z"
    }
   ],
   "runs-100/39-esa": [
@@ -4476,8 +5255,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122109114663532027",
     "at": "2026-12-10T17:52:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-08T00:11:47.805Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/photo.php?fbid=122109114663532027&set=a.122093419455532027&type=3",
+    "checked": "2026-12-10T18:16:46.265Z"
    }
   ],
   "runs-100/40-cern": [
@@ -4487,7 +5267,7 @@
     "id": "1384763784723160_122109114711532027",
     "at": "2026-12-10T19:16:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:47.806Z"
+    "checked": "2026-12-10T18:17:10.642Z"
    }
   ],
   "runs-100/41-natgeo": [
@@ -4497,7 +5277,7 @@
     "id": "1384763784723160_122109553827532027",
     "at": "2026-12-11T18:39:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:47.806Z"
+    "checked": "2026-12-10T18:17:10.642Z"
    }
   ],
   "runs-100/42-coursera": [
@@ -4507,7 +5287,7 @@
     "id": "1384763784723160_122109553881532027",
     "at": "2026-12-11T20:03:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:47.806Z"
+    "checked": "2026-12-10T18:17:10.642Z"
    }
   ],
   "runs-100/43-php": [
@@ -4517,7 +5297,7 @@
     "id": "1384763784723160_122109959589532027",
     "at": "2026-12-12T20:47:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:47.806Z"
+    "checked": "2026-12-10T18:17:10.642Z"
    }
   ],
   "runs-100/44-gnu": [
@@ -4527,7 +5307,7 @@
     "id": "1384763784723160_122110245201532027",
     "at": "2026-12-12T22:13:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:47.806Z"
+    "checked": "2026-12-10T18:17:10.642Z"
    }
   ],
   "runs-100/45-debian": [
@@ -4537,7 +5317,7 @@
     "id": "1384763784723160_122110668483532027",
     "at": "2026-12-13T22:06:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:47.806Z"
+    "checked": "2026-12-10T18:17:10.642Z"
    }
   ],
   "runs-100/46-ubuntu": [
@@ -4547,7 +5327,7 @@
     "id": "1384763784723160_122110668531532027",
     "at": "2026-12-13T23:30:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:47.806Z"
+    "checked": "2026-12-10T18:17:10.642Z"
    }
   ],
   "runs-100/47-paho": [
@@ -4557,7 +5337,7 @@
     "id": "1384763784723160_122110774743532027",
     "at": "2026-12-14T23:12:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:47.806Z"
+    "checked": "2026-12-10T18:17:10.642Z"
    }
   ],
   "runs-100/48-dian": [
@@ -4567,7 +5347,7 @@
     "id": "1384763784723160_122110732053532027",
     "at": "2026-12-14T17:35:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:47.806Z"
+    "checked": "2026-12-10T18:17:10.642Z"
    }
   ],
   "runs-100/49-mineducacion": [
@@ -4577,7 +5357,7 @@
     "id": "1384763784723160_122111151951532027",
     "at": "2026-12-15T17:54:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:47.806Z"
+    "checked": "2026-12-10T18:17:10.642Z"
    }
   ],
   "runs-100/50-minsalud": [
@@ -4587,7 +5367,7 @@
     "id": "1384763784723160_122111151981532027",
     "at": "2026-12-15T19:19:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:47.806Z"
+    "checked": "2026-12-10T18:17:10.642Z"
    }
   ],
   "runs-100/51-mintic": [
@@ -4597,7 +5377,7 @@
     "id": "1384763784723160_122111711655532027",
     "at": "2026-12-16T19:34:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:47.806Z"
+    "checked": "2026-12-10T18:17:10.642Z"
    }
   ],
   "runs-100/52-cancilleria": [
@@ -4607,7 +5387,7 @@
     "id": "1384763784723160_122111711775532027",
     "at": "2026-12-16T20:58:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:47.806Z"
+    "checked": "2026-12-10T18:17:10.642Z"
    }
   ],
   "runs-100/53-dane": [
@@ -4617,7 +5397,7 @@
     "id": "1384763784723160_122112019323532027",
     "at": "2026-12-17T20:34:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:47.806Z"
+    "checked": "2026-12-10T18:17:10.642Z"
    }
   ],
   "runs-100/54-procuraduria": [
@@ -4627,7 +5407,7 @@
     "id": "1384763784723160_122112019353532027",
     "at": "2026-12-17T21:57:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:47.806Z"
+    "checked": "2026-12-10T18:17:10.642Z"
    }
   ],
   "runs-100/55-icetex": [
@@ -4637,7 +5417,7 @@
     "id": "1384763784723160_122112421245532027",
     "at": "2026-12-18T22:00:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:47.806Z"
+    "checked": "2026-12-10T18:17:10.642Z"
    }
   ],
   "runs-100/56-icfes": [
@@ -4647,7 +5427,7 @@
     "id": "1384763784723160_122112465609532027",
     "at": "2026-12-18T23:25:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:47.806Z"
+    "checked": "2026-12-10T18:17:10.642Z"
    }
   ],
   "runs-100/57-colpensiones": [
@@ -4657,7 +5437,7 @@
     "id": "1384763784723160_122113067751532027",
     "at": "2026-12-19T23:23:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:47.806Z"
+    "checked": "2026-12-10T18:17:10.642Z"
    }
   ],
   "runs-100/58-migracion": [
@@ -4667,7 +5447,7 @@
     "id": "1384763784723160_122112726099532027",
     "at": "2026-12-19T17:46:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:47.806Z"
+    "checked": "2026-12-10T18:17:10.642Z"
    }
   ],
   "runs-100/59-satena": [
@@ -4677,7 +5457,7 @@
     "id": "1384763784723160_122113143297532027",
     "at": "2026-12-20T18:06:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:47.806Z"
+    "checked": "2026-12-10T18:17:10.642Z"
    }
   ],
   "runs-100/60-davivienda": [
@@ -4687,7 +5467,7 @@
     "id": "1384763784723160_122113143357532027",
     "at": "2026-12-20T19:31:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:47.806Z"
+    "checked": "2026-12-10T18:17:10.642Z"
    }
   ],
   "runs-100/61-movistar": [
@@ -4697,7 +5477,7 @@
     "id": "1384763784723160_122113523673532027",
     "at": "2026-12-21T18:53:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:47.806Z"
+    "checked": "2026-12-10T18:17:10.642Z"
    }
   ],
   "runs-100/62-claro": [
@@ -4707,7 +5487,7 @@
     "id": "1384763784723160_122113523715532027",
     "at": "2026-12-21T20:16:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:47.806Z"
+    "checked": "2026-12-10T18:17:10.642Z"
    }
   ],
   "runs-100/63-exito": [
@@ -4717,7 +5497,7 @@
     "id": "1384763784723160_122113896915532027",
     "at": "2026-12-22T20:32:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:47.806Z"
+    "checked": "2026-12-10T18:17:10.642Z"
    }
   ],
   "runs-100/64-falabella": [
@@ -4727,7 +5507,7 @@
     "id": "1384763784723160_122113897041532027",
     "at": "2026-12-22T21:54:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:47.806Z"
+    "checked": "2026-12-10T18:17:10.642Z"
    }
   ],
   "runs-100/65-eltiempo": [
@@ -4737,7 +5517,7 @@
     "id": "1384763784723160_122114187993532027",
     "at": "2026-12-23T22:02:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:47.806Z"
+    "checked": "2026-12-10T18:17:10.643Z"
    }
   ],
   "runs-100/66-semana": [
@@ -4747,7 +5527,7 @@
     "id": "1384763784723160_122114207457532027",
     "at": "2026-12-23T23:26:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:47.806Z"
+    "checked": "2026-12-10T18:17:10.643Z"
    }
   ],
   "runs-100/67-elespectador": [
@@ -4757,7 +5537,7 @@
     "id": "1384763784723160_122114521569532027",
     "at": "2026-12-24T23:23:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:47.806Z"
+    "checked": "2026-12-10T18:17:10.643Z"
    }
   ],
   "runs-100/68-uniandes": [
@@ -4767,7 +5547,7 @@
     "id": "1384763784723160_122114521713532027",
     "at": "2026-12-24T17:46:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:47.806Z"
+    "checked": "2026-12-10T18:17:10.643Z"
    }
   ],
   "runs-100/69-sura": [
@@ -4777,7 +5557,7 @@
     "id": "1384763784723160_122114813211532027",
     "at": "2026-12-25T17:24:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:47.806Z"
+    "checked": "2026-12-10T18:17:10.643Z"
    }
   ],
   "runs-100/70-compensar": [
@@ -4787,7 +5567,7 @@
     "id": "1384763784723160_122114813247532027",
     "at": "2026-12-25T18:49:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:47.806Z"
+    "checked": "2026-12-10T18:17:10.643Z"
    }
   ],
   "runs-100/71-ecopetrol": [
@@ -4797,7 +5577,7 @@
     "id": "1384763784723160_122115177561532027",
     "at": "2026-12-26T18:43:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:47.806Z"
+    "checked": "2026-12-10T18:17:10.643Z"
    }
   ],
   "runs-100/72-rappi": [
@@ -4807,7 +5587,7 @@
     "id": "1384763784723160_122115177597532027",
     "at": "2026-12-26T20:08:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:47.806Z"
+    "checked": "2026-12-10T18:17:10.643Z"
    }
   ],
   "runs-100/73-rtvc": [
@@ -4817,7 +5597,7 @@
     "id": "1384763784723160_122115442929532027",
     "at": "2026-12-27T20:53:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:47.806Z"
+    "checked": "2026-12-10T18:17:10.643Z"
    }
   ],
   "runs-100/74-bibliotecanacional": [
@@ -4827,7 +5607,7 @@
     "id": "1384763784723160_122115443013532027",
     "at": "2026-12-27T22:18:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:47.806Z"
+    "checked": "2026-12-10T18:17:10.643Z"
    }
   ],
   "runs-100/75-supersalud": [
@@ -4837,7 +5617,7 @@
     "id": "1384763784723160_122115775917532027",
     "at": "2026-12-28T21:42:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:47.806Z"
+    "checked": "2026-12-10T18:17:10.643Z"
    }
   ],
   "runs-100/76-contraloria": [
@@ -4847,7 +5627,7 @@
     "id": "1384763784723160_122115833193532027",
     "at": "2026-12-28T23:07:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:47.806Z"
+    "checked": "2026-12-10T18:17:10.643Z"
    }
   ],
   "runs-100/77-procolombia": [
@@ -4857,7 +5637,7 @@
     "id": "1384763784723160_122116196631532027",
     "at": "2026-12-29T23:19:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:47.806Z"
+    "checked": "2026-12-10T18:17:10.643Z"
    }
   ],
   "runs-100/78-nequi": [
@@ -4867,7 +5647,7 @@
     "id": "1384763784723160_122116196667532027",
     "at": "2026-12-29T17:42:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:47.807Z"
+    "checked": "2026-12-10T18:17:10.643Z"
    }
   ],
   "runs-100/79-educacionbogota": [
@@ -4877,7 +5657,7 @@
     "id": "1384763784723160_122117495121532027",
     "at": "2027-01-03T17:49:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:47.807Z"
+    "checked": "2026-12-10T18:17:10.643Z"
    }
   ],
   "runs-100/80-movilidadbogota": [
@@ -4887,7 +5667,7 @@
     "id": "1384763784723160_122117740545532027",
     "at": "2027-01-04T17:46:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:47.807Z"
+    "checked": "2026-12-10T18:17:10.643Z"
    }
   ],
   "runs-100/81-saludcapital": [
@@ -4897,7 +5677,7 @@
     "id": "1384763784723160_122117745171532027",
     "at": "2027-01-04T19:12:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:47.807Z"
+    "checked": "2026-12-10T18:17:10.643Z"
    }
   ],
   "runs-100/82-metrobogota": [
@@ -4907,17 +5687,67 @@
     "id": "1384763784723160_122118040179532027",
     "at": "2027-01-05T19:24:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:47.807Z"
+    "checked": "2026-12-10T18:17:10.643Z"
    }
   ],
   "runs-100/83-idrd": [
    {
     "channel": "facebook",
     "profile": "Facebook Page",
-    "id": "1176942694864433",
+    "id": "1384763784723160_122118076707532027",
     "at": "2027-01-05T20:48:00.000Z",
     "result": "queued",
-    "checked": "2026-12-08T00:11:55.871Z"
+    "checked": "2026-12-10T18:17:10.643Z"
+   }
+  ],
+  "runs-100/84-idartes": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118295569532027",
+    "at": "2027-01-06T20:53:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-10T18:17:10.643Z"
+   }
+  ],
+  "runs-100/85-visitbogota": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118295611532027",
+    "at": "2027-01-06T22:18:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-10T18:17:10.643Z"
+   }
+  ],
+  "runs-100/86-biblored": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118709833532027",
+    "at": "2027-01-07T21:40:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-10T18:17:10.643Z"
+   }
+  ],
+  "runs-100/87-catastro": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1384763784723160_122118709935532027",
+    "at": "2027-01-07T23:04:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-10T18:17:10.643Z"
+   }
+  ],
+  "runs-100/89-planetario": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1207397568461615",
+    "at": "2027-01-08T17:30:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-10T18:17:21.243Z"
    }
   ],
   "runs-2026-10/01-govuk": [
@@ -5155,11 +5985,11 @@
    {
     "channel": "facebook",
     "profile": "Facebook Page",
-    "id": "1384763784723160_122093301015532027",
-    "at": "2026-10-29T20:01:00.000Z",
+    "id": "1384763784723160_122118267033532027",
+    "at": "2026-12-08T20:31:21.000Z",
     "result": "sent",
-    "url": "https://www.facebook.com/photo.php?fbid=122093301015532027&set=a.122093419455532027&type=3",
-    "checked": "2026-10-29T21:00:11.891Z"
+    "url": "https://www.facebook.com/reel/1154550150492805/",
+    "checked": "2026-12-08T20:37:02.417Z"
    }
   ],
   "tips-2026-10/05-contrast": [
@@ -5210,11 +6040,11 @@
    {
     "channel": "facebook",
     "profile": "Facebook Page",
-    "id": "1384763784723160_122093301387532027",
-    "at": "2026-10-30T18:20:00.000Z",
+    "id": "1384763784723160_122118519843532027",
+    "at": "2026-12-09T21:23:38.000Z",
     "result": "sent",
-    "url": "https://www.facebook.com/photo.php?fbid=122093301387532027&set=a.122093419455532027&type=3",
-    "checked": "2026-10-30T20:40:08.077Z"
+    "url": "https://www.facebook.com/reel/978595431788903/",
+    "checked": "2026-12-10T13:05:47.267Z"
    }
   ],
   "tips-2026-10/10-keyboard": [
@@ -5232,11 +6062,10 @@
    {
     "channel": "facebook",
     "profile": "Facebook Page",
-    "id": "1384763784723160_122093301555532027",
-    "at": "2026-10-31T17:00:00.000Z",
-    "result": "sent",
-    "url": "https://www.facebook.com/photo.php?fbid=122093301555532027&set=a.122093419455532027&type=3",
-    "checked": "2026-10-31T19:53:12.349Z"
+    "id": "1023261820513895",
+    "at": "2026-12-10T19:37:21.484Z",
+    "result": "queued",
+    "checked": "2026-12-10T18:17:34.745Z"
    }
   ],
   "tips-2026-10/12-one-h1": [
@@ -5364,33 +6193,33 @@
    {
     "channel": "facebook",
     "profile": "Facebook Page",
-    "id": "1384763784723160_122094915801532027",
-    "at": "2026-10-29T02:05:00.000Z",
+    "id": "1384763784723160_122118112821532027",
+    "at": "2026-12-08T05:46:31.000Z",
     "result": "sent",
-    "url": "https://www.facebook.com/photo.php?fbid=122094915801532027&set=a.122093419455532027&type=3",
-    "checked": "2026-10-29T06:10:57.178Z"
+    "url": "https://www.facebook.com/reel/1140742668699681/",
+    "checked": "2026-12-08T13:06:02.188Z"
    }
   ],
   "tips-horror-headers-2026-10/03-haunted-404": [
    {
     "channel": "facebook",
     "profile": "Facebook Page",
-    "id": "1384763784723160_122094915885532027",
-    "at": "2026-10-30T01:45:00.000Z",
+    "id": "1384763784723160_122118318891532027",
+    "at": "2026-12-09T03:30:39.000Z",
     "result": "sent",
-    "url": "https://www.facebook.com/photo.php?fbid=122094915885532027&set=a.122093419455532027&type=3",
-    "checked": "2026-10-30T16:07:39.842Z"
+    "url": "https://www.facebook.com/reel/1163685899979780/",
+    "checked": "2026-12-09T13:01:25.753Z"
    }
   ],
   "tips-horror-headers-2026-10/04-cursed-alt": [
    {
     "channel": "facebook",
     "profile": "Facebook Page",
-    "id": "1384763784723160_122094915933532027",
-    "at": "2026-10-31T01:35:00.000Z",
+    "id": "1384763784723160_122118710001532027",
+    "at": "2026-12-10T07:35:37.000Z",
     "result": "sent",
-    "url": "https://www.facebook.com/photo.php?fbid=122094915933532027&set=a.122093419455532027&type=3",
-    "checked": "2026-10-31T19:53:12.349Z"
+    "url": "https://www.facebook.com/reel/2824670341280985/",
+    "checked": "2026-12-10T13:05:47.268Z"
    }
   ],
   "tips-horror-headers-2026-10/05-poltergeist-cls": [

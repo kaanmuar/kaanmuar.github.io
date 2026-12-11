@@ -310,6 +310,19 @@ const EN = {
 	'seo-viewport.fix': 'Add <meta name="viewport" content="width=device-width, initial-scale=1">.',
 	'seo-viewport.pass.title': 'The start page sets a mobile viewport',
 	'seo-viewport.pass.evidence': 'A viewport meta tag is present.',
+	'seo-extract.title_one': '{n} search extract check is open',
+	'seo-extract.title_other': '{n} search extract checks are open',
+	'seo-extract.evidence': '{list}',
+	'seo-extract.fix':
+		'Work through the listed checks: titles and descriptions, canonicals, links, sitemap, structured data, and share cards.',
+	'seo-extract.pass.title': 'Search extract checks pass',
+	'seo-extract.pass.evidence': '{n} extract checks ran on this review and none is open.',
+	'geo-extract.title_one': '{n} AI-answer extract check is open',
+	'geo-extract.title_other': '{n} AI-answer extract checks are open',
+	'geo-extract.evidence': '{list}',
+	'geo-extract.fix': 'Work through the listed checks: llms.txt, ai-catalog.json, agent markdown, WebMCP, and grounded citations.',
+	'geo-extract.pass.title': 'AI-answer extract checks pass',
+	'geo-extract.pass.evidence': '{n} extract checks ran on this review and none is open.',
 
 	'seo-links-js.title': 'Most links appear only after JavaScript runs',
 	'seo-links-js.links_one': '{n} same-host link',
@@ -1066,6 +1079,10 @@ const EN = {
 	'sec-securitytxt-quality.issue.canonicalMismatch':
 		'the Canonical line ("{detail}") does not match the address the file is served from',
 	'sec-securitytxt-quality.issue.wrongType': 'the file is served as {detail} instead of text/plain',
+	'sec-securitytxt-quality.issue.badEncryption': 'the Encryption line ("{detail}") is not a link to a key; use an https:, dns: or openpgp4fpr: address',
+	'sec-securitytxt-quality.issue.plainHttpLink': 'a link line uses unencrypted http ("{detail}")',
+	'sec-securitytxt-quality.issue.multipleLanguages': 'there are {detail} Preferred-Languages lines, and only one is allowed',
+	'sec-securitytxt-quality.issue.badLanguages': 'the Preferred-Languages line ("{detail}") is not a comma-separated list of language tags such as en, es',
 	'sec-securitytxt-quality.fix': 'Fix the lines above. The fix kit has a draft with Contact, Expires and Canonical.',
 
 	'sec-spf.missing.title': 'The domain receives mail but publishes no SPF record',
@@ -1463,6 +1480,32 @@ const EN = {
 	'an-recording-reject.fix': 'Map the recorder to a consent category and block it when that category is refused.',
 	'an-recording-reject.pass.title': 'Session recording stops after Reject',
 	'an-recording-reject.pass.evidence': 'After pressing "{label}" and reloading, no session recorder sent data.',
+	'an-origins.title': 'The first visit loads from {n} outside hosts',
+	'an-origins.sites_one': '{n} site',
+	'an-origins.sites_other': '{n} sites',
+	'an-origins.evidence':
+		'The first visit loaded scripts or frames from {n} outside hosts run by {sites}: {list}. Each one learns the visitor\'s address and the page they are on.',
+	'an-origins.fix':
+		'List the outside hosts in the privacy notice, remove tags nobody uses any more, and hold the tracking ones until consent.',
+	'an-origins.pass.title': 'The first visit loads from few outside hosts',
+	'an-origins.pass.evidence_one': 'The first visit loaded from {n} outside host: {list}.',
+	'an-origins.pass.evidence_other': 'The first visit loaded from {n} outside hosts: {list}.',
+	'an-origins-cookies.title': '{n} outside hosts set cookies before the visitor chooses',
+	'an-origins-cookies.evidence':
+		'{banner}. Before any choice, these outside hosts set cookies: {list}. Cookies from outside hosts can follow a visitor from site to site.',
+	'an-origins-cookies.fix':
+		'Find the tag behind each host and hold it until consent, or remove it. Name the ones you keep in the cookie list.',
+	'an-origins-cookies.pass.title': 'Few outside hosts set cookies before a choice',
+	'an-origins-cookies.pass.evidence_one': '{banner}. Before any choice, {n} outside host set cookies.',
+	'an-origins-cookies.pass.evidence_other': '{banner}. Before any choice, {n} outside hosts set cookies.',
+	'an-origins-storage.title': '{n} outside hosts use frame storage before the visitor chooses',
+	'an-origins-storage.evidence':
+		'{banner}. Before any choice, these outside hosts had non-empty local or session storage in their frames: {list}. That storage can remember a visitor across visits on that origin.',
+	'an-origins-storage.fix':
+		'Hold the embedded content or tag behind each host until consent, or remove it. Document storage you keep in the privacy notice.',
+	'an-origins-storage.pass.title': 'Few outside hosts use frame storage before a choice',
+	'an-origins-storage.pass.evidence_one': '{banner}. Before any choice, {n} outside host had non-empty frame storage.',
+	'an-origins-storage.pass.evidence_other': '{banner}. Before any choice, {n} outside hosts had non-empty frame storage.',
 	'legal.linked.text': '"{text}" on {path} leads to {href}.',
 	'legal.linked': 'A link on {path} leads to {href}.',
 	'legal.none': 'None of the {pages} analyzed links {what}',
@@ -1501,6 +1544,14 @@ const EN = {
 	'an-firing.person.title': 'Whether tags fire before a choice needs a browser run',
 	'an-firing.person.evidence':
 		'A raw HTML analysis can see the tags but not the requests they send. The browser run records every hit before and after consent.',
+	'an-banner-choice.title': 'Reject is harder to find than Accept',
+	'an-banner-choice.evidence': '{banner}. Accept takes one click. Reject is {detail}.',
+	'an-banner-choice.fix': 'Give Reject the same weight as Accept: one click, on the first layer, at the same size and style.',
+	'an-banner-choice.pass.title': 'Reject is as easy as Accept',
+	'an-banner-choice.pass.evidence': '{banner}. Accept and Reject each take one click on the first layer.',
+	'an-banner-prechecked.title': 'Non-essential cookie boxes come pre-ticked',
+	'an-banner-prechecked.evidence': '{banner}. {n} non-essential purpose box(es) start checked: {names}.',
+	'an-banner-prechecked.fix': 'Leave every non-essential purpose box unticked until the visitor ticks it.',
 	'an-reject.title': 'Tracking continues after Reject',
 	'an-reject.cookies': 'new cookies {list}',
 	'an-reject.evidence': 'After pressing "{label}" and reloading, {seen} still appeared.',
@@ -1751,6 +1802,42 @@ const EN = {
 	'a11y-linktext.pass.evidence': 'None of the {n} links checked is named only “read more”, “click here” or the like.',
 	'a11y-linktext.name': '“{text}” ({count}×)',
 	'a11y-linktext.name.many': '“{text}” ({count}×, going to {targets} different pages)',
+	'forms-label.title': 'Some form fields on the start page have no usable label',
+	'forms-label.evidence':
+		'In the HTML as delivered, {bad} of {total} fields are not named by a label: {parts}. A screen reader announces an unnamed field, and a placeholder vanishes as soon as someone types (WCAG 3.3.2, 4.1.2).',
+	'forms-label.fix':
+		'Give each field a visible <label for> (or wrap the field in a label). Use aria-label only when no visible text fits, and keep a placeholder as a hint, not as the name.',
+	'forms-label.part.none': '{count} with no name at all ({examples})',
+	'forms-label.part.placeholder': '{count} named only by a placeholder ({examples})',
+	'forms-label.part.orphan': '{count} <label for> pointing at an id no field has ({examples})',
+	'forms-label.part.broken': '{count} unnamed field(s) use an aria-labelledby that points at nothing',
+	'forms-label.pass.title': 'Every form field on the start page has a label',
+	'forms-label.pass.evidence':
+		'All {total} visible fields have a label, aria-label or aria-labelledby in the HTML as delivered. This reads attributes only, not what the label says.',
+	'forms-submit.title': 'A form on the start page may have no working way to send it',
+	'forms-submit.evidence':
+		'Of {forms} form(s) in the HTML as delivered: {parts}. A script may add or enable the button, so confirm in a browser.',
+	'forms-submit.fix':
+		'Give each form a <button type="submit"> that is enabled on load (show validation messages instead of disabling it) and an action that points at the endpoint that handles it.',
+	'forms-submit.part.none': '{count} with several fields and no submit button ({examples})',
+	'forms-submit.part.dead': '{count} with action="#" or javascript: and no onsubmit handler ({examples})',
+	'forms-submit.part.disabled': '{count} whose only submit button is disabled from the start ({examples})',
+	'forms-submit.pass.title': 'Each form on the start page has a submit button',
+	'forms-submit.pass.evidence':
+		'All {forms} form(s) have an enabled submit button, or are single-field or search forms, in the HTML as delivered.',
+	'forms-input-type.title': 'Some form fields use the wrong input type for what they ask',
+	'forms-input-type.evidence':
+		'{count} field(s) ask for an email address, phone number or password but are plain text fields ({rows}). Phones show the wrong keyboard, and browsers cannot validate or autofill them (WCAG 1.3.5).',
+	'forms-input-type.fix':
+		'Use type="email", type="tel" or type="password", with the matching autocomplete value ("email", "tel", "current-password").',
+	'forms-input-type.row': '{field} should be type={want}',
+	'ux-overflow.title': 'Fixed widths on the start page can overflow a phone screen',
+	'ux-overflow.evidence':
+		'In the HTML as delivered: {rows}. A phone is about 360 to 430 px wide, so fixed sizes this large can force sideways scrolling (WCAG 1.4.10). Stylesheets are not read, so a cap in CSS would clear this.',
+	'ux-overflow.fix':
+		'Use max-width: 100% or relative units (%, rem, minmax()) instead of fixed pixel widths, and width=device-width in the viewport tag.',
+	'ux-overflow.row': '<{tag}> fixed at {px}px',
+	'ux-overflow.viewport': 'the viewport tag fixes the page width at {px}px',
 	'a11y-axtree.pass.title': 'The accessibility tree shows no issues we check for',
 	'a11y-axtree.pass.evidence':
 		'Read {n} nodes from the browser’s own accessibility tree (out-of-band CDP). Automated tree checks catch only some real issues.',
@@ -2006,6 +2093,24 @@ const EN = {
 	'pf-cls.title_other': '{n} images have no width or height',
 	'pf-cls.evidence': 'The layout jumps when they load, which hurts Cumulative Layout Shift.',
 	'pf-cls.fix': 'Set width and height (or aspect-ratio) on images.',
+	'media-alt-link.title_one': '{n} linked image uses an empty alt',
+	'media-alt-link.title_other': '{n} linked images use an empty alt',
+	'media-alt-link.evidence':
+		'In the HTML as delivered, these images sit inside links but have alt="", so screen readers skip them: {list}.',
+	'media-alt-link.fix':
+		'Give each linked image alt text that says where the link goes, or mark the image decorative and put the link text on the anchor.',
+	'media-wide.title_one': '{n} embedded asset is wider than a phone screen in the HTML',
+	'media-wide.title_other': '{n} embedded assets are wider than a phone screen in the HTML',
+	'media-wide.evidence':
+		'In the HTML as delivered, width is at least {px} px on: {list}. That can force sideways scrolling before styles cap it.',
+	'media-wide.fix': 'Use responsive CSS (max-width: 100%) or smaller intrinsic widths on images, video, and embeds.',
+	'media-bundle.shot': '{viewport} {width}×{height}',
+	'media-bundle.shotFile': '{name} ({width}×{height})',
+	'media-bundle.shots': ' Viewport screenshots in the capture bundle: {list}.',
+	'capture-bundle.dom': ' DOM snapshot in the capture bundle ({n} characters).',
+	'capture-bundle.privacy': ' Network capture in the bundle: {har} HAR entries, {cookies} cookie(s).',
+	'capture-bundle.perf':
+		' Performance capture in the bundle: {har} HAR entries, {console} console message(s), DOM snapshot ({dom} characters).',
 	'pf-img.where': '{name} on {page}',
 	'pf-img-size.title_one': '{n} image is more than twice the size shown',
 	'pf-img-size.title_other': '{n} images are more than twice the size shown',

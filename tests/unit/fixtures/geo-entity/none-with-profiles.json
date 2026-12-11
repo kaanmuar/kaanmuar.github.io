@@ -1,0 +1,14 @@
+{
+  "id": "none-with-profiles",
+  "home": {
+    "url": "https://acme.test/",
+    "schema": []
+  },
+  "face": {
+    "schema": [],
+    "socialLinks": ["https://x.com/acme", "https://github.com/acme"]
+  },
+  "findings": [
+    { "area": "GEO", "key": "geo-entity", "verdict": "risk", "severity": "medium" }
+  ]
+}

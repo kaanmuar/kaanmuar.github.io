@@ -4,8 +4,10 @@
    place pricing and credits plug in later (pricing TBD).
 
    url_review_watches/<id>, id = first 32 hex of sha256(email:host):
-   { uid, email, host, cadence: 'daily'|'weekly', lang, enabled, alertEmail, lastRunAt, lastReportId, nextRunAt,
-     lastAlertAt, lastAlertReportId, retryAfter, failCount, leaseUntil, disabledReason, createdAt, updatedAt }
+   { uid, email, host, cadence: 'daily'|'weekly', lang, enabled, alertEmail, alertCategories, alertMinVerdict,
+     lastRunAt, lastReportId, nextRunAt, lastAlertAt, lastAlertReportId, retryAfter, failCount, leaseUntil,
+     disabledReason, createdAt, updatedAt }
+   alertCategories (secrets|takeover|tls|payment|score) and alertMinVerdict (risk|fail) gate which delta reasons mail (#4831).
    `uid` is the sign-in provider uid and can be '' for email-link sessions, so the owner key is `email` (the same key
    the account export and delete use). In the MVP alertEmail is always the signed-in address: a watch never mails a
    third party.
@@ -31,6 +33,10 @@ const MAX_PER_OWNER = 3;
 // Scores wobble by a point or two between runs; mail only for a real drop.
 const MIN_DROP = 3;
 const MIN_AREA_DROP = 10;
+// Per-watch alert rules (#4831): which finding groups + score drops may mail, and the worst verdict that counts.
+const ALERT_CATEGORIES = ['secrets', 'takeover', 'tls', 'payment', 'score'];
+const ALERT_MIN_VERDICTS = ['risk', 'fail'];
+const VERDICT_RANK = { risk: 1, fail: 2 };
 
 const emailOf = (value) => {
 	const e = String(value || '')
@@ -69,6 +75,25 @@ function idOf(email, host) {
 const msOf = (value) =>
 	value && typeof value.toDate === 'function' ? value.toDate().getTime() : Date.parse(value || '') || 0;
 
+/** Normalize alert category list from body; empty/missing means all categories (current default). */
+function cleanAlertCategories(raw) {
+	if (raw == null || raw === '') return ALERT_CATEGORIES.slice();
+	const list = Array.isArray(raw)
+		? raw
+		: String(raw)
+				.split(/[,|]/)
+				.map((s) => s.trim().toLowerCase())
+				.filter(Boolean);
+	const out = [...new Set(list.filter((c) => ALERT_CATEGORIES.includes(c)))];
+	return out.length ? out : null;
+}
+
+function cleanAlertMinVerdict(raw) {
+	if (raw == null || raw === '') return 'risk';
+	const v = String(raw).toLowerCase();
+	return ALERT_MIN_VERDICTS.includes(v) ? v : null;
+}
+
 /** What the account API accepts for one watch. `owner` is the signed-in session: { email, uid }. */
 function clean(body, owner) {
 	const b = body || {};
@@ -78,7 +103,7 @@ function clean(body, owner) {
 	if (!validHost(host)) return { ok: false, error: 'Give the site as a public host name, like example.com.' };
 	const cadence = b.cadence == null || b.cadence === '' ? 'weekly' : String(b.cadence).toLowerCase();
 	if (!CADENCES.includes(cadence)) return { ok: false, error: 'Cadence is daily or weekly.' };
-	return {
+	const out = {
 		ok: true,
 		id: idOf(email, host),
 		email,
@@ -88,6 +113,18 @@ function clean(body, owner) {
 		lang: LANGS.includes(b.lang) ? b.lang : 'en',
 		enabled: b.enabled !== false && b.enabled !== 'false',
 	};
+	// Omit when the client did not send rules so upsert keeps the prior row (#4831).
+	if (Object.prototype.hasOwnProperty.call(b, 'alertCategories')) {
+		const alertCategories = cleanAlertCategories(b.alertCategories);
+		if (!alertCategories) return { ok: false, error: 'Alert categories are secrets, takeover, tls, payment or score.' };
+		out.alertCategories = alertCategories;
+	}
+	if (Object.prototype.hasOwnProperty.call(b, 'alertMinVerdict')) {
+		const alertMinVerdict = cleanAlertMinVerdict(b.alertMinVerdict);
+		if (!alertMinVerdict) return { ok: false, error: 'Alert minimum is risk or fail.' };
+		out.alertMinVerdict = alertMinVerdict;
+	}
+	return out;
 }
 
 const PILOT_MS = 30 * 24 * HOUR;
@@ -157,6 +194,25 @@ function cleanPilotActivate(body) {
 	return { ok: true, email, on: true, watchSiteLimit: cap, cadenceAllow: cadence, days: Math.floor(days) };
 }
 
+/** Suggested cap, cadence, and length when the desk activates a pilot from a list row (#4852). */
+function pilotDeskActivateDefaults(row) {
+	const r = row || {};
+	let cap = Number(r.cap);
+	if (!(cap >= 4 && cap <= 50 && Math.floor(cap) === cap)) {
+		const requested = Number(r.requestedCap);
+		if (requested >= 4 && requested <= 50 && Math.floor(requested) === requested) cap = requested;
+		else if (r.requestedTier === 'starter') cap = TIER_CAPS.starter;
+		else if (r.requestedTier === 'growth') cap = TIER_CAPS.growth;
+		else cap = PILOT_DEFAULT_CAP;
+	}
+	const cadence = CADENCES.includes(r.cadenceAllow)
+		? r.cadenceAllow
+		: CADENCES.includes(r.cadencePref)
+			? r.cadencePref
+			: 'daily';
+	return { watchSiteLimit: cap, cadenceAllow: cadence, days: 30 };
+}
+
 /** Account + interest patches when the desk activates or ends a pilot. `clear` lists fields to delete. */
 function pilotActivatePatch(input, now) {
 	const at = Number(now) || Date.now();
@@ -218,6 +274,7 @@ function cleanInterest(body, owner) {
 		requestedCap: cap,
 		cadencePref: cadence,
 		alertPref: alert,
+		lang: LANGS.includes(b.lang) ? b.lang : '',
 	};
 }
 
@@ -232,6 +289,7 @@ function interestRow(existing, input, now) {
 		requestedCap: input.requestedCap,
 		cadencePref: input.cadencePref,
 		alertPref: input.alertPref,
+		lang: LANGS.includes(input.lang) ? input.lang : LANGS.includes(prior.lang) ? prior.lang : '',
 		pilotStatus: status === 'expired' || status === 'completed' ? 'waitlisted' : status,
 		createdAt: prior.createdAt || at,
 		updatedAt: at,
@@ -272,6 +330,7 @@ function pilotDeskRows(interest, accounts, now) {
 			requestedTier: i.requestedTier || '',
 			requestedCap: Number(i.requestedCap) || 0,
 			cadencePref: i.cadencePref || '',
+			lang: LANGS.includes(i.lang) ? i.lang : '',
 			createdAt: i.createdAt || '',
 			pilotStartedAt: i.pilotStartedAt || '',
 			pilotExpiresAt: i.pilotExpiresAt || '',
@@ -304,6 +363,7 @@ function pilotDeskRows(interest, accounts, now) {
 					requestedTier: '',
 					requestedCap: 0,
 					cadencePref: '',
+					lang: '',
 					cap: 0,
 					cadenceAllow: '',
 					createdAt: '',
@@ -365,6 +425,7 @@ function pilotsNeedingReminder(rows, now, opts) {
 			expiresAt: new Date(expires).toISOString(),
 			daysLeft: Math.max(1, Math.ceil(left / DAY_MS)),
 			cap: row.cap || 0,
+			lang: LANGS.includes(row.lang) ? row.lang : 'en',
 		});
 	});
 	return out;
@@ -388,6 +449,17 @@ function upsert(existing, input, now) {
 		cadence: input.cadence,
 		lang: input.lang || row.lang || 'en',
 		enabled: input.enabled,
+		alertCategories: Array.isArray(input.alertCategories)
+			? input.alertCategories.slice()
+			: Array.isArray(row.alertCategories)
+				? row.alertCategories.slice()
+				: ALERT_CATEGORIES.slice(),
+		alertMinVerdict:
+			input.alertMinVerdict != null && ALERT_MIN_VERDICTS.includes(input.alertMinVerdict)
+				? input.alertMinVerdict
+				: ALERT_MIN_VERDICTS.includes(row.alertMinVerdict)
+					? row.alertMinVerdict
+					: 'risk',
 		lastRunAt: row.lastRunAt || '',
 		lastReportId: row.lastReportId || '',
 		// A new or re-enabled watch is due on the next tick; the first run is the baseline and mails nothing.
@@ -403,12 +475,17 @@ function upsert(existing, input, now) {
 /** The row as the account API shows it: no uid, no lease. */
 function publicWatch(row) {
 	const r = row || {};
+	const cats = Array.isArray(r.alertCategories)
+		? r.alertCategories.filter((c) => ALERT_CATEGORIES.includes(c))
+		: ALERT_CATEGORIES.slice();
 	return {
 		id: r.id || idOf(r.email, r.host),
 		host: r.host || '',
 		cadence: r.cadence || 'weekly',
 		enabled: r.enabled === true,
 		alertEmail: r.alertEmail || '',
+		alertCategories: cats.length ? cats : ALERT_CATEGORIES.slice(),
+		alertMinVerdict: ALERT_MIN_VERDICTS.includes(r.alertMinVerdict) ? r.alertMinVerdict : 'risk',
 		lastRunAt: r.lastRunAt || '',
 		lastReportId: r.lastReportId || '',
 		nextRunAt: r.nextRunAt || '',
@@ -439,22 +516,48 @@ function dueWatches(rows, now, limit) {
 }
 
 /**
+ * Drop reasons the owner silenced via alertCategories / alertMinVerdict (#4831). Missing rules keep today's
+ * behavior (all categories, risk+). Score-shaped reasons (drop / area / fresh) need the `score` category.
+ */
+function filterAlertReasons(reasons, opts) {
+	const o = opts || {};
+	const cats = Array.isArray(o.alertCategories)
+		? o.alertCategories.filter((c) => ALERT_CATEGORIES.includes(c))
+		: ALERT_CATEGORIES.slice();
+	const allow = new Set(cats.length ? cats : ALERT_CATEGORIES);
+	const minV = ALERT_MIN_VERDICTS.includes(o.alertMinVerdict) ? o.alertMinVerdict : 'risk';
+	const minRank = VERDICT_RANK[minV] || 1;
+	return (reasons || []).filter((reason) => {
+		if (!reason) return false;
+		if (reason.code === 'drop' || reason.code === 'area' || reason.code === 'fresh') return allow.has('score');
+		if (reason.code === 'payment') return allow.has('payment');
+		if (reason.code === 'key') {
+			if (!allow.has(reason.group)) return false;
+			return (VERDICT_RANK[reason.verdict] || 0) >= minRank;
+		}
+		return true;
+	});
+}
+
+/**
  * Whether a compareRuns result is bad enough to mail: the overall score fell by MIN_DROP or more, an area fell by
  * MIN_AREA_DROP or more, or a finding is newly failing or risky. A null comparison (first run, or a report with
  * no score) never alerts. With opts.before / opts.after (the two stored reports) it also names high-value findings
  * (new secrets, subdomain takeover, TLS regressions) and flags a changed payment-script inventory (#4811).
+ * opts.alertCategories / opts.alertMinVerdict (or opts.row) apply the per-watch digest rules (#4831).
  */
 function deltaGate(cmp, opts) {
 	const o = opts || {};
+	const row = o.row || {};
 	const minDrop = Number(o.minDrop) > 0 ? Number(o.minDrop) : MIN_DROP;
 	const minArea = Number(o.minAreaDrop) > 0 ? Number(o.minAreaDrop) : MIN_AREA_DROP;
 	if (!cmp) return { alert: false, reasons: [] };
 	const reasons = [];
 	if (cmp.before - cmp.now >= minDrop) reasons.push({ code: 'drop', before: cmp.before, now: cmp.now });
 	Object.keys(cmp.areas || {}).forEach((area) => {
-		const row = cmp.areas[area];
-		if (row && row.before - row.now >= minArea)
-			reasons.push({ code: 'area', area, before: row.before, now: row.now });
+		const areaRow = cmp.areas[area];
+		if (areaRow && areaRow.before - areaRow.now >= minArea)
+			reasons.push({ code: 'area', area, before: areaRow.before, now: areaRow.now });
 	});
 	// Finding-level reasons (#4811) need the two stored reports: o.before (prior run) and o.after (this run).
 	const named = o.before && o.after ? watchFindings.findingReasons(o.before, o.after) : [];
@@ -470,7 +573,11 @@ function deltaGate(cmp, opts) {
 		const count = cmp.freshCount - (titles.length - left.length);
 		if (count > 0) reasons.push({ code: 'fresh', count, titles: left });
 	}
-	return { alert: reasons.length > 0, reasons };
+	const filtered = filterAlertReasons(reasons, {
+		alertCategories: o.alertCategories != null ? o.alertCategories : row.alertCategories,
+		alertMinVerdict: o.alertMinVerdict != null ? o.alertMinVerdict : row.alertMinVerdict,
+	});
+	return { alert: filtered.length > 0, reasons: filtered };
 }
 
 function ranPatch(row, record, now, extra) {
@@ -532,7 +639,7 @@ async function runWatch(row, deps) {
 	if (!prior || !prior.report) return { outcome: 'baseline', patch: ranPatch(row, record, now), record };
 
 	const cmp = deps.compare(prior.report, record.report);
-	const gate = deltaGate(cmp, { before: prior.report, after: record.report });
+	const gate = deltaGate(cmp, { before: prior.report, after: record.report, row });
 	if (!gate.alert) return { outcome: 'quiet', patch: ranPatch(row, record, now), record, cmp, gate };
 
 	let sent = { sent: false, why: 'no-sender' };
@@ -598,6 +705,8 @@ module.exports = {
 	MAX_PER_OWNER,
 	MIN_DROP,
 	MIN_AREA_DROP,
+	ALERT_CATEGORIES,
+	ALERT_MIN_VERDICTS,
 	PILOT_MS,
 	PILOT_STATUSES,
 	PILOT_DEFAULT_CAP,
@@ -606,9 +715,12 @@ module.exports = {
 	validHost,
 	idOf,
 	clean,
+	cleanAlertCategories,
+	cleanAlertMinVerdict,
 	accountWatch,
 	entitlement,
 	cleanPilotActivate,
+	pilotDeskActivateDefaults,
 	pilotActivatePatch,
 	INTEREST_COLLECTION,
 	TIER_CAPS,
@@ -624,6 +736,7 @@ module.exports = {
 	publicWatch,
 	isDue,
 	dueWatches,
+	filterAlertReasons,
 	deltaGate,
 	runWatch,
 	tick,

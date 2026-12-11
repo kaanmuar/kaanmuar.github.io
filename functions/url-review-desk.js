@@ -486,6 +486,12 @@ const STYLE = `
     .fix-diff-verify { margin: 12px 0; }
     .fix-diff-verify ul { margin: 6px 0 0; padding-left: 1.2rem; }
     .fix-diff-verify li { margin: 4px 0; }
+    .fix-diff-verify-loop { margin: 10px 0; padding: 10px 12px; border-left: 4px solid #c5e6e8; background: #f4fbfc; font: 14px/1.45 Arial, sans-serif; }
+    .fix-diff-verify-loop[data-tone="warn"] { border-color: #e8c76a; background: #fff9eb; }
+    .fix-diff-verify-loop[data-tone="good"] { border-color: #7ab8a0; background: #edf8f2; }
+    .fix-diff-verify-loop b { display: block; margin-bottom: 4px; }
+    .fix-diff-verify-loop ul { margin: 6px 0 0; padding-left: 1.2rem; }
+    .fix-diff-verify-loop li { margin: 3px 0; }
     .fix-diff-rereview { margin-top: 8px; }
     pre.log { font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: #0b1418; color: #d6ecef; padding: 10px 12px; border-radius: 8px; }
     .threat-lvl { display: inline-block; padding: 2px 8px; border-radius: 999px; font: bold 11px Arial, sans-serif; text-transform: uppercase; letter-spacing: .04em; background: #e3f5f6; color: var(--teal); }
@@ -826,6 +832,28 @@ const PAGE = `<!DOCTYPE html>
       </div>
       <div class="detail" id="fix-diff-detail" hidden></div>
     </section>
+    <section id="finding-feedback-block">
+      <h2>Finding feedback rollup</h2>
+      <p class="empty">Read-only counts from signed-in report feedback (#4694): votes per rule id from url_review_finding_feedback. No email, URL, or host is shown — only aggregated ruleStats for tuning noisy rules.</p>
+      <div class="stats" id="finding-feedback-stats"></div>
+      <div class="tools">
+        <input id="finding-feedback-q" type="search" placeholder="Rule id" aria-label="Filter rules">
+        <select id="finding-feedback-sort" aria-label="Sort rules">
+          <option value="fp">Most false positives</option>
+          <option value="rate">Highest false-positive rate</option>
+          <option value="total">Most votes</option>
+          <option value="rule">Rule id A–Z</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Rule</th><th>Tier</th><th>Votes</th><th>Not accurate</th><th>Rate</th><th>Helpful</th><th>Won't fix</th><th>Muted</th><th>FPR stub</th></tr>
+          </thead>
+          <tbody id="finding-feedback-rows"></tbody>
+        </table>
+      </div>
+    </section>
     <section>
       <h2>Free runs</h2>
       <p class="empty">An address on this list runs as many reviews as it likes, at any size, with the full report open. Nothing is charged.</p>
@@ -996,6 +1024,10 @@ const PAGE = `<!DOCTYPE html>
     const fixDiffStatusEl = document.getElementById("fix-diff-status");
     const fixDiffKindEl = document.getElementById("fix-diff-kind");
     const fixDiffQEl = document.getElementById("fix-diff-q");
+    const findingFeedbackStatsEl = document.getElementById("finding-feedback-stats");
+    const findingFeedbackRowsEl = document.getElementById("finding-feedback-rows");
+    const findingFeedbackQEl = document.getElementById("finding-feedback-q");
+    const findingFeedbackSortEl = document.getElementById("finding-feedback-sort");
     const threatStatsEl = document.getElementById("threat-stats");
     const threatRowsEl = document.getElementById("threat-rows");
     const threatDetailEl = document.getElementById("threat-detail");
@@ -1033,6 +1065,8 @@ const PAGE = `<!DOCTYPE html>
     let fixDiffData = { summary: { total: 0, byStatus: {} }, items: [] };
     let selectedFixDiff = "";
     let lastFixDiffAt = 0;
+    let findingFeedbackData = { summary: {}, rules: [] };
+    let lastFindingFeedbackAt = 0;
     let mapMode = "global";
     let mapWorld = null;
     let mapGlobalData = null;
@@ -1324,9 +1358,90 @@ const PAGE = `<!DOCTYPE html>
         if (item.note) parts.push(item.note);
         meta.textContent = parts.filter(Boolean).join(" · ");
         block.appendChild(meta);
+        if (item.pilot) {
+          const end = document.createElement("button");
+          end.type = "button";
+          end.textContent = "End pilot";
+          end.addEventListener("click", () => {
+            if (!confirm("End the watch pilot for " + item.email + "? Their cap goes back to the free limit.")) return;
+            setWatchPilot({ email: item.email, on: false }, end);
+          });
+          block.appendChild(end);
+        } else if (item.status === "waitlisted" || item.status === "invited" || item.status === "expired") {
+          const defs = item.activateDefaults || { watchSiteLimit: 10, cadenceAllow: "daily", days: 30 };
+          const tools = document.createElement("div");
+          tools.className = "tools";
+          const cap = Object.assign(document.createElement("input"), {
+            type: "number",
+            min: "4",
+            max: "50",
+            step: "1",
+            value: String(defs.watchSiteLimit || 10),
+          });
+          cap.setAttribute("aria-label", "Pilot site cap for " + item.email);
+          const cadence = document.createElement("select");
+          cadence.setAttribute("aria-label", "Pilot cadence for " + item.email);
+          ["daily", "weekly"].forEach((value) => {
+            const option = document.createElement("option");
+            option.value = value;
+            option.textContent = value + " checks";
+            option.selected = value === (defs.cadenceAllow || "daily");
+            cadence.appendChild(option);
+          });
+          const days = Object.assign(document.createElement("input"), {
+            type: "number",
+            min: "7",
+            max: "90",
+            step: "1",
+            value: String(defs.days || 30),
+          });
+          days.setAttribute("aria-label", "Pilot length in days for " + item.email);
+          const note = Object.assign(document.createElement("input"), {
+            type: "text",
+            placeholder: "Desk note (optional)",
+            maxLength: 120,
+            value: item.note || "",
+          });
+          note.setAttribute("aria-label", "Pilot note for " + item.email);
+          const go = document.createElement("button");
+          go.type = "button";
+          go.textContent = "Activate pilot";
+          go.addEventListener("click", () =>
+            setWatchPilot(
+              {
+                email: item.email,
+                on: true,
+                watchSiteLimit: cap.value,
+                cadenceAllow: cadence.value,
+                days: days.value,
+                note: note.value.trim(),
+                lang: item.lang || "",
+              },
+              go
+            )
+          );
+          [cap, cadence, days, note, go].forEach((el) => tools.appendChild(el));
+          block.appendChild(tools);
+        }
         pilotListEl.appendChild(block);
       });
       if (!(pilotData.rows || []).length) pilotListEl.appendChild(Object.assign(node("p", "Nobody is on the waitlist or in a pilot."), { className: "empty" }));
+    }
+    async function setWatchPilot(body, button) {
+      if (button) button.disabled = true;
+      const response = await fetch(deskBase() + "/desk/watch-pilot", {
+        method: "POST",
+        credentials: "include",
+        headers: await deskHeaders(),
+        body: JSON.stringify(body),
+      });
+      if (!response.ok) {
+        const err = await response.json().catch(() => ({}));
+        alert(err.error || "The pilot did not save.");
+        if (button) button.disabled = false;
+        return;
+      }
+      await loadPilots();
     }
     function renderReruns() {
       rerunsEl.replaceChildren();
@@ -1633,6 +1748,7 @@ const PAGE = `<!DOCTYPE html>
       if (!lastPilotAt || Date.now() - lastPilotAt > 30000) loadPilots();
       if (!lastThreatsAt || Date.now() - lastThreatsAt > 30000) loadThreats();
       if (!lastFixDiffAt || Date.now() - lastFixDiffAt > 30000) loadFixDiffPacks();
+      if (!lastFindingFeedbackAt || Date.now() - lastFindingFeedbackAt > 30000) loadFindingFeedback();
       if (!lastMapAt || Date.now() - lastMapAt > 60000) loadDeskMaps();
     }
 
@@ -1820,6 +1936,53 @@ const PAGE = `<!DOCTYPE html>
       parent.appendChild(block);
     }
 
+    function paintFixDiffVerifyLoop(picked, parent) {
+      const raw = picked && picked.verifyLoop;
+      const view = picked && picked.verifyLoopView;
+      if ((!raw || !raw.at) && (!view || view.state === "none")) return;
+      const cap = (view && view.capture) || (raw && raw.capture) || null;
+      const ix = (view && view.indexnow) || (raw && raw.indexnow) || null;
+      if (!cap && !ix && !(view && view.phase) && !(raw && raw.phase)) return;
+      const panel = document.createElement("div");
+      panel.className = "fix-diff-verify-loop";
+      panel.dataset.tone = (view && view.tone) || (cap && cap.ok ? "good" : "warn");
+      const title = (view && view.label) || "Verify loop";
+      panel.appendChild(node("b", title));
+      const phase = (view && view.phase) || (raw && raw.phase) || "";
+      const at = (view && view.at) || (raw && raw.at) || "";
+      const lead = (view && view.detail) || (phase ? phase + (at ? " · " + at : "") : at);
+      if (lead) panel.appendChild(document.createTextNode(lead));
+      const list = document.createElement("ul");
+      if (cap) {
+        const li = document.createElement("li");
+        li.textContent = "Capture: " + (cap.ok ? "OK" : "missing HTML") + (cap.urls && cap.urls.length ? " · " + cap.urls.join(", ") : "");
+        list.appendChild(li);
+        (cap.summaries || []).forEach((row) => {
+          const sum = document.createElement("li");
+          sum.className = "meta";
+          sum.textContent = (row.url || "—") + (row.domHtmlChars != null ? " · " + row.domHtmlChars + " chars" : "");
+          list.appendChild(sum);
+        });
+      }
+      if (ix) {
+        if (ix.desk) {
+          const li = document.createElement("li");
+          li.textContent = "IndexNow desk: " + (ix.desk.label || (ix.desk.ok ? "OK" : "not sent") + (ix.desk.indexnow != null ? " (HTTP " + ix.desk.indexnow + ")" : ""));
+          list.appendChild(li);
+        }
+        if (ix.contentGap) {
+          const li = document.createElement("li");
+          li.textContent = "IndexNow content gap: " + (ix.contentGap.label || (ix.contentGap.ok ? "OK" : "not sent") + (ix.contentGap.indexnow != null ? " (HTTP " + ix.contentGap.indexnow + ")" : ""));
+          list.appendChild(li);
+        }
+        if (!ix.desk && !ix.contentGap && !ix.attempted) {
+          list.appendChild(node("li", "IndexNow: not attempted"));
+        }
+      }
+      if (list.childNodes.length) panel.appendChild(list);
+      parent.appendChild(panel);
+    }
+
     function renderFixDiffPacks() {
       const sum = fixDiffData.summary || {};
       const by = (sum.byStatus || {});
@@ -1921,6 +2084,7 @@ const PAGE = `<!DOCTYPE html>
         fixDiffDetailEl.appendChild(form);
       }
       paintFixDiffOutcomes(picked, fixDiffDetailEl);
+      paintFixDiffVerifyLoop(picked, fixDiffDetailEl);
       if (picked.status === "approved") {
         paintFixDiffVerify(picked, fixDiffDetailEl);
         const ixForm = document.createElement("form");
@@ -2004,6 +2168,52 @@ const PAGE = `<!DOCTYPE html>
       renderFixDiffPacks();
     }
 
+    function renderFindingFeedback() {
+      const sum = findingFeedbackData.summary || {};
+      const by = sum.byType || {};
+      const chips = [
+        ["Docs read", sum.docsRead || 0],
+        ["Rules", sum.ruleCount || 0],
+        ["Votes", sum.totalVotes || 0],
+        ["Not accurate", by.false_positive || 0],
+        ["Helpful", by.helpful || 0],
+        ["Won't fix", by.wont_fix || 0],
+        ["Muted", by.mute || 0],
+      ];
+      findingFeedbackStatsEl.replaceChildren();
+      chips.forEach(([label, val]) => {
+        const el = document.createElement("span");
+        el.className = "stat";
+        el.textContent = label + ": " + val;
+        findingFeedbackStatsEl.appendChild(el);
+      });
+      const q = findingFeedbackQEl.value.trim().toLowerCase();
+      const list = (findingFeedbackData.rules || []).filter((row) => !q || String(row.ruleId || "").toLowerCase().includes(q));
+      findingFeedbackRowsEl.replaceChildren();
+      if (!list.length) {
+        const tr = document.createElement("tr");
+        tr.appendChild(Object.assign(document.createElement("td"), { colSpan: 9, textContent: q ? "No rules match that filter." : "No feedback saved yet." }));
+        findingFeedbackRowsEl.appendChild(tr);
+        return;
+      }
+      list.forEach((row) => {
+        const tr = document.createElement("tr");
+        [row.ruleId, row.tier, row.total, row.false_positive, row.rate, row.helpful, row.wont_fix, row.mute, row.fprStub].forEach((val) => {
+          tr.appendChild(Object.assign(document.createElement("td"), { textContent: val == null ? "" : String(val) }));
+        });
+        findingFeedbackRowsEl.appendChild(tr);
+      });
+    }
+
+    async function loadFindingFeedback() {
+      const sort = findingFeedbackSortEl.value || "fp";
+      const body = await deskFetch("/desk/finding-feedback/data?sort=" + encodeURIComponent(sort));
+      if (!body) return;
+      lastFindingFeedbackAt = Date.now();
+      findingFeedbackData = body;
+      renderFindingFeedback();
+    }
+
     async function loadThreats() {
       const body = await deskFetch("/desk/threats/data");
       if (!body) return;
@@ -2035,7 +2245,13 @@ const PAGE = `<!DOCTYPE html>
       "cert-anomaly": "lookalike",
       "ransomware-news": "ransomware",
       "attack-trend": "cybermap",
-      "ddos-context": "ddos"
+      "ddos-context": "ddos",
+      seo: "seo",
+      geo: "geo",
+      perf: "perf",
+      forms: "forms",
+      privacy: "privacy",
+      media: "media"
     };
     const LINE_LEVEL = { critical: "lvl-critical", high: "lvl-high", watch: "lvl-watch", info: "lvl-info" };
     // The global tab's news themes read as the report's news kinds.
@@ -2311,6 +2527,8 @@ ${SIGN_IN}
     fixDiffQEl.addEventListener("input", renderFixDiffPacks);
     fixDiffStatusEl.addEventListener("change", renderFixDiffPacks);
     fixDiffKindEl.addEventListener("change", renderFixDiffPacks);
+    findingFeedbackQEl.addEventListener("input", renderFindingFeedback);
+    findingFeedbackSortEl.addEventListener("change", loadFindingFeedback);
     mapTabGlobalBtn.addEventListener("click", () => { mapMode = "global"; mapSelectedCc = ""; renderDeskMap(); });
     mapTabOursBtn.addEventListener("click", () => { mapMode = "ours"; mapSelectedCc = ""; renderDeskMap(); });
     mapRangeEl.addEventListener("change", loadDeskMaps);

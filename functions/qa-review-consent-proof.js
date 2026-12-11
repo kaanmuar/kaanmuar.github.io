@@ -12,6 +12,8 @@
 		'an-reject',
 		'an-chat-consent',
 		'an-chat-reject',
+		'an-banner-choice',
+		'an-banner-prechecked',
 	]);
 
 	function vendorRow(row) {

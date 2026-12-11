@@ -1,0 +1,67 @@
+Text,Image URL,Tags,Posting Time
+"jobsicle.mv: 50. The gap: the sitemap host.
+
+Serve sitemap.xml from the same host as the pages it lists, and name it in robots.txt.
+
+carlosandmunoz.com/qa-review?live=u-jobsicle-mv&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-jobsicle-mv
+#SEO #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/01-u-jobsicle-mv.jpg","","2026-12-11 08:35"
+"Scored 56 of 100. The gap: HSTS.
+
+Send Strict-Transport-Security with a max-age of at least a year, so browsers…
+
+carlosandmunoz.com/qa-review?live=u-joetheplumberbrooklyn-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-joetheplumberbrooklyn-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/02-u-joetheplumberbrooklyn-com.jpg","","2026-12-12 13:25"
+"johntheplumber.ca: 44. The gap: duplicate tags.
+
+Load each measurement tag once, from one place, so every visit counts once.
+
+carlosandmunoz.com/qa-review?live=u-johntheplumber-ca&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-johntheplumber-ca
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/03-u-johntheplumber-ca.jpg","","2026-12-13 11:35"
+"joinusidiomas.com.ar: 57. The gap: HSTS.
+
+Send Strict-Transport-Security with a max-age of at least a year, so browsers…
+
+carlosandmunoz.com/qa-review?live=u-joinusidiomas-com-ar&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-joinusidiomas-com-ar","https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/04-u-joinusidiomas-com-ar.jpg","","2026-12-14 09:50"
+"jotform.com: 64. The gap: uneven headers.
+
+Set security headers at the edge, once, so every page and path sends the same ones.
+
+carlosandmunoz.com/qa-review?live=u-jotform-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-jotform-com
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/05-u-jotform-com.jpg","","2026-12-15 16:55"
+"Scored 45 of 100. The gap: broken links.
+
+Check your own links after each release, and fix or redirect every one that…
+
+carlosandmunoz.com/qa-review?live=u-journaldesaintbarth-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-journaldesaintbarth-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/06-u-journaldesaintbarth-com.jpg","","2026-12-16 16:05"
+"journaldugeek.com: 62. The gap: form labels.
+
+Give every input a visible label tied to it with for and id. Screen readers…
+
+carlosandmunoz.com/qa-review?live=u-journaldugeek-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-journaldugeek-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/07-u-journaldugeek-com.jpg","","2026-12-17 15:30"
+"joyn.de: 47. The gap: the sitemap host.
+
+Serve sitemap.xml from the same host as the pages it lists, and name it in robots.txt.
+
+carlosandmunoz.com/qa-review?live=u-joyn-de&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-joyn-de
+#SEO #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/08-u-joyn-de.jpg","","2026-12-18 11:15"
+"jpost.com: 37. The gap: the https redirect.
+
+Redirect every http request to https with one permanent 301, then add HSTS.
+
+carlosandmunoz.com/qa-review?live=u-jpost-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-jpost-com
+#WebSecurity #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/09-u-jpost-com.jpg","","2026-12-19 14:10"
+"jr-central.co.jp: 34. The gap: TLS.
+
+Renew the TLS certificate automatically, and alert well before it expires.
+
+carlosandmunoz.com/qa-review?live=u-jr-central-co-jp&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-jr-central-co-jp
+#WebSecurity #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/10-u-jr-central-co-jp.jpg","","2026-12-20 14:25"
+"Scored 52 of 100. The gap: HSTS.
+
+Send Strict-Transport-Security with a max-age of at least a year, so browsers…
+
+carlosandmunoz.com/qa-review?live=u-jrarcondicionados-com-br&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-jrarcondicionados-com-br","https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/11-u-jrarcondicionados-com-br.jpg","","2026-12-21 16:10"
+"jrautomotores.com.ar: 46. The gap: HSTS.
+
+Send Strict-Transport-Security with a max-age of at least a year, so browsers…
+
+carlosandmunoz.com/qa-review?live=u-jrautomotores-com-ar&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-jrautomotores-com-ar","https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/12-u-jrautomotores-com-ar.jpg","","2026-12-22 13:00"

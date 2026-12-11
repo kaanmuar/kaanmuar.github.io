@@ -854,6 +854,7 @@ export function mountJarvis({
           <button type="button" class="jv-btn" data-act="speak" title="Read the briefing aloud">🔊</button>
           <button type="button" class="jv-btn" data-act="listen" title="Talk to Jarvis" aria-pressed="false">🎙</button>
           <button type="button" class="jv-btn jv-k" data-act="palette" title="Command bar (⌘K / Ctrl+K)">⌘K</button>
+          <button type="button" class="jv-btn" data-act="report-issue" title="Report an issue">⚑</button>
           <button type="button" class="jv-btn" data-act="settings" title="Goals, thresholds and email (G)">⚙</button>
           <div class="jv-menu"><button type="button" class="jv-btn" data-menu="share">Share ▾</button><div class="jv-menu-list" data-list="share" hidden>
             <button type="button" data-act="copy-link">Copy a link to this view</button><button type="button" data-act="web-share">Share…</button>
@@ -8164,6 +8165,7 @@ export function mountJarvis({
 			'agency-prospect': 'Agency prospect',
 			'live-reports': 'Live Reports',
 			'pages-weight': 'Pages weight',
+			'repo-clones': 'Repo clones',
 		};
 		const qCard = (q) => {
 			const opts = (q.options || [])
@@ -8276,6 +8278,14 @@ export function mountJarvis({
 						(byScout['pages-weight'].runs ? ' · ' + fmt(byScout['pages-weight'].runs) + ' runs' : ''),
 					scoutBody(byScout['pages-weight']),
 					{ wide: true, data: [byScout['pages-weight']] }
+				),
+			byScout['repo-clones'] &&
+				panel(
+					'learn-repo-clones',
+					(SCOUT_LABEL['repo-clones'] || 'repo-clones') +
+						(byScout['repo-clones'].runs ? ' · ' + fmt(byScout['repo-clones'].runs) + ' runs' : ''),
+					scoutBody(byScout['repo-clones']),
+					{ wide: true, data: [byScout['repo-clones']] }
 				),
 		]
 			.filter(Boolean)
@@ -8414,7 +8424,7 @@ export function mountJarvis({
 		if (!scouts.length && !open.length)
 			return (
 				statsKpis +
-				`<div class="jv-grid">${briefPanel('learn')}${panel('learn-empty', 'Learn', '<p class="jv-empty">No scout has learned yet. After the next tool, engagement, field-sweep, trending, hound, buffer-media, promoter, agency-prospect, live-reports or pages-weight run, lessons and questions land here (Firestore, private).</p>', { wide: true })}${chartPanels}${guidesExtra}</div>`
+				`<div class="jv-grid">${briefPanel('learn')}${panel('learn-empty', 'Learn', '<p class="jv-empty">No scout has learned yet. After the next tool, engagement, field-sweep, trending, hound, buffer-media, promoter, agency-prospect, live-reports, pages-weight or repo-clones run, lessons and questions land here (Firestore, private).</p>', { wide: true })}${chartPanels}${guidesExtra}</div>`
 			);
 		return (
 			statsKpis +
@@ -8425,7 +8435,7 @@ export function mountJarvis({
             ${chartPanels}
             ${scoutPanels}
             ${guidesExtra}
-        </div><p class="jv-note">Learning is for you and the scouts only — never public hub posts or tool-scout draft PR bodies. Cadence: tool 7d · engagement 2d · field-sweep & trending 3d · hound 2d · buffer-media 1d · promoter & agency-prospect 7d · live-reports 2d · pages-weight 7d. Charts (#4240) read the same private Firestore state.</p>`
+        </div><p class="jv-note">Learning is for you and the scouts only — never public hub posts or tool-scout draft PR bodies. Cadence: tool 7d · engagement 2d · field-sweep & trending 3d · hound 2d · buffer-media 1d · promoter & agency-prospect 7d · live-reports 2d · pages-weight 7d · repo-clones 7d. Charts (#4240) read the same private Firestore state.</p>`
 		);
 	}
 
@@ -11687,18 +11697,20 @@ export function mountJarvis({
 	/** ?jarvis=<tab> or ?jarvis=reply&ref=…: from a browser notification, once Jarvis is showing. */
 	function openLink(params) {
 		const j = params.get('jarvis');
-		if (!j) return;
+		const report = params.get('reportIssue') === '1';
+		if (!j && !report) return;
 		if (j === 'reply' && /^(message|rating):/.test(params.get('ref') || ''))
 			openReply({ ref: params.get('ref'), title: params.get('title'), body: params.get('body') });
-		else {
+		else if (j) {
 			const key = productOf(
 				j,
 				C.PRODUCTS.map((p) => p.key)
 			);
 			if (key) go(key);
 		}
+		if (report && window.IssueReport) IssueReport.open({ category: 'jarvis', surface: 'jarvis-android' });
 		const url = new URL(window.location.href);
-		['jarvis', 'ref', 'title', 'body'].forEach((k) => url.searchParams.delete(k));
+		['jarvis', 'ref', 'title', 'body', 'reportIssue'].forEach((k) => url.searchParams.delete(k));
 		history.replaceState({}, '', url.pathname + url.search + url.hash);
 	}
 
@@ -12443,6 +12455,10 @@ export function mountJarvis({
 					at.scrollIntoView({ block: 'center' });
 				}
 			},
+			'report-issue': () => {
+				if (window.IssueReport) IssueReport.open({ category: 'jarvis', surface: 'jarvis' });
+				else toast('Report form is not loaded.', 4000);
+			},
 			'daily-now': dailyNow,
 			'weekly-now': weeklyNow,
 			'digest-now': digestNow,
@@ -13060,6 +13076,26 @@ export function mountJarvis({
 			if (Date.now() - S.updatedAt >= SNAPSHOT_MS) loadNewer();
 		}, LIVE_MS)
 	);
+
+	if (window.IssueReport) {
+		IssueReport.installJarvis({
+			call,
+			getContext: () => ({
+				surface: 'jarvis',
+				category: 'jarvis',
+				signedIn: true,
+				provider: 'admin',
+				email: (auth.currentUser && auth.currentUser.email) || '',
+				uid: (auth.currentUser && auth.currentUser.uid) || '',
+				name: 'Carlos',
+				pageUrl: location.href.split('?')[0],
+				route: 'jarvis/' + (S.product || 'overview'),
+				lang: 'en',
+				build: String(window.JARVIS_BUILD || ''),
+				deviceId: '',
+			}),
+		});
+	}
 
 	return {
 		show() {

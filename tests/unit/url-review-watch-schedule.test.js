@@ -309,6 +309,29 @@ test('concierge pilot raises the cap from the account doc until it expires (#480
 	assert.ok(off.clear.includes('watchSiteLimit'));
 });
 
+test('pilotDeskActivateDefaults picks waitlist tier caps for desk activate (#4852)', () => {
+	assert.deepEqual(watch.pilotDeskActivateDefaults({ requestedTier: 'starter', cadencePref: 'weekly' }), {
+		watchSiteLimit: 5,
+		cadenceAllow: 'weekly',
+		days: 30,
+	});
+	assert.deepEqual(watch.pilotDeskActivateDefaults({ requestedTier: 'growth', requestedCap: 20 }), {
+		watchSiteLimit: 20,
+		cadenceAllow: 'daily',
+		days: 30,
+	});
+	assert.deepEqual(watch.pilotDeskActivateDefaults({ requestedTier: 'agency', requestedCap: 0 }), {
+		watchSiteLimit: 10,
+		cadenceAllow: 'daily',
+		days: 30,
+	});
+	assert.deepEqual(watch.pilotDeskActivateDefaults({ cap: 14, cadenceAllow: 'weekly' }), {
+		watchSiteLimit: 14,
+		cadenceAllow: 'weekly',
+		days: 30,
+	});
+});
+
 test('upsert makes a new watch due at once, keeps the run history, and records an owner switch-off', () => {
 	const input = watch.clean({ host: 'x.com', cadence: 'daily' }, { email: 'o@x.com', uid: '' });
 	const made = watch.upsert(null, input, NOW);
@@ -522,6 +545,7 @@ test('waitlist interest: cap stays at three, tiers validate, no secrets stored (
 		'cadencePref',
 		'createdAt',
 		'email',
+		'lang',
 		'notes',
 		'pilotExpiresAt',
 		'pilotInvitedAt',
@@ -666,4 +690,149 @@ test('interestIdOf matches the interest doc id and the pilot reminder mail reads
 	assert.match(mail.text, /free limit of 3/);
 	assert.match(mail.html, /Manage watches/);
 	assert.match(customerMail.watchPilotReminderMail({ daysLeft: 1, expiresAt: '2026-12-08' }).subject, /ends tomorrow/);
+});
+
+test('pilot offer / active / reminder mails are localized in all six languages (#4821 / #4824)', () => {
+	const stopUrl = 'https://example.com/stop?t=abc';
+	const builds = (lang) => [
+		customerMail.watchPilotOfferMail({ lang, requestedTier: 'growth', requestedCap: 20, cadencePref: 'daily', stopUrl }),
+		customerMail.watchPilotOfferMail({ lang, requestedTier: 'agency', requestedCap: 0, cadencePref: 'weekly', stopUrl }),
+		customerMail.watchPilotActiveMail({ lang, cap: 12, cadenceAllow: 'weekly', expiresAt: '2026-12-14T10:00:00.000Z', stopUrl }),
+		customerMail.watchPilotActiveMail({ lang, stopUrl }),
+		customerMail.watchPilotReminderMail({ lang, daysLeft: 7, expiresAt: '2026-12-14T10:00:00.000Z', freeCap: 3, stopUrl }),
+		customerMail.watchPilotReminderMail({ lang, daysLeft: 1, stopUrl }),
+	];
+	const englishSubjects = builds('en').map((m) => m.subject);
+	['en', 'es', 'pt', 'de', 'fr', 'it'].forEach((lang) => {
+		builds(lang).forEach((mail, i) => {
+			const where = lang + ' mail #' + i;
+			assert.equal(mail.lang, lang, where);
+			assert.ok(mail.subject && mail.text && mail.html, where + ' has subject, text and html');
+			[mail.subject, mail.text, mail.html].forEach((part) =>
+				assert.doesNotMatch(part, /\{\w+\}|undefined|\[object/, where + ' has no unfilled slot')
+			);
+			assert.ok(mail.text.includes(stopUrl), where + ' keeps the stop link');
+			assert.ok(mail.html.includes('stop?t=abc'), where + ' keeps the stop link in html');
+			assert.ok(mail.html.includes('<html lang="' + lang + '"'), where + ' html lang');
+			if (lang !== 'en') assert.notEqual(mail.subject, englishSubjects[i], where + ' subject is translated');
+		});
+	});
+	const es = builds('es');
+	assert.match(es[0].text, /growth \(20 sitios, revisiones diarias\)/);
+	assert.match(es[1].text, /un número de sitios personalizado, revisiones semanales/);
+	assert.match(es[2].text, /hasta 12 sitios hasta el 2026-12-14/);
+	assert.match(es[3].text, /hasta el final de tu piloto/);
+	assert.match(es[4].subject, /termina en 7 días/);
+	assert.match(es[4].text, /el 2026-12-14/);
+	assert.match(es[4].text, /límite gratuito de 3 sitios/);
+	assert.match(es[5].subject, /termina mañana/);
+	assert.match(es[5].text, /pronto/);
+	assert.match(es[0].text, /Tu cuenta: https:\/\/\S+account=watch/, 'links the account page');
+});
+
+test('pilot mails fall back to English for a missing or unknown language (#4821 / #4824)', () => {
+	const warns = [];
+	const prev = console.warn;
+	console.warn = (...args) => warns.push(args.join(' '));
+	try {
+		assert.equal(customerMail.watchPilotOfferMail({ requestedTier: 'starter', requestedCap: 5 }).lang, 'en');
+		assert.equal(customerMail.watchPilotActiveMail({ lang: 'xx' }).lang, 'en');
+		assert.equal(customerMail.watchPilotReminderMail({ lang: 'ES-mx', daysLeft: 3 }).lang, 'es');
+		assert.ok(warns.some((line) => line.includes('unknown mail lang') && line.includes('xx')));
+		assert.equal(warns.filter((line) => line.includes('unknown mail lang')).length, 1);
+	} finally {
+		console.warn = prev;
+	}
+});
+
+test('mailBook falls back to English and warns when a watch copy locale is missing (#4821)', () => {
+	const book = { en: { subject: 'English only' }, es: { subject: 'Solo español' } };
+	const warns = [];
+	const prev = console.warn;
+	console.warn = (...args) => warns.push(args.join(' '));
+	try {
+		assert.equal(customerMail.mailBook(book, 'es', 'watch-pilot').subject, 'Solo español');
+		assert.equal(customerMail.mailBook(book, 'pt', 'watch-pilot').subject, 'English only');
+		assert.ok(warns.some((line) => line.includes('watch-pilot') && line.includes('pt')));
+	} finally {
+		console.warn = prev;
+	}
+});
+
+test('interest language is kept and reaches the pilot reminder (#4824)', () => {
+	const owner = { email: 'owner@example.com' };
+	const es = watch.cleanInterest({ requestedTier: 'starter', lang: 'es' }, owner);
+	assert.equal(es.lang, 'es');
+	assert.equal(watch.cleanInterest({ requestedTier: 'starter', lang: 'xx' }, owner).lang, '');
+	const row = watch.interestRow(null, es, NOW);
+	assert.equal(row.lang, 'es');
+	const repeat = watch.interestRow(row, watch.cleanInterest({ requestedTier: 'growth' }, owner), NOW + HOUR);
+	assert.equal(repeat.lang, 'es', 'a repeat request without lang keeps the stored one');
+	const rows = watch.pilotDeskRows(
+		[Object.assign({}, row, { pilotStatus: 'active_30d' })],
+		[{ id: 'owner@example.com', watchPilot: true, watchSiteLimit: 10, watchPilotStartedAt: iso(NOW - 25 * DAY), watchPilotExpiresAt: iso(NOW + 5 * DAY) }],
+		NOW
+	);
+	assert.equal(rows[0].lang, 'es');
+	assert.equal(watch.pilotsNeedingReminder(rows, NOW)[0].lang, 'es');
+});
+
+test('alert rules keep prior categories when omitted and reject junk (#4831)', () => {
+	const owner = { email: 'owner@example.com', uid: 'u1' };
+	const base = watch.clean({ host: 'shop.example.com', cadence: 'weekly' }, owner);
+	assert.equal(base.ok, true);
+	assert.equal(base.alertCategories, undefined);
+	const withRules = watch.clean(
+		{ host: 'shop.example.com', alertCategories: ['secrets', 'payment'], alertMinVerdict: 'fail' },
+		owner
+	);
+	assert.deepEqual(withRules.alertCategories, ['secrets', 'payment']);
+	assert.equal(withRules.alertMinVerdict, 'fail');
+	assert.equal(watch.clean({ host: 'shop.example.com', alertCategories: ['cors'] }, owner).ok, false);
+	assert.equal(watch.clean({ host: 'shop.example.com', alertMinVerdict: 'info' }, owner).ok, false);
+	const kept = watch.upsert(
+		{ alertCategories: ['secrets'], alertMinVerdict: 'fail', enabled: true, host: 'shop.example.com' },
+		base,
+		NOW
+	);
+	assert.deepEqual(kept.alertCategories, ['secrets']);
+	assert.equal(kept.alertMinVerdict, 'fail');
+	const pub = watch.publicWatch(kept);
+	assert.deepEqual(pub.alertCategories, ['secrets']);
+	assert.equal(pub.alertMinVerdict, 'fail');
+});
+
+test('delta gate honors alert category and min-verdict filters (#4831)', () => {
+	const before = withFindings([find('sec-secrets', 'pass', 'ok')]);
+	const after = withFindings([
+		find('sec-secrets', 'risk', 'Maybe secret'),
+		find('sec-tls-protocol', 'fail', 'Old TLS'),
+	]);
+	const all = gateOf(before, after);
+	assert.equal(all.alert, true);
+	assert.ok(all.reasons.some((r) => r.group === 'secrets'));
+	assert.ok(all.reasons.some((r) => r.group === 'tls'));
+
+	const secretsOnly = gateOf(before, after, { alertCategories: ['secrets'], alertMinVerdict: 'risk' });
+	assert.deepEqual(
+		secretsOnly.reasons.map((r) => r.group),
+		['secrets']
+	);
+
+	const failOnly = gateOf(before, after, { alertCategories: ['secrets', 'tls'], alertMinVerdict: 'fail' });
+	assert.deepEqual(
+		failOnly.reasons.map((r) => r.group + ':' + r.verdict),
+		['tls:fail']
+	);
+
+	const scoreQuiet = watch.deltaGate(core.compareRuns({ id: 'p', report: report(80, ['a'], { SEO: 80, Security: 80 }), insights: report(80, ['a'], { SEO: 80, Security: 80 }).insights }, report(70, ['a'], { SEO: 70, Security: 70 })), {
+		alertCategories: ['secrets'],
+	});
+	assert.equal(scoreQuiet.alert, false, 'score drop silenced when score category off');
+
+	const scoreOn = watch.deltaGate(core.compareRuns({ id: 'p', report: report(80, ['a'], { SEO: 80, Security: 80 }), insights: report(80, ['a'], { SEO: 80, Security: 80 }).insights }, report(70, ['a'], { SEO: 70, Security: 70 })), {
+		alertCategories: ['score'],
+	});
+	assert.equal(scoreOn.alert, true);
+	assert.equal(scoreOn.reasons[0].code, 'drop');
 });

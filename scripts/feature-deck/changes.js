@@ -16,12 +16,96 @@
 // Only put a change here once it is live. Words: no internal ticket numbers, no code names.
 // Each item must trace to a commit on main that shipped it. Do not add items from plans or drafts.
 // #4142 (in flight): lenient HTTP parser retry for bad CSP header line feeds — no visitor-facing deck line until live.
-
 const CHANGES = [
+	{
+		date: '2026-12-10',
+		items: [
+			{
+				face: 'live',
+				t: 'Live review page controls',
+				d: 'The run-in-progress view has clearer form controls, a steadier hero column, and a score that counts up as findings land so the layout does not jump while you watch.',
+			},
+			{
+				face: 'export',
+				t: 'Agency outcome brief',
+				d: 'Team and Pro accounts can open a print-ready brief with Search Console and index context, passive cyber signals, and owner-proof scope — plus tidier PDF layout and a one-click client summary.',
+			},
+			{
+				face: 'fixkit',
+				t: 'Re-check fixes from captured evidence',
+				d: 'The desk re-verifies fixes with saved browser evidence and index pings, plus packs for common non-cyber findings; loop status shows in the UI.',
+			},
+			{
+				face: 'sec',
+				t: 'Owner-proof scope on the report',
+				d: 'After you prove you own a site, chips show which deeper probes your proof unlocked and when verification was recorded, so handoffs make the extra scope obvious.',
+			},
+			{
+				face: 'summary',
+				t: 'Findings that matter rise to the top',
+				d: 'Rules that tend to fire on almost every site are demoted in the list so rarer or site-specific problems stay easier to spot first.',
+			},
+		],
+	},
+	{
+		date: '2026-12-09',
+		items: [
+			{
+				face: 'login',
+				t: 'Loading state on your reviews',
+				d: 'When you open your account page, a spinner shows while saved reviews load, so accounts with a long history are not left staring at a blank panel.',
+			},
+			{
+				face: 'login',
+				t: 'Steady review cards',
+				d: 'Saved-review cards on your account page no longer tilt when you move the mouse over them.',
+			},
+			{
+				face: 'browser',
+				t: 'Browser evidence on watch lanes',
+				d: 'SEO, geography, privacy, forms, and media watches can attach saved browser evidence, including large stored downloads, with safer links and size limits.',
+			},
+			{
+				face: 'hack',
+				t: 'Face chips on cyber watch lines',
+				d: 'Passive cyber watch rows show a badge face per kind so you can see which external checks are active.',
+			},
+			{
+				face: 'compare',
+				t: 'Staging run against production',
+				d: 'Optional live baseline on a staging URL compares scores and findings against the production address you name.',
+			},
+		],
+	},
+	{
+		date: '2026-12-08',
+		items: [
+			{
+				face: 'browser',
+				t: 'Eight looks for the live review',
+				d: 'Each URL review run picks one Live Arena look at random: Lab, Console, Situation Room, SIGINT Wall, Caseboard, Prism Bench, Monolith Stack, or Crystal Lattice — all driven by the real review log.',
+			},
+			{
+				face: 'export',
+				t: 'Executive or technical evidence PDF',
+				d: 'When you download attack-source evidence, choose a short executive summary for leadership or the full technical pack auditors expect. The control-framework view stays the same.',
+			},
+			{
+				face: 'bulk',
+				t: 'Bigger bulk queue for agency accounts',
+				d: 'Watch-pilot and Team or Pro accounts can paste up to fifteen https addresses per bulk review, with a clearer done count on each row. When the batch finishes, Team and Pro accounts can download a multi-site CSV from the same finished reports.',
+			},
+		],
+	},
 	{
 		date: '2026-12-07',
 		eg: 'Owner-proven sites get deeper security probes; everyone gets TLS, leaked-key, subdomain and control-map checks.',
 		items: [
+			{
+				face: 'export',
+				t: 'Fix verification on re-scan',
+				d: 'When you run another review of the same site, the report shows which problems are resolved, still open, regressed, or new — and you can copy a plain-language summary for your client.',
+			},
 			{
 				face: 'export',
 				t: 'One summary sheet for all your client sites',
@@ -42,11 +126,25 @@ const CHANGES = [
 				t: 'Watch pilot expiry reminders',
 				d: 'If you are on a complimentary watch pilot, you get a short reminder before it ends so you can keep watching or step back to the free three-site cap. Pricing is still open.',
 			},
-
+			{
+				face: 'sec',
+				t: 'Watch alert rules by category',
+				d: 'On each watched site you can pick which changes mail you—secrets, takeover, TLS, payment scripts or score drops—and whether risk findings count or only fails. Quieter digests; history still records everything.',
+			},
+			{
+				face: 'export',
+				t: 'Share a read-only report link',
+				d: 'On a finished report you can mint a read-only link that expires in 7 or 30 days, copy it for a client or developer, and revoke it later. Shared views strip operator notes; they never unlock edits or payments.',
+			},
 			{
 				face: 'sec',
 				t: 'Watch pilot for people on the waitlist',
 				d: 'When you hit the free three-site watch cap, joining the waitlist can invite a complimentary pilot with a higher site limit. Pricing stays open; the pilot is for feedback, not a paid plan.',
+			},
+			{
+				face: 'export',
+				t: 'OWASP Top 10:2025 evidence view',
+				d: 'The paid evidence download has an OWASP Top 10:2025 view that points the checks we already run at the themes they touch and marks the rest as not visible from outside; it is a pointer list, never a rating or certification.',
 			},
 			{
 				face: 'export',

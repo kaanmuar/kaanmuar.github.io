@@ -77,6 +77,12 @@ const JOBS = [
 		what: 'Live Reports scout (#4723): watch public index + state.since + auto-live-reports CI; dispatch cards_only / social_only / full when quiet or stuck; learn privately',
 	},
 	{
+		job: 'urlRunScout',
+		cron: '35 1,5,9,13,17,21 * * *',
+		gap: 6,
+		what: 'URL-run health scout (#5044): canary plain/Chrome probe + optional soft preview; alert on 403/bot-protection or a failure spike; learn privately',
+	},
+	{
 		job: 'pagesWeightScout',
 		cron: '50 6 * * *',
 		gap: 26,

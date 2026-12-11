@@ -70,7 +70,9 @@ test("gavi.org's EU Cookie Compliance banner is named even though a hidden node 
 		'#sliding-popup .decline-button, #sliding-popup .eu-cookie-compliance-reject-button, #sliding-popup .eu-cookie-compliance-accept-only-neccesary-button':
 			[node('BUTTON', { css: { display: 'none' }, text: 'Decline' }), reject],
 	});
-	assert.deepEqual(banner, {
+	const { layer, ...rest } = banner;
+	assert.ok(layer, 'the first layer is read too (#1127)');
+	assert.deepEqual(rest, {
 		found: true,
 		name: 'EU Cookie Compliance',
 		rejectLabel: 'ACCEPT ONLY NECESSARY',
@@ -88,7 +90,8 @@ test('a banner no known tool matches has no name, and the log says it found a co
 		buttons: [reject],
 	});
 	const banner = await bannerOn({}, [box]);
-	assert.deepEqual(banner, { found: true, name: '', rejectLabel: 'Reject all', clicked: false });
+	const { layer, ...rest } = banner;
+	assert.deepEqual(rest, { found: true, name: '', rejectLabel: 'Reject all', clicked: false });
 	const cookies = [
 		{ name: '_ga', tracking: true },
 		{ name: 'cookie-agreed', tracking: false },

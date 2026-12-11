@@ -41,6 +41,15 @@
 			alertPref: 'Alerts',
 			alertEmail: 'Email',
 			alertSlack: 'Slack (later)',
+			alertRules: 'Alert when',
+			alertMin: 'Minimum',
+			alertMinRisk: 'Risk or fail',
+			alertMinFail: 'Fail only',
+			catSecrets: 'Secrets',
+			catTakeover: 'Takeover',
+			catTls: 'TLS',
+			catPayment: 'Payment scripts',
+			catScore: 'Score drops',
 			join: 'Join waitlist',
 			joining: 'Joining…',
 			joined: 'You are on the waitlist. We will email you when this opens. You were not charged.',
@@ -87,6 +96,15 @@
 			alertPref: 'Alertas',
 			alertEmail: 'Correo',
 			alertSlack: 'Slack (más adelante)',
+			alertRules: 'Alertar cuando',
+			alertMin: 'Mínimo',
+			alertMinRisk: 'Riesgo o fallo',
+			alertMinFail: 'Solo fallo',
+			catSecrets: 'Secretos',
+			catTakeover: 'Takeover',
+			catTls: 'TLS',
+			catPayment: 'Scripts de pago',
+			catScore: 'Bajadas de puntuación',
 			join: 'Unirme a la lista de espera',
 			joining: 'Uniendo…',
 			joined: 'Estás en la lista de espera. Te escribiremos cuando se abra. No se te cobró nada.',
@@ -133,6 +151,15 @@
 			alertPref: 'Alertas',
 			alertEmail: 'E-mail',
 			alertSlack: 'Slack (em breve)',
+			alertRules: 'Alertar quando',
+			alertMin: 'Mínimo',
+			alertMinRisk: 'Risco ou falha',
+			alertMinFail: 'Só falha',
+			catSecrets: 'Segredos',
+			catTakeover: 'Takeover',
+			catTls: 'TLS',
+			catPayment: 'Scripts de pagamento',
+			catScore: 'Quedas de pontuação',
 			join: 'Entrar na lista de espera',
 			joining: 'Entrando…',
 			joined: 'Você está na lista de espera. Avisaremos por e-mail quando abrir. Nada foi cobrado.',
@@ -179,6 +206,15 @@
 			alertPref: 'Benachrichtigungen',
 			alertEmail: 'E-Mail',
 			alertSlack: 'Slack (später)',
+			alertRules: 'Alarm bei',
+			alertMin: 'Minimum',
+			alertMinRisk: 'Risiko oder Fail',
+			alertMinFail: 'Nur Fail',
+			catSecrets: 'Geheimnisse',
+			catTakeover: 'Takeover',
+			catTls: 'TLS',
+			catPayment: 'Zahlungsskripte',
+			catScore: 'Score-Abfall',
 			join: 'Auf die Warteliste',
 			joining: 'Wird eingetragen…',
 			joined: 'Sie stehen auf der Warteliste. Wir melden uns per E-Mail, sobald es startet. Es wurde nichts berechnet.',
@@ -225,6 +261,15 @@
 			alertPref: 'Alertes',
 			alertEmail: 'E-mail',
 			alertSlack: 'Slack (plus tard)',
+			alertRules: 'Alerter si',
+			alertMin: 'Minimum',
+			alertMinRisk: 'Risque ou échec',
+			alertMinFail: 'Échec seulement',
+			catSecrets: 'Secrets',
+			catTakeover: 'Takeover',
+			catTls: 'TLS',
+			catPayment: 'Scripts de paiement',
+			catScore: 'Baisse de score',
 			join: "Rejoindre la liste d'attente",
 			joining: 'Inscription…',
 			joined: "Vous êtes sur la liste d'attente. Nous vous écrirons à l'ouverture. Rien n'a été facturé.",
@@ -271,6 +316,15 @@
 			alertPref: 'Avvisi',
 			alertEmail: 'Email',
 			alertSlack: 'Slack (in futuro)',
+			alertRules: 'Avvisa per',
+			alertMin: 'Minimo',
+			alertMinRisk: 'Rischio o fail',
+			alertMinFail: 'Solo fail',
+			catSecrets: 'Segreti',
+			catTakeover: 'Takeover',
+			catTls: 'TLS',
+			catPayment: 'Script di pagamento',
+			catScore: 'Calo di punteggio',
 			join: "Unisciti alla lista d'attesa",
 			joining: 'Iscrizione…',
 			joined: "Sei nella lista d'attesa. Ti scriveremo quando si apre. Non è stato addebitato nulla.",
@@ -380,18 +434,72 @@
 				if (row.cadence === value) opt.selected = true;
 				cadence.appendChild(opt);
 			});
-			cadence.addEventListener('change', () =>
-				setWatch(row.host, { cadence: cadence.value, enabled: row.enabled !== false })
-			);
+			const rules = document.createElement('div');
+			rules.className = 'watch-alert-rules muted small';
+			const rulesLabel = document.createElement('span');
+			rulesLabel.textContent = copy.alertRules + ': ';
+			rules.appendChild(rulesLabel);
+			const CAT_KEYS = [
+				['secrets', 'catSecrets'],
+				['takeover', 'catTakeover'],
+				['tls', 'catTls'],
+				['payment', 'catPayment'],
+				['score', 'catScore'],
+			];
+			const currentCats = Array.isArray(row.alertCategories) ? row.alertCategories.slice() : CAT_KEYS.map((c) => c[0]);
+			const boxes = [];
+			CAT_KEYS.forEach(([id, labelKey]) => {
+				const lab = document.createElement('label');
+				lab.className = 'watch-alert-cat';
+				const box = document.createElement('input');
+				box.type = 'checkbox';
+				box.value = id;
+				box.checked = currentCats.indexOf(id) !== -1;
+				boxes.push(box);
+				lab.append(box, document.createTextNode(' ' + (copy[labelKey] || id)));
+				rules.appendChild(lab);
+			});
+			const minSel = document.createElement('select');
+			minSel.setAttribute('aria-label', copy.alertMin);
+			[
+				['risk', copy.alertMinRisk],
+				['fail', copy.alertMinFail],
+			].forEach(([value, label]) => {
+				const opt = document.createElement('option');
+				opt.value = value;
+				opt.textContent = label;
+				if ((row.alertMinVerdict || 'risk') === value) opt.selected = true;
+				minSel.appendChild(opt);
+			});
+			const selectedCats = () => {
+				const picked = boxes.filter((b) => b.checked).map((b) => b.value);
+				return picked.length ? picked : ['secrets', 'takeover', 'tls', 'payment', 'score'];
+			};
+			const saveRules = () =>
+				setWatch(row.host, {
+					cadence: cadence.value || row.cadence || 'weekly',
+					enabled: row.enabled !== false,
+					alertCategories: selectedCats(),
+					alertMinVerdict: minSel.value,
+				});
+			cadence.addEventListener('change', saveRules);
+			boxes.forEach((box) => box.addEventListener('change', saveRules));
+			minSel.addEventListener('change', saveRules);
+			rules.appendChild(minSel);
 			const toggle = document.createElement('button');
 			toggle.type = 'button';
 			toggle.className = 'btn btn-ghost';
 			toggle.textContent = row.enabled ? copy.turnOff : copy.turnOn;
 			toggle.addEventListener('click', () =>
-				setWatch(row.host, { cadence: row.cadence || 'weekly', enabled: !row.enabled })
+				setWatch(row.host, {
+					cadence: cadence.value || row.cadence || 'weekly',
+					enabled: !row.enabled,
+					alertCategories: selectedCats(),
+					alertMinVerdict: minSel.value,
+				})
 			);
 			actions.append(cadence, toggle);
-			li.append(head, meta, actions);
+			li.append(head, meta, rules, actions);
 			listEl.appendChild(li);
 		});
 	}
@@ -529,6 +637,7 @@
 					requestedCap: picked.cap,
 					cadencePref: cadencePick.value,
 					alertPref: alertPick.value,
+					lang,
 				});
 				ok = !!response && response.ok;
 			} catch (error) {

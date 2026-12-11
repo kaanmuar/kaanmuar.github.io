@@ -87,7 +87,7 @@ async function openReview(page, file, last) {
 	await page.evaluate(() => {
 		document.getElementById('name').value = 'Ana Pérez';
 		document.getElementById('email').value = 'ana@example.com';
-		document.querySelector('input[name="reasonCode"][value="teaching"]').checked = true;
+		document.querySelector('select[name="reasonCode"]').value = 'teaching';
 		document.getElementById('url').value = 'example.com';
 	});
 	await softThenPaidUnlock(page, expect);

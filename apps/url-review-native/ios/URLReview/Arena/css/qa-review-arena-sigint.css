@@ -1,0 +1,148 @@
+/* A2 SIGINT Wall (v4): design JPG plate + live FACTS patches. Plate and live layer share one 16:9 box letterboxed in .ra. */
+.sw-root {
+	--sw-ink: #dfe8eb;
+	--sw-dim: #9fb4bd;
+	--sw-cyan: #5fd4de;
+	--sw-cyan-d: #8dcfda;
+	--sw-fail: #ff4a40;
+	--sw-risk: #f0c050;
+	--sw-idle: #6f858e;
+	position: relative;
+	box-sizing: border-box;
+	width: 100%;
+	height: 100%;
+	aspect-ratio: 16 / 9;
+	container-type: size;
+	overflow: hidden;
+	background: #03060a;
+	color: var(--sw-ink);
+	font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+.sw-root *, .sw-root *::before, .sw-root *::after { box-sizing: border-box; }
+
+.sw-plate,
+.sw-live {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: min(100cqw, 177.7778cqh);
+	height: min(100cqh, 56.25cqw);
+	transform: translate(-50%, -50%);
+}
+.sw-plate {
+	object-fit: cover;
+	object-position: center;
+	pointer-events: none;
+	user-select: none;
+	-webkit-user-drag: none;
+}
+.sw-live {
+	container-type: size;
+	z-index: 2;
+	pointer-events: none;
+}
+
+.sw-p {
+	position: absolute;
+	display: flex;
+	align-items: center;
+	line-height: 1;
+	white-space: nowrap;
+	overflow: hidden;
+	font-weight: 400;
+	color: var(--sw-ink);
+}
+.sw-p[hidden] { display: none !important; }
+.sw-p.is-patch { background: #04090d; padding: 0 0.3cqw; box-shadow: 0 0 0.25cqw 0.15cqw var(--p-avg, transparent); }
+.sw-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+.s-done { --c: var(--sw-cyan); }
+.s-wip { --c: var(--sw-cyan); }
+.s-fail { --c: var(--sw-fail); }
+.s-risk { --c: var(--sw-risk); }
+.s-skip { --c: var(--sw-idle); }
+.s-idle { --c: var(--sw-idle); }
+
+/* header + footer text */
+.sw-wall .sw-t, .sw-up .sw-t, .sw-op .sw-t, .sw-cls .sw-t { color: #e1e8eb; }
+.sw-cls.s-fail .sw-t { color: var(--sw-fail); }
+.sw-sess .sw-t { color: #cfd9dd; }
+.sw-console .sw-t { color: #d6dfe3; }
+.sw-console.s-fail .sw-t { color: var(--sw-fail); }
+
+/* telemetry rail */
+.sw-val .sw-t { color: #dfe8eb; }
+.sw-val.s-fail .sw-t { color: var(--sw-fail); }
+.sw-val.s-risk .sw-t { color: var(--sw-risk); }
+.sw-delta .sw-t { color: var(--sw-cyan-d); }
+.sw-wv .sw-t { color: var(--sw-cyan); }
+.sw-wv.s-fail .sw-t { color: var(--sw-fail); }
+.sw-wv.s-risk .sw-t { color: var(--sw-risk); }
+
+/* fail / risk callout (redrawn only from a real stage status) */
+.sw-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.sw-trace { stroke: var(--c, var(--sw-fail)); filter: drop-shadow(0 0 2px var(--c, var(--sw-fail))); }
+.sw-xico { border: 1.6px solid var(--c, var(--sw-fail)); border-radius: 50%; justify-content: center; padding: 0; color: var(--c, var(--sw-fail)); background: rgba(40, 6, 6, 0.55); box-shadow: 0 0 0.9cqw var(--c, var(--sw-fail)); }
+.sw-xico .sw-t { color: var(--c, var(--sw-fail)); }
+.sw-xtxt { white-space: normal; align-items: center; }
+.sw-xtxt .sw-t { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.5; color: var(--c, var(--sw-fail)); word-break: break-word; }
+
+/* matrix node glows over the plate's node circles */
+.sw-node { position: absolute; border-radius: 50%; pointer-events: auto; box-sizing: border-box; border: 1.6px solid transparent; }
+.sw-node::after { content: ''; position: absolute; left: 50%; top: 50%; width: 2px; height: 2px; margin: -1px 0 0 -1px; border-radius: 50%; background: var(--c, transparent); }
+.sw-node.s-idle { display: none; }
+.sw-node.s-idle.on-plate { display: block; background: rgba(3, 8, 12, 0.72); border-color: rgba(111, 133, 142, 0.5); }
+.sw-node.s-idle.on-plate::after { background: transparent; }
+.sw-node.s-done { border-color: var(--sw-cyan); box-shadow: 0 0 0.7cqw rgba(95, 212, 222, 0.7); }
+.sw-node.s-wip { border-color: #aef6ff; box-shadow: 0 0 1cqw rgba(140, 240, 255, 0.95); animation: sw-pulse 1.3s ease-in-out infinite; }
+.sw-node.s-fail { border-color: var(--sw-fail); box-shadow: 0 0 0.9cqw rgba(255, 74, 64, 0.9); background: rgba(40, 6, 6, 0.6); }
+.sw-node.s-risk { border-color: var(--sw-risk); box-shadow: 0 0 0.8cqw rgba(240, 192, 80, 0.8); }
+.sw-node.s-skip { border-color: rgba(143, 160, 168, 0.7); border-style: dashed; background: rgba(3, 8, 12, 0.6); }
+@keyframes sw-pulse { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
+.sw-p.is-patch.sw-xcover, .sw-p.is-patch.sw-tcover { background: #01060c; box-shadow: none; }
+
+/* ---- motion (#4892) ----
+   One-shot classes are added by JS on a real FACTS change and removed on animationend:
+   tk = value pulse, fresh = new log line, pop = node status change, enter = fail/risk callout, draw = link settles.
+   Looping motion exists only on .s-wip nodes/links; paused when hidden (.is-paused), off for freeze / reduced motion. */
+
+/* flow links between matrix nodes: lit only from the target stage's real status */
+.sw-link { fill: none; stroke: var(--c, var(--sw-cyan)); stroke-width: 1.4; stroke-linecap: round; opacity: 0; transition: opacity 0.4s ease; }
+.sw-link.s-done { opacity: 0.4; }
+.sw-link.s-wip { opacity: 1; stroke: #aef6ff; stroke-width: 2; stroke-dasharray: 6 5; filter: drop-shadow(0 0 2px rgba(140, 240, 255, 0.9)); animation: sw-flow 0.8s linear infinite; }
+.sw-link.s-fail, .sw-link.s-risk { opacity: 0.85; filter: drop-shadow(0 0 2px var(--c)); }
+.sw-link.draw { stroke-dasharray: var(--len, 400); animation: sw-draw 0.7s ease-out; }
+@keyframes sw-flow { to { stroke-dashoffset: -22; } }
+@keyframes sw-draw { from { stroke-dashoffset: var(--len, 400); } to { stroke-dashoffset: 0; } }
+
+/* nodes: ripple while wip, pop on a status change */
+.sw-node.s-wip::before { content: ''; position: absolute; inset: -2px; border-radius: 50%; border: 1.5px solid #aef6ff; pointer-events: none; animation: sw-ripple 1.3s ease-out infinite; }
+@keyframes sw-ripple { from { transform: scale(1); opacity: 0.8; } to { transform: scale(2.4); opacity: 0; } }
+.sw-node.pop { animation: sw-pop 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.4); }
+.sw-node.s-wip.pop { animation: sw-pop 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.4), sw-pulse 1.3s ease-in-out infinite; }
+@keyframes sw-pop { 0% { transform: scale(0.55); filter: brightness(2.2); } 60% { transform: scale(1.4); } 100% { transform: scale(1); filter: none; } }
+
+/* telemetry rail, latency, errors, wall status, header, footer: wash + text flash on value change */
+.sw-p::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(120% 160% at 100% 50%, var(--c, var(--sw-cyan)), transparent 70%); }
+.sw-p.tk::after { animation: sw-wash 0.9s ease-out; }
+.sw-p.tk .sw-t { animation: sw-flash 0.9s ease-out; }
+@keyframes sw-wash { from { opacity: 0.55; } to { opacity: 0; } }
+@keyframes sw-flash { from { color: #fff; text-shadow: 0 0 0.6cqw var(--c, var(--sw-cyan)); filter: brightness(1.7); } to { text-shadow: none; filter: none; } }
+/* console: new log line types in */
+.sw-p.fresh .sw-t { animation: sw-type 0.7s steps(30, end), sw-flash 0.7s ease-out; }
+@keyframes sw-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+/* fail / risk callout enters only when a real fail/risk appears */
+.sw-xico.enter { animation: sw-enter 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.3); }
+.sw-xtxt.enter { animation: sw-enter-txt 0.6s ease-out 0.15s backwards; }
+.sw-trace.enter { animation: sw-trace-in 0.9s ease-out; }
+@keyframes sw-enter { 0% { opacity: 0; transform: scale(0.3); } 60% { opacity: 1; transform: scale(1.25); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes sw-enter-txt { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+@keyframes sw-trace-in { from { stroke-dashoffset: 44; opacity: 0; } to { stroke-dashoffset: 0; opacity: 1; } }
+
+/* gates */
+.sw-root.is-paused .sw-link, .sw-root.is-paused .sw-node, .sw-root.is-paused .sw-node::before { animation-play-state: paused; }
+.sw-root.freeze .sw-node, .sw-root.freeze .sw-node::before, .sw-root.freeze .sw-link { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+	.sw-root *, .sw-root *::before, .sw-root *::after { animation: none !important; transition: none !important; }
+}
