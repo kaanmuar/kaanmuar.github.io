@@ -37,7 +37,7 @@ const HERO_READABILITY = new Set([
 	'/qa-review-fr.html',
 	'/qa-review-it.html',
 ]);
-const HERO_READABILITY_SHA = '42a1f8bea2';
+const HERO_READABILITY_SHA = '86c7cf6c02732ca6a893b50387ffcad91c10e8c3';
 
 async function fetchUpstream(request, url) {
 	const path = url.pathname;
