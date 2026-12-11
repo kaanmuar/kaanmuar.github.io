@@ -27,6 +27,7 @@ const crypto = require('crypto');
 const E = require('./engagement');
 const Throttle = require('./engagement-throttle');
 const Fb = require('./engagement-facebook');
+const Th = require('./engagement-threads');
 const Sources = require('./engagement-sources');
 const Card = require('./report-card');
 const P = require('./engagement-profiles');
@@ -766,6 +767,7 @@ const CLIENTS = {
 	youtube: youtubeClient,
 	telegram: telegramClient,
 	facebook: Fb.facebookClient,
+	threads: Th.threadsClient,
 };
 
 // --- Connections ----------------------------------------------------------------------------------------------
@@ -778,6 +780,7 @@ async function readCreds(db) {
 	API.forEach((k, i) => {
 		let v = snaps[i].exists ? snaps[i].data() : null;
 		if (k === 'facebook') v = Fb.credFrom(v, process.env) || v;
+		if (k === 'threads') v = Th.credFrom(v, process.env) || v;
 		if (v && (v.password || v.token || v.refresh)) out[k] = v;
 	});
 	return out;
@@ -789,6 +792,7 @@ const HELP = {
 	mastodon: 'Mastodon: Connect Mastodon in Engagement > Accounts while signed in to the brand account.',
 	youtube: 'YouTube: Connect YouTube in Engagement > Accounts and pick the QA-lab URL Review channel.',
 	facebook: 'Facebook: Page Graph token (FACEBOOK_PAGE_TOKEN) — browser personal login stays off (#3879/#5142).',
+	threads: 'Threads: THREADS_TOKEN (scripts/meta-token.js threads) — Instagram login, not personal Facebook (#5138).',
 	telegram:
 		"Telegram: paste the bot's token in Engagement > Accounts (BotFather > /mybots > API Token) to react to and answer comments under @qalab_live's posts.",
 };
@@ -971,6 +975,33 @@ async function saveTelegram(deps, body) {
  * bot token is its own proof: only one Telegram says belongs to our bot (TELEGRAM_BOT, default qalab_live_bot) is
  * kept, and the channel is never the caller's to choose.
  */
+/** Store a Threads user token (#5138); Instagram OAuth — never personal Facebook. */
+async function saveThreads(deps, body) {
+	const token = String((body && body.token) || '').trim();
+	if (!token || token.length < 20) throw new Error('Paste the Threads user token (meta-token.js threads).');
+	const me = await Th.graph(deps.fetch, token, '/me', { fields: 'id,username,name' }).catch((error) => {
+		throw new Error('Threads refused the token: ' + error.message);
+	});
+	const handle = clip(me.username || (body && body.handle) || Th.DEFAULT_USER, 80).replace(/^@/, '');
+	await privateRef(deps.db, 'threads').set({
+		token,
+		userId: String(me.id || ''),
+		handle,
+		connectedAt: new Date(deps.now).toISOString(),
+		error: '',
+	});
+	return {
+		network: 'threads',
+		account: '@' + handle,
+		message: 'Threads connected via Graph (personal Facebook stays off).',
+	};
+}
+
+/** CI seed for engagement_private/threads (#5138): token proves itself via Graph. */
+async function connectThreadsCi(deps, body) {
+	return saveThreads(deps, body);
+}
+
 async function connectTelegramCi(deps, body) {
 	const want = String((deps.env || {}).TELEGRAM_BOT || 'qalab_live_bot')
 		.replace(/^@/, '')
@@ -1635,8 +1666,10 @@ module.exports = {
 	connections,
 	saveBluesky,
 	saveFacebookPage,
+	saveThreads,
 	saveTelegram,
 	connectTelegramCi,
+	connectThreadsCi,
 	connectFacebookCi,
 	connectUrl,
 	connectCallback,

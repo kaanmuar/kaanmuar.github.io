@@ -1760,6 +1760,7 @@ async function connect(deps, body, redirect) {
 	else if (network === 'bluesky') out = await Act.saveBluesky(deps, body);
 	else if (network === 'telegram') out = await Act.saveTelegram(deps, body);
 	else if (network === 'facebook') out = await Act.saveFacebookPage(deps, body);
+	else if (network === 'threads') out = await Act.saveThreads(deps, body);
 	else out = Object.assign({ network }, await Act.connectUrl(deps, network, redirect, deps.keys || {}));
 	await clearCache(deps.db);
 	return out;

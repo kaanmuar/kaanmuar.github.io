@@ -28,6 +28,10 @@ on:
         description: 'Seed engagement_private/facebook from FACEBOOK_PAGE_TOKEN (#5142); skips the Page queue'
         type: boolean
         default: false
+      seed_threads:
+        description: 'Seed engagement_private/threads from THREADS_TOKEN (#5138); skips the Page queue'
+        type: boolean
+        default: false
 
 concurrency:
   group: facebook-page
@@ -39,7 +43,7 @@ permissions:
 
 jobs:
   seed-engagement:
-    if: ${{ inputs.seed_engagement }}
+    if: ${{ inputs.seed_engagement && !inputs.seed_threads }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -73,8 +77,38 @@ jobs:
           fi
           echo "Seeded engagement_private/facebook for ${account} (personal browser stays PAUSED)."
 
+  seed-threads:
+    if: ${{ inputs.seed_threads }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Seed Threads token via Jarvis
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          JARVIS_URL: https://us-central1-carlosm-interactive-cv.cloudfunctions.net/jarvis
+        run: |
+          set -euo pipefail
+          if [ -z "${THREADS_TOKEN:-}" ]; then
+            echo "::error::THREADS_TOKEN secret is missing"
+            exit 1
+          fi
+          payload=$(jq -n --arg token "$THREADS_TOKEN" '{op:"engagement-threads-connect", token:$token}')
+          code=$(curl -sS -o "$RUNNER_TEMP/th-seed.json" -w "%{http_code}" \
+            -X POST "$JARVIS_URL" \
+            -H 'content-type: application/json' \
+            -d "$payload")
+          ok=$(jq -r '.ok // false' "$RUNNER_TEMP/th-seed.json")
+          account=$(jq -r '.account // empty' "$RUNNER_TEMP/th-seed.json")
+          err=$(jq -r '.error // empty' "$RUNNER_TEMP/th-seed.json")
+          echo "HTTP $code ok=$ok account=${account:-none}"
+          if [ "$code" != "200" ] || [ "$ok" != "true" ]; then
+            echo "::error::Jarvis Threads seed failed: ${err:-HTTP $code}"
+            exit 1
+          fi
+          echo "Seeded engagement_private/threads for ${account} (personal Facebook stays off)."
+
   queue:
-    if: ${{ !inputs.seed_engagement }}
+    if: ${{ !inputs.seed_engagement && !inputs.seed_threads }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:

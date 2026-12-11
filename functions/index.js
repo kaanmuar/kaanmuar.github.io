@@ -9120,23 +9120,19 @@ exports.reviewUrl = functions
 				if (pathName.endsWith('/sample')) {
 					const started = await cube.startSample(db, { reviewId: id, host: row.report.host, email: access.email }, now);
 					if (started.used) {
-						res
-							.status(429)
-							.json({
-								error: 'The free sample for this site already ran today.',
-								code: 'sample-used',
-								next: started.next,
-							});
+						res.status(429).json({
+							error: 'The free sample for this site already ran today.',
+							code: 'sample-used',
+							next: started.next,
+						});
 						return;
 					}
 				}
-				res
-					.status(200)
-					.json({
-						run: await cube.latestFor(db, id),
-						sample: await cube.sampleState(db, row.report.host, now),
-						size: cube.SAMPLE_SIZE,
-					});
+				res.status(200).json({
+					run: await cube.latestFor(db, id),
+					sample: await cube.sampleState(db, row.report.host, now),
+					size: cube.SAMPLE_SIZE,
+				});
 			} catch (error) {
 				console.error('Run tab failed for ' + id + ':', error);
 				res.status(500).json({ error: 'The run did not load. Try again in a moment.', code: 'failed' });
@@ -14598,6 +14594,18 @@ exports.jarvis = functions
 			try {
 				const deps = Object.assign(engagementDeps(), { now: Date.now() });
 				const out = await require('./engagement-act').connectFacebookCi(deps, req.body);
+				await jarvisEngagement.clearCache(deps.db);
+				res.json(Object.assign({ ok: true }, out));
+			} catch (error) {
+				res.status(400).json({ ok: false, error: String(error.message || error).slice(0, 300) });
+			}
+			return;
+		}
+		// Threads Graph seed (#5138): THREADS_TOKEN proves itself; Instagram login — not personal Facebook.
+		if ((req.body || {}).op === 'engagement-threads-connect') {
+			try {
+				const deps = Object.assign(engagementDeps(), { now: Date.now() });
+				const out = await require('./engagement-act').connectThreadsCi(deps, req.body);
 				await jarvisEngagement.clearCache(deps.db);
 				res.json(Object.assign({ ok: true }, out));
 			} catch (error) {

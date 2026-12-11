@@ -105,6 +105,7 @@ const NETWORKS = {
 	threads: {
 		name: 'Threads',
 		acts: true,
+		api: true, // THREADS_TOKEN Graph (#5138); browser vault optional for field search
 		browser: true,
 		limit: 500,
 		scale: 30,
