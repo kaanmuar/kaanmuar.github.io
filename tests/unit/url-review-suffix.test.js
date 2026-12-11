@@ -167,21 +167,23 @@ test.describe('the owner check end to end', () => {
 			kind: '',
 			how: '',
 			checked: false,
+			at: '',
 		});
 		assert.deepEqual(asked, ['oesterreich.gv.at']);
 		asked.length = 0;
 		await core.proveOwner(asker, 'portal.oesterreich.gv.at', deps(planted));
 		assert.deepEqual(asked, ['portal.oesterreich.gv.at', 'oesterreich.gv.at']);
 		const own = { 'oesterreich.gv.at': [['qa-lab-verify=' + 'a'.repeat(32)]] };
-		assert.deepEqual(await core.proveOwner(asker, 'www.oesterreich.gv.at', deps(own)), {
-			kind: 'site',
-			how: 'dns',
-			checked: true,
-		});
+		const byDns = await core.proveOwner(asker, 'www.oesterreich.gv.at', deps(own));
+		assert.equal(byDns.kind, 'site');
+		assert.equal(byDns.how, 'dns');
+		assert.equal(byDns.checked, true);
+		assert.ok(byDns.at);
 		assert.deepEqual(await core.proveOwner(asker, 'www.finanz.gv.at', deps({})), {
 			kind: 'own',
 			how: '',
 			checked: false,
+			at: '',
 		});
 	});
 

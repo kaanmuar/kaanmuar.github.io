@@ -656,6 +656,10 @@
   "text": "Ma alcuni ruoli ARIA devono contenere bambini particolari.",
   "machine": true
  },
+ "But cross-Origin-Opener-Policy is not sent.": {
+  "text": "Ma la policy cross-Origin-Opener-Policy non viene inviata.",
+  "machine": true
+ },
  "But CSP frame-ancestors allows *.⟦1⟧ and *.⟦2⟧, hosts any Azure customer can publish on, so any of them could embed its pages.": "Ma la CSP frame-ancestors consente *.⟦1⟧ e *.⟦2⟧, host su cui qualsiasi cliente Azure può pubblicare, quindi chiunque di loro potrebbe incorporarne le pagine.",
  "But DMARC is p=none, so spoofed ⟦1⟧ mail is reported, not stopped.": "Ma DMARC è p=none, quindi la posta ⟦1⟧ contraffatta viene segnalata, non fermata.",
  "But elements must meet minimum color contrast ratio thresholds.": "Ma gli elementi devono rispettare le soglie minime di contrasto dei colori.",
@@ -949,7 +953,15 @@
   "text": "Controlla le versioni della libreria front-end rispetto a un elenco di difetti noti su ogni versione e aggiorna il...",
   "machine": true
  },
+ "Check front-end library versions against a known-flaw list on every release, and upgrade…": {
+  "text": "Controlla le versioni della libreria front-end rispetto a un elenco di difetti noti su ogni versione e aggiorna...",
+  "machine": true
+ },
  "Check front-end library versions against a known-flaw list on every release…": "Confronta a ogni release le versioni delle librerie front-end con un elenco di vulnerabilità note…",
+ "Check front-end library versions against a known-flaw…": {
+  "text": "Controlla le versioni della libreria front-end rispetto a un difetto noto...",
+  "machine": true
+ },
  "Check it today:": "Controllalo oggi:",
  "Check it:": "Verifica:",
  "Check labels, contrast and headings on your public pages first.": "Controlla prima etichette, contrasto e titoli delle tue pagine pubbliche.",
@@ -1020,6 +1032,10 @@
  "Complete report: link in bio.": "Report completo: link in bio.",
  "Confirm this:": "Conferma questo:",
  "Consent means before, too.": "Consenso vuol dire anche prima.",
+ "Content gap matrix recommends ⟦1⟧ merges, ⟦2⟧ redirects and ⟦3⟧ rewrites, and AI answer and search crawlers may read the start page.": {
+  "text": "La matrice dei gap di contenuto consiglia ⟦1⟧ unioni, ⟦2⟧ reindirizzamenti e ⟦3⟧ riscritture e i crawler di risposta e di ricerca dell'IA possono leggere la pagina iniziale.",
+  "machine": true
+ },
  "Content-Security-Policy-Report-Only: default-src 'self'; img-src 'self' data: https:; report-to csp.": "Content-Security-Policy-Report-Only: default-src 'self'; img-src 'self' data: https:; report-to csp.",
  "Content-Security-Policy, X-Content-Type-Options, Referrer-Policy, and Permissions-Policy.": "Content-Security-Policy, X-Content-Type-Options, Referrer-Policy e Permissions-Policy.",
  "Contraloría's sitemap sits on port ⟦1⟧.": "La sitemap della Contraloría sta sulla porta ⟦1⟧.",
@@ -1037,6 +1053,10 @@
  },
  "Craig Morten shows how Guidepup lets a Playwright test drive a real screen reader and assert on what VoiceOver, NVDA or Orca actually announces, instead of reading the accessibility tree.": "Craig Morten mostra come Guidepup permette a un test Playwright di pilotare un vero screen reader e di verificare ciò che VoiceOver, NVDA o Orca annunciano davvero, invece di leggere l'albero di accessibilità.",
  "Creative Commons moves to https with ⟦1⟧.": "Creative Commons passa a https con ⟦1⟧.",
+ "Cross-Origin-Opener-Policy.": {
+  "text": "Politica di apertura multiorigine.",
+  "machine": true
+ },
  "CSS Animation Triggers: a first draft": "CSS Animation Triggers: una prima bozza",
  "Cúcuta redirects to https, but no HSTS.": "Cúcuta reindirizza a https, ma niente HSTS.",
  "Cultura Bogotá keeps Universal Analytics.": "Cultura Bogotá tiene ancora Universal Analytics.",
@@ -2262,6 +2282,14 @@
  "Send Content-Security-Policy: frame-ancestors 'self' on pages that no partner needs to embed.": "Invia Content-Security-Policy: frame-ancestors 'self' sulle pagine che nessun partner deve incorporare.",
  "Send Content-Security-Policy: frame-ancestors 'self', or X-Frame-Options:": "Invia Content-Security-Policy: frame-ancestors 'self', o X-Frame-Options:",
  "Send Content-Security-Policy: frame-ancestors 'self'.": "Invia Content-Security-Policy: frame-ancestors 'self'.",
+ "Send Cross-Origin-Opener-Policy: same-origin-allow-popups, so windows on other sites lose their handle to the page.": {
+  "text": "Invia Cross-Origin-Opener-Policy: same-origin-allow-popups, in modo che le finestre su altri siti perdano l'handle della pagina.",
+  "machine": true
+ },
+ "Send Cross-Origin-Opener-Policy: same-origin-allow-popups, so…": {
+  "text": "Invia Cross-Origin-Opener-Policy: same-origin-allow-popups, quindi...",
+  "machine": true
+ },
  "Send Cypress Accessibility and UI Coverage results anywhere with webhooks": "Invia ovunque i risultati di Cypress Accessibility e UI Coverage con i webhook",
  "Send each one there in a single redirect, and update the links you control.": "Porta ognuno lì con un solo redirect e aggiorna i link che controlli.",
  "Send each one there in a single redirect, and…": "Porta ognuno lì con un solo redirect e…",

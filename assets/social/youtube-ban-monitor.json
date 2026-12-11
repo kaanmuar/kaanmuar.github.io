@@ -1,0 +1,22 @@
+{
+	"version": 1,
+	"status": "watching",
+	"ticket": 5047,
+	"rootStatusId": "2130801487387181349",
+	"rootStatusUrl": "https://x.com/qalaburlreview/status/2130801487387181349",
+	"handle": "qalaburlreview",
+	"channelId": "UCf-yFKiAHooXPsRsCXFKBjg",
+	"teamHandle": "TeamYouTube",
+	"watchingSince": "2026-12-09T23:25:00.000Z",
+	"lastReplyCount": 1,
+	"lastSeenAt": null,
+	"acted": {
+		"finalFollowUp": false,
+		"followInviteAck": false,
+		"infoReply": false,
+		"restoredNotice": false,
+		"staleNudge": false
+	},
+	"events": [],
+	"lastRun": null
+}

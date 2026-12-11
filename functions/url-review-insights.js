@@ -43,11 +43,13 @@ const contentGap = require('./url-review-content-gap');
 const seoLane = require('./url-review-seo');
 const seoGeoAggregate = require('./url-review-seo-geo-aggregate');
 const findingRank = require('./url-review-finding-rank');
+const feedbackPrioritize = require('./url-review-finding-feedback-prioritize');
 const { hostOf, blockedAnswer, botCheckSaid } = seoLane;
 const mediaLane = require('./url-review-media');
 const outcomes = require('./url-review-outcomes');
 const brain = require('./url-review-config');
 const originsLane = require('./url-review-privacy-origins');
+const captureLane = require('./url-review-capture-lane-extract');
 
 const BROWSER_READ_NOTE = english(say('warn.browserRead'));
 const UNTAGGED_READ_NOTE = english(say('warn.untaggedRead'));
@@ -1246,7 +1248,7 @@ function browserChecks(b, add, ctx) {
 
 	bannerJudgeChecks(consent && consent.judge, consent, add);
 	// Passive third-party origins already seen on this visit (#4932 / #4927); no probe.
-	originsLane.findings(b.origins, add, { banner: bannerLine(consent) });
+	originsLane.findings(b.origins, add, { banner: bannerLine(consent), captureBundle: b.captureBundle });
 	if (b.chat && (b.chat.found || []).length) chatChecks(b.chat, consent, add);
 	if (b.watch && b.watch.before) watchChecks(b.watch, consent, add);
 
@@ -1403,6 +1405,7 @@ function browserChecks(b, add, ctx) {
 	}
 
 	// GEO: the HTML compared with the rendered page.
+	const geoAdd = ctx.geoAdd || add;
 	if (start.renderedWords > 150) {
 		const thin = [{ path: start.finalPath || '/', share: start.share }]
 			.concat(
@@ -1412,7 +1415,7 @@ function browserChecks(b, add, ctx) {
 			)
 			.filter((page) => page.share < 40);
 		if (thin.length)
-			add(
+			geoAdd(
 				'GEO',
 				'risk',
 				'medium',
@@ -1425,7 +1428,7 @@ function browserChecks(b, add, ctx) {
 				{ pages: thin.map((page) => page.path), effort: 'days', cases: ['GEO-03'] }
 			);
 		else
-			add(
+			geoAdd(
 				'GEO',
 				'pass',
 				'info',
@@ -1453,7 +1456,7 @@ function browserChecks(b, add, ctx) {
 				{ effort: 'days', cases: ['LK-01', 'SEO-03'] }
 			);
 		if (start.h1 && start.h1InHtml === false)
-			add(
+			geoAdd(
 				'GEO',
 				'risk',
 				'low',
@@ -2187,6 +2190,9 @@ function analyze(input) {
 		findings.push(finding);
 	};
 
+	const withGeoBundle = captureLane.attachBundleNote(browsed && browsed.captureBundle, 'geo');
+	const geoAdd = captureLane.bundleAdd(add, withGeoBundle, 'GEO');
+
 	const read = pages.filter(
 		(page) => page.inspect && page.status >= 200 && page.status < 300 && (!page.challenge || page === home)
 	);
@@ -2380,7 +2386,11 @@ function analyze(input) {
 		);
 	}
 	const noindexPaths = new Set(allNoindex.map((row) => row.path));
-	const seoMeta = seoLane.metaFindings(read, add, { indexablePaths, noindexPaths });
+	const seoMeta = seoLane.metaFindings(read, add, {
+		indexablePaths,
+		noindexPaths,
+		captureBundle: browsed && browsed.captureBundle,
+	});
 	const dupTitles = (seoMeta && seoMeta.dupTitles) || [];
 	const dupDescriptions = (seoMeta && seoMeta.dupDescriptions) || [];
 	const thin = read.filter(
@@ -2461,7 +2471,7 @@ function analyze(input) {
 	const trainingBlocked = crawlers.filter((bot) => bot.role === 'training' && !bot.allowed);
 	const partly = crawlers.filter((bot) => bot.role !== 'training' && bot.allowed && bot.blockedPages > 0);
 	if (answerBlocked.length) {
-		add(
+		geoAdd(
 			'GEO',
 			'fail',
 			'high',
@@ -2482,7 +2492,7 @@ function analyze(input) {
 			{ cases: ['GEO-01'], count: answerBlocked.length, effort: 'minutes' }
 		);
 	} else {
-		add(
+		geoAdd(
 			'GEO',
 			'pass',
 			'info',
@@ -2494,7 +2504,7 @@ function analyze(input) {
 		);
 	}
 	if (partly.length) {
-		add(
+		geoAdd(
 			'GEO',
 			'risk',
 			'medium',
@@ -2514,7 +2524,7 @@ function analyze(input) {
 		);
 	}
 	if (trainingBlocked.length) {
-		add(
+		geoAdd(
 			'GEO',
 			'pass',
 			'info',
@@ -2527,7 +2537,7 @@ function analyze(input) {
 	const homeText = input.homeText || { text: '', chars: 0, outline: [] };
 	const appShell = !!(face.signals && face.signals.appShell);
 	if ((homeText.chars || 0) < 300) {
-		add(
+		geoAdd(
 			'GEO',
 			'fail',
 			'high',
@@ -2538,7 +2548,7 @@ function analyze(input) {
 			{ cases: ['GEO-03', 'CMP-01'], effort: 'days' }
 		);
 	} else if ((homeText.chars || 0) < 900) {
-		add(
+		geoAdd(
 			'GEO',
 			'risk',
 			'medium',
@@ -2549,7 +2559,7 @@ function analyze(input) {
 			{ cases: ['GEO-03', 'CMP-01'], effort: 'hours' }
 		);
 	} else {
-		add(
+		geoAdd(
 			'GEO',
 			'pass',
 			'info',
@@ -2560,17 +2570,17 @@ function analyze(input) {
 			{ cases: ['GEO-03', 'CMP-01'] }
 		);
 	}
-	const geoAgentReports = geoAgent.findings({ extras, pages }, add);
+	const geoAgentReports = geoAgent.findings({ extras, pages }, geoAdd);
 	const cite = extras.geoCitation;
 	if (cite && cite.ok && cite.citations && cite.citations.length) {
-		geoCitation.findings({ brandHost: cite.brandHost || host, topic: cite.topic, citations: cite.citations }, add);
+		geoCitation.findings({ brandHost: cite.brandHost || host, topic: cite.topic, citations: cite.citations }, geoAdd);
 	}
 	const llmsReport = geoAgentReports.llms;
 	const allItems = [].concat.apply(
 		[],
 		read.map((page) => (page.inspect.schema && page.inspect.schema.items) || [])
 	);
-	const { entity, entityPage, socialLinks } = geoEntity.findings({ home, read, face }, add);
+	const { entity, entityPage, socialLinks } = geoEntity.findings({ home, read, face }, geoAdd);
 	const questionHeads = read.reduce((sum, page) => sum + (page.inspect.questionHeadings || 0), 0);
 	const answerPage = read.find(
 		(page) =>
@@ -2581,7 +2591,7 @@ function analyze(input) {
 	);
 	const faq = schemaTypes.has('FAQPage') || schemaTypes.has('QAPage') || schemaTypes.has('HowTo');
 	if (questionHeads || faq) {
-		add(
+		geoAdd(
 			'GEO',
 			'pass',
 			'info',
@@ -2595,7 +2605,7 @@ function analyze(input) {
 			{ cases: ['GEO-05'] }
 		);
 	} else {
-		add(
+		geoAdd(
 			'GEO',
 			'risk',
 			'low',
@@ -2619,7 +2629,7 @@ function analyze(input) {
 		read.some((page) => page.inspect.author) || allItems.some((item) => item.props.indexOf('author') !== -1);
 	if (!dated || !authored) {
 		if (dated)
-			add(
+			geoAdd(
 				'GEO',
 				'pass',
 				'info',
@@ -2629,7 +2639,7 @@ function analyze(input) {
 				'',
 				{ cases: ['GEO-06'] }
 			);
-		add(
+		geoAdd(
 			'GEO',
 			'risk',
 			'low',
@@ -2645,7 +2655,7 @@ function analyze(input) {
 			{ cases: dated ? [] : ['GEO-06'], effort: 'hours' }
 		);
 	} else {
-		add('GEO', 'pass', 'info', 'geo-trust', say('geo-trust.pass.title'), say('geo-trust.pass.evidence'), '', {
+		geoAdd('GEO', 'pass', 'info', 'geo-trust', say('geo-trust.pass.title'), say('geo-trust.pass.evidence'), '', {
 			cases: ['GEO-06'],
 		});
 	}
@@ -2655,7 +2665,7 @@ function analyze(input) {
 		)
 	);
 	if (noai.length) {
-		add(
+		geoAdd(
 			'GEO',
 			'pass',
 			'info',
@@ -3883,7 +3893,10 @@ function analyze(input) {
 			say('pf-blocking.fix'),
 			{ count: blocking, effort: 'minutes', cases: ['PF-02'] }
 		);
-	mediaLane.findings(mediaLane.summarizeMedia({ browsed, face }), add);
+	mediaLane.findings(
+		mediaLane.summarizeMedia({ browsed, face, captureBundle: browsed && browsed.captureBundle }),
+		add
+	);
 	const back = browsed && browsed.backForward;
 	if (back && back.ran) {
 		const blockers = (back.reasons || [])
@@ -3963,7 +3976,15 @@ function analyze(input) {
 			''
 		);
 
-	if (browsed) browserChecks(browsed, add, { findings, tags, consentTools, face, renderedCrawl: !!home.renderedLinks });
+	if (browsed)
+		browserChecks(browsed, add, {
+			findings,
+			tags,
+			consentTools,
+			face,
+			renderedCrawl: !!home.renderedLinks,
+			geoAdd: captureLane.bundleAdd(add, withGeoBundle, 'GEO'),
+		});
 	if (browsed && browsed.consent) consentProof.attach(findings, browsed.consent);
 
 	seoGeoAggregate.findings(findings, add);
@@ -3991,7 +4012,10 @@ function analyze(input) {
 	// Static keyboard-order smells in the start page's HTML (#3831); no browser needed.
 	focusOrder.findings(face.focusOrder, add);
 	// Form label/submit/input-type and fixed-width smells in the same HTML (#4925); a11y-labels already covers unnamed fields.
-	formsUx.findings(face.formsUx, add, { skipLabels: findings.some((item) => item.key === 'a11y-labels') });
+	formsUx.findings(face.formsUx, add, {
+		skipLabels: findings.some((item) => item.key === 'a11y-labels'),
+		captureBundle: browsed && browsed.captureBundle,
+	});
 	// Optional out-of-band CDP tree (scripts/axtree-audit.js); Cloud Functions never capture it.
 	const axtreeReport = axtree.findings(input.axtree || extras.axtree, add, { findings });
 	const waterfallReport = waterfall.findings(browsed && browsed.start && browsed.start.waterfall, add);
@@ -4050,6 +4074,10 @@ function analyze(input) {
 	actionable.forEach((item, index) => {
 		item.rank = index + 1;
 	});
+	const ruleFeedbackStats = input.ruleFeedbackStats || (input.extras && input.extras.ruleFeedbackStats);
+	if (ruleFeedbackStats && typeof ruleFeedbackStats === 'object' && Object.keys(ruleFeedbackStats).length) {
+		feedbackPrioritize.applyToActionable(actionable, ruleFeedbackStats);
+	}
 	const ordered = actionable.concat(
 		findings.filter((item) => item.verdict === 'person'),
 		findings.filter((item) => item.verdict === 'pass')

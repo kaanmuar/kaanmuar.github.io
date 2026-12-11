@@ -2,7 +2,22 @@
 
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
 const rankMod = require('../../functions/url-review-finding-rank');
+
+const GOLDEN = path.join(__dirname, 'fixtures/finding-rank');
+
+function loadGoldenCases() {
+	return fs
+		.readdirSync(GOLDEN)
+		.filter((name) => name.endsWith('.json'))
+		.sort()
+		.map((name) => {
+			const row = JSON.parse(fs.readFileSync(path.join(GOLDEN, name), 'utf8'));
+			return { file: name, ...row };
+		});
+}
 
 test('gateBand marks GEO llms fail as gate and SEO medium fail as warn', () => {
 	assert.equal(rankMod.gateBand({ area: 'GEO', verdict: 'fail', severity: 'high', key: 'geo-llms' }), 'gate');
@@ -63,3 +78,19 @@ test('rank orders non-cyber findings by impactScore × page value', () => {
 test('impactScore is zero for pass findings', () => {
 	assert.equal(rankMod.impactScore({ area: 'SEO', verdict: 'pass', severity: 'info' }), 0);
 });
+
+for (const fx of loadGoldenCases()) {
+	test(`golden finding-rank fixture: ${fx.id} (#4974)`, () => {
+		const ranked = rankMod.rank(fx.findings, fx.context);
+		assert.deepEqual(
+			ranked.map((row) => ({
+				rank: row.rank,
+				key: row.key,
+				gateBand: row.gateBand,
+				impactScore: row.impactScore,
+				pageValue: row.pageValue,
+			})),
+			fx.ranked
+		);
+	});
+}

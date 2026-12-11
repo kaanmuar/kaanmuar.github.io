@@ -1718,6 +1718,13 @@
         "No HTML como entregue, a largura é de pelo menos {px} px em: {list}. Isso pode forçar rolagem lateral antes que os estilos limitem.",
       "media-wide.fix":
         "Use CSS responsivo (max-width: 100%) ou larguras intrínsecas menores em imagens, vídeo e incorporações.",
+      "media-bundle.shot": "{viewport} {width}×{height}",
+      "media-bundle.shotFile": "{name} ({width}×{height})",
+      "media-bundle.shots": " Capturas de tela do viewport no pacote de captura: {list}.",
+      "capture-bundle.dom": " Instantâneo DOM no pacote de captura ({n} caracteres).",
+      "capture-bundle.privacy": " Captura de rede no pacote: {har} entradas HAR, {cookies} cookie(s).",
+      "capture-bundle.perf":
+        " Captura de desempenho no pacote: {har} entradas HAR, {console} mensagem(ns) de console, instantâneo DOM ({dom} caracteres).",
       "pf-img.where": "{name} em {page}",
       "pf-img-size.title_one": "{n} imagem tem mais que o dobro do tamanho exibido",
       "pf-img-size.title_other": "{n} imagens têm mais que o dobro do tamanho exibido",

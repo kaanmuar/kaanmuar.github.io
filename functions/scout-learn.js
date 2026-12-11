@@ -23,6 +23,8 @@ const SCOUTS = [
 	'agency-prospect',
 	'live-reports',
 	'pages-weight',
+	'url-run',
+	'repo-clones',
 ];
 const ASK_EVERY_MS = {
 	tool: 7 * DAY,
@@ -35,6 +37,8 @@ const ASK_EVERY_MS = {
 	'agency-prospect': 7 * DAY,
 	'live-reports': 2 * DAY,
 	'pages-weight': 7 * DAY,
+	'url-run': 2 * DAY,
+	'repo-clones': 7 * DAY,
 };
 const MAX = { lessons: 12, knowledge: 40, odds: 8, exceptions: 12, questions: 5, asked: 30 };
 
@@ -112,6 +116,17 @@ const OPTIONS = {
 		{ id: 'ignore', label: 'Ignore' },
 		{ id: 'later', label: 'Ask later' },
 	],
+	'url-run': [
+		{ id: 'fix', label: 'Fix pipeline' },
+		{ id: 'ticket', label: 'Ticket it' },
+		{ id: 'ignore', label: 'Ignore' },
+		{ id: 'later', label: 'Ask later' },
+	],
+	'repo-clones': [
+		{ id: 'ticket', label: 'Ticket clone' },
+		{ id: 'ignore', label: 'Ignore fork' },
+		{ id: 'later', label: 'Ask later' },
+	],
 };
 
 function withOptions(scout, q) {
@@ -143,6 +158,8 @@ function normalizeScout(name) {
 	if (s === 'agency' || s === 'agencies') return 'agency-prospect';
 	if (s === 'promoters') return 'promoter';
 	if (s === 'pages' || s === 'pages-size') return 'pages-weight';
+	if (s === 'url-run-scout' || s === 'urlrun' || s === 'url-report') return 'url-run';
+	if (s === 'clones' || s === 'clone-scout' || s === 'blindar-clones') return 'repo-clones';
 	return SCOUTS.includes(s) ? s : 'tool';
 }
 
@@ -676,6 +693,76 @@ function analyze(scout, stats, prior, now) {
 					'). Offload it to the batch Release, ticket it, or ignore?',
 				why: level === 'over' ? 'over the gate — Pages will not deploy' : 'past the warning or under 14 days of runway',
 			});
+	} else if (scout === 'url-run') {
+		const level = String(s.level || 'ok');
+		const why = text(s.why || '', 200);
+		const canary = text(s.canary || '', 80);
+		if (s.ok === false) {
+			lessons.push('URL run scout unhealthy (' + level + '): ' + (why || 'see facts'));
+			if (level === 'bot-protection' || level === 'soft-403' || level === 'spike')
+				lessons.push('Likely 403/bot wall or soft-preview Turnstile/MCP path — check canary probe + review/preview.');
+		} else lessons.push('URL run canary healthy' + (canary ? ' (' + canary + ')' : '') + '.');
+		odds.push({
+			id: 'url-run-held',
+			p: s.ok === false ? 0.75 : 0.1,
+			claim:
+				s.ok === false
+					? 'URL report run may be held by ' + level
+					: 'URL report run answering normally',
+		});
+		exceptions.push({
+			id: 'url-run-example-canary',
+			reason: 'Default canary is example.com; override with URL_RUN_SCOUT_CANARY when a lab host is preferred (#5044).',
+		});
+		knowledge.push({
+			key: 'url-run:last',
+			text: level + (why ? ' · ' + why : '') + (s.acted ? ' · ' + text(s.acted, 60) : ''),
+			at,
+		});
+		if (s.ok === false)
+			questions.push({
+				id: 'url-run:' + level,
+				text: 'URL run scout flagged ' + level + (why ? ' — ' + why : '') + '. Fix the pipeline, ticket it, or ignore?',
+				why: 'canary / soft preview / failure spike',
+			});
+	} else if (scout === 'repo-clones') {
+		const forks = Number(s.forkCount) || 0;
+		const hits = Number(s.hitCount) || (Array.isArray(s.clones) ? s.clones.length : 0);
+		const alerts = Number(s.alertCount) || 0;
+		const top = Array.isArray(s.clones) && s.clones[0] && s.clones[0].repo ? s.clones[0].repo.full_name : '';
+		const topScore = Array.isArray(s.clones) && s.clones[0] ? Number(s.clones[0].score) || 0 : 0;
+		lessons.push(
+			'Blindar clone scout: ' +
+				forks +
+				' fork(s), ' +
+				hits +
+				' ranked hit(s), ' +
+				alerts +
+				' alert candidate(s)' +
+				(top ? '; top ' + top + ' (score ' + topScore + ')' : '') +
+				'.'
+		);
+		exceptions.push({
+			id: 'repo-clones-human-gate',
+			reason: 'Ignore empty personal CV forks; ticket only commercial engine clones (#4903 / #4957).',
+		});
+		knowledge.push({
+			key: 'repo-clones:last',
+			text: forks + ' forks · ' + hits + ' hits · ' + alerts + ' alerts' + (top ? ' · top ' + top : ''),
+			at,
+		});
+		if (alerts > 0 && top)
+			questions.push({
+				id: 'repo-clones:alert:' + text(top, 80).replace(/\W+/g, '-').slice(0, 60),
+				text: 'Clone scout flagged ' + top + ' (score ' + topScore + ', ' + alerts + ' alert(s)). Ticket as a commercial clone, ignore as an empty fork, or ask later?',
+				why: 'canary or high fingerprint hit outside owned repos',
+			});
+		else if (hits > 0 && topScore >= 70 && top)
+			questions.push({
+				id: 'repo-clones:hit:' + text(top, 80).replace(/\W+/g, '-').slice(0, 60),
+				text: 'High-score lookalike ' + top + ' (score ' + topScore + '). Review for engine code, ticket, or ignore?',
+				why: 'ranked lookalike above soft threshold',
+			});
 	}
 
 	const lastAsk = prior && prior.askedAt ? Date.parse(prior.askedAt) : 0;
@@ -899,6 +986,8 @@ const SCOUT_SHORT = {
 	'agency-prospect': 'Agency',
 	'live-reports': 'Live Reports',
 	'pages-weight': 'Pages weight',
+	'url-run': 'URL run',
+	'repo-clones': 'Repo clones',
 };
 
 /**

@@ -11,8 +11,11 @@
 	}
 
 	function ensureBrandRow(copy, doc) {
-		const eyebrow = copy.querySelector(':scope > .eyebrow');
-		if (!eyebrow || copy.querySelector('.entry-brand-row')) return;
+		if (!copy || typeof copy.querySelector !== 'function') return;
+		const nested = copy.querySelector('.stage-brand');
+		const brand = nested && typeof nested.querySelector === 'function' ? nested : copy;
+		const eyebrow = brand.querySelector(':scope > .eyebrow, .eyebrow');
+		if (!eyebrow || brand.querySelector('.entry-brand-row')) return;
 		const row = doc.createElement('div');
 		row.className = 'entry-brand-row';
 		const mark = doc.createElement('img');
@@ -23,7 +26,7 @@
 		mark.height = 36;
 		mark.decoding = 'async';
 		row.append(mark, eyebrow);
-		copy.insertBefore(row, copy.firstChild);
+		brand.insertBefore(row, brand.firstChild);
 	}
 
 	function boot(root) {

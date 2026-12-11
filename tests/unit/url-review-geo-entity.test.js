@@ -2,8 +2,12 @@
 
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
 const geoEntity = require('../../functions/url-review-geo-entity');
 const { english } = require('../../functions/url-review-findings-en');
+
+const GEO_ENTITY_GOLDEN = path.join(__dirname, 'fixtures/geo-entity');
 
 function page(url, schemaItems) {
 	return {
@@ -82,3 +86,47 @@ test('findings emit none when no entity is published', () => {
 	assert.equal(rows[0].severity, 'medium');
 	assert.match(rows[0].evidence, /2 profiles/);
 });
+
+function pageFromGoldenSpec(spec) {
+	return {
+		url: spec.url,
+		inspect: { schema: { items: spec.schema || [] } },
+	};
+}
+
+function inputFromGolden(fx) {
+	const home = pageFromGoldenSpec(fx.home);
+	const read = fx.read ? fx.read.map(pageFromGoldenSpec) : [home];
+	const face = {
+		schema: { items: (fx.face && fx.face.schema) || [] },
+		socialLinks: (fx.face && fx.face.socialLinks) || [],
+	};
+	return { home, read, face };
+}
+
+function loadGeoEntityGoldenCases() {
+	return fs
+		.readdirSync(GEO_ENTITY_GOLDEN)
+		.filter((name) => name.endsWith('.json'))
+		.sort()
+		.map((name) => {
+			const row = JSON.parse(fs.readFileSync(path.join(GEO_ENTITY_GOLDEN, name), 'utf8'));
+			return { file: name, ...row };
+		});
+}
+
+for (const fx of loadGeoEntityGoldenCases()) {
+	test(`golden geo-entity fixture: ${fx.id} (#4974)`, () => {
+		const input = inputFromGolden(fx);
+		const { rows } = collectFinding(input);
+		assert.deepEqual(
+			rows.map((row) => ({
+				area: row.area,
+				key: row.key,
+				verdict: row.verdict,
+				severity: row.severity,
+			})),
+			fx.findings || []
+		);
+	});
+}

@@ -193,7 +193,7 @@ async function pingContentGap(ctx) {
 		out.reason = 'no-urls';
 		return out;
 	}
-	const keyCheck = await customer.verifyIndexNowKey(fetchFn, origin, key);
+	const keyCheck = await customer.verifyIndexNowKey(fetchFn, origin, key, { assertPublic: options.assertPublic });
 	out.key = { ok: keyCheck.ok, status: keyCheck.status, url: keyCheck.url, error: keyCheck.error };
 	if (!keyCheck.ok) {
 		out.reason = 'key-verification-failed';

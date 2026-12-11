@@ -49,6 +49,8 @@ const BY_FUNCTION = {
 	diagnoseReviewFailures: list(BROWSER),
 	rerunReviewFailures: list(MAIL, SCAN, GEMINI),
 	fileReviewFailureBugs: list(GITHUB),
+	// urlRunScout (#5044): canary probe + soft preview; GitHub for the alert issue.
+	urlRunScout: list(GITHUB, SCAN),
 	// legalWatch (#4004): the app token that files the issue under #4004 when a cited law page changed.
 	legalWatch: list(GITHUB),
 	// checkoutReconcile (#3837): PayPal capture compare against recent payment rows.
@@ -68,7 +70,7 @@ const BY_FUNCTION = {
 	ownerReplies: list(MAIL, GEMINI, ['OWNER_REPLY_KEY']),
 	// CERTSPOTTER_KEY (#3946): the paid Deep check reads certificate-transparency logs (scripts/set-certspotter-key.sh stores it).
 	// FIREBASE_WEB_KEY (#3971): Identity Toolkit-only server key for desk/auth lookups (not the browser key).
-	// Plain env (functions/.env), not secrets: URL_REVIEW_FIX_DIFF_ENQUEUE, URL_REVIEW_INDEXNOW_CONTENT_GAP — see url-review-ops-flags.md (#4894).
+	// Plain env (functions/.env), not secrets: URL_REVIEW_FIX_DIFF_ENQUEUE, URL_REVIEW_FIX_DIFF_VERIFY, URL_REVIEW_INDEXNOW_VERIFY_KEY, URL_REVIEW_INDEXNOW_CONTENT_GAP — see url-review-ops-flags.md (#4894, #5028).
 	reviewUrl: list(MAIL, SCAN, SITE_TOKEN, PAY, GEMINI, [
 		'PUBLISH_KEY',
 		'QA_TEST_KEY',

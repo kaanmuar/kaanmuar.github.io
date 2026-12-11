@@ -2766,6 +2766,57 @@ async function pagesWeightScoutJob() {
 
 exports.pagesWeightScout = scheduled(withMailAndGithub, 'pagesWeightScout', () => pagesWeightScoutJob());
 
+const urlRunScout = require('./url-run-scout');
+const URL_RUN_SCOUT_TICKET = 5044;
+const withUrlRunScout = functions.runWith({
+	timeoutSeconds: 300,
+	memory: '1GB',
+	secrets: SECRETS.urlRunScout,
+});
+
+// URL-run health scout (#5044): canary plain/Chrome probe + soft preview; alert on 403/bot-protection.
+async function urlRunScoutJob() {
+	const token = await githubApp.token();
+	if (!token) {
+		console.log('URL run scout: no GitHub token is set.');
+		return null;
+	}
+	const out = await urlRunScout.run({
+		probeRead: (url) => urlReview.probeRead(url),
+		browseProbe: async (url) => {
+			const browsed = await urlReview.probeRead(url, { readAs: 'chrome' });
+			return {
+				ok: !browsed.error && Number(browsed.status) < 400,
+				docStatus: browsed.status,
+				status: browsed.status,
+				challenge: !!browsed.challenge,
+				error: browsed.error || '',
+			};
+		},
+		softPreview: async (url) => {
+			const report = await urlReview.reviewTarget(url, {
+				softPreview: true,
+				asker: { reasonCode: 'url-run-scout' },
+				maxPages: urlReview.SOFT_PREVIEW_PAGES,
+				maxDepth: urlReview.SOFT_PREVIEW_DEPTH,
+			});
+			return {
+				report: report || {},
+				record: { status: (report && report.status) || 'complete', error: (report && report.error) || '' },
+			};
+		},
+		githubGet: (path) => githubGet(path, token),
+		fileIssue: (issue) => openBoardIssue(Object.assign({ parent: URL_RUN_SCOUT_TICKET }, issue), token),
+		db: getFirestore(),
+		canary: process.env.URL_RUN_SCOUT_CANARY || urlRunScout.DEFAULT_CANARY,
+		now: Date.now(),
+	});
+	console.log('URL run scout: ' + (out && out.summary ? out.summary : JSON.stringify(out)));
+	return out;
+}
+
+exports.urlRunScout = scheduled(withUrlRunScout, 'urlRunScout', () => urlRunScoutJob());
+
 // The same for the Facebook queue: Cloud Scheduler starts it unless today's run (UTC) succeeded or is underway.
 const FACEBOOK_WORKFLOW = 'facebook-page.yml';
 
@@ -2953,6 +3004,7 @@ const scrapeGuard = require('./url-review-scrape-guard');
 const reviewRunGuard = require('./url-review-run-guard');
 const evidenceDownload = require('./url-review-evidence-download');
 const reviewShare = require('./url-review-share');
+const agencyOutcomeBrief = require('./url-review-agency-outcome-brief');
 const lookalikes = require('./url-review-lookalikes');
 const newsWire = require('./news-wire');
 const reviewDesk = require('./url-review-desk');
@@ -5795,6 +5847,8 @@ function freeRunKey(email) {
 async function hasFreeRuns(email) {
 	const key = freeRunKey(email);
 	if (!key) return false;
+	// Operator account: every report opens in full (paid disclosure) without a per-report unlock.
+	if (key === OWNER_EMAIL) return true;
 	const listed = String(process.env.FREE_RUN_EMAILS || '')
 		.split(',')
 		.map(freeRunKey)
@@ -6767,6 +6821,7 @@ const reviewOAuth = require('./url-review-oauth');
 const reviewGscOauth = require('./url-review-gsc-oauth');
 // Each OAuth provider registers exactly this address as its redirect URI.
 const REVIEW_OAUTH_PAGE = 'https://carlosandmunoz.com/qa-review.html';
+const REVIEW_AGENCY_BRIEF_PAGE = 'https://carlosandmunoz.com/agency-outcome-brief.html';
 
 // TTL deletes an account 12 months after its last sign-in; a manual delete counts too.
 exports.dropReviewAuthUser = functions.firestore
@@ -6974,52 +7029,68 @@ async function reviewEvidenceDownloadGet(req, res) {
 	});
 }
 
-async function reviewShareGet(req, res) {
-	const id = String((req.query && req.query.id) || '')
+async function loadVerifiedShare(req) {
+	const id = String((req.query && req.query.id) || (req.body && req.body.id) || '')
 		.replace(/[^a-f0-9]/g, '')
 		.slice(0, 32);
-	const token = String((req.query && req.query.token) || '').slice(0, 200);
-	if (!id || !token) {
-		res.status(400).json({ error: 'Missing report id or share token.' });
-		return;
-	}
+	const token = String((req.query && req.query.token) || (req.body && req.body.token) || '').slice(0, 200);
+	if (!id || !token) return { error: 'Missing report id or share token.', status: 400 };
 	const verified = reviewShare.verifyShareToken(token, id, { env: process.env });
-	if (!verified.ok) {
-		res.status(403).json({ error: 'This share link expired or is not valid.' });
-		return;
-	}
+	if (!verified.ok) return { error: 'This share link expired or is not valid.', status: 403 };
 	const db = getFirestore();
 	const shareSnap = await db.collection('url_review_shares').doc(verified.jti).get();
-	if (!shareSnap.exists) {
-		res.status(403).json({ error: 'This share link expired or is not valid.' });
-		return;
-	}
+	if (!shareSnap.exists) return { error: 'This share link expired or is not valid.', status: 403 };
 	const shareRow = shareSnap.data() || {};
-	if (reviewShare.shareRevoked(shareRow)) {
-		res.status(403).json({ error: 'This share link was revoked.' });
-		return;
-	}
-	if (String(shareRow.reportId || '') !== id) {
-		res.status(403).json({ error: 'This share link is not valid for this report.' });
-		return;
-	}
+	if (reviewShare.shareRevoked(shareRow)) return { error: 'This share link was revoked.', status: 403 };
+	if (String(shareRow.reportId || '') !== id) return { error: 'This share link is not valid for this report.', status: 403 };
 	const reviewSnap = await db.collection('url_reviews').doc(id).get();
-	if (!reviewSnap.exists) {
-		res.status(404).json({ error: 'That report was not found.' });
-		return;
-	}
+	if (!reviewSnap.exists) return { error: 'That report was not found.', status: 404 };
 	const data = reviewSnap.data() || {};
-	if (!data.report) {
-		res.status(404).json({ error: 'That report was not found.' });
+	if (!data.report) return { error: 'That report was not found.', status: 404 };
+	return { ok: true, id, verified, data, shareRow };
+}
+
+async function reviewShareGet(req, res) {
+	const loaded = await loadVerifiedShare(req);
+	if (!loaded.ok) {
+		res.status(loaded.status).json({ error: loaded.error });
 		return;
 	}
 	res.status(200).json({
 		ok: true,
 		shared: true,
-		id,
-		expiresAt: verified.expiresAt,
-		report: reviewPublish.publicReport(Object.assign({ id }, data.report)),
+		id: loaded.id,
+		expiresAt: loaded.verified.expiresAt,
+		report: reviewPublish.publicReport(Object.assign({ id: loaded.id }, loaded.data.report)),
 	});
+}
+
+async function reviewAgencyBriefGet(req, res) {
+	const loaded = await loadVerifiedShare(req);
+	if (!loaded.ok) {
+		res.status(loaded.status).json({ error: loaded.error });
+		return;
+	}
+	const report = Object.assign({ id: loaded.id }, loaded.data.report);
+	const ownerEmail = String(loaded.shareRow.ownerEmail || loaded.data.email || '').toLowerCase();
+	const accountSnap = ownerEmail ? await getFirestore().collection('url_review_accounts').doc(ownerEmail).get() : null;
+	const brand = reviewAgency.pdfBrand(
+		reviewAgency.brandingOf(accountSnap && accountSnap.exists ? accountSnap.data() : null)
+	);
+	const briefData = agencyOutcomeBrief.payload(report);
+	res.status(200).json({
+		ok: true,
+		id: loaded.id,
+		expiresAt: loaded.verified.expiresAt,
+		html: agencyOutcomeBrief.html(briefData, brand),
+	});
+}
+
+function briefPageBase(body) {
+	const raw = String((body && body.briefPage) || REVIEW_AGENCY_BRIEF_PAGE).trim();
+	if (/^https:\/\/carlosandmunoz\.com\/agency-outcome-brief\.html$/i.test(raw)) return raw;
+	if (/^https:\/\/[^/]+\/agency-outcome-brief\.html$/i.test(raw)) return raw;
+	return REVIEW_AGENCY_BRIEF_PAGE;
 }
 
 // The account page signs in through /auth/*; the session and device key come in the body.
@@ -7308,6 +7379,59 @@ async function reviewAccount(req, res, pathName) {
 			expiresAt: minted.expiresAt,
 			ttlDays: minted.ttlDays,
 		});
+		return;
+	}
+	if (pathName.endsWith('/account/report/agency-brief')) {
+		const body = req.body || {};
+		const id = String(body.id || '')
+			.replace(/[^a-f0-9]/g, '')
+			.slice(0, 32);
+		if (!id) {
+			res.status(400).json({ error: 'Missing report id.' });
+			return;
+		}
+		const snap = await db.collection('url_reviews').doc(id).get();
+		if (!snap.exists) {
+			res.status(404).json({ error: 'That report was not found.' });
+			return;
+		}
+		const data = Object.assign({ id }, snap.data() || {});
+		if (String(data.email || '').toLowerCase() !== String(signedIn.email).toLowerCase()) {
+			res.status(404).json({ error: 'That report is not under this account.' });
+			return;
+		}
+		const runStatus = String(data.status || '');
+		if (runStatus !== 'done' && runStatus !== 'stopped') {
+			res.status(422).json({ error: 'Outcome briefs are only for a finished report.' });
+			return;
+		}
+		if (data.paid !== true) {
+			res.status(422).json({ error: 'The full report must be open before exporting the agency outcome brief.' });
+			return;
+		}
+		const accountSnap = await db.collection('url_review_accounts').doc(signedIn.email).get();
+		const brand = reviewAgency.pdfBrand(reviewAgency.brandingOf(accountSnap.exists ? accountSnap.data() : null));
+		const report = data.report || {};
+		const briefData = agencyOutcomeBrief.payload(Object.assign({ id }, report));
+		const out = {
+			ok: true,
+			filename: agencyOutcomeBrief.filename(briefData.host, 'html'),
+			html: agencyOutcomeBrief.html(briefData, brand),
+			payload: briefData,
+		};
+		if (body.mintShare === true) {
+			const minted = reviewShare.mintShareToken(id, signedIn.email, {
+				env: process.env,
+				ttlDays: body.ttlDays != null ? body.ttlDays : 30,
+			});
+			if (minted.ok) {
+				const row = reviewShare.shareRow(minted);
+				if (row) await db.collection('url_review_shares').doc(minted.jti).set(row);
+				out.shareUrl = agencyOutcomeBrief.briefPagePath(briefPageBase(body), id, minted.token);
+				out.expiresAt = minted.expiresAt;
+			}
+		}
+		res.status(200).json(out);
 		return;
 	}
 	if (pathName.endsWith('/account/evidence/pdf')) {
@@ -9019,6 +9143,15 @@ exports.reviewUrl = functions
 			}
 			return;
 		}
+		if (req.method === 'GET' && pathName.endsWith('/review/agency-brief')) {
+			try {
+				await reviewAgencyBriefGet(req, res);
+			} catch (error) {
+				console.error('Agency outcome brief failed:', error);
+				if (!res.headersSent) res.status(500).json({ error: 'The outcome brief did not load.' });
+			}
+			return;
+		}
 		if (pathName.indexOf('/review/fix/') !== -1 && (await fixRequests.route(req, res, pathName, fixDeps()))) return;
 		if (req.method === 'POST' && pathName.endsWith('/review/owner-notice')) {
 			const body = req.body || {};
@@ -10614,6 +10747,7 @@ async function runReviewWith(req, res, placeOf, stagingAuth) {
     const egressSource = testRun ? "test" : "intake";
     await guardEgressCrawl(intake.value.url, egressSource);
     const report = await urlReview.reviewTarget(intake.value.url, {
+      firestore: getFirestore(),
       log: (text) => writeLine({ type: "log", text }),
       stopped: () => stopped,
       asker: { reasonCode: intake.value.reasonCode, email: intake.value.email, proofs: await ownerProofRows(intake.value.email), siteToken: siteTokenFor(intake.value.email), ownerReports: ownerReportsLoader(intake.value.email), auditProbe: probeAuditFor(intake.value.email) },
@@ -10625,6 +10759,7 @@ async function runReviewWith(req, res, placeOf, stagingAuth) {
       passive: !!intake.value.compareWith,
       staging: intake.value.staging === true,
       stagingAuth: intake.value.staging === true ? stagingAuth : null,
+      baselineUrl: intake.value.baselineUrl || "",
       indexNowKey: intake.value.indexNowKey,
       indexNow: intake.value.indexNowKey ? { key: intake.value.indexNowKey } : undefined,
       customer: true,
@@ -11825,8 +11960,12 @@ async function jarvisCached(op, days, load) {
 async function jarvisExternal(ops, days) {
 	const env = process.env;
 	const now = Date.now();
+	const settings = await jarvis.readSettings(getFirestore()).catch(() => ({}));
 	const load = {
-		health: () => jarvisCached('health', days, () => jarvis.health(getFirestore(), { days, now })),
+		health: () =>
+			jarvisCached('health', days, () =>
+				jarvis.health(getFirestore(), { days, now, thresholds: (settings || {}).thresholds })
+			),
 		jobs: () => jarvisCached('jobs', 0, async () => ({ ok: true, jobs: await jarvis.jobs(fetch) })),
 		github: () => jarvisCached('github', 0, async () => jarvis.github(fetch, await githubApp.token(), { now })),
 		uptime: () =>
@@ -14359,7 +14498,11 @@ exports.jarvis = functions
 				out = body.gone
 					? await jarvisDevice.forget(getFirestore(), body.device)
 					: { devices: await jarvisDevice.list(getFirestore(), now, body.device) };
-			else if (op === 'health') out = await jarvisCached(op, days, () => jarvis.health(getFirestore(), { days, now }));
+			else if (op === 'health')
+				out = await jarvisCached(op, days, async () => {
+					const settings = await jarvis.readSettings(getFirestore()).catch(() => ({}));
+					return jarvis.health(getFirestore(), { days, now, thresholds: (settings || {}).thresholds });
+				});
 			else if (op === 'jobs')
 				out = await jarvisCached(op, 0, async () => ({ ok: true, jobs: await jarvis.jobs(fetch) }));
 			else if (op === 'github')

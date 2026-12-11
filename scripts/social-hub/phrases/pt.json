@@ -1037,11 +1037,19 @@
   "text": "Verifique as versões da biblioteca front-end em relação a uma lista de falhas conhecidas em cada versão e atualize o…",
   "machine": true
  },
+ "Check front-end library versions against a known-flaw list on every release, and upgrade…": {
+  "text": "Verifique as versões da biblioteca front-end em relação a uma lista de falhas conhecidas em cada versão e atualize…",
+  "machine": true
+ },
  "Check front-end library versions against a known-flaw list on every release, and…": {
   "text": "Verifique as versões da biblioteca front-end em relação a uma lista de falhas conhecidas em cada versão e…",
   "machine": true
  },
  "Check front-end library versions against a known-flaw list on every release…": "Compare as versões das bibliotecas de front-end com uma lista de falhas conhecidas a cada release…",
+ "Check front-end library versions against a known-flaw…": {
+  "text": "Verifique as versões da biblioteca front-end em relação a uma falha conhecida…",
+  "machine": true
+ },
  "Check it today:": "Confira hoje:",
  "Check it:": "Confira:",
  "Check labels, contrast and headings on your public pages first.": "Confira primeiro os rótulos, o contraste e os títulos das suas páginas públicas.",
@@ -1116,6 +1124,10 @@
  "Complete report: link in bio.": "Relatório completo: link na bio.",
  "Confirm this:": "Confirme isto:",
  "Consent means before, too.": "Consentimento também significa antes.",
+ "Content gap matrix recommends ⟦1⟧ merges, ⟦2⟧ redirects and ⟦3⟧ rewrites, and AI answer and search crawlers may read the start page.": {
+  "text": "A matriz de lacuna de conteúdo recomenda ⟦1⟧ mesclagens, ⟦2⟧ redirecionamentos e ⟦3⟧ reescritas, e respostas de IA e rastreadores de pesquisa podem ler a página inicial.",
+  "machine": true
+ },
  "Content-Security-Policy-Report-Only: default-src 'self'; img-src 'self' data: https:; report-to csp.": "Content-Security-Policy-Report-Only: default-src 'self'; img-src 'self' data: https:; report-to csp.",
  "Content-Security-Policy, X-Content-Type-Options, Referrer-Policy, and Permissions-Policy.": "Content-Security-Policy, X-Content-Type-Options, Referrer-Policy e Permissions-Policy.",
  "Contraloría's sitemap sits on port ⟦1⟧.": "O sitemap da Contraloría fica na porta ⟦1⟧.",

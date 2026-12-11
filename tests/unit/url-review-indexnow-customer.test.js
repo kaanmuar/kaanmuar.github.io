@@ -6,6 +6,8 @@ const ORIGIN = 'https://shop.example.com';
 const KEY = 'abc123def456';
 const INDEXNOW = 'https://api.indexnow.org/indexnow';
 
+const publicOk = async () => '93.184.215.14';
+
 const reply = (body, status = 200, extras) =>
 	Object.assign(
 		{
@@ -41,16 +43,33 @@ test('filterIndexableUrls keeps 2xx non-noindex pages and skips 4xx and noindex'
 
 test('verifyIndexNowKey fetches the key file and matches the body', async () => {
 	const calls = [];
-	const fetchFn = async (url) => {
+	const fetchFn = async (url, init) => {
 		calls.push(url);
+		assert.equal(init && init.redirect, 'manual');
 		return reply(KEY, 200);
 	};
-	const good = await indexnow.verifyIndexNowKey(fetchFn, ORIGIN, KEY);
+	const opts = { assertPublic: publicOk };
+	const good = await indexnow.verifyIndexNowKey(fetchFn, ORIGIN, KEY, opts);
 	assert.equal(good.ok, true);
 	assert.equal(good.status, 200);
 	assert.equal(calls[0], ORIGIN + '/' + KEY + '.txt');
-	const bad = await indexnow.verifyIndexNowKey(fetchFn, ORIGIN, 'other');
+	const bad = await indexnow.verifyIndexNowKey(fetchFn, ORIGIN, 'other', opts);
 	assert.equal(bad.ok, false);
+});
+
+test('verifyIndexNowKey rejects a redirect hop to a link-local address', async () => {
+	const fetchFn = async (url, init) => {
+		assert.equal(init && init.redirect, 'manual');
+		if (String(url).includes(KEY + '.txt')) {
+			return reply('', 302, {
+				headers: { get: (name) => (String(name).toLowerCase() === 'location' ? 'http://169.254.169.254/latest' : null) },
+			});
+		}
+		return reply('', 200);
+	};
+	const out = await indexnow.verifyIndexNowKey(fetchFn, ORIGIN, KEY, { assertPublic: publicOk });
+	assert.equal(out.ok, false);
+	assert.match(String(out.error || ''), /private|public|address/i);
 });
 
 test('submitIndexNow posts host, key, keyLocation, and urlList', async () => {
@@ -94,7 +113,10 @@ test('runCustomerIndexNow verifies key, pings IndexNow, and records HTTP status'
 	const calls = [];
 	const fetchFn = async (url, init) => {
 		calls.push(url);
-		if (url.endsWith(KEY + '.txt')) return reply(KEY, 200);
+		if (url.endsWith(KEY + '.txt')) {
+			assert.equal(init && init.redirect, 'manual');
+			return reply(KEY, 200);
+		}
 		if (url === INDEXNOW) {
 			assert.equal(init.method, 'POST');
 			return reply('', 200);
@@ -106,6 +128,7 @@ test('runCustomerIndexNow verifies key, pings IndexNow, and records HTTP status'
 		fetch: fetchFn,
 		origin: ORIGIN,
 		key: KEY,
+		assertPublic: publicOk,
 		pages: [okPage('https://shop.example.com/'), { url: 'https://shop.example.com/x', status: 404 }],
 	});
 	assert.equal(out.ok, true);
@@ -123,6 +146,7 @@ test('runCustomerIndexNow stops when the key file does not verify', async () => 
 		fetch: async () => reply('wrong-key', 200),
 		origin: ORIGIN,
 		key: KEY,
+		assertPublic: publicOk,
 		pages: [okPage('https://shop.example.com/')],
 	});
 	assert.equal(out.reason, 'key-verification-failed');

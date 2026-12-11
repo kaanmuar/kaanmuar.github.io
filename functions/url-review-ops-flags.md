@@ -28,6 +28,40 @@ Rollback for either flag: delete the line, set `0`, or any non-truthy value (`en
 
 ---
 
+## `URL_REVIEW_FIX_DIFF_VERIFY`
+
+**Where read:** `url-review-fix-diff-verify-wire.js` (`ENV_KEY`, `wireEligible`).
+
+**Where wired:**
+
+- After enqueue: `url-review-fix-diff-wire.js` → `fixDiffVerify.afterEnqueue()` (pending packs).
+- After approve: `url-review-fix-diff-desk.js` → `fixDiffVerify.afterApprove()` (approved packs).
+
+**Preconditions (all required):**
+
+| Gate | Detail |
+|------|--------|
+| Opt-in | `URL_REVIEW_FIX_DIFF_VERIFY=1` or `hooks.fixDiffVerify.enabled` (env `0` wins over hooks) |
+| Run type | Full crawl enqueue path only — not `passive`, not `softPreview` |
+| Pack | At least one enqueued row, or a pack just approved on the desk |
+
+**Capture:** Re-fetches pack target URL(s) (same paths as desk IndexNow) into a minimal `capture_bundle` dom snapshot; writes `verifyLoop` on `url_review_fix_diff_packs`. Pending packs are capture-only.
+
+**IndexNow (when eligible, in addition to capture):**
+
+| Path | When | Also requires |
+|------|------|----------------|
+| Desk | Pack **approved** | `URL_REVIEW_INDEXNOW_DESK=1` + customer IndexNow key (approve body `key` / `indexNowKey`, hook `indexNowKey`, or `URL_REVIEW_INDEXNOW_VERIFY_KEY`) |
+| Content-gap | Enqueue or approve | `URL_REVIEW_INDEXNOW_CONTENT_GAP=1` + verified key (`url-review-indexnow-customer`) |
+
+**Safety:** Read-only fetch for capture; IndexNow reuses existing desk and content-gap guardrails (rate limit, dedupe, key file verify). Does not auto-approve packs or publish fixes.
+
+**Observability:** Server log on failure; optional `note` lines from `fixDiffVerify.logFor` when a caller passes `note`. When IndexNow runs, `verifyLoop.telemetry` on the pack row holds counters (`submitted`, `throttled`, `rejected`, `skipped_unchanged`) plus per-path status/latency buckets; matching product events (`fix_diff_verify_indexnow_*`) are appended to `site_events` (server-only, no host in labels). Disable with `hooks.fixDiffVerify.telemetry: false`. Jarvis health (`url-review-fix-diff-verify-triage.js`, #5100) rolls up scrubbed `rejected` / `throttled` / `backoff_exhausted` counts from those `site_events` and surfaces a briefing line when they cross `verifyIndexNowAlert` (default 3). Desk `verifyLoopView` shows a scrubbed telemetry one-liner on the pack.
+
+**Optional:** `URL_REVIEW_INDEXNOW_VERIFY_KEY=<hex>` — ops key for automated desk IndexNow after approve when the POST body omits a key.
+
+---
+
 ## `URL_REVIEW_INDEXNOW_CONTENT_GAP`
 
 **Where read:** `url-review-indexnow-content-gap.js`; wire in `url-review-indexnow-content-gap-wire.js`.
@@ -54,6 +88,24 @@ Rollback for either flag: delete the line, set `0`, or any non-truthy value (`en
 
 ---
 
+## `URL_REVIEW_RULESTATS_DEMOTE`
+
+**Where read:** `url-review-finding-feedback-prioritize.js` (`enabled`, `loadStatsMap`).
+
+**Where wired:** `url-review-core.js` loads cached rollup stats before `insights.analyze()` when `controls.firestore` is set (customer `runReviewWith` in `index.js`). `url-review-insights.js` applies a soft priority multiplier to actionable findings only.
+
+**Preconditions:**
+
+| Gate | Detail |
+|------|--------|
+| Opt-in | `URL_REVIEW_RULESTATS_DEMOTE=1` |
+| Data | Firestore `url_review_finding_feedback` (same rollup as desk #4900) |
+| Threshold | ≥3 votes per rule and `fprStub` ≥ 0.55 before demotion applies |
+
+**Safety:** Re-sorts actionable rows only; findings stay in the report. Priority floor is 35% of the computed score (`feedbackDemote` field when applied).
+
+---
+
 ## Enable on production `reviewUrl`
 
 1. In **`functions/.env`** (gitignored), set:
@@ -68,3 +120,51 @@ Rollback for either flag: delete the line, set `0`, or any non-truthy value (`en
    ```
 
 Recommended defaults in **`functions/.env.example`** are `1` for both when operator desk enqueue and owner-verified content-gap IndexNow should be on in prod.
+
+---
+
+## Capture bundle zip object storage (#5014 / #5022, ops #5038)
+
+When an oversized `capture_bundle.zip` would exceed inline base64 budget (`CAPTURE_ZIP_BASE64_MAX` in `url-review-capture-bundle.js`), `reviewBrowser` uploads via `saveCaptureBundleZip` in `url-review-capture-bundle-storage.js` and stores `captureBundleZipRef` on the browser result.
+
+| Item | Value |
+|------|--------|
+| Project | `carlosm-interactive-cv` |
+| Bucket | `carlosm-interactive-cv.firebasestorage.app` |
+| Prefix | `url-review-capture-bundles/{reportId}/{token}.zip` |
+| Function | `reviewBrowser` (Gen2, `europe-west1`) |
+| Service account | `review-browser@carlosm-interactive-cv.iam.gserviceaccount.com` |
+| API | Firebase Admin SDK `bucket().file().save()` — **not** client `storage.rules` |
+
+**Staging / pre-prod reviews** use the same `reviewBrowser` identity and prefix. Staging mode (`url-review-staging-gate.js`) does not change storage wiring; IndexNow and fix-diff flags stay off on staging per the flags above.
+
+### IAM (grant once)
+
+Before #5038, `review-browser@…` had **Secret Manager access on `BROWSER_KEY` only** — no bucket storage role, so oversized zip uploads returned `captureBundleZipSkipped.reason === 'upload_error'`. Apply the binding below once per bucket.
+
+```bash
+gcloud storage buckets add-iam-policy-binding gs://carlosm-interactive-cv.firebasestorage.app \
+  --project=carlosm-interactive-cv \
+  --member='serviceAccount:review-browser@carlosm-interactive-cv.iam.gserviceaccount.com' \
+  --role='roles/storage.objectCreator'
+```
+
+Narrower prefix conditions are optional; `objectCreator` on the default Firebase bucket matches how `comparison-pdfs/` uploads work via the `reviewUrl` App Engine default account (`roles/editor`).
+
+### Prove write access
+
+1. **E2E (preferred):** On staging, run a soft-go or desk path whose capture bundle exceeds the inline budget; confirm the saved review's browser payload has `captureBundleZipRef.url` and the URL downloads a valid zip.
+2. **IAM check:** `gcloud projects get-iam-policy carlosm-interactive-cv --flatten=bindings[].members --filter='bindings.members:review-browser@' --format='table(bindings.role)'` should list `roles/storage.objectCreator` on the bucket binding (bucket IAM may not appear in project policy).
+3. **Impersonation dry-run** (needs `roles/iam.serviceAccountTokenCreator` on the operator account):
+
+   ```bash
+   printf probe | gcloud storage cp - \
+     gs://carlosm-interactive-cv.firebasestorage.app/url-review-capture-bundles/_ops-dry-run/probe.txt \
+     --impersonate-service-account=review-browser@carlosm-interactive-cv.iam.gserviceaccount.com
+   gcloud storage rm gs://carlosm-interactive-cv.firebasestorage.app/url-review-capture-bundles/_ops-dry-run/probe.txt \
+     --impersonate-service-account=review-browser@carlosm-interactive-cv.iam.gserviceaccount.com
+   ```
+
+### Lifecycle (optional backlog)
+
+Bucket lifecycle today deletes `comparison-pdfs/` after 1 day. `url-review-capture-bundles/` has no lifecycle rule yet; add one when retention policy is decided (staging retains review rows 72h — align object TTL separately if needed).

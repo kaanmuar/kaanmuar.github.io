@@ -10,8 +10,8 @@
  *   node scripts/repo-clone-scout.js --date 2026-12-08
  *
  * Reports land under scripts/repo-clone-scout/reports/<date>.md (gitignored
- * except when a human commits one). Scout-learn uses the `tool` scout channel
- * with a `clones` stats slice so Jarvis Learn stays live without a new scout id.
+ * except when a human commits one). Scout-learn uses the `repo-clones` channel
+ * (#4988) — never the `tool` arsenal scout.
  */
 'use strict';
 
@@ -249,7 +249,7 @@ async function learn(stats) {
 	try {
 		const Learn = require('../functions/scout-learn');
 		const learned = Learn.learnFile(
-			'tool',
+			'repo-clones',
 			{
 				clones: stats.ranked,
 				forkCount: stats.forks.length,
@@ -259,7 +259,7 @@ async function learn(stats) {
 			},
 			Date.now()
 		);
-		await Learn.syncFile('tool').catch(() => null);
+		await Learn.syncFile('repo-clones').catch(() => null);
 		return learned;
 	} catch (_) {
 		return null;

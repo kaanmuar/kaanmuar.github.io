@@ -110,4 +110,36 @@ test('findings skips media-wide when the phone pass already overflowed', () => {
 test('English strings exist for new media finding keys', () => {
 	assert.ok(EN['media-alt-link.title_other']);
 	assert.ok(EN['media-wide.evidence']);
+	assert.ok(EN['media-bundle.shots']);
+});
+
+test('findings appends viewport shot labels when capture bundle media lane is ready', () => {
+	const captureBundle = {
+		ok: true,
+		lanes: { media: { ready: true, parts: ['dom', 'screenshots'], missing: [] } },
+		counts: { screenshots: 2 },
+	};
+	const { rows } = runFindings({
+		imgNoSize: 0,
+		images: [],
+		captureBundle,
+		mobile: { width: 390, overflow: 0 },
+		html: { altLink: { count: 0, samples: [] }, wide: { count: 1, samples: ['img[hero.jpg] width=900'] } },
+	});
+	const row = rows.find((r) => r[3] === 'media-wide');
+	assert.ok(row);
+	assert.match(english(row[5]), /desktop 640×400/);
+	assert.match(english(row[5]), /mobile 390×844/);
+});
+
+test('findings leaves media-wide evidence unchanged without capture bundle', () => {
+	const { rows } = runFindings({
+		imgNoSize: 0,
+		images: [],
+		mobile: { width: 390, overflow: 0 },
+		html: { altLink: { count: 0, samples: [] }, wide: { count: 1, samples: ['img[hero.jpg] width=900'] } },
+	});
+	const row = rows.find((r) => r[3] === 'media-wide');
+	assert.ok(row);
+	assert.doesNotMatch(english(row[5]), /capture bundle/i);
 });

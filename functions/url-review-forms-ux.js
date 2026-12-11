@@ -13,7 +13,8 @@
    crawled (no multi-step flows); a full WCAG audit is out of scope.
    The scan is by hand with indexOf and bounded stacks, so a hostile page cannot make it slow (linear in the HTML). */
 
-const { say, some } = require('./url-review-findings-en');
+const { say, some, english } = require('./url-review-findings-en');
+const captureLane = require('./url-review-capture-lane-extract');
 
 const SCAN_LIMIT = 400000;
 const MAX_TAGS = 20000;
@@ -354,14 +355,31 @@ function analyze(html) {
 
 function findings(report, add, opts) {
 	if (!report) return null;
-	const skipLabels = !!(opts && opts.skipLabels);
+	const options = opts || {};
+	const skipLabels = !!options.skipLabels;
 	const raised = [];
+	let bundleNote = captureLane.evidenceSuffix(options.captureBundle, 'forms');
+	const withBundle = (text) => {
+		if (!bundleNote) return text;
+		const suffix = bundleNote;
+		bundleNote = '';
+		return english(text) + suffix;
+	};
 	const risk = (key, severity, vars, count) => {
 		raised.push(key);
-		add('Accessibility', 'risk', severity, key, say(key + '.title'), say(key + '.evidence', vars), say(key + '.fix'), {
-			effort: 'minutes',
-			count,
-		});
+		add(
+			'Accessibility',
+			'risk',
+			severity,
+			key,
+			say(key + '.title'),
+			withBundle(say(key + '.evidence', vars)),
+			say(key + '.fix'),
+			{
+				effort: 'minutes',
+				count,
+			}
+		);
 	};
 
 	const l = report.label;

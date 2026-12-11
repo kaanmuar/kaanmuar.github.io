@@ -161,7 +161,10 @@ test.describe('the STAGING / PRE-PROD mark', () => {
 	test('is painted on the report page', () => {
 		const source = fs.readFileSync(path.join(__dirname, '../../js/qa-review.js'), 'utf8');
 		assert.match(source, /function paintStagingMark\(report\)/);
-		assert.match(source, /paintStagingMark\(report\);\n\t\tpaintVisuals\(report, paid\);/);
+		assert.match(
+			source,
+			/paintStagingMark\(report\);\n\t\tpaintStagingParity\(report\);\n\t\tpaintVisuals\(report, paid\);/
+		);
 		assert.ok(source.includes("'STAGING / PRE-PROD · ' + origin"));
 	});
 });

@@ -2,7 +2,11 @@
 
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
 const seo = require('../../functions/url-review-seo');
+
+const HREFLANG_GOLDEN = path.join(__dirname, 'fixtures/seo-hreflang');
 
 function collect(pages, opts) {
 	const findings = [];
@@ -17,6 +21,25 @@ function page(path, fields) {
 	const inspect = Object.assign({ title: '', description: '', seo: {} }, fields || {});
 	return { path, url: 'https://acme.test' + path, inspect };
 }
+
+test('metaFindings appends capture bundle DOM note when the SEO lane is ready', () => {
+	const findings = collect(
+		[page('/', { title: '', description: 'Welcome.', seo: { canonicalAbs: 'https://acme.test/' } })],
+		{
+			captureBundle: {
+				ok: true,
+				lanes: { seo: { ready: true, parts: ['dom'], missing: [] } },
+				counts: { domHtmlChars: 1200 },
+			},
+		}
+	);
+	const row = findings.find((f) => f.key === 'seo-title-missing' && f.verdict === 'fail');
+	assert.ok(row);
+	const { english } = require('../../functions/url-review-findings-en');
+	const evidence = english(row.evidence);
+	assert.match(evidence, /capture bundle/i);
+	assert.match(evidence, /1200/);
+});
 
 test('metaFindings flags missing titles and descriptions', () => {
 	const findings = collect([
@@ -556,3 +579,39 @@ test('hreflang: title count carries the issue total and the evidence lists the f
 	assert.equal(finding.evidence.vars.list.items.length, 3);
 	assert.equal(finding.evidence.vars.list.more, issues.length - 3);
 });
+
+function pagesFromHreflangGolden(spec) {
+	return (spec.pages || []).map((row) => {
+		const alts = (row.hreflang || []).map((item) => alt(item.lang, item.path));
+		return hpage(row.path, alts, row.extra || {});
+	});
+}
+
+function loadHreflangGoldenCases() {
+	return fs
+		.readdirSync(HREFLANG_GOLDEN)
+		.filter((name) => name.endsWith('.json'))
+		.sort()
+		.map((name) => {
+			const row = JSON.parse(fs.readFileSync(path.join(HREFLANG_GOLDEN, name), 'utf8'));
+			return { file: name, ...row };
+		});
+}
+
+for (const fx of loadHreflangGoldenCases()) {
+	test(`golden seo-hreflang fixture: ${fx.id} (#4974)`, () => {
+		const pages = pagesFromHreflangGolden(fx);
+		const { finding, issues } = hreflangRun(pages, fx.opts);
+		assert.ok(finding, 'seo-hreflang finding');
+		assert.equal(finding.verdict, fx.finding.verdict);
+		assert.equal(finding.severity, fx.finding.severity);
+		assert.equal(finding.key, fx.finding.key);
+		assert.equal(issues.length, fx.finding.issueCount);
+		if (fx.issues) {
+			assert.deepEqual(
+				issues.map((row) => ({ id: row.id, vars: row.vars })),
+				fx.issues
+			);
+		}
+	});
+}

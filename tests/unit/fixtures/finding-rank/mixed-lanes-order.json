@@ -1,0 +1,57 @@
+{
+  "id": "mixed-lanes-order",
+  "context": {
+    "pageByPath": {
+      "/": { "isStart": true, "inSitemap": true, "depth": 0 },
+      "/old": { "depth": 3, "inSitemap": false },
+      "/shop": { "depth": 1, "inSitemap": true }
+    }
+  },
+  "findings": [
+    {
+      "key": "seo-title-missing",
+      "area": "SEO",
+      "verdict": "fail",
+      "severity": "low",
+      "path": "/old",
+      "count": 1
+    },
+    {
+      "key": "geo-llms",
+      "area": "GEO",
+      "verdict": "fail",
+      "severity": "high",
+      "path": "/",
+      "count": 2
+    },
+    {
+      "key": "csp-missing",
+      "area": "Security",
+      "verdict": "fail",
+      "severity": "critical",
+      "path": "/"
+    },
+    {
+      "key": "an-origins",
+      "area": "Analytics",
+      "verdict": "risk",
+      "severity": "medium",
+      "path": "/",
+      "count": 1
+    },
+    {
+      "key": "perf-lcp",
+      "area": "Performance",
+      "verdict": "fail",
+      "severity": "critical",
+      "path": "/shop",
+      "count": 3
+    }
+  ],
+  "ranked": [
+    { "rank": 1, "key": "geo-llms", "gateBand": "gate", "impactScore": 36.6, "pageValue": 1.83 },
+    { "rank": 2, "key": "perf-lcp", "gateBand": "critical", "impactScore": 20.8, "pageValue": 1.19 },
+    { "rank": 3, "key": "an-origins", "gateBand": "warn", "impactScore": 6.7, "pageValue": 1.72 },
+    { "rank": 4, "key": "seo-title-missing", "gateBand": "warn", "impactScore": 3.1, "pageValue": 0.77 }
+  ]
+}

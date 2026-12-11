@@ -430,20 +430,57 @@
 		if (event.key === 'Escape') dismissGate();
 	});
 
+	function fwSummaryText(names) {
+		const list = names || selectedFrameworks();
+		if (!list.length)
+			return window.QAReviewReportCopy ? QAReviewReportCopy.word('fieldError', 'frameworksNeeded') : 'Choose frameworks';
+		return list.slice(0, 3).join(', ') + (list.length > 3 ? ' +' + (list.length - 3) : '');
+	}
+
+	function paintFwToggle() {
+		const text = document.getElementById('fw-dd-text');
+		if (text) text.textContent = fwSummaryText();
+		FRAMEWORK_GROUPS.forEach((group, index) => {
+			const master = document.getElementById('fw-section-' + index);
+			if (!master) return;
+			const boxes = [...document.querySelectorAll('#fw-picker input[name="fw"][data-group="' + index + '"]')];
+			const on = boxes.filter((box) => box.checked).length;
+			master.checked = on === boxes.length && boxes.length > 0;
+			master.indeterminate = on > 0 && on < boxes.length;
+		});
+	}
+
+	function setFwPanel(open) {
+		const toggle = document.getElementById('fw-dd-toggle');
+		const panel = document.getElementById('fw-dd-panel');
+		if (!toggle || !panel) return;
+		panel.hidden = !open;
+		toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+		document.getElementById('fw-picker').classList.toggle('is-open', !!open);
+	}
+
 	function paintFrameworks() {
 		const box = document.getElementById('fw-picker');
-		box.innerHTML = FRAMEWORK_GROUPS.map(
-			(group) =>
+		box.classList.remove('fws');
+		box.classList.add('fw-dd');
+		const groupsHtml = FRAMEWORK_GROUPS.map(
+			(group, index) =>
 				'<div class="fw-group" role="group" aria-label="' +
 				group[0] +
-				'"><span class="fw-group-name">' +
+				'"><label class="fw-group-name fw-section"><input type="checkbox" class="fw-section-toggle" id="fw-section-' +
+				index +
+				'" data-group="' +
+				index +
+				'" disabled> <span>' +
 				group[0] +
-				'</span>' +
+				'</span></label><div class="fw-line">' +
 				group[1]
 					.map(
 						(name) =>
 							'<label><input type="checkbox" name="fw" value="' +
 							name +
+							'" data-group="' +
+							index +
 							'"' +
 							(DEFAULT_FRAMEWORKS.includes(name) ? ' checked' : '') +
 							' disabled>' +
@@ -453,8 +490,45 @@
 							'</span></label>'
 					)
 					.join('') +
-				'</div>'
+				'</div></div>'
 		).join('');
+		box.innerHTML =
+			'<button type="button" class="fw-dd-toggle brand-select" id="fw-dd-toggle" aria-expanded="false" aria-controls="fw-dd-panel" disabled>' +
+			'<span class="fw-dd-text" id="fw-dd-text"></span></button>' +
+			'<div class="fw-dd-panel fws" id="fw-dd-panel" hidden role="group" aria-label="Proposed cases for">' +
+			groupsHtml +
+			'</div>';
+		paintFwToggle();
+		if (!box.dataset.bound) {
+			box.dataset.bound = '1';
+			box.addEventListener('click', (event) => {
+				const toggle = event.target.closest('#fw-dd-toggle');
+				if (!toggle) return;
+				event.preventDefault();
+				if (toggle.disabled) return;
+				setFwPanel(toggle.getAttribute('aria-expanded') !== 'true');
+			});
+			box.addEventListener('change', (event) => {
+				const target = event.target;
+				if (!target) return;
+				if (target.classList.contains('fw-section-toggle')) {
+					const index = target.getAttribute('data-group');
+					document.querySelectorAll('#fw-picker input[name="fw"][data-group="' + index + '"]').forEach((input) => {
+						input.checked = target.checked;
+					});
+					clearBundleIfMismatch();
+				}
+				if (target.name === 'fw' || target.classList.contains('fw-section-toggle')) paintFwToggle();
+			});
+			document.addEventListener('click', (event) => {
+				if (!box.classList.contains('is-open')) return;
+				if (box.contains(event.target)) return;
+				setFwPanel(false);
+			});
+			document.addEventListener('keydown', (event) => {
+				if (event.key === 'Escape' && box.classList.contains('is-open')) setFwPanel(false);
+			});
+		}
 		const bundles = document.getElementById('full-stack-picker');
 		if (!bundles || bundles.dataset.bound) return;
 		bundles.dataset.bound = '1';
@@ -480,6 +554,7 @@
 			btn.classList.toggle('btn-primary', btn.getAttribute('data-bundle') === bundle.id);
 			btn.classList.toggle('btn-ghost', btn.getAttribute('data-bundle') !== bundle.id);
 		});
+		paintFwToggle();
 		if (window.SiteAnalytics) SiteAnalytics.trackEvent('qa_review_bundle', 'URL Review', bundle.id);
 	}
 
@@ -603,6 +678,14 @@
 			'<p class="scope-note muted" id="staging-cyber-muted">' +
 			esc(copy.t('stagingCyberNote')) +
 			'</p>' +
+			'<label for="staging-baseline-url">' +
+			esc(copy.t('stagingBaselineLabel')) +
+			'</label>' +
+			'<input id="staging-baseline-url" name="baselineUrl" type="url" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://www.example.com/…" disabled>' +
+			'<p class="scope-note muted">' +
+			esc(copy.t('stagingBaselineNote')) +
+			'</p>' +
+			'<p class="field-error" id="baselineUrl-error" data-field="baselineUrl"></p>' +
 			'<p class="field-error" id="stagingAttest-error" data-field="stagingAttest"></p>' +
 			'<p class="field-error" id="stagingAuth-error" data-field="stagingAuth"></p>' +
 			'</div>';
@@ -720,18 +803,30 @@
 		const copy = window.QAReviewReportCopy;
 		const box = document.getElementById('reasons');
 		const legend = box.querySelector('legend');
-		box.innerHTML = '';
-		box.appendChild(legend);
+		const select = document.createElement('select');
+		select.id = 'reason-code';
+		select.name = 'reasonCode';
+		select.classList.add('scope-select', 'brand-select');
+		select.disabled = true;
+		select.setAttribute('aria-label', legend ? legend.textContent : copy.word('fieldError', 'reasonPick'));
+		const blank = document.createElement('option');
+		blank.value = '';
+		blank.textContent = copy.word('fieldError', 'reasonPick');
+		select.appendChild(blank);
 		REASONS.forEach((id) => {
-			const label = document.createElement('label');
-			label.innerHTML = '<input type="radio" name="reasonCode" value="' + id + '" disabled> ';
-			label.appendChild(document.createTextNode(copy.word('reason', id)));
+			const option = document.createElement('option');
+			option.value = id;
+			option.textContent = copy.word('reason', id);
 			if (!copy.english) {
-				label.lang = copy.lang;
-				label.setAttribute('translate', 'no');
+				option.lang = copy.lang;
+				option.setAttribute('translate', 'no');
 			}
-			box.appendChild(label);
+			select.appendChild(option);
 		});
+		box.innerHTML = '';
+		if (legend) box.appendChild(legend);
+		box.appendChild(select);
+		box.classList.add('reasons-select');
 	}
 
 	paintFrameworks();
@@ -846,6 +941,7 @@
 		paintNeeds(missing);
 		const meta = reviewForm.querySelector('#req-cases .rg-meta');
 		if (meta) meta.textContent = names.slice(0, 3).join(', ') + (names.length > 3 ? ' +' + (names.length - 3) : '');
+		paintFwToggle();
 		const scopeMeta = reviewForm.querySelector('#req-scope .rg-meta');
 		if (scopeMeta) scopeMeta.textContent = scopeSummary();
 	}
@@ -1271,8 +1367,22 @@
 	}
 
 	function reasonCode() {
-		const picked = reviewForm.querySelector('input[name="reasonCode"]:checked');
+		const picked = reviewForm.querySelector('select[name="reasonCode"], input[name="reasonCode"]:checked');
 		return picked ? picked.value : '';
+	}
+
+	function setReasonCode(code) {
+		const select = reviewForm.querySelector('select[name="reasonCode"]');
+		if (select) {
+			select.value = code || '';
+			select.dispatchEvent(new Event('change', { bubbles: true }));
+			return;
+		}
+		const radio = reviewForm.querySelector('input[name="reasonCode"][value="' + code + '"]');
+		if (radio) {
+			radio.checked = true;
+			radio.dispatchEvent(new Event('change', { bubbles: true }));
+		}
 	}
 
 	function setStatus(text, bad) {
@@ -1290,6 +1400,7 @@
 				releaseLabel: 'release-label',
 				stagingAttest: 'staging-attest',
 				stagingAuth: 'staging-auth',
+				baselineUrl: 'staging-baseline-url',
 			}[name] || name
 		);
 	}
@@ -1308,7 +1419,11 @@
 			const field = document.getElementById('redesign-url-field');
 			if (field) field.classList.remove('invalid');
 		}
-		if (name === 'reason') document.getElementById('reasons').classList.remove('invalid');
+		if (name === 'reason') {
+			document.getElementById('reasons').classList.remove('invalid');
+			const reasonSelect = document.getElementById('reason-code');
+			if (reasonSelect) reasonSelect.classList.remove('invalid');
+		}
 		if (name === 'frameworks') document.getElementById('fw-picker').classList.remove('invalid');
 		if (name === 'stagingAttest' || name === 'stagingAuth') {
 			const panel = document.getElementById('staging-panel');
@@ -1330,6 +1445,7 @@
 			'releaseLabel',
 			'stagingAttest',
 			'stagingAuth',
+			'baselineUrl',
 		].forEach(clearField);
 		(errors || []).forEach((item) => {
 			const error = document.getElementById(item.field + '-error');
@@ -1346,9 +1462,13 @@
 				const field = document.getElementById('redesign-url-field');
 				if (field) field.classList.add('invalid');
 			}
-			if (item.field === 'reason') document.getElementById('reasons').classList.add('invalid');
+			if (item.field === 'reason') {
+				document.getElementById('reasons').classList.add('invalid');
+				const reasonSelect = document.getElementById('reason-code');
+				if (reasonSelect) reasonSelect.classList.add('invalid');
+			}
 			if (item.field === 'frameworks') document.getElementById('fw-picker').classList.add('invalid');
-			if (item.field === 'stagingAttest' || item.field === 'stagingAuth') {
+			if (item.field === 'stagingAttest' || item.field === 'stagingAuth' || item.field === 'baselineUrl') {
 				const panel = document.getElementById('staging-panel');
 				if (panel) panel.classList.add('invalid');
 			}
@@ -1733,6 +1853,43 @@
 			modal.insertBefore(mark, toolbar ? toolbar.nextSibling : modal.firstChild);
 		}
 		mark.textContent = 'STAGING / PRE-PROD · ' + origin;
+	}
+
+	function paintStagingParity(report) {
+		const modal = dash && dash.querySelector('.dash-modal');
+		if (!modal) return;
+		let box = modal.querySelector('.staging-parity');
+		const parity = report && report.stagingParity;
+		if (!parity || !parity.baselineUrl) {
+			if (box) box.remove();
+			return;
+		}
+		if (!box) {
+			box = document.createElement('section');
+			box.className = 'staging-parity';
+			box.setAttribute('role', 'note');
+			box.style.cssText = 'margin:0 0 14px;padding:10px 12px;border:1px solid #5c5c5c;border-radius:8px;font-size:.92rem';
+			const mark = modal.querySelector('.staging-mark');
+			modal.insertBefore(box, mark ? mark.nextSibling : modal.querySelector('.report-toolbar'));
+		}
+		const rows = parity.regressions || [];
+		const title = rc.t(parity.ok ? 'stagingParityOk' : 'stagingParityDiff', { baseline: parity.baselineUrl });
+		const list =
+			rows.length === 0
+				? '<p class="muted">' + esc(rc.t('stagingParityNone')) + '</p>'
+				: '<ul>' +
+					rows
+						.map(
+							(item) =>
+								'<li><strong>' +
+								esc(item.kind) +
+								'</strong> ' +
+								esc(item.detail) +
+								'</li>'
+						)
+						.join('') +
+					'</ul>';
+		box.innerHTML = '<h3 style="margin:0 0 6px;font-size:.95rem">' + esc(title) + '</h3>' + list;
 	}
 
 	function paintAlarm(report, open) {
@@ -6666,18 +6823,71 @@
 		}
 	}
 
-	// Scope note for the active probes (#4823): passive checks need no proof; CORS, open-redirect and AI chatbot probes need
-	// ownership. Shown only when one of those findings exists or the run was gated or proven. Never a pentest/protection claim.
+	// Scope note for the active probes (#4823, #4820): passive checks need no proof; CORS, open-redirect and AI chatbot probes
+	// need ownership. Shown when one of those findings exists, the run was gated or proven, or proof metadata is on the report.
+	// Never a pentest/protection claim.
 	const ACTIVE_PROBE_KEY = /^(sec-cors|sec-open-redirect|talk-ai-)/;
 
 	function probeScopeState(report) {
 		if (!report || report.softPreview || report.preview) return null;
 		const findings = report.insights && Array.isArray(report.insights.findings) ? report.insights.findings : [];
-		const hasFindings = findings.some((row) => row && ACTIVE_PROBE_KEY.test(String(row.key || '')));
+		const hasActiveFindings = findings.some((row) => row && ACTIVE_PROBE_KEY.test(String(row.key || '')));
 		const proof = report.ownerProof && report.ownerProof.kind ? report.ownerProof : null;
 		const gated = !!(report.chatTalk && report.chatTalk.status === 'needs-proof');
-		if (!hasFindings && !proof && !gated) return null;
-		return { proof: proof, gated: gated && !proof };
+		if (!hasActiveFindings && !proof && !gated) return null;
+		return { proof: proof, gated: gated && !proof, hasActiveFindings: hasActiveFindings };
+	}
+
+	function probeScopeProofWhen(proof, report) {
+		if (!proof) return '';
+		const raw = proof.at || (proof.checked && report && report.fetchedAt ? report.fetchedAt : '');
+		if (!raw) return '';
+		const when = new Date(raw);
+		if (isNaN(when)) return '';
+		const stamp = when.toLocaleString(rc.lang, {
+			timeZone: 'UTC',
+			day: 'numeric',
+			month: 'short',
+			year: 'numeric',
+			hour: '2-digit',
+			minute: '2-digit',
+		});
+		let status = '';
+		if (proof.kind === 'site') {
+			status = proof.checked
+				? rc.t('probeScopeProofLive', {
+						how: rc.t(proof.how === 'meta' ? 'probeScopeHowMeta' : 'probeScopeHowDns'),
+					})
+				: rc.t('probeScopeProofOnFile');
+		} else if (proof.kind === 'own') status = rc.t('probeScopeProofOwn');
+		else if (proof.kind === 'credentials') status = rc.t('probeScopeProofCredentials');
+		return status ? rc.t('probeScopeProofWhen', { status: status, when: stamp }) : '';
+	}
+
+	function probeScopeChips(state) {
+		const chips = ['<span class="vchip v-pass">' + esc(rc.t('probeScopeChipPassive')) + '</span>'];
+		if (state.proof && state.proof.kind === 'site') {
+			chips.push(
+				'<span class="vchip ' +
+					(state.hasActiveFindings ? 'v-pass' : 'v-person') +
+					'">' +
+					esc(rc.t(state.hasActiveFindings ? 'probeScopeChipActiveRan' : 'probeScopeChipActiveAllowed')) +
+					'</span>'
+			);
+		} else if (state.proof) {
+			chips.push('<span class="vchip v-risk">' + esc(rc.t('probeScopeChipActivePartial')) + '</span>');
+		} else if (state.gated) {
+			chips.push('<span class="vchip s-medium">' + esc(rc.t('probeScopeChipActiveSkipped')) + '</span>');
+		} else if (state.hasActiveFindings) {
+			chips.push('<span class="vchip v-pass">' + esc(rc.t('probeScopeChipActiveRan')) + '</span>');
+		}
+		return (
+			'<div class="verdict-chips probe-scope-chips" aria-label="' +
+			esc(rc.t('probeScopeAria')) +
+			'">' +
+			chips.join('') +
+			'</div>'
+		);
 	}
 
 	function paintProbeScope(report) {
@@ -6690,9 +6900,9 @@
 			return;
 		}
 		if (!box) {
-			box = document.createElement('p');
+			box = document.createElement('section');
 			box.id = 'probe-scope';
-			box.className = 'meta-line probe-scope';
+			box.className = 'probe-scope';
 			anchor.insertAdjacentElement('afterend', box);
 		}
 		let status = '';
@@ -6706,7 +6916,13 @@
 							how: rc.t(state.proof.kind === 'own' ? 'probeScopeHowOwn' : 'probeScopeHowCredentials'),
 						});
 		} else if (state.gated) status = rc.t('probeScopeNone');
-		box.textContent = rc.t('probeScopeNote') + (status ? ' ' + status : '');
+		const whenLine = probeScopeProofWhen(state.proof, report);
+		box.innerHTML =
+			probeScopeChips(state) +
+			'<p class="meta-line">' +
+			esc(rc.t('probeScopeNote') + (status ? ' ' + status : '')) +
+			'</p>' +
+			(whenLine ? '<p class="meta-line probe-scope-when">' + esc(whenLine) + '</p>' : '');
 	}
 
 	function paintTargeted(report, paid, payload) {
@@ -8135,6 +8351,7 @@
 		const state = report.status === 'stopped' ? 'Stopped' : 'Complete';
 		const paid = !!payload.paid || !!payload.shared;
 		paintStagingMark(report);
+		paintStagingParity(report);
 		paintVisuals(report, paid);
 		paintInsights(report, paid, fixed);
 		if (window.QAReviewPrediction) {
@@ -8329,6 +8546,7 @@
 		protectNames(dash);
 		paintIndex();
 		if (window.QAReviewShare) QAReviewShare.onRender(payload);
+		if (window.QAReviewAgencyBrief) QAReviewAgencyBrief.onRender(payload);
 	}
 
 	// Post-report CSAT on the live dashboard for the signed-in asker (#3556).
@@ -8963,13 +9181,7 @@
 		if (name && !name.value.trim()) name.value = who.name || who.email || '';
 		const email = document.getElementById('email');
 		if (email && !email.value.trim()) email.value = who.email || '';
-		if (!reasonCode()) {
-			const teaching = reviewForm.querySelector('input[name="reasonCode"][value="teaching"]');
-			if (teaching) {
-				teaching.checked = true;
-				teaching.dispatchEvent(new Event('change', { bubbles: true }));
-			}
-		}
+		if (!reasonCode()) setReasonCode('teaching');
 		if (!selectedFrameworks().length) {
 			const playwright = reviewForm.querySelector('input[name="fw"][value="Playwright"]');
 			if (playwright) playwright.checked = true;
@@ -11403,6 +11615,7 @@
 			},
 		];
 		const source = wireItems.length ? wireItems : waiting;
+		wire.classList.toggle('wire-empty', !wireItems.length);
 		const key = source.map((item) => item.href + '|' + item.title).join('\n') + '@' + wire.clientWidth;
 		if (key === wireKey) return;
 		wireKey = key;

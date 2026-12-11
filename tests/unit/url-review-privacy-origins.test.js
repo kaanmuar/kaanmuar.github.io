@@ -1,9 +1,13 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
 
 const origins = require('../../functions/url-review-privacy-origins');
+const { english, say } = require('../../functions/url-review-findings-en');
 
 const SITE = 'shop.example';
+const GOLDEN = path.join(__dirname, 'fixtures/privacy-origins');
 
 test('no browser pass gives an empty watch', () => {
 	assert.deepEqual(origins.summarizeOrigins(null, SITE), { count: 0, sites: 0, capped: false, hosts: [] });
@@ -109,6 +113,29 @@ test('third-party frame storage is counted per host', () => {
 	assert.equal(out.hosts[0].storage, 2);
 });
 
+test('findings appends capture bundle privacy note when the lane is ready', () => {
+	const many = [];
+	for (let i = 0; i < origins.ORIGINS_RISK_AT; i += 1) {
+		many.push({ host: 't' + i + '.example', scripts: 1, frames: 0, cookies: 0 });
+	}
+	let evidence = '';
+	origins.findings(
+		{ count: many.length, sites: many.length, hosts: many },
+		(layer, verdict, severity, key, title, ev) => {
+			if (key === 'an-origins') evidence = ev;
+		},
+		{
+			captureBundle: {
+				ok: true,
+				lanes: { privacy: { ready: true, parts: ['har', 'storage'], missing: [] } },
+				counts: { harEntries: 12, cookies: 3 },
+			},
+		}
+	);
+	assert.match(english(evidence), /HAR entries/);
+	assert.match(english(evidence), /12/);
+});
+
 test('findings: few hosts pass; many hosts and multi cookie hosts risk (#4932)', () => {
 	const rows = [];
 	origins.findings(
@@ -159,3 +186,63 @@ test('findings: empty origins emit nothing', () => {
 	origins.findings(null, (...args) => rows.push(args));
 	assert.deepEqual(rows, []);
 });
+
+function loadGoldenCases() {
+	return fs
+		.readdirSync(GOLDEN)
+		.filter((name) => name.endsWith('.json'))
+		.sort()
+		.map((name) => {
+			const row = JSON.parse(fs.readFileSync(path.join(GOLDEN, name), 'utf8'));
+			return { file: name, ...row };
+		});
+}
+
+function collectGoldenFindings(summary, opts) {
+	const rows = [];
+	const out = origins.findings(summary, (area, verdict, severity, key, title, evidence, fix, meta) => {
+		rows.push({
+			area,
+			verdict,
+			severity,
+			key,
+			title: english(title),
+			evidence: english(evidence),
+			fix: fix ? english(fix) : '',
+			meta,
+		});
+	}, opts);
+	return { rows, keys: out.keys };
+}
+
+for (const fx of loadGoldenCases()) {
+	test(`golden privacy-origins fixture: ${fx.id} (#4974)`, () => {
+		const summary = origins.summarizeOrigins(fx.browser, fx.site);
+		assert.equal(summary.count, fx.summary.count, 'count');
+		assert.equal(summary.sites, fx.summary.sites, 'sites');
+		assert.equal(summary.capped, fx.summary.capped, 'capped');
+		if (fx.summary.hosts) {
+			assert.deepEqual(summary.hosts, fx.summary.hosts);
+		}
+		if (typeof fx.summary.hostCount === 'number') {
+			assert.equal(summary.hosts.length, fx.summary.hostCount);
+		}
+
+		const opts =
+			fx.opts && fx.opts.bannerPhrase
+				? { banner: say(fx.opts.bannerPhrase, fx.opts.bannerVars || {}) }
+				: fx.opts;
+		const { rows, keys } = collectGoldenFindings(summary, opts);
+		const expectKeys = (fx.findings || []).map((row) => row.key);
+		assert.deepEqual(keys, expectKeys);
+		assert.deepEqual(
+			rows.map((row) => ({
+				area: row.area,
+				key: row.key,
+				verdict: row.verdict,
+				severity: row.severity,
+			})),
+			fx.findings || []
+		);
+	});
+}

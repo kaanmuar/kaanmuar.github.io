@@ -245,6 +245,17 @@ test.describe('stored proofs', () => {
 		assert.notEqual(proofs.docId('operator', ANA, 'shop.example.com'), proofs.docId('site', ANA, 'shop.example.com'));
 	});
 
+	test('rowFor returns the newest unexpired row for the proof kind', () => {
+		const older = proofs.operatorRecord(
+			{ email: ANA, host: 'shop.example.com', by: 'kaanmuar@gmail.com' },
+			now - 30 * DAY
+		);
+		const newer = proofs.operatorRecord({ email: ANA, host: 'shop.example.com', by: 'kaanmuar@gmail.com' }, now);
+		assert.equal(proofs.rowFor([older, newer], ANA, 'shop.example.com', 'credentials', now + DAY).at, newer.at);
+		assert.equal(proofs.rowFor([site], ANA, 'shop.example.com', 'site', now + DAY).how, 'meta');
+		assert.equal(proofs.rowFor([operator], ANA, 'shop.example.com', 'site', now + DAY), null);
+	});
+
 	test('count only for the same account and host, until they expire', () => {
 		assert.equal(proofs.validFor([operator], ANA, 'shop.example.com', now + DAY), 'credentials');
 		assert.equal(proofs.validFor([site], ANA, 'www.shop.example.com', now + DAY), 'site');
@@ -304,7 +315,10 @@ test.describe('the review', () => {
 		assert.equal(run.chatJobs.length, 1);
 		assert.equal(run.chatJobs[0].proof, 'credentials');
 		assert.equal(run.report.chatTalk.proof, 'credentials');
-		assert.deepEqual(run.report.ownerProof, { kind: 'credentials', how: '', host: 'shop.example.com', checked: false });
+		assert.equal(run.report.ownerProof.kind, 'credentials');
+		assert.equal(run.report.ownerProof.checked, false);
+		assert.equal(run.report.ownerProof.host, 'shop.example.com');
+		assert.equal(run.report.ownerProof.at, operator.at);
 	});
 
 	test('an expired operator record, or the dropdown alone, sends none', async () => {
@@ -327,7 +341,10 @@ test.describe('the review', () => {
 		const byDns = await review(siteAsker(), { txt: { 'example.com': [['qa-lab-verify=' + mine]] } });
 		assert.equal(byDns.chatJobs.length, 1);
 		assert.equal(byDns.chatJobs[0].proof, 'site');
-		assert.deepEqual(byDns.report.ownerProof, { kind: 'site', how: 'dns', host: 'shop.example.com', checked: true });
+		assert.equal(byDns.report.ownerProof.kind, 'site');
+		assert.equal(byDns.report.ownerProof.how, 'dns');
+		assert.equal(byDns.report.ownerProof.checked, true);
+		assert.ok(byDns.report.ownerProof.at);
 
 		const byMeta = await review(siteAsker(), {
 			routes: Object.assign({}, ROUTES, { [SHOP]: { status: 200, headers: HEADERS, body: page(tag(mine)) } }),
@@ -365,7 +382,9 @@ test.describe('the review', () => {
 		const txt = { 'shop.example.com': [['qa-lab-verify=' + token(ANA, 'shop.example.com')]] };
 		const run = await review(siteAsker(ANA, { proofs: [remembered] }), { txt });
 		assert.equal(run.chatJobs[0].proof, 'site');
-		assert.deepEqual(run.report.ownerProof, { kind: 'site', how: '', host: 'shop.example.com', checked: false });
+		assert.equal(run.report.ownerProof.kind, 'site');
+		assert.equal(run.report.ownerProof.checked, false);
+		assert.equal(run.report.ownerProof.at, remembered.at);
 		assert.equal(run.asked.txt.filter((name) => name === 'shop.example.com').length, 0);
 	});
 

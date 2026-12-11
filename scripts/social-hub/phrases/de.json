@@ -1021,11 +1021,19 @@
   "text": "Überprüfen Sie bei jeder Veröffentlichung die Versionen der Front-End-Bibliothek anhand einer Liste bekannter Fehler und aktualisieren Sie die…",
   "machine": true
  },
+ "Check front-end library versions against a known-flaw list on every release, and upgrade…": {
+  "text": "Überprüfen Sie bei jeder Veröffentlichung die Versionen der Front-End-Bibliothek anhand einer Liste bekannter Fehler und führen Sie ein Upgrade durch.",
+  "machine": true
+ },
  "Check front-end library versions against a known-flaw list on every release, and…": {
   "text": "Überprüfen Sie bei jeder Veröffentlichung die Versionen der Front-End-Bibliothek anhand einer Liste bekannter Fehler und …",
   "machine": true
  },
  "Check front-end library versions against a known-flaw list on every release…": "Prüfen Sie bei jedem Release Frontend-Bibliotheken gegen eine Liste bekannter Schwachstellen…",
+ "Check front-end library versions against a known-flaw…": {
+  "text": "Überprüfen Sie die Versionen der Front-End-Bibliothek auf einen bekannten Fehler …",
+  "machine": true
+ },
  "Check it today:": "Prüfen Sie es heute:",
  "Check it:": "Prüfen Sie es:",
  "Check labels, contrast and headings on your public pages first.": "Prüfen Sie zuerst Labels, Kontrast und Überschriften Ihrer öffentlichen Seiten.",
@@ -1096,6 +1104,10 @@
  "Complete report: link in bio.": "Vollständiger Bericht: Link in der Bio.",
  "Confirm this:": "Bestätigen Sie das:",
  "Consent means before, too.": "Einwilligung heißt auch: vorher.",
+ "Content gap matrix recommends ⟦1⟧ merges, ⟦2⟧ redirects and ⟦3⟧ rewrites, and AI answer and search crawlers may read the start page.": {
+  "text": "Die Inhaltslückenmatrix empfiehlt ⟦1⟧ Zusammenführungen, ⟦2⟧ Weiterleitungen und ⟦3⟧ Umschreibungen, und KI-Antwort- und Suchcrawler können die Startseite lesen.",
+  "machine": true
+ },
  "Content-Security-Policy-Report-Only: default-src 'self'; img-src 'self' data: https:; report-to csp.": "Content-Security-Policy-Report-Only: default-src 'self'; img-src 'self' data: https:; report-to csp.",
  "Content-Security-Policy, X-Content-Type-Options, Referrer-Policy, and Permissions-Policy.": "Content-Security-Policy, X-Content-Type-Options, Referrer-Policy und Permissions-Policy.",
  "Contraloría's sitemap sits on port ⟦1⟧.": "Die Sitemap der Contraloría liegt auf Port ⟦1⟧.",

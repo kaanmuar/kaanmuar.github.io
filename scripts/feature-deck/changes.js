@@ -18,6 +18,66 @@
 // #4142 (in flight): lenient HTTP parser retry for bad CSP header line feeds — no visitor-facing deck line until live.
 const CHANGES = [
 	{
+		date: '2026-12-10',
+		items: [
+			{
+				face: 'live',
+				t: 'Live review page controls',
+				d: 'The run-in-progress view has clearer form controls, a steadier hero column, and a score that counts up as findings land so the layout does not jump while you watch.',
+			},
+			{
+				face: 'export',
+				t: 'Agency outcome brief',
+				d: 'Team and Pro accounts can open a print-ready brief with Search Console and index context, passive cyber signals, and owner-proof scope — plus tidier PDF layout and a one-click client summary.',
+			},
+			{
+				face: 'fixkit',
+				t: 'Re-check fixes from captured evidence',
+				d: 'The desk re-verifies fixes with saved browser evidence and index pings, plus packs for common non-cyber findings; loop status shows in the UI.',
+			},
+			{
+				face: 'sec',
+				t: 'Owner-proof scope on the report',
+				d: 'After you prove you own a site, chips show which deeper probes your proof unlocked and when verification was recorded, so handoffs make the extra scope obvious.',
+			},
+			{
+				face: 'summary',
+				t: 'Findings that matter rise to the top',
+				d: 'Rules that tend to fire on almost every site are demoted in the list so rarer or site-specific problems stay easier to spot first.',
+			},
+		],
+	},
+	{
+		date: '2026-12-09',
+		items: [
+			{
+				face: 'login',
+				t: 'Loading state on your reviews',
+				d: 'When you open your account page, a spinner shows while saved reviews load, so accounts with a long history are not left staring at a blank panel.',
+			},
+			{
+				face: 'login',
+				t: 'Steady review cards',
+				d: 'Saved-review cards on your account page no longer tilt when you move the mouse over them.',
+			},
+			{
+				face: 'browser',
+				t: 'Browser evidence on watch lanes',
+				d: 'SEO, geography, privacy, forms, and media watches can attach saved browser evidence, including large stored downloads, with safer links and size limits.',
+			},
+			{
+				face: 'hack',
+				t: 'Face chips on cyber watch lines',
+				d: 'Passive cyber watch rows show a badge face per kind so you can see which external checks are active.',
+			},
+			{
+				face: 'compare',
+				t: 'Staging run against production',
+				d: 'Optional live baseline on a staging URL compares scores and findings against the production address you name.',
+			},
+		],
+	},
+	{
 		date: '2026-12-08',
 		items: [
 			{

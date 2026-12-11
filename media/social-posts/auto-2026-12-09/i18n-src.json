@@ -12,15 +12,15 @@
   "weakest": "Weakest area"
  },
  "clips": {
-  "u-ilumel-com": {
+  "u-importwagen-ad": {
    "lang": "en",
    "strings": {
-    "title.0": "ilumel.com: 49.",
+    "title.0": "importwagen.ad: 42.",
     "title.1": "*The gap: form labels.*",
-    "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 60 form controls have no label.",
+    "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 52 form controls have no label.",
     "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
-    "fixLines.0": "// FM-01: Fields on ilumel.com have labels",
-    "fixLines.1": "await page.goto(BASE + \"/\");",
+    "fixLines.0": "// FM-01: Fields on www.importwagen.ad/buscador/…",
+    "fixLines.1": "await page.goto(BASE + \"/buscador/\");",
     "fixLines.2": "expect(found).toBe(0);",
     "caseId": "FM-01",
     "counter": "Requested review",
@@ -31,21 +31,21 @@
     "visual.areas.2.0": "Analytics",
     "visual.areas.3.0": "Security",
     "visual.areas.5.0": "Speed",
-    "visual.note": "ilumel.com · 20 pages analyzed · 9 Dec 2026",
+    "visual.note": "importwagen.ad · 20 pages analyzed · 9 Dec 2026",
     "cat.label": "Real run · requested",
-    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 60 form controls have no label.\n\nWhat to change: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.\n\nOne automated analysis of public pages on 9 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.\n\nThe full report: https://carlosandmunoz.com/qa-review.html?live=u-ilumel-com&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-ilumel-com\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#Accessibility #Outage #SoftwareTesting #QA #Forms #A11y #TechTips #WebDevelopment #DigitalAccessibility #QAEngineer #UXDesign #QAlab"
+    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 52 form controls have no label.\n\nCarry this forward: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.\n\nOne automated analysis of public pages on 9 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.\n\nFull report: https://carlosandmunoz.com/qa-review.html?live=u-importwagen-ad&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-importwagen-ad\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#Accessibility #SoftwareTesting #QA #Forms #A11y #Coding #Programming #InclusiveDesign #Testing #DigitalAccessibility #QAEngineer #QAlab"
    }
   },
-  "u-imactions-agency": {
+  "u-impulseelectricalenterprise-com": {
    "lang": "es",
    "strings": {
-    "title.0": "imactions.agency: 62.",
-    "title.1": "*The gap: HSTS.*",
-    "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.",
-    "action": "Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.",
-    "fixLines.0": "// SEC-02: imactions.agency sets HSTS",
-    "fixLines.1": "expect(headers[\"strict-transport-security\"]).toBeTruthy();",
-    "caseId": "SEC-02",
+    "title.0": "Scored 68 of 100.",
+    "title.1": "*The gap: outdated libraries.*",
+    "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But next.js 16.2.6 has known flaws.",
+    "action": "Check front-end library versions against a known-flaw list on every release, and upgrade the ones that are flagged.",
+    "fixLines.0": "// SEC-10: Front-end libraries on…",
+    "fixLines.1": "// expect(…) — open the report for the full Playwright sample",
+    "caseId": "SEC-10",
     "counter": "Requested review",
     "actionLabel": "Lesson",
     "footRight": "Analyzed on 9 Dec 2026",
@@ -54,17 +54,17 @@
     "visual.areas.2.0": "Analytics",
     "visual.areas.3.0": "Security",
     "visual.areas.5.0": "Speed",
-    "visual.note": "imactions.agency · 20 pages analyzed · 9 Dec 2026",
+    "visual.note": "impulseelectricalenterprise.com · 20 pages analyzed · 9 Dec 2026",
     "cat.label": "Real run · requested",
-    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.\n\nTakeaway: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.\n\nOne automated analysis of public pages on 9 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.\n\nReport: https://carlosandmunoz.com/qa-review.html?live=u-imactions-agency&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-imactions-agency\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#WebSecurity #DevOps #Outage #QA #HSTS #HTTPS #LearnOnYouTube #TechTips #AppSec #Testing #OWASP #QAlab"
+    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But next.js 16.2.6 has known flaws.\n\nThe lesson for every team: Check front-end library versions against a known-flaw list on every release, and upgrade the ones that are flagged.\n\nOne automated analysis of public pages on 9 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.\n\nFull report: https://carlosandmunoz.com/qa-review.html?live=u-impulseelectricalenterprise-com&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-impulseelectricalenterprise-com\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#WebSecurity #CyberSecurity #Programming #QA #Dependencies #JavaScript #LearnOnYouTube #InfoSec #Frontend #TestAutomation #AppSec #QAlab"
    }
   },
-  "u-immosuchmaschine-at": {
+  "u-in4s-net": {
    "lang": "pt",
    "strings": {
-    "title.0": "immosuchmaschine.at: 65.",
+    "title.0": "in4s.net: 36.",
     "title.1": "*The gap: AI crawler access.*",
-    "body": "Every internal link that was opened answered, and the start page reads well without JavaScript. But 2 AI answer or search crawlers are blocked.",
+    "body": "Every page has a title, and model-training crawlers are blocked by choice. But 1 AI answer or search crawler is blocked.",
     "action": "Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training crawlers.",
     "fixLines.0": "// GEO-01: AI answer and search crawlers may read…",
     "fixLines.1": "expect(await res.text()).not.toMatch(new RegExp(\"^user-agent:\\\\s*(?:OAI-SearchBot|ChatGP",
@@ -77,19 +77,19 @@
     "visual.areas.2.0": "Analytics",
     "visual.areas.3.0": "Security",
     "visual.areas.5.0": "Speed",
-    "visual.note": "immosuchmaschine.at · 20 pages analyzed · 9 Dec 2026",
+    "visual.note": "in4s.net · 20 pages analyzed · 9 Dec 2026",
     "cat.label": "Real run · requested",
-    "cap.youtube": "Every internal link that was opened answered, and the start page reads well without JavaScript. But 2 AI answer or search crawlers are blocked.\n\nCarry this forward: Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training crawlers.\n\nOne automated analysis of public pages on 9 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.\n\nFull report: https://carlosandmunoz.com/qa-review.html?live=u-immosuchmaschine-at&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-immosuchmaschine-at\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#GEO #Automation #DevOps #QA #AISearch #RobotsTxt #WebDevelopment #Coding #AnswerEngineOptimization #ContentMarketing #SDET #QAlab"
+    "cap.youtube": "Every page has a title, and model-training crawlers are blocked by choice. But 1 AI answer or search crawler is blocked.\n\nWhat to change: Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training crawlers.\n\nOne automated analysis of public pages on 9 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.\n\nReport: https://carlosandmunoz.com/qa-review.html?live=u-in4s-net&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-in4s-net\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#GEO #Outage #DevOps #QA #AISearch #RobotsTxt #LearnOnYouTube #TechTips #SEO #QAEngineer #TechnicalSEO #QAlab"
    }
   },
-  "u-impacto-com-pe": {
+  "u-inadeh-edu-pa": {
    "lang": "de",
    "strings": {
-    "title.0": "impacto.com.pe: 44.",
+    "title.0": "inadeh.edu.pa: 38.",
     "title.1": "*The gap: the sitemap host.*",
-    "body": "Every internal link that was opened answered, and model-training crawlers are blocked by choice. But 1436 sitemap URLs point at another host or scheme.",
+    "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 232 sitemap URLs point at another host or scheme.",
     "action": "Serve sitemap.xml from the same host as the pages it lists, and name it in robots.txt.",
-    "fixLines.0": "// SEO-03: A sitemap for impacto.com.pe is…",
+    "fixLines.0": "// SEO-03: A sitemap for inadeh.edu.pa is…",
     "fixLines.1": "expect(await res.text()).toMatch(/^sitemap:/im);",
     "caseId": "SEO-03",
     "counter": "Requested review",
@@ -100,20 +100,21 @@
     "visual.areas.2.0": "Analytics",
     "visual.areas.3.0": "Security",
     "visual.areas.5.0": "Speed",
-    "visual.note": "impacto.com.pe · 20 pages analyzed · 9 Dec 2026",
+    "visual.note": "inadeh.edu.pa · 20 pages analyzed · 9 Dec 2026",
     "cat.label": "Real run · requested",
-    "cap.youtube": "Every internal link that was opened answered, and model-training crawlers are blocked by choice. But 1436 sitemap URLs point at another host or scheme.\n\nLesson: Serve sitemap.xml from the same host as the pages it lists, and name it in robots.txt.\n\nOne automated analysis of public pages on 9 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.\n\nRead the complete report: https://carlosandmunoz.com/qa-review.html?live=u-impacto-com-pe&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-impacto-com-pe\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#SEO #Automation #DevOps #QA #Sitemap #RobotsTxt #TechTips #WebDevelopment #TechnicalSEO #Testing #SEOTips #QAlab"
+    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 232 sitemap URLs point at another host or scheme.\n\nThe lesson for every team: Serve sitemap.xml from the same host as the pages it lists, and name it in robots.txt.\n\nOne automated analysis of public pages on 9 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.\n\nReport: https://carlosandmunoz.com/qa-review.html?live=u-inadeh-edu-pa&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-inadeh-edu-pa\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#SEO #Outage #DevOps #QA #Sitemap #RobotsTxt #Coding #Programming #GoogleSearch #TestAutomation #SearchConsole #QAlab"
    }
   },
-  "u-impactodental-pe": {
+  "u-inclima-es": {
    "lang": "fr",
    "strings": {
-    "title.0": "impactodental.pe: 48.",
-    "title.1": "*The gap: security.*",
-    "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But the Barracuda spam blocklist lists the web and mail server mail.impactodental.pe (66.198.247.13).",
-    "action": "Fix the first security item in the report, then run the review again.",
-    "fixLines.0": "// Gap: The Barracuda spam blocklist lists the web and…",
-    "fixLines.1": "Fix the first security item in the report, then run the review again.",
+    "title.0": "inclima.es: 46.",
+    "title.1": "*The gap: HSTS.*",
+    "body": "Every external link that was checked answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.",
+    "action": "Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.",
+    "fixLines.0": "// SEC-02: inclima.es sets HSTS",
+    "fixLines.1": "expect(headers[\"strict-transport-security\"]).toBeTruthy();",
+    "caseId": "SEC-02",
     "counter": "Requested review",
     "actionLabel": "Lesson",
     "footRight": "Analyzed on 9 Dec 2026",
@@ -122,22 +123,21 @@
     "visual.areas.2.0": "Analytics",
     "visual.areas.3.0": "Security",
     "visual.areas.5.0": "Speed",
-    "visual.note": "impactodental.pe · 20 pages analyzed · 9 Dec 2026",
+    "visual.note": "inclima.es · 4 pages analyzed · 9 Dec 2026",
     "cat.label": "Real run · requested",
-    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But the Barracuda spam blocklist lists the web and mail server mail.impactodental.pe (66.198.247.13).\n\nTakeaway: Fix the first security item in the report, then run the review again.\n\nOne automated analysis of public pages on 9 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.\n\nOpen the full report: https://carlosandmunoz.com/qa-review.html?live=u-impactodental-pe&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-impactodental-pe\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#WebSecurity #JavaScript #Programming #QA #WebDev #TechTips #WebDevelopment #QualityAssurance #InfoSec #TestAutomation #Frontend #QAlab"
+    "cap.youtube": "Every external link that was checked answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.\n\nThe lesson for every team: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.\n\nOne automated analysis of public pages on 9 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.\n\nRead the complete report: https://carlosandmunoz.com/qa-review.html?live=u-inclima-es&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-inclima-es\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#WebSecurity #CyberSecurity #Outage #QA #HSTS #HTTPS #TechTips #WebDevelopment #InfoSec #TestAutomation #AppSec #QAlab"
    }
   },
-  "u-impactpool-org": {
+  "u-index-education-com": {
    "lang": "it",
    "strings": {
-    "title.0": "impactpool.org: 70.",
-    "title.1": "*The gap: page titles.*",
-    "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 1 page has no title.",
-    "action": "Give every page a unique title of about 60 characters: the page first, the site second.",
-    "fixLines.0": "// FN-02: www.impactpool.org has a title",
-    "fixLines.1": "await page.goto(BASE + \"/\");",
-    "fixLines.2": "await expect(page).toHaveTitle(/\\S/);",
-    "caseId": "FN-02",
+    "title.0": "index-education.com: 48.",
+    "title.1": "*The gap: alt text.*",
+    "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 21 images have no alt attribute.",
+    "action": "Describe what each image shows in its alt attribute, and use alt=\"\" on purely decorative ones.",
+    "fixLines.0": "// A11Y-01: Images on www.index-education.com…",
+    "fixLines.1": "await page.goto(BASE + \"/fr/article-2791-programme-educatech.php\");",
+    "fixLines.2": "expect(found).toBe(0);",
     "counter": "Requested review",
     "actionLabel": "Lesson",
     "footRight": "Analyzed on 9 Dec 2026",
@@ -146,19 +146,19 @@
     "visual.areas.2.0": "Analytics",
     "visual.areas.3.0": "Security",
     "visual.areas.5.0": "Speed",
-    "visual.note": "impactpool.org · 20 pages analyzed · 9 Dec 2026",
+    "visual.note": "index-education.com · 20 pages analyzed · 9 Dec 2026",
     "cat.label": "Real run · requested",
-    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 1 page has no title.\n\nLesson: Give every page a unique title of about 60 characters: the page first, the site second.\n\nOne automated analysis of public pages on 9 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.\n\nFull report: https://carlosandmunoz.com/qa-review.html?live=u-impactpool-org&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-impactpool-org\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#SEO #Outage #SoftwareTesting #QA #Titles #SERP #LearnOnYouTube #TechTips #SEOTips #Testing #DigitalMarketing #QAlab"
+    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 21 images have no alt attribute.\n\nLesson: Describe what each image shows in its alt attribute, and use alt=\"\" on purely decorative ones.\n\nOne automated analysis of public pages on 9 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.\n\nOpen the full report: https://carlosandmunoz.com/qa-review.html?live=u-index-education-com&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-index-education-com\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#Accessibility #OpenSource #Programming #QA #A11y #WebDev #Coding #InclusiveDesign #JavaScript #Testing #DigitalAccessibility #QAlab"
    }
   },
-  "u-implantesdenicaragua-com": {
+  "u-indianatravelperu-com": {
    "lang": "en",
    "strings": {
-    "title.0": "Scored 61 of 100.",
+    "title.0": "indianatravelperu.com: 44.",
     "title.1": "*The gap: framing.*",
     "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But other sites can frame the page.",
     "action": "Send frame-ancestors 'self' in the CSP, or X-Frame-Options: SAMEORIGIN, so other sites cannot frame your pages.",
-    "fixLines.0": "// SEC-04: implantesdenicaragua.com sets nosniff…",
+    "fixLines.0": "// SEC-04: indianatravelperu.com sets nosniff and…",
     "fixLines.1": "expect([headers[\"x-content-type-options\"]].join(\" \")).toMatch(/nosniff/i);",
     "fixLines.2": "expect([headers[\"x-frame-options\"], headers[\"content-security-policy\"]].join(\" \")).toMat",
     "caseId": "SEC-04",
@@ -170,21 +170,22 @@
     "visual.areas.2.0": "Analytics",
     "visual.areas.3.0": "Security",
     "visual.areas.5.0": "Speed",
-    "visual.note": "implantesdenicaragua.com · 17 pages analyzed · 9 Dec 2026",
+    "visual.note": "indianatravelperu.com · 20 pages analyzed · 9 Dec 2026",
     "cat.label": "Real run · requested",
-    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But other sites can frame the page.\n\nTakeaway: Send frame-ancestors 'self' in the CSP, or X-Frame-Options: SAMEORIGIN, so other sites cannot frame your pages.\n\nOne automated analysis of public pages on 9 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.\n\nReport: https://carlosandmunoz.com/qa-review.html?live=u-implantesdenicaragua-com&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-implantesdenicaragua-com\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#WebSecurity #DevOps #Outage #QA #Clickjacking #HTTPHeaders #Programming #LearnOnYouTube #AppSec #Testing #OWASP #QAlab"
+    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But other sites can frame the page.\n\nWhat to change: Send frame-ancestors 'self' in the CSP, or X-Frame-Options: SAMEORIGIN, so other sites cannot frame your pages.\n\nOne automated analysis of public pages on 9 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.\n\nReport: https://carlosandmunoz.com/qa-review.html?live=u-indianatravelperu-com&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-indianatravelperu-com\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#WebSecurity #Vulnerability #ZeroDay #QA #Clickjacking #HTTPHeaders #LearnOnYouTube #TechTips #OWASP #QAEngineer #DevSecOps #QAlab"
    }
   },
-  "u-implantesyortodoncia-com-uy": {
+  "u-indianschoolsohar-com": {
    "lang": "es",
    "strings": {
-    "title.0": "Scored 40 of 100.",
-    "title.1": "*The gap: HSTS.*",
-    "body": "Every internal link that was opened answered, and model-training crawlers are blocked by choice. But HSTS is not sent.",
-    "action": "Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.",
-    "fixLines.0": "// SEC-02: www.implantesyortodoncia.com.uy sets…",
-    "fixLines.1": "expect(headers[\"strict-transport-security\"]).toBeTruthy();",
-    "caseId": "SEC-02",
+    "title.0": "indianschoolsohar.com: 56.",
+    "title.1": "*The gap: form labels.*",
+    "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 20 form controls have no label.",
+    "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
+    "fixLines.0": "// FM-01: Fields on indianschoolsohar.com have…",
+    "fixLines.1": "await page.goto(BASE + \"/\");",
+    "fixLines.2": "expect(found).toBe(0);",
+    "caseId": "FM-01",
     "counter": "Requested review",
     "actionLabel": "Lesson",
     "footRight": "Analyzed on 9 Dec 2026",
@@ -193,22 +194,22 @@
     "visual.areas.2.0": "Analytics",
     "visual.areas.3.0": "Security",
     "visual.areas.5.0": "Speed",
-    "visual.note": "implantesyortodoncia.com.uy · 20 pages analyzed · 9 Dec 2026",
+    "visual.note": "indianschoolsohar.com · 20 pages analyzed · 9 Dec 2026",
     "cat.label": "Real run · requested",
-    "cap.youtube": "Every internal link that was opened answered, and model-training crawlers are blocked by choice. But HSTS is not sent.\n\nLesson: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.\n\nOne automated analysis of public pages on 9 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.\n\nRead the complete report: https://carlosandmunoz.com/qa-review.html?live=u-implantesyortodoncia-com-uy&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-implantesyortodoncia-com-uy\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#WebSecurity #Vulnerability #CyberSecurity #QA #HSTS #HTTPS #LearnOnYouTube #TechTips #AppSec #Testing #OWASP #QAlab"
+    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 20 form controls have no label.\n\nApply this: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.\n\nOne automated analysis of public pages on 9 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.\n\nThe full report: https://carlosandmunoz.com/qa-review.html?live=u-indianschoolsohar-com&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-indianschoolsohar-com\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#Accessibility #DevOps #SoftwareTesting #QA #Forms #A11y #LearnOnYouTube #TechTips #WCAG #TestAutomation #InclusiveDesign #QAlab"
    }
   },
-  "u-importacionesclimatec-com": {
+  "u-inexchange-com": {
    "lang": "pt",
    "strings": {
-    "title.0": "Scored 47 of 100.",
-    "title.1": "*The gap: the https redirect.*",
-    "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But plain http serves the site without redirecting.",
-    "action": "Redirect every http request to https with one permanent 301, then add HSTS.",
-    "fixLines.0": "// SEC-01: http://www.importacionesclimatec.com/…",
-    "fixLines.1": "expect([301, 302, 307, 308]).toContain(res.status());",
-    "fixLines.2": "expect(res.headers().location || \"\").toMatch(/^https:\\/\\//);",
-    "caseId": "SEC-01",
+    "title.0": "inexchange.com: 57.",
+    "title.1": "*The gap: framing.*",
+    "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But other sites can frame the page.",
+    "action": "Send frame-ancestors 'self' in the CSP, or X-Frame-Options: SAMEORIGIN, so other sites cannot frame your pages.",
+    "fixLines.0": "// SEC-04: inexchange.com/en sets nosniff and a…",
+    "fixLines.1": "expect([headers[\"x-content-type-options\"]].join(\" \")).toMatch(/nosniff/i);",
+    "fixLines.2": "expect([headers[\"x-frame-options\"], headers[\"content-security-policy\"]].join(\" \")).toMat",
+    "caseId": "SEC-04",
     "counter": "Requested review",
     "actionLabel": "Lesson",
     "footRight": "Analyzed on 9 Dec 2026",
@@ -217,9 +218,79 @@
     "visual.areas.2.0": "Analytics",
     "visual.areas.3.0": "Security",
     "visual.areas.5.0": "Speed",
-    "visual.note": "importacionesclimatec.com · 20 pages analyzed · 9 Dec 2026",
+    "visual.note": "inexchange.com · 20 pages analyzed · 9 Dec 2026",
     "cat.label": "Real run · requested",
-    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But plain http serves the site without redirecting.\n\nLesson: Redirect every http request to https with one permanent 301, then add HSTS.\n\nOne automated analysis of public pages on 9 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.\n\nFull report: https://carlosandmunoz.com/qa-review.html?live=u-importacionesclimatec-com&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-importacionesclimatec-com\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#WebSecurity #DevOps #Outage #QA #HTTPS #Redirects #Programming #LearnOnYouTube #TechnicalSEO #QualityAssurance #InfoSec #QAlab"
+    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But other sites can frame the page.\n\nThe lesson for every team: Send frame-ancestors 'self' in the CSP, or X-Frame-Options: SAMEORIGIN, so other sites cannot frame your pages.\n\nOne automated analysis of public pages on 9 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.\n\nReport: https://carlosandmunoz.com/qa-review.html?live=u-inexchange-com&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-inexchange-com\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#WebSecurity #Vulnerability #ZeroDay #QA #Clickjacking #HTTPHeaders #Programming #LearnOnYouTube #OWASP #QAEngineer #DevSecOps #QAlab"
+   }
+  },
+  "u-infasepro-it": {
+   "lang": "de",
+   "strings": {
+    "title.0": "infasepro.it: 61.",
+    "title.1": "*The gap: broken links.*",
+    "body": "Every page has a title, and AI answer and search crawlers may read the start page. But 1 internal link leads to an error.",
+    "action": "Check your own links after each release, and fix or redirect every one that answers 404.",
+    "fixLines.0": "// FN-06: Every page analyzed on…",
+    "fixLines.1": "// expect(…) — open the report for the full Playwright sample",
+    "caseId": "FN-06",
+    "counter": "Requested review",
+    "actionLabel": "Lesson",
+    "footRight": "Analyzed on 9 Dec 2026",
+    "visual.areas.0.0": "SEO",
+    "visual.areas.1.0": "GEO",
+    "visual.areas.2.0": "Analytics",
+    "visual.areas.3.0": "Security",
+    "visual.areas.5.0": "Speed",
+    "visual.note": "infasepro.it · 3 pages analyzed · 9 Dec 2026",
+    "cat.label": "Real run · requested",
+    "cap.youtube": "Every page has a title, and AI answer and search crawlers may read the start page. But 1 internal link leads to an error.\n\nTakeaway: Check your own links after each release, and fix or redirect every one that answers 404.\n\nOne automated analysis of public pages on 9 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.\n\nReport: https://carlosandmunoz.com/qa-review.html?live=u-infasepro-it&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-infasepro-it\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#SEO #Automation #Outage #QA #BrokenLinks #LearnOnYouTube #TechTips #GoogleSearch #SDET #SearchConsole #SoftwareTesting #QAlab"
+   }
+  },
+  "u-infoedu-uz": {
+   "lang": "fr",
+   "strings": {
+    "title.0": "infoedu.uz: 74.",
+    "title.1": "*The gap: AI crawler access.*",
+    "body": "Every internal link that was opened answered, and model-training crawlers are blocked by choice. But 1 AI answer or search crawler is blocked.",
+    "action": "Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training crawlers.",
+    "fixLines.0": "// GEO-01: AI answer and search crawlers may read…",
+    "fixLines.1": "expect(await res.text()).not.toMatch(new RegExp(\"^user-agent:\\\\s*(?:OAI-SearchBot|ChatGP",
+    "caseId": "GEO-01",
+    "counter": "Requested review",
+    "actionLabel": "Lesson",
+    "footRight": "Analyzed on 9 Dec 2026",
+    "visual.areas.0.0": "SEO",
+    "visual.areas.1.0": "GEO",
+    "visual.areas.2.0": "Analytics",
+    "visual.areas.3.0": "Security",
+    "visual.areas.5.0": "Speed",
+    "visual.note": "infoedu.uz · 20 pages analyzed · 9 Dec 2026",
+    "cat.label": "Real run · requested",
+    "cap.youtube": "Every internal link that was opened answered, and model-training crawlers are blocked by choice. But 1 AI answer or search crawler is blocked.\n\nWhat to change: Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training crawlers.\n\nOne automated analysis of public pages on 9 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.\n\nRead the complete report: https://carlosandmunoz.com/qa-review.html?live=u-infoedu-uz&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-infoedu-uz\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#GEO #Outage #DevOps #QA #AISearch #RobotsTxt #WebDevelopment #Coding #SEO #SoftwareTesting #TechnicalSEO #QAlab"
+   }
+  },
+  "u-infotechtutoriais-com": {
+   "lang": "it",
+   "strings": {
+    "title.0": "infotechtutoriais.com: 59.",
+    "title.1": "*The gap: framing.*",
+    "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But other sites can frame the page.",
+    "action": "Send frame-ancestors 'self' in the CSP, or X-Frame-Options: SAMEORIGIN, so other sites cannot frame your pages.",
+    "fixLines.0": "// SEC-04: infotechtutoriais.com sets nosniff and…",
+    "fixLines.1": "expect([headers[\"x-content-type-options\"]].join(\" \")).toMatch(/nosniff/i);",
+    "fixLines.2": "expect([headers[\"x-frame-options\"], headers[\"content-security-policy\"]].join(\" \")).toMat",
+    "caseId": "SEC-04",
+    "counter": "Requested review",
+    "actionLabel": "Lesson",
+    "footRight": "Analyzed on 9 Dec 2026",
+    "visual.areas.0.0": "SEO",
+    "visual.areas.1.0": "GEO",
+    "visual.areas.2.0": "Analytics",
+    "visual.areas.3.0": "Security",
+    "visual.areas.5.0": "Speed",
+    "visual.note": "infotechtutoriais.com · 20 pages analyzed · 9 Dec 2026",
+    "cat.label": "Real run · requested",
+    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But other sites can frame the page.\n\nApply this: Send frame-ancestors 'self' in the CSP, or X-Frame-Options: SAMEORIGIN, so other sites cannot frame your pages.\n\nOne automated analysis of public pages on 9 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.\n\nReport: https://carlosandmunoz.com/qa-review.html?live=u-infotechtutoriais-com&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-infotechtutoriais-com\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#WebSecurity #CyberSecurity #Outage #QA #Clickjacking #HTTPHeaders #Programming #LearnOnYouTube #OWASP #QAEngineer #DevSecOps #QAlab"
    }
   }
  }

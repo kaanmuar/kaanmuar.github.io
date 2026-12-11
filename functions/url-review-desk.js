@@ -486,6 +486,12 @@ const STYLE = `
     .fix-diff-verify { margin: 12px 0; }
     .fix-diff-verify ul { margin: 6px 0 0; padding-left: 1.2rem; }
     .fix-diff-verify li { margin: 4px 0; }
+    .fix-diff-verify-loop { margin: 10px 0; padding: 10px 12px; border-left: 4px solid #c5e6e8; background: #f4fbfc; font: 14px/1.45 Arial, sans-serif; }
+    .fix-diff-verify-loop[data-tone="warn"] { border-color: #e8c76a; background: #fff9eb; }
+    .fix-diff-verify-loop[data-tone="good"] { border-color: #7ab8a0; background: #edf8f2; }
+    .fix-diff-verify-loop b { display: block; margin-bottom: 4px; }
+    .fix-diff-verify-loop ul { margin: 6px 0 0; padding-left: 1.2rem; }
+    .fix-diff-verify-loop li { margin: 3px 0; }
     .fix-diff-rereview { margin-top: 8px; }
     pre.log { font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: #0b1418; color: #d6ecef; padding: 10px 12px; border-radius: 8px; }
     .threat-lvl { display: inline-block; padding: 2px 8px; border-radius: 999px; font: bold 11px Arial, sans-serif; text-transform: uppercase; letter-spacing: .04em; background: #e3f5f6; color: var(--teal); }
@@ -1930,6 +1936,53 @@ const PAGE = `<!DOCTYPE html>
       parent.appendChild(block);
     }
 
+    function paintFixDiffVerifyLoop(picked, parent) {
+      const raw = picked && picked.verifyLoop;
+      const view = picked && picked.verifyLoopView;
+      if ((!raw || !raw.at) && (!view || view.state === "none")) return;
+      const cap = (view && view.capture) || (raw && raw.capture) || null;
+      const ix = (view && view.indexnow) || (raw && raw.indexnow) || null;
+      if (!cap && !ix && !(view && view.phase) && !(raw && raw.phase)) return;
+      const panel = document.createElement("div");
+      panel.className = "fix-diff-verify-loop";
+      panel.dataset.tone = (view && view.tone) || (cap && cap.ok ? "good" : "warn");
+      const title = (view && view.label) || "Verify loop";
+      panel.appendChild(node("b", title));
+      const phase = (view && view.phase) || (raw && raw.phase) || "";
+      const at = (view && view.at) || (raw && raw.at) || "";
+      const lead = (view && view.detail) || (phase ? phase + (at ? " · " + at : "") : at);
+      if (lead) panel.appendChild(document.createTextNode(lead));
+      const list = document.createElement("ul");
+      if (cap) {
+        const li = document.createElement("li");
+        li.textContent = "Capture: " + (cap.ok ? "OK" : "missing HTML") + (cap.urls && cap.urls.length ? " · " + cap.urls.join(", ") : "");
+        list.appendChild(li);
+        (cap.summaries || []).forEach((row) => {
+          const sum = document.createElement("li");
+          sum.className = "meta";
+          sum.textContent = (row.url || "—") + (row.domHtmlChars != null ? " · " + row.domHtmlChars + " chars" : "");
+          list.appendChild(sum);
+        });
+      }
+      if (ix) {
+        if (ix.desk) {
+          const li = document.createElement("li");
+          li.textContent = "IndexNow desk: " + (ix.desk.label || (ix.desk.ok ? "OK" : "not sent") + (ix.desk.indexnow != null ? " (HTTP " + ix.desk.indexnow + ")" : ""));
+          list.appendChild(li);
+        }
+        if (ix.contentGap) {
+          const li = document.createElement("li");
+          li.textContent = "IndexNow content gap: " + (ix.contentGap.label || (ix.contentGap.ok ? "OK" : "not sent") + (ix.contentGap.indexnow != null ? " (HTTP " + ix.contentGap.indexnow + ")" : ""));
+          list.appendChild(li);
+        }
+        if (!ix.desk && !ix.contentGap && !ix.attempted) {
+          list.appendChild(node("li", "IndexNow: not attempted"));
+        }
+      }
+      if (list.childNodes.length) panel.appendChild(list);
+      parent.appendChild(panel);
+    }
+
     function renderFixDiffPacks() {
       const sum = fixDiffData.summary || {};
       const by = (sum.byStatus || {});
@@ -2031,6 +2084,7 @@ const PAGE = `<!DOCTYPE html>
         fixDiffDetailEl.appendChild(form);
       }
       paintFixDiffOutcomes(picked, fixDiffDetailEl);
+      paintFixDiffVerifyLoop(picked, fixDiffDetailEl);
       if (picked.status === "approved") {
         paintFixDiffVerify(picked, fixDiffDetailEl);
         const ixForm = document.createElement("form");

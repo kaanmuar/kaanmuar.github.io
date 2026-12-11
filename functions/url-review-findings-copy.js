@@ -1717,6 +1717,13 @@
         "En el HTML tal como se entrega, el ancho es de al menos {px} px en: {list}. Eso puede forzar desplazamiento lateral antes de que los estilos lo limiten.",
       "media-wide.fix":
         "Usa CSS adaptable (max-width: 100%) o anchos intrínsecos más pequeños en imágenes, video e incrustaciones.",
+      "media-bundle.shot": "{viewport} {width}×{height}",
+      "media-bundle.shotFile": "{name} ({width}×{height})",
+      "media-bundle.shots": " Capturas de pantalla del viewport en el paquete de captura: {list}.",
+      "capture-bundle.dom": " Instantánea DOM en el paquete de captura ({n} caracteres).",
+      "capture-bundle.privacy": " Captura de red en el paquete: {har} entradas HAR, {cookies} cookie(s).",
+      "capture-bundle.perf":
+        " Captura de rendimiento en el paquete: {har} entradas HAR, {console} mensaje(s) de consola, instantánea DOM ({dom} caracteres).",
       "pf-img.where": "{name} en {page}",
       "pf-img-size.title_one": "{n} imagen mide más del doble del tamaño mostrado",
       "pf-img-size.title_other": "{n} imágenes miden más del doble del tamaño mostrado",
@@ -3523,6 +3530,13 @@
         "No HTML como entregue, a largura é de pelo menos {px} px em: {list}. Isso pode forçar rolagem lateral antes que os estilos limitem.",
       "media-wide.fix":
         "Use CSS responsivo (max-width: 100%) ou larguras intrínsecas menores em imagens, vídeo e incorporações.",
+      "media-bundle.shot": "{viewport} {width}×{height}",
+      "media-bundle.shotFile": "{name} ({width}×{height})",
+      "media-bundle.shots": " Capturas de tela do viewport no pacote de captura: {list}.",
+      "capture-bundle.dom": " Instantâneo DOM no pacote de captura ({n} caracteres).",
+      "capture-bundle.privacy": " Captura de rede no pacote: {har} entradas HAR, {cookies} cookie(s).",
+      "capture-bundle.perf":
+        " Captura de desempenho no pacote: {har} entradas HAR, {console} mensagem(ns) de console, instantâneo DOM ({dom} caracteres).",
       "pf-img.where": "{name} em {page}",
       "pf-img-size.title_one": "{n} imagem tem mais que o dobro do tamanho exibido",
       "pf-img-size.title_other": "{n} imagens têm mais que o dobro do tamanho exibido",
@@ -5329,6 +5343,13 @@
         "Im ausgelieferten HTML ist die Breite mindestens {px} px bei: {list}. Das kann seitliches Scrollen erzwingen, bevor Styles es begrenzen.",
       "media-wide.fix":
         "Nutzen Sie responsives CSS (max-width: 100%) oder kleinere intrinsische Breiten bei Bildern, Video und Embeds.",
+      "media-bundle.shot": "{viewport} {width}×{height}",
+      "media-bundle.shotFile": "{name} ({width}×{height})",
+      "media-bundle.shots": " Viewport-Screenshots im Erfassungspaket: {list}.",
+      "capture-bundle.dom": " DOM-Snapshot im Erfassungspaket ({n} Zeichen).",
+      "capture-bundle.privacy": " Netzwerkerfassung im Paket: {har} HAR-Einträge, {cookies} Cookie(s).",
+      "capture-bundle.perf":
+        " Performance-Erfassung im Paket: {har} HAR-Einträge, {console} Konsolenmeldung(en), DOM-Snapshot ({dom} Zeichen).",
       "pf-img.where": "{name} auf {page}",
       "pf-img-size.title_one": "{n} Bild ist mehr als doppelt so groß wie angezeigt",
       "pf-img-size.title_other": "{n} Bilder sind mehr als doppelt so groß wie angezeigt",
@@ -7135,6 +7156,13 @@
         "Dans le HTML tel qu’il est livré, la largeur est d’au moins {px} px sur : {list}. Cela peut forcer un défilement latéral avant que les styles ne le limitent.",
       "media-wide.fix":
         "Utilisez du CSS adaptatif (max-width: 100 %) ou des largeurs intrinsèques plus petites sur les images, la vidéo et les intégrations.",
+      "media-bundle.shot": "{viewport} {width}×{height}",
+      "media-bundle.shotFile": "{name} ({width}×{height})",
+      "media-bundle.shots": " Captures d’écran du viewport dans le lot de capture : {list}.",
+      "capture-bundle.dom": " Instantané DOM dans le lot de capture ({n} caractères).",
+      "capture-bundle.privacy": " Capture réseau dans le lot : {har} entrées HAR, {cookies} cookie(s).",
+      "capture-bundle.perf":
+        " Capture de performance dans le lot : {har} entrées HAR, {console} message(s) de console, instantané DOM ({dom} caractères).",
       "pf-img.where": "{name} sur {page}",
       "pf-img-size.title_one": "{n} image fait plus du double de la taille affichée",
       "pf-img-size.title_other": "{n} images font plus du double de la taille affichée",
@@ -8941,6 +8969,13 @@
         "Nell’HTML così come arriva, la larghezza è almeno {px} px su: {list}. Questo può forzare lo scroll laterale prima che gli stili lo limitino.",
       "media-wide.fix":
         "Usa CSS responsive (max-width: 100%) o larghezze intrinseche più piccole su immagini, video e incorporazioni.",
+      "media-bundle.shot": "{viewport} {width}×{height}",
+      "media-bundle.shotFile": "{name} ({width}×{height})",
+      "media-bundle.shots": " Screenshot del viewport nel bundle di acquisizione: {list}.",
+      "capture-bundle.dom": " Istantanea DOM nel bundle di acquisizione ({n} caratteri).",
+      "capture-bundle.privacy": " Cattura di rete nel bundle: {har} voci HAR, {cookies} cookie.",
+      "capture-bundle.perf":
+        " Cattura delle prestazioni nel bundle: {har} voci HAR, {console} messaggi di console, istantanea DOM ({dom} caratteri).",
       "pf-img.where": "{name} su {page}",
       "pf-img-size.title_one": "{n} immagine è più del doppio della dimensione mostrata",
       "pf-img-size.title_other": "{n} immagini sono più del doppio della dimensione mostrata",
