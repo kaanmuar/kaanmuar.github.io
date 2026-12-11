@@ -6,9 +6,13 @@
 name: Live reports from user reviews
 
 on:
+  # Backups + afternoon drains (#5153). Gate skips when auto-today is fresh; catch-up / social_only still run.
+  # Spacing ≥2h so a prior render (≤~90m) is unlikely to overlap (concurrency cancel-in-progress: false).
   schedule:
     - cron: '41 11 * * *' # backup, 06:41 Bogotá
     - cron: '17 13 * * *' # backup, 08:17 Bogotá
+    - cron: '41 16 * * *' # drain, 11:41 Bogotá (#5153)
+    - cron: '17 20 * * *' # drain, 15:17 Bogotá (#5153)
   workflow_dispatch:
     inputs:
       since:
@@ -83,9 +87,9 @@ jobs:
             | tr -d '\n' | base64 -d 2>/dev/null || echo '{}')
           PENDING=$(printf '%s' "$STATE_JSON" \
             | node -e "let d='';process.stdin.on('data',c=>d+=c);process.stdin.on('end',()=>{try{const j=JSON.parse(d);console.log((j.socialPending&&j.socialPending.count)||0)}catch(e){console.log(0)}})")
-          # Inline lag check (gate has no checkout). Keep in sync with needsSameDayCatchUp (#4483).
+          # Inline lag check (gate has no checkout). Keep in sync with SAME_DAY_CATCHUP_HOURS (#4483 / #5153).
           CATCHUP=$(printf '%s' "$STATE_JSON" \
-            | node -e "let d='';process.stdin.on('data',c=>d+=c);process.stdin.on('end',()=>{try{const j=JSON.parse(d);const t=Date.parse(j.since);const lag=!Number.isFinite(t)?Infinity:(Date.now()-t)/36e5;const pending=j.socialPending&&j.socialPending.count>0;console.log(!pending&&lag>4?'1':'0')}catch(e){console.log('1')}})")
+            | node -e "let d='';process.stdin.on('data',c=>d+=c);process.stdin.on('end',()=>{try{const j=JSON.parse(d);const t=Date.parse(j.since);const lag=!Number.isFinite(t)?Infinity:(Date.now()-t)/36e5;const pending=j.socialPending&&j.socialPending.count>0;console.log(!pending&&lag>2?'1':'0')}catch(e){console.log('1')}})")
           if [ "$DONE" != "0" ] && [ "${PENDING:-0}" = "0" ]; then
             if [ "$CATCHUP" = "1" ]; then
               echo "Batch auto-$TODAY is on main but state.since is stale; running same-day catch-up (#4483)."

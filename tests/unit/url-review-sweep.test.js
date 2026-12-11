@@ -439,7 +439,7 @@ test('a job that started and never finished is flagged as crashed once it is pas
 });
 
 test("the Live Reports batch starts after the night's last sweep tick", () => {
-	const hour = (cron) => Number(cron.split(' ')[1]);
+	const hour = (cron) => Number(String(cron.split(' ')[1]).split(/[-,]/)[0]);
 	const lastSweepHour = Number(ops.cron('sweepReviews').split(' ')[1].split('-')[1]);
 	assert.ok(hour(ops.cron('ensureLiveReportsBatch')) > lastSweepHour);
 	const firstBackupBogota = hour(ops.job('auto-live-reports.yml').cron) - 5;
@@ -457,7 +457,9 @@ test('96 a night: 24 ticks of up to 4 reviews, each tick done before the next, t
 	assert.ok(sweep.TICK_SECONDS * 1000 <= every * 60000, 'a tick never runs into the next one (maxInstances 1)');
 	const lastTickEnds = last * 60 + (60 - every) + sweep.TICK_SECONDS / 60;
 	const at = (job) => {
-		const [m, h] = ops.cron(job).split(' ').map(Number);
+		const parts = ops.cron(job).split(' ');
+		const m = Number(parts[0]);
+		const h = Number(String(parts[1]).split(/[-,]/)[0]);
 		return h * 60 + m;
 	};
 	['ensureLiveReportsBatch', 'diagnoseReviewFailures'].forEach((job) => assert.ok(at(job) >= lastTickEnds, job));

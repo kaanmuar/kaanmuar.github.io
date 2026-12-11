@@ -20,7 +20,8 @@ function sinceLagHours(state, now = Date.now()) {
 
 // After (auto-TODAY) lands, schedule/backup used to skip the rest of the UTC day even when
 // more reviews arrived after state.since. Re-run cards when the cursor is older than lagHours.
-const SAME_DAY_CATCHUP_HOURS = 4;
+// 2h (#5153): more same-day capped drains (~24 social/day) without raising SOCIAL_POSTS_PER_BATCH.
+const SAME_DAY_CATCHUP_HOURS = 2;
 function needsSameDayCatchUp(state, { lagHours = SAME_DAY_CATCHUP_HOURS, now = Date.now() } = {}) {
 	if (state && state.socialPending && state.socialPending.count > 0) return false;
 	return sinceLagHours(state, now) > lagHours;
@@ -91,7 +92,7 @@ function diagnose({
 		return {
 			ok: false,
 			action: 'catch_up',
-			why: 'same-day catch-up: since lag > ' + SAME_DAY_CATCHUP_HOURS + 'h (#4483)',
+			why: 'same-day catch-up: since lag > ' + SAME_DAY_CATCHUP_HOURS + 'h (#4483 / #5153)',
 			problems,
 			facts,
 		};

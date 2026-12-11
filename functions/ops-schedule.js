@@ -66,9 +66,9 @@ const JOBS = [
 	},
 	{
 		job: 'ensureLiveReportsBatch',
-		cron: '0 6 * * *',
-		gap: 26,
-		what: "Start the Live Reports workflow once the night's sweep is done (GitHub fires its own slots hours late)",
+		cron: '0 6,12,18 * * *',
+		gap: 8,
+		what: 'Start Live Reports at 06:00 after the night sweep, then noon/18:00 Bogotá drains when since lag > 2h or social is pending (#5153; GitHub backup slots still fire late)',
 	},
 	{
 		job: 'liveReportsScout',
@@ -326,8 +326,8 @@ const JOBS = [
 		job: 'auto-live-reports.yml',
 		host: 'github',
 		cron: '41 11 * * *',
-		gap: 26,
-		what: "Publish yesterday's reviews as Live Reports and social posts, and post the batch to the Telegram channel @qalab_live (backup slots)",
+		gap: 8,
+		what: 'Live Reports backup/drain slots (workflow also 13:17, 16:41, 20:17 UTC): cards + ≤12 social; same-day catch-up when since lags (#5153)',
 	},
 	{
 		job: 'pagespeed-daily.yml',
