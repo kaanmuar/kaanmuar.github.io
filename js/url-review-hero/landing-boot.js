@@ -1,5 +1,5 @@
 // Auto-playing #3429 hero on the URL Review landing (#3591). Fusion stays on other bands; this replaces the stage Fusion canvas.
-import { LOOP_SEC, LANGS, createHeroScene } from './scene.js?v=20261211-hero32';
+import { LOOP_SEC, LANGS, createHeroScene } from './scene.js?v=20261211-hero33';
 
 const mount = document.getElementById('review-hero-3d');
 const still = document.getElementById('review-hero-still');

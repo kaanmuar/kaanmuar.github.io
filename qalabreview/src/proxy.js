@@ -3,7 +3,7 @@
 import { SITE } from './routes.js';
 import { HERO_PIN_BODIES } from './hero-pin/index.js';
 
-// /vendor is the Three.js hero tree (#5157 console MIME: unknown-path 302 → HTML).
+// /vendor is the Three.js hero tree (#5157 / #5176).
 const ASSET_PREFIX = /^\/(js|css|assets|presentation|vendor)\//;
 
 export function isProductPath(pathname) {
@@ -11,6 +11,11 @@ export function isProductPath(pathname) {
 	if (ASSET_PREFIX.test(path)) return true;
 	if (/^\/book\.html$/i.test(path)) return true;
 	return /^\/qa-review[\w.-]*\.html$/i.test(path);
+}
+
+function isHtmlPath(pathname) {
+	const path = String(pathname || '');
+	return /^\/book\.html$/i.test(path) || /^\/qa-review[\w.-]*\.html$/i.test(path);
 }
 
 function rewriteProductHtml(html, requestUrl) {
@@ -51,13 +56,15 @@ function mimeForPin(path) {
 
 async function fetchUpstream(request, url) {
 	const path = url.pathname;
+	const html = isHtmlPath(path);
 	// Prefer worktree-bundled pin bodies (entry motion + scene feature tabs) over lagging CDN.
 	if (Object.prototype.hasOwnProperty.call(HERO_PIN_BODIES, path)) {
 		return new Response(HERO_PIN_BODIES[path], {
 			status: 200,
 			headers: {
 				'Content-Type': mimeForPin(path),
-				'Cache-Control': 'no-store',
+				'Cache-Control': 'no-store, no-cache, must-revalidate',
+				'X-Hero-Pin': 'hero33',
 			},
 		});
 	}
@@ -76,9 +83,10 @@ async function fetchUpstream(request, url) {
 			'User-Agent': 'qalabreview-proxy',
 		},
 		redirect: 'manual',
-		cf: { cacheTtl: 60, cacheEverything: true },
+		// HTML must not stick at the edge after a Pages deploy (#5174). Assets can stay short-TTL.
+		cf: html ? { cacheTtl: 0, cacheEverything: false } : { cacheTtl: 60, cacheEverything: true },
 	});
-	// Pages/Jekyll still 404s /vendor until main picks up _config include (#5157); keep hero modules live.
+	// Pages/Jekyll still 404s /vendor until the include is live (#5157/#5176); keep hero modules live.
 	if (res.status === 404 && path.startsWith('/vendor/')) {
 		const cdn = 'https://cdn.jsdelivr.net/gh/kaanmuar/kaanmuar.github.io@main' + path + url.search;
 		return fetch(cdn, { cf: { cacheTtl: 86400, cacheEverything: true } });
@@ -115,12 +123,12 @@ function applyHeroReadability(path, body) {
 		out = out
 			.replace(/max-width:\s*36rem/g, 'max-width:40rem')
 			.replace(/min\(100%,\s*36rem\)/g, 'min(100%,40rem)')
-			.replace(/20261211-hero\d*/g, '20261211-hero32')
-			.replace(/qa-review-entry-motion\.js\?v=[^"']+/g, 'qa-review-entry-motion.js?v=20261211-hero32')
-			.replace(/qa-review-entry-motion\.css\?v=[^"']+/g, 'qa-review-entry-motion.css?v=20261211-hero32')
+			.replace(/20261211-hero\d*/g, '20261211-hero33')
+			.replace(/qa-review-entry-motion\.js\?v=[^"']+/g, 'qa-review-entry-motion.js?v=20261211-hero33')
+			.replace(/qa-review-entry-motion\.css\?v=[^"']+/g, 'qa-review-entry-motion.css?v=20261211-hero33')
 			.replace(
-				/<script src="js\/qa-review-entry-motion\.js\?v=20261211-hero32" defer><\/script>/g,
-				'<script src="js/qa-review-entry-phrases.js?v=20261211-hero32"></script>\n<script src="js/qa-review-entry-motion.js?v=20261211-hero32" defer></script>'
+				/<script src="js\/qa-review-entry-motion\.js\?v=20261211-hero33" defer><\/script>/g,
+				'<script src="js/qa-review-entry-phrases.js?v=20261211-hero33"></script>\n<script src="js/qa-review-entry-motion.js?v=20261211-hero33" defer></script>'
 			)
 			// Late page <style> still forces the two-column .stage-copy grid (#5157).
 			.replace(
@@ -142,7 +150,7 @@ function applyHeroReadability(path, body) {
 			);
 	}
 	if (path === '/js/url-review-hero/landing-boot.js') {
-		out = out.replace(/20261211-hero\d*/g, '20261211-hero32');
+		out = out.replace(/20261211-hero\d*/g, '20261211-hero33');
 	}
 	/* Scene layout lives in hero-pin/scene.js — do not re-override positions here (#5157). */
 	if (path === '/js/url-review-hero/scene.js') {
@@ -152,15 +160,25 @@ function applyHeroReadability(path, body) {
 }
 
 export async function proxyProduct(request, url) {
+	const path = url.pathname;
+	/* Pin must short-circuit before any upstream/edge cache (#5157). */
+	if (Object.prototype.hasOwnProperty.call(HERO_PIN_BODIES, path)) {
+		return new Response(HERO_PIN_BODIES[path], {
+			status: 200,
+			headers: {
+				'Content-Type': mimeForPin(path),
+				'Cache-Control': 'no-store, no-cache, must-revalidate',
+				'X-Product-Host': 'qalabreview.com',
+				'X-Hero-Pin': 'hero33',
+			},
+		});
+	}
 	const res = await fetchUpstream(request, url);
 	if (res.status >= 300 && res.status < 400) {
 		return new Response('Product origin redirected; edge-og proxy bypass missing.', { status: 502 });
 	}
 	const headers = new Headers(res.headers);
 	headers.delete('content-security-policy');
-	headers.set('Cache-Control', 'no-store');
-	// Hero layout still iterating (#5157) — do not edge-cache rewritten bodies.
-	if (HERO_READABILITY.has(url.pathname)) headers.set('Cache-Control', 'no-store');
 	headers.set('X-Product-Host', 'qalabreview.com');
 	let type = headers.get('content-type') || '';
 	// jsDelivr serves HTML as text/plain; browsers need text/html for the review pages.
@@ -168,7 +186,6 @@ export async function proxyProduct(request, url) {
 		type = 'text/html; charset=utf-8';
 		headers.set('Content-Type', type);
 	}
-	const path = url.pathname;
 	const isPinnedHero = Object.prototype.hasOwnProperty.call(HERO_PIN_BODIES, path);
 	const rewriteText =
 		res.status === 200 &&
@@ -181,7 +198,9 @@ export async function proxyProduct(request, url) {
 			body = applyHeroReadability(path, body);
 		}
 		headers.delete('content-length');
+		headers.set('Cache-Control', 'no-store');
 		return new Response(body, { status: res.status, headers });
 	}
+	headers.set('Cache-Control', headers.get('Cache-Control') || 'public, max-age=60');
 	return new Response(res.body, { status: res.status, headers });
 }
