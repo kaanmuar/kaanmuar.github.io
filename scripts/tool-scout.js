@@ -336,7 +336,18 @@ async function run(date) {
 	const now = Date.now();
 	const drift = auditNow(text);
 	const seen = readSeen();
-	const found = scout(text, seen, now);
+	// Rate limits must not leave Jarvis at never_run: still write learn + memory (#5090).
+	let found = [];
+	let rateLimited = false;
+	try {
+		found = scout(text, seen, now);
+	} catch (error) {
+		const msg = String((error && error.message) || error || '');
+		if (!/rate limit|secondary rate/i.test(msg)) throw error;
+		rateLimited = true;
+		console.warn(msg);
+		console.warn('Tool scout: continuing with arsenal drift only so learn/memory still land.');
+	}
 	for (const { corner, groups } of found) for (const g of Object.keys(groups)) for (const c of groups[g]) seen[c.slug] = { first: date, corner: corner.id, license: c.license };
 	fs.mkdirSync(path.join(DIR, 'reports'), { recursive: true });
 	const fresh = found.reduce((n, f) => n + f.groups.permissive.length + f.groups.attribution.length + f.groups.isolate.length, 0);
@@ -353,13 +364,26 @@ async function run(date) {
 		traps: groups.trap.length + groups.unknown.length,
 	}));
 	// Learn is private (#4237): cache for the scout + Jarvis Learn tab via Firestore sync — never the public PR body.
-	const learned = Learn.learnFile('tool', { drift: real, candidates: fresh, traps, flags, corners }, now);
+	const learned = Learn.learnFile(
+		'tool',
+		{ drift: real, candidates: fresh, traps, flags, corners, rateLimited },
+		now
+	);
 	await Learn.syncFile('tool').catch(() => null);
-	const body = report(date, drift, found);
+	const body =
+		report(date, drift, found) +
+		(rateLimited
+			? '\n## Rate limit\n\nGitHub search hit a rate limit; candidate corners were skipped this run. Drift above still counts. Retry later or use a PAT with higher quota.\n'
+			: '');
 	fs.writeFileSync(path.join(DIR, 'reports', date + '.md'), body);
 	fs.writeFileSync(SEEN, JSON.stringify(seen, null, '\t') + '\n');
-	if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `findings=${fresh + real > 0}\ndrift=${real}\ncandidates=${fresh}\n`);
-	return { drift: real, candidates: fresh, body, learn: learned.slice };
+	if (process.env.GITHUB_OUTPUT) {
+		fs.appendFileSync(
+			process.env.GITHUB_OUTPUT,
+			`findings=${fresh + real > 0}\ndrift=${real}\ncandidates=${fresh}\nrate_limited=${rateLimited}\n`
+		);
+	}
+	return { drift: real, candidates: fresh, body, learn: learned.slice, rateLimited };
 }
 
 /** One fact card for any repo (#4039). It states facts and flags only; the verdict is a person's or an agent's. */

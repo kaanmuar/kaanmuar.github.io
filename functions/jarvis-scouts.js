@@ -7,6 +7,53 @@ const Learn = require('./scout-learn');
 const clean = (error) => String((error && error.message) || error || 'failed').slice(0, 200);
 const block = (rows, extra) => Object.assign({ ok: true, rows: rows || [] }, extra || {});
 
+/** Live committed scout artifacts on the site (workflows push these even when FIREBASE_SA is missing). */
+async function liveJson(fetchImpl, path, now) {
+	if (!fetchImpl) return null;
+	try {
+		const res = await fetchImpl(ORIGIN + path + '?t=' + Math.floor((Number(now) || Date.now()) / 3600000), {
+			signal: AbortSignal.timeout(10000),
+			cache: 'no-store',
+		});
+		if (!res.ok) return null;
+		return await res.json();
+	} catch (_) {
+		return null;
+	}
+}
+
+/** Seed Firestore learn from a live artifact once so health / Learn stop saying never_run (#5090). */
+async function seedLearnFromArtifact(db, scout, at, stats) {
+	if (!db || !at) return null;
+	try {
+		const prior = await Learn.loadDb(db, scout);
+		if (prior.runs > 0) return prior;
+		return await Learn.upsertState(
+			db,
+			Object.assign(Learn.emptyState(scout), {
+				scout,
+				private: true,
+				at,
+				runs: 1,
+				lastStats: stats || {},
+				lessons: ['Seeded from live artifact while FIREBASE_SERVICE_ACCOUNT was missing in Actions (#5090).'],
+			})
+		);
+	} catch (_) {
+		return null;
+	}
+}
+
+function draftsStamp(rows) {
+	const list = Array.isArray(rows) ? rows : [];
+	let latest = '';
+	for (const row of list) {
+		const at = row && (row.createdAt || row.at || '');
+		if (at && at > latest) latest = at;
+	}
+	return latest;
+}
+
 const workflow = (id, file, label, note) => ({
 	id,
 	job: file,
@@ -253,41 +300,60 @@ async function houndStub(db, needs) {
 	return Object.assign(out, { queued: Number(out.stats.queued) || 0 });
 }
 
-async function trendingStub(db, needs) {
+async function trendingStub(db, needs, fetchImpl, now) {
 	const link = {
 		label: 'scout-trending-drafts.js',
 		url: 'https://github.com/' + REPO + '/blob/main/scripts/scout-trending-drafts.js',
 		purpose: 'Weekly hashtag drafts for Jarvis review (#3814); file-first, no auto-publish.',
 	};
-	if (!db) {
-		needs.push('trending: no db; using static stub.');
-		return { ok: true, drafts: 0, latest: '', link, rows: [] };
-	}
+	let live = null;
 	try {
-		const snap = await db.collection('jarvis_settings').doc('scout-drafts').get();
-		const data = snap.exists ? snap.data() : null;
-		const drafts = data && Array.isArray(data.drafts) ? data.drafts : [];
-		return {
-			ok: true,
-			drafts: drafts.length,
-			latest: (data && data.at) || '',
-			at: (data && data.at) || '',
-			link,
-			rows: drafts
-				.filter((d) => d && typeof d === 'object')
-				.slice(0, 20)
-				.map((d, i) => ({
-					id: d.id || String(i),
-					label: d.title || d.hook || d.id || 'draft ' + (i + 1),
-					note: d.network || d.tag || '',
-					status: d.status || 'pending',
-					url: d.url || '',
-				})),
-		};
+		live = await liveJson(fetchImpl, '/assets/social/scout-drafts.json', now);
 	} catch (error) {
-		needs.push('trending: ' + clean(error));
-		return { ok: false, drafts: null, latest: '', link, rows: [], error: clean(error) };
+		needs.push('trending live: ' + clean(error));
 	}
+	const liveRows = Array.isArray(live) ? live : [];
+	const liveAt = draftsStamp(liveRows);
+	let store = null;
+	if (db) {
+		try {
+			const snap = await db.collection('jarvis_settings').doc('scout-drafts').get();
+			store = snap.exists ? snap.data() : null;
+		} catch (error) {
+			needs.push('trending: ' + clean(error));
+			return {
+				ok: false,
+				drafts: liveRows.length || null,
+				latest: liveAt,
+				at: liveAt,
+				link,
+				rows: [],
+				error: clean(error),
+			};
+		}
+	} else if (!liveRows.length) {
+		needs.push('trending: no db; using static stub.');
+	}
+	const storeDrafts = store && Array.isArray(store.drafts) ? store.drafts : [];
+	const drafts = liveRows.length ? liveRows : storeDrafts;
+	const latest = liveAt || (store && store.at) || draftsStamp(storeDrafts) || '';
+	return {
+		ok: true,
+		drafts: drafts.length,
+		latest,
+		at: latest,
+		link,
+		rows: drafts
+			.filter((d) => d && typeof d === 'object')
+			.slice(0, 20)
+			.map((d, i) => ({
+				id: d.id || String(i),
+				label: d.title || d.hook || d.draft || d.id || 'draft ' + (i + 1),
+				note: d.network || d.tag || '',
+				status: d.status || 'pending',
+				url: d.url || '',
+			})),
+	};
 }
 
 async function source(ctx) {
@@ -320,8 +386,16 @@ async function source(ctx) {
 		needs.push('github-work: no peer hook.');
 	}
 
-	const trending = await trendingStub(ctx.db, needs);
+	const trending = await trendingStub(ctx.db, needs, ctx.fetch, now);
 	const trendingLearn = await learnStub(ctx.db, 'trending', needs, { link: trending.link || null });
+	if (trending.latest && !(trendingLearn.runs > 0)) {
+		await seedLearnFromArtifact(ctx.db, 'trending', trending.latest, { drafts: trending.drafts || 0 });
+		Object.assign(trendingLearn, {
+			at: trending.latest,
+			latest: trending.latest,
+			runs: Math.max(1, trendingLearn.runs || 0),
+		});
+	}
 	const hound = await houndStub(ctx.db, needs);
 	const fieldSweep = await learnStub(ctx.db, 'field-sweep', needs, {
 		link: {
@@ -339,6 +413,21 @@ async function source(ctx) {
 			},
 		],
 	});
+	if (!(fieldSweep.runs > 0)) {
+		const proposals = await liveJson(ctx.fetch, '/assets/social/proposals.json', now);
+		const built = proposals && (proposals.built || (proposals.learn && proposals.learn.at) || '');
+		if (built) {
+			const proposed = Array.isArray(proposals.proposals) ? proposals.proposals.length : 0;
+			const sources = proposals.sources && typeof proposals.sources === 'object' ? Object.keys(proposals.sources).length : 0;
+			await seedLearnFromArtifact(ctx.db, 'field-sweep', built, { proposed, sources, failedSources: 0 });
+			Object.assign(fieldSweep, {
+				at: built,
+				latest: built,
+				runs: 1,
+				stats: Object.assign({}, fieldSweep.stats, { proposed, sources }),
+			});
+		}
+	}
 	const bufferMedia = await learnStub(ctx.db, 'buffer-media', needs, {
 		link: {
 			label: 'buffer-media-scout.js',
@@ -355,6 +444,19 @@ async function source(ctx) {
 			},
 		],
 	});
+	if (!(bufferMedia.runs > 0)) {
+		const media = await liveJson(ctx.fetch, '/assets/social/buffer-media.json', now);
+		const at = media && (media.at || (media.learn && media.learn.at) || '');
+		if (at) {
+			const stats = {
+				findings: Number(media.total) || 0,
+				total: Number(media.total) || 0,
+				needsRemedia: !!media.needsRemedia,
+			};
+			await seedLearnFromArtifact(ctx.db, 'buffer-media', at, stats);
+			Object.assign(bufferMedia, { at, latest: at, runs: 1, stats: Object.assign({}, bufferMedia.stats, stats) });
+		}
+	}
 	const promoter = await learnStub(ctx.db, 'promoter', needs, {
 		link: {
 			label: 'promoter-scout.js',
@@ -496,20 +598,31 @@ async function source(ctx) {
 		return { scout, label, at: at || '', ok: hs.ok, status: hs.status, note: note || '' };
 	};
 	const toolRun = tools && tools.run;
-	const toolAt = toolRun ? toolRun.at || toolRun.date || '' : '';
+	const toolLearnAt = (tools && tools.learn && tools.learn.at) || '';
+	const toolAt = (toolRun && (toolRun.at || toolRun.date)) || toolLearnAt || '';
 	const trendingAt = trendingLearn.latest || trending.latest || '';
 	const healthRows = [
 		rowHealth('engagement', 'Engagement meta', (meta && (meta.at || meta.endedAt)) || '', !(meta && meta.error)),
-		rowHealth('tool', 'Tool scout', toolAt, !!toolRun),
+		rowHealth('tool', 'Tool scout', toolAt, !!(toolRun || toolLearnAt)),
 		rowHealth(
 			'trending',
 			'Trending drafts',
 			trendingAt,
 			trending.ok !== false && !!(trendingLearn.runs || trendingAt)
 		),
-		rowHealth('field-sweep', 'Field sweep', fieldSweep.latest || '', fieldSweep.ok !== false && !!fieldSweep.runs),
+		rowHealth(
+			'field-sweep',
+			'Field sweep',
+			fieldSweep.latest || '',
+			fieldSweep.ok !== false && !!(fieldSweep.runs || fieldSweep.latest)
+		),
 		rowHealth('hound', 'Hound pack', hound.latest || '', hound.ok !== false && !!hound.latest),
-		rowHealth('buffer-media', 'Buffer media', bufferMedia.latest || '', bufferMedia.ok !== false && !!bufferMedia.runs),
+		rowHealth(
+			'buffer-media',
+			'Buffer media',
+			bufferMedia.latest || '',
+			bufferMedia.ok !== false && !!(bufferMedia.runs || bufferMedia.latest)
+		),
 		rowHealth('promoter', 'Promoter', promoter.latest || '', promoter.ok !== false && !!promoter.runs),
 		rowHealth(
 			'agency-prospect',

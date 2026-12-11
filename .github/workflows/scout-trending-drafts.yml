@@ -41,7 +41,7 @@ jobs:
             printf '%s' "$FIREBASE_SERVICE_ACCOUNT" >"$RUNNER_TEMP/firebase-sa.json"
             echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/firebase-sa.json" >>"$GITHUB_ENV"
           else
-            echo "::warning::FIREBASE_SERVICE_ACCOUNT missing; trending learn will not sync to Jarvis."
+            echo "::warning::FIREBASE_SERVICE_ACCOUNT missing; trending learn lands via trending-scout-data → Jarvis github-work (#5090)."
           fi
       - name: Refresh trending tags and write drafts only
         id: scout
@@ -54,6 +54,9 @@ jobs:
           else
             echo "count=0" >> "$GITHUB_OUTPUT"
           fi
+      - name: Save scout learn memory
+        if: success()
+        run: bash scripts/scout-learn-push.sh trending trending-scout-data "Trending drafts learn (#5090)"
       - name: Commit draft queue only
         run: |
           set -euo pipefail

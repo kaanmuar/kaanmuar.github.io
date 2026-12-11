@@ -846,7 +846,8 @@ async function scoutPart(gh, open, now, db) {
 		.map((i) => ({ number: i.number, title: String(i.title || '').slice(0, 160), url: i.html_url || '' }));
 	let learn = null;
 	try {
-		// Sync private CLI learn caches from data branches into Firestore when present (#4714).
+		// Sync private CLI learn caches from data branches into Firestore when present (#4714 / #5090).
+		// FIREBASE_SERVICE_ACCOUNT is often unset in Actions; workflows push learn JSON here instead.
 		if (db) {
 			const pullLearn = async (scout, ref, file) => {
 				const row = await gh.get('repos/' + REPO + '/contents/' + file + '?ref=' + ref).catch(() => null);
@@ -854,9 +855,9 @@ async function scoutPart(gh, open, now, db) {
 				const raw = JSON.parse(Buffer.from(row.content, 'base64').toString('utf8'));
 				if (raw && raw.runs > 0) await Learn.upsertState(db, Object.assign({ scout, private: true }, raw));
 			};
-			await pullLearn('tool', 'tool-scout-data', 'tool.json');
-			await pullLearn('hound', 'hound-scouts-data', 'hound.json');
-			await pullLearn('promoter', 'promoter-scout-data', 'promoter.json');
+			for (const [scout, meta] of Object.entries(Learn.LEARN_BRANCHES || {})) {
+				await pullLearn(scout, meta.branch, meta.file);
+			}
 			const fromDb = await Learn.loadDb(db, 'tool');
 			if (fromDb.runs > 0 || (fromDb.openQuestions || []).length) learn = Learn.jarvisSlice(fromDb);
 		}

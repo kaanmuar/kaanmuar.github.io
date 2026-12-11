@@ -19,15 +19,17 @@ Jarvis **Learn** tab (web + Android) shows all scouts live and lets Carlos decid
 |---|---|---|
 | `tool` | `scripts/tool-scout.js` | Firestore (+ `tool-scout-data`) |
 | `engagement` | `functions/meta-scout.js` | Firestore via `learnDb` |
-| `field-sweep` | `scripts/field-sweep.js` | Firestore (CI `FIREBASE_SERVICE_ACCOUNT`) |
-| `trending` | `scripts/scout-trending-drafts.js` | Firestore (CI `FIREBASE_SERVICE_ACCOUNT`) |
+| `field-sweep` | `scripts/field-sweep.js` | Firestore (+ `field-sweep-data`; live `proposals.json` seeds health) |
+| `trending` | `scripts/scout-trending-drafts.js` | Firestore (+ `trending-scout-data`; live `scout-drafts.json` seeds health) |
 | `hound` | `scripts/hound-scouts.js` | Firestore (+ `hound-scouts-data`) |
-| `buffer-media` | `scripts/buffer-media-scout.js` | Firestore (CI `FIREBASE_SERVICE_ACCOUNT`) |
+| `buffer-media` | `scripts/buffer-media-scout.js` | Firestore (+ `buffer-media-data`; live `buffer-media.json` seeds health) |
 | `promoter` | `scripts/promoter-scout.js` | Firestore (+ `promoter-scout-data`); outreach stays human-gated |
 | `agency-prospect` | `scripts/agency-scout-ingest.js` (stats from `qa-lab-outreach`) | Firestore; Instantly buy-click stays operational-only (`marketing_sync.agency`) |
 | `live-reports` | `functions/live-reports-scout.js` (+ `scripts/live-reports-scout.js`) | Firestore `jarvis_settings/scout-learn-live-reports` |
 | `pages-weight` | `functions/pages-weight-scout.js` (cloud `pagesWeightScout`; read-only `scripts/pages-weight-scout.js`) | Firestore `jarvis_settings/scout-learn-pages-weight` |
-| `repo-clones` | `scripts/repo-clone-scout.js` | Firestore `jarvis_settings/scout-learn-repo-clones` (CI `FIREBASE_SERVICE_ACCOUNT`) |
+| `repo-clones` | `scripts/repo-clone-scout.js` | Firestore (+ `repo-clone-scout-data`) |
+
+When CI lacks `FIREBASE_SERVICE_ACCOUNT`, workflows push learn JSON with `scripts/scout-learn-push.sh`; Jarvis `scoutPart` pullLearn syncs every `LEARN_BRANCHES` entry (#5090).
 
 Cadence (`ASK_EVERY_MS`): tool 7d, engagement 2d, field-sweep/trending 3d, hound 2d, buffer-media 1d, promoter/agency-prospect 7d, live-reports 2d, pages-weight 7d, repo-clones 7d.
 

@@ -38,13 +38,16 @@ jobs:
             printf '%s' "$FIREBASE_SERVICE_ACCOUNT" >"$RUNNER_TEMP/firebase-sa.json"
             echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/firebase-sa.json" >>"$GITHUB_ENV"
           else
-            echo "::warning::FIREBASE_SERVICE_ACCOUNT missing; field-sweep learn will not sync to Jarvis."
+            echo "::warning::FIREBASE_SERVICE_ACCOUNT missing; field-sweep learn lands via field-sweep-data → Jarvis github-work (#5090)."
           fi
       - name: Sweep the field
         id: sweep
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/field-sweep.js
+      - name: Save scout learn memory
+        if: success()
+        run: bash scripts/scout-learn-push.sh field-sweep field-sweep-data "Field sweep learn (#5090)"
       - name: Commit and push
         run: |
           git config user.name "github-actions[bot]"

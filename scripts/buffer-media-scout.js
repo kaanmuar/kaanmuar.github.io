@@ -157,15 +157,25 @@ async function run(opts = {}) {
 	const rows = scanLedger(book);
 	let scheduled = 0;
 	if (!opts.ledgerOnly && process.env.BUFFER_API_KEY) {
-		const index = batchIndex();
-		const posts = await bufferPosts(['scheduled']);
-		scheduled = posts.length;
-		const found = await scanScheduled(posts, {
-			index,
-			book,
-			fetchImpl: opts.skipHead ? null : fetch,
-		});
-		rows.push(...found);
+		try {
+			const index = batchIndex();
+			const posts = await bufferPosts(['scheduled']);
+			scheduled = posts.length;
+			const found = await scanScheduled(posts, {
+				index,
+				book,
+				fetchImpl: opts.skipHead ? null : fetch,
+			});
+			rows.push(...found);
+		} catch (error) {
+			const msg = String((error && error.message) || error || '');
+			// Buffer auth blips (503) must not mark the scout never_run (#5090).
+			if (/Buffer 503|Authentication service is unavailable|ECONNRESET|ETIMEDOUT/i.test(msg)) {
+				console.warn('::warning::Buffer API unavailable (' + msg.slice(0, 120) + '); ledger-only scan');
+			} else {
+				throw error;
+			}
+		}
 	} else if (!opts.ledgerOnly) {
 		console.log('::warning::BUFFER_API_KEY unset; ledger-only scan');
 	}
