@@ -1,0 +1,71 @@
+{
+	"scout": "buffer-media",
+	"runs": 1,
+	"at": "2026-12-11T09:22:28.741Z",
+	"private": true,
+	"lessons": [
+		"1 Buffer media finding (0 site docs, 0 scheduled dead, 1 ledger fails)."
+	],
+	"knowledge": [
+		{
+			"key": "buffer-media:playbook",
+			"text": "LinkedIn PDF carousel: upload missing {slug}.pdf to the batch Release, then buffer-batch.yml mode=remedia for those batches. Queue uses withLiveAssets feed fallback when the Release PDF 404s. Do not re-run Pages for missing docs.",
+			"at": "2026-12-11T09:22:28.741Z"
+		}
+	],
+	"exceptions": [
+		{
+			"id": "sent-docs-manual",
+			"reason": "Sent LinkedIn documents cannot be remedia’d; delete in the LinkedIn UI → --clear-sent-linkedin → --batch (#4246)."
+		},
+		{
+			"id": "pages-no-docs",
+			"reason": "Pages never hosts /document/*.pdf after #4643; Release flat {slug}.pdf or feed JPG only (#4679)."
+		}
+	],
+	"odds": [
+		{
+			"id": "remedia-clears",
+			"p": 0.12,
+			"claim": "low chance of a send-time media failure from this scan"
+		}
+	],
+	"openQuestions": [
+		{
+			"at": "2026-12-11T09:22:28.741Z",
+			"scout": "buffer-media",
+			"id": "buffer-media:ledger",
+			"text": "1 ledger media failure — retry in Buffer, remedia nearby batches, or ticket?",
+			"why": "ledger media failures",
+			"options": [
+				{
+					"id": "remedia",
+					"label": "Run remedia"
+				},
+				{
+					"id": "ticket",
+					"label": "Ticket it"
+				},
+				{
+					"id": "ignore",
+					"label": "Ignore"
+				},
+				{
+					"id": "later",
+					"label": "Ask later"
+				}
+			],
+			"private": true
+		}
+	],
+	"asked": [],
+	"askedAt": "2026-12-11T09:22:28.741Z",
+	"lastStats": {
+		"siteDocs": 0,
+		"deadAssets": 0,
+		"ledgerFails": 1,
+		"batches": [],
+		"scheduled": 2179,
+		"total": 1
+	}
+}
