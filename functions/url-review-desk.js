@@ -1587,7 +1587,7 @@ const PAGE = `<!DOCTYPE html>
           line.className = "meta fix-rereview";
           line.dataset.state = rr.status;
           if (rr.reportId) {
-            const fresh = Object.assign(document.createElement("a"), { href: "https://carlosandmunoz.com/qa-review.html?report=" + encodeURIComponent(rr.reportId), target: "_blank", rel: "noopener", textContent: " Open the new report" });
+            const fresh = Object.assign(document.createElement("a"), { href: "https://qalabreview.com/qa-review.html?report=" + encodeURIComponent(rr.reportId), target: "_blank", rel: "noopener", textContent: " Open the new report" });
             line.appendChild(fresh);
           }
           if (rr.status === "failed") {
@@ -1603,7 +1603,7 @@ const PAGE = `<!DOCTYPE html>
         block.appendChild(list);
         if (item.reportId) {
           const open = document.createElement("a");
-          open.href = "https://carlosandmunoz.com/qa-review.html?report=" + encodeURIComponent(item.reportId);
+          open.href = "https://qalabreview.com/qa-review.html?report=" + encodeURIComponent(item.reportId);
           open.target = "_blank";
           open.rel = "noopener";
           open.textContent = "Open the report";
@@ -1920,7 +1920,7 @@ const PAGE = `<!DOCTYPE html>
         line.className = "meta fix-diff-rereview";
         block.appendChild(line);
         if (rr.reportId) {
-          const fresh = Object.assign(document.createElement("a"), { href: "https://carlosandmunoz.com/qa-review.html?report=" + encodeURIComponent(rr.reportId), target: "_blank", rel: "noopener", textContent: " Open the new report" });
+          const fresh = Object.assign(document.createElement("a"), { href: "https://qalabreview.com/qa-review.html?report=" + encodeURIComponent(rr.reportId), target: "_blank", rel: "noopener", textContent: " Open the new report" });
           line.appendChild(fresh);
         }
       }
@@ -2063,7 +2063,7 @@ const PAGE = `<!DOCTYPE html>
       }
       if (picked.reportId) {
         const open = document.createElement("a");
-        open.href = "https://carlosandmunoz.com/qa-review.html?report=" + encodeURIComponent(picked.reportId);
+        open.href = "https://qalabreview.com/qa-review.html?report=" + encodeURIComponent(picked.reportId);
         open.target = "_blank";
         open.rel = "noopener";
         open.textContent = "Open the report";

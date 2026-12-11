@@ -38,7 +38,7 @@ const TRIAL = {
 };
 
 const DAY = 24 * 3600000;
-const SITE = 'https://carlosandmunoz.com';
+const SITE = 'https://qalabreview.com';
 const PAGES = {
 	en: 'qa-review.html',
 	es: 'qa-review-es.html',

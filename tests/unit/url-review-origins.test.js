@@ -6,12 +6,16 @@ const origins = require('../../functions/url-review-origins');
 
 const SITE = 'https://' + 'carlosandmunoz.com';
 const SITE_WWW = 'https://' + 'www.carlosandmunoz.com';
+const PRODUCT = 'https://' + 'qalabreview.com';
+const PRODUCT_WWW = 'https://' + 'www.qalabreview.com';
 const PAGES = 'https://' + 'kaanmuar.github.io';
 
 test('prod list omits GitHub Pages host by default', () => {
 	const list = new Set(origins.list({}));
 	assert.equal(list.has(PAGES), false);
 	assert.equal(list.has(SITE), true);
+	assert.equal(list.has(PRODUCT), true);
+	assert.equal(list.has(PRODUCT_WWW), true);
 });
 
 test('REVIEW_ALLOW_GITHUB_IO=1 adds Pages origin', () => {
@@ -31,7 +35,7 @@ test('pick reflects Origin when allowed', () => {
 
 test('pick falls back when Origin is not allowlisted', () => {
 	const req = { get: (h) => (h === 'origin' ? 'https://evil.example' : '') };
-	assert.equal(origins.pick(req, {}), SITE);
+	assert.equal(origins.pick(req, {}), PRODUCT);
 });
 
 test('set matches list length', () => {

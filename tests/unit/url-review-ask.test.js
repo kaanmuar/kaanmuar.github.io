@@ -173,7 +173,7 @@ test('a case left to a person gets real steps in its fixme, with the trackers th
 test('an export drafts the issue as Markdown, a Jira CSV row and a prefilled GitHub link', () => {
 	const result = ask.answer(report(), 'Export F-01 as a GitHub issue', {
 		repo: 'acme/web',
-		reportUrl: 'https://carlosandmunoz.com/qa-review.html?report=' + sample.id,
+		reportUrl: 'https://qalabreview.com/qa-review.html?report=' + sample.id,
 	});
 	assert.equal(result.intent, 'export');
 	assert.equal(result.issue.title, '[carlosandmunoz.com] F-01: HSTS is not sent');
@@ -181,7 +181,7 @@ test('an export drafts the issue as Markdown, a Jira CSV row and a prefilled Git
 		result.issue.body,
 		/\*\*Finding:\*\* F-01 · Security · Fails now · severity medium · priority 61\.1, rank 1/
 	);
-	assert.match(result.issue.body, /\*\*Report:\*\* https:\/\/carlosandmunoz\.com\/qa-review\.html\?report=/);
+	assert.match(result.issue.body, /\*\*Report:\*\* https:\/\/qalabreview\.com\/qa-review\.html\?report=/);
 	assert.match(result.issue.body, /## Fix\n\nSend Strict-Transport-Security/);
 	const [head, row] = result.issue.csv
 		.trim()

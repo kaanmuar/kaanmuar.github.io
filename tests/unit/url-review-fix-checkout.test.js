@@ -13,6 +13,7 @@ const sample = require('./fixtures/review-carlosandmunoz.json');
 const NOW = Date.parse('2026-11-09T12:00:00Z');
 const LANGS = ['en', 'es', 'pt', 'de', 'fr', 'it'];
 const HEADERS = fixOffers.packageById('security-headers');
+const shelfUsd = (pkg, now) => fixOffers.usdOf(pkg, now);
 
 function reportRow(changes) {
 	return Object.assign(
@@ -118,9 +119,9 @@ function deps(db, mailed) {
 
 test('every package price is a capturable PayPal amount, charged at its list price only', () => {
 	for (const pkg of fixOffers.PACKAGES) {
-		assert.ok(core.priceMatches(pkg.usd), pkg.id);
-		const priced = core.chargedUsd({ purpose: 'fix', fixPackage: pkg.id, priceUsd: pkg.usd });
-		assert.equal(priced.usd, pkg.usd);
+		assert.ok(core.priceMatches(pkg.listUsd), pkg.id);
+		const priced = core.chargedUsd({ purpose: 'fix', fixPackage: pkg.id, priceUsd: pkg.listUsd });
+		assert.equal(priced.usd, pkg.listUsd);
 		assert.equal(priced.package, pkg.id);
 	}
 	assert.throws(
@@ -128,8 +129,8 @@ test('every package price is a capturable PayPal amount, charged at its list pri
 			core.chargedUsd({
 				purpose: 'fix',
 				fixPackage: 'security-headers',
-				priceUsd: HEADERS.usd - 10,
-				listUsd: HEADERS.usd,
+				priceUsd: HEADERS.listUsd - 10,
+				listUsd: HEADERS.listUsd,
 			}),
 		/discount/
 	);
@@ -189,7 +190,7 @@ test('only the address that asked may pay, once, for a package request that is n
 	assert.deepEqual(fixCheckout.payable(fixRow({ status: 'quoted' }), 'ANA@example.com', sample.id), {
 		ok: true,
 		package: 'security-headers',
-		usd: HEADERS.usd,
+		usd: shelfUsd(HEADERS),
 		host: row.host,
 		reportId: sample.id,
 	});
@@ -197,7 +198,7 @@ test('only the address that asked may pay, once, for a package request that is n
 
 test('the pay page quote carries the price and the package name in every language', () => {
 	const quote = fixCheckout.quote('performance');
-	assert.equal(quote.usd, fixOffers.packageById('performance').usd);
+	assert.equal(quote.usd, shelfUsd(fixOffers.packageById('performance')));
 	assert.deepEqual(Object.keys(quote.fixPackage.name).sort(), LANGS.slice().sort());
 	assert.equal(fixCheckout.quote('nope'), null);
 });
@@ -279,7 +280,14 @@ test("the desk's done queues the re-review on the request", async () => {
 test('the re-review runs the original address with the original options', () => {
 	const goal = fixRereview.target(reportRow({ frameworks: ['Playwright'], pageLang: 'es', section: true }));
 	assert.equal(goal.url, 'https://carlosandmunoz.com/');
-	assert.deepEqual(goal.options, { frameworks: ['Playwright'], pages: 20, depth: 2, pageLang: 'es', section: true, targeted: true });
+	assert.deepEqual(goal.options, {
+		frameworks: ['Playwright'],
+		pages: 20,
+		depth: 2,
+		pageLang: 'es',
+		section: true,
+		targeted: true,
+	});
 	assert.equal(goal.email, 'ana@example.com');
 	assert.equal(fixRereview.target({ report: { host: 'shop.example.com' } }).url, 'https://shop.example.com/');
 });
@@ -424,7 +432,7 @@ test('a package request answers with its package and price, so the page can star
 		deps(db, [])
 	);
 	assert.equal(res.body.package, 'security-headers');
-	assert.equal(res.body.priceUsd, HEADERS.usd);
+	assert.equal(res.body.priceUsd, shelfUsd(HEADERS));
 });
 
 test('the desk row shows the payment and the re-review', () => {

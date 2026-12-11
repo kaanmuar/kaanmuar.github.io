@@ -10,7 +10,7 @@ const fixOffers = require('./url-review-fix-offers');
 const csat = require('./url-review-csat');
 
 const { FUSION, TEXT, ON_NIGHT } = fusion;
-const SITE = 'https://carlosandmunoz.com';
+const SITE = 'https://qalabreview.com';
 const DEEPER = 'qa@carlosandmunoz.com';
 const ACCOUNT_PAGE = 'qa-review-account.html';
 const ACCOUNT_URL = SITE + '/' + ACCOUNT_PAGE;
@@ -67,7 +67,7 @@ const COPY = {
 			'Or ask for a quote, answered within two working days, or book a 30-minute call.',
 		],
 		fixCta: 'See the ways to fix it',
-		why: 'You get this because a review of {host} was run with this address at carlosandmunoz.com.',
+		why: 'You get this because a review of {host} was run with this address at qalabreview.com.',
 		stop: 'Stop follow-up notes',
 		subjectOpen: '{host} scored {score}/100. The full report is open.',
 		subjectRerun: 'Your review of {host} ran again and is in.',
@@ -140,7 +140,7 @@ const COPY = {
 			'O pide una cotización, con respuesta en dos días hábiles, o agenda una llamada de 30 minutos.',
 		],
 		fixCta: 'Ver las formas de arreglarlo',
-		why: 'Recibes esto porque se hizo una revisión de {host} con este correo en carlosandmunoz.com.',
+		why: 'Recibes esto porque se hizo una revisión de {host} con este correo en qalabreview.com.',
 		stop: 'Dejar de recibir notas',
 		subjectOpen: '{host} sacó {score}/100. El informe completo está abierto.',
 		subjectRerun: 'Tu revisión de {host} se hizo de nuevo y está lista.',
@@ -213,7 +213,7 @@ const COPY = {
 			'Ou peça um orçamento, respondido em dois dias úteis, ou agende uma conversa de 30 minutos.',
 		],
 		fixCta: 'Ver as formas de corrigir',
-		why: 'Você recebe isto porque uma revisão de {host} foi feita com este e-mail em carlosandmunoz.com.',
+		why: 'Você recebe isto porque uma revisão de {host} foi feita com este e-mail em qalabreview.com.',
 		stop: 'Parar de receber notas',
 		subjectOpen: '{host} tirou {score}/100. O relatório completo está aberto.',
 		subjectRerun: 'Sua revisão de {host} rodou de novo e está pronta.',
@@ -286,7 +286,7 @@ const COPY = {
 			'Oder fragen Sie ein Angebot an, beantwortet innerhalb von zwei Werktagen, oder buchen Sie ein 30-Minuten-Gespräch.',
 		],
 		fixCta: 'Wege zur Behebung ansehen',
-		why: 'Sie erhalten diese Nachricht, weil mit dieser Adresse eine Prüfung von {host} auf carlosandmunoz.com gestartet wurde.',
+		why: 'Sie erhalten diese Nachricht, weil mit dieser Adresse eine Prüfung von {host} auf qalabreview.com gestartet wurde.',
 		stop: 'Keine Notizen mehr',
 		subjectOpen: '{host} hat {score}/100. Der vollständige Bericht ist offen.',
 		subjectRerun: 'Ihre Prüfung von {host} lief erneut und ist fertig.',
@@ -359,7 +359,7 @@ const COPY = {
 			'Ou demandez un devis, avec une réponse sous deux jours ouvrés, ou réservez un appel de 30 minutes.',
 		],
 		fixCta: 'Voir les façons de corriger',
-		why: "Vous recevez ce message parce qu'une revue de {host} a été lancée avec cette adresse sur carlosandmunoz.com.",
+		why: "Vous recevez ce message parce qu'une revue de {host} a été lancée avec cette adresse sur qalabreview.com.",
 		stop: 'Ne plus recevoir de notes',
 		subjectOpen: '{host} obtient {score}/100. Le rapport complet est ouvert.',
 		subjectRerun: 'Votre revue de {host} a été relancée et elle est prête.',
@@ -432,7 +432,7 @@ const COPY = {
 			'Oppure chiedi un preventivo, con risposta entro due giorni lavorativi, o prenota una chiamata di 30 minuti.',
 		],
 		fixCta: 'Vedi i modi per correggere',
-		why: 'Ricevi questo messaggio perché con questo indirizzo è stata avviata una revisione di {host} su carlosandmunoz.com.',
+		why: 'Ricevi questo messaggio perché con questo indirizzo è stata avviata una revisione di {host} su qalabreview.com.',
 		stop: 'Non ricevere più note',
 		subjectOpen: '{host} ha preso {score}/100. Il report completo è aperto.',
 		subjectRerun: 'La tua revisione di {host} è stata rifatta ed è pronta.',
@@ -1630,7 +1630,9 @@ function watchDeltaBlock(section) {
 			'14px 28px 4px',
 			false,
 			'font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:23px;color:' + TEXT.body + ';'
-		) + section.mailHtml + '</td></tr>'
+		) +
+		section.mailHtml +
+		'</td></tr>'
 	);
 }
 
@@ -2141,7 +2143,7 @@ function pdfFooter(id, brand) {
 	const left =
 		brand && brand.companyName
 			? String(brand.companyName).replace(/["\\]/g, '') + ' · Report by QA-lab'
-			: 'QA-lab URL Review · carlosandmunoz.com/qa-review.html';
+			: 'QA-lab URL Review · qalabreview.com/qa-review.html';
 	return (
 		'@page{@bottom-left{content:"' +
 		left +
@@ -2412,7 +2414,9 @@ function reportPdf(record, options) {
 		'</span></div>' +
 		'</div>' +
 		(areas ? '<div class="sec"><div class="areas">' + areas + '</div></div>' : '') +
-		(opts.watchDelta && opts.watchDelta.pdfHtml ? '<div class="sec watch-delta">' + opts.watchDelta.pdfHtml + '</div>' : '') +
+		(opts.watchDelta && opts.watchDelta.pdfHtml
+			? '<div class="sec watch-delta">' + opts.watchDelta.pdfHtml + '</div>'
+			: '') +
 		(cf ? comparePdf(CMP_COPY[lang], cf, t, lineOf) : '') +
 		(findings
 			? '<div class="sec"><h2>' +
@@ -2524,7 +2528,7 @@ const SIGN_IN = {
 		link: 'Or open this link in the same browser, on the same device:',
 		button: 'Sign in on this device',
 		device: 'A code or link opened on another device or browser signs no one in and starts no review.',
-		why: 'You get this because a sign-in with this address was asked for at carlosandmunoz.com. If it was not you, ignore this email.',
+		why: 'You get this because a sign-in with this address was asked for at qalabreview.com. If it was not you, ignore this email.',
 	},
 	es: {
 		subject: '{code} es tu código para entrar a QA-lab',
@@ -2533,7 +2537,7 @@ const SIGN_IN = {
 		link: 'O abre este enlace en el mismo navegador, en el mismo dispositivo:',
 		button: 'Entrar en este dispositivo',
 		device: 'Un código o enlace abierto en otro dispositivo o navegador no inicia sesión ni empieza ninguna revisión.',
-		why: 'Recibes esto porque alguien pidió entrar con esta dirección en carlosandmunoz.com. Si no fuiste tú, ignora este correo.',
+		why: 'Recibes esto porque alguien pidió entrar con esta dirección en qalabreview.com. Si no fuiste tú, ignora este correo.',
 	},
 	pt: {
 		subject: '{code} é o seu código de acesso ao QA-lab',
@@ -2542,7 +2546,7 @@ const SIGN_IN = {
 		link: 'Ou abra este link no mesmo navegador, no mesmo dispositivo:',
 		button: 'Entrar neste dispositivo',
 		device: 'Um código ou link aberto em outro dispositivo ou navegador não faz login nem inicia nenhuma revisão.',
-		why: 'Você recebeu isto porque alguém pediu para entrar com este endereço em carlosandmunoz.com. Se não foi você, ignore este e-mail.',
+		why: 'Você recebeu isto porque alguém pediu para entrar com este endereço em qalabreview.com. Se não foi você, ignore este e-mail.',
 	},
 	de: {
 		subject: '{code} ist Ihr Anmeldecode für QA-lab',
@@ -2552,7 +2556,7 @@ const SIGN_IN = {
 		button: 'Auf diesem Gerät anmelden',
 		device:
 			'Ein Code oder Link, der auf einem anderen Gerät oder Browser geöffnet wird, meldet niemanden an und startet keine Prüfung.',
-		why: 'Sie erhalten diese E-Mail, weil auf carlosandmunoz.com eine Anmeldung mit dieser Adresse angefordert wurde. Waren Sie es nicht, ignorieren Sie sie.',
+		why: 'Sie erhalten diese E-Mail, weil auf qalabreview.com eine Anmeldung mit dieser Adresse angefordert wurde. Waren Sie es nicht, ignorieren Sie sie.',
 	},
 	fr: {
 		subject: '{code} est votre code de connexion QA-lab',
@@ -2562,7 +2566,7 @@ const SIGN_IN = {
 		button: 'Me connecter sur cet appareil',
 		device:
 			'Un code ou un lien ouvert sur un autre appareil ou navigateur ne connecte personne et ne lance aucune revue.',
-		why: "Vous recevez ce message parce qu'une connexion avec cette adresse a été demandée sur carlosandmunoz.com. Si ce n'était pas vous, ignorez-le.",
+		why: "Vous recevez ce message parce qu'une connexion avec cette adresse a été demandée sur qalabreview.com. Si ce n'était pas vous, ignorez-le.",
 	},
 	it: {
 		subject: '{code} è il tuo codice di accesso a QA-lab',
@@ -2572,7 +2576,7 @@ const SIGN_IN = {
 		button: 'Accedi su questo dispositivo',
 		device:
 			'Un codice o un link aperto su un altro dispositivo o browser non fa accedere nessuno e non avvia alcuna revisione.',
-		why: 'Ricevi questa email perché su carlosandmunoz.com è stato chiesto un accesso con questo indirizzo. Se non sei stato tu, ignorala.',
+		why: 'Ricevi questa email perché su qalabreview.com è stato chiesto un accesso con questo indirizzo. Se non sei stato tu, ignorala.',
 	},
 };
 
@@ -2731,7 +2735,8 @@ const WATCH_ALERT = {
 		area: '{area} fell from {before} to {now}.',
 		fresh: '{n} new failing or risky finding(s): {titles}',
 		key: '{label}: {title}',
-		payment: 'The third-party scripts on your payment pages changed since the last check. Compare them with your script list.',
+		payment:
+			'The third-party scripts on your payment pages changed since the last check. Compare them with your script list.',
 		groups: { secrets: 'New secret exposed', takeover: 'Subdomain takeover risk', tls: 'TLS regression' },
 		button: 'Open your account',
 		once: 'You get this mail only when something gets worse. Turn the watch off from your account.',
@@ -2744,7 +2749,8 @@ const WATCH_ALERT = {
 		area: '{area} bajó de {before} a {now}.',
 		fresh: '{n} hallazgo(s) nuevo(s) en fallo o riesgo: {titles}',
 		key: '{label}: {title}',
-		payment: 'Los scripts de terceros de tus páginas de pago cambiaron desde la última revisión. Compáralos con tu lista de scripts.',
+		payment:
+			'Los scripts de terceros de tus páginas de pago cambiaron desde la última revisión. Compáralos con tu lista de scripts.',
 		groups: { secrets: 'Nuevo secreto expuesto', takeover: 'Riesgo de toma de subdominio', tls: 'Regresión de TLS' },
 		button: 'Abrir tu cuenta',
 		once: 'Recibes este correo solo cuando algo empeora. Apaga la vigilancia desde tu cuenta.',
@@ -2757,7 +2763,8 @@ const WATCH_ALERT = {
 		area: '{area} caiu de {before} para {now}.',
 		fresh: '{n} novo(s) achado(s) em falha ou risco: {titles}',
 		key: '{label}: {title}',
-		payment: 'Os scripts de terceiros das suas páginas de pagamento mudaram desde a última verificação. Compare-os com a sua lista de scripts.',
+		payment:
+			'Os scripts de terceiros das suas páginas de pagamento mudaram desde a última verificação. Compare-os com a sua lista de scripts.',
 		groups: { secrets: 'Novo segredo exposto', takeover: 'Risco de tomada de subdomínio', tls: 'Regressão de TLS' },
 		button: 'Abrir sua conta',
 		once: 'Você recebe este e-mail só quando algo piora. Desligue a vigilância na sua conta.',
@@ -2770,8 +2777,13 @@ const WATCH_ALERT = {
 		area: '{area} sank von {before} auf {now}.',
 		fresh: '{n} neue(r) Befund(e) mit Fehler oder Risiko: {titles}',
 		key: '{label}: {title}',
-		payment: 'Die Skripte von Dritten auf Ihren Zahlungsseiten haben sich seit der letzten Prüfung geändert. Vergleichen Sie sie mit Ihrer Skriptliste.',
-		groups: { secrets: 'Neues Geheimnis offengelegt', takeover: 'Risiko der Subdomain-Übernahme', tls: 'TLS-Rückschritt' },
+		payment:
+			'Die Skripte von Dritten auf Ihren Zahlungsseiten haben sich seit der letzten Prüfung geändert. Vergleichen Sie sie mit Ihrer Skriptliste.',
+		groups: {
+			secrets: 'Neues Geheimnis offengelegt',
+			takeover: 'Risiko der Subdomain-Übernahme',
+			tls: 'TLS-Rückschritt',
+		},
 		button: 'Ihr Konto öffnen',
 		once: 'Sie erhalten diese Mail nur, wenn etwas schlechter wird. Schalten Sie die Überwachung in Ihrem Konto aus.',
 	},
@@ -2783,8 +2795,13 @@ const WATCH_ALERT = {
 		area: '{area} est passé de {before} à {now}.',
 		fresh: '{n} nouveau(x) constat(s) en échec ou à risque : {titles}',
 		key: '{label} : {title}',
-		payment: 'Les scripts tiers de vos pages de paiement ont changé depuis la dernière vérification. Comparez-les à votre liste de scripts.',
-		groups: { secrets: 'Nouveau secret exposé', takeover: 'Risque de prise de contrôle de sous-domaine', tls: 'Régression TLS' },
+		payment:
+			'Les scripts tiers de vos pages de paiement ont changé depuis la dernière vérification. Comparez-les à votre liste de scripts.',
+		groups: {
+			secrets: 'Nouveau secret exposé',
+			takeover: 'Risque de prise de contrôle de sous-domaine',
+			tls: 'Régression TLS',
+		},
 		button: 'Ouvrir votre compte',
 		once: 'Vous ne recevez ce mail que lorsque quelque chose se dégrade. Désactivez la surveillance depuis votre compte.',
 	},
@@ -2796,8 +2813,13 @@ const WATCH_ALERT = {
 		area: '{area} è sceso da {before} a {now}.',
 		fresh: '{n} nuovo/i risultato/i in errore o a rischio: {titles}',
 		key: '{label}: {title}',
-		payment: 'Gli script di terze parti delle tue pagine di pagamento sono cambiati dall’ultimo controllo. Confrontali con il tuo elenco di script.',
-		groups: { secrets: 'Nuovo segreto esposto', takeover: 'Rischio di takeover del sottodominio', tls: 'Regressione TLS' },
+		payment:
+			'Gli script di terze parti delle tue pagine di pagamento sono cambiati dall’ultimo controllo. Confrontali con il tuo elenco di script.',
+		groups: {
+			secrets: 'Nuovo segreto esposto',
+			takeover: 'Rischio di takeover del sottodominio',
+			tls: 'Regressione TLS',
+		},
 		button: 'Apri il tuo account',
 		once: 'Ricevi questa email solo quando qualcosa peggiora. Disattiva il monitoraggio dal tuo account.',
 	},
@@ -3093,8 +3115,7 @@ function watchAlertMail(record, options) {
 	const subjectVars = { host, before: cmp.before, now: cmp.now };
 	const lines = (o.reasons || []).map((reason) => {
 		if (reason.code === 'drop') return fill(t.drop, { before: reason.before, now: reason.now });
-		if (reason.code === 'area')
-			return fill(t.area, { area: reason.area, before: reason.before, now: reason.now });
+		if (reason.code === 'area') return fill(t.area, { area: reason.area, before: reason.before, now: reason.now });
 		if (reason.code === 'key')
 			return fill(t.key, { label: t.groups[reason.group] || reason.group, title: reason.title });
 		if (reason.code === 'payment') return t.payment;

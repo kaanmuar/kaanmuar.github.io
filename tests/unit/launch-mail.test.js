@@ -88,7 +88,7 @@ test('the outreach mail leads with the safety checks and fixed prices, names the
 		'en',
 		{
 			host: 'bakery.example',
-			reportUrl: 'https://carlosandmunoz.com/qa-review.html?report=r1',
+			reportUrl: 'https://qalabreview.com/qa-review.html?report=r1',
 			date: '2026-11-09',
 			count: 14,
 			critical: 1,
@@ -104,7 +104,7 @@ test("the student mail offers the outreach trial's days and percent, and the fix
 	LANGS.forEach((lang) => {
 		const mail = launchMail.studentOutreachMail(
 			lang,
-			{ name: 'Sam', trialUrl: 'https://carlosandmunoz.com/qa-review.html?trial=TRY-AB12CD', stopUrl: STOP },
+			{ name: 'Sam', trialUrl: 'https://qalabreview.com/qa-review.html?trial=TRY-AB12CD', stopUrl: STOP },
 			{ now: DURING }
 		);
 		assert.ok(mail.text.includes(String(trial.followup.student)), lang);

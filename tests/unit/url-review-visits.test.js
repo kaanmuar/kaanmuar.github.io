@@ -36,7 +36,7 @@ test('a view opens a visit on the account; beats add the visible time, capped be
 	assert.equal(first.fresh, true);
 	await ping(store, session, 'beat', T0 + 30 * S);
 	await ping(store, session, 'beat', T0 + 60 * S);
-	await ping(store, session, 'view', T0 + 70 * S, { page: 'https://carlosandmunoz.com/qa-review-account.html?x=1' });
+	await ping(store, session, 'view', T0 + 70 * S, { page: 'https://qalabreview.com/qa-review-account.html?x=1' });
 	await ping(store, session, 'beat', T0 + 10 * 60 * S);
 	const [visit] = rows(store);
 	assert.equal(rows(store).length, 1);

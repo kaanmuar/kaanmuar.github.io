@@ -36,7 +36,7 @@ const ledgerOf = (posts) => ({ version: 1, posts });
 test("the channel description names the Mini App, the review page and the face page, within Telegram's 255 characters", () => {
 	const text = tg.channelDescription();
 	assert.ok(text.length <= 255, text.length + ' characters');
-	['t.me/qalab_live_bot/live', 'carlosandmunoz.com/qa-review.html', 'carlosandmunoz.com/qalaburlreview.html'].forEach(
+	['t.me/qalab_live_bot/live', 'qalabreview.com/qa-review.html', 'carlosandmunoz.com/qalaburlreview.html'].forEach(
 		(link) => assert.ok(text.includes(link), link)
 	);
 });

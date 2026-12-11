@@ -53,7 +53,7 @@ const MONTHLY_PLANS = [
 ];
 const DAY_MS = 24 * 60 * 60 * 1000;
 const RENEW_MS = 3 * DAY_MS;
-const ACCOUNT_URL = 'https://carlosandmunoz.com/qa-review-account.html';
+const ACCOUNT_URL = 'https://qalabreview.com/qa-review-account.html';
 
 const LANGS = ['en', 'es', 'pt', 'de', 'fr', 'it'];
 const COUNTRY_LANG = {

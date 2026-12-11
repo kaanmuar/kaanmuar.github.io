@@ -264,7 +264,7 @@ const LAYERS = [
 	'Platform',
 	'API',
 ];
-const USER_AGENT = 'CarlosMunozReview/1.0 (+https://carlosandmunoz.com/qa-review.html)';
+const USER_AGENT = 'CarlosMunozReview/1.0 (+https://qalabreview.com/qa-review.html)';
 // A rescue of a failed review (#3080) reads as a person's Chrome, as the browser already does for a host that cuts the tag off (#1182).
 // Every plain request inside reviewTarget(url, { readAs: "chrome" }) and probeRead(url, { readAs: "chrome" }) carries these headers.
 const READ_AS = new (require('async_hooks').AsyncLocalStorage)();
@@ -1255,7 +1255,7 @@ function signReport(report) {
 			.slice(0, 16)
 			.replace(/(.{4})/g, '$1·')
 			.replace(/·$/, '');
-	return { alg: 'SHA-256', sha256, mark, issuer: 'QA-lab URL Review', origin: 'https://carlosandmunoz.com' };
+	return { alg: 'SHA-256', sha256, mark, issuer: 'QA-lab URL Review', origin: 'https://qalabreview.com' };
 }
 
 function sameFrameworks(left, right) {
@@ -7273,7 +7273,9 @@ async function reviewTarget(rawUrl, hooks) {
 					});
 				},
 				audit: (row) =>
-					auditProbe(Object.assign({ method: row.check, host: ownerProofs.hostOf(origin.hostname), proof: 'site' }, row)),
+					auditProbe(
+						Object.assign({ method: row.check, host: ownerProofs.hostOf(origin.hostname), proof: 'site' }, row)
+					),
 				allowed: (path) => !robots.length || robotsAllows(path, robots),
 				halt,
 			}),
@@ -7712,11 +7714,7 @@ async function reviewTarget(rawUrl, hooks) {
 		}
 	}
 	if (result.browser && result.browser.shots) {
-		if (
-			result.browser.captureBundleZip ||
-			result.browser.captureBundleZipRef ||
-			JSON.stringify(result).length > 850000
-		)
+		if (result.browser.captureBundleZip || result.browser.captureBundleZipRef || JSON.stringify(result).length > 850000)
 			delete result.browser.shots;
 	}
 	return result;

@@ -15,7 +15,8 @@ const fixOffers = require('./url-review-fix-offers');
 const COPY = require('./launch-mail-copy');
 
 const { SITE, POSTAL, esc, fill, langOf, pageUrl } = base;
-const ASSETS = SITE + '/assets/mail/launch/';
+// Mail heroes stay on the Pages CDN; product links use SITE (qalabreview.com).
+const ASSETS = 'https://carlosandmunoz.com/assets/mail/launch/';
 const LEGAL_URL = SITE + '/qa-review-legal.html';
 const ACCOUNT_URL = SITE + '/qa-review-account.html';
 const OPTIONS = ['glass', 'night', 'editorial'];

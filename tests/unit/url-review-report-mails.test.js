@@ -1,6 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const customerMail = require('../../functions/url-review-customer-mail.js');
+const fixOffers = require('../../functions/url-review-fix-offers.js');
 const { summarizePeriod, reportRows, reportSubject, slimReview } = require('../../functions/url-review-mail.js');
 const { ownerMail, ownerRows } = require('../../functions/owner-mail.js');
 const report = require('./fixtures/review-wordpress.json');
@@ -137,7 +138,7 @@ test('a review with neither a score nor findings says nothing came up, without p
 test('the PDF footer and page numbers sit in the page margin, not in a fixed box over the content', () => {
 	const { html } = customerMail.reportPdf(record);
 	assert.doesNotMatch(html, /\.foot\{|class="foot"/);
-	assert.match(html, /@bottom-left\{content:"QA-lab URL Review · carlosandmunoz\.com\/qa-review\.html"/);
+	assert.match(html, /@bottom-left\{content:"QA-lab URL Review · qalabreview\.com\/qa-review\.html"/);
 	assert.match(html, /@bottom-right\{content:"r7Kq2mWx9" "  ·  " counter\(page\) " \/ " counter\(pages\)/);
 	assert.match(customerMail.reportPdf(Object.assign({}, record, { id: 'a"}b' })).html, /content:"ab"/);
 	assert.match(html, /<span class="url">https:\/\/wordpress\.org\/<\/span>/);
@@ -393,16 +394,17 @@ test('an unpaid PDF frosts the problem titles of the comparison, and an open one
 });
 
 test("a report mail with findings offers the ways to fix them, from the cheapest package, in the reader's language (#3331)", () => {
+	const floor = Math.min(...fixOffers.PACKAGES.map((pkg) => fixOffers.usdOf(pkg)));
 	const mail = customerMail.reportMail(record, {});
 	assert.match(mail.html, /Fix what it found/);
-	assert.match(mail.html, /Fixed-price packages from US\$69, paid with PayPal/);
+	assert.match(mail.html, new RegExp(`Fixed-price packages from US\\$${floor}, paid with PayPal`));
 	assert.match(
 		mail.text,
-		/^See the ways to fix it: https:\/\/carlosandmunoz\.com\/qa-review\.html\?report=r7Kq2mWx9&utm_campaign=report-fix/m
+		/^See the ways to fix it: https:\/\/qalabreview\.com\/qa-review\.html\?report=r7Kq2mWx9&utm_campaign=report-fix/m
 	);
 	assert.match(
 		customerMail.reportMail(Object.assign({}, record, { lang: 'es' }), {}).html,
-		/Paquetes de precio fijo desde US\$69/
+		new RegExp(`Paquetes de precio fijo desde US\\$${floor}`)
 	);
 	const clear = JSON.parse(JSON.stringify(report));
 	clear.insights.findings = [];
@@ -444,7 +446,10 @@ test('the quarter-hour URL review report mails only when a real person ran a rev
 	const path = require('path');
 	const ops = require('../../functions/ops-schedule.js');
 	const index = fs.readFileSync(path.join(__dirname, '../../functions/index.js'), 'utf8');
-	const fn = index.slice(index.indexOf('async function sendReviewPeriodReport'), index.indexOf('const withReviewReport'));
+	const fn = index.slice(
+		index.indexOf('async function sendReviewPeriodReport'),
+		index.indexOf('const withReviewReport')
+	);
 	assert.match(fn, /period === 'quarter' && !reviews\.length\) return null/);
 	assert.doesNotMatch(fn, /!opens\.length/);
 	assert.match(ops.job('emailQuarterReviewReport').what, /real person ran a review/);

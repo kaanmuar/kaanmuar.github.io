@@ -62,7 +62,7 @@ test('a finished competitor comparison is mailed with the scores, problems, and 
 	assert.match(body, /Medellín, CO/);
 	assert.match(notice.respondUrl, /report=1da3e97435771b0a24&vs=d82f8cb45ec6484174/);
 	const laid = owner.ownerMail(notice);
-	assert.match(laid.text, /Respond: https:\/\/carlosandmunoz.com\/qa-review.html\?report=/);
+	assert.match(laid.text, /Respond: https:\/\/qalabreview.com\/qa-review.html\?report=/);
 	assert.match(laid.html, /Open the comparison/);
 });
 

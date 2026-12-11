@@ -20,7 +20,8 @@ const AUTH_URL = 'https://accounts.google.com/o/oauth2/v2/auth';
 const TOKEN_URL = 'https://oauth2.googleapis.com/token';
 const REVOKE_URL = 'https://oauth2.googleapis.com/revoke';
 const SITES_URL = 'https://www.googleapis.com/webmasters/v3/sites';
-const DEFAULT_REDIRECT_ORIGINS = 'https://carlosandmunoz.com,http://127.0.0.1:8765';
+const DEFAULT_REDIRECT_ORIGINS =
+	'https://qalabreview.com,https://www.qalabreview.com,https://carlosandmunoz.com,https://www.carlosandmunoz.com,http://127.0.0.1:8765';
 
 function fail(status, error, extra) {
 	return Object.assign({ ok: false, status, error }, extra || {});
@@ -321,7 +322,10 @@ async function listSites(store, input) {
 	});
 	const data = await res.json().catch(() => ({}));
 	if (!res.ok)
-		return fail(502, 'Search Console did not list properties: ' + clip((data.error && data.error.message) || res.status, 120));
+		return fail(
+			502,
+			'Search Console did not list properties: ' + clip((data.error && data.error.message) || res.status, 120)
+		);
 	const sites = (data.siteEntry || [])
 		.map((row) => {
 			const norm = gscProp.normalizeGscProperty(row.siteUrl);
@@ -360,7 +364,12 @@ async function bindProperty(store, input) {
 			boundAt: new Date(now).toISOString(),
 		},
 	});
-	return { ok: true, bound: publicBind({ gsc: { siteUrl: norm.siteUrl, kind: norm.kind, host: norm.host, boundAt: new Date(now).toISOString() } }) };
+	return {
+		ok: true,
+		bound: publicBind({
+			gsc: { siteUrl: norm.siteUrl, kind: norm.kind, host: norm.host, boundAt: new Date(now).toISOString() },
+		}),
+	};
 }
 
 async function disconnectConnect(store, input) {
@@ -382,7 +391,11 @@ async function disconnectConnect(store, input) {
 			/* best-effort */
 		}
 	}
-	if (token) await store.set(COL_TOKENS, email, { revokedAt: new Date(now).toISOString(), disconnectedAt: new Date(now).toISOString() });
+	if (token)
+		await store.set(COL_TOKENS, email, {
+			revokedAt: new Date(now).toISOString(),
+			disconnectedAt: new Date(now).toISOString(),
+		});
 	const account = await store.get(COL_ACCOUNTS, email);
 	if (account && account.gsc) {
 		await store.set(COL_ACCOUNTS, email, { gsc: null });

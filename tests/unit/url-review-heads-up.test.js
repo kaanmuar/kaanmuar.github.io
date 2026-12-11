@@ -11,7 +11,7 @@ const DAY = 864e5;
 const SENDER = {
 	name: 'Carlos A. Muñoz',
 	postalAddress: 'Example postal address, City, Country',
-	website: 'https://carlosandmunoz.com/qa-review.html',
+	website: 'https://qalabreview.com/qa-review.html',
 };
 const SECURITY_FOUND = [
 	{

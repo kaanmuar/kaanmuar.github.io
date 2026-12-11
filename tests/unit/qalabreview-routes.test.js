@@ -13,7 +13,7 @@ test("a prospect's domain opens its Live Report in the link's language, tags fir
 	assert.equal(out.status, 302);
 	assert.ok(
 		out.location.startsWith(
-			'https://carlosandmunoz.com/qa-review-es.html?utm_source=qalabreview&utm_campaign=outreach&utm_content=upb.edu.co'
+			'https://qalabreview.com/qa-review-es.html?utm_source=qalabreview&utm_campaign=outreach&utm_content=upb.edu.co'
 		)
 	);
 	assert.equal(params(out.location).get('live'), 'upb');
@@ -24,7 +24,7 @@ test("a peer group's link opens that reader's comparison, tagged outreach-peers 
 	const out = await route(at('/fr/peers/0a1b2c3d4e5f60718293/a1b2c3d4e5f6a1b2c3d4e5f6'));
 	assert.ok(
 		out.location.startsWith(
-			'https://carlosandmunoz.com/qa-review-fr.html?utm_source=qalabreview&utm_campaign=outreach-peers'
+			'https://qalabreview.com/qa-review-fr.html?utm_source=qalabreview&utm_campaign=outreach-peers'
 		)
 	);
 	assert.equal(params(out.location).get('peers'), '0a1b2c3d4e5f60718293');
@@ -35,7 +35,7 @@ test("a peer group's link opens that reader's comparison, tagged outreach-peers 
 test('a domain with no Live Report yet opens the free review with the site typed in', async () => {
 	const { route } = await load();
 	const out = await route(at('/acme.io'), { acceptLanguage: 'pt-BR,pt;q=0.9' });
-	assert.ok(out.location.startsWith('https://carlosandmunoz.com/qa-review-pt.html?'));
+	assert.ok(out.location.startsWith('https://qalabreview.com/qa-review-pt.html?'));
 	assert.equal(params(out.location).get('url'), 'acme.io');
 	assert.equal(params(out.location).get('utm_campaign'), 'outreach-new');
 });
@@ -59,7 +59,7 @@ test("a competitor's /sample link opens the sample report with its site typed in
 	const out = await route(at('/es/www.Exito.com/sample'), { findReport: async () => ({ id: 'exito' }) });
 	assert.ok(
 		out.location.startsWith(
-			'https://carlosandmunoz.com/qa-review-es.html?utm_source=qalabreview&utm_campaign=outreach-rivals&utm_content=exito.com'
+			'https://qalabreview.com/qa-review-es.html?utm_source=qalabreview&utm_campaign=outreach-rivals&utm_content=exito.com'
 		)
 	);
 	assert.equal(params(out.location).get('sample'), '1');
@@ -85,7 +85,7 @@ test('channel paths tag the campaign so Jarvis can tell clips, QR codes and slid
 	const out = await route(at('/de/qr'));
 	assert.ok(
 		out.location.startsWith(
-			'https://carlosandmunoz.com/qa-review-de.html?utm_source=qalabreview&utm_campaign=qr&utm_medium=qr'
+			'https://qalabreview.com/qa-review-de.html?utm_source=qalabreview&utm_campaign=qr&utm_medium=qr'
 		)
 	);
 	assert.equal(params((await route(at('/yt'))).location).get('utm_campaign'), 'youtube');
@@ -99,9 +99,9 @@ test('CALL_URL, robots.txt, sitemap, favicon and unknown paths', async () => {
 	);
 	assert.match((await route(at('/robots.txt'))).body, /Sitemap: https:\/\/qalabreview\.com\/sitemap\.xml/);
 	const sitemap = (await route(at('/sitemap.xml'))).body;
-	assert.equal(sitemap.match(/<loc>/g).length, 30);
+	assert.equal(sitemap.match(/<loc>/g).length, 36);
 	assert.ok(sitemap.includes('<loc>https://qalabreview.com/es/agencies</loc>'));
-	assert.equal((await route(at('/favicon.ico'))).location, 'https://carlosandmunoz.com/assets/qa-review-favicon.ico');
+	assert.equal((await route(at('/favicon.ico'))).location, 'https://qalabreview.com/assets/qa-review-favicon.ico');
 	assert.equal(params((await route(at('/nope/deeper'))).location).get('utm_campaign'), 'unknown-path');
 	assert.equal(params((await route(at('/%E0%A4%A'))).location).get('utm_campaign'), 'unknown-path');
 });
@@ -112,7 +112,7 @@ test("/call opens the booking page in the link's language, and /call/<host> the 
 	assert.equal(intro.status, 302);
 	assert.ok(
 		intro.location.startsWith(
-			'https://carlosandmunoz.com/book.html?utm_source=qalabreview&utm_medium=email&utm_campaign=call'
+			'https://qalabreview.com/book.html?utm_source=qalabreview&utm_medium=email&utm_campaign=call'
 		)
 	);
 	assert.equal(params(intro.location).get('type'), 'intro');
@@ -142,7 +142,7 @@ test("a report reply's link opens the site's Live Report, tagged by network, sit
 	const out = await route(at('/es/r/bsky/www.upb.edu.co/a1b2c3'), { findReport });
 	assert.ok(
 		out.location.startsWith(
-			'https://carlosandmunoz.com/qa-review-es.html?utm_source=qalabreview&utm_campaign=social-reply-bluesky&utm_term=a1b2c3&utm_content=upb.edu.co&utm_medium=social'
+			'https://qalabreview.com/qa-review-es.html?utm_source=qalabreview&utm_campaign=social-reply-bluesky&utm_term=a1b2c3&utm_content=upb.edu.co&utm_medium=social'
 		)
 	);
 	const long = await route(at('/es/r/mast/universidad-pontificia-bolivariana.edu.co/a1b2c3'), { findReport });
@@ -201,7 +201,7 @@ test('each audience page has its own copy and every link out is tagged for Jarvi
 			assert.ok(away.length >= 3, lang + '/' + audience);
 			for (const h of away) {
 				const u = new URL(h);
-				assert.equal(u.hostname, 'carlosandmunoz.com', h);
+				assert.equal(u.hostname, 'qalabreview.com', h);
 				assert.equal(u.searchParams.get('utm_source'), 'qalabreview', h);
 				assert.equal(u.searchParams.get('utm_campaign'), audience ? 'landing-' + audience : 'landing', h);
 			}
@@ -218,7 +218,7 @@ test('each audience page has its own copy and every link out is tagged for Jarvi
 	assert.ok(es.includes('Gana el pitch. Controla el lanzamiento. Demuestra el resultado.'));
 	assert.ok(
 		es.includes(
-			'href="https://carlosandmunoz.com/qa-review-es.html?utm_source=qalabreview&amp;utm_campaign=landing-agencies&amp;utm_medium=web"'
+			'href="https://qalabreview.com/qa-review-es.html?utm_source=qalabreview&amp;utm_campaign=landing-agencies&amp;utm_medium=web"'
 		)
 	);
 	assert.doesNotMatch(es, /read-only|zero load|100% private/i);
@@ -254,7 +254,8 @@ test('qalabreview serves /llms.txt, localized pitch OG cards with JSON-LD, and f
 	const { route } = await load();
 	const llms = await route(at('/llms.txt'));
 	assert.equal(llms.status, 200);
-	assert.match(llms.body, /carlosandmunoz\.com\/llms\.txt/);
+	assert.match(llms.body, /qalabreview\.com\/llms\.txt/);
+	assert.match(llms.body, /official product home/);
 	const landing = await route(at('/es/startups'));
 	assert.match(landing.body, /qa-review-pitch-es\.jpg/);
 	assert.match(landing.body, /application\/ld\+json/);
