@@ -571,7 +571,8 @@ export async function createHeroScene(mount, opts = {}) {
 	});
 	sg.center();
 	S.shield = new THREE.Group();
-	S.shield.position.set(-0.2, 0.1, 1.9);
+	// Sit further right so the Run toolbox (URL + facts) stays readable over the hero (#5157).
+	S.shield.position.set(1.45, 0.1, 1.9);
 	S.shield.scale.setScalar(0.86);
 	scene.add(S.shield);
 	S.shield.add(
@@ -754,6 +755,7 @@ export async function createHeroScene(mount, opts = {}) {
 			k.m.material.opacity = show;
 		});
 		S.face.material.map = t >= land && t < 9.6 ? S.cardTex[1] : S.cardTex[0];
+		S.shield.position.x = 1.45;
 		S.shield.position.y = 0.05 + Math.sin(wAng * t * 2) * 0.08;
 		S.shield.rotation.y = Math.sin(wAng * t) * 0.22;
 		S.shield.rotation.x = Math.sin(wAng * t * 2 + 1) * 0.05;

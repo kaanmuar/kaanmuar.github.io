@@ -13,12 +13,15 @@
 }
 
 .stage::before {
+	/* Keep a darker veil under the Run column so the glass shield cannot wash out type. */
 	background: linear-gradient(
 		90deg,
 		rgba(7, 17, 22, .94) 0%,
 		rgba(7, 17, 22, .82) max(280px, 28%),
-		rgba(7, 17, 22, .42) max(560px, 52%),
-		rgba(7, 17, 22, 0) max(780px, 68%)
+		rgba(7, 17, 22, .55) max(520px, 48%),
+		rgba(7, 17, 22, .42) max(720px, 62%),
+		rgba(7, 17, 22, .18) max(980px, 82%),
+		rgba(7, 17, 22, 0) 100%
 	);
 }
 
@@ -45,10 +48,33 @@
 	align-items: center;
 }
 .stage-brand { min-width: 0; max-width: 36rem; }
-.stage-run { min-width: 0; display: grid; gap: 10px; align-content: center; }
+.stage-run {
+	min-width: 0;
+	display: grid;
+	gap: 10px;
+	align-content: center;
+	position: relative;
+	z-index: 3;
+	padding: 14px 16px 16px;
+	border-radius: 18px;
+	background: rgba(7, 17, 22, .78);
+	-webkit-backdrop-filter: blur(12px) saturate(1.1);
+	backdrop-filter: blur(12px) saturate(1.1);
+	box-shadow:
+		0 0 0 1px color-mix(in srgb, var(--cyan) 14%, transparent),
+		0 18px 48px rgba(0, 0, 0, .45);
+}
 .stage-run .stage-start { margin-top: 0; max-width: none; }
-.stage-run .facts { margin-top: 6px; }
-.stage-run .stage-links { margin-top: 4px; }
+.stage-run .facts { margin-top: 6px; opacity: 1; }
+.stage-run .facts b,
+.stage-run .facts span,
+.stage-run .stage-links .stage-link,
+.stage-run .stage-links .live-jump,
+.stage-run .stage-start-label,
+.stage-run .stage-start-note {
+	text-shadow: 0 1px 2px rgba(0, 0, 0, .85), 0 0 16px rgba(7, 17, 22, .9);
+}
+.stage-run .stage-links { margin-top: 4px; opacity: 1; }
 @media (max-width: 900px) {
 	.stage-copy {
 		display: flex;
