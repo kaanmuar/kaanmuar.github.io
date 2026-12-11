@@ -263,6 +263,10 @@
   "text": "Un breve thread su X/Threads: in cosa vincono gli audit SEO, cosa copre invece URL Review, una suddivisione onesta e la tabella di confronto.",
   "machine": true
  },
+ "A sitemap answers with valid URLs, and AI answer and search crawlers may read the start page.": {
+  "text": "Una mappa del sito risponde con URL validi e la risposta dell'intelligenza artificiale e i crawler di ricerca possono leggere la pagina iniziale.",
+  "machine": true
+ },
  "A sitemap helps search engines discover your pages.": "Una sitemap aiuta i motori di ricerca a scoprire le tue pagine.",
  "A sitemap index in ⟦1⟧, framing limited to its origin, and GA4.": "Un sitemap index in ⟦1⟧, framing limitato alla propria origine e GA4.",
  "A sitemap index, pages that name their language, and robots meta that allows large previews.": "Un sitemap index, pagine che dichiarano la loro lingua e un meta robots che consente anteprime grandi.",
@@ -652,6 +656,10 @@
   "text": "Ma alcuni ruoli ARIA devono contenere bambini particolari.",
   "machine": true
  },
+ "But cross-Origin-Opener-Policy is not sent.": {
+  "text": "Ma la policy cross-Origin-Opener-Policy non viene inviata.",
+  "machine": true
+ },
  "But CSP frame-ancestors allows *.⟦1⟧ and *.⟦2⟧, hosts any Azure customer can publish on, so any of them could embed its pages.": "Ma la CSP frame-ancestors consente *.⟦1⟧ e *.⟦2⟧, host su cui qualsiasi cliente Azure può pubblicare, quindi chiunque di loro potrebbe incorporarne le pagine.",
  "But DMARC is p=none, so spoofed ⟦1⟧ mail is reported, not stopped.": "Ma DMARC è p=none, quindi la posta ⟦1⟧ contraffatta viene segnalata, non fermata.",
  "But elements must meet minimum color contrast ratio thresholds.": "Ma gli elementi devono rispettare le soglie minime di contrasto dei colori.",
@@ -744,6 +752,10 @@
   "text": "Ma alcune pagine sono chiuse ai crawler delle risposte dell'intelligenza artificiale.",
   "machine": true
  },
+ "But SPF needs more than ⟦1⟧ DNS lookups, so it fails everywhere.": {
+  "text": "Ma SPF necessita di più di ⟦1⟧ ricerche DNS, quindi fallisce ovunque.",
+  "machine": true
+ },
  "But Strict-Transport-Security sets max-age to ⟦1⟧ days, and http:// reaches https through a temporary ⟦2⟧.": "Ma Strict-Transport-Security imposta max-age a ⟦1⟧ giorni, e http:// arriva a https con un ⟦2⟧ temporaneo.",
  "But Strict-Transport-Security sets max-age=⟦1⟧, about ⟦2⟧ minutes, so browsers forget the https-only rule almost as soon as they learn it.": "Ma Strict-Transport-Security imposta max-age=⟦1⟧, circa ⟦2⟧ minuti, quindi i browser dimenticano la regola solo-https quasi appena la imparano.",
  "But swiper ⟦1⟧ has a known flaw.": {
@@ -752,6 +764,10 @@
  },
  "But that HTML holds no readable text and no h1: the content is drawn by JavaScript, which most AI crawlers do not run.": "Ma quell’HTML non contiene testo leggibile né un h1: il contenuto lo disegna JavaScript, che la maggior parte dei crawler AI non esegue.",
  "But the ⟦1⟧ tag has no lang attribute, so screen readers guess which voice to use.": "Ma il tag ⟦1⟧ non ha l’attributo lang, quindi gli screen reader devono indovinare quale voce usare.",
+ "But the Barracuda spam blocklist lists the web and mail server ⟦1⟧ (⟦2⟧).": {
+  "text": "Ma la blocklist spam Barracuda elenca il server web e di posta ⟦1⟧ (⟦2⟧).",
+  "machine": true
+ },
  "But the canonical is /content/epm/⟦1⟧, an internal CMS path that redirects to a ⟦2⟧.": "Ma il canonical è /content/epm/⟦1⟧, un percorso interno del CMS che reindirizza a un ⟦2⟧.",
  "But the ci_session_sede_electronica cookie is set without Secure, and no HSTS backs it up.": "Ma il cookie ci_session_sede_electronica è impostato senza Secure, e nessun HSTS lo protegge.",
  "But the Consent Mode default sets analytics_storage and ad_storage to granted before a visitor chooses.": "Ma il default di Consent Mode imposta analytics_storage e ad_storage su granted prima che il visitatore scelga.",
@@ -929,11 +945,23 @@
   "text": "Controlla le versioni della libreria front-end rispetto a un elenco di difetti noti su ogni versione e aggiorna quelle che...",
   "machine": true
  },
+ "Check front-end library versions against a known-flaw list on every release, and upgrade the ones…": {
+  "text": "Controlla le versioni della libreria front-end rispetto a un elenco di difetti noti su ogni versione e aggiorna quelle...",
+  "machine": true
+ },
  "Check front-end library versions against a known-flaw list on every release, and upgrade the…": {
   "text": "Controlla le versioni della libreria front-end rispetto a un elenco di difetti noti su ogni versione e aggiorna il...",
   "machine": true
  },
+ "Check front-end library versions against a known-flaw list on every release, and upgrade…": {
+  "text": "Controlla le versioni della libreria front-end rispetto a un elenco di difetti noti su ogni versione e aggiorna...",
+  "machine": true
+ },
  "Check front-end library versions against a known-flaw list on every release…": "Confronta a ogni release le versioni delle librerie front-end con un elenco di vulnerabilità note…",
+ "Check front-end library versions against a known-flaw…": {
+  "text": "Controlla le versioni della libreria front-end rispetto a un difetto noto...",
+  "machine": true
+ },
  "Check it today:": "Controllalo oggi:",
  "Check it:": "Verifica:",
  "Check labels, contrast and headings on your public pages first.": "Controlla prima etichette, contrasto e titoli delle tue pagine pubbliche.",
@@ -1004,6 +1032,10 @@
  "Complete report: link in bio.": "Report completo: link in bio.",
  "Confirm this:": "Conferma questo:",
  "Consent means before, too.": "Consenso vuol dire anche prima.",
+ "Content gap matrix recommends ⟦1⟧ merges, ⟦2⟧ redirects and ⟦3⟧ rewrites, and AI answer and search crawlers may read the start page.": {
+  "text": "La matrice dei gap di contenuto consiglia ⟦1⟧ unioni, ⟦2⟧ reindirizzamenti e ⟦3⟧ riscritture e i crawler di risposta e di ricerca dell'IA possono leggere la pagina iniziale.",
+  "machine": true
+ },
  "Content-Security-Policy-Report-Only: default-src 'self'; img-src 'self' data: https:; report-to csp.": "Content-Security-Policy-Report-Only: default-src 'self'; img-src 'self' data: https:; report-to csp.",
  "Content-Security-Policy, X-Content-Type-Options, Referrer-Policy, and Permissions-Policy.": "Content-Security-Policy, X-Content-Type-Options, Referrer-Policy e Permissions-Policy.",
  "Contraloría's sitemap sits on port ⟦1⟧.": "La sitemap della Contraloría sta sulla porta ⟦1⟧.",
@@ -1021,6 +1053,10 @@
  },
  "Craig Morten shows how Guidepup lets a Playwright test drive a real screen reader and assert on what VoiceOver, NVDA or Orca actually announces, instead of reading the accessibility tree.": "Craig Morten mostra come Guidepup permette a un test Playwright di pilotare un vero screen reader e di verificare ciò che VoiceOver, NVDA o Orca annunciano davvero, invece di leggere l'albero di accessibilità.",
  "Creative Commons moves to https with ⟦1⟧.": "Creative Commons passa a https con ⟦1⟧.",
+ "Cross-Origin-Opener-Policy.": {
+  "text": "Politica di apertura multiorigine.",
+  "machine": true
+ },
  "CSS Animation Triggers: a first draft": "CSS Animation Triggers: una prima bozza",
  "Cúcuta redirects to https, but no HSTS.": "Cúcuta reindirizza a https, ma niente HSTS.",
  "Cultura Bogotá keeps Universal Analytics.": "Cultura Bogotá tiene ancora Universal Analytics.",
@@ -1154,6 +1190,10 @@
  "Every ebook page has its own title, description, and share card, and pages pass Core Web Vitals for real visitors.": "Ogni pagina ebook ha titolo, descrizione e card di condivisione propri, e le pagine passano i Core Web Vitals per i visitatori reali.",
  "Every external link that was checked answered, and AI answer and search crawlers may read the start page.": {
   "text": "Ogni collegamento esterno che è stato controllato ha risposto e la risposta dell'IA e i crawler di ricerca possono leggere la pagina iniziale.",
+  "machine": true
+ },
+ "Every external link that was checked answered, and model-training crawlers are blocked by choice.": {
+  "text": "Ogni collegamento esterno controllato ha risposto e i crawler di addestramento del modello vengono bloccati per scelta.",
   "machine": true
  },
  "Every hop costs a round trip, and crawlers can stop following a long chain before they reach the page.": "Ogni salto costa un viaggio di andata e ritorno, e i crawler possono smettere di seguire una catena lunga prima di arrivare alla pagina.",
@@ -1376,6 +1416,10 @@
  "His advice is to encode brackets and use the same form in every link, canonical tag, sitemap and piece of structured data.": "Il suo consiglio: codificare le parentesi quadre e usare la stessa forma in ogni link, tag canonical, sitemap e dato strutturato.",
  "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads.": {
   "text": "Conserva tutti i tag fino al consenso oppure imposta le impostazioni predefinite della modalità di consenso di Google v2 su Negato prima del caricamento di qualsiasi tag.",
+  "machine": true
+ },
+ "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads…": {
+  "text": "Conserva tutti i tag fino al consenso oppure imposta le impostazioni predefinite della modalità di consenso di Google v2 su Negato prima del caricamento di qualsiasi tag...",
   "machine": true
  },
  "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before…": {
@@ -2057,6 +2101,10 @@
   "text": "Reindirizza ogni richiesta http a https con un ⟦1⟧ permanente, quindi aggiungi...",
   "machine": true
  },
+ "Redirect every http request to https with one permanent ⟦1⟧, then…": {
+  "text": "Reindirizza ogni richiesta http a https con un ⟦1⟧ permanente, quindi...",
+  "machine": true
+ },
  "Redirect every http request to https with one permanent…": {
   "text": "Reindirizza ogni richiesta http a https con un permanente...",
   "machine": true
@@ -2234,6 +2282,14 @@
  "Send Content-Security-Policy: frame-ancestors 'self' on pages that no partner needs to embed.": "Invia Content-Security-Policy: frame-ancestors 'self' sulle pagine che nessun partner deve incorporare.",
  "Send Content-Security-Policy: frame-ancestors 'self', or X-Frame-Options:": "Invia Content-Security-Policy: frame-ancestors 'self', o X-Frame-Options:",
  "Send Content-Security-Policy: frame-ancestors 'self'.": "Invia Content-Security-Policy: frame-ancestors 'self'.",
+ "Send Cross-Origin-Opener-Policy: same-origin-allow-popups, so windows on other sites lose their handle to the page.": {
+  "text": "Invia Cross-Origin-Opener-Policy: same-origin-allow-popups, in modo che le finestre su altri siti perdano l'handle della pagina.",
+  "machine": true
+ },
+ "Send Cross-Origin-Opener-Policy: same-origin-allow-popups, so…": {
+  "text": "Invia Cross-Origin-Opener-Policy: same-origin-allow-popups, quindi...",
+  "machine": true
+ },
  "Send Cypress Accessibility and UI Coverage results anywhere with webhooks": "Invia ovunque i risultati di Cypress Accessibility e UI Coverage con i webhook",
  "Send each one there in a single redirect, and update the links you control.": "Porta ognuno lì con un solo redirect e aggiorna i link che controlli.",
  "Send each one there in a single redirect, and…": "Porta ognuno lì con un solo redirect e…",
@@ -2294,6 +2350,10 @@
  "SEO Works found that organic delivered ⟦1⟧ times the traffic of AI assistants and roughly ⟦2⟧ […] The post AI Search Is Not a Distraction, It’s a Branding Channel appeared first on…": "SEO Works ha rilevato che l'organico ha generato ⟦1⟧ volte il traffico degli assistenti IA e circa ⟦2⟧ […] L'articolo La ricerca con IA non è una distrazione, è un canale di branding è apparso per la prima volta su…",
  "Serve ⟦1⟧ from the same host as the pages it lists, and name it in ⟦2⟧.": {
   "text": "Servi ⟦1⟧ dallo stesso host delle pagine che elenca e nominalo in ⟦2⟧.",
+  "machine": true
+ },
+ "Serve ⟦1⟧ from the same host as the pages it lists, and name it in…": {
+  "text": "Servi ⟦1⟧ dallo stesso host delle pagine che elenca e nominalo in...",
   "machine": true
  },
  "Serve ⟦1⟧ from the same host as the pages it lists, and name it…": {

@@ -20,7 +20,14 @@ const LANGS = ['en', 'es', 'pt', 'de', 'fr', 'it'];
 test('offer copy keys exist in six languages (#4308)', () => {
 	for (const lang of LANGS) {
 		const copy = loadCopy(lang === 'en' ? 'en-US' : lang);
-		for (const key of ['offerFullLine', 'offerLocalCompareLead', 'offerLocalCompareNote']) {
+		for (const key of [
+			'offerFullLine',
+			'offerLocalCompareLead',
+			'offerLocalCompareNote',
+			'offerFreeSignIn',
+			'offerFreeSignInBody',
+			'offerFreeSignInStatus',
+		]) {
 			assert.ok(copy.t(key), lang + ' missing ' + key);
 		}
 	}
@@ -28,6 +35,7 @@ test('offer copy keys exist in six languages (#4308)', () => {
 	assert.match(en.t('offerFullLine'), /19 USD/);
 	assert.match(en.t('offerLocalCompareLead'), /9 USD/);
 	assert.match(en.t('offerLocalCompareNote'), /BrightLocal/);
+	assert.match(en.t('offerFreeSignIn'), /Sign in to open your free report/);
 });
 
 test('paintOffer paints fix-list primary and local compare hook (#4308)', () => {
@@ -38,4 +46,6 @@ test('paintOffer paints fix-list primary and local compare hook (#4308)', () => 
 	assert.ok(source.includes('offer-local-compare'), 'local compare line must render');
 	assert.ok(source.includes('data-offer="compare"') && source.includes('#compare'), 'compare must link to compare UI');
 	assert.ok(source.includes('offer offer-full" data-offer="fixlist"'), 'fix list must be offer-full');
+	assert.ok(source.includes('data-offer="free-sign-in"'), 'campaign free unlock must offer sign-in');
+	assert.ok(source.includes('campaignFree'), 'campaignFree must drive unlock-offer');
 });

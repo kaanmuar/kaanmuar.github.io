@@ -2,12 +2,33 @@
 (function () {
 	'use strict';
 
-	const BATCH_MAX = 6;
+	const BATCH_MAX_FREE = 6;
+	const BATCH_MAX_PILOT = 15;
+	const BATCH_MAX = BATCH_MAX_FREE;
+	let accountBatchMax = BATCH_MAX_FREE;
+	let accountAgency = false;
 	const HOST_RE = /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,}$/i;
 	const BATCH_KEY = 'qa-review-batch';
 
+	function batchMax() {
+		return accountBatchMax > 0 ? accountBatchMax : BATCH_MAX_FREE;
+	}
+
 	function bc() {
-		return window.QAReviewBatchCopy || { t: (k) => k, paint: () => {}, max: BATCH_MAX };
+		return (
+			window.QAReviewBatchCopy || {
+				t: (k) => k,
+				paint: () => {},
+				max: batchMax(),
+			}
+		);
+	}
+
+	function setLimits(next) {
+		const row = next || {};
+		if (row.batchMax > 0) accountBatchMax = Math.floor(row.batchMax);
+		if (row.agency != null) accountAgency = !!row.agency;
+		if (window.QAReviewBatchCopy && QAReviewBatchCopy.setMax) QAReviewBatchCopy.setMax(batchMax());
 	}
 
 	function esc(value) {
@@ -75,6 +96,7 @@
 
 	function parseList(text, options) {
 		const opts = options || {};
+		const max = Number(opts.max) > 0 ? Math.floor(Number(opts.max)) : batchMax();
 		const lines = String(text == null ? '' : text).split(/\r\n|\n|\r/);
 		const fromFile = [];
 		const problems = [];
@@ -104,10 +126,10 @@
 			seen.add(row.key);
 			urls.push({ url: row.url, host: row.host, key: row.key, lead: index === 0 });
 		});
-		if (problems.length) return { error: true, code: 'listInvalid', problems, max: BATCH_MAX };
-		if (urls.length < 2) return { error: true, code: 'needTwo', max: BATCH_MAX };
-		if (urls.length > BATCH_MAX) return { error: true, code: 'tooMany', max: BATCH_MAX, count: urls.length };
-		return { urls, max: BATCH_MAX };
+		if (problems.length) return { error: true, code: 'listInvalid', problems, max };
+		if (urls.length < 2) return { error: true, code: 'needTwo', max };
+		if (urls.length > max) return { error: true, code: 'tooMany', max, count: urls.length };
+		return { urls, max };
 	}
 
 	function problemText(row) {
@@ -171,7 +193,7 @@
 		const parsed = parseList(text, { leadUrl: leadUrl() });
 		if (parsed.error) {
 			error.textContent =
-				(parsed.problems || []).map(problemText).join(' ') || bc().t(parsed.code || 'fixList', { max: BATCH_MAX });
+				(parsed.problems || []).map(problemText).join(' ') || bc().t(parsed.code || 'fixList', { max: batchMax() });
 			list.innerHTML = '';
 			return;
 		}
@@ -225,30 +247,38 @@
 		if (!panel || !batch) return;
 		panel.hidden = false;
 		const rows = batch.rows || [];
+		const total = rows.length || batch.total || 0;
 		const ready = rows.filter((row) => row.state === 'done').length;
 		const failed = rows.filter((row) => row.state === 'failed' || row.state === 'stopped').length;
 		const title = document.getElementById('batch-panel-title');
 		if (title) title.textContent = bc().t('panelTitle');
+		const progress = document.getElementById('batch-panel-progress');
+		if (progress) progress.textContent = bc().t('progressCount', { done: ready, total });
 		const status = document.getElementById('batch-panel-status');
 		if (status) {
+			const count = bc().t('progressCount', { done: ready, total });
 			if (batch.status === 'running') {
 				const current = rows.find((row) => row.state === 'running') || rows.find((row) => row.state === 'waiting');
 				const n = rows.filter(
 					(row) => row.state === 'done' || row.state === 'failed' || row.state === 'stopped' || row.state === 'running'
 				).length;
-				status.textContent = bc().t('running', {
-					n: Math.max(1, n),
-					total: rows.length,
-					host: (current && current.host) || '',
-				});
-			} else if (batch.status === 'stopped') status.textContent = bc().t('stopped', { ready }) + ' ' + bc().t('mailed');
-			else if (failed) status.textContent = bc().t('done', { ready, failed }) + ' ' + bc().t('mailed');
-			else status.textContent = bc().t('doneAll', { n: ready }) + ' ' + bc().t('mailed');
+				status.textContent =
+					count +
+					' · ' +
+					bc().t('running', {
+						n: Math.max(1, n),
+						total,
+						host: (current && current.host) || '',
+					});
+			} else if (batch.status === 'stopped')
+				status.textContent = count + ' · ' + bc().t('stopped', { ready }) + ' ' + bc().t('mailed');
+			else if (failed) status.textContent = count + ' · ' + bc().t('done', { ready, failed }) + ' ' + bc().t('mailed');
+			else status.textContent = count + ' · ' + bc().t('doneAll', { n: ready }) + ' ' + bc().t('mailed');
 		}
 		const ol = document.getElementById('batch-panel-rows');
 		if (ol) {
 			ol.innerHTML = rows
-				.map((row) => {
+				.map((row, index) => {
 					const link = row.reviewId
 						? '<a class="batch-open" href="?report=' +
 							encodeURIComponent(row.reviewId) +
@@ -263,6 +293,9 @@
 						'" class="' +
 						(row.lead ? 'is-lead' : '') +
 						'">' +
+						'<span class="batch-row-n">' +
+						esc(bc().t('rowIndex', { n: index + 1, total })) +
+						'</span>' +
 						'<span class="batch-host" translate="no">' +
 						esc(row.host) +
 						'</span>' +
@@ -282,6 +315,15 @@
 			compareBtn.hidden = !(batch.canCompare || (batch.doneIds && batch.doneIds.length >= 2));
 			compareBtn.disabled = compareBtn.hidden;
 		}
+		const rollupBtn = document.getElementById('batch-agency-rollup');
+		const doneIds = batch.doneIds || rows.filter((row) => row.state === 'done' && row.reviewId).map((row) => row.reviewId);
+		const finished = batch.status === 'done' || batch.status === 'stopped';
+		if (rollupBtn) {
+			rollupBtn.hidden = !(accountAgency && finished && doneIds.length >= 1);
+			rollupBtn.disabled = rollupBtn.hidden;
+		}
+		const rollupHint = document.getElementById('batch-agency-rollup-hint');
+		if (rollupHint) rollupHint.hidden = !rollupBtn || rollupBtn.hidden;
 		const stopBtn = document.getElementById('batch-stop');
 		if (stopBtn) stopBtn.hidden = batch.status !== 'running';
 	}
@@ -405,6 +447,10 @@
 
 	window.QAReviewBatch = {
 		BATCH_MAX,
+		BATCH_MAX_FREE,
+		BATCH_MAX_PILOT,
+		batchMax,
+		setLimits,
 		BATCH_KEY,
 		mode,
 		setMode,

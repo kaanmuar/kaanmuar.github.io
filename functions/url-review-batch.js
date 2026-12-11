@@ -4,8 +4,14 @@
  * URL syntax matches the review intake (https only); the run itself still goes through core intake.
  */
 
-const BATCH_MAX = 6;
+const BATCH_MAX_FREE = 6;
+const BATCH_MAX_PILOT = 15;
+/** @deprecated use BATCH_MAX_FREE */
+const BATCH_MAX = BATCH_MAX_FREE;
 const LISTED_MAX = 40;
+const watchSchedule = require('./url-review-watch-schedule');
+const reviewAgency = require('./url-review-agency');
+
 const COLLECTION = 'url_review_batches';
 const STATES = ['waiting', 'running', 'done', 'failed', 'stopped', 'skipped', 'rescue'];
 const ROW_RETRIES = 3;
@@ -103,12 +109,22 @@ function normalizeLine(raw) {
 	}
 }
 
+/** Bulk list cap from account pilot / agency pass (#4837). Server must pass max; never trust the client. */
+function maxForAccount(account, passDetail, now) {
+	const watch = watchSchedule.accountWatch(account, now);
+	if (watch.pilot) return BATCH_MAX_PILOT;
+	if (reviewAgency.agencyEligible(passDetail)) return BATCH_MAX_PILOT;
+	return BATCH_MAX_FREE;
+}
+
 /**
  * Parse pasted text or file contents into a clean URL list, or a hard-block problem.
- * leadUrl: optional current-report URL prepended when the asker opts in (still counts toward BATCH_MAX).
+ * leadUrl: optional current-report URL prepended when the asker opts in (still counts toward max).
+ * max: enforced ceiling from maxForAccount on the server.
  */
 function parseList(text, options) {
 	const opts = options || {};
+	const max = Number(opts.max) > 0 ? Math.floor(Number(opts.max)) : BATCH_MAX_FREE;
 	const lines = String(text == null ? '' : text).split(/\r\n|\n|\r/);
 	const fromFile = [];
 	const problems = [];
@@ -141,20 +157,20 @@ function parseList(text, options) {
 	});
 
 	if (problems.length) {
-		return { error: 'fix the list before starting.', code: 'listInvalid', problems, max: BATCH_MAX };
+		return { error: 'fix the list before starting.', code: 'listInvalid', problems, max };
 	}
 	if (urls.length < 2) {
-		return { error: 'Enter at least two https addresses.', code: 'needTwo', max: BATCH_MAX };
+		return { error: 'Enter at least two https addresses.', code: 'needTwo', max };
 	}
-	if (urls.length > BATCH_MAX) {
+	if (urls.length > max) {
 		return {
-			error: 'Review up to ' + BATCH_MAX + ' addresses at a time.',
+			error: 'Review up to ' + max + ' addresses at a time.',
 			code: 'tooMany',
-			max: BATCH_MAX,
+			max,
 			count: urls.length,
 		};
 	}
-	return { urls, max: BATCH_MAX };
+	return { urls, max };
 }
 
 function creditProblem(runsLeft, count) {
@@ -245,9 +261,11 @@ function publicRow(row) {
 	};
 }
 
-function payloadOf(id, doc) {
+function payloadOf(id, doc, extra) {
 	const rows = (doc.rows || []).map(publicRow);
 	const doneIds = rows.filter((row) => row.state === 'done' && row.reviewId).map((row) => row.reviewId);
+	const doneHosts = rows.filter((row) => row.state === 'done').map((row) => row.host);
+	const meta = extra || {};
 	return {
 		id: docId(id),
 		status: doc.status || '',
@@ -262,6 +280,10 @@ function payloadOf(id, doc) {
 		leadFromReport: doc.leadFromReport === true,
 		canCompare: doneIds.length >= 2,
 		doneIds,
+		doneHosts,
+		done: rows.filter((row) => row.state === 'done').length,
+		total: rows.length,
+		batchMax: meta.batchMax > 0 ? meta.batchMax : undefined,
 	};
 }
 
@@ -324,6 +346,9 @@ function resetStuck(doc, now) {
 
 module.exports = {
 	BATCH_MAX,
+	BATCH_MAX_FREE,
+	BATCH_MAX_PILOT,
+	maxForAccount,
 	LISTED_MAX,
 	COLLECTION,
 	STATES,

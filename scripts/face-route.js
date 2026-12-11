@@ -5,6 +5,9 @@
 
    A face posts on a network only once its account there is connected; until then the default face posts its
    languages too, as before the split, so connecting an account moves its languages over (Carlos, 2026-11-02).
+   If only one face's account is connected on a network (e.g. Meta tokens login as @qaurlreview while EN secrets
+   are empty), that sole connected face posts every language until the other face links (#4959) — otherwise EN
+   blow-push / open-social slots stay orphaned when the only live Graph account is the ES handle.
    Each face's secrets carry its env suffix: BLUESKY_HANDLE for @qalaburlreview, BLUESKY_HANDLE_ES for @qaurlreview. */
 
 const fs = require('fs');
@@ -74,7 +77,11 @@ function captionFor(cap, key, face) {
 // The face that posts in this language on a network where the faces in connected have an account.
 function route(lang, connected) {
 	const face = faceOf(lang);
-	return connected.has(face) ? face : DEFAULT;
+	if (connected.has(face)) return face;
+	if (connected.has(DEFAULT)) return DEFAULT;
+	// One live account covers both faces' languages until the other face connects (#4959 / #2310).
+	if (connected.size === 1) return connected.values().next().value;
+	return DEFAULT;
 }
 
 const postFace = (batch, slug, cap, slot, connected, root = ROOT) =>

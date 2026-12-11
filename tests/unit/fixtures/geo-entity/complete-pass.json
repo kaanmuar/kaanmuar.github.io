@@ -1,0 +1,26 @@
+{
+  "id": "complete-pass",
+  "home": {
+    "url": "https://acme.test/",
+    "schema": [
+      {
+        "types": ["Organization"],
+        "props": ["name", "url", "logo", "sameAs"],
+        "sameAs": ["https://twitter.com/acme"]
+      }
+    ]
+  },
+  "face": {
+    "schema": [
+      {
+        "types": ["Organization"],
+        "props": ["name", "url", "logo", "sameAs"],
+        "sameAs": ["https://twitter.com/acme"]
+      }
+    ],
+    "socialLinks": ["https://twitter.com/acme"]
+  },
+  "findings": [
+    { "area": "GEO", "key": "geo-entity", "verdict": "pass", "severity": "info" }
+  ]
+}

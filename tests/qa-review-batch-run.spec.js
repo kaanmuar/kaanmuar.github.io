@@ -107,7 +107,7 @@ async function open(page, { runsLeft = 10, free = false, refuseReason = false } 
 }
 
 async function pickReason(page) {
-	await page.locator('input[name="reasonCode"][value="redesign"]').check({ force: true });
+	await page.locator('select[name="reasonCode"]').selectOption('redesign');
 }
 
 async function shot(page, name) {
@@ -139,6 +139,7 @@ async function runAll(page, name, count, fill, opts) {
 	await expect(page.locator('#batch-panel-status')).toContainText('1 of ' + count);
 	await expect(page.locator('#batch-panel-rows li').nth(1)).toHaveAttribute('data-state', 'running', { timeout: 15000 });
 	await expect(page.locator('.dash-modal')).toBeHidden();
+	await page.locator('#batch-panel').scrollIntoViewIfNeeded();
 	await expect(page.locator('#batch-panel')).toBeInViewport();
 	await shot(page, name + '-3-running');
 	await expect(page.locator('#batch-panel-rows li[data-state="done"]')).toHaveCount(count, { timeout: 60000 });
@@ -223,7 +224,7 @@ test('"The site is mine" with a mail on another domain names the hosts and start
 	await page.locator('[data-url-mode="many"]').click();
 	await page.locator('#batch-text').fill('https://a.example/\nhttps://shop.other.test/\nhttps://www.example.com/');
 	await page.locator('#name').fill('Ana');
-	await page.locator('input[name="reasonCode"][value="own"]').check({ force: true });
+	await page.locator('select[name="reasonCode"]').selectOption('own');
 	await page.locator('#review-btn').click();
 	await expect(page.locator('#batch-error')).toContainText('a.example, shop.other.test');
 	await expect(page.locator('#batch-error')).not.toContainText('www.example.com');

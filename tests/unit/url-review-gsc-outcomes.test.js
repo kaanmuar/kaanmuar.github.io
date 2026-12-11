@@ -93,6 +93,21 @@ test('findings emits decay and cannibal SEO tips', () => {
 	assert.match(box.rows[1].title, /competing pages/);
 });
 
+test('cannibalMap exposes byQuery owner and rivals (#4885)', () => {
+	const map = gsc.cannibalMap({
+		queryPages: [
+			{ query: 'widgets', page: '/w1', clicks: 10, impressions: 80, position: 3 },
+			{ query: 'widgets', page: '/w2', clicks: 4, impressions: 70, position: 8 },
+		],
+	});
+	assert.equal(map.version, 1);
+	assert.equal(map.queries, 1);
+	assert.deepEqual(map.byQuery.widgets, { owner: '/w1', rivals: ['/w2'] });
+	assert.equal(map.rows[0].action, 'merge');
+	assert.equal(map.rows[0].pages.length, 2);
+	assert.equal(gsc.cannibalMap({ queryPages: [] }), null);
+});
+
 test('findings pass when prior/current present but stable', () => {
 	const box = collect();
 	gsc.findings(

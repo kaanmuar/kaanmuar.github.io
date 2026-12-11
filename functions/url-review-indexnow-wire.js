@@ -3,6 +3,7 @@
 /* Opt-in customer IndexNow after a successful review (#4379). Thin wire over
    url-review-indexnow-customer.js — pattern from jarvis-index.js push logging. */
 
+const captureBundle = require('./url-review-capture-bundle');
 const customer = require('./url-review-indexnow-customer');
 
 function cleanKey(value) {
@@ -66,13 +67,14 @@ async function attachAfterReview(ctx) {
 	if (!wireEligible(hooks, env)) return null;
 	const opts = indexNowOpts(hooks) || {};
 	const key = cleanKey(opts.key || hooks.indexNowKey);
-	const fetchFn = ctx.fetch || globalThis.fetch;
+	const fetchFn = ctx.fetch || captureBundle.outboundFetch(globalThis.fetch) || globalThis.fetch;
 	if (typeof fetchFn !== 'function') return null;
 	const pages = pagesForIndexNow(ctx.pages);
 	const out = await customer.runCustomerIndexNow({
 		env,
 		enabled: true,
 		fetch: fetchFn,
+		assertPublic: ctx.assertPublic,
 		origin: ctx.origin,
 		key,
 		pages,

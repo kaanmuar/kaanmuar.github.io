@@ -20,6 +20,7 @@ const KEYS = [
 	'historyFixedTitle',
 	'historyNewTitle',
 	'historyMore',
+	'historyAreas',
 ];
 
 function loadCopy(lang) {

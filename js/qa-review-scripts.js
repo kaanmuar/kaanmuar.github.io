@@ -490,7 +490,7 @@
 			domain: registered.domain || start.hostname.replace(/^www\./, ''),
 			findings,
 			libraries: ((report.browser && report.browser.libraries) || []).filter((lib) => lib && lib.name && lib.version),
-			label: 'QA-lab URL Review · ' + (report.host || start.host),
+			label: 'QA-lab URL Review · ' + (report.staging ? 'STAGING / PRE-PROD · ' : '') + (report.host || start.host),
 		};
 	}
 
@@ -5078,6 +5078,7 @@ namespace QaLab
 					'# Serve as text/plain at https://mta-sts.<your domain>/.well-known/mta-sts.txt, with no redirect.\n# Keep mode: testing until TLS-RPT reports are clean, then change it to enforce and bump the id in the _mta-sts TXT record.\n' +
 					kit.mtaSts,
 			});
+		if (kit.tlsConfig) files.push({ path: 'fix-kit/tls-server.conf', content: kit.tlsConfig });
 		if ((kit.libraries || []).length)
 			files.push({
 				path: 'fix-kit/library-upgrades.md',

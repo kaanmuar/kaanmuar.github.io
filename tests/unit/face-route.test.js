@@ -51,6 +51,13 @@ test('es/pt stay with @qalaburlreview until @qaurlreview has the network', () =>
 	assert.equal(route.route('es', new Set()), 'en');
 });
 
+test('sole connected face posts every language until the other face links (#4959)', () => {
+	assert.equal(route.route('en', new Set(['es'])), 'es');
+	assert.equal(route.route('de', new Set(['es'])), 'es');
+	assert.equal(route.route('es', new Set(['en'])), 'en');
+	assert.equal(route.route('pt', new Set(['en'])), 'en');
+});
+
 test('each face reads only its own secrets', () => {
 	const env = { BLUESKY_HANDLE: 'qalaburlreview.bsky.social', BLUESKY_APP_PASSWORD: 'en-pw', SITE: 'https://x' };
 	assert.equal(route.faceEnv('es', env).BLUESKY_HANDLE, undefined);

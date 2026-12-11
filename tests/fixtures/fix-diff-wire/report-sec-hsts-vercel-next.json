@@ -1,0 +1,29 @@
+{
+  "id": "cafebabecafebabecafebabecafebabe",
+  "status": "complete",
+  "host": "app.example.com",
+  "finalUrl": "https://app.example.com/",
+  "technologies": [{ "name": "Vercel" }, { "name": "Next.js" }],
+  "insights": {
+    "findings": [
+      {
+        "id": "F-07",
+        "key": "sec-hsts",
+        "area": "Security",
+        "verdict": "fail",
+        "severity": "medium"
+      }
+    ],
+    "fixkit": {
+      "hosting": "Vercel",
+      "headers": [
+        {
+          "name": "Strict-Transport-Security",
+          "value": "max-age=31536000; includeSubDomains",
+          "missing": true
+        }
+      ],
+      "helmet": "// npm install helmet\nconst helmet = require(\"helmet\");\napp.use(helmet({ strictTransportSecurity: { maxAge: 31536000, includeSubDomains: true } }));\n"
+    }
+  }
+}

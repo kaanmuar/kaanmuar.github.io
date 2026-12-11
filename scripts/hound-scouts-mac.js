@@ -110,7 +110,8 @@ function toHit(post, houndId, pack, lex, canon, now, queryHint) {
 	}
 	// Author-role boost when the hunter folded recent activity into post.text / author_title (#4599).
 	const activity = [post.author_title, post.authorActivity, item.author_title, item.text].filter(Boolean).join(' ');
-	return RedditScore.applyAuthorBoost(scored, activity, hound);
+	// post.authorRecent: [{ title, createdAt }] when the hunter captured dated profile history (#4743); absent = no change.
+	return RedditScore.applyAuthorBoost(scored, activity, hound, post.authorRecent, now);
 }
 
 async function huntReddit(limit, now) {

@@ -1,6 +1,7 @@
 # AppSec gates (#3833): zizmor + harden-runner, OSV-Scanner, recheck ReDoS on functions/ and workers/.
-# Warn-only at first (continue-on-error); not in the main branch ruleset until findings are triaged.
-# recheck-redos is blocking since #3965 cleared every flagged pattern; zizmor and osv-scanner stay warn-only.
+# recheck-redos is blocking since #3965. zizmor and osv-scanner block since #4749 on high/critical only (zizmor: any
+# high finding left after .github/zizmor.yml; OSV: fixable high/critical in a direct production npm dependency, see
+# scripts/appsec-osv-gate.js). Lower severities stay warning annotations. None of these are ruleset-required checks.
 # eslint-plugin-security is skipped: Biome owns JS lint/format here (#3602); a second ESLint stack would duplicate it.
 
 name: AppSec gates
@@ -23,43 +24,63 @@ jobs:
     name: zizmor
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    continue-on-error: true
     permissions:
       contents: read
-      security-events: write
     steps:
     - name: Harden the runner (audit)
-      uses: step-security/harden-runner@0634a2670c59f64b4a01f0f96f84700a4088b9f0 # v2.12.0
+      uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
       with:
         egress-policy: audit
     - name: Check out repository
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-    - name: Audit workflow files
-      uses: zizmorcore/zizmor-action@45d7276c9ca790aabd705e31ca99c6185c3e76dd # v0.8.1
+      with:
+        persist-credentials: false
+    - name: Annotate workflow findings (low and up, warn-only)
+      continue-on-error: true
+      uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
       with:
         inputs: .github/workflows
         collect: workflows
+        version: 1.32.0
+        min-severity: low
+        advanced-security: false
+        annotations: true
+    # Blocking: template injection, pull_request_target misuse, unpinned third-party actions and other high findings.
+    - name: Gate on high-severity workflow findings
+      uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
+      with:
+        inputs: .github/workflows
+        collect: workflows
+        version: 1.32.0
         min-severity: high
+        advanced-security: false
 
   osv-scanner:
     name: osv-scanner
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    continue-on-error: true
     permissions:
       contents: read
     steps:
     - name: Harden the runner (audit)
-      uses: step-security/harden-runner@0634a2670c59f64b4a01f0f96f84700a4088b9f0 # v2.12.0
+      uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
       with:
         egress-policy: audit
     - name: Check out repository
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
+    - name: Set up Node.js
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version: '22'
     - name: Install OSV-Scanner
       run: |
         set -euo pipefail
         curl -sSfL https://github.com/google/osv-scanner/releases/download/v2.7.1/osv-scanner_linux_amd64 \
           -o /usr/local/bin/osv-scanner
+        # sha256 from the v2.7.1 release's osv-scanner_SHA256SUMS
+        echo "fb7dab19a8bd9bbe5c3189f09d4b7ee1820c9553a23bac202648a56efd2f6ee8  /usr/local/bin/osv-scanner" | sha256sum -c -
         chmod +x /usr/local/bin/osv-scanner
         osv-scanner --version
     - name: Scan lockfiles (npm, Gradle) and Python requirements
@@ -76,7 +97,14 @@ jobs:
           args+=( -L "$lock" )
         done < <(find android -name gradle.lockfile -not -path '*/build/*' | sort)
         args+=( -r requirements-robot.txt )
-        osv-scanner scan "${args[@]}"
+        # Exit 1 only means "vulnerabilities found"; the gate below decides. Anything else is a scanner error.
+        rc=0
+        osv-scanner scan --format json --output-file "$RUNNER_TEMP/osv.json" "${args[@]}" || rc=$?
+        [ "$rc" -le 1 ] || exit "$rc"
+    - name: Gate on fixable high/critical in direct production dependencies
+      run: |
+        node --test tests/unit/appsec-osv-gate.test.js
+        node scripts/appsec-osv-gate.js "$RUNNER_TEMP/osv.json"
 
   # Blocking (#3965): a new regex recheck reports as vulnerable or unknown fails this job. Rewrite it to a linear form
   # with an old-vs-new test (tests/unit/redos-3965-*.test.js) rather than putting continue-on-error back.
@@ -88,13 +116,15 @@ jobs:
       contents: read
     steps:
     - name: Harden the runner (audit)
-      uses: step-security/harden-runner@0634a2670c59f64b4a01f0f96f84700a4088b9f0 # v2.12.0
+      uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
       with:
         egress-policy: audit
     - name: Check out repository
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
     - name: Set up Node.js
-      uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
       with:
         node-version: '22'
     - name: ReDoS scan (functions and workers)

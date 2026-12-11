@@ -1,0 +1,30 @@
+Copyright (c) 2024–2026 Carlos A. Muñoz and contributors listed in NOTICE.
+All rights reserved.
+
+PROPRIETARY SOFTWARE — NO OPEN-SOURCE LICENSE IS GRANTED.
+
+This repository and its contents (including but not limited to source code,
+scripts, configuration, prompts, scoring heuristics, documentation, designs,
+media pipelines, and build tooling) are the confidential and proprietary
+property of the copyright holders.
+
+EXCEPT AS EXPRESSLY AUTHORIZED IN WRITING BY THE COPYRIGHT HOLDERS:
+
+  - You may not copy, modify, merge, publish, distribute, sublicense, sell,
+    lease, or otherwise transfer any part of this software.
+  - You may not use this software, or any derivative or substantial portion of
+    it, to build a competing product or service.
+  - You may not scrape, mirror, or include this software in any dataset used to
+    train, fine-tune, evaluate, or improve any machine-learning or generative
+    AI system (commercial or non-commercial).
+  - Forking or cloning this repository through GitHub’s technical features does
+    not grant you any license beyond viewing the public pages as displayed by
+    GitHub. GitHub’s Terms of Service do not expand the rights granted here.
+
+Public marketing pages and intentionally published artifacts (for example
+llms.txt facts for answer engines) may be cited with attribution; that is not
+a license to reuse product code, scoring logic, prompts, or operator tooling.
+
+For permission requests: carlos@qalabreview.com
+
+SPDX-License-Identifier: LicenseRef-Proprietary-AllRightsReserved

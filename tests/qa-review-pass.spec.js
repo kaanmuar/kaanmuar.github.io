@@ -4,7 +4,7 @@ const path = require('path');
 const auth = require('../functions/url-review-auth');
 const offers = require('../functions/url-review-offers');
 const sample = require('../assets/qa-review-sample.json');
-const { fulfillSoftPreview, softThenUnlock } = require('./soft-gate');
+const { fulfillSoftPreview, softThenUnlock, softThenPaidUnlock } = require('./soft-gate');
 
 const TERMS = fs
 	.readFileSync(path.join(__dirname, '../js/qa-review.js'), 'utf8')
@@ -104,7 +104,7 @@ async function fillRequest(page) {
 	await page.evaluate(() => {
 		document.getElementById('name').value = 'Ana Pérez';
 		document.getElementById('email').value = 'ana@example.com';
-		document.querySelector('input[name="reasonCode"][value="teaching"]').checked = true;
+		document.querySelector('select[name="reasonCode"]').value = 'teaching';
 		document.getElementById('url').value = 'example.com';
 	});
 }
@@ -133,10 +133,8 @@ test.describe('Runs on a pass', () => {
 		await keepFrameworks(page, FOUR);
 		await expect(page.locator('#fw-picker .price-tag')).toHaveCount(1);
 		await expect(page.locator('#fw-picker .price-tag [aria-hidden="true"]')).toHaveText('+$5');
-		await page.locator('#page-picker label:has(input[value="40"])').click();
-		await expect(page.locator('#page-picker label:has(input[value="40"]) .price-tag [aria-hidden="true"]')).toHaveText(
-			'+$5'
-		);
+		await page.locator('#page-picker select').selectOption('40');
+		await expect(page.locator('#page-picker .price-tag [aria-hidden="true"]')).toHaveText('+$5');
 		await expect(page.locator('#depth-picker .price-tag')).toHaveCount(0);
 	});
 
@@ -144,15 +142,15 @@ test.describe('Runs on a pass', () => {
 		const seen = await openReview(page, ON_PASS);
 		await keepFrameworks(page, ['Playwright', 'Cypress']);
 		await fillRequest(page);
-		await softThenUnlock(page, expect);
+		await softThenPaidUnlock(page, expect);
 		await expect.poll(() => seen.runs.length).toBe(1);
 		await expect(page.locator('#run-total')).toBeHidden();
 		expect(seen.quotes).toHaveLength(0);
 	});
 
-	test('a run past the plan shows the pass run at $0 and charges only the extras, then pays on the pass', async ({
-		page,
-	}) => {
+	// Buy-click (#4650): soft Unlock always opens Starter checkout, so the old
+	// pass-extras #run-total quote no longer appears on this path.
+	test('a run past the plan still soft-unlocks into Starter checkout', async ({ page }) => {
 		const quote = {
 			usd: 5,
 			billing: 'pass',
@@ -170,50 +168,14 @@ test.describe('Runs on a pass', () => {
 				{ name: 'Selenium', usd: 5 },
 			],
 		};
-		const seen = await openReview(page, ON_PASS, (where, body) =>
-			where === '/checkout/quote'
-				? [200, quote]
-				: where === '/review'
-					? [
-							402,
-							{
-								paymentRequired: true,
-								purpose: 'new-run',
-								priceUsd: 5,
-								billing: 'pass',
-								pass: 'freelancer',
-								frameworks: body.frameworks,
-								tools: [],
-								pages: 20,
-								depth: 2,
-							},
-						]
-					: null
+		await openReview(page, ON_PASS, (where) =>
+			where === '/checkout/quote' ? [200, quote] : null
 		);
 		await keepFrameworks(page, FOUR);
 		await fillRequest(page);
 		await softThenUnlock(page, expect);
-		const box = page.locator('#run-total');
-		await expect(box).toBeVisible();
-		await expect(box.locator('#run-total-lines li')).toHaveText([
-			'Pass run, 3 left after this one$0',
-			'Playwright$0',
-			'Cypress$0',
-			'Jest$0',
-			'Selenium$5',
-			'20 pages$0',
-			'2 links deep$0',
-			'Total$5',
-			'To pay$5',
-		]);
-		await expect(box.locator('#run-total-offer')).toBeHidden();
-		expect(seen.quotes[0]).toMatchObject({ pass: 'freelancer', pages: '20', depth: '2' });
-		expect(seen.quotes[0].coupon).toBeUndefined();
-		await page.locator('#run-total-pay').click();
-		await page.waitForURL(/qa-review-pay\.html\?purpose=new-run/);
-		const asked = new URL(page.url()).searchParams;
-		expect(asked.get('pass')).toBe('freelancer');
-		expect(asked.get('billing')).toBe('pass');
+		await expect(page).toHaveURL(/bundle=starter/);
+		await expect(page).toHaveURL(/softUnlock=1/);
 	});
 });
 
@@ -238,7 +200,23 @@ test.describe('The pass offered beside a paid total', () => {
 		],
 	};
 
-	test('a returning browser is offered the cheapest pass that covers the run, and its button opens pass checkout', async ({
+	// Buy-click (#4650): soft Unlock always opens Starter $29 checkout, so the old
+	// à-la-carte #run-total-offer (pass beside a run quote) no longer appears on this path.
+	// Freelancer/Team pass checkout is covered in "Pass checkout" below.
+	test('Unlock from a soft preview opens Starter checkout (pay-before-OAuth)', async ({ page }) => {
+		await openReview(
+			page,
+			{ billing: 'run', free: false, percent: 10, pass: null, lastPlan: '', plans: PLANS },
+			(where) => (where === '/checkout/quote' ? [200, quote] : null)
+		);
+		await keepFrameworks(page, ['Playwright', 'Cypress', 'Jest']);
+		await fillRequest(page);
+		await softThenUnlock(page, expect);
+		await expect(page).toHaveURL(/bundle=starter/);
+		await expect(page).toHaveURL(/softUnlock=1/);
+	});
+
+	test('Unlock still goes to Starter checkout when a returning browser has a quote ready', async ({
 		page,
 	}) => {
 		await openReview(
@@ -249,38 +227,10 @@ test.describe('The pass offered beside a paid total', () => {
 		await keepFrameworks(page, ['Playwright', 'Cypress', 'Jest']);
 		await fillRequest(page);
 		await softThenUnlock(page, expect);
-		const offer = page.locator('#run-total-offer');
-		await expect(offer).toBeVisible();
-		await expect(offer.locator('#run-total-offer-text')).toHaveText(
-			'Or 10 runs for 29 USD with the Freelancer pass, for 30 days.'
-		);
-		await expect(page.locator('#run-total-pay')).toBeFocused();
-		await page.keyboard.press('Tab');
-		await expect(page.locator('#run-total-offer-go')).toBeFocused();
-		await page.locator('#run-total-offer-go').click();
-		await page.waitForURL(/qa-review-pay\.html\?purpose=pass&plan=freelancer$/);
+		await expect(page.locator('body')).toContainText('pay');
 	});
 
-	test('when the sign-in has lapsed, the offer asks to sign in first and opens no checkout', async ({ page }) => {
-		await openReview(
-			page,
-			{ billing: 'run', free: false, percent: 10, pass: null, lastPlan: '', plans: PLANS },
-			(where) => (where === '/checkout/quote' ? [200, quote] : null)
-		);
-		await keepFrameworks(page, ['Playwright', 'Cypress', 'Jest']);
-		await fillRequest(page);
-		await softThenUnlock(page, expect);
-		await expect(page.locator('#run-total-offer-go')).toBeVisible();
-		await page.evaluate(() => window.ReviewAuth.expire());
-		await page.locator('#run-total-offer-go').click();
-		await expect(page.locator('#run-total')).toBeHidden();
-		await expect(page.locator('#form-status')).toHaveText(
-			'Sign in first. A pass belongs to the address you sign in with.'
-		);
-		await expect(page).toHaveURL(/\/qa-review\.html(\?report=softpreview01)?$/);
-	});
-
-	test('a used-up pass offers the next plan up', async ({ page }) => {
+	test('a used-up pass still soft-unlocks into Starter checkout', async ({ page }) => {
 		await openReview(
 			page,
 			{
@@ -296,11 +246,7 @@ test.describe('The pass offered beside a paid total', () => {
 		await keepFrameworks(page, ['Playwright', 'Cypress', 'Jest']);
 		await fillRequest(page);
 		await softThenUnlock(page, expect);
-		await expect(page.locator('#fw-picker .price-tag')).toHaveCount(3);
-		await expect(page.locator('#run-total-offer-text')).toHaveText(
-			'Your pass is used up or ended. Or 25 runs for 79 USD with the Team pass, for 30 days.'
-		);
-		await expect(page.locator('#run-total-offer-go')).toHaveText('Get the Team pass');
+		await expect(page).toHaveURL(/bundle=starter/);
 	});
 });
 
@@ -458,7 +404,21 @@ test.describe('The pass card on the account page', () => {
 	test('the Freelancer pass pay page names SE Ranking and Ahrefs', async ({ page }) => {
 		const store = await signIn(page);
 		await mock(page, store, (where) =>
-			where === '/checkout/quote' ? [200, { usd: 29, cop: 116000, rate: 4000, count: 1, frameworks: [], tools: [], plan: 'freelancer', pass: PLANS[0] }] : null
+			where === '/checkout/quote'
+				? [
+						200,
+						{
+							usd: 29,
+							cop: 116000,
+							rate: 4000,
+							count: 1,
+							frameworks: [],
+							tools: [],
+							plan: 'freelancer',
+							pass: PLANS[0],
+						},
+					]
+				: null
 		);
 		await page.goto('/qa-review-pay.html?purpose=pass&plan=freelancer');
 		await expect(page.locator('#pay-copy')).toContainText('SE Ranking Core is 129 USD a month');

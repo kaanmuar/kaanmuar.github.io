@@ -1,16 +1,49 @@
-/* Live review arena. Two skins, both driven only by the real review log lines:
+/* Live review arena. Skins (lab | console | situation | sigint | caseboard | prism | monolith | lattice);
+   each URL review run rolls one at random (#4851). All skins are driven only by the real review log lines:
    - lab: a small 2D game engine over reference art. Every item was cut out of the reference once
      (scripts/review-arena-build.py) and is an entity with its own state machine
      (idle / wip / done / fail / risk / skip) and motion set (js/qa-review-arena-motion.js).
    - console: the review monitor (js/qa-review-console.js), drawn natively in HTML and SVG so text and
-     characters stay sharp at any size. This file only feeds it state; it loads on demand. */
+     characters stay sharp at any size. This file only feeds it state; it loads on demand.
+   - situation / sigint / caseboard / prism / monolith / lattice: alternate renderers that share the
+     console board and load on demand. If one is missing, the console draws. */
 (function () {
 	'use strict';
 
 	const SKIN_KEY = 'qa-review-arena-skin';
+	const SKIN_FORCE_KEY = 'qa-review-arena-skin-force';
 	const BASE = 'assets/review-arena/v3/';
-	const VER = '?v=20261120g';
-	const CONSOLE_VER = '?v=20261120g';
+	const VER = '?v=20261208l';
+	const CONSOLE_VER = '?v=20261208l';
+	const SIT_VER = '?v=20261208l';
+	const PRISM_VER = '?v=20261208l';
+	const SIGINT_VER = '?v=20261208l';
+	const CASE_VER = '?v=20261208l';
+	const MONO_VER = '?v=20261208l';
+	const LATTICE_VER = '?v=20261208l';
+	// Valid skins. board: which entity list / stages the skin plays on. loader: optional renderer library.
+	// cinema: full-bleed stage matching the design JPG frame (not the narrow log column).
+	const SKINS = {
+		lab: { board: 'lab' },
+		console: { board: 'console' },
+		situation: { board: 'console', loader: 'situation', cinema: true },
+		sigint: { board: 'console', loader: 'sigint', cinema: true },
+		caseboard: { board: 'console', loader: 'caseboard', cinema: true },
+		prism: { board: 'console', loader: 'prism', cinema: true },
+		monolith: { board: 'console', loader: 'monolith', cinema: true },
+		lattice: { board: 'console', loader: 'lattice', cinema: true },
+	};
+	const SKIN_IDS = Object.keys(SKINS);
+	// Renderer libraries mounted into the .ra wrap. The console is the default for every board.
+	const LOADERS = {
+		console: { global: 'ReviewConsole', css: 'css/qa-review-console.css' + CONSOLE_VER, js: 'js/qa-review-console.js' + CONSOLE_VER },
+		situation: { global: 'ReviewSituation', css: 'css/qa-review-arena-situation.css' + SIT_VER, js: 'js/qa-review-arena-situation.js' + SIT_VER },
+		sigint: { global: 'ReviewSigint', css: 'css/qa-review-arena-sigint.css' + SIGINT_VER, js: 'js/qa-review-arena-sigint.js' + SIGINT_VER },
+		caseboard: { global: 'ReviewCaseboard', css: 'css/qa-review-arena-caseboard.css' + CASE_VER, js: 'js/qa-review-arena-caseboard.js' + CASE_VER },
+		prism: { global: 'ReviewPrism', css: 'css/qa-review-arena-prism.css' + PRISM_VER, js: 'js/qa-review-arena-prism.js' + PRISM_VER },
+		monolith: { global: 'ReviewMonolith', css: 'css/qa-review-arena-monolith.css' + MONO_VER, js: 'js/qa-review-arena-monolith.js' + MONO_VER },
+		lattice: { global: 'ReviewLattice', css: 'css/qa-review-arena-lattice.css' + LATTICE_VER, js: 'js/qa-review-arena-lattice.js' + LATTICE_VER },
+	};
 	const W = 1280;
 	const H = 720;
 	const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -122,17 +155,50 @@
 		buildId: 0,
 	};
 
+	function randomSkin() {
+		return SKIN_IDS[Math.floor(Math.random() * SKIN_IDS.length)];
+	}
+
+	function storeSkin(skin) {
+		try {
+			sessionStorage.setItem(SKIN_KEY, skin);
+		} catch (e) {
+			/* storage is optional */
+		}
+	}
+
+	function skinForced() {
+		try {
+			return sessionStorage.getItem(SKIN_FORCE_KEY) === '1';
+		} catch (e) {
+			return false;
+		}
+	}
+
 	function pickSkin() {
 		try {
 			let skin = sessionStorage.getItem(SKIN_KEY);
-			if (skin !== 'lab' && skin !== 'console') {
-				skin = Math.random() < 0.5 ? 'lab' : 'console';
-				sessionStorage.setItem(SKIN_KEY, skin);
+			if (!Object.prototype.hasOwnProperty.call(SKINS, skin)) {
+				skin = randomSkin();
+				storeSkin(skin);
 			}
 			return skin;
 		} catch (e) {
-			return Math.random() < 0.5 ? 'lab' : 'console';
+			return randomSkin();
 		}
+	}
+
+	// Every URL review run rolls a live skin unless QA forced one (setSkin / forceSkin / force key).
+	function rollSkinForRun() {
+		if (skinForced()) return pickSkin();
+		const skin = randomSkin();
+		storeSkin(skin);
+		return skin;
+	}
+
+	// situation / prism play on the console board.
+	function onConsoleBoard() {
+		return SKINS[state.skin].board === 'console';
 	}
 
 	const now = function () {
@@ -148,13 +214,15 @@
 
 	// ---------------------------------------------------------------- state from facts
 	function boardMap() {
-		return state.skin === 'console' ? CONSOLE : LAB;
+		return onConsoleBoard() ? CONSOLE : LAB;
 	}
 
 	function mark(id, status) {
 		if (!id) return;
 		const prev = state.stages[id];
 		if (prev === 'fail' && status !== 'fail') return;
+		// A pass only lands on idle/wip; it never clears risk, skip or fail.
+		if ((status === 'done' || status === 'pass') && prev && prev !== 'idle' && prev !== 'wip' && prev !== 'active' && prev !== 'done') return;
 		if (status === 'wip' || status === 'active') {
 			state.stages[id] = 'wip';
 			state.activeId = id;
@@ -191,7 +259,7 @@
 		if (id === state.anomaly) return;
 		state.anomaly = id;
 		state.anomalyAt = now();
-		if (id && state.ents.length && state.skin !== 'console') {
+		if (id && state.ents.length && !onConsoleBoard()) {
 			const from = stationOf(state.activeId);
 			if (from >= 0) launchToken(entCenter(state.ents[from]), anomalyTarget(id), BAYC(id));
 		}
@@ -298,7 +366,18 @@
 	}
 
 	function start(options) {
-		state.skin = pickSkin();
+		const want = options && options.skin;
+		if (want && Object.prototype.hasOwnProperty.call(SKINS, want)) {
+			storeSkin(want);
+			try {
+				sessionStorage.setItem(SKIN_FORCE_KEY, '1');
+			} catch (e) {
+				/* optional */
+			}
+			state.skin = want;
+		} else {
+			state.skin = rollSkinForRun();
+		}
 		state.run = 'running';
 		state.pose = 'work';
 		state.anomaly = '';
@@ -335,7 +414,7 @@
 			setAnomaly('');
 			setPose('cheer');
 			state.celebrate = now();
-			if (state.skin !== 'console') {
+			if (!onConsoleBoard()) {
 				state.ents.forEach(function (e, i) {
 					schedule(0.06 * i, function () {
 						burst(entCenter(e), '#5dff9a', 10);
@@ -446,27 +525,33 @@
 		};
 	}
 
-	function loadConsole() {
-		if (window.ReviewConsole) return Promise.resolve(window.ReviewConsole);
-		if (state.consoleLoad) return state.consoleLoad;
-		state.consoleLoad = new Promise(function (resolve) {
+	function loadLib(name) {
+		const L = LOADERS[name];
+		if (window[L.global]) return Promise.resolve(window[L.global]);
+		state.libLoad = state.libLoad || {};
+		if (state.libLoad[name]) return state.libLoad[name];
+		state.libLoad[name] = new Promise(function (resolve) {
 			const css = document.createElement('link');
 			css.rel = 'preload';
 			css.as = 'style';
-			css.href = 'css/qa-review-console.css' + CONSOLE_VER;
+			css.href = L.css;
 			document.head.appendChild(css);
 			const js = document.createElement('script');
-			js.src = 'js/qa-review-console.js' + CONSOLE_VER;
+			js.src = L.js;
 			js.onload = function () {
-				resolve(window.ReviewConsole || null);
+				resolve(window[L.global] || null);
 			};
 			js.onerror = function () {
-				state.consoleLoad = null;
+				state.libLoad[name] = null;
 				resolve(null);
 			};
 			document.head.appendChild(js);
 		});
-		return state.consoleLoad;
+		return state.libLoad[name];
+	}
+
+	function loadConsole() {
+		return loadLib('console');
 	}
 
 	function pushConsole() {
@@ -482,6 +567,7 @@
 		if (panel) {
 			panel.classList.remove('ra-console-on');
 			panel.classList.remove('ra-lab-on');
+			panel.classList.remove('ra-cinema-on');
 		}
 	}
 
@@ -532,9 +618,10 @@
 		const id = state.buildId;
 		const skin = state.skin;
 		dropConsole();
-		wrap.setAttribute('aria-hidden', 'true');
-		wrap.removeAttribute('role');
-		wrap.removeAttribute('aria-label');
+		// Interactive cinema skins (Monolith/Prism hit targets) must not live under aria-hidden.
+		wrap.removeAttribute('aria-hidden');
+		wrap.setAttribute('role', 'region');
+		wrap.setAttribute('aria-label', 'Live review arena');
 		wrap.textContent = '';
 		state.canvas = null;
 		state.ctx = null;
@@ -542,18 +629,30 @@
 		state.ents = buildEntities();
 		state.bays = {};
 		const panel = document.getElementById('run-panel');
+		const wantCinema = !!(SKINS[skin] && SKINS[skin].cinema);
 		if (panel) {
 			panel.classList.add('ra-console-on');
 			panel.classList.remove('ra-lab-on');
+			// Cinema only after the intended skin mounts — avoid stranding chrome if the lib falls back.
+			panel.classList.remove('ra-cinema-on');
 		}
-		loadConsole().then(function (C) {
+		const loader = SKINS[skin].loader || 'console';
+		// situation / prism fall back to the console when their library is missing.
+		const lib = loader === 'console' ? loadConsole() : loadLib(loader).then(function (X) {
+			return X && typeof X.mount === 'function' ? X : loadConsole();
+		});
+		lib.then(function (C) {
 			if (!C || id !== state.buildId || state.skin !== skin || state.run === 'idle') return;
+			const mountedSkin = C === window.ReviewConsole ? 'console' : skin;
+			if (panel) {
+				panel.classList.toggle('ra-cinema-on', wantCinema && mountedSkin !== 'console');
+			}
 			state.cons = C.mount(wrap, {
 				model: consoleModel,
 				hud: readHud,
 				stages: facts().STAGES,
 				skin: skin,
-				css: 'css/qa-review-console.css' + CONSOLE_VER,
+				css: C === window.ReviewConsole ? LOADERS.console.css : LOADERS[loader].css,
 			});
 			state.cons.sync();
 			if (skin === 'lab' && state.cons.boardHost) attachLabBoard(state.cons.boardHost());
@@ -889,7 +988,7 @@
 	// status each entity shows (per lane on the console)
 	function statusOfEntity(e) {
 		const base = derive(e.def);
-		if (state.skin !== 'console' || e.lane === 0) return base;
+		if (!onConsoleBoard() || e.lane === 0) return base;
 		if (e.lane === 1) return BACKGROUND[e.def.id] ? base : 'idle';
 		return base === 'fail' || base === 'risk' || base === 'skip' ? base : 'idle';
 	}
@@ -902,7 +1001,7 @@
 			const prev = e.status;
 			e.status = st;
 			e.since = t;
-			if (state.skin === 'console') return; // the console reads the statuses and animates them itself
+			if (onConsoleBoard()) return; // the console reads the statuses and animates them itself
 			const c = entCenter(e);
 			if (st === 'done') {
 				burst(c, '#5dff9a', 9);
@@ -1802,6 +1901,7 @@
 		}
 	}
 
+	window.ReviewArenaSkins = SKIN_IDS.slice();
 	window.ReviewArena = {
 		start: start,
 		line: line,
@@ -1812,6 +1912,7 @@
 		skin: function () {
 			return state.skin;
 		},
+		skins: SKIN_IDS.slice(),
 		stages: function () {
 			return boardMap().map(function (d) {
 				return d.id;
@@ -1840,16 +1941,29 @@
 			return { doctor: LAB_DOCTOR, bays: LAB_BAYS.slice(), stations: LAB.map(function (d) { return { id: d.id, label: LAB_STATION[d.id] || d.id, kind: d.kind }; }) };
 		},
 		pickSkin: pickSkin,
+		setSkin: function (skin) {
+			this.forceSkin(skin);
+			return state.skin;
+		},
 		forceSkin: function (skin) {
-			if (skin === 'lab' || skin === 'console') {
+			if (Object.prototype.hasOwnProperty.call(SKINS, skin)) {
+				storeSkin(skin);
 				try {
-					sessionStorage.setItem(SKIN_KEY, skin);
+					sessionStorage.setItem(SKIN_FORCE_KEY, '1');
 				} catch (e) {
 					/* optional */
 				}
 				state.skin = skin;
 			}
 		},
+		clearSkinForce: function () {
+			try {
+				sessionStorage.removeItem(SKIN_FORCE_KEY);
+			} catch (e) {
+				/* optional */
+			}
+		},
+		rollSkinForRun: rollSkinForRun,
 	};
 
 	boot();
