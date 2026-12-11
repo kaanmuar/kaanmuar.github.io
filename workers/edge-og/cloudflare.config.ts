@@ -15,7 +15,7 @@ export default defineConfig({
 			triggers.fetch({ pattern: 'carlosandmunoz.com/qa-review-fr.html*', zone: 'carlosandmunoz.com' }),
 			triggers.fetch({ pattern: 'carlosandmunoz.com/qa-review-it.html*', zone: 'carlosandmunoz.com' }),
 			triggers.fetch({ pattern: 'carlosandmunoz.com/qa-review-account.html*', zone: 'carlosandmunoz.com' }),
-			triggers.fetch({ pattern: 'carlosandmunoz.com/qa-review-pay*.html*', zone: 'carlosandmunoz.com' }),
+			triggers.fetch({ pattern: 'carlosandmunoz.com/qa-review-pay*', zone: 'carlosandmunoz.com' }),
 			triggers.fetch({ pattern: 'carlosandmunoz.com/qa-review-vs.html*', zone: 'carlosandmunoz.com' }),
 			triggers.fetch({ pattern: 'carlosandmunoz.com/qa-review-legal.html*', zone: 'carlosandmunoz.com' }),
 			triggers.fetch({ pattern: 'carlosandmunoz.com/book.html*', zone: 'carlosandmunoz.com' }),
