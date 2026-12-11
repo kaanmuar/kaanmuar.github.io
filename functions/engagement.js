@@ -874,8 +874,10 @@ const has = (hay, list) => list.find((w) => w && hay.includes(w)) || '';
 // Telegram soft-pull (#5133): join the conversation helpfully and invite people toward @qalab_live / the free review
 // when it fits — never as a group blast. Chats sort as pull (tool/QA discussion), listen (jobs/class: like and
 // answer only when they ask for a tool), or avoid (backlink/spam markets: leave alone).
+// Bounded gaps only — unbounded `.*` between tokens trips recheck ReDoS (#5133 / appsec-redos).
 const TG_AVOID =
-	/\b(backlinks?|guest\s*posts?|link\s*build(?:ing)?|linkqueen|seolinker|indexingfamily|paid\s*guest|casino\b.*\bseo|seo\s*guest\s*post|usa\s*paid\s*guest)\b/i;
+	/\b(backlinks?|guest[\s_-]*posts?|link[\s_-]*build(?:ing)?|linkqueen|seolinker|indexingfamily|paid[\s_-]*guest|seo[\s_-]*guest[\s_-]*post|usa[\s_-]*paid[\s_-]*guest)\b/i;
+const TG_AVOID_CASINO = /\bcasino\b[\s\S]{0,40}\bseo\b/i;
 const TG_LISTEN =
 	/\b(jobs?|hiring|placement|recruit|vacanc|students?|university|college|campus|bootcamp|class\b|estudiantes?|estudantes?)\b/i;
 const TG_PULL =
@@ -912,7 +914,8 @@ function telegramPull(post) {
 	if (!chat || chat === TG_OWN) return '';
 	const spaced = chat.replace(/_/g, ' ');
 	const blob = [chat, spaced, (post.author || {}).name || '', post.topic || ''].concat(post.topics || []).join(' ');
-	if (TG_AVOID.test(blob) || /backlink|guestpost|linkbuild|seolink|indexing/i.test(chat)) return 'avoid';
+	if (TG_AVOID.test(blob) || TG_AVOID_CASINO.test(blob) || /backlink|guestpost|linkbuild|seolink|indexing/i.test(chat))
+		return 'avoid';
 	if (TG_LISTEN.test(blob) || /(?:^|_)jobs?(?:_|$)|students?/i.test(chat)) return 'listen';
 	if (TG_PULL.test(blob) || TG_PULL_TOPICS.has(post.topic)) return 'pull';
 	return 'listen';
