@@ -2,7 +2,8 @@
    so qalabreview.com is the product host without moving GitHub Pages. */
 import { SITE } from './routes.js';
 
-const ASSET_PREFIX = /^\/(js|css|assets|presentation)\//;
+// /vendor is the Three.js hero tree (#5157 console MIME: unknown-path 302 → HTML).
+const ASSET_PREFIX = /^\/(js|css|assets|presentation|vendor)\//;
 
 export function isProductPath(pathname) {
 	const path = String(pathname || '');
@@ -24,7 +25,7 @@ function rewriteProductHtml(html, requestUrl) {
 	);
 }
 
-export async function proxyProduct(request, url) {
+async function fetchUpstream(request, url) {
 	const upstream = SITE + url.pathname + url.search;
 	const res = await fetch(upstream, {
 		method: request.method,
@@ -37,6 +38,16 @@ export async function proxyProduct(request, url) {
 		redirect: 'manual',
 		cf: { cacheTtl: 60, cacheEverything: true },
 	});
+	// Pages/Jekyll still 404s /vendor until main picks up _config include (#5157); keep hero modules live.
+	if (res.status === 404 && url.pathname.startsWith('/vendor/')) {
+		const cdn = 'https://cdn.jsdelivr.net/gh/kaanmuar/kaanmuar.github.io@main' + url.pathname + url.search;
+		return fetch(cdn, { cf: { cacheTtl: 86400, cacheEverything: true } });
+	}
+	return res;
+}
+
+export async function proxyProduct(request, url) {
+	const res = await fetchUpstream(request, url);
 	if (res.status >= 300 && res.status < 400) {
 		return new Response('Product origin redirected; edge-og proxy bypass missing.', { status: 502 });
 	}
