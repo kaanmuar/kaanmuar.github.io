@@ -9,6 +9,11 @@ function isOAuthCallback(url) {
 	return url.searchParams.has('code') || url.searchParams.has('state') || url.searchParams.has('error');
 }
 
+/** qalabreview Worker proxies product HTML from this host; do not 301 those fetches (#5148). */
+function isProductProxy(request) {
+	return (request.headers.get('User-Agent') || '') === 'qalabreview-proxy';
+}
+
 async function loadJson(url, cacheBox) {
 	if (cacheBox.data && Date.now() - cacheBox.at < TTL_MS) return cacheBox.data;
 	try {
@@ -31,7 +36,8 @@ export default {
 		if (
 			request.method === 'GET' &&
 			(/\/qa-review[\w.-]*\.html$/i.test(url.pathname) || /^\/book\.html$/i.test(url.pathname)) &&
-			!isOAuthCallback(url)
+			!isOAuthCallback(url) &&
+			!isProductProxy(request)
 		) {
 			return Response.redirect(PRODUCT + url.pathname + url.search + url.hash, 301);
 		}
