@@ -1265,5 +1265,117 @@
 		"lang": "ko",
 		"status": "reachable",
 		"at": "2026-12-10"
+	},
+	"sxsw.com": {
+		"first": "2026-12-11",
+		"kind": "awards",
+		"lang": "en",
+		"status": "reachable",
+		"at": "2026-12-11"
+	},
+	"adceurope.org": {
+		"first": "2026-12-11",
+		"kind": "awards",
+		"lang": "es",
+		"status": "reachable",
+		"at": "2026-12-11"
+	},
+	"startupspain.com": {
+		"first": "2026-12-11",
+		"kind": "newsletter",
+		"lang": "es",
+		"status": "no_contact",
+		"at": "2026-12-11"
+	},
+	"braziljournal.com": {
+		"first": "2026-12-11",
+		"kind": "newsletter",
+		"lang": "pt",
+		"status": "reachable",
+		"at": "2026-12-11"
+	},
+	"tecmundo.com.br": {
+		"first": "2026-12-11",
+		"kind": "newsletter",
+		"lang": "pt",
+		"status": "no_contact",
+		"at": "2026-12-11"
+	},
+	"apublica.org": {
+		"first": "2026-12-11",
+		"kind": "roundup",
+		"lang": "pt",
+		"status": "reachable",
+		"at": "2026-12-11"
+	},
+	"complainthub.com": {
+		"first": "2026-12-11",
+		"kind": "review",
+		"lang": "pt",
+		"status": "reachable",
+		"at": "2026-12-11"
+	},
+	"startups.de": {
+		"first": "2026-12-11",
+		"kind": "directory",
+		"lang": "de",
+		"status": "no_contact",
+		"at": "2026-12-11"
+	},
+	"computerwoche.de": {
+		"first": "2026-12-11",
+		"kind": "roundup",
+		"lang": "de",
+		"status": "reachable",
+		"at": "2026-12-11"
+	},
+	"venturelab.ch": {
+		"first": "2026-12-11",
+		"kind": "community",
+		"lang": "de",
+		"status": "no_contact",
+		"at": "2026-12-11"
+	},
+	"cbnews.fr": {
+		"first": "2026-12-11",
+		"kind": "roundup",
+		"lang": "fr",
+		"status": "reachable",
+		"at": "2026-12-11"
+	},
+	"startupitalia.com": {
+		"first": "2026-12-11",
+		"kind": "podcast",
+		"lang": "it",
+		"status": "no_contact",
+		"at": "2026-12-11"
+	},
+	"venturetimes.jp": {
+		"first": "2026-12-11",
+		"kind": "newsletter",
+		"lang": "ja",
+		"status": "reachable",
+		"at": "2026-12-11"
+	},
+	"techwave.jp": {
+		"first": "2026-12-11",
+		"kind": "newsletter",
+		"lang": "ja",
+		"status": "reachable",
+		"at": "2026-12-11"
+	},
+	"onlab.jp": {
+		"first": "2026-12-11",
+		"kind": "accelerator",
+		"lang": "ja",
+		"status": "reachable",
+		"at": "2026-12-11"
+	},
+	"saasful.com": {
+		"first": "2026-12-11",
+		"kind": "review",
+		"lang": "ko",
+		"status": "no_contact",
+		"at": "2026-12-11"
 	}
 }

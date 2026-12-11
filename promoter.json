@@ -1,9 +1,12 @@
 {
 	"scout": "promoter",
-	"runs": 1,
-	"at": "2026-12-10T19:15:19.252Z",
+	"runs": 2,
+	"at": "2026-12-11T08:23:07.597Z",
 	"private": true,
 	"lessons": [
+		"16 promoter candidates (10 reachable with email/submit/contact).",
+		"16 AI-discovered hosts after judge.",
+		"Languages in report: en, es, pt, de, fr, it, ja, ko.",
 		"21 promoter candidates (16 reachable with email/submit/contact).",
 		"21 AI-discovered hosts after judge.",
 		"Languages in report: en, es, pt, de, fr, it, ja, ko."
@@ -11,11 +14,15 @@
 	"knowledge": [
 		{
 			"key": "promoter:last",
-			"text": "21 candidates / 16 reachable / 21 discovered",
-			"at": "2026-12-10T19:15:19.252Z"
+			"text": "16 candidates / 10 reachable / 16 discovered",
+			"at": "2026-12-11T08:23:07.597Z"
 		}
 	],
 	"exceptions": [
+		{
+			"id": "human-gate-promoter",
+			"reason": "Promoter scout never emails; Carlos drafts and sends intros himself (#4151)."
+		},
 		{
 			"id": "human-gate-promoter",
 			"reason": "Promoter scout never emails; Carlos drafts and sends intros himself (#4151)."
@@ -24,8 +31,8 @@
 	"odds": [
 		{
 			"id": "promoter-outreach",
-			"p": 0.73,
-			"claim": "16 reachable hosts may deserve a drafted intro"
+			"p": 0.55,
+			"claim": "10 reachable hosts may deserve a drafted intro"
 		}
 	],
 	"openQuestions": [
@@ -59,9 +66,9 @@
 	"asked": [],
 	"askedAt": "2026-12-10T19:15:19.252Z",
 	"lastStats": {
-		"candidates": 21,
-		"reachable": 16,
-		"discovered": 21,
+		"candidates": 16,
+		"reachable": 10,
+		"discovered": 16,
 		"langs": [
 			"en",
 			"es",
