@@ -115,12 +115,12 @@ function applyHeroReadability(path, body) {
 		out = out
 			.replace(/max-width:\s*36rem/g, 'max-width:40rem')
 			.replace(/min\(100%,\s*36rem\)/g, 'min(100%,40rem)')
-			.replace(/20261211-hero\d*/g, '20261211-hero31')
-			.replace(/qa-review-entry-motion\.js\?v=[^"']+/g, 'qa-review-entry-motion.js?v=20261211-hero31')
-			.replace(/qa-review-entry-motion\.css\?v=[^"']+/g, 'qa-review-entry-motion.css?v=20261211-hero31')
+			.replace(/20261211-hero\d*/g, '20261211-hero32')
+			.replace(/qa-review-entry-motion\.js\?v=[^"']+/g, 'qa-review-entry-motion.js?v=20261211-hero32')
+			.replace(/qa-review-entry-motion\.css\?v=[^"']+/g, 'qa-review-entry-motion.css?v=20261211-hero32')
 			.replace(
-				/<script src="js\/qa-review-entry-motion\.js\?v=20261211-hero31" defer><\/script>/g,
-				'<script src="js/qa-review-entry-phrases.js?v=20261211-hero31"></script>\n<script src="js/qa-review-entry-motion.js?v=20261211-hero31" defer></script>'
+				/<script src="js\/qa-review-entry-motion\.js\?v=20261211-hero32" defer><\/script>/g,
+				'<script src="js/qa-review-entry-phrases.js?v=20261211-hero32"></script>\n<script src="js/qa-review-entry-motion.js?v=20261211-hero32" defer></script>'
 			)
 			// Late page <style> still forces the two-column .stage-copy grid (#5157).
 			.replace(
@@ -142,7 +142,7 @@ function applyHeroReadability(path, body) {
 			);
 	}
 	if (path === '/js/url-review-hero/landing-boot.js') {
-		out = out.replace(/20261211-hero\d*/g, '20261211-hero31');
+		out = out.replace(/20261211-hero\d*/g, '20261211-hero32');
 	}
 	/* Scene layout lives in hero-pin/scene.js — do not re-override positions here (#5157). */
 	if (path === '/js/url-review-hero/scene.js') {
