@@ -1,145 +1,145 @@
 Text,Image URL,Tags,Posting Time
-"kardexia.es: 60. The gap: form labels.
+"Scored 77 of 100. The gap: meta descriptions.
 
-Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 5 form controls have no label.
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 17 pages have no meta description.
 
-What to change: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.
+The lesson for every team: Write a description of about 150 characters for each key page, so you choose the snippet, not the crawler.
 
-One automated analysis of public pages on 11 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
-Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-kardexia-es
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #DevOps #SoftwareTesting #QA #Forms #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/01-u-kardexia-es.jpg","","2026-12-12 07:30"
-"karlselectrical.ie: 64. The gap: broken links.
-
-Every external link that was checked answered, and AI answer and search crawlers may read the start page. But 1 internal link leads to an error.
-
-The lesson for every team: Check your own links after each release, and fix or redirect every one that answers 404.
-
-One automated analysis of public pages on 11 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
-Report: https://carlosandmunoz.com/qa-review.html?live=u-karlselectrical-ie
+One automated analysis of public pages on 11 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
+Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-kinderpluszahnarzt-berlin
 
 Review your own site: https://carlosandmunoz.com/qa-review.html
 
-#SEO #DevOps #SoftwareTesting #QA #BrokenLinks #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/02-u-karlselectrical-ie.jpg","","2026-12-13 08:10"
-"kashin.app: 42. The gap: page titles.
-
-Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 1 page has no title.
-
-The lesson for every team: Give every page a unique title of about 60 characters: the page first, the site second.
-
-One automated analysis of public pages on 11 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.
-Full report: https://carlosandmunoz.com/qa-review.html?live=u-kashin-app
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#SEO #DevOps #SoftwareTesting #QA #Titles #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/03-u-kashin-app.jpg","","2026-12-14 08:00"
-"katalozi.net: 43. The gap: HSTS.
-
-Every page has a title, and AI answer and search crawlers may read the start page. But HSTS is not sent.
-
-Carry this forward: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
-
-One automated analysis of public pages on 11 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
-Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-katalozi-net
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #DevOps #SoftwareTesting #QA #HSTS #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/04-u-katalozi-net.jpg","","2026-12-15 09:50"
-"katechag.ch: 64. The gap: framing.
-
-Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But other sites can frame the page.
-
-What to change: Send frame-ancestors 'self' in the CSP, or X-Frame-Options: SAMEORIGIN, so other sites cannot frame your pages.
-
-One automated analysis of public pages on 11 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.
-The full report: https://carlosandmunoz.com/qa-review.html?live=u-katechag-ch
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #SRE #DevOps #QA #Clickjacking #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/05-u-katechag-ch.jpg","","2026-12-16 07:40"
-"kaunoklinikos.lt: 45. The gap: HSTS.
+#SEO #SoftwareTesting #QA #MetaDescription #SERP #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/01-u-kinderpluszahnarzt-berlin.jpg","","2026-12-12 07:30"
+"kineactiv.cl: 41. The gap: HSTS.
 
 Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.
 
-Lesson: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
-
-One automated analysis of public pages on 11 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
-Report: https://carlosandmunoz.com/qa-review.html?live=u-kaunoklinikos-lt
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #DevOps #SoftwareTesting #QA #HSTS #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/06-u-kaunoklinikos-lt.jpg","","2026-12-17 09:55"
-"kawarji.com: 42. The gap: form labels.
-
-Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 94 form controls have no label.
-
-Lesson: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.
-
-One automated analysis of public pages on 11 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
-Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-kawarji-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #SoftwareTesting #Automation #QA #Forms #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/07-u-kawarji-com.jpg","","2026-12-18 07:45"
-"kayaconnect.org: 54. The gap: noindex.
-
-Every page has a title, and AI answer and search crawlers may read the start page. But the start page tells search engines not to index it.
-
-Takeaway: Review every noindex on purpose, and remove it from pages you want found.
+The lesson for every team: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
 
 One automated analysis of public pages on 11 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.
-Report: https://carlosandmunoz.com/qa-review.html?live=u-kayaconnect-org
+The full report: https://carlosandmunoz.com/qa-review.html?live=u-kineactiv-cl
 
 Review your own site: https://carlosandmunoz.com/qa-review.html
 
-#SEO #Programming #OpenSource #QA #SERP #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/08-u-kayaconnect-org.jpg","","2026-12-19 09:20"
-"kayburton.com.au: 58. The gap: alt text.
+#WebSecurity #DevOps #CyberSecurity #QA #HSTS #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/02-u-kineactiv-cl.jpg","","2026-12-13 08:10"
+"kineprospa.cl: 54. The gap: framing.
 
-Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 310 images have no alt attribute.
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But other sites can frame the page.
 
-What to change: Describe what each image shows in its alt attribute, and use alt="""" on purely decorative ones.
-
-One automated analysis of public pages on 11 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
-The full report: https://carlosandmunoz.com/qa-review.html?live=u-kayburton-com-au
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #SRE #Programming #QA #A11y #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/09-u-kayburton-com-au.jpg","","2026-12-20 08:00"
-"kbr.com: 60. The gap: outdated libraries.
-
-Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 2 front-end libraries have known flaws.
-
-Takeaway: Check front-end library versions against a known-flaw list on every release, and upgrade the ones that are flagged.
-
-One automated analysis of public pages on 11 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
-Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-kbr-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #CSS #CyberSecurity #QA #Dependencies #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/10-u-kbr-com.jpg","","2026-12-21 09:40"
-"keka-sanitaer.ch: 69. The gap: page titles.
-
-Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 1 page has no title.
-
-Apply this: Give every page a unique title of about 60 characters: the page first, the site second.
-
-One automated analysis of public pages on 11 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
-Read the complete report: https://carlosandmunoz.com/qa-review.html?live=u-keka-sanitaer-ch
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#SEO #DevOps #SoftwareTesting #QA #Titles #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/11-u-keka-sanitaer-ch.jpg","","2026-12-22 10:00"
-"Scored 56 of 100. The gap: the sitemap host.
-
-Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 2799 sitemap URLs point at another host or scheme.
-
-Apply this: Serve sitemap.xml from the same host as the pages it lists, and name it in robots.txt.
+Apply this: Send frame-ancestors 'self' in the CSP, or X-Frame-Options: SAMEORIGIN, so other sites cannot frame your pages.
 
 One automated analysis of public pages on 11 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.
-Read the complete report: https://carlosandmunoz.com/qa-review.html?live=u-kellogg-northwestern-edu
+Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-kineprospa-cl
 
 Review your own site: https://carlosandmunoz.com/qa-review.html
 
-#SEO #SRE #QA #Sitemap #RobotsTxt #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/12-u-kellogg-northwestern-edu.jpg","","2026-12-23 07:30"
+#WebSecurity #DevOps #CyberSecurity #QA #Clickjacking #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/03-u-kineprospa-cl.jpg","","2026-12-14 08:00"
+"kingedwardvii.co.uk: 69. The gap: measurement.
+
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking starts before the visitor chooses.
+
+Apply this: Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads. Block third-party embeds until the visitor agrees.
+
+One automated analysis of public pages on 11 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
+The full report: https://carlosandmunoz.com/qa-review.html?live=u-kingedwardvii-co-uk
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Analytics #SRE #Programming #QA #WebDev #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/04-u-kingedwardvii-co-uk.jpg","","2026-12-15 09:50"
+"kings.edu.au: 42. The gap: form labels.
+
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 6 form controls have no label.
+
+The lesson for every team: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.
+
+One automated analysis of public pages on 11 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
+Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-kings-edu-au
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #SRE #DevOps #QA #Forms #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/05-u-kings-edu-au.jpg","","2026-12-16 07:40"
+"kings.school.nz: 52. The gap: AI crawler access.
+
+Every page has a title, and model-training crawlers are blocked by choice. But 1 AI answer or search crawler is blocked.
+
+The lesson for every team: Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training crawlers.
+
+One automated analysis of public pages on 11 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
+Report: https://carlosandmunoz.com/qa-review.html?live=u-kings-school-nz
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#GEO #SEO #SoftwareTesting #QA #AISearch #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/06-u-kings-school-nz.jpg","","2026-12-17 09:55"
+"Scored 58 of 100. The gap: schema fields.
+
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 20 structured data items miss a property Google expects.
+
+The lesson for every team: Fill the required properties of each JSON-LD type, then test it in the Rich Results Test.
+
+One automated analysis of public pages on 11 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
+Full report: https://carlosandmunoz.com/qa-review.html?live=u-kingsviewdentaltoronto-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#StructuredData #SRE #DevOps #QA #SEO #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/07-u-kingsviewdentaltoronto-com.jpg","","2026-12-18 07:45"
+"kingwestdental.ca: 70. The gap: HSTS.
+
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.
+
+Takeaway: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
+
+One automated analysis of public pages on 11 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
+The full report: https://carlosandmunoz.com/qa-review.html?live=u-kingwestdental-ca
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #SRE #DevOps #QA #HSTS #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/08-u-kingwestdental-ca.jpg","","2026-12-19 09:20"
+"kita-st-elisabeth.de: 64. The gap: the CSP.
+
+Every external link that was checked answered, and AI answer and search crawlers may read the start page. But no content security policy.
+
+Takeaway: Tighten the content security policy one directive at a time, starting from default-src 'self'.
+
+One automated analysis of public pages on 11 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
+Read the complete report: https://carlosandmunoz.com/qa-review.html?live=u-kita-st-elisabeth-de
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #CyberSecurity #SoftwareTesting #QA #CSP #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/09-u-kita-st-elisabeth-de.jpg","","2026-12-20 08:00"
+"kita-st-franziskus.de: 49. The gap: HSTS.
+
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.
+
+What to change: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
+
+One automated analysis of public pages on 11 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
+Full report: https://carlosandmunoz.com/qa-review.html?live=u-kita-st-franziskus-de
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #SoftwareTesting #SRE #QA #HSTS #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/10-u-kita-st-franziskus-de.jpg","","2026-12-21 09:40"
+"kiwi.no: 58. The gap: framing.
+
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But other sites can frame the page.
+
+The lesson for every team: Send frame-ancestors 'self' in the CSP, or X-Frame-Options: SAMEORIGIN, so other sites cannot frame your pages.
+
+One automated analysis of public pages on 11 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.
+Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-kiwi-no
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #SoftwareTesting #SRE #QA #Clickjacking #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/11-u-kiwi-no.jpg","","2026-12-22 10:00"
+"kiwiblog.co.nz: 37. The gap: form labels.
+
+Every page has a title, and the start page reads well without JavaScript. But 7 form controls have no label.
+
+Apply this: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.
+
+One automated analysis of public pages on 11 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
+Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-kiwiblog-co-nz
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #SoftwareTesting #QA #Forms #A11y #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/12-u-kiwiblog-co-nz.jpg","","2026-12-23 07:30"

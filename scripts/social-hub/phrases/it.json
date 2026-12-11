@@ -1093,6 +1093,10 @@
   "machine": true
  },
  "Decide per bot in ⟦1⟧: allow the answer engines you want to be cited by, and block…": "Decidi bot per bot in ⟦1⟧: ammetti i motori di risposta da cui vuoi essere citato, e blocca…",
+ "Decide per bot in ⟦1⟧: allow the answer engines you want to be cited by, and…": {
+  "text": "Decidi per bot in ⟦1⟧: consenti ai motori di risposta da cui vuoi essere citato e...",
+  "machine": true
+ },
  "Decide per bot in ⟦1⟧: allow the answer engines you want to be cited by…": {
   "text": "Decidi per bot in ⟦1⟧: consenti ai motori di risposta da cui vuoi essere citato...",
   "machine": true
@@ -1231,6 +1235,10 @@
  "Every page has a title and a description, the sitemap answers, structured data parses, and share cards are complete.": "Ogni pagina ha titolo e descrizione, la sitemap risponde, i dati strutturati si leggono senza errori e le card di condivisione sono complete.",
  "Every page has a title, and AI answer and search crawlers may read the start page.": "Ogni pagina ha un titolo, e i crawler di ricerca e delle risposte AI possono leggere la pagina iniziale.",
  "Every page has a title, and model-training crawlers are blocked by choice.": "Ogni pagina ha un titolo, e i crawler per il training dei modelli sono bloccati per scelta.",
+ "Every page has a title, and the start page reads well without JavaScript.": {
+  "text": "Ogni pagina ha un titolo e la pagina iniziale si legge bene senza JavaScript.",
+  "machine": true
+ },
  "Every post in this series introduces you to one of the people quietly holding up the Cypress community, including where they started, what they believe about testing, and what they've figured out along the way.": "Ogni post di questa serie ti presenta una delle persone che sostengono silenziosamente la community Cypress: da dove sono partite, cosa pensano del testing e cosa hanno capito lungo il percorso.",
  "Every redirect in it wastes crawl.": "Ogni redirect al suo interno spreca crawl.",
  "Every source is linked on our social hub.": "Ogni fonte è linkata sul nostro hub social.",
@@ -1253,6 +1261,10 @@
  "Figma guards its pages, but has no ⟦1⟧.": "Figma protegge le sue pagine, ma non ha ⟦1⟧.",
  "File each failure with its criterion number.": "Segnala ogni errore con il numero del suo criterio.",
  "Fill the required properties of each JSON-LD type, then test it in the Rich Results Test.": "Compila le proprietà obbligatorie di ogni tipo JSON-LD, poi testalo nel Rich Results Test.",
+ "Fill the required properties of each JSON-LD type, then test it in…": {
+  "text": "Compila le proprietà richieste di ciascun tipo JSON-LD, quindi testalo in...",
+  "machine": true
+ },
  "Filter by collect or gtag before you click anything.": "Filtra per collect o gtag prima di cliccare qualsiasi cosa.",
  "Finance wants it committed by December.": "L'amministrazione vuole che venga impegnato entro dicembre.",
  "Find elements the way your users do with cy.getByRole()": "Trova gli elementi come fanno i tuoi utenti con cy.getByRole()",
@@ -1428,6 +1440,10 @@
  },
  "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before…": {
   "text": "Conserva tutti i tag fino al consenso oppure imposta le impostazioni predefinite della modalità di consenso di Google v2 su Negato prima...",
+  "machine": true
+ },
+ "Hold every tag until consent, or set Google Consent Mode v2 defaults to…": {
+  "text": "Conserva tutti i tag fino al consenso oppure imposta le impostazioni predefinite della modalità di consenso di Google v2 su...",
   "machine": true
  },
  "Horror headers, Accessibility card.": "Intestazioni horror, scheda Accessibilità.",
@@ -2713,6 +2729,10 @@
   "text": "Rafforzare la politica di sicurezza del contenuto una direttiva alla volta, iniziando da default-src 'self'.",
   "machine": true
  },
+ "Tighten the content security policy one directive at a time, starting from…": {
+  "text": "Rafforzare la politica di sicurezza dei contenuti una direttiva alla volta, a partire da...",
+  "machine": true
+ },
  "Tighten the content security policy one directive at a time…": {
   "text": "Rafforzare la politica di sicurezza dei contenuti una direttiva alla volta…",
   "machine": true
@@ -2934,6 +2954,10 @@
  "Write a description of about ⟦1⟧ characters for each key page, so you choose the snippet, not the crawler.": "Scrivi una descrizione di circa ⟦1⟧ caratteri per ogni pagina chiave, così lo snippet lo scegli tu, non il crawler.",
  "Write a description of about ⟦1⟧ characters for each key page, so you choose the snippet, not the…": {
   "text": "Scrivi una descrizione di circa ⟦1⟧ caratteri per ogni pagina chiave, in modo da scegliere lo snippet, non il...",
+  "machine": true
+ },
+ "Write a description of about ⟦1⟧ characters for each key page, so…": {
+  "text": "Scrivi una descrizione di circa ⟦1⟧ caratteri per ogni pagina chiave, quindi...",
   "machine": true
  },
  "Write a description of about ⟦1⟧ characters for your ten most visited pages, starting with the home page.": "Scrivi una descrizione di circa ⟦1⟧ caratteri per le tue dieci pagine più visitate, partendo dalla home page.",

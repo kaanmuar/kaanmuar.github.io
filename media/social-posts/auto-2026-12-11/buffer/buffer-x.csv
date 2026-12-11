@@ -1,63 +1,62 @@
 Text,Image URL,Tags,Posting Time
-"kardexia.es: 60. The gap: form labels.
+"Scored 77 of 100. The gap: meta descriptions.
 
-Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap…
+Write a description of about 150 characters for each key page, so…
 
-carlosandmunoz.com/qa-review?live=u-kardexia-es&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-kardexia-es","https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/01-u-kardexia-es.jpg","","2026-12-12 08:35"
-"karlselectrical.ie: 64. The gap: broken links.
-
-Check your own links after each release, and fix or redirect every one that…
-
-carlosandmunoz.com/qa-review?live=u-karlselectrical-ie&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-karlselectrical-ie","https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/02-u-karlselectrical-ie.jpg","","2026-12-13 13:25"
-"kashin.app: 42. The gap: page titles.
-
-Give every page a unique title of about 60 characters: the page first, the site second.
-
-carlosandmunoz.com/qa-review?live=u-kashin-app&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-kashin-app
-#SEO #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/03-u-kashin-app.jpg","","2026-12-14 11:35"
-"katalozi.net: 43. The gap: HSTS.
+carlosandmunoz.com/qa-review?live=u-kinderpluszahnarzt-berlin&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-kinderpluszahnarzt-berlin","https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/01-u-kinderpluszahnarzt-berlin.jpg","","2026-12-12 08:35"
+"kineactiv.cl: 41. The gap: HSTS.
 
 Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
 
-carlosandmunoz.com/qa-review?live=u-katalozi-net&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-katalozi-net","https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/04-u-katalozi-net.jpg","","2026-12-15 09:50"
-"katechag.ch: 64. The gap: framing.
+carlosandmunoz.com/qa-review?live=u-kineactiv-cl&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-kineactiv-cl","https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/02-u-kineactiv-cl.jpg","","2026-12-13 13:25"
+"kineprospa.cl: 54. The gap: framing.
 
-Send frame-ancestors 'self' in the CSP, or X-Frame-Options: SAMEORIGIN, so other sites cannot frame your…
+Send frame-ancestors 'self' in the CSP, or X-Frame-Options: SAMEORIGIN, so other sites cannot frame…
 
-carlosandmunoz.com/qa-review?live=u-katechag-ch&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-katechag-ch","https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/05-u-katechag-ch.jpg","","2026-12-16 16:55"
-"kaunoklinikos.lt: 45. The gap: HSTS.
+carlosandmunoz.com/qa-review?live=u-kineprospa-cl&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-kineprospa-cl","https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/03-u-kineprospa-cl.jpg","","2026-12-14 11:35"
+"kingedwardvii.co.uk: 69. The gap: measurement.
 
-Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain…
+Hold every tag until consent, or set Google Consent Mode v2 defaults to…
 
-carlosandmunoz.com/qa-review?live=u-kaunoklinikos-lt&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-kaunoklinikos-lt","https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/06-u-kaunoklinikos-lt.jpg","","2026-12-17 16:05"
-"kawarji.com: 42. The gap: form labels.
+carlosandmunoz.com/qa-review?live=u-kingedwardvii-co-uk&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-kingedwardvii-co-uk","https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/04-u-kingedwardvii-co-uk.jpg","","2026-12-15 09:50"
+"kings.edu.au: 42. The gap: form labels.
 
-Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap…
+Give every input a visible label tied to it with for and id. Screen readers announce it, and the…
 
-carlosandmunoz.com/qa-review?live=u-kawarji-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-kawarji-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/07-u-kawarji-com.jpg","","2026-12-18 15:30"
-"kayaconnect.org: 54. The gap: noindex.
+carlosandmunoz.com/qa-review?live=u-kings-edu-au&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-kings-edu-au","https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/05-u-kings-edu-au.jpg","","2026-12-16 16:55"
+"kings.school.nz: 52. The gap: AI crawler access.
 
-Review every noindex on purpose, and remove it from pages you want found.
+Decide per bot in robots.txt: allow the answer engines you want to be cited by, and…
 
-carlosandmunoz.com/qa-review?live=u-kayaconnect-org&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-kayaconnect-org
-#SEO #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/08-u-kayaconnect-org.jpg","","2026-12-19 11:15"
-"kayburton.com.au: 58. The gap: alt text.
+carlosandmunoz.com/qa-review?live=u-kings-school-nz&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-kings-school-nz","https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/06-u-kings-school-nz.jpg","","2026-12-17 16:05"
+"Scored 58 of 100. The gap: schema fields.
 
-Describe what each image shows in its alt attribute, and use alt="""" on purely decorative…
+Fill the required properties of each JSON-LD type, then test it in…
 
-carlosandmunoz.com/qa-review?live=u-kayburton-com-au&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-kayburton-com-au","https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/09-u-kayburton-com-au.jpg","","2026-12-20 14:10"
-"kbr.com: 60. The gap: outdated libraries.
+carlosandmunoz.com/qa-review?live=u-kingsviewdentaltoronto-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-kingsviewdentaltoronto-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/07-u-kingsviewdentaltoronto-com.jpg","","2026-12-18 15:30"
+"kingwestdental.ca: 70. The gap: HSTS.
 
-Check front-end library versions against a known-flaw list on every release, and upgrade the ones that are…
+Send Strict-Transport-Security with a max-age of at least a year, so browsers never try…
 
-carlosandmunoz.com/qa-review?live=u-kbr-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-kbr-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/10-u-kbr-com.jpg","","2026-12-21 14:25"
-"keka-sanitaer.ch: 69. The gap: page titles.
+carlosandmunoz.com/qa-review?live=u-kingwestdental-ca&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-kingwestdental-ca","https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/08-u-kingwestdental-ca.jpg","","2026-12-19 11:15"
+"kita-st-elisabeth.de: 64. The gap: the CSP.
 
-Give every page a unique title of about 60 characters: the page first, the site second.
+Tighten the content security policy one directive at a time, starting from…
 
-carlosandmunoz.com/qa-review?live=u-keka-sanitaer-ch&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-keka-sanitaer-ch","https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/11-u-keka-sanitaer-ch.jpg","","2026-12-22 16:10"
-"Scored 56 of 100. The gap: the sitemap host.
+carlosandmunoz.com/qa-review?live=u-kita-st-elisabeth-de&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-kita-st-elisabeth-de","https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/09-u-kita-st-elisabeth-de.jpg","","2026-12-20 14:10"
+"kita-st-franziskus.de: 49. The gap: HSTS.
 
-Serve sitemap.xml from the same host as the pages it lists, and name…
+Send Strict-Transport-Security with a max-age of at least a year, so browsers…
 
-carlosandmunoz.com/qa-review?live=u-kellogg-northwestern-edu&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-kellogg-northwestern-edu","https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/12-u-kellogg-northwestern-edu.jpg","","2026-12-23 13:00"
+carlosandmunoz.com/qa-review?live=u-kita-st-franziskus-de&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-kita-st-franziskus-de","https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/10-u-kita-st-franziskus-de.jpg","","2026-12-21 14:25"
+"kiwi.no: 58. The gap: framing.
+
+Send frame-ancestors 'self' in the CSP, or X-Frame-Options: SAMEORIGIN, so other sites cannot frame your pages.
+
+carlosandmunoz.com/qa-review?live=u-kiwi-no&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-kiwi-no
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/11-u-kiwi-no.jpg","","2026-12-22 16:10"
+"kiwiblog.co.nz: 37. The gap: form labels.
+
+Give every input a visible label tied to it with for and id. Screen readers announce it, and…
+
+carlosandmunoz.com/qa-review?live=u-kiwiblog-co-nz&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-kiwiblog-co-nz","https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/12-u-kiwiblog-co-nz.jpg","","2026-12-23 13:00"

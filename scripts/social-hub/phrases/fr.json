@@ -1129,6 +1129,10 @@
   "machine": true
  },
  "Decide per bot in ⟦1⟧: allow the answer engines you want to be cited by, and block…": "Décidez bot par bot dans ⟦1⟧ : autorisez les moteurs de réponse par lesquels vous voulez être cité, et bloquez…",
+ "Decide per bot in ⟦1⟧: allow the answer engines you want to be cited by, and…": {
+  "text": "Décidez par bot en ⟦1⟧ : autorisez les moteurs de réponse par lesquels vous souhaitez être cités, et…",
+  "machine": true
+ },
  "Decide per bot in ⟦1⟧: allow the answer engines you want to be cited by…": {
   "text": "Décidez par bot en ⟦1⟧ : autorisez les moteurs de réponse par lesquels vous souhaitez être cités par…",
   "machine": true
@@ -1267,6 +1271,10 @@
  "Every page has a title and a description, the sitemap answers, structured data parses, and share cards are complete.": "Chaque page a un titre et une description, le sitemap répond, les données structurées s’analysent et les cartes de partage sont complètes.",
  "Every page has a title, and AI answer and search crawlers may read the start page.": "Chaque page a un titre, et les robots de recherche et de réponses IA peuvent lire la page d’accueil.",
  "Every page has a title, and model-training crawlers are blocked by choice.": "Chaque page a un titre, et les crawlers d’entraînement de modèles sont bloqués par choix.",
+ "Every page has a title, and the start page reads well without JavaScript.": {
+  "text": "Chaque page a un titre et la page de démarrage se lit bien sans JavaScript.",
+  "machine": true
+ },
  "Every post in this series introduces you to one of the people quietly holding up the Cypress community, including where they started, what they believe about testing, and what they've figured out along the way.": "Chaque article de cette série vous présente l’une des personnes qui soutiennent discrètement la communauté Cypress, notamment ses débuts, sa vision des tests et ce qu’elle a compris en chemin.",
  "Every redirect in it wastes crawl.": "Chaque redirection qu’il contient gaspille du crawl.",
  "Every source is linked on our social hub.": "Chaque source a son lien sur notre hub social.",
@@ -1291,6 +1299,10 @@
  "Fill the required properties of each JSON-LD type, then test it in the Rich Results Test.": "Remplissez les propriétés requises de chaque type JSON-LD, puis testez-le dans le Rich Results Test.",
  "Fill the required properties of each JSON-LD type, then test it in the Rich…": {
   "text": "Remplissez les propriétés requises de chaque type JSON-LD, puis testez-le dans le Rich…",
+  "machine": true
+ },
+ "Fill the required properties of each JSON-LD type, then test it in…": {
+  "text": "Remplissez les propriétés requises de chaque type JSON-LD, puis testez-le dans…",
   "machine": true
  },
  "Filter by collect or gtag before you click anything.": "Filtrez par collect ou gtag avant de cliquer quoi que ce soit.",
@@ -1480,6 +1492,10 @@
  },
  "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before…": {
   "text": "Conservez chaque balise jusqu'à ce que vous obteniez le consentement, ou définissez les paramètres par défaut du mode de consentement de Google v2 sur refusé avant…",
+  "machine": true
+ },
+ "Hold every tag until consent, or set Google Consent Mode v2 defaults to…": {
+  "text": "Conservez chaque balise jusqu'à ce que vous obteniez le consentement, ou définissez les valeurs par défaut du mode de consentement de Google v2 sur…",
   "machine": true
  },
  "Horror headers, Accessibility card.": "En-têtes d’horreur, carte Accessibilité.",
@@ -3046,6 +3062,10 @@
  "Write a description of about ⟦1⟧ characters for each key page, so you choose the snippet, not the crawler.": "Rédigez une description d’environ ⟦1⟧ caractères pour chaque page clé : c’est vous qui choisissez l’extrait, pas le crawler.",
  "Write a description of about ⟦1⟧ characters for each key page, so you choose the snippet, not the…": {
   "text": "Écrivez une description d'environ ⟦1⟧ caractères pour chaque page clé, de sorte que vous choisissez l'extrait, pas le…",
+  "machine": true
+ },
+ "Write a description of about ⟦1⟧ characters for each key page, so…": {
+  "text": "Écrivez une description d'environ ⟦1⟧ caractères pour chaque page clé, donc…",
   "machine": true
  },
  "Write a description of about ⟦1⟧ characters for your ten most visited pages, starting with the home page.": "Rédigez une description d’environ ⟦1⟧ caractères pour vos dix pages les plus visitées, en commençant par l’accueil.",
