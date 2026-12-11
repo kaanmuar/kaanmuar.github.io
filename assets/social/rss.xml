@@ -309,6 +309,48 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/08-u-joyn-de.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
+      <title>Microsoft Security Advisory CVE-2026-133284 - .NET Security Feature Bypass Vulnerability</title>
+      <link>https://carlosandmunoz.com/social/pick/microsoft-security-advisory-cve-2026-133284-net-security-fea.html</link>
+      <guid isPermaLink="false">pick/microsoft-security-advisory-cve-2026-133284-net-security-fea</guid>
+      <pubDate>Fri, 11 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>## Executive summary Microsoft is releasing this security advisory to provide information about a vulnerability in .NET. This advisory provides guidance on updating affected applications and components. Improper OCSP response validation on Linux can allow TLS certificate authentication to be bypassed. ## Announcement Announcement for this issue can be found at…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-11. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-qq45-j3hf-6c4j</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
+      <title>Microsoft Security Advisory CVE-2026-133290 - ASP.NET Core Elevation of Privilege Vulnerability</title>
+      <link>https://carlosandmunoz.com/social/pick/microsoft-security-advisory-cve-2026-133290-asp-net-core-ele.html</link>
+      <guid isPermaLink="false">pick/microsoft-security-advisory-cve-2026-133290-asp-net-core-ele</guid>
+      <pubDate>Fri, 11 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>## Executive summary Microsoft is releasing this security advisory to provide information about a vulnerability in ASP.NET Core. This advisory provides guidance on updating affected applications and components. On Linux, Negotiate authentication can fail to bind LDAP security identifiers to the authenticated Kerberos principal, allowing an authenticated attacker to elevate privileges. ##…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-11. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-h75v-rcgg-854x</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
+      <title>Microsoft Security Advisory CVE-2026-133301 - .NET Security Feature Bypass Vulnerability</title>
+      <link>https://carlosandmunoz.com/social/pick/microsoft-security-advisory-cve-2026-133301-net-security-fea.html</link>
+      <guid isPermaLink="false">pick/microsoft-security-advisory-cve-2026-133301-net-security-fea</guid>
+      <pubDate>Fri, 11 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>## Executive summary Microsoft is releasing this security advisory to provide information about a vulnerability in .NET. This advisory provides guidance on updating affected applications and components. Incorrect TLS channel-binding calculation on Linux can weaken authentication protections. ## Announcement Announcement for this issue can be found at…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-11. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-jwwr-vjj5-fwh3</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
       <title>Search Console drops before rankings follow.</title>
       <link>https://carlosandmunoz.com/social/problem-seeds-2026-12/09-seed-12-gsc-drops.html</link>
       <guid isPermaLink="false">problem-seeds-2026-12/09-seed-12-gsc-drops</guid>
@@ -889,51 +931,6 @@ https://www.cve.org/CVERecord?id=CVE-2026-142748</description>
 Via CISA KEV, by F5, 2026-12-09.
 
 https://www.cve.org/CVERecord?id=CVE-2026-144435</description>
-      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>CVE-2026-147577: FortiAnalyzer and FortiManager — Fortinet FortiAnalyzer and FortiManager Improper Authentication Vulnerability</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-147577-fortianalyzer-and-fortimanager-fortinet-fort.html</link>
-      <guid isPermaLink="false">pick/cve-2026-147577-fortianalyzer-and-fortimanager-fortinet-fort</guid>
-      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>Fortinet FortiAnalyzer and FortiManager contain an improper authentication vulnerability that allows an unauthenticated attacker to execute administrative commands on the affected device via crafted HTTP or HTTPS requests.
-
-Via CISA KEV, by Fortinet, 2026-12-10.
-
-https://www.cve.org/CVERecord?id=CVE-2026-147577</description>
-      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>CVE-2026-23871: WhatsApp — Meta Platforms WhatsApp Improper Input Validation Vulnerability</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-23871-whatsapp-meta-platforms-whatsapp-improper-inp.html</link>
-      <guid isPermaLink="false">pick/cve-2026-23871-whatsapp-meta-platforms-whatsapp-improper-inp</guid>
-      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>Meta Platforms WhatsApp contains an improper input validation that could have caused a target's device to reveal its IP information to an attacker if an attacker sent media from an attacker-controlled URL when a crafted Click to WhatsApp ad-reply message was rendered and displayed in a message thread.
-
-Via CISA KEV, by Meta Platforms, 2026-12-09.
-
-https://www.cve.org/CVERecord?id=CVE-2026-23871</description>
-      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>CVE-2026-52910: Kernel — Linux Kernel BPF Reuseport Race Condition Vulnerability</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-52910-kernel-linux-kernel-bpf-reuseport-race-condit.html</link>
-      <guid isPermaLink="false">pick/cve-2026-52910-kernel-linux-kernel-bpf-reuseport-race-condit</guid>
-      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>Linux Kernel contains a race condition in the BPF reuseport mechanism due to improper synchronization when a cBPF program is detached while existing readers may still access it. This condition can result in use-after-free and memory corruption. An attacker with local access may exploit the vulnerability to escalate privileges and potentially obtain root-level execution.
-
-Via CISA KEV, by Linux, 2026-12-09.
-
-https://www.cve.org/CVERecord?id=CVE-2026-52910</description>
       <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
     </item>

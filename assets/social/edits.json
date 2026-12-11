@@ -6062,6 +6062,39 @@
    "image": "https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/google-year-in-search-video-speechless-still-sej.jpg",
    "youtube": "",
    "cat": "SEO"
+  },
+  {
+   "id": "pick/microsoft-security-advisory-cve-2026-133284-net-security-fea",
+   "date": "2026-12-11",
+   "lang": "en",
+   "title": "Microsoft Security Advisory CVE-2026-133284 - .NET Security Feature Bypass Vulnerability",
+   "text": "## Executive summary Microsoft is releasing this security advisory to provide information about a vulnerability in .NET. This advisory provides guidance on updating affected applications and components. Improper OCSP response validation on Linux can allow TLS certificate authentication to be bypassed. ## Announcement Announcement for this issue can be found at…\n\nVia GitHub Advisories, by GitHub Advisory, 2026-12-11. Credit: GitHub Advisory Database (CC BY 4.0).",
+   "url": "https://github.com/advisories/GHSA-qq45-j3hf-6c4j",
+   "image": "https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png",
+   "youtube": "",
+   "cat": "Security"
+  },
+  {
+   "id": "pick/microsoft-security-advisory-cve-2026-133290-asp-net-core-ele",
+   "date": "2026-12-11",
+   "lang": "en",
+   "title": "Microsoft Security Advisory CVE-2026-133290 - ASP.NET Core Elevation of Privilege Vulnerability",
+   "text": "## Executive summary Microsoft is releasing this security advisory to provide information about a vulnerability in ASP.NET Core. This advisory provides guidance on updating affected applications and components. On Linux, Negotiate authentication can fail to bind LDAP security identifiers to the authenticated Kerberos principal, allowing an authenticated attacker to elevate privileges. ##…\n\nVia GitHub Advisories, by GitHub Advisory, 2026-12-11. Credit: GitHub Advisory Database (CC BY 4.0).",
+   "url": "https://github.com/advisories/GHSA-h75v-rcgg-854x",
+   "image": "https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png",
+   "youtube": "",
+   "cat": "Security"
+  },
+  {
+   "id": "pick/microsoft-security-advisory-cve-2026-133301-net-security-fea",
+   "date": "2026-12-11",
+   "lang": "en",
+   "title": "Microsoft Security Advisory CVE-2026-133301 - .NET Security Feature Bypass Vulnerability",
+   "text": "## Executive summary Microsoft is releasing this security advisory to provide information about a vulnerability in .NET. This advisory provides guidance on updating affected applications and components. Incorrect TLS channel-binding calculation on Linux can weaken authentication protections. ## Announcement Announcement for this issue can be found at…\n\nVia GitHub Advisories, by GitHub Advisory, 2026-12-11. Credit: GitHub Advisory Database (CC BY 4.0).",
+   "url": "https://github.com/advisories/GHSA-jwwr-vjj5-fwh3",
+   "image": "https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png",
+   "youtube": "",
+   "cat": "Security"
   }
  ],
  "decisions": {
@@ -6181,6 +6214,7 @@
   "2df2d2c5f27c": "approved",
   "2f81e1e1537c": "approved",
   "3026a13b79ff": "approved",
+  "302967c3bc3b": "approved",
   "307cbe7862bd": "approved",
   "31dba62b0b30": "approved",
   "31de1bccd120": "approved",
@@ -6241,6 +6275,7 @@
   "4eb25ee6fdfc": "approved",
   "4f9c9ace210c": "approved",
   "4fd8ae3ecc8b": "approved",
+  "500c946c8034": "approved",
   "5018c03e223a": "approved",
   "5018d7fbec2a": "approved",
   "50264ceb54b6": "approved",
@@ -6337,6 +6372,7 @@
   "7f6373171713": "approved",
   "7f727b7498e0": "approved",
   "8046877b45b7": "approved",
+  "8048484e1384": "approved",
   "80941ffbb895": "approved",
   "8209366a47cd": "approved",
   "823d5fd5909f": "approved",

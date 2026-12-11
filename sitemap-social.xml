@@ -470,6 +470,21 @@
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/launch-2026-10/fr/layers-portrait.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://carlosandmunoz.com/social/pick/microsoft-security-advisory-cve-2026-133284-net-security-fea.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/microsoft-security-advisory-cve-2026-133290-asp-net-core-ele.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/microsoft-security-advisory-cve-2026-133301-net-security-fea.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://carlosandmunoz.com/social/problem-seeds-2026-12/09-seed-12-gsc-drops.html</loc>
     <lastmod>2026-12-11</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/09-seed-12-gsc-drops.jpg</image:loc></image:image>

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-11T04:49:05.801Z",
+ "updatedAt": "2026-12-11T11:07:49.149Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -226,10 +226,6 @@
    }
   },
   "auto-2026-10-22/09-u-lenovo-com": {
-   "facebook": {
-    "impressions": 1,
-    "likes": 1
-   },
    "telegram": {
     "views": 3
    },
@@ -257,10 +253,6 @@
    }
   },
   "auto-2026-10-22/10-u-uniminuto-edu": {
-   "facebook": {
-    "impressions": 1,
-    "likes": 1
-   },
    "linkedin": {
     "impressions": 8,
     "likes": 2,
@@ -3141,6 +3133,10 @@
   "auto-2026-12-05/12-u-friopanama-com": {
    "telegram": {
     "views": 1
+   },
+   "linkedin": {
+    "impressions": 1,
+    "comments": 1
    }
   },
   "auto-2026-12-06/01-u-globalbank-com-pa": {
@@ -3236,6 +3232,10 @@
   "auto-2026-12-06/10-u-givamblog-com": {
    "telegram": {
     "views": 1
+   },
+   "linkedin": {
+    "impressions": 2,
+    "comments": 1
    }
   },
   "auto-2026-12-06/12-u-glajumedia-com": {
@@ -3313,6 +3313,7 @@
   "auto-2026-12-07/03-u-portal-unimar-br": {
    "linkedin": {
     "impressions": 2,
+    "likes": 1,
     "comments": 1
    },
    "telegram": {
@@ -3477,6 +3478,12 @@
     "impressions": 2
    }
   },
+  "auto-2026-12-08/08-u-hotelmiramarperu-com": {
+   "linkedin": {
+    "impressions": 1,
+    "comments": 1
+   }
+  },
   "auto-2026-12-08/09-u-hotelpanamericano-com-pe": {
    "linkedin": {
     "impressions": 1,
@@ -3504,9 +3511,12 @@
   },
   "auto-2026-12-09/01-u-importwagen-ad": {
    "linkedin": {
-    "impressions": 1,
+    "impressions": 2,
     "likes": 1,
     "comments": 2
+   },
+   "telegram": {
+    "views": 1
    }
   },
   "auto-2026-12-09/02-u-imactions-agency": {
@@ -3551,7 +3561,7 @@
   },
   "auto-2026-12-10/03-u-istorela-cl": {
    "linkedin": {
-    "impressions": 3,
+    "impressions": 5,
     "comments": 1
    }
   },
@@ -4385,6 +4395,11 @@
     "views": 1
    }
   },
+  "launch-2026-10/de/layers": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "launch-2026-10/de/performance": {
    "telegram": {
     "views": 2
@@ -4831,6 +4846,11 @@
    }
   },
   "problem-seeds-2026-12/07-seed-09-fix-five": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "problem-seeds-2026-12/08-seed-11-compare-agencies": {
    "telegram": {
     "views": 1
    }
@@ -5557,6 +5577,9 @@
    },
    "x": {
     "impressions": 4
+   },
+   "linkedin": {
+    "impressions": 2
    }
   },
   "runs-100/30-rijksmuseum": {
@@ -5564,7 +5587,7 @@
     "views": 1
    },
    "linkedin": {
-    "impressions": 2
+    "impressions": 3
    }
   },
   "runs-100/31-lonelyplanet": {
@@ -6106,10 +6129,6 @@
    }
   },
   "tips-2026-10/11-hsts": {
-   "facebook": {
-    "impressions": 1,
-    "likes": 1
-   },
    "linkedin": {
     "impressions": 5,
     "likes": 1,
@@ -6124,7 +6143,7 @@
     "impressions": 3
    },
    "telegram": {
-    "views": 366
+    "views": 367
    },
    "reddit": {
     "likes": 1
@@ -6518,26 +6537,21 @@
     "views": 22,
     "likes": 2,
     "comments": 1
-   },
-   "facebook": {
-    "impressions": 1,
-    "likes": 1
    }
   }
  },
  "pages": {
   "Facebook Page": {
    "asked": 421,
-   "answered": 419,
-   "insights": 419,
-   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"AWHaUXr782xKn40SCiillqC\"}"
+   "answered": 421,
+   "insights": 421
   }
  },
  "channels": {
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2026-12-11T04:49:05.801Z",
+   "at": "2026-12-11T11:07:49.149Z",
    "history": [
     {
      "date": "2026-11-05",
