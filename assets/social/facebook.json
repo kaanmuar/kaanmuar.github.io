@@ -128,8 +128,9 @@
     "profile": "Facebook Page",
     "id": "1438427831375016",
     "at": "2026-12-11T05:34:27.023Z",
-    "result": "queued",
-    "checked": "2026-12-11T05:14:35.206Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1438427831375016",
+    "checked": "2026-12-11T05:43:05.122Z"
    }
   ],
   "auto-2026-10-22/11-u-davibank-com": [
@@ -3988,6 +3989,16 @@
     "checked": "2026-12-11T05:14:46.094Z"
    }
   ],
+  "auto-2026-12-11/01-u-kinderpluszahnarzt-berlin": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1386496003437414",
+    "at": "2026-12-12T17:59:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-11T05:43:12.245Z"
+   }
+  ],
   "auto-2026-12-11/02-u-karlselectrical-ie": [
    {
     "channel": "facebook",
@@ -3996,6 +4007,16 @@
     "at": "2026-12-11T18:39:00.000Z",
     "result": "queued",
     "checked": "2026-12-11T05:14:46.094Z"
+   }
+  ],
+  "auto-2026-12-11/02-u-kineactiv-cl": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1896939174823632",
+    "at": "2026-12-12T22:13:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-11T05:43:19.678Z"
    }
   ],
   "auto-2026-12-11/03-u-kashin-app": [
@@ -4008,6 +4029,16 @@
     "checked": "2026-12-11T05:14:46.094Z"
    }
   ],
+  "auto-2026-12-11/03-u-kineprospa-cl": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "4595934280551051",
+    "at": "2026-12-13T23:30:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-11T05:43:27.338Z"
+   }
+  ],
   "auto-2026-12-11/04-u-katalozi-net": [
    {
     "channel": "facebook",
@@ -4016,6 +4047,16 @@
     "at": "2026-12-12T22:13:00.000Z",
     "result": "queued",
     "checked": "2026-12-11T05:14:46.094Z"
+   }
+  ],
+  "auto-2026-12-11/04-u-kingedwardvii-co-uk": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1437305098173307",
+    "at": "2026-12-14T23:12:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-11T05:43:34.777Z"
    }
   ],
   "auto-2026-12-11/05-u-katechag-ch": [
@@ -4028,6 +4069,16 @@
     "checked": "2026-12-11T05:14:46.094Z"
    }
   ],
+  "auto-2026-12-11/05-u-kings-edu-au": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1192448616453345",
+    "at": "2026-12-14T17:35:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-11T05:43:42.251Z"
+   }
+  ],
   "auto-2026-12-11/06-u-kaunoklinikos-lt": [
    {
     "channel": "facebook",
@@ -4036,6 +4087,16 @@
     "at": "2026-12-11T18:39:00.000Z",
     "result": "queued",
     "checked": "2026-12-11T05:14:46.094Z"
+   }
+  ],
+  "auto-2026-12-11/06-u-kings-school-nz": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1775302800829726",
+    "at": "2026-12-12T20:47:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-11T05:43:50.759Z"
    }
   ],
   "auto-2026-12-11/07-u-kawarji-com": [
@@ -4048,6 +4109,16 @@
     "checked": "2026-12-11T05:14:46.094Z"
    }
   ],
+  "auto-2026-12-11/07-u-kingsviewdentaltoronto-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1685561170032279",
+    "at": "2026-12-12T22:13:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-11T05:43:59.714Z"
+   }
+  ],
   "auto-2026-12-11/08-u-kayaconnect-org": [
    {
     "channel": "facebook",
@@ -4056,6 +4127,16 @@
     "at": "2026-12-14T23:12:00.000Z",
     "result": "queued",
     "checked": "2026-12-11T05:14:46.094Z"
+   }
+  ],
+  "auto-2026-12-11/08-u-kingwestdental-ca": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1447431304037122",
+    "at": "2026-12-15T17:54:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-11T05:44:07.793Z"
    }
   ],
   "auto-2026-12-11/09-u-kayburton-com-au": [
@@ -4068,6 +4149,16 @@
     "checked": "2026-12-11T05:14:46.094Z"
    }
   ],
+  "auto-2026-12-11/09-u-kita-st-elisabeth-de": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2300893953824798",
+    "at": "2026-12-15T19:19:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-11T05:44:15.764Z"
+   }
+  ],
   "auto-2026-12-11/10-u-kbr-com": [
    {
     "channel": "facebook",
@@ -4076,6 +4167,16 @@
     "at": "2026-12-15T17:54:00.000Z",
     "result": "queued",
     "checked": "2026-12-11T05:14:46.094Z"
+   }
+  ],
+  "auto-2026-12-11/10-u-kita-st-franziskus-de": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "3524754874362465",
+    "at": "2026-12-16T20:58:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-11T05:44:22.045Z"
    }
   ],
   "auto-2026-12-11/11-u-keka-sanitaer-ch": [
@@ -4088,6 +4189,16 @@
     "checked": "2026-12-11T05:14:46.094Z"
    }
   ],
+  "auto-2026-12-11/11-u-kiwi-no": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1657518196055055",
+    "at": "2026-12-17T21:57:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-11T05:44:29.476Z"
+   }
+  ],
   "auto-2026-12-11/12-u-kellogg-northwestern-edu": [
    {
     "channel": "facebook",
@@ -4096,6 +4207,16 @@
     "at": "2026-12-12T20:47:00.000Z",
     "result": "queued",
     "checked": "2026-12-11T05:14:46.094Z"
+   }
+  ],
+  "auto-2026-12-11/12-u-kiwiblog-co-nz": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1723659249362206",
+    "at": "2026-12-13T22:06:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-11T05:44:37.537Z"
    }
   ],
   "battle-vs-2026-11/01-vs-seo-scorecard": [
