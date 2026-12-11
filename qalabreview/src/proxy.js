@@ -11,6 +11,11 @@ export function isProductPath(pathname) {
 	return /^\/qa-review[\w.-]*\.html$/i.test(path);
 }
 
+function isHtmlPath(pathname) {
+	const path = String(pathname || '');
+	return /^\/book\.html$/i.test(path) || /^\/qa-review[\w.-]*\.html$/i.test(path);
+}
+
 function rewriteProductHtml(html, requestUrl) {
 	const origin = requestUrl.origin;
 	const site = SITE.replace(/\/$/, '');
@@ -21,6 +26,7 @@ function rewriteProductHtml(html, requestUrl) {
 
 export async function proxyProduct(request, url) {
 	const upstream = SITE + url.pathname + url.search;
+	const html = isHtmlPath(url.pathname);
 	const res = await fetch(upstream, {
 		method: request.method,
 		headers: {
@@ -30,20 +36,22 @@ export async function proxyProduct(request, url) {
 			'User-Agent': 'qalabreview-proxy',
 		},
 		redirect: 'manual',
-		cf: { cacheTtl: 60, cacheEverything: true },
+		// HTML must not stick at the edge after a Pages deploy (#5174). Assets can stay short-TTL.
+		cf: html ? { cacheTtl: 0, cacheEverything: false } : { cacheTtl: 60, cacheEverything: true },
 	});
 	if (res.status >= 300 && res.status < 400) {
 		return new Response('Product origin redirected; edge-og proxy bypass missing.', { status: 502 });
 	}
 	const headers = new Headers(res.headers);
 	headers.delete('content-security-policy');
-	headers.set('Cache-Control', headers.get('Cache-Control') || 'public, max-age=60');
 	headers.set('X-Product-Host', 'qalabreview.com');
 	const type = headers.get('content-type') || '';
 	if (/text\/html/i.test(type) && res.status === 200) {
 		const body = rewriteProductHtml(await res.text(), url);
 		headers.delete('content-length');
+		headers.set('Cache-Control', 'no-store');
 		return new Response(body, { status: res.status, headers });
 	}
+	headers.set('Cache-Control', headers.get('Cache-Control') || 'public, max-age=60');
 	return new Response(res.body, { status: res.status, headers });
 }
