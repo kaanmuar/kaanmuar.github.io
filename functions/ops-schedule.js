@@ -23,6 +23,12 @@ const JOBS = [
 		what: "Finished-report re-run (#3458): one new review per past site (visitor, sweep, rival), sharing the sweep day's 96 cap; one follow-up mail with 50% (2 uses) only to addresses we already wrote to who did not opt out (PAST_RERUN_LIVE=1)",
 	},
 	{
+		job: 'watchReviews',
+		cron: '*/30 8-19 * * 1-6',
+		gap: 50,
+		what: 'Scheduled watches (#1135): re-review the sites signed-in owners watch (daily or weekly, up to 2 a tick, capped per day) and mail the owner only when the score drops or a finding newly fails; a dry run until WATCH_LIVE=1, mail also needs CONTINUOUS_WATCH_MAIL_SEND=on',
+	},
+	{
 		job: 'outreachSweep',
 		cron: '*/15 * * * *',
 		gap: 20,
@@ -63,6 +69,24 @@ const JOBS = [
 		cron: '0 6 * * *',
 		gap: 26,
 		what: "Start the Live Reports workflow once the night's sweep is done (GitHub fires its own slots hours late)",
+	},
+	{
+		job: 'liveReportsScout',
+		cron: '20 7,11,15,19 * * *',
+		gap: 6,
+		what: 'Live Reports scout (#4723): watch public index + state.since + auto-live-reports CI; dispatch cards_only / social_only / full when quiet or stuck; learn privately',
+	},
+	{
+		job: 'urlRunScout',
+		cron: '35 1,5,9,13,17,21 * * *',
+		gap: 6,
+		what: 'URL-run health scout (#5044): canary plain/Chrome probe + optional soft preview; alert on 403/bot-protection or a failure spike; learn privately',
+	},
+	{
+		job: 'pagesWeightScout',
+		cron: '50 6 * * *',
+		gap: 26,
+		what: "Pages weight scout (#4740): read assets/pages-weight.json and the newest Pages run; warn before GitHub's 1 GiB cap, name the heaviest group and its Release offload, open one issue when Pages needs work; learn privately",
 	},
 	{ job: 'diagnoseReviewFailures', cron: '0 6 * * *', gap: 26, what: "Probe why yesterday's failed reviews failed" },
 	{ job: 'rerunReviewFailures', cron: '30 6 * * *', gap: 26, what: 'Re-run failed reviews a fix now covers' },
@@ -362,11 +386,26 @@ const JOBS = [
 		what: 'Weekly promoter scout (#4151): discover worldwide directories, galleries, awards, launch boards, newsletters and communities that promote tools/sites/startups; enrich submit and contact paths; draft PR report — Carlos approves any outreach, nothing is sent automatically',
 	},
 	{
+		job: 'agency-prospect-scout.yml',
+		host: 'github',
+		repo: 'kaanmuar/qa-lab-outreach',
+		cron: '17 15 * * 1,3,5',
+		gap: 60,
+		what: 'Agency prospect scouts (#4638 / #4641): rotate underfilled metros, discover agencies, enrich pitches/emails, grow private master.csv (Sheets sync is local launchd). Nothing emailed — Carlos contacts from the live Sheet',
+	},
+	{
 		job: 'hound-scouts.yml',
 		host: 'github',
 		cron: '17 */6 * * *',
 		gap: 8,
 		what: 'Inverse-funnel hound loop (#4599): intent hunts + queue (assets/social/hound-queue.json) and lead state machine (assets/social/hound-leads.json); human SLA triage via node scripts/hound-scouts/triage.js; soft preview links ?from=hound&lid= — never auto-send',
+	},
+	{
+		job: 'buffer-media-scout.yml',
+		host: 'github',
+		cron: '47 */6 * * *',
+		gap: 8,
+		what: 'Buffer media scout (#4681): HEAD scheduled LinkedIn documents + ledger media failures; remedia stranded Pages /document/ PDFs via buffer-batch.yml; teaches Jarvis the Release/feed playbook (#4643 / #4679)',
 	},
 	{
 		job: 'creative-intel.yml',
@@ -419,6 +458,11 @@ const BUDGETS = {
 		env: 'OUTREACH_CONCURRENCY',
 		value: 4,
 		why: 'Outreach-lane reviews a tick runs at once (#3166), 1 to 4; the per-day caps, not this, set the review browser bill',
+	},
+	watchPerDay: {
+		env: 'WATCH_PER_DAY',
+		value: 24,
+		why: 'Scheduled watches (#1135): one passive review each in the review browser, daytime only; ~$0.01 a review. Pricing is TBD, so the cap, not a charge, bounds the spend',
 	},
 	ownerNoticesPerDay: {
 		env: 'OWNER_NOTICES_PER_DAY',

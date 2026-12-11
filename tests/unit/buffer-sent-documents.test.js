@@ -3,12 +3,7 @@ const assert = require('node:assert');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const {
-	sentLinkedInDocuments,
-	clearSentLinkedIn,
-	onNetwork,
-	hasDocumentPdf,
-} = require('../../scripts/buffer-queue');
+const { sentLinkedInDocuments, clearSentLinkedIn, onNetwork, hasDocumentPdf } = require('../../scripts/buffer-queue');
 const ledger = require('../../scripts/social-ledger');
 
 test('sentLinkedInDocuments lists only sent LinkedIn rows with a local document PDF (#4246)', () => {
@@ -56,8 +51,14 @@ test('sentLinkedInDocuments lists only sent LinkedIn rows with a local document 
 	assert.ok(!hasDocumentPdf(batch, '03-c', root));
 	const rows = sentLinkedInDocuments(book, batch, { root, site: 'https://example.test' });
 	assert.deepStrictEqual(
-		rows.map((r) => [r.post, r.pdfUrl]),
-		[['auto-1/01-a', 'https://example.test/media/social-posts/auto-1/document/01-a.pdf']]
+		rows.map((r) => [r.post, r.pdfUrl, r.feedUrl]),
+		[
+			[
+				'auto-1/01-a',
+				'https://github.com/kaanmuar/kaanmuar.github.io/releases/download/auto-1/01-a.pdf',
+				'https://example.test/media/social-posts/auto-1/feed/01-a.jpg',
+			],
+		]
 	);
 	assert.strictEqual(rows[0].url, 'https://www.linkedin.com/feed/update/urn:li:1');
 	fs.rmSync(root, { recursive: true, force: true });

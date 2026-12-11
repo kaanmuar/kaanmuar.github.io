@@ -5,6 +5,7 @@
 const outcomesSnapshot = require('./url-review-outcomes-snapshot');
 const fixRereview = require('./url-review-fix-rereview');
 const fixOffers = require('./url-review-fix-offers');
+const verifyTriage = require('./url-review-fix-diff-verify-triage');
 
 const REPORT_BASE = 'https://carlosandmunoz.com/qa-review.html?report=';
 
@@ -112,6 +113,68 @@ function outcomesView(options) {
 	};
 }
 
+function phaseLabel(phase) {
+	const p = String(phase || '').trim().toLowerCase();
+	if (p === 'approve') return 'After approve';
+	if (p === 'enqueue') return 'After enqueue';
+	return p || '—';
+}
+
+function indexNowSlotLabel(slot) {
+	if (!slot) return '—';
+	if (slot.ok) return 'OK (HTTP ' + (slot.indexnow != null ? slot.indexnow : '—') + ')';
+	return 'No ping' + (slot.reason ? ' (' + slot.reason + ')' : '');
+}
+
+/** Desk copy for persisted verifyLoop capture + IndexNow (#5040). */
+function verifyLoopView(loop) {
+	if (!loop || typeof loop !== 'object' || !loop.at) {
+		return {
+			state: 'none',
+			label: 'Verify loop',
+			detail: 'No automated capture or IndexNow run is stored for this pack yet.',
+			tone: 'neutral',
+			phase: '',
+			at: '',
+			capture: null,
+			indexnow: null,
+		};
+	}
+	const cap = loop.capture || {};
+	const ix = loop.indexnow || {};
+	const urls = Array.isArray(cap.urls) ? cap.urls : [];
+	const summaries = Array.isArray(cap.summaries) ? cap.summaries : [];
+	let detail = phaseLabel(loop.phase) + ' · ' + loop.at;
+	if (cap.ok) detail += ' · Capture OK (' + urls.length + ' URL' + (urls.length === 1 ? '' : 's') + ')';
+	else detail += ' · Capture missing HTML';
+	let tone = cap.ok ? 'good' : 'warn';
+	if (ix.desk && ix.desk.ok) tone = 'good';
+	else if (ix.contentGap && ix.contentGap.ok) tone = 'good';
+	else if (ix.attempted && !(ix.desk && ix.desk.ok) && !(ix.contentGap && ix.contentGap.ok)) tone = 'warn';
+	const telemetrySummary = verifyTriage.packTelemetrySummary(loop);
+	return {
+		state: cap.ok ? 'captured' : 'failed',
+		label: 'Verify loop',
+		detail,
+		tone,
+		phase: loop.phase || '',
+		at: loop.at,
+		telemetry: telemetrySummary,
+		capture: {
+			ok: !!cap.ok,
+			urls,
+			summaries,
+		},
+		indexnow: {
+			attempted: !!ix.attempted,
+			desk: ix.desk ? { ok: !!ix.desk.ok, indexnow: ix.desk.indexnow, reason: ix.desk.reason || '', label: indexNowSlotLabel(ix.desk) } : null,
+			contentGap: ix.contentGap
+				? { ok: !!ix.contentGap.ok, indexnow: ix.contentGap.indexnow, reason: ix.contentGap.reason || '', label: indexNowSlotLabel(ix.contentGap) }
+				: null,
+		},
+	};
+}
+
 function verifyView(pack, extra) {
 	const row = pack || {};
 	const more = extra || {};
@@ -188,7 +251,8 @@ async function enrichPackRow(db, pack, deps) {
 		rereview = await deps.fixRequestForPack(db, row.id);
 	}
 	const verify = verifyView(row, { rereview });
-	return Object.assign({}, row, { outcomes, verify });
+	const loopUi = verifyLoopView(row.verifyLoop);
+	return Object.assign({}, row, { outcomes, verify, verifyLoopView: loopUi });
 }
 
 async function queueOperatorRereview(db, pack, operator, deps) {
@@ -243,6 +307,7 @@ async function queueOperatorRereview(db, pack, operator, deps) {
 module.exports = {
 	REPORT_BASE,
 	outcomesView,
+	verifyLoopView,
 	verifyView,
 	loadBaseline,
 	loadReportRow,

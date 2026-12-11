@@ -697,6 +697,12 @@
 		},
 		fixWaitDays: { value: 1, label: 'Paid fix requests waiting for work: warn after (days)', min: 0, max: 30 },
 		quotaPct: { value: 80, label: 'Review check quotas (Web Risk, URL Scanner) used: warn at (%)', min: 10, max: 100 },
+		verifyIndexNowAlert: {
+			value: 3,
+			label: 'Fix-diff VERIFY IndexNow throttled/rejected/backoff events in range: alert at',
+			min: 1,
+			max: 10000,
+		},
 	};
 
 	// What Jarvis ranks on Brave when the owner has not set searches in Settings.
@@ -1776,6 +1782,9 @@
 			const held = (health.reruns || {}).held || 0;
 			if (held >= th.heldReruns)
 				add('warn', 'systems', `${plural(held, 're-run is', 're-runs are')} held on the desk.`, 'review:held');
+			const vi = health.verifyIndexNow;
+			if (vi && vi.alert && vi.summary)
+				add(vi.level === 'warn' ? 'warn' : 'alert', 'review', vi.summary, vi.key || 'review:verify-indexnow');
 		}
 		const jobs = ext.jobs;
 		if (jobs && jobs.ok !== false)

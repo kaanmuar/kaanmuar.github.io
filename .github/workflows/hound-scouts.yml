@@ -38,7 +38,7 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Set up Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22'
       - name: Restore the scout's memory
@@ -46,8 +46,21 @@ jobs:
           set -euo pipefail
           if git fetch -q --depth=1 origin hound-scouts-data; then
             git show FETCH_HEAD:seen.json > scripts/hound-scouts/seen.json
+            mkdir -p scripts/scout-learn
+            git show FETCH_HEAD:hound.json > scripts/scout-learn/hound.json 2>/dev/null || true
           else
             echo "No memory branch yet; every candidate counts as new."
+          fi
+      - name: Firestore credentials for scout-learn
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          set -euo pipefail
+          if [ -n "${FIREBASE_SERVICE_ACCOUNT:-}" ]; then
+            printf '%s' "$FIREBASE_SERVICE_ACCOUNT" >"$RUNNER_TEMP/firebase-sa.json"
+            echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/firebase-sa.json" >>"$GITHUB_ENV"
+          else
+            echo "::warning::FIREBASE_SERVICE_ACCOUNT missing; hound learn relies on hound-scouts-data only."
           fi
       - name: Run the hound pack
         id: scout
@@ -73,14 +86,16 @@ jobs:
         if: always()
         run: |
           set -euo pipefail
-          if [ ! -f scripts/hound-scouts/seen.json ]; then exit 0; fi
+          if [ ! -f scripts/hound-scouts/seen.json ] && [ ! -f scripts/scout-learn/hound.json ]; then exit 0; fi
           work=$(mktemp -d)
-          cp scripts/hound-scouts/seen.json "$work/seen.json"
+          [ -f scripts/hound-scouts/seen.json ] && cp scripts/hound-scouts/seen.json "$work/seen.json"
+          [ -f scripts/scout-learn/hound.json ] && cp scripts/scout-learn/hound.json "$work/hound.json"
           git -C "$work" init -q
           git -C "$work" checkout -q -b hound-scouts-data
           git -C "$work" config user.name "github-actions[bot]"
           git -C "$work" config user.email "41898299+github-actions[bot]@users.noreply.github.com"
-          git -C "$work" add seen.json
+          [ -f "$work/seen.json" ] && git -C "$work" add seen.json
+          [ -f "$work/hound.json" ] && git -C "$work" add hound.json
           git -C "$work" commit -q -m "hound-scouts memory $(date -u +%F)" || exit 0
           git -C "$work" push -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:hound-scouts-data --force
         env:

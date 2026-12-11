@@ -1,0 +1,16 @@
+Text,Image URL,Tags,Posting Time
+"democracyos.org: 53. The gap: form labels.
+
+Give every input a visible label tied to it with for and id. Screen readers announce it…
+
+carlosandmunoz.com/qa-review?live=u-democracyos-org&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-democracyos-org","https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/01-u-democracyos-org.jpg","","2026-12-08 08:35"
+"useboom.ai: 69. The gap: framing.
+
+Send frame-ancestors 'self' in the CSP, or X-Frame-Options: SAMEORIGIN, so other sites cannot frame your…
+
+carlosandmunoz.com/qa-review?live=u-useboom-ai&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-useboom-ai","https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/02-u-useboom-ai.jpg","","2026-12-09 13:25"
+"portal.unimar.br: 52. The gap: HSTS.
+
+Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain…
+
+carlosandmunoz.com/qa-review?live=u-portal-unimar-br&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-portal-unimar-br","https://carlosandmunoz.com/media/social-posts/auto-2026-12-07/feed/03-u-portal-unimar-br.jpg","","2026-12-10 11:35"

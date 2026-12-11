@@ -44,6 +44,16 @@ test("messages and ratings keep 24 months, and read Firestore timestamps as well
 	assert.equal(R.decide(policy("ratings"), { createdAt: ago(25) }, NOW), "delete");
 });
 
+
+test("issue_reports private packs are deleted after 90 days (#4877)", () => {
+	const p = policy("issue_reports");
+	assert.ok(p);
+	const days = (n) => new Date(NOW - n * 864e5).toISOString();
+	assert.equal(R.decide(p, { createdAt: days(89) }, NOW), "keep");
+	assert.equal(R.decide(p, { createdAt: days(91) }, NOW), "delete");
+});
+
+
 test("a booking is kept until 24 months after its call, even when made long before", () => {
 	const future = { createdAt: ago(30), start: "2027-03-01T15:00:00Z", end: "2027-03-01T15:30:00Z" };
 	assert.equal(R.decide(policy("bookings"), future, NOW), "keep");

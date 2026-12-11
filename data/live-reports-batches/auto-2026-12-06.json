@@ -1,0 +1,403 @@
+{
+ "batch": "auto-2026-12-06",
+ "at": "2026-12-06T11:04:03.716Z",
+ "posts": [
+  {
+   "id": "u-globalbank-com-pa",
+   "host": "globalbank.com.pa",
+   "title": [
+    "globalbank.com.pa: {overall}.",
+    "*The gap: TLS.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But the TLS certificate expires in 13 days.",
+   "action": "Renew the TLS certificate automatically, and alert well before it expires.",
+   "tags": [
+    "WebSecurity",
+    "TLS",
+    "HTTPS"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-06T00:01:23.972Z",
+   "pages": 20,
+   "overall": 57,
+   "areas": {
+    "SEO": 69,
+    "GEO": 80,
+    "Analytics": 59,
+    "Security": 31,
+    "Accessibility": 54,
+    "Performance": 57
+   },
+   "fixLines": [
+    "Renew now and check that automatic renewal works."
+   ],
+   "caseId": "",
+   "status": "pending"
+  },
+  {
+   "id": "u-getezone-com",
+   "host": "getezone.com",
+   "title": [
+    "getezone.com: {overall}.",
+    "*The gap: form labels.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 2 form controls have no label.",
+   "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
+   "tags": [
+    "Accessibility",
+    "Forms",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-06T00:01:48.089Z",
+   "pages": 20,
+   "overall": 58,
+   "areas": {
+    "SEO": 61,
+    "GEO": 64,
+    "Analytics": 97,
+    "Security": 8,
+    "Accessibility": 67,
+    "Performance": 69
+   },
+   "fixLines": [
+    "// FM-01: Fields on getezone.com have labels",
+    "await page.goto(BASE + \"/\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "FM-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-getmeru-com",
+   "host": "getmeru.com",
+   "title": [
+    "getmeru.com: {overall}.",
+    "*The gap: link names.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But links must have discernible text.",
+   "action": "Give every link text that says where it goes. An icon alone needs an aria-label.",
+   "tags": [
+    "Accessibility",
+    "A11y",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-06T00:02:19.851Z",
+   "pages": 20,
+   "overall": 61,
+   "areas": {
+    "SEO": 80,
+    "GEO": 91,
+    "Analytics": 56,
+    "Security": 15,
+    "Accessibility": 79,
+    "Performance": 55
+   },
+   "fixLines": [
+    "Give each link text, or an aria-label when it only holds an icon."
+   ],
+   "caseId": "",
+   "status": "pending"
+  },
+  {
+   "id": "u-gezip-net",
+   "host": "gezip.net",
+   "title": [
+    "gezip.net: {overall}.",
+    "*The gap: HSTS.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.",
+   "action": "Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.",
+   "tags": [
+    "WebSecurity",
+    "HSTS",
+    "HTTPS"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-06T00:03:22.962Z",
+   "pages": 20,
+   "overall": 29,
+   "areas": {
+    "SEO": 0,
+    "GEO": 77,
+    "Analytics": 59,
+    "Security": 0,
+    "Accessibility": 0,
+    "Performance": 47
+   },
+   "fixLines": [
+    "// SEC-02: gezip.net sets HSTS",
+    "expect(headers[\"strict-transport-security\"]).toBeTruthy();"
+   ],
+   "caseId": "SEC-02",
+   "status": "pending"
+  },
+  {
+   "id": "u-gimytw-cc",
+   "host": "gimytw.cc",
+   "title": [
+    "gimytw.cc: {overall}.",
+    "*The gap: the https redirect.*"
+   ],
+   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But plain http serves the site without redirecting.",
+   "action": "Redirect every http request to https with one permanent 301, then add HSTS.",
+   "tags": [
+    "WebSecurity",
+    "HTTPS",
+    "Redirects"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-06T00:03:51.140Z",
+   "pages": 20,
+   "overall": 61,
+   "areas": {
+    "SEO": 78,
+    "GEO": 80,
+    "Analytics": 89,
+    "Security": 0,
+    "Accessibility": 44,
+    "Performance": 91
+   },
+   "fixLines": [
+    "// SEC-01: http://gimytw.cc/ redirects to…",
+    "expect([301, 302, 307, 308]).toContain(res.status());",
+    "expect(res.headers().location || \"\").toMatch(/^https:\\/\\//);"
+   ],
+   "caseId": "SEC-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-ginklai-lt",
+   "host": "ginklai.lt",
+   "title": [
+    "ginklai.lt: {overall}.",
+    "*The gap: HSTS.*"
+   ],
+   "body": "Every external link that was checked answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.",
+   "action": "Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.",
+   "tags": [
+    "WebSecurity",
+    "HSTS",
+    "HTTPS"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-06T00:04:29.950Z",
+   "pages": 20,
+   "overall": 50,
+   "areas": {
+    "SEO": 67,
+    "GEO": 85,
+    "Analytics": 43,
+    "Security": 16,
+    "Accessibility": 64,
+    "Performance": 31
+   },
+   "fixLines": [
+    "// SEC-02: www.ginklai.lt sets HSTS",
+    "expect(headers[\"strict-transport-security\"]).toBeTruthy();"
+   ],
+   "caseId": "SEC-02",
+   "status": "pending"
+  },
+  {
+   "id": "u-gipstk-com",
+   "host": "gipstk.com",
+   "title": [
+    "gipstk.com: {overall}.",
+    "*The gap: broken links.*"
+   ],
+   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But 19 internal links lead to an error.",
+   "action": "Check your own links after each release, and fix or redirect every one that answers 404.",
+   "tags": [
+    "SEO",
+    "BrokenLinks",
+    "QA"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-06T00:05:11.841Z",
+   "pages": 20,
+   "overall": 46,
+   "areas": {
+    "SEO": 37,
+    "GEO": 77,
+    "Analytics": 17,
+    "Security": 0,
+    "Accessibility": 80,
+    "Performance": 70
+   },
+   "fixLines": [
+    "// FN-06: Every page analyzed on www.gipstk.com…",
+    "// expect(…) — open the report for the full Playwright sample"
+   ],
+   "caseId": "FN-06",
+   "status": "pending"
+  },
+  {
+   "id": "u-giratorio-cl",
+   "host": "giratorio.cl",
+   "title": [
+    "giratorio.cl: {overall}.",
+    "*The gap: form labels.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 17 form controls have no label.",
+   "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
+   "tags": [
+    "Accessibility",
+    "Forms",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-06T00:05:43.991Z",
+   "pages": 20,
+   "overall": 51,
+   "areas": {
+    "SEO": 45,
+    "GEO": 77,
+    "Analytics": 54,
+    "Security": 31,
+    "Accessibility": 52,
+    "Performance": 54
+   },
+   "fixLines": [
+    "// FM-01: Fields on www.giratorio.cl have labels",
+    "await page.goto(BASE + \"/\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "FM-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-gitana-lt",
+   "host": "gitana.lt",
+   "title": [
+    "gitana.lt: {overall}.",
+    "*The gap: the sitemap host.*"
+   ],
+   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But 1867 sitemap URLs point at another host or scheme.",
+   "action": "Serve sitemap.xml from the same host as the pages it lists, and name it in robots.txt.",
+   "tags": [
+    "SEO",
+    "Sitemap",
+    "RobotsTxt"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-06T00:06:22.463Z",
+   "pages": 20,
+   "overall": 39,
+   "areas": {
+    "SEO": 64,
+    "GEO": 69,
+    "Analytics": 0,
+    "Security": 0,
+    "Accessibility": 23,
+    "Performance": 77
+   },
+   "fixLines": [
+    "// SEO-03: A sitemap for www.gitana.lt is…",
+    "expect(await res.text()).toMatch(/^sitemap:/im);"
+   ],
+   "caseId": "SEO-03",
+   "status": "pending"
+  },
+  {
+   "id": "u-givamblog-com",
+   "host": "givamblog.com",
+   "title": [
+    "givamblog.com: {overall}.",
+    "*The gap: text contrast.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But elements must meet minimum color contrast ratio thresholds.",
+   "action": "Keep body text at a 4.5:1 contrast ratio or more against its background.",
+   "tags": [
+    "Accessibility",
+    "Contrast",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-06T00:06:48.151Z",
+   "pages": 20,
+   "overall": 50,
+   "areas": {
+    "SEO": 61,
+    "GEO": 77,
+    "Analytics": 36,
+    "Security": 24,
+    "Accessibility": 61,
+    "Performance": 46
+   },
+   "fixLines": [
+    "// A11Y-04: Text contrast and keyboard focus on…",
+    "await page.goto(BASE + path);",
+    "await page.evaluate(axe);"
+   ],
+   "caseId": "A11Y-04",
+   "status": "pending"
+  },
+  {
+   "id": "u-gk-lueftung-ch",
+   "host": "gk-lueftung.ch",
+   "title": [
+    "gk-lueftung.ch: {overall}.",
+    "*The gap: link names.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But links must have discernible text.",
+   "action": "Give every link text that says where it goes. An icon alone needs an aria-label.",
+   "tags": [
+    "Accessibility",
+    "A11y",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-06T00:07:56.430Z",
+   "pages": 19,
+   "overall": 48,
+   "areas": {
+    "SEO": 62,
+    "GEO": 85,
+    "Analytics": 62,
+    "Security": 23,
+    "Accessibility": 56,
+    "Performance": 8
+   },
+   "fixLines": [
+    "Give each link text, or an aria-label when it only holds an icon."
+   ],
+   "caseId": "",
+   "status": "pending"
+  },
+  {
+   "id": "u-glajumedia-com",
+   "host": "glajumedia.com",
+   "title": [
+    "glajumedia.com: {overall}.",
+    "*The gap: HSTS.*"
+   ],
+   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But HSTS is not sent.",
+   "action": "Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.",
+   "tags": [
+    "WebSecurity",
+    "HSTS",
+    "HTTPS"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-06T00:08:30.537Z",
+   "pages": 20,
+   "overall": 60,
+   "areas": {
+    "SEO": 51,
+    "GEO": 88,
+    "Analytics": 32,
+    "Security": 24,
+    "Accessibility": 80,
+    "Performance": 88
+   },
+   "fixLines": [
+    "// SEC-02: glajumedia.com sets HSTS",
+    "expect(headers[\"strict-transport-security\"]).toBeTruthy();"
+   ],
+   "caseId": "SEC-02",
+   "status": "pending"
+  }
+ ]
+}

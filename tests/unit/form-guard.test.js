@@ -43,6 +43,13 @@ test("a Turnstile token passes only with success, the form's action and a live h
 		fetchImpl: siteverify(Object.assign({}, pass, { action: 'soft-preview' })),
 	});
 	assert.deepEqual(soft, { ok: true });
+	const issue = await guard.verifyTurnstile({
+		secret: 's',
+		token: 't',
+		action: 'issue',
+		fetchImpl: siteverify(Object.assign({}, pass, { action: 'issue' })),
+	});
+	assert.deepEqual(issue, { ok: true });
 });
 
 test('soft preview Turnstile stays in layout and re-renders when the checkbox must show (#3745)', () => {

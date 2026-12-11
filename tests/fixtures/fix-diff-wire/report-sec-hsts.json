@@ -1,0 +1,29 @@
+{
+  "id": "cafebabecafebabecafebabecafebabe",
+  "status": "complete",
+  "host": "shop.example.com",
+  "finalUrl": "https://shop.example.com/",
+  "limits": { "pagesRead": 20, "passive": false },
+  "insights": {
+    "findings": [
+      {
+        "id": "F-07",
+        "key": "sec-hsts",
+        "area": "Security",
+        "verdict": "fail",
+        "severity": "medium"
+      }
+    ],
+    "fixkit": {
+      "hosting": "Netlify",
+      "headers": [
+        {
+          "name": "Strict-Transport-Security",
+          "value": "max-age=31536000; includeSubDomains",
+          "missing": true
+        }
+      ],
+      "helmet": "// npm install helmet\nconst helmet = require(\"helmet\");\napp.use(helmet({\n  strictTransportSecurity: { maxAge: 31536000, includeSubDomains: true },\n}));\n"
+    }
+  }
+}

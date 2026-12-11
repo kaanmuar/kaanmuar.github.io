@@ -56,6 +56,25 @@ test('insights emits decay and cannibal findings from fixture rows (#4375)', () 
 	assert.equal(report.findings.find((row) => row.key === 'seo-gsc-decay').verdict, 'fail');
 });
 
+test('insights attaches structured cannibalMap when GSC rows present (#4885)', () => {
+	const report = insights.analyze({
+		pages: [page('/'), page('/pricing'), page('/blog/widgets')],
+		robotsText: '',
+		extras: { gsc: GSC_FIXTURE },
+	});
+	assert.ok(report.cannibalMap);
+	assert.equal(report.cannibalMap.queries, 1);
+	assert.deepEqual(report.cannibalMap.byQuery.widgets, { owner: '/', rivals: ['/blog/widgets'] });
+	assert.deepEqual(report.seo.cannibalMap.byQuery, report.cannibalMap.byQuery);
+	assert.equal(report.cannibalMap.rows[0].pages.length, 2);
+});
+
+test('insights omits cannibalMap without GSC input (#4885)', () => {
+	const report = insights.analyze({ pages: [page('/')], robotsText: '' });
+	assert.ok(!report.cannibalMap);
+	assert.equal(report.seo.cannibalMap, null);
+});
+
 test('insights limits decay to indexable crawled paths when reviewedPaths omitted (#4375)', () => {
 	const report = insights.analyze({
 		pages: [page('/')],

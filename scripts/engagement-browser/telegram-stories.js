@@ -1,12 +1,15 @@
 'use strict';
 /*
- * Post real Telegram channel Stories as Carlos (channel admin) through WebK's MTProto session (#4667).
- * Bot API cannot post channel Stories; WebK's UI cannot compose them; this drives the signed-in
- * engagement Chrome profile (profiles/telegram) and calls stories.sendStory.
+ * Post real Telegram Stories as Carlos (admin) through WebK's MTProto session (#4667, #4676).
+ * Bot API cannot post channel/group Stories; WebK's UI cannot compose them; this drives the
+ * signed-in engagement Chrome profile (profiles/telegram) and calls stories.sendStory.
  *
- *   node scripts/engagement-browser/telegram-stories.js post <jpg> [caption]
+ * Targets: @qalab_live and its linked discussion group "QA-lab Live Reports Chat".
+ *
  *   node scripts/engagement-browser/telegram-stories.js can
- *   require('./telegram-stories').postStory({ file, caption })
+ *   node scripts/engagement-browser/telegram-stories.js post <jpg> [caption]
+ *   require('./telegram-stories').postStory({ file, caption, target })
+ *   require('./telegram-stories').postStoryAll({ file, caption })
  */
 const path = require('path');
 const os = require('os');
@@ -17,6 +20,11 @@ const PROFILE = path.join(STATE, 'profiles', 'telegram');
 const LOCK = path.join(STATE, 'locks', 'telegram');
 const CHANNEL = process.env.TELEGRAM_STORY_CHANNEL || 'qalab_live';
 const PER_DAY = Number(process.env.TELEGRAM_STORIES_PER_DAY || 4);
+/** @qalab_live plus its linked discussion group (#4676). */
+const TARGETS = [
+	{ key: 'channel', username: CHANNEL },
+	{ key: 'chat', linkedOf: CHANNEL, title: 'QA-lab Live Reports Chat' },
+];
 
 function lock() {
 	try {
@@ -77,46 +85,99 @@ async function withWebK(fn) {
 	}
 }
 
-async function canSend(page, channel = CHANNEL) {
-	return page.evaluate(async (ch) => {
-		const api = window.rootScope.managers.apiManager;
-		const chat = await window.rootScope.managers.appUsersManager.resolveUsername(ch);
-		const peer = { _: 'inputPeerChannel', channel_id: chat.id, access_hash: chat.access_hash };
-		let remains = 0;
-		let error = '';
-		try {
-			const can = await api.invokeApi('stories.canSendStory', { peer });
-			remains = can.count_remains;
-		} catch (err) {
-			error = String((err && (err.errorMessage || err.type || err.message)) || err).slice(0, 200);
-			remains = 0;
-		}
+/** Resolve a target to { key, title, username, peer, level } inside the page. */
+const RESOLVE_PEER_JS = `async (target, channelDefault) => {
+	const api = window.rootScope.managers.apiManager;
+	const users = window.rootScope.managers.appUsersManager;
+	if (target.username) {
+		const chat = await users.resolveUsername(target.username);
 		return {
-			channel: ch,
-			peerId: chat.id,
+			key: target.key || 'channel',
+			title: chat.title,
+			username: target.username,
 			level: chat.level || 0,
-			remains,
-			premium: !!window.rootScope.premium,
-			error: error || undefined,
-			storiesMaxId: chat.stories_max_id || null,
+			peer: { _: 'inputPeerChannel', channel_id: chat.id, access_hash: chat.access_hash },
+			peerId: chat.id,
 		};
-	}, channel);
+	}
+	const of = target.linkedOf || channelDefault || 'qalab_live';
+	const parent = await users.resolveUsername(of);
+	const full = await api.invokeApi('channels.getFullChannel', {
+		channel: { _: 'inputChannel', channel_id: parent.id, access_hash: parent.access_hash },
+	});
+	const linkedId = full.full_chat && full.full_chat.linked_chat_id;
+	if (!linkedId) throw new Error('No linked discussion group on @' + of);
+	const sendable = await api.invokeApi('stories.getChatsToSend');
+	const chat = (sendable.chats || []).find((c) => Number(c.id) === Number(linkedId));
+	if (!chat) throw new Error('Linked chat ' + linkedId + ' is not in stories.getChatsToSend');
+	return {
+		key: target.key || 'chat',
+		title: chat.title,
+		username: chat.username || '',
+		level: chat.level || 0,
+		peer: { _: 'inputPeerChannel', channel_id: chat.id, access_hash: chat.access_hash },
+		peerId: chat.id,
+	};
+}`;
+
+async function canSend(page, target) {
+	const t = typeof target === 'string' ? { key: 'channel', username: target } : target || TARGETS[0];
+	return page.evaluate(
+		async ({ target: tgt, channelDefault, resolveSrc }) => {
+			const resolvePeer = eval('(' + resolveSrc + ')');
+			const resolved = await resolvePeer(tgt, channelDefault);
+			const api = window.rootScope.managers.apiManager;
+			let remains = 0;
+			let error = '';
+			try {
+				const can = await api.invokeApi('stories.canSendStory', { peer: resolved.peer });
+				remains = can.count_remains;
+			} catch (err) {
+				error = String((err && (err.errorMessage || err.type || err.message)) || err).slice(0, 200);
+				remains = 0;
+			}
+			return {
+				key: resolved.key,
+				channel: resolved.username || resolved.title,
+				title: resolved.title,
+				peerId: resolved.peerId,
+				level: resolved.level,
+				remains,
+				premium: !!window.rootScope.premium,
+				error: error || undefined,
+			};
+		},
+		{ target: t, channelDefault: CHANNEL, resolveSrc: RESOLVE_PEER_JS }
+	);
 }
 
-async function sendStoryOnPage(page, { fileBytes, fileName, caption, channel = CHANNEL }) {
+async function canSendAll(page) {
+	const out = [];
+	for (const target of TARGETS) out.push(await canSend(page, target));
+	return out;
+}
+
+async function sendStoryOnPage(page, { fileBytes, fileName, caption, target }) {
+	const t = typeof target === 'string' ? { key: 'channel', username: target } : target || TARGETS[0];
 	return page.evaluate(
-		async ({ b64, name, caption: cap, channel: ch }) => {
+		async ({ b64, name, caption: cap, target: tgt, channelDefault, resolveSrc }) => {
+			const resolvePeer = eval('(' + resolveSrc + ')');
+			const resolved = await resolvePeer(tgt, channelDefault);
 			const api = window.rootScope.managers.apiManager;
+			const can = await api.invokeApi('stories.canSendStory', { peer: resolved.peer });
+			if (!can || !(can.count_remains > 0)) {
+				throw new Error(
+					'No story slots left today on ' +
+						resolved.title +
+						' (count_remains=' +
+						(can && can.count_remains) +
+						').'
+				);
+			}
+
 			const binary = atob(b64);
 			const u8 = new Uint8Array(binary.length);
 			for (let i = 0; i < binary.length; i++) u8[i] = binary.charCodeAt(i);
-
-			const chat = await window.rootScope.managers.appUsersManager.resolveUsername(ch);
-			const peer = { _: 'inputPeerChannel', channel_id: chat.id, access_hash: chat.access_hash };
-			const can = await api.invokeApi('stories.canSendStory', { peer });
-			if (!can || !(can.count_remains > 0)) {
-				throw new Error('No story slots left today (count_remains=' + (can && can.count_remains) + ').');
-			}
 
 			const partSize = 512 * 1024;
 			const id = String(
@@ -147,7 +208,7 @@ async function sendStoryOnPage(page, { fileBytes, fileName, caption, channel = C
 					2n ** 63n
 			);
 			const sent = await api.invokeApi('stories.sendStory', {
-				peer,
+				peer: resolved.peer,
 				media,
 				privacy_rules: [{ _: 'inputPrivacyValueAllowAll' }],
 				random_id,
@@ -159,35 +220,73 @@ async function sendStoryOnPage(page, { fileBytes, fileName, caption, channel = C
 				ok: true,
 				storyId: storyUpdate ? storyUpdate.id : null,
 				remainsBefore: can.count_remains,
-				channel: ch,
-				title: chat.title,
+				key: resolved.key,
+				channel: resolved.username || resolved.title,
+				title: resolved.title,
 			};
 		},
-		{ b64: Buffer.from(fileBytes).toString('base64'), name: fileName, caption: caption || '', channel }
+		{
+			b64: Buffer.from(fileBytes).toString('base64'),
+			name: fileName,
+			caption: caption || '',
+			target: t,
+			channelDefault: CHANNEL,
+			resolveSrc: RESOLVE_PEER_JS,
+		}
 	);
 }
 
-async function postStory({ file, caption, channel } = {}) {
+async function postStory({ file, caption, target } = {}) {
 	if (!file || !fs.existsSync(file)) throw new Error('Story image missing: ' + file);
 	const fileBytes = fs.readFileSync(file);
 	const fileName = path.basename(file);
-	return withWebK((page) => sendStoryOnPage(page, { fileBytes, fileName, caption, channel }));
+	return withWebK((page) => sendStoryOnPage(page, { fileBytes, fileName, caption, target }));
 }
 
-async function remains(channel) {
-	return withWebK((page) => canSend(page, channel));
+/** Post the same JPG to every target that still has a slot today. */
+async function postStoryAll({ file, caption } = {}) {
+	if (!file || !fs.existsSync(file)) throw new Error('Story image missing: ' + file);
+	const fileBytes = fs.readFileSync(file);
+	const fileName = path.basename(file);
+	return withWebK(async (page) => {
+		const results = [];
+		for (const target of TARGETS) {
+			const status = await canSend(page, target);
+			if (!(status.remains > 0)) {
+				results.push({
+					ok: false,
+					skipped: true,
+					key: status.key,
+					title: status.title,
+					channel: status.channel,
+					reason: status.error || 'no slots',
+				});
+				continue;
+			}
+			results.push(await sendStoryOnPage(page, { fileBytes, fileName, caption, target }));
+		}
+		return results;
+	});
+}
+
+async function remains(target) {
+	return withWebK((page) => canSend(page, target));
+}
+
+async function remainsAll() {
+	return withWebK((page) => canSendAll(page));
 }
 
 async function main() {
 	const cmd = process.argv[2] || 'can';
 	if (cmd === 'can') {
-		console.log(JSON.stringify(await remains(), null, 2));
+		console.log(JSON.stringify(await remainsAll(), null, 2));
 		return;
 	}
 	if (cmd === 'post') {
 		const file = process.argv[3];
 		const caption = process.argv[4] || 'QA-lab Live Reports';
-		const out = await postStory({ file, caption });
+		const out = await postStoryAll({ file, caption });
 		console.log(JSON.stringify(out, null, 2));
 		return;
 	}
@@ -201,4 +300,13 @@ if (require.main === module) {
 	});
 }
 
-module.exports = { postStory, remains, PER_DAY, CHANNEL, PROFILE };
+module.exports = {
+	postStory,
+	postStoryAll,
+	remains,
+	remainsAll,
+	PER_DAY,
+	CHANNEL,
+	TARGETS,
+	PROFILE,
+};

@@ -11,7 +11,10 @@ async function prime(page, skin) {
 				sessionStorage.setItem('qa-review-terms', version);
 				localStorage.setItem('hasSeenReviewTour', 'true');
 				localStorage.setItem('qa-review-analytics', 'necessary');
-				if (skin) sessionStorage.setItem('qa-review-arena-skin', skin);
+				if (skin) {
+					sessionStorage.setItem('qa-review-arena-skin', skin);
+					sessionStorage.setItem('qa-review-arena-skin-force', '1');
+				}
 			} catch (e) {
 				/* storage is optional */
 			}
@@ -165,13 +168,13 @@ test.describe('Review arena live facts', () => {
 
 		// the system filter narrows the table to one system
 		await page.getByRole('button', { name: 'System filter' }).click();
-		await page.getByRole('option', { name: 'Security' }).click();
+		await page.locator('.rc-opt[data-id="security"]').click();
 		await expect(page.locator('.rc .v-processes .pt-row:not([hidden])')).toHaveCount(0);
 		await page.getByRole('button', { name: 'System filter' }).click();
-		await page.getByRole('option', { name: 'Crawl' }).click();
+		await page.locator('.rc-opt[data-id="crawl"]').click();
 		await expect(page.locator('.rc .v-processes .pt-row:not([hidden])')).toHaveCount(1);
 		await page.getByRole('button', { name: 'System filter' }).click();
-		await page.getByRole('option', { name: 'All Systems' }).click();
+		await page.locator('.rc-opt[data-id="all"]').click();
 
 		// auto-refresh off freezes the view; Update catches up
 		await page.getByRole('switch', { name: 'Auto-refresh' }).click();

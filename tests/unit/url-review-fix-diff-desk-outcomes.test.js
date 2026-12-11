@@ -33,6 +33,20 @@ test('outcomesView reports saved baseline when capture succeeded', () => {
 	assert.match(view.detail, /clicks at anchor: 160/);
 });
 
+test('verifyLoopView labels capture and IndexNow desk (#5040)', () => {
+	const view = deskOutcomes.verifyLoopView({
+		at: '2026-12-01T12:00:00.000Z',
+		phase: 'enqueue',
+		capture: { ok: true, urls: ['https://a.test/x'], summaries: [{ ok: true, domHtmlChars: 50, url: 'https://a.test/x' }] },
+		indexnow: { attempted: false },
+	});
+	assert.equal(view.state, 'captured');
+	assert.match(view.detail, /After enqueue/);
+	assert.equal(view.capture.urls[0], 'https://a.test/x');
+	const empty = deskOutcomes.verifyLoopView(null);
+	assert.equal(empty.state, 'none');
+});
+
 test('verifyView exposes report and customer recheck links', () => {
 	const v = deskOutcomes.verifyView({
 		id: 'pack1',
@@ -99,6 +113,7 @@ test('queueOperatorRereview creates fix request with queued rereview', async () 
 test('desk PAGE surfaces outcomes panel hooks (#4455)', () => {
 	const page = fs.readFileSync(path.join(__dirname, '../../functions/url-review-desk.js'), 'utf8');
 	assert.match(page, /paintFixDiffOutcomes/);
+	assert.match(page, /paintFixDiffVerifyLoop/);
 	assert.match(page, /\/desk\/fix-diff\/rereview/);
 	assert.match(page, /URL_REVIEW_OUTCOMES_SNAPSHOT/);
 });

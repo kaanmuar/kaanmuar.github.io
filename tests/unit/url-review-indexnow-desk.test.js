@@ -113,9 +113,13 @@ test('submitWithQuotaBackoff retries 429 then succeeds', async () => {
 test('pingApprovedPack dedupes repeat hash within TTL', async () => {
 	const db = memoryDb();
 	const fetchCalls = [];
-	const fetchFn = async (url) => {
+	const publicOk = async () => '93.184.215.14';
+	const fetchFn = async (url, init) => {
 		fetchCalls.push(url);
-		if (String(url).endsWith(KEY + '.txt')) return { status: 200, text: async () => KEY };
+		if (String(url).endsWith(KEY + '.txt')) {
+			assert.equal(init && init.redirect, 'manual');
+			return { status: 200, text: async () => KEY };
+		}
 		if (url.includes('indexnow')) return { status: 202, text: async () => '' };
 		throw new Error('unexpected');
 	};
@@ -125,6 +129,7 @@ test('pingApprovedPack dedupes repeat hash within TTL', async () => {
 		env: { URL_REVIEW_INDEXNOW_DESK: '1' },
 		db,
 		fetch: fetchFn,
+		assertPublic: publicOk,
 		key: KEY,
 		nowMs: NOW,
 		sleep: async () => {},

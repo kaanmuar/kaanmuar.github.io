@@ -7,6 +7,8 @@ const ORIGIN = 'https://shop.example.com';
 const KEY = 'abc123def456';
 const INDEXNOW = 'https://api.indexnow.org/indexnow';
 
+const publicOk = async () => '93.184.215.14';
+
 const reply = (body, status = 200) => ({
 	ok: status >= 200 && status < 300,
 	status,
@@ -43,8 +45,11 @@ test('attachAfterReview returns null when the gate is closed', async () => {
 
 test('attachAfterReview logs and returns HTTP results when opted in', async () => {
 	const lines = [];
-	const fetchFn = async (url) => {
-		if (url.endsWith(KEY + '.txt')) return reply(KEY, 200);
+	const fetchFn = async (url, init) => {
+		if (url.endsWith(KEY + '.txt')) {
+			assert.equal(init && init.redirect, 'manual');
+			return reply(KEY, 200);
+		}
 		if (url === INDEXNOW) return reply('', 202);
 		throw new Error('unexpected ' + url);
 	};
@@ -57,6 +62,7 @@ test('attachAfterReview logs and returns HTTP results when opted in', async () =
 		origin: ORIGIN,
 		note: (text) => lines.push(text),
 		fetch: fetchFn,
+		assertPublic: publicOk,
 		env: { URL_REVIEW_INDEXNOW: '1' },
 	});
 	assert.equal(out.ok, true);
@@ -69,7 +75,10 @@ test('attachAfterReview logs and returns HTTP results when opted in', async () =
 test('attachAfterReview never uses jarvis site key constants', async () => {
 	let posted;
 	const fetchFn = async (url, init) => {
-		if (url.endsWith(KEY + '.txt')) return reply(KEY, 200);
+		if (url.endsWith(KEY + '.txt')) {
+			assert.equal(init && init.redirect, 'manual');
+			return reply(KEY, 200);
+		}
 		if (url === INDEXNOW) {
 			posted = JSON.parse(init.body);
 			return reply('', 200);
@@ -81,6 +90,7 @@ test('attachAfterReview never uses jarvis site key constants', async () => {
 		pages: [{ url: ORIGIN + '/', status: 200, inspect: { seo: {} } }],
 		origin: ORIGIN,
 		fetch: fetchFn,
+		assertPublic: publicOk,
 		env: {},
 	});
 	assert.equal(posted.key, KEY);

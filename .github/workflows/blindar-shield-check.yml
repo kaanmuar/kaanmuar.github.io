@@ -1,0 +1,18 @@
+# Blindar C+ (#4903): refuse PRs that strip LICENSE / NOTICE / AI policy / canary.
+name: blindar-shield-check
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  shield:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Blindar shield-check
+        run: node scripts/blindar-shield-check.js
