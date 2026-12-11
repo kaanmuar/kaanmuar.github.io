@@ -43,29 +43,35 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: '22'
-      - name: Install firebase-admin
-        run: npm install --no-save firebase-admin@^13
-      - name: Firestore credentials
-        env:
-          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
-        run: |
-          set -euo pipefail
-          if [ -z "${FIREBASE_SERVICE_ACCOUNT:-}" ]; then
-            echo "::error::FIREBASE_SERVICE_ACCOUNT secret is missing"
-            exit 1
-          fi
-          printf '%s' "$FIREBASE_SERVICE_ACCOUNT" >"$RUNNER_TEMP/firebase-sa.json"
-          echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/firebase-sa.json" >>"$GITHUB_ENV"
-      - name: Seed Page token into engagement_private/facebook
+      - name: Seed Page token via Jarvis (token proves itself on Graph)
         env:
           FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
           FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
-          GCLOUD_PROJECT: carlosm-interactive-cv
-        run: node scripts/seed-facebook-engagement.js
+          JARVIS_URL: https://us-central1-carlosm-interactive-cv.cloudfunctions.net/jarvis
+        run: |
+          set -euo pipefail
+          if [ -z "${FACEBOOK_PAGE_TOKEN:-}" ]; then
+            echo "::error::FACEBOOK_PAGE_TOKEN secret is missing"
+            exit 1
+          fi
+          # Do not echo the token. jq builds JSON without printing secrets in the summary.
+          payload=$(jq -n \
+            --arg token "$FACEBOOK_PAGE_TOKEN" \
+            --arg pageId "${FACEBOOK_PAGE_ID:-1384763784723160}" \
+            '{op:"engagement-facebook-connect", token:$token, pageId:$pageId}')
+          code=$(curl -sS -o "$RUNNER_TEMP/fb-seed.json" -w "%{http_code}" \
+            -X POST "$JARVIS_URL" \
+            -H 'content-type: application/json' \
+            -d "$payload")
+          ok=$(jq -r '.ok // false' "$RUNNER_TEMP/fb-seed.json")
+          account=$(jq -r '.account // empty' "$RUNNER_TEMP/fb-seed.json")
+          err=$(jq -r '.error // empty' "$RUNNER_TEMP/fb-seed.json")
+          echo "HTTP $code ok=$ok account=${account:-none}"
+          if [ "$code" != "200" ] || [ "$ok" != "true" ]; then
+            echo "::error::Jarvis seed failed: ${err:-HTTP $code}"
+            exit 1
+          fi
+          echo "Seeded engagement_private/facebook for ${account} (personal browser stays PAUSED)."
 
   queue:
     if: ${{ !inputs.seed_engagement }}

@@ -788,8 +788,7 @@ const HELP = {
 		'Bluesky: paste an app password in Engagement > Accounts (bsky.app > Settings > Privacy and security > App passwords).',
 	mastodon: 'Mastodon: Connect Mastodon in Engagement > Accounts while signed in to the brand account.',
 	youtube: 'YouTube: Connect YouTube in Engagement > Accounts and pick the QA-lab URL Review channel.',
-	facebook:
-		'Facebook: Page Graph token (FACEBOOK_PAGE_TOKEN) — browser personal login stays off (#3879/#5142).',
+	facebook: 'Facebook: Page Graph token (FACEBOOK_PAGE_TOKEN) — browser personal login stays off (#3879/#5142).',
 	telegram:
 		"Telegram: paste the bot's token in Engagement > Accounts (BotFather > /mybots > API Token) to react to and answer comments under @qalab_live's posts.",
 };
@@ -819,7 +818,8 @@ async function connections(db) {
 /** Store a Facebook Page token (#5142); never a personal user session. */
 async function saveFacebookPage(deps, body) {
 	const token = String((body && body.token) || '').trim();
-	if (!token || token.length < 20) throw new Error('Paste the Facebook Page access token (never a personal user token).');
+	if (!token || token.length < 20)
+		throw new Error('Paste the Facebook Page access token (never a personal user token).');
 	const pageId = clip((body && body.pageId) || Fb.DEFAULT_PAGE_ID, 40);
 	const page = clip((body && body.page) || Fb.DEFAULT_PAGE, 80).replace(/^@/, '');
 	const me = await Fb.graph(deps.fetch, token, '/' + pageId, { fields: 'id,name,username' }).catch((error) => {
@@ -833,7 +833,11 @@ async function saveFacebookPage(deps, body) {
 		connectedAt: new Date(deps.now).toISOString(),
 		error: '',
 	});
-	return { network: 'facebook', account: 'page ' + clip(me.username || page, 80), message: 'Facebook Page connected via Graph (personal profile stays off).' };
+	return {
+		network: 'facebook',
+		account: 'page ' + clip(me.username || page, 80),
+		message: 'Facebook Page connected via Graph (personal profile stays off).',
+	};
 }
 
 async function saveBluesky(deps, body) {
@@ -981,6 +985,15 @@ async function connectTelegramCi(deps, body) {
 			})) || {};
 	if (String(me.username || '').toLowerCase() !== want) throw new Error('That token is not @' + want + "'s.");
 	return saveTelegram(deps, { token });
+}
+
+/** CI seed for engagement_private/facebook (#5142): the Page token proves itself via Graph (like Telegram CI). */
+async function connectFacebookCi(deps, body) {
+	const token = String((body || {}).token || '').trim();
+	const pageId = clip((body || {}).pageId || Fb.DEFAULT_PAGE_ID, 40);
+	const page = clip((body || {}).page || Fb.DEFAULT_PAGE, 80);
+	if (!token || token.length < 20) throw new Error('FACEBOOK_PAGE_TOKEN missing or too short.');
+	return saveFacebookPage(deps, { token, pageId, page });
 }
 
 async function mastodonApp(deps, base, redirect) {
@@ -1178,24 +1191,26 @@ async function count(deps, network, key) {
 		.set({ n: { [network]: { [key]: deps.inc(1) } } }, { merge: true });
 }
 
-
 async function recordThrottleSuccess(db, network, now) {
-	const snap = await privateRef(db, network).get().catch(() => null);
+	const snap = await privateRef(db, network)
+		.get()
+		.catch(() => null);
 	const cur = snap && snap.exists ? snap.data() : {};
 	const next = Throttle.onSuccess((cur || {}).throttle, now);
-	await privateRef(db, network).set(Throttle.privatePatch(next), { merge: true }).catch(() => null);
+	await privateRef(db, network)
+		.set(Throttle.privatePatch(next), { merge: true })
+		.catch(() => null);
 }
 
 async function noteError(db, network, message, now) {
-	const snap = await privateRef(db, network).get().catch(() => null);
+	const snap = await privateRef(db, network)
+		.get()
+		.catch(() => null);
 	const cur = snap && snap.exists ? snap.data() : {};
 	const next = Throttle.onFailure((cur || {}).throttle, message, now);
 	await privateRef(db, network)
 		.set(
-			Object.assign(
-				{ error: clip(message, 200), errorAt: new Date(now).toISOString() },
-				Throttle.privatePatch(next)
-			),
+			Object.assign({ error: clip(message, 200), errorAt: new Date(now).toISOString() }, Throttle.privatePatch(next)),
 			{ merge: true }
 		)
 		.catch(() => null);
@@ -1622,6 +1637,7 @@ module.exports = {
 	saveFacebookPage,
 	saveTelegram,
 	connectTelegramCi,
+	connectFacebookCi,
 	connectUrl,
 	connectCallback,
 	disconnect,
