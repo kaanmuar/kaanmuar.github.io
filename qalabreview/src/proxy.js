@@ -30,6 +30,12 @@ const HERO_READABILITY = new Set([
 	'/css/qa-review-visual.css',
 	'/js/url-review-hero/landing-boot.js',
 	'/js/url-review-hero/scene.js',
+	'/qa-review.html',
+	'/qa-review-es.html',
+	'/qa-review-pt.html',
+	'/qa-review-de.html',
+	'/qa-review-fr.html',
+	'/qa-review-it.html',
 ]);
 const HERO_READABILITY_SHA = '42a1f8bea2';
 
@@ -37,7 +43,8 @@ async function fetchUpstream(request, url) {
 	const path = url.pathname;
 	if (HERO_READABILITY.has(path)) {
 		const cdn = 'https://cdn.jsdelivr.net/gh/kaanmuar/kaanmuar.github.io@' + HERO_READABILITY_SHA + path + url.search;
-		return fetch(cdn, { cf: { cacheTtl: 60, cacheEverything: true } });
+		const pinned = await fetch(cdn, { cf: { cacheTtl: 60, cacheEverything: true } });
+		if (pinned.ok) return pinned;
 	}
 	const upstream = SITE + path + url.search;
 	const res = await fetch(upstream, {
