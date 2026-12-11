@@ -40,6 +40,11 @@
 			saveCompareHint: 'Save the finished reports side by side.',
 			savingCompare: 'Saving the comparison…',
 			panelTitle: 'Bulk review',
+			progressCount: '{done} of {total} ready',
+			rowIndex: '{n}/{total}',
+			agencyRollup: 'Multi-site summary',
+			agencyRollupHint: 'Download a CSV summary of the finished reports for your clients.',
+			agencyRollupBusy: 'Building the multi-site summary…',
 			rowState: {
 				waiting: 'Waiting',
 				running: 'Running',
@@ -92,6 +97,11 @@
 			saveCompareHint: 'Guarda los informes terminados lado a lado.',
 			savingCompare: 'Guardando la comparación…',
 			panelTitle: 'Revisión masiva',
+			progressCount: '{done} de {total} listos',
+			rowIndex: '{n}/{total}',
+			agencyRollup: 'Resumen multi-sitio',
+			agencyRollupHint: 'Descarga un CSV con los informes terminados para tus clientes.',
+			agencyRollupBusy: 'Preparando el resumen multi-sitio…',
 			rowState: {
 				waiting: 'En espera',
 				running: 'En curso',
@@ -144,6 +154,11 @@
 			saveCompareHint: 'Salve os relatórios concluídos lado a lado.',
 			savingCompare: 'Salvando a comparação…',
 			panelTitle: 'Revisão em lote',
+			progressCount: '{done} de {total} prontos',
+			rowIndex: '{n}/{total}',
+			agencyRollup: 'Resumo multi-site',
+			agencyRollupHint: 'Baixe um CSV dos relatórios concluídos para seus clientes.',
+			agencyRollupBusy: 'Gerando o resumo multi-site…',
 			rowState: {
 				waiting: 'Na fila',
 				running: 'Em andamento',
@@ -196,6 +211,11 @@
 			saveCompareHint: 'Speichern Sie die fertigen Berichte nebeneinander.',
 			savingCompare: 'Der Vergleich wird gespeichert…',
 			panelTitle: 'Sammelprüfung',
+			progressCount: '{done} von {total} fertig',
+			rowIndex: '{n}/{total}',
+			agencyRollup: 'Multi-Site-Übersicht',
+			agencyRollupHint: 'CSV-Zusammenfassung der fertigen Berichte für Ihre Kunden herunterladen.',
+			agencyRollupBusy: 'Multi-Site-Übersicht wird erstellt…',
 			rowState: {
 				waiting: 'Wartend',
 				running: 'Läuft',
@@ -248,6 +268,11 @@
 			saveCompareHint: 'Enregistrez les rapports terminés côte à côte.',
 			savingCompare: 'Enregistrement de la comparaison…',
 			panelTitle: 'Analyse groupée',
+			progressCount: '{done} sur {total} prêts',
+			rowIndex: '{n}/{total}',
+			agencyRollup: 'Synthèse multi-sites',
+			agencyRollupHint: 'Téléchargez un CSV des rapports terminés pour vos clients.',
+			agencyRollupBusy: 'Préparation de la synthèse multi-sites…',
 			rowState: {
 				waiting: 'En attente',
 				running: 'En cours',
@@ -300,6 +325,11 @@
 			saveCompareHint: 'Salva i report conclusi uno accanto all’altro.',
 			savingCompare: 'Salvataggio del confronto…',
 			panelTitle: 'Revisione in blocco',
+			progressCount: '{done} di {total} pronti',
+			rowIndex: '{n}/{total}',
+			agencyRollup: 'Riepilogo multi-sito',
+			agencyRollupHint: 'Scarica un CSV dei report completati per i tuoi clienti.',
+			agencyRollupBusy: 'Creazione del riepilogo multi-sito…',
 			rowState: {
 				waiting: 'In attesa',
 				running: 'In corso',
@@ -353,10 +383,18 @@
 		return fill(node == null ? key : node, vars);
 	}
 
+	let listMax = 6;
+
+	function setMax(value) {
+		const n = Number(value) > 0 ? Math.floor(Number(value)) : 6;
+		listMax = n;
+		paint();
+	}
+
 	function paint() {
 		document.querySelectorAll('[data-batch-copy]').forEach((node) => {
 			const key = node.getAttribute('data-batch-copy');
-			const text = t(key, { n: 6, max: 6 });
+			const text = t(key, { n: listMax, max: listMax });
 			if (node.tagName === 'INPUT' || node.tagName === 'TEXTAREA') {
 				if (node.hasAttribute('placeholder')) node.placeholder = text;
 				else node.value = text;
@@ -366,7 +404,7 @@
 		});
 	}
 
-	window.QAReviewBatchCopy = { COPY, t, paint, langOf, max: 6 };
+	window.QAReviewBatchCopy = { COPY, t, paint, setMax, langOf, get max() { return listMax; } };
 	if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', paint);
 	else paint();
 })();

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://www.gstatic.com https://apis.google.com https://static.cloudflareinsights.com 'sha256-O8RBgB4PUf79VGaO2LqGnfbfvTwHzEqUZJ1FmRBUnmg=' 'sha256-0TNxRsic1JqmisUytkt+v0Za9+CZz7YAI5J8pjBVM7g=' 'sha256-Dovm0wZKn0yGXe5FuzfRazr5xk9PNNSeyVS2oUryVog=' 'sha256-R6kjt5FwTd5vAw94Q08NLDZsSaGTzg4NsdIfKtECSp0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://www.gstatic.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https: https://hatscripts.github.io https://www.google-analytics.com https://www.googletagmanager.com https://fonts.gstatic.com https://www.gstatic.com https://translate.googleapis.com https://www.google.com; connect-src 'self' http://127.0.0.1:8768 http://localhost:8768 https://us-central1-carlosm-interactive-cv.cloudfunctions.net https://ipwho.is https://dns.google https://www.google-analytics.com https://www.google.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googleapis.com https://translate.googleapis.com https://cloudflareinsights.com; frame-src 'self' https://translate.google.com https://carlosm-interactive-cv.firebaseapp.com https://www.paypal.com https://www.sandbox.paypal.com; form-action 'self' https://www.paypal.com https://www.sandbox.paypal.com;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://www.gstatic.com https://apis.google.com https://static.cloudflareinsights.com 'sha256-O8RBgB4PUf79VGaO2LqGnfbfvTwHzEqUZJ1FmRBUnmg=' 'sha256-0TNxRsic1JqmisUytkt+v0Za9+CZz7YAI5J8pjBVM7g=' 'sha256-OMeu9jzlBRwX2V/ktZXNk/Nn90Nnx0SzhgGe53jRVis=' 'sha256-R6kjt5FwTd5vAw94Q08NLDZsSaGTzg4NsdIfKtECSp0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://www.gstatic.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https: https://hatscripts.github.io https://www.google-analytics.com https://www.googletagmanager.com https://fonts.gstatic.com https://www.gstatic.com https://translate.googleapis.com https://www.google.com; connect-src 'self' http://127.0.0.1:8768 http://localhost:8768 https://us-central1-carlosm-interactive-cv.cloudfunctions.net https://ipwho.is https://dns.google https://www.google-analytics.com https://www.google.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googleapis.com https://translate.googleapis.com https://cloudflareinsights.com; frame-src 'self' https://translate.google.com https://carlosm-interactive-cv.firebaseapp.com https://www.paypal.com https://www.sandbox.paypal.com; form-action 'self' https://www.paypal.com https://www.sandbox.paypal.com;">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#071116" data-fixed>
@@ -166,6 +166,10 @@
     .pass-card li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
     .pass-card .pass-anchor { flex-basis: 100%; margin: 0; }
     .pass-card .pass-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .agency-rollup { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line, rgba(127,127,127,.3)); display: grid; gap: 2px; }
+    .agency-rollup h4 { margin: 0 0 4px; font-size: 15px; font-weight: 600; letter-spacing: normal; text-transform: none; }
+    #agency-rollup-msg:empty { display: none; }
+    #agency-rollup-msg.bad { color: var(--red); }
 
     .sign-in { border-color: color-mix(in srgb, var(--cyan) 40%, var(--edge)); }
     .sign-in.done { border-color: var(--edge); }
@@ -209,18 +213,19 @@
     #sign-in-status.bad, #privacy-status.bad { color: var(--red); }
 
     #file-status { display: inline-block; margin: 0 0 4px; padding: 8px 12px; border-radius: 12px; font-size: 14px; color: var(--text); border: 1px solid color-mix(in srgb, var(--cyan) 30%, transparent); background: color-mix(in srgb, var(--cyan) 9%, transparent); }
-    #list { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; margin-top: 16px; perspective: 1100px; }
-    .run { --rx: 0deg; --ry: 0deg; position: relative; display: flex; flex-direction: column; gap: 10px; padding: 18px; border-radius: 20px; overflow: hidden; border: 1px solid var(--edge);
+    .file-loading { display: flex; align-items: center; gap: 14px; margin: 18px 0 8px; padding: 18px 20px; border-radius: 18px; border: 1px solid color-mix(in srgb, var(--cyan) 28%, var(--edge)); background: color-mix(in srgb, var(--cyan) 8%, transparent); color: var(--text); font-size: 15px; }
+    .file-loading[hidden] { display: none; }
+    .file-loading-spinner { flex: none; width: 22px; height: 22px; border-radius: 50%; border: 2.5px solid color-mix(in srgb, var(--cyan) 28%, transparent); border-top-color: var(--cyan); animation: file-spin .7s linear infinite; }
+    @keyframes file-spin { to { transform: rotate(360deg); } }
+    #file[aria-busy="true"] .toolbar, #file[aria-busy="true"] #list, #file[aria-busy="true"] #bulk, #file[aria-busy="true"] #saved-cmps, #file[aria-busy="true"] #saved-batches, #file[aria-busy="true"] #pass-card, #file[aria-busy="true"] #agency-card { display: none; }
+    #list { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; margin-top: 16px; }
+    .run { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 18px; border-radius: 20px; overflow: hidden; border: 1px solid var(--edge);
       background: linear-gradient(165deg, color-mix(in srgb, var(--panel) 80%, transparent), color-mix(in srgb, var(--panel) 50%, transparent));
       box-shadow: 0 18px 36px -30px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 255, 255, .1);
-      transform: rotateX(var(--rx)) rotateY(var(--ry)); transform-style: preserve-3d;
-      transition: transform .45s var(--ease), box-shadow .45s var(--ease), border-color .3s;
+      transition: box-shadow .45s var(--ease), border-color .3s;
       animation: run-in .7s var(--ease) backwards; animation-delay: calc(var(--i, 0) * 70ms + 120ms); }
     .settled .run { animation: none; }
-    .run::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s;
-      background: radial-gradient(260px circle at var(--gx, 50%) var(--gy, 0%), rgba(255, 255, 255, .16), transparent 60%); }
     .run:hover { border-color: color-mix(in srgb, var(--cyan) 45%, transparent); box-shadow: 0 30px 50px -28px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 255, 255, .14); }
-    .run:hover::after { opacity: 1; }
     .run-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
     .run h3 { margin: 0; font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: 1.65rem; line-height: 1.05; letter-spacing: -.02em; overflow-wrap: anywhere; }
     .pill { flex: none; font: 600 11px "Fira Code", ui-monospace, monospace; padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
@@ -402,6 +407,14 @@
     .watch-actions select { min-height: 42px; padding: 8px 12px; border-radius: 12px; border: 1px solid var(--edge); color: var(--text); background: color-mix(in srgb, var(--card) 72%, transparent); font: 15px Inter, system-ui, sans-serif; }
     #watch-cadence { min-height: 46px; padding: 10px 14px; border-radius: 14px; border: 1px solid var(--edge); color: var(--text); background: color-mix(in srgb, var(--card) 72%, transparent); font: 16px Inter, system-ui, sans-serif; }
     #watch-none[hidden] { display: none; }
+    .watch-modal { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 16px; background: rgba(0, 0, 0, .55); }
+    .watch-modal-box { width: min(560px, 100%); max-height: 100%; overflow: auto; display: grid; gap: 12px; padding: 20px; border-radius: 18px; border: 1px solid var(--edge); background: var(--card); color: var(--text); }
+    .watch-modal-box h3, .watch-modal-box p { margin: 0; }
+    .watch-tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+    .watch-tier { display: grid; gap: 4px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--edge); cursor: pointer; }
+    .watch-tier:has(input:checked) { border-color: var(--green); }
+    .watch-modal-box .ok { color: var(--green); }
+    .watch-modal-box .bad { color: var(--red); }
     .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
     .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; width: min(1080px, calc(100% - 40px)); margin: 0 auto; padding: 22px 0 40px; border-top: 1px solid var(--edge); font-size: 13px; color: var(--muted); }
@@ -450,7 +463,6 @@
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
-      .run { transform: none; }
     }
   </style>
 </head>
@@ -548,6 +560,10 @@
       <h2>Saved reviews</h2>
     </div>
     <p id="file-status"></p>
+    <div class="file-loading" id="file-loading" hidden role="status" aria-live="polite">
+      <span class="file-loading-spinner" aria-hidden="true"></span>
+      <span>Loading your reviews… accounts with many reports can take a while.</span>
+    </div>
     <div class="pass-card" id="pass-card" hidden></div>
     <div class="pass-card" id="agency-card" hidden>
       <h3>Agency branding</h3>
@@ -564,6 +580,21 @@
       </div>
       <pre class="small" id="agency-ci-out" hidden></pre>
       <p class="muted small" id="agency-msg" role="status"></p>
+      <div class="agency-rollup" id="agency-rollup-block">
+        <h4>Portfolio summary</h4>
+        <p class="small muted">Download a branded CSV or PDF across watched client sites or every site with a recent paid report.</p>
+        <label for="agency-rollup-scope">Sites to include</label>
+        <select id="agency-rollup-scope" aria-describedby="agency-rollup-hint">
+          <option value="watched">Watched sites (and their latest paid report)</option>
+          <option value="recent">All sites with a recent paid report</option>
+        </select>
+        <p class="muted small" id="agency-rollup-hint">For a finished bulk review, open that batch on URL Review and use Multi-site summary there.</p>
+        <div class="pass-actions">
+          <button type="button" class="btn btn-ghost" id="agency-rollup-csv">Download CSV</button>
+          <button type="button" class="btn btn-ghost" id="agency-rollup-pdf">Download PDF</button>
+        </div>
+        <p class="muted small" id="agency-rollup-msg" role="status"></p>
+      </div>
     </div>
     <div class="saved-cmps" id="saved-cmps" hidden>
       <h3>Saved comparisons</h3>
@@ -956,30 +987,60 @@
       button.disabled = false;
     }
   });
+  function setRunsLoading(on) {
+    const loading = document.getElementById("file-loading");
+    if (on) {
+      fileEl.hidden = false;
+      fileEl.setAttribute("aria-busy", "true");
+      if (loading) loading.hidden = false;
+      document.getElementById("file-status").textContent = "";
+      listEl.replaceChildren();
+      listEl.classList.remove("settled");
+      return;
+    }
+    fileEl.removeAttribute("aria-busy");
+    if (loading) loading.hidden = true;
+  }
   async function loadRuns() {
-    const response = await account("/account/runs");
-    if (signedOut(response) || !response.ok) return;
-    const data = await response.json();
-    if (!window.ReviewAuth.signedIn()) return;
-    fileEl.hidden = false;
+    setRunsLoading(true);
     privacyEl.hidden = false;
-    if (window.SiteAnalytics) SiteAnalytics.trackEvent("qa_review_account_enter", "URL Review", "open");
-    runs = data.runs || [];
-    paintSavedComparisons(data.comparisons || []);
-    paintSavedBatches(data.batches || []);
-    picked.clear();
-    unfolded.clear();
-    const opened = runs.filter((run) => run.open).length;
-    document.getElementById("file-status").textContent = data.free ? "Your account opens every report."
-      : data.pass ? "A 30-day pass is open on this account until " + new Date(data.paidUntil).toLocaleString() + ". Reports run on this pass are open. An older report opens when that report is paid."
-        : opened ? "Paid reports are open. For the others, the top case and the opening of each line show, and the rest opens when that report is paid."
-          : "The top case and the opening of each line show. The rest opens when that report is paid.";
-    paintPass(data);
-    paintAgency(data);
-    listEl.classList.remove("settled");
-    render();
-    listEl.classList.add("settled");
-    fillCompare();
+    try {
+      const response = await account("/account/runs");
+      if (signedOut(response)) return;
+      if (!response.ok) {
+        document.getElementById("file-status").textContent = "Your reviews could not be loaded. Try again in a moment.";
+        return;
+      }
+      const data = await response.json();
+      if (!window.ReviewAuth.signedIn()) return;
+      if (window.SiteAnalytics) SiteAnalytics.trackEvent("qa_review_account_enter", "URL Review", "open");
+      runs = data.runs || [];
+      paintSavedComparisons(data.comparisons || []);
+      paintSavedBatches(data.batches || []);
+      picked.clear();
+      unfolded.clear();
+      const opened = runs.filter((run) => run.open).length;
+      document.getElementById("file-status").textContent = data.free ? "Your account opens every report."
+        : data.pass ? "A 30-day pass is open on this account until " + new Date(data.paidUntil).toLocaleString() + ". Reports run on this pass are open. An older report opens when that report is paid."
+          : opened ? "Paid reports are open. For the others, the top case and the opening of each line show, and the rest opens when that report is paid."
+            : "The top case and the opening of each line show. The rest opens when that report is paid.";
+      paintPass(data);
+      paintAgency(data);
+      listEl.classList.remove("settled");
+      render();
+      listEl.classList.add("settled");
+      fillCompare();
+    } catch (error) {
+      if (!window.ReviewAuth.signedIn()) return;
+      document.getElementById("file-status").textContent = "Your reviews could not be loaded. Try again in a moment.";
+    } finally {
+      if (window.ReviewAuth.signedIn()) setRunsLoading(false);
+      else {
+        const loading = document.getElementById("file-loading");
+        if (loading) loading.hidden = true;
+        fileEl.removeAttribute("aria-busy");
+      }
+    }
   }
   let agencyLogoData = "";
   function paintAgency(data) {
@@ -996,6 +1057,7 @@
       out.hidden = false;
       out.textContent = "POST " + data.agencyCi.url + "\nHeader: X-QA-Lab-Signature: sha256=<hmac of raw body>\nBody: { \"url\": \"https://example.com\" }\nSecret is shown only when you create or rotate the webhook.";
     }
+    if (window.QAReviewAccountRollup) QAReviewAccountRollup.paint(data);
   }
   document.getElementById("agency-logo").addEventListener("change", (event) => {
     const file = event.target.files && event.target.files[0];
@@ -1254,7 +1316,6 @@
     report.href = reportHref(run);
     report.textContent = run.open ? "Open the full report" : "Open this report on the review page";
     block.appendChild(report);
-    tilt(block, 7);
     return block;
   }
   searchEl.addEventListener("input", render);
@@ -1761,6 +1822,7 @@
 <script src="js/qa-review-dmarc-consent.js?v=20261121a"></script>
 <script src="js/qa-review-gsc-account.js?v=20261126a"></script>
 <script src="js/qa-review-watch-account.js?v=20261205a"></script>
+<script src="js/qa-review-account-rollup.js?v=20261208a"></script>
 <script src="js/url-suggest.js?v=20261120-3988"></script>
 <script type="module" src="js/fusion/boot.js?v=20261027a"></script>
 </body>

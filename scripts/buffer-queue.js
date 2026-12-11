@@ -13,7 +13,8 @@
        dated after now that match no batch post and that the ledger does not know (not on the hub)
      BUFFER_API_KEY=... node scripts/buffer-queue.js --delete-duplicates [--dry-run]   delete the later copies of a
        batch post scheduled twice on one profile, keeping the first one created
-     BUFFER_API_KEY=... node scripts/buffer-queue.js --requeue <batch/slug,...> [--channel youtube] [--dry-run]
+     BUFFER_API_KEY=... node scripts/buffer-queue.js --requeue <batch/slug,...> [--channel youtube|linkedin|…] [--dry-run]
+       (dueAt follows calendar.csv for that channel when present, else the ledger time — pull LinkedIn to tonight)
        delete those queued posts and create them again from captions.json at the same time
      node scripts/buffer-queue.js --list-sent-documents <batch>
        list LinkedIn ledger rows that are already sent for slugs with document/{slug}.pdf (#4246);
@@ -625,14 +626,17 @@ function clearSentLinkedInCli(posts, dry) {
 	if (counts.skip.length) process.exit(1);
 }
 
-// Deletes each queued post and creates it again from its batch's captions.json at the same time (#1191). The clip
-// must answer before the old post is deleted.
+// Deletes each queued post and creates it again from its batch's captions.json (#1191). dueAt prefers calendar.csv
+// for that channel (so a pull-to-tonight on LinkedIn posts now), else the ledger time. The clip must answer before
+// the old post is deleted.
 async function requeue(posts, channel, dry) {
 	const book = ledger.read(ledger.BUFFER);
 	if (!dry) await settle(book);
 	const profiles = dry ? [] : await channels();
 	const repo = process.env.GITHUB_REPOSITORY || 'kaanmuar/kaanmuar.github.io';
 	const gate = createGate();
+	const soon = new Date(Date.now() + 20 * 60e3).toISOString();
+	const whenByBatch = {};
 	let done = 0;
 	let failed = 0;
 	for (const t of requeueTargets(book, posts, channel, Date.now())) {
@@ -660,14 +664,26 @@ async function requeue(posts, channel, dry) {
 			continue;
 		}
 		const clipBase = 'https://github.com/' + repo + '/releases/download/' + t.batch;
-		const made = inputsFor(target, t.slug, cap, SITE + '/media/social-posts/' + t.batch, clipBase, {}, t.batch).find(
-			(p) => p.slot === channel
-		);
+		const calDir = path.join(ROOT, 'media/social-posts', t.batch);
+		if (!whenByBatch[t.batch] && fs.existsSync(path.join(calDir, 'calendar.csv'))) {
+			whenByBatch[t.batch] = readCalendar(calDir);
+		}
+		const calAt = (whenByBatch[t.batch] || {})[t.slug + '|' + channel];
+		const dueAt = calAt ? (calAt > soon ? calAt : soon) : t.entry.at;
+		const made = inputsFor(
+			target,
+			t.slug,
+			cap,
+			SITE + '/media/social-posts/' + t.batch,
+			clipBase,
+			whenByBatch[t.batch] || {},
+			t.batch
+		).find((p) => p.slot === channel);
 		if (!made) {
 			fail(service + ' takes nothing from this post');
 			continue;
 		}
-		let input = Object.assign(made.input, { mode: 'customScheduled', dueAt: t.entry.at });
+		let input = Object.assign(made.input, { mode: 'customScheduled', dueAt });
 		input = await withLiveAssets(input);
 		const hub = await gate(t.batch, t.slug, cap, input.dueAt);
 		if (hub.why) {

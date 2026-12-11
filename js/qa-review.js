@@ -17,6 +17,8 @@
 	const EXTRA_PRICE = 5;
 	const COMPARE_USD = 9;
 	const RUN_PAID_KEY = 'qa-review-run-paid';
+	// Soft unlock pay-first (#4650): resume terms → OAuth → crawl after checkout.
+	const SOFT_UNLOCK_KEY = 'qa-review-soft-unlock';
 	const FIXLIST_USD = 5;
 	const DEEP_USD = 19;
 	const FIXLIST_KEY = 'qa-review-fixlist';
@@ -164,6 +166,7 @@
 	let turnstileReady = null;
 	let softTurnstileId = null;
 	let softTurnstileMode = null;
+	let softTurnstileAction = null;
 	const COMPARE_KEY = 'qa-review-compare';
 	const fileUses = {};
 
@@ -186,7 +189,10 @@
 		return turnstileReady;
 	}
 
-	async function softTurnstileToken(visible) {
+	async function mintTurnstileToken(opts) {
+		const options = opts || {};
+		const action = options.action || 'soft-preview';
+		const visible = !!options.visible;
 		// Local API skips Siteverify; production needs a token when TURNSTILE_SECRET_KEY is bound.
 		if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return '';
 		const api = await loadTurnstile();
@@ -198,7 +204,7 @@
 		box.hidden = false;
 		box.setAttribute('aria-hidden', visible ? 'false' : 'true');
 		box.classList.toggle('is-visible', !!visible);
-		if (softTurnstileId != null && softTurnstileMode !== mode) {
+		if (softTurnstileId != null && (softTurnstileMode !== mode || softTurnstileAction !== action)) {
 			try {
 				api.remove(softTurnstileId);
 			} catch (error) {
@@ -207,6 +213,7 @@
 			softTurnstileId = null;
 		}
 		softTurnstileMode = mode;
+		softTurnstileAction = action;
 		return new Promise((resolve, reject) => {
 			let settled = false;
 			const finish = (token, error) => {
@@ -229,7 +236,7 @@
 			if (softTurnstileId == null) {
 				softTurnstileId = api.render(box, {
 					sitekey: TURNSTILE_SITEKEY,
-					action: 'soft-preview',
+					action: action,
 					appearance: mode,
 					size: visible ? 'normal' : 'flexible',
 					callback: (token) => {
@@ -248,11 +255,16 @@
 				} catch (error) {
 					softTurnstileId = null;
 					softTurnstileMode = null;
+					softTurnstileAction = null;
 					clearInterval(timer);
-					softTurnstileToken(visible).then(resolve, reject);
+					mintTurnstileToken({ action, visible }).then(resolve, reject);
 				}
 			}
 		});
+	}
+
+	function softTurnstileToken(visible) {
+		return mintTurnstileToken({ action: 'soft-preview', visible });
 	}
 
 	function endpoint() {
@@ -336,6 +348,7 @@
 		});
 		reasonBox.disabled = true;
 		syncSection();
+		syncStaging();
 		stopBtn.disabled = true;
 		reviewBtn.disabled = false;
 	}
@@ -417,20 +430,57 @@
 		if (event.key === 'Escape') dismissGate();
 	});
 
+	function fwSummaryText(names) {
+		const list = names || selectedFrameworks();
+		if (!list.length)
+			return window.QAReviewReportCopy ? QAReviewReportCopy.word('fieldError', 'frameworksNeeded') : 'Choose frameworks';
+		return list.slice(0, 3).join(', ') + (list.length > 3 ? ' +' + (list.length - 3) : '');
+	}
+
+	function paintFwToggle() {
+		const text = document.getElementById('fw-dd-text');
+		if (text) text.textContent = fwSummaryText();
+		FRAMEWORK_GROUPS.forEach((group, index) => {
+			const master = document.getElementById('fw-section-' + index);
+			if (!master) return;
+			const boxes = [...document.querySelectorAll('#fw-picker input[name="fw"][data-group="' + index + '"]')];
+			const on = boxes.filter((box) => box.checked).length;
+			master.checked = on === boxes.length && boxes.length > 0;
+			master.indeterminate = on > 0 && on < boxes.length;
+		});
+	}
+
+	function setFwPanel(open) {
+		const toggle = document.getElementById('fw-dd-toggle');
+		const panel = document.getElementById('fw-dd-panel');
+		if (!toggle || !panel) return;
+		panel.hidden = !open;
+		toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+		document.getElementById('fw-picker').classList.toggle('is-open', !!open);
+	}
+
 	function paintFrameworks() {
 		const box = document.getElementById('fw-picker');
-		box.innerHTML = FRAMEWORK_GROUPS.map(
-			(group) =>
+		box.classList.remove('fws');
+		box.classList.add('fw-dd');
+		const groupsHtml = FRAMEWORK_GROUPS.map(
+			(group, index) =>
 				'<div class="fw-group" role="group" aria-label="' +
 				group[0] +
-				'"><span class="fw-group-name">' +
+				'"><label class="fw-group-name fw-section"><input type="checkbox" class="fw-section-toggle" id="fw-section-' +
+				index +
+				'" data-group="' +
+				index +
+				'" disabled> <span>' +
 				group[0] +
-				'</span>' +
+				'</span></label><div class="fw-line">' +
 				group[1]
 					.map(
 						(name) =>
 							'<label><input type="checkbox" name="fw" value="' +
 							name +
+							'" data-group="' +
+							index +
 							'"' +
 							(DEFAULT_FRAMEWORKS.includes(name) ? ' checked' : '') +
 							' disabled>' +
@@ -440,8 +490,45 @@
 							'</span></label>'
 					)
 					.join('') +
-				'</div>'
+				'</div></div>'
 		).join('');
+		box.innerHTML =
+			'<button type="button" class="fw-dd-toggle brand-select" id="fw-dd-toggle" aria-expanded="false" aria-controls="fw-dd-panel" disabled>' +
+			'<span class="fw-dd-text" id="fw-dd-text"></span></button>' +
+			'<div class="fw-dd-panel fws" id="fw-dd-panel" hidden role="group" aria-label="Proposed cases for">' +
+			groupsHtml +
+			'</div>';
+		paintFwToggle();
+		if (!box.dataset.bound) {
+			box.dataset.bound = '1';
+			box.addEventListener('click', (event) => {
+				const toggle = event.target.closest('#fw-dd-toggle');
+				if (!toggle) return;
+				event.preventDefault();
+				if (toggle.disabled) return;
+				setFwPanel(toggle.getAttribute('aria-expanded') !== 'true');
+			});
+			box.addEventListener('change', (event) => {
+				const target = event.target;
+				if (!target) return;
+				if (target.classList.contains('fw-section-toggle')) {
+					const index = target.getAttribute('data-group');
+					document.querySelectorAll('#fw-picker input[name="fw"][data-group="' + index + '"]').forEach((input) => {
+						input.checked = target.checked;
+					});
+					clearBundleIfMismatch();
+				}
+				if (target.name === 'fw' || target.classList.contains('fw-section-toggle')) paintFwToggle();
+			});
+			document.addEventListener('click', (event) => {
+				if (!box.classList.contains('is-open')) return;
+				if (box.contains(event.target)) return;
+				setFwPanel(false);
+			});
+			document.addEventListener('keydown', (event) => {
+				if (event.key === 'Escape' && box.classList.contains('is-open')) setFwPanel(false);
+			});
+		}
 		const bundles = document.getElementById('full-stack-picker');
 		if (!bundles || bundles.dataset.bound) return;
 		bundles.dataset.bound = '1';
@@ -467,6 +554,7 @@
 			btn.classList.toggle('btn-primary', btn.getAttribute('data-bundle') === bundle.id);
 			btn.classList.toggle('btn-ghost', btn.getAttribute('data-bundle') !== bundle.id);
 		});
+		paintFwToggle();
 		if (window.SiteAnalytics) SiteAnalytics.trackEvent('qa_review_bundle', 'URL Review', bundle.id);
 	}
 
@@ -530,6 +618,123 @@
 		document.getElementById('lang-picker').innerHTML = langSelect;
 	}
 
+	function stagingCaps() {
+		return window.QAReviewStagingIntake ? QAReviewStagingIntake.CAPS : { pages: 40, depth: 3 };
+	}
+
+	function paintStagingIntake() {
+		const mount = document.getElementById('staging-mount');
+		const copy = window.QAReviewReportCopy;
+		if (!mount || !copy || mount.dataset.built) return;
+		mount.dataset.built = '1';
+		const caps = stagingCaps();
+		const kindRow = (value, label) =>
+			'<label class="check"><input type="radio" name="stagingAuthKind" value="' +
+			value +
+			'"' +
+			(value === 'none' ? ' checked' : '') +
+			' disabled> ' +
+			esc(label) +
+			'</label>';
+		mount.innerHTML =
+			'<label class="check" id="staging-mode-row"><input id="staging-mode" name="stagingMode" type="checkbox" disabled> ' +
+			esc(copy.t('stagingMode')) +
+			'</label>' +
+			'<p class="scope-note muted" id="staging-mode-note" hidden>' +
+			esc(copy.t('stagingModeNote')) +
+			'</p>' +
+			'<div id="staging-panel" hidden>' +
+			'<p class="scope-note muted" id="staging-caps-note">' +
+			esc(copy.t('stagingCaps', { pages: caps.pages, depth: caps.depth })) +
+			'</p>' +
+			'<label class="check"><input id="staging-attest" name="stagingAttest" type="checkbox" disabled> ' +
+			esc(copy.t('stagingAttest')) +
+			'</label>' +
+			'<fieldset class="scope" id="staging-auth"><legend>' +
+			esc(copy.t('stagingAuthLegend')) +
+			'</legend>' +
+			kindRow('none', copy.t('stagingAuthNone')) +
+			kindRow('basic', copy.t('stagingAuthBasic')) +
+			kindRow('cf-access', copy.t('stagingAuthCf')) +
+			'<div class="staging-auth-fields" id="staging-basic-fields" hidden>' +
+			'<label for="staging-basic-user">' +
+			esc(copy.t('stagingBasicUser')) +
+			'</label><input id="staging-basic-user" name="stagingBasicUser" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" disabled>' +
+			'<label for="staging-basic-pass">' +
+			esc(copy.t('stagingBasicPass')) +
+			'</label><input id="staging-basic-pass" name="stagingBasicPass" type="password" autocomplete="off" disabled>' +
+			'</div>' +
+			'<div class="staging-auth-fields" id="staging-cf-fields" hidden>' +
+			'<label for="staging-cf-id">' +
+			esc(copy.t('stagingCfId')) +
+			'</label><input id="staging-cf-id" name="stagingCfId" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" disabled>' +
+			'<label for="staging-cf-secret">' +
+			esc(copy.t('stagingCfSecret')) +
+			'</label><input id="staging-cf-secret" name="stagingCfSecret" type="password" autocomplete="off" disabled>' +
+			'</div></fieldset>' +
+			'<p class="scope-note muted">' +
+			esc(copy.t('stagingSecretNote')) +
+			'</p>' +
+			'<p class="scope-note muted" id="staging-cyber-muted">' +
+			esc(copy.t('stagingCyberNote')) +
+			'</p>' +
+			'<label for="staging-baseline-url">' +
+			esc(copy.t('stagingBaselineLabel')) +
+			'</label>' +
+			'<input id="staging-baseline-url" name="baselineUrl" type="url" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://www.example.com/…" disabled>' +
+			'<p class="scope-note muted">' +
+			esc(copy.t('stagingBaselineNote')) +
+			'</p>' +
+			'<p class="field-error" id="baselineUrl-error" data-field="baselineUrl"></p>' +
+			'<p class="field-error" id="stagingAttest-error" data-field="stagingAttest"></p>' +
+			'<p class="field-error" id="stagingAuth-error" data-field="stagingAuth"></p>' +
+			'</div>';
+		mount.addEventListener('change', (event) => {
+			if (!event.target) return;
+			if (event.target.id === 'staging-mode' || event.target.name === 'stagingAuthKind') syncStaging();
+			if (event.target.id === 'staging-mode' && window.SiteAnalytics)
+				SiteAnalytics.trackEvent('qa_review_staging', 'URL Review', event.target.checked ? 'on' : 'off');
+		});
+		syncStaging();
+	}
+
+	function syncStaging() {
+		const mode = document.getElementById('staging-mode');
+		const panel = document.getElementById('staging-panel');
+		const modeNote = document.getElementById('staging-mode-note');
+		if (!mode || !panel) return;
+		const on = mode.checked === true;
+		panel.hidden = !on;
+		if (modeNote) modeNote.hidden = !on;
+		const cyber = document.getElementById('cyber-sources');
+		const cyberNote = document.getElementById('cyber-note');
+		const stagingCyber = document.getElementById('staging-cyber-muted');
+		if (cyber && on) {
+			cyber.checked = false;
+			cyber.disabled = true;
+		} else if (cyber && !on && signedIn()) cyber.disabled = false;
+		if (cyberNote) cyberNote.hidden = on;
+		if (stagingCyber) stagingCyber.hidden = !on;
+		if (on && window.QAReviewStagingIntake) {
+			const caps = QAReviewStagingIntake.CAPS;
+			const pages = reviewForm.querySelector('select[name="pages"]');
+			const depth = reviewForm.querySelector('select[name="depth"]');
+			const clamped = QAReviewStagingIntake.clampScope(selectedPages(), selectedDepth());
+			if (pages && Number(pages.value) > caps.pages) pages.value = String(clamped.pages);
+			if (depth && Number(depth.value) > caps.depth) depth.value = String(clamped.depth);
+		}
+		const kind = (reviewForm.querySelector('input[name="stagingAuthKind"]:checked') || { value: 'none' }).value;
+		const basic = document.getElementById('staging-basic-fields');
+		const cf = document.getElementById('staging-cf-fields');
+		if (basic) basic.hidden = kind !== 'basic' || !on;
+		if (cf) cf.hidden = kind !== 'cf-access' || !on;
+	}
+
+	function stagingIntakeBody() {
+		if (!window.QAReviewStagingIntake) return {};
+		return QAReviewStagingIntake.extras(QAReviewStagingIntake.read(document));
+	}
+
 	function selectedPages() {
 		const picked = reviewForm.querySelector('select[name="pages"]');
 		return picked ? Number(picked.value) : 20;
@@ -589,6 +794,8 @@
 			lang ? pageLangName(lang) : copy.t('scopeSite'),
 		];
 		if (document.getElementById('stay-section').checked) parts.push(copy.t('scopeSection'));
+		if (document.getElementById('staging-mode') && document.getElementById('staging-mode').checked)
+			parts.push(copy.t('scopeStaging'));
 		return parts.join(', ');
 	}
 
@@ -596,22 +803,35 @@
 		const copy = window.QAReviewReportCopy;
 		const box = document.getElementById('reasons');
 		const legend = box.querySelector('legend');
-		box.innerHTML = '';
-		box.appendChild(legend);
+		const select = document.createElement('select');
+		select.id = 'reason-code';
+		select.name = 'reasonCode';
+		select.classList.add('scope-select', 'brand-select');
+		select.disabled = true;
+		select.setAttribute('aria-label', legend ? legend.textContent : copy.word('fieldError', 'reasonPick'));
+		const blank = document.createElement('option');
+		blank.value = '';
+		blank.textContent = copy.word('fieldError', 'reasonPick');
+		select.appendChild(blank);
 		REASONS.forEach((id) => {
-			const label = document.createElement('label');
-			label.innerHTML = '<input type="radio" name="reasonCode" value="' + id + '" disabled> ';
-			label.appendChild(document.createTextNode(copy.word('reason', id)));
+			const option = document.createElement('option');
+			option.value = id;
+			option.textContent = copy.word('reason', id);
 			if (!copy.english) {
-				label.lang = copy.lang;
-				label.setAttribute('translate', 'no');
+				option.lang = copy.lang;
+				option.setAttribute('translate', 'no');
 			}
-			box.appendChild(label);
+			select.appendChild(option);
 		});
+		box.innerHTML = '';
+		if (legend) box.appendChild(legend);
+		box.appendChild(select);
+		box.classList.add('reasons-select');
 	}
 
 	paintFrameworks();
 	paintScope();
+	paintStagingIntake();
 	paintReasons();
 	protectNames(document.body);
 	const termsAll = document.getElementById('terms-all');
@@ -721,6 +941,7 @@
 		paintNeeds(missing);
 		const meta = reviewForm.querySelector('#req-cases .rg-meta');
 		if (meta) meta.textContent = names.slice(0, 3).join(', ') + (names.length > 3 ? ' +' + (names.length - 3) : '');
+		paintFwToggle();
 		const scopeMeta = reviewForm.querySelector('#req-scope .rg-meta');
 		if (scopeMeta) scopeMeta.textContent = scopeSummary();
 	}
@@ -858,6 +1079,20 @@
 	}
 
 	function softPreviewBody(url, runId, turnstileToken) {
+		const landing =
+			window.QaConsent && QaConsent.landing ? QaConsent.landing() : { query: location.search || '', referrerHost: '' };
+		// Preserve buy-click arm/agency even if consent landing stripped them (#4652).
+		try {
+			const kept = new URLSearchParams(String((landing && landing.query) || '').replace(/^\?/, ''));
+			const live = buyClickParams();
+			if (live.arm && !kept.get('arm')) kept.set('arm', live.arm);
+			if (live.agency && !kept.get('agency')) kept.set('agency', live.agency);
+			if (live.agencyName && !kept.get('agencyName')) kept.set('agencyName', live.agencyName);
+			const q = kept.toString();
+			landing.query = q ? '?' + q : '';
+		} catch (error) {
+			/* keep consent landing as-is */
+		}
 		return JSON.stringify(
 			Object.assign(window.ReviewAuth ? ReviewAuth.proof() : {}, {
 				url,
@@ -867,7 +1102,7 @@
 				company: (document.getElementById('hp-note') || { value: '' }).value,
 				lang: document.documentElement.lang || 'en',
 				pageLang: selectedPageLang(),
-				landing: window.QaConsent && QaConsent.landing ? QaConsent.landing() : null,
+				landing,
 				turnstileToken: turnstileToken || '',
 			})
 		);
@@ -973,12 +1208,18 @@
 			if (payload.softLeft != null) softLeft = Number(payload.softLeft);
 			if (payload.softCap != null) softCap = Number(payload.softCap);
 			paintSoftRunLabels();
-			if (window.SiteAnalytics)
-				SiteAnalytics.trackEvent('soft_preview_shown', 'URL Review', payload.report && payload.report.host);
+			trackBuy('soft_preview_shown', payload.report && payload.report.host);
+			if (payload.experimentArm) payload.experimentArm = payload.experimentArm;
 			render(payload);
 			if (payload.report.id) {
 				try {
-					const next = location.pathname + '?report=' + encodeURIComponent(payload.report.id);
+					const params = new URLSearchParams(location.search || '');
+					params.set('report', payload.report.id);
+					const meta = buyClickParams();
+					if (meta.arm) params.set('arm', meta.arm);
+					if (meta.agency) params.set('agency', meta.agency);
+					if (meta.agencyName) params.set('agencyName', meta.agencyName);
+					const next = location.pathname + '?' + params.toString();
 					if (location.pathname + location.search !== next) history.replaceState(null, '', next);
 				} catch (error) {
 					/* share link still works from the Share control */
@@ -1126,8 +1367,22 @@
 	}
 
 	function reasonCode() {
-		const picked = reviewForm.querySelector('input[name="reasonCode"]:checked');
+		const picked = reviewForm.querySelector('select[name="reasonCode"], input[name="reasonCode"]:checked');
 		return picked ? picked.value : '';
+	}
+
+	function setReasonCode(code) {
+		const select = reviewForm.querySelector('select[name="reasonCode"]');
+		if (select) {
+			select.value = code || '';
+			select.dispatchEvent(new Event('change', { bubbles: true }));
+			return;
+		}
+		const radio = reviewForm.querySelector('input[name="reasonCode"][value="' + code + '"]');
+		if (radio) {
+			radio.checked = true;
+			radio.dispatchEvent(new Event('change', { bubbles: true }));
+		}
 	}
 
 	function setStatus(text, bad) {
@@ -1143,6 +1398,9 @@
 				clientUrl: 'client-url',
 				redesignUrl: 'redesign-url',
 				releaseLabel: 'release-label',
+				stagingAttest: 'staging-attest',
+				stagingAuth: 'staging-auth',
+				baselineUrl: 'staging-baseline-url',
 			}[name] || name
 		);
 	}
@@ -1161,8 +1419,16 @@
 			const field = document.getElementById('redesign-url-field');
 			if (field) field.classList.remove('invalid');
 		}
-		if (name === 'reason') document.getElementById('reasons').classList.remove('invalid');
+		if (name === 'reason') {
+			document.getElementById('reasons').classList.remove('invalid');
+			const reasonSelect = document.getElementById('reason-code');
+			if (reasonSelect) reasonSelect.classList.remove('invalid');
+		}
 		if (name === 'frameworks') document.getElementById('fw-picker').classList.remove('invalid');
+		if (name === 'stagingAttest' || name === 'stagingAuth') {
+			const panel = document.getElementById('staging-panel');
+			if (panel) panel.classList.remove('invalid');
+		}
 	}
 
 	function markFields(errors) {
@@ -1177,6 +1443,9 @@
 			'clientUrl',
 			'redesignUrl',
 			'releaseLabel',
+			'stagingAttest',
+			'stagingAuth',
+			'baselineUrl',
 		].forEach(clearField);
 		(errors || []).forEach((item) => {
 			const error = document.getElementById(item.field + '-error');
@@ -1193,8 +1462,16 @@
 				const field = document.getElementById('redesign-url-field');
 				if (field) field.classList.add('invalid');
 			}
-			if (item.field === 'reason') document.getElementById('reasons').classList.add('invalid');
+			if (item.field === 'reason') {
+				document.getElementById('reasons').classList.add('invalid');
+				const reasonSelect = document.getElementById('reason-code');
+				if (reasonSelect) reasonSelect.classList.add('invalid');
+			}
 			if (item.field === 'frameworks') document.getElementById('fw-picker').classList.add('invalid');
+			if (item.field === 'stagingAttest' || item.field === 'stagingAuth' || item.field === 'baselineUrl') {
+				const panel = document.getElementById('staging-panel');
+				if (panel) panel.classList.add('invalid');
+			}
 			openStepOf(error);
 		});
 		paintSteps();
@@ -1239,6 +1516,10 @@
 		if (code === 'own' && ownMailMismatch(email, host)) errors.push({ field: 'email', message: say('ownMailDomain') });
 		if (!host || /\s/.test(host)) errors.push({ field: 'url', message: say('urlNeeded') });
 		if (!selectedFrameworks().length) errors.push({ field: 'frameworks', message: say('frameworksNeeded') });
+		if (window.QAReviewStagingIntake)
+			QAReviewStagingIntake.clientErrors(QAReviewStagingIntake.read(document), say).forEach((item) =>
+				errors.push(item)
+			);
 		return errors.map((item) => Object.assign(item, { local: true }));
 	}
 
@@ -1546,6 +1827,71 @@
 		paintTags();
 	}
 
+	// A staging review carries its STAGING / PRE-PROD mark above the report, in print as well (#4713).
+	function paintStagingMark(report) {
+		const reportRoot = document.getElementById('report');
+		if (reportRoot) {
+			if (report && report.staging) reportRoot.dataset.staging = '1';
+			else delete reportRoot.dataset.staging;
+		}
+		const modal = dash && dash.querySelector('.dash-modal');
+		if (!modal) return;
+		let mark = modal.querySelector('.staging-mark');
+		const origin = report && report.staging && report.staging.origin;
+		if (!origin) {
+			if (mark) mark.remove();
+			return;
+		}
+		if (!mark) {
+			mark = document.createElement('p');
+			mark.className = 'staging-mark';
+			mark.setAttribute('role', 'note');
+			mark.setAttribute('translate', 'no');
+			mark.style.cssText =
+				'margin:0 0 12px;padding:6px 12px;border:2px solid #b3261e;border-radius:6px;color:#b3261e;font-weight:700;letter-spacing:.12em;text-align:center';
+			const toolbar = modal.querySelector('.report-toolbar');
+			modal.insertBefore(mark, toolbar ? toolbar.nextSibling : modal.firstChild);
+		}
+		mark.textContent = 'STAGING / PRE-PROD · ' + origin;
+	}
+
+	function paintStagingParity(report) {
+		const modal = dash && dash.querySelector('.dash-modal');
+		if (!modal) return;
+		let box = modal.querySelector('.staging-parity');
+		const parity = report && report.stagingParity;
+		if (!parity || !parity.baselineUrl) {
+			if (box) box.remove();
+			return;
+		}
+		if (!box) {
+			box = document.createElement('section');
+			box.className = 'staging-parity';
+			box.setAttribute('role', 'note');
+			box.style.cssText = 'margin:0 0 14px;padding:10px 12px;border:1px solid #5c5c5c;border-radius:8px;font-size:.92rem';
+			const mark = modal.querySelector('.staging-mark');
+			modal.insertBefore(box, mark ? mark.nextSibling : modal.querySelector('.report-toolbar'));
+		}
+		const rows = parity.regressions || [];
+		const title = rc.t(parity.ok ? 'stagingParityOk' : 'stagingParityDiff', { baseline: parity.baselineUrl });
+		const list =
+			rows.length === 0
+				? '<p class="muted">' + esc(rc.t('stagingParityNone')) + '</p>'
+				: '<ul>' +
+					rows
+						.map(
+							(item) =>
+								'<li><strong>' +
+								esc(item.kind) +
+								'</strong> ' +
+								esc(item.detail) +
+								'</li>'
+						)
+						.join('') +
+					'</ul>';
+		box.innerHTML = '<h3 style="margin:0 0 6px;font-size:.95rem">' + esc(title) + '</h3>' + list;
+	}
+
 	function paintAlarm(report, open) {
 		const box = slot('alarm');
 		const list = slot('alarm-list');
@@ -1777,17 +2123,86 @@
 	}
 
 	// Agency live white-label (#3494): toolbar logo + paid-line match the PDF co-brand defaults.
+	// Soft-preview prospect brand (#4651) may use logoUrl (favicon) when no data URL is stored.
 	function applyLiveBrand(brand) {
 		const logo = dash.querySelector('.report-toolbar .logo');
 		if (logo) {
-			logo.src = brand && brand.logoDataUrl ? brand.logoDataUrl : DEFAULT_MARK;
+			logo.src = brand && brand.logoDataUrl ? brand.logoDataUrl : brand && brand.logoUrl ? brand.logoUrl : DEFAULT_MARK;
 			logo.alt = brand && brand.companyName ? brand.companyName : '';
+			logo.onerror = () => {
+				if (logo.src !== DEFAULT_MARK) logo.src = DEFAULT_MARK;
+			};
 		}
 		const paidLine = document.getElementById('paid-line');
 		if (paidLine) {
 			paidLine.textContent =
-				brand && brand.companyName ? brand.companyName + ' · ' + QA_BYLINE + ' URL Review' : PAID_LINE;
+				brand && brand.companyName
+					? brand.prospect
+						? 'Prepared for ' + brand.companyName + ' · ' + QA_BYLINE + ' URL Review'
+						: brand.companyName + ' · ' + QA_BYLINE + ' URL Review'
+					: PAID_LINE;
 		}
+		paintClientSeesToggle(brand);
+	}
+
+	function paintClientSeesToggle(brand) {
+		let row = document.getElementById('client-sees-toggle');
+		if (
+			!(
+				brand &&
+				brand.companyName &&
+				current &&
+				(current.softPreview || (current.report && current.report.softPreview))
+			)
+		) {
+			if (row) row.hidden = true;
+			return;
+		}
+		if (!row) {
+			row = document.createElement('label');
+			row.id = 'client-sees-toggle';
+			row.className = 'client-sees-toggle';
+			row.innerHTML = '<input type="checkbox" id="client-sees-check"> <span>Your client sees this</span>';
+			const toolbar = dash.querySelector('.report-toolbar');
+			if (toolbar) toolbar.appendChild(row);
+			else return;
+			row.querySelector('input').addEventListener('change', (event) => {
+				dash.classList.toggle('client-sees', !!event.target.checked);
+				if (window.SiteAnalytics)
+					SiteAnalytics.trackEvent('buy_click_client_sees', 'URL Review', event.target.checked ? 'on' : 'off');
+			});
+		}
+		row.hidden = false;
+	}
+
+	function buyClickParams() {
+		try {
+			const params = new URLSearchParams(location.search || '');
+			return {
+				arm: String(params.get('arm') || params.get('utm_campaign') || '')
+					.replace(/[^A-Za-z0-9._~-]/g, '')
+					.slice(0, 40),
+				agency: String(params.get('agency') || '')
+					.toLowerCase()
+					.replace(/^https?:\/\//, '')
+					.replace(/^www\./, '')
+					.split('/')[0]
+					.replace(/[^a-z0-9.-]/g, '')
+					.slice(0, 80),
+				agencyName: String(params.get('agencyName') || '')
+					.replace(/[^\p{L}\p{N} .,&'-]/gu, '')
+					.trim()
+					.slice(0, 80),
+			};
+		} catch (error) {
+			return { arm: '', agency: '', agencyName: '' };
+		}
+	}
+
+	function trackBuy(eventName, label) {
+		const meta = buyClickParams();
+		const tag = [meta.arm || 'control', label || ''].filter(Boolean).join(':');
+		if (window.SiteAnalytics) SiteAnalytics.trackEvent(eventName, 'URL Review', tag.slice(0, 100));
 	}
 
 	const cc = window.QAReviewCompareCopy;
@@ -1839,7 +2254,7 @@
 			)
 			.join('');
 	const areaFace = (area) => (FACE_AREA[area] ? faceImgs(FACE_AREA[area], 14) : '');
-	// Cyber side (#3826, line light): one line face per attack kind and per threat level. One file each, with its own colours in both themes.
+	// Line-light faces (#3826 cyber kinds; #4970 non-cyber lanes). Synced in functions/url-review-desk.js; tests/unit/check-faces.test.js.
 	const LINE_KIND = {
 		'known-exploit-software': 'exploit',
 		'c2-indicator': 'malware',
@@ -1856,6 +2271,12 @@
 		'ransomware-news': 'ransomware',
 		'attack-trend': 'cybermap',
 		'ddos-context': 'ddos',
+		seo: 'seo',
+		geo: 'geo',
+		perf: 'perf',
+		forms: 'forms',
+		privacy: 'privacy',
+		media: 'media',
 	};
 	const LINE_LEVEL = { critical: 'lvl-critical', high: 'lvl-high', watch: 'lvl-watch', info: 'lvl-info' };
 	const lineFace = (id, size) =>
@@ -2339,6 +2760,63 @@
 		);
 	}
 
+	function fixVerifyList(items, count) {
+		return items && items.length
+			? '<ul>' +
+					items
+						.slice(0, 5)
+						.map((item) => '<li>' + esc(item.title || item.key || '') + '</li>')
+						.join('') +
+					'</ul>' +
+					(count > 5 ? '<p class="meta-line">' + esc(rc.t('historyMore', { n: count - 5 })) + '</p>' : '')
+			: '<p class="muted">' + esc(rc.t('none')) + '</p>';
+	}
+
+	function fixVerifyBlock(history) {
+		const pack = history && history.fixVerify;
+		const counts = pack && pack.counts;
+		if (!counts) return '';
+		const total = counts.resolved + counts.persisted + counts.regressed + counts.neu;
+		if (!total) return '';
+		const summary = String(pack.clientSummary || '');
+		return (
+			'<section class="fix-verify" aria-labelledby="fix-verify-title"><h3 id="fix-verify-title">' +
+			esc(rc.t('fixVerifyTitle')) +
+			'</h3><p class="meta-line">' +
+			esc(
+				rc.t('fixVerifyCounts', {
+					resolved: counts.resolved,
+					persisted: counts.persisted,
+					regressed: counts.regressed,
+					neu: counts.neu,
+				})
+			) +
+			'</p><p class="no-print"><button type="button" class="btn btn-ghost" data-fix-verify-copy>' +
+			esc(rc.t('fixVerifyCopy')) +
+			'</button> <span class="meta-line" data-fix-verify-note hidden></span></p>' +
+			'<pre class="fix-verify-summary" hidden aria-hidden="true">' +
+			esc(summary) +
+			'</pre>' +
+			'<div class="exec-cols history-cols fix-verify-cols"><div><h4>' +
+			esc(rc.t('fixVerifyResolvedTitle')) +
+			'</h4>' +
+			fixVerifyList(pack.resolved, counts.resolved) +
+			'</div><div><h4>' +
+			esc(rc.t('fixVerifyPersistedTitle')) +
+			'</h4>' +
+			fixVerifyList(pack.persisted, counts.persisted) +
+			'</div><div><h4>' +
+			esc(rc.t('fixVerifyRegressedTitle')) +
+			'</h4>' +
+			fixVerifyList(pack.regressed, counts.regressed) +
+			'</div><div><h4>' +
+			esc(rc.t('fixVerifyNewTitle')) +
+			'</h4>' +
+			fixVerifyList(pack.neu, counts.neu) +
+			'</div></div></section>'
+		);
+	}
+
 	function historyBlock(history) {
 		const model = historyKit.summarize(history);
 		if (!model) return '';
@@ -2376,7 +2854,9 @@
 			esc(rc.t('historyNewTitle')) +
 			'</h3>' +
 			list(history.fresh || [], model.fresh) +
-			'</div></div></div>'
+			'</div></div>' +
+			fixVerifyBlock(history) +
+			'</div>'
 		);
 	}
 
@@ -4012,11 +4492,11 @@
 			if (window.ReviewAuth) ReviewAuth.focus();
 			return;
 		}
-		const parsed = bc.parseList(bc.listText(), { leadUrl: bc.leadUrl() });
+		const parsed = bc.parseList(bc.listText(), { leadUrl: bc.leadUrl(), max: bc.batchMax() });
 		if (parsed.error) {
 			const msg =
 				(parsed.problems || []).map(bc.problemText).join(' ') ||
-				batchCopy(parsed.code || 'fixList', { max: bc.BATCH_MAX });
+				batchCopy(parsed.code || 'fixList', { max: bc.batchMax() });
 			setStatus(msg, true);
 			document.getElementById('batch-error').textContent = msg;
 			return;
@@ -4095,6 +4575,7 @@
 				name: document.getElementById('name').value,
 			});
 			batch = started.batch;
+			if (bc.setLimits) bc.setLimits({ batchMax: started.batchMax || batch.batchMax, agency: started.agency });
 		} catch (error) {
 			const body = error.body || {};
 			activeRun = '';
@@ -4222,19 +4703,17 @@
 				headers: { 'content-type': 'application/json' },
 				body: JSON.stringify({ runId: runId }),
 			}).catch(() => {});
-			const body = JSON.parse(reviewBody(null, row.url, runId));
-			body.frameworks = batch.frameworks && batch.frameworks.length ? batch.frameworks : body.frameworks;
-			body.tools = batch.tools && batch.tools.length ? batch.tools : body.tools;
-			if (batch.pages) body.pages = batch.pages;
-			if (batch.depth) body.depth = batch.depth;
-			if (body.reasonCode === 'compare') body.reasonCode = 'allowed';
+			const bulkReviewBody = async (opts) => {
+				const body = JSON.parse(await reviewPayload(null, row.url, runId, opts));
+				body.frameworks = batch.frameworks && batch.frameworks.length ? batch.frameworks : body.frameworks;
+				body.tools = batch.tools && batch.tools.length ? batch.tools : body.tools;
+				if (batch.pages) body.pages = batch.pages;
+				if (batch.depth) body.depth = batch.depth;
+				if (body.reasonCode === 'compare') body.reasonCode = 'allowed';
+				return JSON.stringify(body);
+			};
 			try {
-				const res = await fetch(runEndpoint() + '/review', {
-					method: 'POST',
-					credentials: 'include',
-					headers: { 'content-type': 'application/json' },
-					body: JSON.stringify(body),
-				});
+				const res = await requestReview(bulkReviewBody);
 				const payload = await readStream(res, row.url);
 				if (!payload || !payload.report) throw new Error(rc.word('fieldError', 'noReport'));
 				const stopped = payload.report.status === 'stopped';
@@ -4329,6 +4808,34 @@
 		} catch (error) {
 			setStatus(error.message || batchCopy('fixList'), true);
 		}
+	}
+
+	async function downloadBatchAgencyRollup() {
+		const panel = document.getElementById('batch-panel');
+		const id =
+			(location.search.match(/[?&]batch=([A-Za-z0-9]+)/) || [])[1] ||
+			(window.QAReviewBatch && QAReviewBatch.rememberedId());
+		if (!id) return;
+		setStatus(batchCopy('agencyRollupBusy'), false);
+		try {
+			const batch = await batchPost('/account/batch/open', { id });
+			const reportIds = batch.doneIds || [];
+			const hosts = batch.doneHosts || (batch.rows || []).filter((row) => row.state === 'done').map((row) => row.host);
+			if (!reportIds.length) return;
+			const body = await batchPost('/account/agency/rollup', {
+				scope: 'batch',
+				format: 'csv',
+				reportIds,
+				hosts,
+			});
+			const csv = body.csv || '';
+			const name = body.csvFilename || 'qa-lab-multi-site-summary.csv';
+			triggerDownload(new Blob([csv], { type: 'text/csv;charset=utf-8' }), name);
+			setStatus(batchCopy('agencyRollupHint'), false);
+		} catch (error) {
+			setStatus(error.message || batchCopy('agencyRollupHint'), true);
+		}
+		if (panel) panel.hidden = false;
 	}
 
 	async function saveBatchComparison() {
@@ -4437,12 +4944,7 @@
 			body: JSON.stringify({ runId: row.runId }),
 		}).catch(() => {});
 		try {
-			const res = await fetch(runEndpoint() + '/review', {
-				method: 'POST',
-				credentials: 'include',
-				headers: { 'content-type': 'application/json' },
-				body: reviewBody(compare, row.url, row.runId),
-			});
+			const res = await requestReview((opts) => reviewPayload(compare, row.url, row.runId, opts));
 			const payload = await readStream(res, row.url);
 			if (!payload || !payload.report) throw new Error(rc.word('fieldError', 'noReport'));
 			payload.reasonCode = 'compare';
@@ -4739,7 +5241,9 @@
 	}
 
 	function paintFixFirst(ins, paid) {
-		const top = (ins.findings || []).filter((item) => item.rank && !findingMuted(item)).slice(0, slotRoot ? undefined : 10);
+		const top = (ins.findings || [])
+			.filter((item) => item.rank && !findingMuted(item))
+			.slice(0, slotRoot ? undefined : 10);
 		slot('fix-first').innerHTML = top.length
 			? '<p class="muted" data-note>' +
 				esc(rc.t('fixIntro')) +
@@ -5521,6 +6025,93 @@
 		);
 	}
 
+	function cannibalMapRows(ins) {
+		const map = (ins && ins.cannibalMap) || null;
+		if (!map) return { rows: [], total: 0 };
+		if (Array.isArray(map.rows) && map.rows.length) {
+			return { rows: map.rows.slice(0, 20), total: map.queries || map.rows.length };
+		}
+		const byQuery = map.byQuery || (ins.seo && ins.seo.cannibalMap && ins.seo.cannibalMap.byQuery) || null;
+		if (!byQuery) return { rows: [], total: map.queries || 0 };
+		const keys = Object.keys(byQuery).slice(0, 20);
+		return {
+			rows: keys.map((query) => ({
+				query,
+				owner: byQuery[query].owner,
+				rivals: byQuery[query].rivals || [],
+			})),
+			total: map.queries || Object.keys(byQuery).length,
+		};
+	}
+
+	function gscInsightsPanel(ins) {
+		if (!hasGscInsights(ins)) return '';
+		const decay = (ins.findings || []).find((row) => row && row.key === 'seo-gsc-decay');
+		const cannibalFinding = (ins.findings || []).find((row) => row && row.key === 'seo-gsc-cannibal');
+		const cannibal = cannibalMapRows(ins);
+		const rows = cannibal.rows;
+		const more = cannibal.total > rows.length ? cannibal.total - rows.length : 0;
+		const decayState = !decay
+			? 'unknown'
+			: decay.verdict === 'pass'
+				? 'pass'
+				: decay.verdict === 'fail'
+					? 'fail'
+					: 'risk';
+		let cannibalBody = '';
+		if (rows.length) {
+			cannibalBody =
+				'<table class="mini-table"><thead><tr><th>' +
+				esc(rc.t('thGscQuery')) +
+				'</th><th>' +
+				esc(rc.t('thGscOwner')) +
+				'</th><th>' +
+				esc(rc.t('thGscRivals')) +
+				'</th></tr></thead><tbody>' +
+				rows
+					.map(
+						(row) =>
+							'<tr><td class="notranslate" translate="no">' +
+							esc(row.query) +
+							'</td><td class="notranslate" translate="no">' +
+							esc(row.owner || '—') +
+							'</td><td class="notranslate" translate="no">' +
+							esc((row.rivals || []).join(', ') || '—') +
+							'</td></tr>'
+					)
+					.join('') +
+				'</tbody></table>' +
+				(more ? '<p class="meta-line">' + esc(rc.t('gscCannibalMore', { n: more })) + '</p>' : '') +
+				'<p class="muted" data-note>' +
+				esc(rc.t('gscCannibalNote')) +
+				'</p>';
+		} else {
+			cannibalBody = '<p class="muted">' + esc(rc.t('gscCannibalNone')) + '</p>';
+		}
+		return (
+			'<article class="card" data-part="gsc-insights" style="margin-top:12px"><h3>' +
+			esc(rc.t('gscPanelTitle')) +
+			'</h3>' +
+			(decay
+				? '<div class="checks-grid" style="margin-bottom:12px"><div class="check-tile ' +
+					decayState +
+					'"><b>' +
+					esc(rc.t('gscDecayHeading')) +
+					'</b>' +
+					esc(said(decay, 'title')) +
+					'</div></div>'
+				: '') +
+			'<h4 style="margin:0 0 8px;font-size:14px">' +
+			esc(rc.t('gscCannibalHeading')) +
+			'</h4>' +
+			cannibalBody +
+			(cannibalFinding && cannibalFinding.fix && cannibalFinding.verdict !== 'pass'
+				? '<p class="fix-line">' + esc(said(cannibalFinding, 'fix')) + '</p>'
+				: '') +
+			'</article>'
+		);
+	}
+
 	function paintGeo(ins, report) {
 		const geo = ins.geo || {};
 		const view = geo.aiView || {};
@@ -5780,7 +6371,8 @@
 			((seo.schemaTypes || []).length
 				? '<p class="meta-line">' + esc(rc.t('schemaTypes', { list: seo.schemaTypes.join(', ') })) + '</p>'
 				: '') +
-			'</article>';
+			'</article>' +
+			gscInsightsPanel(ins);
 	}
 
 	function paintGraph(ins) {
@@ -6016,7 +6608,15 @@
 		return String(raw == null ? '' : raw).replace(banned, 'Threat list');
 	}
 
+	function ownerNoticeClientOfferOn(paid, payload) {
+		if (paid !== true || !payload || payload.sample) return false;
+		if (payload.ownerNoticeClientOffer === true) return true;
+		if (payload.ownerNoticeClientOffer === false) return false;
+		return payload.reasonCode === 'client' || payload.reasonCode === 'agency-ci' || !!payload.agencyHost;
+	}
+
 	function ownerNoticeOfferOn(report, paid, payload) {
+		if (ownerNoticeClientOfferOn(paid, payload)) return false;
 		if (paid !== true || !report || report.preview || report.live || (payload && payload.sample)) return false;
 		if (payload && payload.ownerNoticeOffer === true) return true;
 		if (payload && payload.ownerNoticeOffer === false) return false;
@@ -6029,21 +6629,38 @@
 		);
 	}
 
-	async function sendAttackOwnerNotice(reportId, button, noteEl) {
+	function ownerNoticeOfferKind(paid, payload) {
+		if (ownerNoticeClientOfferOn(paid, payload)) return 'client';
+		if (ownerNoticeOfferOn(payload && payload.report, paid, payload)) return 'attack';
+		return '';
+	}
+
+	async function sendAttackOwnerNotice(reportId, button, noteEl, kind) {
 		if (!reportId || !window.ReviewAuth || !ReviewAuth.signedIn()) return;
 		const prev = button.disabled;
 		button.disabled = true;
 		if (noteEl) noteEl.textContent = rc.t('targetedOwnerNoticeBusy');
+		const client = kind === 'client';
 		try {
 			const res = await fetch(endpoint() + '/review/owner-notice', {
 				method: 'POST',
 				credentials: 'include',
 				headers: { 'content-type': 'application/json' },
-				body: JSON.stringify(Object.assign(ReviewAuth.proof(), { id: reportId, attackOffer: true, send: true })),
+				body: JSON.stringify(
+					Object.assign(ReviewAuth.proof(), {
+						id: reportId,
+						send: true,
+						attackOffer: client ? false : true,
+						clientOwnerNotice: client,
+					})
+				),
 			});
 			const body = await res.json().catch(() => ({}));
 			if (!res.ok) throw new Error(body.error || rc.t('targetedOwnerNoticeFail'));
-			if (current) current.attackOwnerNoticeSentAt = new Date().toISOString();
+			if (current) {
+				if (client) current.clientOwnerNoticeSentAt = new Date().toISOString();
+				else current.attackOwnerNoticeSentAt = new Date().toISOString();
+			}
 			if (noteEl) {
 				noteEl.hidden = false;
 				noteEl.textContent = rc.t('targetedOwnerNoticeSent');
@@ -6170,7 +6787,11 @@
 		const prior = button.textContent;
 		button.textContent = busy;
 		try {
-			const data = await batchPost('/account/evidence/pdf', { id: current.report.id || current.id });
+			const data = await batchPost('/account/evidence/pdf', {
+				id: current.report.id || current.id,
+				variant: (document.getElementById('targeted-evidence-variant') || {}).value || 'all',
+				audience: (document.getElementById('targeted-evidence-audience') || {}).value || 'technical',
+			});
 			if (!data.pdf) {
 				setStatus(rc.t('evidencePdfFailed'), true);
 				return;
@@ -6202,19 +6823,146 @@
 		}
 	}
 
+	// Scope note for the active probes (#4823, #4820): passive checks need no proof; CORS, open-redirect and AI chatbot probes
+	// need ownership. Shown when one of those findings exists, the run was gated or proven, or proof metadata is on the report.
+	// Never a pentest/protection claim.
+	const ACTIVE_PROBE_KEY = /^(sec-cors|sec-open-redirect|talk-ai-)/;
+
+	function probeScopeState(report) {
+		if (!report || report.softPreview || report.preview) return null;
+		const findings = report.insights && Array.isArray(report.insights.findings) ? report.insights.findings : [];
+		const hasActiveFindings = findings.some((row) => row && ACTIVE_PROBE_KEY.test(String(row.key || '')));
+		const proof = report.ownerProof && report.ownerProof.kind ? report.ownerProof : null;
+		const gated = !!(report.chatTalk && report.chatTalk.status === 'needs-proof');
+		if (!hasActiveFindings && !proof && !gated) return null;
+		return { proof: proof, gated: gated && !proof, hasActiveFindings: hasActiveFindings };
+	}
+
+	function probeScopeProofWhen(proof, report) {
+		if (!proof) return '';
+		const raw = proof.at || (proof.checked && report && report.fetchedAt ? report.fetchedAt : '');
+		if (!raw) return '';
+		const when = new Date(raw);
+		if (isNaN(when)) return '';
+		const stamp = when.toLocaleString(rc.lang, {
+			timeZone: 'UTC',
+			day: 'numeric',
+			month: 'short',
+			year: 'numeric',
+			hour: '2-digit',
+			minute: '2-digit',
+		});
+		let status = '';
+		if (proof.kind === 'site') {
+			status = proof.checked
+				? rc.t('probeScopeProofLive', {
+						how: rc.t(proof.how === 'meta' ? 'probeScopeHowMeta' : 'probeScopeHowDns'),
+					})
+				: rc.t('probeScopeProofOnFile');
+		} else if (proof.kind === 'own') status = rc.t('probeScopeProofOwn');
+		else if (proof.kind === 'credentials') status = rc.t('probeScopeProofCredentials');
+		return status ? rc.t('probeScopeProofWhen', { status: status, when: stamp }) : '';
+	}
+
+	function probeScopeChips(state) {
+		const chips = ['<span class="vchip v-pass">' + esc(rc.t('probeScopeChipPassive')) + '</span>'];
+		if (state.proof && state.proof.kind === 'site') {
+			chips.push(
+				'<span class="vchip ' +
+					(state.hasActiveFindings ? 'v-pass' : 'v-person') +
+					'">' +
+					esc(rc.t(state.hasActiveFindings ? 'probeScopeChipActiveRan' : 'probeScopeChipActiveAllowed')) +
+					'</span>'
+			);
+		} else if (state.proof) {
+			chips.push('<span class="vchip v-risk">' + esc(rc.t('probeScopeChipActivePartial')) + '</span>');
+		} else if (state.gated) {
+			chips.push('<span class="vchip s-medium">' + esc(rc.t('probeScopeChipActiveSkipped')) + '</span>');
+		} else if (state.hasActiveFindings) {
+			chips.push('<span class="vchip v-pass">' + esc(rc.t('probeScopeChipActiveRan')) + '</span>');
+		}
+		return (
+			'<div class="verdict-chips probe-scope-chips" aria-label="' +
+			esc(rc.t('probeScopeAria')) +
+			'">' +
+			chips.join('') +
+			'</div>'
+		);
+	}
+
+	function paintProbeScope(report) {
+		const anchor = document.getElementById('security');
+		if (!anchor) return;
+		let box = document.getElementById('probe-scope');
+		const state = slotRoot ? null : probeScopeState(report);
+		if (!state) {
+			if (box) box.remove();
+			return;
+		}
+		if (!box) {
+			box = document.createElement('section');
+			box.id = 'probe-scope';
+			box.className = 'probe-scope';
+			anchor.insertAdjacentElement('afterend', box);
+		}
+		let status = '';
+		if (state.proof) {
+			const host = state.proof.host || (report && report.host) || '';
+			status =
+				state.proof.kind === 'site'
+					? rc.t('probeScopeSite', { host: host })
+					: rc.t('probeScopeLimited', {
+							host: host,
+							how: rc.t(state.proof.kind === 'own' ? 'probeScopeHowOwn' : 'probeScopeHowCredentials'),
+						});
+		} else if (state.gated) status = rc.t('probeScopeNone');
+		const whenLine = probeScopeProofWhen(state.proof, report);
+		box.innerHTML =
+			probeScopeChips(state) +
+			'<p class="meta-line">' +
+			esc(rc.t('probeScopeNote') + (status ? ' ' + status : '')) +
+			'</p>' +
+			(whenLine ? '<p class="meta-line probe-scope-when">' + esc(whenLine) + '</p>' : '');
+	}
+
 	function paintTargeted(report, paid, payload) {
 		if (slotRoot) return;
 		const head = document.getElementById('targeted-head');
 		const box = document.getElementById('targeted');
 		if (!head || !box) return;
 		const t = report && report.targeted;
+		const clientOffer = ownerNoticeClientOfferOn(paid, payload || current);
 		const show = Boolean(
 			paid === true && !report.preview && !report.live && !(current && current.sample) && t && typeof t === 'object'
 		);
+		const showClientOnly = clientOffer && !show;
 		head.hidden = !show;
-		box.hidden = !show;
-		if (!show) {
+		box.hidden = !show && !showClientOnly;
+		if (!show && !showClientOnly) {
 			box.innerHTML = '';
+			return;
+		}
+		if (showClientOnly) {
+			const sentOnly = (payload && payload.clientOwnerNoticeSentAt) || (current && current.clientOwnerNoticeSentAt);
+			box.innerHTML =
+				'<div class="targeted-owner-offer">' +
+				(sentOnly
+					? '<p class="meta-line targeted-owner-status">' + esc(rc.t('targetedOwnerNoticeSent')) + '</p>'
+					: '<p class="meta-line">' +
+						esc(rc.t('clientOwnerNoticeHint')) +
+						'</p>' +
+						'<button type="button" class="btn btn-ghost targeted-owner-btn" data-act="owner-notice-offer">' +
+						esc(rc.t('targetedOwnerNoticeBtn')) +
+						'</button>' +
+						'<p class="meta-line targeted-owner-status" hidden></p>') +
+				'</div>';
+			const offerBtnOnly = box.querySelector('[data-act="owner-notice-offer"]');
+			const offerNoteOnly = box.querySelector('.targeted-owner-status');
+			if (offerBtnOnly && report && report.id) {
+				offerBtnOnly.addEventListener('click', () =>
+					sendAttackOwnerNotice(report.id, offerBtnOnly, offerNoteOnly, 'client')
+				);
+			}
 			return;
 		}
 		const statusKey = ['clear', 'info', 'watch', 'high', 'critical'].includes(t.status)
@@ -6327,14 +7075,16 @@
 		if (read.length) foot.push('<span>' + esc(rc.t('targetedSources', { list: read.join(', ') })) + '</span>');
 		if (skipped.length) foot.push('<span>' + esc(rc.t('targetedSkipped', { list: skipped.join(', ') })) + '</span>');
 		if (attr.length) foot.push('<span>' + esc(rc.t('targetedAttr', { list: attr.join(' · ') })) + '</span>');
-		const offer = ownerNoticeOfferOn(report, paid, payload);
-		const sentAt = (payload && payload.attackOwnerNoticeSentAt) || (current && current.attackOwnerNoticeSentAt);
-		const offerHtml = offer
+		const offerKind = ownerNoticeOfferKind(paid, Object.assign({}, payload || current, { report: report }));
+		const sentAt = clientOffer
+			? (payload && payload.clientOwnerNoticeSentAt) || (current && current.clientOwnerNoticeSentAt)
+			: (payload && payload.attackOwnerNoticeSentAt) || (current && current.attackOwnerNoticeSentAt);
+		const offerHtml = offerKind
 			? '<div class="targeted-owner-offer">' +
 				(sentAt
 					? '<p class="meta-line targeted-owner-status">' + esc(rc.t('targetedOwnerNoticeSent')) + '</p>'
 					: '<p class="meta-line">' +
-						esc(rc.t('targetedOwnerNoticeHint')) +
+						esc(rc.t(offerKind === 'client' ? 'clientOwnerNoticeHint' : 'targetedOwnerNoticeHint')) +
 						'</p>' +
 						'<button type="button" class="btn btn-ghost targeted-owner-btn" data-act="owner-notice-offer">' +
 						esc(rc.t('targetedOwnerNoticeBtn')) +
@@ -6350,7 +7100,20 @@
 				? QaReviewPlaybooks.reportHtml(attackKeys, rc.lang || 'en', esc)
 				: '';
 		const pdfBtn = attackSourceFindings(report).length
-			? '<p class="no-print targeted-pdf-row"><button type="button" class="btn btn-ghost" id="targeted-evidence-pdf">' +
+			? '<p class="no-print targeted-pdf-row"><label>' +
+				esc(rc.t('evidenceVariant')) +
+				' <select id="targeted-evidence-variant"><option value="all">' +
+				esc(rc.t('evidenceVariantAll')) +
+				'</option><option value="nis2">NIS2</option><option value="gdpr">GDPR</option>' +
+				'<option value="pci">PCI DSS</option><option value="insurance">Cyber insurance</option>' +
+				'<option value="artex">ARTEX / FBI FLASH</option>' +
+				'<option value="owasp">OWASP Top 10:2025</option></select></label> <label>' +
+				esc(rc.t('evidenceAudience')) +
+				' <select id="targeted-evidence-audience"><option value="technical">' +
+				esc(rc.t('evidenceAudienceTechnical')) +
+				'</option><option value="executive">' +
+				esc(rc.t('evidenceAudienceExecutive')) +
+				'</option></select></label> <button type="button" class="btn btn-ghost" id="targeted-evidence-pdf">' +
 				esc(rc.t('evidencePdf')) +
 				'</button></p>'
 			: '';
@@ -6375,7 +7138,7 @@
 		const offerBtn = box.querySelector('[data-act="owner-notice-offer"]');
 		const offerNote = box.querySelector('.targeted-owner-status');
 		if (offerBtn && report && report.id) {
-			offerBtn.addEventListener('click', () => sendAttackOwnerNotice(report.id, offerBtn, offerNote));
+			offerBtn.addEventListener('click', () => sendAttackOwnerNotice(report.id, offerBtn, offerNote, offerKind));
 		}
 		const deepSrc = payload || current || {};
 		if ((deepSrc.addons || []).indexOf('deep') !== -1 && !(deepSrc.deep && deepSrc.deep.checkedAt))
@@ -7521,10 +8284,14 @@
 	window.QAReviewSections = { paint: paintColumn, caseGroups, esc, scoreColor, gradeOf, fade: fadeText, endpoint };
 
 	// First value and paywall funnel events (#4693); each is sent once per report or session by ProductEvents.
+	function noteProductFirstValue(action) {
+		if (window.ProductEvents) ProductEvents.firstValueAction(action);
+	}
+
 	function noteProductEvents(payload, report) {
 		if (!window.ProductEvents || payload.sample) return;
 		const soft = !!(payload.softPreview || report.softPreview);
-		ProductEvents.firstValueAction(soft ? 'soft_preview' : 'report_viewed');
+		noteProductFirstValue(soft ? 'soft_preview' : 'report_viewed');
 		if (!payload.paid) {
 			ProductEvents.paywallViewed(
 				soft ? 'soft_preview' : report.preview ? 'frost_preview' : 'unpaid_report',
@@ -7538,6 +8305,7 @@
 		if (!report) return;
 		const sample = !!payload.sample;
 		if (
+			!payload.shared &&
 			!sample &&
 			!payload.paid &&
 			!report.preview &&
@@ -7554,6 +8322,8 @@
 			return;
 		}
 		current = payload;
+		window.__qaReviewCurrent = payload;
+		document.body.classList.toggle('share-readonly', !!payload.shared);
 		liveId = report.id;
 		noteProductEvents(payload, report);
 		if (!sample) remember(report.id);
@@ -7579,20 +8349,26 @@
 		dash.classList.add('open');
 		document.body.style.overflow = 'hidden';
 		const state = report.status === 'stopped' ? 'Stopped' : 'Complete';
-		const paid = !!payload.paid;
+		const paid = !!payload.paid || !!payload.shared;
+		paintStagingMark(report);
+		paintStagingParity(report);
 		paintVisuals(report, paid);
 		paintInsights(report, paid, fixed);
 		if (window.QAReviewPrediction) {
 			QAReviewPrediction.onReport({ report: report, paid: paid, ins: report.insights, sample: sample });
 		}
 		paintTargeted(report, paid, payload);
+		paintProbeScope(report);
 		const offer = document.getElementById('unlock-offer');
 		paintOffer(offer, !paid && !sample);
 		if (payload.softPreview || report.softPreview) payBox.hidden = true;
 		// Soft preview uses Unlock, not the paid reopen quote (#3478).
 		if (!paid && !sample && !payload.softPreview && !(report && report.softPreview)) {
-			loadFullQuote().then((quote) => {
-				if (quote && current === payload) paintOffer(offer, true);
+			claimFreeIfReady(payload).then((opened) => {
+				if (opened || current !== payload) return;
+				loadFullQuote().then((quote) => {
+					if (quote && current === payload) paintOffer(offer, true);
+				});
 			});
 		}
 		paintCompare(report, sample);
@@ -7766,9 +8542,11 @@
 		paintWatch(report, paid);
 		paintCsat(report, sample);
 		const link = location.origin + location.pathname + '?report=' + encodeURIComponent(report.id);
-		document.getElementById('share-link').textContent = link;
+		document.getElementById('share-link').textContent = payload.shared ? location.href : link;
 		protectNames(dash);
 		paintIndex();
+		if (window.QAReviewShare) QAReviewShare.onRender(payload);
+		if (window.QAReviewAgencyBrief) QAReviewAgencyBrief.onRender(payload);
 	}
 
 	// Post-report CSAT on the live dashboard for the signed-in asker (#3556).
@@ -7896,6 +8674,53 @@
 		};
 	}
 
+	function watchLaneFromUrl() {
+		const hash = location.hash || '';
+		if (hash === '#watch') return 'all';
+		const fromHash = hash.match(/^#watch=([a-z]+)$/);
+		if (fromHash) return fromHash[1];
+		const q = new URLSearchParams(location.search).get('watch');
+		return q && /^[a-z]+$/.test(q) ? q : 'all';
+	}
+
+	function syncWatchLaneFilter(box) {
+		const filters = box.querySelector('.watch-lane-filters');
+		if (!filters) return;
+		const lane = watchLaneFromUrl();
+		const safe = lane === 'all' || filters.querySelector('[data-watch-lane="' + lane + '"]') ? lane : 'all';
+		box.querySelectorAll('.watch-case:not(.watch-pin)').forEach((card) => {
+			card.hidden = safe !== 'all' && card.dataset.kind !== safe;
+		});
+		filters.querySelectorAll('[data-watch-lane]').forEach((btn) => {
+			const on = btn.getAttribute('data-watch-lane') === safe;
+			btn.classList.toggle('on', on);
+			btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+		});
+	}
+
+	function wireWatchLaneFilter(box) {
+		const filters = box.querySelector('.watch-lane-filters');
+		if (!filters) return;
+		syncWatchLaneFilter(box);
+		if (filters.dataset.wired) return;
+		filters.dataset.wired = '1';
+		filters.onclick = (event) => {
+			const btn = event.target.closest('[data-watch-lane]');
+			if (!btn) return;
+			const pick = btn.getAttribute('data-watch-lane');
+			const nextHash = pick === 'all' ? '#watch' : '#watch=' + pick;
+			if (location.hash !== nextHash) history.replaceState(null, '', location.pathname + location.search + nextHash);
+			syncWatchLaneFilter(box);
+		};
+		if (!window.__qaWatchLaneHash) {
+			window.__qaWatchLaneHash = true;
+			window.addEventListener('hashchange', () => {
+				const host = document.getElementById('watch-cases');
+				if (host && !host.hidden) syncWatchLaneFilter(host);
+			});
+		}
+	}
+
 	// The Cases card's watch subsection (#3391): retests for the newer checks, fix regressions and their scripts.
 	function paintWatch(report, paid) {
 		const box = document.getElementById('watch-cases');
@@ -7910,6 +8735,7 @@
 			: '';
 		box.innerHTML = markup;
 		box.hidden = !markup;
+		wireWatchLaneFilter(box);
 		const button = document.getElementById('watch-download');
 		if (!button) return;
 		button.onclick = () => {
@@ -7927,41 +8753,100 @@
 		};
 	}
 
-	function reviewBody(compare, url, runId) {
+	function reviewBody(compare, url, runId, turnstileToken) {
 		return JSON.stringify(
-			Object.assign(ReviewAuth.proof(), {
-				termsAccepted: true,
-				termsVersion: TERMS_VERSION,
-				name: document.getElementById('name').value,
-				email: document.getElementById('email').value,
-				reasonCode: compare ? 'compare' : reasonCode(),
-				reason: reasonBox.value,
-				clientName: document.getElementById('client-name').value,
-				clientEmail: document.getElementById('client-email').value,
-				clientUrl: document.getElementById('client-url').value,
-				redesignUrl: (document.getElementById('redesign-url') || { value: '' }).value,
-				releaseLabel: (document.getElementById('release-label') || { value: '' }).value,
-				url,
-				compareWith: compare ? compare.id : '',
-				frameworks: compare ? compare.frameworks : selectedFrameworks(),
-				tools: compare ? compare.tools : selectedTools(),
-				pages: compare ? compare.pages : selectedPages(),
-				depth: compare ? compare.depth : selectedDepth(),
-				pageLang: selectedPageLang(),
-				section: document.getElementById('stay-section').checked === true,
-				targeted: (document.getElementById('cyber-sources') || { checked: true }).checked !== false,
-				deviceId: deviceId(),
-				runId: runId,
-				openedAt: openedAt,
-				company: (document.getElementById('hp-note') || { value: '' }).value,
-				lang: document.documentElement.lang || 'en',
-				coupon: window.ReviewDeal ? ReviewDeal.code() : '',
-				followUp: document.getElementById('follow-up').checked === true,
-				unlisted: document.getElementById('no-publish').checked === true,
-				landing: window.QaConsent && QaConsent.landing ? QaConsent.landing() : null,
-				testKey: testKey(),
-			})
+			Object.assign(
+				ReviewAuth.proof(),
+				{
+					termsAccepted: true,
+					termsVersion: TERMS_VERSION,
+					name: document.getElementById('name').value,
+					email: document.getElementById('email').value,
+					reasonCode: compare ? 'compare' : reasonCode(),
+					reason: reasonBox.value,
+					clientName: document.getElementById('client-name').value,
+					clientEmail: document.getElementById('client-email').value,
+					clientUrl: document.getElementById('client-url').value,
+					redesignUrl: (document.getElementById('redesign-url') || { value: '' }).value,
+					releaseLabel: (document.getElementById('release-label') || { value: '' }).value,
+					url,
+					compareWith: compare ? compare.id : '',
+					frameworks: compare ? compare.frameworks : selectedFrameworks(),
+					tools: compare ? compare.tools : selectedTools(),
+					pages: compare ? compare.pages : selectedPages(),
+					depth: compare ? compare.depth : selectedDepth(),
+					pageLang: selectedPageLang(),
+					section: document.getElementById('stay-section').checked === true,
+					deviceId: deviceId(),
+					runId: runId,
+					openedAt: openedAt,
+					company: (document.getElementById('hp-note') || { value: '' }).value,
+					lang: document.documentElement.lang || 'en',
+					coupon: window.ReviewDeal ? ReviewDeal.code() : '',
+					followUp: document.getElementById('follow-up').checked === true,
+					unlisted: document.getElementById('no-publish').checked === true,
+					landing: window.QaConsent && QaConsent.landing ? QaConsent.landing() : null,
+					testKey: testKey(),
+					turnstileToken: turnstileToken || '',
+				},
+				stagingIntakeBody(),
+				{
+					targeted:
+						stagingIntakeBody().staging === true
+							? false
+							: (document.getElementById('cyber-sources') || { checked: true }).checked !== false,
+				}
+			)
 		);
+	}
+
+	async function reviewPayload(compare, url, runId, opts) {
+		const options = opts || {};
+		let token = '';
+		try {
+			token = await mintTurnstileToken({ action: 'review', visible: !!options.visibleTurnstile });
+		} catch (error) {
+			token = '';
+		}
+		return reviewBody(compare, url, runId, token);
+	}
+
+	function reviewTurnstileError(errBody) {
+		const error = new Error(rc.field(errBody.error) || rc.word('fieldError', 'reviewFailed'));
+		error.fields =
+			errBody.fields && errBody.fields.map((item) => Object.assign({}, item, { message: rc.field(item.message) }));
+		error.paymentRequired = !!errBody.paymentRequired;
+		error.body = errBody;
+		return error;
+	}
+
+	async function requestReview(bodyForOpts) {
+		let options = {};
+		let res = await fetch(runEndpoint() + '/review', {
+			method: 'POST',
+			credentials: 'include',
+			headers: { 'content-type': 'application/json' },
+			body: await bodyForOpts(options),
+		});
+		if (!res.ok) {
+			const errBody = await res.json().catch(() => ({}));
+			if (errBody.code === 'review-turnstile' && !options.visibleTurnstile) {
+				options = { visibleTurnstile: true };
+				res = await fetch(runEndpoint() + '/review', {
+					method: 'POST',
+					credentials: 'include',
+					headers: { 'content-type': 'application/json' },
+					body: await bodyForOpts(options),
+				});
+				if (!res.ok) {
+					const retryBody = await res.json().catch(() => ({}));
+					throw reviewTurnstileError(retryBody);
+				}
+			} else {
+				throw reviewTurnstileError(errBody);
+			}
+		}
+		return res;
 	}
 
 	async function readStream(res, host) {
@@ -8100,12 +8985,9 @@
 			body: JSON.stringify({ runId: runId }),
 		}).catch(() => {});
 		try {
-			const res = await fetch(runEndpoint() + '/review', {
-				method: 'POST',
-				credentials: 'include',
-				headers: { 'content-type': 'application/json' },
-				body: reviewBody(compare, compare ? compare.url : urlInput.value, runId),
-			});
+			const res = await requestReview((opts) =>
+				reviewPayload(compare, compare ? compare.url : urlInput.value, runId, opts)
+			);
 			stopBtn.disabled = false;
 			document.getElementById('compare-stop').disabled = false;
 			const payload = await readStream(res);
@@ -8299,13 +9181,7 @@
 		if (name && !name.value.trim()) name.value = who.name || who.email || '';
 		const email = document.getElementById('email');
 		if (email && !email.value.trim()) email.value = who.email || '';
-		if (!reasonCode()) {
-			const teaching = reviewForm.querySelector('input[name="reasonCode"][value="teaching"]');
-			if (teaching) {
-				teaching.checked = true;
-				teaching.dispatchEvent(new Event('change', { bubbles: true }));
-			}
-		}
+		if (!reasonCode()) setReasonCode('teaching');
 		if (!selectedFrameworks().length) {
 			const playwright = reviewForm.querySelector('input[name="fw"][value="Playwright"]');
 			if (playwright) playwright.checked = true;
@@ -8321,7 +9197,64 @@
 			setStatus('Paste a public URL before unlocking.', true);
 			return;
 		}
-		continueSoftUnlock();
+		// Buy-click (#4650): pay Starter $29 before terms/OAuth, then resume crawl.
+		selectedBundleId = 'starter';
+		prepareUnlockIntake(softUnlockUrl);
+		const starter = FULL_STACK.starter;
+		reviewForm.querySelectorAll('input[name="fw"]').forEach((el) => {
+			el.checked = starter.frameworks.indexOf(el.value) !== -1;
+		});
+		reviewForm.querySelectorAll('input[name="tool"]').forEach((el) => {
+			el.checked = starter.tools.indexOf(el.value) !== -1;
+		});
+		const meta = buyClickParams();
+		const reportId = (current && current.report && current.report.id) || '';
+		try {
+			sessionStorage.setItem(
+				SOFT_UNLOCK_KEY,
+				JSON.stringify({
+					url: softUnlockUrl,
+					reportId,
+					arm: meta.arm || 'pay-first',
+					agency: meta.agency || '',
+					agencyName: meta.agencyName || '',
+					at: Date.now(),
+				})
+			);
+			sessionStorage.setItem(
+				RUN_PAID_KEY,
+				JSON.stringify({
+					frameworks: starter.frameworks.slice(),
+					tools: starter.tools.slice(),
+					pages: selectedPages(),
+					depth: selectedDepth(),
+					paid: false,
+					softUnlock: true,
+					bundle: 'starter',
+				})
+			);
+		} catch (error) {
+			/* pay page still works; resume may need a second click */
+		}
+		trackBuy('buy_click', reportId || softUnlockUrl);
+		const extra = {
+			frameworks: starter.frameworks.slice(),
+			tools: starter.tools.slice(),
+			pages: selectedPages(),
+			depth: selectedDepth(),
+			bundle: 'starter',
+		};
+		const href = payQuery('new-run', extra);
+		const join = href.indexOf('?') === -1 ? '?' : '&';
+		location.href =
+			href +
+			join +
+			'softUnlock=1' +
+			(reportId ? '&reportId=' + encodeURIComponent(reportId) : '') +
+			(meta.arm ? '&arm=' + encodeURIComponent(meta.arm) : '&arm=pay-first') +
+			(meta.agency ? '&agency=' + encodeURIComponent(meta.agency) : '') +
+			'&url=' +
+			encodeURIComponent(softUnlockUrl);
 	}
 
 	function continueSoftUnlock() {
@@ -8331,15 +9264,46 @@
 			return;
 		}
 		if (!signedIn()) {
-			setStatus('Sign in to unlock the full site audit.', true);
+			setStatus('Sign in to finish unlocking your paid full audit.', true);
 			if (window.ReviewAuth) ReviewAuth.focus();
 			document.getElementById('intake').scrollIntoView({ block: 'start', behavior: 'smooth' });
 			return;
 		}
 		const target = softUnlockUrl;
 		softUnlockUrl = '';
-		if (window.SiteAnalytics) SiteAnalytics.trackEvent('soft_unlock_ok', 'URL Review', target);
+		try {
+			sessionStorage.removeItem(SOFT_UNLOCK_KEY);
+		} catch (error) {
+			/* ignore */
+		}
+		trackBuy('soft_unlock_ok', target);
 		runFullCrawl(target);
+	}
+
+	function resumeSoftUnlockAfterPay() {
+		let pending = null;
+		try {
+			pending = JSON.parse(sessionStorage.getItem(SOFT_UNLOCK_KEY) || 'null');
+		} catch (error) {
+			pending = null;
+		}
+		if (!pending || !pending.url) return false;
+		const ask = {
+			frameworks: FULL_STACK.starter.frameworks.slice(),
+			tools: FULL_STACK.starter.tools.slice(),
+			pages: selectedPages(),
+			depth: selectedDepth(),
+		};
+		if (!paidAhead(ask)) return false;
+		selectedBundleId = 'starter';
+		softUnlockUrl = String(pending.url || '')
+			.replace(/^https?:\/\//i, '')
+			.replace(/^\/+/, '');
+		if (!softUnlockUrl) return false;
+		trackBuy('soft_unlock_resume', softUnlockUrl);
+		setStatus('Payment received. Accept the terms and sign in to start the full crawl.', false);
+		continueSoftUnlock();
+		return true;
 	}
 
 	async function runFullCrawl(rawUrl) {
@@ -8382,12 +9346,7 @@
 			body: JSON.stringify({ runId: runId }),
 		}).catch(() => {});
 		try {
-			const res = await fetch(runEndpoint() + '/review', {
-				method: 'POST',
-				credentials: 'include',
-				headers: { 'content-type': 'application/json' },
-				body: reviewBody(null, rawUrl, runId),
-			});
+			const res = await requestReview((opts) => reviewPayload(null, rawUrl, runId, opts));
 			stopBtn.disabled = false;
 			const payload = await readStream(res);
 			if (!payload || !payload.report) throw new Error(rc.word('fieldError', 'noReport'));
@@ -8470,6 +9429,39 @@
 		);
 	}
 
+	// Blow-push free first (#4864): after sign-in, re-open claims one unpaid completed report.
+	async function claimFreeIfReady(payload) {
+		const report = payload && payload.report;
+		if (!report || !report.id || payload.paid || payload.shared || payload.softPreview || report.softPreview)
+			return false;
+		if (!(window.ReviewAuth && ReviewAuth.signedIn && ReviewAuth.signedIn())) return false;
+		try {
+			const coupon = window.ReviewDeal ? ReviewDeal.code() : '';
+			const res = await fetch(endpoint() + '/review/open', {
+				method: 'POST',
+				credentials: 'include',
+				headers: { 'content-type': 'application/json' },
+				body: JSON.stringify(Object.assign(window.ReviewAuth ? ReviewAuth.proof() : {}, { id: report.id, coupon })),
+			});
+			const body = await res.json();
+			if (res.ok && body.report && body.paid) {
+				if (body.campaignClaimed) {
+					if (window.SiteAnalytics)
+						SiteAnalytics.trackEvent('blow_push_free_claim', 'URL Review', report.id || 'claim');
+				}
+				render(body);
+				setStatus(
+					body.campaignClaimed ? 'Your free report is open — view, download, export and share.' : 'Report ready.',
+					false
+				);
+				return true;
+			}
+		} catch (error) {
+			/* keep the frosted report */
+		}
+		return false;
+	}
+
 	// Soft-gate unlock (#3478 / #29B), or the two paid ways to read an unpaid stored report.
 	function paintOffer(host, show) {
 		if (!host) return;
@@ -8484,17 +9476,54 @@
 			host.setAttribute('translate', 'no');
 		}
 		if ((current.softPreview || report.softPreview) && host.id === 'unlock-offer') {
+			const brandName = (current.branding && current.branding.companyName) || buyClickParams().agencyName || '';
+			const forLine = brandName ? 'Prepared for ' + esc(brandName) + '. ' : '';
+			const signedIn = !!(window.ReviewAuth && ReviewAuth.signedIn && ReviewAuth.signedIn());
 			host.innerHTML =
 				'<div class="offer-row">' +
-				'<button type="button" class="offer offer-full" data-offer="soft-unlock" id="soft-unlock-btn"><b>Unlock full site audit</b><span>Sign in and accept the terms to queue a full crawl of this URL.</span></button></div>';
+				'<button type="button" class="offer offer-full" data-offer="soft-unlock" id="soft-unlock-btn">' +
+				'<b>Unlock full report · $29</b>' +
+				'<span>' +
+				forLine +
+				'Full crawl + every fix + white-label report you can send a client. Agencies bill this at $300–$800. Bill at $400, cost $29.</span></button></div>' +
+				(signedIn
+					? '<p class="offer-secondary"><a href="#intake" data-offer="team-upsell">White-label for all clients → Team</a></p>'
+					: '<p class="offer-secondary"><button type="button" class="linkish" data-offer="free-sign-in" id="free-sign-in-btn">' +
+						esc(rc.t('offerFreeSignIn')) +
+						'</button> — ' +
+						esc(rc.t('offerFreeSignInBody')) +
+						'</p>');
 			const unlock = host.querySelector('[data-offer="soft-unlock"]');
 			if (unlock)
 				unlock.onclick = () => {
 					const raw = (urlInput.value || report.requestedUrl || report.url || report.host || '')
 						.replace(/^https?:\/\//i, '')
 						.replace(/^\/+/, '');
-					if (window.SiteAnalytics) SiteAnalytics.trackEvent('soft_unlock_start', 'URL Review', report.host || raw);
+					trackBuy('soft_unlock_start', report.host || raw);
 					beginSoftUnlock(raw || report.host || '');
+				};
+			const freeGo = host.querySelector('[data-offer="free-sign-in"]');
+			if (freeGo)
+				freeGo.onclick = () => {
+					setStatus(rc.t('offerFreeSignInStatus'), false);
+					if (window.ReviewAuth) ReviewAuth.focus();
+				};
+			return;
+		}
+		if (current.campaignFree && host.id === 'unlock-offer') {
+			host.innerHTML =
+				'<div class="offer-row">' +
+				'<button type="button" class="offer offer-full" data-offer="free-sign-in" id="free-sign-in-btn">' +
+				'<b>' +
+				esc(rc.t('offerFreeSignIn')) +
+				'</b><span>' +
+				esc(rc.t('offerFreeSignInBody')) +
+				'</span></button></div>';
+			const go = host.querySelector('[data-offer="free-sign-in"]');
+			if (go)
+				go.onclick = () => {
+					setStatus(rc.t('offerFreeSignInStatus'), false);
+					if (window.ReviewAuth) ReviewAuth.focus();
 				};
 			return;
 		}
@@ -8673,10 +9702,18 @@
 							pass: body.pass && body.pass.plan ? body.pass : null,
 							lastPlan: body.lastPlan || '',
 							plans: Array.isArray(body.plans) ? body.plans : [],
+							batchMax: Number(body.batchMax) || 6,
+							agency: body.agency === true,
 						}
 					: null;
 			if (res.ok && body.softLeft != null) softLeft = Number(body.softLeft);
 			if (res.ok && body.softCap != null) softCap = Number(body.softCap);
+			if (res.ok && window.QAReviewBatch && QAReviewBatch.setLimits) {
+				QAReviewBatch.setLimits({
+					batchMax: Number(body.batchMax) || 6,
+					agency: body.agency === true,
+				});
+			}
 		} catch (error) {
 			standing = null;
 		}
@@ -9007,6 +10044,24 @@
 			window.getSelection().selectAllChildren(code);
 			note.textContent = rc.t('inconCopyFailed');
 			if (window.SiteAnalytics) SiteAnalytics.trackEvent('qa_review_apology_copy', 'URL Review', 'selected');
+		}
+	});
+	document.addEventListener('click', async (event) => {
+		const button = event.target.closest && event.target.closest('[data-fix-verify-copy]');
+		if (!button) return;
+		const section = button.closest('.fix-verify');
+		const pre = section && section.querySelector('.fix-verify-summary');
+		const note = section && section.querySelector('[data-fix-verify-note]');
+		if (!pre || !note) return;
+		try {
+			await navigator.clipboard.writeText(pre.textContent || '');
+			note.hidden = false;
+			note.textContent = rc.t('fixVerifyCopied');
+			if (window.SiteAnalytics) SiteAnalytics.trackEvent('qa_review_fix_verify_copy', 'URL Review', 'copied');
+		} catch (error) {
+			note.hidden = false;
+			note.textContent = rc.t('fixVerifyCopyFailed');
+			if (window.SiteAnalytics) SiteAnalytics.trackEvent('qa_review_fix_verify_copy', 'URL Review', 'failed');
 		}
 	});
 	inconBox.addEventListener('click', (event) => {
@@ -9353,6 +10408,7 @@
 	}
 	document.getElementById('download-json').addEventListener('click', () => {
 		spend('json', () => {
+			noteProductFirstValue('export');
 			const report = current.paid ? current.report : clipDeep(current.report);
 			const body = current.paid ? { attribution: fileBanner(), report: report } : { watermark: MARK, report: report };
 			download('url-review-' + current.report.id + '.json', JSON.stringify(body, null, 2), 'application/json');
@@ -9360,6 +10416,7 @@
 	});
 	document.getElementById('download-text').addEventListener('click', () => {
 		spend('text', () => {
+			noteProductFirstValue('export');
 			const report = current.report;
 			const clip = (text) => (current.paid ? String(text || '') : clipText(text));
 			const lines = [
@@ -9429,6 +10486,7 @@
 		if (!button || !current) return;
 		const net = button.getAttribute('data-net');
 		spend('share', () => {
+			noteProductFirstValue('share');
 			const url = document.getElementById('share-link').textContent || location.href;
 			if (window.SiteAnalytics) SiteAnalytics.trackEvent('qa_review_share', 'URL Review', net);
 			if (net === 'system' && navigator.share) {
@@ -9649,6 +10707,10 @@
 
 	const sharedWith = new URLSearchParams(location.search);
 	const shared = sharedWith.get('report');
+	const shareSnapshotId = String(sharedWith.get('share') || '')
+		.replace(/[^a-f0-9]/g, '')
+		.slice(0, 32);
+	const shareSnapshotToken = String(sharedWith.get('token') || '').slice(0, 200);
 	// From the account page: ?vs= paints the pair of saved reviews the server built, and ?compare= readies a new competitor.
 	function showSharedCompare(body) {
 		const card = document.getElementById('compare');
@@ -9689,6 +10751,41 @@
 		}
 	}
 
+	if (shareSnapshotId && shareSnapshotToken) {
+		dismissGate();
+		setStatus('Opening the shared snapshot…', false);
+		fetch(
+			endpoint() +
+				'/review/share?id=' +
+				encodeURIComponent(shareSnapshotId) +
+				'&token=' +
+				encodeURIComponent(shareSnapshotToken),
+			{ credentials: 'omit' }
+		)
+			.then((res) => res.json().then((body) => ({ res, body })))
+			.then(({ res, body }) => {
+				if (!res.ok || !body.report) throw new Error(body.error || 'That shared report was not found.');
+				render({
+					report: body.report,
+					frameworks: [],
+					paid: true,
+					shared: true,
+					expiresAt: body.expiresAt || '',
+				});
+				setStatus(
+					body.expiresAt
+						? 'Read-only snapshot for ' +
+								(body.report.host || 'this site') +
+								'. Link expires ' +
+								body.expiresAt.slice(0, 10) +
+								' (UTC).'
+						: 'Read-only snapshot for ' + (body.report.host || 'this site') + '.',
+					false
+				);
+			})
+			.catch((error) => setStatus(error.message, true));
+	}
+
 	if (shared) {
 		let lockedShared = false;
 		const openShared = async () => {
@@ -9715,6 +10812,7 @@
 							report: body.preview,
 							frameworks: body.frameworks || [],
 							paid: false,
+							campaignFree: !!body.campaignFree,
 							branding: body.branding || null,
 						});
 					setStatus(
@@ -9722,14 +10820,23 @@
 							? 'This report of ' +
 								(body.host || 'this site') +
 								' is below: scores and the top finding stay readable; the rest sits under the frost. '
-							: '') + (body.error || 'Sign in with the account that ran this report to read it in full.'),
+							: '') +
+							(body.campaignFree
+								? body.error ||
+									'Sign in or create an account to open your free report — view, download, export and share.'
+								: body.error || 'Sign in with the account that ran this report to read it in full.'),
 						true
 					);
 					if (window.ReviewAuth) ReviewAuth.focus();
 					return;
 				}
 				if (res.status === 402 || body.paymentRequired) {
-					if (body.preview) render(lockedPayload(body));
+					if (body.preview)
+						render(
+							Object.assign(lockedPayload(body), {
+								campaignFree: !!body.campaignFree,
+							})
+						);
 					if (body.insights) {
 						setStatus(
 							'The fix list of ' +
@@ -9737,6 +10844,15 @@
 								' is open below. The cases stay under the frost until the full report is paid.',
 							false
 						);
+						return;
+					}
+					if (body.campaignFree) {
+						paintOffer(document.getElementById('unlock-offer'), true);
+						setStatus(
+							'Sign in or create an account to open your free report — view, download, export and share.',
+							true
+						);
+						if (window.ReviewAuth) ReviewAuth.focus();
 						return;
 					}
 					openPay(body);
@@ -9773,6 +10889,11 @@
 			});
 		openShared();
 	}
+
+	if (window.ReviewAuth)
+		ReviewAuth.onChange((on) => {
+			if (on && current && current.report && !current.paid) claimFreeIfReady(current);
+		});
 
 	const CASE_LAYERS = [
 		'Functional',
@@ -9909,6 +11030,7 @@
 	}
 
 	function exportFile(report, layers, kind) {
+		noteProductFirstValue('export');
 		const rows = caseRows(report, layers);
 		const sign = signOf(report);
 		const id = report.id || 'report';
@@ -10424,6 +11546,8 @@
 			});
 		const batchCompare = document.getElementById('batch-save-compare');
 		if (batchCompare) batchCompare.addEventListener('click', saveBatchComparison);
+		const batchRollup = document.getElementById('batch-agency-rollup');
+		if (batchRollup) batchRollup.addEventListener('click', downloadBatchAgencyRollup);
 	}
 	const batchParam = new URLSearchParams(location.search).get('batch');
 	if (batchParam) {
@@ -10491,6 +11615,7 @@
 			},
 		];
 		const source = wireItems.length ? wireItems : waiting;
+		wire.classList.toggle('wire-empty', !wireItems.length);
 		const key = source.map((item) => item.href + '|' + item.title).join('\n') + '@' + wire.clientWidth;
 		if (key === wireKey) return;
 		wireKey = key;
@@ -10639,5 +11764,40 @@
 	if (paintPages || paintReviews) {
 		loadReviewed();
 		window.setInterval(loadReviewed, 2 * 60 * 1000);
+	}
+
+	// After Starter checkout (#4650), resume soft unlock → terms → OAuth → full crawl.
+	try {
+		const params = new URLSearchParams(location.search || '');
+		if (params.get('softUnlock') === '1' || sessionStorage.getItem(SOFT_UNLOCK_KEY)) {
+			window.setTimeout(() => resumeSoftUnlockAfterPay(), 400);
+		}
+	} catch (error) {
+		/* ignore */
+	}
+
+	// Report an issue (#4877): structured packet for Jarvis / Cursor.
+	if (window.IssueReport) {
+		IssueReport.installQaLab({
+			getContext: () => {
+				const who = window.ReviewAuth && ReviewAuth.who ? ReviewAuth.who() : { name: '', email: '' };
+				const proof = window.ReviewAuth && ReviewAuth.proof ? ReviewAuth.proof() : {};
+				return {
+					surface: 'qa-lab',
+					category: 'review',
+					signedIn: signedIn(),
+					name: who.name || (name && name.value) || '',
+					email: who.email || (email && email.value) || '',
+					uid: '',
+					provider: '',
+					deviceId: deviceId(),
+					pageUrl: location.href.split('#')[0],
+					route: location.pathname,
+					lang: document.documentElement.lang || 'en',
+					reviewId: (proof && proof.session) || '',
+					lastError: (status && status.classList.contains('bad') && status.textContent) || '',
+				};
+			},
+		});
 	}
 })();

@@ -1,0 +1,776 @@
+/* Monolith Stack (motion model v8): design JPG = background chrome, centre = live CSS 3D glass stack.
+   Units: --u = 1/1024 of the overlay width (the plate's design grid), so everything scales with the arena. */
+.mo-root {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	background: #040608;
+	container-type: size;
+	border-radius: inherit;
+	font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+	-webkit-tap-highlight-color: transparent;
+}
+.mo-plate {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center;
+	user-select: none;
+	pointer-events: none;
+}
+/* Same box object-fit: cover gives the plate, so design-grid percentages land on the art at any aspect. */
+.mo-ov {
+	--u: calc(100cqw / 1024);
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: max(100cqw, calc(100cqh * 16 / 9));
+	height: max(100cqh, calc(100cqw * 9 / 16));
+	transform: translate(-50%, -50%);
+	container-type: size;
+	pointer-events: none;
+}
+.mo-ov > * {
+	position: absolute;
+	box-sizing: border-box;
+}
+
+/* ------------------------------------------------------------ void: hides the plate's baked static tower */
+.mo-void {
+	inset: 0;
+	filter: blur(calc(var(--u) * 6));
+}
+.mo-void-i {
+	position: absolute;
+	inset: 0;
+	background:
+		radial-gradient(ellipse 22% 36% at 88% 24%, rgba(44, 50, 58, 0.42), transparent 75%),
+		radial-gradient(ellipse 34% 46% at 66% 58%, rgba(30, 35, 40, 0.34), transparent 70%),
+		radial-gradient(ellipse 40% 50% at 42% 44%, rgba(24, 28, 33, 0.3), transparent 72%),
+		linear-gradient(180deg, #05070a, #090c10 55%, #07090c);
+}
+.mo-patch {
+	/* hides a fake design number; feathered so the seam melts into the plate */
+	--f: calc(var(--u) * 2.5);
+	-webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--f), #000 calc(100% - var(--f)), transparent), linear-gradient(180deg, transparent, #000 var(--f), #000 calc(100% - var(--f)), transparent);
+	-webkit-mask-composite: source-in;
+	mask-image: linear-gradient(90deg, transparent, #000 var(--f), #000 calc(100% - var(--f)), transparent), linear-gradient(180deg, transparent, #000 var(--f), #000 calc(100% - var(--f)), transparent);
+	mask-composite: intersect;
+}
+
+/* ------------------------------------------------------------ live chrome (header / left / footer) */
+.mo-head,
+.mo-foot,
+.mo-conf {
+	display: flex;
+	white-space: nowrap;
+	text-transform: uppercase;
+	color: #d8dde2;
+	letter-spacing: 0.08em;
+	text-shadow: 0 0 calc(var(--u) * 6) rgba(0, 0, 0, 0.9), 0 1px calc(var(--u) * 2) rgba(0, 0, 0, 0.8);
+}
+.mo-head {
+	flex-direction: column;
+	align-items: flex-end;
+	justify-content: flex-start;
+	gap: calc(var(--u) * 3.2);
+	padding: calc(var(--u) * 2) calc(var(--u) * 12) calc(var(--u) * 2) calc(var(--u) * 4);
+	font-size: calc(var(--u) * 8);
+	line-height: 1.15;
+	border-radius: calc(var(--u) * 4);
+	background: linear-gradient(270deg, rgba(4, 8, 12, 0.58), rgba(4, 8, 12, 0.12));
+}
+.mo-live {
+	display: flex;
+	align-items: center;
+	gap: calc(var(--u) * 4);
+	max-width: 100%;
+}
+.mo-live b {
+	font-weight: 500;
+}
+.mo-host {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	text-transform: none;
+	letter-spacing: 0.04em;
+}
+.mo-dot {
+	order: 3;
+	flex: none;
+	width: calc(var(--u) * 5);
+	height: calc(var(--u) * 5);
+	border-radius: 50%;
+	background: #34d97b;
+	box-shadow: 0 0 calc(var(--u) * 6) #34d97b;
+	margin-left: calc(var(--u) * 2);
+}
+.mo-root[data-run='idle'] .mo-dot,
+.mo-root.freeze .mo-dot {
+	background: #8a949a;
+	box-shadow: none;
+}
+.mo-root[data-run='running'] .mo-dot {
+	animation: mo-pulse 1.6s ease-in-out infinite;
+}
+.mo-conf {
+	align-items: baseline;
+	gap: calc(var(--u) * 5);
+	padding: calc(var(--u) * 1.5) calc(var(--u) * 3);
+	font-size: calc(var(--u) * 7);
+	border-radius: calc(var(--u) * 3);
+	background: rgba(4, 8, 12, 0.5);
+}
+.mo-conf-k {
+	opacity: 0.6;
+}
+.mo-conf-v {
+	font-weight: 600;
+	font-size: calc(var(--u) * 9.5);
+	letter-spacing: 0.04em;
+	color: #f0f4f6;
+}
+.mo-conf-run {
+	font-style: normal;
+	opacity: 0.55;
+}
+.mo-foot {
+	align-items: center;
+	justify-content: flex-start;
+	font-size: calc(var(--u) * 7.2);
+	color: #cfd4d9;
+	white-space: pre;
+	padding: calc(var(--u) * 1.5) calc(var(--u) * 3);
+	border-radius: calc(var(--u) * 3);
+	background: rgba(4, 8, 12, 0.48);
+}
+.mo-foot.is-now {
+	animation: mo-foot 0.9s ease-out;
+}
+.mo-bump {
+	animation: mo-bump 0.7s ease-out;
+}
+@keyframes mo-bump {
+	0% {
+		color: #fff;
+		text-shadow: 0 0 calc(var(--u) * 7) rgba(150, 230, 255, 0.95);
+		filter: brightness(1.6);
+	}
+	100% {
+		text-shadow: 0 0 0 transparent;
+		filter: none;
+	}
+}
+@keyframes mo-foot {
+	0% {
+		color: #fff;
+		text-shadow: 0 0 calc(var(--u) * 5) rgba(150, 230, 255, 0.8);
+	}
+}
+@keyframes mo-pulse {
+	50% {
+		opacity: 0.35;
+	}
+}
+
+/* ------------------------------------------------------------ 3D scene */
+.mo-scene {
+	perspective: calc(var(--u) * 2300);
+	perspective-origin: 50% 36%;
+	pointer-events: none;
+}
+.mo-idle {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: calc(var(--u) * 66);
+	text-align: center;
+	font-size: calc(var(--u) * 7.4);
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: rgba(200, 212, 220, 0.34);
+	transition: opacity 0.4s;
+}
+.mo-idle.is-hidden {
+	opacity: 0;
+}
+.mo-stack {
+	--w: 500;
+	--d: 160;
+	--s: 1;
+	--rx: 42deg;
+	position: absolute;
+	left: 50%;
+	bottom: calc(var(--u) * 30);
+	width: calc(var(--u) * var(--w));
+	height: calc(var(--u) * var(--d));
+	margin-left: calc(var(--u) * var(--w) / -2);
+	transform-style: preserve-3d;
+	transform-origin: 50% 100%;
+	transform: scale(var(--s)) rotateX(var(--rx)) rotateZ(-6deg);
+	transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.mo-floor {
+	--k: 0;
+	position: absolute;
+	inset: calc(var(--u) * -18);
+	border-radius: 50%;
+	background: radial-gradient(closest-side, rgba(150, 190, 215, calc(0.1 + var(--k) * 0.16)), transparent 75%);
+	transform: translateZ(calc(var(--u) * -4));
+	transition: background 0.8s;
+}
+
+/* Slab = positioned in the stack (transitions on spread); fall = one-shot entry; face = the glass. */
+.mo-slab {
+	--z: 0;
+	--y: 0;
+	--i: 0;
+	position: absolute;
+	inset: 0;
+	pointer-events: auto;
+	cursor: pointer;
+	outline: none;
+	transform-style: preserve-3d;
+	transform: translate3d(0, calc(var(--u) * var(--y)), calc(var(--u) * var(--z)));
+	transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.mo-fall {
+	position: absolute;
+	inset: 0;
+	transform-style: preserve-3d;
+}
+.mo-slab.is-drop > .mo-fall {
+	animation: mo-drop 1s cubic-bezier(0.3, 0, 0.5, 1) backwards;
+	animation-delay: calc(var(--i) * 170ms);
+}
+.mo-slab.is-slide > .mo-fall {
+	animation: mo-slide 0.8s cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+}
+.mo-slab.is-out > .mo-fall {
+	animation: mo-out 0.5s cubic-bezier(0.5, 0, 0.8, 0.4) forwards;
+}
+@keyframes mo-drop {
+	0% {
+		transform: translate3d(0, calc(var(--u) * -30), calc(var(--u) * 430));
+	}
+	60% {
+		transform: translate3d(0, 0, calc(var(--u) * -9));
+	}
+	76% {
+		transform: translate3d(0, 0, calc(var(--u) * 5));
+	}
+	90% {
+		transform: translate3d(0, 0, calc(var(--u) * -2));
+	}
+	100% {
+		transform: translate3d(0, 0, 0);
+	}
+}
+@keyframes mo-slide {
+	0% {
+		transform: translate3d(calc(var(--u) * 380), calc(var(--u) * -10), calc(var(--u) * 50));
+	}
+	70% {
+		transform: translate3d(calc(var(--u) * -12), 0, 0);
+	}
+	100% {
+		transform: translate3d(0, 0, 0);
+	}
+}
+@keyframes mo-out {
+	to {
+		transform: translate3d(calc(var(--u) * 400), 0, calc(var(--u) * 40));
+	}
+}
+
+.mo-face {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	gap: calc(var(--u) * 3.4);
+	padding: calc(var(--u) * 8) calc(var(--u) * 14) calc(var(--u) * 7);
+	border-radius: calc(var(--u) * 7);
+	border: 1px solid rgba(255, 255, 255, 0.4);
+	background: linear-gradient(135deg, rgba(235, 242, 248, 0.3), rgba(190, 205, 218, 0.1) 38%, rgba(220, 230, 240, 0.2) 70%, rgba(180, 195, 210, 0.12)), rgba(10, 14, 19, 0.5);
+	box-shadow:
+		inset 0 0 calc(var(--u) * 10) rgba(255, 255, 255, 0.14),
+		0 calc(var(--u) * 3.4) 0 rgba(188, 200, 212, 0.55),
+		0 calc(var(--u) * 7) calc(var(--u) * 12) rgba(0, 0, 0, 0.55);
+	color: #eef3f6;
+	overflow: hidden;
+	opacity: 1;
+	transition: opacity 0.5s, filter 0.5s, box-shadow 0.5s, border-color 0.5s, background 0.5s;
+}
+.mo-slab.is-drop .mo-face {
+	animation: mo-fade 0.35s ease-out backwards, mo-land 1.2s ease-out backwards;
+	animation-delay: calc(var(--i) * 170ms), calc(var(--i) * 170ms);
+}
+.mo-slab.is-slide .mo-face {
+	animation: mo-fade 0.4s ease-out backwards;
+}
+.mo-slab.is-out .mo-face {
+	animation: mo-fade-out 0.5s ease-in forwards;
+}
+@keyframes mo-fade {
+	from {
+		opacity: 0;
+	}
+}
+@keyframes mo-fade-out {
+	to {
+		opacity: 0;
+	}
+}
+@keyframes mo-land {
+	/* impact flash right after the drop settles */
+	0%,
+	52% {
+		border-color: rgba(255, 255, 255, 0.4);
+	}
+	62% {
+		border-color: #fff;
+		box-shadow:
+			inset 0 0 calc(var(--u) * 22) rgba(255, 255, 255, 0.55),
+			0 calc(var(--u) * 3.4) 0 rgba(188, 200, 212, 0.55),
+			0 0 calc(var(--u) * 24) rgba(160, 215, 255, 0.65);
+	}
+}
+.mo-face::before {
+	/* static glass sheen */
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.16) 36%, transparent 48%);
+	pointer-events: none;
+}
+.mo-face::after {
+	/* working sweep, only while checking */
+	content: '';
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: -40%;
+	width: 36%;
+	background: linear-gradient(100deg, transparent, rgba(150, 225, 255, 0.34), transparent);
+	opacity: 0;
+	pointer-events: none;
+}
+.mo-slab[data-status='wip'] .mo-face::after {
+	opacity: 1;
+	animation: mo-sweep 2.2s linear infinite;
+}
+@keyframes mo-sweep {
+	to {
+		left: 110%;
+	}
+}
+
+/* status looks */
+.mo-slab[data-status='wip'] .mo-face {
+	border-color: rgba(150, 225, 255, 0.85);
+	animation: mo-glow 1.8s ease-in-out infinite;
+}
+.mo-slab.is-drop[data-status='wip'] .mo-face {
+	animation: mo-fade 0.35s ease-out backwards, mo-glow 1.8s ease-in-out infinite;
+	animation-delay: calc(var(--i) * 170ms), calc(var(--i) * 170ms + 0.9s);
+}
+@keyframes mo-glow {
+	50% {
+		box-shadow:
+			inset 0 0 calc(var(--u) * 18) rgba(150, 225, 255, 0.3),
+			0 calc(var(--u) * 3.4) 0 rgba(188, 200, 212, 0.55),
+			0 0 calc(var(--u) * 20) rgba(120, 210, 255, 0.55);
+	}
+}
+.mo-slab[data-status='done'] .mo-face,
+.mo-slab[data-status='part'] .mo-face {
+	border-color: rgba(255, 255, 255, 0.5);
+}
+.mo-slab[data-status='done'] .mo-sdot {
+	background: #34d97b;
+	box-shadow: 0 0 calc(var(--u) * 5) #34d97b;
+}
+.mo-face.mo-settle {
+	animation: mo-settle 0.9s ease-out;
+}
+@keyframes mo-settle {
+	0% {
+		box-shadow:
+			inset 0 0 calc(var(--u) * 20) rgba(120, 255, 180, 0.5),
+			0 calc(var(--u) * 3.4) 0 rgba(188, 200, 212, 0.55),
+			0 0 calc(var(--u) * 26) rgba(80, 230, 150, 0.7);
+		transform: translateZ(calc(var(--u) * 6));
+	}
+	40% {
+		transform: translateZ(calc(var(--u) * -2));
+	}
+	100% {
+		transform: none;
+	}
+}
+.mo-slab[data-status='fail'] .mo-face {
+	border-color: rgba(255, 100, 90, 0.9);
+	background: linear-gradient(135deg, rgba(255, 90, 80, 0.34), rgba(190, 40, 40, 0.18) 45%, rgba(255, 110, 100, 0.22));
+}
+.mo-slab[data-status='risk'] .mo-face {
+	border-color: rgba(240, 200, 90, 0.8);
+	background: linear-gradient(135deg, rgba(240, 195, 90, 0.3), rgba(190, 140, 40, 0.14) 45%, rgba(240, 205, 110, 0.18));
+}
+.mo-slab-risk[data-status='risk'] .mo-face {
+	border-color: rgba(255, 130, 110, 0.85);
+	background: linear-gradient(135deg, rgba(255, 90, 80, 0.3), rgba(160, 30, 36, 0.2) 50%, rgba(255, 120, 110, 0.18));
+}
+.mo-face.mo-shake {
+	animation: mo-shake 0.6s ease-in-out;
+}
+@keyframes mo-shake {
+	0%,
+	100% {
+		transform: translateX(0);
+	}
+	15% {
+		transform: translateX(calc(var(--u) * -7));
+	}
+	35% {
+		transform: translateX(calc(var(--u) * 6));
+	}
+	55% {
+		transform: translateX(calc(var(--u) * -4));
+	}
+	75% {
+		transform: translateX(calc(var(--u) * 2));
+	}
+}
+.mo-face.mo-flash {
+	animation: mo-flash 0.9s ease-out;
+}
+@keyframes mo-flash {
+	0% {
+		background-color: rgba(255, 200, 90, 0.6);
+		border-color: #ffe08a;
+	}
+	100% {
+		background-color: transparent;
+	}
+}
+.mo-slab[data-status='fail'] .mo-sdot,
+.mo-slab-risk .mo-sdot {
+	background: #ff5a4e;
+	box-shadow: 0 0 calc(var(--u) * 5) #ff5a4e;
+}
+.mo-slab[data-status='risk'] .mo-sdot {
+	background: #f0c25a;
+	box-shadow: 0 0 calc(var(--u) * 5) #f0c25a;
+}
+.mo-slab[data-status='wip'] .mo-sdot {
+	background: #7fdcff;
+	box-shadow: 0 0 calc(var(--u) * 5) #7fdcff;
+	animation: mo-pulse 1s ease-in-out infinite;
+}
+
+/* inside content */
+.mo-top {
+	display: flex;
+	align-items: center;
+	gap: calc(var(--u) * 8);
+	position: relative;
+}
+.mo-ic {
+	flex: none;
+	width: calc(var(--u) * 20);
+	height: calc(var(--u) * 20);
+	display: grid;
+	place-items: center;
+	border-radius: calc(var(--u) * 5);
+	background: rgba(255, 255, 255, 0.12);
+	border: 1px solid rgba(255, 255, 255, 0.25);
+}
+.mo-ico {
+	width: 72%;
+	height: 72%;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.4;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+.mo-tt {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: calc(var(--u) * 1.4);
+}
+.mo-title {
+	font-size: calc(var(--u) * 11);
+	font-weight: 500;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+.mo-sub {
+	font-size: calc(var(--u) * 6.6);
+	letter-spacing: 0.08em;
+	opacity: 0.68;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.mo-slab:not(.mo-slab-risk) .mo-sub {
+	/* the confirmed k/n already sits bottom-right; keep the compact strip short */
+	display: none;
+}
+.mo-state {
+	display: inline-flex;
+	align-items: center;
+	gap: calc(var(--u) * 4);
+	font-size: calc(var(--u) * 7.4);
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+.mo-sdot {
+	width: calc(var(--u) * 5);
+	height: calc(var(--u) * 5);
+	border-radius: 50%;
+	background: #8a949a;
+}
+.mo-chips {
+	display: flex;
+	flex-wrap: nowrap;
+	gap: calc(var(--u) * 4);
+	overflow: hidden;
+	position: relative;
+}
+.mo-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: calc(var(--u) * 3);
+	padding: calc(var(--u) * 1.6) calc(var(--u) * 5);
+	border-radius: 999px;
+	border: 1px solid rgba(255, 255, 255, 0.22);
+	background: rgba(8, 12, 16, 0.28);
+	font-size: calc(var(--u) * 6.4);
+	letter-spacing: 0.06em;
+	white-space: nowrap;
+}
+.mo-cdot {
+	flex: none;
+	width: calc(var(--u) * 4);
+	height: calc(var(--u) * 4);
+	border-radius: 50%;
+	background: #6c777e;
+}
+[data-status='wip'] > .mo-cdot {
+	background: #7fdcff;
+	box-shadow: 0 0 calc(var(--u) * 4) #7fdcff;
+	animation: mo-pulse 0.9s ease-in-out infinite;
+}
+[data-status='done'] > .mo-cdot {
+	background: #34d97b;
+}
+[data-status='fail'] > .mo-cdot {
+	background: #ff5a4e;
+}
+[data-status='risk'] > .mo-cdot {
+	background: #f0c25a;
+}
+.mo-chip[data-status='fail'] {
+	border-color: rgba(255, 100, 90, 0.8);
+}
+.mo-chip[data-status='wip'] {
+	border-color: rgba(127, 220, 255, 0.8);
+}
+.mo-last-row {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: calc(var(--u) * 8);
+	position: relative;
+	font-size: calc(var(--u) * 6.8);
+	letter-spacing: 0.04em;
+}
+.mo-last {
+	flex: 1;
+	min-width: 0;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	opacity: 0.78;
+}
+.mo-kn-v {
+	flex: none;
+	font-size: calc(var(--u) * 8.4);
+	font-weight: 600;
+	letter-spacing: 0.08em;
+}
+.mo-tick {
+	animation: mo-tick 0.5s ease-out;
+}
+@keyframes mo-tick {
+	from {
+		opacity: 0;
+		transform: translateY(calc(var(--u) * 4));
+	}
+}
+
+/* expanded details live in the back of the slab (hidden under the slab above while compact) */
+.mo-detail {
+	position: absolute;
+	left: calc(var(--u) * 14);
+	right: calc(var(--u) * 14);
+	top: calc(var(--u) * 10);
+	display: flex;
+	flex-direction: column;
+	gap: calc(var(--u) * 2.4);
+	font-size: calc(var(--u) * 7.6);
+	letter-spacing: 0.04em;
+	opacity: 0;
+	transform: translateY(calc(var(--u) * 6));
+	transition: opacity 0.4s 0.15s, transform 0.4s 0.15s;
+	pointer-events: none;
+}
+.mo-slab.is-sel .mo-detail {
+	opacity: 1;
+	transform: none;
+}
+.mo-slab.is-sel .mo-chips {
+	opacity: 0.35;
+}
+.mo-dr {
+	display: grid;
+	grid-template-columns: calc(var(--u) * 4) calc(var(--u) * 70) calc(var(--u) * 58) 1fr;
+	align-items: center;
+	gap: calc(var(--u) * 5);
+	white-space: nowrap;
+}
+.mo-dk {
+	font-weight: 500;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.mo-ds {
+	opacity: 0.7;
+	text-transform: uppercase;
+	font-size: calc(var(--u) * 6.4);
+	letter-spacing: 0.08em;
+}
+.mo-dt {
+	opacity: 0.75;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+/* risk slab: issue log lines on its surface */
+.mo-slab-risk .mo-face {
+	justify-content: flex-start;
+}
+.mo-issues {
+	flex: 1;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+	gap: calc(var(--u) * 3);
+	overflow: hidden;
+	font-size: calc(var(--u) * 7);
+	letter-spacing: 0.03em;
+	position: relative;
+}
+.mo-slab-risk.is-sel .mo-issues {
+	overflow-y: auto;
+	pointer-events: auto;
+}
+.mo-issue {
+	display: grid;
+	grid-template-columns: calc(var(--u) * 4) calc(var(--u) * 56) 1fr;
+	gap: calc(var(--u) * 5);
+	align-items: baseline;
+	white-space: nowrap;
+	color: #ffe0dc;
+}
+.mo-issue b {
+	font-weight: 600;
+	text-transform: uppercase;
+	font-size: calc(var(--u) * 6.2);
+	letter-spacing: 0.08em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.mo-issue span {
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.mo-issue[data-status='risk'] {
+	color: #fff0c4;
+}
+.mo-issue.is-new {
+	animation: mo-tick 0.6s ease-out;
+}
+.mo-more {
+	opacity: 0.6;
+	font-size: calc(var(--u) * 6);
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+.mo-kn {
+	position: relative;
+	font-size: calc(var(--u) * 7.2);
+	font-weight: 600;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	white-space: pre;
+	color: #ffd2cc;
+}
+
+/* spread: dim the others, pop the selected one */
+.mo-slab.is-dim .mo-face {
+	opacity: 0.62;
+	filter: saturate(0.7);
+}
+.mo-slab.is-sel .mo-face {
+	border-color: #fff;
+	box-shadow:
+		inset 0 0 calc(var(--u) * 14) rgba(255, 255, 255, 0.2),
+		0 calc(var(--u) * 3.4) 0 rgba(200, 212, 224, 0.7),
+		0 calc(var(--u) * 10) calc(var(--u) * 18) rgba(0, 0, 0, 0.6);
+}
+.mo-slab:focus-visible .mo-face {
+	outline: 2px solid #7fdcff;
+	outline-offset: 2px;
+}
+.mo-root.freeze .mo-face::after {
+	animation: none;
+	opacity: 0;
+}
+.mo-root.freeze .mo-slab .mo-face,
+.mo-root.freeze .mo-sdot,
+.mo-root.freeze .mo-cdot {
+	animation: none !important;
+}
+/* Grayscale the faces only — filter on .mo-slab flattens preserve-3d mid-drop. */
+.mo-root.freeze .mo-slab .mo-face {
+	filter: grayscale(0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	/* Snap: no continuous loops, no drops, no tilt easing; status still shown by colour. */
+	.mo-root *,
+	.mo-root *::before,
+	.mo-root *::after {
+		animation: none !important;
+		transition: none !important;
+	}
+	.mo-slab[data-status='wip'] .mo-face::after {
+		opacity: 0;
+	}
+	.mo-slab[data-status='wip'] .mo-face {
+		box-shadow:
+			inset 0 0 calc(var(--u) * 14) rgba(150, 225, 255, 0.28),
+			0 calc(var(--u) * 3.4) 0 rgba(188, 200, 212, 0.55),
+			0 0 calc(var(--u) * 14) rgba(120, 210, 255, 0.5);
+	}
+}

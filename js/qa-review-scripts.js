@@ -490,7 +490,7 @@
 			domain: registered.domain || start.hostname.replace(/^www\./, ''),
 			findings,
 			libraries: ((report.browser && report.browser.libraries) || []).filter((lib) => lib && lib.name && lib.version),
-			label: 'QA-lab URL Review · ' + (report.host || start.host),
+			label: 'QA-lab URL Review · ' + (report.staging ? 'STAGING / PRE-PROD · ' : '') + (report.host || start.host),
 		};
 	}
 

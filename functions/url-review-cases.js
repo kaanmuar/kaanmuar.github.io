@@ -4,9 +4,10 @@
 
 const { say, english } = require('./url-review-findings-en');
 const actMap = require('./url-review-act-map');
+const brain = require('./url-review-config');
 
-const IMPACT = { critical: 10, high: 7, medium: 4, low: 2 };
-const VERDICT_WEIGHT = { fail: 1, risk: 0.7, person: 0.5, proposed: 0.35, pass: 0.25 };
+const IMPACT = brain.live((b) => b.impact);
+const VERDICT_WEIGHT = brain.live((b) => b.verdictWeight);
 const VERDICT_ORDER = { proposed: 0, pass: 0, person: 1, risk: 2, fail: 3 };
 const SEVERITY_ORDER = { info: 0, low: 1, medium: 2, high: 3, critical: 4 };
 const LAYER_IMPACT = {
@@ -434,8 +435,7 @@ function refine(cases, options) {
 			Object.assign(item, { verdict: finding.verdict, severity: finding.severity });
 		item.finding = finding.id;
 		const told =
-			/^ax-/.test(finding.key || '') &&
-			axeCaseKeys(finding.key).some((key) => (item.keys || []).indexOf(key) !== -1);
+			/^ax-/.test(finding.key || '') && axeCaseKeys(finding.key).some((key) => (item.keys || []).indexOf(key) !== -1);
 		if (open(finding.verdict) && finding.evidence && !told && String(item.why || '').indexOf(finding.evidence) === -1)
 			item.why = sentence(item.why) + ' Seen on ' + host + ': ' + sentence(finding.evidence);
 	});

@@ -201,3 +201,112 @@ test("the paid evidence PDF and its JSON manifest carry the control mapping", ()
   assert.equal(out.pack.controls.tool.version, "rev-42");
   assert.equal(out.pack.integrity.htmlSha256, evidencePdf.hashBytes(built.html));
 });
+
+test("variant filters the same map to one framework and keeps the disclaimer", () => {
+  const rec = record(ALL_PASS);
+  const count = (fw) => cmap.CONTROLS.filter((c) => c.framework === fw).length;
+  const all = cmap.pack(rec).pack;
+  assert.equal(all.variant, "all");
+  assert.equal(all.controls.length, cmap.CONTROLS.length);
+  const cases = {
+    nis2: "NIS2",
+    gdpr: "GDPR",
+    pci: "PCI DSS 4.0.1",
+    insurance: "Cyber insurance",
+    artex: "ARTEX / FBI FLASH",
+    owasp: "OWASP Top 10:2025",
+  };
+  Object.keys(cases).forEach((variant) => {
+    const packed = cmap.pack(rec, { variant }).pack;
+    assert.equal(packed.variant, variant);
+    assert.equal(packed.controls.length, count(cases[variant]));
+    assert.ok(packed.controls.every((c) => c.framework === cases[variant]));
+    assert.equal(packed.summary.evidenced + packed.summary.gap + packed.summary.not_checked, packed.controls.length);
+    assert.equal(packed.disclaimer, cmap.LABEL.en.disclaimer);
+    const out = cmap.html(packed);
+    assert.ok(out.includes('class="disclaimer"'));
+    assert.ok(out.includes(cmap.LABEL.en.title + " · "));
+  });
+  assert.equal(cmap.pack(rec, { variant: "bogus" }).pack.controls.length, cmap.CONTROLS.length);
+  assert.equal(cmap.pack(rec, { frameworks: ["NIS2", "GDPR"] }).pack.controls.length, count("NIS2") + count("GDPR"));
+  assert.ok(!cmap.html(all).includes(cmap.LABEL.en.title + " · "));
+});
+
+test("the evidence PDF and manifest take the variant", () => {
+  const rec = record([
+    { key: "sec-kev", area: "Security", verdict: "fail", severity: "critical", title: "KEV", evidence: "CVE" }
+  ]);
+  rec.report.targeted.kevHits = [{ cve: "CVE-2024-9999", software: "jquery", added: "2026-01-15" }];
+  const built = evidencePdf.page(rec, { variant: "nis2" });
+  assert.ok(built.html.includes("Control mapping for auditors and insurers · NIS2"));
+  assert.ok(!built.html.includes("<strong>PCI DSS 4.0.1</strong>"));
+  assert.ok(built.html.includes('class="disclaimer"'));
+  const out = evidencePdf.manifest(rec, { variant: "pci" });
+  assert.equal(out.pack.controls.variant, "pci");
+});
+
+test("OWASP Top 10:2025 view lists A01-A10, reuses existing finding keys and claims only real coverage", () => {
+  assert.notEqual(cmap.MAP_VERSION, "2026-12-08.2");
+  assert.deepEqual(cmap.VARIANTS.owasp, ["OWASP Top 10:2025"]);
+  const rec = record([
+    { key: "sec-cors", verdict: "fail", severity: "high" },
+    { key: "sec-hsts", verdict: "pass", severity: "info" },
+    { key: "sec-sri", verdict: "pass", severity: "info" },
+    { key: "sec-frame", verdict: "pass", severity: "info" }
+  ]);
+  const packed = cmap.pack(rec, { variant: "owasp" }).pack;
+  assert.equal(packed.variant, "owasp");
+  assert.deepEqual(packed.controls.map((c) => c.ref), Object.values(cmap.OWASP_REF));
+  packed.controls.forEach((c) => assert.match(c.ref, /A\d{2}:2025 — /));
+  const status = (id) => control(packed, id).status;
+  assert.equal(status("owasp-a01"), "gap");
+  assert.equal(status("owasp-a02"), "evidenced");
+  assert.equal(status("owasp-a03"), "evidenced");
+  assert.equal(status("owasp-a04"), "evidenced");
+  assert.equal(status("owasp-a08"), "evidenced");
+  // Nothing we run maps to these themes from outside: never evidenced.
+  ["owasp-a05", "owasp-a06", "owasp-a07", "owasp-a09", "owasp-a10"].forEach((id) =>
+    assert.equal(status(id), "not_checked", id)
+  );
+  // Injection only with owner-proven chatbot probes; no SSRF claim anywhere.
+  assert.deepEqual(cmap.CONTROLS.find((c) => c.id === "owasp-a05").families, ["aiChat"]);
+  const a01 = control(packed, "owasp-a01").notShown.join(" ");
+  assert.match(a01, /SSRF/);
+  assert.match(a01, /do not test or claim/);
+  cmap.CONTROLS.filter((c) => c.framework === "OWASP Top 10:2025").forEach((c) => {
+    assert.ok(/^owasp/.test(c.note), c.id);
+    cmap.LANGS.forEach((lang, at) => {
+      assert.match(cmap.NOTE_COPY[c.note][at], /OWASP Top 10:2025|OWASP/, c.id + " " + lang);
+    });
+  });
+});
+
+test("the disclaimer names OWASP Top 10:2025 as pointers, not certification, and the NIS2 transposition note, in every language", () => {
+  assert.match(cmap.LABEL.en.disclaimer, /OWASP Top 10:2025 view points checks at themes/);
+  assert.match(cmap.LABEL.en.disclaimer, /not a security rating, a certification/);
+  assert.match(cmap.LABEL.en.disclaimer, /2022\/2555/);
+  assert.match(cmap.LABEL.en.disclaimer, /never shows NIS2 readiness/);
+  assert.match(cmap.LABEL.en.disclaimer, /application deadlines/);
+  cmap.LANGS.forEach((lang) => {
+    assert.match(cmap.LABEL[lang].disclaimer, /OWASP Top 10:2025/, lang);
+    assert.match(cmap.LABEL[lang].disclaimer, /2022\/2555/, lang);
+    assert.equal(cmap.LABEL[lang].frameworks["OWASP Top 10:2025"], "OWASP Top 10:2025", lang);
+  });
+  const out = cmap.html(cmap.pack(record(ALL_PASS), { variant: "owasp" }).pack);
+  assert.ok(out.includes("<strong>OWASP Top 10:2025</strong>"));
+  assert.ok(out.includes("Software Supply Chain Failures"));
+});
+
+test("every NIS2 control row carries the framing note in six languages", () => {
+  cmap.CONTROLS.filter((c) => c.framework === "NIS2").forEach((c) => {
+    assert.equal(c.note, "nis2Framing", c.id);
+    assert.equal(cmap.NOTE_COPY.nis2Framing.length, 6);
+    cmap.NOTE_COPY.nis2Framing.forEach((line) => assert.match(line, /NIS2|nis2/i, c.id));
+    assert.match(cmap.NOTE_COPY.nis2Framing[0], /does not prove NIS2 readiness or that you meet those obligations/);
+  });
+});
+
+test("the review page offers the OWASP view in the evidence picker", () => {
+  const src = fs.readFileSync(path.join(__dirname, "../../js/qa-review.js"), "utf8");
+  assert.ok(src.includes('<option value="owasp">OWASP Top 10:2025</option>'));
+});

@@ -804,6 +804,10 @@
   "text": "Einige Seiten sind jedoch für KI-Antwortcrawler gesperrt.",
   "machine": true
  },
+ "But SPF needs more than ⟦1⟧ DNS lookups, so it fails everywhere.": {
+  "text": "Da SPF jedoch mehr als ⟦1⟧ DNS-Suchvorgänge benötigt, schlägt es überall fehl.",
+  "machine": true
+ },
  "But Strict-Transport-Security sets max-age to ⟦1⟧ days, and http:// reaches https through a temporary ⟦2⟧.": "Doch Strict-Transport-Security setzt max-age auf ⟦1⟧ Tage, und http:// erreicht https über eine temporäre ⟦2⟧.",
  "But Strict-Transport-Security sets max-age=⟦1⟧, about ⟦2⟧ minutes, so browsers forget the https-only rule almost as soon as they learn it.": "Doch Strict-Transport-Security setzt max-age=⟦1⟧, rund ⟦2⟧ Minuten, also vergessen Browser die Nur-https-Regel fast sofort wieder.",
  "But swiper ⟦1⟧ has a known flaw.": {
@@ -812,6 +816,10 @@
  },
  "But that HTML holds no readable text and no h1: the content is drawn by JavaScript, which most AI crawlers do not run.": "Doch dieses HTML enthält keinen lesbaren Text und keine h1: Der Inhalt wird per JavaScript gezeichnet, das die meisten KI-Crawler nicht ausführen.",
  "But the ⟦1⟧ tag has no lang attribute, so screen readers guess which voice to use.": "Doch das ⟦1⟧-Tag hat kein lang-Attribut, also raten Screenreader, welche Stimme sie nutzen.",
+ "But the Barracuda spam blocklist lists the web and mail server ⟦1⟧ (⟦2⟧).": {
+  "text": "Aber die Spam-Blocklist von Barracuda listet den Web- und Mailserver ⟦1⟧ (⟦2⟧) auf.",
+  "machine": true
+ },
  "But the canonical is /content/epm/⟦1⟧, an internal CMS path that redirects to a ⟦2⟧.": "Doch das Canonical ist /content/epm/⟦1⟧, ein interner CMS-Pfad, der auf eine ⟦2⟧ umleitet.",
  "But the ci_session_sede_electronica cookie is set without Secure, and no HSTS backs it up.": "Doch das Cookie ci_session_sede_electronica wird ohne Secure gesetzt, und kein HSTS sichert es ab.",
  "But the Consent Mode default sets analytics_storage and ad_storage to granted before a visitor chooses.": "Doch der Consent-Mode-Default setzt analytics_storage und ad_storage auf granted, bevor ein Besucher wählt.",
@@ -1005,8 +1013,16 @@
   "text": "Überprüfen Sie die Front-End-Bibliotheksversionen bei jeder Veröffentlichung anhand einer Liste bekannter Fehler und aktualisieren Sie diejenigen, die…",
   "machine": true
  },
+ "Check front-end library versions against a known-flaw list on every release, and upgrade the ones…": {
+  "text": "Überprüfen Sie bei jeder Veröffentlichung die Versionen der Front-End-Bibliothek anhand einer Liste bekannter Fehler und aktualisieren Sie diese…",
+  "machine": true
+ },
  "Check front-end library versions against a known-flaw list on every release, and upgrade the…": {
   "text": "Überprüfen Sie bei jeder Veröffentlichung die Versionen der Front-End-Bibliothek anhand einer Liste bekannter Fehler und aktualisieren Sie die…",
+  "machine": true
+ },
+ "Check front-end library versions against a known-flaw list on every release, and upgrade…": {
+  "text": "Überprüfen Sie bei jeder Veröffentlichung die Versionen der Front-End-Bibliothek anhand einer Liste bekannter Fehler und führen Sie ein Upgrade durch.",
   "machine": true
  },
  "Check front-end library versions against a known-flaw list on every release, and…": {
@@ -1014,6 +1030,10 @@
   "machine": true
  },
  "Check front-end library versions against a known-flaw list on every release…": "Prüfen Sie bei jedem Release Frontend-Bibliotheken gegen eine Liste bekannter Schwachstellen…",
+ "Check front-end library versions against a known-flaw…": {
+  "text": "Überprüfen Sie die Versionen der Front-End-Bibliothek auf einen bekannten Fehler …",
+  "machine": true
+ },
  "Check it today:": "Prüfen Sie es heute:",
  "Check it:": "Prüfen Sie es:",
  "Check labels, contrast and headings on your public pages first.": "Prüfen Sie zuerst Labels, Kontrast und Überschriften Ihrer öffentlichen Seiten.",
@@ -1084,6 +1104,10 @@
  "Complete report: link in bio.": "Vollständiger Bericht: Link in der Bio.",
  "Confirm this:": "Bestätigen Sie das:",
  "Consent means before, too.": "Einwilligung heißt auch: vorher.",
+ "Content gap matrix recommends ⟦1⟧ merges, ⟦2⟧ redirects and ⟦3⟧ rewrites, and AI answer and search crawlers may read the start page.": {
+  "text": "Die Inhaltslückenmatrix empfiehlt ⟦1⟧ Zusammenführungen, ⟦2⟧ Weiterleitungen und ⟦3⟧ Umschreibungen, und KI-Antwort- und Suchcrawler können die Startseite lesen.",
+  "machine": true
+ },
  "Content-Security-Policy-Report-Only: default-src 'self'; img-src 'self' data: https:; report-to csp.": "Content-Security-Policy-Report-Only: default-src 'self'; img-src 'self' data: https:; report-to csp.",
  "Content-Security-Policy, X-Content-Type-Options, Referrer-Policy, and Permissions-Policy.": "Content-Security-Policy, X-Content-Type-Options, Referrer-Policy und Permissions-Policy.",
  "Contraloría's sitemap sits on port ⟦1⟧.": "Die Sitemap der Contraloría liegt auf Port ⟦1⟧.",
@@ -1484,6 +1508,10 @@
  "His advice is to encode brackets and use the same form in every link, canonical tag, sitemap and piece of structured data.": "Sein Rat: eckige Klammern kodieren und in jedem Link, Canonical-Tag, Sitemap und in den strukturierten Daten dieselbe Form verwenden.",
  "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads.": {
   "text": "Halten Sie jedes Tag bis zur Zustimmung zurück oder setzen Sie den Google Consent Mode v2 standardmäßig auf „Verweigert“, bevor ein Tag geladen wird.",
+  "machine": true
+ },
+ "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads…": {
+  "text": "Halten Sie jedes Tag bis zur Zustimmung zurück oder stellen Sie die Standardeinstellung für den Google Consent Mode v2 auf „Verweigert“ ein, bevor ein Tag geladen wird.",
   "machine": true
  },
  "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before…": {
@@ -2227,6 +2255,10 @@
  "Redirect every http request to https with one permanent ⟦1⟧, then add HSTS.": "Leiten Sie jede http-Anfrage mit einem dauerhaften ⟦1⟧ auf https um und ergänzen Sie dann HSTS.",
  "Redirect every http request to https with one permanent ⟦1⟧, then add…": {
   "text": "Leiten Sie jede HTTP-Anfrage mit einer permanenten ⟦1⟧ auf https um und fügen Sie dann hinzu…",
+  "machine": true
+ },
+ "Redirect every http request to https with one permanent ⟦1⟧, then…": {
+  "text": "Leiten Sie jede HTTP-Anfrage mit einer permanenten ⟦1⟧ auf https um, dann…",
   "machine": true
  },
  "Redirect every http request to https with one permanent…": {

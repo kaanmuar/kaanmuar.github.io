@@ -76,6 +76,9 @@ export const FULL = [
 	{ id: 'perf', group: 'seen', name: 'Performance', accent: gold, base: B.circle, parts: [P('M36 9L18 36h12l-4 19 20-29H34z', 'pulse')] },
 	{ id: 'privacy', group: 'seen', name: 'Privacy fingerprinting', accent: violet, base: B.circle, parts: [6, 11, 16, 21].map((r, i) => P(arcBand(32, 36, r, 2.6, 195 - i * 4, 345 + i * 4), 'blink', i * 0.25)).concat([P(rect(30.7, 36, 2.6, 13), 'blink', 1)]) },
 	{ id: 'legal', group: 'seen', name: 'Legal pages', accent: gold, base: B.circle, parts: [P(`${rect(30.5, 15, 3, 31)} ${rect(15, 19, 34, 3)}`), P(rect(22, 46, 20, 4)), P('M11 31h16a8 8 0 0 1-16 0z', 'float', 0), P('M37 31h16a8 8 0 0 1-16 0z', 'float', 1.7)] },
+	{ id: 'geo', group: 'seen', name: 'GEO lane', accent: violet, base: B.circle, parts: [P('M11 33C17 23 24 19 32 19s15 4 21 14c-6 10-13 14-21 14s-15-4-21-14z M17 33c5-7.5 10-10.5 15-10.5s10 3 15 10.5c-5 7.5-10 10.5-15 10.5s-10-3-15-10.5z', 'none', 0, { rule: 'evenodd' }), P(circle(32, 33, 6), 'pulse'), P(star(48, 15, 7), 'blink')] },
+	{ id: 'forms', group: 'seen', name: 'Forms UX', accent: gold, base: B.circle, parts: [P(ring(22, 32, 10, 4), 'pulse', 0, { rule: 'evenodd' }), P(rect(31, 30, 23, 4.2), 'slide'), P(`${rect(46, 34.2, 4.2, 6)} ${rect(39.5, 34.2, 3.6, 4.2)}`, 'slide')] },
+	{ id: 'media', group: 'seen', name: 'Media and visual', accent: cyan, base: B.window, parts: [P(rect(7, 11, 50, 8), 'none', 0, { tone: 'dim' }), P('M27 24v21l5.2-5.2 4.2 8.8 3.8-1.7-4.2-8.7 7.4-.6z', 'float')] },
 	// Security and email
 	reuse('sec', { group: 'security' }),
 	reuse('mail', { group: 'security', name: 'SPF · DKIM · DMARC' }),

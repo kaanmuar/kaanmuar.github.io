@@ -1,0 +1,25 @@
+{
+  "id": "clean-few-origins",
+  "site": "shop.example.com",
+  "browser": {
+    "start": {
+      "thirdParty": {
+        "scripts": ["cdn.jsdelivr.net", "www.google-analytics.com"],
+        "frames": []
+      }
+    },
+    "consent": {
+      "before": {
+        "cookies": [{ "domain": "cdn.jsdelivr.net", "third": false }]
+      }
+    }
+  },
+  "summary": {
+    "count": 2,
+    "sites": 2,
+    "capped": false
+  },
+  "findings": [
+    { "area": "Analytics", "key": "an-origins", "verdict": "pass", "severity": "info" }
+  ]
+}

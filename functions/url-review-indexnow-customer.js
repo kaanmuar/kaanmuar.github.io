@@ -4,6 +4,8 @@
    skip noindex and non-2xx pages, ping indexable URLs, and return HTTP results. Pattern from jarvis-index.js;
    off by default — enable with URL_REVIEW_INDEXNOW=1 or { enabled: true }. */
 
+const captureBundle = require('./url-review-capture-bundle');
+
 const INDEXNOW_URL = 'https://api.indexnow.org/indexnow';
 const ENV_KEY = 'URL_REVIEW_INDEXNOW';
 const TIMEOUT_MS = 30000;
@@ -82,29 +84,30 @@ function hostFromOrigin(origin) {
 	}
 }
 
-/** Fetch {origin}/{key}.txt and confirm the body equals the key (#4365). */
-async function verifyIndexNowKey(fetchFn, origin, key) {
+/** Fetch {origin}/{key}.txt and confirm the body equals the key (#4365). Redirect hops use capture SSRF guards (#5099). */
+async function verifyIndexNowKey(fetchFn, origin, key, options) {
 	const base = normalizeOrigin(origin);
 	const cleanKey = String(key || '').trim();
 	if (!base || !cleanKey) {
 		return { ok: false, status: 0, error: 'missing origin or key' };
 	}
 	const url = base + '/' + cleanKey + '.txt';
-	let res;
-	try {
-		res = await fetchFn(url, { signal: AbortSignal.timeout(TIMEOUT_MS) });
-	} catch (error) {
-		return { ok: false, status: 0, error: clean(error) };
+	const hit = await captureBundle.fetchCaptureUrl(url, {
+		fetch: fetchFn,
+		timeoutMs: TIMEOUT_MS,
+		assertPublic: options && options.assertPublic,
+	});
+	if (!hit.ok) {
+		return {
+			ok: false,
+			status: hit.status || 0,
+			error: hit.message || hit.error || hit.reason || 'fetch failed',
+			url: hit.url || url,
+		};
 	}
-	const status = res.status || 0;
-	let body = '';
-	try {
-		body = typeof res.text === 'function' ? await res.text() : '';
-	} catch (error) {
-		return { ok: false, status, error: clean(error) };
-	}
-	const ok = status >= 200 && status < 300 && body.trim() === cleanKey;
-	return { ok, status, body: body.trim(), url };
+	const body = String(hit.body || '').trim();
+	const ok = hit.status >= 200 && hit.status < 300 && body === cleanKey;
+	return { ok, status: hit.status, body, url: hit.url || url };
 }
 
 async function submitIndexNow(fetchFn, params) {
@@ -160,7 +163,7 @@ async function runCustomerIndexNow(ctx) {
 		out.reason = 'no-indexable-urls';
 		return out;
 	}
-	const keyCheck = await verifyIndexNowKey(fetchFn, origin, key);
+	const keyCheck = await verifyIndexNowKey(fetchFn, origin, key, { assertPublic: options.assertPublic });
 	out.key = { ok: keyCheck.ok, status: keyCheck.status, url: keyCheck.url, error: keyCheck.error };
 	if (!keyCheck.ok) {
 		out.reason = 'key-verification-failed';

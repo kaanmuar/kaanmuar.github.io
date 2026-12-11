@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const auth = require('../functions/url-review-auth');
 const sample = require('../assets/qa-review-sample.json');
-const { fulfillSoftPreview, softThenUnlock } = require('./soft-gate');
+const { fulfillSoftPreview, softThenUnlock, softThenPaidUnlock } = require('./soft-gate');
 
 const TERMS = fs
 	.readFileSync(path.join(__dirname, '../js/qa-review.js'), 'utf8')
@@ -102,7 +102,7 @@ async function fillRequest(page) {
 	await page.evaluate(() => {
 		document.getElementById('name').value = 'Ana Pérez';
 		document.getElementById('email').value = 'ana@example.com';
-		document.querySelector('input[name="reasonCode"][value="teaching"]').checked = true;
+		document.querySelector('select[name="reasonCode"]').value = 'teaching';
 		document.getElementById('url').value = 'example.com';
 	});
 }
@@ -131,6 +131,7 @@ test.describe('Price tags on the review form', () => {
 		await expect(tag(page, 'fw', 'Jest')).toHaveText('+$5');
 		await expect(page.locator('#fw-picker label:has(input[value="Selenium"]) .price-tag')).toHaveCount(0);
 		await page.locator('#req-cases > summary').click();
+		await page.locator('#fw-dd-toggle').click();
 		await expect(page.getByRole('checkbox', { name: /Cypress.*adds 5 US dollars/ })).toBeChecked();
 		await expect(page.locator('#page-picker .price-tag, #depth-picker .price-tag')).toHaveCount(0);
 		await pickScope(page, 'pages', 60);
@@ -177,84 +178,30 @@ test.describe('The total before a paid run', () => {
 		],
 	};
 
-	test('Unlock shows the server total, and Cancel or Escape starts nothing and gives focus back', async ({ page }) => {
+	test('Unlock opens Starter $29 pay page before OAuth (buy-click #4650)', async ({ page }) => {
 		const seen = await open(page, { standing: RETURNING, quote });
-		await keepFrameworks(page, ['Playwright', 'Cypress', 'Jest']);
 		await fillRequest(page);
+		await page.locator('#review-btn').click();
+		await expect(page.locator('#soft-unlock-btn')).toBeVisible();
+		await expect(page.locator('#soft-unlock-btn')).toContainText('$29');
 		await softThenUnlock(page, expect);
-		const box = page.locator('#run-total');
-		await expect(box).toBeVisible();
-		await expect(page.getByRole('dialog', { name: 'The total for this review' })).toBeVisible();
-		const lines = box.locator('#run-total-lines li');
-		await expect(lines).toHaveText([
-			'Playwright$19',
-			'Cypress$5',
-			'Jest$5',
-			'20 pages$0',
-			'2 links deep$0',
-			'Total$29',
-			'Return discount 10%−$2.90',
-			'To pay$26.10',
-		]);
-		await expect(box.locator('#run-total-saved')).toHaveText('Saved in Your reviews for 12 months.');
-		await expect(page.locator('#run-total-pay')).toBeFocused();
-		await page.keyboard.press('Tab');
-		await expect(page.locator('#run-total-cancel')).toBeFocused();
-		await page.keyboard.press('Tab');
-		await expect(page.locator('#run-total-pay')).toBeFocused();
-		expect(seen.quotes[0]).toMatchObject({
-			frameworks: 'Playwright,Cypress,Jest',
-			pages: '20',
-			depth: '2',
-			billing: 'run',
-		});
-		expect(seen.quotes[0].deviceId).toMatch(/^[a-f0-9]{16}$/);
-		await page.locator('#run-total-cancel').click();
-		await expect(box).toBeHidden();
-		await expect(page.locator('#soft-unlock-btn')).toBeFocused();
-		await page.locator('#soft-unlock-btn').click();
-		await expect(box).toBeVisible();
-		await page.keyboard.press('Escape');
-		await expect(box).toBeHidden();
-		expect(seen.runs).toHaveLength(0);
-		await expect(page.locator('#form-status')).toHaveText('Nothing was started or charged.');
-	});
-
-	test('Pay and run asks the server, and the payment it asks for opens the pay page for that run', async ({ page }) => {
-		const seen = await open(page, {
-			standing: RETURNING,
-			quote,
-			review: (body, json) =>
-				json(402, {
-					paymentRequired: true,
-					purpose: 'new-run',
-					priceUsd: 26.1,
-					listUsd: 29,
-					percent: 10,
-					billing: 'run',
-					frameworks: body.frameworks,
-					pages: 20,
-					depth: 2,
-				}),
-		});
-		await keepFrameworks(page, ['Playwright', 'Cypress', 'Jest']);
-		await fillRequest(page);
-		await softThenUnlock(page, expect);
-		await page.locator('#run-total-pay').click();
-		await page.waitForURL(/qa-review-pay\.html\?purpose=new-run/);
-		expect(seen.runs).toHaveLength(1);
 		const asked = new URL(page.url()).searchParams;
-		expect(asked.get('frameworks')).toBe('Playwright,Cypress,Jest');
-		expect(asked.get('billing')).toBe('run');
+		expect(asked.get('purpose')).toBe('new-run');
+		expect(asked.get('bundle')).toBe('starter');
+		expect(asked.get('softUnlock')).toBe('1');
+		expect(asked.get('frameworks')).toContain('Playwright');
+		expect(seen.runs).toHaveLength(0);
+		const pending = await page.evaluate(() => sessionStorage.getItem('qa-review-soft-unlock'));
+		expect(pending).toBeTruthy();
 	});
 
-	test('a free first unlock starts at once, with no total and no quote', async ({ page }) => {
+	test('Unlock always routes through Starter checkout even for a first-scope standing', async ({ page }) => {
 		const seen = await open(page, { standing: FIRST, quote });
 		await fillRequest(page);
 		await softThenUnlock(page, expect);
-		await expect.poll(() => seen.runs.length).toBe(1);
-		await expect(page.locator('#run-total')).toBeHidden();
-		expect(seen.quotes).toHaveLength(0);
+		await expect(page).toHaveURL(/bundle=starter/);
+		await expect(page).toHaveURL(/softUnlock=1/);
+		expect(seen.runs).toHaveLength(0);
 	});
 });
 
@@ -314,7 +261,9 @@ test.describe('The static price list is gone', () => {
 		await expect(page.locator('#service-facts')).toHaveCount(1);
 	});
 
-	test('on the Spanish page the tags and the total speak Spanish', async ({ page }) => {
+	test('on the Spanish page soft Unlock opens Starter checkout with Spanish tags still labeled', async ({
+		page,
+	}) => {
 		const quote = {
 			usd: 21.6,
 			listUsd: 24,
@@ -336,14 +285,13 @@ test.describe('The static price list is gone', () => {
 		await open(page, { standing: RETURNING, quote, file: '/qa-review-es.html' });
 		await keepFrameworks(page, ['Playwright', 'Cypress']);
 		await page.locator('#req-cases > summary').click();
+		await page.locator('#fw-dd-toggle').click();
 		await expect(page.getByRole('checkbox', { name: /Cypress.*suma 5 dólares estadounidenses/ })).toBeChecked();
 		await fillRequest(page);
+		// Buy-click (#4650): Unlock skips the old Spanish #run-total sheet and opens Starter pay.
 		await softThenUnlock(page, expect);
-		const box = page.locator('#run-total');
-		await expect(box.locator('#run-total-title')).toHaveText('El total de esta revisión');
-		await expect(box.locator('#run-total-saved')).toHaveText('Se guarda en Tus revisiones durante 12 meses.');
-		await expect(box.locator('.total-off')).toHaveText('Descuento por volver 10 %−$2.40');
-		await expect(page.locator('#run-total-pay')).toHaveText('Pagar y revisar');
-		await expect(page.locator('#run-total-cancel')).toHaveText('Cancelar');
+		await expect(page).toHaveURL(/qa-review-pay/);
+		await expect(page).toHaveURL(/bundle=starter/);
+		await expect(page).toHaveURL(/softUnlock=1/);
 	});
 });

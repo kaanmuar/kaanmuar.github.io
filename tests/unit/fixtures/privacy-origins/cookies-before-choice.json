@@ -1,0 +1,30 @@
+{
+  "id": "cookies-before-choice",
+  "site": "store.brand.test",
+  "browser": {
+    "start": {
+      "thirdParty": {
+        "scripts": ["pixel.ads.test", "cdn.vendor.test"],
+        "frames": []
+      }
+    },
+    "consent": {
+      "before": {
+        "cookies": [
+          { "domain": "pixel.ads.test", "third": true },
+          { "domain": "track.partner.test", "third": true }
+        ]
+      }
+    }
+  },
+  "opts": { "bannerPhrase": "an.banner.generic" },
+  "summary": {
+    "count": 3,
+    "sites": 3,
+    "capped": false
+  },
+  "findings": [
+    { "area": "Analytics", "key": "an-origins", "verdict": "pass", "severity": "info" },
+    { "area": "Analytics", "key": "an-origins-cookies", "verdict": "risk", "severity": "medium" }
+  ]
+}

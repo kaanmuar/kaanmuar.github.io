@@ -1,91 +1,41 @@
 {
 	"version": 1,
-	"at": "2026-12-07T05:09:05.396Z",
+	"at": "2026-12-10T23:34:47.960Z",
 	"siteDocs": 0,
 	"deadAssets": 0,
-	"ledgerFails": 6,
+	"ledgerFails": 1,
 	"batches": [],
-	"scheduled": 2118,
-	"total": 6,
+	"scheduled": 2097,
+	"total": 1,
 	"needsRemedia": false,
 	"playbook": "LinkedIn document PDFs live on the batch GitHub Release (#4643). Site /document/ URLs 404. Fix: upload missing PDFs to the Release, then buffer-batch.yml mode=remedia for those batches (or feed JPG fallback via withLiveAssets). Sent LinkedIn docs need UI delete → --clear-sent-linkedin → --batch (#4246 / #4679).",
 	"rows": [
 		{
 			"kind": "ledger-failed",
-			"post": "auto-2026-11-20/04-u-artificearcondicionado-com-br",
-			"batch": "auto-2026-11-20",
-			"channel": "linkedin",
-			"profile": "linkedin (qalab-url-review)",
-			"at": "2026-12-04T15:32:00.000Z",
-			"error": "There appears to be an issue with the attached media or link attachment. This could be due to the file being too large or connection timing out. Please try removing the media or link attachment and try the post again.",
-			"fix": "retry-or-remedia"
-		},
-		{
-			"kind": "ledger-failed",
-			"post": "auto-2026-11-20/09-u-artisans-bruno-fr",
-			"batch": "auto-2026-11-20",
-			"channel": "linkedin",
-			"profile": "linkedin (qalab-url-review)",
-			"at": "2026-12-04T12:44:00.000Z",
-			"error": "There appears to be an issue with the attached media or link attachment. This could be due to the file being too large or connection timing out. Please try removing the media or link attachment and try the post again.",
-			"fix": "retry-or-remedia"
-		},
-		{
-			"kind": "ledger-failed",
-			"post": "auto-2026-12-01/07-u-drfelixdiaz-com",
-			"batch": "auto-2026-12-01",
-			"channel": "linkedin",
-			"profile": "linkedin (qalab-url-review)",
-			"at": "2026-12-04T15:32:00.000Z",
-			"error": "There appears to be an issue with the attached media or link attachment. This could be due to the file being too large or connection timing out. Please try removing the media or link attachment and try the post again.",
-			"fix": "retry-or-remedia"
-		},
-		{
-			"kind": "ledger-failed",
-			"post": "auto-2026-12-01/08-u-drfrost-org",
-			"batch": "auto-2026-12-01",
-			"channel": "linkedin",
-			"profile": "linkedin (qalab-url-review)",
-			"at": "2026-12-04T12:44:00.000Z",
-			"error": "There appears to be an issue with the attached media or link attachment. This could be due to the file being too large or connection timing out. Please try removing the media or link attachment and try the post again.",
-			"fix": "retry-or-remedia"
-		},
-		{
-			"kind": "ledger-failed",
-			"post": "auto-2026-12-02/05-u-electricistacapfed-com-ar",
-			"batch": "auto-2026-12-02",
-			"channel": "linkedin",
-			"profile": "linkedin (qalab-url-review)",
-			"at": "2026-12-04T15:32:00.000Z",
-			"error": "There appears to be an issue with the attached media or link attachment. This could be due to the file being too large or connection timing out. Please try removing the media or link attachment and try the post again.",
-			"fix": "retry-or-remedia"
-		},
-		{
-			"kind": "ledger-failed",
-			"post": "auto-2026-12-02/06-u-electricistadeguate-com",
-			"batch": "auto-2026-12-02",
-			"channel": "linkedin",
-			"profile": "linkedin (qalab-url-review)",
-			"at": "2026-12-04T12:44:00.000Z",
-			"error": "There appears to be an issue with the attached media or link attachment. This could be due to the file being too large or connection timing out. Please try removing the media or link attachment and try the post again.",
+			"post": "auto-2026-12-07/01-u-harcourtdentalclinic-ie",
+			"batch": "auto-2026-12-07",
+			"channel": "youtube",
+			"profile": "youtube (QA-lab URL Review)",
+			"at": "2026-12-08T22:18:00.000Z",
+			"error": "Buffer 200: [{\"message\":\"The operation was aborted due to timeout\",\"path\":[\"createPost\"],\"extensions\":{\"request\":{\"method\":\"POST\",\"body\":\"{\\\"query\\\":\\\"mutation($_createPost_input:CreatePostInput!){createPost(input:$_createPost_input){__type",
 			"fix": "retry-or-remedia"
 		}
 	],
 	"learn": {
 		"scout": "buffer-media",
 		"runs": 1,
-		"at": "2026-12-07T05:09:05.396Z",
+		"at": "2026-12-10T23:34:47.961Z",
 		"private": true,
 		"cadenceMs": 86400000,
 		"lessons": [
-			"6 Buffer media findings (0 site docs, 0 scheduled dead, 6 ledger fails)."
+			"1 Buffer media finding (0 site docs, 0 scheduled dead, 1 ledger fails)."
 		],
 		"openQuestions": [
 			{
-				"at": "2026-12-07T05:09:05.396Z",
+				"at": "2026-12-10T23:34:47.961Z",
 				"scout": "buffer-media",
 				"id": "buffer-media:ledger",
-				"text": "6 ledger media failures — retry in Buffer, remedia nearby batches, or ticket?",
+				"text": "1 ledger media failure — retry in Buffer, remedia nearby batches, or ticket?",
 				"why": "ledger media failures",
 				"options": [
 					{
@@ -129,7 +79,7 @@
 			{
 				"key": "buffer-media:playbook",
 				"text": "LinkedIn PDF carousel: upload missing {slug}.pdf to the batch Release, then buffer-batch.yml mode=remedia for those batches. Queue uses withLiveAssets feed fallback when the Release PDF 404s. Do not re-run Pages for missing docs.",
-				"at": "2026-12-07T05:09:05.396Z"
+				"at": "2026-12-10T23:34:47.961Z"
 			}
 		],
 		"asked": [],

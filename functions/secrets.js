@@ -42,11 +42,15 @@ const list = (...groups) => [...new Set(groups.flat())];
 const BY_FUNCTION = {
 	mail: list(MAIL),
 	turnstile: list(['TURNSTILE_SECRET_KEY']),
+	// submitGuardedForm kind=issue (#4877): Turnstile plus the app token that opens the board issue.
+	turnstileWithGithub: list(['TURNSTILE_SECRET_KEY'], GITHUB),
 	booking: list(MAIL, ['TURNSTILE_SECRET_KEY', 'GOOGLE_CALENDAR_CLIENT_SECRET']),
 	mailWithGithub: list(MAIL, GITHUB),
 	diagnoseReviewFailures: list(BROWSER),
 	rerunReviewFailures: list(MAIL, SCAN, GEMINI),
 	fileReviewFailureBugs: list(GITHUB),
+	// urlRunScout (#5044): canary probe + soft preview; GitHub for the alert issue.
+	urlRunScout: list(GITHUB, SCAN),
 	// legalWatch (#4004): the app token that files the issue under #4004 when a cited law page changed.
 	legalWatch: list(GITHUB),
 	// checkoutReconcile (#3837): PayPal capture compare against recent payment rows.
@@ -66,6 +70,7 @@ const BY_FUNCTION = {
 	ownerReplies: list(MAIL, GEMINI, ['OWNER_REPLY_KEY']),
 	// CERTSPOTTER_KEY (#3946): the paid Deep check reads certificate-transparency logs (scripts/set-certspotter-key.sh stores it).
 	// FIREBASE_WEB_KEY (#3971): Identity Toolkit-only server key for desk/auth lookups (not the browser key).
+	// Plain env (functions/.env), not secrets: URL_REVIEW_FIX_DIFF_ENQUEUE, URL_REVIEW_FIX_DIFF_VERIFY, URL_REVIEW_INDEXNOW_VERIFY_KEY, URL_REVIEW_INDEXNOW_CONTENT_GAP — see url-review-ops-flags.md (#4894, #5028).
 	reviewUrl: list(MAIL, SCAN, SITE_TOKEN, PAY, GEMINI, [
 		'PUBLISH_KEY',
 		'QA_TEST_KEY',
@@ -76,6 +81,7 @@ const BY_FUNCTION = {
 		'REVIEW_GSC_OAUTH_CLIENT_SECRET',
 		'REVIEW_GSC_TOKEN_ENCRYPTION_KEY',
 		'REVIEW_EVIDENCE_SECRET',
+		// REVIEW_SHARE_SECRET is optional (#4830); url-review-share.js falls back to REVIEW_EVIDENCE_SECRET.
 	]),
 	reviewRun: list(MAIL, SCAN, SITE_TOKEN, ['QA_TEST_KEY', 'TURNSTILE_SECRET_KEY', 'QA_LAB_MCP_KEY']),
 	reviewBrowser: list(BROWSER),

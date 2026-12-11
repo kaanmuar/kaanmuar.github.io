@@ -1,13 +1,16 @@
 #!/usr/bin/env node
 'use strict';
-/* Clean-room forced word-level subtitle alignment helpers (#3714).
+/* Clean-room forced word-level subtitle alignment helpers (#3714, #4807).
    Inspired by m-bain/whisperX (BSD-2-Clause) + SYSTRAN/faster-whisper (MIT) — documents calling an
    external CLI when installed; does NOT vendor whisperX or faster-whisper.
+   Default path (#4807 / Gemini HF advice): prefer faster-whisper with model large-v3-turbo,
+   compute_type int8, and Silero VAD (vad_filter) — one ~1.6 GB artifact for en/es/pt/de/fr/it.
+   whisperX + per-lang wav2vec2 align models stay optional (karaoke / frame-accurate only).
    Pure helpers merge word timings into WebVTT / SRT (six-language ready: en, es, pt, de, fr, it).
    Usage:
      node scripts/whisperx-align.js --help
      node scripts/whisperx-align.js merge --words words.json --format vtt [--lang en] [--out out.vtt]
-     node scripts/whisperx-align.js align <audio> [--lang en] [--cli whisperx|faster-whisper] [--dry-run]
+     node scripts/whisperx-align.js align <audio> [--lang en] [--cli faster-whisper|whisperx] [--dry-run]
    Programmatic: const { mergeWordTimings, cuesToVtt, cuesToSrt } = require('./whisperx-align'); */
 
 const fs = require('fs');
@@ -16,6 +19,12 @@ const { spawnSync } = require('child_process');
 
 /** Social / tips-studio language codes (six-language rotation). */
 const SUPPORTED_LANGS = Object.freeze(['en', 'es', 'pt', 'de', 'fr', 'it']);
+
+/** Default ASR model for external faster-whisper / whisperX CLIs (#4807). */
+const DEFAULT_MODEL = 'large-v3-turbo';
+
+/** Prefer INT8 on CPU CI / Mac without GPU (#4807). */
+const DEFAULT_COMPUTE_TYPE = 'int8';
 
 /** Default cue packing for burn-in / karaoke-style word merge. */
 const DEFAULT_CHUNK = Object.freeze({
@@ -70,8 +79,7 @@ function formatTimestampSrt(seconds) {
  */
 function normalizeWord(entry) {
 	if (!entry || typeof entry !== 'object') fail('WORDS', 'word entry must be an object');
-	const text = String(entry.word != null ? entry.word : entry.text != null ? entry.text : '')
-		.trim();
+	const text = String(entry.word != null ? entry.word : entry.text != null ? entry.text : '').trim();
 	if (!text) fail('WORDS', 'word entry missing word/text');
 	const start = Number(entry.start);
 	const end = Number(entry.end);
@@ -113,20 +121,19 @@ function wordsToCues(words, options = {}) {
 		if (!buf.length) return;
 		const start = buf[0].start;
 		const end = buf[buf.length - 1].end;
-		const text = buf.map((w) => w.word).join(' ').replace(/\s+/g, ' ').trim();
+		const text = buf
+			.map((w) => w.word)
+			.join(' ')
+			.replace(/\s+/g, ' ')
+			.trim();
 		cues.push({ start, end, text, words: buf.slice() });
 		buf = [];
 	}
 
 	for (const w of list) {
-		const nextText = buf.length
-			? buf.map((x) => x.word).join(' ') + ' ' + w.word
-			: w.word;
+		const nextText = buf.length ? buf.map((x) => x.word).join(' ') + ' ' + w.word : w.word;
 		const span = buf.length ? w.end - buf[0].start : w.end - w.start;
-		const wouldOverflow =
-			buf.length >= maxWords ||
-			nextText.length > maxChars ||
-			span > maxDuration;
+		const wouldOverflow = buf.length >= maxWords || nextText.length > maxChars || span > maxDuration;
 		if (buf.length && wouldOverflow) flush();
 		buf.push(w);
 		if (/[.!?…]$/.test(w.word) || /[.!?…]["')\]]*$/.test(w.word)) flush();
@@ -152,13 +159,7 @@ function cuesToVtt(cues, options = {}) {
 function cuesToSrt(cues) {
 	const blocks = cues.map((cue, i) => {
 		return (
-			String(i + 1) +
-			'\n' +
-			formatTimestampSrt(cue.start) +
-			' --> ' +
-			formatTimestampSrt(cue.end) +
-			'\n' +
-			cue.text
+			String(i + 1) + '\n' + formatTimestampSrt(cue.start) + ' --> ' + formatTimestampSrt(cue.end) + '\n' + cue.text
 		);
 	});
 	return blocks.join('\n\n') + (blocks.length ? '\n' : '');
@@ -170,7 +171,10 @@ function cuesToSrt(cues) {
  */
 function mergeWordTimings(input, options = {}) {
 	const lang = normalizeLang(options.lang || (input && input.language) || (input && input.lang) || 'en');
-	const words = Array.isArray(input) || (input && (input.words || input.segments)) ? extractWords(input) : extractWords({ words: input });
+	const words =
+		Array.isArray(input) || (input && (input.words || input.segments))
+			? extractWords(input)
+			: extractWords({ words: input });
 	const cues = wordsToCues(words, options);
 	const vtt = cuesToVtt(cues, { lang });
 	const srt = cuesToSrt(cues);
@@ -192,43 +196,66 @@ function runSpawn(bin, args, spawn = spawnSync) {
 }
 
 /**
- * Resolve an external align CLI. Prefer whisperx, then faster-whisper.
+ * Resolve an external align CLI. Prefer faster-whisper, then whisperx (#4807).
+ * Pass opts.cli = 'whisperx' to force karaoke/wav2vec2 path when both are installed.
  * Returns null when neither is installed (CI-safe; unit tests never need the binary).
  */
 function resolveAlignCli(opts = {}) {
 	if (opts.cliPath) return { name: opts.cliName || 'custom', path: opts.cliPath };
 	const spawn = opts.spawnSync || spawnSync;
 	const which = process.platform === 'win32' ? 'where' : 'which';
-	const prefer = opts.cli === 'faster-whisper' ? ['faster-whisper', 'whisperx'] : ['whisperx', 'faster-whisper'];
+	const prefer = opts.cli === 'whisperx' ? ['whisperx', 'faster-whisper'] : ['faster-whisper', 'whisperx'];
 	for (const name of prefer) {
 		const done = runSpawn(which, [name], spawn);
 		if (done.status !== 0) continue;
-		const line = done.stdout
-			.trim()
-			.split(/\r?\n/)
-			.find(Boolean);
+		const line = done.stdout.trim().split(/\r?\n/).find(Boolean);
 		if (line) return { name, path: line };
 	}
 	return null;
 }
 
-/** Documented whisperX CLI shape (external install). Not executed in unit tests. */
+function resolveModel(options = {}) {
+	return String(options.model != null ? options.model : DEFAULT_MODEL);
+}
+
+/** Documented whisperX CLI shape (external install). Optional karaoke path; not the default. */
 function buildWhisperXArgs(audio, options = {}) {
 	const lang = normalizeLang(options.lang || 'en');
 	const outDir = options.outputDir || '.';
 	const args = [audio, '--language', lang, '--output_dir', outDir, '--output_format', 'json'];
-	if (options.model) args.push('--model', String(options.model));
+	args.push('--model', resolveModel(options));
 	if (options.device) args.push('--device', String(options.device));
+	// Only pass align_model when explicitly requested — per-lang wav2vec2 caches bloat the HF hub.
 	if (options.alignModel) args.push('--align_model', String(options.alignModel));
 	return args;
 }
 
-/** Documented faster-whisper CLI shape (external install). */
+/**
+ * Documented faster-whisper CLI shape (external install).
+ * Defaults: large-v3-turbo, int8, Silero VAD on (#4807). Disable VAD with vadFilter: false.
+ */
 function buildFasterWhisperArgs(audio, options = {}) {
 	const lang = normalizeLang(options.lang || 'en');
 	const outDir = options.outputDir || '.';
-	const args = [audio, '--language', lang, '--output_dir', outDir, '--output_format', 'json', '--word_timestamps', 'true'];
-	if (options.model) args.push('--model', String(options.model));
+	const computeType = String(options.computeType != null ? options.computeType : DEFAULT_COMPUTE_TYPE);
+	const vadFilter = options.vadFilter === false ? 'false' : 'true';
+	const args = [
+		audio,
+		'--language',
+		lang,
+		'--output_dir',
+		outDir,
+		'--output_format',
+		'json',
+		'--word_timestamps',
+		'true',
+		'--model',
+		resolveModel(options),
+		'--compute_type',
+		computeType,
+		'--vad_filter',
+		vadFilter,
+	];
 	if (options.device) args.push('--device', String(options.device));
 	return args;
 }
@@ -298,6 +325,8 @@ function parseArgs(argv) {
 		outputDir: undefined,
 		model: undefined,
 		device: undefined,
+		computeType: undefined,
+		vadFilter: undefined,
 		dryRun: false,
 		help: false,
 	};
@@ -313,6 +342,9 @@ function parseArgs(argv) {
 		else if (a === '--output-dir') out.outputDir = args.shift();
 		else if (a === '--model') out.model = args.shift();
 		else if (a === '--device') out.device = args.shift();
+		else if (a === '--compute-type') out.computeType = args.shift();
+		else if (a === '--no-vad') out.vadFilter = false;
+		else if (a === '--vad') out.vadFilter = true;
 		else if (a === '--dry-run') out.dryRun = true;
 		else if (a === 'merge' || a === 'align') out.command = a;
 		else if (a.startsWith('-')) fail('USAGE', 'unknown flag: ' + a);
@@ -325,12 +357,18 @@ function helpText() {
 	return [
 		'Usage:',
 		'  node scripts/whisperx-align.js merge --words words.json [--format vtt|srt|both] [--lang en] [--out path]',
-		'  node scripts/whisperx-align.js align <audio> [--lang en] [--cli whisperx|faster-whisper] [--dry-run]',
+		'  node scripts/whisperx-align.js align <audio> [--lang en] [--cli faster-whisper|whisperx] [--dry-run]',
 		'',
-		'Clean-room word-timing → VTT/SRT merge (6-lang: en es pt de fr it).',
-		'Inspired by m-bain/whisperX (BSD-2-Clause); does NOT vendor whisperX.',
-		'align requires an external whisperx or faster-whisper CLI on PATH (optional for CI).',
+		'Clean-room word-timing → VTT/SRT merge (6-lang: en es pt de fr it). #3714 / #4807',
+		'Default align CLI: faster-whisper (model ' +
+			DEFAULT_MODEL +
+			', compute_type ' +
+			DEFAULT_COMPUTE_TYPE +
+			', Silero vad_filter on).',
+		'whisperX is optional for karaoke / wav2vec2 forced align only (pass --cli whisperx).',
+		'Does NOT vendor whisperX or faster-whisper; CLIs are optional for CI.',
 		'merge is pure Node and is what unit tests cover.',
+		'HF hub cache hygiene: node scripts/hf-cache.js scan|prune',
 	].join('\n');
 }
 
@@ -372,7 +410,13 @@ function main(argv) {
 		const audio = opts.positional[0];
 		if (!audio) fail('USAGE', 'align requires <audio>');
 		const result = align(audio, opts);
-		console.log(JSON.stringify(result.dryRun ? result : { ok: true, lang: result.lang, cues: result.cues.length, cli: result.cli }, null, 2));
+		console.log(
+			JSON.stringify(
+				result.dryRun ? result : { ok: true, lang: result.lang, cues: result.cues.length, cli: result.cli },
+				null,
+				2
+			)
+		);
 		return 0;
 	} catch (err) {
 		console.error(err.message || err);
@@ -388,6 +432,8 @@ if (require.main === module) {
 
 module.exports = {
 	SUPPORTED_LANGS,
+	DEFAULT_MODEL,
+	DEFAULT_COMPUTE_TYPE,
 	DEFAULT_CHUNK,
 	normalizeLang,
 	formatTimestampVtt,
@@ -399,6 +445,7 @@ module.exports = {
 	cuesToSrt,
 	mergeWordTimings,
 	resolveAlignCli,
+	resolveModel,
 	buildWhisperXArgs,
 	buildFasterWhisperArgs,
 	align,

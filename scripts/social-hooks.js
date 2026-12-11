@@ -30,6 +30,14 @@ const HOOKS = {
     "We ran the public checks. Here is what stood out.",
     "A live URL review, cut to the findings that matter.",
     "Same six scores, plain language on what to fix first."
+  ],
+  // Blow push #4862 — free first full report (campaign TRY), not forever-free.
+  free: [
+    "For once, the first full URL Review report is free.",
+    "Soft preview free. First full report free on this push.",
+    "Download, export, print — first full report on us, once.",
+    "Frost off: first full lab report unlocked for this push.",
+    "One URL. One free full report. This push only."
   ]
 };
 
