@@ -1,102 +1,42 @@
 {
  "version": 1,
- "built": "2026-12-11T06:41:18.983Z",
+ "built": "2026-12-11T09:21:25.132Z",
  "sources": {
   "moz": 10,
   "w3c": 25,
-  "w3c-wai": 10,
   "search-engine-journal": 20,
   "ahrefs": 10,
+  "w3c-wai": 10,
   "google-search-central": 10,
-  "deque": 10,
   "ipullrank": 5,
   "whatwg": 10,
   "a11y-project": 30,
-  "simo-ahava": 30,
-  "chrome-developers": 10,
+  "deque": 10,
   "web-dev": 10,
-  "debugbear": 20,
   "tpgi": 12,
+  "simo-ahava": 30,
   "martin-fowler": 30,
   "cypress": 15,
+  "debugbear": 20,
+  "chrome-developers": 10,
   "devto": 40,
-  "perfplanet": 10,
-  "hn": 50,
   "playwright-releases": 10,
+  "perfplanet": 10,
   "t3n-digital": 10,
+  "hn": 47,
   "github": 36,
-  "ted-eu": 0,
   "austender": "failed: www.tenders.gov.au answered 403",
-  "webaim": 10,
   "cisa-kev": 30,
+  "webaim": 10,
+  "ted-eu": "failed: ted.europa.eu answered 404",
   "uk-contracts-finder": "failed: www.contractsfinder.service.gov.uk answered 404",
+  "heise-developer": 20,
   "compras-colombia": "failed: www.colombiacompra.gov.co answered 404",
   "coliss": 0,
-  "heise-developer": 20,
   "github-advisories": 30,
   "habr-webdev": 0
  },
  "proposals": [
-  {
-   "id": "302967c3bc3b",
-   "title": "Microsoft Security Advisory CVE-2026-133284 - .NET Security Feature Bypass Vulnerability",
-   "url": "https://github.com/advisories/GHSA-qq45-j3hf-6c4j",
-   "source": "GitHub Advisories",
-   "author": "GitHub Advisory",
-   "date": "2026-12-11",
-   "topic": "Security",
-   "lang": "en",
-   "summary": "## Executive summary Microsoft is releasing this security advisory to provide information about a vulnerability in .NET. This advisory provides guidance on updating affected applications and components. Improper OCSP response validation on Linux can allow TLS certificate authentication to be bypassed. ## Announcement Announcement for this issue can be found at…",
-   "image": "https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png",
-   "why": "Security keywords in the title",
-   "weight": 1.05,
-   "relevance": 6,
-   "trend": 0,
-   "firstSeen": "2026-12-11",
-   "discoveryOnly": false,
-   "credit": "GitHub Advisory Database (CC BY 4.0)",
-   "score": 7.15
-  },
-  {
-   "id": "500c946c8034",
-   "title": "Microsoft Security Advisory CVE-2026-133301 - .NET Security Feature Bypass Vulnerability",
-   "url": "https://github.com/advisories/GHSA-jwwr-vjj5-fwh3",
-   "source": "GitHub Advisories",
-   "author": "GitHub Advisory",
-   "date": "2026-12-11",
-   "topic": "Security",
-   "lang": "en",
-   "summary": "## Executive summary Microsoft is releasing this security advisory to provide information about a vulnerability in .NET. This advisory provides guidance on updating affected applications and components. Incorrect TLS channel-binding calculation on Linux can weaken authentication protections. ## Announcement Announcement for this issue can be found at…",
-   "image": "https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png",
-   "why": "Security keywords in the title",
-   "weight": 1.05,
-   "relevance": 6,
-   "trend": 0,
-   "firstSeen": "2026-12-11",
-   "discoveryOnly": false,
-   "credit": "GitHub Advisory Database (CC BY 4.0)",
-   "score": 7.15
-  },
-  {
-   "id": "8048484e1384",
-   "title": "Microsoft Security Advisory CVE-2026-133290 - ASP.NET Core Elevation of Privilege Vulnerability",
-   "url": "https://github.com/advisories/GHSA-h75v-rcgg-854x",
-   "source": "GitHub Advisories",
-   "author": "GitHub Advisory",
-   "date": "2026-12-11",
-   "topic": "Security",
-   "lang": "en",
-   "summary": "## Executive summary Microsoft is releasing this security advisory to provide information about a vulnerability in ASP.NET Core. This advisory provides guidance on updating affected applications and components. On Linux, Negotiate authentication can fail to bind LDAP security identifiers to the authenticated Kerberos principal, allowing an authenticated attacker to elevate privileges. ##…",
-   "image": "https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png",
-   "why": "Security keywords in the title",
-   "weight": 1.05,
-   "relevance": 6,
-   "trend": 0,
-   "firstSeen": "2026-12-11",
-   "discoveryOnly": false,
-   "credit": "GitHub Advisory Database (CC BY 4.0)",
-   "score": 7.15
-  },
   {
    "id": "e8d380e700ec",
    "title": "Microsoft Security Advisory CVE-2026-136570 - .NET Denial of Service Vulnerability",
@@ -115,7 +55,67 @@
    "firstSeen": "2026-12-11",
    "discoveryOnly": false,
    "credit": "GitHub Advisory Database (CC BY 4.0)",
-   "score": 7.15
+   "score": 7.07
+  },
+  {
+   "id": "03988f3def9d",
+   "title": "Microsoft Security Advisory CVE-2026-133291 - ASP.NET Core Denial of Service Vulnerability",
+   "url": "https://github.com/advisories/GHSA-cxwx-m655-xx65",
+   "source": "GitHub Advisories",
+   "author": "GitHub Advisory",
+   "date": "2026-12-10",
+   "topic": "Security",
+   "lang": "en",
+   "summary": "## Executive summary Microsoft is releasing this security advisory to provide information about a vulnerability in ASP.NET Core. This advisory provides guidance on updating affected applications and components. MVC XML formatter registration can mishandle validation of System.Xml.Linq.XObject and System.Xml.XmlNode graphs, allowing crafted requests to consume excessive resources. ## Announcement…",
+   "image": "https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png",
+   "why": "Security keywords in the title",
+   "weight": 1.05,
+   "relevance": 6,
+   "trend": 0,
+   "firstSeen": "2026-12-11",
+   "discoveryOnly": false,
+   "credit": "GitHub Advisory Database (CC BY 4.0)",
+   "score": 6.4
+  },
+  {
+   "id": "4623f75aee88",
+   "title": "Microsoft Security Advisory CVE-2026-133289 - ASP.NET Core Denial of Service Vulnerability",
+   "url": "https://github.com/advisories/GHSA-fq9x-gv3c-8fxr",
+   "source": "GitHub Advisories",
+   "author": "GitHub Advisory",
+   "date": "2026-12-10",
+   "topic": "Security",
+   "lang": "en",
+   "summary": "## Executive summary Microsoft is releasing this security advisory to provide information about a vulnerability in ASP.NET Core. This advisory provides guidance on updating affected applications and components. Costly Unicode normalization in ASP.NET Core Identity can be triggered with crafted input to consume excessive CPU and cause a denial of service. ## Announcement Announcement for this…",
+   "image": "https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png",
+   "why": "Security keywords in the title",
+   "weight": 1.05,
+   "relevance": 6,
+   "trend": 0,
+   "firstSeen": "2026-12-11",
+   "discoveryOnly": false,
+   "credit": "GitHub Advisory Database (CC BY 4.0)",
+   "score": 6.4
+  },
+  {
+   "id": "e14fcb26061a",
+   "title": "Microsoft Security Advisory CVE-2026-133296 - ASP.NET Core Denial of Service Vulnerability",
+   "url": "https://github.com/advisories/GHSA-c5hg-8685-jpp7",
+   "source": "GitHub Advisories",
+   "author": "GitHub Advisory",
+   "date": "2026-12-10",
+   "topic": "Security",
+   "lang": "en",
+   "summary": "## Executive summary Microsoft is releasing this security advisory to provide information about a vulnerability in ASP.NET Core. This advisory provides guidance on updating affected applications and components. Kestrel request-body minimum data rate enforcement for HTTP/2 and HTTP/3 can be evaded by slow streams on a connection, allowing a denial of service. ## Announcement Announcement for this…",
+   "image": "https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png",
+   "why": "Security keywords in the title",
+   "weight": 1.05,
+   "relevance": 6,
+   "trend": 0,
+   "firstSeen": "2026-12-11",
+   "discoveryOnly": false,
+   "credit": "GitHub Advisory Database (CC BY 4.0)",
+   "score": 6.4
   },
   {
    "id": "cc372ff6dedf",
@@ -134,7 +134,7 @@
    "trend": 0,
    "firstSeen": "2026-12-11",
    "discoveryOnly": false,
-   "score": 5.84
+   "score": 5.77
   },
   {
    "id": "e08deaa70790",
@@ -153,7 +153,7 @@
    "trend": 0,
    "firstSeen": "2026-12-11",
    "discoveryOnly": false,
-   "score": 5.07
+   "score": 5.01
   },
   {
    "id": "350310c5987b",
@@ -172,7 +172,7 @@
    "trend": 0,
    "firstSeen": "2026-12-11",
    "discoveryOnly": false,
-   "score": 3.67
+   "score": 3.63
   },
   {
    "id": "0e44a2479ee9",
@@ -191,7 +191,26 @@
    "trend": 0,
    "firstSeen": "2026-12-11",
    "discoveryOnly": false,
-   "score": 3.52
+   "score": 3.49
+  },
+  {
+   "id": "4e855fed79e3",
+   "title": "I traced an agent that fixes accessibility bugs, and Sentry showed me where it wasted its time",
+   "url": "https://dev.to/choiwjun/i-traced-an-agent-that-fixes-accessibility-bugs-and-sentry-showed-me-where-it-wasted-its-time-3oad",
+   "source": "DEV",
+   "author": "choiwjun",
+   "date": "2026-12-11",
+   "topic": "Accessibility",
+   "lang": "en",
+   "summary": "This is a submission for the Sentry Agent Tracing Challenge What I Built A11y Fixer is a...",
+   "image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Flteafhomduekd4274q0x.png",
+   "why": "Accessibility keywords in the title",
+   "weight": 0.8,
+   "relevance": 3,
+   "trend": 0,
+   "firstSeen": "2026-12-11",
+   "discoveryOnly": false,
+   "score": 3.08
   },
   {
    "id": "16974d45645a",
@@ -210,7 +229,7 @@
    "trend": 0,
    "firstSeen": "2026-12-11",
    "discoveryOnly": false,
-   "score": 2.91
+   "score": 2.88
   },
   {
    "id": "027ce5eb2db1",
@@ -229,7 +248,7 @@
    "trend": 0,
    "firstSeen": "2026-12-11",
    "discoveryOnly": false,
-   "score": 2.63
+   "score": 2.6
   },
   {
    "id": "533c5bcc5784",
@@ -248,7 +267,7 @@
    "trend": 0,
    "firstSeen": "2026-12-11",
    "discoveryOnly": false,
-   "score": 2.38
+   "score": 2.35
   },
   {
    "id": "132266a7f945",
@@ -267,7 +286,7 @@
    "trend": 0.05,
    "firstSeen": "2026-12-11",
    "discoveryOnly": false,
-   "score": 1.98
+   "score": 1.96
   },
   {
    "id": "b9741334fa26",
@@ -286,7 +305,7 @@
    "trend": 0.05,
    "firstSeen": "2026-12-11",
    "discoveryOnly": false,
-   "score": 1.98
+   "score": 1.96
   },
   {
    "id": "f6de6a21cfb0",
@@ -305,7 +324,7 @@
    "trend": 0,
    "firstSeen": "2026-12-11",
    "discoveryOnly": false,
-   "score": 1.75
+   "score": 1.73
   },
   {
    "id": "f843add30197",
@@ -324,24 +343,43 @@
    "trend": 0,
    "firstSeen": "2026-12-11",
    "discoveryOnly": false,
-   "score": 1.44
+   "score": 1.42
+  },
+  {
+   "id": "40df92306c2f",
+   "title": "We Audited 38 Live Shopify Stores for WCAG 2.2 & EU EAA Compliance — 94% of Overlay-Widget Stores Still Failed Source-Code Checks",
+   "url": "https://scan.a11ypatch.com/study",
+   "source": "DEV",
+   "author": "Cyrus Wu",
+   "date": "2026-12-04",
+   "topic": "Accessibility",
+   "lang": "en",
+   "summary": "Over the last couple of days, while waiting for my Shopify app (A11yPatch) to finish App Store...",
+   "image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F9y8cv4mlbm21x43qa9zc.png",
+   "why": "Accessibility keywords in the title",
+   "weight": 0.8,
+   "relevance": 2,
+   "trend": 0,
+   "firstSeen": "2026-12-11",
+   "discoveryOnly": false,
+   "score": 1.15
   }
  ],
  "learn": {
   "scout": "field-sweep",
   "runs": 1,
-  "at": "2026-12-11T06:41:18.979Z",
+  "at": "2026-12-11T09:21:25.130Z",
   "private": true,
   "cadenceMs": 259200000,
   "lessons": [
-   "15 field proposals ranked for the Social hub."
+   "17 field proposals ranked for the Social hub."
   ],
   "openQuestions": [
    {
-    "at": "2026-12-11T06:41:18.979Z",
+    "at": "2026-12-11T09:21:25.130Z",
     "scout": "field-sweep",
     "id": "field:approve",
-    "text": "Approve any of the 15 field-sweep proposals, dismiss them, or expand scripts/field-sweep/sources.js?",
+    "text": "Approve any of the 17 field-sweep proposals, dismiss them, or expand scripts/field-sweep/sources.js?",
     "why": "Social hub proposals",
     "options": [
      {
@@ -367,8 +405,8 @@
   "odds": [
    {
     "id": "hub-approve",
-    "p": 0.55,
-    "claim": "some of 15 proposals may clear the Social hub gate"
+    "p": 0.5900000000000001,
+    "claim": "some of 17 proposals may clear the Social hub gate"
    }
   ],
   "exceptions": [
@@ -380,8 +418,8 @@
   "knowledge": [
    {
     "key": "field:last",
-    "text": "15 proposals from 33 sources (0 failed)",
-    "at": "2026-12-11T06:41:18.979Z"
+    "text": "17 proposals from 33 sources (0 failed)",
+    "at": "2026-12-11T09:21:25.130Z"
    }
   ],
   "asked": [],
