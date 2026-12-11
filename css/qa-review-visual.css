@@ -32,37 +32,67 @@
 }
 
 .stage .lede {
-	max-width: 36rem;
+	max-width: 40rem;
 	font-size: 15px;
 	line-height: 1.45;
 	color: color-mix(in srgb, var(--muted) 88%, #fff);
 }
 
-/* Desktop: Run toolbox sits right of We find it / brand copy (#5043). */
+/* Desktop: brand stack (headline → lede → Run); 3D hero keeps the right (#5157). */
 .stage-copy {
 	width: 100%;
 	max-width: min(1180px, 100%);
-	display: grid;
-	grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
-	gap: 18px 44px;
-	align-items: center;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 18px;
+	box-sizing: border-box;
 }
-.stage-brand { min-width: 0; max-width: 36rem; }
-.stage-run {
+.stage-brand {
 	min-width: 0;
+	width: min(100%, 40rem);
+	max-width: 40rem;
+	/* Headline high; lede directly BELOW it (#5157). */
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-start;
+	pointer-events: none;
+}
+.stage-brand .eyebrow,
+.stage-brand #studio-title,
+.stage-brand .lede,
+.stage-brand .entry-phrase-dots {
+	pointer-events: auto;
+}
+.stage-brand .eyebrow { margin-top: 0; margin-bottom: 0; }
+.stage-brand #studio-title { margin-top: 8px; margin-bottom: 0; }
+.stage-brand .entry-phrase-dots { margin-top: 10px; }
+.stage-brand .lede {
+	/* Directly under the headline / phrase dots — same width as Run (#5157). */
+	margin-top: 14px;
+	padding-top: 0;
+	max-width: 40rem;
+}
+.stage-run {
+	/* Match brand/lede width so the left column reads as one stack (#5157). */
+	min-width: 0;
+	width: min(100%, 40rem);
+	max-width: 40rem;
+	margin-top: 4px;
 	display: grid;
 	gap: 10px;
-	align-content: center;
+	align-content: start;
 	position: relative;
 	z-index: 3;
 	padding: 14px 16px 16px;
 	border-radius: 18px;
-	background: rgba(7, 17, 22, .92);
-	-webkit-backdrop-filter: blur(14px) saturate(1.15);
-	backdrop-filter: blur(14px) saturate(1.15);
+	background: rgba(7, 17, 22, .97);
+	-webkit-backdrop-filter: blur(18px) saturate(1.2);
+	backdrop-filter: blur(18px) saturate(1.2);
 	box-shadow:
 		0 0 0 1px color-mix(in srgb, var(--cyan) 14%, transparent),
-		0 18px 48px rgba(0, 0, 0, .55);
+		0 18px 48px rgba(0, 0, 0, .65),
+		inset 0 0 40px rgba(7, 17, 22, .45);
 }
 .stage-run .stage-start { margin-top: 0; max-width: none; }
 .stage-run .facts { margin-top: 6px; opacity: 1; }
@@ -75,6 +105,20 @@
 	text-shadow: 0 1px 2px rgba(0, 0, 0, .85), 0 0 16px rgba(7, 17, 22, .9);
 }
 .stage-run .stage-links { margin-top: 4px; opacity: 1; }
+
+/* Park the 3D hero in the open right field beside the brand→lede→Run stack (#5157). */
+@media (min-width: 901px) {
+	.stage > .stage-hero {
+		/* Beat the page `inset: 0` rule so the canvas parks clear of Run (#5157). */
+		inset: 0 0 0 50%;
+		width: auto;
+		left: 50%;
+		right: 0;
+	}
+	.stage > .stage-hero canvas {
+		object-fit: cover;
+	}
+}
 @media (max-width: 900px) {
 	.stage-copy {
 		display: flex;
@@ -83,7 +127,19 @@
 		max-width: 640px;
 		gap: 0;
 	}
-	.stage-brand { max-width: none; }
+	.stage-brand {
+		max-width: none;
+		min-height: 0;
+	}
+	.stage-brand .lede {
+		margin-top: 12px;
+		padding-top: 0;
+	}
+	.stage-run {
+		width: 100%;
+		max-width: none;
+		margin-top: 12px;
+	}
 	.stage-run .stage-start { margin-top: 18px; }
 }
 

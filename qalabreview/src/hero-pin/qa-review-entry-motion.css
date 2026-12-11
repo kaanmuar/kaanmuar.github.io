@@ -1,0 +1,118 @@
+/* Entry soft-gate phrase fade (#4442 / #5157). 3D = Three.js hero (Gemini A + feature tabs). */
+
+.stage.entry-motion .stage-copy .eyebrow,
+.stage.entry-motion .stage-copy .lede-slot {
+	transition: opacity 0.7s ease;
+}
+
+.stage.entry-motion .stage-copy .eyebrow.entry-fade,
+.stage.entry-motion .stage-copy .lede-slot.entry-fade {
+	opacity: 0;
+}
+
+/* Fixed 2-line lede; expand overlays so Run never jumps (#5157). */
+.lede-slot {
+	--lede-lh: 1.45;
+	--lede-fs: 15px;
+	position: relative;
+	width: 100%;
+	max-width: 40rem;
+	height: calc(var(--lede-fs) * var(--lede-lh) * 2 + 1.35rem);
+	margin-top: 14px;
+	z-index: 4;
+}
+.lede-surface {
+	position: relative;
+	border-radius: 10px;
+	transition: background-color 160ms ease, box-shadow 160ms ease, padding 160ms ease;
+}
+.lede-text {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	line-clamp: 2;
+	overflow: hidden;
+	margin: 0;
+	max-width: none;
+	font-size: var(--lede-fs);
+	line-height: var(--lede-lh);
+	color: color-mix(in srgb, var(--muted) 88%, #fff);
+}
+.lede-toggle {
+	display: none;
+	margin-top: 4px;
+	padding: 0;
+	border: 0;
+	background: none;
+	font: inherit;
+	font-size: 0.8125rem;
+	font-weight: 600;
+	color: var(--cyan, #7ef6fb);
+	cursor: pointer;
+	text-shadow: 0 1px 2px rgba(0, 0, 0, .75);
+}
+.lede-slot.has-overflow .lede-toggle {
+	display: inline-flex;
+	align-items: center;
+}
+.lede-slot.is-expanded .lede-surface {
+	position: absolute;
+	top: -6px;
+	left: -10px;
+	right: -10px;
+	padding: 10px 12px 12px;
+	background: rgba(7, 17, 22, .97);
+	border: 1px solid color-mix(in srgb, var(--cyan) 18%, transparent);
+	box-shadow: 0 16px 40px rgba(0, 0, 0, .55);
+	-webkit-backdrop-filter: blur(14px) saturate(1.15);
+	backdrop-filter: blur(14px) saturate(1.15);
+}
+.lede-slot.is-expanded .lede-text {
+	-webkit-line-clamp: unset;
+	line-clamp: unset;
+	overflow: visible;
+}
+.stage-brand .lede-slot {
+	pointer-events: auto;
+}
+
+.stage.entry-motion #studio-title.entry-phrase {
+	transition: opacity 0.9s ease;
+}
+
+.stage.entry-motion #studio-title.entry-phrase.is-out {
+	opacity: 0;
+}
+
+.stage.entry-motion #studio-title.entry-phrase.is-in {
+	opacity: 1;
+}
+
+.entry-phrase-dots {
+	display: flex;
+	gap: 6px;
+	margin: 10px 0 0;
+}
+
+.entry-phrase-dots button {
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	border: 0;
+	padding: 0;
+	background: rgba(126, 214, 224, 0.28);
+	cursor: pointer;
+}
+
+.entry-phrase-dots button.on {
+	background: var(--cyan, #7ef6fb);
+	box-shadow: 0 0 10px rgba(126, 246, 251, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.stage.entry-motion #studio-title.entry-phrase,
+	.stage.entry-motion .stage-copy .eyebrow,
+	.stage.entry-motion .stage-copy .lede-slot {
+		transition: none !important;
+	}
+}
