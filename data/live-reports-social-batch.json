@@ -1,0 +1,410 @@
+{
+ "batch": "auto-2026-12-11",
+ "at": "2026-12-11T04:43:36.746Z",
+ "posts": [
+  {
+   "id": "u-kinderpluszahnarzt-berlin",
+   "host": "kinderpluszahnarzt.berlin",
+   "title": [
+    "Scored {overall} of 100.",
+    "*The gap: meta descriptions.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 17 pages have no meta description.",
+   "action": "Write a description of about 150 characters for each key page, so you choose the snippet, not the crawler.",
+   "tags": [
+    "SEO",
+    "MetaDescription",
+    "SERP"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-11T00:22:52.557Z",
+   "pages": 20,
+   "overall": 77,
+   "areas": {
+    "SEO": 59,
+    "GEO": 80,
+    "Analytics": 97,
+    "Security": 69,
+    "Accessibility": 78,
+    "Performance": 85
+   },
+   "fixLines": [
+    "// CT-01: The meta description on…",
+    "await page.goto(BASE + \"/kinderpluszahnarzt/kinderzahnarzt/vorbereitung\");",
+    "const metas = page.locator('meta[name=\"description\"]');",
+    "expect(description.length).toBeGreaterThanOrEqual(50);",
+    "expect(description.length).toBeLessThanOrEqual(160);"
+   ],
+   "caseId": "CT-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-kineactiv-cl",
+   "host": "kineactiv.cl",
+   "title": [
+    "kineactiv.cl: {overall}.",
+    "*The gap: HSTS.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.",
+   "action": "Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.",
+   "tags": [
+    "WebSecurity",
+    "HSTS",
+    "HTTPS"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-11T00:23:31.790Z",
+   "pages": 8,
+   "overall": 41,
+   "areas": {
+    "SEO": 61,
+    "GEO": 77,
+    "Analytics": 59,
+    "Security": 0,
+    "Accessibility": 23,
+    "Performance": 39
+   },
+   "fixLines": [
+    "// SEC-02: kineactiv.cl sets HSTS",
+    "expect(headers[\"strict-transport-security\"]).toBeTruthy();"
+   ],
+   "caseId": "SEC-02",
+   "status": "pending"
+  },
+  {
+   "id": "u-kineprospa-cl",
+   "host": "kineprospa.cl",
+   "title": [
+    "kineprospa.cl: {overall}.",
+    "*The gap: framing.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But other sites can frame the page.",
+   "action": "Send frame-ancestors 'self' in the CSP, or X-Frame-Options: SAMEORIGIN, so other sites cannot frame your pages.",
+   "tags": [
+    "WebSecurity",
+    "Clickjacking",
+    "HTTPHeaders"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-11T00:23:51.272Z",
+   "pages": 20,
+   "overall": 54,
+   "areas": {
+    "SEO": 45,
+    "GEO": 77,
+    "Analytics": 97,
+    "Security": 31,
+    "Accessibility": 0,
+    "Performance": 85
+   },
+   "fixLines": [
+    "// SEC-04: kineprospa.cl sets nosniff and a frame…",
+    "expect([headers[\"x-content-type-options\"]].join(\" \")).toMatch(/nosniff/i);",
+    "expect([headers[\"x-frame-options\"], headers[\"content-security-policy\"]].join(\" \")).toMat"
+   ],
+   "caseId": "SEC-04",
+   "status": "pending"
+  },
+  {
+   "id": "u-kingedwardvii-co-uk",
+   "host": "kingedwardvii.co.uk",
+   "title": [
+    "kingedwardvii.co.uk: {overall}.",
+    "*The gap: measurement.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking starts before the visitor chooses.",
+   "action": "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads. Block third-party embeds until the visitor agrees.",
+   "tags": [
+    "Analytics",
+    "QA",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-11T00:24:23.241Z",
+   "pages": 20,
+   "overall": 69,
+   "areas": {
+    "SEO": 81,
+    "GEO": 88,
+    "Analytics": 2,
+    "Security": 85,
+    "Accessibility": 73,
+    "Performance": 69
+   },
+   "fixLines": [
+    "// AN-01: Analytics tags on…",
+    "// expect(…) — open the report for the full Playwright sample"
+   ],
+   "caseId": "AN-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-kings-edu-au",
+   "host": "kings.edu.au",
+   "title": [
+    "kings.edu.au: {overall}.",
+    "*The gap: form labels.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 6 form controls have no label.",
+   "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
+   "tags": [
+    "Accessibility",
+    "Forms",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-11T00:25:27.656Z",
+   "pages": 20,
+   "overall": 42,
+   "areas": {
+    "SEO": 67,
+    "GEO": 77,
+    "Analytics": 70,
+    "Security": 24,
+    "Accessibility": 9,
+    "Performance": 16
+   },
+   "fixLines": [
+    "// FM-01: Fields on…",
+    "await page.goto(BASE + \"/sharing/news/\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "FM-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-kings-school-nz",
+   "host": "kings.school.nz",
+   "title": [
+    "kings.school.nz: {overall}.",
+    "*The gap: AI crawler access.*"
+   ],
+   "body": "Every page has a title, and model-training crawlers are blocked by choice. But 1 AI answer or search crawler is blocked.",
+   "action": "Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training crawlers.",
+   "tags": [
+    "GEO",
+    "AISearch",
+    "RobotsTxt"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-11T00:31:08.260Z",
+   "pages": 20,
+   "overall": 52,
+   "areas": {
+    "SEO": 84,
+    "GEO": 55,
+    "Analytics": 59,
+    "Security": 53,
+    "Accessibility": 30,
+    "Performance": 32
+   },
+   "fixLines": [
+    "// GEO-01: AI answer and search crawlers may read…",
+    "expect(await res.text()).not.toMatch(new RegExp(\"^user-agent:\\\\s*(?:OAI-SearchBot|ChatGP"
+   ],
+   "caseId": "GEO-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-kingsviewdentaltoronto-com",
+   "host": "kingsviewdentaltoronto.com",
+   "title": [
+    "Scored {overall} of 100.",
+    "*The gap: schema fields.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 20 structured data items miss a property Google expects.",
+   "action": "Fill the required properties of each JSON-LD type, then test it in the Rich Results Test.",
+   "tags": [
+    "StructuredData",
+    "SEO",
+    "GEO"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-11T00:32:29.234Z",
+   "pages": 20,
+   "overall": 58,
+   "areas": {
+    "SEO": 69,
+    "GEO": 88,
+    "Analytics": 70,
+    "Security": 23,
+    "Accessibility": 33,
+    "Performance": 77
+   },
+   "fixLines": [
+    "// CT-04: Structured data on…",
+    "await page.goto(BASE + \"/\");",
+    "expect(found).toBeGreaterThanOrEqual(1);"
+   ],
+   "caseId": "CT-04",
+   "status": "pending"
+  },
+  {
+   "id": "u-kingwestdental-ca",
+   "host": "kingwestdental.ca",
+   "title": [
+    "kingwestdental.ca: {overall}.",
+    "*The gap: HSTS.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.",
+   "action": "Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.",
+   "tags": [
+    "WebSecurity",
+    "HSTS",
+    "HTTPS"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-11T00:32:47.221Z",
+   "pages": 20,
+   "overall": 70,
+   "areas": {
+    "SEO": 85,
+    "GEO": 86,
+    "Analytics": 82,
+    "Security": 16,
+    "Accessibility": 82,
+    "Performance": 85
+   },
+   "fixLines": [
+    "// SEC-02: www.kingwestdental.ca sets HSTS",
+    "expect(headers[\"strict-transport-security\"]).toBeTruthy();"
+   ],
+   "caseId": "SEC-02",
+   "status": "pending"
+  },
+  {
+   "id": "u-kita-st-elisabeth-de",
+   "host": "kita-st-elisabeth.de",
+   "title": [
+    "kita-st-elisabeth.de: {overall}.",
+    "*The gap: the CSP.*"
+   ],
+   "body": "Every external link that was checked answered, and AI answer and search crawlers may read the start page. But no content security policy.",
+   "action": "Tighten the content security policy one directive at a time, starting from default-src 'self'.",
+   "tags": [
+    "WebSecurity",
+    "CSP",
+    "HTTPHeaders"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-11T00:33:06.396Z",
+   "pages": 20,
+   "overall": 64,
+   "areas": {
+    "SEO": 56,
+    "GEO": 85,
+    "Analytics": 97,
+    "Security": 61,
+    "Accessibility": 29,
+    "Performance": 65
+   },
+   "fixLines": [
+    "// SEC-03: kita-st-elisabeth.de sends a content…",
+    "expect(headers[\"content-security-policy\"]).toBeTruthy();"
+   ],
+   "caseId": "SEC-03",
+   "status": "pending"
+  },
+  {
+   "id": "u-kita-st-franziskus-de",
+   "host": "kita-st-franziskus.de",
+   "title": [
+    "kita-st-franziskus.de: {overall}.",
+    "*The gap: HSTS.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.",
+   "action": "Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.",
+   "tags": [
+    "WebSecurity",
+    "HSTS",
+    "HTTPS"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-11T00:33:33.217Z",
+   "pages": 4,
+   "overall": 49,
+   "areas": {
+    "SEO": 70,
+    "GEO": 77,
+    "Analytics": 100,
+    "Security": 0,
+    "Accessibility": 21,
+    "Performance": 46
+   },
+   "fixLines": [
+    "// SEC-02: kita-st-franziskus.de sets HSTS",
+    "expect(headers[\"strict-transport-security\"]).toBeTruthy();"
+   ],
+   "caseId": "SEC-02",
+   "status": "pending"
+  },
+  {
+   "id": "u-kiwi-no",
+   "host": "kiwi.no",
+   "title": [
+    "kiwi.no: {overall}.",
+    "*The gap: framing.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But other sites can frame the page.",
+   "action": "Send frame-ancestors 'self' in the CSP, or X-Frame-Options: SAMEORIGIN, so other sites cannot frame your pages.",
+   "tags": [
+    "WebSecurity",
+    "Clickjacking",
+    "HTTPHeaders"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-11T00:34:27.347Z",
+   "pages": 20,
+   "overall": 58,
+   "areas": {
+    "SEO": 59,
+    "GEO": 83,
+    "Analytics": 69,
+    "Security": 46,
+    "Accessibility": 37,
+    "Performance": 61
+   },
+   "fixLines": [
+    "// SEC-04: kiwi.no sets nosniff and a frame policy",
+    "expect([headers[\"x-content-type-options\"]].join(\" \")).toMatch(/nosniff/i);",
+    "expect([headers[\"x-frame-options\"], headers[\"content-security-policy\"]].join(\" \")).toMat"
+   ],
+   "caseId": "SEC-04",
+   "status": "pending"
+  },
+  {
+   "id": "u-kiwiblog-co-nz",
+   "host": "kiwiblog.co.nz",
+   "title": [
+    "kiwiblog.co.nz: {overall}.",
+    "*The gap: form labels.*"
+   ],
+   "body": "Every page has a title, and the start page reads well without JavaScript. But 7 form controls have no label.",
+   "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
+   "tags": [
+    "Accessibility",
+    "Forms",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-11T00:35:51.440Z",
+   "pages": 20,
+   "overall": 37,
+   "areas": {
+    "SEO": 70,
+    "GEO": 55,
+    "Analytics": 36,
+    "Security": 0,
+    "Accessibility": 44,
+    "Performance": 25
+   },
+   "fixLines": [
+    "// FM-01: Fields on www.kiwiblog.co.nz have labels",
+    "await page.goto(BASE + \"/\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "FM-01",
+   "status": "pending"
+  }
+ ]
+}

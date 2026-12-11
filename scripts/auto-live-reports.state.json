@@ -1,5 +1,5 @@
 {
- "since": "2026-12-11T00:20:53.078Z",
+ "since": "2026-12-11T01:30:54.195Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
@@ -760,14 +760,30 @@
   "kayburton.com.au": "2026-12-11",
   "kbr.com": "2026-12-11",
   "keka-sanitaer.ch": "2026-12-11",
-  "kellogg.northwestern.edu": "2026-12-11"
+  "kellogg.northwestern.edu": "2026-12-11",
+  "kinderpluszahnarzt.berlin": "2026-12-11",
+  "kineactiv.cl": "2026-12-11",
+  "kineprospa.cl": "2026-12-11",
+  "kingedwardvii.co.uk": "2026-12-11",
+  "kings.edu.au": "2026-12-11",
+  "kings.school.nz": "2026-12-11",
+  "kingsviewdentaltoronto.com": "2026-12-11",
+  "kingwestdental.ca": "2026-12-11",
+  "kita-st-elisabeth.de": "2026-12-11",
+  "kita-st-franziskus.de": "2026-12-11",
+  "kiwi.no": "2026-12-11",
+  "kiwiblog.co.nz": "2026-12-11"
  },
  "recent": [
-  "seo-sitemap-offhost",
-  "seo-title-missing",
-  "sec-libraries",
-  "a11y-alt",
-  "seo-noindex"
+  "a11y-labels",
+  "sec-frame",
+  "sec-hsts",
+  "sec-csp",
+  "sec-hsts"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2026-12-11",
+  "count": 12,
+  "at": "2026-12-11T04:43:36.828Z"
+ }
 }

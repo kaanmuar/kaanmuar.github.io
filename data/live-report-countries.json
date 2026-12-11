@@ -11821,6 +11821,19 @@
    ],
    "at": "2026-11-09"
   },
+  "kueski.com": {
+   "country": "MX",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry MX",
+    "address names MX",
+    "in the CrUX top sites of MX only",
+    "locale es-MX"
+   ],
+   "at": "2026-12-11"
+  },
   "kwekwepoly.ac.zw": {
    "country": "ZW",
    "scope": "country",

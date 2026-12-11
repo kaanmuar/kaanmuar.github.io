@@ -1220,6 +1220,11 @@
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/launch-2026-10/de/layers-portrait.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://carlosandmunoz.com/social/pick/70-of-u-s-adults-get-news-from-search-at-least-sometimes-pew.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/pew-news-search.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://carlosandmunoz.com/social/pick/ai-visibility-gaps-how-to-turn-a-backlog-into-shipped-fixes.html</loc>
     <lastmod>2026-12-10</lastmod>
     <image:image><image:loc>https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/writesonic-partner-stories-december-featured-1600x840-sej.png</image:loc></image:image>
@@ -1228,6 +1233,11 @@
     <loc>https://carlosandmunoz.com/social/pick/burnszilla-burns-gsc-the-ultimate-google-search-console-mcp-.html</loc>
     <lastmod>2026-12-10</lastmod>
     <image:image><image:loc>https://opengraph.githubassets.com/1/burnszilla/burns-gsc</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/catch-horizontal-overflow-with-playwright-when-screenshots-m.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fbm6memuimxdheg94iqdf.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/pick/cve-2026-0342-pan-os-palo-alto-pan-os-improper-verification-.html</loc>
@@ -1270,6 +1280,16 @@
     <image:image><image:loc>https://carlosandmunoz.com/assets/share/qa-review-social.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://carlosandmunoz.com/social/pick/dassamya860-netizen-coregold-usdt-vcc-google-search-ai-disco.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://opengraph.githubassets.com/1/dassamya860-netizen/coregold-usdt-vcc-google-search-ai-discovery-seo-growth-stack-billing-guide</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/everything-old-in-seo-is-new-again.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://ahrefs.com/blog/wp-content/uploads/2026/12/everything-old-in-seo-is-new-by-despina-gavoyannis-ai-search.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://carlosandmunoz.com/social/pick/first-public-working-draft-activitypub.html</loc>
     <lastmod>2026-12-10</lastmod>
     <image:image><image:loc>https://www.w3.org/assets/website-2021/images/w3c-opengraph-image.png</image:loc></image:image>
@@ -1288,6 +1308,11 @@
     <loc>https://carlosandmunoz.com/social/pick/google-published-new-research-on-blocking-geo-ai-seo-spam-vi.html</loc>
     <lastmod>2026-12-10</lastmod>
     <image:image><image:loc>https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/google-searchinject-966.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/google-year-in-search-2026-the-top-us-global-trending-search.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/google-year-in-search-video-speechless-still-sej.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/pick/how-to-generate-valid-us-addresses-for-playwright-cypress-fi.html</loc>
@@ -1360,6 +1385,11 @@
     <image:image><image:loc>https://heise.cloudimg.io/v7/_www-heise-de_/imgs/18/5/2/1/6/3/2/5/testing-community-aufbauen-2560x1440-efda548bbf10cc69.jpeg?height=300&amp;org_if_sml=1&amp;q=75</image:loc></image:image>
   </url>
   <url>
+    <loc>https://carlosandmunoz.com/social/pick/speed-in-not-enough.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://calendar.perfplanet.com/images/2026/edwin/speed-is-not-enough-ferrari.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://carlosandmunoz.com/social/pick/the-blur-event-that-never-fires-keyboard-navigation-in-a-vir.html</loc>
     <lastmod>2026-12-10</lastmod>
     <image:image><image:loc>https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Frv5tf2f118sosh7bu3dl.png</image:loc></image:image>
@@ -1370,14 +1400,29 @@
     <image:image><image:loc>https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F9kczi5nv2xfn0vlind8i.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://carlosandmunoz.com/social/pick/the-top-geo-tactics-from-2024-stopped-working-keyword-stuffi.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/keyword-stuffing-754.jpeg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://carlosandmunoz.com/social/pick/w3c-gs1-workshop-report-e-commerce-for-humans-and-ai-agents.html</loc>
     <lastmod>2026-12-10</lastmod>
     <image:image><image:loc>https://www.w3.org/assets/website-2021/images/w3c-opengraph-image.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://carlosandmunoz.com/social/pick/which-three-cypress-tests-would-you-keep-for-checkout.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fjv0fg78glbxvv5ak62i1.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://carlosandmunoz.com/social/pick/why-does-ai-recommend-different-brands-in-different-language.html</loc>
     <lastmod>2026-12-10</lastmod>
     <image:image><image:loc>https://cdn.searchenginejournal.com/wp-content/uploads/2026/11/ai-language.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/writing-a-fuzz-oracle-as-the-specification-not-a-copy-of-the.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F78rnndf0ufmskpf0zxj2.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/problem-seeds-2026-12/07-seed-09-fix-five.html</loc>

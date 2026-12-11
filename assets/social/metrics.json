@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-11T00:29:02.901Z",
+ "updatedAt": "2026-12-11T04:49:05.801Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -3132,6 +3132,10 @@
   "auto-2026-12-05/11-u-friomaxsrl-com": {
    "telegram": {
     "views": 1
+   },
+   "linkedin": {
+    "impressions": 1,
+    "comments": 1
    }
   },
   "auto-2026-12-05/12-u-friopanama-com": {
@@ -3492,6 +3496,19 @@
     "impressions": 1
    }
   },
+  "auto-2026-12-09/01-u-ilumel-com": {
+   "linkedin": {
+    "impressions": 1,
+    "comments": 1
+   }
+  },
+  "auto-2026-12-09/01-u-importwagen-ad": {
+   "linkedin": {
+    "impressions": 1,
+    "likes": 1,
+    "comments": 2
+   }
+  },
   "auto-2026-12-09/02-u-imactions-agency": {
    "x": {
     "impressions": 2
@@ -3530,6 +3547,12 @@
   "auto-2026-12-09/09-u-inexchange-com": {
    "telegram": {
     "views": 1
+   }
+  },
+  "auto-2026-12-10/03-u-istorela-cl": {
+   "linkedin": {
+    "impressions": 3,
+    "comments": 1
    }
   },
   "battle-vs-2026-11/01-vs-seo-scorecard": {
@@ -3574,6 +3597,10 @@
   "blow-push-free-first-2026-12/02-free-02-frost-off": {
    "telegram": {
     "views": 1
+   },
+   "linkedin": {
+    "impressions": 2,
+    "comments": 1
    }
   },
   "blow-push-free-first-2026-12/03-free-03-founder": {
@@ -4725,6 +4752,11 @@
     "views": 1
    }
   },
+  "live/2026-12-11": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "problem-seeds-2026-12/01-seed-01-traffic-flat": {
    "telegram": {
     "views": 1
@@ -5530,11 +5562,17 @@
   "runs-100/30-rijksmuseum": {
    "telegram": {
     "views": 1
+   },
+   "linkedin": {
+    "impressions": 2
    }
   },
   "runs-100/31-lonelyplanet": {
    "telegram": {
     "views": 1
+   },
+   "linkedin": {
+    "impressions": 1
    }
   },
   "runs-2026-10/01-govuk": {
@@ -6489,16 +6527,17 @@
  },
  "pages": {
   "Facebook Page": {
-   "asked": 402,
-   "answered": 402,
-   "insights": 402
+   "asked": 421,
+   "answered": 419,
+   "insights": 419,
+   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"AWHaUXr782xKn40SCiillqC\"}"
   }
  },
  "channels": {
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2026-12-11T00:29:02.901Z",
+   "at": "2026-12-11T04:49:05.801Z",
    "history": [
     {
      "date": "2026-11-05",

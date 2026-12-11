@@ -842,6 +842,20 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/09-u-inexchange-com.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
+      <title>70% Of U.S. Adults Get News From Search At Least Sometimes: Pew via @sejournal, @MattGSouthern</title>
+      <link>https://carlosandmunoz.com/social/pick/70-of-u-s-adults-get-news-from-search-at-least-sometimes-pew.html</link>
+      <guid isPermaLink="false">pick/70-of-u-s-adults-get-news-from-search-at-least-sometimes-pew</guid>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>SEO</category>
+      <description>Many Americans say they use search to follow up on news stories, and that links bring them news more often than AI summaries. The post 70% Of U.S. Adults Get News From Search At Least Sometimes: Pew appeared first on Search Engine Journal .
+
+Via Search Engine Journal, by Matt G. Southern, 2026-12-10.
+
+https://www.searchenginejournal.com/70-of-u-s-adults-get-news-from-search-at-least-sometimes-pew/601026/</description>
+      <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/pew-news-search.jpg" medium="image"/>
+    </item>
+    <item>
       <title>AI Visibility Gaps: How To Turn A Backlog Into Shipped Fixes</title>
       <link>https://carlosandmunoz.com/social/pick/ai-visibility-gaps-how-to-turn-a-backlog-into-shipped-fixes.html</link>
       <guid isPermaLink="false">pick/ai-visibility-gaps-how-to-turn-a-backlog-into-shipped-fixes</guid>
@@ -868,6 +882,20 @@ Via GitHub, by burnszilla, 2026-12-08.
 
 https://github.com/burnszilla/burns-gsc</description>
       <media:content url="https://opengraph.githubassets.com/1/burnszilla/burns-gsc" medium="image"/>
+    </item>
+    <item>
+      <title>Catch horizontal overflow with Playwright when screenshots match</title>
+      <link>https://carlosandmunoz.com/social/pick/catch-horizontal-overflow-with-playwright-when-screenshots-m.html</link>
+      <guid isPermaLink="false">pick/catch-horizontal-overflow-with-playwright-when-screenshots-m</guid>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Testing</category>
+      <description>I set a shipping banner to width: 510px on a page with a 390 px viewport. The before and after...
+
+Via DEV, by Kirill, 2026-12-09.
+
+https://marshlw-blog.hashnode.dev/my-screenshot-test-passed-the-page-scrolled-sideways</description>
+      <media:content url="https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fbm6memuimxdheg94iqdf.png" medium="image"/>
     </item>
     <item>
       <title>CVE-2026-0342: PAN-OS — Palo Alto PAN-OS Improper Verification of Cryptographic Signature Vulnerability</title>
@@ -926,36 +954,6 @@ https://www.cve.org/CVERecord?id=CVE-2026-136858</description>
 Via CISA KEV, by Microsoft, 2026-12-09.
 
 https://www.cve.org/CVERecord?id=CVE-2026-142748</description>
-      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>CVE-2026-144435: AI Guardrails and Red Team — F5 AI Guardrails and Red Team Server-Side Request Forgery Vulnerability</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-144435-ai-guardrails-and-red-team-f5-ai-guardrails-.html</link>
-      <guid isPermaLink="false">pick/cve-2026-144435-ai-guardrails-and-red-team-f5-ai-guardrails-</guid>
-      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>F5 AI Guardrails and F5 AI Red Team contains a server-side request forgery vulnerability. When configured with the non-default CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL setting enabled, an authenticated attacker with high-level administrative access may cause the affected system to send HTTP requests to services on the local network.
-
-Via CISA KEV, by F5, 2026-12-09.
-
-https://www.cve.org/CVERecord?id=CVE-2026-144435</description>
-      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>CVE-2026-147577: FortiAnalyzer and FortiManager — Fortinet FortiAnalyzer and FortiManager Improper Authentication Vulnerability</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-147577-fortianalyzer-and-fortimanager-fortinet-fort.html</link>
-      <guid isPermaLink="false">pick/cve-2026-147577-fortianalyzer-and-fortimanager-fortinet-fort</guid>
-      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>Fortinet FortiAnalyzer and FortiManager contain an improper authentication vulnerability that allows an unauthenticated attacker to execute administrative commands on the affected device via crafted HTTP or HTTPS requests.
-
-Via CISA KEV, by Fortinet, 2026-12-10.
-
-https://www.cve.org/CVERecord?id=CVE-2026-147577</description>
       <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
     </item>
