@@ -1,7 +1,11 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
 const lead = require('../../functions/cv-lead-email');
 const traffic = require('../../functions/cv-traffic');
+const ops = require('../../functions/ops-schedule');
+const jarvis = require('../../functions/jarvis');
 
 test('accepts a normal work email', () => {
 	assert.equal(lead.isAcceptableLeadEmail('recruiter@acme.com').ok, true);
@@ -44,4 +48,26 @@ test('splitTraffic separates real and testing rows', () => {
 	]);
 	assert.equal(split.testing.length, 1);
 	assert.equal(split.real.length, 1);
+});
+
+test('CV site visit mail is daily, not hourly (#5158)', () => {
+	assert.equal(
+		ops.JOBS.some((row) => row.job === 'emailQuarterSiteReport'),
+		false
+	);
+	assert.equal(ops.cron('emailDailySiteReport'), '15 7 * * *');
+	assert.equal(jarvis.MOVED_MAIL.includes('siteQuarter'), false);
+	const index = fs.readFileSync(path.join(__dirname, '../../functions/index.js'), 'utf8');
+	assert.doesNotMatch(index, /exports\.emailQuarterSiteReport/);
+	assert.doesNotMatch(index, /mailOn\(['"]siteQuarter['"]\)/);
+	assert.match(index, /action !== 'download' && action !== 'export'/);
+});
+
+test('hourly CV site mail setting migrates to daily (#5158)', () => {
+	const migrated = jarvis.normalizeSettings({
+		mailVersion: 2,
+		mail: { siteQuarter: true, siteDaily: false },
+	});
+	assert.equal(migrated.mail.siteDaily, true);
+	assert.equal(migrated.mail.siteQuarter, undefined);
 });

@@ -1097,27 +1097,7 @@ function previousQuarter(current) {
 	};
 }
 
-// URL-review period reports still use a 15-minute window (#4234). CV site reports use one hour (#4356).
-function hourWindow(now) {
-	const endMs = now.getTime();
-	const end = new Date(endMs - (endMs % (60 * 60 * 1000)));
-	const start = new Date(end.getTime() - 60 * 60 * 1000);
-	const clock = new Intl.DateTimeFormat('en-GB', {
-		timeZone: 'America/Bogota',
-		hour: '2-digit',
-		minute: '2-digit',
-		hourCycle: 'h23',
-	}).format(end);
-	return { start: start, end: end, label: dateStamp(bogotaParts(end)) + ' ' + clock };
-}
-
-function previousHour(current) {
-	return {
-		start: new Date(current.start.getTime() - 60 * 60 * 1000),
-		end: current.start,
-		phrase: 'previous hour',
-	};
-}
+// URL-review period reports still use a 15-minute window (#4234). CV site visit mail is daily (#5158).
 
 function reportWindow(period, now) {
 	const today = bogotaParts(now);
@@ -1423,10 +1403,9 @@ async function countCreated(name, start, end) {
 }
 
 async function sendPeriodReport(period) {
-	const hourly = period === 'quarter';
-	const window = hourly ? hourWindow(new Date()) : reportWindow(period, new Date());
-	const earlier = hourly ? previousHour(window) : previousWindow(period, window);
-	const id = hourly ? 'cv-1h-' + window.label.replace(/[\s:]/g, '-') : period + '-' + window.label;
+	const window = reportWindow(period, new Date());
+	const earlier = previousWindow(period, window);
+	const id = period + '-' + window.label;
 	const events = (await loadEvents(window.start, window.end)).filter((row) => row.site !== 'review');
 	const previousEvents = (await loadEvents(earlier.start, earlier.end)).filter((row) => row.site !== 'review');
 	const split = cvTraffic.splitTraffic(events);
@@ -1443,8 +1422,6 @@ async function sendPeriodReport(period) {
 	}
 	const realMessages = messageRows.filter((row) => !cvTraffic.isTestTraffic(row));
 	const realRatings = ratingRows.filter((row) => !cvTraffic.isTestTraffic(row));
-	// Hourly: skip when no real person activity (#4356). Testing-only windows stay silent.
-	if (hourly && !split.real.length && !realMessages.length && !realRatings.length) return null;
 	const ref = getFirestore().collection('site_reports').doc(id);
 	const claimed = await getFirestore().runTransaction(async (tx) => {
 		const snap = await tx.get(ref);
@@ -1502,7 +1479,7 @@ async function sendPeriodReport(period) {
 			},
 			{ merge: true }
 		);
-		const title = hourly ? 'Hourly' : period.charAt(0).toUpperCase() + period.slice(1);
+		const title = period.charAt(0).toUpperCase() + period.slice(1);
 		const rows = [
 			{ label: 'Real opens', value: String(summary.opens) },
 			{ label: 'Real clicks', value: String(summary.clicks) },
@@ -1569,9 +1546,6 @@ exports.emailDailySiteReport = scheduled(withMail, 'emailDailySiteReport', async
 );
 exports.emailWeeklySiteReport = scheduled(withMail, 'emailWeeklySiteReport', () => sendPeriodReport('weekly'));
 exports.emailMonthlySiteReport = scheduled(withMail, 'emailMonthlySiteReport', () => sendPeriodReport('monthly'));
-exports.emailQuarterSiteReport = scheduled(withMail, 'emailQuarterSiteReport', async () =>
-	(await mailOn('siteQuarter')) ? sendPeriodReport('quarter') : 'mail off in Jarvis settings'
-);
 
 async function loadCvLeads(start, end) {
 	return loadBound('cv_leads', 'createdAt', Timestamp.fromDate(start), Timestamp.fromDate(end));
@@ -1701,6 +1675,9 @@ exports.noteCvLead = functions.runWith({ maxInstances: 10, secrets: SECRETS.mail
 exports.notifyOwnerOnCvLead = withMail.firestore.document('cv_leads/{leadId}').onCreate(async (snap) => {
 	const data = snap.data() || {};
 	if (data.test || cvTraffic.isTestTraffic(data)) return null;
+	const action = String(data.action || '');
+	// Instant mail only when a real person took a copy of the CV (#5158). Shares wait for digests.
+	if (action !== 'download' && action !== 'export') return null;
 	const email = cvLeadEmail.normalize(data.email);
 	if (!email) return null;
 	try {
@@ -1719,11 +1696,11 @@ exports.notifyOwnerOnCvLead = withMail.firestore.document('cv_leads/{leadId}').o
 		if (!claimed) return null;
 		const place = [data.city, data.region, data.country].filter(Boolean).join(', ');
 		await sendOwnerEmail({
-			subject: 'CV ' + clip(data.action || 'download', 40) + ' — ' + clip(email, 60),
-			intro: 'Someone downloaded, exported, or shared your CV',
+			subject: 'CV ' + clip(action || 'download', 40) + ' — ' + clip(email, 60),
+			intro: 'Someone downloaded or exported your CV',
 			rows: [
 				{ label: 'Email', value: clip(email, 120) },
-				{ label: 'Action', value: clip(data.action || data.name, 40) },
+				{ label: 'Action', value: clip(action || data.name, 40) },
 				{ label: 'Detail', value: clip(data.label, 80) },
 				{ label: 'Page', value: clip(data.page, 80) },
 				{ label: 'Place', value: clip(place, 120) },
