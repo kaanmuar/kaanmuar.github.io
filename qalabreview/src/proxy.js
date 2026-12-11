@@ -183,15 +183,18 @@ export async function proxyProduct(request, url) {
 		headers.set('Content-Type', type);
 	}
 	const isPinnedHero = Object.prototype.hasOwnProperty.call(HERO_PIN_BODIES, path);
+	const isReviewHtml = /^\/qa-review(?:-[a-z]{2})?\.html$/i.test(path);
 	const rewriteText =
 		res.status === 200 &&
 		(/text\/html/i.test(type) || path === '/css/qa-review-visual.css' || path === '/js/url-review-hero/scene.js');
 	if (rewriteText) {
 		let body = await res.text();
 		if (/text\/html/i.test(type)) body = rewriteProductHtml(body, url);
-		// Pin CSS/JS already carry the live layout; only HTML still needs readability injects.
-		if (!isPinnedHero || /text\/html/i.test(type)) {
-			body = applyHeroReadability(path, body);
+		/* Hero readability/stack injects belong on the review landing only — not guide/vs/account (#5157). */
+		if (path === '/css/qa-review-visual.css' || path === '/js/url-review-hero/scene.js' || isReviewHtml) {
+			if (!isPinnedHero || /text\/html/i.test(type)) {
+				body = applyHeroReadability(path, body);
+			}
 		}
 		headers.delete('content-length');
 		headers.set('Cache-Control', 'no-store');
