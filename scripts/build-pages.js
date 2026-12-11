@@ -37,6 +37,14 @@ const ROOT_FILES = [
 ];
 const ROOT_PATTERNS = [/^[^/]+\.html$/, /^[^/]+\.webmanifest$/, /^sitemap[^/]*\.xml$/, /^llms[^/]*\.txt$/];
 const DIRS = ['.well-known', 'assets', 'css', 'js', 'media', 'presentation', 'social'];
+// URL Review hero three.js subset only (#5176). Full vendor/three/examples/jsm is ~13 MB; do not ship it.
+const VENDOR_PREFIXES = [
+	'vendor/three/build/',
+	'vendor/three/examples/jsm/environments/',
+	'vendor/three/examples/jsm/geometries/',
+	'vendor/three/examples/jsm/postprocessing/',
+	'vendor/three/examples/jsm/shaders/',
+];
 const MEDIA_CSV = ['calendar.csv', 'plan.csv'];
 // Bulk social renders ride Releases (#4643); keeping them on Pages blew past GitHub's 1 GiB cap (#4639).
 const MEDIA_SKIP = /^media\/social-posts\/[^/]+\/(carousel|loop|story|document)\//;
@@ -47,8 +55,13 @@ const CAP_BYTES = 1024 * 1048576;
 const WARN_BYTES = 850 * 1048576;
 const REPORT = 'assets/pages-weight.json';
 
+function vendorWanted(file) {
+	return VENDOR_PREFIXES.some((prefix) => file.startsWith(prefix));
+}
+
 function wanted(file) {
 	if (!file.includes('/')) return ROOT_FILES.includes(file) || ROOT_PATTERNS.some((re) => re.test(file));
+	if (file.startsWith('vendor/')) return vendorWanted(file);
 	if (!DIRS.includes(file.split('/')[0])) return false;
 	if (file.startsWith('media/') && file.endsWith('.csv')) return MEDIA_CSV.includes(path.basename(file));
 	if (MEDIA_SKIP.test(file)) return false;
@@ -174,11 +187,13 @@ if (require.main === module) main();
 module.exports = {
 	selectPagesFiles,
 	wanted,
+	vendorWanted,
 	weightGroup,
 	weightReport,
 	MAX_BYTES,
 	WARN_BYTES,
 	CAP_BYTES,
 	MEDIA_SKIP,
+	VENDOR_PREFIXES,
 	REPORT,
 };

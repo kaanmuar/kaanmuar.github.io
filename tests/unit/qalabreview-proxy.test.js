@@ -15,6 +15,7 @@ test('product HTML, book, and asset prefixes are proxied (#5148)', async () => {
 	assert.equal(isProductPath('/js/qa-review-auth.js'), true);
 	assert.equal(isProductPath('/css/qa-review-run.css'), true);
 	assert.equal(isProductPath('/assets/qa-review-logo.png'), true);
+	assert.equal(isProductPath('/vendor/three/build/three.module.js'), true);
 	assert.equal(isProductPath('/en'), false);
 	assert.equal(isProductPath('/en/agencies'), false);
 	assert.equal(isProductPath('/yt'), false);

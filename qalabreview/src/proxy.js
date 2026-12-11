@@ -2,7 +2,7 @@
    so qalabreview.com is the product host without moving GitHub Pages. */
 import { SITE } from './routes.js';
 
-const ASSET_PREFIX = /^\/(js|css|assets|presentation)\//;
+const ASSET_PREFIX = /^\/(js|css|assets|presentation|vendor)\//;
 
 export function isProductPath(pathname) {
 	const path = String(pathname || '');
