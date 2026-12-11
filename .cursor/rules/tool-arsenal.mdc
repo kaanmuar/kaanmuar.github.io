@@ -1,5 +1,5 @@
 ---
-description: Arsenal of outside tools and repos we evaluated (Nov–Dec 2026): video (Wave 8), web design (Wave 9), mobile iOS/Android (Wave 10), plus earlier waves. Verdict, status, where each lives and how to run it. Read before adding a tool, skill, dependency, voice or design generator, scanner, or outside repo to our work, or when a prompt names one of them.
+description: Arsenal of outside tools and repos we evaluated (Nov–Dec 2026): video (Wave 8), web design (Wave 9 + specialized design skills), mobile iOS/Android (Wave 10 + platform skills), plus earlier waves. Verdict, status, where each lives and how to run it. Read before adding a tool, skill, dependency, voice or design generator, scanner, or outside repo to our work, or when a prompt names one of them.
 alwaysApply: false
 ---
 # Tool arsenal
@@ -294,7 +294,9 @@ Carlos (Dec 11 2026): tools that are free for individuals / non-commercial / com
 | Non-commercial data/APIs already trapped globally (Radar `CC BY-NC`, Shodan InternetDB, EcoIndex, lygia Prosperity, …) | NC / proprietary | #5143 | **OK personal reads only:** same as arsenal policy — personal context OK; never bundle into paid paths. |
 
 ### Wave 9 (web design / style / structure / architecture / trends, `#5145`, Dec 11 2026)
-Wide scout of design AIs, design-system MCPs, Figma bridges, trend/reference galleries, and frontend agent toolkits. Complements #3826 / #3870 / #3872 (takumi, shaders, Hallmark, design-extract). Site is plain HTML+Tailwind — prefer patterns and measured tokens over React-only generators for product pages. Skills/MCP need #3835 gate. Catalogs: [jangtrinh/awesome-ai-design](https://github.com/jangtrinh/awesome-ai-design) (CC0), Figma MCP catalog, Into Design Systems MCP guide.
+Wide scout of design AIs, design-system MCPs, Figma bridges, trend/reference galleries, frontend agent toolkits, and **job-trained design skills** (Wave 9e). Complements #3826 / #3870 / #3872 (takumi, shaders, Hallmark, design-extract). Site is plain HTML+Tailwind — prefer patterns and measured tokens over React-only generators for product pages. Skills/MCP need #3835 gate. Catalogs: [jangtrinh/awesome-ai-design](https://github.com/jangtrinh/awesome-ai-design) (CC0), Figma MCP catalog, Into Design Systems MCP guide, `podo/design-agent-skills`.
+
+**Pick order (web design):** Hallmark floor → measured refs (A1 / standby tokens) → specialized skill (impeccable *or* designer-skill, not both as primary) → Figma/OpenPencil when a file exists → generators (shadcn/21st) only for React prototypes, not product HTML.
 
 #### Wave 9a — Design references, trends, tokens, systems
 | Tool / Source | License | Ticket | Whole vs. Part & Fit |
@@ -326,16 +328,38 @@ Wide scout of design AIs, design-system MCPs, Figma bridges, trend/reference gal
 | `GLips/Figma-Context-MCP` | MIT | #5145 | **Watch:** open Figma context MCP (high stars). Compare with official Figma MCP before enabling both. |
 | `southleft/figma-console-mcp` | MIT | #5145 | **Watch:** Figma console MCP bridge. |
 | Already queued design motion: `kane50613/takumi`, `paper-design/shaders`, `naughtyduk/liquidGL`, `juliangarnier/anime`, `gokayfem/shader-skills`, `patriciogonzalezvivo/glslViewer` | Apache/MIT/Zlib/BSD | #3826, #3872 | **Keep:** self-hosted under `script-src 'self'`. |
+| Framer MCP `https://mcp.framer.com/mcp` | Framer ToS | #5145 | **External / personal:** agent edits Framer pages, layouts, CMS; publish only when asked. Marketing-site host, not our Pages stack. |
+| Pencil / pen.dev local MCP (`.pen` files) | Vendor ToS | #5145 | **External / personal:** repo-oriented design files beside code; local app bridge. Free tier days/month then Pro. |
+| `ZSeven-W/openpencil` | MIT | #5145 | **Watch:** open `.fig` editor + MCP/CLI for agents. Validate fidelity before trusting production Figma files. |
+| `mobbin/mobbin-mcp-server` (+ `pdcolandrea/mobbin-mcp`) | MIT / ISC | #5145 | **Watch / reference MCP:** search Mobbin-style real app screens before drawing. Mobbin product is paid — MCP access follows their plan. |
+| Kite (kite.new) design MCP | Vendor ToS | #5145 | **External / personal:** agent-draw canvas (editable layers). Strong when the job is *draw*, not *generate a bitmap*. |
+| Banani MCP | Vendor ToS | #5145 | **External / personal:** design-to-code handoff MCP. |
+
+#### Wave 9e — Specialized design AIs / agent skills (job-trained)
+Skills teach the coding agent to *act as a designer* before/while coding. All need #3835 gate; prefer keyless / MIT-Apache first for product work.
+
+| Tool / Source | License | Ticket | Whole vs. Part & Fit |
+|---|---|---|---|
+| `pbakaus/impeccable` | Apache-2.0 | #5145 | **Watch → strong design skill:** award-director style — shape/audit/polish/animate/typeset/harden + DESIGN.md capture; web + native screens. Extreme star velocity — prove on one Design Studio page beside Hallmark before adopting. Overlaps Hallmark floor; pick one primary skill, use the other as optional. |
+| `PyModel/designer-skill` (+ `@pymodel/designer-skill-mcp`) | MIT | #5145 | **Watch → strong:** keyless designer MCP — intent routing, contrast, tokens, 44-rule static gate + Playwright/axe render checks. Optional Niblet catalogue token. Best “design QA in the loop” for agents. FLAG: owner org account younger than six months — pin commit + #3835 before install. |
+| `uxpilot-ai/frontend-design-skill` + UX Pilot MCP | Apache-2.0 (skill) | #5145 | **External skill:** designs screens on UX Pilot canvas from codebase brief, then agent implements. Credits on design runs; free account to start. |
+| `referodesign/refero_skill` + Refero MCP | MIT (skill) | #5145 | **External skill:** research-first design — styles + 150k screens + flows. Live research needs paid Refero; bundled craft refs work without. |
+| Anthropic `frontend-design` skill (`anthropics/skills`) | none at repo root | #5145 | **Pattern / skip copy:** plan colours/type/layout before code; anti-generic AI look. No root LICENSE — read skill LICENSE before reuse; overlaps Hallmark + our frontend design user rules. |
+| `podo/design-agent-skills` | MIT | #5145 | **Catalog / Pattern:** index of design skills (impeccable, frontend-design, platform HIG/MD3 packs, mobile-app-design…). Use as discovery; install only named skills after #3835. |
+| `gokayfem/shader-skills` | MIT | #3872, #5145 | **Already Pattern:** shader skill for design work. |
 
 #### Wave 9d — Personal-use / proprietary design (Carlos's risk)
 | Tool / Source | License / terms | Ticket | Personal use (Carlos) |
 |---|---|---|---|
-| 21st MCP, Magic Patterns, v0, Stitch, floow, Motiff, Lovable, Relume product, Figma Make | Freemium / proprietary | #5145 | **OK personal:** explore UI trends and comps; do not paste proprietary generated code into paid customer deliverables without rebuild + licence check. |
+| 21st MCP, Magic Patterns, v0, Stitch, floow, Motiff, Lovable, Relume product, Figma Make, Galileo, Landau, Banani, Kite, Pencil/pen.dev, Framer | Freemium / proprietary | #5145 | **OK personal:** explore UI trends and comps; do not paste proprietary generated code into paid customer deliverables without rebuild + licence check. |
 | Figma MCP write tools | Seat / Full seat for canvas write | #5145 | **OK personal + agency Figma files Carlos owns.** |
+| UX Pilot / Refero / Niblet paid catalogues | Vendor credits | #5145 | **OK personal:** reference screens and live research; keep customer work on permissive/keyless path when possible. |
 | Aggregator toolkits with no LICENSE | none | #5145 | **Skip** until LICENSE; then personal only. |
 
 ### Wave 10 (iOS / Android mobile apps — agents, MCPs, CLIs, `#5145`, Dec 11 2026)
-Scout for native mobile agent stacks. Complements Android Sentry/Kermit/Horologist (#3836), REA/jadx (#3775), Maestro (already used for phone tests), URL Review native (#4491). Prefer device MCPs + Maestro for QA; bootstraps for greenfield apps only. #3835 before any skill/MCP install.
+Scout for native mobile agent stacks plus **platform-specialist skills** (Wave 10d: SwiftUI Pro, Compose Kit, HIG/MD3). Complements Android Sentry/Kermit/Horologist (#3836), REA/jadx (#3775), Maestro (already used for phone tests), URL Review native (#4491). Prefer device MCPs + Maestro for QA; bootstraps for greenfield apps only. #3835 before any skill/MCP install.
+
+**Pick order (mobile):** mobile-mcp + Maestro (+ MobileBuildMCP on iOS) → SwiftUI Pro *or* Compose Kit for code quality → RubenGlez/mobile-design or impeccable for UX → AppBootstrapAI patterns for rules structure → cloud devices only when local sim fails.
 
 #### Wave 10a — Device control / build / E2E MCPs
 | Tool / Source | License | Ticket | Whole vs. Part & Fit |
@@ -350,11 +374,24 @@ Scout for native mobile agent stacks. Complements Android Sentry/Kermit/Horologi
 | Tool / Source | License | Ticket | Whole vs. Part & Fit |
 |---|---|---|---|
 | `kelvinkosbab/AppBootstrapAI` | MIT | #5145, #4491 | **Watch / Pattern:** drop-in Apple+Android rules/skills/MCP recipes for Claude/Cursor/Codex (`install.sh`). Steal structure for URL Review native rules — don’t wholesale overwrite our `.cursor/rules`. |
-| `ahmed3elshaer/everything-claude-code-mobile` | MIT | #5145 | **Watch:** 27 agents / 46 skills / MCP for Android, iOS, KMP. Large kit — cherry-pick skills after #3835; don’t install entire tree. |
+| `ahmed3elshaer/everything-claude-code-mobile` | MIT | #5145 | **Watch:** 27 agents / 46 skills / MCP for Android, iOS, KMP (reviewers, architect, compose/swiftui/liquid-glass guides). Large kit — cherry-pick after #3835; don’t install entire tree. |
 | `fikrifirmanf/mobile-unslop-mcp` | MIT | #5145 | **Watch:** skill+MCP verifier against mobile AI slop (SwiftUI/Compose/RN/Flutter). Pair with Hallmark-style floor for apps. |
 | `nativeapptemplate/nativeapptemplate-agent` | MIT | #5145 | **Watch, end-user scaffold:** NL spec → Rails+SwiftUI+Compose apps. Personal greenfield only; not for URL Review native. |
 | Figma `figma-swiftui` skill + Figma MCP | Figma ToS | #5145, #4491 | **External:** design↔SwiftUI round-trip in Xcode 27. |
 | Expo / React Native / Compose Multiplatform | MIT / MIT / Apache-2.0 | #5145 | **Reference:** platforms we are *not* defaulting to for URL Review native (Capacitor/SwiftUI paths in ADRs) — keep as option catalogs. |
+
+#### Wave 10d — Specialized mobile AIs / platform skills (job-trained)
+Skills that make the agent a SwiftUI/Compose/HIG/Material specialist rather than a generic coder.
+
+| Tool / Source | License | Ticket | Whole vs. Part & Fit |
+|---|---|---|---|
+| `twostraws/SwiftUI-Agent-Skill` (SwiftUI Pro) | MIT | #5145, #4491 | **Watch → strong iOS skill:** Paul Hudson — navigation, layout, animation, state, VoiceOver, deprecated API; targets LLM mistakes. Also SwiftData/Concurrency/Testing Pro siblings. Install via `npx skills add` after #3835. |
+| `AvdLee/SwiftUI-Agent-Skill` (SwiftUI Expert) | MIT | #5145 | **Watch:** Antoine van der Lee — wrappers, view splitting, redraw cost, SDK 27 / Liquid Glass. Compare with SwiftUI Pro; pick one primary for URL Review iOS. |
+| `Dimillian/Skills` | MIT | #5145 | **Watch (stale push ~Mar 2026):** Liquid Glass, performance audit, UI patterns, view refactor skills for Codex. Pin commit if used. |
+| `Meet-Miyani/compose-skill` (Compose Kit) | MIT | #5145, #4491 | **Watch → strong Android skill:** 7 skills — architecture, feature, UI, data, project, platform + entry router; MVI/Navigation 3 house style with CI guard scripts. Respects existing Hilt/MVVM. Best Compose specialist kit. |
+| `RubenGlez/mobile-design` | MIT | #5145 | **Watch:** senior mobile product-designer skill — platform-neutral specs (tokens, flows, states, motion, a11y) for iOS/Android/web. Design decisions, not framework lock-in. |
+| Platform HIG / MD3 skill packs (via `podo/design-agent-skills` catalogue: `platform-design-skills`, `apple-hig-skills`, `mobile-app-design`) | MIT (catalogue) | #5145 | **Pattern:** one skill per platform (iOS/iPadOS/macOS/watchOS/visionOS/tvOS/Android/web). Install only the platforms we ship. |
+| `pbakaus/impeccable` (native ios/android modes) | Apache-2.0 | #5145 | **Watch:** same design director skill as Wave 9e; use `adapt`/`audit` on native screens. |
 
 #### Wave 10c — Personal-use / hosted mobile (Carlos's risk)
 | Tool / Source | License / terms | Ticket | Personal use (Carlos) |
@@ -363,6 +400,7 @@ Scout for native mobile agent stacks. Complements Android Sentry/Kermit/Horologi
 | Android Studio / Xcode MCP (Figma remote, IDE AI) | IDE + Figma ToS | #5145 | **OK personal / work Mac:** configure on Carlos’s machine; keep secrets out of git. |
 | Closed “build my app” agents / no-code mobile builders | Vendor ToS | #5145 | **OK personal toys;** never as customer deliverable substrate. |
 | Mika ADB agent (`wangzan101/mika`) | Apache-2.0 | #5145 | **Already reference-only:** Maestro covers the test phone. |
+| Paid mobile design reference apps (Mobbin, etc.) | Vendor ToS | #5145 | **OK personal** for inspiration via MCP; rebuild clean-room for product UI. |
 
 ## Reference only
 - astryx (`meta/astryx`, MIT): React and StyleX design system; the site is plain HTML with Tailwind.
