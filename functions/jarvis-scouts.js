@@ -75,6 +75,29 @@ const healthStatus = (at, ok) => {
 	return { ok: true, status: 'ok' };
 };
 
+const OUTREACH_REPO = 'kaanmuar/qa-lab-outreach';
+
+/** Jobs Jarvis may start when scout health is never_run (#5090). */
+const BOOTSTRAP = {
+	engagement: { type: 'cloud', job: 'engagementScout' },
+	tool: { type: 'github', job: 'tool-scout.yml' },
+	trending: { type: 'github', job: 'scout-trending-drafts.yml' },
+	'field-sweep': { type: 'github', job: 'field-sweep.yml' },
+	hound: { type: 'github', job: 'hound-scouts.yml' },
+	'buffer-media': { type: 'github', job: 'buffer-media-scout.yml' },
+	promoter: { type: 'github', job: 'promoter-scout.yml' },
+	'agency-prospect': { type: 'github', job: 'agency-prospect-scout.yml', repo: OUTREACH_REPO },
+	'live-reports': { type: 'cloud', job: 'liveReportsScout' },
+	'pages-weight': { type: 'cloud', job: 'pagesWeightScout' },
+	'repo-clones': { type: 'github', job: 'repo-clone-scout.yml' },
+};
+
+function bootstrapJobs(healthRows) {
+	return (healthRows || [])
+		.filter((row) => row && row.status === 'never_run' && BOOTSTRAP[row.scout])
+		.map((row) => Object.assign({ scout: row.scout, label: row.label || row.scout }, BOOTSTRAP[row.scout]));
+}
+
 async function metaFromDb(db) {
 	if (!db) return null;
 	try {
@@ -298,6 +321,7 @@ async function source(ctx) {
 	}
 
 	const trending = await trendingStub(ctx.db, needs);
+	const trendingLearn = await learnStub(ctx.db, 'trending', needs, { link: trending.link || null });
 	const hound = await houndStub(ctx.db, needs);
 	const fieldSweep = await learnStub(ctx.db, 'field-sweep', needs, {
 		link: {
@@ -471,10 +495,18 @@ async function source(ctx) {
 		const hs = healthStatus(at, okFlag);
 		return { scout, label, at: at || '', ok: hs.ok, status: hs.status, note: note || '' };
 	};
+	const toolRun = tools && tools.run;
+	const toolAt = toolRun ? toolRun.at || toolRun.date || '' : '';
+	const trendingAt = trendingLearn.latest || trending.latest || '';
 	const healthRows = [
 		rowHealth('engagement', 'Engagement meta', (meta && (meta.at || meta.endedAt)) || '', !(meta && meta.error)),
-		rowHealth('tool', 'Tool scout', (tools && tools.run && tools.run.at) || '', !!tools),
-		rowHealth('trending', 'Trending drafts', trending.latest || '', trending.ok !== false && !!trending.latest),
+		rowHealth('tool', 'Tool scout', toolAt, !!toolRun),
+		rowHealth(
+			'trending',
+			'Trending drafts',
+			trendingAt,
+			trending.ok !== false && !!(trendingLearn.runs || trendingAt)
+		),
 		rowHealth('field-sweep', 'Field sweep', fieldSweep.latest || '', fieldSweep.ok !== false && !!fieldSweep.runs),
 		rowHealth('hound', 'Hound pack', hound.latest || '', hound.ok !== false && !!hound.latest),
 		rowHealth('buffer-media', 'Buffer media', bufferMedia.latest || '', bufferMedia.ok !== false && !!bufferMedia.runs),
@@ -682,4 +714,13 @@ async function source(ctx) {
 	};
 }
 
-module.exports = { source, RUN_ACTIONS, trendingStub, houndStub, learnStub };
+module.exports = {
+	source,
+	RUN_ACTIONS,
+	BOOTSTRAP,
+	bootstrapJobs,
+	trendingStub,
+	houndStub,
+	learnStub,
+	healthStatus,
+};

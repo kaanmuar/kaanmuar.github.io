@@ -829,6 +829,7 @@ async function scoutPart(gh, open, now, db) {
 		? {
 				pr: found.pr.number,
 				url: found.pr.html_url || '',
+				at: found.pr.created_at || '',
 				date: found.m[1],
 				draft: !!found.pr.draft,
 				ageH: round((now - ms(found.pr.created_at)) / HOUR),

@@ -868,6 +868,10 @@
  "But the start page sends no Cache-Control, so browsers and CDNs guess.": "Ma la pagina iniziale non invia Cache-Control, quindi browser e CDN tirano a indovinare.",
  "But the start page sends no X-Frame-Options, no CSP frame-ancestors, and no HSTS, so any site can load it in a frame.": "Ma la pagina iniziale non invia X-Frame-Options, CSP frame-ancestors né HSTS, quindi qualsiasi sito può caricarla in un frame.",
  "But the start page still loads ⟦1⟧ with two UA- properties, which Google stopped processing in ⟦2⟧.": "Ma la pagina iniziale carica ancora ⟦1⟧ con due proprietà UA-, che Google ha smesso di elaborare nel ⟦2⟧.",
+ "But the start page tells search engines not to index it.": {
+  "text": "Ma la pagina iniziale dice ai motori di ricerca di non indicizzarla.",
+  "machine": true
+ },
  "But the start page's ⟦1⟧ tag has no lang, so screen readers guess the voice and browsers guess the translation.": "Ma il tag ⟦1⟧ della pagina iniziale non ha lang, quindi gli screen reader indovinano la voce e i browser la traduzione.",
  "But the TLS certificate expires in ⟦1⟧ days.": "Ma il certificato TLS scade tra ⟦1⟧ giorni.",
  "But the viewport sets maximum-scale=⟦1⟧ and user-scalable=no, so people can't pinch to zoom.": "Ma il viewport imposta maximum-scale=⟦1⟧ e user-scalable=no, quindi non si può zoomare con due dita.",
@@ -2151,6 +2155,10 @@
  "Return a real ⟦1⟧ status on the not-found page, keeping the same friendly design.": "Restituisci un vero stato ⟦1⟧ sulla pagina not-found, mantenendo lo stesso design amichevole.",
  "Reuse tested components instead of rebuilding them on every page.": "Riutilizza componenti testati invece di rifarli su ogni pagina.",
  "Reuse tested components instead of rebuilding…": "Riutilizza componenti testati invece di…",
+ "Review every noindex on purpose, and remove it from pages you want found.": {
+  "text": "Controlla ogni noindex di proposito e rimuovilo dalle pagine che desideri trovare.",
+  "machine": true
+ },
  "Review your own site: ⟦1⟧": "Analizza il tuo sito: ⟦1⟧",
  "Riohacha's home links to a page that ⟦1⟧s.": "La home di Riohacha linka una pagina che dà ⟦1⟧.",
  "Risaralda still loads Universal Analytics.": "Risaralda carica ancora Universal Analytics.",
@@ -2569,6 +2577,10 @@
   "machine": true
  },
  "The gap: no page analyzed carries JSON-LD naming who runs the site.": "La lacuna: nessuna pagina analizzata ha JSON-LD che dica chi gestisce il sito.",
+ "The gap: noindex.": {
+  "text": "Il divario: noindex.",
+  "machine": true
+ },
  "The gap: outdated libraries.": "La lacuna: librerie obsolete.",
  "The gap: oversized images.": {
   "text": "Il divario: immagini sovradimensionate.",
