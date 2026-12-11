@@ -596,7 +596,15 @@ const x = {
 			following.click();
 			return true;
 		});
-		if (!switched) return emptyOut;
+		if (!switched) {
+			const tab = page
+				.locator('[data-testid="primaryColumn"] [role="tab"], main [role="tab"]')
+				.filter({ hasText: /^(Following|Siguiendo)$/i });
+			if (!(await visible(tab, 4000))) return emptyOut;
+			await tab.first().click({ force: true, timeout: 8000 }).catch(() => null);
+			await page.waitForTimeout(1500);
+		}
+
 		await page.waitForTimeout(1200 + Math.floor(Math.random() * 1200));
 		const followingSelected = async () =>
 			page.evaluate(() => {
