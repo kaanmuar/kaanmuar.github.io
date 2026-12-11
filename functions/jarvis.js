@@ -1329,7 +1329,6 @@ const MOVED_MAIL = [
 	'messages',
 	'ratings',
 	'siteDaily',
-	'siteQuarter',
 	'reviewDaily',
 	'reviewQuarter',
 	'reruns',
@@ -1368,6 +1367,8 @@ function normalizeSettings(data) {
 	kept.forEach((key) => {
 		if (d.mail && typeof d.mail[key] === 'boolean') mail[key] = d.mail[key];
 	});
+	// #5158: hourly CV site mail retired — if it was on, keep a daily site report instead.
+	if (d.mail && d.mail.siteQuarter === true) mail.siteDaily = true;
 	const searchQueries = Array.from(
 		new Set(
 			(Array.isArray(d.searchQueries) ? d.searchQueries : [])
