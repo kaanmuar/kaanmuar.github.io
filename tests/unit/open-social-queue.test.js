@@ -133,7 +133,10 @@ test('Threads posts at the x slot; Instagram at its own feed and story slots, wi
 	assert.deepEqual(at(q.posts('b2', root, 'threads')), [['01-a', '2026-10-28T02:05:00.000Z']]);
 	assert.deepEqual(at(q.posts('b2', root, 'instagram')), [['01-a', '2026-10-27T20:45:00.000Z']]);
 	const [story] = q.posts('b2', root, 'instagram-story');
-	assert.equal(story.url, 'https://carlosandmunoz.com/media/social-posts/b2/story/01-a.jpg');
+	assert.equal(
+		story.url,
+		'https://github.com/kaanmuar/kaanmuar.github.io/releases/download/b2/story-01-a.jpg'
+	);
 	assert.equal(q.caption(story, 'instagram-story'), '');
 	const [feed] = q.posts('b2', root, 'instagram');
 	assert.match(
@@ -375,8 +378,18 @@ test('Telegram is one brand channel with its own ledger, ready once the bot toke
 	assert.equal(q.NETWORKS.telegram({ TELEGRAM_BOT_TOKEN: 't' }).ready, false);
 	assert.equal(q.NETWORKS.telegram({ TELEGRAM_BOT_TOKEN: 't', TELEGRAM_CHANNEL: '@qalab_live' }).ready, true);
 	assert.ok(q.BRAND.has('telegram'));
+	assert.ok(q.BRAND.has('telegram-story'));
 	assert.equal(q.LEDGERS.telegram, 'assets/social/telegram.json');
+	assert.equal(q.LEDGERS['telegram-story'], 'assets/social/telegram.json');
 	assert.deepEqual(q.ROUTES.telegram, { slot: 'x', caption: 'x' });
+	assert.deepEqual(q.ROUTES['telegram-story'], { slot: 'instagram-story', caption: null });
+	assert.equal(q.perRun('telegram'), q.PER_RUN_TELEGRAM);
+	assert.equal(q.perRun('telegram-story'), q.TELEGRAM_STORIES_PER_DAY);
+	assert.equal(q.NETWORKS['telegram-story']({ TELEGRAM_BOT_TOKEN: 't', TELEGRAM_CHANNEL: '@qalab_live' }).ready, false);
+	assert.match(
+		q.NETWORKS['telegram-story']({ TELEGRAM_BOT_TOKEN: 't', TELEGRAM_CHANNEL: '@qalab_live' }).skipWhy,
+		/#4667/
+	);
 });
 
 test('a brand channel posts each post in its own language', async () => {
@@ -397,6 +410,39 @@ test('a brand channel posts each post in its own language', async () => {
 		/^Hola desde example\.com\n\ncarlosandmunoz\.com\/qa-review\?utm_source=telegram\n\nhttps:\/\/carlosandmunoz\.com\/social\/auto-2026-10-25\/es1\.html\?utm_source=telegram&/
 	);
 	assert.equal(ledger.find(book, 'auto-2026-10-25/es1', 'telegram', 'qalab.bsky.social').result, 'sent');
+});
+
+test('telegram-story posts at most TELEGRAM_STORIES_PER_DAY and telegram run allows PER_RUN_TELEGRAM (#4661)', async () => {
+	const book = ledger.empty();
+	for (let i = 0; i < q.TELEGRAM_STORIES_PER_DAY; i += 1) {
+		ledger.record(book, 'auto-2026-10-25/s' + i, {
+			channel: 'telegram-story',
+			result: 'sent',
+			at: new Date(NOW).toISOString(),
+		});
+	}
+	assert.equal(q.telegramStoriesToday(book, NOW), q.TELEGRAM_STORIES_PER_DAY);
+	const storyClient = fakeClient();
+	const storyCounts = await q.run(
+		'telegram-story',
+		storyClient,
+		[post('more', NOW - 60e3)],
+		book,
+		{ live: true, now: NOW, gate: gate([]) }
+	);
+	assert.equal(storyCounts.posted, 0);
+	assert.equal(storyClient.sent.length, 0);
+
+	const many = Array.from({ length: q.PER_RUN_TELEGRAM + 3 }, (_, i) => post('t' + i, NOW - (20 - i) * 60e3));
+	const tg = fakeClient();
+	const tgCounts = await q.run('telegram', tg, many, ledger.empty(), {
+		live: true,
+		now: NOW,
+		gate: gate([]),
+	});
+	assert.equal(tgCounts.posted, q.PER_RUN_TELEGRAM);
+	assert.equal(tg.sent.length, q.PER_RUN_TELEGRAM);
+	assert.equal(tgCounts.waiting, 3);
 });
 
 test('the Telegram client sends the feed image from the site with the caption, and links the channel post', async () => {

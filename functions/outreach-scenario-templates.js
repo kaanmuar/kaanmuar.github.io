@@ -80,6 +80,45 @@ On {{host}}, several images loaded without alt text, so screen readers skip thei
 
 We send a short free report link when it helps; this note is only about the alt gap. If alt copy is queued, feel free to ignore this.`,
 	},
+	{
+		scenarioId: 'cold-forms-label',
+		subject: 'A form on {{host}} ships without a usable label in the HTML',
+		body: `Hi {{firstName}},
+
+While reviewing {{host}}, we saw a form control that the HTML leaves without a proper label or for/id tie. {{scenario_body_line}}
+
+Why it matters: {{scenario_consequence}}
+
+{{finding_1}} showed up in the same pass. {{scenario_cta}}
+
+These are operational QA notes, not an audit demand. Happy to hear if labeled fields are already on your backlog.`,
+	},
+	{
+		scenarioId: 'cold-forms-submit',
+		subject: 'A form on {{host}} may have no working way to send it',
+		body: `Hi {{firstName}},
+
+{{host}} includes a multi-field form whose delivered HTML has no clear submit control or a placeholder action. {{scenario_body_line}}
+
+{{scenario_consequence}}
+
+We also logged {{finding_1}} in that run. {{scenario_cta}}
+
+Just a friendly heads-up for whoever owns forms or CMS templates. No need to reply if a fix is already in flight.`,
+	},
+	{
+		scenarioId: 'cold-forms-overflow',
+		subject: 'Fixed-width blocks on {{host}} can overflow a phone screen',
+		body: `Hi {{firstName}},
+
+A light layout pass on {{host}} found fixed pixel widths on the start page that can force sideways scrolling on phones. {{scenario_body_line}}
+
+{{scenario_consequence}}
+
+{{finding_1}} was part of the same snapshot. {{scenario_cta}}
+
+We are only flagging the overflow signal — not pitching a redesign. Ignore this if responsive layout work is already queued.`,
+	},
 ];
 
 /** Sequence T company leads: Instantly custom vars filled by company-prospects.js (#4299). */

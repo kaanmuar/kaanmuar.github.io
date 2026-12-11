@@ -19,14 +19,30 @@ function load(matchMobile) {
 		},
 		querySelector(sel) {
 			if (String(sel).includes('section.stage')) {
+				const eyebrow = { textContent: 'QA-lab URL Review' };
+				const brand = {
+					querySelector(inner) {
+						if (String(inner).includes('entry-brand-row')) return null;
+						if (String(inner).includes('eyebrow')) return eyebrow;
+						return null;
+					},
+					insertBefore() {},
+					firstChild: null,
+				};
 				return {
 					classList: { add() {} },
-					querySelector() {
-						return {
-							querySelector() {
-								return { textContent: 'QA-lab URL Review' };
-							},
-						};
+					querySelector(inner) {
+						if (String(inner).includes('stage-brand')) return brand;
+						if (String(inner).includes('stage-copy') || String(inner) === '.stage-copy') {
+							return {
+								querySelector(q) {
+									if (String(q).includes('stage-brand')) return brand;
+									if (String(q).includes('eyebrow')) return eyebrow;
+									return null;
+								},
+							};
+						}
+						return null;
 					},
 				};
 			}

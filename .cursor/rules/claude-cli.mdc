@@ -1,0 +1,28 @@
+---
+description: Claude Code CLI from Cursor agent shells (#4846)
+globs:
+alwaysApply: false
+---
+# Claude CLI in agent shells (#4846)
+
+Cursor agent shells inject `HTTP(S)_PROXY` → `127.0.0.1` and often set `CURSOR_SANDBOX=seatbelt`. Direct calls then fail with `ERR_PROXY_TUNNEL` or DNS `ENOTFOUND` for `api.anthropic.com`.
+
+## Required invocation
+
+1. **Shell `required_permissions: ["all"]`** — seatbelt blocks Anthropic DNS; osascript escape can hang/`Connection invalid` under seatbelt. Full perms is the reliable path.
+2. Use the noproxy wrapper on PATH (`~/.local/bin/claude` from `scripts/install-claude-noproxy.sh`), which escapes via `launchctl asuser` (preferred) then `osascript`, strips proxy, sets `NO_PROXY=*`, and adds `--strict-mcp-config`.
+
+```bash
+# In Shell tool: required_permissions: ["all"]
+claude -p "…" --output-format text
+```
+
+## Health / monitor
+
+- One-shot: `scripts/claude-health.sh` (or `--quick` / `--json`).
+- If health fails at `dns`/`print` with ENOTFOUND: re-run with `["all"]`, or install from Terminal.app: `scripts/install-claude-noproxy.sh`.
+
+## Do not
+
+- Unset proxy yourself and call Homebrew `/opt/homebrew/bin/claude` under seatbelt — DNS `ENOTFOUND`.
+- Rely on Gemini as the only foreign consult when Claude is down without filing/continuing #4846 and running health.

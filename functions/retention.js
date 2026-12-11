@@ -8,6 +8,7 @@
  *                     That stub is the do-not-contact record, so nobody is written to after asking not to be.
  *   engagement_posts  12 months after the latest of seenAt, decidedAt, postedAt, updatedAt.
  *   messages          24 months after createdAt (contact-form and CV messages).
+ *   issue_reports     90 days after createdAt (user Report an issue private packs, #4877).
  *   ratings           24 months after createdAt.
  *   cv_leads          24 months after createdAt (email collected before CV download/export/share, #4356).
  *   bookings          24 months after the latest of createdAt, start and end (the call and its follow-up).
@@ -88,6 +89,11 @@ const POLICY = [
 	{ collection: 'outreach_people', months: 12, dates: personDates, stopped: true },
 	{ collection: 'engagement_posts', months: 12, dates: (d) => [d.seenAt, d.decidedAt, d.postedAt, d.updatedAt] },
 	{ collection: 'messages', months: 24, dates: (d) => [d.createdAt] },
+	{
+		collection: 'issue_reports',
+		dates: (d) => [d.createdAt],
+		until: (d, at) => at + 90 * 864e5,
+	},
 	{ collection: 'ratings', months: 24, dates: (d) => [d.createdAt] },
 	{ collection: 'cv_leads', months: 24, dates: (d) => [d.createdAt] },
 	{ collection: 'bookings', months: 24, dates: (d) => [d.createdAt, d.start, d.end] },

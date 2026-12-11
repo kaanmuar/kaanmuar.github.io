@@ -1,0 +1,145 @@
+Text,Image URL,Tags,Posting Time
+"globalbank.com.pa: 57. The gap: TLS.
+
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But the TLS certificate expires in 13 days.
+
+Carry this forward: Renew the TLS certificate automatically, and alert well before it expires.
+
+One automated analysis of public pages on 6 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.
+Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-globalbank-com-pa
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #CyberSecurity #Vulnerability #QA #TLS #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-06/feed/01-u-globalbank-com-pa.jpg","","2026-12-07 07:30"
+"getezone.com: 58. The gap: form labels.
+
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 2 form controls have no label.
+
+Lesson: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.
+
+One automated analysis of public pages on 6 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
+Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-getezone-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #DevOps #Programming #QA #Forms #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-06/feed/02-u-getezone-com.jpg","","2026-12-08 08:10"
+"getmeru.com: 61. The gap: link names.
+
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But links must have discernible text.
+
+Lesson: Give every link text that says where it goes. An icon alone needs an aria-label.
+
+One automated analysis of public pages on 6 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.
+Full report: https://carlosandmunoz.com/qa-review.html?live=u-getmeru-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #JavaScript #SoftwareTesting #QA #A11y #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-06/feed/03-u-getmeru-com.jpg","","2026-12-09 08:00"
+"gezip.net: 29. The gap: HSTS.
+
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.
+
+Lesson: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
+
+One automated analysis of public pages on 6 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
+Full report: https://carlosandmunoz.com/qa-review.html?live=u-gezip-net
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #DevOps #SoftwareTesting #QA #HSTS #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-06/feed/04-u-gezip-net.jpg","","2026-12-10 09:50"
+"gimytw.cc: 61. The gap: the https redirect.
+
+Every page has a title, and AI answer and search crawlers may read the start page. But plain http serves the site without redirecting.
+
+The lesson for every team: Redirect every http request to https with one permanent 301, then add HSTS.
+
+One automated analysis of public pages on 6 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
+Report: https://carlosandmunoz.com/qa-review.html?live=u-gimytw-cc
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #SoftwareTesting #CyberSecurity #QA #HTTPS #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-06/feed/05-u-gimytw-cc.jpg","","2026-12-11 07:40"
+"ginklai.lt: 50. The gap: HSTS.
+
+Every external link that was checked answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.
+
+Apply this: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
+
+One automated analysis of public pages on 6 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
+The full report: https://carlosandmunoz.com/qa-review.html?live=u-ginklai-lt
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #SoftwareTesting #CyberSecurity #QA #HSTS #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-06/feed/06-u-ginklai-lt.jpg","","2026-12-12 09:55"
+"gipstk.com: 46. The gap: broken links.
+
+Every page has a title, and AI answer and search crawlers may read the start page. But 19 internal links lead to an error.
+
+What to change: Check your own links after each release, and fix or redirect every one that answers 404.
+
+One automated analysis of public pages on 6 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.
+Report: https://carlosandmunoz.com/qa-review.html?live=u-gipstk-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#SEO #Programming #QA #BrokenLinks #TechCommunity #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-06/feed/07-u-gipstk-com.jpg","","2026-12-13 07:45"
+"giratorio.cl: 51. The gap: form labels.
+
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 17 form controls have no label.
+
+The lesson for every team: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.
+
+One automated analysis of public pages on 6 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.
+Full report: https://carlosandmunoz.com/qa-review.html?live=u-giratorio-cl
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #SoftwareTesting #DevOps #QA #Forms #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-06/feed/08-u-giratorio-cl.jpg","","2026-12-14 09:20"
+"gitana.lt: 39. The gap: the sitemap host.
+
+Every page has a title, and AI answer and search crawlers may read the start page. But 1867 sitemap URLs point at another host or scheme.
+
+Lesson: Serve sitemap.xml from the same host as the pages it lists, and name it in robots.txt.
+
+One automated analysis of public pages on 6 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
+Full report: https://carlosandmunoz.com/qa-review.html?live=u-gitana-lt
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#SEO #Programming #SoftwareTesting #QA #Sitemap #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-06/feed/09-u-gitana-lt.jpg","","2026-12-15 08:00"
+"givamblog.com: 50. The gap: text contrast.
+
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But elements must meet minimum color contrast ratio thresholds.
+
+What to change: Keep body text at a 4.5:1 contrast ratio or more against its background.
+
+One automated analysis of public pages on 6 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.
+Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-givamblog-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #SoftwareTesting #DevOps #QA #Contrast #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-06/feed/10-u-givamblog-com.jpg","","2026-12-16 09:40"
+"gk-lueftung.ch: 48. The gap: link names.
+
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But links must have discernible text.
+
+Lesson: Give every link text that says where it goes. An icon alone needs an aria-label.
+
+One automated analysis of public pages on 6 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.
+Full report: https://carlosandmunoz.com/qa-review.html?live=u-gk-lueftung-ch
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #WebAssembly #Programming #QA #A11y #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-06/feed/11-u-gk-lueftung-ch.jpg","","2026-12-17 10:00"
+"glajumedia.com: 60. The gap: HSTS.
+
+Every page has a title, and AI answer and search crawlers may read the start page. But HSTS is not sent.
+
+Lesson: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
+
+One automated analysis of public pages on 6 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
+Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-glajumedia-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #CyberSecurity #Vulnerability #QA #HSTS #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-06/feed/12-u-glajumedia-com.jpg","","2026-12-18 07:30"

@@ -1,0 +1,403 @@
+{
+ "batch": "auto-2026-12-05",
+ "at": "2026-12-05T19:36:54.286Z",
+ "posts": [
+  {
+   "id": "u-french-stream-net",
+   "host": "french-stream.net",
+   "title": [
+    "french-stream.net: {overall}.",
+    "*The gap: the sitemap host.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 3568 sitemap URLs point at another host or scheme.",
+   "action": "Serve sitemap.xml from the same host as the pages it lists, and name it in robots.txt.",
+   "tags": [
+    "SEO",
+    "Sitemap",
+    "RobotsTxt"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-05T00:02:22.783Z",
+   "pages": 20,
+   "overall": 43,
+   "areas": {
+    "SEO": 52,
+    "GEO": 77,
+    "Analytics": 62,
+    "Security": 0,
+    "Accessibility": 19,
+    "Performance": 61
+   },
+   "fixLines": [
+    "// SEO-03: A sitemap for french-stream.net is…",
+    "expect(await res.text()).toMatch(/^sitemap:/im);"
+   ],
+   "caseId": "SEO-03",
+   "status": "pending"
+  },
+  {
+   "id": "u-freshconfort-com",
+   "host": "freshconfort.com",
+   "title": [
+    "freshconfort.com: {overall}.",
+    "*The gap: broken links.*"
+   ],
+   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But 7 internal links lead to an error.",
+   "action": "Check your own links after each release, and fix or redirect every one that answers 404.",
+   "tags": [
+    "SEO",
+    "BrokenLinks",
+    "QA"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-05T00:03:15.486Z",
+   "pages": 13,
+   "overall": 57,
+   "areas": {
+    "SEO": 48,
+    "GEO": 91,
+    "Analytics": 97,
+    "Security": 31,
+    "Accessibility": 56,
+    "Performance": 32
+   },
+   "fixLines": [
+    "// FN-06: Every page analyzed on…",
+    "// expect(…) — open the report for the full Playwright sample"
+   ],
+   "caseId": "FN-06",
+   "status": "pending"
+  },
+  {
+   "id": "u-freundlichezaehne-at",
+   "host": "freundlichezaehne.at",
+   "title": [
+    "freundlichezaehne.at: {overall}.",
+    "*The gap: link names.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But links must have discernible text.",
+   "action": "Give every link text that says where it goes. An icon alone needs an aria-label.",
+   "tags": [
+    "Accessibility",
+    "A11y",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-05T00:03:49.710Z",
+   "pages": 9,
+   "overall": 64,
+   "areas": {
+    "SEO": 67,
+    "GEO": 80,
+    "Analytics": 56,
+    "Security": 38,
+    "Accessibility": 74,
+    "Performance": 70
+   },
+   "fixLines": [
+    "Give each link text, or an aria-label when it only holds an icon."
+   ],
+   "caseId": "",
+   "status": "pending"
+  },
+  {
+   "id": "u-friendsweek-com",
+   "host": "friendsweek.com",
+   "title": [
+    "friendsweek.com: {overall}.",
+    "*The gap: HSTS.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.",
+   "action": "Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.",
+   "tags": [
+    "WebSecurity",
+    "HSTS",
+    "HTTPS"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-05T00:04:57.577Z",
+   "pages": 6,
+   "overall": 74,
+   "areas": {
+    "SEO": 81,
+    "GEO": 77,
+    "Analytics": 62,
+    "Security": 46,
+    "Accessibility": 94,
+    "Performance": 85
+   },
+   "fixLines": [
+    "// SEC-02: friendsweek.com sets HSTS",
+    "expect(headers[\"strict-transport-security\"]).toBeTruthy();"
+   ],
+   "caseId": "SEC-02",
+   "status": "pending"
+  },
+  {
+   "id": "u-frimpiantiroma-it",
+   "host": "frimpiantiroma.it",
+   "title": [
+    "frimpiantiroma.it: {overall}.",
+    "*The gap: ARIA roles.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But certain ARIA roles must be contained by particular parents.",
+   "action": "Use native HTML elements first. When you use ARIA roles, nest them the way the role requires.",
+   "tags": [
+    "Accessibility",
+    "ARIA",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-05T00:05:27.898Z",
+   "pages": 9,
+   "overall": 59,
+   "areas": {
+    "SEO": 78,
+    "GEO": 77,
+    "Analytics": 51,
+    "Security": 39,
+    "Accessibility": 44,
+    "Performance": 70
+   },
+   "fixLines": [
+    "// Gap: Certain ARIA roles must be contained by…",
+    "Use native HTML elements first. When you use ARIA roles, nest them the w"
+   ],
+   "caseId": "",
+   "status": "pending"
+  },
+  {
+   "id": "u-frioaire-com",
+   "host": "frioaire.com",
+   "title": [
+    "frioaire.com: {overall}.",
+    "*The gap: alt text.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 700 images have no alt attribute.",
+   "action": "Describe what each image shows in its alt attribute, and use alt=\"\" on purely decorative ones.",
+   "tags": [
+    "Accessibility",
+    "A11y",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-05T00:06:11.275Z",
+   "pages": 20,
+   "overall": 68,
+   "areas": {
+    "SEO": 80,
+    "GEO": 85,
+    "Analytics": 59,
+    "Security": 69,
+    "Accessibility": 33,
+    "Performance": 77
+   },
+   "fixLines": [
+    "// A11Y-01: Images on www.frioaire.com expose a…",
+    "await page.goto(BASE + \"/\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "A11Y-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-friocaf-cl",
+   "host": "friocaf.cl",
+   "title": [
+    "friocaf.cl: {overall}.",
+    "*The gap: form labels.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 19 form controls have no label.",
+   "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
+   "tags": [
+    "Accessibility",
+    "Forms",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-05T00:06:53.582Z",
+   "pages": 20,
+   "overall": 57,
+   "areas": {
+    "SEO": 24,
+    "GEO": 88,
+    "Analytics": 59,
+    "Security": 39,
+    "Accessibility": 51,
+    "Performance": 85
+   },
+   "fixLines": [
+    "// FM-01: Fields on www.friocaf.cl have labels",
+    "await page.goto(BASE + \"/\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "FM-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-friocentro-com",
+   "host": "friocentro.com",
+   "title": [
+    "friocentro.com: {overall}.",
+    "*The gap: the https redirect.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But plain http serves the site without redirecting.",
+   "action": "Redirect every http request to https with one permanent 301, then add HSTS.",
+   "tags": [
+    "WebSecurity",
+    "HTTPS",
+    "Redirects"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-05T00:08:30.165Z",
+   "pages": 9,
+   "overall": 44,
+   "areas": {
+    "SEO": 69,
+    "GEO": 77,
+    "Analytics": 62,
+    "Security": 0,
+    "Accessibility": 12,
+    "Performance": 54
+   },
+   "fixLines": [
+    "// SEC-01: http://friocentro.com/ redirects to…",
+    "expect([301, 302, 307, 308]).toContain(res.status());",
+    "expect(res.headers().location || \"\").toMatch(/^https:\\/\\//);"
+   ],
+   "caseId": "SEC-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-friocostaca-com",
+   "host": "friocostaca.com",
+   "title": [
+    "friocostaca.com: {overall}.",
+    "*The gap: link names.*"
+   ],
+   "body": "Every external link that was checked answered, and AI answer and search crawlers may read the start page. But links must have discernible text.",
+   "action": "Give every link text that says where it goes. An icon alone needs an aria-label.",
+   "tags": [
+    "Accessibility",
+    "A11y",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-05T00:09:09.018Z",
+   "pages": 5,
+   "overall": 61,
+   "areas": {
+    "SEO": 81,
+    "GEO": 85,
+    "Analytics": 51,
+    "Security": 31,
+    "Accessibility": 59,
+    "Performance": 62
+   },
+   "fixLines": [
+    "Give each link text, or an aria-label when it only holds an icon."
+   ],
+   "caseId": "",
+   "status": "pending"
+  },
+  {
+   "id": "u-friomania-com",
+   "host": "friomania.com",
+   "title": [
+    "friomania.com: {overall}.",
+    "*The gap: HSTS.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.",
+   "action": "Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.",
+   "tags": [
+    "WebSecurity",
+    "HSTS",
+    "HTTPS"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-05T00:15:30.547Z",
+   "pages": 4,
+   "overall": 72,
+   "areas": {
+    "SEO": 83,
+    "GEO": 80,
+    "Analytics": 92,
+    "Security": 16,
+    "Accessibility": 82,
+    "Performance": 94
+   },
+   "fixLines": [
+    "// SEC-02: friomania.com sets HSTS",
+    "expect(headers[\"strict-transport-security\"]).toBeTruthy();"
+   ],
+   "caseId": "SEC-02",
+   "status": "pending"
+  },
+  {
+   "id": "u-friomaxsrl-com",
+   "host": "friomaxsrl.com",
+   "title": [
+    "friomaxsrl.com: {overall}.",
+    "*The gap: page titles.*"
+   ],
+   "body": "A sitemap answers with valid URLs, and AI answer and search crawlers may read the start page. But 1 page has no title.",
+   "action": "Give every page a unique title of about 60 characters: the page first, the site second.",
+   "tags": [
+    "SEO",
+    "Titles",
+    "SERP"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-05T00:16:08.357Z",
+   "pages": 20,
+   "overall": 60,
+   "areas": {
+    "SEO": 32,
+    "GEO": 85,
+    "Analytics": 59,
+    "Security": 77,
+    "Accessibility": 30,
+    "Performance": 73
+   },
+   "fixLines": [
+    "// FN-02: friomaxsrl.com has a title",
+    "await page.goto(BASE + \"/\");",
+    "await expect(page).toHaveTitle(/\\S/);"
+   ],
+   "caseId": "FN-02",
+   "status": "pending"
+  },
+  {
+   "id": "u-friopanama-com",
+   "host": "friopanama.com",
+   "title": [
+    "friopanama.com: {overall}.",
+    "*The gap: button names.*"
+   ],
+   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But buttons must have discernible text.",
+   "action": "Give every button text or an aria-label, so a screen reader can announce it.",
+   "tags": [
+    "Accessibility",
+    "A11y",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-05T00:17:22.564Z",
+   "pages": 20,
+   "overall": 49,
+   "areas": {
+    "SEO": 56,
+    "GEO": 80,
+    "Analytics": 51,
+    "Security": 38,
+    "Accessibility": 0,
+    "Performance": 69
+   },
+   "fixLines": [
+    "Give each icon button visible text or an aria-label."
+   ],
+   "caseId": "",
+   "status": "pending"
+  }
+ ]
+}

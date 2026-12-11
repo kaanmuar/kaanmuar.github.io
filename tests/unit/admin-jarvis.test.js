@@ -1910,11 +1910,29 @@ test('email: refusals that name a blocklist are counted by list', async () => {
 		if (/suppression/.test(url)) return json([]);
 		return json([]);
 	};
-	const out = await sources.email({ fetch, env: { SENDGRID_API_KEY: 'k' }, now: NOW.getTime(), days: 7 });
+	const out = await sources.email({
+		fetch,
+		env: { SENDGRID_API_KEY: 'k' },
+		now: NOW.getTime(),
+		days: 7,
+		recentEmailEvents: [
+			{
+				isAlert: true,
+				event: 'bounce',
+				email: 'face@carlosandmunoz.com',
+				ts: NOW.toISOString(),
+				reason: '551 5.7.1 Your IP is black listed by SpamCop.org',
+				ip: '149.72.40.63',
+				category: ['mail-canary'],
+			},
+		],
+	});
 	assert.deepEqual(out.blocklisted, [
-		{ label: 'spamcop', value: 1 },
+		{ label: 'spamcop', value: 2 },
 		{ label: 'unnamed blocklist', value: 1 },
 	]);
+	assert.equal(out.recentAlerts.length, 1);
+	assert.equal(out.recentAlerts[0].event, 'bounce');
 	const rows = core.briefing({
 		external: {
 			email: Object.assign(out, {
@@ -1925,7 +1943,7 @@ test('email: refusals that name a blocklist are counted by list', async () => {
 	});
 	assert.equal(
 		rows.find((r) => r.key === 'email:blocklist').text,
-		'2 emails were refused because the sending IP is on spamcop, unnamed blocklist.'
+		'3 emails were refused because the sending IP is on spamcop, unnamed blocklist.'
 	);
 });
 
@@ -3148,11 +3166,11 @@ test("social: subreddit members come from the Reddit ledger like Telegram's, wit
 test('social: Jarvis can start the Bluesky and Mastodon poster with the Buffer and Page ones, and watches the Reddit app', () => {
 	assert.deepEqual(
 		social.WORKFLOWS.map((w) => w.file),
-		['buffer-batch.yml', 'facebook-page.yml', 'open-social.yml', 'reddit-live.yml']
+		['buffer-batch.yml', 'buffer-media-scout.yml', 'facebook-page.yml', 'open-social.yml', 'reddit-live.yml']
 	);
 	assert.deepEqual(
 		social.WORKFLOWS.filter((w) => !w.watch).map((w) => w.file),
-		['buffer-batch.yml', 'facebook-page.yml', 'open-social.yml']
+		['buffer-batch.yml', 'buffer-media-scout.yml', 'facebook-page.yml', 'open-social.yml']
 	);
 	social.WORKFLOWS.forEach((w) =>
 		assert.ok(fs.existsSync(path.join(__dirname, '../../.github/workflows', w.file)), w.file)
@@ -3645,6 +3663,12 @@ test('marketing (#1722): campaigns read their week, sequence, language, region, 
 		region: 'Brazil',
 	});
 	assert.deepEqual(marketingSrc.parseName('Newsletter'), { week: '', sequence: '', lang: '', region: '' });
+	assert.deepEqual(marketingSrc.parseName('Agency buy-click HTML'), {
+		week: 'Agency',
+		sequence: 'Agency',
+		lang: 'multi',
+		region: 'Worldwide',
+	});
 	assert.equal(
 		marketingSrc.windowOf({
 			schedules: [

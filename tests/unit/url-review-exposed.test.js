@@ -1,6 +1,7 @@
 /**
  * Exposed files (#3085): /.git/, .env, backups, dumps, phpinfo, server status and folder listings.
- * The probes run only for an owner who proved the site; a soft-404 site finds nothing; values never leave.
+ * The probes run only for an owner with the exact-host site proof (DNS TXT or homepage token; #4787). Mailbox "own"
+ * and operator credentials stay locked. A soft-404 site finds nothing; values never leave.
  *
  *   npm run test:review
  */
@@ -344,6 +345,31 @@ test.describe('in a review', () => {
 			[['sec-exposed', 'person', 'info']]
 		);
 		assert.match(run.keys[0].title, /needs a verified owner/);
+	});
+
+	test('mailbox "own" or operator credentials stay locked; only the exact-host site proof opens probes (#4787)', async () => {
+		const own = { reasonCode: 'own', email: 'ana@example.com', proofs: [] };
+		assert.equal(core.ownerProof(own, 'shop.example.com'), 'own');
+		const ownRun = await review({ asker: own });
+		assert.ok(!ownRun.paths.includes('/.env'), ownRun.paths.join(' '));
+		assert.deepEqual(
+			ownRun.keys.map((f) => [f.key, f.verdict, f.severity]),
+			[['sec-exposed', 'person', 'info']]
+		);
+
+		const operator = proofs.operatorRecord({
+			email: 'ana@example.com',
+			host: 'shop.example.com',
+			by: 'carlos@example.com',
+		});
+		const desk = { reasonCode: 'credentials', email: 'ana@example.com', proofs: [operator] };
+		assert.equal(core.ownerProof(desk, 'shop.example.com'), 'credentials');
+		const deskRun = await review({ asker: desk });
+		assert.ok(!deskRun.paths.includes('/.env'), deskRun.paths.join(' '));
+		assert.deepEqual(
+			deskRun.keys.map((f) => [f.key, f.verdict, f.severity]),
+			[['sec-exposed', 'person', 'info']]
+		);
 	});
 
 	test('a sweep, a competitor run or an anonymous run shows nothing about it', async () => {

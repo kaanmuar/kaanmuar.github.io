@@ -31,7 +31,10 @@ const LOAD_TYPES = new Set([
 function stripUrl(raw) {
 	const text = String(raw || '');
 	if (!/^https?:\/\//i.test(text)) return '';
-	return text.replace(/[?#](?<![?#][^\n\r\u2028\u2029?#]*[?#]).*$/, '').slice(0, 200);
+	return text
+		.replace(/[?#](?<![?#][^\n\r\u2028\u2029?#]*[?#]).*$/, '')
+		.replace(/^(https?:\/\/)[^/@]+@/i, '$1')
+		.slice(0, 200);
 }
 
 function initiatorUrl(initiator) {

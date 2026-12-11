@@ -30,6 +30,7 @@
  *   node scripts/engagement-browser/agent.js harvest --cdp <port|url> [network]  pull decrypted cookies from a live Chrome
  *   node scripts/engagement-browser/agent.js pair               a new token for Jarvis (with this Mac's gcloud sign-in)
  *   node scripts/engagement-browser/agent.js install|uninstall|status
+ *   node scripts/engagement-browser/agent.js stories [jpg…]   post Stories to @qalab_live and its discussion chat (#4667, #4676)
  *   any of them: --parallel N   how many Chromes at once (install keeps it for the launchd job)
  *
  * State, the Chrome profiles (chrome, profiles/<network>), kept sessions (sessions/<profile>), the storageState vault
@@ -1298,6 +1299,62 @@ function status() {
 	console.log('log:       ' + path.join(LOGS, 'agent.log') + ' (and <network>.log)');
 }
 
+/** Post Stories to @qalab_live and its linked discussion chat with Carlos's admin WebK session (#4667, #4676).
+ *  Files are optional; without them, uses local media/social-posts/<batch>/story JPGs, newest first. */
+async function stories(files) {
+	const tgStories = require('./telegram-stories');
+	const statuses = await tgStories.remainsAll();
+	for (const s of statuses) {
+		log(
+			'Telegram Stories: ' +
+				s.title +
+				(s.channel && s.channel !== s.title ? ' (@' + s.channel + ')' : '') +
+				' level ' +
+				s.level +
+				', ' +
+				s.remains +
+				' slot(s) left' +
+				(s.error ? ' (' + s.error + ')' : '') +
+				'.'
+		);
+	}
+	const need = Math.max(0, ...statuses.map((s) => s.remains || 0));
+	if (!need) return;
+	let list = (files || []).filter((f) => f && fs.existsSync(f));
+	if (!list.length) {
+		const root = path.resolve(__dirname, '../..');
+		const media = path.join(root, 'media/social-posts');
+		const found = [];
+		for (const batch of fs.readdirSync(media).sort().reverse()) {
+			const dir = path.join(media, batch, 'story');
+			if (!fs.existsSync(dir)) continue;
+			for (const name of fs.readdirSync(dir).filter((n) => /\.jpe?g$/i.test(n))) {
+				found.push(path.join(dir, name));
+			}
+			if (found.length >= need) break;
+		}
+		list = found.slice(0, need);
+	} else {
+		list = list.slice(0, need);
+	}
+	if (!list.length) {
+		log('Telegram Stories: no local story JPGs to post.');
+		return;
+	}
+	for (const file of list) {
+		const caption = 'QA-lab Live Reports · ' + path.basename(file, path.extname(file));
+		log('Telegram Stories: posting ' + path.relative(path.resolve(__dirname, '../..'), file) + ' …');
+		const outs = await tgStories.postStoryAll({ file, caption });
+		for (const out of outs) {
+			if (out.skipped) {
+				log('Telegram Stories: skipped ' + out.title + ' — ' + out.reason);
+				continue;
+			}
+			log('Telegram Stories: story #' + out.storyId + ' on ' + out.title + '.');
+		}
+	}
+}
+
 async function main() {
 	const { n: parallel, rest: args } = P.parallelArg(process.argv.slice(2), process.env);
 	const [cmd, ...rest] = args;
@@ -1322,6 +1379,7 @@ async function main() {
 	if (cmd === 'install') return install(parallel);
 	if (cmd === 'uninstall') return uninstall();
 	if (cmd === 'status') return status();
+	if (cmd === 'stories') return stories(rest.filter((a) => !a.startsWith('--')));
 	if (cmd === 'setup') {
 		if (!readConfig().token) await pair();
 		install(parallel);

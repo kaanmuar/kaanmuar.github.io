@@ -17,8 +17,13 @@ const { say } = require('./url-review-findings-en');
 // is picked by the finding's severity, then by its verdict.
 const DEDUCT = {
 	'sec-backdoored': 60,
+	'sec-secrets': { critical: 40, high: 25 },
 	'sec-http': { fail: 20, risk: 5 },
 	'sec-hsts': { fail: 20, risk: 5 },
+	'sec-tls-protocol': 20,
+	'sec-tls-legacy': 5,
+	'sec-tls-cipher': { high: 15, low: 3 },
+	'sec-dnssec': { fail: 15 },
 	'sec-csp': { high: 25, medium: 20, low: 5 },
 	'sec-csp-bypass': { medium: 10, low: 5 },
 	'sec-frame': 10,
@@ -111,6 +116,12 @@ function fieldsOf(body) {
 
 const contactOk = (value) => /^(mailto:[^\s@]+@[^\s@]+|tel:\+?[0-9][0-9 ().-]{3,}|https?:\/\/\S+)$/i.test(value);
 const MONTH_AHEAD = 366 * 24 * 3600 * 1000;
+const RFC3339 = /^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(\.\d+)?([Zz]|[+-]\d{2}:\d{2})$/;
+const ENCRYPTION_OK = /^(https:\/\/\S+|dns:\S+|openpgp4fpr:[0-9A-Fa-f]{8,})$/i;
+// Preferred-Languages: comma-separated language tags, such as "en, es, fr-CA".
+const LANGUAGES_OK = /^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*(\s*,\s*[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*)*$/;
+const LINK_FIELDS = ['encryption', 'policy', 'acknowledgments', 'hiring', 'canonical'];
+const fieldLine = (row) => row.name.replace(/^./, (c) => c.toUpperCase()) + ': ' + row.value.slice(0, 50);
 
 function sameUrl(a, b) {
 	const norm = (text) =>
@@ -123,7 +134,7 @@ function sameUrl(a, b) {
 
 /* sec: the review's security.txt answer ({ status, url, body, contentType, html }). Returns { present, issues: [{ id,
    detail }] }, issue ids: noExpires, badExpires, farExpires, multipleExpires, badContact, plainHttpContact,
-   canonicalMismatch, wrongType. A file without any Contact line is "present: false": the review already reports that. */
+   canonicalMismatch, wrongType, badEncryption, plainHttpLink, multipleLanguages, badLanguages (#4907). A file without any Contact line is "present: false": the review already reports that. */
 function securityTxtAudit(sec, now) {
 	const empty = { present: false, issues: [] };
 	if (!sec || sec.status !== 200 || sec.html || !/contact\s*:/i.test(sec.body || '')) return empty;
@@ -137,7 +148,8 @@ function securityTxtAudit(sec, now) {
 	if (!expires.length) add('noExpires');
 	else {
 		if (expires.length > 1) add('multipleExpires', String(expires.length));
-		const when = Date.parse(expires[0].value);
+		// RFC 9116 wants an RFC 3339 date-time; Date.parse alone would also accept "Jan 1 2027".
+		const when = RFC3339.test(expires[0].value) ? Date.parse(expires[0].value) : NaN;
 		if (isNaN(when)) add('badExpires', expires[0].value.slice(0, 40));
 		else if (when > clock + MONTH_AHEAD) add('farExpires', expires[0].value.slice(0, 40));
 	}
@@ -146,6 +158,15 @@ function securityTxtAudit(sec, now) {
 	if (bad.length) add('badContact', bad[0].value.slice(0, 60));
 	const plain = contacts.find((field) => /^http:\/\//i.test(field.value));
 	if (plain) add('plainHttpContact', plain.value.slice(0, 60));
+	// Encryption is a link to a key (or an openpgp4fpr/dns URI), never the key itself or a bare fingerprint.
+	const badKey = fields.find((field) => field.name === 'encryption' && !ENCRYPTION_OK.test(field.value));
+	if (badKey) add('badEncryption', badKey.value.slice(0, 40));
+	// The web-link fields must be https, like Contact.
+	const plainLink = fields.find((field) => LINK_FIELDS.indexOf(field.name) !== -1 && /^http:\/\//i.test(field.value));
+	if (plainLink) add('plainHttpLink', fieldLine(plainLink));
+	const languages = fields.filter((field) => field.name === 'preferred-languages');
+	if (languages.length > 1) add('multipleLanguages', String(languages.length));
+	else if (languages.length && !LANGUAGES_OK.test(languages[0].value)) add('badLanguages', languages[0].value.slice(0, 40));
 	const canonical = fields.filter((field) => field.name === 'canonical').map((field) => field.value);
 	if (canonical.length && sec.url && !canonical.some((value) => sameUrl(value, sec.url)))
 		add('canonicalMismatch', canonical[0].slice(0, 80));

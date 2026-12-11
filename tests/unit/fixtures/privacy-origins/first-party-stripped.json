@@ -1,0 +1,20 @@
+{
+  "id": "first-party-stripped",
+  "site": "www.example.com",
+  "browser": {
+    "start": {
+      "thirdParty": {
+        "scripts": ["www.example.com", "cdn.example.com", "static.example.com"],
+        "frames": ["widgets.example.com"]
+      }
+    },
+    "consent": { "before": { "cookies": [] } }
+  },
+  "summary": {
+    "count": 0,
+    "sites": 0,
+    "capped": false,
+    "hosts": []
+  },
+  "findings": []
+}

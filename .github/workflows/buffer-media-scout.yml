@@ -1,0 +1,103 @@
+# Buffer media scout (#4681): every 6h, watch scheduled LinkedIn documents and ledger media failures
+# (Pages /document/ 404s after #4643 / #4679). Writes assets/social/buffer-media.json, learns privately,
+# and when batches need remedia dispatches buffer-batch.yml mode=remedia. Schedule: functions/ops-schedule.js.
+
+name: Buffer media scout
+
+on:
+  schedule:
+    # Every 6 hours at :47 UTC (~02:47 / 08:47 / 14:47 / 20:47 Bogotá)
+    - cron: '47 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Scan and learn only; do not remedia or commit'
+        type: boolean
+        default: false
+      ledger_only:
+        description: 'Skip Buffer API (ledger scan only)'
+        type: boolean
+        default: false
+
+concurrency:
+  group: buffer-media-scout
+  cancel-in-progress: false
+
+jobs:
+  scout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ssh-key: ${{ secrets.LIVE_REPORTS_DEPLOY_KEY }}
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+      - name: Firestore credentials for scout-learn
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          set -euo pipefail
+          if [ -n "${FIREBASE_SERVICE_ACCOUNT:-}" ]; then
+            printf '%s' "$FIREBASE_SERVICE_ACCOUNT" >"$RUNNER_TEMP/firebase-sa.json"
+            echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/firebase-sa.json" >>"$GITHUB_ENV"
+          else
+            echo "::warning::FIREBASE_SERVICE_ACCOUNT missing; buffer-media learn will not sync to Jarvis."
+          fi
+      - name: Scan Buffer media
+        id: scout
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          LEDGER_ONLY: ${{ inputs.ledger_only }}
+        run: |
+          set -euo pipefail
+          flags=()
+          if [ "${DRY_RUN:-false}" = "true" ]; then flags+=(--dry-run); fi
+          if [ "${LEDGER_ONLY:-false}" = "true" ]; then flags+=(--ledger-only); fi
+          node scripts/buffer-media-scout.js "${flags[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Remedia stranded document batches
+        if: ${{ steps.scout.outputs.needs_remedia == 'true' && inputs.dry_run != true }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BATCHES: ${{ steps.scout.outputs.batches }}
+        run: |
+          set -euo pipefail
+          if ! [[ "$BATCHES" =~ ^[a-z0-9_,-]+$ ]]; then
+            echo "::error::batches from the scout are not a safe list"
+            exit 1
+          fi
+          echo "Dispatching remedia for: $BATCHES" | tee -a "$GITHUB_STEP_SUMMARY"
+          gh workflow run buffer-batch.yml \
+            --ref main \
+            -f mode=remedia \
+            -f batch="$BATCHES" \
+            -f dry_run=false
+      - name: Commit findings
+        if: ${{ inputs.dry_run != true && !cancelled() }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add assets/social/buffer-media.json
+          if git diff --cached --quiet; then exit 0; fi
+          total="${{ steps.scout.outputs.total }}"
+          git commit -q -m "Buffer media scout: ${total:-0} finding(s) [skip ci]"
+          for attempt in 1 2 3 4 5; do
+            git push origin HEAD:main && break
+            if [ "$attempt" = 5 ]; then echo "::error::main kept moving; findings were not pushed."; exit 1; fi
+            sleep $((attempt * 5))
+            DATA=$(git rev-parse HEAD)
+            git fetch -q --depth=1 origin main
+            git reset -q --hard FETCH_HEAD
+            if ! git cherry-pick -X theirs "$DATA"; then
+              [ -z "$(git status --porcelain)" ] || exit 1
+              echo "main already has these findings."; exit 0
+            fi
+          done

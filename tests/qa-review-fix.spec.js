@@ -147,9 +147,50 @@ test.describe('Fix what the report found (#3082, #3102)', () => {
 		await expect(page.locator('#findings [data-fix-request]')).toHaveCount(0);
 	});
 
+	test('the top of the report lists the findings to fix first, in plain words, with the ways to fix each (#4696)', async ({
+		page,
+	}) => {
+		await open(page);
+		const queue = page.locator('#fix-queue');
+		await expect(queue).toBeVisible();
+		const rows = queue.locator('.fix-queue-list > li');
+		const top = sample.report.insights.findings
+			.filter((f) => f.rank)
+			.sort((a, b) => a.rank - b.rank)
+			.slice(0, 5);
+		await expect(rows).toHaveCount(Math.min(5, top.length));
+		await expect(rows.first()).toHaveAttribute('data-queue-id', top[0].id);
+		await expect(rows.first().locator('.fix-queue-why')).toContainText('Why it matters');
+		await expect(rows.first().locator('.meta-line').first()).toContainText(/Quick fix|hours|days|not estimated/);
+		await expect(rows.first().locator('[data-fix-get]')).toHaveText('Get the fix');
+		await expect(rows.first().locator('.ask-about')).toBeVisible();
+		await expect(rows.first().locator('[data-fix-request]')).toHaveText('Fix this for me');
+		await expect(queue.locator('[data-fix-package]').first()).toContainText('Package: ');
+		await queue.evaluate((el) => {
+			el.scrollIntoView({ block: 'start' });
+			document.getElementById('dash-overlay').scrollBy(0, -110);
+		});
+		await shot(page, 'fix-queue-en.png');
+		await queue.locator('[data-fix-get]').first().click();
+		await expect(page.locator('#ask-panel')).toBeVisible();
+		await expect(page.locator('#ask-log .ask-me').last()).toHaveText(new RegExp('fix for ' + top[0].id));
+	});
+
+	test('the fix-first queue reads in the page language (#4696)', async ({ page }) => {
+		await open(page, { lang: 'de' });
+		const queue = page.locator('#fix-queue');
+		await queue.evaluate((el) => {
+			el.scrollIntoView({ block: 'start' });
+			document.getElementById('dash-overlay').scrollBy(0, -110);
+		});
+		await expect(queue.locator('.fix-queue-label').first()).toHaveText('Warum das wichtig ist');
+		await expect(queue.locator('[data-fix-request]').first()).toHaveText('Für mich beheben');
+		await shot(page, 'fix-queue-de.png');
+	});
+
 	test("Get the fix opens Ask the report on that finding's fix", async ({ page }) => {
 		await open(page);
-		await page.locator('[data-fix-get="F-01"]').click();
+		await page.locator('#findings [data-fix-get="F-01"]').click();
 		await expect(page.locator('#ask-panel')).toBeVisible();
 		await expect(page.locator('#ask-log .ask-me').last()).toHaveText(/fix for F-01/);
 	});
@@ -184,7 +225,7 @@ test.describe('Fix what the report found (#3082, #3102)', () => {
 
 	test('Fix this for me opens the form on that finding and its package, and the request goes out', async ({ page }) => {
 		const sent = await open(page);
-		await page.locator('[data-fix-request="F-01"]').click();
+		await page.locator('#findings [data-fix-request="F-01"]').click();
 		const sheet = page.locator('#fix-sheet');
 		await expect(sheet).toBeVisible();
 		await expect(sheet.locator('input[value="F-01"]')).toBeChecked();
@@ -212,7 +253,7 @@ test.describe('Fix what the report found (#3082, #3102)', () => {
 	}) => {
 		const sent = await open(page);
 		const dns = fixOffers.packageById('email-dns');
-		await page.locator('[data-fix-package="email-dns"]').click();
+		await page.locator('#fix-offer [data-fix-package="email-dns"]').click();
 		const sheet = page.locator('#fix-sheet');
 		await expect(sheet.locator('select[name=package]')).toHaveValue('email-dns');
 		await expect(sheet.locator('input[name=finding]:checked')).toHaveCount(2);
@@ -365,7 +406,7 @@ test.describe('Fix what the report found (#3082, #3102)', () => {
 		const card = page.locator('#findings .finding', { has: page.locator('.id', { hasText: /^F-01$/ }) });
 		await card.evaluate((el) => el.scrollIntoView({ block: 'center' }));
 		await shot(page, 'fix-finding-card-es.png');
-		await page.locator('[data-fix-request="F-01"]').click();
+		await page.locator('#findings [data-fix-request="F-01"]').click();
 		const sheet = page.locator('#fix-sheet');
 		await expect(sheet.locator('h2')).toHaveText('Pídenos que lo arreglemos');
 		const box = await sheet.boundingBox();

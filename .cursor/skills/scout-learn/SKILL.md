@@ -2,8 +2,9 @@
 name: scout-learn
 description: >-
   Shared scout learning loop (#4237). Use when running or changing tool-scout,
-  engagement/meta scout, field-sweep, trending drafts, or GitHub scoutPart; when
-  Carlos answers a scout question; or when teaching Jarvis about scout knowledge.
+  engagement/meta scout, field-sweep, trending drafts, hound, buffer-media,
+  promoter, agency-prospect, or GitHub scoutPart; when Carlos answers a scout
+  question; or when teaching Jarvis about scout knowledge.
 ---
 
 # Scout learn
@@ -16,13 +17,22 @@ Jarvis **Learn** tab (web + Android) shows all scouts live and lets Carlos decid
 
 | Scout | Entrypoint | Persist |
 |---|---|---|
-| `tool` | `scripts/tool-scout.js` | Firestore (+ private `tool-scout-data` / local cache) |
-| `engagement` | `functions/meta-scout.js` | Firestore `jarvis_settings/scout-learn-engagement` |
-| `field-sweep` | `scripts/field-sweep.js` | Firestore (local cache ok) |
-| `trending` | `scripts/scout-trending-drafts.js` | Firestore (local cache ok) |
-| `hound` | `scripts/hound-scouts.js` | Firestore (+ `hound-scouts-data` / `assets/social/hound-queue.json`) |
+| `tool` | `scripts/tool-scout.js` | Firestore (+ `tool-scout-data`) |
+| `engagement` | `functions/meta-scout.js` | Firestore via `learnDb` |
+| `field-sweep` | `scripts/field-sweep.js` | Firestore (CI `FIREBASE_SERVICE_ACCOUNT`) |
+| `trending` | `scripts/scout-trending-drafts.js` | Firestore (CI `FIREBASE_SERVICE_ACCOUNT`) |
+| `hound` | `scripts/hound-scouts.js` | Firestore (+ `hound-scouts-data`) |
+| `buffer-media` | `scripts/buffer-media-scout.js` | Firestore (CI `FIREBASE_SERVICE_ACCOUNT`) |
+| `promoter` | `scripts/promoter-scout.js` | Firestore (+ `promoter-scout-data`); outreach stays human-gated |
+| `agency-prospect` | `scripts/agency-scout-ingest.js` (stats from `qa-lab-outreach`) | Firestore; Instantly buy-click stays operational-only (`marketing_sync.agency`) |
+| `live-reports` | `functions/live-reports-scout.js` (+ `scripts/live-reports-scout.js`) | Firestore `jarvis_settings/scout-learn-live-reports` |
+| `pages-weight` | `functions/pages-weight-scout.js` (cloud `pagesWeightScout`; read-only `scripts/pages-weight-scout.js`) | Firestore `jarvis_settings/scout-learn-pages-weight` |
+| `repo-clones` | `scripts/repo-clone-scout.js` | Firestore `jarvis_settings/scout-learn-repo-clones` (CI `FIREBASE_SERVICE_ACCOUNT`) |
 
-Cadence (`ASK_EVERY_MS`): tool 7d, engagement 2d, field-sweep/trending 3d, hound 2d.
+Cadence (`ASK_EVERY_MS`): tool 7d, engagement 2d, field-sweep/trending 3d, hound 2d, buffer-media 1d, promoter/agency-prospect 7d, live-reports 2d, pages-weight 7d, repo-clones 7d.
+
+**Coverage contract (#4714):** every `SCOUTS` id must appear in Jarvis health rows, Learn labels/panels (web+Android), and (for CLI scouts) a post-run `learnFile`+`syncFile` path with Firestore creds in CI. Aliases: `agency`→`agency-prospect`, `field`→`field-sweep`, `buffer`→`buffer-media`, `clones`→`repo-clones`.
+
 
 ## After a run
 

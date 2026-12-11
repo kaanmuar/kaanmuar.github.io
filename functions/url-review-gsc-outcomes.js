@@ -185,6 +185,45 @@ function cannibalizationFindings(gscRows, opts) {
 	return findings;
 }
 
+function resolveCannibalRows(gsc) {
+	if (!gsc) return [];
+	if (Array.isArray(gsc.cannibalization)) return gsc.cannibalization;
+	return cannibalizationFindings(gsc.queryPages || [], { minImpressions: gsc.minImpressions });
+}
+
+/**
+ * Structured query → owner + rivals map for report consumers (#4885).
+ * @param {object} gsc same shape as findings()
+ * @param {{limit?:number}} [opts]
+ */
+function cannibalMap(gsc, opts) {
+	const rows = resolveCannibalRows(gsc);
+	if (!rows.length) return null;
+	const limit = opts && opts.limit != null ? opts.limit : 100;
+	const slice = rows.slice(0, limit);
+	const byQuery = {};
+	for (const row of slice) {
+		byQuery[row.query] = { owner: row.owner, rivals: row.rivals.slice() };
+	}
+	return {
+		version: 1,
+		queries: rows.length,
+		byQuery,
+		rows: slice.map((row) => ({
+			query: row.query,
+			owner: row.owner,
+			rivals: row.rivals.slice(),
+			action: row.action,
+			pages: (row.pages || []).map((p) => ({
+				path: p.path,
+				clicks: p.clicks,
+				impressions: p.impressions,
+				position: p.position,
+			})),
+		})),
+	};
+}
+
 function findings(gsc, add) {
 	if (!gsc || !add) return null;
 	const decay = Array.isArray(gsc.decay)
@@ -197,9 +236,7 @@ function findings(gsc, add) {
 				posSlip: gsc.posSlip,
 				minImpressions: gsc.minImpressions,
 			});
-	const cannibal = Array.isArray(gsc.cannibalization)
-		? gsc.cannibalization
-		: cannibalizationFindings(gsc.queryPages || [], { minImpressions: gsc.minImpressions });
+	const cannibal = resolveCannibalRows(gsc);
 
 	let emitted = 0;
 	if (decay.length) {
@@ -266,6 +303,8 @@ module.exports = {
 	pageKey,
 	gscDecayFindings,
 	cannibalizationFindings,
+	resolveCannibalRows,
+	cannibalMap,
 	findings,
 	DEFAULT_CLICK_DROP,
 	DEFAULT_POS_SLIP,

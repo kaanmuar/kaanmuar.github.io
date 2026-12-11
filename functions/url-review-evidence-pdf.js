@@ -1,14 +1,55 @@
 'use strict';
 
-/* Attack-source evidence PDF for paid reports only (#3925). */
+/* Attack-source evidence PDF for paid reports only (#3925).
+ * Structured evidence pack manifest (#4697) rides alongside the PDF. */
 
+const crypto = require('crypto');
 const targeted = require('./url-review-targeted');
 const watchCases = require('./url-review-watch');
 const findingsCopy = require('./url-review-findings-copy');
 const customerMail = require('./url-review-customer-mail');
 const playbooks = require('./url-review-playbooks');
+const complianceMap = require('./url-review-compliance-map');
+const stagingGate = require('./url-review-staging-gate');
+const perfEvidence = require('./url-review-perf-evidence');
+const noncyberEvidence = require('./url-review-noncyber-evidence');
+
+// The deployed revision, so an auditor can tie the pack to the code that produced it.
+function toolVersion(opts) {
+	return String((opts && opts.toolVersion) || process.env.K_REVISION || '').slice(0, 64);
+}
 
 const FINDING_KEYS = watchCases.TARGETED_KEYS.slice();
+
+const SEV_RANK = { critical: 0, high: 1, medium: 2, low: 3, info: 4 };
+const EXEC_MAX_ROWS = 8;
+const EXEC_EVIDENCE_MAX = 160;
+
+function normalizeAudience(audience) {
+	const key = String(audience || 'technical').toLowerCase();
+	return key === 'executive' ? 'executive' : 'technical';
+}
+
+function shortenText(text, max) {
+	const s = String(text || '').trim();
+	if (s.length <= max) return s;
+	return s.slice(0, Math.max(0, max - 1)).trimEnd() + '…';
+}
+
+function sortBySeverity(list) {
+	return list.slice().sort((a, b) => {
+		const ra = SEV_RANK[String(a.level || 'low').toLowerCase()];
+		const rb = SEV_RANK[String(b.level || 'low').toLowerCase()];
+		return (ra == null ? 9 : ra) - (rb == null ? 9 : rb);
+	});
+}
+
+function rowsForAudience(list, audience) {
+	if (normalizeAudience(audience) !== 'executive') return list;
+	return sortBySeverity(list)
+		.slice(0, EXEC_MAX_ROWS)
+		.map((row) => Object.assign({}, row, { evidence: shortenText(row.evidence, EXEC_EVIDENCE_MAX) }));
+}
 
 // Names must match `sourcesRead` in url-review-targeted.js — never invent others.
 const SOURCE_HINTS = {
@@ -24,6 +65,8 @@ const SOURCE_HINTS = {
 const LABEL = {
 	en: {
 		title: 'Attack-source evidence',
+		titleExecutive: 'Attack-source executive summary',
+		nextActions: 'Next actions',
 		host: 'Host',
 		runDate: 'Review run (UTC)',
 		checksRead: 'Sources checked',
@@ -39,10 +82,27 @@ const LABEL = {
 		attribution: 'Attribution',
 		footer: 'QA-lab URL Review · paid report only',
 		file: 'attack-evidence',
+		perfTitle: 'Performance evidence',
+		perfFile: 'perf-evidence',
+		colFix: 'Fix',
+		headOrderTitle: 'Suggested <head> order',
+		headOrderNote:
+			'Same weights the review scored the head with: charset, viewport and title first, then preconnects, async scripts, styles, blocking scripts, preloads, deferred scripts.',
+		headOrderMove: 'Move',
+		headOrderPos: 'from position {from} to {to}',
+		headOrderCut: 'The head is longer than the list the review kept; only the first elements are placed.',
+		headOrderScore: 'Order score {score}/100 · {inversions} out-of-order pairs in {total} elements',
+		carbonTitle: 'Page weight and carbon',
+		carbonLine: '{kb} kB · {rating} · {grams} g CO2e per view (estimate, not scored)',
+		privacyTitle: 'Privacy evidence',
+		formsTitle: 'Forms and layout evidence',
+		seoTitle: 'Search and AI-readiness evidence',
 		sev: { critical: 'critical', high: 'high', medium: 'medium', low: 'low', info: 'info' },
 	},
 	es: {
 		title: 'Evidencia de fuentes de ataque',
+		titleExecutive: 'Resumen ejecutivo de fuentes de ataque',
+		nextActions: 'Próximos pasos',
 		host: 'Sitio',
 		runDate: 'Revisión (UTC)',
 		checksRead: 'Fuentes consultadas',
@@ -58,10 +118,27 @@ const LABEL = {
 		attribution: 'Atribución',
 		footer: 'QA-lab URL Review · solo informe de pago',
 		file: 'evidencia-ataque',
+		perfTitle: 'Evidencia de rendimiento',
+		perfFile: 'evidencia-rendimiento',
+		colFix: 'Solución',
+		headOrderTitle: 'Orden sugerido de <head>',
+		headOrderNote:
+			'Mismos pesos con que la revisión puntuó el head: charset, viewport y título primero, luego preconnect, scripts async, estilos, scripts bloqueantes, precargas y scripts diferidos.',
+		headOrderMove: 'Mover',
+		headOrderPos: 'de la posición {from} a la {to}',
+		headOrderCut: 'El head es más largo que la lista que guardó la revisión; solo se ordenan los primeros elementos.',
+		headOrderScore: 'Puntuación de orden {score}/100 · {inversions} pares desordenados en {total} elementos',
+		carbonTitle: 'Peso de página y carbono',
+		carbonLine: '{kb} kB · {rating} · {grams} g CO2e por visita (estimación, sin puntuar)',
+		privacyTitle: 'Evidencia de privacidad',
+		formsTitle: 'Evidencia de formularios y diseño',
+		seoTitle: 'Evidencia de búsqueda y IA',
 		sev: { critical: 'crítico', high: 'alto', medium: 'medio', low: 'bajo', info: 'informativo' },
 	},
 	pt: {
 		title: 'Evidências de fontes de ataque',
+		titleExecutive: 'Resumo executivo de fontes de ataque',
+		nextActions: 'Próximas ações',
 		host: 'Site',
 		runDate: 'Revisão (UTC)',
 		checksRead: 'Fontes consultadas',
@@ -81,6 +158,8 @@ const LABEL = {
 	},
 	de: {
 		title: 'Angriffsquellen-Nachweise',
+		titleExecutive: 'Angriffsquellen — Managementkurzüberblick',
+		nextActions: 'Nächste Schritte',
 		host: 'Website',
 		runDate: 'Prüfung (UTC)',
 		checksRead: 'Gelesene Quellen',
@@ -100,6 +179,8 @@ const LABEL = {
 	},
 	fr: {
 		title: 'Preuves des sources d’attaque',
+		titleExecutive: 'Synthèse exécutive des sources d’attaque',
+		nextActions: 'Prochaines actions',
 		host: 'Site',
 		runDate: 'Analyse (UTC)',
 		checksRead: 'Sources lues',
@@ -119,6 +200,8 @@ const LABEL = {
 	},
 	it: {
 		title: 'Evidenze dalle fonti di attacco',
+		titleExecutive: 'Sintesi esecutiva delle fonti di attacco',
+		nextActions: 'Azioni successive',
 		host: 'Sito',
 		runDate: 'Revisione (UTC)',
 		checksRead: 'Fonti lette',
@@ -184,6 +267,50 @@ function sourceLines(lang, block) {
 	if (read.length) out.push(label(lang, 'sourcesReadLabel') + ': ' + read.join(', ') + '.');
 	if (skipped.length) out.push(label(lang, 'sourcesSkippedLabel') + ': ' + skipped.join(', ') + '.');
 	return out;
+}
+
+// Executive PDFs name fewer sources and skip deep duplicate lines (#4838).
+function checksForPage(lang, targetedBlock, deepBlock, audience) {
+	if (normalizeAudience(audience) !== 'executive') {
+		return sourceLines(lang, targetedBlock).concat(
+			deepBlock ? sourceLines(lang, deepBlock).map((line) => label(lang, 'deepTag') + ' · ' + line) : []
+		);
+	}
+	const read = Array.isArray(targetedBlock && targetedBlock.sourcesRead) ? targetedBlock.sourcesRead : [];
+	if (!read.length) return [label(lang, 'noSources')];
+	const cap = 4;
+	const names = read.length > cap ? read.slice(0, cap).join(', ') + '…' : read.join(', ');
+	const tail = read.length > cap ? ' (' + read.length + ')' : '';
+	return [label(lang, 'sourcesReadLabel') + ': ' + names + tail + '.'];
+}
+
+function nextActionsBlock(record, lang, audience) {
+	if (normalizeAudience(audience) !== 'executive') return '';
+	const report = (record && record.report) || {};
+	const findings = report.insights && Array.isArray(report.insights.findings) ? report.insights.findings : [];
+	const open = findings.filter(
+		(row) => row && (row.verdict === 'fail' || row.verdict === 'risk') && row.severity !== 'info'
+	);
+	const ranked = sortBySeverity(
+		open.map((row) => ({
+			level: row.severity || 'low',
+			title: findingLine(lang, row, 'title'),
+		}))
+	);
+	const titles = ranked
+		.map((row) => row.title)
+		.filter(Boolean)
+		.filter((title, index, list) => list.indexOf(title) === index)
+		.slice(0, 8);
+	if (!titles.length) return '';
+	const esc = customerMail.esc;
+	return (
+		'<h2>' +
+		esc(label(lang, 'nextActions')) +
+		'</h2><ol class="fixrows">' +
+		titles.map((title) => '<li>' + esc(title) + '</li>').join('') +
+		'</ol>'
+	);
 }
 
 function sourcesForKey(key, targeted) {
@@ -271,6 +398,234 @@ function rows(record, lang) {
 	return base.concat(deepRows(record, lang));
 }
 
+function fill(text, vars) {
+	return String(text).replace(/\{(\w+)\}/g, (_, name) => (vars[name] == null ? '' : String(vars[name])));
+}
+
+// The perf lane's evidence (#4926): open Core Web Vitals, <head> order and carbon findings, localised, plus the
+// structured blocks behind them. Executive audiences get the findings only (shorter, no reorder list).
+function perf(record, lang, audience) {
+	const report = (record && record.report) || {};
+	const picked = perfEvidence.pick(report);
+	const executive = normalizeAudience(audience) === 'executive';
+	const list = picked.findings.map((finding) => ({
+		key: finding.key,
+		kind: perfEvidence.kindOf(finding.key),
+		title: findingLine(lang, finding, 'title'),
+		level: finding.severity || 'low',
+		evidence: findingLine(lang, finding, 'evidence'),
+		fix: findingLine(lang, finding, 'fix'),
+	}));
+	const rowsOut = executive
+		? sortBySeverity(list)
+				.slice(0, EXEC_MAX_ROWS)
+				.map((row) =>
+					Object.assign({}, row, {
+						evidence: shortenText(row.evidence, EXEC_EVIDENCE_MAX),
+						fix: shortenText(row.fix, EXEC_EVIDENCE_MAX),
+					})
+				)
+		: sortBySeverity(list);
+	return {
+		rows: rowsOut,
+		carbon: picked.carbon,
+		headOrder: picked.headOrder,
+		headOrderFix: executive ? null : picked.headOrderFix,
+	};
+}
+
+function perfBlock(data, lang) {
+	if (!data.rows.length) return '';
+	const esc = customerMail.esc;
+	const head = (key) => '<th>' + esc(label(lang, key)) + '</th>';
+	let out =
+		'<h2>' +
+		esc(label(lang, 'perfTitle')) +
+		'</h2><table><thead><tr>' +
+		head('colFinding') +
+		head('colLevel') +
+		head('colDetail') +
+		head('colFix') +
+		'</tr></thead><tbody>' +
+		data.rows
+			.map(
+				(row) =>
+					'<tr><td>' +
+					esc(row.title) +
+					'</td><td class="lvl">' +
+					esc(sevLabel(lang, row.level)) +
+					'</td><td>' +
+					esc(row.evidence) +
+					'</td><td>' +
+					esc(row.fix) +
+					'</td></tr>'
+			)
+			.join('') +
+		'</tbody></table>';
+	if (data.carbon) {
+		out +=
+			'<p class="checks"><strong>' +
+			esc(label(lang, 'carbonTitle')) +
+			':</strong> ' +
+			esc(
+				fill(label(lang, 'carbonLine'), {
+					kb: Math.max(1, Math.round(data.carbon.bytes / 1000)),
+					rating: data.carbon.rating,
+					grams: data.carbon.grams,
+				})
+			) +
+			'</p>';
+	}
+	if (data.headOrder) {
+		out +=
+			'<p class="checks">' +
+			esc(
+				fill(label(lang, 'headOrderScore'), {
+					score: data.headOrder.score,
+					inversions: data.headOrder.inversions,
+					total: data.headOrder.total,
+				})
+			) +
+			'</p>';
+	}
+	if (data.headOrderFix) {
+		const fix = data.headOrderFix;
+		out +=
+			'<h3>' +
+			esc(label(lang, 'headOrderTitle')) +
+			'</h3><p class="checks">' +
+			esc(label(lang, 'headOrderNote')) +
+			'</p>' +
+			(fix.truncated ? '<p class="checks">' + esc(label(lang, 'headOrderCut')) + '</p>' : '') +
+			'<ol class="fixrows">' +
+			fix.moves
+				.slice()
+				.sort((a, b) => a.to - b.to)
+				.map(
+					(move) =>
+						'<li>' +
+						esc(label(lang, 'headOrderMove')) +
+						' <code>' +
+						esc(move.snippet) +
+						'</code> ' +
+						esc(fill(label(lang, 'headOrderPos'), { from: move.from, to: move.to })) +
+						'</li>'
+				)
+				.join('') +
+			'</ol>';
+	}
+	return out;
+}
+
+const NONCYBER_PDF_KINDS = ['privacy', 'forms', 'seo'];
+const NONCYBER_TITLE_KEY = {
+	privacy: 'privacyTitle',
+	forms: 'formsTitle',
+	seo: 'seoTitle',
+};
+
+function noncyberRow(lang, finding, audience) {
+	const executive = normalizeAudience(audience) === 'executive';
+	return {
+		key: finding.key,
+		title: findingLine(lang, finding, 'title'),
+		level: finding.severity || 'low',
+		evidence: findingLine(lang, finding, 'evidence'),
+		fix: findingLine(lang, finding, 'fix'),
+		executive,
+	};
+}
+
+function noncyberLaneRows(record, kind, lang, audience) {
+	const report = (record && record.report) || {};
+	const picked = noncyberEvidence.pick(report, kind);
+	if (!picked || picked.status !== 'filled' || !picked.findings.length) return [];
+	let list = sortBySeverity(picked.findings.map((finding) => noncyberRow(lang, finding, audience)));
+	const executive = normalizeAudience(audience) === 'executive';
+	if (executive) {
+		list = list
+			.slice(0, EXEC_MAX_ROWS)
+			.map((row) =>
+				Object.assign({}, row, {
+					evidence: shortenText(row.evidence, EXEC_EVIDENCE_MAX),
+					fix: shortenText(row.fix, EXEC_EVIDENCE_MAX),
+				})
+			);
+	}
+	return list;
+}
+
+function noncyberHasOpen(record) {
+	return NONCYBER_PDF_KINDS.some((kind) => noncyberLaneRows(record, kind, 'en', 'technical').length > 0);
+}
+
+function noncyberManifestLane(record, kind, lang, audience) {
+	const report = (record && record.report) || {};
+	const picked = noncyberEvidence.pick(report, kind);
+	if (!picked || picked.status === 'unknown') return null;
+	const section = {
+		kind: picked.kind,
+		status: picked.status,
+		reservedOpenCount: picked.reservedOpenCount || 0,
+		findings: [],
+	};
+	if (picked.deferred) section.deferred = picked.deferred;
+	if (picked.status === 'filled') {
+		section.findings = noncyberLaneRows(record, kind, lang, audience).map((row) => ({
+			key: row.key,
+			title: row.title,
+			severity: row.level,
+			detail: row.evidence,
+			fix: row.fix,
+		}));
+	}
+	return section;
+}
+
+function noncyberManifestLanes(record, lang, audience) {
+	const lanes = {};
+	for (const kind of noncyberEvidence.registeredKinds()) {
+		lanes[kind] = noncyberManifestLane(record, kind, lang, audience);
+	}
+	return lanes;
+}
+
+function noncyberBlock(record, lang, audience) {
+	const esc = customerMail.esc;
+	const head = (key) => '<th>' + esc(label(lang, key)) + '</th>';
+	let out = '';
+	for (const kind of NONCYBER_PDF_KINDS) {
+		const rows = noncyberLaneRows(record, kind, lang, audience);
+		if (!rows.length) continue;
+		const titleKey = NONCYBER_TITLE_KEY[kind];
+		out +=
+			'<h2>' +
+			esc(label(lang, titleKey)) +
+			'</h2><table><thead><tr>' +
+			head('colFinding') +
+			head('colLevel') +
+			head('colDetail') +
+			head('colFix') +
+			'</tr></thead><tbody>' +
+			rows
+				.map(
+					(row) =>
+						'<tr><td>' +
+						esc(row.title) +
+						'</td><td class="lvl">' +
+						esc(sevLabel(lang, row.level)) +
+						'</td><td>' +
+						esc(row.evidence) +
+						'</td><td>' +
+						esc(row.fix) +
+						'</td></tr>'
+				)
+				.join('') +
+			'</tbody></table>';
+	}
+	return out;
+}
+
 function paidReport(record) {
 	return !!record && record.paid === true && record.status !== 'stopped';
 }
@@ -280,7 +635,8 @@ function meta(record) {
 		return { ok: false, reason: 'This evidence PDF is only for a paid report.', rows: [] };
 	}
 	const list = rows(record, record.lang);
-	if (!list.length) {
+	// A paid report with only open perf or non-cyber findings still gets the pack (#4926, #4951).
+	if (!list.length && !perf(record, record.lang, 'technical').rows.length && !noncyberHasOpen(record)) {
 		return { ok: false, reason: 'This report has no attack-source findings to list.', rows: [] };
 	}
 	return { ok: true, rows: list };
@@ -347,7 +703,8 @@ function trustLabel(lang, key) {
 	return (TRUST_LABEL[code] || TRUST_LABEL.en)[key] || TRUST_LABEL.en[key];
 }
 
-function trustBlock(report, lang) {
+function trustBlock(report, lang, audience) {
+	const exec = normalizeAudience(audience) === 'executive';
 	const ins = report && report.insights;
 	const trust = ins && ins.trust;
 	if (!trust || !trust.grade) return '';
@@ -384,7 +741,7 @@ function trustBlock(report, lang) {
 		(trust.capped ? ' · ' + esc(trustLabel(lang, 'capped')) : '') +
 		'</p>' +
 		(fix ? '<h3>' + esc(trustLabel(lang, 'fixFirst')) + '</h3><ol class="fixrows">' + fix + '</ol>' : '') +
-		(helmet ? '<h3>' + esc(trustLabel(lang, 'helmet')) + '</h3><pre>' + esc(helmet) + '</pre>' : '')
+		(helmet && !exec ? '<h3>' + esc(trustLabel(lang, 'helmet')) + '</h3><pre>' + esc(helmet) + '</pre>' : '')
 	);
 }
 
@@ -439,24 +796,36 @@ const PDF_STYLE =
 	'.book{break-inside:avoid}.phase{margin:2mm 0 0}ul,ol{margin:1mm 0 0;padding-left:5mm}' +
 	'.checks{font-size:9pt;color:#3f5c60;margin:0 0 2mm}.foot{margin-top:6mm;padding-top:3mm;border-top:1px solid #d4e2e3;font-size:8pt;color:#5a7174}';
 
+// A staging run's PDF carries the mark under the title and faintly across every printed page (#4713).
+const STAGING_STYLE =
+	'.stg{display:inline-block;margin:0 0 4mm;padding:1.5mm 3mm;border:1.5px solid #b3261e;color:#b3261e;font-weight:700;font-size:9pt;letter-spacing:.12em}' +
+	'.wm{position:fixed;top:45%;left:0;right:0;text-align:center;font-size:54pt;font-weight:700;letter-spacing:.08em;color:rgba(179,38,30,.08);transform:rotate(-28deg);pointer-events:none}';
+
 function page(record, options) {
 	const opts = options || {};
+	const audience = normalizeAudience(opts.audience);
+	const executive = audience === 'executive';
+	const stagingRun = stagingGate.isStaging(record);
+	const mark = stagingRun ? stagingGate.WATERMARK : '';
 	const lang = customerMail.langOf(opts.lang || (record && record.lang));
 	const report = (record && record.report) || {};
 	const targetedBlock = report.targeted || {};
-	const list = rows(record, lang);
+	const list = rowsForAudience(rows(record, lang), audience);
+	const perfData = perf(record, lang, audience);
+	// A report with open perf findings and no attack-source rows is a perf evidence pack (#4926).
+	const perfOnly = !list.length && perfData.rows.length > 0;
+	const titleKey = perfOnly ? 'perfTitle' : executive ? 'titleExecutive' : 'title';
 	const runAt = stamp(report.fetchedAt || targetedBlock.checkedAt || (record && record.createdAt));
 	const host = String(report.host || '');
 	const id = String(report.id || (record && record.id) || '');
 	const deepBlock = record && record.deep && typeof record.deep === 'object' ? record.deep : null;
-	const checks = sourceLines(lang, targetedBlock).concat(
-		deepBlock ? sourceLines(lang, deepBlock).map((line) => label(lang, 'deepTag') + ' · ' + line) : []
-	);
+	const checks = checksForPage(lang, targetedBlock, deepBlock, audience);
 	const attr = (Array.isArray(targetedBlock.attributions) ? targetedBlock.attributions : []).concat(
 		(deepBlock && Array.isArray(deepBlock.attributions) ? deepBlock.attributions : []).filter(
 			(line) => (targetedBlock.attributions || []).indexOf(line) === -1
 		)
 	);
+	const controls = complianceMap.pack(record, { lang, variant: opts && opts.variant, toolVersion: toolVersion(opts) });
 	const tableRows = list
 		.map(
 			(row) =>
@@ -477,15 +846,20 @@ function page(record, options) {
 		'<!DOCTYPE html><html lang="' +
 		lang +
 		'"><head><meta charset="utf-8"><title>' +
-		customerMail.esc(label(lang, 'title')) +
+		(mark ? mark + ' · ' : '') +
+		customerMail.esc(label(lang, titleKey)) +
 		' · ' +
 		customerMail.esc(host) +
 		'</title><style>' +
 		PDF_STYLE +
+		complianceMap.STYLE +
+		(mark ? STAGING_STYLE : '') +
 		'</style></head><body>' +
+		(mark ? '<div class="wm" aria-hidden="true">' + mark + '</div>' : '') +
 		'<h1>' +
-		customerMail.esc(label(lang, 'title')) +
+		customerMail.esc(label(lang, titleKey)) +
 		'</h1>' +
+		(mark ? '<p class="stg">' + mark + '</p>' : '') +
 		'<p class="meta"><strong>' +
 		customerMail.esc(label(lang, 'host')) +
 		':</strong> ' +
@@ -496,39 +870,47 @@ function page(record, options) {
 		customerMail.esc(runAt) +
 		(id ? ' · <code>' + customerMail.esc(id) + '</code>' : '') +
 		'</p>' +
-		'<h2>' +
-		customerMail.esc(label(lang, 'checksRead')) +
-		'</h2>' +
-		checks.map((line) => '<p class="checks">' + customerMail.esc(line) + '</p>').join('') +
-		'<table><thead><tr><th>' +
-		customerMail.esc(label(lang, 'colFinding')) +
-		'</th><th>' +
-		customerMail.esc(label(lang, 'colLevel')) +
-		'</th><th>' +
-		customerMail.esc(label(lang, 'colSource')) +
-		'</th><th>' +
-		customerMail.esc(label(lang, 'colTime')) +
-		'</th><th>' +
-		customerMail.esc(label(lang, 'colDetail')) +
-		'</th></tr></thead><tbody>' +
-		tableRows +
-		'</tbody></table>' +
-		trustBlock(report, lang) +
-		playbookBlock(list, lang) +
-		(list.length
+		(perfOnly
+			? ''
+			: '<h2>' +
+				customerMail.esc(label(lang, 'checksRead')) +
+				'</h2>' +
+				checks.map((line) => '<p class="checks">' + customerMail.esc(line) + '</p>').join('')) +
+		(perfOnly
+			? ''
+			: '<table><thead><tr><th>' +
+				customerMail.esc(label(lang, 'colFinding')) +
+				'</th><th>' +
+				customerMail.esc(label(lang, 'colLevel')) +
+				'</th><th>' +
+				customerMail.esc(label(lang, 'colSource')) +
+				'</th><th>' +
+				customerMail.esc(label(lang, 'colTime')) +
+				'</th><th>' +
+				customerMail.esc(label(lang, 'colDetail')) +
+				'</th></tr></thead><tbody>' +
+				tableRows +
+				'</tbody></table>') +
+		perfBlock(perfData, lang) +
+		noncyberBlock(record, lang, audience) +
+		nextActionsBlock(record, lang, audience) +
+		trustBlock(report, lang, audience) +
+		(executive ? '' : playbookBlock(list, lang)) +
+		(list.length && !executive
 			? '<div class="foot"><strong>' +
 				customerMail.esc(label(lang, 'attribution')) +
 				' (IRM):</strong> ' +
 				customerMail.esc(playbooks.attribution(lang)) +
 				'</div>'
 			: '') +
-		(attr.length
+		(attr.length && !executive
 			? '<div class="foot"><strong>' +
 				customerMail.esc(label(lang, 'attribution')) +
 				':</strong> ' +
 				customerMail.esc(attr.join(' · ')) +
 				'</div>'
 			: '') +
+		(controls.ok ? complianceMap.html(controls.pack, customerMail.esc) : '') +
 		'<div class="foot">' +
 		customerMail.esc(label(lang, 'footer')) +
 		'</div></body></html>';
@@ -537,15 +919,134 @@ function page(record, options) {
 			.replace(/[^a-z0-9.-]/gi, '-')
 			.replace(/-+/g, '-')
 			.slice(0, 60) || 'site';
-	return { html, filename: 'qa-lab-' + slug + '-' + label(lang, 'file') + '.pdf' };
+	return {
+		html,
+		filename: 'qa-lab-' + (mark ? 'staging-' : '') + slug + '-' + label(lang, perfOnly ? 'perfFile' : 'file') + '.pdf',
+	};
+}
+
+function hashBytes(buf) {
+	if (buf == null || buf === '') return '';
+	const raw = Buffer.isBuffer(buf) ? buf : Buffer.from(String(buf), typeof buf === 'string' ? 'utf8' : undefined);
+	return crypto.createHash('sha256').update(raw).digest('hex');
+}
+
+// Auditor-ready JSON next to the PDF (#4697). Paid reports only; same gate as meta().
+function manifest(record, opts) {
+	const options = opts || {};
+	const lang = customerMail.langOf(options.lang || (record && record.lang) || 'en');
+	const gate = meta(record);
+	if (!gate.ok) {
+		return { ok: false, reason: gate.reason, pack: null };
+	}
+	const report = (record && record.report) || {};
+	const host = String(report.host || '').trim();
+	const id = String((record && record.id) || report.id || '')
+		.replace(/[^a-f0-9]/g, '')
+		.slice(0, 32);
+	const targetedBlock = report.targeted && typeof report.targeted === 'object' ? report.targeted : null;
+	const deepBlock = record && record.deep && typeof record.deep === 'object' ? record.deep : null;
+	const audience = normalizeAudience(options.audience);
+	const built = page(record, {
+		lang,
+		variant: options.variant,
+		toolVersion: options.toolVersion,
+		audience,
+	});
+	const controls = complianceMap.pack(record, { lang, variant: options.variant, toolVersion: toolVersion(options) });
+	const htmlSha256 = hashBytes(built.html);
+	const pdfSha256 = options.pdfBytes ? hashBytes(options.pdfBytes) : '';
+	const manifestRows = rowsForAudience(gate.rows, audience);
+	const findings = manifestRows.map((row) => ({
+		key: row.key,
+		title: row.title,
+		severity: row.level,
+		source: row.source || '',
+		observedUtc: row.time || '',
+		detail: row.evidence || '',
+		deep: !!row.deep,
+	}));
+	const perfData = perf(record, lang, audience);
+	const perfOnly = !findings.length && perfData.rows.length > 0;
+	const pack = {
+		schema: 'qa-lab.evidence-pack.v1',
+		kind: perfOnly ? 'perf' : 'attack-source',
+		generatedAt: new Date().toISOString(),
+		lang,
+		audience,
+		report: {
+			id: id || null,
+			host,
+			fetchedAt: toUtcIso(report.fetchedAt) || null,
+			paid: true,
+		},
+		sources: {
+			read: Array.isArray(targetedBlock && targetedBlock.sourcesRead) ? targetedBlock.sourcesRead.slice() : [],
+			skipped: Array.isArray(targetedBlock && targetedBlock.sourcesSkipped) ? targetedBlock.sourcesSkipped.slice() : [],
+			deepRead: Array.isArray(deepBlock && deepBlock.sourcesRead) ? deepBlock.sourcesRead.slice() : [],
+			attributions: []
+				.concat(
+					Array.isArray(targetedBlock && targetedBlock.attributions) ? targetedBlock.attributions : [],
+					Array.isArray(deepBlock && deepBlock.attributions) ? deepBlock.attributions : []
+				)
+				.filter(Boolean),
+		},
+		findings,
+		perf: perfData.rows.length
+			? {
+					findings: perfData.rows.map((row) => ({
+						key: row.key,
+						kind: row.kind,
+						title: row.title,
+						severity: row.level,
+						detail: row.evidence,
+						fix: row.fix,
+					})),
+					carbon: perfData.carbon,
+					headOrder: perfData.headOrder,
+					headOrderFix: perfData.headOrderFix,
+				}
+			: null,
+		lanes: noncyberManifestLanes(record, lang, audience),
+		controls: controls.ok ? controls.pack : null,
+		integrity: {
+			htmlSha256,
+			pdfSha256: pdfSha256 || null,
+			findingCount: findings.length,
+			perfFindingCount: perfData.rows.length,
+		},
+		pdfFilename: built.filename,
+	};
+	const slug =
+		host
+			.replace(/[^a-z0-9.-]/gi, '-')
+			.replace(/-+/g, '-')
+			.slice(0, 60) || 'site';
+	return {
+		ok: true,
+		pack,
+		filename: 'qa-lab-' + slug + '-' + label(lang, perfOnly ? 'perfFile' : 'file') + '.json',
+		json: JSON.stringify(pack, null, 2),
+	};
 }
 
 module.exports = {
 	FINDING_KEYS,
+	PERF_KEYS: perfEvidence.PERF_KEYS,
+	NONCYBER_KINDS: noncyberEvidence.registeredKinds(),
+	perf,
+	noncyberHasOpen,
+	noncyberManifestLanes,
 	SOURCE_HINTS,
+	normalizeAudience,
+	rowsForAudience,
+	EXEC_MAX_ROWS,
+	EXEC_EVIDENCE_MAX,
 	rows,
 	meta,
 	page,
+	manifest,
+	hashBytes,
 	paidReport,
 	checksRead,
 	sourcesForKey,
