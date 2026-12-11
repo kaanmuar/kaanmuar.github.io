@@ -721,6 +721,19 @@
    ],
    "at": "2026-12-08"
   },
+  "ajumbo.com": {
+   "country": "GT",
+   "scope": "country",
+   "confidence": 0.94,
+   "by": "signals",
+   "evidence": [
+    "phone +50222148900",
+    "phone +50222148900 (legal/contact page)",
+    "Google Maps link in GT (legal/contact page)",
+    "address names GT (legal/contact page)"
+   ],
+   "at": "2026-12-11"
+  },
   "albacinema.com.gt": {
    "country": "GT",
    "scope": "country",
@@ -899,6 +912,18 @@
     "address names HN (legal/contact page)"
    ],
    "at": "2026-11-10"
+  },
+  "almacensiglo21.com": {
+   "country": "GT",
+   "scope": "country",
+   "confidence": 0.94,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry GT",
+    "address names GT",
+    "written in es, spoken in GT"
+   ],
+   "at": "2026-12-11"
   },
   "almeshkah.net": {
    "country": "DZ",
@@ -14884,6 +14909,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-13"
+  },
+  "olcenglish.com": {
+   "country": "GT",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry GT",
+    "phone +502-3180-7967",
+    "phone +502-2295-8993 (legal/contact page)",
+    "address names GT"
+   ],
+   "at": "2026-12-11"
   },
   "omniva.lt": {
    "country": "LT",

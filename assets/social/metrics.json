@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-10T20:28:11.337Z",
+ "updatedAt": "2026-12-11T00:29:02.901Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -1069,6 +1069,9 @@
   "auto-2026-10-27/08-u-indrive-com": {
    "telegram": {
     "views": 1
+   },
+   "linkedin": {
+    "impressions": 1
    }
   },
   "auto-2026-11-02/01-u-edeq-com-co": {
@@ -3418,6 +3421,10 @@
   "auto-2026-12-08/02-u-huawei-com": {
    "x": {
     "impressions": 9
+   },
+   "linkedin": {
+    "impressions": 1,
+    "comments": 1
    }
   },
   "auto-2026-12-08/03-u-hostalprovidencia-com": {
@@ -6491,7 +6498,7 @@
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2026-12-10T20:28:11.337Z",
+   "at": "2026-12-11T00:29:02.901Z",
    "history": [
     {
      "date": "2026-11-05",
@@ -6611,6 +6618,10 @@
     },
     {
      "date": "2026-12-10",
+     "members": 3
+    },
+    {
+     "date": "2026-12-11",
      "members": 3
     }
    ]

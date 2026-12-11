@@ -1,5 +1,5 @@
 {
- "since": "2026-12-10T11:01:01.164Z",
+ "since": "2026-12-11T00:20:53.078Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
@@ -748,14 +748,30 @@
   "jpost.com": "2026-12-10",
   "jr-central.co.jp": "2026-12-10",
   "jrarcondicionados.com.br": "2026-12-10",
-  "jrautomotores.com.ar": "2026-12-10"
+  "jrautomotores.com.ar": "2026-12-10",
+  "kardexia.es": "2026-12-11",
+  "karlselectrical.ie": "2026-12-11",
+  "kashin.app": "2026-12-11",
+  "katalozi.net": "2026-12-11",
+  "katechag.ch": "2026-12-11",
+  "kaunoklinikos.lt": "2026-12-11",
+  "kawarji.com": "2026-12-11",
+  "kayaconnect.org": "2026-12-11",
+  "kayburton.com.au": "2026-12-11",
+  "kbr.com": "2026-12-11",
+  "keka-sanitaer.ch": "2026-12-11",
+  "kellogg.northwestern.edu": "2026-12-11"
  },
  "recent": [
-  "sec-hsts",
-  "sec-hsts",
-  "sec-tls",
-  "sec-http",
-  "seo-sitemap-offhost"
+  "seo-sitemap-offhost",
+  "seo-title-missing",
+  "sec-libraries",
+  "a11y-alt",
+  "seo-noindex"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2026-12-11",
+  "count": 12,
+  "at": "2026-12-11T00:21:46.908Z"
+ }
 }
