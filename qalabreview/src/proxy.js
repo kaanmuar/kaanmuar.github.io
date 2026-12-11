@@ -75,7 +75,12 @@ export async function proxyProduct(request, url) {
 	headers.delete('content-security-policy');
 	headers.set('Cache-Control', headers.get('Cache-Control') || 'public, max-age=60');
 	headers.set('X-Product-Host', 'qalabreview.com');
-	const type = headers.get('content-type') || '';
+	let type = headers.get('content-type') || '';
+	// jsDelivr serves HTML as text/plain; browsers need text/html for the review pages.
+	if (/\.html$/i.test(url.pathname) && res.status === 200) {
+		type = 'text/html; charset=utf-8';
+		headers.set('Content-Type', type);
+	}
 	if (/text\/html/i.test(type) && res.status === 200) {
 		const body = rewriteProductHtml(await res.text(), url);
 		headers.delete('content-length');
