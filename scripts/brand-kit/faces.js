@@ -35,7 +35,7 @@ const FACES = {
 		copy: {
 			lines: ['One public URL in.', '*A QA review out.*'],
 			areas: 'SEO · AI search · Analytics · Security · Accessibility · Speed',
-			url: 'carlosandmunoz.com/qa-review',
+			url: 'qalabreview.com/qa-review',
 			langs: 'English · Deutsch · Français · Italiano',
 		},
 		bios: {
@@ -75,7 +75,7 @@ const FACES = {
 		copy: {
 			lines: ['Entra una URL pública.', '*Sale una revisión QA.*'],
 			areas: 'SEO · Búsqueda con IA · Analítica · Seguridad · Accesibilidad · Velocidad',
-			url: 'carlosandmunoz.com/qa-review-es',
+			url: 'qalabreview.com/qa-review-es',
 			langs: 'Español · Português',
 		},
 		bios: {

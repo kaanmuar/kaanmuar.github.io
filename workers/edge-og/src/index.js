@@ -14,6 +14,18 @@ function isProductProxy(request) {
 	return (request.headers.get('User-Agent') || '') === 'qalabreview-proxy';
 }
 
+/** Rollback: set PRODUCT_SOFT_CUTOVER=0 or false on the Worker to serve legacy URLs (#5164). */
+export function productSoftCutoverOn(env = {}) {
+	const v = String(env.PRODUCT_SOFT_CUTOVER ?? '')
+		.trim()
+		.toLowerCase();
+	return v !== '0' && v !== 'false';
+}
+
+function productRedirectTarget(url) {
+	return PRODUCT + url.pathname + url.search + url.hash;
+}
+
 async function loadJson(url, cacheBox) {
 	if (cacheBox.data && Date.now() - cacheBox.at < TTL_MS) return cacheBox.data;
 	try {
@@ -29,17 +41,18 @@ async function loadJson(url, cacheBox) {
 }
 
 export default {
-	async fetch(request) {
+	async fetch(request, env = {}) {
 		const url = new URL(request.url);
 		// Soft cutover (#5148): send people to the product home, but keep OAuth callbacks
 		// on this host when providers still redirect to carlosandmunoz.com.
 		if (
+			productSoftCutoverOn(env) &&
 			request.method === 'GET' &&
 			(/\/qa-review[\w.-]*\.html$/i.test(url.pathname) || /^\/book\.html$/i.test(url.pathname)) &&
 			!isOAuthCallback(url) &&
 			!isProductProxy(request)
 		) {
-			return Response.redirect(PRODUCT + url.pathname + url.search + url.hash, 301);
+			return Response.redirect(productRedirectTarget(url), 301);
 		}
 		const originRes = await fetch(request);
 		const headers = new Headers(originRes.headers);

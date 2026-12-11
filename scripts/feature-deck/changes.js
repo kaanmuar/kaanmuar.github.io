@@ -25,6 +25,11 @@ const CHANGES = [
 				t: 'Home on qalabreview.com',
 				d: 'QA-lab URL Review now lives at its own product site. Old review links on the personal site send you there, so the tool reads as a product—not a page on a CV.',
 			},
+			{
+				face: 'mail',
+				t: 'Product links stay on qalabreview.com',
+				d: 'Mails, booking, trials and studio CTAs now open the product site directly, so every path after a review feels like one product—not a hop through a personal domain.',
+			},
 		],
 	},
 	{

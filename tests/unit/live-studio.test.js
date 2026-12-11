@@ -91,8 +91,8 @@ test("chapters become mp4 metadata, a YouTube list and a highlight of a social c
 
 test("the voice reads the review page's address, the caption shows it", () => {
 	assert.strictEqual(
-		studio.spoken('es', 'Abre carlosandmunoz.com/qa-review ya'),
-		'Abre carlosandmunoz.com barra QA review ya'
+		studio.spoken('es', 'Abre qalabreview.com/qa-review ya'),
+		'Abre qalabreview.com barra QA review ya'
 	);
 });
 
@@ -101,10 +101,10 @@ test("a live's call to action opens its trial in the show's language, and every 
 	const es = studio.trialLink('TRY-ABC234', 'es', 'hotel-high-season', 'tiktok');
 	assert.strictEqual(
 		es.url,
-		'https://carlosandmunoz.com/qa-review-es.html?trial=TRY-ABC234&utm_source=tiktok&utm_medium=live&utm_campaign=hotel-high-season'
+		'https://qalabreview.com/qa-review-es.html?trial=TRY-ABC234&utm_source=tiktok&utm_medium=live&utm_campaign=hotel-high-season'
 	);
-	assert.strictEqual(es.short, 'carlosandmunoz.com/qa-review-es?trial=TRY-ABC234');
-	assert.strictEqual(studio.trialLink('TRY-ABC234', 'en', 'x').short, 'carlosandmunoz.com/qa-review?trial=TRY-ABC234');
+	assert.strictEqual(es.short, 'qalabreview.com/qa-review-es?trial=TRY-ABC234');
+	assert.strictEqual(studio.trialLink('TRY-ABC234', 'en', 'x').short, 'qalabreview.com/qa-review?trial=TRY-ABC234');
 	assert.strictEqual(
 		studio.liveSession('tiktok', ['link-in-bio'], Date.parse('2026-11-09T15:04:00Z')),
 		'2026-11-09-1504-tiktok-link-in-bio'

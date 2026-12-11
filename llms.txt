@@ -7,7 +7,7 @@ Full text for answer engines, in one file: https://carlosandmunoz.com/llms-full.
 ## QA Lab suite
 
 - [Suite hub](https://carlosandmunoz.com/qa.html): product front door for QA Lab. Lists live tools and planned branches; not a mega-page that collapses every tool.
-- [URL Review](https://carlosandmunoz.com/qa-review.html): scores a public site and exports cases for 20 frameworks. Also in [Spanish](https://carlosandmunoz.com/qa-review-es.html), [Portuguese](https://carlosandmunoz.com/qa-review-pt.html), [German](https://carlosandmunoz.com/qa-review-de.html), [French](https://carlosandmunoz.com/qa-review-fr.html), and [Italian](https://carlosandmunoz.com/qa-review-it.html).
+- [URL Review](https://qalabreview.com/qa-review.html): scores a public site and exports cases for 20 frameworks. Also in [Spanish](https://qalabreview.com/qa-review-es.html), [Portuguese](https://qalabreview.com/qa-review-pt.html), [German](https://qalabreview.com/qa-review-de.html), [French](https://qalabreview.com/qa-review-fr.html), and [Italian](https://qalabreview.com/qa-review-it.html).
 - [Lab](https://carlosandmunoz.com/qa-lab.html): runs one catalog against the CV in 20 frameworks (Playwright, Cypress, Robot, Selenium, WebdriverIO, CodeceptJS, Selenide, TestNG, Watir, Cucumber, Behave, Reqnroll, Jest, Vitest, Mocha, Appium, Maestro, k6, JMeter, Gatling), with smoke, functional, security, accessibility, mobile, and performance filters, a results dashboard, and a text report. In the browser, free.
 - [Sprint Studio](https://carlosandmunoz.com/simulador.html): four agents walk one sprint. Ticket Steward rewrites the story on Jira, Azure DevOps, Monday, Trello, Linear, Asana, MS Project, or Backlog; Test Designer writes Gherkin and Xray cases; Automation Engineer generates Playwright, Cypress, and Robot scripts; Release Verifier checks the Definition of Done. In the browser, free, no account.
 - Planned branches (coming soon from the hub): monitoring (#534), hosted runs (#1935, #1936), MCP (#3480), verified badge (#3481), white-label (#3482), run-diff (#3483). llms.txt (#3479) is shipped.
@@ -19,7 +19,7 @@ Full text for answer engines, in one file: https://carlosandmunoz.com/llms-full.
 - CV languages: [Spanish](https://carlosandmunoz.com/?lang=es), [Portuguese](https://carlosandmunoz.com/?lang=pt), [German](https://carlosandmunoz.com/?lang=de), [French](https://carlosandmunoz.com/?lang=fr), [Italian](https://carlosandmunoz.com/?lang=it)
 - [LinkedIn](https://www.linkedin.com/in/carlos-andres-m-2a60b8b/)
 - [Accessibility statement](https://carlosandmunoz.com/accessibility.html): the WCAG 2.2 AA target for the whole site, how it is checked, the known gaps, and how to report a barrier
-- [Schedule a call](https://carlosandmunoz.com/book.html): book a free time in Carlos's Google Calendar, in six languages: a 15-minute QA-lab URL Review intro, a 30-minute report walkthrough, a 30-minute call about a role, or a general 30-minute call. The invite comes with a Google Meet link.
+- [Schedule a call](https://qalabreview.com/book.html): book a free time in Carlos's Google Calendar, in six languages: a 15-minute QA-lab URL Review intro, a 30-minute report walkthrough, a 30-minute call about a role, or a general 30-minute call. The invite comes with a Google Meet link.
 - Contact: the form on the CV, or kaanmuar@gmail.com.
 
 ## QA-lab URL Review
@@ -33,19 +33,19 @@ Every day, newly finished public reviews are published as Live Reports on this s
 Carlos A. Muñoz, Bogotá, Colombia, is responsible for the service and its records. Contact: qa@carlosandmunoz.com.
 ## Pages
 
-- [Review](https://carlosandmunoz.com/qa-review.html)
-- [Review, Spanish headline](https://carlosandmunoz.com/qa-review-es.html)
-- [Review, Portuguese headline](https://carlosandmunoz.com/qa-review-pt.html)
-- [Review, German headline](https://carlosandmunoz.com/qa-review-de.html)
-- [Review, French headline](https://carlosandmunoz.com/qa-review-fr.html)
-- [Review, Italian headline](https://carlosandmunoz.com/qa-review-it.html)
-- [How it works, a guided tour](https://carlosandmunoz.com/qa-review-guide.html): who it helps, the six steps, how to read the six scores, and what a review never does
-- [Comparison next to 15 site checkers](https://carlosandmunoz.com/qa-review-vs.html): feature-by-feature table and pricing alongside Sucuri, Wordfence, MxToolbox, HTTP Observatory, SecurityHeaders.com, SSL Labs, PageSpeed Insights, GTmetrix, Pingdom, Semrush, Ahrefs, Detectify, UpGuard, SiteGround, and Hostinger
-- [Facts](https://carlosandmunoz.com/qa-review.html#service-facts)
-- [Sample report, the review of automationexercise.com, a public site built for practicing test automation](https://carlosandmunoz.com/qa-review.html?sample=1)
-- [Live reports](https://carlosandmunoz.com/qa-review.html#live-reports): 5889 real public sites analyzed by the review, with new requested reviews added daily, tagged by sector, scope (worldwide, national, regional, local), country, and test type, view and share only
-- [Social](https://carlosandmunoz.com/qa-review-social.html): every tip, site review and clip posted on YouTube, TikTok, LinkedIn, X and Facebook, in one feed, with captions to copy and images to download; also in [Spanish](https://carlosandmunoz.com/qa-review-social-es.html), [Portuguese](https://carlosandmunoz.com/qa-review-social-pt.html), [German](https://carlosandmunoz.com/qa-review-social-de.html), [French](https://carlosandmunoz.com/qa-review-social-fr.html) and [Italian](https://carlosandmunoz.com/qa-review-social-it.html), and as [JSON](https://carlosandmunoz.com/assets/social/feed.json), each post has its own page under https://carlosandmunoz.com/social/ (in the language it is written in), an [RSS feed](https://carlosandmunoz.com/assets/social/rss.xml) per language (rss-es.xml, rss-pt.xml, rss-de.xml, rss-fr.xml, rss-it.xml) and a [sitemap](https://carlosandmunoz.com/sitemap-social.xml) of post images and clips
-- [Privacy and disclaimers](https://carlosandmunoz.com/qa-review-legal.html): what is stored, for how long, who receives it, and how to ask for a copy or deletion
+- [Review](https://qalabreview.com/qa-review.html)
+- [Review, Spanish headline](https://qalabreview.com/qa-review-es.html)
+- [Review, Portuguese headline](https://qalabreview.com/qa-review-pt.html)
+- [Review, German headline](https://qalabreview.com/qa-review-de.html)
+- [Review, French headline](https://qalabreview.com/qa-review-fr.html)
+- [Review, Italian headline](https://qalabreview.com/qa-review-it.html)
+- [How it works, a guided tour](https://qalabreview.com/qa-review-guide.html): who it helps, the six steps, how to read the six scores, and what a review never does
+- [Comparison next to 15 site checkers](https://qalabreview.com/qa-review-vs.html): feature-by-feature table and pricing alongside Sucuri, Wordfence, MxToolbox, HTTP Observatory, SecurityHeaders.com, SSL Labs, PageSpeed Insights, GTmetrix, Pingdom, Semrush, Ahrefs, Detectify, UpGuard, SiteGround, and Hostinger
+- [Facts](https://qalabreview.com/qa-review.html#service-facts)
+- [Sample report, the review of automationexercise.com, a public site built for practicing test automation](https://qalabreview.com/qa-review.html?sample=1)
+- [Live reports](https://qalabreview.com/qa-review.html#live-reports): 5889 real public sites analyzed by the review, with new requested reviews added daily, tagged by sector, scope (worldwide, national, regional, local), country, and test type, view and share only
+- [Social](https://qalabreview.com/qa-review-social.html): every tip, site review and clip posted on YouTube, TikTok, LinkedIn, X and Facebook, in one feed, with captions to copy and images to download; also in [Spanish](https://qalabreview.com/qa-review-social-es.html), [Portuguese](https://qalabreview.com/qa-review-social-pt.html), [German](https://qalabreview.com/qa-review-social-de.html), [French](https://qalabreview.com/qa-review-social-fr.html) and [Italian](https://qalabreview.com/qa-review-social-it.html), and as [JSON](https://carlosandmunoz.com/assets/social/feed.json), each post has its own page under https://carlosandmunoz.com/social/ (in the language it is written in), an [RSS feed](https://carlosandmunoz.com/assets/social/rss.xml) per language (rss-es.xml, rss-pt.xml, rss-de.xml, rss-fr.xml, rss-it.xml) and a [sitemap](https://carlosandmunoz.com/sitemap-social.xml) of post images and clips
+- [Privacy and disclaimers](https://qalabreview.com/qa-review-legal.html): what is stored, for how long, who receives it, and how to ask for a copy or deletion
 - Languages: English, Spanish, Portuguese, German, French, Italian.
 
 ## Elsewhere

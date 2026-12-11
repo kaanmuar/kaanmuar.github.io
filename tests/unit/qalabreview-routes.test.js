@@ -266,3 +266,16 @@ test('qalabreview serves /llms.txt, localized pitch OG cards with JSON-LD, and f
 	assert.equal(params(ad.location).get('gclid'), 'TestGclid123');
 	assert.equal(params(ad.location).get('fbclid'), 'Fb456');
 });
+
+test('www host 301s to apex with path, query, and hash (#5164)', async () => {
+	const { apexRedirectLocation } = await import('../../qalabreview/src/index.js');
+	assert.equal(apexRedirectLocation(new URL('https://qalabreview.com/es/yt?q=1#x')), null);
+	assert.equal(
+		apexRedirectLocation(new URL('https://www.qalabreview.com/es/yt?q=1#section')),
+		'https://qalabreview.com/es/yt?q=1#section'
+	);
+	const worker = (await import('../../qalabreview/src/index.js')).default;
+	const res = await worker.fetch(new Request('https://www.qalabreview.com/en/yt'), {});
+	assert.equal(res.status, 301);
+	assert.equal(res.headers.get('location'), 'https://qalabreview.com/en/yt');
+});
