@@ -9,7 +9,7 @@
 	"teamHandle": "TeamYouTube",
 	"watchingSince": "2026-12-09T23:25:00.000Z",
 	"lastReplyCount": 1,
-	"lastSeenAt": null,
+	"lastSeenAt": "2026-12-11T07:42:51.798Z",
 	"acted": {
 		"finalFollowUp": false,
 		"followInviteAck": false,
@@ -18,5 +18,22 @@
 		"staleNudge": false
 	},
 	"events": [],
-	"lastRun": null
+	"lastRun": {
+		"at": "2026-12-11T07:42:51.798Z",
+		"tweet": {
+			"id": "2130801487387181349",
+			"replies": 1,
+			"likes": 1,
+			"text": "Hi @TeamYouTube — QA-lab URL Review (https://youtube.com/channel/UCf-yFKiAHooXPsRsCXFKBjg) terminated for Spam/Deceptive Practices; Dec 5 appeal rejected. Educational software QA (CSP/HSTS/SEO/a11y); links only to our own tool. Please escalate for a human false-positive review.",
+			"url": "https://x.com/qalaburlreview/status/2130801487387181349"
+		},
+		"youtube": {
+			"alive": false,
+			"title": null,
+			"source": "rss",
+			"http": 503
+		},
+		"actions": [],
+		"results": []
+	}
 }
