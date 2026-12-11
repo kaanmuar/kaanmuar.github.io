@@ -1,0 +1,268 @@
+{
+ "ui": {
+  "tryThis": "Try this",
+  "tip": "Tip",
+  "guided": "Guided tour",
+  "never": "Never runs your tests",
+  "end": "Looks fine to you. The public URL may not.",
+  "endNote": "Drop any URL for a soft preview — no account needed.",
+  "why": "Why it matters",
+  "more": "Did you know?",
+  "strongest": "Strongest area",
+  "weakest": "Weakest area"
+ },
+ "clips": {
+  "free-01-once": {
+   "lang": "it",
+   "strings": {
+    "action": "For once: when your report is ready, sign in or create an account — the full report opens free to view, download, export and share.",
+    "visual.items.0.0": "01 Run the URL",
+    "visual.items.0.1": "Report builds — soft preview free",
+    "visual.items.1.0": "02 Sign in · create account",
+    "visual.items.1.1": "When the report is ready",
+    "visual.items.2.0": "03 View · download · export · share",
+    "visual.items.2.1": "Full report unlocked once free",
+    "actionLabel": "Try it free",
+    "counter": "Free first report",
+    "angle": "fomo",
+    "title.0": "One free run.",
+    "title.1": "*Full report. Nothing blurred.*",
+    "body": "Paste a public URL and run the review. When the report is ready, sign in or create an account — for once the full report opens free: every finding shown, download, export and share.",
+    "more": "Soft preview can start with no account. The full unlock waits for sign-in when the report is ready. Not forever-free — this push’s first unlocked report.",
+    "cat.label": "Free first report",
+    "cap.youtube": "Paste a public URL and run the review. When the report is ready, sign in or create an account — for once the full report opens free: every finding shown, download, export and share.\n\nTry this:  For once: when your report is ready, sign in or create an account — the full report opens free to view, download, export and share.\n\nSide note: Soft preview can start with no account. The full unlock waits for sign-in when the report is ready. Not forever-free — this push’s first unlocked report.\n\nhttps://carlosandmunoz.com/qa-review.html?utm_source=youtube&utm_medium=social&utm_campaign=blow-push-free-first-2026-12&utm_content=free-01-once&utm_term=full_report\n\nFree first report · QA-lab URL Review\n\n#QA #WebDev #JavaScript #FreeTrial #WebDevelopment #Coding #SDET #WebDesign #SoftwareTesting #QualityAssurance #TestAutomation #QAlab"
+   }
+  },
+  "free-02-frost-off": {
+   "lang": "en",
+   "strings": {
+    "action": "For once: when your report is ready, sign in or create an account — the full report opens free to view, download, export and share.",
+    "visual.items.0.0": "01 Run the URL",
+    "visual.items.0.1": "Report builds — soft preview free",
+    "visual.items.1.0": "02 Sign in · create account",
+    "visual.items.1.1": "When the report is ready",
+    "visual.items.2.0": "03 View · download · export · share",
+    "visual.items.2.1": "Full report unlocked once free",
+    "actionLabel": "Try it free",
+    "counter": "Free first report",
+    "angle": "rivalry",
+    "title.0": "Tired of frosted",
+    "title.1": "*previews that hide the fix?*",
+    "body": "Most free scanners stop at a teaser. Here, when the report is ready you sign in or create an account — for once the full lab report opens: six areas, ranked findings, export and share.",
+    "more": "Soft preview can show gauges with no account. Full unlock is sign-in when the report is ready, not the soft preview alone.",
+    "cat.label": "Free first report",
+    "cap.youtube": "Most free scanners stop at a teaser. Here, when the report is ready you sign in or create an account — for once the full lab report opens: six areas, ranked findings, export and share.\n\nDo this next:  For once: when your report is ready, sign in or create an account — the full report opens free to view, download, export and share.\n\nDid you know? Soft preview can show gauges with no account. Full unlock is sign-in when the report is ready, not the soft preview alone.\n\nhttps://carlosandmunoz.com/qa-review.html?utm_source=youtube&utm_medium=social&utm_campaign=blow-push-free-first-2026-12&utm_content=free-02-frost-off&utm_term=full_report\n\nFree first report · QA-lab URL Review\n\n#QA #DevOps #Programming #SoftwareTesting #WebDev #LearnOnYouTube #SDET #WebDesign #WebDevelopment #QualityAssurance #TestAutomation #QAlab"
+   }
+  },
+  "free-03-founder": {
+   "lang": "es",
+   "strings": {
+    "action": "For once: when your report is ready, sign in or create an account — the full report opens free to view, download, export and share.",
+    "visual.items.0.0": "01 Run the URL",
+    "visual.items.0.1": "Report builds — soft preview free",
+    "visual.items.1.0": "02 Sign in · create account",
+    "visual.items.1.1": "When the report is ready",
+    "visual.items.2.0": "03 View · download · export · share",
+    "visual.items.2.1": "Full report unlocked once free",
+    "actionLabel": "Try it free",
+    "counter": "Free first report",
+    "angle": "founder",
+    "title.0": "Ship Friday.",
+    "title.1": "*Know Monday what broke.*",
+    "body": "Founders guess which deploy hurt SEO, speed or forms. Drop the live URL once — free first full report — and see security, a11y, GEO and analytics on the same public pages buyers hit.",
+    "more": "Print the PDF for the standup. Export the cases into the backlog before the next release train.",
+    "cat.label": "Free first report",
+    "cap.youtube": "Founders guess which deploy hurt SEO, speed or forms. Drop the live URL once — free first full report — and see security, a11y, GEO and analytics on the same public pages buyers hit.\n\nDo this next:  For once: when your report is ready, sign in or create an account — the full report opens free to view, download, export and share.\n\nAlso true: Print the PDF for the standup. Export the cases into the backlog before the next release train.\n\nhttps://carlosandmunoz.com/qa-review.html?utm_source=youtube&utm_medium=social&utm_campaign=blow-push-free-first-2026-12&utm_content=free-03-founder&utm_term=full_report\n\nFree first report · QA-lab URL Review\n\n#SEO #DevOps #Outage #QA #Startup #WebPerformance #Coding #Programming #DigitalMarketing #CoreWebVitals #QualityAssurance #QAlab"
+   }
+  },
+  "free-04-agency": {
+   "lang": "pt",
+   "strings": {
+    "action": "For once: when your report is ready, sign in or create an account — the full report opens free to view, download, export and share.",
+    "visual.items.0.0": "01 Run the URL",
+    "visual.items.0.1": "Report builds — soft preview free",
+    "visual.items.1.0": "02 Sign in · create account",
+    "visual.items.1.1": "When the report is ready",
+    "visual.items.2.0": "03 View · download · export · share",
+    "visual.items.2.1": "Full report unlocked once free",
+    "actionLabel": "Try it free",
+    "counter": "Free first report",
+    "angle": "agency",
+    "title.0": "Show clients the findings,",
+    "title.1": "*not just the pitch.*",
+    "body": "Agencies need more than a screenshot. One free first full URL Review gives downloadable scores, findings and printable evidence you can put in the deck — then keep running on a pass.",
+    "more": "Compare a rival URL the same day when you need side-by-side facts, not slide poetry.",
+    "cat.label": "Free first report",
+    "cap.youtube": "Agencies need more than a screenshot. One free first full URL Review gives downloadable scores, findings and printable evidence you can put in the deck — then keep running on a pass.\n\nTry this today:  For once: when your report is ready, sign in or create an account — the full report opens free to view, download, export and share.\n\nWorth knowing: Compare a rival URL the same day when you need side-by-side facts, not slide poetry.\n\nhttps://carlosandmunoz.com/qa-review.html?utm_source=youtube&utm_medium=social&utm_campaign=blow-push-free-first-2026-12&utm_content=free-04-agency&utm_term=agency_ci\n\nFree first report · QA-lab URL Review\n\n#Agency #SoftwareTesting #SRE #QA #SEO #TechTips #WebDevelopment #TechnicalSEO #QualityAssurance #SEOTips #TestAutomation #QAlab"
+   }
+  },
+  "free-05-security": {
+   "lang": "de",
+   "strings": {
+    "action": "For once: when your report is ready, sign in or create an account — the full report opens free to view, download, export and share.",
+    "visual.items.0.0": "01 Run the URL",
+    "visual.items.0.1": "Report builds — soft preview free",
+    "visual.items.1.0": "02 Sign in · create account",
+    "visual.items.1.1": "When the report is ready",
+    "visual.items.2.0": "03 View · download · export · share",
+    "visual.items.2.1": "Full report unlocked once free",
+    "actionLabel": "Try it free",
+    "counter": "Free first report",
+    "angle": "security",
+    "title.0": "Padlock is not",
+    "title.1": "*a security report.*",
+    "body": "HTTPS encrypts the wire. Buyers ask for headers, lookalikes and public-page risk. First full report free this push: security area open, exportable, printable — not a one-line green badge.",
+    "more": "Soft preview names the top finding with no account. The free full run shows the rest.",
+    "cat.label": "Free first report",
+    "cap.youtube": "HTTPS encrypts the wire. Buyers ask for headers, lookalikes and public-page risk. First full report free this push: security area open, exportable, printable — not a one-line green badge.\n\nStart here:  For once: when your report is ready, sign in or create an account — the full report opens free to view, download, export and share.\n\nDid you know? Soft preview names the top finding with no account. The free full run shows the rest.\n\nhttps://carlosandmunoz.com/qa-review.html?utm_source=youtube&utm_medium=social&utm_campaign=blow-push-free-first-2026-12&utm_content=free-05-security&utm_term=security_headers\n\nFree first report · QA-lab URL Review\n\n#CyberSecurity #Outage #Vulnerability #QA #WebSecurity #DevOps #Coding #Programming #OWASP #QAEngineer #DevSecOps #QAlab"
+   }
+  },
+  "free-06-geo": {
+   "lang": "fr",
+   "strings": {
+    "action": "For once: when your report is ready, sign in or create an account — the full report opens free to view, download, export and share.",
+    "visual.items.0.0": "01 Run the URL",
+    "visual.items.0.1": "Report builds — soft preview free",
+    "visual.items.1.0": "02 Sign in · create account",
+    "visual.items.1.1": "When the report is ready",
+    "visual.items.2.0": "03 View · download · export · share",
+    "visual.items.2.1": "Full report unlocked once free",
+    "actionLabel": "Try it free",
+    "counter": "Free first report",
+    "angle": "geo",
+    "title.0": "AI answers skip you.",
+    "title.1": "*See why on the live URL.*",
+    "body": "If ChatGPT and AI Overviews quote rivals, the public HTML may be the reason. Free first full report: GEO with the other five areas, downloadable so you can share the gap with content.",
+    "more": "llms.txt and plain-HTML facts show up in the same run as SEO and speed — one export, six languages of captions on the social side.",
+    "cat.label": "Free first report",
+    "cap.youtube": "If ChatGPT and AI Overviews quote rivals, the public HTML may be the reason. Free first full report: GEO with the other five areas, downloadable so you can share the gap with content.\n\nTry this today:  For once: when your report is ready, sign in or create an account — the full report opens free to view, download, export and share.\n\nDid you know? llms.txt and plain-HTML facts show up in the same run as SEO and speed — one export, six languages of captions on the social side.\n\nhttps://carlosandmunoz.com/qa-review.html?utm_source=youtube&utm_medium=social&utm_campaign=blow-push-free-first-2026-12&utm_content=free-06-geo&utm_term=geo\n\nFree first report · QA-lab URL Review\n\n#GEO #DevOps #Outage #QA #AISearch #SEO #Programming #LearnOnYouTube #LLM #SearchConsole #TestAutomation #QAlab"
+   }
+  },
+  "free-07-local": {
+   "lang": "it",
+   "strings": {
+    "action": "For once: when your report is ready, sign in or create an account — the full report opens free to view, download, export and share.",
+    "visual.items.0.0": "01 Run the URL",
+    "visual.items.0.1": "Report builds — soft preview free",
+    "visual.items.1.0": "02 Sign in · create account",
+    "visual.items.1.1": "When the report is ready",
+    "visual.items.2.0": "03 View · download · export · share",
+    "visual.items.2.1": "Full report unlocked once free",
+    "actionLabel": "Try it free",
+    "counter": "Free first report",
+    "angle": "local",
+    "title.0": "Your site looks fine",
+    "title.1": "*to you. Visitors disagree.*",
+    "body": "Local businesses and indie shops rarely see what a phone on slow 4G sees. One free full report: speed, forms, a11y and tracking on the public URL — print it for the team that never opens DevTools.",
+    "more": "Soft preview needs no account. Sign in when the report is ready for the free full unlock.",
+    "cat.label": "Free first report",
+    "cap.youtube": "Local businesses and indie shops rarely see what a phone on slow 4G sees. One free full report: speed, forms, a11y and tracking on the public URL — print it for the team that never opens DevTools.\n\nDo this next:  For once: when your report is ready, sign in or create an account — the full report opens free to view, download, export and share.\n\nSide note: Soft preview needs no account. Sign in when the report is ready for the free full unlock.\n\nhttps://carlosandmunoz.com/qa-review.html?utm_source=youtube&utm_medium=social&utm_campaign=blow-push-free-first-2026-12&utm_content=free-07-local&utm_term=full_report\n\nFree first report · QA-lab URL Review\n\n#WebAnalytics #Outage #SoftwareTesting #QA #Mobile #LocalBusiness #LearnOnYouTube #TechTips #SDET #QualityAssurance #TestAutomation #QAlab"
+   }
+  },
+  "free-08-dev": {
+   "lang": "en",
+   "strings": {
+    "action": "For once: when your report is ready, sign in or create an account — the full report opens free to view, download, export and share.",
+    "visual.items.0.0": "01 Run the URL",
+    "visual.items.0.1": "Report builds — soft preview free",
+    "visual.items.1.0": "02 Sign in · create account",
+    "visual.items.1.1": "When the report is ready",
+    "visual.items.2.0": "03 View · download · export · share",
+    "visual.items.2.1": "Full report unlocked once free",
+    "actionLabel": "Try it free",
+    "counter": "Free first report",
+    "angle": "developer",
+    "title.0": "Green Lighthouse.",
+    "title.1": "*Red live report.*",
+    "body": "Lab 100s hide what field users feel. Free first full URL Review pairs speed with SEO, security and a11y on real public pages — export the cases into GitHub before the next PR.",
+    "more": "Download the report, attach the PDF to the issue, close the “looks fine locally” debate.",
+    "cat.label": "Free first report",
+    "cap.youtube": "Lab 100s hide what field users feel. Free first full URL Review pairs speed with SEO, security and a11y on real public pages — export the cases into GitHub before the next PR.\n\nStart here:  For once: when your report is ready, sign in or create an account — the full report opens free to view, download, export and share.\n\nDid you know? Download the report, attach the PDF to the issue, close the “looks fine locally” debate.\n\nhttps://carlosandmunoz.com/qa-review.html?utm_source=youtube&utm_medium=social&utm_campaign=blow-push-free-first-2026-12&utm_content=free-08-dev&utm_term=perf\n\nFree first report · QA-lab URL Review\n\n#WebPerformance #DevOps #QA #Lighthouse #DevTools #LearnOnYouTube #TechTips #PageSpeed #TestAutomation #WebPerf #Testing #QAlab"
+   }
+  },
+  "free-09-student": {
+   "lang": "es",
+   "strings": {
+    "action": "For once: when your report is ready, sign in or create an account — the full report opens free to view, download, export and share.",
+    "visual.items.0.0": "01 Run the URL",
+    "visual.items.0.1": "Report builds — soft preview free",
+    "visual.items.1.0": "02 Sign in · create account",
+    "visual.items.1.1": "When the report is ready",
+    "visual.items.2.0": "03 View · download · export · share",
+    "visual.items.2.1": "Full report unlocked once free",
+    "actionLabel": "Try it free",
+    "counter": "Free first report",
+    "angle": "student",
+    "title.0": "Portfolio site,",
+    "title.1": "*real review, zero fee once.*",
+    "body": "Students and bootcamps: put a public project through the same six areas agencies buy. First full report free on this push — downloadable proof for your README, not a screenshot of PageSpeed.",
+    "more": "Keep the export. When a hiring manager asks how you test, show the findings list.",
+    "cat.label": "Free first report",
+    "cap.youtube": "Students and bootcamps: put a public project through the same six areas agencies buy. First full report free on this push — downloadable proof for your README, not a screenshot of PageSpeed.\n\nTry this:  For once: when your report is ready, sign in or create an account — the full report opens free to view, download, export and share.\n\nOne more fact: Keep the export. When a hiring manager asks how you test, show the findings list.\n\nhttps://carlosandmunoz.com/qa-review.html?utm_source=youtube&utm_medium=social&utm_campaign=blow-push-free-first-2026-12&utm_content=free-09-student&utm_term=full_report\n\nFree first report · QA-lab URL Review\n\n#WebDev #DevOps #Programming #QA #Student #LearnOnYouTube #TechTips #WebDesign #SDET #WebDevelopment #SoftwareTesting #QAlab"
+   }
+  },
+  "free-10-print": {
+   "lang": "pt",
+   "strings": {
+    "action": "For once: when your report is ready, sign in or create an account — the full report opens free to view, download, export and share.",
+    "visual.items.0.0": "01 Run the URL",
+    "visual.items.0.1": "Report builds — soft preview free",
+    "visual.items.1.0": "02 Sign in · create account",
+    "visual.items.1.1": "When the report is ready",
+    "visual.items.2.0": "03 View · download · export · share",
+    "visual.items.2.1": "Full report unlocked once free",
+    "actionLabel": "Try it free",
+    "counter": "Free first report",
+    "angle": "curiosity",
+    "title.0": "Download. Export.",
+    "title.1": "*Print. Then argue less.*",
+    "body": "After you sign in when the report is ready, it is not a teaser link. Open every finding, export the cases, download or share — same unlock paying customers get, once on this push.",
+    "more": "Soft preview stays free for gauges. Full unlock needs sign-in on the ready report (product #4864).",
+    "cat.label": "Free first report",
+    "cap.youtube": "After you sign in when the report is ready, it is not a teaser link. Open every finding, export the cases, download or share — same unlock paying customers get, once on this push.\n\nDo this next:  For once: when your report is ready, sign in or create an account — the full report opens free to view, download, export and share.\n\nDid you know? Soft preview stays free for gauges. Full unlock needs sign-in on the ready report (product #4864).\n\nhttps://carlosandmunoz.com/qa-review.html?utm_source=youtube&utm_medium=social&utm_campaign=blow-push-free-first-2026-12&utm_content=free-10-print&utm_term=full_report\n\nFree first report · QA-lab URL Review\n\n#QA #WebDev #JavaScript #Productivity #Coding #Programming #QualityAssurance #TestAutomation #Frontend #Testing #QAEngineer #QAlab"
+   }
+  },
+  "free-11-fear": {
+   "lang": "de",
+   "strings": {
+    "action": "For once: when your report is ready, sign in or create an account — the full report opens free to view, download, export and share.",
+    "visual.items.0.0": "01 Run the URL",
+    "visual.items.0.1": "Report builds — soft preview free",
+    "visual.items.1.0": "02 Sign in · create account",
+    "visual.items.1.1": "When the report is ready",
+    "visual.items.2.0": "03 View · download · export · share",
+    "visual.items.2.1": "Full report unlocked once free",
+    "actionLabel": "Try it free",
+    "counter": "Free first report",
+    "angle": "fear",
+    "title.0": "What would a stranger",
+    "title.1": "*find wrong with your site?*",
+    "body": "Public pages leak headers, mixed content, lookalike risk and broken trust signals. One free full pass shows it before a buyer’s scanner does — full text, not frost.",
+    "more": "Share the printable report with whoever owns DNS and the CMS. Fix once; re-review later.",
+    "cat.label": "Free first report",
+    "cap.youtube": "Public pages leak headers, mixed content, lookalike risk and broken trust signals. One free full pass shows it before a buyer’s scanner does — full text, not frost.\n\nTry this:  For once: when your report is ready, sign in or create an account — the full report opens free to view, download, export and share.\n\nOne more fact: Share the printable report with whoever owns DNS and the CMS. Fix once; re-review later.\n\nhttps://carlosandmunoz.com/qa-review.html?utm_source=youtube&utm_medium=social&utm_campaign=blow-push-free-first-2026-12&utm_content=free-11-fear&utm_term=full_report\n\nFree first report · QA-lab URL Review\n\n#CyberSecurity #DevOps #Outage #QA #InfoSec #WebSecurity #WebDevelopment #Coding #DevSecOps #SDET #SoftwareTesting #QAlab"
+   }
+  },
+  "free-12-click": {
+   "lang": "fr",
+   "strings": {
+    "action": "For once: when your report is ready, sign in or create an account — the full report opens free to view, download, export and share.",
+    "visual.items.0.0": "01 Run the URL",
+    "visual.items.0.1": "Report builds — soft preview free",
+    "visual.items.1.0": "02 Sign in · create account",
+    "visual.items.1.1": "When the report is ready",
+    "visual.items.2.0": "03 View · download · export · share",
+    "visual.items.2.1": "Full report unlocked once free",
+    "actionLabel": "Try it free",
+    "counter": "Free first report",
+    "angle": "one-free",
+    "title.0": "One URL.",
+    "title.1": "*One free full report.*",
+    "body": "Click. Paste. When the report is ready, sign in or create an account — first full lab report free to view, download, export and share. This push only.",
+    "more": "Six languages on the feed. Same offer. Same QA-lab URL Review.",
+    "cat.label": "Free first report",
+    "cap.youtube": "Click. Paste. When the report is ready, sign in or create an account — first full lab report free to view, download, export and share. This push only.\n\nTry this today:  For once: when your report is ready, sign in or create an account — the full report opens free to view, download, export and share.\n\nWorth knowing: Six languages on the feed. Same offer. Same QA-lab URL Review.\n\nhttps://carlosandmunoz.com/qa-review.html?utm_source=youtube&utm_medium=social&utm_campaign=blow-push-free-first-2026-12&utm_content=free-12-click&utm_term=full_report\n\nFree first report · QA-lab URL Review\n\n#QA #Programming #WebDev #FreeTrial #LearnOnYouTube #TestAutomation #Frontend #Testing #JavaScript #QAEngineer #SDET #QAlab"
+   }
+  }
+ }
+}

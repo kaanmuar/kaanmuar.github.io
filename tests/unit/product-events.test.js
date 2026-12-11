@@ -10,7 +10,14 @@ const fs = require('fs');
 const path = require('path');
 
 const read = (file) => fs.readFileSync(path.join(__dirname, '../..', file), 'utf8');
-const EVENTS = ['first_value_action', 'paywall_viewed', 'category_tab_switched', 'finding_feedback_submitted'];
+const CLICK_EVENTS = ['first_value_action', 'paywall_viewed', 'category_tab_switched', 'finding_feedback_submitted'];
+const RUN_EVENTS = [
+	'fix_diff_verify_indexnow_submitted',
+	'fix_diff_verify_indexnow_throttled',
+	'fix_diff_verify_indexnow_rejected',
+	'fix_diff_verify_indexnow_skipped_unchanged',
+];
+const EVENTS = CLICK_EVENTS.concat(RUN_EVENTS);
 
 function fresh({ consent = false, storage } = {}) {
 	const sent = [];
@@ -44,10 +51,16 @@ test('every product event is in the SiteAnalytics allowlist and the site_events 
 		const analytics = read('js/site-analytics.js');
 		const rules = read('firestore.rules');
 		const clicks = rules.slice(rules.indexOf("kind == 'click'"));
-		for (const name of events.names()) {
+		const runs = rules.slice(rules.indexOf("kind == 'run'"));
+		for (const name of CLICK_EVENTS) {
 			assert.match(analytics, new RegExp('\\b' + name + ": 'click'"), name + ' missing from KINDS');
 			assert.ok(clicks.includes("'" + name + "'"), name + ' missing from firestore.rules');
 			assert.equal(events.SCHEMA[name].kind, 'click');
+		}
+		for (const name of RUN_EVENTS) {
+			assert.match(analytics, new RegExp('\\b' + name + ": 'run'"), name + ' missing from KINDS');
+			assert.ok(runs.includes("'" + name + "'"), name + ' missing from firestore.rules run allowlist');
+			assert.equal(events.SCHEMA[name].kind, 'run');
 		}
 	} finally {
 		restore();
@@ -75,6 +88,8 @@ test('labels come from allowlists and reject anything else', () => {
 	const { events, restore } = fresh();
 	try {
 		assert.equal(events.label('first_value_action', { action: 'soft_preview' }), 'soft_preview');
+		assert.equal(events.label('first_value_action', { action: 'export' }), 'export');
+		assert.equal(events.label('first_value_action', { action: 'share' }), 'share');
 		assert.equal(events.label('first_value_action', { action: 'https://example.com/' }), null);
 		assert.equal(events.label('paywall_viewed', { surface: 'frost_preview' }), 'frost_preview');
 		assert.equal(events.label('paywall_viewed', { surface: 'example.com' }), null);
@@ -89,6 +104,19 @@ test('labels come from allowlists and reject anything else', () => {
 			'false_positive:hsts_missing'
 		);
 		assert.equal(events.label('finding_feedback_submitted', { finding: 'x', verdict: 'spam' }), null);
+		assert.equal(
+			events.label('fix_diff_verify_indexnow_submitted', {
+				path: 'desk',
+				phase: 'approve',
+				status_bucket: 'ok_2xx',
+				latency_bucket: 'lt_1s',
+			}),
+			'desk:approve:ok_2xx:lt_1s'
+		);
+		assert.equal(
+			events.label('fix_diff_verify_indexnow_throttled', { path: 'nope', phase: 'approve', status_bucket: 'ok_2xx', latency_bucket: 'lt_1s' }),
+			null
+		);
 		assert.equal(events.label('nope', {}), null);
 		const long = events.label('category_tab_switched', { group: 'case_layer', tab: 'a'.repeat(200) });
 		assert.ok(long.length <= 80);
@@ -190,11 +218,13 @@ test('finding feedback records the event and tells listeners without sending any
 		});
 		events.onFeedback((detail) => heard.push(detail.finding));
 		assert.equal(events.findingFeedback('csp-missing', 'false_positive', { area: 'Security' }), true);
+		assert.equal(events.findingFeedback('noise', 'mute', { area: 'SEO' }), true);
 		assert.deepEqual(sent[0].slice(0, 3), ['finding_feedback_submitted', 'Product', 'false_positive:csp_missing']);
+		assert.deepEqual(sent[1].slice(0, 3), ['finding_feedback_submitted', 'Product', 'mute:noise']);
 		assert.deepEqual(heard[0], { area: 'Security', finding: 'csp-missing', verdict: 'false_positive' });
 		assert.equal(heard[1], 'csp-missing');
 		assert.equal(events.findingFeedback('', 'false_positive'), false);
-		assert.equal(sent.length, 1);
+		assert.equal(sent.length, 2);
 	} finally {
 		restore();
 	}
@@ -214,10 +244,13 @@ test('the feedback button escapes the finding key and needs one', () => {
 
 test('qa-review.js emits each product event at a real call site', () => {
 	const source = read('js/qa-review.js');
-	assert.match(source, /ProductEvents\.firstValueAction\(/);
+	assert.match(source, /noteProductFirstValue\(soft \? 'soft_preview' : 'report_viewed'\)/);
+	assert.match(source, /noteProductFirstValue\('export'\)/);
+	assert.match(source, /noteProductFirstValue\('share'\)/);
+	assert.match(source, /ProductEvents\.findingFeedback\(ruleId, feedbackType/);
 	assert.match(source, /ProductEvents\.paywallViewed\('soft_quota'\)/);
 	assert.match(source, /ProductEvents\.paywallViewed\('pay_sheet'/);
-	assert.match(source, /ProductEvents\.paywallViewed\(soft \? 'soft_preview'/);
+	assert.match(source, /ProductEvents\.paywallViewed\(\s*soft \? 'soft_preview'/);
 	assert.match(source, /ProductEvents\.categoryTabSwitched\('case_layer'/);
 	assert.match(source, /ProductEvents\.categoryTabSwitched\('finding_area'/);
 	assert.match(source, /ProductEvents\.categoryTabSwitched\('finding_verdict'/);

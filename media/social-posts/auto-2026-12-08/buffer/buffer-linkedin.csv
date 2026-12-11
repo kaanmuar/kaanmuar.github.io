@@ -1,0 +1,25 @@
+Text,Image URL,Tags,Posting Time
+"unsl.edu.ar: 51. The gap: form labels.
+
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 42 form controls have no label.
+
+Carry this forward: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.
+
+One automated analysis of public pages on 8 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
+Report: https://carlosandmunoz.com/qa-review.html?live=u-unsl-edu-ar
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #SoftwareTesting #Outage #QA #Forms #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-08/feed/01-u-unsl-edu-ar.jpg","","2026-12-09 07:30"
+"chipax.com: 69. The gap: framing.
+
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But other sites can frame the page.
+
+Lesson: Send frame-ancestors 'self' in the CSP, or X-Frame-Options: SAMEORIGIN, so other sites cannot frame your pages.
+
+One automated analysis of public pages on 8 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
+Full report: https://carlosandmunoz.com/qa-review.html?live=u-chipax-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #Outage #ZeroDay #QA #Clickjacking #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-08/feed/02-u-chipax-com.jpg","","2026-12-10 08:10"

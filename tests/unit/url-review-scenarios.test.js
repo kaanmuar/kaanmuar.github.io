@@ -28,7 +28,7 @@ test('seed rows use real finding ids from url-review-findings-en', () => {
 			assert.ok(hasTitle, id);
 		}
 	}
-	assert.equal(scenarios.SCENARIOS.length, 20);
+	assert.equal(scenarios.SCENARIOS.length, 24);
 	for (const id of [
 		'seo-broken-links',
 		'a11y-labels',
@@ -135,7 +135,11 @@ test('each scenario exposes the schema fields outreach expects', () => {
 			'cold-a11y-alt',
 			'cold-a11y-labels',
 			'cold-b2b-a11y-labels',
+			'cold-b2b-forms-submit',
 			'cold-b2b-pf-cls',
+			'cold-forms-label',
+			'cold-forms-overflow',
+			'cold-forms-submit',
 			'cold-legal-a11y-labels',
 			'cold-pf-lcp',
 			'cold-pf-slow',
@@ -163,12 +167,13 @@ test('vertical seeds cover saas, legal-professional, and b2b-lead-gen', () => {
 	assert.deepEqual(scenarios.VERTICALS, ['saas', 'legal-professional', 'b2b-lead-gen']);
 	for (const vertical of scenarios.VERTICALS) {
 		const rows = scenarios.SCENARIOS.filter((row) => row.vertical === vertical);
-		assert.equal(rows.length, 3, vertical);
+		const want = vertical === 'b2b-lead-gen' ? 4 : 3;
+		assert.equal(rows.length, want, vertical);
 		const tiers = new Set(rows.map((row) => row.tier));
 		assert.ok(tiers.has('cold_safe'), vertical);
 	}
 	const generic = scenarios.SCENARIOS.filter((row) => !row.vertical);
-	assert.equal(generic.length, 11);
+	assert.equal(generic.length, 14);
 	for (const id of ['seo-title-missing', 'pf-cls', 'sec-hsts']) {
 		assert.ok(scenarios.scenarioForFinding(id), id);
 	}

@@ -1,5 +1,5 @@
 'use strict';
-// Jarvis > Scouts tab (#4242): engagement, tool, trending, field-sweep, hound, buffer-media, promoter, agency-prospect, live-reports.
+// Jarvis > Scouts tab (#4242): engagement, tool, trending, field-sweep, hound, buffer-media, promoter, agency-prospect, live-reports, pages-weight.
 const ORIGIN = 'https://carlosandmunoz.com';
 const REPO = 'kaanmuar/kaanmuar.github.io';
 const Learn = require('./scout-learn');
@@ -45,6 +45,28 @@ const RUN_ACTIONS = [
 		key: 'scouts:live-reports',
 		note: 'Watch index + since + CI; dispatch cards_only / social_only / full (#4723).',
 	},
+	{
+		id: 'urlRunScout',
+		job: 'urlRunScout',
+		label: 'Run URL-run health scout',
+		op: 'run-job',
+		key: 'scouts:url-run',
+		note: 'Canary probe + soft preview; alert on 403/bot-protection (#5044).',
+	},
+	{
+		id: 'pagesWeightScout',
+		job: 'pagesWeightScout',
+		label: 'Run Pages weight scout',
+		op: 'run-job',
+		key: 'scouts:pages-weight',
+		note: 'Pages artifact vs the 1 GiB cap; heaviest group and its Release offload (#4740).',
+	},
+	workflow(
+		'repo-clones',
+		'repo-clone-scout.yml',
+		'Repo clone scout',
+		'Weekly Blindar fork / mimic radar; learns on repo-clones (#4903 / #4988).'
+	),
 ];
 
 const healthStatus = (at, ok) => {
@@ -123,6 +145,68 @@ async function learnStub(db, scout, needs, extra) {
 	}
 }
 
+// Lead mirror rows (#4745): hound_leads is written by scripts/hound-scouts/leads-mirror.js (#4744). Read-only here; one
+// bounded read, no per-lead drafts. Open = not paid/rejected/expired; overdue = still waiting on a human past its SLA.
+const HOUND_CLOSED = ['paid', 'rejected', 'expired'];
+async function houndLeadRows(db, needs, now) {
+	const at = Number(now) || Date.now();
+	try {
+		const snap = await db
+			.collection('hound_leads')
+			.select('state', 'sla_due_at', 'intent_heat_score', 'title', 'soft_preview_url')
+			.limit(300)
+			.get();
+		const leads = snap.docs.map((d) => Object.assign({ id: d.id }, d.data()));
+		if (!leads.length) {
+			return [
+				{
+					id: 'hound-leads-empty',
+					label: 'No leads mirrored yet',
+					note: 'Run node scripts/hound-scouts/leads-mirror.js --apply after triage.',
+					status: 'stale',
+				},
+			];
+		}
+		const byState = {};
+		const open = leads.filter((l) => !HOUND_CLOSED.includes(l.state));
+		leads.forEach((l) => {
+			byState[l.state] = (byState[l.state] || 0) + 1;
+		});
+		const overdue = open
+			.filter((l) => (l.state === 'queued' || l.state === 'scored') && Date.parse(l.sla_due_at) < at)
+			.sort((a, b) => Date.parse(a.sla_due_at) - Date.parse(b.sla_due_at));
+		const states = Object.keys(byState)
+			.sort()
+			.map((k) => k + ' ' + byState[k])
+			.join(' · ');
+		const rows = [
+			{
+				id: 'hound-leads',
+				label: open.length + ' open lead' + (open.length === 1 ? '' : 's') + ' / ' + leads.length + ' total',
+				note: states,
+				status: overdue.length ? 'review' : 'ok',
+			},
+		];
+		if (overdue.length) {
+			const oldest = overdue[0];
+			rows.push({
+				id: 'hound-sla',
+				label: overdue.length + ' past SLA',
+				note:
+					'oldest ' +
+					Math.round((at - Date.parse(oldest.sla_due_at)) / 3600000) +
+					'h late: ' +
+					String(oldest.title || '').slice(0, 80),
+				status: 'review',
+			});
+		}
+		return rows;
+	} catch (error) {
+		needs.push('hound leads: ' + clean(error));
+		return [];
+	}
+}
+
 async function houndStub(db, needs) {
 	const link = {
 		label: 'hound-scouts.js',
@@ -142,6 +226,7 @@ async function houndStub(db, needs) {
 			},
 		],
 	});
+	if (db) out.rows = (out.rows || []).concat(await houndLeadRows(db, needs));
 	return Object.assign(out, { queued: Number(out.stats.queued) || 0 });
 }
 
@@ -294,6 +379,71 @@ async function source(ctx) {
 			},
 		],
 	});
+	const pagesWeight = await learnStub(ctx.db, 'pages-weight', needs, {
+		link: {
+			label: 'pages-weight-scout.js',
+			url: 'https://github.com/' + REPO + '/blob/main/functions/pages-weight-scout.js',
+			purpose: "Pages artifact vs GitHub's 1 GiB cap; heavy groups ride the batch Release (#4643 / #4740).",
+		},
+		rows: (stats) => [
+			{
+				id: 'pages-weight-last',
+				label:
+					(Number(stats.bytes) ? (Number(stats.bytes) / 1048576).toFixed(1) + ' MB' : 'no report') +
+					(Number.isFinite(stats.pct) ? ' · ' + stats.pct + '% of 1 GiB' : '') +
+					(stats.acted ? ' · ' + stats.acted : ''),
+				note: stats.why || '',
+				status: stats.ok === false ? 'stale' : 'ok',
+				url: 'https://carlosandmunoz.com/assets/pages-weight.json',
+			},
+		],
+	});
+	const urlRun = await learnStub(ctx.db, 'url-run', needs, {
+		link: {
+			label: 'url-run-scout.js',
+			url: 'https://github.com/' + REPO + '/blob/main/functions/url-run-scout.js',
+			purpose: 'Canary probe + soft preview; alert on 403/bot-protection holding URL report runs (#5044).',
+		},
+		rows: (stats) => [
+			{
+				id: 'url-run-last',
+				label:
+					(stats.level || (stats.ok === false ? 'unhealthy' : 'ok')) +
+					(stats.acted ? ' · ' + stats.acted : ''),
+				note: stats.why || stats.canary || '',
+				status: stats.ok === false ? 'stale' : 'ok',
+			},
+		],
+	});
+	const repoClones = await learnStub(ctx.db, 'repo-clones', needs, {
+		link: {
+			label: 'repo-clone-scout.js',
+			url: 'https://github.com/' + REPO + '/blob/main/scripts/repo-clone-scout.js',
+			purpose: 'Blindar fork / mimic radar; human gate on commercial clones (#4903 / #4988).',
+		},
+		rows: (stats) => {
+			const hits = Number(stats.hitCount) || (Array.isArray(stats.clones) ? stats.clones.length : 0);
+			const alerts = Number(stats.alertCount) || 0;
+			const top =
+				Array.isArray(stats.clones) && stats.clones[0] && stats.clones[0].repo
+					? stats.clones[0].repo.full_name
+					: '';
+			return [
+				{
+					id: 'repo-clones-last',
+					label:
+						(Number(stats.forkCount) || 0) +
+						' fork(s) · ' +
+						hits +
+						' hit(s)' +
+						(alerts ? ' · ' + alerts + ' alert(s)' : ''),
+					note: top || 'no ranked hits yet',
+					status: alerts ? 'review' : hits ? 'ok' : 'stale',
+					url: 'https://github.com/' + REPO + '/actions/workflows/repo-clone-scout.yml',
+				},
+			];
+		},
+	});
 	let agency = null;
 	try {
 		const snap = ctx.db ? await ctx.db.collection('jarvis_settings').doc('marketing_sync').get() : null;
@@ -336,6 +486,9 @@ async function source(ctx) {
 			agencyProspect.ok !== false && !!agencyProspect.runs
 		),
 		rowHealth('live-reports', 'Live Reports', liveReports.latest || '', liveReports.ok !== false && !!liveReports.runs),
+		rowHealth('pages-weight', 'Pages weight', pagesWeight.latest || '', pagesWeight.ok !== false && !!pagesWeight.runs),
+		rowHealth('url-run', 'URL run', urlRun.latest || '', urlRun.ok !== false && !!urlRun.runs),
+		rowHealth('repo-clones', 'Repo clones', repoClones.latest || '', repoClones.ok !== false && !!repoClones.runs),
 		rowHealth(
 			'agency',
 			'Agency buy-click (ops)',
@@ -362,6 +515,11 @@ async function source(ctx) {
 		{ label: 'Promoter reachable', value: Number(promoter.stats.reachable) || null },
 		{ label: 'Agency rows', value: agency && agency.scout ? agency.scout.masterRows : null },
 		{ label: 'Live Reports count', value: Number(liveReports.stats.count) || null },
+		{
+			label: 'Pages MB',
+			value: Number(pagesWeight.stats.bytes) ? Math.round(Number(pagesWeight.stats.bytes) / 1048576) : null,
+		},
+		{ label: 'URL run ok', value: urlRun.stats && urlRun.stats.ok === false ? 0 : urlRun.runs ? 1 : null },
 		{ label: 'Scout actions', value: RUN_ACTIONS.length },
 	];
 
@@ -464,6 +622,30 @@ async function source(ctx) {
 			link: liveReports.link || null,
 			summary: liveReports.link && liveReports.link.purpose,
 		}),
+		'pages-weight': block(pagesWeight.rows || [], {
+			ok: pagesWeight.ok !== false,
+			at: pagesWeight.latest,
+			latest: pagesWeight.latest,
+			runs: pagesWeight.runs,
+			link: pagesWeight.link || null,
+			summary: pagesWeight.link && pagesWeight.link.purpose,
+		}),
+		'url-run': block(urlRun.rows || [], {
+			ok: urlRun.ok !== false,
+			at: urlRun.latest,
+			latest: urlRun.latest,
+			runs: urlRun.runs,
+			link: urlRun.link || null,
+			summary: urlRun.link && urlRun.link.purpose,
+		}),
+		'repo-clones': block(repoClones.rows || [], {
+			ok: repoClones.ok !== false,
+			at: repoClones.latest,
+			latest: repoClones.latest,
+			runs: repoClones.runs,
+			link: repoClones.link || null,
+			summary: repoClones.link && repoClones.link.purpose,
+		}),
 		agency: block(agencyRows, {
 			at: (agency && agency.at) || (agency && agency.scout && agency.scout.at) || '',
 			masterRows: agency && agency.scout ? agency.scout.masterRows : 0,
@@ -489,6 +671,7 @@ async function source(ctx) {
 			{ label: 'Promoter #4151', url: 'https://github.com/' + REPO + '/issues/4151' },
 			{ label: 'Agency #4641', url: 'https://github.com/' + REPO + '/issues/4641' },
 			{ label: 'Live Reports #4723', url: 'https://github.com/' + REPO + '/issues/4723' },
+			{ label: 'Pages weight #4740', url: 'https://github.com/' + REPO + '/issues/4740' },
 			{
 				label: 'Scout learn skill',
 				url: 'https://github.com/' + REPO + '/blob/main/.cursor/skills/scout-learn/SKILL.md',

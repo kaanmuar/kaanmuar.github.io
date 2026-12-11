@@ -1,5 +1,9 @@
 # Search engines and AI answer engines (OAI-SearchBot, ChatGPT-User, GPTBot, PerplexityBot,
-# ClaudeBot, Claude-SearchBot, Google-Extended, Applebot-Extended, Bingbot) all follow this group.
+# ClaudeBot, Claude-SearchBot, Google-Extended, Applebot-Extended, Bingbot).
+# Blindar #4903: training-oriented crawlers are Disallow; answer/search bots still follow *
+# for public marketing pages. Edge enforcement: Cloudflare Disallow AI Training + Bot Preference Sync
+# (docs/blindar-cloudflare-ai-crawl.md). This file cannot protect the public git tree.
+
 User-agent: *
 Allow: /
 Disallow: /admin.html
@@ -16,8 +20,44 @@ Disallow: /assets/sweep/
 Disallow: /media/brand-kit-2026-10/
 Disallow: /media/faces-2026-11/
 
+# AI training / extended corpora — no consent (AI_TRAINING_POLICY.md). Mixed search+training
+# bots may still fetch for search; CF Preference Sync is the real block where proxied.
+User-agent: GPTBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: Diffbot
+Disallow: /
+
+User-agent: FacebookBot
+Disallow: /
+
+User-agent: ImagesiftBot
+Disallow: /
+
+User-agent: omgili
+Disallow: /
+
+User-agent: omgilibot
+Disallow: /
+
 Sitemap: https://carlosandmunoz.com/sitemap.xml
 Sitemap: https://carlosandmunoz.com/sitemap-social.xml
 
 # Facts for answer engines: https://carlosandmunoz.com/llms.txt
 # Full text in one file: https://carlosandmunoz.com/llms-full.txt
+# Policy: https://carlosandmunoz.com/AI_TRAINING_POLICY.md (same path in this repo)

@@ -1,0 +1,38 @@
+{
+  "id": "gate-beats-deep-seo",
+  "context": {
+    "pageByPath": {
+      "/": { "isStart": true, "inSitemap": true, "depth": 0 },
+      "/old": { "depth": 3, "inSitemap": false }
+    }
+  },
+  "findings": [
+    {
+      "key": "seo-title-missing",
+      "area": "SEO",
+      "verdict": "fail",
+      "severity": "low",
+      "path": "/old",
+      "count": 1
+    },
+    {
+      "key": "geo-llms",
+      "area": "GEO",
+      "verdict": "fail",
+      "severity": "high",
+      "path": "/",
+      "count": 2
+    },
+    {
+      "key": "csp-missing",
+      "area": "Security",
+      "verdict": "fail",
+      "severity": "critical",
+      "path": "/"
+    }
+  ],
+  "ranked": [
+    { "rank": 1, "key": "geo-llms", "gateBand": "gate", "impactScore": 36.6, "pageValue": 1.83 },
+    { "rank": 2, "key": "seo-title-missing", "gateBand": "warn", "impactScore": 3.1, "pageValue": 0.77 }
+  ]
+}

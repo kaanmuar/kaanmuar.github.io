@@ -73,3 +73,26 @@ test('scouts health covers every learn scout id (#4714)', async () => {
 	const healthIds = out.health.rows.map((r) => r.scout);
 	for (const id of Learn.SCOUTS) assert.ok(healthIds.includes(id), 'missing health for ' + id);
 });
+
+test('hound panel shows mirrored lead states and SLA overdue (#4745)', async () => {
+	const now = Date.parse('2026-12-06T12:00:00Z');
+	const db = fakeDb({
+		hound_leads: [
+			{ id: 'a', state: 'queued', sla_due_at: '2026-12-06T08:00:00Z', title: 'Late lead', intent_heat_score: 70 },
+			{ id: 'b', state: 'queued', sla_due_at: '2026-12-07T08:00:00Z', title: 'Fresh lead', intent_heat_score: 60 },
+			{ id: 'c', state: 'paid', sla_due_at: '2026-12-01T08:00:00Z', title: 'Done lead', intent_heat_score: 90 },
+		],
+	});
+	const out = await scouts.source({ db, now });
+	const ids = out.hound.rows.map((r) => r.id);
+	assert.ok(ids.includes('hound-leads') && ids.includes('hound-sla'));
+	const row = out.hound.rows.find((r) => r.id === 'hound-leads');
+	assert.match(row.label, /^2 open leads \/ 3 total/);
+	assert.match(row.note, /paid 1 · queued 2/);
+	assert.equal(row.status, 'review');
+});
+
+test('hound panel says so when no leads are mirrored yet (#4745)', async () => {
+	const out = await scouts.source({ db: fakeDb({}), now: Date.parse('2026-12-06T12:00:00Z') });
+	assert.ok(out.hound.rows.some((r) => r.id === 'hound-leads-empty'));
+});

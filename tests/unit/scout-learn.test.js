@@ -19,11 +19,17 @@ test('SCOUTS and ask cadences are defined', () => {
 		'promoter',
 		'agency-prospect',
 		'live-reports',
+		'pages-weight',
+		'url-run',
+		'repo-clones',
 	]);
 	for (const scout of Learn.SCOUTS) assert.ok(Learn.ASK_EVERY_MS[scout] >= 86400000);
 	assert.equal(Learn.normalizeScout('field'), 'field-sweep');
 	assert.equal(Learn.normalizeScout('agency'), 'agency-prospect');
 	assert.equal(Learn.normalizeScout('promoters'), 'promoter');
+	assert.equal(Learn.normalizeScout('pages'), 'pages-weight');
+	assert.equal(Learn.normalizeScout('url-run-scout'), 'url-run');
+	assert.equal(Learn.normalizeScout('clones'), 'repo-clones');
 });
 
 test('tool learnFile asks about candidates with decision options (private)', () => {
@@ -104,6 +110,41 @@ test('promoter and agency-prospect learnFile stay human-gated (#4714 / #4641)', 
 	}
 });
 
+test('tool learnFile merges teach knowledge without a quiet-week lesson (#4839)', () => {
+	const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'scout-learn-'));
+	const prev = Learn.DIR;
+	Learn.DIR = dir;
+	try {
+		const learned = Learn.learnFile(
+			'tool',
+			{
+				teach: true,
+				drift: [
+					{
+						id: 'critical-css-deps',
+						note: 'Critical CSS CI uses --deps (caret-stripped); local node_modules lag makes --check lie.',
+					},
+				],
+				knowledge: [
+					{
+						key: 'ci:qa-review-lang-rebuild',
+						text: 'After merging main that edits qa-review.html, always rebuild review langs before push.',
+					},
+				],
+				flags: [{ id: 'arena-4839', note: 'Arena: plate>CSS, FACTS scrims, pin lab skin in Playwright.' }],
+			},
+			NOW
+		);
+		assert.ok(!learned.slice.lessons.some((l) => /Arsenal checked clean/i.test(l)));
+		const keys = learned.state.knowledge.map((k) => k.key);
+		assert.ok(keys.includes('ci:critical-css-deps'));
+		assert.ok(keys.includes('ci:qa-review-lang-rebuild'));
+		assert.ok(keys.includes('tool:flag:arena-4839'));
+	} finally {
+		Learn.DIR = prev;
+	}
+});
+
 test('analyze is pure and jarvisSlice is bounded', () => {
 	const a = Learn.analyze('tool', { drift: 0, candidates: 0 }, Learn.emptyState('tool'), NOW);
 	assert.equal(a.askDue, true);
@@ -147,4 +188,110 @@ test('board builds study stats and chart series (#4240)', () => {
 	assert.equal(b.daily.length, 2);
 	assert.ok(b.study.length >= 2);
 	assert.match(b.study.join(' '), /open ask/i);
+});
+
+test('pages-weight learns size, the no-rerun exception, and asks to offload the heaviest group (#4740)', () => {
+	const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'scout-learn-'));
+	const prev = Learn.DIR;
+	Learn.DIR = dir;
+	try {
+		const learned = Learn.learnFile(
+			'pages-weight',
+			{
+				level: 'warn',
+				bytes: 900 * 1048576,
+				pct: 88,
+				top: 'media/social-posts/*/feed',
+				topBytes: 500 * 1048576,
+				perDay: 1048576,
+				daysToGate: 80,
+			},
+			NOW
+		);
+		const slice = learned.slice;
+		assert.equal(slice.scout, 'pages-weight');
+		assert.match(
+			slice.lessons[0],
+			/^Pages artifact 900\.0 MB \(88% of 1 GiB\); heaviest media\/social-posts\/\*\/feed 500\.0 MB\.$/
+		);
+		assert.ok(slice.exceptions.some((e) => e.id === 'pages-no-rerun'));
+		const q = slice.openQuestions.find((x) => x.id === 'pages-weight:offload:media/social-posts/*/feed');
+		assert.ok(q);
+		assert.deepEqual(
+			q.options.map((o) => o.id),
+			['offload', 'ticket', 'ignore', 'later']
+		);
+	} finally {
+		Learn.DIR = prev;
+	}
+});
+
+test('url-run learns a soft-403 and asks to fix (#5044)', () => {
+	const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'scout-learn-'));
+	const prev = Learn.DIR;
+	Learn.DIR = dir;
+	try {
+		const learned = Learn.learnFile(
+			'url-run',
+			{
+				ok: false,
+				level: 'soft-403',
+				why: 'Soft preview failed: Forbidden',
+				canary: 'https://example.com/',
+				acted: 'filed issue #1',
+			},
+			NOW
+		);
+		const slice = learned.slice;
+		assert.equal(slice.scout, 'url-run');
+		assert.ok(slice.lessons.some((l) => /soft-403/i.test(l)));
+		assert.ok(slice.exceptions.some((e) => e.id === 'url-run-example-canary'));
+		const q = slice.openQuestions.find((x) => x.id === 'url-run:soft-403');
+		assert.ok(q);
+		assert.deepEqual(
+			q.options.map((o) => o.id),
+			['fix', 'ticket', 'ignore', 'later']
+		);
+	} finally {
+		Learn.DIR = prev;
+	}
+});
+
+test('repo-clones learns Blindar hits without touching the tool scout (#4988)', () => {
+	const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'scout-learn-'));
+	const prev = Learn.DIR;
+	Learn.DIR = dir;
+	try {
+		const learned = Learn.learnFile(
+			'repo-clones',
+			{
+				forkCount: 2,
+				hitCount: 1,
+				alertCount: 1,
+				clones: [
+					{
+						score: 80,
+						reasons: ['fingerprint'],
+						repo: { full_name: 'evil/engine', html_url: 'https://github.com/evil/engine' },
+					},
+				],
+				blindar: true,
+			},
+			NOW
+		);
+		const slice = learned.slice;
+		assert.equal(slice.scout, 'repo-clones');
+		assert.match(slice.lessons[0], /2 fork/);
+		assert.ok(slice.exceptions.some((e) => e.id === 'repo-clones-human-gate'));
+		const q = slice.openQuestions.find((x) => String(x.id).startsWith('repo-clones:alert:'));
+		assert.ok(q);
+		assert.deepEqual(
+			q.options.map((o) => o.id),
+			['ticket', 'ignore', 'later']
+		);
+		assert.equal(fs.existsSync(path.join(dir, 'tool.json')), false);
+		assert.equal(fs.existsSync(path.join(dir, 'repo-clones.json')), true);
+	} finally {
+		Learn.DIR = prev;
+	}
 });

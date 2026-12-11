@@ -16,6 +16,7 @@ const PROBLEM = { counter: 'Site problem', actionLabel: 'Worth a look' };
 const UI = uiEnd();
 
 const INVITE = SLOGAN.en.invite;
+const OWN_LINE = { en: INVITE };
 
 const SEEDS = [
 	{
@@ -272,7 +273,7 @@ function captions(tip) {
 		telegram: [head, '', tip.body, '', INVITE, '', preview, '', tags('telegram')].join('\n'),
 		instagram: [head, '', tip.body, '', lead, '', lines.guideBio(tip), '', tags('instagram')].join('\n'),
 		facebook: [head, '', tip.body, '', lead, '', link('facebook', tip), '', tags('facebook')].join('\n'),
-		tiktok: head + ' ' + INVITE + ' ' + tags('tiktok'),
+		tiktok: head + ' ' + (SLOGAN[tip.lang] || SLOGAN.en).invite + ' ' + tags('tiktok'),
 		youtubeTitle: (head + ' #Shorts').slice(0, 100),
 		youtube: [tip.body, '', lead, '']
 			.concat(
@@ -295,6 +296,7 @@ module.exports = {
 	KIND,
 	BATCH,
 	UI,
+	OWN_LINE,
 	TIPS,
 	captions,
 	link,

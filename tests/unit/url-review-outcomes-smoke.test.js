@@ -138,24 +138,29 @@ test('smoke: audit → fix-diff enqueue → pending desk row (#4398)', async () 
 		note: (text) => lines.push(text),
 	});
 	assert.equal(out.ok, true);
-	assert.equal(out.enqueued.length, 1);
-	assert.equal(out.enqueued[0].findingId, 'geo-llms');
-	assert.equal(out.enqueued[0].kind, 'git');
-	assert.ok(lines.some((line) => /queued 1 pack/.test(line)));
+	assert.equal(out.enqueued.length, 3);
+	const geoEnqueue = out.enqueued.find((row) => row.findingId === 'geo-llms');
+	assert.ok(geoEnqueue);
+	assert.equal(geoEnqueue.kind, 'git');
+	// HSTS finding id shifts when aggregate keys (seo-extract / geo-extract) prepend (#4944).
+	const hstsFinding = report.insights.findings.find((row) => row.key === 'sec-hsts');
+	assert.ok(hstsFinding && hstsFinding.id);
+	assert.ok(out.enqueued.some((row) => row.findingId === hstsFinding.id && row.kind === 'git'));
+	assert.ok(lines.some((line) => /queued 3 packs/.test(line)));
 
 	const rows = await fixDiffDesk.deskRows(db);
-	assert.equal(rows.length, 1);
-	const row = rows[0];
+	assert.equal(rows.length, 3);
+	const row = rows.find((item) => item.findingId === 'geo-llms');
+	assert.ok(row);
 	assert.equal(row.status, 'pending');
 	assert.equal(row.kind, 'git');
-	assert.equal(row.findingId, 'geo-llms');
 	assert.equal(row.host, 'shop.example.com');
 	assert.match(row.patch, /finding geo-llms/);
 	assert.equal(typeof row.createdAt, 'string');
 	assert.equal(row.decidedAt, '');
 	const raw = db.data[fixDiffDesk.COLLECTION].get(row.id);
 	assert.equal(raw.status, 'pending');
-	assert.deepEqual(fixDiffDesk.summarize(rows).byStatus, { pending: 1, approved: 0, rejected: 0 });
+	assert.deepEqual(fixDiffDesk.summarize(rows).byStatus, { pending: 3, approved: 0, rejected: 0 });
 });
 
 test('smoke: desk pending → approved Firestore-like transition (#4398)', async () => {

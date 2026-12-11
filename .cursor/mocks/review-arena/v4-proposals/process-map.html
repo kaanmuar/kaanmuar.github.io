@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arena ↔ URL Review process map (#4839)</title>
+<style>
+  :root {
+    --bg:#070b10; --ink:#e8eef2; --muted:#8aa0aa; --line:#1e2a33;
+    --accent:#5ec8d4; --ok:#5dff9a; --risk:#e8c86a; --fail:#ff7a6e; --skip:#8aa0aa;
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 14px/1.45 "IBM Plex Sans", "Segoe UI", sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding: 22px 20px 10px; border-bottom:1px solid var(--line); }
+  header h1 { margin:0 0 6px; font-size:1.2rem; }
+  header p { margin:0; color:var(--muted); max-width: 72rem; }
+  .wrap { padding: 14px 20px 40px; }
+  .acts { display:flex; flex-wrap:wrap; gap:8px; margin: 12px 0 16px; }
+  .acts button {
+    appearance:none; border:1px solid var(--line); background:#0c141a; color:var(--ink);
+    border-radius:999px; padding:6px 12px; cursor:pointer; font: inherit;
+  }
+  .acts button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+  .stages { display:flex; flex-wrap:wrap; gap:6px; margin-bottom: 16px; }
+  .stages button {
+    appearance:none; border:1px solid var(--line); background:#0a1016; color:var(--muted);
+    border-radius:8px; padding:6px 10px; cursor:pointer; font: 12px/1.2 inherit;
+  }
+  .stages button[aria-pressed="true"] { color:var(--ink); border-color:var(--accent); background:#102028; }
+  .panel { border:1px solid var(--line); border-radius:12px; background:#0a1016; padding:14px 16px; margin-bottom:14px; }
+  .panel h2 { margin:0 0 4px; font-size:1rem; }
+  .panel .line { color:var(--muted); font-size:.85rem; margin-bottom:10px; }
+  .grid6 { display:grid; gap:10px; grid-template-columns:1fr; }
+  @media (min-width: 900px) { .grid6 { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1200px) { .grid6 { grid-template-columns: 1fr 1fr 1fr; } }
+  .skin { border:1px solid var(--line); border-radius:10px; padding:10px 12px; background:#071015; }
+  .skin h3 { margin:0 0 6px; font-size:.92rem; color:var(--accent); }
+  .skin dl { margin:0; display:grid; grid-template-columns: 72px 1fr; gap:4px 8px; font-size:.82rem; }
+  .skin dt { color:var(--muted); }
+  .skin dd { margin:0; }
+  .chip { display:inline-block; padding:1px 6px; border-radius:4px; font-size:.72rem; margin-right:4px; }
+  .wip { background:#143038; color:var(--accent); }
+  .done { background:#143028; color:var(--ok); }
+  .risk { background:#302814; color:var(--risk); }
+  .fail { background:#301818; color:var(--fail); }
+  .skip { background:#1a2228; color:var(--skip); }
+  table { width:100%; border-collapse:collapse; font-size:.8rem; margin-top:8px; }
+  th, td { border-bottom:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+  th { color:var(--muted); font-weight:600; }
+  a { color:var(--accent); }
+  footer { color:var(--muted); font-size:.82rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>How the 6 arenas link to URL Review processes</h1>
+  <p>Same FACTS feed as Lab / Console. Pick an act, then a stage, to see the object and motions in each skin. Spec: <a href="PROCESS-MAP.md">PROCESS-MAP.md</a></p>
+</header>
+<div class="wrap">
+  <div class="acts" id="acts" role="tablist" aria-label="Review acts"></div>
+  <div class="stages" id="stages" role="tablist" aria-label="Stages"></div>
+  <div class="panel" id="detail">
+    <h2 id="title">—</h2>
+    <div class="line" id="samples">—</div>
+    <div class="grid6" id="skins"></div>
+  </div>
+  <div class="panel">
+    <h2>Shared reactions (every skin)</h2>
+    <table>
+      <thead><tr><th>Status</th><th>Behavior</th></tr></thead>
+      <tbody>
+        <tr><td><span class="chip wip">wip</span></td><td>Arm (~120ms) then Sustain loop; detail shows real last line + elapsed. No fake %.</td></tr>
+        <tr><td><span class="chip done">done</span></td><td>Settle (~250ms); confirm; confirmed count +1.</td></tr>
+        <tr><td><span class="chip risk">risk</span></td><td>Amber hold; run continues (IndexNow fail, AI not cited, SB flag).</td></tr>
+        <tr><td><span class="chip fail">fail</span></td><td>Hitstop + crimson sever; detail + FIXES.</td></tr>
+        <tr><td><span class="chip skip">skip</span></td><td>Bypass / hollow / sealed — never a pass.</td></tr>
+        <tr><td>timeout / slow / stop / retry</td><td>NO SIGNAL · Hold+elapsed / Enrage past p90 · Freeze grey · Re-arm ATTEMPT N.</td></tr>
+        <tr><td>burst / late / partial</td><td>Combo ≤600ms + LIVE lag · LATE seam after budget · PARTIAL banner.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <h2>Unexpected situations (outside happy path)</h2>
+    <p class="line">Pick a scenario. Full catalog: <a href="BEHAVIORS-EDGE.md">BEHAVIORS-EDGE.md</a></p>
+    <div class="acts" id="scenActs" role="tablist" aria-label="Edge scenarios"></div>
+    <div id="scenDetail"></div>
+  </div>
+  <footer>Ticket #4839 · Driven only by <code>js/qa-review-arena-facts.js</code> + live review log lines.</footer>
+</div>
+<script>
+const ACTS = [
+  { id:'intake', label:'1 · Intake', stages:['fields','https','dns','open'] },
+  { id:'discover', label:'2 · Discover', stages:['robots','crawl','pages','psi-ask'] },
+  { id:'experience', label:'3 · Experience', stages:['browser','axe','a11y','lighthouse'] },
+  { id:'trust', label:'4 · Trust', stages:['security','malware','webrisk','blocklist','lookalike','wordpress','mail'] },
+  { id:'verdict', label:'5 · Verdict', stages:['cases','score','sign','save'] },
+];
+const META = {
+  fields:{ label:'Fields', samples:'Checking the fields.' },
+  https:{ label:'HTTPS', samples:'Checking that the address is public https. / Plain http…' },
+  dns:{ label:'DNS/TLS', samples:'Cert chain · RDAP · Headless Chrome could not verify the site\'s certificate…' },
+  open:{ label:'Open', samples:'Opening the first page. / First page answered…' },
+  robots:{ label:'robots.txt', samples:'Checking robots.txt. / Skipping /… robots disallows' },
+  crawl:{ label:'Crawl', samples:'N same-host links were listed… / sitemap…' },
+  pages:{ label:'Pages', samples:'Opening /about. / Analyzed N pages.' },
+  'psi-ask':{ label:'PSI ask', samples:'Asking PageSpeed Insights for a mobile Lighthouse run…' },
+  browser:{ label:'Browser', samples:'Opening the start page in a headless browser… / Waiting for the headless browser…' },
+  axe:{ label:'axe', samples:'axe-core ran / pages checked with axe-core' },
+  a11y:{ label:'A11Y', samples:'cookie banner reject · focus / link-text findings' },
+  lighthouse:{ label:'Lighthouse', samples:'PageSpeed Insights answered… / Chrome UX Report…' },
+  security:{ label:'Security', samples:'Hacked-site checks… / exposed paths / write-ups' },
+  malware:{ label:'Threats', samples:'Attack and exploit sources read… / URLhaus…' },
+  webrisk:{ label:'WebRisk', samples:'Google\'s Safe Browsing lists…' },
+  blocklist:{ label:'Blocklist', samples:'Spam blocklists…' },
+  lookalike:{ label:'Lookalike', samples:'Lookalike domains…' },
+  wordpress:{ label:'WordPress', samples:'WordPress N: plugins…' },
+  mail:{ label:'SPF/DMARC', samples:'DNS for host: SPF found, DMARC…' },
+  cases:{ label:'Cases', samples:'Proposed N cases… / grounded AI answer cited|did not cite…' },
+  score:{ label:'Score', samples:'Scoring the checks. / Scored N checks.' },
+  sign:{ label:'Sign', samples:'Signing / seal lines' },
+  save:{ label:'Save/Mail', samples:'Saving the report. / Report saved. / IndexNow…' },
+};
+const SKINS = [
+  {
+    id:'room', name:'A1 Situation Room',
+    map:{
+      fields:['Intake plaque','Scanline across fields','Stamp INTAKE','Amber tab','Red drawer','Sealed'],
+      https:['Lock dossier','Lock sweep','Stamp PUBLIC HTTPS','Soft-http tab','Lock red','—'],
+      dns:['Cert dossier','Chain assembles','Stamp TLS','—','Cert refusal drawer','NO SIGNAL'],
+      open:['Start-page dossier','Center + live text','Title etched','Truncation amber','Open fail','—'],
+      robots:['Rules folio','Pages flip','Stamp ROBOTS','—','—','Disallow sealed'],
+      crawl:['Link map sheet','Pins appear','Stamp CRAWL','Few-links amber','—','No sitemap skip'],
+      pages:['Page card stack','Cards deal per path','Count etched','Soft skip amber','Could-not red','Hollow skip'],
+      'psi-ask':['Speed ask chip','Background pulse','Ask noted','—','—','—'],
+      browser:['Browser plate','Screen glow','Stamp BROWSER','—','Browser fail','Awaiting / timeout'],
+      axe:['Access stamp arm','Stamp drops','Green seal','—','—','—'],
+      a11y:['A11Y stamp','Stamp drops','Green seal','Focus amber','—','—'],
+      lighthouse:['Speed gauge','Needle holds for PSI line','Scores etch','CrUX skip','PSI fail','Waiting text'],
+      security:['Trust tray slot','Sub-stamp lights','Tray seals','Flag amber','Fail red','Skip sealed'],
+      malware:['Threats slot','Radar stamp','Done seal','—','Sources fail','Skipped sources'],
+      webrisk:['WebRisk slot','Target lock','Clear seal','Flagged amber','—','—'],
+      blocklist:['Blocklist slot','List rows','Done','—','Could-not','—'],
+      lookalike:['Lookalike slot','Mirror check','Done','—','Timeout','Not checked skip'],
+      wordpress:['WP slot','Version etch','Done','—','—','—'],
+      mail:['Mail slot','SPF/DMARC etch','Done','—','—','—'],
+      cases:['Case folio','Pages compile','Stamp CASES','AI not-cited amber','—','geo skip'],
+      score:['Score slate','Digits from fact','Final number','—','Write fail','—'],
+      sign:['Wax seal','Press','Sealed','—','—','—'],
+      save:['Outbox folder','Close / IndexNow tab','Report filed','IndexNow risk','Save fail','IndexNow skip'],
+    }
+  },
+  {
+    id:'sigint', name:'A2 SIGINT Wall',
+    map:{
+      fields:['ACQUIRE node','Spline from edge','Node lock','—','Severed spline','Hollow'],
+      https:['HTTPS node','Trace pulse','VERIFIED','—','Interrupted','—'],
+      dns:['DNS/TLS node','Cert telemetry','Lock','—','Crimson dashed','NO SIGNAL stamp'],
+      open:['OPEN node','Packet text','Lock','—','Fail stamp','—'],
+      robots:['MAP·robots','Stream','Lock','—','—','Hollow'],
+      crawl:['MAP·crawl','Child spawn','Lock','Amber flag','—','Hollow'],
+      pages:['MAP·pages','Child spawn','Lock','—','Fail flag','Hollow'],
+      'psi-ask':['RENDER side-channel','Background trace','Noted','—','—','—'],
+      browser:['RENDER·browser','Telemetry in','VERIFIED','—','Interrupted','Awaiting'],
+      axe:['RENDER·axe','Sub-trace','Lock','—','—','—'],
+      a11y:['RENDER·a11y','Sub-trace','Lock','Amber','—','—'],
+      lighthouse:['RENDER·LH','Sub-trace','Lock','Skip flag','Fail','Waiting'],
+      security:['THREAT ring','Parallel traces','Lock','Flag','Sever','Hollow'],
+      malware:['THREAT·threats','Parallel','Lock','—','Sever','Skip'],
+      webrisk:['THREAT·webrisk','Parallel','Lock','Flag','—','—'],
+      blocklist:['THREAT·block','Parallel','Lock','—','Sever','—'],
+      lookalike:['THREAT·look','Parallel','Lock','—','Timeout','Skip'],
+      wordpress:['THREAT·wp','Parallel','Lock','—','—','—'],
+      mail:['THREAT·mail','Parallel','Lock','—','—','—'],
+      cases:['SYNTH·cases','Dock card','FINAL prep','AI amber','—','Skip'],
+      score:['SYNTH·score','Counters','Lock','—','Fail','—'],
+      sign:['SYNTH·sign','Seal channel','Lock','—','—','—'],
+      save:['SYNTH·save','Out channel','FINAL','IndexNow amber','Fail','Skip channel'],
+    }
+  },
+  {
+    id:'case', name:'A3 Caseboard',
+    map:{
+      fields:['Intake card','Pin','PASS tab','—','Flag','Hollow'],
+      https:['HTTPS card','Thread taut','PASS','Soft flag','Flag','—'],
+      dns:['TLS card','Thread','PASS','—','Evidence Flag','Awaiting pin'],
+      open:['Start URL card','Center pin','PASS','Trunc flag','Flag','—'],
+      robots:['robots card','Pin right','PASS','—','—','Hollow'],
+      crawl:['Crawl card','Child pins','PASS','Amber','—','Hollow'],
+      pages:['Page cards','Deal rightward','PASS tabs','—','Flag','Hollow'],
+      'psi-ask':['PSI sticky','Side pin','Noted','—','—','—'],
+      browser:['Browser card','Pin','PASS','—','Flag','Awaiting'],
+      axe:['axe tab','Attach','Green tab','—','—','—'],
+      a11y:['a11y tab','Attach','Green','Amber tab','—','—'],
+      lighthouse:['LH card','Pin','PASS','Skip tab','Flag','—'],
+      security:['Security card','Pin cluster','PASS','Flag','Flag','Hollow'],
+      malware:['Threats card','Pin','PASS','—','Flag','Hollow'],
+      webrisk:['WebRisk card','Pin','PASS','Flag','—','—'],
+      blocklist:['Blocklist card','Pin','PASS','—','Flag','—'],
+      lookalike:['Lookalike card','Pin','PASS','—','Flag','Hollow'],
+      wordpress:['WP card','Pin','PASS','—','—','—'],
+      mail:['Mail card','Pin','PASS','—','—','—'],
+      cases:['Synthesis card','Threads converge','FILED prep','AI flag','—','Hollow'],
+      score:['Score card','Pin end','PASS','—','Flag','—'],
+      sign:['Sign card','Pin','FILED','—','—','—'],
+      save:['Save card','Out tray','FILED','IndexNow flag','Flag','Hollow'],
+    }
+  },
+  {
+    id:'prism', name:'B1 Prism Bench',
+    map:{
+      fields:['Intake facet','Rim glow','Clear','Smoked amber','Ruby','Frost dashed'],
+      https:['HTTPS facet','Rim','Clear','Amber','Ruby','—'],
+      dns:['TLS facet','Rim','Clear','—','Ruby opaque','Frost pulse'],
+      open:['Open facet','Rim','Clear','Amber','Ruby','—'],
+      robots:['robots facet','Rim','Clear','—','—','Dashed frost'],
+      crawl:['Crawl facet','Split beam','Clear','Amber','—','Dashed'],
+      pages:['Pages facet','Sub-facets','Clear','Amber','Ruby','Dashed'],
+      'psi-ask':['PSI micro-facet','Dim rim','Noted','—','—','—'],
+      browser:['Browser facet','Rim','Clear','—','Ruby','Pulse'],
+      axe:['axe band','Rim','Clear','—','—','—'],
+      a11y:['a11y band','Rim','Clear','Amber','—','—'],
+      lighthouse:['LH facet','Rim','Clear','Skip frost','Ruby','Pulse'],
+      security:['Trust mini-facet','Parallel light','Clear','Amber','Ruby','Dashed'],
+      malware:['Threats mini','Parallel','Clear','—','Ruby','Dashed'],
+      webrisk:['WebRisk mini','Parallel','Clear','Amber','—','—'],
+      blocklist:['Block mini','Parallel','Clear','—','Ruby','—'],
+      lookalike:['Look mini','Parallel','Clear','—','Ruby','Dashed'],
+      wordpress:['WP mini','Parallel','Clear','—','—','—'],
+      mail:['Mail mini','Parallel','Clear','—','—','—'],
+      cases:['Cases facet','Unify start','Clear','Amber','—','Dashed'],
+      score:['Score facet','Unify','Clear','—','Ruby','—'],
+      sign:['Sign facet','Brighten','Clear seal','—','—','—'],
+      save:['Save facet','Full crystal','Bright','Amber IndexNow','Ruby','Dashed'],
+    }
+  },
+  {
+    id:'mono', name:'B2 Monolith Stack',
+    map:{
+      fields:['Network pane','Pane rises','Seats','Tint offset','Extract crimson','Ghost'],
+      https:['Network pane','Etch line','Seats','Tint','Extract','—'],
+      dns:['Network pane','Etch','Seats','—','Extract','Hold high'],
+      open:['Network pane','Etch','Seats','Tint','Extract','—'],
+      robots:['Structure pane','Rises','Seats','—','—','Ghost'],
+      crawl:['Structure pane','Etch','Seats','Tint','—','Ghost'],
+      pages:['Structure pane','Etch','Seats','—','Extract','Ghost'],
+      'psi-ask':['Experience side','Dim etch','Noted','—','—','—'],
+      browser:['Experience pane','Rises','Seats','—','Extract','Hold'],
+      axe:['Experience pane','Etch','Seats','—','—','—'],
+      a11y:['Experience pane','Etch','Seats','Tint','—','—'],
+      lighthouse:['Experience pane','Etch','Seats','Ghost skip','Extract','Hold'],
+      security:['Trust pane','Rises','Seats','Tint','Extract','Ghost'],
+      malware:['Trust pane','Etch','Seats','—','Extract','Ghost'],
+      webrisk:['Trust pane','Etch','Seats','Tint','—','—'],
+      blocklist:['Trust pane','Etch','Seats','—','Extract','—'],
+      lookalike:['Trust pane','Etch','Seats','—','Extract','Ghost'],
+      wordpress:['Trust pane','Etch','Seats','—','—','—'],
+      mail:['Trust pane','Etch','Seats','—','—','—'],
+      cases:['Verdict pane','Rises','Seats','Tint','—','Ghost'],
+      score:['Verdict pane','Etch','Seats','—','Extract','—'],
+      sign:['Verdict pane','Etch','Seats','—','—','—'],
+      save:['Verdict pane','Lock stack','Cohesive block','Tint IndexNow','Extract','Ghost'],
+    }
+  },
+  {
+    id:'lattice', name:'B3 Crystal Lattice',
+    map:{
+      fields:['Site nucleates','Grow faces','Clear body','Inclusion','Fracture','Empty site'],
+      https:['Crystal','Grow','Clear','Inclusion','Fracture','—'],
+      dns:['Crystal','Grow','Clear','—','Fracture','Stunted + clock'],
+      open:['Crystal','Grow','Clear','Inclusion','Fracture','—'],
+      robots:['Crystal','Grow','Clear','—','—','Empty'],
+      crawl:['Crystal','Grow','Clear','Inclusion','—','Empty'],
+      pages:['Cluster grow','Faces++','Clear','—','Fracture','Empty'],
+      'psi-ask':['Side spur','Dim grow','Noted','—','—','—'],
+      browser:['Crystal','Grow','Clear','—','Fracture','Stunted'],
+      axe:['Crystal','Grow','Clear','—','—','—'],
+      a11y:['Crystal','Grow','Clear','Inclusion','—','—'],
+      lighthouse:['Crystal','Grow','Clear','Empty skip','Fracture','Stunted'],
+      security:['Trust cluster','Parallel grow','Clear','Inclusion','Fracture','Empty'],
+      malware:['Crystal','Grow','Clear','—','Fracture','Empty'],
+      webrisk:['Crystal','Grow','Clear','Inclusion','—','—'],
+      blocklist:['Crystal','Grow','Clear','—','Fracture','—'],
+      lookalike:['Crystal','Grow','Clear','—','Fracture','Empty'],
+      wordpress:['Crystal','Grow','Clear','—','—','—'],
+      mail:['Crystal','Grow','Clear','—','—','—'],
+      cases:['Verdict crystal','Grow','Clear','Inclusion','—','Empty'],
+      score:['Crystal','Grow','Clear','—','Fracture','—'],
+      sign:['Seal bloom start','Brighten','Clear','—','—','—'],
+      save:['Seal bloom','Lattice complete','Bright','Inclusion IndexNow','Fracture','Empty'],
+    }
+  },
+];
+
+const labels = ['Object','wip','done','risk','fail','skip/timeout'];
+let actId = 'intake';
+let stageId = 'https';
+
+function renderActs() {
+  const el = document.getElementById('acts');
+  el.innerHTML = ACTS.map(a => `<button type="button" aria-pressed="${a.id===actId}" data-act="${a.id}">${a.label}</button>`).join('');
+  el.onclick = (e) => {
+    const b = e.target.closest('button[data-act]');
+    if (!b) return;
+    actId = b.dataset.act;
+    stageId = ACTS.find(a => a.id===actId).stages[0];
+    render();
+  };
+}
+function renderStages() {
+  const act = ACTS.find(a => a.id===actId);
+  const el = document.getElementById('stages');
+  el.innerHTML = act.stages.map(id => `<button type="button" aria-pressed="${id===stageId}" data-stage="${id}">${META[id].label}</button>`).join('');
+  el.onclick = (e) => {
+    const b = e.target.closest('button[data-stage]');
+    if (!b) return;
+    stageId = b.dataset.stage;
+    render();
+  };
+}
+function renderDetail() {
+  const m = META[stageId];
+  document.getElementById('title').textContent = `${m.label} · id \`${stageId}\``;
+  document.getElementById('samples').textContent = 'Real lines: ' + m.samples;
+  const box = document.getElementById('skins');
+  box.innerHTML = SKINS.map(s => {
+    const row = s.map[stageId] || ['—','—','—','—','—','—'];
+    const items = labels.map((lab,i) => `<dt>${lab}</dt><dd>${row[i]}</dd>`).join('');
+    return `<article class="skin"><h3>${s.name}</h3><dl>${items}</dl></article>`;
+  }).join('');
+}
+const SCENARIOS = [
+  {
+    id: 'soft',
+    label: 'Soft preview frost',
+    trigger: 'Soft preview: this run analyzes only the pasted URL (1 page), then frosts the rest.',
+    stages: 'Intake runs; Discover→Verdict frosted until unlock facts.',
+    beats: 'Frost rest on unrun objects. Acrylic lid / face-down deck / iced facets / compressed panes / empty iced lattice sites. Unlock lifts frost only when full-crawl lines arrive.',
+    perSkin: {
+      room: 'Frosted acrylic lid over trust+verdict trays; lock icon.',
+      sigint: 'Right columns greyed; ACQUIRE stays live.',
+      case: 'Face-down deck labeled FROSTED.',
+      prism: 'Unrun facets white-noise frost.',
+      mono: 'Upper panes compressed ice material.',
+      lattice: 'Empty sites iced; no nucleation.',
+    },
+  },
+  {
+    id: 'cert',
+    label: 'Cert fail · plain 200',
+    trigger: 'Headless Chrome could not verify the site\'s certificate (…). The plain request returned status 200.',
+    stages: 'dns + browser fail together (one fact, two stages).',
+    beats: 'Dual Arm fail, single hitstop. Detail split stamp CERT✗ · HTTP 200. Run may continue as PARTIAL on HTML.',
+    perSkin: {
+      room: 'TLS drawer + browser plate both crimson; split stamp.',
+      sigint: 'Two nodes crimson dashed; one TRACE INTERRUPTED stencil.',
+      case: 'TLS + Browser cards flagged; synthesis may still pin later.',
+      prism: 'TLS + Browser facets ruby; later facets still clear if facts continue.',
+      mono: 'Network + Experience panes extract; gap in stack.',
+      lattice: 'Two fractures; shards remain as scars.',
+    },
+  },
+  {
+    id: 'stop',
+    label: 'User stop mid-run',
+    trigger: 'Stop requested / Stopped before… / Stopped. The report keeps…',
+    stages: 'Global freeze. Active wip → STOP. Done stays done. Idle ≠ skip.',
+    beats: 'Freeze beat; desaturate. If “stop was refused” → brief risk flash, resume sustain.',
+    perSkin: {
+      room: 'Lights dim; dossiers freeze mid-scanline.',
+      sigint: 'Matrix freeze; STOP on live node.',
+      case: 'Pins freeze; blank cards stay blank.',
+      prism: 'Light freeze; no further clear.',
+      mono: 'Perspective freeze; no expand.',
+      lattice: 'Grow freeze mid-face.',
+    },
+  },
+  {
+    id: 'budget',
+    label: 'Time budget ended',
+    trigger: 'The time budget ended.',
+    stages: 'pages fail+timeout; remaining page slots frost.',
+    beats: 'Timeout stencil. Late background done allowed with LATE badge.',
+    perSkin: {
+      room: 'Page stack timeout; trust tray may still stamp LATE.',
+      sigint: 'MAP·pages TRACE INTERRUPTED; THREAT may lock LATE.',
+      case: 'Unopened page cards frost; late trust tabs OK.',
+      prism: 'Pages facet ruby+pulse; trust minis may clear LATE.',
+      mono: 'Structure pane timeout hold; Trust may seat LATE.',
+      lattice: 'Pages crystal stunted+clock; heal LATE seam if done arrives.',
+    },
+  },
+  {
+    id: 'wait',
+    label: 'Long silence / waiting',
+    trigger: 'Waiting for the headless browser… / PageSpeed… / background checks…',
+    stages: 'Named stage stays wip + slow.',
+    beats: 'Hold + elapsed after 3s. Enrage sustain after p90 (stronger pulse, not a % bar).',
+    perSkin: {
+      room: 'Plate glow + AWAITING Ns.',
+      sigint: 'Stream idle shimmer + elapsed.',
+      case: 'Awaiting pin on card.',
+      prism: 'Rim frost pulse.',
+      mono: 'Pane held elevated.',
+      lattice: 'Crystal suspended mid-grow + clock glyph.',
+    },
+  },
+  {
+    id: 'retry',
+    label: 'Retry / attempt N',
+    trigger: 'retry / Re-queue / Attempt N',
+    stages: 'Same stage re-arms.',
+    beats: 'Re-arm ~180ms; ATTEMPT N chip; return to Sustain.',
+    perSkin: {
+      room: 'Drawer closes then re-opens attempt chip.',
+      sigint: 'Node re-arms; attempt tag.',
+      case: 'Second pin stacked.',
+      prism: 'Facet re-frosts one beat then glows.',
+      mono: 'Pane dips then rises again.',
+      lattice: 'Crystal re-grows from stump.',
+    },
+  },
+  {
+    id: 'burst',
+    label: 'Trust fact burst',
+    trigger: 'Several trust lines within &lt;300ms (webrisk, blocklist, lookalike, mail…).',
+    stages: 'Parallel trust cluster.',
+    beats: 'Burst-combo ≤600ms; one camera nudge; stacked ticks; one hitstop if any fail.',
+    perSkin: {
+      room: 'Trust tray stamps in rapid sequence.',
+      sigint: 'Staggered dash-offset completes.',
+      case: 'Cluster pins land together.',
+      prism: 'Mini-facets illuminate in cascade.',
+      mono: 'Trust pane etches multiple lines.',
+      lattice: 'Cluster nucleates almost together.',
+    },
+  },
+  {
+    id: 'partial',
+    label: 'Browser fail · cases OK',
+    trigger: 'The browser pass did not finish (…). The report uses the HTML alone. + Proposed N cases…',
+    stages: 'browser fail; cases done.',
+    beats: 'PARTIAL banner. Failed object stays failed; downstream settles.',
+    perSkin: {
+      room: 'Browser plate red; case folio still stamps.',
+      sigint: 'RENDER fail; SYNTH locks.',
+      case: 'Browser flagged; synthesis pins.',
+      prism: 'Browser ruby; Cases clears.',
+      mono: 'Experience extracted; Verdict seats.',
+      lattice: 'Browser fracture; Cases crystal clear.',
+    },
+  },
+  {
+    id: 'sbflag',
+    label: 'Safe Browsing flag',
+    trigger: 'Google\'s Safe Browsing lists flag…',
+    stages: 'webrisk risk (run continues).',
+    beats: 'Soft risk — amber, not hard stop.',
+    perSkin: {
+      room: 'WebRisk amber tab; tray stays open.',
+      sigint: 'Amber flag on webrisk node.',
+      case: 'Yellow Evidence Flag.',
+      prism: 'Smoked amber facet.',
+      mono: 'Trust pane tinted offset.',
+      lattice: 'Amber inclusion bubble.',
+    },
+  },
+  {
+    id: 'indexnow',
+    label: 'IndexNow after save',
+    trigger: 'Report saved. then IndexNow failed… / key did not verify…',
+    stages: 'save stays done; IndexNow child risk.',
+    beats: 'Never un-files the report. Amber INDEXNOW tab/badge only.',
+    perSkin: {
+      room: 'Outbox FILED green + amber INDEXNOW tab.',
+      sigint: 'SYNTH·save locked; side channel amber.',
+      case: 'Save PASS + IndexNow yellow flag.',
+      prism: 'Save facet clear; amber IndexNow glint.',
+      mono: 'Verdict seated; IndexNow tint chip.',
+      lattice: 'Seal bloom done; amber inclusion on save site.',
+    },
+  },
+  {
+    id: 'aicite',
+    label: 'AI did not cite brand',
+    trigger: 'For "…", a grounded AI answer did not cite …',
+    stages: 'cases (future geo) risk.',
+    beats: 'Amber NOT CITED; cases may still done for proposed tests.',
+    perSkin: {
+      room: 'Citation chip amber on case folio.',
+      sigint: 'SYNTH citation channel amber.',
+      case: 'Yellow flag NOT CITED.',
+      prism: 'Cases facet clear + amber citation pip.',
+      mono: 'Verdict tint on citation etch.',
+      lattice: 'Inclusion in cases crystal.',
+    },
+  },
+  {
+    id: 'passive',
+    label: 'Competitor / passive',
+    trigger: 'This is a competitor run: the browser types into no field and does not open the chat.',
+    stages: 'browser + cases chat probes skip.',
+    beats: 'PASSIVE badge; never animate typing or chat bubbles.',
+    perSkin: {
+      room: 'PASSIVE ribbon on browser plate.',
+      sigint: 'RENDER tagged PASSIVE; chat dark.',
+      case: 'No chat sticky; browser PASSIVE tab.',
+      prism: 'Browser facet clear with PASSIVE etch.',
+      mono: 'Experience pane PASSIVE etch.',
+      lattice: 'Browser crystal marked PASSIVE.',
+    },
+  },
+  {
+    id: 'robots-skip',
+    label: 'Robots path skips',
+    trigger: 'Skipping /…: robots.txt disallows it. (+ UTM/404/ai-catalog skipped)',
+    stages: 'That path skip; security micro-stamps skip.',
+    beats: 'Hollow/sealed objects; parent crawl can still done.',
+    perSkin: {
+      room: 'Hollow page cards; sealed micro-stamps.',
+      sigint: 'Hollow child nodes.',
+      case: 'Hollow path cards.',
+      prism: 'Dashed frost on those facets.',
+      mono: 'Ghost slots in Structure.',
+      lattice: 'Empty sites for skipped paths.',
+    },
+  },
+  {
+    id: 'scorefail',
+    label: 'Score write fail',
+    trigger: 'The scored checks could not be written… The proposed cases are unaffected.',
+    stages: 'score fail; cases stay done.',
+    beats: 'PARTIAL; do not rewind cases.',
+    perSkin: {
+      room: 'Score slate red; case folio stays stamped.',
+      sigint: 'SYNTH·score sever; cases locked.',
+      case: 'Score flagged; synthesis remains.',
+      prism: 'Score ruby; Cases clear.',
+      mono: 'Verdict partial extract on score only.',
+      lattice: 'Score fracture; Cases intact.',
+    },
+  },
+];
+
+let scenId = 'cert';
+const skinKey = { room:'A1 Situation Room', sigint:'A2 SIGINT', case:'A3 Caseboard', prism:'B1 Prism', mono:'B2 Monolith', lattice:'B3 Lattice' };
+
+function renderScenarios() {
+  const el = document.getElementById('scenActs');
+  if (!el) return;
+  el.innerHTML = SCENARIOS.map(s => `<button type="button" aria-pressed="${s.id===scenId}" data-scen="${s.id}">${s.label}</button>`).join('');
+  el.onclick = (e) => {
+    const b = e.target.closest('button[data-scen]');
+    if (!b) return;
+    scenId = b.dataset.scen;
+    renderScenarios();
+  };
+  const s = SCENARIOS.find(x => x.id === scenId);
+  const detail = document.getElementById('scenDetail');
+  const skins = Object.keys(s.perSkin).map(k => {
+    return `<article class="skin"><h3>${skinKey[k]}</h3><p style="margin:0;font-size:.82rem">${s.perSkin[k]}</p></article>`;
+  }).join('');
+  detail.innerHTML = `
+    <p class="line"><strong>Trigger:</strong> ${s.trigger}</p>
+    <p class="line"><strong>Stages:</strong> ${s.stages}</p>
+    <p class="line"><strong>Beats:</strong> ${s.beats}</p>
+    <div class="grid6">${skins}</div>`;
+}
+
+function render(){ renderActs(); renderStages(); renderDetail(); renderScenarios(); }
+render();
+</script>
+</body>
+</html>

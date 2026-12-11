@@ -12,7 +12,20 @@ const path = require('path');
 
 const DAY = 86400000;
 const DEFAULT_DIR = path.join(__dirname, '..', 'scripts', 'scout-learn');
-const SCOUTS = ['tool', 'engagement', 'field-sweep', 'trending', 'hound', 'buffer-media', 'promoter', 'agency-prospect', 'live-reports'];
+const SCOUTS = [
+	'tool',
+	'engagement',
+	'field-sweep',
+	'trending',
+	'hound',
+	'buffer-media',
+	'promoter',
+	'agency-prospect',
+	'live-reports',
+	'pages-weight',
+	'url-run',
+	'repo-clones',
+];
 const ASK_EVERY_MS = {
 	tool: 7 * DAY,
 	engagement: 2 * DAY,
@@ -23,6 +36,9 @@ const ASK_EVERY_MS = {
 	promoter: 7 * DAY,
 	'agency-prospect': 7 * DAY,
 	'live-reports': 2 * DAY,
+	'pages-weight': 7 * DAY,
+	'url-run': 2 * DAY,
+	'repo-clones': 7 * DAY,
 };
 const MAX = { lessons: 12, knowledge: 40, odds: 8, exceptions: 12, questions: 5, asked: 30 };
 
@@ -94,6 +110,23 @@ const OPTIONS = {
 		{ id: 'ignore', label: 'Ignore' },
 		{ id: 'later', label: 'Ask later' },
 	],
+	'pages-weight': [
+		{ id: 'offload', label: 'Offload to Release' },
+		{ id: 'ticket', label: 'Ticket it' },
+		{ id: 'ignore', label: 'Ignore' },
+		{ id: 'later', label: 'Ask later' },
+	],
+	'url-run': [
+		{ id: 'fix', label: 'Fix pipeline' },
+		{ id: 'ticket', label: 'Ticket it' },
+		{ id: 'ignore', label: 'Ignore' },
+		{ id: 'later', label: 'Ask later' },
+	],
+	'repo-clones': [
+		{ id: 'ticket', label: 'Ticket clone' },
+		{ id: 'ignore', label: 'Ignore fork' },
+		{ id: 'later', label: 'Ask later' },
+	],
 };
 
 function withOptions(scout, q) {
@@ -124,6 +157,9 @@ function normalizeScout(name) {
 	if (s === 'buffer' || s === 'buffer-doc' || s === 'linkedin-media') return 'buffer-media';
 	if (s === 'agency' || s === 'agencies') return 'agency-prospect';
 	if (s === 'promoters') return 'promoter';
+	if (s === 'pages' || s === 'pages-size') return 'pages-weight';
+	if (s === 'url-run-scout' || s === 'urlrun' || s === 'url-report') return 'url-run';
+	if (s === 'clones' || s === 'clone-scout' || s === 'blindar-clones') return 'repo-clones';
 	return SCOUTS.includes(s) ? s : 'tool';
 }
 
@@ -138,14 +174,59 @@ function analyze(scout, stats, prior, now) {
 	const questions = [];
 
 	if (scout === 'tool') {
-		const drift = Number(s.drift) || 0;
+		const teaching =
+			s.teach === true ||
+			(Array.isArray(s.knowledge) && s.knowledge.length) ||
+			(Array.isArray(s.lessons) && s.lessons.length) ||
+			Array.isArray(s.drift) ||
+			Array.isArray(s.traps) ||
+			Array.isArray(s.flags);
+		let drift = 0;
+		if (Array.isArray(s.drift)) {
+			s.drift.forEach((d) => {
+				if (d && d.id && (d.note || d.text))
+					knowledge.push({
+						key: 'ci:' + text(d.id, 40),
+						text: text(d.note || d.text, 240),
+						at,
+					});
+			});
+		} else drift = Number(s.drift) || 0;
 		const candidates = Number(s.candidates) || 0;
-		const traps = Number(s.traps) || 0;
-		const flags = Number(s.flags) || 0;
+		let traps = 0;
+		if (Array.isArray(s.traps)) {
+			s.traps.forEach((t) => {
+				if (t && t.id && (t.note || t.text))
+					knowledge.push({
+						key: 'tool:trap:' + text(t.id, 40),
+						text: text(t.note || t.text, 240),
+						at,
+					});
+			});
+		} else traps = Number(s.traps) || 0;
+		let flags = 0;
+		if (Array.isArray(s.flags)) {
+			s.flags.forEach((f) => {
+				if (f && f.id && (f.note || f.text))
+					knowledge.push({
+						key: 'tool:flag:' + text(f.id, 40),
+						text: text(f.note || f.text, 240),
+						at,
+					});
+			});
+		} else flags = Number(s.flags) || 0;
+		clip(s.knowledge, 12).forEach((k) => {
+			if (k && k.key && (k.text || k.note))
+				knowledge.push({ key: text(k.key, 60), text: text(k.text || k.note, 240), at });
+		});
+		clip(s.lessons, MAX.lessons).forEach((l) => {
+			if (typeof l === 'string' && l.trim()) lessons.push(text(l, 240));
+		});
 		if (drift) lessons.push(drift + ' arsenal drift row' + (drift === 1 ? '' : 's') + ' need a human look.');
 		if (candidates)
 			lessons.push(candidates + ' new candidate' + (candidates === 1 ? '' : 's') + '; ticket only what fits a corner.');
-		if (!drift && !candidates) lessons.push('Arsenal checked clean; no new usable candidates this week.');
+		if (!drift && !candidates && !teaching)
+			lessons.push('Arsenal checked clean; no new usable candidates this week.');
 		if (traps)
 			lessons.push(traps + ' trap/unknown license hit' + (traps === 1 ? '' : 's') + ' kept out of the usable list.');
 		if (flags) lessons.push(flags + ' README flag' + (flags === 1 ? '' : 's') + ' on permissive/attribution hits.');
@@ -167,6 +248,12 @@ function analyze(scout, stats, prior, now) {
 				knowledge.push({
 					key: 'tool:corner:' + c.id,
 					text: 'Corner ' + c.id + ' (' + text(c.name, 60) + '): ' + c.usable + ' usable, ' + (c.traps || 0) + ' traps',
+					at,
+				});
+			else if (c && c.id && (c.note || c.text))
+				knowledge.push({
+					key: 'tool:corner:' + c.id,
+					text: text(c.note || c.text, 240),
 					at,
 				});
 		});
@@ -552,6 +639,130 @@ function analyze(scout, stats, prior, now) {
 				text: 'Agency discover added 0 domains — try more metros, another query pack, or hold until cache/Gemini seeds land?',
 				why: 'dry discover pass',
 			});
+	} else if (scout === 'pages-weight') {
+		const mb = (b) => (Number(b) / 1048576).toFixed(1) + ' MB';
+		const level = String(s.level || 'missing');
+		const bytes = Number(s.bytes) || 0;
+		const top = String(s.top || '');
+		if (bytes)
+			lessons.push(
+				'Pages artifact ' +
+					mb(bytes) +
+					' (' +
+					(Number(s.pct) || 0) +
+					'% of 1 GiB)' +
+					(top ? '; heaviest ' + top + ' ' + mb(s.topBytes) : '') +
+					'.'
+			);
+		if (level === 'over' || level === 'warn')
+			lessons.push(
+				'Heavy group goes to the batch GitHub Release (social-release.js / CLIP_BASE) and MEDIA_SKIP — never re-run Pages for size (#4643 / #4740).'
+			);
+		if (level === 'stale')
+			lessons.push('Weight report is stale: Pages has not deployed for days; read the newest Pages run cause first.');
+		if (level === 'missing')
+			lessons.push('No weight report on the live site yet; the next Pages deploy writes assets/pages-weight.json.');
+		if (Number.isFinite(s.perDay))
+			odds.push({
+				id: 'pages-runway',
+				p: Number.isFinite(s.daysToGate) ? Math.max(0.05, Math.min(0.95, 1 - s.daysToGate / 60)) : 0.05,
+				claim: Number.isFinite(s.daysToGate)
+					? 'Pages reaches the 980 MB gate in ~' + s.daysToGate + ' days at ' + mb(s.perDay) + '/day'
+					: 'Pages is not growing (' + mb(s.perDay) + '/day)',
+			});
+		exceptions.push({
+			id: 'pages-no-rerun',
+			reason:
+				'Oversized is not a stall: re-running Pages cannot shrink the artifact; only a commit that offloads media can (#4639).',
+		});
+		knowledge.push({
+			key: 'pages-weight:last',
+			text: level + ' · ' + mb(bytes) + (top ? ' · top ' + top : '') + (s.acted ? ' · ' + s.acted : ''),
+			at,
+		});
+		if ((level === 'warn' || level === 'over') && top)
+			questions.push({
+				id: 'pages-weight:offload:' + top,
+				text:
+					'Pages is ' +
+					mb(bytes) +
+					' and ' +
+					top +
+					' is the heaviest (' +
+					mb(s.topBytes) +
+					'). Offload it to the batch Release, ticket it, or ignore?',
+				why: level === 'over' ? 'over the gate — Pages will not deploy' : 'past the warning or under 14 days of runway',
+			});
+	} else if (scout === 'url-run') {
+		const level = String(s.level || 'ok');
+		const why = text(s.why || '', 200);
+		const canary = text(s.canary || '', 80);
+		if (s.ok === false) {
+			lessons.push('URL run scout unhealthy (' + level + '): ' + (why || 'see facts'));
+			if (level === 'bot-protection' || level === 'soft-403' || level === 'spike')
+				lessons.push('Likely 403/bot wall or soft-preview Turnstile/MCP path — check canary probe + review/preview.');
+		} else lessons.push('URL run canary healthy' + (canary ? ' (' + canary + ')' : '') + '.');
+		odds.push({
+			id: 'url-run-held',
+			p: s.ok === false ? 0.75 : 0.1,
+			claim:
+				s.ok === false
+					? 'URL report run may be held by ' + level
+					: 'URL report run answering normally',
+		});
+		exceptions.push({
+			id: 'url-run-example-canary',
+			reason: 'Default canary is example.com; override with URL_RUN_SCOUT_CANARY when a lab host is preferred (#5044).',
+		});
+		knowledge.push({
+			key: 'url-run:last',
+			text: level + (why ? ' · ' + why : '') + (s.acted ? ' · ' + text(s.acted, 60) : ''),
+			at,
+		});
+		if (s.ok === false)
+			questions.push({
+				id: 'url-run:' + level,
+				text: 'URL run scout flagged ' + level + (why ? ' — ' + why : '') + '. Fix the pipeline, ticket it, or ignore?',
+				why: 'canary / soft preview / failure spike',
+			});
+	} else if (scout === 'repo-clones') {
+		const forks = Number(s.forkCount) || 0;
+		const hits = Number(s.hitCount) || (Array.isArray(s.clones) ? s.clones.length : 0);
+		const alerts = Number(s.alertCount) || 0;
+		const top = Array.isArray(s.clones) && s.clones[0] && s.clones[0].repo ? s.clones[0].repo.full_name : '';
+		const topScore = Array.isArray(s.clones) && s.clones[0] ? Number(s.clones[0].score) || 0 : 0;
+		lessons.push(
+			'Blindar clone scout: ' +
+				forks +
+				' fork(s), ' +
+				hits +
+				' ranked hit(s), ' +
+				alerts +
+				' alert candidate(s)' +
+				(top ? '; top ' + top + ' (score ' + topScore + ')' : '') +
+				'.'
+		);
+		exceptions.push({
+			id: 'repo-clones-human-gate',
+			reason: 'Ignore empty personal CV forks; ticket only commercial engine clones (#4903 / #4957).',
+		});
+		knowledge.push({
+			key: 'repo-clones:last',
+			text: forks + ' forks · ' + hits + ' hits · ' + alerts + ' alerts' + (top ? ' · top ' + top : ''),
+			at,
+		});
+		if (alerts > 0 && top)
+			questions.push({
+				id: 'repo-clones:alert:' + text(top, 80).replace(/\W+/g, '-').slice(0, 60),
+				text: 'Clone scout flagged ' + top + ' (score ' + topScore + ', ' + alerts + ' alert(s)). Ticket as a commercial clone, ignore as an empty fork, or ask later?',
+				why: 'canary or high fingerprint hit outside owned repos',
+			});
+		else if (hits > 0 && topScore >= 70 && top)
+			questions.push({
+				id: 'repo-clones:hit:' + text(top, 80).replace(/\W+/g, '-').slice(0, 60),
+				text: 'High-score lookalike ' + top + ' (score ' + topScore + '). Review for engine code, ticket, or ignore?',
+				why: 'ranked lookalike above soft threshold',
+			});
 	}
 
 	const lastAsk = prior && prior.askedAt ? Date.parse(prior.askedAt) : 0;
@@ -773,6 +984,10 @@ const SCOUT_SHORT = {
 	'buffer-media': 'Buffer media',
 	promoter: 'Promoter',
 	'agency-prospect': 'Agency',
+	'live-reports': 'Live Reports',
+	'pages-weight': 'Pages weight',
+	'url-run': 'URL run',
+	'repo-clones': 'Repo clones',
 };
 
 /**

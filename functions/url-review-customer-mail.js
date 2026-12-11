@@ -906,10 +906,23 @@ const FILLER_WORDS =
 	);
 
 function langOf(value) {
-	const code = String(value || '')
-		.slice(0, 2)
-		.toLowerCase();
+	const raw = String(value || '');
+	const code = raw.slice(0, 2).toLowerCase();
+	if (raw && LANGS.indexOf(code) === -1) {
+		console.warn('url-review-customer-mail: unknown mail lang "' + raw + '", using en');
+	}
 	return LANGS.indexOf(code) === -1 ? 'en' : code;
+}
+
+// Watch/pilot copy books: use `code` when present, otherwise English with a warn (#4821).
+function mailBook(book, code, name) {
+	const row = book && book[code];
+	if (row) return row;
+	if (code !== 'en' && book && book.en) {
+		console.warn('url-review-customer-mail: missing ' + name + ' copy for "' + code + '", using en');
+		return book.en;
+	}
+	return row || (book && book.en);
 }
 
 const FINDING_COPY = {};
@@ -2717,6 +2730,9 @@ const WATCH_ALERT = {
 		drop: 'The overall score fell from {before} to {now}.',
 		area: '{area} fell from {before} to {now}.',
 		fresh: '{n} new failing or risky finding(s): {titles}',
+		key: '{label}: {title}',
+		payment: 'The third-party scripts on your payment pages changed since the last check. Compare them with your script list.',
+		groups: { secrets: 'New secret exposed', takeover: 'Subdomain takeover risk', tls: 'TLS regression' },
 		button: 'Open your account',
 		once: 'You get this mail only when something gets worse. Turn the watch off from your account.',
 	},
@@ -2727,6 +2743,9 @@ const WATCH_ALERT = {
 		drop: 'La puntuación general bajó de {before} a {now}.',
 		area: '{area} bajó de {before} a {now}.',
 		fresh: '{n} hallazgo(s) nuevo(s) en fallo o riesgo: {titles}',
+		key: '{label}: {title}',
+		payment: 'Los scripts de terceros de tus páginas de pago cambiaron desde la última revisión. Compáralos con tu lista de scripts.',
+		groups: { secrets: 'Nuevo secreto expuesto', takeover: 'Riesgo de toma de subdominio', tls: 'Regresión de TLS' },
 		button: 'Abrir tu cuenta',
 		once: 'Recibes este correo solo cuando algo empeora. Apaga la vigilancia desde tu cuenta.',
 	},
@@ -2737,6 +2756,9 @@ const WATCH_ALERT = {
 		drop: 'A pontuação geral caiu de {before} para {now}.',
 		area: '{area} caiu de {before} para {now}.',
 		fresh: '{n} novo(s) achado(s) em falha ou risco: {titles}',
+		key: '{label}: {title}',
+		payment: 'Os scripts de terceiros das suas páginas de pagamento mudaram desde a última verificação. Compare-os com a sua lista de scripts.',
+		groups: { secrets: 'Novo segredo exposto', takeover: 'Risco de tomada de subdomínio', tls: 'Regressão de TLS' },
 		button: 'Abrir sua conta',
 		once: 'Você recebe este e-mail só quando algo piora. Desligue a vigilância na sua conta.',
 	},
@@ -2747,6 +2769,9 @@ const WATCH_ALERT = {
 		drop: 'Die Gesamtpunktzahl sank von {before} auf {now}.',
 		area: '{area} sank von {before} auf {now}.',
 		fresh: '{n} neue(r) Befund(e) mit Fehler oder Risiko: {titles}',
+		key: '{label}: {title}',
+		payment: 'Die Skripte von Dritten auf Ihren Zahlungsseiten haben sich seit der letzten Prüfung geändert. Vergleichen Sie sie mit Ihrer Skriptliste.',
+		groups: { secrets: 'Neues Geheimnis offengelegt', takeover: 'Risiko der Subdomain-Übernahme', tls: 'TLS-Rückschritt' },
 		button: 'Ihr Konto öffnen',
 		once: 'Sie erhalten diese Mail nur, wenn etwas schlechter wird. Schalten Sie die Überwachung in Ihrem Konto aus.',
 	},
@@ -2757,6 +2782,9 @@ const WATCH_ALERT = {
 		drop: 'Le score global est passé de {before} à {now}.',
 		area: '{area} est passé de {before} à {now}.',
 		fresh: '{n} nouveau(x) constat(s) en échec ou à risque : {titles}',
+		key: '{label} : {title}',
+		payment: 'Les scripts tiers de vos pages de paiement ont changé depuis la dernière vérification. Comparez-les à votre liste de scripts.',
+		groups: { secrets: 'Nouveau secret exposé', takeover: 'Risque de prise de contrôle de sous-domaine', tls: 'Régression TLS' },
 		button: 'Ouvrir votre compte',
 		once: 'Vous ne recevez ce mail que lorsque quelque chose se dégrade. Désactivez la surveillance depuis votre compte.',
 	},
@@ -2767,15 +2795,299 @@ const WATCH_ALERT = {
 		drop: 'Il punteggio complessivo è sceso da {before} a {now}.',
 		area: '{area} è sceso da {before} a {now}.',
 		fresh: '{n} nuovo/i risultato/i in errore o a rischio: {titles}',
+		key: '{label}: {title}',
+		payment: 'Gli script di terze parti delle tue pagine di pagamento sono cambiati dall’ultimo controllo. Confrontali con il tuo elenco di script.',
+		groups: { secrets: 'Nuovo segreto esposto', takeover: 'Rischio di takeover del sottodominio', tls: 'Regressione TLS' },
 		button: 'Apri il tuo account',
 		once: 'Ricevi questa email solo quando qualcosa peggiora. Disattiva il monitoraggio dal tuo account.',
 	},
 };
 
+// Concierge watch pilot mails (#4802 / #4813 / #4821 / #4824): offer, activation, expiry reminder in the six mail languages.
+// `{...}` slots are filled in watchPilotCopy(); `checks` is the cadence noun phrase, `when`/`until` the date phrase.
+const WATCH_PILOT = {
+	en: {
+		whyWaitlist: 'QA-lab URL Review watch waitlist',
+		whyPilot: 'QA-lab URL Review watch pilot',
+		checks: { daily: 'daily checks', weekly: 'weekly checks' },
+		sites: '{n} sites',
+		customSites: 'a custom number of sites',
+		manage: 'Manage watches',
+		offer: {
+			subject: 'You are on the URL Review watch waitlist',
+			lead: 'Thanks for telling us you want more than three watched sites. We noted {tier} ({size}, {checks}). Pricing is not set yet — if you want, we can open a complimentary 30-day pilot with a higher site cap and daily checks in exchange for a short feedback call.',
+			account: 'Your account',
+			button: 'Open your account',
+			charge: 'No charge. Reply to this email if you want the pilot.',
+		},
+		active: {
+			subject: 'Your URL Review watch pilot is on',
+			lead: 'You can watch up to {cap} sites {until}. {prefer} This pilot is complimentary — no payment — while we learn what a paid plan should include.',
+			prefer: 'Prefer {checks}.',
+			untilDate: 'until {date}',
+			untilEnd: 'until the end of your pilot',
+		},
+		reminder: {
+			subjectOne: 'Your URL Review watch pilot ends tomorrow',
+			subjectMany: 'Your URL Review watch pilot ends in {n} days',
+			lead: 'Your complimentary watch pilot ends {when}. After that you go back to the free limit of {freeCap} watched sites; nothing is charged and nothing is deleted. Reply to this email if you want to talk about what comes next or share feedback.',
+			onDate: 'on {date}',
+			soon: 'soon',
+		},
+	},
+	es: {
+		whyWaitlist: 'Lista de espera de vigilancia de QA-lab URL Review',
+		whyPilot: 'Piloto de vigilancia de QA-lab URL Review',
+		checks: { daily: 'revisiones diarias', weekly: 'revisiones semanales' },
+		sites: '{n} sitios',
+		customSites: 'un número de sitios personalizado',
+		manage: 'Gestionar vigilancias',
+		offer: {
+			subject: 'Estás en la lista de espera de vigilancia de URL Review',
+			lead: 'Gracias por decirnos que quieres vigilar más de tres sitios. Anotamos {tier} ({size}, {checks}). El precio aún no está definido: si quieres, podemos abrir un piloto gratuito de 30 días con un límite de sitios mayor y revisiones diarias a cambio de una breve llamada de comentarios.',
+			account: 'Tu cuenta',
+			button: 'Abrir tu cuenta',
+			charge: 'Sin costo. Responde a este correo si quieres el piloto.',
+		},
+		active: {
+			subject: 'Tu piloto de vigilancia de URL Review está activo',
+			lead: 'Puedes vigilar hasta {cap} sitios {until}. {prefer} Este piloto es gratuito, sin pago, mientras aprendemos qué debería incluir un plan de pago.',
+			prefer: 'Te sugerimos {checks}.',
+			untilDate: 'hasta el {date}',
+			untilEnd: 'hasta el final de tu piloto',
+		},
+		reminder: {
+			subjectOne: 'Tu piloto de vigilancia de URL Review termina mañana',
+			subjectMany: 'Tu piloto de vigilancia de URL Review termina en {n} días',
+			lead: 'Tu piloto de vigilancia gratuito termina {when}. Después vuelves al límite gratuito de {freeCap} sitios vigilados; no se cobra nada y no se borra nada. Responde a este correo si quieres hablar de lo que sigue o compartir tus comentarios.',
+			onDate: 'el {date}',
+			soon: 'pronto',
+		},
+	},
+	pt: {
+		whyWaitlist: 'Lista de espera de vigilância do QA-lab URL Review',
+		whyPilot: 'Piloto de vigilância do QA-lab URL Review',
+		checks: { daily: 'verificações diárias', weekly: 'verificações semanais' },
+		sites: '{n} sites',
+		customSites: 'um número de sites personalizado',
+		manage: 'Gerenciar vigilâncias',
+		offer: {
+			subject: 'Você está na lista de espera de vigilância do URL Review',
+			lead: 'Obrigado por nos dizer que quer vigiar mais de três sites. Anotamos {tier} ({size}, {checks}). O preço ainda não foi definido — se quiser, podemos abrir um piloto gratuito de 30 dias com um limite de sites maior e verificações diárias em troca de uma breve conversa de feedback.',
+			account: 'Sua conta',
+			button: 'Abrir sua conta',
+			charge: 'Sem custo. Responda a este e-mail se quiser o piloto.',
+		},
+		active: {
+			subject: 'Seu piloto de vigilância do URL Review está ativo',
+			lead: 'Você pode vigiar até {cap} sites {until}. {prefer} Este piloto é gratuito, sem pagamento, enquanto aprendemos o que um plano pago deve incluir.',
+			prefer: 'Sugerimos {checks}.',
+			untilDate: 'até {date}',
+			untilEnd: 'até o fim do seu piloto',
+		},
+		reminder: {
+			subjectOne: 'Seu piloto de vigilância do URL Review termina amanhã',
+			subjectMany: 'Seu piloto de vigilância do URL Review termina em {n} dias',
+			lead: 'Seu piloto de vigilância gratuito termina {when}. Depois disso você volta ao limite gratuito de {freeCap} sites vigiados; nada é cobrado e nada é apagado. Responda a este e-mail se quiser conversar sobre os próximos passos ou compartilhar feedback.',
+			onDate: 'em {date}',
+			soon: 'em breve',
+		},
+	},
+	de: {
+		whyWaitlist: 'Überwachungs-Warteliste von QA-lab URL Review',
+		whyPilot: 'Überwachungspilot von QA-lab URL Review',
+		checks: { daily: 'tägliche Prüfungen', weekly: 'wöchentliche Prüfungen' },
+		sites: '{n} Websites',
+		customSites: 'eine individuelle Anzahl an Websites',
+		manage: 'Überwachungen verwalten',
+		offer: {
+			subject: 'Sie stehen auf der Warteliste für die URL-Review-Überwachung',
+			lead: 'Danke, dass Sie uns mitgeteilt haben, dass Sie mehr als drei Websites überwachen möchten. Wir haben {tier} ({size}, {checks}) vermerkt. Der Preis steht noch nicht fest – wenn Sie möchten, können wir einen kostenlosen 30-Tage-Pilot mit höherem Website-Limit und täglichen Prüfungen eröffnen, im Austausch gegen ein kurzes Feedbackgespräch.',
+			account: 'Ihr Konto',
+			button: 'Ihr Konto öffnen',
+			charge: 'Kostenlos. Antworten Sie auf diese Mail, wenn Sie den Pilot möchten.',
+		},
+		active: {
+			subject: 'Ihr URL-Review-Überwachungspilot ist aktiv',
+			lead: 'Sie können bis zu {cap} Websites {until} überwachen. {prefer} Dieser Pilot ist kostenlos, ohne Zahlung, während wir lernen, was ein bezahlter Tarif enthalten sollte.',
+			prefer: 'Wir empfehlen {checks}.',
+			untilDate: 'bis zum {date}',
+			untilEnd: 'bis zum Ende Ihres Piloten',
+		},
+		reminder: {
+			subjectOne: 'Ihr URL-Review-Überwachungspilot endet morgen',
+			subjectMany: 'Ihr URL-Review-Überwachungspilot endet in {n} Tagen',
+			lead: 'Ihr kostenloser Überwachungspilot endet {when}. Danach gilt wieder das kostenlose Limit von {freeCap} überwachten Websites; es wird nichts berechnet und nichts gelöscht. Antworten Sie auf diese Mail, wenn Sie über die nächsten Schritte sprechen oder Feedback geben möchten.',
+			onDate: 'am {date}',
+			soon: 'in Kürze',
+		},
+	},
+	fr: {
+		whyWaitlist: 'Liste d’attente de surveillance de QA-lab URL Review',
+		whyPilot: 'Pilote de surveillance de QA-lab URL Review',
+		checks: { daily: 'vérifications quotidiennes', weekly: 'vérifications hebdomadaires' },
+		sites: '{n} sites',
+		customSites: 'un nombre de sites personnalisé',
+		manage: 'Gérer les surveillances',
+		offer: {
+			subject: 'Vous êtes sur la liste d’attente de surveillance d’URL Review',
+			lead: 'Merci de nous avoir dit que vous souhaitez surveiller plus de trois sites. Nous avons noté {tier} ({size}, {checks}). Le tarif n’est pas encore fixé — si vous le souhaitez, nous pouvons ouvrir un pilote gratuit de 30 jours avec une limite de sites plus élevée et des vérifications quotidiennes, en échange d’un court appel de retour d’expérience.',
+			account: 'Votre compte',
+			button: 'Ouvrir votre compte',
+			charge: 'Sans frais. Répondez à ce mail si vous voulez le pilote.',
+		},
+		active: {
+			subject: 'Votre pilote de surveillance URL Review est activé',
+			lead: 'Vous pouvez surveiller jusqu’à {cap} sites {until}. {prefer} Ce pilote est gratuit, sans paiement, pendant que nous apprenons ce qu’une offre payante devrait inclure.',
+			prefer: 'Fréquence conseillée : {checks}.',
+			untilDate: 'jusqu’au {date}',
+			untilEnd: 'jusqu’à la fin de votre pilote',
+		},
+		reminder: {
+			subjectOne: 'Votre pilote de surveillance URL Review se termine demain',
+			subjectMany: 'Votre pilote de surveillance URL Review se termine dans {n} jours',
+			lead: 'Votre pilote de surveillance gratuit se termine {when}. Ensuite, vous revenez à la limite gratuite de {freeCap} sites surveillés ; rien n’est facturé et rien n’est supprimé. Répondez à ce mail si vous voulez parler de la suite ou partager vos retours.',
+			onDate: 'le {date}',
+			soon: 'bientôt',
+		},
+	},
+	it: {
+		whyWaitlist: 'Lista d’attesa del monitoraggio di QA-lab URL Review',
+		whyPilot: 'Pilota di monitoraggio di QA-lab URL Review',
+		checks: { daily: 'controlli giornalieri', weekly: 'controlli settimanali' },
+		sites: '{n} siti',
+		customSites: 'un numero di siti personalizzato',
+		manage: 'Gestisci i monitoraggi',
+		offer: {
+			subject: 'Sei nella lista d’attesa del monitoraggio di URL Review',
+			lead: 'Grazie per averci detto che vuoi monitorare più di tre siti. Abbiamo annotato {tier} ({size}, {checks}). Il prezzo non è ancora definito: se vuoi, possiamo aprire un pilota gratuito di 30 giorni con un limite di siti più alto e controlli giornalieri in cambio di una breve chiamata di feedback.',
+			account: 'Il tuo account',
+			button: 'Apri il tuo account',
+			charge: 'Nessun costo. Rispondi a questa email se vuoi il pilota.',
+		},
+		active: {
+			subject: 'Il tuo pilota di monitoraggio di URL Review è attivo',
+			lead: 'Puoi monitorare fino a {cap} siti {until}. {prefer} Questo pilota è gratuito, senza pagamento, mentre capiamo cosa dovrebbe includere un piano a pagamento.',
+			prefer: 'Ti suggeriamo {checks}.',
+			untilDate: 'fino al {date}',
+			untilEnd: 'fino alla fine del tuo pilota',
+		},
+		reminder: {
+			subjectOne: 'Il tuo pilota di monitoraggio di URL Review termina domani',
+			subjectMany: 'Il tuo pilota di monitoraggio di URL Review termina tra {n} giorni',
+			lead: 'Il tuo pilota di monitoraggio gratuito termina {when}. Dopo tornerai al limite gratuito di {freeCap} siti monitorati; non viene addebitato nulla e non viene eliminato nulla. Rispondi a questa email se vuoi parlare di cosa viene dopo o condividere un feedback.',
+			onDate: 'il {date}',
+			soon: 'presto',
+		},
+	},
+};
+
+// One pilot mail: band + lead + button (+ optional muted line) + the shared customer-mail footer with the stop link.
+function watchPilotBuild(code, parts) {
+	const t = mailBook(WATCH_PILOT, code, 'watch-pilot');
+	const why = parts.offer ? t.whyWaitlist : t.whyPilot;
+	const account = pageUrl(code, { account: 'watch', utm_campaign: parts.campaign });
+	const text = [
+		parts.subject,
+		'',
+		parts.lead,
+		'',
+		parts.link + ': ' + account,
+		'',
+		parts.note ? parts.note + '\n' : '',
+		footerText(COPY[code], why, { stopUrl: parts.stopUrl }),
+	]
+		.join('\n')
+		.replace(/\n{3,}/g, '\n\n');
+	const inner =
+		fusion.band('QA-lab URL Review', esc(parts.subject)) +
+		bodyCell('22px 28px 22px', true, 'font-family:Arial,Helvetica,sans-serif;') +
+		'<p style="margin:0 0 14px;font-size:16px;line-height:25px;color:' +
+		TEXT.body +
+		';">' +
+		esc(parts.lead) +
+		'</p>' +
+		button(account, parts.button, true) +
+		(parts.note
+			? '<p style="margin:12px 0 0;font-size:13px;line-height:19px;color:' +
+				TEXT.muted +
+				';">' +
+				esc(parts.note) +
+				'</p>'
+			: '') +
+		'</td></tr>';
+	return {
+		lang: code,
+		subject: parts.subject,
+		text,
+		html: shell(code, parts.lead, inner, footerHtml(COPY[code], why, { stopUrl: parts.stopUrl })),
+	};
+}
+
+/** Waitlist confirmation + optional 30-day pilot / feedback-call offer (#4802); `options.lang` picks the language (#4824). */
+function watchPilotOfferMail(options) {
+	const o = options || {};
+	const code = langOf(o.lang);
+	const t = mailBook(WATCH_PILOT, code, 'watch-pilot');
+	const cadence = o.cadencePref === 'daily' ? 'daily' : 'weekly';
+	const size = o.requestedCap > 0 ? fill(t.sites, { n: o.requestedCap }) : t.customSites;
+	return watchPilotBuild(code, {
+		offer: true,
+		campaign: 'watch-pilot-offer',
+		subject: t.offer.subject,
+		lead: fill(t.offer.lead, { tier: String(o.requestedTier || 'starter'), size, checks: t.checks[cadence] }),
+		link: t.offer.account,
+		button: t.offer.button,
+		note: t.offer.charge,
+		stopUrl: o.stopUrl,
+	});
+}
+
+/** Desk-activated pilot confirmation (#4802, #4824). */
+function watchPilotActiveMail(options) {
+	const o = options || {};
+	const code = langOf(o.lang);
+	const t = mailBook(WATCH_PILOT, code, 'watch-pilot');
+	const cadence = o.cadenceAllow === 'weekly' ? 'weekly' : 'daily';
+	const date = String(o.expiresAt || '').slice(0, 10);
+	return watchPilotBuild(code, {
+		campaign: 'watch-pilot-active',
+		subject: t.active.subject,
+		lead: fill(t.active.lead, {
+			cap: String(o.cap || 10),
+			until: date ? fill(t.active.untilDate, { date }) : t.active.untilEnd,
+			prefer: fill(t.active.prefer, { checks: t.checks[cadence] }),
+		}),
+		link: t.manage,
+		button: t.manage,
+		stopUrl: o.stopUrl,
+	});
+}
+
+/** Pilot expiry reminder, sent at T-7 (and optionally T-1) days (#4813, #4824). */
+function watchPilotReminderMail(options) {
+	const o = options || {};
+	const code = langOf(o.lang);
+	const t = mailBook(WATCH_PILOT, code, 'watch-pilot');
+	const left = Math.max(1, Number(o.daysLeft) || 7);
+	const date = String(o.expiresAt || '').slice(0, 10);
+	return watchPilotBuild(code, {
+		campaign: 'watch-pilot-reminder',
+		subject: left <= 1 ? t.reminder.subjectOne : fill(t.reminder.subjectMany, { n: left }),
+		lead: fill(t.reminder.lead, {
+			when: date ? fill(t.reminder.onDate, { date }) : t.reminder.soon,
+			freeCap: String(o.freeCap || 3),
+		}),
+		link: t.manage,
+		button: t.manage,
+		stopUrl: o.stopUrl,
+	});
+}
+
 function watchAlertMail(record, options) {
 	const o = options || {};
 	const code = langOf(record && record.lang);
-	const t = WATCH_ALERT[code];
+	const t = mailBook(WATCH_ALERT, code, 'watch-alert');
 	const host = (record && record.report && record.report.host) || o.host || '';
 	const cmp = o.cmp || {};
 	const subjectVars = { host, before: cmp.before, now: cmp.now };
@@ -2783,6 +3095,9 @@ function watchAlertMail(record, options) {
 		if (reason.code === 'drop') return fill(t.drop, { before: reason.before, now: reason.now });
 		if (reason.code === 'area')
 			return fill(t.area, { area: reason.area, before: reason.before, now: reason.now });
+		if (reason.code === 'key')
+			return fill(t.key, { label: t.groups[reason.group] || reason.group, title: reason.title });
+		if (reason.code === 'payment') return t.payment;
 		return fill(t.fresh, { n: reason.count, titles: (reason.titles || []).slice(0, 3).join('; ') });
 	});
 	const link = pageUrl(code, { report: record && record.id, utm_campaign: 'watch-alert' });
@@ -3157,6 +3472,7 @@ module.exports = {
 	AREAS,
 	COPY,
 	langOf,
+	mailBook,
 	esc,
 	fill,
 	button,
@@ -3180,6 +3496,9 @@ module.exports = {
 	signInMail,
 	sharedOpenMail,
 	watchAlertMail,
+	watchPilotOfferMail,
+	watchPilotActiveMail,
+	watchPilotReminderMail,
 	receiptMail,
 	stopPage,
 	pageUrl,

@@ -407,6 +407,26 @@ async function money(ctx) {
 
 // --- email -----------------------------------------------------------------------------------------------------
 
+async function recentEmailAlerts(ctx, since) {
+	if (Array.isArray(ctx.recentEmailEvents)) {
+		return ctx.recentEmailEvents.filter((r) => r && r.isAlert);
+	}
+	const db = ctx.db;
+	if (!db || typeof db.collection !== 'function') return [];
+	try {
+		const snap = await db
+			.collection('email_events')
+			.where('isAlert', '==', true)
+			.where('ts', '>=', new Date(since).toISOString())
+			.orderBy('ts', 'desc')
+			.limit(40)
+			.get();
+		return (snap.docs || []).map((d) => d.data());
+	} catch (error) {
+		return [];
+	}
+}
+
 async function email(ctx) {
 	const key = (ctx.env || {}).SENDGRID_API_KEY;
 	if (!key) return { ok: false, error: 'SENDGRID_API_KEY is not mounted on this function.', needs: [] };
@@ -469,10 +489,11 @@ async function email(ctx) {
 			return null;
 		}
 	};
-	const [bounces, blocks, spam] = await Promise.all([
+	const [bounces, blocks, spam, webhookAlerts] = await Promise.all([
 		suppressed('bounces'),
 		suppressed('blocks'),
 		suppressed('spam_reports'),
+		recentEmailAlerts(ctx, since),
 	]);
 	const lists = {};
 	(blocks || []).concat(bounces || []).forEach((r) => {
@@ -480,6 +501,19 @@ async function email(ctx) {
 		if (named) tally(lists, named[1].toLowerCase());
 		else if (LISTED.test(r.reason)) tally(lists, 'unnamed blocklist');
 	});
+	(webhookAlerts || []).forEach((r) => {
+		const named = BLOCKLISTS.exec(String((r && r.reason) || ''));
+		if (named) tally(lists, named[1].toLowerCase());
+		else if (LISTED.test(String((r && r.reason) || ''))) tally(lists, 'unnamed blocklist');
+	});
+	const recentAlerts = (webhookAlerts || []).slice(0, 20).map((r) => ({
+		event: String((r && r.event) || ''),
+		email: String((r && r.email) || ''),
+		ts: String((r && r.ts) || ''),
+		reason: String((r && r.reason) || '').slice(0, 120),
+		ip: String((r && r.ip) || ''),
+		category: Array.isArray(r && r.category) ? r.category.slice(0, 4) : [],
+	}));
 	return {
 		ok: true,
 		days: ctx.days,
@@ -493,6 +527,7 @@ async function email(ctx) {
 		daily,
 		suppressions: { bounces, blocks, spam },
 		blocklisted: listOf(lists),
+		recentAlerts,
 		needs: [],
 	};
 }

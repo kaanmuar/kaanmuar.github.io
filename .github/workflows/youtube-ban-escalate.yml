@@ -1,0 +1,33 @@
+# #5047 One-shot: post @TeamYouTube escalate thread via Buffer (shareNow).
+name: YouTube ban X escalate
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'List channel and tweet lengths only'
+        type: boolean
+        default: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Post or dry-run
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: |
+          if [ -z "$BUFFER_API_KEY" ]; then
+            echo "::error::BUFFER_API_KEY secret missing"
+            exit 1
+          fi
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            node scripts/youtube-ban-x-escalate.js --dry-run
+          else
+            node scripts/youtube-ban-x-escalate.js
+          fi

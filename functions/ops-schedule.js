@@ -76,6 +76,18 @@ const JOBS = [
 		gap: 6,
 		what: 'Live Reports scout (#4723): watch public index + state.since + auto-live-reports CI; dispatch cards_only / social_only / full when quiet or stuck; learn privately',
 	},
+	{
+		job: 'urlRunScout',
+		cron: '35 1,5,9,13,17,21 * * *',
+		gap: 6,
+		what: 'URL-run health scout (#5044): canary plain/Chrome probe + optional soft preview; alert on 403/bot-protection or a failure spike; learn privately',
+	},
+	{
+		job: 'pagesWeightScout',
+		cron: '50 6 * * *',
+		gap: 26,
+		what: "Pages weight scout (#4740): read assets/pages-weight.json and the newest Pages run; warn before GitHub's 1 GiB cap, name the heaviest group and its Release offload, open one issue when Pages needs work; learn privately",
+	},
 	{ job: 'diagnoseReviewFailures', cron: '0 6 * * *', gap: 26, what: "Probe why yesterday's failed reviews failed" },
 	{ job: 'rerunReviewFailures', cron: '30 6 * * *', gap: 26, what: 'Re-run failed reviews a fix now covers' },
 	{

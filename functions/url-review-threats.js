@@ -6,6 +6,7 @@
    Never exposed on Live Reports or public endpoints; `public_ok` defaults to false. */
 
 const crypto = require('crypto');
+const stagingGate = require('./url-review-staging-gate');
 
 const COLLECTION = 'url_review_threats';
 
@@ -370,7 +371,7 @@ function recordsFromReview(record, options) {
 	const now = Number.isFinite(opts.now) ? opts.now : Date.now();
 	const row = record || {};
 	const report = row.report;
-	if (!report || typeof report !== 'object') return [];
+	if (!report || typeof report !== 'object' || stagingGate.isStaging(row)) return [];
 	const reviewId = clip(row.id || report.id || '', 60);
 	const host = bareHost(report.host || report.finalUrl || row.requestedUrl || '');
 	if (!host) return [];

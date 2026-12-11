@@ -1,0 +1,27 @@
+{
+  "id": "incomplete-unlisted",
+  "home": {
+    "url": "https://acme.test/",
+    "schema": [
+      {
+        "types": ["Organization"],
+        "props": ["name", "url"],
+        "sameAs": []
+      }
+    ]
+  },
+  "face": {
+    "schema": [
+      {
+        "types": ["Organization"],
+        "props": ["name", "url"],
+        "sameAs": []
+      }
+    ],
+    "socialLinks": ["https://linkedin.com/company/acme"]
+  },
+  "findings": [
+    { "area": "GEO", "key": "geo-entity-present", "verdict": "pass", "severity": "info" },
+    { "area": "GEO", "key": "geo-entity", "verdict": "risk", "severity": "low" }
+  ]
+}
