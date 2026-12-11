@@ -1,0 +1,49 @@
+# Branch-health monitor (#5094): survey open non-draft PRs + Pages deploy lag so
+# conflicts, red/queued required checks, and undeployed main tips are never silent.
+name: Branch health
+
+on:
+  schedule:
+    # Every 3 hours — catch stuck gates without burning the API budget.
+    - cron: '23 */3 * * *'
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: 'Apply safe acts (refresh stale PRs, dispatch Pages). Default report-only.'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  issues: write
+  actions: write
+  pull-requests: write
+
+concurrency:
+  group: branch-health
+  cancel-in-progress: true
+
+jobs:
+  survey:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '22'
+      - name: Survey open PRs and Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          # Report + sticky issue always; --apply only on explicit dispatch.
+          args=(--json)
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.apply }}" = "true" ]; then
+            args+=(--apply)
+          fi
+          # Sticky issue + step summary are the alert; keep the job green so the cron gap detector stays quiet.
+          node scripts/branch-health-monitor.js "${args[@]}"

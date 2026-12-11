@@ -1,253 +1,342 @@
 package com.carlosandmunoz.urlreview.ui.entry
 
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.carlosandmunoz.urlreview.R
 import com.carlosandmunoz.urlreview.data.ReviewApi
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-/** Soft-gate entry — parity with web spearhead / #4503 mocks (#4511). */
-private val SoftBg = Color(0xFF050D11)
-private val SoftSurface = Color(0xFF071116)
-private val SoftCyan = Color(0xFF7EF6FB)
-private val SoftMint = Color(0xFF5DFF9A)
-private val SoftText = Color(0xFFE8F3F4)
-private val SoftMuted = Color(0xFF8EA8AE)
-private val SoftLine = Color(0x477ED6E0)
-private val SoftOnMint = Color(0xFF041014)
+/** Approved Split-Horizon Entry — full-bleed proposed art + overlay hits/motion (#5092). */
+private val SoftCyan = Color(0xFF22E5FF)
+private val SoftMint = Color(0xFF28F5B2)
+private val SoftText = Color(0xFFF2F7FF)
+private val SoftBg = Color(0xFF000000)
+
+private enum class StandbyPick { Pyramids, Shield }
 
 private val FlawChips = listOf(
-    "Speed Trap",
-    "SEO Leaks",
-    "Trust Gaps",
-    "UX Friction",
+    "Speed Trap" to 48f,
+    "SEO Leaks" to 210f,
+    "Trust Gaps" to 365f,
+    "UX Friction" to 520f,
 )
 
+private const val DesignW = 720f
+private const val DesignH = 1280f
+
 @Composable
-fun EntryScreen(onRun: (String) -> Unit) {
+fun EntryScreen(
+    onRun: (String) -> Unit,
+    onOpenAccount: (() -> Unit)? = null,
+) {
     var url by rememberSaveable { mutableStateOf("https://") }
     var selectedChip by rememberSaveable { mutableStateOf<String?>("Speed Trap") }
+    var standby by rememberSaveable { mutableStateOf(StandbyPick.Pyramids) }
     var isRunning by rememberSaveable { mutableStateOf(false) }
+    var urlFocused by remember { mutableStateOf(false) }
+    var chipFlash by remember { mutableStateOf<String?>(null) }
+    var standbyPulse by remember { mutableStateOf(false) }
+    var ctaSweep by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
+    val focusRequester = remember { FocusRequester() }
+    val density = LocalDensity.current
+    val ctx = LocalContext.current
+    val reduceMotion = remember {
+        android.provider.Settings.Global.getFloat(
+            ctx.contentResolver,
+            android.provider.Settings.Global.ANIMATOR_DURATION_SCALE,
+            1f,
+        ) == 0f
+    }
+    val hasSpecimen = url.trim().length > "https://".length && url.trim() != "https://"
+    val showTyped = urlFocused || hasSpecimen
 
-    Box(
+    val infinite = rememberInfiniteTransition(label = "horizon")
+    val pulse by infinite.animateFloat(
+        initialValue = 0.04f,
+        targetValue = if (reduceMotion) 0.04f else 0.12f,
+        animationSpec = infiniteRepeatable(
+            tween(1400, easing = LinearEasing),
+            RepeatMode.Reverse,
+        ),
+        label = "pulse",
+    )
+    val scanProgress by animateFloatAsState(
+        targetValue = if (isRunning && !reduceMotion) 1f else 0f,
+        animationSpec = tween(if (isRunning) 1800 else 0, easing = LinearEasing),
+        label = "scan",
+    )
+
+    LaunchedEffect(isRunning) {
+        if (!isRunning || reduceMotion) {
+            ctaSweep = false
+            return@LaunchedEffect
+        }
+        ctaSweep = true
+        delay(280)
+        ctaSweep = false
+    }
+
+    LaunchedEffect(Unit) {
+        delay(350)
+        focusRequester.requestFocus()
+    }
+
+    BoxWithConstraints(
         modifier = Modifier
             .fillMaxSize()
             .background(SoftBg),
     ) {
-        Column(modifier = Modifier.fillMaxSize()) {
-            Column(
+        val sx = constraints.maxWidth / DesignW
+        val sy = constraints.maxHeight / DesignH
+        fun px(v: Float) = with(density) { (v * sx).toDp() }
+        fun py(v: Float) = with(density) { (v * sy).toDp() }
+
+        Image(
+            painter = painterResource(R.drawable.entry_split_horizon_full),
+            contentDescription = "Split-Horizon Workbench",
+            contentScale = ContentScale.FillBounds,
+            modifier = Modifier.fillMaxSize(),
+        )
+
+        Box(
+            Modifier
+                .fillMaxSize()
+                .background(
+                    Brush.radialGradient(
+                        colors = listOf(SoftCyan.copy(alpha = pulse), Color.Transparent),
+                        center = Offset(constraints.maxWidth / 2f, constraints.maxHeight * 0.43f),
+                        radius = constraints.maxWidth * 0.42f,
+                    ),
+                ),
+        )
+
+        if (standbyPulse && !reduceMotion) {
+            Box(
+                Modifier
+                    .align(Alignment.TopCenter)
+                    .offset(y = py(220f))
+                    .size(px(180f))
+                    .background(
+                        Brush.radialGradient(
+                            listOf(SoftCyan.copy(alpha = 0.28f), Color.Transparent),
+                        ),
+                        CircleShape,
+                    ),
+            )
+        }
+
+        if (isRunning) {
+            val scanTop = 420f + (740f - 420f) * scanProgress
+            Box(
+                Modifier
+                    .offset(y = py(scanTop))
+                    .fillMaxWidth()
+                    .height(3.dp)
+                    .background(
+                        Brush.horizontalGradient(
+                            listOf(Color.Transparent, SoftMint, SoftCyan, Color.Transparent),
+                        ),
+                    ),
+            )
+            Box(
+                Modifier
+                    .fillMaxSize()
+                    .background(SoftCyan.copy(alpha = 0.06f)),
+            )
+        }
+
+        if (ctaSweep && !reduceMotion) {
+            Box(
+                Modifier
+                    .offset(x = px(48f), y = py(1060f))
+                    .width(px(624f))
+                    .height(py(80f))
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(
+                        Brush.horizontalGradient(
+                            listOf(Color.Transparent, Color.White.copy(alpha = 0.28f), Color.Transparent),
+                        ),
+                    ),
+            )
+        }
+
+        Hit(px(520f), py(48f), px(160f), py(36f)) { onOpenAccount?.invoke() }
+        Hit(px(210f), py(175f), px(120f), py(48f)) {
+            standby = StandbyPick.Pyramids
+            if (!reduceMotion) {
+                standbyPulse = true
+                scope.launch {
+                    delay(420)
+                    standbyPulse = false
+                }
+            }
+        }
+        Hit(px(340f), py(175f), px(100f), py(48f)) {
+            standby = StandbyPick.Shield
+            if (!reduceMotion) {
+                standbyPulse = true
+                scope.launch {
+                    delay(420)
+                    standbyPulse = false
+                }
+            }
+        }
+
+        Box(
+            Modifier
+                .offset(x = px(48f), y = py(860f))
+                .width(px(624f))
+                .height(py(64f))
+                .then(
+                    if (showTyped && hasSpecimen) {
+                        Modifier
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(SoftBg.copy(alpha = 0.92f))
+                            .border(1.dp, SoftCyan.copy(alpha = 0.55f), RoundedCornerShape(10.dp))
+                    } else if (urlFocused) {
+                        Modifier.border(1.5.dp, SoftCyan.copy(alpha = 0.45f), RoundedCornerShape(10.dp))
+                    } else {
+                        Modifier
+                    },
+                )
+                .padding(horizontal = 12.dp),
+            contentAlignment = Alignment.CenterStart,
+        ) {
+            BasicTextField(
+                value = url,
+                onValueChange = { url = it },
+                singleLine = true,
+                cursorBrush = SolidColor(SoftCyan),
+                textStyle = TextStyle(
+                    color = if (showTyped && hasSpecimen) SoftText else Color.Transparent,
+                    fontSize = (18f * minOf(sx, sy)).sp,
+                    fontFamily = FontFamily.Monospace,
+                ),
+                keyboardOptions = KeyboardOptions(
+                    keyboardType = KeyboardType.Uri,
+                    imeAction = ImeAction.Go,
+                ),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 18.dp, vertical = 16.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp),
-            ) {
-                BrandRow()
-                Text(
-                    text = "Drop a URL on the specimen tray",
-                    color = SoftMuted,
-                    style = MaterialTheme.typography.bodyMedium,
+                    .focusRequester(focusRequester)
+                    .onFocusChanged { urlFocused = it.isFocused },
+            )
+        }
+
+        FlawChips.forEach { (chip, x) ->
+            Hit(px(x), py(970f), px(150f), py(56f)) {
+                selectedChip = if (selectedChip == chip) null else chip
+                if (!reduceMotion) {
+                    chipFlash = chip
+                    scope.launch {
+                        delay(180)
+                        if (chipFlash == chip) chipFlash = null
+                    }
+                }
+            }
+            if (chipFlash == chip && !reduceMotion) {
+                Box(
+                    Modifier
+                        .offset(x = px(x), y = py(970f))
+                        .width(px(150f))
+                        .height(py(56f))
+                        .clip(RoundedCornerShape(50))
+                        .background(SoftMint.copy(alpha = 0.35f)),
                 )
             }
+        }
 
-            Spacer(modifier = Modifier.weight(1f))
-
-            Surface(
-                color = SoftSurface.copy(alpha = 0.96f),
-                tonalElevation = 0.dp,
-                shadowElevation = 0.dp,
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .border(width = 1.dp, color = SoftLine, shape = RoundedCornerShape(0.dp))
-                        .padding(18.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    Text(
-                        text = "SPECIMEN URL",
-                        color = SoftMuted,
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Bold,
-                        letterSpacing = 1.2.sp,
-                    )
-                    OutlinedTextField(
-                        value = url,
-                        onValueChange = { url = it },
-                        modifier = Modifier.fillMaxWidth(),
-                        placeholder = { Text("https://example.com", color = SoftMuted) },
-                        singleLine = true,
-                        keyboardOptions = KeyboardOptions(
-                            keyboardType = KeyboardType.Uri,
-                            imeAction = ImeAction.Go,
-                        ),
-                        shape = RoundedCornerShape(12.dp),
-                        colors = OutlinedTextFieldDefaults.colors(
-                            focusedTextColor = SoftText,
-                            unfocusedTextColor = SoftText,
-                            focusedBorderColor = SoftCyan,
-                            unfocusedBorderColor = SoftLine,
-                            cursorColor = SoftCyan,
-                            focusedContainerColor = SoftBg,
-                            unfocusedContainerColor = SoftBg,
-                        ),
-                    )
-                    Text(
-                        text = "Call the flaw before we run it",
-                        color = SoftMuted,
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .horizontalScroll(rememberScrollState()),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        FlawChips.forEach { chip ->
-                            val on = selectedChip == chip
-                            TextButton(
-                                onClick = {
-                                    selectedChip = if (on) null else chip
-                                },
-                                colors = ButtonDefaults.textButtonColors(
-                                    containerColor = if (on) SoftMint else SoftBg,
-                                    contentColor = if (on) SoftOnMint else SoftText,
-                                ),
-                                shape = RoundedCornerShape(50),
-                                modifier = Modifier
-                                    .border(
-                                        width = 1.dp,
-                                        color = if (on) SoftMint else SoftLine,
-                                        shape = RoundedCornerShape(50),
-                                    ),
-                            ) {
-                                Text(
-                                    text = chip,
-                                    fontWeight = FontWeight.SemiBold,
-                                    fontSize = 13.sp,
-                                )
-                            }
-                        }
-                    }
-                    Button(
-                        onClick = {
-                            val trimmed = url.trim()
-                            if (trimmed.isEmpty() || isRunning) return@Button
-                            scope.launch {
-                                isRunning = true
-                                val proceed = try {
-                                    ReviewApi.previewUrl(trimmed)
-                                    true
-                                } catch (_: Exception) {
-                                    ReviewApi.USE_MOCK
-                                }
-                                isRunning = false
-                                if (proceed) onRun(trimmed)
-                            }
-                        },
-                        enabled = !isRunning && url.trim().isNotEmpty(),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(52.dp)
-                            .background(
-                                brush = Brush.horizontalGradient(listOf(SoftCyan, SoftMint)),
-                                shape = RoundedCornerShape(14.dp),
-                            ),
-                        shape = RoundedCornerShape(14.dp),
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = Color.Transparent,
-                            contentColor = SoftOnMint,
-                            disabledContainerColor = Color.Transparent,
-                            disabledContentColor = SoftOnMint.copy(alpha = 0.45f),
-                        ),
-                    ) {
-                        Text(
-                            text = if (isRunning) "Running…" else "Run diagnostics",
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 16.sp,
-                        )
-                    }
-                    Text(
-                        text = "Soft preview · 1 page · same gate as web spearhead",
-                        color = SoftMuted,
-                        fontSize = 12.sp,
-                    )
+        Hit(px(48f), py(1060f), px(624f), py(80f)) {
+            val trimmed = url.trim()
+            if (!hasSpecimen || isRunning) {
+                focusRequester.requestFocus()
+                return@Hit
+            }
+            scope.launch {
+                isRunning = true
+                val proceed = try {
+                    ReviewApi.previewUrl(trimmed)
+                    true
+                } catch (_: Exception) {
+                    ReviewApi.USE_MOCK
                 }
+                delay(if (reduceMotion) 200 else 900)
+                isRunning = false
+                if (proceed) onRun(trimmed)
             }
         }
     }
 }
 
 @Composable
-private fun BrandRow() {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column {
-            Text(
-                text = "QA-lab",
-                color = SoftText,
-                fontSize = 22.sp,
-                fontWeight = FontWeight.SemiBold,
-                fontFamily = FontFamily.Serif,
-            )
-            Text(
-                text = "URL REVIEW",
-                color = SoftCyan,
-                fontSize = 11.sp,
-                fontWeight = FontWeight.Bold,
-                letterSpacing = 1.6.sp,
-            )
-        }
-        Text(
-            text = "Bench ready",
-            color = SoftMint,
-            fontSize = 11.sp,
-            fontWeight = FontWeight.SemiBold,
-            modifier = Modifier
-                .background(SoftMint.copy(alpha = 0.16f), RoundedCornerShape(50))
-                .border(1.dp, SoftMint.copy(alpha = 0.45f), RoundedCornerShape(50))
-                .padding(horizontal = 10.dp, vertical = 6.dp),
-        )
-    }
+private fun Hit(
+    x: androidx.compose.ui.unit.Dp,
+    y: androidx.compose.ui.unit.Dp,
+    w: androidx.compose.ui.unit.Dp,
+    h: androidx.compose.ui.unit.Dp,
+    onClick: () -> Unit,
+) {
+    Box(
+        Modifier
+            .offset(x = x, y = y)
+            .size(width = w, height = h)
+            .clickable(
+                indication = null,
+                interactionSource = remember { MutableInteractionSource() },
+                onClick = onClick,
+            ),
+    )
 }
