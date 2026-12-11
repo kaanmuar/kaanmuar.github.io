@@ -23,12 +23,13 @@ test('needsCardsOnly matches scripts export (#4444 / #4723)', () => {
 	);
 });
 
-test('needsSameDayCatchUp when since is older than 4h (#4483)', () => {
+test('needsSameDayCatchUp when since is older than 2h (#4483 / #5153)', () => {
 	const now = Date.parse('2026-11-27T18:00:00Z');
-	assert.equal(SAME_DAY_CATCHUP_HOURS, 4);
-	assert.equal(sinceLagHours({ since: '2026-11-27T01:22:00Z' }, now) > 4, true);
+	assert.equal(SAME_DAY_CATCHUP_HOURS, 2);
+	assert.equal(sinceLagHours({ since: '2026-11-27T01:22:00Z' }, now) > 2, true);
 	assert.equal(needsSameDayCatchUp({ since: '2026-11-27T01:22:00Z' }, { now }), true);
-	assert.equal(needsSameDayCatchUp({ since: '2026-11-27T16:00:00Z' }, { now }), false);
+	assert.equal(needsSameDayCatchUp({ since: '2026-11-27T15:00:00Z' }, { now }), true);
+	assert.equal(needsSameDayCatchUp({ since: '2026-11-27T17:00:00Z' }, { now }), false);
 });
 
 test('indexAgeHours treats YYYY-MM-DD as noon UTC', () => {

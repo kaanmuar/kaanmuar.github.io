@@ -39,6 +39,8 @@
    on the hub, is not queued and goes into the ledger as failed with the reason. Every caption ends with its hub
    post's address, tagged utm_source=<network>&utm_medium=social&utm_campaign=<batch>.
    Exits 1 when any post failed, after trying all of them; the log names each one.
+   TikTok's daily video cap (15) is deferred for the nightly buffer-batch.yml retry (#5153 / #1188),
+   not a hard fail — otherwise afternoon Live Reports drains die after the morning batch filled TikTok.
 
    Faces (scripts/face-route.js, #2310): each channel belongs to the face whose handle, name or LinkedIn slug it
    carries, and a post goes only to the face of its language, or to @qalaburlreview while the other face has no
@@ -1266,6 +1268,7 @@ async function main() {
 	const list = all.filter((c) => c.face && !c.isQueuePaused && c.service !== 'threads');
 	const gate = createGate();
 	let failed = 0;
+	let deferred = 0;
 	let queued = 0;
 	let already = 0;
 	let spent = null;
@@ -1323,6 +1326,10 @@ async function main() {
 						queued += 1;
 						console.log('queued', label, r.post.dueAt);
 						Object.assign(entry, { id: r.post.id, at: r.post.dueAt || input.dueAt, result: 'queued' });
+					} else if (isTikTokDailyCap(r.message)) {
+						deferred += 1;
+						console.log('deferred', label, '-', r.message);
+						Object.assign(entry, { result: 'failed', error: r.message });
 					} else {
 						failed += 1;
 						console.log('failed', label, '-', r.message);
@@ -1333,19 +1340,36 @@ async function main() {
 						spent = error.message;
 						break posts;
 					}
-					failed += 1;
-					console.log('failed', label, '-', error.message);
-					Object.assign(entry, { result: 'failed', error: error.message });
+					if (isTikTokDailyCap(error.message)) {
+						deferred += 1;
+						console.log('deferred', label, '-', error.message);
+						Object.assign(entry, { result: 'failed', error: error.message });
+					} else {
+						failed += 1;
+						console.log('failed', label, '-', error.message);
+						Object.assign(entry, { result: 'failed', error: error.message });
+					}
 				}
 				ledger.record(book, batch + '/' + slug, entry);
 			}
 		}
 	}
-	if (opts['dry-run']) return console.log(queued + ' queued, ' + already + ' already in Buffer, ' + failed + ' failed');
+	if (opts['dry-run'])
+		return console.log(
+			queued + ' queued, ' + already + ' already in Buffer, ' + failed + ' failed, ' + deferred + ' deferred'
+		);
 	if (spent) leaveForTonight(book, batch, spent);
+	else if (deferred && !failed)
+		leaveForTonight(book, batch, 'TikTok daily video cap; other networks queued where possible (#5153)');
 	else ledger.write(ledger.BUFFER, ledger.clearRetry(book, batch));
-	console.log(queued + ' queued, ' + already + ' already in Buffer, ' + failed + ' failed');
+	console.log(queued + ' queued, ' + already + ' already in Buffer, ' + failed + ' failed, ' + deferred + ' deferred');
 	if (failed) process.exit(1);
+}
+
+/** TikTok Business caps video schedules (~15/day). Treat as overnight retry, not a red social job (#5153). */
+function isTikTokDailyCap(message) {
+	const text = String(message || '');
+	return /maximum number of video posts/i.test(text) && /tiktok|day/i.test(text);
 }
 
 /* A spent daily limit frees up hours later, and a site that has not served the batch yet is waiting on its Pages
@@ -1388,4 +1412,5 @@ module.exports = {
 	withLiveAssets,
 	bufferPosts,
 	takenBy,
+	isTikTokDailyCap,
 };
