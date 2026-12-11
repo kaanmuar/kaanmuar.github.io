@@ -344,6 +344,16 @@ fun EngagementScreen(s: UiState, vm: JarvisViewModel) {
             KeyRow("Bot in field chats", fmt((bot.num("added") ?: 0.0) + (bot.num("already") ?: 0.0)))
             KeyRow("Needs admin ask", fmt(bot.num("needs_admin") ?: 0.0))
             KeyRow("Admin asks waiting", fmt(ask.num("waiting") ?: 0.0))
+            val soft = tg.obj("softPull")
+            val pull = soft.obj("pull")
+            val listen = soft.obj("listen")
+            val avoid = soft.obj("avoid")
+            KeyRow("Soft-pull waiting (QA/tool)", fmt(pull.num("waiting") ?: 0.0))
+            KeyRow("Soft-pull posted", fmt(pull.num("posted") ?: 0.0))
+            KeyRow("Named @qalab_live", fmt(pull.num("qalab") ?: 0.0))
+            KeyRow("Spam chats skipped", fmt(avoid.num("skipped") ?: 0.0))
+            if ((listen.num("posted") ?: 0.0) > 0.0 || (soft.num("field") ?: 0.0) > 0.0)
+                Muted("Soft-pull: listen posted ${fmt(listen.num("posted") ?: 0.0)} · field watched ${fmt(soft.num("field") ?: 0.0)}")
             tg.str("groupInviteLink")?.takeIf { it.isNotEmpty() }?.let { KeyRow("Discussion invite", "open", url = it) }
             tg.objs("flags").forEach { f ->
                 StatusRow(when (f.str("level")) { "ok" -> "good"; "bad" -> "alert"; else -> "info" }, f.str("text").orEmpty(), "")

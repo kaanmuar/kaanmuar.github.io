@@ -8667,6 +8667,10 @@ export function mountJarvis({
 		const tgInv = tg.invites || {};
 		const tgBot = tg.botAdd || {};
 		const tgAsk = tg.botAsk || {};
+		const tgPull = tg.softPull || {};
+		const tgPullPull = tgPull.pull || {};
+		const tgPullListen = tgPull.listen || {};
+		const tgPullAvoid = tgPull.avoid || {};
 		const tgFlagChip = (f) =>
 			`<span class="jv-chip ${f.level === 'ok' ? 'c-fast' : f.level === 'bad' ? 'c-slow' : 'c-average'}">${esc(f.text)}</span>`;
 		const telegramBody =
@@ -8684,6 +8688,13 @@ export function mountJarvis({
 				{ label: 'Approved', value: tgInv.approved || 0 },
 				{ label: 'Posted', value: tgInv.posted || 0 },
 			]) +
+			stats([
+				{ label: 'Soft-pull waiting (QA/tool)', value: tgPullPull.waiting || 0 },
+				{ label: 'Soft-pull posted', value: tgPullPull.posted || 0 },
+				{ label: 'Named @qalab_live', value: tgPullPull.qalab || 0 },
+				{ label: 'Spam chats skipped', value: tgPullAvoid.skipped || 0 },
+			]) +
+			`<p class="jv-note">Soft-pull (#5133): helpful replies in pull chats first; job/class (listen) only on tool asks; backlink markets left alone. Listen posted: ${fmt(tgPullListen.posted || 0)} · field posts watched: ${fmt(tgPull.field || 0)}.</p>` +
 			stats([
 				{ label: 'Last scout candidates', value: (tg.lastScout && tg.lastScout.candidates) || 0 },
 				{ label: 'Last scout queued', value: (tg.lastScout && tg.lastScout.queued) || 0 },

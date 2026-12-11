@@ -60,6 +60,16 @@ function cleanGroup(g, conf) {
 	const text = [name, about].join(' ').toLowerCase();
 	const rivals = ((conf && conf.competitors) || []).find((c) => c && text.includes(c));
 	const student = Students.isStudentGroup(name + ' ' + about);
+	// Soft-pull (#5133): do not join Telegram backlink/spam markets we would only leave alone anyway.
+	const tgSpam =
+		g.network === 'telegram' &&
+		E.telegramPull({
+			network: 'telegram',
+			url,
+			author: { handle: id, name },
+			topic: rel.topic,
+			topics: rel.topics,
+		}) === 'avoid';
 	const skip = OWN[g.network].includes(id)
 		? 'own'
 		: g.nsfw === true
@@ -70,11 +80,13 @@ function cleanGroup(g, conf) {
 					? 'sensitive'
 					: rivals
 						? 'competitor'
-						: !rel.hits && !student
-							? 'off-topic'
-							: members < MIN_MEMBERS[g.network]
-								? 'small'
-								: '';
+						: tgSpam
+							? 'spam'
+							: !rel.hits && !student
+								? 'off-topic'
+								: members < MIN_MEMBERS[g.network]
+									? 'small'
+									: '';
 	const hits = rel.hits + (student ? 1 : 0);
 	return {
 		key: E.keyOf(g.network, id),

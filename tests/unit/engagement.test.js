@@ -96,12 +96,33 @@ test('score rises with engagement and falls with age', () => {
 test('cyber field-sweep posts reach the scouts with their credit and never get an automatic reply (#3940)', () => {
 	const FS = require('../../functions/engagement-field-sweep.js');
 	const c = E.settings(null);
-	const cve = FS.toPost({ id: 'abcabcabcabc', url: 'https://github.com/advisories/GHSA-xxxx-yyyy-zzzz', title: 'CVE-2026-1: Example flaw', summary: 'Example.', topic: 'Security', source: 'GitHub Advisories', date: new Date(NOW).toISOString().slice(0, 10), credit: 'GitHub Advisory Database (CC BY 4.0)', discoveryOnly: false }, NOW);
+	const cve = FS.toPost(
+		{
+			id: 'abcabcabcabc',
+			url: 'https://github.com/advisories/GHSA-xxxx-yyyy-zzzz',
+			title: 'CVE-2026-1: Example flaw',
+			summary: 'Example.',
+			topic: 'Security',
+			source: 'GitHub Advisories',
+			date: new Date(NOW).toISOString().slice(0, 10),
+			credit: 'GitHub Advisory Database (CC BY 4.0)',
+			discoveryOnly: false,
+		},
+		NOW
+	);
 	assert.equal(cve.discoveryOnly, false);
 	assert.equal(cve.credit, 'GitHub Advisory Database (CC BY 4.0)');
 	assert.equal(E.guard(cve, c, NOW), 'discovery');
-	assert.equal(E.postDoc(cve, null, { verdict: 'skip', skip: 'discovery', actions: [] }, NOW).credit, 'GitHub Advisory Database (CC BY 4.0)');
-	assert.ok(!('credit' in E.postDoc(Object.assign({}, cve, { credit: '' }), null, { verdict: 'skip', skip: 'discovery', actions: [] }, NOW)));
+	assert.equal(
+		E.postDoc(cve, null, { verdict: 'skip', skip: 'discovery', actions: [] }, NOW).credit,
+		'GitHub Advisory Database (CC BY 4.0)'
+	);
+	assert.ok(
+		!(
+			'credit' in
+			E.postDoc(Object.assign({}, cve, { credit: '' }), null, { verdict: 'skip', skip: 'discovery', actions: [] }, NOW)
+		)
+	);
 });
 
 test('guard leaves alone our own posts, competitors, sensitive news, hashtag spam and old posts', () => {
@@ -114,6 +135,64 @@ test('guard leaves alone our own posts, competitors, sensitive news, hashtag spa
 	assert.equal(E.guard(post({ text: 'Broken images and dead internal links for weeks' }), c, NOW), '');
 	assert.equal(E.guard(post({ text: 'x #a #b #c #d #e #f #g #h #i' }), c, NOW), 'spam');
 	assert.equal(E.guard(post({ createdAt: hoursAgo(72) }), c, NOW), 'old');
+});
+
+test('Telegram soft-pull classifies chats, prefers pull replies, and leaves spam markets alone (#5133)', () => {
+	const c = E.settings(null);
+	const tg = (id, extra) =>
+		scored(
+			Object.assign(
+				{
+					network: 'telegram',
+					id: id + '/1',
+					url: 'https://t.me/' + id + '/1',
+					author: { handle: id, name: id },
+					text: 'How do you check accessibility in CI with Playwright?',
+					metrics: { likes: 12, replies: 4, reposts: 0, views: 400 },
+				},
+				extra || {}
+			)
+		);
+	assert.equal(E.telegramPull(tg('playwright')), 'pull');
+	assert.equal(E.telegramPull(tg('software_testing_jobs', { text: 'QA job in Bangalore' })), 'listen');
+	assert.equal(
+		E.telegramPull(tg('topbacklinks', { author: { handle: 'topbacklinks', name: 'SEO Backlinks' } })),
+		'avoid'
+	);
+	assert.equal(E.telegramChatId(tg('playwright')), 'playwright');
+	assert.equal(
+		E.guard(tg('topbacklinks', { author: { handle: 'topbacklinks', name: 'SEO Backlinks Marketplace' } }), c, NOW),
+		'tg_spam'
+	);
+
+	const ai = { worth: 0.85, reply: 'We run axe in the same Playwright job.', lang: 'en', sentiment: 'positive' };
+	const pullPost = tg('playwright');
+	const pull = E.decide(pullPost, ai, c, {}, NOW, new Set());
+	assert.equal(pull.actions.reply.status, 'waiting');
+	assert.equal(pull.actions.reply.pull, 'pull');
+	assert.ok(E.replyNeed(pullPost, c) < c.thresholds.reply);
+
+	const job = tg('software_testing_jobs', { text: 'Hiring manual QA — DM resume' });
+	assert.equal(E.telegramPull(job), 'listen');
+	assert.equal(E.decide(job, ai, c, {}, NOW, new Set()).actions.reply, undefined, 'job chats get no soft reply');
+	assert.equal(
+		E.decide(job, Object.assign({}, ai, { asksForTool: true }), c, {}, NOW, new Set()).actions.reply.status,
+		'waiting',
+		'a tool ask in a job chat may still get a reply'
+	);
+
+	const prompt = E.aiPrompt([pullPost, job]);
+	assert.match(prompt, /@qalab_live/);
+	assert.match(prompt, /"pull":"pull"/);
+	assert.match(prompt, /"pull":"listen"/);
+
+	const listenHigh = Object.assign({}, job, { score: 5 });
+	const pullModest = Object.assign({}, pullPost, { score: 2.5 });
+	assert.deepEqual(
+		E.forAi([listenHigh, pullModest], c, NOW).map((p) => E.telegramChatId(p)),
+		['playwright', 'software_testing_jobs'],
+		'pull chats sort ahead of listen when both clear the floor'
+	);
 });
 
 test('parseAi keeps rows by id, strips links unless a tool was asked for, drops hashtags and cuts to the limit', () => {
@@ -251,7 +330,10 @@ test("a reply in a language Carlos may not read carries Gemini's English to the 
 	assert.equal(E.decide(en, out[en.key], E.settings(null), {}, NOW, new Set()).actions.reply.english, undefined);
 	const doc = Object.assign({ key: 'mastodon_0123456789abcdef0123', seenAt: hoursAgo(1) }, p, { actions: d.actions });
 	assert.ok(E.replyPush(doc).lines.includes('In English: We run axe in the same Playwright job, see #a11y'));
-	assert.equal(E.decideReply(doc, 'approve', '', 'c', NOW).reply.english, 'We run axe in the same Playwright job, see #a11y');
+	assert.equal(
+		E.decideReply(doc, 'approve', '', 'c', NOW).reply.english,
+		'We run axe in the same Playwright job, see #a11y'
+	);
 	assert.equal(E.decideReply(doc, 'edit', '私たちは CI で axe を実行します。', 'c', NOW).reply.english, '');
 	const chain = E.chainDecide(
 		Object.assign({}, p, { answered: false, liked: true }),
@@ -305,8 +387,14 @@ test('expiryWarnAt uses Chicago windows: overnight previous night, otherwise one
 	const overnight = Date.parse('2026-12-02T09:00:00Z');
 	assert.equal(E.chicagoParts(overnight).hour, 3);
 	assert.equal(E.expiryWarnAt(overnight), E.chicagoAt(2026, 12, 1, 20, 0));
-	assert.equal(E.needsExpiryWarn({ status: 'waiting', expiresAt: new Date(morning).toISOString() }, morning - 30 * 60 * 1000), true);
-	assert.equal(E.needsExpiryWarn({ status: 'waiting', expiresAt: new Date(morning).toISOString() }, morning - 2 * 3600000), false);
+	assert.equal(
+		E.needsExpiryWarn({ status: 'waiting', expiresAt: new Date(morning).toISOString() }, morning - 30 * 60 * 1000),
+		true
+	);
+	assert.equal(
+		E.needsExpiryWarn({ status: 'waiting', expiresAt: new Date(morning).toISOString() }, morning - 2 * 3600000),
+		false
+	);
 	assert.equal(
 		E.needsExpiryWarn(
 			{ status: 'waiting', expiresAt: new Date(overnight).toISOString(), expiryWarnedAt: '2026-12-01T20:05:00Z' },
@@ -714,18 +802,24 @@ test('decideAll approves by network or all, and warnExpiring pushes once before 
 	};
 	const allKey = 'bluesky_aaaaaaaaaaaaaaaaaaaa';
 	const otherKey = 'mastodon_bbbbbbbbbbbbbbbbbbbb';
-	await db.collection('engagement_posts').doc(allKey).set({
-		network: 'bluesky',
-		score: 9,
-		seenAt: hoursAgo(1),
-		actions: { reply: { status: 'waiting', draft: 'Bluesky draft.', expiresAt: hoursAgo(-4) } },
-	});
-	await db.collection('engagement_posts').doc(otherKey).set({
-		network: 'mastodon',
-		score: 8,
-		seenAt: hoursAgo(1),
-		actions: { reply: { status: 'waiting', draft: 'Mastodon draft.', expiresAt: hoursAgo(-4) } },
-	});
+	await db
+		.collection('engagement_posts')
+		.doc(allKey)
+		.set({
+			network: 'bluesky',
+			score: 9,
+			seenAt: hoursAgo(1),
+			actions: { reply: { status: 'waiting', draft: 'Bluesky draft.', expiresAt: hoursAgo(-4) } },
+		});
+	await db
+		.collection('engagement_posts')
+		.doc(otherKey)
+		.set({
+			network: 'mastodon',
+			score: 8,
+			seenAt: hoursAgo(1),
+			actions: { reply: { status: 'waiting', draft: 'Mastodon draft.', expiresAt: hoursAgo(-4) } },
+		});
 	await db.collection('jarvis_settings').doc('engagement').set({ paused: true });
 	const bulk = await J.decideAll(Object.assign({}, deps, { now: NOW + 800000 }), { network: 'bluesky' }, 'carlos');
 	assert.equal(bulk.approved, 1);
@@ -739,10 +833,13 @@ test('decideAll approves by network or all, and warnExpiring pushes once before 
 	const warnDb = fakeDb();
 	const warnPush = [];
 	const expSoon = new Date(NOW + 45 * 60 * 1000).toISOString();
-	await warnDb.collection('engagement_posts').doc('mastodon_cccccccccccccccccccc').set({
-		network: 'mastodon',
-		actions: { reply: { status: 'waiting', draft: 'Soon.', expiresAt: expSoon } },
-	});
+	await warnDb
+		.collection('engagement_posts')
+		.doc('mastodon_cccccccccccccccccccc')
+		.set({
+			network: 'mastodon',
+			actions: { reply: { status: 'waiting', draft: 'Soon.', expiresAt: expSoon } },
+		});
 	const warned = await J.warnExpiring({
 		db: warnDb,
 		now: NOW,

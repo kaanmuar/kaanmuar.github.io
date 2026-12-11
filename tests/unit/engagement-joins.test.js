@@ -219,6 +219,19 @@ test('posts the Mac read on Telegram and Reddit are marked as its own, and group
 	assert.equal(why(sub('TestAutomation', { nsfw: true })), 'nsfw');
 	assert.equal(why(sub('SEOtools', { about: 'Semrush tips for technical SEO' })), 'competitor');
 	assert.equal(why(sub('TestAutomation', { open: false })), 'private');
+	assert.equal(
+		why({
+			network: 'telegram',
+			id: 'topbacklinks',
+			name: 'SEOLINKER Backlinks',
+			url: 'https://t.me/topbacklinks',
+			members: 2000,
+			kind: 'group',
+			about: 'Guest post backlinks marketplace',
+		}),
+		'spam',
+		'Telegram backlink markets are not joined (#5133)'
+	);
 
 	const plan = await M.sites(deps(db));
 	const pool = E.discoveryForRun(NOW);
