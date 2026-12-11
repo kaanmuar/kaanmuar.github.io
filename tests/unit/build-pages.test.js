@@ -30,13 +30,42 @@ test('an untracked file outside the hub stays out even when it sits in a publish
 
 test('the living feature deck under presentation/ ships on Pages (#4117)', () => {
 	const files = selectPagesFiles(
-		['presentation/index.html', 'presentation/deck.css', 'presentation/faces/bulk.svg', 'scripts/feature-deck/changes.js'],
+		[
+			'presentation/index.html',
+			'presentation/deck.css',
+			'presentation/faces/bulk.svg',
+			'scripts/feature-deck/changes.js',
+		],
 		[]
 	);
 	assert.ok(files.includes('presentation/index.html'));
 	assert.ok(files.includes('presentation/deck.css'));
 	assert.ok(files.includes('presentation/faces/bulk.svg'));
 	assert.equal(files.includes('scripts/feature-deck/changes.js'), false);
+});
+
+test('hero three.js subset ships; the rest of vendor/three stays off Pages (#5176)', () => {
+	const files = selectPagesFiles(
+		[
+			'vendor/three/build/three.module.js',
+			'vendor/three/examples/jsm/environments/RoomEnvironment.js',
+			'vendor/three/examples/jsm/geometries/RoundedBoxGeometry.js',
+			'vendor/three/examples/jsm/postprocessing/EffectComposer.js',
+			'vendor/three/examples/jsm/shaders/CopyShader.js',
+			'vendor/three/examples/jsm/loaders/GLTFLoader.js',
+			'vendor/three/examples/jsm/controls/OrbitControls.js',
+			'vendor/three/README.md',
+		],
+		[]
+	);
+	assert.ok(files.includes('vendor/three/build/three.module.js'));
+	assert.ok(files.includes('vendor/three/examples/jsm/environments/RoomEnvironment.js'));
+	assert.ok(files.includes('vendor/three/examples/jsm/geometries/RoundedBoxGeometry.js'));
+	assert.ok(files.includes('vendor/three/examples/jsm/postprocessing/EffectComposer.js'));
+	assert.ok(files.includes('vendor/three/examples/jsm/shaders/CopyShader.js'));
+	assert.equal(files.includes('vendor/three/examples/jsm/loaders/GLTFLoader.js'), false);
+	assert.equal(files.includes('vendor/three/examples/jsm/controls/OrbitControls.js'), false);
+	assert.equal(files.includes('vendor/three/README.md'), false);
 });
 
 test('carousel, loop, story, and document stay out of Pages; feed stays for the hub (#4639 / #4643)', () => {
