@@ -1,0 +1,64 @@
+{
+	"scout": "field-sweep",
+	"runs": 1,
+	"at": "2026-12-11T09:21:25.130Z",
+	"private": true,
+	"lessons": [
+		"17 field proposals ranked for the Social hub."
+	],
+	"knowledge": [
+		{
+			"key": "field:last",
+			"text": "17 proposals from 33 sources (0 failed)",
+			"at": "2026-12-11T09:21:25.130Z"
+		}
+	],
+	"exceptions": [
+		{
+			"id": "discovery-only",
+			"reason": "Field-sweep posts are discovery-only in engagement; approve/dismiss in the Social hub."
+		}
+	],
+	"odds": [
+		{
+			"id": "hub-approve",
+			"p": 0.5900000000000001,
+			"claim": "some of 17 proposals may clear the Social hub gate"
+		}
+	],
+	"openQuestions": [
+		{
+			"at": "2026-12-11T09:21:25.130Z",
+			"scout": "field-sweep",
+			"id": "field:approve",
+			"text": "Approve any of the 17 field-sweep proposals, dismiss them, or expand scripts/field-sweep/sources.js?",
+			"why": "Social hub proposals",
+			"options": [
+				{
+					"id": "approve",
+					"label": "Approve in hub"
+				},
+				{
+					"id": "dismiss",
+					"label": "Dismiss"
+				},
+				{
+					"id": "expand-sources",
+					"label": "Expand sources"
+				},
+				{
+					"id": "later",
+					"label": "Ask later"
+				}
+			],
+			"private": true
+		}
+	],
+	"asked": [],
+	"askedAt": "2026-12-11T09:21:25.130Z",
+	"lastStats": {
+		"proposed": 17,
+		"sources": 33,
+		"failedSources": 0
+	}
+}
