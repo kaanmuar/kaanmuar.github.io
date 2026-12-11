@@ -393,6 +393,13 @@ const JOBS = [
 		what: 'Weekly promoter scout (#4151): discover worldwide directories, galleries, awards, launch boards, newsletters and communities that promote tools/sites/startups; enrich submit and contact paths; draft PR report — Carlos approves any outreach, nothing is sent automatically',
 	},
 	{
+		job: 'branch-health.yml',
+		host: 'github',
+		cron: '23 */3 * * *',
+		gap: 4,
+		what: 'Branch-health monitor (#5094): classify open non-draft PRs (conflicts, red/queued required checks, stuck gates) + Pages deploy lag; sticky ops issue; optional refresh stale PRs (#2245) and Pages dispatch when apply=true — no auto-merge',
+	},
+	{
 		job: 'agency-prospect-scout.yml',
 		host: 'github',
 		repo: 'kaanmuar/qa-lab-outreach',
