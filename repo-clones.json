@@ -1,0 +1,78 @@
+{
+	"scout": "repo-clones",
+	"runs": 1,
+	"at": "2026-12-11T09:21:49.469Z",
+	"private": true,
+	"lessons": [
+		"Blindar clone scout: 2 fork(s), 2 ranked hit(s), 0 alert candidate(s); top Maiiiry/kaanmuar.github.io (score 55)."
+	],
+	"knowledge": [
+		{
+			"key": "repo-clones:last",
+			"text": "2 forks · 2 hits · 0 alerts · top Maiiiry/kaanmuar.github.io",
+			"at": "2026-12-11T09:21:49.469Z"
+		}
+	],
+	"exceptions": [
+		{
+			"id": "repo-clones-human-gate",
+			"reason": "Ignore empty personal CV forks; ticket only commercial engine clones (#4903 / #4957)."
+		}
+	],
+	"odds": [],
+	"openQuestions": [],
+	"asked": [],
+	"askedAt": "",
+	"lastStats": {
+		"clones": [
+			{
+				"repo": {
+					"full_name": "Maiiiry/kaanmuar.github.io",
+					"html_url": "https://github.com/Maiiiry/kaanmuar.github.io",
+					"description": "",
+					"fork": true,
+					"forks_count": 0,
+					"stargazers_count": 0,
+					"pushed_at": "2026-10-24T20:06:28Z",
+					"created_at": "2026-10-24T19:59:47Z",
+					"owner": "Maiiiry",
+					"private": false,
+					"archived": false
+				},
+				"reasons": [
+					"fork"
+				],
+				"details": [
+					"Listed as fork of kaanmuar/kaanmuar.github.io"
+				],
+				"score": 55
+			},
+			{
+				"repo": {
+					"full_name": "javiergomezve/interactive-cv",
+					"html_url": "https://github.com/javiergomezve/interactive-cv",
+					"description": "",
+					"fork": true,
+					"forks_count": 0,
+					"stargazers_count": 0,
+					"pushed_at": "2026-10-12T19:30:30Z",
+					"created_at": "2026-10-12T21:25:59Z",
+					"owner": "javiergomezve",
+					"private": false,
+					"archived": false
+				},
+				"reasons": [
+					"fork"
+				],
+				"details": [
+					"Listed as fork of kaanmuar/kaanmuar.github.io"
+				],
+				"score": 55
+			}
+		],
+		"forkCount": 2,
+		"hitCount": 2,
+		"alertCount": 0,
+		"blindar": true
+	}
+}
