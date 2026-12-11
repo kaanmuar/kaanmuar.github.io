@@ -919,4 +919,6 @@
 
 	window.QAReviewVs = { CHECKED, LANGS, ROWS, TOOLS, COPY, pickLang };
 	if (document.getElementById('vs')) render(pickLang());
+	const year = document.getElementById('vs-year');
+	if (year) year.textContent = String(new Date().getFullYear());
 })();
