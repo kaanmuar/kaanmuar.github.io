@@ -1,14 +1,21 @@
 'use strict';
 
-/* Enqueue surgical fix-diff desk packs from selected SEO findings (#4391 / epic #4360).
+/* Enqueue surgical fix-diff desk packs from selected findings (#4391 / #4854 / #4946 / epic #4360).
    Builds git/CMS bodies via url-review-fix-diff-desk; never auto-approves or publishes. Off by default. */
 
 const fixDiffDesk = require('./url-review-fix-diff-desk');
+const fixDiffVerify = require('./url-review-fix-diff-verify-wire');
+const noncyberFixDiff = require('./url-review-fix-diff-noncyber');
+const cyberFixDiff = require('./url-review-fix-diff-cyber');
+const stagingGate = require('./url-review-staging-gate');
 
 const ENV_KEY = 'URL_REVIEW_FIX_DIFF_ENQUEUE';
 
-/** Finding keys we can turn into desk-ready surgical packs today (seo-meta slice). */
-const DEFAULT_SEO_KEYS = ['geo-llms', 'seo-title-missing'];
+const DEFAULT_SEO_KEYS = noncyberFixDiff.DEFAULT_SEO_KEYS;
+const DEFAULT_CYBER_KEYS = cyberFixDiff.DEFAULT_CYBER_KEYS;
+const DEFAULT_ENQUEUE_KEYS = DEFAULT_SEO_KEYS.concat(DEFAULT_CYBER_KEYS);
+
+const PACK_BUILDERS = Object.assign({}, noncyberFixDiff.PACK_BUILDERS, cyberFixDiff.PACK_BUILDERS);
 
 function truthy(value) {
 	if (value === true || value === 1) return true;
@@ -48,13 +55,21 @@ function wireEligible(hooks, env) {
 
 function selectedKeys(hooks) {
 	const opts = fixDiffOpts(hooks) || {};
-	const list = Array.isArray(opts.keys) ? opts.keys : DEFAULT_SEO_KEYS;
+	const list = Array.isArray(opts.keys) ? opts.keys : DEFAULT_ENQUEUE_KEYS;
 	return list.map((key) => String(key || '').trim()).filter(Boolean);
 }
 
 function findingKey(finding) {
 	if (!finding || typeof finding !== 'object') return '';
 	return String(finding.key || finding.id || '').trim();
+}
+
+/** Stored on desk rows so re-review can match report.insights.findings by id. */
+function packFindingId(finding) {
+	if (!finding || typeof finding !== 'object') return '';
+	const id = String(finding.id || '').trim();
+	if (id) return id;
+	return findingKey(finding);
 }
 
 function isOpen(finding) {
@@ -67,60 +82,6 @@ function clipHost(value) {
 		.trim()
 		.slice(0, 120);
 }
-
-function escapeHtml(text) {
-	return String(text || '')
-		.replace(/&/g, '&amp;')
-		.replace(/</g, '&lt;')
-		.replace(/>/g, '&gt;')
-		.replace(/"/g, '&quot;');
-}
-
-function packForGeoLlms(finding, ctx) {
-	const after = String((ctx.fixkit && ctx.fixkit.llmsTxt) || '').trim();
-	if (!after) return null;
-	const llms = (ctx.extras && ctx.extras.llms) || {};
-	const before = llms.html ? '' : String(llms.body || '');
-	return {
-		kind: 'git',
-		findingId: findingKey(finding) || 'geo-llms',
-		path: 'llms.txt',
-		before,
-		after,
-		host: ctx.host,
-		reportId: ctx.reportId,
-		url: ctx.origin,
-		note: 'Queued from review finding geo-llms (#4391).',
-	};
-}
-
-function packForTitleMissing(finding, ctx) {
-	const pages = Array.isArray(finding.pages) ? finding.pages.filter(Boolean) : [];
-	if (!pages.length) return null;
-	const items = pages
-		.slice(0, 40)
-		.map((path) => '<li><code>' + escapeHtml(path) + '</code></li>')
-		.join('');
-	const bodyHtml =
-		'<p>These indexable pages had no &lt;title&gt; in the crawl:</p><ul>' +
-		items +
-		'</ul><p>Give each page a unique title aligned with its H1 or main heading.</p>';
-	return {
-		kind: 'cms',
-		findingId: findingKey(finding) || 'seo-title-missing',
-		title: 'Add missing page titles',
-		bodyHtml,
-		host: ctx.host,
-		reportId: ctx.reportId,
-		url: ctx.origin,
-		note: 'Queued from review finding seo-title-missing (#4391).',
-	};
-}
-
-const PACK_BUILDERS = {
-	'geo-llms': packForGeoLlms,
-	'seo-title-missing': packForTitleMissing,
-};
 
 /** Pure: bodies ready for fixDiffDesk.enqueue / recordFromBody. */
 function packBodiesFromReport(report, hooks) {
@@ -140,6 +101,7 @@ function packBodiesFromReport(report, hooks) {
 		reportId: String(report.id || '').replace(/[^a-f0-9]/g, '').slice(0, 32),
 		fixkit: insights.fixkit || null,
 		extras: insights.extras || report.extras || {},
+		technologies: Array.isArray(report.technologies) ? report.technologies : [],
 	};
 	const bodies = [];
 	for (const finding of findings) {
@@ -157,7 +119,7 @@ function logLine(out) {
 	if (!out || !out.enabled) return 'Fix-diff desk: skipped (opt-in off).';
 	if (out.reason === 'no-db') return 'Fix-diff desk: skipped (no Firestore).';
 	if (out.reason === 'not-complete') return 'Fix-diff desk: skipped (review not complete).';
-	if (out.reason === 'no-matching-findings') return 'Fix-diff desk: no matching open SEO findings.';
+	if (out.reason === 'no-matching-findings') return 'Fix-diff desk: no matching open findings.';
 	if (out.ok && out.enqueued && out.enqueued.length)
 		return (
 			'Fix-diff desk: queued ' +
@@ -203,12 +165,27 @@ async function enqueueFromReport(db, report, options) {
 	const { enqueued, failed } = await enqueueBodies(db, list, opts.nowMs);
 	const out = { enabled: true, ok: failed.length === 0, enqueued, failed, skipped: [] };
 	if (opts.note) opts.note(logLine(out));
+	if (out.ok && enqueued.length) {
+		try {
+			await fixDiffVerify.afterEnqueue(db, out, {
+				env,
+				hooks,
+				fetch: opts.fetch,
+				nowMs: opts.nowMs,
+				key: opts.indexNowKey,
+				db,
+				note: opts.note,
+			});
+		} catch (error) {
+			console.error('Fix-diff verify loop after enqueue failed:', error);
+		}
+	}
 	return out;
 }
 
 /** record wrapper used from Firebase after saveReviewThreats */
 async function enqueueFromRecord(db, record, hooks) {
-	if (!record || record.status !== 'complete' || !record.report) return null;
+	if (!record || record.status !== 'complete' || !record.report || stagingGate.isStaging(record)) return null;
 	return enqueueFromReport(db, record.report, {
 		hooks,
 		env: process.env,
@@ -219,9 +196,12 @@ async function enqueueFromRecord(db, record, hooks) {
 module.exports = {
 	ENV_KEY,
 	DEFAULT_SEO_KEYS,
+	DEFAULT_CYBER_KEYS,
+	DEFAULT_ENQUEUE_KEYS,
 	PACK_BUILDERS,
 	wireEligible,
 	selectedKeys,
+	packFindingId,
 	packBodiesFromReport,
 	enqueueBodies,
 	enqueueFromReport,

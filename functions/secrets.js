@@ -42,11 +42,15 @@ const list = (...groups) => [...new Set(groups.flat())];
 const BY_FUNCTION = {
 	mail: list(MAIL),
 	turnstile: list(['TURNSTILE_SECRET_KEY']),
+	// submitGuardedForm kind=issue (#4877): Turnstile plus the app token that opens the board issue.
+	turnstileWithGithub: list(['TURNSTILE_SECRET_KEY'], GITHUB),
 	booking: list(MAIL, ['TURNSTILE_SECRET_KEY', 'GOOGLE_CALENDAR_CLIENT_SECRET']),
 	mailWithGithub: list(MAIL, GITHUB),
 	diagnoseReviewFailures: list(BROWSER),
 	rerunReviewFailures: list(MAIL, SCAN, GEMINI),
 	fileReviewFailureBugs: list(GITHUB),
+	// urlRunScout (#5044): canary probe + soft preview; GitHub for the alert issue.
+	urlRunScout: list(GITHUB, SCAN),
 	// legalWatch (#4004): the app token that files the issue under #4004 when a cited law page changed.
 	legalWatch: list(GITHUB),
 	// checkoutReconcile (#3837): PayPal capture compare against recent payment rows.
@@ -56,6 +60,8 @@ const BY_FUNCTION = {
 	sweep: list(SCAN),
 	// pastRerunReviews (#3458): same review browser as the sweep, plus SendGrid for the follow-up note.
 	pastRerunReviews: list(SCAN, MAIL),
+	// watchReviews (#1135): the review browser and its keys, plus SendGrid for the change alert.
+	watchReviews: list(SCAN, MAIL),
 	// placesProspects (#2120): Places Text Search for local-business prospects.
 	prospects: list(['PLACES_KEY']),
 	// wordfenceFeed (#3086): the free Wordfence Intelligence key (wordfence.com, Account > Integrations).
@@ -64,6 +70,7 @@ const BY_FUNCTION = {
 	ownerReplies: list(MAIL, GEMINI, ['OWNER_REPLY_KEY']),
 	// CERTSPOTTER_KEY (#3946): the paid Deep check reads certificate-transparency logs (scripts/set-certspotter-key.sh stores it).
 	// FIREBASE_WEB_KEY (#3971): Identity Toolkit-only server key for desk/auth lookups (not the browser key).
+	// Plain env (functions/.env), not secrets: URL_REVIEW_FIX_DIFF_ENQUEUE, URL_REVIEW_FIX_DIFF_VERIFY, URL_REVIEW_INDEXNOW_VERIFY_KEY, URL_REVIEW_INDEXNOW_CONTENT_GAP — see url-review-ops-flags.md (#4894, #5028).
 	reviewUrl: list(MAIL, SCAN, SITE_TOKEN, PAY, GEMINI, [
 		'PUBLISH_KEY',
 		'QA_TEST_KEY',
@@ -73,6 +80,8 @@ const BY_FUNCTION = {
 		'FIREBASE_WEB_KEY',
 		'REVIEW_GSC_OAUTH_CLIENT_SECRET',
 		'REVIEW_GSC_TOKEN_ENCRYPTION_KEY',
+		'REVIEW_EVIDENCE_SECRET',
+		// REVIEW_SHARE_SECRET is optional (#4830); url-review-share.js falls back to REVIEW_EVIDENCE_SECRET.
 	]),
 	reviewRun: list(MAIL, SCAN, SITE_TOKEN, ['QA_TEST_KEY', 'TURNSTILE_SECRET_KEY', 'QA_LAB_MCP_KEY']),
 	reviewBrowser: list(BROWSER),
@@ -109,6 +118,8 @@ const BY_FUNCTION = {
 	// The key in the webhook URL each ImprovMX alias posts to (functions/mail-inbound.js); an owner reply to qa@
 	// mails the operator like ownerReplies does (#1899). Gemini drafts when that path files an interested reply (#3670).
 	mailInbound: list(MAIL, GEMINI, ['MAIL_WEBHOOK_KEY']),
+	// SendGrid Event Webhook ECDSA verification key (Mail Settings → Event Webhook → Signed Event Webhook) (#4666).
+	sendgridEvents: list(['SENDGRID_WEBHOOK_PUBLIC_KEY']),
 	// The daily canary mails canary@ through SendGrid (functions/mail-health.js, #1900).
 	mailCanary: list(MAIL),
 	// The engagement scout (#1988): Gemini reads the posts and drafts replies, YouTube search finds the videos, and

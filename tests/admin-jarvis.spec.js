@@ -2150,7 +2150,7 @@ test.describe('admin statistics (Jarvis)', () => {
 		page.on('pageerror', (error) => errors.push(error.message));
 		const calls = await openStats(page);
 		const tabs = page.locator('.jv-tabs [role="tab"]');
-		await expect(tabs).toHaveCount(20);
+		await expect(tabs).toHaveCount(21);
 		await expect(tabs).toContainText([
 			'Overview',
 			'Inbox',
@@ -2158,6 +2158,7 @@ test.describe('admin statistics (Jarvis)', () => {
 			'QA Studio',
 			'QA Lab',
 			'URL Review',
+			'Cyber',
 			'Social hub',
 			'Business',
 			'Outreach',
@@ -2598,12 +2599,16 @@ test.describe('admin statistics (Jarvis)', () => {
 		await expect(checks).toContainText('Cloudflare URL Scanner scans this month');
 		await expect(checks).toContainText('Wordfence answered 401');
 		await expect(checks).not.toContainText('PhishStats lookups today');
-		const threats = page.locator('[data-view="review"] [data-panel-id="review-threats"]');
+		const reviewBrief = page.locator('[data-view="review"] [data-panel-id="briefing"]');
+		await expect(reviewBrief).toContainText('near the 48-hour deadline');
+		await expect(reviewBrief).toContainText('paid fix request');
+		await page.locator('.jv-tabs [role="tab"]').filter({ hasText: 'Cyber' }).click();
+		const threats = page.locator('[data-view="cyber"] [data-panel-id="review-threats"]');
 		await expect(threats).toContainText('Cyber threats and global map · 4');
 		await expect(threats).toContainText('phish-target.example.com');
 		await expect(threats).toContainText('1,786');
 		await expect(threats).toContainText('1,747');
-		const cyber = page.locator('[data-view="review"] [data-panel-id="review-cyber-map"]');
+		const cyber = page.locator('[data-view="cyber"] [data-panel-id="review-cyber-map"]');
 		await expect(cyber).toContainText('Cyber-attack map · Latest news, hourly');
 		await expect(cyber.locator('svg.jv-geo-map path.jv-cy-c').first()).toBeAttached();
 		await expect(cyber.locator('circle.jv-cy-pin')).toHaveCount(3);
@@ -2623,7 +2628,7 @@ test.describe('admin statistics (Jarvis)', () => {
 		await expect(cyber).not.toContainText('bleepingcomputer.com');
 		await cyber.locator('[data-cy-cc=""]').click();
 		await expect(cyber.locator('.jv-cy-card')).toHaveCount(0);
-		const exposed = page.locator('[data-view="review"] [data-panel-id="review-exposed"]');
+		const exposed = page.locator('[data-view="cyber"] [data-panel-id="review-exposed"]');
 		await expect(exposed).toContainText('Who might be impacted · 2 customers');
 		await expect(exposed).toContainText('ana@ruiz.co');
 		await expect(exposed).toContainText('marta@tienda-eu.de');
@@ -2631,23 +2636,29 @@ test.describe('admin statistics (Jarvis)', () => {
 		await expect(exposed).toContainText('phishing-host');
 		await expect(exposed).toContainText('lucia@hotel-mar.co');
 		await expect(exposed).toContainText('Context only');
-		const brief = page.locator('[data-view="review"] [data-panel-id="briefing"]');
-		await expect(brief).toContainText('near the 48-hour deadline');
-		await expect(brief).toContainText('paid fix request');
+		const brief = page.locator('[data-view="cyber"] [data-panel-id="briefing"]');
 		await expect(brief).toContainText('critical threat finding');
 		expect(errors).toEqual([]);
 		if (process.env.JARVIS_SHOTS) {
+			await page.locator('.jv-tabs [role="tab"]').filter({ hasText: 'URL Review' }).click();
 			for (const [id, name] of [
 				['review-failures', 'web-rescue'],
 				['review-fixes', 'web-fixes'],
 				['review-checks', 'web-checks'],
+			]) {
+				await page
+					.locator(`[data-view="review"] [data-panel-id="${id}"]`)
+					.screenshot({ path: process.env.JARVIS_SHOTS + '/' + name + '.png' });
+			}
+			await page.locator('.jv-tabs [role="tab"]').filter({ hasText: 'Cyber' }).click();
+			for (const [id, name] of [
 				['review-threats', 'web-threats'],
 				['review-cyber-map', 'web-cyber-map'],
 				['review-exposed', 'web-exposed'],
 				['briefing', 'web-briefing'],
 			]) {
 				await page
-					.locator(`[data-view="review"] [data-panel-id="${id}"]`)
+					.locator(`[data-view="cyber"] [data-panel-id="${id}"]`)
 					.screenshot({ path: process.env.JARVIS_SHOTS + '/' + name + '.png' });
 			}
 		}
@@ -2677,13 +2688,14 @@ test.describe('admin statistics (Jarvis)', () => {
 		await page.locator('.jv-seg [data-mail="real"]').click();
 		await expect(people.locator('[data-person="ana@ruiz.co"]')).toHaveAttribute('open', '');
 		if (process.env.JARVIS_SHOTS) {
+			await page.locator('.jv-tabs [role="tab"]').filter({ hasText: 'Cyber' }).click();
 			for (const [id, name] of [
 				['review-cyber-map', 'web-cyber-map-desktop'],
 				['review-exposed', 'web-exposed-desktop'],
 				['review-threats', 'web-threats-desktop'],
 			]) {
 				await page
-					.locator(`[data-view="review"] [data-panel-id="${id}"]`)
+					.locator(`[data-view="cyber"] [data-panel-id="${id}"]`)
 					.screenshot({ path: process.env.JARVIS_SHOTS + '/' + name + '.png' });
 			}
 		}
@@ -3725,7 +3737,10 @@ test.describe('admin statistics (Jarvis)', () => {
 			.toEqual([['11111111-2222-3333-4444-555555555555', 'activate']]);
 
 		await mk.locator('[data-mk-queue] textarea').fill('uni.example.edu.co, co, university\nmx.example.mx');
-		await mk.locator('[data-mk-queue] input[name="cc"]').fill('mx');
+		const cc = mk.locator('[data-mk-queue] input[name="cc"]');
+		await cc.fill('mx');
+		// #3451: wait for the cc input before submit under parallel Playwright load.
+		await expect(cc).toHaveValue('mx');
 		page.once('dialog', (dialog) => dialog.accept());
 		await mk.locator('[data-mk-queue] button[type="submit"]').click();
 		await expect
@@ -3736,11 +3751,14 @@ test.describe('admin statistics (Jarvis)', () => {
 			)
 			.toEqual([['mx', 'university', 2]]);
 
-		await mk.locator('[data-mk-block] input').fill('no@example.edu');
+		const block = mk.locator('[data-mk-block] input');
+		await block.fill('no@example.edu');
+		await expect(block).toHaveValue('no@example.edu');
 		const before = calls.filter((c) => c.op === 'notices').length;
 		await mk.locator('[data-act="mk-reload"]').click();
 		await expect.poll(() => calls.filter((c) => c.op === 'notices').length).toBeGreaterThan(before);
-		await expect(mk.locator('[data-mk-block] input')).toHaveValue('no@example.edu');
+		// #3059: wait for data-keep / mkForm restore after reload re-render.
+		await expect.poll(async () => block.inputValue()).toBe('no@example.edu');
 		page.once('dialog', (dialog) => dialog.accept());
 		await mk.locator('[data-mk-block] button').click();
 		await expect

@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -33,6 +34,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import android.provider.Settings
 import androidx.compose.ui.unit.dp
@@ -324,7 +327,12 @@ fun GeoTimeControls(g: JsonObject, st: GeoTimeState, v: GeoTime.View) {
             TextButton({ st.playing = false; st.weekAt = -1f; st.span = n }) { Text(label, color = if (on) J.cyan else J.muted, fontWeight = if (on) FontWeight.Bold else FontWeight.Normal, fontSize = 13.sp) }
         }
     }
-    if (v.delta != null) Row(Modifier.clickable { st.shade = !st.shade }, verticalAlignment = Alignment.CenterVertically) {
+    if (v.delta != null) Row(
+        Modifier.heightIn(min = 48.dp)
+            .clickable(onClickLabel = if (st.shade) "Hide change shade" else "Shade the change") { st.shade = !st.shade }
+            .semantics { contentDescription = if (st.shade) "Shade the change, on" else "Shade the change, off" },
+        verticalAlignment = Alignment.CenterVertically
+    ) {
         Checkbox(st.shade, { st.shade = it }, colors = CheckboxDefaults.colors(checkedColor = J.cyan))
         Text("Shade the change", fontSize = 13.sp, color = J.muted)
     }
@@ -349,10 +357,10 @@ fun GeoTimeControls(g: JsonObject, st: GeoTimeState, v: GeoTime.View) {
 
 /** The tap card's change line: the metric in the range or week, before it, and the arrow. */
 @Composable
-fun GeoChangeLine(v: GeoTime.View, cc: String, key: String) {
+fun GeoChangeLine(v: GeoTime.View, cc: String, key: String, modifier: Modifier = Modifier) {
     val r = v.rows.firstOrNull { it.str("cc") == cc } ?: return
     val d = v.delta?.get(cc)
-    Row(Modifier.padding(top = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(modifier.padding(top = 2.dp), verticalAlignment = Alignment.CenterVertically) {
         Text("${Geo.metric(key).label} ${Geo.show(GeoTime.valueOf(r, key), key)} · before ${Geo.show(GeoTime.valueOf(v.before[cc], key), key)} ", fontSize = 11.sp, color = J.text, modifier = Modifier.weight(1f, fill = false))
         Text(GeoTime.arrow(d, key), fontSize = 11.sp, color = GeoTime.arrowColor(d, key), fontWeight = FontWeight.Bold)
     }
@@ -394,15 +402,17 @@ fun GeoPlayStats(tv: GeoTime.View, key: String, playing: Boolean, modifier: Modi
 
 /** The change legend: pink to cyan, the largest change each way, how many rose and fell. */
 @Composable
-fun GeoChangeLegend(v: GeoTime.View, key: String) {
+fun GeoChangeLegend(v: GeoTime.View, key: String, modifier: Modifier = Modifier) {
     val ds = v.delta.orEmpty().values.filterNotNull().filter { it != 0.0 }
     val max = ds.maxOfOrNull { abs(it) } ?: 0.0
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(top = 6.dp)) {
-        Muted(if (max > 0) "−" + fmt(max) else "0")
-        Box(Modifier.width(120.dp).height(8.dp).background(Brush.horizontalGradient(listOf(GeoTime.DOWN, GeoTime.DOWN.copy(alpha = 0.18f), Geo.TARGET, GeoTime.UP.copy(alpha = 0.18f), GeoTime.UP)), RoundedCornerShape(4.dp)))
-        Muted(if (max > 0) "+" + fmt(max) else "0")
+    Column(modifier) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(top = 6.dp)) {
+            Muted(if (max > 0) "−" + fmt(max) else "0")
+            Box(Modifier.width(120.dp).height(8.dp).background(Brush.horizontalGradient(listOf(GeoTime.DOWN, GeoTime.DOWN.copy(alpha = 0.18f), Geo.TARGET, GeoTime.UP.copy(alpha = 0.18f), GeoTime.UP)), RoundedCornerShape(4.dp)))
+            Muted(if (max > 0) "+" + fmt(max) else "0")
+        }
+        Muted("${ds.count { it > 0 }} up · ${ds.count { it < 0 }} down · against the ${if (v.mode == "week") "week" else "span"} before")
     }
-    Muted("${ds.count { it > 0 }} up · ${ds.count { it < 0 }} down · against the ${if (v.mode == "week") "week" else "span"} before")
 }
 
 /** The country sheet's changes over the picked range (30 days when none): sent, replies, positive, reply rate, GA4 visitors, engaged sessions and key events, prospects left and reviewed. */

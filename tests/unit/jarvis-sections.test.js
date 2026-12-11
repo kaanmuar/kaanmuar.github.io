@@ -367,6 +367,17 @@ test('changed names the sections whose version moved', () => {
 	assert.deepEqual(sections.changed(null, { a: { v: '1' } }), ['a']);
 });
 
+test('etag is stable for the same versions; notModified needs empty delta + match (#4531)', () => {
+	const a = { delta: true, versions: { products: { v: 'p1' }, goals: { v: 'g1' } }, sections: {} };
+	const b = { delta: true, versions: { goals: { v: 'g1' }, products: { v: 'p1' } }, sections: {} };
+	assert.equal(sections.etag(a), sections.etag(b));
+	assert.match(sections.etag(a), /^"[0-9a-f]{16}"$/);
+	assert.equal(sections.notModified(a, sections.etag(a)), true);
+	assert.equal(sections.notModified(a, '"other"'), false);
+	assert.equal(sections.notModified({ ...a, sections: { goals: {} } }, sections.etag(a)), false);
+	assert.equal(sections.notModified({ versions: a.versions }, sections.etag(a)), false);
+});
+
 test('the snapshot op serves through jarvis-sections and skips the reads only leaves out', () => {
 	const index = fs.readFileSync(path.join(__dirname, '../../functions/index.js'), 'utf8');
 	assert.match(index, /op === ['\"]snapshot['\"]\) out = await jarvisSnapshotOp\(days, body, now\)/);

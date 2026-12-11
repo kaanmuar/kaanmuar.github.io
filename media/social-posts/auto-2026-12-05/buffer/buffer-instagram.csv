@@ -1,0 +1,145 @@
+Text,Image URL,Tags,Posting Time
+"french-stream.net: 43. The gap: the sitemap host.
+
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 3568 sitemap URLs point at another host or scheme.
+
+Carry this forward: Serve sitemap.xml from the same host as the pages it lists, and name it in robots.txt.
+
+One automated analysis of public pages on 5 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
+Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-french-stream-net
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#SEO #Automation #QA #Sitemap #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-05/feed/01-u-french-stream-net.jpg","","2026-12-06 15:45"
+"freshconfort.com: 57. The gap: broken links.
+
+Every page has a title, and AI answer and search crawlers may read the start page. But 7 internal links lead to an error.
+
+Takeaway: Check your own links after each release, and fix or redirect every one that answers 404.
+
+One automated analysis of public pages on 5 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
+Read the complete report: https://carlosandmunoz.com/qa-review.html?live=u-freshconfort-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#SEO #Automation #QA #BrokenLinks #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-05/feed/02-u-freshconfort-com.jpg","","2026-12-07 12:45"
+"freundlichezaehne.at: 64. The gap: link names.
+
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But links must have discernible text.
+
+Apply this: Give every link text that says where it goes. An icon alone needs an aria-label.
+
+One automated analysis of public pages on 5 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
+Full report: https://carlosandmunoz.com/qa-review.html?live=u-freundlichezaehne-at
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #Programming #QA #A11y #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-05/feed/03-u-freundlichezaehne-at.jpg","","2026-12-08 14:35"
+"friendsweek.com: 74. The gap: HSTS.
+
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.
+
+Carry this forward: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
+
+One automated analysis of public pages on 5 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
+Full report: https://carlosandmunoz.com/qa-review.html?live=u-friendsweek-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #Vulnerability #QA #HSTS #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-05/feed/04-u-friendsweek-com.jpg","","2026-12-09 12:05"
+"frimpiantiroma.it: 59. The gap: ARIA roles.
+
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But certain ARIA roles must be contained by particular parents.
+
+The lesson for every team: Use native HTML elements first. When you use ARIA roles, nest them the way the role requires.
+
+One automated analysis of public pages on 5 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
+Report: https://carlosandmunoz.com/qa-review.html?live=u-frimpiantiroma-it
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #Automation #QA #ARIA #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-05/feed/05-u-frimpiantiroma-it.jpg","","2026-12-10 15:10"
+"frioaire.com: 68. The gap: alt text.
+
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 700 images have no alt attribute.
+
+Lesson: Describe what each image shows in its alt attribute, and use alt="""" on purely decorative ones.
+
+One automated analysis of public pages on 5 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
+Read the complete report: https://carlosandmunoz.com/qa-review.html?live=u-frioaire-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #SoftwareTesting #QA #A11y #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-05/feed/06-u-frioaire-com.jpg","","2026-12-11 12:10"
+"friocaf.cl: 57. The gap: form labels.
+
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 19 form controls have no label.
+
+Apply this: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.
+
+One automated analysis of public pages on 5 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
+Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-friocaf-cl
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #SoftwareTesting #QA #Forms #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-05/feed/07-u-friocaf-cl.jpg","","2026-12-12 13:55"
+"friocentro.com: 44. The gap: the https redirect.
+
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But plain http serves the site without redirecting.
+
+Lesson: Redirect every http request to https with one permanent 301, then add HSTS.
+
+One automated analysis of public pages on 5 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.
+Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-friocentro-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #Vulnerability #QA #HTTPS #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-05/feed/08-u-friocentro-com.jpg","","2026-12-13 11:55"
+"friocostaca.com: 61. The gap: link names.
+
+Every external link that was checked answered, and AI answer and search crawlers may read the start page. But links must have discernible text.
+
+The lesson for every team: Give every link text that says where it goes. An icon alone needs an aria-label.
+
+One automated analysis of public pages on 5 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.
+Full report: https://carlosandmunoz.com/qa-review.html?live=u-friocostaca-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #JavaScript #QA #A11y #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-05/feed/09-u-friocostaca-com.jpg","","2026-12-14 11:20"
+"friomania.com: 72. The gap: HSTS.
+
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.
+
+The lesson for every team: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
+
+One automated analysis of public pages on 5 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
+The full report: https://carlosandmunoz.com/qa-review.html?live=u-friomania-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #SoftwareTesting #QA #HSTS #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-05/feed/10-u-friomania-com.jpg","","2026-12-15 11:45"
+"friomaxsrl.com: 60. The gap: page titles.
+
+A sitemap answers with valid URLs, and AI answer and search crawlers may read the start page. But 1 page has no title.
+
+Carry this forward: Give every page a unique title of about 60 characters: the page first, the site second.
+
+One automated analysis of public pages on 5 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
+The full report: https://carlosandmunoz.com/qa-review.html?live=u-friomaxsrl-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#SEO #SoftwareTesting #QA #Titles #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-05/feed/11-u-friomaxsrl-com.jpg","","2026-12-16 17:30"
+"friopanama.com: 49. The gap: button names.
+
+Every page has a title, and AI answer and search crawlers may read the start page. But buttons must have discernible text.
+
+What to change: Give every button text or an aria-label, so a screen reader can announce it.
+
+One automated analysis of public pages on 5 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
+Full report: https://carlosandmunoz.com/qa-review.html?live=u-friopanama-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #Programming #QA #A11y #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-05/feed/12-u-friopanama-com.jpg","","2026-12-17 15:55"

@@ -543,7 +543,9 @@ test('targeted check families, threatFeeds state, internal threat ledger and glo
 	const lines = jcore.briefing({ products: {}, external: { checks: out } });
 	const by = Object.fromEntries(lines.map((b) => [b.key, b]));
 	assert.equal(by['review:threatfeeds'].level, 'warn');
+	assert.equal(by['review:threatfeeds'].product, 'cyber');
 	assert.equal(by['review:threats-critical'].level, 'alert');
+	assert.equal(by['review:threats-critical'].product, 'cyber');
 	assert.match(by['review:threats-critical'].text, /attacked\.example\.com/);
 
 	const proposals = jcore.proposalRules({ products: {}, external: { checks: out } }, lines).map((p) => p.title);
@@ -649,6 +651,7 @@ test('the live map carries every range, the headlines and CISA KEV, and the thre
 	const lines = jcore.briefing({ products: {}, external: { checks: out } });
 	const line = lines.find((b) => b.key === 'review:exposed');
 	assert.equal(line.level, 'alert');
+	assert.equal(line.product, 'cyber');
 	assert.match(line.text, /shop@client\.co/);
 	const asked = ops.ask({ rescue: { ok: false }, fixes: { ok: false }, checks: out });
 	assert.equal(asked.urlReviewNewChecks.exposure.directCustomers, 1);

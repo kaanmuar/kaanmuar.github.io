@@ -11,6 +11,13 @@
 
 const Gemini = require('./gemini');
 const reviewPromise = require('./url-review-promise');
+const brain = require('./url-review-config');
+
+const RESCUE_INTRO_FALLBACK = [
+	'A website review service failed to read a site. A person opening it in their own browser from Colombia often gets it at once.',
+	'The service reads from Google Cloud (a data-center address): first a plain HTTPS request with its own user agent, then headless Chrome.',
+	'Diagnose what blocks the reader and pick the read strategies to try next, cheapest first. Search the web for this host and its protection vendor if that helps.',
+];
 
 const RESCUE_DAYS = 14;
 const RESCUES_PER_DAY = 6;
@@ -198,9 +205,7 @@ function evidenceOf(failure, rerun, probeLines) {
 // The rule-based diagnosis, also the fallback when Gemini is off, over its cap or answers out of schema.
 function ruleDiagnosis(evidence) {
 	const ev = evidence || {};
-	const text = [ev.message, ev.now, ev.rerun]
-		.concat(ev.lines || [], ev.rerunLines || [], ev.probe || [])
-		.join(' ');
+	const text = [ev.message, ev.now, ev.rerun].concat(ev.lines || [], ev.rerunLines || [], ev.probe || []).join(' ');
 	const vendor = ev.vendor || 'none';
 	const out = (blocker, strategies, confidence, extra) =>
 		Object.assign(
@@ -250,10 +255,10 @@ const AI_SCHEMA =
 
 function aiPrompt(evidence) {
 	const ev = evidence || {};
+	const intro = brain.get().rescueIntro;
+	const preamble = intro && intro.length ? intro : RESCUE_INTRO_FALLBACK;
 	return [
-		'A website review service failed to read a site. A person opening it in their own browser from Colombia often gets it at once.',
-		'The service reads from Google Cloud (a data-center address): first a plain HTTPS request with its own user agent, then headless Chrome.',
-		'Diagnose what blocks the reader and pick the read strategies to try next, cheapest first. Search the web for this host and its protection vendor if that helps.',
+		...preamble,
 		'Strategies: ' +
 			Object.keys(STRATEGIES)
 				.map((id) => id + ' = ' + STRATEGIES[id].label)

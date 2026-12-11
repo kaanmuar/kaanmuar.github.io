@@ -49,6 +49,36 @@ test('only slots that came within the last 12 hours are due, oldest first', () =
 	);
 });
 
+test('a ledger-failed post stays due for another day past the 12h miss window (#4564)', () => {
+	const list = [post('old', NOW - 20 * HOUR), post('fresh', NOW - HOUR), post('missed', NOW - 40 * HOUR)];
+	assert.deepEqual(
+		q.due(list, NOW).map((p) => p.slug),
+		['fresh']
+	);
+	const book = ledger.empty();
+	ledger.record(book, 'auto-2026-10-25/old', {
+		channel: 'telegram',
+		profile: 'Telegram @qalab_live',
+		result: 'failed',
+		error: 'Telegram sendPhoto 400: Bad Request: failed to get HTTP URL content',
+	});
+	ledger.record(book, 'auto-2026-10-25/missed', {
+		channel: 'telegram',
+		profile: 'Telegram @qalab_live',
+		result: 'failed',
+		error: 'old',
+	});
+	assert.deepEqual(
+		q.todoFor('telegram', list, book, NOW).map((p) => p.slug),
+		['old', 'fresh']
+	);
+	assert.deepEqual(
+		q.todoFor('bluesky', list, book, NOW).map((p) => p.slug),
+		['fresh'],
+		'failure on telegram does not reopen the slot for another network'
+	);
+});
+
 test("captions are tagged for the network and end with the hub post within Bluesky's 300", () => {
 	const long = post('01-u-example-com', NOW, {
 		x: 'word '.repeat(70).trim() + '\n\ncarlosandmunoz.com/qa-review?live=u&utm_source=x',
@@ -103,7 +133,10 @@ test('Threads posts at the x slot; Instagram at its own feed and story slots, wi
 	assert.deepEqual(at(q.posts('b2', root, 'threads')), [['01-a', '2026-10-28T02:05:00.000Z']]);
 	assert.deepEqual(at(q.posts('b2', root, 'instagram')), [['01-a', '2026-10-27T20:45:00.000Z']]);
 	const [story] = q.posts('b2', root, 'instagram-story');
-	assert.equal(story.url, 'https://carlosandmunoz.com/media/social-posts/b2/story/01-a.jpg');
+	assert.equal(
+		story.url,
+		'https://github.com/kaanmuar/kaanmuar.github.io/releases/download/b2/story-01-a.jpg'
+	);
 	assert.equal(q.caption(story, 'instagram-story'), '');
 	const [feed] = q.posts('b2', root, 'instagram');
 	assert.match(
@@ -345,8 +378,18 @@ test('Telegram is one brand channel with its own ledger, ready once the bot toke
 	assert.equal(q.NETWORKS.telegram({ TELEGRAM_BOT_TOKEN: 't' }).ready, false);
 	assert.equal(q.NETWORKS.telegram({ TELEGRAM_BOT_TOKEN: 't', TELEGRAM_CHANNEL: '@qalab_live' }).ready, true);
 	assert.ok(q.BRAND.has('telegram'));
+	assert.ok(q.BRAND.has('telegram-story'));
 	assert.equal(q.LEDGERS.telegram, 'assets/social/telegram.json');
+	assert.equal(q.LEDGERS['telegram-story'], 'assets/social/telegram.json');
 	assert.deepEqual(q.ROUTES.telegram, { slot: 'x', caption: 'x' });
+	assert.deepEqual(q.ROUTES['telegram-story'], { slot: 'instagram-story', caption: null });
+	assert.equal(q.perRun('telegram'), q.PER_RUN_TELEGRAM);
+	assert.equal(q.perRun('telegram-story'), q.TELEGRAM_STORIES_PER_DAY);
+	assert.equal(q.NETWORKS['telegram-story']({ TELEGRAM_BOT_TOKEN: 't', TELEGRAM_CHANNEL: '@qalab_live' }).ready, false);
+	assert.match(
+		q.NETWORKS['telegram-story']({ TELEGRAM_BOT_TOKEN: 't', TELEGRAM_CHANNEL: '@qalab_live' }).skipWhy,
+		/#4667/
+	);
 });
 
 test('a brand channel posts each post in its own language', async () => {
@@ -367,6 +410,39 @@ test('a brand channel posts each post in its own language', async () => {
 		/^Hola desde example\.com\n\ncarlosandmunoz\.com\/qa-review\?utm_source=telegram\n\nhttps:\/\/carlosandmunoz\.com\/social\/auto-2026-10-25\/es1\.html\?utm_source=telegram&/
 	);
 	assert.equal(ledger.find(book, 'auto-2026-10-25/es1', 'telegram', 'qalab.bsky.social').result, 'sent');
+});
+
+test('telegram-story posts at most TELEGRAM_STORIES_PER_DAY and telegram run allows PER_RUN_TELEGRAM (#4661)', async () => {
+	const book = ledger.empty();
+	for (let i = 0; i < q.TELEGRAM_STORIES_PER_DAY; i += 1) {
+		ledger.record(book, 'auto-2026-10-25/s' + i, {
+			channel: 'telegram-story',
+			result: 'sent',
+			at: new Date(NOW).toISOString(),
+		});
+	}
+	assert.equal(q.telegramStoriesToday(book, NOW), q.TELEGRAM_STORIES_PER_DAY);
+	const storyClient = fakeClient();
+	const storyCounts = await q.run(
+		'telegram-story',
+		storyClient,
+		[post('more', NOW - 60e3)],
+		book,
+		{ live: true, now: NOW, gate: gate([]) }
+	);
+	assert.equal(storyCounts.posted, 0);
+	assert.equal(storyClient.sent.length, 0);
+
+	const many = Array.from({ length: q.PER_RUN_TELEGRAM + 3 }, (_, i) => post('t' + i, NOW - (20 - i) * 60e3));
+	const tg = fakeClient();
+	const tgCounts = await q.run('telegram', tg, many, ledger.empty(), {
+		live: true,
+		now: NOW,
+		gate: gate([]),
+	});
+	assert.equal(tgCounts.posted, q.PER_RUN_TELEGRAM);
+	assert.equal(tg.sent.length, q.PER_RUN_TELEGRAM);
+	assert.equal(tgCounts.waiting, 3);
 });
 
 test('the Telegram client sends the feed image from the site with the caption, and links the channel post', async () => {
@@ -715,7 +791,8 @@ test('the Telegram client sends a quiz poll, falls back to the card when it is r
 });
 
 // A release clip of size bytes, and a sendVideo that refuses the URL as Telegram did in run 42676357559.
-function telegramClipRoutes(size, sent) {
+function telegramClipRoutes(size, sent, { cover = true, photoOk = true } = {}) {
+	const jpeg = Buffer.from('jpeg');
 	return [
 		[
 			'/releases/download/',
@@ -726,6 +803,29 @@ function telegramClipRoutes(size, sent) {
 				body: null,
 				arrayBuffer: async () => new ArrayBuffer(size),
 			}),
+		],
+		[
+			'carlosandmunoz.com/',
+			(u, o) => {
+				// served() HEADs the feed image before posting; cover download is a GET during upload (#4564).
+				if ((o.method || 'GET').toUpperCase() === 'HEAD')
+					return { ok: true, status: 200, headers: { get: () => null }, body: null };
+				if (!cover)
+					return {
+						ok: false,
+						status: 404,
+						headers: { get: () => null },
+						body: null,
+						arrayBuffer: async () => new ArrayBuffer(0),
+					};
+				return {
+					ok: true,
+					status: 200,
+					headers: { get: (h) => (h === 'content-length' ? String(jpeg.length) : null) },
+					body: null,
+					arrayBuffer: async () => jpeg.buffer.slice(jpeg.byteOffset, jpeg.byteOffset + jpeg.byteLength),
+				};
+			},
 		],
 		[
 			'/sendVideo',
@@ -741,14 +841,23 @@ function telegramClipRoutes(size, sent) {
 		[
 			'/sendPhoto',
 			(u, o) => {
-				sent.push(['sendPhoto', JSON.parse(o.body)]);
-				return ok({ ok: true, result: { message_id: 12 } });
+				if (!(o.body instanceof FormData)) {
+					sent.push(['sendPhoto', JSON.parse(o.body)]);
+					if (!photoOk)
+						return ok(
+							{ ok: false, error_code: 400, description: 'Bad Request: failed to get HTTP URL content' },
+							400
+						);
+					return ok({ ok: true, result: { message_id: 12 } });
+				}
+				sent.push(['uploadPhoto', o.body]);
+				return ok({ ok: true, result: { message_id: 13 } });
 			},
 		],
 	];
 }
 
-test("the Telegram client uploads a clip it cannot fetch by URL, with the plan's caption, cover and reply (#3004)", async () => {
+test("the Telegram client uploads a clip it cannot fetch by URL, with the plan's caption, cover and reply (#3004, #4564)", async () => {
 	const sent = [];
 	const f = stubFetch(telegramClipRoutes(8, sent));
 	const log = console.log;
@@ -772,7 +881,6 @@ test("the Telegram client uploads a clip it cannot fetch by URL, with the plan's
 		const form = sent[1][1];
 		assert.equal(form.get('chat_id'), '@qalab_live');
 		assert.equal(form.get('caption'), args.text);
-		assert.equal(form.get('cover'), args.url);
 		assert.equal(form.get('supports_streaming'), 'true');
 		assert.deepEqual(JSON.parse(form.get('reply_parameters')), { message_id: 41, allow_sending_without_reply: true });
 		assert.deepEqual(JSON.parse(form.get('caption_entities')), [
@@ -780,7 +888,61 @@ test("the Telegram client uploads a clip it cannot fetch by URL, with the plan's
 		]);
 		const video = form.get('video');
 		assert.deepEqual([video.name, video.type, video.size], ['a.mp4', 'video/mp4', 8]);
+		const cover = form.get('cover');
+		assert.deepEqual([cover.name, cover.type, cover.size], ['a.jpg', 'image/jpeg', 4]);
 		assert.ok(f.calls.some((c) => c.url === args.clip.url && c.method === 'GET'));
+		assert.ok(f.calls.some((c) => c.url === args.url && c.method === 'GET'));
+	} finally {
+		console.log = log;
+		f.restore();
+	}
+});
+
+test('the Telegram client uploads the clip without cover when the cover URL will not download (#4564)', async () => {
+	const sent = [];
+	const f = stubFetch(telegramClipRoutes(8, sent, { cover: false }));
+	const log = console.log;
+	console.log = () => {};
+	try {
+		const client = q.NETWORKS.telegram({ TELEGRAM_BOT_TOKEN: 't', TELEGRAM_CHANNEL: '@qalab_live' });
+		const r = await client.post({
+			text: 'Caption',
+			url: 'https://carlosandmunoz.com/a.jpg',
+			lang: 'en',
+			clip: clipOf('a', 'en'),
+		});
+		assert.deepEqual(r.uses, ['video']);
+		const form = sent[1][1];
+		assert.equal(form.get('cover'), null);
+		assert.deepEqual([form.get('video').name, form.get('video').size], ['a.mp4', 8]);
+	} finally {
+		console.log = log;
+		f.restore();
+	}
+});
+
+test('the Telegram client uploads a feed image it cannot fetch by URL (#4564)', async () => {
+	const sent = [];
+	const f = stubFetch(telegramClipRoutes(8, sent, { photoOk: false }));
+	const log = console.log;
+	console.log = () => {};
+	try {
+		const client = q.NETWORKS.telegram({ TELEGRAM_BOT_TOKEN: 't', TELEGRAM_CHANNEL: '@qalab_live' });
+		const r = await client.post({
+			text: 'Caption',
+			url: 'https://carlosandmunoz.com/a.jpg',
+			lang: 'en',
+		});
+		assert.deepEqual(r.uses, ['image']);
+		assert.deepEqual(
+			sent.map((s) => s[0]),
+			['sendPhoto', 'uploadPhoto']
+		);
+		const form = sent[1][1];
+		assert.equal(form.get('chat_id'), '@qalab_live');
+		assert.equal(form.get('caption'), 'Caption');
+		const photo = form.get('photo');
+		assert.deepEqual([photo.name, photo.type, photo.size], ['a.jpg', 'image/jpeg', 4]);
 	} finally {
 		console.log = log;
 		f.restore();

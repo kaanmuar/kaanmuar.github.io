@@ -61,8 +61,8 @@ service cloud.firestore {
         && request.resource.data.site in ['cv', 'studio', 'lab', 'review']
         && (
           (request.resource.data.kind == 'visit' && request.resource.data.name in ['visit', 'sim_loaded'])
-          || (request.resource.data.kind == 'export' && request.resource.data.name in ['export_cv', 'print_cv', 'lab_report', 'studio_report'])
-          || (request.resource.data.kind == 'run' && request.resource.data.name in ['lab_run', 'qa_lab_run', 'qa_review_start', 'qa_review_done', 'soft_run', 'full_crawl_queued'])
+          || (request.resource.data.kind == 'export' && request.resource.data.name in ['export_cv', 'print_cv', 'lab_report', 'studio_report', 'qa_review_agency_brief'])
+          || (request.resource.data.kind == 'run' && request.resource.data.name in ['lab_run', 'qa_lab_run', 'qa_review_start', 'qa_review_done', 'soft_run', 'full_crawl_queued', 'fix_diff_verify_indexnow_submitted', 'fix_diff_verify_indexnow_throttled', 'fix_diff_verify_indexnow_rejected', 'fix_diff_verify_indexnow_skipped_unchanged'])
           || (request.resource.data.kind == 'view' && request.resource.data.name in ['hub_view', 'post_view'])
           || (request.resource.data.kind == 'click' && request.resource.data.name in [
             'share_cv', 'open_simulator', 'open_qa_lab', 'open_contact_widget',
@@ -79,7 +79,7 @@ service cloud.firestore {
             'qa_review_live_open', 'qa_review_live_filter', 'qa_review_live_nav', 'open_url_review',
             'qa_review_inconclusive', 'qa_review_apology_shown', 'qa_review_apology_copy', 'qa_review_fix_open',
             'qa_review_fix_way', 'qa_review_fix_request', 'qa_review_fix_checkout', 'qa_review_fix_paid', 'qa_review_fix_recheck',
-            'qa_review_hero_start', 'qa_review_hub_soft',
+            'qa_review_hero_start', 'qa_review_hub_soft', 'hound_preview_opened',
             'soft_preview_shown', 'soft_unlock_start', 'soft_unlock_ok', 'soft_quota_hit',
             'qa_review_compare', 'qa_review_rivals_kind', 'qa_review_rivals_add',
             'qa_review_offer', 'qa_review_offer_shown', 'qa_review_offer_go', 'qa_review_offer_later', 'qa_review_offer_closed',
@@ -89,6 +89,7 @@ service cloud.firestore {
             'qa_review_account_verify', 'qa_review_account_bulk', 'qa_review_account_compare', 'qa_review_account_delete',
             'qa_review_account_export', 'qa_review_account_fold', 'qa_review_account_multi',
             'qa_review_vs_lang', 'qa_review_vs_cta',
+            'first_value_action', 'paywall_viewed', 'category_tab_switched', 'finding_feedback_submitted',
             'hub_open', 'hub_play', 'hub_copy', 'hub_share', 'hub_download', 'hub_report',
             'post_play', 'post_copy', 'post_share', 'post_download', 'post_report', 'post_related'
           ])
@@ -204,6 +205,21 @@ service cloud.firestore {
     }
 
     match /notification_state/{id} {
+      allow read, write: if false;
+    }
+
+    // Owner-verification audit (#4749): written only by Cloud Functions (Admin SDK); no client may read or change it.
+    match /url_review_verify_audit/{id} {
+      allow read, write: if false;
+    }
+
+    // Watch-tier waitlist (#4795): written only by Cloud Functions (Admin SDK); no client may read or change it.
+    match /url_review_watch_interest/{id} {
+      allow read, write: if false;
+    }
+
+    // Hound lead mirror (#4744): written by scripts/hound-scouts/leads-mirror.js and read by Jarvis through Cloud Functions (Admin SDK); no client access.
+    match /hound_leads/{id} {
       allow read, write: if false;
     }
 

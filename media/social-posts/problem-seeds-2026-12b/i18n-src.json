@@ -1,0 +1,180 @@
+{
+ "ui": {
+  "tryThis": "Try this",
+  "tip": "Tip",
+  "guided": "Guided tour",
+  "never": "Never runs your tests",
+  "end": "Looks fine to you. The public URL may not.",
+  "endNote": "Drop any URL for a soft preview — no account needed.",
+  "why": "Why it matters",
+  "more": "Did you know?",
+  "strongest": "Strongest area",
+  "weakest": "Weakest area"
+ },
+ "clips": {
+  "seed-02-gsc-clicks": {
+   "lang": "fr",
+   "strings": {
+    "action": "Your site looks fine to you — the public URL often says something else. Drop a URL for a soft preview — no account needed.",
+    "visual.items.0.0": "Title length",
+    "visual.items.0.1": "Offer readable before truncation",
+    "visual.items.1.0": "Meta description",
+    "visual.items.1.1": "One clear next step",
+    "visual.items.2.0": "SERP preview",
+    "visual.items.2.1": "Matches what the page delivers",
+    "actionLabel": "Worth a look",
+    "counter": "Site problem",
+    "title.0": "Impressions climb,",
+    "title.1": "*clicks stay near zero.*",
+    "body": "Search Console can show a healthy impression line while the blue link loses the click. Titles that match the page in the browser often fail in the SERP: truncated titles, vague meta descriptions, or a brand name that eats the offer.",
+    "more": "A title that looks fine in the tab can still lose to a rival who put the benefit in the first 40 characters.",
+    "cat.label": "SEO",
+    "cap.youtube": "Search Console can show a healthy impression line while the blue link loses the click. Titles that match the page in the browser often fail in the SERP: truncated titles, vague meta descriptions, or a brand name that eats the offer.\n\nApply this: Your site looks fine to you — the public URL often says something else. Drop a URL for a soft preview — no account needed.\n\nDid you know? A title that looks fine in the tab can still lose to a rival who put the benefit in the first 40 characters.\n\nSoft preview: https://carlosandmunoz.com/qa-review.html?utm_source=youtube&utm_medium=social&utm_campaign=problem-seeds-2026-12b&utm_content=seed-02-gsc-clicks&utm_term=seo_meta\n\nSite problem · QA-lab URL Review\n\n#SEO #Automation #AI #QA #SearchConsole #CTR #LearnOnYouTube #TechTips #SEOTips #SoftwareTesting #DigitalMarketing #QAlab"
+   }
+  },
+  "seed-07-tls-chains": {
+   "lang": "it",
+   "strings": {
+    "action": "Your site looks fine to you — the public URL often says something else. Drop a URL for a soft preview — no account needed.",
+    "visual.items.0.0": "HTTP to HTTPS",
+    "visual.items.0.1": "One hop, 301, to the canonical host",
+    "visual.items.1.0": "www vs apex",
+    "visual.items.1.1": "One host wins everywhere",
+    "visual.items.2.0": "Mixed content",
+    "visual.items.2.1": "No http:// assets on key templates",
+    "actionLabel": "Worth a look",
+    "counter": "Site problem",
+    "title.0": "After the domain move,",
+    "title.1": "*HTTP and HTTPS still fight.*",
+    "body": "Migrations leave mixed content, www/non-www hops, and chains that burn crawl budget. Buyers hit an insecure interstitial; crawlers follow three redirects before the canonical finally answers.",
+    "more": "A single extra hop on every request is quiet SEO bleed — ranks slip without a content change.",
+    "cat.label": "Security",
+    "cap.youtube": "Migrations leave mixed content, www/non-www hops, and chains that burn crawl budget. Buyers hit an insecure interstitial; crawlers follow three redirects before the canonical finally answers.\n\nApply this: Your site looks fine to you — the public URL often says something else. Drop a URL for a soft preview — no account needed.\n\nSide note: A single extra hop on every request is quiet SEO bleed — ranks slip without a content change.\n\nSoft preview: https://carlosandmunoz.com/qa-review.html?utm_source=youtube&utm_medium=social&utm_campaign=problem-seeds-2026-12b&utm_content=seed-07-tls-chains&utm_term=tls_redirects\n\nSite problem · QA-lab URL Review\n\n#HTTPS #DevOps #Automation #QA #Redirects #TechnicalSEO #WebDevelopment #Coding #OWASP #SEO #QAEngineer #QAlab"
+   }
+  },
+  "seed-10-soft-preview": {
+   "lang": "en",
+   "strings": {
+    "action": "Your site looks fine to you — the public URL often says something else. Drop a URL for a soft preview — no account needed.",
+    "visual.items.0.0": "Live URL",
+    "visual.items.0.1": "Same host buyers and crawlers hit",
+    "visual.items.1.0": "Top finding",
+    "visual.items.1.1": "Named before a long audit",
+    "visual.items.2.0": "Next step",
+    "visual.items.2.1": "Unlock only if the preview earns it",
+    "actionLabel": "Worth a look",
+    "counter": "Site problem",
+    "title.0": "Before a full cleanup,",
+    "title.1": "*see the public page.*",
+    "body": "Teams argue from screenshots and staging. A soft preview of the live URL shows what gauges and the top finding look like to anyone — no account, no commit to a cleanup plan yet.",
+    "more": "The gap between “looks fine to us” and the public URL is usually visible in under a minute.",
+    "poll_options.0": "Speed & core web",
+    "poll_options.1": "SEO & AI visibility",
+    "poll_options.2": "Email DNS & security",
+    "poll_options.3": "Full stack check",
+    "cat.label": "QA",
+    "cap.youtube": "Teams argue from screenshots and staging. A soft preview of the live URL shows what gauges and the top finding look like to anyone — no account, no commit to a cleanup plan yet.\n\nLesson: Your site looks fine to you — the public URL often says something else. Drop a URL for a soft preview — no account needed.\n\nDid you know? The gap between “looks fine to us” and the public URL is usually visible in under a minute.\n\nSoft preview: https://carlosandmunoz.com/qa-review.html?utm_source=youtube&utm_medium=social&utm_campaign=problem-seeds-2026-12b&utm_content=seed-10-soft-preview&utm_term=soft_preview\n\nSite problem · QA-lab URL Review\n\n#QA #Programming #JavaScript #URLReview #WebDev #WebDevelopment #Coding #Testing #QAEngineer #SDET #WebDesign #QAlab"
+   }
+  },
+  "seed-14-mcp-auth": {
+   "lang": "es",
+   "strings": {
+    "action": "Your site looks fine to you — the public URL often says something else. Drop a URL for a soft preview — no account needed.",
+    "visual.items.0.0": "preview_url",
+    "visual.items.0.1": "Runs against the public origin",
+    "visual.items.1.0": "Auth scopes",
+    "visual.items.1.1": "Least privilege for each tool",
+    "visual.items.2.0": "Schema",
+    "visual.items.2.1": "Tool inputs match what the server exposes",
+    "actionLabel": "Worth a look",
+    "counter": "Site problem",
+    "title.0": "AI agents in the IDE",
+    "title.1": "*ship blind without a URL check.*",
+    "body": "MCP wiring fails on auth scopes, schema drift, and tools that never see the deployed page. A preview_url step before merge catches what unit tests never load: the public HTML, headers and robots the agent just changed.",
+    "more": "An agent that only reads the repo will green-light a noindex left on the production build.",
+    "cat.label": "QA",
+    "cap.youtube": "MCP wiring fails on auth scopes, schema drift, and tools that never see the deployed page. A preview_url step before merge catches what unit tests never load: the public HTML, headers and robots the agent just changed.\n\nLesson: Your site looks fine to you — the public URL often says something else. Drop a URL for a soft preview — no account needed.\n\nSide note: An agent that only reads the repo will green-light a noindex left on the production build.\n\nSoft preview: https://carlosandmunoz.com/qa-review.html?utm_source=youtube&utm_medium=social&utm_campaign=problem-seeds-2026-12b&utm_content=seed-14-mcp-auth&utm_term=mcp\n\nSite problem · QA-lab URL Review\n\n#MCP #AI #SoftwareTesting #QA #DevTools #LearnOnYouTube #TechTips #SDET #QualityAssurance #TestAutomation #Testing #QAlab"
+   }
+  },
+  "seed-15-full-stack": {
+   "lang": "pt",
+   "strings": {
+    "action": "Your site looks fine to you — the public URL often says something else. Drop a URL for a soft preview — no account needed.",
+    "visual.items.0.0": "Speed and SEO",
+    "visual.items.0.1": "LCP and titles on the new template",
+    "visual.items.1.0": "Headers and TLS",
+    "visual.items.1.1": "HTTPS and security headers set",
+    "visual.items.2.0": "DNS and mail",
+    "visual.items.2.1": "SPF/DKIM if the page sends mail",
+    "actionLabel": "Worth a look",
+    "counter": "Site problem",
+    "title.0": "New product page,",
+    "title.1": "*one pre-launch pass.*",
+    "body": "Launch day needs speed, SEO, headers and DNS checked together — not five tools and a spreadsheet. One public-page pass names what blocks ship versus what can wait a week.",
+    "more": "Tool soup leaves the same gap: nobody owned the live URL the morning traffic arrived.",
+    "cat.label": "QA",
+    "cap.youtube": "Launch day needs speed, SEO, headers and DNS checked together — not five tools and a spreadsheet. One public-page pass names what blocks ship versus what can wait a week.\n\nLesson: Your site looks fine to you — the public URL often says something else. Drop a URL for a soft preview — no account needed.\n\nDid you know? Tool soup leaves the same gap: nobody owned the live URL the morning traffic arrived.\n\nSoft preview: https://carlosandmunoz.com/qa-review.html?utm_source=youtube&utm_medium=social&utm_campaign=problem-seeds-2026-12b&utm_content=seed-15-full-stack&utm_term=full_stack\n\nSite problem · QA-lab URL Review\n\n#Launch #Programming #JavaScript #QA #WebDev #WebDevelopment #Coding #QualityAssurance #TestAutomation #Frontend #Testing #QAlab"
+   }
+  },
+  "seed-18-txn-mail": {
+   "lang": "de",
+   "strings": {
+    "action": "Your site looks fine to you — the public URL often says something else. Drop a URL for a soft preview — no account needed.",
+    "visual.items.0.0": "From domain",
+    "visual.items.0.1": "Matches the DKIM signing domain",
+    "visual.items.1.0": "DMARC",
+    "visual.items.1.1": "Policy covers transactional hosts",
+    "visual.items.2.0": "ESP change",
+    "visual.items.2.1": "SPF includes the new sender",
+    "actionLabel": "Worth a look",
+    "counter": "Site problem",
+    "title.0": "Password resets land",
+    "title.1": "*in Promotions or spam.*",
+    "body": "Transactional mail fails when the From domain, DKIM selector and DMARC policy disagree — often after an ESP change or a new subdomain for receipts. Users never see the reset; support tickets rise instead.",
+    "more": "Marketing can look fine while auth and invoice mail quietly fail alignment checks.",
+    "cat.label": "Security",
+    "cap.youtube": "Transactional mail fails when the From domain, DKIM selector and DMARC policy disagree — often after an ESP change or a new subdomain for receipts. Users never see the reset; support tickets rise instead.\n\nThe lesson for every team: Your site looks fine to you — the public URL often says something else. Drop a URL for a soft preview — no account needed.\n\nAlso true: Marketing can look fine while auth and invoice mail quietly fail alignment checks.\n\nSoft preview: https://carlosandmunoz.com/qa-review.html?utm_source=youtube&utm_medium=social&utm_campaign=problem-seeds-2026-12b&utm_content=seed-18-txn-mail&utm_term=email_dns\n\nSite problem · QA-lab URL Review\n\n#Email #DevOps #Automation #QA #Deliverability #DNS #TechTips #WebDevelopment #CyberSecurity #SoftwareTesting #WebSecurity #QAlab"
+   }
+  },
+  "seed-19-third-party": {
+   "lang": "fr",
+   "strings": {
+    "action": "Your site looks fine to you — the public URL often says something else. Drop a URL for a soft preview — no account needed.",
+    "visual.items.0.0": "Tag order",
+    "visual.items.0.1": "First-party content before chat",
+    "visual.items.1.0": "Consent",
+    "visual.items.1.1": "Marketing tags quiet until choice",
+    "visual.items.2.0": "Field CrUX",
+    "visual.items.2.1": "Mobile 75th percentile after change",
+    "actionLabel": "Worth a look",
+    "counter": "Site problem",
+    "title.0": "Chat and analytics",
+    "title.1": "*ate the page score.*",
+    "body": "Third-party tags often run before the hero paints. Chat widgets, pixels and tag managers stack on mobile until LCP and INP fall — then bounce gets blamed on “bad traffic.”",
+    "more": "Deferring or loading tags after consent recovers more field score than compressing another JPEG.",
+    "cat.label": "Performance",
+    "cap.youtube": "Third-party tags often run before the hero paints. Chat widgets, pixels and tag managers stack on mobile until LCP and INP fall — then bounce gets blamed on “bad traffic.”\n\nCarry this forward: Your site looks fine to you — the public URL often says something else. Drop a URL for a soft preview — no account needed.\n\nSide note: Deferring or loading tags after consent recovers more field score than compressing another JPEG.\n\nSoft preview: https://carlosandmunoz.com/qa-review.html?utm_source=youtube&utm_medium=social&utm_campaign=problem-seeds-2026-12b&utm_content=seed-19-third-party&utm_term=perf\n\nSite problem · QA-lab URL Review\n\n#WebPerformance #Automation #SoftwareTesting #QA #ThirdParty #CoreWebVitals #TechTips #WebDevelopment #WebPerf #Testing #Lighthouse #QAlab"
+   }
+  },
+  "seed-20-a11y-quick": {
+   "lang": "it",
+   "strings": {
+    "action": "Your site looks fine to you — the public URL often says something else. Drop a URL for a soft preview — no account needed.",
+    "visual.items.0.0": "Icon names",
+    "visual.items.0.1": "Accessible name on every control",
+    "visual.items.1.0": "Contrast",
+    "visual.items.1.1": "Text on buttons and badges",
+    "visual.items.2.0": "Labels",
+    "visual.items.2.1": "Every input has a visible label",
+    "actionLabel": "Worth a look",
+    "counter": "Site problem",
+    "title.0": "Keyboard and contrast",
+    "title.1": "*keep failing audits.*",
+    "body": "Most audit noise is predictable: icon buttons without names, low-contrast secondary CTAs, and forms that skip labels. Fixing those three closes a large share of WCAG fails before any overlay widget.",
+    "more": "Tab once through checkout on a real keyboard — the traps show up faster than another automated scan.",
+    "cat.label": "Accessibility",
+    "cap.youtube": "Most audit noise is predictable: icon buttons without names, low-contrast secondary CTAs, and forms that skip labels. Fixing those three closes a large share of WCAG fails before any overlay widget.\n\nLesson: Your site looks fine to you — the public URL often says something else. Drop a URL for a soft preview — no account needed.\n\nSide note: Tab once through checkout on a real keyboard — the traps show up faster than another automated scan.\n\nSoft preview: https://carlosandmunoz.com/qa-review.html?utm_source=youtube&utm_medium=social&utm_campaign=problem-seeds-2026-12b&utm_content=seed-20-a11y-quick&utm_term=a11y\n\nSite problem · QA-lab URL Review\n\n#Accessibility #OpenSource #SoftwareTesting #QA #WCAG #UX #TechTips #WebDevelopment #a11y #WebDev #QualityAssurance #QAlab"
+   }
+  }
+ }
+}

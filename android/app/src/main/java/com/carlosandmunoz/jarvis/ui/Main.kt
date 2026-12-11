@@ -14,10 +14,10 @@ import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.RecordVoiceOver
 import androidx.compose.material.icons.filled.StopCircle
 import androidx.core.content.ContextCompat
-import android.text.format.DateUtils
 import androidx.core.app.NotificationManagerCompat
 import androidx.compose.ui.platform.LocalContext
 import android.os.Build
+import com.carlosandmunoz.jarvis.data.agoAt
 import com.carlosandmunoz.jarvis.home.GoalsWidgetReceiver
 import com.carlosandmunoz.jarvis.home.Ongoing
 import com.carlosandmunoz.jarvis.home.AlertsWidgetReceiver
@@ -77,8 +77,15 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.text.font.FontWeight
-import androidx.activity.compose.BackHandler
+import androidx.activity.compose.PredictiveBackHandler
+import kotlin.coroutines.cancellation.CancellationException
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -109,6 +116,7 @@ import androidx.compose.material.icons.filled.Dns
 import androidx.compose.material.icons.filled.Forum
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Public
+import androidx.compose.material.icons.filled.Security
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Widgets
 import androidx.compose.material3.Button
@@ -168,7 +176,7 @@ fun SignInScreen(s: UiState, vm: JarvisViewModel) {
     var code by remember { mutableStateOf("") }
     OffTheFold {
     Box(Modifier.fillMaxSize().imePadding().padding(20.dp), contentAlignment = Alignment.Center) {
-    Column(Modifier.cardWidth().fillMaxWidth().reveal().glass().padding(22.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(Modifier.cardWidth().fillMaxWidth().reveal().glass().padding(22.dp).semantics { testTag = "sign_in_screen" }, horizontalAlignment = Alignment.CenterHorizontally) {
         Reactor(100.0, "JARVIS", 120.dp)
         Spacer(Modifier.height(24.dp))
         if (s.pendingCode == null) {
@@ -178,15 +186,21 @@ fun SignInScreen(s: UiState, vm: JarvisViewModel) {
             OutlinedTextField(password, { password = it }, label = { Text("Password") }, singleLine = true, visualTransformation = PasswordVisualTransformation(),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password), modifier = Modifier.fillMaxWidth())
             Spacer(Modifier.height(12.dp))
-            Button(onClick = { vm.signIn(email, password) }, enabled = !s.busy && email.isNotBlank() && password.isNotBlank(), modifier = Modifier.fillMaxWidth()) { Text(if (s.busy) "Signing in…" else "Sign in") }
+            Button(onClick = { vm.signIn(email, password) }, enabled = !s.busy && email.isNotBlank() && password.isNotBlank(), modifier = Modifier.fillMaxWidth().semantics {
+                contentDescription = if (s.busy) "Signing in, in progress" else "Sign in"
+                testTag = "sign_in_submit"
+            }) { Text(if (s.busy) "Signing in…" else "Sign in") }
         } else {
             Text("Code from ${s.pendingCode.factor}", color = J.muted)
             Spacer(Modifier.height(12.dp))
             OutlinedTextField(code, { if (it.length <= 6) code = it.filter(Char::isDigit) }, label = { Text("6-digit code") }, singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword), modifier = Modifier.fillMaxWidth())
             Spacer(Modifier.height(12.dp))
-            Button(onClick = { vm.submitCode(code) }, enabled = !s.busy && code.length == 6, modifier = Modifier.fillMaxWidth()) { Text(if (s.busy) "Checking…" else "Verify") }
-            TextButton(onClick = vm::cancelCode) { Text("Start again") }
+            Button(onClick = { vm.submitCode(code) }, enabled = !s.busy && code.length == 6, modifier = Modifier.fillMaxWidth().semantics {
+                contentDescription = if (s.busy) "Checking code, in progress" else "Verify sign-in code"
+                testTag = "sign_in_verify"
+            }) { Text(if (s.busy) "Checking…" else "Verify") }
+            TextButton(onClick = vm::cancelCode, modifier = Modifier.semantics { contentDescription = "Start sign-in again"; testTag = "sign_in_start_again" }) { Text("Start again") }
         }
         s.authError?.let { Spacer(Modifier.height(8.dp)); Text(it, color = J.pink) }
     }
@@ -195,22 +209,22 @@ fun SignInScreen(s: UiState, vm: JarvisViewModel) {
 }
 
 @Composable
-fun LockScreen(unlock: () -> Unit) = OffTheFold {
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+fun LockScreen(unlock: () -> Unit, modifier: Modifier = Modifier) = OffTheFold(modifier) {
+    Column(Modifier.semantics { testTag = "lock_screen" }, horizontalAlignment = Alignment.CenterHorizontally) {
         Reactor(100.0, "LOCKED", 120.dp)
         Spacer(Modifier.height(12.dp))
-        Icon(Icons.Filled.Lock, null, tint = J.cyan)
+        Icon(Icons.Filled.Lock, "Locked", tint = J.cyan)
         Spacer(Modifier.height(12.dp))
         Text("Jarvis is locked")
         Spacer(Modifier.height(12.dp))
-        Button(onClick = unlock) { Text("Unlock") }
+        Button(onClick = unlock, modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = "Unlock Jarvis"; testTag = "lock_unlock" }) { Text("Unlock") }
     }
 }
 
 @Composable
 private fun Modifier.sides() = windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
 
-private val ICONS: Map<Tab, ImageVector> = mapOf(Tab.Overview to Icons.Filled.Dashboard, Tab.Products to Icons.Filled.Widgets, Tab.Business to Icons.Filled.AttachMoney, Tab.Traffic to Icons.Filled.Public, Tab.Systems to Icons.Filled.Dns)
+private val ICONS: Map<Tab, ImageVector> = mapOf(Tab.Overview to Icons.Filled.Dashboard, Tab.Products to Icons.Filled.Widgets, Tab.Cyber to Icons.Filled.Security, Tab.Business to Icons.Filled.AttachMoney, Tab.Traffic to Icons.Filled.Public, Tab.Systems to Icons.Filled.Dns)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -224,15 +238,31 @@ fun MainScreen(s: UiState, vm: JarvisViewModel, lockOn: Boolean, openTab: String
     val snack = remember { SnackbarHostState() }
     LaunchedEffect(s.toast) { s.toast?.let { snack.showSnackbar(it); vm.toastShown() } }
     LaunchedEffect(openTab) {
-        openTab?.let { target ->
+        openTab?.let { raw ->
+            // Bare chip keys (geo, github, …) open Products on that chip (#3208); Home.route also normalizes.
+            val target = if (':' !in raw && CHIPS.any { it.first == raw }) "products:$raw" else raw
             val (name, chip) = target.split(':', limit = 2).let { it[0] to it.getOrNull(1) }
             if (name == "ask") page = "ask"
-            Tab.entries.firstOrNull { it.name.equals(name, ignoreCase = true) }?.let { tab = it; page = "" }
-            chip?.takeIf { c -> CHIPS.any { it.first == c } }?.let { product = it }
+            else if (name.equals("products", ignoreCase = true) && chip != null) {
+                tab = Tab.Products
+                page = ""
+                if (CHIPS.any { it.first == chip }) product = chip
+            } else {
+                Tab.entries.firstOrNull { it.name.equals(name, ignoreCase = true) }?.let { tab = it; page = "" }
+                chip?.takeIf { c -> CHIPS.any { it.first == c } }?.let { product = it }
+            }
             tabOpened()
         }
     }
-    if (page.isNotEmpty()) BackHandler { page = "" }
+    // #4532: predictive back clears Ask/Settings overlays (collect progress so the gesture can cancel).
+    PredictiveBackHandler(enabled = page.isNotEmpty()) { progress ->
+        try {
+            progress.collect { }
+            page = ""
+        } catch (e: CancellationException) {
+            throw e
+        }
+    }
 
     AnimatedContent(page, transitionSpec = {
         val forward = targetState.isNotEmpty()
@@ -253,7 +283,7 @@ fun MainScreen(s: UiState, vm: JarvisViewModel, lockOn: Boolean, openTab: String
                                     style = LocalTextStyle.current.copy(shadow = Shadow(J.cyan, blurRadius = 18f)))
                                 Text(when {
                                     s.loading -> "Updating…"
-                                    s.savedAt > 0 -> (if (s.error != null) "Offline · " else "") + "updated " + DateUtils.getRelativeTimeSpanString(s.savedAt)
+                                    s.savedAt > 0 -> (if (s.error != null) "Offline · " else "") + "updated " + agoAt(s.savedAt)
                                     else -> "No data yet"
                                 }, fontSize = 11.sp, fontFamily = Mono, color = if (s.error != null) J.amber else J.muted)
                             }
@@ -317,7 +347,9 @@ private fun Tabs(s: UiState, vm: JarvisViewModel, tab: Tab, product: String, mod
                         if (shownTab == Tab.Products) ProductChips(product, pickProduct)
                         if (s.snapshot != null) {
                             val layoutTab = if (shownTab == Tab.Products) product else shownTab.name.lowercase()
-                            LayoutBar(layoutTab, { Layouts.read(s.snapshot, it) }, vm::saveLayout, canUndo = s.layoutUndoDepth > 0, onUndo = vm::undoLayout)
+                            // #4535: one Layouts.read per (snapshot, tab) across bar + masonry.
+                            val layoutSaved = remember(s.snapshot, layoutTab) { Layouts.read(s.snapshot, layoutTab) }
+                            LayoutBar(layoutTab, { tab -> if (tab == layoutTab) layoutSaved else Layouts.read(s.snapshot, tab) }, vm::saveLayout, canUndo = s.layoutUndoDepth > 0, onUndo = vm::undoLayout)
                         }
                     }
                     Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())) {
@@ -327,8 +359,8 @@ private fun Tabs(s: UiState, vm: JarvisViewModel, tab: Tab, product: String, mod
                         }
                         if (s.snapshot != null) {
                             val layoutTab = if (shownTab == Tab.Products) product else shownTab.name.lowercase()
-                            val saved = Layouts.read(s.snapshot, layoutTab)
-                            val chartPrefs = ChartPrefs.clean(s.snapshot.obj("settings").obj("charts"))
+                            val saved = remember(s.snapshot, layoutTab) { Layouts.read(s.snapshot, layoutTab) }
+                            val chartPrefs = remember(s.snapshot) { ChartPrefs.clean(s.snapshot.obj("settings").obj("charts")) }
                             CompositionLocalProvider(
                                 LocalLayoutTab provides layoutTab,
                                 LocalLayout provides saved,
@@ -340,6 +372,7 @@ private fun Tabs(s: UiState, vm: JarvisViewModel, tab: Tab, product: String, mod
                                     when (shownTab) {
                                         Tab.Overview -> OverviewScreen(s, vm, open)
                                         Tab.Products -> ProductsScreen(s, vm, product)
+                                        Tab.Cyber -> CyberScreen(s, vm)
                                         Tab.Business -> BusinessScreen(s, vm)
                                         Tab.Traffic -> TrafficScreen(s)
                                         Tab.Systems -> SystemsScreen(s, vm)
@@ -373,8 +406,18 @@ private fun Dock(tab: Tab, pick: (Tab) -> Unit) {
             Tab.entries.forEach { t ->
                 val on = t == tab
                 val lift by animateFloatAsState(if (on) 1f else 0f, spring(0.5f, Spring.StiffnessLow), label = "lift")
-                Column(Modifier.weight(1f).fillMaxSize().clickable(remember { MutableInteractionSource() }, null) { pick(t) }.graphicsLayer { translationY = -3.dp.toPx() * lift; scaleX = 1f + 0.12f * lift; scaleY = 1f + 0.12f * lift },
-                    verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
+                Column(
+                    Modifier.weight(1f).fillMaxSize()
+                        .semantics(mergeDescendants = true) {
+                            role = Role.Tab
+                            selected = on
+                            contentDescription = "${t.label}, tab"
+                            testTag = "tab_${t.name}"
+                        }
+                        .clickable(remember { MutableInteractionSource() }, null, role = Role.Tab, onClickLabel = t.label) { pick(t) }
+                        .graphicsLayer { translationY = -3.dp.toPx() * lift; scaleX = 1f + 0.12f * lift; scaleY = 1f + 0.12f * lift },
+                    verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally
+                ) {
                     TabMark(t, on)
                 }
             }
@@ -399,8 +442,18 @@ private fun Rail(tab: Tab, pick: (Tab) -> Unit) {
             Tab.entries.forEach { t ->
                 val on = t == tab
                 val lift by animateFloatAsState(if (on) 1f else 0f, spring(0.5f, Spring.StiffnessLow), label = "lift")
-                Column(Modifier.weight(1f).fillMaxWidth().clickable(remember { MutableInteractionSource() }, null) { pick(t) }.graphicsLayer { translationX = 3.dp.toPx() * lift; scaleX = 1f + 0.12f * lift; scaleY = 1f + 0.12f * lift },
-                    verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
+                Column(
+                    Modifier.weight(1f).fillMaxWidth()
+                        .semantics(mergeDescendants = true) {
+                            role = Role.Tab
+                            selected = on
+                            contentDescription = "${t.label}, tab"
+                            testTag = "tab_${t.name}"
+                        }
+                        .clickable(remember { MutableInteractionSource() }, null, role = Role.Tab, onClickLabel = t.label) { pick(t) }
+                        .graphicsLayer { translationX = 3.dp.toPx() * lift; scaleX = 1f + 0.12f * lift; scaleY = 1f + 0.12f * lift },
+                    verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally
+                ) {
                     TabMark(t, on)
                 }
             }
@@ -410,8 +463,8 @@ private fun Rail(tab: Tab, pick: (Tab) -> Unit) {
 
 @Composable
 private fun TabMark(t: Tab, on: Boolean) {
-    Icon(ICONS.getValue(t), null, tint = if (on) J.cyan else J.muted, modifier = Modifier.size(22.dp))
-    Text(t.label, fontSize = 10.sp, fontFamily = Mono, color = if (on) J.text else J.dim)
+    Icon(ICONS.getValue(t), t.label, tint = if (on) J.cyan else J.muted, modifier = Modifier.size(22.dp))
+    Text(t.label, fontSize = 9.sp, fontFamily = Mono, color = if (on) J.text else J.dim, maxLines = 1, softWrap = false)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -538,9 +591,12 @@ fun SettingsScreen(s: UiState, vm: JarvisViewModel, lockOn: Boolean, setLock: (B
                 KeyRow("Signed in as", s.email ?: "—")
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) { Text("Lock with fingerprint or screen lock"); Muted("Asked when you open Jarvis after a minute away.") }
-                    Switch(lockOn, setLock)
+                    Switch(lockOn, setLock, modifier = Modifier.semantics {
+                        contentDescription = if (lockOn) "Lock with fingerprint or screen lock, on" else "Lock with fingerprint or screen lock, off"
+                        testTag = "settings_app_lock"
+                    })
                 }
-                TextButton(onClick = vm::signOut) { Text("Sign out", color = J.pink) }
+                TextButton(onClick = vm::signOut, modifier = Modifier.semantics { contentDescription = "Sign out"; testTag = "settings_sign_out" }) { Text("Sign out", color = J.pink) }
             }
             if (settings != null) Panel("Jarvis mail") {
                 Muted("Everything below also arrives as a push. Off, it waits for the evening digest.")
@@ -751,6 +807,7 @@ fun SettingsScreen(s: UiState, vm: JarvisViewModel, lockOn: Boolean, setLock: (B
                 Row { ActionButton("Check for updates", "update" in s.running) { vm.checkUpdate() } }
                 Muted("Jarvis updates itself: it checks every six hours and as soon as a new release is published.")
                 KeyRow("Web dashboard", "open", url = "https://carlosandmunoz.com/admin.html#stats/overview/${s.days}")
+                KeyRow("Report an issue", "open", url = "https://carlosandmunoz.com/admin.html#stats/overview/${s.days}?reportIssue=1")
                 KeyRow("Releases", "open", url = "https://github.com/kaanmuar/kaanmuar.github.io/releases")
             }
             Devices(s)
@@ -772,7 +829,7 @@ private fun Devices(s: UiState) {
             val seen = d.str("seenAt")?.let { runCatching { java.time.Instant.parse(it).toEpochMilli() }.getOrNull() }
             val title = (d.str("name") ?: "Unknown device") + if (d.bool("mine") == true) " (this one)" else ""
             StatusRow(if (d.bool("mine") == true) "good" else null, title,
-                listOfNotNull(d.str("label"), if (d.str("app") == "web") "browser" else "app", seen?.let { DateUtils.getRelativeTimeSpanString(it).toString() }).joinToString(" · "))
+                listOfNotNull(d.str("label"), if (d.str("app") == "web") "browser" else "app", seen?.let { agoAt(it) }).joinToString(" · "))
         }
         Muted("Wide screens get the side rail, two columns and Ask beside the tabs. Half folded on a table, the numbers sit on the upper half and Ask on the lower. Ask keeps answers short on phone-sized screens.")
     }

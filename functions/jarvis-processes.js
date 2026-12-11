@@ -238,6 +238,7 @@ const JOB_NAMES = {
 	opsWatchdog: 'Daily system review',
 	sweepReviews: 'Country sweep',
 	pastRerunReviews: 'Past-report re-run',
+	watchReviews: 'Scheduled watches',
 	outreachSweep: 'Outreach sweep',
 	rivalSweep: 'Rival sweep',
 	placesProspects: 'Places prospects',
@@ -252,6 +253,10 @@ const JOB_NAMES = {
 	refreshSocialHubStats: 'Social hub stats',
 	dispatchFacebookQueue: 'Facebook queue',
 	threatFeeds: 'Threat feeds',
+	ensureLiveReportsBatch: 'Live Reports morning dispatch',
+	liveReportsScout: 'Live Reports scout',
+	urlRunScout: 'URL-run health scout',
+	pagesWeightScout: 'Pages weight scout',
 };
 
 /** True for a cron that fires more than once an hour or every hour. */

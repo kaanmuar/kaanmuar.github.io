@@ -1,0 +1,145 @@
+Text,Image URL,Tags,Posting Time
+"dentology.com.mx: 69. The gap: text contrast.
+
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But elements must meet minimum color contrast ratio thresholds.
+
+Lesson: Keep body text at a 4.5:1 contrast ratio or more against its background.
+
+One automated analysis of public pages on 29 Nov 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
+Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-dentology-com-mx
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #QA #Contrast #A11y #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-11-29/feed/01-u-dentology-com-mx.jpg","","2026-11-30 15:45"
+"dentosmilecl.com: 47. The gap: broken links.
+
+Every external link that was checked answered, and AI answer and search crawlers may read the start page. But 2 internal links lead to an error.
+
+Takeaway: Check your own links after each release, and fix or redirect every one that answers 404.
+
+One automated analysis of public pages on 29 Nov 2026, requested through QA-lab URL Review. A baseline, not a ruling.
+The full report: https://carlosandmunoz.com/qa-review.html?live=u-dentosmilecl-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#SEO #SoftwareTesting #QA #BrokenLinks #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-11-29/feed/02-u-dentosmilecl-com.jpg","","2026-12-01 12:45"
+"dentylis.fr: 57. The gap: HSTS.
+
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.
+
+Lesson: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
+
+One automated analysis of public pages on 29 Nov 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
+Full report: https://carlosandmunoz.com/qa-review.html?live=u-dentylis-fr
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #DevOps #QA #HSTS #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-11-29/feed/03-u-dentylis-fr.jpg","","2026-12-02 14:35"
+"dentymed.fr: 47. The gap: form labels.
+
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 59 form controls have no label.
+
+Takeaway: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.
+
+One automated analysis of public pages on 29 Nov 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
+Read the complete report: https://carlosandmunoz.com/qa-review.html?live=u-dentymed-fr
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #SoftwareTesting #QA #Forms #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-11-29/feed/04-u-dentymed-fr.jpg","","2026-12-03 12:05"
+"derco.cl: 53. The gap: framing.
+
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But other sites can frame the page.
+
+Takeaway: Send frame-ancestors 'self' in the CSP, or X-Frame-Options: SAMEORIGIN, so other sites cannot frame your pages.
+
+One automated analysis of public pages on 29 Nov 2026, requested through QA-lab URL Review. An opening read, not a final call.
+The full report: https://carlosandmunoz.com/qa-review.html?live=u-derco-cl
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #SoftwareTesting #QA #Clickjacking #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-11-29/feed/05-u-derco-cl.jpg","","2026-12-04 15:10"
+"derheizmann.at: 73. The gap: link names.
+
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But links must have discernible text.
+
+Lesson: Give every link text that says where it goes. An icon alone needs an aria-label.
+
+One automated analysis of public pages on 29 Nov 2026, requested through QA-lab URL Review. A baseline, not a ruling.
+Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-derheizmann-at
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #Programming #QA #A11y #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-11-29/feed/06-u-derheizmann-at.jpg","","2026-12-05 12:10"
+"deriv.com: 83. The gap: text contrast.
+
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But elements must meet minimum color contrast ratio thresholds.
+
+Apply this: Keep body text at a 4.5:1 contrast ratio or more against its background.
+
+One automated analysis of public pages on 29 Nov 2026, requested through QA-lab URL Review. An opening read, not a final call.
+The full report: https://carlosandmunoz.com/qa-review.html?live=u-deriv-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #QA #Contrast #A11y #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-11-29/feed/07-u-deriv-com.jpg","","2026-12-06 13:55"
+"destapamosmahecha.com: 71. The gap: HSTS.
+
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.
+
+The lesson for every team: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
+
+One automated analysis of public pages on 29 Nov 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
+Full report: https://carlosandmunoz.com/qa-review.html?live=u-destapamosmahecha-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #DevOps #QA #HSTS #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-11-29/feed/08-u-destapamosmahecha-com.jpg","","2026-12-07 11:55"
+"destapedecanerias.com: 46. The gap: button names.
+
+Every external link that was checked answered, and AI answer and search crawlers may read the start page. But buttons must have discernible text.
+
+Carry this forward: Give every button text or an aria-label, so a screen reader can announce it.
+
+One automated analysis of public pages on 29 Nov 2026, requested through QA-lab URL Review. An opening read, not a final call.
+Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-destapedecanerias-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #WebDev #QA #A11y #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-11-29/feed/09-u-destapedecanerias-com.jpg","","2026-12-08 11:20"
+"Scored 59 of 100. The gap: form labels.
+
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 8 form controls have no label.
+
+Apply this: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.
+
+One automated analysis of public pages on 29 Nov 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
+Full report: https://carlosandmunoz.com/qa-review.html?live=u-destapedecaneriasenquito-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #QA #Forms #A11y #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-11-29/feed/10-u-destapedecaneriasenquito-com.jpg","","2026-12-09 11:45"
+"destapesdecanerias.com: 50. The gap: HSTS.
+
+Every external link that was checked answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.
+
+Apply this: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
+
+One automated analysis of public pages on 29 Nov 2026, requested through QA-lab URL Review. An opening read, not a final call.
+Report: https://carlosandmunoz.com/qa-review.html?live=u-destapesdecanerias-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #CyberSecurity #QA #HSTS #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-11-29/feed/11-u-destapesdecanerias-com.jpg","","2026-12-10 17:30"
+"destinochile.cl: 55. The gap: tap targets.
+
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But all touch targets must be 24px large, or leave sufficient space.
+
+Lesson: Make every link and button at least 24 by 24 px, with space between them.
+
+One automated analysis of public pages on 29 Nov 2026, requested through QA-lab URL Review. A baseline, not a ruling.
+Report: https://carlosandmunoz.com/qa-review.html?live=u-destinochile-cl
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #Programming #QA #MobileUX #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-11-29/feed/12-u-destinochile-cl.jpg","","2026-12-11 15:55"

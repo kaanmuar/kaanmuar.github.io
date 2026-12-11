@@ -1,0 +1,66 @@
+Text,Image URL,Tags,Posting Time
+"felleskjopet.no: 74. The gap: ARIA roles.
+
+Use native HTML elements first. When you use ARIA roles, nest them the way the role…
+
+carlosandmunoz.com/qa-review?live=u-felleskjopet-no&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-felleskjopet-no","https://carlosandmunoz.com/media/social-posts/auto-2026-12-04/feed/01-u-felleskjopet-no.jpg","","2026-12-05 08:35"
+"ferrettigroup.com: 59. The gap: HSTS.
+
+Send Strict-Transport-Security with a max-age of at least a year, so browsers never try…
+
+carlosandmunoz.com/qa-review?live=u-ferrettigroup-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-ferrettigroup-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-04/feed/02-u-ferrettigroup-com.jpg","","2026-12-06 13:25"
+"fes-kita.de: 72. The gap: text contrast.
+
+Keep body text at a 4.5:1 contrast ratio or more against its background.
+
+carlosandmunoz.com/qa-review?live=u-fes-kita-de&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-fes-kita-de
+#Accessibility #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-04/feed/03-u-fes-kita-de.jpg","","2026-12-07 11:35"
+"fexpocruz.com.bo: 57. The gap: form labels.
+
+Give every input a visible label tied to it with for and id. Screen readers announce…
+
+carlosandmunoz.com/qa-review?live=u-fexpocruz-com-bo&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-fexpocruz-com-bo","https://carlosandmunoz.com/media/social-posts/auto-2026-12-04/feed/04-u-fexpocruz-com-bo.jpg","","2026-12-08 09:50"
+"ffbb.com: 53. The gap: outdated libraries.
+
+Check front-end library versions against a known-flaw list on every release, and upgrade the ones that…
+
+carlosandmunoz.com/qa-review?live=u-ffbb-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-ffbb-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-04/feed/05-u-ffbb-com.jpg","","2026-12-09 16:55"
+"fft.fr: 64. The gap: link names.
+
+Give every link text that says where it goes. An icon alone needs an aria-label.
+
+https://carlosandmunoz.com/qa-review.html?live=u-fft-fr&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-fft-fr
+#Accessibility #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-04/feed/06-u-fft-fr.jpg","","2026-12-10 16:05"
+"fidelityunited.ae: 48. The gap: alt text.
+
+Describe what each image shows in its alt attribute, and use alt="""" on purely…
+
+carlosandmunoz.com/qa-review?live=u-fidelityunited-ae&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-fidelityunited-ae","https://carlosandmunoz.com/media/social-posts/auto-2026-12-04/feed/07-u-fidelityunited-ae.jpg","","2026-12-11 15:30"
+"filinvestland.com: 59. The gap: the https redirect.
+
+Redirect every http request to https with one permanent 301, then add HSTS.
+
+carlosandmunoz.com/qa-review?live=u-filinvestland-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-filinvestland-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-04/feed/08-u-filinvestland-com.jpg","","2026-12-12 11:15"
+"filippadesign.cl: 78. The gap: text contrast.
+
+Keep body text at a 4.5:1 contrast ratio or more against its background.
+
+carlosandmunoz.com/qa-review?live=u-filippadesign-cl&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-filippadesign-cl
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-04/feed/09-u-filippadesign-cl.jpg","","2026-12-13 14:10"
+"financoop.cl: 47. The gap: HSTS.
+
+Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
+
+carlosandmunoz.com/qa-review?live=u-financoop-cl&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-financoop-cl","https://carlosandmunoz.com/media/social-posts/auto-2026-12-04/feed/10-u-financoop-cl.jpg","","2026-12-14 14:25"
+"find247hub.com: 54. The gap: page titles.
+
+Give every page a unique title of about 60 characters: the page first, the site second.
+
+carlosandmunoz.com/qa-review?live=u-find247hub-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-find247hub-com
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-04/feed/11-u-find247hub-com.jpg","","2026-12-15 16:10"
+"finnlines.com: 63. The gap: button names.
+
+Give every button text or an aria-label, so a screen reader can announce it.
+
+https://carlosandmunoz.com/qa-review.html?live=u-finnlines-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-finnlines-com
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-04/feed/12-u-finnlines-com.jpg","","2026-12-16 13:00"

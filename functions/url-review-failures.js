@@ -1,5 +1,7 @@
 // Saved logs of failed and stopped URL reviews, and the daily diagnosis of each failure.
 
+const stagingGate = require('./url-review-staging-gate');
+
 const KEEP_DAYS = 90;
 const MAX_LINES = 1500;
 const LINE_CHARS = 400;
@@ -213,7 +215,7 @@ const FIXES = [
 		at: '2026-11-22T07:15:00Z',
 		ref: '#2880',
 		label:
-			'A host that opens TCP but sends no answer, and whose headless Chrome navigation times out too, is the site\'s own state',
+			"A host that opens TCP but sends no answer, and whose headless Chrome navigation times out too, is the site's own state",
 	},
 ];
 const fixKey = (fix) => fix.cause + ' ' + fix.ref;
@@ -392,9 +394,10 @@ function failureRecord(input) {
 			followUp: run.followUp === true,
 			unlisted: run.unlisted === true,
 			deviceId: clip(run.deviceId, 80),
+			...(run.staging === true ? { staging: true } : {}),
 		},
 		fixes: runningFixes(),
-		expireAt: new Date(ended + KEEP_DAYS * 86400000),
+		expireAt: new Date(ended + stagingGate.retainMs(run, KEEP_DAYS * 86400000)),
 	};
 	if (record.kind === 'failed') record.diagnosedAt = null;
 	if (run.source === 'sweep') {

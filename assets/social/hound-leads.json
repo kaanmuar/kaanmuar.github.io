@@ -1,0 +1,825 @@
+{
+	"version": 1,
+	"ticket": 4599,
+	"at": "2026-12-01T20:16:31.367Z",
+	"leads": {
+		"b10fba26-d6fb-48ce-9968-b6ac18347f66": {
+			"lead_id": "b10fba26-d6fb-48ce-9968-b6ac18347f66",
+			"key": "ef842d6555bae83b97fb",
+			"platform": "reddit",
+			"thread_url": "https://www.reddit.com/r/aeo/comments/1w8n72k/how_can_i_get_my_company_mentioned_in_chatgpt/",
+			"author_handle": "aeo-asker",
+			"title": "How can I get my company mentioned in ChatGPT answers and AI overviews?",
+			"cluster_id": "seed:seed_03",
+			"intent_heat_score": 73,
+			"state": "queued",
+			"states": [
+				{
+					"state": "ingested",
+					"at": "2026-12-01T20:16:31.156Z",
+					"by": "sync-queue",
+					"note": null
+				},
+				{
+					"state": "scored",
+					"at": "2026-12-01T20:16:31.157Z",
+					"by": "sync-queue",
+					"note": null
+				},
+				{
+					"state": "queued",
+					"at": "2026-12-01T20:16:31.157Z",
+					"by": "sync-queue",
+					"note": null
+				}
+			],
+			"soft_preview_url": "https://carlosandmunoz.com/?from=hound&lid=b10fba26-d6fb-48ce-9968-b6ac18347f66",
+			"drafted_reply_en": "",
+			"drafted_dm_en": "Happy to run a soft preview on your URL (no account) if useful — here is a tracked link when you want it.",
+			"sla_due_at": "2026-12-02T00:16:31.156Z",
+			"scout_id": "hound-geo-ghost",
+			"suggested_sku": "geo_llms",
+			"suggested_seed_id": "seed_03",
+			"signal_tags": [
+				"distress",
+				"geo",
+				"foreign-seed"
+			],
+			"distress_quotes": [
+				"chatgpt doesn't",
+				"doesn't mention",
+				"mentioned in chatgpt",
+				"ai overview"
+			],
+			"humanGate": true,
+			"noAutoSend": true
+		},
+		"68b8c5b1-108e-4690-bea5-d10fbe04d43f": {
+			"lead_id": "68b8c5b1-108e-4690-bea5-d10fbe04d43f",
+			"key": "f95287a2d496f75c1fcb",
+			"platform": "reddit",
+			"thread_url": "https://www.reddit.com/r/SaaS/comments/1r75dwv/how_to_improve_my_email_deliverability/",
+			"author_handle": "saas-mail",
+			"title": "How to improve my email deliverability??",
+			"cluster_id": "seed:seed_04",
+			"intent_heat_score": 64,
+			"state": "queued",
+			"states": [
+				{
+					"state": "ingested",
+					"at": "2026-12-01T20:16:31.157Z",
+					"by": "sync-queue",
+					"note": null
+				},
+				{
+					"state": "scored",
+					"at": "2026-12-01T20:16:31.157Z",
+					"by": "sync-queue",
+					"note": null
+				},
+				{
+					"state": "queued",
+					"at": "2026-12-01T20:16:31.157Z",
+					"by": "sync-queue",
+					"note": null
+				}
+			],
+			"soft_preview_url": "https://carlosandmunoz.com/?from=hound&lid=68b8c5b1-108e-4690-bea5-d10fbe04d43f",
+			"drafted_reply_en": "",
+			"drafted_dm_en": "Happy to run a soft preview on your URL (no account) if useful — here is a tracked link when you want it.",
+			"sla_due_at": "2026-12-02T00:16:31.157Z",
+			"scout_id": "hound-deliverability-bleed",
+			"suggested_sku": "email_dns",
+			"suggested_seed_id": "seed_04",
+			"signal_tags": [
+				"distress",
+				"deliverability",
+				"foreign-seed"
+			],
+			"distress_quotes": [
+				"going to spam",
+				"deliverability"
+			],
+			"humanGate": true,
+			"noAutoSend": true
+		},
+		"de328d1f-5f60-4637-9103-fc51debfeb68": {
+			"lead_id": "de328d1f-5f60-4637-9103-fc51debfeb68",
+			"key": "1a1b78862f7ef5ce05f0",
+			"platform": "reddit",
+			"thread_url": "https://www.reddit.com/r/Brand24Official/comments/1wv2p8x/how_to_improve_your_brands_visibility_in_chatgpt/",
+			"author_handle": "brand-vis",
+			"title": "How to improve your brand's visibility in ChatGPT?",
+			"cluster_id": "seed:seed_03",
+			"intent_heat_score": 52,
+			"state": "queued",
+			"states": [
+				{
+					"state": "ingested",
+					"at": "2026-12-01T20:16:31.157Z",
+					"by": "sync-queue",
+					"note": null
+				},
+				{
+					"state": "scored",
+					"at": "2026-12-01T20:16:31.157Z",
+					"by": "sync-queue",
+					"note": null
+				},
+				{
+					"state": "queued",
+					"at": "2026-12-01T20:16:31.157Z",
+					"by": "sync-queue",
+					"note": null
+				}
+			],
+			"soft_preview_url": "https://carlosandmunoz.com/?from=hound&lid=de328d1f-5f60-4637-9103-fc51debfeb68",
+			"drafted_reply_en": "",
+			"drafted_dm_en": "Happy to run a soft preview on your URL (no account) if useful — here is a tracked link when you want it.",
+			"sla_due_at": "2026-12-02T00:16:31.157Z",
+			"scout_id": "hound-geo-ghost",
+			"suggested_sku": "geo_llms",
+			"suggested_seed_id": "seed_03",
+			"signal_tags": [
+				"distress",
+				"geo",
+				"foreign-seed"
+			],
+			"distress_quotes": [
+				"visibility in chatgpt",
+				"not showing up",
+				"get more visibility",
+				"get more visibility"
+			],
+			"humanGate": true,
+			"noAutoSend": true
+		},
+		"d2547d37-4c93-4f36-87b9-7d7b118f979c": {
+			"lead_id": "d2547d37-4c93-4f36-87b9-7d7b118f979c",
+			"key": "37d0195d6c3810788ec8",
+			"platform": "reddit",
+			"thread_url": "https://www.reddit.com/r/coldemail/comments/1hhrk4m/how_i_warmed_up_my_email_for_free_a_stepbystep/",
+			"author_handle": "cold-warmup",
+			"title": "How I Warmed Up My Email for Free",
+			"cluster_id": "seed:seed_04",
+			"intent_heat_score": 50,
+			"state": "queued",
+			"states": [
+				{
+					"state": "ingested",
+					"at": "2026-12-01T20:16:31.157Z",
+					"by": "sync-queue",
+					"note": null
+				},
+				{
+					"state": "scored",
+					"at": "2026-12-01T20:16:31.157Z",
+					"by": "sync-queue",
+					"note": null
+				},
+				{
+					"state": "queued",
+					"at": "2026-12-01T20:16:31.157Z",
+					"by": "sync-queue",
+					"note": null
+				}
+			],
+			"soft_preview_url": "https://carlosandmunoz.com/?from=hound&lid=d2547d37-4c93-4f36-87b9-7d7b118f979c",
+			"drafted_reply_en": "",
+			"drafted_dm_en": "Happy to run a soft preview on your URL (no account) if useful — here is a tracked link when you want it.",
+			"sla_due_at": "2026-12-02T00:16:31.157Z",
+			"scout_id": "hound-deliverability-bleed",
+			"suggested_sku": "email_dns",
+			"suggested_seed_id": "seed_04",
+			"signal_tags": [
+				"distress",
+				"deliverability",
+				"foreign-seed"
+			],
+			"distress_quotes": [
+				"deliverability"
+			],
+			"humanGate": true,
+			"noAutoSend": true
+		},
+		"7bf732f1-57c6-4b7b-957c-151e416f53a6": {
+			"lead_id": "7bf732f1-57c6-4b7b-957c-151e416f53a6",
+			"key": "e5c506efb86872b3dce4",
+			"platform": "linkedin",
+			"thread_url": "https://www.linkedin.com/feed/update/urn:li:activity:7533521497655685120/",
+			"author_handle": "mariam-hamzat14",
+			"title": "Booked a meeting for a coaching business in the US with a Parent which converted immediately in just 2 days. Here's what",
+			"cluster_id": "seed:seed_01",
+			"intent_heat_score": 52,
+			"state": "queued",
+			"states": [
+				{
+					"state": "ingested",
+					"at": "2026-12-01T20:16:31.157Z",
+					"by": "sync-queue",
+					"note": null
+				},
+				{
+					"state": "scored",
+					"at": "2026-12-01T20:16:31.157Z",
+					"by": "sync-queue",
+					"note": null
+				},
+				{
+					"state": "queued",
+					"at": "2026-12-01T20:16:31.157Z",
+					"by": "sync-queue",
+					"note": null
+				}
+			],
+			"soft_preview_url": "https://carlosandmunoz.com/?from=hound&lid=7bf732f1-57c6-4b7b-957c-151e416f53a6",
+			"drafted_reply_en": "",
+			"drafted_dm_en": "Happy to run a soft preview on your URL (no account) if useful — here is a tracked link when you want it.",
+			"sla_due_at": "2026-12-02T00:16:31.157Z",
+			"scout_id": "hound-linkedin-intent",
+			"suggested_sku": "full_report_19",
+			"suggested_seed_id": "seed_01",
+			"signal_tags": [
+				"linkedin-boolean"
+			],
+			"distress_quotes": [],
+			"humanGate": true,
+			"noAutoSend": true
+		},
+		"2898e113-2f9f-4d20-90db-1cf5c0790a89": {
+			"lead_id": "2898e113-2f9f-4d20-90db-1cf5c0790a89",
+			"key": "451b260a4ec06231985d",
+			"platform": "linkedin",
+			"thread_url": "https://www.linkedin.com/feed/update/urn:li:activity:7533424859524182016/",
+			"author_handle": "naomi-omosun-922395150",
+			"title": "A funnel audit shouldn’t leave you with 20 problems and no idea where to start. If I’m reviewing your funnel, I want you",
+			"cluster_id": "seed:seed_01",
+			"intent_heat_score": 66,
+			"state": "queued",
+			"states": [
+				{
+					"state": "ingested",
+					"at": "2026-12-01T20:16:31.157Z",
+					"by": "sync-queue",
+					"note": null
+				},
+				{
+					"state": "scored",
+					"at": "2026-12-01T20:16:31.157Z",
+					"by": "sync-queue",
+					"note": null
+				},
+				{
+					"state": "queued",
+					"at": "2026-12-01T20:16:31.157Z",
+					"by": "sync-queue",
+					"note": null
+				}
+			],
+			"soft_preview_url": "https://carlosandmunoz.com/?from=hound&lid=2898e113-2f9f-4d20-90db-1cf5c0790a89",
+			"drafted_reply_en": "",
+			"drafted_dm_en": "Happy to run a soft preview on your URL (no account) if useful — here is a tracked link when you want it.",
+			"sla_due_at": "2026-12-02T00:16:31.157Z",
+			"scout_id": "hound-linkedin-intent",
+			"suggested_sku": "full_report_19",
+			"suggested_seed_id": "seed_01",
+			"signal_tags": [
+				"linkedin-boolean"
+			],
+			"distress_quotes": [],
+			"humanGate": true,
+			"noAutoSend": true
+		},
+		"a7540318-82a4-4a8e-b86b-666d1c8dcabf": {
+			"lead_id": "a7540318-82a4-4a8e-b86b-666d1c8dcabf",
+			"key": "d6aa889c54793889b7f7",
+			"platform": "linkedin",
+			"thread_url": "https://www.linkedin.com/feed/update/urn:li:activity:7533387303453364224/",
+			"author_handle": "avenza-blockchain",
+			"title": "Most audit findings could have been fixed before the audit started. Before you book one, check these 7: 1. The code is f",
+			"cluster_id": "seed:seed_01",
+			"intent_heat_score": 48,
+			"state": "queued",
+			"states": [
+				{
+					"state": "ingested",
+					"at": "2026-12-01T20:16:31.157Z",
+					"by": "sync-queue",
+					"note": null
+				},
+				{
+					"state": "scored",
+					"at": "2026-12-01T20:16:31.157Z",
+					"by": "sync-queue",
+					"note": null
+				},
+				{
+					"state": "queued",
+					"at": "2026-12-01T20:16:31.157Z",
+					"by": "sync-queue",
+					"note": null
+				}
+			],
+			"soft_preview_url": "https://carlosandmunoz.com/?from=hound&lid=a7540318-82a4-4a8e-b86b-666d1c8dcabf",
+			"drafted_reply_en": "",
+			"drafted_dm_en": "Happy to run a soft preview on your URL (no account) if useful — here is a tracked link when you want it.",
+			"sla_due_at": "2026-12-02T00:16:31.157Z",
+			"scout_id": "hound-linkedin-intent",
+			"suggested_sku": "full_report_19",
+			"suggested_seed_id": "seed_01",
+			"signal_tags": [
+				"linkedin-boolean"
+			],
+			"distress_quotes": [],
+			"humanGate": true,
+			"noAutoSend": true
+		},
+		"7d8f3451-7bb5-44f3-ab86-a63fc27d55fc": {
+			"lead_id": "7d8f3451-7bb5-44f3-ab86-a63fc27d55fc",
+			"key": "3a26458a0c9ca8f53662",
+			"platform": "linkedin",
+			"thread_url": "https://www.linkedin.com/feed/update/urn:li:activity:7533495395629477890/",
+			"author_handle": "kateshvchnk",
+			"title": "Google Search Console may finally show us clicks from AI Overviews and AI Mode. About time! (SEO and GEO folks, we've be",
+			"cluster_id": "seed:seed_01",
+			"intent_heat_score": 51,
+			"state": "queued",
+			"states": [
+				{
+					"state": "ingested",
+					"at": "2026-12-01T20:16:31.157Z",
+					"by": "sync-queue",
+					"note": null
+				},
+				{
+					"state": "scored",
+					"at": "2026-12-01T20:16:31.157Z",
+					"by": "sync-queue",
+					"note": null
+				},
+				{
+					"state": "queued",
+					"at": "2026-12-01T20:16:31.157Z",
+					"by": "sync-queue",
+					"note": null
+				}
+			],
+			"soft_preview_url": "https://carlosandmunoz.com/?from=hound&lid=7d8f3451-7bb5-44f3-ab86-a63fc27d55fc",
+			"drafted_reply_en": "",
+			"drafted_dm_en": "Happy to run a soft preview on your URL (no account) if useful — here is a tracked link when you want it.",
+			"sla_due_at": "2026-12-02T00:16:31.157Z",
+			"scout_id": "hound-linkedin-intent",
+			"suggested_sku": "full_report_19",
+			"suggested_seed_id": "seed_01",
+			"signal_tags": [
+				"distress",
+				"geo",
+				"linkedin-boolean"
+			],
+			"distress_quotes": [
+				"ai overview"
+			],
+			"humanGate": true,
+			"noAutoSend": true
+		},
+		"4c0e7917-619f-4c4a-bbf2-83c4c7e9320e": {
+			"lead_id": "4c0e7917-619f-4c4a-bbf2-83c4c7e9320e",
+			"key": "1faf6c7f4cc36b67946d",
+			"platform": "linkedin",
+			"thread_url": "https://www.linkedin.com/feed/update/urn:li:activity:7533542794045329408/",
+			"author_handle": "vinqdigital",
+			"title": "A page can rank first and still lose the click. A randomized field experiment (1,065 US desktop Chrome users) tested wha",
+			"cluster_id": "seed:seed_01",
+			"intent_heat_score": 50,
+			"state": "queued",
+			"states": [
+				{
+					"state": "ingested",
+					"at": "2026-12-01T20:16:31.157Z",
+					"by": "sync-queue",
+					"note": null
+				},
+				{
+					"state": "scored",
+					"at": "2026-12-01T20:16:31.157Z",
+					"by": "sync-queue",
+					"note": null
+				},
+				{
+					"state": "queued",
+					"at": "2026-12-01T20:16:31.157Z",
+					"by": "sync-queue",
+					"note": null
+				}
+			],
+			"soft_preview_url": "https://carlosandmunoz.com/?from=hound&lid=4c0e7917-619f-4c4a-bbf2-83c4c7e9320e",
+			"drafted_reply_en": "",
+			"drafted_dm_en": "Happy to run a soft preview on your URL (no account) if useful — here is a tracked link when you want it.",
+			"sla_due_at": "2026-12-02T00:16:31.157Z",
+			"scout_id": "hound-linkedin-intent",
+			"suggested_sku": "full_report_19",
+			"suggested_seed_id": "seed_01",
+			"signal_tags": [
+				"distress",
+				"geo",
+				"linkedin-boolean"
+			],
+			"distress_quotes": [
+				"ai overview"
+			],
+			"humanGate": true,
+			"noAutoSend": true
+		},
+		"f5a2f9ea-1bf2-4b76-a349-c2024726e6d2": {
+			"lead_id": "f5a2f9ea-1bf2-4b76-a349-c2024726e6d2",
+			"key": "c7478c5543d8633d5625",
+			"platform": "linkedin",
+			"thread_url": "https://www.linkedin.com/feed/update/urn:li:activity:7533563520529997824/",
+			"author_handle": "kenrona",
+			"title": "I like Charlie's (from MIQ) take on where AI is going to take the ads business. I would recreate the argument, it is the",
+			"cluster_id": "seed:seed_01",
+			"intent_heat_score": 45,
+			"state": "queued",
+			"states": [
+				{
+					"state": "ingested",
+					"at": "2026-12-01T20:16:31.157Z",
+					"by": "sync-queue",
+					"note": null
+				},
+				{
+					"state": "scored",
+					"at": "2026-12-01T20:16:31.157Z",
+					"by": "sync-queue",
+					"note": null
+				},
+				{
+					"state": "queued",
+					"at": "2026-12-01T20:16:31.157Z",
+					"by": "sync-queue",
+					"note": null
+				}
+			],
+			"soft_preview_url": "https://carlosandmunoz.com/?from=hound&lid=f5a2f9ea-1bf2-4b76-a349-c2024726e6d2",
+			"drafted_reply_en": "",
+			"drafted_dm_en": "Happy to run a soft preview on your URL (no account) if useful — here is a tracked link when you want it.",
+			"sla_due_at": "2026-12-02T00:16:31.157Z",
+			"scout_id": "hound-linkedin-intent",
+			"suggested_sku": "full_report_19",
+			"suggested_seed_id": "seed_01",
+			"signal_tags": [
+				"distress",
+				"geo",
+				"linkedin-boolean"
+			],
+			"distress_quotes": [
+				"ai overview"
+			],
+			"humanGate": true,
+			"noAutoSend": true
+		},
+		"fba77f3b-466c-4b5d-8d5d-f7f46bc50327": {
+			"lead_id": "fba77f3b-466c-4b5d-8d5d-f7f46bc50327",
+			"key": "1ec6e767b981cce9f1d8",
+			"platform": "linkedin",
+			"thread_url": "https://www.linkedin.com/feed/update/urn:li:activity:7533530369002807296/",
+			"author_handle": "arturo-zavala-jr",
+			"title": "On Nov 10 I asked Claude 10 questions my customers ask, like \"Who's the best AI consultant in Tampa?\" It named Legacy Fo",
+			"cluster_id": "seed:seed_01",
+			"intent_heat_score": 55,
+			"state": "queued",
+			"states": [
+				{
+					"state": "ingested",
+					"at": "2026-12-01T20:16:31.157Z",
+					"by": "sync-queue",
+					"note": null
+				},
+				{
+					"state": "scored",
+					"at": "2026-12-01T20:16:31.157Z",
+					"by": "sync-queue",
+					"note": null
+				},
+				{
+					"state": "queued",
+					"at": "2026-12-01T20:16:31.157Z",
+					"by": "sync-queue",
+					"note": null
+				}
+			],
+			"soft_preview_url": "https://carlosandmunoz.com/?from=hound&lid=fba77f3b-466c-4b5d-8d5d-f7f46bc50327",
+			"drafted_reply_en": "",
+			"drafted_dm_en": "Happy to run a soft preview on your URL (no account) if useful — here is a tracked link when you want it.",
+			"sla_due_at": "2026-12-02T00:16:31.157Z",
+			"scout_id": "hound-linkedin-intent",
+			"suggested_sku": "full_report_19",
+			"suggested_seed_id": "seed_01",
+			"signal_tags": [
+				"distress",
+				"geo",
+				"linkedin-boolean"
+			],
+			"distress_quotes": [
+				"ai visibility"
+			],
+			"humanGate": true,
+			"noAutoSend": true
+		},
+		"01ebece7-cb04-40cd-8f16-7e761afdcfa3": {
+			"lead_id": "01ebece7-cb04-40cd-8f16-7e761afdcfa3",
+			"key": "be827b36bfb40d8d2629",
+			"platform": "linkedin",
+			"thread_url": "https://www.linkedin.com/feed/update/urn:li:activity:7533263850599530496/",
+			"author_handle": "guardiandigital",
+			"title": "DMARC can reduce impersonation risk and still leave a company exposed to BEC. That is not a failure of DMARC. It is a re",
+			"cluster_id": "seed:seed_01",
+			"intent_heat_score": 46,
+			"state": "queued",
+			"states": [
+				{
+					"state": "ingested",
+					"at": "2026-12-01T20:16:31.157Z",
+					"by": "sync-queue",
+					"note": null
+				},
+				{
+					"state": "scored",
+					"at": "2026-12-01T20:16:31.157Z",
+					"by": "sync-queue",
+					"note": null
+				},
+				{
+					"state": "queued",
+					"at": "2026-12-01T20:16:31.157Z",
+					"by": "sync-queue",
+					"note": null
+				}
+			],
+			"soft_preview_url": "https://carlosandmunoz.com/?from=hound&lid=01ebece7-cb04-40cd-8f16-7e761afdcfa3",
+			"drafted_reply_en": "",
+			"drafted_dm_en": "Happy to run a soft preview on your URL (no account) if useful — here is a tracked link when you want it.",
+			"sla_due_at": "2026-12-02T00:16:31.157Z",
+			"scout_id": "hound-linkedin-intent",
+			"suggested_sku": "full_report_19",
+			"suggested_seed_id": "seed_01",
+			"signal_tags": [
+				"linkedin-boolean"
+			],
+			"distress_quotes": [],
+			"humanGate": true,
+			"noAutoSend": true
+		},
+		"44a52b4d-0d2a-4878-8358-6ab77d36e9fe": {
+			"lead_id": "44a52b4d-0d2a-4878-8358-6ab77d36e9fe",
+			"key": "e1d52efbee83803cad41",
+			"platform": "linkedin",
+			"thread_url": "https://www.linkedin.com/feed/update/urn:li:activity:7533540333469597696/",
+			"author_handle": "jonathan-serle",
+			"title": "The deadline moved. The work didn't. In April the Department of Justice pushed back the ADA Title II web accessibility d",
+			"cluster_id": "seed:seed_01",
+			"intent_heat_score": 45,
+			"state": "queued",
+			"states": [
+				{
+					"state": "ingested",
+					"at": "2026-12-01T20:16:31.157Z",
+					"by": "sync-queue",
+					"note": null
+				},
+				{
+					"state": "scored",
+					"at": "2026-12-01T20:16:31.157Z",
+					"by": "sync-queue",
+					"note": null
+				},
+				{
+					"state": "queued",
+					"at": "2026-12-01T20:16:31.157Z",
+					"by": "sync-queue",
+					"note": null
+				}
+			],
+			"soft_preview_url": "https://carlosandmunoz.com/?from=hound&lid=44a52b4d-0d2a-4878-8358-6ab77d36e9fe",
+			"drafted_reply_en": "",
+			"drafted_dm_en": "Happy to run a soft preview on your URL (no account) if useful — here is a tracked link when you want it.",
+			"sla_due_at": "2026-12-02T00:16:31.157Z",
+			"scout_id": "hound-linkedin-intent",
+			"suggested_sku": "full_report_19",
+			"suggested_seed_id": "seed_01",
+			"signal_tags": [
+				"distress",
+				"linkedin-boolean"
+			],
+			"distress_quotes": [
+				"wcag"
+			],
+			"humanGate": true,
+			"noAutoSend": true
+		},
+		"c1b57827-7833-4339-81b6-eadec49c88b9": {
+			"lead_id": "c1b57827-7833-4339-81b6-eadec49c88b9",
+			"key": "b840ab5c631542068996",
+			"platform": "linkedin",
+			"thread_url": "https://www.linkedin.com/feed/update/urn:li:activity:7533532110951747584/",
+			"author_handle": "clym",
+			"title": "Here is a realistic way to use a WCAG checklist without stalling. Start at Level A, where any failure creates a critical",
+			"cluster_id": "seed:seed_01",
+			"intent_heat_score": 61,
+			"state": "queued",
+			"states": [
+				{
+					"state": "ingested",
+					"at": "2026-12-01T20:16:31.157Z",
+					"by": "sync-queue",
+					"note": null
+				},
+				{
+					"state": "scored",
+					"at": "2026-12-01T20:16:31.157Z",
+					"by": "sync-queue",
+					"note": null
+				},
+				{
+					"state": "queued",
+					"at": "2026-12-01T20:16:31.157Z",
+					"by": "sync-queue",
+					"note": null
+				}
+			],
+			"soft_preview_url": "https://carlosandmunoz.com/?from=hound&lid=c1b57827-7833-4339-81b6-eadec49c88b9",
+			"drafted_reply_en": "",
+			"drafted_dm_en": "Happy to run a soft preview on your URL (no account) if useful — here is a tracked link when you want it.",
+			"sla_due_at": "2026-12-02T00:16:31.157Z",
+			"scout_id": "hound-linkedin-intent",
+			"suggested_sku": "full_report_19",
+			"suggested_seed_id": "seed_01",
+			"signal_tags": [
+				"distress",
+				"linkedin-boolean"
+			],
+			"distress_quotes": [
+				"wcag"
+			],
+			"humanGate": true,
+			"noAutoSend": true
+		},
+		"49b2eed0-5038-4e7c-b724-4dbc15a3e534": {
+			"lead_id": "49b2eed0-5038-4e7c-b724-4dbc15a3e534",
+			"key": "76b0852221c516ca4f61",
+			"platform": "linkedin",
+			"thread_url": "https://www.linkedin.com/feed/update/urn:li:activity:7533532138596401152/",
+			"author_handle": "ranaahson",
+			"title": "Selling software to a US federal agency? Section 508 is still pinned to WCAG 2.0 A and AA, and it reaches documents, nat",
+			"cluster_id": "seed:seed_01",
+			"intent_heat_score": 67,
+			"state": "queued",
+			"states": [
+				{
+					"state": "ingested",
+					"at": "2026-12-01T20:16:31.157Z",
+					"by": "sync-queue",
+					"note": null
+				},
+				{
+					"state": "scored",
+					"at": "2026-12-01T20:16:31.157Z",
+					"by": "sync-queue",
+					"note": null
+				},
+				{
+					"state": "queued",
+					"at": "2026-12-01T20:16:31.157Z",
+					"by": "sync-queue",
+					"note": null
+				}
+			],
+			"soft_preview_url": "https://carlosandmunoz.com/?from=hound&lid=49b2eed0-5038-4e7c-b724-4dbc15a3e534",
+			"drafted_reply_en": "",
+			"drafted_dm_en": "Happy to run a soft preview on your URL (no account) if useful — here is a tracked link when you want it.",
+			"sla_due_at": "2026-12-02T00:16:31.157Z",
+			"scout_id": "hound-linkedin-intent",
+			"suggested_sku": "full_report_19",
+			"suggested_seed_id": "seed_01",
+			"signal_tags": [
+				"distress",
+				"linkedin-boolean"
+			],
+			"distress_quotes": [
+				"wcag"
+			],
+			"humanGate": true,
+			"noAutoSend": true
+		},
+		"5dc7d54e-bbab-47da-b9cf-cf9f3ebcff1b": {
+			"lead_id": "5dc7d54e-bbab-47da-b9cf-cf9f3ebcff1b",
+			"key": "d9467b455fe97ece353f",
+			"platform": "linkedin",
+			"thread_url": "https://www.linkedin.com/feed/update/urn:li:activity:7533524108442009600/",
+			"author_handle": "guardit-ai",
+			"title": "There is now a gap between the AI your firm is deploying and the evidence your auditors will demand. It opened in two pl",
+			"cluster_id": "seed:seed_01",
+			"intent_heat_score": 48,
+			"state": "queued",
+			"states": [
+				{
+					"state": "ingested",
+					"at": "2026-12-01T20:16:31.157Z",
+					"by": "sync-queue",
+					"note": null
+				},
+				{
+					"state": "scored",
+					"at": "2026-12-01T20:16:31.157Z",
+					"by": "sync-queue",
+					"note": null
+				},
+				{
+					"state": "queued",
+					"at": "2026-12-01T20:16:31.157Z",
+					"by": "sync-queue",
+					"note": null
+				}
+			],
+			"soft_preview_url": "https://carlosandmunoz.com/?from=hound&lid=5dc7d54e-bbab-47da-b9cf-cf9f3ebcff1b",
+			"drafted_reply_en": "",
+			"drafted_dm_en": "Happy to run a soft preview on your URL (no account) if useful — here is a tracked link when you want it.",
+			"sla_due_at": "2026-12-02T00:16:31.157Z",
+			"scout_id": "hound-linkedin-intent",
+			"suggested_sku": "full_report_19",
+			"suggested_seed_id": "seed_01",
+			"signal_tags": [
+				"linkedin-boolean"
+			],
+			"distress_quotes": [],
+			"humanGate": true,
+			"noAutoSend": true
+		},
+		"97928664-f2b1-4422-af1b-3b6450ae5a8c": {
+			"lead_id": "97928664-f2b1-4422-af1b-3b6450ae5a8c",
+			"key": "t1",
+			"platform": "reddit",
+			"thread_url": "https://reddit.com/r/x/1",
+			"author_handle": "founder_x",
+			"title": "emails going to spam",
+			"cluster_id": "seed:seed_04",
+			"intent_heat_score": 55,
+			"state": "paid",
+			"states": [
+				{
+					"state": "ingested",
+					"at": "2026-12-01T20:16:31.365Z",
+					"by": "hound",
+					"note": null
+				},
+				{
+					"state": "scored",
+					"at": "2026-12-01T20:16:31.366Z",
+					"by": "hound",
+					"note": null
+				},
+				{
+					"state": "queued",
+					"at": "2026-12-01T20:16:31.366Z",
+					"by": "hound",
+					"note": null
+				},
+				{
+					"state": "public_replied",
+					"at": "2026-12-01T20:16:31.366Z",
+					"by": "test",
+					"note": null
+				},
+				{
+					"state": "dm_invited",
+					"at": "2026-12-01T20:16:31.367Z",
+					"by": "test",
+					"note": null
+				},
+				{
+					"state": "preview_opened",
+					"at": "2026-12-01T20:16:31.367Z",
+					"by": "test",
+					"note": null
+				},
+				{
+					"state": "paid",
+					"at": "2026-12-01T20:16:31.367Z",
+					"by": "test",
+					"note": null
+				}
+			],
+			"soft_preview_url": "https://carlosandmunoz.com/?from=hound&lid=97928664-f2b1-4422-af1b-3b6450ae5a8c&url=https%3A%2F%2Facme.test",
+			"drafted_reply_en": "",
+			"drafted_dm_en": "",
+			"sla_due_at": "2026-12-02T00:16:31.365Z",
+			"scout_id": "hound-deliverability-bleed",
+			"suggested_sku": "soft_preview",
+			"suggested_seed_id": "seed_04",
+			"signal_tags": [],
+			"distress_quotes": [],
+			"humanGate": true,
+			"noAutoSend": true
+		}
+	}
+}

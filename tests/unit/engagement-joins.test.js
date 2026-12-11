@@ -66,8 +66,8 @@ test('topics match in other languages, Chinese and Japanese without spaces, and 
 	['es', 'pt', 'de', 'fr', 'it', 'ru', 'ja', 'zh', 'ar', 'hi'].forEach((l) => assert.ok(langs.has(l), l));
 	assert.deepEqual(
 		E.DISCOVERY.slice(0, 2).map((d) => d.lang),
-		['es', 'pt'],
-		'languages take turns'
+		['en', 'es'],
+		'English TOPICS anchors interleave first, then INTL langs (#4542)'
 	);
 	assert.ok(
 		E.DISCOVERY.every((d) => d.q && !/[\\?()]/.test(d.q)),

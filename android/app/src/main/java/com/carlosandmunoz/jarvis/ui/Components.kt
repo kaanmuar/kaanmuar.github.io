@@ -75,6 +75,7 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import com.carlosandmunoz.jarvis.data.bool
@@ -169,9 +170,9 @@ suspend fun androidx.compose.ui.input.pointer.PointerInputScope.detectArmHold(
 
 /** An icon, so the Briefing header keeps room for its own action in a phone-wide column. */
 @Composable
-fun FoldAllButton() {
+fun FoldAllButton(modifier: Modifier = Modifier) {
     val open = !Folds.any()
-    IconButton(onClick = { Folds.all(open) }, modifier = Modifier.size(36.dp)) {
+    IconButton(onClick = { Folds.all(open) }, modifier = modifier.size(48.dp).semantics { testTag = "briefing_fold_all" }) {
         Icon(if (open) Icons.Filled.UnfoldLess else Icons.Filled.UnfoldMore, if (open) "Collapse all" else "Expand all", tint = J.cyan, modifier = Modifier.size(20.dp))
     }
 }
@@ -455,7 +456,7 @@ private fun BoxScope.PanelEdgeSteps(
 fun Muted(text: String, modifier: Modifier = Modifier, maxLines: Int = Int.MAX_VALUE) = Text(text, color = J.muted, fontSize = 13.sp, modifier = modifier, maxLines = maxLines, overflow = TextOverflow.Ellipsis)
 
 @Composable
-fun Kpi(label: String, value: String, delta: String? = null, dir: Int = 0, alert: Boolean = false, modifier: Modifier = Modifier, labelLines: Int = 1,
+fun Kpi(label: String, value: String, modifier: Modifier = Modifier, delta: String? = null, dir: Int = 0, alert: Boolean = false, labelLines: Int = 1,
         open: Boolean = false, onClick: (() -> Unit)? = null) {
     val edge = if (alert) J.pink else J.cyan
     Column(
@@ -496,7 +497,7 @@ data class KpiData(val label: String, val value: String, val delta: String? = nu
 fun KpiPairs(items: List<KpiData>, open: String? = null, onDrill: ((String) -> Unit)? = null) {
     items.chunked(2).forEach { row ->
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            row.forEach { k -> Kpi(k.label, k.value, k.delta, k.dir, k.alert, Modifier.weight(1f), open = k.drill != null && k.drill == open, onClick = if (k.drill != null && onDrill != null) ({ onDrill(k.drill) }) else null) }
+            row.forEach { k -> Kpi(k.label, k.value, Modifier.weight(1f), k.delta, k.dir, k.alert, open = k.drill != null && k.drill == open, onClick = if (k.drill != null && onDrill != null) ({ onDrill(k.drill) }) else null) }
             if (row.size == 1) Spacer(Modifier.weight(1f))
         }
     }
@@ -607,8 +608,8 @@ internal fun ChartTitle(title: String, color: Color? = null) {
 
 /** A colour swatch per series with its name, so a chart says what each colour is. */
 @Composable
-fun Legend(items: List<Pair<String, Color>>) {
-    Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+fun Legend(items: List<Pair<String, Color>>, modifier: Modifier = Modifier) {
+    Row(modifier, horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
         items.forEach { (name, c) ->
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.size(10.dp).clip(RoundedCornerShape(3.dp)).background(c))
@@ -833,7 +834,7 @@ fun TopList(title: String, rows: List<Pair<String, Double>>, limit: Int = 8,
         rows.take(limit).forEach { (label, value) ->
             val on = onRow != null && open == label
             Column(
-                Modifier.let { m -> onRow?.let { m.clip(RoundedCornerShape(8.dp)).heightIn(min = 48.dp).clickable(onClickLabel = if (on) "Hide the list" else "List them") { it(label) } } ?: m }
+                Modifier.let { m -> onRow?.let { m.clip(RoundedCornerShape(8.dp)).heightIn(min = 48.dp).clickable(onClickLabel = if (on) "Collapse $label" else "Open $label") { it(label) } } ?: m }
                     .let { if (on) it.background(J.cyan.copy(alpha = 0.08f)).border(1.dp, J.cyan.copy(alpha = 0.6f), RoundedCornerShape(8.dp)).padding(horizontal = 6.dp) else it },
                 verticalArrangement = Arrangement.Center
             ) {
@@ -853,9 +854,9 @@ fun TopList(title: String, rows: List<Pair<String, Double>>, limit: Int = 8,
 }
 
 @Composable
-fun KeyRow(label: String, value: String, color: Color = J.text, url: String? = null) {
+fun KeyRow(label: String, value: String, color: Color = J.text, url: String? = null, modifier: Modifier = Modifier) {
     val uri = LocalUriHandler.current
-    Row(Modifier.fillMaxWidth().let { if (url != null) it.clickable { runCatching { uri.openUri(url) } } else it }, verticalAlignment = Alignment.CenterVertically) {
+    Row(modifier.fillMaxWidth().let { if (url != null) it.clickable { runCatching { uri.openUri(url) } } else it }, verticalAlignment = Alignment.CenterVertically) {
         Text(label, fontSize = 13.sp, color = if (url != null) J.cyan else J.text, modifier = Modifier.weight(1f), maxLines = 2, overflow = TextOverflow.Ellipsis)
         Spacer(Modifier.width(8.dp))
         Text(value, fontSize = 13.sp, fontFamily = Mono, color = color, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 190.dp))
@@ -863,9 +864,9 @@ fun KeyRow(label: String, value: String, color: Color = J.text, url: String? = n
 }
 
 @Composable
-fun StatusRow(level: String?, title: String, detail: String? = null, url: String? = null, onClick: (() -> Unit)? = null) {
+fun StatusRow(level: String?, title: String, detail: String? = null, url: String? = null, modifier: Modifier = Modifier, onClick: (() -> Unit)? = null) {
     val uri = LocalUriHandler.current
-    Row(Modifier.fillMaxWidth().let { if (onClick != null) it.clickable(onClick = onClick) else if (url != null) it.clickable { runCatching { uri.openUri(url) } } else it }, verticalAlignment = Alignment.Top) {
+    Row(modifier.fillMaxWidth().let { if (onClick != null) it.clickable(onClick = onClick) else if (url != null) it.clickable { runCatching { uri.openUri(url) } } else it }, verticalAlignment = Alignment.Top) {
         Box(Modifier.padding(top = 4.dp)) { Dot(J.level(level)) }
         Spacer(Modifier.width(8.dp))
         Column(Modifier.weight(1f)) {
@@ -877,11 +878,11 @@ fun StatusRow(level: String?, title: String, detail: String? = null, url: String
 
 /** Weekday × hour grid of visits. */
 @Composable
-fun Heatmap(grid: List<List<Double>>, peak: String?, title: String = "When people come", id: String) {
+fun Heatmap(grid: List<List<Double>>, peak: String?, title: String = "When people come", id: String, modifier: Modifier = Modifier) {
     if (grid.isEmpty()) return
     val max = grid.flatten().maxOrNull()?.coerceAtLeast(1.0) ?: 1.0
     val days = listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
-    Panel(title, id = id, plate = true) {
+    Panel(title, modifier = modifier, id = id, plate = true) {
         val scale = Layouts.plateScale(LocalPanelStretch.current)
         Enlarged(scale) {
             Column {
@@ -900,20 +901,29 @@ fun Heatmap(grid: List<List<Double>>, peak: String?, title: String = "When peopl
 }
 
 @Composable
-fun ActionButton(label: String, running: Boolean, onClick: () -> Unit) {
-    OutlinedButton(onClick = onClick, enabled = !running, modifier = Modifier.tilt(5f), shape = RoundedCornerShape(10.dp),
+fun ActionButton(label: String, running: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    OutlinedButton(
+        onClick = onClick,
+        enabled = !running,
+        modifier = modifier.tilt(5f).heightIn(min = 48.dp).semantics {
+            contentDescription = if (running) "$label, in progress" else label
+        },
+        shape = RoundedCornerShape(10.dp),
         border = BorderStroke(1.dp, Brush.linearGradient(listOf(J.cyan.copy(alpha = 0.8f), J.line))),
-        colors = ButtonDefaults.outlinedButtonColors(containerColor = J.cyan.copy(alpha = 0.08f), contentColor = J.text)) {
+        colors = ButtonDefaults.outlinedButtonColors(containerColor = J.cyan.copy(alpha = 0.08f), contentColor = J.text)
+    ) {
         Text(if (running) "$label…" else label, fontFamily = Mono, fontSize = 12.sp)
     }
 }
 
 @Composable
-fun Needs(x: JsonObject?) {
+fun Needs(x: JsonObject?, modifier: Modifier = Modifier) {
     val needs = (x?.get("needs") as? kotlinx.serialization.json.JsonArray)?.map { it.text() } ?: emptyList()
-    if (x?.prim("ok")?.content == "false") Text("Down: " + (x.str("error") ?: "failed"), color = J.pink, fontSize = 12.sp)
-    needs.forEach { Text("Needs: $it", color = J.amber, fontSize = 12.sp) }
+    Column(modifier) {
+        if (x?.prim("ok")?.content == "false") Text("Down: " + (x.str("error") ?: "failed"), color = J.pink, fontSize = 12.sp)
+        needs.forEach { Text("Needs: $it", color = J.amber, fontSize = 12.sp) }
+    }
 }
 
 @Composable
-fun Title(text: String) = Text(text, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
+fun Title(text: String, modifier: Modifier = Modifier) = Text(text, style = MaterialTheme.typography.titleMedium, modifier = modifier.padding(horizontal = 16.dp, vertical = 8.dp))

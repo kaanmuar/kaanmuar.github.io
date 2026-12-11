@@ -112,6 +112,20 @@ export async function route(url, { acceptLanguage = "", findReport = async () =>
   }
   if (CHANNELS[first] && !rest.length) return { status: 302, location: carryAdParams(landing(lang, { utm_campaign: CHANNELS[first], utm_medium: first }), url) };
 
+  // Hound soft-preview invite (#4599): /hound/<lid> or /hound/<lid>/<host> → ?from=hound&lid=…
+  if (first === "hound" && rest[0] && rest.length <= 2) {
+    const lid = rest[0].slice(0, 36);
+    const host = rest[1] && HOST.test(bare(rest[1])) ? bare(rest[1]) : "";
+    const extra = Object.assign({ from: "hound", lid }, host ? { url: host } : {});
+    return {
+      status: 302,
+      location: carryAdParams(
+        landing(lang, { utm_campaign: "hound", utm_medium: "social", utm_content: lid }, extra),
+        url
+      ),
+    };
+  }
+
   // A peer group's comparison (#2363): /<lang>/peers/<group id>/<the reader's token>, both lowercase hex.
   if (first === "peers" && rest.length === 2 && rest.every((p) => /^[a-f0-9]{8,40}$/.test(p))) {
     return { status: 302, location: carryAdParams(landing(lang, { utm_campaign: "outreach-peers", utm_medium: "email" }, { peers: rest[0], t: rest[1] }), url) };

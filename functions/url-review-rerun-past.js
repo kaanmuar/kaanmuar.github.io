@@ -165,7 +165,7 @@ function hostsFromReviews(rows) {
 	const byBare = new Map();
 	(rows || []).forEach((row) => {
 		if (!row || DONE.indexOf(row.status) === -1) return;
-		if (row.test === true) return;
+		if (row.test === true || row.staging === true) return;
 		const source = String(row.source || '');
 		if (NOT_A_SITE.indexOf(source) !== -1) return;
 		const bare = bareOf((row.report && row.report.host) || row.requestedUrl || '');

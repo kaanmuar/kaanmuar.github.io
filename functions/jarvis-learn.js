@@ -18,12 +18,31 @@ const GROWTH_LOCKS = [
 	{
 		id: 'auto-live',
 		topic: 'Auto Live',
-		note:
-			'4-slide carousel + LinkedIn PDF via tips-studio (#3476). If the batch cancels at ~180m on render, dispatch cards_only so cards and state.since still commit; social ≤ 12/run (#4444).',
+		note: '4-slide carousel + LinkedIn PDF via tips-studio (#3476). If the batch cancels at ~180m on render, dispatch cards_only so cards and state.since still commit; social ≤ 12/run (#4444).',
 	},
 	{ id: 'geo-llms', topic: 'GEO llms.txt', note: 'Check + fix-kit starter (#3479).' },
 	{ id: 'telegram', topic: 'Telegram', note: '@qalab_live is publish-only; drafts stay Jarvis Hub.' },
 	{ id: 'scout-learn', topic: 'Scout learn', note: 'Private Firestore; never auto-edit the arsenal (#4237).' },
+	{
+		id: 'pages-size',
+		topic: 'Pages size',
+		note: 'GitHub Pages caps the artifact at 1 GiB. Carousel/loop/story/document ride the batch GitHub Release with clips; only feed stays on Pages. Oversized ≠ stall — do not re-run Pages (#4639 / #4643). The Pages weight scout (#4740) reads assets/pages-weight.json daily: warn at 850 MB or <14 days runway, gate 980 MB; its issue names the heaviest group → move it to the Release + MEDIA_SKIP + git rm --cached.',
+	},
+	{
+		id: 'buffer-youtube',
+		topic: 'Buffer YouTube',
+		note: 'YouTube descriptions cannot contain < or >; social-calendar --sync strips them before editPost (#4639).',
+	},
+	{
+		id: 'buffer-linkedin-doc',
+		topic: 'Buffer LinkedIn documents',
+		note: 'LinkedIn document PDFs live on the batch GitHub Release ({slug}.pdf), never Pages /document/ (#4643 / #4679). Buffer media scout (#4681) HEADs scheduled docs every 6h; stranded site docs → buffer-batch.yml mode=remedia (or feed JPG via withLiveAssets). Sent LinkedIn docs need UI delete → --clear-sent-linkedin → --batch (#4246). Do not re-run Pages for missing PDFs.',
+	},
+	{
+		id: 'devvit-install',
+		topic: 'Devvit install',
+		note: 'After upload, install may race the remote build; reddit-live retries with backoff (#4639).',
+	},
 ];
 
 const GUIDES = [

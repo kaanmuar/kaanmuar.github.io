@@ -6,7 +6,9 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material3.Icon
@@ -21,6 +23,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.carlosandmunoz.jarvis.JarvisViewModel
@@ -49,20 +54,22 @@ private val AI_LINKS = listOf(
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun AiScreen(s: UiState, vm: JarvisViewModel, modifier: Modifier = Modifier) {
-    Column(modifier = modifier.fillMaxWidth()) {
+    Column(modifier.semantics { testTag = "ai_screen" }.fillMaxWidth()) {
         var q by rememberSaveable { mutableStateOf("") }
         val turn = s.chat.lastOrNull()
         Panel("Gemini consult", id = "ai-consult") {
             Muted("Ask Jarvis about the numbers. Answers use functions/gemini.js (Vertex → Studio). user-gemini-web MCP is not wired into production.")
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(vertical = 6.dp)) {
                 SHORTCUTS.forEach { (label, prompt) ->
-                    TextButton(onClick = { q = prompt }) { Text(label, fontSize = 12.sp) }
+                    TextButton(onClick = { q = prompt }, modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = "Shortcut: $label"; testTag = "ai_shortcut_${label.replace(' ', '_').lowercase()}" }) {
+                        Text(label, fontSize = 12.sp)
+                    }
                 }
             }
             OutlinedTextField(
                 q,
                 { q = it },
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().semantics { testTag = "ai_question" },
                 minLines = 4,
                 maxLines = 8,
                 placeholder = { Text("Ask Jarvis: legal clause risk, scout triage, growth locks, URL review ambiguity…") },
@@ -74,7 +81,7 @@ fun AiScreen(s: UiState, vm: JarvisViewModel, modifier: Modifier = Modifier) {
                         vm.ask(question)
                         q = ""
                     }
-                }, enabled = q.isNotBlank()) {
+                }, enabled = q.isNotBlank(), modifier = Modifier.size(48.dp).semantics { contentDescription = "Send question"; testTag = "ai_send" }) {
                     Icon(Icons.AutoMirrored.Filled.Send, "Ask")
                 }
             }

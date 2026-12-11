@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Arena v4 — 2D action proposals (#4839)</title>
+<style>
+  :root { --bg:#070b10; --ink:#e8eef2; --muted:#8aa0aa; --line:#1e2a33; --accent:#5ec8d4; --hot:#ff5a4a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 15px/1.45 "IBM Plex Sans", "Segoe UI", sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding: 28px 24px 12px; border-bottom:1px solid var(--line); }
+  header h1 { margin:0 0 6px; font-size: 1.35rem; }
+  header p { margin:0; color:var(--muted); max-width: 68rem; }
+  .note { margin: 12px 24px; padding: 10px 12px; border:1px solid var(--line); border-radius:8px; color:var(--muted); }
+  .note strong { color: var(--accent); }
+  .grid { display:grid; gap:20px; padding: 16px 24px 40px; grid-template-columns: 1fr; }
+  @media (min-width: 980px) { .grid { grid-template-columns: 1fr 1fr; } .span2 { grid-column: 1 / -1; } }
+  article { border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#0a1016; }
+  article h2 { margin:0; padding:14px 16px 4px; font-size:1.05rem; }
+  article .meta { padding:0 16px 12px; color:var(--muted); font-size:.9rem; }
+  .badge { display:inline-block; margin-right:8px; padding:2px 8px; border-radius:999px; border:1px solid var(--line); color:var(--accent); font-size:.75rem; }
+  .badge.hot { color: var(--hot); border-color: #5a2a2a; }
+  .shots { padding:0 12px 16px; }
+  .shots img { width:100%; height:auto; border-radius:8px; border:1px solid var(--line); display:block; background:#000; }
+  footer { padding: 0 24px 40px; color:var(--muted); font-size:.85rem; }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Live Arena v4 · 2D action proposals · #4839</h1>
+  <p>Direction after HF + Claude + Gemini consults: arenas that feel like high-quality 2D action games, with per-process detail cards and action points, while progress still comes only from real review log lines.</p>
+</header>
+<p class="note"><strong>Recommended if approved:</strong> shared director/rig/FX foundation → <em>Title Bout</em> → <em>Wave Breaker</em> → Lab Tries motion upgrade → <em>Gauntlet</em> last. Quiet Metro/Board mocks remain in <a href="index.html">index.html</a> as low-motion alternatives / Comic mode cousins.</p>
+<div class="grid">
+  <article class="span2">
+    <h2>1 · Title Bout <span class="badge">ship first</span></h2>
+    <p class="meta">Fighting-game boss rush. One stage on screen = max detail. Health chunks and K.O. only on FACTS. Kill feed = real log lines. Best for clips.</p>
+    <div class="shots"><img src="title-bout-action.jpg" alt="Title Bout 2D fighting arena mock"></div>
+  </article>
+  <article>
+    <h2>2 · Wave Breaker <span class="badge">mobile</span></h2>
+    <p class="meta">Vertical shmup. Ship fires only while a stage is WIP. Sub-facts destroy enemies. Native portrait for phones.</p>
+    <div class="shots"><img src="wave-breaker-action.jpg" alt="Wave Breaker mobile shmup mock"></div>
+  </article>
+  <article>
+    <h2>3 · Gauntlet <span class="badge hot">later</span></h2>
+    <p class="meta">Side-scroll beat-’em-up. Camera scrolls only on stage done. Squad lanes for parallel checks. Highest cost/risk.</p>
+    <div class="shots"><img src="gauntlet-action.jpg" alt="Gauntlet side-scroll arena mock"></div>
+  </article>
+</div>
+<footer>
+  Spec: <a href="DESIGN-ACTION.md">DESIGN-ACTION.md</a> ·
+  Claude consult (Opus) · Gemini <a href="https://gemini.google.com/app/74eba15a3bdd302d">74eba15a3bdd302d</a> ·
+  HF offline art: Apache sprite LoRAs only (NC models blocked for product)
+</footer>
+</body>
+</html>

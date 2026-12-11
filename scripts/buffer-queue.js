@@ -13,7 +13,8 @@
        dated after now that match no batch post and that the ledger does not know (not on the hub)
      BUFFER_API_KEY=... node scripts/buffer-queue.js --delete-duplicates [--dry-run]   delete the later copies of a
        batch post scheduled twice on one profile, keeping the first one created
-     BUFFER_API_KEY=... node scripts/buffer-queue.js --requeue <batch/slug,...> [--channel youtube] [--dry-run]
+     BUFFER_API_KEY=... node scripts/buffer-queue.js --requeue <batch/slug,...> [--channel youtube|linkedin|…] [--dry-run]
+       (dueAt follows calendar.csv for that channel when present, else the ledger time — pull LinkedIn to tonight)
        delete those queued posts and create them again from captions.json at the same time
      node scripts/buffer-queue.js --list-sent-documents <batch>
        list LinkedIn ledger rows that are already sent for slugs with document/{slug}.pdf (#4246);
@@ -28,7 +29,9 @@
    calendar.csv time (mode customScheduled). Paused channels are skipped.
    When captions.json (or voiced.json) names a clip language, LinkedIn, Facebook, Instagram feed and X
    get the release mp4 instead of the feed JPG (#3603 / #3589); TikTok and YouTube already did. Instagram
-   Stories stay a still. A LinkedIn document PDF still wins over video when the batch rendered one.
+   Stories stay a still. A LinkedIn document PDF still wins over video when the batch rendered one;
+   its URL is the batch Release (`CLIP_BASE/<slug>.pdf`, #4643), never Pages. If that PDF does not
+   answer 200 at queue time, the post falls back to the feed JPG so Buffer does not fail at send (#4679).
    Every post, queued or failed, goes into the ledger assets/social/buffer.json (scripts/social-ledger.js),
    and each run first asks Buffer whether the queued ones whose time has passed were sent. A post the ledger
    already has queued or sent on a profile is not queued there again.
@@ -51,6 +54,7 @@ const ledger = require('./social-ledger');
 const { createGate, withHubLink, prepareCaption, LIMITS, LINK } = require('./hub-gate');
 const faceRoute = require('./face-route');
 const socialClip = require('./social-clip');
+const socialRelease = require('./social-release');
 const { aiLabel } = require('./ai-label'); // the AI-generated label on a synthetic-voice clip (#3824)
 
 const ROOT = path.resolve(__dirname, '..');
@@ -230,6 +234,9 @@ function batchIndex(root = path.join(ROOT, 'media/social-posts')) {
 					index.set('/media/social-posts/' + batch + '/' + sub + '/' + slug + '.jpg', name)
 				);
 				index.set('/releases/download/' + batch + '/' + slug + '.mp4', name);
+				// LinkedIn document PDFs: Pages path (pre-#4643) and Release flat name (#4679 remedia).
+				index.set('/media/social-posts/' + batch + '/document/' + slug + '.pdf', name);
+				index.set('/releases/download/' + batch + '/' + slug + '.pdf', name);
 				texts(cap, name);
 			}
 		}
@@ -534,7 +541,9 @@ function sentLinkedInDocuments(book, batch, { root = ROOT, site = SITE } = {}) {
 				id: e.id,
 				at: e.at,
 				url: e.url,
-				pdfUrl: site + '/media/social-posts/' + batch + '/document/' + slug + '.pdf',
+				// Document PDFs live on the batch Release after Pages-light (#4643 / #4679).
+				pdfUrl: socialRelease.url(batch, 'document', slug),
+				feedUrl: site + '/media/social-posts/' + batch + '/feed/' + slug + '.jpg',
 			});
 		}
 	}
@@ -594,18 +603,12 @@ async function listSentDocuments(batch) {
 
 function clearSentLinkedInCli(posts, dry) {
 	const bad = posts.find((p) => !/^[\w-]+\/[\w-]+$/.test(p));
-	if (!posts.length || bad) throw new Error('--clear-sent-linkedin takes batch/slug,batch/slug' + (bad ? '; not ' + bad : ''));
+	if (!posts.length || bad)
+		throw new Error('--clear-sent-linkedin takes batch/slug,batch/slug' + (bad ? '; not ' + bad : ''));
 	const book = ledger.read(ledger.BUFFER);
 	for (const name of posts) {
 		const entry = (book.posts[name] || []).find((e) => e.channel === 'linkedin' && e.result === 'sent');
-		if (entry)
-			console.log(
-				dry ? 'would clear' : 'clear',
-				name,
-				entry.profile || '',
-				entry.id || '',
-				entry.url || ''
-			);
+		if (entry) console.log(dry ? 'would clear' : 'clear', name, entry.profile || '', entry.id || '', entry.url || '');
 	}
 	const counts = clearSentLinkedIn(book, posts);
 	for (const [name, why] of counts.skip) console.log('skip', name, '-', why);
@@ -623,14 +626,17 @@ function clearSentLinkedInCli(posts, dry) {
 	if (counts.skip.length) process.exit(1);
 }
 
-// Deletes each queued post and creates it again from its batch's captions.json at the same time (#1191). The clip
-// must answer before the old post is deleted.
+// Deletes each queued post and creates it again from its batch's captions.json (#1191). dueAt prefers calendar.csv
+// for that channel (so a pull-to-tonight on LinkedIn posts now), else the ledger time. The clip must answer before
+// the old post is deleted.
 async function requeue(posts, channel, dry) {
 	const book = ledger.read(ledger.BUFFER);
 	if (!dry) await settle(book);
 	const profiles = dry ? [] : await channels();
 	const repo = process.env.GITHUB_REPOSITORY || 'kaanmuar/kaanmuar.github.io';
 	const gate = createGate();
+	const soon = new Date(Date.now() + 20 * 60e3).toISOString();
+	const whenByBatch = {};
 	let done = 0;
 	let failed = 0;
 	for (const t of requeueTargets(book, posts, channel, Date.now())) {
@@ -658,14 +664,27 @@ async function requeue(posts, channel, dry) {
 			continue;
 		}
 		const clipBase = 'https://github.com/' + repo + '/releases/download/' + t.batch;
-		const made = inputsFor(target, t.slug, cap, SITE + '/media/social-posts/' + t.batch, clipBase, {}, t.batch).find(
-			(p) => p.slot === channel
-		);
+		const calDir = path.join(ROOT, 'media/social-posts', t.batch);
+		if (!whenByBatch[t.batch] && fs.existsSync(path.join(calDir, 'calendar.csv'))) {
+			whenByBatch[t.batch] = readCalendar(calDir);
+		}
+		const calAt = (whenByBatch[t.batch] || {})[t.slug + '|' + channel];
+		const dueAt = calAt ? (calAt > soon ? calAt : soon) : t.entry.at;
+		const made = inputsFor(
+			target,
+			t.slug,
+			cap,
+			SITE + '/media/social-posts/' + t.batch,
+			clipBase,
+			whenByBatch[t.batch] || {},
+			t.batch
+		).find((p) => p.slot === channel);
 		if (!made) {
 			fail(service + ' takes nothing from this post');
 			continue;
 		}
-		const input = Object.assign(made.input, { mode: 'customScheduled', dueAt: t.entry.at });
+		let input = Object.assign(made.input, { mode: 'customScheduled', dueAt });
+		input = await withLiveAssets(input);
 		const hub = await gate(t.batch, t.slug, cap, input.dueAt);
 		if (hub.why) {
 			fail('Hub first: ' + hub.why);
@@ -889,6 +908,39 @@ async function waitFor(url, minutes) {
 	return false;
 }
 
+// Before createPost: a LinkedIn document whose Release PDF 404s becomes the feed JPG (#4679).
+async function withLiveAssets(input, { fetchImpl = fetch, log = console.log } = {}) {
+	const assets = input.assets || [];
+	if (!assets.length) return input;
+	const next = [];
+	let changed = false;
+	for (const asset of assets) {
+		if (!asset || !asset.document || !asset.document.url) {
+			next.push(asset);
+			continue;
+		}
+		const live = await fetchImpl(asset.document.url, { method: 'HEAD' }).catch(() => null);
+		if (live && live.ok) {
+			next.push(asset);
+			continue;
+		}
+		const feed = asset.document.thumbnailUrl;
+		if (!feed) {
+			next.push(asset);
+			continue;
+		}
+		changed = true;
+		log('::warning::document unreachable, using feed image: ' + asset.document.url);
+		next.push({
+			image: {
+				url: feed,
+				metadata: { altText: (asset.document && asset.document.title) || '' },
+			},
+		});
+	}
+	return changed ? Object.assign({}, input, { assets: next }) : input;
+}
+
 // calendar.csv times are Bogotá wall-clock (UTC-5, no daylight saving).
 function readCalendar(dir) {
 	const when = {};
@@ -988,16 +1040,22 @@ function inputsFor(channel, slug, cap, base, clipBase, when, batch) {
 			),
 		};
 	};
-	// A LinkedIn document (PDF carousel) once the batch renders one; the feed card is its thumbnail.
-	const document = () =>
-		batch &&
-		fs.existsSync(path.join(ROOT, 'media/social-posts', batch, 'document', slug + '.pdf')) && {
+	// A LinkedIn document (PDF carousel) once the batch renders one; PDF lives on the batch Release (#4643).
+	// Never point Buffer at Pages `/document/` — those files left git after Pages-light (#4679).
+	const document = () => {
+		const pdf = path.join(ROOT, 'media/social-posts', batch || '', 'document', slug + '.pdf');
+		if (!batch || !fs.existsSync(pdf)) return null;
+		const pdfUrl = clipBase
+			? String(clipBase).replace(/\/$/, '') + '/' + slug + '.pdf'
+			: socialRelease.url(batch, 'document', slug);
+		return {
 			document: {
-				url: base + '/document/' + slug + '.pdf',
+				url: pdfUrl,
 				title: String(cap.documentTitle || own('title')).slice(0, 58),
 				thumbnailUrl: base + '/feed/' + slug + '.jpg',
 			},
 		};
+	};
 	// Compare channel-split (#3497): LI/IG reveal posts quiz+reveal feed cards as one carousel.
 	const pair = channelSplit.usesPairCarousel('linkedin', slug, captions)
 		? channelSplit.pairSlides(base, slug, captions)
@@ -1035,10 +1093,35 @@ function inputsFor(channel, slug, cap, base, clipBase, when, batch) {
 			const feedAssets = igPair ? igPair.map((s) => image('feed', s.slug)) : [feed];
 			const igType = igPair ? 'post' : feed.video ? 'reel' : 'post';
 			return [
-				post('instagram', p.text, feedAssets, serviceMeta('instagram', Object.assign({ type: igType, shouldShareToFeed: true }, p.firstComment ? { firstComment: p.firstComment } : {}), !!(feed && feed.video))),
-				post('instagram-story', own('title'), [image('story')], {
-					instagram: { type: 'story', shouldShareToFeed: false },
-				}),
+				post(
+					'instagram',
+					p.text,
+					feedAssets,
+					serviceMeta(
+						'instagram',
+						Object.assign(
+							{ type: igType, shouldShareToFeed: true },
+							p.firstComment ? { firstComment: p.firstComment } : {}
+						),
+						!!(feed && feed.video)
+					)
+				),
+				// Story JPGs on the batch Release (#4643); feed is the fallback when CLIP_BASE is unset.
+				post(
+					'instagram-story',
+					own('title'),
+					[
+						clipBase && fs.existsSync(path.join(ROOT, 'media/social-posts', batch || '', 'story', slug + '.jpg'))
+							? {
+									image: {
+										url: String(clipBase).replace(/\/$/, '') + '/story-' + slug + '.jpg',
+										metadata: { altText: cap.alt || '' },
+									},
+								}
+							: image('feed'),
+					],
+					{ instagram: { type: 'story', shouldShareToFeed: false } }
+				),
 			];
 		}
 		case 'twitter': {
@@ -1050,12 +1133,22 @@ function inputsFor(channel, slug, cap, base, clipBase, when, batch) {
 		}
 		case 'tiktok':
 			return clipBase ? [post('tiktok', linked(cap.tiktok), [video()], serviceMeta('tiktok', null, true))] : [];
-		case 'youtube':
+		case 'youtube': {
+			// YouTube rejects < and > in the description (#4639); tip captions often name HTML tags.
+			const ytText = linked(cap.youtube)
+				.replace(/<\/?([a-zA-Z][^>\s]*)[^>]*>/g, '$1')
+				.replace(/[<>]/g, '');
 			return clipBase
 				? [
-						post('youtube', linked(cap.youtube), [video()], serviceMeta('youtube', { title: cap.youtubeTitle, categoryId: YOUTUBE_CATEGORY[cap.kind] || '28' }, true)),
+						post(
+							'youtube',
+							ytText,
+							[video()],
+							serviceMeta('youtube', { title: cap.youtubeTitle, categoryId: YOUTUBE_CATEGORY[cap.kind] || '28' }, true)
+						),
 					]
 				: [];
+		}
 		default:
 			return [];
 	}
@@ -1178,7 +1271,9 @@ async function main() {
 	let spent = null;
 	posts: for (const slug of slugs) {
 		for (const channel of list) {
-			for (const { slot, input } of inputsFor(channel, slug, captions[slug], base, clipBase, when, batch)) {
+			for (const made of inputsFor(channel, slug, captions[slug], base, clipBase, when, batch)) {
+				const slot = made.slot;
+				let input = made.input;
 				if (faceRoute.postFace(batch, slug, captions[slug], slot, facesOn(all, channel.service)) !== channel.face)
 					continue;
 				const profile = channel.service + (channel.name ? ' (' + channel.name + ')' : '');
@@ -1187,6 +1282,7 @@ async function main() {
 					already += 1;
 					continue;
 				}
+				if (!opts['dry-run']) input = await withLiveAssets(input);
 				const hub = await gate(batch, slug, captions[slug], input.dueAt || new Date().toISOString());
 				// An X post with an AI label and no thread carries twitter metadata without a thread (#3840).
 				const thread =
@@ -1289,4 +1385,7 @@ module.exports = {
 	hasDocumentPdf,
 	sentLinkedInDocuments,
 	clearSentLinkedIn,
+	withLiveAssets,
+	bufferPosts,
+	takenBy,
 };

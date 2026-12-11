@@ -16,9 +16,9 @@ if [ "$MODE" = cards ]; then
 	# Drop the social batch file from the index when it was removed (empty social day).
 	git add -u -- data/live-reports-social-batch.json scripts/auto-live-reports.state.json 2>/dev/null || true
 elif [ "$MODE" = social ]; then
+	# Feed + captions stay on the site; clip/document/carousel/loop/story go on the batch Release (#4643).
 	if [ -d "media/social-posts/$BATCH" ]; then
 		git add "media/social-posts/$BATCH"
-		git add -f "media/social-posts/$BATCH/story" 2>/dev/null || true
 	fi
 	git add scripts/auto-live-reports.state.json data/live-reports-social-batch.json 2>/dev/null || true
 	git add -u -- scripts/auto-live-reports.state.json data/live-reports-social-batch.json 2>/dev/null || true

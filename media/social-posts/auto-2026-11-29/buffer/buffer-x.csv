@@ -1,0 +1,65 @@
+Text,Image URL,Tags,Posting Time
+"dentology.com.mx: 69. The gap: text contrast.
+
+Keep body text at a 4.5:1 contrast ratio or more against its background.
+
+carlosandmunoz.com/qa-review?live=u-dentology-com-mx&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-dentology-com-mx
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-11-29/feed/01-u-dentology-com-mx.jpg","","2026-11-30 08:35"
+"dentosmilecl.com: 47. The gap: broken links.
+
+Check your own links after each release, and fix or redirect every one that answers…
+
+carlosandmunoz.com/qa-review?live=u-dentosmilecl-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-dentosmilecl-com","https://carlosandmunoz.com/media/social-posts/auto-2026-11-29/feed/02-u-dentosmilecl-com.jpg","","2026-12-01 13:25"
+"dentylis.fr: 57. The gap: HSTS.
+
+Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
+
+carlosandmunoz.com/qa-review?live=u-dentylis-fr&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-dentylis-fr","https://carlosandmunoz.com/media/social-posts/auto-2026-11-29/feed/03-u-dentylis-fr.jpg","","2026-12-02 11:35"
+"dentymed.fr: 47. The gap: form labels.
+
+Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap…
+
+carlosandmunoz.com/qa-review?live=u-dentymed-fr&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-dentymed-fr","https://carlosandmunoz.com/media/social-posts/auto-2026-11-29/feed/04-u-dentymed-fr.jpg","","2026-12-03 09:50"
+"derco.cl: 53. The gap: framing.
+
+Send frame-ancestors 'self' in the CSP, or X-Frame-Options: SAMEORIGIN, so other sites cannot frame your pages.
+
+carlosandmunoz.com/qa-review?live=u-derco-cl&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-derco-cl","https://carlosandmunoz.com/media/social-posts/auto-2026-11-29/feed/05-u-derco-cl.jpg","","2026-12-04 16:55"
+"derheizmann.at: 73. The gap: link names.
+
+Give every link text that says where it goes. An icon alone needs an aria-label.
+
+carlosandmunoz.com/qa-review?live=u-derheizmann-at&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-derheizmann-at
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-11-29/feed/06-u-derheizmann-at.jpg","","2026-12-05 16:05"
+"deriv.com: 83. The gap: text contrast.
+
+Keep body text at a 4.5:1 contrast ratio or more against its background.
+
+https://carlosandmunoz.com/qa-review.html?live=u-deriv-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-deriv-com
+#Accessibility #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-11-29/feed/07-u-deriv-com.jpg","","2026-12-06 15:30"
+"destapamosmahecha.com: 71. The gap: HSTS.
+
+Send Strict-Transport-Security with a max-age of at least a year, so browsers…
+
+carlosandmunoz.com/qa-review?live=u-destapamosmahecha-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-destapamosmahecha-com","https://carlosandmunoz.com/media/social-posts/auto-2026-11-29/feed/08-u-destapamosmahecha-com.jpg","","2026-12-07 11:15"
+"destapedecanerias.com: 46. The gap: button names.
+
+Give every button text or an aria-label, so a screen reader can…
+
+carlosandmunoz.com/qa-review?live=u-destapedecanerias-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-destapedecanerias-com","https://carlosandmunoz.com/media/social-posts/auto-2026-11-29/feed/09-u-destapedecanerias-com.jpg","","2026-12-08 14:10"
+"Scored 59 of 100. The gap: form labels.
+
+Give every input a visible label tied to it with for and id…
+
+carlosandmunoz.com/qa-review?live=u-destapedecaneriasenquito-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-destapedecaneriasenquito-com","https://carlosandmunoz.com/media/social-posts/auto-2026-11-29/feed/10-u-destapedecaneriasenquito-com.jpg","","2026-12-09 14:25"
+"destapesdecanerias.com: 50. The gap: HSTS.
+
+Send Strict-Transport-Security with a max-age of at least a year, so…
+
+carlosandmunoz.com/qa-review?live=u-destapesdecanerias-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-destapesdecanerias-com","https://carlosandmunoz.com/media/social-posts/auto-2026-11-29/feed/11-u-destapesdecanerias-com.jpg","","2026-12-10 16:10"
+"destinochile.cl: 55. The gap: tap targets.
+
+Make every link and button at least 24 by 24 px, with space between them.
+
+carlosandmunoz.com/qa-review?live=u-destinochile-cl&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-destinochile-cl
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-11-29/feed/12-u-destinochile-cl.jpg","","2026-12-11 13:00"

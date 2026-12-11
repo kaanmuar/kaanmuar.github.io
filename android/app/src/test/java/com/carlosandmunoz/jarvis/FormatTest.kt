@@ -11,22 +11,35 @@ import com.carlosandmunoz.jarvis.data.pct
 import com.carlosandmunoz.jarvis.data.text
 import com.carlosandmunoz.jarvis.ui.delta
 import com.carlosandmunoz.jarvis.ui.dirOf
+import com.carlosandmunoz.jarvis.data.agoAt
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Before
 import org.junit.Test
 import java.util.Locale
 
 class FormatTest {
-    @Before fun locale() = Locale.setDefault(Locale.US)
+    @Test fun numbersStayEnUsEvenOnSpanishJvm() {
+        val prev = Locale.getDefault()
+        Locale.setDefault(Locale("es", "ES"))
+        try {
+            assertEquals("1,234", fmt(1234.0))
+            assertEquals("12.5", fmt(12.5))
+            assertEquals("—", fmt(null))
+            assertEquals("1.5 KB", bytes(1536.0))
+            assertEquals("0.4%", pct(0.42))
+            assertEquals("1.0%", pct(1.0))
+            assertEquals("42.0%", pct(42.0))
+        } finally {
+            Locale.setDefault(prev)
+        }
+    }
 
-    @Test fun numbers() {
-        assertEquals("1,234", fmt(1234.0))
-        assertEquals("12.5", fmt(12.5))
-        assertEquals("—", fmt(null))
-        assertEquals("1.5 KB", bytes(1536.0))
-        assertEquals("42.0%", pct(0.42))
-        assertEquals("42.0%", pct(42.0))
+    @Test fun relativeTimesStayEnglish() {
+        val now = 1_700_000_000_000L
+        assertEquals("just now", agoAt(now, now))
+        assertEquals("5 min ago", agoAt(now - 5 * 60_000L, now))
+        assertEquals("2 h ago", agoAt(now - 2 * 3_600_000L, now))
+        assertEquals("in 35 min", agoAt(now + 35 * 60_000L, now))
     }
 
     @Test fun deltasMatchThePage() {

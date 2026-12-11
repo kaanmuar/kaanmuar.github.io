@@ -87,6 +87,7 @@ test('the workflow commits only scout-drafts.json and never posts', () => {
 	assert.ok(flow.includes(`cron: '${row.cron}'`));
 	assert.match(flow, /scout-trending-drafts\.js/);
 	assert.match(flow, /git add assets\/social\/scout-drafts\.json/);
+	assert.match(flow, /FIREBASE_SERVICE_ACCOUNT/, 'wires scout-learn Firestore sync (#4714)');
 	assert.doesNotMatch(
 		flow,
 		/open-social\.yml|buffer-batch\.yml|facebook-page\.yml|social-inbox\.yml|engagement-act|replyNow|trendSafe\s*:/

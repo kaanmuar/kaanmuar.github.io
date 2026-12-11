@@ -103,13 +103,17 @@ test('a new daily batch puts its top review in the next free lane 1 slot and its
 		result.moves.map((m) => m.post.id + ' ' + m.day + ' ' + m.lane),
 		[
 			'auto-2026-11-01/01-u-top-com 2026-11-02 1',
-			'auto-2026-11-01/02-u-second-com 2026-11-02 4',
-			'auto-2026-11-01/03-u-third-com 2026-11-03 3',
-		]
+			'auto-2026-11-01/02-u-second-com 2026-11-01 3',
+			'auto-2026-11-01/03-u-third-com 2026-11-01 4',
+			'runs-100/01-wikipedia 2026-11-02 3',
+			'runs-100/02-bbc 2026-11-02 4',
+			'runs-100/03-mit 2026-11-03 3',
+		],
+		"today's reviews take the near borrowed lanes; older backlog is re-slotted after (#4619)"
 	);
 	assert.deepEqual(result.held, []);
 	assert.deepEqual(
-		result.moves.map((m) => m.hub),
+		result.moves.filter((m) => m.post.batch === 'auto-2026-11-01').map((m) => m.hub),
 		['2026-11-01', '2026-11-01', '2026-11-01'],
 		'on the hub from the batch day'
 	);
@@ -118,6 +122,39 @@ test('a new daily batch puts its top review in the next free lane 1 slot and its
 	assert.deepEqual(
 		moved.find((r) => r.channel === 'instagram'),
 		{ date: '2026-11-02', time: '09:00', channel: 'instagram', asset: 'feed/x.jpg' }
+	);
+});
+
+test('a daily auto batch still lands near-term when months of older borrowed reviews already fill the calendar (#4619)', () => {
+	const at = (day, lane) => rows(day, cal.slotTime(day, 'linkedin', lane));
+	const addDays = (day, n) => {
+		const d = new Date(day + 'T12:00:00Z');
+		d.setUTCDate(d.getUTCDate() + n);
+		return d.toISOString().slice(0, 10);
+	};
+	// 40 older reviews packing lanes 3/4 across 20 days from --from.
+	const backlog = [];
+	for (let i = 0; i < 40; i += 1) {
+		const day = addDays('2026-12-01', Math.floor(i / 2));
+		const lane = i % 2 === 0 ? 3 : 4;
+		backlog.push(post('runs-100/' + String(i + 1).padStart(2, '0') + '-old', { rows: at(day, lane) }));
+	}
+	const posts = backlog.concat([
+		post('auto-2026-12-01/01-u-top-com', { rows: rows('2026-12-01') }),
+		post('auto-2026-12-01/02-u-second-com', { rows: rows('2026-12-01') }),
+		post('auto-2026-12-01/03-u-third-com', { rows: rows('2026-12-01') }),
+	]);
+	const result = cal.plan(posts, { from: '2026-12-01', batch: 'auto-2026-12-01' });
+	const ours = result.moves.filter((m) => m.post.batch === 'auto-2026-12-01');
+	assert.equal(ours.length, 3);
+	assert.ok(
+		ours.every((m) => m.day <= '2026-12-14'),
+		"today's batch stays within two weeks, got " + ours.map((m) => m.day).join(',')
+	);
+	assert.equal(ours[0].lane, 1);
+	assert.ok(
+		ours.slice(1).every((m) => m.lane === 3 || m.lane === 4),
+		'other reviews use borrowed lanes'
 	);
 });
 
@@ -316,6 +353,12 @@ const youtubePost = {
 		isAiGenerated: false,
 	},
 };
+
+test('YouTube editPost text drops < and > so Buffer accepts tip captions (#4639)', () => {
+	assert.equal(cal.youtubeSafeText('Use <ul> and <ol> tags.'), 'Use ul and ol tags.');
+	const angled = Object.assign({}, youtubePost, { text: 'Jeder Link. <ul> und <ol> helfen.' });
+	assert.equal(cal.editInput(angled, '2027-01-01T22:10:00.000Z').text, 'Jeder Link. ul und ol helfen.');
+});
 
 test('a Buffer edit sends the whole post back as Buffer holds it, with the new time', () => {
 	assert.deepEqual(cal.editInput(youtubePost, '2027-01-01T22:10:00.000Z'), {

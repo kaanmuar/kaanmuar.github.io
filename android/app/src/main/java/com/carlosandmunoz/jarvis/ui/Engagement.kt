@@ -3,11 +3,15 @@ package com.carlosandmunoz.jarvis.ui
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -20,6 +24,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
@@ -122,6 +129,18 @@ object Engagement {
     val ONLY = listOf("all" to "All", "report" to "Report replies", "field" to "Other replies")
     fun keep(post: JsonObject, only: String): Boolean = only == "all" || (only == "report") == isReport(post)
 
+    /** Field replies Approve All can send (#4579); trend drafts stay out (Save never posts). */
+    fun approvable(post: JsonObject): Boolean = !isScout(post)
+
+    /** Networks with at least one approvable waiting reply, for the Approve All menu. */
+    fun approveAllNets(waiting: List<JsonObject>, names: Map<String, String>): List<Pair<String, String>> {
+        val counts = waiting.filter(::approvable).groupingBy { it.str("network").orEmpty() }.eachCount().filterKeys { it.isNotEmpty() }
+        return counts.keys.sortedBy { names[it] ?: it }.map { net ->
+            val label = names[net] ?: net.replaceFirstChar { ch -> ch.titlecase() }
+            net to "$label · ${counts[net]}"
+        }
+    }
+
     /** "Invites to the UPB report (upb.edu.co) · scores 84 · found by domain · card", or null for other replies. */
     fun reportLine(post: JsonObject): String? {
         val r = post.obj("report")
@@ -160,7 +179,10 @@ private fun OnlyFilter(only: String, list: List<JsonObject>, pick: (String) -> U
     Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
         Engagement.ONLY.forEach { (k, label) ->
             val n = list.count { Engagement.keep(it, k) }
-            TextButton({ pick(k) }) { Text(if (k == only) "[$label · $n]" else "$label · $n", color = if (k == only) J.cyan else J.muted, fontSize = 12.sp) }
+            TextButton({ pick(k) }, modifier = Modifier.heightIn(min = 48.dp).semantics {
+                contentDescription = if (k == only) "$label filter, $n waiting, selected" else "$label filter, $n waiting"
+                testTag = "engagement_filter_$k"
+            }) { Text(if (k == only) "[$label · $n]" else "$label · $n", color = if (k == only) J.cyan else J.muted, fontSize = 12.sp) }
         }
     }
 }
@@ -201,14 +223,41 @@ fun EngagementScreen(s: UiState, vm: JarvisViewModel) {
         ))
     }
 
+    g.obj("pulse")?.let { pulse ->
+        val level = pulse.str("level") ?: "green"
+        Panel("System pulse · " + (pulse.str("label") ?: level), id = "engagement-pulse") {
+            StatusRow(
+                when (level) { "green" -> "good"; "red" -> "alert"; else -> "warn" },
+                pulse.str("mode") ?: if (live) "live" else if (paused) "paused" else "dry",
+                pulse.get("signedOut").strings().takeIf { it.isNotEmpty() }?.let { "Signed out: " + it.joinToString(", ") }
+                    ?: (pulse.str("label") ?: level)
+            )
+            pulse.objs("kpis").forEach { k ->
+                val kl = k.str("level") ?: "green"
+                StatusRow(
+                    when (kl) { "green" -> "good"; "red" -> "alert"; else -> "warn" },
+                    k.str("label").orEmpty(),
+                    listOfNotNull(k.str("value"), k.str("detail")).joinToString(" · ")
+                )
+            }
+            pulse.get("needs").strings().takeIf { it.isNotEmpty() }?.let { Muted(it.joinToString(" · ")) }
+            Muted("Dry run logs likes/reposts/follows; approved replies still post. Go live on API nets first (#4561).")
+        }
+    }
+
     Panel("Replies waiting for you" + if (waiting.isNotEmpty()) " · ${waiting.size}" else "", id = "engagement-waiting") {
         if (waiting.isEmpty()) { Muted(if (paused) "Paused: no replies are drafted." else "No reply is waiting. Drafts arrive here and as a push when the scout finds a post worth answering."); return@Panel }
         OnlyFilter(only, waiting) { only = it }
         val kept = waiting.filter { Engagement.keep(it, only) }
+        val fieldWaiting = waiting.filter(Engagement::approvable)
+        if (fieldWaiting.isNotEmpty()) ApproveAllMenu(fieldWaiting, names, s, vm, ::ask)
         if (kept.isEmpty()) Muted("None of the waiting replies is of this kind.")
         (if (all) kept else kept.take(Engagement.SHOWN)).forEach { p -> Draft(p, names, s, vm, ::ask) }
-        if (kept.size > Engagement.SHOWN) TextButton({ all = !all }) { Text(if (all) "Show fewer" else "Show all ${kept.size}", color = J.cyan, fontSize = 13.sp) }
-        Muted("Approve sends a field reply (never a clipboard paste). Trend drafts use Save (no post): the decision is stored and nothing goes to any network (#3814). An approved field reply posts at once on Bluesky, Mastodon and YouTube; on X, LinkedIn, Meta and TikTok it waits for the Mac's browser agent. A profile message with no fresh post goes under their latest post of the last year (#3461).")
+        if (kept.size > Engagement.SHOWN) TextButton({ all = !all }, modifier = Modifier.heightIn(min = 48.dp).semantics {
+            contentDescription = if (all) "Show fewer waiting replies" else "Show all ${kept.size} waiting replies"
+            testTag = if (all) "engagement_show_fewer" else "engagement_show_all"
+        }) { Text(if (all) "Show fewer" else "Show all ${kept.size}", color = J.cyan, fontSize = 13.sp) }
+        Muted("Approve sends a field reply (never a clipboard paste). Approve All approves every waiting field reply on a network (or all networks) at once (#4579). Trend drafts use Save (no post): the decision is stored and nothing goes to any network (#3814). An approved field reply posts at once on Bluesky, Mastodon and YouTube; on X, LinkedIn, Meta and TikTok it waits for the Mac's browser agent. A profile message with no fresh post goes under their latest post of the last year (#3461).")
     }
 
     g.obj("metaScout")?.let { meta ->
@@ -396,6 +445,54 @@ fun EngagementScreen(s: UiState, vm: JarvisViewModel) {
 }
 
 @Composable
+private fun ApproveAllMenu(
+    fieldWaiting: List<JsonObject>,
+    names: Map<String, String>,
+    s: UiState,
+    vm: JarvisViewModel,
+    ask: (String, () -> Unit) -> Unit,
+) {
+    var open by remember { mutableStateOf(false) }
+    val nets = Engagement.approveAllNets(fieldWaiting, names)
+    val busy = "eg:approve-all" in s.running
+    fun run(network: String, label: String, count: Int) {
+        open = false
+        ask("approve all $count waiting field ${if (count == 1) "reply" else "replies"} on $label") {
+            vm.market(
+                "eg:approve-all",
+                "engagement-decide-all",
+                mapOf("network" to json(network)),
+            ) { out -> out.str("message") ?: "Approved." }
+        }
+    }
+    Box {
+        TextButton(
+            { open = true },
+            enabled = !busy,
+            modifier = Modifier.semantics {
+                contentDescription = "Approve All waiting field replies"
+                testTag = "engagement_approve_all"
+            },
+        ) { Text(if (busy) "Approving…" else "Approve All ▾", color = J.cyan, fontSize = 13.sp, fontWeight = FontWeight.Medium) }
+        DropdownMenu(open, { open = false }) {
+            DropdownMenuItem(
+                { Text("All · ${fieldWaiting.size}") },
+                { run("all", "every network", fieldWaiting.size) },
+                modifier = Modifier.semantics { testTag = "engagement_approve_all_all" },
+            )
+            nets.forEach { (net, label) ->
+                val n = fieldWaiting.count { it.str("network") == net }
+                DropdownMenuItem(
+                    { Text(label) },
+                    { run(net, names[net] ?: net, n) },
+                    modifier = Modifier.semantics { testTag = "engagement_approve_all_$net" },
+                )
+            }
+        }
+    }
+}
+
+@Composable
 private fun Draft(p: JsonObject, names: Map<String, String>, s: UiState, vm: JarvisViewModel, ask: (String, () -> Unit) -> Unit) {
     val key = p.str("key").orEmpty()
     val reply = p.obj("actions").obj("reply")
@@ -503,7 +600,7 @@ private fun Accounts(g: JsonObject, s: UiState, vm: JarvisViewModel, ask: (Strin
                 Text("Disconnect", color = J.muted, fontSize = 13.sp)
             }
         }
-        Muted("X, LinkedIn, Facebook, Instagram, Threads and TikTok act through the Mac's browser agent (#1991). Mastodon is marked as a bot when it connects. Reddit answers under our r/QALabLiveReports posts through the Reddit app, synced every hour (#2614). In the field, Telegram and Reddit act as your own accounts through the same agent.")
+        Muted("X, LinkedIn, Facebook, Instagram, Threads and TikTok act through the Mac's browser agent (#1991). Sessions use a storageState vault (#4523): session-status offline, restore-sessions, or harvest --cdp from a headed Chrome — not Cookies SQLite; 429 holds ~12h. Mastodon is marked as a bot when it connects. Reddit answers under our r/QALabLiveReports posts through the Reddit app, synced every hour (#2614). In the field, Telegram and Reddit act as your own accounts through the same agent.")
     }
 }
 

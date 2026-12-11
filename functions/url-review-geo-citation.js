@@ -87,9 +87,10 @@ function citesBrand(items, brandHost) {
 	return listOf(items).some((item) => item.key === brand);
 }
 
+// Share counts distinct source sites, not chunks: several grounded URLs from one site are one voice.
 function scoreShareOfVoice(items, brandHost) {
 	const brand = brandKey(brandHost);
-	const rows = listOf(items);
+	const rows = [...keyed(items).values()];
 	const total = rows.length;
 	if (!total || !brand) return { brandCount: 0, total, share: 0, cited: false };
 	const brandCount = rows.filter((item) => item.key === brand).length;
@@ -156,7 +157,7 @@ function findings(input, add) {
 	const brandHost = (input && input.brandHost) || (input && input.host);
 	const citations = (input && input.citations) || [];
 	if (!brandHost || (input && input.skip)) return null;
-	const rows = listOf(citations);
+	const rows = [...keyed(citations).values()];
 	if (!rows.length) return null;
 	const voice = scoreShareOfVoice(rows, brandHost);
 	const topic = String((input && input.topic) || brandKey(brandHost)).replace(/\s+/g, ' ').trim();

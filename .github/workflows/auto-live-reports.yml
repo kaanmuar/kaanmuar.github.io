@@ -135,7 +135,7 @@ jobs:
         with:
           ssh-key: ${{ secrets.LIVE_REPORTS_DEPLOY_KEY }}
       - name: Set up Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22'
 
@@ -248,7 +248,7 @@ jobs:
           ssh-key: ${{ secrets.LIVE_REPORTS_DEPLOY_KEY }}
           ref: main
       - name: Set up Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22'
 
@@ -311,7 +311,8 @@ jobs:
             || { echo "::warning::Google's translator refused; $BATCH keeps the languages the phrasebooks cover."; node scripts/social-hub/translate-captions.js "$BATCH"; }
 
       - name: Slot the day's reviews in the social calendar
-        run: node scripts/social-calendar.js --write --batch "${{ steps.batch.outputs.batch }}"
+        # --move-queued: today's auto batch (and reviews it displaces) follow the near-term calendar on the next buffer-batch --sync (#4619).
+        run: node scripts/social-calendar.js --write --move-queued --batch "${{ steps.batch.outputs.batch }}"
 
       - name: Install the critical CSS builder
         run: |
@@ -327,12 +328,26 @@ jobs:
           chmod +x scripts/commit-live-reports.sh
           scripts/commit-live-reports.sh social "${{ steps.batch.outputs.batch }}" "0" "${{ steps.batch.outputs.social }}"
 
-      - name: Release the clips
+      - name: Release clips and other Buffer media
         if: steps.commit.outputs.pushed == '1'
         run: |
           BATCH="${{ steps.batch.outputs.batch }}"
-          gh release create "$BATCH" media/social-posts/$BATCH/clip/*.mp4 --target main --latest=false \
-            --title "Requested reviews $BATCH" --notes "TikTok and YouTube clips for the $BATCH Live Reports. Posted through Buffer."
+          # Stage under flat basenames — gh release create uses basename as the asset name, so
+          # clip/<slug>.mp4 and loop/<slug>.mp4 would collide without this (#4728 / #4643).
+          STAGE=$(mktemp -d)
+          mapfile -t assets < <(node scripts/social-release.js stage "$BATCH" "$STAGE")
+          if [ "${#assets[@]}" -eq 0 ]; then
+            echo "No release assets for $BATCH."; exit 0
+          fi
+          NOTES="Clips, LinkedIn PDFs, carousel stills, loops and stories for $BATCH. Buffer and open-social fetch these; Pages stays light (#4643)."
+          if gh release view "$BATCH" >/dev/null 2>&1; then
+            # Re-runs after a partial upload: replace existing assets instead of create (#4728).
+            gh release upload "$BATCH" "${assets[@]}" --clobber
+          else
+            gh release create "$BATCH" "${assets[@]}" --target main --latest=false \
+              --title "Requested reviews $BATCH" \
+              --notes "$NOTES"
+          fi
 
       - name: Wait for a hub rebuild or Pages deploy on main
         if: steps.commit.outputs.pushed == '1'

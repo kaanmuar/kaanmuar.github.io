@@ -18,7 +18,7 @@ import * as GeoCost from './admin-jarvis-geo-cost.js?v=3283';
 import * as JarvisAi from './admin-jarvis-ai.js?v=4242';
 import * as Legal from './admin-jarvis-legal.js?v=4242';
 import * as Learn from './admin-jarvis-learn.js?v=4242';
-import * as Scouts from './admin-jarvis-scouts.js?v=4242';
+import * as Scouts from './admin-jarvis-scouts.js?v=4740';
 
 const ENDPOINT = 'https://us-central1-carlosm-interactive-cv.cloudfunctions.net/jarvis';
 const DESK = 'https://us-central1-carlosm-interactive-cv.cloudfunctions.net/reviewUrl/desk';
@@ -854,6 +854,7 @@ export function mountJarvis({
           <button type="button" class="jv-btn" data-act="speak" title="Read the briefing aloud">🔊</button>
           <button type="button" class="jv-btn" data-act="listen" title="Talk to Jarvis" aria-pressed="false">🎙</button>
           <button type="button" class="jv-btn jv-k" data-act="palette" title="Command bar (⌘K / Ctrl+K)">⌘K</button>
+          <button type="button" class="jv-btn" data-act="report-issue" title="Report an issue">⚑</button>
           <button type="button" class="jv-btn" data-act="settings" title="Goals, thresholds and email (G)">⚙</button>
           <div class="jv-menu"><button type="button" class="jv-btn" data-menu="share">Share ▾</button><div class="jv-menu-list" data-list="share" hidden>
             <button type="button" data-act="copy-link">Copy a link to this view</button><button type="button" data-act="web-share">Share…</button>
@@ -2886,6 +2887,26 @@ export function mountJarvis({
                 <p class="jv-note">${x ? `${x.share}% of the ${esc(CY_RANGES.find((r) => r[0] === range)[1].toLowerCase())} window.` : 'No events cited here in this window.'} ${dir.length ? `${plural(dir.length, 'report of ours has', 'reports of ours have')} a threat finding on a site hosted here.` : ''} ${reg.length ? `${plural(reg.length, 'customer report is', 'customer reports are')} on a site here (context).` : ''}</p>
                 ${dir.length ? `<ul class="jv-facts">${dir.map((d) => `<li><b>${esc(d.host)}</b> · ${esc(d.email || (d.known ? 'our sweep' : 'customer unknown'))} · ${roChip(CY_LEVEL[d.level], d.level)} ${esc((d.findings[0] || {}).kind || '')}</li>`).join('')}</ul>` : ''}</div>`;
 		}
+		const windowBars = bars(
+			CY_RANGES.map(([k, label]) => ({ label, value: (mp.ranges[k] || {}).total || 0 })),
+			{
+				title: 'Cited events by window',
+				yLabel: 'Cited events',
+				unit: 'events',
+				legend: 'GDELT citations',
+				color: '#FF4D8D',
+			}
+		);
+		const countryBars = bars(
+			cur.countries.slice(0, 8).map((x) => ({ label: `${names[x.cc] || x.cc} ${x.cc}`, value: x.count })),
+			{
+				title: 'Top cited countries',
+				yLabel: 'Cited events',
+				unit: 'events',
+				legend: CY_RANGES.find((r) => r[0] === range)[1],
+				color: '#FF4D8D',
+			}
+		);
 		const body = `${stats([
 			{ label: `Cited events · ${CY_RANGES.find((r) => r[0] === range)[1]}`, value: cur.total },
 			{ label: 'Countries cited', value: cur.countries.length },
@@ -2894,7 +2915,8 @@ export function mountJarvis({
 			{ label: 'Botnet servers online now (Feodo)', value: (mp.botnetNow && mp.botnetNow.online) || 0 },
 			{ label: 'Reports exposed', value: tot.directReports || 0, alert: (tot.directReports || 0) > 0 },
 			{ label: 'Customers exposed', value: tot.directCustomers || 0, alert: (tot.directCustomers || 0) > 0 },
-		])}${controls}<div class="jv-cy-wrap">${svg}</div>${legend}${card}
+		])}${controls}${windowBars}<div class="jv-cy-wrap">${svg}</div>${legend}${card}
+            ${countryBars}
             <h4 class="jv-sub">Countries, ranked${sel ? ' · tap a row or the map to change country' : ''}</h4>${rank}
             ${radarBlock(c.radar)}
             <h4 class="jv-sub">Cyber-attack and breach headlines${sel ? ' · ' + esc(names[sel] || sel) : ''} · ${fmt(events.length)}</h4>${headlines}
@@ -4032,10 +4054,15 @@ export function mountJarvis({
             <div class="jv-prop-acts"><button type="button" data-csat-decide="approved" data-key="${esc(row.id)}">Approve</button><button type="button" data-csat-decide="dismissed" data-key="${esc(row.id)}">Dismiss</button></div></div></li>`
 			)
 			.join('');
+		const bulk =
+			list.length > 1
+				? `<div class="jv-actions"><button type="button" class="jv-btn" data-csat-decide-all="approved"${S.pending['csat:all'] ? ' disabled' : ''}>Approve All · ${fmt(list.length)}</button><button type="button" class="jv-btn" data-csat-decide-all="dismissed"${S.pending['csat:all'] ? ' disabled' : ''}>Dismiss All</button></div>`
+				: '';
 		return panel(
 			'review-csat-pending',
 			'CSAT quotes to approve' + (list.length ? ' (' + list.length + ')' : ''),
-			`<p class="jv-note">Approve publishes the quote on the CV testimonials section and adds a Social hub pick for the next daily build. Nothing goes out until you approve here.</p>` +
+			`<p class="jv-note">Approve publishes the quote on the CV testimonials section and adds a Social hub pick for the next daily build. Nothing goes out until you approve here. Approve All decides every waiting quote at once (#4579).</p>` +
+				bulk +
 				(list.length ? `<ol class="jv-props">${items}</ol>` : '<p class="jv-empty">No CSAT quotes are waiting.</p>'),
 			{ wide: true }
 		);
@@ -4054,6 +4081,31 @@ export function mountJarvis({
 		if (Q && Q.items) Q.items = Q.items.filter((row) => row.id !== id);
 		render();
 		toast(decision === 'approved' ? 'Approved. CV testimonial + Social hub pick saved.' : 'Dismissed.', 3500);
+	}
+
+	async function decideCsatAll(decision) {
+		const Q = S.external['csat-testimonials'];
+		const ids = ((Q && Q.items) || []).map((row) => row.id).filter(Boolean);
+		if (!ids.length) return;
+		if (!confirmRun((decision === 'approved' ? 'approve' : 'dismiss') + ' all ' + ids.length + ' waiting CSAT quotes'))
+			return;
+		S.pending['csat:all'] = true;
+		render();
+		const out = await call('csat-testimonial-decide', { ids, decision }).catch((error) => ({
+			ok: false,
+			error: error.message,
+		}));
+		S.pending['csat:all'] = false;
+		if (!out.ok && !out.results) {
+			toast('Not saved: ' + out.error, 6000);
+			render();
+			return;
+		}
+		const done = new Set((out.results || []).filter((r) => r.ok).map((r) => r.id));
+		if (Q && Q.items) Q.items = Q.items.filter((row) => !done.has(row.id));
+		render();
+		toast(out.message || (decision === 'approved' ? 'Approved.' : 'Dismissed.'), 5000);
+		loadExternal(['csat-testimonials']);
 	}
 
 	function socialVelocityPanel() {
@@ -4206,7 +4258,7 @@ export function mountJarvis({
 			body +
 				`<div class="jv-actions"><button type="button" class="jv-btn" data-act="social-post-now"${S.pending['social-post-now'] ? ' disabled' : ''}>Post now</button></div>`,
 			{
-				note: 'Post now runs the Buffer queue (the batches a spent daily limit held back) and the Facebook Page queue instead of waiting for their nightly slots. Auto Live Report posts also render a 4-slide carousel and a LinkedIn document PDF (Buffer attaches document/{slug}.pdf when present; Instagram prefers the four stills). The Reddit app run is shown only: the app posts each batch in r/QALabLiveReports on its own daily task. Growth (#3475): keep hashtag caps (IG 5 / LI 6 / X 2); put UTMs in the first comment where the network supports it; refuse a parallel Telegram /scan bot and 7s mute gauge loops; next carousel work is Slide 3 with case id + Playwright + DOM crop.',
+				note: 'Post now runs the Buffer queue (the batches a spent daily limit held back) and the Facebook Page queue instead of waiting for their nightly slots. Auto Live Report posts also render a 4-slide carousel and a LinkedIn document PDF on the batch GitHub Release ({slug}.pdf — never Pages /document/ after #4643; Buffer media scout #4681 remedia’s stranded docs every 6h; queue falls back to the feed JPG when the PDF is missing). Instagram prefers the four stills. The Reddit app run is shown only: the app posts each batch in r/QALabLiveReports on its own daily task. Growth (#3475): keep hashtag caps (IG 5 / LI 6 / X 2); put UTMs in the first comment where the network supports it; refuse a parallel Telegram /scan bot and 7s mute gauge loops; next carousel work is Slide 3 with case id + Playwright + DOM crop. Telegram open-social (#3004/#4564): on failed to get HTTP URL content the runner uploads video/cover/photo bytes; ledger-failed posts get one more day past the 12h miss window, then bump the slot or clear the failure and re-run --network telegram --batch <name>.',
 			}
 		);
 	}
@@ -4243,10 +4295,15 @@ export function mountJarvis({
             <div class="jv-prop-acts"><button type="button" data-social-decide="approved" data-key="${esc(p.id)}">Approve</button><button type="button" data-social-decide="dismissed" data-key="${esc(p.id)}">Dismiss</button>${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">Read →</a>` : ''}</div></div></li>`
 			)
 			.join('');
+		const bulk =
+			list.length > 1
+				? `<div class="jv-actions"><button type="button" class="jv-btn" data-social-decide-all="approved"${S.pending['social:all'] ? ' disabled' : ''}>Approve All · ${fmt(list.length)}</button><button type="button" class="jv-btn" data-social-decide-all="dismissed"${S.pending['social:all'] ? ' disabled' : ''}>Dismiss All</button></div>`
+				: '';
 		return panel(
 			'hub-proposals',
 			'Post proposals' + (list.length ? ' (' + list.length + ')' : ''),
-			`<p class="jv-note">Approve adds it to the hub as a pick, as the hub editor does; the next daily build publishes it.${P.built ? ' Sweep ran ' + esc(when(P.built)) + '.' : ''}</p>` +
+			`<p class="jv-note">Approve adds it to the hub as a pick, as the hub editor does; the next daily build publishes it.${P.built ? ' Sweep ran ' + esc(when(P.built)) + '.' : ''} Approve All decides every waiting proposal at once (#4579).</p>` +
+				bulk +
 				(list.length ? `<ol class="jv-props">${items}</ol>` : '<p class="jv-empty">No proposals are waiting.</p>'),
 			{ wide: true }
 		);
@@ -4262,6 +4319,27 @@ export function mountJarvis({
 		if (P && P.proposals) P.proposals = P.proposals.filter((p) => p.id !== id);
 		render();
 		toast(decision === 'approved' ? 'Approved. The next daily hub build publishes it.' : 'Dismissed.', 3500);
+	}
+
+	async function decideSocialAll(decision) {
+		const P = S.external['social-proposals'];
+		const n = ((P && P.proposals) || []).length;
+		if (!n) return;
+		if (!confirmRun((decision === 'approved' ? 'approve' : 'dismiss') + ' all ' + n + ' waiting social proposals'))
+			return;
+		S.pending['social:all'] = true;
+		render();
+		const out = await call('social-decide-all', { decision }).catch((error) => ({ ok: false, error: error.message }));
+		S.pending['social:all'] = false;
+		if (!out.ok && out.total == null) {
+			toast('Not saved: ' + out.error, 6000);
+			render();
+			return;
+		}
+		if (P) P.proposals = [];
+		render();
+		toast(out.message || 'Done.', 5000);
+		loadExternal(['social-proposals']);
 	}
 
 	async function postNow() {
@@ -4474,10 +4552,15 @@ export function mountJarvis({
 		const note = N.auto
 			? 'Auto-send is on: a notice goes out by itself to its top address once its Live Report is public. Send or drop one here to decide now.'
 			: 'Auto-send is off: each notice waits for you.';
+		const ready = list.filter((n) => n.state === 'ready').length;
+		const bulk = list.length
+			? `<div class="jv-actions"><button type="button" class="jv-btn" data-notice-decide-all="send"${!ready || S.pending['notice:all'] ? ' disabled' : ''}>Send all ready · ${fmt(ready)}</button><button type="button" class="jv-btn" data-notice-decide-all="drop"${S.pending['notice:all'] ? ' disabled' : ''}>Drop All · ${fmt(list.length)}</button></div>`
+			: '';
 		return panel(
 			'outreach-approvals',
 			'Approvals' + (list.length ? ' (' + list.length + ')' : ''),
-			`<p class="jv-note">${esc(note)}</p>` +
+			`<p class="jv-note">${esc(note)} Send all ready / Drop All act on every matching notice at once (#4579).</p>` +
+				bulk +
 				(list.length
 					? `<ul class="jv-approvals">${items}</ul>`
 					: '<p class="jv-empty">No owner notices are waiting.</p>'),
@@ -4496,6 +4579,26 @@ export function mountJarvis({
 				})),
 			}
 		);
+	}
+
+	async function decideNoticeAll(act) {
+		const send = act === 'send';
+		const N = S.external.notices;
+		const list = (N && N.notices) || [];
+		const n = send ? list.filter((x) => x.state === 'ready').length : list.length;
+		if (!n) return;
+		if (!confirmRun((send ? 'send all ' + n + ' ready' : 'drop all ' + n) + ' owner notices')) return;
+		S.pending['notice:all'] = true;
+		render();
+		const out = await call('notice-decide-all', { send }).catch((error) => ({ ok: false, error: error.message }));
+		S.pending['notice:all'] = false;
+		if (!out.ok && out.total == null) {
+			toast('Not saved: ' + out.error, 6000);
+			render();
+			return;
+		}
+		toast(out.message || 'Done.', 6000);
+		loadExternal(['notices']);
 	}
 
 	function pickNotice(t) {
@@ -5583,6 +5686,42 @@ export function mountJarvis({
 					)
 				: '<p class="jv-empty">The weekly KPI tracker is empty.</p>';
 
+		const agency = mk.agency && mk.agency.ok ? mk.agency : sy && sy.agency ? sy.agency : null;
+		const agCamp = agency && agency.campaign;
+		const agSheet = agency && agency.sheet;
+		const agScout = agency && agency.scout;
+		const agencyBody = !agency
+			? wait('marketing', 'Reading agency buy-click + scout…')
+			: stats([
+					{ label: 'Status', value: agCamp ? agCamp.status || agCamp.statusLabel : '—' },
+					{ label: 'Leads queued', value: agCamp ? agCamp.leads : '—' },
+					{ label: 'Sent', value: agCamp ? agCamp.sent : '—' },
+					{ label: 'Opened', value: agCamp ? agCamp.opened : '—' },
+					{ label: 'Replies', value: agCamp ? agCamp.replies : '—', alert: !!(agCamp && agCamp.replies) },
+					{ label: 'Bounced', value: agCamp ? agCamp.bounced : '—', alert: !!(agCamp && agCamp.bounced) },
+					{ label: 'Sheet contacted', value: agSheet ? agSheet.contacted_instantly : '—' },
+					{
+						label: 'Contact issues',
+						value: agSheet ? agSheet.contact_issue : '—',
+						alert: !!(agSheet && agSheet.contact_issue),
+					},
+					{ label: 'No email (manual)', value: agSheet ? agSheet.no_email : '—' },
+					{ label: 'Scout rows', value: agScout ? agScout.masterRows : '—' },
+				]) +
+				(agCamp
+					? `<p class="jv-note">${esc(agCamp.name || 'Agency buy-click HTML')} · ${esc(agCamp.window || '')} · daily ${fmt(agCamp.dailyLimit || 0)}</p>`
+					: '') +
+				(agency.note ? `<p class="jv-note">${esc(agency.note)}</p>` : '') +
+				(agScout && agScout.at
+					? `<p class="jv-note">Scout last report ${esc(agScout.at)}${agScout.actions ? ' · ' + esc(agScout.actions) : ''}</p>`
+					: '') +
+				((agency.links || [])
+					.map((l) => `<a class="jv-link" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`)
+					.join(' · ') ||
+					(agency.sheetUrl
+						? `<a class="jv-link" href="${esc(agency.sheetUrl)}" target="_blank" rel="noopener">Live Sheet</a>`
+						: ''));
+
 		return (
 			head +
 			kpis([
@@ -5592,8 +5731,18 @@ export function mountJarvis({
 				{ label: 'LinkedIn sent today', value: li ? liSent + ' / ' + li.items.length : '—' },
 				{ label: 'Do not contact', value: sy ? sy.dnc.length : '—' },
 				{ label: 'Outreach synced', value: sy && sy.at ? when(sy.at) : '—', alert: !!(sy && sy.stale) },
+				{
+					label: 'Agency buy-click sent',
+					value: agCamp ? agCamp.sent : '—',
+					alert: !!(agCamp && agCamp.status === 'active' && !agCamp.sent),
+				},
 			]) +
 			`<div class="jv-grid">
+            ${panel('marketing-agency', 'Agency buy-click + scout', agencyBody, {
+							wide: true,
+							data: agency,
+							note: 'Instantly campaign Agency buy-click HTML (#4656) plus Sheet contact_status and the agency prospect scout (#4638). Replies land in Unibox and Marketing → Replies after the outreach sync.',
+						})}
             ${panel('marketing-sync', 'Outreach sync', syncBody, { data: cmds, note: 'The qa-lab-outreach Action runs what you ask here within a few minutes, and uploads the outreach folder after each job and every 3 hours. Replies and blocks go to Instantly at once.' })}
             ${panel('marketing-jobs', 'Outreach jobs', jobsBody, { data: sy && sy.jobs })}
             ${panel('marketing-leads', `Leads to approve${week ? ' · ' + esc(week.week) : ''}`, leadsBody, { wide: true, data: weekRows, note: 'With each outreach sync (at most once an hour) Jarvis translates top findings, re-runs the review of a site with no Live Report (twice at most) and approves complete leads. Rows marked "needs you" are the ones it cannot settle: use their buttons. Upload stays with you: the Mac sends the approved rows to their Instantly campaigns.' })}
@@ -7368,7 +7517,7 @@ export function mountJarvis({
 		const g = t.gate;
 		const side = (s, k) =>
 			s[k]
-				? `<a href="${esc(s[k])}" target="_blank" rel="noopener"><img src="${esc(s[k])}" alt="${esc(s.page)}, ${k}" loading="lazy" width="320" height="200"><span>${k === 'before' ? 'Before' : 'After'}</span></a>`
+				? `<a href="${esc(s[k])}" target="_blank" rel="noopener"><img src="${esc(s[k])}" alt="${esc(s.page)}, ${k}" width="320" height="200"><span>${k === 'before' ? 'Before' : 'After'}</span></a>`
 				: `<span class="jv-shot-none">${k === 'before' ? 'New page' : 'Page removed'}</span>`;
 		const shots = g.shots
 			.map(
@@ -7468,8 +7617,11 @@ export function mountJarvis({
 			'No worker runs yet.'
 		);
 		const gated = (w.tasks || []).filter((t) => t.gate && t.gate.waiting);
+		const gateBulk = gated.length
+			? `<div class="jv-actions"><button type="button" class="jv-btn" data-worker-decide-all="approve"${S.pending['worker:all'] ? ' disabled' : ''}>Approve All at the gate · ${gated.length}</button></div>`
+			: '';
 		const gates = gated.length
-			? `<h4 class="jv-sub">At the gate · ${gated.length}</h4>${gated.map(workerGate).join('')}`
+			? `<h4 class="jv-sub">At the gate · ${gated.length}</h4>${gateBulk}${gated.map(workerGate).join('')}`
 			: '';
 		return panel(
 			'github-worker',
@@ -7515,6 +7667,26 @@ export function mountJarvis({
 			out.url ? { url: out.url, link: 'Open the PR' } : null
 		);
 		if (out.ok || out.stale) loadWorker();
+	}
+
+	async function workerDecideAll() {
+		const gated = ((S.worker && S.worker.tasks) || []).filter((t) => t.gate && t.gate.waiting);
+		if (!gated.length) return;
+		if (
+			!confirmRun(
+				'approve all ' + gated.length + ' worker PRs at the gate (each merges once CI is green and the countdown ends)'
+			)
+		)
+			return;
+		S.pending['worker:all'] = true;
+		render();
+		const out = await call('worker-decide-all', { decision: 'approve' }).catch((error) => ({
+			ok: false,
+			error: error.message,
+		}));
+		S.pending['worker:all'] = false;
+		toast(out.message || (out.ok === false ? 'Not saved: ' + out.error : 'Done.'), 7000);
+		loadWorker();
 	}
 
 	async function workerCursor(id) {
@@ -7882,7 +8054,7 @@ export function mountJarvis({
 				{ label: 'Approved accounts', value: c.approved || 0 },
 				{ label: 'Posted, last 7 days', value: weekTotal },
 			]) +
-			`<div class="jv-actions"><button type="button" class="jv-btn${o.settings.paused ? ' is-primary' : ' danger'}" data-ot-pause="${o.settings.paused ? 'off' : 'on'}">${o.settings.paused ? 'Resume owner tags' : 'Pause owner tags'}</button><button type="button" class="jv-btn${o.settings.live ? '' : ' is-primary'}" data-ot-live="${o.settings.live ? 'off' : 'on'}">${o.settings.live ? 'Back to a dry run' : 'Go live'}</button><button type="button" class="jv-btn${o.settings.editCaptions ? '' : ' is-primary'}" data-ot-captions="${o.settings.editCaptions ? 'off' : 'on'}" title="Edit posted captions to @mention owners where the network allows; Facebook and YouTube keep comments.">${o.settings.editCaptions ? 'Caption edits on' : 'Try caption edits'}</button><button type="button" class="jv-btn" data-ot-run${S.pending['ot:run'] ? ' disabled' : ''}>${S.pending['ot:run'] ? 'Running…' : 'Run now'}</button></div>` +
+			`<div class="jv-actions"><button type="button" class="jv-btn${o.settings.paused ? ' is-primary' : ' danger'}" data-ot-pause="${o.settings.paused ? 'off' : 'on'}">${o.settings.paused ? 'Resume owner tags' : 'Pause owner tags'}</button><button type="button" class="jv-btn${o.settings.live ? '' : ' is-primary'}" data-ot-live="${o.settings.live ? 'off' : 'on'}">${o.settings.live ? 'Back to a dry run' : 'Go live'}</button><button type="button" class="jv-btn${o.settings.editCaptions ? '' : ' is-primary'}" data-ot-captions="${o.settings.editCaptions ? 'off' : 'on'}" title="Edit posted captions to @mention owners where the network allows; Facebook and YouTube keep comments.">${o.settings.editCaptions ? 'Caption edits on' : 'Try caption edits'}</button><button type="button" class="jv-btn" data-ot-run${S.pending['ot:run'] ? ' disabled' : ''}>${S.pending['ot:run'] ? 'Running…' : 'Run now'}</button>${(c.suggested || 0) > 0 ? `<button type="button" class="jv-btn" data-ot-decide-all="approve"${S.pending['ot:all'] ? ' disabled' : ''}>Approve All suggested · ${fmt(c.suggested)}</button>` : ''}</div>` +
 			(S.otNote || o.note
 				? `<p class="jv-note">${S.otNote ? 'This run: ' : 'Last run: '}${esc(S.otNote || o.note)}</p>`
 				: '') +
@@ -7987,6 +8159,13 @@ export function mountJarvis({
 			engagement: 'Engagement',
 			'field-sweep': 'Field sweep',
 			trending: 'Trending',
+			hound: 'Hound',
+			'buffer-media': 'Buffer media',
+			promoter: 'Promoter',
+			'agency-prospect': 'Agency prospect',
+			'live-reports': 'Live Reports',
+			'pages-weight': 'Pages weight',
+			'repo-clones': 'Repo clones',
 		};
 		const qCard = (q) => {
 			const opts = (q.options || [])
@@ -8052,6 +8231,61 @@ export function mountJarvis({
 						(byScout.trending.runs ? ' · ' + fmt(byScout.trending.runs) + ' runs' : ''),
 					scoutBody(byScout.trending),
 					{ wide: true, data: [byScout.trending] }
+				),
+			byScout.hound &&
+				panel(
+					'learn-hound',
+					(SCOUT_LABEL.hound || 'hound') + (byScout.hound.runs ? ' · ' + fmt(byScout.hound.runs) + ' runs' : ''),
+					scoutBody(byScout.hound),
+					{ wide: true, data: [byScout.hound] }
+				),
+			byScout['buffer-media'] &&
+				panel(
+					'learn-buffer-media',
+					(SCOUT_LABEL['buffer-media'] || 'buffer-media') +
+						(byScout['buffer-media'].runs ? ' · ' + fmt(byScout['buffer-media'].runs) + ' runs' : ''),
+					scoutBody(byScout['buffer-media']),
+					{ wide: true, data: [byScout['buffer-media']] }
+				),
+			byScout.promoter &&
+				panel(
+					'learn-promoter',
+					(SCOUT_LABEL.promoter || 'promoter') +
+						(byScout.promoter.runs ? ' · ' + fmt(byScout.promoter.runs) + ' runs' : ''),
+					scoutBody(byScout.promoter),
+					{ wide: true, data: [byScout.promoter] }
+				),
+			byScout['agency-prospect'] &&
+				panel(
+					'learn-agency-prospect',
+					(SCOUT_LABEL['agency-prospect'] || 'agency-prospect') +
+						(byScout['agency-prospect'].runs ? ' · ' + fmt(byScout['agency-prospect'].runs) + ' runs' : ''),
+					scoutBody(byScout['agency-prospect']),
+					{ wide: true, data: [byScout['agency-prospect']] }
+				),
+			byScout['live-reports'] &&
+				panel(
+					'learn-live-reports',
+					(SCOUT_LABEL['live-reports'] || 'live-reports') +
+						(byScout['live-reports'].runs ? ' · ' + fmt(byScout['live-reports'].runs) + ' runs' : ''),
+					scoutBody(byScout['live-reports']),
+					{ wide: true, data: [byScout['live-reports']] }
+				),
+			byScout['pages-weight'] &&
+				panel(
+					'learn-pages-weight',
+					(SCOUT_LABEL['pages-weight'] || 'pages-weight') +
+						(byScout['pages-weight'].runs ? ' · ' + fmt(byScout['pages-weight'].runs) + ' runs' : ''),
+					scoutBody(byScout['pages-weight']),
+					{ wide: true, data: [byScout['pages-weight']] }
+				),
+			byScout['repo-clones'] &&
+				panel(
+					'learn-repo-clones',
+					(SCOUT_LABEL['repo-clones'] || 'repo-clones') +
+						(byScout['repo-clones'].runs ? ' · ' + fmt(byScout['repo-clones'].runs) + ' runs' : ''),
+					scoutBody(byScout['repo-clones']),
+					{ wide: true, data: [byScout['repo-clones']] }
 				),
 		]
 			.filter(Boolean)
@@ -8190,7 +8424,7 @@ export function mountJarvis({
 		if (!scouts.length && !open.length)
 			return (
 				statsKpis +
-				`<div class="jv-grid">${briefPanel('learn')}${panel('learn-empty', 'Learn', '<p class="jv-empty">No scout has learned yet. After the next tool, engagement, field-sweep or trending run, lessons and questions land here (Firestore, private).</p>', { wide: true })}${chartPanels}${guidesExtra}</div>`
+				`<div class="jv-grid">${briefPanel('learn')}${panel('learn-empty', 'Learn', '<p class="jv-empty">No scout has learned yet. After the next tool, engagement, field-sweep, trending, hound, buffer-media, promoter, agency-prospect, live-reports, pages-weight or repo-clones run, lessons and questions land here (Firestore, private).</p>', { wide: true })}${chartPanels}${guidesExtra}</div>`
 			);
 		return (
 			statsKpis +
@@ -8201,7 +8435,7 @@ export function mountJarvis({
             ${chartPanels}
             ${scoutPanels}
             ${guidesExtra}
-        </div><p class="jv-note">Learning is for you and the scouts only — never public hub posts or tool-scout draft PR bodies. Cadence: tool 7d · engagement 2d · field-sweep & trending 3d. Charts (#4240) read the same private Firestore state.</p>`
+        </div><p class="jv-note">Learning is for you and the scouts only — never public hub posts or tool-scout draft PR bodies. Cadence: tool 7d · engagement 2d · field-sweep & trending 3d · hound 2d · buffer-media 1d · promoter & agency-prospect 7d · live-reports 2d · pages-weight 7d · repo-clones 7d. Charts (#4240) read the same private Firestore state.</p>`
 		);
 	}
 
@@ -8256,6 +8490,19 @@ export function mountJarvis({
             <p class="jv-prop-why">${esc(meta(d))}</p>${d.about ? `<p class="jv-prop-why">${esc(d.about)}${d.why ? ' · ' + esc(d.why) : ''}</p>` : ''}${egReportLine(d)}`;
 		const draftOf = (d) => (S.egDrafts[d.key] !== undefined ? S.egDrafts[d.key] : d.actions.reply.draft);
 		const waitingList = g.waiting.filter(egKeep);
+		const fieldWaiting = g.waiting.filter((d) => !egIsScout(d));
+		const approveNets = Object.keys(
+			fieldWaiting.reduce((m, d) => {
+				if (d.network) m[d.network] = (m[d.network] || 0) + 1;
+				return m;
+			}, {})
+		).sort((a, b) => net(a).localeCompare(net(b)));
+		const approveAllMenu = fieldWaiting.length
+			? `<div class="jv-menu"><button type="button" class="jv-btn" data-menu="eg-approve-all"${S.pending['eg:approve-all'] ? ' disabled' : ''}>${S.pending['eg:approve-all'] ? 'Approving…' : 'Approve All ▾'}</button><div class="jv-menu-list" data-list="eg-approve-all" hidden>
+            <button type="button" data-eg-approve-all="all">All · ${fmt(fieldWaiting.length)}</button>
+            ${approveNets.map((k) => `<button type="button" data-eg-approve-all="${esc(k)}">${esc(net(k))} · ${fmt(fieldWaiting.filter((d) => d.network === k).length)}</button>`).join('')}
+          </div></div>`
+			: '';
 		const shown = S.egAll ? waitingList : waitingList.slice(0, EG_SHOWN);
 		const more =
 			waitingList.length > EG_SHOWN
@@ -8263,6 +8510,7 @@ export function mountJarvis({
 				: '';
 		const waitingBody =
 			egFilter(g.waiting) +
+			(approveAllMenu ? `<div class="jv-actions">${approveAllMenu}</div>` : '') +
 			(waitingList.length
 				? `<ol class="jv-props">${shown
 						.map(
@@ -8371,7 +8619,7 @@ export function mountJarvis({
 									: `<button type="button" class="jv-btn${a.connected ? '' : ' is-primary'}" data-eg-connect="${esc(a.network)}">${a.connected ? 'Reconnect' : 'Connect ' + esc(a.name)}</button>`
 						}
             ${a.connected ? ` <button type="button" class="jv-link" data-eg-disconnect="${esc(a.network)}">Disconnect</button>` : ''}</li>`;
-		const accountsBody = `<ul class="jv-facts jv-eg-accounts">${accounts.map(accountRow).join('')}</ul><p class="jv-note">X, LinkedIn, Facebook, Instagram, Threads and TikTok act through the Mac's browser agent (#1991), signed in once in its own Chrome profile. Reddit answers under our r/QALabLiveReports posts through the Reddit app, synced every hour (#2614). In the field, Telegram and Reddit act as your own accounts through the same agent, signed in at web.telegram.org and reddit.com.</p>`;
+		const accountsBody = `<ul class="jv-facts jv-eg-accounts">${accounts.map(accountRow).join('')}</ul><p class="jv-note">X, LinkedIn, Facebook, Instagram, Threads and TikTok act through the Mac's browser agent (#1991), signed in once in its own Chrome profile. Sessions live in a storageState vault (#4523): offline <code>agent.js session-status</code>, restore with <code>restore-sessions</code>, or <code>harvest --cdp 9222</code> from a headed Chrome — do not copy Cookies SQLite. On HTTP 429 the agent holds ~12h. Reddit answers under our r/QALabLiveReports posts through the Reddit app, synced every hour (#2614). In the field, Telegram and Reddit act as your own accounts through the same agent, signed in at web.telegram.org and reddit.com.</p>`;
 		const used = (k, a) => ((g.used || {})[k] || {})[a] || 0;
 		const joins = g.joins || { log: [], found: {}, caps: {}, used: {}, warmup: {} };
 		const joinsBody =
@@ -8400,6 +8648,21 @@ export function mountJarvis({
 				joins.log,
 				'No join yet. The Mac finds groups with its topic searches and joins the best ones once live.'
 			);
+		const pulse = g.pulse || null;
+		const pulseChip = (level) => (level === 'green' ? 'c-fast' : level === 'red' ? 'c-slow' : 'c-average');
+		const pulseBody = pulse
+			? `<p class="jv-chips"><span class="jv-chip ${pulseChip(pulse.level)}">${esc(pulse.label || pulse.level)}</span><span class="jv-chip">${esc(pulse.mode || (g.live ? 'live' : 'dry'))}</span>${(pulse.signedOut || []).length ? `<span class="jv-chip c-slow">signed out: ${esc(pulse.signedOut.join(', '))}</span>` : ''}</p>` +
+				stats(
+					(pulse.kpis || []).map((k) => ({
+						label: k.label,
+						value: k.value,
+						alert: k.level === 'red' || k.level === 'yellow',
+					}))
+				) +
+				((pulse.needs || []).length
+					? `<ul class="jv-facts">${pulse.needs.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>`
+					: '<p class="jv-empty">Pulse is clear.</p>')
+			: '<p class="jv-empty">Pulse appears after the engagement snapshot loads.</p>';
 		const tg = g.telegram || {};
 		const tgInv = tg.invites || {};
 		const tgBot = tg.botAdd || {};
@@ -8569,9 +8832,10 @@ export function mountJarvis({
 				{ label: 'Scout', value: g.paused ? 'paused' : last ? when(last.at) : 'never', alert: g.paused || g.stale },
 			]) +
 			`<div class="jv-grid">${briefPanel('engagement')}
-            ${panel('engagement-waiting', `Replies waiting for you${g.waiting.length ? ' · ' + g.waiting.length : ''}`, waitingBody, { wide: true, data: g.waiting.map((d) => ({ network: d.network, url: d.url, author: who(d), score: d.score, draft: d.actions.reply.draft, expires: d.actions.reply.expiresAt })), note: "Approve tells Jarvis to send a field reply (never a clipboard paste). Trend drafts (scout-drafts.json, #3814) use Save (no post): the decision is stored and nothing goes to any network. Your edit goes when you changed the text. A draft in a language other than English shows Gemini's English translation under it (#2630). Field drafts expire 6 hours after the scout found the post, or a day for an answer to a comment on our reply. No draft is made in a conversation we already answered; on Bluesky, Mastodon and YouTube the poster also checks the post itself before it sends, and comments on our replies, posts and clips there come back here to like and answer. An approved field reply posts at once on Bluesky, Mastodon and YouTube (in a dry run too); on X, LinkedIn, Meta and TikTok it waits for the Mac's browser agent (#1991). A profile-campaign message with no fresh post goes under their latest post of the last year (#3461)." })}
+            ${panel('engagement-pulse', `System pulse${pulse ? ' · ' + (pulse.label || pulse.level) : ''}`, pulseBody, { wide: true, data: (pulse && pulse.kpis) || [], note: 'Green / yellow / red across mode, scout and Mac heartbeats, Reddit sync, action success, approval queue and daily caps (#4561). Dry run logs likes/reposts/follows; approved replies still post. Do not flip Go live on every network at once — API nets first.' })}
+            ${panel('engagement-waiting', `Replies waiting for you${g.waiting.length ? ' · ' + g.waiting.length : ''}`, waitingBody, { wide: true, data: g.waiting.map((d) => ({ network: d.network, url: d.url, author: who(d), score: d.score, draft: d.actions.reply.draft, expires: d.actions.reply.expiresAt })), note: "Approve tells Jarvis to send a field reply (never a clipboard paste). Approve All approves every waiting field reply on a network (or all networks) at once (#4579). Trend drafts (scout-drafts.json, #3814) use Save (no post): the decision is stored and nothing goes to any network. Your edit goes when you changed the text. A draft in a language other than English shows Gemini's English translation under it (#2630). Field drafts expire 6 hours after the scout found the post, or a day for an answer to a comment on our reply. No draft is made in a conversation we already answered; on Bluesky, Mastodon and YouTube the poster also checks the post itself before it sends, and comments on our replies, posts and clips there come back here to like and answer. An approved field reply posts at once on Bluesky, Mastodon and YouTube (in a dry run too); on X, LinkedIn, Meta and TikTok it waits for the Mac's browser agent (#1991). A profile-campaign message with no fresh post goes under their latest post of the last year (#3461)." })}
             ${panel('engagement-meta-scout', 'Meta scout', metaBody, { wide: true, data: meta ? [meta] : [], note: 'Umbrella run (#3613): cloud scout plus Mac, Reddit, owner-tags and student passes, stored in engagement_meta_runs. Learning (#4237) keeps scoped lessons, odds and questions for Carlos.' })}
-            ${panel('engagement-status', 'Scout', statusBody, { wide: true, data: g.runs, note: 'Every 30 minutes. Pause stops every planned action, draft, reply and push at once; the scout keeps reading so the reports stay whole. In a dry run, planned likes, reposts and follows are only logged; Go live carries them out.' })}
+            ${panel('engagement-status', 'Scout', statusBody, { wide: true, data: g.runs, note: 'Every 30 minutes. Pause stops every planned action, draft, reply and push at once; the scout keeps reading so the reports stay whole. In a dry run, planned likes, reposts and follows are only logged; Go live carries them out. Gemini (#4561): enable API networks first, then browser canaries — never all at once.' })}
             ${panel('engagement-accounts', 'Accounts', accountsBody, { wide: true, data: accounts, note: "The poster acts as these accounts. Connect signs in on the network's own page and comes back here; Mastodon is marked as a bot when it connects." })}
             ${panel('engagement-joins', 'Joins', joinsBody, { wide: true, data: joins.log, note: 'Telegram channels and groups and subreddits in our field, found by topic searches in any language. One join a day for the first two weeks after the first live join, two in the third, then the daily cap in Settings. Telegram rows show bot-add outcome after join (#4468).' })}
             ${panel('engagement-telegram', 'Telegram growth', telegramBody, { wide: true, data: tg.flags || [], note: 'Soft-invites from live-report t.me handles into our discussion group (#4467/#4481), and adding @qalab_live_bot after field joins (#4468). Quality flags and advance come from the engagement scout and Mac delivery.' })}
@@ -8667,6 +8931,45 @@ export function mountJarvis({
 		loadExternal(['engagement']);
 	}
 
+	/** Approve All field replies on one network or every network (#4579). */
+	async function egDecideAll(network) {
+		const g = S.external.engagement;
+		if (!g || !g.waiting) return;
+		const net = String(network || 'all');
+		const field = g.waiting.filter((d) => !(d.campaign === 'scout-trend' || d.noPost === true));
+		const list = net === 'all' ? field : field.filter((d) => d.network === net);
+		if (!list.length) {
+			toast('No waiting field reply' + (net === 'all' ? '' : ' on that network') + '.', 5000);
+			return;
+		}
+		const label =
+			net === 'all' ? 'every network' : ((g.networks || []).find((n) => n.network === net) || {}).name || net;
+		if (
+			!confirmRun(
+				'approve all ' + list.length + ' waiting field ' + (list.length === 1 ? 'reply' : 'replies') + ' on ' + label
+			)
+		)
+			return;
+		S.pending['eg:approve-all'] = true;
+		render();
+		const out = await call('engagement-decide-all', { network: net }).catch((error) => ({
+			ok: false,
+			error: error.message,
+		}));
+		S.pending['eg:approve-all'] = false;
+		if (!out.ok) {
+			toast('Not approved: ' + out.error, 6000);
+			render();
+			return;
+		}
+		const done = new Set((out.results || []).filter((r) => r.ok).map((r) => r.key));
+		g.waiting = g.waiting.filter((x) => !done.has(x.key));
+		done.forEach((k) => delete S.egDrafts[k]);
+		render();
+		toast(out.message || 'Approved.', 7000);
+		loadExternal(['engagement']);
+	}
+
 	async function egSettings(patch, ask) {
 		if (ask && !confirmRun(ask)) return;
 		const out = await call('engagement-settings', { settings: patch }).catch((error) => ({
@@ -8720,6 +9023,23 @@ export function mountJarvis({
 			error: error.message,
 		}));
 		toast(out.ok ? out.message : 'Not saved: ' + out.error, 6000);
+		loadExternal(['engagement']);
+	}
+
+	async function otDecideAll(act) {
+		const decision = act === 'dismiss' ? 'dismiss' : 'approve';
+		const n = (((S.external.engagement || {}).ownerTags || {}).accounts || {}).suggested || 0;
+		if (!n) return;
+		if (!confirmRun((decision === 'approve' ? 'approve' : 'dismiss') + ' all ' + n + ' suggested owner-tag accounts'))
+			return;
+		S.pending['ot:all'] = true;
+		render();
+		const out = await call('owner-tags-decide-all', { decision }).catch((error) => ({
+			ok: false,
+			error: error.message,
+		}));
+		S.pending['ot:all'] = false;
+		toast(out.message || (out.ok === false ? 'Not saved: ' + out.error : 'Done.'), 6000);
 		loadExternal(['engagement']);
 	}
 
@@ -9665,6 +9985,8 @@ export function mountJarvis({
 					};
 					series = (g.history || []).map((x) => x.passRate || 0);
 				}
+				if (p.key === 'cyber' && e.checks && e.checks.map && e.checks.map.ranges && e.checks.map.ranges.live)
+					main = { label: 'Cited events', value: e.checks.map.ranges.live.total || 0 };
 				if (p.key === 'business' && e.money && e.money.ok) {
 					const d = C.delta(e.money.revenue.usd, e.money.prior.usd);
 					main = { label: 'Revenue (USD)', value: e.money.revenue.usd, delta: d.text, dir: d.dir };
@@ -9758,7 +10080,7 @@ export function mountJarvis({
             ${listPanel('review', 'frameworks', 'Frameworks', r.lists.frameworks, { color: COLORS.violet })}${listPanel('review', 'actions', 'Clicks on the review pages', r.lists.actions, { color: COLORS.amber })}
             ${listPanel('review', 'pages', 'Pages', r.lists.pages)}${listPanel('review', 'countries', 'Countries', r.lists.countries)}${listPanel('review', 'cities', 'Cities', r.lists.cities)}
             ${listPanel('review', 'langs', 'Languages', r.lists.langs)}${listPanel('review', 'screens', 'Screens', r.lists.screens)}
-            ${rescuePanel(h)}${fixesPanel()}${checksPanel()}${cyberMapPanel()}${exposurePanel()}${threatsPanel()}
+            ${rescuePanel(h)}${fixesPanel()}${checksPanel()}
             ${panel(
 							'review-alerts',
 							'Alerts',
@@ -9812,12 +10134,31 @@ export function mountJarvis({
 							'Actions',
 							`<div class="jv-actions">
                 <a class="jv-btn" href="${DESK}" target="_blank" rel="noopener">Review desk</a><a class="jv-btn" href="${DESK}/failures" target="_blank" rel="noopener">Failed runs</a>
-                <button type="button" class="jv-btn" data-run="sweepReviews">Run the sweep</button><button type="button" class="jv-btn" data-run="rerunReviewFailures">Re-run failures</button><button type="button" class="jv-btn" data-run="threatFeeds">Threat feeds</button>
+                <button type="button" class="jv-btn" data-run="sweepReviews">Run the sweep</button><button type="button" class="jv-btn" data-run="rerunReviewFailures">Re-run failures</button>
                 <button type="button" class="jv-btn" data-report="review:daily">Send the daily report</button><button type="button" class="jv-btn" data-report="review:weekly">Send the weekly report</button></div>
                 <form class="jv-inline" data-unlist><input name="host" data-keep="unlist" placeholder="host to unlist, e.g. example.com" aria-label="Host to unlist"><button type="submit" class="jv-btn danger">Unlist</button></form>`
 						)}
         </div>`;
 		out.review += take();
+
+		const cyAsks = [
+			'Which countries are hottest on the cyber-attack map, and which of our reports or customers are exposed?',
+			'What should I do first about critical cyber threats, pending delistings and exposed customers?',
+			'Summarize the last 24 hours of attack traffic and the cyber headlines.',
+		];
+		out.cyber = `<div class="jv-grid">${briefPanel('cyber')}${cyberMapPanel()}${threatsPanel()}${exposurePanel()}
+            ${panel(
+							'cyber-actions',
+							'Actions',
+							`<div class="jv-actions"><button type="button" class="jv-btn" data-run="threatFeeds">Refresh threat feeds</button><a class="jv-btn" href="cyber-attacks.html" target="_blank" rel="noopener">Global cyber map</a></div><p class="jv-note">Starts the threat feeds job: GDELT, CISA KEV, DROP and Feodo. Reload after it stores to refresh this tab.</p>`
+						)}
+            ${panel(
+							'cyber-ask',
+							'Ask Jarvis',
+							`<p class="jv-note">Answers use the numbers already loaded, including the map, exposure and the threat ledger.</p><div class="jv-actions">${cyAsks.map((q) => `<button type="button" class="jv-btn" data-cy-ask="${esc(q)}">${esc(q)}</button>`).join('')}</div>`
+						)}
+        </div>`;
+		out.cyber += take();
 
 		const hub = s.hub;
 		out.hub =
@@ -10090,6 +10431,10 @@ export function mountJarvis({
 				const held =
 					view.contains(document.activeElement) && document.activeElement.dataset.keep ? document.activeElement : null;
 				const typedKept = Array.from(view.querySelectorAll('[data-keep]')).map((el) => [el.dataset.keep, el.value]);
+				// #3451 / #3059: stash live mk fields into S.mkForm before wipe so parallel loadExternal renders keep typed cc/address.
+				view.querySelectorAll('[data-mk-field]').forEach((el) => {
+					if (el.value) S.mkForm[el.dataset.mkField] = el.value;
+				});
 				const prev = S.product;
 				S.product = p.key;
 				view.innerHTML =
@@ -11352,18 +11697,20 @@ export function mountJarvis({
 	/** ?jarvis=<tab> or ?jarvis=reply&ref=…: from a browser notification, once Jarvis is showing. */
 	function openLink(params) {
 		const j = params.get('jarvis');
-		if (!j) return;
+		const report = params.get('reportIssue') === '1';
+		if (!j && !report) return;
 		if (j === 'reply' && /^(message|rating):/.test(params.get('ref') || ''))
 			openReply({ ref: params.get('ref'), title: params.get('title'), body: params.get('body') });
-		else {
+		else if (j) {
 			const key = productOf(
 				j,
 				C.PRODUCTS.map((p) => p.key)
 			);
 			if (key) go(key);
 		}
+		if (report && window.IssueReport) IssueReport.open({ category: 'jarvis', surface: 'jarvis-android' });
 		const url = new URL(window.location.href);
-		['jarvis', 'ref', 'title', 'body'].forEach((k) => url.searchParams.delete(k));
+		['jarvis', 'ref', 'title', 'body', 'reportIssue'].forEach((k) => url.searchParams.delete(k));
 		history.replaceState({}, '', url.pathname + url.search + url.hash);
 	}
 
@@ -11898,6 +12245,30 @@ export function mountJarvis({
 			learnDecide(t.dataset.id, t.dataset.learnDecide);
 			return;
 		}
+		if (t.dataset.egApproveAll) {
+			egDecideAll(t.dataset.egApproveAll);
+			return;
+		}
+		if (t.dataset.csatDecideAll) {
+			decideCsatAll(t.dataset.csatDecideAll);
+			return;
+		}
+		if (t.dataset.socialDecideAll) {
+			decideSocialAll(t.dataset.socialDecideAll);
+			return;
+		}
+		if (t.dataset.noticeDecideAll) {
+			decideNoticeAll(t.dataset.noticeDecideAll);
+			return;
+		}
+		if (t.dataset.otDecideAll) {
+			otDecideAll(t.dataset.otDecideAll);
+			return;
+		}
+		if (t.dataset.workerDecideAll) {
+			workerDecideAll();
+			return;
+		}
 		if (t.dataset.egDecide) {
 			egDecide(t.dataset.key, t.dataset.egDecide);
 			return;
@@ -12025,6 +12396,10 @@ export function mountJarvis({
 			render();
 			return;
 		}
+		if (t.dataset.cyAsk) {
+			run({ type: 'ask', question: t.dataset.cyAsk });
+			return;
+		}
 		if (t.dataset.run) {
 			runJob(t.dataset.run);
 			return;
@@ -12079,6 +12454,10 @@ export function mountJarvis({
 					at.focus();
 					at.scrollIntoView({ block: 'center' });
 				}
+			},
+			'report-issue': () => {
+				if (window.IssueReport) IssueReport.open({ category: 'jarvis', surface: 'jarvis' });
+				else toast('Report form is not loaded.', 4000);
 			},
 			'daily-now': dailyNow,
 			'weekly-now': weeklyNow,
@@ -12697,6 +13076,26 @@ export function mountJarvis({
 			if (Date.now() - S.updatedAt >= SNAPSHOT_MS) loadNewer();
 		}, LIVE_MS)
 	);
+
+	if (window.IssueReport) {
+		IssueReport.installJarvis({
+			call,
+			getContext: () => ({
+				surface: 'jarvis',
+				category: 'jarvis',
+				signedIn: true,
+				provider: 'admin',
+				email: (auth.currentUser && auth.currentUser.email) || '',
+				uid: (auth.currentUser && auth.currentUser.uid) || '',
+				name: 'Carlos',
+				pageUrl: location.href.split('?')[0],
+				route: 'jarvis/' + (S.product || 'overview'),
+				lang: 'en',
+				build: String(window.JARVIS_BUILD || ''),
+				deviceId: '',
+			}),
+		});
+	}
 
 	return {
 		show() {

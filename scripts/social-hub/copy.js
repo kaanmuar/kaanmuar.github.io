@@ -1,8 +1,9 @@
 /* Interface copy of the social hub pages (scripts/build-social-hub.js writes it into each page as JSON for
    js/social-hub.js). Spanish is Latin American (tú), Portuguese Brazilian, German formal (Sie). A review
-   analyzes pages; it never "reads" them. */
+   analyzes pages; it never "reads" them. Global seed idea: scripts/seed-slogan.js (#4683). */
 
 const { FACES, CHANNELS, accounts } = require('../brand-kit/faces');
+const { SLOGAN } = require('../seed-slogan');
 
 // Both brand faces with the accounts each has (scripts/brand-kit/faces.js); PROFILES is every one of them, then the
 // brand's Live Reports channels.
@@ -42,9 +43,11 @@ const COPY = {
 		description:
 			'Every post QA-lab URL Review publishes on YouTube, TikTok, LinkedIn, X and Facebook, in one feed: QA, SEO, GEO, accessibility and security tips, real site reviews and short clips. Copy, share or download any of them.',
 		h1: 'Every post, in one place.',
-		card: { title: 'Every post,', em: 'in one place.', sub: 'Tips, site reviews and clips in six languages.' },
+		card: { title: 'Every post,', em: 'in one place.', sub: SLOGAN.en.long },
 		rss: { description: 'Every QA-lab URL Review post: tips, real site reviews and short clips.' },
-		lead: 'Tips, real site reviews and short clips from QA-lab URL Review. Copy a caption, share a post or download its image.',
+		lead:
+			SLOGAN.en.long +
+			' Tips, real site reviews and short clips from QA-lab URL Review. Copy a caption, share a post or download its image.',
 		follow: 'Follow us',
 		kinds: {
 			all: 'All',
@@ -57,6 +60,7 @@ const COPY = {
 			advice: 'Best practices',
 			compare: 'Comparisons',
 			myth: 'Myth vs fact',
+			problem_seed: 'Problem seeds',
 			quiz: 'Quizzes',
 			term: 'Glossary',
 			skit: 'Skits',
@@ -73,6 +77,7 @@ const COPY = {
 			advice: 'Best practice',
 			compare: 'Comparison',
 			myth: 'Myth vs fact',
+			problem_seed: 'Problem seed',
 			quiz: 'Quiz',
 			term: 'Glossary',
 			skit: 'Skit',
@@ -150,7 +155,8 @@ const COPY = {
 		softPlaceholder: 'your-site.com',
 		softRun: 'Run',
 		softHint:
-			'Paste a public URL to see real gauges and the top finding without an account. Unlock then runs a full site audit.',
+			SLOGAN.en.long +
+			' Paste a public URL to see real gauges and the top finding without an account. Unlock then runs a full site audit.',
 		nav: { review: 'URL Review', live: 'Live Reports', guide: 'Guide' },
 		accessibility: 'Accessibility',
 		legal: 'Legal',
@@ -167,12 +173,14 @@ const COPY = {
 		card: {
 			title: 'Todas las publicaciones,',
 			em: 'en un solo lugar.',
-			sub: 'Consejos, revisiones de sitios y clips en seis idiomas.',
+			sub: SLOGAN.es.long,
 		},
 		rss: {
 			description: 'Cada publicación de QA-lab URL Review: consejos, revisiones reales de sitios y clips cortos.',
 		},
-		lead: 'Consejos, revisiones reales de sitios y clips cortos de QA-lab URL Review. Copia un texto, comparte una publicación o descarga su imagen.',
+		lead:
+			SLOGAN.es.long +
+			' Consejos, revisiones reales de sitios y clips cortos de QA-lab URL Review. Copia un texto, comparte una publicación o descarga su imagen.',
 		follow: 'Síguenos',
 		kinds: {
 			all: 'Todo',
@@ -185,6 +193,7 @@ const COPY = {
 			advice: 'Buenas prácticas',
 			compare: 'Comparativas',
 			myth: 'Mito vs. realidad',
+			problem_seed: 'Problemas del sitio',
 			quiz: 'Preguntas',
 			term: 'Glosario',
 			skit: 'Sketches',
@@ -201,6 +210,7 @@ const COPY = {
 			advice: 'Buena práctica',
 			compare: 'Comparativa',
 			myth: 'Mito vs. realidad',
+			problem_seed: 'Problema del sitio',
 			quiz: 'Pregunta',
 			term: 'Glosario',
 			skit: 'Sketch',
@@ -288,7 +298,8 @@ const COPY = {
 		softPlaceholder: 'tu-sitio.com',
 		softRun: 'Ejecutar',
 		softHint:
-			'Pega una URL pública para ver gauges reales y el hallazgo principal sin cuenta. Desbloquear luego lanza la auditoría completa.',
+			SLOGAN.es.long +
+			' Pega una URL pública para ver gauges reales y el hallazgo principal sin cuenta. Desbloquear luego lanza la auditoría completa.',
 		nav: { review: 'URL Review', live: 'Informes en vivo', guide: 'Guía' },
 		accessibility: 'Accesibilidad',
 		legal: 'Aviso legal',
@@ -305,10 +316,12 @@ const COPY = {
 		card: {
 			title: 'Todas as publicações,',
 			em: 'em um só lugar.',
-			sub: 'Dicas, análises de sites e clipes em seis idiomas.',
+			sub: SLOGAN.pt.long,
 		},
 		rss: { description: 'Cada publicação do QA-lab URL Review: dicas, análises reais de sites e clipes curtos.' },
-		lead: 'Dicas, análises reais de sites e clipes curtos do QA-lab URL Review. Copie uma legenda, compartilhe uma publicação ou baixe a imagem.',
+		lead:
+			SLOGAN.pt.long +
+			' Dicas, análises reais de sites e clipes curtos do QA-lab URL Review. Copie uma legenda, compartilhe uma publicação ou baixe a imagem.',
 		follow: 'Siga a gente',
 		kinds: {
 			all: 'Tudo',
@@ -321,6 +334,7 @@ const COPY = {
 			advice: 'Boas práticas',
 			compare: 'Comparativos',
 			myth: 'Mito ou verdade',
+			problem_seed: 'Problemas do site',
 			quiz: 'Quizzes',
 			term: 'Glossário',
 			skit: 'Esquetes',
@@ -337,6 +351,7 @@ const COPY = {
 			advice: 'Boa prática',
 			compare: 'Comparativo',
 			myth: 'Mito ou verdade',
+			problem_seed: 'Problema do site',
 			quiz: 'Quiz',
 			term: 'Glossário',
 			skit: 'Esquete',
@@ -424,7 +439,8 @@ const COPY = {
 		softPlaceholder: 'seu-site.com',
 		softRun: 'Executar',
 		softHint:
-			'Cole uma URL pública para ver gauges reais e o principal achado sem conta. Desbloquear depois inicia a auditoria completa.',
+			SLOGAN.pt.long +
+			' Cole uma URL pública para ver gauges reais e o principal achado sem conta. Desbloquear depois inicia a auditoria completa.',
 		nav: { review: 'URL Review', live: 'Relatórios ao vivo', guide: 'Guia' },
 		accessibility: 'Acessibilidade',
 		legal: 'Aviso legal',
@@ -438,9 +454,11 @@ const COPY = {
 		description:
 			'Alle Beiträge von QA-lab URL Review auf YouTube, TikTok, LinkedIn, X und Facebook an einem Ort: Tipps zu QA, SEO, GEO, Barrierefreiheit und Sicherheit, echte Website-Prüfungen und kurze Clips. Kopieren, teilen oder herunterladen.',
 		h1: 'Alle Beiträge an einem Ort.',
-		card: { title: 'Alle Beiträge', em: 'an einem Ort.', sub: 'Tipps, Website-Prüfungen und Clips in sechs Sprachen.' },
+		card: { title: 'Alle Beiträge', em: 'an einem Ort.', sub: SLOGAN.de.long },
 		rss: { description: 'Jeder Beitrag von QA-lab URL Review: Tipps, echte Website-Prüfungen und kurze Clips.' },
-		lead: 'Tipps, echte Website-Prüfungen und kurze Clips von QA-lab URL Review. Kopieren Sie einen Text, teilen Sie einen Beitrag oder laden Sie das Bild herunter.',
+		lead:
+			SLOGAN.de.long +
+			' Tipps, echte Website-Prüfungen und kurze Clips von QA-lab URL Review. Kopieren Sie einen Text, teilen Sie einen Beitrag oder laden Sie das Bild herunter.',
 		follow: 'Folgen Sie uns',
 		kinds: {
 			all: 'Alle',
@@ -453,6 +471,7 @@ const COPY = {
 			advice: 'Best Practices',
 			compare: 'Vergleiche',
 			myth: 'Mythos oder Fakt',
+			problem_seed: 'Site-Probleme',
 			quiz: 'Quiz',
 			term: 'Glossar',
 			skit: 'Sketche',
@@ -469,6 +488,7 @@ const COPY = {
 			advice: 'Best Practice',
 			compare: 'Vergleich',
 			myth: 'Mythos oder Fakt',
+			problem_seed: 'Site-Problem',
 			quiz: 'Quiz',
 			term: 'Glossar',
 			skit: 'Sketch',
@@ -556,7 +576,8 @@ const COPY = {
 		softPlaceholder: 'ihre-seite.de',
 		softRun: 'Starten',
 		softHint:
-			'Fügen Sie eine öffentliche URL ein, um echte Anzeigen und den Top-Fund ohne Konto zu sehen. Freischalten startet danach die vollständige Prüfung.',
+			SLOGAN.de.long +
+			' Fügen Sie eine öffentliche URL ein, um echte Anzeigen und den Top-Fund ohne Konto zu sehen. Freischalten startet danach die vollständige Prüfung.',
 		nav: { review: 'URL Review', live: 'Live-Berichte', guide: 'Leitfaden' },
 		accessibility: 'Barrierefreiheit',
 		legal: 'Rechtliches',
@@ -573,10 +594,12 @@ const COPY = {
 		card: {
 			title: 'Toutes les publications,',
 			em: 'au même endroit.',
-			sub: 'Conseils, revues de sites et clips en six langues.',
+			sub: SLOGAN.fr.long,
 		},
 		rss: { description: 'Chaque publication de QA-lab URL Review : conseils, vraies revues de sites et clips courts.' },
-		lead: 'Conseils, vraies revues de sites et clips courts de QA-lab URL Review. Copiez un texte, partagez une publication ou téléchargez son image.',
+		lead:
+			SLOGAN.fr.long +
+			' Conseils, vraies revues de sites et clips courts de QA-lab URL Review. Copiez un texte, partagez une publication ou téléchargez son image.',
 		follow: 'Suivez-nous',
 		kinds: {
 			all: 'Tout',
@@ -589,6 +612,7 @@ const COPY = {
 			advice: 'Bonnes pratiques',
 			compare: 'Comparatifs',
 			myth: 'Mythe ou réalité',
+			problem_seed: 'Problèmes de site',
 			quiz: 'Quiz',
 			term: 'Glossaire',
 			skit: 'Sketchs',
@@ -605,6 +629,7 @@ const COPY = {
 			advice: 'Bonne pratique',
 			compare: 'Comparatif',
 			myth: 'Mythe ou réalité',
+			problem_seed: 'Problème de site',
 			quiz: 'Quiz',
 			term: 'Glossaire',
 			skit: 'Sketch',
@@ -688,7 +713,8 @@ const COPY = {
 		softPlaceholder: 'votre-site.fr',
 		softRun: 'Lancer',
 		softHint:
-			'Collez une URL publique pour voir de vrais scores et le constat principal sans compte. Débloquer lance ensuite l’audit complet.',
+			SLOGAN.fr.long +
+			' Collez une URL publique pour voir de vrais scores et le constat principal sans compte. Débloquer lance ensuite l’audit complet.',
 		nav: { review: 'URL Review', live: 'Rapports en direct', guide: 'Guide' },
 		accessibility: 'Accessibilité',
 		legal: 'Mentions légales',
@@ -705,10 +731,12 @@ const COPY = {
 		card: {
 			title: 'Tutti i post,',
 			em: 'in un unico posto.',
-			sub: 'Consigli, revisioni di siti e clip in sei lingue.',
+			sub: SLOGAN.it.long,
 		},
 		rss: { description: 'Ogni post di QA-lab URL Review: consigli, revisioni reali di siti e clip brevi.' },
-		lead: 'Consigli, revisioni reali di siti e clip brevi di QA-lab URL Review. Copia un testo, condividi un post o scarica la sua immagine.',
+		lead:
+			SLOGAN.it.long +
+			' Consigli, revisioni reali di siti e clip brevi di QA-lab URL Review. Copia un testo, condividi un post o scarica la sua immagine.',
 		follow: 'Seguici',
 		kinds: {
 			all: 'Tutto',
@@ -721,6 +749,7 @@ const COPY = {
 			advice: 'Buone pratiche',
 			compare: 'Confronti',
 			myth: 'Mito o realtà',
+			problem_seed: 'Problemi del sito',
 			quiz: 'Quiz',
 			term: 'Glossario',
 			skit: 'Sketch',
@@ -737,6 +766,7 @@ const COPY = {
 			advice: 'Buona pratica',
 			compare: 'Confronto',
 			myth: 'Mito o realtà',
+			problem_seed: 'Problema del sito',
 			quiz: 'Quiz',
 			term: 'Glossario',
 			skit: 'Sketch',
@@ -820,7 +850,8 @@ const COPY = {
 		softPlaceholder: 'tuo-sito.it',
 		softRun: 'Avvia',
 		softHint:
-			'Incolla un URL pubblico per vedere gauge reali e il rilievo principale senza account. Sblocca poi avvia l’audit completo.',
+			SLOGAN.it.long +
+			' Incolla un URL pubblico per vedere gauge reali e il rilievo principale senza account. Sblocca poi avvia l’audit completo.',
 		nav: { review: 'URL Review', live: 'Report dal vivo', guide: 'Guida' },
 		accessibility: 'Accessibilità',
 		legal: 'Note legali',

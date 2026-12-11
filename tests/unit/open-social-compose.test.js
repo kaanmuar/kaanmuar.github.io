@@ -104,6 +104,13 @@ test('Telegram: a compare quiz is a quiz poll carrying the card and caption, the
 	]);
 	assert.equal(reply[0].body.cover, base.url);
 	assert.deepEqual(uses(c.telegram(base)), ['image']);
+	const album = c.telegram(Object.assign({}, base, { story: { url: 'https://example.com/story.jpg' } }));
+	assert.deepEqual(uses(album), ['album+image+story', 'image']);
+	assert.equal(album[0].method, 'sendMediaGroup');
+	assert.deepEqual(album[0].body.media, [
+		{ type: 'photo', media: base.url, caption: base.text },
+		{ type: 'photo', media: 'https://example.com/story.jpg' },
+	]);
 });
 
 test('Instagram: the voiced clip is a reel shared to the feed with the card as cover, then a card and clip carousel (#2702)', () => {

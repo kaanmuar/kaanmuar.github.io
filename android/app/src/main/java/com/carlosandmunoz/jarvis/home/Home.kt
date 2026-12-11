@@ -10,16 +10,20 @@ import android.os.Build
 import android.service.quicksettings.TileService
 import com.carlosandmunoz.jarvis.R
 import androidx.glance.appwidget.updateAll
+import androidx.work.BackoffPolicy
 import androidx.work.Constraints
 import androidx.work.CoroutineWorker
 import androidx.work.Data
 import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.ExistingWorkPolicy
+import androidx.work.ForegroundInfo
 import androidx.work.NetworkType
 import androidx.work.OneTimeWorkRequestBuilder
+import androidx.work.OutOfQuotaPolicy
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
+import androidx.core.app.NotificationCompat
 import com.carlosandmunoz.jarvis.BuildConfig
 import com.carlosandmunoz.jarvis.JarvisApp
 import com.carlosandmunoz.jarvis.MainActivity
@@ -37,6 +41,7 @@ import com.carlosandmunoz.jarvis.data.prim
 import com.carlosandmunoz.jarvis.data.str
 import com.carlosandmunoz.jarvis.data.text
 import com.carlosandmunoz.jarvis.ui.CHIPS
+import com.carlosandmunoz.jarvis.ui.cyberOpen
 import com.carlosandmunoz.jarvis.ui.Marketing
 import java.io.File
 import java.util.concurrent.TimeUnit
@@ -46,6 +51,9 @@ import kotlinx.serialization.json.JsonObject
 object Home {
     const val EXTRA_ACTION = "jarvis.action"
     private const val WORK = "jarvis-home"
+    /** Skip the 30-minute poll when a push/refresh landed inside this window (#4534). */
+    private const val LAST_FETCH_KEY = "home.last_fetch_at"
+    private const val SKIP_POLL_MS = 25 * 60_000L
 
     /** [note] is JarvisCore.systemsNote: down connections or low readiness, named once the briefing is empty (#2266). */
     data class Status(val readiness: Double?, val alerts: Int, val warns: Int, val note: String = "") {
@@ -124,7 +132,8 @@ object Home {
             Need("social", id, p.str("title") ?: "Social pick", listOfNotNull("Social pick", p.str("source")).joinToString(" · "), "info")
         }
         val rules = snap.objs("proposals").mapNotNull { p ->
-            Need("proposal", p.str("key") ?: return@mapNotNull null, p.str("title") ?: return@mapNotNull null, null, p.str("level") ?: "info", tab = p.str("tab")?.let(::route))
+            val key = p.str("key") ?: return@mapNotNull null
+            Need("proposal", key, p.str("title") ?: return@mapNotNull null, null, p.str("level") ?: "info", tab = if (cyberOpen(key)) "cyber" else p.str("tab")?.let(::route))
         }
         return sends + approve + rules
     }
@@ -135,8 +144,9 @@ object Home {
         return snap.objs("briefing").mapNotNull { b ->
             val text = b.str("text") ?: return@mapNotNull null
             val product = b.str("product")
-            val label = product?.let { p -> CHIPS.firstOrNull { it.first == p }?.second ?: p.replaceFirstChar { it.uppercase() } }
-            Alert(b.str("level") ?: "info", text, label, product?.let(::route) ?: "overview")
+            val cyber = cyberOpen(b.str("key"))
+            val label = if (cyber) "Cyber" else product?.let { p -> CHIPS.firstOrNull { it.first == p }?.second ?: p.replaceFirstChar { it.uppercase() } }
+            Alert(b.str("level") ?: "info", text, label, if (cyber) "cyber" else product?.let(::route) ?: "overview")
         }.sortedBy { a -> rank.indexOf(a.level).let { if (it < 0) rank.size else it } }
     }
 
@@ -334,8 +344,8 @@ object Home {
 
     private fun humanize(name: String) = name.replace(Regex("([a-z])([A-Z])"), "$1 $2").replace('-', ' ').lowercase().replaceFirstChar { it.uppercase() }
 
-    /** A product chip opens Products on that chip; anything else is a tab name. */
-    private fun route(target: String) = if (CHIPS.any { it.first == target }) "products:$target" else target
+    /** A product chip opens Products on that chip; anything else is a tab name. Public for deep links (#3208). */
+    fun route(target: String) = if (CHIPS.any { it.first == target }) "products:$target" else target
 
     /** The notices and social picks behind Needs you, as last fetched; a debug fixture carries them as "notices" and "socialHub". */
     fun waiting(context: Context, snap: JsonObject): Pair<JsonObject?, JsonObject?> {
@@ -352,8 +362,17 @@ object Home {
         if (days(app) != 1) runCatching { app.api.fetch("snapshot", 1) }
         runCatching { app.api.fetch("notices", 1) }
         runCatching { app.api.fetch("social-proposals", 1) }
+        if (ok) markFetched(app)
         redraw(context)
         return ok
+    }
+
+    private fun markFetched(app: JarvisApp) = app.vault.put(LAST_FETCH_KEY, System.currentTimeMillis().toString())
+
+    /** True when a push or refresh already updated the snapshot recently (#4534). */
+    fun recentlyFetched(app: JarvisApp, withinMs: Long = SKIP_POLL_MS): Boolean {
+        val at = app.vault.get(LAST_FETCH_KEY)?.toLongOrNull() ?: return false
+        return System.currentTimeMillis() - at < withinMs
     }
 
     suspend fun redraw(context: Context) {
@@ -395,15 +414,29 @@ object Home {
 
     fun schedule(context: Context) {
         val net = Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()
-        WorkManager.getInstance(context).enqueueUniquePeriodicWork(WORK, ExistingPeriodicWorkPolicy.KEEP,
-            PeriodicWorkRequestBuilder<RefreshWorker>(30, TimeUnit.MINUTES).setConstraints(net).build())
+        WorkManager.getInstance(context).enqueueUniquePeriodicWork(
+            WORK,
+            ExistingPeriodicWorkPolicy.KEEP,
+            PeriodicWorkRequestBuilder<RefreshWorker>(30, TimeUnit.MINUTES)
+                .setConstraints(net)
+                .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 30, TimeUnit.SECONDS)
+                .build()
+        )
     }
 
-    /** A push just changed the picture: refresh now rather than at the next half hour. */
+    /** A push just changed the picture: refresh now rather than at the next half hour (#4533 expedited). */
     fun refreshSoon(context: Context) {
         val net = Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()
-        WorkManager.getInstance(context).enqueueUniqueWork("$WORK-now", ExistingWorkPolicy.REPLACE,
-            OneTimeWorkRequestBuilder<RefreshWorker>().setConstraints(net).build())
+        WorkManager.getInstance(context).enqueueUniqueWork(
+            "$WORK-now",
+            ExistingWorkPolicy.REPLACE,
+            OneTimeWorkRequestBuilder<RefreshWorker>()
+                .setConstraints(net)
+                .setInputData(Data.Builder().putBoolean("soon", true).build())
+                .setExpedited(OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST)
+                .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 15, TimeUnit.SECONDS)
+                .build()
+        )
     }
 
     /** The saved snapshots a section push touches: the app's range, and the one-day copy behind "today" when kept. */
@@ -413,9 +446,12 @@ object Home {
 
     /** A section push (#2509): fetch the sections it names in the background, one push after the other. */
     fun refreshSections(context: Context, data: Map<String, String>) {
+        val wm = WorkManager.getInstance(context)
+        // Drop a queued full refresh so it doesn't race the section fetch (#4534).
+        wm.cancelUniqueWork("$WORK-now")
         val net = Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()
         val input = Data.Builder().putString("sections", data["sections"]).putString("versions", data["versions"]).putString("days", data["days"]).build()
-        WorkManager.getInstance(context).enqueueUniqueWork("$WORK-sections", ExistingWorkPolicy.APPEND_OR_REPLACE,
+        wm.enqueueUniqueWork("$WORK-sections", ExistingWorkPolicy.APPEND_OR_REPLACE,
             OneTimeWorkRequestBuilder<SectionsWorker>().setConstraints(net).setInputData(input).build())
     }
 
@@ -428,6 +464,7 @@ object Home {
             if (only.isEmpty()) true else runCatching { app.api.snapshot(d, only) }.isSuccess.also { fetched = true }
         }.all { it }
         if (fetched) {
+            markFetched(app)
             redraw(context)
             com.carlosandmunoz.jarvis.push.Push.cancelPeerNotices(app, data["sections"].orEmpty().split(","))
         }
@@ -436,13 +473,15 @@ object Home {
 
     fun stop(context: Context) = WorkManager.getInstance(context).cancelUniqueWork(WORK)
 
-    /** Opens the app on a tab ("products:outreach", "products:marketing", "products:legal", … also pick the chip), optionally running an action once open. */
-    fun open(context: Context, tab: String, action: String? = null): Intent =
-        Intent(context, MainActivity::class.java)
+    /** Opens the app on a tab ("products:outreach", …). With [action], routes through non-exported TrustedOpenActivity (#4527). */
+    fun open(context: Context, tab: String, action: String? = null): Intent {
+        val dest = if (action != null) com.carlosandmunoz.jarvis.TrustedOpenActivity::class.java else MainActivity::class.java
+        return Intent(context, dest)
             .setAction(Intent.ACTION_VIEW)
             .putExtra(com.carlosandmunoz.jarvis.push.Push.EXTRA_TAB, tab)
             .apply { if (action != null) putExtra(EXTRA_ACTION, action) }
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+    }
 
     fun canPin(context: Context) = AppWidgetManager.getInstance(context).isRequestPinAppWidgetSupported
 
@@ -477,9 +516,22 @@ object Home {
 
 class RefreshWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result {
-        if (!(applicationContext as JarvisApp).auth.signedIn) { Home.redraw(applicationContext); return Result.success() }
+        val app = applicationContext as JarvisApp
+        if (!app.auth.signedIn) { Home.redraw(applicationContext); return Result.success() }
+        // Periodic poll: skip when a section push or refresh already landed (#4534).
+        if (!inputData.getBoolean("soon", false) && Home.recentlyFetched(app)) {
+            Home.redraw(applicationContext)
+            return Result.success()
+        }
         return if (Home.refresh(applicationContext)) Result.success() else Result.retry()
     }
+
+    // Expedited work needs a silent notification before Android 12 (#4533).
+    override suspend fun getForegroundInfo(): ForegroundInfo = ForegroundInfo(
+        0x4A42,
+        NotificationCompat.Builder(applicationContext, "test").setSmallIcon(R.drawable.ic_stat_jarvis)
+            .setContentTitle("Jarvis").setContentText("Updating numbers").setSilent(true).build()
+    )
 }
 
 class SectionsWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {

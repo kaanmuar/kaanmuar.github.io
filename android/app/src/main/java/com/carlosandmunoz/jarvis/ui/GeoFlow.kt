@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -40,6 +41,8 @@ import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
@@ -257,8 +260,17 @@ private fun GeoTimeline(tl: JsonObject?, cc: String?, name: String?, s: UiState,
         if (groups.isEmpty()) Muted(if (name != null) "No campaign with a start date reaches $name yet." else "No campaign has a start date yet.")
         else TimelineChart(tl, groups, markers, camp) { id -> camp = if (camp == id) null else id }
         val undated = rows.filter { it.str("start").isNullOrEmpty() }
-        if (undated.isNotEmpty()) Text("No start date: " + undated.joinToString(", ") { "${it.str("name")} (${it.str("raw") ?: it.str("status")})" }, color = J.muted, fontSize = 13.sp,
-            modifier = Modifier.clickable { camp = undated.first().str("id") })
+        if (undated.isNotEmpty()) {
+            val undatedLabel = "No start date: " + undated.joinToString(", ") { "${it.str("name")} (${it.str("raw") ?: it.str("status")})" }
+            Text(
+                undatedLabel,
+                color = J.muted,
+                fontSize = 13.sp,
+                modifier = Modifier.heightIn(min = 48.dp)
+                    .clickable(onClickLabel = "Open undated campaign") { camp = undated.first().str("id") }
+                    .semantics { contentDescription = undatedLabel }
+            )
+        }
         rows.firstOrNull { it.str("id") == camp }?.let { r -> CampaignSheet(r, s, vm, ask) }
         Muted("Bars run from each campaign's start to today, or to when it stopped when Jarvis knows: a holiday pause, else Instantly's last change. " +
             (if (cc != null) "Only the campaigns with leads in this country. " else "") + "Triangles are the calendar's dates. Tap a bar for Pause or Activate.")
@@ -288,6 +300,7 @@ private fun TimelineChart(tl: JsonObject, groups: List<GeoFlow.Group>, markers: 
         val widthPx = with(density) { maxWidth.toPx() }
         Canvas(
             Modifier.fillMaxWidth().height(heightDp).background(Color(0xFF0A141B), RoundedCornerShape(10.dp))
+                .semantics { contentDescription = "Campaign timeline; tap a bar for details" }
                 .pointerInput(hits) { detectTapGestures { p -> hits.firstOrNull { p.y >= it.first && p.y < it.second }?.let { tap(it.third) } } }
         ) {
             val px = { v: Float -> v * density.density }

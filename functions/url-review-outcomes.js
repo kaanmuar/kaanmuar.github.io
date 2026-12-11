@@ -1,12 +1,26 @@
 'use strict';
 
 /**
- * Outcome packs for growth outreach and report surfacing (#4296).
+ * Outcome packs for growth outreach and report surfacing (#4296, #4950 / #4904).
  * Maps URL Review finding areas and curated scenarios to commerce / marketing /
- * engagement / security buckets with fix-kit CTAs.
+ * engagement / security buckets with fix-kit CTAs. Non-cyber lanes (forms, privacy,
+ * media) follow the same shape as accessibility and security packs; optional lanes
+ * gate on dedicated module files when present.
  */
 
+const fs = require('fs');
+const path = require('path');
 const scenarios = require('./url-review-scenarios');
+
+function laneModulePresent(base) {
+	return fs.existsSync(path.join(__dirname, base + '.js'));
+}
+
+const LANE_MODULES = {
+	forms: laneModulePresent('url-review-forms-ux'),
+	privacy: laneModulePresent('url-review-privacy'),
+	media: laneModulePresent('url-review-media'),
+};
 
 const SCENARIO_IDS = new Set(scenarios.SCENARIOS.map((row) => row.scenarioId));
 
@@ -41,13 +55,25 @@ const OUTCOMES = [
 	},
 	{
 		outcomeId: 'engagement',
-		label: 'Forms and inclusive UX',
+		label: 'Accessibility and inclusive UX',
 		findingAreas: ['Accessibility'],
 		scenarioIds: ['cold-a11y-labels', 'cold-a11y-alt', 'cold-legal-a11y-labels', 'cold-b2b-a11y-labels'],
 		primaryCta: {
 			text: 'Fix labels and image alt text',
 			actionType: 'fix_package',
 			targetSlug: 'accessibility',
+		},
+	},
+	{
+		outcomeId: 'privacy',
+		label: 'Privacy notices and data use',
+		findingAreas: ['Privacy'],
+		findingKeyPrefixes: LANE_MODULES.privacy ? [] : ['an-privacy', 'an-chat-privacy'],
+		scenarioIds: ['warm-an-privacy', 'warm-legal-an-privacy'],
+		primaryCta: {
+			text: 'Publish and link a privacy notice beside tags and forms',
+			actionType: 'trial',
+			targetSlug: 'privacy-notice',
 		},
 	},
 	{
@@ -58,9 +84,7 @@ const OUTCOMES = [
 			'warm-sec-csp',
 			'warm-sec-dmarc',
 			'warm-an-consent',
-			'warm-an-privacy',
 			'warm-saas-an-consent',
-			'warm-legal-an-privacy',
 			'warm-legal-sec-hsts',
 		],
 		primaryCta: {
@@ -70,6 +94,40 @@ const OUTCOMES = [
 		},
 	},
 ];
+
+if (LANE_MODULES.forms) {
+	OUTCOMES.splice(3, 0, {
+		outcomeId: 'forms',
+		label: 'Forms and conversion paths',
+		findingAreas: ['Forms'],
+		findingKeyPrefixes: ['forms-', 'ux-overflow'],
+		scenarioIds: [
+			'cold-forms-label',
+			'cold-forms-submit',
+			'cold-b2b-forms-submit',
+			'cold-forms-overflow',
+		],
+		primaryCta: {
+			text: 'Fix form labels, submit buttons, and fixed-width layout',
+			actionType: 'fix_package',
+			targetSlug: 'accessibility',
+		},
+	});
+}
+
+if (LANE_MODULES.media) {
+	OUTCOMES.push({
+		outcomeId: 'media',
+		label: 'Media, captions, and transcripts',
+		findingAreas: ['Media'],
+		scenarioIds: [],
+		primaryCta: {
+			text: 'Add captions or transcripts for on-page video',
+			actionType: 'trial',
+			targetSlug: 'media-captions',
+		},
+	});
+}
 
 const BY_SCENARIO = new Map();
 for (const pack of OUTCOMES) {
@@ -99,6 +157,22 @@ function findingsInAreas(findings, areas) {
 	return normalizeFindings(findings).filter((item) => areaSet.has(item.area));
 }
 
+function findingKey(item) {
+	return typeof item.key === 'string' ? item.key : typeof item.id === 'string' ? item.id : '';
+}
+
+function findingsForPack(pack, findings) {
+	const list = normalizeFindings(findings);
+	const areaSet = new Set(pack.findingAreas || []);
+	const prefixes = pack.findingKeyPrefixes || [];
+	if (!prefixes.length) return findingsInAreas(findings, pack.findingAreas);
+	return list.filter((item) => {
+		if (areaSet.has(item.area)) return true;
+		const key = findingKey(item);
+		return prefixes.some((prefix) => key === prefix || key.startsWith(prefix));
+	});
+}
+
 function countVerdicts(rows) {
 	const counts = { open: 0, pass: 0, risk: 0, fail: 0 };
 	for (const item of rows) {
@@ -115,13 +189,9 @@ function countVerdicts(rows) {
 }
 
 function packMatchesFindings(pack, findings) {
-	const rows = findingsInAreas(findings, pack.findingAreas);
+	const rows = findingsForPack(pack, findings);
 	if (rows.some((item) => item.verdict === 'fail' || item.verdict === 'risk')) return true;
-	const keys = new Set(
-		normalizeFindings(findings)
-			.map((item) => (typeof item.key === 'string' ? item.key : typeof item.id === 'string' ? item.id : ''))
-			.filter(Boolean)
-	);
+	const keys = new Set(normalizeFindings(findings).map(findingKey).filter(Boolean));
 	for (const scenarioId of pack.scenarioIds) {
 		const scenario = scenarios.SCENARIOS.find((row) => row.scenarioId === scenarioId);
 		if (scenario && scenario.findingIds.some((id) => keys.has(id))) return true;
@@ -141,7 +211,7 @@ function build(ctx) {
 	const ctxSafe = ctx || {};
 	const findings = ctxSafe.findings;
 	return OUTCOMES.map((pack) => {
-		const rows = findingsInAreas(findings, pack.findingAreas);
+		const rows = findingsForPack(pack, findings);
 		const counts = countVerdicts(rows);
 		return {
 			outcomeId: pack.outcomeId,
@@ -161,6 +231,7 @@ function build(ctx) {
 
 module.exports = {
 	OUTCOMES,
+	LANE_MODULES,
 	outcomesForFindings,
 	outcomeForScenario,
 	build,

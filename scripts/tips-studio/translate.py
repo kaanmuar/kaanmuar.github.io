@@ -116,6 +116,7 @@ def gemini(batch, lang):
         },
         ensure_ascii=False,
     ).encode()
+    payment = False
     for attempt in range(3):
         try:
             req = urllib.request.Request(
@@ -129,7 +130,15 @@ def gemini(batch, lang):
             raise ValueError("Gemini returned %s strings for %d" % (len(out) if isinstance(out, list) else "no", len(batch)))
         except Exception as err:
             print("gemini retry", lang, err, file=sys.stderr)
+            if "402" in str(err) or "Payment Required" in str(err):
+                payment = True
+                break
             time.sleep(10 * (attempt + 1))
+    # Billing/quota dead on the Gemini key: leave English for this batch so a Mac-filled
+    # i18n cache (or --drop-slips) can still finish the render (#4581).
+    if payment:
+        print("Gemini Payment Required; keeping English for this %s batch" % lang, file=sys.stderr)
+        return list(batch)
     raise RuntimeError("Gemini could not translate a batch to " + lang)
 
 

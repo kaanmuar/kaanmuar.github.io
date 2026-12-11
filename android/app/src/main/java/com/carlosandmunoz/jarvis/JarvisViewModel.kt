@@ -26,18 +26,21 @@ import com.carlosandmunoz.jarvis.voice.Listener
 import com.carlosandmunoz.jarvis.update.Updater
 import com.carlosandmunoz.jarvis.voice.Voice
 import java.io.File
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 
-enum class Tab(val label: String) { Overview("Overview"), Products("Products"), Business("Business"), Traffic("Traffic"), Systems("Systems") }
+enum class Tab(val label: String) { Overview("Overview"), Products("Products"), Cyber("Cyber"), Business("Business"), Traffic("Traffic"), Systems("Systems") }
 
 data class Chat(val question: String, val answer: String?, val error: Boolean = false, val spoken: Boolean = false)
 
@@ -114,8 +117,17 @@ class JarvisViewModel(app: Application) : AndroidViewModel(app) {
     private val fixture = File(app.filesDir, "jarvis/fixture.json").takeIf { BuildConfig.DEBUG && it.exists() }
 
     init {
-        if (fixture != null) _state.update { it.copy(signedIn = true, email = "fixture", snapshot = JSON.parseToJsonElement(fixture.readText()) as JsonObject, savedAt = fixture.lastModified()) }
-        else if (auth.signedIn) { showSaved(); refresh(); syncPush() }
+        if (fixture != null) {
+            // #4535: fixture parse off main.
+            viewModelScope.launch {
+                val snap = withContext(Dispatchers.IO) {
+                    runCatching { JSON.parseToJsonElement(fixture.readText()) as JsonObject }.getOrNull()
+                }
+                if (snap != null) _state.update {
+                    it.copy(signedIn = true, email = "fixture", snapshot = snap, savedAt = fixture.lastModified())
+                }
+            }
+        } else if (auth.signedIn) { showSaved(); refresh(); syncPush() }
         viewModelScope.launch { Home.redraw(jarvis) }
         viewModelScope.launch { combine(listener.state, handsFree.heard, handsFree.on) { mine, hf, on -> if (on) hf else mine }.collect { h -> _state.update { it.copy(heard = h) } } }
         viewModelScope.launch { handsFree.on.collect { on -> _state.update { it.copy(handsFree = on) } } }
@@ -229,6 +241,22 @@ class JarvisViewModel(app: Application) : AndroidViewModel(app) {
         }
         loadNotices()
         loadSocial()
+    }
+
+    /** #2676: when the kept snapshot is older than the server's 5-minute TTL, refresh on resume (no loading flash). */
+    fun refreshIfStale() {
+        if (fixture != null) return
+        val s = _state.value
+        if (!isSnapshotStale(s.signedIn, s.loading, s.savedAt)) return
+        val days = s.days
+        viewModelScope.launch {
+            runCatching { api.snapshot(days) }
+                .onSuccess { saved ->
+                    if (_state.value.days == days) _state.update { it.copy(snapshot = saved.json, savedAt = saved.at, error = null) }
+                    Home.redraw(jarvis)
+                }
+            // Keep the on-screen snapshot if the network fails; pull-to-refresh still surfaces errors.
+        }
     }
 
     fun brief() {
@@ -548,6 +576,29 @@ class JarvisViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    fun decideSocialAll(decision: String) {
+        val key = "social:all"
+        _state.update { it.copy(running = it.running + key) }
+        keep("Saving every social decision") {
+            runCatching {
+                if (fixture == null) api.call("social-decide-all", _state.value.days, mapOf("decision" to JsonPrimitive(decision)))
+                else JsonObject(mapOf("message" to JsonPrimitive("Done."), "ok" to JsonPrimitive(true)))
+            }
+                .onSuccess { out ->
+                    _state.update { s ->
+                        s.copy(
+                            running = s.running - key,
+                            proposals = emptyList(),
+                            toast = out.str("message") ?: if (decision == "approved") "Approved all." else "Dismissed all.",
+                        )
+                    }
+                    loadSocial()
+                }
+                .onFailure { e -> fail(e) { it.copy(running = it.running - key, toast = e.message ?: "Failed.") } }
+            told()
+        }
+    }
+
     /** Pending URL Review CSAT quotes (#3557): approve → CV testimonial + Social hub pick. */
     fun loadCsatQuotes() {
         if (fixture != null) return
@@ -572,10 +623,53 @@ class JarvisViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    fun decideCsatAll(decision: String) {
+        val ids = _state.value.csatQuotes.orEmpty().mapNotNull { it.str("id") }
+        if (ids.isEmpty()) return
+        val key = "csat:all"
+        _state.update { it.copy(running = it.running + key) }
+        keep("Saving every CSAT decision") {
+            runCatching {
+                if (fixture == null)
+                    api.call(
+                        "csat-testimonial-decide",
+                        _state.value.days,
+                        mapOf("ids" to JsonArray(ids.map { JsonPrimitive(it) }), "decision" to JsonPrimitive(decision)),
+                    )
+                else JsonObject(mapOf("message" to JsonPrimitive("Done."), "ok" to JsonPrimitive(true)))
+            }
+                .onSuccess { out ->
+                    _state.update { s ->
+                        s.copy(running = s.running - key, csatQuotes = emptyList(), toast = out.str("message") ?: "Done.")
+                    }
+                    loadCsatQuotes()
+                }
+                .onFailure { e -> fail(e) { it.copy(running = it.running - key, toast = e.message ?: "Failed.") } }
+            told()
+        }
+    }
+
     fun postNow() = act("post-now", "social-post-now") { out -> loadSocial(); out.str("note") ?: "Started." }
 
     /** Studio (#1981): starts studio-render.yml; the PR with clip links follows when the render is done. */
     fun startRender(request: Map<String, String>) = act("studio-render", "studio-render", request.mapValues { JsonPrimitive(it.value) }) { out -> loadSocial(); out.str("note") ?: "Started." }
+
+    fun decideNoticeAll(send: Boolean) {
+        val key = "notice:all"
+        _state.update { it.copy(running = it.running + key) }
+        keep(if (send) "Sending every ready notice" else "Dropping every notice") {
+            runCatching {
+                if (fixture == null) api.call("notice-decide-all", _state.value.days, mapOf("send" to JsonPrimitive(send)))
+                else JsonObject(mapOf("message" to JsonPrimitive("Done."), "ok" to JsonPrimitive(true)))
+            }
+                .onSuccess { out ->
+                    _state.update { s -> s.copy(running = s.running - key, toast = out.str("message") ?: "Done.") }
+                    loadNotices()
+                }
+                .onFailure { e -> fail(e) { it.copy(running = it.running - key, toast = e.message ?: "Failed.") } }
+            told()
+        }
+    }
 
     /** Send (one email to each address in emails) or Drop a pending owner notice. */
     fun decideNotice(domain: String, send: Boolean, emails: List<String>) {
@@ -602,9 +696,15 @@ class JarvisViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /** #4535: read + parse the kept snapshot on IO, then publish on Main. */
+    private var showSavedJob: Job? = null
     private fun showSaved() {
-        val saved = api.saved("snapshot", _state.value.days)
-        _state.update { it.copy(snapshot = saved?.json, savedAt = saved?.at ?: 0) }
+        val days = _state.value.days
+        showSavedJob?.cancel()
+        showSavedJob = viewModelScope.launch {
+            val saved = withContext(Dispatchers.IO) { api.saved("snapshot", days) }
+            if (_state.value.days == days) _state.update { it.copy(snapshot = saved?.json, savedAt = saved?.at ?: 0) }
+        }
     }
 
     private fun signedIn() {
@@ -624,6 +724,23 @@ class JarvisViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             runCatching { block() }.onFailure { e -> _state.update { it.copy(authError = e.message ?: "Sign-in failed.") } }
             _state.update { it.copy(busy = false) }
+        }
+    }
+
+    companion object {
+        /** Server snapshot TTL (#2676); resume refresh when the kept copy is older than this. */
+        const val STALE_MS = 5 * 60 * 1000L
+
+        fun isSnapshotStale(
+            signedIn: Boolean,
+            loading: Boolean,
+            savedAt: Long,
+            now: Long = System.currentTimeMillis(),
+            staleMs: Long = STALE_MS,
+        ): Boolean {
+            if (!signedIn || loading) return false
+            if (savedAt > 0 && now - savedAt < staleMs) return false
+            return true
         }
     }
 }

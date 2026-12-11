@@ -481,6 +481,15 @@ test("Pages on main's newest commit runs again at once; other risky runs go on t
 		cards_only: true,
 	});
 
+	const oversized = autoAt([
+		Object.assign(run(25, 'Pages', 'head', '.github/workflows/pages.yml'), {
+			cause: "the Pages artifact is over GitHub's 1 GiB cap (exceeds the allowed size of 1 GB): drop media/social-posts",
+		}),
+	]);
+	const skipped = await actions.autoRun({ db: fakeDb(), now: MONDAY_10, settings: {}, ops: oversized.ops });
+	assert.deepEqual(oversized.calls.reruns, []);
+	assert.ok(skipped.done.some((r) => /oversized/.test(r.target) && /1 GiB/.test(r.detail || '')));
+
 	const behind = autoAt([run(23, 'Pages', 'old', '.github/workflows/pages.yml')]);
 	const moved = await actions.autoRun({ db: fakeDb(), now: MONDAY_10, settings: {}, ops: behind.ops });
 	assert.deepEqual([dispatched, behind.calls.reruns, moved.queued.length], [['.github/workflows/pages.yml'], [], 0]);

@@ -58,6 +58,10 @@ test("the ticket's sectors are all there", () => {
 		'crypto',
 		'media',
 		'agency',
+		'aesthetics',
+		'fashion',
+		'jewelry',
+		'optical',
 	];
 	want.forEach((k) => assert.ok(SD.sectorOf(k), k));
 });
@@ -76,6 +80,12 @@ test('every peer key is a peer-sectors.json sector, and peer keys map back to th
 	assert.equal(SD.matchSector('crypto-exchange'), 'crypto');
 	assert.equal(SD.matchSector('Hotel'), 'hotel');
 	assert.equal(SD.matchSector('plumber'), '');
+	assert.equal(SD.matchSector('fashion-retailer'), 'fashion');
+	assert.equal(SD.matchSector('jewelry-store'), 'jewelry');
+	assert.equal(SD.matchSector('cosmetic-surgery'), 'aesthetics');
+	assert.equal(SD.matchSector('optician'), 'optical');
+	assert.equal(SD.matchSector('eye-clinic'), 'optical');
+	assert.equal(SD.matchSector('nail-salon'), 'salon');
 });
 
 test('ranking, caps, areas and search queries follow the priority and what the site carries', () => {

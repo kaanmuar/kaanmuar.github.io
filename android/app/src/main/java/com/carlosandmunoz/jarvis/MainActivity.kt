@@ -6,8 +6,10 @@ import android.content.pm.PackageManager
 import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
+import android.view.WindowManager
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.compose.material3.MaterialTheme
@@ -31,7 +33,6 @@ import com.carlosandmunoz.jarvis.ui.LockScreen
 import kotlinx.coroutines.delay
 import com.carlosandmunoz.jarvis.ui.MainScreen
 import com.carlosandmunoz.jarvis.ui.SignInScreen
-import com.carlosandmunoz.jarvis.home.Home
 import com.carlosandmunoz.jarvis.push.Push
 import com.carlosandmunoz.jarvis.update.WhatsNew
 import com.carlosandmunoz.jarvis.update.WhatsNewDialog
@@ -45,6 +46,8 @@ class MainActivity : FragmentActivity() {
     private var openTab by mutableStateOf<String?>(null)
     private var pendingAction by mutableStateOf<String?>(null)
     private var whatsNew by mutableStateOf<List<String>?>(null)
+    /** Blocks overlapping BiometricPrompt.authenticate from onStart + Unlock (#4528). */
+    private var prompting = false
     private val askNotifications = registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -52,10 +55,16 @@ class MainActivity : FragmentActivity() {
         enableEdgeToEdge(SystemBarStyle.dark(Color.TRANSPARENT), SystemBarStyle.dark(Color.TRANSPARENT))
         lockOn = vault.flag("lock", true) && canLock()
         openTab = tabOf(intent)
-        pendingAction = intent.getStringExtra(Home.EXTRA_ACTION)
+        // Actions only via TrustedOpenActivity → JarvisApp (#4527); ignore intent extras from foreign apps.
+        pendingAction = (application as JarvisApp).takeTrustedAction()
         whatsNew = if (savedInstanceState == null) WhatsNew.take(this) else savedInstanceState.getStringArrayList(WHATS_NEW)
         setContent {
             JarvisTheme {
+                // #4528: blank Recents/screenshots while the vault lock UI (and biometric sheet) is up.
+                SideEffect {
+                    if (locked) window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+                    else window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
+                }
                 Backdrop {
                     val s by vm.state.collectAsStateWithLifecycle()
                     val form = LocalForm.current
@@ -81,12 +90,12 @@ class MainActivity : FragmentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         tabOf(intent)?.let { openTab = it }
-        intent.getStringExtra(Home.EXTRA_ACTION)?.let { pendingAction = it }
+        (application as JarvisApp).takeTrustedAction()?.let { pendingAction = it }
     }
 
-    /** Pushes and widgets pass the tab as an extra; the watch opens jarvis://open/<tab>. */
+    /** Pushes and widgets pass the tab as an extra; the watch opens jarvis://open/<tab>. Bare chips become products:<chip> (#3208). */
     private fun tabOf(intent: Intent): String? =
-        intent.getStringExtra(Push.EXTRA_TAB) ?: intent.data?.takeIf { it.scheme == "jarvis" }?.lastPathSegment ?: intent.data?.let { "overview" }
+        DeepLink.tab(intent.getStringExtra(Push.EXTRA_TAB), intent.data)
 
     /** Shortcut actions: "brief" asks Gemini for today's briefing, "sweep" starts the sweepReviews job. */
     private fun run(action: String) {
@@ -109,6 +118,9 @@ class MainActivity : FragmentActivity() {
         if (lockOn && vm.state.value.signedIn && System.currentTimeMillis() - leftAt > LOCK_AFTER_MS) {
             locked = true
             prompt()
+        } else if (vm.state.value.signedIn && !locked) {
+            // #2676: refresh when the kept snapshot is older than the server's 5-minute TTL.
+            vm.refreshIfStale()
         }
     }
 
@@ -120,12 +132,20 @@ class MainActivity : FragmentActivity() {
     private fun canLock() = BiometricManager.from(this).canAuthenticate(BIOMETRIC_WEAK or DEVICE_CREDENTIAL) == BiometricManager.BIOMETRIC_SUCCESS
 
     private fun prompt() {
+        if (prompting || !locked) return
+        prompting = true
         val info = BiometricPrompt.PromptInfo.Builder().setTitle("Unlock Jarvis").setAllowedAuthenticators(BIOMETRIC_WEAK or DEVICE_CREDENTIAL).build()
         BiometricPrompt(this, ContextCompat.getMainExecutor(this), object : BiometricPrompt.AuthenticationCallback() {
             override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
+                prompting = false
                 locked = false
                 leftAt = System.currentTimeMillis()
+                vm.refreshIfStale()
             }
+            override fun onAuthenticationError(errorCode: Int, errString: CharSequence) {
+                prompting = false
+            }
+            // Failed attempt: prompt stays open for retry — keep prompting = true.
         }).authenticate(info)
     }
 

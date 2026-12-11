@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
@@ -33,6 +34,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.layoutId
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -107,7 +111,21 @@ fun OverviewScreen(s: UiState, vm: JarvisViewModel, open: (String) -> Unit) {
         Muted("Visits for the sites, opens for URL Review, messages for the inbox, events for the hub.")
     }
 
-    Panel("Briefing", Modifier.layoutId(WIDE), id = "briefing", trailing = { FoldAllButton(); TextButton(onClick = vm::brief, enabled = !s.briefBusy) { Text(if (s.briefBusy) "Thinking…" else if (s.brief == null) "Ask Gemini" else "Again", maxLines = 1, softWrap = false) } }) {
+    Panel("Briefing", Modifier.layoutId(WIDE), id = "briefing", trailing = {
+        FoldAllButton()
+        TextButton(
+            onClick = vm::brief,
+            enabled = !s.briefBusy,
+            modifier = Modifier.heightIn(min = 48.dp).semantics {
+                contentDescription = when {
+                    s.briefBusy -> "Gemini briefing in progress"
+                    s.brief == null -> "Ask Gemini for briefing"
+                    else -> "Regenerate Gemini briefing"
+                }
+                testTag = "briefing_ask_gemini"
+            }
+        ) { Text(if (s.briefBusy) "Thinking…" else if (s.brief == null) "Ask Gemini" else "Again", maxLines = 1, softWrap = false) }
+    }) {
         s.brief?.let { text ->
             Text(text, fontSize = 14.sp)
             Row { ActionButton("Email it to me", "email-briefing" in s.running) { vm.act("email-briefing", "email-briefing", mapOf("text" to JsonPrimitive(text))) { if (it.bool("sent") == true) "Briefing sent." else "Mail is off." } } }
@@ -136,6 +154,33 @@ fun OverviewScreen(s: UiState, vm: JarvisViewModel, open: (String) -> Unit) {
 
     Goals(snap.objs("goals"))
 
+    // Live feed, systems rings and product mix (#2784, #4522) — same fields as web overview panels.
+    Panel("Live feed", id = "overview-feed") {
+        val feed = snap.objs("feed")
+        if (feed.isEmpty()) Muted("No events yet.")
+        else feed.take(40).forEach { f ->
+            StatusRow("info", f.str("text") ?: "", ago(f.str("at")))
+        }
+    }
+    Panel("Systems at a glance", id = "overview-rings") {
+        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Ring(snap.num("readiness"), "READY")
+            snap.ext("speed").objs("pages").forEach { p ->
+                Ring(
+                    if (p.bool("ok") == true) p.num("score") else null,
+                    (p.str("name") ?: "").replace("URL Review", "Review").take(12).ifEmpty { "PAGE" }
+                )
+            }
+        }
+    }
+    val mixRows = listOf("cv", "studio", "lab").map { key ->
+        val name = PRODUCTS.toMap()[key] ?: key
+        name to (snap.obj("products").obj(key).obj("totals").num("visits") ?: 0.0)
+    } + listOf("URL Review (opens)" to (snap.obj("products").obj("review").obj("totals").num("opens") ?: 0.0))
+    if (mixRows.any { it.second > 0 }) Panel("Visits by product", id = "overview-mix") {
+        BarChart(mixRows.map { it.second }, mixRows.map { it.first }, J.violet)
+    } else Panel("Visits by product", id = "overview-mix") { Muted("No visits in this range.") }
+
     val money = snap.ext("money")
     if (money != null) Panel("Money", id = "overview-money") {
         KpiPairs(listOf(
@@ -147,7 +192,13 @@ fun OverviewScreen(s: UiState, vm: JarvisViewModel, open: (String) -> Unit) {
 
 @Composable
 private fun ProductRow(name: String, kpi: String, series: List<Double>, delta: String?, dir: Int, onClick: () -> Unit) {
-    Row(Modifier.fillMaxWidth().tilt(4f).clickable(onClick = onClick).padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(
+        Modifier.fillMaxWidth().tilt(4f).heightIn(min = 48.dp)
+            .clickable(onClickLabel = "Open $name", onClick = onClick)
+            .semantics { contentDescription = "$name, $kpi" }
+            .padding(vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
         Column(Modifier.width(110.dp)) {
             Text(name, fontSize = 14.sp)
             Text(kpi, color = J.muted, fontSize = 12.sp)
@@ -174,18 +225,55 @@ fun kpiVs(label: String, now: Double?, prior: Double?, alert: Boolean = false, s
 }
 
 @Composable
-fun Goals(goals: List<JsonObject>) {
-    if (goals.isEmpty()) return
-    Panel("Goals", id = "overview-goals") {
-        goals.forEach { g ->
-            Column {
-                Row {
-                    Text(g.str("label") ?: "", fontSize = 13.sp, modifier = Modifier.weight(1f))
-                    Text(fmt(g.num("value")) + " / " + fmt(g.num("target")), fontFamily = Mono, fontSize = 12.sp, color = J.level(g.str("status")))
-                }
-                GlowBar(((g.num("pct") ?: 0.0) / 100).toFloat(), J.level(g.str("status")))
-                Text((g.str("status") ?: "").replace('-', ' ') + (g.num("projected")?.let { " · on pace for " + fmt(it) } ?: ""), color = J.dim, fontSize = 11.sp)
+fun Goals(goals: List<JsonObject>, product: String? = null) {
+    val list = if (product == null) goals else goals.filter { it.str("product") == product }
+    if (list.isEmpty() && product != null) return
+    // Literal ids so jarvis-panel-ids can see overview-goals and $product-goals (#4522).
+    if (product == null) Panel("Goals", id = "overview-goals") { GoalRows(list) }
+    else Panel("Goals", id = "$product-goals") { GoalRows(list) }
+}
+
+@Composable
+private fun GoalRows(goals: List<JsonObject>) {
+    if (goals.isEmpty()) {
+        Muted("No goals yet.")
+        return
+    }
+    goals.forEach { g ->
+        Column {
+            Row {
+                Text(g.str("label") ?: "", fontSize = 13.sp, modifier = Modifier.weight(1f))
+                Text(fmt(g.num("value")) + " / " + fmt(g.num("target")), fontFamily = Mono, fontSize = 12.sp, color = J.level(g.str("status")))
             }
+            GlowBar(((g.num("pct") ?: 0.0) / 100).toFloat(), color = J.level(g.str("status")))
+            Text((g.str("status") ?: "").replace('-', ' ') + (g.num("projected")?.let { " · on pace for " + fmt(it) } ?: ""), color = J.dim, fontSize = 11.sp)
+        }
+    }
+}
+
+/** GA4 content-group card per site product (#4522). Groups match web GA_GROUP; studio/lab keep an empty panel for id parity. */
+private val GA_GROUP = mapOf(
+    "cv" to "CV site",
+    "review" to "QA-lab URL Review",
+    "studio" to "QA Studio",
+    "lab" to "QA Lab",
+)
+
+@Composable
+private fun Ga4Card(snap: JsonObject?, product: String) {
+    val group = GA_GROUP[product] ?: return
+    val ga = snap.ext("ga4")
+    val row = ga.objs("groups").firstOrNull { it.str("group") == group }
+    Panel("GA4 · $group", id = "$product-ga4") {
+        when {
+            row != null -> KpiPairs(listOf(
+                kpiVs("GA4 sessions", row.num("sessions"), row.num("priorSessions")),
+                kpiVs("Users", row.num("users"), row.num("priorUsers")),
+                KpiData("Engagement", pct(row.num("engagement"))),
+                KpiData("Avg session", (row.num("duration")?.let { "${it.toInt()}s" } ?: "—"))
+            ))
+            ga?.bool("ok") == false -> Muted(ga.str("error") ?: "GA4 failed.")
+            else -> Muted("No GA4 rows for this group. GA4 only counts visitors who allowed analytics.")
         }
     }
 }
@@ -194,14 +282,14 @@ fun Goals(goals: List<JsonObject>) {
 
 /** Product sub-tabs, pinned above the scroll with Edit layout (#4350). */
 @Composable
-fun ProductChips(product: String, pick: (String) -> Unit) {
+fun ProductChips(product: String, pick: (String) -> Unit, modifier: Modifier = Modifier) {
     val chips = rememberScrollState()
     LaunchedEffect(product, chips.maxValue) {
         val i = CHIPS.indexOfFirst { it.first == product }.coerceAtLeast(0)
         val n = (CHIPS.size - 1).coerceAtLeast(1)
         chips.animateScrollTo(chips.maxValue * i / n)
     }
-    Row(Modifier.fillMaxWidth().horizontalScroll(chips).padding(horizontal = 14.dp, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(modifier.fillMaxWidth().horizontalScroll(chips).padding(horizontal = 14.dp, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         CHIPS.forEach { (key, name) -> GlassChip(name, key == product) { pick(key) } }
     }
 }
@@ -232,6 +320,7 @@ private fun ProductBody(s: UiState, vm: JarvisViewModel, product: String) {
         KpiGrid(p.objs("kpis"))
         p.obj("anomaly")?.let { a -> Text("Unusual last day: ${fmt(a.num("last"))} against an average of ${fmt(a.num("mean"))} (z ${a.num("z")})", color = J.amber, fontSize = 12.sp) }
     }
+    Goals(snap.objs("goals"), product = product)
     if (product == "review") {
         PeoplePanel(s)
         LocalPanel(s)
@@ -240,6 +329,16 @@ private fun ProductBody(s: UiState, vm: JarvisViewModel, product: String) {
         })
         CsatPanel(p.obj("csat"))
         CsatQuotesPanel(s, vm)
+        Panel("Mailed reports", id = "review-reports") {
+            val reports = snap.objs("reports")
+            if (reports.isEmpty()) Muted("No mailed reports yet.")
+            else reports.take(20).forEach { x ->
+                KeyRow(
+                    listOfNotNull(x.str("period"), x.str("label")).joinToString(" ").ifBlank { "Report" },
+                    "opens ${fmt(x.num("opens"))} · reviews ${fmt(x.num("reviews"))} · ours ${fmt(x.num("ours"))} · ${fmt(x.num("paidUsd"))} USD"
+                )
+            }
+        }
     }
 
     val series = p.obj("series")
@@ -254,6 +353,7 @@ private fun ProductBody(s: UiState, vm: JarvisViewModel, product: String) {
     Heatmap(grid, p.str("peak"), id = "$product-heat")
 
     if (product in setOf("cv", "studio", "lab", "review", "hub")) PageHealth(snap, product)
+    if (product in GA_GROUP.keys) Ga4Card(snap, product)
 
     (p["lists"] as? JsonObject)?.keys?.forEach { key -> TopList(humanize(key), p.obj("lists").pairs(key), id = "$product-${kebab(key)}") }
 
@@ -344,7 +444,11 @@ private fun CsatQuotesPanel(s: UiState, vm: JarvisViewModel) {
     Panel("CSAT quotes to approve" + if (list.isNotEmpty()) " (${list.size})" else "", id = "review-csat-pending") {
         if (s.csatQuotes == null) Muted("Reading pending CSAT quotes…")
         else if (list.isEmpty()) Muted("No CSAT quotes are waiting.")
-        else Muted("Approve publishes on the CV and adds a Social hub pick. Nothing posts until you approve.")
+        else Muted("Approve publishes on the CV and adds a Social hub pick. Nothing posts until you approve. Approve All decides every waiting quote (#4579).")
+        if (list.size > 1) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            ActionButton("Approve All · ${list.size}", "csat:all" in s.running) { vm.decideCsatAll("approved") }
+            TextButton({ vm.decideCsatAll("dismissed") }, enabled = "csat:all" !in s.running) { Text("Dismiss All", color = J.muted, fontSize = 13.sp) }
+        }
         list.take(12).forEach { row ->
             val id = row.str("id").orEmpty()
             val busy = "csat:$id" in s.running
@@ -361,24 +465,50 @@ private fun CsatQuotesPanel(s: UiState, vm: JarvisViewModel) {
     }
 }
 
+private val CYBER_ASKS = listOf(
+    "Which countries are hottest on the cyber-attack map, and which of our reports or customers are exposed?",
+    "What should I do first about critical cyber threats, pending delistings and exposed customers?",
+    "Summarize the last 24 hours of attack traffic and the cyber headlines."
+)
+
+/** The cyber-attack map, its charts and KPIs, who is exposed, and the decisions and questions that follow (#4556). */
+@Composable
+fun CyberScreen(s: UiState, vm: JarvisViewModel) {
+    val lines = s.snapshot.objs("briefing").filter { cyberOpen(it.str("key")) }
+    if (lines.isNotEmpty()) Panel("Decisions", id = "cyber-brief") {
+        lines.forEach { StatusRow(it.str("level"), it.str("text") ?: "") }
+    }
+    CyberMapPanel(s)
+    ThreatsPanel(s)
+    ExposedPanel(s)
+    Panel("Actions", id = "cyber-actions") {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { RunJob(s, vm, "threatFeeds", "Refresh threat feeds") }
+        Muted("Starts the threat feeds job: GDELT, CISA KEV, DROP and Feodo. Pull down after it stores to refresh this tab.")
+    }
+    Panel("Ask Jarvis", id = "cyber-ask") {
+        Muted("Answers use the numbers already on this phone, including the map, exposure and the threat ledger.")
+        CYBER_ASKS.forEach { q ->
+            TextButton(onClick = { vm.ask(q) }, enabled = s.chat.none { it.question == q && it.answer == null }) { Text(q, fontSize = 13.sp) }
+        }
+        s.chat.lastOrNull { it.question in CYBER_ASKS }?.let { turn ->
+            Text(turn.question, color = J.cyan, fontSize = 12.sp)
+            if (turn.answer == null) Muted("Thinking…") else Text(turn.answer, color = if (turn.error) J.pink else J.text, fontSize = 14.sp)
+        }
+    }
+}
+
 @Composable
 private fun ReviewOps(s: UiState, vm: JarvisViewModel) {
     val health = s.snapshot.ext("health")
     RescuePanel(s)
     FixesPanel(s)
     ChecksPanel(s)
-    CyberMapPanel(s)
-    ExposedPanel(s)
-    ThreatsPanel(s)
     val alerts = health.obj("alerts").objs("latest")
     if (alerts.isNotEmpty()) Panel("Review alerts", id = "review-alerts") { alerts.take(10).forEach { StatusRow("warn", it.str("title") ?: it.str("kind") ?: "", ago(it.str("at")), it.str("url")) } }
     Panel("Actions", id = "review-ops") {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             RunJob(s, vm, "sweepReviews", "Sweep reviews")
             RunJob(s, vm, "rerunReviewFailures", "Re-run failures")
-        }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            RunJob(s, vm, "threatFeeds", "Threat feeds")
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { listOf("daily", "weekly").forEach { SendReport(s, vm, "review", it) } }
         var host by remember { mutableStateOf("") }
@@ -576,6 +706,18 @@ fun BusinessScreen(s: UiState, vm: JarvisViewModel) {
             KeyRow("Stripe", money.at("stripe").str("mode") ?: "—")
         }
     }
+    // PayPal and Stripe facts (web business-paypal, #4522).
+    Panel("PayPal and Stripe", id = "business-paypal") {
+        if (!money.isOk()) { Muted(money.str("error") ?: "Asking PayPal…"); return@Panel }
+        Needs(money)
+        val pp = money.obj("paypal")
+        KeyRow("Open PayPal disputes", pp.num("disputesOpen")?.let { fmt(it) } ?: "—", if ((pp.num("disputesOpen") ?: 0.0) > 0) J.amber else J.text)
+        pp.obj("transactions")?.let { t ->
+            KeyRow("PayPal in range", "${fmt(t.num("count"))} payments · $${fmt(t.num("grossUsd"), 2)} gross · $${fmt(t.num("feesUsd"), 2)} fees · $${fmt(t.num("netUsd"), 2)} net")
+        }
+        KeyRow("Refunded in range", "$" + fmt(money.num("refundsUsd"), 2))
+        KeyRow("Stripe", when (money.obj("stripe").str("mode")) { "live" -> "live"; "test" -> "test key only, checkout uses PayPal"; else -> "not set up" })
+    }
     val empties = Empties()
     val wide = snap.obj("wide")
     val mix = wide.pairs("revenue")
@@ -648,8 +790,18 @@ fun BusinessScreen(s: UiState, vm: JarvisViewModel) {
         val videos = social.obj("youtube").objs("videos")
         if (videos.isNotEmpty()) Panel("YouTube", id = "business-youtube") { videos.take(10).forEach { v -> KeyRow(v.str("title") ?: "", "${fmt(v.num("views"))} views", url = v.str("id")?.let { "https://youtu.be/$it" }) } }
     }
+    // Visits from social networks, read from the CV and URL Review source lists (web business-social-visits, #4522).
+    val socialVisits = listOf("cv", "review").flatMap { snap.obj("products").obj(it).obj("lists").pairs("sources") }
+        .filter { SOCIAL_SOURCE.containsMatchIn(it.first) }
+        .groupBy { it.first.replace(Regex("\\s*\\(.*\\)$"), "") }
+        .map { (k, rows) -> k to rows.sumOf { it.second } }.sortedByDescending { it.second }
+    if (socialVisits.isEmpty()) Panel("Visits that came from social", id = "business-social-visits") { Muted("No visits from social links in this range.") }
+    else TopList("Visits that came from social", socialVisits, id = "business-social-visits")
     NoDataRow(empties.items)
 }
+
+/** The networks jarvis-core SOCIAL matches in a traffic source label. */
+private val SOCIAL_SOURCE = Regex("linkedin|facebook|youtube|tiktok|instagram|threads|twitter|\\bx\\b|t\\.co|buffer|reddit|telegram|\\bt\\.me\\b", RegexOption.IGNORE_CASE)
 
 // Plays, likes, shares and comments of every clip we posted, per network and per clip (#2018).
 @Composable
@@ -712,6 +864,11 @@ fun TrafficScreen(s: UiState) {
             Text("views ${fmt(g.num("views"))} · engaged ${pct(g.num("engagement"))} · ${delta(g.num("sessions"), g.num("priorSessions")) ?: ""}", color = J.dim, fontSize = 11.sp)
         }
         BarChart(ga.objs("daily").map { it.num("sessions") ?: 0.0 }, ga.objs("daily").map { it.str("date") ?: "" })
+    }
+    if (ga.isOk()) Panel("GA4 sessions and users per day", Modifier.layoutId(WIDE), id = "traffic-daily") {
+        val daily = ga.objs("daily")
+        LineChart(listOf("Sessions" to daily.map { it.num("sessions") ?: 0.0 }, "Users" to daily.map { it.num("users") ?: 0.0 }), daily.map { it.str("date") ?: "" },
+            listOf(J.cyan, J.amber), title = "GA4 sessions and users each day", yLabel = "sessions or users per day", xLabel = "Day")
     }
     TopList("GA4 countries", ga.pairs("countries"), id = "traffic-countries")
     TopList("GA4 sources", ga.pairs("sources"), id = "traffic-sources")
@@ -792,6 +949,20 @@ fun MailHealth(box: JsonObject?) {
     }
 }
 
+/** The consoles the web Systems tab links (admin-jarvis.js LINKS). */
+private val CONSOLE_LINKS = listOf(
+    "Review desk" to "https://us-central1-carlosm-interactive-cv.cloudfunctions.net/reviewUrl/desk",
+    "Failed runs" to "https://us-central1-carlosm-interactive-cv.cloudfunctions.net/reviewUrl/desk/failures",
+    "GitHub board" to "https://github.com/orgs/carlosandmunoz-hq/projects/1",
+    "GitHub Actions" to "https://github.com/kaanmuar/kaanmuar.github.io/actions",
+    "GA4" to "https://analytics.google.com/analytics/web/#/p495572902/reports/intelligenthome",
+    "Search Console" to "https://search.google.com/search-console?resource_id=sc-domain:carlosandmunoz.com",
+    "Cloudflare" to "https://dash.cloudflare.com/",
+    "Firebase console" to "https://console.firebase.google.com/project/carlosm-interactive-cv/overview",
+    "Cloud Scheduler" to "https://console.cloud.google.com/cloudscheduler?project=carlosm-interactive-cv",
+    "Function logs" to "https://console.cloud.google.com/logs/query?project=carlosm-interactive-cv"
+)
+
 @Composable
 fun SystemsScreen(s: UiState, vm: JarvisViewModel) {
     val snap = s.snapshot
@@ -829,6 +1000,19 @@ fun SystemsScreen(s: UiState, vm: JarvisViewModel) {
         val up = snap.ext("uptime")
         up.objs("pages").forEach { p -> StatusRow(if (p.bool("ok") == true) "good" else "alert", p.str("name") ?: "", if (p.bool("ok") == true) "${p.num("status")?.toInt()} · ${fmt(p.num("ms"))} ms · ${bytes(p.num("bytes"))}" else (p.str("error") ?: "down"), p.str("url")) }
         up.num("tlsDaysLeft")?.let { KeyRow("TLS certificate", "${it.toInt()} days left", if (it < 14) J.pink else J.green) }
+    }
+    // Readiness ring, console links and the ops_runs table (web systems-ready, systems-links, systems-ops; #4522).
+    Panel("Readiness", id = "systems-ready") {
+        Ring(snap.num("readiness"), "READY", 120)
+        Muted("Share of checks that pass: scheduled jobs, CI on main, uptime and PageSpeed within your limits (Settings).")
+    }
+    Panel("Consoles", Modifier.layoutId(WIDE), id = "systems-links") {
+        CONSOLE_LINKS.forEach { (label, url) -> KeyRow(label, "↗", J.cyan, url) }
+    }
+    Panel("Job runs (ops_runs)", Modifier.layoutId(WIDE), id = "systems-ops") {
+        val runs = snap.ext("health").objs("jobs")
+        if (runs.isEmpty()) Muted(snap.ext("health").str("error") ?: "Not loaded.")
+        runs.forEach { StatusRow(if (it.bool("ok") == false) "alert" else "good", it.str("job") ?: "", listOfNotNull(ago(it.str("endedAt")), if (it.bool("ok") == false) "failed" else "ok", it.str("error") ?: it.str("note")).filter { s -> s.isNotBlank() }.joinToString(" · ")) }
     }
     Panel("PageSpeed", id = "systems-speed") {
         snap.ext("speed").objs("pages").forEach { p -> KeyRow(p.str("name") ?: "", p.num("score")?.let { fmt(it) } ?: (p.str("error") ?: "—"), score(p.num("score")), p.str("url")) }
@@ -877,8 +1061,8 @@ fun SystemsScreen(s: UiState, vm: JarvisViewModel) {
             val freeUsed = fs.num("readsFreePct")
             val freeWarn = snap.obj("thresholds").num("firestoreFreePct") ?: 80.0
             KpiPairs(listOf(
-                KpiData("Function runs", fmt(f.num("executions"))), KpiData("Failure rate", pct(f.num("failureRate")), alert = (f.num("failureRate") ?: 0.0) > 0.02),
-                KpiData("Gemini calls", fmt(g.num("requests"))), KpiData("Gemini errors", pct(g.num("errorRate")), alert = (g.num("errorRate") ?: 0.0) > 0.05),
+                KpiData("Function runs", fmt(f.num("executions"))), KpiData("Failure rate", pct(f.num("failureRate")), alert = (f.num("failureRate") ?: 0.0) > 2.0),
+                KpiData("Gemini calls", fmt(g.num("requests"))), KpiData("Gemini errors", pct(g.num("errorRate")), alert = (g.num("errorRate") ?: 0.0) > 5.0),
                 KpiData("Firestore reads today (Pacific)", fmt(fs.num("reads"))), KpiData("Free reads used", if (freeUsed == null) "—" else "${fmt(freeUsed)}%", alert = (freeUsed ?: 0.0) >= freeWarn),
                 KpiData("Users", fmt(u.num("total"))), KpiData("New users", fmt(u.num("newInRange")))
             ))

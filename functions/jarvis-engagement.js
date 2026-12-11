@@ -130,6 +130,80 @@ async function expire(deps) {
 	return n;
 }
 
+/**
+ * Warn Carlos before waiting engagement decisions expire (#4579): field replies and trial DMs.
+ * CST windows via E.expiryWarnAt: overnight (1–8am Chicago) → previous night 20:00; otherwise ≥1h before.
+ * One summary push per kind per scout run; marks actions.<kind>.expiryWarnedAt so each fires once.
+ */
+async function warnExpiring(deps) {
+	const { db, now, push } = deps;
+	if (!push) return { warned: 0, replies: 0, dms: 0 };
+	const at = new Date(now).toISOString();
+	let warned = 0;
+	const out = { warned: 0, replies: 0, dms: 0, overnight: false, networks: {} };
+	for (const [action, label, tag] of [
+		['reply', 'replies', 'jarvis-engage-expiry-warn'],
+		['dm', 'DMs', 'jarvis-engage-dm-expiry-warn'],
+	]) {
+		const snap = await db
+			.collection('engagement_posts')
+			.where('actions.' + action + '.status', '==', 'waiting')
+			.limit(200)
+			.get();
+		const due = snap.docs
+			.map((d) => ({ ref: d.ref, key: d.id, doc: Object.assign({ key: d.id }, d.data()) }))
+			.filter((row) => E.needsExpiryWarn((row.doc.actions || {})[action], now));
+		if (!due.length) continue;
+		const byNet = {};
+		due.forEach((row) => {
+			const net = row.doc.network || '?';
+			byNet[net] = (byNet[net] || 0) + 1;
+			out.networks[net] = (out.networks[net] || 0) + 1;
+		});
+		const counts = Object.keys(byNet)
+			.sort()
+			.map((k) => ((E.NETWORKS[k] || {}).name || k) + ' ' + byNet[k])
+			.join(' · ');
+		const overnight = due.some((row) => {
+			const h = E.chicagoParts(Date.parse(((row.doc.actions || {})[action] || {}).expiresAt || '')).hour;
+			return h >= 1 && h <= 8;
+		});
+		if (overnight) out.overnight = true;
+		const n = due.length;
+		const word = action === 'dm' ? (n === 1 ? 'DM' : 'DMs') : n === 1 ? 'reply' : 'replies';
+		await push({
+			kind: 'engagement',
+			title: overnight
+				? n + ' ' + word + ' expire overnight — approve tonight'
+				: n + ' ' + word + ' expire within an hour',
+			body: counts + '. Open Engagement → Approve All, or approve each draft.',
+			lines: due.slice(0, 5).map((row) => {
+				const r = (row.doc.actions || {})[action] || {};
+				const name = (E.NETWORKS[row.doc.network] || {}).name || row.doc.network;
+				return name + ': ' + String(r.draft || row.doc.about || row.doc.title || '').slice(0, 100);
+			}),
+			tab: 'products:engagement',
+			tag,
+			ref:
+				'engagement-expiry-' +
+				action +
+				':' +
+				due
+					.map((row) => row.key)
+					.slice(0, 8)
+					.join(','),
+		}).catch(() => null);
+		for (const row of due) {
+			await row.ref.update({ ['actions.' + action + '.expiryWarnedAt']: at, updatedAt: at });
+		}
+		warned += n;
+		if (action === 'reply') out.replies = n;
+		else out.dms = n;
+	}
+	out.warned = warned;
+	return out;
+}
+
 /** Authors already planned for a follow in the last 30 days, as "network:handle". */
 async function followed(db, now) {
 	const snap = await db
@@ -560,11 +634,7 @@ async function telegramInvitePass(deps, conf) {
 		const tg = tgApi.createApi(saved.token, { fetchImpl, timeoutMs: 15000, retries: 2 });
 		const ensured = await Invites.ensureGroupInviteLink(tg, saved);
 		link = ensured.link || '';
-		if (link)
-			await db
-				.collection('engagement_private')
-				.doc('telegram')
-				.set({ groupInviteLink: link }, { merge: true });
+		if (link) await db.collection('engagement_private').doc('telegram').set({ groupInviteLink: link }, { merge: true });
 		if (ensured.error) out.error = ensured.error;
 	}
 	if (!link) {
@@ -976,6 +1046,7 @@ async function scout(deps) {
 	const started = Date.now();
 	const conf = await readSettings(db);
 	const expired = await expire(deps).catch(() => 0);
+	const expiryWarn = await warnExpiring(deps).catch(() => ({ warned: 0 }));
 	const creds = await Act.readCreds(db).catch(() => ({}));
 	const site = (deps.site || env.SITE || 'https://carlosandmunoz.com/').replace(/\/?$/, '/');
 	const [read, sweep] = await Promise.all([
@@ -1080,6 +1151,7 @@ async function scout(deps) {
 		drafted: took.drafted,
 		pushed: took.pushed,
 		expired,
+		expiryWarned: (expiryWarn && expiryWarn.warned) || 0,
 		done: sum('done'),
 		dry: sum('dry'),
 		missed: sum('missed'),
@@ -1494,6 +1566,67 @@ async function decideScout(deps, body, by) {
 	};
 }
 
+/**
+ * Approve every waiting field reply and/or trial DM, or only those on one network (#4579).
+ * body.what: "reply" (default) | "dm" | "all". Skips scout trend drafts (noPost) for replies.
+ * Reuses decide() per key so posting / Mac queue / daily counters stay the same as a single Approve.
+ */
+async function decideAll(deps, body, by) {
+	const { db, now } = deps;
+	const network = String((body && body.network) || 'all')
+		.trim()
+		.toLowerCase();
+	const what = String((body && body.what) || 'reply')
+		.trim()
+		.toLowerCase();
+	if (network && network !== 'all' && !E.NETWORKS[network]) throw new Error('Unknown network: ' + network);
+	if (!['reply', 'dm', 'all'].includes(what)) throw new Error('Approve replies, DMs, or all.');
+	const kinds = what === 'all' ? ['reply', 'dm'] : [what];
+	const results = [];
+	for (const action of kinds) {
+		const snap = await db
+			.collection('engagement_posts')
+			.where('actions.' + action + '.status', '==', 'waiting')
+			.limit(200)
+			.get();
+		const docs = snap.docs
+			.map((d) => Object.assign({ key: d.id }, d.data()))
+			.filter((d) => action !== 'reply' || (d.campaign !== SCOUT_CAMPAIGN && d.noPost !== true))
+			.filter((d) => network === 'all' || !network || d.network === network)
+			.filter((d) => {
+				const exp = Date.parse(((d.actions || {})[action] || {}).expiresAt || '');
+				return !Number.isFinite(exp) || exp >= now;
+			})
+			.sort((a, b) => (b.score || 0) - (a.score || 0) || String(a.key).localeCompare(String(b.key)));
+		for (const d of docs) {
+			try {
+				const payload =
+					action === 'dm' ? { key: d.key, decision: 'approve', what: 'dm' } : { key: d.key, decision: 'approve' };
+				const out = await decide(deps, payload, by);
+				results.push({ key: d.key, network: d.network, what: action, ok: true, status: out.status });
+			} catch (error) {
+				results.push({
+					key: d.key,
+					network: d.network,
+					what: action,
+					ok: false,
+					error: String((error && error.message) || error).slice(0, 160),
+				});
+			}
+		}
+	}
+	const approved = results.filter((r) => r.ok).length;
+	const failed = results.filter((r) => !r.ok).length;
+	const label = network && network !== 'all' ? (E.NETWORKS[network] || {}).name || network : 'every network';
+	const kindLabel = what === 'dm' ? 'DM' : what === 'all' ? 'reply/DM' : 'field reply';
+	const message = !results.length
+		? 'No waiting ' + kindLabel + (network && network !== 'all' ? ' on ' + label : '') + '.'
+		: approved
+			? 'Approved ' + approved + ' on ' + label + (failed ? ' (' + failed + ' could not be approved).' : '.')
+			: 'None approved (' + failed + ' failed).';
+	return { approved, failed, total: results.length, network: network || 'all', what, results, message };
+}
+
 /** Approve, edit or dismiss a waiting reply, or a waiting DM (what: "dm"). Approve always queues or sends; never copies to paste (#3461). Scout trend drafts (#3814) only record a decision and never post. */
 async function decide(deps, body, by) {
 	const { db, now, inc } = deps;
@@ -1838,39 +1971,77 @@ async function source(ctx) {
 			);
 		browser
 			.filter((k) => !signed(k))
-			.forEach((k) =>
-				needs.push(
-					/did not sign it back/.test((mac.errors || {})[k] || '')
-						? 'Engagement: ' +
-								E.NETWORKS[k].name +
-								' stayed signed out after the agent put its last session back. Sign in: ' +
-								AGENT +
-								' login ' +
-								k +
-								'.'
-						: 'Engagement: ' +
-								E.NETWORKS[k].name +
-								' is signed out. The Mac agent puts its last session back on its next run; if none is kept, ' +
-								AGENT +
-								' login ' +
-								k +
-								'.'
-				)
-			);
+			.forEach((k) => {
+				const err = (mac.errors || {})[k] || '';
+				const vaultOk = !!(mac.vault && mac.vault[k] && mac.vault[k].valid);
+				if (/HTTP 429|rate limit/i.test(err))
+					needs.push(
+						'Engagement: ' +
+							E.NETWORKS[k].name +
+							' hit a rate limit; leave it alone until the hold ends. Check offline with ' +
+							AGENT +
+							' session-status ' +
+							k +
+							' — do not login-spam (#4523).'
+					);
+				else if (/did not sign it back/.test(err))
+					needs.push(
+						'Engagement: ' +
+							E.NETWORKS[k].name +
+							' stayed signed out after restore' +
+							(vaultOk ? ' (vault still has cookies)' : '') +
+							'. Prefer ' +
+							AGENT +
+							' harvest --cdp 9222 ' +
+							k +
+							' after signing in a headed Chrome, else ' +
+							AGENT +
+							' login ' +
+							k +
+							' (#4523).'
+					);
+				else
+					needs.push(
+						'Engagement: ' +
+							E.NETWORKS[k].name +
+							' is signed out. Next Mac run restores from the vault/kept session; if none, ' +
+							AGENT +
+							' restore-sessions ' +
+							k +
+							' or login ' +
+							k +
+							' (#4523).'
+					);
+			});
 		browser
 			.filter((k) => (mac.blocked || {})[k])
 			.forEach((k) =>
 				needs.push(
 					'Engagement: ' +
 						E.NETWORKS[k].name +
-						' asked for a check (a captcha or unusual activity), so the agent leaves it alone until ' +
+						' is held until ' +
 						mac.blocked[k] +
-						'. Clear it with ' +
+						' (captcha, unusual activity, or HTTP 429). Wait out the hold; offline check: ' +
+						AGENT +
+						' session-status ' +
+						k +
+						'. Only ' +
 						AGENT +
 						' login ' +
 						k +
-						'.'
+						' if the hold is for a captcha you can clear (#4523).'
 				)
+			);
+		const vaultMissing = browser.filter(
+			(k) => signed(k) === false && !(mac.vault && mac.vault[k] && mac.vault[k].valid)
+		);
+		if (vaultMissing.length >= 3)
+			needs.push(
+				'Engagement: Mac session vault empty for ' +
+					vaultMissing.map((k) => E.NETWORKS[k].name).join(', ') +
+					'. After a headed sign-in, ' +
+					AGENT +
+					' snapshot or harvest --cdp 9222 (#4523).'
 			);
 	}
 	if (redditLate)
@@ -1894,29 +2065,44 @@ async function source(ctx) {
 	const approvedDocs = approvedSnap.docs.map((d) => Object.assign({ key: d.id }, d.data()));
 	const waitingDocs = waitingSnap.docs.map((d) => Object.assign({ key: d.id }, d.data()));
 	const TgMon = require('./telegram-monitor');
-	const telegram = await TgMon.summary(
-		{ db, now },
-		waitingDocs.concat(approvedDocs),
-		joins.log,
-		last
-	).catch((error) => ({
-		ok: false,
-		connected: false,
-		invites: {},
-		botAsk: {},
-		botAdd: {},
-		flags: [{ id: 'monitor-error', level: 'bad', text: String(error.message || error).slice(0, 120) }],
-		needs: ['Telegram monitor failed: ' + String(error.message || error).slice(0, 140)],
-		advance: 0,
-		advanceLabel: 'steady',
-	}));
+	const telegram = await TgMon.summary({ db, now }, waitingDocs.concat(approvedDocs), joins.log, last).catch(
+		(error) => ({
+			ok: false,
+			connected: false,
+			invites: {},
+			botAsk: {},
+			botAdd: {},
+			flags: [{ id: 'monitor-error', level: 'bad', text: String(error.message || error).slice(0, 120) }],
+			needs: ['Telegram monitor failed: ' + String(error.message || error).slice(0, 140)],
+			advance: 0,
+			advanceLabel: 'steady',
+		})
+	);
 	(telegram.needs || []).forEach((n) => needs.push(n));
+	const Pulse = require('./engagement-pulse');
+	const pulse = Pulse.build({
+		now,
+		paused: conf.paused,
+		live: conf.live,
+		stale,
+		lastRun: last,
+		mac,
+		reddit,
+		waiting: fieldWaiting.concat(scoutWaiting),
+		used,
+		caps: conf.caps,
+		reportTotals: report.totals,
+	});
+	(pulse.needs || []).forEach((n) => {
+		if (!needs.some((x) => x === n || x.includes(n.slice(0, 40)))) needs.push('Pulse: ' + n);
+	});
 	return {
 		ok: true,
 		settings: conf,
 		paused: conf.paused,
 		live: conf.live,
 		stale,
+		pulse,
 		lastRun: last,
 		metaScout,
 		runs,
@@ -2001,7 +2187,9 @@ module.exports = {
 	resultsTicket,
 	windowOf,
 	decide,
+	decideAll,
 	decideScout,
+	warnExpiring,
 	scoutBrief,
 	loadScoutDrafts,
 	SCOUT_ID,

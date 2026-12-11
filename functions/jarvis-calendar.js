@@ -466,7 +466,7 @@ function remindMessage(list, today) {
 		`${d.name}${d.all ? '' : ' (' + d.ccs.slice(0, 4).join(', ') + (d.ccs.length > 4 ? ' +' + (d.ccs.length - 4) : '') + ')'} in ${d.daysAway} ${d.daysAway === 1 ? 'day' : 'days'}${d.action ? ': ' + d.action : ''}`;
 	return {
 		kind: 'briefing',
-		tab: 'geo',
+		tab: 'products:geo',
 		tag: 'jarvis-calendar-' + today,
 		title: text(`Dates ahead: ${list[0].name}${list.length > 1 ? ' and ' + (list.length - 1) + ' more' : ''}`, 120),
 		body: text(list.slice(0, 4).map(line).join(' · '), 400),
@@ -480,7 +480,7 @@ function pauseMessage(done, resumed) {
 		.concat(resumed.map((p) => `${names(p.campaigns)} resumed after ${p.name} (${p.cc})`));
 	return {
 		kind: 'outreach',
-		tab: 'geo',
+		tab: 'products:geo',
 		tag: 'jarvis-calendar-pause',
 		title: text(
 			done.length

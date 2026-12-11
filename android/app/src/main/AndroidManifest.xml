@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.USE_BIOMETRIC" />
@@ -27,6 +28,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Jarvis">
 
+        <!-- Baseline Profile / Macrobenchmark (#4529): shell profiling for cold-start captures. -->
+        <profileable android:shell="true" tools:targetApi="29" />
+
         <!-- Sentry starts from JarvisApp via Telemetry.init, and only when a DSN is configured (#3836). -->
         <meta-data android:name="io.sentry.auto-init" android:value="false" />
 
@@ -34,6 +38,7 @@
             android:name=".MainActivity"
             android:exported="true"
             android:launchMode="singleTop"
+            android:enableOnBackInvokedCallback="true"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -48,12 +53,20 @@
             </intent-filter>
         </activity>
 
+        <!-- Non-exported: shortcut/widget actions (#4527). Foreign apps cannot forge jarvis.action. -->
+        <activity
+            android:name=".TrustedOpenActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
         <activity
             android:name=".SharePostActivity"
             android:exported="true"
             android:label="@string/share_post_label"
             android:excludeFromRecents="true"
             android:taskAffinity=""
+            android:enableOnBackInvokedCallback="true"
             android:theme="@style/Theme.Jarvis.Sheet"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -74,6 +87,7 @@
             android:label="@string/share_label"
             android:excludeFromRecents="true"
             android:taskAffinity=""
+            android:enableOnBackInvokedCallback="true"
             android:theme="@style/Theme.Jarvis.Sheet"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -90,6 +104,7 @@
             android:excludeFromRecents="true"
             android:taskAffinity=""
             android:launchMode="singleTask"
+            android:enableOnBackInvokedCallback="true"
             android:theme="@style/Theme.Jarvis.Sheet">
             <intent-filter>
                 <action android:name="android.intent.action.ASSIST" />
@@ -220,6 +235,7 @@
             android:exported="false"
             android:excludeFromRecents="true"
             android:taskAffinity=""
+            android:enableOnBackInvokedCallback="true"
             android:theme="@style/Theme.Jarvis.Sheet" />
         <receiver android:name=".home.GoalsWidgetReceiver" android:exported="true" android:label="Jarvis goals">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>

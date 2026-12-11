@@ -12,8 +12,34 @@ const path = require('path');
 
 const DAY = 86400000;
 const DEFAULT_DIR = path.join(__dirname, '..', 'scripts', 'scout-learn');
-const SCOUTS = ['tool', 'engagement', 'field-sweep', 'trending'];
-const ASK_EVERY_MS = { tool: 7 * DAY, engagement: 2 * DAY, 'field-sweep': 3 * DAY, trending: 3 * DAY };
+const SCOUTS = [
+	'tool',
+	'engagement',
+	'field-sweep',
+	'trending',
+	'hound',
+	'buffer-media',
+	'promoter',
+	'agency-prospect',
+	'live-reports',
+	'pages-weight',
+	'url-run',
+	'repo-clones',
+];
+const ASK_EVERY_MS = {
+	tool: 7 * DAY,
+	engagement: 2 * DAY,
+	'field-sweep': 3 * DAY,
+	trending: 3 * DAY,
+	hound: 2 * DAY,
+	'buffer-media': 1 * DAY,
+	promoter: 7 * DAY,
+	'agency-prospect': 7 * DAY,
+	'live-reports': 2 * DAY,
+	'pages-weight': 7 * DAY,
+	'url-run': 2 * DAY,
+	'repo-clones': 7 * DAY,
+};
 const MAX = { lessons: 12, knowledge: 40, odds: 8, exceptions: 12, questions: 5, asked: 30 };
 
 const text = (v, n) =>
@@ -53,6 +79,54 @@ const OPTIONS = {
 		{ id: 'drop', label: 'Drop scout' },
 		{ id: 'later', label: 'Ask later' },
 	],
+	hound: [
+		{ id: 'reply', label: 'Approve reply' },
+		{ id: 'connect', label: 'Queue LinkedIn' },
+		{ id: 'seed', label: 'Publish seed' },
+		{ id: 'skip', label: 'Skip' },
+		{ id: 'later', label: 'Ask later' },
+	],
+	'buffer-media': [
+		{ id: 'remedia', label: 'Run remedia' },
+		{ id: 'ticket', label: 'Ticket it' },
+		{ id: 'ignore', label: 'Ignore' },
+		{ id: 'later', label: 'Ask later' },
+	],
+	promoter: [
+		{ id: 'draft', label: 'Draft intros' },
+		{ id: 'expand-kinds', label: 'Expand kinds' },
+		{ id: 'skip', label: 'Skip batch' },
+		{ id: 'later', label: 'Ask later' },
+	],
+	'agency-prospect': [
+		{ id: 'more-metros', label: 'More metros' },
+		{ id: 'enrich-emails', label: 'Prioritize emails' },
+		{ id: 'hold', label: 'Hold volume' },
+		{ id: 'later', label: 'Ask later' },
+	],
+	'live-reports': [
+		{ id: 'dispatch', label: 'Dispatch catch-up' },
+		{ id: 'cards-only', label: 'Cards only' },
+		{ id: 'ignore', label: 'Ignore' },
+		{ id: 'later', label: 'Ask later' },
+	],
+	'pages-weight': [
+		{ id: 'offload', label: 'Offload to Release' },
+		{ id: 'ticket', label: 'Ticket it' },
+		{ id: 'ignore', label: 'Ignore' },
+		{ id: 'later', label: 'Ask later' },
+	],
+	'url-run': [
+		{ id: 'fix', label: 'Fix pipeline' },
+		{ id: 'ticket', label: 'Ticket it' },
+		{ id: 'ignore', label: 'Ignore' },
+		{ id: 'later', label: 'Ask later' },
+	],
+	'repo-clones': [
+		{ id: 'ticket', label: 'Ticket clone' },
+		{ id: 'ignore', label: 'Ignore fork' },
+		{ id: 'later', label: 'Ask later' },
+	],
 };
 
 function withOptions(scout, q) {
@@ -80,6 +154,12 @@ function emptyState(scout) {
 function normalizeScout(name) {
 	const s = text(name, 40);
 	if (s === 'field') return 'field-sweep';
+	if (s === 'buffer' || s === 'buffer-doc' || s === 'linkedin-media') return 'buffer-media';
+	if (s === 'agency' || s === 'agencies') return 'agency-prospect';
+	if (s === 'promoters') return 'promoter';
+	if (s === 'pages' || s === 'pages-size') return 'pages-weight';
+	if (s === 'url-run-scout' || s === 'urlrun' || s === 'url-report') return 'url-run';
+	if (s === 'clones' || s === 'clone-scout' || s === 'blindar-clones') return 'repo-clones';
 	return SCOUTS.includes(s) ? s : 'tool';
 }
 
@@ -94,19 +174,68 @@ function analyze(scout, stats, prior, now) {
 	const questions = [];
 
 	if (scout === 'tool') {
-		const drift = Number(s.drift) || 0;
+		const teaching =
+			s.teach === true ||
+			(Array.isArray(s.knowledge) && s.knowledge.length) ||
+			(Array.isArray(s.lessons) && s.lessons.length) ||
+			Array.isArray(s.drift) ||
+			Array.isArray(s.traps) ||
+			Array.isArray(s.flags);
+		let drift = 0;
+		if (Array.isArray(s.drift)) {
+			s.drift.forEach((d) => {
+				if (d && d.id && (d.note || d.text))
+					knowledge.push({
+						key: 'ci:' + text(d.id, 40),
+						text: text(d.note || d.text, 240),
+						at,
+					});
+			});
+		} else drift = Number(s.drift) || 0;
 		const candidates = Number(s.candidates) || 0;
-		const traps = Number(s.traps) || 0;
-		const flags = Number(s.flags) || 0;
+		let traps = 0;
+		if (Array.isArray(s.traps)) {
+			s.traps.forEach((t) => {
+				if (t && t.id && (t.note || t.text))
+					knowledge.push({
+						key: 'tool:trap:' + text(t.id, 40),
+						text: text(t.note || t.text, 240),
+						at,
+					});
+			});
+		} else traps = Number(s.traps) || 0;
+		let flags = 0;
+		if (Array.isArray(s.flags)) {
+			s.flags.forEach((f) => {
+				if (f && f.id && (f.note || f.text))
+					knowledge.push({
+						key: 'tool:flag:' + text(f.id, 40),
+						text: text(f.note || f.text, 240),
+						at,
+					});
+			});
+		} else flags = Number(s.flags) || 0;
+		clip(s.knowledge, 12).forEach((k) => {
+			if (k && k.key && (k.text || k.note))
+				knowledge.push({ key: text(k.key, 60), text: text(k.text || k.note, 240), at });
+		});
+		clip(s.lessons, MAX.lessons).forEach((l) => {
+			if (typeof l === 'string' && l.trim()) lessons.push(text(l, 240));
+		});
 		if (drift) lessons.push(drift + ' arsenal drift row' + (drift === 1 ? '' : 's') + ' need a human look.');
-		if (candidates) lessons.push(candidates + ' new candidate' + (candidates === 1 ? '' : 's') + '; ticket only what fits a corner.');
-		if (!drift && !candidates) lessons.push('Arsenal checked clean; no new usable candidates this week.');
-		if (traps) lessons.push(traps + ' trap/unknown license hit' + (traps === 1 ? '' : 's') + ' kept out of the usable list.');
+		if (candidates)
+			lessons.push(candidates + ' new candidate' + (candidates === 1 ? '' : 's') + '; ticket only what fits a corner.');
+		if (!drift && !candidates && !teaching)
+			lessons.push('Arsenal checked clean; no new usable candidates this week.');
+		if (traps)
+			lessons.push(traps + ' trap/unknown license hit' + (traps === 1 ? '' : 's') + ' kept out of the usable list.');
 		if (flags) lessons.push(flags + ' README flag' + (flags === 1 ? '' : 's') + ' on permissive/attribution hits.');
 		odds.push({
 			id: 'usable-candidates',
 			p: candidates ? Math.min(0.85, 0.35 + candidates * 0.08) : 0.15,
-			claim: candidates ? candidates + ' candidates may deserve an arsenal ticket' : 'quiet week; low chance of a new arsenal row',
+			claim: candidates
+				? candidates + ' candidates may deserve an arsenal ticket'
+				: 'quiet week; low chance of a new arsenal row',
 		});
 		if (drift)
 			odds.push({
@@ -121,18 +250,32 @@ function analyze(scout, stats, prior, now) {
 					text: 'Corner ' + c.id + ' (' + text(c.name, 60) + '): ' + c.usable + ' usable, ' + (c.traps || 0) + ' traps',
 					at,
 				});
+			else if (c && c.id && (c.note || c.text))
+				knowledge.push({
+					key: 'tool:corner:' + c.id,
+					text: text(c.note || c.text, 240),
+					at,
+				});
 		});
 		exceptions.push({ id: 'no-auto-arsenal', reason: 'Scout never edits tool-arsenal.mdc; Carlos tickets each row.' });
 		if (candidates)
 			questions.push({
 				id: 'tool:ticket-candidates',
-				text: 'Ticket any of this week\'s ' + candidates + ' tool-scout candidates, skip them, or add suppressions to known.json?',
+				text:
+					"Ticket any of this week's " +
+					candidates +
+					' tool-scout candidates, skip them, or add suppressions to known.json?',
 				why: 'new arsenal candidates',
 			});
 		if (drift)
 			questions.push({
 				id: 'tool:drift-' + drift,
-				text: 'Resolve ' + drift + ' arsenal drift row' + (drift === 1 ? '' : 's') + ': update the row, suppress in known.json, or leave?',
+				text:
+					'Resolve ' +
+					drift +
+					' arsenal drift row' +
+					(drift === 1 ? '' : 's') +
+					': update the row, suppress in known.json, or leave?',
 				why: 'arsenal drift',
 			});
 	} else if (scout === 'engagement') {
@@ -146,17 +289,69 @@ function analyze(scout, stats, prior, now) {
 		if (s.aiError) lessons.push('Gemini: ' + text(s.aiError, 120));
 		(s.needs || []).slice(0, 4).forEach((need) => lessons.push('Need: ' + text(need, 160)));
 		const errN = s.errors ? Object.keys(s.errors).length : 0;
-		if (errN) exceptions.push({ id: 'read-errors', reason: errN + ' network read error' + (errN === 1 ? '' : 's') + ' this run.' });
-		exceptions.push({ id: 'human-gate-replies', reason: 'Reply drafts stay human-gated; discovery/competitor posts get no AI reply.' });
+		if (errN)
+			exceptions.push({
+				id: 'read-errors',
+				reason: errN + ' network read error' + (errN === 1 ? '' : 's') + ' this run.',
+			});
+		exceptions.push({
+			id: 'human-gate-replies',
+			reason: 'Reply drafts stay human-gated; discovery/competitor posts get no AI reply.',
+		});
+		// Standing playbook (#4523): Mac browser session skew (LinkedIn/X/Reddit cold while API networks stay hot).
+		exceptions.push({
+			id: 'mac-sqlite-cookies',
+			reason:
+				'Do not decrypt or copy Cursor/Chrome Cookies DB into the agent; use storageState vault or CDP harvest (#4523).',
+		});
+		exceptions.push({
+			id: 'discovery-not-trending',
+			reason:
+				'Discovery uses problem/workflow phrases (staging, broken links, CWV, a11y) in regional languages; trending hashtags stay a capped sidecar (#4542 / #3814).',
+		});
+		knowledge.push({
+			key: 'engagement:mac-session-vault',
+			text: 'Mac browser sessions: vault first (session-status / snapshot / restore-sessions), harvest --cdp for decrypted cookies, never Chrome SQLite fights; 429 → hold 12h, no login-spam (#4523).',
+			at,
+		});
+		knowledge.push({
+			key: 'engagement:discovery-lanes',
+			text: 'Mac/Mastodon discovery: 12-query lanes (4 EN core / 5 regional / 3 wildcard), packs rotate APAC→Europe→LatAm→…; topics include Staging/Broken/Visual/Shipping in 17 langs (#4542).',
+			at,
+		});
+		// Gemini consult 2026-11-29 (#4561): phased live, never global flip; pulse KPIs.
+		knowledge.push({
+			key: 'engagement:live-rollout',
+			text: 'Do not flip global live blindly. API-first (Bluesky/Mastodon/YouTube) at ~30% caps, then X/Reddit canary, then Meta/TikTok one-per-week at low caps. Keep replies human-gated. No catch-up bursts after Mac sleep (#4561).',
+			at,
+		});
+		knowledge.push({
+			key: 'engagement:pulse',
+			text: 'Engagement pulse (#4561): green≤35m scout/Mac, yellow 36–90m, red>90m in 07–22 Bogotá; action success≥95% green; approval expiry<15% green; caps 20–85% green. Jarvis Engagement + Ask read pulse.',
+			at,
+		});
+		if (!s.paused && s.live === false) {
+			lessons.push('Mode is dry run: likes/reposts/follows logged only; approved replies still post.');
+		} else if (!s.paused && s.live === true) {
+			lessons.push('Mode is live: likes/reposts/follows go out within caps; replies still need approval.');
+		}
 		odds.push({
 			id: 'draft-worth',
 			p: drafted ? Math.min(0.8, 0.3 + drafted * 0.05) : 0.2,
 			claim: drafted ? drafted + ' drafts may be worth posting after review' : 'no new drafts this run',
 		});
 		if (fresh)
-			knowledge.push({ key: 'engagement:fresh', text: fresh + ' fresh / ' + drafted + ' drafted at ' + at.slice(0, 16), at });
+			knowledge.push({
+				key: 'engagement:fresh',
+				text: fresh + ' fresh / ' + drafted + ' drafted at ' + at.slice(0, 16),
+				at,
+			});
 		(s.needs || []).slice(0, 3).forEach((need) =>
-			questions.push({ id: 'engagement:need:' + text(need, 40).replace(/\W+/g, '_'), text: text(need, 200), why: 'meta-scout need' })
+			questions.push({
+				id: 'engagement:need:' + text(need, 40).replace(/\W+/g, '_'),
+				text: text(need, 200),
+				why: 'meta-scout need',
+			})
 		);
 		if (drafted > 5)
 			questions.push({
@@ -175,18 +370,29 @@ function analyze(scout, stats, prior, now) {
 			p: proposed ? Math.min(0.75, 0.25 + proposed * 0.02) : 0.1,
 			claim: proposed ? 'some of ' + proposed + ' proposals may clear the Social hub gate' : 'no proposals this run',
 		});
-		exceptions.push({ id: 'discovery-only', reason: 'Field-sweep posts are discovery-only in engagement; approve/dismiss in the Social hub.' });
-		knowledge.push({ key: 'field:last', text: proposed + ' proposals from ' + sources + ' sources (' + failed + ' failed)', at });
+		exceptions.push({
+			id: 'discovery-only',
+			reason: 'Field-sweep posts are discovery-only in engagement; approve/dismiss in the Social hub.',
+		});
+		knowledge.push({
+			key: 'field:last',
+			text: proposed + ' proposals from ' + sources + ' sources (' + failed + ' failed)',
+			at,
+		});
 		if (proposed)
 			questions.push({
 				id: 'field:approve',
-				text: 'Approve any of the ' + proposed + ' field-sweep proposals, dismiss them, or expand scripts/field-sweep/sources.js?',
+				text:
+					'Approve any of the ' +
+					proposed +
+					' field-sweep proposals, dismiss them, or expand scripts/field-sweep/sources.js?',
 				why: 'Social hub proposals',
 			});
 		if (failed)
 			questions.push({
 				id: 'field:sources',
-				text: failed + ' field-sweep source' + (failed === 1 ? '' : 's') + ' failed — fix, replace, or ignore this week?',
+				text:
+					failed + ' field-sweep source' + (failed === 1 ? '' : 's') + ' failed — fix, replace, or ignore this week?',
 				why: 'source health',
 			});
 	} else if (scout === 'trending') {
@@ -199,13 +405,364 @@ function analyze(scout, stats, prior, now) {
 			p: drafts ? Math.min(0.7, 0.3 + drafts * 0.05) : 0.15,
 			claim: drafts ? drafts + ' drafts may fit after Jarvis review' : 'no trending drafts',
 		});
-		exceptions.push({ id: 'no-autopost', reason: 'Trending drafts never set trendSafe or approved; #3814 stays review-only until wired.' });
+		exceptions.push({
+			id: 'no-autopost',
+			reason: 'Trending drafts never set trendSafe or approved; #3814 stays review-only until wired.',
+		});
 		knowledge.push({ key: 'trending:last', text: drafts + ' drafts / ' + tags + ' tags', at });
 		questions.push({
 			id: 'trending:wire-ui',
 			text: 'Wire scout-drafts.json into Jarvis Engagement (#3814), keep the review-only file, or drop the trending scout?',
 			why: 'trending drafts still orphaned from UI',
 		});
+	} else if (scout === 'hound') {
+		const hits = Number(s.hits) || 0;
+		const queued = Number(s.queued) || 0;
+		const drafts = Number(s.drafts) || 0;
+		const hounds = Number(s.hounds) || 0;
+		const linkedin = Number(s.linkedin) || 0;
+		const topHeat = Number(s.topHeat) || 0;
+		lessons.push(
+			queued +
+				' inverse-funnel lead' +
+				(queued === 1 ? '' : 's') +
+				' queued from ' +
+				hits +
+				' raw hit' +
+				(hits === 1 ? '' : 's') +
+				' across ' +
+				hounds +
+				' hound' +
+				(hounds === 1 ? '' : 's') +
+				'.'
+		);
+		if (drafts)
+			lessons.push(drafts + ' problem-first reply draft' + (drafts === 1 ? '' : 's') + ' waiting on the human gate.');
+		if (linkedin)
+			lessons.push(linkedin + ' LinkedIn boolean hunt' + (linkedin === 1 ? '' : 's') + ' ready for the Mac agent.');
+		if (topHeat) lessons.push('Hottest intent heat this run: ' + topHeat + '.');
+		odds.push({
+			id: 'hound-convert',
+			p: queued ? Math.min(0.7, 0.2 + queued * 0.03 + topHeat / 400) : 0.12,
+			claim: queued
+				? queued + ' queued leads may convert after reply/connect/seed review'
+				: 'quiet hunt; low chance of a paid unlock from this run alone',
+		});
+		exceptions.push({
+			id: 'human-gate-hound',
+			reason:
+				'Hound scouts never auto-post, email, or LinkedIn-connect; Carlos approves from the report / hound-queue.json.',
+		});
+		knowledge.push({
+			key: 'hound:last',
+			text: queued + ' queued / ' + hits + ' hits / topHeat ' + topHeat + ' / LI ' + linkedin,
+			at,
+		});
+		if (queued)
+			questions.push({
+				id: 'hound:act',
+				text:
+					'Act on any of the ' +
+					queued +
+					' hound leads (approve reply, queue LinkedIn, publish a problem seed), or skip this batch?',
+				why: 'inverse-funnel human gate',
+			});
+		if (linkedin)
+			questions.push({
+				id: 'hound:linkedin',
+				text: 'Run the ' + linkedin + ' LinkedIn boolean searches on the Mac agent this week?',
+				why: 'LinkedIn intent queue',
+			});
+	} else if (scout === 'buffer-media') {
+		const siteDocs = Number(s.siteDocs) || 0;
+		const deadAssets = Number(s.deadAssets) || 0;
+		const ledgerFails = Number(s.ledgerFails) || 0;
+		const batches = Array.isArray(s.batches) ? s.batches.filter(Boolean) : [];
+		const total = Number(s.total) || siteDocs + deadAssets + ledgerFails;
+		if (total)
+			lessons.push(
+				total +
+					' Buffer media finding' +
+					(total === 1 ? '' : 's') +
+					' (' +
+					siteDocs +
+					' site docs, ' +
+					deadAssets +
+					' scheduled dead, ' +
+					ledgerFails +
+					' ledger fails).'
+			);
+		else lessons.push('Buffer media clean: no stranded LinkedIn documents or media failures this run.');
+		if (batches.length) lessons.push('Remedia batches: ' + batches.join(', ') + '.');
+		odds.push({
+			id: 'remedia-clears',
+			p: batches.length ? Math.min(0.9, 0.55 + batches.length * 0.08) : 0.12,
+			claim: batches.length
+				? 'remedia on ' +
+					batches.length +
+					' batch' +
+					(batches.length === 1 ? '' : 'es') +
+					' should clear most scheduled document 404s'
+				: 'low chance of a send-time media failure from this scan',
+		});
+		exceptions.push({
+			id: 'sent-docs-manual',
+			reason:
+				'Sent LinkedIn documents cannot be remedia’d; delete in the LinkedIn UI → --clear-sent-linkedin → --batch (#4246).',
+		});
+		exceptions.push({
+			id: 'pages-no-docs',
+			reason: 'Pages never hosts /document/*.pdf after #4643; Release flat {slug}.pdf or feed JPG only (#4679).',
+		});
+		knowledge.push({
+			key: 'buffer-media:playbook',
+			text: 'LinkedIn PDF carousel: upload missing {slug}.pdf to the batch Release, then buffer-batch.yml mode=remedia for those batches. Queue uses withLiveAssets feed fallback when the Release PDF 404s. Do not re-run Pages for missing docs.',
+			at,
+		});
+		if (batches.length)
+			knowledge.push({
+				key: 'buffer-media:last-batches',
+				text: 'Last remedia list: ' + batches.join(', '),
+				at,
+			});
+		if (batches.length)
+			questions.push({
+				id: 'buffer-media:remedia',
+				text:
+					'Run remedia for ' +
+					batches.join(', ') +
+					' (buffer-batch.yml mode=remedia), ticket a systemic Pages-path regression, or ignore this scan?',
+				why: 'stranded LinkedIn document media',
+			});
+		else if (ledgerFails)
+			questions.push({
+				id: 'buffer-media:ledger',
+				text:
+					ledgerFails +
+					' ledger media failure' +
+					(ledgerFails === 1 ? '' : 's') +
+					' — retry in Buffer, remedia nearby batches, or ticket?',
+				why: 'ledger media failures',
+			});
+	} else if (scout === 'promoter') {
+		const candidates = Number(s.candidates) || 0;
+		const reachable = Number(s.reachable) || 0;
+		const discovered = Number(s.discovered) || 0;
+		const langs = Array.isArray(s.langs) ? s.langs.filter(Boolean) : [];
+		lessons.push(
+			candidates
+				? candidates +
+					' promoter candidate' +
+					(candidates === 1 ? '' : 's') +
+					' (' +
+					reachable +
+					' reachable with email/submit/contact).'
+				: 'Promoter scout found no new candidates this week.'
+		);
+		if (discovered) lessons.push(discovered + ' AI-discovered host' + (discovered === 1 ? '' : 's') + ' after judge.');
+		if (langs.length) lessons.push('Languages in report: ' + langs.join(', ') + '.');
+		odds.push({
+			id: 'promoter-outreach',
+			p: reachable ? Math.min(0.75, 0.25 + reachable * 0.03) : 0.12,
+			claim: reachable
+				? reachable + ' reachable hosts may deserve a drafted intro'
+				: 'quiet week; low chance of useful outreach from this batch',
+		});
+		exceptions.push({
+			id: 'human-gate-promoter',
+			reason: 'Promoter scout never emails; Carlos drafts and sends intros himself (#4151).',
+		});
+		knowledge.push({
+			key: 'promoter:last',
+			text: candidates + ' candidates / ' + reachable + ' reachable / ' + discovered + ' discovered',
+			at,
+		});
+		if (reachable)
+			questions.push({
+				id: 'promoter:outreach',
+				text:
+					'Draft intros for any of the ' +
+					reachable +
+					' reachable promoters, expand kinds/langs next week, or skip this batch?',
+				why: 'human-gated outreach',
+			});
+		else
+			questions.push({
+				id: 'promoter:kinds',
+				text: 'No reachable promoters — expand kinds/langs, reseeds, or hold until next Thursday?',
+				why: 'dry promoter pass',
+			});
+	} else if (scout === 'agency-prospect') {
+		const added = Number(s.added) || 0;
+		const rows = Number(s.rows) || 0;
+		const metros = Number(s.metros) || 0;
+		const emails = Number(s.withEmail) || 0;
+		const sheetOk = !!s.sheetOk;
+		lessons.push(
+			added
+				? added + ' new agency domain' + (added === 1 ? '' : 's') + ' merged this run.'
+				: 'No new domains this pass; metro rotation still advanced.'
+		);
+		if (rows) lessons.push('Master list now at ' + rows + ' agencies.');
+		if (metros) lessons.push(metros + ' metro' + (metros === 1 ? '' : 's') + ' scouted.');
+		odds.push({
+			id: 'sheet-growth',
+			p: added ? Math.min(0.85, 0.4 + added * 0.02) : 0.2,
+			claim: added ? added + ' new rows likely useful for Carlos outreach' : 'quiet discover pass',
+		});
+		exceptions.push({
+			id: 'no-auto-email',
+			reason: 'Agency scout never emails prospects; Carlos contacts from the live Sheet (#4638 / #4641). Instantly buy-click stays operational-only.',
+		});
+		if (!sheetOk)
+			exceptions.push({
+				id: 'sheet-local',
+				reason: 'CI skips Google Sheet sync; live Sheet updates from local launchd / publish with gcloud ADC.',
+			});
+		knowledge.push({
+			key: 'agency-prospect:last',
+			text: '+' + added + ' domains · ' + rows + ' master · ' + emails + ' with email · sheet ' + (sheetOk ? 'ok' : 'skipped'),
+			at,
+		});
+		if (added)
+			questions.push({
+				id: 'agency-prospect:volume',
+				text:
+					'Agency scout added ' +
+					added +
+					' domains — raise metro count next week, prioritize email enrich, or hold volume?',
+				why: 'list growth vs enrich depth',
+			});
+		else
+			questions.push({
+				id: 'agency-prospect:dry',
+				text: 'Agency discover added 0 domains — try more metros, another query pack, or hold until cache/Gemini seeds land?',
+				why: 'dry discover pass',
+			});
+	} else if (scout === 'pages-weight') {
+		const mb = (b) => (Number(b) / 1048576).toFixed(1) + ' MB';
+		const level = String(s.level || 'missing');
+		const bytes = Number(s.bytes) || 0;
+		const top = String(s.top || '');
+		if (bytes)
+			lessons.push(
+				'Pages artifact ' +
+					mb(bytes) +
+					' (' +
+					(Number(s.pct) || 0) +
+					'% of 1 GiB)' +
+					(top ? '; heaviest ' + top + ' ' + mb(s.topBytes) : '') +
+					'.'
+			);
+		if (level === 'over' || level === 'warn')
+			lessons.push(
+				'Heavy group goes to the batch GitHub Release (social-release.js / CLIP_BASE) and MEDIA_SKIP — never re-run Pages for size (#4643 / #4740).'
+			);
+		if (level === 'stale')
+			lessons.push('Weight report is stale: Pages has not deployed for days; read the newest Pages run cause first.');
+		if (level === 'missing')
+			lessons.push('No weight report on the live site yet; the next Pages deploy writes assets/pages-weight.json.');
+		if (Number.isFinite(s.perDay))
+			odds.push({
+				id: 'pages-runway',
+				p: Number.isFinite(s.daysToGate) ? Math.max(0.05, Math.min(0.95, 1 - s.daysToGate / 60)) : 0.05,
+				claim: Number.isFinite(s.daysToGate)
+					? 'Pages reaches the 980 MB gate in ~' + s.daysToGate + ' days at ' + mb(s.perDay) + '/day'
+					: 'Pages is not growing (' + mb(s.perDay) + '/day)',
+			});
+		exceptions.push({
+			id: 'pages-no-rerun',
+			reason:
+				'Oversized is not a stall: re-running Pages cannot shrink the artifact; only a commit that offloads media can (#4639).',
+		});
+		knowledge.push({
+			key: 'pages-weight:last',
+			text: level + ' · ' + mb(bytes) + (top ? ' · top ' + top : '') + (s.acted ? ' · ' + s.acted : ''),
+			at,
+		});
+		if ((level === 'warn' || level === 'over') && top)
+			questions.push({
+				id: 'pages-weight:offload:' + top,
+				text:
+					'Pages is ' +
+					mb(bytes) +
+					' and ' +
+					top +
+					' is the heaviest (' +
+					mb(s.topBytes) +
+					'). Offload it to the batch Release, ticket it, or ignore?',
+				why: level === 'over' ? 'over the gate — Pages will not deploy' : 'past the warning or under 14 days of runway',
+			});
+	} else if (scout === 'url-run') {
+		const level = String(s.level || 'ok');
+		const why = text(s.why || '', 200);
+		const canary = text(s.canary || '', 80);
+		if (s.ok === false) {
+			lessons.push('URL run scout unhealthy (' + level + '): ' + (why || 'see facts'));
+			if (level === 'bot-protection' || level === 'soft-403' || level === 'spike')
+				lessons.push('Likely 403/bot wall or soft-preview Turnstile/MCP path — check canary probe + review/preview.');
+		} else lessons.push('URL run canary healthy' + (canary ? ' (' + canary + ')' : '') + '.');
+		odds.push({
+			id: 'url-run-held',
+			p: s.ok === false ? 0.75 : 0.1,
+			claim:
+				s.ok === false
+					? 'URL report run may be held by ' + level
+					: 'URL report run answering normally',
+		});
+		exceptions.push({
+			id: 'url-run-example-canary',
+			reason: 'Default canary is example.com; override with URL_RUN_SCOUT_CANARY when a lab host is preferred (#5044).',
+		});
+		knowledge.push({
+			key: 'url-run:last',
+			text: level + (why ? ' · ' + why : '') + (s.acted ? ' · ' + text(s.acted, 60) : ''),
+			at,
+		});
+		if (s.ok === false)
+			questions.push({
+				id: 'url-run:' + level,
+				text: 'URL run scout flagged ' + level + (why ? ' — ' + why : '') + '. Fix the pipeline, ticket it, or ignore?',
+				why: 'canary / soft preview / failure spike',
+			});
+	} else if (scout === 'repo-clones') {
+		const forks = Number(s.forkCount) || 0;
+		const hits = Number(s.hitCount) || (Array.isArray(s.clones) ? s.clones.length : 0);
+		const alerts = Number(s.alertCount) || 0;
+		const top = Array.isArray(s.clones) && s.clones[0] && s.clones[0].repo ? s.clones[0].repo.full_name : '';
+		const topScore = Array.isArray(s.clones) && s.clones[0] ? Number(s.clones[0].score) || 0 : 0;
+		lessons.push(
+			'Blindar clone scout: ' +
+				forks +
+				' fork(s), ' +
+				hits +
+				' ranked hit(s), ' +
+				alerts +
+				' alert candidate(s)' +
+				(top ? '; top ' + top + ' (score ' + topScore + ')' : '') +
+				'.'
+		);
+		exceptions.push({
+			id: 'repo-clones-human-gate',
+			reason: 'Ignore empty personal CV forks; ticket only commercial engine clones (#4903 / #4957).',
+		});
+		knowledge.push({
+			key: 'repo-clones:last',
+			text: forks + ' forks · ' + hits + ' hits · ' + alerts + ' alerts' + (top ? ' · top ' + top : ''),
+			at,
+		});
+		if (alerts > 0 && top)
+			questions.push({
+				id: 'repo-clones:alert:' + text(top, 80).replace(/\W+/g, '-').slice(0, 60),
+				text: 'Clone scout flagged ' + top + ' (score ' + topScore + ', ' + alerts + ' alert(s)). Ticket as a commercial clone, ignore as an empty fork, or ask later?',
+				why: 'canary or high fingerprint hit outside owned repos',
+			});
+		else if (hits > 0 && topScore >= 70 && top)
+			questions.push({
+				id: 'repo-clones:hit:' + text(top, 80).replace(/\W+/g, '-').slice(0, 60),
+				text: 'High-score lookalike ' + top + ' (score ' + topScore + '). Review for engine code, ticket, or ignore?',
+				why: 'ranked lookalike above soft threshold',
+			});
 	}
 
 	const lastAsk = prior && prior.askedAt ? Date.parse(prior.askedAt) : 0;
@@ -254,9 +811,7 @@ function mergeQuestions(priorOpen, fresh, askedIds) {
 
 function applyAnalysis(prior, analysis, stats, scout) {
 	const askedIds = (prior.asked || []).map((q) => q.id);
-	const open = mergeQuestions(prior.openQuestions, analysis.openQuestions, askedIds).map((q) =>
-		withOptions(scout, q)
-	);
+	const open = mergeQuestions(prior.openQuestions, analysis.openQuestions, askedIds).map((q) => withOptions(scout, q));
 	return {
 		scout,
 		runs: (prior.runs || 0) + 1,
@@ -295,7 +850,12 @@ function jarvisSlice(state) {
 /** Private note for the scout / Carlos only — never append to public PR reports. */
 function reportMarkdown(state) {
 	const slice = jarvisSlice(state);
-	const lines = ['## Learn (#4237, private)', '', '_For Carlos and the scouts only. Not for public posts or draft PR bodies._', ''];
+	const lines = [
+		'## Learn (#4237, private)',
+		'',
+		'_For Carlos and the scouts only. Not for public posts or draft PR bodies._',
+		'',
+	];
 	(slice.lessons || []).forEach((l) => lines.push('- ' + l));
 	if ((slice.odds || []).length) {
 		lines.push('', '### Odds', '');
@@ -415,7 +975,20 @@ async function learnDb(db, scoutName, stats, nowMs) {
 	return { slice: jarvisSlice(state), state, asked: analysis.openQuestions || [], private: true };
 }
 
-const SCOUT_SHORT = { tool: 'Tool', engagement: 'Engagement', 'field-sweep': 'Field', trending: 'Trending' };
+const SCOUT_SHORT = {
+	tool: 'Tool',
+	engagement: 'Engagement',
+	'field-sweep': 'Field',
+	trending: 'Trending',
+	hound: 'Hound',
+	'buffer-media': 'Buffer media',
+	promoter: 'Promoter',
+	'agency-prospect': 'Agency',
+	'live-reports': 'Live Reports',
+	'pages-weight': 'Pages weight',
+	'url-run': 'URL run',
+	'repo-clones': 'Repo clones',
+};
 
 /**
  * Study board for the Learn tab (#4240): KPIs, bars, pie inputs, daily run series, short analysis.
@@ -483,13 +1056,41 @@ function board(scouts, asked, runRows) {
 		scouts: list.length,
 	};
 	const study = [];
-	if (totals.open) study.push(totals.open + ' open ask' + (totals.open === 1 ? '' : 's') + ' waiting on the Decide panel.');
+	if (totals.open)
+		study.push(totals.open + ' open ask' + (totals.open === 1 ? '' : 's') + ' waiting on the Decide panel.');
 	else study.push('No open asks — scouts will question again on their cadence.');
-	if (totals.runs) study.push(totals.runs + ' learn run' + (totals.runs === 1 ? '' : 's') + ' across ' + totals.scouts + ' scout' + (totals.scouts === 1 ? '' : 's') + '.');
-	if (totals.lessons) study.push(totals.lessons + ' lesson' + (totals.lessons === 1 ? '' : 's') + ' and ' + totals.knowledge + ' knowledge row' + (totals.knowledge === 1 ? '' : 's') + ' on file.');
-	if (totals.answered) study.push(totals.answered + ' decision' + (totals.answered === 1 ? '' : 's') + ' recorded as scout lessons.');
+	if (totals.runs)
+		study.push(
+			totals.runs +
+				' learn run' +
+				(totals.runs === 1 ? '' : 's') +
+				' across ' +
+				totals.scouts +
+				' scout' +
+				(totals.scouts === 1 ? '' : 's') +
+				'.'
+		);
+	if (totals.lessons)
+		study.push(
+			totals.lessons +
+				' lesson' +
+				(totals.lessons === 1 ? '' : 's') +
+				' and ' +
+				totals.knowledge +
+				' knowledge row' +
+				(totals.knowledge === 1 ? '' : 's') +
+				' on file.'
+		);
+	if (totals.answered)
+		study.push(totals.answered + ' decision' + (totals.answered === 1 ? '' : 's') + ' recorded as scout lessons.');
 	if (odds[0]) study.push('Highest odds: ' + odds[0].value + '% — ' + odds[0].label);
-	if (totals.exceptions) study.push(totals.exceptions + ' standing exception' + (totals.exceptions === 1 ? '' : 's') + ' (gates the scouts still honour).');
+	if (totals.exceptions)
+		study.push(
+			totals.exceptions +
+				' standing exception' +
+				(totals.exceptions === 1 ? '' : 's') +
+				' (gates the scouts still honour).'
+		);
 	return {
 		totals,
 		runsByScout,
@@ -519,7 +1120,9 @@ async function jarvisBundle(db, nowMs) {
 		const state = await loadDb(db, scout);
 		if (state.runs > 0 || (state.openQuestions || []).length) scouts.push(jarvisSlice(state));
 	}
-	const openQuestions = scouts.flatMap((s) => (s.openQuestions || []).map((q) => Object.assign({ scout: s.scout }, q))).slice(0, 12);
+	const openQuestions = scouts
+		.flatMap((s) => (s.openQuestions || []).map((q) => Object.assign({ scout: s.scout }, q)))
+		.slice(0, 12);
 	const asked = scouts.flatMap((s) => s.asked || []).slice(0, 12);
 	const runRows = await loadRunHistory(db);
 	return {
@@ -572,7 +1175,7 @@ async function answer(db, { id, status, note, option }, by, nowMs) {
 	const qid = text(id, 120);
 	if (!qid) throw new Error('Which scout question?');
 	const scoutHint = String(qid).split(':')[0];
-	const scout = normalizeScout(scoutHint === 'field' ? 'field-sweep' : scoutHint);
+	const scout = normalizeScout(scoutHint);
 	const prior = await loadDb(db, scout);
 	const found = (prior.openQuestions || []).find((q) => q.id === qid);
 	if (option === 'later') {
@@ -581,11 +1184,14 @@ async function answer(db, { id, status, note, option }, by, nowMs) {
 	const openQuestions = (prior.openQuestions || []).filter((q) => q.id !== qid);
 	const optLabel =
 		option && found && Array.isArray(found.options)
-			? ((found.options.find((o) => o.id === option) || {}).label || option)
+			? (found.options.find((o) => o.id === option) || {}).label || option
 			: '';
 	const row = {
 		id: qid,
-		status: status === 'dismissed' || option === 'skip' || option === 'ignore' || option === 'dismiss' || option === 'drop' ? 'dismissed' : 'answered',
+		status:
+			status === 'dismissed' || option === 'skip' || option === 'ignore' || option === 'dismiss' || option === 'drop'
+				? 'dismissed'
+				: 'answered',
 		note: text(note || optLabel || option || '', 240),
 		option: text(option, 40),
 		text: found ? found.text : qid,
@@ -595,7 +1201,13 @@ async function answer(db, { id, status, note, option }, by, nowMs) {
 	};
 	const lessons =
 		row.status === 'answered' && row.note
-			? clip([{ id: 'ans-' + qid, text: 'Carlos: ' + row.note, at: row.at, hits: 1 }].concat(prior.lessons || []).map((l) => (typeof l === 'string' ? l : l.text)).filter(Boolean), MAX.lessons)
+			? clip(
+					[{ id: 'ans-' + qid, text: 'Carlos: ' + row.note, at: row.at, hits: 1 }]
+						.concat(prior.lessons || [])
+						.map((l) => (typeof l === 'string' ? l : l.text))
+						.filter(Boolean),
+					MAX.lessons
+				)
 			: prior.lessons;
 	const state = Object.assign({}, prior, {
 		openQuestions,

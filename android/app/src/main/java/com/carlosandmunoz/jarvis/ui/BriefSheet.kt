@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -34,6 +35,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
@@ -55,7 +59,10 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 
 private val ISO = Regex("^\\d{4}-\\d{2}-\\d{2}T")
-internal val TABS = mapOf("overview" to "Overview", "business" to "Business", "traffic" to "Traffic", "systems" to "Systems")
+internal val TABS = mapOf("overview" to "Overview", "cyber" to "Cyber", "business" to "Business", "traffic" to "Traffic", "systems" to "Systems")
+
+/** Threat-ledger lines still carry product review on the server. On the phone they open the Cyber tab. */
+internal fun cyberOpen(key: String?) = key != null && (key.startsWith("review:threat") || key == "review:exposed")
 
 /** A briefing line's sheet (#1695): what it is about, the numbers behind it, what can be done, Gemini, snooze and share.
  *  The detail comes with the line from the snapshot (jarvis-core briefDetail); hidden lines carry status and until. */
@@ -80,7 +87,7 @@ fun BriefSheet(item: JsonObject, s: UiState, vm: JarvisViewModel, open: (String)
     val facts = d.objs("facts")
     val links = d.objs("links")
     val actions = d.objs("actions")
-    val tab = d.str("tab")
+    val tab = if (cyberOpen(key)) "cyber" else d.str("tab")
     val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
     suspend fun call(op: String, extra: Map<String, JsonElement>) = app.api.call(op, s.days, extra)
@@ -111,7 +118,7 @@ fun BriefSheet(item: JsonObject, s: UiState, vm: JarvisViewModel, open: (String)
 
     ConfirmAction(confirm) { confirm = null }
     ModalBottomSheet(onDismissRequest = close, sheetState = sheet, containerColor = J.bg) {
-        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 18.dp).navigationBarsPadding()) {
+        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 18.dp).navigationBarsPadding().semantics { testTag = "briefing_sheet" }) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Dot(J.level(level))
                 Spacer(Modifier.width(8.dp))
@@ -186,17 +193,19 @@ fun BriefSheet(item: JsonObject, s: UiState, vm: JarvisViewModel, open: (String)
                         val q = "Explain this Jarvis briefing line in 3 to 5 sentences: what it means, why it matters, and the first thing to do. Quote the numbers.\n$shareText"
                         ai = runCatching { call("ask", mapOf("question" to JsonPrimitive(q))).str("text") ?: "No answer." }.getOrElse { "Gemini: " + (it.message ?: "failed") }
                     }
-                }) { Text("Explain with Gemini") }
-                if (hiddenUntil != null) TextButton(onClick = { mark("open") }, enabled = !busy) { Text("Show it again (hidden until " + (ago(hiddenUntil) ?: hiddenUntil) + ")") }
-                else {
-                    TextButton(onClick = { mark("snoozed") }, enabled = !busy) { Text("Snooze 1 day") }
-                    TextButton(onClick = { mark("week") }, enabled = !busy) { Text("Snooze 1 week") }
-                    TextButton(onClick = { mark("dismissed") }, enabled = !busy) { Text("Dismiss 30 days") }
+                }, modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = "Explain with Gemini"; testTag = "briefing_explain" }) { Text("Explain with Gemini") }
+                if (hiddenUntil != null) TextButton(onClick = { mark("open") }, enabled = !busy, modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = "Show briefing again"; testTag = "briefing_unhide" }) {
+                    Text("Show it again (hidden until " + (ago(hiddenUntil) ?: hiddenUntil) + ")")
                 }
-                TextButton(onClick = { copyText(context, shareText); vm.say("Copied.") }) { Text("Copy") }
+                else {
+                    TextButton(onClick = { mark("snoozed") }, enabled = !busy, modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = "Snooze briefing one day"; testTag = "briefing_snooze_day" }) { Text("Snooze 1 day") }
+                    TextButton(onClick = { mark("week") }, enabled = !busy, modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = "Snooze briefing one week"; testTag = "briefing_snooze_week" }) { Text("Snooze 1 week") }
+                    TextButton(onClick = { mark("dismissed") }, enabled = !busy, modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = "Dismiss briefing for 30 days"; testTag = "briefing_dismiss" }) { Text("Dismiss 30 days") }
+                }
+                TextButton(onClick = { copyText(context, shareText); vm.say("Copied.") }, modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = "Copy briefing"; testTag = "briefing_copy" }) { Text("Copy") }
                 TextButton(onClick = {
                     context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_SUBJECT, "Jarvis: " + (d.str("title") ?: text)).putExtra(Intent.EXTRA_TEXT, shareText), "Share"))
-                }) { Text("Share") }
+                }, modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = "Share briefing"; testTag = "briefing_share" }) { Text("Share") }
             }
             Spacer(Modifier.height(16.dp))
         }
@@ -205,8 +214,8 @@ fun BriefSheet(item: JsonObject, s: UiState, vm: JarvisViewModel, open: (String)
 
 /** A briefing line that opens its sheet; snoozed and dismissed lines show dimmed. */
 @Composable
-fun BriefRow(b: JsonObject, dim: Boolean = false, onClick: () -> Unit) {
-    Row(Modifier.fillMaxWidth().alpha(if (dim) 0.55f else 1f).clickable(onClickLabel = "Open details", onClick = onClick).padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+fun BriefRow(b: JsonObject, modifier: Modifier = Modifier, dim: Boolean = false, onClick: () -> Unit) {
+    Row(modifier.fillMaxWidth().alpha(if (dim) 0.55f else 1f).clickable(onClickLabel = "Open details", onClick = onClick).padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.weight(1f)) { StatusRow(b.str("level"), b.str("text") ?: "", b.str("product")?.let { p -> CHIPS.toMap()[p] ?: TABS[p] ?: p.replaceFirstChar { it.uppercase() } }) }
         Text("›", color = J.dim, fontSize = 20.sp, modifier = Modifier.padding(start = 8.dp))
     }

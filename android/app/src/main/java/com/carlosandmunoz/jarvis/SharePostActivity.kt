@@ -43,6 +43,9 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -121,10 +124,11 @@ class SharePostActivity : ComponentActivity() {
                     finish()
                 }
 
-                Box(Modifier.fillMaxSize().clickable(remember { MutableInteractionSource() }, null) { if (step is Step.Ready) finish() }, contentAlignment = Alignment.BottomCenter) {
+                Box(Modifier.fillMaxSize().semantics { contentDescription = "Dismiss"; testTag = "share_post_dismiss_scrim" }.clickable(remember { MutableInteractionSource() }, null) { if (step is Step.Ready) finish() }, contentAlignment = Alignment.BottomCenter) {
                     Column(
                         Modifier.sheetFit().fillMaxWidth().navigationBarsPadding().imePadding().padding(12.dp).reveal()
-                            .background(J.bg.copy(alpha = 0.94f), RoundedCornerShape(18.dp)).glass(radius = 18.dp).clickable(remember { MutableInteractionSource() }, null) { }.padding(18.dp)
+                            .background(J.bg.copy(alpha = 0.94f), RoundedCornerShape(18.dp)).glass(radius = 18.dp).clickable(remember { MutableInteractionSource() }, null) { }
+                            .semantics { contentDescription = "Post to social"; testTag = "share_post_sheet" }.padding(18.dp)
                     ) {
                         Text("POST TO SOCIAL", color = J.cyan, fontFamily = Mono, fontSize = 11.sp, letterSpacing = 2.sp)
                         Spacer(Modifier.height(10.dp))
@@ -136,7 +140,7 @@ class SharePostActivity : ComponentActivity() {
                                 media == null -> Column {
                                     Text("Share a photo or a video", color = J.text, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
                                     Text("JPG, PNG or WebP photos; MP4, MOV or WebM videos with sound.", color = J.muted, fontSize = 13.sp)
-                                    TextButton(onClick = ::finish) { Text("Close", color = J.muted) }
+                                    TextButton(onClick = ::finish, modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = "Close"; testTag = "share_post_close" }) { Text("Close", color = J.muted) }
                                 }
                                 now is Step.Queued -> Queued()
                                 shown is Step.Draft -> Drafts(draft, note, error, now is Step.Working, { queue(shown.id) }, { drop(shown.id) })
@@ -157,15 +161,15 @@ class SharePostActivity : ComponentActivity() {
             Text(size(m.size), color = J.muted, fontSize = 12.sp)
         }
         Spacer(Modifier.height(10.dp))
-        OutlinedTextField(caption, setCaption, minLines = 3, maxLines = 6, label = { Text("What should the post say?") }, modifier = Modifier.fillMaxWidth(), colors = fieldColors())
+        OutlinedTextField(caption, setCaption, minLines = 3, maxLines = 6, label = { Text("What should the post say?") }, modifier = Modifier.fillMaxWidth().semantics { testTag = "share_post_caption" }, colors = fieldColors())
         Spacer(Modifier.height(8.dp))
         Text(if (m.video) "Posts as-is in the language you speak in it, and must have sound. Gemini drafts one post per network from your caption; you check them before anything goes out."
             else "Gemini drafts one post per network from your caption, in the language you write in; you check them before anything goes out.", color = J.dim, fontSize = 12.sp)
         if (error != null) Text(error, color = J.pink, fontSize = 13.sp, modifier = Modifier.padding(top = 8.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
-            ActionButton(working ?: "Draft with Gemini", working != null, start)
+            ActionButton(working ?: "Draft with Gemini", working != null, Modifier.semantics { testTag = "share_post_draft" }, onClick = start)
             Spacer(Modifier.weight(1f))
-            TextButton(onClick = ::finish) { Text("Cancel", color = J.muted) }
+            TextButton(onClick = ::finish, modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = "Cancel post"; testTag = "share_post_cancel" }) { Text("Cancel", color = J.muted) }
         }
     }
 
@@ -180,9 +184,9 @@ class SharePostActivity : ComponentActivity() {
         }
         if (error != null) Text(error, color = J.pink, fontSize = 13.sp, modifier = Modifier.padding(top = 8.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
-            ActionButton(if (busy) "Queueing…" else "Queue the post", busy, queue)
+            ActionButton(if (busy) "Queueing…" else "Queue the post", busy, Modifier.semantics { testTag = "share_post_queue" }, onClick = queue)
             Spacer(Modifier.weight(1f))
-            TextButton(onClick = drop, enabled = !busy) { Text("Drop", color = J.muted) }
+            TextButton(onClick = drop, enabled = !busy, modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = "Drop draft"; testTag = "share_post_drop" }) { Text("Drop", color = J.muted) }
         }
     }
 
@@ -200,7 +204,7 @@ class SharePostActivity : ComponentActivity() {
     private fun SignedOut() = Column {
         Text("Sign in to Jarvis first", color = J.text, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
         Text("Posts go out as the owner account.", color = J.muted, fontSize = 13.sp)
-        ActionButton("Open Jarvis", false) { startActivity(Home.open(this@SharePostActivity, "overview")); finish() }
+        ActionButton("Open Jarvis", false, Modifier.semantics { testTag = "share_post_open_jarvis" }) { startActivity(Home.open(this@SharePostActivity, "overview")); finish() }
     }
 
     @Composable

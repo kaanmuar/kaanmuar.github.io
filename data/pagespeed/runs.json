@@ -1,6 +1,952 @@
 {
  "runs": [
   {
+   "at": "2026-12-10T23:30:42.527Z",
+   "run": {
+    "id": 48652929931,
+    "url": "https://github.com/kaanmuar/kaanmuar.github.io/actions/runs/48652929931"
+   },
+   "status": "ok",
+   "error": "",
+   "pages": 4302,
+   "scored": 4249,
+   "failed": 53,
+   "below": 758,
+   "avg": {
+    "mobile": 93,
+    "desktop": 97
+   },
+   "safe": {
+    "branch": "pagespeed/safe-2026-12-10",
+    "files": [
+     "qa-review-de.html",
+     "qa-review-es.html",
+     "qa-review-fr.html",
+     "qa-review-it.html",
+     "qa-review-pt.html",
+     "qa-review.html"
+    ],
+    "fixes": [],
+    "pages": [
+     {
+      "file": "qa-review-pt.html",
+      "mobile": {
+       "before": 37,
+       "after": 38,
+       "runs": 5
+      },
+      "desktop": {
+       "before": 84,
+       "after": 84,
+       "runs": 5
+      },
+      "url": "https://carlosandmunoz.com/qa-review-pt.html"
+     },
+     {
+      "file": "qa-review-fr.html",
+      "mobile": {
+       "before": 48,
+       "after": 48,
+       "runs": 5
+      },
+      "desktop": {
+       "before": 84,
+       "after": 84,
+       "runs": 5
+      },
+      "url": "https://carlosandmunoz.com/qa-review-fr.html"
+     },
+     {
+      "file": "qa-review-es.html",
+      "mobile": {
+       "before": 48,
+       "after": 48,
+       "runs": 5
+      },
+      "desktop": {
+       "before": 83,
+       "after": 83,
+       "runs": 5
+      },
+      "url": "https://carlosandmunoz.com/qa-review-es.html"
+     },
+     {
+      "file": "qa-review-it.html",
+      "mobile": {
+       "before": 49,
+       "after": 49,
+       "runs": 5
+      },
+      "desktop": {
+       "before": 84,
+       "after": 83,
+       "runs": 5
+      },
+      "url": "https://carlosandmunoz.com/qa-review-it.html"
+     },
+     {
+      "file": "qa-review-de.html",
+      "mobile": {
+       "before": 47,
+       "after": 47,
+       "runs": 5
+      },
+      "desktop": {
+       "before": 84,
+       "after": 84,
+       "runs": 5
+      },
+      "url": "https://carlosandmunoz.com/qa-review-de.html"
+     },
+     {
+      "file": "qa-review.html",
+      "mobile": {
+       "before": 35,
+       "after": 36,
+       "runs": 5
+      },
+      "desktop": {
+       "before": 85,
+       "after": 85,
+       "runs": 5
+      },
+      "url": "https://carlosandmunoz.com/qa-review.html"
+     }
+    ],
+    "verdict": {
+     "up": false,
+     "reason": "No page rose 3 points or more.",
+     "drops": 0,
+     "rises": 0,
+     "missing": 0
+    },
+    "note": "1 fix was dropped: the pages are generated, and their builder (scripts/regen-generated.sh) wrote them again. Those fixes belong in the builder.",
+    "error": ""
+   },
+   "ai": {
+    "branch": "pagespeed/ai-2026-12-10",
+    "files": [
+     "qa-review-de.html",
+     "qa-review-es.html",
+     "qa-review-fr.html",
+     "qa-review-it.html",
+     "qa-review-pt.html",
+     "qa-review.html"
+    ],
+    "fixes": [],
+    "pages": [
+     {
+      "file": "qa-review-pt.html",
+      "mobile": {
+       "before": 39,
+       "after": 38,
+       "runs": 5
+      },
+      "desktop": {
+       "before": 83,
+       "after": 84,
+       "runs": 5
+      },
+      "url": "https://carlosandmunoz.com/qa-review-pt.html"
+     },
+     {
+      "file": "qa-review-fr.html",
+      "mobile": {
+       "before": 48,
+       "after": 49,
+       "runs": 5
+      },
+      "desktop": {
+       "before": 84,
+       "after": 84,
+       "runs": 5
+      },
+      "url": "https://carlosandmunoz.com/qa-review-fr.html"
+     },
+     {
+      "file": "qa-review-es.html",
+      "mobile": {
+       "before": 49,
+       "after": 48,
+       "runs": 5
+      },
+      "desktop": {
+       "before": 83,
+       "after": 83,
+       "runs": 5
+      },
+      "url": "https://carlosandmunoz.com/qa-review-es.html"
+     },
+     {
+      "file": "qa-review-it.html",
+      "mobile": {
+       "before": 49,
+       "after": 48,
+       "runs": 5
+      },
+      "desktop": {
+       "before": 83,
+       "after": 84,
+       "runs": 5
+      },
+      "url": "https://carlosandmunoz.com/qa-review-it.html"
+     },
+     {
+      "file": "qa-review-de.html",
+      "mobile": {
+       "before": 48,
+       "after": 47,
+       "runs": 5
+      },
+      "desktop": {
+       "before": 84,
+       "after": 84,
+       "runs": 5
+      },
+      "url": "https://carlosandmunoz.com/qa-review-de.html"
+     },
+     {
+      "file": "qa-review.html",
+      "mobile": {
+       "before": 35,
+       "after": 35,
+       "runs": 5
+      },
+      "desktop": {
+       "before": 85,
+       "after": 85,
+       "runs": 5
+      },
+      "url": "https://carlosandmunoz.com/qa-review.html"
+     }
+    ],
+    "verdict": {
+     "up": false,
+     "reason": "No page rose 3 points or more.",
+     "drops": 0,
+     "rises": 0,
+     "missing": 0
+    },
+    "note": "",
+    "error": ""
+   }
+  },
+  {
+   "at": "2026-12-09T21:13:36.728Z",
+   "run": {
+    "id": 48388001531,
+    "url": "https://github.com/kaanmuar/kaanmuar.github.io/actions/runs/48388001531"
+   },
+   "status": "ok",
+   "error": "",
+   "pages": 4163,
+   "scored": 4109,
+   "failed": 54,
+   "below": 846,
+   "avg": {
+    "mobile": 93,
+    "desktop": 97
+   },
+   "safe": {
+    "branch": null,
+    "files": [],
+    "fixes": [],
+    "pages": [],
+    "verdict": {
+     "up": false,
+     "reason": "Nothing to change.",
+     "drops": 0,
+     "rises": 0,
+     "missing": 0
+    },
+    "note": "",
+    "error": ""
+   },
+   "ai": {
+    "branch": null,
+    "files": [],
+    "fixes": [],
+    "pages": [],
+    "verdict": {
+     "up": false,
+     "reason": "Nothing to change.",
+     "drops": 0,
+     "rises": 0,
+     "missing": 0
+    },
+    "note": "",
+    "error": ""
+   }
+  },
+  {
+   "at": "2026-12-08T19:16:25.063Z",
+   "run": {
+    "id": 48117833798,
+    "url": "https://github.com/kaanmuar/kaanmuar.github.io/actions/runs/48117833798"
+   },
+   "status": "ok",
+   "error": "",
+   "pages": 4030,
+   "scored": 4013,
+   "failed": 17,
+   "below": 1091,
+   "avg": {
+    "mobile": 92,
+    "desktop": 97
+   },
+   "safe": {
+    "branch": null,
+    "files": [],
+    "fixes": [],
+    "pages": [],
+    "verdict": {
+     "up": false,
+     "reason": "Nothing to change.",
+     "drops": 0,
+     "rises": 0,
+     "missing": 0
+    },
+    "note": "1 fix was dropped: the pages are generated, and their builder (scripts/regen-generated.sh) wrote them again. Those fixes belong in the builder.",
+    "error": ""
+   },
+   "ai": {
+    "branch": null,
+    "files": [],
+    "fixes": [],
+    "pages": [],
+    "verdict": {
+     "up": false,
+     "reason": "Nothing to change.",
+     "drops": 0,
+     "rises": 0,
+     "missing": 0
+    },
+    "note": "",
+    "error": ""
+   }
+  },
+  {
+   "at": "2026-12-07T19:28:14.061Z",
+   "run": {
+    "id": 47883199029,
+    "url": "https://github.com/kaanmuar/kaanmuar.github.io/actions/runs/47883199029"
+   },
+   "status": "ok",
+   "error": "",
+   "pages": 3888,
+   "scored": 3874,
+   "failed": 14,
+   "below": 1974,
+   "avg": {
+    "mobile": 88,
+    "desktop": 97
+   },
+   "safe": {
+    "branch": null,
+    "files": [],
+    "fixes": [],
+    "pages": [],
+    "verdict": {
+     "up": false,
+     "reason": "Nothing to change.",
+     "drops": 0,
+     "rises": 0,
+     "missing": 0
+    },
+    "note": "2 fixes were dropped: the pages are generated, and their builder (scripts/regen-generated.sh) wrote them again. Those fixes belong in the builder.",
+    "error": ""
+   },
+   "ai": {
+    "branch": null,
+    "files": [],
+    "fixes": [],
+    "pages": [],
+    "verdict": {
+     "up": false,
+     "reason": "Nothing to change.",
+     "drops": 0,
+     "rises": 0,
+     "missing": 0
+    },
+    "note": "",
+    "error": ""
+   }
+  },
+  {
+   "at": "2026-12-06T16:22:56.074Z",
+   "run": {
+    "id": 47663226078,
+    "url": "https://github.com/kaanmuar/kaanmuar.github.io/actions/runs/47663226078"
+   },
+   "status": "ok",
+   "error": "",
+   "pages": 3739,
+   "scored": 3712,
+   "failed": 27,
+   "below": 1725,
+   "avg": {
+    "mobile": 88,
+    "desktop": 97
+   },
+   "safe": {
+    "branch": null,
+    "files": [],
+    "fixes": [],
+    "pages": [],
+    "verdict": {
+     "up": false,
+     "reason": "Nothing to change.",
+     "drops": 0,
+     "rises": 0,
+     "missing": 0
+    },
+    "note": "2 fixes were dropped: the pages are generated, and their builder (scripts/regen-generated.sh) wrote them again. Those fixes belong in the builder.",
+    "error": ""
+   },
+   "ai": {
+    "branch": null,
+    "files": [],
+    "fixes": [],
+    "pages": [],
+    "verdict": {
+     "up": false,
+     "reason": "Nothing to change.",
+     "drops": 0,
+     "rises": 0,
+     "missing": 0
+    },
+    "note": "",
+    "error": ""
+   }
+  },
+  {
+   "at": "2026-12-05T16:15:03.777Z",
+   "run": {
+    "id": 47532868343,
+    "url": "https://github.com/kaanmuar/kaanmuar.github.io/actions/runs/47532868343"
+   },
+   "status": "ok",
+   "error": "",
+   "pages": 3588,
+   "scored": 3571,
+   "failed": 17,
+   "below": 1680,
+   "avg": {
+    "mobile": 88,
+    "desktop": 97
+   },
+   "safe": {
+    "branch": null,
+    "files": [],
+    "fixes": [],
+    "pages": [],
+    "verdict": {
+     "up": false,
+     "reason": "Nothing to change.",
+     "drops": 0,
+     "rises": 0,
+     "missing": 0
+    },
+    "note": "",
+    "error": ""
+   },
+   "ai": {
+    "branch": null,
+    "files": [],
+    "fixes": [],
+    "pages": [],
+    "verdict": {
+     "up": false,
+     "reason": "Nothing to change.",
+     "drops": 0,
+     "rises": 0,
+     "missing": 0
+    },
+    "note": "",
+    "error": ""
+   }
+  },
+  {
+   "at": "2026-12-04T07:57:12.075Z",
+   "run": {
+    "id": 47282072795,
+    "url": "https://github.com/kaanmuar/kaanmuar.github.io/actions/runs/47282072795"
+   },
+   "status": "ok",
+   "error": "",
+   "pages": 3424,
+   "scored": 3375,
+   "failed": 49,
+   "below": 1296,
+   "avg": {
+    "mobile": 89,
+    "desktop": 97
+   },
+   "safe": {
+    "branch": "pagespeed/safe-2026-12-04",
+    "files": [
+     "index.html"
+    ],
+    "fixes": [
+     {
+      "page": "index.html",
+      "kind": "lazy",
+      "detail": "Lazy-loaded 6 images or frames that start below 1.5 screens on phone and desktop."
+     }
+    ],
+    "pages": [
+     {
+      "file": "index.html",
+      "mobile": {
+       "before": 69,
+       "after": 70,
+       "runs": 5
+      },
+      "desktop": {
+       "before": 96,
+       "after": 96,
+       "runs": 5
+      },
+      "url": "https://carlosandmunoz.com/"
+     }
+    ],
+    "verdict": {
+     "up": false,
+     "reason": "No page rose 3 points or more.",
+     "drops": 0,
+     "rises": 0,
+     "missing": 0
+    },
+    "note": "",
+    "error": ""
+   },
+   "ai": {
+    "branch": null,
+    "files": [],
+    "fixes": [],
+    "pages": [],
+    "verdict": {
+     "up": false,
+     "reason": "Nothing to change.",
+     "drops": 0,
+     "rises": 0,
+     "missing": 0
+    },
+    "note": "",
+    "error": ""
+   }
+  },
+  {
+   "at": "2026-12-03T07:19:07.749Z",
+   "run": {
+    "id": 47045600355,
+    "url": "https://github.com/kaanmuar/kaanmuar.github.io/actions/runs/47045600355"
+   },
+   "status": "ok",
+   "error": "",
+   "pages": 3322,
+   "scored": 3270,
+   "failed": 52,
+   "below": 1273,
+   "avg": {
+    "mobile": 89,
+    "desktop": 97
+   },
+   "safe": {
+    "branch": null,
+    "files": [],
+    "fixes": [],
+    "pages": [],
+    "verdict": {
+     "up": false,
+     "reason": "Nothing to change.",
+     "drops": 0,
+     "rises": 0,
+     "missing": 0
+    },
+    "note": "",
+    "error": ""
+   },
+   "ai": {
+    "branch": null,
+    "files": [],
+    "fixes": [],
+    "pages": [],
+    "verdict": {
+     "up": false,
+     "reason": "Nothing to change.",
+     "drops": 0,
+     "rises": 0,
+     "missing": 0
+    },
+    "note": "",
+    "error": ""
+   }
+  },
+  {
+   "at": "2026-12-02T02:13:26.229Z",
+   "run": {
+    "id": 46780763484,
+    "url": "https://github.com/kaanmuar/kaanmuar.github.io/actions/runs/46780763484"
+   },
+   "status": "ok",
+   "error": "",
+   "pages": 3239,
+   "scored": 3219,
+   "failed": 20,
+   "below": 1555,
+   "avg": {
+    "mobile": 88,
+    "desktop": 97
+   },
+   "safe": {
+    "branch": "pagespeed/safe-2026-12-02",
+    "files": [
+     "assets/social/feed-de.json",
+     "assets/social/feed-es.json",
+     "assets/social/feed-fr.json",
+     "assets/social/feed-it.json",
+     "assets/social/feed-pt.json",
+     "assets/social/feed.json",
+     "assets/social/rss-de.xml",
+     "assets/social/rss-es.xml",
+     "assets/social/rss-fr.xml",
+     "assets/social/rss-it.xml",
+     "assets/social/rss-pt.xml",
+     "assets/social/rss.xml",
+     "qa-review-social-de.html",
+     "qa-review-social-es.html",
+     "qa-review-social-fr.html",
+     "qa-review-social-it.html",
+     "qa-review-social-pt.html",
+     "qa-review-social.html",
+     "sitemap-social.xml",
+     "social/auto-2026-10-21/01-u-teaminternational-com-de.html",
+     "social/auto-2026-10-21/01-u-teaminternational-com-es.html",
+     "social/auto-2026-10-21/01-u-teaminternational-com-fr.html",
+     "social/auto-2026-10-21/01-u-teaminternational-com-it.html",
+     "social/auto-2026-10-21/01-u-teaminternational-com-pt.html",
+     "social/auto-2026-10-21/01-u-teaminternational-com.html",
+     "social/auto-2026-10-21/02-u-epssura-com-de.html",
+     "social/auto-2026-10-21/02-u-epssura-com-es.html",
+     "social/auto-2026-10-21/02-u-epssura-com-fr.html",
+     "social/auto-2026-10-21/02-u-epssura-com-it.html",
+     "social/auto-2026-10-21/02-u-epssura-com-pt.html",
+     "social/auto-2026-10-21/02-u-epssura-com.html",
+     "social/auto-2026-10-22/01-u-uber-com-de.html",
+     "social/auto-2026-10-22/01-u-uber-com-es.html",
+     "social/auto-2026-10-22/01-u-uber-com-fr.html",
+     "social/auto-2026-10-22/01-u-uber-com-it.html",
+     "social/auto-2026-10-22/01-u-uber-com-pt.html",
+     "social/auto-2026-10-22/01-u-uber-com.html",
+     "social/auto-2026-10-22/02-u-mercadolibre-com-co-de.html",
+     "social/auto-2026-10-22/02-u-mercadolibre-com-co-es.html",
+     "social/auto-2026-10-22/02-u-mercadolibre-com-co-fr.html",
+     "social/auto-2026-10-22/02-u-mercadolibre-com-co-it.html",
+     "social/auto-2026-10-22/02-u-mercadolibre-com-co-pt.html",
+     "social/auto-2026-10-22/02-u-mercadolibre-com-co.html",
+     "social/auto-2026-10-22/03-u-whatsapp-com-de.html",
+     "social/auto-2026-10-22/03-u-whatsapp-com-es.html",
+     "social/auto-2026-10-22/03-u-whatsapp-com-fr.html",
+     "social/auto-2026-10-22/03-u-whatsapp-com-it.html",
+     "social/auto-2026-10-22/03-u-whatsapp-com-pt.html",
+     "social/auto-2026-10-22/03-u-whatsapp-com.html",
+     "social/auto-2026-10-22/04-u-telegram-com-de.html",
+     "social/auto-2026-10-22/04-u-telegram-com-es.html",
+     "social/auto-2026-10-22/04-u-telegram-com-fr.html",
+     "social/auto-2026-10-22/04-u-telegram-com-it.html",
+     "social/auto-2026-10-22/04-u-telegram-com-pt.html",
+     "social/auto-2026-10-22/04-u-telegram-com.html",
+     "social/auto-2026-10-22/05-u-lamega-com-co-de.html",
+     "social/auto-2026-10-22/05-u-lamega-com-co-es.html",
+     "social/auto-2026-10-22/05-u-lamega-com-co-fr.html",
+     "social/auto-2026-10-22/05-u-lamega-com-co-it.html",
+     "social/auto-2026-10-22/05-u-lamega-com-co-pt.html"
+    ],
+    "fixes": [
+     {
+      "page": "social/auto-2026-11-18/18-u-agenciadeviajestravelone-cl-fr.html",
+      "kind": "fonts",
+      "detail": "Preconnected to fonts.gstatic.com."
+     }
+    ],
+    "pages": [
+     {
+      "file": "social/pick/i-made-playwright-3-5x-faster.html",
+      "mobile": {
+       "before": 85,
+       "after": 85,
+       "runs": 5
+      },
+      "desktop": {
+       "before": 99,
+       "after": 98,
+       "runs": 5
+      },
+      "url": "https://carlosandmunoz.com/social/pick/i-made-playwright-3-5x-faster.html"
+     },
+     {
+      "file": "social/auto-2026-11-18/18-u-agenciadeviajestravelone-cl-fr.html",
+      "mobile": {
+       "before": 91,
+       "after": 91,
+       "runs": 5
+      },
+      "desktop": {
+       "before": 100,
+       "after": 100,
+       "runs": 5
+      },
+      "url": "https://carlosandmunoz.com/social/auto-2026-11-18/18-u-agenciadeviajestravelone-cl-fr.html"
+     },
+     {
+      "file": "social/pick/i-made-playwright-3-5x-faster-es.html",
+      "mobile": {
+       "before": 86,
+       "after": 86,
+       "runs": 5
+      },
+      "desktop": {
+       "before": 94,
+       "after": 94,
+       "runs": 5
+      },
+      "url": "https://carlosandmunoz.com/social/pick/i-made-playwright-3-5x-faster-es.html"
+     },
+     {
+      "file": "social/promo-social-hub-2026-10/33-clips-it.html",
+      "mobile": {
+       "before": 94,
+       "after": 94,
+       "runs": 5
+      },
+      "desktop": {
+       "before": 98,
+       "after": 98,
+       "runs": 5
+      },
+      "url": "https://carlosandmunoz.com/social/promo-social-hub-2026-10/33-clips-it.html"
+     },
+     {
+      "file": "social/pick/bolt-s-scooters-are-becoming-accessibility-sensors.html",
+      "mobile": {
+       "before": 76,
+       "after": 76,
+       "runs": 5
+      },
+      "desktop": {
+       "before": 95,
+       "after": 95,
+       "runs": 5
+      },
+      "url": "https://carlosandmunoz.com/social/pick/bolt-s-scooters-are-becoming-accessibility-sensors.html"
+     },
+     {
+      "file": "social/pick/ai-visibility-data-avoid-4-traps-prioritize-the-right-work.html",
+      "mobile": {
+       "before": 75,
+       "after": 75,
+       "runs": 5
+      },
+      "desktop": {
+       "before": 93,
+       "after": 94,
+       "runs": 5
+      },
+      "url": "https://carlosandmunoz.com/social/pick/ai-visibility-data-avoid-4-traps-prioritize-the-right-work.html"
+     }
+    ],
+    "verdict": {
+     "up": false,
+     "reason": "No page rose 3 points or more.",
+     "drops": 0,
+     "rises": 0,
+     "missing": 0
+    },
+    "note": "1 fix was dropped: the pages are generated, and their builder (scripts/regen-generated.sh) wrote them again. Those fixes belong in the builder.",
+    "error": ""
+   },
+   "ai": {
+    "branch": null,
+    "files": [],
+    "fixes": [],
+    "pages": [],
+    "verdict": {
+     "up": false,
+     "reason": "Nothing to change.",
+     "drops": 0,
+     "rises": 0,
+     "missing": 0
+    },
+    "note": "",
+    "error": ""
+   }
+  },
+  {
+   "at": "2026-11-30T19:03:07.603Z",
+   "run": {
+    "id": 46476198956,
+    "url": "https://github.com/kaanmuar/kaanmuar.github.io/actions/runs/46476198956"
+   },
+   "status": "ok",
+   "error": "",
+   "pages": 3160,
+   "scored": 3148,
+   "failed": 12,
+   "below": 1449,
+   "avg": {
+    "mobile": 89,
+    "desktop": 97
+   },
+   "safe": {
+    "branch": null,
+    "files": [],
+    "fixes": [],
+    "pages": [],
+    "verdict": {
+     "up": false,
+     "reason": "Nothing to change.",
+     "drops": 0,
+     "rises": 0,
+     "missing": 0
+    },
+    "note": "1 fix was dropped: the pages are generated, and their builder (scripts/regen-generated.sh) wrote them again. Those fixes belong in the builder.",
+    "error": ""
+   },
+   "ai": {
+    "branch": null,
+    "files": [],
+    "fixes": [],
+    "pages": [],
+    "verdict": {
+     "up": false,
+     "reason": "Nothing to change.",
+     "drops": 0,
+     "rises": 0,
+     "missing": 0
+    },
+    "note": "",
+    "error": ""
+   }
+  },
+  {
+   "at": "2026-11-29T16:00:47.448Z",
+   "run": {
+    "id": 46274313151,
+    "url": "https://github.com/kaanmuar/kaanmuar.github.io/actions/runs/46274313151"
+   },
+   "status": "ok",
+   "error": "",
+   "pages": 3101,
+   "scored": 3082,
+   "failed": 19,
+   "below": 1360,
+   "avg": {
+    "mobile": 89,
+    "desktop": 97
+   },
+   "safe": {
+    "branch": "pagespeed/safe-2026-11-29",
+    "files": [
+     "media/qa-lab-tour.html"
+    ],
+    "fixes": [
+     {
+      "page": "media/qa-lab-tour.html",
+      "kind": "fonts",
+      "detail": "Preconnected to fonts.gstatic.com."
+     }
+    ],
+    "pages": [
+     {
+      "file": "media/qa-lab-tour.html",
+      "mobile": {
+       "before": 90,
+       "after": 90,
+       "runs": 5
+      },
+      "desktop": {
+       "before": 100,
+       "after": 100,
+       "runs": 5
+      },
+      "url": "https://carlosandmunoz.com/media/qa-lab-tour.html"
+     }
+    ],
+    "verdict": {
+     "up": false,
+     "reason": "No page rose 3 points or more.",
+     "drops": 0,
+     "rises": 0,
+     "missing": 0
+    },
+    "note": "1 fix was dropped: the pages are generated, and their builder (scripts/regen-generated.sh) wrote them again. Those fixes belong in the builder.",
+    "error": ""
+   },
+   "ai": {
+    "branch": null,
+    "files": [],
+    "fixes": [],
+    "pages": [],
+    "verdict": {
+     "up": false,
+     "reason": "Nothing to change.",
+     "drops": 0,
+     "rises": 0,
+     "missing": 0
+    },
+    "note": "",
+    "error": ""
+   }
+  },
+  {
+   "at": "2026-11-28T15:54:16.709Z",
+   "run": {
+    "id": 46156038098,
+    "url": "https://github.com/kaanmuar/kaanmuar.github.io/actions/runs/46156038098"
+   },
+   "status": "ok",
+   "error": "",
+   "pages": 3019,
+   "scored": 2997,
+   "failed": 22,
+   "below": 1314,
+   "avg": {
+    "mobile": 89,
+    "desktop": 97
+   },
+   "safe": {
+    "branch": null,
+    "files": [],
+    "fixes": [],
+    "pages": [],
+    "verdict": {
+     "up": false,
+     "reason": "Nothing to change.",
+     "drops": 0,
+     "rises": 0,
+     "missing": 0
+    },
+    "note": "1 fix was dropped: the pages are generated, and their builder (scripts/regen-generated.sh) wrote them again. Those fixes belong in the builder.",
+    "error": ""
+   },
+   "ai": {
+    "branch": null,
+    "files": [],
+    "fixes": [],
+    "pages": [],
+    "verdict": {
+     "up": false,
+     "reason": "Nothing to change.",
+     "drops": 0,
+     "rises": 0,
+     "missing": 0
+    },
+    "note": "",
+    "error": ""
+   }
+  },
+  {
    "at": "2026-11-27T16:54:11.622Z",
    "run": {
     "id": 46027890428,
