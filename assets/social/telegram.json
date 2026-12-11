@@ -1810,6 +1810,17 @@
     "checked": "2026-12-10T13:06:39.242Z"
    }
   ],
+  "auto-2026-12-09/01-u-importwagen-ad": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "327",
+    "at": "2026-12-11T05:22:09.204Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/327",
+    "checked": "2026-12-11T05:22:13.519Z"
+   }
+  ],
   "auto-2026-12-09/02-u-impulseelectricalenterprise-com": [
    {
     "channel": "telegram",
@@ -2127,6 +2138,17 @@
     "result": "sent",
     "url": "https://t.me/qalab_live/227",
     "checked": "2026-12-05T21:14:09.395Z"
+   }
+  ],
+  "launch-2026-10/de/layers": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "325",
+    "at": "2026-12-11T05:22:01.687Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/325",
+    "checked": "2026-12-11T05:22:02.608Z"
    }
   ],
   "launch-2026-10/de/performance": [
@@ -2742,6 +2764,17 @@
     "result": "sent",
     "url": "https://t.me/qalab_live/317",
     "checked": "2026-12-10T18:25:53.477Z"
+   }
+  ],
+  "problem-seeds-2026-12/08-seed-11-compare-agencies": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "326",
+    "at": "2026-12-11T05:22:02.608Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/326",
+    "checked": "2026-12-11T05:22:09.204Z"
    }
   ],
   "promo-social-hub-2026-10/11-clips-pt": [
