@@ -309,6 +309,120 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/08-u-joyn-de.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
+      <title>Automating YouTube Regional Checks &amp; Scraping with Playwright and SOCKS5 Proxies</title>
+      <link>https://carlosandmunoz.com/social/pick/automating-youtube-regional-checks-scraping-with-playwright-.html</link>
+      <guid isPermaLink="false">pick/automating-youtube-regional-checks-scraping-with-playwright-</guid>
+      <pubDate>Fri, 11 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Testing</category>
+      <description>TL;DR: Running Playwright or Puppeteer against YouTube from a standard cloud server almost always...
+
+Via DEV, by YEYE, 2026-12-09.
+
+https://dev.to/yeye/automating-youtube-regional-checks-scraping-with-playwright-and-socks5-proxies-2hp1</description>
+      <media:content url="https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fo5isumltpt30u2ipsb9u.jpg" medium="image"/>
+    </item>
+    <item>
+      <title>Blocking images in Playwright cost us more proxy traffic, not less</title>
+      <link>https://carlosandmunoz.com/social/pick/blocking-images-in-playwright-cost-us-more-proxy-traffic-not.html</link>
+      <guid isPermaLink="false">pick/blocking-images-in-playwright-cost-us-more-proxy-traffic-not</guid>
+      <pubDate>Fri, 11 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Testing</category>
+      <description>Playwright's own docs show how to save bandwidth by aborting image requests in a route handler. We...
+
+Via DEV, by Alexandr Kazmin, 2026-12-09.
+
+https://dev.to/alkaznodemaven/blocking-images-in-playwright-cost-us-more-proxy-traffic-not-less-oe3</description>
+      <media:content url="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fm9io1moaur1wtx1v6w1n.png" medium="image"/>
+    </item>
+    <item>
+      <title>CVE-2026-105519: Windows — Microsoft Windows Improper Resolution of Path Equivalence Vulnerability</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-105519-windows-microsoft-windows-improper-resolutio.html</link>
+      <guid isPermaLink="false">pick/cve-2026-105519-windows-microsoft-windows-improper-resolutio</guid>
+      <pubDate>Fri, 11 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>Microsoft Windows Internet Information Services (IIS) contains an improper resolution of path equivalence vulnerability that allows an unauthenticated attacker to execute code over a network. Successful exploitation requires an affected application to use ASP.NET Forms authentication and configuration-based access restrictions on a protected endpoint.
+
+Via CISA KEV, by Microsoft, 2026-12-10.
+
+https://www.cve.org/CVERecord?id=CVE-2026-105519</description>
+      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>CVE-2026-145717: BIG-IP APM — F5 BIG-IP APM Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval…</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-145717-big-ip-apm-f5-big-ip-apm-improper-neutraliza.html</link>
+      <guid isPermaLink="false">pick/cve-2026-145717-big-ip-apm-f5-big-ip-apm-improper-neutraliza</guid>
+      <pubDate>Fri, 11 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>F5 BIG-IP Access Policy Manager (APM) contains an improper neutralization of directives in dynamically evaluated code vulnerability when APM is provisioned and a Virtual Desktop Infrastructure (VDI) profile is configured. An unauthenticated remote attacker can send crafted requests that cause the Traffic Management Microkernel (TMM) to execute attacker-supplied code.
+
+Via CISA KEV, by F5, 2026-12-09.
+
+https://www.cve.org/CVERecord?id=CVE-2026-145717</description>
+      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>Cypress Ambassador Spotlight: Roland Golla</title>
+      <link>https://carlosandmunoz.com/social/pick/cypress-ambassador-spotlight-roland-golla.html</link>
+      <guid isPermaLink="false">pick/cypress-ambassador-spotlight-roland-golla</guid>
+      <pubDate>Fri, 11 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Testing</category>
+      <description>The Ambassador Spotlight series puts the Cypress community's most generous members in the spotlight. Cypress Ambassadors are testers, developers, and educators who help others write better tests, whether on a conference stage, in a video tutorial or in a reply on the Cypress Discord. Each spotlight asks the same questions, and every Ambassador answers them differently. Learn more about the…
+
+Via Cypress, by Jessica Capuano Mora, 2026-12-10.
+
+https://www.cypress.io/blog/cypress-ambassador-spotlight-roland-golla/</description>
+      <media:content url="https://storage.ghost.io/c/12/89/12899ca1-4786-4eea-b7e1-9c5268baa48a/content/images/2026/11/Blog_Ambassador-Spotlight_Roland-Golla--1-.png" medium="image"/>
+    </item>
+    <item>
+      <title>Google’s Rater Guidelines Add Guidance On Old Pages &amp; Fake Dates via @sejournal, @MattGSouthern</title>
+      <link>https://carlosandmunoz.com/social/pick/google-s-rater-guidelines-add-guidance-on-old-pages-fake-dat.html</link>
+      <guid isPermaLink="false">pick/google-s-rater-guidelines-add-guidance-on-old-pages-fake-dat</guid>
+      <pubDate>Fri, 11 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>SEO</category>
+      <description>Updated Google search rater guidelines add a section on outdated content, covering fake dates and when old pages can still earn high ratings. The post Google’s Rater Guidelines Add Guidance On Old Pages &amp; Fake Dates appeared first on Search Engine Journal .
+
+Via Search Engine Journal, by Matt G. Southern, 2026-12-11.
+
+https://www.searchenginejournal.com/googles-rater-guidelines-add-guidance-on-old-pages-fake-dates/601118/</description>
+      <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/google-rater-guidelines-date-stamp.jpg" medium="image"/>
+    </item>
+    <item>
+      <title>I traced an agent that fixes accessibility bugs, and Sentry showed me where it wasted its time</title>
+      <link>https://carlosandmunoz.com/social/pick/i-traced-an-agent-that-fixes-accessibility-bugs-and-sentry-s.html</link>
+      <guid isPermaLink="false">pick/i-traced-an-agent-that-fixes-accessibility-bugs-and-sentry-s</guid>
+      <pubDate>Fri, 11 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Accessibility</category>
+      <description>This is a submission for the Sentry Agent Tracing Challenge What I Built A11y Fixer is a...
+
+Via DEV, by choiwjun, 2026-12-11.
+
+https://dev.to/choiwjun/i-traced-an-agent-that-fixes-accessibility-bugs-and-sentry-showed-me-where-it-wasted-its-time-3oad</description>
+      <media:content url="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Flteafhomduekd4274q0x.png" medium="image"/>
+    </item>
+    <item>
+      <title>Is Google Tag Manager slowing down your website?</title>
+      <link>https://carlosandmunoz.com/social/pick/is-google-tag-manager-slowing-down-your-website.html</link>
+      <guid isPermaLink="false">pick/is-google-tag-manager-slowing-down-your-website</guid>
+      <pubDate>Fri, 11 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Analytics</category>
+      <description>Developers argue:“GTM is to blame for everything. If we turn it off, we’ll have a score of 95 in Lighthouse.” Analysts object:“Don’t exaggerate. GTM is asynchronous and doesn’t block the user in any way.” You hear this passionate exchange over and over again in teams and agencies. Developers blame the slow website on analysts, analysts […]
+
+Via Web Performance Calendar, by Michal MatuÅ¡ka, 2026-12-11.
+
+https://calendar.perfplanet.com/2026/is-google-tag-manager-slowing-down-your-website/</description>
+      <media:content url="https://calendar.perfplanet.com/images/2026/michal/gtm-inp-speedcurve.png" medium="image"/>
+    </item>
+    <item>
       <title>Microsoft Security Advisory CVE-2026-133284 - .NET Security Feature Bypass Vulnerability</title>
       <link>https://carlosandmunoz.com/social/pick/microsoft-security-advisory-cve-2026-133284-net-security-fea.html</link>
       <guid isPermaLink="false">pick/microsoft-security-advisory-cve-2026-133284-net-security-fea</guid>
@@ -320,6 +434,20 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
 Via GitHub Advisories, by GitHub Advisory, 2026-12-11. Credit: GitHub Advisory Database (CC BY 4.0).
 
 https://github.com/advisories/GHSA-qq45-j3hf-6c4j</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
+      <title>Microsoft Security Advisory CVE-2026-133289 - ASP.NET Core Denial of Service Vulnerability</title>
+      <link>https://carlosandmunoz.com/social/pick/microsoft-security-advisory-cve-2026-133289-asp-net-core-den.html</link>
+      <guid isPermaLink="false">pick/microsoft-security-advisory-cve-2026-133289-asp-net-core-den</guid>
+      <pubDate>Fri, 11 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>## Executive summary Microsoft is releasing this security advisory to provide information about a vulnerability in ASP.NET Core. This advisory provides guidance on updating affected applications and components. Costly Unicode normalization in ASP.NET Core Identity can be triggered with crafted input to consume excessive CPU and cause a denial of service. ## Announcement Announcement for this…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-10. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-fq9x-gv3c-8fxr</description>
       <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
     </item>
     <item>
@@ -337,6 +465,34 @@ https://github.com/advisories/GHSA-h75v-rcgg-854x</description>
       <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
     </item>
     <item>
+      <title>Microsoft Security Advisory CVE-2026-133291 - ASP.NET Core Denial of Service Vulnerability</title>
+      <link>https://carlosandmunoz.com/social/pick/microsoft-security-advisory-cve-2026-133291-asp-net-core-den.html</link>
+      <guid isPermaLink="false">pick/microsoft-security-advisory-cve-2026-133291-asp-net-core-den</guid>
+      <pubDate>Fri, 11 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>## Executive summary Microsoft is releasing this security advisory to provide information about a vulnerability in ASP.NET Core. This advisory provides guidance on updating affected applications and components. MVC XML formatter registration can mishandle validation of System.Xml.Linq.XObject and System.Xml.XmlNode graphs, allowing crafted requests to consume excessive resources. ## Announcement…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-10. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-cxwx-m655-xx65</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
+      <title>Microsoft Security Advisory CVE-2026-133296 - ASP.NET Core Denial of Service Vulnerability</title>
+      <link>https://carlosandmunoz.com/social/pick/microsoft-security-advisory-cve-2026-133296-asp-net-core-den.html</link>
+      <guid isPermaLink="false">pick/microsoft-security-advisory-cve-2026-133296-asp-net-core-den</guid>
+      <pubDate>Fri, 11 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>## Executive summary Microsoft is releasing this security advisory to provide information about a vulnerability in ASP.NET Core. This advisory provides guidance on updating affected applications and components. Kestrel request-body minimum data rate enforcement for HTTP/2 and HTTP/3 can be evaded by slow streams on a connection, allowing a denial of service. ## Announcement Announcement for this…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-10. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-c5hg-8685-jpp7</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
       <title>Microsoft Security Advisory CVE-2026-133301 - .NET Security Feature Bypass Vulnerability</title>
       <link>https://carlosandmunoz.com/social/pick/microsoft-security-advisory-cve-2026-133301-net-security-fea.html</link>
       <guid isPermaLink="false">pick/microsoft-security-advisory-cve-2026-133301-net-security-fea</guid>
@@ -349,6 +505,48 @@ Via GitHub Advisories, by GitHub Advisory, 2026-12-11. Credit: GitHub Advisory D
 
 https://github.com/advisories/GHSA-jwwr-vjj5-fwh3</description>
       <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
+      <title>Microsoft Security Advisory CVE-2026-136570 - .NET Denial of Service Vulnerability</title>
+      <link>https://carlosandmunoz.com/social/pick/microsoft-security-advisory-cve-2026-136570-net-denial-of-se.html</link>
+      <guid isPermaLink="false">pick/microsoft-security-advisory-cve-2026-136570-net-denial-of-se</guid>
+      <pubDate>Fri, 11 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>## Executive summary Microsoft is releasing this security advisory to provide information about a vulnerability in .NET. This advisory provides guidance on updating affected applications and components. Unbounded caching of JSON property names in System.Text.Json can exhaust memory and cause a denial of service. ## Announcement Announcement for this issue can be found at…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-11. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-mr7c-36pq-2g89</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
+      <title>The Grand Bargain Is Broken: A New Framework For Managing Bot Traffic In The Age Of AI via @sejournal, @billhunt</title>
+      <link>https://carlosandmunoz.com/social/pick/the-grand-bargain-is-broken-a-new-framework-for-managing-bot.html</link>
+      <guid isPermaLink="false">pick/the-grand-bargain-is-broken-a-new-framework-for-managing-bot</guid>
+      <pubDate>Fri, 11 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>SEO</category>
+      <description>Decide which bots to block, limit, or welcome so you can control crawl costs and keep your content visible in AI answers. The post The Grand Bargain Is Broken: A New Framework For Managing Bot Traffic In The Age Of AI appeared first on Search Engine Journal .
+
+Via Search Engine Journal, by Bill Hunt, 2026-12-09.
+
+https://www.searchenginejournal.com/a-new-framework-for-managing-bot-traffic-in-the-age-of-ai/594081/</description>
+      <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2026/10/ai-bot-traffic.webp" medium="image"/>
+    </item>
+    <item>
+      <title>We Audited 38 Live Shopify Stores for WCAG 2.2 &amp; EU EAA Compliance — 94% of Overlay-Widget Stores Still Failed Source-Code Checks</title>
+      <link>https://carlosandmunoz.com/social/pick/we-audited-38-live-shopify-stores-for-wcag-2-2-eu-eaa-compli.html</link>
+      <guid isPermaLink="false">pick/we-audited-38-live-shopify-stores-for-wcag-2-2-eu-eaa-compli</guid>
+      <pubDate>Fri, 11 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Accessibility</category>
+      <description>Over the last couple of days, while waiting for my Shopify app (A11yPatch) to finish App Store...
+
+Via DEV, by Cyrus Wu, 2026-12-04.
+
+https://scan.a11ypatch.com/study</description>
+      <media:content url="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F9y8cv4mlbm21x43qa9zc.png" medium="image"/>
     </item>
     <item>
       <title>Search Console drops before rankings follow.</title>
@@ -702,237 +900,6 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
 #Accessibility #SoftwareTesting #DevOps #QA #Contrast #QAlab</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-06/feed/10-u-givamblog-com.jpg" length="235070" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-06/feed/10-u-givamblog-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>importwagen.ad: 42. The gap: form labels.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-09/01-u-importwagen-ad.html</link>
-      <guid isPermaLink="false">auto-2026-12-09/01-u-importwagen-ad</guid>
-      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 52 form controls have no label.
-
-Carry this forward: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.
-
-One automated analysis of public pages on 9 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
-Full report: https://carlosandmunoz.com/qa-review.html?live=u-importwagen-ad
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #Outage #QA #Forms #A11y #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/01-u-importwagen-ad.jpg" length="238429" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/01-u-importwagen-ad.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Scored 68 of 100. The gap: outdated libraries.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-09/02-u-impulseelectricalenterprise-com.html</link>
-      <guid isPermaLink="false">auto-2026-12-09/02-u-impulseelectricalenterprise-com</guid>
-      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But next.js 16.2.6 has known flaws.
-
-The lesson for every team: Check front-end library versions against a known-flaw list on every release, and upgrade the ones that are flagged.
-
-One automated analysis of public pages on 9 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
-Full report: https://carlosandmunoz.com/qa-review.html?live=u-impulseelectricalenterprise-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #Programming #WebDev #QA #Dependencies #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/02-u-impulseelectricalenterprise-com.jpg" length="241479" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/02-u-impulseelectricalenterprise-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>in4s.net: 36. The gap: AI crawler access.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-09/03-u-in4s-net.html</link>
-      <guid isPermaLink="false">auto-2026-12-09/03-u-in4s-net</guid>
-      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every page has a title, and model-training crawlers are blocked by choice. But 1 AI answer or search crawler is blocked.
-
-What to change: Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training crawlers.
-
-One automated analysis of public pages on 9 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.
-Report: https://carlosandmunoz.com/qa-review.html?live=u-in4s-net
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#GEO #DevOps #SoftwareTesting #QA #AISearch #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/03-u-in4s-net.jpg" length="226684" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/03-u-in4s-net.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>inadeh.edu.pa: 38. The gap: the sitemap host.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-09/04-u-inadeh-edu-pa.html</link>
-      <guid isPermaLink="false">auto-2026-12-09/04-u-inadeh-edu-pa</guid>
-      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 232 sitemap URLs point at another host or scheme.
-
-The lesson for every team: Serve sitemap.xml from the same host as the pages it lists, and name it in robots.txt.
-
-One automated analysis of public pages on 9 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.
-Report: https://carlosandmunoz.com/qa-review.html?live=u-inadeh-edu-pa
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#SEO #DevOps #SoftwareTesting #QA #Sitemap #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/04-u-inadeh-edu-pa.jpg" length="240695" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/04-u-inadeh-edu-pa.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>inexchange.com: 57. The gap: framing.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-09/09-u-inexchange-com.html</link>
-      <guid isPermaLink="false">auto-2026-12-09/09-u-inexchange-com</guid>
-      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But other sites can frame the page.
-
-The lesson for every team: Send frame-ancestors 'self' in the CSP, or X-Frame-Options: SAMEORIGIN, so other sites cannot frame your pages.
-
-One automated analysis of public pages on 9 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.
-Report: https://carlosandmunoz.com/qa-review.html?live=u-inexchange-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #ZeroDay #CyberSecurity #QA #Clickjacking #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/09-u-inexchange-com.jpg" length="233535" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/09-u-inexchange-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>70% Of U.S. Adults Get News From Search At Least Sometimes: Pew via @sejournal, @MattGSouthern</title>
-      <link>https://carlosandmunoz.com/social/pick/70-of-u-s-adults-get-news-from-search-at-least-sometimes-pew.html</link>
-      <guid isPermaLink="false">pick/70-of-u-s-adults-get-news-from-search-at-least-sometimes-pew</guid>
-      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>SEO</category>
-      <description>Many Americans say they use search to follow up on news stories, and that links bring them news more often than AI summaries. The post 70% Of U.S. Adults Get News From Search At Least Sometimes: Pew appeared first on Search Engine Journal .
-
-Via Search Engine Journal, by Matt G. Southern, 2026-12-10.
-
-https://www.searchenginejournal.com/70-of-u-s-adults-get-news-from-search-at-least-sometimes-pew/601026/</description>
-      <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/pew-news-search.jpg" medium="image"/>
-    </item>
-    <item>
-      <title>AI Visibility Gaps: How To Turn A Backlog Into Shipped Fixes</title>
-      <link>https://carlosandmunoz.com/social/pick/ai-visibility-gaps-how-to-turn-a-backlog-into-shipped-fixes.html</link>
-      <guid isPermaLink="false">pick/ai-visibility-gaps-how-to-turn-a-backlog-into-shipped-fixes</guid>
-      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>SEO</category>
-      <description>Which AI visibility gap should you fix first? See how to rank missing mentions, uncited pages, and technical issues, then check whether the fixes helped. The post AI Visibility Gaps: How To Turn A Backlog Into Shipped Fixes appeared first on Search Engine Journal .
-
-Via Search Engine Journal, by Cody Slingerland, 2026-12-09.
-
-https://www.searchenginejournal.com/fix-ai-visibility-gaps-writesonic-spa/599786/</description>
-      <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/writesonic-partner-stories-december-featured-1600x840-sej.png" medium="image"/>
-    </item>
-    <item>
-      <title>burnszilla/burns-gsc: The Ultimate Google Search Console MCP Connector. Adds GA4, Bing and Core Web Vitals; every answer states its coverage. Local or self-hosted.</title>
-      <link>https://carlosandmunoz.com/social/pick/burnszilla-burns-gsc-the-ultimate-google-search-console-mcp-.html</link>
-      <guid isPermaLink="false">pick/burnszilla-burns-gsc-the-ultimate-google-search-console-mcp-</guid>
-      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>SEO</category>
-      <description>The Ultimate Google Search Console MCP Connector. Adds GA4, Bing and Core Web Vitals; every answer states its coverage. Local or self-hosted.
-
-Via GitHub, by burnszilla, 2026-12-08.
-
-https://github.com/burnszilla/burns-gsc</description>
-      <media:content url="https://opengraph.githubassets.com/1/burnszilla/burns-gsc" medium="image"/>
-    </item>
-    <item>
-      <title>Catch horizontal overflow with Playwright when screenshots match</title>
-      <link>https://carlosandmunoz.com/social/pick/catch-horizontal-overflow-with-playwright-when-screenshots-m.html</link>
-      <guid isPermaLink="false">pick/catch-horizontal-overflow-with-playwright-when-screenshots-m</guid>
-      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Testing</category>
-      <description>I set a shipping banner to width: 510px on a page with a 390 px viewport. The before and after...
-
-Via DEV, by Kirill, 2026-12-09.
-
-https://marshlw-blog.hashnode.dev/my-screenshot-test-passed-the-page-scrolled-sideways</description>
-      <media:content url="https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fbm6memuimxdheg94iqdf.png" medium="image"/>
-    </item>
-    <item>
-      <title>CVE-2026-0342: PAN-OS — Palo Alto PAN-OS Improper Verification of Cryptographic Signature Vulnerability</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-0342-pan-os-palo-alto-pan-os-improper-verification-.html</link>
-      <guid isPermaLink="false">pick/cve-2026-0342-pan-os-palo-alto-pan-os-improper-verification-</guid>
-      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>Palo Alto Networks PAN-OS contains an improper verification of cryptographic signature vulnerability in SAML authentication that allows an unauthenticated attacker to cause a denial of service or cause the affected firewall to make unauthorized requests to internal services.
-
-Via CISA KEV, by Palo Alto Networks, 2026-12-10.
-
-https://www.cve.org/CVERecord?id=CVE-2026-0342</description>
-      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>CVE-2026-131530: Secure Email Gateway — Cisco Secure Email Gateway Improper Neutralization of Directives in Dynamically Evaluated Code…</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-131530-secure-email-gateway-cisco-secure-email-gate.html</link>
-      <guid isPermaLink="false">pick/cve-2026-131530-secure-email-gateway-cisco-secure-email-gate</guid>
-      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>Cisco AsyncOS Software for Cisco Secure Email Gateway contains an improper neutralization of directives in dynamically evaluated code vulnerability in the Anti-Spam engine's email-header parsing logic. An unauthenticated remote attacker can send a crafted email containing arbitrary code in certain SMTP headers, which may result in root-level command execution on the underlying operating system.
-
-Via CISA KEV, by Cisco, 2026-12-09.
-
-https://www.cve.org/CVERecord?id=CVE-2026-131530</description>
-      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>CVE-2026-136858: TeamCity — JetBrains TeamCity Authorization Bypass Through User-Controlled Key Vulnerability</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-136858-teamcity-jetbrains-teamcity-authorization-by.html</link>
-      <guid isPermaLink="false">pick/cve-2026-136858-teamcity-jetbrains-teamcity-authorization-by</guid>
-      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>JetBrains TeamCity On-Premises contains an authorization bypass through user-controlled key vulnerability in build-agent registration that allows an unauthenticated remote attacker to impersonate and take over an authorized build agent. Successful exploitation may allow an attacker to intercept builds, access build secrets, and tamper with build results and artifacts.
-
-Via CISA KEV, by JetBrains, 2026-12-10.
-
-https://www.cve.org/CVERecord?id=CVE-2026-136858</description>
-      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>CVE-2026-142748: .NET Framework — Microsoft .NET Framework Code Injection Vulnerability</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-142748-net-framework-microsoft-net-framework-code-i.html</link>
-      <guid isPermaLink="false">pick/cve-2026-142748-net-framework-microsoft-net-framework-code-i</guid>
-      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>Microsoft .NET Framework contains a code injection vulnerability in the ASP.NET dynamic compilation pipeline that allows an unauthenticated attacker to execute arbitrary code via a specially crafted HTTP request path processed by an affected application.
-
-Via CISA KEV, by Microsoft, 2026-12-09.
-
-https://www.cve.org/CVERecord?id=CVE-2026-142748</description>
-      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>CVE-2026-144435: AI Guardrails and Red Team — F5 AI Guardrails and Red Team Server-Side Request Forgery Vulnerability</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-144435-ai-guardrails-and-red-team-f5-ai-guardrails-.html</link>
-      <guid isPermaLink="false">pick/cve-2026-144435-ai-guardrails-and-red-team-f5-ai-guardrails-</guid>
-      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>F5 AI Guardrails and F5 AI Red Team contains a server-side request forgery vulnerability. When configured with the non-default CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL setting enabled, an authenticated attacker with high-level administrative access may cause the affected system to send HTTP requests to services on the local network.
-
-Via CISA KEV, by F5, 2026-12-09.
-
-https://www.cve.org/CVERecord?id=CVE-2026-144435</description>
-      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

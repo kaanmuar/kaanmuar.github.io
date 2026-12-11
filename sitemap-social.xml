@@ -470,7 +470,52 @@
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/launch-2026-10/fr/layers-portrait.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://carlosandmunoz.com/social/pick/automating-youtube-regional-checks-scraping-with-playwright-.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <image:image><image:loc>https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fo5isumltpt30u2ipsb9u.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/blocking-images-in-playwright-cost-us-more-proxy-traffic-not.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <image:image><image:loc>https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fm9io1moaur1wtx1v6w1n.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-105519-windows-microsoft-windows-improper-resolutio.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <image:image><image:loc>https://carlosandmunoz.com/assets/share/qa-review-social.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-145717-big-ip-apm-f5-big-ip-apm-improper-neutraliza.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <image:image><image:loc>https://carlosandmunoz.com/assets/share/qa-review-social.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cypress-ambassador-spotlight-roland-golla.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <image:image><image:loc>https://storage.ghost.io/c/12/89/12899ca1-4786-4eea-b7e1-9c5268baa48a/content/images/2026/11/Blog_Ambassador-Spotlight_Roland-Golla--1-.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/google-s-rater-guidelines-add-guidance-on-old-pages-fake-dat.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <image:image><image:loc>https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/google-rater-guidelines-date-stamp.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/i-traced-an-agent-that-fixes-accessibility-bugs-and-sentry-s.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <image:image><image:loc>https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Flteafhomduekd4274q0x.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/is-google-tag-manager-slowing-down-your-website.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <image:image><image:loc>https://calendar.perfplanet.com/images/2026/michal/gtm-inp-speedcurve.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://carlosandmunoz.com/social/pick/microsoft-security-advisory-cve-2026-133284-net-security-fea.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/microsoft-security-advisory-cve-2026-133289-asp-net-core-den.html</loc>
     <lastmod>2026-12-11</lastmod>
     <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
   </url>
@@ -480,9 +525,34 @@
     <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://carlosandmunoz.com/social/pick/microsoft-security-advisory-cve-2026-133291-asp-net-core-den.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/microsoft-security-advisory-cve-2026-133296-asp-net-core-den.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://carlosandmunoz.com/social/pick/microsoft-security-advisory-cve-2026-133301-net-security-fea.html</loc>
     <lastmod>2026-12-11</lastmod>
     <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/microsoft-security-advisory-cve-2026-136570-net-denial-of-se.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/the-grand-bargain-is-broken-a-new-framework-for-managing-bot.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <image:image><image:loc>https://cdn.searchenginejournal.com/wp-content/uploads/2026/10/ai-bot-traffic.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/we-audited-38-live-shopify-stores-for-wcag-2-2-eu-eaa-compli.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <image:image><image:loc>https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F9y8cv4mlbm21x43qa9zc.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/problem-seeds-2026-12/09-seed-12-gsc-drops.html</loc>
