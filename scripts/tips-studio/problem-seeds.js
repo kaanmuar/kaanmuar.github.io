@@ -1,19 +1,22 @@
-/* Inverse-funnel problem seeds (#4581): wonder-first posts that name a real site pain, then invite a soft preview
+/* Inverse-funnel problem seeds (#4581, #4683): wonder-first posts that name a real site pain, then invite a soft preview
    on qa-review.html — never a hard sell. Hooks align with scripts/hound-scouts/canon.json.
-     node scripts/tips-studio/build.js --source problem-seeds --batch problem-seeds-2026-12 */
+   Global seed idea lives in scripts/seed-slogan.js (clip end + invite).
+     node scripts/tips-studio/build.js --source problem-seeds --batch problem-seeds-2026-12 --schedule-only --start 2026-12-05 --per-day 2 */
 
 const { SITE, CATS, xPost } = require('./tips');
 const { BRAND, tagLine } = require('../social-tags');
 const lines = require('./caption-lines');
+const { SLOGAN, uiEnd } = require('../seed-slogan');
 
 const KIND = 'problem_seed';
 const BATCH = 'problem-seeds-2026-12';
 const CAMPAIGN = BATCH;
 const GUIDE = SITE + '/qa-review.html';
 const PROBLEM = { counter: 'Site problem', actionLabel: 'Worth a look' };
+const UI = uiEnd();
 
-const INVITE =
-	'When you want to see what the public page actually shows, drop a URL for a soft preview — no account needed.';
+const INVITE = SLOGAN.en.invite;
+const OWN_LINE = { en: INVITE };
 
 const SEEDS = [
 	{
@@ -218,6 +221,7 @@ const TIPS = SEEDS.map((seed) => {
 	return Object.assign(
 		{
 			kind: KIND,
+			pin: true,
 			action: INVITE,
 			visual: { type: 'check', items: check },
 			actionLabel: PROBLEM.actionLabel,
@@ -269,7 +273,7 @@ function captions(tip) {
 		telegram: [head, '', tip.body, '', INVITE, '', preview, '', tags('telegram')].join('\n'),
 		instagram: [head, '', tip.body, '', lead, '', lines.guideBio(tip), '', tags('instagram')].join('\n'),
 		facebook: [head, '', tip.body, '', lead, '', link('facebook', tip), '', tags('facebook')].join('\n'),
-		tiktok: head + ' ' + INVITE + ' ' + tags('tiktok'),
+		tiktok: head + ' ' + (SLOGAN[tip.lang] || SLOGAN.en).invite + ' ' + tags('tiktok'),
 		youtubeTitle: (head + ' #Shorts').slice(0, 100),
 		youtube: [tip.body, '', lead, '']
 			.concat(
@@ -291,6 +295,8 @@ module.exports = {
 	CATS,
 	KIND,
 	BATCH,
+	UI,
+	OWN_LINE,
 	TIPS,
 	captions,
 	link,

@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { plan, withUrl } = require('../../scripts/buffer-remedia');
+const { plan, withUrl, withFeedImage } = require('../../scripts/buffer-remedia');
 
 const now = Date.parse('2026-10-27T12:00:00Z');
 const later = '2026-11-02T15:00:00.000Z';
@@ -132,4 +132,56 @@ test("only the asset's address changes in the edit", () => {
 			assets: [{ video: { url: 'https://new/a.mp4', metadata: { thumbnailOffset: 0, title: 'T' } } }],
 		})
 	);
+});
+
+test('LinkedIn site documents rewrite to the Release PDF, with a feed fallback URL (#4679)', () => {
+	const rows = plan(
+		[
+			{
+				id: 'doc',
+				channelService: 'linkedin',
+				dueAt: later,
+				text: 'The LinkedIn caption',
+				assets: [
+					{
+						type: 'document',
+						source: 'https://carlosandmunoz.com/media/social-posts/runs-100/document/01-wikipedia.pdf',
+						thumbnail: 'https://carlosandmunoz.com/media/social-posts/runs-100/feed/01-wikipedia.jpg',
+						document: { title: 'Doc title' },
+					},
+				],
+			},
+		],
+		opts
+	);
+	assert.deepStrictEqual(
+		rows.map((r) => [r.post.id, r.name, r.url, r.feedUrl, r.document]),
+		[
+			[
+				'doc',
+				'runs-100/01-wikipedia',
+				'https://github.com/o/r/releases/download/runs-100/01-wikipedia.pdf',
+				'https://site.test/media/social-posts/runs-100/feed/01-wikipedia.jpg',
+				true,
+			],
+		]
+	);
+	const input = {
+		id: 'doc',
+		text: 't',
+		dueAt: later,
+		assets: [
+			{
+				document: {
+					url: 'https://carlosandmunoz.com/media/social-posts/runs-100/document/01-wikipedia.pdf',
+					thumbnailUrl: 'https://carlosandmunoz.com/media/social-posts/runs-100/feed/01-wikipedia.jpg',
+					title: 'Doc title',
+				},
+			},
+		],
+	};
+	assert.deepStrictEqual(withUrl(input, rows[0].url).assets[0].document.url, rows[0].url);
+	assert.deepStrictEqual(withFeedImage(input, rows[0].feedUrl, 'Doc title').assets, [
+		{ image: { url: rows[0].feedUrl, metadata: { altText: 'Doc title' } } },
+	]);
 });

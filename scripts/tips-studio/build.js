@@ -159,13 +159,14 @@ function findBed() {
 let BED;
 const LANGS = ['en', 'es', 'pt', 'de', 'fr', 'it'];
 const LOCALES = { en: 'en-US', es: 'es-ES', pt: 'pt-BR', de: 'de-DE', fr: 'fr-FR', it: 'it-IT' };
+const { SLOGAN } = require('../seed-slogan');
 const UI_EN = {
 	tryThis: 'Try this',
 	tip: 'Tip',
 	guided: 'Guided tour',
 	never: 'Never runs your tests',
-	end: 'Let your page do the talking.',
-	endNote: 'How a public-page review works, step by step.',
+	end: SLOGAN.en.short,
+	endNote: SLOGAN.en.endNote,
 	why: 'Why it matters',
 	more: 'Did you know?',
 	strongest: 'Strongest area',
@@ -412,6 +413,8 @@ const KEEP_KEYS = new Set([
 	'edition',
 	'battleFormat',
 	'vsRival',
+	'seedId',
+	'sku',
 ]);
 function strings(node, at, out) {
 	if (typeof node === 'string') {
@@ -911,12 +914,17 @@ function rewriteCaptions(all, networks) {
 	for (const dir of ['feed', 'story', 'clip', 'cover', 'carousel', 'document', 'loop'])
 		fs.mkdirSync(path.join(OUT, dir), { recursive: true });
 
-	const browser = await chromium.launch();
-	const page = await browser.newPage({ deviceScaleFactor: 1 });
-	await page.goto('file://' + path.join(__dirname, 'frame.html'));
-	await page.evaluate(() => document.fonts.ready);
-	const workers =
-		opts.rotate || !(opts['skip-video'] || opts['schedule-only']) ? await framePages(browser, page) : null;
+	// --schedule-only only rewrites calendar/captions/Buffer CSVs; no Chromium (#4683).
+	let browser = null;
+	let page = null;
+	let workers = null;
+	if (!opts['schedule-only']) {
+		browser = await chromium.launch();
+		page = await browser.newPage({ deviceScaleFactor: 1 });
+		await page.goto('file://' + path.join(__dirname, 'frame.html'));
+		await page.evaluate(() => document.fonts.ready);
+		workers = opts.rotate || !opts['skip-video'] ? await framePages(browser, page) : null;
+	}
 
 	if (opts.rotate) {
 		const i18n = loadI18n();
@@ -1032,7 +1040,7 @@ function rewriteCaptions(all, networks) {
 		await clips.done();
 		console.log('drew, voiced and encoded', todo.length, 'clip(s) in', Math.round((Date.now() - began) / 1000), 's');
 	}
-	await browser.close();
+	if (browser) await browser.close();
 
 	const rows = [];
 	const captions = {};

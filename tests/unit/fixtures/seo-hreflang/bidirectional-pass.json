@@ -1,0 +1,21 @@
+{
+  "id": "bidirectional-pass",
+  "pages": [
+    {
+      "path": "/en",
+      "hreflang": [
+        { "lang": "en", "path": "/en" },
+        { "lang": "de", "path": "/de" },
+        { "lang": "x-default", "path": "/en" }
+      ]
+    },
+    {
+      "path": "/de",
+      "hreflang": [
+        { "lang": "en", "path": "/en" },
+        { "lang": "de", "path": "/de" }
+      ]
+    }
+  ],
+  "finding": { "verdict": "pass", "severity": "info", "key": "seo-hreflang", "issueCount": 0 }
+}

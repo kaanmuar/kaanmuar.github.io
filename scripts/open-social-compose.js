@@ -8,9 +8,9 @@
      quotes it with its own card or clip.
    - Mastodon (#2705): the clip as a video with the card as its thumbnail; a compare quiz as text with a 24-hour poll
      (a poll carries no media); the answer behind a content warning that asks the quiz's question.
-   - Telegram (#2706): a compare quiz as a poll carrying the card and the caption, in quiz mode when the answer's
-     scores name the winner; the clip as a video with the card as its cover; the answer replies to the quiz, its
-     scores behind a spoiler.
+   - Telegram (#2706, #4661): a compare quiz as a poll carrying the card and the caption, in quiz mode when the answer's
+     scores name the winner; the clip as a video with the card as its cover; when a story still exists, a two-photo
+     album of the feed card and the story art; the answer replies to the quiz, its scores behind a spoiler.
    - Instagram (#2702): the clip as a reel shared to the feed with the card as its cover, else a carousel of the
      card and the clip. Stories stay a single image.
 
@@ -79,7 +79,7 @@ function mastodon({ text, lang, cap = {}, quizCap, clip }) {
 }
 
 // Each plan is a Bot API method and its body without the chat. Entity offsets count UTF-16 units, as JS lengths do.
-function telegram({ text, url, lang, cap = {}, answerCap, clip, quote }) {
+function telegram({ text, url, lang, cap = {}, answerCap, clip, quote, story }) {
 	const out = [];
 	const question = cap.kind === 'quiz' ? titleIn(cap, lang) : '';
 	const poll = question ? pollOf(question) : null;
@@ -116,6 +116,22 @@ function telegram({ text, url, lang, cap = {}, answerCap, clip, quote }) {
 			method: 'sendVideo',
 			body: Object.assign({ video: clip.url, caption: text, cover: url, supports_streaming: true }, own),
 		});
+	// Channel Stories need an admin user client (MTProto); Bot API posts a feed+story album instead (#4661).
+	const storyUrl = story && (story.url || story);
+	if (storyUrl) {
+		const album = {
+			uses: ['album', 'image', 'story'].concat(own.reply_parameters ? ['reply'] : []),
+			method: 'sendMediaGroup',
+			body: {
+				media: [
+					{ type: 'photo', media: url, caption: text },
+					{ type: 'photo', media: storyUrl },
+				],
+			},
+		};
+		if (own.reply_parameters) album.body.reply_parameters = own.reply_parameters;
+		out.push(album);
+	}
 	out.push({
 		uses: ['image'].concat(ownUses),
 		method: 'sendPhoto',

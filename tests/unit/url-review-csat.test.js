@@ -103,3 +103,15 @@ test('ops schedule lists sendCsatReminders', () => {
 	const ops = require('../../functions/ops-schedule.js');
 	assert.ok(ops.JOBS.some((row) => row.job === 'sendCsatReminders'));
 });
+
+test('loadCsatMailWindow queries mail.at only; mail.sent is filtered in memory (#4664)', () => {
+	const src = require('node:fs').readFileSync(require('node:path').join(__dirname, '../../functions/index.js'), 'utf8');
+	const block = src.slice(
+		src.indexOf('async function loadCsatMailWindow'),
+		src.indexOf('async function sendCsatReminders')
+	);
+	assert.match(block, /\.where\('mail\.at'/);
+	assert.doesNotMatch(block, /\.where\('mail\.sent'/);
+	assert.match(block, /mail && mail\.sent/);
+	assert.match(src, /loadCsatMailWindow\(db, window\.after, window\.before\)/);
+});

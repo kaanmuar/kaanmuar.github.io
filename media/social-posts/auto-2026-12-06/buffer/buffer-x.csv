@@ -1,0 +1,70 @@
+Text,Image URL,Tags,Posting Time
+"globalbank.com.pa: 57. The gap: TLS.
+
+Renew the TLS certificate automatically, and alert well before it expires.
+
+carlosandmunoz.com/qa-review?live=u-globalbank-com-pa&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-globalbank-com-pa
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-06/feed/01-u-globalbank-com-pa.jpg","","2026-12-07 08:35"
+"getezone.com: 58. The gap: form labels.
+
+Give every input a visible label tied to it with for and id. Screen readers announce it, and the…
+
+carlosandmunoz.com/qa-review?live=u-getezone-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-getezone-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-06/feed/02-u-getezone-com.jpg","","2026-12-08 13:25"
+"getmeru.com: 61. The gap: link names.
+
+Give every link text that says where it goes. An icon alone needs an aria-label.
+
+carlosandmunoz.com/qa-review?live=u-getmeru-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-getmeru-com
+#Accessibility #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-06/feed/03-u-getmeru-com.jpg","","2026-12-09 11:35"
+"gezip.net: 29. The gap: HSTS.
+
+Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
+
+carlosandmunoz.com/qa-review?live=u-gezip-net&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-gezip-net
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-06/feed/04-u-gezip-net.jpg","","2026-12-10 09:50"
+"gimytw.cc: 61. The gap: the https redirect.
+
+Redirect every http request to https with one permanent 301, then add HSTS.
+
+carlosandmunoz.com/qa-review?live=u-gimytw-cc&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-gimytw-cc
+#WebSecurity #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-06/feed/05-u-gimytw-cc.jpg","","2026-12-11 16:55"
+"ginklai.lt: 50. The gap: HSTS.
+
+Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
+
+carlosandmunoz.com/qa-review?live=u-ginklai-lt&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-ginklai-lt
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-06/feed/06-u-ginklai-lt.jpg","","2026-12-12 16:05"
+"gipstk.com: 46. The gap: broken links.
+
+Check your own links after each release, and fix or redirect every one that answers 404.
+
+carlosandmunoz.com/qa-review?live=u-gipstk-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-gipstk-com
+#SEO #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-06/feed/07-u-gipstk-com.jpg","","2026-12-13 15:30"
+"giratorio.cl: 51. The gap: form labels.
+
+Give every input a visible label tied to it with for and id. Screen readers announce it, and the…
+
+carlosandmunoz.com/qa-review?live=u-giratorio-cl&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-giratorio-cl","https://carlosandmunoz.com/media/social-posts/auto-2026-12-06/feed/08-u-giratorio-cl.jpg","","2026-12-14 11:15"
+"gitana.lt: 39. The gap: the sitemap host.
+
+Serve sitemap.xml from the same host as the pages it lists, and name it in robots.txt.
+
+carlosandmunoz.com/qa-review?live=u-gitana-lt&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-gitana-lt
+#SEO #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-06/feed/09-u-gitana-lt.jpg","","2026-12-15 14:10"
+"givamblog.com: 50. The gap: text contrast.
+
+Keep body text at a 4.5:1 contrast ratio or more against its background.
+
+carlosandmunoz.com/qa-review?live=u-givamblog-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-givamblog-com
+#Accessibility #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-06/feed/10-u-givamblog-com.jpg","","2026-12-16 14:25"
+"gk-lueftung.ch: 48. The gap: link names.
+
+Give every link text that says where it goes. An icon alone needs an aria-label.
+
+carlosandmunoz.com/qa-review?live=u-gk-lueftung-ch&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-gk-lueftung-ch
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-06/feed/11-u-gk-lueftung-ch.jpg","","2026-12-17 16:10"
+"glajumedia.com: 60. The gap: HSTS.
+
+Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http…
+
+carlosandmunoz.com/qa-review?live=u-glajumedia-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-glajumedia-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-06/feed/12-u-glajumedia-com.jpg","","2026-12-18 13:00"

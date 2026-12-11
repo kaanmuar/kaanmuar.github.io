@@ -132,3 +132,84 @@ test("a report with only a Deep result still lists it", () => {
   assert.equal(gate.ok, true);
   assert.equal(gate.rows.length, 1);
 });
+
+test("evidence pack manifest matches paid rows and hashes HTML (#4697)", () => {
+  const unpaid = evidencePdf.manifest(UNPAID, { lang: "en" });
+  assert.equal(unpaid.ok, false);
+  assert.equal(unpaid.pack, null);
+
+  const built = evidencePdf.manifest(PAID_RECORD, { lang: "en", pdfBytes: Buffer.from("%PDF-1.4") });
+  assert.equal(built.ok, true);
+  assert.equal(built.pack.schema, "qa-lab.evidence-pack.v1");
+  assert.equal(built.pack.kind, "attack-source");
+  assert.equal(built.pack.findings.length, evidencePdf.rows(PAID_RECORD, "en").length);
+  assert.equal(built.pack.integrity.findingCount, built.pack.findings.length);
+  assert.equal(built.pack.integrity.htmlSha256.length, 64);
+  assert.equal(built.pack.integrity.pdfSha256, evidencePdf.hashBytes(Buffer.from("%PDF-1.4")));
+  assert.ok(built.filename.endsWith(".json"));
+  assert.ok(!built.pack.findings.some((row) => row.key === "sec-hsts"));
+});
+
+test("empty attack-source findings yield no pack (#4697)", () => {
+  const empty = JSON.parse(JSON.stringify(PAID_RECORD));
+  empty.report.insights.findings = [{ key: "sec-hsts", severity: "medium", title: "HSTS", evidence: "missing" }];
+  const pack = evidencePdf.manifest(empty, { lang: "en" });
+  assert.equal(pack.ok, false);
+});
+
+const LONG = "x".repeat(220);
+
+function manyFinding(key, severity, title) {
+  return {
+    key,
+    area: "Security",
+    verdict: "fail",
+    severity,
+    title: title || key,
+    evidence: LONG,
+  };
+}
+
+test("executive audience caps rows and shortens evidence vs technical (#4838)", () => {
+  const record = JSON.parse(JSON.stringify(PAID_RECORD));
+  const keys = evidencePdf.FINDING_KEYS;
+  record.report.insights.findings = keys.map((key, index) =>
+    manyFinding(key, index < 2 ? "critical" : index < 4 ? "high" : index < 6 ? "medium" : "low", "Finding " + key)
+  );
+  record.report.insights.findings.push({
+    key: "sec-hsts",
+    area: "Security",
+    verdict: "fail",
+    severity: "high",
+    title: "Missing HSTS",
+    evidence: "HSTS header not sent",
+  });
+  record.deep = {
+    checkedAt: "2026-11-19T15:30:00.000Z",
+    sourcesRead: ["CertSpotter CT", "GDELT Project"],
+    sourcesSkipped: [],
+    attributions: [],
+    findings: [
+      { key: "sec-cert-anomaly", verdict: "risk", severity: "high", title: "CT spike", evidence: LONG },
+      { key: "sec-breach-news", verdict: "fail", severity: "medium", title: "Breach news", evidence: LONG },
+      { key: "sec-osv", verdict: "fail", severity: "low", title: "OSV deep", evidence: LONG },
+    ],
+  };
+  const all = evidencePdf.rows(record, "en");
+  assert.ok(all.length > evidencePdf.EXEC_MAX_ROWS);
+  const techList = evidencePdf.rowsForAudience(all, "technical");
+  const execList = evidencePdf.rowsForAudience(all, "executive");
+  assert.equal(techList.length, all.length);
+  assert.equal(execList.length, evidencePdf.EXEC_MAX_ROWS);
+  assert.ok(execList.every((row) => row.evidence.length <= evidencePdf.EXEC_EVIDENCE_MAX));
+  const techHtml = evidencePdf.page(record, { lang: "en", audience: "technical" }).html;
+  const execHtml = evidencePdf.page(record, { lang: "en", audience: "executive" }).html;
+  const countRows = (html) => (html.match(/<tr><td>/g) || []).length;
+  assert.ok(countRows(execHtml) < countRows(techHtml));
+  assert.ok(execHtml.includes("Attack-source executive summary"));
+  assert.ok(execHtml.includes("Next actions"));
+  assert.ok(!execHtml.includes(LONG));
+  const execPack = evidencePdf.manifest(record, { lang: "en", audience: "executive" });
+  assert.equal(execPack.pack.audience, "executive");
+  assert.equal(execPack.pack.findings.length, evidencePdf.EXEC_MAX_ROWS);
+});

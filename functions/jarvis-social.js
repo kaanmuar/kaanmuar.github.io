@@ -9,6 +9,8 @@ const Admin = require('./social-hub-admin');
 
 const WORKFLOWS = [
 	{ file: 'buffer-batch.yml', name: 'Buffer', inputs: { mode: 'retry' } },
+	// Remedia stranded LinkedIn documents after Pages-light (#4679 / #4681); batch list comes from buffer-media scout or a manual dispatch.
+	{ file: 'buffer-media-scout.yml', name: 'Buffer media scout', inputs: { dry_run: false } },
 	{ file: 'facebook-page.yml', name: 'Facebook Page' },
 	{ file: 'open-social.yml', name: 'Bluesky, Mastodon, Threads, Instagram and Telegram' },
 	// The Reddit app's upload after each batch (#2549); the app posts in r/QALabLiveReports on its own daily task, and

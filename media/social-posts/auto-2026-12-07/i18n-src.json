@@ -1,0 +1,87 @@
+{
+ "ui": {
+  "tryThis": "Try this",
+  "tip": "Tip",
+  "guided": "Guided tour",
+  "never": "Never runs your tests",
+  "end": "Looks fine to you. The public URL may not.",
+  "endNote": "Drop any URL for a soft preview — no account needed.",
+  "why": "Why it matters",
+  "more": "Did you know?",
+  "strongest": "Strongest area",
+  "weakest": "Weakest area"
+ },
+ "clips": {
+  "u-democracyos-org": {
+   "lang": "fr",
+   "strings": {
+    "title.0": "democracyos.org: 53.",
+    "title.1": "*The gap: form labels.*",
+    "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 7 form controls have no label.",
+    "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
+    "fixLines.0": "// FM-01: Fields on democracyos.org have labels",
+    "fixLines.1": "await page.goto(BASE + \"/\");",
+    "fixLines.2": "expect(found).toBe(0);",
+    "caseId": "FM-01",
+    "counter": "Requested review",
+    "actionLabel": "Lesson",
+    "footRight": "Analyzed on 7 Dec 2026",
+    "visual.areas.0.0": "SEO",
+    "visual.areas.1.0": "GEO",
+    "visual.areas.2.0": "Analytics",
+    "visual.areas.3.0": "Security",
+    "visual.areas.5.0": "Speed",
+    "visual.note": "democracyos.org · 7 pages analyzed · 7 Dec 2026",
+    "cat.label": "Real run · requested",
+    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 7 form controls have no label.\n\nApply this: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.\n\nOne automated analysis of public pages on 7 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.\n\nThe full report: https://carlosandmunoz.com/qa-review.html?live=u-democracyos-org&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-democracyos-org\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#Accessibility #SoftwareTesting #QA #Forms #A11y #Programming #LearnOnYouTube #QualityAssurance #WCAG #TestAutomation #InclusiveDesign #QAlab"
+   }
+  },
+  "u-useboom-ai": {
+   "lang": "it",
+   "strings": {
+    "title.0": "useboom.ai: 69.",
+    "title.1": "*The gap: framing.*",
+    "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But other sites can frame the page.",
+    "action": "Send frame-ancestors 'self' in the CSP, or X-Frame-Options: SAMEORIGIN, so other sites cannot frame your pages.",
+    "fixLines.0": "// SEC-04: www.useboom.ai sets nosniff and a…",
+    "fixLines.1": "expect([headers[\"x-content-type-options\"]].join(\" \")).toMatch(/nosniff/i);",
+    "fixLines.2": "expect([headers[\"x-frame-options\"], headers[\"content-security-policy\"]].join(\" \")).toMat",
+    "caseId": "SEC-04",
+    "counter": "Requested review",
+    "actionLabel": "Lesson",
+    "footRight": "Analyzed on 7 Dec 2026",
+    "visual.areas.0.0": "SEO",
+    "visual.areas.1.0": "GEO",
+    "visual.areas.2.0": "Analytics",
+    "visual.areas.3.0": "Security",
+    "visual.areas.5.0": "Speed",
+    "visual.note": "useboom.ai · 20 pages analyzed · 7 Dec 2026",
+    "cat.label": "Real run · requested",
+    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But other sites can frame the page.\n\nTakeaway: Send frame-ancestors 'self' in the CSP, or X-Frame-Options: SAMEORIGIN, so other sites cannot frame your pages.\n\nOne automated analysis of public pages on 7 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.\n\nOpen the full report: https://carlosandmunoz.com/qa-review.html?live=u-useboom-ai&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-useboom-ai\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#WebSecurity #DataBreach #SoftwareTesting #QA #Clickjacking #HTTPHeaders #Coding #Programming #DevSecOps #SDET #CyberSecurity #QAlab"
+   }
+  },
+  "u-portal-unimar-br": {
+   "lang": "en",
+   "strings": {
+    "title.0": "portal.unimar.br: 52.",
+    "title.1": "*The gap: HSTS.*",
+    "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.",
+    "action": "Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.",
+    "fixLines.0": "// SEC-02: portal.unimar.br sets HSTS",
+    "fixLines.1": "expect(headers[\"strict-transport-security\"]).toBeTruthy();",
+    "caseId": "SEC-02",
+    "counter": "Requested review",
+    "actionLabel": "Lesson",
+    "footRight": "Analyzed on 7 Dec 2026",
+    "visual.areas.0.0": "SEO",
+    "visual.areas.1.0": "GEO",
+    "visual.areas.2.0": "Analytics",
+    "visual.areas.3.0": "Security",
+    "visual.areas.5.0": "Speed",
+    "visual.note": "portal.unimar.br · 2 pages analyzed · 7 Dec 2026",
+    "cat.label": "Real run · requested",
+    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.\n\nThe lesson for every team: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.\n\nOne automated analysis of public pages on 7 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.\n\nReport: https://carlosandmunoz.com/qa-review.html?live=u-portal-unimar-br&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-portal-unimar-br\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#WebSecurity #CyberSecurity #DataBreach #QA #HSTS #HTTPS #WebDevelopment #Coding #SoftwareTesting #QualityAssurance #InfoSec #QAlab"
+   }
+  }
+ }
+}

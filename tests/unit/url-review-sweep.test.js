@@ -680,8 +680,11 @@ test('the watchdog flags a night that reviewed under half the cap (#1099)', () =
 test('the GitHub rows match the crons in the workflow files', () => {
 	const fs = require('fs');
 	const path = require('path');
-	ops.JOBS.filter((row) => row.host === 'github').forEach((row) => {
+	ops.JOBS.filter((row) => row.host === 'github' && !row.repo).forEach((row) => {
 		const yml = fs.readFileSync(path.join(__dirname, '../../.github/workflows', row.job), 'utf8');
 		assert.ok(yml.includes("cron: '" + row.cron + "'"), row.job + ' runs at ' + row.cron);
+	});
+	ops.JOBS.filter((row) => row.host === 'github' && row.repo).forEach((row) => {
+		assert.ok(row.job && row.cron, row.job + ' external schedule row needs job+cron');
 	});
 });

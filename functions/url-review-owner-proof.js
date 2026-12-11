@@ -98,6 +98,27 @@ function expiry(row) {
 	return new Date(value).getTime() || 0;
 }
 
+// Newest unexpired Firestore row for this account, host, and proof kind ("credentials" -> operator, "site" -> site).
+function rowFor(rows, email, host, kind, now) {
+	const who = emailOf(email);
+	const where = hostOf(host);
+	const storageKind = kind === 'credentials' ? 'operator' : kind === 'site' ? 'site' : '';
+	if (!who || !where || !storageKind) return null;
+	let best = null;
+	let bestAt = 0;
+	for (const row of rows || []) {
+		if (!row || row.kind !== storageKind) continue;
+		if (emailOf(row.email) !== who || hostOf(row.host) !== where) continue;
+		if (expiry(row) <= (now || Date.now())) continue;
+		const at = new Date(row.at || 0).getTime() || 0;
+		if (!best || at > bestAt) {
+			best = row;
+			bestAt = at;
+		}
+	}
+	return best;
+}
+
 // "credentials" or "site" when a stored, unexpired row proves this account for this host, else "".
 function validFor(rows, email, host, now) {
 	const who = emailOf(email);
@@ -172,6 +193,7 @@ module.exports = {
 	operatorRecord,
 	siteRecord,
 	validFor,
+	rowFor,
 	metaTokens,
 	checkSite,
 	publicRow,

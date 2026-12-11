@@ -27,6 +27,7 @@
 			packList: 'List price US${usd}',
 			packCovers: 'Covers {list}',
 			packOrder: 'Order',
+			packChip: 'Package: {name}',
 			quoteTitle: 'We fix it for you',
 			quoteCopy:
 				'Tell us which findings to fix and how to reach the site. Carlos replies with a quote within two working days.',
@@ -111,6 +112,7 @@
 			packList: 'Precio normal US${usd}',
 			packCovers: 'Cubre {list}',
 			packOrder: 'Pedir',
+			packChip: 'Paquete: {name}',
 			quoteTitle: 'Lo arreglamos por ti',
 			quoteCopy:
 				'Dinos qué hallazgos arreglar y cómo llegar al sitio. Carlos responde con una cotización en dos días hábiles.',
@@ -196,6 +198,7 @@
 			packList: 'Preço normal US${usd}',
 			packCovers: 'Cobre {list}',
 			packOrder: 'Pedir',
+			packChip: 'Pacote: {name}',
 			quoteTitle: 'Nós corrigimos para você',
 			quoteCopy:
 				'Diga quais achados corrigir e como acessar o site. Carlos responde com um orçamento em dois dias úteis.',
@@ -281,6 +284,7 @@
 			packList: 'Listenpreis US${usd}',
 			packCovers: 'Umfasst {list}',
 			packOrder: 'Bestellen',
+			packChip: 'Paket: {name}',
 			quoteTitle: 'Wir beheben es für Sie',
 			quoteCopy:
 				'Sagen Sie uns, welche Befunde wir beheben sollen und wie wir die Website erreichen. Carlos antwortet innerhalb von zwei Werktagen mit einem Angebot.',
@@ -368,6 +372,7 @@
 			packList: 'Prix normal US${usd}',
 			packCovers: 'Couvre {list}',
 			packOrder: 'Commander',
+			packChip: 'Forfait : {name}',
 			quoteTitle: 'Nous corrigeons pour vous',
 			quoteCopy:
 				'Dites-nous quels constats corriger et comment accéder au site. Carlos répond avec un devis sous deux jours ouvrés.',
@@ -454,6 +459,7 @@
 			packList: 'Prezzo di listino US${usd}',
 			packCovers: 'Copre {list}',
 			packOrder: 'Ordina',
+			packChip: 'Pacchetto: {name}',
 			quoteTitle: 'Lo correggiamo noi',
 			quoteCopy:
 				'Dicci quali risultati correggere e come raggiungere il sito. Carlos risponde con un preventivo entro due giorni lavorativi.',
@@ -644,6 +650,7 @@
 					.then((res) => (res.ok ? res.json() : { packages: [] }))
 					.then((body) => {
 						packages = Array.isArray(body.packages) ? body.packages : [];
+						document.dispatchEvent(new CustomEvent('qa-review-fix-packages'));
 					})
 					.catch(() => {
 						packages = [];
@@ -898,6 +905,25 @@
 				'">' +
 				esc(words.fixForMe) +
 				'</button></div>'
+			);
+		}
+
+		// The package that covers this finding, as a button, once the offers have loaded (#4696).
+		function packageLink(item) {
+			if (!payload || !item || OPEN.indexOf(item.verdict) === -1 || !packages) return '';
+			const id = packageFor(packages, item.key);
+			const pack = id && packages.find((p) => p.id === id);
+			if (!pack) return '';
+			const label = (pack.name && (pack.name[lang()] || pack.name.en)) || pack.id;
+			const attrs = L() === T.en ? '' : ' lang="' + lang() + '" translate="no"';
+			return (
+				'<button type="button" class="fix-card-link" data-fix-package="' +
+				esc(pack.id) +
+				'"' +
+				attrs +
+				'>' +
+				esc(fill(L().packChip, { name: label })) +
+				'</button>'
 			);
 		}
 
@@ -1279,7 +1305,7 @@
 			if (way && root.SiteAnalytics) root.SiteAnalytics.trackEvent('qa_review_fix_way', 'URL Review', way);
 		});
 
-		return { show, cardLinks, request };
+		return { show, cardLinks, packageLink, request };
 	}
 
 	const api = { T, openFindings, deskFindings, deskSummary, offersFor, packageFor, bookUrl };
@@ -1289,6 +1315,7 @@
 		const panel = typeof document !== 'undefined' ? mount() : null;
 		api.show = panel ? panel.show : () => {};
 		api.cardLinks = panel ? panel.cardLinks : () => '';
+		api.packageLink = panel ? panel.packageLink : () => '';
 		api.request = panel ? panel.request : () => {};
 	}
 })(typeof window !== 'undefined' ? window : globalThis);

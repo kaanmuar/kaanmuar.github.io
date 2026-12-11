@@ -1,0 +1,27 @@
+{
+  "id": "cafebabecafebabecafebabecafebabe",
+  "status": "complete",
+  "host": "app.example.com",
+  "finalUrl": "https://app.example.com/",
+  "insights": {
+    "findings": [
+      {
+        "id": "F-07",
+        "key": "sec-hsts",
+        "area": "Security",
+        "verdict": "fail",
+        "severity": "medium"
+      }
+    ],
+    "fixkit": {
+      "hosting": "nginx",
+      "headers": [
+        {
+          "name": "Strict-Transport-Security",
+          "value": "max-age=31536000; includeSubDomains",
+          "missing": true
+        }
+      ]
+    }
+  }
+}

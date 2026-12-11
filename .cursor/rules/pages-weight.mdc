@@ -1,0 +1,12 @@
+---
+description: GitHub Pages weight and the 1 GiB cap — read before adding media, renders, or big assets to the site, or when Pages fails, stalls, or a "Pages weight:" issue opens
+globs: scripts/build-pages.js,scripts/social-release.js,scripts/check-pages.js,.github/workflows/pages.yml,.github/workflows/auto-live-reports.yml,media/**,assets/**
+alwaysApply: false
+---
+# Pages stays light (#4639 / #4643 / #4740)
+GitHub Pages refuses artifacts over 1 GiB, and a rejected upload looks like a deploy stall. `scripts/build-pages.js` fails the build at 980 MB, warns at 850 MB, and writes `assets/pages-weight.json` (bytes, heaviest groups, largest files).
+
+- **Watch:** `pagesWeightScout` (daily 06:50 Bogotá; `functions/pages-weight-scout.js`) and opsWatchdog read that report. On warn, over, or under 14 days of runway, the scout opens one `Pages weight:` issue under #4740 naming the heaviest group. Check locally with `node scripts/build-pages.js _site && node scripts/pages-weight-scout.js --report _site/assets/pages-weight.json`.
+- **Fix:** move the heaviest group off Pages to the batch GitHub Release, the way clips and social bulk already go. Upload it with `scripts/social-release.js`, read it through `CLIP_BASE`, add it to `MEDIA_SKIP` / `wanted()`, gitignore it, and `git ls-files <glob> | xargs git rm --cached`. Feed JPGs back the social hub and stay.
+- **New bulk media** (renders, video, PDFs) goes to a Release from day one. Never commit it where `wanted()` ships it.
+- **Never re-run Pages for size.** The artifact stays the same size until a commit changes it.

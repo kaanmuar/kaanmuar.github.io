@@ -1,0 +1,248 @@
+/* A1 Situation Room (v4): design JPG plate + live FACTS patches. Plate and live layer share one 16:9 box letterboxed in .ra. */
+.rs-root {
+	--rs-ink: #e4eef0;
+	--rs-dim: #9fb2ba;
+	--rs-idle: #8da0a8;
+	--rs-wip: #3fe0cf;
+	--rs-done: #3fd8c4;
+	--rs-fail: #ff6a62;
+	--rs-risk: #e8c060;
+	--rs-skip: #7f929b;
+	position: relative;
+	box-sizing: border-box;
+	width: 100%;
+	height: 100%;
+	aspect-ratio: 16 / 9;
+	container-type: size;
+	overflow: hidden;
+	background: #050a0e;
+	color: var(--rs-ink);
+	font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+.rs-root *, .rs-root *::before, .rs-root *::after { box-sizing: border-box; }
+
+.rs-plate,
+.rs-live {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: min(100cqw, 177.7778cqh);
+	height: min(100cqh, 56.25cqw);
+	transform: translate(-50%, -50%);
+}
+.rs-plate {
+	object-fit: cover;
+	object-position: center;
+	pointer-events: none;
+	user-select: none;
+	-webkit-user-drag: none;
+}
+.rs-live {
+	container-type: size;
+	z-index: 2;
+	pointer-events: none;
+}
+
+.rs-p {
+	position: absolute;
+	display: flex;
+	align-items: center;
+	line-height: 1;
+	white-space: nowrap;
+	overflow: hidden;
+	color: var(--rs-ink);
+	font-weight: 400;
+}
+.rs-p[hidden] { display: none !important; }
+.rs-p.is-patch { background: #0a1218; padding: 0 0.3cqw; box-shadow: 0 0 0.25cqw 0.15cqw var(--p-avg, transparent); }
+.rs-p.is-patch.rs-disc, .rs-p.is-patch.rs-bar, .rs-p.is-patch.rs-sc { padding: 0; }
+.rs-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+/* status colours (any element carrying s-<status>) */
+.s-done { --c: var(--rs-done); }
+.s-wip { --c: var(--rs-wip); }
+.s-fail { --c: var(--rs-fail); }
+.s-risk { --c: var(--rs-risk); }
+.s-idle { --c: var(--rs-idle); }
+.s-skip { --c: var(--rs-skip); }
+.rs-stat .rs-t, .rs-status .rs-t { color: var(--c, var(--rs-idle)); font-weight: 400; }
+.rs-stat.s-done .rs-t { color: #d6e2e6; }
+.rs-p.is-patch.rs-stat { padding: 0 0.2cqw; }
+.rs-stat.is-tight { font-size: 0.7cqw !important; letter-spacing: -0.1em !important; padding: 0; }
+.rs-upd .rs-t, .rs-aid .rs-t, .rs-session .rs-t { color: var(--rs-dim); }
+.rs-status.s-done .rs-t { color: var(--rs-done); }
+.rs-count .rs-t { color: var(--rs-done); }
+.rs-count.s-fail .rs-t { color: var(--rs-fail); }
+
+/* left pipeline */
+.rs-card { border: 1px solid transparent; border-radius: 0.5cqw; overflow: visible; }
+.rs-card.is-active { border-color: var(--c); box-shadow: 0 0 1.1cqw color-mix(in srgb, var(--c) 45%, transparent), inset 0 0 0.9cqw color-mix(in srgb, var(--c) 18%, transparent); }
+.rs-card.is-active.s-done { --c: var(--rs-done); }
+.rs-bar { padding: 0; }
+.rs-track { overflow: hidden; position: absolute; left: 1.8%; width: 96.2%; top: 50%; height: 6px; transform: translateY(-50%); background: rgba(5, 12, 16, 0.92); border: 1px solid rgba(120, 160, 170, 0.22); border-radius: 2px; }
+.rs-fill { position: absolute; left: 1.8%; top: 50%; height: 4px; transform: translateY(-50%); width: 0; max-width: 96.2%; background: var(--c, var(--rs-idle)); border-radius: 0; transition: width 0.35s ease; }
+.rs-bar.s-done .rs-fill, .rs-bar.s-wip .rs-fill { background: #2bb5a6; }
+/* dossier */
+.rs-host .rs-t { color: #e7eaec; font-family: ui-sans-serif, 'Helvetica Neue', Arial, sans-serif; font-weight: 400; letter-spacing: -0.01em; text-shadow: 0 0 0.6cqw rgba(160, 220, 230, 0.12); }
+.rs-host { box-shadow: 0 0 0.9cqw 0.7cqw var(--p-avg, #0a1218); }
+.rs-alert { background: rgba(70, 14, 14, 0.92); border: 1px solid var(--c); border-radius: 0.3cqw; color: #ffe9e6; }
+.rs-alert.s-risk { background: rgba(60, 44, 8, 0.92); color: #fff3d0; }
+.rs-step { border: 1.5px solid var(--c, #c9d5d9); border-radius: 50%; padding: 0; }
+.rs-step .rs-t { color: var(--c, #e4eef0); font-weight: 400; }
+.rs-step.s-idle, .rs-step.s-skip { --c: #d9e3e6; }
+.rs-step.is-current { box-shadow: 0 0 0.9cqw color-mix(in srgb, var(--c) 70%, transparent); --c: var(--rs-wip); }
+.rs-step.is-current.s-fail { --c: var(--rs-fail); }
+.rs-step.is-current.s-risk { --c: var(--rs-risk); }
+.rs-step { justify-content: center; overflow: visible; }
+.rs-lbl .rs-t { color: #e4eef0; }
+.rs-lbl.s-wip .rs-t { color: var(--rs-wip); }
+.rs-started .rs-t, .rs-duration .rs-t, .rs-stage .rs-t { color: #eaf1f3; }
+/* right rail */
+.rs-p.is-patch.rs-thr { padding-right: 0.9cqw; }
+.rs-thr .rs-t { color: #c7d3d8; flex: 1 1 auto; }
+.rs-thr.s-fail .rs-t, .rs-thr.s-risk .rs-t { color: var(--c); }
+.rs-dash { flex: 0 0 auto; width: 1.15cqw; height: 2px; margin-left: auto; border-radius: 1px; background: var(--c, var(--rs-idle)); box-shadow: 0 0 0.4cqw var(--c, transparent); }
+.rs-thr.s-done .rs-dash { background: #2fd0bf; --c: #2fd0bf; }
+.rs-disc { border-radius: 50%; justify-content: center; padding: 0; }
+.rs-ring { position: absolute; left: 50%; top: 50%; width: 6.56cqw; height: 6.56cqw; transform: translate(-50%, -50%); border-radius: 50%; background: conic-gradient(var(--rs-ring, #2fd0bf) calc(var(--p, 0) * 1%), rgba(120, 160, 170, 0.22) 0); -webkit-mask: radial-gradient(farthest-side, transparent 81%, #000 82.5%); mask: radial-gradient(farthest-side, transparent 81%, #000 82.5%); }
+.rs-num { position: relative; display: block; font: 500 2.5cqw/1 ui-sans-serif, 'Helvetica Neue', Arial, sans-serif; color: #f2f6f7; transform: translateY(-0.42cqw); }
+.rs-of { position: absolute; left: 0; right: 0; top: 71.4%; transform: translateY(-50%); text-align: center; font-size: 0.86cqw; color: #c7d3d8; letter-spacing: 0.04em; }
+.rs-sc { padding: 0; }
+.rs-sc .rs-track { left: 5.6%; width: 64.8%; height: 5px; }
+.rs-sc .rs-fill { left: 5.6%; max-width: 64.8%; background: #2bb5a6; height: 4px; }
+.rs-scv { position: absolute; right: 5.5%; top: 50%; transform: translateY(-50%); font: 400 0.94cqw/1 ui-monospace, Menlo, monospace; color: #f2f6f7; }
+
+/* footer */
+.rs-p.is-patch.rs-sys { padding-left: 0.625cqw; }
+.rs-sys::before { content: ''; flex: 0 0 auto; width: 0.625cqw; height: 0.625cqw; margin-right: 0.9cqw; border-radius: 50%; background: var(--c, var(--rs-done)); box-shadow: 0 0 0.6cqw var(--c, var(--rs-done)); }
+.rs-sys .rs-t { color: #dfe9ec; }
+.rs-sys.s-fail .rs-t { color: var(--rs-fail); }
+.rs-sys.s-risk .rs-t { color: var(--rs-risk); }
+.rs-integ .rs-t { color: #2fd0bf; }
+.rs-integ.s-fail .rs-t { color: var(--rs-fail); }
+.rs-event { flex-direction: column; align-items: flex-start; justify-content: center; gap: 0.5cqw; padding: 0 0.4cqw; }
+.rs-ev-k { font-size: 0.78cqw; letter-spacing: 0.04em; color: #e4eef0; }
+.rs-ev-v { max-width: 100%; overflow: hidden; text-overflow: ellipsis; font-size: 0.7cqw; letter-spacing: 0; color: #2fd0bf; }
+
+/* ---- motion (#4892) ----
+   One-shot classes are replayed by JS on a real FACTS change and removed on animationend:
+   tk = value pulse, fresh = type-in, bump = number bump, settle = done, shake = fail, pop = wip start, warn = risk start,
+   enter = fail/risk callout, draw = stepper link settles.
+   Loops exist only under .rs-root.is-on (run live, not stopped / ended) on .s-wip / .s-risk. Freeze, hidden tab and reduced motion gate everything. */
+.rs-t { transform-origin: left center; }
+.rs-count .rs-t { transform-origin: right center; }
+
+/* value pulse: wash + text flash (steps, discs and cards keep ::after for their own motion) */
+.rs-p.tk:not(.rs-step):not(.rs-disc):not(.rs-card)::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(120% 160% at 100% 50%, var(--c, var(--rs-wip)), transparent 70%); animation: rs-wash 0.9s ease-out; }
+.rs-p.tk .rs-t { animation: rs-flash 0.9s ease-out; }
+.rs-p.bump .rs-t { animation: rs-flash 0.9s ease-out, rs-bump 0.3s cubic-bezier(0.2, 0.9, 0.3, 1); }
+.rs-p.fresh .rs-t, .rs-event.fresh .rs-ev-v { animation: rs-type 0.7s steps(30, end), rs-flash 0.7s ease-out; }
+.rs-event.tk .rs-ev-v { animation: rs-flash 0.9s ease-out; }
+@keyframes rs-wash { from { opacity: 0.55; } to { opacity: 0; } }
+@keyframes rs-flash { from { color: #fff; text-shadow: 0 0 0.6cqw var(--c, var(--rs-wip)); filter: brightness(1.7); } to { text-shadow: none; filter: none; } }
+@keyframes rs-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes rs-bump { 0% { transform: scale(1); } 40% { transform: scale(1.12); } 100% { transform: scale(1); } }
+@keyframes rs-numbump { 0% { transform: translateY(-0.42cqw) scale(1); } 40% { transform: translateY(-0.42cqw) scale(1.16); } 100% { transform: translateY(-0.42cqw) scale(1); } }
+@keyframes rs-scvbump { 0% { transform: translateY(-50%) scale(1); } 40% { transform: translateY(-50%) scale(1.2); } 100% { transform: translateY(-50%) scale(1); } }
+.rs-num.bump { animation: rs-numbump 0.4s cubic-bezier(0.2, 0.9, 0.3, 1); }
+.rs-scv.bump { animation: rs-scvbump 0.3s cubic-bezier(0.2, 0.9, 0.3, 1); }
+
+/* fail = shake, anywhere a status lands on fail */
+.rs-p.shake { animation: rs-shake 0.4s ease-in-out; }
+@keyframes rs-shake { 0%, 100% { transform: translateX(0); filter: none; } 20% { transform: translateX(-0.22cqw); filter: brightness(1.5) hue-rotate(-12deg); } 45% { transform: translateX(0.22cqw); } 70% { transform: translateX(-0.12cqw); } }
+.rs-p.settle:not(.rs-step):not(.rs-card):not(.rs-bar):not(.rs-sc):not(.rs-thr) { animation: rs-settle 0.6s ease-out; }
+@keyframes rs-settle { 0% { filter: brightness(1.8); } 100% { filter: none; } }
+
+/* stage cards: every bucket card shows its own status (border only for the active one, ::before glow for wip / risk / fail) */
+.rs-card::before { content: ''; position: absolute; inset: -1px; border-radius: inherit; border: 1px solid var(--c, transparent); box-shadow: 0 0 1.1cqw color-mix(in srgb, var(--c, transparent) 55%, transparent), inset 0 0 0.9cqw color-mix(in srgb, var(--c, transparent) 20%, transparent); opacity: 0; pointer-events: none; }
+.rs-card.s-wip::before, .rs-card.s-risk::before { opacity: 0.55; }
+.rs-card.s-fail::before { opacity: 0.7; }
+.rs-card.settle { animation: rs-cardsettle 0.8s ease-out; }
+@keyframes rs-cardsettle { 0% { box-shadow: 0 0 1.8cqw var(--rs-done), inset 0 0 1.2cqw color-mix(in srgb, var(--rs-done) 45%, transparent); border-color: var(--rs-done); } 100% { box-shadow: 0 0 0 transparent; } }
+.rs-root.is-on .rs-card.s-wip::before { animation: rs-glow 1.3s ease-in-out infinite; }
+.rs-root.is-on .rs-card.s-risk::before { animation: rs-breathe 2.6s ease-in-out infinite; }
+@keyframes rs-glow { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+@keyframes rs-breathe { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.85; } }
+
+/* status words: live underline while wip / risk */
+.rs-stat::before { content: ''; position: absolute; left: 4%; right: 4%; bottom: 0; height: 1px; background: var(--c, transparent); opacity: 0; pointer-events: none; }
+.rs-root.is-on .rs-stat.s-wip::before { animation: rs-glow 1.3s ease-in-out infinite; }
+.rs-root.is-on .rs-stat.s-risk::before { animation: rs-breathe 2.6s ease-in-out infinite; }
+.rs-stat.s-fail::before { opacity: 0.8; }
+
+/* progress bars: indeterminate sweep on the track while wip (not a %), amber breathe on risk, red tint on fail; fill flashes on change */
+.rs-track::after { content: ''; position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.rs-bar.s-wip .rs-track::after, .rs-sc.s-wip .rs-track::after { opacity: 0.55; left: 0; width: 40%; background: linear-gradient(90deg, transparent, var(--rs-wip), transparent); }
+.rs-bar.s-risk .rs-track::after, .rs-sc.s-risk .rs-track::after { opacity: 0.4; background: var(--rs-risk); }
+.rs-bar.s-fail .rs-track::after, .rs-sc.s-fail .rs-track::after { opacity: 0.45; background: var(--rs-fail); }
+.rs-bar.s-risk .rs-fill, .rs-sc.s-risk .rs-fill { background: var(--rs-risk); }
+.rs-bar.s-fail .rs-fill, .rs-sc.s-fail .rs-fill { background: var(--rs-fail); }
+.rs-root.is-on .rs-bar.s-wip .rs-track::after, .rs-root.is-on .rs-sc.s-wip .rs-track::after { animation: rs-sweep 1.4s linear infinite; }
+.rs-root.is-on .rs-bar.s-risk .rs-track::after, .rs-root.is-on .rs-sc.s-risk .rs-track::after { animation: rs-breathe 2.6s ease-in-out infinite; }
+@keyframes rs-sweep { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+.rs-bar.settle .rs-fill, .rs-sc.settle .rs-fill { animation: rs-fillflash 0.7s ease-out; }
+@keyframes rs-fillflash { 0% { filter: brightness(2.2); box-shadow: 0 0 0.6cqw #3fe0cf; } 100% { filter: none; box-shadow: none; } }
+
+/* stepper nodes: glow + ripple while wip, amber breathe on risk, red halo on fail, pop on arrival, settle on done */
+.rs-step::before, .rs-step::after { content: ''; position: absolute; border-radius: 50%; pointer-events: none; opacity: 0; }
+.rs-step::before { inset: -2px; border: 1.5px solid var(--c, var(--rs-wip)); }
+.rs-step::after { inset: 0; box-shadow: 0 0 1cqw var(--c, var(--rs-wip)); }
+.rs-step.s-wip::after, .rs-step.s-risk::after { opacity: 0.6; }
+.rs-step.s-fail::after { opacity: 0.9; }
+.rs-root.is-on .rs-step.s-wip::before { animation: rs-ripple 1.3s ease-out infinite; }
+.rs-root.is-on .rs-step.s-wip::after { animation: rs-glow 1.3s ease-in-out infinite; }
+.rs-root.is-on .rs-step.s-risk::after { animation: rs-breathe 2.6s ease-in-out infinite; }
+@keyframes rs-ripple { from { transform: scale(1); opacity: 0.8; } to { transform: scale(2.3); opacity: 0; } }
+.rs-step.pop { animation: rs-pop 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.4); }
+.rs-step.warn { animation: rs-warn 0.7s ease-out; }
+.rs-step.settle { animation: rs-stepsettle 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.3); }
+@keyframes rs-pop { 0% { transform: scale(0.6); filter: brightness(2.2); } 60% { transform: scale(1.3); } 100% { transform: scale(1); filter: none; } }
+@keyframes rs-warn { 0% { transform: scale(1.3); filter: brightness(1.8) sepia(1); } 100% { transform: scale(1); filter: none; } }
+@keyframes rs-stepsettle { 0% { transform: scale(1.3); filter: brightness(2); } 100% { transform: scale(1); filter: none; } }
+
+/* stepper links (SVG between the 7 nodes): lit only from the target stage's real status; flow while wip, draw when a stage lands */
+.rs-links { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.rs-link { fill: none; stroke: var(--c, var(--rs-wip)); stroke-width: 1.6; stroke-linecap: round; opacity: 0; transition: opacity 0.4s ease; }
+.rs-link.s-done { opacity: 0.55; }
+.rs-link.s-wip { opacity: 1; stroke-width: 2; stroke-dasharray: 5 4; filter: drop-shadow(0 0 2px var(--rs-wip)); }
+.rs-link.s-fail, .rs-link.s-risk { opacity: 0.9; filter: drop-shadow(0 0 2px var(--c)); }
+.rs-link.draw { stroke-dasharray: var(--len, 42); animation: rs-draw 0.7s ease-out; }
+.rs-root.is-on .rs-link.s-wip { animation: rs-flow 0.8s linear infinite; }
+@keyframes rs-flow { to { stroke-dashoffset: -18; } }
+@keyframes rs-draw { from { stroke-dashoffset: var(--len, 42); } to { stroke-dashoffset: 0; } }
+
+/* fail / risk callout enters only for a real fail / risk */
+.rs-alert.enter { animation: rs-enter 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.3); }
+.rs-alert.s-fail.enter { animation: rs-enter-fail 0.8s ease-out; }
+@keyframes rs-enter { from { opacity: 0; transform: translateY(-0.6cqw) scale(0.85); } to { opacity: 1; transform: none; } }
+@keyframes rs-enter-fail { 0% { opacity: 0; transform: scale(0.8); } 35% { opacity: 1; transform: scale(1.08); } 50% { transform: translateX(-0.25cqw); } 65% { transform: translateX(0.25cqw); } 80% { transform: translateX(-0.12cqw); } 100% { transform: none; } }
+
+/* right rail: threat dashes, score ring, score rows */
+.rs-root.is-on .rs-thr.s-wip .rs-dash { animation: rs-dashscan 0.9s ease-in-out infinite; }
+.rs-root.is-on .rs-thr.s-risk .rs-dash { animation: rs-breathe 2.6s ease-in-out infinite; }
+.rs-dash { transform-origin: right center; }
+.rs-thr.settle .rs-dash { animation: rs-dashflash 0.7s ease-out; }
+@keyframes rs-dashscan { 0%, 100% { opacity: 0.35; transform: scaleX(0.55); } 50% { opacity: 1; transform: scaleX(1); } }
+@keyframes rs-dashflash { 0% { transform: scaleX(2.2); filter: brightness(2.2); } 100% { transform: scaleX(1); filter: none; } }
+.rs-disc::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 1px solid var(--c, var(--rs-wip)); opacity: 0; pointer-events: none; }
+.rs-disc.s-fail { --rs-ring: var(--rs-fail); }
+.rs-disc.s-risk { --rs-ring: var(--rs-risk); }
+.rs-disc.s-wip::after, .rs-disc.s-risk::after { opacity: 0.5; }
+.rs-disc.s-fail::after { opacity: 0.8; }
+.rs-disc.is-count .rs-ring { filter: drop-shadow(0 0 3px var(--rs-ring, #2fd0bf)); }
+.rs-root.is-on .rs-disc.s-wip::after { animation: rs-glow 1.3s ease-in-out infinite; }
+.rs-root.is-on .rs-disc.s-risk::after { animation: rs-breathe 2.6s ease-in-out infinite; }
+
+/* footer: live monitor dot breathes while the run is live */
+.rs-root.is-on.run-running .rs-sys.s-done::before { animation: rs-dot 1.8s ease-in-out infinite; }
+.rs-root.is-on .rs-sys.s-risk::before { animation: rs-dot 2.6s ease-in-out infinite; }
+.rs-root.is-on .rs-sys.s-fail::before { animation: rs-dot 0.8s ease-in-out infinite; }
+@keyframes rs-dot { 0%, 100% { opacity: 0.45; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.15); } }
+
+/* gates: stopped run freezes everything, hidden tab pauses loops, reduced motion turns all motion off */
+.rs-root.freeze *, .rs-root.freeze *::before, .rs-root.freeze *::after { animation: none !important; }
+.rs-root.freeze .rs-fill { transition: none; }
+.rs-root.is-paused *, .rs-root.is-paused *::before, .rs-root.is-paused *::after { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+	.rs-root *, .rs-root *::before, .rs-root *::after { animation: none !important; transition: none !important; }
+}

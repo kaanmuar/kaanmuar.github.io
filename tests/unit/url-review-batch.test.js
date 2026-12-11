@@ -31,7 +31,36 @@ test('parseList prepends an optional lead URL and caps at BATCH_MAX', () => {
 
 	const many = batch.parseList(['a', 'b', 'c', 'd', 'e', 'f', 'g'].map((h) => 'https://' + h + '.example/').join('\n'));
 	assert.equal(many.code, 'tooMany');
-	assert.equal(many.max, batch.BATCH_MAX);
+	assert.equal(many.max, batch.BATCH_MAX_FREE);
+});
+
+test('parseList honors a server max for free vs pilot accounts', () => {
+	const seven = ['a', 'b', 'c', 'd', 'e', 'f', 'g'].map((h) => 'https://' + h + '.example/').join('\n');
+	assert.equal(batch.parseList(seven, { max: batch.BATCH_MAX_FREE }).code, 'tooMany');
+	const okPilot = batch.parseList(seven, { max: batch.BATCH_MAX_PILOT });
+	assert.equal(okPilot.urls.length, 7);
+	assert.equal(okPilot.max, batch.BATCH_MAX_PILOT);
+	const tooManyPilot = batch.parseList(
+		Array.from({ length: 16 }, (_, i) => 'https://h' + i + '.example/').join('\n'),
+		{ max: batch.BATCH_MAX_PILOT }
+	);
+	assert.equal(tooManyPilot.code, 'tooMany');
+	assert.equal(tooManyPilot.max, batch.BATCH_MAX_PILOT);
+});
+
+test('maxForAccount returns 15 for watch pilot or Team/Pro, else 6', () => {
+	const now = Date.parse('2026-12-08T12:00:00Z');
+	assert.equal(batch.maxForAccount(null, null, now), batch.BATCH_MAX_FREE);
+	assert.equal(
+		batch.maxForAccount(
+			{ watchPilot: true, watchPilotExpiresAt: new Date(now + 86400000).toISOString() },
+			null,
+			now
+		),
+		batch.BATCH_MAX_PILOT
+	);
+	assert.equal(batch.maxForAccount({}, { plan: 'team' }, now), batch.BATCH_MAX_PILOT);
+	assert.equal(batch.maxForAccount({}, { plan: 'starter' }, now), batch.BATCH_MAX_FREE);
 });
 
 test('creditProblem blocks a short pass', () => {

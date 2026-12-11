@@ -4,6 +4,7 @@
    dedupe hashes so repeat packs do not burn quota. Off by default — URL_REVIEW_INDEXNOW_DESK=1 or body/hooks. */
 
 const crypto = require('node:crypto');
+const captureBundle = require('./url-review-capture-bundle');
 const customer = require('./url-review-indexnow-customer');
 const fixDiffDesk = require('./url-review-fix-diff-desk');
 const resilience = require('./http-resilience');
@@ -206,7 +207,7 @@ async function pingApprovedPack(pack, options) {
 	const opts = options || {};
 	const nowMs = Number.isFinite(opts.nowMs) ? opts.nowMs : Date.now();
 	const env = opts.env || process.env;
-	const fetchFn = opts.fetch || globalThis.fetch;
+	const fetchFn = opts.fetch || captureBundle.outboundFetch(globalThis.fetch, opts) || globalThis.fetch;
 	const out = {
 		at: new Date(nowMs).toISOString(),
 		enabled: enabled(opts),
@@ -255,7 +256,7 @@ async function pingApprovedPack(pack, options) {
 		return out;
 	}
 	const origin = normalizeOrigin(pack.host);
-	const keyCheck = await customer.verifyIndexNowKey(fetchFn, origin, key);
+	const keyCheck = await customer.verifyIndexNowKey(fetchFn, origin, key, { assertPublic: opts.assertPublic });
 	out.key = { ok: keyCheck.ok, status: keyCheck.status, url: keyCheck.url, error: keyCheck.error };
 	if (!keyCheck.ok) {
 		out.reason = 'key-verification-failed';

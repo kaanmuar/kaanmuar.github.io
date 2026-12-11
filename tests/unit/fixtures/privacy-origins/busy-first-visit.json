@@ -1,0 +1,27 @@
+{
+  "id": "busy-first-visit",
+  "site": "publisher.example",
+  "browser": {
+    "start": {
+      "thirdParty": {
+        "scripts": [
+          "a.tpc.test",
+          "b.tpc.test",
+          "c.tpc.test",
+          "d.tpc.test",
+          "e.tpc.test"
+        ],
+        "frames": ["f.tpc.test"]
+      }
+    },
+    "consent": { "before": { "cookies": [] } }
+  },
+  "summary": {
+    "count": 6,
+    "sites": 1,
+    "capped": false
+  },
+  "findings": [
+    { "area": "Analytics", "key": "an-origins", "verdict": "risk", "severity": "low" }
+  ]
+}

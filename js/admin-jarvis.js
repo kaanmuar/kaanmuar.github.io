@@ -18,7 +18,7 @@ import * as GeoCost from './admin-jarvis-geo-cost.js?v=3283';
 import * as JarvisAi from './admin-jarvis-ai.js?v=4242';
 import * as Legal from './admin-jarvis-legal.js?v=4242';
 import * as Learn from './admin-jarvis-learn.js?v=4242';
-import * as Scouts from './admin-jarvis-scouts.js?v=4242';
+import * as Scouts from './admin-jarvis-scouts.js?v=4740';
 
 const ENDPOINT = 'https://us-central1-carlosm-interactive-cv.cloudfunctions.net/jarvis';
 const DESK = 'https://us-central1-carlosm-interactive-cv.cloudfunctions.net/reviewUrl/desk';
@@ -854,6 +854,7 @@ export function mountJarvis({
           <button type="button" class="jv-btn" data-act="speak" title="Read the briefing aloud">🔊</button>
           <button type="button" class="jv-btn" data-act="listen" title="Talk to Jarvis" aria-pressed="false">🎙</button>
           <button type="button" class="jv-btn jv-k" data-act="palette" title="Command bar (⌘K / Ctrl+K)">⌘K</button>
+          <button type="button" class="jv-btn" data-act="report-issue" title="Report an issue">⚑</button>
           <button type="button" class="jv-btn" data-act="settings" title="Goals, thresholds and email (G)">⚙</button>
           <div class="jv-menu"><button type="button" class="jv-btn" data-menu="share">Share ▾</button><div class="jv-menu-list" data-list="share" hidden>
             <button type="button" data-act="copy-link">Copy a link to this view</button><button type="button" data-act="web-share">Share…</button>
@@ -4257,7 +4258,7 @@ export function mountJarvis({
 			body +
 				`<div class="jv-actions"><button type="button" class="jv-btn" data-act="social-post-now"${S.pending['social-post-now'] ? ' disabled' : ''}>Post now</button></div>`,
 			{
-				note: 'Post now runs the Buffer queue (the batches a spent daily limit held back) and the Facebook Page queue instead of waiting for their nightly slots. Auto Live Report posts also render a 4-slide carousel and a LinkedIn document PDF (Buffer attaches document/{slug}.pdf when present; Instagram prefers the four stills). The Reddit app run is shown only: the app posts each batch in r/QALabLiveReports on its own daily task. Growth (#3475): keep hashtag caps (IG 5 / LI 6 / X 2); put UTMs in the first comment where the network supports it; refuse a parallel Telegram /scan bot and 7s mute gauge loops; next carousel work is Slide 3 with case id + Playwright + DOM crop. Telegram open-social (#3004/#4564): on failed to get HTTP URL content the runner uploads video/cover/photo bytes; ledger-failed posts get one more day past the 12h miss window, then bump the slot or clear the failure and re-run --network telegram --batch <name>.',
+				note: 'Post now runs the Buffer queue (the batches a spent daily limit held back) and the Facebook Page queue instead of waiting for their nightly slots. Auto Live Report posts also render a 4-slide carousel and a LinkedIn document PDF on the batch GitHub Release ({slug}.pdf — never Pages /document/ after #4643; Buffer media scout #4681 remedia’s stranded docs every 6h; queue falls back to the feed JPG when the PDF is missing). Instagram prefers the four stills. The Reddit app run is shown only: the app posts each batch in r/QALabLiveReports on its own daily task. Growth (#3475): keep hashtag caps (IG 5 / LI 6 / X 2); put UTMs in the first comment where the network supports it; refuse a parallel Telegram /scan bot and 7s mute gauge loops; next carousel work is Slide 3 with case id + Playwright + DOM crop. Telegram open-social (#3004/#4564): on failed to get HTTP URL content the runner uploads video/cover/photo bytes; ledger-failed posts get one more day past the 12h miss window, then bump the slot or clear the failure and re-run --network telegram --batch <name>.',
 			}
 		);
 	}
@@ -5685,6 +5686,42 @@ export function mountJarvis({
 					)
 				: '<p class="jv-empty">The weekly KPI tracker is empty.</p>';
 
+		const agency = mk.agency && mk.agency.ok ? mk.agency : sy && sy.agency ? sy.agency : null;
+		const agCamp = agency && agency.campaign;
+		const agSheet = agency && agency.sheet;
+		const agScout = agency && agency.scout;
+		const agencyBody = !agency
+			? wait('marketing', 'Reading agency buy-click + scout…')
+			: stats([
+					{ label: 'Status', value: agCamp ? agCamp.status || agCamp.statusLabel : '—' },
+					{ label: 'Leads queued', value: agCamp ? agCamp.leads : '—' },
+					{ label: 'Sent', value: agCamp ? agCamp.sent : '—' },
+					{ label: 'Opened', value: agCamp ? agCamp.opened : '—' },
+					{ label: 'Replies', value: agCamp ? agCamp.replies : '—', alert: !!(agCamp && agCamp.replies) },
+					{ label: 'Bounced', value: agCamp ? agCamp.bounced : '—', alert: !!(agCamp && agCamp.bounced) },
+					{ label: 'Sheet contacted', value: agSheet ? agSheet.contacted_instantly : '—' },
+					{
+						label: 'Contact issues',
+						value: agSheet ? agSheet.contact_issue : '—',
+						alert: !!(agSheet && agSheet.contact_issue),
+					},
+					{ label: 'No email (manual)', value: agSheet ? agSheet.no_email : '—' },
+					{ label: 'Scout rows', value: agScout ? agScout.masterRows : '—' },
+				]) +
+				(agCamp
+					? `<p class="jv-note">${esc(agCamp.name || 'Agency buy-click HTML')} · ${esc(agCamp.window || '')} · daily ${fmt(agCamp.dailyLimit || 0)}</p>`
+					: '') +
+				(agency.note ? `<p class="jv-note">${esc(agency.note)}</p>` : '') +
+				(agScout && agScout.at
+					? `<p class="jv-note">Scout last report ${esc(agScout.at)}${agScout.actions ? ' · ' + esc(agScout.actions) : ''}</p>`
+					: '') +
+				((agency.links || [])
+					.map((l) => `<a class="jv-link" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`)
+					.join(' · ') ||
+					(agency.sheetUrl
+						? `<a class="jv-link" href="${esc(agency.sheetUrl)}" target="_blank" rel="noopener">Live Sheet</a>`
+						: ''));
+
 		return (
 			head +
 			kpis([
@@ -5694,8 +5731,18 @@ export function mountJarvis({
 				{ label: 'LinkedIn sent today', value: li ? liSent + ' / ' + li.items.length : '—' },
 				{ label: 'Do not contact', value: sy ? sy.dnc.length : '—' },
 				{ label: 'Outreach synced', value: sy && sy.at ? when(sy.at) : '—', alert: !!(sy && sy.stale) },
+				{
+					label: 'Agency buy-click sent',
+					value: agCamp ? agCamp.sent : '—',
+					alert: !!(agCamp && agCamp.status === 'active' && !agCamp.sent),
+				},
 			]) +
 			`<div class="jv-grid">
+            ${panel('marketing-agency', 'Agency buy-click + scout', agencyBody, {
+							wide: true,
+							data: agency,
+							note: 'Instantly campaign Agency buy-click HTML (#4656) plus Sheet contact_status and the agency prospect scout (#4638). Replies land in Unibox and Marketing → Replies after the outreach sync.',
+						})}
             ${panel('marketing-sync', 'Outreach sync', syncBody, { data: cmds, note: 'The qa-lab-outreach Action runs what you ask here within a few minutes, and uploads the outreach folder after each job and every 3 hours. Replies and blocks go to Instantly at once.' })}
             ${panel('marketing-jobs', 'Outreach jobs', jobsBody, { data: sy && sy.jobs })}
             ${panel('marketing-leads', `Leads to approve${week ? ' · ' + esc(week.week) : ''}`, leadsBody, { wide: true, data: weekRows, note: 'With each outreach sync (at most once an hour) Jarvis translates top findings, re-runs the review of a site with no Live Report (twice at most) and approves complete leads. Rows marked "needs you" are the ones it cannot settle: use their buttons. Upload stays with you: the Mac sends the approved rows to their Instantly campaigns.' })}
@@ -8112,6 +8159,13 @@ export function mountJarvis({
 			engagement: 'Engagement',
 			'field-sweep': 'Field sweep',
 			trending: 'Trending',
+			hound: 'Hound',
+			'buffer-media': 'Buffer media',
+			promoter: 'Promoter',
+			'agency-prospect': 'Agency prospect',
+			'live-reports': 'Live Reports',
+			'pages-weight': 'Pages weight',
+			'repo-clones': 'Repo clones',
 		};
 		const qCard = (q) => {
 			const opts = (q.options || [])
@@ -8177,6 +8231,61 @@ export function mountJarvis({
 						(byScout.trending.runs ? ' · ' + fmt(byScout.trending.runs) + ' runs' : ''),
 					scoutBody(byScout.trending),
 					{ wide: true, data: [byScout.trending] }
+				),
+			byScout.hound &&
+				panel(
+					'learn-hound',
+					(SCOUT_LABEL.hound || 'hound') + (byScout.hound.runs ? ' · ' + fmt(byScout.hound.runs) + ' runs' : ''),
+					scoutBody(byScout.hound),
+					{ wide: true, data: [byScout.hound] }
+				),
+			byScout['buffer-media'] &&
+				panel(
+					'learn-buffer-media',
+					(SCOUT_LABEL['buffer-media'] || 'buffer-media') +
+						(byScout['buffer-media'].runs ? ' · ' + fmt(byScout['buffer-media'].runs) + ' runs' : ''),
+					scoutBody(byScout['buffer-media']),
+					{ wide: true, data: [byScout['buffer-media']] }
+				),
+			byScout.promoter &&
+				panel(
+					'learn-promoter',
+					(SCOUT_LABEL.promoter || 'promoter') +
+						(byScout.promoter.runs ? ' · ' + fmt(byScout.promoter.runs) + ' runs' : ''),
+					scoutBody(byScout.promoter),
+					{ wide: true, data: [byScout.promoter] }
+				),
+			byScout['agency-prospect'] &&
+				panel(
+					'learn-agency-prospect',
+					(SCOUT_LABEL['agency-prospect'] || 'agency-prospect') +
+						(byScout['agency-prospect'].runs ? ' · ' + fmt(byScout['agency-prospect'].runs) + ' runs' : ''),
+					scoutBody(byScout['agency-prospect']),
+					{ wide: true, data: [byScout['agency-prospect']] }
+				),
+			byScout['live-reports'] &&
+				panel(
+					'learn-live-reports',
+					(SCOUT_LABEL['live-reports'] || 'live-reports') +
+						(byScout['live-reports'].runs ? ' · ' + fmt(byScout['live-reports'].runs) + ' runs' : ''),
+					scoutBody(byScout['live-reports']),
+					{ wide: true, data: [byScout['live-reports']] }
+				),
+			byScout['pages-weight'] &&
+				panel(
+					'learn-pages-weight',
+					(SCOUT_LABEL['pages-weight'] || 'pages-weight') +
+						(byScout['pages-weight'].runs ? ' · ' + fmt(byScout['pages-weight'].runs) + ' runs' : ''),
+					scoutBody(byScout['pages-weight']),
+					{ wide: true, data: [byScout['pages-weight']] }
+				),
+			byScout['repo-clones'] &&
+				panel(
+					'learn-repo-clones',
+					(SCOUT_LABEL['repo-clones'] || 'repo-clones') +
+						(byScout['repo-clones'].runs ? ' · ' + fmt(byScout['repo-clones'].runs) + ' runs' : ''),
+					scoutBody(byScout['repo-clones']),
+					{ wide: true, data: [byScout['repo-clones']] }
 				),
 		]
 			.filter(Boolean)
@@ -8315,7 +8424,7 @@ export function mountJarvis({
 		if (!scouts.length && !open.length)
 			return (
 				statsKpis +
-				`<div class="jv-grid">${briefPanel('learn')}${panel('learn-empty', 'Learn', '<p class="jv-empty">No scout has learned yet. After the next tool, engagement, field-sweep or trending run, lessons and questions land here (Firestore, private).</p>', { wide: true })}${chartPanels}${guidesExtra}</div>`
+				`<div class="jv-grid">${briefPanel('learn')}${panel('learn-empty', 'Learn', '<p class="jv-empty">No scout has learned yet. After the next tool, engagement, field-sweep, trending, hound, buffer-media, promoter, agency-prospect, live-reports, pages-weight or repo-clones run, lessons and questions land here (Firestore, private).</p>', { wide: true })}${chartPanels}${guidesExtra}</div>`
 			);
 		return (
 			statsKpis +
@@ -8326,7 +8435,7 @@ export function mountJarvis({
             ${chartPanels}
             ${scoutPanels}
             ${guidesExtra}
-        </div><p class="jv-note">Learning is for you and the scouts only — never public hub posts or tool-scout draft PR bodies. Cadence: tool 7d · engagement 2d · field-sweep & trending 3d. Charts (#4240) read the same private Firestore state.</p>`
+        </div><p class="jv-note">Learning is for you and the scouts only — never public hub posts or tool-scout draft PR bodies. Cadence: tool 7d · engagement 2d · field-sweep & trending 3d · hound 2d · buffer-media 1d · promoter & agency-prospect 7d · live-reports 2d · pages-weight 7d · repo-clones 7d. Charts (#4240) read the same private Firestore state.</p>`
 		);
 	}
 
@@ -11588,18 +11697,20 @@ export function mountJarvis({
 	/** ?jarvis=<tab> or ?jarvis=reply&ref=…: from a browser notification, once Jarvis is showing. */
 	function openLink(params) {
 		const j = params.get('jarvis');
-		if (!j) return;
+		const report = params.get('reportIssue') === '1';
+		if (!j && !report) return;
 		if (j === 'reply' && /^(message|rating):/.test(params.get('ref') || ''))
 			openReply({ ref: params.get('ref'), title: params.get('title'), body: params.get('body') });
-		else {
+		else if (j) {
 			const key = productOf(
 				j,
 				C.PRODUCTS.map((p) => p.key)
 			);
 			if (key) go(key);
 		}
+		if (report && window.IssueReport) IssueReport.open({ category: 'jarvis', surface: 'jarvis-android' });
 		const url = new URL(window.location.href);
-		['jarvis', 'ref', 'title', 'body'].forEach((k) => url.searchParams.delete(k));
+		['jarvis', 'ref', 'title', 'body', 'reportIssue'].forEach((k) => url.searchParams.delete(k));
 		history.replaceState({}, '', url.pathname + url.search + url.hash);
 	}
 
@@ -12344,6 +12455,10 @@ export function mountJarvis({
 					at.scrollIntoView({ block: 'center' });
 				}
 			},
+			'report-issue': () => {
+				if (window.IssueReport) IssueReport.open({ category: 'jarvis', surface: 'jarvis' });
+				else toast('Report form is not loaded.', 4000);
+			},
 			'daily-now': dailyNow,
 			'weekly-now': weeklyNow,
 			'digest-now': digestNow,
@@ -12961,6 +13076,26 @@ export function mountJarvis({
 			if (Date.now() - S.updatedAt >= SNAPSHOT_MS) loadNewer();
 		}, LIVE_MS)
 	);
+
+	if (window.IssueReport) {
+		IssueReport.installJarvis({
+			call,
+			getContext: () => ({
+				surface: 'jarvis',
+				category: 'jarvis',
+				signedIn: true,
+				provider: 'admin',
+				email: (auth.currentUser && auth.currentUser.email) || '',
+				uid: (auth.currentUser && auth.currentUser.uid) || '',
+				name: 'Carlos',
+				pageUrl: location.href.split('?')[0],
+				route: 'jarvis/' + (S.product || 'overview'),
+				lang: 'en',
+				build: String(window.JARVIS_BUILD || ''),
+				deviceId: '',
+			}),
+		});
+	}
 
 	return {
 		show() {
