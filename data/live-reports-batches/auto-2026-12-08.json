@@ -1,0 +1,74 @@
+{
+ "batch": "auto-2026-12-08",
+ "at": "2026-12-08T16:22:07.868Z",
+ "posts": [
+  {
+   "id": "u-unsl-edu-ar",
+   "host": "unsl.edu.ar",
+   "title": [
+    "unsl.edu.ar: {overall}.",
+    "*The gap: form labels.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 42 form controls have no label.",
+   "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
+   "tags": [
+    "Accessibility",
+    "Forms",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-08T15:18:54.149Z",
+   "pages": 20,
+   "overall": 51,
+   "areas": {
+    "SEO": 61,
+    "GEO": 83,
+    "Analytics": 89,
+    "Security": 0,
+    "Accessibility": 57,
+    "Performance": 31
+   },
+   "fixLines": [
+    "// FM-01: Fields on…",
+    "await page.goto(BASE + \"/ubicaciones?tipo=oficinas\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "FM-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-chipax-com",
+   "host": "chipax.com",
+   "title": [
+    "chipax.com: {overall}.",
+    "*The gap: framing.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But other sites can frame the page.",
+   "action": "Send frame-ancestors 'self' in the CSP, or X-Frame-Options: SAMEORIGIN, so other sites cannot frame your pages.",
+   "tags": [
+    "WebSecurity",
+    "Clickjacking",
+    "HTTPHeaders"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-08T15:19:00.365Z",
+   "pages": 20,
+   "overall": 69,
+   "areas": {
+    "SEO": 97,
+    "GEO": 91,
+    "Analytics": 59,
+    "Security": 61,
+    "Accessibility": 26,
+    "Performance": 77
+   },
+   "fixLines": [
+    "// SEC-04: www.chipax.com sets nosniff and a…",
+    "expect([headers[\"x-content-type-options\"]].join(\" \")).toMatch(/nosniff/i);",
+    "expect([headers[\"x-frame-options\"], headers[\"content-security-policy\"]].join(\" \")).toMat"
+   ],
+   "caseId": "SEC-04",
+   "status": "pending"
+  }
+ ]
+}

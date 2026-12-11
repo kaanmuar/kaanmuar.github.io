@@ -33,7 +33,8 @@ const CAMPAIGN = {
 	validUntil: fixOffers.LAUNCH.endsAt,
 	options: ['glass', 'night', 'editorial'],
 };
-const LAST_SEND_AT = '2026-12-08T05:00:00.000Z';
+// Blow-push roll-out (#4862): window reopened so prior reviewers still get the launch recontact.
+const LAST_SEND_AT = '2026-12-22T05:00:00.000Z';
 const COLLECTION = 'url_review_campaigns';
 const PAUSE_MS = 3000;
 const MAX_PER_RUN = 150;

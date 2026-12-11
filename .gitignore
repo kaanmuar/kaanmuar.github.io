@@ -98,6 +98,8 @@ scripts/promoter-scout/reports/
 scripts/promoter-scout/seen.json
 scripts/hound-scouts/reports/
 scripts/hound-scouts/seen.json
+# Blindar clone / mimic radar (#4903)
+scripts/repo-clone-scout/reports/
 
 # Edge GeoIP databases (#4031): downloaded into R2 by scripts/geoip-fetch.js, never committed
 *.mmdb
@@ -109,3 +111,4 @@ presentation/*.pptx
 # GeoIP and heartbeat Workers (#4031, #4032): cf build output and the cached account id
 .cloudflare/
 workers/uptime-check/.cloudflare/
+tmp/

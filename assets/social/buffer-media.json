@@ -1,25 +1,63 @@
 {
 	"version": 1,
-	"at": "2026-12-04T21:09:16.472Z",
+	"at": "2026-12-10T23:34:47.960Z",
 	"siteDocs": 0,
 	"deadAssets": 0,
-	"ledgerFails": 0,
+	"ledgerFails": 1,
 	"batches": [],
-	"scheduled": 2129,
-	"total": 0,
+	"scheduled": 2097,
+	"total": 1,
 	"needsRemedia": false,
 	"playbook": "LinkedIn document PDFs live on the batch GitHub Release (#4643). Site /document/ URLs 404. Fix: upload missing PDFs to the Release, then buffer-batch.yml mode=remedia for those batches (or feed JPG fallback via withLiveAssets). Sent LinkedIn docs need UI delete → --clear-sent-linkedin → --batch (#4246 / #4679).",
-	"rows": [],
+	"rows": [
+		{
+			"kind": "ledger-failed",
+			"post": "auto-2026-12-07/01-u-harcourtdentalclinic-ie",
+			"batch": "auto-2026-12-07",
+			"channel": "youtube",
+			"profile": "youtube (QA-lab URL Review)",
+			"at": "2026-12-08T22:18:00.000Z",
+			"error": "Buffer 200: [{\"message\":\"The operation was aborted due to timeout\",\"path\":[\"createPost\"],\"extensions\":{\"request\":{\"method\":\"POST\",\"body\":\"{\\\"query\\\":\\\"mutation($_createPost_input:CreatePostInput!){createPost(input:$_createPost_input){__type",
+			"fix": "retry-or-remedia"
+		}
+	],
 	"learn": {
 		"scout": "buffer-media",
 		"runs": 1,
-		"at": "2026-12-04T21:09:16.473Z",
+		"at": "2026-12-10T23:34:47.961Z",
 		"private": true,
 		"cadenceMs": 86400000,
 		"lessons": [
-			"Buffer media clean: no stranded LinkedIn documents or media failures this run."
+			"1 Buffer media finding (0 site docs, 0 scheduled dead, 1 ledger fails)."
 		],
-		"openQuestions": [],
+		"openQuestions": [
+			{
+				"at": "2026-12-10T23:34:47.961Z",
+				"scout": "buffer-media",
+				"id": "buffer-media:ledger",
+				"text": "1 ledger media failure — retry in Buffer, remedia nearby batches, or ticket?",
+				"why": "ledger media failures",
+				"options": [
+					{
+						"id": "remedia",
+						"label": "Run remedia"
+					},
+					{
+						"id": "ticket",
+						"label": "Ticket it"
+					},
+					{
+						"id": "ignore",
+						"label": "Ignore"
+					},
+					{
+						"id": "later",
+						"label": "Ask later"
+					}
+				],
+				"private": true
+			}
+		],
 		"odds": [
 			{
 				"id": "remedia-clears",
@@ -41,10 +79,10 @@
 			{
 				"key": "buffer-media:playbook",
 				"text": "LinkedIn PDF carousel: upload missing {slug}.pdf to the batch Release, then buffer-batch.yml mode=remedia for those batches. Queue uses withLiveAssets feed fallback when the Release PDF 404s. Do not re-run Pages for missing docs.",
-				"at": "2026-12-04T21:09:16.473Z"
+				"at": "2026-12-10T23:34:47.961Z"
 			}
 		],
 		"asked": [],
-		"waiting": 0
+		"waiting": 1
 	}
 }

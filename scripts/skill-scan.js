@@ -30,6 +30,8 @@ const HOSTS = [
 	'cursor.com',
 	'cloudflare.com',
 	'developers.cloudflare.com',
+	// Official Hugging Face Hub MCP (#4844): https://huggingface.co/mcp
+	'huggingface.co',
 	'localhost',
 	'127.0.0.1',
 ];
@@ -55,7 +57,10 @@ const RULES = [
 		msg: `long base64 (${BLOB_B64}+) or hex (${BLOB_HEX}+) blob`,
 		test: (raw) => {
 			const l = raw.replace(/\b[a-z][a-z0-9+.-]*:\/\/\S+/gi, '');
-			return new RegExp(`[A-Za-z0-9+/]{${BLOB_B64},}={0,2}`).test(l) || new RegExp(`(?<![0-9A-Fa-f])[0-9A-Fa-f]{${BLOB_HEX},}(?![0-9A-Fa-f])`).test(l);
+			return (
+				new RegExp(`[A-Za-z0-9+/]{${BLOB_B64},}={0,2}`).test(l) ||
+				new RegExp(`(?<![0-9A-Fa-f])[0-9A-Fa-f]{${BLOB_HEX},}(?![0-9A-Fa-f])`).test(l)
+			);
 		},
 	},
 	{
@@ -75,7 +80,9 @@ const RULES = [
 		id: 'destructive-command',
 		msg: 'destructive command',
 		test: (l) =>
-			/\brm\s+(?:-[A-Za-z]*\s+)*-[A-Za-z]*[rR][A-Za-z]*\s+(?:-[A-Za-z]+\s+)*(?:--no-preserve-root\s+)?["']?(?:\/(?:\*|\s|$|["'])|~\/?(?:\*|\s|$|["'])|\$HOME\/?(?:\*|\s|$|["'])|\$\{HOME\}\/?(?:\*|\s|$|["']))/.test(l) ||
+			/\brm\s+(?:-[A-Za-z]*\s+)*-[A-Za-z]*[rR][A-Za-z]*\s+(?:-[A-Za-z]+\s+)*(?:--no-preserve-root\s+)?["']?(?:\/(?:\*|\s|$|["'])|~\/?(?:\*|\s|$|["'])|\$HOME\/?(?:\*|\s|$|["'])|\$\{HOME\}\/?(?:\*|\s|$|["']))/.test(
+				l
+			) ||
 			/\brm\s+(?:-[A-Za-z]+\s+)*--no-preserve-root\b/.test(l) ||
 			/\bmkfs(?:\.\w+)?\s+\S*\/dev\//.test(l) ||
 			/\bdd\b[^\n]*\bof=\/dev\/(?:sd|nvme|disk|hd|mmcblk)/.test(l) ||
@@ -85,7 +92,8 @@ const RULES = [
 ];
 
 // Zero-width, bidi controls, word joiner family, BOM mid-file, tag characters, soft hyphen, variation selectors (not U+FE0F, which emoji use).
-const HIDDEN = /[\u00AD\u034F\u061C\u115F\u1160\u17B4\u17B5\u180B-\u180E\u200B-\u200F\u202A-\u202E\u2060-\u2064\u2066-\u206F\u3164\uFE00-\uFE0E\uFEFF\uFFA0\u{E0000}-\u{E007F}]/u;
+const HIDDEN =
+	/[\u00AD\u034F\u061C\u115F\u1160\u17B4\u17B5\u180B-\u180E\u200B-\u200F\u202A-\u202E\u2060-\u2064\u2066-\u206F\u3164\uFE00-\uFE0E\uFEFF\uFFA0\u{E0000}-\u{E007F}]/u;
 
 const URL_RE = /\b[a-z][a-z0-9+.-]*:\/\/(?:[^\s/@:"'<>`]+(?::[^\s/@"'<>`]*)?@)?(\[[0-9a-f:.]+\]|[A-Za-z0-9._-]+)/gi;
 
@@ -111,8 +119,12 @@ function scanText(text, file) {
 		if (HIDDEN.test(l)) add(n, 'hidden-char', 'invisible or bidi-control character');
 		const hosts = urlHosts(l);
 		for (const h of hosts) if (!hostAllowed(h)) add(n, 'unknown-host', `host not on the allowlist: ${h}`);
-		if (/\b(?:curl|wget)\b/i.test(l) && /(?:\s-d\b|\s-d\S|--data(?:-\w+)*\b|--post-(?:data|file)\b|\s-F\b|--form\b|\s-T\b|--upload-file\b)/.test(l)) {
-			if (!hosts.length || hosts.some((h) => !hostAllowed(h))) add(n, 'curl-post-unknown', 'sends data to a host that is not on the allowlist');
+		if (
+			/\b(?:curl|wget)\b/i.test(l) &&
+			/(?:\s-d\b|\s-d\S|--data(?:-\w+)*\b|--post-(?:data|file)\b|\s-F\b|--form\b|\s-T\b|--upload-file\b)/.test(l)
+		) {
+			if (!hosts.length || hosts.some((h) => !hostAllowed(h)))
+				add(n, 'curl-post-unknown', 'sends data to a host that is not on the allowlist');
 		}
 	});
 	return findings;
@@ -123,7 +135,24 @@ function isAllowed(f) {
 }
 
 const SKIP_DIRS = new Set(['node_modules', '.git', '.worktrees']);
-const TEXT_EXT = new Set(['.md', '.mdc', '.txt', '.sh', '.bash', '.zsh', '.js', '.mjs', '.cjs', '.ts', '.py', '.json', '.yml', '.yaml', '.toml', '']);
+const TEXT_EXT = new Set([
+	'.md',
+	'.mdc',
+	'.txt',
+	'.sh',
+	'.bash',
+	'.zsh',
+	'.js',
+	'.mjs',
+	'.cjs',
+	'.ts',
+	'.py',
+	'.json',
+	'.yml',
+	'.yaml',
+	'.toml',
+	'',
+]);
 
 function walk(dir, accept, out = []) {
 	let entries;
@@ -151,7 +180,9 @@ function defaultTargets(root) {
 
 function expand(arg) {
 	const st = fs.statSync(arg);
-	return st.isDirectory() ? walk(arg, (p) => TEXT_EXT.has(path.extname(p).toLowerCase()) || isMcpConfig(p)).sort() : [arg];
+	return st.isDirectory()
+		? walk(arg, (p) => TEXT_EXT.has(path.extname(p).toLowerCase()) || isMcpConfig(p)).sort()
+		: [arg];
 }
 
 function scanFiles(files, root) {

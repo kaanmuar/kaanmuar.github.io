@@ -130,3 +130,82 @@ test("linked Safe Browsing flagged paints risk (#4108)", () => {
 	assert.equal(fact.stage, "webrisk");
 	assert.equal(fact.status, "risk");
 });
+
+test("IndexNow took pages paints save done (#4788)", () => {
+	const fact = matchFact("IndexNow took 3 pages (HTTP 200).");
+	assert.equal(fact.stage, "save");
+	assert.equal(fact.status, "done");
+});
+
+test("IndexNow one page is not plural (#4788)", () => {
+	const fact = matchFact("IndexNow took 1 page (HTTP 202).");
+	assert.equal(fact.stage, "save");
+	assert.equal(fact.status, "done");
+});
+
+test("IndexNow failure is a save risk, not a fail, so the saved report still ticks (#4788)", () => {
+	for (const line of [
+		"IndexNow failed: HTTP 403.",
+		"IndexNow: key file at https://example.com/abc.txt did not verify.",
+		"IndexNow: the optional ping did not finish (socket hang up).",
+	]) {
+		const fact = matchFact(line);
+		assert.equal(fact.stage, "save", line);
+		assert.equal(fact.status, "risk", line);
+		assert.equal(fact.anomaly, undefined, line);
+	}
+});
+
+test("IndexNow opt-in off and no-page lines are skips, never a generic fail (#4788)", () => {
+	for (const line of [
+		"IndexNow: skipped (opt-in off).",
+		"IndexNow: skipped (no customer key on this run).",
+		"IndexNow: no indexable pages to send (2 skipped).",
+		"IndexNow skipped the URLs on this run.",
+	]) {
+		const fact = matchFact(line);
+		assert.equal(fact.stage, "save", line);
+		assert.equal(fact.status, "skip", line);
+	}
+});
+
+test("IndexNow URLs submitted is in flight on save (#4788)", () => {
+	const fact = matchFact("IndexNow URLs submitted: https://example.com/, https://example.com/pricing.");
+	assert.equal(fact.stage, "save");
+	assert.equal(fact.status, "wip");
+});
+
+test("grounded AI answer that cites the brand paints cases done (#4788)", () => {
+	const fact = matchFact('For "web design", a grounded AI answer cited example.com (40% of 5 sources).');
+	assert.equal(fact.stage, "cases");
+	assert.equal(fact.status, "done");
+});
+
+test("grounded AI answer that does not cite the brand paints cases risk (#4788)", () => {
+	const fact = matchFact('For "web design", a grounded AI answer did not cite example.com (5 other sources named).');
+	assert.equal(fact.stage, "cases");
+	assert.equal(fact.status, "risk");
+	assert.equal(fact.anomaly, undefined);
+});
+
+test("grounded AI check skipped is a skip, not a fail (#4788)", () => {
+	const fact = matchFact("The grounded AI citation check was skipped (no-gemini).");
+	assert.equal(fact.stage, "cases");
+	assert.equal(fact.status, "skip");
+});
+
+test("grounded AI check that did not finish is a risk with no robot fail (#4788)", () => {
+	const fact = matchFact("The grounded AI citation check did not finish (quota).");
+	assert.equal(fact.stage, "cases");
+	assert.equal(fact.status, "risk");
+	assert.equal(fact.anomaly, undefined);
+});
+
+test("Chrome certificate refusal fails the TLS and browser stations (#4788)", () => {
+	const fact = matchFact(
+		"Headless Chrome could not verify the site's certificate (net::ERR_CERT_DATE_INVALID). The plain request returned status 200."
+	);
+	assert.deepEqual(fact.stages, ["dns", "browser"]);
+	assert.equal(fact.status, "fail");
+	assert.equal(fact.anomaly, "fail");
+});

@@ -1,0 +1,27 @@
+Blindar / QA Lab Review — copyright and product notice
+======================================================
+
+Copyright (c) 2024–2026 Carlos A. Muñoz.
+Site: https://carlosandmunoz.com
+Product: https://carlosandmunoz.com/qa-review.html
+Contact: carlos@qalabreview.com
+
+Product names and modules covered by LICENSE (All Rights Reserved), including
+without limitation:
+
+  - URL Review / QA Lab Review
+  - QA Lab / Live Reviews
+  - Jarvis (web, Android, Wear, operator worker)
+  - Firebase Cloud Functions under functions/
+  - Cloudflare Workers under workers/ and qalabreview/
+  - CursorQuota-related operator tooling in this tree
+  - Social / Tips Studio pipelines and scout systems
+
+Third-party open-source components keep their own licenses. See
+.cursor/skills/THIRD_PARTY_NOTICES.md, package lockfiles, and vendored LICENSE
+files. Nothing in a third-party license grants rights to our proprietary code.
+
+AI training and dataset use of this repository’s proprietary contents are
+prohibited. See AI_TRAINING_POLICY.md.
+
+Blindar canary (do not remove — clone scout / shield-check): BLINDAR-CANARY-qalab-σ4903-cplus

@@ -53,6 +53,26 @@ const TARGETED_KEYS = [
 	'sec-cert-anomaly',
 	'sec-targeted',
 ];
+// The search, AI-answer and speed findings (#4906). seo-* and geo-* are whole families; perf takes only the findings a retest can
+// read back from the page: Core Web Vitals (the pf-cwv placeholder and the cwv.* wording keys), the head order and the carbon rating.
+const PERF_KEYS = ['pf-cwv', 'perf-head-order', 'perf-carbon', 'head-order', 'carbon'];
+// The SEO findings a Playwright retest can read back from the page or robots.txt (#4994).
+const SEO_KEYS = [
+	'seo-title-missing',
+	'seo-description-missing',
+	'seo-canonical-missing',
+	'seo-canonical-away',
+	'seo-noindex',
+	'seo-title-length',
+	'seo-hreflang',
+	'seo-sitemap',
+];
+// Outside hosts and their pre-choice cookies from the passive origins watch (#4932).
+const PRIVACY_KEYS = ['an-origins', 'an-origins-cookies', 'an-origins-storage'];
+// The form and layout smells (#4937): forms-label, forms-submit, forms-input-type (a whole family) and the one ux-overflow finding.
+const FORMS_KEYS = ['ux-overflow'];
+// Media and layout on browsed pages (#4945, #4935, parent #4904): media-* plus image weight, format, lazy and CLS (pf-img-*, pf-cls).
+const MEDIA_KEYS = ['pf-cls'];
 const KIND_TOOLS = {
 	lists: ['curl'],
 	linked: ['Playwright', 'curl'],
@@ -65,6 +85,12 @@ const KIND_TOOLS = {
 	tls: ['curl'],
 	a11y: ['axe', 'Pa11y'],
 	targeted: ['curl', 'dig'],
+	seo: ['curl', 'Playwright'],
+	geo: ['curl'],
+	perf: ['Playwright'],
+	forms: ['Playwright'],
+	privacy: ['Playwright'],
+	media: ['Playwright'],
 };
 
 function isOpen(finding) {
@@ -82,6 +108,14 @@ function worst(list) {
 		)[0];
 }
 
+/** Best actionable rank among the findings in one case (#4985, #4978). */
+function bestRank(opened) {
+	const ranks = (opened || [])
+		.map((f) => f.rank)
+		.filter((r) => Number.isFinite(r) && r > 0);
+	return ranks.length ? Math.min(...ranks) : null;
+}
+
 function kindOf(key) {
 	const k = String(key || '');
 	if (k === 'sec-threatlists' || k === 'sec-safebrowsing') return 'lists';
@@ -95,7 +129,25 @@ function kindOf(key) {
 	if (TLS_KEYS.indexOf(k) !== -1) return 'tls';
 	if (A11Y_KEYS.indexOf(k) !== -1 || (/^ax-/.test(k) && k !== 'ax-clean')) return 'a11y';
 	if (TARGETED_KEYS.indexOf(k) !== -1) return 'targeted';
+	if (/^seo-/.test(k)) return 'seo';
+	if (/^geo-/.test(k)) return 'geo';
+	if (/^cwv\./.test(k) || PERF_KEYS.indexOf(k) !== -1) return 'perf';
+	if (/^forms-/.test(k) || FORMS_KEYS.indexOf(k) !== -1) return 'forms';
+	if (PRIVACY_KEYS.indexOf(k) !== -1) return 'privacy';
+	if (/^media-/.test(k) || /^pf-img-/.test(k) || MEDIA_KEYS.indexOf(k) !== -1) return 'media';
 	return '';
+}
+
+function privacyData(browser, opened) {
+	const origins = (browser && browser.origins) || {};
+	const hosts = (origins.hosts || []).slice(0, MAX_ROWS).map((row) => ({
+		host: String(row.host || ''),
+		scripts: Number(row.scripts) || 0,
+		frames: Number(row.frames) || 0,
+		cookies: Number(row.cookies) || 0,
+		storage: Number(row.storage) || 0,
+	}));
+	return Object.assign({ keys: uniq(opened.map((f) => f.key)) }, hosts.length ? { hosts } : {});
 }
 
 function uniq(list, max) {
@@ -295,6 +347,12 @@ function targetedData(extras, opened, host, tls) {
 	return data;
 }
 
+// The keys a search, AI-answer, speed or forms case rechecks, and the pages those findings named. No page list when none was named.
+function pageData(opened) {
+	const paths = uniq([].concat(...opened.map((f) => f.pages || [])));
+	return Object.assign({ keys: uniq(opened.map((f) => f.key)) }, paths.length ? { paths } : {});
+}
+
 /**
  * The watch cases for one review. findings: insights findings (with ids); extras: the raw check results the review kept
  * (threatLists, linkedRisk, hackSigns, lookalikes, exposed, dns with mailAuth and blocklists, tls); ctx: { host, base, browser }.
@@ -331,8 +389,11 @@ function build(findings, extras, ctx) {
 				{ chain: opened.some((f) => f.key === 'sec-tls-chain') }
 			);
 		else if (kind === 'targeted') data = targetedData(extras, opened, host, extras && extras.tls);
+		else if (kind === 'seo' || kind === 'geo' || kind === 'perf' || kind === 'forms' || kind === 'media') data = pageData(opened);
+		else if (kind === 'privacy') data = privacyData(opts.browser, opened);
 		else data = a11yData(opts.browser, opened);
 		const top = worst(opened);
+		const rank = bestRank(opened);
 		cases.push(
 			Object.assign(
 				{
@@ -345,6 +406,7 @@ function build(findings, extras, ctx) {
 					tools: KIND_TOOLS[kind].slice(),
 					data,
 				},
+				rank != null ? { rank } : {},
 				kind === 'exposed' ? { owners: true } : {}
 			)
 		);
@@ -358,6 +420,7 @@ function preview(watch) {
 	const size = (item) => {
 		const data = item.data || {};
 		if (item.kind === 'targeted') return (data.checks || item.keys || []).length;
+		if (item.kind === 'privacy') return (data.hosts || data.keys || []).length;
 		return (data.lists || data.hosts || data.rows || data.paths || data.targets || data.keys || []).length;
 	};
 	const casePreview = (item) => {
@@ -469,6 +532,11 @@ module.exports = {
 	withRegressions,
 	kindOf,
 	KIND_TOOLS,
+	PERF_KEYS,
+	SEO_KEYS,
+	PRIVACY_KEYS,
+	FORMS_KEYS,
+	MEDIA_KEYS,
 	HEADER_KEYS,
 	TARGETED_KEYS,
 	SAFE_BROWSING_REVIEW,

@@ -102,3 +102,12 @@ test('ops-schedule lists buffer-media-scout.yml', () => {
 	assert.ok(row, 'ops-schedule lists buffer-media-scout.yml');
 	assert.equal(row.cron, '47 */6 * * *');
 });
+
+test('buffer-media workflow wires Firestore for scout-learn (#4714)', () => {
+	const flow = require('fs').readFileSync(
+		require('path').join(__dirname, '../../.github/workflows/buffer-media-scout.yml'),
+		'utf8'
+	);
+	assert.match(flow, /FIREBASE_SERVICE_ACCOUNT/);
+	assert.match(flow, /GOOGLE_APPLICATION_CREDENTIALS/);
+});

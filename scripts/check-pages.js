@@ -48,7 +48,17 @@ for (const file of files) {
 	if (file.endsWith('.csv') && !(file.startsWith('media/') && MEDIA_CSV.includes(path.basename(file))))
 		problems.push(`forbidden: ${file}`);
 }
-for (const must of ['index.html', '404.html', 'CNAME', '.nojekyll', 'robots.txt', 'sitemap.xml']) {
+for (const must of [
+	'index.html',
+	'404.html',
+	'CNAME',
+	'.nojekyll',
+	'robots.txt',
+	'sitemap.xml',
+	'LICENSE',
+	'NOTICE',
+	'AI_TRAINING_POLICY.md',
+]) {
 	if (!have.has(must)) problems.push(`missing: ${must}`);
 }
 

@@ -2,7 +2,7 @@ const { test, expect } = require('./net-guard');
 const fs = require('fs');
 const path = require('path');
 const auth = require('../functions/url-review-auth');
-const { fulfillSoftPreview, softThenUnlock } = require('./soft-gate');
+const { fulfillSoftPreview, softThenPaidUnlock } = require('./soft-gate');
 
 const TERMS = fs
 	.readFileSync(path.join(__dirname, '../js/qa-review.js'), 'utf8')
@@ -81,11 +81,11 @@ async function openReview(page, file, uncheck) {
 	await page.evaluate(() => {
 		document.getElementById('name').value = 'Ana Pérez';
 		document.getElementById('email').value = 'ana@example.com';
-		document.querySelector('input[name="reasonCode"][value="teaching"]').checked = true;
+		document.querySelector('select[name="reasonCode"]').value = 'teaching';
 		document.getElementById('url').value = 'example.com';
 	});
 	if (uncheck) await page.locator('#cyber-sources').uncheck();
-	await softThenUnlock(page, expect);
+	await softThenPaidUnlock(page, expect);
 	await expect.poll(() => seen.runs).toBe(1);
 	return seen;
 }

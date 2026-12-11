@@ -1,7 +1,7 @@
 const { test, expect } = require('./net-guard');
 const auth = require('../functions/url-review-auth');
 const sample = require('../assets/qa-review-sample.json');
-const { fulfillSoftPreview, softThenUnlock, softPreviewFromHero } = require('./soft-gate');
+const { fulfillSoftPreview, softThenPaidUnlock, softPreviewFromHero } = require('./soft-gate');
 
 const ANA = 'a'.repeat(64);
 
@@ -218,9 +218,7 @@ test.describe('Terms on submit (#1090)', () => {
 		await expect(page.locator('#gate')).toBeHidden();
 	});
 
-	test('a review soft-previews first; Unlock asks for the terms with its address kept, then full-crawls', async ({
-		page,
-	}) => {
+	test('a review soft-previews first; Unlock goes to $29 Starter checkout (pay-before-OAuth)', async ({ page }) => {
 		await prime(page, { terms: false });
 		const store = await signedIn(page);
 		const calls = await backend(page, store);
@@ -231,23 +229,17 @@ test.describe('Terms on submit (#1090)', () => {
 		await page.locator('#review-btn').click();
 		await expect(page.locator('#gate')).toBeHidden();
 		await expect(page.locator('#soft-unlock-btn')).toBeVisible();
+		await expect(page.locator('#soft-unlock-btn')).toContainText('$29');
 		expect(calls).toContain('/review/preview');
 		expect(calls).not.toContain('/review');
 
 		await page.locator('#soft-unlock-btn').click();
-		await expect(page.locator('#gate')).toBeVisible();
-		await expect(page.locator('#gate-waiting')).toHaveText(
-			'The review of example.com/docs starts as soon as you accept.'
-		);
-		await expect(page.locator('.stage')).toHaveAttribute('inert', '');
-
-		await page.locator('#terms-all').check();
-		await page.locator('#accept').click();
-		await expect(page.locator('#gate')).toBeHidden();
-		await expect(page.locator('.stage')).not.toHaveAttribute('inert', '');
-		await expect(page.locator('#url')).toHaveValue('example.com/docs');
-		await expect.poll(() => calls.includes('/review')).toBe(true);
-		expect(await page.evaluate(() => sessionStorage.getItem('qa-review-terms'))).toBe(TERMS);
+		await page.waitForURL(/qa-review-pay/, { timeout: 15000 });
+		await expect(page).toHaveURL(/softUnlock=1/);
+		await expect(page).toHaveURL(/bundle=starter/);
+		await expect(page).toHaveURL(/example\.com/);
+		const pending = await page.evaluate(() => sessionStorage.getItem('qa-review-soft-unlock'));
+		expect(pending).toMatch(/example\.com\/docs/);
 	});
 
 	test('a shared report opens without the terms', async ({ page }) => {
@@ -293,7 +285,7 @@ test.describe('A first review from the hero (#2756)', () => {
 		await expect(page.locator('#stage-url')).toBeFocused();
 	});
 
-	test('Review can be pressed signed out: soft preview first; Unlock asks for terms, then sign-in', async ({
+	test('Review can be pressed signed out: soft preview first; Unlock opens $29 checkout before sign-in', async ({
 		page,
 	}) => {
 		await prime(page, { terms: false });
@@ -308,11 +300,9 @@ test.describe('A first review from the hero (#2756)', () => {
 		expect(calls).not.toContain('/review');
 
 		await page.locator('#soft-unlock-btn').click();
-		await expect(page.locator('#gate')).toBeVisible();
-		await page.locator('#terms-all').check();
-		await page.locator('#accept').click();
-		await expect(page.locator('#form-status')).toHaveText(/^Sign in to unlock the full site audit/);
-		await expect(page.locator('#sign-in-email')).toBeFocused();
+		await page.waitForURL(/qa-review-pay/, { timeout: 15000 });
+		await expect(page).toHaveURL(/softUnlock=1/);
+		await expect(page).toHaveURL(/bundle=starter/);
 		expect(calls).not.toContain('/review');
 	});
 
@@ -326,7 +316,7 @@ test.describe('A first review from the hero (#2756)', () => {
 		await expect(page.locator('#sign-in-done')).toBeVisible();
 		await page.locator('#url').fill('example.com');
 		await page.locator('#name').fill('Ana');
-		await page.locator('#reasons input[type="radio"]').first().check();
+		await page.locator('select[name="reasonCode"]').selectOption({ index: 1 });
 		await expect(page.locator('#review-needs')).toBeHidden();
 	});
 
@@ -354,7 +344,7 @@ test.describe('A first review from the hero (#2756)', () => {
 		await expect(page.locator('#stage-sample-open')).toBeFocused();
 	});
 
-	test('on a phone Unlock opens the terms at the top, Accept comes into view once all are ticked, and Close stays on screen in a report', async ({
+	test('on a phone Unlock goes to checkout first, the terms open at the top after pay, Accept comes into view once all are ticked, and Close stays on screen in a report', async ({
 		page,
 	}) => {
 		await page.setViewportSize({ width: 390, height: 844 });
@@ -362,7 +352,8 @@ test.describe('A first review from the hero (#2756)', () => {
 		await backend(page);
 		await page.goto('/qa-review.html');
 		await page.locator('#url').fill('example.com');
-		await softThenUnlock(page, expect);
+		// Buy-click (#4650): Unlock pays Starter first (asserted in qa-review-price.spec.js); the terms open after checkout.
+		await softThenPaidUnlock(page, expect, { terms: false });
 		await expect(page.locator('#gate-close')).toBeInViewport();
 		await page.locator('#terms-all').check();
 		await expect(page.locator('#accept')).toBeInViewport();
@@ -426,11 +417,11 @@ test.describe('The You step (#2769)', () => {
 		await expect(page.locator('#sign-in-done')).toBeVisible();
 		await page.locator('#url').fill('carlosandmunoz.com');
 		await page.locator('#name').fill('Ana');
-		await page.locator('#reasons input[value="own"]').check();
+		await page.locator('select[name="reasonCode"]').selectOption('own');
 		const you = page.locator('#req-you');
 		await expect(page.locator('#own-note')).toBeVisible();
 		await expect(you).toHaveClass(/\bdone\b/);
-		await softThenUnlock(page, expect);
+		await softThenPaidUnlock(page, expect);
 		await expect(page.locator('#email-error')).toHaveText(
 			'Use an email at the same domain as the site. That shows the mailbox is on that host. It does not prove legal ownership.'
 		);
@@ -439,7 +430,7 @@ test.describe('The You step (#2769)', () => {
 		await expect(you.locator('.tg-count')).not.toHaveText('✓');
 		await expect(page.locator('#review-needs button[data-step="you"]')).toBeVisible();
 
-		await page.locator('#reasons input[value="redesign"]').check();
+		await page.locator('select[name="reasonCode"]').selectOption('redesign');
 		await expect(page.locator('#email-error')).toBeEmpty();
 		await expect(page.locator('#own-note')).toBeHidden();
 		await expect(you).toHaveClass(/\bdone\b/);
@@ -456,8 +447,8 @@ test.describe('The You step (#2769)', () => {
 		await expect(page.locator('#sign-in-done')).toBeVisible();
 		await page.locator('#url').fill('carlosandmunoz.com');
 		await page.locator('#name').fill('Ana');
-		await page.locator('#reasons input[value="own"]').check();
-		await softThenUnlock(page, expect);
+		await page.locator('select[name="reasonCode"]').selectOption('own');
+		await softThenPaidUnlock(page, expect);
 		await expect(page.locator('#email-error')).not.toBeEmpty();
 		await page.locator('#url').fill('example.com');
 		await expect(page.locator('#email-error')).toBeEmpty();
@@ -473,8 +464,8 @@ test.describe('The You step (#2769)', () => {
 		await expect(page.locator('#sign-in-done')).toBeVisible();
 		await page.locator('#url').fill('carlosandmunoz.com');
 		await page.locator('#name').fill('Ana');
-		await page.locator('#reasons input[value="own"]').check();
-		await softThenUnlock(page, expect);
+		await page.locator('select[name="reasonCode"]').selectOption('own');
+		await softThenPaidUnlock(page, expect);
 		await expect(page.locator('#email-error')).toHaveText(
 			'Usa un correo del mismo dominio que el sitio. Eso muestra que el buzón está en ese host. No prueba la propiedad legal.'
 		);
@@ -489,7 +480,7 @@ test.describe('The You step (#2769)', () => {
 		await expect(page.locator('#sign-in-done')).toBeVisible();
 		await page.locator('#url').fill('example.com');
 		await page.locator('#name').fill('1');
-		await softThenUnlock(page, expect);
+		await softThenPaidUnlock(page, expect);
 		await expect(page.locator('#name-error')).toHaveText('Enter your name.');
 		await expect(page.locator('#req-you')).not.toHaveClass(/\bdone\b/);
 		await page.locator('#name').fill('Ana');
@@ -940,6 +931,36 @@ test.describe('Report section index (#2770)', () => {
 			return hits;
 		});
 
+	// Report finding advice (long contrast-ratio copy) must stay left of the fixed Back to top on phones (#5045).
+	const adviceClearOfBackTop = (page) =>
+		page.evaluate(() => {
+			const fab = document.getElementById('report-top');
+			const box =
+				fab && !fab.hidden && fab.getClientRects().length ? fab.getBoundingClientRect() : null;
+			if (!box) return { ready: false, hits: [] };
+			const hits = [];
+			for (const article of document.querySelectorAll('#report .advice article')) {
+				const pad = parseFloat(getComputedStyle(article).paddingRight);
+				if (pad < 50) hits.push('pad ' + pad.toFixed(1));
+				const walker = document.createTreeWalker(article, NodeFilter.SHOW_TEXT);
+				for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+					if (!node.textContent.trim()) continue;
+					const range = document.createRange();
+					range.selectNodeContents(node);
+					for (const line of range.getClientRects()) {
+						if (
+							line.left < box.right &&
+							box.left < line.right &&
+							line.top < box.bottom &&
+							box.top < line.bottom
+						)
+							hits.push(node.textContent.trim().slice(0, 48));
+					}
+				}
+			}
+			return { ready: true, hits };
+		});
+
 	for (const [lang, backTop] of Object.entries({
 		en: 'Back to top',
 		es: 'Volver arriba',
@@ -975,6 +996,32 @@ test.describe('Report section index (#2770)', () => {
 			await expect(dash).not.toHaveClass(/\bbar-on\b/);
 		});
 	}
+
+	test('on a 320px phone long report advice keeps right inset and stays clear of Back to top (#2968, #5045)', async ({
+		page,
+	}) => {
+		await page.setViewportSize({ width: 320, height: 844 });
+		await openSample(page);
+		const dash = page.locator('#dash-overlay');
+		await dash.evaluate((el) => {
+			const long =
+				[...document.querySelectorAll('#report .advice article')].find((article) =>
+					/(contrast|form controls have no label)/i.test(article.textContent)
+				) || document.getElementById('findings');
+			long.scrollIntoView({ block: 'center' });
+			el.scrollBy(0, 200);
+		});
+		await expect(page.getByRole('button', { name: 'Back to top', exact: true })).toBeVisible();
+		await page.evaluate(() => document.fonts.ready);
+		await expect.poll(() => adviceClearOfBackTop(page)).toEqual({ ready: true, hits: [] });
+		const longPad = await page.evaluate(() => {
+			const article = [...document.querySelectorAll('#report .advice article')].find((el) =>
+				/(contrast|form controls have no label)/i.test(el.textContent)
+			);
+			return article ? parseFloat(getComputedStyle(article).paddingRight) : 0;
+		});
+		expect(longPad).toBeGreaterThanOrEqual(52);
+	});
 
 	test('on wider screens Back to top is the same round icon and covers no report text at 1024 and 1440px (#2968)', async ({
 		page,
@@ -1109,17 +1156,20 @@ test.describe('Report section index (#2770)', () => {
 			expect(await sheetOpacity(page)).toEqual({ alpha: 1, image: 'none', filter: 'none' });
 			await expect
 				.poll(() =>
-					page.locator('#dash-overlay .kpi').first().evaluate((el) => {
-						const style = getComputedStyle(el);
-						const probe = document.createElement('i');
-						probe.style.color = style.backgroundColor;
-						document.body.appendChild(probe);
-						const alpha = getComputedStyle(probe)
-							.color.match(/[\d.]+/g)
-							.map(Number)[3];
-						probe.remove();
-						return { alpha: alpha === undefined ? 1 : alpha, filter: style.backdropFilter };
-					})
+					page
+						.locator('#dash-overlay .kpi')
+						.first()
+						.evaluate((el) => {
+							const style = getComputedStyle(el);
+							const probe = document.createElement('i');
+							probe.style.color = style.backgroundColor;
+							document.body.appendChild(probe);
+							const alpha = getComputedStyle(probe)
+								.color.match(/[\d.]+/g)
+								.map(Number)[3];
+							probe.remove();
+							return { alpha: alpha === undefined ? 1 : alpha, filter: style.backdropFilter };
+						})
 				)
 				.toEqual({ alpha: 1, filter: 'none' });
 		}
@@ -1134,8 +1184,7 @@ test.describe('Report section index (#2770)', () => {
 		await page.setViewportSize({ width: 1280, height: 900 });
 		await openSample(page);
 		const long =
-			'/v3/signin/identifier?opparams=' +
-			encodeURIComponent('https://accounts.google.com/' + 'x'.repeat(180));
+			'/v3/signin/identifier?opparams=' + encodeURIComponent('https://accounts.google.com/' + 'x'.repeat(180));
 		const sizes = await page.evaluate((path) => {
 			const host = document.querySelector('#report') || document.body;
 			const seo = document.createElement('table');
@@ -1303,14 +1352,14 @@ test.describe('Form errors in the page language (#2837)', () => {
 			// Soft gate (#3478): Unlock validates the You step; frameworks/reason are filled for the full crawl.
 			await page.locator('#name').fill('1');
 			await page.locator('#url').fill('example.com');
-			await softThenUnlock(page, expect);
+			await softThenPaidUnlock(page, expect);
 			await expect(page.locator('#name-error')).toHaveText(say('nameNeeded'));
 			await expect(page.locator('#name-error')).not.toHaveText(EN.word('fieldError', 'nameNeeded'));
 			await expect(page.locator('#form-status')).toHaveText(say('nameNeeded'));
 
 			await page.locator('#name').fill('Ana');
 			// Unlock closed the soft-preview dash to show the name error; soft-run again then Unlock.
-			await softThenUnlock(page, expect);
+			await softThenPaidUnlock(page, expect);
 			await expect(page.locator('#email-error')).toHaveText(say('mailDead'));
 			await expect(page.locator('#url-error')).toHaveText(say('urlPrivate'));
 			await expect(page.locator('#form-status')).toHaveText(say('mailDead'));

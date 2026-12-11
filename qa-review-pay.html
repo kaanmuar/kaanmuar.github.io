@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://www.gstatic.com https://static.cloudflareinsights.com 'sha256-wNStK0l9K9zIPWkJQj+b7max5zjan6PkU6sMQVKFCQY=' 'sha256-O8RBgB4PUf79VGaO2LqGnfbfvTwHzEqUZJ1FmRBUnmg=' 'sha256-0TNxRsic1JqmisUytkt+v0Za9+CZz7YAI5J8pjBVM7g=' 'sha256-IHhKMDzfnKIkb3y7A3Y+SFtD5B2LzzeDF/Qs+rK2ypY=' 'sha256-F6o/ztVMRzJzQZY8GvCFX11UzjwtFIY8lzVyCpsK8EI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; connect-src 'self' http://127.0.0.1:8768 http://localhost:8768 https://us-central1-carlosm-interactive-cv.cloudfunctions.net https://www.google-analytics.com https://www.google.com https://*.google-analytics.com https://*.googleapis.com https://cloudflareinsights.com; frame-src https://www.paypal.com https://www.sandbox.paypal.com; form-action 'self' https://www.paypal.com https://www.sandbox.paypal.com;">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://www.gstatic.com https://static.cloudflareinsights.com 'sha256-wNStK0l9K9zIPWkJQj+b7max5zjan6PkU6sMQVKFCQY=' 'sha256-O8RBgB4PUf79VGaO2LqGnfbfvTwHzEqUZJ1FmRBUnmg=' 'sha256-0TNxRsic1JqmisUytkt+v0Za9+CZz7YAI5J8pjBVM7g=' 'sha256-IHhKMDzfnKIkb3y7A3Y+SFtD5B2LzzeDF/Qs+rK2ypY=' 'sha256-N6+8Z5llz8ZvEcXYxIIopMRy8vgPE4xeFVJQ7TnFLTc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; connect-src 'self' http://127.0.0.1:8768 http://localhost:8768 https://us-central1-carlosm-interactive-cv.cloudfunctions.net https://www.google-analytics.com https://www.google.com https://*.google-analytics.com https://*.googleapis.com https://cloudflareinsights.com; frame-src https://www.paypal.com https://www.sandbox.paypal.com; form-action 'self' https://www.paypal.com https://www.sandbox.paypal.com;">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Payment · QA-lab URL Review</title>
     <meta name="description" content="PayPal collects the QA-lab URL Review payment. The amount is shown on this page before the payer confirms. Card numbers are entered on PayPal.">
@@ -387,6 +387,12 @@
                     : pc.t("copyRun", { usd: money(usd), count: toolList.length ? pc.t("and", { a: frameworks, b: pc.t("tools", { n: toolList.length }) }) : frameworks, pages: pagesLine, depth: depthLine });
                 document.getElementById("pay-item").textContent = pc.t("itemScope", { pages: pageCount, depth: depthCount });
                 if (purpose === "new-run") document.getElementById("pay-heading").textContent = billing === "scope" ? pc.t("headingScope") : pc.t("headingRun");
+                // Buy-click soft unlock (#4650): one Starter button framing.
+                if (params.get("softUnlock") === "1" || params.get("bundle") === "starter") {
+                    document.getElementById("pay-heading").textContent = "Unlock full report · $29";
+                    document.getElementById("pay-copy").textContent =
+                        "Full crawl + every fix + white-label report you can send a client. Agencies bill this at $300–$800. Bill at $400, cost $29. If the full crawl finds fewer than 10 fixable issues, Carlos refunds you personally.";
+                }
                 paintLines();
                 return;
             }
@@ -648,7 +654,19 @@
                     const run = JSON.parse(sessionStorage.getItem(RUN_PAID_KEY) || "null");
                     if (run) sessionStorage.setItem(RUN_PAID_KEY, JSON.stringify(Object.assign(run, { paid: true })));
                 } catch (error) { /* the review page shows the total again; the server still uses the credit */ }
-                location.href = pc.review;
+                // Soft unlock pay-first (#4650): return with softUnlock so the review page resumes crawl.
+                if (params.get("softUnlock") === "1") {
+                    const back = new URLSearchParams();
+                    back.set("softUnlock", "1");
+                    if (params.get("reportId")) back.set("report", params.get("reportId"));
+                    if (params.get("url")) back.set("url", params.get("url"));
+                    if (params.get("arm")) back.set("arm", params.get("arm"));
+                    if (params.get("agency")) back.set("agency", params.get("agency"));
+                    if (params.get("agencyName")) back.set("agencyName", params.get("agencyName"));
+                    location.href = pc.review + "?" + back.toString();
+                } else {
+                    location.href = pc.review;
+                }
             }
             if (body.paid && purpose === "fix") location.href = pc.review + "?report=" + encodeURIComponent(body.reportId || params.get("reportId") || "") + "&fixPaid=1";
             if (body.paid && purpose === "deep") location.href = pc.review + "?report=" + encodeURIComponent(body.reportId || params.get("reportId") || "") + "&deepPaid=1";
@@ -686,7 +704,7 @@
                     method: "POST",
                     credentials: "include",
                     headers: { "content-type": "application/json" },
-                    body: JSON.stringify({ session: signInProof().session, deviceKey: signInProof().deviceKey, purpose: purpose, provider: choice, deviceId: deviceId(), reportId: params.get("reportId") || "", frameworks: frameworkList, tools: toolList, layers: layerList, pages: pageCount, depth: depthCount, billing: billing, plan: passPlan, pass: extrasPass, alertCount: alertCount, fixId: params.get("fixId") || "", coupon: extrasPass ? "" : coupon, compareWith: compareWith, competitors: competitors, testKey: testKey(), lang: pc.lang })
+                    body: JSON.stringify({ session: signInProof().session, deviceKey: signInProof().deviceKey, purpose: purpose, provider: choice, deviceId: deviceId(), reportId: params.get("reportId") || "", frameworks: frameworkList, tools: toolList, layers: layerList, pages: pageCount, depth: depthCount, billing: billing, plan: passPlan, pass: extrasPass, alertCount: alertCount, fixId: params.get("fixId") || "", coupon: extrasPass ? "" : coupon, compareWith: compareWith, competitors: competitors, bundle: params.get("bundle") || "", testKey: testKey(), lang: pc.lang, experimentArm: params.get("arm") || "" })
                 });
                 const body = await res.json();
                 if (res.ok && body.url) {

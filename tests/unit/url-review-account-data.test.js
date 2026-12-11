@@ -65,6 +65,14 @@ async function seeded() {
 		pages: ['qa-review.html'],
 	});
 	await store.set('url_review_visits', 'v2', { email: 'bo@example.com', startedAt: '2026-10-21T10:00:00Z' });
+	await store.set('url_review_watch_interest', 'interest1', {
+		email: EMAIL,
+		requestedTier: 'growth',
+		requestedCap: 20,
+		cadencePref: 'weekly',
+		alertPref: 'email',
+		createdAt: '2026-10-21T00:00:00.000Z',
+	});
 	return store;
 }
 
@@ -88,6 +96,10 @@ test('the export holds every row under the address and no secret', async () => {
 	assert.deepEqual(
 		data.visits.map((row) => row.id),
 		['v1']
+	);
+	assert.deepEqual(
+		data.watchInterest.map((row) => [row.id, row.requestedTier]),
+		[['interest1', 'growth']]
 	);
 	const text = JSON.stringify(data);
 	assert.doesNotMatch(text, /deviceHash|codeHash|tokenHash/);
@@ -136,6 +148,7 @@ test('deleting the account removes its rows, keeps payments without the report, 
 		'url_review_failures',
 		'url_review_coupons',
 		'url_review_visits',
+		'url_review_watch_interest',
 	]) {
 		assert.deepEqual(await store.where(col, 'email', EMAIL), [], col);
 	}

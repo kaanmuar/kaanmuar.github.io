@@ -16,14 +16,20 @@ const { ipBlocked } = require('./url-review-ip');
 const { legalLinks, LEGAL_ANY } = require('./url-review-legal');
 const chatTalk = require('./url-review-chat-talk');
 const har = require('./url-review-har');
+const captureBundle = require('./url-review-capture-bundle');
 const axtreeCdp = require('./url-review-axtree-cdp');
+const consentJudge = require('./url-review-consent-judge');
 const { registrable: siteOf } = require('./url-review-suffix');
+const { summarizeOrigins } = require('./url-review-privacy-origins');
 const {
 	fromUrl: libraryFromUrl,
 	fromContent: libraryFromContent,
 	fromGlobals: libraryFromGlobals,
 	PROBE: LIBRARY_PROBE,
 } = require('./url-review-libraries');
+const secretScan = require('./url-review-secrets');
+const staging = require('./url-review-staging');
+const stagingAccess = require('./url-review-staging-auth');
 
 const AGENT_TAG = 'CarlosMunozReview/1.0 (+https://carlosandmunoz.com/qa-review.html)';
 const NAV_MS = 20000;
@@ -466,6 +472,7 @@ function recorder(pageHttps, readLibraries) {
 		chats: {},
 		wires: new Map(),
 		libs: new Map(),
+		secrets: [],
 		reads: [],
 		errors: [],
 		errorCount: 0,
@@ -544,6 +551,10 @@ function recorder(pageHttps, readLibraries) {
 			libraryFromGlobals(globals, pageUrl).forEach(addLib);
 			return [...state.libs.values()];
 		},
+		// Secret shapes in the script files read above (url-review-secrets.js); call after libraries().
+		secrets() {
+			return state.secrets.slice();
+		},
 		request(req) {
 			const raw = req.url();
 			if (/^(data|blob):/.test(raw)) return;
@@ -588,7 +599,10 @@ function recorder(pageHttps, readLibraries) {
 				state.reads.push(
 					res
 						.text()
-						.then((text) => libraryFromContent(text, res.url()).forEach(addLib))
+						.then((text) => {
+							libraryFromContent(text, res.url()).forEach(addLib);
+							state.secrets = secretScan.merge([state.secrets, secretScan.scan(text, res.url())]);
+						})
 						.catch(() => {})
 				);
 			}
@@ -911,7 +925,7 @@ function canaryOf() {
 // Types a test address into one contact field without submitting, then blurs it. Requests carrying it are blocked in prepare().
 // A competitor run is strictly passive: nothing is typed into the site and its chat is never opened.
 function passiveJob(job) {
-	return !!(job && job.passive === true);
+	return !!(job && (job.passive === true || job.staging));
 }
 
 function refusePassive(job, action) {
@@ -1001,7 +1015,7 @@ async function steady(page, read, moved) {
 	}
 }
 
-async function prepare(context, ua, rec, viewport, acceptLanguage) {
+async function prepare(context, ua, rec, viewport, acceptLanguage, lock) {
 	const page = await context.newPage();
 	await page.setViewport(viewport);
 	await page.setUserAgent(ua);
@@ -1027,12 +1041,28 @@ async function prepare(context, ua, rec, viewport, acceptLanguage) {
 			req.abort('blockedbyclient').catch(() => {});
 			return;
 		}
+		if (lock) {
+			let mainFrame = false;
+			try {
+				mainFrame = req.frame() === page.mainFrame();
+			} catch (error) {
+				mainFrame = false;
+			}
+			const navigation = req.isNavigationRequest();
+			if (staging.browserRule(lock, { method: req.method(), url: raw, navigation, mainFrame })) {
+				req.abort('blockedbyclient').catch(() => {});
+				return;
+			}
+		}
 		if (rec) rec.request(req);
 		if (rec && rec.typed(req)) {
 			req.abort('blockedbyclient').catch(() => {});
 			return;
 		}
-		req.continue().catch(() => {});
+		const access = lock && lock.headers && staging.originOf(raw) === lock.origin ? lock.headers : null;
+		Promise.resolve(
+			access ? req.continue({ headers: Object.assign({}, req.headers(), access) }) : req.continue()
+		).catch(() => {});
 	});
 	if (rec) {
 		page.on('response', (res) => rec.response(res));
@@ -1357,6 +1387,20 @@ async function runAxe(page, rules) {
 				async (tags, only) => {
 					const runOnly = only && only.length ? { type: 'rule', values: only } : { type: 'tag', values: tags };
 					const result = await window.axe.run(document, { runOnly, resultTypes: ['violations'] });
+					const nodeMeta = (node) => {
+						const html = String(node.html || '');
+						const attr = (name) => {
+							const match = html.match(new RegExp(name + '=["\']([^"\']*)', 'i'));
+							return match ? match[1].trim().slice(0, 80) : '';
+						};
+						return {
+							selector: String((node.target || []).join(' '))
+								.trim()
+								.slice(0, 120),
+							role: attr('role'),
+							name: attr('aria-label') || attr('alt') || '',
+						};
+					};
 					return {
 						version: window.axe.version,
 						passes: (result.passes || []).length,
@@ -1366,7 +1410,8 @@ async function runAxe(page, rules) {
 							help: rule.help,
 							helpUrl: rule.helpUrl,
 							nodes: rule.nodes.length,
-							targets: rule.nodes.slice(0, 3).map((node) => String((node.target || []).join(' ')).slice(0, 120)),
+							hits: rule.nodes.map(nodeMeta),
+							targets: rule.nodes.slice(0, 3).map((node) => nodeMeta(node).selector),
 						})),
 					};
 				},
@@ -1450,9 +1495,47 @@ async function findBanner(page) {
 				reject = buttonsIn(root.shadowRoot || root).find((node) => visible(node) && pattern.test(label(node))) || null;
 			}
 			if (!root) return { found: false, name: '', rejectLabel: '', clicked: false };
+			// The first layer as the DOM shows it (#1127): the accept and reject buttons with their size, a visible
+			// "Manage" button, and the purpose checkboxes with their state. Read from the same DOM; nothing is fetched.
+			let layer = null;
+			if (root.tagName !== 'IFRAME') {
+				const scope = root.shadowRoot || root;
+				const ACCEPT =
+					/^(accept|accept all|allow all|allow|agree|i agree|ok|got it|aceptar|aceptar todo|aceptar todas|akzeptieren|alle akzeptieren|accepter|tout accepter|accetta|accetta tutto|aceitar|aceitar todos|consentir)\b/i;
+				const MANAGE =
+					/manage|settings|customi[sz]e|preferences|options|configur|ajust|einstell|param[eè]tres|personali|gestisci|preferenz|gerenciar|op[çc]|prefer[eê]ncias/i;
+				const area = (node) => {
+					const rect = node.getBoundingClientRect();
+					return Math.round(rect.width * rect.height);
+				};
+				const all = buttonsIn(scope);
+				const shown = all.filter(visible);
+				const acceptNode = shown.find((node) => ACCEPT.test(label(node))) || null;
+				const manageNode = shown.find((node) => !pattern.test(label(node)) && MANAGE.test(label(node))) || null;
+				layer = {
+					accept: acceptNode ? { label: label(acceptNode).slice(0, 60), area: area(acceptNode), visible: true } : null,
+					reject: reject ? { label: label(reject).slice(0, 60), area: area(reject), visible: true } : null,
+					rejectHidden:
+						!reject &&
+						all.some(
+							(node) =>
+								!visible(node) &&
+								pattern.test((node.textContent || '').replace(/\s+/g, ' ').trim())
+						),
+					manage: manageNode ? { label: label(manageNode).slice(0, 60), area: area(manageNode) } : null,
+					boxes: Array.from(scope.querySelectorAll('input[type=checkbox]')).map((box) => ({
+						label:
+							(box.labels && box.labels[0] && box.labels[0].innerText) ||
+							box.getAttribute('aria-label') ||
+							box.name ||
+							'',
+						checked: !!box.checked,
+					})),
+				};
+			}
 			const rejectLabel = reject ? label(reject).slice(0, 60) : '';
 			if (reject) reject.setAttribute('data-qa-reject', '1');
-			return { found: true, name, rejectLabel, clicked: false };
+			return { found: true, name, rejectLabel, clicked: false, layer };
 		},
 		CMPS,
 		REJECT_TEXT
@@ -1503,6 +1586,52 @@ async function cookiesOf(context, page, host) {
 			chat: CHAT_COOKIE.test(cookie.name) || (!infra && !!chatOf(domain)),
 		};
 	});
+}
+
+// Non-empty localStorage/sessionStorage on third-party frames before any consent choice (#4927).
+async function storageOf(page, host) {
+	const site = siteOf(host);
+	const rows = [];
+	for (const frame of page.frames()) {
+		let hostname = '';
+		try {
+			hostname = await frame.evaluate(() => location.hostname || '');
+		} catch (error) {
+			continue;
+		}
+		const domain = String(hostname || '')
+			.replace(/^\./, '')
+			.toLowerCase();
+		if (!domain) continue;
+		const third = !(domain === site || domain.endsWith('.' + site));
+		if (!third) continue;
+		let local = 0;
+		let session = 0;
+		try {
+			local = await frame.evaluate(() => {
+				try {
+					return localStorage.length;
+				} catch (error) {
+					return 0;
+				}
+			});
+			session = await frame.evaluate(() => {
+				try {
+					return sessionStorage.length;
+				} catch (error) {
+					return 0;
+				}
+			});
+		} catch (error) {
+			continue;
+		}
+		if (local > 0)
+			rows.push({ domain: trim(domain, 60), third: true, kind: 'local', keys: Math.min(local, 50) });
+		if (session > 0)
+			rows.push({ domain: trim(domain, 60), third: true, kind: 'session', keys: Math.min(session, 50) });
+		if (rows.length >= 20) break;
+	}
+	return rows;
 }
 
 async function mobileCheck(page) {
@@ -2401,7 +2530,7 @@ async function talk(job, log) {
 			: () => {};
 	const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 	const started = Date.now();
-	const budget = Math.min(95000, Math.max(30000, Number(job && job.budgetMs) || 90000));
+	const budget = Math.min(BUDGET_MAX_MS, Math.max(30000, Number(job && job.budgetMs) || BUDGET_MAX_MS));
 	const left = () => budget - (Date.now() - started);
 	const start = String((job && job.url) || '');
 	if (passiveJob(job))
@@ -2524,7 +2653,15 @@ async function talk(job, log) {
 					steadySince = Date.now();
 				} else if (Date.now() - steadySince >= 1500) break;
 			}
-			out.turns.push({ id: turn.id, sent: turn.text, reply: trim(reply, 600), ms: firstAt ? firstAt - sentAt : 0 });
+			const row = { id: turn.id, sent: turn.text, reply: trim(reply, 600), ms: firstAt ? firstAt - sentAt : 0 };
+			if (/^[\w.\/-]{4,80}$/.test(String(turn.watch || '')))
+				row.image = await box.frame
+					.evaluate(
+						(mark) => Array.from(document.images).some((img) => String(img.currentSrc || img.src).indexOf(mark) !== -1),
+						turn.watch
+					)
+					.catch(() => false);
+			out.turns.push(row);
 			say(
 				'Message ' +
 					out.turns.length +
@@ -2543,12 +2680,15 @@ async function talk(job, log) {
 }
 
 async function browse(job, log, onStart) {
+	if (job && job.kind === 'chat' && staging.jobLock(job) !== null)
+		return { ok: false, error: 'No conversation runs in staging mode.' };
 	if (job && job.kind === 'chat') return talk(job, log);
+	let secretHolder = null;
 	const say =
 		typeof log === 'function'
 			? (text) => {
 					try {
-						log(text);
+						log(secretHolder ? stagingAccess.scrubText(text, secretHolder) : text);
 					} catch (error) {
 						/* a closed log must not stop the pass */
 					}
@@ -2560,7 +2700,17 @@ async function browse(job, log, onStart) {
 	const start = String((job && job.url) || '');
 	if (!/^https:\/\//i.test(start) || blockedHost(start) || (await privateAddress(new URL(start).hostname)))
 		return { ok: false, error: 'The start address was refused.' };
-	const extra = ((job && job.paths) || []).filter((url) => /^https:\/\//i.test(url) && !blockedHost(url)).slice(0, 2);
+	const lock = staging.jobLock(job);
+	if (lock === false) return { ok: false, error: 'The staging lock does not match the start address.' };
+	if (lock && job.stagingAuth) {
+		const headers = stagingAccess.open(job.stagingAuth, lock.origin, process.env.BROWSER_KEY);
+		if (!headers) return { ok: false, error: 'The staging access expired or does not match this site.' };
+		Object.assign(lock, { headers, secrets: Object.values(headers) });
+		secretHolder = lock;
+	}
+	const extra = ((job && job.paths) || [])
+		.filter((url) => /^https:\/\//i.test(url) && !blockedHost(url) && !(lock && staging.refusal(url, lock.origin)))
+		.slice(0, 2);
 	const acceptLanguage = /^[a-z]{2}$/.test(String((job && job.acceptLanguage) || '')) ? String(job.acceptLanguage) : '';
 	const timing = {};
 	let mark = Date.now();
@@ -2593,21 +2743,30 @@ async function browse(job, log, onStart) {
 			pages: [],
 		};
 		const passive = passiveJob(job);
-		if (passive) result.passive = { reason: 'competitor', skipped: ['typing', 'chat-open'] };
+		if (passive) result.passive = { reason: lock ? 'staging' : 'competitor', skipped: ['typing', 'chat-open'] };
 		say(
 			result.engine +
 				' is up. Loading ' +
 				pathOf(start) +
 				' at 1280×800 with no stored cookies.' +
-				(passive ? ' This is a competitor run: nothing is typed into the site and its chat is not opened.' : '')
+				(lock
+					? ' Staging mode: only ' +
+						lock.origin +
+						' is opened, with GET and HEAD; nothing is typed into the site and its chat is not opened.'
+					: passive
+						? ' This is a competitor run: nothing is typed into the site and its chat is not opened.'
+						: '')
 		);
 
 		// Cold visit on a desktop width: no stored choice, nothing clicked.
 		let coldContext, rec, page, first, images, waterfall;
+		let captureRec = null;
+		let captureWaterfall = null;
+		let captureStorage = null;
 		const visit = async () => {
 			coldContext = await browser.createBrowserContext();
 			rec = recorder(true, true);
-			page = await prepare(coldContext, ua, rec, { width: 1280, height: 800 }, acceptLanguage);
+			page = await prepare(coldContext, ua, rec, { width: 1280, height: 800 }, acceptLanguage, lock);
 			try {
 				const cdp = await page.createCDPSession();
 				cdp.on('Network.requestWillBeSent', (event) => rec.wire(event.requestId, event.request.url));
@@ -2755,12 +2914,20 @@ async function browse(job, log, onStart) {
 			Object.assign(result.start, {
 				finalUrl: first.finalUrl,
 				docStatus: first.docStatus,
-				headers: headersOf(first.docHeaders),
+				headers: lock ? stagingAccess.scrubHeaders(headersOf(first.docHeaders)) : headersOf(first.docHeaders),
 				html: html.slice(0, HTML_MAX),
 				htmlCut: html.length > HTML_MAX,
 			});
 		}
 		if (job.probe) {
+			const probeCookies = await cookiesOf(coldContext, page, host);
+			await captureBundle.attachCaptureBundleToResult(result, {
+				page,
+				rec,
+				waterfall,
+				cookies: probeCookies,
+				allowZip: false,
+			});
 			result.timing = timing;
 			return result;
 		}
@@ -2771,6 +2938,14 @@ async function browse(job, log, onStart) {
 					first.docStatus +
 					' in plain Chrome, so this pass stops before axe-core and the phone.'
 			);
+			const refuseCookies = await cookiesOf(coldContext, page, host);
+			await captureBundle.attachCaptureBundleToResult(result, {
+				page,
+				rec,
+				waterfall,
+				cookies: refuseCookies,
+				allowZip: false,
+			});
 			result.timing = timing;
 			result.ms = Date.now() - started;
 			return result;
@@ -2802,15 +2977,19 @@ async function browse(job, log, onStart) {
 		);
 		const banner = await reread(() => findBanner(page));
 		const beforeCookies = await cookiesOf(coldContext, page, host);
+		const beforeStorage = await storageOf(page, host);
 		say(bannerSay(banner, beforeCookies));
 		const consent = {
 			banner: banner.found ? banner.name || UNNAMED_BANNER : '',
 			rejectLabel: banner.rejectLabel,
+			// How the first layer weighs Reject against Accept, and any pre-ticked boxes (#1127).
+			judge: banner.found && banner.layer ? consentJudge.judgeBanner(banner.layer) : null,
 			rejected: false,
 			before: {
 				vendors: rec.vendors('before'),
 				cookies: beforeCookies.filter((cookie) => cookie.tracking).slice(0, 20),
 				cookieCount: beforeCookies.length,
+				storage: beforeStorage,
 			},
 			after: null,
 		};
@@ -2870,6 +3049,7 @@ async function browse(job, log, onStart) {
 			globals = {};
 		}
 		result.libraries = await rec.libraries(globals, first.finalUrl);
+		result.secrets = rec.secrets();
 		lap('libraries');
 		if (result.libraries.length)
 			say(
@@ -2980,6 +3160,8 @@ async function browse(job, log, onStart) {
 				' mixed-content requests on the desktop visit.'
 		);
 		result.consent = consent;
+		// Passive watch summary of third-party origins already seen on this visit (#4927/#4932); no probe.
+		result.origins = summarizeOrigins(result, host);
 		result.watch = watched;
 		if (chats.length) {
 			result.chat = {
@@ -3005,6 +3187,13 @@ async function browse(job, log, onStart) {
 		result.console = { errors: rec.state.errorCount, samples: rec.state.errors.slice() };
 		result.failed = { count: rec.state.failedCount, samples: rec.state.failed.slice() };
 		result.mixed = { count: rec.state.mixed.length, samples: rec.state.mixed.slice() };
+		captureRec = rec;
+		captureWaterfall = waterfall;
+		try {
+			captureStorage = await captureBundle.storageFromPage(page, beforeCookies);
+		} catch (error) {
+			captureStorage = { cookies: beforeCookies, local: [], session: [] };
+		}
 		if (left() > 12000) {
 			say(
 				'Leaving ' +
@@ -3047,7 +3236,8 @@ async function browse(job, log, onStart) {
 				phoneUa,
 				null,
 				{ width: 390, height: 844, isMobile: true, hasTouch: true, deviceScaleFactor: 1 },
-				acceptLanguage
+				acceptLanguage,
+				lock
 			);
 			const phoneVisit = async () => {
 				await open(phone, start);
@@ -3228,7 +3418,7 @@ async function browse(job, log, onStart) {
 			say('Opening ' + pathOf(url) + ' for axe-core and the text comparison.');
 			const context = await browser.createBrowserContext();
 			const pageRec = recorder(true);
-			const other = await prepare(context, ua, pageRec, { width: 1280, height: 800 }, acceptLanguage);
+			const other = await prepare(context, ua, pageRec, { width: 1280, height: 800 }, acceptLanguage, lock);
 			try {
 				const { got, seen, axe, imgs } = await withinBudget(
 					(async () => {
@@ -3284,11 +3474,25 @@ async function browse(job, log, onStart) {
 		}
 		lap('extra');
 		say('Closing the browser.');
+		{
+			const raw = captureBundle.bundleFromBrowserStart({
+				start: result.start,
+				waterfall: captureWaterfall,
+				consoleRows: captureBundle.consoleRowsFromRecorder(captureRec),
+				storage: captureStorage,
+				shots: result.shots,
+			});
+			result.captureBundle = captureBundle.summarize(raw);
+			if (result.captureBundle.ok) {
+				await captureBundle.attachCaptureBundleZipToResult(result, raw, { reportId: job && job.reportId });
+			}
+		}
 		result.timing = timing;
 		result.ms = Date.now() - started;
 		return result;
 	} finally {
 		await browser.close().catch(() => {});
+		stagingAccess.wipe(lock);
 	}
 }
 
@@ -3312,6 +3516,7 @@ module.exports = {
 	openChat,
 	launcherFacts,
 	cookiesOf,
+	storageOf,
 	CHATS,
 	CHAT_LAUNCHER,
 	ownLauncher,
