@@ -96,3 +96,29 @@ test('hound panel says so when no leads are mirrored yet (#4745)', async () => {
 	const out = await scouts.source({ db: fakeDb({}), now: Date.parse('2026-12-06T12:00:00Z') });
 	assert.ok(out.hound.rows.some((r) => r.id === 'hound-leads-empty'));
 });
+
+test('tool scout health uses PR date when at is missing (#5090)', async () => {
+	const out = await scouts.source({
+		now: Date.parse('2026-12-10T12:00:00Z'),
+		peer: async (name) =>
+			name === 'github-work'
+				? { ok: true, scout: { run: { pr: 12, date: '2026-12-03', url: 'https://github.com/x' } } }
+				: null,
+	});
+	const tool = out.health.rows.find((r) => r.scout === 'tool');
+	assert.equal(tool.status, 'ok');
+	assert.equal(tool.at, '2026-12-03');
+});
+
+test('bootstrapJobs lists only never_run scouts with a mapped job (#5090)', () => {
+	const jobs = scouts.bootstrapJobs([
+		{ scout: 'hound', status: 'never_run', label: 'Hound' },
+		{ scout: 'engagement', status: 'ok', at: '2026-12-10' },
+		{ scout: 'agency', status: 'never_run', label: 'Ops' },
+	]);
+	assert.deepEqual(
+		jobs.map((j) => j.scout),
+		['hound']
+	);
+	assert.equal(jobs[0].job, 'hound-scouts.yml');
+});
