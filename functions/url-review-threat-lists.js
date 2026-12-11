@@ -15,6 +15,12 @@
 const { registrable } = require('./url-review-suffix');
 const { say, some } = require('./url-review-findings-en');
 const resilience = require('./http-resilience');
+const captureBundle = require('./url-review-capture-bundle');
+
+function defaultFetchImpl() {
+	const liveFetch = (...args) => global.fetch(...args);
+	return captureBundle.outboundFetch(liveFetch) || liveFetch;
+}
 
 const URLHAUS_API = 'https://urlhaus-api.abuse.ch/v1/host/';
 const PHISHSTATS_API = 'https://api.phishstats.info/api/phishing';
@@ -108,7 +114,7 @@ async function getJson(fetchImpl, url, init, breaker) {
 			maxRetryAfterMs: 3000,
 			timeoutMs: CALL_MS,
 			breaker,
-			fetchImpl: fetchImpl || ((...args) => fetch(...args)),
+			fetchImpl: fetchImpl || defaultFetchImpl(),
 		});
 	} catch (error) {
 		if (error instanceof resilience.BreakerOpenError) throw new Error('paused after repeated failures');

@@ -191,20 +191,33 @@ test.describe('a failed web search (#3156)', () => {
 
 	test('webSearchOrNull tells a failed request from an empty answer', async (t) => {
 		const original = global.fetch;
+		const searchJson = (body, status = 200) => {
+			const payload = JSON.stringify(body);
+			return {
+				ok: status >= 200 && status < 300,
+				status,
+				headers: { get: (name) => (String(name).toLowerCase() === 'content-type' ? 'application/json' : null) },
+				text: async () => payload,
+				json: async () => JSON.parse(payload),
+			};
+		};
 		t.after(() => {
 			global.fetch = original;
 		});
-		global.fetch = async () => ({ ok: false, status: 429, json: async () => ({}) });
+		global.fetch = async () => searchJson({}, 429);
 		assert.equal(await core.webSearchOrNull('q', { BRAVE_SEARCH_KEY: 'k' }), null);
 		assert.deepEqual(await core.webSearch('q', { BRAVE_SEARCH_KEY: 'k' }), [], 'webSearch keeps answering a list');
 		global.fetch = async () => {
 			throw new Error('timeout');
 		};
 		assert.equal(await core.webSearchOrNull('q', { BRAVE_SEARCH_KEY: 'k', TAVILY_API_KEY: 't' }), null);
-		global.fetch = async (url) => ({ ok: true, json: async () => (/brave/.test(url) ? { web: { results: [] } } : {}) });
+		global.fetch = async (url) => searchJson(/brave/.test(url) ? { web: { results: [] } } : {});
 		assert.deepEqual(await core.webSearchOrNull('q', { BRAVE_SEARCH_KEY: 'k' }), []);
-		global.fetch = async (url) =>
-			/brave/.test(url) ? { ok: false, status: 500 } : { ok: true, json: async () => ({ results: [] }) };
+		global.fetch = async (url, init) =>
+			/brave/.test(url)
+				? searchJson({}, 500)
+				: (assert.equal(init && init.redirect, 'manual', 'Tavily POST uses outboundFetch'),
+					searchJson({ results: [] }));
 		assert.deepEqual(
 			await core.webSearchOrNull('q', { BRAVE_SEARCH_KEY: 'k', TAVILY_API_KEY: 't' }),
 			[],

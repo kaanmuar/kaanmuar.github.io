@@ -11,6 +11,12 @@ const net = require('net');
 const { registrable, registryDomain } = require('./url-review-suffix');
 const { ipBlocked } = require('./url-review-ip');
 const resilience = require('./http-resilience');
+const captureBundle = require('./url-review-capture-bundle');
+
+function defaultFetchImpl() {
+	const liveFetch = (...args) => global.fetch(...args);
+	return captureBundle.outboundFetch(liveFetch) || liveFetch;
+}
 
 const LIMITS = {
 	names: 30,
@@ -195,7 +201,7 @@ async function ctNames(site, deps, limits) {
 	const now = deps.now ? deps.now() : Date.now();
 	const hit = cached(site, now);
 	if (hit) return hit;
-	const fetchImpl = deps.fetch || ((...args) => fetch(...args));
+	const fetchImpl = deps.fetch || defaultFetchImpl();
 	const sources = [
 		{
 			source: 'crt.sh',
