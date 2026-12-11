@@ -581,6 +581,16 @@ const x = {
 		emptyOut.softBlock = true;
 		await go(page, this, 'https://x.com/home');
 		if (!(await visible(tweet, 20000))) return emptyOut;
+		// Minimized agent Chromes ignore some tab clicks — restore briefly (#5141).
+		try {
+			const cdp = await page.context().newCDPSession(page);
+			const { windowId } = await cdp.send('Browser.getWindowForTarget');
+			await cdp.send('Browser.setWindowBounds', { windowId, bounds: { windowState: 'normal' } });
+			await page.bringToFront().catch(() => null);
+			await page.waitForTimeout(500);
+		} catch (error) {
+			/* headless / no window: keep going */
+		}
 		// Home timeline tabs in the primary column (not side-nav "Following").
 		const switched = await page.evaluate(() => {
 			const root =
