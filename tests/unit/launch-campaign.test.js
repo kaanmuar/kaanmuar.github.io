@@ -150,7 +150,7 @@ test('a campaign code is half off one review until the launch ends, and never op
 	assert.equal(deal.usd, 20);
 	assert.throws(
 		() => core.chargedUsd({ purpose: 'fix', fixPackage: 'seo-meta', priceUsd: 59.5, listUsd: 119 }),
-		/out of range/
+		/does not match/
 	);
 });
 

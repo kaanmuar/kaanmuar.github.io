@@ -7,6 +7,7 @@ const client = require('../../js/qa-review-fix.js');
 const sample = require('./fixtures/review-carlosandmunoz.json');
 
 const NOW = Date.parse('2026-11-09T12:00:00Z');
+const shelfUsd = (pkg, now) => fixOffers.usdOf(pkg, now);
 const LANGS = ['en', 'es', 'pt', 'de', 'fr', 'it'];
 
 function row(changes) {
@@ -348,7 +349,7 @@ test('the offers route sends the price table', async () => {
 	assert.equal(res.statusCode, 200);
 	assert.deepEqual(
 		res.body.packages.map((p) => [p.id, p.usd]),
-		fixOffers.PACKAGES.map((p) => [p.id, p.usd])
+		fixOffers.publicPackages().map((p) => [p.id, p.usd])
 	);
 });
 
@@ -369,7 +370,7 @@ test("a signed-in owner's request is saved, mailed to the desk and confirmed to 
 	assert.equal(res.body.email, 'ana@example.com');
 	const saved = db.data[fixOffers.COLLECTION].get(res.body.id);
 	assert.equal(saved.status, 'new');
-	assert.equal(saved.priceUsd, fixOffers.packageById('security-headers').usd);
+	assert.equal(saved.priceUsd, shelfUsd(fixOffers.packageById('security-headers')));
 	assert.deepEqual(
 		mailed.map((m) => m[0]),
 		['owner', 'customer']

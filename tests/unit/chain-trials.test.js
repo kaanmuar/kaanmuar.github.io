@@ -271,7 +271,7 @@ test('a nice reply under their own post touches the ledger, mints a 2-day pass a
 	assert.match(doc.actions.dm.trial.code, TRY);
 	assert.equal(
 		doc.actions.dm.trial.url,
-		'https://carlosandmunoz.com/qa-review.html?trial=' + doc.actions.dm.trial.code,
+		'https://qalabreview.com/qa-review.html?trial=' + doc.actions.dm.trial.code,
 		"the pass opens the person's language page"
 	);
 	assert.ok(doc.actions.dm.draft.includes(doc.actions.dm.trial.url));

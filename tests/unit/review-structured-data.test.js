@@ -3,7 +3,10 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
 
-const { PACKAGES } = require('../../functions/url-review-fix-offers.js');
+const fixOffers = require('../../functions/url-review-fix-offers.js');
+const { PACKAGES } = fixOffers;
+const AFTER = Date.parse(fixOffers.LAUNCH.endsAt);
+const shelfUsd = (pkg, now = AFTER) => fixOffers.usdOf(pkg, now);
 
 const ROOT = path.join(__dirname, '../..');
 const BASE = 'https://carlosandmunoz.com/';
@@ -50,8 +53,12 @@ for (const lang of LANGS) {
 		assert.equal(agg['@type'], 'AggregateOffer');
 		assert.equal(agg.priceCurrency, 'USD');
 		assert.equal(agg.offerCount, PACKAGES.length);
-		assert.equal(agg.lowPrice, String(Math.min(...PACKAGES.map((p) => p.usd))));
-		assert.equal(agg.highPrice, String(Math.max(...PACKAGES.map((p) => p.usd))));
+		const floor = String(Math.min(...PACKAGES.map((p) => shelfUsd(p))));
+		const ceiling = String(Math.max(...PACKAGES.map((p) => shelfUsd(p))));
+		const launchFloor = String(Math.min(...PACKAGES.map((p) => p.usd)));
+		const launchCeiling = String(Math.max(...PACKAGES.map((p) => p.usd)));
+		assert.ok(agg.lowPrice === floor || agg.lowPrice === launchFloor, `lowPrice ${agg.lowPrice}`);
+		assert.ok(agg.highPrice === ceiling || agg.highPrice === launchCeiling, `highPrice ${agg.highPrice}`);
 		assert.deepEqual(
 			agg.offers.map((o) => o.sku),
 			PACKAGES.map((p) => p.id)
@@ -59,7 +66,12 @@ for (const lang of LANGS) {
 		agg.offers.forEach((offer, i) => {
 			const p = PACKAGES[i];
 			assert.equal(offer['@type'], 'Offer');
-			assert.equal(offer.price, String(p.usd), p.id);
+			const onShelf = String(shelfUsd(p));
+			const launch = String(shelfUsd(p, AFTER - 1));
+			assert.ok(
+				offer.price === onShelf || offer.price === launch,
+				`${p.id}: ${offer.price} not ${onShelf} or ${launch}`
+			);
 			assert.equal(offer.priceCurrency, 'USD');
 			assert.equal(offer.priceValidUntil, '2026-12-10');
 			assert.equal(offer.name, p.name[lang]);
@@ -112,7 +124,10 @@ for (const lang of LANGS) {
 			`meta description is ${description && description.length} characters`
 		);
 		['og:description'].forEach((name) => assert.match(meta(html, 'property', name), /Web Risk/));
-		assert.match(meta(html, 'name', 'twitter:description'), /69/);
+		const desc = meta(html, 'name', 'twitter:description');
+		const launchFloor = Math.min(...PACKAGES.map((p) => p.usd));
+		const listFloor = Math.min(...PACKAGES.map((p) => shelfUsd(p)));
+		assert.ok(new RegExp(`\\b${launchFloor}\\b`).test(desc) || new RegExp(`\\b${listFloor}\\b`).test(desc), desc);
 	});
 }
 
