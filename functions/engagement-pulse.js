@@ -206,6 +206,51 @@ function approvalKpi(waiting, reportTotals) {
 	);
 }
 
+
+/** Approved report invites still waiting to post (Mac/API backlog). */
+function stuckInvitesKpi(stuck) {
+	const n = num(stuck);
+	if (n >= 20)
+		return kpi(
+			'invites',
+			'Report invites',
+			'red',
+			n + ' approved unposted',
+			'Approved report-reply drafts are stuck; check Mastodon/API poster and Mac reply queue (#5136).'
+		);
+	if (n >= 5)
+		return kpi(
+			'invites',
+			'Report invites',
+			'yellow',
+			n + ' approved unposted',
+			'Invite posting lag — next scout/Mac run should flush oldest first.'
+		);
+	return kpi('invites', 'Report invites', 'green', n ? n + ' pending' : 'clear', 'Approved invites post on the next API or Mac pass.');
+}
+
+/** Networks currently circuit-broken. */
+function throttleKpi(throttled) {
+	const list = Array.isArray(throttled) ? throttled.filter(Boolean) : [];
+	if (list.length >= 2)
+		return kpi(
+			'throttle',
+			'Network throttle',
+			'red',
+			list.length + ' nets',
+			'Tripped: ' + list.join(', ') + ' — planning paused until cooldown/probe (#5136).'
+		);
+	if (list.length === 1)
+		return kpi(
+			'throttle',
+			'Network throttle',
+			'yellow',
+			list[0],
+			list[0] + ' is circuit-broken; other networks keep planning.'
+		);
+	return kpi('throttle', 'Network throttle', 'green', 'open', 'No network circuit breaker is tripped.');
+}
+
 /** Cap utilization across networks today (likes + replies as a proxy). */
 function capsKpi(used, caps) {
 	const c = caps || {};
@@ -269,6 +314,8 @@ function build(input) {
 		actionKpi(i.lastRun, !!i.live, i.reportTotals),
 		approvalKpi(i.waiting, i.reportTotals),
 		capsKpi(i.used, i.caps),
+		stuckInvitesKpi(i.stuckInvites),
+		throttleKpi(i.throttledNets),
 	];
 	const level = kpis.reduce((acc, k) => worse(acc, k.level), 'green');
 	const signedOut = [];
@@ -304,6 +351,8 @@ module.exports = {
 	actionKpi,
 	approvalKpi,
 	capsKpi,
+	stuckInvitesKpi,
+	throttleKpi,
 	modeKpi,
 	worse,
 	macWindow,

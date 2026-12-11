@@ -25,6 +25,7 @@
  */
 const crypto = require('crypto');
 const E = require('./engagement');
+const Throttle = require('./engagement-throttle');
 const Sources = require('./engagement-sources');
 const Card = require('./report-card');
 const P = require('./engagement-profiles');
@@ -1145,9 +1146,26 @@ async function count(deps, network, key) {
 		.set({ n: { [network]: { [key]: deps.inc(1) } } }, { merge: true });
 }
 
+
+async function recordThrottleSuccess(db, network, now) {
+	const snap = await privateRef(db, network).get().catch(() => null);
+	const cur = snap && snap.exists ? snap.data() : {};
+	const next = Throttle.onSuccess((cur || {}).throttle, now);
+	await privateRef(db, network).set(Throttle.privatePatch(next), { merge: true }).catch(() => null);
+}
+
 async function noteError(db, network, message, now) {
+	const snap = await privateRef(db, network).get().catch(() => null);
+	const cur = snap && snap.exists ? snap.data() : {};
+	const next = Throttle.onFailure((cur || {}).throttle, message, now);
 	await privateRef(db, network)
-		.set({ error: clip(message, 200), errorAt: new Date(now).toISOString() }, { merge: true })
+		.set(
+			Object.assign(
+				{ error: clip(message, 200), errorAt: new Date(now).toISOString() },
+				Throttle.privatePatch(next)
+			),
+			{ merge: true }
+		)
 		.catch(() => null);
 }
 
@@ -1260,6 +1278,7 @@ async function sendReply(deps, c, task) {
 			)
 		);
 		await count(deps, doc.network, 'posted');
+		await recordThrottleSuccess(deps.db, doc.network, deps.now);
 		if (doc.campaign === 'report-reply')
 			await deps.db
 				.collection('engagement_daily')
@@ -1296,9 +1315,13 @@ async function sendAction(deps, c, task) {
 			updatedAt: at,
 		});
 		await count(deps, task.doc.network, task.action + '_done');
+		await recordThrottleSuccess(deps.db, task.doc.network, deps.now);
 		return { status: 'done' };
 	} catch (error) {
-		if (error.fatal) return { status: 'planned', error: error.message, fatal: true };
+		if (error.fatal) {
+			await noteError(deps.db, task.doc.network, error.message, deps.now);
+			return { status: 'planned', error: error.message, fatal: true };
+		}
 		await task.ref.update({
 			[k + 'status']: 'failed',
 			[k + 'at']: at,
@@ -1306,6 +1329,7 @@ async function sendAction(deps, c, task) {
 			updatedAt: at,
 		});
 		await count(deps, task.doc.network, 'act_failed');
+		await noteError(deps.db, task.doc.network, error.message, deps.now);
 		return { status: 'failed', error: error.message };
 	}
 }
@@ -1347,8 +1371,15 @@ async function carryOut(deps, conf) {
 		.flat()
 		.sort((a, b) => (b.doc.score || 0) - (a.doc.score || 0));
 	const replies = docs(
-		await db.collection('engagement_posts').where('actions.reply.status', '==', 'approved').limit(50).get()
-	);
+		await db.collection('engagement_posts').where('actions.reply.status', '==', 'approved').limit(80).get()
+	).sort((a, b) => {
+		const ai = a.doc.campaign === 'report-reply' ? 0 : 1;
+		const bi = b.doc.campaign === 'report-reply' ? 0 : 1;
+		if (ai !== bi) return ai - bi;
+		return String(((a.doc.actions || {}).reply || {}).decidedAt || '').localeCompare(
+			String(((b.doc.actions || {}).reply || {}).decidedAt || '')
+		);
+	});
 	const edits = docs(
 		await db.collection('engagement_posts').where('actions.edit.status', '==', 'approved').limit(20).get()
 	);

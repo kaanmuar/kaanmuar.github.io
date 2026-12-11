@@ -34,14 +34,14 @@ const scored = (o) => {
 test('settings fill defaults, clamp numbers and merge a patch', () => {
 	const s = E.settings(null);
 	assert.equal(s.paused, false);
-	assert.deepEqual(s.caps, { like: 75, repost: 19, follow: 19, reply: 19, join: 2 });
+	assert.deepEqual(s.caps, { like: 95, repost: 24, follow: 24, reply: 19, join: 2 });
 	assert.ok(s.competitors.includes('semrush'));
 	assert.equal(E.settings({ caps: { like: -4, reply: 9999 } }).caps.like, 0);
 	assert.equal(E.settings({ caps: { reply: 9999 } }).caps.reply, 500);
 	const next = E.settingsPatch(s, { paused: true, caps: { reply: 5 }, competitors: 'acme, Foo\nbar' });
 	assert.equal(next.paused, true);
 	assert.equal(next.caps.reply, 5);
-	assert.equal(next.caps.like, 75);
+	assert.equal(next.caps.like, 95);
 	assert.deepEqual(next.competitors, ['acme', 'foo', 'bar']);
 	assert.throws(() => E.settingsPatch(s, {}), /Nothing to change/);
 });

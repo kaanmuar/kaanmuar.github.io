@@ -315,8 +315,18 @@ async function takeIn(deps, conf, posts, read, errors) {
 	const used = usedToday(dailySnap.exists ? dailySnap.data() : null);
 	const follows = await followed(db, now).catch(() => new Set());
 	const replied = await repliedThreads(db);
+	const Throttle = require('./engagement-throttle');
+	const privateNets = Object.keys(E.NETWORKS).filter((k) => E.NETWORKS[k].acts);
+	const privateSnaps = privateNets.length
+		? await db.getAll(...privateNets.map((k) => db.collection('engagement_private').doc(k))).catch(() => [])
+		: [];
+	const privateDocs = {};
+	(privateSnaps || []).forEach((s, i) => {
+		if (s && s.exists) privateDocs[privateNets[i]] = s.data();
+	});
+	const health = Throttle.healthFromPrivate(privateDocs, now);
 	const plan = (p, read) => {
-		const d = E.decide(p, read, conf, used, now, follows, replied, trends);
+		const d = E.decide(p, read, conf, used, now, follows, replied, trends, health);
 		if (d.actions.follow && d.actions.follow.status === 'planned')
 			follows.add(p.network + ':' + String((p.author || {}).handle || '').toLowerCase());
 		if (d.actions.reply && d.actions.reply.status === 'waiting') replied.add(E.threadKey(p));
@@ -2079,6 +2089,19 @@ async function source(ctx) {
 		})
 	);
 	(telegram.needs || []).forEach((n) => needs.push(n));
+	const stuckInvites = approvedDocs.filter((d) => d.campaign === R.CAMPAIGN || d.campaign === 'report-reply').length;
+	const ThrottleMod = require('./engagement-throttle');
+	const actNets = Object.keys(E.NETWORKS).filter((k) => E.NETWORKS[k].acts);
+	const privateThrottleSnaps = actNets.length
+		? await db.getAll(...actNets.map((k) => db.collection('engagement_private').doc(k))).catch(() => [])
+		: [];
+	const throttledNets = actNets.filter((k, i) => {
+		const snap = privateThrottleSnaps[i];
+		const d = snap && snap.exists ? snap.data() : {};
+		if (ThrottleMod.blockReason((d && d.throttle) || {}, now)) return true;
+		const acc = (accounts || []).find((a) => a.network === k);
+		return !!(acc && acc.error && (ThrottleMod.isHard(acc.error) || ThrottleMod.isAuth(acc.error)));
+	});
 	const Pulse = require('./engagement-pulse');
 	const pulse = Pulse.build({
 		now,
@@ -2092,6 +2115,8 @@ async function source(ctx) {
 		used,
 		caps: conf.caps,
 		reportTotals: report.totals,
+		stuckInvites,
+		throttledNets,
 	});
 	(pulse.needs || []).forEach((n) => {
 		if (!needs.some((x) => x === n || x.includes(n.slice(0, 40)))) needs.push('Pulse: ' + n);
