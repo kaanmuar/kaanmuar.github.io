@@ -26,6 +26,7 @@
 const crypto = require('crypto');
 const E = require('./engagement');
 const Throttle = require('./engagement-throttle');
+const Fb = require('./engagement-facebook');
 const Sources = require('./engagement-sources');
 const Card = require('./report-card');
 const P = require('./engagement-profiles');
@@ -759,7 +760,13 @@ async function telegramClient(saved, f) {
 	};
 }
 
-const CLIENTS = { bluesky: blueskyClient, mastodon: mastodonClient, youtube: youtubeClient, telegram: telegramClient };
+const CLIENTS = {
+	bluesky: blueskyClient,
+	mastodon: mastodonClient,
+	youtube: youtubeClient,
+	telegram: telegramClient,
+	facebook: Fb.facebookClient,
+};
 
 // --- Connections ----------------------------------------------------------------------------------------------
 
@@ -767,11 +774,13 @@ const privateRef = (db, id) => db.collection('engagement_private').doc(id);
 
 async function readCreds(db) {
 	const snaps = await db.getAll(...API.map((k) => privateRef(db, k)));
-	return Object.fromEntries(
-		API.map((k, i) => [k, snaps[i].exists ? snaps[i].data() : null]).filter(
-			([, v]) => v && (v.password || v.token || v.refresh)
-		)
-	);
+	const out = {};
+	API.forEach((k, i) => {
+		let v = snaps[i].exists ? snaps[i].data() : null;
+		if (k === 'facebook') v = Fb.credFrom(v, process.env) || v;
+		if (v && (v.password || v.token || v.refresh)) out[k] = v;
+	});
+	return out;
 }
 
 const HELP = {
@@ -779,6 +788,8 @@ const HELP = {
 		'Bluesky: paste an app password in Engagement > Accounts (bsky.app > Settings > Privacy and security > App passwords).',
 	mastodon: 'Mastodon: Connect Mastodon in Engagement > Accounts while signed in to the brand account.',
 	youtube: 'YouTube: Connect YouTube in Engagement > Accounts and pick the QA-lab URL Review channel.',
+	facebook:
+		'Facebook: Page Graph token (FACEBOOK_PAGE_TOKEN) — browser personal login stays off (#3879/#5142).',
 	telegram:
 		"Telegram: paste the bot's token in Engagement > Accounts (BotFather > /mybots > API Token) to react to and answer comments under @qalab_live's posts.",
 };
@@ -793,7 +804,7 @@ async function connections(db) {
 			network: k,
 			name: E.NETWORKS[k].name,
 			connected,
-			account: clip(d.handle || d.acct || d.channel, 120),
+			account: clip(d.handle || d.acct || d.channel || (d.page ? 'page ' + d.page : ''), 120),
 			bot: d.bot === true,
 			connectedAt: clip(d.connectedAt, 30),
 			error: clip(d.error, 200),
@@ -804,6 +815,27 @@ async function connections(db) {
 }
 
 /** Bluesky: an app password, checked by signing in before it is kept. */
+
+/** Store a Facebook Page token (#5142); never a personal user session. */
+async function saveFacebookPage(deps, body) {
+	const token = String((body && body.token) || '').trim();
+	if (!token || token.length < 20) throw new Error('Paste the Facebook Page access token (never a personal user token).');
+	const pageId = clip((body && body.pageId) || Fb.DEFAULT_PAGE_ID, 40);
+	const page = clip((body && body.page) || Fb.DEFAULT_PAGE, 80).replace(/^@/, '');
+	const me = await Fb.graph(deps.fetch, token, '/' + pageId, { fields: 'id,name,username' }).catch((error) => {
+		throw new Error('Facebook refused the Page token: ' + error.message);
+	});
+	await privateRef(deps.db, 'facebook').set({
+		token,
+		pageId: String(me.id || pageId),
+		page: clip(me.username || page, 80),
+		handle: 'page ' + clip(me.username || page, 80),
+		connectedAt: new Date(deps.now).toISOString(),
+		error: '',
+	});
+	return { network: 'facebook', account: 'page ' + clip(me.username || page, 80), message: 'Facebook Page connected via Graph (personal profile stays off).' };
+}
+
 async function saveBluesky(deps, body) {
 	const handle = clip(body.handle, 120).replace(/^@/, '').toLowerCase();
 	const password = String(body.password || '').trim();
@@ -1587,6 +1619,7 @@ module.exports = {
 	pendingInbox,
 	connections,
 	saveBluesky,
+	saveFacebookPage,
 	saveTelegram,
 	connectTelegramCi,
 	connectUrl,

@@ -137,7 +137,10 @@ const bogotaHour = () => new Date(Date.now() - 5 * 3600000).getUTCHours();
 // Networks this agent never signs in to. Carlos's personal Facebook profile stays deactivated on purpose (#3879):
 // signing it in, by login, by restore-sessions or by a cookie import, reactivates it, and the QA-lab Page runs on its
 // Graph Page token without a personal login.
-const PAUSED = { facebook: "Carlos's personal profile stays deactivated on purpose (#3879)" };
+const PAUSED = {
+	facebook:
+		"Carlos's personal profile stays deactivated on purpose (#3879); Page engagement uses Graph FACEBOOK_PAGE_TOKEN (#5142)",
+};
 const pickNets = (arg) => {
 	const want = String(arg || '')
 		.split(',')
@@ -796,13 +799,23 @@ async function run(opts) {
 		await keepVault(page.context(), [k]);
 		const t = topic(net, i);
 		const reads = [net.placesOnly ? '' : t.q, net.places ? place(k, i) : ''].filter(Boolean);
+		let softBlocks = 0;
 		for (const q of reads) {
 			if (c.blocked[k]) break;
 			try {
 				const posts = await net.read(page, q);
+				if (posts && posts.softBlock) softBlocks += 1;
 				seen.posts.push(...posts);
-				log(net.name + ': read ' + posts.length + ' for "' + q + '"');
-				if (!posts.length && q === reads[0])
+				log(
+					net.name +
+						': read ' +
+						posts.length +
+						' for "' +
+						q +
+						'"' +
+						(posts.softBlock ? ' (search soft-block → Following fallback)' : '')
+				);
+				if (!posts.length && q === reads[0] && !posts.softBlock)
 					seen.errors[k] = 'Read nothing for "' + q + '"; the page may have changed (agent.js check --read).';
 			} catch (error) {
 				if (error instanceof Refused) c.blocked[k] = new Date(Date.now() + HOLD_MS).toISOString();
@@ -810,6 +823,11 @@ async function run(opts) {
 				log(net.name + ': ' + seen.errors[k] + ' (' + (await shot(page, k)) + ')');
 			}
 			if (q !== reads[reads.length - 1]) await pause(3000, 9000);
+		}
+		// Several empty searches in one run → soft-block signal for throttle/health (#5141).
+		if (k === 'x' && softBlocks >= Math.min(2, reads.length || 1)) {
+			seen.errors[k] = 'search soft-block';
+			log(net.name + ': search soft-block reported for throttle/health');
 		}
 		if (net.groups && !c.blocked[k]) {
 			await pause(3000, 9000);

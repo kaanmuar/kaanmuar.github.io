@@ -83,6 +83,7 @@ const NETWORKS = {
 	facebook: {
 		name: 'Facebook',
 		acts: true,
+		api: true, // Page Graph token (#5142); browser stays PAUSED so personal never signs in (#3879)
 		browser: true,
 		only: ['like', 'reply'],
 		limit: 1000,
@@ -878,7 +879,7 @@ const has = (hay, list) => list.find((w) => w && hay.includes(w)) || '';
 /** Why a post is left alone whatever it scores, or "". */
 function guard(post, conf, now) {
 	// Field-sweep posts (tenders, CVEs, advisories) are for the scouts to read; no automatic reply goes to them (#3940).
-	if (post.discoveryOnly || post.via === 'field-sweep') return 'discovery';
+	if (post.discoveryOnly || post.via === 'field-sweep' || post.via === 'home-fallback') return 'discovery';
 	const a = post.author || {};
 	const who = [a.handle, a.name, a.url].map((s) => String(s || '').toLowerCase()).join(' ');
 	const text = [post.title, post.text].join(' ');
@@ -1057,7 +1058,6 @@ function take(used, network, action) {
 	used[network] = used[network] || {};
 	used[network][action] = (used[network][action] || 0) + 1;
 }
-
 
 /**
  * What to do with one new post. Returns { verdict, skip, actions }: verdict "engage" (at least one action),
@@ -1351,7 +1351,7 @@ function rollup(read, docs, run, again) {
 			if (x.status === 'planned' || x.status === 'waiting' || (x.status === 'approved' && x.auto))
 				bump(net(d.network), act === 'reply' ? 'drafted' : act);
 			else if (x.status === 'capped') bump(out.skip, 'cap_' + act);
-		else if (x.status === 'throttled') bump(out.skip, 'throttle_' + act);
+			else if (x.status === 'throttled') bump(out.skip, 'throttle_' + act);
 			else if (x.status === 'replied') bump(net(d.network), 'already');
 		});
 	(docs || []).forEach((d) => {

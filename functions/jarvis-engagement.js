@@ -358,6 +358,23 @@ async function takeIn(deps, conf, posts, read, errors) {
 	const counters = E.rollup(read, docs, { errors: Object.keys(errors || {}).length }, again);
 	await dailyRef.set(Object.assign({ day }, increments(counters, inc)), { merge: true });
 
+	// Mac search soft-block (#5141): persist into engagement_private throttle/health.
+	for (const [network, msg] of Object.entries(errors || {})) {
+		if (!/search soft-block/i.test(String(msg || ''))) continue;
+		const next = Throttle.onFailure((privateDocs[network] || {}).throttle, String(msg), now);
+		await db
+			.collection('engagement_private')
+			.doc(network)
+			.set(
+				Object.assign(
+					{ error: String(msg).slice(0, 200), errorAt: new Date(now).toISOString() },
+					Throttle.privatePatch(next)
+				),
+				{ merge: true }
+			)
+			.catch(() => null);
+	}
+
 	const decided = docs.concat(again);
 	const waiting = decided
 		.filter((d) => d.actions.reply && d.actions.reply.status === 'waiting')
@@ -1742,6 +1759,7 @@ async function connect(deps, body, redirect) {
 	if (body && body.disconnect) out = await Act.disconnect(deps.db, network);
 	else if (network === 'bluesky') out = await Act.saveBluesky(deps, body);
 	else if (network === 'telegram') out = await Act.saveTelegram(deps, body);
+	else if (network === 'facebook') out = await Act.saveFacebookPage(deps, body);
 	else out = Object.assign({ network }, await Act.connectUrl(deps, network, redirect, deps.keys || {}));
 	await clearCache(deps.db);
 	return out;

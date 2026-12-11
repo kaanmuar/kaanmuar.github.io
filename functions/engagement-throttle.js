@@ -16,9 +16,9 @@ const SOFT_COOLDOWN_MS = 2 * HOUR;
 const HARD_COOLDOWN_MS = 24 * HOUR;
 const PROBE_BACKOFF_MS = 4 * HOUR;
 
-const HARD_RE =
-	/\b(suspended|account.?disabled|action.?block|challenge|checkpoint)\b/i;
+const HARD_RE = /\b(suspended|account.?disabled|action.?block|challenge|checkpoint)\b/i;
 const AUTH_RE = /\b(401|403|forbidden|unauthorized|login.?required)\b/i;
+const SEARCH_SOFT_RE = /search soft-block/i;
 
 const clip = (v, n) =>
 	String(v == null ? '' : v)
@@ -100,6 +100,7 @@ function onFailure(doc, message, now) {
 	const attempts = s.fails + s.ok;
 	const softTrip =
 		auth ||
+		SEARCH_SOFT_RE.test(String(message || '')) ||
 		(s.fails >= SOFT_FAIL_N && attempts >= SOFT_FAIL_N && s.fails / attempts > SOFT_FAIL_RATE);
 	if (hard) {
 		s.hard = true;
