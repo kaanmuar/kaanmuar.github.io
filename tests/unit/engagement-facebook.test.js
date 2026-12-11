@@ -74,6 +74,8 @@ test('xHomeFilter fail-closed, stopwords, multi-match, cap, and discovery flags'
 	assert.equal(one.length, 1);
 	assert.equal(one[0].via, 'home-fallback');
 	assert.equal(one[0].discoveryOnly, true);
+	const listed = N.xHomeFilter([{ text: 'accessibility tip', id: '9' }], 'accessibility', 'list-fallback');
+	assert.equal(listed[0].via, 'list-fallback');
 	const multi = N.xHomeFilter(
 		[
 			{ text: 'core web vitals guide', id: 'a' },

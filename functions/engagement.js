@@ -879,7 +879,8 @@ const has = (hay, list) => list.find((w) => w && hay.includes(w)) || '';
 /** Why a post is left alone whatever it scores, or "". */
 function guard(post, conf, now) {
 	// Field-sweep posts (tenders, CVEs, advisories) are for the scouts to read; no automatic reply goes to them (#3940).
-	if (post.discoveryOnly || post.via === 'field-sweep' || post.via === 'home-fallback') return 'discovery';
+	if (post.discoveryOnly || post.via === 'field-sweep' || post.via === 'home-fallback' || post.via === 'list-fallback')
+		return 'discovery';
 	const a = post.author || {};
 	const who = [a.handle, a.name, a.url].map((s) => String(s || '').toLowerCase()).join(' ');
 	const text = [post.title, post.text].join(' ');

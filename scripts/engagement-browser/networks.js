@@ -457,7 +457,12 @@ function xSearchUrls(q) {
 	return [base(clean, 'live'), base(clean + ' -filter:replies', 'live'), base(clean, 'top')];
 }
 
-/** Stopwords for Following keyword filter (#5141). Keep "web" — core queries need it. */
+/** X dropped data-testid="tweet"; posts are article / [role=article] with /status/ links (#5141). */
+const X_TWEET = 'article, [role="article"]';
+/** Existing curated list on @qalaburlreview (override with X_CURATED_LIST_ID). */
+const X_LIST_ID = String(process.env.X_CURATED_LIST_ID || '1222895900973944832').replace(/\D/g, '');
+
+/** Stopwords for timeline keyword filter (#5141). Keep "web" — core queries need it. */
 const X_HOME_STOP = new Set([
 	'the',
 	'and',
@@ -476,16 +481,17 @@ const X_HOME_STOP = new Set([
 ]);
 
 /**
- * Filter Following-timeline posts by query words (#5141). Fail closed when no usable words.
- * Marks via/home-fallback + discoveryOnly so decide never auto-acts.
+ * Filter timeline posts by query words (#5141). Fail closed when no usable words.
+ * Marks via + discoveryOnly so decide never auto-acts.
  */
-function xHomeFilter(posts, q) {
+function xHomeFilter(posts, q, via) {
 	const words = String(q || '')
 		.toLowerCase()
 		.split(/[^\p{L}\p{N}]+/u)
 		.filter((w) => w.length >= 3 && !X_HOME_STOP.has(w));
 	if (!words.length) return [];
 	const need = words.length >= 3 ? 2 : 1;
+	const tag = via || 'home-fallback';
 	return (posts || [])
 		.filter((p) => {
 			const hay = String((p && p.text) || '').toLowerCase();
@@ -494,7 +500,99 @@ function xHomeFilter(posts, q) {
 			return hits >= need;
 		})
 		.slice(0, 20)
-		.map((p) => Object.assign({}, p, { via: 'home-fallback', discoveryOnly: true }));
+		.map((p) => Object.assign({}, p, { via: tag, discoveryOnly: true }));
+}
+
+/** Parse posts from the live X DOM (no data-testid=tweet). */
+async function xParsePosts(page) {
+	return evaluate(
+		page,
+		`
+      const label = (a, id) => {
+        const el = a.querySelector('[data-testid="' + id + '"], [aria-label*="' + id + '" i]');
+        return el ? num(el.getAttribute('aria-label')) : 0;
+      };
+      const arts = Array.from(document.querySelectorAll('article, [role="article"]')).filter(
+        (el) => !el.parentElement || !el.parentElement.closest('article, [role="article"]')
+      );
+      return arts.map((a) => {
+        const links = Array.from(a.querySelectorAll('a[href*="/status/"]')).map((x) => x.getAttribute('href') || '');
+        const m = links.map((h) => h.match(/^\\/([^/?#]+)\\/status\\/(\\d+)(?:$|[?#/])/)).find(Boolean);
+        if (!m) return null;
+        const time = a.querySelector('time');
+        const text =
+          a.querySelector('[data-testid="tweetText"]') ||
+          Array.from(a.querySelectorAll('[lang]')).find((el) => (el.innerText || '').trim().length > 12);
+        const name =
+          a.querySelector('[data-testid="User-Name"] span') ||
+          a.querySelector('a[href^="/' + m[1] + '"] span');
+        const views = a.querySelector('a[href$="/analytics"]');
+        return {
+          network: 'x',
+          id: m[2],
+          url: 'https://x.com/' + m[1] + '/status/' + m[2],
+          author: { handle: m[1], name: name ? name.textContent : m[1] },
+          text: text ? text.innerText : '',
+          lang: text ? text.getAttribute('lang') || '' : '',
+          createdAt: time ? time.getAttribute('datetime') || '' : '',
+          isReply: /Replying to/.test(a.innerText.slice(0, 300)),
+          metrics: {
+            likes: label(a, 'like') || label(a, 'unlike'),
+            replies: label(a, 'reply'),
+            reposts: label(a, 'retweet') || label(a, 'unretweet'),
+            views: views ? num(views.getAttribute('aria-label')) : 0,
+          },
+        };
+      }).filter(Boolean);`
+	);
+}
+
+/** Select Following home tab via PointerEvents (tabs are BUTTON outside primaryColumn). */
+async function xSelectFollowing(page) {
+	try {
+		const cdp = await page.context().newCDPSession(page);
+		const { windowId } = await cdp.send('Browser.getWindowForTarget');
+		await cdp.send('Browser.setWindowBounds', { windowId, bounds: { windowState: 'normal' } });
+		await page.bringToFront().catch(() => null);
+		await page.waitForTimeout(400);
+	} catch (error) {
+		/* no window */
+	}
+	const ok = await page.evaluate(() => {
+		const tabs = Array.from(document.querySelectorAll('[role="tab"]')).filter((t) =>
+			/^(For you|Para ti|Following|Siguiendo|Business|Tech)$/i.test(
+				String(t.innerText || '')
+					.replace(/\s+/g, ' ')
+					.trim()
+			)
+		);
+		const following = tabs.find((t) => /^(Following|Siguiendo)$/i.test(String(t.innerText || '').trim()));
+		if (!following) return false;
+		const r = following.getBoundingClientRect();
+		const x = r.left + r.width / 2;
+		const y = r.top + r.height / 2;
+		for (const type of ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click']) {
+			following.dispatchEvent(
+				new PointerEvent(type, {
+					bubbles: true,
+					cancelable: true,
+					clientX: x,
+					clientY: y,
+					pointerId: 1,
+					pointerType: 'mouse',
+				})
+			);
+		}
+		return following.getAttribute('aria-selected') === 'true';
+	});
+	if (ok) return true;
+	await page.waitForTimeout(1200);
+	return page.evaluate(() => {
+		const following = Array.from(document.querySelectorAll('[role="tab"]')).find((t) =>
+			/^(Following|Siguiendo)$/i.test(String(t.innerText || '').trim())
+		);
+		return !!(following && following.getAttribute('aria-selected') === 'true');
+	});
 }
 
 const x = {
@@ -535,114 +633,65 @@ const x = {
 		return '';
 	},
 	async read(page, q) {
-		const tweet = page.locator('article[data-testid="tweet"]');
+		const tweet = page.locator(X_TWEET);
 		const empty = page.getByText(/No results|No result for|Try searching for something else|No posts matching/i);
-		const parseTweets = () =>
-			evaluate(
-				page,
-				`
-      const label = (a, id) => { const el = a.querySelector('[data-testid="' + id + '"]'); return el ? num(el.getAttribute('aria-label')) : 0; };
-      return Array.from(document.querySelectorAll('article[data-testid="tweet"]')).map((a) => {
-        const time = a.querySelector('time');
-        const href = time && time.closest('a') ? time.closest('a').getAttribute('href') : '';
-        const m = href.match(/^\\/([^/]+)\\/status\\/(\\d+)/);
-        if (!m) return null;
-        const text = a.querySelector('[data-testid="tweetText"]');
-        const name = a.querySelector('[data-testid="User-Name"] span');
-        const views = a.querySelector('a[href$="/analytics"]');
-        return { network: 'x', id: m[2], url: 'https://x.com' + href.split('?')[0], author: { handle: m[1], name: name ? name.textContent : m[1] },
-          text: text ? text.innerText : '', lang: text ? text.getAttribute('lang') || '' : '', createdAt: time.getAttribute('datetime'),
-          isReply: /Replying to/.test(a.innerText.slice(0, 300)),
-          metrics: { likes: label(a, 'like') || label(a, 'unlike'), replies: label(a, 'reply'), reposts: label(a, 'retweet') || label(a, 'unretweet'), views: views ? num(views.getAttribute('aria-label')) : 0 } };
-      }).filter(Boolean);`
-			);
 		let found = false;
 		for (const url of xSearchUrls(q)) {
 			await go(page, this, url);
 			const hit = await Promise.race([
-				visible(tweet, 15000).then((ok) => (ok ? 'tweets' : '')),
+				visible(tweet, 12000).then((ok) => (ok ? 'tweets' : '')),
 				empty
 					.first()
-					.waitFor({ state: 'visible', timeout: 15000 })
+					.waitFor({ state: 'visible', timeout: 12000 })
 					.then(() => 'empty')
 					.catch(() => ''),
 			]);
-			if (hit === 'tweets' || (await tweet.count()) > 0) {
+			// Account soft-block: URL and UI search both settle with 0 articles.
+			const n = await page.evaluate(
+				() =>
+					Array.from(document.querySelectorAll('article, [role="article"]')).filter(
+						(el) => !el.parentElement || !el.parentElement.closest('article, [role="article"]')
+					).length
+			);
+			if (hit === 'tweets' || n > 0) {
 				found = true;
 				break;
 			}
 		}
 		if (found) {
 			await scroll(page, 3);
-			return parseTweets();
+			return xParsePosts(page);
 		}
-		// Search soft-block (#5141): Following keyword filter only (discovery-only). Tag softBlock for throttle.
 		const emptyOut = [];
 		emptyOut.softBlock = true;
-		await go(page, this, 'https://x.com/home');
-		if (!(await visible(tweet, 20000))) return emptyOut;
-		// Minimized agent Chromes ignore some tab clicks — restore briefly (#5141).
-		try {
-			const cdp = await page.context().newCDPSession(page);
-			const { windowId } = await cdp.send('Browser.getWindowForTarget');
-			await cdp.send('Browser.setWindowBounds', { windowId, bounds: { windowState: 'normal' } });
-			await page.bringToFront().catch(() => null);
-			await page.waitForTimeout(500);
-		} catch (error) {
-			/* headless / no window: keep going */
-		}
-		// Home timeline tabs in the primary column (not side-nav "Following").
-		const switched = await page.evaluate(() => {
-			const root =
-				document.querySelector('[data-testid="primaryColumn"]') || document.querySelector('main');
-			if (!root) return false;
-			const label = (el) =>
-				String(el.innerText || '')
-					.replace(/\s+/g, ' ')
-					.trim();
-			const tabs = Array.from(root.querySelectorAll('[role="tab"]'));
-			const following = tabs.find((t) => /^(Following|Siguiendo)$/i.test(label(t)));
-			if (!following) return false;
-			following.click();
-			return true;
-		});
-		if (!switched) {
-			const tab = page
-				.locator('[data-testid="primaryColumn"] [role="tab"], main [role="tab"]')
-				.filter({ hasText: /^(Following|Siguiendo)$/i });
-			if (!(await visible(tab, 4000))) return emptyOut;
-			await tab.first().click({ force: true, timeout: 8000 }).catch(() => null);
-			await page.waitForTimeout(1500);
+
+		// F: curated list timeline (#5141) — read-only, discoveryOnly after keyword filter.
+		if (X_LIST_ID) {
+			await go(page, this, 'https://x.com/i/lists/' + X_LIST_ID);
+			if (await visible(tweet, 15000)) {
+				await scroll(page, 4);
+				const listPosts = xHomeFilter(await xParsePosts(page), q, 'list-fallback');
+				if (listPosts.length) {
+					listPosts.softBlock = true;
+					return listPosts;
+				}
+				// No keyword hits: still return discovery posts from the list (capped) for field pulse.
+				const raw = (await xParsePosts(page)).slice(0, 12).map((p) =>
+					Object.assign({}, p, { via: 'list-fallback', discoveryOnly: true })
+				);
+				if (raw.length) {
+					raw.softBlock = true;
+					return raw;
+				}
+			}
 		}
 
-		await page.waitForTimeout(1200 + Math.floor(Math.random() * 1200));
-		const followingSelected = async () =>
-			page.evaluate(() => {
-				const root =
-					document.querySelector('[data-testid="primaryColumn"]') || document.querySelector('main');
-				if (!root) return false;
-				const following = Array.from(root.querySelectorAll('[role="tab"]')).find((t) =>
-					/^(Following|Siguiendo)$/i.test(String(t.innerText || '').replace(/\s+/g, ' ').trim())
-				);
-				return !!(following && following.getAttribute('aria-selected') === 'true');
-			});
-		let ok = await followingSelected();
-		if (!ok) {
-			await page.evaluate(() => {
-				const root =
-					document.querySelector('[data-testid="primaryColumn"]') || document.querySelector('main');
-				const following = Array.from(root.querySelectorAll('[role="tab"]')).find((t) =>
-					/^(Following|Siguiendo)$/i.test(String(t.innerText || '').trim())
-				);
-				if (following)
-					following.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
-			});
-			await page.waitForTimeout(1500);
-			ok = await followingSelected();
-			if (!ok) return emptyOut;
-		}
+		// B: Following tab via PointerEvents (tabs are BUTTON, not under primaryColumn).
+		await go(page, this, 'https://x.com/home');
+		if (!(await visible(tweet, 20000))) return emptyOut;
+		if (!(await xSelectFollowing(page))) return emptyOut;
 		await scroll(page, 4);
-		const kept = xHomeFilter(await parseTweets(), q);
+		const kept = xHomeFilter(await xParsePosts(page), q, 'home-fallback');
 		kept.softBlock = true;
 		return kept;
 	},
@@ -650,7 +699,7 @@ const x = {
 		await go(page, this, task.url);
 		return need(
 			page
-				.locator('article[data-testid="tweet"]')
+				.locator('article, [role="article"]')
 				.filter({ has: page.locator('a[href*="/status/' + task.id + '"] time') }),
 			'The post'
 		);
@@ -682,7 +731,7 @@ const x = {
 		const href = await evaluate(
 			page,
 			`
-      const hrefs = Array.from(document.querySelectorAll('article[data-testid="tweet"] a[href*="/status/"] time')).map((t) => t.closest('a').getAttribute('href'));
+      const hrefs = Array.from(document.querySelectorAll('article, [role="article"] a[href*="/status/"] time')).map((t) => t.closest('a').getAttribute('href'));
       const at = hrefs.findIndex((h) => h.includes('/status/' + arg.id));
       return hrefs.slice(at + 1).find((h) => h.toLowerCase().startsWith('/' + arg.me + '/status/')) || '';`,
 			{ me: this.account, id: task.id }
@@ -692,12 +741,12 @@ const x = {
 	// An owner's newest post on their profile: a repost's permalink is another account's, the pinned one says so above it.
 	async latest(page, task, since) {
 		await go(page, this, task.url);
-		if (!(await visible(page.locator('article[data-testid="tweet"]'), 20000))) return null;
+		if (!(await visible(page.locator('article, [role="article"]'), 20000))) return null;
 		await scroll(page, 1);
 		const list = await evaluate(
 			page,
 			`
-      return Array.from(document.querySelectorAll('article[data-testid="tweet"]')).map((a) => {
+      return Array.from(document.querySelectorAll('article, [role="article"]')).map((a) => {
         const time = a.querySelector('time');
         const href = time && time.closest('a') ? time.closest('a').getAttribute('href') : '';
         const m = href.match(/^\\/([^/]+)\\/status\\/(\\d+)/);
