@@ -161,6 +161,14 @@ export async function route(url, { acceptLanguage = '', findReport = async () =>
 		return { status: 302, location: callUrl || carryAdParams(booking(lang, rest.length ? bare(rest[0]) : ''), url) };
 	}
 
+	// Apex/www home → product review UI (lang from Accept-Language). Pitch pages stay at /<lang>.
+	if (!first && !rest.length && !pathLang) {
+		return {
+			status: 302,
+			location: carryAdParams(landing(lang, { utm_campaign: 'home', utm_medium: 'web' }), url),
+		};
+	}
+
 	// The landing (#1867): /<lang> and /<lang>/<audience>. Without a language in the path, the browser's picks one.
 	if ((!first || AUDIENCES.includes(first)) && !rest.length) {
 		if (!pathLang) return { status: 302, location: ORIGIN + '/' + lang + (first ? '/' + first : '') + url.search };

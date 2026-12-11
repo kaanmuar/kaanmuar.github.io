@@ -39,12 +39,19 @@ test('social replies, channels, calls, the landing and unknown paths each get th
 	assert.equal((await kind('/en/no/such/path')).kind, 'unknown');
 });
 
-test("robots, the sitemap, the favicon and the landing's language redirect are not clicks", async () => {
+test("robots, the sitemap, the favicon and agencies are not clicks; apex home is a home channel click (#5157)", async () => {
 	const { route, clickOf } = await load();
-	for (const path of ['/robots.txt', '/sitemap.xml', '/llms.txt', '/favicon.ico', '/', '/agencies']) {
+	for (const path of ['/robots.txt', '/sitemap.xml', '/llms.txt', '/favicon.ico', '/agencies']) {
 		const url = at(path);
 		assert.equal(clickOf(url, await route(url, { acceptLanguage: 'es' }), { acceptLanguage: 'es' }), null, path);
 	}
+	const home = at('/');
+	assert.deepEqual(clickOf(home, await route(home, { acceptLanguage: 'es' }), { acceptLanguage: 'es' }), {
+		kind: 'channel',
+		campaign: 'home',
+		host: '',
+		lang: 'es',
+	});
 });
 
 test('crawlers, link previews, scripts and HEAD requests are bots; browsers are not; odd countries read XX', async () => {

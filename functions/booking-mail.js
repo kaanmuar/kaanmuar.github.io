@@ -12,7 +12,8 @@ const fusion = require('./url-review-fusion');
 const mailFace = require('./mail-face');
 const { escapeHtml: esc } = require('./owner-mail');
 
-const SITE = 'https://carlosandmunoz.com';
+const SITE = 'https://qalabreview.com';
+const CV_SITE = 'https://carlosandmunoz.com';
 const TZ = 'America/Bogota';
 const REPLY_TO = 'qa@carlosandmunoz.com';
 const LANGS = ['en', 'es', 'pt', 'de', 'fr', 'it'];
@@ -96,7 +97,7 @@ const COPY = {
 		move: "Need to move it? Reply to this email or to Google's invite and we will find another time.",
 		dup: 'Google Calendar also sends its own invite for this call. Accepting either one is enough.',
 		privacy: 'Privacy',
-		why: 'You get this because you booked a call at carlosandmunoz.com.',
+		why: 'You get this because you booked a call at qalabreview.com.',
 	},
 	es: {
 		confirmSubject: 'Agendada: {label}, {when}',
@@ -147,7 +148,7 @@ const COPY = {
 		move: '¿Necesitas moverla? Responde a este correo o a la invitación de Google y buscamos otro horario.',
 		dup: 'Google Calendar también envía su propia invitación de esta llamada. Basta con aceptar una.',
 		privacy: 'Privacidad',
-		why: 'Recibes esto porque agendaste una llamada en carlosandmunoz.com.',
+		why: 'Recibes esto porque agendaste una llamada en qalabreview.com.',
 	},
 	pt: {
 		confirmSubject: 'Agendada: {label}, {when}',
@@ -198,7 +199,7 @@ const COPY = {
 		move: 'Precisa mudar? Responda a este e-mail ou ao convite do Google e achamos outro horário.',
 		dup: 'O Google Agenda também envia um convite próprio desta conversa. Aceitar um dos dois basta.',
 		privacy: 'Privacidade',
-		why: 'Você recebe isto porque agendou uma conversa em carlosandmunoz.com.',
+		why: 'Você recebe isto porque agendou uma conversa em qalabreview.com.',
 	},
 	de: {
 		confirmSubject: 'Gebucht: {label}, {when}',
@@ -249,7 +250,7 @@ const COPY = {
 		move: 'Termin verschieben? Antworten Sie auf diese E-Mail oder die Google-Einladung, wir finden einen neuen Termin.',
 		dup: 'Google Kalender sendet für dieses Gespräch auch eine eigene Einladung. Eine der beiden anzunehmen genügt.',
 		privacy: 'Datenschutz',
-		why: 'Sie erhalten dies, weil Sie auf carlosandmunoz.com ein Gespräch gebucht haben.',
+		why: 'Sie erhalten dies, weil Sie auf qalabreview.com ein Gespräch gebucht haben.',
 	},
 	fr: {
 		confirmSubject: 'Réservé : {label}, {when}',
@@ -300,7 +301,7 @@ const COPY = {
 		move: "Besoin de le déplacer ? Répondez à cet e-mail ou à l'invitation Google et nous trouverons un autre créneau.",
 		dup: "Google Agenda envoie aussi sa propre invitation pour cet appel. Accepter l'une des deux suffit.",
 		privacy: 'Confidentialité',
-		why: 'Vous recevez ceci parce que vous avez réservé un appel sur carlosandmunoz.com.',
+		why: 'Vous recevez ceci parce que vous avez réservé un appel sur qalabreview.com.',
 	},
 	it: {
 		confirmSubject: 'Prenotata: {label}, {when}',
@@ -348,7 +349,7 @@ const COPY = {
 		move: "Devi spostarla? Rispondi a questa email o all'invito di Google e troviamo un altro orario.",
 		dup: 'Google Calendar invia anche un suo invito per questa chiamata. Basta accettarne uno.',
 		privacy: 'Privacy',
-		why: 'Ricevi questo perché hai prenotato una chiamata su carlosandmunoz.com.',
+		why: 'Ricevi questo perché hai prenotato una chiamata su qalabreview.com.',
 	},
 };
 
@@ -513,7 +514,7 @@ function eventExtras(b, id) {
 		colorId: look.colorId,
 		guestsCanSeeOtherGuests: false,
 		source: {
-			title: 'carlosandmunoz.com',
+			title: 'qalabreview.com',
 			url: booking().bookUrl(b.type, lang, { from: 'event', source: 'calendar' }),
 		},
 	};

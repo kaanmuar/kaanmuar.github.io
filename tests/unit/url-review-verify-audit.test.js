@@ -48,7 +48,14 @@ test('a DNS verification row names the TXT records and a token fingerprint, neve
 
 test('meta and operator rows carry their own evidence summary', () => {
 	const meta = audit.auditRecord(
-		{ event: 'verified', method: 'meta', source: 'review', host: 'shop.example.com', email: 'ana@example.com', token: TOKEN },
+		{
+			event: 'verified',
+			method: 'meta',
+			source: 'review',
+			host: 'shop.example.com',
+			email: 'ana@example.com',
+			token: TOKEN,
+		},
 		NOW
 	);
 	assert.deepEqual(meta.evidence, {
@@ -58,7 +65,14 @@ test('meta and operator rows carry their own evidence summary', () => {
 		tokenFp: audit.tokenFingerprint(TOKEN),
 	});
 	const desk = audit.auditRecord(
-		{ event: 'revoked', method: 'operator', source: 'desk', host: 'shop.example.com', email: 'ana@example.com', by: 'Op@Example.org' },
+		{
+			event: 'revoked',
+			method: 'operator',
+			source: 'desk',
+			host: 'shop.example.com',
+			email: 'ana@example.com',
+			by: 'Op@Example.org',
+		},
 		NOW
 	);
 	assert.equal(desk.event, 'revoked');
@@ -96,7 +110,13 @@ test('appendAudit adds with an auto id and never throws', async () => {
 			};
 		},
 	};
-	const input = { event: 'verified', method: 'meta', source: 'account', host: 'shop.example.com', email: 'ana@example.com' };
+	const input = {
+		event: 'verified',
+		method: 'meta',
+		source: 'account',
+		host: 'shop.example.com',
+		email: 'ana@example.com',
+	};
 	const out = await audit.appendAudit(db, input, NOW);
 	assert.equal(out.id, 'auto-1');
 	assert.equal(added.length, 1);
@@ -148,6 +168,6 @@ test('functions/index.js appends audit rows where proofs are saved or withdrawn,
 	const calls = index.match(/verifyAudit\.appendAudit\(/g) || [];
 	assert.equal(calls.length, 4, 'site proof save, desk operator proof, desk revoke, owner probe (#4779)');
 	assert.match(index, /rememberSiteProof\(signedIn\.email, host, found\.how, 'account'\)/);
-	assert.match(index, /rememberSiteProof\([^)]*"review"\)/);
+	assert.match(index, /rememberSiteProof\([^)]*'review'\)/);
 	assert.doesNotMatch(index, /collection\(verifyAudit\.COLLECTION\)\.(doc|set|update|delete)/);
 });

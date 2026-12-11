@@ -30,7 +30,7 @@ const DAY = 24 * HOUR;
 const LANGS = ['en', 'es', 'pt', 'de', 'fr', 'it'];
 const TONES = ['nice', 'neutral', 'hostile', 'spam'];
 const RUNGS = ['none', 'soft', 'link'];
-const REVIEW_URL = 'https://carlosandmunoz.com/qa-review.html';
+const REVIEW_URL = 'https://qalabreview.com/qa-review.html';
 // Where the Mac's browser can send a DM; a Threads DM goes through the same person's Instagram inbox.
 const DM_NETS = ['x', 'linkedin', 'facebook', 'instagram', 'threads', 'tiktok', 'telegram', 'reddit'];
 const DM_VIA = { threads: 'instagram' };
@@ -140,7 +140,7 @@ function ladderFor(comment, person, conf, now) {
 function used(allowed, said, reply) {
 	const cap = Math.max(0, RUNGS.indexOf(allowed));
 	const claim = RUNGS.includes(said) ? RUNGS.indexOf(said) : 0;
-	const linked = /carlosandmunoz\.com/i.test(String(reply || '')) ? 2 : 0;
+	const linked = /(?:carlosandmunoz|qalabreview)\.com/i.test(String(reply || '')) ? 2 : 0;
 	return RUNGS[Math.min(cap, Math.max(claim, linked))];
 }
 

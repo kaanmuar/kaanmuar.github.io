@@ -91,7 +91,8 @@ test('qa-review-vs.html carries the static English comparison, JSON-LD, analytic
 	assert.ok(vsHtml.includes('application/ld+json'));
 	assert.ok(vsHtml.includes('js/site-analytics.js'));
 	const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
-	assert.ok(sitemap.includes('https://carlosandmunoz.com/qa-review-vs.html'));
+	// Product discovery moved to qalabreview Worker sitemap (#5159); CV Pages sitemap no longer lists vs.
+	assert.ok(!sitemap.includes('qa-review-vs.html'));
 	assert.ok(!sitemap.includes('qa-review-social'), 'social hubs belong only in sitemap-social.xml (#2053)');
 	const live = fs.readFileSync(path.join(root, 'live.html'), 'utf8');
 	assert.ok(live.includes('<link rel="canonical" href="https://carlosandmunoz.com/qa-review.html">'));

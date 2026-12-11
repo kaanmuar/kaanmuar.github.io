@@ -18,7 +18,7 @@ const HOUR = 3600000;
 const DAY = 24 * HOUR;
 const ago = (h) => new Date(NOW - h * HOUR).toISOString();
 const TOKEN = 't'.repeat(48);
-const PASS = (n) => 'https://carlosandmunoz.com/qa-review.html?trial=TRY-AAAAA' + n;
+const PASS = (n) => 'https://qalabreview.com/qa-review.html?trial=TRY-AAAAA' + n;
 const TRY = /^TRY-[A-Z0-9]{6}$/;
 
 // Gemini: the chain read answers each comment with rows[author handle] (or a friendly default); the DM prompt gets a DM with the pass link.
@@ -177,14 +177,14 @@ test("the chain prompt carries each person's rung, site and activity, and only t
 	assert.match(prompt, /Invite ladder/);
 	assert.match(prompt, /"tone": "nice"/);
 
-	const reply = 'Run it on ana.dev: https://carlosandmunoz.com/qa-review.html and also https://spam.example.com';
+	const reply = 'Run it on ana.dev: https://qalabreview.com/qa-review.html and also https://spam.example.com';
 	const ai = E.parseAi(
 		JSON.stringify(items.map((x) => ({ id: x.key, lang: 'en', tone: 'nice', invited: 'link', worth: 0.9, reply }))),
 		items
 	);
-	assert.match(ai.x_1.reply, /carlosandmunoz\.com\/qa-review\.html/);
+	assert.match(ai.x_1.reply, /qalabreview\.com\/qa-review\.html/);
 	assert.ok(!/spam\.example/.test(ai.x_1.reply), 'other links still go');
-	assert.ok(!/carlosandmunoz/.test(ai.x_2.reply), 'below the link rung our link goes too');
+	assert.ok(!/(?:carlosandmunoz|qalabreview)/.test(ai.x_2.reply), 'below the link rung our link goes too');
 	assert.equal(ai.x_1.tone, 'nice');
 	assert.equal(ai.x_1.invited, 'link');
 });

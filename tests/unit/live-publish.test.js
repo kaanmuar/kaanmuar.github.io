@@ -298,7 +298,7 @@ test('the evergreen call to action and ticker speak every language without a cod
 	studio.LANGS.filter((l) => l !== 'en').forEach((lang) => {
 		assert.ok(i18n.ui[lang].evergreen, lang);
 		studio.EPISODES.forEach((ep) =>
-			assert.match(i18n.clips[ep.id + '-' + lang].say_cta_evergreen, /carlosandmunoz\.com\/qa-review/)
+			assert.match(i18n.clips[ep.id + '-' + lang].say_cta_evergreen, /qalabreview\.com\/qa-review/)
 		);
 	});
 });

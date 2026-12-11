@@ -2240,7 +2240,7 @@ test.describe('admin statistics (Jarvis)', () => {
 		await expect(outreach).toContainText('Worker not live');
 		await expect(outreach).toContainText('upb.edu.co');
 		await expect(outreach).toContainText('qalabreview.com/qr');
-		await expect(outreach.locator('.jv-briefing')).toContainText('short links are not live');
+		await expect(outreach.locator('.jv-briefing')).toContainText('qalabreview.com is not fully live');
 
 		await tabs.filter({ hasText: 'Traffic' }).click();
 		await expect(page.locator('[data-view="traffic"]')).toContainText('Zone > Analytics > Read');

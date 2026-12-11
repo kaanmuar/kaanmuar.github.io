@@ -409,7 +409,7 @@ function messageFor(kind, lang, vars, turn) {
 		subject: fill(row[2], vars),
 		title: fill(row[0], vars),
 		body,
-		text: body + '\n\nQA-lab URL Review\nhttps://carlosandmunoz.com/qa-review.html',
+		text: body + '\n\nQA-lab URL Review\nhttps://qalabreview.com/qa-review.html',
 	};
 }
 
