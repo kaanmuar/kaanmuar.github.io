@@ -4961,6 +4961,7 @@ function searchOutbound() {
 			captureBundle.outboundFetch(liveFetch, {
 				core: { assertPublic, normalizeUrl },
 				timeoutMs: 6000,
+				direct: true,
 			}) || liveFetch;
 	}
 	return searchOutboundFetch;

@@ -433,10 +433,12 @@ function outboundFetch(fetchFn, options) {
 	const assertPublicFn = opts.assertPublic || core.assertPublic;
 	const normalizeUrlFn = opts.normalizeUrl || core.normalizeUrl;
 	const timeoutMs = opts.timeoutMs || 30000;
+	// JSON API GETs (Brave Search, etc.) must not go through page capture (#5114 / #5118).
+	const direct = !!opts.direct;
 	return async function guardedFetch(url, init) {
 		const method = String((init && init.method) || 'GET').toUpperCase();
 		const isGetLike = method === 'GET' || method === 'HEAD';
-		if (isGetLike && !(init && init.body)) {
+		if (!direct && isGetLike && !(init && init.body)) {
 			const hit = await fetchCaptureUrl(url, {
 				fetch: baseFetch,
 				timeoutMs,
