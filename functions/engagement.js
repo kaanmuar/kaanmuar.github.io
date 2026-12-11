@@ -871,6 +871,62 @@ const lang2 = (v) =>
 		.slice(0, 2);
 const has = (hay, list) => list.find((w) => w && hay.includes(w)) || '';
 
+// Telegram soft-pull (#5133): join the conversation helpfully and invite people toward @qalab_live / the free review
+// when it fits — never as a group blast. Chats sort as pull (tool/QA discussion), listen (jobs/class: like and
+// answer only when they ask for a tool), or avoid (backlink/spam markets: leave alone).
+// Bounded gaps only — unbounded `.*` between tokens trips recheck ReDoS (#5133 / appsec-redos).
+const TG_AVOID =
+	/\b(backlinks?|guest[\s_-]*posts?|link[\s_-]*build(?:ing)?|linkqueen|seolinker|indexingfamily|paid[\s_-]*guest|seo[\s_-]*guest[\s_-]*post|usa[\s_-]*paid[\s_-]*guest)\b/i;
+const TG_AVOID_CASINO = /\bcasino\b[\s\S]{0,40}\bseo\b/i;
+const TG_LISTEN =
+	/\b(jobs?|hiring|placement|recruit|vacanc|students?|university|college|campus|bootcamp|class\b|estudiantes?|estudantes?)\b/i;
+const TG_PULL =
+	/\b(playwright|cypress|selenium|testing|test\s*automation|qa\b|quality\s*assurance|accessibility|a11y|web\s*security|performance|lighthouse|web\s*dev|webdev|seo\b|geo\b|analytics|privacy|vibe\s*coding)\b/i;
+const TG_PULL_TOPICS = new Set([
+	'Testing',
+	'Accessibility',
+	'Security',
+	'Performance',
+	'SEO',
+	'GEO',
+	'Analytics',
+	'Privacy',
+	'Trends',
+]);
+const TG_OWN = 'qalab_live';
+
+/** The Telegram chat @username on a field post (from its t.me URL, else the author handle). */
+function telegramChatId(post) {
+	const m = String((post && post.url) || '').match(/t\.me\/([A-Za-z][A-Za-z0-9_]{3,31})(?:\/|$)/i);
+	if (m) return m[1].toLowerCase();
+	return String(((post && post.author) || {}).handle || '')
+		.replace(/^@/, '')
+		.toLowerCase();
+}
+
+/**
+ * How far soft-pull may go in this Telegram chat: "pull" | "listen" | "avoid", or "" when not Telegram / our channel.
+ * Unknown field chats default to listen (cautious).
+ */
+function telegramPull(post) {
+	if (!post || post.network !== 'telegram') return '';
+	const chat = telegramChatId(post);
+	if (!chat || chat === TG_OWN) return '';
+	const spaced = chat.replace(/_/g, ' ');
+	const blob = [chat, spaced, (post.author || {}).name || '', post.topic || ''].concat(post.topics || []).join(' ');
+	if (TG_AVOID.test(blob) || TG_AVOID_CASINO.test(blob) || /backlink|guestpost|linkbuild|seolink|indexing/i.test(chat))
+		return 'avoid';
+	if (TG_LISTEN.test(blob) || /(?:^|_)jobs?(?:_|$)|students?/i.test(chat)) return 'listen';
+	if (TG_PULL.test(blob) || TG_PULL_TOPICS.has(post.topic)) return 'pull';
+	return 'listen';
+}
+
+/** Reply score floor for a post: pull chats get a slightly lower bar so helpful Telegram threads are preferred (#5133). */
+function replyNeed(post, conf) {
+	const base = conf.thresholds.reply;
+	return telegramPull(post) === 'pull' ? Math.max(1.2, base - 0.5) : base;
+}
+
 /** Why a post is left alone whatever it scores, or "". */
 function guard(post, conf, now) {
 	// Field-sweep posts (tenders, CVEs, advisories) are for the scouts to read; no automatic reply goes to them (#3940).
@@ -888,25 +944,33 @@ function guard(post, conf, now) {
 	if (Trends.drama(post)) return 'drama';
 	if ((String(post.text || '').match(/(^|\s)#[\p{L}\p{N}_]+/gu) || []).length > HASHTAG_SPAM) return 'spam';
 	if (ageHours(post, now) > conf.maxAgeHours) return 'old';
+	// Backlink / guest-post markets on Telegram: never engage (#5133).
+	if (telegramPull(post) === 'avoid') return 'tg_spam';
 	return '';
 }
 
 /** The Gemini prompt for a batch of posts: what each is about, its tone, and a reply when one adds something. */
 function aiPrompt(items) {
-	const list = items.map((p) => ({
-		id: p.key,
-		network: (NETWORKS[p.network] || {}).name || p.network,
-		lang: lang2(p.lang) || '?',
-		author: clip((p.author || {}).name || (p.author || {}).handle, 60),
-		title: clip(p.title, 160),
-		text: clip(p.text, 900),
-		likes: num((p.metrics || {}).likes),
-		replies: num((p.metrics || {}).replies),
-		reposts: num((p.metrics || {}).reposts),
-		topic: p.topic,
-		viral: (p.trend || 0) >= Trends.VIRAL_TREND,
-		maxReply: ((NETWORKS[p.network] || {}).limit || 300) - (Trends.TAG_NETWORKS.includes(p.network) ? 30 : 0),
-	}));
+	const list = items.map((p) => {
+		const pull = telegramPull(p);
+		return {
+			id: p.key,
+			network: (NETWORKS[p.network] || {}).name || p.network,
+			lang: lang2(p.lang) || '?',
+			author: clip((p.author || {}).name || (p.author || {}).handle, 60),
+			title: clip(p.title, 160),
+			text: clip(p.text, 900),
+			likes: num((p.metrics || {}).likes),
+			replies: num((p.metrics || {}).replies),
+			reposts: num((p.metrics || {}).reposts),
+			topic: p.topic,
+			viral: (p.trend || 0) >= Trends.VIRAL_TREND,
+			maxReply: ((NETWORKS[p.network] || {}).limit || 300) - (Trends.TAG_NETWORKS.includes(p.network) ? 30 : 0),
+			// Telegram soft-pull mode for this chat (#5133); omitted on other networks.
+			...(pull ? { pull } : {}),
+		};
+	});
+	const anyTg = list.some((p) => p.pull);
 	return [
 		'You help Carlos & Munoz (carlosandmunoz.com), a small consultancy for QA and test automation, SEO and GEO, web accessibility, web performance, analytics and web security, take part in conversations on social networks.',
 		'For each post below, return one JSON object in a JSON array, same order, with exactly these keys:',
@@ -921,6 +985,7 @@ function aiPrompt(items) {
 			SCOPE +
 			' ' +
 			SOFT +
+			(anyTg ? ' ' + TG_SOFT : '') +
 			' ' +
 			REGISTER,
 		NEVER,
@@ -936,6 +1001,9 @@ const SCOPE =
 	'Posts may be next to our field (AI search and chatbots, outages, breaches, dev life, launches) or viral (viral: true). There, reply only when you can add an angle that connects for real to testing, SEO or GEO, accessibility, speed, analytics, security or privacy; otherwise reply "". Never reply to a viral post just to be seen.';
 const SOFT =
 	"You may close with one light, curious half-sentence that we built a free URL review that checks a site's security, SEO and GEO, analytics, accessibility and speed, but only when it flows from what they said, never twice in one thread, never as a pitch, and without a link unless asksForTool is true. When it would feel forced, leave it out.";
+// Telegram field soft-pull (#5133): value first; @qalab_live only on pull chats when it flows.
+const TG_SOFT =
+	'Telegram pull field: when pull is "pull", you may soft-close by naming @qalab_live (our Live Reports channel of free site reviews) or the free URL review — one light half-sentence, no link unless asksForTool is true, never a pitch. When pull is "listen", reply only with pure value about their point (nothing about us, @qalab_live or the review) unless asksForTool is true; then one natural tool answer is OK. When pull is "avoid", reply "".';
 const REGISTER =
 	'Address people as tú in Spanish, você in Portuguese, tu in Italian, Sie in German and vous in French; elsewhere use the register usual between strangers online.';
 const NEVER =
@@ -1075,12 +1143,15 @@ function decide(post, ai, conf, used, now, followed, replied, trends) {
 		}
 	};
 	const s = post.score || 0;
+	const pull = telegramPull(post);
 	const handle = String((post.author || {}).handle || '').toLowerCase();
 	plan('like', s >= conf.thresholds.like);
 	plan('repost', s >= conf.thresholds.repost && !post.isReply && (!a || a.sentiment !== 'negative'));
 	plan('follow', s >= conf.thresholds.follow && handle && !(followed && followed.has(post.network + ':' + handle)));
 	const lang = (a && a.lang) || lang2(post.lang);
-	if (a && a.reply && a.worth >= conf.worth && s >= conf.thresholds.reply && lang) {
+	// Job/class Telegram chats: like freely; reply only when they asked for a tool (#5133).
+	const mayReply = pull !== 'listen' || (a && a.asksForTool === true);
+	if (a && a.reply && a.worth >= conf.worth && s >= replyNeed(post, conf) && lang && mayReply) {
 		if (replied && replied.has(threadKey(post)))
 			actions.reply = { status: 'replied', error: 'We already replied in this conversation.' };
 		else {
@@ -1098,6 +1169,7 @@ function decide(post, ai, conf, used, now, followed, replied, trends) {
 					english ? { english } : {},
 					tagged ? { tag } : {},
 					safe ? { trendSafe: true } : {},
+					pull ? { pull } : {},
 					{ expiresAt: new Date(now + REPLY_TTL).toISOString() }
 				)
 			);
@@ -1198,8 +1270,14 @@ const askAgain = (doc, conf) => doc.worth === null || doc.worth === undefined ||
 function forAi(posts, conf, now) {
 	if (conf.paused) return [];
 	return posts
-		.filter((p) => (NETWORKS[p.network] || {}).acts && p.score >= conf.thresholds.reply && !guard(p, conf, now))
-		.sort((a, b) => b.score - a.score)
+		.filter((p) => (NETWORKS[p.network] || {}).acts && p.score >= replyNeed(p, conf) && !guard(p, conf, now))
+		.sort((a, b) => {
+			// Prefer Telegram pull chats over listen/other when scores are close (#5133).
+			const pa = telegramPull(a) === 'pull' ? 1 : 0;
+			const pb = telegramPull(b) === 'pull' ? 1 : 0;
+			if (pb !== pa) return pb - pa;
+			return b.score - a.score;
+		})
 		.slice(0, conf.perRun);
 }
 
@@ -1885,6 +1963,9 @@ module.exports = {
 	relevance,
 	trend,
 	score,
+	telegramChatId,
+	telegramPull,
+	replyNeed,
 	guard,
 	aiPrompt,
 	chainPrompt,

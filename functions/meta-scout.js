@@ -103,6 +103,7 @@ async function passStatus(deps, run) {
 	);
 
 	const tg = (run && run.telegramInvites) || {};
+	const soft = (run && run.telegramSoftPull) || {};
 	const tgCred = await db
 		.collection('engagement_private')
 		.doc('telegram')
@@ -110,7 +111,9 @@ async function passStatus(deps, run) {
 		.then((s) => (s.exists ? s.data() : null))
 		.catch(() => null);
 	const telegramChip = chip(
-		!!(tgCred && tgCred.groupInviteLink) || num(tg.queued) + num(tg.candidates) > 0,
+		!!(tgCred && tgCred.groupInviteLink) ||
+			num(tg.queued) + num(tg.candidates) > 0 ||
+			num(soft.pullWaiting) + num(soft.pullPosted) > 0,
 		[
 			tgCred && tgCred.groupInviteLink
 				? 'invite link ready'
@@ -120,6 +123,9 @@ async function passStatus(deps, run) {
 			num(tg.candidates) ? tg.candidates + ' candidates' : '',
 			num(tg.queued) ? tg.queued + ' queued' : '',
 			num(tg.skipped) ? tg.skipped + ' skipped' : '',
+			num(soft.pullWaiting) ? soft.pullWaiting + ' soft-pull waiting' : '',
+			num(soft.pullPosted) ? soft.pullPosted + ' soft-pull posted' : '',
+			num(soft.spamSkipped) ? soft.spamSkipped + ' spam skipped' : '',
 			tg.error ? 'error: ' + String(tg.error).slice(0, 80) : '',
 		]
 			.filter(Boolean)
@@ -152,6 +158,7 @@ async function run(deps) {
 	const fs = (scoutRun && scoutRun.fieldSweep) || {};
 	let learn = null;
 	try {
+		const soft = (scoutRun && scoutRun.telegramSoftPull) || {};
 		const reflection = await Learn.learnDb(
 			deps.db,
 			'engagement',
@@ -164,6 +171,14 @@ async function run(deps) {
 				paused: scoutRun && scoutRun.paused,
 				live: !!(conf && conf.live),
 				needs,
+				telegramSoftPull: {
+					pullWaiting: soft.pullWaiting || 0,
+					pullPosted: soft.pullPosted || 0,
+					listenPosted: soft.listenPosted || 0,
+					spamSkipped: soft.spamSkipped || 0,
+					field: soft.field || 0,
+					qalab: soft.qalab || 0,
+				},
 			},
 			deps.now
 		);

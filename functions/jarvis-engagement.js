@@ -358,6 +358,7 @@ async function takeIn(deps, conf, posts, read, errors) {
 			await deps.push(E.replyPush(d)).catch(() => null);
 			pushed += 1;
 		}
+	const soft = require('./telegram-monitor').tallySoftPull(decided);
 	return {
 		candidates: candidates.length,
 		fresh: fresh.length,
@@ -368,6 +369,15 @@ async function takeIn(deps, conf, posts, read, errors) {
 		engaged: decided.filter((d) => d.verdict === 'engage').length,
 		drafted: waiting.length,
 		pushed,
+		// Soft-pull snapshot for this scout pass (#5133); meta-scout chip + Jarvis monitor advance.
+		telegramSoftPull: {
+			pullWaiting: soft.pull.waiting,
+			pullPosted: soft.pull.posted,
+			listenPosted: soft.listen.posted,
+			spamSkipped: soft.avoid.skipped,
+			field: soft.field,
+			qalab: soft.pull.qalab,
+		},
 	};
 }
 
@@ -1186,6 +1196,14 @@ async function scout(deps) {
 			queued: telegramInvites.queued || 0,
 			skipped: telegramInvites.skipped || 0,
 			error: telegramInvites.error || '',
+		},
+		telegramSoftPull: took.telegramSoftPull || {
+			pullWaiting: 0,
+			pullPosted: 0,
+			listenPosted: 0,
+			spamSkipped: 0,
+			field: 0,
+			qalab: 0,
 		},
 		reruns: {
 			changed: reruns.changed,
@@ -2072,6 +2090,7 @@ async function source(ctx) {
 			invites: {},
 			botAsk: {},
 			botAdd: {},
+			softPull: { pull: TgMon.emptyPullBucket(), listen: TgMon.emptyPullBucket(), avoid: { skipped: 0 }, field: 0 },
 			flags: [{ id: 'monitor-error', level: 'bad', text: String(error.message || error).slice(0, 120) }],
 			needs: ['Telegram monitor failed: ' + String(error.message || error).slice(0, 140)],
 			advance: 0,
