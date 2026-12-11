@@ -1,0 +1,64 @@
+{
+	"scout": "trending",
+	"runs": 1,
+	"at": "2026-12-11T09:21:40.859Z",
+	"private": true,
+	"lessons": [
+		"30 trending-tag drafts queued (review-only, no auto-post).",
+		"5 distinct tags this run."
+	],
+	"knowledge": [
+		{
+			"key": "trending:last",
+			"text": "30 drafts / 5 tags",
+			"at": "2026-12-11T09:21:40.859Z"
+		}
+	],
+	"exceptions": [
+		{
+			"id": "no-autopost",
+			"reason": "Trending drafts never set trendSafe or approved; #3814 stays review-only until wired."
+		}
+	],
+	"odds": [
+		{
+			"id": "trend-fit",
+			"p": 0.7,
+			"claim": "30 drafts may fit after Jarvis review"
+		}
+	],
+	"openQuestions": [
+		{
+			"at": "2026-12-11T09:21:40.859Z",
+			"scout": "trending",
+			"id": "trending:wire-ui",
+			"text": "Wire scout-drafts.json into Jarvis Engagement (#3814), keep the review-only file, or drop the trending scout?",
+			"why": "trending drafts still orphaned from UI",
+			"options": [
+				{
+					"id": "wire-ui",
+					"label": "Wire #3814"
+				},
+				{
+					"id": "keep-file",
+					"label": "Keep file-only"
+				},
+				{
+					"id": "drop",
+					"label": "Drop scout"
+				},
+				{
+					"id": "later",
+					"label": "Ask later"
+				}
+			],
+			"private": true
+		}
+	],
+	"asked": [],
+	"askedAt": "2026-12-11T09:21:40.859Z",
+	"lastStats": {
+		"drafts": 30,
+		"tags": 5
+	}
+}
