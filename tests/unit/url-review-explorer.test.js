@@ -36,7 +36,7 @@ test('URL Review landing mounts the #3429 hero', () => {
 test('hero scene module exports situational controls', () => {
 	// Assert from source text: url-review-unit does not npm-install three, so scene.js cannot be imported here.
 	const src = fs.readFileSync(path.join(ROOT, 'js/url-review-hero/scene.js'), 'utf8');
-	assert.match(src, /export const LOOP_SEC = 10/);
+	assert.match(src, /export const LOOP_SEC = 12/);
 	assert.match(
 		src,
 		/export const LAYER_KEYS = \[\s*['"]card['"],\s*['"]shield['"],\s*['"]orbit['"],\s*['"]report['"],?\s*\]/
