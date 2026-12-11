@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-11T11:07:49.149Z",
+ "updatedAt": "2026-12-11T12:29:18.026Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -1045,6 +1045,9 @@
    },
    "telegram": {
     "views": 1
+   },
+   "x": {
+    "impressions": 2
    }
   },
   "auto-2026-10-27/07-u-bbva-com-co": {
@@ -1314,7 +1317,7 @@
     "views": 1
    },
    "x": {
-    "impressions": 44
+    "impressions": 51
    }
   },
   "auto-2026-11-04/01-u-selia-co": {
@@ -2442,7 +2445,7 @@
   },
   "auto-2026-11-20/34-u-atmhtml5games-com": {
    "x": {
-    "impressions": 3
+    "impressions": 5
    },
    "telegram": {
     "views": 1
@@ -2453,17 +2456,23 @@
     "views": 1
    },
    "x": {
-    "impressions": 2
+    "impressions": 4
    }
   },
   "auto-2026-11-20/40-u-aucorsa-es": {
    "telegram": {
     "views": 1
+   },
+   "x": {
+    "impressions": 14
    }
   },
   "auto-2026-11-20/45-u-autoairejimenez-com": {
    "telegram": {
     "views": 1
+   },
+   "x": {
+    "impressions": 2
    }
   },
   "auto-2026-11-21/01-u-kfintech-com": {
@@ -2812,7 +2821,7 @@
     "views": 1
    },
    "x": {
-    "impressions": 1
+    "impressions": 3
    }
   },
   "auto-2026-12-03/01-u-uns-edu-ar": {
@@ -2898,6 +2907,9 @@
    "linkedin": {
     "impressions": 1,
     "comments": 1
+   },
+   "x": {
+    "impressions": 1
    }
   },
   "auto-2026-12-03/08-u-esppra-co-sz": {
@@ -2936,7 +2948,7 @@
     "views": 1
    },
    "x": {
-    "impressions": 5
+    "impressions": 6
    }
   },
   "auto-2026-12-03/12-u-estelarmiraflores-com": {
@@ -3029,7 +3041,7 @@
     "comments": 1
    },
    "x": {
-    "impressions": 9
+    "impressions": 10
    }
   },
   "auto-2026-12-05/02-u-freshconfort-com": {
@@ -3118,7 +3130,7 @@
     "views": 1
    },
    "x": {
-    "impressions": 5
+    "impressions": 7
    }
   },
   "auto-2026-12-05/11-u-friomaxsrl-com": {
@@ -3128,6 +3140,9 @@
    "linkedin": {
     "impressions": 1,
     "comments": 1
+   },
+   "x": {
+    "impressions": 4
    }
   },
   "auto-2026-12-05/12-u-friopanama-com": {
@@ -3189,7 +3204,7 @@
     "views": 1
    },
    "x": {
-    "impressions": 6
+    "impressions": 7
    }
   },
   "auto-2026-12-06/06-u-ginklai-lt": {
@@ -3227,6 +3242,9 @@
   "auto-2026-12-06/09-u-gitana-lt": {
    "telegram": {
     "views": 1
+   },
+   "x": {
+    "impressions": 10
    }
   },
   "auto-2026-12-06/10-u-givamblog-com": {
@@ -3236,6 +3254,9 @@
    "linkedin": {
     "impressions": 2,
     "comments": 1
+   },
+   "x": {
+    "impressions": 1
    }
   },
   "auto-2026-12-06/12-u-glajumedia-com": {
@@ -3320,7 +3341,7 @@
     "views": 1
    },
    "x": {
-    "impressions": 15
+    "impressions": 16
    }
   },
   "auto-2026-12-07/04-u-guerrastribales-es": {
@@ -3370,12 +3391,22 @@
   },
   "auto-2026-12-07/07-u-hachette-com-au": {
    "x": {
-    "impressions": 3
+    "impressions": 4
+   }
+  },
+  "auto-2026-12-07/07-u-hauptstadt-elektriker-de": {
+   "x": {
+    "impressions": 1
    }
   },
   "auto-2026-12-07/08-u-haciendoviajes-com-ar": {
    "x": {
     "impressions": 7
+   }
+  },
+  "auto-2026-12-07/08-u-hauptstadtklima-de": {
+   "x": {
+    "impressions": 5
    }
   },
   "auto-2026-12-07/11-u-halfords-com": {
@@ -3421,11 +3452,14 @@
    "linkedin": {
     "impressions": 1,
     "comments": 1
+   },
+   "x": {
+    "impressions": 2
    }
   },
   "auto-2026-12-08/02-u-huawei-com": {
    "x": {
-    "impressions": 9
+    "impressions": 12
    },
    "linkedin": {
     "impressions": 1,
@@ -3473,15 +3507,28 @@
     "impressions": 3
    }
   },
+  "auto-2026-12-08/05-u-hurtigruten-com": {
+   "x": {
+    "impressions": 1
+   }
+  },
   "auto-2026-12-08/06-u-hoteldosmundos-com-ar": {
    "x": {
     "impressions": 2
+   }
+  },
+  "auto-2026-12-08/07-u-hotelmarbella-com-ar": {
+   "x": {
+    "impressions": 1
    }
   },
   "auto-2026-12-08/08-u-hotelmiramarperu-com": {
    "linkedin": {
     "impressions": 1,
     "comments": 1
+   },
+   "x": {
+    "impressions": 1
    }
   },
   "auto-2026-12-08/09-u-hotelpanamericano-com-pe": {
@@ -3507,6 +3554,9 @@
    "linkedin": {
     "impressions": 1,
     "comments": 1
+   },
+   "x": {
+    "impressions": 6
    }
   },
   "auto-2026-12-09/01-u-importwagen-ad": {
@@ -3517,11 +3567,14 @@
    },
    "telegram": {
     "views": 1
+   },
+   "x": {
+    "impressions": 7
    }
   },
   "auto-2026-12-09/02-u-imactions-agency": {
    "x": {
-    "impressions": 2
+    "impressions": 4
    }
   },
   "auto-2026-12-09/02-u-impulseelectricalenterprise-com": {
@@ -3531,12 +3584,15 @@
   },
   "auto-2026-12-09/03-u-immosuchmaschine-at": {
    "x": {
-    "impressions": 1
+    "impressions": 2
    }
   },
   "auto-2026-12-09/03-u-in4s-net": {
    "telegram": {
     "views": 1
+   },
+   "x": {
+    "impressions": 4
    }
   },
   "auto-2026-12-09/04-u-impacto-com-pe": {
@@ -3547,6 +3603,19 @@
   "auto-2026-12-09/04-u-inadeh-edu-pa": {
    "telegram": {
     "views": 1
+   },
+   "x": {
+    "impressions": 1
+   }
+  },
+  "auto-2026-12-09/05-u-impactodental-pe": {
+   "x": {
+    "impressions": 7
+   }
+  },
+  "auto-2026-12-09/06-u-impactpool-org": {
+   "x": {
+    "impressions": 4
    }
   },
   "auto-2026-12-09/09-u-importacionesclimatec-com": {
@@ -3557,12 +3626,33 @@
   "auto-2026-12-09/09-u-inexchange-com": {
    "telegram": {
     "views": 1
+   },
+   "x": {
+    "impressions": 1
+   }
+  },
+  "auto-2026-12-10/02-u-isselectricidad-com": {
+   "x": {
+    "impressions": 1
    }
   },
   "auto-2026-12-10/03-u-istorela-cl": {
    "linkedin": {
     "impressions": 5,
     "comments": 1
+   },
+   "x": {
+    "impressions": 2
+   }
+  },
+  "auto-2026-12-10/04-u-istyle-om": {
+   "x": {
+    "impressions": 24
+   }
+  },
+  "auto-2026-12-10/08-u-iteso-mx": {
+   "x": {
+    "impressions": 11
    }
   },
   "battle-vs-2026-11/01-vs-seo-scorecard": {
@@ -3610,6 +3700,10 @@
    },
    "linkedin": {
     "impressions": 2,
+    "comments": 1
+   },
+   "x": {
+    "impressions": 4,
     "comments": 1
    }
   },
@@ -5588,6 +5682,9 @@
    },
    "linkedin": {
     "impressions": 3
+   },
+   "x": {
+    "impressions": 6
    }
   },
   "runs-100/31-lonelyplanet": {
@@ -6551,7 +6648,7 @@
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2026-12-11T11:07:49.149Z",
+   "at": "2026-12-11T12:29:18.026Z",
    "history": [
     {
      "date": "2026-11-05",
