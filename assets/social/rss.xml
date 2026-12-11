@@ -389,25 +389,6 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/07-u-kawarji-com.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
-      <title>Ship Friday. Know Monday what broke.</title>
-      <link>https://carlosandmunoz.com/social/blow-push-free-first-2026-12/03-free-03-founder.html</link>
-      <guid isPermaLink="false">blow-push-free-first-2026-12/03-free-03-founder</guid>
-      <pubDate>Fri, 11 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Best practice</category>
-      <category>Free</category>
-      <description>Founders guess which deploy hurt SEO, speed or forms. Drop the live URL once — free first full report — security, a11y, GEO and analytics on the pages buyers hit. Take the chance.
-
-Do this next:  For once: the full report opens free to view, download, export and share — take the chance. Try it out.
-
-https://carlosandmunoz.com/qa-review.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=blow-push-free-first-2026-12&amp;utm_content=free-03-founder&amp;utm_term=full_report
-
-A first look, not a judgment.
-
-#SEO #DevOps #Cloudflare #QA #GEO #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/blow-push-free-first-2026-12/feed/03-free-03-founder.jpg" length="252357" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/blow-push-free-first-2026-12/feed/03-free-03-founder.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
       <title>Search Console drops before rankings follow.</title>
       <link>https://carlosandmunoz.com/social/problem-seeds-2026-12/09-seed-12-gsc-drops.html</link>
       <guid isPermaLink="false">problem-seeds-2026-12/09-seed-12-gsc-drops</guid>
@@ -960,6 +941,21 @@ https://www.cve.org/CVERecord?id=CVE-2026-142748</description>
 Via CISA KEV, by F5, 2026-12-09.
 
 https://www.cve.org/CVERecord?id=CVE-2026-144435</description>
+      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>CVE-2026-147577: FortiAnalyzer and FortiManager — Fortinet FortiAnalyzer and FortiManager Improper Authentication Vulnerability</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-147577-fortianalyzer-and-fortimanager-fortinet-fort.html</link>
+      <guid isPermaLink="false">pick/cve-2026-147577-fortianalyzer-and-fortimanager-fortinet-fort</guid>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>Fortinet FortiAnalyzer and FortiManager contain an improper authentication vulnerability that allows an unauthenticated attacker to execute administrative commands on the affected device via crafted HTTP or HTTPS requests.
+
+Via CISA KEV, by Fortinet, 2026-12-10.
+
+https://www.cve.org/CVERecord?id=CVE-2026-147577</description>
       <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
     </item>
