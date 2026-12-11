@@ -180,7 +180,14 @@ test("the landing answers in the path's language, else redirects by the browser'
 	assert.match(home.body, /<html lang="es">/);
 	assert.match(home.body, /<link rel="canonical" href="https:\/\/qalabreview\.com\/es">/);
 	assert.match(home.body, /hreflang="x-default" href="https:\/\/qalabreview\.com\/"/);
-	assert.equal((await route(at('/'), { acceptLanguage: 'de-DE,de;q=0.9' })).location, 'https://qalabreview.com/de');
+	assert.equal(
+		(await route(at('/'), { acceptLanguage: 'de-DE,de;q=0.9' })).location,
+		'https://qalabreview.com/qa-review-de.html?utm_source=qalabreview&utm_campaign=home&utm_medium=web'
+	);
+	assert.equal(
+		(await route(at('/'), { acceptLanguage: 'en' })).location,
+		'https://qalabreview.com/qa-review.html?utm_source=qalabreview&utm_campaign=home&utm_medium=web'
+	);
 	assert.equal(
 		(await route(at('/startups?utm_source=x'), { acceptLanguage: 'ja' })).location,
 		'https://qalabreview.com/en/startups?utm_source=x'
