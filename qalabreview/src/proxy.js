@@ -14,9 +14,14 @@ export function isProductPath(pathname) {
 function rewriteProductHtml(html, requestUrl) {
 	const origin = requestUrl.origin;
 	const site = SITE.replace(/\/$/, '');
-	return String(html)
-		.replaceAll(site + '/qa-review', origin + '/qa-review')
-		.replaceAll(site + '/book.html', origin + '/book.html');
+	return (
+		String(html)
+			.replaceAll(site + '/qa-review', origin + '/qa-review')
+			.replaceAll(site + '/book.html', origin + '/book.html')
+			// Discovery files are served by this Worker (#5159).
+			.replaceAll(site + '/sitemap.xml', origin + '/sitemap.xml')
+			.replaceAll(site + '/llms.txt', origin + '/llms.txt')
+	);
 }
 
 export async function proxyProduct(request, url) {
