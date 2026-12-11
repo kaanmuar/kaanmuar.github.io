@@ -673,6 +673,30 @@ async function autoRun({ db, now, settings, ops }) {
 			);
 		}
 	}
+	// Scout health never_run (#5090): start the mapped cloud job or GitHub workflow once per scout.
+	if (ops.bootstrapScouts && (ops.runJob || ops.dispatchScout)) {
+		let started = 0;
+		for (const row of await ops.bootstrapScouts()) {
+			if (started >= 2) break;
+			const target = 'scout-bootstrap:' + row.scout;
+			if (handled.has(target)) continue;
+			handled.add(target);
+			const run =
+				row.type === 'cloud'
+					? () => ops.runJob(row.job)
+					: () => ops.dispatchScout(row.job, row.repo);
+			const jobKey = row.job;
+			const logged = await onceOrLater(
+				'refresh-stale',
+				target,
+				'Scout health: ' + (row.label || row.scout) + ' never ran; starting ' + jobKey + '.',
+				risky('refresh-stale', jobKey),
+				{ job: jobKey },
+				run
+			);
+			if (logged) started += 1;
+		}
+	}
 	if (ops.failedCi && ops.rerunRun) {
 		const failed = await ops.failedCi();
 		const head =

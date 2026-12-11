@@ -379,6 +379,13 @@ const JOBS = [
 		what: 'Weekly tool scout (#3857): re-check every repo in .cursor/rules/tool-arsenal.mdc (gone, archived, license drift) and search GitHub per corner (B geo/agency, C secops, D design/social, A cyber) for new permissive repos; a draft PR with the report, nothing added to the arsenal or board without Carlos',
 	},
 	{
+		job: 'repo-clone-scout.yml',
+		host: 'github',
+		cron: '17 14 * * 1',
+		gap: 8 * 24,
+		what: 'Weekly repo-clone scout (#4903 / #4988): Blindar fork and mimic radar; draft report and optional issues; learns on repo-clones',
+	},
+	{
 		job: 'promoter-scout.yml',
 		host: 'github',
 		cron: '41 16 * * 4',
