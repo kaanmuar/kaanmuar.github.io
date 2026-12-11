@@ -14,9 +14,12 @@ test('qa-review-explorer.html wires the hero module and import map', () => {
 	assert.match(html, /id="explorer-stage"/);
 });
 
-test('URL Review landing links to the 3D explorer', () => {
+test('URL Review landing keeps the 3D explorer off the product chrome (#5171)', () => {
 	const html = fs.readFileSync(path.join(ROOT, 'qa-review.html'), 'utf8');
-	assert.match(html, /href="qa-review-explorer\.html"/);
+	assert.doesNotMatch(html, /id="stage-explorer"/);
+	assert.doesNotMatch(html, /id="stage-cybermap"/);
+	assert.doesNotMatch(html, /href="qa-review-explorer\.html"/);
+	assert.ok(fs.existsSync(path.join(ROOT, 'qa-review-explorer.html')), 'explorer page still ships');
 });
 
 test('URL Review landing mounts the #3429 hero', () => {

@@ -15,7 +15,7 @@ const ROOT = path.join(__dirname, "..");
 const HTML_FILE = path.join(ROOT, "qa-review-vs.html");
 const JS_FILE = path.join(ROOT, "js/qa-review-vs.js");
 const START = '<div id="vs" translate="no" class="notranslate">';
-const END = '</div>\n    <p class="vs-note">';
+const END = '</div>\n</main>';
 
 function rendered(jsSource) {
   const vsNode = { innerHTML: "", querySelectorAll: () => [], querySelector: () => null };

@@ -25,6 +25,11 @@ const CHANGES = [
 				t: 'Home on qalabreview.com',
 				d: 'QA-lab URL Review now lives at its own product site. Old review links on the personal site send you there, so the tool reads as a product—not a page on a CV.',
 			},
+			{
+				face: 'preview',
+				t: 'Product chrome, not a suite menu',
+				d: 'The review header keeps Your reviews, Social, and the tour. Suite, CV, and lab shortcuts, plus the 3D explorer and cyber map hero links, are out of the way. The comparison page now ends with legal, accessibility, and copyright.',
+			},
 		],
 	},
 	{
