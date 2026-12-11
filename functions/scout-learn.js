@@ -40,6 +40,17 @@ const ASK_EVERY_MS = {
 	'url-run': 2 * DAY,
 	'repo-clones': 7 * DAY,
 };
+
+/** Private data branches Jarvis github-work pulls into Firestore when FIREBASE_SA is missing (#5090 / #4714). */
+const LEARN_BRANCHES = {
+	tool: { branch: 'tool-scout-data', file: 'tool.json' },
+	hound: { branch: 'hound-scouts-data', file: 'hound.json' },
+	promoter: { branch: 'promoter-scout-data', file: 'promoter.json' },
+	'field-sweep': { branch: 'field-sweep-data', file: 'field-sweep.json' },
+	trending: { branch: 'trending-scout-data', file: 'trending.json' },
+	'buffer-media': { branch: 'buffer-media-data', file: 'buffer-media.json' },
+	'repo-clones': { branch: 'repo-clone-scout-data', file: 'repo-clones.json' },
+};
 const MAX = { lessons: 12, knowledge: 40, odds: 8, exceptions: 12, questions: 5, asked: 30 };
 
 const text = (v, n) =>
@@ -1223,6 +1234,7 @@ async function answer(db, { id, status, note, option }, by, nowMs) {
 module.exports = {
 	SCOUTS,
 	ASK_EVERY_MS,
+	LEARN_BRANCHES,
 	OPTIONS,
 	DIR: DEFAULT_DIR,
 	emptyState,

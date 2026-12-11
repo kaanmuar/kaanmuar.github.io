@@ -48,7 +48,7 @@ jobs:
             printf '%s' "$FIREBASE_SERVICE_ACCOUNT" >"$RUNNER_TEMP/firebase-sa.json"
             echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/firebase-sa.json" >>"$GITHUB_ENV"
           else
-            echo "::warning::FIREBASE_SERVICE_ACCOUNT missing; buffer-media learn will not sync to Jarvis."
+            echo "::warning::FIREBASE_SERVICE_ACCOUNT missing; buffer-media learn lands via buffer-media-data → Jarvis github-work (#5090)."
           fi
       - name: Scan Buffer media
         id: scout
@@ -62,6 +62,9 @@ jobs:
           if [ "${DRY_RUN:-false}" = "true" ]; then flags+=(--dry-run); fi
           if [ "${LEDGER_ONLY:-false}" = "true" ]; then flags+=(--ledger-only); fi
           node scripts/buffer-media-scout.js "${flags[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Save scout learn memory
+        if: success()
+        run: bash scripts/scout-learn-push.sh buffer-media buffer-media-data "Buffer media learn (#5090)"
       - name: Remedia stranded document batches
         if: ${{ steps.scout.outputs.needs_remedia == 'true' && inputs.dry_run != true }}
         env:

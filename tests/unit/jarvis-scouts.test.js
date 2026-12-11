@@ -1,8 +1,11 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
 const scouts = require('../../functions/jarvis-scouts');
 const Learn = require('../../functions/scout-learn');
 const { fakeDb } = require('./fake-firestore');
+const ROOT = path.join(__dirname, '../..');
 
 test('scouts (#4242): meta, tools peer, actions metadata', async () => {
 	const db = fakeDb({
@@ -108,6 +111,82 @@ test('tool scout health uses PR date when at is missing (#5090)', async () => {
 	const tool = out.health.rows.find((r) => r.scout === 'tool');
 	assert.equal(tool.status, 'ok');
 	assert.equal(tool.at, '2026-12-03');
+});
+
+test('tool scout health uses learn.at when no draft PR (#5090)', async () => {
+	const out = await scouts.source({
+		now: Date.parse('2026-12-11T12:00:00Z'),
+		peer: async (name) =>
+			name === 'github-work'
+				? { ok: true, scout: { run: null, learn: { at: '2026-12-11T08:00:00.000Z', runs: 1 } } }
+				: null,
+	});
+	const tool = out.health.rows.find((r) => r.scout === 'tool');
+	assert.equal(tool.status, 'ok');
+	assert.equal(tool.at, '2026-12-11T08:00:00.000Z');
+});
+
+test('scout health seeds from live site artifacts when learn is empty (#5090)', async () => {
+	const db = fakeDb({});
+	const now = Date.parse('2026-12-11T12:00:00Z');
+	const fetchImpl = async (url) => {
+		if (String(url).includes('proposals.json')) {
+			return {
+				ok: true,
+				json: async () => ({
+					built: '2026-12-10T18:06:07.727Z',
+					sources: { moz: 1 },
+					proposals: [{ id: 'p1' }],
+				}),
+			};
+		}
+		if (String(url).includes('buffer-media.json')) {
+			return {
+				ok: true,
+				json: async () => ({ at: '2026-12-11T05:14:54.448Z', total: 1, needsRemedia: false }),
+			};
+		}
+		if (String(url).includes('scout-drafts.json')) {
+			return {
+				ok: true,
+				json: async () => [{ id: 'scout-a', createdAt: '2026-12-10T17:07:22.042Z', status: 'draft', draft: 'hi' }],
+			};
+		}
+		return { ok: false };
+	};
+	const out = await scouts.source({ db, now, fetch: fetchImpl });
+	const by = Object.fromEntries(out.health.rows.map((r) => [r.scout, r]));
+	assert.equal(by['field-sweep'].status, 'ok');
+	assert.equal(by['field-sweep'].at, '2026-12-10T18:06:07.727Z');
+	assert.equal(by['buffer-media'].status, 'ok');
+	assert.equal(by['buffer-media'].at, '2026-12-11T05:14:54.448Z');
+	assert.equal(by.trending.status, 'ok');
+	assert.equal(by.trending.at, '2026-12-10T17:07:22.042Z');
+	assert.ok(db.docs['jarvis_settings/scout-learn-field-sweep'].runs >= 1);
+	assert.ok(db.docs['jarvis_settings/scout-learn-buffer-media'].runs >= 1);
+	assert.ok(db.docs['jarvis_settings/scout-learn-trending'].runs >= 1);
+});
+
+test('LEARN_BRANCHES covers the scouts that ship without FIREBASE_SA (#5090)', () => {
+	for (const id of ['tool', 'field-sweep', 'trending', 'buffer-media', 'repo-clones', 'hound', 'promoter']) {
+		assert.ok(Learn.LEARN_BRANCHES[id], 'missing learn branch for ' + id);
+		assert.match(Learn.LEARN_BRANCHES[id].branch, /data$/);
+		assert.match(Learn.LEARN_BRANCHES[id].file, /\.json$/);
+	}
+});
+
+test('CI workflows push learn onto data branches when FIREBASE_SA is missing (#5090)', () => {
+	assert.ok(fs.existsSync(path.join(ROOT, 'scripts/scout-learn-push.sh')));
+	const rows = [
+		['field-sweep.yml', 'field-sweep', 'field-sweep-data'],
+		['scout-trending-drafts.yml', 'trending', 'trending-scout-data'],
+		['buffer-media-scout.yml', 'buffer-media', 'buffer-media-data'],
+		['repo-clone-scout.yml', 'repo-clones', 'repo-clone-scout-data'],
+	];
+	for (const [file, scout, branch] of rows) {
+		const yml = fs.readFileSync(path.join(ROOT, '.github/workflows', file), 'utf8');
+		assert.match(yml, new RegExp('scout-learn-push\\.sh ' + scout + ' ' + branch));
+	}
 });
 
 test('bootstrapJobs lists only never_run scouts with a mapped job (#5090)', () => {

@@ -9,7 +9,7 @@ concurrency:
   group: repo-clone-scout
   cancel-in-progress: true
 permissions:
-  contents: read
+  contents: write
   issues: write
 jobs:
   scout:
@@ -28,7 +28,7 @@ jobs:
             printf '%s' "$FIREBASE_SERVICE_ACCOUNT" >"$RUNNER_TEMP/firebase-sa.json"
             echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/firebase-sa.json" >>"$GITHUB_ENV"
           else
-            echo "::warning::FIREBASE_SERVICE_ACCOUNT missing; repo-clones learn will not sync to Jarvis (#4988)."
+            echo "::warning::FIREBASE_SERVICE_ACCOUNT missing; repo-clones learn lands via repo-clone-scout-data → Jarvis github-work (#5090 / #4988)."
           fi
       - name: Run clone scout
         env:
@@ -38,6 +38,9 @@ jobs:
           mkdir -p scripts/repo-clone-scout/reports
           node scripts/repo-clone-scout.js --date "$DATE" --alert
           echo "::notice::Blindar clone scout finished for $DATE. --alert opens issues on canary/high fingerprint hits (#4957). Learn channel: repo-clones (#4988)."
+      - name: Save scout learn memory
+        if: success()
+        run: bash scripts/scout-learn-push.sh repo-clones repo-clone-scout-data "Repo clones learn (#5090)"
       - name: Upload report
         if: always()
         uses: actions/upload-artifact@v4
