@@ -1,0 +1,157 @@
+{
+	"scout": "hound",
+	"runs": 14,
+	"at": "2026-12-12T09:31:55.918Z",
+	"private": true,
+	"lessons": [
+		"1 inverse-funnel lead queued from 198 raw hits across 11 hounds.",
+		"1 problem-first reply draft waiting on the human gate.",
+		"10 LinkedIn boolean hunts ready for the Mac agent.",
+		"Hottest intent heat this run: 50.",
+		"0 inverse-funnel leads queued from 188 raw hits across 11 hounds.",
+		"10 LinkedIn boolean hunts ready for the Mac agent.",
+		"0 inverse-funnel leads queued from 180 raw hits across 11 hounds.",
+		"10 LinkedIn boolean hunts ready for the Mac agent.",
+		"2 inverse-funnel leads queued from 192 raw hits across 11 hounds.",
+		"2 problem-first reply drafts waiting on the human gate.",
+		"10 LinkedIn boolean hunts ready for the Mac agent.",
+		"Hottest intent heat this run: 49."
+	],
+	"knowledge": [
+		{
+			"key": "hound:last",
+			"text": "1 queued / 198 hits / topHeat 50 / LI 10",
+			"at": "2026-12-12T09:31:55.918Z"
+		}
+	],
+	"exceptions": [
+		{
+			"id": "human-gate-hound",
+			"reason": "Hound scouts never auto-post, email, or LinkedIn-connect; Carlos approves from the report / hound-queue.json."
+		},
+		{
+			"id": "human-gate-hound",
+			"reason": "Hound scouts never auto-post, email, or LinkedIn-connect; Carlos approves from the report / hound-queue.json."
+		},
+		{
+			"id": "human-gate-hound",
+			"reason": "Hound scouts never auto-post, email, or LinkedIn-connect; Carlos approves from the report / hound-queue.json."
+		},
+		{
+			"id": "human-gate-hound",
+			"reason": "Hound scouts never auto-post, email, or LinkedIn-connect; Carlos approves from the report / hound-queue.json."
+		},
+		{
+			"id": "human-gate-hound",
+			"reason": "Hound scouts never auto-post, email, or LinkedIn-connect; Carlos approves from the report / hound-queue.json."
+		},
+		{
+			"id": "human-gate-hound",
+			"reason": "Hound scouts never auto-post, email, or LinkedIn-connect; Carlos approves from the report / hound-queue.json."
+		},
+		{
+			"id": "human-gate-hound",
+			"reason": "Hound scouts never auto-post, email, or LinkedIn-connect; Carlos approves from the report / hound-queue.json."
+		},
+		{
+			"id": "human-gate-hound",
+			"reason": "Hound scouts never auto-post, email, or LinkedIn-connect; Carlos approves from the report / hound-queue.json."
+		},
+		{
+			"id": "human-gate-hound",
+			"reason": "Hound scouts never auto-post, email, or LinkedIn-connect; Carlos approves from the report / hound-queue.json."
+		},
+		{
+			"id": "human-gate-hound",
+			"reason": "Hound scouts never auto-post, email, or LinkedIn-connect; Carlos approves from the report / hound-queue.json."
+		},
+		{
+			"id": "human-gate-hound",
+			"reason": "Hound scouts never auto-post, email, or LinkedIn-connect; Carlos approves from the report / hound-queue.json."
+		},
+		{
+			"id": "human-gate-hound",
+			"reason": "Hound scouts never auto-post, email, or LinkedIn-connect; Carlos approves from the report / hound-queue.json."
+		}
+	],
+	"odds": [
+		{
+			"id": "hound-convert",
+			"p": 0.355,
+			"claim": "1 queued leads may convert after reply/connect/seed review"
+		}
+	],
+	"openQuestions": [
+		{
+			"at": "2026-12-06T00:03:19.665Z",
+			"scout": "hound",
+			"id": "hound:linkedin",
+			"text": "Run the 10 LinkedIn boolean searches on the Mac agent this week?",
+			"why": "LinkedIn intent queue",
+			"options": [
+				{
+					"id": "reply",
+					"label": "Approve reply"
+				},
+				{
+					"id": "connect",
+					"label": "Queue LinkedIn"
+				},
+				{
+					"id": "seed",
+					"label": "Publish seed"
+				},
+				{
+					"id": "skip",
+					"label": "Skip"
+				},
+				{
+					"id": "later",
+					"label": "Ask later"
+				}
+			],
+			"private": true
+		},
+		{
+			"at": "2026-12-09T11:16:38.973Z",
+			"scout": "hound",
+			"id": "hound:act",
+			"text": "Act on any of the 1 hound leads (approve reply, queue LinkedIn, publish a problem seed), or skip this batch?",
+			"why": "inverse-funnel human gate",
+			"options": [
+				{
+					"id": "reply",
+					"label": "Approve reply"
+				},
+				{
+					"id": "connect",
+					"label": "Queue LinkedIn"
+				},
+				{
+					"id": "seed",
+					"label": "Publish seed"
+				},
+				{
+					"id": "skip",
+					"label": "Skip"
+				},
+				{
+					"id": "later",
+					"label": "Ask later"
+				}
+			],
+			"private": true
+		}
+	],
+	"asked": [],
+	"askedAt": "2026-12-09T11:16:38.973Z",
+	"lastStats": {
+		"hits": 198,
+		"queued": 1,
+		"drafts": 1,
+		"hounds": 11,
+		"linkedin": 10,
+		"notes": 1,
+		"topHeat": 50
+	}
+}
