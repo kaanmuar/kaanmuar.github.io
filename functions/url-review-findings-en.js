@@ -266,6 +266,15 @@ const EN = {
 	'local-hours.evidence': 'The LocalBusiness hours on the site and the Business Profile disagree on {days}.',
 	'local-hours.fix':
 		'Correct whichever is out of date. Maps shows its hours at the top of every search for the business, so people trust those.',
+	'local-geo-conflict.title': 'AI assistants may hedge when Maps and the site disagree',
+	'local-geo-conflict.evidence':
+		'This review found {list} out of step with the matched Google Business Profile. Answer engines blend Maps with the website; conflicting local facts invite vague or cautious wording about {host}.',
+	'local-geo-conflict.phone': 'phone numbers',
+	'local-geo-conflict.address': 'street address',
+	'local-geo-conflict.name': 'business name',
+	'local-geo-conflict.hours': 'opening hours on {days}',
+	'local-geo-conflict.fix':
+		'Align the site’s LocalBusiness data and the Business Profile to one story. The SEO findings name which fields differ.',
 	'day.0': 'Sunday',
 	'day.1': 'Monday',
 	'day.2': 'Tuesday',
