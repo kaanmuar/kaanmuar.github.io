@@ -1,5 +1,5 @@
 ---
-description: Arsenal of outside tools and repos we evaluated (Nov 2026): verdict, status, where each lives and how to run it. Read before adding a tool, skill, dependency, voice or design generator, scanner, or outside repo to our work, or when a prompt names one of them.
+description: Arsenal of outside tools and repos we evaluated (Nov–Dec 2026): video (Wave 8), web design (Wave 9 + specialized design skills), mobile iOS/Android (Wave 10 + platform skills), plus earlier waves. Verdict, status, where each lives and how to run it. Read before adding a tool, skill, dependency, voice or design generator, scanner, or outside repo to our work, or when a prompt names one of them.
 alwaysApply: false
 ---
 # Tool arsenal
@@ -98,7 +98,7 @@ Tickets filed in priority order (`B -> C -> D -> A`); use only inside each ticke
 | Tool / Source | License | Ticket | Whole vs. Part & Fit |
 |---|---|---|---|
 | `kane50613/takumi` (TW), `paper-design/shaders`, `naughtyduk/liquidGL` (UK), `pmndrs/postprocessing` (DE), `juliangarnier/anime` (FR) | Apache-2.0 / MIT / Zlib | #3826 | **Libs / Renderers:** Rust Satori-compatible renderer + `liquid-glass`, self-hosted WebGL glass/shaders (`script-src 'self'`), `three@0.187` postprocessing and lightweight SVG motion. |
-| `dmnsgn/canvas-record` (FR) + `Vanilagy/mediabunny` (AT), `midrender/revideo` (DE) | MIT / MPL-2.0 / MIT | #3826, #3714 | **Pattern (canvas→file):** clean-room `scripts/tips-studio/canvas-record.js` — `canvas.captureStream` + `MediaRecorder`, prefer `video/mp4` then WebM; no `canvas-record` / `mediabunny` packages pinned (heavy WASM/WebCodecs mux). Pure helpers unit-tested (`tests/unit/canvas-record.test.js`). **Shipped:** mime pick / options normalize / browser recorder factory for Tips Studio & review-video paths. **Left:** WebCodecs + mediabunny-style MP4 mux when MediaRecorder has no MP4; `midrender/revideo` programmatic timelines (Remotion alternative); wire into a live Tips Studio / explainer capture CLI. |
+| `dmnsgn/canvas-record` (FR) + `Vanilagy/mediabunny` (AT), `midrender/revideo` (DE) | MIT / MPL-2.0 / MIT | #3826, #3714 | **Pattern (canvas→file):** clean-room `scripts/tips-studio/canvas-record.js` — `canvas.captureStream` + `MediaRecorder`, prefer `video/mp4` then WebM; no `canvas-record` / `mediabunny` packages pinned (heavy WASM/WebCodecs mux). Pure helpers unit-tested (`tests/unit/canvas-record.test.js`). **Shipped:** mime pick / options normalize / browser recorder factory for Tips Studio & review-video paths. **Left:** WebCodecs + mediabunny-style MP4 mux when MediaRecorder has no MP4; `midrender/revideo` programmatic timelines (Remotion alternative; also compare `heygen-com/hyperframes` in #5143); wire into a live Tips Studio / explainer capture CLI. |
 | `contentauth/c2pa-js`, `contentauth/c2patool`, `facebookresearch/audioseal`, `adobe/trustmark` | MIT / Apache-2.0 | #3824 | **Whole pkgs:** C2PA `trainedAlgorithmicMedia` manifests + resilient speech/image watermarks surviving re-encoding. |
 | `SYSTRAN/faster-whisper` (FR), `m-bain/whisperX` (UK), `slhck/ffmpeg-normalize` (DE) | MIT / BSD-2-Clause / MIT | #3714, #4807 | **Whole CLIs:** forced word-level 6-lang subtitle alignment + two-pass EBU R128 normalization. **Shipped (whisperX-align):** clean-room `scripts/whisperx-align.js` — prefers external **faster-whisper** with default model `large-v3-turbo`, `compute_type int8`, Silero `--vad_filter true` (#4807); whisperX optional (`--cli whisperx`) for karaoke/wav2vec2 only (do not pull per-lang align models unless needed); pure helpers merge word timings into VTT/SRT (6-lang: en/es/pt/de/fr/it); unit tests + fixtures. **Shipped (hf-cache):** `scripts/hf-cache.js` scan/prune for `HF_HUB_CACHE` / `~/.cache/huggingface/hub` (dry-run; `--yes` to delete; default keep: turbo whisper + Kokoro + Silero). **Shipped (ffmpeg-normalize):** clean-room `scripts/ffmpeg-normalize.js` two-pass loudnorm wrapper (local ffmpeg CLI if present; not vendored; CI optional — unit tests mock `child_process`). **Left:** tips-studio render-path wire. |
 | `sazabi/cve.now`, `cisagov/kev-data`, `projectdiscovery/vulnx`, `macieklamberski/feedsmith` (PL), `newsnext/newsnow` (CN) | Apache-2.0 / CC0-1.0 / MIT | #3839 | **Feeds / Libs:** add zero-key CVE/GHSA/OSV/EUVD/KEV/EPSS cyber stream + strict RSS/Atom parser to `scripts/field-sweep.js`. `cve.now`'s MCP tools were deprecated on 2026-11-11 (the feed endpoints still answer): checked 2026-11-19 (#3940): `https://cve.now/feed` answers 200 (RSS, Atom, JSON) but it merges GHSA/NVD/OSV data of mixed licences, so it is NOT added; the sweep reads `cisagov/kev-data` (CC0-1.0, via the CISA feed) and the GitHub Advisories API (CC BY 4.0, credit carried to hub card and post text) directly. `projectdiscovery/vulnx` (MIT) has no zero-key public feed host (`vulnx.projectdiscovery.io` is NXDOMAIN), so it is not added. |
@@ -148,7 +148,7 @@ Verdicts from the four corner reviews. An **end-user app** (a desktop, mobile or
 | `opencoredev/social-sdk` | MIT | #3872 | **Part:** direct X, Bluesky and YouTube adapters for the social studio. Not its optional Postiz backend, which is AGPL. |
 | `gokayfem/shader-skills` | MIT | #3872 | **Pattern:** agent skill and shader checks for design work. Do not vendor its 541-file gallery. |
 | `c2pa-org/specifications`, `c2pa-org/conformance-public` | CC-BY-4.0 | #3872 | **Pattern:** attributed references for C2PA manifest fields (#3824) and trust-list checks. Not shippable code. |
-| `nexu-io/html-video`, `dmtrKovalenko/fframes`, `0xS4N4TG/kinetograph` | Apache-2.0 / MIT / Apache-2.0 | #3872 | **Watch:** programmatic video. html-video ships only its Hyperframes engine today; the fframes speed claim is unverified; kinetograph is beta, so pin it before any render path. |
+| `nexu-io/html-video`, `dmtrKovalenko/fframes`, `0xS4N4TG/kinetograph` | Apache-2.0 / MIT / Apache-2.0 | #3872 | **Watch:** programmatic video. Prefer upstream `heygen-com/hyperframes` for HTML→MP4 (#5143); html-video was an early Hyperframes shell. fframes speed claim unverified; kinetograph is beta — pin before any render path. |
 | `MarshalX/atproto` | MIT | #3872 | **Watch:** Python ATProto SDK, pre-1.0. The JS SDK is already queued (#3841). |
 | `deckerst/aves` | BSD-3-Clause | #3872 | **Skip, end-user app (Carlos's responsibility):** Android gallery and metadata app; no hook into our studios. |
 | `rootscripts/riff` | MIT | #3872 | **Skip, end-user app (Carlos's responsibility):** desktop music player that pulls streams from streaming services. Personal use only; streaming terms are the user's risk. |
@@ -185,6 +185,223 @@ Verdicts from the review of the three candidates in scout PR #3907. The end-user
 | `Capta1nRaj/goshipit` | Apache-2.0 | #3909 | **Pattern:** a ticked pre-deploy checklist for Jarvis chats only. Its checks are run by an agent, not a deterministic gate, so it never replaces the #3833 gates (zizmor, gitleaks, osv-scanner). Do not install it as a global skill. |
 | `rbartoli/obsidian-tela-theme` | MIT | #3909 | **Skip, end-user app (Carlos's responsibility):** a CSS-only Obsidian theme for Carlos's own vault. Never embedded in product or customer code. |
 
+### Wave 8 (video/clip creation AIs, templates, MCPs/CLIs/APIs, `#5143`, Dec 11 2026)
+Wide web scout (repos + MCP servers + CLIs + hosted APIs + directories) for agent-friendly video/clip tools: templates, motion, 2D/3D, reactions, multi-character storytellers, edit bays. Stars are not evidence. Fit `social-clips.mdc` / tips-studio for **product** paths (permissive only). GPU, paid generation, and **personal-use / non-commercial / company-license** stacks are listed in **8h** for Carlos at his own risk — never embed in paid/customer code or CI. Skills/MCP still need the #3835 gate before install. Catalogs: [24fps.dev/video-tools](https://24fps.dev/video-tools), [mcp.film](https://mcp.film/) (`curl -s https://mcp.film/api/registry.json`), [backblaze-labs/awesome-video-generation](https://github.com/backblaze-labs/awesome-video-generation) (CC0).
+
+#### Wave 8a — Programmatic render / templates / motion
+| Tool / Source | License | Ticket | Whole vs. Part & Fit |
+|---|---|---|---|
+| `heygen-com/hyperframes` | Apache-2.0 | #5143, #3714, #3826 | **Watch → pilot first:** HTML/CSS/JS → deterministic MP4 (CLI + agent skills + registry blocks). Best Remotion alternative for tips/explainers. Extreme star velocity — prove a 30–55s tips-studio clip before adopting. |
+| `ferdousmikdad/clipframe` | MIT | #5143 | **Watch:** JSON-scene renderer (20 blocks, WebCodecs + CLI). Brand-new / 1★ — smoke-render before pin. |
+| `ANVEAI/motion-pack` | MIT (+ CC0 media) | #5143 | **Pattern / parts:** 1k+ deterministic parts + skills for HyperFrames/GSAP/three/Blender. Catalog only; do not bulk-vendor. |
+| `breslavsky/hyper-motion` | MIT | #5143 | **Watch (beta):** HyperFrames scene library (titles, kinetic type, charts). Pair with HyperFrames only. |
+| `motion-canvas/motion-canvas` | MIT | #5143, #3826 | **Watch:** TS canvas → video. Pilot only if HyperFrames/canvas-record cannot cover the motion need. |
+| `ManimCommunity/manim` / `3b1b/manim` | MIT / MIT | #5143 | **Watch:** Python explainer animation. Prefer Community packaging; CPU-slow for GHA. |
+| `academa-labs/manimgx` | MIT (LICENSE file) | #5143 | **Watch:** Manim API on Rust/GPU; agent `llms.txt`. Read THIRD_PARTY before pin. |
+| `abhiemj/manim-mcp-server` | MIT | #5143 | **Watch:** MCP wrapper that runs Manim scenes and returns video. Stale-ish (May 2025 push) — prefer ManimGX/CLI if piloting explainers. |
+| `oxygenframe/oxframe-sdk` | Apache-2.0 | #5143 | **Watch (early):** Rust Motion-Canvas-like scenes (`async fn`); `oxframe check` storyboard+report. API still moving. |
+| `Zulko/moviepy` | MIT | #5143 | **Pattern:** Python cut/join/composite when clearer than raw ffmpeg. |
+| `midrender/revideo` | MIT | #3826, #3714, #5143 | **Already queued:** programmatic timelines; compare with HyperFrames before one HTML/JS core. |
+| `dmtrKovalenko/fframes` (+ `Bilaal0x/fframes-components`) | MIT | #3872, #5143 | **Already Watch:** Rust/Skia GPU programmatic video + component gallery. |
+
+#### Wave 8b — Local edit MCPs / CLIs (no cloud upload)
+| Tool / Source | License | Ticket | Whole vs. Part & Fit |
+|---|---|---|---|
+| `KyaniteLabs/kinocut` | Apache-2.0 | #5143, #3714 | **Watch → strong pilot:** local FFmpeg MCP + `kino` CLI + Python client (~90 tools): trim/merge/captions/9:16/QC/receipts; optional HyperFrames/Revideo. Guardrailed (no overwrite by default). Best local edit MCP for agents; pin `kinocut==2.2.0` (or later) via `uvx`. |
+| `yubraaj11/ffmpeg-mcp` (`uvx ffmpeg-mcp-studio`) | MIT | #5143 | **Watch:** FFmpeg MCP (captions via Whisper, Reels/Shorts, beat montages, one-call produce). Overlaps Kinocut — pick one local FFmpeg MCP, not both. |
+| `WhiteTowerAI/cut-as-code` | MIT | #5143, #3714 | **Pattern:** inspectable agent edit skills (cut/grade/B-roll/captions/cards/motion/9:16). #3835 gate. |
+| `browser-use/video-use` | MIT | #5143 | **Watch / Pattern:** footage-folder → `final.mp4` skill. Overlaps cut-as-code; one playbook winner. |
+| `MMhaidra/edit-reel` | MIT | #5143 | **Watch:** CapCut-like CLI+skill; borrow silence/Whisper/LUFS ideas, not the cream aesthetic. |
+| `WyattBlue/auto-editor` | Unlicense | #5143 | **Whole CLI (sidecar):** silence/dull-cut automation; can export editor timelines. Good pre-pass before Kinocut. |
+| `lonthq/overtone-captions` | MIT | #5143, #3714 | **Watch:** word-timed open caption format + CLI + skill; recut for 16:9/9:16 from one transcript. Fits karaoke/social captions. |
+| `exdzy/agent-memes` | MIT | #5143 | **Watch, sidecar:** reaction clip MCP/CLI; prefer local dirs over Vlipsy for public posts. |
+| `edigeh/broll-mcp` | MIT | #5143 | **Watch:** Internet Archive public-domain B-roll search/cut with provenance sidecars. License of each clip still per IA item. |
+| `jordanrendric/claude-video-vision` | MIT | #5143 | **Watch:** MCP that extracts frames + transcripts (ffmpeg + Whisper/Gemini/OpenAI) so agents can "watch" a clip. |
+| `vericontext/vibeframe` | MIT | #5143 | **Watch:** terminal agent toolkit (silence cuts, captions, storyboards, capped AI media keys). |
+| `francozanardi/pycaps` | engine MIT / app AGPL | #5143 | **Pattern (engine only):** animated captions; already noted under mixed licenses — take engine ideas, never the AGPL app. |
+
+#### Wave 8c — Agent video studios (skill + CLI + MCP)
+| Tool / Source | License | Ticket | Whole vs. Part & Fit |
+|---|---|---|---|
+| `Orkas-AI/Orkas-VideoStudio` | MIT | #5143 | **Watch:** `ovs` CLI + MCP + skills; HyperFrames/ffmpeg/whisper; optional BYO Kling/Seedance/Veo keys. Local-first CapCut/Higgsfield alternative for agents. |
+| `FavioVazquez/showtime` | MIT | #5143 | **Watch:** one-sentence → local render (motion, VO, music, captions); skill + CLI + MCP; no API keys. Strong for offline explainers. |
+| `frankShan001/CutVoke` | MIT | #5143 | **Watch (preview):** desktop NLE + built-in MCP (shared timeline with agent). Early releases. |
+| `WeftCut/WeftCut` | MIT | #5143 | **Watch / end-user:** desktop editor whose timeline is MCP-driven. Young org; personal app only until proven. |
+| `diffusionstudio/editor` | MPL-2.0 | #5143 | **Watch / isolate:** "VS Code of video"; edits-as-code + MCP + CLI. MPL file-level isolate if any code is reused. |
+| `Monet-AI-Editor/Monet` | MIT | #5143 | **Skip (archived):** macOS editor+MCP+`editorctl`; repo archived July 2026. |
+| `nicoloboschi/ciak` | none (unknown) | #5143 | **Skip until LICENSE:** agent-edited screen recorder (files+commands). |
+
+#### Wave 8d — Hosted generation APIs / remote MCPs (credits; never bundle keys)
+| Tool / Source | License | Ticket | Whole vs. Part & Fit |
+|---|---|---|---|
+| Hosted APIs: **fal**, **Replicate**, **Runway**, **Kling**, **Luma**, **Veo (Gemini)**, **Seedance (BytePlus/AceDataCloud)**, **MiniMax**, **Higgsfield** | Vendor ToS (SDKs often Apache-2.0) | #5143 | **External only:** text/image-to-video aggregators and first-party APIs. Prefer fal/Replicate when we need one key for many models; Runway/Kling/Luma/Veo/Seedance when a specific model wins a pilot. Never commit keys; bill Carlos's personal account unless a ticket funds product use. SDKs scouted: `fal-ai/fal` (Apache-2.0), `replicate/replicate-python` (Apache-2.0), `runwayml/sdk-python` (Apache-2.0), `googleapis/python-genai` (Apache-2.0, Veo). |
+| `Wan-Video/Wan2.2` | Apache-2.0 | #5143 | **Watch (local open weights):** self-host T2V/I2V when a GPU box exists; commercial-friendly model license. Not for GHA. |
+| `SnapGenAI/SnapGenAI-MCP-Model-Context-Protocol` | Apache-2.0 | #5143 | **External MCP:** multi-model T2V/I2V/storyboard via SnapGen key (Veo/Kling/Seedance/…). |
+| `AceDataCloud/SeedanceMCP` | MIT | #5143 | **External MCP:** Seedance T2V/I2V through AceDataCloud API. |
+| `HoneyVid/cli` + `HoneyVid/skills` + `https://honeyvid.ai/mcp` | MIT (CLI/skills) | #5143 | **External CLI/MCP:** templates + Kling/Veo/Seedance playground; OAuth MCP; `--max-credits` / idempotency built in. Good agent UX for paid generation; still vendor ToS for outputs. |
+| `elevenlabs/elevenlabs-mcp` | MIT | #5143 | **STALE / archived (Aug 2026):** official ElevenLabs MCP. Prefer their REST/SDK if we need paid VO; social clips stay on edge-tts (#3774 VoiceStudio pilot). |
+| `ChatCut-Inc/agent-plugin` | Apache-2.0 (plugin) | #5143 | **External:** ChatCut hosted MCP/plugin (edit + generate + timeline). Editor itself closed-source; credits. |
+| `shotstack/shotstack-cli` | none on repo | #5143 | **External:** Shotstack cloud render API + CLI/MCP/skill. Closed product; pin only if we need cloud timeline JSON→MP4. |
+| `bslim1009/capped-video-mcp` | MIT | #5143 | **Watch (alpha):** local MCP wrapping Replicate/fal with hard daily/monthly spend caps (stops agent retry double-billing). |
+
+#### Wave 8e — Desktop NLE / 3D app MCPs (Carlos machine; not CI)
+| Tool / Source | License | Ticket | Whole vs. Part & Fit |
+|---|---|---|---|
+| `samuelgursky/davinci-resolve-mcp` | MIT | #5143 | **Watch, end-user:** drive Resolve Studio timelines/markers/renders from an agent. |
+| `Dakkshin/after-effects-mcp` | MIT | #5143 | **Watch, end-user:** AE compositions via scripting MCP. |
+| `hetpatel-11/Adobe_Premiere_Pro_MCP` / `leancoderkavy/premiere-pro-mcp` | MIT / MIT | #5143 | **Watch, end-user:** Premiere Pro MCP bridges (stronger options than tiny forks). Personal Adobe install only. |
+| `ahujasid/mcp-for-blender` | GPL-3.0 | #5143 | **External only:** Blender scene MCP. GPL — never embed; personal Blender sidecar OK. |
+| CapCut draft writers: `GuanYixuan/pyJianYingDraft` (+ CapCut-MCP experiments) | Apache-2.0 | #5143 | **Watch / Pattern:** write CapCut/JianYing `draft_content.json` from Python; export stays manual in CapCut. `N34ST3R/CapCut-MCP` has no LICENSE — skip until one appears. Read CapCut ToS before automation. |
+
+#### Wave 8f — Multi-character / storyteller stacks (GPU / personal)
+| Tool / Source | License | Ticket | Whole vs. Part & Fit |
+|---|---|---|---|
+| `openstory-so/openstory` | MIT | #5143 | **Watch, sidecar:** local film studio (character sheets, voices, lip-sync, multi-model). |
+| `hyyyyyyz/dramai` | Apache-2.0 | #5143 | **Watch, end-user:** short-drama studio with reusable assets. |
+| `hey24sheep/videoforge` | Apache-2.0 | #5143 | **Watch:** local script→episode CLI/GUI/MCP (open weights). Prove a short first. |
+| `MeiGen-AI/MultiTalk` | Apache-2.0 | #5143 | **Watch (research):** multi-person audio-driven conversation video. |
+| `AIDC-AI/Pixelle-Video` | Apache-2.0 | #5143 | **Watch, end-user:** topic→ComfyUI/API short video engine. |
+| `RayVentura/shortGPT` | MIT | #5143 | **STALE watch:** Shorts automation; prefer Orkas/showtime/cut-as-code. |
+| Hosted film MCPs (mcp.film): Martini, Ciaro, Frameo, Framesail, invideo, Storyblocks, Cuecaps, … | Vendor ToS | #5143 | **Catalog only:** rediscover via `https://mcp.film/api/registry.json` when a production needs a hosted studio; do not enable wholesale. |
+
+#### Wave 8g — Skips (unclear / superseded; not personal-use candidates)
+| Tool / Source | License | Ticket | Whole vs. Part & Fit |
+|---|---|---|---|
+| `OpenCut-app/OpenCut` | MIT | #5143 | **Skip, end-user:** MCP/headless still roadmap — OK as a personal desktop toy when it ships; not product. |
+| `showlab/MovieAgent`, `AIGeeksGroup/DramaAgent` | none | #5143 | **Skip** until a real LICENSE file exists (MovieAgent also stale). |
+| `internet-dot/mcp-video` | Apache-2.0 | #5143 | **Skip:** superseded by Kinocut; prefer Kinocut for local FFmpeg MCP. |
+| `N34ST3R/CapCut-MCP` | none | #5143 | **Skip** until LICENSE; use `GuanYixuan/pyJianYingDraft` for CapCut drafts. |
+| `nicoloboschi/ciak` | none | #5143 | **Skip until LICENSE.** |
+| `Monet-AI-Editor/Monet` | MIT | #5143 | **Skip (archived).** |
+
+#### Wave 8h — Personal use / non-commercial / company-license (Carlos's own risk, `#5143`)
+Carlos (Dec 11 2026): tools that are free for individuals / non-commercial / company-licensed / copyleft may be used on his machine for personal experiments and personal posts, at his own responsibility. They are **never** vendored into this repo, GHA, tips-studio product renders, or paid customer deliverables unless a separate commercial licence is bought and ticketed. Meet each vendor's ToS (company size thresholds, attribution, AGPL source publish if hosted). #3835 gate still applies before any skill/MCP install.
+
+| Tool / Source | License / terms | Ticket | Personal use (Carlos) |
+|---|---|---|---|
+| `remotion-dev/remotion` + `npx skills add remotion-dev/skills` + `https://remotion.dev/mcp` | Remotion Company License (free for individuals / small teams under their threshold; paid above) | #5143 | **OK personal:** React→video on Carlos's Mac. Prefer HyperFrames for product. Do not start Remotion projects inside this monorepo. |
+| `Remocn/remocn` | MIT components; needs Remotion | #5143 | **OK personal:** 900+ Remotion components + agent skill/MCP. Install only in a personal Remotion project outside this repo. |
+| snapcn / RemotionUI / other Remotion registries | MIT comps; Remotion runtime | #5143 | **OK personal:** same Remotion sandbox rule. |
+| `Marodioss/AnimatorSkillMcp` | MIT; Remotion + Three | #5143 | **OK personal:** 2D-in-3D short-story MCP/skill on a personal Remotion tree. |
+| `0xS4N4TG/kinetograph` | PolyForm Small Business (source-available) | #3872, #5143 | **OK personal:** Remotion/HyperFrames-compatible GPU compositor under PBSL size limits; read their licence before any paid use. |
+| `pireel/pireel` | AGPL-3.0 (Agent connector Apache-2.0) | #5143 | **OK personal / internal:** local CapCut-like MCP editor. If he hosts a modified server publicly, AGPL source obligations apply. |
+| `AgenticsWorld/VideoAgents` | GPL-3.0 | #5143 | **OK personal:** novel→episodic multi-agent studio on his GPU box; never ship in product. |
+| `ahujasid/mcp-for-blender` | GPL-3.0 | #5143 | **OK personal:** drive local Blender from an agent. |
+| Palmier Pro | GPL-3.0 | #5143 | **OK personal:** macOS editor + MCP. |
+| Voyager, VideoEdit MCP, kerf | Closed source | #5143 | **OK personal:** closed desktop editors with MCP; their EULAs are Carlos's to accept. |
+| `green-screen-memes/green-screen-memes-api` + Vlipsy via `exdzy/agent-memes` | MIT examples; clip libraries under API/fair-use terms | #5143 | **OK personal:** reaction/meme inserts for personal posts; credit APIs; rights stay with clip owners — not for client/commercial campaigns without clearance. |
+| Hosted freemium film MCPs (mcp.film: Martini, Ciaro, Frameo, invideo, Storyblocks, …) | Vendor ToS / credits | #5143 | **OK personal:** enable one at a time for personal film experiments; never put customer scripts through them by default. |
+| Non-commercial data/APIs already trapped globally (Radar `CC BY-NC`, Shodan InternetDB, EcoIndex, lygia Prosperity, …) | NC / proprietary | #5143 | **OK personal reads only:** same as arsenal policy — personal context OK; never bundle into paid paths. |
+
+### Wave 9 (web design / style / structure / architecture / trends, `#5145`, Dec 11 2026)
+Wide scout of design AIs, design-system MCPs, Figma bridges, trend/reference galleries, frontend agent toolkits, and **job-trained design skills** (Wave 9e). Complements #3826 / #3870 / #3872 (takumi, shaders, Hallmark, design-extract). Site is plain HTML+Tailwind — prefer patterns and measured tokens over React-only generators for product pages. Skills/MCP need #3835 gate. Catalogs: [jangtrinh/awesome-ai-design](https://github.com/jangtrinh/awesome-ai-design) (CC0), Figma MCP catalog, Into Design Systems MCP guide, `podo/design-agent-skills`.
+
+**Pick order (web design):** Hallmark floor → measured refs (A1 / standby tokens) → specialized skill (impeccable *or* designer-skill, not both as primary) → Figma/OpenPencil when a file exists → generators (shadcn/21st) only for React prototypes, not product HTML.
+
+#### Wave 9a — Design references, trends, tokens, systems
+| Tool / Source | License | Ticket | Whole vs. Part & Fit |
+|---|---|---|---|
+| `a1-gallery/a1-mcp` + `https://www.a1.gallery/api/mcp` | MIT (connector/skills) | #5145 | **Watch / Pattern:** curated real-site gallery MCP — measured tokens, sections, fonts (not screenshot guesswork). Free tier 50 calls/day; Pro higher. Best for “what sites of this kind actually do.” OAuth; #3835 before skills. |
+| standby.design MCP `https://mcp.standby.design/mcp` | MIT (docs claim; verify) | #5145 | **Watch:** free hosted MCP — OKLCH palettes, fluid type, space/shape/icon/motion tokens, CSS/Tailwind v4/DTCG export. No key. Strong for greenfield token systems beside Hallmark floor rules. |
+| `Toniio/DSAIReadable` | MIT | #5145 | **Pattern:** AI-readable design system (DTCG tokens, MCP, shadcn registry, CI token lint). Model for making *our* tokens agent-queryable — do not bulk-import their components into plain HTML site. |
+| `sergioazoc/grimorio` | MIT | #5145 | **Watch:** component-spec contracts + MCP validate design/code consistency; AI-optional. Useful pattern for Design Studio deliverables. |
+| `Edwson/eds-mcp` | MIT | #5145 | **Watch:** design-system token/component contract as MCP + REST + Node lib (scaffold/lint/export). Early (0★). |
+| `Manavarya09/design-extract` (`designlang`) | MIT | #3870, #5145 | **Already queued:** DTCG tokens + WCAG contrast for Design Studio. Keep `--smart` API off in prod. |
+| `nutlope/hallmark` | MIT | #3776, #5145 | **Already piloted:** design floor skill. Prefer over unslop. |
+| `shubhrgunjan/relume` | none (unknown) | #5145 | **Skip until LICENSE:** site→design-DNA→agent skill MCP (motion-aware crawl). Relume the product is proprietary freemium — this extractor is separate; still no LICENSE. |
+| `jangtrinh/awesome-ai-design` | CC0-1.0 | #5145 | **Catalog only:** curated AI design tools list; rediscover vendors, don’t vendor the list into product. |
+
+#### Wave 9b — UI generators / component registries (MCP/CLI)
+| Tool / Source | License | Ticket | Whole vs. Part & Fit |
+|---|---|---|---|
+| `shadcn-ui/ui` + official shadcn MCP/skill | MIT | #5145 | **Watch / Pattern:** registry + `npx shadcn@latest mcp` / `npx skills add shadcn/ui`. Great for React apps; our public site is not React — use as pattern for component registries, not default page stack. |
+| `21st-dev/magic-mcp` → 21st MCP (`https://21st.dev/api/mcp`) | ISC (compat pkg) | #5145 | **External / personal:** 10k+ React/Tailwind components + generate. OAuth/API key; freemium. OK personal React experiments; never default for kaanmuar HTML pages. |
+| Magic Patterns MCP | Vendor ToS | #5145 | **External / personal:** design-system-aware React prototypes + MCP. Hosted product. |
+| v0 (Vercel) | Vendor ToS | #5145 | **External / personal:** prompt→React/Next/shadcn. Not our stack. |
+| Google Stitch / floow / Uizard / Visily / Relume (product) / Motiff / Lovable / Figma Make | Vendor ToS | #5145 | **Catalog / personal:** screen generators & AI editors — use for moodboards and client comps at Carlos’s risk; export only what we rebuild clean-room. |
+| `wilwaldon/Claude-Code-Frontend-Design-Toolkit` | none (unknown) | #5145 | **Skip until LICENSE:** popular frontend agent toolkit aggregating shadcn/21st recipes. |
+
+#### Wave 9c — Figma & design↔code bridges
+| Tool / Source | License | Ticket | Whole vs. Part & Fit |
+|---|---|---|---|
+| Figma remote MCP `https://mcp.figma.com/mcp` + Figma skills (`figma-use`, `figma-swiftui`, Code Connect, …) | Figma ToS / seat limits | #5145, #4491 | **External (official):** read designs, generate code, write canvas (seat/plan gated). Use with Cursor/Xcode/Android Studio for URL Review native (#4491) and Design Studio. Never put Figma tokens in repo secrets. |
+| `GLips/Figma-Context-MCP` | MIT | #5145 | **Watch:** open Figma context MCP (high stars). Compare with official Figma MCP before enabling both. |
+| `southleft/figma-console-mcp` | MIT | #5145 | **Watch:** Figma console MCP bridge. |
+| Already queued design motion: `kane50613/takumi`, `paper-design/shaders`, `naughtyduk/liquidGL`, `juliangarnier/anime`, `gokayfem/shader-skills`, `patriciogonzalezvivo/glslViewer` | Apache/MIT/Zlib/BSD | #3826, #3872 | **Keep:** self-hosted under `script-src 'self'`. |
+| Framer MCP `https://mcp.framer.com/mcp` | Framer ToS | #5145 | **External / personal:** agent edits Framer pages, layouts, CMS; publish only when asked. Marketing-site host, not our Pages stack. |
+| Pencil / pen.dev local MCP (`.pen` files) | Vendor ToS | #5145 | **External / personal:** repo-oriented design files beside code; local app bridge. Free tier days/month then Pro. |
+| `ZSeven-W/openpencil` | MIT | #5145 | **Watch:** open `.fig` editor + MCP/CLI for agents. Validate fidelity before trusting production Figma files. |
+| `mobbin/mobbin-mcp-server` (+ `pdcolandrea/mobbin-mcp`) | MIT / ISC | #5145 | **Watch / reference MCP:** search Mobbin-style real app screens before drawing. Mobbin product is paid — MCP access follows their plan. |
+| Kite (kite.new) design MCP | Vendor ToS | #5145 | **External / personal:** agent-draw canvas (editable layers). Strong when the job is *draw*, not *generate a bitmap*. |
+| Banani MCP | Vendor ToS | #5145 | **External / personal:** design-to-code handoff MCP. |
+
+#### Wave 9e — Specialized design AIs / agent skills (job-trained)
+Skills teach the coding agent to *act as a designer* before/while coding. All need #3835 gate; prefer keyless / MIT-Apache first for product work.
+
+| Tool / Source | License | Ticket | Whole vs. Part & Fit |
+|---|---|---|---|
+| `pbakaus/impeccable` | Apache-2.0 | #5145 | **Watch → strong design skill:** award-director style — shape/audit/polish/animate/typeset/harden + DESIGN.md capture; web + native screens. Extreme star velocity — prove on one Design Studio page beside Hallmark before adopting. Overlaps Hallmark floor; pick one primary skill, use the other as optional. |
+| `PyModel/designer-skill` (+ `@pymodel/designer-skill-mcp`) | MIT | #5145 | **Watch → strong:** keyless designer MCP — intent routing, contrast, tokens, 44-rule static gate + Playwright/axe render checks. Optional Niblet catalogue token. Best “design QA in the loop” for agents. FLAG: owner org account younger than six months — pin commit + #3835 before install. |
+| `uxpilot-ai/frontend-design-skill` + UX Pilot MCP | Apache-2.0 (skill) | #5145 | **External skill:** designs screens on UX Pilot canvas from codebase brief, then agent implements. Credits on design runs; free account to start. |
+| `referodesign/refero_skill` + Refero MCP | MIT (skill) | #5145 | **External skill:** research-first design — styles + 150k screens + flows. Live research needs paid Refero; bundled craft refs work without. |
+| Anthropic `frontend-design` skill (`anthropics/skills`) | none at repo root | #5145 | **Pattern / skip copy:** plan colours/type/layout before code; anti-generic AI look. No root LICENSE — read skill LICENSE before reuse; overlaps Hallmark + our frontend design user rules. |
+| `podo/design-agent-skills` | MIT | #5145 | **Catalog / Pattern:** index of design skills (impeccable, frontend-design, platform HIG/MD3 packs, mobile-app-design…). Use as discovery; install only named skills after #3835. |
+| `gokayfem/shader-skills` | MIT | #3872, #5145 | **Already Pattern:** shader skill for design work. |
+
+#### Wave 9d — Personal-use / proprietary design (Carlos's risk)
+| Tool / Source | License / terms | Ticket | Personal use (Carlos) |
+|---|---|---|---|
+| 21st MCP, Magic Patterns, v0, Stitch, floow, Motiff, Lovable, Relume product, Figma Make, Galileo, Landau, Banani, Kite, Pencil/pen.dev, Framer | Freemium / proprietary | #5145 | **OK personal:** explore UI trends and comps; do not paste proprietary generated code into paid customer deliverables without rebuild + licence check. |
+| Figma MCP write tools | Seat / Full seat for canvas write | #5145 | **OK personal + agency Figma files Carlos owns.** |
+| UX Pilot / Refero / Niblet paid catalogues | Vendor credits | #5145 | **OK personal:** reference screens and live research; keep customer work on permissive/keyless path when possible. |
+| Aggregator toolkits with no LICENSE | none | #5145 | **Skip** until LICENSE; then personal only. |
+
+### Wave 10 (iOS / Android mobile apps — agents, MCPs, CLIs, `#5145`, Dec 11 2026)
+Scout for native mobile agent stacks plus **platform-specialist skills** (Wave 10d: SwiftUI Pro, Compose Kit, HIG/MD3). Complements Android Sentry/Kermit/Horologist (#3836), REA/jadx (#3775), Maestro (already used for phone tests), URL Review native (#4491). Prefer device MCPs + Maestro for QA; bootstraps for greenfield apps only. #3835 before any skill/MCP install.
+
+**Pick order (mobile):** mobile-mcp + Maestro (+ MobileBuildMCP on iOS) → SwiftUI Pro *or* Compose Kit for code quality → RubenGlez/mobile-design or impeccable for UX → AppBootstrapAI patterns for rules structure → cloud devices only when local sim fails.
+
+#### Wave 10a — Device control / build / E2E MCPs
+| Tool / Source | License | Ticket | Whole vs. Part & Fit |
+|---|---|---|---|
+| `mobile-next/mobile-mcp` | Apache-2.0 | #5145, #4491 | **Watch → strong pilot:** unified iOS/Android device MCP (sim/emulator/real) via accessibility tree + optional screenshots. Cloud option exists. Best agent loop for Jarvis/CursorQuota/URL Review native. |
+| `mobile-dev-inc/maestro` (+ `maestro mcp`) | Apache-2.0 | #5145 | **Adopt-ready pattern:** YAML E2E + bundled MCP for live device. We already use Maestro flows — wire MCP when agents should drive the test phone. |
+| `getsentry/MobileBuildMCP` (ex-XcodeBuildMCP) | MIT | #5145, #4491 | **Watch → pilot for iOS:** Xcode build/sim/device MCP+CLI (`brew`/`npm`). Primary iOS build bridge for agents. |
+| `minhalvp/android-mcp-server` | Apache-2.0 | #5145 | **Watch:** Android logcat/crashes/ANR/Gradle/install/screenshot MCP. Complements mobile-mcp for deep Android debug. |
+| `Shekhar23/android-mcp-server` | MIT | #5145 | **Watch (tiny):** alternate Android MCP — prefer `minhalvp` until proven. |
+
+#### Wave 10b — Mobile agent skills / bootstraps / scaffolds
+| Tool / Source | License | Ticket | Whole vs. Part & Fit |
+|---|---|---|---|
+| `kelvinkosbab/AppBootstrapAI` | MIT | #5145, #4491 | **Watch / Pattern:** drop-in Apple+Android rules/skills/MCP recipes for Claude/Cursor/Codex (`install.sh`). Steal structure for URL Review native rules — don’t wholesale overwrite our `.cursor/rules`. |
+| `ahmed3elshaer/everything-claude-code-mobile` | MIT | #5145 | **Watch:** 27 agents / 46 skills / MCP for Android, iOS, KMP (reviewers, architect, compose/swiftui/liquid-glass guides). Large kit — cherry-pick after #3835; don’t install entire tree. |
+| `fikrifirmanf/mobile-unslop-mcp` | MIT | #5145 | **Watch:** skill+MCP verifier against mobile AI slop (SwiftUI/Compose/RN/Flutter). Pair with Hallmark-style floor for apps. |
+| `nativeapptemplate/nativeapptemplate-agent` | MIT | #5145 | **Watch, end-user scaffold:** NL spec → Rails+SwiftUI+Compose apps. Personal greenfield only; not for URL Review native. |
+| Figma `figma-swiftui` skill + Figma MCP | Figma ToS | #5145, #4491 | **External:** design↔SwiftUI round-trip in Xcode 27. |
+| Expo / React Native / Compose Multiplatform | MIT / MIT / Apache-2.0 | #5145 | **Reference:** platforms we are *not* defaulting to for URL Review native (Capacitor/SwiftUI paths in ADRs) — keep as option catalogs. |
+
+#### Wave 10d — Specialized mobile AIs / platform skills (job-trained)
+Skills that make the agent a SwiftUI/Compose/HIG/Material specialist rather than a generic coder.
+
+| Tool / Source | License | Ticket | Whole vs. Part & Fit |
+|---|---|---|---|
+| `twostraws/SwiftUI-Agent-Skill` (SwiftUI Pro) | MIT | #5145, #4491 | **Watch → strong iOS skill:** Paul Hudson — navigation, layout, animation, state, VoiceOver, deprecated API; targets LLM mistakes. Also SwiftData/Concurrency/Testing Pro siblings. Install via `npx skills add` after #3835. |
+| `AvdLee/SwiftUI-Agent-Skill` (SwiftUI Expert) | MIT | #5145 | **Watch:** Antoine van der Lee — wrappers, view splitting, redraw cost, SDK 27 / Liquid Glass. Compare with SwiftUI Pro; pick one primary for URL Review iOS. |
+| `Dimillian/Skills` | MIT | #5145 | **Watch (stale push ~Mar 2026):** Liquid Glass, performance audit, UI patterns, view refactor skills for Codex. Pin commit if used. |
+| `Meet-Miyani/compose-skill` (Compose Kit) | MIT | #5145, #4491 | **Watch → strong Android skill:** 7 skills — architecture, feature, UI, data, project, platform + entry router; MVI/Navigation 3 house style with CI guard scripts. Respects existing Hilt/MVVM. Best Compose specialist kit. |
+| `RubenGlez/mobile-design` | MIT | #5145 | **Watch:** senior mobile product-designer skill — platform-neutral specs (tokens, flows, states, motion, a11y) for iOS/Android/web. Design decisions, not framework lock-in. |
+| Platform HIG / MD3 skill packs (via `podo/design-agent-skills` catalogue: `platform-design-skills`, `apple-hig-skills`, `mobile-app-design`) | MIT (catalogue) | #5145 | **Pattern:** one skill per platform (iOS/iPadOS/macOS/watchOS/visionOS/tvOS/Android/web). Install only the platforms we ship. |
+| `pbakaus/impeccable` (native ios/android modes) | Apache-2.0 | #5145 | **Watch:** same design director skill as Wave 9e; use `adapt`/`audit` on native screens. |
+
+#### Wave 10c — Personal-use / hosted mobile (Carlos's risk)
+| Tool / Source | License / terms | Ticket | Personal use (Carlos) |
+|---|---|---|---|
+| Mobile Next Cloud, Maestro Cloud | Vendor ToS / credits | #5145 | **OK personal:** cloud devices when local sim/emulator unavailable; don’t put customer PII on cloud devices. |
+| Android Studio / Xcode MCP (Figma remote, IDE AI) | IDE + Figma ToS | #5145 | **OK personal / work Mac:** configure on Carlos’s machine; keep secrets out of git. |
+| Closed “build my app” agents / no-code mobile builders | Vendor ToS | #5145 | **OK personal toys;** never as customer deliverable substrate. |
+| Mika ADB agent (`wangzan101/mika`) | Apache-2.0 | #5145 | **Already reference-only:** Maestro covers the test phone. |
+| Paid mobile design reference apps (Mobbin, etc.) | Vendor ToS | #5145 | **OK personal** for inspiration via MCP; rebuild clean-room for product UI. |
+
 ## Reference only
 - astryx (`meta/astryx`, MIT): React and StyleX design system; the site is plain HTML with Tailwind.
 - Mika (`wangzan101/mika`, Apache-2.0): Android agent over ADB or wireless debugging. Not on Carlos's phone; Maestro flows cover the test phone.
@@ -194,8 +411,8 @@ Verdicts from the review of the three candidates in scout PR #3907. The end-user
 ## Rejected, license traps and archived exclusions
 - **Rejected Nov 20 (#4016):** `anonnerdfrenzy/survival-llm` (MIT code, but its library packs include CC BY-NC-SA material; offline survival and medical Q&A with no overlap with our stack; no pushes since Oct 29; prebuilt Mac and Windows binaries are ad-hoc or unsigned).
 - **Previously rejected:** AutoGPT (Polyform Shield restricts competing products), pinchtab (stealth injection conflicts with responsible scanning), `deepseek-ai/dsh-superagent-prototype` (prototype), `storytold/craft-anything` (same publisher as ArtCraft), VERT (FFmpeg covers media), sand3d (no use case), pixelfx (decorative).
-- **Non-commercial / proprietary traps (never bundle in commercial/paid paths):** `cnumr/EcoIndex` / `ecoindex_js` (`CC BY-NC-ND 3.0`), `patriciogonzalezvivo/lygia` (`Prosperity Public License 3.0.0`), `remotion-dev/remotion` (paid company license), `cortega26/geo-opt` (Tooltician Community License 1.0), `invoiceninja/invoiceninja` (Elastic License 2.0), `BIK-BITV/BIK-Web-Test` / `DISIC/Ara` / `JPCERTCC/phishurl-list` / `telegram-mini-apps-dev/analytics` (no commercial OSI license; analytics uses JS obfuscator), `Cloudflare Radar API` (`CC BY-NC 4.0`, free global context only until licensed), `Shodan InternetDB` (non-commercial without enterprise license).
-- **Copyleft / broken-license traps (do not embed in proprietary bundles):** `vulnerability-lookup/vulnerability-lookup` (`AGPL-3.0`), `qeeqbox/raven` (`AGPL-3.0`), `4ARMED/sri-check` (`GPL-3.0`), `MobSF` (`GPL-3.0`), `ryersondmp/sa11y` (`GPL-2.0-or-later`), `cnumr/GreenIT-Analysis` (`AGPL-3.0`), `DIYgod/RSSHub` (`AGPL-3.0`), `gitroomhq/postiz-app` (`AGPL-3.0`), `knadh/listmonk` (`AGPL-3.0`), `sansan0/TrendRadar` & `WEIFENG2333/VideoCaptioner` (`GPL-3.0`), `Tirth1107/Hyde-Security-JS` (broken merge-conflict `LICENSE`).
+- **Non-commercial / proprietary traps (never bundle in commercial/paid paths):** `cnumr/EcoIndex` / `ecoindex_js` (`CC BY-NC-ND 3.0`), `patriciogonzalezvivo/lygia` (`Prosperity Public License 3.0.0`), `remotion-dev/remotion` (company license — **personal OK at Carlos's risk, Wave 8h / #5143**; not in this monorepo), `cortega26/geo-opt` (Tooltician Community License 1.0), `invoiceninja/invoiceninja` (Elastic License 2.0), `BIK-BITV/BIK-Web-Test` / `DISIC/Ara` / `JPCERTCC/phishurl-list` / `telegram-mini-apps-dev/analytics` (no commercial OSI license; analytics uses JS obfuscator), `Cloudflare Radar API` (`CC BY-NC 4.0`, free global context only until licensed), `Shodan InternetDB` (non-commercial without enterprise license).
+- **Copyleft / broken-license traps (do not embed in proprietary bundles):** `vulnerability-lookup/vulnerability-lookup` (`AGPL-3.0`), `qeeqbox/raven` (`AGPL-3.0`), `4ARMED/sri-check` (`GPL-3.0`), `MobSF` (`GPL-3.0`), `ryersondmp/sa11y` (`GPL-2.0-or-later`), `cnumr/GreenIT-Analysis` (`AGPL-3.0`), `DIYgod/RSSHub` (`AGPL-3.0`), `gitroomhq/postiz-app` (`AGPL-3.0`), `knadh/listmonk` (`AGPL-3.0`), `sansan0/TrendRadar` & `WEIFENG2333/VideoCaptioner` (`GPL-3.0`), `pireel/pireel` (`AGPL-3.0`, #5143), `AgenticsWorld/VideoAgents` (`GPL-3.0`, #5143), `ahujasid/mcp-for-blender` (`GPL-3.0`, #5143), Palmier Pro (`GPL-3.0`, #5143), `Tirth1107/Hyde-Security-JS` (broken merge-conflict `LICENSE`).
 - **Archived / deprecated:** `fluent-ffmpeg/node-fluent-ffmpeg`, `protectai/llm-guard`, `ethyca/fides`, `contentauth/c2pa-node` (merged into `c2pa-js`), `coderabbitai/git-worktree-runner`, `skyware-js/bot` & `skyware-js/jetstream`, `jianfch/stable-ts`.
 - **No license file (nothing to copy):** `openai/skills` (active, not archived), `anthropics/skills` and `vercel-labs/agent-skills` (no license at the repo root: read a skill's own LICENSE before reusing it), `mbaersch/tracking-auditor`.
 - **Mixed or share-alike (read only, never bundle):** `trailofbits/skills` (`CC-BY-SA-4.0`), `EndlessFractal/Threat-Intel-Feed` (`GPL-3.0`), `francozanardi/pycaps` (engine MIT but app AGPL-3.0: read its LICENSE and take the engine only), `CreativeMayhemLtd/provcheck` (watermark add-ons are source-available), `sickn33/agentic-awesome-skills` (an aggregator of other repos' skills, some AGPL: never bulk-import).
