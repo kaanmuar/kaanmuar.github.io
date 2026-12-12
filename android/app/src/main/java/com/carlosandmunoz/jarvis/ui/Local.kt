@@ -31,7 +31,9 @@ object Local {
         "local-nap" to "Name, address or phone",
         "local-hours" to "Opening hours",
         "local-utm" to "No UTM tags",
-        "local-profile" to "No profile found"
+        "local-profile" to "No profile found",
+        "local-category" to "Category vs site schema",
+        "local-geo-conflict" to "GEO: Maps vs site facts"
     )
 
     fun issue(key: String?): String = ISSUES[key] ?: key.orEmpty()
@@ -85,6 +87,6 @@ fun LocalPanel(s: UiState, modifier: Modifier = Modifier) {
         }
         if (sites.size > Local.SHOWN) TextButton({ all = !all }) { Text(if (all) "Show fewer" else "Show all ${sites.size}", color = J.cyan, fontSize = 13.sp) }
         g.obj("lastError")?.let { e -> Muted("Last Places error ${ago(e.str("at")) ?: ""}: ${e.str("error").orEmpty()}") }
-        Muted("Reviews whose start page looks like a local business are checked against their Google Business Profile (case SEO-05). Only finding keys are kept, never the profile's own data. Counted since ${g.str("since") ?: "2 Nov 2026"}; test runs are left out. ${fmt(t.num("callsToday"))} Places calls today.")
+        Muted("Reviews whose start page looks like a local business are checked against their Google Business Profile (case SEO-05). Only finding keys are kept, never the profile's own data. Copy-ready local fix packs (JSON-LD, llms.txt stub, Maps UTM website URL from site facts) appear on paid URL Reviews, not here. Counted since ${g.str("since") ?: "2 Nov 2026"}; test runs are left out. ${fmt(t.num("callsToday"))} Places calls today.")
     }
 }
