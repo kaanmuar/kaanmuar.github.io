@@ -1786,12 +1786,12 @@ const STAGE = Object.assign(
 		youtube: 'likes, subscribes and comments',
 		telegram: "reactions and replies under our channel's posts",
 		reddit: "replies under our subreddit's posts",
-		hn: 'trends only; human submit from community-drafts.json (#5184)',
-		devto: 'trends only; articles via DEVTO_API_KEY + devto-queue (#2326)',
-		lobsters: 'trends only; human submit from community-drafts.json (#5184)',
-		qiita: 'trends only; private drafts via QIITA_TOKEN + qiita-queue (#5184)',
-		stackexchange: 'trends only; human answer outlines in community-drafts.json (#5184)',
-		zenn: 'trends only; markdown drafts in assets/social/zenn-drafts/ (#5184)',
+		hn: 'trends only; human submit from community-drafts.json; day pack community-daily.json (#5184)',
+		devto: 'trends only; articles via DEVTO_API_KEY + devto-queue; day pack community-daily.json (#2326/#5184)',
+		lobsters: 'trends only; human submit from community-drafts.json; day pack community-daily.json (#5184)',
+		qiita: 'trends only; private drafts via QIITA_TOKEN + qiita-queue; day pack community-daily.json (#5184)',
+		stackexchange: 'trends only; human answer outlines in community-drafts.json; day pack community-daily.json (#5184)',
+		zenn: 'trends only; markdown drafts in assets/social/zenn-drafts/; day pack community-daily.json (#5184)',
 		fieldsweep: 'field sweep proposals, read only',
 	}
 );

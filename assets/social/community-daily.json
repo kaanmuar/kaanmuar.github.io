@@ -1,0 +1,601 @@
+{
+ "version": 1,
+ "ticket": 5184,
+ "day": "2026-12-12",
+ "generatedAt": "2026-12-12T17:03:51.534Z",
+ "agents": [
+  "scout",
+  "composer",
+  "studio",
+  "publisher"
+ ],
+ "scout": {
+  "agent": "scout",
+  "at": "2026-12-12T17:03:51.534Z",
+  "faces": {
+   "en": "qalaburlreview",
+   "es": "qaurlreview"
+  },
+  "secrets": {
+   "DEVTO_API_KEY": false,
+   "DEVTO_API_KEY_ES": false,
+   "QIITA_TOKEN": false,
+   "QIITA_TOKEN_ES": false,
+   "GEMINI_API_KEY": false
+  },
+  "eligibleInWindow": 151,
+  "sampleKeys": [
+   "auto-2026-11-20/58-u-azzawizahnaesthetik-at",
+   "auto-2026-11-20/63-u-bagnaracentroodontologico-com",
+   "auto-2026-11-21/21-u-be10x-com",
+   "auto-2026-11-22/20-u-boatlagoonyachting-com",
+   "auto-2026-12-09/07-u-indianatravelperu-com"
+  ],
+  "pendingHuman": 9,
+  "pendingByNetwork": {
+   "hn": 3,
+   "lobsters": 3,
+   "zenn": 3
+  },
+  "networks": [
+   {
+    "id": "devto",
+    "name": "DEV",
+    "mode": "api-article",
+    "exists": {
+     "en": true,
+     "es": false
+    },
+    "pending": 0,
+    "access": "Article poster ready; engagement stays trends-only (no comment/react API)."
+   },
+   {
+    "id": "qiita",
+    "name": "Qiita",
+    "mode": "api-draft",
+    "exists": {
+     "en": false,
+     "es": true
+    },
+    "pending": 0,
+    "access": "scripts/qiita-queue.js; never auto-publish. Engagement trends-only. Media: media/community-networks/."
+   },
+   {
+    "id": "zenn",
+    "name": "Zenn",
+    "mode": "github-sync-draft",
+    "exists": {
+     "en": false,
+     "es": false
+    },
+    "pending": 3,
+    "access": "No public write API; GitHub sync only. Engagement trends-only."
+   },
+   {
+    "id": "hn",
+    "name": "Hacker News",
+    "mode": "human-submit",
+    "exists": {
+     "en": false,
+     "es": false
+    },
+    "pending": 3,
+    "access": "community-drafts.js suggestions only. Engagement trends-only (#1988)."
+   },
+   {
+    "id": "lobsters",
+    "name": "Lobsters",
+    "mode": "human-submit",
+    "exists": {
+     "en": false,
+     "es": false
+    },
+    "pending": 3,
+    "access": "community-drafts.js suggestions only. Engagement trends-only (#1988)."
+   },
+   {
+    "id": "stackexchange",
+    "name": "Stack Exchange",
+    "mode": "human-answer",
+    "exists": {
+     "en": false,
+     "es": false
+    },
+    "pending": 0,
+    "access": "Human answers only. Engagement trends-only (#1988)."
+   }
+  ],
+  "trendsOnly": true,
+  "note": "Engagement acts stay false on these networks (#1988)."
+ },
+ "composer": {
+  "agent": "composer",
+  "at": "2026-12-12T17:03:51.534Z",
+  "ai": false,
+  "count": 5,
+  "packs": [
+   {
+    "id": "runs-3/123-wien",
+    "kind": "review",
+    "lang": "en",
+    "date": "2027-03-17",
+    "titles": {
+     "hub": "Vienna's city map: 183 unnamed boxes.",
+     "hn": "Show HN: Vienna's city map: 183 unnamed boxes.",
+     "lobsters": "Vienna's city map: 183 unnamed boxes.",
+     "devto": "Vienna's city map: 183 unnamed boxes.",
+     "qiita": "Vienna's city map: 183 unnamed boxes.",
+     "zenn": "Vienna's city map: 183 unnamed boxes.",
+     "stackexchange": "How to check: Vienna's city map: 183 unnamed boxes.",
+     "short": "Vienna's city map: 183 unnamed boxes."
+    },
+    "tags": {
+     "qiita": [
+      "Accessibility",
+      "Forms",
+      "SmartCity",
+      "QA",
+      "QAlab"
+     ],
+     "devto": [
+      "accessibility",
+      "forms",
+      "smartcity",
+      "qa"
+     ],
+     "lobsters": [
+      "a11y"
+     ],
+     "zenn": "Accessibility, Forms, SmartCity, QA, QAlab",
+     "hn": [],
+     "stackexchange": [
+      "Accessibility",
+      "Forms",
+      "SmartCity",
+      "QA",
+      "QAlab"
+     ]
+    },
+    "bodies": {
+     "hn": "HSTS with preload, a content security policy, security.txt, a sitemap, and a meta description on every page analyzed. But on /stadtplan/, 183 of 188 inputs, mostly layer checkboxes, have no label to announce.",
+     "lobsters": "HSTS with preload, a content security policy, security.txt, a sitemap, and a meta description on every page analyzed. But on /stadtplan/, 183 of 188 inputs, mostly layer checkboxes, have no label to announce.",
+     "stackexchange": "Question-shaped takeaway:\n\nHSTS with preload, a content security policy, security.txt, a sitemap, and a meta description on every page analyzed. But on /stadtplan/, 183 of 188 inputs, mostly layer checkboxes, have no label to announce.\n\nOutline:\n1. Restate the constraint.\n2. Point to public signals.\n3. One concrete check.\n4. Limits.\n\nDisclosure: I maintain QA-lab URL Review, a tool that analyzes public web pages for QA and accessibility signals.",
+     "zennFileHint": "assets/social/zenn-drafts/runs-3-123-wien.md",
+     "hub": "https://carlosandmunoz.com/social/runs-3/123-wien.html",
+     "cta": "https://carlosandmunoz.com/qa-review.html"
+    },
+    "jpReview": "JP review before publish: keep technical terms (HSTS, CSP, Lighthouse) in Latin script; tone = です/ます; do not invent scores. Hub: https://carlosandmunoz.com/social/runs-3/123-wien.html",
+    "media": {
+     "card": "media/social-posts/runs-3/feed/123-wien.jpg",
+     "clip": null,
+     "brand": {
+      "en": "media/community-networks/en",
+      "es": "media/community-networks/es"
+     }
+    },
+    "analytics": {
+     "ledgerKeys": [
+      "devto",
+      "qiita"
+     ],
+     "humanQueue": "community-drafts"
+    },
+    "ai": null
+   },
+   {
+    "id": "runs-3/121-culturabogota",
+    "kind": "review",
+    "lang": "en",
+    "date": "2027-03-16",
+    "titles": {
+     "hub": "Cultura Bogotá keeps Universal Analytics.",
+     "hn": "Show HN: Cultura Bogotá keeps Universal Analytics.",
+     "lobsters": "Cultura Bogotá keeps Universal Analytics.",
+     "devto": "Cultura Bogotá keeps Universal Analytics.",
+     "qiita": "Cultura Bogotá keeps Universal Analytics.",
+     "zenn": "Cultura Bogotá keeps Universal Analytics.",
+     "stackexchange": "How to check: Cultura Bogotá keeps Universal Analytics.",
+     "short": "Cultura Bogotá keeps Universal Analytics."
+    },
+    "tags": {
+     "qiita": [
+      "Analytics",
+      "GA4",
+      "Culture",
+      "QA",
+      "QAlab"
+     ],
+     "devto": [
+      "analytics",
+      "ga4",
+      "culture",
+      "qa"
+     ],
+     "lobsters": [
+      "testing"
+     ],
+     "zenn": "Analytics, GA4, Culture, QA, QAlab",
+     "hn": [],
+     "stackexchange": [
+      "Analytics",
+      "GA4",
+      "Culture",
+      "QA",
+      "QAlab"
+     ]
+    },
+    "bodies": {
+     "hn": "nosniff, a strict Referrer-Policy, framing limited to its origin, a canonical, and language alternates that link back. But beside GA4 the page still loads UA-3599876-14, which has collected nothing since July 2024.",
+     "lobsters": "nosniff, a strict Referrer-Policy, framing limited to its origin, a canonical, and language alternates that link back. But beside GA4 the page still loads UA-3599876-14, which has collected nothing since July 2024.",
+     "stackexchange": "Question-shaped takeaway:\n\nnosniff, a strict Referrer-Policy, framing limited to its origin, a canonical, and language alternates that link back. But beside GA4 the page still loads UA-3599876-14, which has collected nothing since July 2024.\n\nOutline:\n1. Restate the constraint.\n2. Point to public signals.\n3. One concrete check.\n4. Limits.\n\nDisclosure: I maintain QA-lab URL Review, a tool that analyzes public web pages for QA and accessibility signals.",
+     "zennFileHint": "assets/social/zenn-drafts/runs-3-121-culturabogota.md",
+     "hub": "https://carlosandmunoz.com/social/runs-3/121-culturabogota.html",
+     "cta": "https://carlosandmunoz.com/qa-review.html"
+    },
+    "jpReview": "JP review before publish: keep technical terms (HSTS, CSP, Lighthouse) in Latin script; tone = です/ます; do not invent scores. Hub: https://carlosandmunoz.com/social/runs-3/121-culturabogota.html",
+    "media": {
+     "card": "media/social-posts/runs-3/feed/121-culturabogota.jpg",
+     "clip": null,
+     "brand": {
+      "en": "media/community-networks/en",
+      "es": "media/community-networks/es"
+     }
+    },
+    "analytics": {
+     "ledgerKeys": [
+      "devto",
+      "qiita"
+     ],
+     "humanQueue": "community-drafts"
+    },
+    "ai": null
+   },
+   {
+    "id": "runs-3/122-berlin",
+    "kind": "review",
+    "lang": "en",
+    "date": "2027-03-16",
+    "titles": {
+     "hub": "Berlin.de's hreflang leaves out German.",
+     "hn": "Show HN: Berlin.de's hreflang leaves out German.",
+     "lobsters": "Berlin.de's hreflang leaves out German.",
+     "devto": "Berlin.de's hreflang leaves out German.",
+     "qiita": "Berlin.de's hreflang leaves out German.",
+     "zenn": "Berlin.de's hreflang leaves out German.",
+     "stackexchange": "How to check: Berlin.de's hreflang leaves out German.",
+     "short": "Berlin.de's hreflang leaves out German."
+    },
+    "tags": {
+     "qiita": [
+      "SEO",
+      "Hreflang",
+      "i18n",
+      "QA",
+      "QAlab"
+     ],
+     "devto": [
+      "seo",
+      "hreflang",
+      "i18n",
+      "qa"
+     ],
+     "lobsters": [
+      "testing"
+     ],
+     "zenn": "SEO, Hreflang, i18n, QA, QAlab",
+     "hn": [],
+     "stackexchange": [
+      "SEO",
+      "Hreflang",
+      "i18n",
+      "QA",
+      "QAlab"
+     ]
+    },
+    "bodies": {
+     "hn": "security.txt, one-year HSTS, nosniff, a content security policy, and a sitemap index. But the home page lists its English, French, Polish, and other versions in hreflang and skips German, the page itself.",
+     "lobsters": "security.txt, one-year HSTS, nosniff, a content security policy, and a sitemap index. But the home page lists its English, French, Polish, and other versions in hreflang and skips German, the page itself.",
+     "stackexchange": "Question-shaped takeaway:\n\nsecurity.txt, one-year HSTS, nosniff, a content security policy, and a sitemap index. But the home page lists its English, French, Polish, and other versions in hreflang and skips German, the page itself.\n\nOutline:\n1. Restate the constraint.\n2. Point to public signals.\n3. One concrete check.\n4. Limits.\n\nDisclosure: I maintain QA-lab URL Review, a tool that analyzes public web pages for QA and accessibility signals.",
+     "zennFileHint": "assets/social/zenn-drafts/runs-3-122-berlin.md",
+     "hub": "https://carlosandmunoz.com/social/runs-3/122-berlin.html",
+     "cta": "https://carlosandmunoz.com/qa-review.html"
+    },
+    "jpReview": "JP review before publish: keep technical terms (HSTS, CSP, Lighthouse) in Latin script; tone = です/ます; do not invent scores. Hub: https://carlosandmunoz.com/social/runs-3/122-berlin.html",
+    "media": {
+     "card": "media/social-posts/runs-3/feed/122-berlin.jpg",
+     "clip": null,
+     "brand": {
+      "en": "media/community-networks/en",
+      "es": "media/community-networks/es"
+     }
+    },
+    "analytics": {
+     "ledgerKeys": [
+      "devto",
+      "qiita"
+     ],
+     "humanQueue": "community-drafts"
+    },
+    "ai": null
+   },
+   {
+    "id": "runs-3/119-msc",
+    "kind": "review",
+    "lang": "en",
+    "date": "2027-03-15",
+    "titles": {
+     "hub": "MSC: Tag Manager with no consent tool.",
+     "hn": "Show HN: MSC: Tag Manager with no consent tool.",
+     "lobsters": "MSC: Tag Manager with no consent tool.",
+     "devto": "MSC: Tag Manager with no consent tool.",
+     "qiita": "MSC: Tag Manager with no consent tool.",
+     "zenn": "MSC: Tag Manager with no consent tool.",
+     "stackexchange": "How to check: MSC: Tag Manager with no consent tool.",
+     "short": "MSC: Tag Manager with no consent tool."
+    },
+    "tags": {
+     "qiita": [
+      "Analytics",
+      "Consent",
+      "Sustainability",
+      "QA",
+      "QAlab"
+     ],
+     "devto": [
+      "analytics",
+      "consent",
+      "sustainability",
+      "qa"
+     ],
+     "lobsters": [
+      "web"
+     ],
+     "zenn": "Analytics, Consent, Sustainability, QA, QAlab",
+     "hn": [],
+     "stackexchange": [
+      "Analytics",
+      "Consent",
+      "Sustainability",
+      "QA",
+      "QAlab"
+     ]
+    },
+    "bodies": {
+     "hn": "Every image analyzed has alt text, every page a meta description, cookies are Secure, and an llms.txt is published. But Google Tag Manager loads and no consent tool or Consent Mode default appears in the HTML.",
+     "lobsters": "Every image analyzed has alt text, every page a meta description, cookies are Secure, and an llms.txt is published. But Google Tag Manager loads and no consent tool or Consent Mode default appears in the HTML.",
+     "stackexchange": "Question-shaped takeaway:\n\nEvery image analyzed has alt text, every page a meta description, cookies are Secure, and an llms.txt is published. But Google Tag Manager loads and no consent tool or Consent Mode default appears in the HTML.\n\nOutline:\n1. Restate the constraint.\n2. Point to public signals.\n3. One concrete check.\n4. Limits.\n\nDisclosure: I maintain QA-lab URL Review, a tool that analyzes public web pages for QA and accessibility signals.",
+     "zennFileHint": "assets/social/zenn-drafts/runs-3-119-msc.md",
+     "hub": "https://carlosandmunoz.com/social/runs-3/119-msc.html",
+     "cta": "https://carlosandmunoz.com/qa-review.html"
+    },
+    "jpReview": "JP review before publish: keep technical terms (HSTS, CSP, Lighthouse) in Latin script; tone = です/ます; do not invent scores. Hub: https://carlosandmunoz.com/social/runs-3/119-msc.html",
+    "media": {
+     "card": "media/social-posts/runs-3/feed/119-msc.jpg",
+     "clip": null,
+     "brand": {
+      "en": "media/community-networks/en",
+      "es": "media/community-networks/es"
+     }
+    },
+    "analytics": {
+     "ledgerKeys": [
+      "devto",
+      "qiita"
+     ],
+     "humanQueue": "community-drafts"
+    },
+    "ai": null
+   },
+   {
+    "id": "runs-3/120-idpc",
+    "kind": "review",
+    "lang": "en",
+    "date": "2027-03-15",
+    "titles": {
+     "hub": "IDPC hides its participation pages.",
+     "hn": "Show HN: IDPC hides its participation pages.",
+     "lobsters": "IDPC hides its participation pages.",
+     "devto": "IDPC hides its participation pages.",
+     "qiita": "IDPC hides its participation pages.",
+     "zenn": "IDPC hides its participation pages.",
+     "stackexchange": "How to check: IDPC hides its participation pages.",
+     "short": "IDPC hides its participation pages."
+    },
+    "tags": {
+     "qiita": [
+      "SEO",
+      "Indexing",
+      "Heritage",
+      "QA",
+      "QAlab"
+     ],
+     "devto": [
+      "seo",
+      "indexing",
+      "heritage",
+      "qa"
+     ],
+     "lobsters": [
+      "testing"
+     ],
+     "zenn": "SEO, Indexing, Heritage, QA, QAlab",
+     "hn": [],
+     "stackexchange": [
+      "SEO",
+      "Indexing",
+      "Heritage",
+      "QA",
+      "QAlab"
+     ]
+    },
+    "bodies": {
+     "hn": "Two-year HSTS, nosniff, framing limited to its origin, structured data, and a meta description on every page analyzed. But /transparencia/menu-participa and two pages under it tell search engines noindex.",
+     "lobsters": "Two-year HSTS, nosniff, framing limited to its origin, structured data, and a meta description on every page analyzed. But /transparencia/menu-participa and two pages under it tell search engines noindex.",
+     "stackexchange": "Question-shaped takeaway:\n\nTwo-year HSTS, nosniff, framing limited to its origin, structured data, and a meta description on every page analyzed. But /transparencia/menu-participa and two pages under it tell search engines noindex.\n\nOutline:\n1. Restate the constraint.\n2. Point to public signals.\n3. One concrete check.\n4. Limits.\n\nDisclosure: I maintain QA-lab URL Review, a tool that analyzes public web pages for QA and accessibility signals.",
+     "zennFileHint": "assets/social/zenn-drafts/runs-3-120-idpc.md",
+     "hub": "https://carlosandmunoz.com/social/runs-3/120-idpc.html",
+     "cta": "https://carlosandmunoz.com/qa-review.html"
+    },
+    "jpReview": "JP review before publish: keep technical terms (HSTS, CSP, Lighthouse) in Latin script; tone = です/ます; do not invent scores. Hub: https://carlosandmunoz.com/social/runs-3/120-idpc.html",
+    "media": {
+     "card": "media/social-posts/runs-3/feed/120-idpc.jpg",
+     "clip": null,
+     "brand": {
+      "en": "media/community-networks/en",
+      "es": "media/community-networks/es"
+     }
+    },
+    "analytics": {
+     "ledgerKeys": [
+      "devto",
+      "qiita"
+     ],
+     "humanQueue": "community-drafts"
+    },
+    "ai": null
+   }
+  ]
+ },
+ "studio": {
+  "agent": "studio",
+  "at": "2026-12-12T17:03:51.534Z",
+  "root": "media/community-networks",
+  "inventory": {
+   "en": {
+    "branding": [
+     "contact-sheet.source.txt"
+    ],
+    "icons": [
+     "qa-lab-32.png"
+    ],
+    "avatars": [
+     "devto.source.txt",
+     "qiita.source.txt"
+    ],
+    "banners": [
+     "README.md"
+    ],
+    "graphs": [
+     "README.md"
+    ],
+    "infographs": [
+     "README.md"
+    ],
+    "analytics": [
+     "README.md"
+    ],
+    "clips": [
+     "README.md"
+    ]
+   },
+   "es": {
+    "branding": [
+     "contact-sheet.source.txt"
+    ],
+    "icons": [
+     "qa-lab-32.png"
+    ],
+    "avatars": [
+     "devto.source.txt",
+     "qiita.source.txt"
+    ],
+    "banners": [
+     "README.md"
+    ],
+    "graphs": [
+     "README.md"
+    ],
+    "infographs": [
+     "README.md"
+    ],
+    "analytics": [
+     "README.md"
+    ],
+    "clips": [
+     "README.md"
+    ]
+   }
+  },
+  "missingSlots": [],
+  "cards": [
+   {
+    "id": "runs-3/123-wien",
+    "card": "media/social-posts/runs-3/feed/123-wien.jpg",
+    "cardOk": true,
+    "clip": null
+   },
+   {
+    "id": "runs-3/121-culturabogota",
+    "card": "media/social-posts/runs-3/feed/121-culturabogota.jpg",
+    "cardOk": true,
+    "clip": null
+   },
+   {
+    "id": "runs-3/122-berlin",
+    "card": "media/social-posts/runs-3/feed/122-berlin.jpg",
+    "cardOk": true,
+    "clip": null
+   },
+   {
+    "id": "runs-3/119-msc",
+    "card": "media/social-posts/runs-3/feed/119-msc.jpg",
+    "cardOk": true,
+    "clip": null
+   },
+   {
+    "id": "runs-3/120-idpc",
+    "card": "media/social-posts/runs-3/feed/120-idpc.jpg",
+    "cardOk": true,
+    "clip": null
+   }
+  ],
+  "clipPolicy": "Voiced clips stay on Buffer/open-social paths (social-clips.mdc); community articles reuse hub feed JPG cards.",
+  "pagesWeight": "Bulk video stays on batch Releases / CLIP_BASE — never commit into Pages (#4639)."
+ },
+ "publisher": {
+  "agent": "publisher",
+  "at": "2026-12-12T17:03:51.534Z",
+  "ledgers": {
+   "qiita": {
+    "file": "assets/social/qiita.json",
+    "sent": 0,
+    "failed": 0,
+    "missing": true
+   },
+   "devto": {
+    "file": "assets/social/devto.json",
+    "sent": 0,
+    "failed": 0,
+    "missing": true
+   },
+   "communityDrafts": "assets/social/community-drafts.json"
+  },
+  "actions": [
+   {
+    "workflow": "qiita.yml",
+    "ready": false,
+    "wait": "QIITA_TOKEN(+_ES)"
+   },
+   {
+    "workflow": "devto.yml",
+    "ready": false,
+    "wait": "DEVTO_API_KEY(+_ES)"
+   },
+   {
+    "workflow": "community-drafts.yml",
+    "cron": "12 16 * * *",
+    "ready": true,
+    "human": true,
+    "pending": 9
+   }
+  ],
+  "jarvis": "STAGE copy points Carlos at community-daily.json + community-drafts.json for human submit.",
+  "never": [
+   "auto-upvote",
+   "auto-comment",
+   "auto-publish-qiita",
+   "auto-submit-hn"
+  ]
+ },
+ "digest": "Community daily (2026-12-12) — 4 agents\nScout: 151 eligible, 9 human pending; secrets qiita_es=false devto=false\nComposer: 5 packs\nStudio: 5/5 cards ok; 0 empty media slots\nPublisher: 1/3 workflows ready"
+}
