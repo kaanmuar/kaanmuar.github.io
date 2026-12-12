@@ -1,5 +1,5 @@
 {
- "since": "2026-12-12T00:20:08.289Z",
+ "since": "2026-12-12T01:23:10.085Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
@@ -784,14 +784,30 @@
   "lagaceta.com.ar": "2026-12-12",
   "lanacion.com.ar": "2026-12-12",
   "lapesetagourmet.com": "2026-12-12",
-  "lagourmeteria.com.ar": "2026-12-12"
+  "lagourmeteria.com.ar": "2026-12-12",
+  "langhamhotels.com": "2026-12-12",
+  "lantransporte.com.co": "2026-12-12",
+  "lapeluqueria246.ecometri.shop": "2026-12-12",
+  "lapopularpizzaypan.cl": "2026-12-12",
+  "laprensa.com.ar": "2026-12-12",
+  "laprovence.com": "2026-12-12",
+  "last.fm": "2026-12-12",
+  "leaders.jo": "2026-12-12",
+  "lapsi.al": "2026-12-12",
+  "larelojeria.cl": "2026-12-12",
+  "lasalle.edu.co": "2026-12-12",
+  "lascanasrestaurant.com": "2026-12-12"
  },
  "recent": [
+  "pf-img-format",
+  "pf-img-size",
   "an-firing",
-  "pf-home",
-  "an-firing",
-  "a11y-labels",
-  "seo-broken-links"
+  "geo-crawlers",
+  "a11y-labels"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2026-12-12",
+  "count": 12,
+  "at": "2026-12-12T04:29:38.057Z"
+ }
 }

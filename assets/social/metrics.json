@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-12T00:28:01.745Z",
+ "updatedAt": "2026-12-12T04:34:20.273Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -2474,6 +2474,10 @@
   "auto-2026-11-20/46-u-autocarejersey-com": {
    "telegram": {
     "views": 1
+   },
+   "linkedin": {
+    "impressions": 1,
+    "comments": 1
    }
   },
   "auto-2026-11-20/51-u-avellanedaropa-com": {
@@ -3646,6 +3650,11 @@
   "auto-2026-12-09/06-u-index-education-com": {
    "telegram": {
     "views": 1
+   },
+   "linkedin": {
+    "impressions": 4,
+    "likes": 1,
+    "comments": 2
    }
   },
   "auto-2026-12-09/09-u-importacionesclimatec-com": {
@@ -3659,6 +3668,11 @@
    },
    "x": {
     "impressions": 1
+   }
+  },
+  "auto-2026-12-10/01-u-jobsicle-mv": {
+   "telegram": {
+    "views": 1
    }
   },
   "auto-2026-12-10/02-u-isselectricidad-com": {
@@ -3703,6 +3717,12 @@
   "auto-2026-12-10/08-u-joyn-de": {
    "telegram": {
     "views": 1
+   }
+  },
+  "auto-2026-12-11/07-u-kawarji-com": {
+   "linkedin": {
+    "impressions": 1,
+    "comments": 1
    }
   },
   "battle-vs-2026-11/01-vs-seo-scorecard": {
@@ -4667,6 +4687,11 @@
     "views": 1
    }
   },
+  "launch-2026-10/fr/layers": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "launch-2026-10/fr/security": {
    "telegram": {
     "views": 1
@@ -4912,6 +4937,11 @@
     "views": 1
    }
   },
+  "live/2026-12-12": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "problem-seeds-2026-12/01-seed-01-traffic-flat": {
    "telegram": {
     "views": 1
@@ -5000,9 +5030,19 @@
     "views": 1
    }
   },
+  "problem-seeds-2026-12/10-seed-13-agency-ci": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "problem-seeds-2026-12b/01-seed-02-gsc-clicks": {
    "telegram": {
     "views": 1
+   },
+   "linkedin": {
+    "impressions": 1,
+    "views": 1,
+    "comments": 1
    }
   },
   "promo-social-hub-2026-10/01-one-page-en": {
@@ -5754,11 +5794,17 @@
   "runs-100/32-ikea": {
    "telegram": {
     "views": 1
+   },
+   "linkedin": {
+    "impressions": 1
    }
   },
   "runs-100/33-gutenberg": {
    "telegram": {
     "views": 1
+   },
+   "linkedin": {
+    "impressions": 1
    }
   },
   "runs-2026-10/01-govuk": {
@@ -6219,10 +6265,6 @@
     "views": 8,
     "likes": 3,
     "comments": 1
-   },
-   "facebook": {
-    "impressions": 1,
-    "likes": 1
    }
   },
   "tips-2026-10/08-input-names": {
@@ -6348,10 +6390,6 @@
    }
   },
   "tips-2026-10/13-consent-before": {
-   "facebook": {
-    "impressions": 1,
-    "likes": 1
-   },
    "telegram": {
     "views": 4
    },
@@ -6705,16 +6743,17 @@
  },
  "pages": {
   "Facebook Page": {
-   "asked": 447,
-   "answered": 447,
-   "insights": 447
+   "asked": 453,
+   "answered": 452,
+   "insights": 452,
+   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"AkIF_i4xcvTZA0Sdk0myoMI\"}"
   }
  },
  "channels": {
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2026-12-12T00:28:01.745Z",
+   "at": "2026-12-12T04:34:20.273Z",
    "history": [
     {
      "date": "2026-11-05",
