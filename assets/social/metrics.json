@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-12T20:29:21.698Z",
+ "updatedAt": "2026-12-12T23:07:22.338Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -2500,6 +2500,18 @@
     "impressions": 1
    }
   },
+  "auto-2026-11-20/52-u-aventurandoxelmundo-mystrikingly-com": {
+   "linkedin": {
+    "impressions": 1,
+    "comments": 1
+   }
+  },
+  "auto-2026-11-20/57-u-azorafly-com": {
+   "linkedin": {
+    "impressions": 1,
+    "comments": 1
+   }
+  },
   "auto-2026-11-21/01-u-kfintech-com": {
    "telegram": {
     "views": 2
@@ -3818,6 +3830,12 @@
     "impressions": 3
    }
   },
+  "auto-2026-12-10/07-u-itc-edu-py": {
+   "linkedin": {
+    "impressions": 4,
+    "comments": 1
+   }
+  },
   "auto-2026-12-10/08-u-iteso-mx": {
    "x": {
     "impressions": 13
@@ -3835,14 +3853,30 @@
     "impressions": 7
    }
   },
+  "auto-2026-12-11/01-u-kardexia-es": {
+   "linkedin": {
+    "impressions": 1,
+    "comments": 1
+   }
+  },
   "auto-2026-12-11/01-u-kinderpluszahnarzt-berlin": {
    "telegram": {
     "views": 1
+   },
+   "linkedin": {
+    "impressions": 1,
+    "comments": 1
    }
   },
   "auto-2026-12-11/02-u-karlselectrical-ie": {
    "x": {
     "impressions": 2
+   }
+  },
+  "auto-2026-12-11/02-u-kineactiv-cl": {
+   "linkedin": {
+    "impressions": 4,
+    "comments": 1
    }
   },
   "auto-2026-12-11/03-u-kashin-app": {
@@ -3929,6 +3963,11 @@
   "blow-push-free-first-2026-12/04-free-04-agency": {
    "telegram": {
     "views": 1
+   },
+   "linkedin": {
+    "impressions": 1,
+    "views": 1,
+    "comments": 1
    }
   },
   "compare-2026-11/01-quiz-berlin-vienna": {
@@ -5202,6 +5241,13 @@
     "impressions": 8
    }
   },
+  "problem-seeds-2026-12b/02-seed-07-tls-chains": {
+   "linkedin": {
+    "impressions": 2,
+    "views": 1,
+    "comments": 1
+   }
+  },
   "promo-social-hub-2026-10/01-one-page-en": {
    "linkedin": {
     "impressions": 7,
@@ -5970,6 +6016,11 @@
     "impressions": 3
    }
   },
+  "runs-100/35-eff": {
+   "linkedin": {
+    "impressions": 1
+   }
+  },
   "runs-2026-10/01-govuk": {
    "telegram": {
     "views": 2
@@ -6507,7 +6558,7 @@
     "impressions": 3
    },
    "telegram": {
-    "views": 367
+    "views": 368
    },
    "reddit": {
     "likes": 1
@@ -6911,7 +6962,7 @@
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2026-12-12T20:29:21.698Z",
+   "at": "2026-12-12T23:07:22.338Z",
    "history": [
     {
      "date": "2026-11-05",
