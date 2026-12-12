@@ -848,15 +848,13 @@ async function bookingCallback(req, res) {
 			code: String(req.query.code || ''),
 			redirect: BOOKING_REDIRECT,
 		});
-		await db
-			.doc('booking_private/google')
-			.set({
-				refresh: got.refresh,
-				email: got.email,
-				scope: got.scope,
-				connectedAt: new Date().toISOString(),
-				error: '',
-			});
+		await db.doc('booking_private/google').set({
+			refresh: got.refresh,
+			email: got.email,
+			scope: got.scope,
+			connectedAt: new Date().toISOString(),
+			error: '',
+		});
 		bookingToken = { value: '', until: 0 };
 		bookingPage(
 			res,
@@ -1554,7 +1552,9 @@ async function loadCvLeads(start, end) {
 async function sendCvLeadsReport(period) {
 	const window = reportWindow(period, new Date());
 	const id = 'cv-leads-' + period + '-' + window.label;
-	const leads = (await loadCvLeads(window.start, window.end)).filter((row) => !row.test && !cvTraffic.isTestTraffic(row));
+	const leads = (await loadCvLeads(window.start, window.end)).filter(
+		(row) => !row.test && !cvTraffic.isTestTraffic(row)
+	);
 	if (!leads.length) return null;
 	const ref = getFirestore().collection('site_reports').doc(id);
 	const claimed = await getFirestore().runTransaction(async (tx) => {
@@ -1615,62 +1615,64 @@ exports.emailMonthlyCvLeadsReport = scheduled(withMail, 'emailMonthlyCvLeadsRepo
 	(await mailOn('cvLeadsMonthly')) ? sendCvLeadsReport('monthly') : 'mail off in Jarvis settings'
 );
 
-exports.noteCvLead = functions.runWith({ maxInstances: 10, secrets: SECRETS.mail }).https.onRequest(async (req, res) => {
-	const origin = String(req.get('origin') || '');
-	const allowed = CV_ORIGINS.has(origin);
-	res.set('Access-Control-Allow-Origin', allowed ? origin : 'https://carlosandmunoz.com');
-	res.set('Access-Control-Allow-Methods', 'POST, OPTIONS');
-	res.set('Access-Control-Allow-Headers', 'Content-Type');
-	res.set('Cache-Control', 'no-store');
-	if (req.method === 'OPTIONS') {
+exports.noteCvLead = functions
+	.runWith({ maxInstances: 10, secrets: SECRETS.mail })
+	.https.onRequest(async (req, res) => {
+		const origin = String(req.get('origin') || '');
+		const allowed = CV_ORIGINS.has(origin);
+		res.set('Access-Control-Allow-Origin', allowed ? origin : 'https://carlosandmunoz.com');
+		res.set('Access-Control-Allow-Methods', 'POST, OPTIONS');
+		res.set('Access-Control-Allow-Headers', 'Content-Type');
+		res.set('Cache-Control', 'no-store');
+		if (req.method === 'OPTIONS') {
+			res.status(204).send('');
+			return;
+		}
+		if (!allowed || req.method !== 'POST') {
+			res.status(allowed ? 405 : 403).json({ ok: false, error: 'This page cannot note a CV lead.' });
+			return;
+		}
+		const body = req.body || {};
+		const check = cvLeadEmail.isAcceptableLeadEmail(body.email);
+		if (!check.ok) {
+			res.status(400).json({ ok: false, error: 'Enter a real email address.', reason: check.reason });
+			return;
+		}
+		const action = /^(export|share|download)$/.test(String(body.action || '')) ? String(body.action) : 'export';
+		const record = {
+			email: check.email,
+			action: action,
+			name: clip(body.name || (action === 'share' ? 'share_cv' : 'export_cv'), 40),
+			label: clip(body.label || '', 80),
+			lang: clip(body.lang || 'en', 12) || 'en',
+			page: clip(body.page || 'index.html', 80) || 'index.html',
+			title: clip(body.title || '', 120),
+			referrerHost: clip(body.referrerHost || '', 80),
+			screen: body.screen === 'phone' ? 'phone' : 'desktop',
+			timezone: clip(body.timezone || '', 60),
+			languages: clip(body.languages || '', 80),
+			ip: clip(req.ip || '', 80),
+			userAgent: clip(req.get('user-agent'), 300),
+			acceptLanguage: clip(req.get('accept-language'), 120),
+			country: clip(req.get('x-appengine-country') || '', 8),
+			region: clip(decodePlace(req.get('x-appengine-region') || ''), 80),
+			city: clip(decodePlace(req.get('x-appengine-city') || ''), 80),
+			test: false,
+			createdAt: FieldValue.serverTimestamp(),
+		};
+		if (cvTraffic.isTestTraffic(record)) {
+			res.status(204).send('');
+			return;
+		}
+		try {
+			await getFirestore().collection('cv_leads').add(record);
+		} catch (error) {
+			console.error('CV lead note failed:', error);
+			res.status(500).json({ ok: false, error: 'The lead was not saved.' });
+			return;
+		}
 		res.status(204).send('');
-		return;
-	}
-	if (!allowed || req.method !== 'POST') {
-		res.status(allowed ? 405 : 403).json({ ok: false, error: 'This page cannot note a CV lead.' });
-		return;
-	}
-	const body = req.body || {};
-	const check = cvLeadEmail.isAcceptableLeadEmail(body.email);
-	if (!check.ok) {
-		res.status(400).json({ ok: false, error: 'Enter a real email address.', reason: check.reason });
-		return;
-	}
-	const action = /^(export|share|download)$/.test(String(body.action || '')) ? String(body.action) : 'export';
-	const record = {
-		email: check.email,
-		action: action,
-		name: clip(body.name || (action === 'share' ? 'share_cv' : 'export_cv'), 40),
-		label: clip(body.label || '', 80),
-		lang: clip(body.lang || 'en', 12) || 'en',
-		page: clip(body.page || 'index.html', 80) || 'index.html',
-		title: clip(body.title || '', 120),
-		referrerHost: clip(body.referrerHost || '', 80),
-		screen: body.screen === 'phone' ? 'phone' : 'desktop',
-		timezone: clip(body.timezone || '', 60),
-		languages: clip(body.languages || '', 80),
-		ip: clip(req.ip || '', 80),
-		userAgent: clip(req.get('user-agent'), 300),
-		acceptLanguage: clip(req.get('accept-language'), 120),
-		country: clip(req.get('x-appengine-country') || '', 8),
-		region: clip(decodePlace(req.get('x-appengine-region') || ''), 80),
-		city: clip(decodePlace(req.get('x-appengine-city') || ''), 80),
-		test: false,
-		createdAt: FieldValue.serverTimestamp(),
-	};
-	if (cvTraffic.isTestTraffic(record)) {
-		res.status(204).send('');
-		return;
-	}
-	try {
-		await getFirestore().collection('cv_leads').add(record);
-	} catch (error) {
-		console.error('CV lead note failed:', error);
-		res.status(500).json({ ok: false, error: 'The lead was not saved.' });
-		return;
-	}
-	res.status(204).send('');
-});
+	});
 
 exports.notifyOwnerOnCvLead = withMail.firestore.document('cv_leads/{leadId}').onCreate(async (snap) => {
 	const data = snap.data() || {};
@@ -2121,8 +2123,7 @@ async function rerunFailure(group) {
 				passive: !!(group.intake && group.intake.reasonCode === 'compare'),
 				staging: !!(group.intake && group.intake.staging === true),
 				indexNowKey: (group.intake && group.intake.indexNowKey) || '',
-				indexNow:
-					group.intake && group.intake.indexNowKey ? { key: group.intake.indexNowKey } : undefined,
+				indexNow: group.intake && group.intake.indexNowKey ? { key: group.intake.indexNowKey } : undefined,
 				customer: true,
 				browse: browseForReview,
 				pagespeed: process.env.PAGESPEED_KEY ? (url) => urlReview.pageSpeed(url, process.env.PAGESPEED_KEY) : undefined,
@@ -3025,10 +3026,9 @@ async function recordEgressCrawl(url, source, reportId) {
 }
 
 function reviewFnBase() {
-	return String(process.env.REVIEW_FN_URL || 'https://us-central1-carlosm-interactive-cv.cloudfunctions.net/reviewUrl').replace(
-		/\/$/,
-		''
-	);
+	return String(
+		process.env.REVIEW_FN_URL || 'https://us-central1-carlosm-interactive-cv.cloudfunctions.net/reviewUrl'
+	).replace(/\/$/, '');
 }
 
 // The Places lookup of the Local check (#2067), counted per UTC day in url_review_places for Jarvis > Local (#2118).
@@ -3128,7 +3128,8 @@ async function ownerProofRows(email) {
 
 // Owner DMARC / TLS-RPT verdicts for a review of the asker's own proven host (#3777); null without consent or data.
 function ownerReportsLoader(email) {
-	return (host, kind) => dmarcStore.ownerReportsFor(reviewAuth.firestoreStore(getFirestore()), email, host, kind, Date.now());
+	return (host, kind) =>
+		dmarcStore.ownerReportsFor(reviewAuth.firestoreStore(getFirestore()), email, host, kind, Date.now());
 }
 
 // Site verification is off until REVIEW_VERIFY_KEY is set: no token is issued or checked.
@@ -3362,16 +3363,18 @@ async function evidencePdfForAccount(data, lang, variant, audience) {
 
 /** Resolve url_review_accounts by apiToken.id for MCP auth (#3626). */
 async function lookupApiTokenAccount(tokenId) {
-  const id = String(tokenId || "").replace(/[^a-f0-9]/g, "").slice(0, 16);
-  if (!reviewApiToken.ID_RE.test(id)) return null;
-  const snap = await getFirestore().collection("url_review_accounts").where("apiToken.id", "==", id).limit(1).get();
-  if (snap.empty) return null;
-  const doc = snap.docs[0];
-  return { email: doc.id, row: Object.assign({ email: doc.id }, doc.data() || {}) };
+	const id = String(tokenId || '')
+		.replace(/[^a-f0-9]/g, '')
+		.slice(0, 16);
+	if (!reviewApiToken.ID_RE.test(id)) return null;
+	const snap = await getFirestore().collection('url_review_accounts').where('apiToken.id', '==', id).limit(1).get();
+	if (snap.empty) return null;
+	const doc = snap.docs[0];
+	return { email: doc.id, row: Object.assign({ email: doc.id }, doc.data() || {}) };
 }
 
 function apiTokenAuthOpts(req) {
-  return { lookup: lookupApiTokenAccount, headers: req.headers || {} };
+	return { lookup: lookupApiTokenAccount, headers: req.headers || {} };
 }
 
 async function brandingForEmail(email) {
@@ -3426,7 +3429,10 @@ async function mailReportToAsker(record, promise) {
 	const prior = priorSnap && priorSnap.exists ? priorSnap.data() : null;
 	const watchPayload = watchMailDelta.mailPayloadAttach(prior, record, record.lang);
 	const pdf = await reportPdfFor(record, watchPayload);
-	const mail = customerMail.reportMail(record, Object.assign({ stopUrl, attached: !!pdf, promise, csatUrl }, watchPayload));
+	const mail = customerMail.reportMail(
+		record,
+		Object.assign({ stopUrl, attached: !!pdf, promise, csatUrl }, watchPayload)
+	);
 	const attachments = pdf ? [pdf] : [];
 	let sent;
 	if (watchMailIdem.isWatchRerun(record)) {
@@ -3441,8 +3447,7 @@ async function mailReportToAsker(record, promise) {
 			},
 		});
 		sent = watchMailIdem.mailedFromIdem(idem);
-		if (sent)
-			await sendReportMail(record.id, () => Promise.resolve(true), !!pdf);
+		if (sent) await sendReportMail(record.id, () => Promise.resolve(true), !!pdf);
 	} else {
 		sent = await sendReportMail(
 			record.id,
@@ -4434,7 +4439,6 @@ exports.legalWatch = require('firebase-functions/v2/scheduler').onSchedule(
 		})
 );
 
-
 const checkoutReconcile = require('./checkout-reconcile');
 
 // Checkout reconcile (#3837): daily compare of recent PayPal payment rows vs provider captures.
@@ -4491,7 +4495,6 @@ exports.checkoutReconcile = require('firebase-functions/v2/scheduler').onSchedul
 	},
 	() => track('checkoutReconcile', () => runCheckoutReconcile())
 );
-
 
 exports.outreachSweep = require('firebase-functions/v2/scheduler').onSchedule(
 	{
@@ -4764,7 +4767,11 @@ async function sendPilotReminders(db, now) {
 				.collection(watchSchedule.INTEREST_COLLECTION)
 				.doc(watchSchedule.interestIdOf(item.email))
 				.set(
-					{ email: item.email, pilotReminders: FieldValue.arrayUnion(item.key), pilotRemindedAt: new Date(now).toISOString() },
+					{
+						email: item.email,
+						pilotReminders: FieldValue.arrayUnion(item.key),
+						pilotRemindedAt: new Date(now).toISOString(),
+					},
 					{ merge: true }
 				);
 		} catch (error) {
@@ -4794,7 +4801,8 @@ async function watchReviews() {
 				db.runTransaction(async (tx) => {
 					const ref = db.collection(watchSchedule.COLLECTION).doc(row.id);
 					const fresh = await tx.get(ref);
-					if (!fresh.exists || !watchSchedule.isDue(Object.assign({ id: row.id }, fresh.data()), Date.now())) return false;
+					if (!fresh.exists || !watchSchedule.isDue(Object.assign({ id: row.id }, fresh.data()), Date.now()))
+						return false;
 					tx.set(ref, { leaseUntil: new Date(Date.now() + watchSchedule.LEASE_MS).toISOString() }, { merge: true });
 					return true;
 				}),
@@ -5189,12 +5197,10 @@ async function opsWatchdog() {
 			problems.push({ job: row.job, why: 'could not be checked: ' + error.message });
 		}
 	}
-	const review = await systemReview
-		.run({ fetch, token, now })
-		.catch((error) => ({
-			problems: [],
-			rows: [{ label: 'System review', value: 'could not run: ' + String(error.message || error).slice(0, 160) }],
-		}));
+	const review = await systemReview.run({ fetch, token, now }).catch((error) => ({
+		problems: [],
+		rows: [{ label: 'System review', value: 'could not run: ' + String(error.message || error).slice(0, 160) }],
+	}));
 	const jobProblems = problems.length;
 	problems.push(...review.problems.filter((p) => !problems.some((q) => q.job === p.job)));
 	const monday = new Date(now).getUTCDay() === 1;
@@ -6679,7 +6685,6 @@ async function reversePayment(ids, keys, testRun) {
 	return true;
 }
 
-
 // Stripe posts each event to /stripe-webhook/live or /stripe-webhook/test. Stub: verify + claim-once ack only (#3837).
 async function handleStripeWebhook(req, res, mode) {
 	await stripeWebhook.handle(req, res, {
@@ -6863,16 +6868,14 @@ async function reviewSignIn(req, res, pathName) {
 	}
 	const answer = (result) => {
 		if (result.ok)
-			res
-				.status(200)
-				.json({
-					ok: true,
-					session: result.session,
-					email: result.email,
-					provider: result.provider,
-					name: result.name || '',
-					picture: result.picture || '',
-				});
+			res.status(200).json({
+				ok: true,
+				session: result.session,
+				email: result.email,
+				provider: result.provider,
+				name: result.name || '',
+				picture: result.picture || '',
+			});
 		else res.status(result.status).json({ error: result.error, code: result.code || '' });
 	};
 	if (pathName.endsWith('/auth/email')) {
@@ -6995,12 +6998,7 @@ async function reviewEvidenceDownloadGet(req, res) {
 		return;
 	}
 	const lang = (req.query && req.query.lang) || data.lang;
-	const out = await evidencePdfForAccount(
-		data,
-		lang,
-		req.query && req.query.variant,
-		req.query && req.query.audience
-	);
+	const out = await evidencePdfForAccount(data, lang, req.query && req.query.variant, req.query && req.query.audience);
 	if (!out.ok) {
 		res.status(out.status || 500).json({ error: out.error, paymentRequired: out.paymentRequired || false });
 		return;
@@ -7028,7 +7026,8 @@ async function loadVerifiedShare(req) {
 	if (!shareSnap.exists) return { error: 'This share link expired or is not valid.', status: 403 };
 	const shareRow = shareSnap.data() || {};
 	if (reviewShare.shareRevoked(shareRow)) return { error: 'This share link was revoked.', status: 403 };
-	if (String(shareRow.reportId || '') !== id) return { error: 'This share link is not valid for this report.', status: 403 };
+	if (String(shareRow.reportId || '') !== id)
+		return { error: 'This share link is not valid for this report.', status: 403 };
 	const reviewSnap = await db.collection('url_reviews').doc(id).get();
 	if (!reviewSnap.exists) return { error: 'That report was not found.', status: 404 };
 	const data = reviewSnap.data() || {};
@@ -7113,7 +7112,7 @@ async function reviewAccount(req, res, pathName) {
 				agency: agencyOk,
 				branding: reviewAgency.publicBranding(accountRow),
 				agencyCi: agencyOk ? reviewAgency.publicWebhook(accountRow) : null,
-			apiToken: reviewApiToken.publicToken(accountRow),
+				apiToken: reviewApiToken.publicToken(accountRow),
 				bundles: Object.keys(urlReview.FULL_STACK_BUNDLES).map((id) => {
 					const row = urlReview.FULL_STACK_BUNDLES[id];
 					return { id: row.id, name: row.name, usd: row.cents / 100, frameworks: row.frameworks, tools: row.tools };
@@ -7217,12 +7216,10 @@ async function reviewAccount(req, res, pathName) {
 					},
 				};
 		await db.collection('url_review_accounts').doc(signedIn.email).set(patch, { merge: true });
-		res
-			.status(200)
-			.json({
-				ok: true,
-				branding: next.cleared ? null : { companyName: next.companyName, logoDataUrl: next.logoDataUrl },
-			});
+		res.status(200).json({
+			ok: true,
+			branding: next.cleared ? null : { companyName: next.companyName, logoDataUrl: next.logoDataUrl },
+		});
 		return;
 	}
 	if (pathName.endsWith('/account/agency-ci') && req.method === 'POST') {
@@ -7448,9 +7445,7 @@ async function reviewAccount(req, res, pathName) {
 			return;
 		}
 		const minted = evidenceDownload.mintDownloadToken(id, signedIn.email, { env: process.env });
-		const downloadUrl = minted.ok
-			? evidenceDownload.downloadPath(reviewFnBase(), id, minted.token)
-			: '';
+		const downloadUrl = minted.ok ? evidenceDownload.downloadPath(reviewFnBase(), id, minted.token) : '';
 		const sarifOut = evidenceSarif.sarif(data, { lang: body.lang || data.lang });
 		res.status(200).json({
 			ok: true,
@@ -7599,13 +7594,11 @@ async function reviewAccount(req, res, pathName) {
 		if (pathName.endsWith('/account/verify-check') && host) {
 			const found = await urlReview.proveOwner({ email: signedIn.email, siteToken: tokenFor }, host);
 			if (found.kind === 'site') await rememberSiteProof(signedIn.email, host, found.how, 'account');
-			res
-				.status(200)
-				.json(
-					Object.assign({ available: true, ok: found.kind === 'site', how: found.how || '' }, given, {
-						proofs: await proofs(),
-					})
-				);
+			res.status(200).json(
+				Object.assign({ available: true, ok: found.kind === 'site', how: found.how || '' }, given, {
+					proofs: await proofs(),
+				})
+			);
 			return;
 		}
 		res.status(200).json(Object.assign({ available: true }, given, { proofs: await proofs() }));
@@ -7665,17 +7658,25 @@ async function reviewAccount(req, res, pathName) {
 		return;
 	}
 	// Account API token for MCP full crawl (#3626). Any signed-in account; mint rotates the prior secret.
-	if (pathName.endsWith("/account/api-token") && req.method === "POST") {
+	if (pathName.endsWith('/account/api-token') && req.method === 'POST') {
 		const body = req.body || {};
-		if (body.termsAccepted !== true || (body.termsVersion !== urlReview.TERMS_VERSION && body.termsVersion !== urlReview.PREVIOUS_TERMS_VERSION)) {
-			res.status(400).json({ error: "Accept the current terms to mint an API token." });
+		if (
+			body.termsAccepted !== true ||
+			(body.termsVersion !== urlReview.TERMS_VERSION && body.termsVersion !== urlReview.PREVIOUS_TERMS_VERSION)
+		) {
+			res.status(400).json({ error: 'Accept the current terms to mint an API token.' });
 			return;
 		}
 		const made = reviewApiToken.mint(body.termsVersion || urlReview.TERMS_VERSION);
-		await db.collection("url_review_accounts").doc(signedIn.email).set({ apiToken: reviewApiToken.storedRow(made) }, { merge: true });
+		await db
+			.collection('url_review_accounts')
+			.doc(signedIn.email)
+			.set({ apiToken: reviewApiToken.storedRow(made) }, { merge: true });
 		res.status(200).json({
 			ok: true,
-			apiToken: Object.assign(reviewApiToken.publicToken({ apiToken: reviewApiToken.storedRow(made) }), { token: made.token })
+			apiToken: Object.assign(reviewApiToken.publicToken({ apiToken: reviewApiToken.storedRow(made) }), {
+				token: made.token,
+			}),
 		});
 		return;
 	}
@@ -8510,11 +8511,7 @@ exports.reviewUrl = functions
 					.trim()
 					.slice(0, 120);
 				await accountRef.set(accountWrite, { merge: true });
-				const interestId = require('crypto')
-					.createHash('sha256')
-					.update(input.email)
-					.digest('hex')
-					.slice(0, 32);
+				const interestId = require('crypto').createHash('sha256').update(input.email).digest('hex').slice(0, 32);
 				await getFirestore()
 					.collection(watchSchedule.INTEREST_COLLECTION)
 					.doc(interestId)
@@ -8666,17 +8663,15 @@ exports.reviewUrl = functions
 					.filter((row) => !rivals.shady(row.host))
 					.map((row) => Object.assign(row, { rivals: row.rivals.filter((rival) => !rivals.shady(rival.host)) }))
 					.filter((row) => row.rivals.length);
-				res
-					.status(200)
-					.json({
-						since,
-						until,
-						read: records.length,
-						held: picked.held,
-						unlisted,
-						reports: picked.reports,
-						comparisons,
-					});
+				res.status(200).json({
+					since,
+					until,
+					read: records.length,
+					held: picked.held,
+					unlisted,
+					reports: picked.reports,
+					comparisons,
+				});
 			} catch (error) {
 				console.error('Publishable reviews failed:', error);
 				res.status(503).json({ error: 'The reviews are not available right now.' });
@@ -9094,32 +9089,42 @@ exports.reviewUrl = functions
 			return;
 		}
 		if (req.method === 'POST' && (pathName.endsWith('/review/run/sample') || pathName.endsWith('/review/run/status'))) {
-		const body = req.body || {};
-		const db = getFirestore();
-		const id = String(body.id || '').replace(/[^a-f0-9]/g, '').slice(0, 32);
-		const snap = id ? await db.collection('url_reviews').doc(id).get() : null;
-		const row = snap && snap.exists ? snap.data() || {} : null;
-		const access = await reviewAuth.runAccess(reviewAuth.firestoreStore(db), body, row);
-		if (!access.ok) {
-			res.status(access.status).json({ error: access.error, code: access.code || '', signIn: !!access.signIn });
+			const body = req.body || {};
+			const db = getFirestore();
+			const id = String(body.id || '')
+				.replace(/[^a-f0-9]/g, '')
+				.slice(0, 32);
+			const snap = id ? await db.collection('url_reviews').doc(id).get() : null;
+			const row = snap && snap.exists ? snap.data() || {} : null;
+			const access = await reviewAuth.runAccess(reviewAuth.firestoreStore(db), body, row);
+			if (!access.ok) {
+				res.status(access.status).json({ error: access.error, code: access.code || '', signIn: !!access.signIn });
+				return;
+			}
+			const now = Date.now();
+			try {
+				if (pathName.endsWith('/sample')) {
+					const started = await cube.startSample(db, { reviewId: id, host: row.report.host, email: access.email }, now);
+					if (started.used) {
+						res.status(429).json({
+							error: 'The free sample for this site already ran today.',
+							code: 'sample-used',
+							next: started.next,
+						});
+						return;
+					}
+				}
+				res.status(200).json({
+					run: await cube.latestFor(db, id),
+					sample: await cube.sampleState(db, row.report.host, now),
+					size: cube.SAMPLE_SIZE,
+				});
+			} catch (error) {
+				console.error('Run tab failed for ' + id + ':', error);
+				res.status(500).json({ error: 'The run did not load. Try again in a moment.', code: 'failed' });
+			}
 			return;
 		}
-		const now = Date.now();
-		try {
-			if (pathName.endsWith('/sample')) {
-				const started = await cube.startSample(db, { reviewId: id, host: row.report.host, email: access.email }, now);
-				if (started.used) {
-					res.status(429).json({ error: 'The free sample for this site already ran today.', code: 'sample-used', next: started.next });
-					return;
-				}
-			}
-			res.status(200).json({ run: await cube.latestFor(db, id), sample: await cube.sampleState(db, row.report.host, now), size: cube.SAMPLE_SIZE });
-		} catch (error) {
-			console.error('Run tab failed for ' + id + ':', error);
-			res.status(500).json({ error: 'The run did not load. Try again in a moment.', code: 'failed' });
-		}
-		return;
-	}
 		if (req.method === 'GET' && pathName.endsWith('/review/share')) {
 			try {
 				await reviewShareGet(req, res);
@@ -9170,20 +9175,28 @@ exports.reviewUrl = functions
 				decideOwnerNotice,
 			};
 			const out = clientOffer
-				? await ownerNoticeOffer.sendClientFromAsker(row, access.email, Object.assign(deps, {
-						markSent: (reviewId) =>
-							getFirestore()
-								.collection('url_reviews')
-								.doc(reviewId)
-								.set({ clientOwnerNoticeSentAt: new Date().toISOString() }, { merge: true }),
-					}))
-				: await ownerNoticeOffer.sendFromAsker(row, access.email, Object.assign(deps, {
-						markSent: (reviewId) =>
-							getFirestore()
-								.collection('url_reviews')
-								.doc(reviewId)
-								.set({ attackOwnerNoticeSentAt: new Date().toISOString() }, { merge: true }),
-					}));
+				? await ownerNoticeOffer.sendClientFromAsker(
+						row,
+						access.email,
+						Object.assign(deps, {
+							markSent: (reviewId) =>
+								getFirestore()
+									.collection('url_reviews')
+									.doc(reviewId)
+									.set({ clientOwnerNoticeSentAt: new Date().toISOString() }, { merge: true }),
+						})
+					)
+				: await ownerNoticeOffer.sendFromAsker(
+						row,
+						access.email,
+						Object.assign(deps, {
+							markSent: (reviewId) =>
+								getFirestore()
+									.collection('url_reviews')
+									.doc(reviewId)
+									.set({ attackOwnerNoticeSentAt: new Date().toISOString() }, { merge: true }),
+						})
+					);
 			if (out.error) {
 				const status = /Only the account that ran this review/.test(out.error) ? 403 : 409;
 				res.status(status).json({ error: out.error });
@@ -9594,25 +9607,21 @@ exports.reviewUrl = functions
 						apiTokenAuthOpts(req)
 					);
 					if (!access.ok && access.status !== 402) {
-						res
-							.status(access.status)
-							.json({
-								error: access.locked
-									? 'Only the account that ran this report can unlock it. Sign in with that account. No charge was made.'
-									: access.error,
-								signIn: !!access.signIn,
-							});
+						res.status(access.status).json({
+							error: access.locked
+								? 'Only the account that ran this report can unlock it. Sign in with that account. No charge was made.'
+								: access.error,
+							signIn: !!access.signIn,
+						});
 						return;
 					}
 				}
 				if (purpose === 'deep') {
 					// Deep is added to a report already paid for, once; the free preview is not a report to deepen.
 					if (reportData.paid !== true || reportData.status === 'stopped') {
-						res
-							.status(402)
-							.json({
-								error: 'The Deep check is added to a paid report. Unlock the report first. No charge was made.',
-							});
+						res.status(402).json({
+							error: 'The Deep check is added to a paid report. Unlock the report first. No charge was made.',
+						});
 						return;
 					}
 					if ((reportData.addons || []).indexOf('deep') !== -1) {
@@ -9629,12 +9638,10 @@ exports.reviewUrl = functions
 						Object.assign({}, req.body || {}, { touch: false })
 					);
 					if (!signedIn.ok) {
-						res
-							.status(signedIn.status || 401)
-							.json({
-								error: 'Sign in first. A pass belongs to the address you sign in with. No charge was made.',
-								signIn: true,
-							});
+						res.status(signedIn.status || 401).json({
+							error: 'Sign in first. A pass belongs to the address you sign in with. No charge was made.',
+							signIn: true,
+						});
 						return;
 					}
 					passOwner = signedIn.email;
@@ -9656,13 +9663,11 @@ exports.reviewUrl = functions
 						Date.now()
 					);
 					if (!run || !run.due) {
-						res
-							.status(400)
-							.json({
-								error: !run
-									? 'No open pass with a run left is on this account. No charge was made.'
-									: 'This run asks for nothing over your pass. Start it from the review page. No charge was made.',
-							});
+						res.status(400).json({
+							error: !run
+								? 'No open pass with a run left is on this account. No charge was made.'
+								: 'This run asks for nothing over your pass. Start it from the review page. No charge was made.',
+						});
 						return;
 					}
 					passPlan = run.plan;
@@ -9824,15 +9829,13 @@ exports.reviewUrl = functions
 					frameworks: priced.frameworks || [],
 					paid: false,
 				});
-				res
-					.status(200)
-					.json({
-						url: session.url,
-						id: session.id,
-						provider: session.provider,
-						currency: session.currency,
-						amount: session.amount,
-					});
+				res.status(200).json({
+					url: session.url,
+					id: session.id,
+					provider: session.provider,
+					currency: session.currency,
+					amount: session.amount,
+				});
 			} catch (error) {
 				res.status(error.status || 502).json({
 					error: error.message || 'Payment could not be started.',
@@ -9878,14 +9881,12 @@ exports.reviewUrl = functions
 				}
 				const field = rivals.fieldOf(body, data.report.observed && data.report.observed.lang);
 				if (!access.locked && !rivals.fieldRoom(data.report, field)) {
-					res
-						.status(429)
-						.json({
-							error:
-								'This report has searched ' +
-								rivals.FIELDS_MAX +
-								" kinds of competition already. Pick one of them or the site's own field.",
-						});
+					res.status(429).json({
+						error:
+							'This report has searched ' +
+							rivals.FIELDS_MAX +
+							" kinds of competition already. Pick one of them or the site's own field.",
+					});
 					return;
 				}
 				const found = access.locked
@@ -9896,17 +9897,15 @@ exports.reviewUrl = functions
 					(row) => !unlisted.some((u) => row.host === u || row.host.endsWith('.' + u))
 				);
 				const records = await Promise.all(list.map((row) => latestPublicReview(row.host, unlisted)));
-				res
-					.status(200)
-					.json({
-						field: field ? field.key : '',
-						rivals: rivals.payload(
-							Object.assign({ id }, data.report),
-							Object.assign({}, found, { list }),
-							records,
-							!!access.ok
-						),
-					});
+				res.status(200).json({
+					field: field ? field.key : '',
+					rivals: rivals.payload(
+						Object.assign({ id }, data.report),
+						Object.assign({}, found, { list }),
+						records,
+						!!access.ok
+					),
+				});
 			} catch (error) {
 				console.error('Natural competitors failed for ' + id + ':', error);
 				res.status(503).json({ error: 'The natural competitors are not available right now.' });
@@ -10441,7 +10440,9 @@ async function runSoftPreview(req, res) {
 		if (!softLiveBrand && agencyHost) {
 			let agencyName = '';
 			try {
-				agencyName = String(new URLSearchParams(String(intake.value.query || '').replace(/^\?/, '')).get('agencyName') || '')
+				agencyName = String(
+					new URLSearchParams(String(intake.value.query || '').replace(/^\?/, '')).get('agencyName') || ''
+				)
 					.replace(/[^\p{L}\p{N} .,&'-]/gu, '')
 					.trim()
 					.slice(0, 80);
@@ -10484,411 +10485,558 @@ async function runSoftPreview(req, res) {
 }
 
 async function runReview(req, res, placeOf) {
-  // Staging access leaves the body before anything reads it; it lives only in this run's memory (#4712).
-  const access = stagingAccess.takeAuth(req.body || {});
-  if (access.errors.length) {
-    res.status(400).json({ error: access.errors[0].message, fields: access.errors });
-    return;
-  }
-  try {
-    await runReviewWith(req, res, placeOf, access.auth);
-  } finally {
-    stagingAccess.wipe(access.auth);
-  }
+	// Staging access leaves the body before anything reads it; it lives only in this run's memory (#4712).
+	const access = stagingAccess.takeAuth(req.body || {});
+	if (access.errors.length) {
+		res.status(400).json({ error: access.errors[0].message, fields: access.errors });
+		return;
+	}
+	try {
+		await runReviewWith(req, res, placeOf, access.auth);
+	} finally {
+		stagingAccess.wipe(access.auth);
+	}
 }
 
 async function runReviewWith(req, res, placeOf, stagingAuth) {
-  const hide = (text) => (stagingAuth ? stagingAccess.scrubText(text, stagingAuth) : text);
-  const signedIn = await reviewAuth.checkAuth(
-    reviewAuth.firestoreStore(getFirestore()),
-    req.body || {},
-    req.headers || {},
-    { lookup: lookupApiTokenAccount }
-  );
-  if (!signedIn.ok) {
-    res.status(signedIn.status).json({ error: signedIn.error, signIn: true, apiToken: !!signedIn.apiToken });
-    return;
-  }
-  // Blindar C+ (#4955): in-function IP rate limit (cloudfunctions.net bypasses site CF WAF).
-  {
-    const rate = await reviewRunGuard.takeReviewStart(getFirestore(), reviewClientIp(req), {
-      skip: signedIn.via === 'api-token',
-    });
-    if (!rate.ok) {
-      res.set('Retry-After', String(rate.retryAfterSec || 60));
-      res.status(429).json({
-        error: 'rate-limit',
-        code: rate.code || 'review-rate',
-        message: reviewRunGuard.throttleMessage(rate.retryAfterSec || 60),
-        retryAfterSec: rate.retryAfterSec || 60,
-      });
-      return;
-    }
-  }
-  // Blindar C+ (#4923): optional Turnstile on full runs (off until BLINDAR_REVIEW_TURNSTILE=1 + client mint #4928).
-  if (process.env.BLINDAR_REVIEW_TURNSTILE === '1' && signedIn.via !== 'api-token') {
-    const body = req.body || {};
-    const mcpOk = urlReview.testKeyMatches(
-      req.get('x-qa-lab-mcp-key') || body.mcpKey,
-      process.env.QA_LAB_MCP_KEY
-    );
-    if (!mcpOk) {
-      const check = await formGuard.verifyTurnstile({
-        secret: process.env.TURNSTILE_SECRET_KEY,
-        token: body.turnstileToken,
-        ip: reviewClientIp(req),
-        action: 'review',
-      });
-      if (!check.ok) {
-        res.status(403).json({ error: 'turnstile', code: 'review-turnstile' });
-        return;
-      }
-    }
-  }
-  req.body = req.body || {};
-  req.body.email = signedIn.email;
-  // API token mint already accepted terms; IDE clients skip the browser humanCheck (#3626).
-  if (signedIn.via === "api-token") {
-    if (!req.body.name) req.body.name = signedIn.name || "QA-lab MCP";
-    if (req.body.termsAccepted !== true && signedIn.termsVersion) {
-      req.body.termsAccepted = true;
-      req.body.termsVersion = signedIn.termsVersion;
-    }
-    if (!req.body.reasonCode) req.body.reasonCode = "allowed";
-    if (!Array.isArray(req.body.frameworks) || !req.body.frameworks.length) req.body.frameworks = ["Playwright"];
-    if (!req.body.openedAt) req.body.openedAt = Date.now() - 5000;
-  }
-  const hintedDevice = String((req.body && req.body.deviceId) || "").replace(/[^a-f0-9]/g, "").slice(0, 32);
-  const free = await hasFreeRuns(req.body && req.body.email);
-  const intake = await urlReview.screenIntake(req.body || {}, req.headers, {
-    trusted: free || signedIn.via === "api-token"
-  });
-  if (!intake.ok) {
-    res.status(intake.status || 400).json({ error: intake.error, fields: intake.fields || [] });
-    return;
-  }
-  let base = null;
-  if (intake.value.compareWith) {
-    const baseSnap = await getFirestore().collection("url_reviews").doc(intake.value.compareWith).get();
-    base = baseSnap.exists ? baseSnap.data() : null;
-    const refused = reviewCompare.baseProblem(base, signedIn.email, intake.value.url);
-    if (refused) {
-      res.status(400).json({ error: refused, compare: true });
-      return;
-    }
-  }
-  const deviceId = String(intake.value.deviceId || hintedDevice).replace(/[^a-f0-9]/g, "").slice(0, 32);
-  const ip = req.ip || "";
-  const priorRows = free ? [] : await reviewRowsFor(deviceId, ip);
-  const testRun = urlReview.testKeyMatches(req.body && req.body.testKey, process.env.QA_TEST_KEY);
-  let decision = free
-    ? { ok: true }
-    : urlReview.judgeAttempts(priorRows, { deviceId, ip }, Object.assign({}, intake.value, { test: testRun }));
-  // Competitors run side by side, so two runs can pick the same credit from the same rows: the first to
-  // lock it spends it, and the other judges again without it.
-  const takenCredits = [];
-  let lockedCredit = "";
-  while (!free && decision.ok && decision.consumeId && !decision.pass) {
-    if (await lockCredit(decision.consumeId, req.body && req.body.runId)) {
-      lockedCredit = decision.consumeId;
-      break;
-    }
-    takenCredits.push({ status: "run-credit-used", creditId: decision.consumeId, deviceId, ip });
-    decision = urlReview.judgeAttempts(priorRows.concat(takenCredits), { deviceId, ip }, Object.assign({}, intake.value, { test: testRun }));
-  }
-  // A credit bought for exactly this run is spent first; otherwise an open pass with a run left carries it.
-  if (!free && !decision.consumeId && decision.code !== "stopped" && decision.code !== "invalid") {
-    const onPass = await passDecision(signedIn.email, intake.value);
-    if (onPass) decision = onPass;
-  }
-  if (!decision.ok && decision.code === "payment" && !decision.pass) {
-    const deal = await returnPrice({ usd: decision.priceUsd, count: decision.count, billing: decision.billing }, {
-      purpose: "new-run",
-      rows: priorRows,
-      coupon: req.body && req.body.coupon
-    });
-    Object.assign(decision, { priceUsd: deal.usd }, dealFields(deal));
-  }
-  if (!decision.ok) {
-    const denied = {
-      createdAt: new Date().toISOString(),
-      expireAt: new Date(Date.now() + urlReview.RETAIN_MS),
-      status: decision.code === "payment" ? "payment-due" : "blocked",
-      deviceId,
-      ip,
-      signInProvider: signedIn.provider,
-      name: intake.value.name,
-      email: intake.value.email,
-      reason: intake.value.reason,
-      requestedUrl: intake.value.url,
-      clientUrl: intake.value.clientUrl,
-      log: [{ at: new Date().toISOString(), text: decision.message }]
-    };
-    await getFirestore().collection("url_reviews").add(denied);
-    await rememberReview(denied.status === "payment-due" ? "payment-due" : "blocked", denied);
-    await mailReviewedSites(ip, denied);
-    res.status(decision.code === "payment" ? 402 : 429).json({
-      error: decision.message,
-      paymentRequired: decision.code === "payment",
-      purpose: decision.code === "payment" ? "new-run" : "",
-      priceUsd: decision.priceUsd || 0,
-      frameworks: decision.frameworks || [],
-      tools: decision.tools || [],
-      pass: decision.pass || "",
-      runsLeft: decision.runsLeft,
-      pages: decision.pages,
-      depth: decision.depth,
-      billing: decision.billing || "",
-      listUsd: decision.listUsd,
-      percent: decision.percent || 0,
-      discountSource: decision.discountSource || "",
-      coupon: decision.coupon || "",
-      frameworkUsd: decision.frameworkUsd,
-      scopeUsd: decision.scopeUsd,
-      pageUsd: decision.pageUsd,
-      depthUsd: decision.depthUsd
-    });
-    return;
-  }
-  const claim = await reviewAuth.claimRun(reviewAuth.firestoreStore(getFirestore()), {
-    runId: req.body && req.body.runId,
-    email: signedIn.email,
-    deviceKey: req.body && req.body.deviceKey
-  });
-  if (!claim.ok) {
-    if (decision.pass) await giveBackPassRun(decision.pass.id, decision.consumeId);
-    if (lockedCredit) await unlockCredit(lockedCredit);
-    res.status(claim.status).json({ error: claim.error });
-    return;
-  }
-  let usedCredit = null;
-  if (decision.consumeId) {
-    usedCredit = await getFirestore().collection("url_reviews").add({
-      status: "run-credit-used",
-      creditId: decision.consumeId,
-      deviceId,
-      email: String(signedIn.email || "").trim().toLowerCase(),
-      runId: claim.runId || "",
-      ...(decision.pass ? { passId: decision.pass.id } : {}),
-      createdAt: new Date().toISOString(),
-      expireAt: urlReview.paymentExpireAt()
-    });
-    await rememberReview("credit", { status: "run-credit-used", deviceId, creditId: decision.consumeId });
-  }
-  const runId = claim.runId;
-  let stopped = false;
-  const stopTimer = runId ? setInterval(async () => {
-    try {
-      const snap = await getFirestore().collection("url_review_stops").doc(runId).get();
-      if (snap.exists && snap.get("stopped") === true) stopped = true;
-    } catch (error) {
-      console.error("URL review stop check failed:", error);
-    }
-  }, 800) : null;
-  res.on("close", () => {
-    if (!res.writableEnded) stopped = true;
-  });
-  res.status(200);
-  res.set("Content-Type", "application/x-ndjson; charset=utf-8");
-  const runStarted = Date.now();
-  const runLines = [];
-  // A customer's review in Jarvis's Processes (#2548); sandbox test runs stay out.
-  const reviewProcess = (state, extra) => testRun ? null : jarvisProcess(jarvisProcesses.reviewRow(runId || "t" + runStarted, state, Object.assign({ url: intake.value.url, startedAt: new Date(runStarted).toISOString() }, extra)));
-  const writeLine = (raw) => {
-    const payload = stagingAuth && typeof raw.text === "string" ? Object.assign({}, raw, { text: hide(raw.text) }) : raw;
-    if (payload.type === "log" && runLines.length < 5000) runLines.push({ t: Date.now() - runStarted, text: payload.text });
-    if (!res.writableEnded) res.write(JSON.stringify(payload) + "\n");
-  };
-  // Answers the inconclusive promise the failure was saved with, or null.
-  const saveRunLog = async (kind, error) => {
-    try {
-      const shownError = stagingAuth && error ? { message: hide(error.message), code: error.code, status: error.status, stack: hide(error.stack) } : error;
-      const record = reviewFailures.failureRecord(Object.assign({}, intake.value, { kind, runId, error: shownError, lines: runLines, startedAt: runStarted, endedAt: Date.now() }));
-      const promise = kind === "failed" ? await promiseFor(record) : null;
-      if (promise) record.promise = promise;
-      const col = getFirestore().collection("url_review_failures");
-      await (runId ? col.doc(runId) : col.doc()).set(record);
-      return promise;
-    } catch (saveError) {
-      console.error("URL review log save failed:", saveError);
-      return null;
-    }
-  };
-  try {
-    await rememberReview("started", {
-      runId,
-      name: intake.value.name,
-      email: intake.value.email,
-      requestedUrl: intake.value.url,
-      status: "running",
-      frameworks: intake.value.frameworks,
-      pages: intake.value.pages,
-      depth: intake.value.depth,
-      reason: intake.value.reason
-    });
-    await reviewProcess("running", { step: "Up to " + intake.value.pages + " pages, depth " + intake.value.depth });
-    if (decision.pass) writeLine({ type: "log", text: "This run uses your " + decision.pass.name + " pass: " + decision.pass.left + (decision.pass.left === 1 ? " run" : " runs") + " left after it." });
-    const asked = (() => { try { return urlReview.registryDomain(new URL(intake.value.url).hostname); } catch (error) { return ""; } })();
-    const ranksPromise = base ? reviewMarket.trancoRanks([urlReview.registryDomain(base.report.host), asked]).catch(() => []) : null;
-    const egressSource = testRun ? "test" : "intake";
-    await guardEgressCrawl(intake.value.url, egressSource);
-    const report = await urlReview.reviewTarget(intake.value.url, {
-      firestore: getFirestore(),
-      log: (text) => writeLine({ type: "log", text }),
-      stopped: () => stopped,
-      asker: { reasonCode: intake.value.reasonCode, email: intake.value.email, proofs: await ownerProofRows(intake.value.email), siteToken: siteTokenFor(intake.value.email), ownerReports: ownerReportsLoader(intake.value.email), auditProbe: probeAuditFor(intake.value.email) },
-      maxPages: intake.value.pages,
-      maxDepth: intake.value.depth,
-      pageLang: intake.value.pageLang,
-      section: intake.value.section,
-      targeted: intake.value.targeted === false ? false : undefined,
-      passive: !!intake.value.compareWith,
-      staging: intake.value.staging === true,
-      stagingAuth: intake.value.staging === true ? stagingAuth : null,
-      baselineUrl: intake.value.baselineUrl || "",
-      indexNowKey: intake.value.indexNowKey,
-      indexNow: intake.value.indexNowKey ? { key: intake.value.indexNowKey } : undefined,
-      customer: true,
-      browse: browseForReview,
-      pagespeed: process.env.PAGESPEED_KEY ? (url) => urlReview.pageSpeed(url, process.env.PAGESPEED_KEY) : undefined,
-      crux: process.env.CRUX_KEY || process.env.PAGESPEED_KEY ? (url) => urlReview.cruxHistory(url, process.env.CRUX_KEY || process.env.PAGESPEED_KEY) : undefined,
-      webrisk: process.env.WEBRISK_KEY && intake.value.staging !== true ? (url) => urlReview.webRisk(url, process.env.WEBRISK_KEY) : undefined,
-      doh: lookalikes.doh,
-      places: intake.value.staging === true ? undefined : findPlaces(),
-      gscExtras: (reviewUrl) =>
-        gscLiveFetch.fetchCustomerGscExtras({
-          store: reviewAuth.firestoreStore(getFirestore()),
-          email: signedIn.email,
-          env: process.env,
-          reviewUrl,
-          fetch
-        })
-    });
-    const record = urlReview.intakeRecord(intake.value, report, Object.assign({
-      ip,
-      deviceId,
-      creditId: decision.consumeId || "",
-      userAgent: req.get("user-agent"),
-      acceptLanguage: req.get("accept-language")
-    }, await placeOf(runId)));
-    record.signInProvider = signedIn.provider;
-    if (testRun) record.test = true;
-    if (free) Object.assign(record, { paid: true, free: true, priceUsd: 0 });
-    if (decision.pass) {
-      Object.assign(record, { paid: true, priceUsd: decision.pass.extrasUsd, passId: decision.pass.id, passPlan: decision.pass.plan });
-      if (reviewOffers.passAddons(decision.pass.plan).length) record.addons = reviewOffers.passAddons(decision.pass.plan);
-    }
-    if (report.ownerProof && report.ownerProof.checked) {
-      try {
-        await rememberSiteProof(intake.value.email, report.ownerProof.host, report.ownerProof.how, "review");
-      } catch (error) {
-        console.error("Site verification save failed:", error);
-      }
-    }
-    writeLine({ type: "log", text: "Looking for your earlier reviews of " + report.host + "." });
-    const history = await previousRun(intake.value.email, report);
-    if (history) {
-      report.history = history;
-      writeLine({ type: "log", text: "Compared with your review of " + report.host + " from " + String(history.previousAt).slice(0, 10) + ": " + history.fixedCount + " fixed, " + history.freshCount + " new." });
-    } else writeLine({ type: "log", text: "No earlier review of " + report.host + " under this email." });
-    if (base) {
-      writeLine({ type: "log", text: "Reading the Tranco ranks and your score history for both sites." });
-      let [ownRank, rivalRank] = await ranksPromise;
-      if (urlReview.registryDomain(report.host) !== asked) rivalRank = await reviewMarket.trancoRank(urlReview.registryDomain(report.host));
-      const trail = await scoreTrail(intake.value.email, base.report.host, report);
-      report.compare = reviewCompare.compareSites(Object.assign({ id: intake.value.compareWith }, base.report), report, { ranks: { own: ownRank, rival: rivalRank }, trail });
-      if (report.compare) {
-        const rankLine = (host, side) => host + (side.rank ? " is #" + side.rank.toLocaleString("en-US") + " on Tranco" : " is outside the Tranco top million") + (side.score == null ? "" : ", presence " + side.score + "/100");
-        writeLine({ type: "log", text: "Compared with your review of " + base.report.host + ": " + report.compare.rivalOnlyCount + " open problems only " + report.host + " has, " + report.compare.ownOnlyCount + " only " + base.report.host + " has, " + report.compare.shared + " both have." });
-        writeLine({ type: "log", text: "Market presence: " + rankLine(base.report.host, report.compare.market.own) + "; " + rankLine(report.host, report.compare.market.rival) + "." });
-      }
-    }
-    writeLine({ type: "log", text: "Saving the report." });
-    await getFirestore().collection("url_reviews").doc(report.id).set(record);
-    if (record.status !== "failed") await recordEgressCrawl(intake.value.url, egressSource, report.id);
-    await countReviewed(report);
-    await saveReviewThreats(record);
-    await rememberReview(record.status === "stopped" ? "stopped" : "report", record);
-    const score = report.insights && report.insights.score ? report.insights.score.overall : null;
-    await reviewProcess(record.status === "stopped" ? "cancelled" : "done", { step: record.status === "stopped" ? "Stopped" : score == null ? "Report saved" : "Score " + score + "/100", link: customerMail.pageUrl("en", { report: report.id }) });
-    if (record.status === "stopped") await saveRunLog("stopped");
-    await mailReviewedSites(ip, record);
-    if (record.report && record.report.compare) await mailComparison(compareMail.runNotice(record));
-    writeLine({ type: "log", text: "Report saved. Emailing a copy to " + intake.value.email + "." });
-    // The page only blurs an unpaid report, so the stream carries the frosted copy; the asker keeps their own comparison.
-    const shown = record.paid === true ? report : Object.assign(urlReview.previewReport(report), report.compare ? { compare: report.compare } : {});
-    const liveBrand = await brandingForEmail(intake.value.email);
-    writeLine({
-      type: "done",
-      report: shown,
-      frameworks: record.frameworks,
-      paid: record.paid === true,
-      free: record.free === true,
-      priceUsd: record.priceUsd,
-      branding: liveBrand ? { companyName: liveBrand.companyName, logoDataUrl: liveBrand.logoDataUrl || "" } : null
-    });
-    try {
-      await mailReportToAsker(record);
-    } catch (error) {
-      console.error("Report mail to the asker failed:", error);
-    }
-    try {
-      await queueOwnerNotice(record);
-    } catch (error) {
-      console.error("Owner notice queue failed:", error);
-    }
-    res.end();
-  } catch (error) {
-    console.error("URL review failed:", stagingAuth ? hide(error && error.stack) : error);
-    if (error && error.code === "egress-cooldown") {
-      writeLine({
-        type: "error",
-        error: error.message,
-        code: error.code,
-        retryAfterSec: error.retryAfterSec || 0,
-      });
-      if (decision.pass) await giveBackPassRun(decision.pass.id, decision.consumeId);
-      else if (usedCredit) {
-        try {
-          await getFirestore().collection("url_reviews").doc(usedCredit.id).delete();
-        } catch (_) {}
-      }
-      if (lockedCredit) await unlockCredit(lockedCredit);
-      res.end();
-      return;
-    }
-    const failed = {
-      runId,
-      name: intake.value.name,
-      email: intake.value.email,
-      requestedUrl: intake.value.url,
-      clientUrl: intake.value.clientUrl,
-      status: "failed",
-      reason: hide(error.message) || "The review failed.",
-      creditId: decision.consumeId || ""
-    };
-    await rememberReview("failed", failed);
-    await reviewProcess("failed", { step: failed.reason });
-    if (decision.pass) await giveBackPassRun(decision.pass.id, decision.consumeId);
-    else if (usedCredit) {
-      try {
-        // A paid run that fails gives its credit back, so the same review can run again at no charge.
-        await usedCredit.update({ status: "run-credit-returned", returnedAt: new Date().toISOString(), runId: runId || "" });
-        if (lockedCredit) await unlockCredit(lockedCredit);
-        await rememberReview("credit-returned", Object.assign({ deviceId, test: testRun }, failed));
-      } catch (returnError) {
-        console.error("Credit return failed:", returnError);
-      }
-    }
-    const promise = await saveRunLog("failed", error);
-    await mailReviewedSites(ip, failed);
-    writeLine(reviewPromise.errorLine(hide(error.message), promise));
-    res.end();
-  } finally {
-    if (stopTimer) clearInterval(stopTimer);
-    if (runId) getFirestore().collection("url_review_stops").doc(runId).delete().catch(() => {});
-    if (runId) getFirestore().collection("url_review_places").doc(runId).delete().catch(() => {});
-  }
+	const hide = (text) => (stagingAuth ? stagingAccess.scrubText(text, stagingAuth) : text);
+	const signedIn = await reviewAuth.checkAuth(
+		reviewAuth.firestoreStore(getFirestore()),
+		req.body || {},
+		req.headers || {},
+		{ lookup: lookupApiTokenAccount }
+	);
+	if (!signedIn.ok) {
+		res.status(signedIn.status).json({ error: signedIn.error, signIn: true, apiToken: !!signedIn.apiToken });
+		return;
+	}
+	// Blindar C+ (#4955): in-function IP rate limit (cloudfunctions.net bypasses site CF WAF).
+	{
+		const rate = await reviewRunGuard.takeReviewStart(getFirestore(), reviewClientIp(req), {
+			skip: signedIn.via === 'api-token',
+		});
+		if (!rate.ok) {
+			res.set('Retry-After', String(rate.retryAfterSec || 60));
+			res.status(429).json({
+				error: 'rate-limit',
+				code: rate.code || 'review-rate',
+				message: reviewRunGuard.throttleMessage(rate.retryAfterSec || 60),
+				retryAfterSec: rate.retryAfterSec || 60,
+			});
+			return;
+		}
+	}
+	// Blindar C+ (#4923): optional Turnstile on full runs (off until BLINDAR_REVIEW_TURNSTILE=1 + client mint #4928).
+	if (process.env.BLINDAR_REVIEW_TURNSTILE === '1' && signedIn.via !== 'api-token') {
+		const body = req.body || {};
+		const mcpOk = urlReview.testKeyMatches(req.get('x-qa-lab-mcp-key') || body.mcpKey, process.env.QA_LAB_MCP_KEY);
+		if (!mcpOk) {
+			const check = await formGuard.verifyTurnstile({
+				secret: process.env.TURNSTILE_SECRET_KEY,
+				token: body.turnstileToken,
+				ip: reviewClientIp(req),
+				action: 'review',
+			});
+			if (!check.ok) {
+				res.status(403).json({ error: 'turnstile', code: 'review-turnstile' });
+				return;
+			}
+		}
+	}
+	req.body = req.body || {};
+	req.body.email = signedIn.email;
+	// API token mint already accepted terms; IDE clients skip the browser humanCheck (#3626).
+	if (signedIn.via === 'api-token') {
+		if (!req.body.name) req.body.name = signedIn.name || 'QA-lab MCP';
+		if (req.body.termsAccepted !== true && signedIn.termsVersion) {
+			req.body.termsAccepted = true;
+			req.body.termsVersion = signedIn.termsVersion;
+		}
+		if (!req.body.reasonCode) req.body.reasonCode = 'allowed';
+		if (!Array.isArray(req.body.frameworks) || !req.body.frameworks.length) req.body.frameworks = ['Playwright'];
+		if (!req.body.openedAt) req.body.openedAt = Date.now() - 5000;
+	}
+	const hintedDevice = String((req.body && req.body.deviceId) || '')
+		.replace(/[^a-f0-9]/g, '')
+		.slice(0, 32);
+	const free = await hasFreeRuns(req.body && req.body.email);
+	const intake = await urlReview.screenIntake(req.body || {}, req.headers, {
+		trusted: free || signedIn.via === 'api-token',
+	});
+	if (!intake.ok) {
+		res.status(intake.status || 400).json({ error: intake.error, fields: intake.fields || [] });
+		return;
+	}
+	let base = null;
+	if (intake.value.compareWith) {
+		const baseSnap = await getFirestore().collection('url_reviews').doc(intake.value.compareWith).get();
+		base = baseSnap.exists ? baseSnap.data() : null;
+		const refused = reviewCompare.baseProblem(base, signedIn.email, intake.value.url);
+		if (refused) {
+			res.status(400).json({ error: refused, compare: true });
+			return;
+		}
+	}
+	const deviceId = String(intake.value.deviceId || hintedDevice)
+		.replace(/[^a-f0-9]/g, '')
+		.slice(0, 32);
+	const ip = req.ip || '';
+	const priorRows = free ? [] : await reviewRowsFor(deviceId, ip);
+	const testRun = urlReview.testKeyMatches(req.body && req.body.testKey, process.env.QA_TEST_KEY);
+	let decision = free
+		? { ok: true }
+		: urlReview.judgeAttempts(priorRows, { deviceId, ip }, Object.assign({}, intake.value, { test: testRun }));
+	// Competitors run side by side, so two runs can pick the same credit from the same rows: the first to
+	// lock it spends it, and the other judges again without it.
+	const takenCredits = [];
+	let lockedCredit = '';
+	while (!free && decision.ok && decision.consumeId && !decision.pass) {
+		if (await lockCredit(decision.consumeId, req.body && req.body.runId)) {
+			lockedCredit = decision.consumeId;
+			break;
+		}
+		takenCredits.push({ status: 'run-credit-used', creditId: decision.consumeId, deviceId, ip });
+		decision = urlReview.judgeAttempts(
+			priorRows.concat(takenCredits),
+			{ deviceId, ip },
+			Object.assign({}, intake.value, { test: testRun })
+		);
+	}
+	// A credit bought for exactly this run is spent first; otherwise an open pass with a run left carries it.
+	if (!free && !decision.consumeId && decision.code !== 'stopped' && decision.code !== 'invalid') {
+		const onPass = await passDecision(signedIn.email, intake.value);
+		if (onPass) decision = onPass;
+	}
+	if (!decision.ok && decision.code === 'payment' && !decision.pass) {
+		const deal = await returnPrice(
+			{ usd: decision.priceUsd, count: decision.count, billing: decision.billing },
+			{
+				purpose: 'new-run',
+				rows: priorRows,
+				coupon: req.body && req.body.coupon,
+			}
+		);
+		Object.assign(decision, { priceUsd: deal.usd }, dealFields(deal));
+	}
+	if (!decision.ok) {
+		const denied = {
+			createdAt: new Date().toISOString(),
+			expireAt: new Date(Date.now() + urlReview.RETAIN_MS),
+			status: decision.code === 'payment' ? 'payment-due' : 'blocked',
+			deviceId,
+			ip,
+			signInProvider: signedIn.provider,
+			name: intake.value.name,
+			email: intake.value.email,
+			reason: intake.value.reason,
+			requestedUrl: intake.value.url,
+			clientUrl: intake.value.clientUrl,
+			log: [{ at: new Date().toISOString(), text: decision.message }],
+		};
+		await getFirestore().collection('url_reviews').add(denied);
+		await rememberReview(denied.status === 'payment-due' ? 'payment-due' : 'blocked', denied);
+		await mailReviewedSites(ip, denied);
+		res.status(decision.code === 'payment' ? 402 : 429).json({
+			error: decision.message,
+			paymentRequired: decision.code === 'payment',
+			purpose: decision.code === 'payment' ? 'new-run' : '',
+			priceUsd: decision.priceUsd || 0,
+			frameworks: decision.frameworks || [],
+			tools: decision.tools || [],
+			pass: decision.pass || '',
+			runsLeft: decision.runsLeft,
+			pages: decision.pages,
+			depth: decision.depth,
+			billing: decision.billing || '',
+			listUsd: decision.listUsd,
+			percent: decision.percent || 0,
+			discountSource: decision.discountSource || '',
+			coupon: decision.coupon || '',
+			frameworkUsd: decision.frameworkUsd,
+			scopeUsd: decision.scopeUsd,
+			pageUsd: decision.pageUsd,
+			depthUsd: decision.depthUsd,
+		});
+		return;
+	}
+	const claim = await reviewAuth.claimRun(reviewAuth.firestoreStore(getFirestore()), {
+		runId: req.body && req.body.runId,
+		email: signedIn.email,
+		deviceKey: req.body && req.body.deviceKey,
+	});
+	if (!claim.ok) {
+		if (decision.pass) await giveBackPassRun(decision.pass.id, decision.consumeId);
+		if (lockedCredit) await unlockCredit(lockedCredit);
+		res.status(claim.status).json({ error: claim.error });
+		return;
+	}
+	let usedCredit = null;
+	if (decision.consumeId) {
+		usedCredit = await getFirestore()
+			.collection('url_reviews')
+			.add({
+				status: 'run-credit-used',
+				creditId: decision.consumeId,
+				deviceId,
+				email: String(signedIn.email || '')
+					.trim()
+					.toLowerCase(),
+				runId: claim.runId || '',
+				...(decision.pass ? { passId: decision.pass.id } : {}),
+				createdAt: new Date().toISOString(),
+				expireAt: urlReview.paymentExpireAt(),
+			});
+		await rememberReview('credit', { status: 'run-credit-used', deviceId, creditId: decision.consumeId });
+	}
+	const runId = claim.runId;
+	let stopped = false;
+	const stopTimer = runId
+		? setInterval(async () => {
+				try {
+					const snap = await getFirestore().collection('url_review_stops').doc(runId).get();
+					if (snap.exists && snap.get('stopped') === true) stopped = true;
+				} catch (error) {
+					console.error('URL review stop check failed:', error);
+				}
+			}, 800)
+		: null;
+	res.on('close', () => {
+		if (!res.writableEnded) stopped = true;
+	});
+	res.status(200);
+	res.set('Content-Type', 'application/x-ndjson; charset=utf-8');
+	const runStarted = Date.now();
+	const runLines = [];
+	// A customer's review in Jarvis's Processes (#2548); sandbox test runs stay out.
+	const reviewProcess = (state, extra) =>
+		testRun
+			? null
+			: jarvisProcess(
+					jarvisProcesses.reviewRow(
+						runId || 't' + runStarted,
+						state,
+						Object.assign({ url: intake.value.url, startedAt: new Date(runStarted).toISOString() }, extra)
+					)
+				);
+	const writeLine = (raw) => {
+		const payload =
+			stagingAuth && typeof raw.text === 'string' ? Object.assign({}, raw, { text: hide(raw.text) }) : raw;
+		if (payload.type === 'log' && runLines.length < 5000)
+			runLines.push({ t: Date.now() - runStarted, text: payload.text });
+		if (!res.writableEnded) res.write(JSON.stringify(payload) + '\n');
+	};
+	// Answers the inconclusive promise the failure was saved with, or null.
+	const saveRunLog = async (kind, error) => {
+		try {
+			const shownError =
+				stagingAuth && error
+					? { message: hide(error.message), code: error.code, status: error.status, stack: hide(error.stack) }
+					: error;
+			const record = reviewFailures.failureRecord(
+				Object.assign({}, intake.value, {
+					kind,
+					runId,
+					error: shownError,
+					lines: runLines,
+					startedAt: runStarted,
+					endedAt: Date.now(),
+				})
+			);
+			const promise = kind === 'failed' ? await promiseFor(record) : null;
+			if (promise) record.promise = promise;
+			const col = getFirestore().collection('url_review_failures');
+			await (runId ? col.doc(runId) : col.doc()).set(record);
+			return promise;
+		} catch (saveError) {
+			console.error('URL review log save failed:', saveError);
+			return null;
+		}
+	};
+	try {
+		await rememberReview('started', {
+			runId,
+			name: intake.value.name,
+			email: intake.value.email,
+			requestedUrl: intake.value.url,
+			status: 'running',
+			frameworks: intake.value.frameworks,
+			pages: intake.value.pages,
+			depth: intake.value.depth,
+			reason: intake.value.reason,
+		});
+		await reviewProcess('running', { step: 'Up to ' + intake.value.pages + ' pages, depth ' + intake.value.depth });
+		if (decision.pass)
+			writeLine({
+				type: 'log',
+				text:
+					'This run uses your ' +
+					decision.pass.name +
+					' pass: ' +
+					decision.pass.left +
+					(decision.pass.left === 1 ? ' run' : ' runs') +
+					' left after it.',
+			});
+		const asked = (() => {
+			try {
+				return urlReview.registryDomain(new URL(intake.value.url).hostname);
+			} catch (error) {
+				return '';
+			}
+		})();
+		const ranksPromise = base
+			? reviewMarket.trancoRanks([urlReview.registryDomain(base.report.host), asked]).catch(() => [])
+			: null;
+		const egressSource = testRun ? 'test' : 'intake';
+		await guardEgressCrawl(intake.value.url, egressSource);
+		const report = await urlReview.reviewTarget(intake.value.url, {
+			firestore: getFirestore(),
+			log: (text) => writeLine({ type: 'log', text }),
+			stopped: () => stopped,
+			asker: {
+				reasonCode: intake.value.reasonCode,
+				email: intake.value.email,
+				proofs: await ownerProofRows(intake.value.email),
+				siteToken: siteTokenFor(intake.value.email),
+				ownerReports: ownerReportsLoader(intake.value.email),
+				auditProbe: probeAuditFor(intake.value.email),
+			},
+			maxPages: intake.value.pages,
+			maxDepth: intake.value.depth,
+			pageLang: intake.value.pageLang,
+			section: intake.value.section,
+			targeted: intake.value.targeted === false ? false : undefined,
+			passive: !!intake.value.compareWith,
+			staging: intake.value.staging === true,
+			stagingAuth: intake.value.staging === true ? stagingAuth : null,
+			baselineUrl: intake.value.baselineUrl || '',
+			indexNowKey: intake.value.indexNowKey,
+			indexNow: intake.value.indexNowKey ? { key: intake.value.indexNowKey } : undefined,
+			customer: true,
+			browse: browseForReview,
+			pagespeed: process.env.PAGESPEED_KEY ? (url) => urlReview.pageSpeed(url, process.env.PAGESPEED_KEY) : undefined,
+			crux:
+				process.env.CRUX_KEY || process.env.PAGESPEED_KEY
+					? (url) => urlReview.cruxHistory(url, process.env.CRUX_KEY || process.env.PAGESPEED_KEY)
+					: undefined,
+			webrisk:
+				process.env.WEBRISK_KEY && intake.value.staging !== true
+					? (url) => urlReview.webRisk(url, process.env.WEBRISK_KEY)
+					: undefined,
+			doh: lookalikes.doh,
+			places: intake.value.staging === true ? undefined : findPlaces(),
+			gscExtras: (reviewUrl) =>
+				gscLiveFetch.fetchCustomerGscExtras({
+					store: reviewAuth.firestoreStore(getFirestore()),
+					email: signedIn.email,
+					env: process.env,
+					reviewUrl,
+					fetch,
+				}),
+		});
+		const record = urlReview.intakeRecord(
+			intake.value,
+			report,
+			Object.assign(
+				{
+					ip,
+					deviceId,
+					creditId: decision.consumeId || '',
+					userAgent: req.get('user-agent'),
+					acceptLanguage: req.get('accept-language'),
+				},
+				await placeOf(runId)
+			)
+		);
+		record.signInProvider = signedIn.provider;
+		if (testRun) record.test = true;
+		if (free) Object.assign(record, { paid: true, free: true, priceUsd: 0 });
+		if (decision.pass) {
+			Object.assign(record, {
+				paid: true,
+				priceUsd: decision.pass.extrasUsd,
+				passId: decision.pass.id,
+				passPlan: decision.pass.plan,
+			});
+			if (reviewOffers.passAddons(decision.pass.plan).length)
+				record.addons = reviewOffers.passAddons(decision.pass.plan);
+		}
+		if (report.ownerProof && report.ownerProof.checked) {
+			try {
+				await rememberSiteProof(intake.value.email, report.ownerProof.host, report.ownerProof.how, 'review');
+			} catch (error) {
+				console.error('Site verification save failed:', error);
+			}
+		}
+		writeLine({ type: 'log', text: 'Looking for your earlier reviews of ' + report.host + '.' });
+		const history = await previousRun(intake.value.email, report);
+		if (history) {
+			report.history = history;
+			writeLine({
+				type: 'log',
+				text:
+					'Compared with your review of ' +
+					report.host +
+					' from ' +
+					String(history.previousAt).slice(0, 10) +
+					': ' +
+					history.fixedCount +
+					' fixed, ' +
+					history.freshCount +
+					' new.',
+			});
+		} else writeLine({ type: 'log', text: 'No earlier review of ' + report.host + ' under this email.' });
+		if (base) {
+			writeLine({ type: 'log', text: 'Reading the Tranco ranks and your score history for both sites.' });
+			let [ownRank, rivalRank] = await ranksPromise;
+			if (urlReview.registryDomain(report.host) !== asked)
+				rivalRank = await reviewMarket.trancoRank(urlReview.registryDomain(report.host));
+			const trail = await scoreTrail(intake.value.email, base.report.host, report);
+			report.compare = reviewCompare.compareSites(
+				Object.assign({ id: intake.value.compareWith }, base.report),
+				report,
+				{ ranks: { own: ownRank, rival: rivalRank }, trail }
+			);
+			if (report.compare) {
+				const rankLine = (host, side) =>
+					host +
+					(side.rank
+						? ' is #' + side.rank.toLocaleString('en-US') + ' on Tranco'
+						: ' is outside the Tranco top million') +
+					(side.score == null ? '' : ', presence ' + side.score + '/100');
+				writeLine({
+					type: 'log',
+					text:
+						'Compared with your review of ' +
+						base.report.host +
+						': ' +
+						report.compare.rivalOnlyCount +
+						' open problems only ' +
+						report.host +
+						' has, ' +
+						report.compare.ownOnlyCount +
+						' only ' +
+						base.report.host +
+						' has, ' +
+						report.compare.shared +
+						' both have.',
+				});
+				writeLine({
+					type: 'log',
+					text:
+						'Market presence: ' +
+						rankLine(base.report.host, report.compare.market.own) +
+						'; ' +
+						rankLine(report.host, report.compare.market.rival) +
+						'.',
+				});
+			}
+		}
+		writeLine({ type: 'log', text: 'Saving the report.' });
+		await getFirestore().collection('url_reviews').doc(report.id).set(record);
+		if (record.status !== 'failed') await recordEgressCrawl(intake.value.url, egressSource, report.id);
+		await countReviewed(report);
+		await saveReviewThreats(record);
+		await rememberReview(record.status === 'stopped' ? 'stopped' : 'report', record);
+		const score = report.insights && report.insights.score ? report.insights.score.overall : null;
+		await reviewProcess(record.status === 'stopped' ? 'cancelled' : 'done', {
+			step: record.status === 'stopped' ? 'Stopped' : score == null ? 'Report saved' : 'Score ' + score + '/100',
+			link: customerMail.pageUrl('en', { report: report.id }),
+		});
+		if (record.status === 'stopped') await saveRunLog('stopped');
+		await mailReviewedSites(ip, record);
+		if (record.report && record.report.compare) await mailComparison(compareMail.runNotice(record));
+		writeLine({ type: 'log', text: 'Report saved. Emailing a copy to ' + intake.value.email + '.' });
+		// The page only blurs an unpaid report, so the stream carries the frosted copy; the asker keeps their own comparison.
+		const shown =
+			record.paid === true
+				? report
+				: Object.assign(urlReview.previewReport(report), report.compare ? { compare: report.compare } : {});
+		const liveBrand = await brandingForEmail(intake.value.email);
+		writeLine({
+			type: 'done',
+			report: shown,
+			frameworks: record.frameworks,
+			paid: record.paid === true,
+			free: record.free === true,
+			priceUsd: record.priceUsd,
+			branding: liveBrand ? { companyName: liveBrand.companyName, logoDataUrl: liveBrand.logoDataUrl || '' } : null,
+		});
+		try {
+			await mailReportToAsker(record);
+		} catch (error) {
+			console.error('Report mail to the asker failed:', error);
+		}
+		try {
+			await queueOwnerNotice(record);
+		} catch (error) {
+			console.error('Owner notice queue failed:', error);
+		}
+		res.end();
+	} catch (error) {
+		console.error('URL review failed:', stagingAuth ? hide(error && error.stack) : error);
+		if (error && error.code === 'egress-cooldown') {
+			writeLine({
+				type: 'error',
+				error: error.message,
+				code: error.code,
+				retryAfterSec: error.retryAfterSec || 0,
+			});
+			if (decision.pass) await giveBackPassRun(decision.pass.id, decision.consumeId);
+			else if (usedCredit) {
+				try {
+					await getFirestore().collection('url_reviews').doc(usedCredit.id).delete();
+				} catch (_) {}
+			}
+			if (lockedCredit) await unlockCredit(lockedCredit);
+			res.end();
+			return;
+		}
+		const failed = {
+			runId,
+			name: intake.value.name,
+			email: intake.value.email,
+			requestedUrl: intake.value.url,
+			clientUrl: intake.value.clientUrl,
+			status: 'failed',
+			reason: hide(error.message) || 'The review failed.',
+			creditId: decision.consumeId || '',
+		};
+		await rememberReview('failed', failed);
+		await reviewProcess('failed', { step: failed.reason });
+		if (decision.pass) await giveBackPassRun(decision.pass.id, decision.consumeId);
+		else if (usedCredit) {
+			try {
+				// A paid run that fails gives its credit back, so the same review can run again at no charge.
+				await usedCredit.update({
+					status: 'run-credit-returned',
+					returnedAt: new Date().toISOString(),
+					runId: runId || '',
+				});
+				if (lockedCredit) await unlockCredit(lockedCredit);
+				await rememberReview('credit-returned', Object.assign({ deviceId, test: testRun }, failed));
+			} catch (returnError) {
+				console.error('Credit return failed:', returnError);
+			}
+		}
+		const promise = await saveRunLog('failed', error);
+		await mailReviewedSites(ip, failed);
+		writeLine(reviewPromise.errorLine(hide(error.message), promise));
+		res.end();
+	} finally {
+		if (stopTimer) clearInterval(stopTimer);
+		if (runId)
+			getFirestore()
+				.collection('url_review_stops')
+				.doc(runId)
+				.delete()
+				.catch(() => {});
+		if (runId)
+			getFirestore()
+				.collection('url_review_places')
+				.doc(runId)
+				.delete()
+				.catch(() => {});
+	}
 }
 
 // 1st gen holds a response until the handler returns, so the run stream is served from 2nd gen.
@@ -11239,7 +11387,10 @@ async function jarvisSocialDecideAll(decision, now) {
 		results,
 		message: !results.length
 			? 'No social proposals are waiting.'
-			: (decision === 'approved' ? 'Approved ' : 'Dismissed ') + ok + (results.length - ok ? ' (' + (results.length - ok) + ' failed)' : '') + '.',
+			: (decision === 'approved' ? 'Approved ' : 'Dismissed ') +
+				ok +
+				(results.length - ok ? ' (' + (results.length - ok) + ' failed)' : '') +
+				'.',
 	};
 }
 
@@ -11688,10 +11839,7 @@ exports.fixRereview = functions
 					auditProbe: probeAuditFor(goal.email),
 				},
 				indexNowKey: (original.intake && original.intake.indexNowKey) || '',
-				indexNow:
-					original.intake && original.intake.indexNowKey
-						? { key: original.intake.indexNowKey }
-						: undefined,
+				indexNow: original.intake && original.intake.indexNowKey ? { key: original.intake.indexNowKey } : undefined,
 				customer: true,
 				browse: browseForReview,
 				pagespeed: process.env.PAGESPEED_KEY
@@ -11864,16 +12012,23 @@ exports.cubeRunStart = functions
 		}
 	});
 
-exports.cubeRunDone = functions.runWith({ timeoutSeconds: 60, memory: "256MB" }).firestore.document(cube.RUNS + "/{id}").onUpdate(async (change) => {
-  const run = change.after.data() || {};
-  if ((change.before.data() || {}).status !== run.status) await cubeProcess(change.after.id, run);
-  if (!cube.finished(change.before.data(), run)) return;
-  const db = getFirestore();
-  await cube.releaseSample(db, run, change.after.id).catch((error) => console.error("Cube sample slot was not released:", error));
-  const tokens = run.token ? [run.token] : await jarvisPush.targets(db, "alerts");
-  const link = customerMail.pageUrl("en", { report: run.reviewId });
-  await jarvisPush.send(getMessaging(), db, tokens, cube.doneMessage(run, link)).catch((error) => console.error("Cube run push failed:", error));
-});
+exports.cubeRunDone = functions
+	.runWith({ timeoutSeconds: 60, memory: '256MB' })
+	.firestore.document(cube.RUNS + '/{id}')
+	.onUpdate(async (change) => {
+		const run = change.after.data() || {};
+		if ((change.before.data() || {}).status !== run.status) await cubeProcess(change.after.id, run);
+		if (!cube.finished(change.before.data(), run)) return;
+		const db = getFirestore();
+		await cube
+			.releaseSample(db, run, change.after.id)
+			.catch((error) => console.error('Cube sample slot was not released:', error));
+		const tokens = run.token ? [run.token] : await jarvisPush.targets(db, 'alerts');
+		const link = customerMail.pageUrl('en', { report: run.reviewId });
+		await jarvisPush
+			.send(getMessaging(), db, tokens, cube.doneMessage(run, link))
+			.catch((error) => console.error('Cube run push failed:', error));
+	});
 
 async function jarvisUsers() {
 	const users = [];
@@ -12762,27 +12917,41 @@ function jarvisAutoOps(settings, now, th) {
 // A PR Jarvis may merge after the countdown: not a PageSpeed branch (those merge through pagespeed-merge.yml), past mergeBlock
 // (open, the worker's gate, mergeable, every check passed) and labelled jarvis-merge. -> { pr, why, dropped?, gate? }
 async function jarvisGreenPr(number, token) {
-  const pr = await githubGet("/repos/" + BUG_REPO + "/pulls/" + Number(number), token);
-  if (pr.state === "open" && jarvisPageSpeed.BRANCH.test((pr.head || {}).ref || "")) return { pr, why: "a PageSpeed PR" };
-  const state = await jarvisGithubFix.mergeState(jarvisGithubCtx(Date.now()), BUG_REPO, pr);
-  if (state.why) return Object.assign({ pr }, state);
-  if (!(pr.labels || []).some((l) => l.name === jarvisCountdown.MERGE_LABEL)) return { pr, why: "no longer labelled " + jarvisCountdown.MERGE_LABEL };
-  return { pr, why: "", gate: state.gate };
+	const pr = await githubGet('/repos/' + BUG_REPO + '/pulls/' + Number(number), token);
+	if (pr.state === 'open' && jarvisPageSpeed.BRANCH.test((pr.head || {}).ref || ''))
+		return { pr, why: 'a PageSpeed PR' };
+	const state = await jarvisGithubFix.mergeState(jarvisGithubCtx(Date.now()), BUG_REPO, pr);
+	if (state.why) return Object.assign({ pr }, state);
+	if (!(pr.labels || []).some((l) => l.name === jarvisCountdown.MERGE_LABEL))
+		return { pr, why: 'no longer labelled ' + jarvisCountdown.MERGE_LABEL };
+	return { pr, why: '', gate: state.gate };
 }
 
 // Open PRs labelled jarvis-merge that may merge, and worker PRs waiting at the gate (jarvis-gate) that were dropped on the way.
 async function jarvisMergeCandidates() {
-  const token = await githubApp.token();
-  if (!token) return [];
-  const lists = await Promise.all([jarvisCountdown.MERGE_LABEL, jarvisWorker.GATE_LABEL].map((label) => githubGet("/repos/" + BUG_REPO + "/issues?state=open&labels=" + label + "&per_page=20", token)));
-  const numbers = Array.from(new Set(lists.flat().filter((i) => i.pull_request).map((i) => i.number)));
-  const out = [];
-  for (const n of numbers) {
-    const { pr, why, dropped, gate } = await jarvisGreenPr(n, token);
-    if (dropped) out.push({ number: pr.number, title: pr.title, url: pr.html_url, dropped });
-    else if (!why) out.push({ number: pr.number, sha: pr.head.sha, title: pr.title, url: pr.html_url, gate: gate || null });
-  }
-  return out;
+	const token = await githubApp.token();
+	if (!token) return [];
+	const lists = await Promise.all(
+		[jarvisCountdown.MERGE_LABEL, jarvisWorker.GATE_LABEL].map((label) =>
+			githubGet('/repos/' + BUG_REPO + '/issues?state=open&labels=' + label + '&per_page=20', token)
+		)
+	);
+	const numbers = Array.from(
+		new Set(
+			lists
+				.flat()
+				.filter((i) => i.pull_request)
+				.map((i) => i.number)
+		)
+	);
+	const out = [];
+	for (const n of numbers) {
+		const { pr, why, dropped, gate } = await jarvisGreenPr(n, token);
+		if (dropped) out.push({ number: pr.number, title: pr.title, url: pr.html_url, dropped });
+		else if (!why)
+			out.push({ number: pr.number, sha: pr.head.sha, title: pr.title, url: pr.html_url, gate: gate || null });
+	}
+	return out;
 }
 
 async function jarvisMergePr(number, sha) {
@@ -13151,10 +13320,21 @@ async function jarvisClickAction(body, by) {
 // #2526: what jarvis-github-fix.js needs.
 // A file in storage behind a download token, so the app and GitHub show it without a sign-in: the worker's screenshots (#2959).
 async function jarvisStore(path, data, contentType) {
-  const token = crypto.randomUUID();
-  const file = getStorage().bucket(SHARE_BUCKET).file(path);
-  await file.save(data, { resumable: false, contentType, metadata: { cacheControl: "public, max-age=86400", metadata: { firebaseStorageDownloadTokens: token } } });
-  return "https://firebasestorage.googleapis.com/v0/b/" + SHARE_BUCKET + "/o/" + encodeURIComponent(file.name) + "?alt=media&token=" + token;
+	const token = crypto.randomUUID();
+	const file = getStorage().bucket(SHARE_BUCKET).file(path);
+	await file.save(data, {
+		resumable: false,
+		contentType,
+		metadata: { cacheControl: 'public, max-age=86400', metadata: { firebaseStorageDownloadTokens: token } },
+	});
+	return (
+		'https://firebasestorage.googleapis.com/v0/b/' +
+		SHARE_BUCKET +
+		'/o/' +
+		encodeURIComponent(file.name) +
+		'?alt=media&token=' +
+		token
+	);
 }
 
 function jarvisGithubCtx(now) {
@@ -14395,6 +14575,30 @@ exports.jarvis = functions
 			}
 			return;
 		}
+		// facebook-page.yml seed_engagement: Page token proves itself via Graph (#5142); personal FB stays PAUSED.
+		if ((req.body || {}).op === 'engagement-facebook-connect') {
+			try {
+				const deps = Object.assign(engagementDeps(), { now: Date.now() });
+				const out = await require('./engagement-act').connectFacebookCi(deps, req.body);
+				await jarvisEngagement.clearCache(deps.db);
+				res.json(Object.assign({ ok: true }, out));
+			} catch (error) {
+				res.status(400).json({ ok: false, error: String(error.message || error).slice(0, 300) });
+			}
+			return;
+		}
+		// Threads Graph seed (#5138): THREADS_TOKEN proves itself; Instagram login — not personal Facebook.
+		if ((req.body || {}).op === 'engagement-threads-connect') {
+			try {
+				const deps = Object.assign(engagementDeps(), { now: Date.now() });
+				const out = await require('./engagement-act').connectThreadsCi(deps, req.body);
+				await jarvisEngagement.clearCache(deps.db);
+				res.json(Object.assign({ ok: true }, out));
+			} catch (error) {
+				res.status(400).json({ ok: false, error: String(error.message || error).slice(0, 300) });
+			}
+			return;
+		}
 		// The Mac's GitHub uploader (#2526) signs with the same paired token as the browser agent.
 		if ((req.body || {}).op === 'github-local') {
 			try {
@@ -14443,7 +14647,9 @@ exports.jarvis = functions
 					String(req.get('x-worker-oidc') || '')
 				);
 				if (out.state !== 'running') await jarvisGithubFresh();
-				for (const msg of [jarvisWorker.budgetMessage(out.crossed, out.monthUsd), jarvisWorker.gateMessage(out)].filter(Boolean)) {
+				for (const msg of [jarvisWorker.budgetMessage(out.crossed, out.monthUsd), jarvisWorker.gateMessage(out)].filter(
+					Boolean
+				)) {
 					const db = getFirestore();
 					await jarvisPush
 						.send(getMessaging(), db, await jarvisPush.targets(db, 'alerts'), msg)
@@ -14715,7 +14921,10 @@ exports.jarvis = functions
 				for (const n of targets) {
 					const decided = await decideOwnerNotice(n.domain, send, n.email || '', operator);
 					results.push(
-						Object.assign({ domain: n.domain }, decided.error ? { ok: false, error: decided.error } : { ok: true, status: decided.status })
+						Object.assign(
+							{ domain: n.domain },
+							decided.error ? { ok: false, error: decided.error } : { ok: true, status: decided.status }
+						)
 					);
 				}
 				const ok = results.filter((r) => r.ok).length;
@@ -14729,7 +14938,10 @@ exports.jarvis = functions
 						? send
 							? 'No ready owner notices to send.'
 							: 'No owner notices are waiting.'
-						: (send ? 'Sent ' : 'Dropped ') + ok + (results.length - ok ? ' (' + (results.length - ok) + ' failed)' : '') + '.',
+						: (send ? 'Sent ' : 'Dropped ') +
+							ok +
+							(results.length - ok ? ' (' + (results.length - ok) + ' failed)' : '') +
+							'.',
 				};
 			} else if (
 				op === 'marketing-campaign' ||
@@ -14838,7 +15050,11 @@ exports.jarvis = functions
 				);
 				out = Object.assign({ ok: true }, decided);
 				await Promise.all([
-					learnDb.collection('jarvis_cache').doc('scout-learn-0').delete().catch(() => null),
+					learnDb
+						.collection('jarvis_cache')
+						.doc('scout-learn-0')
+						.delete()
+						.catch(() => null),
 					jarvisSnap.drop(learnDb, ['external']),
 				]);
 			} else if (op === 'scout-learn-ingest') {
@@ -14848,11 +15064,14 @@ exports.jarvis = functions
 				if (!state || !state.scout) throw new Error('Which scout state?');
 				out = { ok: true, state: await Learn.upsertState(learnDb, state) };
 				await Promise.all([
-					learnDb.collection('jarvis_cache').doc('scout-learn-0').delete().catch(() => null),
+					learnDb
+						.collection('jarvis_cache')
+						.doc('scout-learn-0')
+						.delete()
+						.catch(() => null),
 					jarvisSnap.drop(learnDb, ['external']),
 				]);
-			}
-			else if (op === 'outreach-send-settings')
+			} else if (op === 'outreach-send-settings')
 				out = await outreachSend.save(getFirestore(), body.settings || body, operator, now);
 			else if (op === 'engagement-settings')
 				out = await jarvisEngagement.saveSettings(getFirestore(), body.settings || body, operator, now);
@@ -14946,7 +15165,11 @@ exports.jarvis = functions
 						results.push(
 							Object.assign(
 								{ id: t.id, ok: true },
-								await jarvisWorker.decide(jarvisGithubCtx(now), { id: t.id, decision, why: body.why || '' }, operator || 'Carlos')
+								await jarvisWorker.decide(
+									jarvisGithubCtx(now),
+									{ id: t.id, decision, why: body.why || '' },
+									operator || 'Carlos'
+								)
 							)
 						);
 					} catch (error) {
@@ -14967,8 +15190,7 @@ exports.jarvis = functions
 							(results.length - ok ? ' (' + (results.length - ok) + ' failed)' : '') +
 							'.',
 				};
-			}
-			else if (jarvisSources.SOURCES[op]) {
+			} else if (jarvisSources.SOURCES[op]) {
 				if (op === 'github-work' && body.fresh === true)
 					await getFirestore()
 						.collection('jarvis_cache')

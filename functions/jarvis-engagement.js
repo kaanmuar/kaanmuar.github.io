@@ -315,8 +315,18 @@ async function takeIn(deps, conf, posts, read, errors) {
 	const used = usedToday(dailySnap.exists ? dailySnap.data() : null);
 	const follows = await followed(db, now).catch(() => new Set());
 	const replied = await repliedThreads(db);
+	const Throttle = require('./engagement-throttle');
+	const privateNets = Object.keys(E.NETWORKS).filter((k) => E.NETWORKS[k].acts);
+	const privateSnaps = privateNets.length
+		? await db.getAll(...privateNets.map((k) => db.collection('engagement_private').doc(k))).catch(() => [])
+		: [];
+	const privateDocs = {};
+	(privateSnaps || []).forEach((s, i) => {
+		if (s && s.exists) privateDocs[privateNets[i]] = s.data();
+	});
+	const health = Throttle.healthFromPrivate(privateDocs, now);
 	const plan = (p, read) => {
-		const d = E.decide(p, read, conf, used, now, follows, replied, trends);
+		const d = E.decide(p, read, conf, used, now, follows, replied, trends, health);
 		if (d.actions.follow && d.actions.follow.status === 'planned')
 			follows.add(p.network + ':' + String((p.author || {}).handle || '').toLowerCase());
 		if (d.actions.reply && d.actions.reply.status === 'waiting') replied.add(E.threadKey(p));
@@ -347,6 +357,23 @@ async function takeIn(deps, conf, posts, read, errors) {
 
 	const counters = E.rollup(read, docs, { errors: Object.keys(errors || {}).length }, again);
 	await dailyRef.set(Object.assign({ day }, increments(counters, inc)), { merge: true });
+
+	// Mac search soft-block (#5141): persist into engagement_private throttle/health.
+	for (const [network, msg] of Object.entries(errors || {})) {
+		if (!/search soft-block/i.test(String(msg || ''))) continue;
+		const next = Throttle.onFailure((privateDocs[network] || {}).throttle, String(msg), now);
+		await db
+			.collection('engagement_private')
+			.doc(network)
+			.set(
+				Object.assign(
+					{ error: String(msg).slice(0, 200), errorAt: new Date(now).toISOString() },
+					Throttle.privatePatch(next)
+				),
+				{ merge: true }
+			)
+			.catch(() => null);
+	}
 
 	const decided = docs.concat(again);
 	const waiting = decided
@@ -1750,6 +1777,8 @@ async function connect(deps, body, redirect) {
 	if (body && body.disconnect) out = await Act.disconnect(deps.db, network);
 	else if (network === 'bluesky') out = await Act.saveBluesky(deps, body);
 	else if (network === 'telegram') out = await Act.saveTelegram(deps, body);
+	else if (network === 'facebook') out = await Act.saveFacebookPage(deps, body);
+	else if (network === 'threads') out = await Act.saveThreads(deps, body);
 	else out = Object.assign({ network }, await Act.connectUrl(deps, network, redirect, deps.keys || {}));
 	await clearCache(deps.db);
 	return out;
@@ -2098,6 +2127,19 @@ async function source(ctx) {
 		})
 	);
 	(telegram.needs || []).forEach((n) => needs.push(n));
+	const stuckInvites = approvedDocs.filter((d) => d.campaign === R.CAMPAIGN || d.campaign === 'report-reply').length;
+	const ThrottleMod = require('./engagement-throttle');
+	const actNets = Object.keys(E.NETWORKS).filter((k) => E.NETWORKS[k].acts);
+	const privateThrottleSnaps = actNets.length
+		? await db.getAll(...actNets.map((k) => db.collection('engagement_private').doc(k))).catch(() => [])
+		: [];
+	const throttledNets = actNets.filter((k, i) => {
+		const snap = privateThrottleSnaps[i];
+		const d = snap && snap.exists ? snap.data() : {};
+		if (ThrottleMod.blockReason((d && d.throttle) || {}, now)) return true;
+		const acc = (accounts || []).find((a) => a.network === k);
+		return !!(acc && acc.error && (ThrottleMod.isHard(acc.error) || ThrottleMod.isAuth(acc.error)));
+	});
 	const Pulse = require('./engagement-pulse');
 	const pulse = Pulse.build({
 		now,
@@ -2111,6 +2153,8 @@ async function source(ctx) {
 		used,
 		caps: conf.caps,
 		reportTotals: report.totals,
+		stuckInvites,
+		throttledNets,
 	});
 	(pulse.needs || []).forEach((n) => {
 		if (!needs.some((x) => x === n || x.includes(n.slice(0, 40)))) needs.push('Pulse: ' + n);

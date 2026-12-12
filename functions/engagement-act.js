@@ -25,6 +25,9 @@
  */
 const crypto = require('crypto');
 const E = require('./engagement');
+const Throttle = require('./engagement-throttle');
+const Fb = require('./engagement-facebook');
+const Th = require('./engagement-threads');
 const Sources = require('./engagement-sources');
 const Card = require('./report-card');
 const P = require('./engagement-profiles');
@@ -758,7 +761,14 @@ async function telegramClient(saved, f) {
 	};
 }
 
-const CLIENTS = { bluesky: blueskyClient, mastodon: mastodonClient, youtube: youtubeClient, telegram: telegramClient };
+const CLIENTS = {
+	bluesky: blueskyClient,
+	mastodon: mastodonClient,
+	youtube: youtubeClient,
+	telegram: telegramClient,
+	facebook: Fb.facebookClient,
+	threads: Th.threadsClient,
+};
 
 // --- Connections ----------------------------------------------------------------------------------------------
 
@@ -766,11 +776,14 @@ const privateRef = (db, id) => db.collection('engagement_private').doc(id);
 
 async function readCreds(db) {
 	const snaps = await db.getAll(...API.map((k) => privateRef(db, k)));
-	return Object.fromEntries(
-		API.map((k, i) => [k, snaps[i].exists ? snaps[i].data() : null]).filter(
-			([, v]) => v && (v.password || v.token || v.refresh)
-		)
-	);
+	const out = {};
+	API.forEach((k, i) => {
+		let v = snaps[i].exists ? snaps[i].data() : null;
+		if (k === 'facebook') v = Fb.credFrom(v, process.env) || v;
+		if (k === 'threads') v = Th.credFrom(v, process.env) || v;
+		if (v && (v.password || v.token || v.refresh)) out[k] = v;
+	});
+	return out;
 }
 
 const HELP = {
@@ -778,6 +791,8 @@ const HELP = {
 		'Bluesky: paste an app password in Engagement > Accounts (bsky.app > Settings > Privacy and security > App passwords).',
 	mastodon: 'Mastodon: Connect Mastodon in Engagement > Accounts while signed in to the brand account.',
 	youtube: 'YouTube: Connect YouTube in Engagement > Accounts and pick the QA-lab URL Review channel.',
+	facebook: 'Facebook: Page Graph token (FACEBOOK_PAGE_TOKEN) — browser personal login stays off (#3879/#5142).',
+	threads: 'Threads: THREADS_TOKEN (scripts/meta-token.js threads) — Instagram login, not personal Facebook (#5138).',
 	telegram:
 		"Telegram: paste the bot's token in Engagement > Accounts (BotFather > /mybots > API Token) to react to and answer comments under @qalab_live's posts.",
 };
@@ -792,7 +807,7 @@ async function connections(db) {
 			network: k,
 			name: E.NETWORKS[k].name,
 			connected,
-			account: clip(d.handle || d.acct || d.channel, 120),
+			account: clip(d.handle || d.acct || d.channel || (d.page ? 'page ' + d.page : ''), 120),
 			bot: d.bot === true,
 			connectedAt: clip(d.connectedAt, 30),
 			error: clip(d.error, 200),
@@ -803,6 +818,32 @@ async function connections(db) {
 }
 
 /** Bluesky: an app password, checked by signing in before it is kept. */
+
+/** Store a Facebook Page token (#5142); never a personal user session. */
+async function saveFacebookPage(deps, body) {
+	const token = String((body && body.token) || '').trim();
+	if (!token || token.length < 20)
+		throw new Error('Paste the Facebook Page access token (never a personal user token).');
+	const pageId = clip((body && body.pageId) || Fb.DEFAULT_PAGE_ID, 40);
+	const page = clip((body && body.page) || Fb.DEFAULT_PAGE, 80).replace(/^@/, '');
+	const me = await Fb.graph(deps.fetch, token, '/' + pageId, { fields: 'id,name,username' }).catch((error) => {
+		throw new Error('Facebook refused the Page token: ' + error.message);
+	});
+	await privateRef(deps.db, 'facebook').set({
+		token,
+		pageId: String(me.id || pageId),
+		page: clip(me.username || page, 80),
+		handle: 'page ' + clip(me.username || page, 80),
+		connectedAt: new Date(deps.now).toISOString(),
+		error: '',
+	});
+	return {
+		network: 'facebook',
+		account: 'page ' + clip(me.username || page, 80),
+		message: 'Facebook Page connected via Graph (personal profile stays off).',
+	};
+}
+
 async function saveBluesky(deps, body) {
 	const handle = clip(body.handle, 120).replace(/^@/, '').toLowerCase();
 	const password = String(body.password || '').trim();
@@ -934,6 +975,33 @@ async function saveTelegram(deps, body) {
  * bot token is its own proof: only one Telegram says belongs to our bot (TELEGRAM_BOT, default qalab_live_bot) is
  * kept, and the channel is never the caller's to choose.
  */
+/** Store a Threads user token (#5138); Instagram OAuth — never personal Facebook. */
+async function saveThreads(deps, body) {
+	const token = String((body && body.token) || '').trim();
+	if (!token || token.length < 20) throw new Error('Paste the Threads user token (meta-token.js threads).');
+	const me = await Th.graph(deps.fetch, token, '/me', { fields: 'id,username,name' }).catch((error) => {
+		throw new Error('Threads refused the token: ' + error.message);
+	});
+	const handle = clip(me.username || (body && body.handle) || Th.DEFAULT_USER, 80).replace(/^@/, '');
+	await privateRef(deps.db, 'threads').set({
+		token,
+		userId: String(me.id || ''),
+		handle,
+		connectedAt: new Date(deps.now).toISOString(),
+		error: '',
+	});
+	return {
+		network: 'threads',
+		account: '@' + handle,
+		message: 'Threads connected via Graph (personal Facebook stays off).',
+	};
+}
+
+/** CI seed for engagement_private/threads (#5138): token proves itself via Graph. */
+async function connectThreadsCi(deps, body) {
+	return saveThreads(deps, body);
+}
+
 async function connectTelegramCi(deps, body) {
 	const want = String((deps.env || {}).TELEGRAM_BOT || 'qalab_live_bot')
 		.replace(/^@/, '')
@@ -948,6 +1016,15 @@ async function connectTelegramCi(deps, body) {
 			})) || {};
 	if (String(me.username || '').toLowerCase() !== want) throw new Error('That token is not @' + want + "'s.");
 	return saveTelegram(deps, { token });
+}
+
+/** CI seed for engagement_private/facebook (#5142): the Page token proves itself via Graph (like Telegram CI). */
+async function connectFacebookCi(deps, body) {
+	const token = String((body || {}).token || '').trim();
+	const pageId = clip((body || {}).pageId || Fb.DEFAULT_PAGE_ID, 40);
+	const page = clip((body || {}).page || Fb.DEFAULT_PAGE, 80);
+	if (!token || token.length < 20) throw new Error('FACEBOOK_PAGE_TOKEN missing or too short.');
+	return saveFacebookPage(deps, { token, pageId, page });
 }
 
 async function mastodonApp(deps, base, redirect) {
@@ -1145,9 +1222,28 @@ async function count(deps, network, key) {
 		.set({ n: { [network]: { [key]: deps.inc(1) } } }, { merge: true });
 }
 
-async function noteError(db, network, message, now) {
+async function recordThrottleSuccess(db, network, now) {
+	const snap = await privateRef(db, network)
+		.get()
+		.catch(() => null);
+	const cur = snap && snap.exists ? snap.data() : {};
+	const next = Throttle.onSuccess((cur || {}).throttle, now);
 	await privateRef(db, network)
-		.set({ error: clip(message, 200), errorAt: new Date(now).toISOString() }, { merge: true })
+		.set(Throttle.privatePatch(next), { merge: true })
+		.catch(() => null);
+}
+
+async function noteError(db, network, message, now) {
+	const snap = await privateRef(db, network)
+		.get()
+		.catch(() => null);
+	const cur = snap && snap.exists ? snap.data() : {};
+	const next = Throttle.onFailure((cur || {}).throttle, message, now);
+	await privateRef(db, network)
+		.set(
+			Object.assign({ error: clip(message, 200), errorAt: new Date(now).toISOString() }, Throttle.privatePatch(next)),
+			{ merge: true }
+		)
 		.catch(() => null);
 }
 
@@ -1260,6 +1356,7 @@ async function sendReply(deps, c, task) {
 			)
 		);
 		await count(deps, doc.network, 'posted');
+		await recordThrottleSuccess(deps.db, doc.network, deps.now);
 		if (doc.campaign === 'report-reply')
 			await deps.db
 				.collection('engagement_daily')
@@ -1296,9 +1393,13 @@ async function sendAction(deps, c, task) {
 			updatedAt: at,
 		});
 		await count(deps, task.doc.network, task.action + '_done');
+		await recordThrottleSuccess(deps.db, task.doc.network, deps.now);
 		return { status: 'done' };
 	} catch (error) {
-		if (error.fatal) return { status: 'planned', error: error.message, fatal: true };
+		if (error.fatal) {
+			await noteError(deps.db, task.doc.network, error.message, deps.now);
+			return { status: 'planned', error: error.message, fatal: true };
+		}
 		await task.ref.update({
 			[k + 'status']: 'failed',
 			[k + 'at']: at,
@@ -1306,6 +1407,7 @@ async function sendAction(deps, c, task) {
 			updatedAt: at,
 		});
 		await count(deps, task.doc.network, 'act_failed');
+		await noteError(deps.db, task.doc.network, error.message, deps.now);
 		return { status: 'failed', error: error.message };
 	}
 }
@@ -1347,8 +1449,15 @@ async function carryOut(deps, conf) {
 		.flat()
 		.sort((a, b) => (b.doc.score || 0) - (a.doc.score || 0));
 	const replies = docs(
-		await db.collection('engagement_posts').where('actions.reply.status', '==', 'approved').limit(50).get()
-	);
+		await db.collection('engagement_posts').where('actions.reply.status', '==', 'approved').limit(80).get()
+	).sort((a, b) => {
+		const ai = a.doc.campaign === 'report-reply' ? 0 : 1;
+		const bi = b.doc.campaign === 'report-reply' ? 0 : 1;
+		if (ai !== bi) return ai - bi;
+		return String(((a.doc.actions || {}).reply || {}).decidedAt || '').localeCompare(
+			String(((b.doc.actions || {}).reply || {}).decidedAt || '')
+		);
+	});
 	const edits = docs(
 		await db.collection('engagement_posts').where('actions.edit.status', '==', 'approved').limit(20).get()
 	);
@@ -1556,8 +1665,12 @@ module.exports = {
 	pendingInbox,
 	connections,
 	saveBluesky,
+	saveFacebookPage,
+	saveThreads,
 	saveTelegram,
 	connectTelegramCi,
+	connectThreadsCi,
+	connectFacebookCi,
 	connectUrl,
 	connectCallback,
 	disconnect,

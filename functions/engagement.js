@@ -21,6 +21,7 @@
 const crypto = require('crypto');
 const Trials = require('./chain-trials');
 const Trends = require('./engagement-trends');
+const Throttle = require('./engagement-throttle');
 
 const HOUR = 3600000;
 const DAY = 24 * HOUR;
@@ -82,6 +83,7 @@ const NETWORKS = {
 	facebook: {
 		name: 'Facebook',
 		acts: true,
+		api: true, // Page Graph token (#5142); browser stays PAUSED so personal never signs in (#3879)
 		browser: true,
 		only: ['like', 'reply'],
 		limit: 1000,
@@ -97,11 +99,13 @@ const NETWORKS = {
 		limit: 1000,
 		scale: 60,
 		weight: 0.8,
-		caps: { like: 50, follow: 15, reply: 8 },
+		// Follow cap held low (#5136): Dec 10 run had 15 IG follows fail; likes stay at 50.
+		caps: { like: 50, follow: 10, reply: 8 },
 	},
 	threads: {
 		name: 'Threads',
 		acts: true,
+		api: true, // THREADS_TOKEN Graph (#5138); browser vault optional for field search
 		browser: true,
 		limit: 500,
 		scale: 30,
@@ -675,7 +679,9 @@ const COMPETITORS = [
 const DEFAULTS = {
 	paused: false,
 	live: false,
-	caps: { reply: 19, like: 75, repost: 19, follow: 19, join: 2 },
+	// Safe lift (#5136): ~25–27% on global like/repost/follow for healthy API nets (Bluesky).
+	// Browser IG/FB/TikTok ceilings stay in NETWORKS.caps and are not raised here.
+	caps: { reply: 19, like: 95, repost: 24, follow: 24, join: 2 },
 	thresholds: { like: 1.5, repost: 3, follow: 3.5, reply: 2 },
 	worth: 0.6,
 	maxAgeHours: 48,
@@ -930,7 +936,8 @@ function replyNeed(post, conf) {
 /** Why a post is left alone whatever it scores, or "". */
 function guard(post, conf, now) {
 	// Field-sweep posts (tenders, CVEs, advisories) are for the scouts to read; no automatic reply goes to them (#3940).
-	if (post.discoveryOnly || post.via === 'field-sweep') return 'discovery';
+	if (post.discoveryOnly || post.via === 'field-sweep' || post.via === 'home-fallback' || post.via === 'list-fallback')
+		return 'discovery';
 	const a = post.author || {};
 	const who = [a.handle, a.name, a.url].map((s) => String(s || '').toLowerCase()).join(' ');
 	const text = [post.title, post.text].join(' ');
@@ -1109,10 +1116,13 @@ function parseAi(text, items) {
 }
 
 /** used[network][action] counts what today's runs already planned; decide adds to it. */
-function capped(used, network, action, conf) {
+function capped(used, network, action, conf, health) {
 	const n = (used[network] || {})[action] || 0;
 	const own = ((NETWORKS[network] || {}).caps || {})[action];
-	return n >= Math.min(conf.caps[action], own === undefined ? Infinity : own);
+	const base = Math.min(conf.caps[action], own === undefined ? Infinity : own);
+	const factor = health && health[network] ? Throttle.budgetFactor(health[network], Date.now()) : 1;
+	const lim = factor <= 0 ? 0 : factor < 1 ? Math.max(1, Math.floor(base * factor)) : base;
+	return n >= lim;
 }
 function take(used, network, action) {
 	used[network] = used[network] || {};
@@ -1124,8 +1134,9 @@ function take(used, network, action) {
  * "watch" (in the field, nothing to do), "trend" (a network we only read) or "skip" (skip says why).
  * Each action is { status } with planned, waiting (a reply for Carlos), capped, paused, or replied (replied holds the
  * threadKeys we already answered or have an answer waiting in).
+ * health: optional map from engagement-throttle.healthFromPrivate; when a network is tripped, actions stay throttled.
  */
-function decide(post, ai, conf, used, now, followed, replied, trends) {
+function decide(post, ai, conf, used, now, followed, replied, trends, health) {
 	const net = NETWORKS[post.network] || {};
 	if (!net.acts) return { verdict: 'trend', skip: '', actions: {} };
 	const why = guard(post, conf, now);
@@ -1133,10 +1144,22 @@ function decide(post, ai, conf, used, now, followed, replied, trends) {
 	const a = ai || null;
 	if (flagged(a)) return { verdict: 'skip', skip: flagged(a), actions: {} };
 	const actions = {};
+	const netHealth = health && health[post.network];
+	const throttleWhy = netHealth ? Throttle.blockReason(netHealth, now) : '';
+	const probes = (used.__throttleProbes = used.__throttleProbes || {});
 	const plan = (action, ok, extra) => {
 		if (!ok || (net.only && !net.only.includes(action))) return;
 		if (conf.paused) actions[action] = { status: 'paused' };
-		else if (capped(used, post.network, action, conf)) actions[action] = { status: 'capped' };
+		else if (throttleWhy === 'throttled' || throttleWhy === 'throttled_hard')
+			actions[action] = { status: 'throttled', error: throttleWhy };
+		else if (throttleWhy === 'throttle_probe') {
+			if (probes[post.network]) actions[action] = { status: 'throttled', error: 'throttle_probe' };
+			else {
+				probes[post.network] = 1;
+				take(used, post.network, action);
+				actions[action] = Object.assign({ status: 'planned', probe: true }, extra || {});
+			}
+		} else if (capped(used, post.network, action, conf, health)) actions[action] = { status: 'capped' };
 		else {
 			take(used, post.network, action);
 			actions[action] = Object.assign({ status: 'planned' }, extra || {});
@@ -1408,6 +1431,7 @@ function rollup(read, docs, run, again) {
 			if (x.status === 'planned' || x.status === 'waiting' || (x.status === 'approved' && x.auto))
 				bump(net(d.network), act === 'reply' ? 'drafted' : act);
 			else if (x.status === 'capped') bump(out.skip, 'cap_' + act);
+			else if (x.status === 'throttled') bump(out.skip, 'throttle_' + act);
 			else if (x.status === 'replied') bump(net(d.network), 'already');
 		});
 	(docs || []).forEach((d) => {
@@ -1937,6 +1961,7 @@ module.exports = {
 	DISCOVERY,
 	DISCOVERY_SLOT,
 	DISCOVERY_BUDGET,
+	Throttle,
 	MASTODON_DISCOVERY_BUDGET,
 	discoveryForRun,
 	Regions,
