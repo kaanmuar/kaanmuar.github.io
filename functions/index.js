@@ -4990,6 +4990,7 @@ exports.threatFeeds = require('firebase-functions/v2/scheduler').onSchedule(
 );
 
 const rivals = require('./url-review-rivals');
+const placesNearby = require('./url-review-nearby');
 
 // Reviews of a host (with or without www.) that could go public; the newest recent one, or null.
 async function latestPublicReview(host, unlisted) {
@@ -5020,11 +5021,41 @@ function findRivals(host, field, lang) {
 async function rivalsOf(ref, data, field) {
 	const stored = rivals.storedFor(data.report, field);
 	if (stored) return stored;
+	// Maps nearby rivals (#5190): engaged reports with a place ID seed hosts before web search.
+	if (!field && data.report && data.report.mapsPlaceId && process.env.PLACES_KEY) {
+		const rows = await placesNearby.nearbyRivals({
+			placeId: data.report.mapsPlaceId,
+			key: process.env.PLACES_KEY,
+			ownHost: data.report.host,
+			fetch,
+		});
+		const seed = placesNearby.rivalsSeed(rows);
+		if (seed) {
+			await ref.update({ 'report.rivals': seed, rivalsAt: seed.at });
+			return seed;
+		}
+	}
 	const found = await findRivals(data.report.host, field, data.report.observed && data.report.observed.lang);
 	const value = { at: new Date().toISOString(), ownRank: found.ownRank, list: found.list };
 	if (field) await ref.update({ ['report.rivalsBy.' + field.key]: Object.assign({ term: field.term }, value) });
 	else await ref.update({ 'report.rivals': value, rivalsAt: value.at });
 	return value;
+}
+
+async function seedNearbyRivalsOnReport(report, ref) {
+	if (!report || report.rivals || !report.mapsPlaceId || !process.env.PLACES_KEY) return null;
+	const rows = await placesNearby.nearbyRivals({
+		placeId: report.mapsPlaceId,
+		key: process.env.PLACES_KEY,
+		ownHost: report.host,
+		fetch,
+	});
+	const seed = placesNearby.rivalsSeed(rows);
+	if (!seed) return null;
+	report.rivals = seed;
+	if (ref)
+		await ref.update({ 'report.rivals': seed, rivalsAt: seed.at }).catch((error) => console.warn('Nearby rivals save failed:', error.message));
+	return seed;
 }
 
 /* Rival sweep: after the country sweep, each tick takes one step for one country-sweep site: find its
@@ -9885,6 +9916,67 @@ exports.reviewUrl = functions
 		}
 		// A report's natural competitors: looked up once for the account that ran it, compared in full once
 		// the report is paid; anyone else holding the link gets the names already found, under the frost.
+		if (req.method === 'POST' && pathName.endsWith('/review/places/autocomplete')) {
+			const body = req.body || {};
+			const human = urlReview.humanCheck(body, req.headers);
+			if (!human.ok) {
+				res.status(403).json({ error: human.message });
+				return;
+			}
+			const key = process.env.PLACES_KEY;
+			if (!key) {
+				res.status(503).json({ error: 'Business search is not available right now.' });
+				return;
+			}
+			try {
+				const out = await placesNearby.autocomplete({
+					input: body.input,
+					sessionToken: body.sessionToken,
+					languageCode: body.languageCode || body.lang,
+					key,
+					fetch,
+				});
+				if (!out.ok) {
+					res.status(502).json({ error: out.error || 'Autocomplete failed.' });
+					return;
+				}
+				res.status(200).json({ suggestions: out.suggestions || [] });
+			} catch (error) {
+				console.error('Places autocomplete failed:', error);
+				res.status(502).json({ error: 'Business search failed.' });
+			}
+			return;
+		}
+		if (req.method === 'POST' && pathName.endsWith('/review/places/resolve')) {
+			const body = req.body || {};
+			const human = urlReview.humanCheck(body, req.headers);
+			if (!human.ok) {
+				res.status(403).json({ error: human.message });
+				return;
+			}
+			const key = process.env.PLACES_KEY;
+			if (!key) {
+				res.status(503).json({ error: 'Business search is not available right now.' });
+				return;
+			}
+			const placeId = placesNearby.normalizePlaceId(body.placeId);
+			if (!placeId) {
+				res.status(400).json({ error: 'Pick a business from the list.' });
+				return;
+			}
+			try {
+				const out = await placesNearby.resolvePlaceWebsite(placeId, key, fetch);
+				if (!out.ok || !out.url) {
+					res.status(404).json({ error: out.error || 'That business has no public website link on Maps.' });
+					return;
+				}
+				await urlReview.assertPublic(new URL(out.url).hostname);
+				res.status(200).json({ url: out.url, host: out.host, placeId: out.placeId });
+			} catch (error) {
+				res.status(400).json({ error: error.message || 'That address is not a public website.' });
+			}
+			return;
+		}
 		if (req.method === 'POST' && pathName.endsWith('/review/rivals')) {
 			const body = req.body || {};
 			const id = String(body.id || '')
@@ -10447,6 +10539,7 @@ async function runSoftPreview(req, res) {
 			maxPages: urlReview.SOFT_PREVIEW_PAGES,
 			maxDepth: urlReview.SOFT_PREVIEW_DEPTH,
 			pageLang: intake.value.pageLang,
+			mapsPlaceId: intake.value.mapsPlaceId || '',
 			browse: browseForReview,
 			pagespeed: process.env.PAGESPEED_KEY ? (url) => urlReview.pageSpeed(url, process.env.PAGESPEED_KEY) : undefined,
 			crux:
@@ -10454,6 +10547,7 @@ async function runSoftPreview(req, res) {
 					? (url) => urlReview.cruxHistory(url, process.env.CRUX_KEY || process.env.PAGESPEED_KEY)
 					: undefined,
 			webrisk: process.env.WEBRISK_KEY ? (url) => urlReview.webRisk(url, process.env.WEBRISK_KEY) : undefined,
+			places: findPlaces(),
 		});
 		if (email) intake.value.email = email;
 		const record = urlReview.intakeRecord(intake.value, report, {
@@ -10463,6 +10557,11 @@ async function runSoftPreview(req, res) {
 			acceptLanguage: req.get('accept-language'),
 		});
 		writeLine({ type: 'log', text: 'Saving the soft preview.' });
+		await seedNearbyRivalsOnReport(report, null);
+		if (report.rivals) {
+			record.report.rivals = report.rivals;
+			record.rivalsAt = report.rivals.at;
+		}
 		await getFirestore().collection('url_reviews').doc(report.id).set(record);
 		if (record.status !== 'failed') await recordEgressCrawl(intake.value.url, 'soft-preview', report.id);
 		await rememberReview(record.status === 'stopped' ? 'stopped' : 'soft-preview', record);
@@ -10837,6 +10936,13 @@ async function runReviewWith(req, res, placeOf, stagingAuth) {
       }
     }
     writeLine({ type: "log", text: "Saving the report." });
+    if (!intake.value.compareWith) {
+      await seedNearbyRivalsOnReport(report, null);
+      if (report.rivals) {
+        record.report.rivals = report.rivals;
+        record.rivalsAt = report.rivals.at;
+      }
+    }
     await getFirestore().collection("url_reviews").doc(report.id).set(record);
     if (record.status !== "failed") await recordEgressCrawl(intake.value.url, egressSource, report.id);
     await countReviewed(report);

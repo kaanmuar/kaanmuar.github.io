@@ -18,6 +18,21 @@
 // #4142 (in flight): lenient HTTP parser retry for bad CSP header line feeds — no visitor-facing deck line until live.
 const CHANGES = [
 	{
+		date: '2026-12-12',
+		items: [
+			{
+				face: 'geo',
+				t: 'Find your business on Maps',
+				d: 'On the homepage hero you can pick your listing from Google Maps; we read its public website link and run the same one-page soft preview, with Turnstile still on the run.',
+			},
+			{
+				face: 'compare',
+				t: 'Nearby rivals on local previews',
+				d: 'When a soft preview or paid run ties to a Maps place ID, up to three nearby competitors with their own websites appear in natural competitors—hosts only, never copied listing text.',
+			},
+		],
+	},
+	{
 		date: '2026-12-11',
 		items: [
 			{

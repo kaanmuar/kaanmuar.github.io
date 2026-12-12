@@ -1809,9 +1809,9 @@
             </div>
             <div class="stage-run">
                 <form class="stage-start" id="stage-start" novalidate>
-                    <label class="stage-start-label" for="stage-url" lang="es" translate="no">Empieza con la dirección de una página pública</label>
+                    <label class="stage-start-label" for="stage-url" lang="es" translate="no">Empieza con una página pública o busca tu empresa en Maps</label>
                     <div class="stage-start-row">
-                        <div class="stage-start-field"><div class="url-row notranslate" id="stage-url-field"><span>https://</span><input id="stage-url" type="text" inputmode="url" spellcheck="false" autocapitalize="none" autocomplete="off" placeholder="example.com"></div></div>
+                        <div class="stage-start-field"><div class="url-row notranslate" id="stage-url-field"><span>https://</span><input id="stage-url" type="text" inputmode="url" spellcheck="false" autocapitalize="none" autocomplete="off" placeholder="example.com or business name" aria-autocomplete="list" aria-controls="stage-place-suggest"></div><ul id="stage-place-suggest" class="url-suggest" role="listbox" hidden></ul></div>
                         <button class="btn btn-primary" type="submit">Run</button>
                     </div>
                     <p class="field-error" id="stage-url-error"></p>
@@ -1910,8 +1910,9 @@
                         <label for="url" data-batch-copy="publicPage" lang="es" translate="no">Página pública</label>
                         <div class="url-row notranslate" id="url-field">
                             <span>https://</span>
-                            <input id="url" name="url" type="text" inputmode="url" spellcheck="false" autocapitalize="none" autocomplete="off" placeholder="example.com/path" required disabled>
+                            <input id="url" name="url" type="text" inputmode="url" spellcheck="false" autocapitalize="none" autocomplete="off" placeholder="example.com/path or business name" aria-autocomplete="list" aria-controls="url-place-suggest" required disabled>
                         </div>
+                        <ul id="url-place-suggest" class="url-suggest" role="listbox" hidden></ul>
                         <p class="field-error" id="url-error"></p>
                     </div>
                     <div id="url-mode-many" hidden>
@@ -2474,6 +2475,7 @@
 <script src="js/issue-report.js?v=20261208-4877" defer></script><script src="js/qa-review.js?v=20261209-5032" defer></script><script src="js/qa-review-benchmark.js?v=20261128b" defer></script>
 <script src="js/qa-review-multi.js?v=20261120-3826" defer></script>
 <script src="js/url-suggest.js?v=20261120-3988" defer></script>
+<script src="js/place-autocomplete.js?v=20261212-5190" defer></script>
 <script src="js/qa-review-live.js?v=20261209-5032" defer></script>
 <script src="js/landmark-preview-ui.js?v=20261121-3832" defer></script>
 <script src="js/qa-live-tab-walk.js?v=20261122-3831" defer></script>
