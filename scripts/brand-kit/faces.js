@@ -468,4 +468,103 @@ const CHANNELS = [
 	},
 ];
 
-module.exports = { SITE, LIMITS, FACES, NETWORKS, ORDER, CHANNELS, ordered, accounts, utm };
+/* Developer communities (#5184): trends already in engagement-sources; posting is not Reddit-style.
+   DEV is in NETWORKS (article API). Qiita posts private drafts (qiita-queue.js). HN / Lobsters / Stack Exchange
+   stay human submit (community-drafts.js). Zenn uses GitHub-sync markdown drafts. Engagement acts stay false (#1988). */
+const COMMUNITY_NETWORKS = [
+	{
+		id: 'devto',
+		name: 'DEV',
+		mode: 'api-article',
+		exists: { en: true, es: true },
+		profile: (h) => 'https://dev.to/' + h,
+		steps: [
+			'Confirm @qalaburlreview and @qaurlreview on DEV (both live).',
+			'Settings > Extensions > DEV Community API Keys → paste: pbpaste | gh secret set DEVTO_API_KEY -R kaanmuar/kaanmuar.github.io',
+			'ES face: pbpaste | gh secret set DEVTO_API_KEY_ES -R kaanmuar/kaanmuar.github.io',
+			'Workflow: .github/workflows/devto.yml (scripts/devto-queue.js). Without the secret the job no-ops.',
+			'Daily pack: scripts/community-daily.js (Composer packs + Studio cards).',
+		],
+		access: 'Article poster ready (EN+ES secrets set); engagement stays trends-only (no comment/react API).',
+	},
+	{
+		id: 'qiita',
+		name: 'Qiita',
+		mode: 'api-draft',
+		exists: { en: false, es: true },
+		profile: (h) => 'https://qiita.com/' + h,
+		steps: [
+			'Sign up at qiita.com with {email}, username {handle}.',
+			'Settings > Applications > Personal access tokens (write_qiita) → pbpaste | gh secret set QIITA_TOKEN -R kaanmuar/kaanmuar.github.io',
+			'ES face: QIITA_TOKEN_ES (set for @qaurlreview).',
+			'Workflow: .github/workflows/qiita.yml posts private:true drafts; publish in Qiita UI after JP review.',
+			'Daily pack: scripts/community-daily.js + community-daily.yml (Scout/Composer/Studio/Publisher).',
+		],
+		access: 'scripts/qiita-queue.js; never auto-publish. Engagement trends-only. Media: media/community-networks/.',
+	},
+	{
+		id: 'zenn',
+		name: 'Zenn',
+		mode: 'github-sync-draft',
+		exists: { en: false, es: false },
+		profile: (h) => 'https://zenn.dev/' + h,
+		steps: [
+			'Create a Zenn account (handle {handle}) and link GitHub repo kaanmuar/qaurlreview-zenn.',
+			'Daily drafts land in assets/social/zenn-drafts/ (published: false) via community-drafts.yml.',
+			'Sync: ZENN_CONTENT_REPO=~/Documents/GitHub/qaurlreview-zenn node scripts/zenn-sync.js then git push; set published: true after JP review.',
+		],
+		access: 'Content repo https://github.com/kaanmuar/qaurlreview-zenn seeded. Engagement trends-only.',
+	},
+	{
+		id: 'hn',
+		name: 'Hacker News',
+		mode: 'human-submit',
+		exists: { en: false, es: false },
+		profile: () => 'https://news.ycombinator.com/',
+		steps: [
+			'Use a personal aged account (brand bots get hellbanned).',
+			'Review pending drafts in assets/social/community-drafts.json (network hn).',
+			'Submit Show HN / links by hand; never automate votes or comments.',
+		],
+		access: 'community-drafts.js suggestions only. Engagement trends-only (#1988).',
+	},
+	{
+		id: 'lobsters',
+		name: 'Lobsters',
+		mode: 'human-submit',
+		exists: { en: false, es: false },
+		profile: () => 'https://lobste.rs/',
+		steps: [
+			'Get an invite to a personal account (brand accounts banned; inviter shares risk).',
+			'Review pending drafts in assets/social/community-drafts.json (network lobsters).',
+			'Submit by hand with suggested tags; never automate upvotes.',
+		],
+		access: 'community-drafts.js suggestions only. Engagement trends-only (#1988).',
+	},
+	{
+		id: 'stackexchange',
+		name: 'Stack Exchange',
+		mode: 'human-answer',
+		exists: { en: false, es: false },
+		profile: () => 'https://stackexchange.com/',
+		steps: [
+			'Use a personal SO/SE account; register a Stack App key only if raising read quota.',
+			'Review answer outlines in assets/social/community-drafts.json (network stackexchange); keep the disclosure line.',
+			'Never auto-post answers, votes, or comments (AUP).',
+		],
+		access: 'Human answers only. Engagement trends-only (#1988).',
+	},
+];
+
+module.exports = {
+	SITE,
+	LIMITS,
+	FACES,
+	NETWORKS,
+	ORDER,
+	CHANNELS,
+	COMMUNITY_NETWORKS,
+	ordered,
+	accounts,
+	utm,
+};

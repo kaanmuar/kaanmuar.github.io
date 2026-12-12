@@ -1,0 +1,61 @@
+# Daily (#5184): human-gated draft queue for HN, Lobsters, Stack Exchange, and Zenn (scripts/community-drafts.js).
+# Never posts to networks; commits assets/social/community-drafts.json and assets/social/zenn-drafts/ only.
+
+name: Community drafts
+
+on:
+  schedule:
+    - cron: '12 16 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: community-drafts
+  cancel-in-progress: false
+
+jobs:
+  drafts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ssh-key: ${{ secrets.LIVE_REPORTS_DEPLOY_KEY }}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+      - name: Build community draft queue
+        id: build
+        run: |
+          set -euo pipefail
+          node scripts/community-drafts.js
+          if [ -f assets/social/community-drafts.json ]; then
+            echo "count=$(node -e 'const q=require("./assets/social/community-drafts.json"); process.stdout.write(String((q.drafts||[]).filter(d=>d.status==="pending").length))')" >> "$GITHUB_OUTPUT"
+          else
+            echo "count=0" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Commit drafts
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add assets/social/community-drafts.json assets/social/zenn-drafts
+          if git diff --cached --quiet; then
+            echo "No community draft changes."
+            exit 0
+          fi
+          git commit -q -m "Community drafts: ${{ steps.build.outputs.count }} pending [skip ci]" \
+            -m "Human-gated (#5184). Never posts; review before submit."
+          for attempt in 1 2 3 4 5; do
+            git push origin HEAD:main && break
+            if [ "$attempt" = 5 ]; then echo "::error::main kept moving; community drafts were not pushed."; exit 1; fi
+            sleep $((attempt * 5))
+            DATA=$(git rev-parse HEAD)
+            git fetch -q --depth=1 origin main
+            git reset -q --hard FETCH_HEAD
+            if ! git cherry-pick -X theirs "$DATA"; then
+              [ -z "$(git status --porcelain)" ] || exit 1
+              echo "main already has these community drafts."; exit 0
+            fi
+          done

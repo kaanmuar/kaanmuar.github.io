@@ -1,8 +1,9 @@
 #!/usr/bin/env node
-/* What Buffer, the Facebook Page, Bluesky, Mastodon, dev.to and Telegram took for each post, so the Social hub pane in
+/* What Buffer, the Facebook Page, Bluesky, Mastodon, dev.to, Qiita and Telegram took for each post, so the Social hub pane in
    admin.html shows confirmations instead of calendar slots. scripts/buffer-queue.js writes assets/social/buffer.json,
    scripts/facebook-queue.js writes assets/social/facebook.json, scripts/open-social-queue.js writes
-   assets/social/open-social.json, scripts/devto-queue.js writes assets/social/devto.json, scripts/telegram-live.js
+   assets/social/open-social.json, scripts/devto-queue.js writes assets/social/devto.json,
+   scripts/qiita-queue.js writes assets/social/qiita.json, scripts/telegram-live.js
    writes assets/social/telegram.json (one channel post per Live Reports batch, under live/<date>), and the workflows
    that run them commit them (scripts/commit-social-ledgers.sh). Reddit's app posts on its own and logs each post;
    scripts/reddit-ledger.js reads those logs into assets/social/reddit.json, one entry per batch post under live/<date>,
@@ -33,6 +34,7 @@ const BUFFER = 'assets/social/buffer.json';
 const FACEBOOK = 'assets/social/facebook.json';
 const OPEN_SOCIAL = 'assets/social/open-social.json';
 const DEVTO = 'assets/social/devto.json';
+const QIITA = 'assets/social/qiita.json';
 // moved: taken off this profile and queued on the other face's (scripts/face-route.js, #2310).
 const FINAL = new Set(['sent', 'failed', 'moved']);
 const FIELDS = ['channel', 'profile', 'id', 'at', 'result', 'error', 'url', 'checked', 'slot', 'hash'];
@@ -227,6 +229,7 @@ module.exports = {
 	FACEBOOK,
 	OPEN_SOCIAL,
 	DEVTO,
+	QIITA,
 	empty,
 	read,
 	write,

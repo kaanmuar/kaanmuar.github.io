@@ -1,0 +1,85 @@
+# Daily community day pack (#5184): four-agent Scout → Composer → Studio → Publisher.
+# Writes assets/social/community-daily.json. Never posts; qiita.yml / devto.yml / community-drafts.yml own publish/draft.
+name: Community daily
+
+on:
+  schedule:
+    # Before qiita (15:41) and community-drafts (16:12); Bogotá morning-ish after hub rebuild window.
+    - cron: '17 14 * * *'
+  workflow_dispatch:
+    inputs:
+      ai:
+        description: 'Polish alt-titles with Gemini when GEMINI_API_KEY is set'
+        type: boolean
+        default: false
+      dry_run:
+        description: 'Print digest only; do not commit community-daily.json'
+        type: boolean
+        default: false
+
+concurrency:
+  group: community-daily
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  day:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
+      DEVTO_API_KEY_ES: ${{ secrets.DEVTO_API_KEY_ES }}
+      QIITA_TOKEN: ${{ secrets.QIITA_TOKEN }}
+      QIITA_TOKEN_ES: ${{ secrets.QIITA_TOKEN_ES }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ssh-key: ${{ secrets.LIVE_REPORTS_DEPLOY_KEY }}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+      - name: Build community day pack
+        id: pack
+        run: |
+          set -euo pipefail
+          FLAGS=
+          if [ "${{ inputs.ai }}" = "true" ]; then FLAGS="$FLAGS --ai"; fi
+          if [ "${{ inputs.dry_run }}" = "true" ]; then FLAGS="$FLAGS --dry-run"; fi
+          # shellcheck disable=SC2086 # FLAGS is a space-joined argv list built above
+          node scripts/community-daily.js $FLAGS | tee /tmp/community-daily.txt
+          if [ -f assets/social/community-daily.json ]; then
+            {
+              echo "digest<<EOF"
+              node -e 'const p=require("./assets/social/community-daily.json"); process.stdout.write(p.digest||"")'
+              echo "EOF"
+            } >> "$GITHUB_OUTPUT"
+          fi
+      - name: Commit day pack
+        if: ${{ !cancelled() && inputs.dry_run != true }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add assets/social/community-daily.json
+          if git diff --cached --quiet; then
+            echo "No community-daily changes."
+            exit 0
+          fi
+          git commit -q -m "Community daily: day pack [skip ci]" \
+            -m "Four-agent Scout/Composer/Studio/Publisher (#5184). Never posts."
+          for attempt in 1 2 3 4 5; do
+            git push origin HEAD:main && break
+            if [ "$attempt" = 5 ]; then echo "::error::main kept moving; community-daily was not pushed."; exit 1; fi
+            sleep $((attempt * 5))
+            DATA=$(git rev-parse HEAD)
+            git fetch -q --depth=1 origin main
+            git reset -q --hard FETCH_HEAD
+            if ! git cherry-pick -X theirs "$DATA"; then
+              [ -z "$(git status --porcelain)" ] || exit 1
+              echo "main already has this community-daily."; exit 0
+            fi
+          done

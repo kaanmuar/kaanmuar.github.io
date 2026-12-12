@@ -1,0 +1,129 @@
+{
+ "version": 1,
+ "generatedAt": "2026-12-12T16:37:48.556Z",
+ "drafts": [
+  {
+   "id": "auto-2026-11-20/58-u-azzawizahnaesthetik-at",
+   "network": "hn",
+   "kind": "submit",
+   "title": "Show HN: azzawizahnaesthetik.at: 63. A lacuna: HSTS.",
+   "url": "https://carlosandmunoz.com/social/auto-2026-11-20/58-u-azzawizahnaesthetik-at-pt.html",
+   "body": "Todo link interno aberto respondeu, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas o HSTS não é enviado.",
+   "tags": [],
+   "why": "Newest eligible hub review (2026-12-12)",
+   "status": "pending"
+  },
+  {
+   "id": "auto-2026-11-20/63-u-bagnaracentroodontologico-com",
+   "network": "hn",
+   "kind": "submit",
+   "title": "Show HN: Anotó 75 de 100. El punto débil: enmarcado.",
+   "url": "https://carlosandmunoz.com/social/auto-2026-11-20/63-u-bagnaracentroodontologico-com-es.html",
+   "body": "Todos los enlaces internos abiertos respondieron, y los rastreadores de búsqueda y de respuestas con IA pueden leer la página de inicio. Pero otros sitios pueden enmarcar la página.",
+   "tags": [],
+   "why": "Newest eligible hub review (2026-12-12)",
+   "status": "pending"
+  },
+  {
+   "id": "auto-2026-11-21/21-u-be10x-com",
+   "network": "hn",
+   "kind": "submit",
+   "title": "Show HN: be10x.com: 54. A lacuna: HSTS.",
+   "url": "https://carlosandmunoz.com/social/auto-2026-11-21/21-u-be10x-com-pt.html",
+   "body": "Todo link interno aberto respondeu, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas o HSTS não é enviado.",
+   "tags": [],
+   "why": "Newest eligible hub review (2026-12-12)",
+   "status": "pending"
+  },
+  {
+   "id": "auto-2026-11-20/58-u-azzawizahnaesthetik-at",
+   "network": "lobsters",
+   "kind": "submit",
+   "title": "azzawizahnaesthetik.at: 63. A lacuna: HSTS.",
+   "url": "https://carlosandmunoz.com/social/auto-2026-11-20/58-u-azzawizahnaesthetik-at-pt.html",
+   "body": "Todo link interno aberto respondeu, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas o HSTS não é enviado.",
+   "tags": [
+    "testing"
+   ],
+   "why": "Newest eligible hub review (2026-12-12)",
+   "status": "pending"
+  },
+  {
+   "id": "auto-2026-11-20/63-u-bagnaracentroodontologico-com",
+   "network": "lobsters",
+   "kind": "submit",
+   "title": "Anotó 75 de 100. El punto débil: enmarcado.",
+   "url": "https://carlosandmunoz.com/social/auto-2026-11-20/63-u-bagnaracentroodontologico-com-es.html",
+   "body": "Todos los enlaces internos abiertos respondieron, y los rastreadores de búsqueda y de respuestas con IA pueden leer la página de inicio. Pero otros sitios pueden enmarcar la página.",
+   "tags": [
+    "testing"
+   ],
+   "why": "Newest eligible hub review (2026-12-12)",
+   "status": "pending"
+  },
+  {
+   "id": "auto-2026-11-21/21-u-be10x-com",
+   "network": "lobsters",
+   "kind": "submit",
+   "title": "be10x.com: 54. A lacuna: HSTS.",
+   "url": "https://carlosandmunoz.com/social/auto-2026-11-21/21-u-be10x-com-pt.html",
+   "body": "Todo link interno aberto respondeu, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas o HSTS não é enviado.",
+   "tags": [
+    "testing"
+   ],
+   "why": "Newest eligible hub review (2026-12-12)",
+   "status": "pending"
+  },
+  {
+   "id": "auto-2026-11-20/58-u-azzawizahnaesthetik-at",
+   "network": "zenn",
+   "kind": "article",
+   "title": "azzawizahnaesthetik.at: 63. A lacuna: HSTS.",
+   "url": "assets/social/zenn-drafts/auto-2026-11-20-58-u-azzawizahnaesthetik-at.md",
+   "body": "assets/social/zenn-drafts/auto-2026-11-20-58-u-azzawizahnaesthetik-at.md",
+   "tags": [
+    "WebSecurity",
+    "Vulnerability",
+    "DevOps",
+    "QA",
+    "HSTS"
+   ],
+   "why": "Markdown draft for Zenn (published: false); human publishes",
+   "status": "pending"
+  },
+  {
+   "id": "auto-2026-11-20/63-u-bagnaracentroodontologico-com",
+   "network": "zenn",
+   "kind": "article",
+   "title": "Anotó 75 de 100. El punto débil: enmarcado.",
+   "url": "assets/social/zenn-drafts/auto-2026-11-20-63-u-bagnaracentroodontologico-com.md",
+   "body": "assets/social/zenn-drafts/auto-2026-11-20-63-u-bagnaracentroodontologico-com.md",
+   "tags": [
+    "WebSecurity",
+    "Vulnerability",
+    "DevOps",
+    "QA",
+    "Clickjacking"
+   ],
+   "why": "Markdown draft for Zenn (published: false); human publishes",
+   "status": "pending"
+  },
+  {
+   "id": "auto-2026-11-21/21-u-be10x-com",
+   "network": "zenn",
+   "kind": "article",
+   "title": "be10x.com: 54. A lacuna: HSTS.",
+   "url": "assets/social/zenn-drafts/auto-2026-11-21-21-u-be10x-com.md",
+   "body": "assets/social/zenn-drafts/auto-2026-11-21-21-u-be10x-com.md",
+   "tags": [
+    "WebSecurity",
+    "DevOps",
+    "Vulnerability",
+    "QA",
+    "HSTS"
+   ],
+   "why": "Markdown draft for Zenn (published: false); human publishes",
+   "status": "pending"
+  }
+ ]
+}

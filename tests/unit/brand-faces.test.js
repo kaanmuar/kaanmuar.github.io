@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
 
-const { FACES, NETWORKS, LIMITS } = require('../../scripts/brand-kit/faces');
+const { FACES, NETWORKS, LIMITS, COMMUNITY_NETWORKS } = require('../../scripts/brand-kit/faces');
 
 const ROOT = path.join(__dirname, '..', '..');
 
@@ -20,6 +20,22 @@ test('every network has both faces; @qaurlreview exists only on Instagram and Th
 		const metaOnly = n.id === 'instagram' || n.id === 'threads';
 		assert.equal(n.exists.es, metaOnly, n.name + ' @qaurlreview');
 		assert.equal(n.exists.en, !metaOnly, n.name + ' @qalaburlreview');
+	}
+});
+
+test('community networks cover HN DEV Lobsters Qiita SE Zenn with setup modes (#5184)', () => {
+	assert.deepEqual(COMMUNITY_NETWORKS.map((n) => n.id).sort(), [
+		'devto',
+		'hn',
+		'lobsters',
+		'qiita',
+		'stackexchange',
+		'zenn',
+	]);
+	for (const n of COMMUNITY_NETWORKS) {
+		assert.ok(n.mode, n.id);
+		assert.ok(Array.isArray(n.steps) && n.steps.length, n.id + ' steps');
+		assert.ok(n.access, n.id + ' access');
 	}
 });
 
