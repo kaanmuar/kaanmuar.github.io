@@ -1920,6 +1920,17 @@
     "checked": "2026-12-10T18:26:23.396Z"
    }
   ],
+  "auto-2026-12-10/01-u-jobsicle-mv": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "345",
+    "at": "2026-12-12T03:01:43.108Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/345",
+    "checked": "2026-12-12T03:01:47.837Z"
+   }
+  ],
   "auto-2026-12-10/02-u-joetheplumberbrooklyn-com": [
    {
     "channel": "telegram",
@@ -2336,6 +2347,17 @@
     "result": "sent",
     "url": "https://t.me/qalab_live/257",
     "checked": "2026-12-06T23:08:33.100Z"
+   }
+  ],
+  "launch-2026-10/fr/layers": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "344",
+    "at": "2026-12-12T03:01:42.172Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/344",
+    "checked": "2026-12-12T03:01:43.108Z"
    }
   ],
   "launch-2026-10/fr/security": [
@@ -2897,6 +2919,17 @@
     "result": "sent",
     "url": "https://t.me/qalab_live/329",
     "checked": "2026-12-11T20:39:16.006Z"
+   }
+  ],
+  "problem-seeds-2026-12/10-seed-13-agency-ci": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "343",
+    "at": "2026-12-12T03:01:35.755Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/343",
+    "checked": "2026-12-12T03:01:42.172Z"
    }
   ],
   "problem-seeds-2026-12b/01-seed-02-gsc-clicks": [
