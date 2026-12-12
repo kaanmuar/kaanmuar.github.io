@@ -51,13 +51,8 @@ jobs:
           if [ "${{ inputs.dry_run }}" = "true" ]; then FLAGS="$FLAGS --dry-run"; fi
           # shellcheck disable=SC2086 # FLAGS is a space-joined argv list built above
           node scripts/community-daily.js $FLAGS | tee /tmp/community-daily.txt
-          if [ -f assets/social/community-daily.json ]; then
-            {
-              echo "digest<<EOF"
-              node -e 'const p=require("./assets/social/community-daily.json"); process.stdout.write(p.digest||"")'
-              echo "EOF"
-            } >> "$GITHUB_OUTPUT"
-          fi
+          # Digest is for the log only (tee above). Do not write it to GITHUB_OUTPUT:
+          # a missing trailing newline merges the closing heredoc delimiter (#5184 follow-up).
       - name: Commit day pack
         if: ${{ !cancelled() && inputs.dry_run != true }}
         run: |
