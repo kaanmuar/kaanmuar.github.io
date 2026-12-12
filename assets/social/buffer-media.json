@@ -1,6 +1,6 @@
 {
 	"version": 1,
-	"at": "2026-12-12T06:17:53.667Z",
+	"at": "2026-12-12T09:56:27.554Z",
 	"siteDocs": 0,
 	"deadAssets": 0,
 	"ledgerFails": 1,
@@ -24,7 +24,7 @@
 	"learn": {
 		"scout": "buffer-media",
 		"runs": 1,
-		"at": "2026-12-12T06:17:53.668Z",
+		"at": "2026-12-12T09:56:27.554Z",
 		"private": true,
 		"cadenceMs": 86400000,
 		"lessons": [
@@ -32,7 +32,7 @@
 		],
 		"openQuestions": [
 			{
-				"at": "2026-12-12T06:17:53.668Z",
+				"at": "2026-12-12T09:56:27.554Z",
 				"scout": "buffer-media",
 				"id": "buffer-media:ledger",
 				"text": "1 ledger media failure — retry in Buffer, remedia nearby batches, or ticket?",
@@ -79,7 +79,7 @@
 			{
 				"key": "buffer-media:playbook",
 				"text": "LinkedIn PDF carousel: upload missing {slug}.pdf to the batch Release, then buffer-batch.yml mode=remedia for those batches. Queue uses withLiveAssets feed fallback when the Release PDF 404s. Do not re-run Pages for missing docs.",
-				"at": "2026-12-12T06:17:53.668Z"
+				"at": "2026-12-12T09:56:27.554Z"
 			}
 		],
 		"asked": [],
