@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-12T12:27:19.192Z",
+ "updatedAt": "2026-12-12T16:30:06.286Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -793,7 +793,7 @@
     "views": 3
    },
    "tiktok": {
-    "impressions": 82,
+    "impressions": 83,
     "views": 83,
     "likes": 3,
     "comments": 1
@@ -3835,6 +3835,11 @@
     "impressions": 7
    }
   },
+  "auto-2026-12-11/01-u-kinderpluszahnarzt-berlin": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-11/02-u-karlselectrical-ie": {
    "x": {
     "impressions": 2
@@ -3919,6 +3924,11 @@
    "x": {
     "impressions": 3,
     "comments": 1
+   }
+  },
+  "blow-push-free-first-2026-12/04-free-04-agency": {
+   "telegram": {
+    "views": 1
    }
   },
   "compare-2026-11/01-quiz-berlin-vienna": {
@@ -6896,7 +6906,7 @@
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2026-12-12T12:27:19.192Z",
+   "at": "2026-12-12T16:30:06.286Z",
    "history": [
     {
      "date": "2026-11-05",
