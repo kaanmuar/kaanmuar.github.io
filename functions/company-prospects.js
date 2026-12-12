@@ -30,6 +30,7 @@ const scenarios = require('./url-review-scenarios');
 const scenarioCard = require('./url-review-scenario-card');
 const scenarioTemplates = require('./outreach-scenario-templates');
 const enrich = require('./outreach-enrich');
+const funnel = require('./url-review-funnel-score');
 
 const FUNNEL = ['found', 'reviewed', 'offered', 'claimed', 'paid'];
 const CLAIMED = ['claimed', 'trial_ended', 'discount_sent'];
@@ -117,15 +118,30 @@ function findingsFor(findings, sector, n) {
 		.map((f, i) => ({ f, w: weight(f), i }))
 		.sort((a, b) => b.w - a.w || a.i - b.i)
 		.map((x) => x.f);
-	const out = list.slice(0, 1);
-	if (want > 1 && list.length > 1) out.push(list.find((f) => f.area !== out[0].area) || list[1]);
-	return out.map((f) => ({
+	const cite = (f) => ({
 		area: String(f.area || ''),
 		severity: String(f.severity || ''),
 		title: String(f.title).slice(0, 140),
 		key: String(f.key || ''),
 		evidence: String(f.evidence || '').slice(0, 280),
-	}));
+	});
+	const out = list.slice(0, 1);
+	if (want > 1 && list.length > 1) out.push(list.find((f) => f.area !== out[0].area) || list[1]);
+	const cited = out.map(cite);
+	const top = funnel.topBreak(findings);
+	if (!top || !top.key) return cited;
+	const local = (findings || []).find((f) => f && f.key === top.key && f.title);
+	if (!local) return cited;
+	const line = funnel.instantlyOneLiner(top.leadKey);
+	const lead = cite(local);
+	if (line) lead.title = line;
+	if (cited[0] && cited[0].key === lead.key) {
+		if (line) cited[0].title = line;
+		return cited;
+	}
+	const rest = cited.filter((f) => f.key !== lead.key);
+	if (want <= 1) return [lead];
+	return [lead, rest.find((f) => f.area !== lead.area) || rest[0] || cited[1]].filter(Boolean).slice(0, want);
 }
 
 const findingTitle = (f) => (f && typeof f.title === 'string' ? f.title : '');

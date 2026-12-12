@@ -33,6 +33,22 @@ const PERSON = {
 };
 const TRIAL = { code: 'TRY-ABC123', url: 'https://qalabreview.com/t/try-abc123' };
 
+test('a Google Maps local break leads finding_1 even when sector weighting would pick something else (#5187)', () => {
+	const mixed = FINDINGS.concat([
+		{
+			key: 'local-website',
+			area: 'SEO',
+			verdict: 'fail',
+			severity: 'high',
+			title: 'The Google Business Profile link returns 404',
+		},
+	]);
+	const cited = CP.findingsFor(mixed, 'hotel');
+	assert.equal(cited[0].key, 'local-website');
+	assert.match(cited[0].title, /Google Maps listing points to a website that failed to load/);
+	assert.equal(cited[1].title, 'The booking page takes 6.1 s to show its content');
+});
+
 test('findings follow the sector: a hotel hears about speed first, a bank about accessibility, the second from another area', () => {
 	assert.deepEqual(
 		CP.findingsFor(FINDINGS, 'hotel').map((f) => f.title),
