@@ -1,11 +1,11 @@
 {
 	"version": 1,
-	"at": "2026-12-12T05:07:32.595Z",
+	"at": "2026-12-12T06:17:53.667Z",
 	"siteDocs": 0,
 	"deadAssets": 0,
 	"ledgerFails": 1,
 	"batches": [],
-	"scheduled": 2113,
+	"scheduled": 2153,
 	"total": 1,
 	"needsRemedia": false,
 	"playbook": "LinkedIn document PDFs live on the batch GitHub Release (#4643). Site /document/ URLs 404. Fix: upload missing PDFs to the Release, then buffer-batch.yml mode=remedia for those batches (or feed JPG fallback via withLiveAssets). Sent LinkedIn docs need UI delete → --clear-sent-linkedin → --batch (#4246 / #4679).",
@@ -24,7 +24,7 @@
 	"learn": {
 		"scout": "buffer-media",
 		"runs": 1,
-		"at": "2026-12-12T05:07:32.596Z",
+		"at": "2026-12-12T06:17:53.668Z",
 		"private": true,
 		"cadenceMs": 86400000,
 		"lessons": [
@@ -32,7 +32,7 @@
 		],
 		"openQuestions": [
 			{
-				"at": "2026-12-12T05:07:32.596Z",
+				"at": "2026-12-12T06:17:53.668Z",
 				"scout": "buffer-media",
 				"id": "buffer-media:ledger",
 				"text": "1 ledger media failure — retry in Buffer, remedia nearby batches, or ticket?",
@@ -79,7 +79,7 @@
 			{
 				"key": "buffer-media:playbook",
 				"text": "LinkedIn PDF carousel: upload missing {slug}.pdf to the batch Release, then buffer-batch.yml mode=remedia for those batches. Queue uses withLiveAssets feed fallback when the Release PDF 404s. Do not re-run Pages for missing docs.",
-				"at": "2026-12-12T05:07:32.596Z"
+				"at": "2026-12-12T06:17:53.668Z"
 			}
 		],
 		"asked": [],
