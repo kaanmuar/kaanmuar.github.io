@@ -70,6 +70,11 @@ function fakeDb(rows) {
 			stats.queries.push(name);
 			return { docs: list.map((r) => ({ id: r.id, data: () => pick(r, fields), get: (f) => r[f] })) };
 		},
+		add: async (value) => {
+			const id = 'auto' + Object.keys(docs).filter((key) => key.startsWith(name + '/')).length;
+			docs[name + '/' + id] = value;
+			return { id };
+		},
 		doc: (id) => ({
 			get: async () => {
 				stats.reads += 1;
