@@ -159,7 +159,16 @@ test.describe('An unpaid report is blurred in every section, and its files cut w
 			'href',
 			'#compare'
 		);
+		await expect(page.locator('#unlock-offer .offer-local-compare')).toContainText(/Maps/i);
 		await expect(page.locator('#unlock-offer .offer-local-compare')).toContainText('BrightLocal');
+		await expect(page.locator('#unlock-offer a[data-offer="local-fixpack"]')).toHaveAttribute(
+			'href',
+			/purpose=local-fixpack&reportId=bl12cd34ef56/
+		);
+		await expect(page.locator('#unlock-offer a[data-offer="local-fixpack"]')).toContainText('Local fix pack · 9 USD');
+		await expect(page.locator('#unlock-offer .offer-secondary a[data-offer="report"]')).toContainText(
+			'included when you unlock the full report'
+		);
 	});
 
 	test('export on an unpaid report opens the checkout sheet instead of downloading (#4432)', async ({ page }) => {

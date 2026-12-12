@@ -20,8 +20,10 @@
 	// Soft unlock pay-first (#4650): resume terms → OAuth → crawl after checkout.
 	const SOFT_UNLOCK_KEY = 'qa-review-soft-unlock';
 	const FIXLIST_USD = 5;
+	const LOCAL_FIXPACK_USD = 9;
 	const DEEP_USD = 19;
 	const FIXLIST_KEY = 'qa-review-fixlist';
+	const LOCAL_FIXPACK_KEY = 'qa-review-local-fixpack';
 	const openedAt = Date.now();
 	const SITE_COUNTRY = {
 		uk: 'GB',
@@ -1768,6 +1770,16 @@
 	function fixListOpen(id) {
 		if (!current || !current.report || current.report.id !== id) return false;
 		return current.paid === true || current.free === true || addonPaid('fixlist', id) || savedPaid(FIXLIST_KEY, id);
+	}
+
+	function localFixPackOpen(id) {
+		if (!current || !current.report || current.report.id !== id) return false;
+		return (
+			current.paid === true ||
+			current.free === true ||
+			addonPaid('local-fixpack', id) ||
+			savedPaid(LOCAL_FIXPACK_KEY, id)
+		);
 	}
 
 	function alertsOpen(id) {
@@ -7711,6 +7723,22 @@
 		paintSecurity(ins);
 		paintFindings(ins, open);
 		paintFixKit(ins, paid);
+		paintLocalFixPack(report, localFixPackOpen(report.id));
+	}
+
+	function paintLocalFixPack(report, paid) {
+		const heading = document.getElementById('local-fix-heading');
+		const host = document.getElementById('local-fix-pack');
+		if (!host || !window.ReviewLocalFixPack) return;
+		const show = !!(report && report.localFixPack);
+		if (heading) heading.hidden = !show;
+		if (!show) {
+			host.hidden = true;
+			host.innerHTML = '';
+			return;
+		}
+		host.hidden = false;
+		ReviewLocalFixPack.mount(host, report, rc, paid);
 	}
 
 	document.addEventListener('qa-review-fix-packages', () => {
@@ -9546,6 +9574,11 @@
 				'</span></a></div>';
 			return;
 		}
+		const isLocal = reportTreatedAsLocal(report);
+		const packOpen = isLocal && localFixPackOpen(report.id);
+		const fullLine =
+			rc.t('offerFullLine') +
+			(isLocal && !packOpen ? ' ' + rc.t('offerLocalFixPackIncluded') : '');
 		let html =
 			'<div class="offer-row"><a class="offer offer-full" data-offer="fixlist" href="' +
 			esc(payPage() + '?purpose=fixlist&reportId=' + encodeURIComponent(report.id)) +
@@ -9556,9 +9589,19 @@
 			'</span></a></div><p class="offer-secondary"><a data-offer="report" href="' +
 			esc(payQuery('report')) +
 			'">' +
-			esc(rc.t('offerFullLine')) +
+			esc(fullLine) +
 			'</a></p>';
-		if (reportTreatedAsLocal(report)) {
+		if (isLocal && !packOpen) {
+			html +=
+				'<div class="offer-row"><a class="offer" data-offer="local-fixpack" href="' +
+				esc(payPage() + '?purpose=local-fixpack&reportId=' + encodeURIComponent(report.id)) +
+				'"><b>' +
+				esc(rc.t('offerLocalFixPack', { usd: LOCAL_FIXPACK_USD })) +
+				'</b><span>' +
+				esc(rc.t('offerLocalFixPackBody')) +
+				'</span></a></div>';
+		}
+		if (isLocal) {
 			html +=
 				'<p class="offer-secondary offer-local-compare"><a href="#compare" data-offer="compare">' +
 				esc(rc.t('offerLocalCompareLead')) +
@@ -9636,10 +9679,11 @@
 		if (!offer || !current || !current.report) return;
 		if (window.SiteAnalytics)
 			SiteAnalytics.trackEvent('qa_review_offer', 'URL Review', offer.getAttribute('data-offer'));
-		if (offer.getAttribute('data-offer') !== 'fixlist') return;
+		const which = offer.getAttribute('data-offer');
+		if (which !== 'fixlist' && which !== 'local-fixpack') return;
 		try {
 			sessionStorage.setItem(
-				FIXLIST_KEY,
+				which === 'fixlist' ? FIXLIST_KEY : LOCAL_FIXPACK_KEY,
 				JSON.stringify({
 					reportId: current.report.id,
 					paid: false,
@@ -10050,6 +10094,9 @@
 			note.textContent = rc.t('inconCopyFailed');
 			if (window.SiteAnalytics) SiteAnalytics.trackEvent('qa_review_apology_copy', 'URL Review', 'selected');
 		}
+	});
+	document.addEventListener('click', (event) => {
+		if (window.ReviewLocalFixPack) ReviewLocalFixPack.onCopy(event, rc);
 	});
 	document.addEventListener('click', async (event) => {
 		const button = event.target.closest && event.target.closest('[data-fix-verify-copy]');
@@ -11503,6 +11550,9 @@
 	}
 	restorePaid('alerts', 'qa-review-alerts');
 	restorePaid('credentialRun', 'qa-review-credential');
+	restorePaid('localFixpack', LOCAL_FIXPACK_KEY, () => {
+		if (current && current.report) paintLocalFixPack(current.report, true);
+	});
 	restorePaid('fixlist', FIXLIST_KEY, () => {
 		setStatus(
 			'The fix list is paid. Scores and findings are open below; the cases stay blurred until the full report is paid.',
