@@ -2,7 +2,7 @@
  "version": 1,
  "ticket": 5184,
  "day": "2026-12-12",
- "generatedAt": "2026-12-12T17:03:51.534Z",
+ "generatedAt": "2026-12-12T19:56:28.216Z",
  "agents": [
   "scout",
   "composer",
@@ -11,17 +11,17 @@
  ],
  "scout": {
   "agent": "scout",
-  "at": "2026-12-12T17:03:51.534Z",
+  "at": "2026-12-12T19:56:28.216Z",
   "faces": {
    "en": "qalaburlreview",
    "es": "qaurlreview"
   },
   "secrets": {
-   "DEVTO_API_KEY": false,
-   "DEVTO_API_KEY_ES": false,
-   "QIITA_TOKEN": false,
-   "QIITA_TOKEN_ES": false,
-   "GEMINI_API_KEY": false
+   "DEVTO_API_KEY": true,
+   "DEVTO_API_KEY_ES": true,
+   "QIITA_TOKEN": true,
+   "QIITA_TOKEN_ES": true,
+   "GEMINI_API_KEY": true
   },
   "eligibleInWindow": 151,
   "sampleKeys": [
@@ -44,10 +44,10 @@
     "mode": "api-article",
     "exists": {
      "en": true,
-     "es": false
+     "es": true
     },
     "pending": 0,
-    "access": "Article poster ready; engagement stays trends-only (no comment/react API)."
+    "access": "Article poster ready (EN+ES secrets set); engagement stays trends-only (no comment/react API)."
    },
    {
     "id": "qiita",
@@ -69,7 +69,7 @@
      "es": false
     },
     "pending": 3,
-    "access": "No public write API; GitHub sync only. Engagement trends-only."
+    "access": "Content repo https://github.com/kaanmuar/qaurlreview-zenn seeded. Engagement trends-only."
    },
    {
     "id": "hn",
@@ -110,8 +110,8 @@
  },
  "composer": {
   "agent": "composer",
-  "at": "2026-12-12T17:03:51.534Z",
-  "ai": false,
+  "at": "2026-12-12T19:56:28.216Z",
+  "ai": true,
   "count": 5,
   "packs": [
    {
@@ -458,7 +458,7 @@
  },
  "studio": {
   "agent": "studio",
-  "at": "2026-12-12T17:03:51.534Z",
+  "at": "2026-12-12T19:56:28.216Z",
   "root": "media/community-networks",
   "inventory": {
    "en": {
@@ -554,32 +554,32 @@
  },
  "publisher": {
   "agent": "publisher",
-  "at": "2026-12-12T17:03:51.534Z",
+  "at": "2026-12-12T19:56:28.216Z",
   "ledgers": {
    "qiita": {
     "file": "assets/social/qiita.json",
-    "sent": 0,
+    "sent": 2,
     "failed": 0,
-    "missing": true
+    "missing": false
    },
    "devto": {
     "file": "assets/social/devto.json",
-    "sent": 0,
-    "failed": 0,
-    "missing": true
+    "sent": 1,
+    "failed": 1,
+    "missing": false
    },
    "communityDrafts": "assets/social/community-drafts.json"
   },
   "actions": [
    {
     "workflow": "qiita.yml",
-    "ready": false,
-    "wait": "QIITA_TOKEN(+_ES)"
+    "cron": "41 15 * * *",
+    "ready": true
    },
    {
     "workflow": "devto.yml",
-    "ready": false,
-    "wait": "DEVTO_API_KEY(+_ES)"
+    "cron": "27 15 * * *",
+    "ready": true
    },
    {
     "workflow": "community-drafts.yml",
@@ -597,5 +597,5 @@
    "auto-submit-hn"
   ]
  },
- "digest": "Community daily (2026-12-12) — 4 agents\nScout: 151 eligible, 9 human pending; secrets qiita_es=false devto=false\nComposer: 5 packs\nStudio: 5/5 cards ok; 0 empty media slots\nPublisher: 1/3 workflows ready"
+ "digest": "Community daily (2026-12-12) — 4 agents\nScout: 151 eligible, 9 human pending; secrets qiita_es=true devto=true\nComposer: 5 packs (ai)\nStudio: 5/5 cards ok; 0 empty media slots\nPublisher: 3/3 workflows ready"
 }
