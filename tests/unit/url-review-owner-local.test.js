@@ -32,6 +32,21 @@ test('a notice leads with the worst Google Maps finding: failing first, then sev
 		'website_low'
 	);
 	assert.equal(notice.localLead(report(f('local-profile', 'person', 'low'))), 'profile');
+	assert.equal(notice.localLead(report(f('local-category', 'risk', 'medium'))), 'category_mismatch');
+	assert.equal(notice.localLead(report(f('local-category', 'risk', 'low'))), 'category_no_schema');
+	assert.equal(notice.localLead(report(f('local-geo-conflict', 'risk', 'medium'))), 'geo_conflict');
+	assert.equal(
+		notice.localLead(report(f('local-geo-conflict', 'risk', 'medium'), f('local-hours', 'risk', 'medium'))),
+		'geo_conflict'
+	);
+	assert.equal(
+		notice.localLead(report(f('local-website', 'fail', 'high'), f('local-geo-conflict', 'risk', 'high'))),
+		'website_fail'
+	);
+	assert.equal(
+		notice.localLead(report(f('local-category', 'risk', 'medium'), f('local-nap', 'risk', 'medium'))),
+		'category_mismatch'
+	);
 	assert.equal(notice.localLead(report(f('local-profile', 'pass', 'info'), f('meta-title', 'risk', 'high'))), '');
 	assert.equal(notice.localLead(null), '');
 });
@@ -71,6 +86,9 @@ test('every lead key has copy in all six languages, and a notice without one rea
 		'nap',
 		'utm',
 		'profile',
+		'category_mismatch',
+		'category_no_schema',
+		'geo_conflict',
 	];
 	for (const lang of ['en', 'es', 'pt', 'de', 'fr', 'it']) {
 		for (const key of keys) {

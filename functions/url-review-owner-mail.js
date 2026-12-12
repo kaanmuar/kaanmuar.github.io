@@ -35,6 +35,12 @@ const COPY = {
 			utm: 'Visits from the Google Maps profile of {host} are counted as search or direct traffic, because its website link has no campaign (UTM) tags.',
 			profile:
 				'We found no Google Maps profile that links to {host} or lists its phone, so people searching on Maps may not find it.',
+			category_mismatch:
+				'The structured data on {host} and its Google Business Profile primary category do not agree.',
+			category_no_schema:
+				'{host} does not declare a LocalBusiness type in its structured data to compare with its Google Business Profile category.',
+			geo_conflict:
+				'AI search tools may quote local details about {host} that do not match its current Google Business Profile.',
 		},
 		claim: 'Claim the report',
 		claimNote:
@@ -134,6 +140,12 @@ const COPY = {
 			utm: 'Las visitas desde el perfil de Google Maps de {host} se cuentan como búsqueda o tráfico directo, porque el enlace no lleva etiquetas de campaña (UTM).',
 			profile:
 				'No encontramos un perfil de Google Maps que enlace a {host} o muestre su teléfono, así que quien busca en Maps puede no encontrarlo.',
+			category_mismatch:
+				'Los datos estructurados de {host} y la categoría principal de su Perfil de Empresa de Google no coinciden.',
+			category_no_schema:
+				'{host} no declara un tipo LocalBusiness en sus datos estructurados para compararlo con la categoría de su Perfil de Empresa de Google.',
+			geo_conflict:
+				'Las herramientas de búsqueda con IA pueden citar datos locales de {host} que no coinciden con su Perfil de Empresa de Google actual.',
 		},
 		claim: 'Pedir el informe',
 		claimNote:
@@ -233,6 +245,12 @@ const COPY = {
 			utm: 'As visitas vindas do perfil do Google Maps de {host} contam como busca ou tráfego direto, porque o link não tem tags de campanha (UTM).',
 			profile:
 				'Não encontramos um perfil do Google Maps que leve a {host} ou mostre o telefone, então quem procura no Maps pode não encontrá-lo.',
+			category_mismatch:
+				'Os dados estruturados de {host} e a categoria principal do Perfil da Empresa no Google não batem.',
+			category_no_schema:
+				'{host} não declara um tipo LocalBusiness nos dados estruturados para comparar com a categoria do Perfil da Empresa no Google.',
+			geo_conflict:
+				'Ferramentas de busca com IA podem citar detalhes locais de {host} que não coincidem com o Perfil da Empresa no Google atual.',
 		},
 		claim: 'Pedir o relatório',
 		claimNote:
@@ -333,6 +351,12 @@ const COPY = {
 			utm: 'Besuche über das Google-Maps-Profil von {host} zählen als Suche oder direkter Zugriff, weil der Website-Link keine Kampagnen-Tags (UTM) hat.',
 			profile:
 				'Wir haben kein Google-Maps-Profil gefunden, das auf {host} verlinkt oder die Telefonnummer nennt, wer auf Maps sucht, findet es also womöglich nicht.',
+			category_mismatch:
+				'Die strukturierten Daten von {host} und die Hauptkategorie in Ihrem Google-Unternehmensprofil stimmen nicht überein.',
+			category_no_schema:
+				'{host} deklariert in den strukturierten Daten keinen LocalBusiness-Typ zum Abgleich mit der Kategorie in Ihrem Google-Unternehmensprofil.',
+			geo_conflict:
+				'KI-Suchwerkzeuge können lokale Angaben zu {host} zitieren, die nicht zu Ihrem aktuellen Google-Unternehmensprofil passen.',
 		},
 		claim: 'Bericht anfordern',
 		claimNote:
@@ -435,6 +459,12 @@ const COPY = {
 			utm: "Les visites venant de la fiche Google Maps de {host} sont comptées comme recherche ou accès direct, car le lien n'a pas de balises de campagne (UTM).",
 			profile:
 				"Nous n'avons trouvé aucune fiche Google Maps qui renvoie vers {host} ou affiche son téléphone : sur Maps, on risque de ne pas le trouver.",
+			category_mismatch:
+				'Les données structurées de {host} et la catégorie principale de votre fiche Google ne correspondent pas.',
+			category_no_schema:
+				'{host} ne déclare pas de type LocalBusiness dans ses données structurées pour les comparer à la catégorie de votre fiche Google.',
+			geo_conflict:
+				'Les outils de recherche par IA peuvent citer des détails locaux sur {host} qui ne correspondent pas à votre fiche Google actuelle.',
 		},
 		claim: 'Demander le rapport',
 		claimNote:
@@ -535,6 +565,12 @@ const COPY = {
 			utm: 'Le visite dalla scheda Google Maps di {host} vengono contate come ricerca o traffico diretto, perché il link non ha tag di campagna (UTM).',
 			profile:
 				'Non abbiamo trovato una scheda Google Maps che rimandi a {host} o ne mostri il telefono, quindi chi cerca su Maps potrebbe non trovarlo.',
+			category_mismatch:
+				'I dati strutturati di {host} e la categoria principale del Profilo dell’attività su Google non coincidono.',
+			category_no_schema:
+				'{host} non dichiara un tipo LocalBusiness nei dati strutturati da confrontare con la categoria del Profilo dell’attività su Google.',
+			geo_conflict:
+				'Gli strumenti di ricerca con IA possono citare dettagli locali su {host} che non corrispondono al Profilo dell’attività su Google attuale.',
 		},
 		claim: 'Chiedi il report',
 		claimNote:
