@@ -5094,6 +5094,50 @@
 		return true;
 	}
 
+	function paintSoftLocalCategory(payload) {
+		const execHost = slot('exec');
+		const prior = document.getElementById('soft-local-category');
+		if (prior) prior.remove();
+		const soft = payload && (payload.softPreview || (payload.report && payload.report.softPreview));
+		const panel = soft && payload.localCategoryPanel;
+		if (!execHost || !soft || !panel || (!panel.maps && !panel.site)) return;
+		const block = document.createElement('div');
+		block.id = 'soft-local-category';
+		block.className = 'soft-local-category no-print';
+		const note = document.createElement('p');
+		note.className = 'soft-local-category-note meta-line';
+		note.textContent = panel.aligned ? rc.t('softLocalCategoryMatch') : rc.t('softLocalCategoryMismatch');
+		const group = document.createElement('div');
+		group.className = 'soft-local-category-toggle';
+		group.setAttribute('role', 'group');
+		group.setAttribute('aria-label', rc.t('softLocalCategoryTitle'));
+		const mapsBtn = document.createElement('button');
+		mapsBtn.type = 'button';
+		mapsBtn.className = 'soft-local-category-btn is-active';
+		mapsBtn.setAttribute('aria-pressed', 'true');
+		mapsBtn.textContent = rc.t('softLocalCategoryMaps', { label: panel.maps || '—' });
+		const siteBtn = document.createElement('button');
+		siteBtn.type = 'button';
+		siteBtn.className = 'soft-local-category-btn';
+		siteBtn.setAttribute('aria-pressed', 'false');
+		siteBtn.textContent = rc.t('softLocalCategorySite', { label: panel.site || '—' });
+		const setView = (which) => {
+			const mapsOn = which === 'maps';
+			mapsBtn.classList.toggle('is-active', mapsOn);
+			siteBtn.classList.toggle('is-active', !mapsOn);
+			mapsBtn.setAttribute('aria-pressed', String(mapsOn));
+			siteBtn.setAttribute('aria-pressed', String(!mapsOn));
+		};
+		mapsBtn.onclick = () => setView('maps');
+		siteBtn.onclick = () => setView('site');
+		const title = document.createElement('p');
+		title.className = 'soft-local-category-title';
+		title.textContent = rc.t('softLocalCategoryTitle');
+		group.append(mapsBtn, siteBtn);
+		block.append(title, group, note);
+		execHost.insertBefore(block, execHost.firstChild);
+	}
+
 	function paintExec(report, ins, paid) {
 		const host = slot('exec');
 		if (!host) return;
@@ -8387,6 +8431,7 @@
 		paintStagingParity(report);
 		paintVisuals(report, paid);
 		paintInsights(report, paid, fixed);
+		paintSoftLocalCategory(payload);
 		if (window.QAReviewPrediction) {
 			QAReviewPrediction.onReport({ report: report, paid: paid, ins: report.insights, sample: sample });
 		}

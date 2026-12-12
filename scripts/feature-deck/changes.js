@@ -40,6 +40,11 @@ const CHANGES = [
 				t: 'Local fix pack for Maps',
 				d: 'On a paid review of a local business, copy LocalBusiness JSON-LD, an llms.txt stub, and a Maps-tagged website URL built from your site—not from Google Places.',
 			},
+			{
+				face: 'preview',
+				t: 'Maps category on soft preview',
+				d: 'The free one-page preview can compare your Google Business Profile category with LocalBusiness schema on the site when Places is enabled — without saving profile text.',
+			},
 		],
 	},
 	{

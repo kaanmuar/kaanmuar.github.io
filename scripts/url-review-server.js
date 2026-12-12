@@ -2015,6 +2015,10 @@ const server = http.createServer(async (req, res) => {
 						? (url) => core.cruxHistory(url, process.env.CRUX_KEY || process.env.PAGESPEED_KEY)
 						: undefined,
 				webrisk: process.env.WEBRISK_KEY ? (url) => core.webRisk(url, process.env.WEBRISK_KEY) : undefined,
+				places:
+					process.env.PLACES_KEY
+						? async (request) => core.placesSearch(request, process.env.PLACES_KEY).catch(() => ({ ok: false }))
+						: undefined,
 			});
 			if (process.env.PLACES_KEY && report.mapsPlaceId && !report.rivals) {
 				const rows = await placesNearby.nearbyRivals({
@@ -2046,6 +2050,7 @@ const server = http.createServer(async (req, res) => {
 				priceUsd: 0,
 				softLeft: quota.left,
 				softCap: quota.cap,
+				localCategoryPanel: report.localCategoryPanel || null,
 			});
 			res.end();
 		} catch (error) {

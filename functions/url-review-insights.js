@@ -1765,6 +1765,43 @@ function localChecks(local, host, add) {
 		);
 	else
 		add('SEO', 'pass', 'info', 'local-nap', say('local-nap.pass.title'), say('local-nap.pass.evidence'), '', { cases });
+	const cat = local.category;
+	const mapsLabel = local.categoryPanel && local.categoryPanel.maps;
+	if (local.placeId && mapsLabel) {
+		if (!cat || !cat.siteType)
+			add(
+				'SEO',
+				'risk',
+				'low',
+				'local-category',
+				say('local-category.no-schema.title'),
+				say('local-category.no-schema.evidence', { maps: mapsLabel, host }),
+				say('local-category.no-schema.fix', { host }),
+				{ effort: 'hours', cases }
+			);
+		else if (cat.aligned === true)
+			add(
+				'SEO',
+				'pass',
+				'info',
+				'local-category',
+				say('local-category.pass.title'),
+				say('local-category.pass.evidence', { maps: mapsLabel, site: cat.siteType, host }),
+				'',
+				{ cases }
+			);
+		else if (cat.aligned === false)
+			add(
+				'SEO',
+				'risk',
+				'medium',
+				'local-category',
+				say('local-category.mismatch.title'),
+				say('local-category.mismatch.evidence', { maps: mapsLabel, site: cat.siteType, host }),
+				say('local-category.mismatch.fix', { host }),
+				{ effort: 'hours', cases }
+			);
+	}
 	if (differ.hours && differ.hours.length)
 		add(
 			'SEO',

@@ -6361,7 +6361,14 @@ async function gatherExtras(first, robotsText, robotsGroups, halt, note, lookups
 		dns: dnsInfo,
 		domain: domainInfo,
 		safeBrowsing: safeBrowsing && safeBrowsing.ok ? safeBrowsing : null,
-		local: local && local.ok ? local : null,
+		local:
+			local && local.ok
+				? (() => {
+						const row = Object.assign({}, local);
+						delete row.categoryPanel;
+						return row;
+					})()
+				: null,
 		threatLists: lists,
 	};
 	if (shareImage) out.shareImage = shareImage;
@@ -7224,10 +7231,15 @@ async function reviewTarget(rawUrl, hooks) {
 			).catch(() => null);
 	let extras = {};
 	if (!extrasSettled) note('Waiting for the background checks to finish.');
+	let localCategoryPanel = null;
 	try {
 		extras = await extrasPromise;
 	} catch (error) {
 		extras = {};
+	}
+	if (extras.local && extras.local.categoryPanel) {
+		localCategoryPanel = extras.local.categoryPanel;
+		delete extras.local.categoryPanel;
 	}
 	const gscLive = await gscExtrasPromise;
 	if (gscLive && gscLive.ok) {
@@ -7648,6 +7660,7 @@ async function reviewTarget(rawUrl, hooks) {
 			socialLinks: homeInspect.socialLinks || [],
 			registered: (extras && extras.domain && extras.domain.registered) || '',
 		},
+		...(localCategoryPanel ? { localCategoryPanel } : {}),
 		log: lines,
 		status: stopped ? 'stopped' : 'complete',
 		statement: stopped
@@ -7938,7 +7951,9 @@ function intakeRecord(value, report, meta) {
 	const softPreview = !!(value && value.softPreview);
 	const retainMs = softPreview ? SOFT_PREVIEW_RETAIN_MS : stagingGate.retainMs(value, RETAIN_MS);
 	const fixed = [];
-	const kept = storable(report, fixed);
+	const forStore = Object.assign({}, report || {});
+	delete forStore.localCategoryPanel;
+	const kept = storable(forStore, fixed);
 	const record = {
 		id: report.id,
 		createdAt: new Date(now).toISOString(),
@@ -9155,6 +9170,7 @@ function previewReport(report, options) {
 	delete copy.compare;
 	// Soft preview and anonymous share must not show run-to-run deltas (#3483 D3).
 	delete copy.history;
+	delete copy.localCategoryPanel;
 	const frosted = frostAll(copy);
 	if (teaserKeep && frosted.insights && frosted.insights.findings) {
 		const hit = frosted.insights.findings.find((item) => item.teaser);
