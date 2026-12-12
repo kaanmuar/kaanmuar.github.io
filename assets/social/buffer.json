@@ -26748,8 +26748,9 @@
     "profile": "youtube (QA-lab URL Review)",
     "id": "6b1a04ea1f3063f9dd42e490",
     "at": "2026-12-12T01:43:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-10T01:48:25.704Z"
+    "result": "failed",
+    "error": "YouTube has prevented this video from publishing due to the youtube account being suspended.",
+    "checked": "2026-12-12T05:07:34.981Z"
    }
   ],
   "auto-2026-12-10/01-u-jobsicle-mv": [
@@ -26784,8 +26785,9 @@
     "profile": "youtube (QA-lab URL Review)",
     "id": "6b1a92de83233f9e2de78f6b",
     "at": "2026-12-12T01:43:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-10T11:54:05.039Z"
+    "result": "failed",
+    "error": "YouTube has prevented this video from publishing due to the youtube account being suspended.",
+    "checked": "2026-12-12T05:07:34.981Z"
    }
   ],
   "auto-2026-12-10/02-u-isselectricidad-com": [
@@ -28478,7 +28480,7 @@
     "at": "2026-12-13T01:42:00.000Z",
     "result": "failed",
     "error": "You have already scheduled the maximum number of video posts TikTok allows in a day (15). Please consider scheduling this post for another day.",
-    "checked": "2026-12-12T01:24:18.715Z"
+    "checked": "2026-12-12T05:07:35.648Z"
    },
    {
     "channel": "x",
@@ -28546,7 +28548,7 @@
     "at": "2026-12-15T02:33:00.000Z",
     "result": "failed",
     "error": "You have already scheduled the maximum number of video posts TikTok allows in a day (15). Please consider scheduling this post for another day.",
-    "checked": "2026-12-12T01:24:23.602Z"
+    "checked": "2026-12-12T05:07:36.295Z"
    },
    {
     "channel": "x",
@@ -28580,7 +28582,7 @@
     "at": "2026-12-14T22:33:00.000Z",
     "result": "failed",
     "error": "You have already scheduled the maximum number of video posts TikTok allows in a day (15). Please consider scheduling this post for another day.",
-    "checked": "2026-12-12T01:24:26.294Z"
+    "checked": "2026-12-12T05:07:37.015Z"
    },
    {
     "channel": "x",
@@ -28614,7 +28616,7 @@
     "at": "2026-12-13T00:41:00.000Z",
     "result": "failed",
     "error": "You have already scheduled the maximum number of video posts TikTok allows in a day (15). Please consider scheduling this post for another day.",
-    "checked": "2026-12-12T01:24:28.389Z"
+    "checked": "2026-12-12T05:07:37.759Z"
    },
    {
     "channel": "x",
@@ -28682,7 +28684,7 @@
     "at": "2026-12-15T23:25:00.000Z",
     "result": "failed",
     "error": "You have already scheduled the maximum number of video posts TikTok allows in a day (15). Please consider scheduling this post for another day.",
-    "checked": "2026-12-12T01:24:33.362Z"
+    "checked": "2026-12-12T05:07:38.569Z"
    },
    {
     "channel": "x",
@@ -28818,7 +28820,7 @@
     "at": "2026-12-13T01:42:00.000Z",
     "result": "failed",
     "error": "You have already scheduled the maximum number of video posts TikTok allows in a day (15). Please consider scheduling this post for another day.",
-    "checked": "2026-12-12T01:24:42.250Z"
+    "checked": "2026-12-12T05:07:39.219Z"
    },
    {
     "channel": "x",
@@ -29002,9 +29004,10 @@
     "channel": "tiktok",
     "profile": "tiktok (qalaburlreview)",
     "id": "6b186662707fdfd845aa10cf",
-    "at": "2026-12-12T01:40:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-09T03:34:22.353Z"
+    "at": "2026-12-12T01:41:46.387Z",
+    "result": "sent",
+    "url": "https://tiktok.com/@qalaburlreview/video/7718226322559962388",
+    "checked": "2026-12-12T05:07:34.981Z"
    },
    {
     "channel": "x",
