@@ -4435,6 +4435,28 @@ exports.legalWatch = require('firebase-functions/v2/scheduler').onSchedule(
 		})
 );
 
+// Place ID drift (#5192): weekly Place Details vs owner-approved canonical profile. Dry run until PLACE_DRIFT_WATCH_LIVE=1.
+exports.placeDriftWatch = require('firebase-functions/v2/scheduler').onSchedule(
+	{
+		schedule: ops.cron('placeDriftWatch'),
+		timeZone: ops.TIME_ZONE,
+		timeoutSeconds: 540,
+		memory: '256MiB',
+		maxInstances: 1,
+		retryConfig: { retryCount: 0 },
+		secrets: SECRETS.placeDriftWatch,
+	},
+	() =>
+		track('placeDriftWatch', async () => {
+			const placeDrift = require('./url-review-place-drift');
+			return placeDrift.run({
+				db: getFirestore(),
+				key: process.env.PLACES_KEY,
+				fetchImpl: fetch,
+				live: placeDrift.live(process.env),
+			});
+		})
+);
 
 const checkoutReconcile = require('./checkout-reconcile');
 
