@@ -29,6 +29,7 @@ const threats = require('../functions/url-review-threats');
 const fixDiffDesk = require('../functions/url-review-fix-diff-desk');
 const indexnowDeskWire = require('../functions/url-review-indexnow-desk-wire');
 const reviewMap = require('../functions/url-review-map');
+const placesNearby = require('../functions/url-review-nearby');
 const localSoftQuota = softQuota.memoryStore();
 
 // Keys deployed through Secret Manager are kept locally in functions/.secret.local, as the emulator reads them.
@@ -1863,6 +1864,76 @@ const server = http.createServer(async (req, res) => {
 		}
 		return;
 	}
+	if (req.method === 'POST' && url.pathname === '/review/places/autocomplete') {
+		let body = {};
+		try {
+			body = await readBody(req);
+		} catch (error) {
+			sendJson(res, error.status || 400, { error: error.message }, origin, deviceHint);
+			return;
+		}
+		const human = core.humanCheck(body, req.headers);
+		if (!human.ok) {
+			sendJson(res, 403, { error: human.message }, origin, deviceFrom(req, body));
+			return;
+		}
+		if (!process.env.PLACES_KEY) {
+			sendJson(res, 503, { error: 'Business search is not available right now.' }, origin, deviceFrom(req, body));
+			return;
+		}
+		try {
+			const out = await placesNearby.autocomplete({
+				input: body.input,
+				sessionToken: body.sessionToken,
+				languageCode: body.languageCode || body.lang,
+				key: process.env.PLACES_KEY,
+				fetch: global.fetch,
+			});
+			if (!out.ok) {
+				sendJson(res, 502, { error: out.error || 'Autocomplete failed.' }, origin, deviceFrom(req, body));
+				return;
+			}
+			sendJson(res, 200, { suggestions: out.suggestions || [] }, origin, deviceFrom(req, body));
+		} catch (error) {
+			sendJson(res, 502, { error: 'Business search failed.' }, origin, deviceFrom(req, body));
+		}
+		return;
+	}
+	if (req.method === 'POST' && url.pathname === '/review/places/resolve') {
+		let body = {};
+		try {
+			body = await readBody(req);
+		} catch (error) {
+			sendJson(res, error.status || 400, { error: error.message }, origin, deviceHint);
+			return;
+		}
+		const human = core.humanCheck(body, req.headers);
+		if (!human.ok) {
+			sendJson(res, 403, { error: human.message }, origin, deviceFrom(req, body));
+			return;
+		}
+		if (!process.env.PLACES_KEY) {
+			sendJson(res, 503, { error: 'Business search is not available right now.' }, origin, deviceFrom(req, body));
+			return;
+		}
+		const placeId = placesNearby.normalizePlaceId(body.placeId);
+		if (!placeId) {
+			sendJson(res, 400, { error: 'Pick a business from the list.' }, origin, deviceFrom(req, body));
+			return;
+		}
+		try {
+			const out = await placesNearby.resolvePlaceWebsite(placeId, process.env.PLACES_KEY, global.fetch);
+			if (!out.ok || !out.url) {
+				sendJson(res, 404, { error: out.error || 'That business has no public website link on Maps.' }, origin, deviceFrom(req, body));
+				return;
+			}
+			await core.assertPublic(new URL(out.url).hostname);
+			sendJson(res, 200, { url: out.url, host: out.host, placeId: out.placeId }, origin, deviceFrom(req, body));
+		} catch (error) {
+			sendJson(res, 400, { error: error.message || 'That address is not a public website.' }, origin, deviceFrom(req, body));
+		}
+		return;
+	}
 	if (req.method === 'POST' && url.pathname === '/review/preview') {
 		let body = {};
 		try {
@@ -1935,6 +2006,8 @@ const server = http.createServer(async (req, res) => {
 				maxPages: core.SOFT_PREVIEW_PAGES,
 				maxDepth: core.SOFT_PREVIEW_DEPTH,
 				pageLang: intake.value.pageLang,
+				mapsPlaceId: intake.value.mapsPlaceId || '',
+				places: process.env.PLACES_KEY ? (request) => core.placesSearch(request, process.env.PLACES_KEY) : undefined,
 				browse: process.env.CHROME_PATH ? (job) => require('../functions/url-review-browser').browse(job) : undefined,
 				pagespeed: process.env.PAGESPEED_KEY ? (url) => core.pageSpeed(url, process.env.PAGESPEED_KEY) : undefined,
 				crux:
@@ -1943,6 +2016,16 @@ const server = http.createServer(async (req, res) => {
 						: undefined,
 				webrisk: process.env.WEBRISK_KEY ? (url) => core.webRisk(url, process.env.WEBRISK_KEY) : undefined,
 			});
+			if (process.env.PLACES_KEY && report.mapsPlaceId && !report.rivals) {
+				const rows = await placesNearby.nearbyRivals({
+					placeId: report.mapsPlaceId,
+					key: process.env.PLACES_KEY,
+					ownHost: report.host,
+					fetch: global.fetch,
+				});
+				const seed = placesNearby.rivalsSeed(rows);
+				if (seed) report.rivals = seed;
+			}
 			const record = core.intakeRecord(intake.value, report, {
 				ip,
 				deviceId,

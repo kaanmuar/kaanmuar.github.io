@@ -1093,6 +1093,10 @@
 		} catch (error) {
 			/* keep consent landing as-is */
 		}
+		const mapsPlaceId =
+			(window.PlaceAutocomplete && PlaceAutocomplete.mapsPlaceIdOf(stageUrl)) ||
+			(window.PlaceAutocomplete && PlaceAutocomplete.mapsPlaceIdOf(urlInput)) ||
+			'';
 		return JSON.stringify(
 			Object.assign(window.ReviewAuth ? ReviewAuth.proof() : {}, {
 				url,
@@ -1104,6 +1108,7 @@
 				pageLang: selectedPageLang(),
 				landing,
 				turnstileToken: turnstileToken || '',
+				...(mapsPlaceId ? { mapsPlaceId, placeId: mapsPlaceId } : {}),
 			})
 		);
 	}

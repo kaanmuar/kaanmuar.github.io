@@ -850,6 +850,12 @@ function validateSoftPreview(body) {
 						referrerHost: landing.referrerHost,
 						experimentArm: experimentArmFromQuery(landing.query),
 						agencyHost: agencyHostFromQuery(landing.query),
+						mapsPlaceId: clean(
+							String(src.mapsPlaceId || src.placeId || '')
+								.trim()
+								.replace(/^places\//, ''),
+							200
+						),
 					}
 				: null,
 	};
@@ -7638,6 +7644,9 @@ async function reviewTarget(rawUrl, hooks) {
 			? 'This review was stopped. The cases below use only the pages analyzed before the stop. None of them were executed.'
 			: 'These cases are proposed from a public analysis. None of them were executed.',
 	};
+	const mapsFromLocal = extras && extras.local && extras.local.placeId ? String(extras.local.placeId).slice(0, 200) : '';
+	const mapsFromIntake = hooks && hooks.mapsPlaceId ? String(hooks.mapsPlaceId).slice(0, 200) : '';
+	if (mapsFromLocal || mapsFromIntake) result.mapsPlaceId = mapsFromLocal || mapsFromIntake;
 	if (talked) result.chatTalk = talked;
 	if (watch) result.watch = watch;
 	result.afterReportAsk = askWire.afterReportPrompts(result);
