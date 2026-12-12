@@ -45,7 +45,7 @@ test('a Google Maps local break leads finding_1 even when sector weighting would
 	]);
 	const cited = CP.findingsFor(mixed, 'hotel');
 	assert.equal(cited[0].key, 'local-website');
-	assert.match(cited[0].title, /Google Business Profile/);
+	assert.match(cited[0].title, /Google Maps listing points to a website that failed to load/);
 	assert.equal(cited[1].title, 'The booking page takes 6.1 s to show its content');
 });
 

@@ -993,12 +993,15 @@ async function reviewOf(db, host) {
 /** The findings in the row's language as short noun phrases, or the English ones when the model is unsure. */
 async function translateFindings(findings, lang, log, topBreakKey) {
 	const en = findings.map((f) => f.title);
+	const instantlyLine = Funnel.instantlyOneLiner(topBreakKey);
+	if (instantlyLine && en.length) en[0] = instantlyLine;
 	if (lang === 'en') return en;
 	try {
 		const out = await ai(
 			'You translate website-review findings for a cold email into the given language as short noun phrases that keep the problem itself, plain words, no jargon, numbers kept. ' +
+				'When instantlyOneLiner is set, item 0 is that Google Maps outreach line — keep the same meaning. ' +
 				'Reply with JSON only: {"items": ["...", "..."]}, same order and count; an empty string where you are not sure.',
-			JSON.stringify({ lang, items: en, topBreakKey: topBreakKey || '' }),
+			JSON.stringify({ lang, items: en, topBreakKey: topBreakKey || '', instantlyOneLiner: instantlyLine }),
 			{ max: 300 }
 		);
 		return en.map(

@@ -9,6 +9,24 @@ const LOCAL_KEYS = ['local-website', 'local-status', 'local-nap', 'local-hours',
 const KEY_BASE = { 'local-website': 600, 'local-status': 500, 'local-nap': 400, 'local-hours': 300, 'local-utm': 200, 'local-profile': 100 };
 const SEVERITY = { critical: 4, high: 3, medium: 2, low: 1 };
 const VERDICT_BONUS = { fail: 50, risk: 20, person: 10 };
+// Instantly {{finding_1}} one-liners (#5187); Gemini handoff maps-local-copy-gemini.json instantly_one_liners.
+const INSTANTLY_ONE_LINERS = {
+	website_fail: 'Your Google Maps listing points to a website that failed to load during our check.',
+	website_risk: 'Your Google Maps listing points to a website link that is missing or does not match your site.',
+	website_low:
+		'Your Google Maps listing uses a website link that redirects or uses plain HTTP before reaching your site.',
+	status_fail: 'Your Google Maps listing shows as permanently closed while your website still looks active.',
+	status_risk: 'Your Google Maps listing shows as temporarily closed, which may discourage visitors.',
+	nap: 'Your Google Maps listing shows contact or address details that differ from your website.',
+	hours: 'Your Google Maps listing shows opening hours that do not match your website.',
+	utm: 'Your Google Maps listing links to your website without UTM tracking tags.',
+	profile: 'Your website has no Google Maps profile that links to it, so Maps searchers may not find you.',
+};
+
+function instantlyOneLiner(leadKey) {
+	const key = String(leadKey || '').trim();
+	return (key && INSTANTLY_ONE_LINERS[key]) || '';
+}
 
 function openLocal(f) {
 	return (
@@ -71,8 +89,17 @@ function storeFields(findings) {
 	return { funnelScore: scored.score, topBreakKey: scored.top.leadKey };
 }
 
+/** English Instantly line for a categorical topBreakKey; no Places name/address/phone stored. */
+function citeInstantly(findings) {
+	const top = topBreak(findings);
+	const line = top && instantlyOneLiner(top.leadKey);
+	return top && line ? { leadKey: top.leadKey, line: line.slice(0, 160) } : null;
+}
+
 module.exports = {
 	LOCAL_KEYS,
+	INSTANTLY_ONE_LINERS,
+	instantlyOneLiner,
 	leadKey,
 	breakScore,
 	topBreak,
@@ -80,4 +107,5 @@ module.exports = {
 	scoreFindings,
 	scoreReport,
 	storeFields,
+	citeInstantly,
 };

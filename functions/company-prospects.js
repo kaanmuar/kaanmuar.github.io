@@ -132,8 +132,13 @@ function findingsFor(findings, sector, n) {
 	if (!top || !top.key) return cited;
 	const local = (findings || []).find((f) => f && f.key === top.key && f.title);
 	if (!local) return cited;
+	const line = funnel.instantlyOneLiner(top.leadKey);
 	const lead = cite(local);
-	if (cited[0] && cited[0].key === lead.key) return cited;
+	if (line) lead.title = line;
+	if (cited[0] && cited[0].key === lead.key) {
+		if (line) cited[0].title = line;
+		return cited;
+	}
 	const rest = cited.filter((f) => f.key !== lead.key);
 	if (want <= 1) return [lead];
 	return [lead, rest.find((f) => f.area !== lead.area) || rest[0] || cited[1]].filter(Boolean).slice(0, want);

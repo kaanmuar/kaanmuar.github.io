@@ -29,6 +29,15 @@ test('topBreak weights website fail above status fail, then nap hours utm profil
 	assert.deepEqual(order, ['local-status', 'local-nap', 'local-profile']);
 });
 
+test('instantly one-liners use Gemini outreach copy for categorical lead keys', () => {
+	assert.match(F.instantlyOneLiner('website_fail'), /failed to load during our check/);
+	assert.match(F.instantlyOneLiner('nap'), /contact or address details/);
+	assert.equal(F.instantlyOneLiner(''), '');
+	const cited = F.citeInstantly([f('local-website', 'fail', 'high')]);
+	assert.equal(cited.leadKey, 'website_fail');
+	assert.match(cited.line, /Google Maps listing/);
+});
+
 test('scoreFindings and storeFields stay categorical — no Places text', () => {
 	const scored = F.scoreFindings([
 		f('local-website', 'fail', 'high'),
