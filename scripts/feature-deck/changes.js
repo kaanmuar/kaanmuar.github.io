@@ -39,8 +39,7 @@ const CHANGES = [
 				face: 'fixkit',
 				t: 'Local fix pack for Maps',
 				d: 'On a paid review of a local business, copy LocalBusiness JSON-LD, an llms.txt stub, and a Maps-tagged website URL built from your site—not from Google Places.',
-			}
-		
+			},
 		],
 	},
 	{
