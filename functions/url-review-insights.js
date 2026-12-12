@@ -20,6 +20,7 @@ const hackSigns = require('./url-review-hack-signs');
 const targeted = require('./url-review-targeted');
 const geoAgent = require('./url-review-geo-agent');
 const geoCitation = require('./url-review-geo-citation');
+const localGeo = require('./url-review-local-geo');
 const geoEntity = require('./url-review-geo-entity');
 const carbonModel = require('./url-review-carbon');
 const gscOutcomes = require('./url-review-gsc-outcomes');
@@ -2426,6 +2427,7 @@ function analyze(input) {
 
 	const { schemaTypes } = seoLane.schemaFindings(read, add);
 	localChecks(extras.local, host, add);
+	localGeo.findings(extras.local, host, geoAdd);
 
 	const social = face.social || {};
 	seoLane.socialFindings({ face, home, extras }, add);
