@@ -7,7 +7,16 @@ const core = require('./jarvis-core');
 const DAY = 24 * 60 * 60 * 1000;
 const REVIEWS = 5000;
 const SHOWN = 100;
-const KEYS = ['local-website', 'local-status', 'local-nap', 'local-hours', 'local-utm', 'local-profile'];
+const KEYS = [
+	'local-website',
+	'local-status',
+	'local-nap',
+	'local-hours',
+	'local-utm',
+	'local-profile',
+	'local-category',
+	'local-geo-conflict',
+];
 const REVIEW_FIELDS = ['createdAt', 'test', 'source', 'sweep', 'requestedUrl', 'report.host', 'local'];
 
 const ms = (value) => {

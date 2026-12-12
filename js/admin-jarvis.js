@@ -2357,6 +2357,8 @@ export function mountJarvis({
 		'local-hours': 'Opening hours',
 		'local-utm': 'No UTM tags',
 		'local-profile': 'No profile found',
+		'local-category': 'Category vs site schema',
+		'local-geo-conflict': 'GEO: Maps vs site facts',
 	};
 	function localPanel() {
 		const g = S.external.local;
