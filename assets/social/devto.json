@@ -1,0 +1,26 @@
+{
+ "version": 1,
+ "posts": {
+  "auto-2026-11-20/58-u-azzawizahnaesthetik-at": [
+   {
+    "channel": "devto",
+    "profile": "dev.to/qaurlreview",
+    "at": "2026-12-12T19:26:38.404Z",
+    "result": "failed",
+    "error": "dev.to POST /articles 429: {}",
+    "checked": "2026-12-12T19:26:38.404Z"
+   }
+  ],
+  "auto-2026-12-09/07-u-indianatravelperu-com": [
+   {
+    "channel": "devto",
+    "profile": "dev.to/qalaburlreview",
+    "id": "5249875",
+    "at": "2026-12-12T19:26:38.404Z",
+    "result": "sent",
+    "url": "https://dev.to/qalaburlreview/indianatravelperucom-44-the-gap-framing-1n68",
+    "checked": "2026-12-12T19:26:38.404Z"
+   }
+  ]
+ }
+}
