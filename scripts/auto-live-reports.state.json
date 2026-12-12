@@ -1,5 +1,5 @@
 {
- "since": "2026-12-11T01:30:54.195Z",
+ "since": "2026-12-12T00:20:08.289Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
@@ -772,14 +772,30 @@
   "kita-st-elisabeth.de": "2026-12-11",
   "kita-st-franziskus.de": "2026-12-11",
   "kiwi.no": "2026-12-11",
-  "kiwiblog.co.nz": "2026-12-11"
+  "kiwiblog.co.nz": "2026-12-11",
+  "laclinicadental.com.co": "2026-12-12",
+  "kzasociados.com.ar": "2026-12-12",
+  "laauteria.cl": "2026-12-12",
+  "laayounenow.com": "2026-12-12",
+  "lacabrerachile.cl": "2026-12-12",
+  "lacasadelaire.com.pa": "2026-12-12",
+  "laclinicaroma.com.mx": "2026-12-12",
+  "ladentisterie.be": "2026-12-12",
+  "lagaceta.com.ar": "2026-12-12",
+  "lanacion.com.ar": "2026-12-12",
+  "lapesetagourmet.com": "2026-12-12",
+  "lagourmeteria.com.ar": "2026-12-12"
  },
  "recent": [
+  "an-firing",
+  "pf-home",
+  "an-firing",
   "a11y-labels",
-  "sec-frame",
-  "sec-hsts",
-  "sec-csp",
-  "sec-hsts"
+  "seo-broken-links"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2026-12-12",
+  "count": 12,
+  "at": "2026-12-12T00:22:40.611Z"
+ }
 }

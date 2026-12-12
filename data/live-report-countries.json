@@ -8116,6 +8116,19 @@
    ],
    "at": "2026-12-04"
   },
+  "fisitguatemala.com": {
+   "country": "GT",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry GT",
+    "schema.org addressCountry GT (legal/contact page)",
+    "phone +50256243771",
+    "phone +50256243771 (legal/contact page)"
+   ],
+   "at": "2026-12-12"
+  },
   "fixidentperu.com": {
    "country": "PE",
    "scope": "country",
@@ -8677,6 +8690,19 @@
     "written in es, spoken in CR"
    ],
    "at": "2026-12-04"
+  },
+  "fundacionlamision.org": {
+   "country": "GT",
+   "scope": "country",
+   "confidence": 0.86,
+   "by": "signals",
+   "evidence": [
+    "phone +50222128661",
+    "phone +50222128661 (legal/contact page)",
+    "address names GT",
+    "address names GT (legal/contact page)"
+   ],
+   "at": "2026-12-12"
   },
   "fundacionpolinalecuador.com": {
    "country": "EC",
@@ -10599,6 +10625,19 @@
    ],
    "at": "2026-11-16"
   },
+  "importadorasaca.com": {
+   "country": "GT",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry GT",
+    "schema.org addressCountry GT (legal/contact page)",
+    "phone +50222532726",
+    "phone +50222532726 (legal/contact page)"
+   ],
+   "at": "2026-12-12"
+  },
   "impulseelectricalenterprise.com": {
    "country": "AU",
    "scope": "country",
@@ -11882,6 +11921,17 @@
     "prices in S/"
    ],
    "at": "2026-11-17"
+  },
+  "labodegonadelmueble.com": {
+   "country": "GT",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry GT",
+    "written in es, spoken in GT"
+   ],
+   "at": "2026-12-12"
   },
   "labuonaitalia.com": {
    "country": "PA",
@@ -13695,6 +13745,19 @@
     "prices in ₹"
    ],
    "at": "2026-11-09"
+  },
+  "motion360fisioterapia.com": {
+   "country": "GT",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    "phone +502 5974 5057",
+    "phone +502 5974 5057 (legal/contact page)",
+    "address names GT",
+    "address names GT (legal/contact page)"
+   ],
+   "at": "2026-12-12"
   },
   "motorsport-total.com": {
    "country": "DE",
@@ -20540,6 +20603,19 @@
    ],
    "at": "2026-11-17"
   },
+  "terraza14.com": {
+   "country": "GT",
+   "scope": "country",
+   "confidence": 0.9,
+   "by": "signals",
+   "evidence": [
+    "phone +50247110985",
+    "Google Maps link in GT",
+    "locale es-GT",
+    "written in es, spoken in GT"
+   ],
+   "at": "2026-12-12"
+  },
   "tes.com": {
    "country": "GB",
    "scope": "country",
@@ -23422,6 +23498,18 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-16"
+  },
+  "zenguate.com": {
+   "country": "GT",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry GT",
+    "phone +50222935438",
+    "written in es, spoken in GT"
+   ],
+   "at": "2026-12-12"
   },
   "zervix.net": {
    "country": "DO",
