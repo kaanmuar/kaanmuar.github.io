@@ -9,17 +9,23 @@
 	"teamHandle": "TeamYouTube",
 	"watchingSince": "2026-12-09T23:25:00.000Z",
 	"lastReplyCount": 1,
-	"lastSeenAt": "2026-12-11T07:42:51.798Z",
+	"lastSeenAt": "2026-12-12T00:52:38.277Z",
 	"acted": {
 		"finalFollowUp": false,
 		"followInviteAck": false,
 		"infoReply": false,
 		"restoredNotice": false,
-		"staleNudge": false
+		"staleNudge": true
 	},
-	"events": [],
+	"events": [
+		{
+			"at": "2026-12-12T00:52:38.277Z",
+			"type": "stale_nudge",
+			"why": "No new @TeamYouTube activity for 48h"
+		}
+	],
 	"lastRun": {
-		"at": "2026-12-11T07:42:51.798Z",
+		"at": "2026-12-12T00:52:38.277Z",
 		"tweet": {
 			"id": "2130801487387181349",
 			"replies": 1,
@@ -31,9 +37,20 @@
 			"alive": false,
 			"title": null,
 			"source": "rss",
-			"http": 503
+			"http": 404
 		},
-		"actions": [],
-		"results": []
+		"actions": [
+			"stale_nudge"
+		],
+		"results": [
+			{
+				"action": "stale_nudge",
+				"ok": true
+			},
+			{
+				"action": "stale_nudge:tg",
+				"ok": true
+			}
+		]
 	}
 }
