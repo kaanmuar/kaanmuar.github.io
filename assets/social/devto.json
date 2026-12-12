@@ -5,10 +5,11 @@
    {
     "channel": "devto",
     "profile": "dev.to/qaurlreview",
-    "at": "2026-12-12T19:26:38.404Z",
-    "result": "failed",
-    "error": "dev.to POST /articles 429: {}",
-    "checked": "2026-12-12T19:26:38.404Z"
+    "id": "5249994",
+    "at": "2026-12-12T19:56:29.085Z",
+    "result": "sent",
+    "url": "https://dev.to/qaurlreview/azzawizahnaesthetikat-63-a-lacuna-hsts-4akc",
+    "checked": "2026-12-12T19:56:29.085Z"
    }
   ],
   "auto-2026-12-09/07-u-indianatravelperu-com": [
