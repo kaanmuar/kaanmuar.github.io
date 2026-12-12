@@ -2954,6 +2954,17 @@
     "checked": "2026-12-12T05:15:13.778Z"
    }
   ],
+  "problem-seeds-2026-12/11-seed-16-demo-stall": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "351",
+    "at": "2026-12-12T17:11:29.620Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/351",
+    "checked": "2026-12-12T17:11:36.976Z"
+   }
+  ],
   "problem-seeds-2026-12b/01-seed-02-gsc-clicks": [
    {
     "channel": "telegram",
