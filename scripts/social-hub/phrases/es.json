@@ -1250,6 +1250,10 @@
   "text": "Pero la página de inicio les dice a los motores de búsqueda que no la indexen.",
   "machine": true
  },
+ "But the start page took ⟦1⟧ ms to arrive.": {
+  "text": "Pero la página de inicio tardó ⟦1⟧ ms en llegar.",
+  "machine": true
+ },
  "But the start page's ⟦1⟧ tag has no lang, so screen readers guess the voice and browsers guess the translation.": "Pero la etiqueta ⟦1⟧ de la página de inicio no tiene lang, así que los lectores de pantalla adivinan la voz y los navegadores adivinan la traducción.",
  "But the TLS certificate expires in ⟦1⟧ days.": "Pero el certificado TLS caduca en ⟦1⟧ días.",
  "But the viewport sets maximum-scale=⟦1⟧ and user-scalable=no, so people can't pinch to zoom.": "Pero el viewport fija maximum-scale=⟦1⟧ y user-scalable=no, así que no se puede hacer zoom con los dedos.",
@@ -1270,6 +1274,10 @@
  "But three scripts sit in the ⟦1⟧ of /en without async or defer, so nothing paints until they load.": "Pero hay tres scripts en el ⟦1⟧ de /en sin async ni defer, así que nada se pinta hasta que cargan.",
  "But tracking starts before the visitor chooses.": {
   "text": "Pero el seguimiento comienza antes de que el visitante elija.",
+  "machine": true
+ },
+ "But tracking starts on load and no banner asks first.": {
+  "text": "Pero el seguimiento comienza con la carga y ningún banner pregunta primero.",
   "machine": true
  },
  "But tracking tags load with no consent tool in the page.": {
@@ -1310,6 +1318,10 @@
  "Cache the home page HTML at a CDN or in the server.": "Cachea el HTML de la portada en una CDN o en el servidor.",
  "Cache the home page HTML at the edge.": "Cachea el HTML de la portada en el edge.",
  "Cache the home page HTML on the server or a CDN so the first byte lands under ⟦1⟧ s.": "Cachea el HTML de la portada en el servidor o en una CDN para que el primer byte llegue en menos de ⟦1⟧ s.",
+ "Cache the HTML at the edge, or speed up the server render.": {
+  "text": "Almacene en caché el HTML en el borde o acelere el procesamiento del servidor.",
+  "machine": true
+ },
  "Caldas points to a sitemap that ⟦1⟧s.": "Caldas apunta a un sitemap que da ⟦1⟧.",
  "Cali's ⟦1⟧ names a missing sitemap.": "El ⟦1⟧ de Cali nombra un sitemap que no existe.",
  "Can anyone send mail as your domain?": "¿Cualquiera puede enviar correo como tu dominio?",
@@ -2306,6 +2318,10 @@
  },
  "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads…": {
   "text": "Mantenga todas las etiquetas hasta que se dé el consentimiento, o configure los valores predeterminados del Modo de consentimiento de Google v2 en denegado antes de que se cargue cualquier etiqueta...",
+  "machine": true
+ },
+ "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any…": {
+  "text": "Mantenga todas las etiquetas hasta que se dé el consentimiento o configure los valores predeterminados del Modo de consentimiento de Google v2 en denegado antes de cualquier...",
   "machine": true
  },
  "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before…": {
@@ -3611,6 +3627,10 @@
   "text": "Cambie el tamaño de las imágenes a un máximo del doble del ancho en el que se muestran y proporcione a los teléfonos archivos más pequeños con srcset.",
   "machine": true
  },
+ "Resize images to at most twice the width they are shown at, and give phones smaller files…": {
+  "text": "Cambie el tamaño de las imágenes a, como máximo, el doble del ancho en el que se muestran y proporcione a los teléfonos archivos más pequeños...",
+  "machine": true
+ },
  "Resize images to at most twice the width they are shown at, and give phones smaller…": {
   "text": "Cambie el tamaño de las imágenes a como máximo el doble del ancho en el que se muestran y haga que los teléfonos sean más pequeños...",
   "machine": true
@@ -4326,6 +4346,10 @@
  },
  "The gap: security.": {
   "text": "La brecha: la seguridad.",
+  "machine": true
+ },
+ "The gap: speed.": {
+  "text": "La brecha: la velocidad.",
   "machine": true
  },
  "The gap: tap targets.": {
@@ -5517,6 +5541,10 @@
  "Write a description of about ⟦1⟧ characters for each key page, so you choose the snippet, not the crawler.": "Escribe una descripción de unos ⟦1⟧ caracteres para cada página clave, así eliges tú el snippet y no el rastreador.",
  "Write a description of about ⟦1⟧ characters for each key page, so you choose the snippet, not the…": {
   "text": "Escribe una descripción de aproximadamente ⟦1⟧ caracteres para cada página clave, de modo que elijas el fragmento, no el...",
+  "machine": true
+ },
+ "Write a description of about ⟦1⟧ characters for each key page, so you…": {
+  "text": "Escriba una descripción de aproximadamente ⟦1⟧ caracteres para cada página clave, de modo que...",
   "machine": true
  },
  "Write a description of about ⟦1⟧ characters for each key page, so…": {

@@ -924,6 +924,10 @@
   "text": "Aber die Startseite weist Suchmaschinen an, sie nicht zu indizieren.",
   "machine": true
  },
+ "But the start page took ⟦1⟧ ms to arrive.": {
+  "text": "Es dauerte jedoch ⟦1⟧ ms, bis die Startseite ankam.",
+  "machine": true
+ },
  "But the start page's ⟦1⟧ tag has no lang, so screen readers guess the voice and browsers guess the translation.": "Doch das ⟦1⟧-Tag der Startseite hat kein lang, also raten Screenreader die Stimme und Browser die Übersetzung.",
  "But the TLS certificate expires in ⟦1⟧ days.": "Doch das TLS-Zertifikat läuft in ⟦1⟧ Tagen ab.",
  "But the viewport sets maximum-scale=⟦1⟧ and user-scalable=no, so people can't pinch to zoom.": "Doch der Viewport setzt maximum-scale=⟦1⟧ und user-scalable=no, also kann niemand per Pinch zoomen.",
@@ -944,6 +948,10 @@
  "But three scripts sit in the ⟦1⟧ of /en without async or defer, so nothing paints until they load.": "Doch drei Skripte stehen im ⟦1⟧ von /en ohne async oder defer, also wird nichts gezeichnet, bis sie geladen sind.",
  "But tracking starts before the visitor chooses.": {
   "text": "Aber das Tracking beginnt, bevor der Besucher sich entscheidet.",
+  "machine": true
+ },
+ "But tracking starts on load and no banner asks first.": {
+  "text": "Aber das Tracking beginnt beim Laden und kein Banner fragt zuerst.",
   "machine": true
  },
  "But tracking tags load with no consent tool in the page.": {
@@ -977,6 +985,10 @@
  "Cache the home page HTML at a CDN or in the server.": "Cachen Sie das HTML der Startseite in einem CDN oder auf dem Server.",
  "Cache the home page HTML at the edge.": "Cachen Sie das HTML der Startseite am Edge.",
  "Cache the home page HTML on the server or a CDN so the first byte lands under ⟦1⟧ s.": "Cachen Sie das HTML der Startseite auf dem Server oder einem CDN, damit das erste Byte unter ⟦1⟧ s ankommt.",
+ "Cache the HTML at the edge, or speed up the server render.": {
+  "text": "Zwischenspeichern Sie den HTML-Code am Rand oder beschleunigen Sie das Server-Rendering.",
+  "machine": true
+ },
  "Caldas points to a sitemap that ⟦1⟧s.": "Caldas verweist auf eine Sitemap, die ⟦1⟧ liefert.",
  "Cali's ⟦1⟧ names a missing sitemap.": "Calis ⟦1⟧ nennt eine fehlende Sitemap.",
  "Can anyone send mail as your domain?": "Kann jeder E-Mails im Namen Ihrer Domain senden?",
@@ -1524,6 +1536,10 @@
  },
  "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads…": {
   "text": "Halten Sie jedes Tag bis zur Zustimmung zurück oder stellen Sie die Standardeinstellung für den Google Consent Mode v2 auf „Verweigert“ ein, bevor ein Tag geladen wird.",
+  "machine": true
+ },
+ "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any…": {
+  "text": "Halten Sie jedes Tag bis zur Einwilligung zurück oder stellen Sie die Standardeinstellungen für den Google Consent Mode v2 auf „Verweigert“ ein, bevor …",
   "machine": true
  },
  "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before…": {
@@ -2313,6 +2329,10 @@
   "text": "Ändern Sie die Größe von Bildern auf höchstens das Doppelte der Breite, in der sie angezeigt werden, und geben Sie Telefonen mit srcset kleinere Dateien.",
   "machine": true
  },
+ "Resize images to at most twice the width they are shown at, and give phones smaller files…": {
+  "text": "Ändern Sie die Größe von Bildern auf höchstens das Doppelte der Breite, in der sie angezeigt werden, und geben Sie Telefonen kleinere Dateien …",
+  "machine": true
+ },
  "Resize images to at most twice the width they are shown at, and give phones smaller…": {
   "text": "Ändern Sie die Größe von Bildern auf höchstens das Doppelte der Breite, in der sie angezeigt werden, und verkleinern Sie die Telefone …",
   "machine": true
@@ -2816,6 +2836,10 @@
   "text": "Die Lücke: Sicherheit.",
   "machine": true
  },
+ "The gap: speed.": {
+  "text": "Die Lücke: Geschwindigkeit.",
+  "machine": true
+ },
  "The gap: tap targets.": {
   "text": "Die Lücke: Ziele antippen.",
   "machine": true
@@ -3190,6 +3214,10 @@
  "Write a description of about ⟦1⟧ characters for each key page, so you choose the snippet, not the crawler.": "Schreiben Sie für jede wichtige Seite eine Beschreibung von etwa ⟦1⟧ Zeichen, damit Sie das Snippet wählen, nicht der Crawler.",
  "Write a description of about ⟦1⟧ characters for each key page, so you choose the snippet, not the…": {
   "text": "Schreiben Sie eine Beschreibung mit etwa ⟦1⟧ Zeichen für jede Schlüsselseite, sodass Sie den Snippet auswählen, nicht den …",
+  "machine": true
+ },
+ "Write a description of about ⟦1⟧ characters for each key page, so you…": {
+  "text": "Schreiben Sie für jede Schlüsselseite eine Beschreibung mit etwa ⟦1⟧ Zeichen, damit Sie…",
   "machine": true
  },
  "Write a description of about ⟦1⟧ characters for each key page, so…": {

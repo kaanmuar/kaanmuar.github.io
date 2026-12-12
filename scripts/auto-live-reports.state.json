@@ -793,9 +793,5 @@
   "a11y-labels",
   "seo-broken-links"
  ],
- "socialPending": {
-  "batch": "auto-2026-12-12",
-  "count": 12,
-  "at": "2026-12-12T00:22:40.611Z"
- }
+ "socialPending": null
 }

@@ -209,6 +209,66 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/07-u-kingsviewdentaltoronto-com.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
+      <title>kzasociados.com.ar: 68. The gap: meta descriptions.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-12/02-u-kzasociados-com-ar.html</link>
+      <guid isPermaLink="false">auto-2026-12-12/02-u-kzasociados-com-ar</guid>
+      <pubDate>Sat, 12 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 20 pages have no meta description.
+
+Lesson: Write a description of about 150 characters for each key page, so you choose the snippet, not the crawler.
+
+One automated analysis of public pages on 12 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
+Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-kzasociados-com-ar
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#SEO #DevOps #Automation #QA #MetaDescription #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-12/feed/02-u-kzasociados-com-ar.jpg" length="247144" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-12/feed/02-u-kzasociados-com-ar.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>lacasadelaire.com.pa: 44. The gap: broken links.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-12/06-u-lacasadelaire-com-pa.html</link>
+      <guid isPermaLink="false">auto-2026-12-12/06-u-lacasadelaire-com-pa</guid>
+      <pubDate>Sat, 12 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every external link that was checked answered, and AI answer and search crawlers may read the start page. But 1 internal link leads to an error.
+
+Carry this forward: Check your own links after each release, and fix or redirect every one that answers 404.
+
+One automated analysis of public pages on 12 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.
+Read the complete report: https://carlosandmunoz.com/qa-review.html?live=u-lacasadelaire-com-pa
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#SEO #AI #SoftwareTesting #QA #BrokenLinks #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-12/feed/06-u-lacasadelaire-com-pa.jpg" length="241118" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-12/feed/06-u-lacasadelaire-com-pa.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>lagourmeteria.com.ar: 38. The gap: measurement.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-12/12-u-lagourmeteria-com-ar.html</link>
+      <guid isPermaLink="false">auto-2026-12-12/12-u-lagourmeteria-com-ar</guid>
+      <pubDate>Sat, 12 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every page has a title, and AI answer and search crawlers may read the start page. But tracking starts on load and no banner asks first.
+
+Takeaway: Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads. Block third-party embeds until the visitor agrees.
+
+One automated analysis of public pages on 12 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
+Full report: https://carlosandmunoz.com/qa-review.html?live=u-lagourmeteria-com-ar
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Analytics #WebDev #SoftwareTesting #QA #SoftwareEngineering #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-12/feed/12-u-lagourmeteria-com-ar.jpg" length="251581" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-12/feed/12-u-lagourmeteria-com-ar.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
       <title>Agency decks need findings, not frost.</title>
       <link>https://carlosandmunoz.com/social/blow-push-free-first-2026-12/04-free-04-agency.html</link>
       <guid isPermaLink="false">blow-push-free-first-2026-12/04-free-04-agency</guid>
@@ -845,58 +905,6 @@ Via Search Engine Journal, by Bill Hunt, 2026-12-09.
 
 https://www.searchenginejournal.com/a-new-framework-for-managing-bot-traffic-in-the-age-of-ai/594081/</description>
       <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2026/10/ai-bot-traffic.webp" medium="image"/>
-    </item>
-    <item>
-      <title>We Audited 38 Live Shopify Stores for WCAG 2.2 &amp; EU EAA Compliance — 94% of Overlay-Widget Stores Still Failed Source-Code Checks</title>
-      <link>https://carlosandmunoz.com/social/pick/we-audited-38-live-shopify-stores-for-wcag-2-2-eu-eaa-compli.html</link>
-      <guid isPermaLink="false">pick/we-audited-38-live-shopify-stores-for-wcag-2-2-eu-eaa-compli</guid>
-      <pubDate>Fri, 11 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Accessibility</category>
-      <description>Over the last couple of days, while waiting for my Shopify app (A11yPatch) to finish App Store...
-
-Via DEV, by Cyrus Wu, 2026-12-04.
-
-https://scan.a11ypatch.com/study</description>
-      <media:content url="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F9y8cv4mlbm21x43qa9zc.png" medium="image"/>
-    </item>
-    <item>
-      <title>Search Console drops before rankings follow.</title>
-      <link>https://carlosandmunoz.com/social/problem-seeds-2026-12/09-seed-12-gsc-drops.html</link>
-      <guid isPermaLink="false">problem-seeds-2026-12/09-seed-12-gsc-drops</guid>
-      <pubDate>Fri, 11 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Problem seed</category>
-      <category>SEO</category>
-      <description>Impressions can fall weeks before average position moves. Catching a deploy that broke structured data, a soft 404, or a redirect chain is cheaper when alerts fire on the crawl stats you already have.
-
-Apply this: Your site looks fine to you — the public URL often says something else. Drop a URL for a soft preview — no account needed.
-
-Soft preview: https://carlosandmunoz.com/qa-review.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=problem-seeds-2026-12&amp;utm_content=seed-12-gsc-drops&amp;utm_term=watch_gsc
-
-A baseline, not a ruling.
-
-#SEO #DevOps #Automation #QA #SearchConsole #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/09-seed-12-gsc-drops.jpg" length="255027" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/09-seed-12-gsc-drops.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Client launches need QA that scales.</title>
-      <link>https://carlosandmunoz.com/social/problem-seeds-2026-12/10-seed-13-agency-ci.html</link>
-      <guid isPermaLink="false">problem-seeds-2026-12/10-seed-13-agency-ci</guid>
-      <pubDate>Fri, 11 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Problem seed</category>
-      <category>QA</category>
-      <description>Manual checklists do not survive ten client sites shipping on Fridays. A webhook that runs the same public-page checks before go-live catches staging robots, wrong canonicals and header gaps early.
-
-Lesson: Your site looks fine to you — the public URL often says something else. Drop a URL for a soft preview — no account needed.
-
-Soft preview: https://carlosandmunoz.com/qa-review.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=problem-seeds-2026-12&amp;utm_content=seed-13-agency-ci&amp;utm_term=agency_ci
-
-An opening read, not a final call.
-
-#QA #SoftwareTesting #DevOps #Agency #SoftwareEngineering #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/10-seed-13-agency-ci.jpg" length="235274" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12/feed/10-seed-13-agency-ci.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>
