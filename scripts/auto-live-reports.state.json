@@ -805,9 +805,5 @@
   "geo-crawlers",
   "a11y-labels"
  ],
- "socialPending": {
-  "batch": "auto-2026-12-12",
-  "count": 12,
-  "at": "2026-12-12T04:29:38.057Z"
- }
+ "socialPending": null
 }

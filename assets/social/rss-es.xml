@@ -209,66 +209,6 @@ Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/07-u-kingsviewdentaltoronto-com.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
-      <title>kzasociados.com.ar: 68. La brecha: meta descripciones.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-12/02-u-kzasociados-com-ar-es.html</link>
-      <guid isPermaLink="false">auto-2026-12-12/02-u-kzasociados-com-ar-es</guid>
-      <pubDate>Sat, 12 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Revisión de sitio</category>
-      <category>Requested</category>
-      <description>Todos los enlaces internos abiertos respondieron, y los rastreadores de búsqueda y de respuestas con IA pueden leer la página de inicio. Pero las páginas 20 no tienen meta descripción.
-
-Lección: Escribe una descripción de unos 150 caracteres para cada página clave, así eliges tú el snippet y no el rastreador.
-
-Un análisis automatizado de páginas públicas el 12 de diciembre de 2026, solicitado a través de QA-lab URL Review. Una instantánea de partida, no un veredicto.
-Abre el informe completo: https://carlosandmunoz.com/qa-review.html?live=u-kzasociados-com-ar
-
-Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
-
-#SEO #DevOps #Automation #QA #MetaDescription #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-12/feed/02-u-kzasociados-com-ar.jpg" length="247144" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-12/feed/02-u-kzasociados-com-ar.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>lacasadelaire.com.pa: 44. El punto débil: enlaces rotos.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-12/06-u-lacasadelaire-com-pa-es.html</link>
-      <guid isPermaLink="false">auto-2026-12-12/06-u-lacasadelaire-com-pa-es</guid>
-      <pubDate>Sat, 12 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Revisión de sitio</category>
-      <category>Requested</category>
-      <description>Todos los enlaces externos que se verificaron respondieron, y los rastreadores de búsqueda y respuestas de IA pueden leer la página de inicio. Pero 1 enlace interno lleva a un error.
-
-Lleva esto adelante: Revisa tus enlaces tras cada lanzamiento y corrige o redirige cada uno que responda 404.
-
-Un análisis automatizado de páginas públicas el 12 de diciembre de 2026, solicitado a través de QA-lab URL Review. Una línea base, no un dictamen.
-Consulta el informe completo: https://carlosandmunoz.com/qa-review.html?live=u-lacasadelaire-com-pa
-
-Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
-
-#SEO #AI #SoftwareTesting #QA #BrokenLinks #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-12/feed/06-u-lacasadelaire-com-pa.jpg" length="241118" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-12/feed/06-u-lacasadelaire-com-pa.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>lagourmeteria.com.ar: 38. La brecha: la medición.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-12/12-u-lagourmeteria-com-ar-es.html</link>
-      <guid isPermaLink="false">auto-2026-12-12/12-u-lagourmeteria-com-ar-es</guid>
-      <pubDate>Sat, 12 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Revisión de sitio</category>
-      <category>Requested</category>
-      <description>Cada página tiene título, y los rastreadores de búsqueda y de respuestas con IA pueden leer la página de inicio. Pero el seguimiento comienza con la carga y ningún banner pregunta primero.
-
-Conclusión: Mantenga cada etiqueta hasta que se dé el consentimiento o configure el modo de consentimiento de Google v2 como predeterminado en denegado antes de que se cargue cualquier etiqueta. Bloquee incrustaciones de terceros hasta que el visitante esté de acuerdo.
-
-Un análisis automatizado de páginas públicas el 12 de diciembre de 2026, solicitado a través de QA-lab URL Review. Un análisis inicial, no una decisión final.
-Informe completo: https://carlosandmunoz.com/qa-review.html?live=u-lagourmeteria-com-ar
-
-Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
-
-#Analytics #WebDev #SoftwareTesting #QA #SoftwareEngineering #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-12/feed/12-u-lagourmeteria-com-ar.jpg" length="251581" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-12/feed/12-u-lagourmeteria-com-ar.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
       <title>Después del movimiento del dominio, HTTP y HTTPS siguen peleando.</title>
       <link>https://carlosandmunoz.com/social/problem-seeds-2026-12b/02-seed-07-tls-chains-es.html</link>
       <guid isPermaLink="false">problem-seeds-2026-12b/02-seed-07-tls-chains-es</guid>
@@ -997,6 +937,64 @@ Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
 #GEO #DevOps #SoftwareTesting #QA #AISearch #QAlab</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/03-u-in4s-net.jpg" length="226684" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/03-u-in4s-net.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>inadeh.edu.pa: 38. La brecha: el host del mapa del sitio.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-09/04-u-inadeh-edu-pa-es.html</link>
+      <guid isPermaLink="false">auto-2026-12-09/04-u-inadeh-edu-pa-es</guid>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Revisión de sitio</category>
+      <category>Requested</category>
+      <description>Todos los enlaces internos abiertos respondieron, y los rastreadores de búsqueda y de respuestas con IA pueden leer la página de inicio. Pero 232 las URL del mapa del sitio apuntan a otro host o esquema.
+
+La lección para cualquier equipo: Publique sitemap.xml desde el mismo host que las páginas que enumera y asígnele el nombre robots.txt.
+
+Un análisis automatizado de páginas públicas el 9 de diciembre de 2026, solicitado a través de QA-lab URL Review. Un punto de partida, no un veredicto.
+Informe: https://carlosandmunoz.com/qa-review.html?live=u-inadeh-edu-pa
+
+Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
+
+#SEO #DevOps #SoftwareTesting #QA #Sitemap #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/04-u-inadeh-edu-pa.jpg" length="240695" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/04-u-inadeh-edu-pa.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>inexchange.com: 57. El punto débil: enmarcado.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-09/09-u-inexchange-com-es.html</link>
+      <guid isPermaLink="false">auto-2026-12-09/09-u-inexchange-com-es</guid>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Revisión de sitio</category>
+      <category>Requested</category>
+      <description>Todos los enlaces internos abiertos respondieron, y los rastreadores de búsqueda y de respuestas con IA pueden leer la página de inicio. Pero otros sitios pueden enmarcar la página.
+
+La lección para cualquier equipo: Envía frame-ancestors 'self' en la CSP, o X-Frame-Options: SAMEORIGIN, así que otros sitios no pueden enmarcar tus páginas.
+
+Un análisis automatizado de páginas públicas el 9 de diciembre de 2026, solicitado a través de QA-lab URL Review. Una línea base, no un dictamen.
+Informe: https://carlosandmunoz.com/qa-review.html?live=u-inexchange-com
+
+Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #ZeroDay #CyberSecurity #QA #Clickjacking #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/09-u-inexchange-com.jpg" length="233535" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/09-u-inexchange-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>El buscador de la ESA no tiene nombre.</title>
+      <link>https://carlosandmunoz.com/social/runs-100/39-esa-es.html</link>
+      <guid isPermaLink="false">runs-100/39-esa-es</guid>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Revisión de sitio</category>
+      <category>Worldwide</category>
+      <description>HSTS, robots.txt abierto a los rastreadores de respuestas de IA y una descripción en la home. Pero el buscador del sitio en cada página analizada es un campo de texto nombrado solo por su placeholder &quot;Search ESA&quot;.
+
+La lección para cualquier equipo: Añade una etiqueta visible o un aria-label al campo de búsqueda. Los lectores de pantalla anuncian el nombre, no la pista.
+
+Un análisis automatizado de páginas públicas el 19 oct. 2026. Un punto de partida, no un veredicto.
+Cómo funciona la revisión, paso a paso: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=esa
+
+#Accessibility #A11y #Forms #QA #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/39-esa.jpg" length="237015" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/39-esa.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

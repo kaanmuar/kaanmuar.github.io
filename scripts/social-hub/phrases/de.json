@@ -594,6 +594,10 @@
   "text": "Aber ⟦1⟧ Bilder sind mehr als doppelt so groß wie angezeigt.",
   "machine": true
  },
+ "But ⟦1⟧ images are not served as WebP or AVIF.": {
+  "text": "Aber ⟦1⟧ Bilder werden nicht als WebP oder AVIF bereitgestellt.",
+  "machine": true
+ },
  "But ⟦1⟧ images below the first screen load straight away.": {
   "text": "Aber ⟦1⟧ Bilder unter dem ersten Bildschirm werden sofort geladen.",
   "machine": true
@@ -937,6 +941,10 @@
  "But the viewport sets maximum-scale=⟦1⟧, which can block pinch-zoom for people who need bigger text.": "Doch der Viewport setzt maximum-scale=⟦1⟧, was Pinch-Zoom für Menschen blockieren kann, die größeren Text brauchen.",
  "But the viewport sets maximum-scale=⟦1⟧, which can stop pinch-zoom in some browsers, even next to user-scalable=yes.": "Doch der Viewport setzt maximum-scale=⟦1⟧, was Pinch-Zoom in manchen Browsern stoppen kann, selbst neben user-scalable=yes.",
  "But the viewport sets user-scalable=no, which blocks pinch-zoom for people who need larger text.": "Doch der Viewport setzt user-scalable=no, was Pinch-Zoom für Menschen blockiert, die größeren Text brauchen.",
+ "But the viewport stops people from zooming.": {
+  "text": "Aber das Ansichtsfenster verhindert, dass Menschen zoomen.",
+  "machine": true
+ },
  "But the viewport tag says user-scalable=no, so people who need larger text cannot pinch to zoom on a phone.": "Doch das Viewport-Tag sagt user-scalable=no, also können Menschen, die größeren Text brauchen, am Smartphone nicht per Pinch zoomen.",
  "But the viewport tag sets maximum-scale=⟦1⟧ and user-scalable=no, so people with low vision cannot pinch to zoom on a phone.": "Doch das Viewport-Tag setzt maximum-scale=⟦1⟧ und user-scalable=no, also können sehbehinderte Menschen am Smartphone nicht per Pinch zoomen.",
  "But the viewport tag sets user-scalable=no, so people on phones can't pinch to zoom.": "Doch das Viewport-Tag setzt user-scalable=no, also kann am Smartphone niemand per Pinch zoomen.",
@@ -1550,6 +1558,10 @@
   "text": "Halten Sie jedes Tag bis zur Einwilligung zurück oder legen Sie die Standardeinstellungen für den Google Consent Mode v2 auf … fest.",
   "machine": true
  },
+ "Hold every tag until consent, or set Google Consent Mode v2…": {
+  "text": "Halten Sie jedes Tag bis zur Einwilligung zurück oder stellen Sie den Google Consent Mode v2 ein …",
+  "machine": true
+ },
  "Horror headers, Accessibility card.": "Horror-Header, Karte Barrierefreiheit.",
  "Horror headers, Performance card.": "Horror-Header, Karte Performance.",
  "Horror headers, QA card.": "Horror-Header, Karte QA.",
@@ -2149,6 +2161,14 @@
  "Paste your link into a private chat with yourself.": "Fügen Sie Ihren Link in einen privaten Chat mit sich selbst ein.",
  "Pasto sends each visit to two GA4 properties.": "Pasto sendet jeden Besuch an zwei GA4-Properties.",
  "Payback Coupon Activator ⟦1⟧:": "Payback Coupon Activator ⟦1⟧:",
+ "People need to zoom.": {
+  "text": "Die Leute müssen zoomen.",
+  "machine": true
+ },
+ "People…": {
+  "text": "Menschen…",
+  "machine": true
+ },
  "Pereira's feature policy allows every origin.": "Pereiras Feature-Policy erlaubt jeden Origin.",
  "Performance card.": "Karte Performance.",
  "PerplexityBot Allow: / Sitemap: ⟦1⟧": "PerplexityBot Allow: / Sitemap: ⟦1⟧",
@@ -2302,6 +2322,10 @@
  "Relevance ⟦1⟧ (formerly SEO Week), the premier AI Search conference, takes place April ⟦2⟧–⟦3⟧, ⟦4⟧, at Halo […] The post Press Release:": "Relevance ⟦1⟧ (ehemals SEO Week), die führende Konferenz zur KI-Suche, findet vom ⟦2⟧. bis ⟦3⟧. April ⟦4⟧ im Halo […] Der Beitrag Pressemitteilung:",
  "Remove ⟦1⟧ UA calls.": "Entfernen Sie ⟦1⟧ UA-Aufrufe.",
  "Remove it, and write a real description for each key page instead.": "Entfernen Sie es und schreiben Sie stattdessen eine echte Description für jede wichtige Seite.",
+ "Remove maximum-scale and user-scalable=no from the viewport tag.": {
+  "text": "Entfernen Sie „maximum-scale“ und „user-scalable=no“ aus dem Viewport-Tag.",
+  "machine": true
+ },
  "Remove positive tabindex values and order the HTML the way people should move through it.": "Entfernen Sie positive tabindex-Werte und ordnen Sie das HTML so, wie man sich hindurchbewegen soll.",
  "Remove retired UA- tags and keep the GA4 one.": "Entfernen Sie ausgemusterte UA-Tags und behalten Sie das GA4-Tag.",
  "Remove the old ⟦1⟧ tags: a request and cookies for data no one receives.": "Entfernen Sie die alten ⟦1⟧-Tags: eine Anfrage und Cookies für Daten, die niemand empfängt.",
@@ -2590,6 +2614,14 @@
  },
  "Serve a ⟦1⟧ with a Sitemap: line.": "Liefern Sie eine ⟦1⟧ mit einer Sitemap:-Zeile aus.",
  "Serve the full chain: leaf plus intermediates.": "Liefern Sie die vollständige Kette aus: Leaf- plus Zwischenzertifikate.",
+ "Serve WebP or AVIF from the CDN or image service; it is about ⟦1⟧ smaller than JPEG at the same quality.": {
+  "text": "Stellen Sie WebP oder AVIF über das CDN oder den Image-Dienst bereit. es ist etwa ⟦1⟧ kleiner als JPEG bei gleicher Qualität.",
+  "machine": true
+ },
+ "Serve WebP or AVIF from the CDN or image service; it is about ⟦1⟧…": {
+  "text": "Stellen Sie WebP oder AVIF über das CDN oder den Image-Dienst bereit. es geht um ⟦1⟧…",
+  "machine": true
+ },
  "Served as /⟦1⟧.": "Ausgeliefert als /⟦1⟧.",
  "Server-render the main text and headings.": "Rendern Sie Haupttext und Überschriften auf dem Server.",
  "Set ⟦1⟧ on the ⟦2⟧ tag of every page.": "Setzen Sie ⟦1⟧ im ⟦2⟧-Tag jeder Seite.",
@@ -2794,6 +2826,10 @@
   "machine": true
  },
  "The gap: hreflang.": "Die Lücke: hreflang.",
+ "The gap: image formats.": {
+  "text": "Die Lücke: Bildformate.",
+  "machine": true
+ },
  "The gap: its WebSite JSON-LD has no name, the property search uses for the site name in results.": "Die Lücke: Das WebSite-JSON-LD hat kein name, die Property, die die Suche für den Websitenamen in Ergebnissen nutzt.",
  "The gap: layout shift.": {
   "text": "Die Lücke: Layoutverschiebung.",
@@ -2827,6 +2863,10 @@
   "machine": true
  },
  "The gap: page titles.": "Die Lücke: Seitentitel.",
+ "The gap: pinch-zoom.": {
+  "text": "Die Lücke: Pinch-Zoom.",
+  "machine": true
+ },
  "The gap: schema fields.": "Die Lücke: Schema-Felder.",
  "The gap: search.": {
   "text": "Die Lücke: Suche.",

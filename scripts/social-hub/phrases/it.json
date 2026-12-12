@@ -558,6 +558,10 @@
   "text": "Ma ⟦1⟧ immagini sono più del doppio della dimensione mostrata.",
   "machine": true
  },
+ "But ⟦1⟧ images are not served as WebP or AVIF.": {
+  "text": "Ma le immagini ⟦1⟧ non vengono servite come WebP o AVIF.",
+  "machine": true
+ },
  "But ⟦1⟧ images below the first screen load straight away.": {
   "text": "Ma ⟦1⟧ immagini sotto la prima schermata vengono caricate immediatamente.",
   "machine": true
@@ -885,6 +889,10 @@
  "But the viewport sets maximum-scale=⟦1⟧, which can block pinch-zoom for people who need bigger text.": "Ma il viewport imposta maximum-scale=⟦1⟧, che può bloccare lo zoom con due dita a chi ha bisogno di testo più grande.",
  "But the viewport sets maximum-scale=⟦1⟧, which can stop pinch-zoom in some browsers, even next to user-scalable=yes.": "Ma il viewport imposta maximum-scale=⟦1⟧, che in alcuni browser può bloccare lo zoom con due dita, anche accanto a user-scalable=yes.",
  "But the viewport sets user-scalable=no, which blocks pinch-zoom for people who need larger text.": "Ma il viewport imposta user-scalable=no, che blocca lo zoom con due dita a chi ha bisogno di testo più grande.",
+ "But the viewport stops people from zooming.": {
+  "text": "Ma il viewport impedisce alle persone di eseguire lo zoom.",
+  "machine": true
+ },
  "But the viewport tag says user-scalable=no, so people who need larger text cannot pinch to zoom on a phone.": "Ma il tag viewport dice user-scalable=no, quindi chi ha bisogno di testo più grande non può zoomare con due dita sul telefono.",
  "But the viewport tag sets maximum-scale=⟦1⟧ and user-scalable=no, so people with low vision cannot pinch to zoom on a phone.": "Ma il tag viewport imposta maximum-scale=⟦1⟧ e user-scalable=no, quindi chi ha una vista ridotta non può zoomare con due dita sul telefono.",
  "But the viewport tag sets user-scalable=no, so people on phones can't pinch to zoom.": "Ma il tag viewport imposta user-scalable=no, quindi da telefono non si può zoomare con due dita.",
@@ -1462,6 +1470,10 @@
   "text": "Conserva tutti i tag fino al consenso oppure imposta le impostazioni predefinite della modalità di consenso di Google v2 su...",
   "machine": true
  },
+ "Hold every tag until consent, or set Google Consent Mode v2…": {
+  "text": "Conserva tutti i tag fino al consenso oppure imposta la modalità di consenso di Google v2...",
+  "machine": true
+ },
  "Horror headers, Accessibility card.": "Intestazioni horror, scheda Accessibilità.",
  "Horror headers, Performance card.": "Intestazioni horror, scheda Prestazioni.",
  "Horror headers, QA card.": "Intestazioni horror, scheda QA.",
@@ -2005,6 +2017,14 @@
  "Paste your link into a private chat with yourself.": "Incolla il tuo link in una chat privata con te stesso.",
  "Pasto sends each visit to two GA4 properties.": "Pasto invia ogni visita a due proprietà GA4.",
  "Payback Coupon Activator ⟦1⟧:": "Payback Coupon Activator ⟦1⟧:",
+ "People need to zoom.": {
+  "text": "Le persone hanno bisogno di zoomare.",
+  "machine": true
+ },
+ "People…": {
+  "text": "Persone…",
+  "machine": true
+ },
  "Pereira's feature policy allows every origin.": "La feature policy di Pereira consente ogni origine.",
  "Performance card.": "Scheda Prestazioni.",
  "PerplexityBot Allow: / Sitemap: ⟦1⟧": "PerplexityBot Allow: / Sitemap: ⟦1⟧",
@@ -2150,6 +2170,10 @@
  "Relevance ⟦1⟧ (formerly SEO Week), the premier AI Search conference, takes place April ⟦2⟧–⟦3⟧, ⟦4⟧, at Halo […] The post Press Release:": "Relevance ⟦1⟧ (in precedenza SEO Week), la principale conferenza sulla ricerca AI, si terrà dal ⟦2⟧ al ⟦3⟧ aprile ⟦4⟧ presso Halo […] Il post Comunicato stampa:",
  "Remove ⟦1⟧ UA calls.": "Togli ⟦1⟧ chiamate UA.",
  "Remove it, and write a real description for each key page instead.": "Toglilo e scrivi invece una vera description per ogni pagina chiave.",
+ "Remove maximum-scale and user-scalable=no from the viewport tag.": {
+  "text": "Rimuovi Maximum-scale e user-scalable=no dal tag viewport.",
+  "machine": true
+ },
  "Remove positive tabindex values and order the HTML the way people should move through it.": "Togli i tabindex positivi e ordina l’HTML nel modo in cui le persone devono percorrerlo.",
  "Remove retired UA- tags and keep the GA4 one.": "Togli i tag UA- dismessi e tieni quello GA4.",
  "Remove the old ⟦1⟧ tags: a request and cookies for data no one receives.": "Togli i vecchi tag ⟦1⟧: una richiesta e dei cookie per dati che nessuno riceve.",
@@ -2179,6 +2203,10 @@
  },
  "Resize images to at most twice the width they are shown at, and give phones smaller files…": {
   "text": "Ridimensiona le immagini fino a un massimo del doppio della larghezza in cui vengono visualizzate e fornisci ai telefoni file più piccoli...",
+  "machine": true
+ },
+ "Resize images to at most twice the width they are shown at, and give phones smaller…": {
+  "text": "Ridimensiona le immagini fino a un massimo del doppio della larghezza in cui vengono visualizzate e rimpicciolisci i telefoni...",
   "machine": true
  },
  "Resize images to at most twice the width they are shown at, and give…": {
@@ -2418,6 +2446,14 @@
  },
  "Serve a ⟦1⟧ with a Sitemap: line.": "Servi un ⟦1⟧ con una riga Sitemap:.",
  "Serve the full chain: leaf plus intermediates.": "Servi la catena completa: certificato finale più intermedi.",
+ "Serve WebP or AVIF from the CDN or image service; it is about ⟦1⟧ smaller than JPEG at the same quality.": {
+  "text": "Servire WebP o AVIF dal CDN o dal servizio immagini; è circa ⟦1⟧ più piccolo del JPEG con la stessa qualità.",
+  "machine": true
+ },
+ "Serve WebP or AVIF from the CDN or image service; it is about ⟦1⟧…": {
+  "text": "Servire WebP o AVIF dal CDN o dal servizio immagini; si tratta di ⟦1⟧…",
+  "machine": true
+ },
  "Served as /⟦1⟧.": "Servito come /⟦1⟧.",
  "Server-render the main text and headings.": "Renderizza lato server il testo principale e i titoli.",
  "Set ⟦1⟧ on the ⟦2⟧ tag of every page.": "Imposta ⟦1⟧ sul tag ⟦2⟧ di ogni pagina.",
@@ -2594,6 +2630,10 @@
   "machine": true
  },
  "The gap: hreflang.": "La lacuna: hreflang.",
+ "The gap: image formats.": {
+  "text": "Il divario: i formati delle immagini.",
+  "machine": true
+ },
  "The gap: its WebSite JSON-LD has no name, the property search uses for the site name in results.": "La lacuna: il suo WebSite JSON-LD non ha name, la proprietà che la ricerca usa per il nome del sito nei risultati.",
  "The gap: lazy loading.": {
   "text": "Il divario: caricamento lento.",
@@ -2623,6 +2663,10 @@
   "machine": true
  },
  "The gap: page titles.": "La lacuna: i titoli delle pagine.",
+ "The gap: pinch-zoom.": {
+  "text": "Il divario: pinch-zoom.",
+  "machine": true
+ },
  "The gap: schema fields.": "La lacuna: i campi schema.",
  "The gap: search.": {
   "text": "Il divario: ricerca.",
