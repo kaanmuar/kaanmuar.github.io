@@ -1,6 +1,76 @@
 {
  "runs": [
   {
+   "at": "2026-12-12T00:44:42.164Z",
+   "run": {
+    "id": 48890630686,
+    "url": "https://github.com/kaanmuar/kaanmuar.github.io/actions/runs/48890630686"
+   },
+   "status": "ok",
+   "error": "",
+   "pages": 4444,
+   "scored": 4427,
+   "failed": 17,
+   "below": 1023,
+   "avg": {
+    "mobile": 93,
+    "desktop": 97
+   },
+   "safe": {
+    "branch": "pagespeed/safe-2026-12-12",
+    "files": [
+     "qa-review-explorer.html"
+    ],
+    "fixes": [
+     {
+      "page": "qa-review-explorer.html",
+      "kind": "fonts",
+      "detail": "Preconnected to fonts.gstatic.com."
+     }
+    ],
+    "pages": [
+     {
+      "file": "qa-review-explorer.html",
+      "mobile": {
+       "before": 46,
+       "after": 47,
+       "runs": 5
+      },
+      "desktop": {
+       "before": 52,
+       "after": 59,
+       "runs": 5
+      },
+      "url": "https://carlosandmunoz.com/qa-review-explorer.html"
+     }
+    ],
+    "verdict": {
+     "up": true,
+     "reason": "Rose on qa-review-explorer.html (desktop 52 → 59); nothing fell more than 2.",
+     "drops": 0,
+     "rises": 1,
+     "missing": 0
+    },
+    "note": "",
+    "error": ""
+   },
+   "ai": {
+    "branch": null,
+    "files": [],
+    "fixes": [],
+    "pages": [],
+    "verdict": {
+     "up": false,
+     "reason": "Nothing to change.",
+     "drops": 0,
+     "rises": 0,
+     "missing": 0
+    },
+    "note": "",
+    "error": ""
+   }
+  },
+  {
    "at": "2026-12-10T23:30:42.527Z",
    "run": {
     "id": 48652929931,
