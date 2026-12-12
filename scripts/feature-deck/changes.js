@@ -30,6 +30,17 @@ const CHANGES = [
 				t: 'Nearby rivals on local previews',
 				d: 'When a soft preview or paid run ties to a Maps place ID, up to three nearby competitors with their own websites appear in natural competitors—hosts only, never copied listing text.',
 			},
+			{
+				face: 'preview',
+				t: 'Local unlock offers',
+				d: 'Unpaid local reports show a 9 USD Local fix pack add-on, full-report copy that says the pack is included, and a compare line that names Maps Nearby rivals—not only BrightLocal.',
+			},
+			{
+				face: 'fixkit',
+				t: 'Local fix pack for Maps',
+				d: 'On a paid review of a local business, copy LocalBusiness JSON-LD, an llms.txt stub, and a Maps-tagged website URL built from your site—not from Google Places.',
+			}
+		
 		],
 	},
 	{

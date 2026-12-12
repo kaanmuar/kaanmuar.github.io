@@ -2413,7 +2413,7 @@ export function mountJarvis({
 				result: x.worst || 'ok',
 				issues: x.issues.map((i) => i.key).join(' '),
 			})),
-			note: `Reviews whose start page looks like a local business are checked against their Google Business Profile (case SEO-05). Only finding keys are kept, never the profile's own data. Counted since ${esc(g.since)}; test runs are left out. ${fmt(t.callsToday || 0)} Places calls today.`,
+			note: `Reviews whose start page looks like a local business are checked against their Google Business Profile (case SEO-05). Only finding keys are kept, never the profile's own data. Copy-ready local fix packs (JSON-LD, llms.txt stub, Maps UTM URL from site facts) appear on paid URL Reviews, not here. Counted since ${esc(g.since)}; test runs are left out. ${fmt(t.callsToday || 0)} Places calls today.`,
 		});
 	}
 

@@ -9459,6 +9459,8 @@ exports.reviewUrl = functions
 				let priced =
 					req.query.purpose === 'fixlist'
 						? urlReview.priceForFixList()
+						: req.query.purpose === 'local-fixpack'
+							? urlReview.priceForLocalFixPack()
 						: req.query.purpose === 'deep'
 							? urlReview.priceForDeep()
 							: req.query.purpose === 'credentials'
@@ -9563,7 +9565,7 @@ exports.reviewUrl = functions
 		}
 		if (req.method === 'POST' && pathName.indexOf('/checkout') !== -1) {
 			const purpose =
-				['report', 'fixlist', 'deep', 'fix', 'cases', 'credentials', 'alerts', 'pass'].indexOf(
+				['report', 'fixlist', 'local-fixpack', 'deep', 'fix', 'cases', 'credentials', 'alerts', 'pass'].indexOf(
 					req.body && req.body.purpose
 				) === -1
 					? 'new-run'
@@ -9613,6 +9615,14 @@ exports.reviewUrl = functions
 						.json({ error: 'A fix list belongs to one report. Open the report first. No charge was made.' });
 					return;
 				}
+				if (purpose === 'local-fixpack' && !reportId) {
+					res
+						.status(400)
+						.json({
+							error: 'The Local fix pack belongs to one report. Open the report first. No charge was made.',
+						});
+					return;
+				}
 				if (purpose === 'deep' && !reviewDeep.available(process.env)) {
 					res.status(503).json({ error: 'The Deep check is not open yet. No charge was made.' });
 					return;
@@ -9647,7 +9657,7 @@ exports.reviewUrl = functions
 					fixPay.fixId = fixSnap.id;
 					priced = urlReview.priceForFix(fixPay.package, fixPay.host);
 				}
-				if (purpose === 'report' || purpose === 'fixlist' || purpose === 'deep') {
+				if (purpose === 'report' || purpose === 'fixlist' || purpose === 'local-fixpack' || purpose === 'deep') {
 					const reportSnap = await getFirestore().collection('url_reviews').doc(reportId).get();
 					reportData = reportSnap.exists ? reportSnap.data() : {};
 					const access = await reviewAuth.reportAccess(
@@ -9666,6 +9676,22 @@ exports.reviewUrl = functions
 									: access.error,
 								signIn: !!access.signIn,
 							});
+						return;
+					}
+				}
+				if (purpose === 'local-fixpack') {
+					if (!urlReview.localSummary(reportData.report || {})) {
+						res
+							.status(400)
+							.json({
+								error: 'This report has no local Maps checks to fix. No charge was made.',
+							});
+						return;
+					}
+					if ((reportData.addons || []).indexOf('local-fixpack') !== -1 || reportData.paid === true) {
+						res
+							.status(409)
+							.json({ error: 'This report already has the Local fix pack. No charge was made.' });
 						return;
 					}
 				}
@@ -9734,6 +9760,8 @@ exports.reviewUrl = functions
 				}
 				if (purpose === 'fixlist') {
 					priced = urlReview.priceForFixList();
+				} else if (purpose === 'local-fixpack') {
+					priced = urlReview.priceForLocalFixPack();
 				} else if (purpose === 'deep') {
 					priced = urlReview.priceForDeep();
 				} else if (purpose === 'cases') {
@@ -10161,7 +10189,13 @@ exports.reviewUrl = functions
 					? { companyName: softBrand.companyName, logoDataUrl: softBrand.logoDataUrl || '' }
 					: null;
 				if (data.report && reviewOffers.reopenFree(data, Date.now())) {
-					const preview = urlReview.previewReport(data.report);
+					const preview = urlReview.previewReport(
+						urlReview.attachLocalFixPackForAccess(
+							data.report,
+							data.lang || opening.lang,
+							data
+						)
+					);
 					res.status(200).json(
 						Object.assign(
 							{
@@ -10195,7 +10229,15 @@ exports.reviewUrl = functions
 							host: data.report && data.report.host,
 							status: data.status || '',
 							addons,
-							preview: data.report ? urlReview.previewReport(data.report) : null,
+							preview: data.report
+								? urlReview.previewReport(
+										urlReview.attachLocalFixPackForAccess(
+											data.report,
+											data.lang || opening.lang,
+											data
+										)
+									)
+								: null,
 							branding: softBrandJson,
 							campaignFree: campaignOn,
 						},
@@ -10219,7 +10261,11 @@ exports.reviewUrl = functions
 			res.status(200).json(
 				Object.assign(
 					{
-						report: comparisons.length ? Object.assign({}, data.report, { comparisons }) : data.report,
+						report: urlReview.attachLocalFixPackForAccess(
+							comparisons.length ? Object.assign({}, data.report, { comparisons }) : data.report,
+							data.lang || opening.lang,
+							data
+						),
 						frameworks: data.frameworks || [],
 						paid: true,
 						free,
@@ -10955,7 +11001,10 @@ async function runReviewWith(req, res, placeOf, stagingAuth) {
     if (record.report && record.report.compare) await mailComparison(compareMail.runNotice(record));
     writeLine({ type: "log", text: "Report saved. Emailing a copy to " + intake.value.email + "." });
     // The page only blurs an unpaid report, so the stream carries the frosted copy; the asker keeps their own comparison.
-    const shown = record.paid === true ? report : Object.assign(urlReview.previewReport(report), report.compare ? { compare: report.compare } : {});
+    const shown =
+      record.paid === true
+        ? urlReview.attachLocalFixPack(report, intake.value.lang)
+        : Object.assign(urlReview.previewReport(report), report.compare ? { compare: report.compare } : {});
     const liveBrand = await brandingForEmail(intake.value.email);
     writeLine({
       type: "done",

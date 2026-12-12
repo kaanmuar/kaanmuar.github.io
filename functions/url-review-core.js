@@ -34,6 +34,7 @@ const ownerProofs = require('./url-review-owner-proof');
 const exposedFiles = require('./url-review-exposed');
 const corsRedirect = require('./url-review-cors-redirect');
 const localProfile = require('./url-review-local');
+const localFixPack = require('./url-review-fix-pack');
 const mailAuth = require('./url-review-mail-auth');
 const tlsGrade = require('./url-review-tls-grade');
 const blocklists = require('./url-review-blocklists');
@@ -68,6 +69,8 @@ const PRICE_PER_FRAMEWORK = 19;
 const PRICE_USD = PRICE_PER_FRAMEWORK;
 const EXTRA_FRAMEWORK_USD = 5;
 const FIXLIST_CENTS = 500;
+// Local fix pack (#5188 / #5201): JSON-LD, llms.txt stub, and Maps UTM URL on one report.
+const LOCAL_FIXPACK_CENTS = 900;
 // The Deep attack-source check is a flat one-off add-on on one paid report (#3946); never a credit or a discount.
 const DEEP_CENTS = 1900;
 const CREDENTIALS_CENTS = 3900;
@@ -1065,6 +1068,10 @@ function priceForFixList() {
 	return { usd: FIXLIST_CENTS / 100, cents: FIXLIST_CENTS, count: 1, frameworks: [], layers: [] };
 }
 
+function priceForLocalFixPack() {
+	return { usd: LOCAL_FIXPACK_CENTS / 100, cents: LOCAL_FIXPACK_CENTS, count: 1, frameworks: [], layers: [] };
+}
+
 function priceForDeep() {
 	return { usd: DEEP_CENTS / 100, cents: DEEP_CENTS, count: 1, frameworks: [], layers: [] };
 }
@@ -1363,6 +1370,8 @@ function chargedUsd(options) {
 				? priceForPassExtras(options.passPlan, options)
 				: purpose === 'fixlist'
 					? priceForFixList()
+					: purpose === 'local-fixpack'
+						? priceForLocalFixPack()
 					: purpose === 'deep'
 						? priceForDeep()
 						: purpose === 'fix'
@@ -1398,6 +1407,7 @@ function chargedUsd(options) {
 	if (cents === priced.cents) return priced;
 	const floor =
 		purpose === 'fixlist' ||
+		purpose === 'local-fixpack' ||
 		purpose === 'deep' ||
 		purpose === 'fix' ||
 		priced.billing === 'compare' ||
@@ -8107,6 +8117,7 @@ function productName(purpose, frameworks, scope) {
 		return 'QA-lab URL Review run · options over the pass · ' + scope.pages + ' pages, ' + scope.depth + ' links deep';
 	if (purpose === 'credentials') return 'QA-lab signed-in run';
 	if (purpose === 'fixlist') return 'QA-lab URL Review fix list';
+	if (purpose === 'local-fixpack') return 'QA-lab URL Review Local fix pack';
 	if (purpose === 'deep') return 'QA-lab URL Review Deep attack-source check';
 	if (purpose === 'fix') {
 		const pkg = fixOffers.packageById(scope && scope.package);
@@ -8333,7 +8344,7 @@ async function startMercadoPago(options, purpose) {
 async function startCheckout(options) {
 	const provider = paymentProvider(options && options.provider);
 	const purpose =
-		['report', 'fixlist', 'deep', 'fix', 'cases', 'credentials', 'alerts', 'new-run', 'pass'].indexOf(
+		['report', 'fixlist', 'local-fixpack', 'deep', 'fix', 'cases', 'credentials', 'alerts', 'new-run', 'pass'].indexOf(
 			options && options.purpose
 		) === -1
 			? 'new-run'
@@ -9052,6 +9063,31 @@ function teaserFinding(findings) {
 	);
 }
 
+// Ephemeral Local Fix Pack on the client payload only — never written to Firestore (#5188).
+function attachLocalFixPack(report, lang) {
+	if (!report || typeof report !== 'object') return report;
+	const findings = (report.insights && report.insights.findings) || [];
+	if (!findings.some((row) => row && /^local-/.test(String(row.key || '')))) return report;
+	const facts = localFixPack.factsFromReport(report) || {};
+	const pack = localFixPack.buildFixPack({
+		host: report.host,
+		facts,
+		findings,
+		lang: String(lang || (report.observed && report.observed.lang) || 'en').slice(0, 2),
+	});
+	return Object.assign({}, report, { localFixPack: pack });
+}
+
+function mayAttachLocalFixPack(meta) {
+	const row = meta && typeof meta === 'object' ? meta : {};
+	if (row.paid === true || row.free === true) return true;
+	return Array.isArray(row.addons) && row.addons.indexOf('local-fixpack') !== -1;
+}
+
+function attachLocalFixPackForAccess(report, lang, meta) {
+	return mayAttachLocalFixPack(meta) ? attachLocalFixPack(report, lang) : report;
+}
+
 // The page blurs a free report with CSS, so a paid reopen sends only this copy:
 // the readable opening of every line in every section, filler for the rest, and no fix-kit files.
 // The top case stays whole, with what its script needs, as the sample the page shows in full; a comparison column passes { sample: false }.
@@ -9165,7 +9201,10 @@ module.exports = {
 	PRICE_PER_FRAMEWORK,
 	EXTRA_FRAMEWORK_USD,
 	FIXLIST_CENTS,
+	LOCAL_FIXPACK_CENTS,
 	DEEP_CENTS,
+	priceForFixList,
+	priceForLocalFixPack,
 	priceForDeep,
 	COMPARE_CENTS,
 	PASS_CENTS,
@@ -9183,7 +9222,6 @@ module.exports = {
 	bundleOf,
 	normalizeBundle,
 	priceForReport,
-	priceForFixList,
 	priceForFix,
 	productName,
 	priceForLayers,
@@ -9199,6 +9237,10 @@ module.exports = {
 	paypalCredentials,
 	paypalAccessToken,
 	previewReport,
+	attachLocalFixPack,
+	mayAttachLocalFixPack,
+	attachLocalFixPackForAccess,
+	localSummary,
 	frostText,
 	priceForCredentials,
 	priceForPass,

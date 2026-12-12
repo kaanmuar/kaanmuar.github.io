@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://www.gstatic.com https://static.cloudflareinsights.com 'sha256-wNStK0l9K9zIPWkJQj+b7max5zjan6PkU6sMQVKFCQY=' 'sha256-O8RBgB4PUf79VGaO2LqGnfbfvTwHzEqUZJ1FmRBUnmg=' 'sha256-0TNxRsic1JqmisUytkt+v0Za9+CZz7YAI5J8pjBVM7g=' 'sha256-IHhKMDzfnKIkb3y7A3Y+SFtD5B2LzzeDF/Qs+rK2ypY=' 'sha256-N6+8Z5llz8ZvEcXYxIIopMRy8vgPE4xeFVJQ7TnFLTc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; connect-src 'self' http://127.0.0.1:8768 http://localhost:8768 https://us-central1-carlosm-interactive-cv.cloudfunctions.net https://www.google-analytics.com https://www.google.com https://*.google-analytics.com https://*.googleapis.com https://cloudflareinsights.com; frame-src https://www.paypal.com https://www.sandbox.paypal.com; form-action 'self' https://www.paypal.com https://www.sandbox.paypal.com;">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://www.gstatic.com https://static.cloudflareinsights.com 'sha256-wNStK0l9K9zIPWkJQj+b7max5zjan6PkU6sMQVKFCQY=' 'sha256-O8RBgB4PUf79VGaO2LqGnfbfvTwHzEqUZJ1FmRBUnmg=' 'sha256-0TNxRsic1JqmisUytkt+v0Za9+CZz7YAI5J8pjBVM7g=' 'sha256-IHhKMDzfnKIkb3y7A3Y+SFtD5B2LzzeDF/Qs+rK2ypY=' 'sha256-xqGVbjO4T9ldc9rkvCxfJJPPaAP+5O0U9QM2dmLutgI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; connect-src 'self' http://127.0.0.1:8768 http://localhost:8768 https://us-central1-carlosm-interactive-cv.cloudfunctions.net https://www.google-analytics.com https://www.google.com https://*.google-analytics.com https://*.googleapis.com https://cloudflareinsights.com; frame-src https://www.paypal.com https://www.sandbox.paypal.com; form-action 'self' https://www.paypal.com https://www.sandbox.paypal.com;">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Payment · QA-lab URL Review</title>
     <meta name="description" content="PayPal collects the QA-lab URL Review payment. The amount is shown on this page before the payer confirms. Card numbers are entered on PayPal.">
@@ -183,7 +183,7 @@
         let dealShown = false;
         let listUsd = 0;
         const purposeName = params.get("purpose");
-        const purpose = ["report", "fixlist", "deep", "fix", "cases", "credentials", "alerts", "pass"].indexOf(purposeName) === -1 ? "new-run" : purposeName;
+        const purpose = ["report", "fixlist", "local-fixpack", "deep", "fix", "cases", "credentials", "alerts", "pass"].indexOf(purposeName) === -1 ? "new-run" : purposeName;
         if (window.SiteAnalytics && !window.payLeaving) SiteAnalytics.trackEvent("qa_review_pay_view", "URL Review", purpose);
         const alertCount = Math.max(0, Math.min(8, Math.round(Number(params.get("count")) || 0)));
         const KNOWN = ["Playwright", "Cypress", "Robot", "Selenium", "WebdriverIO", "CodeceptJS", "Selenide", "TestNG", "Watir", "Cucumber", "Behave", "Reqnroll", "Jest", "Vitest", "Mocha", "Appium", "Maestro", "JMeter", "Gatling", "k6"];
@@ -258,7 +258,7 @@
         function covered() {
             if (purpose === "pass") return !!passPlan;
             if (purpose === "fix") return !!fixInfo;
-            if (purpose === "credentials" || purpose === "fixlist" || purpose === "deep") return true;
+            if (purpose === "credentials" || purpose === "fixlist" || purpose === "local-fixpack" || purpose === "deep") return true;
             if (purpose === "alerts") return alertCount > 0;
             if (purpose === "cases") return layerList.length > 0;
             return frameworkList.length > 0;
@@ -270,6 +270,8 @@
             ? ladderFor(layerList.length)
             : purpose === "fixlist"
                 ? 5
+            : purpose === "local-fixpack"
+                ? 9
             : purpose === "deep"
                 ? 19
             : purpose === "credentials"
@@ -322,6 +324,14 @@
                 document.getElementById("pay-heading").textContent = pc.t("headingFixlist");
                 document.getElementById("pay-item").textContent = pc.t("itemFixlist");
                 document.getElementById("pay-copy").textContent = pc.t("copyFixlist", { usd: money(usd) });
+                document.getElementById("pay-yield").hidden = true;
+                paintLines();
+                return;
+            }
+            if (purpose === "local-fixpack") {
+                document.getElementById("pay-heading").textContent = pc.t("headingLocalFixpack");
+                document.getElementById("pay-item").textContent = pc.t("itemLocalFixpack");
+                document.getElementById("pay-copy").textContent = pc.t("copyLocalFixpack", { usd: money(usd) });
                 document.getElementById("pay-yield").hidden = true;
                 paintLines();
                 return;
@@ -552,6 +562,8 @@
                     ? "layers=" + encodeURIComponent(layerList.join(","))
                     : purpose === "fixlist"
                         ? "purpose=fixlist&reportId=" + encodeURIComponent(params.get("reportId") || "")
+                    : purpose === "local-fixpack"
+                        ? "purpose=local-fixpack&reportId=" + encodeURIComponent(params.get("reportId") || "")
                     : purpose === "deep"
                         ? "purpose=deep&reportId=" + encodeURIComponent(params.get("reportId") || "")
                     : purpose === "credentials"
@@ -638,9 +650,9 @@
                 location.href = "qa-review-account.html";
                 return;
             }
-            if (body.paid && (purpose === "fixlist" || purpose === "cases" || purpose === "credentials" || purpose === "alerts")) {
-                const key = purpose === "fixlist" ? "qa-review-fixlist" : purpose === "cases" ? "qa-review-case-export" : purpose === "credentials" ? "qa-review-credential" : "qa-review-alerts";
-                const next = pc.review + (purpose === "fixlist" ? "?fixlist=1" : purpose === "cases" ? "?caseExport=1" : purpose === "credentials" ? "?credentialRun=1" : "?alerts=1");
+            if (body.paid && (purpose === "fixlist" || purpose === "local-fixpack" || purpose === "cases" || purpose === "credentials" || purpose === "alerts")) {
+                const key = purpose === "fixlist" ? "qa-review-fixlist" : purpose === "local-fixpack" ? "qa-review-local-fixpack" : purpose === "cases" ? "qa-review-case-export" : purpose === "credentials" ? "qa-review-credential" : "qa-review-alerts";
+                const next = pc.review + (purpose === "fixlist" ? "?fixlist=1" : purpose === "local-fixpack" ? "?localFixpack=1" : purpose === "cases" ? "?caseExport=1" : purpose === "credentials" ? "?credentialRun=1" : "?alerts=1");
                 try {
                     const saved = JSON.parse(sessionStorage.getItem(key) || "{}");
                     saved.paid = true;

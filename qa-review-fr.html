@@ -1046,6 +1046,9 @@
         .fixkit-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 10px 0; }
         .fixkit-list article { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--panel); }
         .fixkit-list strong { display: block; margin-bottom: 2px; }
+        .local-fix-block { margin: 12px 0 0; }
+        .local-fix-block header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+        .local-fix-notes { margin: 8px 0 0; padding-left: 1.2em; color: var(--muted); font-size: 0.92em; }
         .code-peek { font-family: "Fira Code", ui-monospace, monospace; font-size: 11.5px; background: var(--panel-2); border-radius: 10px; padding: 10px 12px; white-space: pre-wrap; word-break: break-all; max-height: 200px; overflow: auto; margin: 8px 0 0; }
         @media (max-width: 800px) {
             .health { grid-template-columns: 1fr; justify-items: center; }
@@ -2244,6 +2247,8 @@
         </div>
         <h2 data-face="fixkit" data-insight data-index-group="checks" data-report-copy="fixKitTitle" lang="fr" translate="no">Kit de correction</h2>
         <article class="card" data-insight id="fixkit"></article>
+        <h2 data-face="fixkit" data-insight data-index-group="checks" data-report-copy="localFixTitle" id="local-fix-heading" hidden lang="fr" translate="no">Pack local</h2>
+        <article class="card" data-insight id="local-fix-pack" hidden></article>
         <div class="visuals" id="report-visuals"></div>
         <div class="split">
             <article class="card">
@@ -2456,7 +2461,8 @@
 <script src="js/qa-review-compare-copy.js?v=20261110-3350" defer></script>
 <script src="js/qa-review-batch-copy.js?v=20261120-3999" defer></script>
 <script src="js/qa-review-batch.js?v=20261120-3999" defer></script>
-<script src="js/qa-review-report-copy.js?v=20261208-4893" defer></script>
+<script src="js/qa-review-report-copy.js?v=20261212-5188" defer></script>
+<script src="js/qa-review-local-fix-pack.js?v=20261212-5188" defer></script>
 <script src="js/qa-review-staging-intake.js?v=20261208-4695" defer></script>
 <script src="js/qa-review-history.js?v=20261204-3495" defer></script>
 <script src="js/qa-review-unlock-gate.js?v=20261127-4432" defer></script>
