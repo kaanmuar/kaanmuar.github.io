@@ -61,8 +61,8 @@ Pages stays light (#4639): bulk video never lands here for deploy.
 
 ## Human gates
 
-- **Qiita**: private draft → JP review → publish in UI.
-- **Zenn**: `assets/social/zenn-drafts/*.md` → content repo → `published: true`.
-- **HN / Lobsters / SE**: paste from `community-drafts.json`; personal accounts only.
+- **Qiita**: private draft → JP review → publish in UI. ES token live; EN needs `@qalaburlreview` signup (CAPTCHA) + `QIITA_TOKEN`.
+- **Zenn**: `assets/social/zenn-drafts/*.md` → `node scripts/zenn-sync.js` → [kaanmuar/qaurlreview-zenn](https://github.com/kaanmuar/qaurlreview-zenn) → link repo in Zenn → `published: true`.
+- **HN / Lobsters / SE**: paste from `community-drafts.json`; personal accounts only (Lobsters needs an invite).
 
 Mark submitted by editing draft `status` in that JSON (or a follow-up Jarvis action).
