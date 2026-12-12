@@ -49,11 +49,14 @@ jobs:
           FLAGS=
           if [ "${{ inputs.ai }}" = "true" ]; then FLAGS="$FLAGS --ai"; fi
           if [ "${{ inputs.dry_run }}" = "true" ]; then FLAGS="$FLAGS --dry-run"; fi
+          # shellcheck disable=SC2086 # FLAGS is a space-joined argv list built above
           node scripts/community-daily.js $FLAGS | tee /tmp/community-daily.txt
           if [ -f assets/social/community-daily.json ]; then
-            echo "digest<<EOF" >> "$GITHUB_OUTPUT"
-            node -e 'const p=require("./assets/social/community-daily.json"); process.stdout.write(p.digest||"")' >> "$GITHUB_OUTPUT"
-            echo "EOF" >> "$GITHUB_OUTPUT"
+            {
+              echo "digest<<EOF"
+              node -e 'const p=require("./assets/social/community-daily.json"); process.stdout.write(p.digest||"")'
+              echo "EOF"
+            } >> "$GITHUB_OUTPUT"
           fi
       - name: Commit day pack
         if: ${{ !cancelled() && inputs.dry_run != true }}
