@@ -978,6 +978,7 @@ const EP = require('../functions/engagement-profiles');
 const Send = require('../functions/outreach-send');
 const Enrich = require('../functions/outreach-enrich');
 const Core = require('../functions/url-review-core');
+const Funnel = require('../functions/url-review-funnel-score');
 
 /** The newest finished review of a queued host with its findings: { id, findings }, or null before the sweep got to it. */
 async function reviewOf(db, host) {
@@ -990,14 +991,14 @@ async function reviewOf(db, host) {
 }
 
 /** The findings in the row's language as short noun phrases, or the English ones when the model is unsure. */
-async function translateFindings(findings, lang, log) {
+async function translateFindings(findings, lang, log, topBreakKey) {
 	const en = findings.map((f) => f.title);
 	if (lang === 'en') return en;
 	try {
 		const out = await ai(
 			'You translate website-review findings for a cold email into the given language as short noun phrases that keep the problem itself, plain words, no jargon, numbers kept. ' +
 				'Reply with JSON only: {"items": ["...", "..."]}, same order and count; an empty string where you are not sure.',
-			JSON.stringify({ lang, items: en }),
+			JSON.stringify({ lang, items: en, topBreakKey: topBreakKey || '' }),
 			{ max: 300 }
 		);
 		return en.map(
@@ -1075,13 +1076,14 @@ async function companies(log) {
 			continue;
 		}
 		const person = CP.personOf(h, contacts, h.sector);
+		const funnelFields = (review && review.findings && Funnel.storeFields(review.findings)) || {};
 		if (!DRY && review && review.id && !led.reviewedAt)
 			await CP.record(
 				db,
 				person,
 				'',
 				{ note: 'reviewed' },
-				{ reviewedAt: new Date().toISOString(), reviewId: review.id }
+				Object.assign({ reviewedAt: new Date().toISOString(), reviewId: review.id }, funnelFields)
 			);
 		const prof = db ? await db.collection(EP.COLLECTION).doc(host).get() : null;
 		const openFindings = ((review && review.findings) || []).filter(
@@ -1135,7 +1137,12 @@ async function companies(log) {
 		}
 		const trial = await CP.mint(db, person, offer);
 		if (offer.channels.includes('email')) {
-			const [finding_1, finding_2] = await translateFindings(offer.findings, offer.lang, log);
+			const [finding_1, finding_2] = await translateFindings(
+				offer.findings,
+				offer.lang,
+				log,
+				funnelFields.topBreakKey || ''
+			);
 			const scenario = CP.scenarioVarsFor(h.host, (review && review.findings) || [], offer);
 			const pack = Enrich.enrichProspect({
 				host,
@@ -1172,7 +1179,7 @@ async function companies(log) {
 				offers: [{ code: trial.code, kind: 'company', url: trial.url }],
 				note: 'trial offered by ' + offer.channels.join(' and '),
 			},
-			{ offeredAt: new Date().toISOString(), channels: offer.channels, findings: offer.findings }
+			Object.assign({ offeredAt: new Date().toISOString(), channels: offer.channels, findings: offer.findings }, funnelFields)
 		);
 	}
 	let queued = 0;
