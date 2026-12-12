@@ -3057,6 +3057,7 @@ const REVIEW_ALERT_TO = 'qa@carlosandmunoz.com';
 const customerMail = require('./url-review-customer-mail');
 const reviewAgency = require('./url-review-agency');
 const agencyRollup = require('./url-review-agency-rollup');
+const localRollup = require('./url-review-local-rollup');
 const reviewApiToken = require('./url-review-api-token');
 const launchMail = require('./launch-mail');
 const reviewOffers = require('./url-review-offers');
@@ -7291,6 +7292,38 @@ async function reviewAccount(req, res, pathName) {
 			}
 		}
 		res.status(200).json(out);
+		return;
+	}
+	if (pathName.endsWith('/account/agency/local-rollup')) {
+		// Multi-location Local QA matrix (#5193). Team/Pro; keys and place IDs only in the answer.
+		const snap = await db.collection('url_reviews').where('email', '==', signedIn.email).limit(200).get();
+		const records = snap.docs.map((doc) => Object.assign({ id: doc.id }, doc.data()));
+		const file = reviewOffers.accountFile(records, signedIn.email, Date.now(), {});
+		if (!reviewAgency.agencyEligible(file.passDetail)) {
+			res.status(403).json({ error: 'The multi-location Local summary is on the Team and Pro passes.' });
+			return;
+		}
+		const watchRows = (
+			await db.collection(watchSchedule.COLLECTION).where('email', '==', signedIn.email).limit(50).get()
+		).docs.map((doc) => doc.data());
+		const body = req.body || {};
+		const batchScope = body.scope === 'batch';
+		let hosts;
+		if (batchScope && Array.isArray(body.hosts) && body.hosts.length) {
+			hosts = body.hosts.map((value) => String(value || '')).filter(Boolean);
+		} else {
+			hosts = body.scope === 'recent' ? [] : watchRows.filter((row) => row.enabled === true).map((row) => row.host);
+		}
+		const pickOpts = {};
+		if (batchScope && Array.isArray(body.reportIds) && body.reportIds.length) {
+			pickOpts.reportIds = body.reportIds;
+		}
+		const picked = localRollup.pick(records, hosts, pickOpts);
+		const rolled = localRollup.rollup(picked);
+		const jarvis = body.jarvis === true;
+		res.status(200).json(
+			jarvis ? localRollup.jarvisPayload(rolled, { shown: body.shown }) : Object.assign({ ok: true }, rolled)
+		);
 		return;
 	}
 	if (pathName.endsWith('/account/report/share/revoke')) {
