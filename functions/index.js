@@ -9329,7 +9329,7 @@ exports.reviewUrl = functions
 			res.status(200).json({ ok: true });
 			return;
 		}
-		if (req.method === 'POST' && pathName.indexOf('/place') !== -1) {
+		if (req.method === 'POST' && placesNearby.isRunPlacePingPath(pathName)) {
 			const runId = String((req.body && req.body.runId) || '')
 				.replace(/[^a-f0-9]/g, '')
 				.slice(0, 32);

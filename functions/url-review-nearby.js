@@ -227,6 +227,11 @@ function rivalsSeed(rows) {
 	};
 }
 
+// Singular geolocation ping (#2067), not Maps Places autocomplete/resolve (#5190, #5203).
+function isRunPlacePingPath(pathName) {
+	return String(pathName || '').endsWith('/place');
+}
+
 module.exports = {
 	MAX,
 	NEARBY_RADIUS_M,
@@ -237,4 +242,5 @@ module.exports = {
 	rivalsSeed,
 	normalizePlaceId,
 	bare,
+	isRunPlacePingPath,
 };

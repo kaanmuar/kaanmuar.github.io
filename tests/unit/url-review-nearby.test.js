@@ -81,3 +81,10 @@ test('resolvePlaceWebsite and autocomplete use minimal field masks', async () =>
 test('nearbyRivals returns [] without a key', async () => {
 	assert.deepEqual(await nearby.nearbyRivals({ placeId: 'x', key: '', ownHost: 'a.com' }), []);
 });
+
+test('isRunPlacePingPath matches singular /place only (#5203)', () => {
+	assert.equal(nearby.isRunPlacePingPath('/place'), true);
+	assert.equal(nearby.isRunPlacePingPath('/review/places/autocomplete'), false);
+	assert.equal(nearby.isRunPlacePingPath('/review/places/resolve'), false);
+	assert.equal(nearby.isRunPlacePingPath('/review/places'), false);
+});
