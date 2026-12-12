@@ -3755,8 +3755,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122118656841532027",
     "at": "2026-12-11T22:52:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-10T13:05:47.259Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1509764751288253/",
+    "checked": "2026-12-12T01:25:01.565Z"
    }
   ],
   "auto-2026-12-10/01-u-jobsicle-mv": [
@@ -3765,8 +3766,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122118768903532027",
     "at": "2026-12-11T22:52:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-11T22:21:41.717Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1612354797267831/",
+    "checked": "2026-12-12T01:25:01.565Z"
    }
   ],
   "auto-2026-12-10/02-u-isselectricidad-com": [
@@ -4241,6 +4243,126 @@
     "at": "2026-12-13T22:06:00.000Z",
     "result": "queued",
     "checked": "2026-12-11T22:21:41.718Z"
+   }
+  ],
+  "auto-2026-12-12/01-u-laclinicadental-com-co": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1143989048399588",
+    "at": "2026-12-13T19:17:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-12T01:25:12.006Z"
+   }
+  ],
+  "auto-2026-12-12/02-u-kzasociados-com-ar": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1480071350965721",
+    "at": "2026-12-12T22:13:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-12T01:25:26.969Z"
+   }
+  ],
+  "auto-2026-12-12/03-u-laauteria-cl": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1751442966318561",
+    "at": "2026-12-13T23:30:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-12T01:25:36.218Z"
+   }
+  ],
+  "auto-2026-12-12/04-u-laayounenow-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1180109414742560",
+    "at": "2026-12-14T23:12:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-12T01:25:44.949Z"
+   }
+  ],
+  "auto-2026-12-12/05-u-lacabrerachile-cl": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1879743063219187",
+    "at": "2026-12-14T17:35:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-12T01:25:53.376Z"
+   }
+  ],
+  "auto-2026-12-12/06-u-lacasadelaire-com-pa": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1795883611704324",
+    "at": "2026-12-12T20:47:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-12T01:26:03.712Z"
+   }
+  ],
+  "auto-2026-12-12/07-u-laclinicaroma-com-mx": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1511267807767504",
+    "at": "2026-12-15T17:54:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-12T01:26:13.762Z"
+   }
+  ],
+  "auto-2026-12-12/08-u-ladentisterie-be": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1179458354532870",
+    "at": "2026-12-15T19:19:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-12T01:26:23.423Z"
+   }
+  ],
+  "auto-2026-12-12/09-u-lagaceta-com-ar": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1635010927848776",
+    "at": "2026-12-16T20:58:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-12T01:26:33.328Z"
+   }
+  ],
+  "auto-2026-12-12/10-u-lanacion-com-ar": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1201685138854927",
+    "at": "2026-12-17T21:57:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-12T01:26:41.963Z"
+   }
+  ],
+  "auto-2026-12-12/11-u-lapesetagourmet-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2261394614407319",
+    "at": "2026-12-18T23:25:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-12T01:26:50.480Z"
+   }
+  ],
+  "auto-2026-12-12/12-u-lagourmeteria-com-ar": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1182087854543381",
+    "at": "2026-12-12T22:13:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-12T01:26:59.550Z"
    }
   ],
   "battle-vs-2026-11/01-vs-seo-scorecard": [
@@ -4878,8 +5000,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122117824785532027",
     "at": "2026-12-11T22:55:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-11T22:21:41.720Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/30116798164677688/",
+    "checked": "2026-12-12T01:25:01.565Z"
    }
   ],
   "problem-seeds-2026-12/11-seed-16-demo-stall": [
@@ -6216,8 +6339,9 @@
     "profile": "Facebook Page",
     "id": "2118004195572068",
     "at": "2026-12-11T23:11:41.942Z",
-    "result": "queued",
-    "checked": "2026-12-11T22:21:52.303Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/2118004195572068",
+    "checked": "2026-12-12T01:25:01.565Z"
    }
   ],
   "series-dia-de-muertos-2026-11/02-epitaphs": [
@@ -6336,8 +6460,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122119239183532027",
     "at": "2026-12-11T22:22:04.000Z",
-    "result": "queued",
-    "checked": "2026-12-11T22:21:52.303Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1477664503725494/",
+    "checked": "2026-12-12T01:25:01.565Z"
    }
   ],
   "tips-2026-10/08-input-names": [
@@ -6401,8 +6526,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122119239273532027",
     "at": "2026-12-11T22:52:15.000Z",
-    "result": "queued",
-    "checked": "2026-12-11T22:21:52.303Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/4610765865809812/",
+    "checked": "2026-12-12T01:25:01.565Z"
    }
   ],
   "tips-2026-10/14-share-card": [

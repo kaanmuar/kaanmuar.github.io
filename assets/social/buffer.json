@@ -14794,27 +14794,30 @@
     "channel": "linkedin",
     "profile": "linkedin (qalab-url-review)",
     "id": "6b005f2ffc5b97f0f814f957",
-    "at": "2026-12-11T13:43:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-09T03:34:22.363Z",
+    "at": "2026-12-11T13:43:24.781Z",
+    "result": "sent",
+    "url": "https://www.linkedin.com/feed/update/urn:li:share:7537150044546809856",
+    "checked": "2026-12-12T01:24:04.362Z",
     "slot": "2026-12-10T13:33:00.000Z"
    },
    {
     "channel": "tiktok",
     "profile": "tiktok (qalaburlreview)",
     "id": "6b005f2d44831c50e4d33d73",
-    "at": "2026-12-11T23:21:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-09T03:34:22.363Z",
+    "at": "2026-12-11T23:22:43.737Z",
+    "result": "sent",
+    "url": "https://tiktok.com/@qalaburlreview/video/7718190512515058965",
+    "checked": "2026-12-12T01:24:04.362Z",
     "slot": "2026-12-10T23:16:00.000Z"
    },
    {
     "channel": "x",
     "profile": "twitter (qalaburlreview)",
     "id": "6b005f2ffc5b97f0f814f919",
-    "at": "2026-12-11T17:31:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-09T03:34:22.363Z",
+    "at": "2026-12-11T17:34:24.448Z",
+    "result": "sent",
+    "url": "https://x.com/2110079995007639552/status/2131442488594358781",
+    "checked": "2026-12-12T01:24:04.362Z",
     "slot": "2026-12-10T17:25:00.000Z"
    },
    {
@@ -14822,8 +14825,9 @@
     "profile": "youtube (QA-lab URL Review)",
     "id": "6b005f2e234b6bb6eea5201d",
     "at": "2026-12-11T22:43:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-09T03:34:22.363Z",
+    "result": "failed",
+    "error": "It looks like Buffer has lost authorization to post on your behalf. Please refresh your channel to resume scheduling.",
+    "checked": "2026-12-12T01:24:04.362Z",
     "slot": "2026-12-10T22:11:00.000Z"
    }
   ],
@@ -14984,9 +14988,10 @@
     "channel": "linkedin",
     "profile": "linkedin (qalab-url-review)",
     "id": "6b005f3b234b6bb6eea5257f",
-    "at": "2026-12-11T14:24:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-09T03:34:22.363Z",
+    "at": "2026-12-11T14:24:23.872Z",
+    "result": "sent",
+    "url": "https://www.linkedin.com/feed/update/urn:li:share:7537160358143258625",
+    "checked": "2026-12-12T01:24:04.362Z",
     "slot": "2026-12-11T13:43:00.000Z"
    },
    {
@@ -14994,17 +14999,19 @@
     "profile": "tiktok (qalaburlreview)",
     "id": "6b005f39fc5b97f0f814fcf6",
     "at": "2026-12-12T00:20:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-09T03:34:22.363Z",
+    "result": "failed",
+    "error": "Oh dear, it looks like Social Network may be having some troubles right now. Retry the post and let us know if you continue to see any issues.",
+    "checked": "2026-12-12T01:24:04.362Z",
     "slot": "2026-12-11T23:21:00.000Z"
    },
    {
     "channel": "x",
     "profile": "twitter (qalaburlreview)",
     "id": "6b005f3a44831c50e4d342ca",
-    "at": "2026-12-11T20:06:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-09T03:34:22.363Z",
+    "at": "2026-12-11T20:06:41.680Z",
+    "result": "sent",
+    "url": "https://x.com/2110079995007639552/status/2131480812952424920",
+    "checked": "2026-12-12T01:24:04.362Z",
     "slot": "2026-12-11T17:31:00.000Z"
    },
    {
@@ -15012,8 +15019,9 @@
     "profile": "youtube (QA-lab URL Review)",
     "id": "6b005f3a77e195b7220ea041",
     "at": "2026-12-11T23:43:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-09T03:34:22.363Z",
+    "result": "failed",
+    "error": "It looks like Buffer has lost authorization to post on your behalf. Please refresh your channel to resume scheduling.",
+    "checked": "2026-12-12T01:24:04.362Z",
     "slot": "2026-12-11T22:43:00.000Z"
    }
   ],
@@ -23839,27 +23847,30 @@
     "channel": "linkedin",
     "profile": "linkedin (qalab-url-review)",
     "id": "6b154eaf6f7991d6c5419837",
-    "at": "2026-12-11T13:43:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-09T03:34:22.357Z",
+    "at": "2026-12-11T13:43:23.732Z",
+    "result": "sent",
+    "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7537150040440471552",
+    "checked": "2026-12-12T01:24:04.362Z",
     "slot": "2026-12-17T14:58:00.000Z"
    },
    {
     "channel": "tiktok",
     "profile": "tiktok (qalaburlreview)",
     "id": "6b154eac1835e1e9e94768c6",
-    "at": "2026-12-11T23:21:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-09T03:34:22.357Z",
+    "at": "2026-12-11T23:21:43.176Z",
+    "result": "sent",
+    "url": "https://tiktok.com/@qalaburlreview/video/7718190452687572230",
+    "checked": "2026-12-12T01:24:04.362Z",
     "slot": "2026-12-18T01:20:00.000Z"
    },
    {
     "channel": "x",
     "profile": "twitter (qalaburlreview)",
     "id": "6b154eae917a597febbacab3",
-    "at": "2026-12-11T17:31:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-09T03:34:22.357Z",
+    "at": "2026-12-11T17:34:24.340Z",
+    "result": "sent",
+    "url": "https://x.com/2110079995007639552/status/2131442488032280737",
+    "checked": "2026-12-12T01:24:04.362Z",
     "slot": "2026-12-17T22:42:00.000Z"
    },
    {
@@ -23867,8 +23878,9 @@
     "profile": "youtube (QA-lab URL Review)",
     "id": "6b154ead6f7991d6c541978d",
     "at": "2026-12-11T22:43:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-09T03:34:22.357Z",
+    "result": "failed",
+    "error": "It looks like Buffer has lost authorization to post on your behalf. Please refresh your channel to resume scheduling.",
+    "checked": "2026-12-12T01:24:04.362Z",
     "slot": "2026-12-18T00:20:00.000Z"
    }
   ],
@@ -24669,33 +24681,37 @@
     "channel": "linkedin",
     "profile": "linkedin (qalab-url-review)",
     "id": "6b16a06bfbe82883f88317ae",
-    "at": "2026-12-11T13:43:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-07T12:02:50.773Z"
+    "at": "2026-12-11T13:43:24.079Z",
+    "result": "sent",
+    "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7537150041208094720",
+    "checked": "2026-12-12T01:24:04.362Z"
    },
    {
     "channel": "tiktok",
     "profile": "tiktok (qalaburlreview)",
     "id": "6b16a0685720d5019c2392b5",
-    "at": "2026-12-11T23:21:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-07T12:02:47.985Z"
+    "at": "2026-12-11T23:21:43.136Z",
+    "result": "sent",
+    "url": "https://tiktok.com/@qalaburlreview/video/7718190407372393780",
+    "checked": "2026-12-12T01:24:04.362Z"
    },
    {
     "channel": "x",
     "profile": "twitter (qalaburlreview)",
     "id": "6b16a06a4d9e3a0d2184f635",
-    "at": "2026-12-11T17:31:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-07T12:02:49.484Z"
+    "at": "2026-12-11T17:34:24.555Z",
+    "result": "sent",
+    "url": "https://x.com/2110079995007639552/status/2131442489013731669",
+    "checked": "2026-12-12T01:24:04.362Z"
    },
    {
     "channel": "youtube",
     "profile": "youtube (QA-lab URL Review)",
     "id": "6b16a0695720d5019c23932a",
     "at": "2026-12-11T22:43:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-07T12:02:48.753Z"
+    "result": "failed",
+    "error": "It looks like Buffer has lost authorization to post on your behalf. Please refresh your channel to resume scheduling.",
+    "checked": "2026-12-12T01:24:04.362Z"
    }
   ],
   "auto-2026-12-07/10-u-hadawebshop-hu": [
@@ -24741,33 +24757,37 @@
     "channel": "linkedin",
     "profile": "linkedin (qalab-url-review)",
     "id": "6b16a06ea9bc98d39db5d3db",
-    "at": "2026-12-11T14:24:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-07T12:02:53.765Z"
+    "at": "2026-12-11T14:24:22.838Z",
+    "result": "sent",
+    "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7537160354435448833",
+    "checked": "2026-12-12T01:24:04.362Z"
    },
    {
     "channel": "tiktok",
     "profile": "tiktok (qalaburlreview)",
     "id": "6b16a06c8263a50bd969d6ca",
-    "at": "2026-12-12T00:20:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-07T12:02:51.366Z"
+    "at": "2026-12-12T00:21:45.149Z",
+    "result": "sent",
+    "url": "https://tiktok.com/@qalaburlreview/video/7718205678803897606",
+    "checked": "2026-12-12T01:24:04.362Z"
    },
    {
     "channel": "x",
     "profile": "twitter (qalaburlreview)",
     "id": "6b16a06d4d9e3a0d2184f8db",
-    "at": "2026-12-11T20:06:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-07T12:02:52.721Z"
+    "at": "2026-12-11T20:06:42.750Z",
+    "result": "sent",
+    "url": "https://x.com/2110079995007639552/status/2131480817289343145",
+    "checked": "2026-12-12T01:24:04.362Z"
    },
    {
     "channel": "youtube",
     "profile": "youtube (QA-lab URL Review)",
     "id": "6b16a06c8263a50bd969d701",
     "at": "2026-12-11T23:43:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-07T12:02:52.243Z"
+    "result": "failed",
+    "error": "It looks like Buffer has lost authorization to post on your behalf. Please refresh your channel to resume scheduling.",
+    "checked": "2026-12-12T01:24:04.362Z"
    }
   ],
   "auto-2026-12-07/11-u-halfords-com": [
@@ -24851,33 +24871,37 @@
     "channel": "linkedin",
     "profile": "linkedin (qalab-url-review)",
     "id": "6b1608b916d4a81b5a0a5a7a",
-    "at": "2026-12-11T13:43:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-07T01:15:37.554Z"
+    "at": "2026-12-11T13:43:23.502Z",
+    "result": "sent",
+    "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7537150039471747072",
+    "checked": "2026-12-12T01:24:04.362Z"
    },
    {
     "channel": "tiktok",
     "profile": "tiktok (qalaburlreview)",
     "id": "6b1608b816d4a81b5a0a5962",
-    "at": "2026-12-11T23:21:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-07T01:15:35.485Z"
+    "at": "2026-12-11T23:22:43.816Z",
+    "result": "sent",
+    "url": "https://tiktok.com/@qalaburlreview/video/7718190444189895954",
+    "checked": "2026-12-12T01:24:04.362Z"
    },
    {
     "channel": "x",
     "profile": "twitter (qalaburlreview)",
     "id": "6b1608b9e73672f5f7dafc0b",
-    "at": "2026-12-11T17:31:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-07T01:15:36.745Z"
+    "at": "2026-12-11T17:34:24.258Z",
+    "result": "sent",
+    "url": "https://x.com/2110079995007639552/status/2131442487856156974",
+    "checked": "2026-12-12T01:24:04.362Z"
    },
    {
     "channel": "youtube",
     "profile": "youtube (QA-lab URL Review)",
     "id": "6b1608b8ae5ec0475a84bcac",
     "at": "2026-12-11T22:43:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-07T01:15:36.159Z"
+    "result": "failed",
+    "error": "It looks like Buffer has lost authorization to post on your behalf. Please refresh your channel to resume scheduling.",
+    "checked": "2026-12-12T01:24:04.362Z"
    }
   ],
   "auto-2026-12-07/12-u-hbs-edu": [
@@ -25493,33 +25517,37 @@
     "channel": "linkedin",
     "profile": "linkedin (qalab-url-review)",
     "id": "6b17f08c9aa0706b369304d2",
-    "at": "2026-12-11T13:43:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-08T11:56:59.971Z"
+    "at": "2026-12-11T13:43:23.956Z",
+    "result": "sent",
+    "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7537150041141071872",
+    "checked": "2026-12-12T01:24:04.362Z"
    },
    {
     "channel": "tiktok",
     "profile": "tiktok (qalaburlreview)",
     "id": "6b17f08a4c812eeceb354f1f",
-    "at": "2026-12-11T23:21:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-08T11:56:57.877Z"
+    "at": "2026-12-11T23:22:43.699Z",
+    "result": "sent",
+    "url": "https://tiktok.com/@qalaburlreview/video/7718190489429740820",
+    "checked": "2026-12-12T01:24:04.362Z"
    },
    {
     "channel": "x",
     "profile": "twitter (qalaburlreview)",
     "id": "6b17f08b618e37cab469ae8e",
-    "at": "2026-12-11T17:31:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-08T11:56:59.126Z"
+    "at": "2026-12-11T17:34:24.433Z",
+    "result": "sent",
+    "url": "https://x.com/2110079995007639552/status/2131442488594292768",
+    "checked": "2026-12-12T01:24:04.362Z"
    },
    {
     "channel": "youtube",
     "profile": "youtube (QA-lab URL Review)",
     "id": "6b17f08b4c812eeceb354f4f",
     "at": "2026-12-11T22:43:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-08T11:56:58.710Z"
+    "result": "failed",
+    "error": "It looks like Buffer has lost authorization to post on your behalf. Please refresh your channel to resume scheduling.",
+    "checked": "2026-12-12T01:24:04.362Z"
    }
   ],
   "auto-2026-12-08/08-u-hotelmiramarperu-com": [
@@ -25565,33 +25593,37 @@
     "channel": "linkedin",
     "profile": "linkedin (qalab-url-review)",
     "id": "6b17f08f618e37cab469b2da",
-    "at": "2026-12-11T14:24:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-08T11:57:03.193Z"
+    "at": "2026-12-11T14:24:22.823Z",
+    "result": "sent",
+    "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7537160354397622272",
+    "checked": "2026-12-12T01:24:04.362Z"
    },
    {
     "channel": "tiktok",
     "profile": "tiktok (qalaburlreview)",
     "id": "6b17f08d33f1c4451dc65b44",
-    "at": "2026-12-12T00:20:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-08T11:57:00.576Z"
+    "at": "2026-12-12T00:20:44.792Z",
+    "result": "sent",
+    "url": "https://tiktok.com/@qalaburlreview/video/7718205662379052294",
+    "checked": "2026-12-12T01:24:04.362Z"
    },
    {
     "channel": "x",
     "profile": "twitter (qalaburlreview)",
     "id": "6b17f08e9aa0706b3693069d",
-    "at": "2026-12-11T20:06:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-08T11:57:02.079Z"
+    "at": "2026-12-11T20:06:41.010Z",
+    "result": "sent",
+    "url": "https://x.com/2110079995007639552/status/2131480810142277756",
+    "checked": "2026-12-12T01:24:04.362Z"
    },
    {
     "channel": "youtube",
     "profile": "youtube (QA-lab URL Review)",
     "id": "6b17f08d9aa0706b36930653",
     "at": "2026-12-11T23:43:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-08T11:57:01.206Z"
+    "result": "failed",
+    "error": "It looks like Buffer has lost authorization to post on your behalf. Please refresh your channel to resume scheduling.",
+    "checked": "2026-12-12T01:24:04.362Z"
    }
   ],
   "auto-2026-12-08/09-u-hotelpanamericano-com-pe": [
@@ -25747,33 +25779,37 @@
     "channel": "linkedin",
     "profile": "linkedin (qalab-url-review)",
     "id": "6b175eb18f7a00e624e015ab",
-    "at": "2026-12-11T13:43:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-08T01:34:41.530Z"
+    "at": "2026-12-11T13:43:23.789Z",
+    "result": "sent",
+    "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7537150040297902081",
+    "checked": "2026-12-12T01:24:04.362Z"
    },
    {
     "channel": "tiktok",
     "profile": "tiktok (qalaburlreview)",
     "id": "6b175eb08f7a00e624e01533",
     "at": "2026-12-11T23:21:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-08T01:34:39.694Z"
+    "result": "failed",
+    "error": "Oh dear, it looks like Social Network may be having some troubles right now. Retry the post and let us know if you continue to see any issues.",
+    "checked": "2026-12-12T01:24:04.362Z"
    },
    {
     "channel": "x",
     "profile": "twitter (qalaburlreview)",
     "id": "6b175eb1633bd0885b9cf0ea",
-    "at": "2026-12-11T17:31:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-08T01:34:40.895Z"
+    "at": "2026-12-11T17:34:24.382Z",
+    "result": "sent",
+    "url": "https://x.com/2110079995007639552/status/2131442488317485441",
+    "checked": "2026-12-12T01:24:04.362Z"
    },
    {
     "channel": "youtube",
     "profile": "youtube (QA-lab URL Review)",
     "id": "6b175eb0633bd0885b9cf0ba",
     "at": "2026-12-11T22:43:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-08T01:34:40.351Z"
+    "result": "failed",
+    "error": "It looks like Buffer has lost authorization to post on your behalf. Please refresh your channel to resume scheduling.",
+    "checked": "2026-12-12T01:24:04.362Z"
    }
   ],
   "auto-2026-12-08/11-u-hvc-com-do": [
@@ -25815,33 +25851,37 @@
     "channel": "linkedin",
     "profile": "linkedin (qalab-url-review)",
     "id": "6b175eb32422a2713a07f61c",
-    "at": "2026-12-11T14:24:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-08T01:34:43.784Z"
+    "at": "2026-12-11T14:24:22.830Z",
+    "result": "sent",
+    "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7537160353886113792",
+    "checked": "2026-12-12T01:24:04.362Z"
    },
    {
     "channel": "tiktok",
     "profile": "tiktok (qalaburlreview)",
     "id": "6b175eb2ca111b1e8719b0f8",
-    "at": "2026-12-12T00:20:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-08T01:34:42.034Z"
+    "at": "2026-12-12T00:21:44.394Z",
+    "result": "sent",
+    "url": "https://tiktok.com/@qalaburlreview/video/7718205712177925397",
+    "checked": "2026-12-12T01:24:04.362Z"
    },
    {
     "channel": "x",
     "profile": "twitter (qalaburlreview)",
     "id": "6b175eb32422a2713a07f5e8",
-    "at": "2026-12-11T20:06:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-08T01:34:43.224Z"
+    "at": "2026-12-11T20:06:41.498Z",
+    "result": "sent",
+    "url": "https://x.com/2110079995007639552/status/2131480812000342042",
+    "checked": "2026-12-12T01:24:04.362Z"
    },
    {
     "channel": "youtube",
     "profile": "youtube (QA-lab URL Review)",
     "id": "6b175eb3fefd84487b2ce917",
     "at": "2026-12-11T23:43:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-08T01:34:42.575Z"
+    "result": "failed",
+    "error": "It looks like Buffer has lost authorization to post on your behalf. Please refresh your channel to resume scheduling.",
+    "checked": "2026-12-12T01:24:04.362Z"
    }
   ],
   "auto-2026-12-08/12-u-hvo-com-ar": [
@@ -26230,27 +26270,30 @@
     "channel": "linkedin",
     "profile": "linkedin (qalab-url-review)",
     "id": "6b19450d3f0e55763259e3aa",
-    "at": "2026-12-11T13:43:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-09T12:09:49.168Z",
+    "at": "2026-12-11T13:43:23.850Z",
+    "result": "sent",
+    "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7537150040776048640",
+    "checked": "2026-12-12T01:24:04.362Z",
     "slot": "2026-12-17T14:58:00.000Z"
    },
    {
     "channel": "tiktok",
     "profile": "tiktok (qalaburlreview)",
     "id": "6b19450b68f7037a5cd2b898",
-    "at": "2026-12-11T23:21:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-09T12:09:47.052Z",
+    "at": "2026-12-11T23:22:43.892Z",
+    "result": "sent",
+    "url": "https://tiktok.com/@qalaburlreview/video/7718190457649401096",
+    "checked": "2026-12-12T01:24:04.362Z",
     "slot": "2026-12-18T01:20:00.000Z"
    },
    {
     "channel": "x",
     "profile": "twitter (qalaburlreview)",
     "id": "6b19450c3f0e55763259e33f",
-    "at": "2026-12-11T17:31:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-09T12:09:48.349Z",
+    "at": "2026-12-11T17:34:24.921Z",
+    "result": "sent",
+    "url": "https://x.com/2110079995007639552/status/2131442490418827379",
+    "checked": "2026-12-12T01:24:04.362Z",
     "slot": "2026-12-17T22:42:00.000Z"
    },
    {
@@ -26258,8 +26301,9 @@
     "profile": "youtube (QA-lab URL Review)",
     "id": "6b19450c3f0e55763259e2f5",
     "at": "2026-12-11T22:43:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-09T12:09:47.676Z",
+    "result": "failed",
+    "error": "It looks like Buffer has lost authorization to post on your behalf. Please refresh your channel to resume scheduling.",
+    "checked": "2026-12-12T01:24:04.362Z",
     "slot": "2026-12-18T00:20:00.000Z"
    }
   ],
@@ -26306,33 +26350,37 @@
     "channel": "linkedin",
     "profile": "linkedin (qalab-url-review)",
     "id": "6b1945108f0a94e279942379",
-    "at": "2026-12-11T14:24:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-09T12:09:51.919Z"
+    "at": "2026-12-11T14:24:22.695Z",
+    "result": "sent",
+    "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7537160354104164353",
+    "checked": "2026-12-12T01:24:04.362Z"
    },
    {
     "channel": "tiktok",
     "profile": "tiktok (qalaburlreview)",
     "id": "6b19450ea2e117a05ce5163f",
-    "at": "2026-12-12T00:20:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-09T12:09:49.709Z"
+    "at": "2026-12-12T00:21:44.683Z",
+    "result": "sent",
+    "url": "https://tiktok.com/@qalaburlreview/video/7718205676123802901",
+    "checked": "2026-12-12T01:24:04.362Z"
    },
    {
     "channel": "x",
     "profile": "twitter (qalaburlreview)",
     "id": "6b19450f8f0a94e279942324",
-    "at": "2026-12-11T20:06:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-09T12:09:51.054Z"
+    "at": "2026-12-11T20:06:41.454Z",
+    "result": "sent",
+    "url": "https://x.com/2110079995007639552/status/2131480811966730442",
+    "checked": "2026-12-12T01:24:04.362Z"
    },
    {
     "channel": "youtube",
     "profile": "youtube (QA-lab URL Review)",
     "id": "6b19450e485ba4d17fffe44f",
     "at": "2026-12-11T23:43:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-09T12:09:50.436Z"
+    "result": "failed",
+    "error": "It looks like Buffer has lost authorization to post on your behalf. Please refresh your channel to resume scheduling.",
+    "checked": "2026-12-12T01:24:04.362Z"
    }
   ],
   "auto-2026-12-09/07-u-implantesdenicaragua-com": [
@@ -26340,33 +26388,37 @@
     "channel": "linkedin",
     "profile": "linkedin (qalab-url-review)",
     "id": "6b18ac0b6c8b830c75e5407a",
-    "at": "2026-12-11T13:43:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-09T03:34:22.352Z"
+    "at": "2026-12-11T13:43:24.640Z",
+    "result": "sent",
+    "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7537150044387426304",
+    "checked": "2026-12-12T01:24:04.362Z"
    },
    {
     "channel": "tiktok",
     "profile": "tiktok (qalaburlreview)",
     "id": "6b18ac09afaac1d090c2d735",
     "at": "2026-12-11T23:21:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-09T03:34:22.352Z"
+    "result": "failed",
+    "error": "Oh dear, it looks like Social Network may be having some troubles right now. Retry the post and let us know if you continue to see any issues.",
+    "checked": "2026-12-12T01:24:04.362Z"
    },
    {
     "channel": "x",
     "profile": "twitter (qalaburlreview)",
     "id": "6b18ac0a6c8b830c75e54017",
-    "at": "2026-12-11T17:31:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-09T03:34:22.352Z"
+    "at": "2026-12-11T17:34:24.258Z",
+    "result": "sent",
+    "url": "https://x.com/2110079995007639552/status/2131442487784849682",
+    "checked": "2026-12-12T01:24:04.362Z"
    },
    {
     "channel": "youtube",
     "profile": "youtube (QA-lab URL Review)",
     "id": "6b18ac09e1411cd08760fb6c",
     "at": "2026-12-11T22:43:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-09T03:34:22.352Z"
+    "result": "failed",
+    "error": "It looks like Buffer has lost authorization to post on your behalf. Please refresh your channel to resume scheduling.",
+    "checked": "2026-12-12T01:24:04.362Z"
    }
   ],
   "auto-2026-12-09/07-u-indianatravelperu-com": [
@@ -26408,33 +26460,37 @@
     "channel": "linkedin",
     "profile": "linkedin (qalab-url-review)",
     "id": "6b18ac10afaac1d090c2de16",
-    "at": "2026-12-11T14:24:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-09T03:34:22.352Z"
+    "at": "2026-12-11T14:24:22.577Z",
+    "result": "sent",
+    "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7537160353395355650",
+    "checked": "2026-12-12T01:24:04.362Z"
    },
    {
     "channel": "tiktok",
     "profile": "tiktok (qalaburlreview)",
     "id": "6b18ac0b94ff62185627f9c7",
-    "at": "2026-12-12T00:20:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-09T03:34:22.352Z"
+    "at": "2026-12-12T00:22:46.278Z",
+    "result": "sent",
+    "url": "https://tiktok.com/@qalaburlreview/video/7718205715898174728",
+    "checked": "2026-12-12T01:24:04.362Z"
    },
    {
     "channel": "x",
     "profile": "twitter (qalaburlreview)",
     "id": "6b18ac0e94ff62185627fdd1",
-    "at": "2026-12-11T20:06:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-09T03:34:22.352Z"
+    "at": "2026-12-11T20:06:41.379Z",
+    "result": "sent",
+    "url": "https://x.com/2110079995007639552/status/2131480811765436911",
+    "checked": "2026-12-12T01:24:04.362Z"
    },
    {
     "channel": "youtube",
     "profile": "youtube (QA-lab URL Review)",
     "id": "6b18ac0c94ff62185627fa38",
     "at": "2026-12-11T23:43:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-09T03:34:22.352Z"
+    "result": "failed",
+    "error": "It looks like Buffer has lost authorization to post on your behalf. Please refresh your channel to resume scheduling.",
+    "checked": "2026-12-12T01:24:04.362Z"
    }
   ],
   "auto-2026-12-09/08-u-indianschoolsohar-com": [
@@ -26665,9 +26721,10 @@
     "channel": "linkedin",
     "profile": "linkedin (qalab-url-review)",
     "id": "6b1a04eb37ad1d34ffc79ff6",
-    "at": "2026-12-11T15:48:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-10T01:48:27.692Z"
+    "at": "2026-12-11T15:48:22.911Z",
+    "result": "sent",
+    "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7537181493811609600",
+    "checked": "2026-12-12T01:24:04.362Z"
    },
    {
     "channel": "tiktok",
@@ -26681,9 +26738,10 @@
     "channel": "x",
     "profile": "twitter (qalaburlreview)",
     "id": "6b1a04eb6abdeab52f55cfcc",
-    "at": "2026-12-12T01:20:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-10T01:48:26.637Z"
+    "at": "2026-12-12T01:20:06.355Z",
+    "result": "sent",
+    "url": "https://x.com/2110079995007639552/status/2131559685488537901",
+    "checked": "2026-12-12T01:24:04.362Z"
    },
    {
     "channel": "youtube",
@@ -26699,9 +26757,10 @@
     "channel": "linkedin",
     "profile": "linkedin (qalab-url-review)",
     "id": "6b1a92df722a9b915f200dea",
-    "at": "2026-12-11T15:48:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-10T11:54:07.287Z"
+    "at": "2026-12-11T15:48:23.057Z",
+    "result": "sent",
+    "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7537181494033895426",
+    "checked": "2026-12-12T01:24:04.362Z"
    },
    {
     "channel": "tiktok",
@@ -26715,9 +26774,10 @@
     "channel": "x",
     "profile": "twitter (qalaburlreview)",
     "id": "6b1a92de40383e059bf5a9a4",
-    "at": "2026-12-12T01:20:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-10T11:54:06.256Z"
+    "at": "2026-12-12T01:20:06.866Z",
+    "result": "sent",
+    "url": "https://x.com/2110079995007639552/status/2131559687615021419",
+    "checked": "2026-12-12T01:24:04.362Z"
    },
    {
     "channel": "youtube",
@@ -26770,9 +26830,10 @@
     "channel": "linkedin",
     "profile": "linkedin (qalab-url-review)",
     "id": "6b1a92e3c8966e06c18cbc72",
-    "at": "2026-12-11T13:43:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-10T11:54:10.691Z",
+    "at": "2026-12-11T13:43:24.875Z",
+    "result": "sent",
+    "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7537150045402431489",
+    "checked": "2026-12-12T01:24:04.362Z",
     "slot": "2026-12-12T15:06:00.000Z"
    },
    {
@@ -26787,9 +26848,10 @@
     "channel": "x",
     "profile": "twitter (qalaburlreview)",
     "id": "6b1a92e283233f9e2de78f72",
-    "at": "2026-12-11T17:31:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-10T11:54:09.462Z",
+    "at": "2026-12-11T17:34:24.736Z",
+    "result": "sent",
+    "url": "https://x.com/2110079995007639552/status/2131442489479332039",
+    "checked": "2026-12-12T01:24:04.362Z",
     "slot": "2026-12-12T22:24:00.000Z"
    },
    {
@@ -26797,8 +26859,9 @@
     "profile": "youtube (QA-lab URL Review)",
     "id": "6b1a92e140383e059bf5aa02",
     "at": "2026-12-11T22:43:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-10T11:54:08.514Z",
+    "result": "failed",
+    "error": "YouTube has prevented this video from publishing due to the youtube account being suspended.",
+    "checked": "2026-12-12T01:24:04.362Z",
     "slot": "2026-12-13T00:49:00.000Z"
    }
   ],
@@ -26844,9 +26907,10 @@
     "channel": "linkedin",
     "profile": "linkedin (qalab-url-review)",
     "id": "6b1a92e5c8966e06c18cbc73",
-    "at": "2026-12-11T13:43:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-10T11:54:13.575Z",
+    "at": "2026-12-11T13:43:24.567Z",
+    "result": "sent",
+    "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7537150043603136512",
+    "checked": "2026-12-12T01:24:04.362Z",
     "slot": "2026-12-16T14:23:00.000Z"
    },
    {
@@ -26861,9 +26925,10 @@
     "channel": "x",
     "profile": "twitter (qalaburlreview)",
     "id": "6b1a92e53abaaa22bacbaeb8",
-    "at": "2026-12-11T17:31:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-10T11:54:12.419Z",
+    "at": "2026-12-11T17:34:04.443Z",
+    "result": "sent",
+    "url": "https://x.com/2110079995007639552/status/2131442404569866702",
+    "checked": "2026-12-12T01:24:04.362Z",
     "slot": "2026-12-16T19:20:00.000Z"
    },
    {
@@ -26871,8 +26936,9 @@
     "profile": "youtube (QA-lab URL Review)",
     "id": "6b1a92e440383e059bf5aa04",
     "at": "2026-12-11T22:43:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-10T11:54:11.753Z",
+    "result": "failed",
+    "error": "YouTube has prevented this video from publishing due to the youtube account being suspended.",
+    "checked": "2026-12-12T01:24:04.362Z",
     "slot": "2026-12-16T23:20:00.000Z"
    }
   ],
@@ -26918,9 +26984,10 @@
     "channel": "linkedin",
     "profile": "linkedin (qalab-url-review)",
     "id": "6b1a92e8c8966e06c18cbc88",
-    "at": "2026-12-11T14:24:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-10T11:54:16.161Z"
+    "at": "2026-12-11T14:24:22.822Z",
+    "result": "sent",
+    "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7537160354003529729",
+    "checked": "2026-12-12T01:24:04.362Z"
    },
    {
     "channel": "tiktok",
@@ -26934,17 +27001,19 @@
     "channel": "x",
     "profile": "twitter (qalaburlreview)",
     "id": "6b1a92e740383e059bf5aa58",
-    "at": "2026-12-11T20:06:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-10T11:54:15.246Z"
+    "at": "2026-12-11T20:06:41.746Z",
+    "result": "sent",
+    "url": "https://x.com/2110079995007639552/status/2131480811685732617",
+    "checked": "2026-12-12T01:24:04.362Z"
    },
    {
     "channel": "youtube",
     "profile": "youtube (QA-lab URL Review)",
     "id": "6b1a92e740383e059bf5aa55",
     "at": "2026-12-11T23:43:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-10T11:54:14.676Z"
+    "result": "failed",
+    "error": "YouTube has prevented this video from publishing due to the youtube account being suspended.",
+    "checked": "2026-12-12T01:24:04.362Z"
    }
   ],
   "auto-2026-12-10/05-u-isuzuutes-co-nz": [
@@ -26952,9 +27021,10 @@
     "channel": "linkedin",
     "profile": "linkedin (qalab-url-review)",
     "id": "6b1a04f56abdeab52f55d2c8",
-    "at": "2026-12-11T13:43:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-10T01:48:37.686Z"
+    "at": "2026-12-11T13:43:23.914Z",
+    "result": "sent",
+    "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7537150041136934912",
+    "checked": "2026-12-12T01:24:04.362Z"
    },
    {
     "channel": "tiktok",
@@ -26968,17 +27038,19 @@
     "channel": "x",
     "profile": "twitter (qalaburlreview)",
     "id": "6b1a04f51f3063f9dd42e7cf",
-    "at": "2026-12-11T17:31:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-10T01:48:36.808Z"
+    "at": "2026-12-11T17:34:24.392Z",
+    "result": "sent",
+    "url": "https://x.com/2110079995007639552/status/2131442488359436310",
+    "checked": "2026-12-12T01:24:04.362Z"
    },
    {
     "channel": "youtube",
     "profile": "youtube (QA-lab URL Review)",
     "id": "6b1a04f4786aa41049d13647",
     "at": "2026-12-11T22:43:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-10T01:48:36.288Z"
+    "result": "failed",
+    "error": "It looks like Buffer has lost authorization to post on your behalf. Please refresh your channel to resume scheduling.",
+    "checked": "2026-12-12T01:24:04.362Z"
    }
   ],
   "auto-2026-12-10/05-u-jotform-com": [
@@ -27020,9 +27092,10 @@
     "channel": "linkedin",
     "profile": "linkedin (qalab-url-review)",
     "id": "6b1a04f837ad1d34ffc7a23a",
-    "at": "2026-12-11T14:24:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-10T01:48:40.159Z"
+    "at": "2026-12-11T14:24:23.134Z",
+    "result": "sent",
+    "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7537160355446226944",
+    "checked": "2026-12-12T01:24:04.362Z"
    },
    {
     "channel": "tiktok",
@@ -27036,17 +27109,19 @@
     "channel": "x",
     "profile": "twitter (qalaburlreview)",
     "id": "6b1a04f737ad1d34ffc7a239",
-    "at": "2026-12-11T20:06:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-10T01:48:39.251Z"
+    "at": "2026-12-11T20:06:41.538Z",
+    "result": "sent",
+    "url": "https://x.com/2110079995007639552/status/2131480812344197401",
+    "checked": "2026-12-12T01:24:04.362Z"
    },
    {
     "channel": "youtube",
     "profile": "youtube (QA-lab URL Review)",
     "id": "6b1a04f7e5acaa5b6c64fbe1",
     "at": "2026-12-11T23:43:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-10T01:48:38.740Z"
+    "result": "failed",
+    "error": "YouTube has prevented this video from publishing due to the youtube account being suspended.",
+    "checked": "2026-12-12T01:24:04.362Z"
    }
   ],
   "auto-2026-12-10/06-u-journaldesaintbarth-com": [
@@ -27197,9 +27272,10 @@
     "channel": "linkedin",
     "profile": "linkedin (qalab-url-review)",
     "id": "6b1a92f440383e059bf5aa71",
-    "at": "2026-12-11T14:24:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-10T11:54:27.960Z",
+    "at": "2026-12-11T14:24:22.637Z",
+    "result": "sent",
+    "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7537160353797980160",
+    "checked": "2026-12-12T01:24:04.362Z",
     "slot": "2026-12-13T14:50:00.000Z"
    },
    {
@@ -27214,9 +27290,10 @@
     "channel": "x",
     "profile": "twitter (qalaburlreview)",
     "id": "6b1a92f33481740cea6121cd",
-    "at": "2026-12-11T20:06:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-10T11:54:26.939Z",
+    "at": "2026-12-11T20:06:41.442Z",
+    "result": "sent",
+    "url": "https://x.com/2110079995007639552/status/2131480811836719346",
+    "checked": "2026-12-12T01:24:04.362Z",
     "slot": "2026-12-13T21:24:00.000Z"
    },
    {
@@ -27224,8 +27301,9 @@
     "profile": "youtube (QA-lab URL Review)",
     "id": "6b1a92f2722a9b915f2012cd",
     "at": "2026-12-11T23:43:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-10T11:54:26.309Z",
+    "result": "failed",
+    "error": "YouTube has prevented this video from publishing due to the youtube account being suspended.",
+    "checked": "2026-12-12T01:24:04.362Z",
     "slot": "2026-12-14T00:10:00.000Z"
    }
   ],
@@ -27578,9 +27656,10 @@
     "channel": "linkedin",
     "profile": "linkedin (qalab-url-review)",
     "id": "6b1b5826898034b4522bf0e7",
-    "at": "2026-12-11T13:43:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-11T01:55:49.986Z"
+    "at": "2026-12-11T13:43:23.589Z",
+    "result": "sent",
+    "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7537150039333203968",
+    "checked": "2026-12-12T01:24:04.362Z"
    },
    {
     "channel": "tiktok",
@@ -27594,17 +27673,19 @@
     "channel": "x",
     "profile": "twitter (qalaburlreview)",
     "id": "6b1b5825a8083ebd21607479",
-    "at": "2026-12-11T17:31:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-11T01:55:48.989Z"
+    "at": "2026-12-11T17:34:04.451Z",
+    "result": "sent",
+    "url": "https://x.com/2110079995007639552/status/2131442404569841862",
+    "checked": "2026-12-12T01:24:04.362Z"
    },
    {
     "channel": "youtube",
     "profile": "youtube (QA-lab URL Review)",
     "id": "6b1b5824898034b4522bf0e6",
     "at": "2026-12-11T22:43:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-11T01:55:48.396Z"
+    "result": "failed",
+    "error": "It looks like Buffer has lost authorization to post on your behalf. Please refresh your channel to resume scheduling.",
+    "checked": "2026-12-12T01:24:04.362Z"
    }
   ],
   "auto-2026-12-11/02-u-kineactiv-cl": [
@@ -27646,9 +27727,10 @@
     "channel": "linkedin",
     "profile": "linkedin (qalab-url-review)",
     "id": "6b1b58288c76380bdda3b4d3",
-    "at": "2026-12-11T14:24:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-11T01:55:52.510Z"
+    "at": "2026-12-11T14:24:22.635Z",
+    "result": "sent",
+    "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7537160353433030656",
+    "checked": "2026-12-12T01:24:04.362Z"
    },
    {
     "channel": "tiktok",
@@ -27662,17 +27744,19 @@
     "channel": "x",
     "profile": "twitter (qalaburlreview)",
     "id": "6b1b5828ac1d802c2be71f55",
-    "at": "2026-12-11T20:06:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-11T01:55:51.562Z"
+    "at": "2026-12-11T20:06:41.238Z",
+    "result": "sent",
+    "url": "https://x.com/2110079995007639552/status/2131480811077615850",
+    "checked": "2026-12-12T01:24:04.362Z"
    },
    {
     "channel": "youtube",
     "profile": "youtube (QA-lab URL Review)",
     "id": "6b1b5827898034b4522bf0e9",
     "at": "2026-12-11T23:43:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-11T01:55:51.009Z"
+    "result": "failed",
+    "error": "YouTube has prevented this video from publishing due to the youtube account being suspended.",
+    "checked": "2026-12-12T01:24:04.362Z"
    }
   ],
   "auto-2026-12-11/03-u-kineprospa-cl": [
@@ -27854,9 +27938,10 @@
     "channel": "linkedin",
     "profile": "linkedin (qalab-url-review)",
     "id": "6b1b5830a8083ebd216074a4",
-    "at": "2026-12-11T13:43:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-11T01:56:00.112Z"
+    "at": "2026-12-11T13:43:23.574Z",
+    "result": "sent",
+    "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7537150039903834112",
+    "checked": "2026-12-12T01:24:04.362Z"
    },
    {
     "channel": "tiktok",
@@ -27870,17 +27955,19 @@
     "channel": "x",
     "profile": "twitter (qalaburlreview)",
     "id": "6b1b582fac1d802c2be71f8f",
-    "at": "2026-12-11T17:31:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-11T01:55:59.317Z"
+    "at": "2026-12-11T17:34:04.431Z",
+    "result": "sent",
+    "url": "https://x.com/2110079995007639552/status/2131442404443992294",
+    "checked": "2026-12-12T01:24:04.362Z"
    },
    {
     "channel": "youtube",
     "profile": "youtube (QA-lab URL Review)",
     "id": "6b1b582f9b8eb9c2dd0a0950",
     "at": "2026-12-11T22:43:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-11T01:55:58.800Z"
+    "result": "failed",
+    "error": "YouTube has prevented this video from publishing due to the youtube account being suspended.",
+    "checked": "2026-12-12T01:24:04.362Z"
    }
   ],
   "auto-2026-12-11/06-u-kings-school-nz": [
@@ -27925,9 +28012,10 @@
     "channel": "linkedin",
     "profile": "linkedin (qalab-url-review)",
     "id": "6b1b5833ac1d802c2be71f9a",
-    "at": "2026-12-11T14:24:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-11T01:56:03.339Z"
+    "at": "2026-12-11T14:24:23.599Z",
+    "result": "sent",
+    "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7537160357237362689",
+    "checked": "2026-12-12T01:24:04.362Z"
    },
    {
     "channel": "tiktok",
@@ -27941,17 +28029,19 @@
     "channel": "x",
     "profile": "twitter (qalaburlreview)",
     "id": "6b1b5832ac1d802c2be71f99",
-    "at": "2026-12-11T20:06:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-11T01:56:02.567Z"
+    "at": "2026-12-11T20:06:41.620Z",
+    "result": "sent",
+    "url": "https://x.com/2110079995007639552/status/2131480812570710349",
+    "checked": "2026-12-12T01:24:04.362Z"
    },
    {
     "channel": "youtube",
     "profile": "youtube (QA-lab URL Review)",
     "id": "6b1b58328c76380bdda3b4d9",
     "at": "2026-12-11T23:43:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-11T01:56:01.868Z"
+    "result": "failed",
+    "error": "YouTube has prevented this video from publishing due to the youtube account being suspended.",
+    "checked": "2026-12-12T01:24:04.362Z"
    }
   ],
   "auto-2026-12-11/07-u-kingsviewdentaltoronto-com": [
@@ -28339,6 +28429,414 @@
     "slot": "2026-12-14T21:51:00.000Z"
    }
   ],
+  "auto-2026-12-12/01-u-laclinicadental-com-co": [
+   {
+    "channel": "linkedin",
+    "profile": "linkedin (qalab-url-review)",
+    "id": "6b1ca242e4127730e1349206",
+    "at": "2026-12-13T13:26:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-12T01:24:18.044Z"
+   },
+   {
+    "channel": "tiktok",
+    "profile": "tiktok (qalaburlreview)",
+    "id": "6b1ca23feb81417f37e25890",
+    "at": "2026-12-13T23:18:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-12T01:24:13.536Z"
+   },
+   {
+    "channel": "x",
+    "profile": "twitter (qalaburlreview)",
+    "id": "6b1ca2416424bceeb2ee640a",
+    "at": "2026-12-13T16:11:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-12T01:24:17.214Z"
+   },
+   {
+    "channel": "youtube",
+    "profile": "youtube (QA-lab URL Review)",
+    "id": "6b1ca241f30f22d7069c381f",
+    "at": "2026-12-13T22:11:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-12T01:24:16.130Z"
+   }
+  ],
+  "auto-2026-12-12/02-u-kzasociados-com-ar": [
+   {
+    "channel": "linkedin",
+    "profile": "linkedin (qalab-url-review)",
+    "id": "6b1ca244eb81417f37e259b7",
+    "at": "2026-12-12T15:06:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-12T01:24:20.442Z"
+   },
+   {
+    "channel": "tiktok",
+    "profile": "tiktok (qalaburlreview)",
+    "at": "2026-12-13T01:42:00.000Z",
+    "result": "failed",
+    "error": "You have already scheduled the maximum number of video posts TikTok allows in a day (15). Please consider scheduling this post for another day.",
+    "checked": "2026-12-12T01:24:18.715Z"
+   },
+   {
+    "channel": "x",
+    "profile": "twitter (qalaburlreview)",
+    "id": "6b1ca2446424bceeb2ee640c",
+    "at": "2026-12-12T22:24:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-12T01:24:19.789Z"
+   },
+   {
+    "channel": "youtube",
+    "profile": "youtube (QA-lab URL Review)",
+    "id": "6b1ca243eb81417f37e259b6",
+    "at": "2026-12-13T00:49:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-12T01:24:19.280Z"
+   }
+  ],
+  "auto-2026-12-12/03-u-laauteria-cl": [
+   {
+    "channel": "linkedin",
+    "profile": "linkedin (qalab-url-review)",
+    "id": "6b1ca247f30f22d7069c38ad",
+    "at": "2026-12-13T15:32:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-12T01:24:23.146Z"
+   },
+   {
+    "channel": "tiktok",
+    "profile": "tiktok (qalaburlreview)",
+    "id": "6b1ca245f30f22d7069c3880",
+    "at": "2026-12-14T02:19:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-12T01:24:20.894Z"
+   },
+   {
+    "channel": "x",
+    "profile": "twitter (qalaburlreview)",
+    "id": "6b1ca246bc9ba00e323d4636",
+    "at": "2026-12-13T23:57:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-12T01:24:22.195Z"
+   },
+   {
+    "channel": "youtube",
+    "profile": "youtube (QA-lab URL Review)",
+    "id": "6b1ca246eb81417f37e25b33",
+    "at": "2026-12-14T01:10:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-12T01:24:21.593Z"
+   }
+  ],
+  "auto-2026-12-12/04-u-laayounenow-com": [
+   {
+    "channel": "linkedin",
+    "profile": "linkedin (qalab-url-review)",
+    "id": "6b1ca24a669944ad5fa97b4b",
+    "at": "2026-12-14T15:52:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-12T01:24:25.847Z"
+   },
+   {
+    "channel": "tiktok",
+    "profile": "tiktok (qalaburlreview)",
+    "at": "2026-12-15T02:33:00.000Z",
+    "result": "failed",
+    "error": "You have already scheduled the maximum number of video posts TikTok allows in a day (15). Please consider scheduling this post for another day.",
+    "checked": "2026-12-12T01:24:23.602Z"
+   },
+   {
+    "channel": "x",
+    "profile": "twitter (qalaburlreview)",
+    "id": "6b1ca249eb81417f37e25bb1",
+    "at": "2026-12-15T00:12:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-12T01:24:24.913Z"
+   },
+   {
+    "channel": "youtube",
+    "profile": "youtube (QA-lab URL Review)",
+    "id": "6b1ca248bc9ba00e323d4649",
+    "at": "2026-12-15T01:51:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-12T01:24:24.259Z"
+   }
+  ],
+  "auto-2026-12-12/05-u-lacabrerachile-cl": [
+   {
+    "channel": "linkedin",
+    "profile": "linkedin (qalab-url-review)",
+    "id": "6b1ca24c669944ad5fa97b5e",
+    "at": "2026-12-14T13:05:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-12T01:24:28.027Z"
+   },
+   {
+    "channel": "tiktok",
+    "profile": "tiktok (qalaburlreview)",
+    "at": "2026-12-14T22:33:00.000Z",
+    "result": "failed",
+    "error": "You have already scheduled the maximum number of video posts TikTok allows in a day (15). Please consider scheduling this post for another day.",
+    "checked": "2026-12-12T01:24:26.294Z"
+   },
+   {
+    "channel": "x",
+    "profile": "twitter (qalaburlreview)",
+    "id": "6b1ca24bbc9ba00e323d4669",
+    "at": "2026-12-14T13:51:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-12T01:24:27.423Z"
+   },
+   {
+    "channel": "youtube",
+    "profile": "youtube (QA-lab URL Review)",
+    "id": "6b1ca24b6424bceeb2ee6459",
+    "at": "2026-12-14T21:51:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-12T01:24:26.806Z"
+   }
+  ],
+  "auto-2026-12-12/06-u-lacasadelaire-com-pa": [
+   {
+    "channel": "linkedin",
+    "profile": "linkedin (qalab-url-review)",
+    "id": "6b1ca24ee4127730e1349289",
+    "at": "2026-12-12T14:24:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-12T01:24:30.414Z"
+   },
+   {
+    "channel": "tiktok",
+    "profile": "tiktok (qalaburlreview)",
+    "at": "2026-12-13T00:41:00.000Z",
+    "result": "failed",
+    "error": "You have already scheduled the maximum number of video posts TikTok allows in a day (15). Please consider scheduling this post for another day.",
+    "checked": "2026-12-12T01:24:28.389Z"
+   },
+   {
+    "channel": "x",
+    "profile": "twitter (qalaburlreview)",
+    "id": "6b1ca24e6424bceeb2ee645e",
+    "at": "2026-12-12T19:50:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-12T01:24:29.651Z"
+   },
+   {
+    "channel": "youtube",
+    "profile": "youtube (QA-lab URL Review)",
+    "id": "6b1ca24dbc9ba00e323d466c",
+    "at": "2026-12-12T23:48:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-12T01:24:29.005Z"
+   }
+  ],
+  "auto-2026-12-12/07-u-laclinicaroma-com-mx": [
+   {
+    "channel": "linkedin",
+    "profile": "linkedin (qalab-url-review)",
+    "id": "6b1ca251bc9ba00e323d4678",
+    "at": "2026-12-15T12:48:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-12T01:24:33.007Z"
+   },
+   {
+    "channel": "tiktok",
+    "profile": "tiktok (qalaburlreview)",
+    "id": "6b1ca24fbc9ba00e323d466d",
+    "at": "2026-12-15T22:25:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-12T01:24:30.814Z"
+   },
+   {
+    "channel": "x",
+    "profile": "twitter (qalaburlreview)",
+    "id": "6b1ca250669944ad5fa97ffa",
+    "at": "2026-12-15T14:24:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-12T01:24:32.233Z"
+   },
+   {
+    "channel": "youtube",
+    "profile": "youtube (QA-lab URL Review)",
+    "id": "6b1ca250e4127730e1349298",
+    "at": "2026-12-15T21:48:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-12T01:24:31.608Z"
+   }
+  ],
+  "auto-2026-12-12/08-u-ladentisterie-be": [
+   {
+    "channel": "linkedin",
+    "profile": "linkedin (qalab-url-review)",
+    "id": "6b1ca253eb81417f37e25d53",
+    "at": "2026-12-15T13:30:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-12T01:24:35.296Z"
+   },
+   {
+    "channel": "tiktok",
+    "profile": "tiktok (qalaburlreview)",
+    "at": "2026-12-15T23:25:00.000Z",
+    "result": "failed",
+    "error": "You have already scheduled the maximum number of video posts TikTok allows in a day (15). Please consider scheduling this post for another day.",
+    "checked": "2026-12-12T01:24:33.362Z"
+   },
+   {
+    "channel": "x",
+    "profile": "twitter (qalaburlreview)",
+    "id": "6b1ca252669944ad5fa97ffd",
+    "at": "2026-12-15T17:02:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-12T01:24:34.578Z"
+   },
+   {
+    "channel": "youtube",
+    "profile": "youtube (QA-lab URL Review)",
+    "id": "6b1ca252bc9ba00e323d4679",
+    "at": "2026-12-15T22:47:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-12T01:24:33.906Z"
+   }
+  ],
+  "auto-2026-12-12/09-u-lagaceta-com-ar": [
+   {
+    "channel": "linkedin",
+    "profile": "linkedin (qalab-url-review)",
+    "id": "6b1ca255bc9ba00e323d46f7",
+    "at": "2026-12-16T14:23:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-12T01:24:37.317Z"
+   },
+   {
+    "channel": "tiktok",
+    "profile": "tiktok (qalaburlreview)",
+    "id": "6b1ca254669944ad5fa97ffe",
+    "at": "2026-12-17T00:18:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-12T01:24:35.634Z"
+   },
+   {
+    "channel": "x",
+    "profile": "twitter (qalaburlreview)",
+    "id": "6b1ca254669944ad5fa98000",
+    "at": "2026-12-16T19:20:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-12T01:24:36.644Z"
+   },
+   {
+    "channel": "youtube",
+    "profile": "youtube (QA-lab URL Review)",
+    "id": "6b1ca254bc9ba00e323d46f6",
+    "at": "2026-12-16T23:20:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-12T01:24:36.174Z"
+   }
+  ],
+  "auto-2026-12-12/10-u-lanacion-com-ar": [
+   {
+    "channel": "linkedin",
+    "profile": "linkedin (qalab-url-review)",
+    "id": "6b1ca257bc9ba00e323d46fd",
+    "at": "2026-12-17T14:58:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-12T01:24:39.570Z"
+   },
+   {
+    "channel": "tiktok",
+    "profile": "tiktok (qalaburlreview)",
+    "id": "6b1ca256bc9ba00e323d46f9",
+    "at": "2026-12-18T01:20:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-12T01:24:37.696Z"
+   },
+   {
+    "channel": "x",
+    "profile": "twitter (qalaburlreview)",
+    "id": "6b1ca2576424bceeb2ee6881",
+    "at": "2026-12-17T22:42:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-12T01:24:38.827Z"
+   },
+   {
+    "channel": "youtube",
+    "profile": "youtube (QA-lab URL Review)",
+    "id": "6b1ca256bc9ba00e323d46fa",
+    "at": "2026-12-18T00:20:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-12T01:24:38.409Z"
+   }
+  ],
+  "auto-2026-12-12/11-u-lapesetagourmet-com": [
+   {
+    "channel": "linkedin",
+    "profile": "linkedin (qalab-url-review)",
+    "id": "6b1ca259bc9ba00e323d4716",
+    "at": "2026-12-18T15:42:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-12T01:24:41.679Z"
+   },
+   {
+    "channel": "tiktok",
+    "profile": "tiktok (qalaburlreview)",
+    "id": "6b1ca258bc9ba00e323d46fe",
+    "at": "2026-12-19T02:44:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-12T01:24:39.920Z"
+   },
+   {
+    "channel": "x",
+    "profile": "twitter (qalaburlreview)",
+    "id": "6b1ca259bc9ba00e323d4715",
+    "at": "2026-12-19T00:11:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-12T01:24:40.989Z"
+   },
+   {
+    "channel": "youtube",
+    "profile": "youtube (QA-lab URL Review)",
+    "id": "6b1ca258f30f22d7069c3f18",
+    "at": "2026-12-19T01:14:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-12T01:24:40.519Z"
+   }
+  ],
+  "auto-2026-12-12/12-u-lagourmeteria-com-ar": [
+   {
+    "channel": "linkedin",
+    "profile": "linkedin (qalab-url-review)",
+    "id": "6b1ca25cbc9ba00e323d47a4",
+    "at": "2026-12-12T15:06:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-12T01:24:44.222Z"
+   },
+   {
+    "channel": "tiktok",
+    "profile": "tiktok (qalaburlreview)",
+    "at": "2026-12-13T01:42:00.000Z",
+    "result": "failed",
+    "error": "You have already scheduled the maximum number of video posts TikTok allows in a day (15). Please consider scheduling this post for another day.",
+    "checked": "2026-12-12T01:24:42.250Z"
+   },
+   {
+    "channel": "x",
+    "profile": "twitter (qalaburlreview)",
+    "id": "6b1ca25bf30f22d7069c4132",
+    "at": "2026-12-12T22:24:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-12T01:24:43.420Z"
+   },
+   {
+    "channel": "youtube",
+    "profile": "youtube (QA-lab URL Review)",
+    "id": "6b1ca25bbc9ba00e323d47a3",
+    "at": "2026-12-13T00:49:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-12T01:24:42.728Z"
+   }
+  ],
   "battle-vs-2026-11/01-vs-seo-scorecard": [
    {
     "channel": "linkedin",
@@ -28495,9 +28993,10 @@
     "channel": "linkedin",
     "profile": "linkedin (qalab-url-review)",
     "id": "6b186664c43757fab5f5ff9e",
-    "at": "2026-12-11T13:00:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-09T03:34:22.353Z"
+    "at": "2026-12-11T13:04:35.922Z",
+    "result": "sent",
+    "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7537140276386181121",
+    "checked": "2026-12-12T01:24:04.362Z"
    },
    {
     "channel": "tiktok",
@@ -28511,17 +29010,19 @@
     "channel": "x",
     "profile": "twitter (qalaburlreview)",
     "id": "6b1866641079a77f742f95fc",
-    "at": "2026-12-11T16:35:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-09T03:34:22.353Z"
+    "at": "2026-12-11T16:35:11.858Z",
+    "result": "sent",
+    "url": "https://x.com/2110079995007639552/status/2131427587020726718",
+    "checked": "2026-12-12T01:24:04.362Z"
    },
    {
     "channel": "youtube",
     "profile": "youtube (QA-lab URL Review)",
     "id": "6b1866631079a77f742f95af",
     "at": "2026-12-11T21:55:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-09T03:34:22.353Z"
+    "result": "failed",
+    "error": "YouTube has prevented this video from publishing due to the youtube account being suspended.",
+    "checked": "2026-12-12T01:24:04.362Z"
    }
   ],
   "blow-push-free-first-2026-12/04-free-04-agency": [
@@ -30715,33 +31216,37 @@
     "channel": "linkedin",
     "profile": "linkedin (qalab-url-review)",
     "id": "6b163f7004a536d7b1a711e7",
-    "at": "2026-12-11T12:30:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-09T03:34:22.356Z"
+    "at": "2026-12-11T12:32:25.457Z",
+    "result": "sent",
+    "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7537132179781513216",
+    "checked": "2026-12-12T01:24:04.362Z"
    },
    {
     "channel": "tiktok",
     "profile": "tiktok (qalaburlreview)",
     "id": "6b163f6e04a536d7b1a7104d",
-    "at": "2026-12-11T23:30:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-09T03:34:22.356Z"
+    "at": "2026-12-11T23:31:39.993Z",
+    "result": "sent",
+    "url": "https://tiktok.com/@qalaburlreview/video/7718193012357991688",
+    "checked": "2026-12-12T01:24:04.362Z"
    },
    {
     "channel": "x",
     "profile": "twitter (qalaburlreview)",
     "id": "6b163f6f1c7bb424031a5971",
-    "at": "2026-12-11T13:35:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-09T03:34:22.356Z"
+    "at": "2026-12-11T13:35:09.463Z",
+    "result": "sent",
+    "url": "https://x.com/2110079995007639552/status/2131382279482065383",
+    "checked": "2026-12-12T01:24:04.362Z"
    },
    {
     "channel": "youtube",
     "profile": "youtube (QA-lab URL Review)",
     "id": "6b163f6e78e96a263b912fbc",
     "at": "2026-12-11T22:45:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-09T03:34:22.356Z"
+    "result": "failed",
+    "error": "It looks like Buffer has lost authorization to post on your behalf. Please refresh your channel to resume scheduling.",
+    "checked": "2026-12-12T01:24:04.362Z"
    }
   ],
   "problem-seeds-2026-12b/02-seed-07-tls-chains": [
@@ -32811,9 +33316,10 @@
     "channel": "linkedin",
     "profile": "linkedin (qalab-url-review)",
     "id": "6ad8c798a7ca77475f08c7fd",
-    "at": "2026-12-11T13:43:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-09T03:34:22.374Z",
+    "at": "2026-12-11T13:43:24.150Z",
+    "result": "sent",
+    "url": "https://www.linkedin.com/feed/update/urn:li:share:7537150043007545344",
+    "checked": "2026-12-12T01:24:04.362Z",
     "slot": "2026-12-11T14:24:00.000Z"
    },
    {
@@ -32821,17 +33327,19 @@
     "profile": "tiktok (qalaburlreview)",
     "id": "6ad87aadea949163456fd6c4",
     "at": "2026-12-11T23:21:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-09T03:34:22.375Z",
+    "result": "failed",
+    "error": "Oh dear, it looks like Social Network may be having some troubles right now. Retry the post and let us know if you continue to see any issues.",
+    "checked": "2026-12-12T01:24:04.362Z",
     "slot": "2026-12-12T00:20:00.000Z"
    },
    {
     "channel": "x",
     "profile": "twitter (qalaburlreview)",
     "id": "6adfae63cb109ba5d2834c2c",
-    "at": "2026-12-11T17:31:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-09T03:34:22.371Z",
+    "at": "2026-12-11T17:34:20.883Z",
+    "result": "sent",
+    "url": "https://x.com/2110079995007639552/status/2131442473033466044",
+    "checked": "2026-12-12T01:24:04.362Z",
     "slot": "2026-12-11T20:06:00.000Z"
    },
    {
@@ -32839,8 +33347,9 @@
     "profile": "youtube (QA-lab URL Review)",
     "id": "6ad866e359a78bcad79b570b",
     "at": "2026-12-11T22:43:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-09T03:34:22.375Z",
+    "result": "failed",
+    "error": "It looks like Buffer has lost authorization to post on your behalf. Please refresh your channel to resume scheduling.",
+    "checked": "2026-12-12T01:24:04.362Z",
     "slot": "2026-12-11T23:43:00.000Z"
    }
   ],
@@ -32849,27 +33358,30 @@
     "channel": "linkedin",
     "profile": "linkedin (qalab-url-review)",
     "id": "6ad8c7998db2947c5b063e5c",
-    "at": "2026-12-11T14:24:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-09T03:34:22.374Z",
+    "at": "2026-12-11T14:24:22.655Z",
+    "result": "sent",
+    "url": "https://www.linkedin.com/feed/update/urn:li:share:7537160354867482625",
+    "checked": "2026-12-12T01:24:04.362Z",
     "slot": "2026-12-12T14:24:00.000Z"
    },
    {
     "channel": "tiktok",
     "profile": "tiktok (qalaburlreview)",
     "id": "6ad87b0d934d5d22011d6089",
-    "at": "2026-12-12T00:20:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-09T03:34:22.375Z",
+    "at": "2026-12-12T00:20:44.556Z",
+    "result": "sent",
+    "url": "https://tiktok.com/@qalaburlreview/video/7718205693727116565",
+    "checked": "2026-12-12T01:24:04.362Z",
     "slot": "2026-12-13T00:41:00.000Z"
    },
    {
     "channel": "x",
     "profile": "twitter (qalaburlreview)",
     "id": "6adfae64ddcf56f1d3968ad9",
-    "at": "2026-12-11T20:06:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-09T03:34:22.371Z",
+    "at": "2026-12-11T20:06:38.050Z",
+    "result": "sent",
+    "url": "https://x.com/2110079995007639552/status/2131480797248889111",
+    "checked": "2026-12-12T01:24:04.362Z",
     "slot": "2026-12-12T19:50:00.000Z"
    },
    {
@@ -32877,8 +33389,9 @@
     "profile": "youtube (QA-lab URL Review)",
     "id": "6ad8672ad3920b585fdaf28b",
     "at": "2026-12-11T23:43:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-09T03:34:22.375Z",
+    "result": "failed",
+    "error": "It looks like Buffer has lost authorization to post on your behalf. Please refresh your channel to resume scheduling.",
+    "checked": "2026-12-12T01:24:04.362Z",
     "slot": "2026-12-12T23:48:00.000Z"
    }
   ],
@@ -36892,5 +37405,11 @@
     "checked": "2026-12-09T03:34:22.373Z"
    }
   ]
+ },
+ "retry": {
+  "auto-2026-12-12": {
+   "since": "2026-12-12T01:24:44.564Z",
+   "error": "TikTok daily video cap; other networks queued where possible (#5153)"
+  }
  }
 }
