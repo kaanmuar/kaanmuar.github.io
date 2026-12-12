@@ -1975,6 +1975,17 @@
     "checked": "2026-12-11T20:40:18.037Z"
    }
   ],
+  "auto-2026-12-11/01-u-kinderpluszahnarzt-berlin": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "349",
+    "at": "2026-12-12T15:14:19.682Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/349",
+    "checked": "2026-12-12T15:14:25.317Z"
+   }
+  ],
   "blow-push-free-first-2026-12/01-free-01-once": [
    {
     "channel": "telegram",
@@ -2006,6 +2017,17 @@
     "result": "sent",
     "url": "https://t.me/qalab_live/289",
     "checked": "2026-12-09T00:17:37.032Z"
+   }
+  ],
+  "blow-push-free-first-2026-12/04-free-04-agency": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "350",
+    "at": "2026-12-12T15:14:25.317Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/350",
+    "checked": "2026-12-12T15:14:30.053Z"
    }
   ],
   "compare-2026-11/11-cities": [
