@@ -468,4 +468,101 @@ const CHANNELS = [
 	},
 ];
 
-module.exports = { SITE, LIMITS, FACES, NETWORKS, ORDER, CHANNELS, ordered, accounts, utm };
+/* Developer communities (#5184): trends already in engagement-sources; posting is not Reddit-style.
+   DEV is in NETWORKS (article API). Qiita posts private drafts (qiita-queue.js). HN / Lobsters / Stack Exchange
+   stay human submit (community-drafts.js). Zenn uses GitHub-sync markdown drafts. Engagement acts stay false (#1988). */
+const COMMUNITY_NETWORKS = [
+	{
+		id: 'devto',
+		name: 'DEV',
+		mode: 'api-article',
+		exists: { en: true, es: false },
+		profile: (h) => 'https://dev.to/' + h,
+		steps: [
+			'Confirm @qalaburlreview (and later @qaurlreview) on DEV.',
+			'Settings > Extensions > DEV Community API Keys → paste: pbpaste | gh secret set DEVTO_API_KEY -R kaanmuar/kaanmuar.github.io',
+			'ES face: pbpaste | gh secret set DEVTO_API_KEY_ES -R kaanmuar/kaanmuar.github.io',
+			'Workflow: .github/workflows/devto.yml (scripts/devto-queue.js). Without the secret the job no-ops.',
+		],
+		access: 'Article poster ready; engagement stays trends-only (no comment/react API).',
+	},
+	{
+		id: 'qiita',
+		name: 'Qiita',
+		mode: 'api-draft',
+		exists: { en: false, es: false },
+		profile: (h) => 'https://qiita.com/' + h,
+		steps: [
+			'Sign up at qiita.com with {email}, username {handle}.',
+			'Settings > Applications > Personal access tokens (write_qiita) → pbpaste | gh secret set QIITA_TOKEN -R kaanmuar/kaanmuar.github.io',
+			'ES face optional: QIITA_TOKEN_ES.',
+			'Workflow: .github/workflows/qiita.yml posts private:true drafts; publish in Qiita UI after JP review.',
+		],
+		access: 'scripts/qiita-queue.js; never auto-publish. Engagement trends-only.',
+	},
+	{
+		id: 'zenn',
+		name: 'Zenn',
+		mode: 'github-sync-draft',
+		exists: { en: false, es: false },
+		profile: (h) => 'https://zenn.dev/' + h,
+		steps: [
+			'Create a Zenn account and link a GitHub repo for articles (zenn-cli layout).',
+			'Daily drafts land in assets/social/zenn-drafts/ (published: false) via community-drafts.yml.',
+			'Copy or sync reviewed JP markdown into the Zenn content repo, then set published: true.',
+		],
+		access: 'No public write API; GitHub sync only. Engagement trends-only.',
+	},
+	{
+		id: 'hn',
+		name: 'Hacker News',
+		mode: 'human-submit',
+		exists: { en: false, es: false },
+		profile: () => 'https://news.ycombinator.com/',
+		steps: [
+			'Use a personal aged account (brand bots get hellbanned).',
+			'Review pending drafts in assets/social/community-drafts.json (network hn).',
+			'Submit Show HN / links by hand; never automate votes or comments.',
+		],
+		access: 'community-drafts.js suggestions only. Engagement trends-only (#1988).',
+	},
+	{
+		id: 'lobsters',
+		name: 'Lobsters',
+		mode: 'human-submit',
+		exists: { en: false, es: false },
+		profile: () => 'https://lobste.rs/',
+		steps: [
+			'Get an invite to a personal account (brand accounts banned; inviter shares risk).',
+			'Review pending drafts in assets/social/community-drafts.json (network lobsters).',
+			'Submit by hand with suggested tags; never automate upvotes.',
+		],
+		access: 'community-drafts.js suggestions only. Engagement trends-only (#1988).',
+	},
+	{
+		id: 'stackexchange',
+		name: 'Stack Exchange',
+		mode: 'human-answer',
+		exists: { en: false, es: false },
+		profile: () => 'https://stackexchange.com/',
+		steps: [
+			'Use a personal SO/SE account; register a Stack App key only if raising read quota.',
+			'Review answer outlines in assets/social/community-drafts.json (network stackexchange); keep the disclosure line.',
+			'Never auto-post answers, votes, or comments (AUP).',
+		],
+		access: 'Human answers only. Engagement trends-only (#1988).',
+	},
+];
+
+module.exports = {
+	SITE,
+	LIMITS,
+	FACES,
+	NETWORKS,
+	ORDER,
+	CHANNELS,
+	COMMUNITY_NETWORKS,
+	ordered,
+	accounts,
+	utm,
+};
