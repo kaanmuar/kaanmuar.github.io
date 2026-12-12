@@ -6852,6 +6852,22 @@ test.describe('domain health', () => {
 		);
 		assert.equal(find(run(Object.assign({}, base, { mismatch: { name: 'Example' } })), 'local-nap').severity, 'low');
 
+		const categoryOk = run(
+			Object.assign({}, base, {
+				category: { aligned: true, siteType: 'Dentist' },
+				categoryPanel: { maps: 'Dentist', site: 'Dentist', aligned: true },
+			})
+		);
+		assert.equal(find(categoryOk, 'local-category').verdict, 'pass');
+
+		const categoryBad = run(
+			Object.assign({}, base, {
+				category: { aligned: false, siteType: 'Hardware Store' },
+				categoryPanel: { maps: 'Dentist', site: 'Hardware Store', aligned: false },
+			})
+		);
+		assert.equal(find(categoryBad, 'local-category').verdict, 'risk');
+
 		const elsewhere = run(
 			Object.assign({}, base, {
 				website: Object.assign({}, base.website, { reach: { status: 200, hops: 1, sameSite: false } }),

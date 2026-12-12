@@ -10481,6 +10481,7 @@ async function runAgencyCi(req, res, hookId) {
 					? (url) => urlReview.cruxHistory(url, process.env.CRUX_KEY || process.env.PAGESPEED_KEY)
 					: undefined,
 			webrisk: process.env.WEBRISK_KEY ? (url) => urlReview.webRisk(url, process.env.WEBRISK_KEY) : undefined,
+			places: findPlaces(),
 		});
 		const record = urlReview.intakeRecord(intake.value, report, {
 			ip,
@@ -10666,6 +10667,7 @@ async function runSoftPreview(req, res) {
 			softCap: quota.cap,
 			experimentArm: (intake.value && intake.value.experimentArm) || '',
 			agencyHost: agencyHost || '',
+			localCategoryPanel: report.localCategoryPanel || null,
 			branding: softLiveBrand
 				? { companyName: softLiveBrand.companyName, logoDataUrl: softLiveBrand.logoDataUrl || '' }
 				: prospectBrand,

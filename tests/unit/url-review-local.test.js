@@ -53,6 +53,7 @@ function place(extra) {
 			websiteUri: 'https://' + HOST + '/?utm_source=google',
 			businessStatus: 'OPERATIONAL',
 			regularOpeningHours: { periods: PERIODS },
+			primaryType: 'dentist',
 		},
 		extra
 	);
@@ -149,6 +150,8 @@ test('a profile that links to the site and agrees with it passes, and keeps noth
 		website: { present: true, http: false, utm: true, sameSite: true, reach: { status: 200, hops: 1, sameSite: true } },
 		mismatch: {},
 		fromSchema: true,
+		category: { aligned: true, siteType: 'Dentist' },
+		categoryPanel: { maps: 'Dentist', site: 'Dentist', aligned: true },
 	});
 	const kept = JSON.stringify(res);
 	for (const text of ['Sonrisa Clínica Dental', 'Colombia', '5551234', 'utm_source'])
@@ -232,9 +235,10 @@ test('the Places search sends the key and field mask, and is off without a key (
 	const res = await local.placesSearch({ textQuery: 'Sonrisa, Bogotá', languageCode: 'es' }, 'k1');
 	assert.equal(sent[0].url, 'https://places.googleapis.com/v1/places:searchText');
 	assert.equal(sent[0].init.headers['X-Goog-Api-Key'], 'k1');
+	assert.match(sent[0].init.headers['X-Goog-FieldMask'], /places\.primaryType/);
 	assert.match(
 		sent[0].init.headers['X-Goog-FieldMask'],
-		/^places\.id,.*places\.websiteUri.*places\.regularOpeningHours$/
+		/^places\.id,.*places\.websiteUri.*places\.regularOpeningHours,places\.primaryType$/
 	);
 	assert.deepEqual(JSON.parse(sent[0].init.body), { textQuery: 'Sonrisa, Bogotá', pageSize: 5, languageCode: 'es' });
 	assert.equal(res.places[0].id, 'ChIJsonrisa123');
