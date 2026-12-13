@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-13T03:23:40.628Z",
+ "updatedAt": "2026-12-13T08:42:14.785Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -620,10 +620,6 @@
    "youtube": {
     "views": 4,
     "likes": 3
-   },
-   "facebook": {
-    "impressions": 3,
-    "likes": 1
    }
   },
   "auto-2026-10-25/02-u-corporacionjaar-com": {
@@ -738,10 +734,6 @@
     "views": 15,
     "likes": 3,
     "comments": 1
-   },
-   "facebook": {
-    "impressions": 2,
-    "likes": 1
    },
    "bluesky": {
     "likes": 2
@@ -970,10 +962,6 @@
    "youtube": {
     "views": 9,
     "likes": 3
-   },
-   "facebook": {
-    "impressions": 1,
-    "likes": 1
    }
   },
   "auto-2026-10-27/02-u-ghlhoteles-com": {
@@ -2448,6 +2436,7 @@
    },
    "linkedin": {
     "impressions": 1,
+    "likes": 1,
     "comments": 1
    }
   },
@@ -2494,6 +2483,7 @@
    },
    "linkedin": {
     "impressions": 1,
+    "likes": 1,
     "comments": 1
    },
    "x": {
@@ -2504,12 +2494,21 @@
    "linkedin": {
     "impressions": 1,
     "comments": 1
+   },
+   "telegram": {
+    "views": 1
    }
   },
   "auto-2026-11-20/57-u-azorafly-com": {
    "linkedin": {
     "impressions": 1,
     "comments": 1
+   },
+   "telegram": {
+    "views": 1
+   },
+   "bluesky": {
+    "likes": 1
    }
   },
   "auto-2026-11-21/01-u-kfintech-com": {
@@ -3637,6 +3636,18 @@
     "impressions": 1
    }
   },
+  "auto-2026-12-08/11-u-hotienergietec-at": {
+   "linkedin": {
+    "impressions": 2,
+    "comments": 1
+   }
+  },
+  "auto-2026-12-08/11-u-hvc-com-do": {
+   "linkedin": {
+    "impressions": 1,
+    "comments": 1
+   }
+  },
   "auto-2026-12-08/12-u-hottg-com": {
    "x": {
     "impressions": 2
@@ -3677,6 +3688,11 @@
   "auto-2026-12-09/03-u-immosuchmaschine-at": {
    "x": {
     "impressions": 2
+   },
+   "linkedin": {
+    "impressions": 1,
+    "likes": 1,
+    "comments": 1
    }
   },
   "auto-2026-12-09/03-u-in4s-net": {
@@ -3725,7 +3741,7 @@
     "views": 1
    },
    "linkedin": {
-    "impressions": 4,
+    "impressions": 5,
     "likes": 1,
     "comments": 2
    },
@@ -3736,6 +3752,14 @@
   "auto-2026-12-09/07-u-implantesdenicaragua-com": {
    "x": {
     "impressions": 3
+   }
+  },
+  "auto-2026-12-09/07-u-indianatravelperu-com": {
+   "telegram": {
+    "views": 1
+   },
+   "bluesky": {
+    "likes": 1
    }
   },
   "auto-2026-12-09/08-u-implantesyortodoncia-com-uy": {
@@ -3792,7 +3816,7 @@
   },
   "auto-2026-12-10/03-u-istorela-cl": {
    "linkedin": {
-    "impressions": 7,
+    "impressions": 8,
     "comments": 1
    },
    "x": {
@@ -3823,6 +3847,14 @@
   "auto-2026-12-10/05-u-isuzuutes-co-nz": {
    "x": {
     "impressions": 1
+   }
+  },
+  "auto-2026-12-10/05-u-jotform-com": {
+   "telegram": {
+    "views": 1
+   },
+   "bluesky": {
+    "likes": 1
    }
   },
   "auto-2026-12-10/06-u-italmarket-com-ar": {
@@ -3877,6 +3909,9 @@
    "linkedin": {
     "impressions": 4,
     "comments": 1
+   },
+   "telegram": {
+    "views": 1
    }
   },
   "auto-2026-12-11/03-u-kashin-app": {
@@ -3889,6 +3924,11 @@
     "impressions": 2
    }
   },
+  "auto-2026-12-11/06-u-kings-school-nz": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-11/07-u-kawarji-com": {
    "linkedin": {
     "impressions": 1,
@@ -3896,6 +3936,11 @@
    },
    "x": {
     "impressions": 2
+   }
+  },
+  "auto-2026-12-11/07-u-kingsviewdentaltoronto-com": {
+   "telegram": {
+    "views": 1
    }
   },
   "battle-vs-2026-11/01-vs-seo-scorecard": {
@@ -3930,6 +3975,7 @@
    "linkedin": {
     "impressions": 1,
     "views": 2,
+    "likes": 1,
     "comments": 1
    },
    "x": {
@@ -4893,6 +4939,11 @@
     "views": 1
    }
   },
+  "launch-2026-10/it/layers": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "launch-2026-10/it/security": {
    "telegram": {
     "views": 2
@@ -5233,6 +5284,11 @@
     "views": 1
    }
   },
+  "problem-seeds-2026-12/12-seed-17-llms-skip": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "problem-seeds-2026-12b/01-seed-02-gsc-clicks": {
    "telegram": {
     "views": 1
@@ -5251,6 +5307,9 @@
     "impressions": 2,
     "views": 1,
     "comments": 1
+   },
+   "telegram": {
+    "views": 1
    }
   },
   "promo-social-hub-2026-10/01-one-page-en": {
@@ -6021,9 +6080,17 @@
     "impressions": 3
    }
   },
+  "runs-100/34-creativecommons": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "runs-100/35-eff": {
    "linkedin": {
     "impressions": 1
+   },
+   "telegram": {
+    "views": 1
    }
   },
   "runs-2026-10/01-govuk": {
@@ -6958,16 +7025,16 @@
  },
  "pages": {
   "Facebook Page": {
-   "asked": 477,
-   "answered": 477,
-   "insights": 477
+   "asked": 469,
+   "answered": 469,
+   "insights": 469
   }
  },
  "channels": {
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2026-12-13T03:23:40.628Z",
+   "at": "2026-12-13T08:42:14.785Z",
    "history": [
     {
      "date": "2026-11-05",
