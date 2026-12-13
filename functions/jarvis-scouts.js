@@ -101,6 +101,14 @@ const RUN_ACTIONS = [
 		note: 'Canary probe + soft preview; alert on 403/bot-protection (#5044).',
 	},
 	{
+		id: 'issueReportsScout',
+		job: 'issueReportsScout',
+		label: 'Run issue reports scout',
+		op: 'run-job',
+		key: 'scouts:issue-reports',
+		note: 'Triage Firestore issue_reports; retry stalled @cursor autofix (#4714 / #5248).',
+	},
+	{
 		id: 'pagesWeightScout',
 		job: 'pagesWeightScout',
 		label: 'Run Pages weight scout',
@@ -135,6 +143,7 @@ const BOOTSTRAP = {
 	promoter: { type: 'github', job: 'promoter-scout.yml' },
 	'agency-prospect': { type: 'github', job: 'agency-prospect-scout.yml', repo: OUTREACH_REPO },
 	'live-reports': { type: 'cloud', job: 'liveReportsScout' },
+	'issue-reports': { type: 'cloud', job: 'issueReportsScout' },
 	'pages-weight': { type: 'cloud', job: 'pagesWeightScout' },
 	'repo-clones': { type: 'github', job: 'repo-clone-scout.yml' },
 };
@@ -418,7 +427,8 @@ async function source(ctx) {
 		const built = proposals && (proposals.built || (proposals.learn && proposals.learn.at) || '');
 		if (built) {
 			const proposed = Array.isArray(proposals.proposals) ? proposals.proposals.length : 0;
-			const sources = proposals.sources && typeof proposals.sources === 'object' ? Object.keys(proposals.sources).length : 0;
+			const sources =
+				proposals.sources && typeof proposals.sources === 'object' ? Object.keys(proposals.sources).length : 0;
 			await seedLearnFromArtifact(ctx.db, 'field-sweep', built, { proposed, sources, failedSources: 0 });
 			Object.assign(fieldSweep, {
 				at: built,
@@ -533,11 +543,29 @@ async function source(ctx) {
 		rows: (stats) => [
 			{
 				id: 'url-run-last',
-				label:
-					(stats.level || (stats.ok === false ? 'unhealthy' : 'ok')) +
-					(stats.acted ? ' · ' + stats.acted : ''),
+				label: (stats.level || (stats.ok === false ? 'unhealthy' : 'ok')) + (stats.acted ? ' · ' + stats.acted : ''),
 				note: stats.why || stats.canary || '',
 				status: stats.ok === false ? 'stale' : 'ok',
+			},
+		],
+	});
+	const issueReports = await learnStub(ctx.db, 'issue-reports', needs, {
+		link: {
+			label: 'issue-reports-scout.js',
+			url: 'https://github.com/' + REPO + '/blob/main/functions/issue-reports-scout.js',
+			purpose: 'Watch user issue_reports backlog; relaunch stalled @cursor autofix (#4714 / #4877).',
+		},
+		rows: (stats) => [
+			{
+				id: 'issue-reports-last',
+				label:
+					(Number(stats.open) || 0) +
+					' open · ' +
+					(Number(stats.needsHuman) || 0) +
+					' needs_human' +
+					(stats.acted ? ' · ' + stats.acted : ''),
+				note: stats.summary || '',
+				status: stats.ok === false || Number(stats.needsHuman) > 0 ? 'review' : 'ok',
 			},
 		],
 	});
@@ -551,9 +579,7 @@ async function source(ctx) {
 			const hits = Number(stats.hitCount) || (Array.isArray(stats.clones) ? stats.clones.length : 0);
 			const alerts = Number(stats.alertCount) || 0;
 			const top =
-				Array.isArray(stats.clones) && stats.clones[0] && stats.clones[0].repo
-					? stats.clones[0].repo.full_name
-					: '';
+				Array.isArray(stats.clones) && stats.clones[0] && stats.clones[0].repo ? stats.clones[0].repo.full_name : '';
 			return [
 				{
 					id: 'repo-clones-last',
@@ -604,12 +630,7 @@ async function source(ctx) {
 	const healthRows = [
 		rowHealth('engagement', 'Engagement meta', (meta && (meta.at || meta.endedAt)) || '', !(meta && meta.error)),
 		rowHealth('tool', 'Tool scout', toolAt, !!(toolRun || toolLearnAt)),
-		rowHealth(
-			'trending',
-			'Trending drafts',
-			trendingAt,
-			trending.ok !== false && !!(trendingLearn.runs || trendingAt)
-		),
+		rowHealth('trending', 'Trending drafts', trendingAt, trending.ok !== false && !!(trendingLearn.runs || trendingAt)),
 		rowHealth(
 			'field-sweep',
 			'Field sweep',
@@ -633,6 +654,12 @@ async function source(ctx) {
 		rowHealth('live-reports', 'Live Reports', liveReports.latest || '', liveReports.ok !== false && !!liveReports.runs),
 		rowHealth('pages-weight', 'Pages weight', pagesWeight.latest || '', pagesWeight.ok !== false && !!pagesWeight.runs),
 		rowHealth('url-run', 'URL run', urlRun.latest || '', urlRun.ok !== false && !!urlRun.runs),
+		rowHealth(
+			'issue-reports',
+			'Issue reports',
+			issueReports.latest || '',
+			issueReports.ok !== false && !!issueReports.runs
+		),
 		rowHealth('repo-clones', 'Repo clones', repoClones.latest || '', repoClones.ok !== false && !!repoClones.runs),
 		rowHealth(
 			'agency',
@@ -665,6 +692,10 @@ async function source(ctx) {
 			value: Number(pagesWeight.stats.bytes) ? Math.round(Number(pagesWeight.stats.bytes) / 1048576) : null,
 		},
 		{ label: 'URL run ok', value: urlRun.stats && urlRun.stats.ok === false ? 0 : urlRun.runs ? 1 : null },
+		{
+			label: 'Issue reports open',
+			value: Number(issueReports.stats.open) || (issueReports.runs ? 0 : null),
+		},
 		{ label: 'Scout actions', value: RUN_ACTIONS.length },
 	];
 
@@ -782,6 +813,14 @@ async function source(ctx) {
 			runs: urlRun.runs,
 			link: urlRun.link || null,
 			summary: urlRun.link && urlRun.link.purpose,
+		}),
+		'issue-reports': block(issueReports.rows || [], {
+			ok: issueReports.ok !== false,
+			at: issueReports.latest,
+			latest: issueReports.latest,
+			runs: issueReports.runs,
+			link: issueReports.link || null,
+			summary: issueReports.link && issueReports.link.purpose,
 		}),
 		'repo-clones': block(repoClones.rows || [], {
 			ok: repoClones.ok !== false,

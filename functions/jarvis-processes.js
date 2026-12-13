@@ -256,6 +256,7 @@ const JOB_NAMES = {
 	ensureLiveReportsBatch: 'Live Reports morning dispatch',
 	liveReportsScout: 'Live Reports scout',
 	urlRunScout: 'URL-run health scout',
+	issueReportsScout: 'Issue reports scout',
 	pagesWeightScout: 'Pages weight scout',
 };
 

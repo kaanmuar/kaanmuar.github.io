@@ -2794,6 +2794,34 @@ async function urlRunScoutJob() {
 
 exports.urlRunScout = scheduled(withUrlRunScout, 'urlRunScout', () => urlRunScoutJob());
 
+const issueReportsScout = require('./issue-reports-scout');
+const withIssueReportsScout = functions.runWith({
+	timeoutSeconds: 300,
+	memory: '512MB',
+	secrets: SECRETS.issueReportsScout,
+});
+
+// Issue reports scout (#5248 / #4714): poll issue_reports, retry stalled @cursor, Learn privately.
+async function issueReportsScoutJob() {
+	const token = await githubApp.token();
+	if (!token) {
+		console.log('Issue reports scout: no GitHub token is set.');
+		return null;
+	}
+	const out = await issueReportsScout.run({
+		db: getFirestore(),
+		token,
+		FieldValue,
+		launchAgent: (opts) => jarvisGithubFix.launchAgent(jarvisGithubCtx(Date.now()), opts),
+		agentPrompt: issueReports.agentPrompt,
+		now: Date.now(),
+	});
+	console.log('Issue reports scout: ' + (out && out.summary ? out.summary : JSON.stringify(out)));
+	return out;
+}
+
+exports.issueReportsScout = scheduled(withIssueReportsScout, 'issueReportsScout', () => issueReportsScoutJob());
+
 // The same for the Facebook queue: Cloud Scheduler starts it unless today's run (UTC) succeeded or is underway.
 const FACEBOOK_WORKFLOW = 'facebook-page.yml';
 

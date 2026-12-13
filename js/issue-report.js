@@ -7,14 +7,54 @@
 		projectId: 'carlosm-interactive-cv',
 		appId: '1:976558418058:web:1dc19bcd40915ea233e573',
 	};
-	const CATEGORIES = [
-		['review', 'Review run'],
-		['account', 'Sign-in / account'],
-		['payment', 'Payment'],
-		['report', 'Report / export'],
-		['jarvis', 'Jarvis'],
-		['other', 'Other'],
-	];
+	function copy() {
+		return (
+			window.IssueReportCopy || {
+				lang: 'en',
+				t: (key, vars) => {
+					const en = {
+						title: 'Report an issue',
+						closeAria: 'Close',
+						lead: 'Tell us what broke. We attach diagnostics by default so Jarvis or Cursor can fix it. Passwords are never collected.',
+						summary: 'What broke',
+						expected: 'What you expected',
+						category: 'Area',
+						detail: 'More detail (optional)',
+						email: 'Email (optional if signed in)',
+						diagnostics: 'Attach diagnostics (console, page, account id, review id). Kept 90 days.',
+						cancel: 'Cancel',
+						send: 'Send report',
+						sending: 'Sending…',
+						botLoad: 'The bot check did not load. Try again in a minute.',
+						jarvisReady: 'Jarvis is not ready.',
+						botFail: 'The bot check did not pass.',
+						botFailRetry: 'The bot check did not pass. Wait for it, then send again.',
+						filed: 'Filed{issue}.',
+						agentFix: 'Jarvis asked Cursor to fix it.',
+						sendFail: 'Could not send.',
+						reportBtn: 'Report an issue',
+						reportLink: 'Report this issue',
+						catReview: 'Review run',
+						catAccount: 'Sign-in / account',
+						catPayment: 'Payment',
+						catReport: 'Report / export',
+						catJarvis: 'Jarvis',
+						catOther: 'Other',
+					};
+					const text = en[key] != null ? en[key] : key;
+					return String(text).replace(/\{(\w+)\}/g, (m, name) => (vars && vars[name] != null ? String(vars[name]) : m));
+				},
+				categories: () => [
+					['review', 'Review run'],
+					['account', 'Sign-in / account'],
+					['payment', 'Payment'],
+					['report', 'Report / export'],
+					['jarvis', 'Jarvis'],
+					['other', 'Other'],
+				],
+			}
+		);
+	}
 
 	const consoleRing = [];
 	const networkRing = [];
@@ -63,34 +103,61 @@
 
 	function ensureModal() {
 		if (modal) return modal;
+		const c = copy();
+		const t = c.t;
+		const cats = typeof c.categories === 'function' ? c.categories() : [];
 		modal = document.createElement('div');
 		modal.id = 'issue-report-overlay';
 		modal.className = 'issue-report-overlay';
 		modal.hidden = true;
+		modal.setAttribute('lang', c.lang || 'en');
+		modal.setAttribute('translate', 'no');
 		modal.innerHTML =
 			'<div class="issue-report-modal" role="dialog" aria-modal="true" aria-labelledby="issue-report-title">' +
-			'<header><h2 id="issue-report-title">Report an issue</h2>' +
-			'<button type="button" class="issue-report-close" data-issue-close aria-label="Close">✕</button></header>' +
-			'<p class="issue-report-lead">Tell us what broke. We attach diagnostics by default so Jarvis or Cursor can fix it. Passwords are never collected.</p>' +
+			'<header><h2 id="issue-report-title">' +
+			t('title') +
+			'</h2>' +
+			'<button type="button" class="issue-report-close" data-issue-close aria-label="' +
+			t('closeAria') +
+			'">✕</button></header>' +
+			'<p class="issue-report-lead">' +
+			t('lead') +
+			'</p>' +
 			'<form id="issue-report-form">' +
-			'<label for="issue-summary">What broke</label>' +
+			'<label for="issue-summary">' +
+			t('summary') +
+			'</label>' +
 			'<input id="issue-summary" name="summary" required minlength="8" maxlength="200" autocomplete="off">' +
-			'<label for="issue-expected">What you expected</label>' +
+			'<label for="issue-expected">' +
+			t('expected') +
+			'</label>' +
 			'<input id="issue-expected" name="expected" maxlength="400" autocomplete="off">' +
-			'<label for="issue-category">Area</label>' +
+			'<label for="issue-category">' +
+			t('category') +
+			'</label>' +
 			'<select id="issue-category" name="category">' +
-			CATEGORIES.map(([v, l]) => '<option value="' + v + '">' + l + '</option>').join('') +
+			cats.map(([v, l]) => '<option value="' + v + '">' + l + '</option>').join('') +
 			'</select>' +
-			'<label for="issue-detail">More detail (optional)</label>' +
+			'<label for="issue-detail">' +
+			t('detail') +
+			'</label>' +
 			'<textarea id="issue-detail" name="detail" rows="4" maxlength="4000"></textarea>' +
-			'<label for="issue-email">Email (optional if signed in)</label>' +
+			'<label for="issue-email">' +
+			t('email') +
+			'</label>' +
 			'<input id="issue-email" name="email" type="email" maxlength="120" autocomplete="email">' +
-			'<label class="issue-report-check"><input id="issue-diagnostics" type="checkbox" checked> Attach diagnostics (console, page, account id, review id). Kept 90 days.</label>' +
+			'<label class="issue-report-check"><input id="issue-diagnostics" type="checkbox" checked> ' +
+			t('diagnostics') +
+			'</label>' +
 			'<div id="issue-turnstile" class="issue-report-turnstile" hidden></div>' +
 			'<p class="issue-report-status" id="issue-report-status" role="status"></p>' +
 			'<div class="issue-report-actions">' +
-			'<button type="button" class="btn btn-ghost" data-issue-close>Cancel</button>' +
-			'<button type="submit" class="btn btn-primary" id="issue-report-send">Send report</button>' +
+			'<button type="button" class="btn btn-ghost" data-issue-close>' +
+			t('cancel') +
+			'</button>' +
+			'<button type="submit" class="btn btn-primary" id="issue-report-send">' +
+			t('send') +
+			'</button>' +
 			'</div></form></div>';
 		document.body.appendChild(modal);
 		if (!document.getElementById('issue-report-style')) {
@@ -204,7 +271,7 @@
 				},
 			});
 		} catch (error) {
-			setStatus('The bot check did not load. Try again in a minute.', true);
+			setStatus(copy().t('botLoad'), true);
 		}
 	}
 
@@ -226,9 +293,16 @@
 	let functionsReady = null;
 	function firebaseFunctions() {
 		if (!functionsReady) {
+			// Always use the named app (#5247). getApp() with no name needs [DEFAULT], but
+			// qa-review-auth may already have registered only "review-sign-in".
 			functionsReady = Promise.all([import(SDK + 'firebase-app.js'), import(SDK + 'firebase-functions.js')]).then(
 				([app, calls]) => {
-					const instance = app.getApps().length ? app.getApp() : app.initializeApp(FIREBASE, 'issue-report');
+					let instance;
+					try {
+						instance = app.getApp('issue-report');
+					} catch (e) {
+						instance = app.initializeApp(FIREBASE, 'issue-report');
+					}
 					return { httpsCallable: calls.httpsCallable, functions: calls.getFunctions(instance) };
 				}
 			);
@@ -274,26 +348,27 @@
 		const form = ev.target;
 		const send = document.getElementById('issue-report-send');
 		send.disabled = true;
-		setStatus('Sending…');
+		const t = copy().t;
+		setStatus(t('sending'));
 		const payload = buildPayload(form);
 		try {
 			let out;
 			if (submitMode === 'jarvis') {
-				if (typeof jarvisCall !== 'function') throw new Error('Jarvis is not ready.');
+				if (typeof jarvisCall !== 'function') throw new Error(t('jarvisReady'));
 				out = await jarvisCall('report-issue', payload);
 			} else {
 				const token = await waitToken();
 				if (!token && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
-					throw Object.assign(new Error('The bot check did not pass.'), { captcha: true });
+					throw Object.assign(new Error(t('botFail')), { captcha: true });
 				}
 				const fb = await firebaseFunctions();
 				const sendFn = fb.httpsCallable(fb.functions, 'submitGuardedForm');
 				const res = await sendFn(Object.assign({}, payload, { token: token || 'dev' }));
 				out = (res && res.data) || res;
 			}
-			const issue = out && out.githubIssue ? '#' + out.githubIssue : '';
-			const agent = out && out.agent ? ' Jarvis asked Cursor to fix it.' : '';
-			setStatus('Filed' + (issue ? ' ' + issue : '') + '.' + agent, false);
+			const issue = out && out.githubIssue ? ' #' + out.githubIssue : '';
+			const agent = out && out.agent ? ' ' + t('agentFix') : '';
+			setStatus(t('filed', { issue: issue }) + agent, false);
 			form.summary.value = '';
 			form.detail.value = '';
 			setTimeout(close, 1600);
@@ -301,8 +376,8 @@
 			const denied = String((error && error.code) || '').indexOf('permission-denied') !== -1;
 			const msg =
 				(error && error.captcha) || denied
-					? 'The bot check did not pass. Wait for it, then send again.'
-					: String((error && error.message) || error || 'Could not send.').slice(0, 180);
+					? t('botFailRetry')
+					: String((error && error.message) || error || t('sendFail')).slice(0, 180);
 			setStatus(msg, true);
 		} finally {
 			send.disabled = false;
@@ -316,13 +391,17 @@
 	}
 
 	function addEntryButtons() {
+		const t = copy().t;
+		const lang = copy().lang || 'en';
 		const actions = document.querySelector('.sign-in-actions');
 		if (actions && !actions.querySelector('[data-issue-report]')) {
 			const btn = document.createElement('button');
 			btn.type = 'button';
 			btn.className = 'btn btn-ghost';
 			btn.setAttribute('data-issue-report', '1');
-			btn.textContent = 'Report an issue';
+			btn.setAttribute('lang', lang);
+			btn.setAttribute('translate', 'no');
+			btn.textContent = t('reportBtn');
 			btn.addEventListener('click', () => open({ category: 'account' }));
 			actions.appendChild(btn);
 		}
@@ -333,7 +412,9 @@
 			link.id = 'issue-report-status-link';
 			link.className = 'sign-in-link';
 			link.hidden = true;
-			link.textContent = 'Report this issue';
+			link.setAttribute('lang', lang);
+			link.setAttribute('translate', 'no');
+			link.textContent = t('reportLink');
 			link.style.marginLeft = '8px';
 			link.addEventListener('click', () =>
 				open({

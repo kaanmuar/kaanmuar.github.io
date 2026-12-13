@@ -116,11 +116,23 @@ test('issue-report.js is wired on QA-lab and Jarvis pages', () => {
 	const path = require('path');
 	const root = path.join(__dirname, '..', '..');
 	const read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
+	assert.match(read('qa-review.html'), /js\/issue-report-copy\.js\?v=/);
 	assert.match(read('qa-review.html'), /js\/issue-report\.js\?v=/);
+	assert.match(read('qa-review-es.html'), /js\/issue-report-copy\.js\?v=/);
+	assert.match(read('admin.html'), /js\/issue-report-copy\.js\?v=/);
 	assert.match(read('admin.html'), /js\/issue-report\.js\?v=/);
 	assert.match(read('js/qa-review.js'), /IssueReport\.installQaLab/);
 	assert.match(read('js/admin-jarvis.js'), /IssueReport\.installJarvis/);
 	assert.match(read('android/app/src/main/java/com/carlosandmunoz/jarvis/ui/Main.kt'), /Report an issue/);
+});
+
+test('issue-report client uses named Firebase app issue-report (#5247)', () => {
+	const fs = require('fs');
+	const path = require('path');
+	const src = fs.readFileSync(path.join(__dirname, '..', '..', 'js', 'issue-report.js'), 'utf8');
+	assert.match(src, /function firebaseFunctions\(\)/);
+	assert.match(src, /instance = app\.getApp\('issue-report'\)/);
+	assert.doesNotMatch(src, /instance = app\.getApp\(\)/);
 });
 
 test('issue-report modal text uses theme --text (#5216)', () => {
@@ -129,6 +141,30 @@ test('issue-report modal text uses theme --text (#5216)', () => {
 	const src = fs.readFileSync(path.join(__dirname, '..', '..', 'js', 'issue-report.js'), 'utf8');
 	assert.match(src, /color:var\(--text,/);
 	assert.doesNotMatch(src, /color:var\(--ink,/);
+});
+
+test('issue-report copy has every English key in each page language (#5242)', () => {
+	const fs = require('fs');
+	const path = require('path');
+	const vm = require('node:vm');
+	const source = fs
+		.readFileSync(path.join(__dirname, '..', '..', 'js', 'issue-report-copy.js'), 'utf8')
+		.replace('const book = ', 'window.__COPY = COPY; const book = ');
+	const sandbox = {
+		window: {},
+		document: { documentElement: { lang: 'en' }, querySelectorAll: () => [], getElementById: () => null },
+	};
+	vm.runInNewContext(source, sandbox);
+	const copy = sandbox.window.__COPY;
+	const langs = ['es', 'pt', 'de', 'fr', 'it'];
+	const enKeys = Object.keys(copy.en).sort();
+	for (const lang of langs) {
+		assert.deepEqual(Object.keys(copy[lang]).sort(), enKeys, lang + ' keys');
+	}
+	sandbox.document.documentElement.lang = 'es';
+	vm.runInNewContext(source, sandbox);
+	assert.equal(sandbox.window.IssueReportCopy.t('title'), 'Reportar un problema');
+	assert.equal(sandbox.window.IssueReportCopy.t('catJarvis'), 'Jarvis');
 });
 
 test('waitToken polls an existing Turnstile widget instead of re-rendering (#5214)', () => {

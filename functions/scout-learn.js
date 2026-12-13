@@ -24,6 +24,7 @@ const SCOUTS = [
 	'live-reports',
 	'pages-weight',
 	'url-run',
+	'issue-reports',
 	'repo-clones',
 ];
 const ASK_EVERY_MS = {
@@ -38,6 +39,7 @@ const ASK_EVERY_MS = {
 	'live-reports': 2 * DAY,
 	'pages-weight': 7 * DAY,
 	'url-run': 2 * DAY,
+	'issue-reports': 2 * DAY,
 	'repo-clones': 7 * DAY,
 };
 
@@ -133,6 +135,12 @@ const OPTIONS = {
 		{ id: 'ignore', label: 'Ignore' },
 		{ id: 'later', label: 'Ask later' },
 	],
+	'issue-reports': [
+		{ id: 'retry-agent', label: 'Retry @cursor' },
+		{ id: 'ticket', label: 'Ticket it' },
+		{ id: 'ignore', label: 'Ignore' },
+		{ id: 'later', label: 'Ask later' },
+	],
 	'repo-clones': [
 		{ id: 'ticket', label: 'Ticket clone' },
 		{ id: 'ignore', label: 'Ignore fork' },
@@ -170,6 +178,7 @@ function normalizeScout(name) {
 	if (s === 'promoters') return 'promoter';
 	if (s === 'pages' || s === 'pages-size') return 'pages-weight';
 	if (s === 'url-run-scout' || s === 'urlrun' || s === 'url-report') return 'url-run';
+	if (s === 'issue-reports-scout' || s === 'issue_reports' || s === 'user-issues') return 'issue-reports';
 	if (s === 'clones' || s === 'clone-scout' || s === 'blindar-clones') return 'repo-clones';
 	return SCOUTS.includes(s) ? s : 'tool';
 }
@@ -236,8 +245,7 @@ function analyze(scout, stats, prior, now) {
 		if (drift) lessons.push(drift + ' arsenal drift row' + (drift === 1 ? '' : 's') + ' need a human look.');
 		if (candidates)
 			lessons.push(candidates + ' new candidate' + (candidates === 1 ? '' : 's') + '; ticket only what fits a corner.');
-		if (!drift && !candidates && !teaching)
-			lessons.push('Arsenal checked clean; no new usable candidates this week.');
+		if (!drift && !candidates && !teaching) lessons.push('Arsenal checked clean; no new usable candidates this week.');
 		if (traps)
 			lessons.push(traps + ' trap/unknown license hit' + (traps === 1 ? '' : 's') + ' kept out of the usable list.');
 		if (flags) lessons.push(flags + ' README flag' + (flags === 1 ? '' : 's') + ' on permissive/attribution hits.');
@@ -563,11 +571,11 @@ function analyze(scout, stats, prior, now) {
 		lessons.push(
 			candidates
 				? candidates +
-					' promoter candidate' +
-					(candidates === 1 ? '' : 's') +
-					' (' +
-					reachable +
-					' reachable with email/submit/contact).'
+						' promoter candidate' +
+						(candidates === 1 ? '' : 's') +
+						' (' +
+						reachable +
+						' reachable with email/submit/contact).'
 				: 'Promoter scout found no new candidates this week.'
 		);
 		if (discovered) lessons.push(discovered + ' AI-discovered host' + (discovered === 1 ? '' : 's') + ' after judge.');
@@ -623,7 +631,8 @@ function analyze(scout, stats, prior, now) {
 		});
 		exceptions.push({
 			id: 'no-auto-email',
-			reason: 'Agency scout never emails prospects; Carlos contacts from the live Sheet (#4638 / #4641). Instantly buy-click stays operational-only.',
+			reason:
+				'Agency scout never emails prospects; Carlos contacts from the live Sheet (#4638 / #4641). Instantly buy-click stays operational-only.',
 		});
 		if (!sheetOk)
 			exceptions.push({
@@ -632,7 +641,15 @@ function analyze(scout, stats, prior, now) {
 			});
 		knowledge.push({
 			key: 'agency-prospect:last',
-			text: '+' + added + ' domains · ' + rows + ' master · ' + emails + ' with email · sheet ' + (sheetOk ? 'ok' : 'skipped'),
+			text:
+				'+' +
+				added +
+				' domains · ' +
+				rows +
+				' master · ' +
+				emails +
+				' with email · sheet ' +
+				(sheetOk ? 'ok' : 'skipped'),
 			at,
 		});
 		if (added)
@@ -716,10 +733,7 @@ function analyze(scout, stats, prior, now) {
 		odds.push({
 			id: 'url-run-held',
 			p: s.ok === false ? 0.75 : 0.1,
-			claim:
-				s.ok === false
-					? 'URL report run may be held by ' + level
-					: 'URL report run answering normally',
+			claim: s.ok === false ? 'URL report run may be held by ' + level : 'URL report run answering normally',
 		});
 		exceptions.push({
 			id: 'url-run-example-canary',
@@ -735,6 +749,75 @@ function analyze(scout, stats, prior, now) {
 				id: 'url-run:' + level,
 				text: 'URL run scout flagged ' + level + (why ? ' — ' + why : '') + '. Fix the pipeline, ticket it, or ignore?',
 				why: 'canary / soft preview / failure spike',
+			});
+	} else if (scout === 'issue-reports') {
+		const open = Number(s.open) || 0;
+		const needsHuman = Number(s.needsHuman) || 0;
+		const autofix = Number(s.autofix) || 0;
+		const agent = Number(s.agent) || 0;
+		const retried = Number(s.retried) || 0;
+		const summary = text(s.summary || '', 120);
+		if (s.ok === false) lessons.push('Issue reports scout unhealthy' + (summary ? ': ' + summary : ''));
+		else
+			lessons.push(
+				'Issue reports: ' +
+					open +
+					' open · ' +
+					needsHuman +
+					' needs_human · ' +
+					autofix +
+					' autofix · ' +
+					agent +
+					' agent' +
+					(retried ? ' · ' + retried + ' retried' : '') +
+					'.'
+			);
+		if (needsHuman) lessons.push(needsHuman + ' report(s) need Carlos — outside the AUTO_FIX allowlist (#4877).');
+		if (agent || retried)
+			lessons.push('Stalled autofix: watch agent status and relaunch @cursor when past STUCK_MS (#4714 / #5248).');
+		odds.push({
+			id: 'issue-reports-backlog',
+			p: needsHuman ? Math.min(0.9, 0.35 + needsHuman * 0.08) : agent ? 0.55 : open ? 0.2 : 0.06,
+			claim: needsHuman
+				? needsHuman + ' human-triage report(s) waiting'
+				: agent
+					? agent + ' report(s) may be stuck in agent'
+					: open
+						? open + ' open report(s) in the retain window'
+						: 'quiet issue-report queue',
+		});
+		exceptions.push({
+			id: 'issue-reports-autofix-gate',
+			reason:
+				'Only review_run_failed, jarvis_panel_error, and sign_in_blocked auto-launch @cursor; other classes stay needs_human (#4877).',
+		});
+		knowledge.push({
+			key: 'issue-reports:last',
+			text:
+				'open ' +
+				open +
+				' · human ' +
+				needsHuman +
+				' · autofix ' +
+				autofix +
+				' · agent ' +
+				agent +
+				(s.acted ? ' · ' + text(s.acted, 60) : ''),
+			at,
+		});
+		if (needsHuman)
+			questions.push({
+				id: 'issue-reports:needs-human',
+				text:
+					needsHuman +
+					' user issue report(s) need human triage — review the board, tighten AUTO_FIX, or ignore this ask?',
+				why: 'needs_human backlog',
+			});
+		else if (agent)
+			questions.push({
+				id: 'issue-reports:stalled-agent',
+				text: agent + ' report(s) still in agent status — retry @cursor, ticket a systemic failure, or ignore?',
+				why: 'stalled autofix',
 			});
 	} else if (scout === 'repo-clones') {
 		const forks = Number(s.forkCount) || 0;
@@ -765,7 +848,14 @@ function analyze(scout, stats, prior, now) {
 		if (alerts > 0 && top)
 			questions.push({
 				id: 'repo-clones:alert:' + text(top, 80).replace(/\W+/g, '-').slice(0, 60),
-				text: 'Clone scout flagged ' + top + ' (score ' + topScore + ', ' + alerts + ' alert(s)). Ticket as a commercial clone, ignore as an empty fork, or ask later?',
+				text:
+					'Clone scout flagged ' +
+					top +
+					' (score ' +
+					topScore +
+					', ' +
+					alerts +
+					' alert(s)). Ticket as a commercial clone, ignore as an empty fork, or ask later?',
 				why: 'canary or high fingerprint hit outside owned repos',
 			});
 		else if (hits > 0 && topScore >= 70 && top)
@@ -998,6 +1088,7 @@ const SCOUT_SHORT = {
 	'live-reports': 'Live Reports',
 	'pages-weight': 'Pages weight',
 	'url-run': 'URL run',
+	'issue-reports': 'Issue reports',
 	'repo-clones': 'Repo clones',
 };
 
