@@ -1333,8 +1333,7 @@
 			const open = all.length > 0 && all.every((el) => el.open);
 			const src = open ? btn.getAttribute('data-collapse') : btn.getAttribute('data-expand');
 			const lang = btn.getAttribute('data-l10n-as') || document.documentElement.lang || 'en';
-			const local =
-				(window.SiteGlossary && SiteGlossary.line && SiteGlossary.line(src, lang)) || src;
+			const local = (window.SiteGlossary && SiteGlossary.line && SiteGlossary.line(src, lang)) || src;
 			btn.textContent = local;
 			if (btn.hasAttribute('data-l10n-src')) btn.setAttribute('data-l10n-src', src);
 			btn.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -10477,12 +10476,34 @@
 			window.print();
 		});
 	});
+	// Print paper is light (#5241 / #1637): drop site-look attrs and dark-mode for the sheet, restore after.
+	const LOOK_ATTR = /^data-look/;
+	let looksBeforePrint = [];
+	let darkBeforePrint = false;
+	function dropLookForPrint() {
+		if (looksBeforePrint.length) return;
+		const root = document.documentElement;
+		looksBeforePrint = [...root.attributes]
+			.filter((attr) => LOOK_ATTR.test(attr.name))
+			.map((attr) => [attr.name, attr.value]);
+		looksBeforePrint.forEach(([name]) => root.removeAttribute(name));
+	}
+	function startReportPrint() {
+		if (document.documentElement.classList.contains('dark-mode')) {
+			darkBeforePrint = true;
+			if (window.SiteTheme && SiteTheme.apply) SiteTheme.apply(false, false);
+			else document.documentElement.classList.remove('dark-mode');
+		}
+		// Drop look after theme apply so look reinjection cannot outlive the strip (#5241).
+		dropLookForPrint();
+	}
 	window.addEventListener('beforeprint', () => {
 		if (document.body.classList.contains('printing-multi')) return;
 		if (document.body.classList.contains('printing-cases')) {
 			registerCapture('case-print');
 			return;
 		}
+		startReportPrint();
 		registerCapture('print');
 		const fixSheet =
 			document.body.classList.contains('printing-exec') && current && current.report && fixListOpen(current.report.id);
@@ -10492,6 +10513,13 @@
 		document.body.classList.remove('capture-hold');
 		document.body.classList.remove('printing-cases');
 		document.body.classList.remove('printing-exec');
+		looksBeforePrint.forEach(([name, value]) => document.documentElement.setAttribute(name, value));
+		looksBeforePrint = [];
+		if (darkBeforePrint) {
+			if (window.SiteTheme && SiteTheme.apply) SiteTheme.apply(true, false);
+			else document.documentElement.classList.add('dark-mode');
+			darkBeforePrint = false;
+		}
 	});
 	document.addEventListener('keyup', (event) => {
 		if (!dash.classList.contains('open')) return;

@@ -21,6 +21,11 @@ const CHANGES = [
 		date: '2026-12-12',
 		items: [
 			{
+				face: 'export',
+				t: 'Print and PDF stay light and readable',
+				d: 'Saving a paid report as PDF keeps clear margins, hides on-screen chrome, and prints dark sections as light paper so scores, findings and the fix kit stay readable.',
+			},
+			{
 				face: 'pages',
 				t: 'What a review is, topic by topic',
 				d: 'The facts card opens into short dropdowns for each topic, with Expand all and Collapse all, so you can skim the titles and open only what you need.',
