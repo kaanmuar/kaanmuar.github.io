@@ -935,8 +935,7 @@ test.describe('Report section index (#2770)', () => {
 	const adviceClearOfBackTop = (page) =>
 		page.evaluate(() => {
 			const fab = document.getElementById('report-top');
-			const box =
-				fab && !fab.hidden && fab.getClientRects().length ? fab.getBoundingClientRect() : null;
+			const box = fab && !fab.hidden && fab.getClientRects().length ? fab.getBoundingClientRect() : null;
 			if (!box) return { ready: false, hits: [] };
 			const hits = [];
 			for (const article of document.querySelectorAll('#report .advice article')) {
@@ -948,12 +947,7 @@ test.describe('Report section index (#2770)', () => {
 					const range = document.createRange();
 					range.selectNodeContents(node);
 					for (const line of range.getClientRects()) {
-						if (
-							line.left < box.right &&
-							box.left < line.right &&
-							line.top < box.bottom &&
-							box.top < line.bottom
-						)
+						if (line.left < box.right && box.left < line.right && line.top < box.bottom && box.top < line.bottom)
 							hits.push(node.textContent.trim().slice(0, 48));
 					}
 				}
@@ -1204,6 +1198,72 @@ test.describe('Report section index (#2770)', () => {
 		expect(printCss.kit.breakInside).toMatch(/auto/);
 		expect(printCss.kit.overflow).toMatch(/visible/);
 		expect(printCss.modal.overflow).toMatch(/visible/);
+	});
+
+	test('print hides skip-link and shell chrome, and lightens dark panels (#5241)', async ({ page }) => {
+		await openSample(page);
+		await page.evaluate(() => {
+			document.documentElement.classList.add('dark-mode');
+			document.documentElement.setAttribute('data-look', 'golden');
+		});
+		await page.emulateMedia({ media: 'print' });
+		await expect(page.locator('.skip-link')).toBeHidden();
+		await expect(page.locator('#review-app')).toBeHidden();
+		const printCss = await page.evaluate(() => {
+			const alarm = document.querySelector('#alarm') || document.querySelector('.alarm');
+			const peek = document.querySelector('.code-peek');
+			const walk = (rules) =>
+				[...(rules || [])].flatMap((rule) => {
+					if (rule instanceof CSSPageRule) return [String(rule.style.margin || rule.cssText || '')];
+					if (rule.cssRules) return walk(rule.cssRules);
+					return [];
+				});
+			const pageMargins = [...document.styleSheets].flatMap((sheet) => {
+				try {
+					return walk(sheet.cssRules);
+				} catch (e) {
+					return [];
+				}
+			});
+			return {
+				alarmBg: alarm ? getComputedStyle(alarm).backgroundColor : null,
+				alarmColor: alarm ? getComputedStyle(alarm).color : null,
+				peekBg: peek ? getComputedStyle(peek).backgroundColor : null,
+				pageMargins,
+			};
+		});
+		if (printCss.alarmBg) expect(printCss.alarmBg).toMatch(/rgb\(\s*255,\s*255,\s*255\s*\)/);
+		if (printCss.alarmColor) expect(printCss.alarmColor).toMatch(/rgb\(\s*(18,\s*24,\s*31|74,\s*85,\s*96)\s*\)/);
+		if (printCss.peekBg) expect(printCss.peekBg).toMatch(/rgb\(\s*255,\s*255,\s*255\s*\)/);
+		expect(printCss.pageMargins.join(' | ')).toMatch(/18mm/);
+	});
+
+	test('beforeprint drops dark-mode and look for the sheet and afterprint restores them (#5241)', async ({ page }) => {
+		await openSample(page);
+		await page.evaluate(() => {
+			document.documentElement.classList.add('dark-mode');
+			document.documentElement.setAttribute('data-look', 'golden');
+			window.__printTheme = { during: null, after: null };
+			window.addEventListener('beforeprint', () => {
+				window.__printTheme.during = {
+					dark: document.documentElement.classList.contains('dark-mode'),
+					look: document.documentElement.getAttribute('data-look'),
+				};
+			});
+			window.addEventListener('afterprint', () => {
+				window.__printTheme.after = {
+					dark: document.documentElement.classList.contains('dark-mode'),
+					look: document.documentElement.getAttribute('data-look'),
+				};
+			});
+		});
+		await page.evaluate(() => {
+			window.dispatchEvent(new Event('beforeprint'));
+			window.dispatchEvent(new Event('afterprint'));
+		});
+		const theme = await page.evaluate(() => window.__printTheme);
+		expect(theme.during).toEqual({ dark: false, look: null });
+		expect(theme.after).toEqual({ dark: true, look: 'golden' });
 	});
 
 	test('a long page path cannot crush the Why or cookie columns in report tables (#4202)', async ({ page }) => {

@@ -30,7 +30,8 @@ html.dark-mode .face-light, html:not(.dark-mode) .face-dark { display: none; }
     .case-print article:has(pre) { break-inside: auto; }
     .case-print pre { break-inside: avoid; }
     /* Keep section bodies on paper when a card is taller than one page (#5239). */
-    .dash-overlay .dash-modal { overflow: visible !important; }
+    .dash-overlay .dash-modal { overflow: visible !important; max-height: none !important; }
     #report .card { break-inside: auto; overflow: visible; }
     #findings .finding, .fixkit-list article { break-inside: avoid; }
+    #report h2, #report .fold-head { break-after: avoid; page-break-after: avoid; }
 }

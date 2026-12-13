@@ -21,6 +21,11 @@ const CHANGES = [
 		date: '2026-12-12',
 		items: [
 			{
+				face: 'export',
+				t: 'Print and PDF stay light and readable',
+				d: 'Saving a paid report as PDF keeps clear margins, hides on-screen chrome, and prints dark sections as light paper so scores, findings and the fix kit stay readable.',
+			},
+			{
 				face: 'live',
 				t: 'Site icons on Live Reports',
 				d: 'Each Live Reports card shows the site’s own favicon or logo; letter initials appear only when the image is missing.',
