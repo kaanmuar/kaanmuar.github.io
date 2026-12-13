@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-13T12:28:09.675Z",
+ "updatedAt": "2026-12-13T16:31:08.082Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -4172,10 +4172,6 @@
     "views": 2,
     "likes": 3,
     "comments": 1
-   },
-   "facebook": {
-    "impressions": 1,
-    "likes": 1
    }
   },
   "compare-2026-11/05-banks": {
@@ -4196,10 +4192,6 @@
     "views": 14,
     "likes": 2,
     "comments": 1
-   },
-   "facebook": {
-    "impressions": 1,
-    "likes": 1
    }
   },
   "compare-2026-11/06-quiz-govuk-usagov": {
@@ -4220,10 +4212,6 @@
     "views": 2,
     "likes": 2,
     "comments": 1
-   },
-   "facebook": {
-    "impressions": 2,
-    "likes": 1
    }
   },
   "compare-2026-11/07-govuk-usagov": {
@@ -4263,10 +4251,6 @@
     "views": 28,
     "likes": 3,
     "comments": 1
-   },
-   "facebook": {
-    "impressions": 2,
-    "likes": 1
    },
    "x": {
     "impressions": 1,
@@ -6418,16 +6402,9 @@
     "views": 3,
     "likes": 2,
     "comments": 1
-   },
-   "facebook": {
-    "likes": 1
    }
   },
   "skits-friday-release/01-friday-release-en": {
-   "facebook": {
-    "impressions": 1,
-    "likes": 1
-   },
    "telegram": {
     "views": 3
    },
@@ -6639,10 +6616,6 @@
     "views": 105,
     "likes": 5
    },
-   "facebook": {
-    "impressions": 1,
-    "likes": 1
-   },
    "youtube": {
     "views": 2,
     "likes": 1,
@@ -6709,7 +6682,7 @@
     "impressions": 3
    },
    "telegram": {
-    "views": 368
+    "views": 369
    },
    "reddit": {
     "likes": 1
@@ -6808,10 +6781,6 @@
    }
   },
   "tips-2026-10/15-csp-report-only": {
-   "facebook": {
-    "impressions": 3,
-    "likes": 1
-   },
    "telegram": {
     "views": 2
    },
@@ -7104,16 +7073,16 @@
  },
  "pages": {
   "Facebook Page": {
-   "asked": 469,
-   "answered": 469,
-   "insights": 469
+   "asked": 477,
+   "answered": 477,
+   "insights": 477
   }
  },
  "channels": {
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2026-12-13T12:28:09.675Z",
+   "at": "2026-12-13T16:31:08.082Z",
    "history": [
     {
      "date": "2026-11-05",
