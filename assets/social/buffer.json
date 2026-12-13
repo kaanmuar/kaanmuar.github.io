@@ -38733,11 +38733,11 @@
  "retry": {
   "auto-2026-12-12": {
    "since": "2026-12-12T01:24:44.564Z",
-   "error": "TikTok daily video cap; other networks queued where possible (#5153)"
+   "error": "Buffer's 30d limit is spent; it frees up in 8 days. Buffer 429: [{\"message\":\"Too many requests from this client. Please try again later. You can raise your Buffer API limit: https://publish.buffer.com/settings/api?cta=publicApi-rateLimit-hint-upgrade-1&upgradePathName=apiRateLimit-upgrade\",\"extensions\":{\"code\":\"RATE_LIMIT_EXCEEDED\",\"window\":\"30d\"}}]"
   },
   "auto-2026-12-13": {
    "since": "2026-12-13T01:20:38.723Z",
-   "error": "TikTok daily video cap; other networks queued where possible (#5153)"
+   "error": "Buffer's 30d limit is spent; it frees up in 8 days. Buffer 429: [{\"message\":\"Too many requests from this client. Please try again later. You can raise your Buffer API limit: https://publish.buffer.com/settings/api?cta=publicApi-rateLimit-hint-upgrade-1&upgradePathName=apiRateLimit-upgrade\",\"extensions\":{\"code\":\"RATE_LIMIT_EXCEEDED\",\"window\":\"30d\"}}]"
   }
  }
 }
