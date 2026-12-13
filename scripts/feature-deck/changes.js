@@ -21,6 +21,11 @@ const CHANGES = [
 		date: '2026-12-12',
 		items: [
 			{
+				face: 'compare',
+				t: 'Comparison prices and math',
+				d: 'The page that puts URL Review next to other checkers now labels each vendor’s price with a dollar sign, refreshes rival list prices, and shows a bar chart of a yearly entry-tool stack versus buying all six of our fix packages once.',
+			},
+			{
 				face: 'geo',
 				t: 'Find your business on Maps',
 				d: 'On the homepage hero you can pick your listing from Google Maps; we read its public website link and run the same one-page soft preview, with Turnstile still on the run.',
