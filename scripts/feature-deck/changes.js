@@ -22,8 +22,8 @@ const CHANGES = [
 		items: [
 			{
 				face: 'preview',
-				t: 'Unpaid reports stay frosted',
-				d: 'If you leave a finished report without paying, opening it again from Your Reviews still shows the frosted preview until that report is paid. Free and test accounts keep full access.',
+				t: 'First view free, reopen frosted',
+				d: 'On a campaign run the finished report opens in full once, with one free print, export or share. Opening it again from Your Reviews stays frosted until that report is paid. Free and test accounts keep full access.',
 			},
 			{
 				face: 'geo',

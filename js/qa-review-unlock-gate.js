@@ -1,5 +1,6 @@
 /**
  * Unpaid report: Print, Share, Export and similar actions open the checkout sheet (#4432 / #4422).
+ * Campaign first-view (#5231): one full print/export/share, then those actions use the blurred copy.
  * One optional fold-expand nudge per report; reuse #pay / openReportPay (#3523).
  */
 (function (root) {
@@ -7,6 +8,7 @@
 
 	const GATED = ['print', 'share', 'json', 'text', 'link', 'case-export'];
 	const EMAIL_KEY = 'qa-review-unlock-email';
+	const ONCE_KEY = 'campaignExport';
 
 	function mount(deps) {
 		const foldNudged = {};
@@ -18,6 +20,11 @@
 		function unpaid() {
 			const c = current();
 			return !!(c && c.report && !c.paid && !c.free && !c.sample);
+		}
+
+		function campaignOnce() {
+			const c = current();
+			return !!(c && c.campaignOnce && c.paid && !c.free && !c.sample);
 		}
 
 		function ensurePayEmailRow() {
@@ -42,8 +49,7 @@
 			if (!input || input.value.trim()) return;
 			const signIn = document.getElementById('sign-in-email');
 			const client = document.getElementById('client-email');
-			const fromEl =
-				(signIn && signIn.value.trim() && signIn) || (client && client.value.trim() && client) || null;
+			const fromEl = (signIn && signIn.value.trim() && signIn) || (client && client.value.trim() && client) || null;
 			if (fromEl) input.value = fromEl.value.trim();
 			try {
 				const saved = sessionStorage.getItem(EMAIL_KEY);
@@ -80,18 +86,43 @@
 		}
 
 		function openSheet(source) {
-			if (!unpaid()) return false;
-			if (root.SiteAnalytics)
-				SiteAnalytics.trackEvent('qa_review_unlock_gate', 'URL Review', source || 'gate');
+			if (!unpaid() && !campaignOnce()) return false;
+			if (root.SiteAnalytics) SiteAnalytics.trackEvent('qa_review_unlock_gate', 'URL Review', source || 'gate');
 			wirePayEmail();
 			deps.openReportPay();
 			return true;
 		}
 
+		function onceUsed(id) {
+			return !!(deps.fileUses[id] && deps.fileUses[id][ONCE_KEY]);
+		}
+
+		function markOnce(id) {
+			deps.fileUses[id] = deps.fileUses[id] || {};
+			deps.fileUses[id][ONCE_KEY] = true;
+		}
+
 		function spend(kind, action) {
 			const c = current();
 			if (!c || !c.report) return;
-			if (c.paid) {
+			if (c.paid && !c.campaignOnce) {
+				action();
+				return;
+			}
+			if (c.campaignOnce && c.paid) {
+				if (GATED.indexOf(kind) === -1) {
+					action();
+					return;
+				}
+				const id = c.report.id;
+				if (onceUsed(id)) {
+					if (deps.blurredSpend) deps.blurredSpend(kind, action);
+					else {
+						openSheet(kind);
+					}
+					return;
+				}
+				markOnce(id);
 				action();
 				return;
 			}
@@ -133,7 +164,7 @@
 			if (payClose) payClose.addEventListener('click', hidePayEmail);
 		}
 
-		return { spend, openSheet, onFoldExpanded, bindToolbar, unpaid, hidePayEmail };
+		return { spend, openSheet, onFoldExpanded, bindToolbar, unpaid, hidePayEmail, campaignOnce, onceUsed };
 	}
 
 	root.QAReviewUnlockGate = { mount };

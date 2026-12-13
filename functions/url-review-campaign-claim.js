@@ -1,24 +1,29 @@
 /**
- * Blow-push free first report (#4864 / #4862): one completed unpaid full report unlocks free
- * (paid + free) for the signed-in owner, once per email per campaign. Soft previews never qualify.
- * Shared-link frost for other accounts stays (#3477).
+ * Blow-push free first report (#4864 / #4862 / #5231):
+ * One completed unpaid full report grants a first-view unlock (and one print/export/share)
+ * for the signed-in owner, once per email per campaign. Soft previews never qualify.
+ * The stored report stays unpaid — Your Reviews reopen stays frosted. Shared-link frost
+ * for other accounts stays (#3477). Free/test accounts still open via hasFreeRuns.
  */
 'use strict';
 
 const CAMPAIGN = 'blow-push-free-first-2026-12';
 const COL = 'url_review_campaign_claims';
 
-// #5231: unpaid reports stay frosted on reopen. Free/test accounts still open via
-// FREE_RUN_EMAILS / url_review_free_runs (hasFreeRuns), not this campaign claim.
-// Opt in only with BLOW_PUSH_FREE_FIRST=on|1 (optional UNTIL for a timed window).
+// Default on through end of Dec 2026 campaign window unless explicitly off.
+// Set BLOW_PUSH_FREE_FIRST=off to disable; =on|1 forces on (optional UNTIL).
 function active(env, now) {
 	const e = env || process.env;
 	const flag = String(e.BLOW_PUSH_FREE_FIRST || '').toLowerCase();
-	if (flag === 'off' || flag === '0' || flag === '') return false;
-	if (flag !== '1' && flag !== 'on') return false;
-	const untilRaw = e.BLOW_PUSH_FREE_FIRST_UNTIL;
-	if (!untilRaw) return true;
-	const until = Date.parse(untilRaw);
+	if (flag === 'off' || flag === '0') return false;
+	if (flag === '1' || flag === 'on') {
+		const untilRaw = e.BLOW_PUSH_FREE_FIRST_UNTIL;
+		if (!untilRaw) return true;
+		const until = Date.parse(untilRaw);
+		const at = now == null ? Date.now() : Number(now);
+		return Number.isFinite(until) ? at < until : true;
+	}
+	const until = Date.parse(e.BLOW_PUSH_FREE_FIRST_UNTIL || '2027-01-01T05:00:00.000Z');
 	const at = now == null ? Date.now() : Number(now);
 	return Number.isFinite(until) ? at < until : true;
 }
@@ -47,8 +52,9 @@ function eligible(row) {
 }
 
 /**
- * Transaction: at most one free unlock per email for the campaign.
- * Returns { ok, again?, why?, patch? }. why: off | email | ineligible | used | owner
+ * Transaction: at most one first-view grant per email for the campaign.
+ * Does not set paid/free on the report (#5231) — reopen from Your Reviews stays frosted.
+ * Returns { ok, again?, why?, grant? }. why: off | email | ineligible | used | owner
  */
 async function claim(db, opts) {
 	const o = opts || {};
@@ -67,34 +73,23 @@ async function claim(db, opts) {
 	const marker = db.collection(COL).doc(claimId(campaign, email));
 	const runRef = db.collection('url_reviews').doc(reportId);
 	const iso = new Date(at).toISOString();
-	const patch = {
-		paid: true,
-		free: true,
-		priceUsd: 0,
-		campaignId: campaign,
-		campaignClaimedAt: iso,
-	};
 
 	const out = await db.runTransaction(async (tx) => {
 		const [mine, runSnap] = await Promise.all([tx.get(marker), tx.get(runRef)]);
 		if (mine.exists) {
 			const prior = mine.data() || {};
-			if (prior.reportId === reportId) {
-				const live = runSnap.exists ? runSnap.data() : row;
-				if (live && (live.paid === true || live.free === true)) return { ok: true, again: true };
-			}
+			if (prior.reportId === reportId) return { ok: true, again: true, grant: 'once' };
 			return { ok: false, why: 'used' };
 		}
 		const live = runSnap.exists ? runSnap.data() : null;
 		if (!live || !eligible(Object.assign({ id: reportId }, live))) return { ok: false, why: 'ineligible' };
 		if (emailOf(live.email) !== email) return { ok: false, why: 'owner' };
-		tx.set(marker, { email, reportId, campaignId: campaign, at: iso });
-		tx.set(runRef, patch, { merge: true });
-		return { ok: true, again: false };
+		tx.set(marker, { email, reportId, campaignId: campaign, at: iso, grant: 'once' });
+		return { ok: true, again: false, grant: 'once' };
 	});
 
 	if (!out.ok) return out;
-	return { ok: true, again: !!out.again, patch, campaignId: campaign };
+	return { ok: true, again: !!out.again, grant: 'once', campaignId: campaign };
 }
 
 module.exports = {
