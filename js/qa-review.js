@@ -1323,6 +1323,40 @@
 		if (window.SiteTheme && SiteTheme.toggle) SiteTheme.toggle();
 	});
 
+	(function serviceFactsToggleAll() {
+		const box = document.getElementById('service-facts');
+		const btn = document.getElementById('sf-toggle-all');
+		if (!box || !btn) return;
+		const topics = () => [...box.querySelectorAll('details.sf-topic')];
+		const paint = () => {
+			const all = topics();
+			const open = all.length > 0 && all.every((el) => el.open);
+			const src = open ? btn.getAttribute('data-collapse') : btn.getAttribute('data-expand');
+			const lang = btn.getAttribute('data-l10n-as') || document.documentElement.lang || 'en';
+			const local =
+				(window.SiteGlossary && SiteGlossary.line && SiteGlossary.line(src, lang)) || src;
+			btn.textContent = local;
+			if (btn.hasAttribute('data-l10n-src')) btn.setAttribute('data-l10n-src', src);
+			btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+		};
+		btn.addEventListener('click', () => {
+			const all = topics();
+			const open = !(all.length > 0 && all.every((el) => el.open));
+			all.forEach((el) => {
+				el.open = open;
+			});
+			paint();
+		});
+		box.addEventListener(
+			'toggle',
+			(event) => {
+				if (event.target && event.target.classList && event.target.classList.contains('sf-topic')) paint();
+			},
+			true
+		);
+		paint();
+	})();
+
 	function selectedFrameworks() {
 		return [...reviewForm.querySelectorAll('input[name="fw"]:checked')].map((box) => box.value);
 	}

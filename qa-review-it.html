@@ -1150,17 +1150,26 @@
         .lede { color: var(--muted); margin: 0 0 20px; max-width: 68ch; line-height: 1.5; }
         .card { background: color-mix(in srgb, var(--card) 92%, transparent); border: 1px solid var(--line); border-radius: 18px; padding: 18px; box-shadow: 0 16px 40px rgba(18, 24, 31, .06); min-width: 0; max-width: 100%; overflow: hidden; }
         .service-facts { padding: 0; }
-        .service-facts summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px; }
-        .service-facts summary::-webkit-details-marker { display: none; }
-        .service-facts summary h2 { margin: 0; }
-        .service-facts summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid var(--cyan); border-bottom: 2px solid var(--cyan); transform: rotate(45deg); flex: none; margin-top: -4px; }
-        .service-facts[open] summary::after { transform: rotate(-135deg); margin-top: 4px; }
-        .service-facts summary:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
+        .service-facts > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px; }
+        .service-facts > summary::-webkit-details-marker { display: none; }
+        .service-facts > summary h2 { margin: 0; }
+        .service-facts > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid var(--cyan); border-bottom: 2px solid var(--cyan); transform: rotate(45deg); flex: none; margin-top: -4px; }
+        .service-facts[open] > summary::after { transform: rotate(-135deg); margin-top: 4px; }
+        .service-facts > summary:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
         html[data-look] .service-facts[open],
         .service-facts[open] { background: color-mix(in srgb, var(--card) 38%, transparent); -webkit-backdrop-filter: blur(22px) saturate(1.4); backdrop-filter: blur(22px) saturate(1.4); }
-        .service-facts dl { display: grid; gap: 14px; margin: 0; padding: 4px 18px 18px; }
-        .service-facts dt { font-weight: 700; }
-        .service-facts dd { margin: 4px 0 0; color: var(--muted); }
+        .sf-toolbar { display: flex; justify-content: flex-end; padding: 0 18px 4px; }
+        .sf-toggle-all { font-size: 13px; font-weight: 600; }
+        .service-facts-topics { display: grid; gap: 0; margin: 0; padding: 0 18px 10px; }
+        .service-facts .sf-topic { border-top: 1px solid var(--line); }
+        .service-facts .sf-topic > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; font-weight: 700; }
+        .service-facts .sf-topic > summary::-webkit-details-marker { display: none; }
+        .service-facts .sf-topic > summary::after { content: ""; width: 7px; height: 7px; border-right: 2px solid var(--cyan); border-bottom: 2px solid var(--cyan); transform: rotate(45deg); flex: none; margin-top: -3px; opacity: 0.85; }
+        .service-facts .sf-topic[open] > summary::after { transform: rotate(-135deg); margin-top: 3px; }
+        .service-facts .sf-topic > summary:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+        .service-facts .sf-body { margin: 0 0 12px; color: var(--muted); }
+        .service-facts .sf-body p { margin: 0 0 8px; }
+        .service-facts .sf-body p:last-child { margin-bottom: 0; }
         .unlock-offer { margin: 14px 0; }
         .unlock-offer[hidden] { display: none; }
         .soft-local-category { margin: 0 0 14px; padding: 12px 14px; border: 1px solid var(--line, #2a3344); border-radius: 10px; background: rgba(255,255,255,.03); }
@@ -1880,39 +1889,72 @@
     <div class="work-side">
     <details class="card service-facts" id="service-facts">
         <summary><h2 lang="it" translate="no">Cos’è una revisione</h2></summary>
-        <dl>
-            <dt lang="it" translate="no">Un’analisi pubblica e un elenco di casi</dt>
-            <dd lang="it" translate="no">Accedi dal dispositivo da cui la avvii, con la tua email o con un account che hai già (Google, Microsoft, GitHub, Yahoo o X). QA-lab URL Review recupera poi un indirizzo https pubblico, descrive la risposta e propone casi di test. Non esegue quei casi, non accede al tuo sito, non invia moduli e non genera carico.</dd>
-            <dt lang="it" translate="no">Accedi</dt>
-            <dd lang="it" translate="no">Accedi dal dispositivo che esegue la revisione, con la tua email (un codice di 6 cifre o un link, valido 15 minuti sullo stesso dispositivo) o con un account che hai già: Google, Microsoft, GitHub, Yahoo o X. La tua email arriva da quell’accesso. Le revisioni con accesso sono elencate nella <a href="qa-review-account.html">pagina del tuo account</a>.</dd>
-            <dt lang="it" translate="no">Cosa valuta il report</dt>
-            <dd lang="it" translate="no">Sei aree da 0 a 100: SEO, GEO (se la ricerca IA e i motori di risposta possono leggere e citare il sito), analytics, sicurezza, accessibilità e prestazioni. Il GEO misura se il sito può essere letto e citato, non se ChatGPT, Perplexity o la Modalità IA di Google lo citano oggi. Ogni controllo è segnato come fallisce ora, a rischio, superato o richiede una persona, con la prova, una correzione e una stima dell’impegno. Vedi anche come appare il sito in un risultato di Google e in un link condiviso, quali crawler IA il suo robots.txt lascia entrare, una mappa delle pagine analizzate e cosa sistemare prima. Un browser headless carica fino a tre pagine da un indirizzo UE in Belgio: registra il tracciamento prima e dopo una scelta sui cookie, esegue axe-core, confronta il testo HTML con la pagina renderizzata, controlla le larghezze di telefono e tablet e conserva tre screenshot. Controlla anche widget di chat e chatbot IA (consenso, peso e accesso da tastiera), la dichiarazione di accessibilità, le note legali e le pagine sulla privacy, librerie front-end obsolete, Google Safe Browsing tramite Web Risk, scadenza e blocco del trasferimento del dominio tramite RDAP, e MTA-STS, TLS-RPT e BIMI per l’email, e stima il carbonio di una visita. Un sito la cui protezione anti-bot rifiuta la richiesta semplice viene analizzato in Chrome headless. Quando il sito sembra un’attività locale, Maps & local confronta il Profilo dell’attività su Google con il sito (categoria, NAP, orari, link del sito), può mostrare rivali Nearby e offre un pacchetto locale; si conserva solo il place ID, mai il testo della scheda Places.ext.</dd>
-            <dt lang="it" translate="no">Controlli di sicurezza</dt>
-            <dd lang="it" translate="no">Ogni revisione cerca anche i problemi che un visitatore non vedrebbe. Controlla l’indirizzo con Google Safe Browsing tramite Web Risk e con Cloudflare URL Scanner, che riusa una scansione dell’ultimo giorno o ne invia una contrassegnata come non in elenco su Cloudflare Radar. Ogni host esterno da cui la pagina carica script, frame o moduli, o a cui rimanda, viene controllato anche con Web Risk; un host di script segnalato è un problema critico. Cerca i segni di un sito violato: spam iniettato nei risultati di ricerca, pagine che mostrano a Googlebot altro e link di spam nascosti. Elenca i domini sosia registrati per imitare il tuo che hanno un sito o un server di posta, controlla il dominio e i suoi server di posta e web nelle blocklist antispam gratuite come SpamCop, Mailspike e NordSpam, ed esamina SPF, DMARC e DKIM in dettaglio. Quando dimostri che il sito è tuo, cerca anche i file lasciati esposti, come .env, .git e i backup.</dd>
-            <dt lang="it" translate="no">Se una revisione non può finire</dt>
-            <dd lang="it" translate="no">A volte una revisione si ferma per un motivo da parte nostra, per esempio un sito che rifiuta i server cloud. Conserviamo la tua email, la eseguiamo di nuovo in un altro modo e ti inviamo il rapporto completo appena è pronto, di solito entro <span data-promise-hours>48</span> ore. Per il disturbo ricevi un codice del 20% di sconto sulla prossima revisione, valido 90 giorni. Se il rapporto non è ancora pronto dopo <span data-promise-hours>48</span> ore, ti scriviamo per avvisarti e continuiamo a provare: se si conclude entro 14 giorni, ti arriva comunque, e il codice resta valido.</dd>
-            <dt lang="it" translate="no">Dopo il report</dt>
-            <dd lang="it" translate="no">Chiedici di correggerlo, in uno di quattro modi. Correggilo tu: Chiedi al report scrive la correzione, e un report pagato include un nuovo controllo gratuito quando le tue modifiche sono online. Chiedi un preventivo: Carlos risponde entro due giorni lavorativi. Ordina un pacchetto a prezzo fisso. Oppure prenota una chiamata. Pacchetti a prezzo di lancio fino al 10 dicembre 2026; poi si applica il prezzo di listino: header di sicurezza US$99 (circa 3 giorni lavorativi), email e DNS US$89 (3), TLS e reindirizzamenti US$69 (2), correzioni rapide di accessibilità US$169 (5), prestazioni di base US$199 (5) e metadati SEO e dati strutturati US$119 (4). Paghi con PayPal; i codici sconto non valgono per i pacchetti. Quando la correzione è pronta, rivediamo il sito gratis e ti inviamo via email un prima e dopo che segna ogni problema come risolto, ancora aperto o da verificare da una persona.</dd>
-            <dt lang="it" translate="no">Framework e strumenti</dt>
-            <dd lang="it" translate="no">Playwright, Cypress, Robot, Selenium, WebdriverIO, CodeceptJS, Selenide, TestNG, Watir, Cucumber, Behave, Reqnroll, Jest, Vitest, Mocha, Appium, Maestro, JMeter, Gatling e k6 sono i framework. axe-core gira nel browser headless della revisione su un massimo di tre pagine, e Lighthouse gira sulla pagina iniziale tramite Google PageSpeed Insights. BrowserStack, Applitools, Percy, Provar e Copado vengono nominati quando si applicano e non vengono avviati contro il tuo sito.</dd>
-            <dt lang="it" translate="no">Script di automazione</dt>
-            <dd lang="it" translate="no">Propone casi di test a partire da un indirizzo https pubblico e scrive ciascuno per i framework che usa il tuo team, da Playwright e Cypress a Selenide, Cucumber, Jest, Appium e k6. L’esportazione dei casi include uno script iniziale per framework e uno ZIP con una suite per ciascuno, un workflow di GitHub Actions che li esegue e un kit di correzione con file di header per gli host comuni, una Content Security Policy in modalità Report-Only e bozze di dati strutturati, llms.txt, security.txt e record DNS. Gli script li esegui tu; la revisione non li esegue mai.</dd>
-            <dt lang="it" translate="no">Il tuo sito</dt>
-            <dd lang="it" translate="no">Analizza solo pagine pubbliche. Non accede al tuo sito, non invia moduli, non genera carico e non esegue i casi che propone.</dd>
-            <dt lang="it" translate="no">Fin dove arriva</dt>
-            <dd lang="it" translate="no">La tua prima revisione è inclusa: fino a venti pagine, a due link di profondità. Vuoi uno sguardo più ampio o più profondo? Vedi il prezzo prima che inizi qualsiasi cosa.</dd>
-            <dt lang="it" translate="no">Dove vanno i casi</dt>
-            <dd lang="it" translate="no">Script di automazione come ZIP, Excel, TestRail, Xray, Zephyr Scale, Jira, Azure Test Plans, MantisBT, JSON, testo semplice o PDF. Ogni formato contiene gli script per i tuoi framework. Il report completo sblocca l’esportazione dei casi.</dd>
-            <dt lang="it" translate="no">Lingua</dt>
-            <dd lang="it" translate="no">Questa pagina è in italiano ed è disponibile anche in inglese, spagnolo, portoghese, tedesco e francese. La striscia di notizie segue il paese della connessione e la lingua della pagina.</dd>
-            <dt lang="it" translate="no">Accanto ad altri strumenti</dt>
-            <dd lang="it" translate="no">Come questi controlli e i pacchetti di correzione si confrontano con Sucuri, Wordfence, MxToolbox, i test gratuiti di header, TLS e velocità, gli audit SEO e i servizi per la superficie d’attacco, secondo le pagine di ogni fornitore: <a href="qa-review-vs.html?lang=it">URL Review accanto ad altri strumenti di verifica dei siti</a>.</dd>
-            <dt lang="it" translate="no">Regole</dt>
-            <dd lang="it" translate="no">Una revisione analizza una pagina pubblica, ti dice cosa ha trovato e suggerisce casi di test che il tuo team può usare. Le avvertenze spiegano come funziona, incluso cosa vale nel paese del sito che stai analizzando.</dd>
-            <dt lang="it" translate="no">Altrove</dt>
-            <dd lang="it" translate="no">Video e note su <a href="https://www.youtube.com/@qalaburlreview" rel="me noopener" target="_blank">YouTube</a>, <a href="https://www.tiktok.com/@qalaburlreview" rel="me noopener" target="_blank">TikTok</a>, <a href="https://www.instagram.com/qaurlreview/" rel="me noopener" target="_blank">Instagram</a>, <a href="https://www.threads.com/@qaurlreview" rel="me noopener" target="_blank">Threads</a>, <a href="https://www.linkedin.com/company/qalab-url-review" rel="me noopener" target="_blank">LinkedIn</a>, <a href="https://x.com/qalaburlreview" rel="me noopener" target="_blank">X</a>, <a href="https://www.facebook.com/qalaburlreview" rel="me noopener" target="_blank">Facebook</a>, <a href="https://bsky.app/profile/qalaburlreview.bsky.social" rel="me noopener" target="_blank">Bluesky</a>, <a href="https://mastodon.social/@qalaburlreview" rel="me noopener" target="_blank">Mastodon</a>, <a href="https://www.reddit.com/user/qalaburlreview/" rel="me noopener" target="_blank">Reddit</a>, <a href="https://dev.to/qalaburlreview" rel="me noopener" target="_blank">DEV</a>, <a href="https://t.me/qalab_live" rel="me noopener" target="_blank">Telegram</a> e <a href="https://www.reddit.com/r/QALabLiveReports/" rel="me noopener" target="_blank">r/QALabLiveReports</a>.</dd>
-            <dd lang="it" translate="no">Per lingua: <a href="qalaburlreview.html" translate="no">@qalaburlreview</a> pubblica in inglese, tedesco, francese e italiano, e <a href="qaurlreview.html" translate="no">@qaurlreview</a> in spagnolo e portoghese.</dd>
-        </dl>
+        <div class="sf-toolbar">
+            <button type="button" class="sign-in-link sf-toggle-all" id="sf-toggle-all" data-expand="Espandi tutto" data-collapse="Comprimi tutto" aria-expanded="false" lang="it" translate="no">Espandi tutto</button>
+        </div>
+        <div class="service-facts-topics">
+            <details class="sf-topic">
+                <summary lang="it" translate="no">Un’analisi pubblica e un elenco di casi</summary>
+                <p class="sf-body" lang="it" translate="no">Accedi dal dispositivo da cui la avvii, con la tua email o con un account che hai già (Google, Microsoft, GitHub, Yahoo o X). QA-lab URL Review recupera poi un indirizzo https pubblico, descrive la risposta e propone casi di test. Non esegue quei casi, non accede al tuo sito, non invia moduli e non genera carico.</p>
+            </details>
+            <details class="sf-topic">
+                <summary lang="it" translate="no">Accedi</summary>
+                <p class="sf-body" lang="it" translate="no">Accedi dal dispositivo che esegue la revisione, con la tua email (un codice di 6 cifre o un link, valido 15 minuti sullo stesso dispositivo) o con un account che hai già: Google, Microsoft, GitHub, Yahoo o X. La tua email arriva da quell’accesso. Le revisioni con accesso sono elencate nella <a href="qa-review-account.html">pagina del tuo account</a>.</p>
+            </details>
+            <details class="sf-topic">
+                <summary lang="it" translate="no">Cosa valuta il report</summary>
+                <p class="sf-body" lang="it" translate="no">Sei aree da 0 a 100: SEO, GEO (se la ricerca IA e i motori di risposta possono leggere e citare il sito), analytics, sicurezza, accessibilità e prestazioni. Il GEO misura se il sito può essere letto e citato, non se ChatGPT, Perplexity o la Modalità IA di Google lo citano oggi. Ogni controllo è segnato come fallisce ora, a rischio, superato o richiede una persona, con la prova, una correzione e una stima dell’impegno. Vedi anche come appare il sito in un risultato di Google e in un link condiviso, quali crawler IA il suo robots.txt lascia entrare, una mappa delle pagine analizzate e cosa sistemare prima. Un browser headless carica fino a tre pagine da un indirizzo UE in Belgio: registra il tracciamento prima e dopo una scelta sui cookie, esegue axe-core, confronta il testo HTML con la pagina renderizzata, controlla le larghezze di telefono e tablet e conserva tre screenshot. Controlla anche widget di chat e chatbot IA (consenso, peso e accesso da tastiera), la dichiarazione di accessibilità, le note legali e le pagine sulla privacy, librerie front-end obsolete, Google Safe Browsing tramite Web Risk, scadenza e blocco del trasferimento del dominio tramite RDAP, e MTA-STS, TLS-RPT e BIMI per l’email, e stima il carbonio di una visita. Un sito la cui protezione anti-bot rifiuta la richiesta semplice viene analizzato in Chrome headless.</p>
+            </details>
+            <details class="sf-topic">
+                <summary lang="it" translate="no">Controlli di sicurezza</summary>
+                <p class="sf-body" lang="it" translate="no">Ogni revisione cerca anche i problemi che un visitatore non vedrebbe. Controlla l’indirizzo con Google Safe Browsing tramite Web Risk e con Cloudflare URL Scanner, che riusa una scansione dell’ultimo giorno o ne invia una contrassegnata come non in elenco su Cloudflare Radar. Ogni host esterno da cui la pagina carica script, frame o moduli, o a cui rimanda, viene controllato anche con Web Risk; un host di script segnalato è un problema critico. Cerca i segni di un sito violato: spam iniettato nei risultati di ricerca, pagine che mostrano a Googlebot altro e link di spam nascosti. Elenca i domini sosia registrati per imitare il tuo che hanno un sito o un server di posta, controlla il dominio e i suoi server di posta e web nelle blocklist antispam gratuite come SpamCop, Mailspike e NordSpam, ed esamina SPF, DMARC e DKIM in dettaglio. Quando dimostri che il sito è tuo, cerca anche i file lasciati esposti, come .env, .git e i backup.</p>
+            </details>
+            <details class="sf-topic">
+                <summary lang="it" translate="no">Se una revisione non può finire</summary>
+                <p class="sf-body" lang="it" translate="no">A volte una revisione si ferma per un motivo da parte nostra, per esempio un sito che rifiuta i server cloud. Conserviamo la tua email, la eseguiamo di nuovo in un altro modo e ti inviamo il rapporto completo appena è pronto, di solito entro <span data-promise-hours>48</span> ore. Per il disturbo ricevi un codice del 20% di sconto sulla prossima revisione, valido 90 giorni. Se il rapporto non è ancora pronto dopo <span data-promise-hours>48</span> ore, ti scriviamo per avvisarti e continuiamo a provare: se si conclude entro 14 giorni, ti arriva comunque, e il codice resta valido.</p>
+            </details>
+            <details class="sf-topic">
+                <summary lang="it" translate="no">Dopo il report</summary>
+                <p class="sf-body" lang="it" translate="no">Chiedici di correggerlo, in uno di quattro modi. Correggilo tu: Chiedi al report scrive la correzione, e un report pagato include un nuovo controllo gratuito quando le tue modifiche sono online. Chiedi un preventivo: Carlos risponde entro due giorni lavorativi. Ordina un pacchetto a prezzo fisso. Oppure prenota una chiamata. Pacchetti a prezzo di lancio fino al 10 dicembre 2026; poi si applica il prezzo di listino: header di sicurezza US$99 (circa 3 giorni lavorativi), email e DNS US$89 (3), TLS e reindirizzamenti US$69 (2), correzioni rapide di accessibilità US$169 (5), prestazioni di base US$199 (5) e metadati SEO e dati strutturati US$119 (4). Paghi con PayPal; i codici sconto non valgono per i pacchetti. Quando la correzione è pronta, rivediamo il sito gratis e ti inviamo via email un prima e dopo che segna ogni problema come risolto, ancora aperto o da verificare da una persona.</p>
+            </details>
+            <details class="sf-topic">
+                <summary lang="it" translate="no">Framework e strumenti</summary>
+                <p class="sf-body" lang="it" translate="no">Playwright, Cypress, Robot, Selenium, WebdriverIO, CodeceptJS, Selenide, TestNG, Watir, Cucumber, Behave, Reqnroll, Jest, Vitest, Mocha, Appium, Maestro, JMeter, Gatling e k6 sono i framework. axe-core gira nel browser headless della revisione su un massimo di tre pagine, e Lighthouse gira sulla pagina iniziale tramite Google PageSpeed Insights. BrowserStack, Applitools, Percy, Provar e Copado vengono nominati quando si applicano e non vengono avviati contro il tuo sito.</p>
+            </details>
+            <details class="sf-topic">
+                <summary lang="it" translate="no">Script di automazione</summary>
+                <p class="sf-body" lang="it" translate="no">Propone casi di test a partire da un indirizzo https pubblico e scrive ciascuno per i framework che usa il tuo team, da Playwright e Cypress a Selenide, Cucumber, Jest, Appium e k6. L’esportazione dei casi include uno script iniziale per framework e uno ZIP con una suite per ciascuno, un workflow di GitHub Actions che li esegue e un kit di correzione con file di header per gli host comuni, una Content Security Policy in modalità Report-Only e bozze di dati strutturati, llms.txt, security.txt e record DNS. Gli script li esegui tu; la revisione non li esegue mai.</p>
+            </details>
+            <details class="sf-topic">
+                <summary lang="it" translate="no">Il tuo sito</summary>
+                <p class="sf-body" lang="it" translate="no">Analizza solo pagine pubbliche. Non accede al tuo sito, non invia moduli, non genera carico e non esegue i casi che propone.</p>
+            </details>
+            <details class="sf-topic">
+                <summary lang="it" translate="no">Fin dove arriva</summary>
+                <p class="sf-body" lang="it" translate="no">La tua prima revisione è inclusa: fino a venti pagine, a due link di profondità. Vuoi uno sguardo più ampio o più profondo? Vedi il prezzo prima che inizi qualsiasi cosa.</p>
+            </details>
+            <details class="sf-topic">
+                <summary lang="it" translate="no">Dove vanno i casi</summary>
+                <p class="sf-body" lang="it" translate="no">Script di automazione come ZIP, Excel, TestRail, Xray, Zephyr Scale, Jira, Azure Test Plans, MantisBT, JSON, testo semplice o PDF. Ogni formato contiene gli script per i tuoi framework. Il report completo sblocca l’esportazione dei casi.</p>
+            </details>
+            <details class="sf-topic">
+                <summary lang="it" translate="no">Lingua</summary>
+                <p class="sf-body" lang="it" translate="no">Questa pagina è in italiano ed è disponibile anche in inglese, spagnolo, portoghese, tedesco e francese. La striscia di notizie segue il paese della connessione e la lingua della pagina.</p>
+            </details>
+            <details class="sf-topic">
+                <summary lang="it" translate="no">Accanto ad altri strumenti</summary>
+                <p class="sf-body" lang="it" translate="no">Come questi controlli e i pacchetti di correzione si confrontano con Sucuri, Wordfence, MxToolbox, i test gratuiti di header, TLS e velocità, gli audit SEO e i servizi per la superficie d’attacco, secondo le pagine di ogni fornitore: <a href="qa-review-vs.html?lang=it">URL Review accanto ad altri strumenti di verifica dei siti</a>.</p>
+            </details>
+            <details class="sf-topic">
+                <summary lang="it" translate="no">Regole</summary>
+                <p class="sf-body" lang="it" translate="no">Una revisione analizza una pagina pubblica, ti dice cosa ha trovato e suggerisce casi di test che il tuo team può usare. Le avvertenze spiegano come funziona, incluso cosa vale nel paese del sito che stai analizzando.</p>
+            </details>
+            <details class="sf-topic">
+                <summary lang="it" translate="no">Altrove</summary>
+                <p class="sf-body" lang="it" translate="no">Video e note su <a href="https://www.youtube.com/@qalaburlreview" rel="me noopener" target="_blank">YouTube</a>, <a href="https://www.tiktok.com/@qalaburlreview" rel="me noopener" target="_blank">TikTok</a>, <a href="https://www.instagram.com/qaurlreview/" rel="me noopener" target="_blank">Instagram</a>, <a href="https://www.threads.com/@qaurlreview" rel="me noopener" target="_blank">Threads</a>, <a href="https://www.linkedin.com/company/qalab-url-review" rel="me noopener" target="_blank">LinkedIn</a>, <a href="https://x.com/qalaburlreview" rel="me noopener" target="_blank">X</a>, <a href="https://www.facebook.com/qalaburlreview" rel="me noopener" target="_blank">Facebook</a>, <a href="https://bsky.app/profile/qalaburlreview.bsky.social" rel="me noopener" target="_blank">Bluesky</a>, <a href="https://mastodon.social/@qalaburlreview" rel="me noopener" target="_blank">Mastodon</a>, <a href="https://www.reddit.com/user/qalaburlreview/" rel="me noopener" target="_blank">Reddit</a>, <a href="https://dev.to/qalaburlreview" rel="me noopener" target="_blank">DEV</a>, <a href="https://t.me/qalab_live" rel="me noopener" target="_blank">Telegram</a> e <a href="https://www.reddit.com/r/QALabLiveReports/" rel="me noopener" target="_blank">r/QALabLiveReports</a>.</p>
+                <p class="sf-body" lang="it" translate="no">Per lingua: <a href="qalaburlreview.html" translate="no">@qalaburlreview</a> pubblica in inglese, tedesco, francese e italiano, e <a href="qaurlreview.html" translate="no">@qaurlreview</a> in spagnolo e portoghese.</p>
+            </details>
+        </div>
     </details>
     <section id="intake" class="card">
         <h2 class="request-title" lang="it" translate="no">La richiesta</h2>
@@ -2449,7 +2491,7 @@
 </div>
 <script>try{localStorage.setItem("cv-preferred-lang","it")}catch(e){}</script>
 <script src="js/site-i18n.js?v=20261104a" defer></script>
-<script src="js/site-glossary.js?v=20261102a" defer></script>
+<script src="js/site-glossary.js?v=20261212-5223" defer></script>
 <script src="js/site-tour.js?v=20261120-3974" defer></script>
 <script type="importmap">
 {
@@ -2494,7 +2536,7 @@
 <script src="js/qa-review-collapsed-report.js?v=20261127-4463" defer></script>
 <script src="js/qa-review-statuscard.js?v=20261127-4430" defer></script>
 <script src="js/qa-review-entry-mobile.js?v=20261127-4462" defer></script>
-<script src="js/issue-report.js?v=20261213-5214" defer></script><script src="js/qa-review.js?v=20261209-5032" defer></script><script src="js/qa-review-benchmark.js?v=20261128b" defer></script>
+<script src="js/issue-report.js?v=20261213-5214" defer></script><script src="js/qa-review.js?v=20261212-5223" defer></script><script src="js/qa-review-benchmark.js?v=20261128b" defer></script>
 <script src="js/qa-review-multi.js?v=20261120-3826" defer></script>
 <script src="js/url-suggest.js?v=20261120-3988" defer></script>
 <script src="js/place-autocomplete.js?v=20261212-5190" defer></script>
