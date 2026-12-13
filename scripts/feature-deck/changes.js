@@ -21,6 +21,16 @@ const CHANGES = [
 		date: '2026-12-12',
 		items: [
 			{
+				face: 'live',
+				t: 'Site icons on Live Reports',
+				d: 'Each Live Reports card shows the site’s own favicon or logo; letter initials appear only when the image is missing.',
+			},
+		],
+	},
+	{
+		date: '2026-12-12',
+		items: [
+			{
 				face: 'geo',
 				t: 'Find your business on Maps',
 				d: 'On the homepage hero you can pick your listing from Google Maps; we read its public website link and run the same one-page soft preview, with Turnstile still on the run.',

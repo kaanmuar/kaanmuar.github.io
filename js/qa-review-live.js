@@ -432,6 +432,47 @@
     if (words.length === 1) return words[0].replace(/\./g, "").slice(0, 2).toUpperCase();
     return (words[0][0] + words[1][0]).toUpperCase();
   }
+  // Prefer the review's stored favicon; else the site's /favicon.ico; then DuckDuckGo's cached mark. Letters only when all fail (#5221).
+  function siteHost(r) {
+    const host = String(r.host || "").replace(/^https?:\/\//i, "").split("/")[0].toLowerCase();
+    return /^[a-z0-9]([a-z0-9.-]*[a-z0-9])?\.[a-z]{2,}$/i.test(host) ? host : "";
+  }
+  function siteIcon(r) {
+    const raw = String(r.icon || "").trim();
+    if (/^https:\/\/[^\s"'<>]+$/i.test(raw) && raw.length <= 500) return raw;
+    const host = siteHost(r);
+    return host ? "https://" + host + "/favicon.ico" : "";
+  }
+  function cachedIcon(host) {
+    return host ? "https://icons.duckduckgo.com/ip3/" + encodeURIComponent(host) + ".ico" : "";
+  }
+  function cardMark(r) {
+    const mono = monogram(r.name);
+    const host = siteHost(r);
+    const icon = siteIcon(r);
+    if (!icon) {
+      return '<span class="lc-mono notranslate" translate="no" aria-hidden="true">' + esc(mono) + "</span>";
+    }
+    return '<img class="lc-mono" src="' + esc(icon) + '" alt="" width="42" height="42" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-mono="' + esc(mono) + '" data-host="' + esc(host) + '">';
+  }
+  function bindCardMark(el) {
+    const img = el.querySelector("img.lc-mono[data-mono]");
+    if (!img) return;
+    img.addEventListener("error", () => {
+      const host = img.getAttribute("data-host") || "";
+      const next = cachedIcon(host);
+      if (next && img.getAttribute("src") !== next) {
+        img.src = next;
+        return;
+      }
+      const stand = document.createElement("span");
+      stand.className = "lc-mono notranslate";
+      stand.setAttribute("translate", "no");
+      stand.setAttribute("aria-hidden", "true");
+      stand.textContent = img.getAttribute("data-mono") || "QA";
+      img.replaceWith(stand);
+    });
+  }
   function ringSvg(score, size, stroke) {
     const r = (size - stroke) / 2;
     const c = 2 * Math.PI * r;
@@ -462,7 +503,7 @@
   function cardHtml(r) {
     const head = headlineHtml(r.headline);
     const areas = AREAS.map((a) => '<li data-area="' + a + '" data-score="' + r.areas[a] + '"><span' + nt() + ">" + esc(areaName(a, true)) + '</span><i><u style="width:' + r.areas[a] + "%;background:" + color(r.areas[a]) + '"></u></i><b class="notranslate" translate="no">' + r.areas[a] + "</b></li>").join("");
-    return '<div class="lc-top"><span class="lc-mono notranslate" translate="no" aria-hidden="true">' + esc(monogram(r.name)) + '</span><div class="lc-id"><b class="lc-name notranslate" translate="no">' + esc(r.name) + '</b><span class="lc-host notranslate">' + esc(r.host) + '</span></div><span class="lc-scope s-' + r.scope.toLowerCase() + '"' + nt() + ">" + esc(t(r.scope.toLowerCase())) + "</span></div>" +
+    return '<div class="lc-top">' + cardMark(r) + '<div class="lc-id"><b class="lc-name notranslate" translate="no">' + esc(r.name) + '</b><span class="lc-host notranslate">' + esc(r.host) + '</span></div><span class="lc-scope s-' + r.scope.toLowerCase() + '"' + nt() + ">" + esc(t(r.scope.toLowerCase())) + "</span></div>" +
       '<p class="lc-headline">' + head + "</p>" +
       '<div class="lc-score"><div class="lc-ring">' + ringSvg(r.overall, 92, 8) + '<b class="notranslate" translate="no">' + r.overall + "<small>" + esc(r.grade) + '</small></b></div><ul class="lc-areas">' + areas + "</ul></div>" +
       '<ul class="lc-tags">' + cardChips(r) + "</ul>" +
@@ -605,7 +646,10 @@
       const ad = Math.abs(d);
       const front = ad < 0.5;
       const far = !state.flat && ad > state.vis + 1;
-      if (!far && !el.firstChild) el.innerHTML = cardHtml(r);
+      if (!far && !el.firstChild) {
+        el.innerHTML = cardHtml(r);
+        bindCardMark(el);
+      }
       el.classList.toggle("is-active", front);
       if (!front) {
         delete el.dataset.pulsed;
@@ -1229,7 +1273,13 @@
     buildShell();
     paintEmpty();
     if (!state.all.length) return;
-    state.all.forEach((r) => { const el = cards.get(r.id); if (el.firstChild) el.innerHTML = cardHtml(r); });
+    state.all.forEach((r) => {
+      const el = cards.get(r.id);
+      if (el.firstChild) {
+        el.innerHTML = cardHtml(r);
+        bindCardMark(el);
+      }
+    });
     renderFilters();
     layout();
     announce();

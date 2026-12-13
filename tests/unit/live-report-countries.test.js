@@ -213,3 +213,42 @@ test('Firestore values round-trip', () => {
 	const v = { items: [{ host: 'a.com', confidence: 0.5, reports: 2, evidence: ['x'] }], ok: true };
 	assert.deepEqual(c.fromValue(c.toValue(v)), v);
 });
+
+test('Live Report cards keep an HTTPS site icon from the SERP preview (#5221)', () => {
+	const areas = Object.fromEntries(
+		['SEO', 'GEO', 'Analytics', 'Security', 'Accessibility', 'Performance'].map((a) => [
+			a,
+			{ score: 80, grade: 'B', fail: 0, risk: 0, pass: 1, person: '' },
+		])
+	);
+	const score = { overall: 80, grade: 'B', areas, totals: { fail: 0, risk: 0, pass: 6 }, severities: {} };
+	const report = {
+		host: 'www.gov.uk',
+		finalUrl: 'https://www.gov.uk/',
+		fetchedAt: '2026-10-19T00:00:00Z',
+		pages: [],
+		limits: { pagesRead: 1 },
+		observed: {},
+		insights: {
+			score,
+			previews: { google: { icon: 'https://www.gov.uk/assets/static/favicon-abc.ico' } },
+			findings: [],
+		},
+	};
+	const run = {
+		id: 'govuk',
+		report: 'govuk',
+		scope: 'Worldwide',
+		title: ['GOV.UK', 'solid'],
+		body: 'b',
+		action: 'a',
+		tags: [],
+		data: report,
+		meta: ['GOV.UK', 'government', 'national', 'London', 'GB'],
+	};
+	assert.equal(live.build(run, 'runs-test').card.icon, 'https://www.gov.uk/assets/static/favicon-abc.ico');
+	report.insights.previews.google.icon = 'javascript:alert(1)';
+	assert.equal(live.build(run, 'runs-test').card.icon, '');
+	report.insights.previews.google.icon = 'http://www.gov.uk/favicon.ico';
+	assert.equal(live.build(run, 'runs-test').card.icon, '');
+});
