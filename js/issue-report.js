@@ -99,10 +99,10 @@
 			style.textContent =
 				'.issue-report-overlay{position:fixed;inset:0;z-index:120;background:rgba(12,17,24,.72);display:flex;align-items:flex-start;justify-content:center;padding:24px 12px;overflow:auto}' +
 				'.issue-report-overlay[hidden]{display:none!important}' +
-				'.issue-report-modal{width:min(440px,100%);background:var(--bg,#fff);color:var(--ink,#0c1118);border:1px solid var(--line,#d5dbe3);border-radius:12px;padding:18px 18px 14px;box-shadow:0 18px 48px rgba(8,14,18,.35)}' +
+				'.issue-report-modal{width:min(440px,100%);background:var(--bg,#fff);color:var(--text,#0c1118);border:1px solid var(--line,#d5dbe3);border-radius:12px;padding:18px 18px 14px;box-shadow:0 18px 48px rgba(8,14,18,.35)}' +
 				'.issue-report-modal header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}' +
 				'.issue-report-modal h2{margin:0;font-size:1.15rem}' +
-				'.issue-report-close{border:0;background:transparent;font-size:1.1rem;cursor:pointer;line-height:1;padding:6px}' +
+				'.issue-report-close{border:0;background:transparent;color:inherit;font-size:1.1rem;cursor:pointer;line-height:1;padding:6px}' +
 				'.issue-report-lead{margin:0 0 12px;font-size:.92rem;opacity:.85}' +
 				'#issue-report-form label{display:block;margin:10px 0 4px;font-size:.85rem}' +
 				'#issue-report-form input,#issue-report-form select,#issue-report-form textarea{width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid var(--line,#c9d1db);border-radius:8px;background:var(--panel,#fff);color:inherit;font:inherit}' +
