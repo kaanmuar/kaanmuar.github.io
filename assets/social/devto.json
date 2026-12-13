@@ -6,10 +6,10 @@
     "channel": "devto",
     "profile": "dev.to/qalaburlreview",
     "id": "5252569",
-    "at": "2026-12-13T06:00:44.419Z",
+    "at": "2026-12-13T06:00:45.195Z",
     "result": "sent",
     "url": "https://dev.to/qalaburlreview/agmarketingcl-60-die-lucke-textkontrast-4n1l",
-    "checked": "2026-12-13T06:00:44.419Z"
+    "checked": "2026-12-13T06:06:10.096Z"
    }
   ],
   "auto-2026-11-20/58-u-azzawizahnaesthetik-at": [
@@ -27,10 +27,11 @@
    {
     "channel": "devto",
     "profile": "dev.to/qaurlreview",
-    "at": "2026-12-13T06:00:44.419Z",
-    "result": "failed",
-    "error": "dev.to POST /articles 429: {}",
-    "checked": "2026-12-13T06:00:44.419Z"
+    "id": "5252599",
+    "at": "2026-12-13T06:06:10.096Z",
+    "result": "sent",
+    "url": "https://dev.to/qaurlreview/bahamasaircom-46-a-lacuna-rotulos-de-formulario-48e5",
+    "checked": "2026-12-13T06:06:10.096Z"
    }
   ],
   "auto-2026-12-09/07-u-indianatravelperu-com": [
