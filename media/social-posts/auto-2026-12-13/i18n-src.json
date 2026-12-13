@@ -12,17 +12,17 @@
   "weakest": "Weakest area"
  },
  "clips": {
-  "u-login-gov": {
+  "u-london-dental-specialists-co-uk": {
    "lang": "fr",
    "strings": {
-    "title.0": "login.gov: 75.",
-    "title.1": "*The gap: canonicals.*",
-    "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 20 pages name another URL as canonical.",
-    "action": "Point each page's canonical at itself, unless it really is a copy of another page.",
-    "fixLines.0": "// CT-02: The canonical link on login.gov points…",
+    "title.0": "Scored 35 of 100.",
+    "title.1": "*The gap: page titles.*",
+    "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 1 page has no title.",
+    "action": "Give every page a unique title of about 60 characters: the page first, the site second.",
+    "fixLines.0": "// FN-02: london-dental-specialists.co.uk has a…",
     "fixLines.1": "await page.goto(BASE + \"/\");",
-    "fixLines.2": "expect(found).toBe(1);",
-    "caseId": "CT-02",
+    "fixLines.2": "await expect(page).toHaveTitle(/\\S/);",
+    "caseId": "FN-02",
     "counter": "Requested review",
     "actionLabel": "Lesson",
     "footRight": "Analyzed on 13 Dec 2026",
@@ -31,20 +31,44 @@
     "visual.areas.2.0": "Analytics",
     "visual.areas.3.0": "Security",
     "visual.areas.5.0": "Speed",
-    "visual.note": "login.gov · 20 pages analyzed · 13 Dec 2026",
+    "visual.note": "london-dental-specialists.co.uk · 20 pages analyzed · 13 Dec 2026",
     "cat.label": "Real run · requested",
-    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 20 pages name another URL as canonical.\n\nApply this: Point each page's canonical at itself, unless it really is a copy of another page.\n\nOne automated analysis of public pages on 13 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.\n\nRead the complete report: https://carlosandmunoz.com/qa-review.html?live=u-login-gov&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-login-gov\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#SEO #OpenSource #DevOps #QA #Canonical #WebDev #Coding #Programming #TechnicalSEO #Frontend #TestAutomation #QAlab"
+    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 1 page has no title.\n\nThe lesson for every team: Give every page a unique title of about 60 characters: the page first, the site second.\n\nOne automated analysis of public pages on 13 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.\n\nReport: https://carlosandmunoz.com/qa-review.html?live=u-london-dental-specialists-co-uk&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-london-dental-specialists-co-uk\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#SEO #DevOps #QA #Titles #SERP #TechTips #WebDevelopment #GoogleSearch #TestAutomation #SearchConsole #Testing #QAlab"
    }
   },
-  "u-liveonlineradio-net": {
+  "u-london-electricians-247-co-uk": {
    "lang": "it",
    "strings": {
-    "title.0": "liveonlineradio.net: 48.",
-    "title.1": "*The gap: form labels.*",
-    "body": "Every internal link that was opened answered, and model-training crawlers are blocked by choice. But 2 form controls have no label.",
-    "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
-    "fixLines.0": "// FM-01: Fields on liveonlineradio.net have…",
+    "title.0": "Scored 50 of 100.",
+    "title.1": "*The gap: schema fields.*",
+    "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 20 structured data items miss a property Google expects.",
+    "action": "Fill the required properties of each JSON-LD type, then test it in the Rich Results Test.",
+    "fixLines.0": "// CT-04: Structured data on…",
     "fixLines.1": "await page.goto(BASE + \"/\");",
+    "fixLines.2": "expect(found).toBeGreaterThanOrEqual(1);",
+    "caseId": "CT-04",
+    "counter": "Requested review",
+    "actionLabel": "Lesson",
+    "footRight": "Analyzed on 13 Dec 2026",
+    "visual.areas.0.0": "SEO",
+    "visual.areas.1.0": "GEO",
+    "visual.areas.2.0": "Analytics",
+    "visual.areas.3.0": "Security",
+    "visual.areas.5.0": "Speed",
+    "visual.note": "london-electricians-247.co.uk · 20 pages analyzed · 13 Dec 2026",
+    "cat.label": "Real run · requested",
+    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 20 structured data items miss a property Google expects.\n\nLesson: Fill the required properties of each JSON-LD type, then test it in the Rich Results Test.\n\nOne automated analysis of public pages on 13 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.\n\nOpen the full report: https://carlosandmunoz.com/qa-review.html?live=u-london-electricians-247-co-uk&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-london-electricians-247-co-uk\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#StructuredData #SEO #Automation #QA #GEO #WebDevelopment #Coding #SearchConsole #LLM #QualityAssurance #ContentMarketing #QAlab"
+   }
+  },
+  "u-londoncitydentists-com": {
+   "lang": "en",
+   "strings": {
+    "title.0": "londoncitydentists.com: 53.",
+    "title.1": "*The gap: form labels.*",
+    "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 70 form controls have no label.",
+    "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
+    "fixLines.0": "// FM-01: Fields on…",
+    "fixLines.1": "await page.goto(BASE + \"/contact-us\");",
     "fixLines.2": "expect(found).toBe(0);",
     "caseId": "FM-01",
     "counter": "Requested review",
@@ -55,45 +79,21 @@
     "visual.areas.2.0": "Analytics",
     "visual.areas.3.0": "Security",
     "visual.areas.5.0": "Speed",
-    "visual.note": "liveonlineradio.net · 20 pages analyzed · 13 Dec 2026",
+    "visual.note": "londoncitydentists.com · 20 pages analyzed · 13 Dec 2026",
     "cat.label": "Real run · requested",
-    "cap.youtube": "Every internal link that was opened answered, and model-training crawlers are blocked by choice. But 2 form controls have no label.\n\nWhat to change: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.\n\nOne automated analysis of public pages on 13 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.\n\nFull report: https://carlosandmunoz.com/qa-review.html?live=u-liveonlineradio-net&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-liveonlineradio-net\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#Accessibility #DevOps #QA #Forms #A11y #Programming #LearnOnYouTube #SoftwareTesting #QualityAssurance #WCAG #TestAutomation #QAlab"
+    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 70 form controls have no label.\n\nLesson: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.\n\nOne automated analysis of public pages on 13 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.\n\nOpen the full report: https://carlosandmunoz.com/qa-review.html?live=u-londoncitydentists-com&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-londoncitydentists-com\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#Accessibility #AI #DevOps #QA #Forms #A11y #WebDevelopment #Coding #UXDesign #SDET #SoftwareTesting #QAlab"
    }
   },
-  "u-livepriceofgold-com": {
-   "lang": "en",
-   "strings": {
-    "title.0": "livepriceofgold.com: 48.",
-    "title.1": "*The gap: the sitemap host.*",
-    "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 316 sitemap URLs point at another host or scheme.",
-    "action": "Serve sitemap.xml from the same host as the pages it lists, and name it in robots.txt.",
-    "fixLines.0": "// SEO-03: A sitemap for livepriceofgold.com is…",
-    "fixLines.1": "expect(await res.text()).toMatch(/^sitemap:/im);",
-    "caseId": "SEO-03",
-    "counter": "Requested review",
-    "actionLabel": "Lesson",
-    "footRight": "Analyzed on 13 Dec 2026",
-    "visual.areas.0.0": "SEO",
-    "visual.areas.1.0": "GEO",
-    "visual.areas.2.0": "Analytics",
-    "visual.areas.3.0": "Security",
-    "visual.areas.5.0": "Speed",
-    "visual.note": "livepriceofgold.com · 20 pages analyzed · 13 Dec 2026",
-    "cat.label": "Real run · requested",
-    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 316 sitemap URLs point at another host or scheme.\n\nThe lesson for every team: Serve sitemap.xml from the same host as the pages it lists, and name it in robots.txt.\n\nOne automated analysis of public pages on 13 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.\n\nThe full report: https://carlosandmunoz.com/qa-review.html?live=u-livepriceofgold-com&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-livepriceofgold-com\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#SEO #Automation #AI #QA #Sitemap #RobotsTxt #Programming #LearnOnYouTube #SEOTips #SoftwareTesting #DigitalMarketing #QAlab"
-   }
-  },
-  "u-lkelectricinc-com": {
+  "u-londoncityplumbers-co-uk": {
    "lang": "es",
    "strings": {
-    "title.0": "lkelectricinc.com: 62.",
-    "title.1": "*The gap: consent.*",
-    "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking tags load with no consent tool in the page.",
-    "action": "Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.",
-    "fixLines.0": "// PR-03: A consent notice on lkelectricinc.com…",
-    "fixLines.1": "await page.goto(BASE + \"/\");",
-    "fixLines.2": "expect(await page.evaluate((wait) => new Promise((resolve) => setTimeout(resolve, wait))",
-    "caseId": "PR-03",
+    "title.0": "Scored 85 of 100.",
+    "title.1": "*The gap: who runs the site.*",
+    "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But no Organization or Person entity describes who is behind the site.",
+    "action": "Add one Organization block with name, url, logo, and sameAs links. AI answers use it to name you.",
+    "fixLines.0": "// GEO-04: An Organization or Person entity names…",
+    "fixLines.1": "expect(await res.text()).toMatch(new RegExp(\"@type.{1,6}(?:\\\\w*Organization|Corporation|",
+    "caseId": "GEO-04",
     "counter": "Requested review",
     "actionLabel": "Lesson",
     "footRight": "Analyzed on 13 Dec 2026",
@@ -102,21 +102,22 @@
     "visual.areas.2.0": "Analytics",
     "visual.areas.3.0": "Security",
     "visual.areas.5.0": "Speed",
-    "visual.note": "lkelectricinc.com · 20 pages analyzed · 13 Dec 2026",
+    "visual.note": "londoncityplumbers.co.uk · 20 pages analyzed · 13 Dec 2026",
     "cat.label": "Real run · requested",
-    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking tags load with no consent tool in the page.\n\nWhat to change: Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.\n\nOne automated analysis of public pages on 13 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.\n\nThe full report: https://carlosandmunoz.com/qa-review.html?live=u-lkelectricinc-com&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-lkelectricinc-com\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#Analytics #DevOps #Automation #QA #Privacy #GA4 #Programming #LearnOnYouTube #MarTech #PrivacyByDesign #QAEngineer #QAlab"
+    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But no Organization or Person entity describes who is behind the site.\n\nTakeaway: Add one Organization block with name, url, logo, and sameAs links. AI answers use it to name you.\n\nOne automated analysis of public pages on 13 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.\n\nFull report: https://carlosandmunoz.com/qa-review.html?live=u-londoncityplumbers-co-uk&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-londoncityplumbers-co-uk\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#GEO #SoftwareTesting #DevOps #QA #StructuredData #AISearch #Coding #Programming #SEO #SDET #TechnicalSEO #QAlab"
    }
   },
-  "u-lmc84bd-com": {
+  "u-londonelectrics-ltd": {
    "lang": "pt",
    "strings": {
-    "title.0": "lmc84bd.com: 59.",
-    "title.1": "*The gap: AI crawler access.*",
-    "body": "Every internal link that was opened answered, and model-training crawlers are blocked by choice. But 1 AI answer or search crawler is blocked.",
-    "action": "Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training crawlers.",
-    "fixLines.0": "// GEO-01: AI answer and search crawlers may read…",
-    "fixLines.1": "expect(await res.text()).not.toMatch(new RegExp(\"^user-agent:\\\\s*(?:OAI-SearchBot|ChatGP",
-    "caseId": "GEO-01",
+    "title.0": "londonelectrics.ltd: 49.",
+    "title.1": "*The gap: schema fields.*",
+    "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 4 structured data items miss a property Google expects.",
+    "action": "Fill the required properties of each JSON-LD type, then test it in the Rich Results Test.",
+    "fixLines.0": "// CT-04: Structured data on londonelectrics.ltd…",
+    "fixLines.1": "await page.goto(BASE + \"/services/power-restoration/\");",
+    "fixLines.2": "expect(found).toBeGreaterThanOrEqual(1);",
+    "caseId": "CT-04",
     "counter": "Requested review",
     "actionLabel": "Lesson",
     "footRight": "Analyzed on 13 Dec 2026",
@@ -125,20 +126,43 @@
     "visual.areas.2.0": "Analytics",
     "visual.areas.3.0": "Security",
     "visual.areas.5.0": "Speed",
-    "visual.note": "lmc84bd.com · 2 pages analyzed · 13 Dec 2026",
+    "visual.note": "londonelectrics.ltd · 20 pages analyzed · 13 Dec 2026",
     "cat.label": "Real run · requested",
-    "cap.youtube": "Every internal link that was opened answered, and model-training crawlers are blocked by choice. But 1 AI answer or search crawler is blocked.\n\nThe lesson for every team: Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training crawlers.\n\nOne automated analysis of public pages on 13 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.\n\nThe full report: https://carlosandmunoz.com/qa-review.html?live=u-lmc84bd-com&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-lmc84bd-com\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#GEO #DevOps #SEO #QA #AISearch #RobotsTxt #WebDevelopment #Coding #ChatGPT #GoogleSearch #TestAutomation #QAlab"
+    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 4 structured data items miss a property Google expects.\n\nLesson: Fill the required properties of each JSON-LD type, then test it in the Rich Results Test.\n\nOne automated analysis of public pages on 13 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.\n\nReport: https://carlosandmunoz.com/qa-review.html?live=u-londonelectrics-ltd&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-londonelectrics-ltd\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#StructuredData #SoftwareTesting #DevOps #QA #SEO #GEO #Coding #Programming #DigitalMarketing #AIOverviews #QualityAssurance #QAlab"
    }
   },
-  "u-loginter-com-ar": {
+  "u-londonsmile-co-uk": {
    "lang": "de",
    "strings": {
-    "title.0": "loginter.com.ar: 47.",
+    "title.0": "londonsmile.co.uk: 48.",
+    "title.1": "*The gap: measurement.*",
+    "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking starts before the visitor chooses.",
+    "action": "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads. Block third-party embeds until the visitor agrees.",
+    "fixLines.0": "// AN-01: Analytics tags on…",
+    "fixLines.1": "// expect(…) — open the report for the full Playwright sample",
+    "caseId": "AN-01",
+    "counter": "Requested review",
+    "actionLabel": "Lesson",
+    "footRight": "Analyzed on 13 Dec 2026",
+    "visual.areas.0.0": "SEO",
+    "visual.areas.1.0": "GEO",
+    "visual.areas.2.0": "Analytics",
+    "visual.areas.3.0": "Security",
+    "visual.areas.5.0": "Speed",
+    "visual.note": "londonsmile.co.uk · 20 pages analyzed · 13 Dec 2026",
+    "cat.label": "Real run · requested",
+    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking starts before the visitor chooses.\n\nApply this: Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads. Block third-party embeds until the visitor agrees.\n\nOne automated analysis of public pages on 13 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.\n\nReport: https://carlosandmunoz.com/qa-review.html?live=u-londonsmile-co-uk&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-londonsmile-co-uk\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#Analytics #Programming #WebDev #QA #Coding #SoftwareTesting #WebDevelopment #GA4 #QualityAssurance #GoogleAnalytics #TestAutomation #QAlab"
+   }
+  },
+  "u-loom-com": {
+   "lang": "fr",
+   "strings": {
+    "title.0": "loom.com: 48.",
     "title.1": "*The gap: real-user speed.*",
-    "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But core Web Vitals fail for real visitors.",
+    "body": "Every page has a title, and AI answer and search crawlers may read the start page. But core Web Vitals fail for real visitors.",
     "action": "Start with the largest image on the first screen: size it, compress it, and preload it.",
-    "fixLines.0": "// VIS-01: Images on www.loginter.com.ar reserve…",
-    "fixLines.1": "await page.goto(BASE + \"/\");",
+    "fixLines.0": "// VIS-01: Images on www.loom.com reserve their…",
+    "fixLines.1": "await page.goto(BASE + \"/products/chrome-screen-recorder\");",
     "fixLines.2": "expect(found).toBe(0);",
     "caseId": "VIS-01",
     "counter": "Requested review",
@@ -149,41 +173,19 @@
     "visual.areas.2.0": "Analytics",
     "visual.areas.3.0": "Security",
     "visual.areas.5.0": "Speed",
-    "visual.note": "loginter.com.ar · 20 pages analyzed · 13 Dec 2026",
+    "visual.note": "loom.com · 20 pages analyzed · 13 Dec 2026",
     "cat.label": "Real run · requested",
-    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But core Web Vitals fail for real visitors.\n\nThe lesson for every team: Start with the largest image on the first screen: size it, compress it, and preload it.\n\nOne automated analysis of public pages on 13 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.\n\nReport: https://carlosandmunoz.com/qa-review.html?live=u-loginter-com-ar&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-loginter-com-ar\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#WebPerformance #Automation #Cloudflare #QA #CoreWebVitals #LCP #Coding #Programming #PageSpeed #TestAutomation #WebPerf #QAlab"
+    "cap.youtube": "Every page has a title, and AI answer and search crawlers may read the start page. But core Web Vitals fail for real visitors.\n\nCarry this forward: Start with the largest image on the first screen: size it, compress it, and preload it.\n\nOne automated analysis of public pages on 13 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.\n\nRead the complete report: https://carlosandmunoz.com/qa-review.html?live=u-loom-com&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-loom-com\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#WebPerformance #Cloudflare #DevOps #QA #CoreWebVitals #LCP #WebDevelopment #Coding #QualityAssurance #PageSpeed #TestAutomation #QAlab"
    }
   },
-  "u-logistica-central-com-ar": {
-   "lang": "fr",
-   "strings": {
-    "title.0": "Scored 46 of 100.",
-    "title.1": "*The gap: ARIA roles.*",
-    "body": "Every page has a title, and AI answer and search crawlers may read the start page. But certain ARIA roles must contain particular children.",
-    "action": "Use native HTML elements first. When you use ARIA roles, nest them the way the role requires.",
-    "fixLines.0": "// Gap: Certain ARIA roles must contain particular…",
-    "fixLines.1": "Use native HTML elements first. When you use ARIA roles, nest them the w",
-    "counter": "Requested review",
-    "actionLabel": "Lesson",
-    "footRight": "Analyzed on 13 Dec 2026",
-    "visual.areas.0.0": "SEO",
-    "visual.areas.1.0": "GEO",
-    "visual.areas.2.0": "Analytics",
-    "visual.areas.3.0": "Security",
-    "visual.areas.5.0": "Speed",
-    "visual.note": "logistica-central.com.ar · 8 pages analyzed · 13 Dec 2026",
-    "cat.label": "Real run · requested",
-    "cap.youtube": "Every page has a title, and AI answer and search crawlers may read the start page. But certain ARIA roles must contain particular children.\n\nTakeaway: Use native HTML elements first. When you use ARIA roles, nest them the way the role requires.\n\nOne automated analysis of public pages on 13 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.\n\nThe full report: https://carlosandmunoz.com/qa-review.html?live=u-logistica-central-com-ar&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-logistica-central-com-ar\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#Accessibility #Automation #QA #ARIA #A11y #Coding #Programming #InclusiveDesign #Testing #DigitalAccessibility #QAEngineer #QAlab"
-   }
-  },
-  "u-logisticanorte-com-ar": {
+  "u-loscreativos-co": {
    "lang": "it",
    "strings": {
-    "title.0": "logisticanorte.com.ar: 68.",
+    "title.0": "loscreativos.co: 58.",
     "title.1": "*The gap: consent.*",
     "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking tags load with no consent tool in the page.",
     "action": "Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.",
-    "fixLines.0": "// PR-03: A consent notice on…",
+    "fixLines.0": "// PR-03: A consent notice on loscreativos.co…",
     "fixLines.1": "await page.goto(BASE + \"/\");",
     "fixLines.2": "expect(await page.evaluate((wait) => new Promise((resolve) => setTimeout(resolve, wait))",
     "caseId": "PR-03",
@@ -195,23 +197,21 @@
     "visual.areas.2.0": "Analytics",
     "visual.areas.3.0": "Security",
     "visual.areas.5.0": "Speed",
-    "visual.note": "logisticanorte.com.ar · 5 pages analyzed · 13 Dec 2026",
+    "visual.note": "loscreativos.co · 20 pages analyzed · 13 Dec 2026",
     "cat.label": "Real run · requested",
-    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking tags load with no consent tool in the page.\n\nCarry this forward: Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.\n\nOne automated analysis of public pages on 13 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.\n\nFull report: https://carlosandmunoz.com/qa-review.html?live=u-logisticanorte-com-ar&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-logisticanorte-com-ar\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#Analytics #Automation #Privacy #QA #GA4 #TechTips #WebDevelopment #DataAnalytics #CookieConsent #Testing #MarTech #QAlab"
+    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking tags load with no consent tool in the page.\n\nCarry this forward: Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.\n\nOne automated analysis of public pages on 13 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.\n\nThe full report: https://carlosandmunoz.com/qa-review.html?live=u-loscreativos-co&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-loscreativos-co\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#Analytics #SoftwareTesting #DevOps #QA #Privacy #GA4 #LearnOnYouTube #TechTips #DigitalAnalytics #DataProtection #SDET #QAlab"
    }
   },
-  "u-looksharpstore-co-nz": {
+  "u-lovechuka-com": {
    "lang": "en",
    "strings": {
-    "title.0": "looksharpstore.co.nz: 50.",
-    "title.1": "*The gap: real-user speed.*",
-    "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But core Web Vitals fail for real visitors.",
-    "action": "Start with the largest image on the first screen: size it, compress it, and preload it.",
-    "fixLines.0": "// PF-01: www.looksharpstore.co.nz arrives…",
-    "fixLines.1": "expect(res.status()).toBeLessThan(400);",
-    "fixLines.2": "expect(Date.now() - started).toBeLessThan(800);",
-    "fixLines.3": "expect(body.length).toBeLessThan(1500000);",
-    "caseId": "PF-01",
+    "title.0": "lovechuka.com: 42.",
+    "title.1": "*The gap: alt text.*",
+    "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 100 images have no alt attribute.",
+    "action": "Describe what each image shows in its alt attribute, and use alt=\"\" on purely decorative ones.",
+    "fixLines.0": "// A11Y-01: Images on lovechuka.com expose a text…",
+    "fixLines.1": "await page.goto(BASE + \"/productos/tapado-mar-pano-4466ih-neumj/\");",
+    "fixLines.2": "expect(found).toBe(0);",
     "counter": "Requested review",
     "actionLabel": "Lesson",
     "footRight": "Analyzed on 13 Dec 2026",
@@ -220,21 +220,21 @@
     "visual.areas.2.0": "Analytics",
     "visual.areas.3.0": "Security",
     "visual.areas.5.0": "Speed",
-    "visual.note": "looksharpstore.co.nz · 20 pages analyzed · 13 Dec 2026",
+    "visual.note": "lovechuka.com · 20 pages analyzed · 13 Dec 2026",
     "cat.label": "Real run · requested",
-    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But core Web Vitals fail for real visitors.\n\nApply this: Start with the largest image on the first screen: size it, compress it, and preload it.\n\nOne automated analysis of public pages on 13 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.\n\nReport: https://carlosandmunoz.com/qa-review.html?live=u-looksharpstore-co-nz&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-looksharpstore-co-nz\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#WebPerformance #Automation #Cloudflare #QA #CoreWebVitals #LCP #WebDevelopment #Coding #SoftwareTesting #QualityAssurance #PageSpeed #QAlab"
+    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 100 images have no alt attribute.\n\nThe lesson for every team: Describe what each image shows in its alt attribute, and use alt=\"\" on purely decorative ones.\n\nOne automated analysis of public pages on 13 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.\n\nReport: https://carlosandmunoz.com/qa-review.html?live=u-lovechuka-com&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-lovechuka-com\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#Accessibility #Programming #WebDev #QA #A11y #LearnOnYouTube #TechTips #WebDevelopment #SoftwareTesting #QualityAssurance #WCAG #QAlab"
    }
   },
-  "u-logisticasa-cl": {
+  "u-lpfastelectrical-com": {
    "lang": "es",
    "strings": {
-    "title.0": "logisticasa.cl: 60.",
-    "title.1": "*The gap: AI crawler access.*",
-    "body": "Every internal link that was opened answered, and model-training crawlers are blocked by choice. But 1 AI answer or search crawler is blocked.",
-    "action": "Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training crawlers.",
-    "fixLines.0": "// GEO-01: AI answer and search crawlers may read…",
-    "fixLines.1": "expect(await res.text()).not.toMatch(new RegExp(\"^user-agent:\\\\s*(?:OAI-SearchBot|ChatGP",
-    "caseId": "GEO-01",
+    "title.0": "lpfastelectrical.com: 60.",
+    "title.1": "*The gap: measurement.*",
+    "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking starts on load and no banner asks first.",
+    "action": "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads. Block third-party embeds until the visitor agrees.",
+    "fixLines.0": "// AN-01",
+    "fixLines.1": "Hold every tag until consent, or set Google Consent Mode v2 defaults to ",
+    "caseId": "AN-01",
     "counter": "Requested review",
     "actionLabel": "Lesson",
     "footRight": "Analyzed on 13 Dec 2026",
@@ -243,21 +243,22 @@
     "visual.areas.2.0": "Analytics",
     "visual.areas.3.0": "Security",
     "visual.areas.5.0": "Speed",
-    "visual.note": "logisticasa.cl · 4 pages analyzed · 13 Dec 2026",
+    "visual.note": "lpfastelectrical.com · 20 pages analyzed · 13 Dec 2026",
     "cat.label": "Real run · requested",
-    "cap.youtube": "Every internal link that was opened answered, and model-training crawlers are blocked by choice. But 1 AI answer or search crawler is blocked.\n\nLesson: Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training crawlers.\n\nOne automated analysis of public pages on 13 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.\n\nReport: https://carlosandmunoz.com/qa-review.html?live=u-logisticasa-cl&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-logisticasa-cl\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#GEO #SEO #Automation #QA #AISearch #RobotsTxt #Coding #Programming #QualityAssurance #TechnicalSEO #TestAutomation #QAlab"
+    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking starts on load and no banner asks first.\n\nApply this: Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads. Block third-party embeds until the visitor agrees.\n\nOne automated analysis of public pages on 13 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.\n\nOpen the full report: https://carlosandmunoz.com/qa-review.html?live=u-lpfastelectrical-com&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-lpfastelectrical-com\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#Analytics #Programming #WebDev #QA #Coding #MarTech #QAEngineer #DigitalAnalytics #SDET #WebDesign #SoftwareTesting #QAlab"
    }
   },
-  "u-logisticavw-com-ar": {
+  "u-lta-org-uk": {
    "lang": "pt",
    "strings": {
-    "title.0": "logisticavw.com.ar: 33.",
-    "title.1": "*The gap: broken links.*",
-    "body": "Every page has a title, and AI answer and search crawlers may read the start page. But 1 internal link leads to an error.",
-    "action": "Check your own links after each release, and fix or redirect every one that answers 404.",
-    "fixLines.0": "// FN-06: Every page analyzed on…",
-    "fixLines.1": "// expect(…) — open the report for the full Playwright sample",
-    "caseId": "FN-06",
+    "title.0": "lta.org.uk: 44.",
+    "title.1": "*The gap: form labels.*",
+    "body": "Every page has a title, and AI answer and search crawlers may read the start page. But 30 form controls have no label.",
+    "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
+    "fixLines.0": "// FM-01: Fields on…",
+    "fixLines.1": "await page.goto(BASE + \"/play/book-a-tennis-court/\");",
+    "fixLines.2": "expect(found).toBe(0);",
+    "caseId": "FM-01",
     "counter": "Requested review",
     "actionLabel": "Lesson",
     "footRight": "Analyzed on 13 Dec 2026",
@@ -266,23 +267,22 @@
     "visual.areas.2.0": "Analytics",
     "visual.areas.3.0": "Security",
     "visual.areas.5.0": "Speed",
-    "visual.note": "logisticavw.com.ar · 7 pages analyzed · 13 Dec 2026",
+    "visual.note": "lta.org.uk · 20 pages analyzed · 13 Dec 2026",
     "cat.label": "Real run · requested",
-    "cap.youtube": "Every page has a title, and AI answer and search crawlers may read the start page. But 1 internal link leads to an error.\n\nThe lesson for every team: Check your own links after each release, and fix or redirect every one that answers 404.\n\nOne automated analysis of public pages on 13 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.\n\nFull report: https://carlosandmunoz.com/qa-review.html?live=u-logisticavw-com-ar&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-logisticavw-com-ar\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#SEO #Automation #AI #QA #BrokenLinks #Coding #Programming #ContentMarketing #SoftwareTesting #QualityAssurance #TechnicalSEO #QAlab"
+    "cap.youtube": "Every page has a title, and AI answer and search crawlers may read the start page. But 30 form controls have no label.\n\nCarry this forward: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.\n\nOne automated analysis of public pages on 13 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.\n\nReport: https://carlosandmunoz.com/qa-review.html?live=u-lta-org-uk&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-lta-org-uk\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#Accessibility #Automation #SoftwareTesting #QA #Forms #A11y #Programming #LearnOnYouTube #UXDesign #SDET #QualityAssurance #QAlab"
    }
   },
-  "u-logisticchile-cl": {
+  "u-lubera-com": {
    "lang": "de",
    "strings": {
-    "title.0": "logisticchile.cl: 42.",
-    "title.1": "*The gap: speed.*",
-    "body": "Every page has a title, and AI answer and search crawlers may read the start page. But the start page took 1803 ms to arrive.",
-    "action": "Cache the HTML at the edge, or speed up the server render.",
-    "fixLines.0": "// PF-01: logisticchile.cl arrives inside an 800…",
-    "fixLines.1": "expect(res.status()).toBeLessThan(400);",
-    "fixLines.2": "expect(Date.now() - started).toBeLessThan(800);",
-    "fixLines.3": "expect(body.length).toBeLessThan(1500000);",
-    "caseId": "PF-01",
+    "title.0": "lubera.com: 65.",
+    "title.1": "*The gap: form labels.*",
+    "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 186 form controls have no label.",
+    "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
+    "fixLines.0": "// FM-01: Fields on…",
+    "fixLines.1": "await page.goto(BASE + \"/de/shop/pflanze-des-jahres-2026-cassissima-schwarze-johannisbee",
+    "fixLines.2": "expect(found).toBe(0);",
+    "caseId": "FM-01",
     "counter": "Requested review",
     "actionLabel": "Lesson",
     "footRight": "Analyzed on 13 Dec 2026",
@@ -291,9 +291,9 @@
     "visual.areas.2.0": "Analytics",
     "visual.areas.3.0": "Security",
     "visual.areas.5.0": "Speed",
-    "visual.note": "logisticchile.cl · 4 pages analyzed · 13 Dec 2026",
+    "visual.note": "lubera.com · 20 pages analyzed · 13 Dec 2026",
     "cat.label": "Real run · requested",
-    "cap.youtube": "Every page has a title, and AI answer and search crawlers may read the start page. But the start page took 1803 ms to arrive.\n\nCarry this forward: Cache the HTML at the edge, or speed up the server render.\n\nOne automated analysis of public pages on 13 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.\n\nFull report: https://carlosandmunoz.com/qa-review.html?live=u-logisticchile-cl&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-logisticchile-cl\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#WebPerformance #DevOps #Programming #QA #WebDev #LearnOnYouTube #WebPerf #Testing #JavaScript #Lighthouse #QAEngineer #QAlab"
+    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 186 form controls have no label.\n\nCarry this forward: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.\n\nOne automated analysis of public pages on 13 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.\n\nThe full report: https://carlosandmunoz.com/qa-review.html?live=u-lubera-com&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-lubera-com\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#Accessibility #Automation #SoftwareTesting #QA #Forms #A11y #LearnOnYouTube #TechTips #UXDesign #SDET #QualityAssurance #QAlab"
    }
   }
  }
