@@ -54,7 +54,7 @@ const AUTOMATED =
 		navigator.userAgent
 	);
 
-// Cloudflare's always-pass test key on local hosts; the live widget only accepts carlosandmunoz.com.
+// Cloudflare's always-pass test key on local hosts; the live widget accepts qalabreview.com and carlosandmunoz.com (#5215).
 const TURNSTILE_SITEKEY = /^(localhost|127\.0\.0\.1)$/.test(location.hostname)
 	? '1x00000000000000000000AA'
 	: '0x4AAAAAAFoMHSvmRtt1Z3Lz';
