@@ -65,6 +65,7 @@ function unpaid(extra) {
 
 test('campaign is on by default through the Dec 2026 window', () => {
 	assert.equal(claim.active({ BLOW_PUSH_FREE_FIRST: '' }, NOW), true);
+	assert.equal(claim.active({}, NOW), true);
 	assert.equal(claim.active({ BLOW_PUSH_FREE_FIRST: 'off' }, NOW), false);
 	assert.equal(claim.active({ BLOW_PUSH_FREE_FIRST: 'on' }, NOW), true);
 	assert.equal(claim.active({ BLOW_PUSH_FREE_FIRST_UNTIL: '2026-01-01T00:00:00.000Z' }, NOW), false);
@@ -78,18 +79,19 @@ test('soft preview and already-paid rows are ineligible', () => {
 	assert.equal(claim.eligible(unpaid()), true);
 });
 
-test('first signed-in owner claim unlocks the report once', async () => {
+test('first claim marks once without permanently unlocking the stored report (#5231)', async () => {
 	const row = unpaid();
 	const db = fakeDb({ url_reviews: { [RID]: row } });
 	const first = await claim.claim(db, { email: 'Ana@Example.com', reportId: RID, row, now: NOW });
 	assert.equal(first.ok, true);
 	assert.equal(first.again, false);
-	assert.equal(db.docs.get('url_reviews/' + RID).paid, true);
-	assert.equal(db.docs.get('url_reviews/' + RID).free, true);
-	assert.equal(db.docs.get('url_reviews/' + RID).priceUsd, 0);
-	assert.equal(db.docs.get('url_reviews/' + RID).campaignId, claim.CAMPAIGN);
+	assert.equal(first.grant, 'once');
+	const stored = db.docs.get('url_reviews/' + RID);
+	assert.equal(stored.paid, false);
+	assert.equal(stored.free, false);
 	const marker = db.docs.get(claim.COL + '/' + claim.claimId(claim.CAMPAIGN, 'ana@example.com'));
 	assert.equal(marker.reportId, RID);
+	assert.equal(marker.grant, 'once');
 
 	const again = await claim.claim(db, { email: 'ana@example.com', reportId: RID, row: unpaid(), now: NOW });
 	assert.equal(again.ok, true);
@@ -111,8 +113,15 @@ test('wrong owner and missing email do not claim', async () => {
 	assert.equal((await claim.claim(db, { email: 'bob@example.com', reportId: RID, row, now: NOW })).why, 'owner');
 	assert.equal((await claim.claim(db, { email: '', reportId: RID, row, now: NOW })).why, 'email');
 	assert.equal(
-		(await claim.claim(db, { email: 'ana@example.com', reportId: RID, row, now: NOW, env: { BLOW_PUSH_FREE_FIRST: 'off' } }))
-			.why,
+		(
+			await claim.claim(db, {
+				email: 'ana@example.com',
+				reportId: RID,
+				row,
+				now: NOW,
+				env: { BLOW_PUSH_FREE_FIRST: 'off' },
+			})
+		).why,
 		'off'
 	);
 });

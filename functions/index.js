@@ -10137,26 +10137,8 @@ exports.reviewUrl = functions
 				return;
 			}
 			const campaignOn = campaignClaim.active(process.env);
-			// Blow-push free first (#4864): signed-in owner claims one unpaid completed report before 402.
-			let claimedFree = false;
-			if (!access.ok && !access.locked && access.email && req.method === 'POST') {
-				try {
-					const claimed = await campaignClaim.claim(getFirestore(), {
-						email: access.email,
-						reportId: id,
-						row: Object.assign({ id }, data),
-					});
-					if (claimed && claimed.ok) {
-						Object.assign(data, claimed.patch || { paid: true, free: true, priceUsd: 0 });
-						data.paid = true;
-						data.free = true;
-						free = true;
-						claimedFree = true;
-					}
-				} catch (error) {
-					console.error('Campaign free claim failed for ' + id + ':', error);
-				}
-			}
+			// #5231: campaign first-view grant is only on the run's done stream — never permanently unlock
+			// on /review/open, so Your Reviews reopen stays frosted for unpaid reports.
 			if (access.locked) {
 				if (access.status === 403) {
 					try {
@@ -10167,9 +10149,7 @@ exports.reviewUrl = functions
 				}
 				const lockedBrand = await brandingForEmail(data.email);
 				res.status(access.status).json({
-					error: campaignOn
-						? 'Sign in or create an account to open your free report — view, download, export and share.'
-						: access.error,
+					error: access.error,
 					signIn: true,
 					locked: true,
 					campaignFree: campaignOn,
@@ -10184,7 +10164,7 @@ exports.reviewUrl = functions
 				});
 				return;
 			}
-			if (!access.ok && !claimedFree) {
+			if (!access.ok) {
 				let priced = { usd: urlReview.PRICE_PER_FRAMEWORK, frameworks: [] };
 				try {
 					priced = urlReview.priceForReport(
@@ -10291,7 +10271,6 @@ exports.reviewUrl = functions
 						frameworks: data.frameworks || [],
 						paid: true,
 						free,
-						campaignClaimed: claimedFree || undefined,
 						addons: data.addons || [],
 						addonLayers: data.addonLayers || [],
 						deep: data.deep || null,
@@ -11024,18 +11003,33 @@ async function runReviewWith(req, res, placeOf, stagingAuth) {
     await mailReviewedSites(ip, record);
     if (record.report && record.report.compare) await mailComparison(compareMail.runNotice(record));
     writeLine({ type: "log", text: "Report saved. Emailing a copy to " + intake.value.email + "." });
-    // The page only blurs an unpaid report, so the stream carries the frosted copy; the asker keeps their own comparison.
-    const shown =
-      record.paid === true
-        ? urlReview.attachLocalFixPack(report, intake.value.lang)
-        : Object.assign(urlReview.previewReport(report), report.compare ? { compare: report.compare } : {});
+    // Unpaid reports stream a frosted copy (#2082). Campaign first-view (#4864 / #5231): one free full
+    // unlock on this done line only — the stored row stays unpaid so Your Reviews reopen stays frosted.
+    let campaignOnce = false;
+    if (record.paid !== true && campaignClaim.active(process.env)) {
+      try {
+        const claimed = await campaignClaim.claim(getFirestore(), {
+          email: intake.value.email,
+          reportId: report.id,
+          row: Object.assign({ id: report.id }, record),
+        });
+        if (claimed && claimed.ok) campaignOnce = true;
+      } catch (error) {
+        console.error("Campaign free claim failed for " + report.id + ":", error);
+      }
+    }
+    const openFull = record.paid === true || campaignOnce;
+    const shown = openFull
+      ? urlReview.attachLocalFixPack(report, intake.value.lang)
+      : Object.assign(urlReview.previewReport(report), report.compare ? { compare: report.compare } : {});
     const liveBrand = await brandingForEmail(intake.value.email);
     writeLine({
       type: "done",
       report: shown,
       frameworks: record.frameworks,
-      paid: record.paid === true,
+      paid: openFull,
       free: record.free === true,
+      campaignOnce: campaignOnce || undefined,
       priceUsd: record.priceUsd,
       branding: liveBrand ? { companyName: liveBrand.companyName, logoDataUrl: liveBrand.logoDataUrl || "" } : null
     });

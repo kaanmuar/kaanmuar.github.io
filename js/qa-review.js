@@ -435,7 +435,9 @@
 	function fwSummaryText(names) {
 		const list = names || selectedFrameworks();
 		if (!list.length)
-			return window.QAReviewReportCopy ? QAReviewReportCopy.word('fieldError', 'frameworksNeeded') : 'Choose frameworks';
+			return window.QAReviewReportCopy
+				? QAReviewReportCopy.word('fieldError', 'frameworksNeeded')
+				: 'Choose frameworks';
 		return list.slice(0, 3).join(', ') + (list.length > 3 ? ' +' + (list.length - 3) : '');
 	}
 
@@ -1896,7 +1898,8 @@
 			box = document.createElement('section');
 			box.className = 'staging-parity';
 			box.setAttribute('role', 'note');
-			box.style.cssText = 'margin:0 0 14px;padding:10px 12px;border:1px solid #5c5c5c;border-radius:8px;font-size:.92rem';
+			box.style.cssText =
+				'margin:0 0 14px;padding:10px 12px;border:1px solid #5c5c5c;border-radius:8px;font-size:.92rem';
 			const mark = modal.querySelector('.staging-mark');
 			modal.insertBefore(box, mark ? mark.nextSibling : modal.querySelector('.report-toolbar'));
 		}
@@ -1906,16 +1909,7 @@
 			rows.length === 0
 				? '<p class="muted">' + esc(rc.t('stagingParityNone')) + '</p>'
 				: '<ul>' +
-					rows
-						.map(
-							(item) =>
-								'<li><strong>' +
-								esc(item.kind) +
-								'</strong> ' +
-								esc(item.detail) +
-								'</li>'
-						)
-						.join('') +
+					rows.map((item) => '<li><strong>' + esc(item.kind) + '</strong> ' + esc(item.detail) + '</li>').join('') +
 					'</ul>';
 		box.innerHTML = '<h3 style="margin:0 0 6px;font-size:.95rem">' + esc(title) + '</h3>' + list;
 	}
@@ -9103,10 +9097,14 @@
 			loadStanding();
 			const stopped = payload.report.status === 'stopped';
 			if (window.ReviewProgress) ReviewProgress.finish(stopped ? 'stopped' : 'ready');
+			if (payload.campaignOnce && window.SiteAnalytics)
+				SiteAnalytics.trackEvent('blow_push_free_claim', 'URL Review', payload.report.id || 'claim');
 			setStatus(
 				stopped
 					? 'Stopped. The report uses the pages analyzed before the stop.'
-					: 'Report ready. Cases are proposed, not run.',
+					: payload.campaignOnce
+						? 'Your free report is open — view now; print, export or share once. Reopening later stays frosted until paid.'
+						: 'Report ready. Cases are proposed, not run.',
 				false
 			);
 			dash.scrollTop = 0;
@@ -9460,10 +9458,14 @@
 			loadStanding();
 			const stopped = payload.report.status === 'stopped';
 			if (window.ReviewProgress) ReviewProgress.finish(stopped ? 'stopped' : 'ready');
+			if (payload.campaignOnce && window.SiteAnalytics)
+				SiteAnalytics.trackEvent('blow_push_free_claim', 'URL Review', payload.report.id || 'claim');
 			setStatus(
 				stopped
 					? 'Stopped. The report uses the pages analyzed before the stop.'
-					: 'Full audit ready. Cases are proposed, not run.',
+					: payload.campaignOnce
+						? 'Your free report is open — view now; print, export or share once. Reopening later stays frosted until paid.'
+						: 'Full audit ready. Cases are proposed, not run.',
 				false
 			);
 			dash.scrollTop = 0;
@@ -9518,36 +9520,8 @@
 		);
 	}
 
-	// Blow-push free first (#4864): after sign-in, re-open claims one unpaid completed report.
-	async function claimFreeIfReady(payload) {
-		const report = payload && payload.report;
-		if (!report || !report.id || payload.paid || payload.shared || payload.softPreview || report.softPreview)
-			return false;
-		if (!(window.ReviewAuth && ReviewAuth.signedIn && ReviewAuth.signedIn())) return false;
-		try {
-			const coupon = window.ReviewDeal ? ReviewDeal.code() : '';
-			const res = await fetch(endpoint() + '/review/open', {
-				method: 'POST',
-				credentials: 'include',
-				headers: { 'content-type': 'application/json' },
-				body: JSON.stringify(Object.assign(window.ReviewAuth ? ReviewAuth.proof() : {}, { id: report.id, coupon })),
-			});
-			const body = await res.json();
-			if (res.ok && body.report && body.paid) {
-				if (body.campaignClaimed) {
-					if (window.SiteAnalytics)
-						SiteAnalytics.trackEvent('blow_push_free_claim', 'URL Review', report.id || 'claim');
-				}
-				render(body);
-				setStatus(
-					body.campaignClaimed ? 'Your free report is open — view, download, export and share.' : 'Report ready.',
-					false
-				);
-				return true;
-			}
-		} catch (error) {
-			/* keep the frosted report */
-		}
+	// #5231: first-view grant is only on the run's done stream. Re-open from Your Reviews stays frosted.
+	async function claimFreeIfReady() {
 		return false;
 	}
 
@@ -9632,9 +9606,7 @@
 		}
 		const isLocal = reportTreatedAsLocal(report);
 		const packOpen = isLocal && localFixPackOpen(report.id);
-		const fullLine =
-			rc.t('offerFullLine') +
-			(isLocal && !packOpen ? ' ' + rc.t('offerLocalFixPackIncluded') : '');
+		const fullLine = rc.t('offerFullLine') + (isLocal && !packOpen ? ' ' + rc.t('offerLocalFixPackIncluded') : '');
 		let html =
 			'<div class="offer-row"><a class="offer offer-full" data-offer="fixlist" href="' +
 			esc(payPage() + '?purpose=fixlist&reportId=' + encodeURIComponent(report.id)) +
@@ -9716,6 +9688,29 @@
 			getCurrent: () => current,
 			openReportPay,
 			fileUses,
+			blurredSpend: (kind, action) => {
+				if (!current) return;
+				if (kind === 'print' || kind === 'print-key') {
+					setStatus(
+						'That free print was used. This print sheet is the frosted preview — unlock to print the full report.',
+						false
+					);
+					document.body.classList.add('capture-hold');
+					action();
+					return;
+				}
+				const wasPaid = !!current.paid;
+				current.paid = false;
+				try {
+					setStatus(
+						'That free export or share was used. This copy is the frosted preview — unlock for the full file.',
+						false
+					);
+					action();
+				} finally {
+					current.paid = wasPaid;
+				}
+			},
 		});
 	}
 	if (window.QAReviewStickyUnlock) {
