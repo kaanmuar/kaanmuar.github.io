@@ -26,6 +26,11 @@ const CHANGES = [
 				d: 'Saving a paid report as PDF keeps clear margins, hides on-screen chrome, and prints dark sections as light paper so scores, findings and the fix kit stay readable.',
 			},
 			{
+				face: 'compare',
+				t: 'Comparison prices and math',
+				d: 'The page that puts URL Review next to other checkers now labels each vendor’s price with a dollar sign, refreshes rival list prices, and shows a bar chart of a yearly entry-tool stack versus buying all six of our fix packages once.',
+			},
+			{
 				face: 'pages',
 				t: 'What a review is, topic by topic',
 				d: 'The facts card opens into short dropdowns for each topic, with Expand all and Collapse all, so you can skim the titles and open only what you need.',
