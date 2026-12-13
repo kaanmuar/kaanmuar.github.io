@@ -26,6 +26,16 @@ const CHANGES = [
 				d: 'Each Live Reports card shows the site’s own favicon or logo; letter initials appear only when the image is missing.',
 			},
 			{
+				face: 'compare',
+				t: 'Comparison prices and math',
+				d: 'The page that puts URL Review next to other checkers now labels each vendor’s price with a dollar sign, refreshes rival list prices, and shows a bar chart of a yearly entry-tool stack versus buying all six of our fix packages once.',
+			},
+		],
+	},
+	{
+		date: '2026-12-12',
+		items: [
+			{
 				face: 'pages',
 				t: 'What a review is, topic by topic',
 				d: 'The facts card opens into short dropdowns for each topic, with Expand all and Collapse all, so you can skim the titles and open only what you need.',
