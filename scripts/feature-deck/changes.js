@@ -26,6 +26,11 @@ const CHANGES = [
 				d: 'On a campaign run the finished report opens in full once, with one free print, export or share. Opening it again from Your Reviews stays frosted until that report is paid. Free and test accounts keep full access.',
 			},
 			{
+				face: 'geo',
+				t: 'Maps & local named on the product',
+				d: 'URL Review now names Maps & local on the landing page, facts, and llms.txt: Google Business Profile parity with the site, Nearby rivals, and a Local fix pack from site facts—not a monthly local-SEO suite. Still six area scores.',
+			},
+			{
 				face: 'cases',
 				t: 'All twenty-one case layers on the ribbon',
 				d: 'The scrolling strip on the review page now names every layer a review can propose, including media, analytics, commerce, forms, visual, platform and API.',
