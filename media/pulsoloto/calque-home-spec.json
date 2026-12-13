@@ -1,0 +1,722 @@
+{
+  "calque": "1",
+  "source": {
+    "file": "/Users/Apple/Documents/GitHub/kaanmuar.github.io/.worktrees/fix-5254-lottery-product-pack/media/pulsoloto/ref-phone-home-screen.png",
+    "width": 338,
+    "height": 654,
+    "trimmed": {
+      "x": 49,
+      "y": 0
+    },
+    "tookMs": 1733
+  },
+  "tokens": {
+    "colour": {
+      "background": "#d1d3d5",
+      "surface": "#f8f9f7",
+      "text": "#151514",
+      "muted": "#252524",
+      "accent": "#0a7073",
+      "onAccent": "#ffffff",
+      "border": "#babcbe",
+      "dark": false
+    },
+    "type": {
+      "body": 12,
+      "family": "ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+      "scale": [
+        {
+          "role": "heading",
+          "size": 30,
+          "weight": 500,
+          "lineHeight": 1.1
+        },
+        {
+          "role": "subheading",
+          "size": 17,
+          "weight": 400,
+          "lineHeight": 1.25
+        },
+        {
+          "role": "body",
+          "size": 13,
+          "weight": 400,
+          "lineHeight": 1.5
+        },
+        {
+          "role": "label",
+          "size": 11,
+          "weight": 400,
+          "lineHeight": 1.5
+        },
+        {
+          "role": "caption",
+          "size": 9,
+          "weight": 700,
+          "lineHeight": 1.5
+        }
+      ]
+    },
+    "space": {
+      "unit": 6,
+      "container": 321,
+      "gutter": 6
+    },
+    "radius": {
+      "small": 33,
+      "medium": 34,
+      "large": 34,
+      "square": false
+    }
+  },
+  "sections": [
+    {
+      "id": "hero-1",
+      "kind": "hero",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 338,
+        "h": 556
+      },
+      "background": "#d9dcdf",
+      "gradient": null,
+      "backdrop": null,
+      "padding": {
+        "top": 1,
+        "bottom": 19
+      },
+      "align": "centre",
+      "gap": 0,
+      "layout": "stack",
+      "columns": [
+        {
+          "box": {
+            "x": 21,
+            "y": 418,
+            "w": 303,
+            "h": 222,
+            "fill": {
+              "r": 251,
+              "g": 250,
+              "b": 246
+            },
+            "radius": 34,
+            "border": null
+          },
+          "fraction": 1,
+          "align": "right",
+          "gap": -2,
+          "surface": {
+            "fill": "#fbfaf6",
+            "radius": 34,
+            "border": null,
+            "padding": 0
+          },
+          "blocks": [
+            {
+              "type": "icon",
+              "box": {
+                "x": 305,
+                "y": 1,
+                "w": 22,
+                "h": 36,
+                "pixels": 241,
+                "parts": 1
+              },
+              "colour": "#040404",
+              "size": 36
+            },
+            {
+              "type": "icon",
+              "box": {
+                "x": 129,
+                "y": 2,
+                "w": 88,
+                "h": 26,
+                "pixels": 720,
+                "parts": 1
+              },
+              "colour": "#faf9f8",
+              "size": 88
+            },
+            {
+              "type": "text",
+              "box": {
+                "x": 54,
+                "y": 10,
+                "w": 25,
+                "h": 9
+              },
+              "role": "body",
+              "text": "9:41",
+              "size": 12,
+              "weight": 500,
+              "colour": "#0a0a0a",
+              "align": "left",
+              "confidence": 94
+            },
+            {
+              "type": "text",
+              "box": {
+                "x": 242,
+                "y": 10,
+                "w": 36,
+                "h": 9
+              },
+              "role": "body",
+              "text": "wll =",
+              "size": 12,
+              "weight": 700,
+              "colour": "#070707",
+              "align": "left",
+              "confidence": 75
+            },
+            {
+              "type": "icon",
+              "box": {
+                "x": 285,
+                "y": 11,
+                "w": 16,
+                "h": 7,
+                "pixels": 66,
+                "parts": 2
+              },
+              "colour": "#c7c7c6",
+              "size": 16
+            },
+            {
+              "type": "icon",
+              "box": {
+                "x": 286,
+                "y": 45,
+                "w": 17,
+                "h": 17,
+                "pixels": 228,
+                "parts": 1
+              },
+              "colour": "#121a1a",
+              "size": 17
+            },
+            {
+              "type": "text",
+              "box": {
+                "x": 36,
+                "y": 81,
+                "w": 85,
+                "h": 13
+              },
+              "role": "subheading",
+              "text": "© Colombia v",
+              "size": 17,
+              "weight": 300,
+              "colour": "#121211",
+              "align": "left",
+              "confidence": 83
+            },
+            {
+              "type": "text",
+              "box": {
+                "x": 37,
+                "y": 119,
+                "w": 146,
+                "h": 9
+              },
+              "role": "label",
+              "text": "PULSO QUE TE CONECTA",
+              "size": 9,
+              "weight": 700,
+              "colour": "#275353",
+              "align": "left",
+              "confidence": 92
+            },
+            {
+              "type": "icon",
+              "box": {
+                "x": 37,
+                "y": 142,
+                "w": 33,
+                "h": 13,
+                "pixels": 258,
+                "parts": 1
+              },
+              "colour": "#1d6c6d",
+              "size": 33
+            },
+            {
+              "type": "text",
+              "box": {
+                "x": 43,
+                "y": 151,
+                "w": 187,
+                "h": 28
+              },
+              "role": "heading",
+              "text": "1'us pulsos,",
+              "size": 30,
+              "weight": 500,
+              "colour": "#136a6a",
+              "align": "left",
+              "confidence": 68
+            },
+            {
+              "type": "icon",
+              "box": {
+                "x": 41,
+                "y": 186,
+                "w": 30,
+                "h": 7,
+                "pixels": 116,
+                "parts": 2
+              },
+              "colour": "#bc4f34",
+              "size": 30
+            },
+            {
+              "type": "text",
+              "box": {
+                "x": 124,
+                "y": 186,
+                "w": 66,
+                "h": 16
+              },
+              "role": "heading",
+              "text": "erte",
+              "size": 21,
+              "weight": 700,
+              "colour": "#b2513a",
+              "align": "left",
+              "confidence": 83
+            },
+            {
+              "type": "icon",
+              "box": {
+                "x": 85,
+                "y": 191,
+                "w": 23,
+                "h": 10,
+                "pixels": 151,
+                "parts": 1
+              },
+              "colour": "#c1593f",
+              "size": 23
+            },
+            {
+              "type": "icon",
+              "box": {
+                "x": 40,
+                "y": 201,
+                "w": 112,
+                "h": 10,
+                "pixels": 428,
+                "parts": 6
+              },
+              "colour": "#bc563e",
+              "size": 112
+            },
+            {
+              "type": "text",
+              "box": {
+                "x": 37,
+                "y": 228,
+                "w": 179,
+                "h": 32
+              },
+              "role": "body",
+              "text": "PulsolLoto es energia, intuicién y oportunidad.",
+              "size": 14,
+              "weight": 400,
+              "colour": "#464646",
+              "align": "left",
+              "confidence": 83
+            },
+            {
+              "type": "text",
+              "box": {
+                "x": 42,
+                "y": 277,
+                "w": 144,
+                "h": 23
+              },
+              "role": "heading",
+              "text": "+18. Solo para adultos",
+              "size": 24,
+              "weight": 300,
+              "colour": "#ffe6d2",
+              "align": "left",
+              "confidence": 87
+            },
+            {
+              "type": "text",
+              "box": {
+                "x": 47,
+                "y": 337,
+                "w": 169,
+                "h": 16
+              },
+              "role": "heading",
+              "text": "Generar mi semilla",
+              "size": 21,
+              "weight": 400,
+              "colour": "#deffff",
+              "align": "left",
+              "confidence": 93
+            },
+            {
+              "type": "text",
+              "box": {
+                "x": 47,
+                "y": 367,
+                "w": 146,
+                "h": 30
+              },
+              "role": "body",
+              "text": "Crea tu combinacion desde tu pulso cardiaco",
+              "size": 13,
+              "weight": 400,
+              "colour": "#c6f9fa",
+              "align": "left",
+              "confidence": 93
+            },
+            {
+              "type": "icon",
+              "box": {
+                "x": 282,
+                "y": 391,
+                "w": 13,
+                "h": 11,
+                "pixels": 110,
+                "parts": 1
+              },
+              "colour": "#15494a",
+              "size": 13
+            },
+            {
+              "type": "icon",
+              "box": {
+                "x": 226,
+                "y": 407,
+                "w": 14,
+                "h": 10,
+                "pixels": 97,
+                "parts": 1
+              },
+              "colour": "#a9cbb4",
+              "size": 14
+            },
+            {
+              "type": "icon",
+              "box": {
+                "x": 36,
+                "y": 437,
+                "w": 119,
+                "h": 15,
+                "pixels": 1250,
+                "parts": 2
+              },
+              "colour": "#0a0909",
+              "size": 119
+            },
+            {
+              "type": "text",
+              "box": {
+                "x": 264,
+                "y": 440,
+                "w": 44,
+                "h": 8
+              },
+              "role": "label",
+              "text": "Ver todo",
+              "size": 11,
+              "weight": 500,
+              "colour": "#396364",
+              "align": "left",
+              "confidence": 96
+            },
+            {
+              "type": "icon",
+              "box": {
+                "x": 61,
+                "y": 475,
+                "w": 31,
+                "h": 29,
+                "pixels": 547,
+                "parts": 2
+              },
+              "colour": "#235655",
+              "size": 31
+            },
+            {
+              "type": "icon",
+              "box": {
+                "x": 157,
+                "y": 475,
+                "w": 30,
+                "h": 28,
+                "pixels": 445,
+                "parts": 1
+              },
+              "colour": "#8b4638",
+              "size": 30
+            },
+            {
+              "type": "icon",
+              "box": {
+                "x": 251,
+                "y": 475,
+                "w": 29,
+                "h": 29,
+                "pixels": 503,
+                "parts": 2
+              },
+              "colour": "#954d3f",
+              "size": 29
+            },
+            {
+              "type": "text",
+              "box": {
+                "x": 142,
+                "y": 513,
+                "w": 59,
+                "h": 9
+              },
+              "role": "body",
+              "text": "Creamos tu",
+              "size": 12,
+              "weight": 400,
+              "colour": "#121110",
+              "align": "left",
+              "confidence": 93
+            },
+            {
+              "type": "text",
+              "box": {
+                "x": 240,
+                "y": 513,
+                "w": 50,
+                "h": 9
+              },
+              "role": "body",
+              "text": "Obtén tus",
+              "size": 12,
+              "weight": 400,
+              "colour": "#21201e",
+              "align": "left",
+              "confidence": 94
+            },
+            {
+              "type": "text",
+              "box": {
+                "x": 43,
+                "y": 518,
+                "w": 68,
+                "h": 12
+              },
+              "role": "body",
+              "text": "Mide tu pulso",
+              "size": 13,
+              "weight": 400,
+              "colour": "#262625",
+              "align": "left",
+              "confidence": 92
+            },
+            {
+              "type": "text",
+              "box": {
+                "x": 139,
+                "y": 528,
+                "w": 65,
+                "h": 9
+              },
+              "role": "body",
+              "text": "semilla Unica",
+              "size": 12,
+              "weight": 400,
+              "colour": "#1b1b1b",
+              "align": "left",
+              "confidence": 69
+            },
+            {
+              "type": "text",
+              "box": {
+                "x": 242,
+                "y": 528,
+                "w": 45,
+                "h": 9
+              },
+              "role": "subheading",
+              "text": "numeros",
+              "size": 17,
+              "weight": 400,
+              "colour": "#211f1f",
+              "align": "left",
+              "confidence": 65
+            }
+          ]
+        }
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "content-2",
+      "kind": "content",
+      "box": {
+        "x": 0,
+        "y": 556,
+        "w": 338,
+        "h": 98
+      },
+      "background": "#c7d0d5",
+      "gradient": null,
+      "backdrop": null,
+      "padding": {
+        "top": 18,
+        "bottom": 31
+      },
+      "align": "centre",
+      "gap": 0,
+      "layout": "stack",
+      "columns": [
+        {
+          "box": {
+            "x": 21,
+            "y": 418,
+            "w": 303,
+            "h": 222,
+            "fill": {
+              "r": 255,
+              "g": 255,
+              "b": 253
+            },
+            "radius": 33,
+            "border": null
+          },
+          "fraction": 1,
+          "align": "right",
+          "gap": -9,
+          "surface": {
+            "fill": "#fffffd",
+            "radius": 33,
+            "border": null,
+            "padding": 0
+          },
+          "blocks": [
+            {
+              "type": "icon",
+              "box": {
+                "x": 271,
+                "y": 574,
+                "w": 18,
+                "h": 21,
+                "pixels": 301,
+                "parts": 1
+              },
+              "colour": "#090909",
+              "size": 21
+            },
+            {
+              "type": "icon",
+              "box": {
+                "x": 195,
+                "y": 576,
+                "w": 24,
+                "h": 17,
+                "pixels": 322,
+                "parts": 1
+              },
+              "colour": "#1f1f1f",
+              "size": 24
+            },
+            {
+              "type": "text",
+              "box": {
+                "x": 21,
+                "y": 602,
+                "w": 54,
+                "h": 21
+              },
+              "role": "heading",
+              "text": "\\ Inicio",
+              "size": 22,
+              "weight": 300,
+              "colour": "#060607",
+              "align": "left",
+              "confidence": 91
+            },
+            {
+              "type": "text",
+              "box": {
+                "x": 113,
+                "y": 602,
+                "w": 39,
+                "h": 9
+              },
+              "role": "body",
+              "text": "Generar",
+              "size": 12,
+              "weight": 400,
+              "colour": "#201f1f",
+              "align": "left",
+              "confidence": 96
+            },
+            {
+              "type": "text",
+              "box": {
+                "x": 268,
+                "y": 602,
+                "w": 25,
+                "h": 9
+              },
+              "role": "body",
+              "text": "Perfil",
+              "size": 12,
+              "weight": 400,
+              "colour": "#151515",
+              "align": "left",
+              "confidence": 94
+            },
+            {
+              "type": "text",
+              "box": {
+                "x": 182,
+                "y": 603,
+                "w": 51,
+                "h": 8
+              },
+              "role": "label",
+              "text": "Mis tickets",
+              "size": 11,
+              "weight": 500,
+              "colour": "#242323",
+              "align": "left",
+              "confidence": 96
+            }
+          ]
+        }
+      ],
+      "confidence": 0.5
+    }
+  ],
+  "notes": [
+    {
+      "severity": "warn",
+      "message": "3 of 22 text runs read below 70% confidence. Check these strings before trusting them."
+    },
+    {
+      "severity": "info",
+      "message": "16 regions read as graphics rather than type and became icon placeholders."
+    },
+    {
+      "severity": "info",
+      "message": "4 photographic regions were found, the largest covering 5% of the page. A screenshot holds these only at the size they were displayed; run with --assets to keep them."
+    },
+    {
+      "severity": "info",
+      "message": "24 marks were too small or too doubtful to be anything and were left out."
+    },
+    {
+      "severity": "info",
+      "message": "The type face is a metric-compatible stack, not an identification. A typeface cannot be told from a screenshot with any honesty."
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+# PulsoLoto W14 — ritual smoke on local PWA (port 8810).
+# From apps/pulsoloto: npm run serve && maestro test maestro/flows/pulsoloto-ritual.yaml
+# Optional: PL_BOOTSTRAP=1 skips UI onboarding via in-page storage seed (Chrome WebView / Maestro web).
+# Optional: PL_MAESTRO_GEN=1 taps "Generar mi semilla" after home assertions.
+appId: co.pulsoloto.app
+name: "PulsoLoto ritual — home y semilla"
+tags:
+  - PulsoLoto
+  - W14
+  - ritual
+env:
+  PL_BASE: http://127.0.0.1:8810
+  PL_BOOTSTRAP: "0"
+  PL_MAESTRO_GEN: "0"
+---
+- openLink: ${PL_BASE}/index.html
+- runFlow:
+    when:
+      true: ${PL_BOOTSTRAP == "1"}
+    commands:
+      - evalScript: |
+          localStorage.setItem('pl.age.v1', JSON.stringify({ over18: true, consent1581: true, dobYear: 1990, at: new Date().toISOString(), disclaimer: 'entertainment-no-wager' }));
+          localStorage.setItem('pl.geo.v1', JSON.stringify({ country: 'CO', confirmedNonCo: false, at: new Date().toISOString() }));
+          localStorage.setItem('pl.onboard.v1', JSON.stringify({ completed: true, at: new Date().toISOString() }));
+          localStorage.setItem('pl.auth.v1', JSON.stringify({ accounts: {}, session: { tier: 'guest', email: null, dobYear: null, uid: null, at: new Date().toISOString() } }));
+          location.hash = 'home';
+          location.reload();
+      - extendedWaitUntil:
+          visible: "Generar mi semilla"
+          timeout: 20000
+- runFlow:
+    when:
+      visible: "Continuar"
+    commands:
+      - tapOn: "Continuar"
+      - tapOn: "Entendido, verificar edad"
+      - inputText: "1990"
+      - tapOn:
+          id: "consent1581"
+      - tapOn: "Sí, soy +18"
+      - runFlow:
+          when:
+            visible: "Continuar solo si estás en Colombia"
+          commands:
+            - tapOn: "Continuar solo si estás en Colombia"
+      - tapOn: "Continuar como invitado"
+      - extendedWaitUntil:
+          visible: "Generar mi semilla"
+          timeout: 20000
+- assertVisible: "Tus pulsos"
+- assertVisible: "Generar mi semilla"
+- runFlow:
+    when:
+      true: ${PL_MAESTRO_GEN == "1"}
+    commands:
+      - tapOn: "Generar mi semilla"
+      - extendedWaitUntil:
+          visible: ".*semilla.*"
+          timeout: 15000

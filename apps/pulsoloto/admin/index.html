@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>PulsoLoto Admin</title>
+  <link rel="stylesheet" href="/css/app.css"/>
+  <style>
+    .admin-grid{display:grid;gap:12px;margin-top:1rem}
+    .admin-card{background:var(--pl-color-paper);border-radius:var(--pl-radius-card);padding:14px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+    .admin-card h2{font-size:1rem;margin:0 0 .5rem}
+    #admin-audit-log,#admin-privacy-queue{margin:0;padding-left:1.1rem;font-size:.82rem;line-height:1.45}
+    .kill-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .input.full{width:100%;padding:10px 12px;border-radius:12px;border:1px solid rgba(0,0,0,.08)}
+  </style>
+</head>
+<body>
+  <main class="app" style="padding:24px 16px" id="admin-dashboard">
+    <div class="topbar">
+      <div>
+        <p class="eyebrow">Operaciones</p>
+        <h1 class="serif" style="font-size:1.65rem">PulsoLoto Admin</h1>
+      </div>
+      <button type="button" class="btn ghost" id="btn-admin-logout">Salir</button>
+    </div>
+    <p class="sub">Sesión: <span id="admin-session-email">—</span> · rol <code>admin</code></p>
+
+    <div class="admin-grid">
+      <section class="admin-card" id="admin-catalog-card" aria-labelledby="h-catalog">
+        <h2 id="h-catalog">Catálogo</h2>
+        <p id="admin-catalog-summary" class="sub">Cargando…</p>
+      </section>
+      <section class="admin-card" id="admin-sku-card" aria-labelledby="h-sku">
+        <h2 id="h-sku">SKUs / planes</h2>
+        <div id="admin-sku-summary"></div>
+      </section>
+      <section class="admin-card" id="admin-kill-card" aria-labelledby="h-kill">
+        <h2 id="h-kill">Kill switch</h2>
+        <div class="kill-row">
+          <input type="checkbox" id="admin-kill-switch" aria-describedby="admin-kill-status"/>
+          <label for="admin-kill-switch">Modo mantenimiento global</label>
+        </div>
+        <p class="disclaimer" id="admin-kill-status">Inactivo</p>
+      </section>
+      <section class="admin-card" id="admin-privacy-card" aria-labelledby="h-privacy">
+        <h2 id="h-privacy">Cola privacidad (Ley 1581)</h2>
+        <p class="sub">Fuente: <code>pl.deleteRequest.v1</code></p>
+        <ul id="admin-privacy-queue"></ul>
+      </section>
+      <section class="admin-card" id="admin-audit-card" aria-labelledby="h-audit">
+        <h2 id="h-audit">Bitácora (append-only)</h2>
+        <p class="sub">Almacén: <code>pl.audit.v1</code></p>
+        <ul id="admin-audit-log"></ul>
+      </section>
+    </div>
+  </main>
+  <script src="js/admin-auth.js"></script>
+  <script src="js/admin-dashboard.js"></script>
+</body>
+</html>
