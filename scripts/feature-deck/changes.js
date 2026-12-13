@@ -21,6 +21,11 @@ const CHANGES = [
 		date: '2026-12-12',
 		items: [
 			{
+				face: 'cases',
+				t: 'All twenty-one case layers on the ribbon',
+				d: 'The scrolling strip on the review page now names every layer a review can propose, including media, analytics, commerce, forms, visual, platform and API.',
+			},
+			{
 				face: 'geo',
 				t: 'Find your business on Maps',
 				d: 'On the homepage hero you can pick your listing from Google Maps; we read its public website link and run the same one-page soft preview, with Turnstile still on the run.',
