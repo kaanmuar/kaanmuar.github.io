@@ -729,6 +729,10 @@ function build(run, series) {
 
 	const Handles = require('../functions/telegram-handles');
 	const telegram = Handles.fromReport(report);
+	// Site mark for the Live Reports ring (#5221): HTTPS favicon from the SERP preview, else blank (UI falls back to host /favicon.ico, then letters).
+	const googleIcon = String(((ins.previews || {}).google || {}).icon || '').trim();
+	const icon =
+		/^https:\/\/[^\s"'<>]+$/i.test(googleIcon) && googleIcon.length <= 500 ? googleIcon : '';
 	const card = {
 		id: run.id,
 		series,
@@ -746,6 +750,7 @@ function build(run, series) {
 		pages,
 		overall: score.overall,
 		grade: score.grade,
+		icon,
 		// Customer trust grade (#3958): letter + points from insights.trust for the share card and engagement docs.
 		trustGrade: ins.trust && ins.trust.grade ? String(ins.trust.grade).slice(0, 2) : '',
 		trustScore:

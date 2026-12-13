@@ -21,10 +21,20 @@ const CHANGES = [
 		date: '2026-12-12',
 		items: [
 			{
+				face: 'live',
+				t: 'Site icons on Live Reports',
+				d: 'Each Live Reports card shows the site’s own favicon or logo; letter initials appear only when the image is missing.',
+			},
+			{
 				face: 'compare',
 				t: 'Comparison prices and math',
 				d: 'The page that puts URL Review next to other checkers now labels each vendor’s price with a dollar sign, refreshes rival list prices, and shows a bar chart of a yearly entry-tool stack versus buying all six of our fix packages once.',
 			},
+		],
+	},
+	{
+		date: '2026-12-12',
+		items: [
 			{
 				face: 'pages',
 				t: 'What a review is, topic by topic',
@@ -45,6 +55,11 @@ const CHANGES = [
 				t: 'All twenty-one case layers on the ribbon',
 				d: 'The scrolling strip on the review page now names every layer a review can propose, including media, analytics, commerce, forms, visual, platform and API.',
 			},
+		],
+	},
+	{
+		date: '2026-12-12',
+		items: [
 			{
 				face: 'geo',
 				t: 'Find your business on Maps',
