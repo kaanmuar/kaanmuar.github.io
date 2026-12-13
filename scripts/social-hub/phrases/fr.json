@@ -339,6 +339,10 @@
  "Add og:title, og:description, og:image, og:url, and twitter:card to each page template.": "Ajoutez og:title, og:description, og:image, og:url et twitter:card à chaque modèle de page.",
  "Add one GovernmentOrganization block with name, url, logo, and sameAs.": "Ajoutez un bloc GovernmentOrganization avec name, url, logo et sameAs.",
  "Add one Organization block with name, url, logo, and sameAs links.": "Ajoutez un bloc Organization avec name, url, logo et des liens sameAs.",
+ "Add one Organization block with name, url, logo, and sameAs links…": {
+  "text": "Ajoutez un bloc d'organisation avec le nom, l'URL, le logo et les liens identiques…",
+  "machine": true
+ },
  "Add Organization JSON-LD with name, logo, url, and sameAs.": "Ajoutez un JSON-LD Organization avec name, logo, url et sameAs.",
  "Add Organization markup with url, logo and sameAs so AI answers name you right.": "Ajoutez un balisage Organization avec url, logo et sameAs pour que les réponses IA vous nomment correctement.",
  "Add Strict-Transport-Security with a long max-age.": "Ajoutez Strict-Transport-Security avec un long max-age.",
@@ -1329,6 +1333,10 @@
   "text": "Remplissez les propriétés requises de chaque type JSON-LD, puis testez-le dans…",
   "machine": true
  },
+ "Fill the required properties of each JSON-LD type, then test…": {
+  "text": "Remplissez les propriétés requises de chaque type JSON-LD, puis testez…",
+  "machine": true
+ },
  "Filter by collect or gtag before you click anything.": "Filtrez par collect ou gtag avant de cliquer quoi que ce soit.",
  "Finance wants it committed by December.": "Le service financier veut qu’il soit engagé d’ici décembre.",
  "Find elements the way your users do with cy.getByRole()": "Trouvez les éléments comme vos utilisateurs avec cy.getByRole()",
@@ -1450,6 +1458,10 @@
   "text": "Donnez à chaque page un titre unique d'environ ⟦1⟧ caractères : la page…",
   "machine": true
  },
+ "Give every page a unique title of about ⟦1⟧ characters: the…": {
+  "text": "Donnez à chaque page un titre unique d'environ ⟦1⟧ caractères : le…",
+  "machine": true
+ },
  "Give every page a unique title that leads with its topic.": "Donnez à chaque page un titre unique qui commence par son sujet.",
  "Give every page one h1 that names it, even a visually hidden one on a front page.": "Donnez à chaque page un seul h1 qui la nomme, même visuellement masqué sur une page d’accueil.",
  "Give images a size.": "Donnez une taille aux images.",
@@ -1520,6 +1532,10 @@
  },
  "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before…": {
   "text": "Conservez chaque balise jusqu'à ce que vous obteniez le consentement, ou définissez les paramètres par défaut du mode de consentement de Google v2 sur refusé avant…",
+  "machine": true
+ },
+ "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied…": {
+  "text": "Conservez chaque balise jusqu'à ce que vous obteniez le consentement, ou définissez les paramètres par défaut du mode de consentement de Google v2 sur refusé…",
   "machine": true
  },
  "Hold every tag until consent, or set Google Consent Mode v2 defaults to…": {

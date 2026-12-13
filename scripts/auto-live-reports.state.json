@@ -829,9 +829,5 @@
   "a11y-alt",
   "an-consent"
  ],
- "socialPending": {
-  "batch": "auto-2026-12-13",
-  "count": 12,
-  "at": "2026-12-13T03:17:03.435Z"
- }
+ "socialPending": null
 }

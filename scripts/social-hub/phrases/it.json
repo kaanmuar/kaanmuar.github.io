@@ -339,6 +339,10 @@
  "Add og:title, og:description, og:image, og:url, and twitter:card to each page template.": "Aggiungi og:title, og:description, og:image, og:url e twitter:card a ogni template di pagina.",
  "Add one GovernmentOrganization block with name, url, logo, and sameAs.": "Aggiungi un unico blocco GovernmentOrganization con name, url, logo e sameAs.",
  "Add one Organization block with name, url, logo, and sameAs links.": "Aggiungi un unico blocco Organization con name, url, logo e link sameAs.",
+ "Add one Organization block with name, url, logo, and sameAs links…": {
+  "text": "Aggiungi un blocco Organizzazione con nome, URL, logo e collegamenti sameAs...",
+  "machine": true
+ },
  "Add Organization JSON-LD with name, logo, url, and sameAs.": "Aggiungi JSON-LD Organization con name, logo, url e sameAs.",
  "Add Organization markup with url, logo and sameAs so AI answers name you right.": "Aggiungi markup Organization con url, logo e sameAs, così le risposte AI ti nominano correttamente.",
  "Add Strict-Transport-Security with a long max-age.": "Aggiungi Strict-Transport-Security con un max-age lungo.",
@@ -695,6 +699,10 @@
  "But links must have discernible text.": "Ma i link devono avere un testo riconoscibile.",
  "But no content security policy.": {
   "text": "Ma nessuna politica di sicurezza dei contenuti.",
+  "machine": true
+ },
+ "But no Organization or Person entity describes who is behind the site.": {
+  "text": "Ma nessuna organizzazione o entità personale descrive chi c'è dietro il sito.",
   "machine": true
  },
  "But no page analyzed carries JSON-LD saying who PAHO is.": "Ma nessuna pagina analizzata ha JSON-LD che dica chi è PAHO.",
@@ -1285,8 +1293,16 @@
  "Figma guards its pages, but has no ⟦1⟧.": "Figma protegge le sue pagine, ma non ha ⟦1⟧.",
  "File each failure with its criterion number.": "Segnala ogni errore con il numero del suo criterio.",
  "Fill the required properties of each JSON-LD type, then test it in the Rich Results Test.": "Compila le proprietà obbligatorie di ogni tipo JSON-LD, poi testalo nel Rich Results Test.",
+ "Fill the required properties of each JSON-LD type, then test it in the Rich…": {
+  "text": "Compila le proprietà richieste di ciascun tipo JSON-LD, quindi testalo nel Rich...",
+  "machine": true
+ },
  "Fill the required properties of each JSON-LD type, then test it in…": {
   "text": "Compila le proprietà richieste di ciascun tipo JSON-LD, quindi testalo in...",
+  "machine": true
+ },
+ "Fill the required properties of each JSON-LD type, then test…": {
+  "text": "Compila le proprietà richieste di ciascun tipo JSON-LD, quindi prova...",
   "machine": true
  },
  "Filter by collect or gtag before you click anything.": "Filtra per collect o gtag prima di cliccare qualsiasi cosa.",
@@ -1406,6 +1422,10 @@
   "text": "Assegna a ogni pagina un titolo univoco di circa ⟦1⟧ caratteri: la pagina...",
   "machine": true
  },
+ "Give every page a unique title of about ⟦1⟧ characters: the…": {
+  "text": "Assegna a ogni pagina un titolo univoco di circa ⟦1⟧ caratteri: il...",
+  "machine": true
+ },
  "Give every page a unique title that leads with its topic.": "Dai a ogni pagina un titolo unico che inizi con il suo argomento.",
  "Give every page one h1 that names it, even a visually hidden one on a front page.": "Dai a ogni pagina un h1 che la nomini, anche visivamente nascosto in home.",
  "Give images a size.": "Dai una dimensione alle immagini.",
@@ -1468,6 +1488,10 @@
  },
  "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before…": {
   "text": "Conserva tutti i tag fino al consenso oppure imposta le impostazioni predefinite della modalità di consenso di Google v2 su Negato prima...",
+  "machine": true
+ },
+ "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied…": {
+  "text": "Conserva tutti i tag fino al consenso oppure imposta le impostazioni predefinite della modalità di consenso di Google v2 su negato...",
   "machine": true
  },
  "Hold every tag until consent, or set Google Consent Mode v2 defaults to…": {
@@ -2724,6 +2748,10 @@
  },
  "The gap: uneven headers.": {
   "text": "Il divario: intestazioni irregolari.",
+  "machine": true
+ },
+ "The gap: who runs the site.": {
+  "text": "Il divario: chi gestisce il sito.",
   "machine": true
  },
  "The Global Fund sets no cache rules.": "Il Global Fund non imposta regole di cache.",

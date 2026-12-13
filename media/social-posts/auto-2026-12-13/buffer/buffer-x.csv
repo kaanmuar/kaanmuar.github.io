@@ -1,63 +1,63 @@
 Text,Image URL,Tags,Posting Time
-"login.gov: 75. The gap: canonicals.
+"Scored 35 of 100. The gap: page titles.
 
-Point each page's canonical at itself, unless it really is a copy of another page.
+Give every page a unique title of about 60 characters: the…
 
-https://carlosandmunoz.com/qa-review.html?live=u-login-gov&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-login-gov
-#SEO #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/01-u-login-gov.jpg","","2026-12-14 08:35"
-"liveonlineradio.net: 48. The gap: form labels.
+carlosandmunoz.com/qa-review?live=u-london-dental-specialists-co-uk&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-london-dental-specialists-co-uk","https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/01-u-london-dental-specialists-co-uk.jpg","","2026-12-14 08:35"
+"Scored 50 of 100. The gap: schema fields.
 
-Give every input a visible label tied to it with for and id. Screen readers…
+Fill the required properties of each JSON-LD type, then test…
 
-carlosandmunoz.com/qa-review?live=u-liveonlineradio-net&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-liveonlineradio-net","https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/02-u-liveonlineradio-net.jpg","","2026-12-15 13:25"
-"livepriceofgold.com: 48. The gap: the sitemap host.
+carlosandmunoz.com/qa-review?live=u-london-electricians-247-co-uk&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-london-electricians-247-co-uk","https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/02-u-london-electricians-247-co-uk.jpg","","2026-12-15 13:25"
+"londoncitydentists.com: 53. The gap: form labels.
 
-Serve sitemap.xml from the same host as the pages it lists, and name it…
+Give every input a visible label tied to it with for and id. Screen…
 
-carlosandmunoz.com/qa-review?live=u-livepriceofgold-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-livepriceofgold-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/03-u-livepriceofgold-com.jpg","","2026-12-16 11:35"
-"lkelectricinc.com: 62. The gap: consent.
+carlosandmunoz.com/qa-review?live=u-londoncitydentists-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-londoncitydentists-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/03-u-londoncitydentists-com.jpg","","2026-12-16 11:35"
+"Scored 85 of 100. The gap: who runs the site.
 
-Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.
+Add one Organization block with name, url, logo, and sameAs links…
 
-carlosandmunoz.com/qa-review?live=u-lkelectricinc-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-lkelectricinc-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/04-u-lkelectricinc-com.jpg","","2026-12-17 09:50"
-"lmc84bd.com: 59. The gap: AI crawler access.
+carlosandmunoz.com/qa-review?live=u-londoncityplumbers-co-uk&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-londoncityplumbers-co-uk","https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/04-u-londoncityplumbers-co-uk.jpg","","2026-12-17 09:50"
+"londonelectrics.ltd: 49. The gap: schema fields.
 
-Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only…
+Fill the required properties of each JSON-LD type, then test it in the Rich…
 
-carlosandmunoz.com/qa-review?live=u-lmc84bd-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-lmc84bd-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/05-u-lmc84bd-com.jpg","","2026-12-18 16:55"
-"loginter.com.ar: 47. The gap: real-user speed.
+carlosandmunoz.com/qa-review?live=u-londonelectrics-ltd&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-londonelectrics-ltd","https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/05-u-londonelectrics-ltd.jpg","","2026-12-18 16:55"
+"londonsmile.co.uk: 48. The gap: measurement.
+
+Hold every tag until consent, or set Google Consent Mode v2 defaults to denied…
+
+carlosandmunoz.com/qa-review?live=u-londonsmile-co-uk&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-londonsmile-co-uk","https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/06-u-londonsmile-co-uk.jpg","","2026-12-19 16:05"
+"loom.com: 48. The gap: real-user speed.
 
 Start with the largest image on the first screen: size it, compress it, and preload it.
 
-carlosandmunoz.com/qa-review?live=u-loginter-com-ar&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-loginter-com-ar","https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/06-u-loginter-com-ar.jpg","","2026-12-19 16:05"
-"Scored 46 of 100. The gap: ARIA roles.
+https://carlosandmunoz.com/qa-review.html?live=u-loom-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-loom-com
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/07-u-loom-com.jpg","","2026-12-20 15:30"
+"loscreativos.co: 58. The gap: consent.
 
-Use native HTML elements first. When you use ARIA roles, nest them the way…
+Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.
 
-carlosandmunoz.com/qa-review?live=u-logistica-central-com-ar&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-logistica-central-com-ar","https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/07-u-logistica-central-com-ar.jpg","","2026-12-20 15:30"
-"logisticanorte.com.ar: 68. The gap: consent.
+carlosandmunoz.com/qa-review?live=u-loscreativos-co&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-loscreativos-co
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/08-u-loscreativos-co.jpg","","2026-12-21 11:15"
+"lovechuka.com: 42. The gap: alt text.
 
-Load tracking only after a consent choice, or use Consent Mode v2 so tags…
+Describe what each image shows in its alt attribute, and use alt="""" on purely decorative ones.
 
-carlosandmunoz.com/qa-review?live=u-logisticanorte-com-ar&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-logisticanorte-com-ar","https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/08-u-logisticanorte-com-ar.jpg","","2026-12-21 11:15"
-"looksharpstore.co.nz: 50. The gap: real-user speed.
+carlosandmunoz.com/qa-review?live=u-lovechuka-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-lovechuka-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/09-u-lovechuka-com.jpg","","2026-12-22 14:10"
+"lpfastelectrical.com: 60. The gap: measurement.
 
-Start with the largest image on the first screen: size it, compress…
+Hold every tag until consent, or set Google Consent Mode v2 defaults to…
 
-carlosandmunoz.com/qa-review?live=u-looksharpstore-co-nz&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-looksharpstore-co-nz","https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/09-u-looksharpstore-co-nz.jpg","","2026-12-22 14:10"
-"logisticasa.cl: 60. The gap: AI crawler access.
+carlosandmunoz.com/qa-review?live=u-lpfastelectrical-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-lpfastelectrical-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/10-u-lpfastelectrical-com.jpg","","2026-12-23 14:25"
+"lta.org.uk: 44. The gap: form labels.
 
-Decide per bot in robots.txt: allow the answer engines you want to be cited by, and…
+Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap…
 
-carlosandmunoz.com/qa-review?live=u-logisticasa-cl&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-logisticasa-cl","https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/10-u-logisticasa-cl.jpg","","2026-12-23 14:25"
-"logisticavw.com.ar: 33. The gap: broken links.
+carlosandmunoz.com/qa-review?live=u-lta-org-uk&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-lta-org-uk","https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/11-u-lta-org-uk.jpg","","2026-12-24 16:10"
+"lubera.com: 65. The gap: form labels.
 
-Check your own links after each release, and fix or redirect every one that…
+Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap…
 
-carlosandmunoz.com/qa-review?live=u-logisticavw-com-ar&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-logisticavw-com-ar","https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/11-u-logisticavw-com-ar.jpg","","2026-12-24 16:10"
-"logisticchile.cl: 42. The gap: speed.
-
-Cache the HTML at the edge, or speed up the server render.
-
-https://carlosandmunoz.com/qa-review.html?live=u-logisticchile-cl&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-logisticchile-cl
-#WebPerformance #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/12-u-logisticchile-cl.jpg","","2026-12-25 13:00"
+carlosandmunoz.com/qa-review?live=u-lubera-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-lubera-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/12-u-lubera-com.jpg","","2026-12-25 13:00"

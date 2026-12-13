@@ -309,64 +309,64 @@ Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-12/feed/12-u-lascanasrestaurant-com.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
-      <title>liveonlineradio.net: 48. A lacuna: rótulos de formulário.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-13/02-u-liveonlineradio-net-pt.html</link>
-      <guid isPermaLink="false">auto-2026-12-13/02-u-liveonlineradio-net-pt</guid>
+      <title>Marcou 50 de 100. A lacuna: campos de schema.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-13/02-u-london-electricians-247-co-uk-pt.html</link>
+      <guid isPermaLink="false">auto-2026-12-13/02-u-london-electricians-247-co-uk-pt</guid>
       <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
       <category>Análise de site</category>
       <category>Requested</category>
-      <description>Todo link interno aberto respondeu, e os crawlers de treinamento de modelos estão bloqueados por escolha. Mas 2 controles de formulário não têm rótulo.
+      <description>Todo link interno aberto respondeu, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas 20 itens de dados estruturados não têm uma propriedade que o Google espera.
 
-O que mudar: Dê a cada campo um rótulo visível ligado a ele com for e id. Leitores de tela o anunciam, e a área de toque cresce.
-
-Uma análise automatizada de páginas públicas em 13 dez 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Uma linha de base, não um parecer.
-Relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-liveonlineradio-net
-
-Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #Automation #QA #Forms #A11y #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/02-u-liveonlineradio-net.jpg" length="239939" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/02-u-liveonlineradio-net.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>lmc84bd.com: 59. A lacuna: Acesso de crawlers de IA.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-13/05-u-lmc84bd-com-pt.html</link>
-      <guid isPermaLink="false">auto-2026-12-13/05-u-lmc84bd-com-pt</guid>
-      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Análise de site</category>
-      <category>Requested</category>
-      <description>Todo link interno aberto respondeu, e os crawlers de treinamento de modelos estão bloqueados por escolha. Mas 1 A resposta da IA ​​ou o rastreador de pesquisa estão bloqueados.
-
-A lição para toda equipe: Decida bot a bot no robots.txt: libere os motores de resposta pelos quais você quer ser citado e bloqueie só os crawlers de treinamento.
+Lição: Preencha as propriedades obrigatórias de cada tipo JSON-LD e teste no Rich Results Test.
 
 Uma análise automatizada de páginas públicas em 13 dez 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Um primeiro olhar, não um julgamento.
-O relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-lmc84bd-com
+Abra o relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-london-electricians-247-co-uk
 
 Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
 
-#GEO #SEO #Automation #QA #AISearch #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/05-u-lmc84bd-com.jpg" length="240146" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/05-u-lmc84bd-com.jpg" medium="image" type="image/jpeg"/>
+#StructuredData #Automation #SoftwareTesting #QA #SEO #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/02-u-london-electricians-247-co-uk.jpg" length="242779" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/02-u-london-electricians-247-co-uk.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
-      <title>logisticavw.com.ar: 33. A lacuna: links quebrados.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-13/11-u-logisticavw-com-ar-pt.html</link>
-      <guid isPermaLink="false">auto-2026-12-13/11-u-logisticavw-com-ar-pt</guid>
+      <title>londonelectrics.ltd: 49. A lacuna: campos de schema.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-13/05-u-londonelectrics-ltd-pt.html</link>
+      <guid isPermaLink="false">auto-2026-12-13/05-u-londonelectrics-ltd-pt</guid>
       <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
       <category>Análise de site</category>
       <category>Requested</category>
-      <description>Toda página tem título, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas 1 link interno leva a um erro.
+      <description>Todo link interno aberto respondeu, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas 4 itens de dados estruturados não têm uma propriedade que o Google espera.
 
-A lição para toda equipe: Verifique seus links após cada release e corrija ou redirecione todo aquele que responder 404.
+Lição: Preencha as propriedades obrigatórias de cada tipo JSON-LD e teste no Rich Results Test.
 
-Uma análise automatizada de páginas públicas em 13 dez 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Um ponto de partida, não um veredito.
-Relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-logisticavw-com-ar
+Uma análise automatizada de páginas públicas em 13 dez 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Um retrato inicial, não um veredito.
+Relatório: https://carlosandmunoz.com/qa-review.html?live=u-londonelectrics-ltd
 
 Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
 
-#SEO #AI #DevOps #QA #BrokenLinks #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/11-u-logisticavw-com-ar.jpg" length="233320" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/11-u-logisticavw-com-ar.jpg" medium="image" type="image/jpeg"/>
+#StructuredData #DevOps #SEO #QA #GEO #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/05-u-londonelectrics-ltd.jpg" length="246148" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/05-u-londonelectrics-ltd.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>lta.org.uk: 44. A lacuna: rótulos de formulário.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-13/11-u-lta-org-uk-pt.html</link>
+      <guid isPermaLink="false">auto-2026-12-13/11-u-lta-org-uk-pt</guid>
+      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Análise de site</category>
+      <category>Requested</category>
+      <description>Toda página tem título, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas 30 controles de formulário não têm rótulo.
+
+Leve isto adiante: Dê a cada campo um rótulo visível ligado a ele com for e id. Leitores de tela o anunciam, e a área de toque cresce.
+
+Uma análise automatizada de páginas públicas em 13 dez 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Um primeiro olhar, não um julgamento.
+Relatório: https://carlosandmunoz.com/qa-review.html?live=u-lta-org-uk
+
+Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #SoftwareTesting #AI #QA #Forms #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/11-u-lta-org-uk.jpg" length="226567" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/11-u-lta-org-uk.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
       <title>Antes de uma limpeza completa, consulte a página pública.</title>
