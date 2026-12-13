@@ -92,7 +92,7 @@ const PRINT_COPY = {
 		footer_lab: 'QA regression lab — 20 frameworks, from Playwright and Cypress to Reqnroll, Maestro, and k6',
 		footer_studio: 'SDLC studio — Jira, Linear, Backlog, Xray, and the automation sprint',
 		footer_review:
-			'URL Review — scores a public site for SEO, AI search, analytics, security, accessibility, and speed',
+			'URL Review — six scores plus Maps & local from one public https pass',
 		review_cta: 'Score your site with URL Review',
 		book_cta: 'Schedule a call with me',
 		book_contact: 'Schedule a call',
@@ -132,7 +132,7 @@ const PRINT_COPY = {
 		footer_lab: 'Laboratorio de regresión QA — 20 frameworks, de Playwright y Cypress a Reqnroll, Maestro y k6',
 		footer_studio: 'Estudio SDLC — Jira, Linear, Backlog, Xray y el sprint de automatización',
 		footer_review:
-			'URL Review — califica un sitio público en SEO, búsqueda con IA, analítica, seguridad, accesibilidad y velocidad',
+			'URL Review — seis puntuaciones más Maps & local en un pase https público',
 		review_cta: 'Califica tu sitio con URL Review',
 		book_cta: 'Agenda una llamada conmigo',
 		book_contact: 'Agendar una llamada',
@@ -172,7 +172,7 @@ const PRINT_COPY = {
 		footer_lab: 'Laboratório de regressão de QA — 20 frameworks, do Playwright e Cypress ao Reqnroll, Maestro e k6',
 		footer_studio: 'Estúdio SDLC — Jira, Linear, Backlog, Xray e o sprint de automação',
 		footer_review:
-			'URL Review — avalia um site público em SEO, busca com IA, analytics, segurança, acessibilidade e velocidade',
+			'URL Review — seis notas mais Maps & local em um passe https público',
 		review_cta: 'Avalie seu site com o URL Review',
 		book_cta: 'Agende uma conversa comigo',
 		book_contact: 'Agendar uma conversa',
@@ -212,7 +212,7 @@ const PRINT_COPY = {
 		footer_lab: 'QA-Regressionslabor — 20 Frameworks, von Playwright und Cypress bis Reqnroll, Maestro und k6',
 		footer_studio: 'SDLC-Studio — Jira, Linear, Backlog, Xray und der Automatisierungs-Sprint',
 		footer_review:
-			'URL Review — bewertet eine öffentliche Website nach SEO, KI-Suche, Analytics, Sicherheit, Barrierefreiheit und Tempo',
+			'URL Review — sechs Bewertungen plus Maps & local in einem öffentlichen https-Lauf',
 		review_cta: 'Bewerten Sie Ihre Website mit URL Review',
 		book_cta: 'Vereinbaren Sie ein Gespräch mit mir',
 		book_contact: 'Gespräch vereinbaren',
@@ -252,7 +252,7 @@ const PRINT_COPY = {
 		footer_lab: 'Laboratoire de régression QA — 20 frameworks, de Playwright et Cypress à Reqnroll, Maestro et k6',
 		footer_studio: 'Studio SDLC — Jira, Linear, Backlog, Xray et le sprint d’automatisation',
 		footer_review:
-			'URL Review — note un site public en SEO, recherche IA, analytics, sécurité, accessibilité et vitesse',
+			'URL Review — six notes plus Maps & local en un passage https public',
 		review_cta: 'Notez votre site avec URL Review',
 		book_cta: 'Planifiez un appel avec moi',
 		book_contact: 'Planifier un appel',
@@ -292,7 +292,7 @@ const PRINT_COPY = {
 		footer_lab: 'Laboratorio di regressione QA — 20 framework, da Playwright e Cypress a Reqnroll, Maestro e k6',
 		footer_studio: 'Studio SDLC — Jira, Linear, Backlog, Xray e lo sprint di automazione',
 		footer_review:
-			'URL Review — valuta un sito pubblico per SEO, ricerca con IA, analytics, sicurezza, accessibilità e velocità',
+			'URL Review — sei punteggi più Maps & local in un passaggio https pubblico',
 		review_cta: 'Valuta il tuo sito con URL Review',
 		book_cta: 'Prenota una chiamata con me',
 		book_contact: 'Prenota una chiamata',
