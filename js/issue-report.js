@@ -112,7 +112,8 @@
 				'.issue-report-status{min-height:1.2em;margin:8px 0 0;font-size:.9rem}' +
 				'.issue-report-status.is-bad{color:var(--red,#b42318)}' +
 				'.issue-report-status.is-ok{color:var(--green,#067647)}' +
-				'.issue-report-turnstile{margin-top:10px}';
+				'.issue-report-turnstile{margin-top:10px;min-height:0}' +
+				'.issue-report-turnstile.is-visible{min-height:65px}';
 			document.head.appendChild(style);
 		}
 		modal.addEventListener('click', (e) => {
@@ -169,6 +170,7 @@
 		const box = document.getElementById('issue-turnstile');
 		if (!box) return;
 		turnstileToken = '';
+		box.classList.remove('is-visible');
 		try {
 			const api = await loadTurnstile();
 			if (turnstileId != null) {
@@ -177,6 +179,8 @@
 				} catch (e) {}
 				turnstileId = null;
 			}
+			// Keep the host in layout while minting so Siteverify can pass (#3745, #5214).
+			box.hidden = false;
 			turnstileId = api.render(box, {
 				sitekey: sitekey(),
 				action: 'issue',
@@ -184,12 +188,19 @@
 				appearance: 'interaction-only',
 				callback: (token) => {
 					turnstileToken = token || '';
+					box.classList.remove('is-visible');
 				},
 				'expired-callback': () => {
 					turnstileToken = '';
 				},
 				'error-callback': () => {
 					turnstileToken = '';
+				},
+				'before-interactive-callback': () => {
+					box.classList.add('is-visible');
+				},
+				'after-interactive-callback': () => {
+					box.classList.remove('is-visible');
 				},
 			});
 		} catch (error) {
@@ -199,7 +210,8 @@
 
 	async function waitToken() {
 		if (turnstileToken) return turnstileToken;
-		await renderTurnstile();
+		// Do not re-render an existing widget: that wipes an in-flight interaction-only challenge (#5214).
+		if (turnstileId == null) await renderTurnstile();
 		return new Promise((resolve) => {
 			const started = Date.now();
 			const tick = () => {
@@ -286,8 +298,9 @@
 			form.detail.value = '';
 			setTimeout(close, 1600);
 		} catch (error) {
+			const denied = String((error && error.code) || '').indexOf('permission-denied') !== -1;
 			const msg =
-				error && error.captcha
+				(error && error.captcha) || denied
 					? 'The bot check did not pass. Wait for it, then send again.'
 					: String((error && error.message) || error || 'Could not send.').slice(0, 180);
 			setStatus(msg, true);

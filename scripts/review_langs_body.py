@@ -6,7 +6,7 @@ holds a link or emphasis), then the five languages. Spanish is Latin American (t
 German and French speak as Sie and vous. A review analyzes pages; it never "reads" them. Brand names stay as they are.
 """
 
-from review_langs_copy import FW
+from review_langs_copy import FW, MAPS_LOCAL_SCORES_SUFFIX
 
 # Elements a script rewrites in English after load: they get the text, but not translate="no", so machine translation still reaches them.
 WRITTEN = {"sign-in-code-label", "section-note", "credential-run-copy", "pay-detail", "run-pay-detail", "run-pay-title"}
@@ -339,3 +339,11 @@ BODY = [
     ("News", {"es": "Noticias", "pt": "Notícias", "de": "Nachrichten", "fr": "Actualités", "it": "Notizie"}),
     ("Choose Other to write a reason.", {"es": "Elige Otro para escribir un motivo.", "pt": "Escolha Outro para escrever um motivo.", "de": "Wählen Sie „Sonstiges“, um einen Grund zu schreiben.", "fr": "Choisissez Autre pour écrire une raison.", "it": "Scegli Altro per scrivere un motivo."}),
 ]
+
+for _i, (en, trans) in enumerate(BODY):
+    if en.startswith("Six areas from 0 to 100"):
+        BODY[_i] = (
+            en + MAPS_LOCAL_SCORES_SUFFIX["en"],
+            {code: trans[code] + MAPS_LOCAL_SCORES_SUFFIX[code] for code in trans},
+        )
+        break

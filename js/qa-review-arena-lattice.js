@@ -11,7 +11,11 @@
 		{ id: 'intake', label: 'Intake', stages: ['fields', 'https', 'dns', 'open', 'psi-ask'] },
 		{ id: 'discover', label: 'Discover', stages: ['robots', 'crawl', 'pages'] },
 		{ id: 'experience', label: 'Experience', stages: ['browser', 'axe', 'a11y', 'lighthouse'] },
-		{ id: 'trust', label: 'Trust', stages: ['security', 'malware', 'webrisk', 'blocklist', 'lookalike', 'wordpress', 'mail'] },
+		{
+			id: 'trust',
+			label: 'Trust',
+			stages: ['security', 'malware', 'webrisk', 'blocklist', 'lookalike', 'wordpress', 'mail'],
+		},
 		{ id: 'verdict', label: 'Verdict', stages: ['cases', 'score', 'sign', 'save'] },
 	];
 	// Regions of the plate that carry fake numbers (patched, then rewritten with live FACTS).
@@ -59,17 +63,38 @@
 	};
 	// Extra struts that the plate already draws between the big crystals (drawn thin; chain edges carry the pipeline order).
 	const WEB = [
-		['open', 'dns'], ['open', 'robots'], ['open', 'browser'], ['dns', 'fields'], ['dns', 'browser'], ['robots', 'crawl'],
-		['robots', 'browser'], ['fields', 'browser'], ['crawl', 'browser'], ['fields', 'security'], ['browser', 'security'],
-		['browser', 'blocklist'], ['browser', 'malware'], ['crawl', 'wordpress'], ['blocklist', 'wordpress'], ['security', 'malware'],
-		['malware', 'blocklist'], ['malware', 'wordpress'],
+		['open', 'dns'],
+		['open', 'robots'],
+		['open', 'browser'],
+		['dns', 'fields'],
+		['dns', 'browser'],
+		['robots', 'crawl'],
+		['robots', 'browser'],
+		['fields', 'browser'],
+		['crawl', 'browser'],
+		['fields', 'security'],
+		['browser', 'security'],
+		['browser', 'blocklist'],
+		['browser', 'malware'],
+		['crawl', 'wordpress'],
+		['blocklist', 'wordpress'],
+		['security', 'malware'],
+		['malware', 'blocklist'],
+		['malware', 'wordpress'],
 	];
 	const SVGNS = 'http://www.w3.org/2000/svg';
 	const GLYPH = { idle: '·', wip: '◐', done: '✓', risk: '!', fail: '✕', skip: '–' };
 	const HALO = { idle: '#3a8f96', wip: '#8ff0e4', done: '#45c9bb', risk: '#e8c45a', fail: '#f26b60', skip: '#6d7f82' };
 	const CARD = '#02090c';
 	const HEAD = '#010507';
-	const STATUS_WORD = { idle: 'Waiting', wip: 'Growing', done: 'Confirmed', risk: 'Needs a look', fail: 'Fractured', skip: 'Skipped' };
+	const STATUS_WORD = {
+		idle: 'Waiting',
+		wip: 'Growing',
+		done: 'Confirmed',
+		risk: 'Needs a look',
+		fail: 'Fractured',
+		skip: 'Skipped',
+	};
 	const VERDICT = { done: 'PASS', fail: 'FAIL', risk: 'RISK', wip: 'GROWING', idle: 'WAIT', skip: 'SKIP' };
 	const PRIORITY = { fail: 6, wip: 5, risk: 4, done: 3, skip: 2, idle: 1 };
 	let live = null;
@@ -130,10 +155,22 @@
 		const api = typeof source === 'function' ? { model: source } : source || {};
 		const model = () => (api.model ? api.model() : {}) || {};
 		const facts = window.ReviewArenaFacts || {};
-		const defs = (api.stages || facts.STAGES || Object.keys(model().stages || {}).map((id) => ({ id: id }))).map((s) => ({ id: s.id, label: s.label || s.id }));
+		const defs = (api.stages || facts.STAGES || Object.keys(model().stages || {}).map((id) => ({ id: id }))).map(
+			(s) => ({ id: s.id, label: s.label || s.id })
+		);
 		const labelOf = {};
 		defs.forEach((d) => (labelOf[d.id] = d.label));
-		const R = { destroyed: false, link: null, first: true, timers: [], rm: false, mq: null, onMq: null, logKey: '' };
+		const R = {
+			destroyed: false,
+			link: null,
+			first: true,
+			timers: [],
+			rm: false,
+			mq: null,
+			onMq: null,
+			logKey: '',
+			selected: '',
+		};
 		R.mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
 		R.rm = !!(R.mq && R.mq.matches);
 		R.onMq = () => {
@@ -160,7 +197,13 @@
 		root.appendChild(ov);
 
 		// ---- Crystal sculpture overlay: one proxy per stage, joined by edges, all in the 1024x576 design grid ----
-		const svg = sv('svg', { class: 'cl-svg', viewBox: '0 0 ' + GW + ' ' + GH, preserveAspectRatio: 'none', 'aria-hidden': 'true', focusable: 'false' });
+		const svg = sv('svg', {
+			class: 'cl-svg',
+			viewBox: '0 0 ' + GW + ' ' + GH,
+			preserveAspectRatio: 'none',
+			'aria-hidden': 'true',
+			focusable: 'false',
+		});
 		const sdefs = sv('defs', null, svg);
 		Object.keys(HALO).forEach((k) => {
 			const gr = sv('radialGradient', { id: 'cl-hg-' + k }, sdefs);
@@ -179,7 +222,16 @@
 				const a = (i / defs.length) * Math.PI * 2;
 				p = { x: 500 + 250 * Math.cos(a), y: 250 + 175 * Math.sin(a), r: 12 };
 			}
-			const g = sv('g', { class: 'cl-n' + (p.r > 20 ? ' is-big' : ' is-small'), 'data-id': d.id, 'data-status': 'idle', transform: 'translate(' + p.x + ' ' + p.y + ')' }, gNodes);
+			const g = sv(
+				'g',
+				{
+					class: 'cl-n' + (p.r > 20 ? ' is-big' : ' is-small'),
+					'data-id': d.id,
+					'data-status': 'idle',
+					transform: 'translate(' + p.x + ' ' + p.y + ')',
+				},
+				gNodes
+			);
 			g.style.setProperty('--d', '-' + ((i * 0.53) % 5).toFixed(2) + 's');
 			sv('title', null, g).textContent = d.label;
 			const ni = sv('g', { class: 'cl-ni' }, g);
@@ -197,7 +249,18 @@
 				}
 				sv('path', { d: dd, pathLength: 1 }, crack);
 			}
-			const node = { id: d.id, i: i, x: p.x, y: p.y, r: p.r, g: g, halo: halo, ring: ring, status: 'idle', neighbors: [] };
+			const node = {
+				id: d.id,
+				i: i,
+				x: p.x,
+				y: p.y,
+				r: p.r,
+				g: g,
+				halo: halo,
+				ring: ring,
+				status: 'idle',
+				neighbors: [],
+			};
 			if (p.badge) {
 				const bx = p.badge[0] - p.x;
 				const by = p.badge[1] - p.y;
@@ -207,7 +270,8 @@
 				sv('text', { class: 'cl-bt', x: 6, y: 3, 'text-anchor': 'middle' }, bg).textContent = d.label;
 			} else {
 				node.glyph = sv('text', { class: 'cl-sg', x: 0, y: 3.4, 'text-anchor': 'middle' }, ni);
-				sv('text', { class: 'cl-st', x: 0, y: p.r > 20 ? 17 : p.r + 8, 'text-anchor': 'middle' }, ni).textContent = d.label;
+				sv('text', { class: 'cl-st', x: 0, y: p.r > 20 ? 17 : p.r + 8, 'text-anchor': 'middle' }, ni).textContent =
+					d.label;
 			}
 			node.glyph.textContent = GLYPH.idle;
 			N[d.id] = node;
@@ -225,7 +289,19 @@
 			const mx = (pa.x + pb.x) / 2;
 			const my = (pa.y + pb.y) / 2;
 			const k = (EDGES.length % 2 ? 1 : -1) * 0.07;
-			const d = 'M' + pa.x + ' ' + pa.y + ' Q' + (mx - (pb.y - pa.y) * k).toFixed(1) + ' ' + (my + (pb.x - pa.x) * k).toFixed(1) + ' ' + pb.x + ' ' + pb.y;
+			const d =
+				'M' +
+				pa.x +
+				' ' +
+				pa.y +
+				' Q' +
+				(mx - (pb.y - pa.y) * k).toFixed(1) +
+				' ' +
+				(my + (pb.x - pa.x) * k).toFixed(1) +
+				' ' +
+				pb.x +
+				' ' +
+				pb.y;
 			const g = sv('g', { class: 'cl-e ' + (chain ? 'is-chain' : 'is-web'), 'data-status': 'idle' }, gEdges);
 			g.style.setProperty('--d', '-' + ((EDGES.length * 0.71) % 6).toFixed(2) + 's');
 			['cl-eb', 'cl-ed', 'cl-ef'].forEach((c) => sv('path', { class: c, d: d, pathLength: 100 }, g));
@@ -248,26 +324,42 @@
 			);
 		}
 		function bloom(n) {
-			spawn('cl-bloom', n.x, n.y, (g) => {
-				sv('circle', { class: 'cl-bl-ring', r: n.r }, g);
-				sv('circle', { class: 'cl-bl-ring cl-bl-ring2', r: n.r * 0.7 }, g);
-				for (let k = 0; k < 8; k++) {
-					const w = sv('g', { transform: 'rotate(' + k * 45 + ')' }, g);
-					const l = sv('line', { class: 'cl-bl-spark', x1: n.r * 0.55, y1: 0, x2: n.r * 0.55 + 9, y2: 0 }, w);
-					l.style.setProperty('--tx', n.r * 0.5 + 'px');
-				}
-			}, 1300);
+			spawn(
+				'cl-bloom',
+				n.x,
+				n.y,
+				(g) => {
+					sv('circle', { class: 'cl-bl-ring', r: n.r }, g);
+					sv('circle', { class: 'cl-bl-ring cl-bl-ring2', r: n.r * 0.7 }, g);
+					for (let k = 0; k < 8; k++) {
+						const w = sv('g', { transform: 'rotate(' + k * 45 + ')' }, g);
+						const l = sv('line', { class: 'cl-bl-spark', x1: n.r * 0.55, y1: 0, x2: n.r * 0.55 + 9, y2: 0 }, w);
+						l.style.setProperty('--tx', n.r * 0.5 + 'px');
+					}
+				},
+				1300
+			);
 		}
 		function fracture(n) {
-			spawn('cl-fracture', n.x, n.y, (g) => {
-				sv('circle', { class: 'cl-fr-flash', r: n.r * 1.2 }, g);
-				for (let k = 0; k < 7; k++) {
-					const a = k * 51 + (n.i % 5) * 7;
-					const w = sv('g', { transform: 'rotate(' + a + ')' }, g);
-					const l = sv('line', { class: 'cl-fr-shard', x1: n.r * 0.3, y1: 0, x2: n.r * (0.8 + (k % 3) * 0.18), y2: 0, pathLength: 1 }, w);
-					l.style.setProperty('--tx', n.r * 0.3 + 'px');
-				}
-			}, 1100);
+			spawn(
+				'cl-fracture',
+				n.x,
+				n.y,
+				(g) => {
+					sv('circle', { class: 'cl-fr-flash', r: n.r * 1.2 }, g);
+					for (let k = 0; k < 7; k++) {
+						const a = k * 51 + (n.i % 5) * 7;
+						const w = sv('g', { transform: 'rotate(' + a + ')' }, g);
+						const l = sv(
+							'line',
+							{ class: 'cl-fr-shard', x1: n.r * 0.3, y1: 0, x2: n.r * (0.8 + (k % 3) * 0.18), y2: 0, pathLength: 1 },
+							w
+						);
+						l.style.setProperty('--tx', n.r * 0.3 + 'px');
+					}
+				},
+				1100
+			);
 		}
 		function ping(n) {
 			spawn('cl-ping', n.x, n.y, (g) => sv('circle', { class: 'cl-ping-ring', r: n.r * 0.8 }, g), 1000);
@@ -324,7 +416,13 @@
 			const b = slot(r, 'cl-feed' + (i === 0 ? ' is-newest' : ''));
 			const gem = add(b, 'i', 'cl-gem');
 			add(gem, 'b');
-			return { box: b, gem: gem, title: add(b, 'span', 'cl-ft'), verdict: add(b, 'b', 'cl-fv'), ago: add(b, 'span', 'cl-fa') };
+			return {
+				box: b,
+				gem: gem,
+				title: add(b, 'span', 'cl-ft'),
+				verdict: add(b, 'b', 'cl-fv'),
+				ago: add(b, 'span', 'cl-fa'),
+			};
 		});
 
 		E.integ = slot(BOX.integ, 'cl-integ');
@@ -357,6 +455,68 @@
 		E.callout.hidden = true;
 		ov.appendChild(place(E.callout, BOX.callout));
 
+		const hitsLayer = el('div', 'cl-hits');
+		ov.appendChild(hitsLayer);
+		const H = { node: {}, feed: [], act: [] };
+		function mkHit(id, rect, label) {
+			const btn = el('button', 'cl-target');
+			btn.type = 'button';
+			btn.setAttribute('data-id', id);
+			btn.setAttribute('aria-label', label || id);
+			place(btn, rect);
+			hitsLayer.appendChild(btn);
+			return btn;
+		}
+		defs.forEach((d) => {
+			const p = NODES[d.id] || N[d.id];
+			if (!p) return;
+			const side = Math.max(28, (p.r || 12) * 2.4);
+			H.node[d.id] = mkHit(d.id, [p.x - side / 2, p.y - side / 2, side, side], labelOf[d.id] || d.id);
+		});
+		FEED.forEach((r, i) => {
+			H.feed[i] = mkHit('', r, 'Log line ' + (i + 1));
+		});
+		const actW = BOX.depth[2] / ACTS.length;
+		ACTS.forEach((a, i) => {
+			const id = 'act:' + a.id;
+			H.act[i] = mkHit(id, [BOX.depth[0] + i * actW, BOX.depth[1], actW, BOX.depth[3]], a.label);
+		});
+
+		function lastLogLine(stageId, log) {
+			for (let i = log.length - 1; i >= 0; i--) {
+				if (log[i].stage === stageId) return String(log[i].text || log[i].raw || '');
+			}
+			return '';
+		}
+
+		function pick(id) {
+			R.selected = R.selected === id ? '' : id;
+			render();
+		}
+		function onClick(ev) {
+			const hit = ev.target.closest && ev.target.closest('.cl-target');
+			if (!hit) return;
+			const id = hit.getAttribute('data-id');
+			if (id == null || id === '') {
+				const fi = H.feed.indexOf(hit);
+				if (fi < 0) return;
+				const row = (model().log || [])[(model().log || []).length - 1 - fi];
+				if (!row || !row.stage) return;
+				pick(row.stage);
+				return;
+			}
+			pick(id);
+		}
+		function onKey(ev) {
+			if (ev.key !== 'Enter' && ev.key !== ' ') return;
+			const hit = ev.target.closest && ev.target.closest('.cl-target');
+			if (!hit) return;
+			ev.preventDefault();
+			onClick(ev);
+		}
+		ov.addEventListener('click', onClick);
+		ov.addEventListener('keydown', onKey);
+
 		function statusOf(id, m) {
 			const raw = (m.stages && m.stages[id]) || 'idle';
 			if (raw === 'wip' && m.run === 'failed') return 'skip';
@@ -367,7 +527,8 @@
 
 		function ago(row, log) {
 			const last = log[log.length - 1];
-			if (!row || row.at == null || !last || last.at == null) return row && row.time ? String(row.time).replace(/^\[|\]$/g, '') : '—';
+			if (!row || row.at == null || !last || last.at == null)
+				return row && row.time ? String(row.time).replace(/^\[|\]$/g, '') : '—';
 			const sec = Math.max(0, Math.round((last.at - row.at) / 1000));
 			if (sec < 3) return 'now';
 			if (sec < 90) return sec + 's ago';
@@ -482,13 +643,31 @@
 			setv(E.gp, ratio + '%', E.grow);
 			setv(E.ipct, ratio + '%', E.integ);
 			E.ifill.style.width = ratio + '%';
-			setv(E.icap, 'Confirmed ' + done + ' of ' + total + ' stages' + (bad.fail.length ? ' · ' + bad.fail.length + ' failed' : '') + '.', E.integ);
+			setv(
+				E.icap,
+				'Confirmed ' +
+					done +
+					' of ' +
+					total +
+					' stages' +
+					(bad.fail.length ? ' · ' + bad.fail.length + ' failed' : '') +
+					'.',
+				E.integ
+			);
 			setv(E.hlive, m.host || 'waiting', E.hlive);
 			setv(E.hthru, log.length + ' total', E.hthruBox);
 			setv(E.hsys, String(m.run || 'idle').toUpperCase(), E.hsysBox);
 
 			E.feed.forEach((f, i) => {
 				const row = log[log.length - 1 - i];
+				const fh = H.feed[i];
+				if (fh) {
+					fh.disabled = !row || !row.stage;
+					if (row && row.stage) {
+						fh.setAttribute('data-id', row.stage);
+						fh.setAttribute('aria-label', (labelOf[row.stage] || row.stage) + ' log');
+					} else fh.setAttribute('data-id', '');
+				}
 				f.box.classList.toggle('is-empty', !row);
 				if (!row) {
 					f.key = '';
@@ -507,7 +686,8 @@
 				}
 				f.gem.setAttribute('data-v', v);
 				f.gem.firstChild.textContent = v === 'FAIL' ? '✕' : v === 'PASS' ? '✓' : '•';
-				f.title.textContent = 'Crystal #' + (row.n != null ? row.n : '—') + (row.stage ? ' · ' + (labelOf[row.stage] || row.stage) : '');
+				f.title.textContent =
+					'Crystal #' + (row.n != null ? row.n : '—') + (row.stage ? ' · ' + (labelOf[row.stage] || row.stage) : '');
 				f.verdict.textContent = v;
 				f.verdict.setAttribute('data-v', v);
 				f.ago.textContent = ago(row, log);
@@ -534,18 +714,89 @@
 			setv(E.stages, 'STAGES ' + done + ' / ' + total, E.depth);
 			setv(E.stamp, 'UTC ' + stamp(log));
 
-			const problem = bad.fail.length ? bad.fail[0] : bad.risk[0];
-			E.callout.hidden = !problem;
-			if (problem) {
+			const sel = R.selected;
+			let actStages = null;
+			if (sel && sel.indexOf('act:') === 0) {
+				const act = ACTS.find((a) => 'act:' + a.id === sel);
+				if (act) actStages = act.stages;
+			}
+			defs.forEach((d) => {
+				const n = N[d.id];
+				if (n) n.g.classList.toggle('is-on', d.id === sel || !!(actStages && actStages.indexOf(d.id) >= 0));
+			});
+			Object.keys(H.node).forEach((id) => {
+				H.node[id].classList.toggle('is-on', id === sel);
+			});
+			H.act.forEach((h, i) => {
+				h.classList.toggle('is-on', sel === 'act:' + ACTS[i].id);
+			});
+			H.feed.forEach((h) => {
+				const sid = h.getAttribute('data-id');
+				h.classList.toggle('is-on', !!sid && sid === sel);
+			});
+
+			if (sel) {
+				let kind = 'inspect';
+				let title = '';
 				let line = '';
-				for (let i = log.length - 1; i >= 0 && !line; i--) if (log[i].stage === problem) line = String(log[i].text || log[i].raw || '');
-				E.callout.setAttribute('data-kind', bad.fail.length ? 'fail' : 'risk');
-				setv(E.callout, (bad.fail.length ? 'FAIL' : 'RISK') + ' · ' + (labelOf[problem] || problem) + (line ? ': ' + line : ''));
+				if (actStages) {
+					const act = ACTS.find((a) => 'act:' + a.id === sel);
+					let best = 'idle';
+					actStages.forEach((id) => {
+						if (PRIORITY[st[id]] > PRIORITY[best]) best = st[id];
+					});
+					for (let i = log.length - 1; i >= 0 && !line; i--) {
+						if (actStages.indexOf(log[i].stage) >= 0) line = String(log[i].text || log[i].raw || '');
+					}
+					kind = best === 'fail' ? 'fail' : best === 'risk' ? 'risk' : 'inspect';
+					title = (act ? act.label : sel.slice(4)).toUpperCase() + ' · ' + (STATUS_WORD[best] || best).toUpperCase();
+				} else if (st[sel]) {
+					const s = st[sel];
+					line = lastLogLine(sel, log);
+					kind = s === 'fail' ? 'fail' : s === 'risk' ? 'risk' : 'inspect';
+					title = (labelOf[sel] || sel).toUpperCase() + ' · ' + (STATUS_WORD[s] || s).toUpperCase();
+				}
+				E.callout.hidden = !title;
+				E.callout.classList.add('is-inspect');
+				place(E.callout, [BOX.callout[0] - 40, BOX.callout[1] - 28, BOX.callout[2] + 80, 44]);
+				if (title) {
+					E.callout.setAttribute('data-kind', kind);
+					setv(E.callout, title + (line ? ': ' + line : ''));
+				}
+			} else {
+				E.callout.classList.remove('is-inspect');
+				place(E.callout, BOX.callout);
+				const problem = bad.fail.length ? bad.fail[0] : bad.risk[0];
+				E.callout.hidden = !problem;
+				if (problem) {
+					let line = '';
+					for (let i = log.length - 1; i >= 0 && !line; i--)
+						if (log[i].stage === problem) line = String(log[i].text || log[i].raw || '');
+					E.callout.setAttribute('data-kind', bad.fail.length ? 'fail' : 'risk');
+					setv(
+						E.callout,
+						(bad.fail.length ? 'FAIL' : 'RISK') + ' · ' + (labelOf[problem] || problem) + (line ? ': ' + line : '')
+					);
+				}
 			}
 			root.classList.toggle('freeze', stopped);
 			root.classList.toggle('has-fail', bad.fail.length > 0);
 			root.setAttribute('data-run', m.run || 'idle');
-			R.snap = { statuses: st, confirmed: done, total: total, integrity: ratio, failed: bad.fail.slice(), risks: bad.risk.slice(), levels: complete, frozen: stopped, host: m.host || '', nodes: Object.keys(N).length, edges: EDGES.length, reducedMotion: R.rm };
+			R.snap = {
+				statuses: st,
+				confirmed: done,
+				total: total,
+				integrity: ratio,
+				failed: bad.fail.slice(),
+				risks: bad.risk.slice(),
+				levels: complete,
+				frozen: stopped,
+				host: m.host || '',
+				nodes: Object.keys(N).length,
+				edges: EDGES.length,
+				reducedMotion: R.rm,
+				selected: R.selected,
+			};
 			R.first = false;
 		}
 
@@ -565,6 +816,8 @@
 			},
 			destroy() {
 				R.destroyed = true;
+				ov.removeEventListener('click', onClick);
+				ov.removeEventListener('keydown', onKey);
 				R.timers.forEach(clearTimeout);
 				R.timers = [];
 				if (R.mq && R.mq.removeEventListener) R.mq.removeEventListener('change', R.onMq);

@@ -12908,6 +12908,19 @@
    ],
    "at": "2026-11-19"
   },
+  "marcoantoniopeluqueria.com": {
+   "country": "CO",
+   "scope": "country",
+   "confidence": 0.87,
+   "by": "signals",
+   "evidence": [
+    "phone +57) 311 2147057",
+    "phone +57) 311 2147057 (legal/contact page)",
+    "address names CO",
+    "address names CO (legal/contact page)"
+   ],
+   "at": "2026-12-13"
+  },
   "marinaestrella.com": {
    "country": "ES",
    "scope": "country",
