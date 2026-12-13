@@ -21,6 +21,7 @@ test('SCOUTS and ask cadences are defined', () => {
 		'live-reports',
 		'pages-weight',
 		'url-run',
+		'issue-reports',
 		'repo-clones',
 	]);
 	for (const scout of Learn.SCOUTS) assert.ok(Learn.ASK_EVERY_MS[scout] >= 86400000);
@@ -29,6 +30,7 @@ test('SCOUTS and ask cadences are defined', () => {
 	assert.equal(Learn.normalizeScout('promoters'), 'promoter');
 	assert.equal(Learn.normalizeScout('pages'), 'pages-weight');
 	assert.equal(Learn.normalizeScout('url-run-scout'), 'url-run');
+	assert.equal(Learn.normalizeScout('issue-reports-scout'), 'issue-reports');
 	assert.equal(Learn.normalizeScout('clones'), 'repo-clones');
 });
 

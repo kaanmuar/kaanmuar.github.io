@@ -14,6 +14,7 @@ const FILES = [
 	'qa-review-pay-copy',
 	'qa-review-findings-copy',
 	'qa-review-auth',
+	'issue-report-copy',
 ];
 const LANGS = ['es', 'pt', 'de', 'fr', 'it'];
 // A string literal of either quote style that reads as English words, or a capitalised sentence (js/ is formatted by Biome).

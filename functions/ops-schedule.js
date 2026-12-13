@@ -83,6 +83,12 @@ const JOBS = [
 		what: 'URL-run health scout (#5044): canary plain/Chrome probe + optional soft preview; alert on 403/bot-protection or a failure spike; learn privately',
 	},
 	{
+		job: 'issueReportsScout',
+		cron: '25 */2 * * *',
+		gap: 2,
+		what: 'Issue reports scout (#4714 / #5248): triage Firestore issue_reports backlog, retry stalled @cursor autofix, learn privately',
+	},
+	{
 		job: 'pagesWeightScout',
 		cron: '50 6 * * *',
 		gap: 26,
