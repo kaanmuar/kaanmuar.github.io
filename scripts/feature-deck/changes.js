@@ -21,6 +21,11 @@ const CHANGES = [
 		date: '2026-12-12',
 		items: [
 			{
+				face: 'geo',
+				t: 'Maps & local named on the product',
+				d: 'URL Review now names Maps & local on the landing page, facts, and llms.txt: Google Business Profile parity with the site, Nearby rivals, and a Local fix pack from site facts—not a monthly local-SEO suite. Still six area scores.',
+			},
+			{
 				face: 'cases',
 				t: 'All twenty-one case layers on the ribbon',
 				d: 'The scrolling strip on the review page now names every layer a review can propose, including media, analytics, commerce, forms, visual, platform and API.',
