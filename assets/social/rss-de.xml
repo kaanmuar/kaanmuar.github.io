@@ -5,9 +5,364 @@
     <link>https://carlosandmunoz.com/qa-review-social-de.html</link>
     <description>Jeder Beitrag von QA-lab URL Review: Tipps, echte Website-Prüfungen und kurze Clips.</description>
     <language>de</language>
-    <lastBuildDate>Sat, 12 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 12:00:00 GMT</lastBuildDate>
     <atom:link href="https://carlosandmunoz.com/assets/social/rss-de.xml" rel="self" type="application/rss+xml"/>
     <image><url>https://carlosandmunoz.com/assets/qa-review-apple-touch-icon.png</url><title>QA-lab URL Review · Social</title><link>https://carlosandmunoz.com/qa-review-social-de.html</link></image>
+    <item>
+      <title>agmarketing.cl: 60. Die Lücke: Textkontrast.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-18/25-u-agmarketing-cl-de.html</link>
+      <guid isPermaLink="false">auto-2026-11-18/25-u-agmarketing-cl-de</guid>
+      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Website-Prüfung</category>
+      <category>Requested</category>
+      <description>Jeder geöffnete interne Link hat geantwortet, und KI-Antwort- und Such-Crawler dürfen die Startseite lesen. Doch Elemente müssen Mindestwerte beim Farbkontrast erfüllen.
+
+Was zu ändern ist: Halten Sie Fließtext bei einem Kontrastverhältnis von 4.5:1 oder mehr zum Hintergrund.
+
+Eine automatisierte Analyse öffentlicher Seiten am 18 November 2026, angefordert durch QA-lab URL Review. Eine erste Analyse, kein endgültiger Entscheid.
+Der vollständige Bericht: https://carlosandmunoz.com/qa-review.html?live=u-agmarketing-cl
+
+Prüfen Sie Ihre eigene Website: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #SoftwareTesting #DevOps #QA #Contrast #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-18/feed/25-u-agmarketing-cl.jpg" length="237115" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-18/feed/25-u-agmarketing-cl.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>alote.com.mm: 44. Die Lücke: alt-Text.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-19/24-u-alote-com-mm-de.html</link>
+      <guid isPermaLink="false">auto-2026-11-19/24-u-alote-com-mm-de</guid>
+      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Website-Prüfung</category>
+      <category>Requested</category>
+      <description>Jeder geöffnete interne Link hat geantwortet, und KI-Antwort- und Such-Crawler dürfen die Startseite lesen. Doch 1183 Bilder haben kein alt-Attribut.
+
+Wenden Sie das an: Beschreiben Sie im alt-Attribut, was jedes Bild zeigt, und nutzen Sie alt=&quot;&quot; bei rein dekorativen.
+
+Eine automatisierte Analyse öffentlicher Seiten am 19 November 2026, angefordert durch QA-lab URL Review. Eine Ausgangslage, kein Urteilsspruch.
+Der vollständige Bericht: https://carlosandmunoz.com/qa-review.html?live=u-alote-com-mm
+
+Prüfen Sie Ihre eigene Website: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #OpenSource #Chrome #QA #A11y #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/24-u-alote-com-mm.jpg" length="227967" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/24-u-alote-com-mm.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>asianmirror.lk: 62. Die Lücke: HSTS.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-20/23-u-asianmirror-lk-de.html</link>
+      <guid isPermaLink="false">auto-2026-11-20/23-u-asianmirror-lk-de</guid>
+      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Website-Prüfung</category>
+      <category>Requested</category>
+      <description>Jeder geöffnete interne Link hat geantwortet, und KI-Antwort- und Such-Crawler dürfen die Startseite lesen. Doch HSTS wird nicht gesendet.
+
+Nehmen Sie das mit: Senden Sie Strict-Transport-Security mit einem max-age von mindestens einem Jahr, damit Browser nie wieder einfaches http versuchen.
+
+Eine automatisierte Analyse öffentlicher Seiten am 20 November 2026, angefordert durch QA-lab URL Review. Eine Momentaufnahme zum Start, kein Urteil.
+Sehen Sie den vollständigen Bericht: https://carlosandmunoz.com/qa-review.html?live=u-asianmirror-lk
+
+Prüfen Sie Ihre eigene Website: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #SoftwareTesting #CyberSecurity #QA #HSTS #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/23-u-asianmirror-lk.jpg" length="229402" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/23-u-asianmirror-lk.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>bahamasair.com: 46. Die Lücke: Formular-Labels.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-20/64-u-bahamasair-com-de.html</link>
+      <guid isPermaLink="false">auto-2026-11-20/64-u-bahamasair-com-de</guid>
+      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Website-Prüfung</category>
+      <category>Requested</category>
+      <description>Jeder geöffnete interne Link hat geantwortet, und KI-Antwort- und Such-Crawler dürfen die Startseite lesen. Doch 30 Formularfelder haben kein Label.
+
+Lektion: Geben Sie jedem Eingabefeld ein sichtbares Label, verknüpft über for und id. Screenreader sagen es an, und die Tippfläche wächst.
+
+Eine automatisierte Analyse öffentlicher Seiten am 20 November 2026, angefordert durch QA-lab URL Review. Ein Ausgangspunkt, kein Urteil.
+Öffnen Sie den vollständigen Bericht: https://carlosandmunoz.com/qa-review.html?live=u-bahamasair-com
+
+Prüfen Sie Ihre eigene Website: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #Automation #DevOps #QA #Forms #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/64-u-bahamasair-com.jpg" length="238353" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/64-u-bahamasair-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>Erzielte 67 von 100. Die Lücke: JSON-LD.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-20/69-u-uvirtual-unisabana-edu-co-de.html</link>
+      <guid isPermaLink="false">auto-2026-11-20/69-u-uvirtual-unisabana-edu-co-de</guid>
+      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Website-Prüfung</category>
+      <category>Requested</category>
+      <description>Jeder geöffnete interne Link hat geantwortet, und KI-Antwort- und Such-Crawler dürfen die Startseite lesen. Aber 1 JSON-LD-Block wird nicht analysiert.
+
+Nehmen Sie das mit: Validieren Sie jeden JSON-LD-Block nach jedem Release. Ein verirrtes Komma versteckt alles.
+
+Eine automatisierte Analyse öffentlicher Seiten am 20 November 2026, angefordert durch QA-lab URL Review. Eine Ausgangslage, kein Urteilsspruch.
+Der vollständige Bericht: https://carlosandmunoz.com/qa-review.html?live=u-uvirtual-unisabana-edu-co
+
+Prüfen Sie Ihre eigene Website: https://carlosandmunoz.com/qa-review.html
+
+#StructuredData #SRE #DevOps #QA #SEO #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/69-u-uvirtual-unisabana-edu-co.jpg" length="232119" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/69-u-uvirtual-unisabana-edu-co.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>baysdental.co.nz: 62. Die Lücke: Einbettung.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-21/22-u-baysdental-co-nz-de.html</link>
+      <guid isPermaLink="false">auto-2026-11-21/22-u-baysdental-co-nz-de</guid>
+      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Website-Prüfung</category>
+      <category>Requested</category>
+      <description>Jeder geöffnete interne Link hat geantwortet, und KI-Antwort- und Such-Crawler dürfen die Startseite lesen. Doch andere Websites können die Seite einbetten.
+
+Nehmen Sie das mit: Senden Sie frame-ancestors 'self' in der CSP oder X-Frame-Options: SAMEORIGIN, damit andere Websites Ihre Seiten nicht einbetten können.
+
+Eine automatisierte Analyse öffentlicher Seiten am 21 November 2026, angefordert durch QA-lab URL Review. Eine Ausgangslage, kein Urteilsspruch.
+Der vollständige Bericht: https://carlosandmunoz.com/qa-review.html?live=u-baysdental-co-nz
+
+Prüfen Sie Ihre eigene Website: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #Vulnerability #SoftwareTesting #QA #Clickjacking #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/22-u-baysdental-co-nz.jpg" length="238099" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/22-u-baysdental-co-nz.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>boatshowrooms.com: 39. Die Lücke: HSTS.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-22/21-u-boatshowrooms-com-de.html</link>
+      <guid isPermaLink="false">auto-2026-11-22/21-u-boatshowrooms-com-de</guid>
+      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Website-Prüfung</category>
+      <category>Requested</category>
+      <description>Jede Seite hat einen Titel, und KI-Antwort- und Such-Crawler dürfen die Startseite lesen. Doch HSTS wird nicht gesendet.
+
+Fazit: Senden Sie Strict-Transport-Security mit einem max-age von mindestens einem Jahr, damit Browser nie wieder einfaches http versuchen.
+
+Eine automatisierte Analyse öffentlicher Seiten am 22 November 2026, angefordert durch QA-lab URL Review. Ein Ausgangspunkt, kein Urteil.
+Der vollständige Bericht: https://carlosandmunoz.com/qa-review.html?live=u-boatshowrooms-com
+
+Prüfen Sie Ihre eigene Website: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #SoftwareTesting #Outage #QA #HSTS #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/21-u-boatshowrooms-com.jpg" length="230319" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/21-u-boatshowrooms-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>indianschoolsohar.com: 56. Die Lücke: Formular-Labels.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-09/08-u-indianschoolsohar-com-de.html</link>
+      <guid isPermaLink="false">auto-2026-12-09/08-u-indianschoolsohar-com-de</guid>
+      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Website-Prüfung</category>
+      <category>Requested</category>
+      <description>Jeder geöffnete interne Link hat geantwortet, und KI-Antwort- und Such-Crawler dürfen die Startseite lesen. Doch 20 Formularfelder haben kein Label.
+
+Wenden Sie das an: Geben Sie jedem Eingabefeld ein sichtbares Label, verknüpft über for und id. Screenreader sagen es an, und die Tippfläche wächst.
+
+Eine automatisierte Analyse öffentlicher Seiten am 9 Dezember 2026, angefordert durch QA-lab URL Review. Eine Ausgangslage, kein Urteilsspruch.
+Der vollständige Bericht: https://carlosandmunoz.com/qa-review.html?live=u-indianschoolsohar-com
+
+Prüfen Sie Ihre eigene Website: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #SoftwareTesting #QA #Forms #A11y #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/08-u-indianschoolsohar-com.jpg" length="245076" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/08-u-indianschoolsohar-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>Erzielte 45 von 100. Die Lücke: defekte Links.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-10/06-u-journaldesaintbarth-com-de.html</link>
+      <guid isPermaLink="false">auto-2026-12-10/06-u-journaldesaintbarth-com-de</guid>
+      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Website-Prüfung</category>
+      <category>Requested</category>
+      <description>Jeder überprüfte externe Link wurde beantwortet, und KI-Antwort- und Suchcrawler können die Startseite lesen. Doch 5 interne Links führen zu einem Fehler.
+
+Wenden Sie das an: Prüfen Sie Ihre eigenen Links nach jedem Release und reparieren Sie jeden, der 404 liefert, oder leiten Sie ihn um.
+
+Eine automatisierte Analyse öffentlicher Seiten am 10 Dezember 2026, angefordert durch QA-lab URL Review. Eine erste Analyse, kein endgültiger Entscheid.
+Vollständiger Bericht: https://carlosandmunoz.com/qa-review.html?live=u-journaldesaintbarth-com
+
+Prüfen Sie Ihre eigene Website: https://carlosandmunoz.com/qa-review.html
+
+#SEO #SRE #QA #BrokenLinks #TechCommunity #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/06-u-journaldesaintbarth-com.jpg" length="236921" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/06-u-journaldesaintbarth-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>kineprospa.cl: 54. Die Lücke: Einbettung.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-11/03-u-kineprospa-cl-de.html</link>
+      <guid isPermaLink="false">auto-2026-12-11/03-u-kineprospa-cl-de</guid>
+      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Website-Prüfung</category>
+      <category>Requested</category>
+      <description>Jeder geöffnete interne Link hat geantwortet, und KI-Antwort- und Such-Crawler dürfen die Startseite lesen. Doch andere Websites können die Seite einbetten.
+
+Wenden Sie das an: Senden Sie frame-ancestors 'self' in der CSP oder X-Frame-Options: SAMEORIGIN, damit andere Websites Ihre Seiten nicht einbetten können.
+
+Eine automatisierte Analyse öffentlicher Seiten am 11 Dezember 2026, angefordert durch QA-lab URL Review. Ein Ausgangspunkt, kein Urteil.
+Öffnen Sie den vollständigen Bericht: https://carlosandmunoz.com/qa-review.html?live=u-kineprospa-cl
+
+Prüfen Sie Ihre eigene Website: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #DevOps #CyberSecurity #QA #Clickjacking #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/03-u-kineprospa-cl.jpg" length="232337" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/03-u-kineprospa-cl.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>kiwiblog.co.nz: 37. Die Lücke: Formular-Labels.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-11/12-u-kiwiblog-co-nz-de.html</link>
+      <guid isPermaLink="false">auto-2026-12-11/12-u-kiwiblog-co-nz-de</guid>
+      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Website-Prüfung</category>
+      <category>Requested</category>
+      <description>Jede Seite hat einen Titel und die Startseite liest sich auch ohne JavaScript gut. Doch 7 Formularfelder haben kein Label.
+
+Wenden Sie das an: Geben Sie jedem Eingabefeld ein sichtbares Label, verknüpft über for und id. Screenreader sagen es an, und die Tippfläche wächst.
+
+Eine automatisierte Analyse öffentlicher Seiten am 11 Dezember 2026, angefordert durch QA-lab URL Review. Ein erster Blick, kein Urteil.
+Öffnen Sie den vollständigen Bericht: https://carlosandmunoz.com/qa-review.html?live=u-kiwiblog-co-nz
+
+Prüfen Sie Ihre eigene Website: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #SoftwareTesting #QA #Forms #A11y #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/12-u-kiwiblog-co-nz.jpg" length="230166" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/12-u-kiwiblog-co-nz.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>langhamhotels.com: 36. Die Lücke: JSON-LD.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-12/01-u-langhamhotels-com-de.html</link>
+      <guid isPermaLink="false">auto-2026-12-12/01-u-langhamhotels-com-de</guid>
+      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Website-Prüfung</category>
+      <category>Requested</category>
+      <description>Jeder geöffnete interne Link hat geantwortet, und KI-Antwort- und Such-Crawler dürfen die Startseite lesen. Doch 10 JSON-LD-Blöcke lassen sich nicht parsen.
+
+Fazit: Validieren Sie jeden JSON-LD-Block nach jedem Release. Ein verirrtes Komma versteckt alles.
+
+Eine automatisierte Analyse öffentlicher Seiten am 12 Dezember 2026, angefordert durch QA-lab URL Review. Eine erste Analyse, kein endgültiger Entscheid.
+Vollständiger Bericht: https://carlosandmunoz.com/qa-review.html?live=u-langhamhotels-com
+
+Prüfen Sie Ihre eigene Website: https://carlosandmunoz.com/qa-review.html
+
+#StructuredData #DevOps #Automation #QA #SEO #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-12/feed/01-u-langhamhotels-com.jpg" length="231904" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-12/feed/01-u-langhamhotels-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>lantransporte.com.co: 55. Die Lücke: defekte Links.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-12/02-u-lantransporte-com-co-de.html</link>
+      <guid isPermaLink="false">auto-2026-12-12/02-u-lantransporte-com-co-de</guid>
+      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Website-Prüfung</category>
+      <category>Requested</category>
+      <description>Jede Seite hat einen Titel, und KI-Antwort- und Such-Crawler dürfen die Startseite lesen. Doch 8 interne Links führen zu einem Fehler.
+
+Die Lektion für jedes Team: Prüfen Sie Ihre eigenen Links nach jedem Release und reparieren Sie jeden, der 404 liefert, oder leiten Sie ihn um.
+
+Eine automatisierte Analyse öffentlicher Seiten am 12 Dezember 2026, angefordert durch QA-lab URL Review. Eine Momentaufnahme zum Start, kein Urteil.
+Der vollständige Bericht: https://carlosandmunoz.com/qa-review.html?live=u-lantransporte-com-co
+
+Prüfen Sie Ihre eigene Website: https://carlosandmunoz.com/qa-review.html
+
+#SEO #SoftwareTesting #DevOps #QA #BrokenLinks #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-12/feed/02-u-lantransporte-com-co.jpg" length="237667" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-12/feed/02-u-lantransporte-com-co.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>laprovence.com: 64. Die Lücke: Button-Namen.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-12/06-u-laprovence-com-de.html</link>
+      <guid isPermaLink="false">auto-2026-12-12/06-u-laprovence-com-de</guid>
+      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Website-Prüfung</category>
+      <category>Requested</category>
+      <description>Jeder geöffnete interne Link hat geantwortet, und KI-Antwort- und Such-Crawler dürfen die Startseite lesen. Doch Buttons brauchen erkennbaren Text.
+
+Lektion: Geben Sie jedem Button Text oder ein aria-label, damit ein Screenreader ihn ansagen kann.
+
+Eine automatisierte Analyse öffentlicher Seiten am 12 Dezember 2026, angefordert durch QA-lab URL Review. Eine Momentaufnahme zum Start, kein Urteil.
+Der vollständige Bericht: https://carlosandmunoz.com/qa-review.html?live=u-laprovence-com
+
+Prüfen Sie Ihre eigene Website: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #Programming #OpenSource #QA #A11y #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-12/feed/06-u-laprovence-com.jpg" length="236050" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-12/feed/06-u-laprovence-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>lascanasrestaurant.com: 56. Die Lücke: Bildformate.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-12/12-u-lascanasrestaurant-com-de.html</link>
+      <guid isPermaLink="false">auto-2026-12-12/12-u-lascanasrestaurant-com-de</guid>
+      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Website-Prüfung</category>
+      <category>Requested</category>
+      <description>Jeder geöffnete interne Link hat geantwortet, und KI-Antwort- und Such-Crawler dürfen die Startseite lesen. Aber 33 Bilder werden nicht als WebP oder AVIF bereitgestellt.
+
+Nehmen Sie das mit: Stellen Sie WebP oder AVIF über das CDN oder den Image-Dienst bereit. es ist etwa 30% kleiner als JPEG bei gleicher Qualität.
+
+Eine automatisierte Analyse öffentlicher Seiten am 12 Dezember 2026, angefordert durch QA-lab URL Review. Eine erste Analyse, kein endgültiger Entscheid.
+Der vollständige Bericht: https://carlosandmunoz.com/qa-review.html?live=u-lascanasrestaurant-com
+
+Prüfen Sie Ihre eigene Website: https://carlosandmunoz.com/qa-review.html
+
+#WebPerformance #Cloudflare #SoftwareTesting #QA #Images #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-12/feed/12-u-lascanasrestaurant-com.jpg" length="252636" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-12/feed/12-u-lascanasrestaurant-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>Sehen Sie sich vor einer vollständigen Bereinigung die öffentliche Seite an.</title>
+      <link>https://carlosandmunoz.com/social/problem-seeds-2026-12b/03-seed-10-soft-preview-de.html</link>
+      <guid isPermaLink="false">problem-seeds-2026-12b/03-seed-10-soft-preview-de</guid>
+      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site-Problem</category>
+      <category>QA</category>
+      <description>Teams streiten anhand von Screenshots und Inszenierungen. Eine Soft-Vorschau der Live-URL zeigt jedem, wie Messgeräte und das Top-Ergebnis aussehen – noch kein Konto, noch keine Verpflichtung zu einem Bereinigungsplan.
+
+Lektion: Ihre Website sieht für Sie gut aus — die öffentliche URL sagt oft etwas anderes. Beliebige URL für eine Soft-Vorschau — kein Konto nötig.
+
+Soft-Vorschau: https://carlosandmunoz.com/qa-review.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=problem-seeds-2026-12b&amp;utm_content=seed-10-soft-preview&amp;utm_term=soft_preview
+
+Ein Ausgangspunkt, kein Urteil.
+
+#QA #JavaScript #OpenSource #URLReview #WebDev #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12b/feed/03-seed-10-soft-preview.jpg" length="235582" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12b/feed/03-seed-10-soft-preview.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>Debians Suchfeld bleibt namenlos.</title>
+      <link>https://carlosandmunoz.com/social/runs-100/45-debian-de.html</link>
+      <guid isPermaLink="false">runs-100/45-debian-de</guid>
+      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Website-Prüfung</category>
+      <category>Worldwide</category>
+      <description>security.txt, nosniff, eine no-referrer-Policy und Framing nur vom eigenen Origin. Doch das Suchfeld auf den analysierten Seiten hat weder label noch aria-label oder title, also sagen Screenreader ein unbenanntes Feld an.
+
+Die Lektion für jedes Team: Ergänzen Sie &lt;label for&gt; oder aria-label=&quot;Search&quot; am Feld. Ein Attribut macht es per Sprache bedienbar.
+
+Eine automatisierte Analyse öffentlicher Seiten am 19. Okt. 2026. Ein Ausgangspunkt, kein Urteil.
+So funktioniert die Prüfung, Schritt für Schritt: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=debian
+
+#Accessibility #A11y #Forms #QA #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/45-debian.jpg" length="244644" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/45-debian.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>Ubuntu spricht Markdown und verrät sein nginx.</title>
+      <link>https://carlosandmunoz.com/social/runs-100/46-ubuntu-de.html</link>
+      <guid isPermaLink="false">runs-100/46-ubuntu-de</guid>
+      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Website-Prüfung</category>
+      <category>Worldwide</category>
+      <description>robots.txt verweist KI-Crawler auf Markdown-Versionen der Seiten, Port 80 ist geschlossen und die CSP beginnt bei default-src 'self'. Doch der Server-Header lautet nginx/1.14.0 (Ubuntu) und nennt damit eine exakte Version.
+
+Die Lektion für jedes Team: Schalten Sie Versionsangaben ab (server_tokens off in nginx). Exakte Versionen machen es leicht, bekannte Schwachstellen zuzuordnen.
+
+Eine automatisierte Analyse öffentlicher Seiten am 19. Okt. 2026. Ein Ausgangspunkt, kein Urteil.
+So funktioniert die Prüfung, Schritt für Schritt: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=ubuntu
+
+#WebSecurity #GEO #OpenSource #QA #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/46-ubuntu.jpg" length="257740" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/46-ubuntu.jpg" medium="image" type="image/jpeg"/>
+    </item>
     <item>
       <title>azzawizahnaesthetik.at: 63. Die Lücke: HSTS.</title>
       <link>https://carlosandmunoz.com/social/auto-2026-11-20/58-u-azzawizahnaesthetik-at-de.html</link>
@@ -637,367 +992,6 @@ Prüfen Sie Ihre eigene Website: https://carlosandmunoz.com/qa-review.html
 #WebSecurity #SoftwareTesting #DevOps #QA #HSTS #QAlab</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-18/feed/22-u-agencyestrategia360-com.jpg" length="233425" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-18/feed/22-u-agencyestrategia360-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>almaspaysalon.cl: 52. Die Lücke: Formular-Labels.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-19/21-u-almaspaysalon-cl-de.html</link>
-      <guid isPermaLink="false">auto-2026-11-19/21-u-almaspaysalon-cl-de</guid>
-      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Website-Prüfung</category>
-      <category>Requested</category>
-      <description>Jeder geöffnete interne Link hat geantwortet, und Crawler für Modelltraining sind bewusst blockiert. Doch 20 Formularfelder haben kein Label.
-
-Fazit: Geben Sie jedem Eingabefeld ein sichtbares Label, verknüpft über for und id. Screenreader sagen es an, und die Tippfläche wächst.
-
-Eine automatisierte Analyse öffentlicher Seiten am 19 November 2026, angefordert durch QA-lab URL Review. Eine Momentaufnahme zum Start, kein Urteil.
-Der vollständige Bericht: https://carlosandmunoz.com/qa-review.html?live=u-almaspaysalon-cl
-
-Prüfen Sie Ihre eigene Website: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #DevOps #SoftwareTesting #QA #Forms #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/21-u-almaspaysalon-cl.jpg" length="239069" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/21-u-almaspaysalon-cl.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>ashforddentalpr.com: 61. Die Lücke: noindex.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-20/20-u-ashforddentalpr-com-de.html</link>
-      <guid isPermaLink="false">auto-2026-11-20/20-u-ashforddentalpr-com-de</guid>
-      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Website-Prüfung</category>
-      <category>Requested</category>
-      <description>Jeder überprüfte externe Link wurde beantwortet, und KI-Antwort- und Suchcrawler können die Startseite lesen. Aber die Startseite weist Suchmaschinen an, sie nicht zu indizieren.
-
-Fazit: Überprüfen Sie absichtlich jeden Noindex und entfernen Sie ihn von den Seiten, die Sie finden möchten.
-
-Eine automatisierte Analyse öffentlicher Seiten am 20 November 2026, angefordert durch QA-lab URL Review. Eine Ausgangslage, kein Urteilsspruch.
-Öffnen Sie den vollständigen Bericht: https://carlosandmunoz.com/qa-review.html?live=u-ashforddentalpr-com
-
-Prüfen Sie Ihre eigene Website: https://carlosandmunoz.com/qa-review.html
-
-#SEO #DevOps #OpenSource #QA #SERP #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/20-u-ashforddentalpr-com.jpg" length="240536" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/20-u-ashforddentalpr-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>autocarejersey.com: 80. Die Lücke: Ziele antippen.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-20/46-u-autocarejersey-com-de.html</link>
-      <guid isPermaLink="false">auto-2026-11-20/46-u-autocarejersey-com-de</guid>
-      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Website-Prüfung</category>
-      <category>Requested</category>
-      <description>Jeder geöffnete interne Link hat geantwortet, und KI-Antwort- und Such-Crawler dürfen die Startseite lesen. Alle Touch-Ziele müssen jedoch 24px groß sein oder ausreichend Platz lassen.
-
-Wenden Sie das an: Machen Sie jeden Link und jede Schaltfläche mindestens 24 mal 24 Pixel groß, mit Abstand dazwischen.
-
-Eine automatisierte Analyse öffentlicher Seiten am 20 November 2026, angefordert durch QA-lab URL Review. Ein Ausgangspunkt, kein Urteil.
-Sehen Sie den vollständigen Bericht: https://carlosandmunoz.com/qa-review.html?live=u-autocarejersey-com
-
-Prüfen Sie Ihre eigene Website: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #Programming #DevOps #QA #MobileUX #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/46-u-autocarejersey-com.jpg" length="243527" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/46-u-autocarejersey-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>avellanedaropa.com: 53. Die Lücke: Formular-Labels.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-20/51-u-avellanedaropa-com-de.html</link>
-      <guid isPermaLink="false">auto-2026-11-20/51-u-avellanedaropa-com-de</guid>
-      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Website-Prüfung</category>
-      <category>Requested</category>
-      <description>Jeder geöffnete interne Link hat geantwortet, und KI-Antwort- und Such-Crawler dürfen die Startseite lesen. Doch 49 Formularfelder haben kein Label.
-
-Nehmen Sie das mit: Geben Sie jedem Eingabefeld ein sichtbares Label, verknüpft über for und id. Screenreader sagen es an, und die Tippfläche wächst.
-
-Eine automatisierte Analyse öffentlicher Seiten am 20 November 2026, angefordert durch QA-lab URL Review. Ein erster Blick, kein Urteil.
-Sehen Sie den vollständigen Bericht: https://carlosandmunoz.com/qa-review.html?live=u-avellanedaropa-com
-
-Prüfen Sie Ihre eigene Website: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #Automation #DevOps #QA #Forms #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/51-u-avellanedaropa-com.jpg" length="244127" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/51-u-avellanedaropa-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>basketusa.com: 71. Die Lücke: Textkontrast.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-21/19-u-basketusa-com-de.html</link>
-      <guid isPermaLink="false">auto-2026-11-21/19-u-basketusa-com-de</guid>
-      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Website-Prüfung</category>
-      <category>Requested</category>
-      <description>Jeder geöffnete interne Link hat geantwortet, und KI-Antwort- und Such-Crawler dürfen die Startseite lesen. Doch Elemente müssen Mindestwerte beim Farbkontrast erfüllen.
-
-Lektion: Halten Sie Fließtext bei einem Kontrastverhältnis von 4.5:1 oder mehr zum Hintergrund.
-
-Eine automatisierte Analyse öffentlicher Seiten am 21 November 2026, angefordert durch QA-lab URL Review. Ein Ausgangspunkt, kein Urteil.
-Öffnen Sie den vollständigen Bericht: https://carlosandmunoz.com/qa-review.html?live=u-basketusa-com
-
-Prüfen Sie Ihre eigene Website: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #DevOps #QA #Contrast #A11y #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/19-u-basketusa-com.jpg" length="234307" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/19-u-basketusa-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>bna.com.ar: 39. Die Lücke: der Sitemap-Host.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-22/18-u-bna-com-ar-de.html</link>
-      <guid isPermaLink="false">auto-2026-11-22/18-u-bna-com-ar-de</guid>
-      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Website-Prüfung</category>
-      <category>Requested</category>
-      <description>Jeder geöffnete interne Link hat geantwortet, und KI-Antwort- und Such-Crawler dürfen die Startseite lesen. Aber 421 Sitemap-URLs verweisen auf einen anderen Host oder ein anderes Schema.
-
-Nehmen Sie das mit: Stellen Sie sitemap.xml vom selben Host wie die aufgelisteten Seiten bereit und benennen Sie es in robots.txt.
-
-Eine automatisierte Analyse öffentlicher Seiten am 22 November 2026, angefordert durch QA-lab URL Review. Eine Momentaufnahme zum Start, kein Urteil.
-Öffnen Sie den vollständigen Bericht: https://carlosandmunoz.com/qa-review.html?live=u-bna-com-ar
-
-Prüfen Sie Ihre eigene Website: https://carlosandmunoz.com/qa-review.html
-
-#SEO #Automation #SoftwareTesting #QA #Sitemap #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/18-u-bna-com-ar.jpg" length="237800" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/18-u-bna-com-ar.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>deliveroo.it: 45. Die Lücke: Seitentitel.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-28/12-u-deliveroo-it-de.html</link>
-      <guid isPermaLink="false">auto-2026-11-28/12-u-deliveroo-it-de</guid>
-      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Website-Prüfung</category>
-      <category>Requested</category>
-      <description>Jeder geöffnete interne Link hat geantwortet, und KI-Antwort- und Such-Crawler dürfen die Startseite lesen. Doch 1 Seite hat keinen Titel.
-
-Lektion: Geben Sie jeder Seite einen eindeutigen Titel mit etwa 60 Zeichen: zuerst die Seite, dann die Website.
-
-Eine automatisierte Analyse öffentlicher Seiten am 28 November 2026, angefordert durch QA-lab URL Review. Ein Ausgangspunkt, kein Urteil.
-Der vollständige Bericht: https://carlosandmunoz.com/qa-review.html?live=u-deliveroo-it
-
-Prüfen Sie Ihre eigene Website: https://carlosandmunoz.com/qa-review.html
-
-#SEO #Automation #DevOps #QA #Titles #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-28/feed/12-u-deliveroo-it.jpg" length="226369" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-28/feed/12-u-deliveroo-it.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>destapesdecanerias.com: 50. Die Lücke: HSTS.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-29/11-u-destapesdecanerias-com-de.html</link>
-      <guid isPermaLink="false">auto-2026-11-29/11-u-destapesdecanerias-com-de</guid>
-      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Website-Prüfung</category>
-      <category>Requested</category>
-      <description>Jeder überprüfte externe Link wurde beantwortet, und KI-Antwort- und Suchcrawler können die Startseite lesen. Doch HSTS wird nicht gesendet.
-
-Wenden Sie das an: Senden Sie Strict-Transport-Security mit einem max-age von mindestens einem Jahr, damit Browser nie wieder einfaches http versuchen.
-
-Eine automatisierte Analyse öffentlicher Seiten am 29 November 2026, angefordert durch QA-lab URL Review. Eine erste Analyse, kein endgültiger Entscheid.
-Bericht: https://carlosandmunoz.com/qa-review.html?live=u-destapesdecanerias-com
-
-Prüfen Sie Ihre eigene Website: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #DevOps #SoftwareTesting #QA #HSTS #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-29/feed/11-u-destapesdecanerias-com.jpg" length="238013" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-29/feed/11-u-destapesdecanerias-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>friomaxsrl.com: 60. Die Lücke: Seitentitel.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-05/11-u-friomaxsrl-com-de.html</link>
-      <guid isPermaLink="false">auto-2026-12-05/11-u-friomaxsrl-com-de</guid>
-      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Website-Prüfung</category>
-      <category>Requested</category>
-      <description>Eine Sitemap antwortet mit gültigen URLs und KI-Antwort- und Suchcrawler können die Startseite lesen. Doch 1 Seite hat keinen Titel.
-
-Nehmen Sie das mit: Geben Sie jeder Seite einen eindeutigen Titel mit etwa 60 Zeichen: zuerst die Seite, dann die Website.
-
-Eine automatisierte Analyse öffentlicher Seiten am 5 Dezember 2026, angefordert durch QA-lab URL Review. Eine erste Analyse, kein endgültiger Entscheid.
-Der vollständige Bericht: https://carlosandmunoz.com/qa-review.html?live=u-friomaxsrl-com
-
-Prüfen Sie Ihre eigene Website: https://carlosandmunoz.com/qa-review.html
-
-#SEO #SoftwareTesting #DevOps #QA #Titles #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-05/feed/11-u-friomaxsrl-com.jpg" length="227203" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-05/feed/11-u-friomaxsrl-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>friopanama.com: 49. Die Lücke: Button-Namen.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-05/12-u-friopanama-com-de.html</link>
-      <guid isPermaLink="false">auto-2026-12-05/12-u-friopanama-com-de</guid>
-      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Website-Prüfung</category>
-      <category>Requested</category>
-      <description>Jede Seite hat einen Titel, und KI-Antwort- und Such-Crawler dürfen die Startseite lesen. Doch Buttons brauchen erkennbaren Text.
-
-Was zu ändern ist: Geben Sie jedem Button Text oder ein aria-label, damit ein Screenreader ihn ansagen kann.
-
-Eine automatisierte Analyse öffentlicher Seiten am 5 Dezember 2026, angefordert durch QA-lab URL Review. Eine erste Analyse, kein endgültiger Entscheid.
-Vollständiger Bericht: https://carlosandmunoz.com/qa-review.html?live=u-friopanama-com
-
-Prüfen Sie Ihre eigene Website: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #JavaScript #SoftwareTesting #QA #A11y #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-05/feed/12-u-friopanama-com.jpg" length="230053" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-05/feed/12-u-friopanama-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>gitana.lt: 39. Die Lücke: der Sitemap-Host.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-06/09-u-gitana-lt-de.html</link>
-      <guid isPermaLink="false">auto-2026-12-06/09-u-gitana-lt-de</guid>
-      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Website-Prüfung</category>
-      <category>Requested</category>
-      <description>Jede Seite hat einen Titel, und KI-Antwort- und Such-Crawler dürfen die Startseite lesen. Aber 1867 Sitemap-URLs verweisen auf einen anderen Host oder ein anderes Schema.
-
-Lektion: Stellen Sie sitemap.xml vom selben Host wie die aufgelisteten Seiten bereit und benennen Sie es in robots.txt.
-
-Eine automatisierte Analyse öffentlicher Seiten am 6 Dezember 2026, angefordert durch QA-lab URL Review. Eine Momentaufnahme zum Start, kein Urteil.
-Vollständiger Bericht: https://carlosandmunoz.com/qa-review.html?live=u-gitana-lt
-
-Prüfen Sie Ihre eigene Website: https://carlosandmunoz.com/qa-review.html
-
-#SEO #Programming #SoftwareTesting #QA #Sitemap #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-06/feed/09-u-gitana-lt.jpg" length="231502" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-06/feed/09-u-gitana-lt.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>givamblog.com: 50. Die Lücke: Textkontrast.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-06/10-u-givamblog-com-de.html</link>
-      <guid isPermaLink="false">auto-2026-12-06/10-u-givamblog-com-de</guid>
-      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Website-Prüfung</category>
-      <category>Requested</category>
-      <description>Jeder geöffnete interne Link hat geantwortet, und KI-Antwort- und Such-Crawler dürfen die Startseite lesen. Doch Elemente müssen Mindestwerte beim Farbkontrast erfüllen.
-
-Was zu ändern ist: Halten Sie Fließtext bei einem Kontrastverhältnis von 4.5:1 oder mehr zum Hintergrund.
-
-Eine automatisierte Analyse öffentlicher Seiten am 6 Dezember 2026, angefordert durch QA-lab URL Review. Ein Ausgangspunkt, kein Urteil.
-Öffnen Sie den vollständigen Bericht: https://carlosandmunoz.com/qa-review.html?live=u-givamblog-com
-
-Prüfen Sie Ihre eigene Website: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #SoftwareTesting #DevOps #QA #Contrast #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-06/feed/10-u-givamblog-com.jpg" length="235070" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-06/feed/10-u-givamblog-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>importwagen.ad: 42. Die Lücke: Formular-Labels.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-09/01-u-importwagen-ad-de.html</link>
-      <guid isPermaLink="false">auto-2026-12-09/01-u-importwagen-ad-de</guid>
-      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Website-Prüfung</category>
-      <category>Requested</category>
-      <description>Jeder geöffnete interne Link hat geantwortet, und KI-Antwort- und Such-Crawler dürfen die Startseite lesen. Doch 52 Formularfelder haben kein Label.
-
-Nehmen Sie das mit: Geben Sie jedem Eingabefeld ein sichtbares Label, verknüpft über for und id. Screenreader sagen es an, und die Tippfläche wächst.
-
-Eine automatisierte Analyse öffentlicher Seiten am 9 Dezember 2026, angefordert durch QA-lab URL Review. Ein erster Blick, kein Urteil.
-Vollständiger Bericht: https://carlosandmunoz.com/qa-review.html?live=u-importwagen-ad
-
-Prüfen Sie Ihre eigene Website: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #Outage #QA #Forms #A11y #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/01-u-importwagen-ad.jpg" length="238429" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/01-u-importwagen-ad.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Erzielte 68 von 100. Die Lücke: veraltete Bibliotheken.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-09/02-u-impulseelectricalenterprise-com-de.html</link>
-      <guid isPermaLink="false">auto-2026-12-09/02-u-impulseelectricalenterprise-com-de</guid>
-      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Website-Prüfung</category>
-      <category>Requested</category>
-      <description>Jeder geöffnete interne Link hat geantwortet, und KI-Antwort- und Such-Crawler dürfen die Startseite lesen. Aber next.js 16.2.6 weist bekannte Mängel auf.
-
-Die Lektion für jedes Team: Prüfen Sie bei jedem Release Frontend-Bibliotheken gegen eine Liste bekannter Schwachstellen und aktualisieren Sie die markierten.
-
-Eine automatisierte Analyse öffentlicher Seiten am 9 Dezember 2026, angefordert durch QA-lab URL Review. Eine Momentaufnahme zum Start, kein Urteil.
-Vollständiger Bericht: https://carlosandmunoz.com/qa-review.html?live=u-impulseelectricalenterprise-com
-
-Prüfen Sie Ihre eigene Website: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #Programming #WebDev #QA #Dependencies #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/02-u-impulseelectricalenterprise-com.jpg" length="241479" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/02-u-impulseelectricalenterprise-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>in4s.net: 36. Die Lücke: Zugriff für KI-Crawler.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-09/03-u-in4s-net-de.html</link>
-      <guid isPermaLink="false">auto-2026-12-09/03-u-in4s-net-de</guid>
-      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Website-Prüfung</category>
-      <category>Requested</category>
-      <description>Jede Seite hat einen Titel, und Crawler fürs Modelltraining sind bewusst gesperrt. Aber 1 KI-Antwort oder Such-Crawler ist blockiert.
-
-Was zu ändern ist: Entscheiden Sie in robots.txt pro Bot: Lassen Sie die Antwortmaschinen zu, von denen Sie zitiert werden wollen, und blockieren Sie nur Trainings-Crawler.
-
-Eine automatisierte Analyse öffentlicher Seiten am 9 Dezember 2026, angefordert durch QA-lab URL Review. Eine Ausgangslage, kein Urteilsspruch.
-Bericht: https://carlosandmunoz.com/qa-review.html?live=u-in4s-net
-
-Prüfen Sie Ihre eigene Website: https://carlosandmunoz.com/qa-review.html
-
-#GEO #DevOps #SoftwareTesting #QA #AISearch #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/03-u-in4s-net.jpg" length="226684" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/03-u-in4s-net.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>inadeh.edu.pa: 38. Die Lücke: der Sitemap-Host.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-09/04-u-inadeh-edu-pa-de.html</link>
-      <guid isPermaLink="false">auto-2026-12-09/04-u-inadeh-edu-pa-de</guid>
-      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Website-Prüfung</category>
-      <category>Requested</category>
-      <description>Jeder geöffnete interne Link hat geantwortet, und KI-Antwort- und Such-Crawler dürfen die Startseite lesen. Aber 232 Sitemap-URLs verweisen auf einen anderen Host oder ein anderes Schema.
-
-Die Lektion für jedes Team: Stellen Sie sitemap.xml vom selben Host wie die aufgelisteten Seiten bereit und benennen Sie es in robots.txt.
-
-Eine automatisierte Analyse öffentlicher Seiten am 9 Dezember 2026, angefordert durch QA-lab URL Review. Ein Ausgangspunkt, kein Urteil.
-Bericht: https://carlosandmunoz.com/qa-review.html?live=u-inadeh-edu-pa
-
-Prüfen Sie Ihre eigene Website: https://carlosandmunoz.com/qa-review.html
-
-#SEO #DevOps #SoftwareTesting #QA #Sitemap #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/04-u-inadeh-edu-pa.jpg" length="240695" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/04-u-inadeh-edu-pa.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>inexchange.com: 57. Die Lücke: Einbettung.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-09/09-u-inexchange-com-de.html</link>
-      <guid isPermaLink="false">auto-2026-12-09/09-u-inexchange-com-de</guid>
-      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Website-Prüfung</category>
-      <category>Requested</category>
-      <description>Jeder geöffnete interne Link hat geantwortet, und KI-Antwort- und Such-Crawler dürfen die Startseite lesen. Doch andere Websites können die Seite einbetten.
-
-Die Lektion für jedes Team: Senden Sie frame-ancestors 'self' in der CSP oder X-Frame-Options: SAMEORIGIN, damit andere Websites Ihre Seiten nicht einbetten können.
-
-Eine automatisierte Analyse öffentlicher Seiten am 9 Dezember 2026, angefordert durch QA-lab URL Review. Eine Ausgangslage, kein Urteilsspruch.
-Bericht: https://carlosandmunoz.com/qa-review.html?live=u-inexchange-com
-
-Prüfen Sie Ihre eigene Website: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #ZeroDay #CyberSecurity #QA #Clickjacking #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/09-u-inexchange-com.jpg" length="233535" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-09/feed/09-u-inexchange-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Die meisten Testpläne decken das Funktionale ab und vergessen die anderen zwanzig Arten.</title>
-      <link>https://carlosandmunoz.com/social/launch-2026-10/de/layers.html</link>
-      <guid isPermaLink="false">launch-2026-10/de/layers</guid>
-      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Produkt</category>
-      <description>Aus einer öffentlichen Adresse schlägt QA-lab URL Review Fälle in 21 Arten vor: Funktion, Inhalt, Links, Formulare, Barrierefreiheit, Sicherheit, Datenschutz, SEO, GEO, Performance, Last, Mobil, Internationalisierung, Resilienz, Kompatibilität, Medien, Analytics, Commerce, Visuell, Plattform und API.
-
-→ Nur behalten, was Sie ausführen
-→ Der Preis folgt dem, was Sie behalten
-→ Jeder Fall sagt, warum er da ist
-
-Erste Prüfung inklusive · 20 Seiten · 2 Links tief
-Sie schlägt Testfälle aus einer öffentlichen Lesung vor. Sie führt sie nicht aus, meldet sich nicht an, sendet keine Formulare und erzeugt keine Last.
-
-Mit einer öffentlichen URL testen: https://carlosandmunoz.com/qa-review-de.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=url-review-layers&amp;utm_content=de
-
-#Softwaretest #QA #Testautomatisierung #TestCoverage #TestDesign</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/launch-2026-10/de/layers-portrait.jpg" length="214216" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/launch-2026-10/de/layers-portrait.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

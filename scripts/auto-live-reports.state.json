@@ -1,5 +1,5 @@
 {
- "since": "2026-12-12T01:23:10.085Z",
+ "since": "2026-12-13T00:19:49.312Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
@@ -796,14 +796,30 @@
   "lapsi.al": "2026-12-12",
   "larelojeria.cl": "2026-12-12",
   "lasalle.edu.co": "2026-12-12",
-  "lascanasrestaurant.com": "2026-12-12"
+  "lascanasrestaurant.com": "2026-12-12",
+  "login.gov": "2026-12-13",
+  "liveonlineradio.net": "2026-12-13",
+  "livepriceofgold.com": "2026-12-13",
+  "lkelectricinc.com": "2026-12-13",
+  "lmc84bd.com": "2026-12-13",
+  "loginter.com.ar": "2026-12-13",
+  "logistica-central.com.ar": "2026-12-13",
+  "logisticanorte.com.ar": "2026-12-13",
+  "looksharpstore.co.nz": "2026-12-13",
+  "logisticasa.cl": "2026-12-13",
+  "logisticavw.com.ar": "2026-12-13",
+  "logisticchile.cl": "2026-12-13"
  },
  "recent": [
-  "pf-img-format",
-  "pf-img-size",
-  "an-firing",
+  "pf-home",
+  "seo-broken-links",
   "geo-crawlers",
-  "a11y-labels"
+  "pf-field",
+  "an-consent"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2026-12-13",
+  "count": 12,
+  "at": "2026-12-13T00:22:28.463Z"
+ }
 }

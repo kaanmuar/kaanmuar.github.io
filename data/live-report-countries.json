@@ -470,6 +470,19 @@
    ],
    "at": "2026-12-02"
   },
+  "agenciatraveluphn.com": {
+   "country": "HN",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry HN",
+    "phone +504 8882-2980",
+    "phone +504 8882-2980 (legal/contact page)",
+    "Google Maps link in HN"
+   ],
+   "at": "2026-12-13"
+  },
   "agencyestrategia360.com": {
    "country": "ES",
    "scope": "country",
@@ -2571,6 +2584,18 @@
     "phone +1-929-460-9789 (legal/contact page)"
    ],
    "at": "2026-11-09"
+  },
+  "brotgt.com": {
+   "country": "GT",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry GT",
+    "phone +5022356-8500",
+    "written in es, spoken in GT"
+   ],
+   "at": "2026-12-13"
   },
   "brown-industry.com": {
    "country": "EC",
@@ -9524,6 +9549,18 @@
    ],
    "at": "2026-11-09"
   },
+  "guijarros.com": {
+   "country": "HN",
+   "scope": "country",
+   "confidence": 0.94,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry HN",
+    "address names HN (legal/contact page)",
+    "written in es, spoken in HN"
+   ],
+   "at": "2026-12-13"
+  },
   "gutenberg.org": {
    "country": "",
    "scope": "worldwide",
@@ -10673,6 +10710,19 @@
    ],
    "at": "2026-11-09"
   },
+  "inbers.com": {
+   "country": "GT",
+   "scope": "country",
+   "confidence": 0.88,
+   "by": "signals",
+   "evidence": [
+    "phone +50223156868",
+    "phone +50223156868 (legal/contact page)",
+    "Google Maps link in GT (legal/contact page)",
+    "address names GT (legal/contact page)"
+   ],
+   "at": "2026-12-13"
+  },
   "inboundgroupca.com": {
    "country": "CN",
    "scope": "country",
@@ -10721,6 +10771,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-13"
+  },
+  "informaconnect.com": {
+   "country": "GB",
+   "scope": "country",
+   "confidence": 0.91,
+   "by": "signals",
+   "evidence": [
+    "registered in the UK printed",
+    "registered in the UK printed (legal/contact page)",
+    "prices in £",
+    "written in en, spoken in GB"
+   ],
+   "at": "2026-12-13"
   },
   "infotechtutoriais.com": {
    "country": "BR",
@@ -12581,6 +12644,19 @@
    ],
    "at": "2026-11-09"
   },
+  "lowendigital.com": {
+   "country": "HN",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry HN",
+    "phone +504 9433-9467",
+    "phone +504 9433-9467 (legal/contact page)",
+    "address names HN"
+   ],
+   "at": "2026-12-13"
+  },
   "loyalpty.com": {
    "country": "PA",
    "scope": "country",
@@ -12879,6 +12955,18 @@
     "address names BO (legal/contact page)"
    ],
    "at": "2026-11-29"
+  },
+  "marketingymedioshn.com": {
+   "country": "HN",
+   "scope": "country",
+   "confidence": 0.94,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry HN",
+    "address names HN (legal/contact page)",
+    "written in es, spoken in HN"
+   ],
+   "at": "2026-12-13"
   },
   "martindepannage.be": {
    "country": "BE",
@@ -17240,6 +17328,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-15"
+  },
+  "redinmobiliariahn.com": {
+   "country": "HN",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry HN",
+    "phone +(504) 3164-1993",
+    "phone +50431641993 (legal/contact page)",
+    "address names HN"
+   ],
+   "at": "2026-12-13"
   },
   "refix.com.sv": {
    "country": "SV",
@@ -23125,6 +23226,19 @@
     "phone +221 772775454 (legal/contact page)"
    ],
    "at": "2026-11-09"
+  },
+  "wizposlatam.com": {
+   "country": "HN",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry HN",
+    "schema.org addressCountry HN (legal/contact page)",
+    "phone +504 3195-4568",
+    "phone +504 3195-4568 (legal/contact page)"
+   ],
+   "at": "2026-12-13"
   },
   "woooweb.com": {
    "country": "CR",
