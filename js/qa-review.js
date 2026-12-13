@@ -10500,6 +10500,8 @@
 	window.addEventListener('beforeprint', () => {
 		if (document.body.classList.contains('printing-multi')) return;
 		if (document.body.classList.contains('printing-cases')) {
+			// Case-script sheets also need light paper (#5255); do not capture-hold the paid report.
+			startReportPrint();
 			registerCapture('case-print');
 			return;
 		}

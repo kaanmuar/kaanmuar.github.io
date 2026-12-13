@@ -30,3 +30,18 @@
   .watch-title { font-size: 1.3rem; }
   .watch-download { width: 100%; }
 }
+/* #5255: Watchtower print sheet stays light even when dark-mode vars linger. */
+@media print {
+  #watch-cases, .watch, .watch-case, .watch-tool, .watch-owners {
+    background: #fff !important;
+    color: #12181f !important;
+    border-color: #d5dce3 !important;
+    box-shadow: none !important;
+  }
+  .watch-intro, .watch-owners, .watch-links, .watch-rows, .watch-schedule, .watch-locked {
+    color: #4a5560 !important;
+  }
+  .watch-case .watch-verdict.watch-fail { color: #b42318 !important; }
+  .watch-case .watch-verdict.watch-pass,
+  .watch-case .watch-verdict.watch-gone { color: #0f766e !important; }
+}
