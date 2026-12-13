@@ -2485,10 +2485,11 @@
    {
     "channel": "telegram",
     "profile": "Telegram @qalab_live",
-    "at": "2026-12-13T05:44:24.416Z",
-    "result": "failed",
-    "error": "Telegram sendPhoto 429: Too Many Requests: retry after 9",
-    "checked": "2026-12-13T05:44:24.756Z"
+    "id": "364",
+    "at": "2026-12-13T06:16:38.138Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/364",
+    "checked": "2026-12-13T06:16:39.247Z"
    }
   ],
   "launch-2026-10/it/security": [
@@ -3438,10 +3439,11 @@
    {
     "channel": "telegram",
     "profile": "Telegram @qalab_live",
-    "at": "2026-12-13T05:44:23.435Z",
-    "result": "failed",
-    "error": "Telegram sendVideo 429: Too Many Requests: retry after 9",
-    "checked": "2026-12-13T05:44:24.415Z"
+    "id": "363",
+    "at": "2026-12-13T06:16:32.049Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/363",
+    "checked": "2026-12-13T06:16:38.138Z"
    }
   ],
   "runs-2026-10/01-govuk": [
