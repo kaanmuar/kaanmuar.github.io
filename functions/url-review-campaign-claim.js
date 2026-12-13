@@ -8,13 +8,17 @@
 const CAMPAIGN = 'blow-push-free-first-2026-12';
 const COL = 'url_review_campaign_claims';
 
+// #5231: unpaid reports stay frosted on reopen. Free/test accounts still open via
+// FREE_RUN_EMAILS / url_review_free_runs (hasFreeRuns), not this campaign claim.
+// Opt in only with BLOW_PUSH_FREE_FIRST=on|1 (optional UNTIL for a timed window).
 function active(env, now) {
 	const e = env || process.env;
-	if (String(e.BLOW_PUSH_FREE_FIRST || '').toLowerCase() === 'off') return false;
-	if (String(e.BLOW_PUSH_FREE_FIRST || '') === '1' || String(e.BLOW_PUSH_FREE_FIRST || '').toLowerCase() === 'on')
-		return true;
-	// Default on through end of Dec 2026 campaign window unless explicitly off.
-	const until = Date.parse(e.BLOW_PUSH_FREE_FIRST_UNTIL || '2027-01-01T05:00:00.000Z');
+	const flag = String(e.BLOW_PUSH_FREE_FIRST || '').toLowerCase();
+	if (flag === 'off' || flag === '0' || flag === '') return false;
+	if (flag !== '1' && flag !== 'on') return false;
+	const untilRaw = e.BLOW_PUSH_FREE_FIRST_UNTIL;
+	if (!untilRaw) return true;
+	const until = Date.parse(untilRaw);
 	const at = now == null ? Date.now() : Number(now);
 	return Number.isFinite(until) ? at < until : true;
 }
