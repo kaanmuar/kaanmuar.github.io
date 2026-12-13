@@ -1180,6 +1180,32 @@ test.describe('Report section index (#2770)', () => {
 		).toMatch(/^(rgb\(255, 255, 255\)|color\(srgb 1 1 1( \/ [\d.]+)?\))$/);
 	});
 
+	test('print lets tall findings and fix-kit cards break so section bodies stay with their titles (#5239)', async ({
+		page,
+	}) => {
+		await openSample(page);
+		await expect(page.locator('#findings .finding').first()).toBeVisible();
+		await expect(page.locator('#fixkit')).toBeVisible();
+		await page.emulateMedia({ media: 'print' });
+		await expect(page.locator('#findings .finding').first()).toBeVisible();
+		await expect(page.locator('#fixkit')).toContainText(/fix-kit|Fix kit|headers|Content-Security/i);
+		const printCss = await page.evaluate(() => {
+			const findings = document.getElementById('findings');
+			const kit = document.getElementById('fixkit');
+			const modal = document.querySelector('#dash-overlay .dash-modal');
+			const styleOf = (el) => {
+				const s = getComputedStyle(el);
+				return { breakInside: s.breakInside || s.pageBreakInside, overflow: s.overflow };
+			};
+			return { findings: styleOf(findings), kit: styleOf(kit), modal: styleOf(modal) };
+		});
+		expect(printCss.findings.breakInside).toMatch(/auto/);
+		expect(printCss.findings.overflow).toMatch(/visible/);
+		expect(printCss.kit.breakInside).toMatch(/auto/);
+		expect(printCss.kit.overflow).toMatch(/visible/);
+		expect(printCss.modal.overflow).toMatch(/visible/);
+	});
+
 	test('a long page path cannot crush the Why or cookie columns in report tables (#4202)', async ({ page }) => {
 		await page.setViewportSize({ width: 1280, height: 900 });
 		await openSample(page);
