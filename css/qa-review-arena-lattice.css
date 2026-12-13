@@ -322,6 +322,31 @@
 	text-overflow: ellipsis;
 }
 .cl-callout[hidden] { display: none; }
+.cl-hits { pointer-events: auto; position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.cl-target {
+	pointer-events: auto;
+	cursor: pointer;
+	border: 0;
+	padding: 0;
+	margin: 0;
+	background: transparent;
+	border-radius: 50%;
+}
+.cl-target:disabled { cursor: default; pointer-events: none; }
+.cl-target:focus-visible { outline: 2px solid rgba(143, 240, 228, 0.95); outline-offset: 2px; }
+.cl-target.is-on { box-shadow: inset 0 0 0 2px rgba(143, 240, 228, 0.85); border-radius: 6px; }
+.cl-callout.is-inspect {
+	align-items: flex-start;
+	min-height: calc(var(--u) * 32);
+	line-height: 1.35;
+	white-space: normal;
+	border-radius: calc(var(--u) * 6);
+	padding: calc(var(--u) * 5) calc(var(--u) * 8);
+	font-size: calc(var(--u) * 9);
+	text-overflow: clip;
+}
+.cl-callout[data-kind='inspect'] { border-color: rgba(110, 200, 200, 0.65); color: #d8f4f0; background: rgba(6, 22, 26, 0.9); }
+.cl-n.is-on .cl-ring { filter: brightness(1.28); }
 .cl-callout[data-kind='risk'] { border-color: var(--cl-amber); color: #fff0c4; background: rgba(40, 30, 6, 0.82); }
 .cl-root.has-fail .cl-callout { animation: cl-glow 2s ease-in-out infinite; }
 @keyframes cl-glow {

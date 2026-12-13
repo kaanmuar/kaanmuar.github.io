@@ -88,7 +88,10 @@
 .sw-xtxt .sw-t { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.5; color: var(--c, var(--sw-fail)); word-break: break-word; }
 
 /* matrix node glows over the plate's node circles */
-.sw-node { position: absolute; border-radius: 50%; pointer-events: auto; box-sizing: border-box; border: 1.6px solid transparent; }
+.sw-node { position: absolute; border-radius: 50%; pointer-events: auto; cursor: pointer; box-sizing: border-box; border: 1.6px solid transparent; }
+.sw-node:focus-visible { outline: 2px solid rgba(174, 246, 255, 0.95); outline-offset: 2px; }
+.sw-node.is-sel { box-shadow: 0 0 0 0.35cqw rgba(174, 246, 255, 0.95), 0 0 1.2cqw rgba(95, 212, 222, 0.75); }
+.sw-xtxt.is-inspect, .sw-xico.is-inspect { white-space: normal; line-height: 1.3; }
 .sw-node::after { content: ''; position: absolute; left: 50%; top: 50%; width: 2px; height: 2px; margin: -1px 0 0 -1px; border-radius: 50%; background: var(--c, transparent); }
 .sw-node.s-idle { display: none; }
 .sw-node.s-idle.on-plate { display: block; background: rgba(3, 8, 12, 0.72); border-color: rgba(111, 133, 142, 0.5); }
