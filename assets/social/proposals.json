@@ -1,38 +1,38 @@
 {
  "version": 1,
- "built": "2026-12-12T06:38:23.697Z",
+ "built": "2026-12-13T05:17:48.760Z",
  "sources": {
   "moz": 10,
-  "search-engine-journal": 20,
-  "w3c-wai": 10,
   "w3c": 25,
-  "deque": 10,
+  "search-engine-journal": 20,
   "google-search-central": 10,
-  "a11y-project": 30,
-  "web-dev": 10,
+  "w3c-wai": 10,
+  "ahrefs": 10,
+  "deque": 10,
   "tpgi": 12,
+  "whatwg": 10,
+  "simo-ahava": 30,
   "ipullrank": 5,
   "chrome-developers": 10,
-  "simo-ahava": 30,
-  "ahrefs": 10,
-  "whatwg": 10,
+  "web-dev": 10,
+  "a11y-project": 30,
+  "perfplanet": 10,
   "cypress": 15,
-  "devto": 40,
+  "playwright-releases": 10,
   "debugbear": 20,
   "t3n-digital": 10,
-  "perfplanet": 10,
-  "hn": 51,
-  "playwright-releases": 10,
+  "devto": 60,
   "martin-fowler": 30,
-  "github": 37,
+  "hn": 49,
   "ted-eu": 0,
-  "austender": "failed: www.tenders.gov.au answered 403",
+  "github": 36,
   "cisa-kev": 30,
+  "austender": "failed: www.tenders.gov.au answered 403",
+  "coliss": 0,
   "webaim": 10,
   "uk-contracts-finder": "failed: www.contractsfinder.service.gov.uk answered 404",
   "github-advisories": 30,
   "compras-colombia": "failed: www.colombiacompra.gov.co answered 404",
-  "coliss": 0,
   "heise-developer": 20,
   "habr-webdev": 0
  },
@@ -55,7 +55,7 @@
    "firstSeen": "2026-12-12",
    "discoveryOnly": false,
    "credit": "GitHub Advisory Database (CC BY 4.0)",
-   "score": 7.15
+   "score": 6.51
   },
   {
    "id": "79d68c37d976",
@@ -75,7 +75,7 @@
    "firstSeen": "2026-12-12",
    "discoveryOnly": false,
    "credit": "GitHub Advisory Database (CC BY 4.0)",
-   "score": 7.15
+   "score": 6.51
   },
   {
    "id": "0dfc58c5f9ba",
@@ -95,7 +95,7 @@
    "firstSeen": "2026-12-12",
    "discoveryOnly": false,
    "credit": "GitHub Advisory Database (CC BY 4.0)",
-   "score": 6.48
+   "score": 5.9
   },
   {
    "id": "559795b419f4",
@@ -114,7 +114,7 @@
    "trend": 0,
    "firstSeen": "2026-12-12",
    "discoveryOnly": false,
-   "score": 5.45
+   "score": 4.96
   },
   {
    "id": "91b99c40e79a",
@@ -133,7 +133,7 @@
    "trend": 0,
    "firstSeen": "2026-12-12",
    "discoveryOnly": false,
-   "score": 5.07
+   "score": 4.61
   },
   {
    "id": "9f3c675dfb20",
@@ -153,7 +153,26 @@
    "firstSeen": "2026-12-12",
    "discoveryOnly": false,
    "credit": "GitHub Advisory Database (CC BY 4.0)",
-   "score": 4.09
+   "score": 3.72
+  },
+  {
+   "id": "8f6f970a0642",
+   "title": "[Open Source Sharing] How I Automated Google Search Console Analysis to Rescue Buried Pages",
+   "url": "https://dev.to/begoodtool/open-source-sharing-how-i-automated-google-search-console-analysis-to-rescue-buried-pages-f09",
+   "source": "DEV",
+   "author": "Joe Lin",
+   "date": "2026-12-10",
+   "topic": "SEO",
+   "lang": "en",
+   "summary": "After six years of doing SEO — and spending the last two digging into GEO (Generative Engine...",
+   "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fraw.githubusercontent.com%2FBeGoodTool%2Fgsc-alchemist%2Fassets%2Fcover.jpg",
+   "why": "4 reactions on DEV; SEO keywords in the title",
+   "weight": 0.8,
+   "relevance": 5,
+   "trend": 0.18,
+   "firstSeen": "2026-12-13",
+   "discoveryOnly": false,
+   "score": 3.7
   },
   {
    "id": "6ec18514044f",
@@ -172,7 +191,64 @@
    "trend": 0,
    "firstSeen": "2026-12-12",
    "discoveryOnly": false,
-   "score": 3.89
+   "score": 3.54
+  },
+  {
+   "id": "c54b4975f850",
+   "title": "Why We Cut Our Next.js Sitemap by 83% (12,655 2,077 URLs) and Caught an \"http\" Regex Letting SEO Spammers In",
+   "url": "https://saidithere.com",
+   "source": "DEV",
+   "author": "Benjian Dai",
+   "date": "2026-12-08",
+   "topic": "SEO",
+   "lang": "en",
+   "summary": "Two production war stories from running a programmatic Next.js + PostgreSQL knowledge base: fixing AI-bot DB pool exhaustion, recovering Google Search Console crawl budget, and patching a naive heuristic that auto-approved SEO backlinks.",
+   "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F1ch6nkod5jy400b1juhs.png",
+   "why": "1 reactions on DEV; SEO keywords in the title",
+   "weight": 0.8,
+   "relevance": 6,
+   "trend": 0.05,
+   "firstSeen": "2026-12-13",
+   "discoveryOnly": false,
+   "score": 3.39
+  },
+  {
+   "id": "969ce211e875",
+   "title": "Why is mobile LCP so hard to measure? And what can you do about it?",
+   "url": "https://calendar.perfplanet.com/2026/why-is-mobile-lcp-so-hard-to-measure/",
+   "source": "Web Performance Calendar",
+   "author": "Tammy Everts",
+   "date": "2026-12-13",
+   "topic": "Performance",
+   "lang": "en",
+   "summary": "I’ve been thinking a lot about mobile performance these days. Roughly two-thirds of retail web traffic happens on mobile devices, yet our ability to monitor the mobile user experience has some major barriers… not least of which is the fact that our metrics may be telling us an inaccurate story. I was recently looking at […]",
+   "image": "https://calendar.perfplanet.com/images/2026/tammy/mobile-lcp-hero.png",
+   "why": "Performance keywords in the title",
+   "weight": 1,
+   "relevance": 2,
+   "trend": 0,
+   "firstSeen": "2026-12-13",
+   "discoveryOnly": false,
+   "score": 2.94
+  },
+  {
+   "id": "e42aeba4c53c",
+   "title": "Why my QA agent says INVALID when the tests pass, and what it caught",
+   "url": "https://shubhkumar.in/blogs/qa-can-say-no?utm_source=dev_to",
+   "source": "DEV",
+   "author": "Shubham",
+   "date": "2026-12-13",
+   "topic": "Testing",
+   "lang": "en",
+   "summary": "How the qa agent checks both the code and the tests, returns one of three verdicts, and why a one-line rule replaced its Sonnet reviewer.",
+   "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fimagedelivery.net%2FlLmNeOP7HXG0OqaG97wimw%2F95a7ced4-fd82-4716-a6d0-b434f9e2b1f7%2Fde82cef9-8f56-4bfd-a2be-1322ffd688a3%2Fpublic",
+   "why": "6 reactions on DEV; Testing keywords in the title",
+   "weight": 0.8,
+   "relevance": 2,
+   "trend": 0.26,
+   "firstSeen": "2026-12-13",
+   "discoveryOnly": false,
+   "score": 2.76
   },
   {
    "id": "16974d45645a",
@@ -191,18 +267,37 @@
    "trend": 0,
    "firstSeen": "2026-12-11",
    "discoveryOnly": false,
-   "score": 2.63
+   "score": 2.4
+  },
+  {
+   "id": "81510e314c4d",
+   "title": "Google’s Year In Search, A Fast Spam Update & AI Slop Signals – SEO Pulse via @sejournal, @MattGSouthern",
+   "url": "https://www.searchenginejournal.com/seo-pulse-googles-year-in-search-a-fast-spam-update-ai-slop-signals/601109/",
+   "source": "Search Engine Journal",
+   "author": "Matt G. Southern",
+   "date": "2026-12-12",
+   "topic": "SEO",
+   "lang": "en",
+   "summary": "A spam update finished fast, year-end figures show longer queries, and new slides cover Discover's AI slop signals. The post Google’s Year In Search, A Fast Spam Update & AI Slop Signals – SEO Pulse appeared first on Search Engine Journal .",
+   "image": "https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/seo-pulse-year-in-search-featured-1600x840-1.jpg",
+   "why": "SEO keywords in the title",
+   "weight": 0.9,
+   "relevance": 2,
+   "trend": 0,
+   "firstSeen": "2026-12-13",
+   "discoveryOnly": false,
+   "score": 2.39
   },
   {
    "id": "027ce5eb2db1",
-   "title": "SEO Still Grew At Chewy As AI Referrals Rose 790% From A Small Base via @sejournal, @MattGSouthern",
+   "title": "Chewy’s AI Referrals Convert Better Than SEO So Far, CEO Says via @sejournal, @MattGSouthern",
    "url": "https://www.searchenginejournal.com/chewy-seo-traffic-growth-ai-referrals/601127/",
    "source": "Search Engine Journal",
    "author": "Matt G. Southern",
    "date": "2026-12-11",
    "topic": "SEO",
    "lang": "en",
-   "summary": "An online retailer's CEO says organic search traffic still grew last quarter as AI-referred traffic rose quickly from a small base. The post SEO Still Grew At Chewy As AI Referrals Rose 790% From A Small Base appeared first on Search Engine Journal .",
+   "summary": "An online retailer's CEO says organic search traffic still grew last quarter as AI-referred traffic rose quickly from a small base. The post Chewy’s AI Referrals Convert Better Than SEO So Far, CEO Says appeared first on Search Engine Journal .",
    "image": "https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/chewy-storefront.jpg",
    "why": "SEO keywords in the title",
    "weight": 0.9,
@@ -210,7 +305,7 @@
    "trend": 0,
    "firstSeen": "2026-12-11",
    "discoveryOnly": false,
-   "score": 2.38
+   "score": 2.17
   },
   {
    "id": "74c5dc1f80d6",
@@ -229,45 +324,7 @@
    "trend": 0,
    "firstSeen": "2026-12-12",
    "discoveryOnly": false,
-   "score": 2.38
-  },
-  {
-   "id": "9bce4dd62544",
-   "title": "Pruebas end-to-end con Playwright en GitLab CI/CD",
-   "url": "https://dev.to/gerald_deybizevallospin/pruebas-end-to-end-con-playwright-en-gitlab-cicd-2gog",
-   "source": "DEV",
-   "author": "GERALD DEYBI ZEVALLOS PINTO",
-   "date": "2026-12-12",
-   "topic": "Testing",
-   "lang": "en",
-   "summary": "Introducción Las pruebas unitarias comprueban que cada función haga lo correcto, pero no...",
-   "image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fm3557c3gq5wrp3fcp5w2.png",
-   "why": "Testing keywords in the title",
-   "weight": 0.8,
-   "relevance": 2,
-   "trend": 0,
-   "firstSeen": "2026-12-12",
-   "discoveryOnly": false,
-   "score": 2.34
-  },
-  {
-   "id": "c19e68059166",
-   "title": "Stop Pasting Paid Proxy Credentials Into Random Online Formatters (Python & Playwright Guide)",
-   "url": "https://dev.to/qiubuildsai/stop-pasting-paid-proxy-credentials-into-random-online-formatters-python-playwright-guide-1m81",
-   "source": "DEV",
-   "author": "Qiu",
-   "date": "2026-12-12",
-   "topic": "Testing",
-   "lang": "en",
-   "summary": "Every proxy provider exports lists in a slightly different format. One dashboard hands you...",
-   "image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fwn2vfpe9ujx4rkw48nov.png",
-   "why": "Testing keywords in the title",
-   "weight": 0.8,
-   "relevance": 2,
-   "trend": 0,
-   "firstSeen": "2026-12-12",
-   "discoveryOnly": false,
-   "score": 2.34
+   "score": 2.17
   },
   {
    "id": "533c5bcc5784",
@@ -286,26 +343,26 @@
    "trend": 0,
    "firstSeen": "2026-12-11",
    "discoveryOnly": false,
-   "score": 2.16
+   "score": 1.96
   },
   {
-   "id": "06ad3e0f8606",
-   "title": "Reconnect to the same Chrome session from two Playwright runs",
-   "url": "https://dev.to/staticbox/reconnect-to-the-same-chrome-session-from-two-playwright-runs-1ei7",
-   "source": "DEV",
-   "author": "StaticBox",
-   "date": "2026-12-09",
-   "topic": "Testing",
+   "id": "352b6729a12a",
+   "title": "How to Analyze Behavioral Data for Search — Whiteboard Friday",
+   "url": "https://moz.com/blog/behavioral-data-for-search-whiteboard-friday",
+   "source": "Moz",
+   "author": "Giulia Panozzo",
+   "date": "2026-12-11",
+   "topic": "SEO",
    "lang": "en",
-   "summary": "Use Playwright and Python to reconnect to a dedicated cloud Chrome profile and verify that cookies and local storage persist.",
-   "image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fljbr0l3jw8x1qsp3ei0b.png",
-   "why": "Testing keywords in the title",
-   "weight": 0.8,
-   "relevance": 2,
+   "summary": "Learn how to analyze behavioral data to improve your search performance. Discover the three levels of diagnostic tools — from basic GSC data to advanced neuromarketing metrics — and how to use them to optimize the entire search journey.",
+   "image": "https://moz.com/images/blog/Blog-OG-images/How-to-Analyze-Behavioral-Data-for-SearchSocial_Card.png?w=1200&h=630&q=82&auto=format&fit=crop&dm=1739916103&s=83af37929d85dd8f682f1f51ebff17ac",
+   "why": "",
+   "weight": 1,
+   "relevance": 1,
    "trend": 0,
-   "firstSeen": "2026-12-12",
+   "firstSeen": "2026-12-13",
    "discoveryOnly": false,
-   "score": 1.74
+   "score": 1.61
   },
   {
    "id": "87e2e68cb7c1",
@@ -324,43 +381,24 @@
    "trend": 0,
    "firstSeen": "2026-12-12",
    "discoveryOnly": false,
-   "score": 1.6
-  },
-  {
-   "id": "76f281b25176",
-   "title": "45% Of Sites That Lost Search Visits Still Grew Total Traffic via @sejournal, @MattGSouthern",
-   "url": "https://www.searchenginejournal.com/45-of-sites-that-lost-search-visits-still-grew-total-traffic/601101/",
-   "source": "Search Engine Journal",
-   "author": "Matt G. Southern",
-   "date": "2026-12-11",
-   "topic": "SEO",
-   "lang": "en",
-   "summary": "A two-year comparison of the same websites shows how far organic search visits dropped, how little AI referrals made up and where total traffic landed. The post 45% Of Sites That Lost Search Visits Still Grew Total Traffic appeared first on Search Engine Journal .",
-   "image": "https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/organic-search-traffic-benchmark.jpg",
-   "why": "",
-   "weight": 0.9,
-   "relevance": 1,
-   "trend": 0,
-   "firstSeen": "2026-12-12",
-   "discoveryOnly": false,
-   "score": 1.59
+   "score": 1.45
   }
  ],
  "learn": {
   "scout": "field-sweep",
   "runs": 1,
-  "at": "2026-12-12T06:38:23.694Z",
+  "at": "2026-12-13T05:17:48.758Z",
   "private": true,
   "cadenceMs": 259200000,
   "lessons": [
-   "16 field proposals ranked for the Social hub."
+   "18 field proposals ranked for the Social hub."
   ],
   "openQuestions": [
    {
-    "at": "2026-12-12T06:38:23.694Z",
+    "at": "2026-12-13T05:17:48.758Z",
     "scout": "field-sweep",
     "id": "field:approve",
-    "text": "Approve any of the 16 field-sweep proposals, dismiss them, or expand scripts/field-sweep/sources.js?",
+    "text": "Approve any of the 18 field-sweep proposals, dismiss them, or expand scripts/field-sweep/sources.js?",
     "why": "Social hub proposals",
     "options": [
      {
@@ -386,8 +424,8 @@
   "odds": [
    {
     "id": "hub-approve",
-    "p": 0.5700000000000001,
-    "claim": "some of 16 proposals may clear the Social hub gate"
+    "p": 0.61,
+    "claim": "some of 18 proposals may clear the Social hub gate"
    }
   ],
   "exceptions": [
@@ -399,8 +437,8 @@
   "knowledge": [
    {
     "key": "field:last",
-    "text": "16 proposals from 33 sources (0 failed)",
-    "at": "2026-12-12T06:38:23.694Z"
+    "text": "18 proposals from 33 sources (0 failed)",
+    "at": "2026-12-13T05:17:48.758Z"
    }
   ],
   "asked": [],
