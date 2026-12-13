@@ -26,6 +26,21 @@ const CHANGES = [
 				d: 'Each Live Reports card shows the site’s own favicon or logo; letter initials appear only when the image is missing.',
 			},
 			{
+				face: 'pages',
+				t: 'What a review is, topic by topic',
+				d: 'The facts card opens into short dropdowns for each topic, with Expand all and Collapse all, so you can skim the titles and open only what you need.',
+			},
+			{
+				face: 'preview',
+				t: 'First view free, reopen frosted',
+				d: 'On a campaign run the finished report opens in full once, with one free print, export or share. Opening it again from Your Reviews stays frosted until that report is paid. Free and test accounts keep full access.',
+			},
+			{
+				face: 'geo',
+				t: 'Maps & local named on the product',
+				d: 'URL Review now names Maps & local on the landing page, facts, and llms.txt: Google Business Profile parity with the site, Nearby rivals, and a Local fix pack from site facts—not a monthly local-SEO suite. Still six area scores.',
+			},
+			{
 				face: 'cases',
 				t: 'All twenty-one case layers on the ribbon',
 				d: 'The scrolling strip on the review page now names every layer a review can propose, including media, analytics, commerce, forms, visual, platform and API.',
@@ -229,7 +244,7 @@ const CHANGES = [
 			{
 				face: 'export',
 				t: 'Evidence PDF for one framework',
-				d: 'The evidence download on a paid report now has a picker: NIS2, GDPR, PCI DSS, cyber insurance or all of them. The PDF and its JSON pack then list only that framework\'s controls. It still says it is not an audit or a statement of compliance.',
+				d: "The evidence download on a paid report now has a picker: NIS2, GDPR, PCI DSS, cyber insurance or all of them. The PDF and its JSON pack then list only that framework's controls. It still says it is not an audit or a statement of compliance.",
 			},
 			{
 				face: 'tls',
@@ -331,7 +346,11 @@ const CHANGES = [
 	{
 		date: '2026-11-26',
 		items: [
-			{ face: 'login', t: 'Search Console on your account', d: 'On the reviews account page, signed-in owners can connect Google Search Console read-only, pick a property, and see which site is bound—when the service is enabled on that deployment.' },
+			{
+				face: 'login',
+				t: 'Search Console on your account',
+				d: 'On the reviews account page, signed-in owners can connect Google Search Console read-only, pick a property, and see which site is bound—when the service is enabled on that deployment.',
+			},
 			{
 				face: 'seo',
 				t: 'Connect Search Console from the report',
@@ -348,33 +367,97 @@ const CHANGES = [
 		date: '2026-11-24',
 		eg: 'Outcome packs turn a finding into a sales, marketing, engagement or security next step on the report.',
 		items: [
-			{ face: 'fixkit', t: 'Rival prices on three fix packages', d: 'While launch prices last, accessibility, SEO meta, and performance packages on a paid report name what similar tools charge, in all six languages.' },
-			{ face: 'ai', t: 'Landing hero leads with AI and local', d: 'The URL Review start page headline in all six languages now asks whether AI search can read and cite your site and whether your local profile matches it. The security checkup stays in the paragraph below the headline.' },
-			{ face: 'login', t: 'One clear buy on an unpaid report', d: 'On a stored report you have not paid for yet, the 5 USD fix list is now the only big button. The full report sits in one line underneath, and local-business reports also name the 9 USD competitor compare.' },
-			{ face: 'tools', t: 'Freelancer pass vs audit subscriptions', d: 'On the account pass card and the Freelancer pay page, one line names SE Ranking Core and Ahrefs Lite monthly prices next to the 29 USD pass. Team and Pro are unchanged.' },
-			{ face: 'health', t: 'Outcome packs on the health strip', d: 'When a review finds open issues, the unpaid report’s health area shows short commerce, marketing, engagement and security packs with a clear next step—so owners see the business cost of leaving a failure open.' },
-			{ face: 'a11y', t: 'Live keyboard Tab walk', d: 'On the lab and review pages, an optional Tab walk follows real focus moves and reports when a modal or dialog lets Tab escape the trap.' },
-			{ face: 'a11y', t: 'Accessibility checklist IDs on findings', d: 'Accessibility findings can carry ACT, RGAA, eMAG and related checklist IDs so auditors can map a result to the standard they already use.' },
-			{ face: 'tls', t: 'Clearer “site did not answer” wording', d: 'When TLS opens but the site stays silent, or a handshake aborts on the site’s side, the report says so in plain words instead of sounding like our scanner failed.' },
-			{ face: 'a11y', t: 'Accessibility statement links under Help', d: 'Links to accessibility statements stay on help-style paths so they are easy to find and are not mixed into marketing pages.' },
-			{ face: 'preview', t: 'Report sheet stays solid when open', d: 'Opening a report no longer leaves a see-through sheet under the golden look—the content stays readable.' },
+			{
+				face: 'fixkit',
+				t: 'Rival prices on three fix packages',
+				d: 'While launch prices last, accessibility, SEO meta, and performance packages on a paid report name what similar tools charge, in all six languages.',
+			},
+			{
+				face: 'ai',
+				t: 'Landing hero leads with AI and local',
+				d: 'The URL Review start page headline in all six languages now asks whether AI search can read and cite your site and whether your local profile matches it. The security checkup stays in the paragraph below the headline.',
+			},
+			{
+				face: 'login',
+				t: 'One clear buy on an unpaid report',
+				d: 'On a stored report you have not paid for yet, the 5 USD fix list is now the only big button. The full report sits in one line underneath, and local-business reports also name the 9 USD competitor compare.',
+			},
+			{
+				face: 'tools',
+				t: 'Freelancer pass vs audit subscriptions',
+				d: 'On the account pass card and the Freelancer pay page, one line names SE Ranking Core and Ahrefs Lite monthly prices next to the 29 USD pass. Team and Pro are unchanged.',
+			},
+			{
+				face: 'health',
+				t: 'Outcome packs on the health strip',
+				d: 'When a review finds open issues, the unpaid report’s health area shows short commerce, marketing, engagement and security packs with a clear next step—so owners see the business cost of leaving a failure open.',
+			},
+			{
+				face: 'a11y',
+				t: 'Live keyboard Tab walk',
+				d: 'On the lab and review pages, an optional Tab walk follows real focus moves and reports when a modal or dialog lets Tab escape the trap.',
+			},
+			{
+				face: 'a11y',
+				t: 'Accessibility checklist IDs on findings',
+				d: 'Accessibility findings can carry ACT, RGAA, eMAG and related checklist IDs so auditors can map a result to the standard they already use.',
+			},
+			{
+				face: 'tls',
+				t: 'Clearer “site did not answer” wording',
+				d: 'When TLS opens but the site stays silent, or a handshake aborts on the site’s side, the report says so in plain words instead of sounding like our scanner failed.',
+			},
+			{
+				face: 'a11y',
+				t: 'Accessibility statement links under Help',
+				d: 'Links to accessibility statements stay on help-style paths so they are easy to find and are not mixed into marketing pages.',
+			},
+			{
+				face: 'preview',
+				t: 'Report sheet stays solid when open',
+				d: 'Opening a report no longer leaves a see-through sheet under the golden look—the content stays readable.',
+			},
 		],
 	},
 	{
 		date: '2026-11-21',
 		eg: 'The deck stays current by itself: a PR that changes URL Review must update this list, or say why not.',
 		items: [
-			{ face: 'a11y', t: 'Keyboard-order checks on the start page', d: 'The accessibility section now reads the start page’s HTML for keyboard traps and odd tab order: positive tabindex, controls cut out of Tab, click-only elements, modals with nothing to focus or close, inert misuse, hidden-but-focusable controls and unnamed links or buttons. It says what the HTML shows and asks a person to confirm.' },
-			{ face: 'targeted', t: 'Incident-response playbooks', d: 'Paid “Was it targeted?” reports show step-by-step playbooks on the page and in the PDF—identify, contain, fix, recover and learn—in English, Spanish and French (German, Italian and Portuguese show English for now), adapted from CERT Société Générale with credit.' },
-			{ face: 'export', t: 'Trust grade on the report card', d: 'The picture card that goes with a public report on social networks now shows the trust grade letter and points when the report has them.' },
-			{ face: 'tools', t: 'Deck stays current automatically', d: 'Every URL Review change must update this list in the same PR, or say deck: skip. A daily check opens an issue when main moves and the deck does not.' },
-			{ face: 'legal', t: 'Retention cleanup spelled out', d: 'The legal and privacy pages now say how long each kind of record is kept, and that the weekly delete job is still in a dry run—it only counts what would be removed until automatic deletion is turned on.' },
+			{
+				face: 'a11y',
+				t: 'Keyboard-order checks on the start page',
+				d: 'The accessibility section now reads the start page’s HTML for keyboard traps and odd tab order: positive tabindex, controls cut out of Tab, click-only elements, modals with nothing to focus or close, inert misuse, hidden-but-focusable controls and unnamed links or buttons. It says what the HTML shows and asks a person to confirm.',
+			},
+			{
+				face: 'targeted',
+				t: 'Incident-response playbooks',
+				d: 'Paid “Was it targeted?” reports show step-by-step playbooks on the page and in the PDF—identify, contain, fix, recover and learn—in English, Spanish and French (German, Italian and Portuguese show English for now), adapted from CERT Société Générale with credit.',
+			},
+			{
+				face: 'export',
+				t: 'Trust grade on the report card',
+				d: 'The picture card that goes with a public report on social networks now shows the trust grade letter and points when the report has them.',
+			},
+			{
+				face: 'tools',
+				t: 'Deck stays current automatically',
+				d: 'Every URL Review change must update this list in the same PR, or say deck: skip. A daily check opens an issue when main moves and the deck does not.',
+			},
+			{
+				face: 'legal',
+				t: 'Retention cleanup spelled out',
+				d: 'The legal and privacy pages now say how long each kind of record is kept, and that the weekly delete job is still in a dry run—it only counts what would be removed until automatic deletion is turned on.',
+			},
 		],
 	},
 	{
 		date: '2026-11-20',
 		items: [
-			{ face: 'bulk', t: 'Bulk list checks addresses', d: 'The list box guesses the right page for each address and checks for address typos, the same way the one-URL box does.' },
+			{
+				face: 'bulk',
+				t: 'Bulk list checks addresses',
+				d: 'The list box guesses the right page for each address and checks for address typos, the same way the one-URL box does.',
+			},
 		],
 	},
 	{
@@ -382,56 +465,156 @@ const CHANGES = [
 		eg: 'Attack findings are private. They never appear on Live Reports or in shared links.',
 		notes: 'The attack items are live. The owner notice and evidence PDF are on paid reports only.',
 		items: [
-			{ face: 'targeted', t: '“Was it targeted?”', d: 'A new paid section: hosting country, attack and bug sources, severity, and which sources were read or skipped.' },
-			{ face: 'exploit', t: 'Deep attack-source check', d: 'A one-off US$19 add-on on a paid report. It reads certificate logs and attack news for the domain, then adds them to the report and PDF.' },
-			{ face: 'live', t: 'Threat check in the progress bar', d: 'A new stage shows when the public attack lists are read.' },
-			{ face: 'login', t: 'Attack switch and consent line', d: 'Turn the attack and exploit checks off on the form. The line names what leaves the service.' },
+			{
+				face: 'targeted',
+				t: '“Was it targeted?”',
+				d: 'A new paid section: hosting country, attack and bug sources, severity, and which sources were read or skipped.',
+			},
+			{
+				face: 'exploit',
+				t: 'Deep attack-source check',
+				d: 'A one-off US$19 add-on on a paid report. It reads certificate logs and attack news for the domain, then adds them to the report and PDF.',
+			},
+			{
+				face: 'live',
+				t: 'Threat check in the progress bar',
+				d: 'A new stage shows when the public attack lists are read.',
+			},
+			{
+				face: 'login',
+				t: 'Attack switch and consent line',
+				d: 'Turn the attack and exploit checks off on the form. The line names what leaves the service.',
+			},
 			{ face: 'export', t: 'Evidence PDF', d: 'Paid reports: a downloadable proof file for each attack finding.' },
-			{ face: 'mail', t: 'Owner notice offer', d: 'Paid reports: send a critical attack finding to the site owner, in one click.' },
-			{ face: 'ai', t: 'Passive AI-readiness checks', d: 'llms.txt, the AI catalog file, a WebMCP check and a plain-text probe. We only look; we change nothing.' },
-			{ face: 'health', t: 'A badge for every section', d: 'Fifty faces: each report heading and finding area has its own.' },
+			{
+				face: 'mail',
+				t: 'Owner notice offer',
+				d: 'Paid reports: send a critical attack finding to the site owner, in one click.',
+			},
+			{
+				face: 'ai',
+				t: 'Passive AI-readiness checks',
+				d: 'llms.txt, the AI catalog file, a WebMCP check and a plain-text probe. We only look; we change nothing.',
+			},
+			{
+				face: 'health',
+				t: 'A badge for every section',
+				d: 'Fifty faces: each report heading and finding area has its own.',
+			},
 			{ face: 'history', t: 'Follow-up box visible', d: 'On the review pages, unticked, naming the launch offer.' },
-			{ face: 'legal', t: 'Stop link in every follow-up note', d: 'In six languages, the only way to stop is the stop link.' },
-			{ face: 'privacy', t: 'Legal page checked', d: 'The privacy and disclaimers page was checked against the official texts, and it lists the attack sources.' },
+			{
+				face: 'legal',
+				t: 'Stop link in every follow-up note',
+				d: 'In six languages, the only way to stop is the stop link.',
+			},
+			{
+				face: 'privacy',
+				t: 'Legal page checked',
+				d: 'The privacy and disclaimers page was checked against the official texts, and it lists the attack sources.',
+			},
 			{ face: 'log', t: 'Unpaid fix requests', d: 'Kept 12 months after the last change. Paid ones are kept.' },
-			{ face: 'bulk', t: 'Bulk review is easier to start', d: 'Free-run accounts can start a batch. The form is checked before Start, and progress shows from the moment Start is pressed.' },
-			{ face: 'sec', t: 'Security contact file and trust grade', d: 'Checks the site’s security.txt file and gives a trust grade, with a ready-to-paste header fix.' },
-			{ face: 'sec', t: 'Script safety checks', d: 'Passive checks: a weak Content Security Policy, scripts that match known-bad code, and third-party scripts with no integrity check.' },
-			{ face: 'perf', t: 'Carbon, head order and request waterfall', d: 'Estimates the page’s carbon footprint, checks the order of tags in the page head, and draws the request waterfall.' },
-			{ face: 'seo', t: 'Page links and near-copy pages', d: 'Across the pages a review opened (at least five), finds pages with few links in and pages with near-identical text.' },
+			{
+				face: 'bulk',
+				t: 'Bulk review is easier to start',
+				d: 'Free-run accounts can start a batch. The form is checked before Start, and progress shows from the moment Start is pressed.',
+			},
+			{
+				face: 'sec',
+				t: 'Security contact file and trust grade',
+				d: 'Checks the site’s security.txt file and gives a trust grade, with a ready-to-paste header fix.',
+			},
+			{
+				face: 'sec',
+				t: 'Script safety checks',
+				d: 'Passive checks: a weak Content Security Policy, scripts that match known-bad code, and third-party scripts with no integrity check.',
+			},
+			{
+				face: 'perf',
+				t: 'Carbon, head order and request waterfall',
+				d: 'Estimates the page’s carbon footprint, checks the order of tags in the page head, and draws the request waterfall.',
+			},
+			{
+				face: 'seo',
+				t: 'Page links and near-copy pages',
+				d: 'Across the pages a review opened (at least five), finds pages with few links in and pages with near-identical text.',
+			},
 		],
 	},
 	{
 		date: '2026-11-18',
 		items: [
-			{ face: 'mail', t: 'DMARC advice reads reports first', d: 'The fix now says to check your aggregate reports before raising the enforcement percentage.' },
-			{ face: 'sec', t: 'Content Security Policy in meta tags', d: 'The policy check now also reads a policy set in a meta tag.' },
+			{
+				face: 'mail',
+				t: 'DMARC advice reads reports first',
+				d: 'The fix now says to check your aggregate reports before raising the enforcement percentage.',
+			},
+			{
+				face: 'sec',
+				t: 'Content Security Policy in meta tags',
+				d: 'The policy check now also reads a policy set in a meta tag.',
+			},
 		],
 	},
 	{
 		date: '2026-11-17',
 		items: [
-			{ face: 'bulk', t: 'Bulk URL reviews: paste or file', d: 'Signed in, paste a list or upload a file. The sites are reviewed one after another as one batch.' },
-			{ face: 'history', t: 'Batches on your account page', d: 'Your account page lists your bulk batches and reopens any of them.' },
+			{
+				face: 'bulk',
+				t: 'Bulk URL reviews: paste or file',
+				d: 'Signed in, paste a list or upload a file. The sites are reviewed one after another as one batch.',
+			},
+			{
+				face: 'history',
+				t: 'Batches on your account page',
+				d: 'Your account page lists your bulk batches and reopens any of them.',
+			},
 		],
 	},
 	{
 		date: '2026-11-16',
 		items: [
-			{ face: 'compare', t: 'Before and after on re-reviews', d: 'A re-review shows a before-and-after badge against the run before.' },
-			{ face: 'cases', t: 'Verified-passing sample test', d: 'A generated Playwright sample that passes gets a verified badge.' },
-			{ face: 'cases', t: 'Runnable test scripts', d: 'Some security, function and accessibility test cases now come with a runnable script instead of a stub.' },
-			{ face: 'summary', t: 'Rate your report', d: 'After a review, rate it with stars, a recommend score and an optional quote. A reminder follows.' },
+			{
+				face: 'compare',
+				t: 'Before and after on re-reviews',
+				d: 'A re-review shows a before-and-after badge against the run before.',
+			},
+			{
+				face: 'cases',
+				t: 'Verified-passing sample test',
+				d: 'A generated Playwright sample that passes gets a verified badge.',
+			},
+			{
+				face: 'cases',
+				t: 'Runnable test scripts',
+				d: 'Some security, function and accessibility test cases now come with a runnable script instead of a stub.',
+			},
+			{
+				face: 'summary',
+				t: 'Rate your report',
+				d: 'After a review, rate it with stars, a recommend score and an optional quote. A reminder follows.',
+			},
 			{ face: 'tools', t: 'Full Stack bundles', d: 'Starter at US$29 and Complete at US$99, per review run.' },
-			{ face: 'tools', t: 'AI assistant connector', d: 'AI assistants can preview a site and read a report through the QA-lab connector.' },
+			{
+				face: 'tools',
+				t: 'AI assistant connector',
+				d: 'AI assistants can preview a site and read a report through the QA-lab connector.',
+			},
 		],
 	},
 	{
 		date: '2026-11-15',
 		items: [
-			{ face: 'preview', t: 'Free one-page preview', d: 'Paste a site for a one-page preview with scores. Sign in to unlock the full crawl. Quotas apply.' },
+			{
+				face: 'preview',
+				t: 'Free one-page preview',
+				d: 'Paste a site for a one-page preview with scores. Sign in to unlock the full crawl. Quotas apply.',
+			},
 			{ face: 'linked', t: 'Shared reports show scores', d: 'Shared and anonymous reports now show the scores.' },
-			{ face: 'response', t: 'Harder sites get a real-browser retry', d: 'Sites that reset the connection, hang up, loop redirects or set cookies now get a review through a real browser.' },
+			{
+				face: 'response',
+				t: 'Harder sites get a real-browser retry',
+				d: 'Sites that reset the connection, hang up, loop redirects or set cookies now get a review through a real browser.',
+			},
 		],
 	},
 ];

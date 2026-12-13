@@ -1,49 +1,83 @@
 {
  "batch": "auto-2026-12-13",
- "at": "2026-12-13T00:22:28.461Z",
+ "at": "2026-12-13T03:17:03.427Z",
  "posts": [
   {
-   "id": "u-login-gov",
-   "host": "login.gov",
+   "id": "u-london-dental-specialists-co-uk",
+   "host": "london-dental-specialists.co.uk",
    "title": [
-    "login.gov: {overall}.",
-    "*The gap: canonicals.*"
+    "Scored {overall} of 100.",
+    "*The gap: page titles.*"
    ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 20 pages name another URL as canonical.",
-   "action": "Point each page's canonical at itself, unless it really is a copy of another page.",
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 1 page has no title.",
+   "action": "Give every page a unique title of about 60 characters: the page first, the site second.",
    "tags": [
     "SEO",
-    "Canonical",
-    "WebDev"
+    "Titles",
+    "SERP"
    ],
    "scope": "Requested",
-   "fetchedAt": "2026-12-13T00:00:36.418Z",
+   "fetchedAt": "2026-12-13T00:21:12.313Z",
    "pages": 20,
-   "overall": 75,
+   "overall": 35,
    "areas": {
-    "SEO": 59,
+    "SEO": 12,
     "GEO": 77,
-    "Analytics": 67,
-    "Security": 69,
-    "Accessibility": 97,
-    "Performance": 83
+    "Analytics": 48,
+    "Security": 0,
+    "Accessibility": 28,
+    "Performance": 54
    },
    "fixLines": [
-    "// CT-02: The canonical link on login.gov points…",
+    "// FN-02: london-dental-specialists.co.uk has a…",
     "await page.goto(BASE + \"/\");",
-    "expect(found).toBe(1);"
+    "await expect(page).toHaveTitle(/\\S/);"
    ],
-   "caseId": "CT-02",
+   "caseId": "FN-02",
    "status": "pending"
   },
   {
-   "id": "u-liveonlineradio-net",
-   "host": "liveonlineradio.net",
+   "id": "u-london-electricians-247-co-uk",
+   "host": "london-electricians-247.co.uk",
    "title": [
-    "liveonlineradio.net: {overall}.",
+    "Scored {overall} of 100.",
+    "*The gap: schema fields.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 20 structured data items miss a property Google expects.",
+   "action": "Fill the required properties of each JSON-LD type, then test it in the Rich Results Test.",
+   "tags": [
+    "StructuredData",
+    "SEO",
+    "GEO"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-13T00:21:58.617Z",
+   "pages": 20,
+   "overall": 50,
+   "areas": {
+    "SEO": 59,
+    "GEO": 85,
+    "Analytics": 47,
+    "Security": 16,
+    "Accessibility": 32,
+    "Performance": 69
+   },
+   "fixLines": [
+    "// CT-04: Structured data on…",
+    "await page.goto(BASE + \"/\");",
+    "expect(found).toBeGreaterThanOrEqual(1);"
+   ],
+   "caseId": "CT-04",
+   "status": "pending"
+  },
+  {
+   "id": "u-londoncitydentists-com",
+   "host": "londoncitydentists.com",
+   "title": [
+    "londoncitydentists.com: {overall}.",
     "*The gap: form labels.*"
    ],
-   "body": "Every internal link that was opened answered, and model-training crawlers are blocked by choice. But 2 form controls have no label.",
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 70 form controls have no label.",
    "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
    "tags": [
     "Accessibility",
@@ -51,133 +85,133 @@
     "A11y"
    ],
    "scope": "Requested",
-   "fetchedAt": "2026-12-13T00:03:06.916Z",
+   "fetchedAt": "2026-12-13T00:22:29.373Z",
    "pages": 20,
-   "overall": 48,
+   "overall": 53,
    "areas": {
-    "SEO": 69,
-    "GEO": 39,
-    "Analytics": 47,
-    "Security": 38,
-    "Accessibility": 0,
-    "Performance": 94
+    "SEO": 67,
+    "GEO": 80,
+    "Analytics": 67,
+    "Security": 0,
+    "Accessibility": 40,
+    "Performance": 77
    },
    "fixLines": [
-    "// FM-01: Fields on liveonlineradio.net have…",
-    "await page.goto(BASE + \"/\");",
+    "// FM-01: Fields on…",
+    "await page.goto(BASE + \"/contact-us\");",
     "expect(found).toBe(0);"
    ],
    "caseId": "FM-01",
    "status": "pending"
   },
   {
-   "id": "u-livepriceofgold-com",
-   "host": "livepriceofgold.com",
+   "id": "u-londoncityplumbers-co-uk",
+   "host": "londoncityplumbers.co.uk",
    "title": [
-    "livepriceofgold.com: {overall}.",
-    "*The gap: the sitemap host.*"
+    "Scored {overall} of 100.",
+    "*The gap: who runs the site.*"
    ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 316 sitemap URLs point at another host or scheme.",
-   "action": "Serve sitemap.xml from the same host as the pages it lists, and name it in robots.txt.",
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But no Organization or Person entity describes who is behind the site.",
+   "action": "Add one Organization block with name, url, logo, and sameAs links. AI answers use it to name you.",
    "tags": [
-    "SEO",
-    "Sitemap",
-    "RobotsTxt"
+    "GEO",
+    "StructuredData",
+    "AISearch"
    ],
    "scope": "Requested",
-   "fetchedAt": "2026-12-13T00:03:38.697Z",
+   "fetchedAt": "2026-12-13T00:22:50.525Z",
+   "pages": 20,
+   "overall": 85,
+   "areas": {
+    "SEO": 84,
+    "GEO": 83,
+    "Analytics": 92,
+    "Security": 69,
+    "Accessibility": 92,
+    "Performance": 97
+   },
+   "fixLines": [
+    "// GEO-04: An Organization or Person entity names…",
+    "expect(await res.text()).toMatch(new RegExp(\"@type.{1,6}(?:\\\\w*Organization|Corporation|"
+   ],
+   "caseId": "GEO-04",
+   "status": "pending"
+  },
+  {
+   "id": "u-londonelectrics-ltd",
+   "host": "londonelectrics.ltd",
+   "title": [
+    "londonelectrics.ltd: {overall}.",
+    "*The gap: schema fields.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 4 structured data items miss a property Google expects.",
+   "action": "Fill the required properties of each JSON-LD type, then test it in the Rich Results Test.",
+   "tags": [
+    "StructuredData",
+    "SEO",
+    "GEO"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-13T00:23:57.178Z",
+   "pages": 20,
+   "overall": 49,
+   "areas": {
+    "SEO": 48,
+    "GEO": 85,
+    "Analytics": 89,
+    "Security": 1,
+    "Accessibility": 11,
+    "Performance": 77
+   },
+   "fixLines": [
+    "// CT-04: Structured data on londonelectrics.ltd…",
+    "await page.goto(BASE + \"/services/power-restoration/\");",
+    "expect(found).toBeGreaterThanOrEqual(1);"
+   ],
+   "caseId": "CT-04",
+   "status": "pending"
+  },
+  {
+   "id": "u-londonsmile-co-uk",
+   "host": "londonsmile.co.uk",
+   "title": [
+    "londonsmile.co.uk: {overall}.",
+    "*The gap: measurement.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking starts before the visitor chooses.",
+   "action": "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads. Block third-party embeds until the visitor agrees.",
+   "tags": [
+    "Analytics",
+    "QA",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-13T00:25:12.589Z",
    "pages": 20,
    "overall": 48,
    "areas": {
-    "SEO": 65,
+    "SEO": 70,
     "GEO": 85,
-    "Analytics": 59,
-    "Security": 0,
-    "Accessibility": 7,
-    "Performance": 85
-   },
-   "fixLines": [
-    "// SEO-03: A sitemap for livepriceofgold.com is…",
-    "expect(await res.text()).toMatch(/^sitemap:/im);"
-   ],
-   "caseId": "SEO-03",
-   "status": "pending"
-  },
-  {
-   "id": "u-lkelectricinc-com",
-   "host": "lkelectricinc.com",
-   "title": [
-    "lkelectricinc.com: {overall}.",
-    "*The gap: consent.*"
-   ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking tags load with no consent tool in the page.",
-   "action": "Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.",
-   "tags": [
-    "Analytics",
-    "Privacy",
-    "GA4"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-13T00:04:45.213Z",
-   "pages": 20,
-   "overall": 62,
-   "areas": {
-    "SEO": 73,
-    "GEO": 85,
-    "Analytics": 51,
-    "Security": 16,
-    "Accessibility": 83,
-    "Performance": 69
-   },
-   "fixLines": [
-    "// PR-03: A consent notice on lkelectricinc.com…",
-    "await page.goto(BASE + \"/\");",
-    "expect(await page.evaluate((wait) => new Promise((resolve) => setTimeout(resolve, wait))"
-   ],
-   "caseId": "PR-03",
-   "status": "pending"
-  },
-  {
-   "id": "u-lmc84bd-com",
-   "host": "lmc84bd.com",
-   "title": [
-    "lmc84bd.com: {overall}.",
-    "*The gap: AI crawler access.*"
-   ],
-   "body": "Every internal link that was opened answered, and model-training crawlers are blocked by choice. But 1 AI answer or search crawler is blocked.",
-   "action": "Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training crawlers.",
-   "tags": [
-    "GEO",
-    "AISearch",
-    "RobotsTxt"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-13T00:05:10.918Z",
-   "pages": 2,
-   "overall": 59,
-   "areas": {
-    "SEO": 73,
-    "GEO": 55,
-    "Analytics": 92,
+    "Analytics": 0,
     "Security": 46,
-    "Accessibility": 26,
-    "Performance": 70
+    "Accessibility": 13,
+    "Performance": 62
    },
    "fixLines": [
-    "// GEO-01: AI answer and search crawlers may read…",
-    "expect(await res.text()).not.toMatch(new RegExp(\"^user-agent:\\\\s*(?:OAI-SearchBot|ChatGP"
+    "// AN-01: Analytics tags on…",
+    "// expect(…) — open the report for the full Playwright sample"
    ],
-   "caseId": "GEO-01",
+   "caseId": "AN-01",
    "status": "pending"
   },
   {
-   "id": "u-loginter-com-ar",
-   "host": "loginter.com.ar",
+   "id": "u-loom-com",
+   "host": "loom.com",
    "title": [
-    "loginter.com.ar: {overall}.",
+    "loom.com: {overall}.",
     "*The gap: real-user speed.*"
    ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But core Web Vitals fail for real visitors.",
+   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But core Web Vitals fail for real visitors.",
    "action": "Start with the largest image on the first screen: size it, compress it, and preload it.",
    "tags": [
     "WebPerformance",
@@ -185,63 +219,30 @@
     "LCP"
    ],
    "scope": "Requested",
-   "fetchedAt": "2026-12-13T00:06:32.708Z",
+   "fetchedAt": "2026-12-13T00:30:44.984Z",
    "pages": 20,
-   "overall": 47,
+   "overall": 48,
    "areas": {
-    "SEO": 34,
-    "GEO": 83,
-    "Analytics": 79,
-    "Security": 7,
-    "Accessibility": 52,
-    "Performance": 40
+    "SEO": 69,
+    "GEO": 85,
+    "Analytics": 51,
+    "Security": 0,
+    "Accessibility": 40,
+    "Performance": 55
    },
    "fixLines": [
-    "// VIS-01: Images on www.loginter.com.ar reserve…",
-    "await page.goto(BASE + \"/\");",
+    "// VIS-01: Images on www.loom.com reserve their…",
+    "await page.goto(BASE + \"/products/chrome-screen-recorder\");",
     "expect(found).toBe(0);"
    ],
    "caseId": "VIS-01",
    "status": "pending"
   },
   {
-   "id": "u-logistica-central-com-ar",
-   "host": "logistica-central.com.ar",
+   "id": "u-loscreativos-co",
+   "host": "loscreativos.co",
    "title": [
-    "Scored {overall} of 100.",
-    "*The gap: ARIA roles.*"
-   ],
-   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But certain ARIA roles must contain particular children.",
-   "action": "Use native HTML elements first. When you use ARIA roles, nest them the way the role requires.",
-   "tags": [
-    "Accessibility",
-    "ARIA",
-    "A11y"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-13T00:07:06.997Z",
-   "pages": 8,
-   "overall": 46,
-   "areas": {
-    "SEO": 45,
-    "GEO": 77,
-    "Analytics": 60,
-    "Security": 0,
-    "Accessibility": 44,
-    "Performance": 62
-   },
-   "fixLines": [
-    "// Gap: Certain ARIA roles must contain particular…",
-    "Use native HTML elements first. When you use ARIA roles, nest them the w"
-   ],
-   "caseId": "",
-   "status": "pending"
-  },
-  {
-   "id": "u-logisticanorte-com-ar",
-   "host": "logisticanorte.com.ar",
-   "title": [
-    "logisticanorte.com.ar: {overall}.",
+    "loscreativos.co: {overall}.",
     "*The gap: consent.*"
    ],
    "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking tags load with no consent tool in the page.",
@@ -252,19 +253,19 @@
     "GA4"
    ],
    "scope": "Requested",
-   "fetchedAt": "2026-12-13T00:07:20.187Z",
-   "pages": 5,
-   "overall": 68,
+   "fetchedAt": "2026-12-13T00:32:08.144Z",
+   "pages": 20,
+   "overall": 58,
    "areas": {
-    "SEO": 48,
-    "GEO": 77,
-    "Analytics": 70,
-    "Security": 61,
-    "Accessibility": 65,
-    "Performance": 91
+    "SEO": 81,
+    "GEO": 85,
+    "Analytics": 62,
+    "Security": 30,
+    "Accessibility": 0,
+    "Performance": 94
    },
    "fixLines": [
-    "// PR-03: A consent notice on…",
+    "// PR-03: A consent notice on loscreativos.co…",
     "await page.goto(BASE + \"/\");",
     "expect(await page.evaluate((wait) => new Promise((resolve) => setTimeout(resolve, wait))"
    ],
@@ -272,139 +273,138 @@
    "status": "pending"
   },
   {
-   "id": "u-looksharpstore-co-nz",
-   "host": "looksharpstore.co.nz",
+   "id": "u-lovechuka-com",
+   "host": "lovechuka.com",
    "title": [
-    "looksharpstore.co.nz: {overall}.",
-    "*The gap: real-user speed.*"
+    "lovechuka.com: {overall}.",
+    "*The gap: alt text.*"
    ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But core Web Vitals fail for real visitors.",
-   "action": "Start with the largest image on the first screen: size it, compress it, and preload it.",
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 100 images have no alt attribute.",
+   "action": "Describe what each image shows in its alt attribute, and use alt=\"\" on purely decorative ones.",
    "tags": [
-    "WebPerformance",
-    "CoreWebVitals",
-    "LCP"
+    "Accessibility",
+    "A11y",
+    "WebDev"
    ],
    "scope": "Requested",
-   "fetchedAt": "2026-12-13T00:15:49.397Z",
+   "fetchedAt": "2026-12-13T00:32:51.910Z",
    "pages": 20,
-   "overall": 50,
+   "overall": 42,
    "areas": {
-    "SEO": 67,
-    "GEO": 77,
-    "Analytics": 24,
+    "SEO": 69,
+    "GEO": 85,
+    "Analytics": 6,
+    "Security": 8,
+    "Accessibility": 0,
+    "Performance": 85
+   },
+   "fixLines": [
+    "// A11Y-01: Images on lovechuka.com expose a text…",
+    "await page.goto(BASE + \"/productos/tapado-mar-pano-4466ih-neumj/\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "A11Y-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-lpfastelectrical-com",
+   "host": "lpfastelectrical.com",
+   "title": [
+    "lpfastelectrical.com: {overall}.",
+    "*The gap: measurement.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking starts on load and no banner asks first.",
+   "action": "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads. Block third-party embeds until the visitor agrees.",
+   "tags": [
+    "Analytics",
+    "QA",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-13T00:33:22.831Z",
+   "pages": 20,
+   "overall": 60,
+   "areas": {
+    "SEO": 85,
+    "GEO": 85,
+    "Analytics": 74,
+    "Security": 7,
+    "Accessibility": 40,
+    "Performance": 85
+   },
+   "fixLines": [
+    "// AN-01",
+    "Hold every tag until consent, or set Google Consent Mode v2 defaults to "
+   ],
+   "caseId": "AN-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-lta-org-uk",
+   "host": "lta.org.uk",
+   "title": [
+    "lta.org.uk: {overall}.",
+    "*The gap: form labels.*"
+   ],
+   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But 30 form controls have no label.",
+   "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
+   "tags": [
+    "Accessibility",
+    "Forms",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-13T00:33:59.620Z",
+   "pages": 20,
+   "overall": 44,
+   "areas": {
+    "SEO": 49,
+    "GEO": 80,
+    "Analytics": 0,
     "Security": 69,
     "Accessibility": 0,
     "Performance": 54
    },
    "fixLines": [
-    "// PF-01: www.looksharpstore.co.nz arrives…",
-    "expect(res.status()).toBeLessThan(400);",
-    "expect(Date.now() - started).toBeLessThan(800);",
-    "expect(body.length).toBeLessThan(1500000);"
+    "// FM-01: Fields on…",
+    "await page.goto(BASE + \"/play/book-a-tennis-court/\");",
+    "expect(found).toBe(0);"
    ],
-   "caseId": "PF-01",
+   "caseId": "FM-01",
    "status": "pending"
   },
   {
-   "id": "u-logisticasa-cl",
-   "host": "logisticasa.cl",
+   "id": "u-lubera-com",
+   "host": "lubera.com",
    "title": [
-    "logisticasa.cl: {overall}.",
-    "*The gap: AI crawler access.*"
+    "lubera.com: {overall}.",
+    "*The gap: form labels.*"
    ],
-   "body": "Every internal link that was opened answered, and model-training crawlers are blocked by choice. But 1 AI answer or search crawler is blocked.",
-   "action": "Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training crawlers.",
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 186 form controls have no label.",
+   "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
    "tags": [
-    "GEO",
-    "AISearch",
-    "RobotsTxt"
+    "Accessibility",
+    "Forms",
+    "A11y"
    ],
    "scope": "Requested",
-   "fetchedAt": "2026-12-13T00:16:29.493Z",
-   "pages": 4,
-   "overall": 60,
+   "fetchedAt": "2026-12-13T00:36:00.861Z",
+   "pages": 20,
+   "overall": 65,
    "areas": {
-    "SEO": 61,
-    "GEO": 47,
-    "Analytics": 92,
-    "Security": 8,
-    "Accessibility": 85,
-    "Performance": 85
-   },
-   "fixLines": [
-    "// GEO-01: AI answer and search crawlers may read…",
-    "expect(await res.text()).not.toMatch(new RegExp(\"^user-agent:\\\\s*(?:OAI-SearchBot|ChatGP"
-   ],
-   "caseId": "GEO-01",
-   "status": "pending"
-  },
-  {
-   "id": "u-logisticavw-com-ar",
-   "host": "logisticavw.com.ar",
-   "title": [
-    "logisticavw.com.ar: {overall}.",
-    "*The gap: broken links.*"
-   ],
-   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But 1 internal link leads to an error.",
-   "action": "Check your own links after each release, and fix or redirect every one that answers 404.",
-   "tags": [
-    "SEO",
-    "BrokenLinks",
-    "QA"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-13T00:17:10.243Z",
-   "pages": 7,
-   "overall": 33,
-   "areas": {
-    "SEO": 12,
-    "GEO": 69,
-    "Analytics": 59,
-    "Security": 7,
-    "Accessibility": 0,
-    "Performance": 62
-   },
-   "fixLines": [
-    "// FN-06: Every page analyzed on…",
-    "// expect(…) — open the report for the full Playwright sample"
-   ],
-   "caseId": "FN-06",
-   "status": "pending"
-  },
-  {
-   "id": "u-logisticchile-cl",
-   "host": "logisticchile.cl",
-   "title": [
-    "logisticchile.cl: {overall}.",
-    "*The gap: speed.*"
-   ],
-   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But the start page took 1803 ms to arrive.",
-   "action": "Cache the HTML at the edge, or speed up the server render.",
-   "tags": [
-    "WebPerformance",
-    "QA",
-    "WebDev"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-13T00:18:34.515Z",
-   "pages": 4,
-   "overall": 42,
-   "areas": {
-    "SEO": 62,
+    "SEO": 70,
     "GEO": 77,
-    "Analytics": 89,
-    "Security": 0,
-    "Accessibility": 0,
-    "Performance": 39
+    "Analytics": 85,
+    "Security": 38,
+    "Accessibility": 65,
+    "Performance": 65
    },
    "fixLines": [
-    "// PF-01: logisticchile.cl arrives inside an 800…",
-    "expect(res.status()).toBeLessThan(400);",
-    "expect(Date.now() - started).toBeLessThan(800);",
-    "expect(body.length).toBeLessThan(1500000);"
+    "// FM-01: Fields on…",
+    "await page.goto(BASE + \"/de/shop/pflanze-des-jahres-2026-cassissima-schwarze-johannisbee",
+    "expect(found).toBe(0);"
    ],
-   "caseId": "PF-01",
+   "caseId": "FM-01",
    "status": "pending"
   }
  ]

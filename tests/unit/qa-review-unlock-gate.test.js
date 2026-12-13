@@ -21,6 +21,14 @@ test('gated kinds open checkout via unlockGate.spend, not a free first export (#
 	assert.match(reviewJs, /unlockGate\.bindToolbar/);
 });
 
+test('campaign first-view allows one full print/export/share then blurred (#5231)', () => {
+	assert.match(gateJs, /campaignOnce/);
+	assert.match(gateJs, /ONCE_KEY = 'campaignExport'/);
+	assert.match(gateJs, /blurredSpend/);
+	assert.match(reviewJs, /blurredSpend:/);
+	assert.match(reviewJs, /campaignOnce/);
+});
+
 test('unpaid Ctrl+P routes to unlock sheet (#4432)', () => {
 	assert.match(reviewJs, /unlockGate\.openSheet\('print-key'\)/);
 });

@@ -34,66 +34,66 @@ LANGS = {
         "language": "Spanish",
         "native": "Español",
         "title": "¿Puede la búsqueda con IA leer y citar tu sitio?",
-        "seo_title": "QA-lab URL Review: SEO, GEO y casos de prueba desde una URL",
-        "description": "Comprueba si la IA puede leer tu sitio y si tu ficha local coincide. Una página https puntuada en SEO, GEO, seguridad, accesibilidad y velocidad, con casos y arreglos.",
+        "seo_title": "QA-lab URL Review: SEO, GEO, Maps &amp; local y casos desde una URL",
+        "description": "Maps & local y seis puntuaciones en un pase https: IA, paridad del Perfil de Empresa en Google, SEO, GEO, seguridad, accesibilidad, velocidad, rivales Nearby y paquete local.",
         "og_description": "Un análisis público por https, calificado en SEO, GEO, analítica, seguridad, accesibilidad y rendimiento, con una lista de qué corregir primero y casos de QA propuestos con scripts iniciales para veinte frameworks. Un navegador sin interfaz ejecuta axe-core, registra el rastreo antes y después de una elección de cookies y toma capturas de pantalla. También revisa listas de phishing y malware, cada host enlazado con Google Web Risk, listas de bloqueo de spam, señales de un sitio hackeado, dominios parecidos, vulnerabilidades de WordPress, SPF, DMARC y DKIM, widgets de chat, páginas legales, librerías desactualizadas y el vencimiento del dominio. Si una revisión no se puede concluir, el informe completo llega por correo cuando esté listo, normalmente en 48 horas. Paquetes de corrección de precio fijo desde 69 USD. Inicia sesión con tu correo o con una cuenta que ya tienes. Seis idiomas.",
         "twitter_title": "Privacidad, accesibilidad y seguridad desde una URL.",
         "twitter_description": "Un análisis público de un sitio https: puntuaciones, listas de phishing, malware y bloqueo, señales de hackeo, autenticación del correo y casos de QA propuestos. Correcciones de precio fijo desde 69 USD, o arréglalo tú.",
         "image_alt": "QA-lab URL Review. ¿Tu sitio es seguro? Revisamos más a fondo, lo corregimos a precio fijo y siempre te respondemos.",
         "gate": "Antes de analizar una sola dirección.",
-        "display": ["¿Puede la búsqueda con IA", "leer y citar", "tu sitio, y coincide", "tu ficha local?"],
+        "display": ["¿Puede la búsqueda con IA", "leer y citar", "tu sitio, y en", "Maps & local, ¿coincide?"],
     },
     "pt": {
         "language": "Portuguese",
         "native": "Português",
         "title": "A busca com IA pode ler e citar seu site?",
-        "seo_title": "QA-lab URL Review: SEO, GEO e casos de teste de uma URL",
-        "description": "Veja se a busca com IA lê seu site e se o perfil local bate. Uma página https avaliada em SEO, GEO, segurança, acessibilidade e velocidade, com casos e correções.",
+        "seo_title": "QA-lab URL Review: SEO, GEO, Maps &amp; local e casos de uma URL",
+        "description": "Maps & local e seis notas em um passe https: IA, paridade do Perfil da Empresa no Google, SEO, GEO, segurança, acessibilidade, velocidade, rivais Nearby e pacote local.",
         "og_description": "Uma análise pública via https, avaliada em SEO, GEO, analytics, segurança, acessibilidade e desempenho, com uma lista do que corrigir primeiro e casos de QA propostos com scripts iniciais para vinte frameworks. Um navegador headless executa o axe-core, registra o rastreamento antes e depois de uma escolha de cookies e faz capturas de tela. Também verifica listas de phishing e malware, cada host vinculado no Google Web Risk, listas de bloqueio de spam, sinais de site hackeado, domínios parecidos, vulnerabilidades do WordPress, SPF, DMARC e DKIM, widgets de chat, páginas legais, bibliotecas desatualizadas e o vencimento do domínio. Se uma revisão não puder ser concluída, o relatório completo chega por e-mail quando estiver pronto, geralmente em até 48 horas. Pacotes de correção de preço fixo a partir de US$ 69. Entre com seu e-mail ou com uma conta que você já tem. Seis idiomas.",
         "twitter_title": "Privacidade, acessibilidade e segurança a partir de uma URL.",
         "twitter_description": "Uma análise pública de um site https: notas, listas de phishing, malware e bloqueio, sinais de invasão, autenticação de e-mail e casos de QA propostos. Correções de preço fixo a partir de US$ 69, ou corrija você mesmo.",
         "image_alt": "QA-lab URL Review. Seu site é seguro? Verificamos mais a fundo, corrigimos a preço fixo e você sempre tem retorno.",
         "gate": "Antes de analisar um único endereço.",
-        "display": ["A busca com IA pode", "ler e citar", "seu site, e o perfil", "local bate com ele?"],
+        "display": ["A busca com IA pode", "ler e citar", "seu site, e no", "Maps & local, bate?"],
     },
     "de": {
         "language": "German",
         "native": "Deutsch",
         "title": "Kann KI-Suche Ihre Website lesen und zitieren?",
-        "seo_title": "QA-lab URL Review: SEO, GEO und Testfälle aus einer URL",
-        "description": "Prüfen Sie, ob KI-Suche Ihre Site lesen kann und Ihr lokales Profil passt. Eine https-Seite zu SEO, GEO, Sicherheit, Barrierefreiheit und Tempo—mit Fällen und Fixes.",
+        "seo_title": "QA-lab URL Review: SEO, GEO, Maps &amp; local und Testfälle aus einer URL",
+        "description": "Maps & local und sechs Bewertungen in einem https-Lauf: KI, Google-Unternehmensprofil-Parität, SEO, GEO, Sicherheit, Barrierefreiheit, Tempo, Nearby-Rivalen und lokales Paket.",
         "og_description": "Eine öffentliche https-Prüfung, bewertet nach SEO, GEO, Analytics, Sicherheit, Barrierefreiheit und Performance, mit einer Liste der dringendsten Korrekturen und vorgeschlagenen QA-Fällen mit Startskripten für zwanzig Frameworks. Ein Headless-Browser führt axe-core aus, zeichnet Tracking vor und nach einer Cookie-Wahl auf und macht Screenshots. Außerdem prüft sie Phishing- und Malware-Listen, jeden verlinkten Host mit Google Web Risk, Spam-Blocklisten, Anzeichen einer gehackten Website, Lookalike-Domains, WordPress-Schwachstellen, SPF, DMARC und DKIM, Chat-Widgets, Rechtsseiten, veraltete Bibliotheken und den Domain-Ablauf. Lässt sich eine Prüfung nicht abschließen, kommt der vollständige Bericht per E-Mail, sobald er fertig ist, meist innerhalb von 48 Stunden. Korrekturpakete zum Festpreis ab 69 US$. Anmeldung per E-Mail oder mit einem bestehenden Konto. Sechs Sprachen.",
         "twitter_title": "Datenschutz, Barrierefreiheit und Sicherheit aus einer URL.",
         "twitter_description": "Eine öffentliche Prüfung einer https-Website: Bewertungen, Phishing-, Malware- und Blocklisten, Hack-Anzeichen, E-Mail-Authentifizierung und vorgeschlagene QA-Fälle. Korrekturen zum Festpreis ab 69 US$ oder selbst beheben.",
         "image_alt": "QA-lab URL Review. Ist Ihre Website sicher? Wir prüfen gründlicher, beheben zum Festpreis, und Sie hören immer von uns.",
         "gate": "Bevor eine einzige Adresse geprüft wird.",
-        "display": ["Kann KI-Suche Ihre", "Website lesen und zitieren,", "und passt Ihr", "lokales Profil dazu?"],
+        "display": ["Kann KI-Suche Ihre", "Website lesen und zitieren,", "und in Maps & local", "stimmt es?"],
     },
     "fr": {
         "language": "French",
         "native": "Français",
         "title": "L’IA peut-elle lire et citer votre site ?",
-        "seo_title": "QA-lab URL Review : SEO, GEO et cas de test depuis une URL",
-        "description": "Vérifiez si la recherche IA lit votre site et si votre fiche locale correspond. Une page https notée SEO, GEO, sécurité, accessibilité et vitesse—avec cas et correctifs.",
+        "seo_title": "QA-lab URL Review : SEO, GEO, Maps &amp; local et cas depuis une URL",
+        "description": "Maps & local et six notes en un passage https : IA, parité fiche Google Business Profile, SEO, GEO, sécurité, accessibilité, vitesse, rivaux Nearby et pack local.",
         "og_description": "Une analyse publique en https, notée en SEO, GEO, analytics, sécurité, accessibilité et performance, avec une liste des corrections prioritaires et des cas de QA proposés avec des scripts de départ pour vingt frameworks. Un navigateur headless lance axe-core, relève le suivi avant et après un choix de cookies et prend des captures d’écran. Elle contrôle aussi les listes de phishing et de malware, chaque hôte lié avec Google Web Risk, les listes de blocage de spam, les signes d’un site piraté, les domaines sosies, les vulnérabilités WordPress, SPF, DMARC et DKIM, les widgets de chat, les pages légales, les bibliothèques obsolètes et l’expiration du domaine. Si une analyse ne peut pas aboutir, le rapport complet arrive par e-mail dès qu’il est prêt, en général sous 48 heures. Forfaits de correction à prix fixe dès 69 US$. Connexion par e-mail ou avec un compte que vous avez déjà. Six langues.",
         "twitter_title": "Confidentialité, accessibilité et sécurité depuis une URL.",
         "twitter_description": "Une analyse publique d’un site https : notes, listes de phishing, de malware et de blocage, signes de piratage, authentification des e-mails et cas de QA proposés. Corrections à prix fixe dès 69 US$, ou corrigez vous-même.",
         "image_alt": "QA-lab URL Review. Votre site est-il sûr ? Nous vérifions plus en profondeur, corrigeons à prix fixe, et vous avez toujours une réponse.",
         "gate": "Avant d’analyser une seule adresse.",
-        "display": ["L’IA peut-elle lire", "et citer votre site,", "et votre fiche", "locale est-elle alignée ?"],
+        "display": ["L’IA peut-elle lire", "et citer votre site,", "et Maps & local", "est-il aligné ?"],
     },
     "it": {
         "language": "Italian",
         "native": "Italiano",
         "title": "L’AI può leggere e citare il tuo sito?",
-        "seo_title": "QA-lab URL Review: SEO, GEO e casi di test da un URL",
-        "description": "Verifica se la ricerca IA legge il tuo sito e se il profilo locale coincide. Una pagina https valutata per SEO, GEO, sicurezza, accessibilità e velocità—con casi e fix.",
+        "seo_title": "QA-lab URL Review: SEO, GEO, Maps &amp; local e casi da un URL",
+        "description": "Maps & local e sei punteggi in un passaggio https: IA, parità Profilo dell’attività su Google, SEO, GEO, sicurezza, accessibilità, velocità, rivali Nearby e pacchetto locale.",
         "og_description": "Un’analisi pubblica via https, valutata per SEO, GEO, analytics, sicurezza, accessibilità e prestazioni, con un elenco di cosa sistemare prima e casi di QA proposti con script iniziali per venti framework. Un browser headless esegue axe-core, registra il tracciamento prima e dopo una scelta sui cookie e fa screenshot. Controlla anche liste di phishing e malware, ogni host collegato con Google Web Risk, blocklist di spam, segni di un sito violato, domini sosia, vulnerabilità di WordPress, SPF, DMARC e DKIM, widget di chat, pagine legali, librerie obsolete e scadenza del dominio. Se una revisione non si può concludere, il report completo arriva via email appena è pronto, di solito entro 48 ore. Pacchetti di correzione a prezzo fisso da 69 US$. Accedi con la tua email o con un account che hai già. Sei lingue.",
         "twitter_title": "Privacy, accessibilità e sicurezza da un URL.",
         "twitter_description": "Un’analisi pubblica di un sito https: punteggi, liste di phishing, malware e blocco, segni di violazione, autenticazione email e casi di QA proposti. Correzioni a prezzo fisso da 69 US$, o correggilo tu.",
         "image_alt": "QA-lab URL Review. Il tuo sito è sicuro? Controlliamo più a fondo, lo sistemiamo a prezzo fisso e ti rispondiamo sempre.",
         "gate": "Prima di analizzare un solo indirizzo.",
-        "display": ["L’AI può leggere", "e citare il tuo sito,", "e il profilo locale", "è allineato?"],
+        "display": ["L’AI può leggere", "e citare il tuo sito,", "e in Maps & local", "è allineato?"],
     },
 }
 
@@ -335,7 +335,7 @@ class Spans(HTMLParser):
     """Offsets of every body element, text run and translatable attribute, skipping what is already in another language or kept as is."""
 
     def __init__(self, s):
-        super().__init__(convert_charrefs=False)
+        super().__init__(convert_charrefs=True)
         self.lines = [0] + [i + 1 for i, ch in enumerate(s) if ch == "\n"]
         self.stack, self.elements, self.texts, self.attrs, self.body = [], [], [], [], False
 
@@ -476,7 +476,7 @@ def build(source, code, data):
     url = BASE + page
     s = source
     s = swap(s, '<html lang="en">', f'<html lang="{code}">')
-    s = swap(s, "<title>QA-lab URL Review: SEO, GEO, and QA test cases from a URL</title>", f"<title>{t['seo_title']}</title>")
+    s = swap(s, "<title>QA-lab URL Review: SEO, GEO, Maps &amp; local, and QA cases from a URL</title>", f"<title>{t['seo_title']}</title>")
     head_desc = s[s.index('<meta name="description" content="'):]
     head_desc = head_desc[: head_desc.index(">") + 1]
     s = swap(s, head_desc, f'<meta name="description" content="{t["description"]}">')
@@ -511,8 +511,8 @@ def build(source, code, data):
         '<h1 id="studio-title" class="display">\n'
         "                    <span>Can AI search</span>\n"
         '                    <span class="display-em">read and cite</span>\n'
-        "                    <span>your site, and does</span>\n"
-        "                    <span>your local profile match?</span>",
+        "                    <span>your site, and in</span>\n"
+        "                    <span>Maps &amp; local, does it match?</span>",
         f'<h1 id="studio-title" class="display" lang="{code}" translate="no">\n'
         f"                    <span>{d[0]}</span>\n"
         f'                    <span class="display-em">{d[1]}</span>\n'

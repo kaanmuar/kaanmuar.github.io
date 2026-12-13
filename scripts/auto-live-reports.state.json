@@ -1,5 +1,5 @@
 {
- "since": "2026-12-13T00:19:49.312Z",
+ "since": "2026-12-13T01:29:28.296Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
@@ -808,14 +808,30 @@
   "looksharpstore.co.nz": "2026-12-13",
   "logisticasa.cl": "2026-12-13",
   "logisticavw.com.ar": "2026-12-13",
-  "logisticchile.cl": "2026-12-13"
+  "logisticchile.cl": "2026-12-13",
+  "london-dental-specialists.co.uk": "2026-12-13",
+  "london-electricians-247.co.uk": "2026-12-13",
+  "londoncitydentists.com": "2026-12-13",
+  "londoncityplumbers.co.uk": "2026-12-13",
+  "londonelectrics.ltd": "2026-12-13",
+  "londonsmile.co.uk": "2026-12-13",
+  "loom.com": "2026-12-13",
+  "loscreativos.co": "2026-12-13",
+  "lovechuka.com": "2026-12-13",
+  "lpfastelectrical.com": "2026-12-13",
+  "lta.org.uk": "2026-12-13",
+  "lubera.com": "2026-12-13"
  },
  "recent": [
-  "pf-home",
-  "seo-broken-links",
-  "geo-crawlers",
-  "pf-field",
+  "a11y-labels",
+  "a11y-labels",
+  "an-firing",
+  "a11y-alt",
   "an-consent"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2026-12-13",
+  "count": 12,
+  "at": "2026-12-13T03:17:03.435Z"
+ }
 }
