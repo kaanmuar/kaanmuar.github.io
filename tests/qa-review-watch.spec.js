@@ -185,4 +185,47 @@ test.describe('Keep it clean: watch cases in the Cases card (#3391)', () => {
 		expect(await section.evaluate((el) => el.scrollWidth > el.clientWidth + 1)).toBe(false);
 		await shot(page, section, 'watch-cases-desktop-en.png');
 	});
+
+	test('print lightens Watchtower cards and printing-cases still drops dark mode (#5255)', async ({ page }) => {
+		const section = await open(page, { viewport: DESKTOP });
+		await page.evaluate(() => {
+			document.documentElement.classList.add('dark-mode');
+			document.documentElement.setAttribute('data-look', 'golden');
+		});
+		await page.emulateMedia({ media: 'print' });
+		const printCss = await section.evaluate((el) => {
+			const watch = el.querySelector('.watch') || el;
+			const card = el.querySelector('.watch-case');
+			return {
+				watchBg: getComputedStyle(watch).backgroundColor,
+				watchColor: getComputedStyle(watch).color,
+				cardBg: card ? getComputedStyle(card).backgroundColor : null,
+			};
+		});
+		expect(printCss.watchBg).toMatch(/rgb\(\s*255,\s*255,\s*255\s*\)/);
+		expect(printCss.watchColor).toMatch(/rgb\(\s*(18,\s*24,\s*31|74,\s*85,\s*96)\s*\)/);
+		if (printCss.cardBg) expect(printCss.cardBg).toMatch(/rgb\(\s*255,\s*255,\s*255\s*\)/);
+
+		await page.emulateMedia({ media: 'screen' });
+		const theme = await page.evaluate(() => {
+			document.body.classList.add('printing-cases');
+			document.documentElement.classList.add('dark-mode');
+			document.documentElement.setAttribute('data-look', 'golden');
+			window.__watchPrint = { during: null };
+			window.addEventListener(
+				'beforeprint',
+				() => {
+					window.__watchPrint.during = {
+						dark: document.documentElement.classList.contains('dark-mode'),
+						look: document.documentElement.getAttribute('data-look'),
+					};
+				},
+				{ once: true }
+			);
+			window.dispatchEvent(new Event('beforeprint'));
+			document.body.classList.remove('printing-cases');
+			return window.__watchPrint;
+		});
+		expect(theme.during).toEqual({ dark: false, look: null });
+	});
 });
