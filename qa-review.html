@@ -1150,17 +1150,26 @@
         .lede { color: var(--muted); margin: 0 0 20px; max-width: 68ch; line-height: 1.5; }
         .card { background: color-mix(in srgb, var(--card) 92%, transparent); border: 1px solid var(--line); border-radius: 18px; padding: 18px; box-shadow: 0 16px 40px rgba(18, 24, 31, .06); min-width: 0; max-width: 100%; overflow: hidden; }
         .service-facts { padding: 0; }
-        .service-facts summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px; }
-        .service-facts summary::-webkit-details-marker { display: none; }
-        .service-facts summary h2 { margin: 0; }
-        .service-facts summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid var(--cyan); border-bottom: 2px solid var(--cyan); transform: rotate(45deg); flex: none; margin-top: -4px; }
-        .service-facts[open] summary::after { transform: rotate(-135deg); margin-top: 4px; }
-        .service-facts summary:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
+        .service-facts > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px; }
+        .service-facts > summary::-webkit-details-marker { display: none; }
+        .service-facts > summary h2 { margin: 0; }
+        .service-facts > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid var(--cyan); border-bottom: 2px solid var(--cyan); transform: rotate(45deg); flex: none; margin-top: -4px; }
+        .service-facts[open] > summary::after { transform: rotate(-135deg); margin-top: 4px; }
+        .service-facts > summary:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
         html[data-look] .service-facts[open],
         .service-facts[open] { background: color-mix(in srgb, var(--card) 38%, transparent); -webkit-backdrop-filter: blur(22px) saturate(1.4); backdrop-filter: blur(22px) saturate(1.4); }
-        .service-facts dl { display: grid; gap: 14px; margin: 0; padding: 4px 18px 18px; }
-        .service-facts dt { font-weight: 700; }
-        .service-facts dd { margin: 4px 0 0; color: var(--muted); }
+        .sf-toolbar { display: flex; justify-content: flex-end; padding: 0 18px 4px; }
+        .sf-toggle-all { font-size: 13px; font-weight: 600; }
+        .service-facts-topics { display: grid; gap: 0; margin: 0; padding: 0 18px 10px; }
+        .service-facts .sf-topic { border-top: 1px solid var(--line); }
+        .service-facts .sf-topic > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; font-weight: 700; }
+        .service-facts .sf-topic > summary::-webkit-details-marker { display: none; }
+        .service-facts .sf-topic > summary::after { content: ""; width: 7px; height: 7px; border-right: 2px solid var(--cyan); border-bottom: 2px solid var(--cyan); transform: rotate(45deg); flex: none; margin-top: -3px; opacity: 0.85; }
+        .service-facts .sf-topic[open] > summary::after { transform: rotate(-135deg); margin-top: 3px; }
+        .service-facts .sf-topic > summary:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+        .service-facts .sf-body { margin: 0 0 12px; color: var(--muted); }
+        .service-facts .sf-body p { margin: 0 0 8px; }
+        .service-facts .sf-body p:last-child { margin-bottom: 0; }
         .unlock-offer { margin: 14px 0; }
         .unlock-offer[hidden] { display: none; }
         .soft-local-category { margin: 0 0 14px; padding: 12px 14px; border: 1px solid var(--line, #2a3344); border-radius: 10px; background: rgba(255,255,255,.03); }
@@ -1880,39 +1889,72 @@
     <div class="work-side">
     <details class="card service-facts" id="service-facts">
         <summary><h2>What a review is</h2></summary>
-        <dl>
-            <dt>A public analysis, and a list of cases</dt>
-            <dd>You sign in on the device you run it from, with email or an account you already have (Google, Microsoft, GitHub, Yahoo, or X). QA-lab URL Review then fetches a public https address, describes the response, and proposes test cases. It does not run those cases, sign in to your site, submit forms, or generate load.</dd>
-            <dt>Sign in</dt>
-            <dd>You sign in on the device that runs the review, with email (a 6-digit code or a link, valid for 15 minutes on the same device) or an account you already have: Google, Microsoft, GitHub, Yahoo, or X. Your email comes from that sign-in. Signed-in runs are listed on <a href="qa-review-account.html">your account page</a>.</dd>
-            <dt>What the report scores</dt>
-            <dd>Six areas from 0 to 100: SEO, GEO (whether AI search and answer engines can read and cite the site), analytics, security, accessibility, and performance. GEO measures whether the site can be read and cited, not whether ChatGPT, Perplexity, or Google AI Mode cite it today. Each check is marked fails now, at risk, passes, or needs a person, with the evidence, a fix, and an effort estimate. You also see how the site looks in a Google result and a shared link, which AI crawlers its robots.txt lets in, a map of the pages analyzed, and what to fix first. A headless browser loads up to three pages from an EU address in Belgium: it records tracking before and after a cookie choice, runs axe-core, compares the HTML text with the rendered page, checks phone and tablet widths, and keeps three screenshots. It also checks chat widgets and AI chatbots (consent, weight, and keyboard access), the accessibility statement, imprint, and privacy pages, outdated front-end libraries, Google Safe Browsing through Web Risk, domain expiry and transfer lock through RDAP, and MTA-STS, TLS-RPT, and BIMI for mail, and estimates the carbon of one visit. A site whose bot protection refuses the plain request is analyzed in headless Chrome. When the site looks local, Maps &amp; local checks the Google Business Profile against the site (category, NAP, hours, website link), can show Nearby rivals, and offers a Local fix pack; only the place ID is stored, never Places listing text.</dd>
-            <dt>Safety checks</dt>
-            <dd>Every review also looks for trouble a visitor would not see. It checks the address with Google Safe Browsing through Web Risk and with Cloudflare URL Scanner, which reuses a scan from the last day or submits one marked unlisted on Cloudflare Radar. Every outside host the page loads scripts, frames, or forms from, or links to, is checked with Web Risk too; a listed script host is a critical finding. It looks for signs of a hacked site: spam injected into search results, pages that show Googlebot something else, and hidden spam links. It lists lookalike domains registered to imitate yours that have a website or a mail server, checks the domain and its mail and web servers against free spam blocklists such as SpamCop, Mailspike, and NordSpam, and examines SPF, DMARC, and DKIM in detail. Once you prove you own the site, it also looks for files left in the open, such as .env, .git, and backups.</dd>
-            <dt>If a review cannot finish</dt>
-            <dd>Sometimes a review stops for a reason on our side, such as a site that turns away cloud servers. We keep your email, run it again another way, and email you the full report as soon as it is ready, usually within <span data-promise-hours>48</span> hours. For the trouble, you get a code for 20% off your next review, valid for 90 days. If the report is still not ready after <span data-promise-hours>48</span> hours, we write to tell you and keep trying: a report that finishes within 14 days still reaches you, and the code stays valid.</dd>
-            <dt>After the report</dt>
-            <dd>Ask us to fix it, in one of four ways. Fix it yourself: Ask the report writes the fix, and a paid report gets one free re-check once your changes are live. Ask for a quote: Carlos replies within two working days. Order a fixed-price package. Or book a call. Packages at launch prices until December 10, 2026; list prices apply after: security headers US$99 (about 3 working days), email and DNS US$89 (3), TLS and redirects US$69 (2), accessibility quick fixes US$169 (5), performance basics US$199 (5), and SEO meta and structured data US$119 (4). You pay with PayPal; discount codes do not apply to packages. When the fix is done, we review the site again for free and email you a before and after that marks each finding fixed, still open, or needing a person.</dd>
-            <dt>Frameworks and tools</dt>
-            <dd>Playwright, Cypress, Robot, Selenium, WebdriverIO, CodeceptJS, Selenide, TestNG, Watir, Cucumber, Behave, Reqnroll, Jest, Vitest, Mocha, Appium, Maestro, JMeter, Gatling, and k6 are the frameworks. axe-core runs in the review's headless browser on up to three pages, and Lighthouse runs on the start page through Google PageSpeed Insights. BrowserStack, Applitools, Percy, Provar, and Copado are named when they apply and are not launched against your site.</dd>
-            <dt>Automation scripts</dt>
-            <dd>It proposes test cases from one public https address and writes each one for the frameworks your team uses, from Playwright and Cypress to Selenide, Cucumber, Jest, Appium, and k6. The case export includes a starting script per framework and a ZIP with one suite each, a GitHub Actions workflow that runs them, and a fix kit with header files for common hosts, a Report-Only content security policy, and drafts for structured data, llms.txt, security.txt, and DNS records. The scripts are yours to run; the review never runs them.</dd>
-            <dt>Your site</dt>
-            <dd>It only analyzes public pages. It does not sign in to your site, submit forms, or generate load, and it does not run the cases it proposes.</dd>
-            <dt>How far it goes</dt>
-            <dd>Your first review is included: up to twenty pages, two links deep. Want a wider or deeper look? You see the price before anything starts.</dd>
-            <dt>Where cases go</dt>
-            <dd>Automation scripts as a ZIP, Excel, TestRail, Xray, Zephyr Scale, Jira, Azure Test Plans, MantisBT, JSON, plain text, or PDF. Every format carries the scripts for your frameworks. The full report opens the case export.</dd>
-            <dt>Language</dt>
-            <dd>The page is written in English and can be read in Spanish, Portuguese, German, French, and Italian. The news strip follows the country of the connection and the language of the page.</dd>
-            <dt>Next to other tools</dt>
-            <dd>How these checks and the fix packages compare with Sucuri, Wordfence, MxToolbox, the free header, TLS and speed testers, SEO audits and attack-surface services, from each vendor's own pages: <a href="qa-review-vs.html?lang=en">URL Review next to other site checkers</a>.</dd>
-            <dt>Rules</dt>
-            <dd>A review analyzes a public page, tells you what it found, and suggests test cases your team can use. The disclaimers explain how that works, including what applies in the country of the site you are reviewing.</dd>
-            <dt>Elsewhere</dt>
-            <dd>Films and notes on <a href="https://www.youtube.com/@qalaburlreview" rel="me noopener" target="_blank">YouTube</a>, <a href="https://www.tiktok.com/@qalaburlreview" rel="me noopener" target="_blank">TikTok</a>, <a href="https://www.instagram.com/qaurlreview/" rel="me noopener" target="_blank">Instagram</a>, <a href="https://www.threads.com/@qaurlreview" rel="me noopener" target="_blank">Threads</a>, <a href="https://www.linkedin.com/company/qalab-url-review" rel="me noopener" target="_blank">LinkedIn</a>, <a href="https://x.com/qalaburlreview" rel="me noopener" target="_blank">X</a>, <a href="https://www.facebook.com/qalaburlreview" rel="me noopener" target="_blank">Facebook</a>, <a href="https://bsky.app/profile/qalaburlreview.bsky.social" rel="me noopener" target="_blank">Bluesky</a>, <a href="https://mastodon.social/@qalaburlreview" rel="me noopener" target="_blank">Mastodon</a>, <a href="https://www.reddit.com/user/qalaburlreview/" rel="me noopener" target="_blank">Reddit</a>, <a href="https://dev.to/qalaburlreview" rel="me noopener" target="_blank">DEV</a>, <a href="https://t.me/qalab_live" rel="me noopener" target="_blank">Telegram</a>, and <a href="https://www.reddit.com/r/QALabLiveReports/" rel="me noopener" target="_blank">r/QALabLiveReports</a>.</dd>
-            <dd>By language: <a href="qalaburlreview.html" translate="no">@qalaburlreview</a> posts in English, German, French, and Italian, and <a href="qaurlreview.html" translate="no">@qaurlreview</a> in Spanish and Portuguese.</dd>
-        </dl>
+        <div class="sf-toolbar">
+            <button type="button" class="sign-in-link sf-toggle-all" id="sf-toggle-all" data-expand="Expand all" data-collapse="Collapse all" aria-expanded="false">Expand all</button>
+        </div>
+        <div class="service-facts-topics">
+            <details class="sf-topic">
+                <summary>A public analysis, and a list of cases</summary>
+                <p class="sf-body">You sign in on the device you run it from, with email or an account you already have (Google, Microsoft, GitHub, Yahoo, or X). QA-lab URL Review then fetches a public https address, describes the response, and proposes test cases. It does not run those cases, sign in to your site, submit forms, or generate load.</p>
+            </details>
+            <details class="sf-topic">
+                <summary>Sign in</summary>
+                <p class="sf-body">You sign in on the device that runs the review, with email (a 6-digit code or a link, valid for 15 minutes on the same device) or an account you already have: Google, Microsoft, GitHub, Yahoo, or X. Your email comes from that sign-in. Signed-in runs are listed on <a href="qa-review-account.html">your account page</a>.</p>
+            </details>
+            <details class="sf-topic">
+                <summary>What the report scores</summary>
+                <p class="sf-body">Six areas from 0 to 100: SEO, GEO (whether AI search and answer engines can read and cite the site), analytics, security, accessibility, and performance. GEO measures whether the site can be read and cited, not whether ChatGPT, Perplexity, or Google AI Mode cite it today. Each check is marked fails now, at risk, passes, or needs a person, with the evidence, a fix, and an effort estimate. You also see how the site looks in a Google result and a shared link, which AI crawlers its robots.txt lets in, a map of the pages analyzed, and what to fix first. A headless browser loads up to three pages from an EU address in Belgium: it records tracking before and after a cookie choice, runs axe-core, compares the HTML text with the rendered page, checks phone and tablet widths, and keeps three screenshots. It also checks chat widgets and AI chatbots (consent, weight, and keyboard access), the accessibility statement, imprint, and privacy pages, outdated front-end libraries, Google Safe Browsing through Web Risk, domain expiry and transfer lock through RDAP, and MTA-STS, TLS-RPT, and BIMI for mail, and estimates the carbon of one visit. A site whose bot protection refuses the plain request is analyzed in headless Chrome. When the site looks local, Maps & local checks the Google Business Profile against the site (category, NAP, hours, website link), can show Nearby rivals, and offers a Local fix pack; only the place ID is stored, never Places listing text.</p>
+            </details>
+            <details class="sf-topic">
+                <summary>Safety checks</summary>
+                <p class="sf-body">Every review also looks for trouble a visitor would not see. It checks the address with Google Safe Browsing through Web Risk and with Cloudflare URL Scanner, which reuses a scan from the last day or submits one marked unlisted on Cloudflare Radar. Every outside host the page loads scripts, frames, or forms from, or links to, is checked with Web Risk too; a listed script host is a critical finding. It looks for signs of a hacked site: spam injected into search results, pages that show Googlebot something else, and hidden spam links. It lists lookalike domains registered to imitate yours that have a website or a mail server, checks the domain and its mail and web servers against free spam blocklists such as SpamCop, Mailspike, and NordSpam, and examines SPF, DMARC, and DKIM in detail. Once you prove you own the site, it also looks for files left in the open, such as .env, .git, and backups.</p>
+            </details>
+            <details class="sf-topic">
+                <summary>If a review cannot finish</summary>
+                <p class="sf-body">Sometimes a review stops for a reason on our side, such as a site that turns away cloud servers. We keep your email, run it again another way, and email you the full report as soon as it is ready, usually within <span data-promise-hours>48</span> hours. For the trouble, you get a code for 20% off your next review, valid for 90 days. If the report is still not ready after <span data-promise-hours>48</span> hours, we write to tell you and keep trying: a report that finishes within 14 days still reaches you, and the code stays valid.</p>
+            </details>
+            <details class="sf-topic">
+                <summary>After the report</summary>
+                <p class="sf-body">Ask us to fix it, in one of four ways. Fix it yourself: Ask the report writes the fix, and a paid report gets one free re-check once your changes are live. Ask for a quote: Carlos replies within two working days. Order a fixed-price package. Or book a call. Packages at launch prices until December 10, 2026; list prices apply after: security headers US$99 (about 3 working days), email and DNS US$89 (3), TLS and redirects US$69 (2), accessibility quick fixes US$169 (5), performance basics US$199 (5), and SEO meta and structured data US$119 (4). You pay with PayPal; discount codes do not apply to packages. When the fix is done, we review the site again for free and email you a before and after that marks each finding fixed, still open, or needing a person.</p>
+            </details>
+            <details class="sf-topic">
+                <summary>Frameworks and tools</summary>
+                <p class="sf-body">Playwright, Cypress, Robot, Selenium, WebdriverIO, CodeceptJS, Selenide, TestNG, Watir, Cucumber, Behave, Reqnroll, Jest, Vitest, Mocha, Appium, Maestro, JMeter, Gatling, and k6 are the frameworks. axe-core runs in the review's headless browser on up to three pages, and Lighthouse runs on the start page through Google PageSpeed Insights. BrowserStack, Applitools, Percy, Provar, and Copado are named when they apply and are not launched against your site.</p>
+            </details>
+            <details class="sf-topic">
+                <summary>Automation scripts</summary>
+                <p class="sf-body">It proposes test cases from one public https address and writes each one for the frameworks your team uses, from Playwright and Cypress to Selenide, Cucumber, Jest, Appium, and k6. The case export includes a starting script per framework and a ZIP with one suite each, a GitHub Actions workflow that runs them, and a fix kit with header files for common hosts, a Report-Only content security policy, and drafts for structured data, llms.txt, security.txt, and DNS records. The scripts are yours to run; the review never runs them.</p>
+            </details>
+            <details class="sf-topic">
+                <summary>Your site</summary>
+                <p class="sf-body">It only analyzes public pages. It does not sign in to your site, submit forms, or generate load, and it does not run the cases it proposes.</p>
+            </details>
+            <details class="sf-topic">
+                <summary>How far it goes</summary>
+                <p class="sf-body">Your first review is included: up to twenty pages, two links deep. Want a wider or deeper look? You see the price before anything starts.</p>
+            </details>
+            <details class="sf-topic">
+                <summary>Where cases go</summary>
+                <p class="sf-body">Automation scripts as a ZIP, Excel, TestRail, Xray, Zephyr Scale, Jira, Azure Test Plans, MantisBT, JSON, plain text, or PDF. Every format carries the scripts for your frameworks. The full report opens the case export.</p>
+            </details>
+            <details class="sf-topic">
+                <summary>Language</summary>
+                <p class="sf-body">The page is written in English and can be read in Spanish, Portuguese, German, French, and Italian. The news strip follows the country of the connection and the language of the page.</p>
+            </details>
+            <details class="sf-topic">
+                <summary>Next to other tools</summary>
+                <p class="sf-body">How these checks and the fix packages compare with Sucuri, Wordfence, MxToolbox, the free header, TLS and speed testers, SEO audits and attack-surface services, from each vendor's own pages: <a href="qa-review-vs.html?lang=en">URL Review next to other site checkers</a>.</p>
+            </details>
+            <details class="sf-topic">
+                <summary>Rules</summary>
+                <p class="sf-body">A review analyzes a public page, tells you what it found, and suggests test cases your team can use. The disclaimers explain how that works, including what applies in the country of the site you are reviewing.</p>
+            </details>
+            <details class="sf-topic">
+                <summary>Elsewhere</summary>
+                <p class="sf-body">Films and notes on <a href="https://www.youtube.com/@qalaburlreview" rel="me noopener" target="_blank">YouTube</a>, <a href="https://www.tiktok.com/@qalaburlreview" rel="me noopener" target="_blank">TikTok</a>, <a href="https://www.instagram.com/qaurlreview/" rel="me noopener" target="_blank">Instagram</a>, <a href="https://www.threads.com/@qaurlreview" rel="me noopener" target="_blank">Threads</a>, <a href="https://www.linkedin.com/company/qalab-url-review" rel="me noopener" target="_blank">LinkedIn</a>, <a href="https://x.com/qalaburlreview" rel="me noopener" target="_blank">X</a>, <a href="https://www.facebook.com/qalaburlreview" rel="me noopener" target="_blank">Facebook</a>, <a href="https://bsky.app/profile/qalaburlreview.bsky.social" rel="me noopener" target="_blank">Bluesky</a>, <a href="https://mastodon.social/@qalaburlreview" rel="me noopener" target="_blank">Mastodon</a>, <a href="https://www.reddit.com/user/qalaburlreview/" rel="me noopener" target="_blank">Reddit</a>, <a href="https://dev.to/qalaburlreview" rel="me noopener" target="_blank">DEV</a>, <a href="https://t.me/qalab_live" rel="me noopener" target="_blank">Telegram</a>, and <a href="https://www.reddit.com/r/QALabLiveReports/" rel="me noopener" target="_blank">r/QALabLiveReports</a>.</p>
+                <p class="sf-body">By language: <a href="qalaburlreview.html" translate="no">@qalaburlreview</a> posts in English, German, French, and Italian, and <a href="qaurlreview.html" translate="no">@qaurlreview</a> in Spanish and Portuguese.</p>
+            </details>
+        </div>
     </details>
     <section id="intake" class="card">
         <h2 class="request-title">The request</h2>
@@ -2448,7 +2490,7 @@
     </div>
 </div>
 <script src="js/site-i18n.js?v=20261104a" defer></script>
-<script src="js/site-glossary.js?v=20261102a" defer></script>
+<script src="js/site-glossary.js?v=20261212-5223" defer></script>
 <script src="js/site-tour.js?v=20261120-3974" defer></script>
 <script type="importmap">
 {
@@ -2493,7 +2535,7 @@
 <script src="js/qa-review-collapsed-report.js?v=20261127-4463" defer></script>
 <script src="js/qa-review-statuscard.js?v=20261127-4430" defer></script>
 <script src="js/qa-review-entry-mobile.js?v=20261127-4462" defer></script>
-<script src="js/issue-report.js?v=20261213-5214" defer></script><script src="js/qa-review.js?v=20261209-5032" defer></script><script src="js/qa-review-benchmark.js?v=20261128b" defer></script>
+<script src="js/issue-report.js?v=20261213-5214" defer></script><script src="js/qa-review.js?v=20261212-5223" defer></script><script src="js/qa-review-benchmark.js?v=20261128b" defer></script>
 <script src="js/qa-review-multi.js?v=20261120-3826" defer></script>
 <script src="js/url-suggest.js?v=20261120-3988" defer></script>
 <script src="js/place-autocomplete.js?v=20261212-5190" defer></script>

@@ -21,6 +21,11 @@ const CHANGES = [
 		date: '2026-12-12',
 		items: [
 			{
+				face: 'pages',
+				t: 'What a review is, topic by topic',
+				d: 'The facts card opens into short dropdowns for each topic, with Expand all and Collapse all, so you can skim the titles and open only what you need.',
+			},
+			{
 				face: 'preview',
 				t: 'First view free, reopen frosted',
 				d: 'On a campaign run the finished report opens in full once, with one free print, export or share. Opening it again from Your Reviews stays frosted until that report is paid. Free and test accounts keep full access.',
