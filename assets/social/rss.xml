@@ -309,6 +309,66 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-12/feed/12-u-lascanasrestaurant-com.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
+      <title>liveonlineradio.net: 48. The gap: form labels.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-13/02-u-liveonlineradio-net.html</link>
+      <guid isPermaLink="false">auto-2026-12-13/02-u-liveonlineradio-net</guid>
+      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every internal link that was opened answered, and model-training crawlers are blocked by choice. But 2 form controls have no label.
+
+What to change: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.
+
+One automated analysis of public pages on 13 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.
+Full report: https://carlosandmunoz.com/qa-review.html?live=u-liveonlineradio-net
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #Automation #QA #Forms #A11y #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/02-u-liveonlineradio-net.jpg" length="239939" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/02-u-liveonlineradio-net.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>lmc84bd.com: 59. The gap: AI crawler access.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-13/05-u-lmc84bd-com.html</link>
+      <guid isPermaLink="false">auto-2026-12-13/05-u-lmc84bd-com</guid>
+      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every internal link that was opened answered, and model-training crawlers are blocked by choice. But 1 AI answer or search crawler is blocked.
+
+The lesson for every team: Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training crawlers.
+
+One automated analysis of public pages on 13 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
+The full report: https://carlosandmunoz.com/qa-review.html?live=u-lmc84bd-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#GEO #SEO #Automation #QA #AISearch #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/05-u-lmc84bd-com.jpg" length="240146" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/05-u-lmc84bd-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>logisticavw.com.ar: 33. The gap: broken links.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-13/11-u-logisticavw-com-ar.html</link>
+      <guid isPermaLink="false">auto-2026-12-13/11-u-logisticavw-com-ar</guid>
+      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every page has a title, and AI answer and search crawlers may read the start page. But 1 internal link leads to an error.
+
+The lesson for every team: Check your own links after each release, and fix or redirect every one that answers 404.
+
+One automated analysis of public pages on 13 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.
+Full report: https://carlosandmunoz.com/qa-review.html?live=u-logisticavw-com-ar
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#SEO #AI #DevOps #QA #BrokenLinks #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/11-u-logisticavw-com-ar.jpg" length="233320" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/11-u-logisticavw-com-ar.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
       <title>Padlock is not a security report.</title>
       <link>https://carlosandmunoz.com/social/blow-push-free-first-2026-12/05-free-05-security.html</link>
       <guid isPermaLink="false">blow-push-free-first-2026-12/05-free-05-security</guid>
@@ -933,66 +993,6 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
 #WebSecurity #SoftwareTesting #SRE #QA #HSTS #QAlab</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/02-u-joetheplumberbrooklyn-com.jpg" length="231536" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/02-u-joetheplumberbrooklyn-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>johntheplumber.ca: 44. The gap: duplicate tags.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-10/03-u-johntheplumber-ca.html</link>
-      <guid isPermaLink="false">auto-2026-12-10/03-u-johntheplumber-ca</guid>
-      <pubDate>Fri, 11 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But analytics may count some visits twice.
-
-Apply this: Load each measurement tag once, from one place, so every visit counts once.
-
-One automated analysis of public pages on 10 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
-Read the complete report: https://carlosandmunoz.com/qa-review.html?live=u-johntheplumber-ca
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Analytics #SRE #Automation #QA #GA4 #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/03-u-johntheplumber-ca.jpg" length="239400" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/03-u-johntheplumber-ca.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>joinusidiomas.com.ar: 57. The gap: HSTS.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-10/04-u-joinusidiomas-com-ar.html</link>
-      <guid isPermaLink="false">auto-2026-12-10/04-u-joinusidiomas-com-ar</guid>
-      <pubDate>Fri, 11 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.
-
-Apply this: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
-
-One automated analysis of public pages on 10 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.
-Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-joinusidiomas-com-ar
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #SoftwareTesting #SRE #QA #HSTS #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/04-u-joinusidiomas-com-ar.jpg" length="235785" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/04-u-joinusidiomas-com-ar.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>joyn.de: 47. The gap: the sitemap host.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-10/08-u-joyn-de.html</link>
-      <guid isPermaLink="false">auto-2026-12-10/08-u-joyn-de</guid>
-      <pubDate>Fri, 11 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Content gap matrix recommends 1 merges, 0 redirects and 2 rewrites, and AI answer and search crawlers may read the start page. But 726 sitemap URLs point at another host or scheme.
-
-The lesson for every team: Serve sitemap.xml from the same host as the pages it lists, and name it in robots.txt.
-
-One automated analysis of public pages on 10 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.
-Report: https://carlosandmunoz.com/qa-review.html?live=u-joyn-de
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#SEO #DevOps #SoftwareTesting #QA #Sitemap #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/08-u-joyn-de.jpg" length="236646" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/08-u-joyn-de.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

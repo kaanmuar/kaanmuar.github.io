@@ -309,6 +309,66 @@ Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-12/feed/12-u-lascanasrestaurant-com.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
+      <title>liveonlineradio.net: 48. A lacuna: rótulos de formulário.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-13/02-u-liveonlineradio-net-pt.html</link>
+      <guid isPermaLink="false">auto-2026-12-13/02-u-liveonlineradio-net-pt</guid>
+      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Análise de site</category>
+      <category>Requested</category>
+      <description>Todo link interno aberto respondeu, e os crawlers de treinamento de modelos estão bloqueados por escolha. Mas 2 controles de formulário não têm rótulo.
+
+O que mudar: Dê a cada campo um rótulo visível ligado a ele com for e id. Leitores de tela o anunciam, e a área de toque cresce.
+
+Uma análise automatizada de páginas públicas em 13 dez 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Uma linha de base, não um parecer.
+Relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-liveonlineradio-net
+
+Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #Automation #QA #Forms #A11y #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/02-u-liveonlineradio-net.jpg" length="239939" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/02-u-liveonlineradio-net.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>lmc84bd.com: 59. A lacuna: Acesso de crawlers de IA.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-13/05-u-lmc84bd-com-pt.html</link>
+      <guid isPermaLink="false">auto-2026-12-13/05-u-lmc84bd-com-pt</guid>
+      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Análise de site</category>
+      <category>Requested</category>
+      <description>Todo link interno aberto respondeu, e os crawlers de treinamento de modelos estão bloqueados por escolha. Mas 1 A resposta da IA ​​ou o rastreador de pesquisa estão bloqueados.
+
+A lição para toda equipe: Decida bot a bot no robots.txt: libere os motores de resposta pelos quais você quer ser citado e bloqueie só os crawlers de treinamento.
+
+Uma análise automatizada de páginas públicas em 13 dez 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Um primeiro olhar, não um julgamento.
+O relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-lmc84bd-com
+
+Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
+
+#GEO #SEO #Automation #QA #AISearch #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/05-u-lmc84bd-com.jpg" length="240146" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/05-u-lmc84bd-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>logisticavw.com.ar: 33. A lacuna: links quebrados.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-13/11-u-logisticavw-com-ar-pt.html</link>
+      <guid isPermaLink="false">auto-2026-12-13/11-u-logisticavw-com-ar-pt</guid>
+      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Análise de site</category>
+      <category>Requested</category>
+      <description>Toda página tem título, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas 1 link interno leva a um erro.
+
+A lição para toda equipe: Verifique seus links após cada release e corrija ou redirecione todo aquele que responder 404.
+
+Uma análise automatizada de páginas públicas em 13 dez 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Um ponto de partida, não um veredito.
+Relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-logisticavw-com-ar
+
+Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
+
+#SEO #AI #DevOps #QA #BrokenLinks #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/11-u-logisticavw-com-ar.jpg" length="233320" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/11-u-logisticavw-com-ar.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
       <title>Antes de uma limpeza completa, consulte a página pública.</title>
       <link>https://carlosandmunoz.com/social/problem-seeds-2026-12b/03-seed-10-soft-preview-pt.html</link>
       <guid isPermaLink="false">problem-seeds-2026-12b/03-seed-10-soft-preview-pt</guid>
@@ -936,62 +996,6 @@ Uma análise inicial, não uma decisão final.
 #SEO #AI #SoftwareTesting #QA #SearchConsole #QAlab</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12b/feed/01-seed-02-gsc-clicks.jpg" length="252930" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12b/feed/01-seed-02-gsc-clicks.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>A NatGeo define cookies sem Secure.</title>
-      <link>https://carlosandmunoz.com/social/runs-100/41-natgeo-pt.html</link>
-      <guid isPermaLink="false">runs-100/41-natgeo-pt</guid>
-      <pubDate>Fri, 11 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Análise de site</category>
-      <category>Worldwide</category>
-      <description>Sitemaps, Organization em JSON-LD e robots.txt aberto a crawlers de resposta de IA. Mas a home define cinco cookies, entre eles o ID de visitante SWID, sem Secure, e nenhuma página analisada envia HSTS, então o http simples pode transportá-los.
-
-A lição para toda equipe: Marque todo cookie como Secure e envie Strict-Transport-Security. Um ID de visitante nunca deve trafegar por http simples.
-
-Uma análise automatizada de páginas públicas em 19 out. 2026. Um ponto de partida, não um veredito.
-Como a revisão funciona, passo a passo: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=natgeo
-
-#WebSecurity #Cookies #Privacy #QA #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/41-natgeo.jpg" length="250973" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/41-natgeo.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Os toques no Coursera levam 565 ms para responder.</title>
-      <link>https://carlosandmunoz.com/social/runs-100/42-coursera-pt.html</link>
-      <guid isPermaLink="false">runs-100/42-coursera-pt</guid>
-      <pubDate>Fri, 11 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Análise de site</category>
-      <category>Worldwide</category>
-      <description>HSTS com preload, nosniff, um llms.txt para ferramentas de IA e um sitemap. Mas visitantes reais do Chrome veem um Interaction to Next Paint de 565 ms no percentil 75, mais que o dobro da meta de 200 ms.
-
-A lição para toda equipe: Quebre tarefas longas de JavaScript em partes menores e devolva o controle ao navegador, para os toques terem resposta rápida.
-
-Uma análise automatizada de páginas públicas em 19 out. 2026. Um ponto de partida, não um veredito.
-Como a revisão funciona, passo a passo: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=coursera
-
-#WebPerformance #INP #CoreWebVitals #QA #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/42-coursera.jpg" length="246704" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/42-coursera.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Marcou 80 de 100. A lacuna: HSTS.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-18/22-u-agencyestrategia360-com-pt.html</link>
-      <guid isPermaLink="false">auto-2026-11-18/22-u-agencyestrategia360-com-pt</guid>
-      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Análise de site</category>
-      <category>Requested</category>
-      <description>Cada link externo verificado foi respondido e os rastreadores de resposta e pesquisa da IA ​​​​podem ler a página inicial. Mas o HSTS não é enviado.
-
-Lição: Envie Strict-Transport-Security com max-age de pelo menos um ano, para que os navegadores nunca mais tentem http simples.
-
-Uma análise automatizada de páginas públicas em 18 novembro 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Uma linha de base, não um parecer.
-Relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-agencyestrategia360-com
-
-Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #SoftwareTesting #DevOps #QA #HSTS #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-18/feed/22-u-agencyestrategia360-com.jpg" length="233425" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-18/feed/22-u-agencyestrategia360-com.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

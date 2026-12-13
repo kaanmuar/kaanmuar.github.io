@@ -1030,6 +1030,10 @@
   "text": "Pero ciertos roles ARIA deben contener hijos específicos.",
   "machine": true
  },
+ "But core Web Vitals fail for real visitors.": {
+  "text": "Pero los Web Vitals centrales fallan para los visitantes reales.",
+  "machine": true
+ },
  "But cross-Origin-Opener-Policy is not sent.": {
   "text": "Pero la política de apertura de origen cruzado no se envía.",
   "machine": true
@@ -2853,6 +2857,10 @@
   "text": "Cargue el seguimiento solo después de una elección de consentimiento, o use el Modo de consentimiento v2 para que las etiquetas esperen...",
   "machine": true
  },
+ "Load tracking only after a consent choice, or use Consent Mode v2 so tags…": {
+  "text": "Cargue el seguimiento solo después de una elección de consentimiento, o use el Modo de consentimiento v2 para que las etiquetas...",
+  "machine": true
+ },
  "Load tracking only after a consent choice, or use Consent Mode v2 so…": {
   "text": "Cargue el seguimiento solo después de una elección de consentimiento, o use el Modo de consentimiento v2 para...",
   "machine": true
@@ -4170,6 +4178,14 @@
  "Start with HSTS, X-Content-Type-Options: nosniff, and frame-ancestors 'self'.": "Empieza con HSTS, X-Content-Type-Options: nosniff y frame-ancestors 'self'.",
  "Start with one Organization block on the home page: name, url, logo, and sameAs to your official profiles.": "Empieza con un bloque Organization en la home: name, url, logo y sameAs a tus perfiles oficiales.",
  "Start with the home page and your ten most visited: one sentence each on what the reader will find.": "Empieza por la portada y tus diez páginas más visitadas: una frase por página sobre lo que encontrará el lector.",
+ "Start with the largest image on the first screen: size it, compress it, and preload it.": {
+  "text": "Comience con la imagen más grande en la primera pantalla: dimensione, comprímala y precárguela.",
+  "machine": true
+ },
+ "Start with the largest image on the first screen: size it, compress…": {
+  "text": "Comience con la imagen más grande en la primera pantalla: dimensione, comprímala…",
+  "machine": true
+ },
  "Start with the server: cache the HTML.": "Empieza por el servidor: cachea el HTML.",
  "Start your CSP in Report-Only.": "Empieza tu CSP en Report-Only.",
  "Starting today, Cypress Cloud webhooks can send two new events when a report finishes processing: * run.accessibility.completed for Cypress Accessibility * run.uiCoverage.completed for UI Coverage They join the existing run.completed…": "A partir de hoy, los webhooks de Cypress Cloud pueden enviar dos eventos nuevos cuando un informe termina de procesarse: * run.accessibility.completed para Cypress Accessibility * run.uiCoverage.completed para UI Coverage Se suman al ya existente run.completed…",
@@ -4377,6 +4393,10 @@
  "The gap: page titles.": "El punto débil: títulos de página.",
  "The gap: pinch-zoom.": {
   "text": "La brecha: pellizco-zoom.",
+  "machine": true
+ },
+ "The gap: real-user speed.": {
+  "text": "La brecha: la velocidad del usuario real.",
   "machine": true
  },
  "The gap: schema fields.": "El punto débil: campos de schema.",

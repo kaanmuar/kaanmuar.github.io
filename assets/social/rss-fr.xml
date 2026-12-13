@@ -309,6 +309,66 @@ Analysez votre propre site : https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-12/feed/12-u-lascanasrestaurant-com.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
+      <title>liveonlineradio.net: 48. Le point faible : les libellés de formulaire.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-13/02-u-liveonlineradio-net-fr.html</link>
+      <guid isPermaLink="false">auto-2026-12-13/02-u-liveonlineradio-net-fr</guid>
+      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Revue de site</category>
+      <category>Requested</category>
+      <description>Chaque lien interne ouvert a répondu, et les robots d’entraînement de modèles sont bloqués volontairement. Mais 2 champs de formulaire n’ont pas de libellé.
+
+Ce qu’il faut changer : Donnez à chaque champ un libellé visible, relié par for et id. Les lecteurs d’écran l’annoncent, et la zone tactile s’agrandit.
+
+Une analyse automatisée des pages publiques le 13 décembre 2026, demandée via QA-lab URL Review. Une base de départ, pas un verdict définitif.
+Rapport complet : https://carlosandmunoz.com/qa-review.html?live=u-liveonlineradio-net
+
+Analysez votre propre site : https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #Automation #QA #Forms #A11y #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/02-u-liveonlineradio-net.jpg" length="239939" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/02-u-liveonlineradio-net.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>lmc84bd.com: 59. Le point faible : Accès des robots IA.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-13/05-u-lmc84bd-com-fr.html</link>
+      <guid isPermaLink="false">auto-2026-12-13/05-u-lmc84bd-com-fr</guid>
+      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Revue de site</category>
+      <category>Requested</category>
+      <description>Chaque lien interne ouvert a répondu, et les robots d’entraînement de modèles sont bloqués volontairement. Mais 1 La réponse de l'IA ou le robot de recherche est bloqué.
+
+La leçon pour chaque équipe : Décidez robot par robot dans robots.txt : autorisez les moteurs de réponse qui doivent vous citer, et ne bloquez que les robots d’entraînement.
+
+Une analyse automatisée des pages publiques le 13 décembre 2026, demandée via QA-lab URL Review. Un premier regard, pas un jugement.
+Le rapport complet : https://carlosandmunoz.com/qa-review.html?live=u-lmc84bd-com
+
+Analysez votre propre site : https://carlosandmunoz.com/qa-review.html
+
+#GEO #SEO #Automation #QA #AISearch #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/05-u-lmc84bd-com.jpg" length="240146" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/05-u-lmc84bd-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>logisticavw.com.ar: 33. Le point faible : les liens cassés.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-13/11-u-logisticavw-com-ar-fr.html</link>
+      <guid isPermaLink="false">auto-2026-12-13/11-u-logisticavw-com-ar-fr</guid>
+      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Revue de site</category>
+      <category>Requested</category>
+      <description>Chaque page a un titre, et les robots de recherche et de réponses IA peuvent lire la page d’accueil. Mais 1 lien interne mène à une erreur.
+
+La leçon pour chaque équipe : Vérifiez vos liens après chaque mise en production, et corrigez ou redirigez tous ceux qui répondent 404.
+
+Une analyse automatisée des pages publiques le 13 décembre 2026, demandée via QA-lab URL Review. Un point de départ, pas un verdict.
+Rapport complet : https://carlosandmunoz.com/qa-review.html?live=u-logisticavw-com-ar
+
+Analysez votre propre site : https://carlosandmunoz.com/qa-review.html
+
+#SEO #AI #DevOps #QA #BrokenLinks #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/11-u-logisticavw-com-ar.jpg" length="233320" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/11-u-logisticavw-com-ar.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
       <title>Le champ de recherche de Debian n’a pas de nom.</title>
       <link>https://carlosandmunoz.com/social/runs-100/45-debian-fr.html</link>
       <guid isPermaLink="false">runs-100/45-debian-fr</guid>
@@ -936,66 +996,6 @@ Comment fonctionne la revue, étape par étape : https://carlosandmunoz.com/qa-r
 #WebPerformance #INP #CoreWebVitals #QA #QAlab</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/42-coursera.jpg" length="246704" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/42-coursera.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Noté 80 sur 100. Le point faible : HSTS.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-18/22-u-agencyestrategia360-com-fr.html</link>
-      <guid isPermaLink="false">auto-2026-11-18/22-u-agencyestrategia360-com-fr</guid>
-      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Revue de site</category>
-      <category>Requested</category>
-      <description>Chaque lien externe qui a été vérifié a répondu, et les robots de réponse et de recherche IA peuvent lire la page de démarrage. Mais HSTS n’est pas envoyé.
-
-La leçon : Envoyez Strict-Transport-Security avec un max-age d’au moins un an, pour que les navigateurs ne retentent jamais le http simple.
-
-Une analyse automatisée des pages publiques le 18 novembre 2026, demandée via QA-lab URL Review. Une base de départ, pas un verdict définitif.
-Rapport complet : https://carlosandmunoz.com/qa-review.html?live=u-agencyestrategia360-com
-
-Analysez votre propre site : https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #SoftwareTesting #DevOps #QA #HSTS #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-18/feed/22-u-agencyestrategia360-com.jpg" length="233425" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-18/feed/22-u-agencyestrategia360-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>almaspaysalon.cl: 52. Le point faible : les libellés de formulaire.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-19/21-u-almaspaysalon-cl-fr.html</link>
-      <guid isPermaLink="false">auto-2026-11-19/21-u-almaspaysalon-cl-fr</guid>
-      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Revue de site</category>
-      <category>Requested</category>
-      <description>Chaque lien interne ouvert a répondu, et les robots d’entraînement de modèles sont bloqués volontairement. Mais 20 champs de formulaire n’ont pas de libellé.
-
-À retenir : Donnez à chaque champ un libellé visible, relié par for et id. Les lecteurs d’écran l’annoncent, et la zone tactile s’agrandit.
-
-Une analyse automatisée des pages publiques le 19 novembre 2026, demandée via QA-lab URL Review. Un instantané de départ, pas un verdict.
-Le rapport complet : https://carlosandmunoz.com/qa-review.html?live=u-almaspaysalon-cl
-
-Analysez votre propre site : https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #DevOps #SoftwareTesting #QA #Forms #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/21-u-almaspaysalon-cl.jpg" length="239069" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/21-u-almaspaysalon-cl.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>ashforddentalpr.com: 61. L'écart : noindex.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-20/20-u-ashforddentalpr-com-fr.html</link>
-      <guid isPermaLink="false">auto-2026-11-20/20-u-ashforddentalpr-com-fr</guid>
-      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Revue de site</category>
-      <category>Requested</category>
-      <description>Chaque lien externe qui a été vérifié a répondu, et les robots de réponse et de recherche IA peuvent lire la page de démarrage. Mais la page d’accueil indique aux moteurs de recherche de ne pas l’indexer.
-
-À retenir : Examinez volontairement chaque noindex et supprimez-le des pages que vous souhaitez trouver.
-
-Une analyse automatisée des pages publiques le 20 novembre 2026, demandée via QA-lab URL Review. Une base de départ, pas un verdict définitif.
-Ouvrez le rapport complet : https://carlosandmunoz.com/qa-review.html?live=u-ashforddentalpr-com
-
-Analysez votre propre site : https://carlosandmunoz.com/qa-review.html
-
-#SEO #DevOps #OpenSource #QA #SERP #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/20-u-ashforddentalpr-com.jpg" length="240536" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/20-u-ashforddentalpr-com.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

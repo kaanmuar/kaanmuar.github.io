@@ -1,0 +1,145 @@
+Text,Image URL,Tags,Posting Time
+"login.gov: 75. The gap: canonicals.
+
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 20 pages name another URL as canonical.
+
+Apply this: Point each page's canonical at itself, unless it really is a copy of another page.
+
+One automated analysis of public pages on 13 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
+Read the complete report: https://carlosandmunoz.com/qa-review.html?live=u-login-gov
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#SEO #DevOps #Programming #QA #Canonical #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/01-u-login-gov.jpg","","2026-12-14 07:30"
+"liveonlineradio.net: 48. The gap: form labels.
+
+Every internal link that was opened answered, and model-training crawlers are blocked by choice. But 2 form controls have no label.
+
+What to change: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.
+
+One automated analysis of public pages on 13 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.
+Full report: https://carlosandmunoz.com/qa-review.html?live=u-liveonlineradio-net
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #Automation #QA #Forms #A11y #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/02-u-liveonlineradio-net.jpg","","2026-12-15 08:10"
+"livepriceofgold.com: 48. The gap: the sitemap host.
+
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 316 sitemap URLs point at another host or scheme.
+
+The lesson for every team: Serve sitemap.xml from the same host as the pages it lists, and name it in robots.txt.
+
+One automated analysis of public pages on 13 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.
+The full report: https://carlosandmunoz.com/qa-review.html?live=u-livepriceofgold-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#SEO #AI #DevOps #QA #Sitemap #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/03-u-livepriceofgold-com.jpg","","2026-12-16 08:00"
+"lkelectricinc.com: 62. The gap: consent.
+
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking tags load with no consent tool in the page.
+
+What to change: Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.
+
+One automated analysis of public pages on 13 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.
+The full report: https://carlosandmunoz.com/qa-review.html?live=u-lkelectricinc-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Analytics #Automation #Privacy #QA #GA4 #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/04-u-lkelectricinc-com.jpg","","2026-12-17 09:50"
+"lmc84bd.com: 59. The gap: AI crawler access.
+
+Every internal link that was opened answered, and model-training crawlers are blocked by choice. But 1 AI answer or search crawler is blocked.
+
+The lesson for every team: Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training crawlers.
+
+One automated analysis of public pages on 13 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
+The full report: https://carlosandmunoz.com/qa-review.html?live=u-lmc84bd-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#GEO #SEO #Automation #QA #AISearch #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/05-u-lmc84bd-com.jpg","","2026-12-18 07:40"
+"loginter.com.ar: 47. The gap: real-user speed.
+
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But core Web Vitals fail for real visitors.
+
+The lesson for every team: Start with the largest image on the first screen: size it, compress it, and preload it.
+
+One automated analysis of public pages on 13 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
+Report: https://carlosandmunoz.com/qa-review.html?live=u-loginter-com-ar
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#WebPerformance #Cloudflare #DevOps #QA #CoreWebVitals #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/06-u-loginter-com-ar.jpg","","2026-12-19 09:55"
+"Scored 46 of 100. The gap: ARIA roles.
+
+Every page has a title, and AI answer and search crawlers may read the start page. But certain ARIA roles must contain particular children.
+
+Takeaway: Use native HTML elements first. When you use ARIA roles, nest them the way the role requires.
+
+One automated analysis of public pages on 13 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
+The full report: https://carlosandmunoz.com/qa-review.html?live=u-logistica-central-com-ar
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #Automation #AI #QA #ARIA #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/07-u-logistica-central-com-ar.jpg","","2026-12-20 07:45"
+"logisticanorte.com.ar: 68. The gap: consent.
+
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking tags load with no consent tool in the page.
+
+Carry this forward: Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.
+
+One automated analysis of public pages on 13 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
+Full report: https://carlosandmunoz.com/qa-review.html?live=u-logisticanorte-com-ar
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Analytics #Privacy #AI #QA #GA4 #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/08-u-logisticanorte-com-ar.jpg","","2026-12-21 09:20"
+"looksharpstore.co.nz: 50. The gap: real-user speed.
+
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But core Web Vitals fail for real visitors.
+
+Apply this: Start with the largest image on the first screen: size it, compress it, and preload it.
+
+One automated analysis of public pages on 13 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
+Report: https://carlosandmunoz.com/qa-review.html?live=u-looksharpstore-co-nz
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#WebPerformance #Cloudflare #DevOps #QA #CoreWebVitals #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/09-u-looksharpstore-co-nz.jpg","","2026-12-22 08:00"
+"logisticasa.cl: 60. The gap: AI crawler access.
+
+Every internal link that was opened answered, and model-training crawlers are blocked by choice. But 1 AI answer or search crawler is blocked.
+
+Lesson: Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training crawlers.
+
+One automated analysis of public pages on 13 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.
+Report: https://carlosandmunoz.com/qa-review.html?live=u-logisticasa-cl
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#GEO #Automation #AI #QA #AISearch #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/10-u-logisticasa-cl.jpg","","2026-12-23 09:40"
+"logisticavw.com.ar: 33. The gap: broken links.
+
+Every page has a title, and AI answer and search crawlers may read the start page. But 1 internal link leads to an error.
+
+The lesson for every team: Check your own links after each release, and fix or redirect every one that answers 404.
+
+One automated analysis of public pages on 13 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.
+Full report: https://carlosandmunoz.com/qa-review.html?live=u-logisticavw-com-ar
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#SEO #AI #DevOps #QA #BrokenLinks #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/11-u-logisticavw-com-ar.jpg","","2026-12-24 10:00"
+"logisticchile.cl: 42. The gap: speed.
+
+Every page has a title, and AI answer and search crawlers may read the start page. But the start page took 1803 ms to arrive.
+
+Carry this forward: Cache the HTML at the edge, or speed up the server render.
+
+One automated analysis of public pages on 13 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
+Full report: https://carlosandmunoz.com/qa-review.html?live=u-logisticchile-cl
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#WebPerformance #Programming #WebDev #QA #SoftwareEngineering #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/12-u-logisticchile-cl.jpg","","2026-12-25 07:30"

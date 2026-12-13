@@ -817,9 +817,5 @@
   "pf-field",
   "an-consent"
  ],
- "socialPending": {
-  "batch": "auto-2026-12-13",
-  "count": 12,
-  "at": "2026-12-13T00:22:28.463Z"
- }
+ "socialPending": null
 }

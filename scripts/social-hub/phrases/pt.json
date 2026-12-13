@@ -716,6 +716,10 @@
   "text": "Mas certas funções ARIA devem conter filhos específicos.",
   "machine": true
  },
+ "But core Web Vitals fail for real visitors.": {
+  "text": "Mas os principais Web Vitals falham para visitantes reais.",
+  "machine": true
+ },
  "But cross-Origin-Opener-Policy is not sent.": {
   "text": "Mas a política cross-Origin-Opener não é enviada.",
   "machine": true
@@ -1984,6 +1988,10 @@
   "text": "Carregue o rastreamento somente após uma escolha de consentimento ou use o Modo de consentimento v2 para que as tags esperem…",
   "machine": true
  },
+ "Load tracking only after a consent choice, or use Consent Mode v2 so tags…": {
+  "text": "Carregue o rastreamento somente após uma escolha de consentimento ou use o Modo de consentimento v2 para tags…",
+  "machine": true
+ },
  "Load tracking only after a consent choice, or use Consent Mode v2 so…": {
   "text": "Carregue o rastreamento somente após uma escolha de consentimento ou use o Modo de consentimento v2 para…",
   "machine": true
@@ -2932,6 +2940,14 @@
  "Start with HSTS, X-Content-Type-Options: nosniff, and frame-ancestors 'self'.": "Comece com HSTS, X-Content-Type-Options: nosniff e frame-ancestors 'self'.",
  "Start with one Organization block on the home page: name, url, logo, and sameAs to your official profiles.": "Comece com um bloco Organization na home: name, url, logo e sameAs para seus perfis oficiais.",
  "Start with the home page and your ten most visited: one sentence each on what the reader will find.": "Comece pela página inicial e pelas dez mais visitadas: uma frase para cada sobre o que o leitor vai encontrar.",
+ "Start with the largest image on the first screen: size it, compress it, and preload it.": {
+  "text": "Comece com a maior imagem na primeira tela: dimensione-a, compacte-a e pré-carregue-a.",
+  "machine": true
+ },
+ "Start with the largest image on the first screen: size it, compress…": {
+  "text": "Comece com a maior imagem da primeira tela: dimensione, comprima…",
+  "machine": true
+ },
  "Start with the server: cache the HTML.": "Comece pelo servidor: faça cache do HTML.",
  "Start your CSP in Report-Only.": "Comece seu CSP em Report-Only.",
  "Starting today, Cypress Cloud webhooks can send two new events when a report finishes processing: * run.accessibility.completed for Cypress Accessibility * run.uiCoverage.completed for UI Coverage They join the existing run.completed…": "A partir de hoje, os webhooks do Cypress Cloud podem enviar dois novos eventos quando um relatório termina de ser processado: * run.accessibility.completed para o Cypress Accessibility * run.uiCoverage.completed para o UI Coverage Eles se juntam ao run.completed existente…",
@@ -3085,6 +3101,10 @@
  "The gap: page titles.": "A lacuna: títulos de página.",
  "The gap: pinch-zoom.": {
   "text": "A lacuna: pitada de zoom.",
+  "machine": true
+ },
+ "The gap: real-user speed.": {
+  "text": "A lacuna: velocidade do usuário real.",
   "machine": true
  },
  "The gap: schema fields.": "A lacuna: campos de schema.",
