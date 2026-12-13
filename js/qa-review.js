@@ -455,10 +455,13 @@
 	function setFwPanel(open) {
 		const toggle = document.getElementById('fw-dd-toggle');
 		const panel = document.getElementById('fw-dd-panel');
-		if (!toggle || !panel) return;
+		const picker = document.getElementById('fw-picker');
+		const cases = document.getElementById('req-cases');
+		if (!toggle || !panel || !picker) return;
 		panel.hidden = !open;
 		toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-		document.getElementById('fw-picker').classList.toggle('is-open', !!open);
+		picker.classList.toggle('is-open', !!open);
+		if (cases) cases.classList.toggle('fw-picking', !!open);
 	}
 
 	function paintFrameworks() {
@@ -530,6 +533,13 @@
 			document.addEventListener('keydown', (event) => {
 				if (event.key === 'Escape' && box.classList.contains('is-open')) setFwPanel(false);
 			});
+			const cases = document.getElementById('req-cases');
+			if (cases && !cases.dataset.fwCloseBound) {
+				cases.dataset.fwCloseBound = '1';
+				cases.addEventListener('toggle', () => {
+					if (!cases.open) setFwPanel(false);
+				});
+			}
 		}
 		const bundles = document.getElementById('full-stack-picker');
 		if (!bundles || bundles.dataset.bound) return;
@@ -557,6 +567,7 @@
 			btn.classList.toggle('btn-ghost', btn.getAttribute('data-bundle') !== bundle.id);
 		});
 		paintFwToggle();
+		setFwPanel(false);
 		if (window.SiteAnalytics) SiteAnalytics.trackEvent('qa_review_bundle', 'URL Review', bundle.id);
 	}
 
