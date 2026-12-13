@@ -158,7 +158,7 @@
 	function create(wrap, source, opts) {
 		var api = typeof source === 'function' ? { model: source } : (source || {});
 		var getModel = function () { return (api.model ? api.model() : {}) || {}; };
-		var P = { destroyed: false, link: null, patches: [], nodes: {}, links: {}, timer: 0, alertKey: null, rm: false, mq: null };
+		var P = { destroyed: false, link: null, patches: [], nodes: {}, links: {}, timer: 0, alertKey: null, rm: false, mq: null, selected: '' };
 		var F = {};
 
 		if (!document.querySelector('link[data-ra-sigint]')) {
@@ -299,6 +299,9 @@
 			if (!pos) return null;
 			if (!P.nodes[id]) {
 				var el = h('i', 'sw-node');
+				el.setAttribute('data-stage', id);
+				el.setAttribute('role', 'button');
+				el.tabIndex = 0;
 				el.style.left = (NODE_X[pos[1] - 1] - 8) / 12.8 + '%';
 				el.style.top = (NODE_Y[pos[0] - 1] - 8) / 7.2 + '%';
 				el.style.width = 16 / 12.8 + '%';
@@ -309,6 +312,32 @@
 			}
 			return P.nodes[id];
 		}
+
+		function lastLogForStage(stageId, log) {
+			for (var i = log.length - 1; i >= 0; i--) {
+				if (log[i].stage === stageId) return logText(log[i]);
+			}
+			return '';
+		}
+		function pickStage(id) {
+			P.selected = P.selected === id ? '' : id;
+			sync();
+		}
+		function onNodeClick(e) {
+			var nd = e.target.closest && e.target.closest('.sw-node');
+			if (!nd) return;
+			var sid = nd.getAttribute('data-stage');
+			if (sid) pickStage(sid);
+		}
+		function onNodeKey(e) {
+			if (e.key !== 'Enter' && e.key !== ' ') return;
+			var nd = e.target.closest && e.target.closest('.sw-node');
+			if (!nd) return;
+			e.preventDefault();
+			onNodeClick(e);
+		}
+		liveEl.addEventListener('click', onNodeClick);
+		liveEl.addEventListener('keydown', onNodeKey);
 
 		function link(id) {
 			var from = LINK_FROM[id];
@@ -367,7 +396,11 @@
 						if (prevL && (st === 'done' || st === 'fail' || st === 'risk') && !P.rm && !document.hidden) replay(lk.el, 'draw');
 					}
 				}
-				if (nd) nd.el.title = (labels[id] || id) + ': ' + st;
+				if (nd) {
+					nd.el.title = (labels[id] || id) + ': ' + st;
+					nd.el.classList.toggle('is-sel', id === P.selected);
+					nd.el.setAttribute('aria-pressed', id === P.selected ? 'true' : 'false');
+				}
 				if (id === 'https' || id === 'dns') {
 					n.certN++;
 					if (st === 'done') n.cert++;
@@ -419,25 +452,45 @@
 			var lvl = last ? (last.status === 'fail' ? 'ERR' : last.status === 'risk' ? 'WARN' : 'INFO') : '';
 			set(F.console, last ? (last.time ? last.time + ' ' : '') + '[' + lvl + '] ' + logText(last) : 'Awaiting signal', last && last.status === 'fail' ? 'fail' : '', 'fresh');
 
-			var alertId = failId || riskId;
-			var kind = failId ? 'fail' : 'risk';
-			xico.hidden = xtxt.hidden = !alertId;
-			trace.setAttribute('visibility', alertId ? 'visible' : 'hidden');
-			var key = alertId ? kind + ':' + alertId : '';
-			if (alertId) {
+			var sel = P.selected;
+			if (sel && m.stages[sel] != null) {
+				var sst = statusOf(sel, m);
+				var line = lastLogForStage(sel, log);
+				xico.hidden = xtxt.hidden = false;
+				trace.setAttribute('visibility', sst === 'fail' || sst === 'risk' ? 'visible' : 'hidden');
 				[xico, xtxt, trace].forEach(function (el) {
-					el.classList.remove('s-fail', 's-risk');
-					el.classList.add('s-' + kind);
+					el.classList.remove('s-fail', 's-risk', 's-done', 's-wip', 's-idle', 's-skip');
+					el.classList.add('s-' + (sst === 'skip' ? 'idle' : sst));
 				});
-				var ctext = (kind === 'risk' ? 'RISK: ' : '') + failCallout(m, alertId, labels);
-				var ctChanged = xtxt.firstChild.textContent !== ctext;
+				xico.classList.add('is-inspect');
+				xtxt.classList.add('is-inspect');
+				var ctext = String(labels[sel] || sel).toUpperCase() + ' · ' + sst.toUpperCase() + (line ? ': ' + line : '');
 				xtxt.firstChild.textContent = ctext;
 				xtxt.title = ctext;
-				/* animate in only when a real fail/risk appears or changes stage; a text-only change just pulses */
-				if (key !== P.alertKey && !P.rm && !document.hidden) { replay(xico, 'enter'); replay(xtxt, 'enter'); replay(trace, 'enter'); }
-				else if (ctChanged && P.alertKey === key) tick(xtxt, 'tk');
+				P.alertKey = 'sel:' + sel;
+			} else {
+				xico.classList.remove('is-inspect');
+				xtxt.classList.remove('is-inspect');
+				var alertId = failId || riskId;
+				var kind = failId ? 'fail' : 'risk';
+				xico.hidden = xtxt.hidden = !alertId;
+				trace.setAttribute('visibility', alertId ? 'visible' : 'hidden');
+				var key = alertId ? kind + ':' + alertId : '';
+				if (alertId) {
+					[xico, xtxt, trace].forEach(function (el) {
+						el.classList.remove('s-fail', 's-risk');
+						el.classList.add('s-' + kind);
+					});
+					var ctext = (kind === 'risk' ? 'RISK: ' : '') + failCallout(m, alertId, labels);
+					var ctChanged = xtxt.firstChild.textContent !== ctext;
+					xtxt.firstChild.textContent = ctext;
+					xtxt.title = ctext;
+					/* animate in only when a real fail/risk appears or changes stage; a text-only change just pulses */
+					if (key !== P.alertKey && !P.rm && !document.hidden) { replay(xico, 'enter'); replay(xtxt, 'enter'); replay(trace, 'enter'); }
+					else if (ctChanged && P.alertKey === key) tick(xtxt, 'tk');
+				}
+				P.alertKey = key;
 			}
-			P.alertKey = key;
 			/* live: while a run is going, re-read FACTS every second (rails, latency, errors, console) even without a host sync */
 			if (running && !P.timer) P.timer = setInterval(function () { if (!document.hidden) sync(); }, 1000);
 			else if (!running && P.timer) { clearInterval(P.timer); P.timer = 0; }
@@ -447,6 +500,8 @@
 			sync: sync,
 			destroy: function () {
 				P.destroyed = true;
+				liveEl.removeEventListener('click', onNodeClick);
+				liveEl.removeEventListener('keydown', onNodeKey);
 				if (P.timer) clearInterval(P.timer);
 				document.removeEventListener('visibilitychange', onVis);
 				if (P.mq) {
@@ -464,7 +519,7 @@
 				var confirmed = Object.keys(s).filter(function (id) { return s[id] === 'done'; }).length;
 				return {
 					statuses: s,
-					open: '',
+					open: P.selected,
 					count: 'Confirmed ' + confirmed + ' of ' + Object.keys(s).length,
 					confirmed: confirmed,
 					total: Object.keys(s).length,
