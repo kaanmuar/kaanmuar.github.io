@@ -25,6 +25,11 @@ const CHANGES = [
 				t: 'Site icons on Live Reports',
 				d: 'Each Live Reports card shows the site’s own favicon or logo; letter initials appear only when the image is missing.',
 			},
+			{
+				face: 'cases',
+				t: 'All twenty-one case layers on the ribbon',
+				d: 'The scrolling strip on the review page now names every layer a review can propose, including media, analytics, commerce, forms, visual, platform and API.',
+			},
 		],
 	},
 	{
