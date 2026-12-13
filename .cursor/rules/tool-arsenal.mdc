@@ -296,7 +296,7 @@ Carlos (Dec 11 2026): tools that are free for individuals / non-commercial / com
 ### Wave 9 (web design / style / structure / architecture / trends, `#5145`, Dec 11 2026)
 Wide scout of design AIs, design-system MCPs, Figma bridges, trend/reference galleries, frontend agent toolkits, and **job-trained design skills** (Wave 9e). Complements #3826 / #3870 / #3872 (takumi, shaders, Hallmark, design-extract). Site is plain HTML+Tailwind — prefer patterns and measured tokens over React-only generators for product pages. Skills/MCP need #3835 gate. Catalogs: [jangtrinh/awesome-ai-design](https://github.com/jangtrinh/awesome-ai-design) (CC0), Figma MCP catalog, Into Design Systems MCP guide, `podo/design-agent-skills`.
 
-**Pick order (web design):** Hallmark floor → measured refs (A1 / standby tokens) → specialized skill (impeccable *or* designer-skill, not both as primary) → Figma/OpenPencil when a file exists → generators (shadcn/21st) only for React prototypes, not product HTML.
+**Pick order (web design):** Hallmark floor (+ optional sloplint/unslop *lint only*) → measured refs (A1 / standby / terrazzo tokens) → specialized skill (impeccable *or* designer-skill, not both as primary) → Figma official MCP *or* Penpot/OpenPencil/desigma when a file/board exists → TalkToFigma / Figma-Context for agent edit/read → Pathloom/Excalidraw for journey maps → generators (shadcn/21st) only for React prototypes, not product HTML.
 
 #### Wave 9a — Design references, trends, tokens, systems
 | Tool / Source | License | Ticket | Whole vs. Part & Fit |
@@ -307,7 +307,10 @@ Wide scout of design AIs, design-system MCPs, Figma bridges, trend/reference gal
 | `sergioazoc/grimorio` | MIT | #5145 | **Watch:** component-spec contracts + MCP validate design/code consistency; AI-optional. Useful pattern for Design Studio deliverables. |
 | `Edwson/eds-mcp` | MIT | #5145 | **Watch:** design-system token/component contract as MCP + REST + Node lib (scaffold/lint/export). Early (0★). |
 | `Manavarya09/design-extract` (`designlang`) | MIT | #3870, #5145 | **Already queued:** DTCG tokens + WCAG contrast for Design Studio. Keep `--smart` API off in prod. |
-| `nutlope/hallmark` | MIT | #3776, #5145 | **Already piloted:** design floor skill. Prefer over unslop. |
+| `terrazzoapp/terrazzo` | MIT | #5145 | **Watch → strong:** DTCG compiler CLI/plugins → CSS / Sass / JS / Swift / Tailwind / wide-gamut. Prefer for product token pipelines beside design-extract / standby.design. |
+| `kapishdima/fonttrio` | MIT | #5145 | **Watch / Pattern:** curated heading+body+mono pairings (not Inter-default). Steal pairing lists; verify each font’s SIL/OFL before shipping. |
+| `alikimovich/apca-cli` | MIT (wrapper) | #5145 | **Watch:** APCA `Lc` contrast CLI + agent skill (optional WCAG2). Pair with Hallmark floor / design-extract; respect underlying Myndex/apca-w3 terms. |
+| `nutlope/hallmark` | MIT | #3776, #5145 | **Already piloted:** design floor skill. Prefer over unslop as the *primary* anti-AI-look skill. |
 | `shubhrgunjan/relume` | none (unknown) | #5145 | **Skip until LICENSE:** site→design-DNA→agent skill MCP (motion-aware crawl). Relume the product is proprietary freemium — this extractor is separate; still no LICENSE. |
 | `jangtrinh/awesome-ai-design` | CC0-1.0 | #5145 | **Catalog only:** curated AI design tools list; rediscover vendors, don’t vendor the list into product. |
 
@@ -326,11 +329,23 @@ Wide scout of design AIs, design-system MCPs, Figma bridges, trend/reference gal
 |---|---|---|---|
 | Figma remote MCP `https://mcp.figma.com/mcp` + Figma skills (`figma-use`, `figma-swiftui`, Code Connect, …) | Figma ToS / seat limits | #5145, #4491 | **External (official):** read designs, generate code, write canvas (seat/plan gated). Use with Cursor/Xcode/Android Studio for URL Review native (#4491) and Design Studio. Never put Figma tokens in repo secrets. |
 | `GLips/Figma-Context-MCP` | MIT | #5145 | **Watch:** open Figma context MCP (high stars). Compare with official Figma MCP before enabling both. |
+| `grab/cursor-talk-to-figma-mcp` | MIT | #5145 | **Watch → strong:** TalkToFigma — MCP + WebSocket + Figma plugin so agents *create/edit* frames (not read-only). Prefer when we own the Figma file and need journey boards / screen frames for Pulso Cifra–class work. |
+| `arinspunk/claude-talk-to-figma-mcp` | MIT | #5145 | **Watch:** TalkToFigma fork lineage for Claude Desktop/Cursor; overlap with `grab/` — pick one bridge, don’t run both. |
 | `southleft/figma-console-mcp` | MIT | #5145 | **Watch:** Figma console MCP bridge. |
+| `robukh/figma-suite` | MPL-2.0 | #5145 | **Watch (tiny ★):** Agent skill syncing tokens/components/`DESIGN.md` + frame slop-scan via `use_figma`. Isolate MPL files; #3835 before install. |
+| `Mr-wang007s/figma-design-pilot-mcp` | MIT | #5145 | **Watch (0★):** 7-dimension Figma design review MCP (color/spacing/type/components/tokens/a11y). Prove before trusting. |
 | Already queued design motion: `kane50613/takumi`, `paper-design/shaders`, `naughtyduk/liquidGL`, `juliangarnier/anime`, `gokayfem/shader-skills`, `patriciogonzalezvivo/glslViewer` | Apache/MIT/Zlib/BSD | #3826, #3872 | **Keep:** self-hosted under `script-src 'self'`. |
 | Framer MCP `https://mcp.framer.com/mcp` | Framer ToS | #5145 | **External / personal:** agent edits Framer pages, layouts, CMS; publish only when asked. Marketing-site host, not our Pages stack. |
 | Pencil / pen.dev local MCP (`.pen` files) | Vendor ToS | #5145 | **External / personal:** repo-oriented design files beside code; local app bridge. Free tier days/month then Pro. |
-| `ZSeven-W/openpencil` | MIT | #5145 | **Watch:** open `.fig` editor + MCP/CLI for agents. Validate fidelity before trusting production Figma files. |
+| `open-pencil/open-pencil` ([openpencil.dev](https://openpencil.dev/)) | MIT | #5145 | **Watch → strongest open Figma-class editor:** local-first `.fig`/Sketch/`.pen` + FigJam-style boards (`.jam`), Mermaid/draw.io import, 24-cmd CLI + ~120 MCP tools. Prefer for agent-drawn flows/mockups we can keep as files. Org young (2026-03) — pin commit + fidelity QA. |
+| `open-pencil/skills` | MIT | #5145 | **Watch / archived skills pack:** agent skills for OpenPencil; repo flagged archived/deprecated — prefer live docs + CLI/MCP from `open-pencil/open-pencil`. |
+| `ZSeven-W/openpencil` | MIT | #5145 | **Watch (fork/lineage):** alternate OpenPencil AI-native canvas (`.op`). Do not confuse with `open-pencil/open-pencil`; pick one editor stack. |
+| `penpot/penpot` (+ MCP under `penpot/penpot` `/mcp`, was `penpot/penpot-mcp`) | MPL-2.0 | #5145 | **Watch → strong open design tool:** self-host or cloud; Flex/Grid-native; official MCP (archived standalone repo merged into main). Best Coljuegos-adjacent *planner* when we refuse Figma lock-in. Isolate modified MPL files. |
+| `deepfounder-ai/desigma` | Apache-2.0 | #5145 | **Watch (alpha):** Rust local-first Figma-like editor + `desigma-mcp` (~58 tools) + `.fig`/`.pen` import. Early — not daily-driver yet; good personal/agent lab. |
+| `XxArDy/Pathloom` | Apache-2.0 | #5145 | **Watch:** local whiteboard + roadmap (stages/deps) as Markdown+JSON in-repo; CLI + `pathloom mcp`. Closest “FigJam planner for agents” that diffs like code. Tiny ★ — prove on one ticket board. |
+| `excalidraw/excalidraw` | MIT | #5145 | **Watch / Pattern:** hand-drawn infinite canvas SDK for journey maps / wireflows. Embed only if self-hosted; fine as personal FigJam substitute. |
+| `tldraw/tldraw` | source-available / commercial key (v4+) | #5145 | **Skip product embeds:** infinite canvas SDK needs vendor license for commercial; personal prototype OK at Carlos’s risk. Prefer Excalidraw/Pathloom/OpenPencil boards. |
+| `storytold/figcraft` | Apache-2.0 | #5145 | **Watch with caution:** Figma-class editor + CLI/MCP from ArtCraft publisher (`storytold`). Carlos **declined ArtCraft** — evaluate figcraft separately for personal use only until he opts in; never default product path. |
 | `mobbin/mobbin-mcp-server` (+ `pdcolandrea/mobbin-mcp`) | MIT / ISC | #5145 | **Watch / reference MCP:** search Mobbin-style real app screens before drawing. Mobbin product is paid — MCP access follows their plan. |
 | Kite (kite.new) design MCP | Vendor ToS | #5145 | **External / personal:** agent-draw canvas (editable layers). Strong when the job is *draw*, not *generate a bitmap*. |
 | Banani MCP | Vendor ToS | #5145 | **External / personal:** design-to-code handoff MCP. |
@@ -347,6 +362,20 @@ Skills teach the coding agent to *act as a designer* before/while coding. All ne
 | Anthropic `frontend-design` skill (`anthropics/skills`) | none at repo root | #5145 | **Pattern / skip copy:** plan colours/type/layout before code; anti-generic AI look. No root LICENSE — read skill LICENSE before reuse; overlaps Hallmark + our frontend design user rules. |
 | `podo/design-agent-skills` | MIT | #5145 | **Catalog / Pattern:** index of design skills (impeccable, frontend-design, platform HIG/MD3 packs, mobile-app-design…). Use as discovery; install only named skills after #3835. |
 | `gokayfem/shader-skills` | MIT | #3872, #5145 | **Already Pattern:** shader skill for design work. |
+| `jhuse25/anti-slop-design-skills` | MIT | #5145 | **Watch (low ★):** portable antislop skills (`antislop-web` / decks / docs) + DESIGN.md-first. Overlaps Hallmark — cherry-pick rules, don’t dual-primary. |
+
+#### Wave 9f — Anti-AI-slop linters & human-craft gates (Dec 13 2026)
+Goal: catch purple-glow / Inter / three-card / filler-copy tells before ship. **Primary skill stays Hallmark** (#3776). Extra linters are CI/agent *gates*, not second floor skills. #3835 before any MCP/skill install.
+
+| Tool / Source | License | Ticket | Whole vs. Part & Fit |
+|---|---|---|---|
+| `nutlope/hallmark` (+ `skills/hallmark` sloplint) | MIT | #3776, #5145 | **Primary floor (already piloted):** browser-rendered anti-slop gates + themes. Keep as default. |
+| `mattbaconz/sloplint` | MIT | #5145 | **Watch:** zero-dep CLI — 43 deterministic rules, DESIGN.md generator from seed+brief, agent hooks, GH Action, Slop Score. Complements Hallmark with *code* lint (purple gradients, icon grids, filler). Low ★ — prove on one Design Studio page. |
+| `avivgerz-hue/unslop` | MIT | #5145 | **Watch:** CLI + native MCP + skill — 72 rules / 7 pillars, DTCG/Tailwind/`UNSLOP-REPORT.md` refactor plans. Distinct from `heydamir/unslop` (CC-BY-4.0, Reference only). Prefer Hallmark as skill; use this as optional lint MCP. FLAG: asks for stars; owner account young. |
+| `heydamir/unslop` | CC-BY-4.0 | #5145 | **Reference only (already):** overlaps Hallmark; attribution license. Do not dual-adopt. |
+| `fikrifirmanf/mobile-unslop-mcp` | MIT | #5145 | **Already Watch (Wave 10b):** mobile AI-slop verifier — keep for native shells. |
+| `0design/unslop-skill` (MCP skill pack) | MIT code; CC BY 4.0 rules | #5145 | **Watch / Pattern:** installable MCP skill resources for craft rules. Attribute rule texts; #3835 gate. |
+| Anthropic `frontend-design` skill | none at repo root | #5145 | **Already Pattern (9e):** anti-generic look — read skill LICENSE before copy. |
 
 #### Wave 9d — Personal-use / proprietary design (Carlos's risk)
 | Tool / Source | License / terms | Ticket | Personal use (Carlos) |
@@ -377,6 +406,8 @@ Scout for native mobile agent stacks plus **platform-specialist skills** (Wave 1
 | `ahmed3elshaer/everything-claude-code-mobile` | MIT | #5145 | **Watch:** 27 agents / 46 skills / MCP for Android, iOS, KMP (reviewers, architect, compose/swiftui/liquid-glass guides). Large kit — cherry-pick after #3835; don’t install entire tree. |
 | `fikrifirmanf/mobile-unslop-mcp` | MIT | #5145 | **Watch:** skill+MCP verifier against mobile AI slop (SwiftUI/Compose/RN/Flutter). Pair with Hallmark-style floor for apps. |
 | `nativeapptemplate/nativeapptemplate-agent` | MIT | #5145 | **Watch, end-user scaffold:** NL spec → Rails+SwiftUI+Compose apps. Personal greenfield only; not for URL Review native. |
+| `Trendyol/komposto` | Apache-2.0 | #5145 | **Watch / Pattern:** Jetpack Compose design system (tokens, sheets, RTL, a11y, Showkase). Steal token/component patterns for Jarvis Android — don’t wholesale replace Material. |
+| `eeshuu/DesignSystemKit` | MIT (+ SIL Poppins) | #5145 | **Watch (tiny):** SwiftUI/UIKit semantic tokens + WCAG helpers + multi-tenant themes. Personal/iOS lab; verify Poppins OFL if bundled. |
 | Figma `figma-swiftui` skill + Figma MCP | Figma ToS | #5145, #4491 | **External:** design↔SwiftUI round-trip in Xcode 27. |
 | Expo / React Native / Compose Multiplatform | MIT / MIT / Apache-2.0 | #5145 | **Reference:** platforms we are *not* defaulting to for URL Review native (Capacitor/SwiftUI paths in ADRs) — keep as option catalogs. |
 
@@ -405,7 +436,7 @@ Skills that make the agent a SwiftUI/Compose/HIG/Material specialist rather than
 ## Reference only
 - astryx (`meta/astryx`, MIT): React and StyleX design system; the site is plain HTML with Tailwind.
 - Mika (`wangzan101/mika`, Apache-2.0): Android agent over ADB or wireless debugging. Not on Carlos's phone; Maestro flows cover the test phone.
-- unslop (`heydamir/unslop`, CC-BY-4.0): overlaps Hallmark. Pick one: Hallmark.
+- unslop (`heydamir/unslop`, CC-BY-4.0): overlaps Hallmark. Pick one: Hallmark. Distinct from MIT `avivgerz-hue/unslop` (Wave 9f lint MCP — optional gate only).
 - Zero-Breach-Toolkit (`interplains/Zero-Breach-Toolkit`, Apache-2.0, #4016): offline triage of a personal Mac or phone for spyware, stalkerware and open doors. It does not scan app code, APKs or QR-pairing APIs, so it does not harden CursorQuota. Anonymous publisher; embedded datasets carry mixed licenses (CC BY, CC BY-SA, DRL-1.1) and `--make-iphone-backup` pulls GPL-3.0 `pymobiledevice3`. Never run it on Carlos's devices without his consent (Full Disk Access, USB debugging). Patterns worth reading only: `scan/zbtriage/netguard.py` (socket guard) and `CONTRACT.md`.
 
 ## Rejected, license traps and archived exclusions
