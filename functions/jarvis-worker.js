@@ -23,6 +23,7 @@
 
 const crypto = require("crypto");
 const jarvisLog = require("./jarvis-log");
+const opsIdem = require("./ops-idempotency");
 
 const API = "https://api.github.com";
 const REPO = "kaanmuar/kaanmuar.github.io";
@@ -446,10 +447,24 @@ async function report(ctx, body, token) {
   if (!snap || !snap.exists) throw Object.assign(new Error("No worker task " + id + "."), { status: 404 });
   const row = snap.data();
   const run = String(claims.run_id || "");
+  const attempt = String(claims.run_attempt || "1");
   if (row.run && row.run !== run) throw Object.assign(new Error("Task " + id + " belongs to another run."), { status: 403 });
   if (FINAL.includes(row.state)) return { ok: true, state: row.state, pr: row.prNumber || null, url: row.prUrl || null, already: true };
   const state = STATES.includes(b.state) ? b.state : "failed";
+  // #5283: idempotency from verified OIDC run_id + run_attempt (not untrusted body).
+  const idemKey = opsIdem.key("gha", ["worker-report", id, state, run, attempt].join(":"));
+  const idemStore = ctx.idemStore || (ctx.db ? opsIdem.firestoreStore(ctx.db) : null);
+  if (idemKey && idemStore) {
+    const claimed = await opsIdem.claim(idemStore, idemKey, { now });
+    if (claimed.state === "busy") throw Object.assign(new Error("Worker report busy"), { status: 409 });
+    if (claimed.state === "duplicate") return { ok: true, state: row.state, pr: row.prNumber || null, url: row.prUrl || null, already: true, idempotent: true };
+  }
+  const finishIdem = async (status, note) => {
+    if (!idemKey || !idemStore) return;
+    await opsIdem.finish(idemStore, idemKey, status, note, now).catch(() => {});
+  };
   const runUrl = "https://github.com/" + REPO + "/actions/runs/" + run;
+  try {
   const c = cost(b.models);
   const reason = state === "failed" && REASONS.includes(b.reason) ? b.reason : null;
   const patch = { state, run, runUrl, updatedAt: new Date(now).toISOString(), summary: block(b.summary, 4000), tests: text(b.tests, 80), error: text(b.error, 600), reason,
@@ -512,7 +527,12 @@ async function report(ctx, body, token) {
     await jarvisLog.log(null, { source: "github", level: "warn", ref: "worker:budget", url: "https://github.com/" + REPO + "/actions/workflows/" + WORKFLOW,
       text: budgetMessage(out.crossed, out.monthUsd).title + ": " + budgetMessage(out.crossed, out.monthUsd).body });
   }
+  await finishIdem("done", "");
   return out;
+  } catch (error) {
+    await finishIdem("failed", (error && error.message) || "error");
+    throw error;
+  }
 }
 
 /* What the hourly pass may hand the worker on its own -> [{ target, task }]: code, test or config diagnoses from the last

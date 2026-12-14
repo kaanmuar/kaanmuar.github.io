@@ -47,6 +47,9 @@ const cvTraffic = require('./cv-traffic');
 const cvLeadEmail = require('./cv-lead-email');
 const ownerLayout = require('./owner-mail');
 const ops = require('./ops-schedule');
+const opsLease = require('./ops-lease');
+const opsAlertDedupe = require('./ops-alert-dedupe');
+const opsIdem = require('./ops-idempotency');
 const retention = require('./retention');
 const systemReview = require('./system-review');
 const githubApp = require('./github-app');
@@ -70,13 +73,38 @@ const reviewMap = require('./url-review-map');
 // Runs a scheduled job and leaves its outcome in ops_runs/<job> for opsWatchdog. A job may return a
 // short note ("12 sent") for the digest.
 async function track(job, run) {
-	const ref = getFirestore().collection('ops_runs').doc(job);
-	const startedAt = new Date().toISOString();
-	// A run killed for memory or time never reaches the catch, so its start is what tells opsWatchdog it crashed.
-	await ref
-		.set({ job, startedAt }, { merge: true })
-		.catch((write) => console.error('ops_runs/' + job + ' start was not written:', write));
-	// A job that runs every few minutes shows in Processes only when it runs long, fails or did something.
+	const db = getFirestore();
+	const ref = db.collection('ops_runs').doc(job);
+	// #5277: transactional runId + fencingToken lease. Overlap while lease live → skip (no alert).
+	let lease;
+	try {
+		lease = await opsLease.acquire(db, job);
+	} catch (err) {
+		if (err && err.code === 'LEASE_HELD') {
+			await ref
+				.set({ job, lastSkipAt: new Date().toISOString(), lastSkipReason: 'LEASE_HELD' }, { merge: true })
+				.catch(() => {});
+			await jarvisLog.log(null, {
+				source: 'function',
+				level: 'warn',
+				ref: 'job:' + job,
+				text: job + ' skipped: lease held by another run',
+			});
+			return 'skipped: lease held';
+		}
+		// Fallback: legacy start write if transactions unavailable.
+		const startedAt = new Date().toISOString();
+		await ref.set({ job, startedAt, status: 'running', endedAt: '' }, { merge: true }).catch((write) =>
+			console.error('ops_runs/' + job + ' start was not written:', write)
+		);
+		lease = { runId: '', fencingToken: 0, startedAt, leaseExpiresAt: '' };
+	}
+	const startedAt = lease.startedAt;
+	const stopHeartbeat = lease.runId
+		? opsLease.startHeartbeat(db, job, lease, {
+				log: (msg, detail) => console.error(msg, detail),
+			})
+		: () => {};
 	const frequent = jarvisProcesses.frequent((ops.JOBS.find((row) => row.job === job) || {}).cron);
 	let shown = null;
 	const timer = setTimeout(
@@ -94,23 +122,33 @@ async function track(job, run) {
 	const secs = () => Math.round((Date.now() - Date.parse(startedAt)) / 1000) + ' s';
 	try {
 		const result = await run();
-		// A job that ran but could not do its work returns { note, warn: true }: ok stays true, the row shows a warning, and
-		// warnSince keeps the first run of the streak so opsWatchdog raises it after a day (#3811).
 		const { note, warn } = ops.outcome(result);
 		const warning = warn ? { warn: true, warnSince: await warnSince(ref, startedAt) } : {};
-		await ref.set(
-			Object.assign(
-				{
-					job,
-					startedAt,
-					endedAt: new Date().toISOString(),
-					ok: true,
-					note: typeof note === 'string' ? note : '',
-					error: '',
-				},
-				warning
-			)
+		const fields = Object.assign(
+			{
+				job,
+				startedAt,
+				ok: true,
+				note: typeof note === 'string' ? note : '',
+				error: '',
+			},
+			warning
 		);
+		if (lease.runId) {
+			await opsLease
+				.release(db, job, {
+					runId: lease.runId,
+					fencingToken: lease.fencingToken,
+					status: 'completed',
+					fields,
+				})
+				.catch((write) => console.error('ops_runs/' + job + ' release failed:', write));
+		} else {
+			await ref.set(
+				Object.assign({ endedAt: new Date().toISOString() }, fields),
+				{ merge: true }
+			);
+		}
 		if (job !== 'jarvisLogPoll')
 			await jarvisLog.log(null, {
 				source: 'function',
@@ -121,24 +159,39 @@ async function track(job, run) {
 			});
 		await finish(true, typeof note === 'string' ? note : '');
 	} catch (error) {
-		await ref
-			.set({
-				job,
-				startedAt,
-				endedAt: new Date().toISOString(),
-				ok: false,
-				note: '',
-				error: String((error && error.message) || error).slice(0, 300),
-			})
-			.catch((write) => console.error('ops_runs/' + job + ' was not written:', write));
+		const errText = String((error && error.message) || error).slice(0, 300);
+		if (lease.runId) {
+			await opsLease
+				.release(db, job, {
+					runId: lease.runId,
+					fencingToken: lease.fencingToken,
+					status: 'failed',
+					fields: { job, startedAt, ok: false, note: '', error: errText },
+				})
+				.catch((write) => console.error('ops_runs/' + job + ' was not written:', write));
+		} else {
+			await ref
+				.set({
+					job,
+					startedAt,
+					endedAt: new Date().toISOString(),
+					ok: false,
+					note: '',
+					error: errText,
+					status: 'failed',
+				})
+				.catch((write) => console.error('ops_runs/' + job + ' was not written:', write));
+		}
 		await jarvisLog.log(null, {
 			source: 'function',
 			level: 'error',
 			ref: 'job:' + job,
-			text: job + ' failed after ' + secs() + ': ' + String((error && error.message) || error),
+			text: job + ' failed after ' + secs() + ': ' + errText,
 		});
-		await finish(false, String((error && error.message) || error).slice(0, 160));
+		await finish(false, errText.slice(0, 160));
 		throw error;
+	} finally {
+		stopHeartbeat();
 	}
 	return null;
 }
@@ -5371,8 +5424,54 @@ async function opsCrashWatchRun() {
 		runs[doc.id] = doc.data();
 	});
 	const jobs = ops.JOBS.filter((row) => row.host !== 'github').map((row) => row.job);
-	const out = opsCrashWatch.run({ runs, now: Date.now(), jobs, crashAfterMs: ops.CRASH_AFTER });
+	const now = Date.now();
+	const out = opsCrashWatch.run({ runs, now, jobs, crashAfterMs: ops.CRASH_AFTER });
 	if (!out.crashed.length) return out.note;
+	// #5284: fingerprint + per-job cooldown before push/mail
+	const store = opsAlertDedupe.firestoreStore(db);
+	const toAlert = [];
+	for (const c of out.crashed) {
+		const fp = c.fingerprint || opsAlertDedupe.crashFingerprint(c.job, c.runId, c.fencingToken);
+		const gate = await opsAlertDedupe.gate(store, {
+			fingerprint: fp,
+			jobKey: opsAlertDedupe.jobCooldownKey('crash', c.job),
+			kind: 'crash',
+			job: c.job,
+			runId: c.runId,
+			fencingToken: c.fencingToken,
+			why: c.why,
+			now,
+		});
+		if (gate.send) toAlert.push(c);
+	}
+	for (const c of out.crashed) {
+		const ref = db.collection('ops_runs').doc(c.job);
+		await db
+			.runTransaction(async (tx) => {
+				const snap = await tx.get(ref);
+				const d = snap.exists ? snap.data() || {} : {};
+				// Fenced: never overwrite a newer live lease with a stale crash mark.
+				if (c.runId && d.runId && d.runId !== c.runId) return;
+				if (c.fencingToken != null && d.fencingToken != null && Number(d.fencingToken) !== Number(c.fencingToken))
+					return;
+				if (d.status === 'running' || !d.status || legacyOpen(d)) {
+					tx.set(
+						ref,
+						{
+							status: 'crashed',
+							crashDetectedAt: new Date(now).toISOString(),
+							crashWhy: String(c.why || '').slice(0, 200),
+						},
+						{ merge: true }
+					);
+				}
+			})
+			.catch((error) => console.error('opsCrashWatch crash-mark ' + c.job + ':', error && error.message ? error.message : error));
+	}
+	function legacyOpen(d) {
+		return d.startedAt && (!d.endedAt || d.startedAt > d.endedAt);
+	}
+	if (!toAlert.length) return out.note + ' (suppressed by cooldown)';
 	const phones = await jarvisPush.targets(db, 'alerts');
 	await jarvisPush
 		.send(
@@ -5380,7 +5479,7 @@ async function opsCrashWatchRun() {
 			db,
 			phones,
 			jarvisPush.alertMessage(
-				out.crashed.map((c) => ({
+				toAlert.map((c) => ({
 					level: 'alert',
 					product: 'systems',
 					text: c.job + ' crashed: ' + c.why,
@@ -5394,13 +5493,13 @@ async function opsCrashWatchRun() {
 			to: REVIEW_ALERT_TO,
 			subject:
 				'Ops crash: ' +
-				out.crashed.length +
+				toAlert.length +
 				' job' +
-				(out.crashed.length === 1 ? '' : 's') +
+				(toAlert.length === 1 ? '' : 's') +
 				' never finished',
 			intro:
-				'A scheduled job wrote startedAt but never endedAt (usually OOM or timeout). jarvisWatch is included so a dead hourly watch cannot hide itself.',
-			rows: out.crashed.map((c) => ({ label: c.job, value: c.why })),
+				'A scheduled job lost its ops_runs lease (usually OOM or timeout). jarvisWatch is included so a dead hourly watch cannot hide itself.',
+			rows: toAlert.map((c) => ({ label: c.job, value: c.why })),
 			respondUrl: 'https://console.cloud.google.com/logs/query?project=carlosm-interactive-cv',
 			buttonLabel: 'Open the logs',
 		});

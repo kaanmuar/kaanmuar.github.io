@@ -43,3 +43,35 @@ test('finished run with endedAt after startedAt is healthy', () => {
 	};
 	assert.deepEqual(crash.run({ runs, now: NOW, jobs: ['jarvisWatch'] }).crashed, []);
 });
+
+test('lease path: expired running lease past crash window is a crash with fingerprint', () => {
+	const runs = {
+		jarvisWatch: {
+			status: 'running',
+			runId: 'run-x',
+			fencingToken: 3,
+			startedAt: '2026-12-14T14:00:00.000Z',
+			leaseExpiresAt: '2026-12-14T14:03:00.000Z',
+			endedAt: '',
+		},
+	};
+	const out = crash.run({ runs, now: NOW, jobs: ['jarvisWatch'], crashAfterMs: 45 * 60000 });
+	assert.equal(out.crashed.length, 1);
+	assert.equal(out.crashed[0].runId, 'run-x');
+	assert.equal(out.crashed[0].fencingToken, 3);
+	assert.equal(out.crashed[0].fingerprint, crash.crashFingerprint('jarvisWatch', 'run-x', 3));
+});
+
+test('lease path: heartbeating job with future leaseExpiresAt is not a crash', () => {
+	const runs = {
+		jarvisWatch: {
+			status: 'running',
+			runId: 'run-live',
+			fencingToken: 1,
+			startedAt: '2026-12-14T14:00:00.000Z',
+			leaseExpiresAt: '2026-12-14T16:05:00.000Z',
+			endedAt: '',
+		},
+	};
+	assert.deepEqual(crash.run({ runs, now: NOW, jobs: ['jarvisWatch'] }).crashed, []);
+});
