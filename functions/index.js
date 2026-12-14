@@ -51,6 +51,8 @@ const opsLease = require('./ops-lease');
 const opsAlertDedupe = require('./ops-alert-dedupe');
 const opsIdem = require('./ops-idempotency');
 const opsApprovals = require('./ops-approvals');
+const opsKillSwitch = require('./ops-kill-switch');
+const opsPushBudget = require('./ops-push-budget');
 const retention = require('./retention');
 const systemReview = require('./system-review');
 const githubApp = require('./github-app');
@@ -101,6 +103,24 @@ async function track(job, run) {
 		lease = { runId: '', fencingToken: 0, startedAt, leaseExpiresAt: '' };
 	}
 	const startedAt = lease.startedAt;
+	try {
+		const ks = await opsKillSwitch.load(db);
+		if (!opsKillSwitch.jobEnabled(ks, job)) {
+			if (lease.runId) {
+				await opsLease
+					.release(db, job, {
+						runId: lease.runId,
+						fencingToken: lease.fencingToken,
+						status: 'completed',
+						fields: { job, startedAt, ok: true, note: 'skipped: kill switch', error: '' },
+					})
+					.catch(() => {});
+			}
+			return 'skipped: kill switch';
+		}
+	} catch (error) {
+		console.error('kill-switch check ' + job + ':', error && error.message);
+	}
 	const stopHeartbeat = lease.runId
 		? opsLease.startHeartbeat(db, job, lease, {
 				log: (msg, detail) => console.error(msg, detail),
@@ -5473,6 +5493,8 @@ async function opsCrashWatchRun() {
 		return d.startedAt && (!d.endedAt || d.startedAt > d.endedAt);
 	}
 	if (!toAlert.length) return out.note + ' (suppressed by cooldown)';
+	const budget = await opsPushBudget.gate(db, { kind: 'alert', now });
+	if (!budget.send) return out.note + ' (push budget; defer to opsWatchdog)';
 	const phones = await jarvisPush.targets(db, 'alerts');
 	await jarvisPush
 		.send(
@@ -14240,9 +14262,8 @@ exports.jarvisWatch = scheduled(
 	functions.runWith({ timeoutSeconds: 300, memory: '2GB', secrets: SECRETS.jarvisWatch }),
 	'jarvisWatch',
 	async () => {
-		const up = await jarvisUptimeRun().catch(
-			(error) => 'uptime log failed: ' + String(error.message || error).slice(0, 120)
-		);
+		// Uptime moved to jarvisUptime (#5280) so this kitchen-sink tick stays under memory headroom.
+		const up = 'uptime:separate';
 		let acts;
 		try {
 			acts = await jarvisAutoActions();
@@ -14311,6 +14332,14 @@ async function jarvisUptimeRun() {
 	return 'uptime ' + t.up + '/' + t.checks + ' pages up';
 }
 
+
+// Hourly uptime log (#5280): split out of jarvisWatch to cut the fat hourly kitchen-sink.
+exports.jarvisUptime = scheduled(
+	functions.runWith({ timeoutSeconds: 120, memory: '512MB', secrets: SECRETS.jarvisWatch }),
+	'jarvisUptime',
+	() => jarvisUptimeRun()
+);
+
 // Every ten minutes (#1977): the countdowns that came due run.
 exports.jarvisCountdowns = scheduled(
 	functions.runWith({ timeoutSeconds: 300, memory: '512MB', secrets: SECRETS.jarvisCountdowns }),
@@ -14341,14 +14370,14 @@ exports.jarvisLogPoll = scheduled(
 
 // Hourly at :20 (#2526): GitHub day docs, backfill, diagnoses and the Sunday retro.
 exports.jarvisGithub = scheduled(
-	functions.runWith({ timeoutSeconds: 540, memory: '512MB', secrets: SECRETS.jarvisGithub }),
+	functions.runWith({ timeoutSeconds: 540, memory: '1GB', secrets: SECRETS.jarvisGithub }),
 	'jarvisGithub',
 	jarvisGithubJob
 );
 
 // Every 30 minutes (#1988, #3613 meta-scout): cloud read and plan, folded with Mac/Reddit/owner-tags/student status.
 exports.engagementScout = scheduled(
-	functions.runWith({ timeoutSeconds: 540, memory: '512MB', secrets: SECRETS.engagement }),
+	functions.runWith({ timeoutSeconds: 540, memory: '1GB', secrets: SECRETS.engagement }),
 	'engagementScout',
 	async () => jarvisEngagement.runNote((await metaScout.run(engagementDeps())).run)
 );

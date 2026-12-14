@@ -156,7 +156,13 @@ const JOBS = [
 		job: 'jarvisWatch',
 		cron: '5 * * * *',
 		gap: 2,
-		what: 'Jarvis safe actions within daily caps (clean held re-runs, failed owner notices in Ley 2300 hours, a stale hub), then the watch: mail an alert-level threshold crossing (uptime, TLS, jobs, failed runs, mail bounced or refused, a lost mail canary), once a day per issue, and one push for new outreach notices',
+		what: 'Jarvis safe actions within daily caps, threshold alerts, notices, social, pagespeed, agents, map, live push (#5280: uptime log is jarvisUptime)',
+	},
+	{
+		job: 'jarvisUptime',
+		cron: '8 * * * *',
+		gap: 2,
+		what: 'Jarvis uptime log (#5280): probe pages and write jarvis_uptime; split from jarvisWatch to keep the hourly kitchen-sink under memory headroom',
 	},
 	{
 		job: 'jarvisGithub',

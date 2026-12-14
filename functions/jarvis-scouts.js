@@ -148,6 +148,56 @@ const BOOTSTRAP = {
 	'issue-reports': { type: 'cloud', job: 'issueReportsScout' },
 };
 
+
+/** Cadences in ms for Learn SLA (#5286). */
+const LEARN_CADENCE_MS = {
+	tool: 7 * 864e5,
+	engagement: 2 * 864e5,
+	'field-sweep': 3 * 864e5,
+	trending: 3 * 864e5,
+	hound: 2 * 864e5,
+	'buffer-media': 1 * 864e5,
+	promoter: 7 * 864e5,
+	'agency-prospect': 7 * 864e5,
+	'live-reports': 2 * 864e5,
+	'pages-weight': 7 * 864e5,
+	'repo-clones': 7 * 864e5,
+	'issue-reports': 2 * 864e5,
+	'url-run': 2 * 864e5,
+};
+
+function neverRunPastCadence(healthRows, now = Date.now()) {
+	return (healthRows || [])
+		.filter((row) => row && row.status === 'never_run' && LEARN_CADENCE_MS[row.scout])
+		.map((row) => ({
+			scout: row.scout,
+			label: row.label || row.scout,
+			cadenceMs: LEARN_CADENCE_MS[row.scout],
+			why: 'never_run past Learn cadence; bootstrap or investigate',
+		}));
+}
+
+/** Single Scouts runbook table (#5288). */
+function runbookRows(jobs, healthRows) {
+	const byJob = new Map((jobs || []).map((j) => [j.job, j]));
+	const health = new Map((healthRows || []).map((h) => [h.scout, h]));
+	const out = [];
+	for (const [scout, boot] of Object.entries(BOOTSTRAP)) {
+		const job = byJob.get(boot.job) || {};
+		const h = health.get(scout) || {};
+		out.push({
+			scout,
+			host: boot.type === 'cloud' ? 'firebase' : 'github',
+			cron: job.cron || '',
+			job: boot.job,
+			learnKey: 'scout-learn-' + scout,
+			bootstrap: boot,
+			status: h.status || 'unknown',
+		});
+	}
+	return out;
+}
+
 function bootstrapJobs(healthRows) {
 	return (healthRows || [])
 		.filter((row) => row && row.status === 'never_run' && BOOTSTRAP[row.scout])
@@ -869,6 +919,9 @@ module.exports = {
 	source,
 	RUN_ACTIONS,
 	BOOTSTRAP,
+	LEARN_CADENCE_MS,
+	neverRunPastCadence,
+	runbookRows,
 	bootstrapJobs,
 	trendingStub,
 	houndStub,
