@@ -50,6 +50,7 @@ const ops = require('./ops-schedule');
 const opsLease = require('./ops-lease');
 const opsAlertDedupe = require('./ops-alert-dedupe');
 const opsIdem = require('./ops-idempotency');
+const opsApprovals = require('./ops-approvals');
 const retention = require('./retention');
 const systemReview = require('./system-review');
 const githubApp = require('./github-app');
@@ -13986,6 +13987,31 @@ const JARVIS_LOGGED = {
 	'github-agent': (b) => (b.pr ? 'PR #' + b.pr + ' ' : '') + String(b.key || b.run || b.prompt || '').slice(0, 100),
 };
 
+
+async function jarvisApprovalsStaleSweep() {
+	const db = getFirestore();
+	const now = Date.now();
+	const jobs = [
+		{ col: 'jarvis_actions', snap: await db.collection('jarvis_actions').where('status', '==', 'waiting').limit(200).get().catch(() => null) },
+		{ col: 'jarvis_countdowns', snap: await db.collection('jarvis_countdowns').where('status', '==', 'waiting').limit(200).get().catch(() => null) },
+		{ col: 'jarvis_proposals', snap: await db.collection('jarvis_proposals').limit(200).get().catch(() => null) },
+	];
+	let n = 0;
+	for (const job of jobs) {
+		if (!job.snap) continue;
+		const rows = job.snap.docs.map((d) => Object.assign({ id: d.id }, d.data()));
+		for (const row of opsApprovals.staleSweep(rows, now)) {
+			await db
+				.collection(job.col)
+				.doc(row.id)
+				.set({ status: 'stale', markedStaleAt: row.markedStaleAt, staleAt: row.staleAt, until: new Date(now + 30 * 864e5).toISOString() }, { merge: true })
+				.catch((error) => console.error('approvals stale ' + job.col + '/' + row.id + ':', error && error.message));
+			n++;
+		}
+	}
+	return n ? n + ' approvals marked stale' : 'no stale approvals';
+}
+
 async function jarvisWatchRun() {
 	const db = getFirestore();
 	const settings = await jarvis.readSettings(db);
@@ -14225,6 +14251,9 @@ exports.jarvisWatch = scheduled(
 			acts = 'actions failed: ' + String(error.message || error).slice(0, 120);
 		}
 		const watch = await jarvisWatchRun();
+		const approvalsStale = await jarvisApprovalsStaleSweep().catch(
+			(error) => 'approvals stale failed: ' + String(error.message || error).slice(0, 120)
+		);
 		const notices = await jarvisNoticesRun().catch(
 			(error) => 'notices failed: ' + String(error.message || error).slice(0, 120)
 		);
@@ -14249,6 +14278,8 @@ exports.jarvisWatch = scheduled(
 			watch +
 			'; ' +
 			acts +
+			'; ' +
+			approvalsStale +
 			'; ' +
 			notices +
 			'; ' +
@@ -14971,6 +15002,13 @@ exports.jarvis = functions
 				}
 			} else if (op === 'proposal-mark') {
 				out = await jarvisProposals.mark(getFirestore(), body, operator, now);
+				await jarvisSnap.drop(getFirestore(), ['proposals']);
+			} else if (op === 'proposals-batch') {
+				out = await jarvisProposals.batchDecide(
+					getFirestore(),
+					{ decisions: body.decisions, clientTxId: body.clientTxId, by: operator },
+					now
+				);
 				await jarvisSnap.drop(getFirestore(), ['proposals']);
 			} else if (op === 'action-run') {
 				out = await jarvisClickAction(body, operator);
