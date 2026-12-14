@@ -10,7 +10,8 @@
 		"personalEmail": "kaanmuar@gmail.com",
 		"site": "https://carlosandmunoz.com/"
 	},
-	"assetBase": "https://carlosandmunoz.com/assets/email-signatures",
+	"assetBase": "https://cdn.jsdelivr.net/gh/kaanmuar/kaanmuar.github.io@e16192348bb7d1d8d7d4dfe7b75e09ca6383973b/assets/email-signatures",
+	"assetBaseProd": "https://carlosandmunoz.com/assets/email-signatures",
 	"brands": [
 		{
 			"id": "personal",
