@@ -554,16 +554,28 @@ const replyDocs = (db) =>
 		.then((snap) => snap.docs.map((d) => Object.assign({ key: d.id }, d.data())))
 		.catch(() => []);
 
+/** Probe a real short path (#5293): Pages robots.txt can 200 with User-agent while the Worker is dead,
+ *  and the reverse false-positive fired when robots lacked that token though /yt already 302s. */
+async function probeShortWorker(fetchImpl) {
+	const fetchFn = fetchImpl || fetch;
+	try {
+		const res = await fetchFn(SHORT + '/yt', { redirect: 'manual', signal: AbortSignal.timeout(8000) });
+		const location = (res.headers && res.headers.get && res.headers.get('location')) || '';
+		const redirected =
+			res.status >= 300 && res.status < 400 && /qalabreview\.com/i.test(location) && /utm_campaign=/i.test(location);
+		return { status: res.status, live: !!redirected, location: location.slice(0, 200) };
+	} catch (error) {
+		return { status: 0, live: false, location: '', body: clean(error) };
+	}
+}
+
 async function shortLinks(ctx, loggedP) {
 	const [{ opens, reviews }, worker, docs] = await Promise.all([
 		loggedP,
-		ctx
-			.fetch(SHORT + '/robots.txt', { redirect: 'manual', signal: AbortSignal.timeout(8000) })
-			.then(async (r) => ({ status: r.status, body: r.status === 200 ? (await r.text()).slice(0, 200) : '' }))
-			.catch((error) => ({ status: 0, body: clean(error) })),
+		probeShortWorker(ctx.fetch),
 		replyDocs(ctx.db),
 	]);
-	const live = worker.status === 200 && /User-agent/i.test(worker.body);
+	const live = !!worker.live;
 	const rows = linkRows(opens, reviews, ctx);
 	rows.social.posts = socialPosts(rows.social.posts, docs);
 	rows.byVisitor = require('./jarvis-geo-clicks').visitorRows(opens, reviews, ctx, {
@@ -691,5 +703,7 @@ module.exports = {
 	postRef,
 	socialResults,
 	weekStart,
+	probeShortWorker,
+	SHORT,
 	TTL: 30 * 60 * 1000,
 };

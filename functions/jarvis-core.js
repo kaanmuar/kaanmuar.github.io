@@ -1834,7 +1834,8 @@
 		const gw = ext['github-work'];
 		if (gw && gw.ok !== false) {
 			const t = githubTargets(gw);
-			const few = (list) => list.slice(0, 8);
+			// Cap GitHub warn flood (#5293): 8 per bucket ≈ 30+ lines; keep top 3 + one WIP/rollup.
+			const few = (list, n) => list.slice(0, n == null ? 3 : n);
 			const title = (pr) => String(pr.title || '').slice(0, 90);
 			t.mainBroken.forEach((m) =>
 				add(
@@ -2201,7 +2202,21 @@
 				add(
 					'warn',
 					'business',
-					`${plural(social.failed, 'social post', 'social posts')} failed to publish in range.`,
+					(() => {
+						const failed = (social.results || []).filter((r) => /:failed$/.test(r.label || ''));
+						const top = failed
+							.slice()
+							.sort((a, b) => b.value - a.value)
+							.slice(0, 3)
+							.map((r) => r.value + ' ' + String(r.label || '').replace(/:failed$/, ''))
+							.join(', ');
+						return (
+							plural(social.failed, 'social post', 'social posts') +
+							' failed to publish in range' +
+							(top ? ' (' + top + ')' : '') +
+							'.'
+						);
+					})(),
 					'social:failed'
 				);
 			else if (!social.sent) add('info', 'business', 'No social posts went out in range.', 'social:none');
