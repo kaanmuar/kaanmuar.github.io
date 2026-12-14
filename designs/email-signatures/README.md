@@ -10,7 +10,7 @@ Gmail-safe HTML signatures for every commercial face, plus a personal one, so Ca
 | URL Review | `carlos@qalabreview.com` | `carlos@qalabreview.com`, `hello@qalabreview.com`, `qalaburlreview@carlosandmunoz.com`, `qaurlreview@carlosandmunoz.com` | ready |
 | Markeleo | `carlos@markeleo.com` | `carlos@markeleo.com`, `hello@markeleo.com`, `sales@markeleo.com` | ready |
 | PitchMeIn | `carlos@pitchmein.com` | `carlos@pitchmein.com`, `hello@pitchmein.com`, `carlos@getpitchmein.com`, `hello@getpitchmein.com` | ready |
-| PulseLoto | `carlos@pulseloto.com` | `carlos@pulseloto.com`, `hello@pulseloto.com` | draft |
+| PulsoLoto | `carlos@pulsoloto.com` | `carlos@pulsoloto.com`, `hello@pulsoloto.com` | draft |
 
 ## Files
 
