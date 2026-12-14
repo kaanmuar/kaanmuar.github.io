@@ -1,64 +1,6 @@
 Text,Image URL,Tags,Posting Time
-"mayoristamaju.com: 55. The gap: button names.
+"etherstep.com: 88. The gap: accessibility.
 
-Give every button text or an aria-label, so a screen reader can announce it.
+Use responsive CSS (max-width: 100%) or smaller intrinsic widths on images, video, and embeds.
 
-carlosandmunoz.com/qa-review?live=u-mayoristamaju-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-mayoristamaju-com
-#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/01-u-mayoristamaju-com.jpg","","2026-12-15 08:35"
-"mazipro.be: 72. The gap: who runs the site.
-
-Add one Organization block with name, url, logo, and sameAs links. AI answers use it to name you.
-
-carlosandmunoz.com/qa-review?live=u-mazipro-be&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-mazipro-be","https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/02-u-mazipro-be.jpg","","2026-12-16 13:25"
-"mcarchitects.it: 47. The gap: broken links.
-
-Check your own links after each release, and fix or redirect every one that answers 404.
-
-carlosandmunoz.com/qa-review?live=u-mcarchitects-it&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-mcarchitects-it","https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/03-u-mcarchitects-it.jpg","","2026-12-17 11:35"
-"mcbbonaire.com: 48. The gap: form labels.
-
-Give every input a visible label tied to it with for and id. Screen readers announce it, and…
-
-carlosandmunoz.com/qa-review?live=u-mcbbonaire-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-mcbbonaire-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/04-u-mcbbonaire-com.jpg","","2026-12-18 09:50"
-"Scored 52 of 100. The gap: the viewport.
-
-Add a width=device-width, initial-scale=1 viewport to every page, so phones…
-
-carlosandmunoz.com/qa-review?live=u-mcexperienciasurvey-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-mcexperienciasurvey-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/05-u-mcexperienciasurvey-com.jpg","","2026-12-19 16:55"
-"mcielectronics.cl: 31. The gap: pinch-zoom.
-
-Remove maximum-scale and user-scalable=no from the viewport tag. People need to zoom.
-
-carlosandmunoz.com/qa-review?live=u-mcielectronics-cl&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-mcielectronics-cl","https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/06-u-mcielectronics-cl.jpg","","2026-12-20 16:05"
-"mcrental.cl: 66. The gap: pinch-zoom.
-
-Remove maximum-scale and user-scalable=no from the viewport tag. People need to zoom.
-
-carlosandmunoz.com/qa-review?live=u-mcrental-cl&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-mcrental-cl
-#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/07-u-mcrental-cl.jpg","","2026-12-21 15:30"
-"mcrs.ms: 47. The gap: consent.
-
-Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.
-
-https://carlosandmunoz.com/qa-review.html?live=u-mcrs-ms&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-mcrs-ms
-#Analytics #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/08-u-mcrs-ms.jpg","","2026-12-22 11:15"
-"mdconstructora.com: 25. The gap: broken links.
-
-Check your own links after each release, and fix or redirect every one that…
-
-carlosandmunoz.com/qa-review?live=u-mdconstructora-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-mdconstructora-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/09-u-mdconstructora-com.jpg","","2026-12-23 14:10"
-"mecatecnia.com: 66. The gap: schema fields.
-
-Fill the required properties of each JSON-LD type, then test it in the Rich Results Test.
-
-carlosandmunoz.com/qa-review?live=u-mecatecnia-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-mecatecnia-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/10-u-mecatecnia-com.jpg","","2026-12-24 14:25"
-"medicaldent.in: 42. The gap: ARIA roles.
-
-Use native HTML elements first. When you use ARIA roles, nest them the way the role requires.
-
-carlosandmunoz.com/qa-review?live=u-medicaldent-in&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-medicaldent-in","https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/11-u-medicaldent-in.jpg","","2026-12-25 16:10"
-"mediclinic.co.za: 35. The gap: alt text.
-
-Describe what each image shows in its alt attribute, and use alt="""" on purely decorative…
-
-carlosandmunoz.com/qa-review?live=u-mediclinic-co-za&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-mediclinic-co-za","https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/12-u-mediclinic-co-za.jpg","","2026-12-26 13:00"
+carlosandmunoz.com/qa-review?live=u-etherstep-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-etherstep-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/01-u-etherstep-com.jpg","","2026-12-15 08:35"

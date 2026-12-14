@@ -185,6 +185,10 @@
  "⟦1⟧'s hreflang leaves out German.": "Das hreflang von ⟦1⟧ lässt Deutsch aus.",
  "⟦1⟧'s Organization has no name.": "Die Organization von ⟦1⟧ hat keinen Namen.",
  "⟦1⟧'s sitemap lists a noindex page.": "Die Sitemap von ⟦1⟧ listet eine noindex-Seite.",
+ "⟦1⟧) or smaller intrinsic widths on images, video, and embeds.": {
+  "text": "⟦1⟧) oder kleinere intrinsische Breiten für Bilder, Videos und Einbettungen.",
+  "machine": true
+ },
  "🎃 The cursed alt text:": "🎃 Der verfluchte Alt-Text:",
  "🎃 The haunted ⟦1⟧: the page is gone, the server says ⟦2⟧.": "🎃 Die verwunschene ⟦1⟧: Die Seite ist weg, der Server sagt ⟦2⟧.",
  "🎃 The missing CSP: anything can crawl in.": "🎃 Die fehlende CSP: Alles kann hereinkriechen.",
@@ -589,6 +593,10 @@
  "But ⟦1⟧ disallows OAI-SearchBot and nine other AI search agents, so their answers can't cite it.": "Doch ⟦1⟧ sperrt OAI-SearchBot und neun weitere KI-Such-Agents, also können deren Antworten die Website nicht zitieren.",
  "But ⟦1⟧ elements must be contained in a ⟦2⟧ or ⟦3⟧.": {
   "text": "Aber ⟦1⟧ Elemente müssen in einem ⟦2⟧ oder ⟦3⟧ enthalten sein.",
+  "machine": true
+ },
+ "But ⟦1⟧ embedded assets are wider than a phone screen in the HTML.": {
+  "text": "Aber ⟦1⟧ eingebettete Assets sind im HTML breiter als ein Telefonbildschirm.",
   "machine": true
  },
  "But ⟦1⟧ form control has no label.": {
@@ -3145,6 +3153,10 @@
  "Use it:": "Nutzen Sie sie:",
  "Use native HTML elements first.": {
   "text": "Verwenden Sie zunächst native HTML-Elemente.",
+  "machine": true
+ },
+ "Use responsive CSS (max-width:": {
+  "text": "Verwenden Sie responsives CSS (maximale Breite:",
   "machine": true
  },
  "Use strict-origin-when-cross-origin.": "Verwenden Sie strict-origin-when-cross-origin.",

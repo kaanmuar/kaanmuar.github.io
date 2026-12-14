@@ -225,6 +225,10 @@
  "⟦1⟧'s hreflang leaves out German.": "El hreflang de ⟦1⟧ deja fuera el alemán.",
  "⟦1⟧'s Organization has no name.": "El bloque Organization de ⟦1⟧ no tiene nombre.",
  "⟦1⟧'s sitemap lists a noindex page.": "El sitemap de ⟦1⟧ incluye una página noindex.",
+ "⟦1⟧) or smaller intrinsic widths on images, video, and embeds.": {
+  "text": "⟦1⟧) o anchos intrínsecos más pequeños en imágenes, videos e incrustaciones.",
+  "machine": true
+ },
  "• Form fields without a label:": {
   "text": "• Campos de formulario sin etiqueta:",
   "machine": true
@@ -915,6 +919,10 @@
  "But ⟦1⟧ disallows OAI-SearchBot and nine other AI search agents, so their answers can't cite it.": "Pero ⟦1⟧ prohíbe a OAI-SearchBot y a otros nueve agentes de búsqueda con IA, así que sus respuestas no pueden citarlo.",
  "But ⟦1⟧ elements must be contained in a ⟦2⟧ or ⟦3⟧.": {
   "text": "Pero los elementos ⟦1⟧ deben estar contenidos en ⟦2⟧ o ⟦3⟧.",
+  "machine": true
+ },
+ "But ⟦1⟧ embedded assets are wider than a phone screen in the HTML.": {
+  "text": "Pero los recursos integrados ⟦1⟧ son más anchos que la pantalla de un teléfono en HTML.",
   "machine": true
  },
  "But ⟦1⟧ form control has no label.": {
@@ -4980,6 +4988,10 @@
  "Use it:": "Úsala:",
  "Use native HTML elements first.": {
   "text": "Utilice primero elementos HTML nativos.",
+  "machine": true
+ },
+ "Use responsive CSS (max-width:": {
+  "text": "Utilice CSS responsivo (ancho máximo:",
   "machine": true
  },
  "Use strict-origin-when-cross-origin.": "Usa strict-origin-when-cross-origin.",

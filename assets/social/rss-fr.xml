@@ -349,66 +349,6 @@ Analysez votre propre site : https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/04-u-londoncityplumbers-co-uk.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
-      <title>mazipro.be: 72. La lacune : qui gère le site.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-14/02-u-mazipro-be-fr.html</link>
-      <guid isPermaLink="false">auto-2026-12-14/02-u-mazipro-be-fr</guid>
-      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Revue de site</category>
-      <category>Requested</category>
-      <description>Chaque lien interne ouvert a répondu, et les robots de recherche et de réponses IA peuvent lire la page d’accueil. Mais aucune entité Organisation ou Personne ne décrit qui se trouve derrière le site.
-
-La leçon pour chaque équipe : Ajoutez un bloc Organization avec name, url, logo et des liens sameAs. Les réponses IA s’en servent pour vous nommer.
-
-Une analyse automatisée des pages publiques le 14 décembre 2026, demandée via QA-lab URL Review. Un point de départ, pas un verdict.
-Le rapport complet : https://carlosandmunoz.com/qa-review.html?live=u-mazipro-be
-
-Analysez votre propre site : https://carlosandmunoz.com/qa-review.html
-
-#GEO #Automation #AI #QA #StructuredData #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/02-u-mazipro-be.jpg" length="243962" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/02-u-mazipro-be.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>mcarchitects.it: 47. Le point faible : les liens cassés.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-14/03-u-mcarchitects-it-fr.html</link>
-      <guid isPermaLink="false">auto-2026-12-14/03-u-mcarchitects-it-fr</guid>
-      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Revue de site</category>
-      <category>Requested</category>
-      <description>Chaque page a un titre, et les robots de recherche et de réponses IA peuvent lire la page d’accueil. Mais 2 liens internes mènent à une erreur.
-
-La leçon pour chaque équipe : Vérifiez vos liens après chaque mise en production, et corrigez ou redirigez tous ceux qui répondent 404.
-
-Une analyse automatisée des pages publiques le 14 décembre 2026, demandée via QA-lab URL Review. Un point de départ, pas un verdict.
-Le rapport complet : https://carlosandmunoz.com/qa-review.html?live=u-mcarchitects-it
-
-Analysez votre propre site : https://carlosandmunoz.com/qa-review.html
-
-#SEO #Automation #AI #QA #BrokenLinks #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/03-u-mcarchitects-it.jpg" length="229366" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/03-u-mcarchitects-it.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>mcbbonaire.com: 48. Le point faible : les libellés de formulaire.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-14/04-u-mcbbonaire-com-fr.html</link>
-      <guid isPermaLink="false">auto-2026-12-14/04-u-mcbbonaire-com-fr</guid>
-      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Revue de site</category>
-      <category>Requested</category>
-      <description>Chaque lien interne ouvert a répondu, et les robots de recherche et de réponses IA peuvent lire la page d’accueil. Mais 67 champs de formulaire n’ont pas de libellé.
-
-Appliquez ceci : Donnez à chaque champ un libellé visible, relié par for et id. Les lecteurs d’écran l’annoncent, et la zone tactile s’agrandit.
-
-Une analyse automatisée des pages publiques le 14 décembre 2026, demandée via QA-lab URL Review. Un premier regard, pas un jugement.
-Consultez le rapport complet : https://carlosandmunoz.com/qa-review.html?live=u-mcbbonaire-com
-
-Analysez votre propre site : https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #SRE #DevOps #QA #Forms #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/04-u-mcbbonaire-com.jpg" length="238162" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/04-u-mcbbonaire-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
       <title>L’OPS n’a pas de JSON-LD Organization.</title>
       <link>https://carlosandmunoz.com/social/runs-100/47-paho-fr.html</link>
       <guid isPermaLink="false">runs-100/47-paho-fr</guid>
@@ -999,6 +939,64 @@ Analysez votre propre site : https://carlosandmunoz.com/qa-review.html
 #WebSecurity #DevOps #CyberSecurity #QA #HSTS #QAlab</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/02-u-kineactiv-cl.jpg" length="222028" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/02-u-kineactiv-cl.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>kings.school.nz: 52. Le point faible : Accès des robots IA.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-11/06-u-kings-school-nz-fr.html</link>
+      <guid isPermaLink="false">auto-2026-12-11/06-u-kings-school-nz-fr</guid>
+      <pubDate>Sat, 12 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Revue de site</category>
+      <category>Requested</category>
+      <description>Chaque page a un titre, et les crawlers d’entraînement de modèles sont bloqués par choix. Mais 1 La réponse de l'IA ou le robot de recherche est bloqué.
+
+La leçon pour chaque équipe : Décidez robot par robot dans robots.txt : autorisez les moteurs de réponse qui doivent vous citer, et ne bloquez que les robots d’entraînement.
+
+Une analyse automatisée des pages publiques le 11 décembre 2026, demandée via QA-lab URL Review. Un instantané de départ, pas un verdict.
+Rapport : https://carlosandmunoz.com/qa-review.html?live=u-kings-school-nz
+
+Analysez votre propre site : https://carlosandmunoz.com/qa-review.html
+
+#GEO #SEO #SoftwareTesting #QA #AISearch #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/06-u-kings-school-nz.jpg" length="236467" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/06-u-kings-school-nz.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>Noté 58 sur 100. Le point faible : les champs schema.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-11/07-u-kingsviewdentaltoronto-com-fr.html</link>
+      <guid isPermaLink="false">auto-2026-12-11/07-u-kingsviewdentaltoronto-com-fr</guid>
+      <pubDate>Sat, 12 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Revue de site</category>
+      <category>Requested</category>
+      <description>Chaque lien interne ouvert a répondu, et les robots de recherche et de réponses IA peuvent lire la page d’accueil. Mais 20 éléments de données structurées n’ont pas une propriété attendue par Google.
+
+La leçon pour chaque équipe : Remplissez les propriétés requises de chaque type JSON-LD, puis testez-le dans le Rich Results Test.
+
+Une analyse automatisée des pages publiques le 11 décembre 2026, demandée via QA-lab URL Review. Un instantané de départ, pas un verdict.
+Rapport complet : https://carlosandmunoz.com/qa-review.html?live=u-kingsviewdentaltoronto-com
+
+Analysez votre propre site : https://carlosandmunoz.com/qa-review.html
+
+#StructuredData #SRE #DevOps #QA #SEO #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/07-u-kingsviewdentaltoronto-com.jpg" length="245220" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/07-u-kingsviewdentaltoronto-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>Le sitemap de PHP liste http://php.net.</title>
+      <link>https://carlosandmunoz.com/social/runs-100/43-php-fr.html</link>
+      <guid isPermaLink="false">runs-100/43-php-fr</guid>
+      <pubDate>Sat, 12 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Revue de site</category>
+      <category>Worldwide</category>
+      <description>security.txt, HSTS, l’intégration en iframe limitée à son origine, et robots.txt ouvert aux crawlers IA. Mais les 39 URL de son sitemap utilisent http://php.net, et non l’adresse https://www.php.net servie par le site.
+
+La leçon pour chaque équipe : Générez le sitemap depuis vos URL canoniques : même schéma, même hôte. Chaque redirection qu’il contient gaspille du crawl.
+
+Une analyse automatisée des pages publiques, le 19 oct. 2026. Un point de départ, pas un verdict.
+Comment fonctionne la revue, étape par étape : https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=php
+
+#SEO #Sitemap #OpenSource #QA #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/43-php.jpg" length="244427" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/43-php.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

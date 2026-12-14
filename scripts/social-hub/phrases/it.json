@@ -185,6 +185,10 @@
  "⟦1⟧'s hreflang leaves out German.": "L’hreflang di ⟦1⟧ dimentica il tedesco.",
  "⟦1⟧'s Organization has no name.": "L’Organization di ⟦1⟧ non ha un name.",
  "⟦1⟧'s sitemap lists a noindex page.": "La sitemap di ⟦1⟧ elenca una pagina noindex.",
+ "⟦1⟧) or smaller intrinsic widths on images, video, and embeds.": {
+  "text": "⟦1⟧) o larghezze intrinseche inferiori su immagini, video e incorporamenti.",
+  "machine": true
+ },
  "🎃 The cursed alt text:": "🎃 Il testo alternativo maledetto:",
  "🎃 The haunted ⟦1⟧: the page is gone, the server says ⟦2⟧.": "🎃 La ⟦1⟧ infestata: la pagina non c’è più, il server dice ⟦2⟧.",
  "🎃 The missing CSP: anything can crawl in.": "🎃 La CSP mancante: qualsiasi cosa può strisciare dentro.",
@@ -555,6 +559,10 @@
  "But ⟦1⟧ disallows bingbot from the whole site, and Bing's index also feeds Copilot.": "Ma ⟦1⟧ blocca bingbot su tutto il sito, e l’indice di Bing alimenta anche Copilot.",
  "But ⟦1⟧ disallows ChatGPT-User, the agent that opens a page when a person asks ChatGPT about it.": "Ma ⟦1⟧ blocca ChatGPT-User, l’agent che apre una pagina quando qualcuno chiede a ChatGPT di parlarne.",
  "But ⟦1⟧ disallows OAI-SearchBot and nine other AI search agents, so their answers can't cite it.": "Ma ⟦1⟧ blocca OAI-SearchBot e altri nove agent di ricerca AI, quindi le loro risposte non possono citarlo.",
+ "But ⟦1⟧ embedded assets are wider than a phone screen in the HTML.": {
+  "text": "Ma ⟦1⟧ le risorse incorporate sono più larghe dello schermo di un telefono nell'HTML.",
+  "machine": true
+ },
  "But ⟦1⟧ form control has no label.": {
   "text": "Ma il controllo del modulo ⟦1⟧ non ha etichetta.",
   "machine": true
@@ -2937,6 +2945,10 @@
  "Use it:": "Usala:",
  "Use native HTML elements first.": {
   "text": "Utilizza prima gli elementi HTML nativi.",
+  "machine": true
+ },
+ "Use responsive CSS (max-width:": {
+  "text": "Utilizza CSS reattivi (larghezza massima:",
   "machine": true
  },
  "Use strict-origin-when-cross-origin.": "Usa strict-origin-when-cross-origin.",

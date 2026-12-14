@@ -349,66 +349,6 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/04-u-londoncityplumbers-co-uk.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
-      <title>mazipro.be: 72. The gap: who runs the site.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-14/02-u-mazipro-be.html</link>
-      <guid isPermaLink="false">auto-2026-12-14/02-u-mazipro-be</guid>
-      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But no Organization or Person entity describes who is behind the site.
-
-The lesson for every team: Add one Organization block with name, url, logo, and sameAs links. AI answers use it to name you.
-
-One automated analysis of public pages on 14 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.
-The full report: https://carlosandmunoz.com/qa-review.html?live=u-mazipro-be
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#GEO #Automation #AI #QA #StructuredData #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/02-u-mazipro-be.jpg" length="243962" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/02-u-mazipro-be.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>mcarchitects.it: 47. The gap: broken links.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-14/03-u-mcarchitects-it.html</link>
-      <guid isPermaLink="false">auto-2026-12-14/03-u-mcarchitects-it</guid>
-      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every page has a title, and AI answer and search crawlers may read the start page. But 2 internal links lead to an error.
-
-The lesson for every team: Check your own links after each release, and fix or redirect every one that answers 404.
-
-One automated analysis of public pages on 14 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.
-The full report: https://carlosandmunoz.com/qa-review.html?live=u-mcarchitects-it
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#SEO #Automation #AI #QA #BrokenLinks #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/03-u-mcarchitects-it.jpg" length="229366" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/03-u-mcarchitects-it.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>mcbbonaire.com: 48. The gap: form labels.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-14/04-u-mcbbonaire-com.html</link>
-      <guid isPermaLink="false">auto-2026-12-14/04-u-mcbbonaire-com</guid>
-      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 67 form controls have no label.
-
-Apply this: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.
-
-One automated analysis of public pages on 14 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
-Read the complete report: https://carlosandmunoz.com/qa-review.html?live=u-mcbbonaire-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #SRE #DevOps #QA #Forms #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/04-u-mcbbonaire-com.jpg" length="238162" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/04-u-mcbbonaire-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
       <title>AI answers skip you. See why on the live URL.</title>
       <link>https://carlosandmunoz.com/social/blow-push-free-first-2026-12/06-free-06-geo.html</link>
       <guid isPermaLink="false">blow-push-free-first-2026-12/06-free-06-geo</guid>
@@ -428,6 +368,48 @@ An opening read, not a final call.
       <media:content url="https://carlosandmunoz.com/media/social-posts/blow-push-free-first-2026-12/feed/06-free-06-geo.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
+      <title>11 Common Robots.txt Issues And How To Fix Them via @sejournal, @TaylorDanRW</title>
+      <link>https://carlosandmunoz.com/social/pick/11-common-robots-txt-issues-and-how-to-fix-them-via-sejourna.html</link>
+      <guid isPermaLink="false">pick/11-common-robots-txt-issues-and-how-to-fix-them-via-sejourna</guid>
+      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>SEO</category>
+      <description>The right robots.txt rules keep your pages crawlable by Googlebot and let you block AI training bots while staying visible in AI search. The post 11 Common Robots.txt Issues And How To Fix Them appeared first on Search Engine Journal .
+
+Via Search Engine Journal, by Dan Taylor, 2026-12-10.
+
+https://www.searchenginejournal.com/11-common-robots-txt-issues-and-how-to-fix-them/598188/</description>
+      <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2026/11/robots-txt-fix-75.webp" medium="image"/>
+    </item>
+    <item>
+      <title>45% Of Sites That Lost Search Visits Still Grew Total Traffic via @sejournal, @MattGSouthern</title>
+      <link>https://carlosandmunoz.com/social/pick/45-of-sites-that-lost-search-visits-still-grew-total-traffic.html</link>
+      <guid isPermaLink="false">pick/45-of-sites-that-lost-search-visits-still-grew-total-traffic</guid>
+      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>SEO</category>
+      <description>A two-year comparison of the same websites shows how far organic search visits dropped, how little AI referrals made up and where total traffic landed. The post 45% Of Sites That Lost Search Visits Still Grew Total Traffic appeared first on Search Engine Journal .
+
+Via Search Engine Journal, by Matt G. Southern, 2026-12-11.
+
+https://www.searchenginejournal.com/45-of-sites-that-lost-search-visits-still-grew-total-traffic/601101/</description>
+      <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/organic-search-traffic-benchmark.jpg" medium="image"/>
+    </item>
+    <item>
+      <title>#777777 on white fails WCAG by 0.02. Color contrast on 241 shop homepages</title>
+      <link>https://carlosandmunoz.com/social/pick/777777-on-white-fails-wcag-by-0-02-color-contrast-on-241-sho.html</link>
+      <guid isPermaLink="false">pick/777777-on-white-fails-wcag-by-0-02-color-contrast-on-241-sho</guid>
+      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Accessibility</category>
+      <description>Disclosure: we run BFSG-Radar, an automated accessibility checker for German online shops. The...
+
+Via DEV, by BFSG-Radar, 2026-12-13.
+
+https://dev.to/bfsgradar/777777-on-white-fails-wcag-by-002-color-contrast-on-241-shop-homepages-4ek7</description>
+      <media:content url="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fkdeyfx56wdjrxbcq8j1d.png" medium="image"/>
+    </item>
+    <item>
       <title>Accessibility engine benchmark: 7 engines against 209 W3C cases published</title>
       <link>https://carlosandmunoz.com/social/pick/accessibility-engine-benchmark-7-engines-against-209-w3c-cas.html</link>
       <guid isPermaLink="false">pick/accessibility-engine-benchmark-7-engines-against-209-w3c-cas</guid>
@@ -440,6 +422,189 @@ Via DEV, by Jesús Quintana, 2026-12-13.
 
 https://achander.com/en/blog/benchmark-motores-a11y</description>
       <media:content url="https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Ffwbzkh9179lyt7ccyfut.jpg" medium="image"/>
+    </item>
+    <item>
+      <title>Chewy’s AI Referrals Convert Better Than SEO So Far, CEO Says via @sejournal, @MattGSouthern</title>
+      <link>https://carlosandmunoz.com/social/pick/chewy-s-ai-referrals-convert-better-than-seo-so-far-ceo-says.html</link>
+      <guid isPermaLink="false">pick/chewy-s-ai-referrals-convert-better-than-seo-so-far-ceo-says</guid>
+      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>SEO</category>
+      <description>An online retailer's CEO says organic search traffic still grew last quarter as AI-referred traffic rose quickly from a small base. The post Chewy’s AI Referrals Convert Better Than SEO So Far, CEO Says appeared first on Search Engine Journal .
+
+Via Search Engine Journal, by Matt G. Southern, 2026-12-11.
+
+https://www.searchenginejournal.com/chewy-seo-traffic-growth-ai-referrals/601127/</description>
+      <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/chewy-storefront.jpg" medium="image"/>
+    </item>
+    <item>
+      <title>CVE-2026-139922: msquic: Remote pre-auth QUIC path-compaction UAF leading to SYSTEM DoS</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-139922-msquic-remote-pre-auth-quic-path-compaction-.html</link>
+      <guid isPermaLink="false">pick/cve-2026-139922-msquic-remote-pre-auth-quic-path-compaction-</guid>
+      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>Use after free in Microsoft QUIC allows an unauthorized attacker to execute code over a network. https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139922
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-12. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-cq3q-3qc2-2cpx</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
+      <title>CVE-2026-140097: Vite — Vite Improper Encoding or Escaping of Output Vulnerability</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-140097-vite-vite-improper-encoding-or-escaping-of-o.html</link>
+      <guid isPermaLink="false">pick/cve-2026-140097-vite-vite-improper-encoding-or-escaping-of-o</guid>
+      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>Vite contains an improper encoding or escaping of output vulnerability that allows an unauthenticated remote attacker to inject code through crafted module identifiers. Successful exploitation can result in arbitrary code execution.
+
+Via CISA KEV, by Vite, 2026-12-11.
+
+https://www.cve.org/CVERecord?id=CVE-2026-140097</description>
+      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>Eliminating Browser E2E Flakiness with Playwright Actionability, WebDriver BiDi, and Visual Snapshots</title>
+      <link>https://carlosandmunoz.com/social/pick/eliminating-browser-e2e-flakiness-with-playwright-actionabil.html</link>
+      <guid isPermaLink="false">pick/eliminating-browser-e2e-flakiness-with-playwright-actionabil</guid>
+      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Testing</category>
+      <description>Replace fixed sleeps with Playwright's five actionability checks, WebDriver BiDi event-driven synchronization, deterministic visual snapshots, and honest null telemetry.
+
+Via DEV, by kanta13jp1, 2026-12-12.
+
+https://dev.to/kanta13jp1/eliminating-browser-e2e-flakiness-with-playwright-actionability-webdriver-bidi-and-visual-306o</description>
+      <media:content url="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fosdob73ehabqity0a8s9.png" medium="image"/>
+    </item>
+    <item>
+      <title>Lighthouse 13 on a Next.js 16 landing page: 8 fixes I measured, and 1 flag that made it worse</title>
+      <link>https://carlosandmunoz.com/social/pick/lighthouse-13-on-a-next-js-16-landing-page-8-fixes-i-measure.html</link>
+      <guid isPermaLink="false">pick/lighthouse-13-on-a-next-js-16-landing-page-8-fixes-i-measure</guid>
+      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Performance</category>
+      <description>Performance 95 to 99, Accessibility 88 to 100, SEO 82 to 100. Every number measured on Next.js 16.5.1 with Lighthouse 13.8.0.
+
+Via DEV, by Nando Septian Husni, 2026-12-12.
+
+https://dev.to/nandot12/lighthouse-13-on-a-nextjs-16-landing-page-8-fixes-i-measured-and-1-flag-that-made-it-worse-4ll2</description>
+      <media:content url="https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fpublic-files.gumroad.com%2Fekvt2hnoqu3jxwbhshz5h41cclvj" medium="image"/>
+    </item>
+    <item>
+      <title>Microsoft Security Advisory CVE-2026-118738 | .NET Spoofing Vulnerability</title>
+      <link>https://carlosandmunoz.com/social/pick/microsoft-security-advisory-cve-2026-118738-net-spoofing-vul.html</link>
+      <guid isPermaLink="false">pick/microsoft-security-advisory-cve-2026-118738-net-spoofing-vul</guid>
+      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>## Executive summary Microsoft is releasing this security advisory to provide information about a vulnerability in the .NET diagnostics tools. This advisory also provides guidance on what developers can do to update their applications to remove this vulnerability. An affected diagnostic tool on Windows can make an outbound connection to an attacker-controlled server, which may disclose an NTLMv2…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-12. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-jfx5-jp5x-pm67</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
+      <title>Microsoft Security Advisory CVE-2026-135352 - Microsoft QUIC Remote Code Execution Vulnerability</title>
+      <link>https://carlosandmunoz.com/social/pick/microsoft-security-advisory-cve-2026-135352-microsoft-quic-r.html</link>
+      <guid isPermaLink="false">pick/microsoft-security-advisory-cve-2026-135352-microsoft-quic-r</guid>
+      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>## Executive summary Microsoft is releasing this security advisory to provide information about a vulnerability in .NET. This advisory provides guidance on updating affected applications and components. A vulnerability in MsQuic receive-path reference handling during path updates affects .NET QUIC support on Windows. ## Announcement Announcement for this issue can be found at…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-11. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-xgmw-vgg5-rr4v</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
+      <title>Microsoft Security Advisory CVE-2026-139922 - Microsoft QUIC Remote Code Execution Vulnerability</title>
+      <link>https://carlosandmunoz.com/social/pick/microsoft-security-advisory-cve-2026-139922-microsoft-quic-r.html</link>
+      <guid isPermaLink="false">pick/microsoft-security-advisory-cve-2026-139922-microsoft-quic-r</guid>
+      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>## Executive summary Microsoft is releasing this security advisory to provide information about a vulnerability in .NET. This advisory provides guidance on updating affected applications and components. A vulnerability in MsQuic receive-path reference handling during path updates affects .NET QUIC support on Windows. ## Announcement Announcement for this issue can be found at…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-12. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-g8h8-gjm6-rcx9</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
+      <title>pierridotite/web-agent-testers: AI testers use your website like real people, on desktop and phone. Every path becomes a Playwright test.</title>
+      <link>https://carlosandmunoz.com/social/pick/pierridotite-web-agent-testers-ai-testers-use-your-website-l.html</link>
+      <guid isPermaLink="false">pick/pierridotite-web-agent-testers-ai-testers-use-your-website-l</guid>
+      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Testing</category>
+      <description>AI testers use your website like real people, on desktop and phone. Every path becomes a Playwright test.
+
+Via GitHub, by pierridotite, 2026-12-09.
+
+https://github.com/pierridotite/web-agent-testers</description>
+      <media:content url="https://opengraph.githubassets.com/1/pierridotite/web-agent-testers" medium="image"/>
+    </item>
+    <item>
+      <title>Playwright v1.66.0</title>
+      <link>https://carlosandmunoz.com/social/pick/playwright-v1-66-0.html</link>
+      <guid isPermaLink="false">pick/playwright-v1-66-0</guid>
+      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Testing</category>
+      <description>🔁 More control over retries testConfig.retries , testProject.retries and the retries option of test.describe.configure() now accept a list of rules that set the number of retries based on the error message. The largest matching count applies, and the latest failed attempt decides which rules match: // playwright.config.ts import { defineConfig } from '@playwright/test' ; export default…
+
+Via Playwright releases, by github-actions[bot], 2026-12-10.
+
+https://github.com/microsoft/playwright/releases/tag/v1.66.0</description>
+      <media:content url="https://avatars.githubusercontent.com/in/15368?s=60&amp;v=4" medium="image"/>
+    </item>
+    <item>
+      <title>Publisher Traffic During Google’s November Core Update – U.K. State Of Publishing 2026</title>
+      <link>https://carlosandmunoz.com/social/pick/publisher-traffic-during-google-s-november-core-update-u-k-s.html</link>
+      <guid isPermaLink="false">pick/publisher-traffic-during-google-s-november-core-update-u-k-s</guid>
+      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>SEO</category>
+      <description>Fifty-two U.K. publishers recorded 972 million visits in November. Regional news sites fell 7.4%, digital publishers rose 8.2%, and Google's core update rolled out mid-month. The post Publisher Traffic During Google’s November Core Update – U.K. State Of Publishing 2026 appeared first on Search Engine Journal .
+
+Via Search Engine Journal, by Harry Clarkson-Bennett, 2026-12-11.
+
+https://www.searchenginejournal.com/publisher-traffic-during-googles-november-core-update-u-k-state-of-publishing-2026/600763/</description>
+      <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/uk-publishing-state-of-play-november-2026-featured.webp" medium="image"/>
+    </item>
+    <item>
+      <title>The Web Got Faster. Geography Still Matters.</title>
+      <link>https://carlosandmunoz.com/social/pick/the-web-got-faster-geography-still-matters.html</link>
+      <guid isPermaLink="false">pick/the-web-got-faster-geography-still-matters</guid>
+      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Performance</category>
+      <description>Five years later In 2021, I wrote about web performance, Core Web Vitals and vanity metrics. One of the things I found while looking at the most popular websites in Nigeria was that 33% had a Largest Contentful Paint (LCP) of over five seconds for their origins. I also mentioned a rendering test I did […]
+
+Via Web Performance Calendar, by Kanmi á»basa, 2026-12-12.
+
+https://calendar.perfplanet.com/2026/the-web-got-faster-geography-still-matters/</description>
+      <media:content url="https://calendar.perfplanet.com/wp-content/uploads/2026/12/kanmi-scaled.png" medium="image"/>
+    </item>
+    <item>
+      <title>What startTransition can and can’t do for INP</title>
+      <link>https://carlosandmunoz.com/social/pick/what-starttransition-can-and-can-t-do-for-inp.html</link>
+      <guid isPermaLink="false">pick/what-starttransition-can-and-can-t-do-for-inp</guid>
+      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Performance</category>
+      <description>In a React 19 list where rendering burns CPU, wrapping the list update in startTransition took Interaction to Next Paint (INP) from 784 ms to 24 ms. In the same page with a list made heavy on the Document Object Model (DOM) instead, the same one line change only took it from 520 ms to […]
+
+Via Web Performance Calendar, by Tejas Kumar, 2026-12-14.
+
+https://calendar.perfplanet.com/2026/what-starttransition-can-and-cant-do-for-inp/</description>
+      <media:content url="https://calendar.perfplanet.com/images/2026/tejas/inp-by-list.png" medium="image"/>
     </item>
     <item>
       <title>AI agents in the IDE ship blind without a URL check.</title>
@@ -735,229 +900,6 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
 #StructuredData #DevOps #Automation #QA #SEO #QAlab</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-12/feed/01-u-langhamhotels-com.jpg" length="231904" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-12/feed/01-u-langhamhotels-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>lantransporte.com.co: 55. The gap: broken links.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-12/02-u-lantransporte-com-co.html</link>
-      <guid isPermaLink="false">auto-2026-12-12/02-u-lantransporte-com-co</guid>
-      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every page has a title, and AI answer and search crawlers may read the start page. But 8 internal links lead to an error.
-
-The lesson for every team: Check your own links after each release, and fix or redirect every one that answers 404.
-
-One automated analysis of public pages on 12 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
-The full report: https://carlosandmunoz.com/qa-review.html?live=u-lantransporte-com-co
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#SEO #SoftwareTesting #DevOps #QA #BrokenLinks #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-12/feed/02-u-lantransporte-com-co.jpg" length="237667" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-12/feed/02-u-lantransporte-com-co.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>laprovence.com: 64. The gap: button names.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-12/06-u-laprovence-com.html</link>
-      <guid isPermaLink="false">auto-2026-12-12/06-u-laprovence-com</guid>
-      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But buttons must have discernible text.
-
-Lesson: Give every button text or an aria-label, so a screen reader can announce it.
-
-One automated analysis of public pages on 12 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
-The full report: https://carlosandmunoz.com/qa-review.html?live=u-laprovence-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #Programming #OpenSource #QA #A11y #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-12/feed/06-u-laprovence-com.jpg" length="236050" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-12/feed/06-u-laprovence-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>lascanasrestaurant.com: 56. The gap: image formats.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-12/12-u-lascanasrestaurant-com.html</link>
-      <guid isPermaLink="false">auto-2026-12-12/12-u-lascanasrestaurant-com</guid>
-      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 33 images are not served as WebP or AVIF.
-
-Carry this forward: Serve WebP or AVIF from the CDN or image service; it is about 30% smaller than JPEG at the same quality.
-
-One automated analysis of public pages on 12 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
-The full report: https://carlosandmunoz.com/qa-review.html?live=u-lascanasrestaurant-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#WebPerformance #Cloudflare #SoftwareTesting #QA #Images #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-12/feed/12-u-lascanasrestaurant-com.jpg" length="252636" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-12/feed/12-u-lascanasrestaurant-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Scored 50 of 100. The gap: schema fields.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-13/02-u-london-electricians-247-co-uk.html</link>
-      <guid isPermaLink="false">auto-2026-12-13/02-u-london-electricians-247-co-uk</guid>
-      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 20 structured data items miss a property Google expects.
-
-Lesson: Fill the required properties of each JSON-LD type, then test it in the Rich Results Test.
-
-One automated analysis of public pages on 13 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
-Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-london-electricians-247-co-uk
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#StructuredData #Automation #SoftwareTesting #QA #SEO #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/02-u-london-electricians-247-co-uk.jpg" length="242779" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/02-u-london-electricians-247-co-uk.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>londonelectrics.ltd: 49. The gap: schema fields.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-13/05-u-londonelectrics-ltd.html</link>
-      <guid isPermaLink="false">auto-2026-12-13/05-u-londonelectrics-ltd</guid>
-      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 4 structured data items miss a property Google expects.
-
-Lesson: Fill the required properties of each JSON-LD type, then test it in the Rich Results Test.
-
-One automated analysis of public pages on 13 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
-Report: https://carlosandmunoz.com/qa-review.html?live=u-londonelectrics-ltd
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#StructuredData #DevOps #SEO #QA #GEO #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/05-u-londonelectrics-ltd.jpg" length="246148" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/05-u-londonelectrics-ltd.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>lta.org.uk: 44. The gap: form labels.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-13/11-u-lta-org-uk.html</link>
-      <guid isPermaLink="false">auto-2026-12-13/11-u-lta-org-uk</guid>
-      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every page has a title, and AI answer and search crawlers may read the start page. But 30 form controls have no label.
-
-Carry this forward: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.
-
-One automated analysis of public pages on 13 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
-Report: https://carlosandmunoz.com/qa-review.html?live=u-lta-org-uk
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #SoftwareTesting #AI #QA #Forms #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/11-u-lta-org-uk.jpg" length="226567" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/11-u-lta-org-uk.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Padlock is not a security report.</title>
-      <link>https://carlosandmunoz.com/social/blow-push-free-first-2026-12/05-free-05-security.html</link>
-      <guid isPermaLink="false">blow-push-free-first-2026-12/05-free-05-security</guid>
-      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Best practice</category>
-      <category>Free</category>
-      <description>HTTPS encrypts the wire. Buyers ask for headers, lookalikes and public-page risk. First full report free this push: security area open, exportable, printable — not a one-line green badge.
-
-Start here:  For once: the full report opens free to view, download, export and share — take the chance. Try it out.
-
-https://carlosandmunoz.com/qa-review.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=blow-push-free-first-2026-12&amp;utm_content=free-05-security&amp;utm_term=security_headers
-
-A baseline, not a ruling.
-
-#Security #CyberSecurity #DevOps #QA #WebSecurity #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/blow-push-free-first-2026-12/feed/05-free-05-security.jpg" length="242619" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/blow-push-free-first-2026-12/feed/05-free-05-security.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Google’s Year In Search, A Fast Spam Update &amp; AI Slop Signals – SEO Pulse via @sejournal, @MattGSouthern</title>
-      <link>https://carlosandmunoz.com/social/pick/google-s-year-in-search-a-fast-spam-update-ai-slop-signals-s.html</link>
-      <guid isPermaLink="false">pick/google-s-year-in-search-a-fast-spam-update-ai-slop-signals-s</guid>
-      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>SEO</category>
-      <description>A spam update finished fast, year-end figures show longer queries, and new slides cover Discover's AI slop signals. The post Google’s Year In Search, A Fast Spam Update &amp; AI Slop Signals – SEO Pulse appeared first on Search Engine Journal .
-
-Via Search Engine Journal, by Matt G. Southern, 2026-12-12.
-
-https://www.searchenginejournal.com/seo-pulse-googles-year-in-search-a-fast-spam-update-ai-slop-signals/601109/</description>
-      <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/seo-pulse-year-in-search-featured-1600x840-1.jpg" medium="image"/>
-    </item>
-    <item>
-      <title>How to Analyze Behavioral Data for Search — Whiteboard Friday</title>
-      <link>https://carlosandmunoz.com/social/pick/how-to-analyze-behavioral-data-for-search-whiteboard-friday.html</link>
-      <guid isPermaLink="false">pick/how-to-analyze-behavioral-data-for-search-whiteboard-friday</guid>
-      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>SEO</category>
-      <description>Learn how to analyze behavioral data to improve your search performance. Discover the three levels of diagnostic tools — from basic GSC data to advanced neuromarketing metrics — and how to use them to optimize the entire search journey.
-
-Via Moz, by Giulia Panozzo, 2026-12-11.
-
-https://moz.com/blog/behavioral-data-for-search-whiteboard-friday</description>
-      <media:content url="https://moz.com/images/blog/Blog-OG-images/How-to-Analyze-Behavioral-Data-for-SearchSocial_Card.png?w=1200&amp;h=630&amp;q=82&amp;auto=format&amp;fit=crop&amp;dm=1739916103&amp;s=83af37929d85dd8f682f1f51ebff17ac" medium="image"/>
-    </item>
-    <item>
-      <title>[Open Source Sharing] How I Automated Google Search Console Analysis to Rescue Buried Pages</title>
-      <link>https://carlosandmunoz.com/social/pick/open-source-sharing-how-i-automated-google-search-console-an.html</link>
-      <guid isPermaLink="false">pick/open-source-sharing-how-i-automated-google-search-console-an</guid>
-      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>SEO</category>
-      <description>After six years of doing SEO — and spending the last two digging into GEO (Generative Engine...
-
-Via DEV, by Joe Lin, 2026-12-10.
-
-https://dev.to/begoodtool/open-source-sharing-how-i-automated-google-search-console-analysis-to-rescue-buried-pages-f09</description>
-      <media:content url="https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fraw.githubusercontent.com%2FBeGoodTool%2Fgsc-alchemist%2Fassets%2Fcover.jpg" medium="image"/>
-    </item>
-    <item>
-      <title>Speed is not enough</title>
-      <link>https://carlosandmunoz.com/social/pick/speed-is-not-enough.html</link>
-      <guid isPermaLink="false">pick/speed-is-not-enough</guid>
-      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Performance</category>
-      <description>A Fast Page Is Not the Whole Experience A product page appears quickly, its layout stays stable, and the buttons respond without delay. From a technical performance perspective, everything looks good. Yet a shopper navigating with a keyboard cannot complete the checkout, while another visitor struggles to find the information they need. The page may […]
-
-Via Web Performance Calendar, by Edwin Molina HernÃ¡ndez, 2026-12-10.
-
-https://calendar.perfplanet.com/2026/speed-is-not-enough/</description>
-      <media:content url="https://calendar.perfplanet.com/images/2026/edwin/speed-is-not-enough-ferrari.jpg" medium="image"/>
-    </item>
-    <item>
-      <title>Why is mobile LCP so hard to measure? And what can you do about it?</title>
-      <link>https://carlosandmunoz.com/social/pick/why-is-mobile-lcp-so-hard-to-measure-and-what-can-you-do-abo.html</link>
-      <guid isPermaLink="false">pick/why-is-mobile-lcp-so-hard-to-measure-and-what-can-you-do-abo</guid>
-      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Performance</category>
-      <description>I’ve been thinking a lot about mobile performance these days. Roughly two-thirds of retail web traffic happens on mobile devices, yet our ability to monitor the mobile user experience has some major barriers… not least of which is the fact that our metrics may be telling us an inaccurate story. I was recently looking at […]
-
-Via Web Performance Calendar, by Tammy Everts, 2026-12-13.
-
-https://calendar.perfplanet.com/2026/why-is-mobile-lcp-so-hard-to-measure/</description>
-      <media:content url="https://calendar.perfplanet.com/images/2026/tammy/mobile-lcp-hero.png" medium="image"/>
-    </item>
-    <item>
-      <title>Why my QA agent says INVALID when the tests pass, and what it caught</title>
-      <link>https://carlosandmunoz.com/social/pick/why-my-qa-agent-says-invalid-when-the-tests-pass-and-what-it.html</link>
-      <guid isPermaLink="false">pick/why-my-qa-agent-says-invalid-when-the-tests-pass-and-what-it</guid>
-      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Testing</category>
-      <description>How the qa agent checks both the code and the tests, returns one of three verdicts, and why a one-line rule replaced its Sonnet reviewer.
-
-Via DEV, by Shubham, 2026-12-13.
-
-https://shubhkumar.in/blogs/qa-can-say-no?utm_source=dev_to</description>
-      <media:content url="https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fimagedelivery.net%2FlLmNeOP7HXG0OqaG97wimw%2F95a7ced4-fd82-4716-a6d0-b434f9e2b1f7%2Fde82cef9-8f56-4bfd-a2be-1322ffd688a3%2Fpublic" medium="image"/>
     </item>
   </channel>
 </rss>
