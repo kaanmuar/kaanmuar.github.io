@@ -1058,7 +1058,7 @@ async function scout(deps) {
 	const expired = await expire(deps).catch(() => 0);
 	const expiryWarn = await warnExpiring(deps).catch(() => ({ warned: 0 }));
 	const creds = await Act.readCreds(db).catch(() => ({}));
-	const site = (deps.site || env.SITE || 'https://carlosandmunoz.com/').replace(/\/?$/, '/');
+	const site = (deps.site || env.SITE || 'https://qalabreview.com/').replace(/\/?$/, '/');
 	const [read, sweep] = await Promise.all([
 		Sources.readAll({ fetch: deps.fetch, env: withAccounts(env, creds), now, settings: conf }),
 		FieldSweep.recentPosts(deps.fetch, site, now).catch(() => ({ posts: [], count: 0, tender: 0 })),
@@ -1465,7 +1465,7 @@ async function promoteCopies(db, now) {
 	return snap.docs.length;
 }
 
-const SCOUT_SITE = 'https://carlosandmunoz.com';
+const SCOUT_SITE = 'https://qalabreview.com';
 // scout-<tag>-<network>-YYYY-MM-DD from scripts/scout-trending-drafts.js (#3814).
 const SCOUT_ID = /^scout-[a-z0-9]{1,40}-[a-z]{1,20}-\d{4}-\d{2}-\d{2}$/;
 const SCOUT_CAMPAIGN = 'scout-trend';

@@ -221,7 +221,7 @@ test('parseAi keeps rows by id, strips links unless a tool was asked for, drops 
 	assert.deepEqual(Object.keys(out).sort(), [a.key, b.key].sort());
 	assert.equal(out[a.key].reply, 'Check the canonical first, see and');
 	assert.equal(out[a.key].lang, 'en');
-	assert.ok(out[b.key].reply.includes('qalabreview.com'));
+	assert.match(out[b.key].reply, /(?:https:\/\/)?qalabreview\.com(?:\/|\b)/);
 	assert.ok(out[b.key].reply.length <= 300);
 	assert.equal(out[b.key].worth, 1);
 	assert.equal(out[b.key].sentiment, 'neutral');

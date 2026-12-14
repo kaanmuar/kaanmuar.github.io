@@ -9,7 +9,7 @@ const AFTER = Date.parse(fixOffers.LAUNCH.endsAt);
 const shelfUsd = (pkg, now = AFTER) => fixOffers.usdOf(pkg, now);
 
 const ROOT = path.join(__dirname, '../..');
-const BASE = 'https://carlosandmunoz.com/';
+const BASE = 'https://qalabreview.com/';
 const LANGS = ['en', 'es', 'pt', 'de', 'fr', 'it'];
 const TYPES = ['WebApplication', 'Organization', 'Service', 'BreadcrumbList', 'FAQPage'];
 const stripTags = (html) => {

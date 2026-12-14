@@ -960,7 +960,7 @@ async function mastodonApp(deps, base, redirect) {
 			client_name: 'QA-lab engagement',
 			redirect_uris: redirect,
 			scopes: MASTODON_SCOPES,
-			website: 'https://carlosandmunoz.com',
+			website: 'https://qalabreview.com',
 		},
 	});
 	const next = {

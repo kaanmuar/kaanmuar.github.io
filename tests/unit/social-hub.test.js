@@ -168,7 +168,7 @@ test('each page shows posts to come after posted ones, keeps them out of JSON-LD
 	assert.ok(html.indexOf('Not yet') > html.indexOf('uber.com: 66.'));
 	assert.match(html, /post-planned">Geplant</);
 	assert.match(html, /<html lang="de">/);
-	assert.match(html, /<link rel="canonical" href="https:\/\/carlosandmunoz.com\/qa-review-social-de.html">/);
+	assert.match(html, /<link rel="canonical" href="https:\/\/qalabreview.com\/qa-review-social-de.html">/);
 	for (const code of Object.keys(LANGS).concat('x-default')) assert.match(html, new RegExp('hreflang="' + code + '"'));
 	const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
 	const list = ld['@graph'].find((node) => node['@type'] === 'ItemList');
@@ -454,7 +454,7 @@ test("each RSS item names its kind in the feed's language", () => {
 test('each RSS feed lists posted items only, linked to its own language page', () => {
 	const xml = hub.rss('de', [post(), post({ id: 'later', date: '2099-01-01', title: 'Later' })], '2026-10-24');
 	assert.match(xml, /<language>de<\/language>/);
-	assert.match(xml, /<link>https:\/\/carlosandmunoz\.com\/social\/auto-2026-10-22\/01-u-uber-com\.html<\/link>/);
+	assert.match(xml, /<link>https:\/\/qalabreview\.com\/social\/auto-2026-10-22\/01-u-uber-com\.html<\/link>/);
 	assert.match(xml, /youtube\.com\/shorts\/5b4Hr6r-cBk/);
 	assert.doesNotMatch(xml, /Later/);
 });
@@ -482,8 +482,8 @@ test('a post page is canonical, in its own language, links its other languages a
 	const en = post({ id: 'promo-x/01-topic-en', kind: 'launch', lang: 'en', group: 'promo-x/topic' });
 	const html = hub.postPage(de, [en, de], [en], '2026-10-21');
 	assert.match(html, /<html lang="de">/);
-	assert.match(html, /<link rel="canonical" href="https:\/\/carlosandmunoz\.com\/social\/promo-x\/02-topic-de\.html">/);
-	assert.match(html, /hreflang="en" href="https:\/\/carlosandmunoz\.com\/social\/promo-x\/01-topic-en\.html"/);
+	assert.match(html, /<link rel="canonical" href="https:\/\/qalabreview\.com\/social\/promo-x\/02-topic-de\.html">/);
+	assert.match(html, /hreflang="en" href="https:\/\/qalabreview\.com\/social\/promo-x\/01-topic-en\.html"/);
 	assert.match(html, /hreflang="x-default" href="[^"]+01-topic-en\.html"/);
 	assert.match(html, /<meta name="robots" content="noindex, follow">/);
 	assert.match(html, /Hallo &lt;welt&gt;/);

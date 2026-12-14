@@ -11,7 +11,7 @@ import sys
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-HOST = "carlosandmunoz.com"
+HOST = "qalabreview.com"
 KEY = "c1ab1d693aa44efeae5463b429a4813e"
 
 

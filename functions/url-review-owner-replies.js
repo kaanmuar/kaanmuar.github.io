@@ -283,7 +283,7 @@ function answerPrompt(reply, notice) {
 		'QA-lab URL Review publishes a free public report with six scores (SEO, GEO, analytics, security, accessibility, performance), findings and test cases from one URL.',
 		"Write in the owner's language, plain text, 3 to 6 short sentences. Use the same form of address they used (usted in Spanish unless they wrote tú).",
 		'Thank them, answer what they asked from the notice context only, and offer a 15-minute walkthrough at https://qalabreview.com/book.html when they show interest or ask a price.',
-		'Never invent a price, a date, a score or a result. No marketing fluff. End with a blank line, then: Carlos Munoz\\ncarlosandmunoz.com',
+		'Never invent a price, a date, a score or a result. No marketing fluff. End with a blank line, then: Carlos Munoz\\nqalabreview.com',
 		'Reply with JSON only: {"lang":"two-letter code","summary":"two short English lines","draft":"the answer","english":"English translation of draft when lang is not en, else empty"}.',
 		'Owner reply:',
 		JSON.stringify({

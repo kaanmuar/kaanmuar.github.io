@@ -10,12 +10,13 @@ export function isProductPath(pathname) {
 	const path = String(pathname || '');
 	if (ASSET_PREFIX.test(path)) return true;
 	if (/^\/(book|live)\.html$/i.test(path)) return true;
+	if (/^\/social\//i.test(path)) return true;
 	return /^\/qa-review[\w.-]*\.html$/i.test(path);
 }
 
 function isHtmlPath(pathname) {
 	const path = String(pathname || '');
-	return /^\/(book|live)\.html$/i.test(path) || /^\/qa-review[\w.-]*\.html$/i.test(path);
+	return /^\/(book|live)\.html$/i.test(path) || /^\/social\//i.test(path) || /^\/qa-review[\w.-]*\.html$/i.test(path);
 }
 
 function rewriteProductHtml(html, requestUrl) {
@@ -26,6 +27,7 @@ function rewriteProductHtml(html, requestUrl) {
 			.replaceAll(site + '/qa-review', origin + '/qa-review')
 			.replaceAll(site + '/book.html', origin + '/book.html')
 			.replaceAll(site + '/live.html', origin + '/live.html')
+			.replaceAll(site + '/social/', origin + '/social/')
 			// Discovery files are served by this Worker (#5159).
 			.replaceAll(site + '/sitemap.xml', origin + '/sitemap.xml')
 			.replaceAll(site + '/llms.txt', origin + '/llms.txt')

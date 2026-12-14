@@ -450,7 +450,7 @@ function ics(b, extra) {
 		'CALSCALE:GREGORIAN',
 		'METHOD:PUBLISH',
 		'BEGIN:VEVENT',
-		'UID:' + (x.icalUid || (x.id || 'call') + '@carlosandmunoz.com'),
+		'UID:' + (x.icalUid || (x.id || 'call') + '@qalabreview.com'),
 		'DTSTAMP:' + stamp(x.now || Date.now()),
 		'DTSTART:' + stamp(b.start),
 		'DTEND:' + stamp(b.end),
@@ -684,7 +684,7 @@ function build(kind, b, extra) {
 			? ' <a href="' + legal + '" style="color:' + fusion.TEXT.link + ';">' + esc(t.privacy) + '</a>'
 			: '') +
 		'<br>' +
-		esc('Carlos A. Muñoz · carlosandmunoz.com');
+		esc('Carlos A. Muñoz · qalabreview.com');
 	const inner = para(lead) + card(lookId, rows) + meetBlock + calBlock + prepBlock + noteBlock;
 
 	const html =
@@ -745,7 +745,7 @@ function build(kind, b, extra) {
 		'',
 		'-- ',
 		t.why,
-		'Carlos A. Muñoz · carlosandmunoz.com',
+		'Carlos A. Muñoz · qalabreview.com',
 	]
 		.filter((line, i, all) => line !== '' || all[i - 1] !== '')
 		.join('\n');

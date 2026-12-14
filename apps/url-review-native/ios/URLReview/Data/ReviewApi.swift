@@ -8,7 +8,7 @@ enum ReviewApi {
     /// When true, Entry still navigates to Arena if preview fails (offline / Turnstile).
     static let useMock = true
 
-    private static let userAgent = "URLReview-iOS/0.1 (Wave 1.5; +https://carlosandmunoz.com/qa-review)"
+    private static let userAgent = "URLReview-iOS/0.1 (Wave 1.5; +https://qalabreview.com/qa-review)"
     private static let deviceId: String = randomHex(byteCount: 8)
 
     struct PreviewResponse: Sendable {

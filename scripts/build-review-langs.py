@@ -25,7 +25,7 @@ from review_langs_body import BODY, WRITTEN
 from review_langs_copy import AND, COMPARE_NOTE, COPY, DATE, FACTS, HEADER, LIVE, LIVE_EXAMPLES, MONTHS, GATE_LINKS, SAMPLE, SKIP
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-BASE = "https://carlosandmunoz.com/"
+BASE = "https://qalabreview.com/"
 # Spanish copy is Latin American (es-419, tú); Portuguese is Brazilian. A review analyzes pages; it never "reads" them.
 LOCALES = [("en", "en_US"), ("es", "es_CO"), ("pt", "pt_BR"), ("de", "de_DE"), ("fr", "fr_FR"), ("it", "it_IT")]
 
