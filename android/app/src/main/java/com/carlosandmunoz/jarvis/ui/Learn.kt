@@ -121,7 +121,7 @@ fun LearnScreen(s: UiState, vm: JarvisViewModel, modifier: Modifier = Modifier) 
     }
 }
 
-private val LEARN_GUIDE_LINKS = listOf("Review guide" to "https://carlosandmunoz.com/qa-review-guide.html")
+private val LEARN_GUIDE_LINKS = listOf("Review guide" to "https://qalabreview.com/qa-review-guide.html")
 
 /** When external.learn is loaded (#4242), append hub guides without replacing scout-learn (#4237). */
 @Composable

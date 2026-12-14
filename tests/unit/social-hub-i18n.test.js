@@ -4,7 +4,7 @@ const i18n = require('../../scripts/social-hub/i18n');
 
 test('hosts, numbers, URLs, hashtags and code become numbered placeholders, one template per sentence', () => {
 	const text =
-		'uber.com scored 66 of 100.\nThe gap: page titles. Full report: https://carlosandmunoz.com/qa-review.html?live=u-uber-com #QA\nCode: <img src="/a.jpg" alt="…">';
+		'uber.com scored 66 of 100.\nThe gap: page titles. Full report: https://qalabreview.com/qa-review.html?live=u-uber-com #QA\nCode: <img src="/a.jpg" alt="…">';
 	assert.deepEqual(i18n.templates(text), [
 		'⟦1⟧ scored ⟦2⟧ of ⟦3⟧.',
 		'The gap: page titles.',

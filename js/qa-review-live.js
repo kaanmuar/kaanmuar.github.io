@@ -1061,7 +1061,7 @@
   }
 
   function watermark(id) {
-    const line = "QA-lab · carlosandmunoz.com · live report · " + id + " · view only";
+    const line = "QA-lab · qalabreview.com · live report · " + id + " · view only";
     const svg = "<svg xmlns='http://www.w3.org/2000/svg' width='460' height='200'><text x='14' y='110' fill='rgba(126,246,251,0.075)' font-size='13' font-family='Inter, sans-serif' font-weight='600' transform='rotate(-20 230 100)'>" + line + "</text></svg>";
     vmark.style.backgroundImage = 'url("data:image/svg+xml;utf8,' + encodeURIComponent(svg) + '")';
   }

@@ -11,10 +11,10 @@ const NOW = Date.parse('2026-11-03T15:00:00Z');
 const DAY = 86400000;
 const MAIN = [
 	'https://carlosandmunoz.com/',
-	'https://carlosandmunoz.com/qa-review.html',
+	'https://qalabreview.com/qa-review.html',
 	'https://carlosandmunoz.com/qa-lab.html',
 ];
-const SOCIAL = ['https://carlosandmunoz.com/social/a.html', 'https://carlosandmunoz.com/qa-review.html'];
+const SOCIAL = ['https://carlosandmunoz.com/social/a.html', 'https://qalabreview.com/qa-review.html'];
 const xml = (urls) => '<urlset>' + urls.map((u) => `<url><loc>${u}</loc></url>`).join('') + '</urlset>';
 const reply = (body, status = 200) => ({ ok: status < 300, status, json: async () => body, text: async () => body });
 
@@ -49,8 +49,8 @@ function web(braveUrls, calls) {
 }
 
 test('index: the same page however it is written, and only our own host', () => {
-	assert.equal(index.pageKey('https://www.carlosandmunoz.com/qa-review.html'), '/qa-review');
-	assert.equal(index.pageKey('https://carlosandmunoz.com/qa-review/'), '/qa-review');
+	assert.equal(index.pageKey('https://qalabreview.com/qa-review.html'), '/qa-review');
+	assert.equal(index.pageKey('https://qalabreview.com/qa-review/'), '/qa-review');
 	assert.equal(index.pageKey('https://carlosandmunoz.com/'), '/');
 	assert.equal(index.pageKey('https://carlosandmunoz.com/index.html'), '/');
 	assert.equal(index.pageKey('https://notcarlosandmunoz.com/'), '');

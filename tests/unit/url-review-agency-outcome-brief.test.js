@@ -45,13 +45,13 @@ test('html escapes host and includes branding eyebrow', () => {
 });
 
 test('briefPagePath builds agency-outcome-brief share URL', () => {
-	const url = brief.briefPagePath('https://carlosandmunoz.com/agency-outcome-brief.html', 'abc123', 'tok.en');
+	const url = brief.briefPagePath('https://qalabreview.com/agency-outcome-brief.html', 'abc123', 'tok.en');
 	assert.match(url, /agency-outcome-brief\.html\?share=abc123/);
 });
 
 test('briefPagePath appends section/chip view query when filtered', () => {
 	const url = brief.briefPagePath(
-		'https://carlosandmunoz.com/agency-outcome-brief.html',
+		'https://qalabreview.com/agency-outcome-brief.html',
 		'abc123',
 		'tok.en',
 		{

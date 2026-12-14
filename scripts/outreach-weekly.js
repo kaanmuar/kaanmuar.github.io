@@ -38,7 +38,7 @@ const CFG = (() => {
 	}
 })();
 const AI_URL = process.env.PREFLIGHT_URL || CFG.url || 'https://preflight.carlosandmunoz.com';
-const BOOKING = 'https://carlosandmunoz.com/book.html';
+const BOOKING = 'https://qalabreview.com/book.html';
 const JOBS = ['prospects', 'leads', 'replies', 'companies', 'holidays'];
 let jobStats = null;
 const COMPANIES_PER_DAY = 30;

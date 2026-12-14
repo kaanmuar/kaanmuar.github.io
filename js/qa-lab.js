@@ -805,7 +805,7 @@
 			title: 'CV is indexable with canonical and JSON-LD',
 			where: 'meta robots, link[rel=canonical], #person-structured-data',
 			when: 'CV head is parsed.',
-			how: 'index present; canonical points at carlosandmunoz.com; JSON-LD names Carlos and 18 years/años.',
+			how: 'index present; canonical points at qalabreview.com; JSON-LD names Carlos and 18 years/años.',
 			async run({ cv }) {
 				const robots = cv.document.querySelector('meta[name="robots"]').content;
 				assert(/index/i.test(robots), 'CV not indexable');

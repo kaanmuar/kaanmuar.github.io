@@ -330,12 +330,12 @@ test('a realistic day stays whole: 30 chats, 200 workflow runs, 150 job runs and
 			proc.reviewRow('run-' + i, 'running', {
 				url: 'https://www.example-' + i + '.com/',
 				startedAt: new Date(t).toISOString(),
-				link: 'https://carlosandmunoz.com/qa-review.html?report=run-' + i,
+				link: 'https://qalabreview.com/qa-review.html?report=run-' + i,
 			}),
 			proc.reviewRow('run-' + i, 'done', {
 				url: 'https://www.example-' + i + '.com/',
 				step: '41 pages, 7 findings',
-				link: 'https://carlosandmunoz.com/qa-review.html?report=run-' + i,
+				link: 'https://qalabreview.com/qa-review.html?report=run-' + i,
 			}),
 			9 * MIN
 		);

@@ -94,7 +94,7 @@ function evidenceFor(skit, lang) {
 	};
 }
 
-// Our own run on carlosandmunoz.com, moved to the skit's host, with the skit's finding failing (#4286).
+// Our own run on qalabreview.com, moved to the skit's host, with the skit's finding failing (#4286).
 function reportFor(skit, lang) {
 	const key = skit.findingKey || 'seo-broken-links';
 	const area = skit.area || AREA_BY_KEY[key] || 'SEO';

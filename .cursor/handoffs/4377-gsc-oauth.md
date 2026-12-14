@@ -67,7 +67,7 @@ Use a **dedicated** OAuth web client (not `REVIEW_OAUTH_*` sign-in clients). Sam
 | Test users | All QA testers while app status is **Testing**; publish only after Google sensitive-scope verification |
 | Credentials → OAuth client | **Web application** |
 | Authorized JavaScript origins | `https://carlosandmunoz.com`, `http://127.0.0.1:8765` |
-| Authorized redirect URIs | `https://carlosandmunoz.com/qa-review.html`, `http://127.0.0.1:8765/qa-review.html` |
+| Authorized redirect URIs | `https://qalabreview.com/qa-review.html`, `http://127.0.0.1:8765/qa-review.html` |
 
 Consent UX copy should name **read-only Search Console** access for the signed-in review account; link to the public privacy policy. Google’s sensitive-scope review is required before non–test-user production traffic.
 
@@ -187,7 +187,7 @@ Implement on **`reviewUrl`** (`functions/index.js` → `reviewAccount` or new `r
 
 OAuth **redirect URI** (register in Google console; **decision for #4389**):
 
-- **`https://carlosandmunoz.com/qa-review.html`** and **`http://127.0.0.1:8765/qa-review.html`** — same query-param finish pattern as `url-review-oauth` (#4393 default `redirectUri`).
+- **`https://qalabreview.com/qa-review.html`** and **`http://127.0.0.1:8765/qa-review.html`** — same query-param finish pattern as `url-review-oauth` (#4393 default `redirectUri`).
 - Origins allowed by server: `REVIEW_GSC_OAUTH_REDIRECT_ORIGINS=https://carlosandmunoz.com,http://127.0.0.1:8765` (full `redirect_uri` must be under those origins).
 
 ---

@@ -886,7 +886,7 @@ async function homepage(f, host) {
 	const res = await f('https://' + host + '/', {
 		headers: {
 			accept: 'text/html',
-			'user-agent': 'Mozilla/5.0 (compatible; QA-lab URL Review; +https://carlosandmunoz.com/qa-review.html)',
+			'user-agent': 'Mozilla/5.0 (compatible; QA-lab URL Review; +https://qalabreview.com/qa-review.html)',
 		},
 		redirect: 'follow',
 		signal: AbortSignal.timeout(12000),

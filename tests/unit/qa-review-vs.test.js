@@ -119,8 +119,8 @@ test('qa-review-vs.html carries the static English comparison, JSON-LD, analytic
 	assert.ok(!sitemap.includes('qa-review-vs.html'));
 	assert.ok(!sitemap.includes('qa-review-social'), 'social hubs belong only in sitemap-social.xml (#2053)');
 	const live = fs.readFileSync(path.join(root, 'live.html'), 'utf8');
-	assert.ok(live.includes('<link rel="canonical" href="https://carlosandmunoz.com/qa-review.html">'));
-	assert.ok(live.includes('property="og:url" content="https://carlosandmunoz.com/qa-review.html"'));
+	assert.ok(live.includes('<link rel="canonical" href="https://qalabreview.com/qa-review.html">'));
+	assert.ok(live.includes('property="og:url" content="https://qalabreview.com/qa-review.html"'));
 	assert.ok(live.includes('name="twitter:site"'));
 	for (const kit of [
 		'media/brand-kit-2026-10/index.html',

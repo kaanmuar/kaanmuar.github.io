@@ -308,7 +308,7 @@ async function profilePosts(f, p) {
 		const res = await f(url, {
 			headers: {
 				accept: 'text/html,application/atom+xml',
-				'user-agent': 'Mozilla/5.0 (compatible; QA-lab URL Review; +https://carlosandmunoz.com/qa-review.html)',
+				'user-agent': 'Mozilla/5.0 (compatible; QA-lab URL Review; +https://qalabreview.com/qa-review.html)',
 			},
 			signal: AbortSignal.timeout(12000),
 		});

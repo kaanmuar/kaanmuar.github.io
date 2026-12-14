@@ -6,7 +6,7 @@ import summary from "../../dist/summary.json";
 import campaign from "../../dist/campaign.json";
 import approved from "../../dist/engagement.json";
 
-const SITE = "https://carlosandmunoz.com/qa-review.html?utm_source=reddit&utm_medium=social&utm_campaign=live-reports#live-reports";
+const SITE = "https://qalabreview.com/qa-review.html?utm_source=reddit&utm_medium=social&utm_campaign=live-reports#live-reports";
 const POSTED = "posted-batch";
 // One log line per batch post and per daily run, read back by reddit-live.yml through `devvit logs` into
 // assets/social/reddit.json (scripts/reddit-ledger.js, #2571). Reddit does not approve fetch to a personal domain,

@@ -213,7 +213,7 @@ test('parseAi keeps rows by id, strips links unless a tool was asked for, drops 
 			asksForTool: true,
 			worth: 2,
 			sentiment: 'weird',
-			reply: 'Our free review at carlosandmunoz.com covers it. ' + long,
+			reply: 'Our free review at qalabreview.com covers it. ' + long,
 		},
 		{ id: 'unknown', reply: 'ignored' },
 	]);
@@ -221,7 +221,7 @@ test('parseAi keeps rows by id, strips links unless a tool was asked for, drops 
 	assert.deepEqual(Object.keys(out).sort(), [a.key, b.key].sort());
 	assert.equal(out[a.key].reply, 'Check the canonical first, see and');
 	assert.equal(out[a.key].lang, 'en');
-	assert.ok(out[b.key].reply.includes('carlosandmunoz.com'));
+	assert.ok(out[b.key].reply.includes('qalabreview.com'));
 	assert.ok(out[b.key].reply.length <= 300);
 	assert.equal(out[b.key].worth, 1);
 	assert.equal(out[b.key].sentiment, 'neutral');

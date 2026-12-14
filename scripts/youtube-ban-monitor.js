@@ -36,7 +36,7 @@ const FOLLOW_UP_FOLLOW =
 	'@TeamYouTube Following now — happy to continue in DM with channel ID UCf-yFKiAHooXPsRsCXFKBjg, handle @qalaburlreview, and the false-positive context (educational software QA; links only to carlosandmunoz.com).';
 
 const FOLLOW_UP_INFO =
-	'@TeamYouTube Gladly. QA-lab URL Review is original educational Shorts on web QA (a11y, SEO, CSP/HSTS, broken links). Outbound links go only to our own reports on carlosandmunoz.com — never login pages, shorteners, or phishing. Bank/gov/edu domains appear only as public audit examples. Please escalate for a human review.';
+	'@TeamYouTube Gladly. QA-lab URL Review is original educational Shorts on web QA (a11y, SEO, CSP/HSTS, broken links). Outbound links go only to our own reports on qalabreview.com — never login pages, shorteners, or phishing. Bank/gov/edu domains appear only as public audit examples. Please escalate for a human review.';
 
 function args() {
 	const out = { dry: false, once: false };

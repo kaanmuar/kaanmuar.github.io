@@ -29,7 +29,7 @@ test('facets mark each link by UTF-8 bytes, skip file names, and add the scheme'
 	const links = q.facets(text);
 	assert.deepEqual(
 		links.map((f) => f.features[0].uri),
-		['https://carlosandmunoz.com/qa-review?live=a', 'https://carlosandmunoz.com/social/b/c.html?utm_source=bluesky']
+		['https://qalabreview.com/qa-review?live=a', 'https://carlosandmunoz.com/social/b/c.html?utm_source=bluesky']
 	);
 	const bytes = Buffer.from(text);
 	links.forEach((f) => {

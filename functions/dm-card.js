@@ -8,7 +8,7 @@
  *   sunrise   a warm coral-to-gold sky with the "2 days" in a white sun
  *
  * Each says "You just unlocked 2 days of URL review" in the DM's language, greets the person by first name or
- * @handle, names their site's host when we know it, and shows the pass: carlosandmunoz.com with its TRY- code and an
+ * @handle, names their site's host when we know it, and shows the pass: qalabreview.com with its TRY- code and an
  * "Activate your pass" pill. The full link (their language's review page) is in the DM's text, so the card never
  * prints a long, cut-off address. Alt text goes with it in the same language. satori lays it out and @resvg/resvg-js paints it, with the fonts report-card.js uses (assets/fonts).
  */
@@ -38,7 +38,7 @@ const COPY = {
 			(f.host ? ', ready for ' + f.host : '') +
 			'. Pass code ' +
 			f.code +
-			' at carlosandmunoz.com.',
+			' at qalabreview.com.',
 	},
 	es: {
 		head: '¡Acabas de desbloquear 2 días de URL review!',
@@ -56,7 +56,7 @@ const COPY = {
 			(f.host ? ', listos para ' + f.host : '') +
 			'. Código del pase: ' +
 			f.code +
-			' en carlosandmunoz.com.',
+			' en qalabreview.com.',
 	},
 	pt: {
 		head: 'Você acabou de liberar 2 dias de URL review!',
@@ -74,7 +74,7 @@ const COPY = {
 			(f.host ? ', prontos para ' + f.host : '') +
 			'. Código do passe: ' +
 			f.code +
-			' em carlosandmunoz.com.',
+			' em qalabreview.com.',
 	},
 	de: {
 		head: 'Sie haben 2 Tage URL Review freigeschaltet!',
@@ -92,7 +92,7 @@ const COPY = {
 			(f.host ? ', bereit für ' + f.host : '') +
 			'. Pass-Code ' +
 			f.code +
-			' auf carlosandmunoz.com.',
+			' auf qalabreview.com.',
 	},
 	fr: {
 		head: 'Vous venez de débloquer 2 jours de URL review !',
@@ -110,7 +110,7 @@ const COPY = {
 			(f.host ? ', prêts pour ' + f.host : '') +
 			'. Code du pass : ' +
 			f.code +
-			' sur carlosandmunoz.com.',
+			' sur qalabreview.com.',
 	},
 	it: {
 		head: 'Hai appena sbloccato 2 giorni di URL review!',
@@ -128,7 +128,7 @@ const COPY = {
 			(f.host ? ', pronti per ' + f.host : '') +
 			'. Codice del pass: ' +
 			f.code +
-			' su carlosandmunoz.com.',
+			' su qalabreview.com.',
 	},
 };
 
@@ -236,7 +236,7 @@ const brand = (color, sub) =>
 			'div',
 			{ display: 'flex', flexDirection: 'column', marginLeft: 16 },
 			h('div', caps(22, color), 'QA-lab URL Review'),
-			h('div', { fontSize: 18, fontWeight: 500, color: sub, marginTop: 3 }, 'carlosandmunoz.com')
+			h('div', { fontSize: 18, fontWeight: 500, color: sub, marginTop: 3 }, 'qalabreview.com')
 		)
 	);
 
@@ -249,7 +249,7 @@ const passRow = (f, t, o) => {
 		h(
 			'div',
 			{ fontSize: size, fontWeight: 700, color: o.ink, letterSpacing: '0.01em', whiteSpace: 'nowrap', flexShrink: 0 },
-			'carlosandmunoz.com'
+			'qalabreview.com'
 		),
 		f.code && !o.noCode
 			? h(

@@ -24,10 +24,10 @@ test('a caption that already links its hub post, or has no text, is left as it i
 	assert.equal(gate.withHubLink(linked, Object.assign({ network: 'x' }, at)), linked);
 	assert.equal(
 		gate.withHubLink(
-			'Also at carlosandmunoz.com/social/auto-2026-10-23/01-u-grupoexito-com-co.html',
+			'Also at qalabreview.com/social/auto-2026-10-23/01-u-grupoexito-com-co.html',
 			Object.assign({ network: 'x' }, at)
 		),
-		'Also at carlosandmunoz.com/social/auto-2026-10-23/01-u-grupoexito-com-co.html'
+		'Also at qalabreview.com/social/auto-2026-10-23/01-u-grupoexito-com-co.html'
 	);
 	const short = 'Picks: carlosandmunoz.com/social/auto-2026-10-23/01-u-grupoexito-com-co?utm_source=x';
 	assert.equal(gate.withHubLink(short, Object.assign({ network: 'x' }, at)), short);
@@ -57,7 +57,7 @@ test('past the limit a caption loses whole words from its end, never part of a l
 	assert.doesNotMatch(out, /qa-review\?live/);
 	assert.match(out, /…\n\n/);
 	const long = gate.withHubLink(
-		('word '.repeat(80) + 'https://carlosandmunoz.com/qa-review.html').trim(),
+		('word '.repeat(80) + 'https://qalabreview.com/qa-review.html').trim(),
 		Object.assign({ network: 'x' }, at)
 	);
 	assert.ok(xSize(long) <= 280);

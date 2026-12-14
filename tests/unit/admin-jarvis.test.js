@@ -2722,11 +2722,11 @@ test('share-to-review: the done push names the score and the failing checks, and
 			],
 		},
 	};
-	const m = review.doneMessage(report, 'https://carlosandmunoz.com/qa-review.html?report=abc');
+	const m = review.doneMessage(report, 'https://qalabreview.com/qa-review.html?report=abc');
 	assert.equal(m.title, 'Review done: shop.example.com scored 71 (C)');
 	assert.match(m.body, /^12 pages analyzed: 2 failing, 1 at risk, 30 passing/);
 	assert.deepEqual(m.lines, ['No HTTPS redirect', 'Slow LCP']);
-	assert.equal(m.url, 'https://carlosandmunoz.com/qa-review.html?report=abc');
+	assert.equal(m.url, 'https://qalabreview.com/qa-review.html?report=abc');
 	assert.equal(review.failedMessage('https://x.example.com/', 'Timed out').title, 'Review failed: x.example.com');
 });
 

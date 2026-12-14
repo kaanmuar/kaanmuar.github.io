@@ -616,7 +616,7 @@ test("the DM and its card speak the person's language, greet them by first name 
 			drawn.includes('TRY-AAAAA1') && drawn.includes(Card.COPY[lang].cta),
 			lang + ': the pass code and the pill'
 		);
-		assert.match(drawn, /"carlosandmunoz\.com"/, lang + ': our domain as its own line');
+		assert.match(drawn, /"qalabreview\.com"/, lang + ': our domain as its own line');
 		assert.ok(!drawn.includes('qa-review.html'), lang + ': no long link on the card');
 		assert.match(Card.alt(card), /TRY-AAAAA1/);
 	});

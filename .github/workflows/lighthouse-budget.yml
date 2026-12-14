@@ -86,7 +86,7 @@ jobs:
               echo 'urls<<EOF'
               echo 'https://carlosandmunoz.com/'
               echo 'https://carlosandmunoz.com/qa-lab.html'
-              echo 'https://carlosandmunoz.com/qa-review.html'
+              echo 'https://qalabreview.com/qa-review.html'
               echo 'EOF'
             } >> "$GITHUB_OUTPUT"
           fi

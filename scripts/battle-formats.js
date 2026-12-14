@@ -18,7 +18,7 @@ const vm = require("vm");
 
 const DEFAULT_RIVAL = "seo";
 const THREAD_BEATS = 4;
-const VS_PAGE = "https://carlosandmunoz.com/qa-review-vs.html";
+const VS_PAGE = "https://qalabreview.com/qa-review-vs.html";
 
 const FORMATS = Object.freeze({
   "vs-tool": {

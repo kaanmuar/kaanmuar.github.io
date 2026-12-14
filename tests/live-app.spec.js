@@ -81,7 +81,7 @@ test.describe('Live reports app page', () => {
 		);
 		await page.locator('[data-act="own"]').click();
 		expect(await page.evaluate(() => __tg.opened.pop())).toBe(
-			'https://carlosandmunoz.com/qa-review-es.html?utm_source=telegram&utm_medium=app&utm_campaign=live-reports#intake'
+			'https://qalabreview.com/qa-review-es.html?utm_source=telegram&utm_medium=app&utm_campaign=live-reports#intake'
 		);
 
 		await page.evaluate(() => tmajs.sdk.emitEvent('back_button_pressed'));

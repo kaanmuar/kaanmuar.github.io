@@ -85,7 +85,7 @@ fun SocialHub(s: UiState, vm: JarvisViewModel) {
         ActionButton("Soft preview", false, Modifier.semantics { testTag = "hub_soft_preview" }) {
             val host = softUrl.trim().removePrefix("https://").removePrefix("http://").trimStart('/')
             if (host.isBlank()) return@ActionButton
-            runCatching { uri.openUri("https://carlosandmunoz.com/qa-review.html?url=${Uri.encode(host)}&from=hub") }
+            runCatching { uri.openUri("https://qalabreview.com/qa-review.html?url=${Uri.encode(host)}&from=hub") }
         }
     }
 

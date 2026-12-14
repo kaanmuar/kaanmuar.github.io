@@ -3164,7 +3164,7 @@ test.describe('admin statistics (Jarvis)', () => {
 		const team = box.locator('[data-geo-confirm-row="teaminternational.com"]');
 		await expect(team.locator('a')).toHaveAttribute(
 			'href',
-			'https://carlosandmunoz.com/qa-review.html?report=u-teaminternational-com'
+			'https://qalabreview.com/qa-review.html?report=u-teaminternational-com'
 		);
 		await expect(team).toContainText('United States');
 		await expect(team).toContainText('62% sure');

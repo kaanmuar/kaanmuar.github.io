@@ -6830,7 +6830,7 @@ const reviewGscOauth = require('./url-review-gsc-oauth');
 // Product home (#5148). Providers must also keep the legacy carlosandmunoz URI registered during cutover.
 const REVIEW_OAUTH_PAGE = 'https://qalabreview.com/qa-review.html';
 const REVIEW_OAUTH_LEGACY_PAGE = 'https://carlosandmunoz.com/qa-review.html';
-const REVIEW_AGENCY_BRIEF_PAGE = 'https://carlosandmunoz.com/agency-outcome-brief.html';
+const REVIEW_AGENCY_BRIEF_PAGE = 'https://qalabreview.com/agency-outcome-brief.html';
 
 function oauthRedirectPage(req) {
 	const origin = reviewOrigin(req);

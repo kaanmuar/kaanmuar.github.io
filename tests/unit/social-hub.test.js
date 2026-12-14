@@ -15,7 +15,7 @@ const post = (over) =>
 			clipLang: 'es',
 			cat: '',
 			title: 'uber.com: 66. The gap: page titles.',
-			text: 'Give every page a title.\n\nGuide: https://carlosandmunoz.com/qa-review-guide.html?utm_source=x&utm_medium=social',
+			text: 'Give every page a title.\n\nGuide: https://qalabreview.com/qa-review-guide.html?utm_source=x&utm_medium=social',
 			image: 'media/social-posts/auto-2026-10-22/feed/01-u-uber-com.jpg',
 			thumb: 'assets/social/thumbs/x.webp',
 			alt: 'Card <uber>',

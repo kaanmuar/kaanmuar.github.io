@@ -14,7 +14,7 @@ const COLLECTION = 'url_review_dmarc_consent';
 const CONSENT_MS = 365 * 24 * 60 * 60 * 1000;
 // Bump when the notice text changes in substance; every earlier yes then stops counting.
 const NOTICE_VERSION = '2026-11-20';
-// ImprovMX alias on carlosandmunoz.com (mailbox/DNS deploy is a later #3777 step; the UI only shows this address).
+// ImprovMX alias on qalabreview.com (mailbox/DNS deploy is a later #3777 step; the UI only shows this address).
 const RUA_MAILBOX = 'dmarc@carlosandmunoz.com';
 
 // The privacy notice shown beside the opt-in. English is the source; ES, PT, DE, FR and IT show it in English until native review (#3952).
