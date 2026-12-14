@@ -1,5 +1,5 @@
 {
- "since": "2026-12-14T01:10:55.666Z",
+ "since": "2026-12-14T18:24:50.264Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
@@ -844,14 +844,19 @@
   "mdconstructora.com": "2026-12-14",
   "mecatecnia.com": "2026-12-14",
   "medicaldent.in": "2026-12-14",
-  "mediclinic.co.za": "2026-12-14"
+  "mediclinic.co.za": "2026-12-14",
+  "etherstep.com": "2026-12-14"
  },
  "recent": [
+  "media-wide",
   "a11y-alt",
   "ax-aria-required-children",
   "seo-schema-props",
-  "seo-broken-links",
-  "an-consent"
+  "seo-broken-links"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2026-12-14",
+  "count": 1,
+  "at": "2026-12-14T20:22:25.092Z"
+ }
 }
