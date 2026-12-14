@@ -34,50 +34,30 @@ test.describe('Security and SEO', () => {
 		expect(robots).toMatch(/noindex/i);
 	});
 
-	test('CV is indexable and has canonical plus JSON-LD', async ({ page }) => {
+	test('CAM hub is indexable and points product links at qalabreview', async ({ page }) => {
 		await openCV(page);
 		const robots = await page.locator('meta[name="robots"]').getAttribute('content');
 		expect(robots).toMatch(/index/i);
-		await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /carlosandmunoz\.com/);
-		const siteLd = await page.locator('#site-structured-data').textContent();
-		expect(siteLd).toContain('featureList');
-		expect(siteLd).toContain('QA regression lab');
-		expect(siteLd).toContain('SDLC studio');
-		const jsonLd = await page.locator('#person-structured-data').textContent();
-		expect(jsonLd).toContain('Carlos');
-		expect(jsonLd).toMatch(/18 (years|años)/i);
-		expect(jsonLd).toContain('https://www.teaminternational.com');
-		expect(jsonLd).toContain('https://zaga.co');
-		expect(jsonLd).toContain('https://publicisproduction.com');
-		const competenciesLd = await page.locator('#competencies-structured-data').textContent();
-		expect(competenciesLd).toContain('IT Project Management');
-		expect(competenciesLd).toContain('DefinedTerm');
-		expect(competenciesLd).toContain('topic=pm');
+		await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /carlosandmunoz\.com\/?$/);
+		await expect(page.locator('h1')).toContainText('Carlos A. Muñoz');
+		await expect(page.locator('a[href="https://qalabreview.com/qa-review.html"]')).toBeVisible();
+		await expect(page.locator('a[href="https://qalabreview.com/call"]')).toBeVisible();
 	});
 
-	test('external profile links use noopener noreferrer', async ({ page }) => {
-		await openCV(page);
-		const linkedin = page.locator('#contact-linkedin a');
-		await expect(linkedin).toHaveAttribute('rel', /noopener/);
-		await expect(linkedin).toHaveAttribute('target', '_blank');
-	});
-
-	test('lang query does not execute script payloads', async ({ page }) => {
+	test('lang query does not execute script payloads on the hub', async ({ page }) => {
 		const hits = [];
 		page.on('dialog', (dialog) => {
 			hits.push(dialog.message());
 			dialog.dismiss();
 		});
 		await page.goto('/index.html?lang=%3Cscript%3Ealert(1)%3C/script%3E');
-		await expect(page.locator('.main-container')).toBeVisible();
+		await expect(page.locator('#main')).toBeVisible();
 		expect(hits).toEqual([]);
 	});
 
-	test('the login control is the only public link to admin', async ({ page }) => {
+	test('the hub does not expose admin login controls', async ({ page }) => {
 		await openCV(page);
-		await expect(page.locator('a[href*="admin.html"]')).toHaveCount(2);
-		await expect(page.locator('#admin-login-btn')).toHaveAttribute('href', 'admin.html');
-		await expect(page.locator('#admin-login-btn-mobile')).toHaveAttribute('href', 'admin.html');
+		await expect(page.locator('a[href*="admin.html"]')).toHaveCount(0);
 	});
 
 	test('simulator login control is the only link to admin', async ({ page }) => {
