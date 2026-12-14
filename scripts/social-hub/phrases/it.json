@@ -322,6 +322,10 @@
   "text": "Aggiungi una visualizzazione width=device-width, partial-scale=⟦1⟧ a ogni pagina, in modo che i telefoni non la riducano.",
   "machine": true
  },
+ "Add a width=device-width, initial-scale=⟦1⟧ viewport to every page, so phones…": {
+  "text": "Aggiungi una visualizzazione width=device-width, partial-scale=⟦1⟧ a ogni pagina, in modo che i telefoni...",
+  "machine": true
+ },
  "Add a width=device-width, initial-scale=⟦1⟧ viewport to every page, so…": {
   "text": "Aggiungi una viewport width=device-width, partial-scale=⟦1⟧ a ogni pagina, quindi...",
   "machine": true

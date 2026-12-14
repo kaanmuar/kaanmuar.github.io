@@ -330,6 +330,10 @@
   "text": "Adicione uma janela de visualização width=device-width, initial-scale=⟦1⟧ a cada página, para que os telefones não a reduzam.",
   "machine": true
  },
+ "Add a width=device-width, initial-scale=⟦1⟧ viewport to every page, so phones…": {
+  "text": "Adicione uma largura = largura do dispositivo, escala inicial = ⟦1⟧ janela de visualização a cada página, para que os telefones…",
+  "machine": true
+ },
  "Add a width=device-width, initial-scale=⟦1⟧ viewport to every page, so…": {
   "text": "Adicione uma largura = largura do dispositivo, escala inicial = ⟦1⟧ janela de visualização a cada página, então…",
   "machine": true

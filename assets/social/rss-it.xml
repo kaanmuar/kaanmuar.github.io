@@ -329,64 +329,64 @@ Analizza il tuo sito: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/04-u-londoncityplumbers-co-uk.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
-      <title>marketplacia.com: 62. La lacuna: le label dei form.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-14/02-u-marketplacia-com-it.html</link>
-      <guid isPermaLink="false">auto-2026-12-14/02-u-marketplacia-com-it</guid>
+      <title>mazipro.be: 72. Il divario: chi gestisce il sito.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-14/02-u-mazipro-be-it.html</link>
+      <guid isPermaLink="false">auto-2026-12-14/02-u-mazipro-be-it</guid>
       <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
       <category>Revisione di sito</category>
       <category>Requested</category>
-      <description>Ogni link interno aperto ha risposto, e i crawler di ricerca e delle risposte AI possono leggere la pagina iniziale. Ma 115 controlli dei form non hanno label.
+      <description>Ogni link interno aperto ha risposto, e i crawler di ricerca e delle risposte AI possono leggere la pagina iniziale. Ma nessuna organizzazione o entità personale descrive chi c'è dietro il sito.
+
+La lezione per ogni team: Aggiungi un unico blocco Organization con name, url, logo e link sameAs. Le risposte AI lo usano per nominarti.
+
+Un'analisi automatizzata delle pagine pubbliche il 14 dicembre 2026, richiesta tramite QA-lab URL Review. Un punto di partenza, non un verdetto.
+Il report completo: https://carlosandmunoz.com/qa-review.html?live=u-mazipro-be
+
+Analizza il tuo sito: https://carlosandmunoz.com/qa-review.html
+
+#GEO #Automation #AI #QA #StructuredData #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/02-u-mazipro-be.jpg" length="243962" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/02-u-mazipro-be.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>mcarchitects.it: 47. La lacuna: link rotti.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-14/03-u-mcarchitects-it-it.html</link>
+      <guid isPermaLink="false">auto-2026-12-14/03-u-mcarchitects-it-it</guid>
+      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Revisione di sito</category>
+      <category>Requested</category>
+      <description>Ogni pagina ha un titolo, e i crawler di ricerca e delle risposte AI possono leggere la pagina iniziale. Ma 2 link interni portano a un errore.
+
+La lezione per ogni team: Controlla i tuoi link dopo ogni release e correggi o reindirizza quelli che rispondono 404.
+
+Un'analisi automatizzata delle pagine pubbliche il 14 dicembre 2026, richiesta tramite QA-lab URL Review. Un punto di partenza, non un verdetto.
+Il report completo: https://carlosandmunoz.com/qa-review.html?live=u-mcarchitects-it
+
+Analizza il tuo sito: https://carlosandmunoz.com/qa-review.html
+
+#SEO #Automation #AI #QA #BrokenLinks #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/03-u-mcarchitects-it.jpg" length="229366" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/03-u-mcarchitects-it.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>mcbbonaire.com: 48. La lacuna: le label dei form.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-14/04-u-mcbbonaire-com-it.html</link>
+      <guid isPermaLink="false">auto-2026-12-14/04-u-mcbbonaire-com-it</guid>
+      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Revisione di sito</category>
+      <category>Requested</category>
+      <description>Ogni link interno aperto ha risposto, e i crawler di ricerca e delle risposte AI possono leggere la pagina iniziale. Ma 67 controlli dei form non hanno label.
 
 Applica questo: Dai a ogni input una label visibile, collegata con for e id. Gli screen reader la annunciano e l’area di tocco cresce.
 
-Un'analisi automatizzata delle pagine pubbliche il 14 dicembre 2026, richiesta tramite QA-lab URL Review. Uno snapshot di partenza, non un verdetto.
-Apri il report completo: https://carlosandmunoz.com/qa-review.html?live=u-marketplacia-com
+Un'analisi automatizzata delle pagine pubbliche il 14 dicembre 2026, richiesta tramite QA-lab URL Review. Uno sguardo iniziale, non un giudizio.
+Consulta il report completo: https://carlosandmunoz.com/qa-review.html?live=u-mcbbonaire-com
 
 Analizza il tuo sito: https://carlosandmunoz.com/qa-review.html
 
-#Accessibility #Outage #DevOps #QA #Forms #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/02-u-marketplacia-com.jpg" length="241846" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/02-u-marketplacia-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>marocom.ch: 49. La lacuna: link rotti.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-14/03-u-marocom-ch-it.html</link>
-      <guid isPermaLink="false">auto-2026-12-14/03-u-marocom-ch-it</guid>
-      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Revisione di sito</category>
-      <category>Requested</category>
-      <description>Ogni collegamento esterno che è stato controllato ha risposto e la risposta dell'IA e i crawler di ricerca possono leggere la pagina iniziale. Ma 1 link interno porta a un errore.
-
-Cosa cambiare: Controlla i tuoi link dopo ogni release e correggi o reindirizza quelli che rispondono 404.
-
-Un'analisi automatizzata delle pagine pubbliche il 14 dicembre 2026, richiesta tramite QA-lab URL Review. Un punto di partenza, non un verdetto.
-Il report completo: https://carlosandmunoz.com/qa-review.html?live=u-marocom-ch
-
-Analizza il tuo sito: https://carlosandmunoz.com/qa-review.html
-
-#SEO #Outage #DevOps #QA #BrokenLinks #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/03-u-marocom-ch.jpg" length="231560" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/03-u-marocom-ch.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>martindepannage.be: 60. Il divario: la velocità.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-14/04-u-martindepannage-be-it.html</link>
-      <guid isPermaLink="false">auto-2026-12-14/04-u-martindepannage-be-it</guid>
-      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Revisione di sito</category>
-      <category>Requested</category>
-      <description>Ogni link interno aperto ha risposto, e i crawler di ricerca e delle risposte AI possono leggere la pagina iniziale. Ma Lighthouse ottiene un punteggio in termini di prestazioni 46/100 su dispositivi mobili.
-
-Cosa cambiare: Apri PageSpeed ​​Insights per questo URL e sfrutta le sue opportunità, partendo prima dal risparmio maggiore.
-
-Un'analisi automatizzata delle pagine pubbliche il 14 dicembre 2026, richiesta tramite QA-lab URL Review. Un punto di partenza, non un verdetto.
-Consulta il report completo: https://carlosandmunoz.com/qa-review.html?live=u-martindepannage-be
-
-Analizza il tuo sito: https://carlosandmunoz.com/qa-review.html
-
-#WebPerformance #Programming #QA #WebDev #TechCommunity #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/04-u-martindepannage-be.jpg" length="242696" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/04-u-martindepannage-be.jpg" medium="image" type="image/jpeg"/>
+#Accessibility #SRE #DevOps #QA #Forms #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/04-u-mcbbonaire-com.jpg" length="238162" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/04-u-mcbbonaire-com.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
       <title>PAHO non ha JSON-LD Organization.</title>

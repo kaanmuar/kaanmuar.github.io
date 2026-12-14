@@ -853,9 +853,5 @@
   "seo-broken-links",
   "an-consent"
  ],
- "socialPending": {
-  "batch": "auto-2026-12-14",
-  "count": 12,
-  "at": "2026-12-14T02:39:28.298Z"
- }
+ "socialPending": null
 }

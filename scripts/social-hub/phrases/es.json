@@ -464,6 +464,10 @@
   "text": "Agregue una ventana gráfica ancho=ancho del dispositivo, escala inicial=⟦1⟧ a cada página, para que los teléfonos no la reduzcan.",
   "machine": true
  },
+ "Add a width=device-width, initial-scale=⟦1⟧ viewport to every page, so phones…": {
+  "text": "Agregue una ventana gráfica ancho=ancho del dispositivo, escala inicial=⟦1⟧ a cada página, para que los teléfonos...",
+  "machine": true
+ },
  "Add a width=device-width, initial-scale=⟦1⟧ viewport to every page, so…": {
   "text": "Agregue una ventana gráfica ancho=ancho del dispositivo, escala inicial=⟦1⟧ a cada página, así que...",
   "machine": true

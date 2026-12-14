@@ -322,6 +322,10 @@
   "text": "Ajoutez une fenêtre d'affichage width=device-width, initial-scale=⟦1⟧ à chaque page, afin que les téléphones ne la réduisent pas.",
   "machine": true
  },
+ "Add a width=device-width, initial-scale=⟦1⟧ viewport to every page, so phones…": {
+  "text": "Ajoutez une fenêtre d'affichage width=device-width, initial-scale=⟦1⟧ à chaque page, donc les téléphones…",
+  "machine": true
+ },
  "Add a width=device-width, initial-scale=⟦1⟧ viewport to every page, so…": {
   "text": "Ajoutez une fenêtre d'affichage width=device-width, initial-scale=⟦1⟧ à chaque page, donc…",
   "machine": true

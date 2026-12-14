@@ -349,64 +349,64 @@ Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/04-u-londoncityplumbers-co-uk.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
-      <title>marketplacia.com: 62. A lacuna: rótulos de formulário.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-14/02-u-marketplacia-com-pt.html</link>
-      <guid isPermaLink="false">auto-2026-12-14/02-u-marketplacia-com-pt</guid>
+      <title>mazipro.be: 72. A lacuna: quem administra o site.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-14/02-u-mazipro-be-pt.html</link>
+      <guid isPermaLink="false">auto-2026-12-14/02-u-mazipro-be-pt</guid>
       <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
       <category>Análise de site</category>
       <category>Requested</category>
-      <description>Todo link interno aberto respondeu, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas 115 controles de formulário não têm rótulo.
+      <description>Todo link interno aberto respondeu, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas nenhuma entidade Organização ou Pessoa descreve quem está por trás do site.
+
+A lição para toda equipe: Adicione um único bloco Organization com name, url, logo e links sameAs. As respostas de IA o usam para nomear você.
+
+Uma análise automatizada de páginas públicas em 14 dez 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Um ponto de partida, não um veredito.
+O relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-mazipro-be
+
+Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
+
+#GEO #Automation #AI #QA #StructuredData #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/02-u-mazipro-be.jpg" length="243962" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/02-u-mazipro-be.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>mcarchitects.it: 47. A lacuna: links quebrados.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-14/03-u-mcarchitects-it-pt.html</link>
+      <guid isPermaLink="false">auto-2026-12-14/03-u-mcarchitects-it-pt</guid>
+      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Análise de site</category>
+      <category>Requested</category>
+      <description>Toda página tem título, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas 2 links internos levam a um erro.
+
+A lição para toda equipe: Verifique seus links após cada release e corrija ou redirecione todo aquele que responder 404.
+
+Uma análise automatizada de páginas públicas em 14 dez 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Um ponto de partida, não um veredito.
+O relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-mcarchitects-it
+
+Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
+
+#SEO #Automation #AI #QA #BrokenLinks #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/03-u-mcarchitects-it.jpg" length="229366" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/03-u-mcarchitects-it.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>mcbbonaire.com: 48. A lacuna: rótulos de formulário.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-14/04-u-mcbbonaire-com-pt.html</link>
+      <guid isPermaLink="false">auto-2026-12-14/04-u-mcbbonaire-com-pt</guid>
+      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Análise de site</category>
+      <category>Requested</category>
+      <description>Todo link interno aberto respondeu, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas 67 controles de formulário não têm rótulo.
 
 Aplique isto: Dê a cada campo um rótulo visível ligado a ele com for e id. Leitores de tela o anunciam, e a área de toque cresce.
 
-Uma análise automatizada de páginas públicas em 14 dez 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Um retrato inicial, não um veredito.
-Abra o relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-marketplacia-com
+Uma análise automatizada de páginas públicas em 14 dez 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Um primeiro olhar, não um julgamento.
+Consulte o relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-mcbbonaire-com
 
 Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
 
-#Accessibility #Outage #DevOps #QA #Forms #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/02-u-marketplacia-com.jpg" length="241846" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/02-u-marketplacia-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>marocom.ch: 49. A lacuna: links quebrados.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-14/03-u-marocom-ch-pt.html</link>
-      <guid isPermaLink="false">auto-2026-12-14/03-u-marocom-ch-pt</guid>
-      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Análise de site</category>
-      <category>Requested</category>
-      <description>Cada link externo verificado foi respondido e os rastreadores de resposta e pesquisa da IA ​​​​podem ler a página inicial. Mas 1 link interno leva a um erro.
-
-O que mudar: Verifique seus links após cada release e corrija ou redirecione todo aquele que responder 404.
-
-Uma análise automatizada de páginas públicas em 14 dez 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Um ponto de partida, não um veredito.
-O relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-marocom-ch
-
-Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
-
-#SEO #Outage #DevOps #QA #BrokenLinks #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/03-u-marocom-ch.jpg" length="231560" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/03-u-marocom-ch.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>martindepannage.be: 60. A lacuna: velocidade.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-14/04-u-martindepannage-be-pt.html</link>
-      <guid isPermaLink="false">auto-2026-12-14/04-u-martindepannage-be-pt</guid>
-      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Análise de site</category>
-      <category>Requested</category>
-      <description>Todo link interno aberto respondeu, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas o farol pontua o desempenho 46/100 no celular.
-
-O que mudar: Abra o PageSpeed ​​​​Insights para este URL e aproveite suas oportunidades, primeiro as maiores economias.
-
-Uma análise automatizada de páginas públicas em 14 dez 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Um ponto de partida, não um veredito.
-Consulte o relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-martindepannage-be
-
-Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
-
-#WebPerformance #Programming #QA #WebDev #TechCommunity #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/04-u-martindepannage-be.jpg" length="242696" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/04-u-martindepannage-be.jpg" medium="image" type="image/jpeg"/>
+#Accessibility #SRE #DevOps #QA #Forms #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/04-u-mcbbonaire-com.jpg" length="238162" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/04-u-mcbbonaire-com.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
       <title>Os agentes de IA no IDE são enviados às cegas sem uma verificação de URL.</title>

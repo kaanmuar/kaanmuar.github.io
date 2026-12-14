@@ -349,64 +349,64 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/04-u-londoncityplumbers-co-uk.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
-      <title>marketplacia.com: 62. The gap: form labels.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-14/02-u-marketplacia-com.html</link>
-      <guid isPermaLink="false">auto-2026-12-14/02-u-marketplacia-com</guid>
+      <title>mazipro.be: 72. The gap: who runs the site.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-14/02-u-mazipro-be.html</link>
+      <guid isPermaLink="false">auto-2026-12-14/02-u-mazipro-be</guid>
       <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
       <category>Site review</category>
       <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 115 form controls have no label.
+      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But no Organization or Person entity describes who is behind the site.
+
+The lesson for every team: Add one Organization block with name, url, logo, and sameAs links. AI answers use it to name you.
+
+One automated analysis of public pages on 14 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.
+The full report: https://carlosandmunoz.com/qa-review.html?live=u-mazipro-be
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#GEO #Automation #AI #QA #StructuredData #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/02-u-mazipro-be.jpg" length="243962" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/02-u-mazipro-be.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>mcarchitects.it: 47. The gap: broken links.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-14/03-u-mcarchitects-it.html</link>
+      <guid isPermaLink="false">auto-2026-12-14/03-u-mcarchitects-it</guid>
+      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every page has a title, and AI answer and search crawlers may read the start page. But 2 internal links lead to an error.
+
+The lesson for every team: Check your own links after each release, and fix or redirect every one that answers 404.
+
+One automated analysis of public pages on 14 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.
+The full report: https://carlosandmunoz.com/qa-review.html?live=u-mcarchitects-it
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#SEO #Automation #AI #QA #BrokenLinks #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/03-u-mcarchitects-it.jpg" length="229366" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/03-u-mcarchitects-it.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>mcbbonaire.com: 48. The gap: form labels.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-14/04-u-mcbbonaire-com.html</link>
+      <guid isPermaLink="false">auto-2026-12-14/04-u-mcbbonaire-com</guid>
+      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 67 form controls have no label.
 
 Apply this: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.
 
-One automated analysis of public pages on 14 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
-Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-marketplacia-com
+One automated analysis of public pages on 14 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
+Read the complete report: https://carlosandmunoz.com/qa-review.html?live=u-mcbbonaire-com
 
 Review your own site: https://carlosandmunoz.com/qa-review.html
 
-#Accessibility #Outage #DevOps #QA #Forms #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/02-u-marketplacia-com.jpg" length="241846" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/02-u-marketplacia-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>marocom.ch: 49. The gap: broken links.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-14/03-u-marocom-ch.html</link>
-      <guid isPermaLink="false">auto-2026-12-14/03-u-marocom-ch</guid>
-      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every external link that was checked answered, and AI answer and search crawlers may read the start page. But 1 internal link leads to an error.
-
-What to change: Check your own links after each release, and fix or redirect every one that answers 404.
-
-One automated analysis of public pages on 14 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.
-The full report: https://carlosandmunoz.com/qa-review.html?live=u-marocom-ch
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#SEO #Outage #DevOps #QA #BrokenLinks #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/03-u-marocom-ch.jpg" length="231560" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/03-u-marocom-ch.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>martindepannage.be: 60. The gap: speed.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-14/04-u-martindepannage-be.html</link>
-      <guid isPermaLink="false">auto-2026-12-14/04-u-martindepannage-be</guid>
-      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But lighthouse scores performance 46/100 on mobile.
-
-What to change: Open PageSpeed Insights for this URL and work through its opportunities, largest savings first.
-
-One automated analysis of public pages on 14 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.
-Read the complete report: https://carlosandmunoz.com/qa-review.html?live=u-martindepannage-be
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#WebPerformance #Programming #QA #WebDev #TechCommunity #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/04-u-martindepannage-be.jpg" length="242696" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/04-u-martindepannage-be.jpg" medium="image" type="image/jpeg"/>
+#Accessibility #SRE #DevOps #QA #Forms #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/04-u-mcbbonaire-com.jpg" length="238162" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/04-u-mcbbonaire-com.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
       <title>AI answers skip you. See why on the live URL.</title>

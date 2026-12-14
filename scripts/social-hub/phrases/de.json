@@ -330,6 +330,10 @@
   "text": "Fügen Sie jeder Seite einen Viewport „width=device-width, initial-scale=⟦1⟧“ hinzu, damit Telefone ihn nicht verkleinern.",
   "machine": true
  },
+ "Add a width=device-width, initial-scale=⟦1⟧ viewport to every page, so phones…": {
+  "text": "Fügen Sie jeder Seite ein Ansichtsfenster „width=device-width, initial-scale=⟦1⟧“ hinzu, damit Telefone…",
+  "machine": true
+ },
  "Add a width=device-width, initial-scale=⟦1⟧ viewport to every page, so…": {
   "text": "Fügen Sie jeder Seite ein „width=device-width, initial-scale=⟦1⟧“-Ansichtsfenster hinzu, also…",
   "machine": true
