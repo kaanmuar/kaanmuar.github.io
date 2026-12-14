@@ -3,7 +3,7 @@
  "fetchedAt": "2026-10-19T15:29:16.806Z",
  "finalUrl": "https://carlosandmunoz.com/",
  "host": "carlosandmunoz.com",
- "agent": "CarlosMunozReview/1.0 (+https://carlosandmunoz.com/qa-review.html)",
+ "agent": "CarlosMunozReview/1.0 (+https://qalabreview.com/qa-review.html)",
  "limits": {
   "maxPages": 20,
   "maxDepth": 2,
@@ -91,7 +91,7 @@
    "error": ""
   },
   {
-   "url": "https://carlosandmunoz.com/qa-review.html",
+   "url": "https://qalabreview.com/qa-review.html",
    "path": "/qa-review.html",
    "status": 200,
    "ms": 287,

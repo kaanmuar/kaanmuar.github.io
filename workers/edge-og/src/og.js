@@ -2,6 +2,7 @@
    Private ?report=<id> links intentionally stay untouched so non-public reports never leak site names or scores. */
 
 export const SITE = "https://carlosandmunoz.com";
+export const PRODUCT = "https://qalabreview.com";
 const LANGS = ["en", "es", "pt", "de", "fr", "it"];
 
 const COPY = {
@@ -93,7 +94,7 @@ export function metaForLive(url, indexData, feedData) {
   return {
     title: fill(copy.title, vars),
     description: fill(copy.desc, vars),
-    url: SITE + page + "?live=" + encodeURIComponent(report.id),
+    url: PRODUCT + page + "?live=" + encodeURIComponent(report.id),
     image,
     imageAlt: fill(copy.alt, vars)
   };

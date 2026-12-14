@@ -31,7 +31,7 @@ const secretScan = require('./url-review-secrets');
 const staging = require('./url-review-staging');
 const stagingAccess = require('./url-review-staging-auth');
 
-const AGENT_TAG = 'CarlosMunozReview/1.0 (+https://carlosandmunoz.com/qa-review.html)';
+const AGENT_TAG = 'CarlosMunozReview/1.0 (+https://qalabreview.com/qa-review.html)';
 const NAV_MS = 20000;
 // browseForReview in index.js waits longer than this, and reviewBrowser's 120 s timeout is longer still.
 const BUDGET_MAX_MS = 110000;

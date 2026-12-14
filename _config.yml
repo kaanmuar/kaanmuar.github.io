@@ -1,3 +1,5 @@
 # GitHub Pages skips dot folders unless they are listed here.
+# Jekyll also excludes vendor/ by default; Three.js for the review hero lives there (#5157).
 include:
   - .well-known
+  - vendor

@@ -2390,7 +2390,7 @@
 					add(
 						sending ? 'alert' : 'warn',
 						'outreach',
-						`qalabreview.com short links are not live (robots.txt answered ${links.workerStatus || 'nothing'}); emails${sending ? '' : ' about to go out'} link to them. Deploy the Worker in qalabreview/.`,
+						`qalabreview.com is not fully live (robots.txt answered ${links.workerStatus || 'nothing'}, qa-review.html answered ${links.productStatus != null ? links.productStatus : 'nothing'}); emails${sending ? '' : ' about to go out'} link to it. Deploy the Worker in qalabreview/ or fix the product proxy.`,
 						'outreach:links-down'
 					);
 				if (links.paid > 0)

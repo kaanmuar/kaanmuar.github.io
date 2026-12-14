@@ -81,7 +81,7 @@ test.describe('Live reports app page', () => {
 		);
 		await page.locator('[data-act="own"]').click();
 		expect(await page.evaluate(() => __tg.opened.pop())).toBe(
-			'https://carlosandmunoz.com/qa-review-es.html?utm_source=telegram&utm_medium=app&utm_campaign=live-reports#intake'
+			'https://qalabreview.com/qa-review-es.html?utm_source=telegram&utm_medium=app&utm_campaign=live-reports#intake'
 		);
 
 		await page.evaluate(() => tmajs.sdk.emitEvent('back_button_pressed'));
@@ -107,7 +107,7 @@ test.describe('Live reports app page', () => {
 		await expect(page.locator('#lv-name')).toHaveText('GOV.UK');
 		await page.locator('[data-act="net"][data-net="linkedin"]').click();
 		expect(await page.evaluate(() => window.__opened.pop())).toMatch(
-			/^https:\/\/www\.linkedin\.com\/sharing\/share-offsite\/\?url=https%3A%2F%2Fcarlosandmunoz\.com%2Fqa-review\.html%3Flive%3Dgovuk/
+			/^https:\/\/www\.linkedin\.com\/sharing\/share-offsite\/\?url=https%3A%2F%2Fqalabreview\.com%2Fqa-review\.html%3Flive%3Dgovuk/
 		);
 		await expect(page).toHaveURL(/live\.html/);
 	});

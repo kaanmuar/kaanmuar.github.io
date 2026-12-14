@@ -323,7 +323,7 @@ test('jarvis index: Brave Search uses resilientFetch and the brave breaker', asy
 		'<urlset>' + urls.map((u) => `<url><loc>${u}</loc></url>`).join('') + '</urlset>';
 	const pages = [
 		'https://carlosandmunoz.com/',
-		'https://carlosandmunoz.com/qa-review.html',
+		'https://qalabreview.com/qa-review.html',
 		'https://carlosandmunoz.com/qa-lab.html',
 		'https://carlosandmunoz.com/social/a.html',
 	];

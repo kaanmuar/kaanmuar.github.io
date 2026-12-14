@@ -180,7 +180,14 @@ test("the landing answers in the path's language, else redirects by the browser'
 	assert.match(home.body, /<html lang="es">/);
 	assert.match(home.body, /<link rel="canonical" href="https:\/\/qalabreview\.com\/es">/);
 	assert.match(home.body, /hreflang="x-default" href="https:\/\/qalabreview\.com\/"/);
-	assert.equal((await route(at('/'), { acceptLanguage: 'de-DE,de;q=0.9' })).location, 'https://qalabreview.com/de');
+	assert.equal(
+		(await route(at('/'), { acceptLanguage: 'de-DE,de;q=0.9' })).location,
+		'https://qalabreview.com/qa-review-de.html?utm_source=qalabreview&utm_campaign=home&utm_medium=web'
+	);
+	assert.equal(
+		(await route(at('/'), { acceptLanguage: 'en' })).location,
+		'https://qalabreview.com/qa-review.html?utm_source=qalabreview&utm_campaign=home&utm_medium=web'
+	);
 	assert.equal(
 		(await route(at('/startups?utm_source=x'), { acceptLanguage: 'ja' })).location,
 		'https://qalabreview.com/en/startups?utm_source=x'
@@ -265,4 +272,17 @@ test('qalabreview serves /llms.txt, localized pitch OG cards with JSON-LD, and f
 	assert.equal(params(ad.location).get('utm_campaign'), 'youtube');
 	assert.equal(params(ad.location).get('gclid'), 'TestGclid123');
 	assert.equal(params(ad.location).get('fbclid'), 'Fb456');
+});
+
+test('www host 301s to apex with path, query, and hash (#5164)', async () => {
+	const { apexRedirectLocation } = await import('../../qalabreview/src/index.js');
+	assert.equal(apexRedirectLocation(new URL('https://qalabreview.com/es/yt?q=1#x')), null);
+	assert.equal(
+		apexRedirectLocation(new URL('https://www.qalabreview.com/es/yt?q=1#section')),
+		'https://qalabreview.com/es/yt?q=1#section'
+	);
+	const worker = (await import('../../qalabreview/src/index.js')).default;
+	const res = await worker.fetch(new Request('https://www.qalabreview.com/en/yt'), {});
+	assert.equal(res.status, 301);
+	assert.equal(res.headers.get('location'), 'https://qalabreview.com/en/yt');
 });

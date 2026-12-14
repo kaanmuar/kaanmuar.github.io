@@ -11,7 +11,7 @@ const NOW = Date.parse('2026-11-02T20:00:00.000Z');
 const TEXT =
 	'Every page has a title, and AI answer and search crawlers may read the start page. But 162 structured data items miss a property Google expects, and the <head> of each page repeats it.\n\n' +
 	'The lesson for every team: Fill the required properties of each JSON-LD type, then test it in the Rich Results Test before the next release goes out.\n' +
-	'The full report: https://carlosandmunoz.com/qa-review.html?live=u-a-com&utm_source=linkedin&utm_medium=social\n\n#StructuredData #SEO #GEO #InteligênciaArtificial #QA #QAlab';
+	'The full report: https://qalabreview.com/qa-review.html?live=u-a-com&utm_source=linkedin&utm_medium=social\n\n#StructuredData #SEO #GEO #InteligênciaArtificial #QA #QAlab';
 const feedPost = (id, over = {}) =>
 	Object.assign(
 		{

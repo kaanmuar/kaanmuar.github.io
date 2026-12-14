@@ -4,7 +4,7 @@
 const reviewBatch = require('./url-review-batch');
 const reviewCompare = require('./url-review-compare');
 
-const PAGE = 'https://carlosandmunoz.com/qa-review.html';
+const PAGE = 'https://qalabreview.com/qa-review.html';
 
 function clip(value, max) {
 	const text = String(value == null ? '' : value)

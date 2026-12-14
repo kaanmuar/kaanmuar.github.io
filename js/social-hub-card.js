@@ -4,7 +4,7 @@
 	if (typeof module === 'object' && module.exports) module.exports = factory();
 	else root.SocialHubCard = factory();
 })(typeof self !== 'undefined' ? self : this, function () {
-	const SITE = 'https://carlosandmunoz.com/';
+	const SITE = 'https://qalabreview.com/';
 
 	function esc(text) {
 		return String(text == null ? '' : text).replace(

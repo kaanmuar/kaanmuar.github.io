@@ -2240,7 +2240,7 @@ test.describe('admin statistics (Jarvis)', () => {
 		await expect(outreach).toContainText('Worker not live');
 		await expect(outreach).toContainText('upb.edu.co');
 		await expect(outreach).toContainText('qalabreview.com/qr');
-		await expect(outreach.locator('.jv-briefing')).toContainText('short links are not live');
+		await expect(outreach.locator('.jv-briefing')).toContainText('qalabreview.com is not fully live');
 
 		await tabs.filter({ hasText: 'Traffic' }).click();
 		await expect(page.locator('[data-view="traffic"]')).toContainText('Zone > Analytics > Read');
@@ -3164,7 +3164,7 @@ test.describe('admin statistics (Jarvis)', () => {
 		const team = box.locator('[data-geo-confirm-row="teaminternational.com"]');
 		await expect(team.locator('a')).toHaveAttribute(
 			'href',
-			'https://carlosandmunoz.com/qa-review.html?report=u-teaminternational-com'
+			'https://qalabreview.com/qa-review.html?report=u-teaminternational-com'
 		);
 		await expect(team).toContainText('United States');
 		await expect(team).toContainText('62% sure');

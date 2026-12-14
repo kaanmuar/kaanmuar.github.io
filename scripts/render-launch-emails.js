@@ -124,7 +124,7 @@ function mails() {
 			{
 				host: 'example-bakery.com',
 				name: 'Ana',
-				reportUrl: 'https://carlosandmunoz.com/qa-review.html?report=r7Kq2mWx9',
+				reportUrl: 'https://qalabreview.com/qa-review.html?report=r7Kq2mWx9',
 				date: '2026-11-09',
 				count: 14,
 				critical: 1,
@@ -137,7 +137,7 @@ function mails() {
 		'student-outreach',
 		launchMail.studentOutreachMail(
 			'en',
-			{ name: 'Sam', trialUrl: 'https://carlosandmunoz.com/qa-review.html?trial=TRY-AB12CD', stopUrl: STOP },
+			{ name: 'Sam', trialUrl: 'https://qalabreview.com/qa-review.html?trial=TRY-AB12CD', stopUrl: STOP },
 			{ now: NOW }
 		),
 	]);

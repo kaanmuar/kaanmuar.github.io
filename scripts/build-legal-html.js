@@ -81,7 +81,7 @@ function painted(html) {
 			createElement: () => node('option-' + Object.keys(nodes).length),
 			addEventListener() {},
 		},
-		location: { search: '', href: 'https://carlosandmunoz.com/qa-review-legal.html' },
+		location: { search: '', href: 'https://qalabreview.com/qa-review-legal.html' },
 		history: { replaceState() {} },
 		URL,
 		URLSearchParams,

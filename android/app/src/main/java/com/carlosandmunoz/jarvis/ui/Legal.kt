@@ -19,8 +19,8 @@ import com.carlosandmunoz.jarvis.data.pairs
 import com.carlosandmunoz.jarvis.data.str
 
 private val LEGAL_LINKS = listOf(
-    "Legal page" to "https://carlosandmunoz.com/qa-review-legal.html",
-    "How reviews work" to "https://carlosandmunoz.com/qa-review-guide.html",
+    "Legal page" to "https://qalabreview.com/qa-review-legal.html",
+    "How reviews work" to "https://qalabreview.com/qa-review-guide.html",
 )
 
 /** Jarvis > Legal (#4242): clauses, sign-off, watch and cited sources from snapshot external.legal. */
@@ -89,7 +89,7 @@ fun LegalScreen(s: UiState, vm: JarvisViewModel, modifier: Modifier = Modifier) 
             "legal-actions",
             data.obj("actions"),
             s.running,
-            listOf("Open legal page" to "https://carlosandmunoz.com/qa-review-legal.html"),
+            listOf("Open legal page" to "https://qalabreview.com/qa-review-legal.html"),
         ) { key, op, body, note -> vm.act(key, op, body, note) }
         Needs(raw)
     }

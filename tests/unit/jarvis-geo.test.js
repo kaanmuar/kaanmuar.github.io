@@ -231,7 +231,7 @@ test('the confirm queue leaves out decided and skipped sites and puts the most r
 	const [b, d, a, c] = q.rows;
 	assert.deepEqual([b.cc, b.name], ['WW', 'Worldwide']);
 	assert.deepEqual([a.cc, a.name, a.confidence], ['US', 'United States', 0.6]);
-	assert.equal(a.url, 'https://carlosandmunoz.com/qa-review.html?report=u-a-com');
+	assert.equal(a.url, 'https://qalabreview.com/qa-review.html?report=u-a-com');
 	assert.equal(a.evidence.length, 3);
 	assert.equal(d.url, '', 'a card that already has a country is not the one to fix');
 	assert.deepEqual([c.cc, c.name], ['', '']);

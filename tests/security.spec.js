@@ -130,7 +130,7 @@ test.describe('Security and SEO', () => {
 		expect(xml).not.toContain('admin.html');
 		expect(xml).not.toContain('?lang=');
 		for (const code of ['en', 'es', 'pt', 'de', 'fr', 'it', 'x-default']) {
-			expect(xml).toContain('hreflang="' + code + '" href="https://carlosandmunoz.com/qa-review');
+			expect(xml).toContain('hreflang="' + code + '" href="https://qalabreview.com/qa-review');
 		}
 	});
 });

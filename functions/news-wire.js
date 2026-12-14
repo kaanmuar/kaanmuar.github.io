@@ -164,7 +164,7 @@ function getText(url, redirects) {
 			{
 				family: 4,
 				headers: {
-					'User-Agent': 'Mozilla/5.0 (compatible; QA-lab-URL-Review/1.0; +https://carlosandmunoz.com/qa-review.html)',
+					'User-Agent': 'Mozilla/5.0 (compatible; QA-lab-URL-Review/1.0; +https://qalabreview.com/qa-review.html)',
 					Accept: 'application/rss+xml, application/xml, text/xml, */*',
 					'Accept-Encoding': 'identity',
 				},

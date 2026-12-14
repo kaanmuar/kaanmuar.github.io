@@ -64,7 +64,7 @@ const COPY = {
 		forwardWhy:
 			'You get this notice because someone at {domain}, replying to our first notice, asked us to send it to {email}.',
 		stop: 'No more notices to this address or domain',
-		claimWhy: 'You get this because the report of {host} was claimed with this address at carlosandmunoz.com.',
+		claimWhy: 'You get this because the report of {host} was claimed with this address at qalabreview.com.',
 		health: {
 			title: 'Health score',
 			grade: 'Grade',
@@ -169,7 +169,7 @@ const COPY = {
 		forwardWhy:
 			'Recibes este aviso porque alguien de {domain}, al responder nuestro primer aviso, nos pidió enviarlo a {email}.',
 		stop: 'No más avisos a esta dirección ni a este dominio',
-		claimWhy: 'Recibes esto porque el informe de {host} se pidió con esta dirección en carlosandmunoz.com.',
+		claimWhy: 'Recibes esto porque el informe de {host} se pidió con esta dirección en qalabreview.com.',
 		health: {
 			title: 'Puntaje de salud',
 			grade: 'Nota',
@@ -274,7 +274,7 @@ const COPY = {
 		forwardWhy:
 			'Você recebe este aviso porque alguém de {domain}, ao responder nosso primeiro aviso, pediu que o enviássemos para {email}.',
 		stop: 'Nenhum aviso mais para este endereço ou domínio',
-		claimWhy: 'Você recebeu isto porque o relatório de {host} foi pedido com este endereço em carlosandmunoz.com.',
+		claimWhy: 'Você recebeu isto porque o relatório de {host} foi pedido com este endereço em qalabreview.com.',
 		health: {
 			title: 'Nota de saúde',
 			grade: 'Nota',
@@ -381,7 +381,7 @@ const COPY = {
 			'Sie erhalten diesen Hinweis, weil jemand von {domain} in einer Antwort auf unseren ersten Hinweis gebeten hat, ihn an {email} zu senden.',
 		stop: 'Keine Hinweise mehr an diese Adresse oder Domain',
 		claimWhy:
-			'Sie erhalten diese E-Mail, weil der Bericht zu {host} mit dieser Adresse auf carlosandmunoz.com angefordert wurde.',
+			'Sie erhalten diese E-Mail, weil der Bericht zu {host} mit dieser Adresse auf qalabreview.com angefordert wurde.',
 		health: {
 			title: 'Gesundheitswert',
 			grade: 'Note',
@@ -489,7 +489,7 @@ const COPY = {
 			"Vous recevez cet avis parce qu'une personne de {domain}, en répondant à notre premier avis, nous a demandé de l'envoyer à {email}.",
 		stop: "Plus d'avis à cette adresse ni à ce domaine",
 		claimWhy:
-			'Vous recevez ce message parce que le rapport de {host} a été demandé avec cette adresse sur carlosandmunoz.com.',
+			'Vous recevez ce message parce que le rapport de {host} a été demandé avec cette adresse sur qalabreview.com.',
 		health: {
 			title: 'Score de santé',
 			grade: 'Note',
@@ -595,7 +595,7 @@ const COPY = {
 			'Ricevi questo avviso perché qualcuno di {domain}, rispondendo al nostro primo avviso, ci ha chiesto di inviarlo a {email}.',
 		stop: 'Nessun altro avviso a questo indirizzo o dominio',
 		claimWhy:
-			'Ricevi questa email perché il report di {host} è stato chiesto con questo indirizzo su carlosandmunoz.com.',
+			'Ricevi questa email perché il report di {host} è stato chiesto con questo indirizzo su qalabreview.com.',
 		health: {
 			title: 'Punteggio di salute',
 			grade: 'Voto',

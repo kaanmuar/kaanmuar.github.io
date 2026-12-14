@@ -623,7 +623,7 @@ function filename(host, ext) {
 }
 
 function briefPagePath(pageBase, reportId, token, viewState, presentSections, presentChips) {
-	const root = String(pageBase || 'https://carlosandmunoz.com/agency-outcome-brief.html').split('?')[0];
+	const root = String(pageBase || 'https://qalabreview.com/agency-outcome-brief.html').split('?')[0];
 	const id = String(reportId || '')
 		.replace(/[^a-f0-9]/g, '')
 		.slice(0, 32);

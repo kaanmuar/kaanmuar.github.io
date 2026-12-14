@@ -34,7 +34,15 @@ fun pageSpeedLow(page: JsonObject?): Double = listOfNotNull(page.score("mobile")
 
 fun pageSpeedWorstFirst(pages: List<JsonObject>): List<JsonObject> = pages.sortedBy { pageSpeedLow(it) }
 
-fun pageSpeedPath(url: String?): String = (url ?: "").removePrefix("https://carlosandmunoz.com").ifEmpty { "/" }
+fun pageSpeedPath(url: String?): String {
+    val raw = (url ?: "")
+    return raw
+        .removePrefix("https://qalabreview.com")
+        .removePrefix("https://www.qalabreview.com")
+        .removePrefix("https://carlosandmunoz.com")
+        .removePrefix("https://www.carlosandmunoz.com")
+        .ifEmpty { "/" }
+}
 
 /** "mobile 63 · desktop 53", with a dash for a mode PageSpeed did not answer. */
 fun pageSpeedScores(page: JsonObject?): String = listOf("mobile", "desktop").joinToString(" · ") { m -> "$m " + (page.score(m)?.let { fmt(it) } ?: "—") }

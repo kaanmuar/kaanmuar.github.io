@@ -60,7 +60,7 @@ test('brand and product names, handles and category labels never reach the trans
 		'A starting point.',
 	]);
 	assert.deepEqual(pieces('Horror headers · QA'), ['Horror headers']);
-	assert.deepEqual(pieces('See the Live Reports on carlosandmunoz.com/qa-review.html by @kaanmuar'), [
+	assert.deepEqual(pieces('See the Live Reports on qalabreview.com/qa-review.html by @kaanmuar'), [
 		'See the',
 		'on',
 		'by',

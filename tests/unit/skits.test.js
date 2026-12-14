@@ -30,6 +30,6 @@ test("a prompt carries the take's own lines and language and never names a tripo
 			assert.doesNotMatch(prompt, /tripod/i);
 		})
 	);
-	assert.equal(pageFor('en'), 'https://carlosandmunoz.com/qa-review.html');
-	assert.equal(pageFor('de'), 'https://carlosandmunoz.com/qa-review-de.html');
+	assert.equal(pageFor('en'), 'https://qalabreview.com/qa-review.html');
+	assert.equal(pageFor('de'), 'https://qalabreview.com/qa-review-de.html');
 });

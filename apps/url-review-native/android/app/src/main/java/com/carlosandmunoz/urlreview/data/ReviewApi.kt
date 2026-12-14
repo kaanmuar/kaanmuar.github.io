@@ -23,7 +23,7 @@ object ReviewApi {
     const val USE_MOCK = true
 
     private const val USER_AGENT =
-        "URLReview-Android/0.1 (Wave 1.5; +https://carlosandmunoz.com/qa-review)"
+        "URLReview-Android/0.1 (Wave 1.5; +https://qalabreview.com/qa-review)"
 
     private val deviceId: String by lazy { randomHex(8) }
 

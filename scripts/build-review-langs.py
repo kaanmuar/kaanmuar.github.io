@@ -25,7 +25,7 @@ from review_langs_body import BODY, WRITTEN
 from review_langs_copy import AND, COMPARE_NOTE, COPY, DATE, FACTS, HEADER, LIVE, LIVE_EXAMPLES, MONTHS, GATE_LINKS, SAMPLE, SKIP
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-BASE = "https://carlosandmunoz.com/"
+BASE = "https://qalabreview.com/"
 # Spanish copy is Latin American (es-419, tú); Portuguese is Brazilian. A review analyzes pages; it never "reads" them.
 LOCALES = [("en", "en_US"), ("es", "es_CO"), ("pt", "pt_BR"), ("de", "de_DE"), ("fr", "fr_FR"), ("it", "it_IT")]
 
@@ -209,7 +209,7 @@ def fix_packages():
 def fixes(s, code):
     """The fix packages' Service node, in the page's language, with each offer's name and scope from the package table."""
     url = BASE + f"qa-review-{code}.html"
-    i = s.index('"@id": "https://carlosandmunoz.com/qa-review.html#fixes"')
+    i = s.index('"@id": "https://qalabreview.com/qa-review.html#fixes"')
     a = s.rindex("\n            {\n", 0, i) + 1
     b = s.index("\n            },\n", i) + len("\n            }")
     node = json.loads(s[a:b])
@@ -481,9 +481,9 @@ def build(source, code, data):
     head_desc = head_desc[: head_desc.index(">") + 1]
     s = swap(s, head_desc, f'<meta name="description" content="{t["description"]}">')
     s = swap(s, '<meta name="language" content="English">', f'<meta name="language" content="{t["language"]}">')
-    s = swap(s, '<link rel="canonical" href="https://carlosandmunoz.com/qa-review.html">', f'<link rel="canonical" href="{url}">')
+    s = swap(s, '<link rel="canonical" href="https://qalabreview.com/qa-review.html">', f'<link rel="canonical" href="{url}">')
     s = swap(s, locale_block("en"), locale_block(code))
-    s = swap(s, '<meta property="og:url" content="https://carlosandmunoz.com/qa-review.html">', f'<meta property="og:url" content="{url}">')
+    s = swap(s, '<meta property="og:url" content="https://qalabreview.com/qa-review.html">', f'<meta property="og:url" content="{url}">')
     s = swap(s, '<meta property="og:title" content="Can AI search read and cite your site? · QA-lab URL Review">', f'<meta property="og:title" content="{t["title"]} · QA-lab URL Review">')
     og_desc = s[s.index('<meta property="og:description" content="'):]
     og_desc = og_desc[: og_desc.index(">") + 1]
@@ -494,9 +494,9 @@ def build(source, code, data):
     s = swap(s, tw_desc, f'<meta name="twitter:description" content="{t["twitter_description"]}">')
     s = swap(s, "assets/share/qa-review-pitch.jpg", f"assets/share/qa-review-pitch-{code}.jpg", 2)
     s = swap(s, 'QA-lab URL Review. Is your site safe? We check deeper, fix it at a fixed price, and you always hear back.', t["image_alt"], 2)
-    s = swap(s, '"url": "https://carlosandmunoz.com/qa-review.html",\n                "applicationCategory"', f'"url": "{url}",\n                "applicationCategory"')
-    s = swap(s, '"item": "https://carlosandmunoz.com/qa-review.html"', f'"item": "{url}"')
-    s = swap(s, '"url": "https://carlosandmunoz.com/qa-review.html#service-facts"', f'"url": "{url}#service-facts"')
+    s = swap(s, '"url": "https://qalabreview.com/qa-review.html",\n                "applicationCategory"', f'"url": "{url}",\n                "applicationCategory"')
+    s = swap(s, '"item": "https://qalabreview.com/qa-review.html"', f'"item": "{url}"')
+    s = swap(s, '"url": "https://qalabreview.com/qa-review.html#service-facts"', f'"url": "{url}#service-facts"')
     s = swap(s, '<a class="skip-link" href="#review-app">Skip to main content</a>', f'<a class="skip-link" href="#review-app" lang="{code}" translate="no">{SKIP[code]}</a>')
     s = swap(s, '<div class="brand"><a href="qa-review.html">', f'<div class="brand"><a href="{page}">')
     s = swap(s, '<a class="btn btn-ghost" href="qa-review-social.html">', f'<a class="btn btn-ghost" href="qa-review-social-{code}.html">')
@@ -551,7 +551,7 @@ def build_pay(source, code):
     s = swap(s, f"<title>{en['title']}</title>", f"<title>{t['title']}</title>")
     s = swap(s, f'<meta name="description" content="{en["description"]}">', f'<meta name="description" content="{t["description"]}">')
     s = swap(s, '<meta property="og:locale" content="en_US">', f'<meta property="og:locale" content="{dict(LOCALES)[code]}">')
-    s = swap(s, '<meta property="og:url" content="https://carlosandmunoz.com/qa-review-pay.html">', f'<meta property="og:url" content="{BASE + page}">')
+    s = swap(s, '<meta property="og:url" content="https://qalabreview.com/qa-review-pay.html">', f'<meta property="og:url" content="{BASE + page}">')
     s = swap(s, f'<meta property="og:title" content="{en["title"]}">', f'<meta property="og:title" content="{t["title"]}">')
     s = swap(s, f'<meta property="og:description" content="{en["description"]}">', f'<meta property="og:description" content="{t["description"]}">')
     s = swap(s, f'<meta name="twitter:title" content="{en["title"]}">', f'<meta name="twitter:title" content="{t["title"]}">')

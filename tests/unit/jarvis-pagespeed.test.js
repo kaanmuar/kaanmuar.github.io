@@ -420,7 +420,7 @@ test('Page health lists every page, the runs and where each PR stands, and feeds
 				fails: ['render-blocking-insight'],
 			},
 			{
-				url: 'https://carlosandmunoz.com/qa-review.html',
+				url: 'https://qalabreview.com/qa-review.html',
 				file: 'qa-review.html',
 				mobile: { score: 45 },
 				desktop: { score: 53 },

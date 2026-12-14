@@ -2,7 +2,7 @@
  * Jarvis Legal tab (#4242): qa-review-legal.html, clauses/signoff JSON and legalWatch (#4004).
  * Snapshot op `legal` (functions/jarvis-legal.js — Android parity). Twin: android/.../ui/Legal.kt.
  */
-const LEGAL_PAGE = 'https://carlosandmunoz.com/qa-review-legal.html';
+const LEGAL_PAGE = 'https://qalabreview.com/qa-review-legal.html';
 const CLAUSES_REPO = 'https://github.com/kaanmuar/kaanmuar.github.io/blob/main/legal/clauses.json';
 const SIGNOFF_REPO = 'https://github.com/kaanmuar/kaanmuar.github.io/blob/main/legal/signoff.json';
 

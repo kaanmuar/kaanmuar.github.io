@@ -6,7 +6,7 @@
 	'use strict';
 
 	const LANGS = ['en', 'es', 'pt', 'de', 'fr', 'it'];
-	const SITE = 'https://carlosandmunoz.com';
+	const SITE = 'https://qalabreview.com';
 	const OWN = {
 		en: 'Review your own site',
 		es: 'Analiza tu propio sitio',

@@ -331,7 +331,7 @@
     <section class="scene cta" data-scene="cta">
       <h2 class="h" data-ui="scan"></h2>
       <div class="qrwrap"><canvas id="qr" width="470" height="470"></canvas><div class="qrscan"></div></div>
-      <div class="ctaurl" id="ctaurl">carlosandmunoz.com/qa-review</div>
+      <div class="ctaurl" id="ctaurl">qalabreview.com/qa-review</div>
       <div class="coupon" id="coupon"></div>
       <div class="follow" data-ui="follow"></div>
     </section>
@@ -339,7 +339,7 @@
 
   <div class="caption glass" id="caption"></div>
   <div class="ticker"><div id="ticker"></div></div>
-  <div class="footer"><img src="../../designs/3d/icon/qa-review-mark-fusion.svg" alt=""><b>QA-lab URL Review</b><span>carlosandmunoz.com/qa-review</span></div>
+  <div class="footer"><img src="../../designs/3d/icon/qa-review-mark-fusion.svg" alt=""><b>QA-lab URL Review</b><span>qalabreview.com/qa-review</span></div>
 </div>
 
 <script>
@@ -384,7 +384,7 @@
   function applyUi() {
     document.querySelectorAll("[data-ui]").forEach((el) => { if (ui[el.dataset.ui]) el.textContent = ui[el.dataset.ui]; });
     const trial = data && data.trial;
-    const tick = [ui.commentUrl, ui.weReview, data && data.evergreen ? ui.evergreen : "", trial ? ui.trial + ": " + trial.short : "carlosandmunoz.com/qa-review", ui.areas || ""].filter(Boolean)
+    const tick = [ui.commentUrl, ui.weReview, data && data.evergreen ? ui.evergreen : "", trial ? ui.trial + ": " + trial.short : "qalabreview.com/qa-review", ui.areas || ""].filter(Boolean)
       .map(esc).join("<b>✦</b>");
     $("ticker").innerHTML = (tick + "<b>✦</b>").repeat(4);
   }
@@ -425,7 +425,7 @@
       await QR.default.toCanvas($("qr"), data.qr, { width: 470, margin: 0, color: { dark: "#050c0f", light: "#ffffff" }, errorCorrectionLevel: "M" });
     } catch (error) { /* offline: the URL under the code still reads */ }
     const trial = data.trial;
-    $("ctaurl").textContent = trial ? trial.short : "carlosandmunoz.com/qa-review";
+    $("ctaurl").textContent = trial ? trial.short : "qalabreview.com/qa-review";
     $("ctaurl").classList.toggle("trial", !!trial);
     $("coupon").textContent = trial ? ui.trial + " · " + ui.trialRuns : data.evergreen ? ui.evergreen : data.coupon ? ui.coupon + ": " + data.coupon : "";
     $("coupon").classList.toggle("on", !!(trial || data.evergreen || data.coupon));

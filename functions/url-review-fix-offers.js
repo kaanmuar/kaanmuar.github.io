@@ -481,7 +481,7 @@ function deskOrder(rows) {
 
 function reportUrl(record) {
 	return record && record.reportId
-		? 'https://carlosandmunoz.com/qa-review.html?report=' + encodeURIComponent(record.reportId)
+		? 'https://qalabreview.com/qa-review.html?report=' + encodeURIComponent(record.reportId)
 		: '';
 }
 

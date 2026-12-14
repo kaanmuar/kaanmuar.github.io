@@ -327,6 +327,7 @@ async function mailHealth(ctx, domain, selectors) {
    prospect's host in utm_content; page opens and reviews keep that query, and a payment takes the source of the
    review it unlocked, else of the payer's review in range (as the daily review report does). */
 const SHORT = 'https://qalabreview.com';
+const PRODUCT_PAGE = SHORT + '/qa-review.html';
 const REVENUE = new Set(['paid-report', 'paid-addon', 'run-credit', 'monthly-pass']);
 const SHORT_PATHS = [
 	['yt', 'YouTube'],
@@ -555,15 +556,20 @@ const replyDocs = (db) =>
 		.catch(() => []);
 
 async function shortLinks(ctx, loggedP) {
-	const [{ opens, reviews }, worker, docs] = await Promise.all([
+	const [{ opens, reviews }, worker, product, docs] = await Promise.all([
 		loggedP,
 		ctx
 			.fetch(SHORT + '/robots.txt', { redirect: 'manual', signal: AbortSignal.timeout(8000) })
 			.then(async (r) => ({ status: r.status, body: r.status === 200 ? (await r.text()).slice(0, 200) : '' }))
 			.catch((error) => ({ status: 0, body: clean(error) })),
+		ctx
+			.fetch(PRODUCT_PAGE, { redirect: 'follow', signal: AbortSignal.timeout(8000) })
+			.then((r) => ({ status: r.status }))
+			.catch((error) => ({ status: 0, detail: clean(error) })),
 		replyDocs(ctx.db),
 	]);
-	const live = worker.status === 200 && /User-agent/i.test(worker.body);
+	const workerLive = worker.status === 200 && /User-agent/i.test(worker.body);
+	const live = workerLive && product.status === 200;
 	const rows = linkRows(opens, reviews, ctx);
 	rows.social.posts = socialPosts(rows.social.posts, docs);
 	rows.byVisitor = require('./jarvis-geo-clicks').visitorRows(opens, reviews, ctx, {
@@ -576,6 +582,7 @@ async function shortLinks(ctx, loggedP) {
 			ok: true,
 			live,
 			workerStatus: worker.status,
+			productStatus: product.status,
 			base: SHORT,
 			channels: SHORT_PATHS.map(([path, label]) => ({ label, url: SHORT + '/' + path })),
 			funnel: FUNNEL.map(([n, label]) => ({

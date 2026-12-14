@@ -49,12 +49,13 @@ function load() {
 }
 
 describe('qa-review-entry-motion', () => {
-	it('exports five phrases and 5s interval', () => {
+	it('exports a large EN phrase bank and ~5s interval', () => {
 		const api = load();
-		assert.equal(api.PHRASES.length, 5);
-		assert.equal(api.INTERVAL_MS, 5000);
+		assert.ok(api.PHRASES.length >= 20, 'need many pitches');
+		assert.equal(api.INTERVAL_MS, 5200);
 		assert.equal(api.FADE_MS, 900);
 		assert.equal(typeof api.boot, 'function');
+		assert.equal(typeof api.resolveLang, 'function');
 	});
 
 	it('each phrase has brand, lines, em index, lede', () => {
@@ -85,4 +86,3 @@ describe('qa-review-entry-motion', () => {
 		assert.doesNotMatch(css, /entry-orbit/);
 	});
 });
-

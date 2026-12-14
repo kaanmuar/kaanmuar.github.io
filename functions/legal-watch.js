@@ -8,7 +8,7 @@ const crypto = require('crypto');
 
 const CLAUSES_URL = 'https://raw.githubusercontent.com/kaanmuar/kaanmuar.github.io/main/legal/clauses.json';
 const USER_AGENT =
-	'QA-lab-legal-watch/1.0 (+https://carlosandmunoz.com/qa-review-legal.html; weekly check that cited law pages did not change)';
+	'QA-lab-legal-watch/1.0 (+https://qalabreview.com/qa-review-legal.html; weekly check that cited law pages did not change)';
 const TIMEOUT_MS = 20000;
 const MAX_CHARS = 2000000;
 // Pages fetched per run (the oldest-checked first) and the pause between two fetches, so no host sees a burst.

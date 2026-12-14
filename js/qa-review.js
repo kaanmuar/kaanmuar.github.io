@@ -54,8 +54,8 @@
 		us: 'US',
 		za: 'ZA',
 	};
-	const MARK = 'QA-lab URL Review · Carlos Muñoz · https://carlosandmunoz.com · Preview copy · Not a certification';
-	const PAID_LINE = 'This report was generated with QA-lab URL Review by Carlos Muñoz (https://carlosandmunoz.com).';
+	const MARK = 'QA-lab URL Review · Carlos Muñoz · https://qalabreview.com · Preview copy · Not a certification';
+	const PAID_LINE = 'This report was generated with QA-lab URL Review by Carlos Muñoz (https://qalabreview.com).';
 	const DEFAULT_MARK = 'assets/qa-review-mark.svg?v=20261027a';
 	const QA_BYLINE = 'Report by QA-lab';
 	const FRAMEWORK_GROUPS = [
@@ -9692,7 +9692,7 @@
 			(selections === 1 ? ' selection' : ' selections') +
 			': 19 USD for the first framework or tool, and 5 USD for each one after it.' +
 			credit +
-			' It opens every case and layer, the signals, the exports, and the scripts, on the account that ran it. A paid copy keeps one line: this report was generated with QA-lab URL Review by Carlos Muñoz (https://carlosandmunoz.com).';
+			' It opens every case and layer, the signals, the exports, and the scripts, on the account that ran it. A paid copy keeps one line: this report was generated with QA-lab URL Review by Carlos Muñoz (https://qalabreview.com).';
 		document.getElementById('pay-btn').href = payQuery('report');
 		showDeal('pay-deal', 'pay-price', body);
 		paintOffer(document.getElementById('pay-options'), !!(current && current.report && !current.paid));
@@ -11163,7 +11163,7 @@
 				mark: '',
 				sha256: '',
 				issuer: 'QA-lab URL Review',
-				origin: 'https://carlosandmunoz.com',
+				origin: 'https://qalabreview.com',
 				alg: 'SHA-256',
 			}
 		);

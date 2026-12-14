@@ -5,6 +5,14 @@ import { clickOf, isBot, pointOf } from './clicks.js';
 const INDEX_TTL_MS = 10 * 60 * 1000;
 let cached = { at: 0, byHost: null };
 
+const APEX = 'qalabreview.com';
+
+/** #5164: canonical product host is apex; www is a 301 only. */
+export function apexRedirectLocation(url) {
+	if (url.hostname !== 'www.' + APEX) return null;
+	return 'https://' + APEX + url.pathname + url.search + url.hash;
+}
+
 async function reports() {
 	if (cached.byHost && Date.now() - cached.at < INDEX_TTL_MS) return cached.byHost;
 	const res = await fetch(SITE + '/assets/live-reports/index.json', { cf: { cacheTtl: 600, cacheEverything: true } });
@@ -34,6 +42,12 @@ export default {
 		if (request.method !== 'GET' && request.method !== 'HEAD')
 			return new Response('Method not allowed', { status: 405 });
 		const url = new URL(request.url);
+		const apex = apexRedirectLocation(url);
+		if (apex)
+			return new Response(null, {
+				status: 301,
+				headers: { Location: apex, 'Cache-Control': 'public, max-age=86400' },
+			});
 		if (isProductPath(url.pathname)) return proxyProduct(request, url);
 
 		const acceptLanguage = request.headers.get('accept-language') || '';

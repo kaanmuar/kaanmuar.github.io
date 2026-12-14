@@ -74,7 +74,7 @@ test('an unreachable site counts as not on the hub', async () => {
 
 test('prepareCaption strips UTMs from LI/IG/FB bodies and puts drop-URL + tagged link in firstComment (#3551)', () => {
 	const text =
-		'Lesson.\n\nhttps://carlosandmunoz.com/qa-review.html?live=u-x&utm_source=linkedin&utm_medium=social&utm_campaign=requested-reviews';
+		'Lesson.\n\nhttps://qalabreview.com/qa-review.html?live=u-x&utm_source=linkedin&utm_medium=social&utm_campaign=requested-reviews';
 	const out = gate.prepareCaption({ text, network: 'linkedin', batch: 'auto-2026-11-16', slug: '01-a', lang: 'es' });
 	assert.ok(!/utm_/.test(out.text), 'body has no utm_');
 	assert.match(out.text, /live=u-x/);

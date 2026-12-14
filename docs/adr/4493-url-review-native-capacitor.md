@@ -24,13 +24,13 @@ Constraints:
 
 **Adopt [Capacitor](https://capacitorjs.com/) (MIT)** as the M1 native shell for URL Review on **Android and iOS**.
 
-1. **Load production web** in a full-screen WebView (Capacitor `server.url` or equivalent remote URL config), starting at `https://carlosandmunoz.com/qa-review.html` with locale shells (`qa-review-es.html`, etc.) as today.
+1. **Load production web** in a full-screen WebView (Capacitor `server.url` or equivalent remote URL config), starting at `https://qalabreview.com/qa-review.html` with locale shells (`qa-review-es.html`, etc.) as today.
 2. **New application identifiers**, not Jarvis:
    - Android: `com.carlosandmunoz.urlreview` (display name per #4492).
    - iOS: bundle ID TBD in #4495 (proposed same reverse-DNS pattern).
 3. **Repository layout** under `apps/url-review/`, not under repo-root `android/` (Jarvis). See [Proposed repo layout](#proposed-repo-layout).
 4. **M1 pay / account**: defer Play Billing / StoreKit and native sign-in (#4496). Use existing **web checkout** (Safari/Chrome Custom Tab handoff when required) or a **remote-config / feature-flagged** “unlock” stub until store billing ships.
-5. **Thin native layer only** in M1: splash, status bar / safe area, deep links (`https://carlosandmunoz.com/qa-review.html` paths), optional `app://` custom scheme for marketing, push permission placeholder (no product push until ticketed), and Capacitor plugins only where web cannot (e.g. `App`, `StatusBar`, `SplashScreen`, `Browser`).
+5. **Thin native layer only** in M1: splash, status bar / safe area, deep links (`https://qalabreview.com/qa-review.html` paths), optional `app://` custom scheme for marketing, push permission placeholder (no product push until ticketed), and Capacitor plugins only where web cannot (e.g. `App`, `StatusBar`, `SplashScreen`, `Browser`).
 6. **KMP + Compose Multiplatform (CMP)** is the documented **escape hatch** if WebView fidelity, performance, or store review feedback blocks shipment (see [Alternatives](#alternatives-considered)).
 
 ## Consequences
@@ -97,9 +97,9 @@ Rules:
 
 ## M1 technical notes
 
-- **Entry URL**: `https://carlosandmunoz.com/qa-review.html` (and locale paths). Staging hostname only via build flavor / env for QA, never committed secrets.
+- **Entry URL**: `https://qalabreview.com/qa-review.html` (and locale paths). Staging hostname only via build flavor / env for QA, never committed secrets.
 - **Cookies / session**: same-site behavior as mobile browser; test login and checkout handoff on both platforms before store submit.
-- **Deep links**: Universal Links / App Links to `https://carlosandmunoz.com/qa-review*` paths; document host verification files separately in #4494/#4495.
+- **Deep links**: Universal Links / App Links to `https://qalabreview.com/qa-review*` paths; document host verification files separately in #4494/#4495.
 - **Versioning**: app `versionCode` / `CFBundleShortVersionString` independent of Jarvis `JARVIS_VERSION_CODE`.
 - **Telemetry**: customer-appropriate analytics only; no Jarvis operator channels.
 

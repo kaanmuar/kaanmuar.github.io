@@ -954,7 +954,7 @@ private val MK_LINKS = listOf(
     "TikTok Studio" to "https://www.tiktok.com/tiktokstudio",
     "LinkedIn" to "https://www.linkedin.com/mynetwork/",
     "Meta Business Suite" to "https://business.facebook.com/",
-    "Social hub" to "https://carlosandmunoz.com/qa-review-social.html",
+    "Social hub" to "https://qalabreview.com/qa-review-social.html",
     "GA4" to "https://analytics.google.com/analytics/web/#/p495572902/reports/intelligenthome",
     "Search Console" to "https://search.google.com/search-console?resource_id=sc-domain:carlosandmunoz.com",
     "qalabreview.com" to "https://qalabreview.com/"

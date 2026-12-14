@@ -55,7 +55,7 @@ const COPY = {
 		short:
 			'Real sites, real reviews. Turn the ring of public site reports and open any of them. A new batch every day.',
 		about:
-			'QA-lab URL Review analyzes public sites for SEO, AI search (GEO), analytics, security, accessibility, and speed.\n\nTap Live reports to turn the ring, filter by sector or country, and open any report. New reviews are added every day.\n\nReview your own site at carlosandmunoz.com.',
+			'QA-lab URL Review analyzes public sites for SEO, AI search (GEO), analytics, security, accessibility, and speed.\n\nTap Live reports to turn the ring, filter by sector or country, and open any report. New reviews are added every day.\n\nReview your own site at qalabreview.com.',
 		button: 'Live reports',
 		open: 'Open the live reports',
 	},
@@ -64,7 +64,7 @@ const COPY = {
 		short:
 			'Sitios reales, revisiones reales. Gira el anillo de reportes de sitios públicos y abre cualquiera. Lote nuevo cada día.',
 		about:
-			'QA-lab URL Review analiza sitios públicos en SEO, búsqueda con IA (GEO), analítica, seguridad, accesibilidad y velocidad.\n\nToca Reportes en vivo para girar el anillo, filtrar por sector o país y abrir cualquier reporte. Cada día se suman revisiones nuevas.\n\nAnaliza tu propio sitio en carlosandmunoz.com.',
+			'QA-lab URL Review analiza sitios públicos en SEO, búsqueda con IA (GEO), analítica, seguridad, accesibilidad y velocidad.\n\nToca Reportes en vivo para girar el anillo, filtrar por sector o país y abrir cualquier reporte. Cada día se suman revisiones nuevas.\n\nAnaliza tu propio sitio en qalabreview.com.',
 		button: 'Reportes en vivo',
 		open: 'Abrir los reportes en vivo',
 	},
@@ -73,7 +73,7 @@ const COPY = {
 		short:
 			'Sites reais, análises reais. Gire o anel de relatórios de sites públicos e abra qualquer um. Um lote novo por dia.',
 		about:
-			'O QA-lab URL Review analisa sites públicos em SEO, busca com IA (GEO), analytics, segurança, acessibilidade e velocidade.\n\nToque em Relatórios ao vivo para girar o anel, filtrar por setor ou país e abrir qualquer relatório. Novas análises entram todos os dias.\n\nAnalise o seu site em carlosandmunoz.com.',
+			'O QA-lab URL Review analisa sites públicos em SEO, busca com IA (GEO), analytics, segurança, acessibilidade e velocidade.\n\nToque em Relatórios ao vivo para girar o anel, filtrar por setor ou país e abrir qualquer relatório. Novas análises entram todos os dias.\n\nAnalise o seu site em qalabreview.com.',
 		button: 'Relatórios ao vivo',
 		open: 'Abrir os relatórios ao vivo',
 	},
@@ -82,7 +82,7 @@ const COPY = {
 		short:
 			'Echte Websites, echte Prüfungen. Drehen Sie den Ring öffentlicher Website-Berichte und öffnen Sie jeden. Täglich neue.',
 		about:
-			'QA-lab URL Review prüft öffentliche Websites auf SEO, KI-Suche (GEO), Analytics, Sicherheit, Barrierefreiheit und Geschwindigkeit.\n\nTippen Sie auf Live-Berichte, um den Ring zu drehen, nach Branche oder Land zu filtern und jeden Bericht zu öffnen. Jeden Tag kommen neue Prüfungen hinzu.\n\nPrüfen Sie Ihre eigene Website auf carlosandmunoz.com.',
+			'QA-lab URL Review prüft öffentliche Websites auf SEO, KI-Suche (GEO), Analytics, Sicherheit, Barrierefreiheit und Geschwindigkeit.\n\nTippen Sie auf Live-Berichte, um den Ring zu drehen, nach Branche oder Land zu filtern und jeden Bericht zu öffnen. Jeden Tag kommen neue Prüfungen hinzu.\n\nPrüfen Sie Ihre eigene Website auf qalabreview.com.',
 		button: 'Live-Berichte',
 		open: 'Live-Berichte öffnen',
 	},
@@ -91,7 +91,7 @@ const COPY = {
 		short:
 			'De vrais sites, de vraies analyses. Faites tourner l’anneau des rapports de sites publics et ouvrez-les. Chaque jour.',
 		about:
-			'QA-lab URL Review analyse des sites publics : SEO, recherche par IA (GEO), analytics, sécurité, accessibilité et vitesse.\n\nTouchez Rapports en direct pour faire tourner l’anneau, filtrer par secteur ou pays et ouvrir n’importe quel rapport. De nouvelles analyses arrivent chaque jour.\n\nAnalysez votre propre site sur carlosandmunoz.com.',
+			'QA-lab URL Review analyse des sites publics : SEO, recherche par IA (GEO), analytics, sécurité, accessibilité et vitesse.\n\nTouchez Rapports en direct pour faire tourner l’anneau, filtrer par secteur ou pays et ouvrir n’importe quel rapport. De nouvelles analyses arrivent chaque jour.\n\nAnalysez votre propre site sur qalabreview.com.',
 		button: 'Rapports en direct',
 		open: 'Ouvrir les rapports en direct',
 	},
@@ -100,7 +100,7 @@ const COPY = {
 		short:
 			'Siti reali, analisi reali. Gira l’anello dei report di siti pubblici e apri quello che vuoi. Un lotto nuovo ogni giorno.',
 		about:
-			'QA-lab URL Review analizza siti pubblici per SEO, ricerca con IA (GEO), analytics, sicurezza, accessibilità e velocità.\n\nTocca Report dal vivo per girare l’anello, filtrare per settore o paese e aprire qualsiasi report. Ogni giorno arrivano nuove analisi.\n\nAnalizza il tuo sito su carlosandmunoz.com.',
+			'QA-lab URL Review analizza siti pubblici per SEO, ricerca con IA (GEO), analytics, sicurezza, accessibilità e velocità.\n\nTocca Report dal vivo per girare l’anello, filtrare per settore o paese e aprire qualsiasi report. Ogni giorno arrivano nuove analisi.\n\nAnalizza il tuo sito su qalabreview.com.',
 		button: 'Report dal vivo',
 		open: 'Apri i report dal vivo',
 	},
