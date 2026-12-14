@@ -225,6 +225,10 @@
  "⟦1⟧'s hreflang leaves out German.": "El hreflang de ⟦1⟧ deja fuera el alemán.",
  "⟦1⟧'s Organization has no name.": "El bloque Organization de ⟦1⟧ no tiene nombre.",
  "⟦1⟧'s sitemap lists a noindex page.": "El sitemap de ⟦1⟧ incluye una página noindex.",
+ "⟦1⟧) or smaller intrinsic widths on images, video, and embeds.": {
+  "text": "⟦1⟧) o anchos intrínsecos más pequeños en imágenes, videos e incrustaciones.",
+  "machine": true
+ },
  "• Form fields without a label:": {
   "text": "• Campos de formulario sin etiqueta:",
   "machine": true
@@ -464,6 +468,10 @@
   "text": "Agregue una ventana gráfica ancho=ancho del dispositivo, escala inicial=⟦1⟧ a cada página, para que los teléfonos no la reduzcan.",
   "machine": true
  },
+ "Add a width=device-width, initial-scale=⟦1⟧ viewport to every page, so phones…": {
+  "text": "Agregue una ventana gráfica ancho=ancho del dispositivo, escala inicial=⟦1⟧ a cada página, para que los teléfonos...",
+  "machine": true
+ },
  "Add a width=device-width, initial-scale=⟦1⟧ viewport to every page, so…": {
   "text": "Agregue una ventana gráfica ancho=ancho del dispositivo, escala inicial=⟦1⟧ a cada página, así que...",
   "machine": true
@@ -481,6 +489,10 @@
  "Add og:title, og:description, og:image, og:url, and twitter:card to each page template.": "Añade og:title, og:description, og:image, og:url y twitter:card a cada plantilla de página.",
  "Add one GovernmentOrganization block with name, url, logo, and sameAs.": "Añade un bloque GovernmentOrganization con name, url, logo y sameAs.",
  "Add one Organization block with name, url, logo, and sameAs links.": "Añade un bloque Organization con name, url, logo y enlaces sameAs.",
+ "Add one Organization block with name, url, logo, and sameAs links…": {
+  "text": "Agregue un bloque de organización con nombre, URL, logotipo y enlaces iguales...",
+  "machine": true
+ },
  "Add Organization JSON-LD with name, logo, url, and sameAs.": "Añade JSON-LD Organization con name, logo, url y sameAs.",
  "Add Organization markup with url, logo and sameAs so AI answers name you right.": "Añade marcado Organization con url, logo y sameAs para que las respuestas con IA te nombren bien.",
  "Add Strict-Transport-Security with a long max-age.": "Añade Strict-Transport-Security con un max-age largo.",
@@ -909,6 +921,10 @@
   "text": "Pero los elementos ⟦1⟧ deben estar contenidos en ⟦2⟧ o ⟦3⟧.",
   "machine": true
  },
+ "But ⟦1⟧ embedded assets are wider than a phone screen in the HTML.": {
+  "text": "Pero los recursos integrados ⟦1⟧ son más anchos que la pantalla de un teléfono en HTML.",
+  "machine": true
+ },
  "But ⟦1⟧ form control has no label.": {
   "text": "Pero el control de formulario ⟦1⟧ no tiene etiqueta.",
   "machine": true
@@ -918,6 +934,10 @@
  "But ⟦1⟧ has Google MX records and no SPF or DMARC record, so anyone can send mail in its name.": "Pero ⟦1⟧ tiene registros MX de Google y ningún registro SPF ni DMARC, así que cualquiera puede enviar correo en su nombre.",
  "But ⟦1⟧ images are more than twice the size shown.": {
   "text": "Pero las imágenes de ⟦1⟧ tienen más del doble del tamaño que se muestra.",
+  "machine": true
+ },
+ "But ⟦1⟧ images are not served as WebP or AVIF.": {
+  "text": "Pero las imágenes ⟦1⟧ no se muestran como WebP o AVIF.",
   "machine": true
  },
  "But ⟦1⟧ images below the first screen load straight away.": {
@@ -970,6 +990,10 @@
  "But ⟦1⟧ points crawlers to ⟦2⟧ which timed out, and plain http answers ⟦3⟧.": "Pero ⟦1⟧ dirige a los rastreadores a ⟦2⟧, que agotó el tiempo de espera, y http plano responde ⟦3⟧.",
  "But ⟦1⟧ redirects to ⟦2⟧ which then bounces back to https.": "Pero ⟦1⟧ redirige a ⟦2⟧, que luego rebota de vuelta a https.",
  "But ⟦1⟧ says Disallow: / to every crawler it does not name, so AI answer bots like PerplexityBot cannot read it.": "Pero ⟦1⟧ dice Disallow: / a todo rastreador que no nombra, así que bots de respuestas de IA como PerplexityBot no pueden leerlo.",
+ "But ⟦1⟧ search extract checks are open.": {
+  "text": "Pero las comprobaciones de extractos de búsqueda ⟦1⟧ están abiertas.",
+  "machine": true
+ },
  "But ⟦1⟧ sends a ⟦2⟧ to ⟦3⟧ and the canonical also names the http address.": "Pero ⟦1⟧ envía un ⟦2⟧ a ⟦3⟧ y el canonical también nombra la dirección http.",
  "But ⟦1⟧ sends crawlers to /⟦2⟧, and that address answers ⟦3⟧.": "Pero ⟦1⟧ manda a los rastreadores a /⟦2⟧, y esa dirección responde ⟦3⟧.",
  "But ⟦1⟧ serves the page itself with a ⟦2⟧ instead of redirecting, so a first http visit stays unencrypted.": "Pero ⟦1⟧ sirve la propia página con un ⟦2⟧ en vez de redirigir, así que una primera visita por http queda sin cifrar.",
@@ -1026,6 +1050,10 @@
   "text": "Pero ciertos roles ARIA deben contener hijos específicos.",
   "machine": true
  },
+ "But core Web Vitals fail for real visitors.": {
+  "text": "Pero los Web Vitals centrales fallan para los visitantes reales.",
+  "machine": true
+ },
  "But cross-Origin-Opener-Policy is not sent.": {
   "text": "Pero la política de apertura de origen cruzado no se envía.",
   "machine": true
@@ -1058,6 +1086,10 @@
  "But its HSTS max-age is ⟦1⟧ seconds, seven days, so a browser that stays away a week forgets to insist on https.": "Pero su max-age de HSTS es de ⟦1⟧ segundos, siete días, así que un navegador que no vuelve en una semana se olvida de exigir https.",
  "But its Organization JSON-LD has a logo and URL with no name or sameAs.": "Pero su Organization en JSON-LD tiene logo y URL, sin name ni sameAs.",
  "But its sitemap lists URLs like ⟦1⟧ and ⟦2⟧ because the CMS never learned its public address.": "Pero su sitemap lista URLs como ⟦1⟧ y ⟦2⟧ porque el CMS nunca aprendió su dirección pública.",
+ "But lighthouse scores performance ⟦1⟧/⟦2⟧ on mobile.": {
+  "text": "Pero Lighthouse obtiene una puntuación de rendimiento ⟦1⟧/⟦2⟧ en dispositivos móviles.",
+  "machine": true
+ },
  "But links must have discernible text.": "Pero los enlaces deben tener texto discernible.",
  "But no content security policy.": {
   "text": "Pero no hay política de seguridad de contenidos.",
@@ -1250,6 +1282,10 @@
   "text": "Pero la página de inicio les dice a los motores de búsqueda que no la indexen.",
   "machine": true
  },
+ "But the start page took ⟦1⟧ ms to arrive.": {
+  "text": "Pero la página de inicio tardó ⟦1⟧ ms en llegar.",
+  "machine": true
+ },
  "But the start page's ⟦1⟧ tag has no lang, so screen readers guess the voice and browsers guess the translation.": "Pero la etiqueta ⟦1⟧ de la página de inicio no tiene lang, así que los lectores de pantalla adivinan la voz y los navegadores adivinan la traducción.",
  "But the TLS certificate expires in ⟦1⟧ days.": "Pero el certificado TLS caduca en ⟦1⟧ días.",
  "But the viewport sets maximum-scale=⟦1⟧ and user-scalable=no, so people can't pinch to zoom.": "Pero el viewport fija maximum-scale=⟦1⟧ y user-scalable=no, así que no se puede hacer zoom con los dedos.",
@@ -1259,6 +1295,10 @@
  "But the viewport sets maximum-scale=⟦1⟧, which can block pinch-zoom for people who need bigger text.": "Pero el viewport fija maximum-scale=⟦1⟧, lo que puede bloquear el zoom a quien necesita texto más grande.",
  "But the viewport sets maximum-scale=⟦1⟧, which can stop pinch-zoom in some browsers, even next to user-scalable=yes.": "Pero el viewport fija maximum-scale=⟦1⟧, lo que puede impedir el zoom en algunos navegadores, incluso junto a user-scalable=yes.",
  "But the viewport sets user-scalable=no, which blocks pinch-zoom for people who need larger text.": "Pero el viewport fija user-scalable=no, lo que bloquea el zoom a quien necesita texto más grande.",
+ "But the viewport stops people from zooming.": {
+  "text": "Pero la ventana gráfica impide que la gente haga zoom.",
+  "machine": true
+ },
  "But the viewport tag says user-scalable=no, so people who need larger text cannot pinch to zoom on a phone.": "Pero la etiqueta viewport dice user-scalable=no, así que quien necesita texto más grande no puede hacer zoom en el móvil.",
  "But the viewport tag sets maximum-scale=⟦1⟧ and user-scalable=no, so people with low vision cannot pinch to zoom on a phone.": "Pero la etiqueta viewport fija maximum-scale=⟦1⟧ y user-scalable=no, así que las personas con baja visión no pueden hacer zoom en el móvil.",
  "But the viewport tag sets user-scalable=no, so people on phones can't pinch to zoom.": "Pero la etiqueta viewport fija user-scalable=no, así que en el móvil no se puede hacer zoom con los dedos.",
@@ -1270,6 +1310,10 @@
  "But three scripts sit in the ⟦1⟧ of /en without async or defer, so nothing paints until they load.": "Pero hay tres scripts en el ⟦1⟧ de /en sin async ni defer, así que nada se pinta hasta que cargan.",
  "But tracking starts before the visitor chooses.": {
   "text": "Pero el seguimiento comienza antes de que el visitante elija.",
+  "machine": true
+ },
+ "But tracking starts on load and no banner asks first.": {
+  "text": "Pero el seguimiento comienza con la carga y ningún banner pregunta primero.",
   "machine": true
  },
  "But tracking tags load with no consent tool in the page.": {
@@ -1310,6 +1354,10 @@
  "Cache the home page HTML at a CDN or in the server.": "Cachea el HTML de la portada en una CDN o en el servidor.",
  "Cache the home page HTML at the edge.": "Cachea el HTML de la portada en el edge.",
  "Cache the home page HTML on the server or a CDN so the first byte lands under ⟦1⟧ s.": "Cachea el HTML de la portada en el servidor o en una CDN para que el primer byte llegue en menos de ⟦1⟧ s.",
+ "Cache the HTML at the edge, or speed up the server render.": {
+  "text": "Almacene en caché el HTML en el borde o acelere el procesamiento del servidor.",
+  "machine": true
+ },
  "Caldas points to a sitemap that ⟦1⟧s.": "Caldas apunta a un sitemap que da ⟦1⟧.",
  "Cali's ⟦1⟧ names a missing sitemap.": "El ⟦1⟧ de Cali nombra un sitemap que no existe.",
  "Can anyone send mail as your domain?": "¿Cualquiera puede enviar correo como tu dominio?",
@@ -1841,6 +1889,10 @@
   "text": "Complete las propiedades requeridas de cada tipo JSON-LD, luego pruébelo en...",
   "machine": true
  },
+ "Fill the required properties of each JSON-LD type, then test…": {
+  "text": "Complete las propiedades requeridas de cada tipo JSON-LD, luego pruebe...",
+  "machine": true
+ },
  "Filter by collect or gtag before you click anything.": "Filtra por collect o gtag antes de hacer clic en nada.",
  "Finance wants it committed by December.": "Finanzas lo quiere comprometido para diciembre.",
  "Find elements the way your users do with cy.getByRole()": "Encuentra elementos como lo hacen tus usuarios con cy.getByRole()",
@@ -2086,6 +2138,10 @@
   "text": "Asigne a cada página un título único de aproximadamente ⟦1⟧ caracteres: la página...",
   "machine": true
  },
+ "Give every page a unique title of about ⟦1⟧ characters: the…": {
+  "text": "Asigne a cada página un título único de aproximadamente ⟦1⟧ caracteres: el...",
+  "machine": true
+ },
  "Give every page a unique title that leads with its topic.": "Dale a cada página un título único que empiece por su tema.",
  "Give every page one h1 that names it, even a visually hidden one on a front page.": "Dale a cada página un h1 que la nombre, aunque en una portada esté visualmente oculto.",
  "Give images a size.": "Dale tamaño a las imágenes.",
@@ -2308,12 +2364,24 @@
   "text": "Mantenga todas las etiquetas hasta que se dé el consentimiento, o configure los valores predeterminados del Modo de consentimiento de Google v2 en denegado antes de que se cargue cualquier etiqueta...",
   "machine": true
  },
+ "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any…": {
+  "text": "Mantenga todas las etiquetas hasta que se dé el consentimiento o configure los valores predeterminados del Modo de consentimiento de Google v2 en denegado antes de cualquier...",
+  "machine": true
+ },
  "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before…": {
   "text": "Mantenga todas las etiquetas hasta que obtenga el consentimiento o configure los valores predeterminados del Modo de consentimiento de Google v2 en denegado antes...",
   "machine": true
  },
+ "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied…": {
+  "text": "Mantenga todas las etiquetas hasta que obtenga el consentimiento o establezca el modo de consentimiento de Google v2 como predeterminado en denegado...",
+  "machine": true
+ },
  "Hold every tag until consent, or set Google Consent Mode v2 defaults to…": {
   "text": "Mantenga todas las etiquetas hasta que dé su consentimiento o establezca el modo de consentimiento de Google v2 de forma predeterminada en...",
+  "machine": true
+ },
+ "Hold every tag until consent, or set Google Consent Mode v2…": {
+  "text": "Mantenga todas las etiquetas hasta el consentimiento o configure el Modo de consentimiento de Google v2...",
   "machine": true
  },
  "Horror headers, Accessibility card.": "Cabeceras de terror, tarjeta de accesibilidad.",
@@ -2825,6 +2893,10 @@
   "text": "Cargue el seguimiento solo después de una elección de consentimiento, o use el Modo de consentimiento v2 para que las etiquetas esperen...",
   "machine": true
  },
+ "Load tracking only after a consent choice, or use Consent Mode v2 so tags…": {
+  "text": "Cargue el seguimiento solo después de una elección de consentimiento, o use el Modo de consentimiento v2 para que las etiquetas...",
+  "machine": true
+ },
  "Load tracking only after a consent choice, or use Consent Mode v2 so…": {
   "text": "Cargue el seguimiento solo después de una elección de consentimiento, o use el Modo de consentimiento v2 para...",
   "machine": true
@@ -3216,6 +3288,14 @@
  "Open every link on your home page.": "Abre cada enlace de tu página de inicio.",
  "Open every Sitemap: line in ⟦1⟧ after each release.": "Abre cada línea Sitemap: de ⟦1⟧ tras cada lanzamiento.",
  "Open one translated page and check that it links to every language version, itself included.": "Abre una página traducida y comprueba que enlaza a todas las versiones de idioma, incluida ella misma.",
+ "Open PageSpeed Insights for this URL and work through its opportunities, largest savings first.": {
+  "text": "Abra PageSpeed ​​Insights para esta URL y aproveche sus oportunidades; primero, los mayores ahorros.",
+  "machine": true
+ },
+ "Open PageSpeed Insights for this URL and work through its opportunities, largest…": {
+  "text": "Abra PageSpeed ​​Insights para esta URL y analice sus oportunidades, las más grandes...",
+  "machine": true
+ },
  "Open the full report: ⟦1⟧": "Abre el informe completo: ⟦1⟧",
  "Open the Pages report in Search Console and filter it by your sitemap.": "Abre el informe Páginas de Search Console y fíltralo por tu sitemap.",
  "Open the PDFs and language links on your home page, request your error page, and search your templates for unfilled placeholders.": "Abre los PDF y los enlaces de idioma de tu página de inicio, pide tu página de error y busca en tus plantillas marcadores sin rellenar.",
@@ -3321,6 +3401,14 @@
  },
  "Pasto sends each visit to two GA4 properties.": "Pasto envía cada visita a dos propiedades GA4.",
  "Payback Coupon Activator ⟦1⟧:": "Payback Coupon Activator ⟦1⟧:",
+ "People need to zoom.": {
+  "text": "La gente necesita hacer zoom.",
+  "machine": true
+ },
+ "People…": {
+  "text": "Gente…",
+  "machine": true
+ },
  "Pereira's feature policy allows every origin.": "La política de funciones de Pereira permite cualquier origen.",
  "Performance card.": "Tarjeta de rendimiento.",
  "PerplexityBot Allow: / Sitemap: ⟦1⟧": "PerplexityBot Allow: / Sitemap: ⟦1⟧",
@@ -3576,6 +3664,10 @@
  "Relevance ⟦1⟧ (formerly SEO Week), the premier AI Search conference, takes place April ⟦2⟧–⟦3⟧, ⟦4⟧, at Halo […] The post Press Release:": "Relevance ⟦1⟧ (antes SEO Week), la principal conferencia de búsqueda con IA, se celebra del ⟦2⟧ al ⟦3⟧ de abril de ⟦4⟧ en Halo […] La entrada Comunicado de prensa:",
  "Remove ⟦1⟧ UA calls.": "Quita ⟦1⟧ llamadas UA.",
  "Remove it, and write a real description for each key page instead.": "Quítala y escribe en su lugar una description real para cada página clave.",
+ "Remove maximum-scale and user-scalable=no from the viewport tag.": {
+  "text": "Elimine la escala máxima y escalable por el usuario = no de la etiqueta de la ventana gráfica.",
+  "machine": true
+ },
  "Remove positive tabindex values and order the HTML the way people should move through it.": "Quita los tabindex positivos y ordena el HTML como la gente debería recorrerlo.",
  "Remove retired UA- tags and keep the GA4 one.": "Quita las etiquetas UA- retiradas y deja la de GA4.",
  "Remove the old ⟦1⟧ tags: a request and cookies for data no one receives.": "Quita las etiquetas ⟦1⟧ antiguas: una petición y cookies para datos que nadie recibe.",
@@ -3609,6 +3701,10 @@
  },
  "Resize images to at most twice the width they are shown at, and give phones smaller files with srcset.": {
   "text": "Cambie el tamaño de las imágenes a un máximo del doble del ancho en el que se muestran y proporcione a los teléfonos archivos más pequeños con srcset.",
+  "machine": true
+ },
+ "Resize images to at most twice the width they are shown at, and give phones smaller files…": {
+  "text": "Cambie el tamaño de las imágenes a, como máximo, el doble del ancho en el que se muestran y proporcione a los teléfonos archivos más pequeños...",
   "machine": true
  },
  "Resize images to at most twice the width they are shown at, and give phones smaller…": {
@@ -3963,6 +4059,14 @@
  },
  "Serve a ⟦1⟧ with a Sitemap: line.": "Publica un ⟦1⟧ con una línea Sitemap:.",
  "Serve the full chain: leaf plus intermediates.": "Sirve la cadena completa: certificado final más intermedios.",
+ "Serve WebP or AVIF from the CDN or image service; it is about ⟦1⟧ smaller than JPEG at the same quality.": {
+  "text": "Servir WebP o AVIF desde el CDN o servicio de imágenes; es aproximadamente ⟦1⟧ más pequeño que JPEG con la misma calidad.",
+  "machine": true
+ },
+ "Serve WebP or AVIF from the CDN or image service; it is about ⟦1⟧…": {
+  "text": "Servir WebP o AVIF desde el CDN o servicio de imágenes; se trata de ⟦1⟧…",
+  "machine": true
+ },
  "Served as /⟦1⟧.": "Servido como /⟦1⟧.",
  "Server-render the main text and headings.": "Renderiza en el servidor el texto principal y los encabezados.",
  "Set ⟦1⟧ on the ⟦2⟧ tag of every page.": "Pon ⟦1⟧ en la etiqueta ⟦2⟧ de cada página.",
@@ -4118,6 +4222,14 @@
  "Start with HSTS, X-Content-Type-Options: nosniff, and frame-ancestors 'self'.": "Empieza con HSTS, X-Content-Type-Options: nosniff y frame-ancestors 'self'.",
  "Start with one Organization block on the home page: name, url, logo, and sameAs to your official profiles.": "Empieza con un bloque Organization en la home: name, url, logo y sameAs a tus perfiles oficiales.",
  "Start with the home page and your ten most visited: one sentence each on what the reader will find.": "Empieza por la portada y tus diez páginas más visitadas: una frase por página sobre lo que encontrará el lector.",
+ "Start with the largest image on the first screen: size it, compress it, and preload it.": {
+  "text": "Comience con la imagen más grande en la primera pantalla: dimensione, comprímala y precárguela.",
+  "machine": true
+ },
+ "Start with the largest image on the first screen: size it, compress…": {
+  "text": "Comience con la imagen más grande en la primera pantalla: dimensione, comprímala…",
+  "machine": true
+ },
  "Start with the server: cache the HTML.": "Empieza por el servidor: cachea el HTML.",
  "Start your CSP in Report-Only.": "Empieza tu CSP en Report-Only.",
  "Starting today, Cypress Cloud webhooks can send two new events when a report finishes processing: * run.accessibility.completed for Cypress Accessibility * run.uiCoverage.completed for UI Coverage They join the existing run.completed…": "A partir de hoy, los webhooks de Cypress Cloud pueden enviar dos eventos nuevos cuando un informe termina de procesarse: * run.accessibility.completed para Cypress Accessibility * run.uiCoverage.completed para UI Coverage Se suman al ya existente run.completed…",
@@ -4286,6 +4398,10 @@
   "machine": true
  },
  "The gap: hreflang.": "El punto débil: hreflang.",
+ "The gap: image formats.": {
+  "text": "La brecha: formatos de imagen.",
+  "machine": true
+ },
  "The gap: its WebSite JSON-LD has no name, the property search uses for the site name in results.": "El hueco: su WebSite en JSON-LD no tiene name, la propiedad que usa el buscador para el nombre del sitio en los resultados.",
  "The gap: layout shift.": {
   "text": "La brecha: cambio de diseño.",
@@ -4319,6 +4435,14 @@
   "machine": true
  },
  "The gap: page titles.": "El punto débil: títulos de página.",
+ "The gap: pinch-zoom.": {
+  "text": "La brecha: pellizco-zoom.",
+  "machine": true
+ },
+ "The gap: real-user speed.": {
+  "text": "La brecha: la velocidad del usuario real.",
+  "machine": true
+ },
  "The gap: schema fields.": "El punto débil: campos de schema.",
  "The gap: search.": {
   "text": "La brecha: la búsqueda.",
@@ -4326,6 +4450,10 @@
  },
  "The gap: security.": {
   "text": "La brecha: la seguridad.",
+  "machine": true
+ },
+ "The gap: speed.": {
+  "text": "La brecha: la velocidad.",
   "machine": true
  },
  "The gap: tap targets.": {
@@ -4860,6 +4988,10 @@
  "Use it:": "Úsala:",
  "Use native HTML elements first.": {
   "text": "Utilice primero elementos HTML nativos.",
+  "machine": true
+ },
+ "Use responsive CSS (max-width:": {
+  "text": "Utilice CSS responsivo (ancho máximo:",
   "machine": true
  },
  "Use strict-origin-when-cross-origin.": "Usa strict-origin-when-cross-origin.",
@@ -5489,6 +5621,14 @@
  "Word of the day card. hreflang: the right page for each language.": "Tarjeta de la palabra del día. hreflang: la página correcta para cada idioma.",
  "Word of the day:": "Palabra del día:",
  "Word of the day: hreflang: the right page for each language.": "Palabra del día: hreflang, la página correcta para cada idioma.",
+ "Work through the listed checks: titles and descriptions, canonicals, links, sitemap, structured data, and share cards.": {
+  "text": "Revise las comprobaciones enumeradas: títulos y descripciones, canónicos, enlaces, mapa del sitio, datos estructurados y tarjetas para compartir.",
+  "machine": true
+ },
+ "Work through the listed checks: titles and descriptions, canonicals, links, sitemap, structured data, and…": {
+  "text": "Revise las comprobaciones enumeradas: títulos y descripciones, canónicos, enlaces, mapa del sitio, datos estructurados y...",
+  "machine": true
+ },
  "Works in any terminal that supports the kitty graphics protocol, fully cross-platform on macOS, Linux and Windows.": "Funciona en cualquier terminal compatible con el protocolo de gráficos de kitty, totalmente multiplataforma en macOS, Linux y Windows.",
  "Works in Claude Code, Codex and any agent that reads ⟦1⟧.": {
   "text": "Funciona en Claude Code, Codex y cualquier agente que lea ⟦1⟧.",
@@ -5517,6 +5657,14 @@
  "Write a description of about ⟦1⟧ characters for each key page, so you choose the snippet, not the crawler.": "Escribe una descripción de unos ⟦1⟧ caracteres para cada página clave, así eliges tú el snippet y no el rastreador.",
  "Write a description of about ⟦1⟧ characters for each key page, so you choose the snippet, not the…": {
   "text": "Escribe una descripción de aproximadamente ⟦1⟧ caracteres para cada página clave, de modo que elijas el fragmento, no el...",
+  "machine": true
+ },
+ "Write a description of about ⟦1⟧ characters for each key page, so you choose the…": {
+  "text": "Escribe una descripción de aproximadamente ⟦1⟧ caracteres para cada página clave, de modo que elijas...",
+  "machine": true
+ },
+ "Write a description of about ⟦1⟧ characters for each key page, so you…": {
+  "text": "Escriba una descripción de aproximadamente ⟦1⟧ caracteres para cada página clave, de modo que...",
   "machine": true
  },
  "Write a description of about ⟦1⟧ characters for each key page, so…": {

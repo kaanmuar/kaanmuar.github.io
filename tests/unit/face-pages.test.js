@@ -54,7 +54,9 @@ test('a face page carries rel="me" to its Mastodon profile only once the account
 test('the guide footer, the review facts, llms.txt and the hub list every account of both faces, the Live Reports channels, and no other', () => {
 	const sources = {
 		'qa-review-guide.html footer': read('qa-review-guide.html').split('<footer>')[1].split('</footer>')[0],
-		'qa-review.html Elsewhere': read('qa-review.html').split('<dt>Elsewhere</dt>')[1].split('</dl>')[0],
+		'qa-review.html Elsewhere': read('qa-review.html')
+			.split('<summary>Elsewhere</summary>')[1]
+			.split('</details>')[0],
 		'qa-review.html sameAs': read('qa-review.html')
 			.split('"sameAs": [')[1]
 			.split(']')[0]

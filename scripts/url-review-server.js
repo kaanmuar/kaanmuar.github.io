@@ -29,6 +29,7 @@ const threats = require('../functions/url-review-threats');
 const fixDiffDesk = require('../functions/url-review-fix-diff-desk');
 const indexnowDeskWire = require('../functions/url-review-indexnow-desk-wire');
 const reviewMap = require('../functions/url-review-map');
+const placesNearby = require('../functions/url-review-nearby');
 const localSoftQuota = softQuota.memoryStore();
 
 // Keys deployed through Secret Manager are kept locally in functions/.secret.local, as the emulator reads them.
@@ -201,7 +202,9 @@ function readThreatsLocal() {
 				const item = threats.normalizeRecord(JSON.parse(line));
 				map.set(item.id, item);
 			});
-	} catch (error) { /* empty */ }
+	} catch (error) {
+		/* empty */
+	}
 	return Array.from(map.values());
 }
 
@@ -401,9 +404,7 @@ async function localSignIn(req, res, pathName, origin, deviceHint) {
 	if (pathName === '/auth/provider') {
 		let decoded = null;
 		try {
-			decoded = await auth.lookupIdToken(process.env.FIREBASE_WEB_KEY)(
-				String(body.idToken || '')
-			);
+			decoded = await auth.lookupIdToken(process.env.FIREBASE_WEB_KEY)(String(body.idToken || ''));
 		} catch (error) {
 			sendJson(res, 401, { error: 'That sign-in was not accepted. Try again.' }, origin, deviceHint);
 			return;
@@ -577,10 +578,10 @@ const server = http.createServer(async (req, res) => {
 		const payload = rawMap
 			? reviewMap.buildGlobalMapPayload(rawMap, Object.fromEntries(url.searchParams))
 			: await reviewMap.loadGlobalMapPayload({
-				storage: null,
-				fetch: process.env.URL_REVIEW_LIVE_MAP === '1' ? global.fetch : false,
-				query: Object.fromEntries(url.searchParams),
-			});
+					storage: null,
+					fetch: process.env.URL_REVIEW_LIVE_MAP === '1' ? global.fetch : false,
+					query: Object.fromEntries(url.searchParams),
+				});
 		sendJson(res, 200, payload, origin, deviceHint);
 		return;
 	}
@@ -589,11 +590,7 @@ const server = http.createServer(async (req, res) => {
 			sendJson(res, 401, { error: 'Sign in with the operator account.' }, origin, deviceHint);
 			return;
 		}
-		const payload = reviewMap.buildDeskMapData(
-			readThreatsLocal(),
-			readStore(),
-			Object.fromEntries(url.searchParams)
-		);
+		const payload = reviewMap.buildDeskMapData(readThreatsLocal(), readStore(), Object.fromEntries(url.searchParams));
 		sendJson(res, 200, payload, origin, deviceHint);
 		return;
 	}
@@ -630,11 +627,13 @@ const server = http.createServer(async (req, res) => {
 			sendJson(res, 404, { error: 'That threat entry was not found.' }, origin, deviceHint);
 			return;
 		}
-		const next = threats.normalizeRecord(Object.assign({}, prev, {
-			delist_status: tBody.delist_status != null ? tBody.delist_status : prev.delist_status,
-			note: tBody.note != null ? tBody.note : prev.note,
-			public_ok: typeof tBody.public_ok === 'boolean' ? tBody.public_ok : prev.public_ok
-		}));
+		const next = threats.normalizeRecord(
+			Object.assign({}, prev, {
+				delist_status: tBody.delist_status != null ? tBody.delist_status : prev.delist_status,
+				note: tBody.note != null ? tBody.note : prev.note,
+				public_ok: typeof tBody.public_ok === 'boolean' ? tBody.public_ok : prev.public_ok,
+			})
+		);
 		fs.mkdirSync(path.dirname(THREAT_FILE), { recursive: true });
 		fs.appendFileSync(THREAT_FILE, JSON.stringify(next) + '\n');
 		sendJson(res, 200, { ok: true, item: next }, origin, deviceHint);
@@ -681,17 +680,12 @@ const server = http.createServer(async (req, res) => {
 				sendJson(res, this.code || 200, body, origin, deviceHint);
 			},
 		};
-		await indexnowDeskWire.handleFixDiffIndexNow(
-			{ body: inBody },
-			mockRes,
-			'local-desk',
-			{
-				db: null,
-				env: process.env,
-				fetch: globalThis.fetch,
-				nowMs: Date.now(),
-			}
-		);
+		await indexnowDeskWire.handleFixDiffIndexNow({ body: inBody }, mockRes, 'local-desk', {
+			db: null,
+			env: process.env,
+			fetch: globalThis.fetch,
+			nowMs: Date.now(),
+		});
 		return;
 	}
 	if (req.method === 'POST' && url.pathname === '/desk/fix-diff') {
@@ -725,7 +719,13 @@ const server = http.createServer(async (req, res) => {
 			packStatus: pack.status,
 		});
 		const verify = deskOutcomes.verifyView(pack, {});
-		sendJson(res, 200, { ok: true, pack: Object.assign(pack, { outcomes, verify }), outcomes, verify }, origin, deviceHint);
+		sendJson(
+			res,
+			200,
+			{ ok: true, pack: Object.assign(pack, { outcomes, verify }), outcomes, verify },
+			origin,
+			deviceHint
+		);
 		return;
 	}
 	if (req.method === 'GET' && url.pathname === '/desk/data') {
@@ -1039,55 +1039,14 @@ const server = http.createServer(async (req, res) => {
 			req.method === 'GET' ? null : localAuthOpts(req)
 		);
 		const campaignOn = campaignClaim.active(process.env);
-		let claimedFree = false;
-		let live = found;
-		if (!access.ok && !access.locked && access.email && req.method === 'POST') {
-			try {
-				const claims = (global.__blowPushClaims = global.__blowPushClaims || new Map());
-				const claimed = await campaignClaim.claim(
-					{
-						collection: (name) => ({
-							doc: (docId) => ({ id: docId, path: name + '/' + docId, _col: name }),
-						}),
-						runTransaction: async (fn) => {
-							const writes = [];
-							const tx = {
-								get: async (ref) => {
-									if (ref._col === 'url_reviews') {
-										const row = readStore().find((item) => item && item.id === ref.id);
-										return { exists: !!row, data: () => Object.assign({}, row) };
-									}
-									const mark = claims.get(ref.id);
-									return { exists: !!mark, data: () => Object.assign({}, mark) };
-								},
-								set: (ref, data, opts) => writes.push({ ref, data, merge: !!(opts && opts.merge) }),
-							};
-							const out = await fn(tx);
-							for (const write of writes) {
-								if (write.ref._col === 'url_reviews') updateRecord(write.ref.id, write.data);
-								else claims.set(write.ref.id, Object.assign({}, write.data));
-							}
-							return out;
-						},
-					},
-					{ email: access.email, reportId: found.id, row: Object.assign({}, found) }
-				);
-				if (claimed && claimed.ok) {
-					claimedFree = true;
-					live = Object.assign({}, found, claimed.patch || { paid: true, free: true, priceUsd: 0 });
-				}
-			} catch (error) {
-				console.error('Campaign free claim failed:', error);
-			}
-		}
+		// #5231: first-view grant is on the done stream only — reopen stays frosted for unpaid.
+		const live = found;
 		if (access.locked) {
 			sendJson(
 				res,
 				access.status,
 				{
-					error: campaignOn
-						? 'Sign in or create an account to open your free report — view, download, export and share.'
-						: access.error,
+					error: access.error,
 					signIn: true,
 					locked: true,
 					campaignFree: campaignOn,
@@ -1103,7 +1062,7 @@ const server = http.createServer(async (req, res) => {
 			return;
 		}
 		const addons = addonsOf(found.id);
-		if (!access.ok && !claimedFree) {
+		if (!access.ok) {
 			let priced = { usd: core.PRICE_PER_FRAMEWORK, frameworks: [] };
 			try {
 				priced = core.priceForReport(
@@ -1183,7 +1142,6 @@ const server = http.createServer(async (req, res) => {
 					frameworks: live.frameworks,
 					paid: true,
 					free: live.free === true,
-					campaignClaimed: claimedFree || undefined,
 					addons,
 				},
 				versus ? { versus } : {}
@@ -1863,6 +1821,88 @@ const server = http.createServer(async (req, res) => {
 		}
 		return;
 	}
+	if (req.method === 'POST' && url.pathname === '/review/places/autocomplete') {
+		let body = {};
+		try {
+			body = await readBody(req);
+		} catch (error) {
+			sendJson(res, error.status || 400, { error: error.message }, origin, deviceHint);
+			return;
+		}
+		const human = core.humanCheck(body, req.headers);
+		if (!human.ok) {
+			sendJson(res, 403, { error: human.message }, origin, deviceFrom(req, body));
+			return;
+		}
+		if (!process.env.PLACES_KEY) {
+			sendJson(res, 503, { error: 'Business search is not available right now.' }, origin, deviceFrom(req, body));
+			return;
+		}
+		try {
+			const out = await placesNearby.autocomplete({
+				input: body.input,
+				sessionToken: body.sessionToken,
+				languageCode: body.languageCode || body.lang,
+				key: process.env.PLACES_KEY,
+				fetch: global.fetch,
+			});
+			if (!out.ok) {
+				sendJson(res, 502, { error: out.error || 'Autocomplete failed.' }, origin, deviceFrom(req, body));
+				return;
+			}
+			sendJson(res, 200, { suggestions: out.suggestions || [] }, origin, deviceFrom(req, body));
+		} catch (error) {
+			sendJson(res, 502, { error: 'Business search failed.' }, origin, deviceFrom(req, body));
+		}
+		return;
+	}
+	if (req.method === 'POST' && url.pathname === '/review/places/resolve') {
+		let body = {};
+		try {
+			body = await readBody(req);
+		} catch (error) {
+			sendJson(res, error.status || 400, { error: error.message }, origin, deviceHint);
+			return;
+		}
+		const human = core.humanCheck(body, req.headers);
+		if (!human.ok) {
+			sendJson(res, 403, { error: human.message }, origin, deviceFrom(req, body));
+			return;
+		}
+		if (!process.env.PLACES_KEY) {
+			sendJson(res, 503, { error: 'Business search is not available right now.' }, origin, deviceFrom(req, body));
+			return;
+		}
+		const placeId = placesNearby.normalizePlaceId(body.placeId);
+		if (!placeId) {
+			sendJson(res, 400, { error: 'Pick a business from the list.' }, origin, deviceFrom(req, body));
+			return;
+		}
+		try {
+			const out = await placesNearby.resolvePlaceWebsite(placeId, process.env.PLACES_KEY, global.fetch);
+			if (!out.ok || !out.url) {
+				sendJson(
+					res,
+					404,
+					{ error: out.error || 'That business has no public website link on Maps.' },
+					origin,
+					deviceFrom(req, body)
+				);
+				return;
+			}
+			await core.assertPublic(new URL(out.url).hostname);
+			sendJson(res, 200, { url: out.url, host: out.host, placeId: out.placeId }, origin, deviceFrom(req, body));
+		} catch (error) {
+			sendJson(
+				res,
+				400,
+				{ error: error.message || 'That address is not a public website.' },
+				origin,
+				deviceFrom(req, body)
+			);
+		}
+		return;
+	}
 	if (req.method === 'POST' && url.pathname === '/review/preview') {
 		let body = {};
 		try {
@@ -1935,6 +1975,8 @@ const server = http.createServer(async (req, res) => {
 				maxPages: core.SOFT_PREVIEW_PAGES,
 				maxDepth: core.SOFT_PREVIEW_DEPTH,
 				pageLang: intake.value.pageLang,
+				mapsPlaceId: intake.value.mapsPlaceId || '',
+				places: process.env.PLACES_KEY ? (request) => core.placesSearch(request, process.env.PLACES_KEY) : undefined,
 				browse: process.env.CHROME_PATH ? (job) => require('../functions/url-review-browser').browse(job) : undefined,
 				pagespeed: process.env.PAGESPEED_KEY ? (url) => core.pageSpeed(url, process.env.PAGESPEED_KEY) : undefined,
 				crux:
@@ -1942,7 +1984,20 @@ const server = http.createServer(async (req, res) => {
 						? (url) => core.cruxHistory(url, process.env.CRUX_KEY || process.env.PAGESPEED_KEY)
 						: undefined,
 				webrisk: process.env.WEBRISK_KEY ? (url) => core.webRisk(url, process.env.WEBRISK_KEY) : undefined,
+				places: process.env.PLACES_KEY
+					? async (request) => core.placesSearch(request, process.env.PLACES_KEY).catch(() => ({ ok: false }))
+					: undefined,
 			});
+			if (process.env.PLACES_KEY && report.mapsPlaceId && !report.rivals) {
+				const rows = await placesNearby.nearbyRivals({
+					placeId: report.mapsPlaceId,
+					key: process.env.PLACES_KEY,
+					ownHost: report.host,
+					fetch: global.fetch,
+				});
+				const seed = placesNearby.rivalsSeed(rows);
+				if (seed) report.rivals = seed;
+			}
 			const record = core.intakeRecord(intake.value, report, {
 				ip,
 				deviceId,
@@ -1963,6 +2018,7 @@ const server = http.createServer(async (req, res) => {
 				priceUsd: 0,
 				softLeft: quota.left,
 				softCap: quota.cap,
+				localCategoryPanel: report.localCategoryPanel || null,
 			});
 			res.end();
 		} catch (error) {
@@ -2200,15 +2256,53 @@ const server = http.createServer(async (req, res) => {
 		if (history) report.history = history;
 		if (base) report.compare = compare.compareSites(base.report, report);
 		writeRecord(record);
-		const shown =
-			record.paid === true
-				? report
-				: Object.assign(core.previewReport(report), report.compare ? { compare: report.compare } : {});
+		let campaignOnce = false;
+		if (record.paid !== true && campaignClaim.active(process.env)) {
+			try {
+				const claims = (global.__blowPushClaims = global.__blowPushClaims || new Map());
+				const claimed = await campaignClaim.claim(
+					{
+						collection: (name) => ({
+							doc: (docId) => ({ id: docId, path: name + '/' + docId, _col: name }),
+						}),
+						runTransaction: async (fn) => {
+							const writes = [];
+							const tx = {
+								get: async (ref) => {
+									if (ref._col === 'url_reviews') {
+										const row = readStore().find((item) => item && item.id === ref.id);
+										return { exists: !!row, data: () => Object.assign({}, row) };
+									}
+									const mark = claims.get(ref.id);
+									return { exists: !!mark, data: () => Object.assign({}, mark) };
+								},
+								set: (ref, data, opts) => writes.push({ ref, data, merge: !!(opts && opts.merge) }),
+							};
+							const out = await fn(tx);
+							for (const write of writes) {
+								if (write.ref._col === 'url_reviews') updateRecord(write.ref.id, write.data);
+								else claims.set(write.ref.id, Object.assign({}, write.data));
+							}
+							return out;
+						},
+					},
+					{ email: intake.value.email, reportId: report.id, row: Object.assign({ id: report.id }, record) }
+				);
+				if (claimed && claimed.ok) campaignOnce = true;
+			} catch (error) {
+				console.error('Campaign free claim failed:', error);
+			}
+		}
+		const openFull = record.paid === true || campaignOnce;
+		const shown = openFull
+			? report
+			: Object.assign(core.previewReport(report), report.compare ? { compare: report.compare } : {});
 		line(res, {
 			type: 'done',
 			report: shown,
 			frameworks: record.frameworks,
-			paid: record.paid === true,
+			paid: openFull,
+			campaignOnce: campaignOnce || undefined,
 			priceUsd: record.priceUsd,
 		});
 		res.end();

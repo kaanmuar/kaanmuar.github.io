@@ -5062,6 +5062,23 @@ namespace QaLab
 					'\n</script>\n',
 			});
 		if (kit.llmsTxt) files.push({ path: 'fix-kit/llms.txt', content: kit.llmsTxt });
+		const localPack = report && report.localFixPack;
+		if (localPack && localPack.jsonLd) {
+			files.push({
+				path: 'fix-kit/local-business.html',
+				content:
+					'<!-- Local fix pack (#5188): site facts only. Paste inside <head> and validate at https://validator.schema.org -->\n<script type="application/ld+json">\n' +
+					JSON.stringify(localPack.jsonLd, null, 2) +
+					'\n</script>\n',
+			});
+		}
+		if (localPack && localPack.llmsTxt) files.push({ path: 'fix-kit/local-llms.txt', content: localPack.llmsTxt });
+		if (localPack && localPack.utmWebsiteUrl)
+			files.push({
+				path: 'fix-kit/maps-website-url.txt',
+				content:
+					'# Website link for Google Business Profile (Maps organic)\n' + localPack.utmWebsiteUrl + '\n',
+			});
 		if (kit.securityTxt) files.push({ path: 'fix-kit/.well-known/security.txt', content: kit.securityTxt });
 		if ((kit.dns || []).length)
 			files.push({

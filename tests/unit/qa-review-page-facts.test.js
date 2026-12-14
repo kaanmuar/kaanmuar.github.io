@@ -15,10 +15,15 @@ const PAGES = [
 	'qa-review-it.html',
 ];
 const read = (file) => fs.readFileSync(path.join(ROOT, file), 'utf8');
-const facts = (file) => {
+	const facts = (file) => {
 	const html = read(file);
 	const a = html.indexOf('<details class="card service-facts" id="service-facts">');
-	return html.slice(a, html.indexOf('</details>', a));
+	const marker = '<div class="service-facts-topics">';
+	const topics = html.indexOf(marker, a);
+	assert.ok(topics > a, file + ' has topic dropdowns');
+	const close = html.indexOf('</div>\n    </details>', topics);
+	assert.ok(close > topics, file + ' closes service-facts');
+	return html.slice(a, close + '</div>\n    </details>'.length);
 };
 
 test("the splash and the page promise the report within the server's deadline (#3324)", () => {

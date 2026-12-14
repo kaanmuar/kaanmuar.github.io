@@ -28,9 +28,12 @@
 		['tiktok', 'TikTok'],
 		['telegram', 'Telegram'],
 		['reddit', 'Reddit'],
+		['devto', 'DEV'],
+		['qiita', 'Qiita'],
 	];
 	// The networks open-social-queue.js posts to, which leaves a slot it missed by more than 12 hours. Bluesky,
 	// Mastodon, Threads, Telegram and Reddit have no calendar slot of their own: they post the X caption at the x slot.
+	// DEV and Qiita post articles/drafts from their own queues (#2326, #5184), not the X slot.
 	const DIRECT = {
 		bluesky: 'Bluesky API',
 		mastodon: 'Mastodon API',
@@ -39,6 +42,8 @@
 		'instagram-story': 'Instagram API',
 		telegram: 'Telegram Bot API',
 		reddit: 'Reddit app',
+		devto: 'DEV API',
+		qiita: 'Qiita API',
 	};
 	const AT_X = ['bluesky', 'mastodon', 'threads', 'telegram', 'reddit'];
 	const DIRECT_MISSED_MS = 12 * 3600000;

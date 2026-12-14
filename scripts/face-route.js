@@ -99,6 +99,7 @@ const SECRETS = [
 	'FACEBOOK_PAGE_ID',
 	'FACEBOOK_PAGE_TOKEN',
 	'DEVTO_API_KEY',
+	'QIITA_TOKEN',
 ];
 
 // A face's view of the environment: its own secrets under their plain names, never another face's.

@@ -20,6 +20,7 @@ const hackSigns = require('./url-review-hack-signs');
 const targeted = require('./url-review-targeted');
 const geoAgent = require('./url-review-geo-agent');
 const geoCitation = require('./url-review-geo-citation');
+const localGeo = require('./url-review-local-geo');
 const geoEntity = require('./url-review-geo-entity');
 const carbonModel = require('./url-review-carbon');
 const gscOutcomes = require('./url-review-gsc-outcomes');
@@ -1764,6 +1765,43 @@ function localChecks(local, host, add) {
 		);
 	else
 		add('SEO', 'pass', 'info', 'local-nap', say('local-nap.pass.title'), say('local-nap.pass.evidence'), '', { cases });
+	const cat = local.category;
+	const mapsLabel = local.categoryPanel && local.categoryPanel.maps;
+	if (local.placeId && mapsLabel) {
+		if (!cat || !cat.siteType)
+			add(
+				'SEO',
+				'risk',
+				'low',
+				'local-category',
+				say('local-category.no-schema.title'),
+				say('local-category.no-schema.evidence', { maps: mapsLabel, host }),
+				say('local-category.no-schema.fix', { host }),
+				{ effort: 'hours', cases }
+			);
+		else if (cat.aligned === true)
+			add(
+				'SEO',
+				'pass',
+				'info',
+				'local-category',
+				say('local-category.pass.title'),
+				say('local-category.pass.evidence', { maps: mapsLabel, site: cat.siteType, host }),
+				'',
+				{ cases }
+			);
+		else if (cat.aligned === false)
+			add(
+				'SEO',
+				'risk',
+				'medium',
+				'local-category',
+				say('local-category.mismatch.title'),
+				say('local-category.mismatch.evidence', { maps: mapsLabel, site: cat.siteType, host }),
+				say('local-category.mismatch.fix', { host }),
+				{ effort: 'hours', cases }
+			);
+	}
 	if (differ.hours && differ.hours.length)
 		add(
 			'SEO',
@@ -2426,6 +2464,7 @@ function analyze(input) {
 
 	const { schemaTypes } = seoLane.schemaFindings(read, add);
 	localChecks(extras.local, host, add);
+	localGeo.findings(extras.local, host, geoAdd);
 
 	const social = face.social || {};
 	seoLane.socialFindings({ face, home, extras }, add);

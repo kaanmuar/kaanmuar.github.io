@@ -49,7 +49,16 @@ function criticalSecurity(report) {
 
 // The Google Maps finding (#2067) a notice to a local business opens with (#2119): the worst one, as a key of the
 // mail's local copy, or "" when the review found none.
-const LOCAL_ORDER = ['local-status', 'local-website', 'local-hours', 'local-nap', 'local-utm', 'local-profile'];
+const LOCAL_ORDER = [
+	'local-status',
+	'local-website',
+	'local-geo-conflict',
+	'local-category',
+	'local-hours',
+	'local-nap',
+	'local-utm',
+	'local-profile',
+];
 const SEVERITY = { critical: 4, high: 3, medium: 2, low: 1 };
 function localLead(report) {
 	const found = ((report && report.insights && report.insights.findings) || []).filter(
@@ -63,6 +72,8 @@ function localLead(report) {
 		return (
 			name + '_' + (worst.verdict === 'fail' ? 'fail' : name === 'website' && worst.severity === 'low' ? 'low' : 'risk')
 		);
+	if (name === 'category') return worst.severity === 'low' ? 'category_no_schema' : 'category_mismatch';
+	if (name === 'geo-conflict') return 'geo_conflict';
 	return name;
 }
 

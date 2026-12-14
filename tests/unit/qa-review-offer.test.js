@@ -24,6 +24,9 @@ test('offer copy keys exist in six languages (#4308)', () => {
 			'offerFullLine',
 			'offerLocalCompareLead',
 			'offerLocalCompareNote',
+			'offerLocalFixPack',
+			'offerLocalFixPackBody',
+			'offerLocalFixPackIncluded',
 			'offerFreeSignIn',
 			'offerFreeSignInBody',
 			'offerFreeSignInStatus',
@@ -34,7 +37,10 @@ test('offer copy keys exist in six languages (#4308)', () => {
 	const en = loadCopy('en-US');
 	assert.match(en.t('offerFullLine'), /19 USD/);
 	assert.match(en.t('offerLocalCompareLead'), /9 USD/);
+	assert.match(en.t('offerLocalCompareLead'), /Maps/i);
+	assert.match(en.t('offerLocalCompareNote'), /Maps/i);
 	assert.match(en.t('offerLocalCompareNote'), /BrightLocal/);
+	assert.match(en.t('offerLocalFixPack', { usd: 9 }), /9 USD/);
 	assert.match(en.t('offerFreeSignIn'), /Sign in to open your free report/);
 });
 
@@ -44,6 +50,9 @@ test('paintOffer paints fix-list primary and local compare hook (#4308)', () => 
 	assert.match(source, /local-'/, 'local detection must key off local-* findings');
 	assert.ok(source.includes('offer-secondary'), 'full report must be a secondary line');
 	assert.ok(source.includes('offer-local-compare'), 'local compare line must render');
+	assert.ok(source.includes('LOCAL_FIXPACK_USD'), 'local fix pack price constant');
+	assert.ok(source.includes('purpose=local-fixpack'), 'local fix pack checkout link');
+	assert.ok(source.includes('offerLocalFixPackIncluded'), 'full report must note included pack');
 	assert.ok(source.includes('data-offer="compare"') && source.includes('#compare'), 'compare must link to compare UI');
 	assert.ok(source.includes('offer offer-full" data-offer="fixlist"'), 'fix list must be offer-full');
 	assert.ok(source.includes('data-offer="free-sign-in"'), 'campaign free unlock must offer sign-in');

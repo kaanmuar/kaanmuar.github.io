@@ -281,6 +281,12 @@ const JOBS = [
 		what: "Legal watch (#4004): fetch each official page legal/clauses.json cites (up to 60, polite and slow), compare its text hash with last week's in legal_watch, and file ONE issue under #4004 listing what changed and the clauses that cite it. The first run only records baselines; a page that did not load is retried next week. It never edits the clauses, the sign-off or the legal page",
 	},
 	{
+		job: 'placeDriftWatch',
+		cron: '30 10 * * 1',
+		gap: 7 * 24 + 2,
+		what: 'Place ID drift (#5192): weekly Place Details for opted-in local sites vs owner-approved canonical NAP/hours in url_review_place_canonical; stores placeId, canonical and lastDiffKeys only; live Places calls only when PLACE_DRIFT_WATCH_LIVE=1',
+	},
+	{
 		job: 'checkoutReconcile',
 		cron: '15 9 * * *',
 		gap: 26,

@@ -30,6 +30,18 @@ function watchCsp(page) {
 }
 
 test.describe('Live reports', () => {
+	test('cards show a site favicon image, with letter monogram only as fallback (#5221)', async ({ page }) => {
+		await prime(page);
+		await page.goto('/qa-review.html#live-reports');
+		const cards = page.locator('#live-reports .live-card:not([hidden])');
+		await expect(cards.first()).toBeVisible();
+		await expect(page.locator('#live-reports .live-card:not([hidden]) .lc-mono').first()).toBeVisible();
+		const imgs = page.locator('#live-reports .live-card:not([hidden]) img.lc-mono');
+		await expect.poll(async () => imgs.count()).toBeGreaterThan(0);
+		const src = await imgs.first().getAttribute('src');
+		expect(src).toMatch(/^https:\/\//);
+	});
+
 	test('the ring renders, rotates, and stays inside the viewport', async ({ page }) => {
 		const violations = watchCsp(page);
 		await prime(page);

@@ -64,6 +64,8 @@ const BY_FUNCTION = {
 	watchReviews: list(SCAN, MAIL),
 	// placesProspects (#2120): Places Text Search for local-business prospects.
 	prospects: list(['PLACES_KEY']),
+	// placeDriftWatch (#5192): weekly Place Details for owner-canonical drift checks.
+	placeDriftWatch: list(['PLACES_KEY']),
 	// wordfenceFeed (#3086): the free Wordfence Intelligence key (wordfence.com, Account > Integrations).
 	wordfenceFeed: list(['WORDFENCE_KEY']),
 	// Gemini drafts answers for interested / other owner replies on the decide page (#3670).

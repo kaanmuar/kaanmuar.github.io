@@ -3046,6 +3046,8 @@ test('social: each channel shows what is next, what went out last and what faile
 			'tiktok',
 			'telegram',
 			'reddit',
+			'devto',
+			'qiita',
 		]
 	);
 	assert.deepEqual(
@@ -3061,6 +3063,7 @@ test('social: each channel shows what is next, what went out last and what faile
 	assert.deepEqual([rows[2].sent, rows[2].last.url, rows[3].failed], [1, 'https://bsky.app/profile/q/post/1', 1]);
 	assert.deepEqual([rows[10].name, rows[10].sent, rows[10].last.post], ['Telegram', 1, 'live/2026-10-24']);
 	assert.deepEqual(rows[10].numbers, {});
+	assert.deepEqual([rows[12].name, rows[13].name], ['DEV', 'Qiita']);
 });
 
 test('social: each channel adds up the numbers of the posts it sent in the range', () => {

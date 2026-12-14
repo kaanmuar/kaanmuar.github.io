@@ -1,0 +1,64 @@
+# Posts Live Report write-ups and tips from the social hub to Qiita as private drafts, at most one a day per face
+# (scripts/qiita-queue.js, #5184). en goes to the EN face with QIITA_TOKEN, es/pt to the ES face with QIITA_TOKEN_ES.
+# Without either token nothing is posted.
+name: Qiita drafts
+
+on:
+  schedule:
+    - cron: '41 15 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Print the drafts each face would post, post nothing'
+        type: boolean
+        default: false
+
+concurrency:
+  group: qiita
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      QIITA_TOKEN: ${{ secrets.QIITA_TOKEN }}
+      QIITA_TOKEN_ES: ${{ secrets.QIITA_TOKEN_ES }}
+    steps:
+      - name: Check a token is set
+        id: ready
+        run: |
+          if [ -n "$QIITA_TOKEN$QIITA_TOKEN_ES" ] || [ "${{ inputs.dry_run }}" = "true" ]; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::No Qiita token yet, so nothing is posted (see scripts/qiita-queue.js)."
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.ready.outputs.ok == 'true'
+        with:
+          ssh-key: ${{ secrets.LIVE_REPORTS_DEPLOY_KEY }}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: steps.ready.outputs.ok == 'true'
+        with:
+          node-version: '22'
+      - name: Wait for a hub rebuild or Pages deploy on main
+        if: steps.ready.outputs.ok == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/hub-wait.sh
+      - name: Post today's drafts
+        id: post
+        if: steps.ready.outputs.ok == 'true'
+        run: node scripts/qiita-queue.js ${{ inputs.dry_run && '--dry-run' || '' }}
+      - name: Commit the ledger
+        if: ${{ !cancelled() && !inputs.dry_run && steps.post.outcome != 'skipped' }}
+        run: |
+          if git status --porcelain assets/social/qiita.json | grep -q .; then
+            scripts/commit-social-ledgers.sh "qiita"
+          else
+            echo "Nothing went out."
+          fi

@@ -1,0 +1,41 @@
+{
+ "ui": {
+  "tryThis": "Try this",
+  "tip": "Tip",
+  "guided": "Guided tour",
+  "never": "Never runs your tests",
+  "end": "Looks fine to you. The public URL may not.",
+  "endNote": "Drop any URL for a soft preview — no account needed.",
+  "why": "Why it matters",
+  "more": "Did you know?",
+  "strongest": "Strongest area",
+  "weakest": "Weakest area"
+ },
+ "clips": {
+  "u-etherstep-com": {
+   "lang": "it",
+   "strings": {
+    "title.0": "etherstep.com: 88.",
+    "title.1": "*The gap: accessibility.*",
+    "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 3 embedded assets are wider than a phone screen in the HTML.",
+    "action": "Use responsive CSS (max-width: 100%) or smaller intrinsic widths on images, video, and embeds.",
+    "fixLines.0": "// MB-01: www.etherstep.com holds its layout at…",
+    "fixLines.1": "await page.setViewportSize({ width: 390, height: 844 });",
+    "fixLines.2": "await page.goto(BASE + \"/\");",
+    "fixLines.3": "expect(overflow).toBeLessThanOrEqual(1);",
+    "caseId": "MB-01",
+    "counter": "Requested review",
+    "actionLabel": "Lesson",
+    "footRight": "Analyzed on 14 Dec 2026",
+    "visual.areas.0.0": "SEO",
+    "visual.areas.1.0": "GEO",
+    "visual.areas.2.0": "Analytics",
+    "visual.areas.3.0": "Security",
+    "visual.areas.5.0": "Speed",
+    "visual.note": "etherstep.com · 20 pages analyzed · 14 Dec 2026",
+    "cat.label": "Real run · requested",
+    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 3 embedded assets are wider than a phone screen in the HTML.\n\nApply this: Use responsive CSS (max-width: 100%) or smaller intrinsic widths on images, video, and embeds.\n\nOne automated analysis of public pages on 14 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.\n\nOpen the full report: https://carlosandmunoz.com/qa-review.html?live=u-etherstep-com&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-etherstep-com\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#Accessibility #JavaScript #OpenSource #QA #WebDev #WebDevelopment #Coding #UXDesign #SDET #WebDesign #SoftwareTesting #QAlab"
+   }
+  }
+ }
+}

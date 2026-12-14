@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://www.gstatic.com https://apis.google.com https://challenges.cloudflare.com https://static.cloudflareinsights.com 'sha256-O8RBgB4PUf79VGaO2LqGnfbfvTwHzEqUZJ1FmRBUnmg=' 'sha256-IWvLYW4hccYg1B5qVIY8qB7ZFYc8H0v98neqty3i0/c=' 'sha256-mi3ys5cWHweuWpy46s7haUYq0tBmoUxix1Qu2YVcyKU=' 'sha256-jineBDmjBt81WPjXTP3GlHJ740C7ojpcHhfp2/uAlHw=' 'sha256-R6kjt5FwTd5vAw94Q08NLDZsSaGTzg4NsdIfKtECSp0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://www.gstatic.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https: https://hatscripts.github.io https://www.google-analytics.com https://www.googletagmanager.com https://fonts.gstatic.com https://www.gstatic.com https://translate.googleapis.com https://www.google.com; connect-src 'self' http://127.0.0.1:8768 http://localhost:8768 https://us-central1-carlosm-interactive-cv.cloudfunctions.net https://ipwho.is https://dns.google https://www.google-analytics.com https://www.google.com https://*.google-analytics.com https://*.googleapis.com https://translate.googleapis.com https://cloudflareinsights.com; frame-src 'self' https://translate.google.com https://challenges.cloudflare.com https://carlosm-interactive-cv.firebaseapp.com https://www.paypal.com https://www.sandbox.paypal.com; form-action 'self' https://www.paypal.com https://www.sandbox.paypal.com;">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <title>QA-lab URL Review: SEO, GEO y casos de prueba desde una URL</title>
-    <meta name="description" content="Comprueba si la IA puede leer tu sitio y si tu ficha local coincide. Una página https puntuada en SEO, GEO, seguridad, accesibilidad y velocidad, con casos y arreglos.">
+    <title>QA-lab URL Review: SEO, GEO, Maps &amp; local y casos desde una URL</title>
+    <meta name="description" content="Maps & local y seis puntuaciones en un pase https: IA, paridad del Perfil de Empresa en Google, SEO, GEO, seguridad, accesibilidad, velocidad, rivales Nearby y paquete local.">
     <meta name="author" content="Carlos A. Muñoz Ardila">
     <meta name="keywords" content="QA lab, URL review, proposed test cases, Playwright, Cypress, Robot Framework, Selenium, WebdriverIO, CodeceptJS, Selenide, TestNG, Watir, Cucumber, Behave, Reqnroll, Jest, Vitest, Mocha, Appium, Maestro, JMeter, Gatling, k6, test automation scripts, axe-core, Lighthouse, BrowserStack, Applitools, Percy, Provar, Copado, accessibility review, security headers, public page review, QA services">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -92,6 +92,7 @@
                     "Inicio de sesión con correo o con una cuenta que ya tienes: Google, Microsoft, GitHub, Yahoo o X",
                     "Puntuaciones públicas publicadas a diario como Live Reports",
                     "Mapa interactivo de las páginas analizadas",
+                    "Maps & local cuando el sitio parece un negocio local: Perfil de Empresa en Google frente al sitio, rivales Nearby y paquete local; solo place ID",
                     "Casos propuestos en 21 tipos, incluido GEO",
                     "Playwright, Cypress, Robot, Selenium, WebdriverIO, CodeceptJS, Selenide, TestNG, Watir, Cucumber, Behave, Reqnroll, Jest, Vitest, Mocha, Appium, Maestro, JMeter, Gatling y k6",
                     "Scripts de automatización iniciales para cada framework elegido",
@@ -243,7 +244,7 @@
                     "height": 512
                 },
                 "image": "https://carlosandmunoz.com/assets/share/qa-review.jpg",
-                "description": "QA-lab URL Review analiza una dirección https pública, califica su SEO, su visibilidad en búsquedas con IA, analítica, seguridad, accesibilidad y rendimiento, la compara con listas de phishing, malware y spam, propone casos de prueba para 20 frameworks y corrige lo que encuentra a precio fijo.",
+                "description": "QA-lab URL Review analiza una dirección https pública, califica su SEO, su visibilidad en búsquedas con IA, analítica, seguridad, accesibilidad y rendimiento, la compara con listas de phishing, malware y spam, propone casos de prueba para 20 frameworks y corrige lo que encuentra a precio fijo. Maps & local compara el Perfil de Empresa en Google con el sitio cuando parece un negocio local.",
                 "email": "qa@carlosandmunoz.com",
                 "founder": {
                     "@type": "Person",
@@ -429,7 +430,7 @@
                         "name": "¿Qué califica el informe?",
                         "acceptedAnswer": {
                             "@type": "Answer",
-                            "text": "Seis áreas de 0 a 100: SEO, GEO (si la búsqueda con IA y los motores de respuesta pueden leer y citar el sitio), analítica, seguridad, accesibilidad y rendimiento. Cada comprobación se marca como falla ahora, en riesgo, aprueba o necesita a una persona, con la evidencia, una corrección y una estimación de esfuerzo. También ves cómo se ve el sitio en un resultado de Google y en un enlace compartido, qué rastreadores de IA deja entrar su robots.txt, un mapa de las páginas analizadas y qué corregir primero. Un navegador sin interfaz carga hasta tres páginas desde una dirección de la UE en Bélgica: registra el rastreo antes y después de una elección de cookies, ejecuta axe-core, compara el texto HTML con la página renderizada, revisa anchos de teléfono y tableta y guarda tres capturas. También revisa widgets de chat y chatbots de IA (consentimiento, peso y acceso con teclado), la declaración de accesibilidad, el aviso legal y la página de privacidad, librerías de front-end desactualizadas, Google Safe Browsing mediante Web Risk, el vencimiento del dominio y el bloqueo de transferencia mediante RDAP, y MTA-STS, TLS-RPT y BIMI para el correo, y estima el carbono de una visita. Un sitio cuya protección contra bots rechaza la solicitud simple se analiza en Chrome sin interfaz."
+                            "text": "Seis áreas de 0 a 100: SEO, GEO (si la búsqueda con IA y los motores de respuesta pueden leer y citar el sitio), analítica, seguridad, accesibilidad y rendimiento. Cada comprobación se marca como falla ahora, en riesgo, aprueba o necesita a una persona, con la evidencia, una corrección y una estimación de esfuerzo. También ves cómo se ve el sitio en un resultado de Google y en un enlace compartido, qué rastreadores de IA deja entrar su robots.txt, un mapa de las páginas analizadas y qué corregir primero. Un navegador sin interfaz carga hasta tres páginas desde una dirección de la UE en Bélgica: registra el rastreo antes y después de una elección de cookies, ejecuta axe-core, compara el texto HTML con la página renderizada, revisa anchos de teléfono y tableta y guarda tres capturas. También revisa widgets de chat y chatbots de IA (consentimiento, peso y acceso con teclado), la declaración de accesibilidad, el aviso legal y la página de privacidad, librerías de front-end desactualizadas, Google Safe Browsing mediante Web Risk, el vencimiento del dominio y el bloqueo de transferencia mediante RDAP, y MTA-STS, TLS-RPT y BIMI para el correo, y estima el carbono de una visita. Un sitio cuya protección contra bots rechaza la solicitud simple se analiza en Chrome sin interfaz. Cuando el sitio parece local, Maps & local compara el Perfil de Empresa en Google con el sitio (categoría, NAP, horarios y enlace web), puede mostrar rivales Nearby y ofrece un paquete local; solo se guarda el place ID, nunca el texto del listado de Places."
                         }
                     },
                     {
@@ -525,13 +526,13 @@
     <link rel="preload" href="css/site-look.css?v=20261104a" as="style">
     <link rel="stylesheet" href="css/site-look.css?v=20261104a" media="print" data-async-css>
     <noscript><link rel="stylesheet" href="css/site-look.css?v=20261104a"></noscript>
-    <link rel="preload" href="css/qa-review-folds.css?v=20261120-3826" as="style">
-    <link rel="stylesheet" href="css/qa-review-folds.css?v=20261120-3826" media="print" data-async-css>
-    <noscript><link rel="stylesheet" href="css/qa-review-folds.css?v=20261120-3826"></noscript>
-    <style data-critical="css/qa-review-visual.css?v=20261211-hero3">.stage{background:radial-gradient(42% 70% at 78% 48%, rgba(77, 179, 187, .36), transparent 72%), radial-gradient(34% 48% at 92% 18%, rgba(126, 246, 251, .12), transparent 70%), radial-gradient(46% 36% at 72% 100%, rgba(226, 196, 138, .12), transparent 70%), #071116;min-height:clamp(560px, 86svh, 760px)}.stage::before{background:linear-gradient( 90deg, rgba(7, 17, 22, .94) 0%, rgba(7, 17, 22, .82) max(280px, 28%), rgba(7, 17, 22, .55) max(520px, 48%), rgba(7, 17, 22, .42) max(720px, 62%), rgba(7, 17, 22, .18) max(980px, 82%), rgba(7, 17, 22, 0) 100% )}.stage .eyebrow{font-size:13px;letter-spacing:.18em;color:color-mix(in srgb, var(--cyan) 78%, #fff)}.stage .lede{max-width:36rem;font-size:15px;line-height:1.45;color:color-mix(in srgb, var(--muted) 88%, #fff)}.stage-copy{width:100%;max-width:min(1180px, 100%);display:grid;grid-template-columns:minmax(0, 1.05fr) minmax(280px, 0.95fr);gap:18px 44px;align-items:center}.stage-brand{min-width:0;max-width:36rem}.stage-run{min-width:0;display:grid;gap:10px;align-content:center;position:relative;z-index:3;padding:14px 16px 16px;border-radius:18px;background:rgba(7, 17, 22, .97);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);box-shadow:0 0 0 1px color-mix(in srgb, var(--cyan) 14%, transparent), 0 18px 48px rgba(0, 0, 0, .55)}.stage-run .stage-start{margin-top:0;max-width:none}.stage-run .facts{margin-top:6px;opacity:1}.stage-run .facts b,.stage-run .facts span,.stage-run .stage-links .stage-link,.stage-run .stage-links .live-jump,.stage-run .stage-start-label,.stage-run .stage-start-note{text-shadow:0 1px 2px rgba(0, 0, 0, .85), 0 0 16px rgba(7, 17, 22, .9)}.stage-run .stage-links{margin-top:4px;opacity:1}@media (max-width: 900px){.stage-copy{display:flex;flex-direction:column;align-items:stretch;max-width:640px;gap:0}.stage-brand{max-width:none}.stage-run .stage-start{margin-top:18px}}.stage-start{margin-top:18px;max-width:560px}.stage-start .url-row{box-shadow:0 0 0 1px color-mix(in srgb, var(--cyan) 18%, transparent), 0 18px 40px rgba(0, 0, 0, .28)}.stage .facts{margin-top:22px;gap:12px 18px;opacity:.78}.stage .facts b{font-size:1.45rem}.stage .facts span{font-size:11px;letter-spacing:.03em}.stage-links{margin-top:14px;gap:6px 14px;opacity:.72}.stage-links .live-jump,.stage-links .stage-link{font-size:12.5px}.stage-links .live-jump{opacity:1;font-weight:650;color:var(--cyan)}@media (prefers-reduced-motion: no-preference){.stage .eyebrow,.stage .display,.stage .lede,.stage-start,.stage .facts,.stage-links{animation:qa-aperture-in .55s cubic-bezier(0.22, 1, 0.36, 1) both}.stage .eyebrow{animation-delay:.04s}.stage .display{animation-delay:.1s}.stage .lede{animation-delay:.16s}.stage-start{animation-delay:.22s}.stage .facts{animation-delay:.34s}.stage-links{animation-delay:.4s}}@keyframes qa-aperture-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}#report{--report-accent:var(--cyan, #7ef6fb)}.report-cover{position:relative;overflow:hidden;padding:22px 22px 20px;border-radius:20px;border-color:color-mix(in srgb, var(--cyan) 28%, var(--line));background:radial-gradient(80% 120% at 100% 0%, color-mix(in srgb, var(--cyan) 16%, transparent), transparent 55%), var(--card)}#report h2[data-insight],#report #health,#report #fix-queue,#report #fix-first,#report #findings{scroll-margin-top:72px}#finding-filters.filters{position:sticky;top:8px;z-index:6;margin:10px 0 14px;padding:8px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb, var(--card) 88%, transparent);-webkit-backdrop-filter:blur(14px) saturate(1.35);backdrop-filter:blur(14px) saturate(1.35);box-shadow:0 10px 28px rgba(8, 14, 18, .12)}#layer-filters.filters{position:sticky;top:64px;z-index:5;padding:6px 0 2px;background:linear-gradient(180deg, color-mix(in srgb, var(--card) 92%, transparent), transparent)}#fix-queue.card,#fix-first.card{border:0;background:transparent;box-shadow:none;padding:0;border-radius:0}@media (max-width: 800px){}#report .kpis{gap:10px}@media (prefers-reduced-motion: no-preference){.dash-modal:focus-within #report-cover{animation:qa-report-settle .45s cubic-bezier(0.22, 1, 0.36, 1) both}}@keyframes qa-report-settle{from{opacity:.55;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}@media (prefers-reduced-motion: reduce){.stage .eyebrow,.stage .display,.stage .lede,.stage-start,.stage .facts,.stage-links,.dash-modal:focus-within #report-cover{animation:none}}@media (max-width: 800px){.stage{min-height:max(100svh, 640px)}#finding-filters.filters{top:env(safe-area-inset-top, 0px);border-radius:12px;padding:6px}#layer-filters.filters{top:52px}}.scope-pick{max-width:320px}</style>
-    <link rel="preload" href="css/qa-review-visual.css?v=20261211-hero3" as="style">
-    <link rel="stylesheet" href="css/qa-review-visual.css?v=20261211-hero3" media="print" data-async-css>
-    <noscript><link rel="stylesheet" href="css/qa-review-visual.css?v=20261211-hero3"></noscript>
+    <link rel="preload" href="css/qa-review-folds.css?v=20261212-5241" as="style">
+    <link rel="stylesheet" href="css/qa-review-folds.css?v=20261212-5241" media="print" data-async-css>
+    <noscript><link rel="stylesheet" href="css/qa-review-folds.css?v=20261212-5241"></noscript>
+    <style data-critical="css/qa-review-visual.css?v=20261210-5032b">.stage{background:radial-gradient(42% 70% at 78% 48%, rgba(77, 179, 187, .36), transparent 72%), radial-gradient(34% 48% at 92% 18%, rgba(126, 246, 251, .12), transparent 70%), radial-gradient(46% 36% at 72% 100%, rgba(226, 196, 138, .12), transparent 70%), #071116;min-height:clamp(560px, 86svh, 760px)}.stage::before{background:linear-gradient( 90deg, rgba(7, 17, 22, .94) 0%, rgba(7, 17, 22, .82) max(280px, 28%), rgba(7, 17, 22, .42) max(560px, 52%), rgba(7, 17, 22, 0) max(780px, 68%) )}.stage .eyebrow{font-size:13px;letter-spacing:.18em;color:color-mix(in srgb, var(--cyan) 78%, #fff)}.stage .lede{max-width:36rem;font-size:15px;line-height:1.45;color:color-mix(in srgb, var(--muted) 88%, #fff)}.stage-copy{width:100%;max-width:min(1180px, 100%);display:grid;grid-template-columns:minmax(0, 1.05fr) minmax(280px, 0.95fr);gap:18px 44px;align-items:center}.stage-brand{min-width:0;max-width:36rem}.stage-run{min-width:0;display:grid;gap:10px;align-content:center}.stage-run .stage-start{margin-top:0;max-width:none}.stage-run .facts{margin-top:6px}.stage-run .stage-links{margin-top:4px}@media (max-width: 900px){.stage-copy{display:flex;flex-direction:column;align-items:stretch;max-width:640px;gap:0}.stage-brand{max-width:none}.stage-run .stage-start{margin-top:18px}}.stage-start{margin-top:18px;max-width:560px}.stage-start .url-row{box-shadow:0 0 0 1px color-mix(in srgb, var(--cyan) 18%, transparent), 0 18px 40px rgba(0, 0, 0, .28)}.stage .facts{margin-top:22px;gap:12px 18px;opacity:.78}.stage .facts b{font-size:1.45rem}.stage .facts span{font-size:11px;letter-spacing:.03em}.stage-links{margin-top:14px;gap:6px 14px;opacity:.72}.stage-links .live-jump,.stage-links .stage-link{font-size:12.5px}.stage-links .live-jump{opacity:1;font-weight:650;color:var(--cyan)}@media (prefers-reduced-motion: no-preference){.stage .eyebrow,.stage .display,.stage .lede,.stage-start,.stage .facts,.stage-links{animation:qa-aperture-in .55s cubic-bezier(0.22, 1, 0.36, 1) both}.stage .eyebrow{animation-delay:.04s}.stage .display{animation-delay:.1s}.stage .lede{animation-delay:.16s}.stage-start{animation-delay:.22s}.stage .facts{animation-delay:.34s}.stage-links{animation-delay:.4s}}@keyframes qa-aperture-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}#report{--report-accent:var(--cyan, #7ef6fb)}.report-cover{position:relative;overflow:hidden;padding:22px 22px 20px;border-radius:20px;border-color:color-mix(in srgb, var(--cyan) 28%, var(--line));background:radial-gradient(80% 120% at 100% 0%, color-mix(in srgb, var(--cyan) 16%, transparent), transparent 55%), var(--card)}#report h2[data-insight],#report #health,#report #fix-queue,#report #fix-first,#report #findings{scroll-margin-top:72px}#finding-filters.filters{position:sticky;top:8px;z-index:6;margin:10px 0 14px;padding:8px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb, var(--card) 88%, transparent);-webkit-backdrop-filter:blur(14px) saturate(1.35);backdrop-filter:blur(14px) saturate(1.35);box-shadow:0 10px 28px rgba(8, 14, 18, .12)}#layer-filters.filters{position:sticky;top:64px;z-index:5;padding:6px 0 2px;background:linear-gradient(180deg, color-mix(in srgb, var(--card) 92%, transparent), transparent)}#fix-queue.card,#fix-first.card{border:0;background:transparent;box-shadow:none;padding:0;border-radius:0}@media (max-width: 800px){}#report .kpis{gap:10px}@media (prefers-reduced-motion: no-preference){.dash-modal:focus-within #report-cover{animation:qa-report-settle .45s cubic-bezier(0.22, 1, 0.36, 1) both}}@keyframes qa-report-settle{from{opacity:.55;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}@media (prefers-reduced-motion: reduce){.stage .eyebrow,.stage .display,.stage .lede,.stage-start,.stage .facts,.stage-links,.dash-modal:focus-within #report-cover{animation:none}}@media (max-width: 800px){.stage{min-height:max(100svh, 640px)}#finding-filters.filters{top:env(safe-area-inset-top, 0px);border-radius:12px;padding:6px}#layer-filters.filters{top:52px}}.scope-pick{max-width:320px}</style>
+    <link rel="preload" href="css/qa-review-visual.css?v=20261210-5032b" as="style">
+    <link rel="stylesheet" href="css/qa-review-visual.css?v=20261210-5032b" media="print" data-async-css>
+    <noscript><link rel="stylesheet" href="css/qa-review-visual.css?v=20261210-5032b"></noscript>
     <link rel="preload" href="css/qa-review-statuscard.css?v=20261127-4430" as="style">
     <link rel="stylesheet" href="css/qa-review-statuscard.css?v=20261127-4430" media="print" data-async-css>
     <noscript><link rel="stylesheet" href="css/qa-review-statuscard.css?v=20261127-4430"></noscript>
@@ -545,8 +546,8 @@
     <link rel="preload" href="css/qa-review-entry-mobile.css?v=20261127-4462" as="style">
     <link rel="stylesheet" href="css/qa-review-entry-mobile.css?v=20261127-4462" media="print" data-async-css>
     <noscript><link rel="stylesheet" href="css/qa-review-entry-mobile.css?v=20261127-4462"></noscript>
-    <link rel="stylesheet" href="css/qa-review-watch.css?v=20261110-3391" media="print" data-async-css>
-    <noscript><link rel="stylesheet" href="css/qa-review-watch.css?v=20261110-3391"></noscript>
+    <link rel="stylesheet" href="css/qa-review-watch.css?v=20261213-5255" media="print" data-async-css>
+    <noscript><link rel="stylesheet" href="css/qa-review-watch.css?v=20261213-5255"></noscript>
     <link rel="stylesheet" href="css/qa-review-run.css?v=20261103a" media="print" data-async-css>
     <noscript><link rel="stylesheet" href="css/qa-review-run.css?v=20261103a"></noscript>
     <style data-critical="css/qa-review-live.css?v=20261104b">.live{--lv-bg:#071116;--lv-text:#e8f3f4;--lv-muted:#9fb3b8;--lv-line:rgba(159, 214, 220, .16);--lv-cyan:#7ef6fb;--lv-teal:#4db3bb;--lv-gold:#e2c48a;--lv-green:#6fe3b1;--lv-coral:#f39a8b;--lv-violet:#b9a8ff;--cw:300px;--ch:440px;position:relative;color:var(--lv-text);overflow-x:clip;scroll-margin-top:56px;padding:64px 0 56px;border-top:1px solid var(--lv-line);background:radial-gradient(1100px 520px at 12% 0%, rgba(77, 179, 187, .22), transparent 62%), radial-gradient(900px 480px at 92% 8%, rgba(226, 196, 138, .14), transparent 58%), radial-gradient(1200px 420px at 50% 100%, rgba(77, 179, 187, .12), transparent 70%), var(--lv-bg);isolation:isolate}.live > .fx{position:absolute;inset:0;z-index:-2;display:block;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity 1.2s ease}.live::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg, rgba(7, 17, 22, .72) 0%, rgba(7, 17, 22, .38) 40%, rgba(7, 17, 22, .12) 100%)}.live-inner{max-width:1480px;margin:0 auto;padding:0 20px}.live-main{min-width:0}.live-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}.live .eyebrow{color:var(--lv-gold)}.live-title{font-family:"Instrument Serif", "Source Serif 4", Georgia, serif;font-weight:400;font-size:clamp(2.2rem, 4.6vw, 3.9rem);line-height:.95;letter-spacing:-0.035em;margin:0 0 14px;color:#f4fafb}.live-title em{display:block;color:var(--lv-cyan)}.live-lede{color:var(--lv-muted);max-width:70ch;margin:0 0 22px;line-height:1.55;font-size:15.5px}.live-lede + .live-follow{margin-top:-12px}.live-follow{color:var(--lv-muted);margin:0 0 22px;font-size:14px;line-height:1.5}.live-follow a{color:var(--lv-cyan);font-weight:600;text-underline-offset:3px}.live :focus-visible{outline:2px solid var(--lv-gold, #e2c48a);outline-offset:2px}.live-jump{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-size:13px;font-weight:700;color:var(--cyan);text-decoration:none}.live-jump:hover{text-decoration:underline}body.live-viewing{overflow:hidden}@media (max-width: 760px){.live{padding:44px 0 40px;--cw:268px;--ch:430px}.live-inner{padding:0 14px}}@media (max-width: 380px){.live{--cw:250px;--ch:430px}}@media (min-width: 1100px){.live{padding:44px 0 36px}.live-inner{display:grid;grid-template-columns:minmax(340px, 430px) minmax(0, 1fr);gap:36px;align-items:center}.live-title{font-size:clamp(2.2rem, 3.3vw, 3.2rem)}.live-lede{font-size:14.5px;margin-bottom:18px}.live-follow{font-size:13.5px;margin-bottom:18px}}</style>
@@ -1046,6 +1047,9 @@
         .fixkit-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 10px 0; }
         .fixkit-list article { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--panel); }
         .fixkit-list strong { display: block; margin-bottom: 2px; }
+        .local-fix-block { margin: 12px 0 0; }
+        .local-fix-block header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+        .local-fix-notes { margin: 8px 0 0; padding-left: 1.2em; color: var(--muted); font-size: 0.92em; }
         .code-peek { font-family: "Fira Code", ui-monospace, monospace; font-size: 11.5px; background: var(--panel-2); border-radius: 10px; padding: 10px 12px; white-space: pre-wrap; word-break: break-all; max-height: 200px; overflow: auto; margin: 8px 0 0; }
         @media (max-width: 800px) {
             .health { grid-template-columns: 1fr; justify-items: center; }
@@ -1117,7 +1121,7 @@
         .facts span { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; letter-spacing: .04em; }
         #reviewed-count, #reviews-count { font-variant-numeric: tabular-nums; }
         .ribbon { overflow: hidden; margin: 0 0 22px; border-block: 1px solid var(--line); }
-        .ribbon-track { display: flex; width: max-content; gap: 0; animation: ribbon-drift 46s linear infinite; }
+        .ribbon-track { display: flex; width: max-content; gap: 0; animation: ribbon-drift 69s linear infinite; }
         .ribbon-track span { padding: 11px 0; font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
         .ribbon-track span::before { content: "·"; margin: 0 16px; color: var(--cyan); }
         @keyframes ribbon-drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
@@ -1146,19 +1150,34 @@
         .lede { color: var(--muted); margin: 0 0 20px; max-width: 68ch; line-height: 1.5; }
         .card { background: color-mix(in srgb, var(--card) 92%, transparent); border: 1px solid var(--line); border-radius: 18px; padding: 18px; box-shadow: 0 16px 40px rgba(18, 24, 31, .06); min-width: 0; max-width: 100%; overflow: hidden; }
         .service-facts { padding: 0; }
-        .service-facts summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px; }
-        .service-facts summary::-webkit-details-marker { display: none; }
-        .service-facts summary h2 { margin: 0; }
-        .service-facts summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid var(--cyan); border-bottom: 2px solid var(--cyan); transform: rotate(45deg); flex: none; margin-top: -4px; }
-        .service-facts[open] summary::after { transform: rotate(-135deg); margin-top: 4px; }
-        .service-facts summary:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
+        .service-facts > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px; }
+        .service-facts > summary::-webkit-details-marker { display: none; }
+        .service-facts > summary h2 { margin: 0; }
+        .service-facts > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid var(--cyan); border-bottom: 2px solid var(--cyan); transform: rotate(45deg); flex: none; margin-top: -4px; }
+        .service-facts[open] > summary::after { transform: rotate(-135deg); margin-top: 4px; }
+        .service-facts > summary:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
         html[data-look] .service-facts[open],
         .service-facts[open] { background: color-mix(in srgb, var(--card) 38%, transparent); -webkit-backdrop-filter: blur(22px) saturate(1.4); backdrop-filter: blur(22px) saturate(1.4); }
-        .service-facts dl { display: grid; gap: 14px; margin: 0; padding: 4px 18px 18px; }
-        .service-facts dt { font-weight: 700; }
-        .service-facts dd { margin: 4px 0 0; color: var(--muted); }
+        .sf-toolbar { display: flex; justify-content: flex-end; padding: 0 18px 4px; }
+        .sf-toggle-all { font-size: 13px; font-weight: 600; }
+        .service-facts-topics { display: grid; gap: 0; margin: 0; padding: 0 18px 10px; }
+        .service-facts .sf-topic { border-top: 1px solid var(--line); }
+        .service-facts .sf-topic > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; font-weight: 700; }
+        .service-facts .sf-topic > summary::-webkit-details-marker { display: none; }
+        .service-facts .sf-topic > summary::after { content: ""; width: 7px; height: 7px; border-right: 2px solid var(--cyan); border-bottom: 2px solid var(--cyan); transform: rotate(45deg); flex: none; margin-top: -3px; opacity: 0.85; }
+        .service-facts .sf-topic[open] > summary::after { transform: rotate(-135deg); margin-top: 3px; }
+        .service-facts .sf-topic > summary:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+        .service-facts .sf-body { margin: 0 0 12px; color: var(--muted); }
+        .service-facts .sf-body p { margin: 0 0 8px; }
+        .service-facts .sf-body p:last-child { margin-bottom: 0; }
         .unlock-offer { margin: 14px 0; }
         .unlock-offer[hidden] { display: none; }
+        .soft-local-category { margin: 0 0 14px; padding: 12px 14px; border: 1px solid var(--line, #2a3344); border-radius: 10px; background: rgba(255,255,255,.03); }
+        .soft-local-category-title { margin: 0 0 8px; font-size: .9rem; font-weight: 600; }
+        .soft-local-category-toggle { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+        .soft-local-category-btn { border: 1px solid var(--line, #2a3344); border-radius: 999px; padding: 6px 12px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+        .soft-local-category-btn.is-active { border-color: var(--accent, #6ee7b7); box-shadow: 0 0 0 1px var(--accent, #6ee7b7) inset; }
+        .soft-local-category-note { margin: 0; }
         .client-sees-toggle { display: inline-flex; align-items: center; gap: 6px; margin-left: 12px; font-size: 0.85rem; cursor: pointer; }
         .client-sees-toggle[hidden] { display: none; }
         .dash.client-sees .finding-teaser { outline: 2px solid var(--cyan); outline-offset: 4px; }
@@ -1207,9 +1226,11 @@
         .fw-dd { position: relative; display: block; margin-top: 8px; border: 0; padding: 0; }
         .fw-dd-toggle { display: flex; align-items: center; text-align: left; gap: 8px; }
         .fw-dd-text { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1; }
-        .fw-dd-panel { position: absolute; z-index: 30; left: 0; right: 0; top: calc(100% + 6px); max-height: min(360px, 55vh); overflow: auto; display: grid; gap: 10px; padding: 12px; border: 1px solid color-mix(in srgb, var(--cyan) 28%, var(--line)); border-radius: 14px; background: color-mix(in srgb, var(--card) 92%, #000); box-shadow: 0 18px 40px rgba(0,0,0,.45); }
+        /* In-flow while open so Cases grows; [hidden] restores the compact step (#5234). */
+        .fw-dd-panel { position: static; margin-top: 8px; max-height: min(480px, 70vh); overflow: auto; display: grid; gap: 10px; padding: 12px; border: 1px solid color-mix(in srgb, var(--cyan) 28%, var(--line)); border-radius: 14px; background: color-mix(in srgb, var(--card) 92%, #000); box-shadow: 0 12px 28px rgba(0,0,0,.35); }
         .fw-dd-panel[hidden] { display: none !important; }
         .fw-dd.is-open .fw-dd-toggle { border-color: color-mix(in srgb, var(--cyan) 60%, transparent); }
+        #req-cases:has(.fw-dd.is-open) .rg-body { padding-bottom: 4px; }
         .fw-dd.invalid .fw-dd-toggle { border-color: var(--red); }
         .fw-dd .fw-group { display: grid; gap: 8px; width: 100%; padding-bottom: 8px; border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent); }
         .fw-dd .fw-group:last-child { border-bottom: 0; padding-bottom: 0; }
@@ -1658,19 +1679,44 @@
             body #site-tour-tooltip { left: auto; right: 16px; }
         }
         @media print {
-            .topbar, .gate, #intake, #run-panel, .filters, .no-print, .report-toolbar, #share-link, #share-note, #pay, #run-pay, .wire, .stage { display: none !important; }
-            .dash-overlay { display: block !important; position: static; background: #fff; padding: 0; overflow: visible; }
+            /* #5241: hide chrome + skip link; print only the report overlay (mirror multi #1637 light paper). */
+            .skip-link, .topbar, .gate, #intake, #run-panel, #review-app, .ribbon, .work, .filters, .no-print, .report-toolbar, #share-link, #share-note, #pay, #run-pay, .wire, .stage, .cookie-note, .ask-panel { display: none !important; }
+            .dash-overlay { display: block !important; position: static !important; inset: auto !important; background: #fff; padding: 0; overflow: visible !important; max-height: none !important; }
             .dash-modal,
             html[data-look] .dash-overlay .dash-modal {
                 box-shadow: none; margin: 0; max-width: none; border: 0; background: #fff; color: #12181f;
+                overflow: visible !important; max-height: none !important; height: auto !important;
                 -webkit-backdrop-filter: none; backdrop-filter: none;
             }
-            .card, .kpi, .tick, .report-cover,
-            html[data-look] .dash-overlay .dash-modal .card,
-            html[data-look] .dash-overlay .dash-modal .kpi {
-                box-shadow: none; break-inside: avoid; background: #fff;
+            html.dark-mode {
+                --bg: #ffffff; --panel: #f7f8fa; --panel-2: #e8edf0; --card: #ffffff;
+                --line: #d5dce3; --text: #12181f; --muted: #4a5560; --cyan: #0d6e76; --on-cyan: #fff;
+                color-scheme: light;
+            }
+            /* Tall findings/fix-kit cards with break-inside:avoid + overflow:hidden orphaned the h2 and blanked the body (#5239). */
+            .card, .report-cover,
+            html[data-look] .dash-overlay .dash-modal .card {
+                box-shadow: none; break-inside: auto; overflow: visible; background: #fff;
                 -webkit-backdrop-filter: none; backdrop-filter: none;
             }
+            .kpi, .tick,
+            html[data-look] .dash-overlay .dash-modal .kpi,
+            #findings .finding, .fixkit-list article, .advice article, .targeted-item {
+                box-shadow: none; break-inside: avoid; background: #fff; color: #12181f;
+                -webkit-backdrop-filter: none; backdrop-filter: none;
+            }
+            .alarm, .log-card, .ai-view, .code-peek, .check-tile, .area, .tool-list li, .stat, .gauge,
+            .sec-cov li, .sec-checks li, .bot > div,
+            #watch-cases, .watch, .watch-case, .watch-tool, .watch-owners,
+            .case-sample, .case-script, .case-print article, .case-print pre, .cmp-kpi {
+                background: #fff !important; color: #12181f !important; border-color: #d5dce3 !important;
+                box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+            }
+            .alarm, .log-card, .check-tile, .area, .tool-list li { break-inside: avoid; }
+            .alarm h2, .alarm .eyebrow, .alarm-note, .alarm-kicker, .alarm-list p,
+            .log-card h2, .log-card .muted, .log-card .log, .log-card .log time, .log-card .log li,
+            .ai-view, .code-peek, .muted { color: #4a5560 !important; }
+            .alarm h2, #report h2, #report .fold-head { color: #12181f !important; break-after: avoid; page-break-after: avoid; }
             #compare:has(> #compare-result[hidden]), h2:has(+ #compare > #compare-result[hidden]) { display: none !important; }
             #compare-result { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
             main { max-width: none; }
@@ -1690,13 +1736,13 @@
             .case-print article { break-inside: avoid; margin: 0 0 12px; }
             .report-cover { border: 0; border-bottom: 3px solid #0d6e76; border-radius: 0; padding: 0 0 12px; }
             .report-cover h2 { font-size: 28px; }
-            @page { margin: 14mm 12mm 18mm; }
+            @page { margin: 18mm 16mm; }
         }
     </style>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" href="css/qa-review-entry-motion.css?v=20261211-hero8" as="style">
-    <link rel="stylesheet" href="css/qa-review-entry-motion.css?v=20261211-hero8" media="print" data-async-css>
-    <noscript><link rel="stylesheet" href="css/qa-review-entry-motion.css?v=20261211-hero8"></noscript>
+    <link rel="preload" href="css/qa-review-entry-motion.css?v=20261127-4442" as="style">
+    <link rel="stylesheet" href="css/qa-review-entry-motion.css?v=20261127-4442" media="print" data-async-css>
+    <noscript><link rel="stylesheet" href="css/qa-review-entry-motion.css?v=20261127-4442"></noscript>
     <script src="js/async-css.js?v=1b01469eb2" async></script>
 </head>
 <body class="preview-copy">
@@ -1802,16 +1848,16 @@
                 <h1 id="studio-title" class="display" lang="es" translate="no">
                     <span>¿Puede la búsqueda con IA</span>
                     <span class="display-em">leer y citar</span>
-                    <span>tu sitio, y coincide</span>
-                    <span>tu ficha local?</span>
+                    <span>tu sitio, y en</span>
+                    <span>Maps & local, ¿coincide?</span>
                 </h1>
                 <p class="lede" lang="es" translate="no">QA-lab URL Review te dice si tu sitio es seguro y revisa más a fondo que la mayoría de los verificadores: listas de phishing y malware, señales de un sitio hackeado, dominios parecidos y cada host que tus páginas cargan o enlazan. Si hay algo que corregir, lo corregimos a precio fijo y luego lo revisamos de nuevo gratis. Y siempre te respondemos: si la primera revisión no puede terminar, seguimos intentándolo y te enviamos el informe por correo, normalmente en un plazo de 48 horas, con un 20 % de descuento en tu próxima revisión si tarda más.</p>
             </div>
             <div class="stage-run">
                 <form class="stage-start" id="stage-start" novalidate>
-                    <label class="stage-start-label" for="stage-url" lang="es" translate="no">Empieza con la dirección de una página pública</label>
+                    <label class="stage-start-label" for="stage-url" lang="es" translate="no">Empieza con una página pública o busca tu empresa en Maps</label>
                     <div class="stage-start-row">
-                        <div class="stage-start-field"><div class="url-row notranslate" id="stage-url-field"><span>https://</span><input id="stage-url" type="text" inputmode="url" spellcheck="false" autocapitalize="none" autocomplete="off" placeholder="example.com"></div></div>
+                        <div class="stage-start-field"><div class="url-row notranslate" id="stage-url-field"><span>https://</span><input id="stage-url" type="text" inputmode="url" spellcheck="false" autocapitalize="none" autocomplete="off" placeholder="example.com or business name" aria-autocomplete="list" aria-controls="stage-place-suggest"></div><ul id="stage-place-suggest" class="url-suggest" role="listbox" hidden></ul></div>
                         <button class="btn btn-primary" type="submit">Run</button>
                     </div>
                     <p class="field-error" id="stage-url-error"></p>
@@ -1841,59 +1887,92 @@
                 <div>
                     <p class="eyebrow" data-live-eyebrow lang="es" translate="no">Informes en vivo</p>
                     <h2 id="live-title" class="live-title" data-live-title lang="es" translate="no">Sitios reales. Análisis reales. <em>Abre el informe que quieras.</em></h2>
-                    <p class="live-lede" data-live-lede lang="es" translate="no"><b>5889 sitios públicos</b>, analizados con la misma revisión que cualquiera puede ejecutar: portales de gobierno, medios de noticias, bancos, universidades, proyectos de código abierto y sistemas de transporte. Recorre el carrusel, filtra por sector o país y abre un informe. Las revisiones que la gente solicita se suman en un lote diario. Los sitios que aparecen en una lista de phishing o malware nunca se publican. Solo para ver y compartir.</p>
+                    <p class="live-lede" data-live-lede lang="es" translate="no"><b>6150 sitios públicos</b>, analizados con la misma revisión que cualquiera puede ejecutar: portales de gobierno, medios de noticias, bancos, universidades, proyectos de código abierto y sistemas de transporte. Recorre el carrusel, filtra por sector o país y abre un informe. Las revisiones que la gente solicita se suman en un lote diario. Los sitios que aparecen en una lista de phishing o malware nunca se publican. Solo para ver y compartir.</p>
                     <p class="live-follow" data-live-follow lang="es" translate="no">Nuevos informes cada día en <a href="https://t.me/qalab_live" rel="noopener" target="_blank">Telegram</a> y <a href="https://www.reddit.com/r/QALabLiveReports/" rel="noopener" target="_blank">Reddit</a>.</p>
                 </div>
             </header>
             <div class="live-filters-slot" data-live-filters></div>
         </div>
-        <div class="live-main" data-live-app><noscript><p class="live-lede" lang="es" translate="no">Los Live Reports necesitan JavaScript para abrirse. Al 11 de diciembre de 2026, la serie reúne 5889 sitios públicos en 27 sectores, analizados desde el 19 de octubre de 2026 con la misma revisión que cualquiera puede ejecutar; las nuevas revisiones se suman en un lote diario. La puntuación general promedio es 61 sobre 100: SEO 66, GEO 82, analítica 68, seguridad 36, accesibilidad 55 y rendimiento 64. Las puntuaciones generales más altas son sevielectro.com 96, MDN Web Docs 95, CA.gov 92 y GOV.UK 92. La serie incluye portales de gobierno como GOV.UK, GOV.CO y la Alcaldía de Bogotá; gobiernos regionales como CA.gov, la Generalitat de Catalunya y la Gobernación del Valle del Cauca; medios como BBC, The Guardian y El País; bancos como Bancolombia y Davivienda; universidades como MIT, Stanford y la Universidad de los Andes; proyectos de código abierto como Python.org, Node.js y Kubernetes; y sistemas de transporte como TransMilenio y el Metro de Medellín. Cada informe es un análisis automatizado de páginas públicas, un punto de partida y no un veredicto.</p></noscript></div>
+        <div class="live-main" data-live-app><noscript><p class="live-lede" lang="es" translate="no">Los Live Reports necesitan JavaScript para abrirse. Al 14 de diciembre de 2026, la serie reúne 6150 sitios públicos en 27 sectores, analizados desde el 19 de octubre de 2026 con la misma revisión que cualquiera puede ejecutar; las nuevas revisiones se suman en un lote diario. La puntuación general promedio es 60 sobre 100: SEO 65, GEO 82, analítica 68, seguridad 35, accesibilidad 54 y rendimiento 64. Las puntuaciones generales más altas son sevielectro.com 96, MDN Web Docs 95, CA.gov 92 y GOV.UK 92. La serie incluye portales de gobierno como GOV.UK, GOV.CO y la Alcaldía de Bogotá; gobiernos regionales como CA.gov, la Generalitat de Catalunya y la Gobernación del Valle del Cauca; medios como BBC, The Guardian y El País; bancos como Bancolombia y Davivienda; universidades como MIT, Stanford y la Universidad de los Andes; proyectos de código abierto como Python.org, Node.js y Kubernetes; y sistemas de transporte como TransMilenio y el Metro de Medellín. Cada informe es un análisis automatizado de páginas públicas, un punto de partida y no un veredicto.</p></noscript></div>
     </div>
 </section>
 <main id="review-app" tabindex="-1">
     <div class="ribbon" aria-hidden="true">
         <div class="ribbon-track">
-            <span lang="es" translate="no">Funcional</span><span lang="es" translate="no">Contenido</span><span lang="es" translate="no">Enlaces</span><span lang="es" translate="no">Accesibilidad</span><span lang="es" translate="no">Seguridad</span><span lang="es" translate="no">Privacidad</span><span lang="es" translate="no">SEO</span><span lang="es" translate="no">GEO</span><span lang="es" translate="no">Rendimiento</span><span lang="es" translate="no">Carga</span><span lang="es" translate="no">Móvil</span><span lang="es" translate="no">Internacionalización</span><span lang="es" translate="no">Resiliencia</span><span lang="es" translate="no">Compatibilidad</span>
-            <span lang="es" translate="no">Funcional</span><span lang="es" translate="no">Contenido</span><span lang="es" translate="no">Enlaces</span><span lang="es" translate="no">Accesibilidad</span><span lang="es" translate="no">Seguridad</span><span lang="es" translate="no">Privacidad</span><span lang="es" translate="no">SEO</span><span lang="es" translate="no">GEO</span><span lang="es" translate="no">Rendimiento</span><span lang="es" translate="no">Carga</span><span lang="es" translate="no">Móvil</span><span lang="es" translate="no">Internacionalización</span><span lang="es" translate="no">Resiliencia</span><span lang="es" translate="no">Compatibilidad</span>
+            <span lang="es" translate="no">Funcional</span><span lang="es" translate="no">Contenido</span><span lang="es" translate="no">Enlaces</span><span lang="es" translate="no">Accesibilidad</span><span lang="es" translate="no">Seguridad</span><span lang="es" translate="no">Privacidad</span><span lang="es" translate="no">SEO</span><span lang="es" translate="no">GEO</span><span lang="es" translate="no">Rendimiento</span><span lang="es" translate="no">Carga</span><span lang="es" translate="no">Móvil</span><span lang="es" translate="no">Internacionalización</span><span lang="es" translate="no">Resiliencia</span><span lang="es" translate="no">Compatibilidad</span><span lang="es" translate="no">Multimedia</span><span lang="es" translate="no">Analítica</span><span lang="es" translate="no">Comercio</span><span lang="es" translate="no">Formularios</span><span lang="es" translate="no">Visual</span><span lang="es" translate="no">Plataforma</span><span lang="es" translate="no">API</span>
+            <span lang="es" translate="no">Funcional</span><span lang="es" translate="no">Contenido</span><span lang="es" translate="no">Enlaces</span><span lang="es" translate="no">Accesibilidad</span><span lang="es" translate="no">Seguridad</span><span lang="es" translate="no">Privacidad</span><span lang="es" translate="no">SEO</span><span lang="es" translate="no">GEO</span><span lang="es" translate="no">Rendimiento</span><span lang="es" translate="no">Carga</span><span lang="es" translate="no">Móvil</span><span lang="es" translate="no">Internacionalización</span><span lang="es" translate="no">Resiliencia</span><span lang="es" translate="no">Compatibilidad</span><span lang="es" translate="no">Multimedia</span><span lang="es" translate="no">Analítica</span><span lang="es" translate="no">Comercio</span><span lang="es" translate="no">Formularios</span><span lang="es" translate="no">Visual</span><span lang="es" translate="no">Plataforma</span><span lang="es" translate="no">API</span>
         </div>
     </div>
     <div class="work">
     <div class="work-side">
     <details class="card service-facts" id="service-facts">
         <summary><h2 lang="es" translate="no">¿Qué es una revisión?</h2></summary>
-        <dl>
-            <dt lang="es" translate="no">Un análisis público y una lista de casos</dt>
-            <dd lang="es" translate="no">Inicias sesión en el dispositivo desde el que la ejecutas, con tu correo o con una cuenta que ya tienes (Google, Microsoft, GitHub, Yahoo o X). Luego QA-lab URL Review obtiene una dirección https pública, describe la respuesta y propone casos de prueba. No ejecuta esos casos, no inicia sesión en tu sitio, no envía formularios ni genera carga.</dd>
-            <dt lang="es" translate="no">Iniciar sesión</dt>
-            <dd lang="es" translate="no">Inicias sesión en el dispositivo que ejecuta la revisión, con tu correo (un código de 6 dígitos o un enlace, válido por 15 minutos en el mismo dispositivo) o con una cuenta que ya tienes: Google, Microsoft, GitHub, Yahoo o X. Tu correo sale de ese inicio de sesión. Las revisiones con sesión iniciada aparecen en <a href="qa-review-account.html">la página de tu cuenta</a>.</dd>
-            <dt lang="es" translate="no">Lo que califica el informe</dt>
-            <dd lang="es" translate="no">Seis áreas de 0 a 100: SEO, GEO (si la búsqueda con IA y los motores de respuesta pueden leer y citar el sitio), analítica, seguridad, accesibilidad y rendimiento. GEO mide si el sitio se puede leer y citar, no si ChatGPT, Perplexity o el Modo IA de Google lo citan hoy. Cada comprobación se marca como falla ahora, en riesgo, aprueba o necesita una persona, con la evidencia, un arreglo y una estimación del esfuerzo. También ves cómo se ve el sitio en un resultado de Google y en un enlace compartido, qué rastreadores de IA deja entrar su robots.txt, un mapa de las páginas analizadas y qué corregir primero. Un navegador sin interfaz carga hasta tres páginas desde una dirección de la UE en Bélgica: registra el rastreo antes y después de una elección de cookies, ejecuta axe-core, compara el texto del HTML con la página renderizada, revisa anchos de teléfono y tableta, y guarda tres capturas de pantalla. También revisa widgets de chat y chatbots de IA (consentimiento, peso y acceso por teclado), la declaración de accesibilidad, el aviso legal y las páginas de privacidad, librerías front-end desactualizadas, Google Safe Browsing a través de Web Risk, el vencimiento y el bloqueo de transferencia del dominio por RDAP, y MTA-STS, TLS-RPT y BIMI para el correo, y estima el carbono de una visita. Un sitio cuya protección contra bots rechaza la solicitud simple se analiza en Chrome sin interfaz.</dd>
-            <dt lang="es" translate="no">Comprobaciones de seguridad</dt>
-            <dd lang="es" translate="no">Cada revisión busca también problemas que un visitante no vería. Comprueba la dirección con Google Safe Browsing a través de Web Risk y con Cloudflare URL Scanner, que reutiliza un escaneo del último día o envía uno marcado como no listado en Cloudflare Radar. Cada host externo del que la página carga scripts, marcos o formularios, o al que enlaza, también se comprueba con Web Risk; un host de scripts listado es un hallazgo crítico. Busca señales de un sitio hackeado: spam inyectado en los resultados de búsqueda, páginas que le muestran otra cosa a Googlebot y enlaces de spam ocultos. Enumera los dominios parecidos registrados para imitar el tuyo que tienen sitio web o servidor de correo, comprueba el dominio y sus servidores de correo y web en listas de bloqueo de spam gratuitas como SpamCop, Mailspike y NordSpam, y examina SPF, DMARC y DKIM en detalle. Cuando demuestras que el sitio es tuyo, también busca archivos expuestos, como .env, .git y copias de seguridad.</dd>
-            <dt lang="es" translate="no">Si una revisión no puede terminar</dt>
-            <dd lang="es" translate="no">A veces una revisión se detiene por un motivo de nuestro lado, como un sitio que rechaza los servidores en la nube. Guardamos tu correo, la volvemos a ejecutar de otra forma y te enviamos el informe completo en cuanto esté listo, normalmente en <span data-promise-hours>48</span> horas. Por la molestia, recibes un código con 20 % de descuento en tu próxima revisión, válido por 90 días. Si el informe aún no está listo después de <span data-promise-hours>48</span> horas, te escribimos para avisarte y seguimos intentándolo: si se termina dentro de 14 días, te llega igual, y el código sigue siendo válido.</dd>
-            <dt lang="es" translate="no">Después del informe</dt>
-            <dd lang="es" translate="no">Pídenos que lo arreglemos, de una de cuatro formas. Arréglalo tú: Pregúntale al informe escribe el arreglo, y un informe pagado incluye una nueva revisión gratis cuando tus cambios estén publicados. Pide una cotización: Carlos responde en dos días hábiles. Pide un paquete de precio fijo. O agenda una llamada. Paquetes a precio de lanzamiento hasta el 10 de diciembre de 2026; después rige el precio normal: cabeceras de seguridad US$99 (unos 3 días hábiles), correo y DNS US$89 (3), TLS y redirecciones US$69 (2), arreglos rápidos de accesibilidad US$169 (5), rendimiento básico US$199 (5) y metadatos SEO y datos estructurados US$119 (4). Pagas con PayPal; los códigos de descuento no aplican a los paquetes. Cuando el arreglo esté listo, revisamos el sitio de nuevo gratis y te enviamos por correo el antes y después, que marca cada hallazgo como arreglado, aún abierto o que necesita una persona.</dd>
-            <dt lang="es" translate="no">Frameworks y herramientas</dt>
-            <dd lang="es" translate="no">Playwright, Cypress, Robot, Selenium, WebdriverIO, CodeceptJS, Selenide, TestNG, Watir, Cucumber, Behave, Reqnroll, Jest, Vitest, Mocha, Appium, Maestro, JMeter, Gatling y k6 son los frameworks. axe-core se ejecuta en el navegador sin interfaz de la revisión en hasta tres páginas, y Lighthouse se ejecuta en la página de inicio a través de Google PageSpeed Insights. BrowserStack, Applitools, Percy, Provar y Copado se nombran cuando corresponden y no se lanzan contra tu sitio.</dd>
-            <dt lang="es" translate="no">Scripts de automatización</dt>
-            <dd lang="es" translate="no">Propone casos de prueba a partir de una dirección https pública y escribe cada uno para los frameworks que usa tu equipo, de Playwright y Cypress a Selenide, Cucumber, Jest, Appium y k6. La exportación de casos incluye un script inicial por framework y un ZIP con una suite para cada uno, un flujo de GitHub Actions que los ejecuta y un kit de arreglos con archivos de encabezados para los hosts comunes, una política de seguridad de contenido en modo Report-Only y borradores de datos estructurados, llms.txt, security.txt y registros DNS. Los scripts los ejecutas tú; la revisión nunca los ejecuta.</dd>
-            <dt lang="es" translate="no">Tu sitio</dt>
-            <dd lang="es" translate="no">Solo analiza páginas públicas. No inicia sesión en tu sitio, no envía formularios ni genera carga, y no ejecuta los casos que propone.</dd>
-            <dt lang="es" translate="no">Hasta dónde llega</dt>
-            <dd lang="es" translate="no">Tu primera revisión está incluida: hasta veinte páginas, a dos enlaces de profundidad. ¿Quieres una mirada más amplia o más profunda? Ves el precio antes de que empiece nada.</dd>
-            <dt lang="es" translate="no">A dónde van los casos</dt>
-            <dd lang="es" translate="no">Scripts de automatización como ZIP, Excel, TestRail, Xray, Zephyr Scale, Jira, Azure Test Plans, MantisBT, JSON, texto plano o PDF. Cada formato lleva los scripts para tus frameworks. El informe completo abre la exportación de casos.</dd>
-            <dt lang="es" translate="no">Idioma</dt>
-            <dd lang="es" translate="no">Esta página está en español y también se puede leer en inglés, portugués, alemán, francés e italiano. La franja de noticias sigue el país de la conexión y el idioma de la página.</dd>
-            <dt lang="es" translate="no">Junto a otras herramientas</dt>
-            <dd lang="es" translate="no">Cómo se comparan estas comprobaciones y los paquetes de corrección con Sucuri, Wordfence, MxToolbox, las pruebas gratuitas de cabeceras, TLS y velocidad, las auditorías SEO y los servicios de superficie de ataque, según las páginas de cada proveedor: <a href="qa-review-vs.html?lang=es">URL Review junto a otros verificadores de sitios</a>.</dd>
-            <dt lang="es" translate="no">Reglas</dt>
-            <dd lang="es" translate="no">Una revisión analiza una página pública, te dice lo que encontró y sugiere casos de prueba que tu equipo puede usar. Los avisos legales explican cómo funciona, incluido lo que aplica en el país del sitio que revisas.</dd>
-            <dt lang="es" translate="no">En otros sitios</dt>
-            <dd lang="es" translate="no">Videos y notas en <a href="https://www.youtube.com/@qalaburlreview" rel="me noopener" target="_blank">YouTube</a>, <a href="https://www.tiktok.com/@qalaburlreview" rel="me noopener" target="_blank">TikTok</a>, <a href="https://www.instagram.com/qaurlreview/" rel="me noopener" target="_blank">Instagram</a>, <a href="https://www.threads.com/@qaurlreview" rel="me noopener" target="_blank">Threads</a>, <a href="https://www.linkedin.com/company/qalab-url-review" rel="me noopener" target="_blank">LinkedIn</a>, <a href="https://x.com/qalaburlreview" rel="me noopener" target="_blank">X</a>, <a href="https://www.facebook.com/qalaburlreview" rel="me noopener" target="_blank">Facebook</a>, <a href="https://bsky.app/profile/qalaburlreview.bsky.social" rel="me noopener" target="_blank">Bluesky</a>, <a href="https://mastodon.social/@qalaburlreview" rel="me noopener" target="_blank">Mastodon</a>, <a href="https://www.reddit.com/user/qalaburlreview/" rel="me noopener" target="_blank">Reddit</a>, <a href="https://dev.to/qalaburlreview" rel="me noopener" target="_blank">DEV</a>, <a href="https://t.me/qalab_live" rel="me noopener" target="_blank">Telegram</a> y <a href="https://www.reddit.com/r/QALabLiveReports/" rel="me noopener" target="_blank">r/QALabLiveReports</a>.</dd>
-            <dd lang="es" translate="no">Por idioma: <a href="qalaburlreview.html" translate="no">@qalaburlreview</a> publica en inglés, alemán, francés e italiano, y <a href="qaurlreview.html" translate="no">@qaurlreview</a> en español y portugués.</dd>
-        </dl>
+        <div class="sf-toolbar">
+            <button type="button" class="sign-in-link sf-toggle-all" id="sf-toggle-all" data-expand="Expand all" data-collapse="Collapse all" aria-expanded="false" lang="es" translate="no">Expandir todo</button>
+        </div>
+        <div class="service-facts-topics">
+            <details class="sf-topic">
+                <summary lang="es" translate="no">Un análisis público y una lista de casos</summary>
+                <p class="sf-body" lang="es" translate="no">Inicias sesión en el dispositivo desde el que la ejecutas, con tu correo o con una cuenta que ya tienes (Google, Microsoft, GitHub, Yahoo o X). Luego QA-lab URL Review obtiene una dirección https pública, describe la respuesta y propone casos de prueba. No ejecuta esos casos, no inicia sesión en tu sitio, no envía formularios ni genera carga.</p>
+            </details>
+            <details class="sf-topic">
+                <summary lang="es" translate="no">Iniciar sesión</summary>
+                <p class="sf-body" lang="es" translate="no">Inicias sesión en el dispositivo que ejecuta la revisión, con tu correo (un código de 6 dígitos o un enlace, válido por 15 minutos en el mismo dispositivo) o con una cuenta que ya tienes: Google, Microsoft, GitHub, Yahoo o X. Tu correo sale de ese inicio de sesión. Las revisiones con sesión iniciada aparecen en <a href="qa-review-account.html">la página de tu cuenta</a>.</p>
+            </details>
+            <details class="sf-topic">
+                <summary lang="es" translate="no">Lo que califica el informe</summary>
+                <p class="sf-body" lang="es" translate="no">Seis áreas de 0 a 100: SEO, GEO (si la búsqueda con IA y los motores de respuesta pueden leer y citar el sitio), analítica, seguridad, accesibilidad y rendimiento. GEO mide si el sitio se puede leer y citar, no si ChatGPT, Perplexity o el Modo IA de Google lo citan hoy. Cada comprobación se marca como falla ahora, en riesgo, aprueba o necesita una persona, con la evidencia, un arreglo y una estimación del esfuerzo. También ves cómo se ve el sitio en un resultado de Google y en un enlace compartido, qué rastreadores de IA deja entrar su robots.txt, un mapa de las páginas analizadas y qué corregir primero. Un navegador sin interfaz carga hasta tres páginas desde una dirección de la UE en Bélgica: registra el rastreo antes y después de una elección de cookies, ejecuta axe-core, compara el texto del HTML con la página renderizada, revisa anchos de teléfono y tableta, y guarda tres capturas de pantalla. También revisa widgets de chat y chatbots de IA (consentimiento, peso y acceso por teclado), la declaración de accesibilidad, el aviso legal y las páginas de privacidad, librerías front-end desactualizadas, Google Safe Browsing a través de Web Risk, el vencimiento y el bloqueo de transferencia del dominio por RDAP, y MTA-STS, TLS-RPT y BIMI para el correo, y estima el carbono de una visita. Un sitio cuya protección contra bots rechaza la solicitud simple se analiza en Chrome sin interfaz. Cuando el sitio parece local, Maps & local compara el Perfil de Empresa en Google con el sitio (categoría, NAP, horarios y enlace web), puede mostrar rivales Nearby y ofrece un paquete local; solo se guarda el place ID, nunca el texto del listado de Places.</p>
+            </details>
+            <details class="sf-topic">
+                <summary lang="es" translate="no">Comprobaciones de seguridad</summary>
+                <p class="sf-body" lang="es" translate="no">Cada revisión busca también problemas que un visitante no vería. Comprueba la dirección con Google Safe Browsing a través de Web Risk y con Cloudflare URL Scanner, que reutiliza un escaneo del último día o envía uno marcado como no listado en Cloudflare Radar. Cada host externo del que la página carga scripts, marcos o formularios, o al que enlaza, también se comprueba con Web Risk; un host de scripts listado es un hallazgo crítico. Busca señales de un sitio hackeado: spam inyectado en los resultados de búsqueda, páginas que le muestran otra cosa a Googlebot y enlaces de spam ocultos. Enumera los dominios parecidos registrados para imitar el tuyo que tienen sitio web o servidor de correo, comprueba el dominio y sus servidores de correo y web en listas de bloqueo de spam gratuitas como SpamCop, Mailspike y NordSpam, y examina SPF, DMARC y DKIM en detalle. Cuando demuestras que el sitio es tuyo, también busca archivos expuestos, como .env, .git y copias de seguridad.</p>
+            </details>
+            <details class="sf-topic">
+                <summary lang="es" translate="no">Si una revisión no puede terminar</summary>
+                <p class="sf-body" lang="es" translate="no">A veces una revisión se detiene por un motivo de nuestro lado, como un sitio que rechaza los servidores en la nube. Guardamos tu correo, la volvemos a ejecutar de otra forma y te enviamos el informe completo en cuanto esté listo, normalmente en <span data-promise-hours>48</span> horas. Por la molestia, recibes un código con 20 % de descuento en tu próxima revisión, válido por 90 días. Si el informe aún no está listo después de <span data-promise-hours>48</span> horas, te escribimos para avisarte y seguimos intentándolo: si se termina dentro de 14 días, te llega igual, y el código sigue siendo válido.</p>
+            </details>
+            <details class="sf-topic">
+                <summary lang="es" translate="no">Después del informe</summary>
+                <p class="sf-body" lang="es" translate="no">Pídenos que lo arreglemos, de una de cuatro formas. Arréglalo tú: Pregúntale al informe escribe el arreglo, y un informe pagado incluye una nueva revisión gratis cuando tus cambios estén publicados. Pide una cotización: Carlos responde en dos días hábiles. Pide un paquete de precio fijo. O agenda una llamada. Paquetes a precio de lanzamiento hasta el 10 de diciembre de 2026; después rige el precio normal: cabeceras de seguridad US$99 (unos 3 días hábiles), correo y DNS US$89 (3), TLS y redirecciones US$69 (2), arreglos rápidos de accesibilidad US$169 (5), rendimiento básico US$199 (5) y metadatos SEO y datos estructurados US$119 (4). Pagas con PayPal; los códigos de descuento no aplican a los paquetes. Cuando el arreglo esté listo, revisamos el sitio de nuevo gratis y te enviamos por correo el antes y después, que marca cada hallazgo como arreglado, aún abierto o que necesita una persona.</p>
+            </details>
+            <details class="sf-topic">
+                <summary lang="es" translate="no">Frameworks y herramientas</summary>
+                <p class="sf-body" lang="es" translate="no">Playwright, Cypress, Robot, Selenium, WebdriverIO, CodeceptJS, Selenide, TestNG, Watir, Cucumber, Behave, Reqnroll, Jest, Vitest, Mocha, Appium, Maestro, JMeter, Gatling y k6 son los frameworks. axe-core se ejecuta en el navegador sin interfaz de la revisión en hasta tres páginas, y Lighthouse se ejecuta en la página de inicio a través de Google PageSpeed Insights. BrowserStack, Applitools, Percy, Provar y Copado se nombran cuando corresponden y no se lanzan contra tu sitio.</p>
+            </details>
+            <details class="sf-topic">
+                <summary lang="es" translate="no">Scripts de automatización</summary>
+                <p class="sf-body" lang="es" translate="no">Propone casos de prueba a partir de una dirección https pública y escribe cada uno para los frameworks que usa tu equipo, de Playwright y Cypress a Selenide, Cucumber, Jest, Appium y k6. La exportación de casos incluye un script inicial por framework y un ZIP con una suite para cada uno, un flujo de GitHub Actions que los ejecuta y un kit de arreglos con archivos de encabezados para los hosts comunes, una política de seguridad de contenido en modo Report-Only y borradores de datos estructurados, llms.txt, security.txt y registros DNS. Los scripts los ejecutas tú; la revisión nunca los ejecuta.</p>
+            </details>
+            <details class="sf-topic">
+                <summary lang="es" translate="no">Tu sitio</summary>
+                <p class="sf-body" lang="es" translate="no">Solo analiza páginas públicas. No inicia sesión en tu sitio, no envía formularios ni genera carga, y no ejecuta los casos que propone.</p>
+            </details>
+            <details class="sf-topic">
+                <summary lang="es" translate="no">Hasta dónde llega</summary>
+                <p class="sf-body" lang="es" translate="no">Tu primera revisión está incluida: hasta veinte páginas, a dos enlaces de profundidad. ¿Quieres una mirada más amplia o más profunda? Ves el precio antes de que empiece nada.</p>
+            </details>
+            <details class="sf-topic">
+                <summary lang="es" translate="no">A dónde van los casos</summary>
+                <p class="sf-body" lang="es" translate="no">Scripts de automatización como ZIP, Excel, TestRail, Xray, Zephyr Scale, Jira, Azure Test Plans, MantisBT, JSON, texto plano o PDF. Cada formato lleva los scripts para tus frameworks. El informe completo abre la exportación de casos.</p>
+            </details>
+            <details class="sf-topic">
+                <summary lang="es" translate="no">Idioma</summary>
+                <p class="sf-body" lang="es" translate="no">Esta página está en español y también se puede leer en inglés, portugués, alemán, francés e italiano. La franja de noticias sigue el país de la conexión y el idioma de la página.</p>
+            </details>
+            <details class="sf-topic">
+                <summary lang="es" translate="no">Junto a otras herramientas</summary>
+                <p class="sf-body" lang="es" translate="no">Cómo se comparan estas comprobaciones y los paquetes de corrección con Sucuri, Wordfence, MxToolbox, las pruebas gratuitas de cabeceras, TLS y velocidad, las auditorías SEO y los servicios de superficie de ataque, según las páginas de cada proveedor: <a href="qa-review-vs.html?lang=es">URL Review junto a otros verificadores de sitios</a>.</p>
+            </details>
+            <details class="sf-topic">
+                <summary lang="es" translate="no">Reglas</summary>
+                <p class="sf-body" lang="es" translate="no">Una revisión analiza una página pública, te dice lo que encontró y sugiere casos de prueba que tu equipo puede usar. Los avisos legales explican cómo funciona, incluido lo que aplica en el país del sitio que revisas.</p>
+            </details>
+            <details class="sf-topic">
+                <summary lang="es" translate="no">En otros sitios</summary>
+                <p class="sf-body" lang="es" translate="no">Videos y notas en <a href="https://www.youtube.com/@qalaburlreview" rel="me noopener" target="_blank">YouTube</a>, <a href="https://www.tiktok.com/@qalaburlreview" rel="me noopener" target="_blank">TikTok</a>, <a href="https://www.instagram.com/qaurlreview/" rel="me noopener" target="_blank">Instagram</a>, <a href="https://www.threads.com/@qaurlreview" rel="me noopener" target="_blank">Threads</a>, <a href="https://www.linkedin.com/company/qalab-url-review" rel="me noopener" target="_blank">LinkedIn</a>, <a href="https://x.com/qalaburlreview" rel="me noopener" target="_blank">X</a>, <a href="https://www.facebook.com/qalaburlreview" rel="me noopener" target="_blank">Facebook</a>, <a href="https://bsky.app/profile/qalaburlreview.bsky.social" rel="me noopener" target="_blank">Bluesky</a>, <a href="https://mastodon.social/@qalaburlreview" rel="me noopener" target="_blank">Mastodon</a>, <a href="https://www.reddit.com/user/qalaburlreview/" rel="me noopener" target="_blank">Reddit</a>, <a href="https://dev.to/qalaburlreview" rel="me noopener" target="_blank">DEV</a>, <a href="https://t.me/qalab_live" rel="me noopener" target="_blank">Telegram</a> y <a href="https://www.reddit.com/r/QALabLiveReports/" rel="me noopener" target="_blank">r/QALabLiveReports</a>.</p>
+                <p class="sf-body" lang="es" translate="no">Por idioma: <a href="qalaburlreview.html" translate="no">@qalaburlreview</a> publica en inglés, alemán, francés e italiano, y <a href="qaurlreview.html" translate="no">@qaurlreview</a> en español y portugués.</p>
+            </details>
+        </div>
     </details>
     <section id="intake" class="card">
         <h2 class="request-title" lang="es" translate="no">La solicitud</h2>
@@ -1910,8 +1989,9 @@
                         <label for="url" data-batch-copy="publicPage" lang="es" translate="no">Página pública</label>
                         <div class="url-row notranslate" id="url-field">
                             <span>https://</span>
-                            <input id="url" name="url" type="text" inputmode="url" spellcheck="false" autocapitalize="none" autocomplete="off" placeholder="example.com/path" required disabled>
+                            <input id="url" name="url" type="text" inputmode="url" spellcheck="false" autocapitalize="none" autocomplete="off" placeholder="example.com/path or business name" aria-autocomplete="list" aria-controls="url-place-suggest" required disabled>
                         </div>
+                        <ul id="url-place-suggest" class="url-suggest" role="listbox" hidden></ul>
                         <p class="field-error" id="url-error"></p>
                     </div>
                     <div id="url-mode-many" hidden>
@@ -2243,6 +2323,8 @@
         </div>
         <h2 data-face="fixkit" data-insight data-index-group="checks" data-report-copy="fixKitTitle" lang="es" translate="no">Kit de arreglos</h2>
         <article class="card" data-insight id="fixkit"></article>
+        <h2 data-face="fixkit" data-insight data-index-group="checks" data-report-copy="localFixTitle" id="local-fix-heading" hidden lang="es" translate="no">Paquete local</h2>
+        <article class="card" data-insight id="local-fix-pack" hidden></article>
         <div class="visuals" id="report-visuals"></div>
         <div class="split">
             <article class="card">
@@ -2427,7 +2509,7 @@
 </div>
 <script>try{localStorage.setItem("cv-preferred-lang","es")}catch(e){}</script>
 <script src="js/site-i18n.js?v=20261104a" defer></script>
-<script src="js/site-glossary.js?v=20261102a" defer></script>
+<script src="js/site-glossary.js?v=20261212-5223" defer></script>
 <script src="js/site-tour.js?v=20261120-3974" defer></script>
 <script type="importmap">
 {
@@ -2437,7 +2519,7 @@
   }
 }
 </script>
-<script type="module" src="js/url-review-hero/landing-boot.js?v=20261211-hero3"></script>
+<script type="module" src="js/url-review-hero/landing-boot.js?v=3429a"></script>
 <script type="module" src="js/fusion/boot.js?v=20261027a"></script>
 <script src="js/qa-review-scripts.js?v=20261207-4713" defer></script>
 <script src="js/qa-review-deal.js?v=20261109-3079" defer></script>
@@ -2455,7 +2537,8 @@
 <script src="js/qa-review-compare-copy.js?v=20261110-3350" defer></script>
 <script src="js/qa-review-batch-copy.js?v=20261120-3999" defer></script>
 <script src="js/qa-review-batch.js?v=20261120-3999" defer></script>
-<script src="js/qa-review-report-copy.js?v=20261208-4893" defer></script>
+<script src="js/qa-review-report-copy.js?v=20261212-5188" defer></script>
+<script src="js/qa-review-local-fix-pack.js?v=20261212-5188" defer></script>
 <script src="js/qa-review-staging-intake.js?v=20261208-4695" defer></script>
 <script src="js/qa-review-history.js?v=20261204-3495" defer></script>
 <script src="js/qa-review-unlock-gate.js?v=20261127-4432" defer></script>
@@ -2467,14 +2550,14 @@
 <script src="js/qa-review-consent-proof.js?v=20261205-4709" defer></script>
 <script src="js/qa-review-run.js?v=20261103a" defer></script>
 <script src="js/qa-review-playbooks.js?v=20261121-3958" defer></script>
-<script src="js/qa-review-entry-phrases.js?v=20261211-hero8"></script>
-<script src="js/qa-review-entry-motion.js?v=20261211-hero8" defer></script>
+<script src="js/qa-review-entry-motion.js?v=20261127-4442" defer></script>
 <script src="js/qa-review-collapsed-report.js?v=20261127-4463" defer></script>
 <script src="js/qa-review-statuscard.js?v=20261127-4430" defer></script>
 <script src="js/qa-review-entry-mobile.js?v=20261127-4462" defer></script>
-<script src="js/issue-report.js?v=20261208-4877" defer></script><script src="js/qa-review.js?v=20261209-5032" defer></script><script src="js/qa-review-benchmark.js?v=20261128b" defer></script>
+<script src="js/issue-report.js?v=20261213-5214" defer></script><script src="js/qa-review.js?v=20261213-5255" defer></script><script src="js/qa-review-benchmark.js?v=20261128b" defer></script>
 <script src="js/qa-review-multi.js?v=20261120-3826" defer></script>
 <script src="js/url-suggest.js?v=20261120-3988" defer></script>
+<script src="js/place-autocomplete.js?v=20261212-5190" defer></script>
 <script src="js/qa-review-live.js?v=20261209-5032" defer></script>
 <script src="js/landmark-preview-ui.js?v=20261121-3832" defer></script>
 <script src="js/qa-live-tab-walk.js?v=20261122-3831" defer></script>

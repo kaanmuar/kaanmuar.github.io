@@ -165,6 +165,8 @@ test('channel status without a ledger entry: the calendar slot is only Scheduled
 		tiktok: 'none',
 		telegram: 'none',
 		reddit: 'none',
+		devto: 'none',
+		qiita: 'none',
 	});
 	assert.equal(byNet(admin.channels(slots, '5b4Hr6r-cBk', now)).youtube, 'live');
 	const facebook = admin.channels(slots, null, now).find((c) => c.net === 'facebook');
@@ -261,9 +263,14 @@ test('channel status from the Buffer and Page ledgers: failed if any profile fai
 			'none',
 			'scheduled',
 			'scheduled',
+			'none',
+			'none',
 		]
 	);
-	assert.deepEqual([byNet.telegram.via, byNet.reddit.via], ['Telegram Bot API', 'Reddit app']);
+	assert.deepEqual(
+		[byNet.telegram.via, byNet.reddit.via, byNet.devto.via, byNet.qiita.via],
+		['Telegram Bot API', 'Reddit app', 'DEV API', 'Qiita API']
+	);
 	assert.equal(admin.statusLabel(byNet.linkedin), 'Sent Oct 25');
 	assert.equal(admin.statusLabel(byNet.x), 'Queued Oct 25, 09:00');
 	assert.equal(admin.statusLabel(byNet.instagram), 'Failed Oct 25');
