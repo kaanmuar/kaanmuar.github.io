@@ -841,9 +841,5 @@
   "seo-description-missing",
   "a11y-labels"
  ],
- "socialPending": {
-  "batch": "auto-2026-12-14",
-  "count": 12,
-  "at": "2026-12-14T00:22:47.197Z"
- }
+ "socialPending": null
 }

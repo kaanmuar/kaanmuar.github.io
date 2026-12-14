@@ -978,6 +978,10 @@
  "But ⟦1⟧ points crawlers to ⟦2⟧ which timed out, and plain http answers ⟦3⟧.": "Pero ⟦1⟧ dirige a los rastreadores a ⟦2⟧, que agotó el tiempo de espera, y http plano responde ⟦3⟧.",
  "But ⟦1⟧ redirects to ⟦2⟧ which then bounces back to https.": "Pero ⟦1⟧ redirige a ⟦2⟧, que luego rebota de vuelta a https.",
  "But ⟦1⟧ says Disallow: / to every crawler it does not name, so AI answer bots like PerplexityBot cannot read it.": "Pero ⟦1⟧ dice Disallow: / a todo rastreador que no nombra, así que bots de respuestas de IA como PerplexityBot no pueden leerlo.",
+ "But ⟦1⟧ search extract checks are open.": {
+  "text": "Pero las comprobaciones de extractos de búsqueda ⟦1⟧ están abiertas.",
+  "machine": true
+ },
  "But ⟦1⟧ sends a ⟦2⟧ to ⟦3⟧ and the canonical also names the http address.": "Pero ⟦1⟧ envía un ⟦2⟧ a ⟦3⟧ y el canonical también nombra la dirección http.",
  "But ⟦1⟧ sends crawlers to /⟦2⟧, and that address answers ⟦3⟧.": "Pero ⟦1⟧ manda a los rastreadores a /⟦2⟧, y esa dirección responde ⟦3⟧.",
  "But ⟦1⟧ serves the page itself with a ⟦2⟧ instead of redirecting, so a first http visit stays unencrypted.": "Pero ⟦1⟧ sirve la propia página con un ⟦2⟧ en vez de redirigir, así que una primera visita por http queda sin cifrar.",
@@ -1070,6 +1074,10 @@
  "But its HSTS max-age is ⟦1⟧ seconds, seven days, so a browser that stays away a week forgets to insist on https.": "Pero su max-age de HSTS es de ⟦1⟧ segundos, siete días, así que un navegador que no vuelve en una semana se olvida de exigir https.",
  "But its Organization JSON-LD has a logo and URL with no name or sameAs.": "Pero su Organization en JSON-LD tiene logo y URL, sin name ni sameAs.",
  "But its sitemap lists URLs like ⟦1⟧ and ⟦2⟧ because the CMS never learned its public address.": "Pero su sitemap lista URLs como ⟦1⟧ y ⟦2⟧ porque el CMS nunca aprendió su dirección pública.",
+ "But lighthouse scores performance ⟦1⟧/⟦2⟧ on mobile.": {
+  "text": "Pero Lighthouse obtiene una puntuación de rendimiento ⟦1⟧/⟦2⟧ en dispositivos móviles.",
+  "machine": true
+ },
  "But links must have discernible text.": "Pero los enlaces deben tener texto discernible.",
  "But no content security policy.": {
   "text": "Pero no hay política de seguridad de contenidos.",
@@ -3268,6 +3276,14 @@
  "Open every link on your home page.": "Abre cada enlace de tu página de inicio.",
  "Open every Sitemap: line in ⟦1⟧ after each release.": "Abre cada línea Sitemap: de ⟦1⟧ tras cada lanzamiento.",
  "Open one translated page and check that it links to every language version, itself included.": "Abre una página traducida y comprueba que enlaza a todas las versiones de idioma, incluida ella misma.",
+ "Open PageSpeed Insights for this URL and work through its opportunities, largest savings first.": {
+  "text": "Abra PageSpeed ​​Insights para esta URL y aproveche sus oportunidades; primero, los mayores ahorros.",
+  "machine": true
+ },
+ "Open PageSpeed Insights for this URL and work through its opportunities, largest…": {
+  "text": "Abra PageSpeed ​​Insights para esta URL y analice sus oportunidades, las más grandes...",
+  "machine": true
+ },
  "Open the full report: ⟦1⟧": "Abre el informe completo: ⟦1⟧",
  "Open the Pages report in Search Console and filter it by your sitemap.": "Abre el informe Páginas de Search Console y fíltralo por tu sitemap.",
  "Open the PDFs and language links on your home page, request your error page, and search your templates for unfilled placeholders.": "Abre los PDF y los enlaces de idioma de tu página de inicio, pide tu página de error y busca en tus plantillas marcadores sin rellenar.",
@@ -5589,6 +5605,14 @@
  "Word of the day card. hreflang: the right page for each language.": "Tarjeta de la palabra del día. hreflang: la página correcta para cada idioma.",
  "Word of the day:": "Palabra del día:",
  "Word of the day: hreflang: the right page for each language.": "Palabra del día: hreflang, la página correcta para cada idioma.",
+ "Work through the listed checks: titles and descriptions, canonicals, links, sitemap, structured data, and share cards.": {
+  "text": "Revise las comprobaciones enumeradas: títulos y descripciones, canónicos, enlaces, mapa del sitio, datos estructurados y tarjetas para compartir.",
+  "machine": true
+ },
+ "Work through the listed checks: titles and descriptions, canonicals, links, sitemap, structured data, and…": {
+  "text": "Revise las comprobaciones enumeradas: títulos y descripciones, canónicos, enlaces, mapa del sitio, datos estructurados y...",
+  "machine": true
+ },
  "Works in any terminal that supports the kitty graphics protocol, fully cross-platform on macOS, Linux and Windows.": "Funciona en cualquier terminal compatible con el protocolo de gráficos de kitty, totalmente multiplataforma en macOS, Linux y Windows.",
  "Works in Claude Code, Codex and any agent that reads ⟦1⟧.": {
   "text": "Funciona en Claude Code, Codex y cualquier agente que lea ⟦1⟧.",
@@ -5617,6 +5641,10 @@
  "Write a description of about ⟦1⟧ characters for each key page, so you choose the snippet, not the crawler.": "Escribe una descripción de unos ⟦1⟧ caracteres para cada página clave, así eliges tú el snippet y no el rastreador.",
  "Write a description of about ⟦1⟧ characters for each key page, so you choose the snippet, not the…": {
   "text": "Escribe una descripción de aproximadamente ⟦1⟧ caracteres para cada página clave, de modo que elijas el fragmento, no el...",
+  "machine": true
+ },
+ "Write a description of about ⟦1⟧ characters for each key page, so you choose the…": {
+  "text": "Escribe una descripción de aproximadamente ⟦1⟧ caracteres para cada página clave, de modo que elijas...",
   "machine": true
  },
  "Write a description of about ⟦1⟧ characters for each key page, so you…": {
