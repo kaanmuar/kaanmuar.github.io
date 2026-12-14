@@ -34,7 +34,9 @@ When CI lacks `FIREBASE_SERVICE_ACCOUNT`, workflows push learn JSON with `script
 
 Cadence (`ASK_EVERY_MS`): tool 7d, engagement 2d, field-sweep/trending 3d, hound 2d, buffer-media 1d, promoter/agency-prospect 7d, live-reports 2d, pages-weight 7d, repo-clones 7d, issue-reports 2d.
 
-**Coverage contract (#4714):** every `SCOUTS` id must appear in Jarvis health rows, Learn labels/panels (web+Android), and (for CLI scouts) a post-run `learnFile`+`syncFile` path with Firestore creds in CI. Aliases: `agency`→`agency-prospect`, `field`→`field-sweep`, `buffer`→`buffer-media`, `clones`→`repo-clones`.
+**Ops health (#5275): jarvisWatch is a fat hourly job (needs 2GiB today); prefer Cloud Tasks fan-out after heap profiling; opsCrashWatch is outer crash detect — harden with runId+heartbeat leases; never auto-delete Learn/approvals on TTL (stale+digest). Kill switches and token caps per scout live in Firestore.
+
+**Coverage contract (#4714):**** every `SCOUTS` id must appear in Jarvis health rows, Learn labels/panels (web+Android), and (for CLI scouts) a post-run `learnFile`+`syncFile` path with Firestore creds in CI. Aliases: `agency`→`agency-prospect`, `field`→`field-sweep`, `buffer`→`buffer-media`, `clones`→`repo-clones`.
 
 
 ## After a run
