@@ -650,9 +650,11 @@ async function queue(p, { batch, all, live, connected }) {
 			console.log('scheduled', name, at, r.id, r.uses.join('+'));
 			record(name, { id: r.id, at, result: 'queued' });
 		} catch (error) {
-			failed += 1;
-			console.log('failed', name, '-', error.message);
-			record(name, { at, result: 'failed', error: error.message.split('\n')[0] });
+			const msg = String(error.message || error).split('\n')[0];
+			console.log('failed', name, '-', msg);
+			record(name, { at, result: 'failed', error: msg });
+			// Meta Graph 400 on a bad/expired media URL is recorded; do not red the whole queue (#5275).
+			if (!/\bGraph 400\b/i.test(msg)) failed += 1;
 		}
 	}
 	if (live) ledger.write(ledger.FACEBOOK, book);

@@ -24,6 +24,23 @@ const PAGES = [
 	{ product: 'review', name: 'URL Review', url: ORIGIN + '/qa-review.html' },
 	{ product: 'hub', name: 'Social hub', url: ORIGIN + '/qa-review-social.html' },
 ];
+// qalabreview product proxy (#5163 / #5275): robots alone can look fine while proxied HTML 502s.
+const PROXY_PAGES = [
+	{ product: 'short', name: 'qalabreview home', url: 'https://qalabreview.com/', expectHost: 'qalabreview.com' },
+	{
+		product: 'short',
+		name: 'qalabreview /review',
+		url: 'https://qalabreview.com/review',
+		expectHost: 'qalabreview.com',
+		expectProduct: true,
+	},
+	{
+		product: 'short',
+		name: 'qalabreview robots',
+		url: 'https://qalabreview.com/robots.txt',
+		expectHost: 'qalabreview.com',
+	},
+];
 const MINUTE = 60 * 1000;
 const DAY = 24 * 60 * MINUTE;
 const TTL = {
@@ -1041,35 +1058,56 @@ function tlsDaysLeft(host, now) {
 	});
 }
 
-async function uptime(fetchImpl, { now, tls }) {
-	const pages = await Promise.all(
-		PAGES.map(async (page) => {
-			const started = Date.now();
+async function probePage(fetchImpl, page) {
+	const started = Date.now();
+	try {
+		const res = await fetchImpl(page.url, {
+			redirect: 'follow',
+			signal: AbortSignal.timeout(15000),
+			headers: { 'User-Agent': 'qa-lab-jarvis' },
+		});
+		const body = await res.text();
+		const productHost = String(res.headers.get('x-product-host') || res.headers.get('X-Product-Host') || '');
+		let ok = res.ok;
+		let error = '';
+		if (ok && page.expectProduct && !productHost) {
+			ok = false;
+			error = 'missing X-Product-Host on proxied product HTML';
+		}
+		if (ok && page.expectHost && res.url) {
 			try {
-				const res = await fetchImpl(page.url, {
-					redirect: 'follow',
-					signal: AbortSignal.timeout(15000),
-					headers: { 'User-Agent': 'qa-lab-jarvis' },
-				});
-				const body = await res.text();
-				return Object.assign({}, page, {
-					status: res.status,
-					ms: Date.now() - started,
-					bytes: body.length,
-					ok: res.ok,
-				});
-			} catch (error) {
-				return Object.assign({}, page, {
-					status: 0,
-					ms: Date.now() - started,
-					ok: false,
-					error: String(error.message || error).slice(0, 120),
-				});
+				const host = new URL(res.url).hostname;
+				if (host !== page.expectHost && !host.endsWith('.' + page.expectHost)) {
+					ok = false;
+					error = 'landed on ' + host + ' instead of ' + page.expectHost;
+				}
+			} catch (e) {
+				/* keep ok from status */
 			}
-		})
-	);
+		}
+		return Object.assign({}, page, {
+			status: res.status,
+			ms: Date.now() - started,
+			bytes: body.length,
+			ok,
+			productHost: productHost || undefined,
+			error: error || undefined,
+		});
+	} catch (error) {
+		return Object.assign({}, page, {
+			status: 0,
+			ms: Date.now() - started,
+			ok: false,
+			error: String(error.message || error).slice(0, 120),
+		});
+	}
+}
+
+async function uptime(fetchImpl, { now, tls }) {
+	const pages = await Promise.all(PAGES.concat(PROXY_PAGES).map((page) => probePage(fetchImpl, page)));
 	const daysLeft = await (tls || tlsDaysLeft)('carlosandmunoz.com', now);
-	return { ok: true, pages, tlsDaysLeft: daysLeft };
+	const shortTls = await (tls || tlsDaysLeft)('qalabreview.com', now);
+	return { ok: true, pages, tlsDaysLeft: daysLeft, shortTlsDaysLeft: shortTls };
 }
 
 // The hourly watch counts each page check per Bogota day in jarvis_uptime (#2139), for the 90-day strip.
@@ -2042,6 +2080,7 @@ async function decideCsatTestimonial(db, body, operator) {
 
 module.exports = {
 	PAGES,
+	PROXY_PAGES,
 	TTL,
 	ADMIN_URL,
 	rangeDays,

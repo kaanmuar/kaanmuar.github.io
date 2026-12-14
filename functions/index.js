@@ -1956,7 +1956,12 @@ async function sendReviewPeriodReport(period) {
 	return null;
 }
 
-const withReviewReport = functions.runWith({ memory: '512MB', secrets: SECRETS.mailWithGithub });
+// Weekly/monthly used to inherit the 60s default and timed out every Monday (#5275).
+const withReviewReport = functions.runWith({
+	timeoutSeconds: 540,
+	memory: '1GB',
+	secrets: SECRETS.mailWithGithub,
+});
 exports.emailDailyReviewReport = scheduled(withReviewReport, 'emailDailyReviewReport', async () =>
 	(await mailOn('reviewDaily')) ? sendReviewPeriodReport('daily') : 'mail off in Jarvis settings'
 );
@@ -4400,11 +4405,20 @@ exports.retentionSweep = require('firebase-functions/v2/scheduler').onSchedule(
 	{
 		schedule: ops.cron('retentionSweep'),
 		timeZone: ops.TIME_ZONE,
-		timeoutSeconds: 540,
+		// Large collections can hang a single page read past 540s (#5275); finish early with warn instead.
+		timeoutSeconds: 900,
 		memory: '1GiB',
 		maxInstances: 1,
 	},
-	() => track('retentionSweep', () => retention.sweep(getFirestore(), { apply: process.env.RETENTION_APPLY === 'on' }))
+	() =>
+		track('retentionSweep', async () => {
+			const report = await retention.sweep(getFirestore(), {
+				apply: process.env.RETENTION_APPLY === 'on',
+				budgetMs: 780000,
+			});
+			const note = retention.summary(report);
+			return report.truncated || report.queryError ? { note, warn: true } : note;
+		})
 );
 
 // Legal watch (#4004): weekly, fetches the official pages legal/clauses.json cites and files ONE issue under #4004 when a page's
@@ -5347,6 +5361,75 @@ async function opsWatchdog() {
 }
 
 exports.opsWatchdog = scheduled(withMailAndGithub, 'opsWatchdog', () => opsWatchdog());
+
+// Hourly crash watch (#5275): alerts when a job's startedAt outlives endedAt (OOM/timeout), even if jarvisWatch is dead.
+const opsCrashWatch = require('./ops-crash-watch');
+async function opsCrashWatchRun() {
+	const db = getFirestore();
+	const runs = {};
+	(await db.collection('ops_runs').get()).forEach((doc) => {
+		runs[doc.id] = doc.data();
+	});
+	const jobs = ops.JOBS.filter((row) => row.host !== 'github').map((row) => row.job);
+	const out = opsCrashWatch.run({ runs, now: Date.now(), jobs, crashAfterMs: ops.CRASH_AFTER });
+	if (!out.crashed.length) return out.note;
+	const phones = await jarvisPush.targets(db, 'alerts');
+	await jarvisPush
+		.send(
+			getMessaging(),
+			db,
+			phones,
+			jarvisPush.alertMessage(
+				out.crashed.map((c) => ({
+					level: 'alert',
+					product: 'systems',
+					text: c.job + ' crashed: ' + c.why,
+					key: 'crash:' + c.job,
+				}))
+			)
+		)
+		.catch((error) => console.error('opsCrashWatch push failed:', error));
+	if (await mailOn('ops'))
+		await sendOwnerEmail({
+			to: REVIEW_ALERT_TO,
+			subject:
+				'Ops crash: ' +
+				out.crashed.length +
+				' job' +
+				(out.crashed.length === 1 ? '' : 's') +
+				' never finished',
+			intro:
+				'A scheduled job wrote startedAt but never endedAt (usually OOM or timeout). jarvisWatch is included so a dead hourly watch cannot hide itself.',
+			rows: out.crashed.map((c) => ({ label: c.job, value: c.why })),
+			respondUrl: 'https://console.cloud.google.com/logs/query?project=carlosm-interactive-cv',
+			buttonLabel: 'Open the logs',
+		});
+	return out.note;
+}
+exports.opsCrashWatch = scheduled(
+	functions.runWith({ timeoutSeconds: 120, memory: '256MB', secrets: SECRETS.mailWithGithub }),
+	'opsCrashWatch',
+	() => opsCrashWatchRun()
+);
+
+const issueReportsScout = require('./issue-reports-scout');
+const scoutLearn = require('./scout-learn');
+async function issueReportsScoutRun() {
+	const db = getFirestore();
+	const out = await issueReportsScout.run({
+		db,
+		now: Date.now(),
+		FieldValue,
+		launchAgent: (args) => jarvisGithubFix.launchAgent(jarvisGithubCtx(Date.now()), args),
+		learnDb: (scout, stats, now) => scoutLearn.learnDb(db, scout, stats, now),
+	});
+	return out.note;
+}
+exports.issueReportsScout = scheduled(
+	functions.runWith({ timeoutSeconds: 180, memory: '512MB', secrets: SECRETS.mailWithGithub }),
+	'issueReportsScout',
+	() => issueReportsScoutRun()
+);
 
 const ownerReplies = require('./url-review-owner-replies');
 const headsUpSend = require('./url-review-heads-up-send');
@@ -14027,8 +14110,9 @@ exports.jarvisIndexPush = scheduled(
 	}
 );
 
+// Hourly watch grew past 512 MiB (~533 MiB used) and OOM-killed every hour from 2026-12-11 (#5275).
 exports.jarvisWatch = scheduled(
-	functions.runWith({ timeoutSeconds: 300, memory: '512MB', secrets: SECRETS.jarvisWatch }),
+	functions.runWith({ timeoutSeconds: 300, memory: '2GB', secrets: SECRETS.jarvisWatch }),
 	'jarvisWatch',
 	async () => {
 		const up = await jarvisUptimeRun().catch(

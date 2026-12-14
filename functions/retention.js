@@ -141,19 +141,63 @@ function stubOf(data, now) {
 	return stub;
 }
 
+const isDeadline = (error) =>
+	/\bDEADLINE_EXCEEDED\b|Deadline exceeded|deadline exceeded/i.test(String((error && error.message) || error || ''));
+
+/** One-line note for ops_runs / the digest. */
+function summary(report) {
+	const r = report || {};
+	const cols = r.collections || {};
+	const deletes = Object.keys(cols).reduce((n, k) => n + (Number(cols[k].delete) || 0), 0);
+	const trims = Object.keys(cols).reduce((n, k) => n + (Number(cols[k].trim) || 0), 0);
+	const deferred = Object.keys(cols).reduce((n, k) => n + (Number(cols[k].deferred) || 0), 0);
+	const bits = [
+		(r.apply ? 'apply' : 'dry') + ' ' + (Number(r.writes) || 0) + ' writes',
+		deletes + ' delete',
+		trims + ' trim',
+	];
+	if (deferred) bits.push(deferred + ' deferred');
+	if (r.truncated) bits.push('truncated (resume next run)');
+	if (r.queryError) bits.push('query: ' + String(r.queryError).slice(0, 80));
+	return bits.join(', ');
+}
+
 /**
  * Walks every policy collection and plans (or, with apply, makes) the deletes and stubs. Returns counts per
  * collection: seen, keep, delete, trim, undated, deferred (over the per-run cap).
+ * budgetMs (#5275): stop before Cloud Run kills the request; mark truncated so the next run continues.
  */
-async function sweep(db, { now = Date.now(), apply = false, maxWrites = MAX_WRITES } = {}) {
+async function sweep(db, { now = Date.now(), apply = false, maxWrites = MAX_WRITES, budgetMs } = {}) {
 	const report = { at: new Date(now).toISOString(), apply: apply === true, writes: 0, collections: {} };
+	const limited = Number.isFinite(budgetMs);
+	const deadline = limited ? Date.now() + Math.max(0, budgetMs) : 0;
 	for (const policy of POLICY) {
+		if (limited && Date.now() >= deadline) {
+			report.truncated = true;
+			break;
+		}
 		const counts = { seen: 0, keep: 0, delete: 0, trim: 0, undated: 0, deferred: 0 };
 		let last = null;
 		for (;;) {
+			if (limited && Date.now() >= deadline) {
+				report.truncated = true;
+				counts.deferred += 1;
+				break;
+			}
 			let query = db.collection(policy.collection).orderBy('__name__').limit(PAGE);
 			if (last) query = query.startAfter(last);
-			const snap = await query.get();
+			let snap;
+			try {
+				snap = await query.get();
+			} catch (error) {
+				if (isDeadline(error)) {
+					report.truncated = true;
+					report.queryError = String(error.message || error).slice(0, 160);
+					counts.deferred += 1;
+					break;
+				}
+				throw error;
+			}
 			if (snap.empty) break;
 			const batch = db.batch();
 			let staged = 0;
@@ -182,6 +226,7 @@ async function sweep(db, { now = Date.now(), apply = false, maxWrites = MAX_WRIT
 			if (snap.size < PAGE) break;
 		}
 		report.collections[policy.collection] = counts;
+		if (report.truncated) break;
 	}
 	await db.collection('retention_runs').doc(report.at).set(report);
 	return report;
@@ -197,5 +242,7 @@ module.exports = {
 	addMonths,
 	taxUntil,
 	sweep,
+	summary,
+	isDeadline,
 	MAX_WRITES,
 };
