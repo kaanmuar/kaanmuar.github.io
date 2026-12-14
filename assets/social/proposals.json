@@ -1,39 +1,39 @@
 {
  "version": 1,
- "built": "2026-12-13T05:17:48.760Z",
+ "built": "2026-12-14T04:29:11.014Z",
  "sources": {
+  "search-engine-journal": 20,
   "moz": 10,
   "w3c": 25,
-  "search-engine-journal": 20,
-  "google-search-central": 10,
   "w3c-wai": 10,
   "ahrefs": 10,
-  "deque": 10,
-  "tpgi": 12,
-  "whatwg": 10,
-  "simo-ahava": 30,
+  "google-search-central": 10,
   "ipullrank": 5,
+  "deque": 10,
+  "a11y-project": 30,
+  "whatwg": 10,
+  "martin-fowler": 30,
   "chrome-developers": 10,
   "web-dev": 10,
-  "a11y-project": 30,
-  "perfplanet": 10,
-  "cypress": 15,
-  "playwright-releases": 10,
+  "simo-ahava": 30,
   "debugbear": 20,
-  "t3n-digital": 10,
   "devto": 60,
-  "martin-fowler": 30,
-  "hn": 49,
+  "cypress": 15,
+  "t3n-digital": 10,
+  "tpgi": 12,
+  "playwright-releases": 10,
+  "hn": 47,
   "ted-eu": 0,
-  "github": 36,
-  "cisa-kev": 30,
+  "perfplanet": 10,
+  "github": 37,
   "austender": "failed: www.tenders.gov.au answered 403",
-  "coliss": 0,
+  "cisa-kev": 30,
   "webaim": 10,
   "uk-contracts-finder": "failed: www.contractsfinder.service.gov.uk answered 404",
-  "github-advisories": 30,
-  "compras-colombia": "failed: www.colombiacompra.gov.co answered 404",
   "heise-developer": 20,
+  "compras-colombia": "failed: www.colombiacompra.gov.co answered 404",
+  "github-advisories": 30,
+  "coliss": 0,
   "habr-webdev": 0
  },
  "proposals": [
@@ -55,7 +55,7 @@
    "firstSeen": "2026-12-12",
    "discoveryOnly": false,
    "credit": "GitHub Advisory Database (CC BY 4.0)",
-   "score": 6.51
+   "score": 5.92
   },
   {
    "id": "79d68c37d976",
@@ -75,7 +75,7 @@
    "firstSeen": "2026-12-12",
    "discoveryOnly": false,
    "credit": "GitHub Advisory Database (CC BY 4.0)",
-   "score": 6.51
+   "score": 5.92
   },
   {
    "id": "0dfc58c5f9ba",
@@ -95,7 +95,26 @@
    "firstSeen": "2026-12-12",
    "discoveryOnly": false,
    "credit": "GitHub Advisory Database (CC BY 4.0)",
-   "score": 5.9
+   "score": 5.36
+  },
+  {
+   "id": "3ea7391c053c",
+   "title": "Accessibility engine benchmark: 7 engines against 209 W3C cases published",
+   "url": "https://achander.com/en/blog/benchmark-motores-a11y",
+   "source": "DEV",
+   "author": "Jesús Quintana",
+   "date": "2026-12-13",
+   "topic": "Accessibility",
+   "lang": "en",
+   "summary": "This article is about a measurement I ran in December 2026 with seven automated accessibility...",
+   "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Ffwbzkh9179lyt7ccyfut.jpg",
+   "why": "6 reactions on DEV; Accessibility keywords in the title",
+   "weight": 0.8,
+   "relevance": 5,
+   "trend": 0.26,
+   "firstSeen": "2026-12-14",
+   "discoveryOnly": false,
+   "score": 4.64
   },
   {
    "id": "559795b419f4",
@@ -114,7 +133,26 @@
    "trend": 0,
    "firstSeen": "2026-12-12",
    "discoveryOnly": false,
-   "score": 4.96
+   "score": 4.51
+  },
+  {
+   "id": "d1c354780acc",
+   "title": "#777777 on white fails WCAG by 0.02. Color contrast on 241 shop homepages",
+   "url": "https://dev.to/bfsgradar/777777-on-white-fails-wcag-by-002-color-contrast-on-241-shop-homepages-4ek7",
+   "source": "DEV",
+   "author": "BFSG-Radar",
+   "date": "2026-12-13",
+   "topic": "Accessibility",
+   "lang": "en",
+   "summary": "Disclosure: we run BFSG-Radar, an automated accessibility checker for German online shops. The...",
+   "image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fkdeyfx56wdjrxbcq8j1d.png",
+   "why": "Accessibility keywords in the title",
+   "weight": 0.8,
+   "relevance": 5,
+   "trend": 0,
+   "firstSeen": "2026-12-14",
+   "discoveryOnly": false,
+   "score": 4.27
   },
   {
    "id": "91b99c40e79a",
@@ -133,7 +171,7 @@
    "trend": 0,
    "firstSeen": "2026-12-12",
    "discoveryOnly": false,
-   "score": 4.61
+   "score": 4.19
   },
   {
    "id": "9f3c675dfb20",
@@ -153,26 +191,7 @@
    "firstSeen": "2026-12-12",
    "discoveryOnly": false,
    "credit": "GitHub Advisory Database (CC BY 4.0)",
-   "score": 3.72
-  },
-  {
-   "id": "8f6f970a0642",
-   "title": "[Open Source Sharing] How I Automated Google Search Console Analysis to Rescue Buried Pages",
-   "url": "https://dev.to/begoodtool/open-source-sharing-how-i-automated-google-search-console-analysis-to-rescue-buried-pages-f09",
-   "source": "DEV",
-   "author": "Joe Lin",
-   "date": "2026-12-10",
-   "topic": "SEO",
-   "lang": "en",
-   "summary": "After six years of doing SEO — and spending the last two digging into GEO (Generative Engine...",
-   "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fraw.githubusercontent.com%2FBeGoodTool%2Fgsc-alchemist%2Fassets%2Fcover.jpg",
-   "why": "4 reactions on DEV; SEO keywords in the title",
-   "weight": 0.8,
-   "relevance": 5,
-   "trend": 0.18,
-   "firstSeen": "2026-12-13",
-   "discoveryOnly": false,
-   "score": 3.7
+   "score": 3.38
   },
   {
    "id": "6ec18514044f",
@@ -191,64 +210,64 @@
    "trend": 0,
    "firstSeen": "2026-12-12",
    "discoveryOnly": false,
-   "score": 3.54
+   "score": 3.22
   },
   {
-   "id": "c54b4975f850",
-   "title": "Why We Cut Our Next.js Sitemap by 83% (12,655 2,077 URLs) and Caught an \"http\" Regex Letting SEO Spammers In",
-   "url": "https://saidithere.com",
+   "id": "72b01f93d709",
+   "title": "Lighthouse 13 on a Next.js 16 landing page: 8 fixes I measured, and 1 flag that made it worse",
+   "url": "https://dev.to/nandot12/lighthouse-13-on-a-nextjs-16-landing-page-8-fixes-i-measured-and-1-flag-that-made-it-worse-4ll2",
    "source": "DEV",
-   "author": "Benjian Dai",
-   "date": "2026-12-08",
-   "topic": "SEO",
-   "lang": "en",
-   "summary": "Two production war stories from running a programmatic Next.js + PostgreSQL knowledge base: fixing AI-bot DB pool exhaustion, recovering Google Search Console crawl budget, and patching a naive heuristic that auto-approved SEO backlinks.",
-   "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F1ch6nkod5jy400b1juhs.png",
-   "why": "1 reactions on DEV; SEO keywords in the title",
-   "weight": 0.8,
-   "relevance": 6,
-   "trend": 0.05,
-   "firstSeen": "2026-12-13",
-   "discoveryOnly": false,
-   "score": 3.39
-  },
-  {
-   "id": "969ce211e875",
-   "title": "Why is mobile LCP so hard to measure? And what can you do about it?",
-   "url": "https://calendar.perfplanet.com/2026/why-is-mobile-lcp-so-hard-to-measure/",
-   "source": "Web Performance Calendar",
-   "author": "Tammy Everts",
-   "date": "2026-12-13",
+   "author": "Nando Septian Husni",
+   "date": "2026-12-12",
    "topic": "Performance",
    "lang": "en",
-   "summary": "I’ve been thinking a lot about mobile performance these days. Roughly two-thirds of retail web traffic happens on mobile devices, yet our ability to monitor the mobile user experience has some major barriers… not least of which is the fact that our metrics may be telling us an inaccurate story. I was recently looking at […]",
-   "image": "https://calendar.perfplanet.com/images/2026/tammy/mobile-lcp-hero.png",
+   "summary": "Performance 95 to 99, Accessibility 88 to 100, SEO 82 to 100. Every number measured on Next.js 16.5.1 with Lighthouse 13.8.0.",
+   "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fpublic-files.gumroad.com%2Fekvt2hnoqu3jxwbhshz5h41cclvj",
+   "why": "Performance keywords in the title",
+   "weight": 0.8,
+   "relevance": 4,
+   "trend": 0,
+   "firstSeen": "2026-12-14",
+   "discoveryOnly": false,
+   "score": 3.22
+  },
+  {
+   "id": "63f2cad4cb44",
+   "title": "pierridotite/web-agent-testers: AI testers use your website like real people, on desktop and phone. Every path becomes a Playwright test.",
+   "url": "https://github.com/pierridotite/web-agent-testers",
+   "source": "GitHub",
+   "author": "pierridotite",
+   "date": "2026-12-09",
+   "topic": "Testing",
+   "lang": "en",
+   "summary": "AI testers use your website like real people, on desktop and phone. Every path becomes a Playwright test.",
+   "image": "https://opengraph.githubassets.com/1/pierridotite/web-agent-testers",
+   "why": "44 stars on GitHub; Testing keywords in the title",
+   "weight": 0.9,
+   "relevance": 4,
+   "trend": 0.37,
+   "firstSeen": "2026-12-14",
+   "discoveryOnly": false,
+   "score": 3.09
+  },
+  {
+   "id": "ab373878be31",
+   "title": "What startTransition can and can’t do for INP",
+   "url": "https://calendar.perfplanet.com/2026/what-starttransition-can-and-cant-do-for-inp/",
+   "source": "Web Performance Calendar",
+   "author": "Tejas Kumar",
+   "date": "2026-12-14",
+   "topic": "Performance",
+   "lang": "en",
+   "summary": "In a React 19 list where rendering burns CPU, wrapping the list update in startTransition took Interaction to Next Paint (INP) from 784 ms to 24 ms. In the same page with a list made heavy on the Document Object Model (DOM) instead, the same one line change only took it from 520 ms to […]",
+   "image": "https://calendar.perfplanet.com/images/2026/tejas/inp-by-list.png",
    "why": "Performance keywords in the title",
    "weight": 1,
    "relevance": 2,
    "trend": 0,
-   "firstSeen": "2026-12-13",
+   "firstSeen": "2026-12-14",
    "discoveryOnly": false,
    "score": 2.94
-  },
-  {
-   "id": "e42aeba4c53c",
-   "title": "Why my QA agent says INVALID when the tests pass, and what it caught",
-   "url": "https://shubhkumar.in/blogs/qa-can-say-no?utm_source=dev_to",
-   "source": "DEV",
-   "author": "Shubham",
-   "date": "2026-12-13",
-   "topic": "Testing",
-   "lang": "en",
-   "summary": "How the qa agent checks both the code and the tests, returns one of three verdicts, and why a one-line rule replaced its Sonnet reviewer.",
-   "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fimagedelivery.net%2FlLmNeOP7HXG0OqaG97wimw%2F95a7ced4-fd82-4716-a6d0-b434f9e2b1f7%2Fde82cef9-8f56-4bfd-a2be-1322ffd688a3%2Fpublic",
-   "why": "6 reactions on DEV; Testing keywords in the title",
-   "weight": 0.8,
-   "relevance": 2,
-   "trend": 0.26,
-   "firstSeen": "2026-12-13",
-   "discoveryOnly": false,
-   "score": 2.76
   },
   {
    "id": "16974d45645a",
@@ -267,26 +286,7 @@
    "trend": 0,
    "firstSeen": "2026-12-11",
    "discoveryOnly": false,
-   "score": 2.4
-  },
-  {
-   "id": "81510e314c4d",
-   "title": "Google’s Year In Search, A Fast Spam Update & AI Slop Signals – SEO Pulse via @sejournal, @MattGSouthern",
-   "url": "https://www.searchenginejournal.com/seo-pulse-googles-year-in-search-a-fast-spam-update-ai-slop-signals/601109/",
-   "source": "Search Engine Journal",
-   "author": "Matt G. Southern",
-   "date": "2026-12-12",
-   "topic": "SEO",
-   "lang": "en",
-   "summary": "A spam update finished fast, year-end figures show longer queries, and new slides cover Discover's AI slop signals. The post Google’s Year In Search, A Fast Spam Update & AI Slop Signals – SEO Pulse appeared first on Search Engine Journal .",
-   "image": "https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/seo-pulse-year-in-search-featured-1600x840-1.jpg",
-   "why": "SEO keywords in the title",
-   "weight": 0.9,
-   "relevance": 2,
-   "trend": 0,
-   "firstSeen": "2026-12-13",
-   "discoveryOnly": false,
-   "score": 2.39
+   "score": 2.18
   },
   {
    "id": "027ce5eb2db1",
@@ -305,7 +305,7 @@
    "trend": 0,
    "firstSeen": "2026-12-11",
    "discoveryOnly": false,
-   "score": 2.17
+   "score": 1.97
   },
   {
    "id": "74c5dc1f80d6",
@@ -324,7 +324,7 @@
    "trend": 0,
    "firstSeen": "2026-12-12",
    "discoveryOnly": false,
-   "score": 2.17
+   "score": 1.97
   },
   {
    "id": "533c5bcc5784",
@@ -343,62 +343,43 @@
    "trend": 0,
    "firstSeen": "2026-12-11",
    "discoveryOnly": false,
-   "score": 1.96
+   "score": 1.78
   },
   {
-   "id": "352b6729a12a",
-   "title": "How to Analyze Behavioral Data for Search — Whiteboard Friday",
-   "url": "https://moz.com/blog/behavioral-data-for-search-whiteboard-friday",
-   "source": "Moz",
-   "author": "Giulia Panozzo",
+   "id": "76f281b25176",
+   "title": "45% Of Sites That Lost Search Visits Still Grew Total Traffic via @sejournal, @MattGSouthern",
+   "url": "https://www.searchenginejournal.com/45-of-sites-that-lost-search-visits-still-grew-total-traffic/601101/",
+   "source": "Search Engine Journal",
+   "author": "Matt G. Southern",
    "date": "2026-12-11",
    "topic": "SEO",
    "lang": "en",
-   "summary": "Learn how to analyze behavioral data to improve your search performance. Discover the three levels of diagnostic tools — from basic GSC data to advanced neuromarketing metrics — and how to use them to optimize the entire search journey.",
-   "image": "https://moz.com/images/blog/Blog-OG-images/How-to-Analyze-Behavioral-Data-for-SearchSocial_Card.png?w=1200&h=630&q=82&auto=format&fit=crop&dm=1739916103&s=83af37929d85dd8f682f1f51ebff17ac",
+   "summary": "A two-year comparison of the same websites shows how far organic search visits dropped, how little AI referrals made up and where total traffic landed. The post 45% Of Sites That Lost Search Visits Still Grew Total Traffic appeared first on Search Engine Journal .",
+   "image": "https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/organic-search-traffic-benchmark.jpg",
    "why": "",
-   "weight": 1,
+   "weight": 0.9,
    "relevance": 1,
    "trend": 0,
-   "firstSeen": "2026-12-13",
+   "firstSeen": "2026-12-14",
    "discoveryOnly": false,
-   "score": 1.61
-  },
-  {
-   "id": "87e2e68cb7c1",
-   "title": "Speed is not enough",
-   "url": "https://calendar.perfplanet.com/2026/speed-is-not-enough/",
-   "source": "Web Performance Calendar",
-   "author": "Edwin Molina HernÃ¡ndez",
-   "date": "2026-12-10",
-   "topic": "Performance",
-   "lang": "en",
-   "summary": "A Fast Page Is Not the Whole Experience A product page appears quickly, its layout stays stable, and the buttons respond without delay. From a technical performance perspective, everything looks good. Yet a shopper navigating with a keyboard cannot complete the checkout, while another visitor struggles to find the information they need. The page may […]",
-   "image": "https://calendar.perfplanet.com/images/2026/edwin/speed-is-not-enough-ferrari.jpg",
-   "why": "",
-   "weight": 1,
-   "relevance": 1,
-   "trend": 0,
-   "firstSeen": "2026-12-12",
-   "discoveryOnly": false,
-   "score": 1.45
+   "score": 1.31
   }
  ],
  "learn": {
   "scout": "field-sweep",
   "runs": 1,
-  "at": "2026-12-13T05:17:48.758Z",
+  "at": "2026-12-14T04:29:11.011Z",
   "private": true,
   "cadenceMs": 259200000,
   "lessons": [
-   "18 field proposals ranked for the Social hub."
+   "17 field proposals ranked for the Social hub."
   ],
   "openQuestions": [
    {
-    "at": "2026-12-13T05:17:48.758Z",
+    "at": "2026-12-14T04:29:11.011Z",
     "scout": "field-sweep",
     "id": "field:approve",
-    "text": "Approve any of the 18 field-sweep proposals, dismiss them, or expand scripts/field-sweep/sources.js?",
+    "text": "Approve any of the 17 field-sweep proposals, dismiss them, or expand scripts/field-sweep/sources.js?",
     "why": "Social hub proposals",
     "options": [
      {
@@ -424,8 +405,8 @@
   "odds": [
    {
     "id": "hub-approve",
-    "p": 0.61,
-    "claim": "some of 18 proposals may clear the Social hub gate"
+    "p": 0.5900000000000001,
+    "claim": "some of 17 proposals may clear the Social hub gate"
    }
   ],
   "exceptions": [
@@ -437,8 +418,8 @@
   "knowledge": [
    {
     "key": "field:last",
-    "text": "18 proposals from 33 sources (0 failed)",
-    "at": "2026-12-13T05:17:48.758Z"
+    "text": "17 proposals from 33 sources (0 failed)",
+    "at": "2026-12-14T04:29:11.011Z"
    }
   ],
   "asked": [],
