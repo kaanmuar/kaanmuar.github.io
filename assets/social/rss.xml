@@ -428,6 +428,20 @@ An opening read, not a final call.
       <media:content url="https://carlosandmunoz.com/media/social-posts/blow-push-free-first-2026-12/feed/06-free-06-geo.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
+      <title>Accessibility engine benchmark: 7 engines against 209 W3C cases published</title>
+      <link>https://carlosandmunoz.com/social/pick/accessibility-engine-benchmark-7-engines-against-209-w3c-cas.html</link>
+      <guid isPermaLink="false">pick/accessibility-engine-benchmark-7-engines-against-209-w3c-cas</guid>
+      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Accessibility</category>
+      <description>This article is about a measurement I ran in December 2026 with seven automated accessibility...
+
+Via DEV, by Jesús Quintana, 2026-12-13.
+
+https://achander.com/en/blog/benchmark-motores-a11y</description>
+      <media:content url="https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Ffwbzkh9179lyt7ccyfut.jpg" medium="image"/>
+    </item>
+    <item>
       <title>AI agents in the IDE ship blind without a URL check.</title>
       <link>https://carlosandmunoz.com/social/problem-seeds-2026-12b/04-seed-14-mcp-auth.html</link>
       <guid isPermaLink="false">problem-seeds-2026-12b/04-seed-14-mcp-auth</guid>
@@ -944,20 +958,6 @@ Via DEV, by Shubham, 2026-12-13.
 
 https://shubhkumar.in/blogs/qa-can-say-no?utm_source=dev_to</description>
       <media:content url="https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fimagedelivery.net%2FlLmNeOP7HXG0OqaG97wimw%2F95a7ced4-fd82-4716-a6d0-b434f9e2b1f7%2Fde82cef9-8f56-4bfd-a2be-1322ffd688a3%2Fpublic" medium="image"/>
-    </item>
-    <item>
-      <title>Why We Cut Our Next.js Sitemap by 83% (12,655 2,077 URLs) and Caught an &quot;http&quot; Regex Letting SEO Spammers In</title>
-      <link>https://carlosandmunoz.com/social/pick/why-we-cut-our-next-js-sitemap-by-83-12-655-2-077-urls-and-c.html</link>
-      <guid isPermaLink="false">pick/why-we-cut-our-next-js-sitemap-by-83-12-655-2-077-urls-and-c</guid>
-      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>SEO</category>
-      <description>Two production war stories from running a programmatic Next.js + PostgreSQL knowledge base: fixing AI-bot DB pool exhaustion, recovering Google Search Console crawl budget, and patching a naive heuristic that auto-approved SEO backlinks.
-
-Via DEV, by Benjian Dai, 2026-12-08.
-
-https://saidithere.com</description>
-      <media:content url="https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F1ch6nkod5jy400b1juhs.png" medium="image"/>
     </item>
   </channel>
 </rss>

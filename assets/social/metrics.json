@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-14T12:31:31.647Z",
+ "updatedAt": "2026-12-14T16:30:45.785Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -2526,6 +2526,11 @@
     "views": 1
    }
   },
+  "auto-2026-11-20/69-u-uvirtual-unisabana-edu-co": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-11-21/01-u-kfintech-com": {
    "telegram": {
     "views": 2
@@ -3819,6 +3824,11 @@
     "impressions": 1
    }
   },
+  "auto-2026-12-09/11-u-infoedu-uz": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-10/01-u-ispgaya-pt": {
    "x": {
     "impressions": 2
@@ -3932,6 +3942,11 @@
     "impressions": 7
    }
   },
+  "auto-2026-12-10/09-u-jpost-com": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-11/01-u-kardexia-es": {
    "linkedin": {
     "impressions": 1,
@@ -3983,6 +3998,11 @@
   "auto-2026-12-11/04-u-katalozi-net": {
    "x": {
     "impressions": 2
+   }
+  },
+  "auto-2026-12-11/05-u-kings-edu-au": {
+   "telegram": {
+    "views": 1
    }
   },
   "auto-2026-12-11/06-u-kaunoklinikos-lt": {
@@ -4040,6 +4060,11 @@
     "views": 1
    }
   },
+  "auto-2026-12-12/04-u-lapopularpizzaypan-cl": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-12/06-u-laprovence-com": {
    "telegram": {
     "views": 1
@@ -4060,12 +4085,27 @@
     "views": 1
    }
   },
+  "auto-2026-12-13/04-u-londoncityplumbers-co-uk": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-13/05-u-londonelectrics-ltd": {
    "telegram": {
     "views": 1
    }
   },
   "auto-2026-12-13/11-u-lta-org-uk": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "auto-2026-12-14/03-u-mcarchitects-it": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "auto-2026-12-14/04-u-mcbbonaire-com": {
    "telegram": {
     "views": 1
    }
@@ -5439,6 +5479,11 @@
     "views": 1
    }
   },
+  "problem-seeds-2026-12b/04-seed-14-mcp-auth": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "promo-social-hub-2026-10/01-one-page-en": {
    "linkedin": {
     "impressions": 7,
@@ -6236,6 +6281,11 @@
     "views": 1
    }
   },
+  "runs-100/39-esa": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "runs-2026-10/01-govuk": {
    "telegram": {
     "views": 2
@@ -6759,7 +6809,7 @@
     "impressions": 3
    },
    "telegram": {
-    "views": 372
+    "views": 373
    },
    "reddit": {
     "likes": 1
@@ -7146,14 +7196,14 @@
    "asked": 502,
    "answered": 499,
    "insights": 499,
-   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"A4T67uG5TkvjMQ5BDKy7PJI\"}"
+   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"A-IHWPnrToVtQ1YGRg0dNOK\"}"
   }
  },
  "channels": {
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2026-12-14T12:31:31.647Z",
+   "at": "2026-12-14T16:30:45.785Z",
    "history": [
     {
      "date": "2026-11-05",

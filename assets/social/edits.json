@@ -6326,6 +6326,17 @@
    "image": "https://calendar.perfplanet.com/images/2026/edwin/speed-is-not-enough-ferrari.jpg",
    "youtube": "",
    "cat": "Performance"
+  },
+  {
+   "id": "pick/accessibility-engine-benchmark-7-engines-against-209-w3c-cas",
+   "date": "2026-12-14",
+   "lang": "en",
+   "title": "Accessibility engine benchmark: 7 engines against 209 W3C cases published",
+   "text": "This article is about a measurement I ran in December 2026 with seven automated accessibility...\n\nVia DEV, by Jesús Quintana, 2026-12-13.",
+   "url": "https://achander.com/en/blog/benchmark-motores-a11y",
+   "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Ffwbzkh9179lyt7ccyfut.jpg",
+   "youtube": "",
+   "cat": "Accessibility"
   }
  ],
  "decisions": {
@@ -6478,6 +6489,7 @@
   "3c1fd5dd61d4": "approved",
   "3c2892a5164e": "approved",
   "3d34d7f1f226": "approved",
+  "3ea7391c053c": "approved",
   "3ed5a9cadc6a": "approved",
   "3fdc3177c27e": "approved",
   "40df92306c2f": "approved",
