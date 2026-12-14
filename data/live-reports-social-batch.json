@@ -1,0 +1,405 @@
+{
+ "batch": "auto-2026-12-14",
+ "at": "2026-12-14T02:39:28.228Z",
+ "posts": [
+  {
+   "id": "u-mayoristamaju-com",
+   "host": "mayoristamaju.com",
+   "title": [
+    "mayoristamaju.com: {overall}.",
+    "*The gap: button names.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But buttons must have discernible text.",
+   "action": "Give every button text or an aria-label, so a screen reader can announce it.",
+   "tags": [
+    "Accessibility",
+    "A11y",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-14T00:21:51.112Z",
+   "pages": 20,
+   "overall": 55,
+   "areas": {
+    "SEO": 69,
+    "GEO": 77,
+    "Analytics": 39,
+    "Security": 62,
+    "Accessibility": 77,
+    "Performance": 0
+   },
+   "fixLines": [
+    "Give each icon button visible text or an aria-label."
+   ],
+   "caseId": "",
+   "status": "pending"
+  },
+  {
+   "id": "u-mazipro-be",
+   "host": "mazipro.be",
+   "title": [
+    "mazipro.be: {overall}.",
+    "*The gap: who runs the site.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But no Organization or Person entity describes who is behind the site.",
+   "action": "Add one Organization block with name, url, logo, and sameAs links. AI answers use it to name you.",
+   "tags": [
+    "GEO",
+    "StructuredData",
+    "AISearch"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-14T00:22:23.412Z",
+   "pages": 20,
+   "overall": 72,
+   "areas": {
+    "SEO": 88,
+    "GEO": 80,
+    "Analytics": 97,
+    "Security": 7,
+    "Accessibility": 85,
+    "Performance": 91
+   },
+   "fixLines": [
+    "// GEO-04: An Organization or Person entity names…",
+    "expect(await res.text()).toMatch(new RegExp(\"@type.{1,6}(?:\\\\w*Organization|Corporation|"
+   ],
+   "caseId": "GEO-04",
+   "status": "pending"
+  },
+  {
+   "id": "u-mcarchitects-it",
+   "host": "mcarchitects.it",
+   "title": [
+    "mcarchitects.it: {overall}.",
+    "*The gap: broken links.*"
+   ],
+   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But 2 internal links lead to an error.",
+   "action": "Check your own links after each release, and fix or redirect every one that answers 404.",
+   "tags": [
+    "SEO",
+    "BrokenLinks",
+    "QA"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-14T00:25:00.251Z",
+   "pages": 20,
+   "overall": 47,
+   "areas": {
+    "SEO": 0,
+    "GEO": 77,
+    "Analytics": 67,
+    "Security": 61,
+    "Accessibility": 0,
+    "Performance": 77
+   },
+   "fixLines": [
+    "// FN-06: Every page analyzed on…",
+    "// expect(…) — open the report for the full Playwright sample"
+   ],
+   "caseId": "FN-06",
+   "status": "pending"
+  },
+  {
+   "id": "u-mcbbonaire-com",
+   "host": "mcbbonaire.com",
+   "title": [
+    "mcbbonaire.com: {overall}.",
+    "*The gap: form labels.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 67 form controls have no label.",
+   "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
+   "tags": [
+    "Accessibility",
+    "Forms",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-14T00:25:42.290Z",
+   "pages": 20,
+   "overall": 48,
+   "areas": {
+    "SEO": 67,
+    "GEO": 77,
+    "Analytics": 24,
+    "Security": 39,
+    "Accessibility": 0,
+    "Performance": 77
+   },
+   "fixLines": [
+    "// FM-01: Fields on www.mcbbonaire.com/personal…",
+    "await page.goto(BASE + \"/personal\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "FM-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-mcexperienciasurvey-com",
+   "host": "mcexperienciasurvey.com",
+   "title": [
+    "Scored {overall} of 100.",
+    "*The gap: the viewport.*"
+   ],
+   "body": "Every external link that was checked answered, and AI answer and search crawlers may read the start page. But the start page has no viewport tag.",
+   "action": "Add a width=device-width, initial-scale=1 viewport to every page, so phones do not shrink it.",
+   "tags": [
+    "MobileUX",
+    "SEO",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-14T00:30:47.071Z",
+   "pages": 3,
+   "overall": 52,
+   "areas": {
+    "SEO": 0,
+    "GEO": 77,
+    "Analytics": 97,
+    "Security": 0,
+    "Accessibility": 76,
+    "Performance": 83
+   },
+   "fixLines": [
+    "// MB-01: mcexperienciasurvey.com/?AspxAutoDetect…",
+    "await page.setViewportSize({ width: 390, height: 844 });",
+    "await page.goto(BASE + \"/(X(1)S(xaqpplxlsz4f5fezqxjbt1jo))/Index.aspx?AspxAutoDetectCook",
+    "expect(overflow).toBeLessThanOrEqual(1);"
+   ],
+   "caseId": "MB-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-mcielectronics-cl",
+   "host": "mcielectronics.cl",
+   "title": [
+    "mcielectronics.cl: {overall}.",
+    "*The gap: pinch-zoom.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But the viewport stops people from zooming.",
+   "action": "Remove maximum-scale and user-scalable=no from the viewport tag. People need to zoom.",
+   "tags": [
+    "Accessibility",
+    "Zoom",
+    "MobileUX"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-14T00:31:44.601Z",
+   "pages": 20,
+   "overall": 31,
+   "areas": {
+    "SEO": 40,
+    "GEO": 85,
+    "Analytics": 51,
+    "Security": 0,
+    "Accessibility": 0,
+    "Performance": 23
+   },
+   "fixLines": [
+    "Remove user-scalable=no and maximum-scale from the viewport tag."
+   ],
+   "caseId": "",
+   "status": "pending"
+  },
+  {
+   "id": "u-mcrental-cl",
+   "host": "mcrental.cl",
+   "title": [
+    "mcrental.cl: {overall}.",
+    "*The gap: pinch-zoom.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But the viewport stops people from zooming.",
+   "action": "Remove maximum-scale and user-scalable=no from the viewport tag. People need to zoom.",
+   "tags": [
+    "Accessibility",
+    "Zoom",
+    "MobileUX"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-14T00:32:21.658Z",
+   "pages": 20,
+   "overall": 66,
+   "areas": {
+    "SEO": 67,
+    "GEO": 85,
+    "Analytics": 89,
+    "Security": 46,
+    "Accessibility": 32,
+    "Performance": 88
+   },
+   "fixLines": [
+    "Remove user-scalable=no and maximum-scale from the viewport tag."
+   ],
+   "caseId": "",
+   "status": "pending"
+  },
+  {
+   "id": "u-mcrs-ms",
+   "host": "mcrs.ms",
+   "title": [
+    "mcrs.ms: {overall}.",
+    "*The gap: consent.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking tags load with no consent tool in the page.",
+   "action": "Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.",
+   "tags": [
+    "Analytics",
+    "Privacy",
+    "GA4"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-14T00:32:56.043Z",
+   "pages": 20,
+   "overall": 47,
+   "areas": {
+    "SEO": 70,
+    "GEO": 85,
+    "Analytics": 62,
+    "Security": 1,
+    "Accessibility": 0,
+    "Performance": 77
+   },
+   "fixLines": [
+    "// PR-03: A consent notice on mcrs.ms appears…",
+    "await page.goto(BASE + \"/\");",
+    "expect(await page.evaluate((wait) => new Promise((resolve) => setTimeout(resolve, wait))"
+   ],
+   "caseId": "PR-03",
+   "status": "pending"
+  },
+  {
+   "id": "u-mdconstructora-com",
+   "host": "mdconstructora.com",
+   "title": [
+    "mdconstructora.com: {overall}.",
+    "*The gap: broken links.*"
+   ],
+   "body": "Every external link that was checked answered, and AI answer and search crawlers may read the start page. But 2 internal links lead to an error.",
+   "action": "Check your own links after each release, and fix or redirect every one that answers 404.",
+   "tags": [
+    "SEO",
+    "BrokenLinks",
+    "QA"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-14T00:33:23.208Z",
+   "pages": 20,
+   "overall": 25,
+   "areas": {
+    "SEO": 0,
+    "GEO": 77,
+    "Analytics": 59,
+    "Security": 0,
+    "Accessibility": 0,
+    "Performance": 23
+   },
+   "fixLines": [
+    "// FN-06: Every page analyzed on…",
+    "// expect(…) — open the report for the full Playwright sample"
+   ],
+   "caseId": "FN-06",
+   "status": "pending"
+  },
+  {
+   "id": "u-mecatecnia-com",
+   "host": "mecatecnia.com",
+   "title": [
+    "mecatecnia.com: {overall}.",
+    "*The gap: schema fields.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 9 structured data items miss a property Google expects.",
+   "action": "Fill the required properties of each JSON-LD type, then test it in the Rich Results Test.",
+   "tags": [
+    "StructuredData",
+    "SEO",
+    "GEO"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-14T00:34:14.286Z",
+   "pages": 20,
+   "overall": 66,
+   "areas": {
+    "SEO": 75,
+    "GEO": 69,
+    "Analytics": 70,
+    "Security": 61,
+    "Accessibility": 30,
+    "Performance": 94
+   },
+   "fixLines": [
+    "// CT-04: Structured data on mecatecnia.com is…",
+    "await page.goto(BASE + \"/\");",
+    "expect(found).toBeGreaterThanOrEqual(1);"
+   ],
+   "caseId": "CT-04",
+   "status": "pending"
+  },
+  {
+   "id": "u-medicaldent-in",
+   "host": "medicaldent.in",
+   "title": [
+    "medicaldent.in: {overall}.",
+    "*The gap: ARIA roles.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But certain ARIA roles must contain particular children.",
+   "action": "Use native HTML elements first. When you use ARIA roles, nest them the way the role requires.",
+   "tags": [
+    "Accessibility",
+    "ARIA",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-14T00:34:38.353Z",
+   "pages": 12,
+   "overall": 42,
+   "areas": {
+    "SEO": 72,
+    "GEO": 80,
+    "Analytics": 39,
+    "Security": 0,
+    "Accessibility": 0,
+    "Performance": 69
+   },
+   "fixLines": [
+    "// Gap: Certain ARIA roles must contain particular…",
+    "Use native HTML elements first. When you use ARIA roles, nest them the w"
+   ],
+   "caseId": "",
+   "status": "pending"
+  },
+  {
+   "id": "u-mediclinic-co-za",
+   "host": "mediclinic.co.za",
+   "title": [
+    "mediclinic.co.za: {overall}.",
+    "*The gap: alt text.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 51 images have no alt attribute.",
+   "action": "Describe what each image shows in its alt attribute, and use alt=\"\" on purely decorative ones.",
+   "tags": [
+    "Accessibility",
+    "A11y",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-14T00:36:03.475Z",
+   "pages": 20,
+   "overall": 35,
+   "areas": {
+    "SEO": 69,
+    "GEO": 85,
+    "Analytics": 2,
+    "Security": 0,
+    "Accessibility": 0,
+    "Performance": 54
+   },
+   "fixLines": [
+    "// A11Y-01: Images on www.mediclinic.co.za expose…",
+    "await page.goto(BASE + \"/en/corporate/care-expert.html\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "A11Y-01",
+   "status": "pending"
+  }
+ ]
+}

@@ -6216,6 +6216,19 @@
    ],
    "at": "2026-11-09"
   },
+  "dopals.com": {
+   "country": "HN",
+   "scope": "country",
+   "confidence": 0.88,
+   "by": "signals",
+   "evidence": [
+    "phone +504 2234 9321",
+    "phone +504 2234 9321 (legal/contact page)",
+    "Google Maps link in HN (legal/contact page)",
+    "address names HN (legal/contact page)"
+   ],
+   "at": "2026-12-14"
+  },
   "doutorverde.com": {
    "country": "PT",
    "scope": "country",

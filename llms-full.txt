@@ -43,7 +43,7 @@ Carlos A. Muñoz, Bogotá, Colombia, is responsible for the service and its reco
 - [Comparison next to 15 site checkers](https://carlosandmunoz.com/qa-review-vs.html): feature-by-feature table and pricing alongside Sucuri, Wordfence, MxToolbox, HTTP Observatory, SecurityHeaders.com, SSL Labs, PageSpeed Insights, GTmetrix, Pingdom, Semrush, Ahrefs, Detectify, UpGuard, SiteGround, and Hostinger
 - [Facts](https://carlosandmunoz.com/qa-review.html#service-facts)
 - [Sample report, the review of automationexercise.com, a public site built for practicing test automation](https://carlosandmunoz.com/qa-review.html?sample=1)
-- [Live reports](https://carlosandmunoz.com/qa-review.html#live-reports): 6090 real public sites analyzed by the review, with new requested reviews added daily, tagged by sector, scope (worldwide, national, regional, local), country, and test type, view and share only
+- [Live reports](https://carlosandmunoz.com/qa-review.html#live-reports): 6095 real public sites analyzed by the review, with new requested reviews added daily, tagged by sector, scope (worldwide, national, regional, local), country, and test type, view and share only
 - [Social](https://carlosandmunoz.com/qa-review-social.html): every tip, site review and clip posted on YouTube, TikTok, LinkedIn, X and Facebook, in one feed, with captions to copy and images to download; also in [Spanish](https://carlosandmunoz.com/qa-review-social-es.html), [Portuguese](https://carlosandmunoz.com/qa-review-social-pt.html), [German](https://carlosandmunoz.com/qa-review-social-de.html), [French](https://carlosandmunoz.com/qa-review-social-fr.html) and [Italian](https://carlosandmunoz.com/qa-review-social-it.html), and as [JSON](https://carlosandmunoz.com/assets/social/feed.json), each post has its own page under https://carlosandmunoz.com/social/ (in the language it is written in), an [RSS feed](https://carlosandmunoz.com/assets/social/rss.xml) per language (rss-es.xml, rss-pt.xml, rss-de.xml, rss-fr.xml, rss-it.xml) and a [sitemap](https://carlosandmunoz.com/sitemap-social.xml) of post images and clips
 - [Privacy and disclaimers](https://carlosandmunoz.com/qa-review-legal.html): what is stored, for how long, who receives it, and how to ask for a copy or deletion
 - Languages: English, Spanish, Portuguese, German, French, Italian.
@@ -303,7 +303,7 @@ One public address. A soft preview or a full run. Six scores. A list your team c
 
 ## Live reports (https://carlosandmunoz.com/qa-review.html#live-reports)
 
-As of 2026-12-14, the series holds 6090 public sites in 27 sectors, analyzed by QA-lab URL Review since 2026-10-19 (up to 100 pages each); new requested reviews are added in a daily batch. Average overall score 61; area averages: SEO 65, GEO 82, Analytics 68, Security 36, Accessibility 54, Performance 64. Reports are view and share only; each link opens one report with its six area scores and findings. A score is a snapshot of one public analysis, not a certification.
+As of 2026-12-14, the series holds 6095 public sites in 27 sectors, analyzed by QA-lab URL Review since 2026-10-19 (up to 100 pages each); new requested reviews are added in a daily batch. Average overall score 60; area averages: SEO 65, GEO 82, Analytics 68, Security 35, Accessibility 54, Performance 64. Reports are view and share only; each link opens one report with its six area scores and findings. A score is a snapshot of one public analysis, not a certification.
 
 Site | Sector | Scope | Place | Analyzed | Overall | Report
 sevielectro.com |  | National | EC | 2026-11-07 | 96 | https://carlosandmunoz.com/qa-review.html?live=u-sevielectro-com
@@ -391,7 +391,6 @@ hotelculturaplaza.com |  | National | CR | 2026-11-29 | 85 | https://carlosandmu
 kom.pe |  | National | PE | 2026-11-16 | 85 | https://carlosandmunoz.com/qa-review.html?live=u-kom-pe
 lianamarin.net |  | National | CR | 2026-12-04 | 85 | https://carlosandmunoz.com/qa-review.html?live=u-lianamarin-net
 londoncityplumbers.co.uk |  | Requested | GB | 2026-12-13 | 85 | https://carlosandmunoz.com/qa-review.html?live=u-londoncityplumbers-co-uk
-mazipro.be |  | National | BE | 2026-11-08 | 85 | https://carlosandmunoz.com/qa-review.html?live=u-mazipro-be
 mestredosreparos.com |  | National | National | 2026-11-08 | 85 | https://carlosandmunoz.com/qa-review.html?live=u-mestredosreparos-com
 mirandaanalitica.com |  | National | EC | 2026-11-18 | 85 | https://carlosandmunoz.com/qa-review.html?live=u-mirandaanalitica-com
 miticofitness.com |  | National | BO | 2026-12-01 | 85 | https://carlosandmunoz.com/qa-review.html?live=u-miticofitness-com
@@ -509,7 +508,6 @@ hbelectrics.com |  | National | CO | 2026-11-07 | 82 | https://carlosandmunoz.co
 illumiseplatinum.online |  | National | National | 2026-11-11 | 82 | https://carlosandmunoz.com/qa-review.html?live=u-illumiseplatinum-online
 islelectricalcontractors.godaddysites.com |  | Requested | Requested | 2026-12-09 | 82 | https://carlosandmunoz.com/qa-review.html?live=u-islelectricalcontractors-godaddysites-com
 jll.com |  | Requested | US | 2026-12-10 | 82 | https://carlosandmunoz.com/qa-review.html?live=u-jll-com
-meyer-meyer.ch |  | National | CH | 2026-11-06 | 82 | https://carlosandmunoz.com/qa-review.html?live=u-meyer-meyer-ch
 mihcm.com |  | National | LK | 2026-10-31 | 82 | https://carlosandmunoz.com/qa-review.html?live=u-mihcm-com
 multimax.com.ve |  | National | VE | 2026-11-21 | 82 | https://carlosandmunoz.com/qa-review.html?live=u-multimax-com-ve
 pardocontador.com |  | National | National | 2026-11-10 | 82 | https://carlosandmunoz.com/qa-review.html?live=u-pardocontador-com
@@ -611,7 +609,6 @@ klempner-maier-berlin.de |  | Requested | DE | 2026-12-11 | 80 | https://carlosa
 maquimportpa.com |  | National | PA | 2026-12-05 | 80 | https://carlosandmunoz.com/qa-review.html?live=u-maquimportpa-com
 medestetichn.com |  | National | HN | 2026-12-13 | 80 | https://carlosandmunoz.com/qa-review.html?live=u-medestetichn-com
 meeltechstore.com |  | National | National | 2026-11-18 | 80 | https://carlosandmunoz.com/qa-review.html?live=u-meeltechstore-com
-mestizorestaurant.cl |  | National | CL | 2026-11-14 | 80 | https://carlosandmunoz.com/qa-review.html?live=u-mestizorestaurant-cl
 mi-negocio906.webnode.es |  | National | ES | 2026-11-07 | 80 | https://carlosandmunoz.com/qa-review.html?live=u-mi-negocio906-webnode-es
 nordea.fi |  | National | FI | 2026-11-08 | 80 | https://carlosandmunoz.com/qa-review.html?live=u-nordea-fi
 oneworld | Airline | Worldwide | New York, US | 2026-10-21 | 80 | https://carlosandmunoz.com/qa-review.html?live=oneworld
@@ -674,8 +671,6 @@ liriaspa.com |  | National | PE | 2026-11-17 | 79 | https://carlosandmunoz.com/q
 logoscorp.com |  | National | National | 2026-11-20 | 79 | https://carlosandmunoz.com/qa-review.html?live=u-logoscorp-com
 loyalpty.com |  | National | PA | 2026-12-05 | 79 | https://carlosandmunoz.com/qa-review.html?live=u-loyalpty-com
 mairaestilista.com |  | National | National | 2026-11-24 | 79 | https://carlosandmunoz.com/qa-review.html?live=u-mairaestilista-com
-mencotronic.com |  | National | GT | 2026-11-07 | 79 | https://carlosandmunoz.com/qa-review.html?live=u-mencotronic-com
-merakiplomeria.com |  | National | MX | 2026-11-05 | 79 | https://carlosandmunoz.com/qa-review.html?live=u-merakiplomeria-com
 modatechgt.shop |  | National | National | 2026-12-11 | 79 | https://carlosandmunoz.com/qa-review.html?live=u-modatechgt-shop
 mundodelpan.com |  | National | National | 2026-12-07 | 79 | https://carlosandmunoz.com/qa-review.html?live=u-mundodelpan-com
 newyorker.com |  | National | National | 2026-11-09 | 79 | https://carlosandmunoz.com/qa-review.html?live=u-newyorker-com
@@ -738,7 +733,6 @@ interturismove.com |  | National | National | 2026-11-20 | 78 | https://carlosan
 lacerveceriaperu.com |  | National | National | 2026-11-17 | 78 | https://carlosandmunoz.com/qa-review.html?live=u-lacerveceriaperu-com
 lnk.bio |  | National | National | 2026-12-13 | 78 | https://carlosandmunoz.com/qa-review.html?live=u-lnk-bio
 mayatours.com.gt |  | National | GT | 2026-12-09 | 78 | https://carlosandmunoz.com/qa-review.html?live=u-mayatours-com-gt
-mecatecnia.com |  | National | National | 2026-11-09 | 78 | https://carlosandmunoz.com/qa-review.html?live=u-mecatecnia-com
 minacliffside.com |  | National | EC | 2026-11-19 | 78 | https://carlosandmunoz.com/qa-review.html?live=u-minacliffside-com
 mono.la |  | National | National | 2026-11-05 | 78 | https://carlosandmunoz.com/qa-review.html?live=u-mono-la
 motilaloswalmf.com |  | National | IN | 2026-11-03 | 78 | https://carlosandmunoz.com/qa-review.html?live=u-motilaloswalmf-com
@@ -928,7 +922,6 @@ labics.it |  | National | IT | 2026-11-09 | 76 | https://carlosandmunoz.com/qa-r
 lacumbrehn.com |  | National | National | 2026-12-13 | 76 | https://carlosandmunoz.com/qa-review.html?live=u-lacumbrehn-com
 laterminalcostarica.com |  | National | National | 2026-12-03 | 76 | https://carlosandmunoz.com/qa-review.html?live=u-laterminalcostarica-com
 magicpartysaloneventos.com |  | National | National | 2026-11-19 | 76 | https://carlosandmunoz.com/qa-review.html?live=u-magicpartysaloneventos-com
-merci.ar |  | National | AR | 2026-11-13 | 76 | https://carlosandmunoz.com/qa-review.html?live=u-merci-ar
 mixoconcept.com |  | National | National | 2026-12-05 | 76 | https://carlosandmunoz.com/qa-review.html?live=u-mixoconcept-com
 motogp.com |  | National | National | 2026-11-10 | 76 | https://carlosandmunoz.com/qa-review.html?live=u-motogp-com
 my-elektrik.de |  | National | DE | 2026-11-08 | 76 | https://carlosandmunoz.com/qa-review.html?live=u-my-elektrik-de
@@ -1417,6 +1410,7 @@ logolabstudiocr.com |  | National | CR | 2026-12-02 | 72 | https://carlosandmuno
 lufthansa.com |  | National | National | 2026-11-17 | 72 | https://carlosandmunoz.com/qa-review.html?live=u-lufthansa-com
 luxuzuri.com |  | National | CR | 2026-12-02 | 72 | https://carlosandmunoz.com/qa-review.html?live=u-luxuzuri-com
 masventasdigital.com |  | National | National | 2026-11-27 | 72 | https://carlosandmunoz.com/qa-review.html?live=u-masventasdigital-com
+mazipro.be |  | Requested | BE | 2026-12-14 | 72 | https://carlosandmunoz.com/qa-review.html?live=u-mazipro-be
 miraldrive.tn |  | National | TN | 2026-11-14 | 72 | https://carlosandmunoz.com/qa-review.html?live=u-miraldrive-tn
 monkeymatrdind.com |  | National | DO | 2026-12-08 | 72 | https://carlosandmunoz.com/qa-review.html?live=u-monkeymatrdind-com
 motorz.tn |  | National | TN | 2026-10-27 | 72 | https://carlosandmunoz.com/qa-review.html?live=u-motorz-tn
@@ -1545,7 +1539,6 @@ icover.com.uy |  | National | UY | 2026-11-24 | 71 | https://carlosandmunoz.com/
 limaviewtours.com |  | National | PE | 2026-11-16 | 71 | https://carlosandmunoz.com/qa-review.html?live=u-limaviewtours-com
 maquirent.com.gt |  | National | GT | 2026-12-11 | 71 | https://carlosandmunoz.com/qa-review.html?live=u-maquirent-com-gt
 max.com.gt |  | Requested | GT | 2026-12-14 | 71 | https://carlosandmunoz.com/qa-review.html?live=u-max-com-gt
-mcbbonaire.com |  | National | BQ | 2026-10-31 | 71 | https://carlosandmunoz.com/qa-review.html?live=u-mcbbonaire-com
 mef.gov.it |  | National | IT | 2026-10-29 | 71 | https://carlosandmunoz.com/qa-review.html?live=u-mef-gov-it
 mis.edu.gm |  | National | GM | 2026-10-28 | 71 | https://carlosandmunoz.com/qa-review.html?live=u-mis-edu-gm
 misaza.com |  | National | PA | 2026-12-05 | 71 | https://carlosandmunoz.com/qa-review.html?live=u-misaza-com
@@ -1685,6 +1678,7 @@ lacasonahotelboutique.com |  | National | BO | 2026-11-27 | 70 | https://carlosa
 lars.com.uy |  | National | UY | 2026-11-23 | 70 | https://carlosandmunoz.com/qa-review.html?live=u-lars-com-uy
 lavitalicia.bo |  | National | BO | 2026-11-28 | 70 | https://carlosandmunoz.com/qa-review.html?live=u-lavitalicia-bo
 loi.com.uy |  | National | UY | 2026-11-22 | 70 | https://carlosandmunoz.com/qa-review.html?live=u-loi-com-uy
+mestizorestaurant.cl |  | Requested | CL | 2026-12-14 | 70 | https://carlosandmunoz.com/qa-review.html?live=u-mestizorestaurant-cl
 morrisons.com |  | National | GB | 2026-10-25 | 70 | https://carlosandmunoz.com/qa-review.html?live=u-morrisons-com
 motives.ai |  | Requested | Requested | 2026-11-17 | 70 | https://carlosandmunoz.com/qa-review.html?live=u-motives-ai
 multiservicios-de-pl.com |  | National | GT | 2026-11-06 | 70 | https://carlosandmunoz.com/qa-review.html?live=u-multiservicios-de-pl-com
@@ -1840,7 +1834,6 @@ lookfantastic.ie |  | National | IE | 2026-11-16 | 69 | https://carlosandmunoz.c
 loutyjoyeria.com |  | National | National | 2026-12-03 | 69 | https://carlosandmunoz.com/qa-review.html?live=u-loutyjoyeria-com
 masquedigital.com |  | National | National | 2026-11-20 | 69 | https://carlosandmunoz.com/qa-review.html?live=u-masquedigital-com
 mercadomayorista.quito.gob.ec |  | National | EC | 2026-11-19 | 69 | https://carlosandmunoz.com/qa-review.html?live=u-mercadomayorista-quito-gob-ec
-meteo-paris.com |  | National | FR | 2026-11-03 | 69 | https://carlosandmunoz.com/qa-review.html?live=u-meteo-paris-com
 microhealth.com |  | National | National | 2026-12-03 | 69 | https://carlosandmunoz.com/qa-review.html?live=u-microhealth-com
 mitsloan.mit.edu |  | National | US | 2026-11-03 | 69 | https://carlosandmunoz.com/qa-review.html?live=u-mitsloan-mit-edu
 movichhotels.com |  | Requested | CO | 2026-10-26 | 69 | https://carlosandmunoz.com/qa-review.html?live=u-movichhotels-com
@@ -2164,6 +2157,7 @@ mapfre.com.hn |  | National | HN | 2026-12-12 | 67 | https://carlosandmunoz.com/
 materprivate.ie |  | National | IE | 2026-11-03 | 67 | https://carlosandmunoz.com/qa-review.html?live=u-materprivate-ie
 maxialatam.com |  | National | PA | 2026-12-04 | 67 | https://carlosandmunoz.com/qa-review.html?live=u-maxialatam-com
 megapolisoutlets.com |  | National | PA | 2026-12-04 | 67 | https://carlosandmunoz.com/qa-review.html?live=u-megapolisoutlets-com
+mercedes-benz-trucks.com |  | Requested | Requested | 2026-12-14 | 67 | https://carlosandmunoz.com/qa-review.html?live=u-mercedes-benz-trucks-com
 mgotz.com |  | National | National | 2026-11-11 | 67 | https://carlosandmunoz.com/qa-review.html?live=u-mgotz-com
 midirectorionica.net |  | National | NI | 2026-11-06 | 67 | https://carlosandmunoz.com/qa-review.html?live=u-midirectorionica-net
 mourjan.com |  | National | National | 2026-11-12 | 67 | https://carlosandmunoz.com/qa-review.html?live=u-mourjan-com
@@ -2347,8 +2341,9 @@ mariacocinaypanaderia.com |  | National | National | 2026-11-20 | 66 | https://c
 marketingymedioshn.com |  | National | HN | 2026-12-12 | 66 | https://carlosandmunoz.com/qa-review.html?live=u-marketingymedioshn-com
 matissepeluqueria.com |  | Requested | Requested | 2026-12-14 | 66 | https://carlosandmunoz.com/qa-review.html?live=u-matissepeluqueria-com
 maviautos.com |  | National | EC | 2026-11-19 | 66 | https://carlosandmunoz.com/qa-review.html?live=u-maviautos-com
+mcrental.cl |  | Requested | CL | 2026-12-14 | 66 | https://carlosandmunoz.com/qa-review.html?live=u-mcrental-cl
+mecatecnia.com |  | Requested | Requested | 2026-12-14 | 66 | https://carlosandmunoz.com/qa-review.html?live=u-mecatecnia-com
 megapolisworld.com |  | National | National | 2026-12-05 | 66 | https://carlosandmunoz.com/qa-review.html?live=u-megapolisworld-com
-merrionsquaredental.ie |  | National | IE | 2026-11-05 | 66 | https://carlosandmunoz.com/qa-review.html?live=u-merrionsquaredental-ie
 mexrentacar.com |  | National | National | 2026-11-27 | 66 | https://carlosandmunoz.com/qa-review.html?live=u-mexrentacar-com
 mimosaretreat.com |  | National | PA | 2026-12-06 | 66 | https://carlosandmunoz.com/qa-review.html?live=u-mimosaretreat-com
 mmfreparacoes.pt |  | National | PT | 2026-11-09 | 66 | https://carlosandmunoz.com/qa-review.html?live=u-mmfreparacoes-pt
@@ -2532,7 +2527,6 @@ maranodentalexperience.it |  | Requested | IT | 2026-12-13 | 65 | https://carlos
 matiasmorla.com |  | Requested | AR | 2026-12-14 | 65 | https://carlosandmunoz.com/qa-review.html?live=u-matiasmorla-com
 maxeletricista24horas.com |  | Requested | BR | 2026-12-14 | 65 | https://carlosandmunoz.com/qa-review.html?live=u-maxeletricista24horas-com
 mbungamusic.com |  | National | ZM | 2026-11-02 | 65 | https://carlosandmunoz.com/qa-review.html?live=u-mbungamusic-com
-mentormechanicalcorp.com |  | National | US | 2026-11-06 | 65 | https://carlosandmunoz.com/qa-review.html?live=u-mentormechanicalcorp-com
 mesobiotix.com |  | National | National | 2026-12-07 | 65 | https://carlosandmunoz.com/qa-review.html?live=u-mesobiotix-com
 mfa.com.mt |  | National | MT | 2026-11-06 | 65 | https://carlosandmunoz.com/qa-review.html?live=u-mfa-com-mt
 micaelabritosodontologia.com.ar |  | National | AR | 2026-11-04 | 65 | https://carlosandmunoz.com/qa-review.html?live=u-micaelabritosodontologia-com-ar
@@ -2705,16 +2699,13 @@ lihga.li |  | Requested | LI | 2026-12-12 | 64 | https://carlosandmunoz.com/qa-r
 limaspanishhouse.com |  | National | National | 2026-11-16 | 64 | https://carlosandmunoz.com/qa-review.html?live=u-limaspanishhouse-com
 listesdemots.net |  | Requested | CA | 2026-12-12 | 64 | https://carlosandmunoz.com/qa-review.html?live=u-listesdemots-net
 lyondellbasell.com |  | National | National | 2026-11-30 | 64 | https://carlosandmunoz.com/qa-review.html?live=u-lyondellbasell-com
-mayoristamaju.com |  | National | National | 2026-11-12 | 64 | https://carlosandmunoz.com/qa-review.html?live=u-mayoristamaju-com
 mccabespharmacy.com |  | Requested | Requested | 2026-12-14 | 64 | https://carlosandmunoz.com/qa-review.html?live=u-mccabespharmacy-com
 mccauley.ie |  | National | IE | 2026-11-16 | 64 | https://carlosandmunoz.com/qa-review.html?live=u-mccauley-ie
-mcrs.ms |  | National | MS | 2026-11-11 | 64 | https://carlosandmunoz.com/qa-review.html?live=u-mcrs-ms
-medidental.pt |  | National | PT | 2026-11-05 | 64 | https://carlosandmunoz.com/qa-review.html?live=u-medidental-pt
 mediumagencia.com |  | National | National | 2026-11-23 | 64 | https://carlosandmunoz.com/qa-review.html?live=u-mediumagencia-com
 medvet.pe |  | National | PE | 2026-11-17 | 64 | https://carlosandmunoz.com/qa-review.html?live=u-medvet-pe
 megamaq.com |  | National | National | 2026-11-12 | 64 | https://carlosandmunoz.com/qa-review.html?live=u-megamaq-com
 megaxh.com |  | National | National | 2026-10-27 | 64 | https://carlosandmunoz.com/qa-review.html?live=u-megaxh-com
-meutimao.com.br |  | National | BR | 2026-11-10 | 64 | https://carlosandmunoz.com/qa-review.html?live=u-meutimao-com-br
+mencotronic.com |  | Requested | GT | 2026-12-14 | 64 | https://carlosandmunoz.com/qa-review.html?live=u-mencotronic-com
 minecon.com.do |  | National | DO | 2026-12-08 | 64 | https://carlosandmunoz.com/qa-review.html?live=u-minecon-com-do
 mitie.com |  | National | National | 2026-11-14 | 64 | https://carlosandmunoz.com/qa-review.html?live=u-mitie-com
 movete.com.uy |  | National | UY | 2026-11-24 | 64 | https://carlosandmunoz.com/qa-review.html?live=u-movete-com-uy
@@ -2882,7 +2873,6 @@ kanibalpanama.com |  | National | National | 2026-12-05 | 63 | https://carlosand
 klima-zentrum.at |  | Requested | AT | 2026-12-11 | 63 | https://carlosandmunoz.com/qa-review.html?live=u-klima-zentrum-at
 lacasadelanillo.com |  | National | National | 2026-12-03 | 63 | https://carlosandmunoz.com/qa-review.html?live=u-lacasadelanillo-com
 lamamotors.com |  | National | National | 2026-12-13 | 63 | https://carlosandmunoz.com/qa-review.html?live=u-lamamotors-com
-lamega.com.co |  | Requested | CO | 2026-10-21 | 63 | https://carlosandmunoz.com/qa-review.html?live=u-lamega-com-co
 lapzo.com |  | National | National | 2026-11-18 | 63 | https://carlosandmunoz.com/qa-review.html?live=u-lapzo-com
 larepublica.pe |  | National | PE | 2026-11-17 | 63 | https://carlosandmunoz.com/qa-review.html?live=u-larepublica-pe
 lavasquita.com |  | National | PA | 2026-12-07 | 63 | https://carlosandmunoz.com/qa-review.html?live=u-lavasquita-com
@@ -2892,7 +2882,6 @@ lexter.ai |  | Requested | BR | 2026-11-04 | 63 | https://carlosandmunoz.com/qa-
 lightit.io |  | National | National | 2026-11-23 | 63 | https://carlosandmunoz.com/qa-review.html?live=u-lightit-io
 madagascar-tribune.com |  | National | National | 2026-11-16 | 63 | https://carlosandmunoz.com/qa-review.html?live=u-madagascar-tribune-com
 megacellcom.store |  | National | National | 2026-11-19 | 63 | https://carlosandmunoz.com/qa-review.html?live=u-megacellcom-store
-mercadopago.com.mx |  | National | MX | 2026-11-07 | 63 | https://carlosandmunoz.com/qa-review.html?live=u-mercadopago-com-mx
 mercatino.uy |  | National | UY | 2026-11-24 | 63 | https://carlosandmunoz.com/qa-review.html?live=u-mercatino-uy
 micelu.net |  | National | National | 2026-12-11 | 63 | https://carlosandmunoz.com/qa-review.html?live=u-micelu-net
 milenio.com |  | National | National | 2026-11-11 | 63 | https://carlosandmunoz.com/qa-review.html?live=u-milenio-com
@@ -3111,6 +3100,7 @@ magicspacr.com |  | National | National | 2026-12-04 | 62 | https://carlosandmun
 mapfre.com.mx |  | Requested | MX | 2026-12-13 | 62 | https://carlosandmunoz.com/qa-review.html?live=u-mapfre-com-mx
 marketplacia.com |  | Requested | Requested | 2026-12-14 | 62 | https://carlosandmunoz.com/qa-review.html?live=u-marketplacia-com
 medicalpetscr.com |  | National | CR | 2026-12-04 | 62 | https://carlosandmunoz.com/qa-review.html?live=u-medicalpetscr-com
+merci.ar |  | Requested | AR | 2026-12-14 | 62 | https://carlosandmunoz.com/qa-review.html?live=u-merci-ar
 miabogado.bo |  | National | BO | 2026-11-28 | 62 | https://carlosandmunoz.com/qa-review.html?live=u-miabogado-bo
 midtowndentalgroup.com |  | National | US | 2026-11-05 | 62 | https://carlosandmunoz.com/qa-review.html?live=u-midtowndentalgroup-com
 montecarlorentacar.com |  | National | National | 2026-11-13 | 62 | https://carlosandmunoz.com/qa-review.html?live=u-montecarlorentacar-com
@@ -3280,11 +3270,9 @@ lesbellesnyc.com |  | Requested | US | 2026-12-12 | 61 | https://carlosandmunoz.
 livesports808.li |  | National | LI | 2026-11-22 | 61 | https://carlosandmunoz.com/qa-review.html?live=u-livesports808-li
 mantan-web.jp |  | Requested | JP | 2026-12-13 | 61 | https://carlosandmunoz.com/qa-review.html?live=u-mantan-web-jp
 masmayorista.com |  | National | National | 2026-11-19 | 61 | https://carlosandmunoz.com/qa-review.html?live=u-masmayorista-com
-megaclima.pt |  | National | PT | 2026-11-09 | 61 | https://carlosandmunoz.com/qa-review.html?live=u-megaclima-pt
 megafit.com.ec |  | National | EC | 2026-11-19 | 61 | https://carlosandmunoz.com/qa-review.html?live=u-megafit-com-ec
-meglepetes.hu |  | National | HU | 2026-10-28 | 61 | https://carlosandmunoz.com/qa-review.html?live=u-meglepetes-hu
+mentormechanicalcorp.com |  | Requested | US | 2026-12-14 | 61 | https://carlosandmunoz.com/qa-review.html?live=u-mentormechanicalcorp-com
 mercadolaterminalonline.com |  | National | National | 2026-12-09 | 61 | https://carlosandmunoz.com/qa-review.html?live=u-mercadolaterminalonline-com
-mercedes-benz.ie |  | National | IE | 2026-11-03 | 61 | https://carlosandmunoz.com/qa-review.html?live=u-mercedes-benz-ie
 metroasesores.com |  | National | National | 2026-11-18 | 61 | https://carlosandmunoz.com/qa-review.html?live=u-metroasesores-com
 milanmotors.uy |  | National | UY | 2026-11-24 | 61 | https://carlosandmunoz.com/qa-review.html?live=u-milanmotors-uy
 minijuegos.com |  | National | ES | 2026-10-26 | 61 | https://carlosandmunoz.com/qa-review.html?live=u-minijuegos-com
@@ -3480,7 +3468,8 @@ martindepannage.be |  | Requested | BE | 2026-12-14 | 60 | https://carlosandmuno
 materiel.net |  | Requested | FR | 2026-12-14 | 60 | https://carlosandmunoz.com/qa-review.html?live=u-materiel-net
 megacreditos.com.uy |  | National | UY | 2026-11-23 | 60 | https://carlosandmunoz.com/qa-review.html?live=u-megacreditos-com-uy
 megaseral.com |  | National | National | 2026-12-05 | 60 | https://carlosandmunoz.com/qa-review.html?live=u-megaseral-com
-membean.com |  | National | US | 2026-11-02 | 60 | https://carlosandmunoz.com/qa-review.html?live=u-membean-com
+merakiplomeria.com |  | Requested | MX | 2026-12-14 | 60 | https://carlosandmunoz.com/qa-review.html?live=u-merakiplomeria-com
+mercedes-benz.ie |  | Requested | IE | 2026-12-14 | 60 | https://carlosandmunoz.com/qa-review.html?live=u-mercedes-benz-ie
 milhousepropiedades.com.ar |  | National | AR | 2026-11-11 | 60 | https://carlosandmunoz.com/qa-review.html?live=u-milhousepropiedades-com-ar
 monkey.app |  | National | National | 2026-11-15 | 60 | https://carlosandmunoz.com/qa-review.html?live=u-monkey-app
 odontosmile.be |  | National | BE | 2026-11-05 | 60 | https://carlosandmunoz.com/qa-review.html?live=u-odontosmile-be
@@ -3687,7 +3676,6 @@ marketplace.com.py |  | National | PY | 2026-11-25 | 59 | https://carlosandmunoz
 maslentespanama.com |  | National | National | 2026-12-05 | 59 | https://carlosandmunoz.com/qa-review.html?live=u-maslentespanama-com
 mastransporteyturismo.com.uy |  | National | UY | 2026-11-24 | 59 | https://carlosandmunoz.com/qa-review.html?live=u-mastransporteyturismo-com-uy
 mdclinicpanama.com |  | National | National | 2026-12-05 | 59 | https://carlosandmunoz.com/qa-review.html?live=u-mdclinicpanama-com
-melapelacomics.com |  | National | ES | 2026-10-31 | 59 | https://carlosandmunoz.com/qa-review.html?live=u-melapelacomics-com
 mitta.cl |  | National | CL | 2026-11-13 | 59 | https://carlosandmunoz.com/qa-review.html?live=u-mitta-cl
 moraelectricsolutions.com |  | National | VE | 2026-11-07 | 59 | https://carlosandmunoz.com/qa-review.html?live=u-moraelectricsolutions-com
 mspbs.gov.py |  | National | PY | 2026-11-03 | 59 | https://carlosandmunoz.com/qa-review.html?live=u-mspbs-gov-py
@@ -3863,13 +3851,11 @@ logronosfisioterapia.com |  | National | National | 2026-11-20 | 58 | https://ca
 loscreativos.co |  | Requested | CO | 2026-12-13 | 58 | https://carlosandmunoz.com/qa-review.html?live=u-loscreativos-co
 makeupstore.co.il |  | Requested | IL | 2026-12-13 | 58 | https://carlosandmunoz.com/qa-review.html?live=u-makeupstore-co-il
 mastersoft.com.bo |  | National | BO | 2026-11-27 | 58 | https://carlosandmunoz.com/qa-review.html?live=u-mastersoft-com-bo
-mcexperienciasurvey.com |  | National | National | 2026-11-13 | 58 | https://carlosandmunoz.com/qa-review.html?live=u-mcexperienciasurvey-com
 mclogs.com |  | National | National | 2026-12-08 | 58 | https://carlosandmunoz.com/qa-review.html?live=u-mclogs-com
-medicaldent.in |  | National | BO | 2026-11-04 | 58 | https://carlosandmunoz.com/qa-review.html?live=u-medicaldent-in
-meindentist.de |  | National | DE | 2026-11-05 | 58 | https://carlosandmunoz.com/qa-review.html?live=u-meindentist-de
+membean.com |  | Requested | US | 2026-12-14 | 58 | https://carlosandmunoz.com/qa-review.html?live=u-membean-com
 mercadeoinmobiliario.com.gt |  | National | GT | 2026-12-10 | 58 | https://carlosandmunoz.com/qa-review.html?live=u-mercadeoinmobiliario-com-gt
 mercadomayoreo.com |  | National | National | 2026-11-29 | 58 | https://carlosandmunoz.com/qa-review.html?live=u-mercadomayoreo-com
-meta00s.com |  | National | FJ | 2026-11-02 | 58 | https://carlosandmunoz.com/qa-review.html?live=u-meta00s-com
+meyer-meyer.ch |  | Requested | CH | 2026-12-14 | 58 | https://carlosandmunoz.com/qa-review.html?live=u-meyer-meyer-ch
 montessori.edu.co |  | Requested | CO | 2026-10-26 | 58 | https://carlosandmunoz.com/qa-review.html?live=u-montessori-edu-co
 mosadaqa.sa |  | National | SA | 2026-10-27 | 58 | https://carlosandmunoz.com/qa-review.html?live=u-mosadaqa-sa
 muebledon.com |  | National | National | 2026-11-12 | 58 | https://carlosandmunoz.com/qa-review.html?live=u-muebledon-com
@@ -4258,7 +4244,8 @@ lexpress.mg |  | National | MG | 2026-11-16 | 56 | https://carlosandmunoz.com/qa
 lphoteles.com |  | National | BO | 2026-11-27 | 56 | https://carlosandmunoz.com/qa-review.html?live=u-lphoteles-com
 mapfre.com.gt |  | National | GT | 2026-12-10 | 56 | https://carlosandmunoz.com/qa-review.html?live=u-mapfre-com-gt
 mastersofhair.pe |  | National | PE | 2026-11-17 | 56 | https://carlosandmunoz.com/qa-review.html?live=u-mastersofhair-pe
-mcrental.cl |  | National | CL | 2026-11-14 | 56 | https://carlosandmunoz.com/qa-review.html?live=u-mcrental-cl
+mercadopago.com.mx |  | Requested | MX | 2026-12-14 | 56 | https://carlosandmunoz.com/qa-review.html?live=u-mercadopago-com-mx
+meteo-paris.com |  | Requested | FR | 2026-12-14 | 56 | https://carlosandmunoz.com/qa-review.html?live=u-meteo-paris-com
 midtowndental.ca |  | National | CA | 2026-11-05 | 56 | https://carlosandmunoz.com/qa-review.html?live=u-midtowndental-ca
 milifeghana.com |  | National | GH | 2026-11-05 | 56 | https://carlosandmunoz.com/qa-review.html?live=u-milifeghana-com
 mim.gov.it |  | National | IT | 2026-11-02 | 56 | https://carlosandmunoz.com/qa-review.html?live=u-mim-gov-it
@@ -4454,7 +4441,7 @@ maido.pe |  | National | PE | 2026-11-16 | 55 | https://carlosandmunoz.com/qa-re
 mantenimientoinc.com |  | Requested | MX | 2026-12-13 | 55 | https://carlosandmunoz.com/qa-review.html?live=u-mantenimientoinc-com
 marinemax.com |  | Requested | US | 2026-12-13 | 55 | https://carlosandmunoz.com/qa-review.html?live=u-marinemax-com
 maxifoot-live.com |  | National | FR | 2026-11-08 | 55 | https://carlosandmunoz.com/qa-review.html?live=u-maxifoot-live-com
-meduniwien.ac.at |  | National | AT | 2026-11-03 | 55 | https://carlosandmunoz.com/qa-review.html?live=u-meduniwien-ac-at
+mayoristamaju.com |  | Requested | Requested | 2026-12-14 | 55 | https://carlosandmunoz.com/qa-review.html?live=u-mayoristamaju-com
 mindluster.com |  | National | AF | 2026-11-01 | 55 | https://carlosandmunoz.com/qa-review.html?live=u-mindluster-com
 moey.gov.jm |  | National | JM | 2026-11-03 | 55 | https://carlosandmunoz.com/qa-review.html?live=u-moey-gov-jm
 mongolbank.mn |  | National | MN | 2026-11-16 | 55 | https://carlosandmunoz.com/qa-review.html?live=u-mongolbank-mn
@@ -4628,8 +4615,8 @@ limage.gt |  | National | GT | 2026-12-10 | 54 | https://carlosandmunoz.com/qa-r
 maggaare.net |  | National | National | 2026-12-09 | 54 | https://carlosandmunoz.com/qa-review.html?live=u-maggaare-net
 mahe-installationen.at |  | Requested | AT | 2026-12-13 | 54 | https://carlosandmunoz.com/qa-review.html?live=u-mahe-installationen-at
 maison-spa.com |  | National | National | 2026-12-04 | 54 | https://carlosandmunoz.com/qa-review.html?live=u-maison-spa-com
-mcarchitects.it |  | National | IT | 2026-11-09 | 54 | https://carlosandmunoz.com/qa-review.html?live=u-mcarchitects-it
-mercusys.com |  | National | National | 2026-11-09 | 54 | https://carlosandmunoz.com/qa-review.html?live=u-mercusys-com
+medidental.pt |  | Requested | PT | 2026-12-14 | 54 | https://carlosandmunoz.com/qa-review.html?live=u-medidental-pt
+mercadogourmet.com.ar |  | Requested | AR | 2026-12-14 | 54 | https://carlosandmunoz.com/qa-review.html?live=u-mercadogourmet-com-ar
 metropolitanmovers.ca |  | National | CA | 2026-11-23 | 54 | https://carlosandmunoz.com/qa-review.html?live=u-metropolitanmovers-ca
 mitsuiautomotriz.com |  | National | National | 2026-11-16 | 54 | https://carlosandmunoz.com/qa-review.html?live=u-mitsuiautomotriz-com
 mtss.go.cr |  | National | CR | 2026-12-03 | 54 | https://carlosandmunoz.com/qa-review.html?live=u-mtss-go-cr
@@ -4800,7 +4787,6 @@ londoncitydentists.com |  | Requested | GB | 2026-12-13 | 53 | https://carlosand
 managebac.com |  | Requested | Requested | 2026-12-13 | 53 | https://carlosandmunoz.com/qa-review.html?live=u-managebac-com
 mapfre.cr |  | National | CR | 2026-12-02 | 53 | https://carlosandmunoz.com/qa-review.html?live=u-mapfre-cr
 masajesvipmiraflores.com |  | National | National | 2026-11-17 | 53 | https://carlosandmunoz.com/qa-review.html?live=u-masajesvipmiraflores-com
-mediclinic.co.za |  | National | ZA | 2026-11-03 | 53 | https://carlosandmunoz.com/qa-review.html?live=u-mediclinic-co-za
 mef.gob.pa |  | National | PA | 2026-11-16 | 53 | https://carlosandmunoz.com/qa-review.html?live=u-mef-gob-pa
 megatravel.pa |  | National | PA | 2026-12-04 | 53 | https://carlosandmunoz.com/qa-review.html?live=u-megatravel-pa
 meneame.net |  | National | National | 2026-11-18 | 53 | https://carlosandmunoz.com/qa-review.html?live=u-meneame-net
@@ -4959,6 +4945,8 @@ log.com.pe |  | National | PE | 2026-11-17 | 52 | https://carlosandmunoz.com/qa-
 ma-elektro.at |  | Requested | AT | 2026-12-13 | 52 | https://carlosandmunoz.com/qa-review.html?live=u-ma-elektro-at
 malinoisdeep.com.pe |  | Requested | PE | 2026-12-13 | 52 | https://carlosandmunoz.com/qa-review.html?live=u-malinoisdeep-com-pe
 mbmarcobonilla.com |  | National | National | 2026-12-13 | 52 | https://carlosandmunoz.com/qa-review.html?live=u-mbmarcobonilla-com
+mcexperienciasurvey.com |  | Requested | Requested | 2026-12-14 | 52 | https://carlosandmunoz.com/qa-review.html?live=u-mcexperienciasurvey-com
+merrionsquaredental.ie |  | Requested | IE | 2026-12-14 | 52 | https://carlosandmunoz.com/qa-review.html?live=u-merrionsquaredental-ie
 micasaya.uy |  | National | UY | 2026-11-23 | 52 | https://carlosandmunoz.com/qa-review.html?live=u-micasaya-uy
 model-driving.com |  | National | SA | 2026-11-01 | 52 | https://carlosandmunoz.com/qa-review.html?live=u-model-driving-com
 msdmanuals.com |  | National | National | 2026-10-25 | 52 | https://carlosandmunoz.com/qa-review.html?live=u-msdmanuals-com
@@ -5148,6 +5136,7 @@ vigaire.com |  | National | DO | 2026-11-09 | 51 | https://carlosandmunoz.com/qa
 wanuncios.com |  | National | ES | 2026-10-29 | 51 | https://carlosandmunoz.com/qa-review.html?live=u-wanuncios-com
 webtilia.com |  | National | National | 2026-11-16 | 51 | https://carlosandmunoz.com/qa-review.html?live=u-webtilia-com
 willyweather.com.au |  | National | AU | 2026-11-11 | 51 | https://carlosandmunoz.com/qa-review.html?live=u-willyweather-com-au
+xhamster.com |  | Requested | Requested | 2026-12-14 | 51 | https://carlosandmunoz.com/qa-review.html?live=u-xhamster-com
 yoreportero.com |  | National | National | 2026-12-06 | 51 | https://carlosandmunoz.com/qa-review.html?live=u-yoreportero-com
 zte.com.cn |  | National | CN | 2026-11-09 | 51 | https://carlosandmunoz.com/qa-review.html?live=u-zte-com-cn
 2424.mg |  | National | MG | 2026-11-16 | 50 | https://carlosandmunoz.com/qa-review.html?live=u-2424-mg
@@ -5366,6 +5355,7 @@ magriturismo.com |  | National | BO | 2026-11-27 | 49 | https://carlosandmunoz.c
 marca.com |  | Requested | ES | 2026-11-18 | 49 | https://carlosandmunoz.com/qa-review.html?live=u-marca-com
 marketingdigitalbolivia.com |  | National | BO | 2026-11-27 | 49 | https://carlosandmunoz.com/qa-review.html?live=u-marketingdigitalbolivia-com
 marocom.ch |  | Requested | CH | 2026-12-14 | 49 | https://carlosandmunoz.com/qa-review.html?live=u-marocom-ch
+meta00s.com |  | Requested | FJ | 2026-12-14 | 49 | https://carlosandmunoz.com/qa-review.html?live=u-meta00s-com
 miamishop.com.uy |  | National | UY | 2026-11-23 | 49 | https://carlosandmunoz.com/qa-review.html?live=u-miamishop-com-uy
 millanenlinea.com |  | Requested | CO | 2026-10-25 | 49 | https://carlosandmunoz.com/qa-review.html?live=u-millanenlinea-com
 moovingpa.com |  | National | National | 2026-12-04 | 49 | https://carlosandmunoz.com/qa-review.html?live=u-moovingpa-com
@@ -5503,7 +5493,9 @@ malapeluqueria.com |  | Requested | AR | 2026-12-13 | 48 | https://carlosandmuno
 manaltair.com |  | Requested | ES | 2026-12-13 | 48 | https://carlosandmunoz.com/qa-review.html?live=u-manaltair-com
 maquinariasboedo.com |  | Requested | Requested | 2026-12-13 | 48 | https://carlosandmunoz.com/qa-review.html?live=u-maquinariasboedo-com
 marazul.com.ec |  | National | EC | 2026-11-18 | 48 | https://carlosandmunoz.com/qa-review.html?live=u-marazul-com-ec
-meteofrance.pm |  | National | PM | 2026-11-01 | 48 | https://carlosandmunoz.com/qa-review.html?live=u-meteofrance-pm
+mcbbonaire.com |  | Requested | BQ | 2026-12-14 | 48 | https://carlosandmunoz.com/qa-review.html?live=u-mcbbonaire-com
+megaclima.pt |  | Requested | PT | 2026-12-14 | 48 | https://carlosandmunoz.com/qa-review.html?live=u-megaclima-pt
+megamillions.com |  | Requested | Requested | 2026-12-14 | 48 | https://carlosandmunoz.com/qa-review.html?live=u-megamillions-com
 metropolitanocr.com |  | National | National | 2026-12-02 | 48 | https://carlosandmunoz.com/qa-review.html?live=u-metropolitanocr-com
 moph.gov.af |  | National | AF | 2026-10-25 | 48 | https://carlosandmunoz.com/qa-review.html?live=u-moph-gov-af
 mulata.com.uy |  | National | UY | 2026-11-24 | 48 | https://carlosandmunoz.com/qa-review.html?live=u-mulata-com-uy
@@ -5610,6 +5602,8 @@ lstrinidadyasociados.com |  | National | National | 2026-12-09 | 47 | https://ca
 macquariedental.com.au |  | Requested | AU | 2026-12-13 | 47 | https://carlosandmunoz.com/qa-review.html?live=u-macquariedental-com-au
 margayviajes.com |  | National | National | 2026-11-23 | 47 | https://carlosandmunoz.com/qa-review.html?live=u-margayviajes-com
 masters.bm |  | Requested | BM | 2026-12-14 | 47 | https://carlosandmunoz.com/qa-review.html?live=u-masters-bm
+mcarchitects.it |  | Requested | IT | 2026-12-14 | 47 | https://carlosandmunoz.com/qa-review.html?live=u-mcarchitects-it
+mcrs.ms |  | Requested | MS | 2026-12-14 | 47 | https://carlosandmunoz.com/qa-review.html?live=u-mcrs-ms
 movicenter.com.pa |  | National | PA | 2026-12-05 | 47 | https://carlosandmunoz.com/qa-review.html?live=u-movicenter-com-pa
 multitravel.com.ar |  | National | AR | 2026-11-11 | 47 | https://carlosandmunoz.com/qa-review.html?live=u-multitravel-com-ar
 nadula.com |  | National | CN | 2026-10-30 | 47 | https://carlosandmunoz.com/qa-review.html?live=u-nadula-com
@@ -5798,7 +5792,8 @@ limahouse.com.pe |  | Requested | PE | 2026-12-12 | 45 | https://carlosandmunoz.
 limango.de |  | Requested | DE | 2026-12-12 | 45 | https://carlosandmunoz.com/qa-review.html?live=u-limango-de
 lokhoubuy.com |  | National | National | 2026-11-16 | 45 | https://carlosandmunoz.com/qa-review.html?live=u-lokhoubuy-com
 lwplumbingandheatingsolutions.co.uk |  | Requested | GB | 2026-12-13 | 45 | https://carlosandmunoz.com/qa-review.html?live=u-lwplumbingandheatingsolutions-co-uk
-mdconstructora.com |  | National | National | 2026-11-10 | 45 | https://carlosandmunoz.com/qa-review.html?live=u-mdconstructora-com
+melapelacomics.com |  | Requested | ES | 2026-12-14 | 45 | https://carlosandmunoz.com/qa-review.html?live=u-melapelacomics-com
+meutimao.com.br |  | Requested | BR | 2026-12-14 | 45 | https://carlosandmunoz.com/qa-review.html?live=u-meutimao-com-br
 miosalju.com |  | National | ID | 2026-11-03 | 45 | https://carlosandmunoz.com/qa-review.html?live=u-miosalju-com
 modarm.com |  | National | EC | 2026-10-30 | 45 | https://carlosandmunoz.com/qa-review.html?live=u-modarm-com
 montesofia.com |  | Requested | CO | 2026-10-25 | 45 | https://carlosandmunoz.com/qa-review.html?live=u-montesofia-com
@@ -5891,7 +5886,6 @@ lta.org.uk |  | Requested | GB | 2026-12-13 | 44 | https://carlosandmunoz.com/qa
 made-in-china.com |  | Requested | Requested | 2026-12-13 | 44 | https://carlosandmunoz.com/qa-review.html?live=u-made-in-china-com
 megaeletronicos.com |  | National | National | 2026-11-25 | 44 | https://carlosandmunoz.com/qa-review.html?live=u-megaeletronicos-com
 mentiritasblancas.com |  | National | National | 2026-12-07 | 44 | https://carlosandmunoz.com/qa-review.html?live=u-mentiritasblancas-com
-mercadolibre.com.ec |  | National | EC | 2026-10-28 | 44 | https://carlosandmunoz.com/qa-review.html?live=u-mercadolibre-com-ec
 mibelleza.uy |  | National | UY | 2026-11-16 | 44 | https://carlosandmunoz.com/qa-review.html?live=u-mibelleza-uy
 modoccs.com |  | National | National | 2026-11-21 | 44 | https://carlosandmunoz.com/qa-review.html?live=u-modoccs-com
 movemosapanama.com.pa |  | National | PA | 2026-12-06 | 44 | https://carlosandmunoz.com/qa-review.html?live=u-movemosapanama-com-pa
@@ -5962,6 +5956,7 @@ javsiam.net |  | Requested | TH | 2026-12-10 | 43 | https://carlosandmunoz.com/q
 katalozi.net |  | Requested | Requested | 2026-12-11 | 43 | https://carlosandmunoz.com/qa-review.html?live=u-katalozi-net
 leaktube.org |  | Requested | Requested | 2026-12-12 | 43 | https://carlosandmunoz.com/qa-review.html?live=u-leaktube-org
 limaviptravel.pe |  | Requested | PE | 2026-12-12 | 43 | https://carlosandmunoz.com/qa-review.html?live=u-limaviptravel-pe
+meindentist.de |  | Requested | DE | 2026-12-14 | 43 | https://carlosandmunoz.com/qa-review.html?live=u-meindentist-de
 mioterik.com |  | National | ID | 2026-11-05 | 43 | https://carlosandmunoz.com/qa-review.html?live=u-mioterik-com
 netshort.com |  | National | National | 2026-11-13 | 43 | https://carlosandmunoz.com/qa-review.html?live=u-netshort-com
 nobilehoteis.com.br |  | National | BR | 2026-11-13 | 43 | https://carlosandmunoz.com/qa-review.html?live=u-nobilehoteis-com-br
@@ -6027,6 +6022,7 @@ madrugon.com |  | Requested | Requested | 2026-12-13 | 42 | https://carlosandmun
 maxifoot.fr |  | Requested | FR | 2026-12-14 | 42 | https://carlosandmunoz.com/qa-review.html?live=u-maxifoot-fr
 maxirest.com.ar |  | Requested | AR | 2026-12-14 | 42 | https://carlosandmunoz.com/qa-review.html?live=u-maxirest-com-ar
 maynoothuniversity.ie |  | Requested | IE | 2026-12-14 | 42 | https://carlosandmunoz.com/qa-review.html?live=u-maynoothuniversity-ie
+medicaldent.in |  | Requested | IN | 2026-12-14 | 42 | https://carlosandmunoz.com/qa-review.html?live=u-medicaldent-in
 megatonerd.com |  | National | National | 2026-12-07 | 42 | https://carlosandmunoz.com/qa-review.html?live=u-megatonerd-com
 metrolibre.com |  | National | National | 2026-12-06 | 42 | https://carlosandmunoz.com/qa-review.html?live=u-metrolibre-com
 naiahoteles.com |  | National | National | 2026-11-15 | 42 | https://carlosandmunoz.com/qa-review.html?live=u-naiahoteles-com
@@ -6081,11 +6077,14 @@ ironhack.com |  | Requested | Requested | 2026-12-09 | 41 | https://carlosandmun
 kineactiv.cl |  | Requested | CL | 2026-12-11 | 41 | https://carlosandmunoz.com/qa-review.html?live=u-kineactiv-cl
 kra.co.kr |  | National | KR | 2026-11-06 | 41 | https://carlosandmunoz.com/qa-review.html?live=u-kra-co-kr
 laitanoaguilar.com |  | National | National | 2026-12-13 | 41 | https://carlosandmunoz.com/qa-review.html?live=u-laitanoaguilar-com
+lamega.com.co |  | Requested | CO | 2026-12-14 | 41 | https://carlosandmunoz.com/qa-review.html?live=u-lamega-com-co
 leon.tecnm.mx |  | Requested | MX | 2026-11-20 | 41 | https://carlosandmunoz.com/qa-review.html?live=u-leon-tecnm-mx
 lesbian8.com |  | Requested | HK | 2026-12-12 | 41 | https://carlosandmunoz.com/qa-review.html?live=u-lesbian8-com
 lolita.com.uy |  | Requested | UY | 2026-12-13 | 41 | https://carlosandmunoz.com/qa-review.html?live=u-lolita-com-uy
 maqssa.com.uy |  | National | UY | 2026-11-23 | 41 | https://carlosandmunoz.com/qa-review.html?live=u-maqssa-com-uy
 medicasa.hn |  | National | HN | 2026-12-12 | 41 | https://carlosandmunoz.com/qa-review.html?live=u-medicasa-hn
+meglepetes.hu |  | Requested | HU | 2026-12-14 | 41 | https://carlosandmunoz.com/qa-review.html?live=u-meglepetes-hu
+mercusys.com |  | Requested | Requested | 2026-12-14 | 41 | https://carlosandmunoz.com/qa-review.html?live=u-mercusys-com
 moe.gov.af |  | National | AF | 2026-11-02 | 41 | https://carlosandmunoz.com/qa-review.html?live=u-moe-gov-af
 ndpaper.com |  | National | National | 2026-11-23 | 41 | https://carlosandmunoz.com/qa-review.html?live=u-ndpaper-com
 obucametro.rs |  | National | RS | 2026-11-12 | 41 | https://carlosandmunoz.com/qa-review.html?live=u-obucametro-rs
@@ -6132,7 +6131,6 @@ lidertur.com.co |  | Requested | CO | 2026-12-12 | 40 | https://carlosandmunoz.c
 linea.pe |  | National | PE | 2026-11-17 | 40 | https://carlosandmunoz.com/qa-review.html?live=u-linea-pe
 mariusnegru.com |  | Requested | Requested | 2026-12-13 | 40 | https://carlosandmunoz.com/qa-review.html?live=u-mariusnegru-com
 mecalmuebles.com.py |  | National | PY | 2026-11-26 | 40 | https://carlosandmunoz.com/qa-review.html?live=u-mecalmuebles-com-py
-mejoresviajes.com.ar |  | National | AR | 2026-11-11 | 40 | https://carlosandmunoz.com/qa-review.html?live=u-mejoresviajes-com-ar
 multiclima.co.cr |  | National | CR | 2026-12-04 | 40 | https://carlosandmunoz.com/qa-review.html?live=u-multiclima-co-cr
 mundomovil.com.do |  | National | DO | 2026-12-08 | 40 | https://carlosandmunoz.com/qa-review.html?live=u-mundomovil-com-do
 mycar.mu |  | National | MU | 2026-11-16 | 40 | https://carlosandmunoz.com/qa-review.html?live=u-mycar-mu
@@ -6186,6 +6184,7 @@ lis.gov.lr |  | Requested | LR | 2026-12-12 | 39 | https://carlosandmunoz.com/qa
 marcoantoniopeluqueria.com |  | Requested | CO | 2026-12-13 | 39 | https://carlosandmunoz.com/qa-review.html?live=u-marcoantoniopeluqueria-com
 marieclaire.fr |  | Requested | FR | 2026-12-13 | 39 | https://carlosandmunoz.com/qa-review.html?live=u-marieclaire-fr
 marinaestrella.com |  | Requested | ES | 2026-12-13 | 39 | https://carlosandmunoz.com/qa-review.html?live=u-marinaestrella-com
+meduniwien.ac.at |  | Requested | AT | 2026-12-14 | 39 | https://carlosandmunoz.com/qa-review.html?live=u-meduniwien-ac-at
 mercadolibre.com.ve |  | National | VE | 2026-11-21 | 39 | https://carlosandmunoz.com/qa-review.html?live=u-mercadolibre-com-ve
 nh-collection.com |  | National | National | 2026-11-13 | 39 | https://carlosandmunoz.com/qa-review.html?live=u-nh-collection-com
 nuevadimension.com.do |  | National | DO | 2026-12-08 | 39 | https://carlosandmunoz.com/qa-review.html?live=u-nuevadimension-com-do
@@ -6242,7 +6241,7 @@ busesparatodos.com.gt |  | National | GT | 2026-12-11 | 37 | https://carlosandmu
 byd.com |  | National | National | 2026-11-23 | 37 | https://carlosandmunoz.com/qa-review.html?live=u-byd-com
 casaroyal.cl |  | National | CL | 2026-11-14 | 37 | https://carlosandmunoz.com/qa-review.html?live=u-casaroyal-cl
 comfortstar.com.do |  | Requested | DO | 2026-11-26 | 37 | https://carlosandmunoz.com/qa-review.html?live=u-comfortstar-com-do
-dopals.com |  | National | National | 2026-12-13 | 37 | https://carlosandmunoz.com/qa-review.html?live=u-dopals-com
+dopals.com |  | National | HN | 2026-12-13 | 37 | https://carlosandmunoz.com/qa-review.html?live=u-dopals-com
 empresasguinea.com |  | Requested | Requested | 2026-12-02 | 37 | https://carlosandmunoz.com/qa-review.html?live=u-empresasguinea-com
 etafashion.com |  | National | National | 2026-11-19 | 37 | https://carlosandmunoz.com/qa-review.html?live=u-etafashion-com
 gardenusados.com.py |  | National | PY | 2026-11-26 | 37 | https://carlosandmunoz.com/qa-review.html?live=u-gardenusados-com-py
@@ -6305,6 +6304,8 @@ ju.edu.et |  | Requested | ET | 2026-12-10 | 35 | https://carlosandmunoz.com/qa-
 kiwoko.pt |  | Requested | PT | 2026-12-11 | 35 | https://carlosandmunoz.com/qa-review.html?live=u-kiwoko-pt
 london-dental-specialists.co.uk |  | Requested | GB | 2026-12-13 | 35 | https://carlosandmunoz.com/qa-review.html?live=u-london-dental-specialists-co-uk
 maxiscoot.com |  | Requested | Requested | 2026-12-14 | 35 | https://carlosandmunoz.com/qa-review.html?live=u-maxiscoot-com
+mediclinic.co.za |  | Requested | ZA | 2026-12-14 | 35 | https://carlosandmunoz.com/qa-review.html?live=u-mediclinic-co-za
+mercadolibre.com.ec |  | Requested | EC | 2026-12-14 | 35 | https://carlosandmunoz.com/qa-review.html?live=u-mercadolibre-com-ec
 oshsu.kg |  | National | KG | 2026-11-11 | 35 | https://carlosandmunoz.com/qa-review.html?live=u-oshsu-kg
 sancristobalseguros.com.uy |  | National | UY | 2026-11-23 | 35 | https://carlosandmunoz.com/qa-review.html?live=u-sancristobalseguros-com-uy
 turismoparadiso.com.ar |  | National | AR | 2026-11-11 | 35 | https://carlosandmunoz.com/qa-review.html?live=u-turismoparadiso-com-ar
@@ -6351,6 +6352,7 @@ laserdentkids.com |  | Requested | PE | 2026-12-12 | 33 | https://carlosandmunoz
 logisticavw.com.ar |  | Requested | AR | 2026-12-13 | 33 | https://carlosandmunoz.com/qa-review.html?live=u-logisticavw-com-ar
 luottruyen17.com |  | Requested | VN | 2026-12-13 | 33 | https://carlosandmunoz.com/qa-review.html?live=u-luottruyen17-com
 mariscal.com.py |  | National | PY | 2026-11-25 | 33 | https://carlosandmunoz.com/qa-review.html?live=u-mariscal-com-py
+meteofrance.pm |  | Requested | PM | 2026-12-14 | 33 | https://carlosandmunoz.com/qa-review.html?live=u-meteofrance-pm
 montevideo.com.uy |  | National | UY | 2026-11-24 | 33 | https://carlosandmunoz.com/qa-review.html?live=u-montevideo-com-uy
 airarabia.com |  | Requested | Requested | 2026-11-18 | 32 | https://carlosandmunoz.com/qa-review.html?live=u-airarabia-com
 digitalhouse.com |  | National | National | 2026-11-18 | 32 | https://carlosandmunoz.com/qa-review.html?live=u-digitalhouse-com
@@ -6372,6 +6374,7 @@ granddeligourmet.net |  | National | National | 2026-12-06 | 31 | https://carlos
 hansa.com.bo |  | National | BO | 2026-11-28 | 31 | https://carlosandmunoz.com/qa-review.html?live=u-hansa-com-bo
 learningapps.org |  | Requested | Requested | 2026-12-12 | 31 | https://carlosandmunoz.com/qa-review.html?live=u-learningapps-org
 lofthomerd.com |  | National | National | 2026-12-07 | 31 | https://carlosandmunoz.com/qa-review.html?live=u-lofthomerd-com
+mcielectronics.cl |  | Requested | CL | 2026-12-14 | 31 | https://carlosandmunoz.com/qa-review.html?live=u-mcielectronics-cl
 acsa.com.uy |  | National | UY | 2026-11-23 | 30 | https://carlosandmunoz.com/qa-review.html?live=u-acsa-com-uy
 kwekwepoly.ac.zw |  | Requested | ZW | 2026-12-11 | 30 | https://carlosandmunoz.com/qa-review.html?live=u-kwekwepoly-ac-zw
 learnacademy.cl |  | Requested | CL | 2026-12-12 | 30 | https://carlosandmunoz.com/qa-review.html?live=u-learnacademy-cl
@@ -6380,6 +6383,7 @@ gezip.net |  | Requested | KR | 2026-12-06 | 29 | https://carlosandmunoz.com/qa-
 ibm.com |  | National | National | 2026-11-20 | 29 | https://carlosandmunoz.com/qa-review.html?live=u-ibm-com
 locatel.com.ve |  | National | VE | 2026-11-21 | 29 | https://carlosandmunoz.com/qa-review.html?live=u-locatel-com-ve
 ma-installation.at |  | Requested | AT | 2026-12-13 | 29 | https://carlosandmunoz.com/qa-review.html?live=u-ma-installation-at
+mejoresviajes.com.ar |  | Requested | AR | 2026-12-14 | 29 | https://carlosandmunoz.com/qa-review.html?live=u-mejoresviajes-com-ar
 noticiasfides.com |  | National | National | 2026-11-30 | 29 | https://carlosandmunoz.com/qa-review.html?live=u-noticiasfides-com
 topsecretspa.com |  | National | National | 2026-11-12 | 29 | https://carlosandmunoz.com/qa-review.html?live=u-topsecretspa-com
 us.trip.com |  | National | National | 2026-11-13 | 29 | https://carlosandmunoz.com/qa-review.html?live=u-us-trip-com
@@ -6391,6 +6395,7 @@ habi.co |  | Requested | Requested | 2026-12-07 | 26 | https://carlosandmunoz.co
 okamura.co.jp |  | National | JP | 2026-11-23 | 26 | https://carlosandmunoz.com/qa-review.html?live=u-okamura-co-jp
 redpres.com |  | National | National | 2026-11-21 | 26 | https://carlosandmunoz.com/qa-review.html?live=u-redpres-com
 drogueriascolsubsidio.com |  | National | National | 2026-11-10 | 25 | https://carlosandmunoz.com/qa-review.html?live=u-drogueriascolsubsidio-com
+mdconstructora.com |  | Requested | Requested | 2026-12-14 | 25 | https://carlosandmunoz.com/qa-review.html?live=u-mdconstructora-com
 bnb.com.bo |  | National | BO | 2026-11-28 | 24 | https://carlosandmunoz.com/qa-review.html?live=u-bnb-com-bo
 unoeste.br |  | National | BR | 2026-12-03 | 24 | https://carlosandmunoz.com/qa-review.html?live=u-unoeste-br
 ajumbo.com |  | National | GT | 2026-12-10 | 23 | https://carlosandmunoz.com/qa-review.html?live=u-ajumbo-com

@@ -1,5 +1,5 @@
 {
- "since": "2026-12-14T00:20:00.417Z",
+ "since": "2026-12-14T01:10:55.666Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
@@ -832,14 +832,30 @@
   "matiasmorla.com": "2026-12-14",
   "matissepeluqueria.com": "2026-12-14",
   "matka420.in": "2026-12-14",
-  "mawdoo3.com": "2026-12-14"
+  "mawdoo3.com": "2026-12-14",
+  "mayoristamaju.com": "2026-12-14",
+  "mazipro.be": "2026-12-14",
+  "mcarchitects.it": "2026-12-14",
+  "mcbbonaire.com": "2026-12-14",
+  "mcexperienciasurvey.com": "2026-12-14",
+  "mcielectronics.cl": "2026-12-14",
+  "mcrental.cl": "2026-12-14",
+  "mcrs.ms": "2026-12-14",
+  "mdconstructora.com": "2026-12-14",
+  "mecatecnia.com": "2026-12-14",
+  "medicaldent.in": "2026-12-14",
+  "mediclinic.co.za": "2026-12-14"
  },
  "recent": [
-  "a11y-labels",
-  "an-consent",
   "a11y-alt",
-  "seo-description-missing",
-  "a11y-labels"
+  "ax-aria-required-children",
+  "seo-schema-props",
+  "seo-broken-links",
+  "an-consent"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2026-12-14",
+  "count": 12,
+  "at": "2026-12-14T02:39:28.298Z"
+ }
 }
