@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-13T20:28:03.983Z",
+ "updatedAt": "2026-12-14T00:30:10.225Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -2520,6 +2520,11 @@
     "impressions": 1
    }
   },
+  "auto-2026-11-20/58-u-azzawizahnaesthetik-at": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-11-21/01-u-kfintech-com": {
    "telegram": {
     "views": 2
@@ -3999,14 +4004,34 @@
     "impressions": 1
    }
   },
+  "auto-2026-12-11/12-u-kiwiblog-co-nz": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "auto-2026-12-12/01-u-langhamhotels-com": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-12/02-u-kzasociados-com-ar": {
    "x": {
     "impressions": 1
    }
   },
+  "auto-2026-12-12/06-u-laprovence-com": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-12/12-u-lagourmeteria-com-ar": {
    "x": {
     "impressions": 1
+   }
+  },
+  "auto-2026-12-13/05-u-londonelectrics-ltd": {
+   "telegram": {
+    "views": 1
    }
   },
   "battle-vs-2026-11/01-vs-seo-scorecard": {
@@ -4084,6 +4109,11 @@
    "x": {
     "impressions": 1,
     "comments": 1
+   }
+  },
+  "blow-push-free-first-2026-12/05-free-05-security": {
+   "telegram": {
+    "views": 1
    }
   },
   "compare-2026-11/01-quiz-berlin-vienna": {
@@ -5369,6 +5399,11 @@
     "impressions": 3
    }
   },
+  "problem-seeds-2026-12b/03-seed-10-soft-preview": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "promo-social-hub-2026-10/01-one-page-en": {
    "linkedin": {
     "impressions": 7,
@@ -6154,6 +6189,11 @@
    },
    "x": {
     "impressions": 1
+   }
+  },
+  "runs-100/36-wikimedia": {
+   "telegram": {
+    "views": 1
    }
   },
   "runs-2026-10/01-govuk": {
@@ -7073,16 +7113,17 @@
  },
  "pages": {
   "Facebook Page": {
-   "asked": 477,
-   "answered": 477,
-   "insights": 477
+   "asked": 482,
+   "answered": 481,
+   "insights": 481,
+   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"A69W851E8h2-HOw6y-0WkZQ\"}"
   }
  },
  "channels": {
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2026-12-13T20:28:03.983Z",
+   "at": "2026-12-14T00:30:10.225Z",
    "history": [
     {
      "date": "2026-11-05",
@@ -7214,6 +7255,10 @@
     },
     {
      "date": "2026-12-13",
+     "members": 3
+    },
+    {
+     "date": "2026-12-14",
      "members": 3
     }
    ]

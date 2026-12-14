@@ -900,6 +900,18 @@
    ],
    "at": "2026-11-16"
   },
+  "almacenelrecord.com": {
+   "country": "HN",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry HN",
+    "phone +504 9329-3920",
+    "written in es, spoken in HN"
+   ],
+   "at": "2026-12-14"
+  },
   "almacenestropigas.com.gt": {
    "country": "GT",
    "scope": "country",
@@ -1156,6 +1168,19 @@
     "Google Maps link in US (legal/contact page)"
    ],
    "at": "2026-11-27"
+  },
+  "amschool.org": {
+   "country": "HN",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry HN",
+    "phone +(504) 2276-8400",
+    "phone +(504) 2276-8400 (legal/contact page)",
+    "address names HN"
+   ],
+   "at": "2026-12-14"
   },
   "amway.com.vn": {
    "country": "VN",
@@ -1827,6 +1852,19 @@
     "address names PA"
    ],
    "at": "2026-12-06"
+  },
+  "autoloteenmanuel.com": {
+   "country": "HN",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry HN",
+    "phone +50496078873",
+    "locale es-HN",
+    "written in es, spoken in HN"
+   ],
+   "at": "2026-12-14"
   },
   "autorentaslapaz.com": {
    "country": "MX",
@@ -2689,6 +2727,19 @@
    ],
    "at": "2026-11-15"
   },
+  "bufeteynotariavalladares.com": {
+   "country": "HN",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    "phone +50422710051",
+    "phone +50422710051 (legal/contact page)",
+    "address names HN (legal/contact page)",
+    "locale es-HN"
+   ],
+   "at": "2026-12-14"
+  },
   "bullcredtech.com": {
    "country": "BR",
    "scope": "country",
@@ -3088,6 +3139,19 @@
    ],
    "at": "2026-12-09"
   },
+  "casablancaledecor.com": {
+   "country": "HN",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry HN",
+    "phone +504 3146-6651",
+    "phone +504 3191-6109 (legal/contact page)",
+    "address names HN"
+   ],
+   "at": "2026-12-14"
+  },
   "casabravard.com": {
    "country": "DO",
    "scope": "country",
@@ -3230,6 +3294,19 @@
     "Google Maps link in MX"
    ],
    "at": "2026-11-09"
+  },
+  "cdtechnologia.net": {
+   "country": "HN",
+   "scope": "country",
+   "confidence": 0.86,
+   "by": "signals",
+   "evidence": [
+    "phone +504 2243-1147",
+    "phone +504 2243-1147 (legal/contact page)",
+    "address names HN",
+    "address names HN (legal/contact page)"
+   ],
+   "at": "2026-12-14"
   },
   "ced24horas.com": {
    "country": "CO",
@@ -4934,6 +5011,19 @@
    ],
    "at": "2026-11-10"
   },
+  "czmobilehn.com": {
+   "country": "HN",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry HN",
+    "phone +50488414679",
+    "phone +504 8928-4529 (legal/contact page)",
+    "written in es, spoken in HN"
+   ],
+   "at": "2026-12-14"
+  },
   "d7dentalclinic.ie": {
    "country": "IE",
    "scope": "country",
@@ -5957,6 +6047,19 @@
     "written in es, spoken in CR"
    ],
    "at": "2026-12-03"
+  },
+  "distritolaronda.com": {
+   "country": "HN",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry HN",
+    "phone +50495862509",
+    "address names HN",
+    "locale es-HN"
+   ],
+   "at": "2026-12-14"
   },
   "divinatowerhotel.com": {
    "country": "PY",
@@ -11574,6 +11677,19 @@
    ],
    "at": "2026-11-09"
   },
+  "karmanmotors.com": {
+   "country": "HN",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry HN",
+    "phone +504 9884-6677 (legal/contact page)",
+    "address names HN (legal/contact page)",
+    "written in es, spoken in HN"
+   ],
+   "at": "2026-12-14"
+  },
   "kashin.app": {
    "country": "PE",
    "scope": "country",
@@ -12070,6 +12186,18 @@
     "written in es, spoken in CR"
    ],
    "at": "2026-12-03"
+  },
+  "lacuisinettehn.com": {
+   "country": "HN",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry HN",
+    "phone +50499276916",
+    "written in es, spoken in HN"
+   ],
+   "at": "2026-12-14"
   },
   "ladentisterie.be": {
    "country": "BE",
@@ -13165,6 +13293,19 @@
     ".ms is often used as a generic ending"
    ],
    "at": "2026-11-11"
+  },
+  "medestetichn.com": {
+   "country": "HN",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry HN",
+    "phone +50499567711",
+    "locale es-HN",
+    "written in es, spoken in HN"
+   ],
+   "at": "2026-12-14"
   },
   "medicaldent.in": {
    "country": "BO",
@@ -15214,6 +15355,19 @@
    ],
    "at": "2026-11-15"
   },
+  "opticakingdomvision.com": {
+   "country": "HN",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry HN",
+    "phone +504 9432-8994",
+    "locale es-HN",
+    "written in es, spoken in HN"
+   ],
+   "at": "2026-12-14"
+  },
   "opticaoptilux.com": {
    "country": "PA",
    "scope": "country",
@@ -15593,6 +15747,19 @@
     "written in en, spoken in CA"
    ],
    "at": "2026-11-09"
+  },
+  "parqueelpicacho.com": {
+   "country": "HN",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry HN",
+    "phone +504 8965-2742",
+    "address names HN (legal/contact page)",
+    "hreflang only for HN"
+   ],
+   "at": "2026-12-14"
   },
   "paseolagaleriahotel.com": {
    "country": "PY",
@@ -17913,6 +18080,19 @@
     "written in es, spoken in CO"
    ],
    "at": "2026-11-09"
+  },
+  "roquezepeda.com": {
+   "country": "HN",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry HN",
+    "phone +504 99821577",
+    "phone +50499821577 (legal/contact page)",
+    "written in es, spoken in HN"
+   ],
+   "at": "2026-12-14"
   },
   "roshka.com": {
    "country": "PY",
@@ -20610,6 +20790,19 @@
     "address names CR"
    ],
    "at": "2026-11-09"
+  },
+  "tecpoint.ws": {
+   "country": "HN",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry HN",
+    "phone +50493385732",
+    "locale es-HN",
+    "hreflang only for HN"
+   ],
+   "at": "2026-12-14"
   },
   "telcelltopup.com": {
    "country": "SX",

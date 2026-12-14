@@ -1,5 +1,5 @@
 {
- "since": "2026-12-13T01:29:28.296Z",
+ "since": "2026-12-14T00:20:00.417Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
@@ -820,14 +820,30 @@
   "lovechuka.com": "2026-12-13",
   "lpfastelectrical.com": "2026-12-13",
   "lta.org.uk": "2026-12-13",
-  "lubera.com": "2026-12-13"
+  "lubera.com": "2026-12-13",
+  "max.com.gt": "2026-12-14",
+  "marketplacia.com": "2026-12-14",
+  "marocom.ch": "2026-12-14",
+  "martindepannage.be": "2026-12-14",
+  "martinezrososrl.com.uy": "2026-12-14",
+  "masivos.com": "2026-12-14",
+  "masters.bm": "2026-12-14",
+  "materiel.net": "2026-12-14",
+  "matiasmorla.com": "2026-12-14",
+  "matissepeluqueria.com": "2026-12-14",
+  "matka420.in": "2026-12-14",
+  "mawdoo3.com": "2026-12-14"
  },
  "recent": [
   "a11y-labels",
-  "a11y-labels",
-  "an-firing",
+  "an-consent",
   "a11y-alt",
-  "an-consent"
+  "seo-description-missing",
+  "a11y-labels"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2026-12-14",
+  "count": 12,
+  "at": "2026-12-14T00:22:47.197Z"
+ }
 }
