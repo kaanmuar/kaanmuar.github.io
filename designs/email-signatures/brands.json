@@ -72,9 +72,10 @@
         "hello@markeleo.com",
         "sales@markeleo.com"
       ],
-      "title": "Founder",
-      "gmailSignatureName": "Markeleo",
-      "notes": "Domain pack still blocked on CF/GCP billing (#5209). Signatures ready; Send as goes live after MX."
+      "title": "Founder \u00b7 Jarvis Marketing",
+      "gmailSignatureName": "Markeleo \u00b7 Jarvis Marketing",
+      "notes": "Jarvis Marketing commercial face (#5209). Alias spelling Merkeleo \u2192 Markeleo. Domain MX pending CF/GCP billing.",
+      "product": "Jarvis Marketing"
     },
     {
       "id": "pitchmein",
@@ -120,5 +121,11 @@
       "gmailSignatureName": "PulsoLoto",
       "notes": "Product #5254 (Pulso Cifra / PulsoLoto). Tokens from designs/numeral. Domain/MX pending. Figma REFERENCE-LOCKED 189 screens."
     }
-  ]
+  ],
+  "aliases": {
+    "Merkeleo": "markeleo",
+    "Jarvis Marketing": "markeleo",
+    "PulseLoto": "pulseloto",
+    "Pulso Cifra": "pulseloto"
+  }
 }

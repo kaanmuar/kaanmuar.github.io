@@ -8,7 +8,7 @@ Gmail-safe HTML signatures for every commercial face, plus a personal one, so Ca
 |---|---|---|---|
 | Personal | `kaanmuar@gmail.com` | `kaanmuar@gmail.com` | ready |
 | URL Review | `carlos@qalabreview.com` | `carlos@qalabreview.com`, `hello@qalabreview.com`, `qalaburlreview@carlosandmunoz.com`, `qaurlreview@carlosandmunoz.com` | ready |
-| Markeleo | `carlos@markeleo.com` | `carlos@markeleo.com`, `hello@markeleo.com`, `sales@markeleo.com` | ready |
+| Markeleo · Jarvis Marketing | `carlos@markeleo.com` | `carlos@markeleo.com`, `hello@markeleo.com`, `sales@markeleo.com` | ready |
 | PitchMeIn | `carlos@pitchmein.com` | `carlos@pitchmein.com`, `hello@pitchmein.com`, `carlos@getpitchmein.com`, `hello@getpitchmein.com` | ready |
 | PulsoLoto | `carlos@pulsoloto.com` | `carlos@pulsoloto.com`, `hello@pulsoloto.com` | draft |
 
