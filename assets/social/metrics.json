@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-14T09:07:22.330Z",
+ "updatedAt": "2026-12-14T11:07:57.029Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -1100,6 +1100,7 @@
   },
   "auto-2026-11-03/01-u-portal-upb-edu-co": {
    "facebook": {
+    "impressions": 1,
     "likes": 1
    },
    "tiktok": {
@@ -2520,6 +2521,11 @@
     "views": 1
    }
   },
+  "auto-2026-11-20/63-u-bagnaracentroodontologico-com": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-11-21/01-u-kfintech-com": {
    "telegram": {
     "views": 2
@@ -3795,6 +3801,11 @@
     "impressions": 7
    }
   },
+  "auto-2026-12-09/08-u-indianschoolsohar-com": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-09/09-u-importacionesclimatec-com": {
    "x": {
     "impressions": 1
@@ -3890,6 +3901,11 @@
     "impressions": 4
    }
   },
+  "auto-2026-12-10/06-u-journaldesaintbarth-com": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-10/07-u-itc-edu-py": {
    "linkedin": {
     "impressions": 4,
@@ -3959,6 +3975,11 @@
     "impressions": 2
    }
   },
+  "auto-2026-12-11/03-u-kineprospa-cl": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-11/04-u-katalozi-net": {
    "x": {
     "impressions": 2
@@ -4014,6 +4035,11 @@
     "impressions": 1
    }
   },
+  "auto-2026-12-12/02-u-lantransporte-com-co": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-12/06-u-laprovence-com": {
    "telegram": {
     "views": 1
@@ -4024,7 +4050,22 @@
     "impressions": 1
    }
   },
+  "auto-2026-12-12/12-u-lascanasrestaurant-com": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "auto-2026-12-13/02-u-london-electricians-247-co-uk": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-13/05-u-londonelectrics-ltd": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "auto-2026-12-13/11-u-lta-org-uk": {
    "telegram": {
     "views": 1
    }
@@ -6190,6 +6231,11 @@
     "views": 1
    }
   },
+  "runs-100/37-fao": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "runs-2026-10/01-govuk": {
    "telegram": {
     "views": 2
@@ -7099,15 +7145,15 @@
   "Facebook Page": {
    "asked": 502,
    "answered": 499,
-   "insights": 487,
-   "error": "Graph 429: {\"message\":\"Page Insights is temporarily rate limited. Please try again later.\",\"type\":\"GraphServiceThrottlingHttp429Exception\",\"is_transient\":true,\"code\":4,\"fbtrace_id\":\"AIO03jIRAWUx_AE9Eps-hjd\"}"
+   "insights": 499,
+   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"AGf4_DbKckfrh_YNwhw_ZNm\"}"
   }
  },
  "channels": {
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2026-12-14T09:07:22.330Z",
+   "at": "2026-12-14T11:07:57.029Z",
    "history": [
     {
      "date": "2026-11-05",
