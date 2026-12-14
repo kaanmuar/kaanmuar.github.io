@@ -105,7 +105,8 @@ async function track(job, run) {
 	const startedAt = lease.startedAt;
 	try {
 		const ks = await opsKillSwitch.load(db);
-		if (!opsKillSwitch.jobEnabled(ks, job)) {
+		const WATCHERS = new Set(['opsCrashWatch', 'opsWatchdog', 'jarvisWatch', 'jarvisUptime']);
+		if (!WATCHERS.has(job) && !opsKillSwitch.jobEnabled(ks, job)) {
 			if (lease.runId) {
 				await opsLease
 					.release(db, job, {
@@ -5494,23 +5495,26 @@ async function opsCrashWatchRun() {
 	}
 	if (!toAlert.length) return out.note + ' (suppressed by cooldown)';
 	const budget = await opsPushBudget.gate(db, { kind: 'alert', now });
-	if (!budget.send) return out.note + ' (push budget; defer to opsWatchdog)';
-	const phones = await jarvisPush.targets(db, 'alerts');
-	await jarvisPush
-		.send(
-			getMessaging(),
-			db,
-			phones,
-			jarvisPush.alertMessage(
-				toAlert.map((c) => ({
-					level: 'alert',
-					product: 'systems',
-					text: c.job + ' crashed: ' + c.why,
-					key: 'crash:' + c.job,
-				}))
+	if (budget.send) {
+		const phones = await jarvisPush.targets(db, 'alerts');
+		await jarvisPush
+			.send(
+				getMessaging(),
+				db,
+				phones,
+				jarvisPush.alertMessage(
+					toAlert.map((c) => ({
+						level: 'alert',
+						product: 'systems',
+						text: c.job + ' crashed: ' + c.why,
+						key: 'crash:' + c.job,
+					}))
+				)
 			)
-		)
-		.catch((error) => console.error('opsCrashWatch push failed:', error));
+			.catch((error) => console.error('opsCrashWatch push failed:', error));
+	} else {
+		console.warn('opsCrashWatch push deferred to opsWatchdog (alert cap)');
+	}
 	if (await mailOn('ops'))
 		await sendOwnerEmail({
 			to: REVIEW_ALERT_TO,
