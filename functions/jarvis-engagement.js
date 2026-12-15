@@ -1863,12 +1863,12 @@ function rollupNeeds(raw) {
 		/wait for the Mac's browser agent/.test(n);
 
 	const reconnect = take((n) =>
-		/Engagement: .+ (is signed out|stayed signed out|hit a rate limit|poster failed)/.test(n)
+		/Engagement: [^\n]{1,80} (is signed out|stayed signed out|hit a rate limit|poster failed)/.test(n)
 	);
 	if (reconnect.length) {
 		const names = namesFrom(
 			reconnect,
-			/Engagement: ([^(]+?) (?:is signed out|stayed signed out|hit a rate limit|poster failed)/
+			/Engagement: ([^\n(]{1,60}) (?:is signed out|stayed signed out|hit a rate limit|poster failed)/
 		);
 		out.push(
 			names.length
@@ -1883,9 +1883,9 @@ function rollupNeeds(raw) {
 		);
 	}
 
-	const held = take((n) => /Engagement: .+ is held until /.test(n));
+	const held = take((n) => /Engagement: [^\n]{1,80} is held until /.test(n));
 	if (held.length) {
-		const names = namesFrom(held, /Engagement: ([^(]+?) is held until /);
+		const names = namesFrom(held, /Engagement: ([^\n(]{1,60}) is held until /);
 		out.push(
 			names.length
 				? 'Engagement: ' +
