@@ -153,7 +153,7 @@ test('the forms post through submitGuardedForm with a Turnstile token, never str
 	const app = read('js/cv-app.js');
 	assert.doesNotMatch(app, /getFormChallenge|addDoc\(fb\.collection\(fb\.db, kind/);
 	assert.match(app, /'1x00000000000000000000AA'/);
-	const page = read('index.html');
+	const page = read('cv.html');
 	const csp = page.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)[1];
 	assert.match(csp, /script-src [^;]*https:\/\/challenges\.cloudflare\.com/);
 	assert.match(csp, /frame-src [^;]*https:\/\/challenges\.cloudflare\.com/);

@@ -9,7 +9,7 @@ async function firestoreHits(page) {
 	await page.addInitScript(() => {
 		sessionStorage.setItem('hasSeenTour', 'true');
 	});
-	await page.goto('/');
+	await page.goto('/cv.html');
 	await page.waitForFunction(() => document.documentElement.dataset.cvSettled, null, { timeout: 20000 });
 	await page.waitForTimeout(2000);
 	return hits;

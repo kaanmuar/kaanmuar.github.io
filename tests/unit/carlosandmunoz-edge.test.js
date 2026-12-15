@@ -28,14 +28,14 @@ const SAMPLE_FEED = {
 
 test('live report ?live=<id> produces localized OG/Twitter cards with matching social post image (#3764)', async () => {
 	const { metaForLive } = await load();
-	const es = metaForLive(new URL('https://carlosandmunoz.com/qa-review-es.html?live=govuk'), SAMPLE_INDEX, SAMPLE_FEED);
+	const es = metaForLive(new URL('https://qalabreview.com/qa-review-es.html?live=govuk'), SAMPLE_INDEX, SAMPLE_FEED);
 	assert.equal(es.title, 'GOV.UK: 92/100 (A) · QA-lab URL Review');
 	assert.match(es.description, /www\.gov\.uk obtuvo 92\/100 \(nota A\) en 20 páginas analizadas/);
-	assert.equal(es.url, 'https://carlosandmunoz.com/qa-review-es.html?live=govuk');
+	assert.equal(es.url, 'https://qalabreview.com/qa-review-es.html?live=govuk');
 	assert.equal(es.image, 'https://carlosandmunoz.com/media/social-posts/runs-1/feed/govuk-es.jpg');
 	assert.match(es.imageAlt, /GOV\.UK \(www\.gov\.uk\) obtuvo 92\/100/);
 
-	const frFallback = metaForLive(new URL('https://carlosandmunoz.com/qa-review-fr.html?live=govuk'), SAMPLE_INDEX, {
+	const frFallback = metaForLive(new URL('https://qalabreview.com/qa-review-fr.html?live=govuk'), SAMPLE_INDEX, {
 		posts: [],
 	});
 	assert.equal(frFallback.image, 'https://carlosandmunoz.com/assets/share/qa-review-pitch-fr.jpg?v=20261110-3424');
@@ -45,23 +45,23 @@ test('live report ?live=<id> produces localized OG/Twitter cards with matching s
 test('private ?report= links, missing ?live=, and unknown ids return null so generic tags stay private (#3764)', async () => {
 	const { metaForLive } = await load();
 	assert.equal(
-		metaForLive(new URL('https://carlosandmunoz.com/qa-review.html?report=abc123'), SAMPLE_INDEX, SAMPLE_FEED),
+		metaForLive(new URL('https://qalabreview.com/qa-review.html?report=abc123'), SAMPLE_INDEX, SAMPLE_FEED),
 		null
 	);
-	assert.equal(metaForLive(new URL('https://carlosandmunoz.com/qa-review.html'), SAMPLE_INDEX, SAMPLE_FEED), null);
+	assert.equal(metaForLive(new URL('https://qalabreview.com/qa-review.html'), SAMPLE_INDEX, SAMPLE_FEED), null);
 	assert.equal(
-		metaForLive(new URL('https://carlosandmunoz.com/qa-review.html?live=does-not-exist'), SAMPLE_INDEX, SAMPLE_FEED),
+		metaForLive(new URL('https://qalabreview.com/qa-review.html?live=does-not-exist'), SAMPLE_INDEX, SAMPLE_FEED),
 		null
 	);
 	assert.equal(
-		metaForLive(new URL('https://carlosandmunoz.com/qa-review.html?live=<script>'), SAMPLE_INDEX, SAMPLE_FEED),
+		metaForLive(new URL('https://qalabreview.com/qa-review.html?live=<script>'), SAMPLE_INDEX, SAMPLE_FEED),
 		null
 	);
 });
 
 test('live audit fixes: ProfessionalService has address, book/explorer exceed 150 static words, face titles fit <60 chars, and PHISHSTATS_KEY is optional', () => {
 	const root = path.join(__dirname, '../..');
-	const indexHtml = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+	const indexHtml = fs.readFileSync(path.join(root, 'cv.html'), 'utf8');
 	const serviceJson = JSON.parse(
 		indexHtml.match(/<script type="application\/ld\+json" id="service-structured-data">([\s\S]*?)<\/script>/)[1]
 	);

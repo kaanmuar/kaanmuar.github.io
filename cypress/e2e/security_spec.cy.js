@@ -94,7 +94,7 @@ describe('Security and SEO', () => {
       expect(xml).to.not.include('admin.html');
       expect(xml).to.not.include('?lang=');
       ['en', 'es', 'pt', 'de', 'fr', 'it', 'x-default'].forEach((code) => {
-        expect(xml).to.include('hreflang="' + code + '" href="https://carlosandmunoz.com/qa-review');
+        expect(xml).to.include('hreflang="' + code + '" href="https://qalabreview.com/qa-review');
       });
     });
   });

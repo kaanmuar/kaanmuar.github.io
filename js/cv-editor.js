@@ -570,7 +570,7 @@ export function createCvEditor(deps) {
 			reviewStamp = stamp;
 			paint();
 		}
-		const tab = window.open(`index.html?cvpreview=1&draft=${stamp}`, 'cv-content-preview');
+		const tab = window.open(`cv.html?cvpreview=1&draft=${stamp}`, 'cv-content-preview');
 		if (tab) tab.focus();
 		message('Preview opened. Visitors do not see it until you confirm.', true);
 	}
@@ -1292,7 +1292,7 @@ export function createCvEditor(deps) {
 		const frame = document.getElementById('cv-review-frame');
 		if (reviewing && reviewStamp && frame.dataset.stamp !== String(reviewStamp)) {
 			frame.dataset.stamp = String(reviewStamp);
-			frame.src = `index.html?cvpreview=1&draft=${reviewStamp}`;
+			frame.src = `cv.html?cvpreview=1&draft=${reviewStamp}`;
 		}
 		if (!reviewing && frame.getAttribute('src')) {
 			frame.removeAttribute('src');

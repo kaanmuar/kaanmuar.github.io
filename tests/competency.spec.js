@@ -103,7 +103,7 @@ test.describe('Core competency filters', () => {
 
 	test('?topic=qa deep-links the filter', async ({ page }) => {
 		await prepareCV(page, { theme: 'light' });
-		await page.goto('/index.html?topic=qa');
+		await page.goto('/cv.html?topic=qa');
 		await waitForCVApp(page);
 		await expect(page.locator('html')).toHaveClass(/topic-focus/);
 		await expect(page.locator('.competency-item[data-competency="qa"]')).toHaveAttribute('aria-pressed', 'true');
@@ -112,14 +112,14 @@ test.describe('Core competency filters', () => {
 
 	test('unknown ?topic= leaves the CV unfiltered', async ({ page }) => {
 		await prepareCV(page, { theme: 'light' });
-		await page.goto('/index.html?topic=nope');
+		await page.goto('/cv.html?topic=nope');
 		await waitForCVApp(page);
 		await expect(page.locator('html')).not.toHaveClass(/topic-focus/);
 	});
 
 	test('?competency=qa is an alias of ?topic=qa', async ({ page }) => {
 		await prepareCV(page, { theme: 'light' });
-		await page.goto('/index.html?competency=qa');
+		await page.goto('/cv.html?competency=qa');
 		await waitForCVApp(page);
 		await expect(page.locator('html')).toHaveClass(/topic-focus/);
 		await expect(page.locator('.competency-item[data-competency="qa"]')).toHaveAttribute('aria-pressed', 'true');
@@ -127,7 +127,7 @@ test.describe('Core competency filters', () => {
 
 	test('empty ?topic= leaves the CV unfiltered', async ({ page }) => {
 		await prepareCV(page, { theme: 'light' });
-		await page.goto('/index.html?topic=');
+		await page.goto('/cv.html?topic=');
 		await waitForCVApp(page);
 		await expect(page.locator('html')).not.toHaveClass(/topic-focus/);
 	});

@@ -9,7 +9,7 @@ test.describe('Mobile — CV, Studio, QA Lab, Admin', () => {
 	});
 
 	test('CV shows the phone toolbar with studio and lab launchers', async ({ page }) => {
-		await page.goto('/index.html');
+		await page.goto('/cv.html');
 		await expect(page.locator('.mobile-toolbar')).toBeVisible();
 		await expect(page.locator('#sim-launch-btn-mobile')).toBeVisible();
 		await expect(page.locator('#qa-lab-btn-mobile')).toBeVisible();
@@ -63,7 +63,7 @@ test.describe('Mobile — CV, Studio, QA Lab, Admin', () => {
 	});
 
 	test('CV mobile theme toggle applies dark-mode', async ({ page }) => {
-		await page.goto('/index.html');
+		await page.goto('/cv.html');
 		await expect(page.locator('html')).not.toHaveClass(/dark-mode/);
 		await page.locator('#theme-toggle-mobile').click();
 		await expect(page.locator('html')).toHaveClass(/dark-mode/);

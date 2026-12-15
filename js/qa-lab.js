@@ -144,7 +144,7 @@
 	}
 
 	function langPath(code) {
-		return code && code !== 'en' ? 'index.html?lang=' + code : 'index.html';
+		return code && code !== 'en' ? 'cv.html?lang=' + code : 'cv.html';
 	}
 
 	async function summaryTitle(cv, code) {
@@ -236,12 +236,13 @@
 			fw: ['Playwright', 'Cypress'],
 			title: 'Public surfaces return 200',
 			where:
-				'index.html, simulador.html, admin.html, style.css, css/cv.css, js/cv-data.js, js/cv-app.js, favicon.svg, robots.txt, sitemap.xml',
+				'index.html, cv.html, simulador.html, admin.html, style.css, css/cv.css, js/cv-data.js, js/cv-app.js, favicon.svg, robots.txt, sitemap.xml',
 			when: 'Before any UI interaction — health of the published tree.',
 			how: 'GET each path and assert status 200.',
 			async run() {
 				const paths = [
 					'index.html',
+					'cv.html',
 					'simulador.html',
 					'admin.html',
 					'qa-lab.html',
@@ -320,7 +321,7 @@
 			layer: 'Functional',
 			fw: ['Playwright', 'Cypress'],
 			title: 'A random language loads from the address, then the original returns',
-			where: '/index.html?lang= and [data-translate-key=summary_title]',
+			where: '/cv.html?lang= and [data-translate-key=summary_title]',
 			when: 'Cold load with a native language chosen at random.',
 			how: 'The summary title matches that language, then the language that was on screen at the start is restored.',
 			async run({ cv, loadCv }) {
@@ -519,11 +520,11 @@
 			layer: 'Functional',
 			fw: ['Playwright', 'Cypress'],
 			title: '?topic=qa deep-links the competency filter',
-			where: '/index.html?topic=qa',
+			where: '/cv.html?topic=qa',
 			when: 'Cold load with a topic query.',
 			how: 'html.topic-focus; QA pressed; ISTQB education row is a topic-match.',
 			async run({ loadCv }) {
-				const cv = await loadCv('index.html?topic=qa');
+				const cv = await loadCv('cv.html?topic=qa');
 				await wait(200);
 				assert(cv.document.documentElement.classList.contains('topic-focus'), 'deep link did not focus');
 				assert(
@@ -805,7 +806,7 @@
 			title: 'CV is indexable with canonical and JSON-LD',
 			where: 'meta robots, link[rel=canonical], #person-structured-data',
 			when: 'CV head is parsed.',
-			how: 'index present; canonical points at carlosandmunoz.com; JSON-LD names Carlos and 18 years/años.',
+			how: 'index present; canonical points at qalabreview.com; JSON-LD names Carlos and 18 years/años.',
 			async run({ cv }) {
 				const robots = cv.document.querySelector('meta[name="robots"]').content;
 				assert(/index/i.test(robots), 'CV not indexable');
@@ -837,12 +838,12 @@
 			layer: 'Security',
 			fw: ['Playwright', 'Cypress'],
 			title: 'lang query does not execute script',
-			where: 'index.html?lang=<script>alert(1)</script>',
+			where: 'cv.html?lang=<script>alert(1)</script>',
 			when: 'Hostile query is applied on load.',
 			how: 'No dialog; main container still renders.',
 			async run({ loadCv }) {
 				const hits = [];
-				const cv = await loadCv('index.html?lang=%3Cscript%3Ealert(1)%3C/script%3E', (win) => {
+				const cv = await loadCv('cv.html?lang=%3Cscript%3Ealert(1)%3C/script%3E', (win) => {
 					win.alert = (msg) => hits.push(msg);
 				});
 				assert(cv.document.querySelector('.main-container'), 'CV failed to render');
@@ -860,7 +861,7 @@
 			how: 'Each public page links to admin.html only from its Login control.',
 			async run() {
 				const pages = [
-					['index.html', 2],
+					['cv.html', 2],
 					['simulador.html', 1],
 					['qa-lab.html', 1],
 				];
@@ -1131,12 +1132,12 @@
 			layer: 'Mobile',
 			fw: ['Playwright', 'Cypress', 'Robot'],
 			title: 'CV phone chrome shows tools, studio, and lab',
-			where: 'index.html @ 390×844 · .mobile-toolbar, #sim-launch-btn-mobile, #qa-lab-btn-mobile',
+			where: 'cv.html @ 390×844 · .mobile-toolbar, #sim-launch-btn-mobile, #qa-lab-btn-mobile',
 			when: 'Narrow viewport — md breakpoint hidden desktop header.',
 			how: 'iframe innerWidth ≤ 430; mobile toolbar displayed; studio and lab launchers present.',
 			async run({ loadCv, setPhoneFrame }) {
 				setPhoneFrame();
-				const cv = await loadCv('index.html');
+				const cv = await loadCv('cv.html');
 				assert(cv.window.innerWidth <= 430, 'iframe not phone-wide: ' + cv.window.innerWidth);
 				const tb = cv.document.querySelector('.mobile-toolbar');
 				assert(tb, 'mobile toolbar missing');
@@ -1151,12 +1152,12 @@
 			layer: 'Mobile',
 			fw: ['Playwright', 'Cypress', 'Robot'],
 			title: 'CV does not spill sideways on a phone',
-			where: 'index.html documentElement.scrollWidth vs innerWidth',
+			where: 'cv.html documentElement.scrollWidth vs innerWidth',
 			when: 'After first paint at 390px.',
 			how: 'scrollWidth ≤ innerWidth + 2.',
 			async run({ loadCv, setPhoneFrame }) {
 				setPhoneFrame();
-				const cv = await loadCv('index.html');
+				const cv = await loadCv('cv.html');
 				const extra = cv.document.documentElement.scrollWidth - cv.window.innerWidth;
 				assert(extra <= 2, 'horizontal overflow ' + extra + 'px');
 				return 'overflow-x ' + extra + 'px';
@@ -5206,7 +5207,7 @@
 					iframe.src = 'admin.html';
 				});
 			try {
-				let cv = await loadCv('index.html');
+				let cv = await loadCv('cv.html');
 				await fn({
 					cv,
 					loadCv: async (path, before) => {
@@ -5214,7 +5215,7 @@
 						return cv;
 					},
 					reloadCv: async () => {
-						cv = await loadCv(iframe.src.replace(location.origin + '/', '') || 'index.html');
+						cv = await loadCv(iframe.src.replace(location.origin + '/', '') || 'cv.html');
 						return cv;
 					},
 					loadAdmin,
@@ -5540,7 +5541,7 @@
 								iframe.style.maxWidth = desktopFrame.maxWidth;
 							}
 							const src = iframe.getAttribute('src') || '';
-							if (!/index\.html/i.test(src)) ctx.cv = await ctx.loadCv('index.html');
+							if (!/index\.html/i.test(src)) ctx.cv = await ctx.loadCv('cv.html');
 							else ctx.cv = { window: iframe.contentWindow, document: iframe.contentDocument };
 							this.selectedId = c.id;
 							this.renderCatalog();
@@ -6675,7 +6676,7 @@
 				home.onclick = (e) => {
 					e.preventDefault();
 					if (global.SiteI18n) SiteI18n.goHome();
-					else location.href = 'index.html';
+					else location.href = 'cv.html';
 				};
 			}
 			const studio = document.getElementById('studio-link');
@@ -6739,7 +6740,7 @@
 			mountLabGuide();
 			this.mountLanguageMenu();
 			const sut = document.getElementById('sut');
-			if (sut && !sut.getAttribute('src')) sut.src = 'index.html';
+			if (sut && !sut.getAttribute('src')) sut.src = 'cv.html';
 			if (/autorun=1/.test(location.search)) this.runIds(CASES.map((c) => c.id));
 		},
 	};

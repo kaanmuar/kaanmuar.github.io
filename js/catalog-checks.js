@@ -169,6 +169,7 @@
 		'SMK-01': async function () {
 			var paths = [
 				'index.html',
+				'cv.html',
 				'simulador.html',
 				'admin.html',
 				'qa-lab.html',
@@ -762,7 +763,7 @@
 					assert(/id="admin-login-btn/.test(tag), label + ' admin href is not the login control');
 				});
 			}
-			loginOnly(await textOf('index.html'), 2, 'CV');
+			loginOnly(await textOf('cv.html'), 2, 'CV');
 			loginOnly(await textOf('simulador.html'), 1, 'studio');
 			loginOnly(await textOf('qa-lab.html'), 1, 'lab');
 			return 'login control only';

@@ -39,8 +39,14 @@ async function waitForCVApp(page) {
 
 async function openCV(page, options = {}) {
 	await prepareCV(page, options);
-	await page.goto('/index.html');
+	// Interactive CV lives at /cv.html; / is the temporary CAM links hub (#5298).
+	await page.goto('/cv.html');
 	await waitForCVApp(page);
+}
+
+async function openHub(page) {
+	await page.goto('/index.html');
+	await page.locator('#main').waitFor({ state: 'visible' });
 }
 
 async function openAdmin(page) {
@@ -83,6 +89,7 @@ module.exports = {
 	waitForCVApp,
 	skipSiteTours,
 	openCV,
+	openHub,
 	openAdmin,
 	forceGlancePair,
 	runAxe,
