@@ -435,6 +435,7 @@
 		} catch (error) {
 			/* this page still knows they were accepted */
 		}
+		paintUnpaidGates();
 		const then = afterTerms;
 		afterTerms = null;
 		closeGate();
