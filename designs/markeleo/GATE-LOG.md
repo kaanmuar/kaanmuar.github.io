@@ -94,14 +94,17 @@
 
 **Chair ruling:** Unanimous — **EXECUTE Wave 3**.
 
-### Execute progress
+### Execute progress (Operator EXEC_ORDER)
 
 | Step | Status |
 |------|--------|
-| Commit + PR | **DONE** — [`05b3a8a315`](https://github.com/kaanmuar/kaanmuar.github.io/commit/05b3a8a315) · PR [#5325](https://github.com/kaanmuar/kaanmuar.github.io/pull/5325) |
-| www TLS closed | DONE |
-| Live audit prep | DONE (re-smoke after merge) |
-| Inbound non-Gmail smoke | **pending human** |
-| Outbound send-as docs | DONE (`OUTBOUND-SENDAS.md`); human Send-as optional |
-| Social claims | pending (after audit; human logins) |
-| Post-merge Pages re-upload | pending merge |
+| 1–2 Commit + PR hygiene | **DONE** — PR [#5325](https://github.com/kaanmuar/kaanmuar.github.io/pull/5325); `markeleo-pages/` ignored; no secrets in diff |
+| 3 Merge when green | pending Carlos + CI |
+| 4 Post-merge Pages re-upload | pending merge (apex ≠ main alone) |
+| 5 www TLS | **DONE** (301→apex, cert valid) |
+| 6 Inbound non-Gmail smoke | **DONE blocker** — pending human (≥2 providers) |
+| 7 Outbound docs / `p=none` | **DONE** docs; Workspace/Send-as optional |
+| 8 Social claims | pending human (after audit) |
+| 9 Live audit | prep DONE; post-merge re-smoke + a11y/320px open |
+| 10 Optional GH mirror | after merge only |
+| 11 Wave 3 DONE re-vote → Wave 4 | after inbound + merge |
