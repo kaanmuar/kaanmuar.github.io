@@ -35,7 +35,8 @@ Wave 2 is **live** on Cloudflare. Use this list before merging `fix/5209-markele
 
 - [x] Apex 200 + TLS + HSTS; www/siblings 301 → apex
 - [x] Locale + how/pricing/legal link matrix 200
-- [ ] 320px: primary CTAs no horizontal overflow; keyboard focus on nav/CTA
+- [x] 320px: primary CTAs no horizontal overflow (nav CTA hidden ≤480px; verified on Pages preview `bcde3a3d`); keyboard focus outline present on nav/CTA
+- [ ] Promote CSS fix to **production** apex (preview-only until Carlos confirms prod deploy)
 - [ ] Inbound: ≥2 non-Gmail providers → `hello@markeleo.com` inbox (not spam-only) + headers archived
 - [ ] Social matrix: each claimed URL live → `https://markeleo.com/` + UTMs
 - [ ] a11y: no critical axe on home + pricing

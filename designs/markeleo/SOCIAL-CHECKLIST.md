@@ -48,7 +48,7 @@ Social, outreach, local/Maps, and clips—with a human approve gate so nothing s
 
 **Categories / industry (where asked):** Software, Marketing Services, or Internet Company.
 
-**Handle probe (2026-12-12, HTTP only — confirm in-app):** `markeleo` likely taken on X/YouTube; `getmarkeleo` / `trymarkeleo` returned 404 there; Bluesky `markeleo.bsky.social` 404 (likely free). Instagram HTML often 200 even when free.
+**Handle probe (2026-12-15, HTTP):** `markeleo` → 200 on X/IG/YouTube (likely taken). `getmarkeleo` → **404 on X + YouTube** (claim first). Bluesky `markeleo.bsky.social` **404** (likely free). LinkedIn `/company/markeleo` **404** (create Page). IG `getmarkeleo` returned 200 (confirm in-app).
 
 ---
 
