@@ -1,64 +1,22 @@
 Text,Image URL,Tags,Posting Time
-"mintdentalclinic.co.uk: 51. The gap: slipping Core Web Vitals.
+"kanka.com.br: 67. The gap: link names.
 
-Watch the six-month Chrome UX Report trend, and check…
+Give every link text that says where it goes. An icon alone needs an aria-label.
 
-carlosandmunoz.com/qa-review?live=u-mintdentalclinic-co-uk&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-mintdentalclinic-co-uk","https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/01-u-mintdentalclinic-co-uk.jpg","","2026-12-16 08:35"
-"mintransporte.gov.co: 50. The gap: pinch-zoom.
+https://carlosandmunoz.com/qa-review.html?live=u-kanka-com-br&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-kanka-com-br
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/01-u-kanka-com-br.jpg","","2026-12-16 08:35"
+"labgrowth.com.br: 65. The gap: form labels.
 
-Remove maximum-scale and user-scalable=no from the viewport tag. People…
+Give every input a visible label tied to it with for and id. Screen readers announce…
 
-carlosandmunoz.com/qa-review?live=u-mintransporte-gov-co&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-mintransporte-gov-co","https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/02-u-mintransporte-gov-co.jpg","","2026-12-17 13:25"
-"miosalju.com: 29. The gap: form labels.
+carlosandmunoz.com/qa-review?live=u-labgrowth-com-br&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-labgrowth-com-br","https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/02-u-labgrowth-com-br.jpg","","2026-12-17 13:25"
+"integrare.com.br: 52. The gap: pinch-zoom.
 
-Give every input a visible label tied to it with for and id. Screen readers announce it, and the…
+Remove maximum-scale and user-scalable=no from the viewport tag. People need to zoom.
 
-carlosandmunoz.com/qa-review?live=u-miosalju-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-miosalju-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/03-u-miosalju-com.jpg","","2026-12-18 11:35"
-"mioterik.com: 32. The gap: broken links.
-
-Check your own links after each release, and fix or redirect every one that answers 404.
-
-carlosandmunoz.com/qa-review?live=u-mioterik-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-mioterik-com
-#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/04-u-mioterik-com.jpg","","2026-12-19 09:50"
-"miraldrive.tn: 62. The gap: consent.
-
-Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.
-
-carlosandmunoz.com/qa-review?live=u-miraldrive-tn&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-miraldrive-tn
-#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/05-u-miraldrive-tn.jpg","","2026-12-20 16:55"
-"lenovo.com: 54. The gap: alt text.
+carlosandmunoz.com/qa-review?live=u-integrare-com-br&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-integrare-com-br","https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/03-u-integrare-com-br.jpg","","2026-12-18 11:35"
+"nerdweb.com.br: 46. The gap: alt text.
 
 Describe what each image shows in its alt attribute, and use alt="""" on purely decorative ones.
 
-carlosandmunoz.com/qa-review?live=u-lenovo-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-lenovo-com
-#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/06-u-lenovo-com.jpg","","2026-12-21 16:05"
-"lg.com: 49. The gap: search.
-
-Work through the listed checks: titles and descriptions, canonicals, links, sitemap, structured data, and share cards.
-
-carlosandmunoz.com/qa-review?live=u-lg-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-lg-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/07-u-lg-com.jpg","","2026-12-22 15:30"
-"mis.edu.gm: 61. The gap: form labels.
-
-Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap…
-
-carlosandmunoz.com/qa-review?live=u-mis-edu-gm&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-mis-edu-gm","https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/08-u-mis-edu-gm.jpg","","2026-12-23 11:15"
-"misjoyas.cl: 47. The gap: form labels.
-
-Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap…
-
-carlosandmunoz.com/qa-review?live=u-misjoyas-cl&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-misjoyas-cl","https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/09-u-misjoyas-cl.jpg","","2026-12-24 14:10"
-"mitie.com: 62. The gap: measurement.
-
-Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads. Block…
-
-carlosandmunoz.com/qa-review?live=u-mitie-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-mitie-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/10-u-mitie-com.jpg","","2026-12-25 14:25"
-"mitsloan.mit.edu: 52. The gap: consent.
-
-Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.
-
-carlosandmunoz.com/qa-review?live=u-mitsloan-mit-edu&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-mitsloan-mit-edu","https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/11-u-mitsloan-mit-edu.jpg","","2026-12-26 16:10"
-"mlgeletrica.com: 64. The gap: form labels.
-
-Give every input a visible label tied to it with for and id. Screen readers announce it…
-
-carlosandmunoz.com/qa-review?live=u-mlgeletrica-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-mlgeletrica-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/12-u-mlgeletrica-com.jpg","","2026-12-27 13:00"
+carlosandmunoz.com/qa-review?live=u-nerdweb-com-br&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-nerdweb-com-br","https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/04-u-nerdweb-com-br.jpg","","2026-12-19 09:50"
