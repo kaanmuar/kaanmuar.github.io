@@ -713,6 +713,10 @@
   "machine": true
  },
  "But CSP frame-ancestors allows *.⟦1⟧ and *.⟦2⟧, hosts any Azure customer can publish on, so any of them could embed its pages.": "Mais la CSP frame-ancestors autorise *.⟦1⟧ et *.⟦2⟧, des hôtes où tout client Azure peut publier : n’importe lequel pourrait intégrer ses pages.",
+ "But cumulative Layout Shift got worse for real desktop visitors over six months.": {
+  "text": "Mais le Layout Shift cumulatif s’est aggravé pour les vrais visiteurs sur ordinateur sur une période de six mois.",
+  "machine": true
+ },
  "But DMARC is p=none, so spoofed ⟦1⟧ mail is reported, not stopped.": "Mais DMARC est en p=none : le courrier ⟦1⟧ usurpé est signalé, pas bloqué.",
  "But elements must have their visible text as part of their accessible name.": {
   "text": "Mais les éléments doivent avoir leur texte visible dans le cadre de leur nom accessible.",
@@ -2860,6 +2864,10 @@
   "text": "La lacune : la sécurité.",
   "machine": true
  },
+ "The gap: slipping Core Web Vitals.": {
+  "text": "L’écart : échapper aux Core Web Vitals.",
+  "machine": true
+ },
  "The gap: speed.": {
   "text": "L'écart : la vitesse.",
   "machine": true
@@ -3143,6 +3151,14 @@
  "Walk through a public-page review: ⟦1⟧": "Parcourez une analyse de page publique : ⟦1⟧",
  "Walkthrough: ⟦1⟧": "Parcours : ⟦1⟧",
  "Watch the reports, then enforce.": "Surveillez les rapports, puis appliquez.",
+ "Watch the six-month Chrome UX Report trend, and check each release against the week the line starts to rise.": {
+  "text": "Regardez la tendance du rapport Chrome UX sur six mois et vérifiez chaque version par rapport à la semaine où la ligne commence à augmenter.",
+  "machine": true
+ },
+ "Watch the six-month Chrome UX Report trend, and check…": {
+  "text": "Regardez la tendance du rapport Chrome UX sur six mois et vérifiez…",
+  "machine": true
+ },
  "WCAG AA asks for a contrast ratio of at least ⟦1⟧ to ⟦2⟧ for body text and ⟦3⟧ to ⟦4⟧ for large text.": "Les WCAG AA demandent un ratio de contraste d’au moins ⟦1⟧:⟦2⟧ pour le texte courant et ⟦3⟧:⟦4⟧ pour le grand texte.",
  "We analyzed ⟦1⟧.": "Nous avons analysé ⟦1⟧.",
  "We Built Our Own Frontend Take-Home Assignment — and Graded It with Playwright": "Nous avons créé notre propre exercice frontend à faire chez soi — et l’avons noté avec Playwright",

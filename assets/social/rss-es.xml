@@ -309,66 +309,6 @@ Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/01-u-etherstep-com.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
-      <title>colinatech.com.br: 49. La brecha: el consentimiento.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-15/02-u-colinatech-com-br-es.html</link>
-      <guid isPermaLink="false">auto-2026-12-15/02-u-colinatech-com-br-es</guid>
-      <pubDate>Tue, 15 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Revisión de sitio</category>
-      <category>Requested</category>
-      <description>Todos los enlaces internos abiertos respondieron, y los rastreadores de búsqueda y de respuestas con IA pueden leer la página de inicio. Pero las etiquetas de seguimiento se cargan sin una herramienta de consentimiento en la página.
-
-Lleva esto adelante: Cargue el seguimiento solo después de una elección de consentimiento, o use el Modo de consentimiento v2 para que las etiquetas lo esperen.
-
-Un análisis automatizado de páginas públicas el 14 de diciembre de 2026, solicitado a través de QA-lab URL Review. Una primera mirada, no un juicio.
-Informe completo: https://carlosandmunoz.com/qa-review.html?live=u-colinatech-com-br
-
-Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
-
-#Analytics #SoftwareTesting #SRE #QA #Privacy #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/02-u-colinatech-com-br.jpg" length="234890" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/02-u-colinatech-com-br.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>gv8.com.br: 62. El punto débil: texto alt.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-15/03-u-gv8-com-br-es.html</link>
-      <guid isPermaLink="false">auto-2026-12-15/03-u-gv8-com-br-es</guid>
-      <pubDate>Tue, 15 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Revisión de sitio</category>
-      <category>Requested</category>
-      <description>Todos los enlaces internos abiertos respondieron, y los rastreadores de búsqueda y de respuestas con IA pueden leer la página de inicio. Pero 90 imágenes no tienen atributo alt.
-
-Qué cambiar: Describe lo que muestra cada imagen en su atributo alt y usa alt=&quot;&quot; en las puramente decorativas.
-
-Un análisis automatizado de páginas públicas el 14 de diciembre de 2026, solicitado a través de QA-lab URL Review. Una primera mirada, no un juicio.
-Informe completo: https://carlosandmunoz.com/qa-review.html?live=u-gv8-com-br
-
-Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #JavaScript #WebDev #QA #A11y #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/03-u-gv8-com-br.jpg" length="228336" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/03-u-gv8-com-br.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>seolocale.com: 65. La brecha: el consentimiento.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-15/04-u-seolocale-com-es.html</link>
-      <guid isPermaLink="false">auto-2026-12-15/04-u-seolocale-com-es</guid>
-      <pubDate>Tue, 15 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Revisión de sitio</category>
-      <category>Requested</category>
-      <description>Todos los enlaces internos abiertos respondieron, y los rastreadores de búsqueda y de respuestas con IA pueden leer la página de inicio. Pero las etiquetas de seguimiento se cargan sin una herramienta de consentimiento en la página.
-
-Lección: Cargue el seguimiento solo después de una elección de consentimiento, o use el Modo de consentimiento v2 para que las etiquetas lo esperen.
-
-Un análisis automatizado de páginas públicas el 14 de diciembre de 2026, solicitado a través de QA-lab URL Review. Una instantánea de partida, no un veredicto.
-Informe: https://carlosandmunoz.com/qa-review.html?live=u-seolocale-com
-
-Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
-
-#Analytics #SoftwareTesting #SRE #QA #Privacy #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/04-u-seolocale-com.jpg" length="233751" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/04-u-seolocale-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
       <title>Página de nuevo producto, un pase de prelanzamiento.</title>
       <link>https://carlosandmunoz.com/social/problem-seeds-2026-12b/05-seed-15-full-stack-es.html</link>
       <guid isPermaLink="false">problem-seeds-2026-12b/05-seed-15-full-stack-es</guid>
@@ -997,6 +937,66 @@ Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
 #SEO #SRE #QA #BrokenLinks #TechCommunity #QAlab</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/06-u-journaldesaintbarth-com.jpg" length="236921" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/06-u-journaldesaintbarth-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>kineprospa.cl: 54. El punto débil: enmarcado.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-11/03-u-kineprospa-cl-es.html</link>
+      <guid isPermaLink="false">auto-2026-12-11/03-u-kineprospa-cl-es</guid>
+      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Revisión de sitio</category>
+      <category>Requested</category>
+      <description>Todos los enlaces internos abiertos respondieron, y los rastreadores de búsqueda y de respuestas con IA pueden leer la página de inicio. Pero otros sitios pueden enmarcar la página.
+
+Aplica esto: Envía frame-ancestors 'self' en la CSP, o X-Frame-Options: SAMEORIGIN, así que otros sitios no pueden enmarcar tus páginas.
+
+Un análisis automatizado de páginas públicas el 11 de diciembre de 2026, solicitado a través de QA-lab URL Review. Un punto de partida, no un veredicto.
+Abre el informe completo: https://carlosandmunoz.com/qa-review.html?live=u-kineprospa-cl
+
+Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #DevOps #CyberSecurity #QA #Clickjacking #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/03-u-kineprospa-cl.jpg" length="232337" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/03-u-kineprospa-cl.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>kiwiblog.co.nz: 37. El punto débil: etiquetas de formulario.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-11/12-u-kiwiblog-co-nz-es.html</link>
+      <guid isPermaLink="false">auto-2026-12-11/12-u-kiwiblog-co-nz-es</guid>
+      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Revisión de sitio</category>
+      <category>Requested</category>
+      <description>Cada página tiene un título y la página de inicio se lee bien sin JavaScript. Pero 7 controles de formulario no tienen etiqueta.
+
+Aplica esto: Dale a cada campo una etiqueta visible vinculada con for e id. Los lectores de pantalla la anuncian y el área táctil crece.
+
+Un análisis automatizado de páginas públicas el 11 de diciembre de 2026, solicitado a través de QA-lab URL Review. Una primera mirada, no un juicio.
+Abre el informe completo: https://carlosandmunoz.com/qa-review.html?live=u-kiwiblog-co-nz
+
+Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #SoftwareTesting #QA #Forms #A11y #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/12-u-kiwiblog-co-nz.jpg" length="230166" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/12-u-kiwiblog-co-nz.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>langhamhotels.com: 36. El punto débil: JSON-LD.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-12/01-u-langhamhotels-com-es.html</link>
+      <guid isPermaLink="false">auto-2026-12-12/01-u-langhamhotels-com-es</guid>
+      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Revisión de sitio</category>
+      <category>Requested</category>
+      <description>Todos los enlaces internos abiertos respondieron, y los rastreadores de búsqueda y de respuestas con IA pueden leer la página de inicio. Pero 10 bloques JSON-LD no se pueden procesar.
+
+Conclusión: Valida cada bloque JSON-LD tras cada lanzamiento. Una coma suelta lo oculta todo.
+
+Un análisis automatizado de páginas públicas el 12 de diciembre de 2026, solicitado a través de QA-lab URL Review. Un análisis inicial, no una decisión final.
+Informe completo: https://carlosandmunoz.com/qa-review.html?live=u-langhamhotels-com
+
+Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
+
+#StructuredData #DevOps #Automation #QA #SEO #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-12/feed/01-u-langhamhotels-com.jpg" length="231904" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-12/feed/01-u-langhamhotels-com.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

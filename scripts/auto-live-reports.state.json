@@ -877,9 +877,5 @@
   "a11y-labels",
   "a11y-labels"
  ],
- "socialPending": {
-  "batch": "auto-2026-12-15",
-  "count": 12,
-  "at": "2026-12-15T08:57:00.773Z"
- }
+ "socialPending": null
 }

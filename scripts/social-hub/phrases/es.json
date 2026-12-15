@@ -1059,6 +1059,10 @@
   "machine": true
  },
  "But CSP frame-ancestors allows *.⟦1⟧ and *.⟦2⟧, hosts any Azure customer can publish on, so any of them could embed its pages.": "Pero el frame-ancestors de la CSP permite *.⟦1⟧ y *.⟦2⟧, hosts donde cualquier cliente de Azure puede publicar, así que cualquiera de ellos podría incrustar sus páginas.",
+ "But cumulative Layout Shift got worse for real desktop visitors over six months.": {
+  "text": "Pero el cambio de diseño acumulativo empeoró para los visitantes reales de escritorio durante seis meses.",
+  "machine": true
+ },
  "But DMARC is p=none, so spoofed ⟦1⟧ mail is reported, not stopped.": "Pero DMARC está en p=none, así que el correo suplantado de ⟦1⟧ se reporta, no se frena.",
  "But elements must have their visible text as part of their accessible name.": {
   "text": "Pero los elementos deben tener su texto visible como parte de su nombre accesible.",
@@ -4480,6 +4484,10 @@
   "text": "La brecha: la seguridad.",
   "machine": true
  },
+ "The gap: slipping Core Web Vitals.": {
+  "text": "La brecha: el deslizamiento de Core Web Vitals.",
+  "machine": true
+ },
  "The gap: speed.": {
   "text": "La brecha: la velocidad.",
   "machine": true
@@ -5477,6 +5485,14 @@
   "machine": true
  },
  "Watch the reports, then enforce.": "Vigila los informes y luego aplica la política.",
+ "Watch the six-month Chrome UX Report trend, and check each release against the week the line starts to rise.": {
+  "text": "Observe la tendencia de seis meses del Informe UX de Chrome y compare cada lanzamiento con la semana en que la línea comienza a aumentar.",
+  "machine": true
+ },
+ "Watch the six-month Chrome UX Report trend, and check…": {
+  "text": "Mire la tendencia del Informe UX de Chrome de seis meses y verifique...",
+  "machine": true
+ },
  "WCAG AA asks for a contrast ratio of at least ⟦1⟧ to ⟦2⟧ for body text and ⟦3⟧ to ⟦4⟧ for large text.": "WCAG AA pide un contraste de al menos ⟦1⟧ a ⟦2⟧ para el texto normal y ⟦3⟧ a ⟦4⟧ para el texto grande.",
  "We analyzed ⟦1⟧.": "Analizamos ⟦1⟧.",
  "We ask where they started, how they think about testing, and what they've learned along the way.": {

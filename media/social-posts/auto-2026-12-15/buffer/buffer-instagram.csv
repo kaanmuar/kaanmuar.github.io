@@ -1,145 +1,145 @@
 Text,Image URL,Tags,Posting Time
-"dunadesign.com.br: 62. The gap: duplicate tags.
+"mintdentalclinic.co.uk: 51. The gap: slipping Core Web Vitals.
 
-Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But analytics may count some visits twice.
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But cumulative Layout Shift got worse for real desktop visitors over six months.
 
-Lesson: Load each measurement tag once, from one place, so every visit counts once.
+Apply this: Watch the six-month Chrome UX Report trend, and check each release against the week the line starts to rise.
 
-One automated analysis of public pages on 14 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
-Report: https://carlosandmunoz.com/qa-review.html?live=u-dunadesign-com-br
+One automated analysis of public pages on 15 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
+Read the complete report: https://carlosandmunoz.com/qa-review.html?live=u-mintdentalclinic-co-uk
 
 Review your own site: https://carlosandmunoz.com/qa-review.html
 
-#Analytics #SRE #QA #GA4 #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/01-u-dunadesign-com-br.jpg","","2026-12-16 15:45"
-"colinatech.com.br: 49. The gap: consent.
+#WebPerformance #QA #CoreWebVitals #CrUX #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/01-u-mintdentalclinic-co-uk.jpg","","2026-12-16 15:45"
+"mintransporte.gov.co: 50. The gap: pinch-zoom.
+
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But the viewport stops people from zooming.
+
+What to change: Remove maximum-scale and user-scalable=no from the viewport tag. People need to zoom.
+
+One automated analysis of public pages on 15 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
+Full report: https://carlosandmunoz.com/qa-review.html?live=u-mintransporte-gov-co
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #Programming #QA #Zoom #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/02-u-mintransporte-gov-co.jpg","","2026-12-17 12:45"
+"miosalju.com: 29. The gap: form labels.
+
+Every page has a title, and AI answer and search crawlers may read the start page. But 36 form controls have no label.
+
+What to change: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.
+
+One automated analysis of public pages on 15 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.
+Full report: https://carlosandmunoz.com/qa-review.html?live=u-miosalju-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #DevOps #QA #Forms #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/03-u-miosalju-com.jpg","","2026-12-18 14:35"
+"mioterik.com: 32. The gap: broken links.
+
+Every page has a title, and AI answer and search crawlers may read the start page. But 3 internal links lead to an error.
+
+What to change: Check your own links after each release, and fix or redirect every one that answers 404.
+
+One automated analysis of public pages on 15 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.
+Read the complete report: https://carlosandmunoz.com/qa-review.html?live=u-mioterik-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#SEO #DevOps #QA #BrokenLinks #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/04-u-mioterik-com.jpg","","2026-12-19 12:05"
+"miraldrive.tn: 62. The gap: consent.
 
 Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking tags load with no consent tool in the page.
 
-Carry this forward: Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.
+Apply this: Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.
 
-One automated analysis of public pages on 14 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
-Full report: https://carlosandmunoz.com/qa-review.html?live=u-colinatech-com-br
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Analytics #SoftwareTesting #QA #Privacy #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/02-u-colinatech-com-br.jpg","","2026-12-17 12:45"
-"gv8.com.br: 62. The gap: alt text.
-
-Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 90 images have no alt attribute.
-
-What to change: Describe what each image shows in its alt attribute, and use alt="""" on purely decorative ones.
-
-One automated analysis of public pages on 14 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
-Full report: https://carlosandmunoz.com/qa-review.html?live=u-gv8-com-br
+One automated analysis of public pages on 15 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
+Read the complete report: https://carlosandmunoz.com/qa-review.html?live=u-miraldrive-tn
 
 Review your own site: https://carlosandmunoz.com/qa-review.html
 
-#Accessibility #JavaScript #QA #A11y #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/03-u-gv8-com-br.jpg","","2026-12-18 14:35"
-"seolocale.com: 65. The gap: consent.
+#Analytics #Outage #QA #Privacy #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/05-u-miraldrive-tn.jpg","","2026-12-20 15:10"
+"lenovo.com: 54. The gap: alt text.
+
+Every external link that was checked answered, and AI answer and search crawlers may read the start page. But 3 images have no alt attribute.
+
+Carry this forward: Describe what each image shows in its alt attribute, and use alt="""" on purely decorative ones.
+
+One automated analysis of public pages on 15 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
+Read the complete report: https://carlosandmunoz.com/qa-review.html?live=u-lenovo-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #Outage #QA #A11y #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/06-u-lenovo-com.jpg","","2026-12-21 12:10"
+"lg.com: 49. The gap: search.
+
+Every page has a title, and AI answer and search crawlers may read the start page. But 2 search extract checks are open.
+
+Carry this forward: Work through the listed checks: titles and descriptions, canonicals, links, sitemap, structured data, and share cards.
+
+One automated analysis of public pages on 15 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
+The full report: https://carlosandmunoz.com/qa-review.html?live=u-lg-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#SEO #WebDev #QA #Developer #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/07-u-lg-com.jpg","","2026-12-22 13:55"
+"mis.edu.gm: 61. The gap: form labels.
+
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 100 form controls have no label.
+
+Takeaway: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.
+
+One automated analysis of public pages on 15 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
+The full report: https://carlosandmunoz.com/qa-review.html?live=u-mis-edu-gm
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #DevOps #QA #Forms #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/08-u-mis-edu-gm.jpg","","2026-12-23 11:55"
+"misjoyas.cl: 47. The gap: form labels.
+
+Every page has a title, and AI answer and search crawlers may read the start page. But 19 form controls have no label.
+
+Takeaway: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.
+
+One automated analysis of public pages on 15 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
+Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-misjoyas-cl
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #Outage #QA #Forms #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/09-u-misjoyas-cl.jpg","","2026-12-24 11:20"
+"mitie.com: 62. The gap: measurement.
+
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking starts before the visitor chooses.
+
+The lesson for every team: Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads. Block third-party embeds until the visitor agrees.
+
+One automated analysis of public pages on 15 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
+Report: https://carlosandmunoz.com/qa-review.html?live=u-mitie-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Analytics #Programming #QA #WebDev #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/10-u-mitie-com.jpg","","2026-12-25 11:45"
+"mitsloan.mit.edu: 52. The gap: consent.
 
 Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking tags load with no consent tool in the page.
 
 Lesson: Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.
 
-One automated analysis of public pages on 14 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
-Report: https://carlosandmunoz.com/qa-review.html?live=u-seolocale-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Analytics #Privacy #QA #GA4 #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/04-u-seolocale-com.jpg","","2026-12-19 12:05"
-"momentumdigital.com: 61. The gap: noindex.
-
-Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But the start page tells search engines not to index it.
-
-Apply this: Review every noindex on purpose, and remove it from pages you want found.
-
-One automated analysis of public pages on 14 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
-Report: https://carlosandmunoz.com/qa-review.html?live=u-momentumdigital-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#SEO #Programming #QA #SERP #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/05-u-momentumdigital-com.jpg","","2026-12-20 15:10"
-"bccinteractive.com: 61. The gap: consent.
-
-Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking tags load with no consent tool in the page.
-
-What to change: Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.
-
-One automated analysis of public pages on 14 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
-Full report: https://carlosandmunoz.com/qa-review.html?live=u-bccinteractive-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Analytics #DevOps #QA #Privacy #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/06-u-bccinteractive-com.jpg","","2026-12-21 12:10"
-"ddacorp.com: 72. The gap: consent.
-
-Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking tags load with no consent tool in the page.
-
-Carry this forward: Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.
-
-One automated analysis of public pages on 14 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.
-Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-ddacorp-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Analytics #Privacy #QA #GA4 #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/07-u-ddacorp-com.jpg","","2026-12-22 13:55"
-"opace.digital: 44. The gap: form labels.
-
-Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 20 form controls have no label.
-
-Lesson: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.
-
-One automated analysis of public pages on 14 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
-Report: https://carlosandmunoz.com/qa-review.html?live=u-opace-digital
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #SRE #QA #Forms #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/08-u-opace-digital.jpg","","2026-12-23 11:55"
-"puremarketing.uk: 64. The gap: oversized images.
-
-Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 10 images are more than twice the size shown.
-
-Lesson: Resize images to at most twice the width they are shown at, and give phones smaller files with srcset.
-
-One automated analysis of public pages on 14 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
-Report: https://carlosandmunoz.com/qa-review.html?live=u-puremarketing-uk
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#WebPerformance #SoftwareTesting #QA #Images #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/09-u-puremarketing-uk.jpg","","2026-12-24 11:20"
-"eastsideco.com: 63. The gap: alt text.
-
-Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 105 images have no alt attribute.
-
-The lesson for every team: Describe what each image shows in its alt attribute, and use alt="""" on purely decorative ones.
-
-One automated analysis of public pages on 14 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.
-Read the complete report: https://carlosandmunoz.com/qa-review.html?live=u-eastsideco-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #WebDev #QA #A11y #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/10-u-eastsideco-com.jpg","","2026-12-25 11:45"
-"milenio.com: 45. The gap: alt text.
-
-Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 40 images have no alt attribute.
-
-Lesson: Describe what each image shows in its alt attribute, and use alt="""" on purely decorative ones.
-
 One automated analysis of public pages on 15 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
-The full report: https://carlosandmunoz.com/qa-review.html?live=u-milenio-com
+Read the complete report: https://carlosandmunoz.com/qa-review.html?live=u-mitsloan-mit-edu
 
 Review your own site: https://carlosandmunoz.com/qa-review.html
 
-#Accessibility #JavaScript #QA #A11y #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/11-u-milenio-com.jpg","","2026-12-26 17:30"
-"mim.gov.it: 36. The gap: accessibility.
+#Analytics #Outage #QA #Privacy #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/11-u-mitsloan-mit-edu.jpg","","2026-12-26 17:30"
+"mlgeletrica.com: 64. The gap: form labels.
 
-Every page has a title, and AI answer and search crawlers may read the start page. But elements must only use supported ARIA attributes.
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 2 form controls have no label.
 
-Apply this: Run an automated accessibility check on every release, then test the main paths with a keyboard and a screen reader.
+Carry this forward: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.
 
-One automated analysis of public pages on 15 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
-Full report: https://carlosandmunoz.com/qa-review.html?live=u-mim-gov-it
+One automated analysis of public pages on 15 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
+The full report: https://carlosandmunoz.com/qa-review.html?live=u-mlgeletrica-com
 
 Review your own site: https://carlosandmunoz.com/qa-review.html
 
-#Accessibility #Programming #QA #WebDev #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/12-u-mim-gov-it.jpg","","2026-12-27 15:55"
+#Accessibility #DevOps #QA #Forms #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/12-u-mlgeletrica-com.jpg","","2026-12-27 15:55"

@@ -733,6 +733,10 @@
   "machine": true
  },
  "But CSP frame-ancestors allows *.⟦1⟧ and *.⟦2⟧, hosts any Azure customer can publish on, so any of them could embed its pages.": "Doch CSP frame-ancestors erlaubt *.⟦1⟧ und *.⟦2⟧, Hosts, auf denen jeder Azure-Kunde veröffentlichen kann, also könnte jeder davon die Seiten einbetten.",
+ "But cumulative Layout Shift got worse for real desktop visitors over six months.": {
+  "text": "Aber der kumulative Layout-Shift verschlimmerte sich für echte Desktop-Besucher über einen Zeitraum von sechs Monaten.",
+  "machine": true
+ },
  "But DMARC is p=none, so spoofed ⟦1⟧ mail is reported, not stopped.": "Doch DMARC steht auf p=none, also werden gefälschte ⟦1⟧-Mails gemeldet, nicht gestoppt.",
  "But elements must have their visible text as part of their accessible name.": {
   "text": "Aber Elemente müssen ihren sichtbaren Text als Teil ihres zugänglichen Namens haben.",
@@ -2968,6 +2972,10 @@
   "text": "Die Lücke: Sicherheit.",
   "machine": true
  },
+ "The gap: slipping Core Web Vitals.": {
+  "text": "Die Lücke: Verrutschen der Core Web Vitals.",
+  "machine": true
+ },
  "The gap: speed.": {
   "text": "Die Lücke: Geschwindigkeit.",
   "machine": true
@@ -3271,6 +3279,14 @@
  "Walk through a public-page review: ⟦1⟧": "Gehen Sie eine Prüfung einer öffentlichen Seite durch: ⟦1⟧",
  "Walkthrough: ⟦1⟧": "Durchgang: ⟦1⟧",
  "Watch the reports, then enforce.": "Beobachten Sie die Reports, dann setzen Sie durch.",
+ "Watch the six-month Chrome UX Report trend, and check each release against the week the line starts to rise.": {
+  "text": "Sehen Sie sich den sechsmonatigen Chrome UX Report-Trend an und vergleichen Sie jede Veröffentlichung mit der Woche, in der die Grenze zu steigen beginnt.",
+  "machine": true
+ },
+ "Watch the six-month Chrome UX Report trend, and check…": {
+  "text": "Sehen Sie sich den sechsmonatigen Chrome UX Report-Trend an und prüfen Sie…",
+  "machine": true
+ },
  "WCAG AA asks for a contrast ratio of at least ⟦1⟧ to ⟦2⟧ for body text and ⟦3⟧ to ⟦4⟧ for large text.": "WCAG AA verlangt ein Kontrastverhältnis von mindestens ⟦1⟧ zu ⟦2⟧ für Fließtext und ⟦3⟧ zu ⟦4⟧ für großen Text.",
  "We analyzed ⟦1⟧.": "Wir haben ⟦1⟧ analysiert.",
  "We Built Our Own Frontend Take-Home Assignment — and Graded It with Playwright": "Wir haben unsere eigene Frontend-Take-Home-Aufgabe gebaut — und sie mit Playwright bewertet",

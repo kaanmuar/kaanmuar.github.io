@@ -309,66 +309,6 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/01-u-etherstep-com.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
-      <title>colinatech.com.br: 49. The gap: consent.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-15/02-u-colinatech-com-br.html</link>
-      <guid isPermaLink="false">auto-2026-12-15/02-u-colinatech-com-br</guid>
-      <pubDate>Tue, 15 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking tags load with no consent tool in the page.
-
-Carry this forward: Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.
-
-One automated analysis of public pages on 14 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
-Full report: https://carlosandmunoz.com/qa-review.html?live=u-colinatech-com-br
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Analytics #SoftwareTesting #SRE #QA #Privacy #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/02-u-colinatech-com-br.jpg" length="234890" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/02-u-colinatech-com-br.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>gv8.com.br: 62. The gap: alt text.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-15/03-u-gv8-com-br.html</link>
-      <guid isPermaLink="false">auto-2026-12-15/03-u-gv8-com-br</guid>
-      <pubDate>Tue, 15 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 90 images have no alt attribute.
-
-What to change: Describe what each image shows in its alt attribute, and use alt=&quot;&quot; on purely decorative ones.
-
-One automated analysis of public pages on 14 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
-Full report: https://carlosandmunoz.com/qa-review.html?live=u-gv8-com-br
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #JavaScript #WebDev #QA #A11y #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/03-u-gv8-com-br.jpg" length="228336" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/03-u-gv8-com-br.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>seolocale.com: 65. The gap: consent.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-15/04-u-seolocale-com.html</link>
-      <guid isPermaLink="false">auto-2026-12-15/04-u-seolocale-com</guid>
-      <pubDate>Tue, 15 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking tags load with no consent tool in the page.
-
-Lesson: Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.
-
-One automated analysis of public pages on 14 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
-Report: https://carlosandmunoz.com/qa-review.html?live=u-seolocale-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Analytics #SoftwareTesting #SRE #QA #Privacy #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/04-u-seolocale-com.jpg" length="233751" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/04-u-seolocale-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
       <title>Your site looks fine to you. Visitors disagree.</title>
       <link>https://carlosandmunoz.com/social/blow-push-free-first-2026-12/07-free-07-local.html</link>
       <guid isPermaLink="false">blow-push-free-first-2026-12/07-free-07-local</guid>
@@ -941,6 +881,48 @@ Via GitHub Advisories, by GitHub Advisory, 2026-12-12. Credit: GitHub Advisory D
 
 https://github.com/advisories/GHSA-jfx5-jp5x-pm67</description>
       <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
+      <title>Microsoft Security Advisory CVE-2026-135352 - Microsoft QUIC Remote Code Execution Vulnerability</title>
+      <link>https://carlosandmunoz.com/social/pick/microsoft-security-advisory-cve-2026-135352-microsoft-quic-r.html</link>
+      <guid isPermaLink="false">pick/microsoft-security-advisory-cve-2026-135352-microsoft-quic-r</guid>
+      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>## Executive summary Microsoft is releasing this security advisory to provide information about a vulnerability in .NET. This advisory provides guidance on updating affected applications and components. A vulnerability in MsQuic receive-path reference handling during path updates affects .NET QUIC support on Windows. ## Announcement Announcement for this issue can be found at…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-11. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-xgmw-vgg5-rr4v</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
+      <title>Microsoft Security Advisory CVE-2026-139922 - Microsoft QUIC Remote Code Execution Vulnerability</title>
+      <link>https://carlosandmunoz.com/social/pick/microsoft-security-advisory-cve-2026-139922-microsoft-quic-r.html</link>
+      <guid isPermaLink="false">pick/microsoft-security-advisory-cve-2026-139922-microsoft-quic-r</guid>
+      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>## Executive summary Microsoft is releasing this security advisory to provide information about a vulnerability in .NET. This advisory provides guidance on updating affected applications and components. A vulnerability in MsQuic receive-path reference handling during path updates affects .NET QUIC support on Windows. ## Announcement Announcement for this issue can be found at…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-12. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-g8h8-gjm6-rcx9</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
+      <title>pierridotite/web-agent-testers: AI testers use your website like real people, on desktop and phone. Every path becomes a Playwright test.</title>
+      <link>https://carlosandmunoz.com/social/pick/pierridotite-web-agent-testers-ai-testers-use-your-website-l.html</link>
+      <guid isPermaLink="false">pick/pierridotite-web-agent-testers-ai-testers-use-your-website-l</guid>
+      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Testing</category>
+      <description>AI testers use your website like real people, on desktop and phone. Every path becomes a Playwright test.
+
+Via GitHub, by pierridotite, 2026-12-09.
+
+https://github.com/pierridotite/web-agent-testers</description>
+      <media:content url="https://opengraph.githubassets.com/1/pierridotite/web-agent-testers" medium="image"/>
     </item>
   </channel>
 </rss>

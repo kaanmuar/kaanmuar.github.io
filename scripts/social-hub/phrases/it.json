@@ -512,6 +512,10 @@
  },
  "Block training crawlers if you choose, but allow search agents like OAI-SearchBot so AI answers can cite you.": "Blocca i crawler di training se vuoi, ma consenti gli agenti di ricerca come OAI-SearchBot, così le risposte AI possono citarti.",
  "Block training crawlers if you choose, but allow user-triggered agents.": "Blocca i crawler di training se vuoi, ma consenti gli agenti avviati dagli utenti.",
+ "Block…": {
+  "text": "Bloccare…",
+  "machine": true
+ },
  "Blocking a search crawler removes you from every product built on its index.": "Bloccare un crawler di ricerca ti toglie da ogni prodotto costruito sul suo indice.",
  "Blocking AI training and blocking AI answers are separate choices.": "Bloccare il training AI e bloccare le risposte AI sono scelte separate.",
  "Blocking them by accident and allowing them on purpose are both one line.": "Bloccarli per sbaglio e ammetterli apposta costa una riga in entrambi i casi.",
@@ -689,6 +693,10 @@
   "machine": true
  },
  "But CSP frame-ancestors allows *.⟦1⟧ and *.⟦2⟧, hosts any Azure customer can publish on, so any of them could embed its pages.": "Ma la CSP frame-ancestors consente *.⟦1⟧ e *.⟦2⟧, host su cui qualsiasi cliente Azure può pubblicare, quindi chiunque di loro potrebbe incorporarne le pagine.",
+ "But cumulative Layout Shift got worse for real desktop visitors over six months.": {
+  "text": "Ma il cambiamento cumulativo del layout è peggiorato per i visitatori desktop reali nell'arco di sei mesi.",
+  "machine": true
+ },
  "But DMARC is p=none, so spoofed ⟦1⟧ mail is reported, not stopped.": "Ma DMARC è p=none, quindi la posta ⟦1⟧ contraffatta viene segnalata, non fermata.",
  "But elements must meet minimum color contrast ratio thresholds.": "Ma gli elementi devono rispettare le soglie minime di contrasto dei colori.",
  "But elements must only use supported ARIA attributes.": {
@@ -2776,6 +2784,10 @@
   "text": "Il divario: la sicurezza.",
   "machine": true
  },
+ "The gap: slipping Core Web Vitals.": {
+  "text": "Il divario: il calo dei Core Web Vitals.",
+  "machine": true
+ },
  "The gap: speed.": {
   "text": "Il divario: la velocità.",
   "machine": true
@@ -3059,6 +3071,14 @@
  "Walk through a public-page review: ⟦1⟧": "Segui una revisione di pagina pubblica: ⟦1⟧",
  "Walkthrough: ⟦1⟧": "Percorso: ⟦1⟧",
  "Watch the reports, then enforce.": "Osserva i report, poi applica.",
+ "Watch the six-month Chrome UX Report trend, and check each release against the week the line starts to rise.": {
+  "text": "Guarda la tendenza del report UX di Chrome per sei mesi e confronta ogni versione rispetto alla settimana in cui la linea inizia a salire.",
+  "machine": true
+ },
+ "Watch the six-month Chrome UX Report trend, and check…": {
+  "text": "Guarda la tendenza del report UX di Chrome semestrale e controlla...",
+  "machine": true
+ },
  "WCAG AA asks for a contrast ratio of at least ⟦1⟧ to ⟦2⟧ for body text and ⟦3⟧ to ⟦4⟧ for large text.": "Le WCAG AA chiedono un rapporto di contrasto di almeno ⟦1⟧ a ⟦2⟧ per il testo normale e ⟦3⟧ a ⟦4⟧ per il testo grande.",
  "We analyzed ⟦1⟧.": "Abbiamo analizzato ⟦1⟧.",
  "We Built Our Own Frontend Take-Home Assignment — and Graded It with Playwright": "Abbiamo creato il nostro compito take-home per frontend — e lo abbiamo valutato con Playwright",

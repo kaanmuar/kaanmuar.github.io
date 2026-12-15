@@ -745,6 +745,10 @@
   "machine": true
  },
  "But CSP frame-ancestors allows *.⟦1⟧ and *.⟦2⟧, hosts any Azure customer can publish on, so any of them could embed its pages.": "Mas o frame-ancestors da CSP permite *.⟦1⟧ e *.⟦2⟧, hosts onde qualquer cliente Azure pode publicar, então qualquer um deles poderia incorporar suas páginas.",
+ "But cumulative Layout Shift got worse for real desktop visitors over six months.": {
+  "text": "Mas a mudança cumulativa de layout piorou para visitantes reais de desktop ao longo de seis meses.",
+  "machine": true
+ },
  "But DMARC is p=none, so spoofed ⟦1⟧ mail is reported, not stopped.": "Mas o DMARC está em p=none, então e-mails falsificados de ⟦1⟧ são reportados, não barrados.",
  "But elements must have their visible text as part of their accessible name.": {
   "text": "Mas os elementos devem ter o seu texto visível como parte do seu nome acessível.",
@@ -3188,6 +3192,10 @@
   "text": "A lacuna: segurança.",
   "machine": true
  },
+ "The gap: slipping Core Web Vitals.": {
+  "text": "A lacuna: escorregando do Core Web Vitals.",
+  "machine": true
+ },
  "The gap: speed.": {
   "text": "A lacuna: velocidade.",
   "machine": true
@@ -3507,6 +3515,14 @@
  "Walk through a public-page review: ⟦1⟧": "Percorra uma revisão de página pública: ⟦1⟧",
  "Walkthrough: ⟦1⟧": "Percurso: ⟦1⟧",
  "Watch the reports, then enforce.": "Acompanhe os relatórios e depois aplique.",
+ "Watch the six-month Chrome UX Report trend, and check each release against the week the line starts to rise.": {
+  "text": "Observe a tendência do Relatório UX do Chrome de seis meses e compare cada lançamento com a semana em que a linha começa a aumentar.",
+  "machine": true
+ },
+ "Watch the six-month Chrome UX Report trend, and check…": {
+  "text": "Assista à tendência do Chrome UX Report de seis meses e verifique…",
+  "machine": true
+ },
  "WCAG AA asks for a contrast ratio of at least ⟦1⟧ to ⟦2⟧ for body text and ⟦3⟧ to ⟦4⟧ for large text.": "O WCAG AA pede uma razão de contraste de pelo menos ⟦1⟧ para ⟦2⟧ no texto do corpo e ⟦3⟧ para ⟦4⟧ no texto grande.",
  "We analyzed ⟦1⟧.": "Analisamos ⟦1⟧.",
  "We Built Our Own Frontend Take-Home Assignment — and Graded It with Playwright": "Criamos nosso próprio desafio técnico de frontend — e o avaliamos com Playwright",
