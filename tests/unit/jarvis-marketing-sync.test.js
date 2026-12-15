@@ -267,6 +267,23 @@ test('marketing sync (#1730): the Mac snapshot counts leads per week and joins a
 	assert.equal(s.running, false);
 });
 
+test('marketing sync (#5313): agency is null when agency-jarvis.json is missing (Firestore rejects undefined)', () => {
+	const { dir, state } = folder();
+	const s = sync.snapshot(dir, state, NOW);
+	assert.equal(s.agency, null);
+	assert.ok(Object.prototype.hasOwnProperty.call(s, 'agency'));
+	assert.notEqual(s.agency, undefined);
+});
+
+test('marketing sync (#5313): agency snapshot is included when the file exists', () => {
+	const { dir, state } = folder();
+	const agencyDir = path.join(dir, 'prospects', 'agencies', 'reports');
+	fs.mkdirSync(agencyDir, { recursive: true });
+	fs.writeFileSync(path.join(agencyDir, 'agency-jarvis.json'), JSON.stringify({ ok: true, scouted: 3 }));
+	const s = sync.snapshot(dir, state, NOW);
+	assert.deepEqual(s.agency, { ok: true, scouted: 3 });
+});
+
 test('marketing sync (#1730): the Mac applies approvals, LinkedIn, do-not-contact and answers, and waits while an agent run holds the lock', () => {
 	const { dir, state } = folder();
 	const run = (action, args) => sync.runCommand({ action, args }, dir, state, NOW);
