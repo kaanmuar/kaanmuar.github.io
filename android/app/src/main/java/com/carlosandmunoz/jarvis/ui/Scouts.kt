@@ -98,6 +98,15 @@ fun ScoutsScreen(s: UiState, vm: JarvisViewModel, modifier: Modifier = Modifier)
             ExtRowList(block.objs("rows"), "Poll issue_reports and retry stalled @cursor (#5248 / #5275).")
         }
 
+        ExtSectionPanel("scouts-outreach-queue", "Outreach queue", data.obj("outreach-queue"), "Outreach queue scout idle.") { block ->
+            block.str("summary")?.let { Muted(it) }
+            KpiPairs(listOf(
+                KpiData("Waiting", fmt(block.num("waiting"))),
+                KpiData("ICP %", fmt(block.num("icpPct"))),
+            ))
+            ExtRowList(block.objs("rows"), "Waiting depth + ICP mix; GHA refill when thin or company-skewed (#5324).")
+        }
+
         ExtSectionPanel("scouts-agency", "Agency prospects + buy-click", data.obj("agency"), "Agency scout idle until outreach sync.") { block ->
             block.str("summary")?.let { Muted(it) }
             KpiPairs(listOf(

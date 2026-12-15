@@ -8167,6 +8167,8 @@ export function mountJarvis({
 			'live-reports': 'Live Reports',
 			'pages-weight': 'Pages weight',
 			'repo-clones': 'Repo clones',
+			'issue-reports': 'Issue reports',
+			'outreach-queue': 'Outreach queue',
 		};
 		const qCard = (q) => {
 			const opts = (q.options || [])
@@ -8287,6 +8289,22 @@ export function mountJarvis({
 						(byScout['repo-clones'].runs ? ' · ' + fmt(byScout['repo-clones'].runs) + ' runs' : ''),
 					scoutBody(byScout['repo-clones']),
 					{ wide: true, data: [byScout['repo-clones']] }
+				),
+			byScout['issue-reports'] &&
+				panel(
+					'learn-issue-reports',
+					(SCOUT_LABEL['issue-reports'] || 'issue-reports') +
+						(byScout['issue-reports'].runs ? ' · ' + fmt(byScout['issue-reports'].runs) + ' runs' : ''),
+					scoutBody(byScout['issue-reports']),
+					{ wide: true, data: [byScout['issue-reports']] }
+				),
+			byScout['outreach-queue'] &&
+				panel(
+					'learn-outreach-queue',
+					(SCOUT_LABEL['outreach-queue'] || 'outreach-queue') +
+						(byScout['outreach-queue'].runs ? ' · ' + fmt(byScout['outreach-queue'].runs) + ' runs' : ''),
+					scoutBody(byScout['outreach-queue']),
+					{ wide: true, data: [byScout['outreach-queue']] }
 				),
 		]
 			.filter(Boolean)
@@ -8425,7 +8443,7 @@ export function mountJarvis({
 		if (!scouts.length && !open.length)
 			return (
 				statsKpis +
-				`<div class="jv-grid">${briefPanel('learn')}${panel('learn-empty', 'Learn', '<p class="jv-empty">No scout has learned yet. After the next tool, engagement, field-sweep, trending, hound, buffer-media, promoter, agency-prospect, live-reports, pages-weight or repo-clones run, lessons and questions land here (Firestore, private).</p>', { wide: true })}${chartPanels}${guidesExtra}</div>`
+				`<div class="jv-grid">${briefPanel('learn')}${panel('learn-empty', 'Learn', '<p class="jv-empty">No scout has learned yet. After the next tool, engagement, field-sweep, trending, hound, buffer-media, promoter, agency-prospect, live-reports, pages-weight, repo-clones, issue-reports or outreach-queue run, lessons and questions land here (Firestore, private).</p>', { wide: true })}${chartPanels}${guidesExtra}</div>`
 			);
 		return (
 			statsKpis +
@@ -8436,7 +8454,7 @@ export function mountJarvis({
             ${chartPanels}
             ${scoutPanels}
             ${guidesExtra}
-        </div><p class="jv-note">Learning is for you and the scouts only — never public hub posts or tool-scout draft PR bodies. Cadence: tool 7d · engagement 2d · field-sweep & trending 3d · hound 2d · buffer-media 1d · promoter & agency-prospect 7d · live-reports 2d · pages-weight 7d · repo-clones 7d. Charts (#4240) read the same private Firestore state.</p>`
+        </div><p class="jv-note">Learning is for you and the scouts only — never public hub posts or tool-scout draft PR bodies. Cadence: tool 7d · engagement 2d · field-sweep & trending 3d · hound 2d · buffer-media 1d · promoter & agency-prospect 7d · live-reports 2d · pages-weight 7d · repo-clones 7d · issue-reports 2d · outreach-queue 2d. Charts (#4240) read the same private Firestore state.</p>`
 		);
 	}
 

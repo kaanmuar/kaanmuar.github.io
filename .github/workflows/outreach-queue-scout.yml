@@ -1,0 +1,82 @@
+# Outreach queue scout (#5324 / #5293): daily watch of sweep waiting depth + ICP mix;
+# when empty/low/company-skewed, balanced refill from qa-lab-outreach seeds.
+# Schedule mirrored in functions/ops-schedule.js.
+
+name: Outreach queue scout
+
+on:
+  schedule:
+    # 11:20 UTC daily (~06:20 Bogotá) — before the heavy daytime sweep burn
+    - cron: '20 11 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Diagnose and learn only; do not refill'
+        type: boolean
+        default: false
+      force:
+        description: 'Refill even when the queue looks ok'
+        type: boolean
+        default: false
+      n:
+        description: 'Hosts to add on refill'
+        type: string
+        default: '400'
+
+concurrency:
+  group: outreach-queue-scout
+  cancel-in-progress: false
+
+jobs:
+  scout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Check out site
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check out qa-lab-outreach
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: kaanmuar/qa-lab-outreach
+          path: qa-lab-outreach
+          ssh-key: ${{ secrets.LIVE_REPORTS_DEPLOY_KEY }}
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+      - name: Firestore credentials
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          set -euo pipefail
+          if [ -n "${FIREBASE_SERVICE_ACCOUNT:-}" ]; then
+            printf '%s' "$FIREBASE_SERVICE_ACCOUNT" >"$RUNNER_TEMP/firebase-sa.json"
+            echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/firebase-sa.json" >>"$GITHUB_ENV"
+          else
+            echo "::error::FIREBASE_SERVICE_ACCOUNT missing; outreach-queue scout needs Firestore."
+            exit 1
+          fi
+      - name: Install functions deps (firestore client)
+        run: npm --prefix functions ci --omit=dev
+      - name: Run outreach queue scout
+        id: scout
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+          FORCE: ${{ inputs.force }}
+          N: ${{ inputs.n }}
+          GCLOUD_PROJECT: carlosm-interactive-cv
+        run: |
+          set -euo pipefail
+          flags=(--dir qa-lab-outreach --n "${N:-400}")
+          if [ "${DRY_RUN:-false}" = "true" ]; then
+            flags+=(--dry --apply)
+          else
+            flags+=(--apply)
+          fi
+          if [ "${FORCE:-false}" = "true" ]; then flags+=(--force); fi
+          node scripts/outreach-queue-scout.js "${flags[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Save scout learn memory
+        if: success()
+        run: bash scripts/scout-learn-push.sh outreach-queue outreach-queue-scout-data "Outreach queue learn (#5324)"

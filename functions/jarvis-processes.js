@@ -257,6 +257,7 @@ const JOB_NAMES = {
 	liveReportsScout: 'Live Reports scout',
 	urlRunScout: 'URL-run health scout',
 	issueReportsScout: 'Issue-reports scout',
+	outreachQueueScout: 'Outreach queue scout',
 	opsCrashWatch: 'Ops crash watch',
 	pagesWeightScout: 'Pages weight scout',
 };

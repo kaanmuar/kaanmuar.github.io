@@ -15,6 +15,7 @@ const SCOUT_LABEL = {
 	'pages-weight': 'Pages weight',
 	'repo-clones': 'Repo clones',
 	'issue-reports': 'Issue reports',
+	'outreach-queue': 'Outreach queue',
 	agency: 'Agency buy-click',
 };
 const CADENCE = {
@@ -30,6 +31,7 @@ const CADENCE = {
 	'pages-weight': 7,
 	'repo-clones': 7,
 	'issue-reports': 2,
+	'outreach-queue': 2,
 	agency: 1,
 };
 const rowsOf = (block) => (block && Array.isArray(block.rows) ? block.rows : Array.isArray(block) ? block : []);
@@ -204,7 +206,7 @@ export function view(ctx) {
         <button type="button" class="jv-btn" data-go="learn">Playbook locks</button>
         <button type="button" class="jv-btn" data-act="export-csv">Export this tab (CSV)</button>
     </div>
-    <p class="jv-note">Learning is private to you and the scouts — never public hub posts or tool-scout draft PR bodies. Cadence: tool 7d · engagement 2d · field-sweep & trending 3d · hound 2d · buffer-media 1d · promoter & agency-prospect 7d · live-reports 2d · pages-weight 7d · repo-clones 7d · issue-reports 2d.</p>`;
+    <p class="jv-note">Learning is private to you and the scouts — never public hub posts or tool-scout draft PR bodies. Cadence: tool 7d · engagement 2d · field-sweep & trending 3d · hound 2d · buffer-media 1d · promoter & agency-prospect 7d · live-reports 2d · pages-weight 7d · repo-clones 7d · issue-reports 2d · outreach-queue 2d.</p>`;
 
 	if (!learn && !scoutsSnap) {
 		return (
@@ -233,6 +235,7 @@ export function view(ctx) {
         ${panel('scouts-pages-weight', learnTitle('pages-weight'), learnBody('pages-weight'), { wide: true, data: byScout['pages-weight'] ? [byScout['pages-weight']] : [] })}
         ${panel('scouts-repo-clones', learnTitle('repo-clones'), learnBody('repo-clones'), { wide: true, data: byScout['repo-clones'] ? [byScout['repo-clones']] : [] })}
         ${panel('scouts-issue-reports', learnTitle('issue-reports'), learnBody('issue-reports'), { wide: true, data: byScout['issue-reports'] ? [byScout['issue-reports']] : [] })}
+        ${panel('scouts-outreach-queue', learnTitle('outreach-queue'), learnBody('outreach-queue'), { wide: true, data: byScout['outreach-queue'] ? [byScout['outreach-queue']] : [] })}
         ${panel('scouts-agency', 'Agency prospects + buy-click', agencyBody, { wide: true, data: agencyRows })}
         ${panel('scouts-handoff', `Handoff${open.length ? ' · ' + open.length : ''}`, handoffBody, { wide: true, data: open })}
         ${panel('scouts-digest', 'Digest', digestBody, { wide: true, data: asked })}

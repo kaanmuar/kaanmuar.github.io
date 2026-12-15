@@ -1,5 +1,5 @@
 'use strict';
-// Jarvis > Scouts tab (#4242): engagement, tool, trending, field-sweep, hound, buffer-media, promoter, agency-prospect, live-reports, pages-weight.
+// Jarvis > Scouts tab (#4242): engagement, tool, trending, field-sweep, hound, buffer-media, promoter, agency-prospect, live-reports, pages-weight, outreach-queue.
 const ORIGIN = 'https://carlosandmunoz.com';
 const REPO = 'kaanmuar/kaanmuar.github.io';
 const Learn = require('./scout-learn');
@@ -122,6 +122,20 @@ const RUN_ACTIONS = [
 		key: 'scouts:issue-reports',
 		note: 'Poll issue_reports, retry stalled @cursor, Learn (#5248 / #5275).',
 	},
+	{
+		id: 'outreachQueueScout',
+		job: 'outreachQueueScout',
+		label: 'Run outreach-queue scout',
+		op: 'run-job',
+		key: 'scouts:outreach-queue',
+		note: 'Waiting depth + ICP mix; alert when empty/low/skew (#5324).',
+	},
+	workflow(
+		'outreach-queue',
+		'outreach-queue-scout.yml',
+		'Outreach queue refill workflow',
+		'GHA balanced refill from qa-lab-outreach when waiting is thin or company-skewed (#5324).'
+	),
 ];
 
 const healthStatus = (at, ok) => {
@@ -146,8 +160,8 @@ const BOOTSTRAP = {
 	'pages-weight': { type: 'cloud', job: 'pagesWeightScout' },
 	'repo-clones': { type: 'github', job: 'repo-clone-scout.yml' },
 	'issue-reports': { type: 'cloud', job: 'issueReportsScout' },
+	'outreach-queue': { type: 'cloud', job: 'outreachQueueScout' },
 };
-
 
 /** Cadences in ms for Learn SLA (#5286). */
 const LEARN_CADENCE_MS = {
@@ -164,6 +178,7 @@ const LEARN_CADENCE_MS = {
 	'repo-clones': 7 * 864e5,
 	'issue-reports': 2 * 864e5,
 	'url-run': 2 * 864e5,
+	'outreach-queue': 2 * 864e5,
 };
 
 function neverRunPastCadence(healthRows, now = Date.now()) {
@@ -649,6 +664,29 @@ async function source(ctx) {
 			},
 		],
 	});
+	const outreachQueue = await learnStub(ctx.db, 'outreach-queue', needs, {
+		link: {
+			label: 'outreach-queue-scout.js',
+			url: 'https://github.com/' + REPO + '/blob/main/functions/outreach-queue-scout.js',
+			purpose: 'Sweep waiting depth + ICP mix; GHA refill when empty/low/company-skewed (#5324).',
+		},
+		rows: (stats) => [
+			{
+				id: 'outreach-queue-last',
+				label:
+					(stats.level || (stats.ok === false ? 'unhealthy' : 'ok')) +
+					' · wait ' +
+					(Number(stats.waiting) || 0) +
+					' · ICP ' +
+					(Number(stats.icpPct) || 0) +
+					'%' +
+					(stats.acted ? ' · ' + stats.acted : ''),
+				note: stats.why || '',
+				status: stats.needsRefill || stats.ok === false ? 'review' : 'ok',
+				url: 'https://github.com/' + REPO + '/actions/workflows/outreach-queue-scout.yml',
+			},
+		],
+	});
 	let agency = null;
 	try {
 		const snap = ctx.db ? await ctx.db.collection('jarvis_settings').doc('marketing_sync').get() : null;
@@ -715,6 +753,13 @@ async function source(ctx) {
 			issueReports.ok !== false && !!issueReports.runs
 		),
 		rowHealth(
+			'outreach-queue',
+			'Outreach queue',
+			outreachQueue.latest || '',
+			outreachQueue.ok !== false && !!outreachQueue.runs,
+			outreachQueue.stats && outreachQueue.stats.why ? String(outreachQueue.stats.why).slice(0, 120) : ''
+		),
+		rowHealth(
 			'agency',
 			'Agency buy-click (ops)',
 			(agency && agency.scout && agency.scout.at) || (agency && agency.at) || '',
@@ -745,6 +790,10 @@ async function source(ctx) {
 			value: Number(pagesWeight.stats.bytes) ? Math.round(Number(pagesWeight.stats.bytes) / 1048576) : null,
 		},
 		{ label: 'URL run ok', value: urlRun.stats && urlRun.stats.ok === false ? 0 : urlRun.runs ? 1 : null },
+		{
+			label: 'Outreach waiting',
+			value: Number.isFinite(outreachQueue.stats.waiting) ? Number(outreachQueue.stats.waiting) : null,
+		},
 		{ label: 'Scout actions', value: RUN_ACTIONS.length },
 	];
 
@@ -878,6 +927,16 @@ async function source(ctx) {
 			runs: issueReports.runs,
 			link: issueReports.link || null,
 			summary: issueReports.link && issueReports.link.purpose,
+		}),
+		'outreach-queue': block(outreachQueue.rows || [], {
+			ok: outreachQueue.ok !== false,
+			at: outreachQueue.latest,
+			latest: outreachQueue.latest,
+			runs: outreachQueue.runs,
+			link: outreachQueue.link || null,
+			summary: outreachQueue.link && outreachQueue.link.purpose,
+			waiting: Number(outreachQueue.stats.waiting) || 0,
+			icpPct: Number(outreachQueue.stats.icpPct) || 0,
 		}),
 		agency: block(agencyRows, {
 			at: (agency && agency.at) || (agency && agency.scout && agency.scout.at) || '',

@@ -26,6 +26,7 @@ const SCOUTS = [
 	'url-run',
 	'repo-clones',
 	'issue-reports',
+	'outreach-queue',
 ];
 const ASK_EVERY_MS = {
 	tool: 7 * DAY,
@@ -41,6 +42,7 @@ const ASK_EVERY_MS = {
 	'url-run': 2 * DAY,
 	'repo-clones': 7 * DAY,
 	'issue-reports': 2 * DAY,
+	'outreach-queue': 2 * DAY,
 };
 
 /** Private data branches Jarvis github-work pulls into Firestore when FIREBASE_SA is missing (#5090 / #4714). */
@@ -52,6 +54,7 @@ const LEARN_BRANCHES = {
 	trending: { branch: 'trending-scout-data', file: 'trending.json' },
 	'buffer-media': { branch: 'buffer-media-data', file: 'buffer-media.json' },
 	'repo-clones': { branch: 'repo-clone-scout-data', file: 'repo-clones.json' },
+	'outreach-queue': { branch: 'outreach-queue-scout-data', file: 'outreach-queue.json' },
 };
 const MAX = { lessons: 12, knowledge: 40, odds: 8, exceptions: 12, questions: 5, asked: 30 };
 
@@ -146,6 +149,12 @@ const OPTIONS = {
 		{ id: 'ignore', label: 'Ignore' },
 		{ id: 'later', label: 'Ask later' },
 	],
+	'outreach-queue': [
+		{ id: 'refill', label: 'Run refill' },
+		{ id: 'top-seeds', label: 'Top up seeds' },
+		{ id: 'ignore', label: 'Ignore' },
+		{ id: 'later', label: 'Ask later' },
+	],
 };
 
 function withOptions(scout, q) {
@@ -179,6 +188,7 @@ function normalizeScout(name) {
 	if (s === 'pages' || s === 'pages-size') return 'pages-weight';
 	if (s === 'url-run-scout' || s === 'urlrun' || s === 'url-report') return 'url-run';
 	if (s === 'clones' || s === 'clone-scout' || s === 'blindar-clones') return 'repo-clones';
+	if (s === 'outreach' || s === 'queue' || s === 'outreach-queue-scout') return 'outreach-queue';
 	return SCOUTS.includes(s) ? s : 'tool';
 }
 
@@ -720,6 +730,51 @@ function analyze(scout, stats, prior, now) {
 					'). Offload it to the batch Release, ticket it, or ignore?',
 				why: level === 'over' ? 'over the gate — Pages will not deploy' : 'past the warning or under 14 days of runway',
 			});
+	} else if (scout === 'outreach-queue') {
+		const level = String(s.level || 'ok');
+		const waiting = Number(s.waiting) || 0;
+		const icpPct = Number(s.icpPct) || 0;
+		const companyPct = Number(s.companyPct) || 0;
+		lessons.push(
+			'Outreach sweep queue: ' +
+				waiting +
+				' waiting · ICP ' +
+				icpPct +
+				'% · company ' +
+				companyPct +
+				'% (' +
+				level +
+				').'
+		);
+		lessons.push(
+			'Balanced refill: node scripts/sweep-outreach.js refill --dir <qa-lab-outreach> [--n 400] — agency/tvet then universities on LATAM/EU slots (#5324).'
+		);
+		if (level === 'empty' || level === 'low')
+			lessons.push('Waiting buffer is thin; the nightly sweep will idle on outreach:queue until refill.');
+		if (level === 'skew')
+			lessons.push('Waiting mix is company-heavy; put ICP hosts at the waiting cursor (refill --front).');
+		exceptions.push({
+			id: 'outreach-no-company-dump',
+			reason: 'Do not top up from Instantly companies CSV alone — use seeds + universities-seed via refill (#5293).',
+		});
+		knowledge.push({
+			key: 'outreach-queue:last',
+			text: level + ' · wait ' + waiting + ' · ICP ' + icpPct + '%' + (s.acted ? ' · ' + text(s.acted, 80) : ''),
+			at,
+		});
+		if (s.needsRefill)
+			questions.push({
+				id: 'outreach-queue:refill',
+				text:
+					'Outreach queue is ' +
+					level +
+					' (' +
+					waiting +
+					' waiting, ICP ' +
+					icpPct +
+					'%). Run balanced refill, top up agency/startup seeds, or ignore?',
+				why: (s.why || level).slice(0, 120),
+			});
 	} else if (scout === 'url-run') {
 		const level = String(s.level || 'ok');
 		const why = text(s.why || '', 200);
@@ -1052,6 +1107,7 @@ const SCOUT_SHORT = {
 	'agency-prospect': 'Agency',
 	'live-reports': 'Live Reports',
 	'pages-weight': 'Pages weight',
+	'outreach-queue': 'Outreach queue',
 	'url-run': 'URL run',
 	'repo-clones': 'Repo clones',
 	'issue-reports': 'Issue reports',

@@ -317,6 +317,12 @@ const JOBS = [
 		what: 'Issue-reports scout (#5248): poll open/autofix issue_reports, retry stalled @cursor launches, Learn into Jarvis',
 	},
 	{
+		job: 'outreachQueueScout',
+		cron: '15 11 * * *',
+		gap: 26,
+		what: 'Outreach queue scout (#5324): diagnose url_review_sweep/outreach waiting depth + ICP mix; alert when empty/low/company-skewed; Learn privately (GHA refill is outreach-queue-scout.yml)',
+	},
+	{
 		job: 'remindOwnerReplies',
 		cron: '0 9 * * 1-6',
 		gap: 50,
@@ -417,6 +423,13 @@ const JOBS = [
 		cron: '17 14 * * 1',
 		gap: 8 * 24,
 		what: 'Weekly repo-clone scout (#4903 / #4988): Blindar fork and mimic radar; draft report and optional issues; learns on repo-clones',
+	},
+	{
+		job: 'outreach-queue-scout.yml',
+		host: 'github',
+		cron: '20 11 * * *',
+		gap: 26,
+		what: 'Outreach queue scout refill (#5324 / #5293): daily diagnose + balanced refill from qa-lab-outreach when waiting is empty/low/company-skewed; Learn on outreach-queue',
 	},
 	{
 		job: 'promoter-scout.yml',
