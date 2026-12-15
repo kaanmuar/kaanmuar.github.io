@@ -1,114 +1,106 @@
-node_modules
-__pycache__/
-.worktrees/
-functions/.env
-functions/.secret.local
+
+!.env.example
+# Blindar clone / mimic radar (#4903)
+# Edge GeoIP databases (#4031): downloaded into R2 by scripts/geoip-fetch.js, never committed
+# Feature deck (#3931): pictures made for the PowerPoint, rebuilt by scripts/feature-deck/render-pptx-assets.js
+# Feature deck (#3931): the HTML deck is published at /presentation/; the PowerPoint is rebuilt on request
+# Gemini takes and product screen recordings for scripts/skits-studio
+# GeoIP and heartbeat Workers (#4031, #4032): cf build output and the cached account id
+# Heavy Buffer/IG assets ride the batch GitHub Release with clips, not Pages (#4643).
+# Live studio recordings, clips, stills, voices and translation cache (scripts/live-studio)
+# Mini report card previews (#2466): node scripts/report-card-preview.js
+# Owner notice run outcomes carry owners' email addresses
+# Pre-flight Worker build output (#1970)
+# Private notes; Pages would publish them
+# Promoter scout output (#4151): same pattern
+# Tool scout output (#3857): Tailwind scans tracked text, so the weekly files are force-added by the workflow
+# Trial DM card previews (#3137): node scripts/dm-card-preview.js
+# cf build output and dev state for the qalabreview.com Worker (#1866)
+*.jdk/
+*.mmdb
+.DS_Store
+.appium/
+.cloudflare/
+.cursor/handoffs/
 .env
 .env.*
-!.env.example
+.shots/
+.tmp/
+.venv-behave/
+.venv-robot/
+.worktrees/
+PubSap/
+__pycache__/
+_site/
+appium-results/
+assets/review-arena/*-v2.jpg
+assets/review-arena/*.mp4
+assets/review-arena/v3/*/debug-boxes.png
+codeceptjs-results/
 cypress.env.json
-*.jdk/
-.DS_Store
+cypress/downloads/
+cypress/reports/
 cypress/screenshots/
 cypress/videos/
-cypress/reports/
-cypress/downloads/
-playwright-report/
-monocart-report/
-test-results/
-robot-results/
-.venv-robot/
-selenium-results/
-wdio-results/
-appium-results/
-runner-results/
-k6-results/
-jmeter-results/
+firebase-debug.log
+functions/.env
+functions/.secret.local
 gatling/target/
-.appium/
-.venv-behave/
-codeceptjs-results/
+jmeter-results/
+k6-results/
 maestro-results/
-selenide/target/
-testng/target/
-reqnroll/bin/
-reqnroll/obj/
-watir/vendor/
-watir/.bundle/
-watir/Gemfile.lock
-reqnroll/Features/*.feature.cs
-previews/
-media/url-review-demos/
-media/social-posts/*/story/
+markeleo-pages/
+media/buffer-upload/
+media/check-faces-2026-11/
+media/dm-cards/
+media/live-studio/
+media/report-cards/
+media/skits/
+media/social-posts/*/carousel/
 media/social-posts/*/clip/
 media/social-posts/*/cover/
-media/social-posts/*/voiced/
-# Heavy Buffer/IG assets ride the batch GitHub Release with clips, not Pages (#4643).
-media/social-posts/*/carousel/
-media/social-posts/*/loop/
 media/social-posts/*/document/
-media/buffer-upload/
-# Gemini takes and product screen recordings for scripts/skits-studio
-media/skits/
-# Live studio recordings, clips, stills, voices and translation cache (scripts/live-studio)
-media/live-studio/
-
-# Owner notice run outcomes carry owners' email addresses
+media/social-posts/*/loop/
+media/social-posts/*/story/
+media/social-posts/*/voiced/
+media/url-review-demos/
+monocart-report/
+node_modules
 owner-notices-*.csv
-scripts/trending-tags.json
-.shots/
-firebase-debug.log
-
-# Private notes; Pages would publish them
-PubSap/
-
-# cf build output and dev state for the qalabreview.com Worker (#1866)
+playwright-report/
+presentation/*.pptx
+previews/
 qalabreview/.cloudflare/
-_site/
-
-# Pre-flight Worker build output (#1970)
-workers/preflight/.cloudflare/
-workers/preflight/dist/
-workers/outreach-cron/.cloudflare/
-workers/outreach-cron/dist/
+reqnroll/Features/*.feature.cs
+reqnroll/bin/
+reqnroll/obj/
+robot-results/
+runner-results/
+scripts/feature-deck/.cache/
+scripts/hound-scouts/reports/
+scripts/hound-scouts/seen.json
+scripts/promoter-scout/reports/
+scripts/promoter-scout/seen.json
+scripts/repo-clone-scout/reports/
+scripts/scout-learn/*.json
+scripts/tool-scout/reports/
+scripts/tool-scout/seen.json
+scripts/trending-tags.json
+selenide/target/
+selenium-results/
+test-results/
+testng/target/
+tmp/
+watir/.bundle/
+watir/Gemfile.lock
+watir/vendor/
+wdio-results/
 workers/edge-og/.cloudflare/
 workers/edge-og/dist/
 workers/mta-sts-policy/.cloudflare/
 workers/mta-sts-policy/dist/
-
-# Mini report card previews (#2466): node scripts/report-card-preview.js
-media/report-cards/
-# Trial DM card previews (#3137): node scripts/dm-card-preview.js
-media/dm-cards/
-media/check-faces-2026-11/
-
-.cursor/handoffs/
-.tmp/
-
-assets/review-arena/v3/*/debug-boxes.png
-assets/review-arena/*.mp4
-assets/review-arena/*-v2.jpg
-
-# Tool scout output (#3857): Tailwind scans tracked text, so the weekly files are force-added by the workflow
-scripts/tool-scout/reports/
-scripts/tool-scout/seen.json
-scripts/scout-learn/*.json
-# Promoter scout output (#4151): same pattern
-scripts/promoter-scout/reports/
-scripts/promoter-scout/seen.json
-scripts/hound-scouts/reports/
-scripts/hound-scouts/seen.json
-# Blindar clone / mimic radar (#4903)
-scripts/repo-clone-scout/reports/
-
-# Edge GeoIP databases (#4031): downloaded into R2 by scripts/geoip-fetch.js, never committed
-*.mmdb
-# Feature deck (#3931): pictures made for the PowerPoint, rebuilt by scripts/feature-deck/render-pptx-assets.js
-scripts/feature-deck/.cache/
-# Feature deck (#3931): the HTML deck is published at /presentation/; the PowerPoint is rebuilt on request
-presentation/*.pptx
-
-# GeoIP and heartbeat Workers (#4031, #4032): cf build output and the cached account id
-.cloudflare/
+workers/outreach-cron/.cloudflare/
+workers/outreach-cron/dist/
+workers/preflight/.cloudflare/
+workers/preflight/dist/
 workers/uptime-check/.cloudflare/
-tmp/

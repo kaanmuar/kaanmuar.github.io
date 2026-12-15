@@ -1,0 +1,75 @@
+# Markeleo deploy checklist (#5209)
+
+Wave 2 is **live** on Cloudflare. Use this list before merging `fix/5209-markeleo-face` to `main` and for Wave 3 ops.
+
+## Live apex
+
+| Item | Value |
+|------|--------|
+| **Primary URL** | https://markeleo.com/ |
+| **EN home** | https://markeleo.com/ (`markeleo.html` uploaded as `/` on Pages) |
+| **Locales** | `/markeleo-es.html`, `/markeleo-pt.html` |
+| **How / pricing** | `markeleo-how*.html`, `markeleo-pricing*.html`, `markeleo-queue.html` |
+| **Legal** | `markeleo-privacy.html`, `markeleo-terms.html` |
+| **Hosting** | Cloudflare Pages project `markeleo` (upload dir `markeleo-pages/` — gitignored) |
+| **www** | 301 → apex |
+
+**Smoke (repeat after any deploy):**
+
+- [x] https://markeleo.com/ → 200, TLS valid, hero + canon assets load
+- [x] Canonical / `og:url` / `og:image` use `https://markeleo.com/…`
+- [x] `mailto:` links are `@markeleo.com` only (no `@carlosandmunoz.com` on face)
+- [x] `www.markeleo.com` 301 → apex 200; TLS CN=`www.markeleo.com` valid
+
+## Email aliases (inbound)
+
+MX is live via **Cloudflare Email Routing** on `markeleo.com` → verified Gmail destination.
+
+| Address | Role |
+|---------|------|
+| hello@markeleo.com | Public / CTAs / social sign-up |
+| sales@markeleo.com | Pilots / commercial |
+| legal@markeleo.com | Privacy / DPA |
+| approvals@markeleo.com | Client digests |
+| carlos@markeleo.com | Founder |
+| support@markeleo.com | Optional ops |
+
+Details: `designs/markeleo/EMAIL-ALIASES.md` · inbound smoke: `designs/markeleo/OUTBOUND-SENDAS.md`.
+
+- [ ] Non-Gmail sender → `hello@markeleo.com` lands in Gmail
+- [ ] DMARC on primary at `p=none` (tighten later when outbound sending is aligned)
+- [ ] Remove holding ImprovMX on `carlosandmunoz.com` once MX is proven (ops only — never on public face)
+
+## Sibling 301s
+
+All park to apex unless a campaign needs UTMs on a vanity host.
+
+| Host | Target |
+|------|--------|
+| www.markeleo.com | https://markeleo.com/ |
+| getmarkeleo.com | https://markeleo.com/ |
+| trymarkeleo.com | https://markeleo.com/ |
+| gomarkeleo.com | https://markeleo.com/ |
+| hqmarkeleo.com | https://markeleo.com/ |
+| markeleo.net / .org / .io / .app / .dev | https://markeleo.com/ (SPF `-all`, DMARC reject, no MX on alts) |
+
+Runbook history: `designs/markeleo/DNS-CUTOVER.md`.
+
+- [x] Spot-check 301 from `getmarkeleo.com` and one alt TLD (all 9 siblings + www green 2026-12-15)
+
+## Wave 3 (remaining before “done” on #5209)
+
+| Task | Doc / notes |
+|------|----------------|
+| **Outbound send-as `@markeleo.com`** | `OUTBOUND-SENDAS.md` — Email Routing is receive-only; Gmail “Send mail as” or Workspace |
+| **Social handle claims** | `SOCIAL-CHECKLIST.md` — profiles point to `https://markeleo.com/` + UTMs |
+| **PR to `main`** | Merge `fix/5209-markeleo-face`; face sources live in repo; apex stays on CF Pages upload |
+| **Optional GH Pages mirror** | Serve same static files on `carlosandmunoz.com/markeleo*.html` for staging/bookmarks only — **not** apex; do not repoint `markeleo.com` CNAME to GH |
+| **Buffer / automation** | Separate ticket when handles exist |
+
+**7-agent gate:** Wave 3 vote after Wave 2 smoke is logged; prior unanimous **AGREE_WITH_FIX** counts if named fixes are folded (`GATE-LOG.md`, `LEARNINGS.md`).
+
+## Worktree / ticket
+
+- Issue **#5209** · branch `fix/5209-markeleo-face`
+- Regenerate upload bundle into `markeleo-pages/` before Pages deploy; never commit that directory.
