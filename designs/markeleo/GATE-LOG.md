@@ -93,3 +93,15 @@
 | Operator | AGREE_WITH_FIX | DONE on inbound smoke not Workspace; Pages re-upload after merge |
 
 **Chair ruling:** Unanimous — **EXECUTE Wave 3**.
+
+### Execute progress
+
+| Step | Status |
+|------|--------|
+| Commit + PR | **DONE** — [`05b3a8a315`](https://github.com/kaanmuar/kaanmuar.github.io/commit/05b3a8a315) · PR [#5325](https://github.com/kaanmuar/kaanmuar.github.io/pull/5325) |
+| www TLS closed | DONE |
+| Live audit prep | DONE (re-smoke after merge) |
+| Inbound non-Gmail smoke | **pending human** |
+| Outbound send-as docs | DONE (`OUTBOUND-SENDAS.md`); human Send-as optional |
+| Social claims | pending (after audit; human logins) |
+| Post-merge Pages re-upload | pending merge |
