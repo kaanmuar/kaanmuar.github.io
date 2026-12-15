@@ -18,6 +18,7 @@ test('DEFAULT_ENDPOINTS covers the Jarvis product pages', async () => {
 	const { DEFAULT_ENDPOINTS, SCHEDULE } = await load();
 	assert.deepEqual(DEFAULT_ENDPOINTS, [
 		ORIGIN + '/',
+		ORIGIN + '/cv.html',
 		ORIGIN + '/simulador.html',
 		ORIGIN + '/qa-lab.html',
 		ORIGIN + '/qa-review.html',
@@ -55,7 +56,7 @@ test('runCheck pings /fail when an endpoint is down and rethrows', async () => {
 	});
 	await assert.rejects(
 		runCheck({ HEARTBEAT_UPTIME_URL: SECRET }, { fetchImpl: f.fetchImpl }),
-		/uptime 1\/5 down/,
+		/uptime 1\/6 down/,
 	);
 	assert.equal(f.calls.at(-1).url, SECRET + '/fail');
 });

@@ -128,6 +128,6 @@ test.describe('Mobile — CV, Studio, QA Lab, Admin', () => {
 		const width = await page.evaluate(() => document.getElementById('login-overlay').getBoundingClientRect().width);
 		expect(width).toBeGreaterThanOrEqual(300);
 		await page.locator('#admin-home').click();
-		await expect(page).toHaveURL(/index\.html/);
+		await expect(page).toHaveURL(/cv\.html/);
 	});
 });

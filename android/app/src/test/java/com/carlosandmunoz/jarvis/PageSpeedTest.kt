@@ -28,7 +28,7 @@ class PageSpeedTest {
     ]""").jsonArray.map { it.jsonObject }
 
     @Test fun worstFirstByTheLowerModeAndUnscoredLast() {
-        assertEquals(listOf("/qa-review.html", "/qa-lab.html", "/", "/social/x.html"), pageSpeedWorstFirst(pages).map { pageSpeedPath(it.str("url")) })
+        assertEquals(listOf("/qa-review.html", "/qa-lab.html", "/cv.html", "/social/x.html"), pageSpeedWorstFirst(pages).map { pageSpeedPath(it.str("url")) })
         assertEquals(53.0, pageSpeedLow(pages[1]), 0.0)
         assertEquals(101.0, pageSpeedLow(pages[3]), 0.0)
     }

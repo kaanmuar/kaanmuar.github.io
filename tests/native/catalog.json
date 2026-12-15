@@ -143,7 +143,7 @@
 		"id": "FN-19",
 		"layer": "Functional",
 		"title": "?topic=qa deep-links the competency filter",
-		"path": "index.html?topic=qa",
+		"path": "cv.html?topic=qa",
 		"phone": false
 	},
 	{
