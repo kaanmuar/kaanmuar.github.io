@@ -167,15 +167,15 @@ test.describe('Price tags on the review form', () => {
 	test('accepting terms re-enables scope selects for a first unpaid run (#5315)', async ({ page }) => {
 		await page.emulateMedia({ reducedMotion: 'reduce' });
 		await open(page, { standing: FIRST, skipTerms: true });
-		await expect(page.locator('#scope-pages')).toBeDisabled();
-		await expect(page.locator('#scope-depth')).toBeDisabled();
+		await expect.poll(async () => page.locator('#scope-pages').isDisabled()).toBe(true);
+		await expect.poll(async () => page.locator('#scope-depth').isDisabled()).toBe(true);
 		await page.evaluate(() => window.ReviewTerms.ensure(() => {}));
 		await expect(page.locator('#gate')).toBeVisible();
 		await page.locator('#terms-all').check();
 		await page.locator('#accept').click();
 		await expect(page.locator('#gate')).toBeHidden();
-		await expect(page.locator('#scope-pages')).toBeEnabled();
-		await expect(page.locator('#scope-depth')).toBeEnabled();
+		await expect.poll(async () => page.locator('#scope-pages').isEnabled()).toBe(true);
+		await expect.poll(async () => page.locator('#scope-depth').isEnabled()).toBe(true);
 		await expect(page.locator('#scope-pages option[value="40"]')).toBeDisabled();
 	});
 
