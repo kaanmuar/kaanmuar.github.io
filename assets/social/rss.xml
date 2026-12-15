@@ -328,6 +328,98 @@ An opening read, not a final call.
       <media:content url="https://carlosandmunoz.com/media/social-posts/blow-push-free-first-2026-12/feed/07-free-07-local.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
+      <title>Building a private AI accessibility checker for Chrome</title>
+      <link>https://carlosandmunoz.com/social/pick/building-a-private-ai-accessibility-checker-for-chrome.html</link>
+      <guid isPermaLink="false">pick/building-a-private-ai-accessibility-checker-for-chrome</guid>
+      <pubDate>Tue, 15 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Accessibility</category>
+      <description>How I built WCAG Lens, a free Chrome extension that finds accessibility issues and suggests fixes,...
+
+Via DEV, by Hemanth reddy, 2026-12-14.
+
+https://medium.com/@hemanthreddyb/building-a-private-ai-accessibility-checker-for-chrome-550513af8812</description>
+      <media:content url="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fxf97jdrsab7afsg56596.png" medium="image"/>
+    </item>
+    <item>
+      <title>CVE-2026-150442: tedious: Infinite Loop in OutgoingMessageStream via ENVCHANGE PACKET_SIZE</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-150442-tedious-infinite-loop-in-outgoingmessagestre.html</link>
+      <guid isPermaLink="false">pick/cve-2026-150442-tedious-infinite-loop-in-outgoingmessagestre</guid>
+      <pubDate>Tue, 15 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>### Summary The client accepts a server-sent ENVCHANGE PACKET_SIZE value without validating it. `OutgoingMessageStream._write()` computes the payload length as `packetSize - 8`. With a packet size of 8 the length is 0, so `slice(0, 0)` and `consume(0)` never shrink the buffer and the `while` loop never ends; it runs synchronously, blocking the Node.js event loop while pushing packets and growing…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-14. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-2mw9-3rwf-qwcg</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
+      <title>CVE-2026-150447: parse-nested-form-data vulnerable to denial of service via large array indices</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-150447-parse-nested-form-data-vulnerable-to-denial-.html</link>
+      <guid isPermaLink="false">pick/cve-2026-150447-parse-nested-form-data-vulnerable-to-denial-</guid>
+      <pubDate>Tue, 15 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>### Impact A single form field with a large array index in its name, such as `a[100000000]`, blocks the JavaScript event loop while `parseFormData` runs. The time grows with the index: about 1.4 s for `a[10000000]`, about 14 s for `a[100000000]`, and minutes for `a[4294967294]`. The field name is about 15 bytes, and several such fields add up. Any server that parses untrusted `FormData` with…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-14. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-27g4-8gfp-mm2j</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
+      <title>I’m leaving Canonical and planning to support open source software in Namibia</title>
+      <link>https://carlosandmunoz.com/social/pick/i-m-leaving-canonical-and-planning-to-support-open-source-so.html</link>
+      <guid isPermaLink="false">pick/i-m-leaving-canonical-and-planning-to-support-open-source-so</guid>
+      <pubDate>Tue, 15 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>SEO</category>
+      <description>Via Hacker News, by lumpa, 2026-12-13.
+
+https://vurt.org/articles/leaving-canonical/</description>
+      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>Nightly sweep: 986 sites in 92 countries, Dec 8 to Dec 14</title>
+      <link>https://carlosandmunoz.com/social/pick/nightly-sweep-986-sites-in-92-countries-dec-8-to-dec-14.html</link>
+      <guid isPermaLink="false">pick/nightly-sweep-986-sites-in-92-countries-dec-8-to-dec-14</guid>
+      <pubDate>Tue, 15 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Field sweep</category>
+      <description>Our nightly sweep reviewed 986 public websites in 92 countries last week (Dec 8 to Dec 14).
+
+What came up most often among each site's top issues:
+• Form fields without a label: 51% of sites
+• Text with too little color contrast: 44% of sites
+• No HSTS header: 38% of sites
+
+Most of these are small fixes. See one full case and its fix in our sample report:
+https://carlosandmunoz.com/qa-review.html?sample=1&amp;week=2026-12-15
+
+Ran a review already? Your report reopens free for 7 days.
+
+https://carlosandmunoz.com/qa-review.html?sample=1&amp;week=2026-12-15</description>
+      <enclosure url="https://carlosandmunoz.com/assets/social/sweep-roundup/2026-12-15.jpg" length="120737" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/assets/social/sweep-roundup/2026-12-15.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>The Tracking Gaps And Pitfalls Of GEO: GA4 Missed 18 Of 24 Clicks From AI Assistants via @sejournal, @andrealpar</title>
+      <link>https://carlosandmunoz.com/social/pick/the-tracking-gaps-and-pitfalls-of-geo-ga4-missed-18-of-24-cl.html</link>
+      <guid isPermaLink="false">pick/the-tracking-gaps-and-pitfalls-of-geo-ga4-missed-18-of-24-cl</guid>
+      <pubDate>Tue, 15 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>GEO</category>
+      <description>AI clicks can hide in GA4 Direct, as a controlled test of ChatGPT, Claude, Gemini, Copilot and Codex across web, desktop and iPhone apps shows. The post The Tracking Gaps And Pitfalls Of GEO: GA4 Missed 18 Of 24 Clicks From AI Assistants appeared first on Search Engine Journal .
+
+Via Search Engine Journal, by Andre Alpar, 2026-12-14.
+
+https://www.searchenginejournal.com/the-tracking-gaps-and-pitfalls-of-geo-ga4-missed-18-of-24-clicks-from-ai-assistants/599199/</description>
+      <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2026/11/tracking-gaps.webp" medium="image"/>
+    </item>
+    <item>
       <title>New product page, one pre-launch pass.</title>
       <link>https://carlosandmunoz.com/social/problem-seeds-2026-12b/05-seed-15-full-stack.html</link>
       <guid isPermaLink="false">problem-seeds-2026-12b/05-seed-15-full-stack</guid>
@@ -839,90 +931,6 @@ Via CISA KEV, by Vite, 2026-12-11.
 https://www.cve.org/CVERecord?id=CVE-2026-140097</description>
       <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Eliminating Browser E2E Flakiness with Playwright Actionability, WebDriver BiDi, and Visual Snapshots</title>
-      <link>https://carlosandmunoz.com/social/pick/eliminating-browser-e2e-flakiness-with-playwright-actionabil.html</link>
-      <guid isPermaLink="false">pick/eliminating-browser-e2e-flakiness-with-playwright-actionabil</guid>
-      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Testing</category>
-      <description>Replace fixed sleeps with Playwright's five actionability checks, WebDriver BiDi event-driven synchronization, deterministic visual snapshots, and honest null telemetry.
-
-Via DEV, by kanta13jp1, 2026-12-12.
-
-https://dev.to/kanta13jp1/eliminating-browser-e2e-flakiness-with-playwright-actionability-webdriver-bidi-and-visual-306o</description>
-      <media:content url="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fosdob73ehabqity0a8s9.png" medium="image"/>
-    </item>
-    <item>
-      <title>Lighthouse 13 on a Next.js 16 landing page: 8 fixes I measured, and 1 flag that made it worse</title>
-      <link>https://carlosandmunoz.com/social/pick/lighthouse-13-on-a-next-js-16-landing-page-8-fixes-i-measure.html</link>
-      <guid isPermaLink="false">pick/lighthouse-13-on-a-next-js-16-landing-page-8-fixes-i-measure</guid>
-      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Performance</category>
-      <description>Performance 95 to 99, Accessibility 88 to 100, SEO 82 to 100. Every number measured on Next.js 16.5.1 with Lighthouse 13.8.0.
-
-Via DEV, by Nando Septian Husni, 2026-12-12.
-
-https://dev.to/nandot12/lighthouse-13-on-a-nextjs-16-landing-page-8-fixes-i-measured-and-1-flag-that-made-it-worse-4ll2</description>
-      <media:content url="https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fpublic-files.gumroad.com%2Fekvt2hnoqu3jxwbhshz5h41cclvj" medium="image"/>
-    </item>
-    <item>
-      <title>Microsoft Security Advisory CVE-2026-118738 | .NET Spoofing Vulnerability</title>
-      <link>https://carlosandmunoz.com/social/pick/microsoft-security-advisory-cve-2026-118738-net-spoofing-vul.html</link>
-      <guid isPermaLink="false">pick/microsoft-security-advisory-cve-2026-118738-net-spoofing-vul</guid>
-      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>## Executive summary Microsoft is releasing this security advisory to provide information about a vulnerability in the .NET diagnostics tools. This advisory also provides guidance on what developers can do to update their applications to remove this vulnerability. An affected diagnostic tool on Windows can make an outbound connection to an attacker-controlled server, which may disclose an NTLMv2…
-
-Via GitHub Advisories, by GitHub Advisory, 2026-12-12. Credit: GitHub Advisory Database (CC BY 4.0).
-
-https://github.com/advisories/GHSA-jfx5-jp5x-pm67</description>
-      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
-    </item>
-    <item>
-      <title>Microsoft Security Advisory CVE-2026-135352 - Microsoft QUIC Remote Code Execution Vulnerability</title>
-      <link>https://carlosandmunoz.com/social/pick/microsoft-security-advisory-cve-2026-135352-microsoft-quic-r.html</link>
-      <guid isPermaLink="false">pick/microsoft-security-advisory-cve-2026-135352-microsoft-quic-r</guid>
-      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>## Executive summary Microsoft is releasing this security advisory to provide information about a vulnerability in .NET. This advisory provides guidance on updating affected applications and components. A vulnerability in MsQuic receive-path reference handling during path updates affects .NET QUIC support on Windows. ## Announcement Announcement for this issue can be found at…
-
-Via GitHub Advisories, by GitHub Advisory, 2026-12-11. Credit: GitHub Advisory Database (CC BY 4.0).
-
-https://github.com/advisories/GHSA-xgmw-vgg5-rr4v</description>
-      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
-    </item>
-    <item>
-      <title>Microsoft Security Advisory CVE-2026-139922 - Microsoft QUIC Remote Code Execution Vulnerability</title>
-      <link>https://carlosandmunoz.com/social/pick/microsoft-security-advisory-cve-2026-139922-microsoft-quic-r.html</link>
-      <guid isPermaLink="false">pick/microsoft-security-advisory-cve-2026-139922-microsoft-quic-r</guid>
-      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>## Executive summary Microsoft is releasing this security advisory to provide information about a vulnerability in .NET. This advisory provides guidance on updating affected applications and components. A vulnerability in MsQuic receive-path reference handling during path updates affects .NET QUIC support on Windows. ## Announcement Announcement for this issue can be found at…
-
-Via GitHub Advisories, by GitHub Advisory, 2026-12-12. Credit: GitHub Advisory Database (CC BY 4.0).
-
-https://github.com/advisories/GHSA-g8h8-gjm6-rcx9</description>
-      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
-    </item>
-    <item>
-      <title>pierridotite/web-agent-testers: AI testers use your website like real people, on desktop and phone. Every path becomes a Playwright test.</title>
-      <link>https://carlosandmunoz.com/social/pick/pierridotite-web-agent-testers-ai-testers-use-your-website-l.html</link>
-      <guid isPermaLink="false">pick/pierridotite-web-agent-testers-ai-testers-use-your-website-l</guid>
-      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Testing</category>
-      <description>AI testers use your website like real people, on desktop and phone. Every path becomes a Playwright test.
-
-Via GitHub, by pierridotite, 2026-12-09.
-
-https://github.com/pierridotite/web-agent-testers</description>
-      <media:content url="https://opengraph.githubassets.com/1/pierridotite/web-agent-testers" medium="image"/>
     </item>
   </channel>
 </rss>
