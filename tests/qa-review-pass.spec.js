@@ -122,7 +122,18 @@ async function openReview(page, standing, answer = () => null) {
 	return seen;
 }
 
-const ON_PASS = { billing: 'run', free: false, percent: 0, pass: FREELANCER, lastPlan: 'freelancer', plans: PLANS };
+const ON_PASS = {
+	billing: 'run',
+	free: false,
+	percent: 0,
+	pass: FREELANCER,
+	lastPlan: 'freelancer',
+	plans: PLANS,
+	includedPages: 20,
+	includedDepth: 2,
+	lockAboveIncluded: false,
+	lockAllScope: false,
+};
 const FOUR = ['Playwright', 'Cypress', 'Jest', 'Selenium'];
 
 test.describe('Runs on a pass', () => {
@@ -168,9 +179,7 @@ test.describe('Runs on a pass', () => {
 				{ name: 'Selenium', usd: 5 },
 			],
 		};
-		await openReview(page, ON_PASS, (where) =>
-			where === '/checkout/quote' ? [200, quote] : null
-		);
+		await openReview(page, ON_PASS, (where) => (where === '/checkout/quote' ? [200, quote] : null));
 		await keepFrameworks(page, FOUR);
 		await fillRequest(page);
 		await softThenUnlock(page, expect);
@@ -216,9 +225,7 @@ test.describe('The pass offered beside a paid total', () => {
 		await expect(page).toHaveURL(/softUnlock=1/);
 	});
 
-	test('Unlock still goes to Starter checkout when a returning browser has a quote ready', async ({
-		page,
-	}) => {
+	test('Unlock still goes to Starter checkout when a returning browser has a quote ready', async ({ page }) => {
 		await openReview(
 			page,
 			{ billing: 'run', free: false, percent: 10, pass: null, lastPlan: '', plans: PLANS },
