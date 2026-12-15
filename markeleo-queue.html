@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://static.cloudflareinsights.com 'sha256-4ft8+8rsbADlqATeerFhrQt2lpvDK7ycnPqda6AaSBM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://cloudflareinsights.com; frame-src 'self'; form-action 'self';">
+	<meta name="color-scheme" content="dark">
+	<title>Campaign desk — Markeleo</title>
+	<meta name="description" content="Markeleo campaign desk demo — approve social, outreach, local, and clips before anything ships.">
+	<meta name="theme-color" content="#0a1116">
+	<meta name="robots" content="noindex">
+	<link rel="canonical" href="https://markeleo.com/markeleo-queue.html">
+	<link rel="icon" href="assets/markeleo/icon-32.png" sizes="32x32" type="image/png">
+	<link rel="icon" href="assets/markeleo/icon-16.png" sizes="16x16" type="image/png">
+	<link rel="apple-touch-icon" href="assets/markeleo/apple-touch-icon.png">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Markeleo">
+	<meta property="og:title" content="Campaign desk — Markeleo">
+	<meta property="og:description" content="Approve social, outreach, local, and clips before anything ships. Demo stub for Wave 0.">
+	<meta property="og:url" content="https://markeleo.com/markeleo-queue.html">
+	<meta property="og:image" content="https://markeleo.com/assets/markeleo/og.jpg">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:title" content="Campaign desk — Markeleo">
+	<meta name="twitter:description" content="Approve before anything ships. Demo stub #5209.">
+	<meta name="twitter:image" content="https://markeleo.com/assets/markeleo/og.jpg">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="css/markeleo.css">
+</head>
+<body class="mk mk-queue">
+	<header class="mk-queue-shell">
+		<div class="mk-wrap">
+			<nav class="mk-nav mk-queue-nav" aria-label="Primary">
+				<a class="mk-brand" href="markeleo.html" aria-label="Markeleo home">
+					<img src="assets/markeleo/logo-on-dark.png" width="160" height="40" alt="Markeleo">
+				</a>
+				<a class="mk-link-quiet" href="markeleo.html">Home</a>
+			</nav>
+			<div class="mk-queue-intro">
+				<h1>Campaign desk</h1>
+				<p class="mk-queue-lede">Items ready for your OK — nothing ships until you approve.</p>
+				<p class="mk-queue-stub"><span class="mk-queue-stub-id">Demo stub #5209</span> · Wave 1 magic-link preview · not live client data</p>
+			</div>
+			<section class="mk-queue-magic" aria-labelledby="mk-magic-heading">
+				<h2 id="mk-magic-heading" class="mk-queue-visually-hidden">Open your desk link</h2>
+				<p class="mk-queue-magic-lede">Digest link for the approvals inbox — opens this queue in one tap.</p>
+				<div class="mk-queue-magic-row">
+					<label class="mk-queue-magic-label" for="mk-magic-email">Sent to</label>
+					<input
+						id="mk-magic-email"
+						class="mk-queue-magic-input"
+						type="email"
+						name="email"
+						value="approvals@markeleo.com"
+						readonly
+						aria-readonly="true"
+						autocomplete="email"
+					>
+					<button type="button" class="mk-btn mk-queue-magic-btn" id="mk-open-desk-link">Open desk link</button>
+				</div>
+			</section>
+		</div>
+	</header>
+
+	<main id="campaign-queue" class="mk-wrap mk-queue-main mk-queue-main--gated" hidden>
+		<div class="mk-queue-toolbar" role="group" aria-label="Bulk actions">
+			<button type="button" class="mk-btn mk-queue-btn" id="mk-approve-all">Approve all</button>
+			<button type="button" class="mk-btn mk-btn-ghost mk-queue-btn" id="mk-review-one">Review one by one</button>
+		</div>
+
+		<ul class="mk-queue-list">
+			<li>
+				<article class="mk-card mk-queue-card">
+					<div class="mk-queue-card-head">
+						<span class="mk-queue-kind">GBP reply</span>
+						<span class="mk-badge mk-badge--high">High confidence</span>
+					</div>
+					<p class="mk-queue-preview">5★ review response for Google Business Profile — local trust.</p>
+					<dl class="mk-queue-meta">
+						<div>
+							<dt>Maps to</dt>
+							<dd>Local trust</dd>
+						</div>
+						<div>
+							<dt>Channel</dt>
+							<dd>Google Business Profile</dd>
+						</div>
+					</dl>
+					<div class="mk-queue-card-actions" role="group" aria-label="Actions for GBP reply">
+						<button type="button" class="mk-btn mk-queue-card-action" data-action="approve">Approve</button>
+						<button type="button" class="mk-btn mk-btn-ghost mk-queue-card-action" data-action="edit">Edit</button>
+						<button type="button" class="mk-btn mk-btn-ghost mk-queue-card-action" data-action="hold">Hold</button>
+						<button
+							type="button"
+							class="mk-btn mk-btn-ghost mk-queue-card-action mk-queue-card-action--detail"
+							data-action="toggle-detail"
+							aria-expanded="false"
+							aria-controls="mk-gbp-detail"
+						>View draft</button>
+					</div>
+					<div class="mk-queue-card-detail" id="mk-gbp-detail" hidden>
+						<p class="mk-queue-card-detail-label">Draft reply (preview)</p>
+						<blockquote class="mk-queue-card-detail-copy">
+							Thank you so much for the kind words — it means a lot to our team here in Medellín.
+							We’re glad the visit was smooth and that you’d recommend us to neighbors.
+							Hope to welcome you back soon.
+						</blockquote>
+					</div>
+				</article>
+			</li>
+			<li>
+				<article class="mk-card mk-queue-card">
+					<div class="mk-queue-card-head">
+						<span class="mk-queue-kind">Reel / clip</span>
+						<span class="mk-badge mk-badge--high">High confidence</span>
+					</div>
+					<p class="mk-queue-preview">Product walkthrough cut for Instagram and TikTok.</p>
+					<dl class="mk-queue-meta">
+						<div>
+							<dt>Maps to</dt>
+							<dd>Social proof</dd>
+						</div>
+						<div>
+							<dt>Channels</dt>
+							<dd>Instagram, TikTok</dd>
+						</div>
+					</dl>
+					<div class="mk-queue-card-actions" role="group" aria-label="Actions for reel / clip">
+						<button type="button" class="mk-btn mk-queue-card-action" data-action="approve">Approve</button>
+						<button type="button" class="mk-btn mk-btn-ghost mk-queue-card-action" data-action="edit">Edit</button>
+						<button type="button" class="mk-btn mk-btn-ghost mk-queue-card-action" data-action="hold">Hold</button>
+					</div>
+				</article>
+			</li>
+			<li>
+				<article class="mk-card mk-queue-card">
+					<div class="mk-queue-card-head">
+						<span class="mk-queue-kind">Outreach email</span>
+						<span class="mk-badge mk-badge--medium">Medium confidence</span>
+					</div>
+					<p class="mk-queue-preview">Sequence step 2 — pipeline follow-up.</p>
+					<dl class="mk-queue-meta">
+						<div>
+							<dt>Maps to</dt>
+							<dd>Pipeline</dd>
+						</div>
+						<div>
+							<dt>Channel</dt>
+							<dd>Email</dd>
+						</div>
+					</dl>
+					<div class="mk-queue-card-actions" role="group" aria-label="Actions for outreach email">
+						<button type="button" class="mk-btn mk-queue-card-action" data-action="approve">Approve</button>
+						<button type="button" class="mk-btn mk-btn-ghost mk-queue-card-action" data-action="edit">Edit</button>
+						<button type="button" class="mk-btn mk-btn-ghost mk-queue-card-action" data-action="hold">Hold</button>
+					</div>
+				</article>
+			</li>
+			<li>
+				<article class="mk-card mk-queue-card">
+					<div class="mk-queue-card-head">
+						<span class="mk-queue-kind">Post</span>
+						<span class="mk-badge mk-badge--high">High confidence</span>
+					</div>
+					<p class="mk-queue-preview">Customer story for LinkedIn and email nurture.</p>
+					<dl class="mk-queue-meta">
+						<div>
+							<dt>Maps to</dt>
+							<dd>Social proof</dd>
+						</div>
+						<div>
+							<dt>Channels</dt>
+							<dd>LinkedIn, Email</dd>
+						</div>
+					</dl>
+					<div class="mk-queue-card-actions" role="group" aria-label="Actions for post">
+						<button type="button" class="mk-btn mk-queue-card-action" data-action="approve">Approve</button>
+						<button type="button" class="mk-btn mk-btn-ghost mk-queue-card-action" data-action="edit">Edit</button>
+						<button type="button" class="mk-btn mk-btn-ghost mk-queue-card-action" data-action="hold">Hold</button>
+					</div>
+				</article>
+			</li>
+		</ul>
+	</main>
+
+	<footer class="mk-footer">
+		<div class="mk-wrap" style="text-align:center">
+			Calle 29 # 29-31, Medellín, Colombia (050016)<br>
+			<a href="mailto:hello@markeleo.com">hello@markeleo.com</a>
+			· <a href="markeleo-privacy.html">Privacy</a>
+			· <a href="markeleo-terms.html">Terms</a>
+		</div>
+	</footer>
+	<script>
+	(function () {
+		var openBtn = document.getElementById('mk-open-desk-link');
+		var main = document.getElementById('campaign-queue');
+		if (openBtn && main) {
+			openBtn.addEventListener('click', function () {
+				main.hidden = false;
+				main.classList.remove('mk-queue-main--gated');
+				openBtn.textContent = 'Desk open (demo)';
+				openBtn.disabled = true;
+				main.scrollIntoView({ behavior: 'smooth', block: 'start' });
+			});
+		}
+
+		var approveAll = document.getElementById('mk-approve-all');
+		if (approveAll) {
+			approveAll.addEventListener('click', function () {
+				approveAll.textContent = 'Queued (demo)';
+			});
+		}
+		var reviewOne = document.getElementById('mk-review-one');
+		if (reviewOne) {
+			reviewOne.addEventListener('click', function () {
+				window.alert('Demo stub — wire magic links after domain (#5209)');
+			});
+		}
+
+		document.querySelectorAll('.mk-queue-card-action').forEach(function (btn) {
+			btn.addEventListener('click', function () {
+				var card = btn.closest('.mk-queue-card');
+				var action = btn.getAttribute('data-action');
+				if (!card || !action) return;
+
+				if (action === 'approve') {
+					card.classList.toggle('mk-queue-card--approved');
+					card.classList.remove('mk-queue-card--hold');
+					return;
+				}
+				if (action === 'hold') {
+					card.classList.toggle('mk-queue-card--hold');
+					card.classList.remove('mk-queue-card--approved');
+					return;
+				}
+				if (action === 'edit') {
+					window.alert('Demo stub — edits open in the full desk after magic links go live (#5209).');
+					return;
+				}
+				if (action === 'toggle-detail') {
+					var panelId = btn.getAttribute('aria-controls');
+					var panel = panelId ? document.getElementById(panelId) : null;
+					if (!panel) return;
+					var open = panel.hidden;
+					panel.hidden = !open;
+					btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+					btn.textContent = open ? 'Hide draft' : 'View draft';
+				}
+			});
+		});
+	})();
+	</script>
+</body>
+</html>
