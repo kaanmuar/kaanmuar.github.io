@@ -6612,6 +6612,50 @@
    "image": "https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/vibe-coding-core-web-vitals.jpg",
    "youtube": "",
    "cat": "Performance"
+  },
+  {
+   "id": "pick/is-your-site-ready-for-the-eu-accessibility-law",
+   "date": "2026-12-15",
+   "lang": "en",
+   "title": "Is your site ready for the EU accessibility law?",
+   "text": "What the European Accessibility Act asks of websites and online shops, the five failures I see most,...\n\nVia DEV, by Dev Simiyu, 2026-12-14.",
+   "url": "https://devrsimiyu.hashnode.dev/is-your-site-ready-for-the-eu-accessibility-law",
+   "image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fa0567eer1p71x9ipbqjn.png",
+   "youtube": "",
+   "cat": "Accessibility"
+  },
+  {
+   "id": "pick/software-testing-der-ki-agent-bekam-den-test-nicht-grun-also",
+   "date": "2026-12-15",
+   "lang": "en",
+   "title": "Software Testing: Der KI-Agent bekam den Test nicht grün, also änderte er ihn",
+   "text": "Wie Test First mit KI-Agenten gelingt und warum Tests und Features strikt getrennt bleiben müssen, erklärt Jonas Wangelin im Gespräch.\n\nVia heise Developer, 2026-12-15.",
+   "url": "https://www.heise.de/blog/Software-Testing-Der-KI-Agent-bekam-den-Test-nicht-gruen-also-aenderte-er-ihn-11560079.html",
+   "image": "https://heise.cloudimg.io/v7/_www-heise-de_/imgs/18/5/2/1/9/3/0/1/test-first-agentische-entwicklung-2560x1440-18a0e519c16ba797.jpeg?height=300&org_if_sml=1&q=75",
+   "youtube": "",
+   "cat": "Testing"
+  },
+  {
+   "id": "pick/how-small-businesses-can-build-an-seo-ready-website-with-ai",
+   "date": "2026-12-15",
+   "lang": "en",
+   "title": "How Small Businesses Can Build An SEO-Ready Website With AI",
+   "text": "Learn how to build a website with AI that customers can find, from writing the brief to the SEO checks to run before launch. The post How Small Businesses Can Build An SEO-Ready Website With AI appeared first on Search Engine Journal .\n\nVia Search Engine Journal, by Bill Schneider, 2026-12-14.",
+   "url": "https://www.searchenginejournal.com/build-seo-ai-website-bluehost-spa/600658/",
+   "image": "https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/bluehost-small-business-ai-website-seo-ready-sej.png",
+   "youtube": "",
+   "cat": "SEO"
+  },
+  {
+   "id": "pick/study-the-opportunity-in-ai-citations",
+   "date": "2026-12-15",
+   "lang": "en",
+   "title": "Study: The Opportunity in AI Citations",
+   "text": "Tom Capper analyses 10,000 prompts across ChatGPT, Gemini, and AI Mode to reveal who gets cited, why engines differ, and where your real AI visibility opportunities lie.\n\nVia Moz, by Tom Capper, 2026-12-14.",
+   "url": "https://moz.com/blog/study-opportunity-ai-citations",
+   "image": "https://moz.com/images/cms/blog/OG-Image-The-opportunity-in-AI-citations.png?w=1200&h=630&q=82&auto=format&fit=crop&dm=1796835341&s=53488fb24be5f59f2279bf435a51d20a",
+   "youtube": "",
+   "cat": "GEO"
   }
  ],
  "decisions": {
@@ -6914,6 +6958,7 @@
   "7f56d03e64f1": "approved",
   "7f6373171713": "approved",
   "7f727b7498e0": "approved",
+  "8042d8c97cb5": "approved",
   "8046877b45b7": "approved",
   "8048484e1384": "approved",
   "80941ffbb895": "approved",
@@ -7028,6 +7073,7 @@
   "b54661e00843": "approved",
   "b56c6198d692": "approved",
   "b57553fbc263": "approved",
+  "b5e08acc1273": "approved",
   "b6c79e6421e1": "approved",
   "b6d90349b47d": "approved",
   "b70335cbeee6": "approved",
@@ -7155,6 +7201,7 @@
   "e9f180f40c88": "approved",
   "ea5c3de453bd": "approved",
   "eaaddf05b61e": "approved",
+  "eb5c72affa77": "approved",
   "ec3c90e3e6f8": "approved",
   "ecb5320c72da": "approved",
   "ecfabd75d800": "approved",
@@ -7190,6 +7237,7 @@
   "f9ea1a9ccc09": "approved",
   "fa67f6a75b15": "approved",
   "fa6f9a523c4f": "approved",
+  "fb4606236550": "approved",
   "fb7e5207a03c": "approved",
   "fb8a044b4619": "approved",
   "fb951e42d650": "approved",

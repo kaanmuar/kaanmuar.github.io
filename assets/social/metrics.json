@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-15T17:14:14.776Z",
+ "updatedAt": "2026-12-15T20:30:25.896Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -2552,6 +2552,11 @@
     "comments": 1
    }
   },
+  "auto-2026-11-21/02-u-juxia-com": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-11-22/01-u-haj-gov-bh": {
    "telegram": {
     "views": 2
@@ -3972,6 +3977,11 @@
     "views": 1
    }
   },
+  "auto-2026-12-10/11-u-jrarcondicionados-com-br": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-11/01-u-kardexia-es": {
    "linkedin": {
     "impressions": 1,
@@ -4070,6 +4080,11 @@
     "views": 1
    }
   },
+  "auto-2026-12-11/09-u-kita-st-elisabeth-de": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-11/12-u-kellogg-northwestern-edu": {
    "x": {
     "impressions": 1
@@ -4115,6 +4130,11 @@
     "views": 1
    }
   },
+  "auto-2026-12-12/07-u-last-fm": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-12/12-u-lagourmeteria-com-ar": {
    "x": {
     "impressions": 1
@@ -4151,6 +4171,11 @@
    }
   },
   "auto-2026-12-13/06-u-londonsmile-co-uk": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "auto-2026-12-13/07-u-loom-com": {
    "telegram": {
     "views": 1
    }
@@ -6360,6 +6385,11 @@
     "views": 1
    }
   },
+  "runs-100/41-natgeo": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "runs-2026-10/01-govuk": {
    "telegram": {
     "views": 2
@@ -6880,7 +6910,7 @@
     "impressions": 3
    },
    "telegram": {
-    "views": 384
+    "views": 385
    },
    "reddit": {
     "likes": 1
@@ -7264,14 +7294,14 @@
    "asked": 534,
    "answered": 525,
    "insights": 525,
-   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"AMDW32QwJjXyXIB8fzN51Gu\"}"
+   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"AY2eGIEd9hg3RoyUPnhDqgK\"}"
   }
  },
  "channels": {
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2026-12-15T17:14:14.776Z",
+   "at": "2026-12-15T20:30:25.896Z",
    "history": [
     {
      "date": "2026-11-05",
