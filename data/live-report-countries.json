@@ -2167,6 +2167,19 @@
    ],
    "at": "2026-11-10"
   },
+  "bccinteractive.com": {
+   "country": "US",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry US",
+    "schema.org addressCountry US (legal/contact page)",
+    "phone +1 484-390-0696",
+    "phone +1 484-390-0696 (legal/contact page)"
+   ],
+   "at": "2026-12-15"
+  },
   "bdebooks.com": {
    "country": "BD",
    "scope": "country",
@@ -5325,6 +5338,19 @@
     "address names IE (legal/contact page)"
    ],
    "at": "2026-11-09"
+  },
+  "ddacorp.com": {
+   "country": "US",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry US",
+    "phone +1-215-355-6442",
+    "phone +12153556442 (legal/contact page)",
+    "written in en, spoken in US"
+   ],
+   "at": "2026-12-15"
   },
   "ddsn.com": {
    "country": "AU",
@@ -18955,6 +18981,19 @@
     "locale es-AR"
    ],
    "at": "2026-11-11"
+  },
+  "seolocale.com": {
+   "country": "US",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry US",
+    "schema.org addressCountry US (legal/contact page)",
+    "phone +1-215-857-8700",
+    "phone +1-215-857-8700 (legal/contact page)"
+   ],
+   "at": "2026-12-15"
   },
   "seriouseats.com": {
    "country": "US",

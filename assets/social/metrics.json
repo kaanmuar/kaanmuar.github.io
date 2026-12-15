@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-14T23:07:16.687Z",
+ "updatedAt": "2026-12-15T00:29:30.524Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -7192,17 +7192,17 @@
  },
  "pages": {
   "Facebook Page": {
-   "asked": 521,
-   "answered": 514,
-   "insights": 503,
-   "error": "Graph 429: {\"message\":\"Page Insights is temporarily rate limited. Please try again later.\",\"type\":\"GraphServiceThrottlingHttp429Exception\",\"is_transient\":true,\"code\":4,\"fbtrace_id\":\"AS9Ak_7idh1krB2zTOReolA\"}"
+   "asked": 525,
+   "answered": 516,
+   "insights": 513,
+   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"AHK_hNCZksCrORf1ObpKZPV\"}"
   }
  },
  "channels": {
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2026-12-14T23:07:16.687Z",
+   "at": "2026-12-15T00:29:30.524Z",
    "history": [
     {
      "date": "2026-11-05",
@@ -7338,6 +7338,10 @@
     },
     {
      "date": "2026-12-14",
+     "members": 3
+    },
+    {
+     "date": "2026-12-15",
      "members": 3
     }
    ]

@@ -1,5 +1,5 @@
 {
- "since": "2026-12-14T18:24:50.264Z",
+ "since": "2026-12-15T00:20:03.613Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
@@ -845,14 +845,30 @@
   "mecatecnia.com": "2026-12-14",
   "medicaldent.in": "2026-12-14",
   "mediclinic.co.za": "2026-12-14",
-  "etherstep.com": "2026-12-14"
+  "etherstep.com": "2026-12-14",
+  "dunadesign.com.br": "2026-12-15",
+  "colinatech.com.br": "2026-12-15",
+  "gv8.com.br": "2026-12-15",
+  "seolocale.com": "2026-12-15",
+  "momentumdigital.com": "2026-12-15",
+  "bccinteractive.com": "2026-12-15",
+  "ddacorp.com": "2026-12-15",
+  "opace.digital": "2026-12-15",
+  "puremarketing.uk": "2026-12-15",
+  "eastsideco.com": "2026-12-15",
+  "milenio.com": "2026-12-15",
+  "mim.gov.it": "2026-12-15"
  },
  "recent": [
-  "media-wide",
+  "ax-aria-allowed-attr--css-li-data-slide-to-0",
   "a11y-alt",
-  "ax-aria-required-children",
-  "seo-schema-props",
-  "seo-broken-links"
+  "a11y-alt",
+  "pf-img-size",
+  "a11y-labels"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2026-12-15",
+  "count": 12,
+  "at": "2026-12-15T00:21:15.306Z"
+ }
 }
