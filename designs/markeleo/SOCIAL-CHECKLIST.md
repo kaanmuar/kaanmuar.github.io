@@ -16,7 +16,9 @@ Commercial marketing operator for local SMBs and small agencies (EN / ES / PT) (
 https://markeleo.com/
 ```
 
-Append per-network UTM query strings as shown below (`utm_source` / `utm_medium=profile` / `utm_campaign=profile-link` / `utm_content=markeleo`).
+**UTM canon (Strategist Wave 3 — single convention):**  
+`utm_source=<platform>&utm_medium=profile&utm_campaign=profile-link&utm_content=markeleo`  
+Do not invent a second scheme (`social` / `wave3`) on live bios — keep this lock so analytics stay comparable.
 
 **Display name (everywhere):**
 

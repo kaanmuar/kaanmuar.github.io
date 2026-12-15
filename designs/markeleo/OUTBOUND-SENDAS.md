@@ -35,10 +35,20 @@ Send from **≥2 non-Gmail** providers (e.g. Microsoft 365 + Yahoo/Proton/iCloud
 - [ ] Subject/body intact
 - [ ] Archive headers (SPF/DKIM notes); forwarded SPF can look odd — expected with Routing
 
+## Interim reply policy (Wave 3 DONE if Send-as not yet live)
+
+Until Gmail Send-as or Workspace is verified for `hello@markeleo.com` / `sales@markeleo.com`:
+
+1. Prospects mail **`@markeleo.com`** (face CTAs). Inbound Routing delivers to the verified destination.
+2. Replies may go from the destination mailbox **for ops only** — do **not** put a personal Gmail address on the public face, contracts, or social bios.
+3. Signature on interim replies: **Markeleo** · `https://markeleo.com/` · prefer “Reply to this thread” (keeps `@markeleo.com` in the To: line for the prospect).
+4. Wave 3 DONE accepts either: **(A)** one verified Send-as for `hello@` or `sales@`, **or (B)** this interim policy logged in `GATE-LOG.md`. Operator rule still stands: DONE does **not** require Workspace DKIM.
+
 ## Status
 
 | Item | State |
 |------|--------|
 | Inbound Routing | Live |
 | Outbound send-as | **Not configured** — human Gmail/Workspace step |
+| Interim reply policy | Documented (use until Send-as verified) |
 | Primary DMARC | `p=none` (hold until outbound aligned) |

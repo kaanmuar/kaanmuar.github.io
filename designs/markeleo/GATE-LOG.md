@@ -85,7 +85,7 @@
 | Role | Vote | Fix folded |
 |------|------|------------|
 | Mentor (Gemini) | AGREE_WITH_FIX | Audit before social; www→200 |
-| Strategist | AGREE_WITH_FIX | Inbound before social; UTM convention; outbound not docs-only if send-as available |
+| Strategist | AGREE_WITH_FIX | Inbound before social; UTM canon locked; Send-as **or** interim reply policy for DONE |
 | Designer | AGREE_WITH_FIX | Visual audit merge blocker; re-smoke apex after merge |
 | Creator | AGREE_WITH_FIX | Locked copy zero-diff; re-upload Pages after merge |
 | Evaluator | AGREE_WITH_FIX | SMOKE_MUST gate; apex TLS/HSTS; mailto obfuscation accepted |
