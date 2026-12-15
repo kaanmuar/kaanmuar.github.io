@@ -380,7 +380,8 @@
 
     function homeUrl() {
         const lang = current();
-        return 'index.html?lang=' + encodeURIComponent(lang || 'en');
+        // Interactive CV is /cv.html; / is the temporary CAM links hub (#5298).
+        return 'cv.html?lang=' + encodeURIComponent(lang || 'en');
     }
 
     function goHome() {

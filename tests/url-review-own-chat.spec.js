@@ -12,7 +12,7 @@ test.describe("Conversation with a site's own chat", () => {
 				body: '{"success":false}',
 			})
 		);
-		await page.goto('/index.html?lang=en');
+		await page.goto('/cv.html?lang=en');
 
 		await expect
 			.poll(() => page.evaluate(reviewBrowser.ownLauncher, reviewBrowser.OWN_CHAT))

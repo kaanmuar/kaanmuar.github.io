@@ -27,7 +27,7 @@ test.describe('CV desktop', () => {
 
 	test('honors ?lang=de on load', async ({ page }) => {
 		await prepareCV(page, { theme: 'light' });
-		await page.goto('/index.html?lang=de');
+		await page.goto('/cv.html?lang=de');
 		await waitForCVApp(page);
 		await expect(page.locator('[data-translate-key="summary_title"]')).toHaveText(/Berufliches Profil/i);
 	});
@@ -260,7 +260,7 @@ test.describe('CV desktop', () => {
 				})
 			);
 		});
-		await page.goto('/index.html?cvpreview=1&lang=de');
+		await page.goto('/cv.html?cvpreview=1&lang=de');
 		await waitForCVApp(page);
 		await expect(page.locator('#cv-preview-banner')).toBeVisible();
 		await expect(page.locator('[data-translate-key="summary_title"]')).toHaveText(/Berufliches Profil/i);
@@ -416,7 +416,7 @@ test.describe('CV mobile', () => {
 test.describe('CV first visit', () => {
 	test('the guided tour waits for the first key press instead of opening on load', async ({ page }) => {
 		await prepareCV(page, { tour: true, theme: 'light' });
-		await page.goto('/index.html');
+		await page.goto('/cv.html');
 		await waitForCVApp(page);
 		await page.waitForTimeout(2000);
 		await expect(page.locator('html')).not.toHaveClass(/cv-tour/);

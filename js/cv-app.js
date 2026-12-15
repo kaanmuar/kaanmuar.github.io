@@ -1012,7 +1012,7 @@ function boot() {
 			const locales = { en: 'en_US', es: 'es_CO', pt: 'pt_BR', de: 'de_DE', fr: 'fr_FR', it: 'it_IT' };
 			const title = (translation && translation.page_title) || document.title;
 			const description = (translation && translation.meta_description) || '';
-			const canonicalUrl = `https://carlosandmunoz.com/${lang && lang !== 'en' ? '?lang=' + encodeURIComponent(lang) : ''}`;
+			const canonicalUrl = `https://carlosandmunoz.com/cv.html${lang && lang !== 'en' ? '?lang=' + encodeURIComponent(lang) : ''}`;
 
 			document.documentElement.lang = lang || 'en';
 			if (translation && translation.page_title) document.title = translation.page_title;
@@ -4098,7 +4098,7 @@ function boot() {
                         <h1>Carlos A. Muñoz</h1>
                         <p class="role">${this._escPrint(this._s('job_title'))}</p>
                         <p class="loc">Medellín, Colombia</p>
-                        <p class="contact">${this._printLink('mailto:kaanmuar@gmail.com', 'kaanmuar@gmail.com')} · ${this._printLink('tel:+573209191010', '+57 320 919 1010')} · ${this._printLink('https://www.linkedin.com/in/carlos-andres-m-2a60b8b/', 'linkedin.com/in/carlos-andres-m-2a60b8b')} · ${this._printLink('https://carlosandmunoz.com/', 'carlosandmunoz.com')}</p>
+                        <p class="contact">${this._printLink('mailto:kaanmuar@gmail.com', 'kaanmuar@gmail.com')} · ${this._printLink('tel:+573209191010', '+57 320 919 1010')} · ${this._printLink('https://www.linkedin.com/in/carlos-andres-m-2a60b8b/', 'linkedin.com/in/carlos-andres-m-2a60b8b')} · ${this._printLink('https://carlosandmunoz.com/cv.html', 'carlosandmunoz.com')}</p>
                     </header>
                 `);
 			blocks.push(`<h2>${this._escPrint(this._s('print_see_work', 'See the work for yourself'))}</h2>`);
@@ -4196,7 +4196,7 @@ function boot() {
                     <section class="sheet">
                         <div class="sheet-body">${parts.join('')}</div>
                         <footer class="sheet-foot">
-                            <span>Carlos A. Muñoz · ${this._printLink('https://carlosandmunoz.com/', 'carlosandmunoz.com')}</span>
+                            <span>Carlos A. Muñoz · ${this._printLink('https://carlosandmunoz.com/cv.html', 'carlosandmunoz.com')}</span>
                             <span>${index + 1} / ${pages.length}</span>
                         </footer>
                     </section>
@@ -4246,7 +4246,7 @@ function boot() {
                     <h1>Carlos A. Muñoz</h1>
                     <p>${this._escPrint(this._s('job_title'))}</p>
                     <p>Medellín, Colombia</p>
-                    <p><a href="mailto:kaanmuar@gmail.com">kaanmuar@gmail.com</a> | <a href="tel:+573209191010">+57 320 919 1010</a> | <a href="https://www.linkedin.com/in/carlos-andres-m-2a60b8b/">linkedin.com/in/carlos-andres-m-2a60b8b</a> | <a href="https://carlosandmunoz.com/">carlosandmunoz.com</a></p>
+                    <p><a href="mailto:kaanmuar@gmail.com">kaanmuar@gmail.com</a> | <a href="tel:+573209191010">+57 320 919 1010</a> | <a href="https://www.linkedin.com/in/carlos-andres-m-2a60b8b/">linkedin.com/in/carlos-andres-m-2a60b8b</a> | <a href="https://carlosandmunoz.com/cv.html">carlosandmunoz.com</a></p>
                     <h2>${this._escPrint(this._s('print_see_work', 'See the work for yourself'))}</h2>
                     <p><a href="https://carlosandmunoz.com/qa-lab.html">${this._escPrint(this._s('print_lab_name', 'QA regression lab'))}</a> — ${this._escPrint(this._s('print_lab_pitch'))}</p>
                     <p><a href="https://carlosandmunoz.com/simulador.html">${this._escPrint(this._s('print_studio_name', 'SDLC studio'))}</a> — ${this._escPrint(this._s('print_studio_pitch'))}</p>
@@ -4303,7 +4303,7 @@ function boot() {
 			lines.push(this._s('job_title'));
 			lines.push('Medellín, Colombia');
 			lines.push(
-				'kaanmuar@gmail.com | +57 320 919 1010 | https://www.linkedin.com/in/carlos-andres-m-2a60b8b/ | https://carlosandmunoz.com/'
+				'kaanmuar@gmail.com | +57 320 919 1010 | https://www.linkedin.com/in/carlos-andres-m-2a60b8b/ | https://carlosandmunoz.com/cv.html'
 			);
 			lines.push('');
 			lines.push(`## ${this._s('print_see_work', 'See the work for yourself')} ##`);

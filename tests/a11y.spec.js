@@ -107,7 +107,7 @@ function primeReview(page, { terms = true } = {}) {
 
 test.describe('Skip link', () => {
 	const pages = [
-		{ url: '/index.html', text: 'Skip to main content', target: '#main' },
+		{ url: '/cv.html', text: 'Skip to main content', target: '#main' },
 		{ url: '/qa.html', text: 'Skip to main content', target: '#suite' },
 		{ url: '/qa-lab.html', text: 'Skip to main content', target: '#lab-tools' },
 		{ url: '/simulador.html', text: 'Skip to main content', target: '#main' },
@@ -122,7 +122,7 @@ test.describe('Skip link', () => {
 
 	for (const { url, text, target } of pages) {
 		test(`${url} starts with a skip link to the main content`, async ({ page }) => {
-			if (url === '/index.html') await prepareCV(page);
+			if (url === '/cv.html') await prepareCV(page);
 			else await skipSiteTours(page);
 			await primeReview(page);
 			await page.goto(url);

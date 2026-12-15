@@ -136,7 +136,7 @@ test.describe('CV regression lab', () => {
 
 	test('back control returns to the CV', async ({ page }) => {
 		await page.locator('#homeBtn').click();
-		await expect(page).toHaveURL(/index\.html/);
+		await expect(page).toHaveURL(/cv\.html/);
 		await expect(page.locator('.main-container')).toBeVisible();
 	});
 

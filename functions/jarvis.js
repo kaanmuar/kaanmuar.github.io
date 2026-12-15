@@ -18,7 +18,7 @@ const PROPERTY = '495572902';
 const REPO = 'kaanmuar/kaanmuar.github.io';
 const ORIGIN = 'https://carlosandmunoz.com';
 const PAGES = [
-	{ product: 'cv', name: 'CV', url: ORIGIN + '/' },
+	{ product: 'cv', name: 'CV', url: ORIGIN + '/cv.html' },
 	{ product: 'studio', name: 'QA Studio', url: ORIGIN + '/simulador.html' },
 	{ product: 'lab', name: 'QA Lab', url: ORIGIN + '/qa-lab.html' },
 	{ product: 'review', name: 'URL Review', url: ORIGIN + '/qa-review.html' },
@@ -1017,7 +1017,7 @@ async function speed(core, env) {
 	);
 	let crux = null;
 	try {
-		crux = await core.cruxHistory(ORIGIN + '/', env.CRUX_KEY || key);
+		crux = await core.cruxHistory(ORIGIN + '/cv.html', env.CRUX_KEY || key);
 	} catch (error) {
 		crux = { ok: false, error: String(error.message || error).slice(0, 160) };
 	}

@@ -20,6 +20,7 @@ const ORIGIN = "https://carlosandmunoz.com";
 // Same public pages Jarvis watches (functions/jarvis.js PAGES). expected defaults to 200 in checkEndpoints.
 export const DEFAULT_ENDPOINTS = [
   ORIGIN + "/",
+  ORIGIN + "/cv.html",
   ORIGIN + "/simulador.html",
   ORIGIN + "/qa-lab.html",
   ORIGIN + "/qa-review.html",

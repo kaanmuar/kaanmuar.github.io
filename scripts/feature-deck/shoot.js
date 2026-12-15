@@ -25,7 +25,7 @@ const shots = [
 	{ n: 'social', u: '/qa-review-social.html', wait: 5000 },
 	{ n: 'lab', u: '/qa-lab.html', wait: 4000, closeTour: true },
 	{ n: 'studio', u: '/simulador.html', wait: 4000, closeTour: true },
-	{ n: 'cv', u: '/index.html', wait: 4500 },
+	{ n: 'cv', u: '/cv.html', wait: 4500 },
 	{ n: 'book', u: '/book.html', wait: 4000 },
 	{ n: 'cyber', u: '/cyber-attacks.html', wait: 8000 },
 	{ n: 'hub', u: '/qa.html', wait: 3500 },
@@ -33,7 +33,7 @@ const shots = [
 	{ n: 'legal', u: '/qa-review-legal.html', wait: 3500 },
 	{ n: 'faces-gallery', u: '/designs/faces/index.html', wait: 5000 },
 	{ n: 'es', u: '/qa-review-es.html', wait: 3500 },
-	{ n: 'cv-phone', u: '/index.html', wait: 4500, phone: true },
+	{ n: 'cv-phone', u: '/cv.html', wait: 4500, phone: true },
 ];
 
 async function one(s) {

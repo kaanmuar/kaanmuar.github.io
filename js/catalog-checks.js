@@ -38,7 +38,7 @@
 		'mailto:kaanmuar@gmail.com',
 		'tel:+573209191010',
 		'https://www.linkedin.com/in/carlos-andres-m-2a60b8b/',
-		'https://carlosandmunoz.com/',
+		'https://carlosandmunoz.com/cv.html',
 		'https://carlosandmunoz.com/qa-lab.html',
 		'https://carlosandmunoz.com/simulador.html',
 	];
@@ -169,6 +169,7 @@
 		'SMK-01': async function () {
 			var paths = [
 				'index.html',
+				'cv.html',
 				'simulador.html',
 				'admin.html',
 				'qa-lab.html',
@@ -762,7 +763,7 @@
 					assert(/id="admin-login-btn/.test(tag), label + ' admin href is not the login control');
 				});
 			}
-			loginOnly(await textOf('index.html'), 2, 'CV');
+			loginOnly(await textOf('cv.html'), 2, 'CV');
 			loginOnly(await textOf('simulador.html'), 1, 'studio');
 			loginOnly(await textOf('qa-lab.html'), 1, 'lab');
 			return 'login control only';
@@ -998,7 +999,7 @@
 			return 'login + back at ' + global.innerWidth + 'px';
 		},
 		'PERF-01': async function () {
-			return withinBudget('/', 'Carlos Muñoz');
+			return withinBudget('/cv.html', 'Carlos Muñoz');
 		},
 		'PERF-02': async function () {
 			return withinBudget('/qa-lab.html', 'The suite I run on this CV');
@@ -1066,7 +1067,7 @@
 			var xml = await textOf('sitemap.xml');
 			var doc = new DOMParser().parseFromString(xml, 'text/xml');
 			var pages = [
-				'https://carlosandmunoz.com/',
+				'https://carlosandmunoz.com/cv.html',
 				'https://carlosandmunoz.com/simulador.html',
 				'https://carlosandmunoz.com/qa-lab.html',
 			];

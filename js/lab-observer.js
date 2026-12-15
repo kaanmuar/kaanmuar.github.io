@@ -193,7 +193,7 @@
 		}
 		if (!blank) return false;
 		reloaded = id;
-		iframe.src = 'index.html';
+		iframe.src = 'cv.html';
 		return true;
 	}
 

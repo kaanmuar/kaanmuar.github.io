@@ -172,7 +172,7 @@ function jsonLd(face, url, copy) {
 				name: fill(copy.title, face),
 				description: fill(copy.description, face),
 				inLanguage: face.lang,
-				isPartOf: { '@type': 'WebSite', '@id': SITE + '#website', name: 'Carlos A. Muñoz — Interactive CV', url: SITE },
+				isPartOf: { '@type': 'WebSite', '@id': SITE + '#website', name: 'Carlos A. Muñoz — Interactive CV', url: SITE + 'cv.html' },
 				image: SITE + 'assets/share/' + face.handle + '.jpg',
 				mainEntity: { '@id': url + '#face' },
 				breadcrumb: { '@id': url + '#breadcrumb' },
@@ -374,7 +374,7 @@ ${more.map((text, i) => '        <p class="face-lede" lang="' + face.langs[i + 1
     <p class="face-footer-title">${esc(copy.accounts)}</p>
     ${Object.values(faces.FACES).map(footerLine).join('\n    ')}
     ${channelsLine(ui.nav.live, 'qa-review' + sfx + '.html#live-reports')}
-    <p><a href="qa-review${sfx}.html">${esc(ui.nav.review)}</a> · <a href="qa-review-legal.html?lang=${lang}">${esc(ui.legal)}</a> · <a href="accessibility.html?lang=${lang}">${esc(ui.accessibility)}</a> · <a href="index.html">Carlos A. Muñoz, CV</a></p>
+    <p><a href="qa-review${sfx}.html">${esc(ui.nav.review)}</a> · <a href="qa-review-legal.html?lang=${lang}">${esc(ui.legal)}</a> · <a href="accessibility.html?lang=${lang}">${esc(ui.accessibility)}</a> · <a href="cv.html">Carlos A. Muñoz, CV</a></p>
 </footer>
 <script type="module" src="js/fusion/boot.js?v=${version('js/fusion/boot.js')}"></script>
 </body>

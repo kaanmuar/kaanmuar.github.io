@@ -61,7 +61,7 @@ test('private ?report= links, missing ?live=, and unknown ids return null so gen
 
 test('live audit fixes: ProfessionalService has address, book/explorer exceed 150 static words, face titles fit <60 chars, and PHISHSTATS_KEY is optional', () => {
 	const root = path.join(__dirname, '../..');
-	const indexHtml = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+	const indexHtml = fs.readFileSync(path.join(root, 'cv.html'), 'utf8');
 	const serviceJson = JSON.parse(
 		indexHtml.match(/<script type="application\/ld\+json" id="service-structured-data">([\s\S]*?)<\/script>/)[1]
 	);

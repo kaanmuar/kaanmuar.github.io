@@ -5,6 +5,7 @@ test.describe('Smoke and assets', () => {
 	test('public pages return 200', async ({ request }) => {
 		for (const path of [
 			'/index.html',
+			'/cv.html',
 			'/simulador.html',
 			'/qa-lab.html',
 			'/qa.html',

@@ -66,7 +66,7 @@
 		'mailto:kaanmuar@gmail.com',
 		'tel:+573209191010',
 		'https://www.linkedin.com/in/carlos-andres-m-2a60b8b/',
-		'https://carlosandmunoz.com/',
+		'https://carlosandmunoz.com/cv.html',
 		'https://carlosandmunoz.com/qa-lab.html',
 		'https://carlosandmunoz.com/simulador.html',
 	];
@@ -144,7 +144,7 @@
 	}
 
 	function langPath(code) {
-		return code && code !== 'en' ? 'index.html?lang=' + code : 'index.html';
+		return code && code !== 'en' ? 'cv.html?lang=' + code : 'cv.html';
 	}
 
 	async function summaryTitle(cv, code) {
@@ -236,12 +236,13 @@
 			fw: ['Playwright', 'Cypress'],
 			title: 'Public surfaces return 200',
 			where:
-				'index.html, simulador.html, admin.html, style.css, css/cv.css, js/cv-data.js, js/cv-app.js, favicon.svg, robots.txt, sitemap.xml',
+				'index.html, cv.html, simulador.html, admin.html, style.css, css/cv.css, js/cv-data.js, js/cv-app.js, favicon.svg, robots.txt, sitemap.xml',
 			when: 'Before any UI interaction — health of the published tree.',
 			how: 'GET each path and assert status 200.',
 			async run() {
 				const paths = [
 					'index.html',
+					'cv.html',
 					'simulador.html',
 					'admin.html',
 					'qa-lab.html',
@@ -320,7 +321,7 @@
 			layer: 'Functional',
 			fw: ['Playwright', 'Cypress'],
 			title: 'A random language loads from the address, then the original returns',
-			where: '/index.html?lang= and [data-translate-key=summary_title]',
+			where: '/cv.html?lang= and [data-translate-key=summary_title]',
 			when: 'Cold load with a native language chosen at random.',
 			how: 'The summary title matches that language, then the language that was on screen at the start is restored.',
 			async run({ cv, loadCv }) {
@@ -519,11 +520,11 @@
 			layer: 'Functional',
 			fw: ['Playwright', 'Cypress'],
 			title: '?topic=qa deep-links the competency filter',
-			where: '/index.html?topic=qa',
+			where: '/cv.html?topic=qa',
 			when: 'Cold load with a topic query.',
 			how: 'html.topic-focus; QA pressed; ISTQB education row is a topic-match.',
 			async run({ loadCv }) {
-				const cv = await loadCv('index.html?topic=qa');
+				const cv = await loadCv('cv.html?topic=qa');
 				await wait(200);
 				assert(cv.document.documentElement.classList.contains('topic-focus'), 'deep link did not focus');
 				assert(
@@ -805,7 +806,7 @@
 			title: 'CV is indexable with canonical and JSON-LD',
 			where: 'meta robots, link[rel=canonical], #person-structured-data',
 			when: 'CV head is parsed.',
-			how: 'index present; canonical points at carlosandmunoz.com; JSON-LD names Carlos and 18 years/años.',
+			how: 'index present; canonical points at qalabreview.com; JSON-LD names Carlos and 18 years/años.',
 			async run({ cv }) {
 				const robots = cv.document.querySelector('meta[name="robots"]').content;
 				assert(/index/i.test(robots), 'CV not indexable');
@@ -837,12 +838,12 @@
 			layer: 'Security',
 			fw: ['Playwright', 'Cypress'],
 			title: 'lang query does not execute script',
-			where: 'index.html?lang=<script>alert(1)</script>',
+			where: 'cv.html?lang=<script>alert(1)</script>',
 			when: 'Hostile query is applied on load.',
 			how: 'No dialog; main container still renders.',
 			async run({ loadCv }) {
 				const hits = [];
-				const cv = await loadCv('index.html?lang=%3Cscript%3Ealert(1)%3C/script%3E', (win) => {
+				const cv = await loadCv('cv.html?lang=%3Cscript%3Ealert(1)%3C/script%3E', (win) => {
 					win.alert = (msg) => hits.push(msg);
 				});
 				assert(cv.document.querySelector('.main-container'), 'CV failed to render');
@@ -860,7 +861,7 @@
 			how: 'Each public page links to admin.html only from its Login control.',
 			async run() {
 				const pages = [
-					['index.html', 2],
+					['cv.html', 2],
 					['simulador.html', 1],
 					['qa-lab.html', 1],
 				];
@@ -1131,12 +1132,12 @@
 			layer: 'Mobile',
 			fw: ['Playwright', 'Cypress', 'Robot'],
 			title: 'CV phone chrome shows tools, studio, and lab',
-			where: 'index.html @ 390×844 · .mobile-toolbar, #sim-launch-btn-mobile, #qa-lab-btn-mobile',
+			where: 'cv.html @ 390×844 · .mobile-toolbar, #sim-launch-btn-mobile, #qa-lab-btn-mobile',
 			when: 'Narrow viewport — md breakpoint hidden desktop header.',
 			how: 'iframe innerWidth ≤ 430; mobile toolbar displayed; studio and lab launchers present.',
 			async run({ loadCv, setPhoneFrame }) {
 				setPhoneFrame();
-				const cv = await loadCv('index.html');
+				const cv = await loadCv('cv.html');
 				assert(cv.window.innerWidth <= 430, 'iframe not phone-wide: ' + cv.window.innerWidth);
 				const tb = cv.document.querySelector('.mobile-toolbar');
 				assert(tb, 'mobile toolbar missing');
@@ -1151,12 +1152,12 @@
 			layer: 'Mobile',
 			fw: ['Playwright', 'Cypress', 'Robot'],
 			title: 'CV does not spill sideways on a phone',
-			where: 'index.html documentElement.scrollWidth vs innerWidth',
+			where: 'cv.html documentElement.scrollWidth vs innerWidth',
 			when: 'After first paint at 390px.',
 			how: 'scrollWidth ≤ innerWidth + 2.',
 			async run({ loadCv, setPhoneFrame }) {
 				setPhoneFrame();
-				const cv = await loadCv('index.html');
+				const cv = await loadCv('cv.html');
 				const extra = cv.document.documentElement.scrollWidth - cv.window.innerWidth;
 				assert(extra <= 2, 'horizontal overflow ' + extra + 'px');
 				return 'overflow-x ' + extra + 'px';
@@ -1723,11 +1724,11 @@
 			layer: 'Performance',
 			fw: ['k6', 'JMeter', 'Gatling'],
 			title: 'CV page answers inside the latency budget',
-			where: '/ , k6/load.js , jmeter/load.jmx , gatling/src/test/java/CvLoad.java',
+			where: '/cv.html , k6/load.js , jmeter/load.jmx , gatling/src/test/java/CvLoad.java',
 			when: 'One request in the lab. k6, JMeter, and Gatling each repeat it with 8 virtual users for 20 seconds.',
-			how: 'GET / returns 200, includes Carlos Muñoz, and finishes under 1500 ms. Each load tool fails when any request fails, checks drop below 99%, or p95 exceeds 2500 ms.',
+			how: 'GET /cv.html returns 200, includes Carlos Muñoz, and finishes under 1500 ms. Each load tool fails when any request fails, checks drop below 99%, or p95 exceeds 2500 ms.',
 			async run() {
-				return withinBudget('/', 'Carlos Muñoz');
+				return withinBudget('/cv.html', 'Carlos Muñoz');
 			},
 		},
 		{
@@ -1843,7 +1844,7 @@
 				const xml = await fetchText('sitemap.xml');
 				const doc = new DOMParser().parseFromString(xml, 'text/xml');
 				const pages = [
-					'https://carlosandmunoz.com/',
+					'https://carlosandmunoz.com/cv.html',
 					'https://carlosandmunoz.com/simulador.html',
 					'https://carlosandmunoz.com/qa-lab.html',
 				];
@@ -2213,87 +2214,87 @@
 
 	const REPO = 'https://github.com/kaanmuar/kaanmuar.github.io';
 	const BRANCH = 'main';
-	const LAB_LINE = {
+				const LAB_LINE = {
 		'SMK-01': 234,
-		'SMK-02': 261,
-		'FN-01': 276,
-		'FN-02': 299,
-		'FN-03': 319,
-		'FN-04': 342,
-		'FN-05': 359,
-		'FN-06': 374,
-		'FN-15': 403,
-		'FN-16': 447,
-		'FN-17': 466,
-		'FN-18': 486,
-		'FN-19': 518,
-		'FN-20': 539,
-		'FN-21': 559,
-		'FN-22': 580,
-		'FN-07': 605,
-		'FN-08': 622,
-		'FN-09': 639,
-		'FN-10': 654,
-		'FN-11': 668,
-		'FN-12': 683,
-		'FN-13': 698,
-		'FN-14': 720,
-		'FN-23': 1259,
-		'FN-24': 1281,
-		'FN-25': 1302,
-		'FN-26': 1358,
-		'FN-27': 1383,
-		'FN-28': 1410,
-		'FN-29': 1510,
-		'FN-30': 1532,
-		'FN-31': 1563,
-		'FN-32': 1578,
-		'FN-33': 1619,
-		'FN-34': 1705,
-		'STU-04': 1602,
-		'STU-05': 1639,
-		'STU-06': 1656,
-		'STU-07': 1673,
-		'SEC-01': 754,
-		'SEC-02': 771,
-		'SEC-03': 788,
-		'SEC-04': 802,
-		'SEC-05': 821,
-		'SEC-06': 836,
-		'SEC-07': 854,
-		'SEC-08': 880,
-		'ADM-01': 1033,
-		'ADM-02': 1048,
-		'ADM-03': 1063,
-		'STU-01': 1078,
-		'STU-02': 1093,
-		'STU-03': 1113,
-		'MOB-01': 1130,
-		'MOB-02': 1150,
-		'MOB-03': 1166,
-		'MOB-04': 1189,
-		'MOB-05': 1211,
-		'MOB-06': 1235,
-		'PERF-01': 1722,
-		'PERF-02': 1734,
-		'PERF-03': 1746,
-		'PERF-04': 1758,
-		'SMK-03': 1772,
-		'SEC-09': 1835,
-		'FN-35': 1863,
-		'FN-36': 1882,
-		'FN-37': 1907,
-		'FN-38': 1948,
-		'STU-08': 1996,
-		'STU-09': 2023,
-		'FN-39': 2047,
-		'FN-40': 2069,
-		'FN-41': 2103,
-		'FN-42': 2118,
-		'PERF-05': 2159,
-		'PERF-06': 2171,
-		'PERF-07': 2185,
-		'PERF-08': 2199,
+		'SMK-02': 262,
+		'FN-01': 277,
+		'FN-02': 300,
+		'FN-03': 320,
+		'FN-04': 343,
+		'FN-05': 360,
+		'FN-06': 375,
+		'FN-15': 404,
+		'FN-16': 448,
+		'FN-17': 467,
+		'FN-18': 487,
+		'FN-19': 519,
+		'FN-20': 540,
+		'FN-21': 560,
+		'FN-22': 581,
+		'FN-07': 606,
+		'FN-08': 623,
+		'FN-09': 640,
+		'FN-10': 655,
+		'FN-11': 669,
+		'FN-12': 684,
+		'FN-13': 699,
+		'FN-14': 721,
+		'FN-23': 1260,
+		'FN-24': 1282,
+		'FN-25': 1303,
+		'FN-26': 1359,
+		'FN-27': 1384,
+		'FN-28': 1411,
+		'FN-29': 1511,
+		'FN-30': 1533,
+		'FN-31': 1564,
+		'FN-32': 1579,
+		'FN-33': 1620,
+		'FN-34': 1706,
+		'STU-04': 1603,
+		'STU-05': 1640,
+		'STU-06': 1657,
+		'STU-07': 1674,
+		'SEC-01': 755,
+		'SEC-02': 772,
+		'SEC-03': 789,
+		'SEC-04': 803,
+		'SEC-05': 822,
+		'SEC-06': 837,
+		'SEC-07': 855,
+		'SEC-08': 881,
+		'ADM-01': 1034,
+		'ADM-02': 1049,
+		'ADM-03': 1064,
+		'STU-01': 1079,
+		'STU-02': 1094,
+		'STU-03': 1114,
+		'MOB-01': 1131,
+		'MOB-02': 1151,
+		'MOB-03': 1167,
+		'MOB-04': 1190,
+		'MOB-05': 1212,
+		'MOB-06': 1236,
+		'PERF-01': 1723,
+		'PERF-02': 1735,
+		'PERF-03': 1747,
+		'PERF-04': 1759,
+		'SMK-03': 1773,
+		'SEC-09': 1836,
+		'FN-35': 1864,
+		'FN-36': 1883,
+		'FN-37': 1908,
+		'FN-38': 1949,
+		'STU-08': 1997,
+		'STU-09': 2024,
+		'FN-39': 2048,
+		'FN-40': 2070,
+		'FN-41': 2104,
+		'FN-42': 2119,
+		'PERF-05': 2160,
+		'PERF-06': 2172,
+		'PERF-07': 2186,
+		'PERF-08': 2200,
 	};
 	const SRC = {
 		'SMK-01': { Playwright: ['tests/smoke.spec.js', 5] },
@@ -5206,7 +5207,7 @@
 					iframe.src = 'admin.html';
 				});
 			try {
-				let cv = await loadCv('index.html');
+				let cv = await loadCv('cv.html');
 				await fn({
 					cv,
 					loadCv: async (path, before) => {
@@ -5214,7 +5215,7 @@
 						return cv;
 					},
 					reloadCv: async () => {
-						cv = await loadCv(iframe.src.replace(location.origin + '/', '') || 'index.html');
+						cv = await loadCv(iframe.src.replace(location.origin + '/', '') || 'cv.html');
 						return cv;
 					},
 					loadAdmin,
@@ -5540,7 +5541,7 @@
 								iframe.style.maxWidth = desktopFrame.maxWidth;
 							}
 							const src = iframe.getAttribute('src') || '';
-							if (!/index\.html/i.test(src)) ctx.cv = await ctx.loadCv('index.html');
+							if (!/index\.html/i.test(src)) ctx.cv = await ctx.loadCv('cv.html');
 							else ctx.cv = { window: iframe.contentWindow, document: iframe.contentDocument };
 							this.selectedId = c.id;
 							this.renderCatalog();
@@ -6675,7 +6676,7 @@
 				home.onclick = (e) => {
 					e.preventDefault();
 					if (global.SiteI18n) SiteI18n.goHome();
-					else location.href = 'index.html';
+					else location.href = 'cv.html';
 				};
 			}
 			const studio = document.getElementById('studio-link');
@@ -6739,7 +6740,7 @@
 			mountLabGuide();
 			this.mountLanguageMenu();
 			const sut = document.getElementById('sut');
-			if (sut && !sut.getAttribute('src')) sut.src = 'index.html';
+			if (sut && !sut.getAttribute('src')) sut.src = 'cv.html';
 			if (/autorun=1/.test(location.search)) this.runIds(CASES.map((c) => c.id));
 		},
 	};

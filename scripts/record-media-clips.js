@@ -32,7 +32,7 @@ async function startServer() {
 	});
 	for (let i = 0; i < 60; i++) {
 		try {
-			const res = await fetch(BASE + '/index.html');
+			const res = await fetch(BASE + '/cv.html');
 			if (res.ok) return server;
 		} catch (err) {
 			/* not up yet */

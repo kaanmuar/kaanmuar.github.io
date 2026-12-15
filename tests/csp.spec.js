@@ -50,7 +50,7 @@ test.describe('Content-Security-Policy', () => {
 			localStorage.setItem('site-analytics', 'allow');
 			sessionStorage.setItem('hasSeenTour', 'true');
 		});
-		await page.goto('/index.html?lang=ja', { waitUntil: 'load' });
+		await page.goto('/cv.html?lang=ja', { waitUntil: 'load' });
 		const loaded = await page
 			.waitForFunction(() => document.documentElement.classList.contains('translated-ltr'), null, { timeout: 30000 })
 			.then(
