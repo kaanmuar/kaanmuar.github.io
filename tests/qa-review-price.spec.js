@@ -20,14 +20,15 @@ const FIRST = { billing: 'scope', free: false, percent: 0, ...GATES_FIRST };
 const RETURNING_OPEN = { billing: 'run', free: false, percent: 10, ...GATES_OPEN };
 
 // The server is mocked: /standing says how this browser is billed and /checkout/quote prices the run.
-async function open(page, { standing, quote, review, query = '', file = '/qa-review.html' }) {
+async function open(page, { standing, quote, review, query = '', file = '/qa-review.html', skipTerms = false } = {}) {
 	const store = auth.memoryStore();
 	const started = await auth.startEmail(store, { email: 'ana@example.com', deviceKey: ANA, ip: '1.1.1.1' });
 	const signed = await auth.finishEmail(store, { id: started.id, code: started.code, deviceKey: ANA });
 	await page.addInitScript(
-		({ version, session }) => {
+		({ version, session, skipTerms: noTerms }) => {
 			try {
-				sessionStorage.setItem('qa-review-terms', version);
+				if (!noTerms) sessionStorage.setItem('qa-review-terms', version);
+				else sessionStorage.removeItem('qa-review-terms');
 				localStorage.setItem('hasSeenReviewTour', 'true');
 				localStorage.setItem('qa-review-analytics', 'necessary');
 				localStorage.setItem(
@@ -39,7 +40,7 @@ async function open(page, { standing, quote, review, query = '', file = '/qa-rev
 				/* storage is optional */
 			}
 		},
-		{ version: TERMS, session: signed.session }
+		{ version: TERMS, session: signed.session, skipTerms }
 	);
 	const seen = { runs: [], quotes: [], standing: 0 };
 	await page.route(/ipwho\.is/, (route) =>
@@ -161,6 +162,21 @@ test.describe('Price tags on the review form', () => {
 		await expect(page.locator('#scope-depth option[value="2"]')).toBeEnabled();
 		await expect(page.locator('#scope-depth option[value="3"]')).toBeDisabled();
 		await expect(page.locator('#fw-picker .price-tag')).toHaveCount(0);
+	});
+
+	test('accepting terms re-enables scope selects for a first unpaid run (#5315)', async ({ page }) => {
+		await page.emulateMedia({ reducedMotion: 'reduce' });
+		await open(page, { standing: FIRST, skipTerms: true });
+		await expect.poll(async () => page.locator('#scope-pages').isDisabled()).toBe(true);
+		await expect.poll(async () => page.locator('#scope-depth').isDisabled()).toBe(true);
+		await page.evaluate(() => window.ReviewTerms.ensure(() => {}));
+		await expect(page.locator('#gate')).toBeVisible();
+		await page.locator('#terms-all').check();
+		await page.locator('#accept').click();
+		await expect(page.locator('#gate')).toBeHidden();
+		await expect.poll(async () => page.locator('#scope-pages').isEnabled()).toBe(true);
+		await expect.poll(async () => page.locator('#scope-depth').isEnabled()).toBe(true);
+		await expect(page.locator('#scope-pages option[value="40"]')).toBeDisabled();
 	});
 
 	test('a free account sees no tag at all', async ({ page }) => {

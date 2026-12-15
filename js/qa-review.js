@@ -346,6 +346,8 @@
 
 	function enableApp() {
 		fields().forEach((el) => {
+			// Scope stays locked until terms (#5315); paintUnpaidGates keeps unpaid locks after that.
+			if (!termsOk && (el.id === 'scope-pages' || el.id === 'scope-depth')) return;
 			el.disabled = false;
 		});
 		reasonBox.disabled = true;
@@ -435,6 +437,7 @@
 		} catch (error) {
 			/* this page still knows they were accepted */
 		}
+		paintUnpaidGates();
 		const then = afterTerms;
 		afterTerms = null;
 		closeGate();
