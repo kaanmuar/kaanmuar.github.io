@@ -289,6 +289,66 @@ Analizza il tuo sito: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/01-u-etherstep-com.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
+      <title>colinatech.com.br: 49. Il divario: il consenso.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-15/02-u-colinatech-com-br-it.html</link>
+      <guid isPermaLink="false">auto-2026-12-15/02-u-colinatech-com-br-it</guid>
+      <pubDate>Tue, 15 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Revisione di sito</category>
+      <category>Requested</category>
+      <description>Ogni link interno aperto ha risposto, e i crawler di ricerca e delle risposte AI possono leggere la pagina iniziale. Ma i tag di monitoraggio vengono caricati senza uno strumento di consenso nella pagina.
+
+Porta avanti questo: Carica il monitoraggio solo dopo una scelta di consenso oppure utilizza la modalità di consenso v2 in modo che i tag lo attendano.
+
+Un'analisi automatizzata delle pagine pubbliche il 14 dicembre 2026, richiesta tramite QA-lab URL Review. Uno sguardo iniziale, non un giudizio.
+Rapporto completo: https://carlosandmunoz.com/qa-review.html?live=u-colinatech-com-br
+
+Analizza il tuo sito: https://carlosandmunoz.com/qa-review.html
+
+#Analytics #SoftwareTesting #SRE #QA #Privacy #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/02-u-colinatech-com-br.jpg" length="234890" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/02-u-colinatech-com-br.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>gv8.com.br: 62. La lacuna: il testo alt.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-15/03-u-gv8-com-br-it.html</link>
+      <guid isPermaLink="false">auto-2026-12-15/03-u-gv8-com-br-it</guid>
+      <pubDate>Tue, 15 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Revisione di sito</category>
+      <category>Requested</category>
+      <description>Ogni link interno aperto ha risposto, e i crawler di ricerca e delle risposte AI possono leggere la pagina iniziale. Ma 90 immagini non hanno l’attributo alt.
+
+Cosa cambiare: Descrivi nell’attributo alt cosa mostra ogni immagine e usa alt=&quot;&quot; su quelle solo decorative.
+
+Un'analisi automatizzata delle pagine pubbliche il 14 dicembre 2026, richiesta tramite QA-lab URL Review. Uno sguardo iniziale, non un giudizio.
+Rapporto completo: https://carlosandmunoz.com/qa-review.html?live=u-gv8-com-br
+
+Analizza il tuo sito: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #JavaScript #WebDev #QA #A11y #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/03-u-gv8-com-br.jpg" length="228336" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/03-u-gv8-com-br.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>seolocale.com: 65. Il divario: il consenso.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-15/04-u-seolocale-com-it.html</link>
+      <guid isPermaLink="false">auto-2026-12-15/04-u-seolocale-com-it</guid>
+      <pubDate>Tue, 15 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Revisione di sito</category>
+      <category>Requested</category>
+      <description>Ogni link interno aperto ha risposto, e i crawler di ricerca e delle risposte AI possono leggere la pagina iniziale. Ma i tag di monitoraggio vengono caricati senza uno strumento di consenso nella pagina.
+
+Lezione: Carica il monitoraggio solo dopo una scelta di consenso oppure utilizza la modalità di consenso v2 in modo che i tag lo attendano.
+
+Un'analisi automatizzata delle pagine pubbliche il 14 dicembre 2026, richiesta tramite QA-lab URL Review. Uno snapshot di partenza, non un verdetto.
+Report: https://carlosandmunoz.com/qa-review.html?live=u-seolocale-com
+
+Analizza il tuo sito: https://carlosandmunoz.com/qa-review.html
+
+#Analytics #SoftwareTesting #SRE #QA #Privacy #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/04-u-seolocale-com.jpg" length="233751" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/04-u-seolocale-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
       <title>La sitemap di MinEducación elenca il vecchio indirizzo.</title>
       <link>https://carlosandmunoz.com/social/runs-100/49-mineducacion-it.html</link>
       <guid isPermaLink="false">runs-100/49-mineducacion-it</guid>
@@ -939,66 +999,6 @@ Analizza il tuo sito: https://carlosandmunoz.com/qa-review.html
 #Accessibility #Programming #OpenSource #QA #A11y #QAlab</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-12/feed/06-u-laprovence-com.jpg" length="236050" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-12/feed/06-u-laprovence-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>lascanasrestaurant.com: 56. Il divario: i formati delle immagini.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-12/12-u-lascanasrestaurant-com-it.html</link>
-      <guid isPermaLink="false">auto-2026-12-12/12-u-lascanasrestaurant-com-it</guid>
-      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Revisione di sito</category>
-      <category>Requested</category>
-      <description>Ogni link interno aperto ha risposto, e i crawler di ricerca e delle risposte AI possono leggere la pagina iniziale. Ma le immagini 33 non vengono servite come WebP o AVIF.
-
-Porta avanti questo: Servire WebP o AVIF dal CDN o dal servizio immagini; è circa 30% più piccolo del JPEG con la stessa qualità.
-
-Un'analisi automatizzata delle pagine pubbliche il 12 dicembre 2026, richiesta tramite QA-lab URL Review. Un’analisi iniziale, non una decisione finale.
-Il report completo: https://carlosandmunoz.com/qa-review.html?live=u-lascanasrestaurant-com
-
-Analizza il tuo sito: https://carlosandmunoz.com/qa-review.html
-
-#WebPerformance #Cloudflare #SoftwareTesting #QA #Images #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-12/feed/12-u-lascanasrestaurant-com.jpg" length="252636" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-12/feed/12-u-lascanasrestaurant-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Segnato 50 su 100. La lacuna: i campi schema.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-13/02-u-london-electricians-247-co-uk-it.html</link>
-      <guid isPermaLink="false">auto-2026-12-13/02-u-london-electricians-247-co-uk-it</guid>
-      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Revisione di sito</category>
-      <category>Requested</category>
-      <description>Ogni link interno aperto ha risposto, e i crawler di ricerca e delle risposte AI possono leggere la pagina iniziale. Ma a 20 elementi di dati strutturati manca una proprietà che Google si aspetta.
-
-Lezione: Compila le proprietà obbligatorie di ogni tipo JSON-LD, poi testalo nel Rich Results Test.
-
-Un'analisi automatizzata delle pagine pubbliche il 13 dicembre 2026, richiesta tramite QA-lab URL Review. Uno sguardo iniziale, non un giudizio.
-Apri il report completo: https://carlosandmunoz.com/qa-review.html?live=u-london-electricians-247-co-uk
-
-Analizza il tuo sito: https://carlosandmunoz.com/qa-review.html
-
-#StructuredData #Automation #SoftwareTesting #QA #SEO #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/02-u-london-electricians-247-co-uk.jpg" length="242779" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/02-u-london-electricians-247-co-uk.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>londonelectrics.ltd: 49. La lacuna: i campi schema.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-13/05-u-londonelectrics-ltd-it.html</link>
-      <guid isPermaLink="false">auto-2026-12-13/05-u-londonelectrics-ltd-it</guid>
-      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Revisione di sito</category>
-      <category>Requested</category>
-      <description>Ogni link interno aperto ha risposto, e i crawler di ricerca e delle risposte AI possono leggere la pagina iniziale. Ma a 4 elementi di dati strutturati manca una proprietà che Google si aspetta.
-
-Lezione: Compila le proprietà obbligatorie di ogni tipo JSON-LD, poi testalo nel Rich Results Test.
-
-Un'analisi automatizzata delle pagine pubbliche il 13 dicembre 2026, richiesta tramite QA-lab URL Review. Uno snapshot di partenza, non un verdetto.
-Report: https://carlosandmunoz.com/qa-review.html?live=u-londonelectrics-ltd
-
-Analizza il tuo sito: https://carlosandmunoz.com/qa-review.html
-
-#StructuredData #DevOps #SEO #QA #GEO #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/05-u-londonelectrics-ltd.jpg" length="246148" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/05-u-londonelectrics-ltd.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

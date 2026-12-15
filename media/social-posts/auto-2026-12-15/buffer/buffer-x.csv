@@ -1,0 +1,67 @@
+Text,Image URL,Tags,Posting Time
+"dunadesign.com.br: 62. The gap: duplicate tags.
+
+Load each measurement tag once, from one place, so every visit counts once.
+
+carlosandmunoz.com/qa-review?live=u-dunadesign-com-br&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-dunadesign-com-br
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/01-u-dunadesign-com-br.jpg","","2026-12-16 08:35"
+"colinatech.com.br: 49. The gap: consent.
+
+Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.
+
+carlosandmunoz.com/qa-review?live=u-colinatech-com-br&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-colinatech-com-br","https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/02-u-colinatech-com-br.jpg","","2026-12-17 13:25"
+"gv8.com.br: 62. The gap: alt text.
+
+Describe what each image shows in its alt attribute, and use alt="""" on purely decorative ones.
+
+carlosandmunoz.com/qa-review?live=u-gv8-com-br&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-gv8-com-br
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/03-u-gv8-com-br.jpg","","2026-12-18 11:35"
+"seolocale.com: 65. The gap: consent.
+
+Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.
+
+carlosandmunoz.com/qa-review?live=u-seolocale-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-seolocale-com
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/04-u-seolocale-com.jpg","","2026-12-19 09:50"
+"momentumdigital.com: 61. The gap: noindex.
+
+Review every noindex on purpose, and remove it from pages you want found.
+
+carlosandmunoz.com/qa-review?live=u-momentumdigital-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-momentumdigital-com
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/05-u-momentumdigital-com.jpg","","2026-12-20 16:55"
+"bccinteractive.com: 61. The gap: consent.
+
+Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.
+
+carlosandmunoz.com/qa-review?live=u-bccinteractive-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-bccinteractive-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/06-u-bccinteractive-com.jpg","","2026-12-21 16:05"
+"ddacorp.com: 72. The gap: consent.
+
+Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.
+
+carlosandmunoz.com/qa-review?live=u-ddacorp-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-ddacorp-com
+#Analytics #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/07-u-ddacorp-com.jpg","","2026-12-22 15:30"
+"opace.digital: 44. The gap: form labels.
+
+Give every input a visible label tied to it with for and id. Screen readers announce it, and…
+
+carlosandmunoz.com/qa-review?live=u-opace-digital&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-opace-digital","https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/08-u-opace-digital.jpg","","2026-12-23 11:15"
+"puremarketing.uk: 64. The gap: oversized images.
+
+Resize images to at most twice the width they are shown at, and give phones…
+
+carlosandmunoz.com/qa-review?live=u-puremarketing-uk&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-puremarketing-uk","https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/09-u-puremarketing-uk.jpg","","2026-12-24 14:10"
+"eastsideco.com: 63. The gap: alt text.
+
+Describe what each image shows in its alt attribute, and use alt="""" on purely decorative ones.
+
+carlosandmunoz.com/qa-review?live=u-eastsideco-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-eastsideco-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/10-u-eastsideco-com.jpg","","2026-12-25 14:25"
+"milenio.com: 45. The gap: alt text.
+
+Describe what each image shows in its alt attribute, and use alt="""" on purely decorative ones.
+
+carlosandmunoz.com/qa-review?live=u-milenio-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-milenio-com
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/11-u-milenio-com.jpg","","2026-12-26 16:10"
+"mim.gov.it: 36. The gap: accessibility.
+
+Run an automated accessibility check on every release, then test the main paths with a keyboard and a…
+
+carlosandmunoz.com/qa-review?live=u-mim-gov-it&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-mim-gov-it","https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/12-u-mim-gov-it.jpg","","2026-12-27 13:00"

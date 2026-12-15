@@ -866,9 +866,5 @@
   "pf-img-size",
   "a11y-labels"
  ],
- "socialPending": {
-  "batch": "auto-2026-12-15",
-  "count": 12,
-  "at": "2026-12-15T00:21:15.306Z"
- }
+ "socialPending": null
 }

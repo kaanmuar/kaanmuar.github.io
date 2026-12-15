@@ -1065,6 +1065,10 @@
   "machine": true
  },
  "But elements must meet minimum color contrast ratio thresholds.": "Pero los elementos deben cumplir los umbrales mínimos de contraste de color.",
+ "But elements must only use supported ARIA attributes.": {
+  "text": "Pero los elementos sólo deben utilizar atributos ARIA compatibles.",
+  "machine": true
+ },
  "But every page analyzed loads ⟦1⟧ twice, for two GA4 IDs, so one visit can land in two reports.": "Pero cada página analizada carga ⟦1⟧ dos veces, para dos IDs de GA4, así que una visita puede acabar en dos informes.",
  "But every page analyzed loads its two logo images over ⟦1⟧ so browsers must upgrade or block them.": "Pero cada página analizada carga sus dos imágenes de logo por ⟦1⟧, así que los navegadores tienen que actualizarlas o bloquearlas.",
  "But every page analyzed ships over ⟦1⟧ KB of HTML, and the home page is ⟦2⟧ MB before compression, ahead of any image.": "Pero cada página analizada envía más de ⟦1⟧ KB de HTML, y la home pesa ⟦2⟧ MB antes de comprimir, antes de cualquier imagen.",
@@ -3277,6 +3281,10 @@
  "OneTrust loads, but no Consent Mode default is set, so Google tags may fire before a choice.": "OneTrust se carga, pero no hay valor por defecto de Consent Mode, así que las etiquetas de Google pueden dispararse antes de que se elija.",
  "oneworld: fast, but zoom is locked.": "oneworld: rápido, pero con el zoom bloqueado.",
  "Ontario's canonicals point to plain http.": "Los canonicals de Ontario apuntan a http sin cifrar.",
+ "opace.digital:": {
+  "text": "opace.digital:",
+  "machine": true
+ },
  "Open ⟦1⟧ today.": "Abre ⟦1⟧ hoy.",
  "Open /⟦1⟧ on your own site today.": "Abre /⟦1⟧ en tu propio sitio hoy.",
  "Open a made-up address on your site.": "Abre una dirección inventada en tu sitio.",
@@ -3631,6 +3639,10 @@
   "text": "Carrera real, tarjeta solicitada. asoto.digital:",
   "machine": true
  },
+ "Real run, requested card. opace.digital:": {
+  "text": "Carrera real, tarjeta solicitada. opace.digital:",
+  "machine": true
+ },
  "Real run, worldwide card.": "Ejecución real, tarjeta mundial.",
  "Real run, worldwide card. ⟦1⟧ receives mail, but has no SPF.": "Ejecución real, tarjeta mundial. ⟦1⟧ recibe correo, pero no tiene SPF.",
  "Real run, worldwide card. ⟦1⟧'s home page has an empty headline.": "Ejecución real, tarjeta mundial. La home de ⟦1⟧ tiene un headline vacío.",
@@ -3711,6 +3723,10 @@
   "text": "Cambie el tamaño de las imágenes a como máximo el doble del ancho en el que se muestran y haga que los teléfonos sean más pequeños...",
   "machine": true
  },
+ "Resize images to at most twice the width they are shown at, and give phones…": {
+  "text": "Cambie el tamaño de las imágenes a como máximo el doble del ancho en el que se muestran y proporcione a los teléfonos...",
+  "machine": true
+ },
  "Resize images to at most twice the width they are shown at, and give…": {
   "text": "Cambie el tamaño de las imágenes a como máximo el doble del ancho en el que se muestran y proporcione...",
   "machine": true
@@ -3737,6 +3753,14 @@
  "Run a link check on your home page every week.": "Revisa los enlaces de tu portada cada semana.",
  "Run a link checker after each content change, and redirect moved pages instead of dropping their URLs.": "Pasa un verificador de enlaces tras cada cambio de contenido y redirige las páginas movidas en vez de abandonar sus URLs.",
  "Run all five on your home page and your busiest form.": "Haz las cinco en tu página de inicio y en tu formulario más usado.",
+ "Run an automated accessibility check on every release, then test the main paths with a keyboard and a screen reader.": {
+  "text": "Ejecute una verificación de accesibilidad automática en cada versión y luego pruebe las rutas principales con un teclado y un lector de pantalla.",
+  "machine": true
+ },
+ "Run an automated accessibility check on every release, then test the main paths with a keyboard and a…": {
+  "text": "Ejecute una verificación de accesibilidad automatizada en cada versión, luego pruebe las rutas principales con un teclado y...",
+  "machine": true
+ },
  "Run curl -sI on your domain and look for strict-transport-security.": "Ejecuta curl -sI sobre tu dominio y busca strict-transport-security.",
  "Run every JSON-LD block through a JSON validator before release.": "Pasa cada bloque JSON-LD por un validador JSON antes del lanzamiento.",
  "Run it a few times on your home page and your slowest template.": "Ejecútalo varias veces en tu página de inicio y en tu plantilla más lenta.",
@@ -4003,6 +4027,10 @@
  "SEO ⟦1⟧, GEO ⟦2⟧, Analytics ⟦3⟧, Security ⟦4⟧, A11y ⟦5⟧, Speed ⟦6⟧. ⟦7⟧.basketball, ⟦8⟧ pages analyzed, ⟦9⟧ Oct ⟦10⟧.": "SEO ⟦1⟧, GEO ⟦2⟧, Analítica ⟦3⟧, Seguridad ⟦4⟧, A11y ⟦5⟧, Velocidad ⟦6⟧. ⟦7⟧.basketball, ⟦8⟧ páginas analizadas, ⟦9⟧ oct. ⟦10⟧.",
  "SEO ⟦1⟧, GEO ⟦2⟧, Analytics ⟦3⟧, Security ⟦4⟧, A11y ⟦5⟧, Speed ⟦6⟧. asoto.digital, ⟦7⟧ pages analyzed, ⟦8⟧ Nov ⟦9⟧.": {
   "text": "SEO ⟦1⟧, GEO ⟦2⟧, Análisis ⟦3⟧, Seguridad ⟦4⟧, A11y ⟦5⟧, Velocidad ⟦6⟧. asoto.digital, ⟦7⟧ páginas analizadas, ⟦8⟧ noviembre ⟦9⟧.",
+  "machine": true
+ },
+ "SEO ⟦1⟧, GEO ⟦2⟧, Analytics ⟦3⟧, Security ⟦4⟧, A11y ⟦5⟧, Speed ⟦6⟧. opace.digital, ⟦7⟧ pages analyzed, ⟦8⟧ Dec ⟦9⟧.": {
+  "text": "SEO ⟦1⟧, GEO ⟦2⟧, Análisis ⟦3⟧, Seguridad ⟦4⟧, A11y ⟦5⟧, Velocidad ⟦6⟧. opace.digital, ⟦7⟧ páginas analizadas, ⟦8⟧ diciembre ⟦9⟧.",
   "machine": true
  },
  "SEO ⟦1⟧.": "SEO ⟦1⟧.",
