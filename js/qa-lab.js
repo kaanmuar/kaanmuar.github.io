@@ -1724,11 +1724,11 @@
 			layer: 'Performance',
 			fw: ['k6', 'JMeter', 'Gatling'],
 			title: 'CV page answers inside the latency budget',
-			where: '/ , k6/load.js , jmeter/load.jmx , gatling/src/test/java/CvLoad.java',
+			where: '/cv.html , k6/load.js , jmeter/load.jmx , gatling/src/test/java/CvLoad.java',
 			when: 'One request in the lab. k6, JMeter, and Gatling each repeat it with 8 virtual users for 20 seconds.',
-			how: 'GET / returns 200, includes Carlos Muñoz, and finishes under 1500 ms. Each load tool fails when any request fails, checks drop below 99%, or p95 exceeds 2500 ms.',
+			how: 'GET /cv.html returns 200, includes Carlos Muñoz, and finishes under 1500 ms. Each load tool fails when any request fails, checks drop below 99%, or p95 exceeds 2500 ms.',
 			async run() {
-				return withinBudget('/', 'Carlos Muñoz');
+				return withinBudget('/cv.html', 'Carlos Muñoz');
 			},
 		},
 		{
@@ -2214,7 +2214,7 @@
 
 	const REPO = 'https://github.com/kaanmuar/kaanmuar.github.io';
 	const BRANCH = 'main';
-			const LAB_LINE = {
+				const LAB_LINE = {
 		'SMK-01': 234,
 		'SMK-02': 262,
 		'FN-01': 277,

@@ -999,7 +999,7 @@
 			return 'login + back at ' + global.innerWidth + 'px';
 		},
 		'PERF-01': async function () {
-			return withinBudget('/', 'Carlos Muñoz');
+			return withinBudget('/cv.html', 'Carlos Muñoz');
 		},
 		'PERF-02': async function () {
 			return withinBudget('/qa-lab.html', 'The suite I run on this CV');

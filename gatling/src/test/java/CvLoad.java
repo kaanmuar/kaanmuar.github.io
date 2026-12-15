@@ -30,7 +30,7 @@ public class CvLoad extends Simulation {
     if (!raw.isEmpty()) wanted.addAll(Arrays.asList(raw.split(",")));
     HttpProtocolBuilder protocol = http.baseUrl(base.replaceAll("/$", ""));
     ChainBuilder chain = exec(session -> session);
-    if (wanted.isEmpty() || wanted.contains("PERF-01")) chain = hit(chain, "PERF-01", "/", "Carlos Muñoz");
+    if (wanted.isEmpty() || wanted.contains("PERF-01")) chain = hit(chain, "PERF-01", "/cv.html", "Carlos Muñoz");
     if (wanted.isEmpty() || wanted.contains("PERF-02")) chain = hit(chain, "PERF-02", "/qa-lab.html", "The suite I run on this CV");
     if (wanted.isEmpty() || wanted.contains("PERF-03")) chain = hit(chain, "PERF-03", "/simulador.html", "Run 4-agent sprint");
     if (wanted.isEmpty() || wanted.contains("PERF-04")) {

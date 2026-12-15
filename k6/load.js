@@ -25,7 +25,7 @@ export const options = {
 
 const wanted = String(__ENV.CATALOG_IDS || '').split(',').map((item) => item.trim()).filter(Boolean);
 const pages = [
-  { id: 'PERF-01', path: '/', marker: 'Carlos Muñoz' },
+  { id: 'PERF-01', path: '/cv.html', marker: 'Carlos Muñoz' },
   { id: 'PERF-02', path: '/qa-lab.html', marker: 'The suite I run on this CV' },
   { id: 'PERF-03', path: '/simulador.html', marker: 'Run 4-agent sprint' },
   { id: 'PERF-04', path: '/style.css', marker: 'tailwindcss' },
