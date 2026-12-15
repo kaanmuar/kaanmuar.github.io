@@ -1,5 +1,5 @@
 {
- "since": "2026-12-15T00:20:03.613Z",
+ "since": "2026-12-15T08:45:53.767Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
@@ -11,7 +11,7 @@
   "cognizant.com": "2026-10-22",
   "zipdev.com": "2026-10-22",
   "avvillas.com.co": "2026-10-22",
-  "lenovo.com": "2026-10-22",
+  "lenovo.com": "2026-12-15",
   "uniminuto.edu": "2026-10-22",
   "davibank.com": "2026-10-22",
   "confluence.com": "2026-10-22",
@@ -857,14 +857,29 @@
   "puremarketing.uk": "2026-12-15",
   "eastsideco.com": "2026-12-15",
   "milenio.com": "2026-12-15",
-  "mim.gov.it": "2026-12-15"
+  "mim.gov.it": "2026-12-15",
+  "mintdentalclinic.co.uk": "2026-12-15",
+  "mintransporte.gov.co": "2026-12-15",
+  "miosalju.com": "2026-12-15",
+  "mioterik.com": "2026-12-15",
+  "miraldrive.tn": "2026-12-15",
+  "lg.com": "2026-12-15",
+  "mis.edu.gm": "2026-12-15",
+  "misjoyas.cl": "2026-12-15",
+  "mitie.com": "2026-12-15",
+  "mitsloan.mit.edu": "2026-12-15",
+  "mlgeletrica.com": "2026-12-15"
  },
  "recent": [
-  "ax-aria-allowed-attr--css-li-data-slide-to-0",
-  "a11y-alt",
-  "a11y-alt",
-  "pf-img-size",
+  "a11y-labels",
+  "an-consent",
+  "an-firing",
+  "a11y-labels",
   "a11y-labels"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2026-12-15",
+  "count": 12,
+  "at": "2026-12-15T08:57:00.773Z"
+ }
 }

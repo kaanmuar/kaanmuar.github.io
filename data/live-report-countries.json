@@ -2028,6 +2028,19 @@
    ],
    "at": "2026-11-19"
   },
+  "bancoagricola.com": {
+   "country": "SV",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry SV",
+    "phone +503-2210-0000",
+    "in the CrUX top sites of SV only",
+    "hreflang only for SV"
+   ],
+   "at": "2026-12-15"
+  },
   "bancoppel.com": {
    "country": "MX",
    "scope": "country",
@@ -2396,6 +2409,19 @@
     "locale en-US (legal/contact page)"
    ],
    "at": "2026-11-09"
+  },
+  "bienesraicesenelsalvador.com": {
+   "country": "SV",
+   "scope": "country",
+   "confidence": 0.92,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry SV",
+    "schema.org addressCountry SV (legal/contact page)",
+    "phone +50376831670",
+    "phone +50376831670 (legal/contact page)"
+   ],
+   "at": "2026-12-15"
   },
   "bienestardentaluy.com": {
    "country": "UY",
@@ -3916,6 +3942,19 @@
    ],
    "at": "2026-12-10"
   },
+  "citymax-sv.com": {
+   "country": "SV",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry SV",
+    "Google Maps link in SV",
+    "Google Maps link in SV (legal/contact page)",
+    "locale es-SV"
+   ],
+   "at": "2026-12-15"
+  },
   "cityviewdentaltoronto.com": {
    "country": "CA",
    "scope": "country",
@@ -4412,6 +4451,19 @@
     "hreflang PA"
    ],
    "at": "2026-12-06"
+  },
+  "codecastle.dev": {
+   "country": "SV",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry SV",
+    "schema.org addressCountry SV (legal/contact page)",
+    "phone +50325209081",
+    "phone +50325209081 (legal/contact page)"
+   ],
+   "at": "2026-12-15"
   },
   "codigo-go.com": {
    "country": "GT",
@@ -12641,6 +12693,19 @@
    ],
    "at": "2026-11-09"
   },
+  "lewebsitetech.com": {
+   "country": "US",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry US",
+    "schema.org addressCountry US (legal/contact page)",
+    "phone +1-682-497-4094",
+    "phone +1-682-497-4094 (legal/contact page)"
+   ],
+   "at": "2026-12-15"
+  },
   "lexter.ai": {
    "country": "BR",
    "scope": "country",
@@ -14438,6 +14503,19 @@
    ],
    "at": "2026-11-10"
   },
+  "multinversioneslapaz.com": {
+   "country": "SV",
+   "scope": "country",
+   "confidence": 0.91,
+   "by": "signals",
+   "evidence": [
+    "phone +50322136600 (legal/contact page)",
+    "Google Maps link in SV (legal/contact page)",
+    "address names SV (legal/contact page)",
+    "written in es, spoken in SV"
+   ],
+   "at": "2026-12-15"
+  },
   "multiples.vc": {
    "country": "",
    "scope": "worldwide",
@@ -14902,6 +14980,19 @@
    ],
    "at": "2026-11-09"
   },
+  "ninjawebcorporation.com": {
+   "country": "SV",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry SV",
+    "schema.org addressCountry SV (legal/contact page)",
+    "phone +503 2525 5901",
+    "phone +503 2525 5901 (legal/contact page)"
+   ],
+   "at": "2026-12-15"
+  },
   "nl.motorsport.com": {
    "country": "NL",
    "scope": "country",
@@ -15030,6 +15121,19 @@
     "in the CrUX top sites of CR only"
    ],
    "at": "2026-11-09"
+  },
+  "novixsv.com": {
+   "country": "SV",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry SV",
+    "phone +50362800290",
+    "Google Maps link in SV",
+    "address names SV"
+   ],
+   "at": "2026-12-15"
   },
   "novumideas.com": {
    "country": "VE",
@@ -16923,6 +17027,19 @@
    ],
    "at": "2026-11-13"
   },
+  "porta-realestate.com": {
+   "country": "SV",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry SV",
+    "schema.org addressCountry SV (legal/contact page)",
+    "phone +50379360581",
+    "phone +50379360581 (legal/contact page)"
+   ],
+   "at": "2026-12-15"
+  },
   "portafolio.co": {
    "country": "CO",
    "scope": "country",
@@ -17386,6 +17503,19 @@
     "address names PE"
    ],
    "at": "2026-11-15"
+  },
+  "qtvalga.com": {
+   "country": "SV",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry SV",
+    "schema.org addressCountry SV (legal/contact page)",
+    "phone +503 2124-8555",
+    "phone +503 2124-8555 (legal/contact page)"
+   ],
+   "at": "2026-12-15"
   },
   "qualtrics.com": {
    "country": "US",
@@ -19502,6 +19632,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-16"
+  },
+  "skytravelsv.com": {
+   "country": "SV",
+   "scope": "country",
+   "confidence": 0.91,
+   "by": "signals",
+   "evidence": [
+    "phone +503 2260-5008",
+    "phone +503 2260 5008 (legal/contact page)",
+    "Google Maps link in SV (legal/contact page)",
+    "address names SV (legal/contact page)"
+   ],
+   "at": "2026-12-15"
   },
   "sliwn.com": {
    "country": "CF",
@@ -21957,6 +22100,19 @@
    ],
    "at": "2026-11-19"
   },
+  "transportesjuniorh.com": {
+   "country": "HN",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry HN",
+    "schema.org addressCountry HN (legal/contact page)",
+    "phone +5042213-2004",
+    "phone +5042213-2004 (legal/contact page)"
+   ],
+   "at": "2026-12-15"
+  },
   "transportstyrelsen.se": {
    "country": "SE",
    "scope": "country",
@@ -22976,6 +23132,19 @@
    ],
    "at": "2026-12-10"
   },
+  "viajeslemans.com": {
+   "country": "SV",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry SV",
+    "phone +503 2213-6100",
+    "phone +503 2213-6100 (legal/contact page)",
+    "Google Maps link in SV"
+   ],
+   "at": "2026-12-15"
+  },
   "viber.com": {
    "country": "",
    "scope": "worldwide",
@@ -23248,6 +23417,19 @@
     "written in en, spoken in IE"
    ],
    "at": "2026-11-09"
+  },
+  "vivolatam.com": {
+   "country": "SV",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry SV",
+    "schema.org addressCountry SV (legal/contact page)",
+    "phone +50376531000",
+    "phone +50376531000 (legal/contact page)"
+   ],
+   "at": "2026-12-15"
   },
   "vladfix.nyc": {
    "country": "US",

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-15T00:29:30.524Z",
+ "updatedAt": "2026-12-15T09:05:56.125Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -1099,9 +1099,6 @@
    }
   },
   "auto-2026-11-03/01-u-portal-upb-edu-co": {
-   "facebook": {
-    "likes": 1
-   },
    "tiktok": {
     "impressions": 2,
     "views": 6,
@@ -1160,9 +1157,6 @@
     "impressions": 2,
     "views": 5,
     "likes": 3
-   },
-   "facebook": {
-    "likes": 1
    },
    "linkedin": {
     "impressions": 3,
@@ -1251,10 +1245,6 @@
    }
   },
   "auto-2026-11-03/09-u-udg-mx": {
-   "facebook": {
-    "impressions": 1,
-    "likes": 1
-   },
    "tiktok": {
     "impressions": 86,
     "views": 91,
@@ -2523,6 +2513,14 @@
   "auto-2026-11-20/63-u-bagnaracentroodontologico-com": {
    "telegram": {
     "views": 1
+   }
+  },
+  "auto-2026-11-20/64-u-bahamasair-com": {
+   "telegram": {
+    "views": 1
+   },
+   "bluesky": {
+    "likes": 1
    }
   },
   "auto-2026-11-20/69-u-uvirtual-unisabana-edu-co": {
@@ -3823,6 +3821,14 @@
     "impressions": 1
    }
   },
+  "auto-2026-12-09/10-u-infasepro-it": {
+   "telegram": {
+    "views": 1
+   },
+   "bluesky": {
+    "likes": 1
+   }
+  },
   "auto-2026-12-09/11-u-infoedu-uz": {
    "telegram": {
     "views": 1
@@ -3924,6 +3930,11 @@
     "impressions": 3
    }
   },
+  "auto-2026-12-10/07-u-journaldugeek-com": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-10/08-u-iteso-mx": {
    "x": {
     "impressions": 13
@@ -3999,6 +4010,11 @@
     "impressions": 2
    }
   },
+  "auto-2026-12-11/04-u-kingedwardvii-co-uk": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-11/05-u-kings-edu-au": {
    "telegram": {
     "views": 1
@@ -4059,6 +4075,11 @@
     "views": 1
    }
   },
+  "auto-2026-12-12/03-u-lapeluqueria246-ecometri-shop": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-12/04-u-lapopularpizzaypan-cl": {
    "telegram": {
     "views": 1
@@ -4079,7 +4100,17 @@
     "views": 1
    }
   },
+  "auto-2026-12-13/01-u-london-dental-specialists-co-uk": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-13/02-u-london-electricians-247-co-uk": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "auto-2026-12-13/03-u-londoncitydentists-com": {
    "telegram": {
     "views": 1
    }
@@ -4191,6 +4222,11 @@
     "views": 1
    }
   },
+  "blow-push-free-first-2026-12/06-free-06-geo": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "compare-2026-11/01-quiz-berlin-vienna": {
    "linkedin": {
     "impressions": 4,
@@ -4230,9 +4266,6 @@
    "youtube": {
     "views": 4,
     "likes": 2
-   },
-   "facebook": {
-    "impressions": 1
    }
   },
   "compare-2026-11/03-three-universities": {
@@ -4403,9 +4436,6 @@
     "views": 1,
     "likes": 1,
     "comments": 1
-   },
-   "facebook": {
-    "likes": 1
    }
   },
   "compare-2026-11/11-cities": {
@@ -5340,6 +5370,11 @@
    }
   },
   "live/2026-12-14": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "live/2026-12-15": {
    "telegram": {
     "views": 1
    }
@@ -6280,6 +6315,11 @@
     "views": 1
    }
   },
+  "runs-100/38-wfp": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "runs-100/39-esa": {
    "telegram": {
     "views": 1
@@ -6558,9 +6598,6 @@
    }
   },
   "skits-friday-release/02-friday-release-es": {
-   "facebook": {
-    "impressions": 1
-   },
    "telegram": {
     "views": 2
    },
@@ -6808,7 +6845,7 @@
     "impressions": 3
    },
    "telegram": {
-    "views": 374
+    "views": 376
    },
    "reddit": {
     "likes": 1
@@ -7010,9 +7047,6 @@
    }
   },
   "tips-2026-10/19-measure-action": {
-   "facebook": {
-    "impressions": 1
-   },
    "telegram": {
     "views": 1
    },
@@ -7192,17 +7226,17 @@
  },
  "pages": {
   "Facebook Page": {
-   "asked": 525,
-   "answered": 516,
-   "insights": 513,
-   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"AHK_hNCZksCrORf1ObpKZPV\"}"
+   "asked": 534,
+   "answered": 525,
+   "insights": 525,
+   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"AFg-ze9dghKh03Q6lL4cYlp\"}"
   }
  },
  "channels": {
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2026-12-15T00:29:30.524Z",
+   "at": "2026-12-15T09:05:56.125Z",
    "history": [
     {
      "date": "2026-11-05",
