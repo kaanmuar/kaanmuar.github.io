@@ -470,6 +470,19 @@
    ],
    "at": "2026-12-02"
   },
+  "agenciatraveluphn.com": {
+   "country": "HN",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry HN",
+    "phone +504 8882-2980",
+    "phone +504 8882-2980 (legal/contact page)",
+    "Google Maps link in HN"
+   ],
+   "at": "2026-12-13"
+  },
   "agencyestrategia360.com": {
    "country": "ES",
    "scope": "country",
@@ -887,6 +900,18 @@
    ],
    "at": "2026-11-16"
   },
+  "almacenelrecord.com": {
+   "country": "HN",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry HN",
+    "phone +504 9329-3920",
+    "written in es, spoken in HN"
+   ],
+   "at": "2026-12-14"
+  },
   "almacenestropigas.com.gt": {
    "country": "GT",
    "scope": "country",
@@ -1143,6 +1168,19 @@
     "Google Maps link in US (legal/contact page)"
    ],
    "at": "2026-11-27"
+  },
+  "amschool.org": {
+   "country": "HN",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry HN",
+    "phone +(504) 2276-8400",
+    "phone +(504) 2276-8400 (legal/contact page)",
+    "address names HN"
+   ],
+   "at": "2026-12-14"
   },
   "amway.com.vn": {
    "country": "VN",
@@ -1470,6 +1508,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-13"
+  },
+  "armoniahostal.com": {
+   "country": "SV",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry SV",
+    "phone +50325662209",
+    "address names SV",
+    "written in es, spoken in SV"
+   ],
+   "at": "2026-12-14"
   },
   "arnes.si": {
    "country": "SI",
@@ -1815,6 +1866,19 @@
    ],
    "at": "2026-12-06"
   },
+  "autoloteenmanuel.com": {
+   "country": "HN",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry HN",
+    "phone +50496078873",
+    "locale es-HN",
+    "written in es, spoken in HN"
+   ],
+   "at": "2026-12-14"
+  },
   "autorentaslapaz.com": {
    "country": "MX",
    "scope": "country",
@@ -1964,6 +2028,19 @@
    ],
    "at": "2026-11-19"
   },
+  "bancoagricola.com": {
+   "country": "SV",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry SV",
+    "phone +503-2210-0000",
+    "in the CrUX top sites of SV only",
+    "hreflang only for SV"
+   ],
+   "at": "2026-12-15"
+  },
   "bancoppel.com": {
    "country": "MX",
    "scope": "country",
@@ -2102,6 +2179,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-10"
+  },
+  "bccinteractive.com": {
+   "country": "US",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry US",
+    "schema.org addressCountry US (legal/contact page)",
+    "phone +1 484-390-0696",
+    "phone +1 484-390-0696 (legal/contact page)"
+   ],
+   "at": "2026-12-15"
   },
   "bdebooks.com": {
    "country": "BD",
@@ -2319,6 +2409,19 @@
     "locale en-US (legal/contact page)"
    ],
    "at": "2026-11-09"
+  },
+  "bienesraicesenelsalvador.com": {
+   "country": "SV",
+   "scope": "country",
+   "confidence": 0.92,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry SV",
+    "schema.org addressCountry SV (legal/contact page)",
+    "phone +50376831670",
+    "phone +50376831670 (legal/contact page)"
+   ],
+   "at": "2026-12-15"
   },
   "bienestardentaluy.com": {
    "country": "UY",
@@ -2572,6 +2675,18 @@
    ],
    "at": "2026-11-09"
   },
+  "brotgt.com": {
+   "country": "GT",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry GT",
+    "phone +5022356-8500",
+    "written in es, spoken in GT"
+   ],
+   "at": "2026-12-13"
+  },
   "brown-industry.com": {
    "country": "EC",
    "scope": "country",
@@ -2663,6 +2778,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-15"
+  },
+  "bufeteynotariavalladares.com": {
+   "country": "HN",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    "phone +50422710051",
+    "phone +50422710051 (legal/contact page)",
+    "address names HN (legal/contact page)",
+    "locale es-HN"
+   ],
+   "at": "2026-12-14"
   },
   "bullcredtech.com": {
    "country": "BR",
@@ -3039,6 +3167,17 @@
    ],
    "at": "2026-11-16"
   },
+  "carviapp.com": {
+   "country": "SV",
+   "scope": "country",
+   "confidence": 0.93,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry SV",
+    "phone +503 7914 8050"
+   ],
+   "at": "2026-12-14"
+  },
   "carzoneecuador.com": {
    "country": "EC",
    "scope": "country",
@@ -3062,6 +3201,19 @@
     "written in es, spoken in DO"
    ],
    "at": "2026-12-09"
+  },
+  "casablancaledecor.com": {
+   "country": "HN",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry HN",
+    "phone +504 3146-6651",
+    "phone +504 3191-6109 (legal/contact page)",
+    "address names HN"
+   ],
+   "at": "2026-12-14"
   },
   "casabravard.com": {
    "country": "DO",
@@ -3205,6 +3357,19 @@
     "Google Maps link in MX"
    ],
    "at": "2026-11-09"
+  },
+  "cdtechnologia.net": {
+   "country": "HN",
+   "scope": "country",
+   "confidence": 0.86,
+   "by": "signals",
+   "evidence": [
+    "phone +504 2243-1147",
+    "phone +504 2243-1147 (legal/contact page)",
+    "address names HN",
+    "address names HN (legal/contact page)"
+   ],
+   "at": "2026-12-14"
   },
   "ced24horas.com": {
    "country": "CO",
@@ -3777,6 +3942,19 @@
    ],
    "at": "2026-12-10"
   },
+  "citymax-sv.com": {
+   "country": "SV",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry SV",
+    "Google Maps link in SV",
+    "Google Maps link in SV (legal/contact page)",
+    "locale es-SV"
+   ],
+   "at": "2026-12-15"
+  },
   "cityviewdentaltoronto.com": {
    "country": "CA",
    "scope": "country",
@@ -4273,6 +4451,19 @@
     "hreflang PA"
    ],
    "at": "2026-12-06"
+  },
+  "codecastle.dev": {
+   "country": "SV",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry SV",
+    "schema.org addressCountry SV (legal/contact page)",
+    "phone +50325209081",
+    "phone +50325209081 (legal/contact page)"
+   ],
+   "at": "2026-12-15"
   },
   "codigo-go.com": {
    "country": "GT",
@@ -4815,6 +5006,19 @@
    ],
    "at": "2026-11-13"
   },
+  "cristalbeauty.net": {
+   "country": "HN",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry HN",
+    "phone +50489885891",
+    "address names HN (legal/contact page)",
+    "hreflang HN"
+   ],
+   "at": "2026-12-14"
+  },
   "crookedentalclinic.com": {
    "country": "ES",
    "scope": "country",
@@ -4908,6 +5112,19 @@
     "address names CY (legal/contact page)"
    ],
    "at": "2026-11-10"
+  },
+  "czmobilehn.com": {
+   "country": "HN",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry HN",
+    "phone +50488414679",
+    "phone +504 8928-4529 (legal/contact page)",
+    "written in es, spoken in HN"
+   ],
+   "at": "2026-12-14"
   },
   "d7dentalclinic.ie": {
    "country": "IE",
@@ -5174,6 +5391,19 @@
    ],
    "at": "2026-11-09"
   },
+  "ddacorp.com": {
+   "country": "US",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry US",
+    "phone +1-215-355-6442",
+    "phone +12153556442 (legal/contact page)",
+    "written in en, spoken in US"
+   ],
+   "at": "2026-12-15"
+  },
   "ddsn.com": {
    "country": "AU",
    "scope": "country",
@@ -5287,6 +5517,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-15"
+  },
+  "delikatessenhn.com": {
+   "country": "HN",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry HN",
+    "schema.org addressCountry HN (legal/contact page)",
+    "phone +504 2232-4477",
+    "phone +504 2232-4477 (legal/contact page)"
+   ],
+   "at": "2026-12-14"
   },
   "delish.com": {
    "country": "US",
@@ -5933,6 +6176,19 @@
    ],
    "at": "2026-12-03"
   },
+  "distritolaronda.com": {
+   "country": "HN",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry HN",
+    "phone +50495862509",
+    "address names HN",
+    "locale es-HN"
+   ],
+   "at": "2026-12-14"
+  },
   "divinatowerhotel.com": {
    "country": "PY",
    "scope": "country",
@@ -6087,6 +6343,19 @@
     "written in es, spoken in BO"
    ],
    "at": "2026-11-09"
+  },
+  "dopals.com": {
+   "country": "HN",
+   "scope": "country",
+   "confidence": 0.88,
+   "by": "signals",
+   "evidence": [
+    "phone +504 2234 9321",
+    "phone +504 2234 9321 (legal/contact page)",
+    "Google Maps link in HN (legal/contact page)",
+    "address names HN (legal/contact page)"
+   ],
+   "at": "2026-12-14"
   },
   "doutorverde.com": {
    "country": "PT",
@@ -7128,6 +7397,19 @@
    ],
    "at": "2026-11-09"
   },
+  "elsalvadorrentacar.net": {
+   "country": "SV",
+   "scope": "country",
+   "confidence": 0.87,
+   "by": "signals",
+   "evidence": [
+    "phone +503 7082 9183",
+    "phone +503 7082 9183 (legal/contact page)",
+    "address names SV",
+    "address names SV (legal/contact page)"
+   ],
+   "at": "2026-12-14"
+  },
   "elsolario.com": {
    "country": "BO",
    "scope": "country",
@@ -7649,6 +7931,19 @@
     "in the CrUX top sites of SK only"
    ],
    "at": "2026-11-09"
+  },
+  "etherstep.com": {
+   "country": "US",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry US",
+    "schema.org addressCountry US (legal/contact page)",
+    "phone +1-612-235-1090",
+    "phone +1-612-235-1090 (legal/contact page)"
+   ],
+   "at": "2026-12-14"
   },
   "etstur.com": {
    "country": "TR",
@@ -8910,6 +9205,19 @@
    ],
    "at": "2026-11-09"
   },
+  "geekoders.com": {
+   "country": "SV",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry SV",
+    "schema.org addressCountry SV (legal/contact page)",
+    "phone +503-2534-3484",
+    "phone +503-2534-3484 (legal/contact page)"
+   ],
+   "at": "2026-12-14"
+  },
   "gelinaodontologa.com": {
    "country": "UY",
    "scope": "country",
@@ -9359,6 +9667,18 @@
    ],
    "at": "2026-11-13"
   },
+  "grupocelaque.com": {
+   "country": "HN",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry HN",
+    "phone +504 2235-4734",
+    "written in es, spoken in HN"
+   ],
+   "at": "2026-12-14"
+  },
   "grupocolongerena.com": {
    "country": "PR",
    "scope": "country",
@@ -9380,6 +9700,19 @@
     "hosted in GT (BlueNet-BFgt AS264637 Blue Con)"
    ],
    "at": "2026-11-09"
+  },
+  "grupoph.com": {
+   "country": "SV",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry SV",
+    "schema.org addressCountry SV (legal/contact page)",
+    "phone +50322732218",
+    "phone +50322732218 (legal/contact page)"
+   ],
+   "at": "2026-12-14"
   },
   "grupopopular.com": {
    "country": "DO",
@@ -9523,6 +9856,18 @@
     "in the CrUX top sites of GG only"
    ],
    "at": "2026-11-09"
+  },
+  "guijarros.com": {
+   "country": "HN",
+   "scope": "country",
+   "confidence": 0.94,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry HN",
+    "address names HN (legal/contact page)",
+    "written in es, spoken in HN"
+   ],
+   "at": "2026-12-13"
   },
   "gutenberg.org": {
    "country": "",
@@ -10673,6 +11018,19 @@
    ],
    "at": "2026-11-09"
   },
+  "inbers.com": {
+   "country": "GT",
+   "scope": "country",
+   "confidence": 0.88,
+   "by": "signals",
+   "evidence": [
+    "phone +50223156868",
+    "phone +50223156868 (legal/contact page)",
+    "Google Maps link in GT (legal/contact page)",
+    "address names GT (legal/contact page)"
+   ],
+   "at": "2026-12-13"
+  },
   "inboundgroupca.com": {
    "country": "CN",
    "scope": "country",
@@ -10721,6 +11079,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-13"
+  },
+  "informaconnect.com": {
+   "country": "GB",
+   "scope": "country",
+   "confidence": 0.91,
+   "by": "signals",
+   "evidence": [
+    "registered in the UK printed",
+    "registered in the UK printed (legal/contact page)",
+    "prices in £",
+    "written in en, spoken in GB"
+   ],
+   "at": "2026-12-13"
   },
   "infotechtutoriais.com": {
    "country": "BR",
@@ -11511,6 +11882,19 @@
    ],
    "at": "2026-11-09"
   },
+  "karmanmotors.com": {
+   "country": "HN",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry HN",
+    "phone +504 9884-6677 (legal/contact page)",
+    "address names HN (legal/contact page)",
+    "written in es, spoken in HN"
+   ],
+   "at": "2026-12-14"
+  },
   "kashin.app": {
    "country": "PE",
    "scope": "country",
@@ -12008,6 +12392,31 @@
    ],
    "at": "2026-12-03"
   },
+  "lacolonia.com": {
+   "country": "HN",
+   "scope": "country",
+   "confidence": 0.93,
+   "by": "signals",
+   "evidence": [
+    "phone +504) 2216-1950",
+    "address names HN (legal/contact page)",
+    "in the CrUX top sites of HN only",
+    "locale es-HN"
+   ],
+   "at": "2026-12-14"
+  },
+  "lacuisinettehn.com": {
+   "country": "HN",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry HN",
+    "phone +50499276916",
+    "written in es, spoken in HN"
+   ],
+   "at": "2026-12-14"
+  },
   "ladentisterie.be": {
    "country": "BE",
    "scope": "country",
@@ -12283,6 +12692,19 @@
     "address names FR (legal/contact page)"
    ],
    "at": "2026-11-09"
+  },
+  "lewebsitetech.com": {
+   "country": "US",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry US",
+    "schema.org addressCountry US (legal/contact page)",
+    "phone +1-682-497-4094",
+    "phone +1-682-497-4094 (legal/contact page)"
+   ],
+   "at": "2026-12-15"
   },
   "lexter.ai": {
    "country": "BR",
@@ -12581,6 +13003,19 @@
    ],
    "at": "2026-11-09"
   },
+  "lowendigital.com": {
+   "country": "HN",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry HN",
+    "phone +504 9433-9467",
+    "phone +504 9433-9467 (legal/contact page)",
+    "address names HN"
+   ],
+   "at": "2026-12-13"
+  },
   "loyalpty.com": {
    "country": "PA",
    "scope": "country",
@@ -12616,6 +13051,19 @@
     "RDAP registrant in BO"
    ],
    "at": "2026-11-27"
+  },
+  "lubbigo.com": {
+   "country": "SV",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry SV",
+    "schema.org addressCountry SV (legal/contact page)",
+    "phone +50368572192",
+    "phone +50368572192 (legal/contact page)"
+   ],
+   "at": "2026-12-14"
   },
   "lubera.com": {
    "country": "CH",
@@ -12832,6 +13280,19 @@
    ],
    "at": "2026-11-19"
   },
+  "marcoantoniopeluqueria.com": {
+   "country": "CO",
+   "scope": "country",
+   "confidence": 0.87,
+   "by": "signals",
+   "evidence": [
+    "phone +57) 311 2147057",
+    "phone +57) 311 2147057 (legal/contact page)",
+    "address names CO",
+    "address names CO (legal/contact page)"
+   ],
+   "at": "2026-12-13"
+  },
   "marinaestrella.com": {
    "country": "ES",
    "scope": "country",
@@ -12879,6 +13340,18 @@
     "address names BO (legal/contact page)"
    ],
    "at": "2026-11-29"
+  },
+  "marketingymedioshn.com": {
+   "country": "HN",
+   "scope": "country",
+   "confidence": 0.94,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry HN",
+    "address names HN (legal/contact page)",
+    "written in es, spoken in HN"
+   ],
+   "at": "2026-12-13"
   },
   "martindepannage.be": {
    "country": "BE",
@@ -13064,6 +13537,19 @@
     ".ms is often used as a generic ending"
    ],
    "at": "2026-11-11"
+  },
+  "medestetichn.com": {
+   "country": "HN",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry HN",
+    "phone +50499567711",
+    "locale es-HN",
+    "written in es, spoken in HN"
+   ],
+   "at": "2026-12-14"
   },
   "medicaldent.in": {
    "country": "BO",
@@ -13795,6 +14281,19 @@
    ],
    "at": "2026-11-13"
   },
+  "movahn.com": {
+   "country": "HN",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry HN",
+    "phone +504 3244-5808 (legal/contact page)",
+    "address names HN",
+    "address names HN (legal/contact page)"
+   ],
+   "at": "2026-12-14"
+  },
   "moveek.com": {
    "country": "VN",
    "scope": "country",
@@ -14003,6 +14502,19 @@
     "written in es, spoken in PA"
    ],
    "at": "2026-11-10"
+  },
+  "multinversioneslapaz.com": {
+   "country": "SV",
+   "scope": "country",
+   "confidence": 0.91,
+   "by": "signals",
+   "evidence": [
+    "phone +50322136600 (legal/contact page)",
+    "Google Maps link in SV (legal/contact page)",
+    "address names SV (legal/contact page)",
+    "written in es, spoken in SV"
+   ],
+   "at": "2026-12-15"
   },
   "multiples.vc": {
    "country": "",
@@ -14468,6 +14980,19 @@
    ],
    "at": "2026-11-09"
   },
+  "ninjawebcorporation.com": {
+   "country": "SV",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry SV",
+    "schema.org addressCountry SV (legal/contact page)",
+    "phone +503 2525 5901",
+    "phone +503 2525 5901 (legal/contact page)"
+   ],
+   "at": "2026-12-15"
+  },
   "nl.motorsport.com": {
    "country": "NL",
    "scope": "country",
@@ -14596,6 +15121,19 @@
     "in the CrUX top sites of CR only"
    ],
    "at": "2026-11-09"
+  },
+  "novixsv.com": {
+   "country": "SV",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry SV",
+    "phone +50362800290",
+    "Google Maps link in SV",
+    "address names SV"
+   ],
+   "at": "2026-12-15"
   },
   "novumideas.com": {
    "country": "VE",
@@ -15113,6 +15651,19 @@
    ],
    "at": "2026-11-15"
   },
+  "opticakingdomvision.com": {
+   "country": "HN",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry HN",
+    "phone +504 9432-8994",
+    "locale es-HN",
+    "written in es, spoken in HN"
+   ],
+   "at": "2026-12-14"
+  },
   "opticaoptilux.com": {
    "country": "PA",
    "scope": "country",
@@ -15467,6 +16018,17 @@
    ],
    "at": "2026-11-10"
   },
+  "pansalmans.com": {
+   "country": "HN",
+   "scope": "country",
+   "confidence": 0.93,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry HN",
+    "phone +504 2232-4416"
+   ],
+   "at": "2026-12-14"
+  },
   "papirus.md": {
    "country": "MD",
    "scope": "country",
@@ -15492,6 +16054,19 @@
     "written in en, spoken in CA"
    ],
    "at": "2026-11-09"
+  },
+  "parqueelpicacho.com": {
+   "country": "HN",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry HN",
+    "phone +504 8965-2742",
+    "address names HN (legal/contact page)",
+    "hreflang only for HN"
+   ],
+   "at": "2026-12-14"
   },
   "paseolagaleriahotel.com": {
    "country": "PY",
@@ -16452,6 +17027,19 @@
    ],
    "at": "2026-11-13"
   },
+  "porta-realestate.com": {
+   "country": "SV",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry SV",
+    "schema.org addressCountry SV (legal/contact page)",
+    "phone +50379360581",
+    "phone +50379360581 (legal/contact page)"
+   ],
+   "at": "2026-12-15"
+  },
   "portafolio.co": {
    "country": "CO",
    "scope": "country",
@@ -16916,6 +17504,19 @@
    ],
    "at": "2026-11-15"
   },
+  "qtvalga.com": {
+   "country": "SV",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry SV",
+    "schema.org addressCountry SV (legal/contact page)",
+    "phone +503 2124-8555",
+    "phone +503 2124-8555 (legal/contact page)"
+   ],
+   "at": "2026-12-15"
+  },
   "qualtrics.com": {
    "country": "US",
    "scope": "country",
@@ -17241,6 +17842,19 @@
    ],
    "at": "2026-11-15"
   },
+  "redinmobiliariahn.com": {
+   "country": "HN",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry HN",
+    "phone +(504) 3164-1993",
+    "phone +50431641993 (legal/contact page)",
+    "address names HN"
+   ],
+   "at": "2026-12-13"
+  },
   "refix.com.sv": {
    "country": "SV",
    "scope": "country",
@@ -17446,6 +18060,19 @@
     "written in hr"
    ],
    "at": "2026-11-09"
+  },
+  "rentadecarrosenelsalvador.com": {
+   "country": "SV",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    "phone +50370324087",
+    "RDAP registrant in SV",
+    "locale es-SV",
+    "locale es-SV"
+   ],
+   "at": "2026-12-14"
   },
   "rentaxmaquinarias.com": {
    "country": "PY",
@@ -17800,6 +18427,19 @@
    ],
    "at": "2026-11-09"
   },
+  "roquezepeda.com": {
+   "country": "HN",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry HN",
+    "phone +504 99821577",
+    "phone +50499821577 (legal/contact page)",
+    "written in es, spoken in HN"
+   ],
+   "at": "2026-12-14"
+  },
   "roshka.com": {
    "country": "PY",
    "scope": "country",
@@ -18042,6 +18682,19 @@
     "in the CrUX top sites of RU only"
    ],
    "at": "2026-11-09"
+  },
+  "salgadogrouphn.com": {
+   "country": "HN",
+   "scope": "country",
+   "confidence": 0.9,
+   "by": "signals",
+   "evidence": [
+    "phone +504) 9534-5788",
+    "address names HN",
+    "RDAP registrant in HN",
+    "written in es, spoken in HN"
+   ],
+   "at": "2026-12-14"
   },
   "salnarsydiaz.com": {
    "country": "GT",
@@ -18458,6 +19111,19 @@
     "locale es-AR"
    ],
    "at": "2026-11-11"
+  },
+  "seolocale.com": {
+   "country": "US",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry US",
+    "schema.org addressCountry US (legal/contact page)",
+    "phone +1-215-857-8700",
+    "phone +1-215-857-8700 (legal/contact page)"
+   ],
+   "at": "2026-12-15"
   },
   "seriouseats.com": {
    "country": "US",
@@ -18966,6 +19632,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-16"
+  },
+  "skytravelsv.com": {
+   "country": "SV",
+   "scope": "country",
+   "confidence": 0.91,
+   "by": "signals",
+   "evidence": [
+    "phone +503 2260-5008",
+    "phone +503 2260 5008 (legal/contact page)",
+    "Google Maps link in SV (legal/contact page)",
+    "address names SV (legal/contact page)"
+   ],
+   "at": "2026-12-15"
   },
   "sliwn.com": {
    "country": "CF",
@@ -20497,6 +21176,19 @@
    ],
    "at": "2026-11-09"
   },
+  "tecpoint.ws": {
+   "country": "HN",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry HN",
+    "phone +50493385732",
+    "locale es-HN",
+    "hreflang only for HN"
+   ],
+   "at": "2026-12-14"
+  },
   "telcelltopup.com": {
    "country": "SX",
    "scope": "country",
@@ -21407,6 +22099,19 @@
     "address names EC (legal/contact page)"
    ],
    "at": "2026-11-19"
+  },
+  "transportesjuniorh.com": {
+   "country": "HN",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry HN",
+    "schema.org addressCountry HN (legal/contact page)",
+    "phone +5042213-2004",
+    "phone +5042213-2004 (legal/contact page)"
+   ],
+   "at": "2026-12-15"
   },
   "transportstyrelsen.se": {
    "country": "SE",
@@ -22427,6 +23132,19 @@
    ],
    "at": "2026-12-10"
   },
+  "viajeslemans.com": {
+   "country": "SV",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry SV",
+    "phone +503 2213-6100",
+    "phone +503 2213-6100 (legal/contact page)",
+    "Google Maps link in SV"
+   ],
+   "at": "2026-12-15"
+  },
   "viber.com": {
    "country": "",
    "scope": "worldwide",
@@ -22474,6 +23192,19 @@
     "written in es, spoken in EC"
    ],
    "at": "2026-11-19"
+  },
+  "viedefrancehn.com": {
+   "country": "HN",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    "phone +(504) 9450-6351",
+    "phone +(504) 9450-6351 (legal/contact page)",
+    "address names HN",
+    "address names HN (legal/contact page)"
+   ],
+   "at": "2026-12-14"
   },
   "vigaire.com": {
    "country": "DO",
@@ -22686,6 +23417,19 @@
     "written in en, spoken in IE"
    ],
    "at": "2026-11-09"
+  },
+  "vivolatam.com": {
+   "country": "SV",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry SV",
+    "schema.org addressCountry SV (legal/contact page)",
+    "phone +50376531000",
+    "phone +50376531000 (legal/contact page)"
+   ],
+   "at": "2026-12-15"
   },
   "vladfix.nyc": {
    "country": "US",
@@ -23125,6 +23869,19 @@
     "phone +221 772775454 (legal/contact page)"
    ],
    "at": "2026-11-09"
+  },
+  "wizposlatam.com": {
+   "country": "HN",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry HN",
+    "schema.org addressCountry HN (legal/contact page)",
+    "phone +504 3195-4568",
+    "phone +504 3195-4568 (legal/contact page)"
+   ],
+   "at": "2026-12-13"
   },
   "woooweb.com": {
    "country": "CR",

@@ -3,7 +3,8 @@ const crypto = require('crypto');
 
 const SITEVERIFY = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 // Production hostnames only: a token minted on localhost must not post to the live inbox.
-const HOSTNAMES = new Set(['carlosandmunoz.com', 'www.carlosandmunoz.com']);
+// qalabreview.com is the product home (#5148); carlosandmunoz.com stays for CV/book (#5215).
+const HOSTNAMES = new Set(['qalabreview.com', 'www.qalabreview.com', 'carlosandmunoz.com', 'www.carlosandmunoz.com']);
 const ACTIONS = new Set(['message', 'rating', 'booking', 'soft-preview', 'issue', 'review']);
 const LIMIT_WINDOW_MS = 10 * 60 * 1000;
 const LIMIT_POSTS = 5;

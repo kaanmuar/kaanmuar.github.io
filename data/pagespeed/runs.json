@@ -1,6 +1,503 @@
 {
  "runs": [
   {
+   "at": "2026-12-15T01:49:37.244Z",
+   "run": {
+    "id": 49423072873,
+    "url": "https://github.com/kaanmuar/kaanmuar.github.io/actions/runs/49423072873"
+   },
+   "status": "failed",
+   "error": "The PageSpeed check ended with cancelled.",
+   "pages": 0,
+   "scored": 0,
+   "failed": 0,
+   "below": 0,
+   "avg": {
+    "mobile": null,
+    "desktop": null
+   },
+   "safe": null,
+   "ai": null
+  },
+  {
+   "at": "2026-12-13T23:06:33.348Z",
+   "run": {
+    "id": 49160434888,
+    "url": "https://github.com/kaanmuar/kaanmuar.github.io/actions/runs/49160434888"
+   },
+   "status": "ok",
+   "error": "",
+   "pages": 4654,
+   "scored": 4532,
+   "failed": 122,
+   "below": 1423,
+   "avg": {
+    "mobile": 91,
+    "desktop": 97
+   },
+   "safe": {
+    "branch": "pagespeed/safe-2026-12-13",
+    "files": [
+     "qa-review-de.html",
+     "qa-review-es.html",
+     "qa-review-explorer.html",
+     "qa-review-fr.html",
+     "qa-review-it.html",
+     "qa-review-pt.html",
+     "qa-review.html",
+     "style.css"
+    ],
+    "fixes": [
+     {
+      "page": "qa-review-explorer.html",
+      "kind": "fonts",
+      "detail": "Preconnected to fonts.gstatic.com."
+     }
+    ],
+    "pages": [
+     {
+      "file": "simulador.html",
+      "mobile": {
+       "before": 66,
+       "after": 66,
+       "runs": 5
+      },
+      "desktop": {
+       "before": 85,
+       "after": 87,
+       "runs": 5
+      },
+      "url": "https://carlosandmunoz.com/simulador.html"
+     },
+     {
+      "file": "qa-review-pt.html",
+      "mobile": {
+       "before": 31,
+       "after": 31,
+       "runs": 5
+      },
+      "desktop": {
+       "before": 79,
+       "after": 82,
+       "runs": 5
+      },
+      "url": "https://carlosandmunoz.com/qa-review-pt.html"
+     },
+     {
+      "file": "qa-review-de.html",
+      "mobile": {
+       "before": 42,
+       "after": 42,
+       "runs": 5
+      },
+      "desktop": {
+       "before": 83,
+       "after": 82,
+       "runs": 5
+      },
+      "url": "https://carlosandmunoz.com/qa-review-de.html"
+     },
+     {
+      "file": "qa-review-explorer.html",
+      "mobile": {
+       "before": 47,
+       "after": 47,
+       "runs": 5
+      },
+      "desktop": {
+       "before": 52,
+       "after": 52,
+       "runs": 5
+      },
+      "url": "https://carlosandmunoz.com/qa-review-explorer.html"
+     },
+     {
+      "file": "qa-review-it.html",
+      "mobile": {
+       "before": 42,
+       "after": 41,
+       "runs": 5
+      },
+      "desktop": {
+       "before": 82,
+       "after": 82,
+       "runs": 5
+      },
+      "url": "https://carlosandmunoz.com/qa-review-it.html"
+     },
+     {
+      "file": "qa-review-es.html",
+      "mobile": {
+       "before": 42,
+       "after": 41,
+       "runs": 5
+      },
+      "desktop": {
+       "before": 80,
+       "after": 81,
+       "runs": 5
+      },
+      "url": "https://carlosandmunoz.com/qa-review-es.html"
+     }
+    ],
+    "verdict": {
+     "up": true,
+     "reason": "Rose on qa-review-pt.html (desktop 79 → 82); nothing fell more than 2.",
+     "drops": 0,
+     "rises": 1,
+     "missing": 0
+    },
+    "note": "",
+    "error": ""
+   },
+   "ai": {
+    "branch": "pagespeed/ai-2026-12-13",
+    "files": [
+     "qa-review-de.html",
+     "qa-review-es.html",
+     "qa-review-fr.html",
+     "qa-review-it.html",
+     "qa-review-pt.html",
+     "qa-review.html",
+     "style.css"
+    ],
+    "fixes": [],
+    "pages": [
+     {
+      "file": "simulador.html",
+      "mobile": {
+       "before": 66,
+       "after": 66,
+       "runs": 5
+      },
+      "desktop": {
+       "before": 87,
+       "after": 85,
+       "runs": 5
+      },
+      "url": "https://carlosandmunoz.com/simulador.html"
+     },
+     {
+      "file": "qa-review-pt.html",
+      "mobile": {
+       "before": 31,
+       "after": 31,
+       "runs": 5
+      },
+      "desktop": {
+       "before": 81,
+       "after": 82,
+       "runs": 5
+      },
+      "url": "https://carlosandmunoz.com/qa-review-pt.html"
+     },
+     {
+      "file": "qa-review-de.html",
+      "mobile": {
+       "before": 41,
+       "after": 41,
+       "runs": 5
+      },
+      "desktop": {
+       "before": 80,
+       "after": 80,
+       "runs": 5
+      },
+      "url": "https://carlosandmunoz.com/qa-review-de.html"
+     },
+     {
+      "file": "qa-review-it.html",
+      "mobile": {
+       "before": 41,
+       "after": 41,
+       "runs": 5
+      },
+      "desktop": {
+       "before": 79,
+       "after": 80,
+       "runs": 5
+      },
+      "url": "https://carlosandmunoz.com/qa-review-it.html"
+     },
+     {
+      "file": "qa-review-es.html",
+      "mobile": {
+       "before": 40,
+       "after": 41,
+       "runs": 5
+      },
+      "desktop": {
+       "before": 78,
+       "after": 81,
+       "runs": 5
+      },
+      "url": "https://carlosandmunoz.com/qa-review-es.html"
+     },
+     {
+      "file": "qa-review-fr.html",
+      "mobile": {
+       "before": 41,
+       "after": 41,
+       "runs": 5
+      },
+      "desktop": {
+       "before": 81,
+       "after": 80,
+       "runs": 5
+      },
+      "url": "https://carlosandmunoz.com/qa-review-fr.html"
+     }
+    ],
+    "verdict": {
+     "up": true,
+     "reason": "Rose on qa-review-es.html (desktop 78 → 81); nothing fell more than 2.",
+     "drops": 0,
+     "rises": 1,
+     "missing": 0
+    },
+    "note": "",
+    "error": ""
+   }
+  },
+  {
+   "at": "2026-12-12T23:36:50.125Z",
+   "run": {
+    "id": 49026962268,
+    "url": "https://github.com/kaanmuar/kaanmuar.github.io/actions/runs/49026962268"
+   },
+   "status": "ok",
+   "error": "",
+   "pages": 4523,
+   "scored": 4498,
+   "failed": 25,
+   "below": 1046,
+   "avg": {
+    "mobile": 93,
+    "desktop": 97
+   },
+   "safe": {
+    "branch": "pagespeed/safe-2026-12-12",
+    "files": [
+     "qa-review-de.html",
+     "qa-review-es.html",
+     "qa-review-explorer.html",
+     "qa-review-fr.html",
+     "qa-review-it.html",
+     "qa-review-pt.html",
+     "qa-review.html"
+    ],
+    "fixes": [
+     {
+      "page": "qa-review-explorer.html",
+      "kind": "fonts",
+      "detail": "Preconnected to fonts.gstatic.com."
+     }
+    ],
+    "pages": [
+     {
+      "file": "qa-review.html",
+      "mobile": {
+       "before": 45,
+       "after": 45,
+       "runs": 5
+      },
+      "desktop": {
+       "before": 85,
+       "after": 86,
+       "runs": 5
+      },
+      "url": "https://carlosandmunoz.com/qa-review.html"
+     },
+     {
+      "file": "qa-review-pt.html",
+      "mobile": {
+       "before": 34,
+       "after": 33,
+       "runs": 5
+      },
+      "desktop": {
+       "before": 84,
+       "after": 84,
+       "runs": 5
+      },
+      "url": "https://carlosandmunoz.com/qa-review-pt.html"
+     },
+     {
+      "file": "qa-review-explorer.html",
+      "mobile": {
+       "before": 47,
+       "after": 47,
+       "runs": 5
+      },
+      "desktop": {
+       "before": 52,
+       "after": 52,
+       "runs": 5
+      },
+      "url": "https://carlosandmunoz.com/qa-review-explorer.html"
+     },
+     {
+      "file": "qa-review-fr.html",
+      "mobile": {
+       "before": 44,
+       "after": 43,
+       "runs": 5
+      },
+      "desktop": {
+       "before": 85,
+       "after": 84,
+       "runs": 5
+      },
+      "url": "https://carlosandmunoz.com/qa-review-fr.html"
+     },
+     {
+      "file": "qa-review-es.html",
+      "mobile": {
+       "before": 42,
+       "after": 42,
+       "runs": 5
+      },
+      "desktop": {
+       "before": 81,
+       "after": 83,
+       "runs": 5
+      },
+      "url": "https://carlosandmunoz.com/qa-review-es.html"
+     },
+     {
+      "file": "qa-review-it.html",
+      "mobile": {
+       "before": 44,
+       "after": 44,
+       "runs": 5
+      },
+      "desktop": {
+       "before": 84,
+       "after": 84,
+       "runs": 5
+      },
+      "url": "https://carlosandmunoz.com/qa-review-it.html"
+     }
+    ],
+    "verdict": {
+     "up": false,
+     "reason": "No page rose 3 points or more.",
+     "drops": 0,
+     "rises": 0,
+     "missing": 0
+    },
+    "note": "",
+    "error": ""
+   },
+   "ai": {
+    "branch": "pagespeed/ai-2026-12-12",
+    "files": [
+     "qa-review-de.html",
+     "qa-review-es.html",
+     "qa-review-fr.html",
+     "qa-review-it.html",
+     "qa-review-pt.html",
+     "qa-review.html"
+    ],
+    "fixes": [],
+    "pages": [
+     {
+      "file": "qa-review.html",
+      "mobile": {
+       "before": 43,
+       "after": 43,
+       "runs": 5
+      },
+      "desktop": {
+       "before": 85,
+       "after": 85,
+       "runs": 5
+      },
+      "url": "https://carlosandmunoz.com/qa-review.html"
+     },
+     {
+      "file": "qa-review-pt.html",
+      "mobile": {
+       "before": 32,
+       "after": 32,
+       "runs": 5
+      },
+      "desktop": {
+       "before": 81,
+       "after": 82,
+       "runs": 5
+      },
+      "url": "https://carlosandmunoz.com/qa-review-pt.html"
+     },
+     {
+      "file": "qa-review-fr.html",
+      "mobile": {
+       "before": 42,
+       "after": 41,
+       "runs": 5
+      },
+      "desktop": {
+       "before": 81,
+       "after": 84,
+       "runs": 5
+      },
+      "url": "https://carlosandmunoz.com/qa-review-fr.html"
+     },
+     {
+      "file": "qa-review-es.html",
+      "mobile": {
+       "before": 42,
+       "after": 42,
+       "runs": 5
+      },
+      "desktop": {
+       "before": 81,
+       "after": 82,
+       "runs": 5
+      },
+      "url": "https://carlosandmunoz.com/qa-review-es.html"
+     },
+     {
+      "file": "qa-review-it.html",
+      "mobile": {
+       "before": 42,
+       "after": 42,
+       "runs": 5
+      },
+      "desktop": {
+       "before": 84,
+       "after": 84,
+       "runs": 5
+      },
+      "url": "https://carlosandmunoz.com/qa-review-it.html"
+     },
+     {
+      "file": "qa-review-de.html",
+      "mobile": {
+       "before": 42,
+       "after": 42,
+       "runs": 5
+      },
+      "desktop": {
+       "before": 84,
+       "after": 84,
+       "runs": 5
+      },
+      "url": "https://carlosandmunoz.com/qa-review-de.html"
+     }
+    ],
+    "verdict": {
+     "up": true,
+     "reason": "Rose on qa-review-fr.html (desktop 81 → 84); nothing fell more than 2.",
+     "drops": 0,
+     "rises": 1,
+     "missing": 0
+    },
+    "note": "",
+    "error": ""
+   }
+  },
+  {
    "at": "2026-12-12T00:44:42.164Z",
    "run": {
     "id": 48890630686,

@@ -105,7 +105,9 @@ for (const lang of LANGS) {
 
 	test(`${page}: the safety, promise and fix answers are the page's visible facts`, () => {
 		const visible = new Set(
-			[...html.matchAll(/<dd[^>]*>([\s\S]*?)<\/dd>/g)].map((m) => stripTags(m[1]).replace(/&amp;/g, '&').trim())
+			[...html.matchAll(/<p class="sf-body"[^>]*>([\s\S]*?)<\/p>/g)].map((m) =>
+				stripTags(m[1]).replace(/&amp;/g, '&').trim()
+			)
 		);
 		const faq = nodes.find((n) => n['@type'] === 'FAQPage');
 		faq.mainEntity.slice(-3).forEach((q) => assert.ok(visible.has(q.acceptedAnswer.text), q.name));

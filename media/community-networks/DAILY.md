@@ -2,6 +2,8 @@
 
 Four agents, one Bogotá day. **Trends-only engagement** (#1988): no likes, votes, or auto-replies on these networks.
 
+**Live outreach (2026-12-12):** faces + secrets are on. This day pack is the marketing/outreach spine for DEV, Qiita, Zenn, HN, Lobsters, and SE — scheduled CI posts API drafts; STAGE/Jarvis Engagement reads `community-daily.json` + `community-drafts.json` for human submits. Not Instantly/cold email (that stays Jarvis Marketing).
+
 ## Day clock (UTC)
 
 | When | Who | What |
@@ -61,8 +63,8 @@ Pages stays light (#4639): bulk video never lands here for deploy.
 
 ## Human gates
 
-- **Qiita**: private draft → JP review → publish in UI. ES token live; EN needs `@qalaburlreview` signup (CAPTCHA) + `QIITA_TOKEN`.
-- **Zenn**: `assets/social/zenn-drafts/*.md` → `node scripts/zenn-sync.js` → [kaanmuar/qaurlreview-zenn](https://github.com/kaanmuar/qaurlreview-zenn) → link repo in Zenn → `published: true`.
-- **HN / Lobsters / SE**: paste from `community-drafts.json`; personal accounts only (Lobsters needs an invite).
+- **Qiita**: private draft → JP review → publish in UI. EN+ES tokens live (`@qalaburlreview` / `@qaurlreview`).
+- **Zenn**: `assets/social/zenn-drafts/*.md` → `node scripts/zenn-sync.js` → [kaanmuar/qaurlreview-zenn](https://github.com/kaanmuar/qaurlreview-zenn) (Connect linked) → `published: true` after JP review.
+- **HN / Lobsters / SE**: paste from `community-drafts.json`; personal accounts only. HN `kaanmuar` aging; Lobsters invite pending via `#lobsters`; SE needs one personal OAuth.
 
 Mark submitted by editing draft `status` in that JSON (or a follow-up Jarvis action).

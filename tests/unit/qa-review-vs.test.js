@@ -35,12 +35,36 @@ test('every tool has a mark for every check, and every language has every label 
 			'check',
 			'details',
 			'price',
+			'priceOf',
+			'costTitle',
+			'costIntro',
+			'costRowStack',
+			'costRowUp',
+			'costRowUs',
+			'costTotalStack',
+			'costTotalUp',
+			'costTotalUs',
+			'costVerdict',
+			'costNote',
+			'costParts',
 			'sources',
 			'ours',
 			'note',
 			'cta',
 			'lang',
 		].forEach((key) => assert.ok(book[key], lang + ' ' + key));
+		assert.match(book.priceOf, /\{name\}/, lang + ' priceOf name');
+		assert.match(book.tools.us.price, /\$99/, lang + ' our list prices');
+		assert.match(book.tools.wordfence.price, /\$199/, lang + ' Wordfence refresh');
+		assert.match(book.tools.sucuri.price, /\$229/, lang + ' $ on amounts');
+		['sucuri', 'wordfence', 'mxtoolbox', 'seo', 'speed', 'upguard', 'us'].forEach((id) =>
+			assert.ok(book.costParts[id], lang + ' cost part ' + id)
+		);
+		assert.equal(vs.COST_STACK.us, 1064);
+		assert.equal(
+			vs.COST_STACK.parts.reduce((sum, part) => sum + part.usd, 0) + vs.COST_STACK.upguard,
+			vs.COST_STACK.max
+		);
 		vs.ROWS.forEach((row) => assert.ok(book.rows[row], lang + ' ' + row));
 		['y', 'p', 'n'].forEach((code) => assert.ok(book.marks[code], lang + ' ' + code));
 		vs.TOOLS.forEach((tool) =>

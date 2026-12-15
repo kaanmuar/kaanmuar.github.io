@@ -8,6 +8,31 @@ A review analyzes pages; it never "reads" them.
 
 FW = "Playwright, Cypress, Robot, Selenium, WebdriverIO, CodeceptJS, Selenide, TestNG, Watir, Cucumber, Behave, Reqnroll, Jest, Vitest, Mocha, Appium, Maestro, JMeter, Gatling"
 
+MAPS_LOCAL_SCORES_SUFFIX = {
+    "en": " When the site looks local, Maps & local checks the Google Business Profile against the site (category, NAP, hours, website link), can show Nearby rivals, and offers a Local fix pack; only the place ID is stored, never Places listing text.",
+    "es": " Cuando el sitio parece local, Maps & local compara el Perfil de Empresa en Google con el sitio (categoría, NAP, horarios y enlace web), puede mostrar rivales Nearby y ofrece un paquete local; solo se guarda el place ID, nunca el texto del listado de Places.",
+    "pt": " Quando o site parece local, Maps & local compara o Perfil da Empresa no Google com o site (categoria, NAP, horários e link do site), pode mostrar rivais Nearby e oferece um pacote local; só o place ID é guardado, nunca o texto do listado do Places.",
+    "de": " Wirkt die Website wie ein lokales Geschäft, vergleicht Maps & local das Google-Unternehmensprofil mit der Website (Kategorie, NAP, Öffnungszeiten, Website-Link), kann Nearby-Mitbewerber anzeigen und bietet ein lokales Fix-Paket; gespeichert wird nur die Place-ID, nie Listungstext aus Places.",
+    "fr": " Quand le site ressemble à un commerce local, Maps & local compare la fiche Google Business Profile au site (catégorie, NAP, horaires, lien du site), peut afficher des rivaux Nearby et propose un pack local ; seul l’identifiant place est conservé, jamais le texte de la fiche Places.",
+    "it": " Quando il sito sembra un’attività locale, Maps & local confronta il Profilo dell’attività su Google con il sito (categoria, NAP, orari, link del sito), può mostrare rivali Nearby e offre un pacchetto locale; si conserva solo il place ID, mai il testo della scheda Places.",
+}
+
+MAPS_LOCAL_FEATURE = {
+    "es": "Maps & local cuando el sitio parece un negocio local: Perfil de Empresa en Google frente al sitio, rivales Nearby y paquete local; solo place ID",
+    "pt": "Maps & local quando o site parece um negócio local: Perfil da Empresa no Google frente ao site, rivais Nearby e pacote local; só place ID",
+    "de": "Maps & local bei lokalem Geschäft: Google-Unternehmensprofil vs. Website, Nearby-Mitbewerber, lokales Fix-Paket; nur Place-ID",
+    "fr": "Maps & local pour un commerce local : fiche Google Business Profile vs site, rivaux Nearby, pack local ; place ID seulement",
+    "it": "Maps & local per attività locali: Profilo dell’attività su Google vs sito, rivali Nearby, pacchetto locale; solo place ID",
+}
+
+MAPS_LOCAL_ORG_SUFFIX = {
+    "es": " Maps & local compara el Perfil de Empresa en Google con el sitio cuando parece un negocio local.",
+    "pt": " Maps & local compara o Perfil da Empresa no Google com o site quando parece um negócio local.",
+    "de": " Maps & local vergleicht das Google-Unternehmensprofil mit der Website, wenn sie wie ein lokales Geschäft wirkt.",
+    "fr": " Maps & local compare la fiche Google Business Profile au site quand il s’agit d’un commerce local.",
+    "it": " Maps & local confronta il Profilo dell’attività su Google con il sito quando sembra un’attività locale.",
+}
+
 MONTHS = {
     "en": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
     "es": ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
@@ -538,3 +563,15 @@ SKIP = {
     "fr": "Aller au contenu principal",
     "it": "Vai al contenuto principale",
 }
+
+for _lang in MAPS_LOCAL_FEATURE:
+    q, a = COPY[_lang]["faq"][2]
+    COPY[_lang]["faq"][2] = (q, a + MAPS_LOCAL_SCORES_SUFFIX[_lang])
+    COPY[_lang]["organization"] += MAPS_LOCAL_ORG_SUFFIX[_lang]
+    _feats = COPY[_lang]["features"]
+    _map_i = next(
+        i
+        for i, line in enumerate(_feats)
+        if "interactivo" in line or "interativo" in line or "Interaktive Karte" in line or "Carte interactive" in line or "Mappa interattiva" in line
+    )
+    _feats.insert(_map_i + 1, MAPS_LOCAL_FEATURE[_lang])

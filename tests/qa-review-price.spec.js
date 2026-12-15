@@ -10,8 +10,14 @@ const TERMS = fs
 	.match(/TERMS_VERSION = ['"]([^'"]+)['"]/)[1];
 const ANA = 'a'.repeat(64);
 const ID = 'pr12ce34ab56';
-const RETURNING = { billing: 'run', free: false, percent: 10 };
-const FIRST = { billing: 'scope', free: false, percent: 0 };
+// #5301 standing gate flags (same shape as POST /standing).
+const GATES_FIRST = { includedPages: 20, includedDepth: 2, lockAboveIncluded: true, lockAllScope: false };
+const GATES_RETURN = { includedPages: 20, includedDepth: 2, lockAboveIncluded: false, lockAllScope: true };
+const GATES_OPEN = { includedPages: 20, includedDepth: 2, lockAboveIncluded: false, lockAllScope: false };
+const RETURNING = { billing: 'run', free: false, percent: 10, ...GATES_RETURN };
+const FIRST = { billing: 'scope', free: false, percent: 0, ...GATES_FIRST };
+// Returning with scope unlocked (pass / credit) — used when a test must change pages or depth.
+const RETURNING_OPEN = { billing: 'run', free: false, percent: 10, ...GATES_OPEN };
 
 // The server is mocked: /standing says how this browser is billed and /checkout/quote prices the run.
 async function open(page, { standing, quote, review, query = '', file = '/qa-review.html' }) {
@@ -117,9 +123,7 @@ async function pickScope(page, name, value) {
 }
 
 test.describe('Price tags on the review form', () => {
-	test('a returning browser sees +$19 on the first ticked framework and +$5 on each after it, and the scope it picked', async ({
-		page,
-	}) => {
+	test('a returning unpaid browser tags frameworks and locks every scope choice (#5301)', async ({ page }) => {
 		await open(page, { standing: RETURNING });
 		await expect(page.locator('#fw-picker .price-tag')).toHaveCount(
 			await page.locator('#fw-picker input[name="fw"]:checked').count()
@@ -133,6 +137,13 @@ test.describe('Price tags on the review form', () => {
 		await page.locator('#req-cases > summary').click();
 		await page.locator('#fw-dd-toggle').click();
 		await expect(page.getByRole('checkbox', { name: /Cypress.*adds 5 US dollars/ })).toBeChecked();
+		await expect(page.locator('#scope-pages')).toBeDisabled();
+		await expect(page.locator('#scope-depth')).toBeDisabled();
+		await expect(page.locator('#page-picker .price-tag, #depth-picker .price-tag')).toHaveCount(0);
+	});
+
+	test('an unlocked returning browser tags the wider or deeper scope it picks', async ({ page }) => {
+		await open(page, { standing: RETURNING_OPEN });
 		await expect(page.locator('#page-picker .price-tag, #depth-picker .price-tag')).toHaveCount(0);
 		await pickScope(page, 'pages', 60);
 		await pickScope(page, 'depth', 4);
@@ -143,15 +154,17 @@ test.describe('Price tags on the review form', () => {
 		await expect(page.locator('#page-picker .price-tag')).toHaveCount(0);
 	});
 
-	test('a first run tags no framework, only a wider or deeper read', async ({ page }) => {
+	test('a first unpaid run keeps pages and depth at 20×2 and tags none of the frameworks (#5301)', async ({ page }) => {
 		await open(page, { standing: FIRST });
-		await pickScope(page, 'pages', 40);
-		await expect(tag(page, 'pages', '40')).toHaveText('+$5');
+		await expect(page.locator('#scope-pages option[value="20"]')).toBeEnabled();
+		await expect(page.locator('#scope-pages option[value="40"]')).toBeDisabled();
+		await expect(page.locator('#scope-depth option[value="2"]')).toBeEnabled();
+		await expect(page.locator('#scope-depth option[value="3"]')).toBeDisabled();
 		await expect(page.locator('#fw-picker .price-tag')).toHaveCount(0);
 	});
 
 	test('a free account sees no tag at all', async ({ page }) => {
-		await open(page, { standing: { billing: 'run', free: true, percent: 0 } });
+		await open(page, { standing: { billing: 'run', free: true, percent: 0, ...GATES_OPEN } });
 		await pickScope(page, 'pages', 100);
 		await expect(page.locator('#review-form .price-tag')).toHaveCount(0);
 	});
@@ -261,9 +274,7 @@ test.describe('The static price list is gone', () => {
 		await expect(page.locator('#service-facts')).toHaveCount(1);
 	});
 
-	test('on the Spanish page soft Unlock opens Starter checkout with Spanish tags still labeled', async ({
-		page,
-	}) => {
+	test('on the Spanish page soft Unlock opens Starter checkout with Spanish tags still labeled', async ({ page }) => {
 		const quote = {
 			usd: 21.6,
 			listUsd: 24,

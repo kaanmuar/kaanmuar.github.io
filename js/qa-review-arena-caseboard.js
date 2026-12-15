@@ -169,7 +169,7 @@
 		var getModel = function () { return (api.model ? api.model() : {}) || {}; };
 		var labelOf = {};
 		((api.stages || (window.ReviewArenaFacts && window.ReviewArenaFacts.STAGES)) || []).forEach(function (s) { labelOf[s.id] = s.label || s.id; });
-		var S = { destroyed: false, soft: false, link: null, ro: null, last: null, sig: undefined, an: undefined, timer: 0 };
+		var S = { destroyed: false, soft: false, link: null, ro: null, last: null, sig: undefined, an: undefined, timer: 0, open: '' };
 
 		if (!document.querySelector('link[data-ra-caseboard]')) {
 			S.link = document.createElement('link');
@@ -286,6 +286,44 @@
 		E.sweep.className = 'cb-sweep';
 		E.sweep.style.cssText = pc([130, 507, 894, 3]);
 		layer.appendChild(E.sweep);
+		E.detail = patch(layer, 'cb-detail', [130, 512, 894, 58], '#0e1216', 7.6, 'display:none;flex-direction:column;gap:calc(var(--u)*3);overflow:auto;padding:calc(var(--u)*4);');
+		E.detailRows = document.createElement('div');
+		E.detailRows.className = 'cb-det-rows';
+		E.detail.appendChild(E.detailRows);
+		BOXES.forEach(function (box, i) {
+			var hit = document.createElement('button');
+			hit.type = 'button';
+			hit.className = 'cb-hit';
+			hit.setAttribute('data-id', String(i));
+			hit.setAttribute('aria-label', 'Evidence card ' + CARDS[i].n);
+			hit.style.cssText = pc(box);
+			layer.appendChild(hit);
+		});
+		var anHit = document.createElement('button');
+		anHit.type = 'button';
+		anHit.className = 'cb-hit';
+		anHit.setAttribute('data-id', 'an');
+		anHit.setAttribute('aria-label', 'Anomaly card');
+		anHit.style.cssText = pc(AN_BOX);
+		layer.appendChild(anHit);
+		function pickOpen(id) {
+			S.open = S.open === id ? '' : id;
+			sync();
+		}
+		function onHitClick(e) {
+			var hit = e.target.closest && e.target.closest('.cb-hit');
+			if (!hit) return;
+			pickOpen(hit.getAttribute('data-id'));
+		}
+		function onHitKey(e) {
+			if (e.key !== 'Enter' && e.key !== ' ') return;
+			var hit = e.target.closest && e.target.closest('.cb-hit');
+			if (!hit) return;
+			e.preventDefault();
+			onHitClick(e);
+		}
+		layer.addEventListener('click', onHitClick);
+		layer.addEventListener('keydown', onHitKey);
 		E.foot = {
 			stages: spanify(patch(layer, 'cb-t cb-fn', [155, 536, 56, 20], '#0e1216', 15)),
 			cards: spanify(patch(layer, 'cb-t cb-fn', [265, 536, 56, 20], '#0e1317', 15)),
@@ -429,6 +467,7 @@
 				cardState[c.n] = best;
 				var ui = E.cards[i];
 				setCardState(ui.g, best);
+				ui.g.classList.toggle('is-sel', S.open === String(i));
 				paintPill(ui.pill, best, SLOTS[i].green);
 				var txt = lineText(lastLineFor(ids, m));
 				if (ui.term) {
@@ -461,6 +500,7 @@
 			var showAn = flagged > 0;
 			var anFresh = showAn && S.an !== true;
 			setAnomaly(showAn);
+			E.ang.classList.toggle('is-sel', S.open === 'an');
 			if (showAn) {
 				var flagName = labelOf[firstFlag] || firstFlag;
 				put(E.an.head, flagName + (flagKind === 'fail' ? ' failure' : ' risk'), 'type');
@@ -475,6 +515,39 @@
 			}
 
 			updateThreads(cardState, showAn, flagKind);
+
+			var open = S.open;
+			if (open === 'an' && !showAn) open = '';
+			if (open && open !== 'an') {
+				var ci = parseInt(open, 10);
+				if (isNaN(ci) || ci < 0 || ci >= CARDS.length) open = '';
+			}
+			S.open = open;
+			var hits = layer.querySelectorAll('.cb-hit');
+			for (var hi = 0; hi < hits.length; hi++) {
+				hits[hi].classList.toggle('is-on', hits[hi].getAttribute('data-id') === open);
+			}
+			E.detail.style.display = open ? 'flex' : 'none';
+			E.detailRows.textContent = '';
+			if (open === 'an' && showAn) {
+				[firstFlag].concat(keys.filter(function (id) { return statuses[id] === 'fail' || statuses[id] === 'risk'; })).filter(function (id, ix, a) { return id && a.indexOf(id) === ix; }).forEach(function (sid) {
+					var row = document.createElement('div');
+					row.className = 'cb-det-row st-' + statuses[sid];
+					var txt = lineText(lastLineFor([sid], m));
+					row.textContent = (labelOf[sid] || sid) + ' · ' + (PILL[statuses[sid]] ? PILL[statuses[sid]][0] : statuses[sid]) + (txt ? ' · ' + txt : '');
+					E.detailRows.appendChild(row);
+				});
+			} else if (open) {
+				var card = CARDS[parseInt(open, 10)];
+				var cids = card.ids.concat(parseInt(open, 10) === 4 ? extra : []).filter(function (id) { return keys.indexOf(id) >= 0; });
+				cids.forEach(function (sid) {
+					var row = document.createElement('div');
+					row.className = 'cb-det-row st-' + statuses[sid];
+					var txt = lineText(lastLineFor([sid], m));
+					row.textContent = (labelOf[sid] || sid) + ' · ' + (PILL[statuses[sid]] ? PILL[statuses[sid]][0] : statuses[sid]) + (txt ? ' · ' + txt : '');
+					E.detailRows.appendChild(row);
+				});
+			}
 
 			var deps = CARDS.length - 1 + flagged;
 			put(E.foot.stages, String(CARDS.length), 'roll');
@@ -497,7 +570,7 @@
 			S.last = {
 				statuses: statuses,
 				cards: cardState,
-				open: '',
+				open: S.open,
 				hdr: hdr,
 				footer: 'Stages ' + CARDS.length + ' · Evidence cards ' + keys.length + ' · Dependencies ' + deps + ' · ' + hdr + ' · ' + (t || '—'),
 				soft: S.soft,
@@ -518,6 +591,8 @@
 			sync: sync,
 			destroy: function () {
 				S.destroyed = true;
+				layer.removeEventListener('click', onHitClick);
+				layer.removeEventListener('keydown', onHitKey);
 				clearTimeout(S.timer);
 				if (S.ro) S.ro.disconnect();
 				else window.removeEventListener('resize', fit);

@@ -99,10 +99,10 @@
 			style.textContent =
 				'.issue-report-overlay{position:fixed;inset:0;z-index:120;background:rgba(12,17,24,.72);display:flex;align-items:flex-start;justify-content:center;padding:24px 12px;overflow:auto}' +
 				'.issue-report-overlay[hidden]{display:none!important}' +
-				'.issue-report-modal{width:min(440px,100%);background:var(--bg,#fff);color:var(--ink,#0c1118);border:1px solid var(--line,#d5dbe3);border-radius:12px;padding:18px 18px 14px;box-shadow:0 18px 48px rgba(8,14,18,.35)}' +
+				'.issue-report-modal{width:min(440px,100%);background:var(--bg,#fff);color:var(--text,#0c1118);border:1px solid var(--line,#d5dbe3);border-radius:12px;padding:18px 18px 14px;box-shadow:0 18px 48px rgba(8,14,18,.35)}' +
 				'.issue-report-modal header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}' +
 				'.issue-report-modal h2{margin:0;font-size:1.15rem}' +
-				'.issue-report-close{border:0;background:transparent;font-size:1.1rem;cursor:pointer;line-height:1;padding:6px}' +
+				'.issue-report-close{border:0;background:transparent;color:inherit;font-size:1.1rem;cursor:pointer;line-height:1;padding:6px}' +
 				'.issue-report-lead{margin:0 0 12px;font-size:.92rem;opacity:.85}' +
 				'#issue-report-form label{display:block;margin:10px 0 4px;font-size:.85rem}' +
 				'#issue-report-form input,#issue-report-form select,#issue-report-form textarea{width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid var(--line,#c9d1db);border-radius:8px;background:var(--panel,#fff);color:inherit;font:inherit}' +
@@ -112,7 +112,8 @@
 				'.issue-report-status{min-height:1.2em;margin:8px 0 0;font-size:.9rem}' +
 				'.issue-report-status.is-bad{color:var(--red,#b42318)}' +
 				'.issue-report-status.is-ok{color:var(--green,#067647)}' +
-				'.issue-report-turnstile{margin-top:10px}';
+				'.issue-report-turnstile{margin-top:10px;min-height:0}' +
+				'.issue-report-turnstile.is-visible{min-height:65px}';
 			document.head.appendChild(style);
 		}
 		modal.addEventListener('click', (e) => {
@@ -169,6 +170,7 @@
 		const box = document.getElementById('issue-turnstile');
 		if (!box) return;
 		turnstileToken = '';
+		box.classList.remove('is-visible');
 		try {
 			const api = await loadTurnstile();
 			if (turnstileId != null) {
@@ -177,6 +179,8 @@
 				} catch (e) {}
 				turnstileId = null;
 			}
+			// Keep the host in layout while minting so Siteverify can pass (#3745, #5214).
+			box.hidden = false;
 			turnstileId = api.render(box, {
 				sitekey: sitekey(),
 				action: 'issue',
@@ -184,12 +188,19 @@
 				appearance: 'interaction-only',
 				callback: (token) => {
 					turnstileToken = token || '';
+					box.classList.remove('is-visible');
 				},
 				'expired-callback': () => {
 					turnstileToken = '';
 				},
 				'error-callback': () => {
 					turnstileToken = '';
+				},
+				'before-interactive-callback': () => {
+					box.classList.add('is-visible');
+				},
+				'after-interactive-callback': () => {
+					box.classList.remove('is-visible');
 				},
 			});
 		} catch (error) {
@@ -199,7 +210,8 @@
 
 	async function waitToken() {
 		if (turnstileToken) return turnstileToken;
-		await renderTurnstile();
+		// Do not re-render an existing widget: that wipes an in-flight interaction-only challenge (#5214).
+		if (turnstileId == null) await renderTurnstile();
 		return new Promise((resolve) => {
 			const started = Date.now();
 			const tick = () => {
@@ -286,8 +298,9 @@
 			form.detail.value = '';
 			setTimeout(close, 1600);
 		} catch (error) {
+			const denied = String((error && error.code) || '').indexOf('permission-denied') !== -1;
 			const msg =
-				error && error.captcha
+				(error && error.captcha) || denied
 					? 'The bot check did not pass. Wait for it, then send again.'
 					: String((error && error.message) || error || 'Could not send.').slice(0, 180);
 			setStatus(msg, true);

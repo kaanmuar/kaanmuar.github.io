@@ -17,9 +17,11 @@ const FIELDS = [
 	'websiteUri',
 	'businessStatus',
 	'regularOpeningHours',
+	'primaryType',
 ]
 	.map((field) => 'places.' + field)
 	.join(',');
+const categoryDiff = require('./url-review-category-diff');
 
 // schema.org LocalBusiness and the subtypes sites use most; the suffixes catch the many Store and Restaurant kinds.
 const LOCAL_TYPES = new Set([
@@ -311,12 +313,14 @@ function signals(inspect) {
 	const titleName = cut(String(page.title || '').split(/\s[|–—·-]\s/)[0], 120);
 	const name = (item && item.local.name) || (page.social && page.social.ogSiteName) || titleName;
 	if (!name) return null;
+	const schemaTypes = item && Array.isArray(item.types) ? item.types.slice(0, 4) : [];
 	return {
 		name,
 		phones,
 		address: item ? item.local.address : null,
 		hours: item ? item.local.hours : null,
 		fromSchema: !!item,
+		schemaTypes,
 		lang: String(page.lang || '')
 			.slice(0, 2)
 			.toLowerCase(),
@@ -450,6 +454,7 @@ async function lookup(inspect, host, lookups) {
 	if (!match)
 		return { ok: true, query: textQuery, placeId: '', candidates: found.places.length, fromSchema: sig.fromSchema };
 	const { place, by } = match;
+	const diff = categoryDiff.compare(place.primaryType, sig.schemaTypes);
 	const uri = place.websiteUri || '';
 	const website = {
 		present: !!uri,
@@ -465,6 +470,12 @@ async function lookup(inspect, host, lookups) {
 			website.reach = { error: cut((error && error.message) || 'no answer', 120) };
 		}
 	}
+	const category =
+		diff && diff.aligned !== null
+			? { aligned: !!diff.aligned, siteType: cut(diff.siteType, 40) }
+			: diff && diff.siteType
+				? { aligned: null, siteType: cut(diff.siteType, 40) }
+				: null;
 	return {
 		ok: true,
 		query: textQuery,
@@ -474,6 +485,8 @@ async function lookup(inspect, host, lookups) {
 		website,
 		mismatch: compare(place, sig, by),
 		fromSchema: sig.fromSchema,
+		category,
+		categoryPanel: diff ? categoryDiff.panelFrom(diff) : null,
 	};
 }
 

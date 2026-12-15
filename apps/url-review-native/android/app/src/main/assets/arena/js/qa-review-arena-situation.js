@@ -153,7 +153,7 @@
 	}
 
 	function create(wrap, getModel, opts) {
-		var P = { destroyed: false, link: null, patches: [], ready: false, rm: false, frozen: false, mq: null, raf: 0, alertKey: null, logKey: null, scoreTarget: undefined, scoreShown: null };
+		var P = { destroyed: false, link: null, patches: [], ready: false, rm: false, frozen: false, mq: null, raf: 0, alertKey: null, logKey: null, scoreTarget: undefined, scoreShown: null , selected: '' };
 		var F = {};
 
 		if (!document.querySelector('link[data-ra-situation]')) {
@@ -338,6 +338,47 @@
 		var ev = put('event', [750, 652, 170, 36], { text: false, cls: 'rs-event' });
 		ev.appendChild(h('span', 'rs-ev-k', 'LAST EVENT'));
 		F.evText = ev.appendChild(h('span', 'rs-ev-v'));
+		var ins = put('inspect', [365, 600, 555, 108], { text: false, patch: false, cls: 'rs-inspect' });
+		ins.appendChild(h('span', 'rs-ins-k', 'INSPECT'));
+		F.insRows = ins.appendChild(h('div', 'rs-ins-body'));
+		function putHit(b, id, label) {
+			var btn = h('button', 'rs-hit');
+			btn.type = 'button';
+			btn.setAttribute('data-id', id);
+			btn.setAttribute('aria-label', label);
+			btn.style.left = b[0] / 12.8 + '%';
+			btn.style.top = b[1] / 7.2 + '%';
+			btn.style.width = b[2] / 12.8 + '%';
+			btn.style.height = b[3] / 7.2 + '%';
+			liveEl.appendChild(btn);
+			return btn;
+		}
+		P.hits = BUCKETS.map(function (b, i) { return putHit([40.7, 145 + i * 65.4, 295, 58], b.id, b.label + ' bucket'); });
+		P.stepHits = STEP_X.map(function (x, i) { return putHit([x - 15, 390, 30, 30], BUCKETS[i].id, 'Step ' + (i + 1) + ' ' + BUCKETS[i].label); });
+		function lastLogForStage(stageId, log) {
+			for (var i = log.length - 1; i >= 0; i--) {
+				if (log[i].stage === stageId) return logText(log[i]);
+			}
+			return '';
+		}
+		function pickBucket(id) {
+			P.selected = P.selected === id ? '' : id;
+			sync();
+		}
+		function onClick(e) {
+			var hit = e.target.closest && e.target.closest('.rs-hit');
+			if (!hit) return;
+			pickBucket(hit.getAttribute('data-id'));
+		}
+		function onKey(e) {
+			if (e.key !== 'Enter' && e.key !== ' ') return;
+			var hit = e.target.closest && e.target.closest('.rs-hit');
+			if (!hit) return;
+			e.preventDefault();
+			onClick(e);
+		}
+		liveEl.addEventListener('click', onClick);
+		liveEl.addEventListener('keydown', onKey);
 
 		function paintPatches() { sampleBg(plate, P.patches); }
 		if (plate.complete) paintPatches();
@@ -425,7 +466,9 @@
 			STEP_X.forEach(function (x, i) {
 				set(F['step' + i], i + 1, rows[i].st);
 				F['step' + i].classList.toggle('is-current', i === active);
+								F['step' + i].classList.toggle('is-sel', BUCKETS[i].id === P.selected);
 				set(F['lbl' + i], BUCKETS[i].label, i === active ? 'wip' : '');
+				if (P.stepHits[i]) P.stepHits[i].classList.toggle('is-on', BUCKETS[i].id === P.selected);
 			});
 			P.links.forEach(function (path, i) {
 				var st = rows[i + 1].st;
@@ -467,6 +510,21 @@
 				tick(F.event, 'fresh');
 			}
 			F.event.title = evv;
+			var buck = P.selected ? BUCKETS.filter(function (b) { return b.id === P.selected; })[0] : null;
+			ins.hidden = !buck;
+			if (buck) {
+				while (F.insRows.firstChild) F.insRows.removeChild(F.insRows.firstChild);
+				buck.ids.forEach(function (sid) {
+					if (!onBoard(sid, m)) return;
+					var st = statusOf(sid, m);
+					var row = h('div', 'rs-ins-row s-' + st);
+					row.appendChild(h('b', null, labels[sid] || sid));
+					row.appendChild(h('span', 'rs-ins-st', STATE_WORD[st]));
+					var ln = lastLogForStage(sid, log);
+					if (ln) row.appendChild(h('span', 'rs-ins-ln', ln));
+					F.insRows.appendChild(row);
+				});
+			}
 			P.ready = true;
 		}
 
@@ -474,6 +532,8 @@
 			sync: sync,
 			destroy: function () {
 				P.destroyed = true;
+				liveEl.removeEventListener('click', onClick);
+				liveEl.removeEventListener('keydown', onKey);
 				if (P.raf) cancelAnimationFrame(P.raf);
 				document.removeEventListener('visibilitychange', onVis);
 				if (P.mq) {
@@ -488,7 +548,7 @@
 				var m = getModel() || {};
 				var s = {};
 				Object.keys(m.stages || {}).forEach(function (id) { s[id] = statusOf(id, m); });
-				return { statuses: s, selected: '', count: F.count.firstChild.textContent, layout: 'situation-plate', plate: PLATE, frozen: root.classList.contains('freeze'), score: P.scoreTarget == null ? null : P.scoreTarget };
+				return { statuses: s, selected: P.selected, count: F.count.firstChild.textContent, layout: 'situation-plate', plate: PLATE, frozen: root.classList.contains('freeze'), score: P.scoreTarget == null ? null : P.scoreTarget };
 			}
 		};
 	}

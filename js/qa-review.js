@@ -353,6 +353,30 @@
 		syncStaging();
 		stopBtn.disabled = true;
 		reviewBtn.disabled = false;
+		paintUnpaidGates();
+	}
+
+	// #5301: unpaid first round keeps only 20 pages × 2 links; unpaid second round locks every scope choice.
+	function paintUnpaidGates() {
+		const pages = document.getElementById('scope-pages');
+		const depth = document.getElementById('scope-depth');
+		if (!pages || !depth) return;
+		const includedPages = (standing && standing.includedPages) || 20;
+		const includedDepth = (standing && standing.includedDepth) || 2;
+		const lockAbove = !!(standing && standing.lockAboveIncluded);
+		const lockAll = !!(standing && standing.lockAllScope);
+		[...pages.options].forEach((opt) => {
+			const n = Number(opt.value);
+			opt.disabled = lockAll || (lockAbove && n > includedPages);
+		});
+		[...depth.options].forEach((opt) => {
+			const n = Number(opt.value);
+			opt.disabled = lockAll || (lockAbove && n > includedDepth);
+		});
+		if (lockAll || (lockAbove && Number(pages.value) > includedPages)) pages.value = String(includedPages);
+		if (lockAll || (lockAbove && Number(depth.value) > includedDepth)) depth.value = String(includedDepth);
+		pages.disabled = !termsOk || lockAll;
+		depth.disabled = !termsOk || lockAll;
 	}
 
 	// The terms are asked for when an address is sent or someone signs in; what asked goes on once they are accepted.
@@ -435,7 +459,9 @@
 	function fwSummaryText(names) {
 		const list = names || selectedFrameworks();
 		if (!list.length)
-			return window.QAReviewReportCopy ? QAReviewReportCopy.word('fieldError', 'frameworksNeeded') : 'Choose frameworks';
+			return window.QAReviewReportCopy
+				? QAReviewReportCopy.word('fieldError', 'frameworksNeeded')
+				: 'Choose frameworks';
 		return list.slice(0, 3).join(', ') + (list.length > 3 ? ' +' + (list.length - 3) : '');
 	}
 
@@ -455,10 +481,13 @@
 	function setFwPanel(open) {
 		const toggle = document.getElementById('fw-dd-toggle');
 		const panel = document.getElementById('fw-dd-panel');
-		if (!toggle || !panel) return;
+		const picker = document.getElementById('fw-picker');
+		const cases = document.getElementById('req-cases');
+		if (!toggle || !panel || !picker) return;
 		panel.hidden = !open;
 		toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-		document.getElementById('fw-picker').classList.toggle('is-open', !!open);
+		picker.classList.toggle('is-open', !!open);
+		if (cases) cases.classList.toggle('fw-picking', !!open);
 	}
 
 	function paintFrameworks() {
@@ -530,6 +559,13 @@
 			document.addEventListener('keydown', (event) => {
 				if (event.key === 'Escape' && box.classList.contains('is-open')) setFwPanel(false);
 			});
+			const cases = document.getElementById('req-cases');
+			if (cases && !cases.dataset.fwCloseBound) {
+				cases.dataset.fwCloseBound = '1';
+				cases.addEventListener('toggle', () => {
+					if (!cases.open) setFwPanel(false);
+				});
+			}
 		}
 		const bundles = document.getElementById('full-stack-picker');
 		if (!bundles || bundles.dataset.bound) return;
@@ -557,6 +593,7 @@
 			btn.classList.toggle('btn-ghost', btn.getAttribute('data-bundle') !== bundle.id);
 		});
 		paintFwToggle();
+		setFwPanel(false);
 		if (window.SiteAnalytics) SiteAnalytics.trackEvent('qa_review_bundle', 'URL Review', bundle.id);
 	}
 
@@ -1310,6 +1347,39 @@
 		if (window.SiteTheme && SiteTheme.toggle) SiteTheme.toggle();
 	});
 
+	(function serviceFactsToggleAll() {
+		const box = document.getElementById('service-facts');
+		const btn = document.getElementById('sf-toggle-all');
+		if (!box || !btn) return;
+		const topics = () => [...box.querySelectorAll('details.sf-topic')];
+		const paint = () => {
+			const all = topics();
+			const open = all.length > 0 && all.every((el) => el.open);
+			const src = open ? btn.getAttribute('data-collapse') : btn.getAttribute('data-expand');
+			const lang = btn.getAttribute('data-l10n-as') || document.documentElement.lang || 'en';
+			const local = (window.SiteGlossary && SiteGlossary.line && SiteGlossary.line(src, lang)) || src;
+			btn.textContent = local;
+			if (btn.hasAttribute('data-l10n-src')) btn.setAttribute('data-l10n-src', src);
+			btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+		};
+		btn.addEventListener('click', () => {
+			const all = topics();
+			const open = !(all.length > 0 && all.every((el) => el.open));
+			all.forEach((el) => {
+				el.open = open;
+			});
+			paint();
+		});
+		box.addEventListener(
+			'toggle',
+			(event) => {
+				if (event.target && event.target.classList && event.target.classList.contains('sf-topic')) paint();
+			},
+			true
+		);
+		paint();
+	})();
+
 	function selectedFrameworks() {
 		return [...reviewForm.querySelectorAll('input[name="fw"]:checked')].map((box) => box.value);
 	}
@@ -1885,7 +1955,8 @@
 			box = document.createElement('section');
 			box.className = 'staging-parity';
 			box.setAttribute('role', 'note');
-			box.style.cssText = 'margin:0 0 14px;padding:10px 12px;border:1px solid #5c5c5c;border-radius:8px;font-size:.92rem';
+			box.style.cssText =
+				'margin:0 0 14px;padding:10px 12px;border:1px solid #5c5c5c;border-radius:8px;font-size:.92rem';
 			const mark = modal.querySelector('.staging-mark');
 			modal.insertBefore(box, mark ? mark.nextSibling : modal.querySelector('.report-toolbar'));
 		}
@@ -1895,16 +1966,7 @@
 			rows.length === 0
 				? '<p class="muted">' + esc(rc.t('stagingParityNone')) + '</p>'
 				: '<ul>' +
-					rows
-						.map(
-							(item) =>
-								'<li><strong>' +
-								esc(item.kind) +
-								'</strong> ' +
-								esc(item.detail) +
-								'</li>'
-						)
-						.join('') +
+					rows.map((item) => '<li><strong>' + esc(item.kind) + '</strong> ' + esc(item.detail) + '</li>').join('') +
 					'</ul>';
 		box.innerHTML = '<h3 style="margin:0 0 6px;font-size:.95rem">' + esc(title) + '</h3>' + list;
 	}
@@ -5092,6 +5154,50 @@
 		input.focus({ preventScroll: true });
 		input.select();
 		return true;
+	}
+
+	function paintSoftLocalCategory(payload) {
+		const execHost = slot('exec');
+		const prior = document.getElementById('soft-local-category');
+		if (prior) prior.remove();
+		const soft = payload && (payload.softPreview || (payload.report && payload.report.softPreview));
+		const panel = soft && payload.localCategoryPanel;
+		if (!execHost || !soft || !panel || (!panel.maps && !panel.site)) return;
+		const block = document.createElement('div');
+		block.id = 'soft-local-category';
+		block.className = 'soft-local-category no-print';
+		const note = document.createElement('p');
+		note.className = 'soft-local-category-note meta-line';
+		note.textContent = panel.aligned ? rc.t('softLocalCategoryMatch') : rc.t('softLocalCategoryMismatch');
+		const group = document.createElement('div');
+		group.className = 'soft-local-category-toggle';
+		group.setAttribute('role', 'group');
+		group.setAttribute('aria-label', rc.t('softLocalCategoryTitle'));
+		const mapsBtn = document.createElement('button');
+		mapsBtn.type = 'button';
+		mapsBtn.className = 'soft-local-category-btn is-active';
+		mapsBtn.setAttribute('aria-pressed', 'true');
+		mapsBtn.textContent = rc.t('softLocalCategoryMaps', { label: panel.maps || '—' });
+		const siteBtn = document.createElement('button');
+		siteBtn.type = 'button';
+		siteBtn.className = 'soft-local-category-btn';
+		siteBtn.setAttribute('aria-pressed', 'false');
+		siteBtn.textContent = rc.t('softLocalCategorySite', { label: panel.site || '—' });
+		const setView = (which) => {
+			const mapsOn = which === 'maps';
+			mapsBtn.classList.toggle('is-active', mapsOn);
+			siteBtn.classList.toggle('is-active', !mapsOn);
+			mapsBtn.setAttribute('aria-pressed', String(mapsOn));
+			siteBtn.setAttribute('aria-pressed', String(!mapsOn));
+		};
+		mapsBtn.onclick = () => setView('maps');
+		siteBtn.onclick = () => setView('site');
+		const title = document.createElement('p');
+		title.className = 'soft-local-category-title';
+		title.textContent = rc.t('softLocalCategoryTitle');
+		group.append(mapsBtn, siteBtn);
+		block.append(title, group, note);
+		execHost.insertBefore(block, execHost.firstChild);
 	}
 
 	function paintExec(report, ins, paid) {
@@ -8387,6 +8493,7 @@
 		paintStagingParity(report);
 		paintVisuals(report, paid);
 		paintInsights(report, paid, fixed);
+		paintSoftLocalCategory(payload);
 		if (window.QAReviewPrediction) {
 			QAReviewPrediction.onReport({ report: report, paid: paid, ins: report.insights, sample: sample });
 		}
@@ -9047,10 +9154,14 @@
 			loadStanding();
 			const stopped = payload.report.status === 'stopped';
 			if (window.ReviewProgress) ReviewProgress.finish(stopped ? 'stopped' : 'ready');
+			if (payload.campaignOnce && window.SiteAnalytics)
+				SiteAnalytics.trackEvent('blow_push_free_claim', 'URL Review', payload.report.id || 'claim');
 			setStatus(
 				stopped
 					? 'Stopped. The report uses the pages analyzed before the stop.'
-					: 'Report ready. Cases are proposed, not run.',
+					: payload.campaignOnce
+						? 'Your free report is open — view now; print, export or share once. Reopening later stays frosted until paid.'
+						: 'Report ready. Cases are proposed, not run.',
 				false
 			);
 			dash.scrollTop = 0;
@@ -9404,10 +9515,14 @@
 			loadStanding();
 			const stopped = payload.report.status === 'stopped';
 			if (window.ReviewProgress) ReviewProgress.finish(stopped ? 'stopped' : 'ready');
+			if (payload.campaignOnce && window.SiteAnalytics)
+				SiteAnalytics.trackEvent('blow_push_free_claim', 'URL Review', payload.report.id || 'claim');
 			setStatus(
 				stopped
 					? 'Stopped. The report uses the pages analyzed before the stop.'
-					: 'Full audit ready. Cases are proposed, not run.',
+					: payload.campaignOnce
+						? 'Your free report is open — view now; print, export or share once. Reopening later stays frosted until paid.'
+						: 'Full audit ready. Cases are proposed, not run.',
 				false
 			);
 			dash.scrollTop = 0;
@@ -9462,36 +9577,8 @@
 		);
 	}
 
-	// Blow-push free first (#4864): after sign-in, re-open claims one unpaid completed report.
-	async function claimFreeIfReady(payload) {
-		const report = payload && payload.report;
-		if (!report || !report.id || payload.paid || payload.shared || payload.softPreview || report.softPreview)
-			return false;
-		if (!(window.ReviewAuth && ReviewAuth.signedIn && ReviewAuth.signedIn())) return false;
-		try {
-			const coupon = window.ReviewDeal ? ReviewDeal.code() : '';
-			const res = await fetch(endpoint() + '/review/open', {
-				method: 'POST',
-				credentials: 'include',
-				headers: { 'content-type': 'application/json' },
-				body: JSON.stringify(Object.assign(window.ReviewAuth ? ReviewAuth.proof() : {}, { id: report.id, coupon })),
-			});
-			const body = await res.json();
-			if (res.ok && body.report && body.paid) {
-				if (body.campaignClaimed) {
-					if (window.SiteAnalytics)
-						SiteAnalytics.trackEvent('blow_push_free_claim', 'URL Review', report.id || 'claim');
-				}
-				render(body);
-				setStatus(
-					body.campaignClaimed ? 'Your free report is open — view, download, export and share.' : 'Report ready.',
-					false
-				);
-				return true;
-			}
-		} catch (error) {
-			/* keep the frosted report */
-		}
+	// #5231: first-view grant is only on the run's done stream. Re-open from Your Reviews stays frosted.
+	async function claimFreeIfReady() {
 		return false;
 	}
 
@@ -9576,9 +9663,7 @@
 		}
 		const isLocal = reportTreatedAsLocal(report);
 		const packOpen = isLocal && localFixPackOpen(report.id);
-		const fullLine =
-			rc.t('offerFullLine') +
-			(isLocal && !packOpen ? ' ' + rc.t('offerLocalFixPackIncluded') : '');
+		const fullLine = rc.t('offerFullLine') + (isLocal && !packOpen ? ' ' + rc.t('offerLocalFixPackIncluded') : '');
 		let html =
 			'<div class="offer-row"><a class="offer offer-full" data-offer="fixlist" href="' +
 			esc(payPage() + '?purpose=fixlist&reportId=' + encodeURIComponent(report.id)) +
@@ -9660,6 +9745,29 @@
 			getCurrent: () => current,
 			openReportPay,
 			fileUses,
+			blurredSpend: (kind, action) => {
+				if (!current) return;
+				if (kind === 'print' || kind === 'print-key') {
+					setStatus(
+						'That free print was used. This print sheet is the frosted preview — unlock to print the full report.',
+						false
+					);
+					document.body.classList.add('capture-hold');
+					action();
+					return;
+				}
+				const wasPaid = !!current.paid;
+				current.paid = false;
+				try {
+					setStatus(
+						'That free export or share was used. This copy is the frosted preview — unlock for the full file.',
+						false
+					);
+					action();
+				} finally {
+					current.paid = wasPaid;
+				}
+			},
 		});
 	}
 	if (window.QAReviewStickyUnlock) {
@@ -9753,6 +9861,10 @@
 							plans: Array.isArray(body.plans) ? body.plans : [],
 							batchMax: Number(body.batchMax) || 6,
 							agency: body.agency === true,
+							includedPages: Number(body.includedPages) || 20,
+							includedDepth: Number(body.includedDepth) || 2,
+							lockAboveIncluded: body.lockAboveIncluded === true,
+							lockAllScope: body.lockAllScope === true,
 						}
 					: null;
 			if (res.ok && body.softLeft != null) softLeft = Number(body.softLeft);
@@ -9766,6 +9878,7 @@
 		} catch (error) {
 			standing = null;
 		}
+		paintUnpaidGates();
 		paintTags();
 		paintSoftRunLabels();
 	}
@@ -10392,12 +10505,36 @@
 			window.print();
 		});
 	});
+	// Print paper is light (#5241 / #1637): drop site-look attrs and dark-mode for the sheet, restore after.
+	const LOOK_ATTR = /^data-look/;
+	let looksBeforePrint = [];
+	let darkBeforePrint = false;
+	function dropLookForPrint() {
+		if (looksBeforePrint.length) return;
+		const root = document.documentElement;
+		looksBeforePrint = [...root.attributes]
+			.filter((attr) => LOOK_ATTR.test(attr.name))
+			.map((attr) => [attr.name, attr.value]);
+		looksBeforePrint.forEach(([name]) => root.removeAttribute(name));
+	}
+	function startReportPrint() {
+		if (document.documentElement.classList.contains('dark-mode')) {
+			darkBeforePrint = true;
+			if (window.SiteTheme && SiteTheme.apply) SiteTheme.apply(false, false);
+			else document.documentElement.classList.remove('dark-mode');
+		}
+		// Drop look after theme apply so look reinjection cannot outlive the strip (#5241).
+		dropLookForPrint();
+	}
 	window.addEventListener('beforeprint', () => {
 		if (document.body.classList.contains('printing-multi')) return;
 		if (document.body.classList.contains('printing-cases')) {
+			// Case-script sheets also need light paper (#5255); do not capture-hold the paid report.
+			startReportPrint();
 			registerCapture('case-print');
 			return;
 		}
+		startReportPrint();
 		registerCapture('print');
 		const fixSheet =
 			document.body.classList.contains('printing-exec') && current && current.report && fixListOpen(current.report.id);
@@ -10407,6 +10544,13 @@
 		document.body.classList.remove('capture-hold');
 		document.body.classList.remove('printing-cases');
 		document.body.classList.remove('printing-exec');
+		looksBeforePrint.forEach(([name, value]) => document.documentElement.setAttribute(name, value));
+		looksBeforePrint = [];
+		if (darkBeforePrint) {
+			if (window.SiteTheme && SiteTheme.apply) SiteTheme.apply(true, false);
+			else document.documentElement.classList.add('dark-mode');
+			darkBeforePrint = false;
+		}
 	});
 	document.addEventListener('keyup', (event) => {
 		if (!dash.classList.contains('open')) return;

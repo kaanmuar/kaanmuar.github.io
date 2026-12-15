@@ -275,6 +275,19 @@ const EN = {
 	'local-geo-conflict.hours': 'opening hours on {days}',
 	'local-geo-conflict.fix':
 		'Align the site’s LocalBusiness data and the Business Profile to one story. The SEO findings name which fields differ.',
+	'local-category.pass.title': 'The Google Business Profile category matches the site schema',
+	'local-category.pass.evidence':
+		'Maps lists the business as {maps}, and the site’s LocalBusiness JSON-LD uses {site} on {host}.',
+	'local-category.mismatch.title': 'The Google Business Profile category disagrees with the site schema',
+	'local-category.mismatch.evidence':
+		'Maps lists the business as {maps}, but the site’s structured data on {host} says {site}.',
+	'local-category.mismatch.fix':
+		'Pick one category story and use it on Maps and in LocalBusiness JSON-LD, or adjust the profile category in the Business Profile manager.',
+	'local-category.no-schema.title': 'The site has no LocalBusiness type to compare with Maps',
+	'local-category.no-schema.evidence':
+		'Maps lists the business as {maps}, but {host} does not declare a LocalBusiness type in JSON-LD.',
+	'local-category.no-schema.fix':
+		'Add LocalBusiness JSON-LD on {host} that matches the category on the Google Business Profile.',
 	'day.0': 'Sunday',
 	'day.1': 'Monday',
 	'day.2': 'Tuesday',

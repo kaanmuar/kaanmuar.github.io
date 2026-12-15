@@ -122,3 +122,23 @@ test('issue-report.js is wired on QA-lab and Jarvis pages', () => {
 	assert.match(read('js/admin-jarvis.js'), /IssueReport\.installJarvis/);
 	assert.match(read('android/app/src/main/java/com/carlosandmunoz/jarvis/ui/Main.kt'), /Report an issue/);
 });
+
+test('issue-report modal text uses theme --text (#5216)', () => {
+	const fs = require('fs');
+	const path = require('path');
+	const src = fs.readFileSync(path.join(__dirname, '..', '..', 'js', 'issue-report.js'), 'utf8');
+	assert.match(src, /color:var\(--text,/);
+	assert.doesNotMatch(src, /color:var\(--ink,/);
+});
+
+test('waitToken polls an existing Turnstile widget instead of re-rendering (#5214)', () => {
+	const fs = require('fs');
+	const path = require('path');
+	const src = fs.readFileSync(path.join(__dirname, '..', '..', 'js', 'issue-report.js'), 'utf8');
+	const wait = src.match(/async function waitToken\(\) \{[\s\S]*?\n\t\}/);
+	assert.ok(wait, 'waitToken should exist');
+	// Re-rendering on Send wiped interaction-only challenges mid-flight; only mint when no widget id.
+	assert.match(wait[0], /turnstileId\s*==\s*null/);
+	assert.doesNotMatch(wait[0], /if \(turnstileToken\) return turnstileToken;\s*await renderTurnstile\(\);/);
+	assert.match(src, /before-interactive-callback/);
+});

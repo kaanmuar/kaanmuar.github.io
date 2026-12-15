@@ -36,6 +36,14 @@ test("a Turnstile token passes only with success, the form's action and a live h
 	assert.equal((await call(pass, 'rating')).reason, 'action');
 	assert.equal((await call(Object.assign({}, pass, { hostname: 'localhost' }))).reason, 'hostname');
 	assert.equal((await call(Object.assign({}, pass, { hostname: 'evil.example' }))).reason, 'hostname');
+	assert.deepEqual(
+		await call(Object.assign({}, pass, { hostname: 'qalabreview.com' })),
+		{ ok: true },
+		'product home after #5148 (#5215)'
+	);
+	assert.deepEqual(await call(Object.assign({}, pass, { hostname: 'www.qalabreview.com' })), { ok: true });
+	assert.ok(guard.HOSTNAMES.has('qalabreview.com'));
+	assert.ok(guard.HOSTNAMES.has('www.qalabreview.com'));
 	const soft = await guard.verifyTurnstile({
 		secret: 's',
 		token: 't',
