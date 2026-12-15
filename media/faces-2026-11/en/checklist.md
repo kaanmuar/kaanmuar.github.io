@@ -86,24 +86,26 @@ Built by `node scripts/brand-kit/build.js --face en`; the contact sheet is `medi
 
 ## Reddit: existing account, https://www.reddit.com/user/qalaburlreview/
 
-- [ ] Log in and check the account email is `qalaburlreview@carlosandmunoz.com`; change it in the account settings if not.
-- [ ] New for the live account (#2568): add Live Reports on Telegram (https://t.me/qalab_live) and r/QALabLiveReports (https://www.reddit.com/r/QALabLiveReports/) to Social links (5), after the links it already has.
-- [ ] Display name:
+- [x] Spam-filter lift (2026-12-12): Reddit admins restored u/qalaburlreview (#5208; closed #576 / #221). Admin mail lands at `qa@carlosandmunoz.com`.
+- [x] Engagement Mac: signed in as u/qalaburlreview (`agent.js check reddit`); field holds cleared.
+- [ ] Log in and check the account email. Live notifications use `qa@carlosandmunoz.com`; the brand signup alias `qalaburlreview@carlosandmunoz.com` is fine if it still forwards there.
+- [x] Social links (#219 / #5208): Website, Social hub, ES · PT, r/QALabLiveReports applied. Telegram `t.me` is refused by Reddit (#2588) — leave it off this profile; no redirect.
+- [x] Display name:
   ```text
   QA-lab URL Review
   ```
-- [ ] About (200):
+- [x] About (200):
   ```text
   Is your site safe? We check deeper, fix it at a fixed price from $69, and you always hear back. EN·DE·FR·IT. Español/Português: u/qaurlreview
   ```
-- [ ] Social links (5):
+- [x] Social links (4 of 5; Telegram blocked #2588):
   - Website: https://carlosandmunoz.com/qalaburlreview.html?utm_source=reddit&utm_medium=profile&utm_campaign=profile-link&utm_content=face-en
   - Social hub: https://carlosandmunoz.com/qa-review-social.html?utm_source=reddit&utm_medium=profile&utm_campaign=profile-link&utm_content=face-en
   - ES · PT: https://www.reddit.com/user/qaurlreview/
   - Live Reports on Telegram: https://t.me/qalab_live (new: add it to the live account)
   - r/QALabLiveReports: https://www.reddit.com/r/QALabLiveReports/ (new: add it to the live account)
-- [ ] Upload Avatar: `media/faces-2026-11/en/reddit/avatar-256.png`
-- [ ] Upload Banner; the copy stays in the middle third: `media/faces-2026-11/en/reddit/banner-1920x384.jpg`
+- [x] Upload Avatar: `media/faces-2026-11/en/reddit/avatar-256.png`
+- [x] Upload Banner; the copy stays in the middle third: `media/faces-2026-11/en/reddit/banner-1920x384.jpg`
 - [ ] Access: None: Reddit posts stay manual.
 
 ## Facebook: existing account, https://www.facebook.com/qalaburlreview

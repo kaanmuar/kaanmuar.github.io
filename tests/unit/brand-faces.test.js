@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
 
-const { FACES, NETWORKS, LIMITS, COMMUNITY_NETWORKS } = require('../../scripts/brand-kit/faces');
+const { FACES, NETWORKS, LIMITS, COMMUNITY_NETWORKS, FIELD_ACCOUNTS } = require('../../scripts/brand-kit/faces');
 
 const ROOT = path.join(__dirname, '..', '..');
 
@@ -21,6 +21,14 @@ test('every network has both faces; @qaurlreview exists only on Instagram and Th
 		assert.equal(n.exists.es, metaOnly, n.name + ' @qaurlreview');
 		assert.equal(n.exists.en, !metaOnly, n.name + ' @qalaburlreview');
 	}
+});
+
+test('Reddit field account is registered for Mac engagement (#5208)', () => {
+	assert.equal(FIELD_ACCOUNTS.reddit.en, 'qalaburlreview');
+	assert.equal(FIELD_ACCOUNTS.reddit.profile, 'https://www.reddit.com/user/qalaburlreview/');
+	const reddit = NETWORKS.find((n) => n.id === 'reddit');
+	assert.match(reddit.access, /u\/qalaburlreview/);
+	assert.match(reddit.access, /#5208/);
 });
 
 test('community networks cover HN DEV Lobsters Qiita SE Zenn with setup modes (#5184)', () => {
