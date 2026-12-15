@@ -611,8 +611,9 @@
     "profile": "Facebook Page",
     "id": "1007761708640486",
     "at": "2026-12-15T00:32:08.893Z",
-    "result": "queued",
-    "checked": "2026-12-15T00:12:19.185Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1007761708640486",
+    "checked": "2026-12-15T01:20:39.914Z"
    }
   ],
   "auto-2026-11-02/03-u-efigas-com-co": [
@@ -681,8 +682,9 @@
     "profile": "Facebook Page",
     "id": "1448127587307286",
     "at": "2026-12-15T01:02:19.372Z",
-    "result": "queued",
-    "checked": "2026-12-15T00:12:28.099Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1448127587307286",
+    "checked": "2026-12-15T01:20:39.914Z"
    }
   ],
   "auto-2026-11-03/02-u-iteso-mx": [
@@ -5036,6 +5038,126 @@
     "at": "2026-12-19T17:46:00.000Z",
     "result": "queued",
     "checked": "2026-12-14T16:08:14.821Z"
+   }
+  ],
+  "auto-2026-12-15/01-u-dunadesign-com-br": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "3451230698383392",
+    "at": "2026-12-16T23:47:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-15T01:20:50.337Z"
+   }
+  ],
+  "auto-2026-12-15/02-u-colinatech-com-br": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "29800739369611577",
+    "at": "2026-12-15T17:54:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-15T01:20:59.514Z"
+   }
+  ],
+  "auto-2026-12-15/03-u-gv8-com-br": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "29837691065866863",
+    "at": "2026-12-15T19:19:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-15T01:21:08.509Z"
+   }
+  ],
+  "auto-2026-12-15/04-u-seolocale-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1372751471557664",
+    "at": "2026-12-15T19:19:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-15T01:21:17.017Z"
+   }
+  ],
+  "auto-2026-12-15/05-u-momentumdigital-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1177495681439330",
+    "at": "2026-12-16T20:58:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-15T01:21:25.326Z"
+   }
+  ],
+  "auto-2026-12-15/06-u-bccinteractive-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1886965608989372",
+    "at": "2026-12-17T21:57:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-15T01:21:33.593Z"
+   }
+  ],
+  "auto-2026-12-15/07-u-ddacorp-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2237158976840236",
+    "at": "2026-12-18T23:25:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-15T01:21:43.282Z"
+   }
+  ],
+  "auto-2026-12-15/08-u-opace-digital": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1205238241910106",
+    "at": "2026-12-16T19:34:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-15T01:21:53.728Z"
+   }
+  ],
+  "auto-2026-12-15/09-u-puremarketing-uk": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1668941674714667",
+    "at": "2026-12-16T20:58:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-15T01:22:03.783Z"
+   }
+  ],
+  "auto-2026-12-15/10-u-eastsideco-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1361586486023170",
+    "at": "2026-12-19T23:23:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-15T01:22:14.391Z"
+   }
+  ],
+  "auto-2026-12-15/11-u-milenio-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1755960692527566",
+    "at": "2026-12-19T17:46:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-15T01:22:23.902Z"
+   }
+  ],
+  "auto-2026-12-15/12-u-mim-gov-it": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "4303164963277773",
+    "at": "2026-12-20T18:06:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-15T01:22:33.624Z"
    }
   ],
   "battle-vs-2026-11/01-vs-seo-scorecard": [
