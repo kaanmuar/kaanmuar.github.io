@@ -811,7 +811,7 @@
   {
    "network": "reddit",
    "name": "Reddit",
-   "reads": "Mac browser as u/carlosandmunoz; Reddit app, our posts' comments",
+   "reads": "Mac browser as u/qalaburlreview; Reddit app, our posts' comments",
    "lastRead": 52,
    "error": "",
    "acts": "Reddit app: replies under our subreddit's posts; last sync 12 minutes ago; Mac browser: upvotes, crossposts, follows, comments and joins in the field (dry run: replies post, the rest is only logged)",

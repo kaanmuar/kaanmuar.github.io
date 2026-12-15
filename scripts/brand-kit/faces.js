@@ -212,7 +212,8 @@ const NETWORKS = [
 		steps: [
 			"Sign up at reddit.com/register with {email} and the username {handle}; Reddit can't rename a username later.",
 		],
-		access: 'None: Reddit posts stay manual.',
+		access:
+			'Field engagement is live via the Mac agent as u/qalaburlreview (#5208 / #2614): upvotes, crossposts, comments and joins. Feed posts stay manual (no Buffer). Do not put t.me on the Reddit profile (#2588).',
 	},
 	{
 		id: 'facebook',
@@ -556,6 +557,11 @@ const COMMUNITY_NETWORKS = [
 	},
 ];
 
+// Live field handles the Mac engagement agent signs in as (#5208). Subreddit Live Reports stay on CHANNELS (Devvit).
+const FIELD_ACCOUNTS = {
+	reddit: { en: 'qalaburlreview', profile: 'https://www.reddit.com/user/qalaburlreview/' },
+};
+
 module.exports = {
 	SITE,
 	LIMITS,
@@ -564,6 +570,7 @@ module.exports = {
 	ORDER,
 	CHANNELS,
 	COMMUNITY_NETWORKS,
+	FIELD_ACCOUNTS,
 	ordered,
 	accounts,
 	utm,

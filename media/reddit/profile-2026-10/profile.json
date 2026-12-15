@@ -2,15 +2,32 @@
   "batch": "profile-2026-10",
   "username": "qalaburlreview",
   "url": "https://www.reddit.com/user/qalaburlreview/",
+  "email": "qa@carlosandmunoz.com",
   "displayName": "QA-lab URL Review",
-  "about": "One public URL in, a QA review out: SEO, AI search, analytics, security, accessibility and speed, with test cases for 20 frameworks. First review included.",
-  "avatar": "media/brand-kit-2026-10/reddit/avatar-256.png",
-  "banner": "media/reddit/profile-2026-10/banner.jpg",
+  "about": "Is your site safe? We check deeper, fix it at a fixed price from $69, and you always hear back. EN\u00b7DE\u00b7FR\u00b7IT. Espa\u00f1ol/Portugu\u00eas: u/qaurlreview",
+  "avatar": "media/faces-2026-11/en/reddit/avatar-256.png",
+  "banner": "media/faces-2026-11/en/reddit/banner-1920x384.jpg",
   "links": [
-    { "network": "Website", "label": "QA-lab URL Review", "url": "https://carlosandmunoz.com/qa-review.html?utm_source=reddit&utm_medium=profile&utm_campaign=profile-link" },
-    { "network": "YouTube", "url": "https://www.youtube.com/@qalaburlreview" },
-    { "network": "LinkedIn", "url": "https://www.linkedin.com/company/qalab-url-review" },
-    { "network": "DEV", "url": "https://dev.to/qalaburlreview" },
-    { "network": "X", "url": "https://x.com/qalaburlreview" }
-  ]
+    {
+      "network": "Website",
+      "label": "Website",
+      "url": "https://carlosandmunoz.com/qalaburlreview.html?utm_source=reddit&utm_medium=profile&utm_campaign=profile-link&utm_content=face-en"
+    },
+    {
+      "network": "Social hub",
+      "label": "Social hub",
+      "url": "https://carlosandmunoz.com/qa-review-social.html?utm_source=reddit&utm_medium=profile&utm_campaign=profile-link&utm_content=face-en"
+    },
+    {
+      "network": "ES \u00b7 PT",
+      "label": "ES \u00b7 PT",
+      "url": "https://www.reddit.com/user/qaurlreview/"
+    },
+    {
+      "network": "r/QALabLiveReports",
+      "label": "r/QALabLiveReports",
+      "url": "https://www.reddit.com/r/QALabLiveReports/"
+    }
+  ],
+  "notes": "Face kit (#219/#5208). Telegram omitted on Reddit (#2588: t.me refused). Admin mail: qa@carlosandmunoz.com. Posts stay manual."
 }

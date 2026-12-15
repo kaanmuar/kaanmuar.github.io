@@ -15,7 +15,8 @@
  * Every draft is an engagement_posts document (campaign "students"). sendMode decides who sends it: "approve" (the
  * first week after launch, Carlos's call) leaves it waiting for him in the engagement queue; "auto" approves it as
  * written. Approved drafts on Reddit and LinkedIn are the Mac's: publish (a post), reply (a comment) and dm tasks, as
- * Carlos's own accounts, within CAPS a day per network. Elsewhere (DEV, forums, Facebook groups) Carlos copies them.
+ * u/qalaburlreview on Reddit (#5208) and Carlos's LinkedIn, within CAPS a day per network. Elsewhere (DEV, forums,
+ * Facebook groups) Carlos copies them.
  * Each student is tracked in outreach_people (kind student) and each community counts its students and trials.
  */
 const E = require('./engagement');
@@ -31,7 +32,7 @@ const POSTS_PER_RUN = 3;
 const LEADS_PER_RUN = 5;
 const TTL = 5 * 24 * 3600 * 1000;
 const MODES = ['approve', 'auto'];
-// What the Mac sends for students a day, per network and task, as Carlos's own accounts.
+// What the Mac sends for students a day, per network and task (Reddit as u/qalaburlreview, #5208).
 const CAPS = { reddit: { publish: 1, reply: 4, dm: 3 }, linkedin: { publish: 1, reply: 4, dm: 5 } };
 const ACTIONS = ['publish', 'reply', 'dm'];
 const STATE = () => ['engagement_private', 'students'];

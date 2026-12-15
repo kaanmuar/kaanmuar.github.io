@@ -43,9 +43,9 @@ const CAPS = ACTIONS.concat('join');
 // acts as our company page, which follows no one and does not repost, so they take likes and replies only.
 // Telegram and Reddit (#2614) act two ways. Under our own posts the bot reacts and answers in @qalab_live's discussion
 // group, and the Reddit app (devvit, reddit/live-reports) answers under its r/QALabLiveReports posts as the app account.
-// In the field the Mac's browser acts as Carlos's accounts (via "mac" on the post, see carrier): reactions, forwards to
-// @qalab_live and replies on Telegram; upvotes, crossposts to r/QALabLiveReports, follows and comments on Reddit; and
-// joins (caps.join), the most a young account takes before both networks ban it for volume, warmed up by joinCap.
+// In the field the Mac's browser acts as our brand accounts (via "mac" on the post, see carrier): reactions, forwards to
+// @qalab_live and replies on Telegram; as u/qalaburlreview on Reddit (#5208, spam hold lifted) for upvotes, crossposts to
+// r/QALabLiveReports, follows, comments and joins (caps.join), warmed up by joinCap. Feed posts on Reddit stay manual.
 // LinkedIn joins student groups (#3138) as Carlos's personal profile: a company page cannot join a group.
 const NETWORKS = {
 	bluesky: { name: 'Bluesky', acts: true, api: true, limit: 300, scale: 20, weight: 1 },
