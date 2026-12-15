@@ -206,7 +206,14 @@ test("diagnose reads the first failed job's log around its error, parses Gemini'
 
 test('Live Reports diagnose prompt names the cards_only catch-up when the publish job times out (#4444)', () => {
 	const prompt = fix.diagPrompt(
-		{ repo: 'kaanmuar/kaanmuar.github.io', name: 'Live reports from user reviews', branch: 'main', event: 'schedule', attempt: 1, sha: 'abc123456789' },
+		{
+			repo: 'kaanmuar/kaanmuar.github.io',
+			name: 'Live reports from user reviews',
+			branch: 'main',
+			event: 'schedule',
+			attempt: 1,
+			sha: 'abc123456789',
+		},
 		{ name: 'publish', steps: [{ name: 'Render cards, stories, and clips', conclusion: 'cancelled' }] },
 		'The job has exceeded the maximum execution time of 180 minutes.'
 	);
@@ -215,7 +222,14 @@ test('Live Reports diagnose prompt names the cards_only catch-up when the publis
 	assert.match(prompt, /SOCIAL_POSTS_PER_BATCH/);
 	assert.doesNotMatch(
 		fix.diagPrompt(
-			{ repo: 'kaanmuar/kaanmuar.github.io', name: 'Unit tests', branch: 'main', event: 'push', attempt: 1, sha: 'abc' },
+			{
+				repo: 'kaanmuar/kaanmuar.github.io',
+				name: 'Unit tests',
+				branch: 'main',
+				event: 'push',
+				attempt: 1,
+				sha: 'abc',
+			},
 			{ name: 'test', steps: [{ name: 'Run', conclusion: 'failure' }] },
 			'Error'
 		),
@@ -491,12 +505,17 @@ test("briefing: the GitHub tab's lines come from external['github-work'], and th
 		'gh:wip',
 		'gh:pr-conflict:14',
 		'gh:pr-stale:14',
+	].forEach((k) => assert.equal((by(k) || {}).level, 'warn', k));
+	// Setup grants stay info (#5275) but still feed proposals via gh:needs:.
+	[
 		'gh:needs:uploader',
 		'gh:needs:give-the-qa-lab-agents-app-dependabot-alerts-read',
-	].forEach((k) => assert.equal((by(k) || {}).level, 'warn', k));
-	['gh:pr-green:12', 'gh:pr-behind:13', 'gh:branch-merged', 'gh:worktree-merged:fix-1', 'gh:score'].forEach((k) =>
-		assert.equal((by(k) || {}).level, 'info', k)
-	);
+		'gh:pr-green:12',
+		'gh:pr-behind:13',
+		'gh:branch-merged',
+		'gh:worktree-merged:fix-1',
+		'gh:score',
+	].forEach((k) => assert.equal((by(k) || {}).level, 'info', k));
 	assert.equal(by('gh:flaky:Rare'), undefined);
 	assert.equal(by('gh:orphan-pr:14'), undefined);
 	assert.equal(by('gh:worktree-merged:fix-held'), undefined);
@@ -529,6 +548,10 @@ test("briefing: the GitHub tab's lines come from external['github-work'], and th
 	assert.equal(run('gh:diag:77').action, 'gh-agent');
 	assert.deepEqual(run('gh:flaky:Smoke'), { action: 'rerun-ci', workflows: ['Smoke'], label: 'Re-run Smoke' });
 	assert.equal(proposals.find((p) => p.key === 'gh:pr-green:12').tab, 'github');
+	assert.ok(
+		proposals.some((p) => p.key === 'gh:needs:uploader' || String(p.key).startsWith('gh:needs:')),
+		'info-level gh:needs: still become proposals'
+	);
 	const detail = core.briefDetail(by('gh:diag:77'), { external: { 'github-work': WORK } });
 	assert.ok(detail.facts.some((f) => f.label === 'Cause'));
 	assert.deepEqual(detail.actions[0], { id: 'gh-agent', label: 'Launch a fix agent', key: 'gh:diag:77', target: '77' });
@@ -1096,17 +1119,38 @@ test('quarantine and security tickets are in the AI catalog and pickable from gi
 });
 
 test("mergePr leaves a visible worker PR for Carlos's Approve even when labelled and green (#2959)", async () => {
-  const R = "/repos/kaanmuar/kaanmuar.github.io";
-  const db = fakeDb();
-  await db.collection("jarvis_worker").doc("wabc").set({ id: "wabc", state: "done", title: "Fix the header", prNumber: 3100, branch: "jarvis/wabc-fix", gate: { level: "visible", decision: null } });
-  const pr = { number: 3100, state: "open", mergeable_state: "clean", head: { ref: "jarvis/wabc-fix", sha: "sha1" }, labels: [{ name: "jarvis-merge" }], html_url: "u" };
-  const f = fakeFetch([
-    ["GET", R + "/pulls/3100", () => pr],
-    ["GET", R + "/pulls/3100/files?per_page=100", () => [{ filename: "css/site.css", status: "modified" }]],
-    ["GET", R + "/commits/sha1/check-runs?per_page=100", () => ({ check_runs: [{ name: "ci", status: "completed", conclusion: "success" }] })]
-  ]);
-  const out = await fix.mergePr(ctxOf(f, { db }), { pr: 3100 });
-  assert.equal(out.ok, false);
-  assert.match(out.message, /#3100 is waiting for Carlos's Approve \(visible: css\/site\.css\); not merged/);
-  assert.ok(!f.calls.some((c) => c.method === "PUT"));
+	const R = '/repos/kaanmuar/kaanmuar.github.io';
+	const db = fakeDb();
+	await db
+		.collection('jarvis_worker')
+		.doc('wabc')
+		.set({
+			id: 'wabc',
+			state: 'done',
+			title: 'Fix the header',
+			prNumber: 3100,
+			branch: 'jarvis/wabc-fix',
+			gate: { level: 'visible', decision: null },
+		});
+	const pr = {
+		number: 3100,
+		state: 'open',
+		mergeable_state: 'clean',
+		head: { ref: 'jarvis/wabc-fix', sha: 'sha1' },
+		labels: [{ name: 'jarvis-merge' }],
+		html_url: 'u',
+	};
+	const f = fakeFetch([
+		['GET', R + '/pulls/3100', () => pr],
+		['GET', R + '/pulls/3100/files?per_page=100', () => [{ filename: 'css/site.css', status: 'modified' }]],
+		[
+			'GET',
+			R + '/commits/sha1/check-runs?per_page=100',
+			() => ({ check_runs: [{ name: 'ci', status: 'completed', conclusion: 'success' }] }),
+		],
+	]);
+	const out = await fix.mergePr(ctxOf(f, { db }), { pr: 3100 });
+	assert.equal(out.ok, false);
+	assert.match(out.message, /#3100 is waiting for Carlos's Approve \(visible: css\/site\.css\); not merged/);
+	assert.ok(!f.calls.some((c) => c.method === 'PUT'));
 });

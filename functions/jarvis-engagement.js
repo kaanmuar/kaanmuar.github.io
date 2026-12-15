@@ -1831,6 +1831,101 @@ const brief = (d) => ({
 	report: d.report || null,
 });
 
+/**
+ * Collapse many similar Engagement needs into parent + count lines (#5275).
+ * Keeps scout/Mac/Reddit/Gemini/paused/vault singletons; groups reconnect, held, setup, Telegram, Pulse.
+ */
+function rollupNeeds(raw) {
+	let rest = (Array.isArray(raw) ? raw : []).map((n) => String(n || '').trim()).filter(Boolean);
+	if (rest.length <= 4) return rest.slice();
+	const out = [];
+	const take = (pred) => {
+		const hit = rest.filter(pred);
+		rest = rest.filter((n) => !pred(n));
+		return hit;
+	};
+	const namesFrom = (rows, re) => {
+		const names = [];
+		rows.forEach((n) => {
+			const m = re.exec(n);
+			if (m && m[1] && !names.includes(m[1].trim())) names.push(m[1].trim());
+		});
+		return names;
+	};
+	const join = (names) => {
+		if (names.length <= 1) return names[0] || '';
+		if (names.length === 2) return names[0] + ' and ' + names[1];
+		return names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1];
+	};
+	const keepEngage = (n) =>
+		/^Engagement is paused/.test(n) ||
+		/Engagement: (the scout|the last scout|the Mac|the Reddit|Gemini failed|Mac session vault)/.test(n) ||
+		/wait for the Mac's browser agent/.test(n);
+
+	const reconnect = take((n) =>
+		/Engagement: [^\n]{1,80} (is signed out|stayed signed out|hit a rate limit|poster failed)/.test(n)
+	);
+	if (reconnect.length) {
+		const names = namesFrom(
+			reconnect,
+			/Engagement: ([^\n(]{1,60}) (?:is signed out|stayed signed out|hit a rate limit|poster failed)/
+		);
+		out.push(
+			names.length
+				? 'Engagement: ' +
+						names.length +
+						' network' +
+						(names.length === 1 ? '' : 's') +
+						' need reconnect (' +
+						join(names) +
+						'). Open Engagement > Accounts (#4523).'
+				: reconnect[0]
+		);
+	}
+
+	const held = take((n) => /Engagement: [^\n]{1,80} is held until /.test(n));
+	if (held.length) {
+		const names = namesFrom(held, /Engagement: ([^\n(]{1,60}) is held until /);
+		out.push(
+			names.length
+				? 'Engagement: ' +
+						names.length +
+						' network' +
+						(names.length === 1 ? '' : 's') +
+						' held (' +
+						join(names) +
+						'). Wait out the hold; check session-status (#4523).'
+				: held[0]
+		);
+	}
+
+	const setup = take(
+		(n) =>
+			(/^Engagement: /.test(n) && !keepEngage(n)) ||
+			(!/^Engagement/.test(n) &&
+				!/^Telegram:/.test(n) &&
+				!/^Pulse:/.test(n) &&
+				/(paste |needs |app password|token|API key|not connected|Connect )/i.test(n))
+	);
+	if (setup.length === 1) out.push(setup[0]);
+	else if (setup.length > 1)
+		out.push(
+			'Engagement: ' + setup.length + ' accounts need credentials or connect steps. Open Engagement > Accounts.'
+		);
+
+	const telegram = take((n) => /^Telegram:/.test(n));
+	if (telegram.length === 1) out.push(telegram[0]);
+	else if (telegram.length > 1)
+		out.push('Telegram: ' + telegram.length + ' setup items — ' + telegram[0].replace(/^Telegram:\s*/, ''));
+
+	const pulse = take((n) => /^Pulse:/.test(n));
+	if (pulse.length === 1) out.push(pulse[0]);
+	else if (pulse.length > 1) out.push('Pulse: ' + pulse.length + ' items — ' + pulse[0].replace(/^Pulse:\s*/, ''));
+
+	rest.forEach((n) => out.push(n));
+	return out;
+}
+
 /** What Jarvis > Engagement and the app show for the selected range. */
 async function source(ctx) {
 	const db = ctx.db;
@@ -2119,6 +2214,8 @@ async function source(ctx) {
 	(pulse.needs || []).forEach((n) => {
 		if (!needs.some((x) => x === n || x.includes(n.slice(0, 40)))) needs.push('Pulse: ' + n);
 	});
+	const needsAll = needs.slice();
+	const needsRolled = rollupNeeds(needs);
 	return {
 		ok: true,
 		settings: conf,
@@ -2184,7 +2281,8 @@ async function source(ctx) {
 				dry: t.like_dry + t.repost_dry + t.follow_dry,
 			};
 		}),
-		needs,
+		needs: needsRolled,
+		needsAll,
 	};
 }
 
@@ -2221,6 +2319,7 @@ module.exports = {
 	saveSettings,
 	readSettings,
 	source,
+	rollupNeeds,
 	increments,
 	usedToday,
 	clearCache,

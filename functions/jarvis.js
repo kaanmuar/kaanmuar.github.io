@@ -24,6 +24,23 @@ const PAGES = [
 	{ product: 'review', name: 'URL Review', url: ORIGIN + '/qa-review.html' },
 	{ product: 'hub', name: 'Social hub', url: ORIGIN + '/qa-review-social.html' },
 ];
+// qalabreview product proxy (#5163 / #5275): robots alone can look fine while proxied HTML 502s.
+const PROXY_PAGES = [
+	{ product: 'short', name: 'qalabreview home', url: 'https://qalabreview.com/', expectHost: 'qalabreview.com' },
+	{
+		product: 'short',
+		name: 'qalabreview /review',
+		url: 'https://qalabreview.com/review',
+		expectHost: 'qalabreview.com',
+		expectProduct: true,
+	},
+	{
+		product: 'short',
+		name: 'qalabreview robots',
+		url: 'https://qalabreview.com/robots.txt',
+		expectHost: 'qalabreview.com',
+	},
+];
 const MINUTE = 60 * 1000;
 const DAY = 24 * 60 * MINUTE;
 const TTL = {
@@ -1041,35 +1058,56 @@ function tlsDaysLeft(host, now) {
 	});
 }
 
-async function uptime(fetchImpl, { now, tls }) {
-	const pages = await Promise.all(
-		PAGES.map(async (page) => {
-			const started = Date.now();
+async function probePage(fetchImpl, page) {
+	const started = Date.now();
+	try {
+		const res = await fetchImpl(page.url, {
+			redirect: 'follow',
+			signal: AbortSignal.timeout(15000),
+			headers: { 'User-Agent': 'qa-lab-jarvis' },
+		});
+		const body = await res.text();
+		const productHost = String(res.headers.get('x-product-host') || res.headers.get('X-Product-Host') || '');
+		let ok = res.ok;
+		let error = '';
+		if (ok && page.expectProduct && !productHost) {
+			ok = false;
+			error = 'missing X-Product-Host on proxied product HTML';
+		}
+		if (ok && page.expectHost && res.url) {
 			try {
-				const res = await fetchImpl(page.url, {
-					redirect: 'follow',
-					signal: AbortSignal.timeout(15000),
-					headers: { 'User-Agent': 'qa-lab-jarvis' },
-				});
-				const body = await res.text();
-				return Object.assign({}, page, {
-					status: res.status,
-					ms: Date.now() - started,
-					bytes: body.length,
-					ok: res.ok,
-				});
-			} catch (error) {
-				return Object.assign({}, page, {
-					status: 0,
-					ms: Date.now() - started,
-					ok: false,
-					error: String(error.message || error).slice(0, 120),
-				});
+				const host = new URL(res.url).hostname;
+				if (host !== page.expectHost && !host.endsWith('.' + page.expectHost)) {
+					ok = false;
+					error = 'landed on ' + host + ' instead of ' + page.expectHost;
+				}
+			} catch (e) {
+				/* keep ok from status */
 			}
-		})
-	);
+		}
+		return Object.assign({}, page, {
+			status: res.status,
+			ms: Date.now() - started,
+			bytes: body.length,
+			ok,
+			productHost: productHost || undefined,
+			error: error || undefined,
+		});
+	} catch (error) {
+		return Object.assign({}, page, {
+			status: 0,
+			ms: Date.now() - started,
+			ok: false,
+			error: String(error.message || error).slice(0, 120),
+		});
+	}
+}
+
+async function uptime(fetchImpl, { now, tls }) {
+	const pages = await Promise.all(PAGES.concat(PROXY_PAGES).map((page) => probePage(fetchImpl, page)));
 	const daysLeft = await (tls || tlsDaysLeft)('carlosandmunoz.com', now);
-	return { ok: true, pages, tlsDaysLeft: daysLeft };
+	const shortTls = await (tls || tlsDaysLeft)('qalabreview.com', now);
+	return { ok: true, pages, tlsDaysLeft: daysLeft, shortTlsDaysLeft: shortTls };
 }
 
 // The hourly watch counts each page check per Bogota day in jarvis_uptime (#2139), for the 90-day strip.
@@ -1117,7 +1155,7 @@ const VOICE =
 	'Telegram open-social (#3004/#4564): when Telegram answers failed to get HTTP URL content for a release clip or feed/cover image, the runner uploads the bytes (video, cover, photo) instead of giving up; cover is omitted if that fetch fails so the clip can still go out. A ledger-failed post stays due for one more day past the 12h miss window; after that, re-open the slot (bump calendar or clear the failure) and re-run --network telegram --batch <name>. ' +
 	'Hashtag caps stay intentional (Instagram 5, LinkedIn 6, X 2). Refuse Claude-for-social, a parallel Telegram /scan bot, 7-second mute gauge loops, 30-tag walls, and opening GitHub issues on third-party OSS. ' +
 	'Next builds after Slide 3 + first-comment: money (#3482) white-label PDF + co-brand header, Full Stack Starter $29 and Complete $99, Agency CI HMAC webhook on Team/Pro; then channel-split compare (two-day on X/Telegram/Threads, same-carousel on LinkedIn/Instagram); MCP after money; light DOM-verified specs only. ' +
-	'Scouts learn (#4237): private to Carlos and the scouts (Firestore). The Learn tab shows lessons, odds and open questions with decision buttons; cadences are tool 7d, engagement 2d, field-sweep and trending 3d, hound 2d, buffer-media 1d, promoter and agency-prospect 7d, live-reports 2d, pages-weight 7d, repo-clones 7d. Learning never goes in public posts or tool-scout draft PR bodies, and never auto-edits the arsenal. Outreach/Instantly send stays human-gated. ' +
+	'Scouts learn (#4237): private to Carlos and the scouts (Firestore). The Learn tab shows lessons, odds and open questions with decision buttons; cadences are tool 7d, engagement 2d, field-sweep and trending 3d, hound 2d, buffer-media 1d, promoter and agency-prospect 7d, live-reports 2d, pages-weight 7d, repo-clones 7d. Learning never goes in public posts or tool-scout draft PR bodies, and never auto-edits the arsenal. Issue-reports scout (#5248/#5275, issueReportsScout ~4h): polls Firestore issue_reports, retries stalled AUTO_FIX @cursor (cap 3), Learn cadence 2d. Ops health (#5275): jarvisWatch needs ≥2GiB or it OOM-kills and freezes alerts/actions; opsCrashWatch (hourly) flags jobs that wrote startedAt without endedAt — ops_runs leases (#5277): track() acquires runId+fencingToken+heartbeat (180s lease); LEASE_HELD skips overlap; opsCrashWatch uses expired lease (legacy startedAt fallback); alerts fingerprint+per-job 60m cooldown (#5284); worker-report idempotent on OIDC run_id+run_attempt (#5283); approvals stale@48h (#5278): jarvisWatch marks waiting actions/countdowns/proposals stale (never delete); contentHash dedupe; op proposals-batch needs reason; stale items need reconfirm:true; external Cloud Monitoring dead-man + billing budget sit outside Jarvis; push severity budget (~3/day) and prefer morning opsWatchdog for the rest; fan-out fat hourly work via Cloud Tasks after measuring heap; every external post needs an idempotency key against the social ledger; per-scout enabled/token-cap kill switches belong in Firestore for phone edits.  Marketing architecture (#5293): Instantly campaigns+mailboxes+warmup are the send path (human-gated); short links live = Worker 302 on /yt (not Pages robots.txt); social failed warn names top channels (IG story/TikTok are the usual storm); engagement scouts draft, approvals gate replies; promoter/agency-prospect never auto-buy; GitHub board aging/diag/conflict warns are capped so WIP/process debt does not drown P0 outreach alerts. Firestore read burn and Instantly license errors need GCP/Instantly, not more retries. Wave 3–5 (#5280/#5285/#5281/#5279/#5286/#5288): jarvisUptime is separate from jarvisWatch; fat jobs ≥1GB; jarvis_settings/kill-switches can disable a job/scout; alert pushes capped ~3/day (opsWatchdog carries the rest); Learn never_run past cadence is an SLA; Scouts runbookRows lists cron/host/Learn/bootstrap. Outreach/Instantly send stays human-gated. ' +
 	'Mac engagement browser sessions (#4523 / #4521): X, LinkedIn, Reddit and the other browser networks sign in on the Mac agent only. Prefer the storageState vault (agent.js session-status offline, snapshot after a good check, restore-sessions uses the vault first). When signed out after restore, harvest decrypted cookies with agent.js harvest --cdp 9222 from a headed Chrome — do not fight Chrome Cookies SQLite encryption or copy Cursor browser DBs. On HTTP 429/403 the agent holds the network ~12h; say wait, do not login-spam. Needs-you and signed-out pushes name those commands; Jarvis monitors mac.signedIn, mac.blocked, mac.vault and Mac heartbeat age. ' +
 	'Engagement modes (#1988/#4561): dry run (default) logs likes/reposts/follows and still posts approved replies; live carries likes/reposts/follows within caps; paused stops outbound writes. Replies need Approve/Edit/Dismiss (6h) except trend-safe autos when live. Never flip global live blindly — API nets first, then browser canaries. Pulse on Engagement is green/yellow/red for scout/Mac/Reddit/actions/approvals/caps. HN, DEV and Lobsters are trends-only; share is not an engagement action. ' +
 	'Use only the numbers in the JSON you get. Plain English, short sentences, no hype, no markdown tables. ' +
@@ -2042,6 +2080,7 @@ async function decideCsatTestimonial(db, body, operator) {
 
 module.exports = {
 	PAGES,
+	PROXY_PAGES,
 	TTL,
 	ADMIN_URL,
 	rangeDays,

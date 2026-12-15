@@ -156,7 +156,13 @@ const JOBS = [
 		job: 'jarvisWatch',
 		cron: '5 * * * *',
 		gap: 2,
-		what: 'Jarvis safe actions within daily caps (clean held re-runs, failed owner notices in Ley 2300 hours, a stale hub), then the watch: mail an alert-level threshold crossing (uptime, TLS, jobs, failed runs, mail bounced or refused, a lost mail canary), once a day per issue, and one push for new outreach notices',
+		what: 'Jarvis safe actions within daily caps, threshold alerts, notices, social, pagespeed, agents, map, live push (#5280: uptime log is jarvisUptime)',
+	},
+	{
+		job: 'jarvisUptime',
+		cron: '8 * * * *',
+		gap: 2,
+		what: 'Jarvis uptime log (#5280): probe pages and write jarvis_uptime; split from jarvisWatch to keep the hourly kitchen-sink under memory headroom',
 	},
 	{
 		job: 'jarvisGithub',
@@ -297,6 +303,18 @@ const JOBS = [
 		cron: '10 8 * * *',
 		gap: 26,
 		what: 'Flag missed, failed or crashed jobs, and the system review (#2409): workflows failing on main with the cause from their logs and its fix, security alerts, stale PRs; Monday digest of budgets',
+	},
+	{
+		job: 'opsCrashWatch',
+		cron: '35 * * * *',
+		gap: 2,
+		what: 'Hourly crash watch (#5275): alert when a Firebase job wrote startedAt but never endedAt (OOM/timeout), including jarvisWatch itself, without waiting for the morning opsWatchdog',
+	},
+	{
+		job: 'issueReportsScout',
+		cron: '25 2,6,10,14,18,22 * * *',
+		gap: 6,
+		what: 'Issue-reports scout (#5248): poll open/autofix issue_reports, retry stalled @cursor launches, Learn into Jarvis',
 	},
 	{
 		job: 'remindOwnerReplies',

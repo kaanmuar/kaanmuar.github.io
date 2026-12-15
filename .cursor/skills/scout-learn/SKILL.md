@@ -28,10 +28,13 @@ Jarvis **Learn** tab (web + Android) shows all scouts live and lets Carlos decid
 | `live-reports` | `functions/live-reports-scout.js` (+ `scripts/live-reports-scout.js`) | Firestore `jarvis_settings/scout-learn-live-reports` |
 | `pages-weight` | `functions/pages-weight-scout.js` (cloud `pagesWeightScout`; read-only `scripts/pages-weight-scout.js`) | Firestore `jarvis_settings/scout-learn-pages-weight` |
 | `repo-clones` | `scripts/repo-clone-scout.js` | Firestore (+ `repo-clone-scout-data`) |
+| `issue-reports` | `functions/issue-reports-scout.js` (cloud `issueReportsScout`; CLI `scripts/issue-reports-scout.js`) | Firestore `jarvis_settings/scout-learn-issue-reports` |
 
 When CI lacks `FIREBASE_SERVICE_ACCOUNT`, workflows push learn JSON with `scripts/scout-learn-push.sh`; Jarvis `scoutPart` pullLearn syncs every `LEARN_BRANCHES` entry (#5090).
 
-Cadence (`ASK_EVERY_MS`): tool 7d, engagement 2d, field-sweep/trending 3d, hound 2d, buffer-media 1d, promoter/agency-prospect 7d, live-reports 2d, pages-weight 7d, repo-clones 7d.
+Cadence (`ASK_EVERY_MS`): tool 7d, engagement 2d, field-sweep/trending 3d, hound 2d, buffer-media 1d, promoter/agency-prospect 7d, live-reports 2d, pages-weight 7d, repo-clones 7d, issue-reports 2d.
+
+**Ops health (#5275): jarvisWatch is a fat hourly job (needs 2GiB today); prefer Cloud Tasks fan-out after heap profiling; opsCrashWatch is outer crash detect; ops_runs leases shipped (#5277 runId+fencing+heartbeat); never auto-delete Learn/approvals on TTL (stale+digest). Kill switches and token caps per scout live in Firestore.
 
 **Coverage contract (#4714):** every `SCOUTS` id must appear in Jarvis health rows, Learn labels/panels (web+Android), and (for CLI scouts) a post-run `learnFile`+`syncFile` path with Firestore creds in CI. Aliases: `agency`→`agency-prospect`, `field`→`field-sweep`, `buffer`→`buffer-media`, `clones`→`repo-clones`.
 

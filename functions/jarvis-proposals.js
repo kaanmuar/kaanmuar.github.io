@@ -10,6 +10,7 @@
               (jarvis_weekly/<last day>) can show for past weeks. */
 
 const core = require('./jarvis-core');
+const opsApprovals = require('./ops-approvals');
 
 const DAY = 24 * 60 * 60 * 1000;
 const PROPERTY = '495572902';
@@ -96,15 +97,32 @@ async function saved(db) {
 	return snap ? snap.docs.map((doc) => doc.data()) : [];
 }
 
-async function mark(db, { key, status, title }, by, now) {
+async function mark(db, { key, status, title, reason, contentHash, reconfirm }, by, now) {
 	const k = text(key, 140);
 	if (!k) throw new Error('Which proposal?');
 	const ref = db.collection('jarvis_proposals').doc(docId(k));
 	if (status === 'open') {
+		// Re-open clears the hide mark (manual); TTL/stale path never deletes (#5278).
 		await ref.delete();
 		return { key: k, status: 'open' };
 	}
+	if (status === 'stale') {
+		const row = {
+			key: k,
+			status: 'stale',
+			title: text(title, 120),
+			markedStaleAt: new Date(now).toISOString(),
+			staleAt: new Date(now).toISOString(),
+			until: new Date(now + 30 * DAY).toISOString(),
+			by: text(by, 120),
+		};
+		await ref.set(row, { merge: true });
+		return row;
+	}
 	if (!HIDE_DAYS[status]) throw new Error('Mark a proposal done or dismissed.');
+	const hash =
+		contentHash ||
+		opsApprovals.contentHash({ kind: 'proposal', key: k, title: text(title, 120), status });
 	const row = {
 		key: k,
 		status,
@@ -112,9 +130,68 @@ async function mark(db, { key, status, title }, by, now) {
 		at: new Date(now).toISOString(),
 		until: new Date(now + HIDE_DAYS[status] * DAY).toISOString(),
 		by: text(by, 120),
+		contentHash: hash,
+		decisionReason: text(reason, 400) || '',
+		decidedAt: new Date(now).toISOString(),
+		decidedBy: text(by, 120),
+		batchId: '',
+		decision: status,
 	};
-	await ref.set(row);
+	await ref.set(row, { merge: true });
 	return row;
+}
+
+/** Batch decide proposals (#5278). decisions: [{ id|key, action, reason, contentHash?, reconfirm? }] */
+async function batchDecide(db, { decisions, clientTxId, by }, now) {
+	const ids = (Array.isArray(decisions) ? decisions : []).map((d) => text(d.id || d.key, 140)).filter(Boolean);
+	const existing = {};
+	await Promise.all(
+		ids.map(async (id) => {
+			const snap = await db.collection('jarvis_proposals').doc(docId(id)).get();
+			if (snap.exists) existing[id] = Object.assign({ id }, snap.data());
+		})
+	);
+	const plan = opsApprovals.planBatch(decisions, { existing, clientTxId, now });
+	const at = new Date(now).toISOString();
+	const results = [];
+	const errors = plan.errors.slice();
+	for (const r of plan.results) {
+		const ref = db.collection('jarvis_proposals').doc(docId(r.id));
+		try {
+			await db.runTransaction(async (tx) => {
+				const snap = await tx.get(ref);
+				const row = snap.exists ? snap.data() || {} : null;
+				if (!row) {
+					errors.push({ id: r.id, error: 'not_found' });
+					return;
+				}
+				if (['done', 'dismissed', 'approved', 'rejected', 'cancelled'].includes(row.status) && row.status !== 'stale') {
+					errors.push({ id: r.id, error: 'already_decided' });
+					return;
+				}
+				if (row.status === 'stale') {
+					const want = (Array.isArray(decisions) ? decisions : []).find((d) => text(d.id || d.key, 140) === r.id);
+					if (!want || !want.reconfirm) {
+						errors.push({ id: r.id, error: 'stale_needs_reconfirm' });
+						return;
+					}
+				}
+				const patch = {
+					status: r.status,
+					decision: r.action,
+					decisionReason: r.reason,
+					decidedBy: text(by || 'Carlos', 120),
+					decidedAt: at,
+					batchId: r.batchId,
+				};
+				tx.set(ref, patch, { merge: true });
+				results.push(Object.assign({ id: r.id, updatedAt: at }, patch));
+			});
+		} catch (error) {
+			errors.push({ id: r.id, error: String((error && error.message) || error).slice(0, 120) });
+		}
+	}
+	return { batchId: plan.batchId, clientTxId: plan.clientTxId, results, errors };
 }
 
 // Briefing lines (#1695): jarvis_brief_marks/<key>, snoozed for a day or a week, dismissed for 30 days (core.openBrief).
@@ -452,6 +529,8 @@ module.exports = {
 	savedRun,
 	saved,
 	mark,
+	batchDecide,
+	contentHash: opsApprovals.contentHash,
 	savedBrief,
 	markBrief,
 	parseJson,

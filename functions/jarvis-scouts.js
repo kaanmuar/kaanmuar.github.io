@@ -114,6 +114,14 @@ const RUN_ACTIONS = [
 		'Repo clone scout',
 		'Weekly Blindar fork / mimic radar; learns on repo-clones (#4903 / #4988).'
 	),
+	{
+		id: 'issueReportsScout',
+		job: 'issueReportsScout',
+		label: 'Run issue-reports scout',
+		op: 'run-job',
+		key: 'scouts:issue-reports',
+		note: 'Poll issue_reports, retry stalled @cursor, Learn (#5248 / #5275).',
+	},
 ];
 
 const healthStatus = (at, ok) => {
@@ -137,7 +145,58 @@ const BOOTSTRAP = {
 	'live-reports': { type: 'cloud', job: 'liveReportsScout' },
 	'pages-weight': { type: 'cloud', job: 'pagesWeightScout' },
 	'repo-clones': { type: 'github', job: 'repo-clone-scout.yml' },
+	'issue-reports': { type: 'cloud', job: 'issueReportsScout' },
 };
+
+
+/** Cadences in ms for Learn SLA (#5286). */
+const LEARN_CADENCE_MS = {
+	tool: 7 * 864e5,
+	engagement: 2 * 864e5,
+	'field-sweep': 3 * 864e5,
+	trending: 3 * 864e5,
+	hound: 2 * 864e5,
+	'buffer-media': 1 * 864e5,
+	promoter: 7 * 864e5,
+	'agency-prospect': 7 * 864e5,
+	'live-reports': 2 * 864e5,
+	'pages-weight': 7 * 864e5,
+	'repo-clones': 7 * 864e5,
+	'issue-reports': 2 * 864e5,
+	'url-run': 2 * 864e5,
+};
+
+function neverRunPastCadence(healthRows, now = Date.now()) {
+	return (healthRows || [])
+		.filter((row) => row && row.status === 'never_run' && LEARN_CADENCE_MS[row.scout])
+		.map((row) => ({
+			scout: row.scout,
+			label: row.label || row.scout,
+			cadenceMs: LEARN_CADENCE_MS[row.scout],
+			why: 'never_run past Learn cadence; bootstrap or investigate',
+		}));
+}
+
+/** Single Scouts runbook table (#5288). */
+function runbookRows(jobs, healthRows) {
+	const byJob = new Map((jobs || []).map((j) => [j.job, j]));
+	const health = new Map((healthRows || []).map((h) => [h.scout, h]));
+	const out = [];
+	for (const [scout, boot] of Object.entries(BOOTSTRAP)) {
+		const job = byJob.get(boot.job) || {};
+		const h = health.get(scout) || {};
+		out.push({
+			scout,
+			host: boot.type === 'cloud' ? 'firebase' : 'github',
+			cron: job.cron || '',
+			job: boot.job,
+			learnKey: 'scout-learn-' + scout,
+			bootstrap: boot,
+			status: h.status || 'unknown',
+		});
+	}
+	return out;
+}
 
 function bootstrapJobs(healthRows) {
 	return (healthRows || [])
@@ -418,7 +477,8 @@ async function source(ctx) {
 		const built = proposals && (proposals.built || (proposals.learn && proposals.learn.at) || '');
 		if (built) {
 			const proposed = Array.isArray(proposals.proposals) ? proposals.proposals.length : 0;
-			const sources = proposals.sources && typeof proposals.sources === 'object' ? Object.keys(proposals.sources).length : 0;
+			const sources =
+				proposals.sources && typeof proposals.sources === 'object' ? Object.keys(proposals.sources).length : 0;
 			await seedLearnFromArtifact(ctx.db, 'field-sweep', built, { proposed, sources, failedSources: 0 });
 			Object.assign(fieldSweep, {
 				at: built,
@@ -533,9 +593,7 @@ async function source(ctx) {
 		rows: (stats) => [
 			{
 				id: 'url-run-last',
-				label:
-					(stats.level || (stats.ok === false ? 'unhealthy' : 'ok')) +
-					(stats.acted ? ' · ' + stats.acted : ''),
+				label: (stats.level || (stats.ok === false ? 'unhealthy' : 'ok')) + (stats.acted ? ' · ' + stats.acted : ''),
 				note: stats.why || stats.canary || '',
 				status: stats.ok === false ? 'stale' : 'ok',
 			},
@@ -551,9 +609,7 @@ async function source(ctx) {
 			const hits = Number(stats.hitCount) || (Array.isArray(stats.clones) ? stats.clones.length : 0);
 			const alerts = Number(stats.alertCount) || 0;
 			const top =
-				Array.isArray(stats.clones) && stats.clones[0] && stats.clones[0].repo
-					? stats.clones[0].repo.full_name
-					: '';
+				Array.isArray(stats.clones) && stats.clones[0] && stats.clones[0].repo ? stats.clones[0].repo.full_name : '';
 			return [
 				{
 					id: 'repo-clones-last',
@@ -569,6 +625,29 @@ async function source(ctx) {
 				},
 			];
 		},
+	});
+	const issueReports = await learnStub(ctx.db, 'issue-reports', needs, {
+		link: {
+			label: 'issue-reports-scout.js',
+			url: 'https://github.com/' + REPO + '/blob/main/functions/issue-reports-scout.js',
+			purpose: 'Poll issue_reports, retry stalled @cursor, Learn (#5248 / #5275).',
+		},
+		rows: (stats) => [
+			{
+				id: 'issue-reports-last',
+				label:
+					(Number(stats.open) || 0) +
+					' open · ' +
+					(Number(stats.autofix) || 0) +
+					' autofix · ' +
+					(Number(stats.stuck) || 0) +
+					' stuck · ' +
+					(Number(stats.retried) || 0) +
+					' retried',
+				note: stats.stuck ? 'stalled autofix needs a look' : 'polling issue_reports',
+				status: Number(stats.stuck) > 0 ? 'review' : 'ok',
+			},
+		],
 	});
 	let agency = null;
 	try {
@@ -604,12 +683,7 @@ async function source(ctx) {
 	const healthRows = [
 		rowHealth('engagement', 'Engagement meta', (meta && (meta.at || meta.endedAt)) || '', !(meta && meta.error)),
 		rowHealth('tool', 'Tool scout', toolAt, !!(toolRun || toolLearnAt)),
-		rowHealth(
-			'trending',
-			'Trending drafts',
-			trendingAt,
-			trending.ok !== false && !!(trendingLearn.runs || trendingAt)
-		),
+		rowHealth('trending', 'Trending drafts', trendingAt, trending.ok !== false && !!(trendingLearn.runs || trendingAt)),
 		rowHealth(
 			'field-sweep',
 			'Field sweep',
@@ -634,6 +708,12 @@ async function source(ctx) {
 		rowHealth('pages-weight', 'Pages weight', pagesWeight.latest || '', pagesWeight.ok !== false && !!pagesWeight.runs),
 		rowHealth('url-run', 'URL run', urlRun.latest || '', urlRun.ok !== false && !!urlRun.runs),
 		rowHealth('repo-clones', 'Repo clones', repoClones.latest || '', repoClones.ok !== false && !!repoClones.runs),
+		rowHealth(
+			'issue-reports',
+			'Issue reports',
+			issueReports.latest || '',
+			issueReports.ok !== false && !!issueReports.runs
+		),
 		rowHealth(
 			'agency',
 			'Agency buy-click (ops)',
@@ -791,6 +871,14 @@ async function source(ctx) {
 			link: repoClones.link || null,
 			summary: repoClones.link && repoClones.link.purpose,
 		}),
+		'issue-reports': block(issueReports.rows || [], {
+			ok: issueReports.ok !== false,
+			at: issueReports.latest,
+			latest: issueReports.latest,
+			runs: issueReports.runs,
+			link: issueReports.link || null,
+			summary: issueReports.link && issueReports.link.purpose,
+		}),
 		agency: block(agencyRows, {
 			at: (agency && agency.at) || (agency && agency.scout && agency.scout.at) || '',
 			masterRows: agency && agency.scout ? agency.scout.masterRows : 0,
@@ -831,6 +919,9 @@ module.exports = {
 	source,
 	RUN_ACTIONS,
 	BOOTSTRAP,
+	LEARN_CADENCE_MS,
+	neverRunPastCadence,
+	runbookRows,
 	bootstrapJobs,
 	trendingStub,
 	houndStub,

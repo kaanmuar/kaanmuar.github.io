@@ -47,6 +47,12 @@ const cvTraffic = require('./cv-traffic');
 const cvLeadEmail = require('./cv-lead-email');
 const ownerLayout = require('./owner-mail');
 const ops = require('./ops-schedule');
+const opsLease = require('./ops-lease');
+const opsAlertDedupe = require('./ops-alert-dedupe');
+const opsIdem = require('./ops-idempotency');
+const opsApprovals = require('./ops-approvals');
+const opsKillSwitch = require('./ops-kill-switch');
+const opsPushBudget = require('./ops-push-budget');
 const retention = require('./retention');
 const systemReview = require('./system-review');
 const githubApp = require('./github-app');
@@ -70,13 +76,57 @@ const reviewMap = require('./url-review-map');
 // Runs a scheduled job and leaves its outcome in ops_runs/<job> for opsWatchdog. A job may return a
 // short note ("12 sent") for the digest.
 async function track(job, run) {
-	const ref = getFirestore().collection('ops_runs').doc(job);
-	const startedAt = new Date().toISOString();
-	// A run killed for memory or time never reaches the catch, so its start is what tells opsWatchdog it crashed.
-	await ref
-		.set({ job, startedAt }, { merge: true })
-		.catch((write) => console.error('ops_runs/' + job + ' start was not written:', write));
-	// A job that runs every few minutes shows in Processes only when it runs long, fails or did something.
+	const db = getFirestore();
+	const ref = db.collection('ops_runs').doc(job);
+	// #5277: transactional runId + fencingToken lease. Overlap while lease live → skip (no alert).
+	let lease;
+	try {
+		lease = await opsLease.acquire(db, job);
+	} catch (err) {
+		if (err && err.code === 'LEASE_HELD') {
+			await ref
+				.set({ job, lastSkipAt: new Date().toISOString(), lastSkipReason: 'LEASE_HELD' }, { merge: true })
+				.catch(() => {});
+			await jarvisLog.log(null, {
+				source: 'function',
+				level: 'warn',
+				ref: 'job:' + job,
+				text: job + ' skipped: lease held by another run',
+			});
+			return 'skipped: lease held';
+		}
+		// Fallback: legacy start write if transactions unavailable.
+		const startedAt = new Date().toISOString();
+		await ref.set({ job, startedAt, status: 'running', endedAt: '' }, { merge: true }).catch((write) =>
+			console.error('ops_runs/' + job + ' start was not written:', write)
+		);
+		lease = { runId: '', fencingToken: 0, startedAt, leaseExpiresAt: '' };
+	}
+	const startedAt = lease.startedAt;
+	try {
+		const ks = await opsKillSwitch.load(db);
+		const WATCHERS = new Set(['opsCrashWatch', 'opsWatchdog', 'jarvisWatch', 'jarvisUptime']);
+		if (!WATCHERS.has(job) && !opsKillSwitch.jobEnabled(ks, job)) {
+			if (lease.runId) {
+				await opsLease
+					.release(db, job, {
+						runId: lease.runId,
+						fencingToken: lease.fencingToken,
+						status: 'completed',
+						fields: { job, startedAt, ok: true, note: 'skipped: kill switch', error: '' },
+					})
+					.catch(() => {});
+			}
+			return 'skipped: kill switch';
+		}
+	} catch (error) {
+		console.error('kill-switch check ' + job + ':', error && error.message);
+	}
+	const stopHeartbeat = lease.runId
+		? opsLease.startHeartbeat(db, job, lease, {
+				log: (msg, detail) => console.error(msg, detail),
+			})
+		: () => {};
 	const frequent = jarvisProcesses.frequent((ops.JOBS.find((row) => row.job === job) || {}).cron);
 	let shown = null;
 	const timer = setTimeout(
@@ -94,23 +144,33 @@ async function track(job, run) {
 	const secs = () => Math.round((Date.now() - Date.parse(startedAt)) / 1000) + ' s';
 	try {
 		const result = await run();
-		// A job that ran but could not do its work returns { note, warn: true }: ok stays true, the row shows a warning, and
-		// warnSince keeps the first run of the streak so opsWatchdog raises it after a day (#3811).
 		const { note, warn } = ops.outcome(result);
 		const warning = warn ? { warn: true, warnSince: await warnSince(ref, startedAt) } : {};
-		await ref.set(
-			Object.assign(
-				{
-					job,
-					startedAt,
-					endedAt: new Date().toISOString(),
-					ok: true,
-					note: typeof note === 'string' ? note : '',
-					error: '',
-				},
-				warning
-			)
+		const fields = Object.assign(
+			{
+				job,
+				startedAt,
+				ok: true,
+				note: typeof note === 'string' ? note : '',
+				error: '',
+			},
+			warning
 		);
+		if (lease.runId) {
+			await opsLease
+				.release(db, job, {
+					runId: lease.runId,
+					fencingToken: lease.fencingToken,
+					status: 'completed',
+					fields,
+				})
+				.catch((write) => console.error('ops_runs/' + job + ' release failed:', write));
+		} else {
+			await ref.set(
+				Object.assign({ endedAt: new Date().toISOString() }, fields),
+				{ merge: true }
+			);
+		}
 		if (job !== 'jarvisLogPoll')
 			await jarvisLog.log(null, {
 				source: 'function',
@@ -121,24 +181,39 @@ async function track(job, run) {
 			});
 		await finish(true, typeof note === 'string' ? note : '');
 	} catch (error) {
-		await ref
-			.set({
-				job,
-				startedAt,
-				endedAt: new Date().toISOString(),
-				ok: false,
-				note: '',
-				error: String((error && error.message) || error).slice(0, 300),
-			})
-			.catch((write) => console.error('ops_runs/' + job + ' was not written:', write));
+		const errText = String((error && error.message) || error).slice(0, 300);
+		if (lease.runId) {
+			await opsLease
+				.release(db, job, {
+					runId: lease.runId,
+					fencingToken: lease.fencingToken,
+					status: 'failed',
+					fields: { job, startedAt, ok: false, note: '', error: errText },
+				})
+				.catch((write) => console.error('ops_runs/' + job + ' was not written:', write));
+		} else {
+			await ref
+				.set({
+					job,
+					startedAt,
+					endedAt: new Date().toISOString(),
+					ok: false,
+					note: '',
+					error: errText,
+					status: 'failed',
+				})
+				.catch((write) => console.error('ops_runs/' + job + ' was not written:', write));
+		}
 		await jarvisLog.log(null, {
 			source: 'function',
 			level: 'error',
 			ref: 'job:' + job,
-			text: job + ' failed after ' + secs() + ': ' + String((error && error.message) || error),
+			text: job + ' failed after ' + secs() + ': ' + errText,
 		});
-		await finish(false, String((error && error.message) || error).slice(0, 160));
+		await finish(false, errText.slice(0, 160));
 		throw error;
+	} finally {
+		stopHeartbeat();
 	}
 	return null;
 }
@@ -1956,7 +2031,12 @@ async function sendReviewPeriodReport(period) {
 	return null;
 }
 
-const withReviewReport = functions.runWith({ memory: '512MB', secrets: SECRETS.mailWithGithub });
+// Weekly/monthly used to inherit the 60s default and timed out every Monday (#5275).
+const withReviewReport = functions.runWith({
+	timeoutSeconds: 540,
+	memory: '1GB',
+	secrets: SECRETS.mailWithGithub,
+});
 exports.emailDailyReviewReport = scheduled(withReviewReport, 'emailDailyReviewReport', async () =>
 	(await mailOn('reviewDaily')) ? sendReviewPeriodReport('daily') : 'mail off in Jarvis settings'
 );
@@ -4401,11 +4481,20 @@ exports.retentionSweep = require('firebase-functions/v2/scheduler').onSchedule(
 	{
 		schedule: ops.cron('retentionSweep'),
 		timeZone: ops.TIME_ZONE,
-		timeoutSeconds: 540,
+		// Large collections can hang a single page read past 540s (#5275); finish early with warn instead.
+		timeoutSeconds: 900,
 		memory: '1GiB',
 		maxInstances: 1,
 	},
-	() => track('retentionSweep', () => retention.sweep(getFirestore(), { apply: process.env.RETENTION_APPLY === 'on' }))
+	() =>
+		track('retentionSweep', async () => {
+			const report = await retention.sweep(getFirestore(), {
+				apply: process.env.RETENTION_APPLY === 'on',
+				budgetMs: 780000,
+			});
+			const note = retention.summary(report);
+			return report.truncated || report.queryError ? { note, warn: true } : note;
+		})
 );
 
 // Legal watch (#4004): weekly, fetches the official pages legal/clauses.json cites and files ONE issue under #4004 when a page's
@@ -5348,6 +5437,126 @@ async function opsWatchdog() {
 }
 
 exports.opsWatchdog = scheduled(withMailAndGithub, 'opsWatchdog', () => opsWatchdog());
+
+// Hourly crash watch (#5275): alerts when a job's startedAt outlives endedAt (OOM/timeout), even if jarvisWatch is dead.
+const opsCrashWatch = require('./ops-crash-watch');
+async function opsCrashWatchRun() {
+	const db = getFirestore();
+	const runs = {};
+	(await db.collection('ops_runs').get()).forEach((doc) => {
+		runs[doc.id] = doc.data();
+	});
+	const jobs = ops.JOBS.filter((row) => row.host !== 'github').map((row) => row.job);
+	const now = Date.now();
+	const out = opsCrashWatch.run({ runs, now, jobs, crashAfterMs: ops.CRASH_AFTER });
+	if (!out.crashed.length) return out.note;
+	// #5284: fingerprint + per-job cooldown before push/mail
+	const store = opsAlertDedupe.firestoreStore(db);
+	const toAlert = [];
+	for (const c of out.crashed) {
+		const fp = c.fingerprint || opsAlertDedupe.crashFingerprint(c.job, c.runId, c.fencingToken);
+		const gate = await opsAlertDedupe.gate(store, {
+			fingerprint: fp,
+			jobKey: opsAlertDedupe.jobCooldownKey('crash', c.job),
+			kind: 'crash',
+			job: c.job,
+			runId: c.runId,
+			fencingToken: c.fencingToken,
+			why: c.why,
+			now,
+		});
+		if (gate.send) toAlert.push(c);
+	}
+	for (const c of out.crashed) {
+		const ref = db.collection('ops_runs').doc(c.job);
+		await db
+			.runTransaction(async (tx) => {
+				const snap = await tx.get(ref);
+				const d = snap.exists ? snap.data() || {} : {};
+				// Fenced: never overwrite a newer live lease with a stale crash mark.
+				if (c.runId && d.runId && d.runId !== c.runId) return;
+				if (c.fencingToken != null && d.fencingToken != null && Number(d.fencingToken) !== Number(c.fencingToken))
+					return;
+				if (d.status === 'running' || !d.status || legacyOpen(d)) {
+					tx.set(
+						ref,
+						{
+							status: 'crashed',
+							crashDetectedAt: new Date(now).toISOString(),
+							crashWhy: String(c.why || '').slice(0, 200),
+						},
+						{ merge: true }
+					);
+				}
+			})
+			.catch((error) => console.error('opsCrashWatch crash-mark ' + c.job + ':', error && error.message ? error.message : error));
+	}
+	function legacyOpen(d) {
+		return d.startedAt && (!d.endedAt || d.startedAt > d.endedAt);
+	}
+	if (!toAlert.length) return out.note + ' (suppressed by cooldown)';
+	const budget = await opsPushBudget.gate(db, { kind: 'alert', now });
+	if (budget.send) {
+		const phones = await jarvisPush.targets(db, 'alerts');
+		await jarvisPush
+			.send(
+				getMessaging(),
+				db,
+				phones,
+				jarvisPush.alertMessage(
+					toAlert.map((c) => ({
+						level: 'alert',
+						product: 'systems',
+						text: c.job + ' crashed: ' + c.why,
+						key: 'crash:' + c.job,
+					}))
+				)
+			)
+			.catch((error) => console.error('opsCrashWatch push failed:', error));
+	} else {
+		console.warn('opsCrashWatch push deferred to opsWatchdog (alert cap)');
+	}
+	if (await mailOn('ops'))
+		await sendOwnerEmail({
+			to: REVIEW_ALERT_TO,
+			subject:
+				'Ops crash: ' +
+				toAlert.length +
+				' job' +
+				(toAlert.length === 1 ? '' : 's') +
+				' never finished',
+			intro:
+				'A scheduled job lost its ops_runs lease (usually OOM or timeout). jarvisWatch is included so a dead hourly watch cannot hide itself.',
+			rows: toAlert.map((c) => ({ label: c.job, value: c.why })),
+			respondUrl: 'https://console.cloud.google.com/logs/query?project=carlosm-interactive-cv',
+			buttonLabel: 'Open the logs',
+		});
+	return out.note;
+}
+exports.opsCrashWatch = scheduled(
+	functions.runWith({ timeoutSeconds: 120, memory: '256MB', secrets: SECRETS.mailWithGithub }),
+	'opsCrashWatch',
+	() => opsCrashWatchRun()
+);
+
+const issueReportsScout = require('./issue-reports-scout');
+const scoutLearn = require('./scout-learn');
+async function issueReportsScoutRun() {
+	const db = getFirestore();
+	const out = await issueReportsScout.run({
+		db,
+		now: Date.now(),
+		FieldValue,
+		launchAgent: (args) => jarvisGithubFix.launchAgent(jarvisGithubCtx(Date.now()), args),
+		learnDb: (scout, stats, now) => scoutLearn.learnDb(db, scout, stats, now),
+	});
+	return out.note;
+}
+exports.issueReportsScout = scheduled(
+	functions.runWith({ timeoutSeconds: 180, memory: '512MB', secrets: SECRETS.mailWithGithub }),
+	'issueReportsScout',
+	() => issueReportsScoutRun()
+);
 
 const ownerReplies = require('./url-review-owner-replies');
 const headsUpSend = require('./url-review-heads-up-send');
@@ -13812,6 +14021,31 @@ const JARVIS_LOGGED = {
 	'github-agent': (b) => (b.pr ? 'PR #' + b.pr + ' ' : '') + String(b.key || b.run || b.prompt || '').slice(0, 100),
 };
 
+
+async function jarvisApprovalsStaleSweep() {
+	const db = getFirestore();
+	const now = Date.now();
+	const jobs = [
+		{ col: 'jarvis_actions', snap: await db.collection('jarvis_actions').where('status', '==', 'waiting').limit(200).get().catch(() => null) },
+		{ col: 'jarvis_countdowns', snap: await db.collection('jarvis_countdowns').where('status', '==', 'waiting').limit(200).get().catch(() => null) },
+		{ col: 'jarvis_proposals', snap: await db.collection('jarvis_proposals').limit(200).get().catch(() => null) },
+	];
+	let n = 0;
+	for (const job of jobs) {
+		if (!job.snap) continue;
+		const rows = job.snap.docs.map((d) => Object.assign({ id: d.id }, d.data()));
+		for (const row of opsApprovals.staleSweep(rows, now)) {
+			await db
+				.collection(job.col)
+				.doc(row.id)
+				.set({ status: 'stale', markedStaleAt: row.markedStaleAt, staleAt: row.staleAt, until: new Date(now + 30 * 864e5).toISOString() }, { merge: true })
+				.catch((error) => console.error('approvals stale ' + job.col + '/' + row.id + ':', error && error.message));
+			n++;
+		}
+	}
+	return n ? n + ' approvals marked stale' : 'no stale approvals';
+}
+
 async function jarvisWatchRun() {
 	const db = getFirestore();
 	const settings = await jarvis.readSettings(db);
@@ -14035,13 +14269,13 @@ exports.jarvisIndexPush = scheduled(
 	}
 );
 
+// Hourly watch grew past 512 MiB (~533 MiB used) and OOM-killed every hour from 2026-12-11 (#5275).
 exports.jarvisWatch = scheduled(
-	functions.runWith({ timeoutSeconds: 300, memory: '512MB', secrets: SECRETS.jarvisWatch }),
+	functions.runWith({ timeoutSeconds: 300, memory: '2GB', secrets: SECRETS.jarvisWatch }),
 	'jarvisWatch',
 	async () => {
-		const up = await jarvisUptimeRun().catch(
-			(error) => 'uptime log failed: ' + String(error.message || error).slice(0, 120)
-		);
+		// Uptime moved to jarvisUptime (#5280) so this kitchen-sink tick stays under memory headroom.
+		const up = 'uptime:separate';
 		let acts;
 		try {
 			acts = await jarvisAutoActions();
@@ -14050,6 +14284,9 @@ exports.jarvisWatch = scheduled(
 			acts = 'actions failed: ' + String(error.message || error).slice(0, 120);
 		}
 		const watch = await jarvisWatchRun();
+		const approvalsStale = await jarvisApprovalsStaleSweep().catch(
+			(error) => 'approvals stale failed: ' + String(error.message || error).slice(0, 120)
+		);
 		const notices = await jarvisNoticesRun().catch(
 			(error) => 'notices failed: ' + String(error.message || error).slice(0, 120)
 		);
@@ -14074,6 +14311,8 @@ exports.jarvisWatch = scheduled(
 			watch +
 			'; ' +
 			acts +
+			'; ' +
+			approvalsStale +
 			'; ' +
 			notices +
 			'; ' +
@@ -14105,6 +14344,14 @@ async function jarvisUptimeRun() {
 	return 'uptime ' + t.up + '/' + t.checks + ' pages up';
 }
 
+
+// Hourly uptime log (#5280): split out of jarvisWatch to cut the fat hourly kitchen-sink.
+exports.jarvisUptime = scheduled(
+	functions.runWith({ timeoutSeconds: 120, memory: '512MB', secrets: SECRETS.jarvisWatch }),
+	'jarvisUptime',
+	() => jarvisUptimeRun()
+);
+
 // Every ten minutes (#1977): the countdowns that came due run.
 exports.jarvisCountdowns = scheduled(
 	functions.runWith({ timeoutSeconds: 300, memory: '512MB', secrets: SECRETS.jarvisCountdowns }),
@@ -14135,14 +14382,14 @@ exports.jarvisLogPoll = scheduled(
 
 // Hourly at :20 (#2526): GitHub day docs, backfill, diagnoses and the Sunday retro.
 exports.jarvisGithub = scheduled(
-	functions.runWith({ timeoutSeconds: 540, memory: '512MB', secrets: SECRETS.jarvisGithub }),
+	functions.runWith({ timeoutSeconds: 540, memory: '1GB', secrets: SECRETS.jarvisGithub }),
 	'jarvisGithub',
 	jarvisGithubJob
 );
 
 // Every 30 minutes (#1988, #3613 meta-scout): cloud read and plan, folded with Mac/Reddit/owner-tags/student status.
 exports.engagementScout = scheduled(
-	functions.runWith({ timeoutSeconds: 540, memory: '512MB', secrets: SECRETS.engagement }),
+	functions.runWith({ timeoutSeconds: 540, memory: '1GB', secrets: SECRETS.engagement }),
 	'engagementScout',
 	async () => jarvisEngagement.runNote((await metaScout.run(engagementDeps())).run)
 );
@@ -14796,6 +15043,13 @@ exports.jarvis = functions
 				}
 			} else if (op === 'proposal-mark') {
 				out = await jarvisProposals.mark(getFirestore(), body, operator, now);
+				await jarvisSnap.drop(getFirestore(), ['proposals']);
+			} else if (op === 'proposals-batch') {
+				out = await jarvisProposals.batchDecide(
+					getFirestore(),
+					{ decisions: body.decisions, clientTxId: body.clientTxId, by: operator },
+					now
+				);
 				await jarvisSnap.drop(getFirestore(), ['proposals']);
 			} else if (op === 'action-run') {
 				out = await jarvisClickAction(body, operator);

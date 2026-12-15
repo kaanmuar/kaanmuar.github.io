@@ -36,6 +36,7 @@ private val SCOUT_LABEL = mapOf(
     "live-reports" to "Live Reports",
     "pages-weight" to "Pages weight",
     "repo-clones" to "Repo clones",
+    "issue-reports" to "Issue reports",
 )
 
 /** Jarvis > Learn (#4237 / #4240): private scout lessons, decide options, study board and charts. */
@@ -74,11 +75,11 @@ fun LearnScreen(s: UiState, vm: JarvisViewModel, modifier: Modifier = Modifier) 
 
         if (scouts.isEmpty() && open.isEmpty()) {
             Panel("Learn", id = "learn-empty") {
-                Muted("No scout has learned yet. After the next tool, engagement, field-sweep, trending, hound, buffer-media, promoter, agency-prospect, live-reports, pages-weight or repo-clones run, lessons and questions land here (Firestore, private).")
+                Muted("No scout has learned yet. After the next tool, engagement, field-sweep, trending, hound, buffer-media, promoter, agency-prospect, live-reports, pages-weight, repo-clones or issue-reports run, lessons and questions land here (Firestore, private).")
             }
             LearnCharts(board)
             LearnGuidesAppend(s, vm)
-            Muted("Learning is for you and the scouts only — never public posts or tool-scout PR bodies. Cadence: tool 7d · engagement 2d · field & trending 3d · hound 2d · buffer-media 1d · promoter & agency-prospect 7d · live-reports 2d · pages-weight 7d · repo-clones 7d.")
+            Muted("Learning is for you and the scouts only — never public posts or tool-scout PR bodies. Cadence: tool 7d · engagement 2d · field & trending 3d · hound 2d · buffer-media 1d · promoter & agency-prospect 7d · live-reports 2d · pages-weight 7d · repo-clones 7d · issue-reports 2d.")
             return@Column
         }
 
@@ -115,9 +116,10 @@ fun LearnScreen(s: UiState, vm: JarvisViewModel, modifier: Modifier = Modifier) 
         LearnScoutPanel("live-reports", byId["live-reports"])
         LearnScoutPanel("pages-weight", byId["pages-weight"])
         LearnScoutPanel("repo-clones", byId["repo-clones"])
+        LearnScoutPanel("issue-reports", byId["issue-reports"])
 
         LearnGuidesAppend(s, vm)
-        Muted("Learning is for you and the scouts only — never public posts or tool-scout PR bodies. Cadence: tool 7d · engagement 2d · field & trending 3d · hound 2d · buffer-media 1d · promoter & agency-prospect 7d · live-reports 2d · pages-weight 7d · repo-clones 7d. Charts (#4240) read the same private Firestore state.")
+        Muted("Learning is for you and the scouts only — never public posts or tool-scout PR bodies. Cadence: tool 7d · engagement 2d · field & trending 3d · hound 2d · buffer-media 1d · promoter & agency-prospect 7d · live-reports 2d · pages-weight 7d · repo-clones 7d · issue-reports 2d. Charts (#4240) read the same private Firestore state.")
     }
 }
 
@@ -272,6 +274,7 @@ private fun LearnScoutPanel(scoutId: String, scout: JsonObject?) {
             "live-reports" -> "learn-live-reports"
             "pages-weight" -> "learn-pages-weight"
             "repo-clones" -> "learn-repo-clones"
+            "issue-reports" -> "learn-issue-reports"
             else -> return
         },
     ) {

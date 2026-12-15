@@ -266,6 +266,11 @@ async function main() {
 if (require.main === module)
 	main().catch((error) => {
 		console.error(error);
+		// A spent Buffer 30d window frees up days later (#5275); do not red the scout for that.
+		if (error && error.spent) {
+			console.error('Buffer API limit spent; scout exits clean so the next window can run.');
+			process.exit(0);
+		}
 		process.exit(1);
 	});
 

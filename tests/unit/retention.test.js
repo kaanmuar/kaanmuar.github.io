@@ -185,3 +185,10 @@ test("the per-run cap defers the rest to the next run", async () => {
 	assert.equal(report.collections.messages.deferred, 1);
 	assert.equal(db.writes.filter((w) => w.op === "delete").length, 2);
 });
+
+test("a time budget marks the run truncated and summary says so (#5275)", async () => {
+	const db = fakeDb({ messages: { a: { createdAt: ago(30) } } });
+	const report = await R.sweep(db, { now: NOW, apply: false, budgetMs: 0 });
+	assert.equal(report.truncated, true);
+	assert.match(R.summary(report), /truncated/);
+});

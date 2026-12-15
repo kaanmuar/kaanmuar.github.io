@@ -680,10 +680,11 @@ test("a scout run stores the field's posts, plans actions, pushes reply drafts, 
 	assert.equal(src.approved.length, 1);
 	assert.equal(src.report.totals.edited, 1);
 	assert.equal(src.stale, false);
-	assert.ok(src.needs.some((n) => /Bluesky: paste an app password/.test(n)));
 	assert.equal(src.live, false, 'a dry run until Carlos turns it live');
 	assert.equal(src.accounts.length, 4);
-	assert.ok(src.needs.some((n) => /Telegram: paste the bot's token/.test(n)));
+	// Full setup strings stay on needsAll; rolled needs may group credentials (#5275).
+	assert.ok((src.needsAll || src.needs).some((n) => /Bluesky: paste an app password/.test(n)));
+	assert.ok((src.needsAll || src.needs).some((n) => /Telegram: paste the bot's token/.test(n)));
 	assert.ok(src.needs.some((n) => /Reddit sync has not run yet/.test(n)));
 	assert.match(
 		src.networks.find((n) => n.network === 'reddit').acts,
@@ -694,6 +695,11 @@ test("a scout run stores the field's posts, plans actions, pushes reply drafts, 
 		src.needs.some((n) =>
 			/X, LinkedIn, Facebook, Instagram, Threads, TikTok, Telegram and Reddit wait for the Mac's browser agent/.test(n)
 		)
+	);
+	assert.ok(
+		src.needs.some((n) => /accounts need credentials or connect steps/.test(n)) ||
+			src.needs.some((n) => /Bluesky: paste an app password/.test(n)),
+		'rolled or raw credential needs surface on Engagement'
 	);
 });
 

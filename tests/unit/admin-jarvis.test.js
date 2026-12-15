@@ -636,7 +636,7 @@ test('server: uptime times each page and reports a failure without throwing', as
 		return { ok: true, status: 200, text: async () => '<html>' };
 	};
 	const out = await jarvis.uptime(fetch, { now: NOW.getTime(), tls: async () => 40 });
-	assert.equal(out.pages.length, jarvis.PAGES.length);
+	assert.equal(out.pages.length, jarvis.PAGES.length + jarvis.PROXY_PAGES.length);
 	assert.equal(out.pages.find((page) => page.product === 'lab').ok, false);
 	assert.equal(out.tlsDaysLeft, 40);
 });

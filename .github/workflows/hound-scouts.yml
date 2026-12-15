@@ -119,7 +119,13 @@ jobs:
             exit 0
           fi
           git commit -q -m "Hound scouts $DATE: $QUEUED queued / $HITS hits (#4581)"
-          git push -q -u origin HEAD
+          for attempt in 1 2 3 4 5; do
+            git push -q -u origin HEAD && break
+            if [ "$attempt" = 5 ]; then echo "::error::main kept moving; hound draft was not pushed."; exit 1; fi
+            sleep $((attempt * 5))
+            git fetch -q origin main
+            git rebase origin/main || { git rebase --abort; exit 1; }
+          done
           existing=$(gh pr list --head "$branch" --json number --jq '.[0].number // empty')
           if [ -n "$existing" ]; then
             echo "Updated draft PR #$existing"

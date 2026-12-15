@@ -78,8 +78,10 @@ function validateDom(dom, errors) {
 		pushError(errors, 'invalid_type', 'dom', 'dom must be null or an object');
 		return;
 	}
-	if (dom.html != null && typeof dom.html !== 'string') pushError(errors, 'invalid_type', 'dom.html', 'dom.html must be a string when set');
-	if (dom.url != null && typeof dom.url !== 'string') pushError(errors, 'invalid_type', 'dom.url', 'dom.url must be a string when set');
+	if (dom.html != null && typeof dom.html !== 'string')
+		pushError(errors, 'invalid_type', 'dom.html', 'dom.html must be a string when set');
+	if (dom.url != null && typeof dom.url !== 'string')
+		pushError(errors, 'invalid_type', 'dom.url', 'dom.url must be a string when set');
 }
 
 function validateHar(har, errors) {
@@ -88,7 +90,8 @@ function validateHar(har, errors) {
 		pushError(errors, 'invalid_type', 'har', 'har must be null or an object');
 		return;
 	}
-	if (har.log != null && !isPlainObject(har.log)) pushError(errors, 'invalid_type', 'har.log', 'har.log must be an object when set');
+	if (har.log != null && !isPlainObject(har.log))
+		pushError(errors, 'invalid_type', 'har.log', 'har.log must be an object when set');
 	if (har.log != null && isPlainObject(har.log) && har.log.entries != null && !Array.isArray(har.log.entries))
 		pushError(errors, 'invalid_type', 'har.log.entries', 'har.log.entries must be an array when set');
 }
@@ -100,7 +103,8 @@ function validateStorage(storage, errors) {
 	}
 	for (const key of ['cookies', 'local', 'session']) {
 		if (storage[key] == null) pushError(errors, 'missing_key', `storage.${key}`, `storage.${key} is required`);
-		else if (!Array.isArray(storage[key])) pushError(errors, 'invalid_type', `storage.${key}`, `storage.${key} must be an array`);
+		else if (!Array.isArray(storage[key]))
+			pushError(errors, 'invalid_type', `storage.${key}`, `storage.${key} must be an array`);
 	}
 }
 
@@ -124,7 +128,8 @@ function validateScreenshots(shots, errors) {
 	}
 	for (let i = 0; i < shots.length; i++) {
 		const row = shots[i];
-		if (!isPlainObject(row)) pushError(errors, 'invalid_type', `screenshots[${i}]`, `screenshots[${i}] must be an object`);
+		if (!isPlainObject(row))
+			pushError(errors, 'invalid_type', `screenshots[${i}]`, `screenshots[${i}] must be an object`);
 		else if (row.name != null && typeof row.name !== 'string')
 			pushError(errors, 'invalid_type', `screenshots[${i}].name`, `screenshots[${i}].name must be a string`);
 	}
@@ -147,7 +152,8 @@ function validate(bundle) {
 		return { ok: false, errors: [{ type: 'invalid_type', path: '', message: 'bundle must be an object' }] };
 	}
 	for (const key of REQUIRED_KEYS) {
-		if (!Object.prototype.hasOwnProperty.call(bundle, key)) pushError(errors, 'missing_key', key, `missing key: ${key}`);
+		if (!Object.prototype.hasOwnProperty.call(bundle, key))
+			pushError(errors, 'missing_key', key, `missing key: ${key}`);
 	}
 	if (Object.prototype.hasOwnProperty.call(bundle, 'version')) validateVersion(bundle.version, errors);
 
@@ -338,6 +344,16 @@ async function publicHost(hostname, assertPublicFn) {
 	await assertPublicFn(hostname);
 }
 
+/** Rebuild an https URL from a validated URL object so request-forgery taint stops at assertPublic (#5293 / CodeQL). */
+function publicHttpsHref(urlObj) {
+	if (!urlObj || typeof urlObj.hostname !== 'string' || !urlObj.hostname) throw new Error('missing host');
+	const proto = String(urlObj.protocol || '');
+	if (proto !== 'https:' && proto !== 'http:') throw new Error('http(s) only');
+	const path = String(urlObj.pathname || '/') + String(urlObj.search || '');
+	const port = urlObj.port ? ':' + urlObj.port : '';
+	return 'https://' + urlObj.hostname + port + path;
+}
+
 /** Manual redirect follower for dom-only capture fetches — caps hops and re-checks each public target. */
 async function fetchCaptureUrl(rawUrl, options) {
 	const opts = options || {};
@@ -360,10 +376,26 @@ async function fetchCaptureUrl(rawUrl, options) {
 	}
 	for (let hop = 0; hop <= MAX_CAPTURE_REDIRECT_HOPS; hop += 1) {
 		let res;
+		let href;
 		try {
-			res = await fetchFn(current.toString(), { signal: AbortSignal.timeout(timeoutMs), redirect: 'manual', headers: opts.headers });
+			href = publicHttpsHref(current);
 		} catch (error) {
-			return { ok: false, reason: 'fetch-error', error: String((error && error.message) || error).slice(0, 120), hops: hop };
+			return {
+				ok: false,
+				reason: 'invalid-url',
+				message: String((error && error.message) || error).slice(0, 120),
+				hops: hop,
+			};
+		}
+		try {
+			res = await fetchFn(href, { signal: AbortSignal.timeout(timeoutMs), redirect: 'manual', headers: opts.headers });
+		} catch (error) {
+			return {
+				ok: false,
+				reason: 'fetch-error',
+				error: String((error && error.message) || error).slice(0, 120),
+				hops: hop,
+			};
 		}
 		const status = res.status || 0;
 		if (headerBytes(res.headers) > CAPTURE_RESPONSE_HEADERS_MAX) {
@@ -376,12 +408,22 @@ async function fetchCaptureUrl(rawUrl, options) {
 			try {
 				next = nextCaptureUrl(location, current, normalizeUrlFn);
 			} catch (error) {
-				return { ok: false, reason: 'redirect-invalid', hops: hop, message: String((error && error.message) || error).slice(0, 120) };
+				return {
+					ok: false,
+					reason: 'redirect-invalid',
+					hops: hop,
+					message: String((error && error.message) || error).slice(0, 120),
+				};
 			}
 			try {
 				await publicHost(next.hostname, assertPublicFn);
 			} catch (error) {
-				return { ok: false, reason: 'redirect-private', hops: hop + 1, message: String((error && error.message) || error).slice(0, 120) };
+				return {
+					ok: false,
+					reason: 'redirect-private',
+					hops: hop + 1,
+					message: String((error && error.message) || error).slice(0, 120),
+				};
 			}
 			current = next;
 			continue;
@@ -403,7 +445,12 @@ async function fetchCaptureUrl(rawUrl, options) {
 				}
 				body = text;
 			} catch (error) {
-				return { ok: false, reason: 'fetch-error', hops: hop, error: String((error && error.message) || error).slice(0, 120) };
+				return {
+					ok: false,
+					reason: 'fetch-error',
+					hops: hop,
+					error: String((error && error.message) || error).slice(0, 120),
+				};
 			}
 		}
 		return { ok: status >= 200 && status < 300, status, url: current.toString(), body, hops: hop };
@@ -590,9 +637,14 @@ function refReason(error, opts) {
 }
 
 /** Validate, summarize, and optionally attach zip to a browser result object. */
-async function attachCaptureBundleToResult(result, { page, rec, waterfall, cookies, shots, allowZip = true, reportId, zipUploadStorage }) {
+async function attachCaptureBundleToResult(
+	result,
+	{ page, rec, waterfall, cookies, shots, allowZip = true, reportId, zipUploadStorage }
+) {
 	if (!result || !isPlainObject(result)) return null;
-	const storage = page ? await storageFromPage(page, cookies || []) : { cookies: cookies || [], local: [], session: [] };
+	const storage = page
+		? await storageFromPage(page, cookies || [])
+		: { cookies: cookies || [], local: [], session: [] };
 	const raw = bundleFromBrowserStart({
 		start: result.start,
 		waterfall,

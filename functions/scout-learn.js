@@ -25,6 +25,7 @@ const SCOUTS = [
 	'pages-weight',
 	'url-run',
 	'repo-clones',
+	'issue-reports',
 ];
 const ASK_EVERY_MS = {
 	tool: 7 * DAY,
@@ -39,6 +40,7 @@ const ASK_EVERY_MS = {
 	'pages-weight': 7 * DAY,
 	'url-run': 2 * DAY,
 	'repo-clones': 7 * DAY,
+	'issue-reports': 2 * DAY,
 };
 
 /** Private data branches Jarvis github-work pulls into Firestore when FIREBASE_SA is missing (#5090 / #4714). */
@@ -136,6 +138,12 @@ const OPTIONS = {
 	'repo-clones': [
 		{ id: 'ticket', label: 'Ticket clone' },
 		{ id: 'ignore', label: 'Ignore fork' },
+		{ id: 'later', label: 'Ask later' },
+	],
+	'issue-reports': [
+		{ id: 'retry', label: 'Retry @cursor' },
+		{ id: 'ticket', label: 'Ticket it' },
+		{ id: 'ignore', label: 'Ignore' },
 		{ id: 'later', label: 'Ask later' },
 	],
 };
@@ -236,8 +244,7 @@ function analyze(scout, stats, prior, now) {
 		if (drift) lessons.push(drift + ' arsenal drift row' + (drift === 1 ? '' : 's') + ' need a human look.');
 		if (candidates)
 			lessons.push(candidates + ' new candidate' + (candidates === 1 ? '' : 's') + '; ticket only what fits a corner.');
-		if (!drift && !candidates && !teaching)
-			lessons.push('Arsenal checked clean; no new usable candidates this week.');
+		if (!drift && !candidates && !teaching) lessons.push('Arsenal checked clean; no new usable candidates this week.');
 		if (traps)
 			lessons.push(traps + ' trap/unknown license hit' + (traps === 1 ? '' : 's') + ' kept out of the usable list.');
 		if (flags) lessons.push(flags + ' README flag' + (flags === 1 ? '' : 's') + ' on permissive/attribution hits.');
@@ -563,11 +570,11 @@ function analyze(scout, stats, prior, now) {
 		lessons.push(
 			candidates
 				? candidates +
-					' promoter candidate' +
-					(candidates === 1 ? '' : 's') +
-					' (' +
-					reachable +
-					' reachable with email/submit/contact).'
+						' promoter candidate' +
+						(candidates === 1 ? '' : 's') +
+						' (' +
+						reachable +
+						' reachable with email/submit/contact).'
 				: 'Promoter scout found no new candidates this week.'
 		);
 		if (discovered) lessons.push(discovered + ' AI-discovered host' + (discovered === 1 ? '' : 's') + ' after judge.');
@@ -623,7 +630,8 @@ function analyze(scout, stats, prior, now) {
 		});
 		exceptions.push({
 			id: 'no-auto-email',
-			reason: 'Agency scout never emails prospects; Carlos contacts from the live Sheet (#4638 / #4641). Instantly buy-click stays operational-only.',
+			reason:
+				'Agency scout never emails prospects; Carlos contacts from the live Sheet (#4638 / #4641). Instantly buy-click stays operational-only.',
 		});
 		if (!sheetOk)
 			exceptions.push({
@@ -632,7 +640,15 @@ function analyze(scout, stats, prior, now) {
 			});
 		knowledge.push({
 			key: 'agency-prospect:last',
-			text: '+' + added + ' domains · ' + rows + ' master · ' + emails + ' with email · sheet ' + (sheetOk ? 'ok' : 'skipped'),
+			text:
+				'+' +
+				added +
+				' domains · ' +
+				rows +
+				' master · ' +
+				emails +
+				' with email · sheet ' +
+				(sheetOk ? 'ok' : 'skipped'),
 			at,
 		});
 		if (added)
@@ -716,10 +732,7 @@ function analyze(scout, stats, prior, now) {
 		odds.push({
 			id: 'url-run-held',
 			p: s.ok === false ? 0.75 : 0.1,
-			claim:
-				s.ok === false
-					? 'URL report run may be held by ' + level
-					: 'URL report run answering normally',
+			claim: s.ok === false ? 'URL report run may be held by ' + level : 'URL report run answering normally',
 		});
 		exceptions.push({
 			id: 'url-run-example-canary',
@@ -765,7 +778,14 @@ function analyze(scout, stats, prior, now) {
 		if (alerts > 0 && top)
 			questions.push({
 				id: 'repo-clones:alert:' + text(top, 80).replace(/\W+/g, '-').slice(0, 60),
-				text: 'Clone scout flagged ' + top + ' (score ' + topScore + ', ' + alerts + ' alert(s)). Ticket as a commercial clone, ignore as an empty fork, or ask later?',
+				text:
+					'Clone scout flagged ' +
+					top +
+					' (score ' +
+					topScore +
+					', ' +
+					alerts +
+					' alert(s)). Ticket as a commercial clone, ignore as an empty fork, or ask later?',
 				why: 'canary or high fingerprint hit outside owned repos',
 			});
 		else if (hits > 0 && topScore >= 70 && top)
@@ -773,6 +793,41 @@ function analyze(scout, stats, prior, now) {
 				id: 'repo-clones:hit:' + text(top, 80).replace(/\W+/g, '-').slice(0, 60),
 				text: 'High-score lookalike ' + top + ' (score ' + topScore + '). Review for engine code, ticket, or ignore?',
 				why: 'ranked lookalike above soft threshold',
+			});
+	} else if (scout === 'issue-reports') {
+		const open = Number(s.open) || 0;
+		const autofix = Number(s.autofix) || 0;
+		const agent = Number(s.agent) || 0;
+		const stuck = Number(s.stuck) || 0;
+		const retried = Number(s.retried) || 0;
+		lessons.push(
+			'Issue-reports scout: ' +
+				open +
+				' open, ' +
+				autofix +
+				' autofix, ' +
+				agent +
+				' agent, ' +
+				stuck +
+				' stuck, ' +
+				retried +
+				' retried.'
+		);
+		exceptions.push({
+			id: 'issue-reports-human-gate',
+			reason: 'Only AUTO_FIX classes retry @cursor; everything else stays open for Carlos (#5248).',
+		});
+		knowledge.push({
+			key: 'issue-reports:last',
+			text: open + ' open · ' + autofix + ' autofix · ' + stuck + ' stuck · ' + retried + ' retried',
+			at,
+		});
+		if (stuck > 0)
+			questions.push({
+				id: 'issue-reports:stuck',
+				text:
+					stuck + ' user filing(s) still stuck after autofix. Retry @cursor again, ticket manually, or ignore for now?',
+				why: 'stalled launchAgent or agentError on issue_reports',
 			});
 	}
 
@@ -999,6 +1054,7 @@ const SCOUT_SHORT = {
 	'pages-weight': 'Pages weight',
 	'url-run': 'URL run',
 	'repo-clones': 'Repo clones',
+	'issue-reports': 'Issue reports',
 };
 
 /**
