@@ -87,7 +87,14 @@ Runbook history: `designs/markeleo/DNS-CUTOVER.md`.
 | **Optional GH Pages mirror** | Serve same static files on `carlosandmunoz.com/markeleo*.html` for staging/bookmarks only — **not** apex; do not repoint `markeleo.com` CNAME to GH |
 | **Buffer / automation** | Separate ticket when handles exist |
 
-**7-agent gate:** Wave 3 vote after Wave 2 smoke is logged; prior unanimous **AGREE_WITH_FIX** counts if named fixes are folded (`GATE-LOG.md`, `LEARNINGS.md`).
+**Creator COPY_GUARD (Wave 3 — no hero rewrite):**
+
+- EN H1 *Keep the keys. Run the market.* · ES/PT hero H1s unchanged · no AI-first lead
+- Social bios: paste `SOCIAL-CHECKLIST.md` verbatim (English H1 on profiles)
+- After merge: regenerate/upload `markeleo-pages/` so apex matches repo (incl. `markeleo-how-es/pt.html`)
+- Locale landings must keep how targets `markeleo-how-es.html` / `markeleo-how-pt.html`
+
+**7-agent gate:** Wave 3 plan unanimous **AGREE_WITH_FIX** — see `GATE-LOG.md`.
 
 ## Worktree / ticket
 
