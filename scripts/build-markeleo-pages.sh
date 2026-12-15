@@ -5,17 +5,17 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="$ROOT/markeleo-pages"
 
 HTML=(
-  markeleo.html markeleo-es.html markeleo-pt.html
-  markeleo-how.html markeleo-how-es.html markeleo-how-pt.html
-  markeleo-pricing.html markeleo-pricing-es.html markeleo-pricing-pt.html
-  markeleo-queue.html markeleo-privacy.html markeleo-terms.html
+	markeleo.html markeleo-es.html markeleo-pt.html
+	markeleo-how.html markeleo-how-es.html markeleo-how-pt.html
+	markeleo-pricing.html markeleo-pricing-es.html markeleo-pricing-pt.html
+	markeleo-queue.html markeleo-privacy.html markeleo-terms.html
 )
 
 rm -rf "$OUT"
 mkdir -p "$OUT/assets/markeleo" "$OUT/css"
 
 for f in "${HTML[@]}"; do
-  cp "$ROOT/$f" "$OUT/"
+	cp "$ROOT/$f" "$OUT/"
 done
 cp "$ROOT/markeleo.webmanifest" "$OUT/"
 cp "$ROOT/css/markeleo.css" "$OUT/css/"
