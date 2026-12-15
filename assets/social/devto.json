@@ -23,6 +23,17 @@
     "checked": "2026-12-14T05:47:43.003Z"
    }
   ],
+  "auto-2026-11-18/27-u-airportaruba-com": [
+   {
+    "channel": "devto",
+    "profile": "dev.to/qalaburlreview",
+    "id": "5272214",
+    "at": "2026-12-15T12:07:05.256Z",
+    "result": "sent",
+    "url": "https://dev.to/qalaburlreview/airportarubacom-61-the-gap-form-labels-2f04",
+    "checked": "2026-12-15T12:07:05.256Z"
+   }
+  ],
   "auto-2026-11-20/58-u-azzawizahnaesthetik-at": [
    {
     "channel": "devto",
@@ -43,6 +54,16 @@
     "result": "sent",
     "url": "https://dev.to/qaurlreview/bahamasaircom-46-a-lacuna-rotulos-de-formulario-48e5",
     "checked": "2026-12-13T06:06:10.096Z"
+   }
+  ],
+  "auto-2026-11-20/69-u-uvirtual-unisabana-edu-co": [
+   {
+    "channel": "devto",
+    "profile": "dev.to/qaurlreview",
+    "at": "2026-12-15T12:07:05.256Z",
+    "result": "failed",
+    "error": "dev.to POST /articles 429: {}",
+    "checked": "2026-12-15T12:07:05.256Z"
    }
   ],
   "auto-2026-11-20/70-u-bg-com-bo": [
