@@ -2976,6 +2976,7 @@ const urlReview = require('./url-review-core');
 const gscLiveFetch = require('./url-review-gsc-fetch');
 const fixDiffWire = require('./url-review-fix-diff-wire');
 const softQuota = require('./url-review-soft-quota');
+const { canonicalEmail } = require('./url-review-email-canonical');
 const egressCooldown = require('./url-review-egress-cooldown');
 const scrapeGuard = require('./url-review-scrape-guard');
 const reviewRunGuard = require('./url-review-run-guard');
@@ -5868,10 +5869,8 @@ function reviewOrigin(req) {
 }
 
 function freeRunKey(email) {
-	const key = String(email || '')
-		.trim()
-		.toLowerCase();
-	if (!key || key.length > 160 || key.indexOf('@') === -1 || key.indexOf('/') !== -1) return '';
+	const key = canonicalEmail(email);
+	if (!key || key.indexOf('/') !== -1) return '';
 	return key;
 }
 
@@ -5958,9 +5957,7 @@ async function couponFor(code, purpose, reportId, email) {
 			if (!(await domainLock(coupon, email)).ok) return null;
 			coupon = Object.assign(coupon, { validUntil: new Date(domainOffer.endsAt(coupon)).toISOString() });
 		}
-		const address = String(email || '')
-			.trim()
-			.toLowerCase();
+		const address = freeRunKey(email);
 		let used = null;
 		if (coupon && Number(coupon.perEmail) > 0 && address) {
 			const prior = await getFirestore()
@@ -6388,9 +6385,10 @@ async function fulfillPayment(result, ctx) {
 	const who = { name: payerName, email: String(open.email || '') || payerEmail };
 	if (open.coupon) {
 		const owner = paidReport ? await getFirestore().collection('url_reviews').doc(paidReport).get() : null;
-		const email = String((owner && owner.exists && owner.get('email')) || open.email || '')
+		const rawEmail = String((owner && owner.exists && owner.get('email')) || open.email || '')
 			.trim()
 			.toLowerCase();
+		const email = freeRunKey(rawEmail) || rawEmail;
 		await redeemCoupon(open.coupon, {
 			reference: result.reference,
 			purpose: paidPurpose,
@@ -9393,6 +9391,7 @@ exports.reviewUrl = functions
 				const rows = free ? [] : await reviewRowsFor(deviceId, ip);
 				const standing = urlReview.standingFor(rows, { deviceId, ip });
 				const passes = signedIn.ok && !free ? await passRowsFor(signedIn.email) : [];
+				const pass = reviewOffers.passView(reviewOffers.passFor(passes, signedIn.email, Date.now()));
 				const soft = await softQuota.peekSoftQuota(getFirestore(), { ip, email: signedIn.ok ? signedIn.email : '' });
 				let batchMax = reviewBatch.BATCH_MAX_FREE;
 				let agency = false;
@@ -9401,13 +9400,18 @@ exports.reviewUrl = functions
 					batchMax = limits.batchMax;
 					agency = limits.agency;
 				}
+				const gates = urlReview.unpaidGates({
+					billing: standing.billing,
+					free,
+					passOpen: !!(pass && pass.plan && Number(pass.runsLeft) > 0),
+				});
 				res.status(200).json({
 					billing: standing.billing,
 					free,
 					percent:
 						!free && standing.billing === 'run' ? reviewOffers.returnPercent(reviewOffers.returnsBefore(rows)) : 0,
 					compareUsd: urlReview.COMPARE_CENTS / 100,
-					pass: reviewOffers.passView(reviewOffers.passFor(passes, signedIn.email, Date.now())),
+					pass,
 					lastPlan: signedIn.ok ? reviewOffers.lastPassPlan(passes, signedIn.email) : '',
 					plans: reviewOffers.passPlans(),
 					softLeft: soft.left,
@@ -9415,6 +9419,10 @@ exports.reviewUrl = functions
 					softSignedIn: soft.signedIn,
 					batchMax,
 					agency,
+					includedPages: gates.includedPages,
+					includedDepth: gates.includedDepth,
+					lockAboveIncluded: gates.lockAboveIncluded,
+					lockAllScope: gates.lockAllScope,
 				});
 			} catch (error) {
 				console.error('Standing lookup failed:', error);

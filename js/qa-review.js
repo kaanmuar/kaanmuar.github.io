@@ -353,6 +353,30 @@
 		syncStaging();
 		stopBtn.disabled = true;
 		reviewBtn.disabled = false;
+		paintUnpaidGates();
+	}
+
+	// #5301: unpaid first round keeps only 20 pages × 2 links; unpaid second round locks every scope choice.
+	function paintUnpaidGates() {
+		const pages = document.getElementById('scope-pages');
+		const depth = document.getElementById('scope-depth');
+		if (!pages || !depth) return;
+		const includedPages = (standing && standing.includedPages) || 20;
+		const includedDepth = (standing && standing.includedDepth) || 2;
+		const lockAbove = !!(standing && standing.lockAboveIncluded);
+		const lockAll = !!(standing && standing.lockAllScope);
+		[...pages.options].forEach((opt) => {
+			const n = Number(opt.value);
+			opt.disabled = lockAll || (lockAbove && n > includedPages);
+		});
+		[...depth.options].forEach((opt) => {
+			const n = Number(opt.value);
+			opt.disabled = lockAll || (lockAbove && n > includedDepth);
+		});
+		if (lockAll || (lockAbove && Number(pages.value) > includedPages)) pages.value = String(includedPages);
+		if (lockAll || (lockAbove && Number(depth.value) > includedDepth)) depth.value = String(includedDepth);
+		pages.disabled = !termsOk || lockAll;
+		depth.disabled = !termsOk || lockAll;
 	}
 
 	// The terms are asked for when an address is sent or someone signs in; what asked goes on once they are accepted.
@@ -9837,6 +9861,10 @@
 							plans: Array.isArray(body.plans) ? body.plans : [],
 							batchMax: Number(body.batchMax) || 6,
 							agency: body.agency === true,
+							includedPages: Number(body.includedPages) || 20,
+							includedDepth: Number(body.includedDepth) || 2,
+							lockAboveIncluded: body.lockAboveIncluded === true,
+							lockAllScope: body.lockAllScope === true,
 						}
 					: null;
 			if (res.ok && body.softLeft != null) softLeft = Number(body.softLeft);
@@ -9850,6 +9878,7 @@
 		} catch (error) {
 			standing = null;
 		}
+		paintUnpaidGates();
 		paintTags();
 		paintSoftRunLabels();
 	}
