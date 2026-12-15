@@ -1,5 +1,5 @@
 {
- "since": "2026-12-15T08:45:53.767Z",
+ "since": "2026-12-15T17:00:41.561Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
@@ -868,14 +868,22 @@
   "misjoyas.cl": "2026-12-15",
   "mitie.com": "2026-12-15",
   "mitsloan.mit.edu": "2026-12-15",
-  "mlgeletrica.com": "2026-12-15"
+  "mlgeletrica.com": "2026-12-15",
+  "kanka.com.br": "2026-12-15",
+  "labgrowth.com.br": "2026-12-15",
+  "integrare.com.br": "2026-12-15",
+  "nerdweb.com.br": "2026-12-15"
  },
  "recent": [
+  "a11y-alt",
+  "a11y-zoom",
   "a11y-labels",
-  "an-consent",
-  "an-firing",
-  "a11y-labels",
+  "ax-link-name",
   "a11y-labels"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2026-12-15",
+  "count": 4,
+  "at": "2026-12-15T17:02:42.289Z"
+ }
 }

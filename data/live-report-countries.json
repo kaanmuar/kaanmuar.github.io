@@ -1620,6 +1620,19 @@
    ],
    "at": "2026-11-13"
   },
+  "asesuisa.com": {
+   "country": "SV",
+   "scope": "country",
+   "confidence": 0.85,
+   "by": "signals",
+   "evidence": [
+    "phone +50322988888 (legal/contact page)",
+    "address names SV",
+    "address names SV (legal/contact page)",
+    "in the CrUX top sites of SV only"
+   ],
+   "at": "2026-12-15"
+  },
   "ashforddentalpr.com": {
    "country": "PR",
    "scope": "country",
@@ -1791,6 +1804,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-10"
+  },
+  "auradental.care": {
+   "country": "SV",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry SV",
+    "phone +50378076713",
+    "phone +503 7807 6713 (legal/contact page)",
+    "address names SV (legal/contact page)"
+   ],
+   "at": "2026-12-15"
   },
   "austincc.edu": {
    "country": "US",
@@ -2951,6 +2977,19 @@
    ],
    "at": "2026-11-16"
   },
+  "campustimes.org": {
+   "country": "US",
+   "scope": "country",
+   "confidence": 0.86,
+   "by": "signals",
+   "evidence": [
+    "phone +1 (973)640-0544 (legal/contact page)",
+    "RDAP registrant in US",
+    "written in en, spoken in US",
+    "locale en-US"
+   ],
+   "at": "2026-12-15"
+  },
   "canalizadordelisboa.pt": {
    "country": "PT",
    "scope": "country",
@@ -3098,6 +3137,19 @@
    ],
    "at": "2026-11-12"
   },
+  "cardedeuhotels.com": {
+   "country": "SV",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry SV",
+    "phone +503 7856 6504",
+    "phone +50378566504 (legal/contact page)",
+    "written in es, spoken in SV"
+   ],
+   "at": "2026-12-15"
+  },
   "cardenasllerena.com": {
    "country": "EC",
    "scope": "country",
@@ -3190,6 +3242,19 @@
     "address names EC"
    ],
    "at": "2026-11-19"
+  },
+  "casa-fuego.com": {
+   "country": "SV",
+   "scope": "country",
+   "confidence": 0.86,
+   "by": "signals",
+   "evidence": [
+    "address names SV",
+    "address names SV (legal/contact page)",
+    "RDAP registrant in SV",
+    "locale es-SV"
+   ],
+   "at": "2026-12-15"
   },
   "casabaristacoffee.com": {
    "country": "DO",
@@ -6441,6 +6506,19 @@
    ],
    "at": "2026-11-16"
   },
+  "drakarinahernandez.com": {
+   "country": "SV",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    "phone +503 7351 4171",
+    "address names SV",
+    "locale es-SV",
+    "written in es, spoken in SV"
+   ],
+   "at": "2026-12-15"
+  },
   "draluzorozco.com": {
    "country": "CO",
    "scope": "country",
@@ -7172,6 +7250,19 @@
     "written in fr, spoken in BE"
    ],
    "at": "2026-11-09"
+  },
+  "electronica2001es.com": {
+   "country": "SV",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry SV (legal/contact page)",
+    "phone +50325232001 (legal/contact page)",
+    "locale es-SV",
+    "locale es-SV (legal/contact page)"
+   ],
+   "at": "2026-12-15"
   },
   "electronicaore.oresystems.online": {
    "country": "PE",
@@ -9636,6 +9727,19 @@
     "written in en, spoken in US"
    ],
    "at": "2026-11-11"
+  },
+  "greenspasv.com": {
+   "country": "SV",
+   "scope": "country",
+   "confidence": 0.94,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry SV",
+    "schema.org addressCountry SV (legal/contact page)",
+    "phone +503 2563 1975",
+    "phone +503 2563 1975 (legal/contact page)"
+   ],
+   "at": "2026-12-15"
   },
   "group.jumia.com": {
    "country": "",
@@ -13132,6 +13236,19 @@
    ],
    "at": "2026-11-09"
   },
+  "made2web.com": {
+   "country": "PT",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PT",
+    "schema.org addressCountry PT (legal/contact page)",
+    "phone +351214106747",
+    "phone +351214106747 (legal/contact page)"
+   ],
+   "at": "2026-12-15"
+  },
   "magriturismo.com": {
    "country": "BO",
    "scope": "country",
@@ -13573,6 +13690,19 @@
     "address names CR (legal/contact page)"
    ],
    "at": "2026-12-04"
+  },
+  "medicinaesteticadraserrano.com": {
+   "country": "SV",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry SV",
+    "phone +50373198619",
+    "phone +503 2240 5238 (legal/contact page)",
+    "written in es, spoken in SV"
+   ],
+   "at": "2026-12-15"
   },
   "mediclinic.co.za": {
    "country": "ZA",
@@ -20070,6 +20200,19 @@
     "address names DO (legal/contact page)"
    ],
    "at": "2026-12-07"
+  },
+  "somosuniquecapital.com": {
+   "country": "SV",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    "phone +50376339730",
+    "phone +50376339730 (legal/contact page)",
+    "address names SV",
+    "address names SV (legal/contact page)"
+   ],
+   "at": "2026-12-15"
   },
   "sonaca.com": {
    "country": "BE",

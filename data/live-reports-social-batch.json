@@ -1,0 +1,138 @@
+{
+ "batch": "auto-2026-12-15",
+ "at": "2026-12-15T17:02:42.288Z",
+ "posts": [
+  {
+   "id": "u-kanka-com-br",
+   "host": "kanka.com.br",
+   "title": [
+    "kanka.com.br: {overall}.",
+    "*The gap: link names.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But links must have discernible text.",
+   "action": "Give every link text that says where it goes. An icon alone needs an aria-label.",
+   "tags": [
+    "Accessibility",
+    "A11y",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-15T16:42:34.387Z",
+   "pages": 20,
+   "overall": 67,
+   "areas": {
+    "SEO": 97,
+    "GEO": 85,
+    "Analytics": 97,
+    "Security": 23,
+    "Accessibility": 32,
+    "Performance": 81
+   },
+   "fixLines": [
+    "Give each link text, or an aria-label when it only holds an icon."
+   ],
+   "caseId": "",
+   "status": "pending"
+  },
+  {
+   "id": "u-labgrowth-com-br",
+   "host": "labgrowth.com.br",
+   "title": [
+    "labgrowth.com.br: {overall}.",
+    "*The gap: form labels.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 161 form controls have no label.",
+   "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
+   "tags": [
+    "Accessibility",
+    "Forms",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-15T16:44:21.614Z",
+   "pages": 20,
+   "overall": 65,
+   "areas": {
+    "SEO": 76,
+    "GEO": 80,
+    "Analytics": 82,
+    "Security": 62,
+    "Accessibility": 11,
+    "Performance": 80
+   },
+   "fixLines": [
+    "// FM-01: Fields on labgrowth.com.br have labels",
+    "await page.goto(BASE + \"/\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "FM-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-integrare-com-br",
+   "host": "integrare.com.br",
+   "title": [
+    "integrare.com.br: {overall}.",
+    "*The gap: pinch-zoom.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But the viewport stops people from zooming.",
+   "action": "Remove maximum-scale and user-scalable=no from the viewport tag. People need to zoom.",
+   "tags": [
+    "Accessibility",
+    "Zoom",
+    "MobileUX"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-15T16:44:26.980Z",
+   "pages": 5,
+   "overall": 52,
+   "areas": {
+    "SEO": 70,
+    "GEO": 77,
+    "Analytics": 97,
+    "Security": 7,
+    "Accessibility": 6,
+    "Performance": 70
+   },
+   "fixLines": [
+    "Remove user-scalable=no and maximum-scale from the viewport tag."
+   ],
+   "caseId": "",
+   "status": "pending"
+  },
+  {
+   "id": "u-nerdweb-com-br",
+   "host": "nerdweb.com.br",
+   "title": [
+    "nerdweb.com.br: {overall}.",
+    "*The gap: alt text.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 70 images have no alt attribute.",
+   "action": "Describe what each image shows in its alt attribute, and use alt=\"\" on purely decorative ones.",
+   "tags": [
+    "Accessibility",
+    "A11y",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-15T16:44:40.893Z",
+   "pages": 20,
+   "overall": 46,
+   "areas": {
+    "SEO": 61,
+    "GEO": 83,
+    "Analytics": 0,
+    "Security": 0,
+    "Accessibility": 68,
+    "Performance": 62
+   },
+   "fixLines": [
+    "// A11Y-01: Images on nerdweb.com.br expose a text…",
+    "await page.goto(BASE + \"/servicos/sites.html\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "A11Y-01",
+   "status": "pending"
+  }
+ ]
+}

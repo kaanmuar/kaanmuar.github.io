@@ -6579,6 +6579,39 @@
    "image": "https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png",
    "youtube": "",
    "cat": "Security"
+  },
+  {
+   "id": "pick/cve-2026-135352-msquic-use-after-free-in-newconnectionid-pro",
+   "date": "2026-12-15",
+   "lang": "en",
+   "title": "CVE-2026-135352: MsQuic use-after-free in NEWCONNECTIONID processing allows remote code execution",
+   "text": "Use after free in Microsoft QUIC allows an unauthorized attacker to execute code over a network. https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-135352\n\nVia GitHub Advisories, by GitHub Advisory, 2026-12-11. Credit: GitHub Advisory Database (CC BY 4.0).",
+   "url": "https://github.com/advisories/GHSA-4jrm-58g5-fxfv",
+   "image": "https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png",
+   "youtube": "",
+   "cat": "Security"
+  },
+  {
+   "id": "pick/you-should-build-your-own-knowledge-graph-6-seo-benefits-wit",
+   "date": "2026-12-15",
+   "lang": "en",
+   "title": "You Should Build Your Own Knowledge Graph – 6 SEO Benefits Without A Vendor",
+   "text": "Keep entity hubs current, cut duplicate pages, and update facts across your site with a private knowledge graph you maintain yourself. The post You Should Build Your Own Knowledge Graph – 6 SEO Benefits Without A Vendor appeared first on Search Engine Journal .\n\nVia Search Engine Journal, by Olesia Korobka, 2026-12-14.",
+   "url": "https://www.searchenginejournal.com/benefits-of-private-knowledge-graphs-for-seo/597203/",
+   "image": "https://cdn.searchenginejournal.com/wp-content/uploads/2026/11/network-diagram-featured-597203-1600x840-1.webp",
+   "youtube": "",
+   "cat": "SEO"
+  },
+  {
+   "id": "pick/4-in-5-sites-on-vibe-coding-platforms-miss-core-web-vitals-v",
+   "date": "2026-12-15",
+   "lang": "en",
+   "title": "4 In 5 Sites On Vibe-Coding Platforms Miss Core Web Vitals via @sejournal, @MattGSouthern",
+   "text": "Vibe-coding platform sites passed Core Web Vitals far less often than similarly popular sites in Android field data. The post 4 In 5 Sites On Vibe-Coding Platforms Miss Core Web Vitals appeared first on Search Engine Journal .\n\nVia Search Engine Journal, by Matt G. Southern, 2026-12-14.",
+   "url": "https://www.searchenginejournal.com/vibe-coding-platforms-core-web-vitals/601593/",
+   "image": "https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/vibe-coding-core-web-vitals.jpg",
+   "youtube": "",
+   "cat": "Performance"
   }
  ],
  "decisions": {
@@ -6609,6 +6642,7 @@
   "0a46d85f3ea8": "approved",
   "0a9148b09843": "approved",
   "0aa23eb57c67": "approved",
+  "0baaf7ff707d": "approved",
   "0c9d35738294": "approved",
   "0d166bb7a5bf": "approved",
   "0d25ce82809e": "approved",
@@ -6885,6 +6919,7 @@
   "80941ffbb895": "approved",
   "81510e314c4d": "approved",
   "8209366a47cd": "approved",
+  "823cc077bd35": "approved",
   "823d5fd5909f": "approved",
   "826e8cad104a": "approved",
   "82d896bce757": "approved",
@@ -6906,6 +6941,7 @@
   "87f3dae4b436": "approved",
   "881c78fa24e1": "approved",
   "887f014f32a8": "approved",
+  "88d6bd3dcc29": "approved",
   "89ee9010ed7c": "approved",
   "89f88c3b1f5b": "approved",
   "8a0799de2950": "approved",

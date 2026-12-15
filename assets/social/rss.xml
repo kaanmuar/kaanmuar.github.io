@@ -328,6 +328,20 @@ An opening read, not a final call.
       <media:content url="https://carlosandmunoz.com/media/social-posts/blow-push-free-first-2026-12/feed/07-free-07-local.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
+      <title>4 In 5 Sites On Vibe-Coding Platforms Miss Core Web Vitals via @sejournal, @MattGSouthern</title>
+      <link>https://carlosandmunoz.com/social/pick/4-in-5-sites-on-vibe-coding-platforms-miss-core-web-vitals-v.html</link>
+      <guid isPermaLink="false">pick/4-in-5-sites-on-vibe-coding-platforms-miss-core-web-vitals-v</guid>
+      <pubDate>Tue, 15 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Performance</category>
+      <description>Vibe-coding platform sites passed Core Web Vitals far less often than similarly popular sites in Android field data. The post 4 In 5 Sites On Vibe-Coding Platforms Miss Core Web Vitals appeared first on Search Engine Journal .
+
+Via Search Engine Journal, by Matt G. Southern, 2026-12-14.
+
+https://www.searchenginejournal.com/vibe-coding-platforms-core-web-vitals/601593/</description>
+      <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/vibe-coding-core-web-vitals.jpg" medium="image"/>
+    </item>
+    <item>
       <title>Building a private AI accessibility checker for Chrome</title>
       <link>https://carlosandmunoz.com/social/pick/building-a-private-ai-accessibility-checker-for-chrome.html</link>
       <guid isPermaLink="false">pick/building-a-private-ai-accessibility-checker-for-chrome</guid>
@@ -340,6 +354,20 @@ Via DEV, by Hemanth reddy, 2026-12-14.
 
 https://medium.com/@hemanthreddyb/building-a-private-ai-accessibility-checker-for-chrome-550513af8812</description>
       <media:content url="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fxf97jdrsab7afsg56596.png" medium="image"/>
+    </item>
+    <item>
+      <title>CVE-2026-135352: MsQuic use-after-free in NEWCONNECTIONID processing allows remote code execution</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-135352-msquic-use-after-free-in-newconnectionid-pro.html</link>
+      <guid isPermaLink="false">pick/cve-2026-135352-msquic-use-after-free-in-newconnectionid-pro</guid>
+      <pubDate>Tue, 15 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>Use after free in Microsoft QUIC allows an unauthorized attacker to execute code over a network. https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-135352
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-11. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-4jrm-58g5-fxfv</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
     </item>
     <item>
       <title>CVE-2026-150442: tedious: Infinite Loop in OutgoingMessageStream via ENVCHANGE PACKET_SIZE</title>
@@ -418,6 +446,20 @@ Via Search Engine Journal, by Andre Alpar, 2026-12-14.
 
 https://www.searchenginejournal.com/the-tracking-gaps-and-pitfalls-of-geo-ga4-missed-18-of-24-clicks-from-ai-assistants/599199/</description>
       <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2026/11/tracking-gaps.webp" medium="image"/>
+    </item>
+    <item>
+      <title>You Should Build Your Own Knowledge Graph – 6 SEO Benefits Without A Vendor</title>
+      <link>https://carlosandmunoz.com/social/pick/you-should-build-your-own-knowledge-graph-6-seo-benefits-wit.html</link>
+      <guid isPermaLink="false">pick/you-should-build-your-own-knowledge-graph-6-seo-benefits-wit</guid>
+      <pubDate>Tue, 15 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>SEO</category>
+      <description>Keep entity hubs current, cut duplicate pages, and update facts across your site with a private knowledge graph you maintain yourself. The post You Should Build Your Own Knowledge Graph – 6 SEO Benefits Without A Vendor appeared first on Search Engine Journal .
+
+Via Search Engine Journal, by Olesia Korobka, 2026-12-14.
+
+https://www.searchenginejournal.com/benefits-of-private-knowledge-graphs-for-seo/597203/</description>
+      <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2026/11/network-diagram-featured-597203-1600x840-1.webp" medium="image"/>
     </item>
     <item>
       <title>New product page, one pre-launch pass.</title>
@@ -888,49 +930,6 @@ Via DEV, by Jesús Quintana, 2026-12-13.
 
 https://achander.com/en/blog/benchmark-motores-a11y</description>
       <media:content url="https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Ffwbzkh9179lyt7ccyfut.jpg" medium="image"/>
-    </item>
-    <item>
-      <title>Chewy’s AI Referrals Convert Better Than SEO So Far, CEO Says via @sejournal, @MattGSouthern</title>
-      <link>https://carlosandmunoz.com/social/pick/chewy-s-ai-referrals-convert-better-than-seo-so-far-ceo-says.html</link>
-      <guid isPermaLink="false">pick/chewy-s-ai-referrals-convert-better-than-seo-so-far-ceo-says</guid>
-      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>SEO</category>
-      <description>An online retailer's CEO says organic search traffic still grew last quarter as AI-referred traffic rose quickly from a small base. The post Chewy’s AI Referrals Convert Better Than SEO So Far, CEO Says appeared first on Search Engine Journal .
-
-Via Search Engine Journal, by Matt G. Southern, 2026-12-11.
-
-https://www.searchenginejournal.com/chewy-seo-traffic-growth-ai-referrals/601127/</description>
-      <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/chewy-storefront.jpg" medium="image"/>
-    </item>
-    <item>
-      <title>CVE-2026-139922: msquic: Remote pre-auth QUIC path-compaction UAF leading to SYSTEM DoS</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-139922-msquic-remote-pre-auth-quic-path-compaction-.html</link>
-      <guid isPermaLink="false">pick/cve-2026-139922-msquic-remote-pre-auth-quic-path-compaction-</guid>
-      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>Use after free in Microsoft QUIC allows an unauthorized attacker to execute code over a network. https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139922
-
-Via GitHub Advisories, by GitHub Advisory, 2026-12-12. Credit: GitHub Advisory Database (CC BY 4.0).
-
-https://github.com/advisories/GHSA-cq3q-3qc2-2cpx</description>
-      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
-    </item>
-    <item>
-      <title>CVE-2026-140097: Vite — Vite Improper Encoding or Escaping of Output Vulnerability</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-140097-vite-vite-improper-encoding-or-escaping-of-o.html</link>
-      <guid isPermaLink="false">pick/cve-2026-140097-vite-vite-improper-encoding-or-escaping-of-o</guid>
-      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>Vite contains an improper encoding or escaping of output vulnerability that allows an unauthenticated remote attacker to inject code through crafted module identifiers. Successful exploitation can result in arbitrary code execution.
-
-Via CISA KEV, by Vite, 2026-12-11.
-
-https://www.cve.org/CVERecord?id=CVE-2026-140097</description>
-      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>
