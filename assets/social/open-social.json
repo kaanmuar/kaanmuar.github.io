@@ -2901,10 +2901,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-15T01:46:07.022Z",
+    "at": "2026-12-15T05:34:11.713Z",
     "result": "failed",
     "error": "no feed image media/social-posts/auto-2026-11-20/story/58-u-azzawizahnaesthetik-at.jpg",
-    "checked": "2026-12-15T01:46:07.151Z"
+    "checked": "2026-12-15T05:34:11.774Z"
    },
    {
     "channel": "threads",
@@ -2929,10 +2929,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-15T01:46:06.897Z",
+    "at": "2026-12-15T05:34:11.641Z",
     "result": "failed",
     "error": "no feed image media/social-posts/auto-2026-11-20/story/63-u-bagnaracentroodontologico-com.jpg",
-    "checked": "2026-12-15T01:46:07.022Z"
+    "checked": "2026-12-15T05:34:11.712Z"
    },
    {
     "channel": "threads",
@@ -2957,10 +2957,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-15T01:46:08.434Z",
+    "at": "2026-12-15T05:34:12.674Z",
     "result": "failed",
     "error": "no feed image media/social-posts/auto-2026-11-20/story/64-u-bahamasair-com.jpg",
-    "checked": "2026-12-15T01:46:08.434Z"
+    "checked": "2026-12-15T05:34:12.747Z"
    },
    {
     "channel": "threads",
@@ -2985,10 +2985,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-15T01:46:08.434Z",
+    "at": "2026-12-15T05:34:12.747Z",
     "result": "failed",
     "error": "no feed image media/social-posts/auto-2026-11-20/story/69-u-uvirtual-unisabana-edu-co.jpg",
-    "checked": "2026-12-15T01:46:08.540Z"
+    "checked": "2026-12-15T05:34:12.807Z"
    },
    {
     "channel": "threads",
@@ -4823,10 +4823,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-15T01:46:08.434Z",
+    "at": "2026-12-15T05:34:12.588Z",
     "result": "failed",
     "error": "no feed image media/social-posts/auto-2026-12-09/story/10-u-infasepro-it.jpg",
-    "checked": "2026-12-15T01:46:08.434Z"
+    "checked": "2026-12-15T05:34:12.674Z"
    },
    {
     "channel": "instagram",
@@ -4860,10 +4860,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-15T01:46:08.876Z",
+    "at": "2026-12-15T05:34:13.014Z",
     "result": "failed",
     "error": "no feed image media/social-posts/auto-2026-12-09/story/11-u-infoedu-uz.jpg",
-    "checked": "2026-12-15T01:46:09.003Z"
+    "checked": "2026-12-15T05:34:13.095Z"
    },
    {
     "channel": "threads",
@@ -5099,12 +5099,39 @@
   ],
   "auto-2026-12-10/07-u-journaldugeek-com": [
    {
+    "channel": "bluesky",
+    "profile": "qalaburlreview.bsky.social",
+    "id": "at://did:plc:m6w6neqnvwnyvuzevryyuaft/app.bsky.feed.post/3n4opkdk46k2x",
+    "at": "2026-12-15T05:24:34.177Z",
+    "result": "sent",
+    "url": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3n4opkdk46k2x",
+    "checked": "2026-12-15T05:24:50.870Z"
+   },
+   {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-15T01:46:08.323Z",
+    "at": "2026-12-15T05:34:12.506Z",
     "result": "failed",
     "error": "no feed image media/social-posts/auto-2026-12-10/story/07-u-journaldugeek-com.jpg",
-    "checked": "2026-12-15T01:46:08.434Z"
+    "checked": "2026-12-15T05:34:12.506Z"
+   },
+   {
+    "channel": "instagram",
+    "profile": "instagram.com/qaurlreview",
+    "id": "18419852566089001",
+    "at": "2026-12-15T05:30:00.708Z",
+    "result": "sent",
+    "url": "https://www.instagram.com/reel/Dg9R-b9hrUG/",
+    "checked": "2026-12-15T05:30:43.837Z"
+   },
+   {
+    "channel": "threads",
+    "profile": "threads.net/@qaurlreview",
+    "id": "17871749574694534",
+    "at": "2026-12-15T05:26:02.264Z",
+    "result": "sent",
+    "url": "https://www.threads.com/@qaurlreview/post/Dg9RmKJkmLH",
+    "checked": "2026-12-15T05:27:07.027Z"
    }
   ],
   "auto-2026-12-10/08-u-joyn-de": [
@@ -5157,10 +5184,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-15T01:46:08.635Z",
+    "at": "2026-12-15T05:34:12.807Z",
     "result": "failed",
     "error": "no feed image media/social-posts/auto-2026-12-10/story/09-u-jpost-com.jpg",
-    "checked": "2026-12-15T01:46:08.761Z"
+    "checked": "2026-12-15T05:34:12.952Z"
    },
    {
     "channel": "instagram",
@@ -5285,12 +5312,21 @@
   ],
   "auto-2026-12-11/04-u-kingedwardvii-co-uk": [
    {
+    "channel": "bluesky",
+    "profile": "qalaburlreview.bsky.social",
+    "id": "at://did:plc:m6w6neqnvwnyvuzevryyuaft/app.bsky.feed.post/3n4opkx3c242f",
+    "at": "2026-12-15T05:24:50.870Z",
+    "result": "sent",
+    "url": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3n4opkx3c242f",
+    "checked": "2026-12-15T05:25:11.654Z"
+   },
+   {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-15T01:46:07.602Z",
+    "at": "2026-12-15T05:34:12.056Z",
     "result": "failed",
     "error": "no feed image media/social-posts/auto-2026-12-11/story/04-u-kingedwardvii-co-uk.jpg",
-    "checked": "2026-12-15T01:46:07.726Z"
+    "checked": "2026-12-15T05:34:12.056Z"
    },
    {
     "channel": "instagram",
@@ -5300,6 +5336,15 @@
     "result": "sent",
     "url": "https://www.instagram.com/reel/Dg8uaGmpTJh/",
     "checked": "2026-12-15T00:19:53.308Z"
+   },
+   {
+    "channel": "threads",
+    "profile": "threads.net/@qaurlreview",
+    "id": "17966680842000209",
+    "at": "2026-12-15T05:27:07.027Z",
+    "result": "sent",
+    "url": "https://www.threads.com/@qaurlreview/post/Dg9Rti3CmW_",
+    "checked": "2026-12-15T05:27:57.313Z"
    }
   ],
   "auto-2026-12-11/05-u-kings-edu-au": [
@@ -5315,10 +5360,19 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-15T01:46:08.540Z",
+    "at": "2026-12-15T05:34:12.807Z",
     "result": "failed",
     "error": "no feed image media/social-posts/auto-2026-12-11/story/05-u-kings-edu-au.jpg",
-    "checked": "2026-12-15T01:46:08.635Z"
+    "checked": "2026-12-15T05:34:12.807Z"
+   },
+   {
+    "channel": "instagram",
+    "profile": "instagram.com/qaurlreview",
+    "id": "17883314850562865",
+    "at": "2026-12-15T05:33:24.060Z",
+    "result": "sent",
+    "url": "https://www.instagram.com/reel/Dg9SXc1BdQX/",
+    "checked": "2026-12-15T05:34:10.856Z"
    },
    {
     "channel": "threads",
@@ -5417,10 +5471,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-15T01:46:06.664Z",
+    "at": "2026-12-15T05:34:11.476Z",
     "result": "failed",
     "error": "no feed image media/social-posts/auto-2026-12-11/story/12-u-kiwiblog-co-nz.jpg",
-    "checked": "2026-12-15T01:46:06.776Z"
+    "checked": "2026-12-15T05:34:11.564Z"
    },
    {
     "channel": "threads",
@@ -5445,10 +5499,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-15T01:46:06.545Z",
+    "at": "2026-12-15T05:34:11.383Z",
     "result": "failed",
     "error": "no feed image media/social-posts/auto-2026-12-12/story/01-u-langhamhotels-com.jpg",
-    "checked": "2026-12-15T01:46:06.664Z"
+    "checked": "2026-12-15T05:34:11.476Z"
    },
    {
     "channel": "threads",
@@ -5481,12 +5535,39 @@
   ],
   "auto-2026-12-12/03-u-lapeluqueria246-ecometri-shop": [
    {
+    "channel": "bluesky",
+    "profile": "qalaburlreview.bsky.social",
+    "id": "at://did:plc:m6w6neqnvwnyvuzevryyuaft/app.bsky.feed.post/3n4oplyixnb2v",
+    "at": "2026-12-15T05:25:11.654Z",
+    "result": "sent",
+    "url": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3n4oplyixnb2v",
+    "checked": "2026-12-15T05:25:46.599Z"
+   },
+   {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-15T01:46:08.069Z",
+    "at": "2026-12-15T05:34:12.506Z",
     "result": "failed",
     "error": "no feed image media/social-posts/auto-2026-12-12/story/03-u-lapeluqueria246-ecometri-shop.jpg",
-    "checked": "2026-12-15T01:46:08.199Z"
+    "checked": "2026-12-15T05:34:12.506Z"
+   },
+   {
+    "channel": "instagram",
+    "profile": "instagram.com/qaurlreview",
+    "id": "18124767817757032",
+    "at": "2026-12-15T05:30:43.837Z",
+    "result": "sent",
+    "url": "https://www.instagram.com/reel/Dg9SLZOgLwd/",
+    "checked": "2026-12-15T05:32:38.572Z"
+   },
+   {
+    "channel": "threads",
+    "profile": "threads.net/@qaurlreview",
+    "id": "18042417692653937",
+    "at": "2026-12-15T05:27:57.314Z",
+    "result": "sent",
+    "url": "https://www.threads.com/@qaurlreview/post/Dg9R2KJlafk",
+    "checked": "2026-12-15T05:29:08.892Z"
    }
   ],
   "auto-2026-12-12/04-u-lapopularpizzaypan-cl": [
@@ -5502,10 +5583,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-15T01:46:07.726Z",
+    "at": "2026-12-15T05:34:12.056Z",
     "result": "failed",
     "error": "no feed image media/social-posts/auto-2026-12-12/story/04-u-lapopularpizzaypan-cl.jpg",
-    "checked": "2026-12-15T01:46:07.726Z"
+    "checked": "2026-12-15T05:34:12.147Z"
    },
    {
     "channel": "instagram",
@@ -5558,10 +5639,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-15T01:46:06.776Z",
+    "at": "2026-12-15T05:34:11.564Z",
     "result": "failed",
     "error": "no feed image media/social-posts/auto-2026-12-12/story/12-u-lascanasrestaurant-com.jpg",
-    "checked": "2026-12-15T01:46:06.897Z"
+    "checked": "2026-12-15T05:34:11.641Z"
    }
   ],
   "auto-2026-12-13/01-u-london-dental-specialists-co-uk": [
@@ -5577,10 +5658,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-15T01:46:08.434Z",
+    "at": "2026-12-15T05:34:12.506Z",
     "result": "failed",
     "error": "no feed image media/social-posts/auto-2026-12-13/story/01-u-london-dental-specialists-co-uk.jpg",
-    "checked": "2026-12-15T01:46:08.434Z"
+    "checked": "2026-12-15T05:34:12.588Z"
    },
    {
     "channel": "threads",
@@ -5613,12 +5694,39 @@
   ],
   "auto-2026-12-13/03-u-londoncitydentists-com": [
    {
+    "channel": "bluesky",
+    "profile": "qalaburlreview.bsky.social",
+    "id": "at://did:plc:m6w6neqnvwnyvuzevryyuaft/app.bsky.feed.post/3n4opmg5wze2x",
+    "at": "2026-12-15T05:25:46.599Z",
+    "result": "sent",
+    "url": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3n4opmg5wze2x",
+    "checked": "2026-12-15T05:26:00.898Z"
+   },
+   {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-15T01:46:08.199Z",
+    "at": "2026-12-15T05:34:12.506Z",
     "result": "failed",
     "error": "no feed image media/social-posts/auto-2026-12-13/story/03-u-londoncitydentists-com.jpg",
-    "checked": "2026-12-15T01:46:08.323Z"
+    "checked": "2026-12-15T05:34:12.506Z"
+   },
+   {
+    "channel": "instagram",
+    "profile": "instagram.com/qaurlreview",
+    "id": "18400012036163204",
+    "at": "2026-12-15T05:32:38.572Z",
+    "result": "sent",
+    "url": "https://www.instagram.com/reel/Dg9SR76Bgmc/",
+    "checked": "2026-12-15T05:33:24.059Z"
+   },
+   {
+    "channel": "threads",
+    "profile": "threads.net/@qaurlreview",
+    "id": "17903403225610918",
+    "at": "2026-12-15T05:29:08.892Z",
+    "result": "sent",
+    "url": "https://www.threads.com/@qaurlreview/post/Dg9R8gLjgni",
+    "checked": "2026-12-15T05:29:59.734Z"
    }
   ],
   "auto-2026-12-13/04-u-londoncityplumbers-co-uk": [
@@ -5634,10 +5742,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-15T01:46:07.726Z",
+    "at": "2026-12-15T05:34:12.147Z",
     "result": "failed",
     "error": "no feed image media/social-posts/auto-2026-12-13/story/04-u-londoncityplumbers-co-uk.jpg",
-    "checked": "2026-12-15T01:46:07.726Z"
+    "checked": "2026-12-15T05:34:12.239Z"
    },
    {
     "channel": "instagram",
@@ -5662,10 +5770,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-15T01:46:07.151Z",
+    "at": "2026-12-15T05:34:11.774Z",
     "result": "failed",
     "error": "no feed image media/social-posts/auto-2026-12-13/story/05-u-londonelectrics-ltd.jpg",
-    "checked": "2026-12-15T01:46:07.257Z"
+    "checked": "2026-12-15T05:34:11.836Z"
    }
   ],
   "auto-2026-12-13/11-u-lta-org-uk": [
@@ -5681,10 +5789,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-15T01:46:07.257Z",
+    "at": "2026-12-15T05:34:11.836Z",
     "result": "failed",
     "error": "no feed image media/social-posts/auto-2026-12-13/story/11-u-lta-org-uk.jpg",
-    "checked": "2026-12-15T01:46:07.377Z"
+    "checked": "2026-12-15T05:34:11.918Z"
    }
   ],
   "blow-push-free-first-2026-12/01-free-01-once": [
@@ -7493,10 +7601,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-15T01:46:07.726Z",
+    "at": "2026-12-15T05:34:12.239Z",
     "result": "failed",
     "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/problem-seeds-2026-12b/story-04-seed-14-mcp-auth.jpg yet",
-    "checked": "2026-12-15T01:46:08.069Z"
+    "checked": "2026-12-15T05:34:12.506Z"
    },
    {
     "channel": "instagram",
@@ -8138,10 +8246,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-15T01:46:06.377Z",
+    "at": "2026-12-15T05:34:11.304Z",
     "result": "failed",
     "error": "no feed image media/social-posts/runs-100/story/36-wikimedia.jpg",
-    "checked": "2026-12-15T01:46:06.545Z"
+    "checked": "2026-12-15T05:34:11.383Z"
    },
    {
     "channel": "instagram",
@@ -8157,20 +8265,20 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-15T01:46:07.377Z",
+    "at": "2026-12-15T05:34:11.918Z",
     "result": "failed",
     "error": "no feed image media/social-posts/runs-100/story/37-fao.jpg",
-    "checked": "2026-12-15T01:46:07.488Z"
+    "checked": "2026-12-15T05:34:11.988Z"
    }
   ],
   "runs-100/38-wfp": [
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-15T01:46:07.488Z",
+    "at": "2026-12-15T05:34:11.988Z",
     "result": "failed",
     "error": "no feed image media/social-posts/runs-100/story/38-wfp.jpg",
-    "checked": "2026-12-15T01:46:07.602Z"
+    "checked": "2026-12-15T05:34:12.056Z"
    },
    {
     "channel": "instagram",
@@ -8195,10 +8303,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-15T01:46:08.761Z",
+    "at": "2026-12-15T05:34:12.952Z",
     "result": "failed",
     "error": "no feed image media/social-posts/runs-100/story/39-esa.jpg",
-    "checked": "2026-12-15T01:46:08.876Z"
+    "checked": "2026-12-15T05:34:13.014Z"
    },
    {
     "channel": "threads",
