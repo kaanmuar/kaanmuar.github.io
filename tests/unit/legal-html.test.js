@@ -80,7 +80,17 @@ test('every clause carries its id, language, jurisdiction, status, lastChecked d
 
 test("every root page's hreflang alternates are separate files, and the cluster includes the page's canonical", () => {
 	const root = path.join(__dirname, '..', '..');
-	const site = 'https://carlosandmunoz.com/';
+	const sites = {
+		'https://carlosandmunoz.com/': (rest) => rest || 'index.html',
+		// Apex Markeleo face lives as markeleo.html in-repo; CF Pages serves it at /
+		'https://markeleo.com/': (rest) => (rest === '' ? 'markeleo.html' : rest),
+	};
+	const hrefToFile = (href) => {
+		for (const [site, map] of Object.entries(sites)) {
+			if (href.startsWith(site)) return map(href.slice(site.length));
+		}
+		return null;
+	};
 	const off = [];
 	fs.readdirSync(root)
 		.filter((name) => name.endsWith('.html'))
@@ -93,7 +103,7 @@ test("every root page's hreflang alternates are separate files, and the cluster 
 			const canonical = (page.match(/<link rel="canonical" href="([^"]+)"/) || [])[1];
 			if (!hrefs.includes(canonical)) off.push(name + ' canonical ' + canonical + ' is not in its hreflang cluster');
 			hrefs.forEach((href) => {
-				const file = href.startsWith(site) ? href.slice(site.length) || 'index.html' : null;
+				const file = hrefToFile(href);
 				if (!file || /[?#]/.test(file) || !fs.existsSync(path.join(root, file))) off.push(name + ' lists ' + href);
 			});
 		});

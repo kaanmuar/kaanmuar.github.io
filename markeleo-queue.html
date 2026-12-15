@@ -3,6 +3,7 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://static.cloudflareinsights.com 'sha256-4ft8+8rsbADlqATeerFhrQt2lpvDK7ycnPqda6AaSBM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://cloudflareinsights.com; frame-src 'self'; form-action 'self';">
 	<meta name="color-scheme" content="dark">
 	<title>Campaign desk — Markeleo</title>
 	<meta name="description" content="Markeleo campaign desk demo — approve social, outreach, local, and clips before anything ships.">
@@ -64,8 +65,8 @@
 
 	<main id="campaign-queue" class="mk-wrap mk-queue-main mk-queue-main--gated" hidden>
 		<div class="mk-queue-toolbar" role="group" aria-label="Bulk actions">
-			<button type="button" class="mk-btn mk-queue-btn" onclick="this.textContent='Queued (demo)'">Approve all</button>
-			<button type="button" class="mk-btn mk-btn-ghost mk-queue-btn" onclick="alert('Demo stub — wire magic links after domain (#5209)')">Review one by one</button>
+			<button type="button" class="mk-btn mk-queue-btn" id="mk-approve-all">Approve all</button>
+			<button type="button" class="mk-btn mk-btn-ghost mk-queue-btn" id="mk-review-one">Review one by one</button>
 		</div>
 
 		<ul class="mk-queue-list">
@@ -202,6 +203,19 @@
 				openBtn.textContent = 'Desk open (demo)';
 				openBtn.disabled = true;
 				main.scrollIntoView({ behavior: 'smooth', block: 'start' });
+			});
+		}
+
+		var approveAll = document.getElementById('mk-approve-all');
+		if (approveAll) {
+			approveAll.addEventListener('click', function () {
+				approveAll.textContent = 'Queued (demo)';
+			});
+		}
+		var reviewOne = document.getElementById('mk-review-one');
+		if (reviewOne) {
+			reviewOne.addEventListener('click', function () {
+				window.alert('Demo stub — wire magic links after domain (#5209)');
 			});
 		}
 
