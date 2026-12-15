@@ -112,7 +112,7 @@ const EXTERNAL = {
 	uptime: {
 		ok: true,
 		pages: [
-			{ product: 'cv', name: 'CV', url: 'https://carlosandmunoz.com/', status: 200, ms: 320, bytes: 1000, ok: true },
+			{ product: 'cv', name: 'CV', url: 'https://carlosandmunoz.com/cv.html', status: 200, ms: 320, bytes: 1000, ok: true },
 		],
 		tlsDaysLeft: 60,
 	},
@@ -289,7 +289,7 @@ const EXTERNAL = {
 	},
 	speed: {
 		ok: true,
-		pages: [{ product: 'cv', name: 'CV', url: 'https://carlosandmunoz.com/', ok: true, score: 93, lab: {}, field: {} }],
+		pages: [{ product: 'cv', name: 'CV', url: 'https://carlosandmunoz.com/cv.html', ok: true, score: 93, lab: {}, field: {} }],
 		crux: null,
 	},
 	money: {
@@ -331,7 +331,7 @@ const EXTERNAL = {
 		brave: {
 			ok: true,
 			queries: [
-				{ query: 'carlosandmunoz', position: 3, url: 'https://carlosandmunoz.com/', leader: 'carlosandmunoz.com' },
+				{ query: 'carlosandmunoz', position: 3, url: 'https://carlosandmunoz.com/cv.html', leader: 'carlosandmunoz.com' },
 				{ query: 'free website qa review', position: null, url: '', leader: 'rival.example' },
 			],
 		},
@@ -2465,7 +2465,7 @@ test.describe('admin statistics (Jarvis)', () => {
 						lang: 'en',
 						score: 9,
 						summary: 'This week across the sweep.',
-						url: 'https://carlosandmunoz.com/',
+						url: 'https://carlosandmunoz.com/cv.html',
 						image: 'https://cards.test/roundup.jpg',
 					},
 					{

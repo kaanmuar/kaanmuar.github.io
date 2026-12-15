@@ -88,7 +88,7 @@ const SHARE_URLS = {
 	telegram: 'https://t.me/+573209191010',
 	reddit: 'https://www.reddit.com/',
 	pinterest: 'https://www.pinterest.com/',
-	copy: 'https://carlosandmunoz.com/',
+	copy: 'https://carlosandmunoz.com/cv.html',
 	github: 'https://github.com/',
 	instagram: 'https://instagram.com/',
 	youtube: 'https://youtube.com/',

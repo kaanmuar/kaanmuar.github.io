@@ -2,7 +2,7 @@
   "name": "Carlos A. Muñoz — Interactive CV",
   "short_name": "Carlos Muñoz CV",
   "description": "Interactive CV of Carlos A. Muñoz, with six languages, competency filters, print and downloads, a free QA lab, a free SDLC studio, and QA-lab URL Review, which scores any public site.",
-  "start_url": "/",
+  "start_url": "/cv.html",
   "scope": "/",
   "display": "browser",
   "background_color": "#eef2f4",

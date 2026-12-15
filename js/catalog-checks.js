@@ -38,7 +38,7 @@
 		'mailto:kaanmuar@gmail.com',
 		'tel:+573209191010',
 		'https://www.linkedin.com/in/carlos-andres-m-2a60b8b/',
-		'https://carlosandmunoz.com/',
+		'https://carlosandmunoz.com/cv.html',
 		'https://carlosandmunoz.com/qa-lab.html',
 		'https://carlosandmunoz.com/simulador.html',
 	];
@@ -1067,7 +1067,7 @@
 			var xml = await textOf('sitemap.xml');
 			var doc = new DOMParser().parseFromString(xml, 'text/xml');
 			var pages = [
-				'https://carlosandmunoz.com/',
+				'https://carlosandmunoz.com/cv.html',
 				'https://carlosandmunoz.com/simulador.html',
 				'https://carlosandmunoz.com/qa-lab.html',
 			];

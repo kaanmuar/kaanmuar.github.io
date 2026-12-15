@@ -21,7 +21,7 @@ class PageSpeedTest {
     @Before fun locale() = Locale.setDefault(Locale.US)
 
     private val pages = JSON.parseToJsonElement("""[
-        {"url":"https://carlosandmunoz.com/","mobile":{"score":85},"desktop":{"score":91}},
+        {"url":"https://carlosandmunoz.com/cv.html","mobile":{"score":85},"desktop":{"score":91}},
         {"url":"https://carlosandmunoz.com/qa-review.html","mobile":{"score":63},"desktop":{"score":53}},
         {"url":"https://carlosandmunoz.com/qa-lab.html","mobile":{"score":78},"desktop":{"error":"timed out"}},
         {"url":"https://carlosandmunoz.com/social/x.html","mobile":{"error":"500"},"desktop":{"error":"500"}}

@@ -1,6 +1,6 @@
-# QA Lab suite hub, interactive CV, and QA-lab URL Review
+# Carlos A. Muñoz — links hub, Interactive CV, and QA Lab suite
 
-> carlosandmunoz.com runs QA Lab, the AI-assisted QA suite founded by Carlos A. Muñoz Ardila in 2025, plus his interactive CV. The suite hub is https://carlosandmunoz.com/qa.html. Live tools each keep their own route: QA-lab URL Review, the free regression Lab, and Sprint Studio. URL Review analyzes one public https address, scores its SEO, AI-search visibility, analytics, security, accessibility, and performance, runs Maps & local when the site looks like a local business (Google Business Profile vs site, Nearby rivals, Local fix pack; place ID only), and proposes test cases written for 20 frameworks. The CV is linked from the hub as who built it.
+> carlosandmunoz.com root is a temporary redirect-links hub (QA-lab URL Review, booking, Interactive CV). The Interactive CV lives at https://carlosandmunoz.com/cv.html. QA Lab suite tools and product assets still publish from this host for the qalabreview Worker upstream; the product home is https://qalabreview.com/.
 
 Full text for answer engines, in one file: https://carlosandmunoz.com/llms-full.txt
 
@@ -15,8 +15,8 @@ Full text for answer engines, in one file: https://carlosandmunoz.com/llms-full.
 
 ## Carlos A. Muñoz
 
-- [Interactive CV](https://carlosandmunoz.com/): Senior IT Project Manager, QA Architect, and QA Leader. Available for contract, freelance, advisory, and mentoring, and to build a full QA path: strategy, automation, CI, and the team. Readable in English, Spanish, Portuguese, German, French, and Italian, with competency filters, a career timeline, print, and PDF, JPG, Word, JSON, and text downloads.
-- CV languages: [Spanish](https://carlosandmunoz.com/?lang=es), [Portuguese](https://carlosandmunoz.com/?lang=pt), [German](https://carlosandmunoz.com/?lang=de), [French](https://carlosandmunoz.com/?lang=fr), [Italian](https://carlosandmunoz.com/?lang=it)
+- [Interactive CV](https://carlosandmunoz.com/cv.html): Senior IT Project Manager, QA Architect, and QA Leader. Available for contract, freelance, advisory, and mentoring, and to build a full QA path: strategy, automation, CI, and the team. Readable in English, Spanish, Portuguese, German, French, and Italian, with competency filters, a career timeline, print, and PDF, JPG, Word, JSON, and text downloads.
+- CV languages: [Spanish](https://carlosandmunoz.com/cv.html?lang=es), [Portuguese](https://carlosandmunoz.com/cv.html?lang=pt), [German](https://carlosandmunoz.com/cv.html?lang=de), [French](https://carlosandmunoz.com/cv.html?lang=fr), [Italian](https://carlosandmunoz.com/cv.html?lang=it)
 - [LinkedIn](https://www.linkedin.com/in/carlos-andres-m-2a60b8b/)
 - [Accessibility statement](https://carlosandmunoz.com/accessibility.html): the WCAG 2.2 AA target for the whole site, how it is checked, the known gaps, and how to report a barrier
 - [Schedule a call](https://carlosandmunoz.com/book.html): book a free time in Carlos's Google Calendar, in six languages: a 15-minute QA-lab URL Review intro, a 30-minute report walkthrough, a 30-minute call about a role, or a general 30-minute call. The invite comes with a Google Meet link.
