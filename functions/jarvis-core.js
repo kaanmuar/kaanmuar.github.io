@@ -1956,9 +1956,10 @@
 						'gh:budget'
 					);
 			}
+			// Setup grants stay info (#5275): Needs / proposals, not warn badges.
 			(gw.needs || []).slice(0, 6).forEach((n) =>
 				add(
-					'warn',
+					'info',
 					'github',
 					String(n).slice(0, 220),
 					'gh:needs:' +
@@ -1971,7 +1972,7 @@
 			);
 			if (!gw.local || gw.local.ageMin > 30)
 				add(
-					'warn',
+					'info',
 					'github',
 					gw.local
 						? `The Mac uploader has not reported for ${gw.local.ageMin} minutes; worktrees and usage are stale.`
@@ -2198,28 +2199,40 @@
 			);
 		const social = ext.social;
 		if (social && social.ok) {
-			if (social.failed > 0)
-				add(
-					'warn',
-					'business',
-					(() => {
-						const failed = (social.results || []).filter((r) => /:failed$/.test(r.label || ''));
-						const top = failed
-							.slice()
-							.sort((a, b) => b.value - a.value)
-							.slice(0, 3)
-							.map((r) => r.value + ' ' + String(r.label || '').replace(/:failed$/, ''))
-							.join(', ');
-						return (
-							plural(social.failed, 'social post', 'social posts') +
+			if (social.failed > 0) {
+				const failed = (social.results || []).filter((r) => /:failed$/.test(r.label || ''));
+				// IG story + TikTok are known soft fails (#5293 P1): name them, but warn only on other channels.
+				const hard = failed.filter((r) => !/^(instagram-story|tiktok):failed$/i.test(String(r.label || '')));
+				const softOnly = failed.length > 0 && hard.length === 0;
+				const top = failed
+					.slice()
+					.sort((a, b) => b.value - a.value)
+					.slice(0, 3)
+					.map((r) => r.value + ' ' + String(r.label || '').replace(/:failed$/, ''))
+					.join(', ');
+				const hardN = softOnly ? 0 : hard.length ? hard.reduce((n, r) => n + (Number(r.value) || 0), 0) : social.failed;
+				if (softOnly)
+					add(
+						'info',
+						'business',
+						plural(social.failed, 'social post', 'social posts') +
+							' failed to publish in range (IG story / TikTok soft-fail' +
+							(top ? ': ' + top : '') +
+							').',
+						'social:soft-fail'
+					);
+				else
+					add(
+						'warn',
+						'business',
+						plural(hardN, 'social post', 'social posts') +
 							' failed to publish in range' +
 							(top ? ' (' + top + ')' : '') +
-							'.'
-						);
-					})(),
-					'social:failed'
-				);
-			else if (!social.sent) add('info', 'business', 'No social posts went out in range.', 'social:none');
+							'.',
+						'social:failed'
+					);
+			} else if (!social.sent) add('info', 'business', 'No social posts went out in range.', 'social:none');
+			// One warn for missing assets; do not also promote social.needs strings (#5275).
 			if (social.assets && social.assets.missing && social.assets.missing.length) {
 				add(
 					'warn',
@@ -2228,9 +2241,6 @@
 					'social:assets-missing'
 				);
 			}
-			(social.needs || [])
-				.filter((n) => /carousel|LinkedIn PDF|document/i.test(n))
-				.forEach((n, i) => add('warn', 'business', n, 'social:assets-need:' + i));
 		}
 		const safety = ext.safety;
 		if (safety && safety.ok)
@@ -3006,7 +3016,7 @@
 				(rule.levels
 					? !rule.levels.includes(item.level)
 					: !['alert', 'warn'].includes(item.level) &&
-						!['search:brave', 'connections:needs', 'social:none', 'outreach:pace'].includes(rule.prefix))
+						!['search:brave', 'connections:needs', 'social:none', 'outreach:pace', 'gh:needs:'].includes(rule.prefix))
 			)
 				return;
 			const key = rule.group ? rule.prefix.replace(/:$/, '') : item.key;
