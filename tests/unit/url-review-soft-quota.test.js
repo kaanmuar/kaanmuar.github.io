@@ -42,6 +42,18 @@ describe('soft preview quotas (#3478)', () => {
 		assert.match(soft.quotaMessage({ signedIn: true }), /20 signed-in/);
 	});
 
+	test('plus aliases and Gmail dots share one signed-in bucket (#5301)', async () => {
+		const store = soft.memoryStore();
+		const ip = '203.0.113.12';
+		assert.equal(soft.identityOf({ email: 'carlos+1@platzi.com' }).id, 'carlos@platzi.com');
+		assert.equal(soft.identityOf({ email: 'k.aanmuar+x@gmail.com' }).id, 'kaanmuar@gmail.com');
+		for (let i = 0; i < 20; i += 1) {
+			assert.equal((await store.take({ ip, email: 'carlos+' + i + '@platzi.com' })).ok, true);
+		}
+		assert.equal((await store.take({ ip, email: 'carlos+99@platzi.com' })).ok, false);
+		assert.equal((await store.take({ ip, email: 'carlos@platzi.com' })).ok, false);
+	});
+
 	test('quota keys never embed the raw IP', () => {
 		const key = soft.softKey('ip', '203.0.113.11');
 		assert.equal(key.length, 40);

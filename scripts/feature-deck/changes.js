@@ -18,6 +18,16 @@
 // #4142 (in flight): lenient HTTP parser retry for bad CSP header line feeds — no visitor-facing deck line until live.
 const CHANGES = [
 	{
+		date: '2026-12-14',
+		items: [
+			{
+				face: 'preview',
+				t: 'Free first review stays at 20×2',
+				d: 'Without payment the first full review can use up to 20 pages and 2 links deep; wider or deeper choices stay off until you pay. A second full review on the same browser also needs payment, a plan, or a free account.',
+			},
+		],
+	},
+	{
 		date: '2026-12-12',
 		items: [
 			{

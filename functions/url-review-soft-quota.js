@@ -1,8 +1,10 @@
 /**
  * Soft-gate free preview quotas (#3478): 5 / IP / day anonymous, 20 / email / day signed-in.
  * Firestore docs are keyed by a hash of the identity; the raw IP is never stored.
+ * Signed-in buckets use the canonical mailbox (#5301) so +aliases and Gmail dots share one cap.
  */
 const crypto = require('crypto');
+const { canonicalEmail } = require('./url-review-email-canonical');
 
 const SOFT_ANON_CAP = 5;
 const SOFT_SIGNED_CAP = 20;
@@ -26,9 +28,7 @@ function capFor(email) {
 }
 
 function identityOf({ ip, email }) {
-	const address = String(email || '')
-		.trim()
-		.toLowerCase();
+	const address = canonicalEmail(email);
 	if (address) return { kind: 'email', id: address, cap: SOFT_SIGNED_CAP };
 	return { kind: 'ip', id: String(ip || 'unknown').slice(0, 80), cap: SOFT_ANON_CAP };
 }

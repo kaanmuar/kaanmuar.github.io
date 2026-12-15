@@ -1441,6 +1441,19 @@ function standingFor(rows, identity) {
 	return { billing: completed ? 'run' : 'scope' };
 }
 
+// Unpaid UI/server locks (#5301): first free round only 20 pages × 2 links deep; after that every
+// unpaid full run is locked until payment, a pass, or a free account.
+function unpaidGates({ billing, free, passOpen } = {}) {
+	const paid = !!free || !!passOpen;
+	const round = billing === 'run' ? 'run' : 'scope';
+	return {
+		includedPages: INCLUDED_PAGES,
+		includedDepth: INCLUDED_DEPTH,
+		lockAboveIncluded: !paid && round === 'scope',
+		lockAllScope: !paid && round === 'run',
+	};
+}
+
 function judgeAttempts(rows, identity, request) {
 	const now = Date.now();
 	const day = 24 * 60 * 60 * 1000;
@@ -9324,6 +9337,7 @@ module.exports = {
 	inspectPayment,
 	judgeAttempts,
 	standingFor,
+	unpaidGates,
 	reviewTarget,
 	journeys,
 	toolsForPage,

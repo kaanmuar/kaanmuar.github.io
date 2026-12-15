@@ -2633,6 +2633,56 @@ test.describe('account page file', () => {
 	});
 });
 
+test.describe('unpaid scope gates (#5301)', () => {
+	test('first unpaid round locks pages and depth above the included 20×2', () => {
+		assert.deepEqual(core.unpaidGates({ billing: 'scope' }), {
+			includedPages: 20,
+			includedDepth: 2,
+			lockAboveIncluded: true,
+			lockAllScope: false,
+		});
+		assert.equal(
+			core.judgeAttempts([], { deviceId: 'd1', ip: '' }, { frameworks: ['Playwright'], pages: 20, depth: 2 }).ok,
+			true
+		);
+		const wide = core.judgeAttempts(
+			[],
+			{ deviceId: 'd1', ip: '' },
+			{ frameworks: ['Playwright'], pages: 40, depth: 2 }
+		);
+		assert.equal(wide.ok, false);
+		assert.equal(wide.code, 'payment');
+		const deep = core.judgeAttempts(
+			[],
+			{ deviceId: 'd1', ip: '' },
+			{ frameworks: ['Playwright'], pages: 20, depth: 3 }
+		);
+		assert.equal(deep.ok, false);
+		assert.equal(deep.code, 'payment');
+	});
+
+	test('second unpaid round locks every scope choice until payment, a pass, or a free account', () => {
+		assert.deepEqual(core.unpaidGates({ billing: 'run' }), {
+			includedPages: 20,
+			includedDepth: 2,
+			lockAboveIncluded: false,
+			lockAllScope: true,
+		});
+		assert.equal(core.unpaidGates({ billing: 'run', free: true }).lockAllScope, false);
+		assert.equal(core.unpaidGates({ billing: 'run', passOpen: true }).lockAllScope, false);
+		assert.equal(core.unpaidGates({ billing: 'scope', free: true }).lockAboveIncluded, false);
+		const prior = [{ status: 'complete', deviceId: 'd1', createdAt: '2026-10-20T00:00:00Z' }];
+		const again = core.judgeAttempts(
+			prior,
+			{ deviceId: 'd1', ip: '' },
+			{ frameworks: ['Playwright'], pages: 20, depth: 2 }
+		);
+		assert.equal(again.ok, false);
+		assert.equal(again.code, 'payment');
+		assert.match(again.message, /Another review asks for payment/);
+	});
+});
+
 test.describe('a run paid through a credit', () => {
 	const offers = require('../../functions/url-review-offers');
 	const desk = require('../../functions/url-review-desk');
