@@ -58,7 +58,8 @@ Details: `designs/markeleo/EMAIL-ALIASES.md` · inbound smoke: `designs/markeleo
 
 - [ ] Non-Gmail → `hello@markeleo.com`: ≥2 providers (e.g. M365 + Yahoo/Proton/iCloud), inbox not spam-only
 - [x] DMARC on primary at `p=none` (tighten later when outbound sending is aligned)
-- [ ] Remove holding ImprovMX on `carlosandmunoz.com` once MX is proven (ops only — never on public face)
+- [ ] After inbound smoke: remove ImprovMX holding forwards on `carlosandmunoz.com` (avoid dual ingress; ops only — never on public face)
+- [x] PR hygiene: no `markeleo-pages/` / secrets in [#5325](https://github.com/kaanmuar/kaanmuar.github.io/pull/5325); personal routing destination redacted from gate docs
 
 ## Sibling 301s
 

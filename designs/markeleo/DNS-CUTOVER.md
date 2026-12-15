@@ -6,7 +6,7 @@ Run after CF/GCP billing is fixed and domains are registered. Domains still **re
 
 `markeleo.com` · `.net` · `.org` · `.io` · `.app` · `.dev` · `getmarkeleo.com` · `trymarkeleo.com` · `gomarkeleo.com` · `hqmarkeleo.com` (or `markeleohq.com`).
 
-Contacts: Medellín Calle 29 # 29-31, 050016, CO · `kaanmuar@gmail.com` · privacy redaction · auto-renew on.
+Contacts: Medellín Calle 29 # 29-31, 050016, CO · registrar contact = ops Gmail (not published on face) · privacy redaction · auto-renew on.
 
 ```bash
 # availability
