@@ -218,7 +218,7 @@ fun MarketingScreen(s: UiState, vm: JarvisViewModel) {
         sy.obj("commands").objs("items").take(6).forEach { c ->
             StatusRow(when (c.str("status")) { "done" -> "good"; "failed" -> "alert"; else -> "warn" }, c.str("label").orEmpty(), listOfNotNull(c.str("status"), ago(c.str("createdAt")), c.str("result")?.takeIf { it.isNotEmpty() }).joinToString(" · "))
         }
-        Muted("The qa-lab-outreach Action runs what you ask here within a few minutes, and uploads the outreach folder after each job and every 3 hours. Replies and blocks go to Instantly at once.")
+        Muted("The qa-lab-outreach Action runs what you ask here within a few minutes, and uploads the outreach folder after each job and every 3 hours. Replies and blocks go to Instantly at once. Snapshot fields use null when missing — never undefined (#5313), or Firestore rejects the whole sync and this tab goes stale.")
     }
 
     if (sy != null) {
