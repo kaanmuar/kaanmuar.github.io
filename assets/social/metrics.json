@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-15T20:30:25.896Z",
+ "updatedAt": "2026-12-15T23:07:46.685Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -4133,6 +4133,9 @@
   "auto-2026-12-12/07-u-last-fm": {
    "telegram": {
     "views": 1
+   },
+   "bluesky": {
+    "likes": 1
    }
   },
   "auto-2026-12-12/12-u-lagourmeteria-com-ar": {
@@ -4278,6 +4281,11 @@
    }
   },
   "blow-push-free-first-2026-12/06-free-06-geo": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "blow-push-free-first-2026-12/07-free-07-local": {
    "telegram": {
     "views": 1
    }
@@ -6910,7 +6918,7 @@
     "impressions": 3
    },
    "telegram": {
-    "views": 385
+    "views": 387
    },
    "reddit": {
     "likes": 1
@@ -7291,17 +7299,17 @@
  },
  "pages": {
   "Facebook Page": {
-   "asked": 534,
-   "answered": 525,
-   "insights": 525,
-   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"AY2eGIEd9hg3RoyUPnhDqgK\"}"
+   "asked": 559,
+   "answered": 545,
+   "insights": 545,
+   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"AxsHu2mroMz0N42aK2D8ZAJ\"}"
   }
  },
  "channels": {
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2026-12-15T20:30:25.896Z",
+   "at": "2026-12-15T23:07:46.685Z",
    "history": [
     {
      "date": "2026-11-05",
