@@ -21,6 +21,14 @@ Wave 2 is **live** on Cloudflare. Use this list before merging `fix/5209-markele
 - [x] `mailto:` links are `@markeleo.com` only (no `@carlosandmunoz.com` on face)
 - [x] `www.markeleo.com` 301 → apex 200; TLS CN=`www.markeleo.com` valid
 
+**Visual audit = PR merge blocker (Designer Wave 3):**
+
+- [x] Checkbox logo lockup (header + icons)
+- [x] Accent `#5eb19f` / dark-teal tokens; hero phone + approve-queue
+- [x] Critical assets HTTP 200 on apex
+- [ ] Re-smoke same rubric on `https://markeleo.com/` immediately after merge to `main`
+- Mirror (optional): `carlosandmunoz.com` path prefixes only — never apex DNS; same `assets/markeleo/social/*`
+
 ## Email aliases (inbound)
 
 MX is live via **Cloudflare Email Routing** on `markeleo.com` → verified Gmail destination.
