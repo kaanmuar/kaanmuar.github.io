@@ -451,7 +451,8 @@ function snapshot(dir, state, now) {
 		jobs: jobs(state),
 		paused: paused(dir),
 		kpis: kpis(dir),
-		agency: agencySnap || undefined,
+		// null, not undefined: Firestore rejects undefined (#5313).
+		agency: agencySnap || null,
 	};
 }
 
