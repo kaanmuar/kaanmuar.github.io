@@ -1,8 +1,8 @@
 {
  "version": 1,
  "ticket": 5184,
- "day": "2026-12-14",
- "generatedAt": "2026-12-14T05:05:28.241Z",
+ "day": "2026-12-15",
+ "generatedAt": "2026-12-15T11:27:46.601Z",
  "agents": [
   "scout",
   "composer",
@@ -11,7 +11,7 @@
  ],
  "scout": {
   "agent": "scout",
-  "at": "2026-12-14T05:05:28.241Z",
+  "at": "2026-12-15T11:27:46.601Z",
   "faces": {
    "en": "qalaburlreview",
    "es": "qaurlreview"
@@ -23,13 +23,13 @@
    "QIITA_TOKEN_ES": true,
    "GEMINI_API_KEY": true
   },
-  "eligibleInWindow": 153,
+  "eligibleInWindow": 144,
   "sampleKeys": [
-   "auto-2026-11-18/26-u-agora-gf",
-   "auto-2026-11-19/25-u-alquilerautoslima-net",
-   "auto-2026-11-20/24-u-asiapacbooks-com",
-   "auto-2026-11-20/70-u-bg-com-bo",
-   "auto-2026-11-21/23-u-bazukapr-com"
+   "auto-2026-11-18/27-u-airportaruba-com",
+   "auto-2026-11-19/26-u-alquilotodo-com-ar",
+   "auto-2026-11-20/25-u-asielec-es",
+   "auto-2026-11-21/24-u-bbsc-cl",
+   "auto-2026-11-22/23-u-bodegadeexperiencias-com-ar"
   ],
   "pendingHuman": 9,
   "pendingByNetwork": {
@@ -110,7 +110,7 @@
  },
  "composer": {
   "agent": "composer",
-  "at": "2026-12-14T05:05:28.241Z",
+  "at": "2026-12-15T11:27:46.601Z",
   "ai": false,
   "count": 5,
   "packs": [
@@ -118,7 +118,7 @@
     "id": "runs-3/122-berlin",
     "kind": "review",
     "lang": "en",
-    "date": "2027-03-10",
+    "date": "2027-03-08",
     "titles": {
      "hub": "Berlin.de's hreflang leaves out German.",
      "hn": "Show HN: Berlin.de's hreflang leaves out German.",
@@ -186,7 +186,7 @@
     "id": "runs-3/123-wien",
     "kind": "review",
     "lang": "en",
-    "date": "2027-03-10",
+    "date": "2027-03-08",
     "titles": {
      "hub": "Vienna's city map: 183 unnamed boxes.",
      "hn": "Show HN: Vienna's city map: 183 unnamed boxes.",
@@ -254,7 +254,7 @@
     "id": "runs-3/120-idpc",
     "kind": "review",
     "lang": "en",
-    "date": "2027-03-09",
+    "date": "2027-03-07",
     "titles": {
      "hub": "IDPC hides its participation pages.",
      "hn": "Show HN: IDPC hides its participation pages.",
@@ -322,7 +322,7 @@
     "id": "runs-3/121-culturabogota",
     "kind": "review",
     "lang": "en",
-    "date": "2027-03-09",
+    "date": "2027-03-07",
     "titles": {
      "hub": "Cultura Bogotá keeps Universal Analytics.",
      "hn": "Show HN: Cultura Bogotá keeps Universal Analytics.",
@@ -390,7 +390,7 @@
     "id": "runs-3/118-bibliotecasmedellin",
     "kind": "review",
     "lang": "en",
-    "date": "2027-03-08",
+    "date": "2027-03-06",
     "titles": {
      "hub": "Medellín's libraries have no h1 headings.",
      "hn": "Show HN: Medellín's libraries have no h1 headings.",
@@ -458,7 +458,7 @@
  },
  "studio": {
   "agent": "studio",
-  "at": "2026-12-14T05:05:28.241Z",
+  "at": "2026-12-15T11:27:46.601Z",
   "root": "media/community-networks",
   "inventory": {
    "en": {
@@ -554,17 +554,17 @@
  },
  "publisher": {
   "agent": "publisher",
-  "at": "2026-12-14T05:05:28.241Z",
+  "at": "2026-12-15T11:27:46.601Z",
   "ledgers": {
    "qiita": {
     "file": "assets/social/qiita.json",
-    "sent": 2,
+    "sent": 4,
     "failed": 0,
     "missing": false
    },
    "devto": {
     "file": "assets/social/devto.json",
-    "sent": 4,
+    "sent": 6,
     "failed": 0,
     "missing": false
    },
@@ -597,5 +597,5 @@
    "auto-submit-hn"
   ]
  },
- "digest": "Community daily (2026-12-14) — 4 agents\nScout: 153 eligible, 9 human pending; secrets qiita_es=true devto=true\nComposer: 5 packs\nStudio: 5/5 cards ok; 0 empty media slots\nPublisher: 3/3 workflows ready"
+ "digest": "Community daily (2026-12-15) — 4 agents\nScout: 144 eligible, 9 human pending; secrets qiita_es=true devto=true\nComposer: 5 packs\nStudio: 5/5 cards ok; 0 empty media slots\nPublisher: 3/3 workflows ready"
 }
