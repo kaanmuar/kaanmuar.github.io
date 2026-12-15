@@ -5,12 +5,14 @@
  * field on Telegram and Reddit as Carlos's accounts (#2614): topic searches in any language every other run, the
  * channels, groups and subreddits Jarvis names, and groups found for joins, joined within a warmed-up daily cap.
  * Every 30 minutes from 7:00 to 22:00 (Bogotá) launchd starts a real Chrome, minimized, in the agent's own profile,
- * signed in once as our accounts. Each run reads one topic search and one reviewed-site search (#2467: a domain or
- * name from this slot's Live Reports, engagement-mac-sites) per network, sends the posts to Jarvis (which scores
- * them, asks Gemini and plans like the cloud scout; site posts get a report-reply invite), then carries out what
- * Jarvis queued: replies Carlos approved,
- * and in a live run the planned likes, reposts and follows, a human pace apart. Jarvis > Engagement shows what it
- * read, did and needs; functions/engagement-mac.js is the other end.
+ * signed in once as our accounts. Automated runs wait until the Mac has been idle (~2 min by default, #5326) so a
+ * headed Chrome does not steal focus while Carlos is working; --force skips that gate. After each minimized launch
+ * the agent parks the window and restores the previous frontmost app. Each run reads one topic search and one
+ * reviewed-site search (#2467: a domain or name from this slot's Live Reports, engagement-mac-sites) per network,
+ * sends the posts to Jarvis (which scores them, asks Gemini and plans like the cloud scout; site posts get a
+ * report-reply invite), then carries out what Jarvis queued: replies Carlos approved, and in a live run the planned
+ * likes, reposts and follows, a human pace apart. Jarvis > Engagement shows what it read, did and needs;
+ * functions/engagement-mac.js is the other end.
  * Networks run side by side (#3141): each in its own Chrome profile once clone-profiles copied the signed-in main one,
  * up to --parallel N (ENGAGEMENT_PARALLEL, default 3) Chromes at once, their starts 15 to 45 s apart, each network at
  * the same pace as before. A lock per profile lets a second run (or a login) take only the networks free; a check's
@@ -20,7 +22,7 @@
  *   node scripts/engagement-browser/agent.js setup              pair, install the launchd job, sign in, clone profiles
  *   node scripts/engagement-browser/agent.js login [network]    sign in (or clear a check) in that network's Chrome
  *   node scripts/engagement-browser/agent.js check [--read]     who it is signed in as, and what one search reads
- *   node scripts/engagement-browser/agent.js run [--force]      one run now; also up to 3 LinkedIn connects when the list has people (--force: outside the hours too)
+ *   node scripts/engagement-browser/agent.js run [--force]      one run now; also up to 3 LinkedIn connects when the list has people (--force: outside hours and skips the idle gate)
  *   node scripts/engagement-browser/agent.js connect [--manual] today's LinkedIn connects (up to 15; --manual: only Send-queued)
  *   node scripts/engagement-browser/agent.js clone-profiles [network] [--force]   a profile per network from the main one
  *   node scripts/engagement-browser/agent.js import <file>      sessions signed in elsewhere (Playwright cookies JSON)
@@ -54,7 +56,7 @@ const path = require('path');
 const crypto = require('crypto');
 const { execFileSync } = require('child_process');
 
-const VERSION = '1.11.0';
+const VERSION = '1.12.0';
 const STUCK = ' The last kept session did not sign it back in.';
 const PROJECT = 'carlosm-interactive-cv';
 const ENDPOINT = 'https://us-central1-' + PROJECT + '.cloudfunctions.net/jarvis';
@@ -83,6 +85,7 @@ const NET_LOG_BYTES = 2 * 1024 * 1024;
 const { NETWORKS, Refused, pause, downloadImage } = require('./networks');
 const P = require('./pool');
 const Vault = require('./session-vault');
+const Quiet = require('./quiet');
 const { prune } = require('./shots');
 
 fs.mkdirSync(LOGS, { recursive: true });
@@ -159,6 +162,29 @@ function playwright() {
 	throw new Error('Playwright is not installed; run: node scripts/engagement-browser/agent.js install');
 }
 
+function idleSecondsWanted() {
+	return Quiet.idleSecondsWanted(readConfig(), process.env);
+}
+
+async function waitForQuiet(label) {
+	return Quiet.waitForQuiet(label, { config: readConfig(), env: process.env, log });
+}
+
+async function parkWindow(ctx, page) {
+	const bounds = Quiet.parkBounds();
+	for (let tryN = 0; tryN < 3; tryN += 1) {
+		try {
+			const cdp = await ctx.newCDPSession(page);
+			const { windowId } = await cdp.send('Browser.getWindowForTarget');
+			await cdp.send('Browser.setWindowBounds', { windowId, bounds });
+			return;
+		} catch (error) {
+			await new Promise((r) => setTimeout(r, 150 * (tryN + 1)));
+		}
+	}
+	/* launch still usable without park */
+}
+
 async function launch(minimized, profile) {
 	const dir = profile || PROFILE;
 	if (chromeHas(dir))
@@ -172,6 +198,7 @@ async function launch(minimized, profile) {
 				"A Chrome started any other way cannot read the agent's cookies and drops every session (#3163).\n"
 		);
 	}
+	const prev = minimized ? Quiet.frontmostApp() : '';
 	const ctx = await playwright().chromium.launchPersistentContext(dir, {
 		channel: 'chrome',
 		headless: false,
@@ -179,19 +206,12 @@ async function launch(minimized, profile) {
 		locale: 'en-US',
 		timezoneId: 'America/Bogota',
 		ignoreDefaultArgs: ['--enable-automation'],
-		args: [
-			'--disable-blink-features=AutomationControlled',
-			'--disable-background-timer-throttling',
-			'--disable-renderer-backgrounding',
-			'--disable-backgrounding-occluded-windows',
-			'--window-size=1280,900',
-		],
+		args: Quiet.launchArgs(minimized),
 	});
 	const page = ctx.pages()[0] || (await ctx.newPage());
 	if (minimized) {
-		const cdp = await ctx.newCDPSession(page);
-		const { windowId } = await cdp.send('Browser.getWindowForTarget');
-		await cdp.send('Browser.setWindowBounds', { windowId, bounds: { windowState: 'minimized' } }).catch(() => null);
+		await parkWindow(ctx, page);
+		Quiet.restoreFocus(prev);
 	}
 	return { ctx, page };
 }
@@ -750,6 +770,11 @@ async function run(opts) {
 		process.exit(2);
 	}, RUN_MS);
 	if (!opts.force) await pause(0, 4 * 60000);
+	// Idle gate after the jitter so a headed Chrome does not open while Carlos is typing (#5326).
+	if (!opts.force && !(await waitForQuiet('run'))) {
+		clearTimeout(timer);
+		return;
+	}
 	const nets = pickNets(opts.only).sort(() => Math.random() - 0.5);
 	const units = claim(nets, owned);
 	if (!units.length) {
@@ -1278,6 +1303,13 @@ function status() {
 	console.log('paired:    ' + (c.token ? 'yes, ' + c.pairedAt : 'no'));
 	console.log('launchd:   ' + (loaded ? 'loaded (every 30 minutes)' : 'not installed'));
 	console.log('last run:  ' + (c.lastRun || 'never'));
+	const idleNeed = idleSecondsWanted();
+	console.log(
+		'quiet:     ' +
+			(idleNeed > 0
+				? 'wait for ' + idleNeed + ' s idle before Chrome (config.idleSeconds / ENGAGEMENT_IDLE_SECONDS; --force skips)'
+				: 'off (Chrome may open while you work)')
+	);
 	console.log(
 		'held:      ' +
 			(Object.entries(c.blocked || {})
