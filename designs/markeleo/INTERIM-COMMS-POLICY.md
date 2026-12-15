@@ -26,5 +26,8 @@
 | Date | Item | Result |
 |------|------|--------|
 | 2026-12-15 | Policy adopted | Mentor DISAGREE on DONE until blockers cleared |
-| | Inbound probe 1 | pending |
-| | Inbound probe 2 | pending |
+| 2026-12-15 | Lean Pages prod | 34 files via `build-markeleo-pages.sh`; fixed accidental 9k-file deploy |
+| 2026-12-15 | Apex 320px CSS | Live on markeleo.com |
+| | Inbound probe 1 (non-Gmail) | pending — send to hello@; archive headers in `designs/markeleo/inbound-proof/` |
+| | Inbound probe 2 (non-Gmail) | pending |
+| | Gmail send-as | pending — Chrome Gmail → Settings → Accounts → Send mail as |
