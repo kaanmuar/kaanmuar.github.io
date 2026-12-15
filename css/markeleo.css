@@ -85,7 +85,33 @@ body.mk {
 .mk-nav-actions {
 	display: flex;
 	align-items: center;
+	flex-wrap: wrap;
+	justify-content: flex-end;
 	gap: 0.85rem;
+	min-width: 0;
+}
+
+/* Narrow: drop header CTA (hero still has it) so nav fits 320px */
+@media (max-width: 480px) {
+	.mk-wrap {
+		width: min(1120px, calc(100% - 1.25rem));
+	}
+
+	.mk-nav {
+		gap: 0.5rem;
+	}
+
+	.mk-brand img {
+		height: 28px;
+	}
+
+	.mk-nav-actions {
+		gap: 0.5rem;
+	}
+
+	.mk-nav-actions .mk-btn {
+		display: none;
+	}
 }
 
 .mk-link-quiet {
