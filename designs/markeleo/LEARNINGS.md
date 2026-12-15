@@ -61,3 +61,9 @@ Fold into `BRIEF.md` and gate plans before the next wave. Source votes: `GATE-LO
 - **`www` TLS cleared:** cert CN=`www.markeleo.com` valid; 301→apex lands HTTP 200 — not a blocker.
 - **Pretty URLs:** Pages serves `/markeleo-how` etc.; `.html` links 308→extensionless then 200 — keep both working.
 - **Operator Wave 2 EXEC_ORDER** fully satisfied before Wave 3 vote opened.
+
+## Wave 3 execute (2026-12-15)
+
+- **`markeleo-pages/` must be wiped before rsync** — partial `rsync assets/ css/` into an old bundle left ~9k repo files publicly deployable; use `scripts/build-markeleo-pages.sh` only.
+- **Decouple DONE from social/send-as OAuth** — `INTERIM-COMMS-POLICY.md`; Mentor blocks DONE until merge + inbound proof + re-vote.
+- **Prod deploy ≠ PR merge** — apex can ship from worktree bundle while [#5325](https://github.com/kaanmuar/kaanmuar.github.io/pull/5325) packages repo sources for `main`.

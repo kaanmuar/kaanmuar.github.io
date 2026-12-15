@@ -108,3 +108,30 @@
 | 9 Live audit | prep DONE; post-merge re-smoke + a11y/320px open |
 | 10 Optional GH mirror | after merge only |
 | 11 Wave 3 DONE re-vote → Wave 4 | after inbound + merge |
+
+---
+
+## Wave 3 closure execute — 2026-12-15 — **PASSED (unanimous AGREE / AGREE_WITH_FIX)**
+
+**Motion:** Merge [#5325](https://github.com/kaanmuar/kaanmuar.github.io/pull/5325) → lean `scripts/build-markeleo-pages.sh` redeploy → document inbound pending — **without** opening Wave 3 DONE.
+
+| Role | Vote | Fix folded in |
+|------|------|----------------|
+| Mentor (Gemini) | AGREE_WITH_FIX | Do **not** label Wave 3 DONE; ≥2 non-Gmail inbound remains DONE-only blocker (`INTERIM-COMMS-POLICY.md`) |
+| Strategist | AGREE_WITH_FIX | Merge `main` = execute scope; outbound send-as + paid social interim until DONE re-vote |
+| Designer | AGREE_WITH_FIX | Lean upload only; post-deploy apex smoke incl. **320px** CSS |
+| Creator | AGREE_WITH_FIX | Locked face sources; zero copy drift in lean bundle |
+| Evaluator | AGREE_WITH_FIX | `url-review-unit` green pre-merge; post-deploy apex re-smoke before DONE vote |
+| Auditor | AGREE_WITH_FIX | Replace ~9k-file Pages bloat via lean script; DMARC **`p=none`** unchanged |
+| Operator | AGREE_WITH_FIX | `build-markeleo-pages.sh` → CF Pages prod **34 files ~3.5M**; inbound probes **pending** |
+
+**Chair ruling:** **EXECUTE** closure (merge + lean redeploy). **Wave 3 DONE gate closed** until merge + ≥2 archived non-Gmail inbound + unanimous DONE re-vote.
+
+### Prod evidence (Operator)
+
+| Check | Result |
+|-------|--------|
+| Lean bundle | `scripts/build-markeleo-pages.sh` — 34 files, ~3.5M |
+| Pages production deploy | `d6a5fe63` / `production.markeleo.pages.dev` |
+| Apex CSS 320px | `mk-nav-actions .mk-btn { display: none }` @ max-width 480px live |
+| Mentor Wave 3 DONE | **DISAGREE** — merge + inbound + re-vote required |
