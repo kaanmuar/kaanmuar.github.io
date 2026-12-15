@@ -27,13 +27,13 @@ Outbound is **not** Email Routing (receive-only; no SMTP). Choose one path below
 - Point Instantly / SendGrid / Mailgun at **primary** `markeleo.com` until DKIM + warm-up exist and DMARC is intentional.
 - Use secondary hosts (`getmarkeleo.com`, `trymarkeleo.com`) for cold outreach if needed — they already have SPF `-all` / DMARC reject and must get **sending** SPF/DKIM of their own before volume.
 
-## Inbound smoke (required Wave 3)
+## Inbound smoke (required Wave 3 DONE — Evaluator)
 
-Send from a **non-Gmail** address to `hello@markeleo.com` and confirm:
+Send from **≥2 non-Gmail** providers (e.g. Microsoft 365 + Yahoo/Proton/iCloud) to `hello@markeleo.com` and confirm:
 
-- [ ] Message arrives in the verified Gmail destination
+- [ ] Message arrives in the verified Gmail destination **inbox** (not spam-only)
 - [ ] Subject/body intact
-- [ ] Note spam vs inbox (forwarded SPF can look odd — expected with Routing)
+- [ ] Archive headers (SPF/DKIM notes); forwarded SPF can look odd — expected with Routing
 
 ## Status
 

@@ -17,9 +17,11 @@ Wave 2 is **live** on Cloudflare. Use this list before merging `fix/5209-markele
 **Smoke (repeat after any deploy):**
 
 - [x] https://markeleo.com/ → 200, TLS valid, hero + canon assets load
+- [x] Apex TLS CN=`markeleo.com` + HSTS `max-age=15552000; includeSubDomains`
 - [x] Canonical / `og:url` / `og:image` use `https://markeleo.com/…`
-- [x] `mailto:` links are `@markeleo.com` only (no `@carlosandmunoz.com` on face)
+- [x] `mailto:` CF email obfuscation accepted; addresses `@markeleo.com` only (no `@carlosandmunoz.com`)
 - [x] `www.markeleo.com` 301 → apex 200; TLS CN=`www.markeleo.com` valid
+- [x] IA links GET 200: home, how, pricing, ES/PT, queue, privacy, terms
 
 **Visual audit = PR merge blocker (Designer Wave 3):**
 
@@ -28,6 +30,16 @@ Wave 2 is **live** on Cloudflare. Use this list before merging `fix/5209-markele
 - [x] Critical assets HTTP 200 on apex
 - [ ] Re-smoke same rubric on `https://markeleo.com/` immediately after merge to `main`
 - Mirror (optional): `carlosandmunoz.com` path prefixes only — never apex DNS; same `assets/markeleo/social/*`
+
+**Evaluator SMOKE_MUST (Wave 3 DONE gate — PR is packaging, not exit):**
+
+- [x] Apex 200 + TLS + HSTS; www/siblings 301 → apex
+- [x] Locale + how/pricing/legal link matrix 200
+- [ ] 320px: primary CTAs no horizontal overflow; keyboard focus on nav/CTA
+- [ ] Inbound: ≥2 non-Gmail providers → `hello@markeleo.com` inbox (not spam-only) + headers archived
+- [ ] Social matrix: each claimed URL live → `https://markeleo.com/` + UTMs
+- [ ] a11y: no critical axe on home + pricing
+- [ ] DONE sign-off: curl/TLS/redirect traces + checklist ticked in PR/#5209
 
 ## Email aliases (inbound)
 
@@ -44,8 +56,8 @@ MX is live via **Cloudflare Email Routing** on `markeleo.com` → verified Gmail
 
 Details: `designs/markeleo/EMAIL-ALIASES.md` · inbound smoke: `designs/markeleo/OUTBOUND-SENDAS.md`.
 
-- [ ] Non-Gmail sender → `hello@markeleo.com` lands in Gmail
-- [ ] DMARC on primary at `p=none` (tighten later when outbound sending is aligned)
+- [ ] Non-Gmail → `hello@markeleo.com`: ≥2 providers (e.g. M365 + Yahoo/Proton/iCloud), inbox not spam-only
+- [x] DMARC on primary at `p=none` (tighten later when outbound sending is aligned)
 - [ ] Remove holding ImprovMX on `carlosandmunoz.com` once MX is proven (ops only — never on public face)
 
 ## Sibling 301s
