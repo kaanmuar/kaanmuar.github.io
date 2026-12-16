@@ -385,6 +385,10 @@
  "AI answers use it to name and describe you.": "KI-Antworten nutzen es, um Sie zu nennen und zu beschreiben.",
  "AI answers use it to name the site.": "KI-Antworten nutzen es, um die Website zu benennen.",
  "AI answers use it to name you.": "KI-Antworten nutzen es, um Sie zu nennen.",
+ "AI answers use it…": {
+  "text": "KI-Antworten nutzen es…",
+  "machine": true
+ },
  "AI answers use them to say who runs the site.": "KI-Antworten nutzen sie, um zu sagen, wer die Website betreibt.",
  "AI can check an ACR, not write it": "KI kann einen ACR prüfen, aber nicht schreiben",
  "AI crawler access.": "Zugriff für KI-Crawler.",
@@ -1385,6 +1389,10 @@
  "Figma guards its pages, but has no ⟦1⟧.": "Figma schützt seine Seiten, doch ⟦1⟧ fehlt.",
  "File each failure with its criterion number.": "Melden Sie jeden Fehler mit der Nummer seines Kriteriums.",
  "Fill the required properties of each JSON-LD type, then test it in the Rich Results Test.": "Füllen Sie die Pflichtfelder jedes JSON-LD-Typs und testen Sie ihn im Rich Results Test.",
+ "Fill the required properties of each JSON-LD type, then test it in the Rich Results…": {
+  "text": "Füllen Sie die erforderlichen Eigenschaften jedes JSON-LD-Typs aus und testen Sie sie dann in den Rich-Suchergebnissen …",
+  "machine": true
+ },
  "Fill the required properties of each JSON-LD type, then test it in the Rich…": {
   "text": "Füllen Sie die erforderlichen Eigenschaften jedes JSON-LD-Typs aus und testen Sie sie dann im Rich…",
   "machine": true
@@ -1476,6 +1484,10 @@
  "Give each checkbox a ⟦1⟧, or aria-labelledby pointing at its visible text.": "Geben Sie jeder Checkbox ein ⟦1⟧ oder aria-labelledby, das auf ihren sichtbaren Text zeigt.",
  "Give each field a ⟦1⟧ or aria-label so screen readers say what to type.": "Geben Sie jedem Feld ein ⟦1⟧ oder aria-label, damit Screenreader sagen, was einzugeben ist.",
  "Give each icon alt text that names its link, or ⟦1⟧ when the link already has visible text.": "Geben Sie jedem Icon einen alt-Text, der seinen Link benennt, oder ⟦1⟧, wenn der Link schon sichtbaren Text hat.",
+ "Give each icon button visible text or an aria-label.": {
+  "text": "Geben Sie jeder Symbolschaltfläche sichtbaren Text oder eine Arienbeschriftung.",
+  "machine": true
+ },
  "Give each input a ⟦1⟧ or an aria-label.": "Geben Sie jedem Eingabefeld ein ⟦1⟧ oder ein aria-label.",
  "Give each page a description of about ⟦1⟧ characters.": "Geben Sie jeder Seite eine Beschreibung mit etwa ⟦1⟧ Zeichen.",
  "Give each page a self-referencing canonical.": "Geben Sie jeder Seite ein selbstreferenzierendes Canonical.",
@@ -2227,6 +2239,10 @@
  "Payback Coupon Activator ⟦1⟧:": "Payback Coupon Activator ⟦1⟧:",
  "People need to zoom.": {
   "text": "Die Leute müssen zoomen.",
+  "machine": true
+ },
+ "People need to…": {
+  "text": "Die Menschen müssen…",
   "machine": true
  },
  "People…": {

@@ -903,9 +903,5 @@
   "a11y-alt",
   "an-firing"
  ],
- "socialPending": {
-  "batch": "auto-2026-12-16",
-  "count": 12,
-  "at": "2026-12-16T05:15:11.889Z"
- }
+ "socialPending": null
 }

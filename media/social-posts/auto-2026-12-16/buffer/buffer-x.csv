@@ -1,64 +1,64 @@
 Text,Image URL,Tags,Posting Time
-"movie.af: 40. The gap: real-user speed.
-
-Start with the largest image on the first screen: size it, compress it, and preload it.
-
-https://carlosandmunoz.com/qa-review.html?live=u-movie-af&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-movie-af
-#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-16/feed/01-u-movie-af.jpg","","2026-12-17 08:35"
-"movieboxapks.app: 76. The gap: consent.
-
-Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.
-
-carlosandmunoz.com/qa-review?live=u-movieboxapks-app&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-movieboxapks-app","https://carlosandmunoz.com/media/social-posts/auto-2026-12-16/feed/02-u-movieboxapks-app.jpg","","2026-12-18 13:25"
-"movieboxhd.net: 57. The gap: pinch-zoom.
+"multirental.cl: 39. The gap: pinch-zoom.
 
 Remove maximum-scale and user-scalable=no from the viewport tag. People need to zoom.
 
-carlosandmunoz.com/qa-review?live=u-movieboxhd-net&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-movieboxhd-net
-#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-16/feed/03-u-movieboxhd-net.jpg","","2026-12-19 11:35"
-"movinglake.com: 64. The gap: image formats.
+carlosandmunoz.com/qa-review?live=u-multirental-cl&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-multirental-cl
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-16/feed/01-u-multirental-cl.jpg","","2026-12-17 08:35"
+"Scored 58 of 100. The gap: alt text.
 
-Serve WebP or AVIF from the CDN or image service; it is about 30% smaller than JPEG at the…
+Describe what each image shows in its alt attribute, and use alt="""" on purely…
 
-carlosandmunoz.com/qa-review?live=u-movinglake-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-movinglake-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-16/feed/04-u-movinglake-com.jpg","","2026-12-20 09:50"
-"mq.edu.au: 59. The gap: measurement.
+carlosandmunoz.com/qa-review?live=u-multiservicios-de-pl-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-multiservicios-de-pl-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-16/feed/02-u-multiservicios-de-pl-com.jpg","","2026-12-18 13:25"
+"multitravel.com.ar: 49. The gap: pinch-zoom.
 
-Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads. Block…
+Remove maximum-scale and user-scalable=no from the viewport tag. People need to…
 
-carlosandmunoz.com/qa-review?live=u-mq-edu-au&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-mq-edu-au","https://carlosandmunoz.com/media/social-posts/auto-2026-12-16/feed/05-u-mq-edu-au.jpg","","2026-12-21 16:55"
-"mqm.az: 60. The gap: form labels.
+carlosandmunoz.com/qa-review?live=u-multitravel-com-ar&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-multitravel-com-ar","https://carlosandmunoz.com/media/social-posts/auto-2026-12-16/feed/03-u-multitravel-com-ar.jpg","","2026-12-19 11:35"
+"mercadolibre.com.co: 36. The gap: AI crawler access.
 
-Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.
+Decide per bot in robots.txt: allow the answer engines you want to be…
 
-carlosandmunoz.com/qa-review?live=u-mqm-az&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-mqm-az","https://carlosandmunoz.com/media/social-posts/auto-2026-12-16/feed/06-u-mqm-az.jpg","","2026-12-22 16:05"
-"mrplomero-01.com: 69. The gap: measurement.
-
-Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before…
-
-carlosandmunoz.com/qa-review?live=u-mrplomero-01-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-mrplomero-01-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-16/feed/07-u-mrplomero-01-com.jpg","","2026-12-23 15:30"
-"Scored 63 of 100. The gap: form labels.
+carlosandmunoz.com/qa-review?live=u-mercadolibre-com-co&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-mercadolibre-com-co","https://carlosandmunoz.com/media/social-posts/auto-2026-12-16/feed/04-u-mercadolibre-com-co.jpg","","2026-12-20 09:50"
+"mundoperfecto.net: 49. The gap: form labels.
 
 Give every input a visible label tied to it with for and id. Screen readers…
 
-carlosandmunoz.com/qa-review?live=u-mrsplashplumbing-com-au&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-mrsplashplumbing-com-au","https://carlosandmunoz.com/media/social-posts/auto-2026-12-16/feed/08-u-mrsplashplumbing-com-au.jpg","","2026-12-24 11:15"
-"msdmanuals.com: 39. The gap: broken links.
+carlosandmunoz.com/qa-review?live=u-mundoperfecto-net&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-mundoperfecto-net","https://carlosandmunoz.com/media/social-posts/auto-2026-12-16/feed/05-u-mundoperfecto-net.jpg","","2026-12-21 16:55"
+"myarubaguide.com: 62. The gap: schema fields.
 
-Check your own links after each release, and fix or redirect every one that answers 404.
+Fill the required properties of each JSON-LD type, then test it in the Rich Results…
 
-carlosandmunoz.com/qa-review?live=u-msdmanuals-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-msdmanuals-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-16/feed/09-u-msdmanuals-com.jpg","","2026-12-25 14:10"
-"multimax.net: 52. The gap: form labels.
+carlosandmunoz.com/qa-review?live=u-myarubaguide-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-myarubaguide-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-16/feed/06-u-myarubaguide-com.jpg","","2026-12-22 16:05"
+"Scored 60 of 100. The gap: form labels.
 
-Give every input a visible label tied to it with for and id. Screen readers announce it, and the…
+Give every input a visible label tied to it with for and id. Screen readers…
 
-carlosandmunoz.com/qa-review?live=u-multimax-net&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-multimax-net","https://carlosandmunoz.com/media/social-posts/auto-2026-12-16/feed/10-u-multimax-net.jpg","","2026-12-26 14:25"
-"multiples.vc: 63. The gap: form labels.
+carlosandmunoz.com/qa-review?live=u-mundocelldecolombia-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-mundocelldecolombia-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-16/feed/07-u-mundocelldecolombia-com.jpg","","2026-12-23 15:30"
+"murtexelectric.ca: 57. The gap: measurement.
 
-Give every input a visible label tied to it with for and id. Screen readers announce it, and the…
+Hold every tag until consent, or set Google Consent Mode v2 defaults to denied…
 
-carlosandmunoz.com/qa-review?live=u-multiples-vc&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-multiples-vc","https://carlosandmunoz.com/media/social-posts/auto-2026-12-16/feed/11-u-multiples-vc.jpg","","2026-12-27 16:10"
-"mtb.com: 48. The gap: broken links.
+carlosandmunoz.com/qa-review?live=u-murtexelectric-ca&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-murtexelectric-ca","https://carlosandmunoz.com/media/social-posts/auto-2026-12-16/feed/08-u-murtexelectric-ca.jpg","","2026-12-24 11:15"
+"musicalvienna.at: 41. The gap: alt text.
 
-Check your own links after each release, and fix or redirect every one that answers 404.
+Describe what each image shows in its alt attribute, and use alt="""" on purely decorative…
 
-https://carlosandmunoz.com/qa-review.html?live=u-mtb-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-mtb-com
-#SEO #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-16/feed/12-u-mtb-com.jpg","","2026-12-28 13:00"
+carlosandmunoz.com/qa-review?live=u-musicalvienna-at&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-musicalvienna-at","https://carlosandmunoz.com/media/social-posts/auto-2026-12-16/feed/09-u-musicalvienna-at.jpg","","2026-12-25 14:10"
+"mvola.mg: 47. The gap: alt text.
+
+Describe what each image shows in its alt attribute, and use alt="""" on purely decorative ones.
+
+https://carlosandmunoz.com/qa-review.html?live=u-mvola-mg&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-mvola-mg
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-16/feed/10-u-mvola-mg.jpg","","2026-12-26 14:25"
+"mvr.bg: 54. The gap: accessibility.
+
+Give each icon button visible text or an aria-label.
+
+https://carlosandmunoz.com/qa-review.html?live=u-mvr-bg&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-mvr-bg
+#Accessibility #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-16/feed/11-u-mvr-bg.jpg","","2026-12-27 16:10"
+"my-elektrik.de: 81. The gap: who runs the site.
+
+Add one Organization block with name, url, logo, and sameAs links. AI answers use it…
+
+carlosandmunoz.com/qa-review?live=u-my-elektrik-de&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-my-elektrik-de","https://carlosandmunoz.com/media/social-posts/auto-2026-12-16/feed/12-u-my-elektrik-de.jpg","","2026-12-28 13:00"
