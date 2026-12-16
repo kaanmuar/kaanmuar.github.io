@@ -202,7 +202,7 @@ export function view(ctx) {
         <button type="button" class="jv-btn" data-go="learn">Playbook locks</button>
         <button type="button" class="jv-btn" data-act="export-csv">Export this tab (CSV)</button>
     </div>
-    <p class="jv-note">Learning is private to you and the scouts — never public hub posts or tool-scout draft PR bodies. Cadence: tool 7d · engagement 2d · field-sweep & trending 3d · hound 2d · buffer-media 1d · promoter & agency-prospect 7d · live-reports 2d · pages-weight 7d · repo-clones 7d.</p>`;
+    <p class="jv-note">Learning is private to you and the scouts — never public hub posts or tool-scout draft PR bodies. Cadence (#5340): tool 5d · engagement 1d · field-sweep & trending 2d · hound 1d · buffer-media 1d · promoter & agency-prospect 5d · live-reports 1d · pages-weight 5d · repo-clones 5d.</p>`;
 
 	if (!learn && !scoutsSnap) {
 		return (

@@ -157,7 +157,9 @@ test('loose searches: the brand with a complaint, then the kind of site with a w
 	);
 	assert.equal(loose[0].problem, 'Performance', 'slowness is searched before the lower Security score');
 	assert.ok(!loose.some((l) => l.target === banco), 'a brand that is the name again is left to the name search');
-	assert.equal(R.looseQueries([dian, upb, govuk, banco, dian]).length, R.LOOSE_PER_RUN);
+	const capped = R.looseQueries([dian, upb, govuk, banco, dian]);
+	assert.ok(capped.length <= R.LOOSE_PER_RUN);
+	assert.equal(capped.length, 4, 'fixture yields four unique loose queries');
 });
 
 test('a loose post must hold every word group of its search, as whole words, accents aside (#2468)', () => {
@@ -246,7 +248,7 @@ test('an invite waits for Carlos with the filled link; guards, the 30-day gap, m
 		'site mentions stay open a week'
 	);
 	assert.equal(
-		R.decide(post(), ai(), upb, conf, { bluesky: { reply: 19 } }, NOW, ctx()).actions.reply.status,
+		R.decide(post(), ai(), upb, conf, { bluesky: { reply: conf.caps.reply } }, NOW, ctx()).actions.reply.status,
 		'capped'
 	);
 	assert.equal(
@@ -323,7 +325,11 @@ test('the stored post is tagged report-reply with the site, the match and the fo
 		link: 'https://qalabreview.com/es/r/bsky/upb.edu.co/012345',
 	});
 	assert.deepEqual(
-		[govuk.trustGrade, govuk.trustScore, R.doc(post({ query: 'gov.uk' }), ai(), govuk, 'domain', d, '', NOW).report.trustGrade],
+		[
+			govuk.trustGrade,
+			govuk.trustScore,
+			R.doc(post({ query: 'gov.uk' }), ai(), govuk, 'domain', d, '', NOW).report.trustGrade,
+		],
 		['A-', 88, 'A-'],
 		'trust grade from the Live Report index rides on the engagement report doc (#3958)'
 	);

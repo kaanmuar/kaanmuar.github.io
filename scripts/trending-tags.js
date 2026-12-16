@@ -12,8 +12,8 @@ const fs = require('fs');
 const path = require('path');
 const { TRENDING_FILE } = require('./social-tags');
 
-const GEOS = ['US', 'ES', 'BR', 'DE', 'FR', 'IT'];
-const KEEP = 25;
+const GEOS = ['US', 'ES', 'BR', 'DE', 'FR', 'IT', 'MX', 'JP', 'KR', 'IN', 'NL', 'PL'];
+const KEEP = 40;
 
 // [pattern, tag, topic, techOnly]. techOnly terms are too ambiguous for general headlines and only
 // count from dev.to, Lobsters and Hacker News.

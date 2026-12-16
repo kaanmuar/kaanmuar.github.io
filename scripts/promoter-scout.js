@@ -66,28 +66,16 @@ const CONTACT_RE =
 	/contact|contacto|contato|contatti|kontakt|about|nosotros|press|prensa|imprensa|parten|partner|advertise|publicidad|sponsoring|media.?kit|impressum|mentions/i;
 const SKIP_INBOX =
 	/^((support|soporte|suporte|helpdesk|newsletter|noreply|no-reply|donotreply|privacy|privacidad|datenschutz|rgpd|gdpr|dpo|abuse|postmaster|webmaster|jobs|careers|empleo|rrhh|hr|unsubscribe)[a-z0-9._-]*)@/i;
-const FREE_MAIL =
-	/@(gmail|googlemail|hotmail|outlook|live|yahoo|icloud|me|aol|proton(mail)?|gmx|uol|bol|terra)\./i;
+const FREE_MAIL = /@(gmail|googlemail|hotmail|outlook|live|yahoo|icloud|me|aol|proton(mail)?|gmx|uol|bol|terra)\./i;
 const KIND_IDS = () => loadJson(KINDS).kinds.map((k) => k.id);
 const kindLabel = (id) => {
 	const k = loadJson(KINDS).kinds.find((x) => x.id === id);
 	return k ? k.en : id;
 };
 
-/** Core six site languages every run; rotate two more from the tail by ISO week (#4151 growth). */
-function defaultDiscoverLangs(pack, dateStr) {
-	const all = pack.langs || [];
-	const core = all.slice(0, 6);
-	const tail = all.slice(6);
-	if (!tail.length) return core;
-	const d = new Date((dateStr || day()) + 'T12:00:00Z');
-	const jan1 = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
-	const wk = Math.floor((d - jan1) / (7 * 86400000));
-	const step = 2;
-	const slot = Math.floor(wk % Math.ceil(tail.length / step)) * step;
-	const extra = tail.slice(slot, slot + step);
-	while (extra.length < step && tail.length) extra.push(tail[extra.length % tail.length]);
-	return [...core, ...extra];
+/** All pack langs every run (#4151 / #5340 aggressive); still accepts --langs to narrow. */
+function defaultDiscoverLangs(pack) {
+	return (pack.langs || []).slice();
 }
 
 const CFG = (() => {
@@ -200,7 +188,8 @@ function emailsIn(html, host) {
 
 function profilesIn(html, base) {
 	const nets = [];
-	const want = /(twitter\.com|x\.com|linkedin\.com|facebook\.com|instagram\.com|youtube\.com\/(@|channel|c\/)|bsky\.app\/profile|threads\.net)/i;
+	const want =
+		/(twitter\.com|x\.com|linkedin\.com|facebook\.com|instagram\.com|youtube\.com\/(@|channel|c\/)|bsky\.app\/profile|threads\.net)/i;
 	for (const u of hrefs(html, base)) {
 		if (!want.test(u)) continue;
 		if (/\/(share|intent|sharer|status\/)\b/i.test(u)) continue;
@@ -293,7 +282,11 @@ function seedRows() {
 async function enrichOne(row) {
 	const host = bare(row.host);
 	const home = (await page('https://' + host + '/')) || (await page('https://www.' + host + '/'));
-	if (!home) return Object.assign({}, row, { status: 'dead', notes: clip((row.notes ? row.notes + '; ' : '') + 'home did not load', 200) });
+	if (!home)
+		return Object.assign({}, row, {
+			status: 'dead',
+			notes: clip((row.notes ? row.notes + '; ' : '') + 'home did not load', 200),
+		});
 	const title = clip((home.html.match(/<title[^>]*>([^<]*)/i) || [])[1] || row.name, 80);
 	const links = pickLinks(home.html, home.url, host);
 	let submit = preferSubmit(row.submit_url, links.submit);
@@ -394,7 +387,10 @@ async function judgeBatch(rows) {
 		facts.push({
 			host: r.host,
 			title: clip((home.html.match(/<title[^>]*>([^<]*)/i) || [])[1], 120),
-			description: clip((home.html.match(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']*)/i) || [])[1], 200),
+			description: clip(
+				(home.html.match(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']*)/i) || [])[1],
+				200
+			),
 			text: visible(home.html).slice(0, 900),
 		});
 	}
@@ -463,7 +459,12 @@ function report(date, rows, discovered, meta = {}) {
 	for (const kind of KIND_IDS()) {
 		const list = byKind[kind] || [];
 		if (!list.length) continue;
-		lines.push(`## ${kind} — ${kindLabel(kind)}`, '', '| Host | Name | Lang | Submit | Contact | Email | Status |', '|---|---|---|---|---|---|---|');
+		lines.push(
+			`## ${kind} — ${kindLabel(kind)}`,
+			'',
+			'| Host | Name | Lang | Submit | Contact | Email | Status |',
+			'|---|---|---|---|---|---|---|'
+		);
 		for (const r of list) {
 			lines.push(
 				`| \`${r.host}\` | ${clip(r.name, 40)} | ${r.lang} | ${r.submit_url ? '[submit](' + r.submit_url + ')' : '—'} | ${r.contact_url ? '[contact](' + r.contact_url + ')' : '—'} | ${r.email || '—'} | ${r.status} |`
@@ -573,7 +574,7 @@ async function run(opts) {
 			candidates: allRows.length,
 			reachable,
 			discovered: discovered.length,
-			langs: langs.length ? langs : (opts.seedsOnly ? [] : scoutLangs),
+			langs: langs.length ? langs : opts.seedsOnly ? [] : scoutLangs,
 		},
 		Date.now()
 	);
@@ -628,7 +629,12 @@ function parseCsvLine(line) {
 }
 
 async function draftIntro(host) {
-	const row = seedRows().find((s) => s.host === bare(host)) || { host: bare(host), name: bare(host), kind: 'directory', lang: 'en' };
+	const row = seedRows().find((s) => s.host === bare(host)) || {
+		host: bare(host),
+		name: bare(host),
+		kind: 'directory',
+		lang: 'en',
+	};
 	const enriched = await enrichOne(row);
 	const text = await ai(
 		'You write short, respectful outreach for QA-lab URL Review (carlosandmunoz.com / qalabreview.com): a public URL review that finds real issues on a site. No hype, no fake flattery. Answer with plain text only.',
@@ -642,7 +648,7 @@ async function main() {
 	const [mode, ...argv] = process.argv.slice(2);
 	const langs = listArg(argv, '--langs', []);
 	const kinds = listArg(argv, '--kinds', []);
-	const per = Math.max(1, Math.min(12, Number(argVal(argv, '--per', '5')) || 5));
+	const per = Math.max(1, Math.min(12, Number(argVal(argv, '--per', '8')) || 8));
 	const limit = Math.max(1, Number(argVal(argv, '--limit', '80')) || 80);
 	const date = argVal(argv, '--date', day());
 	const dir = argVal(argv, '--dir', '');
@@ -678,7 +684,9 @@ async function main() {
 			seedsOnly: argv.includes('--seeds-only'),
 			reseeds: argv.includes('--reseeds'),
 		});
-		console.log(`Promoter scout ${date}: ${out.candidates} candidates, ${out.reachable} reachable, ${out.discovered} from AI.`);
+		console.log(
+			`Promoter scout ${date}: ${out.candidates} candidates, ${out.reachable} reachable, ${out.discovered} from AI.`
+		);
 		return;
 	}
 	if (mode === 'draft') {

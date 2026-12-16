@@ -27,18 +27,18 @@ const SCOUTS = [
 	'repo-clones',
 ];
 const ASK_EVERY_MS = {
-	tool: 7 * DAY,
-	engagement: 2 * DAY,
-	'field-sweep': 3 * DAY,
-	trending: 3 * DAY,
-	hound: 2 * DAY,
+	tool: 5 * DAY,
+	engagement: 1 * DAY,
+	'field-sweep': 2 * DAY,
+	trending: 2 * DAY,
+	hound: 1 * DAY,
 	'buffer-media': 1 * DAY,
-	promoter: 7 * DAY,
-	'agency-prospect': 7 * DAY,
-	'live-reports': 2 * DAY,
-	'pages-weight': 7 * DAY,
-	'url-run': 2 * DAY,
-	'repo-clones': 7 * DAY,
+	promoter: 5 * DAY,
+	'agency-prospect': 5 * DAY,
+	'live-reports': 1 * DAY,
+	'pages-weight': 5 * DAY,
+	'url-run': 1 * DAY,
+	'repo-clones': 5 * DAY,
 };
 
 /** Private data branches Jarvis github-work pulls into Firestore when FIREBASE_SA is missing (#5090 / #4714). */
@@ -51,7 +51,7 @@ const LEARN_BRANCHES = {
 	'buffer-media': { branch: 'buffer-media-data', file: 'buffer-media.json' },
 	'repo-clones': { branch: 'repo-clone-scout-data', file: 'repo-clones.json' },
 };
-const MAX = { lessons: 12, knowledge: 40, odds: 8, exceptions: 12, questions: 5, asked: 30 };
+const MAX = { lessons: 20, knowledge: 60, odds: 12, exceptions: 18, questions: 8, asked: 40 };
 
 const text = (v, n) =>
 	String(v === null || v === undefined ? '' : v)
@@ -236,8 +236,7 @@ function analyze(scout, stats, prior, now) {
 		if (drift) lessons.push(drift + ' arsenal drift row' + (drift === 1 ? '' : 's') + ' need a human look.');
 		if (candidates)
 			lessons.push(candidates + ' new candidate' + (candidates === 1 ? '' : 's') + '; ticket only what fits a corner.');
-		if (!drift && !candidates && !teaching)
-			lessons.push('Arsenal checked clean; no new usable candidates this week.');
+		if (!drift && !candidates && !teaching) lessons.push('Arsenal checked clean; no new usable candidates this week.');
 		if (traps)
 			lessons.push(traps + ' trap/unknown license hit' + (traps === 1 ? '' : 's') + ' kept out of the usable list.');
 		if (flags) lessons.push(flags + ' README flag' + (flags === 1 ? '' : 's') + ' on permissive/attribution hits.');
@@ -563,11 +562,11 @@ function analyze(scout, stats, prior, now) {
 		lessons.push(
 			candidates
 				? candidates +
-					' promoter candidate' +
-					(candidates === 1 ? '' : 's') +
-					' (' +
-					reachable +
-					' reachable with email/submit/contact).'
+						' promoter candidate' +
+						(candidates === 1 ? '' : 's') +
+						' (' +
+						reachable +
+						' reachable with email/submit/contact).'
 				: 'Promoter scout found no new candidates this week.'
 		);
 		if (discovered) lessons.push(discovered + ' AI-discovered host' + (discovered === 1 ? '' : 's') + ' after judge.');
@@ -623,7 +622,8 @@ function analyze(scout, stats, prior, now) {
 		});
 		exceptions.push({
 			id: 'no-auto-email',
-			reason: 'Agency scout never emails prospects; Carlos contacts from the live Sheet (#4638 / #4641). Instantly buy-click stays operational-only.',
+			reason:
+				'Agency scout never emails prospects; Carlos contacts from the live Sheet (#4638 / #4641). Instantly buy-click stays operational-only.',
 		});
 		if (!sheetOk)
 			exceptions.push({
@@ -632,7 +632,15 @@ function analyze(scout, stats, prior, now) {
 			});
 		knowledge.push({
 			key: 'agency-prospect:last',
-			text: '+' + added + ' domains · ' + rows + ' master · ' + emails + ' with email · sheet ' + (sheetOk ? 'ok' : 'skipped'),
+			text:
+				'+' +
+				added +
+				' domains · ' +
+				rows +
+				' master · ' +
+				emails +
+				' with email · sheet ' +
+				(sheetOk ? 'ok' : 'skipped'),
 			at,
 		});
 		if (added)
@@ -716,10 +724,7 @@ function analyze(scout, stats, prior, now) {
 		odds.push({
 			id: 'url-run-held',
 			p: s.ok === false ? 0.75 : 0.1,
-			claim:
-				s.ok === false
-					? 'URL report run may be held by ' + level
-					: 'URL report run answering normally',
+			claim: s.ok === false ? 'URL report run may be held by ' + level : 'URL report run answering normally',
 		});
 		exceptions.push({
 			id: 'url-run-example-canary',
@@ -765,7 +770,14 @@ function analyze(scout, stats, prior, now) {
 		if (alerts > 0 && top)
 			questions.push({
 				id: 'repo-clones:alert:' + text(top, 80).replace(/\W+/g, '-').slice(0, 60),
-				text: 'Clone scout flagged ' + top + ' (score ' + topScore + ', ' + alerts + ' alert(s)). Ticket as a commercial clone, ignore as an empty fork, or ask later?',
+				text:
+					'Clone scout flagged ' +
+					top +
+					' (score ' +
+					topScore +
+					', ' +
+					alerts +
+					' alert(s)). Ticket as a commercial clone, ignore as an empty fork, or ask later?',
 				why: 'canary or high fingerprint hit outside owned repos',
 			});
 		else if (hits > 0 && topScore >= 70 && top)

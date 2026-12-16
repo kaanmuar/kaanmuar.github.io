@@ -31,7 +31,7 @@ Jarvis **Learn** tab (web + Android) shows all scouts live and lets Carlos decid
 
 When CI lacks `FIREBASE_SERVICE_ACCOUNT`, workflows push learn JSON with `scripts/scout-learn-push.sh`; Jarvis `scoutPart` pullLearn syncs every `LEARN_BRANCHES` entry (#5090).
 
-Cadence (`ASK_EVERY_MS`): tool 7d, engagement 2d, field-sweep/trending 3d, hound 2d, buffer-media 1d, promoter/agency-prospect 7d, live-reports 2d, pages-weight 7d, repo-clones 7d.
+Cadence (`ASK_EVERY_MS`, #5340): tool 5d, engagement 1d, field-sweep/trending 2d, hound 1d, buffer-media 1d, promoter/agency-prospect 5d, live-reports 1d, pages-weight 5d, repo-clones 5d.
 
 **Coverage contract (#4714):** every `SCOUTS` id must appear in Jarvis health rows, Learn labels/panels (web+Android), and (for CLI scouts) a post-run `learnFile`+`syncFile` path with Firestore creds in CI. Aliases: `agency`→`agency-prospect`, `field`→`field-sweep`, `buffer`→`buffer-media`, `clones`→`repo-clones`.
 
