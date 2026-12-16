@@ -1,0 +1,19 @@
+# MediaMTX ingest for simulive pilot (#5334). Upstream: github.com/bluenviron/mediamtx (MIT).
+# Install the binary separately — not vendored in this repo. See infra/mediamtx/README.md.
+#
+# Publisher pushes: rtmp://127.0.0.1:1935/live  (simulive with MEDIAMTX=1)
+# Fan-out to YouTube / Telegram / LinkedIn: run scripts/live-studio/mediamtx-fanout.js print-run-on-ready
+
+logLevel: info
+
+rtmp: yes
+rtmpAddress: :1935
+
+rtsp: no
+hls: no
+webrtc: no
+
+paths:
+  live:
+    source: publisher
+    # Override via generated snippet from mediamtx-fanout.js when env RTMP keys are set.

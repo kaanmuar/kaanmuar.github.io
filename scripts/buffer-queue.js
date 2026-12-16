@@ -945,11 +945,17 @@ async function withLiveAssets(input, { fetchImpl = fetch, log = console.log } = 
 
 // calendar.csv times are Bogotá wall-clock (UTC-5, no daylight saving).
 function readCalendar(dir) {
+	const storyDensity = require('./story-density');
+	const calText = fs.readFileSync(path.join(dir, 'calendar.csv'), 'utf8');
+	let rows = storyDensity.rowsFromCsv(calText);
+	const capFile = path.join(dir, 'captions.json');
+	if (fs.existsSync(capFile)) {
+		const captions = JSON.parse(fs.readFileSync(capFile, 'utf8'));
+		rows = storyDensity.mergeStoryDensity(rows, { batchDir: dir, captions });
+	}
 	const when = {};
-	const lines = fs.readFileSync(path.join(dir, 'calendar.csv'), 'utf8').trim().split('\n').slice(1);
-	for (const line of lines) {
-		const [date, time, channel, slug] = line.split(',');
-		when[slug + '|' + channel] = new Date(date + 'T' + time + ':00-05:00').toISOString();
+	for (const row of rows) {
+		when[row.slug + '|' + row.channel] = new Date(row.date + 'T' + row.time + ':00-05:00').toISOString();
 	}
 	return when;
 }
