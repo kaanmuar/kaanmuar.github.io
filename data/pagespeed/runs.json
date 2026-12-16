@@ -1,6 +1,25 @@
 {
  "runs": [
   {
+   "at": "2026-12-16T18:28:22.545Z",
+   "run": {
+    "id": 49846228737,
+    "url": "https://github.com/kaanmuar/kaanmuar.github.io/actions/runs/49846228737"
+   },
+   "status": "failed",
+   "error": "The PageSpeed check ended with cancelled.",
+   "pages": 0,
+   "scored": 0,
+   "failed": 0,
+   "below": 0,
+   "avg": {
+    "mobile": null,
+    "desktop": null
+   },
+   "safe": null,
+   "ai": null
+  },
+  {
    "at": "2026-12-16T03:43:24.287Z",
    "run": {
     "id": 49695061609,
