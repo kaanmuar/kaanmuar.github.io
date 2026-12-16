@@ -2470,6 +2470,17 @@
     "checked": "2026-12-14T10:47:03.500Z"
    }
   ],
+  "auto-2026-12-14/01-u-etherstep-com": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "419",
+    "at": "2026-12-16T03:50:55.989Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/419",
+    "checked": "2026-12-16T03:51:04.071Z"
+   }
+  ],
   "auto-2026-12-14/03-u-mcarchitects-it": [
    {
     "channel": "telegram",
@@ -3616,6 +3627,17 @@
     "result": "sent",
     "url": "https://t.me/qalab_live/392",
     "checked": "2026-12-14T15:18:17.631Z"
+   }
+  ],
+  "problem-seeds-2026-12b/05-seed-15-full-stack": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "418",
+    "at": "2026-12-16T03:50:48.241Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/418",
+    "checked": "2026-12-16T03:50:55.989Z"
    }
   ],
   "promo-social-hub-2026-10/11-clips-pt": [
