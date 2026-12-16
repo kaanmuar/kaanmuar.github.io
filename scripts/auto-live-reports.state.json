@@ -1,10 +1,10 @@
 {
- "since": "2026-12-16T00:20:46.001Z",
+ "since": "2026-12-16T05:00:45.085Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
   "uber.com": "2026-10-22",
-  "mercadolibre.com.co": "2026-10-22",
+  "mercadolibre.com.co": "2026-12-16",
   "whatsapp.com": "2026-10-22",
   "telegram.com": "2026-10-22",
   "lamega.com.co": "2026-10-22",
@@ -883,14 +883,29 @@
   "msdmanuals.com": "2026-12-16",
   "multimax.net": "2026-12-16",
   "multiples.vc": "2026-12-16",
-  "mtb.com": "2026-12-16"
+  "mtb.com": "2026-12-16",
+  "multirental.cl": "2026-12-16",
+  "multiservicios-de-pl.com": "2026-12-16",
+  "multitravel.com.ar": "2026-12-16",
+  "mundoperfecto.net": "2026-12-16",
+  "myarubaguide.com": "2026-12-16",
+  "mundocelldecolombia.com": "2026-12-16",
+  "murtexelectric.ca": "2026-12-16",
+  "musicalvienna.at": "2026-12-16",
+  "mvola.mg": "2026-12-16",
+  "mvr.bg": "2026-12-16",
+  "my-elektrik.de": "2026-12-16"
  },
  "recent": [
-  "seo-broken-links",
-  "a11y-labels",
-  "a11y-labels",
-  "seo-broken-links",
-  "a11y-labels"
+  "geo-entity",
+  "ax-button-name--css-main-nav-item-nth-child-1-toggler-wrapper-ma",
+  "a11y-alt",
+  "a11y-alt",
+  "an-firing"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2026-12-16",
+  "count": 12,
+  "at": "2026-12-16T05:15:11.889Z"
+ }
 }

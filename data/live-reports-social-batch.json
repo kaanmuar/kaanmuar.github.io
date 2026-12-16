@@ -1,0 +1,405 @@
+{
+ "batch": "auto-2026-12-16",
+ "at": "2026-12-16T05:15:11.824Z",
+ "posts": [
+  {
+   "id": "u-multirental-cl",
+   "host": "multirental.cl",
+   "title": [
+    "multirental.cl: {overall}.",
+    "*The gap: pinch-zoom.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But the viewport stops people from zooming.",
+   "action": "Remove maximum-scale and user-scalable=no from the viewport tag. People need to zoom.",
+   "tags": [
+    "Accessibility",
+    "Zoom",
+    "MobileUX"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-16T00:21:12.837Z",
+   "pages": 20,
+   "overall": 39,
+   "areas": {
+    "SEO": 59,
+    "GEO": 77,
+    "Analytics": 62,
+    "Security": 0,
+    "Accessibility": 0,
+    "Performance": 47
+   },
+   "fixLines": [
+    "Remove user-scalable=no and maximum-scale from the viewport tag."
+   ],
+   "caseId": "",
+   "status": "pending"
+  },
+  {
+   "id": "u-multiservicios-de-pl-com",
+   "host": "multiservicios-de-pl.com",
+   "title": [
+    "Scored {overall} of 100.",
+    "*The gap: alt text.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But images must have alternative text.",
+   "action": "Describe what each image shows in its alt attribute, and use alt=\"\" on purely decorative ones.",
+   "tags": [
+    "Accessibility",
+    "A11y",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-16T00:21:42.724Z",
+   "pages": 5,
+   "overall": 58,
+   "areas": {
+    "SEO": 67,
+    "GEO": 85,
+    "Analytics": 71,
+    "Security": 15,
+    "Accessibility": 31,
+    "Performance": 91
+   },
+   "fixLines": [
+    "// A11Y-01: Images on www.multiservicios-de-pl.com…",
+    "await page.goto(BASE + \"/\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "A11Y-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-multitravel-com-ar",
+   "host": "multitravel.com.ar",
+   "title": [
+    "multitravel.com.ar: {overall}.",
+    "*The gap: pinch-zoom.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But the viewport stops people from zooming.",
+   "action": "Remove maximum-scale and user-scalable=no from the viewport tag. People need to zoom.",
+   "tags": [
+    "Accessibility",
+    "Zoom",
+    "MobileUX"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-16T00:22:27.637Z",
+   "pages": 20,
+   "overall": 49,
+   "areas": {
+    "SEO": 15,
+    "GEO": 77,
+    "Analytics": 62,
+    "Security": 1,
+    "Accessibility": 67,
+    "Performance": 85
+   },
+   "fixLines": [
+    "Remove user-scalable=no and maximum-scale from the viewport tag."
+   ],
+   "caseId": "",
+   "status": "pending"
+  },
+  {
+   "id": "u-mercadolibre-com-co",
+   "host": "mercadolibre.com.co",
+   "title": [
+    "mercadolibre.com.co: {overall}.",
+    "*The gap: AI crawler access.*"
+   ],
+   "body": "Every internal link that was opened answered, and model-training crawlers are blocked by choice. But 5 AI answer or search crawlers are blocked.",
+   "action": "Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training crawlers.",
+   "tags": [
+    "GEO",
+    "AISearch",
+    "RobotsTxt"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-16T00:22:55.987Z",
+   "pages": 20,
+   "overall": 36,
+   "areas": {
+    "SEO": 0,
+    "GEO": 47,
+    "Analytics": 5,
+    "Security": 54,
+    "Accessibility": 15,
+    "Performance": 85
+   },
+   "fixLines": [
+    "// GEO-01: AI answer and search crawlers may read…",
+    "expect(await res.text()).not.toMatch(new RegExp(\"^user-agent:\\\\s*(?:OAI-SearchBot|ChatGP"
+   ],
+   "caseId": "GEO-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-mundoperfecto-net",
+   "host": "mundoperfecto.net",
+   "title": [
+    "mundoperfecto.net: {overall}.",
+    "*The gap: form labels.*"
+   ],
+   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But 28 form controls have no label.",
+   "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
+   "tags": [
+    "Accessibility",
+    "Forms",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-16T00:30:49.906Z",
+   "pages": 20,
+   "overall": 49,
+   "areas": {
+    "SEO": 40,
+    "GEO": 72,
+    "Analytics": 92,
+    "Security": 17,
+    "Accessibility": 11,
+    "Performance": 77
+   },
+   "fixLines": [
+    "// FM-01: Fields on…",
+    "await page.goto(BASE + \"/articles/fortune-ox-casino-mx-pasos-para-registrarse-en-linea/\"",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "FM-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-myarubaguide-com",
+   "host": "myarubaguide.com",
+   "title": [
+    "myarubaguide.com: {overall}.",
+    "*The gap: schema fields.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 20 structured data items miss a property Google expects.",
+   "action": "Fill the required properties of each JSON-LD type, then test it in the Rich Results Test.",
+   "tags": [
+    "StructuredData",
+    "SEO",
+    "GEO"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-16T00:31:27.773Z",
+   "pages": 20,
+   "overall": 62,
+   "areas": {
+    "SEO": 78,
+    "GEO": 85,
+    "Analytics": 55,
+    "Security": 53,
+    "Accessibility": 14,
+    "Performance": 85
+   },
+   "fixLines": [
+    "// CT-04: Structured data on…",
+    "await page.goto(BASE + \"/\");",
+    "expect(found).toBeGreaterThanOrEqual(1);"
+   ],
+   "caseId": "CT-04",
+   "status": "pending"
+  },
+  {
+   "id": "u-mundocelldecolombia-com",
+   "host": "mundocelldecolombia.com",
+   "title": [
+    "Scored {overall} of 100.",
+    "*The gap: form labels.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 2 form controls have no label.",
+   "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
+   "tags": [
+    "Accessibility",
+    "Forms",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-16T00:32:38.007Z",
+   "pages": 2,
+   "overall": 60,
+   "areas": {
+    "SEO": 70,
+    "GEO": 69,
+    "Analytics": 54,
+    "Security": 38,
+    "Accessibility": 45,
+    "Performance": 85
+   },
+   "fixLines": [
+    "// FM-01: Fields on www.mundocelldecolombia.com…",
+    "await page.goto(BASE + \"/\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "FM-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-murtexelectric-ca",
+   "host": "murtexelectric.ca",
+   "title": [
+    "murtexelectric.ca: {overall}.",
+    "*The gap: measurement.*"
+   ],
+   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But tracking starts on load and no banner asks first.",
+   "action": "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads. Block third-party embeds until the visitor agrees.",
+   "tags": [
+    "Analytics",
+    "QA",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-16T00:35:49.295Z",
+   "pages": 20,
+   "overall": 57,
+   "areas": {
+    "SEO": 81,
+    "GEO": 85,
+    "Analytics": 64,
+    "Security": 39,
+    "Accessibility": 0,
+    "Performance": 77
+   },
+   "fixLines": [
+    "// AN-01: Analytics tags on…",
+    "// expect(…) — open the report for the full Playwright sample"
+   ],
+   "caseId": "AN-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-musicalvienna-at",
+   "host": "musicalvienna.at",
+   "title": [
+    "musicalvienna.at: {overall}.",
+    "*The gap: alt text.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 31 images have no alt attribute.",
+   "action": "Describe what each image shows in its alt attribute, and use alt=\"\" on purely decorative ones.",
+   "tags": [
+    "Accessibility",
+    "A11y",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-16T00:37:23.419Z",
+   "pages": 20,
+   "overall": 41,
+   "areas": {
+    "SEO": 45,
+    "GEO": 77,
+    "Analytics": 86,
+    "Security": 0,
+    "Accessibility": 20,
+    "Performance": 38
+   },
+   "fixLines": [
+    "// A11Y-01: Images on www.musicalvienna.at expose…",
+    "await page.goto(BASE + \"/de/vbw-junges-musical\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "A11Y-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-mvola-mg",
+   "host": "mvola.mg",
+   "title": [
+    "mvola.mg: {overall}.",
+    "*The gap: alt text.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 60 images have no alt attribute.",
+   "action": "Describe what each image shows in its alt attribute, and use alt=\"\" on purely decorative ones.",
+   "tags": [
+    "Accessibility",
+    "A11y",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-16T00:38:17.492Z",
+   "pages": 20,
+   "overall": 47,
+   "areas": {
+    "SEO": 65,
+    "GEO": 85,
+    "Analytics": 59,
+    "Security": 0,
+    "Accessibility": 18,
+    "Performance": 69
+   },
+   "fixLines": [
+    "// A11Y-01: Images on mvola.mg expose a text…",
+    "await page.goto(BASE + \"/\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "A11Y-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-mvr-bg",
+   "host": "mvr.bg",
+   "title": [
+    "mvr.bg: {overall}.",
+    "*The gap: accessibility.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But buttons must have discernible text.",
+   "action": "Give each icon button visible text or an aria-label.",
+   "tags": [
+    "Accessibility",
+    "QA",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-16T00:38:57.325Z",
+   "pages": 20,
+   "overall": 54,
+   "areas": {
+    "SEO": 53,
+    "GEO": 77,
+    "Analytics": 77,
+    "Security": 53,
+    "Accessibility": 0,
+    "Performance": 70
+   },
+   "fixLines": [
+    "Give each icon button visible text or an aria-label."
+   ],
+   "caseId": "",
+   "status": "pending"
+  },
+  {
+   "id": "u-my-elektrik-de",
+   "host": "my-elektrik.de",
+   "title": [
+    "my-elektrik.de: {overall}.",
+    "*The gap: who runs the site.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But no Organization or Person entity describes who is behind the site.",
+   "action": "Add one Organization block with name, url, logo, and sameAs links. AI answers use it to name you.",
+   "tags": [
+    "GEO",
+    "StructuredData",
+    "AISearch"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-16T00:40:23.189Z",
+   "pages": 14,
+   "overall": 81,
+   "areas": {
+    "SEO": 75,
+    "GEO": 77,
+    "Analytics": 97,
+    "Security": 69,
+    "Accessibility": 83,
+    "Performance": 91
+   },
+   "fixLines": [
+    "// GEO-04: An Organization or Person entity names…",
+    "expect(await res.text()).toMatch(new RegExp(\"@type.{1,6}(?:\\\\w*Organization|Corporation|"
+   ],
+   "caseId": "GEO-04",
+   "status": "pending"
+  }
+ ]
+}

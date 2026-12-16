@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-16T00:30:21.581Z",
+ "updatedAt": "2026-12-16T05:23:31.755Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -4188,6 +4188,11 @@
     "views": 1
    }
   },
+  "auto-2026-12-14/01-u-etherstep-com": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-14/03-u-mcarchitects-it": {
    "telegram": {
     "views": 1
@@ -5442,6 +5447,11 @@
     "views": 1
    }
   },
+  "live/2026-12-16": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "problem-seeds-2026-12/01-seed-01-traffic-flat": {
    "telegram": {
     "views": 1
@@ -5577,6 +5587,11 @@
    }
   },
   "problem-seeds-2026-12b/04-seed-14-mcp-auth": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "problem-seeds-2026-12b/05-seed-15-full-stack": {
    "telegram": {
     "views": 1
    }
@@ -6918,7 +6933,7 @@
     "impressions": 3
    },
    "telegram": {
-    "views": 389
+    "views": 390
    },
    "reddit": {
     "likes": 1
@@ -7299,17 +7314,17 @@
  },
  "pages": {
   "Facebook Page": {
-   "asked": 559,
-   "answered": 545,
-   "insights": 545,
-   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"AqpXb8zYTG0oHpLNlxzDP8M\"}"
+   "asked": 567,
+   "answered": 547,
+   "insights": 547,
+   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"AhX0hLkXnUGQTb7IJZuqbKS\"}"
   }
  },
  "channels": {
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2026-12-16T00:30:21.581Z",
+   "at": "2026-12-16T05:23:31.755Z",
    "history": [
     {
      "date": "2026-11-05",

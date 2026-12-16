@@ -1,81 +1,12 @@
 {
  "batch": "auto-2026-12-16",
- "at": "2026-12-16T00:23:01.465Z",
+ "at": "2026-12-16T05:15:11.824Z",
  "posts": [
   {
-   "id": "u-movie-af",
-   "host": "movie.af",
+   "id": "u-multirental-cl",
+   "host": "multirental.cl",
    "title": [
-    "movie.af: {overall}.",
-    "*The gap: real-user speed.*"
-   ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But core Web Vitals fail for real visitors.",
-   "action": "Start with the largest image on the first screen: size it, compress it, and preload it.",
-   "tags": [
-    "WebPerformance",
-    "CoreWebVitals",
-    "LCP"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-16T00:00:58.772Z",
-   "pages": 15,
-   "overall": 40,
-   "areas": {
-    "SEO": 45,
-    "GEO": 61,
-    "Analytics": 89,
-    "Security": 8,
-    "Accessibility": 37,
-    "Performance": 16
-   },
-   "fixLines": [
-    "// PF-01: movie.af/fa arrives inside an 800 ms…",
-    "expect(res.status()).toBeLessThan(400);",
-    "expect(Date.now() - started).toBeLessThan(800);",
-    "expect(body.length).toBeLessThan(1500000);"
-   ],
-   "caseId": "PF-01",
-   "status": "pending"
-  },
-  {
-   "id": "u-movieboxapks-app",
-   "host": "movieboxapks.app",
-   "title": [
-    "movieboxapks.app: {overall}.",
-    "*The gap: consent.*"
-   ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking tags load with no consent tool in the page.",
-   "action": "Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.",
-   "tags": [
-    "Analytics",
-    "Privacy",
-    "GA4"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-16T00:01:17.327Z",
-   "pages": 6,
-   "overall": 76,
-   "areas": {
-    "SEO": 75,
-    "GEO": 85,
-    "Analytics": 70,
-    "Security": 46,
-    "Accessibility": 89,
-    "Performance": 94
-   },
-   "fixLines": [
-    "// PR-03: A consent notice on movieboxapks.app…",
-    "await page.goto(BASE + \"/\");",
-    "expect(await page.evaluate((wait) => new Promise((resolve) => setTimeout(resolve, wait))"
-   ],
-   "caseId": "PR-03",
-   "status": "pending"
-  },
-  {
-   "id": "u-movieboxhd-net",
-   "host": "movieboxhd.net",
-   "title": [
-    "movieboxhd.net: {overall}.",
+    "multirental.cl: {overall}.",
     "*The gap: pinch-zoom.*"
    ],
    "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But the viewport stops people from zooming.",
@@ -86,15 +17,15 @@
     "MobileUX"
    ],
    "scope": "Requested",
-   "fetchedAt": "2026-12-16T00:02:05.345Z",
+   "fetchedAt": "2026-12-16T00:21:12.837Z",
    "pages": 20,
-   "overall": 57,
+   "overall": 39,
    "areas": {
-    "SEO": 73,
-    "GEO": 85,
-    "Analytics": 74,
+    "SEO": 59,
+    "GEO": 77,
+    "Analytics": 62,
     "Security": 0,
-    "Accessibility": 76,
+    "Accessibility": 0,
     "Performance": 47
    },
    "fixLines": [
@@ -104,78 +35,112 @@
    "status": "pending"
   },
   {
-   "id": "u-movinglake-com",
-   "host": "movinglake.com",
+   "id": "u-multiservicios-de-pl-com",
+   "host": "multiservicios-de-pl.com",
    "title": [
-    "movinglake.com: {overall}.",
-    "*The gap: image formats.*"
+    "Scored {overall} of 100.",
+    "*The gap: alt text.*"
    ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 13 images are not served as WebP or AVIF.",
-   "action": "Serve WebP or AVIF from the CDN or image service; it is about 30% smaller than JPEG at the same quality.",
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But images must have alternative text.",
+   "action": "Describe what each image shows in its alt attribute, and use alt=\"\" on purely decorative ones.",
    "tags": [
-    "WebPerformance",
-    "Images",
-    "WebP"
+    "Accessibility",
+    "A11y",
+    "WebDev"
    ],
    "scope": "Requested",
-   "fetchedAt": "2026-12-16T00:02:28.806Z",
-   "pages": 20,
-   "overall": 64,
+   "fetchedAt": "2026-12-16T00:21:42.724Z",
+   "pages": 5,
+   "overall": 58,
    "areas": {
-    "SEO": 69,
-    "GEO": 80,
-    "Analytics": 85,
-    "Security": 54,
-    "Accessibility": 27,
-    "Performance": 75
+    "SEO": 67,
+    "GEO": 85,
+    "Analytics": 71,
+    "Security": 15,
+    "Accessibility": 31,
+    "Performance": 91
    },
    "fixLines": [
-    "Serve WebP or AVIF through the CDN or image service, or with <picture> and a JPEG or PNG fallback."
+    "// A11Y-01: Images on www.multiservicios-de-pl.com…",
+    "await page.goto(BASE + \"/\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "A11Y-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-multitravel-com-ar",
+   "host": "multitravel.com.ar",
+   "title": [
+    "multitravel.com.ar: {overall}.",
+    "*The gap: pinch-zoom.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But the viewport stops people from zooming.",
+   "action": "Remove maximum-scale and user-scalable=no from the viewport tag. People need to zoom.",
+   "tags": [
+    "Accessibility",
+    "Zoom",
+    "MobileUX"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-16T00:22:27.637Z",
+   "pages": 20,
+   "overall": 49,
+   "areas": {
+    "SEO": 15,
+    "GEO": 77,
+    "Analytics": 62,
+    "Security": 1,
+    "Accessibility": 67,
+    "Performance": 85
+   },
+   "fixLines": [
+    "Remove user-scalable=no and maximum-scale from the viewport tag."
    ],
    "caseId": "",
    "status": "pending"
   },
   {
-   "id": "u-mq-edu-au",
-   "host": "mq.edu.au",
+   "id": "u-mercadolibre-com-co",
+   "host": "mercadolibre.com.co",
    "title": [
-    "mq.edu.au: {overall}.",
-    "*The gap: measurement.*"
+    "mercadolibre.com.co: {overall}.",
+    "*The gap: AI crawler access.*"
    ],
-   "body": "Every external link that was checked answered, and AI answer and search crawlers may read the start page. But tracking starts on load and no banner asks first.",
-   "action": "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads. Block third-party embeds until the visitor agrees.",
+   "body": "Every internal link that was opened answered, and model-training crawlers are blocked by choice. But 5 AI answer or search crawlers are blocked.",
+   "action": "Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training crawlers.",
    "tags": [
-    "Analytics",
-    "QA",
-    "WebDev"
+    "GEO",
+    "AISearch",
+    "RobotsTxt"
    ],
    "scope": "Requested",
-   "fetchedAt": "2026-12-16T00:04:00.905Z",
+   "fetchedAt": "2026-12-16T00:22:55.987Z",
    "pages": 20,
-   "overall": 59,
+   "overall": 36,
    "areas": {
-    "SEO": 70,
-    "GEO": 77,
-    "Analytics": 35,
-    "Security": 32,
-    "Accessibility": 86,
-    "Performance": 55
+    "SEO": 0,
+    "GEO": 47,
+    "Analytics": 5,
+    "Security": 54,
+    "Accessibility": 15,
+    "Performance": 85
    },
    "fixLines": [
-    "// AN-01: Analytics tags on www.mq.edu.au wait…",
-    "// expect(…) — open the report for the full Playwright sample"
+    "// GEO-01: AI answer and search crawlers may read…",
+    "expect(await res.text()).not.toMatch(new RegExp(\"^user-agent:\\\\s*(?:OAI-SearchBot|ChatGP"
    ],
-   "caseId": "AN-01",
+   "caseId": "GEO-01",
    "status": "pending"
   },
   {
-   "id": "u-mqm-az",
-   "host": "mqm.az",
+   "id": "u-mundoperfecto-net",
+   "host": "mundoperfecto.net",
    "title": [
-    "mqm.az: {overall}.",
+    "mundoperfecto.net: {overall}.",
     "*The gap: form labels.*"
    ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 1 form control has no label.",
+   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But 28 form controls have no label.",
    "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
    "tags": [
     "Accessibility",
@@ -183,65 +148,67 @@
     "A11y"
    ],
    "scope": "Requested",
-   "fetchedAt": "2026-12-16T00:04:19.627Z",
+   "fetchedAt": "2026-12-16T00:30:49.906Z",
    "pages": 20,
-   "overall": 60,
+   "overall": 49,
    "areas": {
-    "SEO": 69,
-    "GEO": 85,
-    "Analytics": 77,
-    "Security": 38,
-    "Accessibility": 16,
-    "Performance": 85
+    "SEO": 40,
+    "GEO": 72,
+    "Analytics": 92,
+    "Security": 17,
+    "Accessibility": 11,
+    "Performance": 77
    },
    "fixLines": [
-    "// FM-01",
-    "Pair each control with <label for>, wrap it in a label, or add aria-labe"
+    "// FM-01: Fields on…",
+    "await page.goto(BASE + \"/articles/fortune-ox-casino-mx-pasos-para-registrarse-en-linea/\"",
+    "expect(found).toBe(0);"
    ],
    "caseId": "FM-01",
    "status": "pending"
   },
   {
-   "id": "u-mrplomero-01-com",
-   "host": "mrplomero-01.com",
+   "id": "u-myarubaguide-com",
+   "host": "myarubaguide.com",
    "title": [
-    "mrplomero-01.com: {overall}.",
-    "*The gap: measurement.*"
+    "myarubaguide.com: {overall}.",
+    "*The gap: schema fields.*"
    ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking starts on load and no banner asks first.",
-   "action": "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads. Block third-party embeds until the visitor agrees.",
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 20 structured data items miss a property Google expects.",
+   "action": "Fill the required properties of each JSON-LD type, then test it in the Rich Results Test.",
    "tags": [
-    "Analytics",
-    "QA",
-    "WebDev"
+    "StructuredData",
+    "SEO",
+    "GEO"
    ],
    "scope": "Requested",
-   "fetchedAt": "2026-12-16T00:05:52.279Z",
-   "pages": 2,
-   "overall": 69,
+   "fetchedAt": "2026-12-16T00:31:27.773Z",
+   "pages": 20,
+   "overall": 62,
    "areas": {
-    "SEO": 94,
-    "GEO": 94,
-    "Analytics": 71,
-    "Security": 54,
-    "Accessibility": 66,
-    "Performance": 39
+    "SEO": 78,
+    "GEO": 85,
+    "Analytics": 55,
+    "Security": 53,
+    "Accessibility": 14,
+    "Performance": 85
    },
    "fixLines": [
-    "// AN-01",
-    "Hold every tag until consent, or set Google Consent Mode v2 defaults to "
+    "// CT-04: Structured data on…",
+    "await page.goto(BASE + \"/\");",
+    "expect(found).toBeGreaterThanOrEqual(1);"
    ],
-   "caseId": "AN-01",
+   "caseId": "CT-04",
    "status": "pending"
   },
   {
-   "id": "u-mrsplashplumbing-com-au",
-   "host": "mrsplashplumbing.com.au",
+   "id": "u-mundocelldecolombia-com",
+   "host": "mundocelldecolombia.com",
    "title": [
     "Scored {overall} of 100.",
     "*The gap: form labels.*"
    ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 45 form controls have no label.",
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 2 form controls have no label.",
    "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
    "tags": [
     "Accessibility",
@@ -249,156 +216,189 @@
     "A11y"
    ],
    "scope": "Requested",
-   "fetchedAt": "2026-12-16T00:07:22.164Z",
-   "pages": 20,
-   "overall": 63,
+   "fetchedAt": "2026-12-16T00:32:38.007Z",
+   "pages": 2,
+   "overall": 60,
    "areas": {
-    "SEO": 91,
-    "GEO": 85,
-    "Analytics": 43,
-    "Security": 77,
-    "Accessibility": 11,
-    "Performance": 62
-   },
-   "fixLines": [
-    "// FM-01: Fields on…",
-    "await page.goto(BASE + \"/drain-camera-inspection/\");",
-    "expect(found).toBe(0);"
-   ],
-   "caseId": "FM-01",
-   "status": "pending"
-  },
-  {
-   "id": "u-msdmanuals-com",
-   "host": "msdmanuals.com",
-   "title": [
-    "msdmanuals.com: {overall}.",
-    "*The gap: broken links.*"
-   ],
-   "body": "Every external link that was checked answered, and AI answer and search crawlers may read the start page. But 1 internal link leads to an error.",
-   "action": "Check your own links after each release, and fix or redirect every one that answers 404.",
-   "tags": [
-    "SEO",
-    "BrokenLinks",
-    "QA"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-16T00:07:56.022Z",
-   "pages": 20,
-   "overall": 39,
-   "areas": {
-    "SEO": 9,
-    "GEO": 80,
-    "Analytics": 29,
-    "Security": 31,
-    "Accessibility": 0,
+    "SEO": 70,
+    "GEO": 69,
+    "Analytics": 54,
+    "Security": 38,
+    "Accessibility": 45,
     "Performance": 85
    },
    "fixLines": [
-    "// FN-06: Every page analyzed on…",
-    "// expect(…) — open the report for the full Playwright sample"
-   ],
-   "caseId": "FN-06",
-   "status": "pending"
-  },
-  {
-   "id": "u-multimax-net",
-   "host": "multimax.net",
-   "title": [
-    "multimax.net: {overall}.",
-    "*The gap: form labels.*"
-   ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 65 form controls have no label.",
-   "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
-   "tags": [
-    "Accessibility",
-    "Forms",
-    "A11y"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-16T00:16:40.512Z",
-   "pages": 20,
-   "overall": 52,
-   "areas": {
-    "SEO": 78,
-    "GEO": 69,
-    "Analytics": 62,
-    "Security": 53,
-    "Accessibility": 0,
-    "Performance": 54
-   },
-   "fixLines": [
-    "// FM-01: Fields on…",
-    "await page.goto(BASE + \"/account/login\");",
+    "// FM-01: Fields on www.mundocelldecolombia.com…",
+    "await page.goto(BASE + \"/\");",
     "expect(found).toBe(0);"
    ],
    "caseId": "FM-01",
    "status": "pending"
   },
   {
-   "id": "u-multiples-vc",
-   "host": "multiples.vc",
+   "id": "u-murtexelectric-ca",
+   "host": "murtexelectric.ca",
    "title": [
-    "multiples.vc: {overall}.",
-    "*The gap: form labels.*"
+    "murtexelectric.ca: {overall}.",
+    "*The gap: measurement.*"
    ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 19 form controls have no label.",
-   "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
+   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But tracking starts on load and no banner asks first.",
+   "action": "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads. Block third-party embeds until the visitor agrees.",
    "tags": [
-    "Accessibility",
-    "Forms",
-    "A11y"
+    "Analytics",
+    "QA",
+    "WebDev"
    ],
    "scope": "Requested",
-   "fetchedAt": "2026-12-16T00:17:08.314Z",
+   "fetchedAt": "2026-12-16T00:35:49.295Z",
    "pages": 20,
-   "overall": 63,
+   "overall": 57,
    "areas": {
     "SEO": 81,
-    "GEO": 88,
-    "Analytics": 97,
+    "GEO": 85,
+    "Analytics": 64,
     "Security": 39,
     "Accessibility": 0,
-    "Performance": 85
+    "Performance": 77
    },
    "fixLines": [
-    "// FM-01",
-    "Pair each control with <label for>, wrap it in a label, or add aria-labe"
+    "// AN-01: Analytics tags on…",
+    "// expect(…) — open the report for the full Playwright sample"
    ],
-   "caseId": "FM-01",
+   "caseId": "AN-01",
    "status": "pending"
   },
   {
-   "id": "u-mtb-com",
-   "host": "mtb.com",
+   "id": "u-musicalvienna-at",
+   "host": "musicalvienna.at",
    "title": [
-    "mtb.com: {overall}.",
-    "*The gap: broken links.*"
+    "musicalvienna.at: {overall}.",
+    "*The gap: alt text.*"
    ],
-   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But 4 internal links lead to an error.",
-   "action": "Check your own links after each release, and fix or redirect every one that answers 404.",
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 31 images have no alt attribute.",
+   "action": "Describe what each image shows in its alt attribute, and use alt=\"\" on purely decorative ones.",
    "tags": [
-    "SEO",
-    "BrokenLinks",
-    "QA"
+    "Accessibility",
+    "A11y",
+    "WebDev"
    ],
    "scope": "Requested",
-   "fetchedAt": "2026-12-16T00:18:05.353Z",
+   "fetchedAt": "2026-12-16T00:37:23.419Z",
    "pages": 20,
-   "overall": 48,
+   "overall": 41,
    "areas": {
-    "SEO": 0,
-    "GEO": 85,
-    "Analytics": 16,
-    "Security": 85,
-    "Accessibility": 44,
-    "Performance": 47
+    "SEO": 45,
+    "GEO": 77,
+    "Analytics": 86,
+    "Security": 0,
+    "Accessibility": 20,
+    "Performance": 38
    },
    "fixLines": [
-    "// FN-06: Every page analyzed on www.mtb.com…",
-    "// expect(…) — open the report for the full Playwright sample"
+    "// A11Y-01: Images on www.musicalvienna.at expose…",
+    "await page.goto(BASE + \"/de/vbw-junges-musical\");",
+    "expect(found).toBe(0);"
    ],
-   "caseId": "FN-06",
+   "caseId": "A11Y-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-mvola-mg",
+   "host": "mvola.mg",
+   "title": [
+    "mvola.mg: {overall}.",
+    "*The gap: alt text.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 60 images have no alt attribute.",
+   "action": "Describe what each image shows in its alt attribute, and use alt=\"\" on purely decorative ones.",
+   "tags": [
+    "Accessibility",
+    "A11y",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-16T00:38:17.492Z",
+   "pages": 20,
+   "overall": 47,
+   "areas": {
+    "SEO": 65,
+    "GEO": 85,
+    "Analytics": 59,
+    "Security": 0,
+    "Accessibility": 18,
+    "Performance": 69
+   },
+   "fixLines": [
+    "// A11Y-01: Images on mvola.mg expose a text…",
+    "await page.goto(BASE + \"/\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "A11Y-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-mvr-bg",
+   "host": "mvr.bg",
+   "title": [
+    "mvr.bg: {overall}.",
+    "*The gap: accessibility.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But buttons must have discernible text.",
+   "action": "Give each icon button visible text or an aria-label.",
+   "tags": [
+    "Accessibility",
+    "QA",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-16T00:38:57.325Z",
+   "pages": 20,
+   "overall": 54,
+   "areas": {
+    "SEO": 53,
+    "GEO": 77,
+    "Analytics": 77,
+    "Security": 53,
+    "Accessibility": 0,
+    "Performance": 70
+   },
+   "fixLines": [
+    "Give each icon button visible text or an aria-label."
+   ],
+   "caseId": "",
+   "status": "pending"
+  },
+  {
+   "id": "u-my-elektrik-de",
+   "host": "my-elektrik.de",
+   "title": [
+    "my-elektrik.de: {overall}.",
+    "*The gap: who runs the site.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But no Organization or Person entity describes who is behind the site.",
+   "action": "Add one Organization block with name, url, logo, and sameAs links. AI answers use it to name you.",
+   "tags": [
+    "GEO",
+    "StructuredData",
+    "AISearch"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-16T00:40:23.189Z",
+   "pages": 14,
+   "overall": 81,
+   "areas": {
+    "SEO": 75,
+    "GEO": 77,
+    "Analytics": 97,
+    "Security": 69,
+    "Accessibility": 83,
+    "Performance": 91
+   },
+   "fixLines": [
+    "// GEO-04: An Organization or Person entity names…",
+    "expect(await res.text()).toMatch(new RegExp(\"@type.{1,6}(?:\\\\w*Organization|Corporation|"
+   ],
+   "caseId": "GEO-04",
    "status": "pending"
   }
  ]
