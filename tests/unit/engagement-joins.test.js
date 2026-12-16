@@ -237,8 +237,8 @@ test('posts the Mac read on Telegram and Reddit are marked as its own, and group
 	const pool = E.discoveryForRun(NOW);
 	assert.equal(
 		plan.topics.length,
-		pool.length + Math.floor(pool.length / 4),
-		'topic searches per slot plus student ones (#3613)'
+		pool.length + Math.floor(pool.length / 3),
+		'topic searches per slot plus student ones (#3613 / #5340)'
 	);
 	assert.deepEqual(
 		plan.groups.reddit.map((g) => g.q),

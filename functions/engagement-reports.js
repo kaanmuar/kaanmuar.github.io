@@ -40,7 +40,7 @@ const E = require('./engagement');
 const DAY = 24 * 3600000;
 const SITE_GAP = 30 * DAY;
 const SHOW_SCORE = 80;
-const PER_RUN = 4;
+const PER_RUN = 6;
 const MAX_AGE_HOURS = 7 * 24;
 const LONG_LINK = 60;
 const CAMPAIGN = 'report-reply';
@@ -65,10 +65,10 @@ const GENERIC =
 
 const RERUN_MIN = 3;
 const BACK_DAYS = 90;
-const RERUN_PER_RUN = 4;
+const RERUN_PER_RUN = 6;
 
 const WEAK = 70;
-const LOOSE_PER_RUN = 4;
+const LOOSE_PER_RUN = 6;
 /** Niche/problem searches handed to the Mac when named Live Report queries are not enough (#3613). */
 const LOOSE_MAC_BUDGET = 2;
 const LOOSE_WORTH = 0.75;
@@ -432,9 +432,7 @@ function targets(index) {
 				.sort((a, b) => a[1] - b[1]);
 			const host = bare(r.host);
 			const country = clip(r.country, 4).toUpperCase();
-			const trustGrade = /^[A-F][+-]?$/.test(String(r.trustGrade || '').trim())
-				? String(r.trustGrade).trim()
-				: '';
+			const trustGrade = /^[A-F][+-]?$/.test(String(r.trustGrade || '').trim()) ? String(r.trustGrade).trim() : '';
 			const trustScore = trustGrade && Number.isFinite(Number(r.trustScore)) ? Math.round(Number(r.trustScore)) : null;
 			return {
 				id: clip(r.id, 80),

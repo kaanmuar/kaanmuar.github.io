@@ -169,7 +169,7 @@ function withTag(reply, tag, limit) {
 }
 
 /** A post trending hard on its network: worth a read even with no keyword in it. s: the score row from engagement.js. */
-const VIRAL_TREND = 4;
+const VIRAL_TREND = 3;
 const viral = (post, s) => (Number(s.trend) || 0) >= VIRAL_TREND && String(post.text || post.title || '').length >= 40;
 
 /** Why a thread is a person or brand under attack, or "". */

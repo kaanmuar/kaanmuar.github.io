@@ -78,7 +78,7 @@ fun LearnScreen(s: UiState, vm: JarvisViewModel, modifier: Modifier = Modifier) 
             }
             LearnCharts(board)
             LearnGuidesAppend(s, vm)
-            Muted("Learning is for you and the scouts only — never public posts or tool-scout PR bodies. Cadence: tool 7d · engagement 2d · field & trending 3d · hound 2d · buffer-media 1d · promoter & agency-prospect 7d · live-reports 2d · pages-weight 7d · repo-clones 7d.")
+            Muted("Learning is for you and the scouts only — never public posts or tool-scout PR bodies. Cadence (#5340): tool 5d · engagement 1d · field & trending 2d · hound 1d · buffer-media 1d · promoter & agency-prospect 5d · live-reports 1d · pages-weight 5d · repo-clones 5d.")
             return@Column
         }
 
@@ -117,7 +117,7 @@ fun LearnScreen(s: UiState, vm: JarvisViewModel, modifier: Modifier = Modifier) 
         LearnScoutPanel("repo-clones", byId["repo-clones"])
 
         LearnGuidesAppend(s, vm)
-        Muted("Learning is for you and the scouts only — never public posts or tool-scout PR bodies. Cadence: tool 7d · engagement 2d · field & trending 3d · hound 2d · buffer-media 1d · promoter & agency-prospect 7d · live-reports 2d · pages-weight 7d · repo-clones 7d. Charts (#4240) read the same private Firestore state.")
+        Muted("Learning is for you and the scouts only — never public posts or tool-scout PR bodies. Cadence (#5340): tool 5d · engagement 1d · field & trending 2d · hound 1d · buffer-media 1d · promoter & agency-prospect 5d · live-reports 1d · pages-weight 5d · repo-clones 5d. Charts (#4240) read the same private Firestore state.")
     }
 }
 

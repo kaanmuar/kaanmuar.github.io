@@ -16,8 +16,8 @@ const E = require('./engagement');
 const Regions = require('./engagement-regions');
 const SLOT = 30 * 60 * 1000;
 const TIMEOUT = 12000;
-/** Full-text Mastodon searches per slot on top of tag timelines, when MASTODON_SEARCH_* is set (#3613). */
-const MASTODON_SEARCH_PER_RUN = 4;
+/** Full-text Mastodon searches per slot on top of tag timelines, when MASTODON_SEARCH_* is set (#3613, #5340). */
+const MASTODON_SEARCH_PER_RUN = 6;
 
 const MASTODON_TAGS = [
 	'a11y',
@@ -35,6 +35,12 @@ const MASTODON_TAGS = [
 	'webaccessibility',
 	'ga4',
 	'privacy',
+	'gdpr',
+	'llmstxt',
+	'geo',
+	'eaa',
+	'lighthouse',
+	'cypress',
 	// Next to our field and rising (#3814)
 	'chatgpt',
 	'vibecoding',
@@ -42,6 +48,7 @@ const MASTODON_TAGS = [
 	'outage',
 	'databreach',
 	'infosec',
+	'opensource',
 ];
 const BLUESKY_QUERIES = [
 	'accessibility',
@@ -57,11 +64,15 @@ const BLUESKY_QUERIES = [
 	'AI overviews',
 	'GA4',
 	'ChatGPT search',
+	'llms.txt',
+	'visual regression',
+	'broken forms',
 	'vibe coding',
 	'AI agents',
 	'website outage',
 	'data breach',
 	'web dev',
+	'european accessibility act',
 ];
 const YOUTUBE_QUERIES = [
 	'web accessibility',
@@ -72,6 +83,10 @@ const YOUTUBE_QUERIES = [
 	'seo ai overviews',
 	'wcag',
 	'website speed',
+	'llms.txt geo',
+	'visual regression testing',
+	'cookie consent gdpr',
+	'european accessibility act',
 ];
 const HN_QUERIES = [
 	'accessibility',
@@ -82,8 +97,12 @@ const HN_QUERIES = [
 	'Core Web Vitals',
 	'WCAG',
 	'Google Search',
+	'llms.txt',
+	'visual regression',
+	'cookie consent',
+	'security headers',
 ];
-const DEV_TAGS = ['a11y', 'testing', 'seo', 'webperf', 'playwright', 'qa'];
+const DEV_TAGS = ['a11y', 'testing', 'seo', 'webperf', 'playwright', 'qa', 'cybersecurity', 'opensource', 'devops'];
 
 const pick = (list, slot, n) =>
 	Array.from({ length: Math.min(n, list.length) }, (_, i) => list[(slot * n + i) % list.length]);
@@ -147,16 +166,16 @@ const dedupePosts = (posts) => {
 async function mastodonTags(ctx) {
 	const packHint = ctx.pack && ctx.pack.pack && ctx.pack.pack.mastodon;
 	const base = String(ctx.env.MASTODON_URL || packHint || 'https://mastodon.social').replace(/(?<!\/)\/+$/, '');
-	const urls = pick(MASTODON_TAGS, ctx.slot, 4)
-		.map((t) => base + '/api/v1/timelines/tag/' + encodeURIComponent(t) + '?limit=30')
-		.concat([base + '/api/v1/trends/statuses?limit=30']);
+	const urls = pick(MASTODON_TAGS, ctx.slot, 6)
+		.map((t) => base + '/api/v1/timelines/tag/' + encodeURIComponent(t) + '?limit=40')
+		.concat([base + '/api/v1/trends/statuses?limit=40']);
 	// The tags rising on the instance now, when they name our field or what is next to it (#3814).
-	const rising = await getJson(ctx.fetch, base + '/api/v1/trends/tags?limit=20').catch(() => []);
+	const rising = await getJson(ctx.fetch, base + '/api/v1/trends/tags?limit=30').catch(() => []);
 	const near = (Array.isArray(rising) ? rising : [])
 		.map((t) => E.Trends.clean(t.name))
 		.filter((t) => t && E.relevance('#' + t).hits > 0);
-	pick(near, ctx.slot, 2).forEach((t) =>
-		urls.push(base + '/api/v1/timelines/tag/' + encodeURIComponent(t) + '?limit=30')
+	pick(near, ctx.slot, 4).forEach((t) =>
+		urls.push(base + '/api/v1/timelines/tag/' + encodeURIComponent(t) + '?limit=40')
 	);
 	const lists = await Promise.all(urls.map((u) => getJson(ctx.fetch, u).catch((error) => ({ error }))));
 	const failed = lists.filter((l) => l && l.error);
@@ -173,13 +192,13 @@ async function mastodonSearch(ctx) {
 	if (!ctx.env.MASTODON_SEARCH_URL || !ctx.env.MASTODON_SEARCH_TOKEN) return [];
 	const base = String(ctx.env.MASTODON_SEARCH_URL).replace(/(?<!\/)\/+$/, '');
 	const since = new Date(ctx.now - 2 * 24 * 3600000).toISOString();
-	const topicQs = pick(Object.keys(E.TOPICS), ctx.slot, 2).flatMap((t) => pick(E.TOPICS[t].slice(0, 3), ctx.slot, 1));
+	const topicQs = pick(Object.keys(E.TOPICS), ctx.slot, 4).flatMap((t) => pick(E.TOPICS[t].slice(0, 4), ctx.slot, 1));
 	const discQs = Regions.discoveryForRun(
 		ctx.now,
 		E.MASTODON_DISCOVERY_BUDGET,
 		ctx.settings || { discoveryPack: 'auto' }
 	).map((d) => d.q);
-	const queries = [...new Set(pick(BLUESKY_QUERIES, ctx.slot, 2).concat(topicQs, discQs))].slice(
+	const queries = [...new Set(pick(BLUESKY_QUERIES, ctx.slot, 3).concat(topicQs, discQs))].slice(
 		0,
 		MASTODON_SEARCH_PER_RUN
 	);
@@ -252,7 +271,7 @@ async function bluesky(ctx) {
 	const session = await blueskySession(ctx);
 	const since = new Date(ctx.now - 2 * 24 * 3600000).toISOString();
 	const lists = await Promise.all(
-		pick(BLUESKY_QUERIES, ctx.slot, 3).map((q) =>
+		pick(BLUESKY_QUERIES, ctx.slot, 5).map((q) =>
 			getJson(
 				ctx.fetch,
 				session.service +
@@ -268,13 +287,14 @@ async function bluesky(ctx) {
 }
 
 async function youtube(ctx) {
+	// Every slot still costs 100 units; keep maxResults modest (#5340 digs more queries over more slots).
 	if (ctx.slot % 2) return [];
 	const key = ctx.env.YOUTUBE_KEY;
 	const q = pick(YOUTUBE_QUERIES, ctx.slot / 2, 1)[0];
-	const after = new Date(ctx.now - 3 * 24 * 3600000).toISOString();
+	const after = new Date(ctx.now - 5 * 24 * 3600000).toISOString();
 	const found = await getJson(
 		ctx.fetch,
-		'https://www.googleapis.com/youtube/v3/search?part=id&type=video&order=viewCount&maxResults=15&publishedAfter=' +
+		'https://www.googleapis.com/youtube/v3/search?part=id&type=video&order=viewCount&maxResults=20&publishedAfter=' +
 			encodeURIComponent(after) +
 			'&q=' +
 			encodeURIComponent(q) +
@@ -312,10 +332,10 @@ async function youtube(ctx) {
 async function hn(ctx) {
 	const since = Math.floor((ctx.now - 2 * 24 * 3600000) / 1000);
 	const lists = await Promise.all(
-		pick(HN_QUERIES, ctx.slot, 2).map((q) =>
+		pick(HN_QUERIES, ctx.slot, 4).map((q) =>
 			getJson(
 				ctx.fetch,
-				'https://hn.algolia.com/api/v1/search?tags=story&hitsPerPage=20&query=' +
+				'https://hn.algolia.com/api/v1/search?tags=story&hitsPerPage=25&query=' +
 					encodeURIComponent(q) +
 					'&numericFilters=' +
 					encodeURIComponent('created_at_i>' + since)
@@ -340,8 +360,13 @@ async function hn(ctx) {
 }
 
 async function devto(ctx) {
-	const tag = pick(DEV_TAGS, ctx.slot, 1)[0];
-	const list = await getJson(ctx.fetch, 'https://dev.to/api/articles?top=2&per_page=15&tag=' + encodeURIComponent(tag));
+	const tags = pick(DEV_TAGS, ctx.slot, 2);
+	const lists = await Promise.all(
+		tags.map((tag) =>
+			getJson(ctx.fetch, 'https://dev.to/api/articles?top=3&per_page=20&tag=' + encodeURIComponent(tag)).catch(() => [])
+		)
+	);
+	const list = lists.flat();
 	return (Array.isArray(list) ? list : []).map((a) => ({
 		network: 'devto',
 		id: String(a.id),
@@ -374,16 +399,25 @@ async function lobsters(ctx) {
 	}));
 }
 
-const QIITA_TAGS = ['playwright', 'testing', 'accessibility', 'SEO', 'qa', 'web'];
-const SE_SITES = ['stackoverflow', 'webmasters', 'ux'];
-const SE_QUERIES = ['playwright accessibility', 'core web vitals', 'wcag testing', 'technical seo', 'test automation'];
-const ZENN_TOPICS = ['testing', 'accessibility', 'web', 'playwright'];
+const QIITA_TAGS = ['playwright', 'testing', 'accessibility', 'SEO', 'qa', 'web', 'performance', 'security', 'css'];
+const SE_SITES = ['stackoverflow', 'webmasters', 'ux', 'sqa', 'security'];
+const SE_QUERIES = [
+	'playwright accessibility',
+	'core web vitals',
+	'wcag testing',
+	'technical seo',
+	'test automation',
+	'llms.txt',
+	'visual regression',
+	'cookie consent',
+];
+const ZENN_TOPICS = ['testing', 'accessibility', 'web', 'playwright', 'seo', 'performance', 'security'];
 
 async function qiita(ctx) {
 	const tag = pick(QIITA_TAGS, ctx.slot, 1)[0];
 	const list = await getJson(
 		ctx.fetch,
-		'https://qiita.com/api/v2/tags/' + encodeURIComponent(tag) + '/items?per_page=12&page=1'
+		'https://qiita.com/api/v2/tags/' + encodeURIComponent(tag) + '/items?per_page=20&page=1'
 	);
 	return (Array.isArray(list) ? list : []).map((it) => ({
 		network: 'qiita',
@@ -414,9 +448,9 @@ async function stackexchange(ctx) {
 			encodeURIComponent(q) +
 			'&site=' +
 			site +
-			'&pagesize=12&filter=withbody'
+			'&pagesize=20&filter=withbody'
 	);
-	const since = ctx.now - 3 * 24 * 3600000;
+	const since = ctx.now - 5 * 24 * 3600000;
 	return (data.items || [])
 		.filter((it) => (it.creation_date || 0) * 1000 >= since)
 		.map((it) => ({

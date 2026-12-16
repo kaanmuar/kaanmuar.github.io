@@ -158,7 +158,7 @@ async function sites(deps) {
 	]);
 	const looseAll = R.looseQueries(look.sites);
 	const loose = R.looseForMac(looseAll, deps.now);
-	const topics = Communities.withStudents(E.Regions.discoveryForRun(deps.now, null, conf), 4);
+	const topics = Communities.withStudents(E.Regions.discoveryForRun(deps.now, null, conf), 3);
 	return Object.assign(
 		{
 			ok: true,
