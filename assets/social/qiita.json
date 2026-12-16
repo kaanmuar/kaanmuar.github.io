@@ -12,6 +12,17 @@
     "checked": "2026-12-15T12:13:21.292Z"
    }
   ],
+  "auto-2026-11-18/28-u-aic-ac-nz": [
+   {
+    "channel": "qiita",
+    "profile": "qiita.com/qalaburlreview",
+    "id": "a334277e39e241e68d99",
+    "at": "2026-12-16T07:28:16.083Z",
+    "result": "sent",
+    "url": "https://qiita.com/qalaburlreview/private/a334277e39e241e68d99",
+    "checked": "2026-12-16T07:28:16.083Z"
+   }
+  ],
   "auto-2026-11-20/58-u-azzawizahnaesthetik-at": [
    {
     "channel": "qiita",
@@ -65,6 +76,17 @@
     "result": "sent",
     "url": "https://qiita.com/qalaburlreview/private/9f8ad3cb32903568f8aa",
     "checked": "2026-12-14T05:54:55.787Z"
+   }
+  ],
+  "auto-2026-12-15/03-u-integrare-com-br": [
+   {
+    "channel": "qiita",
+    "profile": "qiita.com/qaurlreview",
+    "id": "fa0a1ff98c60aa91cf16",
+    "at": "2026-12-16T07:28:16.083Z",
+    "result": "sent",
+    "url": "https://qiita.com/qaurlreview/private/fa0a1ff98c60aa91cf16",
+    "checked": "2026-12-16T07:28:16.083Z"
    }
   ]
  }
