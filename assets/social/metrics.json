@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-16T06:30:27.391Z",
+ "updatedAt": "2026-12-16T09:20:04.316Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -1312,9 +1312,6 @@
     "likes": 1,
     "comments": 2
    },
-   "facebook": {
-    "likes": 1
-   },
    "reddit": {
     "likes": 1
    },
@@ -1340,9 +1337,6 @@
     "impressions": 2,
     "views": 7,
     "likes": 3
-   },
-   "facebook": {
-    "likes": 1
    },
    "youtube": {
     "likes": 1,
@@ -1374,9 +1368,6 @@
     "views": 2,
     "likes": 1,
     "comments": 1
-   },
-   "facebook": {
-    "likes": 1
    },
    "reddit": {
     "likes": 1
@@ -4523,9 +4514,6 @@
    "x": {
     "impressions": 2
    },
-   "facebook": {
-    "likes": 1
-   },
    "reddit": {
     "likes": 1
    },
@@ -6933,7 +6921,7 @@
     "impressions": 3
    },
    "telegram": {
-    "views": 390
+    "views": 392
    },
    "reddit": {
     "likes": 1
@@ -7188,9 +7176,6 @@
    }
   },
   "tips-2026-10/21-canonical": {
-   "facebook": {
-    "impressions": 1
-   },
    "telegram": {
     "views": 2
    },
@@ -7314,17 +7299,17 @@
  },
  "pages": {
   "Facebook Page": {
-   "asked": 567,
-   "answered": 547,
-   "insights": 547,
-   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"AiLpe0IW5PjQ1e010qVvrxS\"}"
+   "asked": 568,
+   "answered": 553,
+   "insights": 552,
+   "error": "Graph 429: {\"message\":\"Page Insights is temporarily rate limited. Please try again later.\",\"type\":\"GraphServiceThrottlingHttp429Exception\",\"is_transient\":true,\"code\":4,\"fbtrace_id\":\"AKi8cEtVofmrEKsqDu-9Uum\"}"
   }
  },
  "channels": {
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2026-12-16T06:30:27.391Z",
+   "at": "2026-12-16T09:20:04.316Z",
    "history": [
     {
      "date": "2026-11-05",
