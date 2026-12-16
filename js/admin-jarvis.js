@@ -1283,7 +1283,10 @@ export function mountJarvis({
 		const raw = String((data && data.error) || '').trim();
 		if (data && data.quota) return raw || 'A Google Cloud rate limit blocked this; wait a minute and try again.';
 		if (JARVIS_QUOTA.test(raw))
-			return 'A Google Cloud rate limit blocked this; wait a minute and try again.' + (raw ? ' (' + raw.slice(0, 120) + ')' : '');
+			return (
+				'A Google Cloud rate limit blocked this; wait a minute and try again.' +
+				(raw ? ' (' + raw.slice(0, 120) + ')' : '')
+			);
 		return raw;
 	}
 
