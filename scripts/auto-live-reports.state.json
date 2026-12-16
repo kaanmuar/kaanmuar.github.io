@@ -1,5 +1,5 @@
 {
- "since": "2026-12-15T17:00:41.561Z",
+ "since": "2026-12-16T00:20:46.001Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
@@ -81,7 +81,7 @@
   "selia.co": "2026-11-04",
   "treinta.co": "2026-11-04",
   "tributi.com": "2026-11-04",
-  "movinglake.com": "2026-11-04",
+  "movinglake.com": "2026-12-16",
   "todoscomemos.com": "2026-11-04",
   "agendapro.com": "2026-11-04",
   "vobi.com.br": "2026-11-04",
@@ -872,14 +872,29 @@
   "kanka.com.br": "2026-12-15",
   "labgrowth.com.br": "2026-12-15",
   "integrare.com.br": "2026-12-15",
-  "nerdweb.com.br": "2026-12-15"
+  "nerdweb.com.br": "2026-12-15",
+  "movie.af": "2026-12-16",
+  "movieboxapks.app": "2026-12-16",
+  "movieboxhd.net": "2026-12-16",
+  "mq.edu.au": "2026-12-16",
+  "mqm.az": "2026-12-16",
+  "mrplomero-01.com": "2026-12-16",
+  "mrsplashplumbing.com.au": "2026-12-16",
+  "msdmanuals.com": "2026-12-16",
+  "multimax.net": "2026-12-16",
+  "multiples.vc": "2026-12-16",
+  "mtb.com": "2026-12-16"
  },
  "recent": [
-  "a11y-alt",
-  "a11y-zoom",
+  "seo-broken-links",
   "a11y-labels",
-  "ax-link-name",
+  "a11y-labels",
+  "seo-broken-links",
   "a11y-labels"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2026-12-16",
+  "count": 12,
+  "at": "2026-12-16T00:23:01.544Z"
+ }
 }

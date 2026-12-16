@@ -5129,6 +5129,19 @@
    ],
    "at": "2026-11-15"
   },
+  "cuernosoft.com": {
+   "country": "SV",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry SV",
+    "phone +50376048022",
+    "phone +50376048022 (legal/contact page)",
+    "Google Maps link in SV (legal/contact page)"
+   ],
+   "at": "2026-12-16"
+  },
   "cuty.io": {
    "country": "IO",
    "scope": "country",
@@ -15303,6 +15316,19 @@
     "hreflang only for RS"
    ],
    "at": "2026-11-09"
+  },
+  "nuclio.school": {
+   "country": "ES",
+   "scope": "country",
+   "confidence": 0.85,
+   "by": "signals",
+   "evidence": [
+    "CIF/NIF printed (legal/contact page)",
+    "written in es, spoken in ES",
+    "locale es-ES",
+    "locale es-ES (legal/contact page)"
+   ],
+   "at": "2026-12-16"
   },
   "nuovaautoac.com": {
    "country": "EC",
