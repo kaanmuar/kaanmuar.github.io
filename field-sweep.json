@@ -1,16 +1,16 @@
 {
 	"scout": "field-sweep",
 	"runs": 1,
-	"at": "2026-12-16T06:41:07.526Z",
+	"at": "2026-12-16T21:51:00.119Z",
 	"private": true,
 	"lessons": [
-		"20 field proposals ranked for the Social hub."
+		"56 field proposals ranked for the Social hub."
 	],
 	"knowledge": [
 		{
 			"key": "field:last",
-			"text": "20 proposals from 33 sources (0 failed)",
-			"at": "2026-12-16T06:41:07.526Z"
+			"text": "56 proposals from 40 sources (0 failed)",
+			"at": "2026-12-16T21:51:00.119Z"
 		}
 	],
 	"exceptions": [
@@ -22,16 +22,16 @@
 	"odds": [
 		{
 			"id": "hub-approve",
-			"p": 0.65,
-			"claim": "some of 20 proposals may clear the Social hub gate"
+			"p": 0.75,
+			"claim": "some of 56 proposals may clear the Social hub gate"
 		}
 	],
 	"openQuestions": [
 		{
-			"at": "2026-12-16T06:41:07.526Z",
+			"at": "2026-12-16T21:51:00.119Z",
 			"scout": "field-sweep",
 			"id": "field:approve",
-			"text": "Approve any of the 20 field-sweep proposals, dismiss them, or expand scripts/field-sweep/sources.js?",
+			"text": "Approve any of the 56 field-sweep proposals, dismiss them, or expand scripts/field-sweep/sources.js?",
 			"why": "Social hub proposals",
 			"options": [
 				{
@@ -55,10 +55,10 @@
 		}
 	],
 	"asked": [],
-	"askedAt": "2026-12-16T06:41:07.526Z",
+	"askedAt": "2026-12-16T21:51:00.119Z",
 	"lastStats": {
-		"proposed": 20,
-		"sources": 33,
+		"proposed": 56,
+		"sources": 40,
 		"failedSources": 0
 	}
 }
