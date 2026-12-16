@@ -803,8 +803,9 @@
     "profile": "Facebook Page",
     "id": "1771833491609959",
     "at": "2026-12-16T05:45:27.782Z",
-    "result": "queued",
-    "checked": "2026-12-16T05:25:38.542Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1771833491609959",
+    "checked": "2026-12-16T06:17:11.728Z"
    }
   ],
   "auto-2026-11-04/02-u-treinta-co": [
@@ -5361,6 +5362,16 @@
     "checked": "2026-12-16T05:25:50.463Z"
    }
   ],
+  "auto-2026-12-16/01-u-multirental-cl": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1852466256096797",
+    "at": "2026-12-17T17:46:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-16T06:17:21.065Z"
+   }
+  ],
   "auto-2026-12-16/02-u-movieboxapks-app": [
    {
     "channel": "facebook",
@@ -5371,6 +5382,16 @@
     "checked": "2026-12-16T05:25:50.463Z"
    }
   ],
+  "auto-2026-12-16/02-u-multiservicios-de-pl-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1004737635748719",
+    "at": "2026-12-17T20:34:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-16T06:17:29.372Z"
+   }
+  ],
   "auto-2026-12-16/03-u-movieboxhd-net": [
    {
     "channel": "facebook",
@@ -5379,6 +5400,26 @@
     "result": "failed",
     "error": "Graph 400: movieboxhd.net",
     "checked": "2026-12-16T05:26:03.292Z"
+   }
+  ],
+  "auto-2026-12-16/03-u-multitravel-com-ar": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1824381075343487",
+    "at": "2026-12-17T21:57:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-16T06:17:38.303Z"
+   }
+  ],
+  "auto-2026-12-16/04-u-mercadolibre-com-co": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "40666537782992303",
+    "at": "2026-12-18T23:25:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-16T06:17:47.447Z"
    }
   ],
   "auto-2026-12-16/04-u-movinglake-com": [
@@ -5401,6 +5442,16 @@
     "checked": "2026-12-16T05:26:03.293Z"
    }
   ],
+  "auto-2026-12-16/05-u-mundoperfecto-net": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1188015990473832",
+    "at": "2026-12-19T23:23:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-16T06:17:56.303Z"
+   }
+  ],
   "auto-2026-12-16/06-u-mqm-az": [
    {
     "channel": "facebook",
@@ -5409,6 +5460,16 @@
     "at": "2026-12-19T23:23:00.000Z",
     "result": "queued",
     "checked": "2026-12-16T05:26:03.293Z"
+   }
+  ],
+  "auto-2026-12-16/06-u-myarubaguide-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2370504630415805",
+    "at": "2026-12-19T17:46:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-16T06:18:04.095Z"
    }
   ],
   "auto-2026-12-16/07-u-mrplomero-01-com": [
@@ -5421,6 +5482,16 @@
     "checked": "2026-12-16T05:26:03.293Z"
    }
   ],
+  "auto-2026-12-16/07-u-mundocelldecolombia-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "939475342492934",
+    "at": "2026-12-17T21:57:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-16T06:18:14.097Z"
+   }
+  ],
   "auto-2026-12-16/08-u-mrsplashplumbing-com-au": [
    {
     "channel": "facebook",
@@ -5429,6 +5500,16 @@
     "at": "2026-12-17T20:34:00.000Z",
     "result": "queued",
     "checked": "2026-12-16T05:26:03.293Z"
+   }
+  ],
+  "auto-2026-12-16/08-u-murtexelectric-ca": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2239767956893423",
+    "at": "2026-12-18T22:00:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-16T06:18:22.807Z"
    }
   ],
   "auto-2026-12-16/09-u-msdmanuals-com": [
@@ -5441,6 +5522,16 @@
     "checked": "2026-12-16T05:26:03.293Z"
    }
   ],
+  "auto-2026-12-16/09-u-musicalvienna-at": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2078104739515972",
+    "at": "2026-12-20T18:06:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-16T06:18:31.530Z"
+   }
+  ],
   "auto-2026-12-16/10-u-multimax-net": [
    {
     "channel": "facebook",
@@ -5449,6 +5540,16 @@
     "at": "2026-12-20T18:06:00.000Z",
     "result": "queued",
     "checked": "2026-12-16T05:26:03.293Z"
+   }
+  ],
+  "auto-2026-12-16/10-u-mvola-mg": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1719948766490636",
+    "at": "2026-12-20T19:31:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-16T06:18:40.771Z"
    }
   ],
   "auto-2026-12-16/11-u-multiples-vc": [
@@ -5461,6 +5562,16 @@
     "checked": "2026-12-16T05:26:03.293Z"
    }
   ],
+  "auto-2026-12-16/11-u-mvr-bg": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2217371468812448",
+    "at": "2026-12-21T18:53:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-16T06:18:48.416Z"
+   }
+  ],
   "auto-2026-12-16/12-u-mtb-com": [
    {
     "channel": "facebook",
@@ -5469,6 +5580,16 @@
     "at": "2026-12-21T18:53:00.000Z",
     "result": "queued",
     "checked": "2026-12-16T05:26:03.293Z"
+   }
+  ],
+  "auto-2026-12-16/12-u-my-elektrik-de": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1849290739713372",
+    "at": "2026-12-21T20:16:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-16T06:18:57.414Z"
    }
   ],
   "battle-vs-2026-11/01-vs-seo-scorecard": [
