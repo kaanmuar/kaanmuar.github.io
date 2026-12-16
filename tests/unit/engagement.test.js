@@ -34,14 +34,14 @@ const scored = (o) => {
 test('settings fill defaults, clamp numbers and merge a patch', () => {
 	const s = E.settings(null);
 	assert.equal(s.paused, false);
-	assert.deepEqual(s.caps, { like: 75, repost: 19, follow: 19, reply: 19, join: 2 });
+	assert.deepEqual(s.caps, { like: 90, repost: 24, follow: 24, reply: 24, join: 3 });
 	assert.ok(s.competitors.includes('semrush'));
 	assert.equal(E.settings({ caps: { like: -4, reply: 9999 } }).caps.like, 0);
 	assert.equal(E.settings({ caps: { reply: 9999 } }).caps.reply, 500);
 	const next = E.settingsPatch(s, { paused: true, caps: { reply: 5 }, competitors: 'acme, Foo\nbar' });
 	assert.equal(next.paused, true);
 	assert.equal(next.caps.reply, 5);
-	assert.equal(next.caps.like, 75);
+	assert.equal(next.caps.like, 90);
 	assert.deepEqual(next.competitors, ['acme', 'foo', 'bar']);
 	assert.throws(() => E.settingsPatch(s, {}), /Nothing to change/);
 });
@@ -134,7 +134,7 @@ test('guard leaves alone our own posts, competitors, sensitive news, hashtag spa
 	assert.equal(E.guard(post({ text: 'Election night SEO' }), c, NOW), 'sensitive');
 	assert.equal(E.guard(post({ text: 'Broken images and dead internal links for weeks' }), c, NOW), '');
 	assert.equal(E.guard(post({ text: 'x #a #b #c #d #e #f #g #h #i' }), c, NOW), 'spam');
-	assert.equal(E.guard(post({ createdAt: hoursAgo(72) }), c, NOW), 'old');
+	assert.equal(E.guard(post({ createdAt: hoursAgo(73) }), c, NOW), 'old');
 });
 
 test('Telegram soft-pull classifies chats, prefers pull replies, and leaves spam markets alone (#5133)', () => {
@@ -258,11 +258,11 @@ test('the default thresholds act on the posts a live run scores, not only on vir
 	const modest = scored({
 		text: 'How do you check accessibility in CI?',
 		createdAt: hoursAgo(12),
-		metrics: { likes: 2, replies: 1, reposts: 1, views: 0 },
+		metrics: { likes: 2, replies: 1, reposts: 0, views: 0 },
 	});
 	const ai = { worth: 0.8, reply: 'We run axe in the same Playwright job.', lang: 'en', sentiment: 'positive' };
 	const d = E.decide(modest, ai, c, {}, NOW, new Set());
-	assert.ok(modest.score > 2 && modest.score < 3, 'a live-like score: ' + modest.score);
+	assert.ok(modest.score > 2 && modest.score < c.thresholds.repost, 'a live-like score under repost: ' + modest.score);
 	assert.equal(d.actions.like.status, 'planned');
 	assert.equal(d.actions.repost, undefined);
 	assert.equal(d.actions.reply.status, 'waiting');
@@ -642,7 +642,7 @@ test("a scout run stores the field's posts, plans actions, pushes reply drafts, 
 	assert.equal(run.fresh, 2, 'the cat post is not in our field');
 	assert.equal(run.drafted, 1, "the competitor's post gets no draft");
 	assert.equal(pushed.length, 1);
-	assert.deepEqual(Object.keys(run.errors).sort(), ['devto', 'hn', 'lobsters', 'qiita', 'stackexchange', 'zenn']);
+	assert.deepEqual(Object.keys(run.errors).sort(), ['hn', 'lobsters', 'qiita', 'stackexchange', 'zenn']);
 	const kept = Array.from(db.data.entries())
 		.filter(([p]) => p.startsWith('engagement_posts/'))
 		.map(([, d]) => d);

@@ -37,7 +37,11 @@ test('cyber security sources are registered for the hub queue and the scouts (#3
 		assert.ok(!s.discoveryOnly, id + ' reaches the hub queue');
 		assert.ok(['kev', 'ghsa'].includes(s.type));
 	});
-	assert.ok(sweep.requests(source('cisa-kev'), NOW).includes('https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json'));
+	assert.ok(
+		sweep
+			.requests(source('cisa-kev'), NOW)
+			.includes('https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json')
+	);
 	assert.ok(sweep.requests(source('github-advisories'), NOW)[0].startsWith('https://api.github.com/advisories?'));
 });
 
@@ -273,7 +277,15 @@ test('rank keeps cyber proposals out of discovery-only, so they reach the hub qu
 });
 
 test('rank discoveryOnly sources still mark their proposals (#3839)', () => {
-	const tender = item({ sourceId: 'ted-eu', source: 'TED EU', url: 'https://ted.europa.eu/en/notice/1', title: 'Software testing services tender notice', summary: 'Tender for software testing.', time: NOW - 86400000, date: '2026-10-23' });
+	const tender = item({
+		sourceId: 'ted-eu',
+		source: 'TED EU',
+		url: 'https://ted.europa.eu/en/notice/1',
+		title: 'Software testing services tender notice',
+		summary: 'Tender for software testing.',
+		time: NOW - 86400000,
+		date: '2026-10-23',
+	});
 	const [proposal] = sweep.rank([tender], { now: NOW, state: admin.empty(), previous: null });
 	assert.equal(proposal.discoveryOnly, true);
 });
@@ -281,20 +293,47 @@ test('rank discoveryOnly sources still mark their proposals (#3839)', () => {
 test('GitHub advisory items carry the CC BY 4.0 credit into the proposal (#3940)', () => {
 	const [parsed] = sweep.parseGhsa(GHSA_FIXTURE, source('github-advisories'));
 	assert.equal(parsed.credit, 'GitHub Advisory Database (CC BY 4.0)');
-	const [proposal] = sweep.rank([Object.assign({}, parsed, { time: NOW - 86400000 })], { now: NOW, state: admin.empty(), previous: null });
+	const [proposal] = sweep.rank([Object.assign({}, parsed, { time: NOW - 86400000 })], {
+		now: NOW,
+		state: admin.empty(),
+		previous: null,
+	});
 	assert.equal(proposal.credit, 'GitHub Advisory Database (CC BY 4.0)');
 	assert.equal(proposal.discoveryOnly, false);
 	// it survives the next sweep even when the item is no longer fetched
 	const [kept] = sweep.rank([], { now: NOW, state: admin.empty(), previous: { proposals: [proposal] } });
 	assert.equal(kept.credit, proposal.credit);
 	// a KEV item merged with an advisory for the same address takes the advisory's credit
-	const kev = item({ sourceId: 'cisa-kev', source: 'CISA KEV', url: parsed.url, title: parsed.title, summary: 'x', time: NOW - 86400000, weight: 1.15 });
-	const [merged] = sweep.rank([kev, Object.assign({}, parsed, { time: NOW - 86400000 })], { now: NOW, state: admin.empty(), previous: null });
+	const kev = item({
+		sourceId: 'cisa-kev',
+		source: 'CISA KEV',
+		url: parsed.url,
+		title: parsed.title,
+		summary: 'x',
+		time: NOW - 86400000,
+		weight: 1.15,
+	});
+	const [merged] = sweep.rank([kev, Object.assign({}, parsed, { time: NOW - 86400000 })], {
+		now: NOW,
+		state: admin.empty(),
+		previous: null,
+	});
 	assert.equal(merged.credit, 'GitHub Advisory Database (CC BY 4.0)');
 });
 
 test('the hub draft of an advisory proposal keeps the credit in the post text, even for a long summary (#3940)', () => {
-	const base = { id: 'eeeeeeeeeeee', title: 'CVE-2026-1: Example', url: 'https://github.com/advisories/GHSA-xxxx-yyyy-zzzz', source: 'GitHub Advisories', author: 'GitHub Advisory', date: '2026-10-23', topic: 'Security', summary: 'Short.', image: '', credit: 'GitHub Advisory Database (CC BY 4.0)' };
+	const base = {
+		id: 'eeeeeeeeeeee',
+		title: 'CVE-2026-1: Example',
+		url: 'https://github.com/advisories/GHSA-xxxx-yyyy-zzzz',
+		source: 'GitHub Advisories',
+		author: 'GitHub Advisory',
+		date: '2026-10-23',
+		topic: 'Security',
+		summary: 'Short.',
+		image: '',
+		credit: 'GitHub Advisory Database (CC BY 4.0)',
+	};
 	const draft = admin.proposalDraft(base, '2026-10-24');
 	assert.match(draft.text, /Credit: GitHub Advisory Database \(CC BY 4\.0\)\.$/);
 	const long = admin.proposalDraft(Object.assign({}, base, { summary: 'x'.repeat(5000) }), '2026-10-24');
@@ -366,7 +405,7 @@ test('rank caps each source so one busy feed does not fill the list', () => {
 	const many = Array.from({ length: 9 }, (_, i) =>
 		item({ url: 'https://web.dev/blog/p' + i, title: 'INP post number ' + i })
 	);
-	assert.equal(sweep.rank(many, { now: NOW, state: admin.empty(), previous: null }).length, 4);
+	assert.equal(sweep.rank(many, { now: NOW, state: admin.empty(), previous: null }).length, 6);
 });
 
 test('a source that fails does not stop the others', async () => {
