@@ -2,6 +2,7 @@ package com.carlosandmunoz.jarvis.data
 
 import android.content.Context
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -40,12 +41,8 @@ class Api(private val dir: File, private val http: OkHttpClient, private val aut
             device?.let { put("device", it) }
             extra.forEach { (k, v) -> put(k, v) }
         }.toString()
-        var out = send(body, auth.token())
-        if (out.code == 401 || out.code == 403) out = send(body, auth.token(force = true))
-        val json = out.json
-        if (out.code == 401 || out.code == 403) throw Auth.AuthError(json.str("error") ?: "Sign in with the owner account.")
-        if (json.bool("ok") == false) throw IllegalStateException(json.str("error") ?: json.str("message") ?: "Jarvis could not answer (${out.code}).")
-        return json
+        val out = postWithRetry(body)
+        return out.json
     }
 
     /** Calls an op and keeps its answer, so the app still shows the last numbers without a network. */
@@ -76,9 +73,7 @@ class Api(private val dir: File, private val http: OkHttpClient, private val aut
         val etag = withContext(Dispatchers.IO) {
             etagFile(days).takeIf { it.exists() }?.readText()?.trim()?.takeIf { it.isNotEmpty() }
         }
-        var out = send(body, auth.token(), etag)
-        if (out.code == 401 || out.code == 403) out = send(body, auth.token(force = true), etag)
-        if (out.code == 401 || out.code == 403) throw Auth.AuthError(out.json.str("error") ?: "Sign in with the owner account.")
+        val out = postWithRetry(body, etag)
         if (out.code == 304 && kept != null) {
             out.etag?.let { writeEtag(days, it) }
             return touch("snapshot", days, kept).also { snapshots.tryEmit(days to it) }
@@ -137,6 +132,41 @@ class Api(private val dir: File, private val http: OkHttpClient, private val aut
     private fun etagFile(days: Int) = File(dir, "snapshot-$days.etag")
     private fun writeEtag(days: Int, tag: String) { runCatching { etagFile(days).writeText(tag) } }
 
+    /** Retries when Cloud Functions or Firestore answer with a quota / 429 (#5340). */
+    private suspend fun postWithRetry(body: String, ifNoneMatch: String? = null): HttpOut {
+        var last: HttpOut? = null
+        QUOTA_WAITS_MS.forEachIndexed { attempt, waitMs ->
+            var out = send(body, auth.token(), ifNoneMatch)
+            if (out.code == 401 || out.code == 403) out = send(body, auth.token(force = true), ifNoneMatch)
+            last = out
+            if (out.code == 401 || out.code == 403) throw Auth.AuthError(out.json.str("error") ?: "Sign in with the owner account.")
+            if (out.code == 304) return out
+            val json = out.json
+            if (json.bool("ok") != false) return out
+            if (!quotaAnswer(out.code, json) || attempt >= QUOTA_WAITS_MS.lastIndex) {
+                throw IllegalStateException(quotaMessage(json) ?: json.str("message") ?: "Jarvis could not answer (${out.code}).")
+            }
+            delay(waitMs)
+        }
+        val out = last ?: send(body, auth.token(), ifNoneMatch)
+        if (out.code == 401 || out.code == 403) throw Auth.AuthError(out.json.str("error") ?: "Sign in with the owner account.")
+        if (out.json.bool("ok") == false) throw IllegalStateException(quotaMessage(out.json) ?: out.json.str("message") ?: "Jarvis could not answer (${out.code}).")
+        return out
+    }
+
+    private fun quotaAnswer(code: Int, json: JsonObject): Boolean {
+        if (code == 429 || code == 503) return true
+        if (json.bool("quota") == true) return true
+        val err = json.str("error").orEmpty()
+        return QUOTA_RX.containsMatchIn(err)
+    }
+
+    private fun quotaMessage(json: JsonObject): String? {
+        if (json.bool("quota") == true) return json.str("error") ?: QUOTA_NOTE
+        val err = json.str("error").orEmpty()
+        return if (QUOTA_RX.containsMatchIn(err)) QUOTA_NOTE + if (err.isBlank()) "" else " ($err)" else err.ifBlank { null }
+    }
+
     private suspend fun send(body: String, token: String, ifNoneMatch: String? = null): HttpOut = withContext(Dispatchers.IO) {
         val req = Request.Builder().url(ENDPOINT)
             .header("Authorization", "Bearer $token")
@@ -155,5 +185,8 @@ class Api(private val dir: File, private val http: OkHttpClient, private val aut
     companion object {
         const val ENDPOINT = "https://us-central1-carlosm-interactive-cv.cloudfunctions.net/jarvis"
         const val BUCKET = "carlosm-interactive-cv.firebasestorage.app"
+        private val QUOTA_RX = Regex("""quota|RESOURCE_EXHAUSTED|resource-exhausted|\b429\b|rate.?limit|throttl""", RegexOption.IGNORE_CASE)
+        private val QUOTA_WAITS_MS = longArrayOf(2000, 5000, 12000)
+        private const val QUOTA_NOTE = "A Google Cloud rate limit blocked this; wait a minute and try again."
     }
 }

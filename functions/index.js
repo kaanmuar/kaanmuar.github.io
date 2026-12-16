@@ -58,6 +58,7 @@ const jarvisProcess = (rows) =>
 		.report(jarvisLiveDeps(), rows)
 		.catch((error) => console.error('Jarvis process report failed:', error));
 const jarvisLog = require('./jarvis-log');
+const jarvisRetry = require('./jarvis-retry');
 const Gemini = require('./gemini');
 const jarvisLogPoll = require('./jarvis-log-poll');
 jarvisLog.use(getFirestore);
@@ -14798,7 +14799,7 @@ exports.jarvis = functions
 				out = await jarvisProposals.mark(getFirestore(), body, operator, now);
 				await jarvisSnap.drop(getFirestore(), ['proposals']);
 			} else if (op === 'action-run') {
-				out = await jarvisClickAction(body, operator);
+				out = await jarvisRetry.retryQuota(() => jarvisClickAction(body, operator));
 				if (body.action === 'rerun-ci') await jarvisGithubFresh();
 			} else if (op === 'notify-act') {
 				out = await jarvisNotifyAct(body, operator);
@@ -15261,6 +15262,11 @@ exports.jarvis = functions
 						Date.now()
 					)
 					.catch(() => null);
-			res.status(200).json({ ok: false, op, error: String((error && error.message) || error).slice(0, 300) });
+			res.status(200).json({
+				ok: false,
+				op,
+				error: jarvisRetry.friendly(error),
+				quota: jarvisRetry.isQuota(error) || undefined,
+			});
 		}
 	});

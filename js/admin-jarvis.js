@@ -66,6 +66,10 @@ const SNAPSHOT_OPS = [
 	'mail-codes',
 ];
 const OWN_OPS = ['actions', 'notices', 'social-proposals', 'social-runs', 'studio', 'share-list', 'csat-testimonials'];
+// Parallel jarvis POSTs share Cloud Functions' per-minute invocation quota (#5340 / #2413).
+const JARVIS_CALL_PARALLEL = 3;
+const JARVIS_QUOTA = /quota|RESOURCE_EXHAUSTED|resource-exhausted|\b429\b|rate.?limit|throttl/i;
+const JARVIS_QUOTA_WAITS = [2000, 5000, 12000];
 const RANGES = [
 	['1', '24 hours'],
 	['7', '7 days'],
@@ -1270,40 +1274,76 @@ export function mountJarvis({
 	});
 	if (navigator.devicePosture) navigator.devicePosture.addEventListener('change', reportDevice);
 
+	function jarvisQuotaHit(res, data) {
+		if (res.status === 429 || res.status === 503) return true;
+		return JARVIS_QUOTA.test(String((data && data.error) || ''));
+	}
+
+	function jarvisQuotaNote(data) {
+		const raw = String((data && data.error) || '').trim();
+		if (data && data.quota) return raw || 'A Google Cloud rate limit blocked this; wait a minute and try again.';
+		if (JARVIS_QUOTA.test(raw))
+			return (
+				'A Google Cloud rate limit blocked this; wait a minute and try again.' +
+				(raw ? ' (' + raw.slice(0, 120) + ')' : '')
+			);
+		return raw;
+	}
+
 	async function call(op, extra) {
 		const user = auth.currentUser;
 		if (!user) throw new Error('Sign in first.');
 		const token = await user.getIdToken();
-		const res = await fetch(api, {
-			method: 'POST',
-			headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
-			body: JSON.stringify(Object.assign({ op, days: Number(S.range) || 30, device: device() }, extra || {})),
+		const payload = JSON.stringify(Object.assign({ op, days: Number(S.range) || 30, device: device() }, extra || {}));
+		for (let attempt = 0; ; attempt++) {
+			const res = await fetch(api, {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+				body: payload,
+			});
+			const data = await res.json().catch(() => ({ ok: false, error: 'No answer (' + res.status + ')' }));
+			if (!res.ok && data.ok !== false) data.ok = false;
+			if (data.ok === false && data.quota && data.error) data.error = jarvisQuotaNote(data);
+			if (
+				attempt < JARVIS_QUOTA_WAITS.length &&
+				(data.ok === false ? jarvisQuotaHit(res, data) : res.status === 429 || res.status === 503)
+			) {
+				await new Promise((r) => setTimeout(r, JARVIS_QUOTA_WAITS[attempt]));
+				continue;
+			}
+			return data;
+		}
+	}
+
+	async function mapPool(list, parallel, work) {
+		let i = 0;
+		const workers = Array.from({ length: Math.min(parallel, list.length) }, async () => {
+			while (i < list.length) {
+				const n = i++;
+				await work(list[n]);
+			}
 		});
-		const data = await res.json().catch(() => ({ ok: false, error: 'No answer (' + res.status + ')' }));
-		if (!res.ok && data.ok !== false) data.ok = false;
-		return data;
+		await Promise.all(workers);
 	}
 
 	async function loadExternal(ops) {
 		const list = ops || OWN_OPS;
-		await Promise.all(
-			list.map(async (op) => {
-				S.pending[op] = true;
-				try {
-					const out = await call(op);
-					if (op === 'settings') {
-						if (out.ok) S.settings = out;
-					} else if (op === 'goals') {
-						if (out.ok) S.goals = out.goals || [];
-					} else S.external[op] = out;
-				} catch (error) {
-					if (op !== 'settings' && op !== 'goals') S.external[op] = { ok: false, error: error.message };
-				}
-				S.pending[op] = false;
-				compute();
-				render();
-			})
-		);
+		await mapPool(list, JARVIS_CALL_PARALLEL, async (op) => {
+			S.pending[op] = true;
+			try {
+				const out = await call(op);
+				if (op === 'settings') {
+					if (out.ok) S.settings = out;
+				} else if (op === 'goals') {
+					if (out.ok) S.goals = out.goals || [];
+				} else S.external[op] = out;
+			} catch (error) {
+				if (op !== 'settings' && op !== 'goals') S.external[op] = { ok: false, error: error.message };
+			}
+			S.pending[op] = false;
+			compute();
+			render();
+		});
 		S.externalAt = Date.now();
 	}
 
