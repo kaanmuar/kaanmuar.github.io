@@ -1,5 +1,5 @@
-www.zdf.de
 www.zdfheute.de
+www.zdf.de
 zdrav.mosreg.ru
 zdnet.co.kr
 zdravcity.ru
@@ -9,11 +9,10 @@ www.zdnet.com
 zdrowie.interia.pl
 www.zdnet.fr
 zdorovie.akipress.org
+www.zdg.md
+zdrofit.pl
 zdravica.ua
 www.zdravotnickydenik.cz
-zdrofit.pl
 www.zdravlje.gov.rs
-www.zdescargas.org
-zdmikp.bydgoszcz.pl
-zdkserials.site
 zdevs.ru
+www.zdescargas.org

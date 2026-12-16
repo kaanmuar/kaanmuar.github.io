@@ -1,18 +1,17 @@
 www.pjn.gov.ar
 www.pjud.cl
 pjhit.com
-pje1g-consultapublica.trf1.jus.br
 pje.tjpa.jus.br
 pje-consulta-publica.tjmg.jus.br
 pje.cloud.tjpe.jus.br
-pje.tjes.jus.br
 pje.trt9.jus.br
+pje.tjes.jus.br
 pje1g.trf5.jus.br
 pje.tjpi.jus.br
 www.pje.jus.br
 www.pj.gob.pe
-pjsekai.sega.jp
 pjmedia.com
+pje1g-consultapublica.trf1.jus.br
 pje-consultapublica.tjdft.jus.br
 pjenlineacr.poder-judicial.go.cr
 www.pj.gov.py
@@ -21,5 +20,3 @@ www.pjf.mg.gov.br
 www.pjenl.gob.mx
 www.pjok.net
 pj.familycare.ai
-pjsekai.gamedbs.jp
-pj3woy5tiu3.com
