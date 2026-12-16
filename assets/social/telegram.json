@@ -3739,6 +3739,17 @@
     "checked": "2026-12-16T05:30:29.356Z"
    }
   ],
+  "problem-seeds-2026-12b/06-seed-18-txn-mail": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "433",
+    "at": "2026-12-16T22:47:25.270Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/433",
+    "checked": "2026-12-16T22:47:29.168Z"
+   }
+  ],
   "promo-social-hub-2026-10/11-clips-pt": [
    {
     "channel": "telegram",
@@ -4168,10 +4179,11 @@
    {
     "channel": "telegram",
     "profile": "Telegram @qalab_live",
-    "at": "2026-12-16T21:12:26.979Z",
-    "result": "failed",
-    "error": "Telegram sendVideo 429: Too Many Requests: retry after 28",
-    "checked": "2026-12-16T21:12:28.375Z"
+    "id": "432",
+    "at": "2026-12-16T22:47:23.128Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/432",
+    "checked": "2026-12-16T22:47:25.270Z"
    }
   ],
   "runs-2026-10/01-govuk": [
