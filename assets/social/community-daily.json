@@ -1,8 +1,8 @@
 {
  "version": 1,
  "ticket": 5184,
- "day": "2026-12-15",
- "generatedAt": "2026-12-15T11:27:46.601Z",
+ "day": "2026-12-16",
+ "generatedAt": "2026-12-16T06:59:07.871Z",
  "agents": [
   "scout",
   "composer",
@@ -11,7 +11,7 @@
  ],
  "scout": {
   "agent": "scout",
-  "at": "2026-12-15T11:27:46.601Z",
+  "at": "2026-12-16T06:59:07.871Z",
   "faces": {
    "en": "qalaburlreview",
    "es": "qaurlreview"
@@ -23,13 +23,13 @@
    "QIITA_TOKEN_ES": true,
    "GEMINI_API_KEY": true
   },
-  "eligibleInWindow": 144,
+  "eligibleInWindow": 137,
   "sampleKeys": [
-   "auto-2026-11-18/27-u-airportaruba-com",
-   "auto-2026-11-19/26-u-alquilotodo-com-ar",
-   "auto-2026-11-20/25-u-asielec-es",
-   "auto-2026-11-21/24-u-bbsc-cl",
-   "auto-2026-11-22/23-u-bodegadeexperiencias-com-ar"
+   "auto-2026-11-18/28-u-aic-ac-nz",
+   "auto-2026-11-19/27-u-altec-elektro-ch",
+   "auto-2026-11-20/26-u-asoto-digital",
+   "auto-2026-11-21/25-u-bbvaseguros-com-ar",
+   "auto-2026-11-22/24-u-bogota-japaneseheadspa-com"
   ],
   "pendingHuman": 9,
   "pendingByNetwork": {
@@ -110,83 +110,15 @@
  },
  "composer": {
   "agent": "composer",
-  "at": "2026-12-15T11:27:46.601Z",
+  "at": "2026-12-16T06:59:07.871Z",
   "ai": false,
   "count": 5,
   "packs": [
    {
-    "id": "runs-3/122-berlin",
-    "kind": "review",
-    "lang": "en",
-    "date": "2027-03-08",
-    "titles": {
-     "hub": "Berlin.de's hreflang leaves out German.",
-     "hn": "Show HN: Berlin.de's hreflang leaves out German.",
-     "lobsters": "Berlin.de's hreflang leaves out German.",
-     "devto": "Berlin.de's hreflang leaves out German.",
-     "qiita": "Berlin.de's hreflang leaves out German.",
-     "zenn": "Berlin.de's hreflang leaves out German.",
-     "stackexchange": "How to check: Berlin.de's hreflang leaves out German.",
-     "short": "Berlin.de's hreflang leaves out German."
-    },
-    "tags": {
-     "qiita": [
-      "SEO",
-      "Hreflang",
-      "i18n",
-      "QA",
-      "QAlab"
-     ],
-     "devto": [
-      "seo",
-      "hreflang",
-      "i18n",
-      "qa"
-     ],
-     "lobsters": [
-      "testing"
-     ],
-     "zenn": "SEO, Hreflang, i18n, QA, QAlab",
-     "hn": [],
-     "stackexchange": [
-      "SEO",
-      "Hreflang",
-      "i18n",
-      "QA",
-      "QAlab"
-     ]
-    },
-    "bodies": {
-     "hn": "security.txt, one-year HSTS, nosniff, a content security policy, and a sitemap index. But the home page lists its English, French, Polish, and other versions in hreflang and skips German, the page itself.",
-     "lobsters": "security.txt, one-year HSTS, nosniff, a content security policy, and a sitemap index. But the home page lists its English, French, Polish, and other versions in hreflang and skips German, the page itself.",
-     "stackexchange": "Question-shaped takeaway:\n\nsecurity.txt, one-year HSTS, nosniff, a content security policy, and a sitemap index. But the home page lists its English, French, Polish, and other versions in hreflang and skips German, the page itself.\n\nOutline:\n1. Restate the constraint.\n2. Point to public signals.\n3. One concrete check.\n4. Limits.\n\nDisclosure: I maintain QA-lab URL Review, a tool that analyzes public web pages for QA and accessibility signals.",
-     "zennFileHint": "assets/social/zenn-drafts/runs-3-122-berlin.md",
-     "hub": "https://carlosandmunoz.com/social/runs-3/122-berlin.html",
-     "cta": "https://carlosandmunoz.com/qa-review.html"
-    },
-    "jpReview": "JP review before publish: keep technical terms (HSTS, CSP, Lighthouse) in Latin script; tone = です/ます; do not invent scores. Hub: https://carlosandmunoz.com/social/runs-3/122-berlin.html",
-    "media": {
-     "card": "media/social-posts/runs-3/feed/122-berlin.jpg",
-     "clip": null,
-     "brand": {
-      "en": "media/community-networks/en",
-      "es": "media/community-networks/es"
-     }
-    },
-    "analytics": {
-     "ledgerKeys": [
-      "devto",
-      "qiita"
-     ],
-     "humanQueue": "community-drafts"
-    },
-    "ai": null
-   },
-   {
     "id": "runs-3/123-wien",
     "kind": "review",
     "lang": "en",
-    "date": "2027-03-08",
+    "date": "2027-03-17",
     "titles": {
      "hub": "Vienna's city map: 183 unnamed boxes.",
      "hn": "Show HN: Vienna's city map: 183 unnamed boxes.",
@@ -251,78 +183,10 @@
     "ai": null
    },
    {
-    "id": "runs-3/120-idpc",
-    "kind": "review",
-    "lang": "en",
-    "date": "2027-03-07",
-    "titles": {
-     "hub": "IDPC hides its participation pages.",
-     "hn": "Show HN: IDPC hides its participation pages.",
-     "lobsters": "IDPC hides its participation pages.",
-     "devto": "IDPC hides its participation pages.",
-     "qiita": "IDPC hides its participation pages.",
-     "zenn": "IDPC hides its participation pages.",
-     "stackexchange": "How to check: IDPC hides its participation pages.",
-     "short": "IDPC hides its participation pages."
-    },
-    "tags": {
-     "qiita": [
-      "SEO",
-      "Indexing",
-      "Heritage",
-      "QA",
-      "QAlab"
-     ],
-     "devto": [
-      "seo",
-      "indexing",
-      "heritage",
-      "qa"
-     ],
-     "lobsters": [
-      "testing"
-     ],
-     "zenn": "SEO, Indexing, Heritage, QA, QAlab",
-     "hn": [],
-     "stackexchange": [
-      "SEO",
-      "Indexing",
-      "Heritage",
-      "QA",
-      "QAlab"
-     ]
-    },
-    "bodies": {
-     "hn": "Two-year HSTS, nosniff, framing limited to its origin, structured data, and a meta description on every page analyzed. But /transparencia/menu-participa and two pages under it tell search engines noindex.",
-     "lobsters": "Two-year HSTS, nosniff, framing limited to its origin, structured data, and a meta description on every page analyzed. But /transparencia/menu-participa and two pages under it tell search engines noindex.",
-     "stackexchange": "Question-shaped takeaway:\n\nTwo-year HSTS, nosniff, framing limited to its origin, structured data, and a meta description on every page analyzed. But /transparencia/menu-participa and two pages under it tell search engines noindex.\n\nOutline:\n1. Restate the constraint.\n2. Point to public signals.\n3. One concrete check.\n4. Limits.\n\nDisclosure: I maintain QA-lab URL Review, a tool that analyzes public web pages for QA and accessibility signals.",
-     "zennFileHint": "assets/social/zenn-drafts/runs-3-120-idpc.md",
-     "hub": "https://carlosandmunoz.com/social/runs-3/120-idpc.html",
-     "cta": "https://carlosandmunoz.com/qa-review.html"
-    },
-    "jpReview": "JP review before publish: keep technical terms (HSTS, CSP, Lighthouse) in Latin script; tone = です/ます; do not invent scores. Hub: https://carlosandmunoz.com/social/runs-3/120-idpc.html",
-    "media": {
-     "card": "media/social-posts/runs-3/feed/120-idpc.jpg",
-     "clip": null,
-     "brand": {
-      "en": "media/community-networks/en",
-      "es": "media/community-networks/es"
-     }
-    },
-    "analytics": {
-     "ledgerKeys": [
-      "devto",
-      "qiita"
-     ],
-     "humanQueue": "community-drafts"
-    },
-    "ai": null
-   },
-   {
     "id": "runs-3/121-culturabogota",
     "kind": "review",
     "lang": "en",
-    "date": "2027-03-07",
+    "date": "2027-03-16",
     "titles": {
      "hub": "Cultura Bogotá keeps Universal Analytics.",
      "hn": "Show HN: Cultura Bogotá keeps Universal Analytics.",
@@ -387,58 +251,194 @@
     "ai": null
    },
    {
-    "id": "runs-3/118-bibliotecasmedellin",
+    "id": "runs-3/122-berlin",
     "kind": "review",
     "lang": "en",
-    "date": "2027-03-06",
+    "date": "2027-03-16",
     "titles": {
-     "hub": "Medellín's libraries have no h1 headings.",
-     "hn": "Show HN: Medellín's libraries have no h1 headings.",
-     "lobsters": "Medellín's libraries have no h1 headings.",
-     "devto": "Medellín's libraries have no h1 headings.",
-     "qiita": "Medellín's libraries have no h1 headings.",
-     "zenn": "Medellín's libraries have no h1 headings.",
-     "stackexchange": "How to check: Medellín's libraries have no h1 headings.",
-     "short": "Medellín's libraries have no h1 headings."
+     "hub": "Berlin.de's hreflang leaves out German.",
+     "hn": "Show HN: Berlin.de's hreflang leaves out German.",
+     "lobsters": "Berlin.de's hreflang leaves out German.",
+     "devto": "Berlin.de's hreflang leaves out German.",
+     "qiita": "Berlin.de's hreflang leaves out German.",
+     "zenn": "Berlin.de's hreflang leaves out German.",
+     "stackexchange": "How to check: Berlin.de's hreflang leaves out German.",
+     "short": "Berlin.de's hreflang leaves out German."
     },
     "tags": {
      "qiita": [
-      "Accessibility",
-      "Headings",
-      "Libraries",
+      "SEO",
+      "Hreflang",
+      "i18n",
       "QA",
       "QAlab"
      ],
      "devto": [
-      "accessibility",
-      "headings",
-      "libraries",
+      "seo",
+      "hreflang",
+      "i18n",
       "qa"
      ],
      "lobsters": [
       "testing"
      ],
-     "zenn": "Accessibility, Headings, Libraries, QA, QAlab",
+     "zenn": "SEO, Hreflang, i18n, QA, QAlab",
      "hn": [],
      "stackexchange": [
-      "Accessibility",
-      "Headings",
-      "Libraries",
+      "SEO",
+      "Hreflang",
+      "i18n",
       "QA",
       "QAlab"
      ]
     },
     "bodies": {
-     "hn": "Structured data naming the network, share cards, a sitemap index, and a canonical. But none of the 20 pages analyzed has exactly one h1, and the home page has none, so headings give no outline to follow.",
-     "lobsters": "Structured data naming the network, share cards, a sitemap index, and a canonical. But none of the 20 pages analyzed has exactly one h1, and the home page has none, so headings give no outline to follow.",
-     "stackexchange": "Question-shaped takeaway:\n\nStructured data naming the network, share cards, a sitemap index, and a canonical. But none of the 20 pages analyzed has exactly one h1, and the home page has none, so headings give no outline to follow.\n\nOutline:\n1. Restate the constraint.\n2. Point to public signals.\n3. One concrete check.\n4. Limits.\n\nDisclosure: I maintain QA-lab URL Review, a tool that analyzes public web pages for QA and accessibility signals.",
-     "zennFileHint": "assets/social/zenn-drafts/runs-3-118-bibliotecasmedellin.md",
-     "hub": "https://carlosandmunoz.com/social/runs-3/118-bibliotecasmedellin.html",
+     "hn": "security.txt, one-year HSTS, nosniff, a content security policy, and a sitemap index. But the home page lists its English, French, Polish, and other versions in hreflang and skips German, the page itself.",
+     "lobsters": "security.txt, one-year HSTS, nosniff, a content security policy, and a sitemap index. But the home page lists its English, French, Polish, and other versions in hreflang and skips German, the page itself.",
+     "stackexchange": "Question-shaped takeaway:\n\nsecurity.txt, one-year HSTS, nosniff, a content security policy, and a sitemap index. But the home page lists its English, French, Polish, and other versions in hreflang and skips German, the page itself.\n\nOutline:\n1. Restate the constraint.\n2. Point to public signals.\n3. One concrete check.\n4. Limits.\n\nDisclosure: I maintain QA-lab URL Review, a tool that analyzes public web pages for QA and accessibility signals.",
+     "zennFileHint": "assets/social/zenn-drafts/runs-3-122-berlin.md",
+     "hub": "https://carlosandmunoz.com/social/runs-3/122-berlin.html",
      "cta": "https://carlosandmunoz.com/qa-review.html"
     },
-    "jpReview": "JP review before publish: keep technical terms (HSTS, CSP, Lighthouse) in Latin script; tone = です/ます; do not invent scores. Hub: https://carlosandmunoz.com/social/runs-3/118-bibliotecasmedellin.html",
+    "jpReview": "JP review before publish: keep technical terms (HSTS, CSP, Lighthouse) in Latin script; tone = です/ます; do not invent scores. Hub: https://carlosandmunoz.com/social/runs-3/122-berlin.html",
     "media": {
-     "card": "media/social-posts/runs-3/feed/118-bibliotecasmedellin.jpg",
+     "card": "media/social-posts/runs-3/feed/122-berlin.jpg",
+     "clip": null,
+     "brand": {
+      "en": "media/community-networks/en",
+      "es": "media/community-networks/es"
+     }
+    },
+    "analytics": {
+     "ledgerKeys": [
+      "devto",
+      "qiita"
+     ],
+     "humanQueue": "community-drafts"
+    },
+    "ai": null
+   },
+   {
+    "id": "runs-3/119-msc",
+    "kind": "review",
+    "lang": "en",
+    "date": "2027-03-15",
+    "titles": {
+     "hub": "MSC: Tag Manager with no consent tool.",
+     "hn": "Show HN: MSC: Tag Manager with no consent tool.",
+     "lobsters": "MSC: Tag Manager with no consent tool.",
+     "devto": "MSC: Tag Manager with no consent tool.",
+     "qiita": "MSC: Tag Manager with no consent tool.",
+     "zenn": "MSC: Tag Manager with no consent tool.",
+     "stackexchange": "How to check: MSC: Tag Manager with no consent tool.",
+     "short": "MSC: Tag Manager with no consent tool."
+    },
+    "tags": {
+     "qiita": [
+      "Analytics",
+      "Consent",
+      "Sustainability",
+      "QA",
+      "QAlab"
+     ],
+     "devto": [
+      "analytics",
+      "consent",
+      "sustainability",
+      "qa"
+     ],
+     "lobsters": [
+      "web"
+     ],
+     "zenn": "Analytics, Consent, Sustainability, QA, QAlab",
+     "hn": [],
+     "stackexchange": [
+      "Analytics",
+      "Consent",
+      "Sustainability",
+      "QA",
+      "QAlab"
+     ]
+    },
+    "bodies": {
+     "hn": "Every image analyzed has alt text, every page a meta description, cookies are Secure, and an llms.txt is published. But Google Tag Manager loads and no consent tool or Consent Mode default appears in the HTML.",
+     "lobsters": "Every image analyzed has alt text, every page a meta description, cookies are Secure, and an llms.txt is published. But Google Tag Manager loads and no consent tool or Consent Mode default appears in the HTML.",
+     "stackexchange": "Question-shaped takeaway:\n\nEvery image analyzed has alt text, every page a meta description, cookies are Secure, and an llms.txt is published. But Google Tag Manager loads and no consent tool or Consent Mode default appears in the HTML.\n\nOutline:\n1. Restate the constraint.\n2. Point to public signals.\n3. One concrete check.\n4. Limits.\n\nDisclosure: I maintain QA-lab URL Review, a tool that analyzes public web pages for QA and accessibility signals.",
+     "zennFileHint": "assets/social/zenn-drafts/runs-3-119-msc.md",
+     "hub": "https://carlosandmunoz.com/social/runs-3/119-msc.html",
+     "cta": "https://carlosandmunoz.com/qa-review.html"
+    },
+    "jpReview": "JP review before publish: keep technical terms (HSTS, CSP, Lighthouse) in Latin script; tone = です/ます; do not invent scores. Hub: https://carlosandmunoz.com/social/runs-3/119-msc.html",
+    "media": {
+     "card": "media/social-posts/runs-3/feed/119-msc.jpg",
+     "clip": null,
+     "brand": {
+      "en": "media/community-networks/en",
+      "es": "media/community-networks/es"
+     }
+    },
+    "analytics": {
+     "ledgerKeys": [
+      "devto",
+      "qiita"
+     ],
+     "humanQueue": "community-drafts"
+    },
+    "ai": null
+   },
+   {
+    "id": "runs-3/120-idpc",
+    "kind": "review",
+    "lang": "en",
+    "date": "2027-03-15",
+    "titles": {
+     "hub": "IDPC hides its participation pages.",
+     "hn": "Show HN: IDPC hides its participation pages.",
+     "lobsters": "IDPC hides its participation pages.",
+     "devto": "IDPC hides its participation pages.",
+     "qiita": "IDPC hides its participation pages.",
+     "zenn": "IDPC hides its participation pages.",
+     "stackexchange": "How to check: IDPC hides its participation pages.",
+     "short": "IDPC hides its participation pages."
+    },
+    "tags": {
+     "qiita": [
+      "SEO",
+      "Indexing",
+      "Heritage",
+      "QA",
+      "QAlab"
+     ],
+     "devto": [
+      "seo",
+      "indexing",
+      "heritage",
+      "qa"
+     ],
+     "lobsters": [
+      "testing"
+     ],
+     "zenn": "SEO, Indexing, Heritage, QA, QAlab",
+     "hn": [],
+     "stackexchange": [
+      "SEO",
+      "Indexing",
+      "Heritage",
+      "QA",
+      "QAlab"
+     ]
+    },
+    "bodies": {
+     "hn": "Two-year HSTS, nosniff, framing limited to its origin, structured data, and a meta description on every page analyzed. But /transparencia/menu-participa and two pages under it tell search engines noindex.",
+     "lobsters": "Two-year HSTS, nosniff, framing limited to its origin, structured data, and a meta description on every page analyzed. But /transparencia/menu-participa and two pages under it tell search engines noindex.",
+     "stackexchange": "Question-shaped takeaway:\n\nTwo-year HSTS, nosniff, framing limited to its origin, structured data, and a meta description on every page analyzed. But /transparencia/menu-participa and two pages under it tell search engines noindex.\n\nOutline:\n1. Restate the constraint.\n2. Point to public signals.\n3. One concrete check.\n4. Limits.\n\nDisclosure: I maintain QA-lab URL Review, a tool that analyzes public web pages for QA and accessibility signals.",
+     "zennFileHint": "assets/social/zenn-drafts/runs-3-120-idpc.md",
+     "hub": "https://carlosandmunoz.com/social/runs-3/120-idpc.html",
+     "cta": "https://carlosandmunoz.com/qa-review.html"
+    },
+    "jpReview": "JP review before publish: keep technical terms (HSTS, CSP, Lighthouse) in Latin script; tone = です/ます; do not invent scores. Hub: https://carlosandmunoz.com/social/runs-3/120-idpc.html",
+    "media": {
+     "card": "media/social-posts/runs-3/feed/120-idpc.jpg",
      "clip": null,
      "brand": {
       "en": "media/community-networks/en",
@@ -458,7 +458,7 @@
  },
  "studio": {
   "agent": "studio",
-  "at": "2026-12-15T11:27:46.601Z",
+  "at": "2026-12-16T06:59:07.871Z",
   "root": "media/community-networks",
   "inventory": {
    "en": {
@@ -519,20 +519,8 @@
   "missingSlots": [],
   "cards": [
    {
-    "id": "runs-3/122-berlin",
-    "card": "media/social-posts/runs-3/feed/122-berlin.jpg",
-    "cardOk": true,
-    "clip": null
-   },
-   {
     "id": "runs-3/123-wien",
     "card": "media/social-posts/runs-3/feed/123-wien.jpg",
-    "cardOk": true,
-    "clip": null
-   },
-   {
-    "id": "runs-3/120-idpc",
-    "card": "media/social-posts/runs-3/feed/120-idpc.jpg",
     "cardOk": true,
     "clip": null
    },
@@ -543,8 +531,20 @@
     "clip": null
    },
    {
-    "id": "runs-3/118-bibliotecasmedellin",
-    "card": "media/social-posts/runs-3/feed/118-bibliotecasmedellin.jpg",
+    "id": "runs-3/122-berlin",
+    "card": "media/social-posts/runs-3/feed/122-berlin.jpg",
+    "cardOk": true,
+    "clip": null
+   },
+   {
+    "id": "runs-3/119-msc",
+    "card": "media/social-posts/runs-3/feed/119-msc.jpg",
+    "cardOk": true,
+    "clip": null
+   },
+   {
+    "id": "runs-3/120-idpc",
+    "card": "media/social-posts/runs-3/feed/120-idpc.jpg",
     "cardOk": true,
     "clip": null
    }
@@ -554,18 +554,18 @@
  },
  "publisher": {
   "agent": "publisher",
-  "at": "2026-12-15T11:27:46.601Z",
+  "at": "2026-12-16T06:59:07.871Z",
   "ledgers": {
    "qiita": {
     "file": "assets/social/qiita.json",
-    "sent": 4,
+    "sent": 6,
     "failed": 0,
     "missing": false
    },
    "devto": {
     "file": "assets/social/devto.json",
-    "sent": 6,
-    "failed": 0,
+    "sent": 7,
+    "failed": 1,
     "missing": false
    },
    "communityDrafts": "assets/social/community-drafts.json"
@@ -597,5 +597,5 @@
    "auto-submit-hn"
   ]
  },
- "digest": "Community daily (2026-12-15) — 4 agents\nScout: 144 eligible, 9 human pending; secrets qiita_es=true devto=true\nComposer: 5 packs\nStudio: 5/5 cards ok; 0 empty media slots\nPublisher: 3/3 workflows ready"
+ "digest": "Community daily (2026-12-16) — 4 agents\nScout: 137 eligible, 9 human pending; secrets qiita_es=true devto=true\nComposer: 5 packs\nStudio: 5/5 cards ok; 0 empty media slots\nPublisher: 3/3 workflows ready"
 }
