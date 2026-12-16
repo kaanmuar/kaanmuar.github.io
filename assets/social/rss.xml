@@ -249,6 +249,66 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/03-u-integrare-com-br.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
+      <title>movieboxapks.app: 76. The gap: consent.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-16/02-u-movieboxapks-app.html</link>
+      <guid isPermaLink="false">auto-2026-12-16/02-u-movieboxapks-app</guid>
+      <pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking tags load with no consent tool in the page.
+
+What to change: Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.
+
+One automated analysis of public pages on 16 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
+Read the complete report: https://carlosandmunoz.com/qa-review.html?live=u-movieboxapks-app
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Analytics #DevOps #SoftwareTesting #QA #Privacy #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-16/feed/02-u-movieboxapks-app.jpg" length="241343" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-16/feed/02-u-movieboxapks-app.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>movieboxhd.net: 57. The gap: pinch-zoom.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-16/03-u-movieboxhd-net.html</link>
+      <guid isPermaLink="false">auto-2026-12-16/03-u-movieboxhd-net</guid>
+      <pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But the viewport stops people from zooming.
+
+Takeaway: Remove maximum-scale and user-scalable=no from the viewport tag. People need to zoom.
+
+One automated analysis of public pages on 16 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.
+The full report: https://carlosandmunoz.com/qa-review.html?live=u-movieboxhd-net
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #Programming #DevOps #QA #Zoom #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-16/feed/03-u-movieboxhd-net.jpg" length="238562" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-16/feed/03-u-movieboxhd-net.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>mrplomero-01.com: 69. The gap: measurement.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-16/07-u-mrplomero-01-com.html</link>
+      <guid isPermaLink="false">auto-2026-12-16/07-u-mrplomero-01-com</guid>
+      <pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking starts on load and no banner asks first.
+
+Carry this forward: Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads. Block third-party embeds until the visitor agrees.
+
+One automated analysis of public pages on 16 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
+Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-mrplomero-01-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Analytics #Programming #DevOps #QA #WebDev #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-16/feed/07-u-mrplomero-01-com.jpg" length="254277" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-16/feed/07-u-mrplomero-01-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
       <title>Green Lighthouse. Still missing the fix list.</title>
       <link>https://carlosandmunoz.com/social/blow-push-free-first-2026-12/08-free-08-dev.html</link>
       <guid isPermaLink="false">blow-push-free-first-2026-12/08-free-08-dev</guid>
@@ -867,64 +927,6 @@ How the review works, step by step: https://carlosandmunoz.com/qa-review-guide.h
 #SEO #Sitemap #GovTech #QA #QAlab</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/49-mineducacion.jpg" length="255119" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/49-mineducacion.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>MinSalud's home page links to 404s.</title>
-      <link>https://carlosandmunoz.com/social/runs-100/50-minsalud.html</link>
-      <guid isPermaLink="false">runs-100/50-minsalud</guid>
-      <pubDate>Tue, 15 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>National</category>
-      <description>HSTS marked for preload, a CSP from default-src 'self', a Permissions-Policy, and no-referrer. But several links on the home page return 404, among them the giro directo page, the national contact point, and emergencies.
-
-The lesson for every team: Run a link check on your home page every week. It's the page most people start from.
-
-One automated analysis of public pages on 19 Oct 2026. A starting point, not a verdict.
-How the review works, step by step: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=minsalud
-
-#SEO #BrokenLinks #PublicHealth #QA #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/50-minsalud.jpg" length="245315" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/50-minsalud.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>agora.gf: 67. The gap: measurement.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-18/26-u-agora-gf.html</link>
-      <guid isPermaLink="false">auto-2026-11-18/26-u-agora-gf</guid>
-      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking starts before the visitor chooses.
-
-Apply this: Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads. Block third-party embeds until the visitor agrees.
-
-One automated analysis of public pages on 18 Nov 2026, requested through QA-lab URL Review. An opening read, not a final call.
-Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-agora-gf
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Analytics #OpenSource #JavaScript #QA #WebDev #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-18/feed/26-u-agora-gf.jpg" length="245629" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-18/feed/26-u-agora-gf.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>alquilerautoslima.net: 64. The gap: framing.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-19/25-u-alquilerautoslima-net.html</link>
-      <guid isPermaLink="false">auto-2026-11-19/25-u-alquilerautoslima-net</guid>
-      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But other sites can frame the page.
-
-The lesson for every team: Send frame-ancestors 'self' in the CSP, or X-Frame-Options: SAMEORIGIN, so other sites cannot frame your pages.
-
-One automated analysis of public pages on 19 Nov 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
-Read the complete report: https://carlosandmunoz.com/qa-review.html?live=u-alquilerautoslima-net
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #Vulnerability #CyberSecurity #QA #Clickjacking #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/25-u-alquilerautoslima-net.jpg" length="242397" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/25-u-alquilerautoslima-net.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

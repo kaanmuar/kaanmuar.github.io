@@ -229,6 +229,66 @@ Analizza il tuo sito: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/03-u-integrare-com-br.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
+      <title>movieboxapks.app: 76. Il divario: il consenso.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-16/02-u-movieboxapks-app-it.html</link>
+      <guid isPermaLink="false">auto-2026-12-16/02-u-movieboxapks-app-it</guid>
+      <pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Revisione di sito</category>
+      <category>Requested</category>
+      <description>Ogni link interno aperto ha risposto, e i crawler di ricerca e delle risposte AI possono leggere la pagina iniziale. Ma i tag di monitoraggio vengono caricati senza uno strumento di consenso nella pagina.
+
+Cosa cambiare: Carica il monitoraggio solo dopo una scelta di consenso oppure utilizza la modalità di consenso v2 in modo che i tag lo attendano.
+
+Un'analisi automatizzata delle pagine pubbliche il 16 dicembre 2026, richiesta tramite QA-lab URL Review. Un’analisi iniziale, non una decisione finale.
+Consulta il report completo: https://carlosandmunoz.com/qa-review.html?live=u-movieboxapks-app
+
+Analizza il tuo sito: https://carlosandmunoz.com/qa-review.html
+
+#Analytics #DevOps #SoftwareTesting #QA #Privacy #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-16/feed/02-u-movieboxapks-app.jpg" length="241343" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-16/feed/02-u-movieboxapks-app.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>movieboxhd.net: 57. Il divario: pinch-zoom.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-16/03-u-movieboxhd-net-it.html</link>
+      <guid isPermaLink="false">auto-2026-12-16/03-u-movieboxhd-net-it</guid>
+      <pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Revisione di sito</category>
+      <category>Requested</category>
+      <description>Ogni link interno aperto ha risposto, e i crawler di ricerca e delle risposte AI possono leggere la pagina iniziale. Ma il viewport impedisce alle persone di eseguire lo zoom.
+
+Conclusione: Rimuovi Maximum-scale e user-scalable=no dal tag viewport. Le persone hanno bisogno di zoomare.
+
+Un'analisi automatizzata delle pagine pubbliche il 16 dicembre 2026, richiesta tramite QA-lab URL Review. Una linea di base, non un verdetto.
+Il report completo: https://carlosandmunoz.com/qa-review.html?live=u-movieboxhd-net
+
+Analizza il tuo sito: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #Programming #DevOps #QA #Zoom #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-16/feed/03-u-movieboxhd-net.jpg" length="238562" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-16/feed/03-u-movieboxhd-net.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>mrplomero-01.com: 69. Il divario: misurazione.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-16/07-u-mrplomero-01-com-it.html</link>
+      <guid isPermaLink="false">auto-2026-12-16/07-u-mrplomero-01-com-it</guid>
+      <pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Revisione di sito</category>
+      <category>Requested</category>
+      <description>Ogni link interno aperto ha risposto, e i crawler di ricerca e delle risposte AI possono leggere la pagina iniziale. Ma il monitoraggio inizia al caricamento e nessun banner lo chiede prima.
+
+Porta avanti questo: Conserva tutti i tag fino al consenso oppure imposta le impostazioni predefinite della modalità di consenso di Google v2 su Negato prima del caricamento di qualsiasi tag. Blocca gli incorporamenti di terze parti finché il visitatore non acconsente.
+
+Un'analisi automatizzata delle pagine pubbliche il 16 dicembre 2026, richiesta tramite QA-lab URL Review. Un’analisi iniziale, non una decisione finale.
+Apri il report completo: https://carlosandmunoz.com/qa-review.html?live=u-mrplomero-01-com
+
+Analizza il tuo sito: https://carlosandmunoz.com/qa-review.html
+
+#Analytics #Programming #DevOps #QA #WebDev #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-16/feed/07-u-mrplomero-01-com.jpg" length="254277" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-16/feed/07-u-mrplomero-01-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
       <title>Gli analytics di MinTIC si sono fermati anni fa.</title>
       <link>https://carlosandmunoz.com/social/runs-100/51-mintic-it.html</link>
       <guid isPermaLink="false">runs-100/51-mintic-it</guid>
@@ -935,66 +995,6 @@ Come funziona la review, passo dopo passo: https://carlosandmunoz.com/qa-review-
 #Accessibility #Lang #GovTech #QA #QAlab</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/48-dian.jpg" length="249729" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/48-dian.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>agmarketing.cl: 60. La lacuna: il contrasto del testo.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-18/25-u-agmarketing-cl-it.html</link>
-      <guid isPermaLink="false">auto-2026-11-18/25-u-agmarketing-cl-it</guid>
-      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Revisione di sito</category>
-      <category>Requested</category>
-      <description>Ogni link interno aperto ha risposto, e i crawler di ricerca e delle risposte AI possono leggere la pagina iniziale. Ma gli elementi devono rispettare le soglie minime di contrasto dei colori.
-
-Cosa cambiare: Mantieni il testo con un rapporto di contrasto di almeno 4.5:1 rispetto allo sfondo.
-
-Un'analisi automatizzata delle pagine pubbliche il 18 novembre 2026, richiesta tramite QA-lab URL Review. Un’analisi iniziale, non una decisione finale.
-Il report completo: https://carlosandmunoz.com/qa-review.html?live=u-agmarketing-cl
-
-Analizza il tuo sito: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #SoftwareTesting #DevOps #QA #Contrast #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-18/feed/25-u-agmarketing-cl.jpg" length="237115" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-18/feed/25-u-agmarketing-cl.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>alote.com.mm: 44. La lacuna: il testo alt.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-19/24-u-alote-com-mm-it.html</link>
-      <guid isPermaLink="false">auto-2026-11-19/24-u-alote-com-mm-it</guid>
-      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Revisione di sito</category>
-      <category>Requested</category>
-      <description>Ogni link interno aperto ha risposto, e i crawler di ricerca e delle risposte AI possono leggere la pagina iniziale. Ma 1183 immagini non hanno l’attributo alt.
-
-Applica questo: Descrivi nell’attributo alt cosa mostra ogni immagine e usa alt=&quot;&quot; su quelle solo decorative.
-
-Un'analisi automatizzata delle pagine pubbliche il 19 novembre 2026, richiesta tramite QA-lab URL Review. Una linea di base, non un verdetto.
-Il report completo: https://carlosandmunoz.com/qa-review.html?live=u-alote-com-mm
-
-Analizza il tuo sito: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #OpenSource #Chrome #QA #A11y #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/24-u-alote-com-mm.jpg" length="227967" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/24-u-alote-com-mm.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>asianmirror.lk: 62. La lacuna: HSTS.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-20/23-u-asianmirror-lk-it.html</link>
-      <guid isPermaLink="false">auto-2026-11-20/23-u-asianmirror-lk-it</guid>
-      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Revisione di sito</category>
-      <category>Requested</category>
-      <description>Ogni link interno aperto ha risposto, e i crawler di ricerca e delle risposte AI possono leggere la pagina iniziale. Ma HSTS non viene inviato.
-
-Porta avanti questo: Invia Strict-Transport-Security con un max-age di almeno un anno, così i browser non tornano mai su http in chiaro.
-
-Un'analisi automatizzata delle pagine pubbliche il 20 novembre 2026, richiesta tramite QA-lab URL Review. Uno snapshot di partenza, non un verdetto.
-Consulta il report completo: https://carlosandmunoz.com/qa-review.html?live=u-asianmirror-lk
-
-Analizza il tuo sito: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #SoftwareTesting #CyberSecurity #QA #HSTS #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/23-u-asianmirror-lk.jpg" length="229402" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/23-u-asianmirror-lk.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>
