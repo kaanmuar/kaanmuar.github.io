@@ -814,8 +814,9 @@
     "profile": "Facebook Page",
     "id": "2160139367951629",
     "at": "2026-12-15T21:07:46.858Z",
-    "result": "queued",
-    "checked": "2026-12-15T20:48:00.170Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/2160139367951629",
+    "checked": "2026-12-16T01:30:07.336Z"
    }
   ],
   "auto-2026-11-04/08-u-itsrever-com": [
@@ -824,8 +825,9 @@
     "profile": "Facebook Page",
     "id": "2220222325250897",
     "at": "2026-12-15T21:38:00.369Z",
-    "result": "queued",
-    "checked": "2026-12-15T20:48:12.403Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/2220222325250897",
+    "checked": "2026-12-16T01:30:07.336Z"
    }
   ],
   "auto-2026-11-04/14-u-ciqa-edu-mx": [
@@ -4808,8 +4810,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122119873905532027",
     "at": "2026-12-15T22:07:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-15T20:48:26.313Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1921518652347957/",
+    "checked": "2026-12-16T01:30:07.336Z"
    }
   ],
   "auto-2026-12-14/01-u-max-com-gt": [
@@ -4818,8 +4821,9 @@
     "profile": "Facebook Page",
     "id": "1169023102183399",
     "at": "2026-12-15T22:07:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-14T01:21:46.516Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1169023102183399",
+    "checked": "2026-12-16T01:30:07.336Z"
    }
   ],
   "auto-2026-12-14/01-u-mayoristamaju-com": [
@@ -4828,8 +4832,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122119717647532027",
     "at": "2026-12-15T22:07:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-14T16:08:14.821Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/2005304423778854/",
+    "checked": "2026-12-16T01:30:07.336Z"
    }
   ],
   "auto-2026-12-14/02-u-marketplacia-com": [
@@ -5347,6 +5352,126 @@
     "checked": "2026-12-15T16:08:24.951Z"
    }
   ],
+  "auto-2026-12-16/01-u-movie-af": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1616857736910001",
+    "at": "2026-12-17T17:46:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-16T01:30:19.644Z"
+   }
+  ],
+  "auto-2026-12-16/02-u-movieboxapks-app": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2658308507971100",
+    "at": "2026-12-16T19:34:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-16T01:30:30.187Z"
+   }
+  ],
+  "auto-2026-12-16/03-u-movieboxhd-net": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "at": "2026-12-16T20:58:00.000Z",
+    "result": "failed",
+    "error": "Graph 400: movieboxhd.net",
+    "checked": "2026-12-16T01:30:43.002Z"
+   }
+  ],
+  "auto-2026-12-16/04-u-movinglake-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1135878939319156",
+    "at": "2026-12-17T21:57:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-16T01:30:50.617Z"
+   }
+  ],
+  "auto-2026-12-16/05-u-mq-edu-au": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2386318785435380",
+    "at": "2026-12-18T23:25:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-16T01:31:01.660Z"
+   }
+  ],
+  "auto-2026-12-16/06-u-mqm-az": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1151320727706143",
+    "at": "2026-12-19T23:23:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-16T01:31:13.744Z"
+   }
+  ],
+  "auto-2026-12-16/07-u-mrplomero-01-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1484585983646417",
+    "at": "2026-12-16T20:58:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-16T01:31:24.294Z"
+   }
+  ],
+  "auto-2026-12-16/08-u-mrsplashplumbing-com-au": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2258134788445344",
+    "at": "2026-12-17T20:34:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-16T01:31:35.036Z"
+   }
+  ],
+  "auto-2026-12-16/09-u-msdmanuals-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "4734704210148783",
+    "at": "2026-12-19T17:46:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-16T01:31:46.201Z"
+   }
+  ],
+  "auto-2026-12-16/10-u-multimax-net": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1484010307190531",
+    "at": "2026-12-20T18:06:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-16T01:31:55.986Z"
+   }
+  ],
+  "auto-2026-12-16/11-u-multiples-vc": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1506800398271523",
+    "at": "2026-12-20T19:31:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-16T01:32:07.060Z"
+   }
+  ],
+  "auto-2026-12-16/12-u-mtb-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1076676738789224",
+    "at": "2026-12-21T18:53:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-16T01:32:16.423Z"
+   }
+  ],
   "battle-vs-2026-11/01-vs-seo-scorecard": [
    {
     "channel": "facebook",
@@ -5524,8 +5649,9 @@
     "profile": "Facebook Page",
     "id": "2249367753126470",
     "at": "2026-12-15T22:38:26.524Z",
-    "result": "queued",
-    "checked": "2026-12-15T20:48:37.447Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/2249367753126470",
+    "checked": "2026-12-16T01:30:07.336Z"
    }
   ],
   "compare-2026-11/04-quiz-banks": [
@@ -5611,8 +5737,9 @@
     "profile": "Facebook Page",
     "id": "1742225097260381",
     "at": "2026-12-15T23:08:37.628Z",
-    "result": "queued",
-    "checked": "2026-12-15T20:48:48.050Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1742225097260381",
+    "checked": "2026-12-16T01:30:07.336Z"
    }
   ],
   "compare-2026-11b/01-quiz-medellin-universities": [
@@ -7681,8 +7808,9 @@
     "profile": "Facebook Page",
     "id": "1674683861063273",
     "at": "2026-12-16T00:08:52.151Z",
-    "result": "queued",
-    "checked": "2026-12-15T20:49:03.289Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1674683861063273",
+    "checked": "2026-12-16T01:30:07.336Z"
    }
   ],
   "tips-horror-headers-2026-10/01-missing-csp": [
