@@ -57,10 +57,15 @@ jobs:
           LINKEDIN_RTMP_KEY: ${{ secrets.LINKEDIN_RTMP_KEY }}
           MEDIAMTX: ${{ vars.MEDIAMTX }}
           MEDIAMTX_INGEST_URL: ${{ vars.MEDIAMTX_INGEST_URL }}
+          SIMULIVE_FILE: ${{ inputs.file }}
+          SIMULIVE_TITLE: ${{ inputs.title }}
+          SIMULIVE_DESC: ${{ inputs.desc }}
+          SIMULIVE_DEST: ${{ inputs.dest }}
+          SIMULIVE_DRY_RUN: ${{ inputs.dry_run }}
         run: |
           set -euo pipefail
-          args=(--file "${{ inputs.file }}" --title "${{ inputs.title }}")
-          if [ -n "${{ inputs.desc }}" ]; then args+=(--desc "${{ inputs.desc }}"); fi
-          args+=(--dest "${{ inputs.dest }}")
-          if [ "${{ inputs.dry_run }}" = "true" ]; then args+=(--dry-run); fi
+          args=(--file "$SIMULIVE_FILE" --title "$SIMULIVE_TITLE")
+          if [ -n "${SIMULIVE_DESC:-}" ]; then args+=(--desc "$SIMULIVE_DESC"); fi
+          args+=(--dest "$SIMULIVE_DEST")
+          if [ "$SIMULIVE_DRY_RUN" = "true" ]; then args+=(--dry-run); fi
           node scripts/live-studio/simulive.js "${args[@]}" | tee "$GITHUB_STEP_SUMMARY"
