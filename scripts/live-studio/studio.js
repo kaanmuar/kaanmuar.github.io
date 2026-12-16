@@ -8,7 +8,7 @@ const { EPISODES, LINES, UI, VIEWER, SCENES, SCENE_TITLES } = require('./episode
 const ROOT = path.resolve(__dirname, '../..');
 const OUT = path.join(ROOT, 'media/live-studio');
 const LANGS = ['en', 'es', 'pt', 'de', 'fr', 'it'];
-const SITE = 'https://carlosandmunoz.com';
+const SITE = 'https://qalabreview.com';
 const PRESENTERS = { carlos: { mark: 'CM', name: 'Carlos Muñoz', role: 'QA engineer' } };
 
 // The tips studio's voice list and SAY_AS, read from its source so both studios speak with the same voices.
@@ -38,8 +38,8 @@ const SLASH = { en: 'slash', es: 'barra', pt: 'barra', de: 'Schrägstrich', fr: 
 // How a voice reads the review page's address, which captions show as written.
 function spoken(lang, text) {
 	return String(text).replace(
-		/carlosandmunoz\.com\/qa-review/g,
-		'carlosandmunoz.com ' + (SLASH[lang] || SLASH.en) + ' QA review'
+		/qalabreview\.com\/qa-review/g,
+		'qalabreview.com ' + (SLASH[lang] || SLASH.en) + ' QA review'
 	);
 }
 
@@ -275,10 +275,13 @@ function highlights(chapters, episodes = [], max = 55) {
 		.filter((h) => h.scenes.length);
 }
 
-function reviewLink(episodeId, platform) {
+function reviewLink(episodeId, platform, lang) {
+	const page = lang && lang !== 'en' ? 'qa-review-' + lang : 'qa-review';
 	return (
 		SITE +
-		'/qa-review.html?utm_source=' +
+		'/' +
+		page +
+		'.html?utm_source=' +
 		encodeURIComponent(platform || 'live') +
 		'&utm_medium=live&utm_campaign=' +
 		encodeURIComponent(episodeId)

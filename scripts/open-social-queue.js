@@ -58,7 +58,9 @@
    (scripts/meta-token.js sets both). Threads and Instagram fetch the image from the site, so it must be live. */
 
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
+const { execFileSync } = require('child_process');
 // Lazy: url-review-unit CI does not npm-install the repo (only critical-css on NODE_PATH).
 // run-test-review.sh installs these when missing (#3841 / #4056 pattern).
 const mastoApi = () => require('masto');
@@ -75,6 +77,8 @@ const { FACES } = require('./brand-kit/faces');
 
 const ROOT = path.resolve(__dirname, '..');
 const SITE = process.env.SITE || 'https://carlosandmunoz.com';
+const FFMPEG = fs.existsSync('/opt/homebrew/bin/ffmpeg') ? '/opt/homebrew/bin/ffmpeg' : 'ffmpeg';
+const FFPROBE = FFMPEG.replace(/ffmpeg$/, 'ffprobe');
 const GRAPH = 'https://graph.facebook.com/' + (process.env.FACEBOOK_GRAPH_VERSION || 'v23.0');
 const BSKY_VIDEO = 'https://video.bsky.app';
 const CLIPS =
@@ -141,19 +145,29 @@ function args() {
 }
 
 // calendar.csv times are Bogotá wall-clock (UTC-5, no daylight saving).
+// Story density (#5334): same mergeStoryDensity as buffer-queue so open-social/own-post see second IG story slots.
 function slots(dir, channel) {
 	const when = {};
 	const file = path.join(dir, 'calendar.csv');
 	if (!fs.existsSync(file)) return when;
-	fs.readFileSync(file, 'utf8')
-		.trim()
-		.split('\n')
-		.slice(1)
-		.forEach((line) => {
-			const [date, time, ch, slug, asset] = line.split(',');
-			if (ch === channel)
-				when[slug] = { at: new Date(date + 'T' + time + ':00-05:00').getTime(), asset: (asset || '').trim() };
-		});
+	const storyDensity = require('./story-density');
+	let rows = storyDensity.rowsFromCsv(fs.readFileSync(file, 'utf8'));
+	const capFile = path.join(dir, 'captions.json');
+	if (fs.existsSync(capFile)) {
+		try {
+			const captions = JSON.parse(fs.readFileSync(capFile, 'utf8'));
+			rows = storyDensity.mergeStoryDensity(rows, { batchDir: dir, captions });
+		} catch (_) {
+			/* keep raw calendar rows */
+		}
+	}
+	rows.forEach((row) => {
+		if (row.channel !== channel) return;
+		when[row.slug] = {
+			at: new Date(row.date + 'T' + row.time + ':00-05:00').getTime(),
+			asset: (row.asset || '').trim(),
+		};
+	});
 	return when;
 }
 
@@ -264,9 +278,7 @@ function posts(batch, root = ROOT, network = 'bluesky') {
 			}
 			const loopRel = 'loop/' + slug + '.mp4';
 			const loop =
-				releaseBase && fs.existsSync(path.join(dir, loopRel))
-					? { url: releaseBase + '/loop-' + slug + '.mp4' }
-					: null;
+				releaseBase && fs.existsSync(path.join(dir, loopRel)) ? { url: releaseBase + '/loop-' + slug + '.mp4' } : null;
 			const mediaUrl =
 				asset.startsWith('story/') && releaseBase
 					? releaseBase + '/story-' + path.basename(asset)
@@ -664,9 +676,7 @@ function bluesky(env = process.env) {
 function mastodon(env = process.env) {
 	const base = String(env.MASTODON_URL || '').replace(/\/$/, '');
 	const client =
-		base && env.MASTODON_TOKEN
-			? mastoApi().createRestAPIClient({ url: base, accessToken: env.MASTODON_TOKEN })
-			: null;
+		base && env.MASTODON_TOKEN ? mastoApi().createRestAPIClient({ url: base, accessToken: env.MASTODON_TOKEN }) : null;
 	// masto throws MastoHttpError; the queue and the ledger read .status and the "Mastodon <route> <status>: <why>" line.
 	const { MastoHttpError } = mastoApi();
 	const call = async (route, run) => {
@@ -967,6 +977,36 @@ async function telegramFetchBytes(url, max = TELEGRAM_UPLOAD_MAX) {
 	return bytes.length > max ? null : bytes;
 }
 
+// Remux and probe before sendVideo upload so Telegram gets duration/metadata (#4618 / #5337).
+function telegramPrepareVideo(bytes, execFile = execFileSync) {
+	const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tg-vid-'));
+	try {
+		const input = path.join(dir, 'in.mp4');
+		const output = path.join(dir, 'out.mp4');
+		fs.writeFileSync(input, bytes);
+		execFile(FFMPEG, ['-y', '-loglevel', 'error', '-i', input, '-c', 'copy', '-movflags', '+faststart', output]);
+		const duration = Number(
+			execFile(FFPROBE, ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', output], {
+				encoding: 'utf8',
+			}).trim()
+		);
+		const streams = execFile(FFPROBE, ['-v', 'error', '-show_entries', 'stream=codec_type', '-of', 'csv=p=0', output], {
+			encoding: 'utf8',
+		})
+			.trim()
+			.split('\n')
+			.filter(Boolean);
+		if (!(duration > 0) || !streams.includes('video') || !streams.includes('audio')) return null;
+		const remuxed = fs.readFileSync(output);
+		const aspect = compose.aspectOf(bytes) || compose.aspectOf(remuxed);
+		return Object.assign({ bytes: remuxed, duration: Math.round(duration) }, aspect || {});
+	} catch {
+		return null;
+	} finally {
+		fs.rmSync(dir, { recursive: true, force: true });
+	}
+}
+
 /* Telegram cannot fetch a release clip by URL: the download redirects to a signed release-assets address that serves
    it as an application/octet-stream attachment (#3004). It also sometimes cannot fetch our feed/cover JPEGs
    (run 46334207422 / #4564). Upload the named URL fields as multipart bytes; omit cover when that fetch fails so the
@@ -982,9 +1022,18 @@ async function telegramUpload(chat, body, fields) {
 				if (key === 'cover') continue;
 				return null;
 			}
+			let upload = bytes;
+			if (key === 'video') {
+				const prepared = module.exports.telegramPrepareVideo(bytes);
+				if (!prepared) return null;
+				upload = prepared.bytes;
+				if (prepared.duration) form.append('duration', String(prepared.duration));
+				if (prepared.width) form.append('width', String(prepared.width));
+				if (prepared.height) form.append('height', String(prepared.height));
+			}
 			form.append(
 				key,
-				new Blob([bytes], { type: TELEGRAM_UPLOAD_TYPES[key] || 'application/octet-stream' }),
+				new Blob([upload], { type: TELEGRAM_UPLOAD_TYPES[key] || 'application/octet-stream' }),
 				path.basename(new URL(value).pathname)
 			);
 			uploaded += 1;
@@ -1171,7 +1220,6 @@ function redditPosts(now, ahead, root = ROOT) {
 		})
 		.filter((p) => p.title);
 }
-
 
 /* ActivityPub outbox Create (#3841): after a public Mastodon post, append a Note Create to
    Firestore fediverse_outbox when SOCIAL_INBOX_AP_OUTBOX=1. Best-effort — never fails the queue.
@@ -1525,4 +1573,6 @@ module.exports = {
 	graph,
 	publish,
 	publishApOutbox,
+	telegramPrepareVideo,
+	telegramUpload,
 };

@@ -1,0 +1,66 @@
+# Simulive: push a pre-recorded MP4 to RTMP (YouTube, Telegram, LinkedIn) (#5334).
+# workflow_dispatch only — no scheduled simulive until GATE-5334 passes.
+name: Simulive push
+
+on:
+  workflow_dispatch:
+    inputs:
+      file:
+        description: 'Path to MP4 (repo-relative), e.g. media/live-studio/recordings/topic.mp4'
+        required: true
+      title:
+        description: 'Honest title (must say pre-recorded or simulive)'
+        required: true
+      desc:
+        description: 'Optional description'
+        required: false
+      dest:
+        description: 'Comma-separated: youtube,telegram,linkedin'
+        required: false
+        default: youtube,telegram
+      dry_run:
+        description: 'Plan only (no ffmpeg push, no YouTube API writes)'
+        type: boolean
+        default: true
+
+concurrency:
+  group: simulive
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  simulive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - name: Simulive
+        env:
+          YOUTUBE_OAUTH_CLIENT_ID: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID }}
+          YOUTUBE_OAUTH_CLIENT_SECRET: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET }}
+          YOUTUBE_OAUTH_REFRESH_TOKEN: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN }}
+          YOUTUBE_RTMP_URL: ${{ secrets.YOUTUBE_RTMP_URL }}
+          YOUTUBE_RTMP_KEY: ${{ secrets.YOUTUBE_RTMP_KEY }}
+          TELEGRAM_RTMP_URL: ${{ secrets.TELEGRAM_RTMP_URL }}
+          TELEGRAM_RTMP_KEY: ${{ secrets.TELEGRAM_RTMP_KEY }}
+          LINKEDIN_RTMP_URL: ${{ secrets.LINKEDIN_RTMP_URL }}
+          LINKEDIN_RTMP_KEY: ${{ secrets.LINKEDIN_RTMP_KEY }}
+          MEDIAMTX: ${{ vars.MEDIAMTX }}
+          MEDIAMTX_INGEST_URL: ${{ vars.MEDIAMTX_INGEST_URL }}
+        run: |
+          set -euo pipefail
+          args=(--file "${{ inputs.file }}" --title "${{ inputs.title }}")
+          if [ -n "${{ inputs.desc }}" ]; then args+=(--desc "${{ inputs.desc }}"); fi
+          args+=(--dest "${{ inputs.dest }}")
+          if [ "${{ inputs.dry_run }}" = "true" ]; then args+=(--dry-run); fi
+          node scripts/live-studio/simulive.js "${args[@]}" | tee "$GITHUB_STEP_SUMMARY"

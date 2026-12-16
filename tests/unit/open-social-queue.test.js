@@ -133,10 +133,7 @@ test('Threads posts at the x slot; Instagram at its own feed and story slots, wi
 	assert.deepEqual(at(q.posts('b2', root, 'threads')), [['01-a', '2026-10-28T02:05:00.000Z']]);
 	assert.deepEqual(at(q.posts('b2', root, 'instagram')), [['01-a', '2026-10-27T20:45:00.000Z']]);
 	const [story] = q.posts('b2', root, 'instagram-story');
-	assert.equal(
-		story.url,
-		'https://github.com/kaanmuar/kaanmuar.github.io/releases/download/b2/story-01-a.jpg'
-	);
+	assert.equal(story.url, 'https://github.com/kaanmuar/kaanmuar.github.io/releases/download/b2/story-01-a.jpg');
 	assert.equal(q.caption(story, 'instagram-story'), '');
 	const [feed] = q.posts('b2', root, 'instagram');
 	assert.match(
@@ -423,13 +420,11 @@ test('telegram-story posts at most TELEGRAM_STORIES_PER_DAY and telegram run all
 	}
 	assert.equal(q.telegramStoriesToday(book, NOW), q.TELEGRAM_STORIES_PER_DAY);
 	const storyClient = fakeClient();
-	const storyCounts = await q.run(
-		'telegram-story',
-		storyClient,
-		[post('more', NOW - 60e3)],
-		book,
-		{ live: true, now: NOW, gate: gate([]) }
-	);
+	const storyCounts = await q.run('telegram-story', storyClient, [post('more', NOW - 60e3)], book, {
+		live: true,
+		now: NOW,
+		gate: gate([]),
+	});
 	assert.equal(storyCounts.posted, 0);
 	assert.equal(storyClient.sent.length, 0);
 
@@ -790,6 +785,10 @@ test('the Telegram client sends a quiz poll, falls back to the card when it is r
 	}
 });
 
+function mockTelegramVideo(bytes) {
+	return { bytes, duration: 33, width: 1080, height: 1920 };
+}
+
 // A release clip of size bytes, and a sendVideo that refuses the URL as Telegram did in run 42676357559.
 function telegramClipRoutes(size, sent, { cover = true, photoOk = true } = {}) {
 	const jpeg = Buffer.from('jpeg');
@@ -844,10 +843,7 @@ function telegramClipRoutes(size, sent, { cover = true, photoOk = true } = {}) {
 				if (!(o.body instanceof FormData)) {
 					sent.push(['sendPhoto', JSON.parse(o.body)]);
 					if (!photoOk)
-						return ok(
-							{ ok: false, error_code: 400, description: 'Bad Request: failed to get HTTP URL content' },
-							400
-						);
+						return ok({ ok: false, error_code: 400, description: 'Bad Request: failed to get HTTP URL content' }, 400);
 					return ok({ ok: true, result: { message_id: 12 } });
 				}
 				sent.push(['uploadPhoto', o.body]);
@@ -857,11 +853,41 @@ function telegramClipRoutes(size, sent, { cover = true, photoOk = true } = {}) {
 	];
 }
 
+test('telegramPrepareVideo rejects zero duration or missing video/audio (#4618, #5337)', () => {
+	const withRemux = (probe) => (cmd, args) => {
+		if (args.includes('-movflags')) fs.writeFileSync(args[args.length - 1], Buffer.from('mp4'));
+		return probe(cmd, args);
+	};
+	const probeField = (args, field) => args.some((a) => String(a).includes(field));
+	const zeroDuration = withRemux((cmd, args) => {
+		if (probeField(args, 'format=duration')) return '0\n';
+		if (probeField(args, 'codec_type')) return 'video\naudio\n';
+	});
+	assert.equal(q.telegramPrepareVideo(Buffer.from('x'), zeroDuration), null);
+	const noAudio = withRemux((cmd, args) => {
+		if (probeField(args, 'format=duration')) return '5\n';
+		if (probeField(args, 'codec_type')) return 'video\n';
+	});
+	assert.equal(q.telegramPrepareVideo(Buffer.from('x'), noAudio), null);
+	const execAv = withRemux((cmd, args) => {
+		if (probeField(args, 'format=duration')) return '12.6\n';
+		if (probeField(args, 'codec_type')) return 'video\naudio\n';
+	});
+	const good = q.telegramPrepareVideo(Buffer.from('x'), execAv);
+	assert.deepEqual(
+		{ duration: good.duration, width: good.width, height: good.height },
+		{ duration: 13, width: undefined, height: undefined }
+	);
+	assert.ok(Buffer.isBuffer(good.bytes));
+});
+
 test("the Telegram client uploads a clip it cannot fetch by URL, with the plan's caption, cover and reply (#3004, #4564)", async () => {
 	const sent = [];
 	const f = stubFetch(telegramClipRoutes(8, sent));
 	const log = console.log;
 	console.log = () => {};
+	const savedPrepare = q.telegramPrepareVideo;
+	q.telegramPrepareVideo = mockTelegramVideo;
 	try {
 		const client = q.NETWORKS.telegram({ TELEGRAM_BOT_TOKEN: 't', TELEGRAM_CHANNEL: '@qalab_live' });
 		const args = {
@@ -888,11 +914,15 @@ test("the Telegram client uploads a clip it cannot fetch by URL, with the plan's
 		]);
 		const video = form.get('video');
 		assert.deepEqual([video.name, video.type, video.size], ['a.mp4', 'video/mp4', 8]);
+		assert.equal(form.get('duration'), '33');
+		assert.equal(form.get('width'), '1080');
+		assert.equal(form.get('height'), '1920');
 		const cover = form.get('cover');
 		assert.deepEqual([cover.name, cover.type, cover.size], ['a.jpg', 'image/jpeg', 4]);
 		assert.ok(f.calls.some((c) => c.url === args.clip.url && c.method === 'GET'));
 		assert.ok(f.calls.some((c) => c.url === args.url && c.method === 'GET'));
 	} finally {
+		q.telegramPrepareVideo = savedPrepare;
 		console.log = log;
 		f.restore();
 	}
@@ -903,6 +933,8 @@ test('the Telegram client uploads the clip without cover when the cover URL will
 	const f = stubFetch(telegramClipRoutes(8, sent, { cover: false }));
 	const log = console.log;
 	console.log = () => {};
+	const savedPrepare = q.telegramPrepareVideo;
+	q.telegramPrepareVideo = mockTelegramVideo;
 	try {
 		const client = q.NETWORKS.telegram({ TELEGRAM_BOT_TOKEN: 't', TELEGRAM_CHANNEL: '@qalab_live' });
 		const r = await client.post({
@@ -916,6 +948,7 @@ test('the Telegram client uploads the clip without cover when the cover URL will
 		assert.equal(form.get('cover'), null);
 		assert.deepEqual([form.get('video').name, form.get('video').size], ['a.mp4', 8]);
 	} finally {
+		q.telegramPrepareVideo = savedPrepare;
 		console.log = log;
 		f.restore();
 	}
@@ -949,12 +982,43 @@ test('the Telegram client uploads a feed image it cannot fetch by URL (#4564)', 
 	}
 });
 
+test('the Telegram client posts the card when remux rejects a clip (#5337)', async () => {
+	const sent = [];
+	const f = stubFetch(telegramClipRoutes(8, sent));
+	const log = console.log;
+	const lines = [];
+	console.log = (line) => lines.push(line);
+	const savedPrepare = q.telegramPrepareVideo;
+	q.telegramPrepareVideo = () => null;
+	try {
+		const client = q.NETWORKS.telegram({ TELEGRAM_BOT_TOKEN: 't', TELEGRAM_CHANNEL: '@qalab_live' });
+		const r = await client.post({
+			text: 'Caption',
+			url: 'https://carlosandmunoz.com/a.jpg',
+			lang: 'en',
+			clip: clipOf('a', 'en'),
+		});
+		assert.deepEqual(r.uses, ['image']);
+		assert.deepEqual(
+			sent.map((s) => s[0]),
+			['sendVideo', 'sendPhoto']
+		);
+		assert.match(lines.join('\n'), /Telegram refused video - .*no clip under 50 MB to upload/);
+	} finally {
+		q.telegramPrepareVideo = savedPrepare;
+		console.log = log;
+		f.restore();
+	}
+});
+
 test('the Telegram client posts the card when the clip it cannot fetch is over the 50 MB upload limit (#3004)', async () => {
 	const sent = [];
 	const f = stubFetch(telegramClipRoutes(50 * 1024 * 1024 + 1, sent));
 	const log = console.log;
 	const lines = [];
 	console.log = (line) => lines.push(line);
+	const savedPrepare = q.telegramPrepareVideo;
+	q.telegramPrepareVideo = mockTelegramVideo;
 	try {
 		const client = q.NETWORKS.telegram({ TELEGRAM_BOT_TOKEN: 't', TELEGRAM_CHANNEL: '@qalab_live' });
 		const r = await client.post({
@@ -973,6 +1037,7 @@ test('the Telegram client posts the card when the clip it cannot fetch is over t
 			/Telegram refused video - .*failed to get HTTP URL content; no clip under 50 MB to upload/
 		);
 	} finally {
+		q.telegramPrepareVideo = savedPrepare;
 		console.log = log;
 		f.restore();
 	}
@@ -988,6 +1053,8 @@ test("a post that falls back from its clip to the card counts as posted, and the
 	const log = console.log;
 	const lines = [];
 	console.log = (...a) => lines.push(a.join(' '));
+	const savedPrepare = q.telegramPrepareVideo;
+	q.telegramPrepareVideo = mockTelegramVideo;
 	try {
 		const client = q.NETWORKS.telegram({ TELEGRAM_BOT_TOKEN: 't', TELEGRAM_CHANNEL: '@qalab_live' });
 		const list = [
@@ -1026,6 +1093,7 @@ test("a post that falls back from its clip to the card counts as posted, and the
 			'no warning outside GitHub Actions'
 		);
 	} finally {
+		q.telegramPrepareVideo = savedPrepare;
 		console.log = log;
 		f.restore();
 	}

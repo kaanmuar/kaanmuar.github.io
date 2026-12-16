@@ -35,6 +35,7 @@
 const fs = require('fs');
 const path = require('path');
 const ledger = require('./social-ledger');
+const storyDensity = require('./story-density');
 const { titleKey } = require('./build-social-hub');
 const faceRoute = require('./face-route');
 const { FACES } = require('./brand-kit/faces');
@@ -1022,6 +1023,9 @@ module.exports = {
 	NETWORKS,
 	WINDOWS,
 	LANES,
+	mergeStoryDensity: storyDensity.mergeStoryDensity,
+	extraStoryRows: storyDensity.extraStoryRows,
+	storyDensity,
 	WINDOW_CALLS,
 	slotTime,
 	freeSlot,
