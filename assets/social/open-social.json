@@ -6658,10 +6658,10 @@
     "channel": "instagram",
     "profile": "instagram.com/qaurlreview",
     "id": "18511206301097043",
-    "at": "2026-12-17T19:23:26.593Z",
+    "at": "2026-12-17T20:07:32.781Z",
     "result": "sent",
     "url": "https://www.instagram.com/reel/DhD6-ArBcfr/",
-    "checked": "2026-12-17T19:24:39.065Z"
+    "checked": "2026-12-17T20:07:34.571Z"
    }
   ],
   "auto-2026-12-16/01-u-multirental-cl": [
@@ -6697,10 +6697,10 @@
     "channel": "instagram",
     "profile": "instagram.com/qaurlreview",
     "id": "18114103310187915",
-    "at": "2026-12-17T19:24:39.065Z",
+    "at": "2026-12-17T20:07:32.781Z",
     "result": "sent",
     "url": "https://www.instagram.com/reel/DhD7Fd6pjX4/",
-    "checked": "2026-12-17T19:25:42.731Z"
+    "checked": "2026-12-17T20:07:34.571Z"
    }
   ],
   "auto-2026-12-16/03-u-multitravel-com-ar": [
@@ -6711,6 +6711,15 @@
     "result": "failed",
     "error": "no feed image media/social-posts/auto-2026-12-16/story/03-u-multitravel-com-ar.jpg",
     "checked": "2026-12-17T17:41:08.313Z"
+   },
+   {
+    "channel": "instagram",
+    "profile": "instagram.com/qaurlreview",
+    "id": "17973428949197872",
+    "at": "2026-12-17T20:08:44.076Z",
+    "result": "sent",
+    "url": "https://www.instagram.com/reel/DhEAITXBd72/",
+    "checked": "2026-12-17T20:09:31.099Z"
    }
   ],
   "auto-2026-12-16/07-u-mundocelldecolombia-com": [
@@ -6718,10 +6727,10 @@
     "channel": "instagram",
     "profile": "instagram.com/qaurlreview",
     "id": "17956861623339015",
-    "at": "2026-12-17T19:25:42.731Z",
+    "at": "2026-12-17T20:07:32.781Z",
     "result": "sent",
     "url": "https://www.instagram.com/reel/DhD7NU_t3nk/",
-    "checked": "2026-12-17T19:26:46.380Z"
+    "checked": "2026-12-17T20:07:34.571Z"
    }
   ],
   "blow-push-free-first-2026-12/01-free-01-once": [
@@ -8720,10 +8729,10 @@
     "channel": "instagram",
     "profile": "instagram.com/qaurlreview",
     "id": "18113742695253269",
-    "at": "2026-12-17T19:26:46.380Z",
+    "at": "2026-12-17T20:07:32.781Z",
     "result": "sent",
     "url": "https://www.instagram.com/reel/DhD7VCbTdPq/",
-    "checked": "2026-12-17T19:27:49.182Z"
+    "checked": "2026-12-17T20:07:34.571Z"
    }
   ],
   "promo-social-hub-2026-10/01-one-page-en": [
@@ -9602,6 +9611,15 @@
     "result": "failed",
     "error": "no feed image media/social-posts/runs-100/story/44-gnu.jpg",
     "checked": "2026-12-17T17:41:07.896Z"
+   },
+   {
+    "channel": "instagram",
+    "profile": "instagram.com/qaurlreview",
+    "id": "18035027804859870",
+    "at": "2026-12-17T20:07:34.571Z",
+    "result": "sent",
+    "url": "https://www.instagram.com/reel/DhD__6YB9cZ/",
+    "checked": "2026-12-17T20:08:44.076Z"
    }
   ],
   "runs-2026-10/01-govuk": [
