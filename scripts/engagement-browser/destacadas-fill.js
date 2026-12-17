@@ -34,9 +34,10 @@ function faceOf(id) {
 	return f;
 }
 
-function brandTrays(face) {
+function brandTrays(face, onlyKeys) {
 	const h = face.highlights || {};
-	return BRAND_KEYS.map((key) => ({ key, title: h[key] })).filter((t) => t.title);
+	const keys = onlyKeys && onlyKeys.length ? onlyKeys : BRAND_KEYS;
+	return keys.map((key) => ({ key, title: h[key] })).filter((t) => t.title);
 }
 
 function igNetworkExists(faceId) {
@@ -129,7 +130,7 @@ async function publishStory(env, imageUrl) {
 	return { containerId: creation.id, id: String(pub.id || '') };
 }
 
-async function publish({ faceId, perTray, budget } = {}) {
+async function publish({ faceId, perTray, budget, onlyKeys } = {}) {
 	const face = faceOf(faceId);
 	if (!igNetworkExists(face.id) && face.id === 'en') {
 		throw new Error(
@@ -159,7 +160,7 @@ async function publish({ faceId, perTray, budget } = {}) {
 		return { ok: false, published: 0, reason: 'quota exhausted', quota, username: me.username };
 	}
 
-	const trays = brandTrays(face);
+	const trays = brandTrays(face, onlyKeys);
 	const q = readQueue();
 	const counts = Object.fromEntries(trays.map((t) => [t.key, 0]));
 	for (const p of q.posts || []) {
@@ -175,8 +176,11 @@ async function publish({ faceId, perTray, budget } = {}) {
 		return { ok: true, published: 0, reason: 'queue already at per-tray target', quota, counts };
 	}
 
-	const assets = releaseStoryAssets(250);
+	const assets = releaseStoryAssets(400);
 	if (!assets.length) throw new Error('No story-*.jpg on recent auto-* Releases');
+	// Never reuse the same JPEG across Destacadas — each tray gets disjoint assets (#5381).
+	const usedAssets = new Set((q.posts || []).filter((p) => p.face === face.id && p.asset).map((p) => p.asset));
+	const pool = assets.filter((a) => a.url && a.name && !usedAssets.has(a.name));
 
 	let published = 0;
 	let ai = 0;
@@ -185,9 +189,26 @@ async function publish({ faceId, perTray, budget } = {}) {
 		const open = need.filter((t) => t.need > 0);
 		if (!open.length) break;
 		const theme = open[published % open.length];
-		const asset = assets[ai % assets.length];
-		ai += 1;
-		if (!asset.url) continue;
+		let asset = null;
+		while (ai < pool.length) {
+			const cand = pool[ai];
+			ai += 1;
+			if (!cand || usedAssets.has(cand.name)) continue;
+			asset = cand;
+			break;
+		}
+		if (!asset) {
+			return {
+				ok: false,
+				published,
+				posted,
+				quota,
+				counts,
+				username: me.username || face.handle,
+				reason: 'ran out of unused story-*.jpg assets for unique-per-tray publish',
+			};
+		}
+		usedAssets.add(asset.name);
 		console.log('publish ' + theme.title + ' ← ' + asset.tag + '/' + asset.name);
 		const sent = await publishStory(env, asset.url);
 		const row = {
@@ -212,14 +233,16 @@ async function publish({ faceId, perTray, budget } = {}) {
 	return { ok: true, published, posted, quota, counts, username: me.username || face.handle };
 }
 
-async function fold({ faceId, perTray } = {}) {
+async function fold({ faceId, perTray, onlyKeys } = {}) {
 	const face = faceOf(faceId);
 	const q = readQueue();
+	const trays = brandTrays(face, onlyKeys);
+	const keys = new Set(trays.map((t) => t.key));
 	return ig.fillBrand({
 		face,
-		trays: brandTrays(face),
+		trays,
 		perTray: Number(perTray) || MIN_DEFAULT,
-		queuePosts: (q.posts || []).filter((p) => p.face === face.id),
+		queuePosts: (q.posts || []).filter((p) => p.face === face.id && keys.has(p.theme)),
 	});
 }
 
@@ -284,12 +307,19 @@ function parseArgs(argv) {
 		face: process.env.FACE || 'es',
 		perTray: MIN_DEFAULT,
 		budget: 10,
+		only: [],
 	};
 	for (let i = 1; i < argv.length; i += 1) {
 		const a = argv[i];
 		if (a === '--face') out.face = argv[++i] || out.face;
 		else if (a === '--per-tray') out.perTray = Number(argv[++i]) || MIN_DEFAULT;
 		else if (a === '--budget') out.budget = Number(argv[++i]) || 10;
+		else if (a === '--only') {
+			out.only = String(argv[++i] || '')
+				.split(',')
+				.map((s) => s.trim())
+				.filter(Boolean);
+		}
 	}
 	return out;
 }
@@ -302,12 +332,21 @@ async function main() {
 	}
 	if (args.cmd === 'publish') {
 		console.log(
-			JSON.stringify(await publish({ faceId: args.face, perTray: args.perTray, budget: args.budget }), null, 2)
+			JSON.stringify(
+				await publish({
+					faceId: args.face,
+					perTray: args.perTray,
+					budget: args.budget,
+					onlyKeys: args.only,
+				}),
+				null,
+				2
+			)
 		);
 		return;
 	}
 	if (args.cmd === 'fold') {
-		console.log(JSON.stringify(await fold({ faceId: args.face, perTray: args.perTray }), null, 2));
+		console.log(JSON.stringify(await fold({ faceId: args.face, perTray: args.perTray, onlyKeys: args.only }), null, 2));
 		return;
 	}
 	if (args.cmd === 'publish-web') {
@@ -317,7 +356,7 @@ async function main() {
 		return;
 	}
 	throw new Error(
-		'Usage: destacadas-fill.js status|publish|publish-web|fold [--face es|en] [--per-tray 15] [--budget 10]'
+		'Usage: destacadas-fill.js status|publish|publish-web|fold [--face es|en] [--per-tray 15] [--budget 10] [--only tips,skits,runs,guide]'
 	);
 }
 

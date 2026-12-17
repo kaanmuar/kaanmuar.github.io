@@ -471,13 +471,19 @@ function pickTrayForTitle(trays, title, preferredIds) {
 
 /**
  * Fill brand Destacadas (reports/tips/skits/runs/guide) to ≥ perTray Stories (#5381).
- * edit_reel works when the path uses `highlight:<id>` (bare ids HTML soft-fail).
- * Existing trays are edited in place; missing titles get create_reel.
+ * Each tray only receives Stories queued for its theme — never the same media across trays.
+ * edit_reel needs `highlight:<id>` (bare ids HTML soft-fail).
  */
 async function fillBrand({ face, trays, perTray, queuePosts } = {}) {
 	const target = Number(perTray) || 15;
 	const wanted = (trays || []).filter((t) => t && t.title);
 	if (!wanted.length) throw new Error('fillBrand needs trays');
+	const queued = (queuePosts || []).filter((p) => p && p.theme && p.graphId);
+	if (!queued.length) {
+		throw new Error(
+			'fillBrand needs themed queuePosts (destacadas-fill publish). Refusing to dump all live Stories into every tray.'
+		);
+	}
 	return withInstagram(async (page, me) => {
 		if (face && face.handle && me.user && me.user !== face.handle) {
 			throw new Error(
@@ -491,35 +497,71 @@ async function fillBrand({ face, trays, perTray, queuePosts } = {}) {
 			live = [];
 		}
 		const byFbid = new Map(live.filter((i) => i.fbid).map((i) => [i.fbid, i.id]));
-		const fromQueue = [];
-		for (const p of queuePosts || []) {
-			const wid = byFbid.get(String(p.graphId));
-			if (wid) fromQueue.push(wid);
+		const byId = new Map(live.filter((i) => i.id).map((i) => [i.id, i.id]));
+		function resolveId(graphId) {
+			const g = String(graphId || '');
+			if (byFbid.has(g)) return byFbid.get(g);
+			if (byId.has(g)) return byId.get(g);
+			const bare = g.includes('_') ? g.split('_')[0] : g;
+			if (byId.has(bare)) return byId.get(bare);
+			if (byFbid.has(bare)) return byFbid.get(bare);
+			return null;
 		}
-		const webIds = [...new Set(fromQueue.concat(live.map((i) => i.id).filter(Boolean)))];
+		const byTheme = new Map();
+		for (const p of queued) {
+			const wid = resolveId(p.graphId);
+			if (!wid) continue;
+			const list = byTheme.get(p.theme) || [];
+			if (!list.includes(wid)) list.push(wid);
+			byTheme.set(p.theme, list);
+		}
+		const usedElsewhere = new Set();
+		for (const [theme, ids] of byTheme) {
+			for (const id of ids) {
+				for (const [other, oids] of byTheme) {
+					if (other === theme) continue;
+					if (oids.includes(id)) usedElsewhere.add(id);
+				}
+			}
+		}
 		const errors = [];
 		const results = [];
 		const note =
-			'edit_reel needs highlight:<id> in the Polaris path; bare numeric ids return HTML. Duplicates from earlier create-only fills can be deleted in the IG UI.';
-		if (webIds.length < 1) {
+			'Each Destacada gets only its themed queue Stories (no shared media across trays). edit_reel needs highlight:<id>.';
+		if (![...byTheme.values()].some((ids) => ids.length)) {
 			return {
 				ok: false,
 				user: me.user,
 				pk: me.pk,
-				liveStories: 0,
+				liveStories: live.length,
 				perTray: target,
-				results: wanted.map((t) => ({ title: t.title, key: t.key, added: 0, reason: 'no live Stories' })),
-				errors: ['Publish Stories first (destacadas-fill publish / Actions workflow), then fold.'],
+				results: wanted.map((t) => ({
+					title: t.title,
+					key: t.key,
+					added: 0,
+					reason: 'queued Graph ids not live yet',
+				})),
+				errors: ['Queued Stories are not in the live reel yet — wait a minute and fold again.'],
 				note,
 				at: new Date().toISOString(),
 			};
 		}
 		const existing = await listTrays(page, me);
-		const batch = webIds.slice(0, Math.min(target, webIds.length));
 		const preferred = Object.values(BRAND_TRAY_IDS[me.user] || {});
 		for (const traySpec of wanted) {
 			const title = traySpec.title;
 			const key = traySpec.key || title;
+			const raw = byTheme.get(key) || [];
+			const batch = raw.filter((id) => !usedElsewhere.has(id)).slice(0, target);
+			if (!batch.length) {
+				results.push({
+					title,
+					key,
+					added: 0,
+					reason: raw.length ? 'theme media collided with another tray' : 'no themed queue for tray',
+				});
+				continue;
+			}
 			try {
 				const preferOne = (BRAND_TRAY_IDS[me.user] || {})[title];
 				let tray = pickTrayForTitle(existing, title, preferOne ? [preferOne].concat(preferred) : preferred);
@@ -537,6 +579,7 @@ async function fillBrand({ face, trays, perTray, queuePosts } = {}) {
 						highlightId: tray.id,
 						user: me.user,
 						mediaId: id,
+						theme: key,
 						via: created ? 'fillBrand-create' : 'fillBrand-edit',
 					});
 				}
@@ -545,6 +588,7 @@ async function fillBrand({ face, trays, perTray, queuePosts } = {}) {
 					key,
 					highlightId: tray.id,
 					added: batch.length,
+					mediaIds: batch,
 					created,
 					edited: !created,
 				});
