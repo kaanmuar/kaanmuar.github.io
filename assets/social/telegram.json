@@ -2569,6 +2569,17 @@
     "checked": "2026-12-14T15:18:04.672Z"
    }
   ],
+  "auto-2026-12-15/01-u-kanka-com-br": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "434",
+    "at": "2026-12-17T01:13:32.521Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/434",
+    "checked": "2026-12-17T01:13:35.853Z"
+   }
+  ],
   "auto-2026-12-15/02-u-labgrowth-com-br": [
    {
     "channel": "telegram",
