@@ -268,6 +268,20 @@ An opening read, not a final call.
       <media:content url="https://carlosandmunoz.com/media/social-posts/blow-push-free-first-2026-12/feed/09-free-09-student.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
+      <title>A7s-AI/a7s: Official documentation (8 languages, images &amp; videos) and community issue tracker for A7s — Web analytics for the AI agent era.</title>
+      <link>https://carlosandmunoz.com/social/pick/a7s-ai-a7s-official-documentation-8-languages-images-videos-.html</link>
+      <guid isPermaLink="false">pick/a7s-ai-a7s-official-documentation-8-languages-images-videos-</guid>
+      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Analytics</category>
+      <description>Official documentation (8 languages, images &amp; videos) and community issue tracker for A7s — Web analytics for the AI agent era.
+
+Via GitHub, by A7s-AI, 2026-12-10.
+
+https://github.com/A7s-AI/a7s</description>
+      <media:content url="https://opengraph.githubassets.com/1/A7s-AI/a7s" medium="image"/>
+    </item>
+    <item>
       <title>agentrail-co/agentrail: Open-core Agent Experience platform — 139-check Agent Readiness CLI, GitHub Action, agent simulations, and journey analytics</title>
       <link>https://carlosandmunoz.com/social/pick/agentrail-co-agentrail-open-core-agent-experience-platform-1.html</link>
       <guid isPermaLink="false">pick/agentrail-co-agentrail-open-core-agent-experience-platform-1</guid>
@@ -296,6 +310,34 @@ https://blog.cloudflare.com/terms-and-privacy-policy-update/</description>
       <media:content url="https://blog.cloudflare.com/_emdash/api/media/file/01M9KZBZND6Z7KGMQ6ZZ4FAYXF.png" medium="image"/>
     </item>
     <item>
+      <title>Cloudflare Will Tell AI Services Which Pages You Have – On By Default From Jan. 15 via @sejournal, @slobodanmanic</title>
+      <link>https://carlosandmunoz.com/social/pick/cloudflare-will-tell-ai-services-which-pages-you-have-on-by-.html</link>
+      <guid isPermaLink="false">pick/cloudflare-will-tell-ai-services-which-pages-you-have-on-by-</guid>
+      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>SEO</category>
+      <description>A page few websites link to is a page AI crawlers rarely reach. Cloudflare's new default setting tells AI services it exists. The post Cloudflare Will Tell AI Services Which Pages You Have – On By Default From Jan. 15 appeared first on Search Engine Journal .
+
+Via Search Engine Journal, by Slobodan Manić, 2026-12-15.
+
+https://www.searchenginejournal.com/cloudflare-will-tell-ai-services-which-pages-you-have-on-by-default-from-jan-15/600864/</description>
+      <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/cloudflare-chatgpt.webp" medium="image"/>
+    </item>
+    <item>
+      <title>Create custom monitors for Speed Insights and Web Analytics</title>
+      <link>https://carlosandmunoz.com/social/pick/create-custom-monitors-for-speed-insights-and-web-analytics.html</link>
+      <guid isPermaLink="false">pick/create-custom-monitors-for-speed-insights-and-web-analytics</guid>
+      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Analytics</category>
+      <description>Custom monitors for Speed Insights and Web Analytics are now available to Pro and Enterprise teams without an Observability Plus subscription, which these metrics previously required. A custom monitor evaluates a metric and notifies you when it crosses a threshold or moves anomalously, such as LCP p75 rising above your target or page views dropping below their recent baseline. Get started In the…
+
+Via Vercel Blog, by Fabio Benedetti, 2026-12-09.
+
+https://vercel.com/changelog/create-custom-monitors-for-speed-insights-and-web-analytics</description>
+      <media:content url="https://vercel.com/api/dynamic-og?title=Create%20custom%20monitors%20for%20Speed%20Insights%20and%20Web%20Analytics&amp;format=changelog" medium="image"/>
+    </item>
+    <item>
       <title>CSS Wrapped 2026: anchor positioning и переходы между страницами стали Baseline. Что уже можно брать в прод</title>
       <link>https://carlosandmunoz.com/social/pick/css-wrapped-2026-anchor-positioning-baseline.html</link>
       <guid isPermaLink="false">pick/css-wrapped-2026-anchor-positioning-baseline</guid>
@@ -310,6 +352,48 @@ https://habr.com/ru/articles/1120364/?utm_campaign=1120364&amp;utm_source=habrah
       <media:content url="https://habrastorage.org/extt/ae/b1/46/aeb1465c4c035bff6b2d6d3119a949f3.jpg" medium="image"/>
     </item>
     <item>
+      <title>Debugging Mobile Applications On Real Devices</title>
+      <link>https://carlosandmunoz.com/social/pick/debugging-mobile-applications-on-real-devices.html</link>
+      <guid isPermaLink="false">pick/debugging-mobile-applications-on-real-devices</guid>
+      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Performance</category>
+      <description>A mobile app can behave differently depending on the device, OS version, or network conditions. Here are the most common mobile app debugging challenges, along with best practices and tools for finding and fixing bugs on real Android and iOS devices before they affect users.
+
+Via Smashing Magazine, by Vaishali Vatsayan, 2026-12-15.
+
+https://smashingmagazine.com/2026/12/debugging-mobile-applications-real-devices/</description>
+      <media:content url="https://files.smashing.media/articles/debugging-mobile-applications-real-devices/debugging-mobile-applications-real-devices.jpg" medium="image"/>
+    </item>
+    <item>
+      <title>GEO без иллюзий: какой текст цитируют нейросети и как измерить результат</title>
+      <link>https://carlosandmunoz.com/social/pick/geo.html</link>
+      <guid isPermaLink="false">pick/geo</guid>
+      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>GEO</category>
+      <description>В прошлый раз мы разобрали техническую базу: пускает ли сайт AI-краулеров, отдаёт ли сервер HTML за разумное время, видят ли модели контент, собранный на JavaScript, и что вообще проверять в robots.txt, микроразметке и llms.txt. Если эти девять пунктов не закрыты, дальше читать смысла мало — сначала вернитесь к первой части. Здесь поговорим о том, что начинается после: из чего складывается…
+
+Via Habr Web development, by geouseo (FirstVDS), 2026-12-08.
+
+https://habr.com/ru/companies/first/articles/1116832/?utm_campaign=1116832&amp;utm_source=habrahabr&amp;utm_medium=rss</description>
+      <media:content url="https://habrastorage.org/extt/c7/ba/67/c7ba6774c02d10f05e75702b0703fc07.png" medium="image"/>
+    </item>
+    <item>
+      <title>Google’s Quality Rater Guidelines Update Is Not Minor As Claimed – 4 Changes Compared via @sejournal, @marie_haynes</title>
+      <link>https://carlosandmunoz.com/social/pick/google-s-quality-rater-guidelines-update-is-not-minor-as-cla.html</link>
+      <guid isPermaLink="false">pick/google-s-quality-rater-guidelines-update-is-not-minor-as-cla</guid>
+      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>SEO</category>
+      <description>Audit your pages against Google's updated rater guidelines: working functionality, truly current information, honest claims, and answers that cover every part of a complex query. The post Google’s Quality Rater Guidelines Update Is Not Minor As Claimed – 4 Changes Compared appeared first on Search Engine Journal .
+
+Via Search Engine Journal, by Marie Haynes, 2026-12-16.
+
+https://www.searchenginejournal.com/googles-quality-rater-guidelines-update-is-not-minor-as-claimed-4-changes-compared/601673/</description>
+      <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/gqrg.webp" medium="image"/>
+    </item>
+    <item>
       <title>Google Search Profiles Go Worldwide – How To Claim Yours &amp; Track Social Posts In Search Console via @sejournal, @ClaraSoteras</title>
       <link>https://carlosandmunoz.com/social/pick/google-search-profiles-go-worldwide-how-to-claim-yours-track.html</link>
       <guid isPermaLink="false">pick/google-search-profiles-go-worldwide-how-to-claim-yours-track</guid>
@@ -322,6 +406,20 @@ Via Search Engine Journal, by Clara Soteras, 2026-12-15.
 
 https://www.searchenginejournal.com/google-search-profiles-go-worldwide-claim-yours-track-social-content-in-search-console/597449/</description>
       <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2026/11/content-creators-742.jpeg" medium="image"/>
+    </item>
+    <item>
+      <title>Google Sent A Smaller Share Of Verified Bot Traffic In 2026 via @sejournal, @MattGSouthern</title>
+      <link>https://carlosandmunoz.com/social/pick/google-sent-a-smaller-share-of-verified-bot-traffic-in-2026-.html</link>
+      <guid isPermaLink="false">pick/google-sent-a-smaller-share-of-verified-bot-traffic-in-2026-</guid>
+      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>SEO</category>
+      <description>New year-end bot data shows Google's share of verified bot traffic shrank, while search and AI training crawlers reached similar shares. The post Google Sent A Smaller Share Of Verified Bot Traffic In 2026 appeared first on Search Engine Journal .
+
+Via Search Engine Journal, by Matt G. Southern, 2026-12-16.
+
+https://www.searchenginejournal.com/google-verified-bot-traffic-share-2026/601714/</description>
+      <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/pie-chart-collage.jpg" medium="image"/>
     </item>
     <item>
       <title>Happy holidays from the World Wide Web Consortium!</title>
@@ -350,6 +448,34 @@ Via web.dev, 2026-12-14.
 
 https://web.dev/blog/web-platform-11-2026?hl=en</description>
       <media:content url="https://web.dev/static/blog/web-platform-11-2026/image/cover.png" medium="image"/>
+    </item>
+    <item>
+      <title>Top 10 UX Study Guides and Glossaries: 2026 Edition</title>
+      <link>https://carlosandmunoz.com/social/pick/top-10-ux-study-guides-and-glossaries-2026-edition.html</link>
+      <guid isPermaLink="false">pick/top-10-ux-study-guides-and-glossaries-2026-edition</guid>
+      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Accessibility</category>
+      <description>The study guides and glossaries that were most popular in 2026
+
+Via Nielsen Norman Group, by The Experts at NN/G, 2026-12-11.
+
+https://www.nngroup.com/articles/top-guides-2026/?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=rss-syndication</description>
+      <media:content url="https://media.nngroup.com/media/articles/opengraph_images/Glossaries_2026_sfPaCy6.png" medium="image"/>
+    </item>
+    <item>
+      <title>zhuyansen/geo-seo-skills: Open-source GEO, AEO, Knowledge Graph &amp; Technical SEO Agent Skills (11 SKILL.md playbooks) for Claude Code, Cursor &amp; Codex — by Jason Zhu (jasonzhu.ai)</title>
+      <link>https://carlosandmunoz.com/social/pick/zhuyansen-geo-seo-skills-open-source-geo-aeo-knowledge-graph.html</link>
+      <guid isPermaLink="false">pick/zhuyansen-geo-seo-skills-open-source-geo-aeo-knowledge-graph</guid>
+      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>SEO</category>
+      <description>Open-source GEO, AEO, Knowledge Graph &amp; Technical SEO Agent Skills (11 SKILL.md playbooks) for Claude Code, Cursor &amp; Codex — by Jason Zhu (jasonzhu.ai)
+
+Via GitHub, by zhuyansen, 2026-12-03.
+
+https://github.com/zhuyansen/geo-seo-skills</description>
+      <media:content url="https://opengraph.githubassets.com/1/zhuyansen/geo-seo-skills" medium="image"/>
     </item>
     <item>
       <title>Chat and analytics ate the page score.</title>
@@ -753,133 +879,6 @@ Via CISA KEV, by Liferay, 2026-12-16.
 https://www.cve.org/CVERecord?id=CVE-2025-4576</description>
       <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>CVE-2026-140097: Vite: Network-exposed development server permits remote code execution</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-140097-vite-network-exposed-development-server-perm.html</link>
-      <guid isPermaLink="false">pick/cve-2026-140097-vite-network-exposed-development-server-perm</guid>
-      <pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>### Summary By sending an HTTP request to the dev server, a arbitrary code execution was possible. ### Impact Only apps that match the following condition are affected: - explicitly exposes the Vite dev server to the network (using `--host` or [`server.host` config option](https://vitejs.dev/config/server-options.html#server-host)) ### Details Vite's resolver plugin has `__vite-browser-external…
-
-Via GitHub Advisories, by GitHub Advisory, 2026-12-16. Credit: GitHub Advisory Database (CC BY 4.0).
-
-https://github.com/advisories/GHSA-p4f5-76q4-ffq7</description>
-      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
-    </item>
-    <item>
-      <title>CVE-2026-142383: FortiWeb — Fortinet FortiWeb Path Traversal Vulnerability</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-142383-fortiweb-fortinet-fortiweb-path-traversal-vu.html</link>
-      <guid isPermaLink="false">pick/cve-2026-142383-fortiweb-fortinet-fortiweb-path-traversal-vu</guid>
-      <pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>Fortinet FortiWeb contains a path traversal vulnerability in the GUI that may allow an unauthenticated remote attacker to bypass authentication and execute requests as an administrator.
-
-Via CISA KEV, by Fortinet, 2026-12-16.
-
-https://www.cve.org/CVERecord?id=CVE-2026-142383</description>
-      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>CVE-2026-59718: vllm explicit truncation-side handling can cause excessive tokenizer resource consumption</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-59718-vllm-explicit-truncation-side-handling-can-ca.html</link>
-      <guid isPermaLink="false">pick/cve-2026-59718-vllm-explicit-truncation-side-handling-can-ca</guid>
-      <pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>## Summary An explicit prompt truncation side can cause the vLLM frontend to tokenize more text than the configured context requires. ## Details The frontend performed truncation after tokenization when a request selected a truncation side explicitly. That path skipped an earlier text-length check, leaving the amount of tokenizer work dependent on the full prompt text. ## Impact Excessive…
-
-Via GitHub Advisories, by GitHub Advisory, 2026-12-16. Credit: GitHub Advisory Database (CC BY 4.0).
-
-https://github.com/advisories/GHSA-984c-w4rc-mv87</description>
-      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
-    </item>
-    <item>
-      <title>CVE-2026-59719: vllm: Oversized images can exhaust server memory and disrupt service</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-59719-vllm-oversized-images-can-exhaust-server-memo.html</link>
-      <guid isPermaLink="false">pick/cve-2026-59719-vllm-oversized-images-can-exhaust-server-memo</guid>
-      <pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>## Summary The vLLM multimodal image loader can exhaust server memory when it decodes an image with excessive dimensions. Deployments that accept user-supplied images are affected. ## Details The loader opened images with Pillow and proceeded to normalization and pixel decoding without enforcing a vLLM pixel limit. Decoding can allocate substantially more memory than the encoded file occupies…
-
-Via GitHub Advisories, by GitHub Advisory, 2026-12-16. Credit: GitHub Advisory Database (CC BY 4.0).
-
-https://github.com/advisories/GHSA-v267-gpq6-pvhv</description>
-      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
-    </item>
-    <item>
-      <title>CVE-2026-69209: http4s: Unbounded WebSocket message buffering enables denial of service</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-69209-http4s-unbounded-websocket-message-buffering-.html</link>
-      <guid isPermaLink="false">pick/cve-2026-69209-http4s-unbounded-websocket-message-buffering-</guid>
-      <pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>Two related WebSocket buffering defects allow a client that completes the handshake to exhaust server memory: - Defragmentation accumulates fragments into an unbounded accumulator. - The frame transcoder accepts any declared length up to `Int.MaxValue` ## Impact Unauthenticated (post-handshake) remote denial of service via memory exhaustion on any server exposing a WebSocket endpoint. The issues…
-
-Via GitHub Advisories, by GitHub Advisory, 2026-12-16. Credit: GitHub Advisory Database (CC BY 4.0).
-
-https://github.com/advisories/GHSA-jrxx-w2m8-5hf5</description>
-      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
-    </item>
-    <item>
-      <title>Google’s December Core Update Rolling Out. It Started On Dec. 2 via @sejournal, @MattGSouthern</title>
-      <link>https://carlosandmunoz.com/social/pick/google-s-december-core-update-rolling-out-it-started-on-dec-.html</link>
-      <guid isPermaLink="false">pick/google-s-december-core-update-rolling-out-it-started-on-dec-</guid>
-      <pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>SEO</category>
-      <description>Google says its latest core update has been rolling out since early December and may take up to three weeks to finish. The post Google’s December Core Update Rolling Out. It Started On Dec. 2 appeared first on Search Engine Journal .
-
-Via Search Engine Journal, by Matt G. Southern, 2026-12-16.
-
-https://www.searchenginejournal.com/google-december-2026-core-update-rollout/601825/</description>
-      <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/google-december-2026-core-update.jpg" medium="image"/>
-    </item>
-    <item>
-      <title>Hướng Dẫn Tích Hợp Luồng Nhận Mã SMS OTP Tự Động Trong Playwright E2E Test (Tiếng Việt)</title>
-      <link>https://carlosandmunoz.com/social/pick/huong-dan-tich-hop-luong-nhan-ma-sms-otp-tu-ong-trong-playwr.html</link>
-      <guid isPermaLink="false">pick/huong-dan-tich-hop-luong-nhan-ma-sms-otp-tu-ong-trong-playwr</guid>
-      <pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Testing</category>
-      <description>Khi viết kiểm thử tự động đầu-cuối (End-to-End) bằng Playwright cho màn hình đăng ký tài khoản hoặc...
-
-Via DEV, by BinOTP Vietnam, 2026-12-15.
-
-https://dev.to/binotpvietnam/huong-dan-tich-hop-luong-nhan-ma-sms-otp-tu-dong-trong-playwright-e2e-test-tieng-viet-2h87</description>
-      <media:content url="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fjxjlhnkd3rnh6e75mgsu.png" medium="image"/>
-    </item>
-    <item>
-      <title>Python×経済産業省gBizINFO APIで全国47都道府県・法人10,010社のJSON-LDとllms.txt実装率を自動実測した</title>
-      <link>https://carlosandmunoz.com/social/pick/python-gbizinfo-api-47-10-010-json-ld-llms-txt.html</link>
-      <guid isPermaLink="false">pick/python-gbizinfo-api-47-10-010-json-ld-llms-txt</guid>
-      <pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>GEO</category>
-      <description>ChatGPT Search、Google AI Overviews、Gemini、Perplexityなどの生成AI検索が法人取引の比較検討や中途採用の事前調査へ定着しつつあります。一方で、「日本の中堅法人の公式Webサイトは、AIクローラーが読み取れる構造化データや /llms.txt をどの程度実装しているのか」を全国規模で実測した公開データはほとんど存在しませんでした。 そこで株式会社Alpha（大阪・梅田）では2026年12月12日、経済産業省「Gビズインフォ（gBizINFO）」の公開APIとPythonスクリプトを組み合わせ、全国47都道府県・有効実測10,010社（総スキ...
-
-Via Zenn (web), by 嶋田 博希｜株式会社Alpha, 2026-12-12.
-
-https://zenn.dev/shimada_alpha/articles/5aca97cfc9ab86</description>
-      <media:content url="https://res.cloudinary.com/zenn/image/upload/s--ZmmM2ewR--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Python%25C3%2597%25E7%25B5%258C%25E6%25B8%2588%25E7%2594%25A3%25E6%25A5%25AD%25E7%259C%2581gBizINFO%2520API%25E3%2581%25A7%25E5%2585%25A8%25E5%259B%25BD47%25E9%2583%25BD%25E9%2581%2593%25E5%25BA%259C%25E7%259C%258C%25E3%2583%25BB%25E6%25B3%2595%25E4%25BA%25BA10%252C010%25E7%25A4%25BE%25E3%2581%25AEJSON-LD%25E3%2581%25A8llms....%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:%25E5%25B6%258B%25E7%2594%25B0%2520%25E5%258D%259A%25E5%25B8%258C%25EF%25BD%259C%25E6%25A0%25AA%25E5%25BC%258F%25E4%25BC%259A%25E7%25A4%25BEAlpha%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jTFNEZGdxbzBnWWRWVGp3Q2Mxc2txV3pWMHhHS1B1TnZyODRyTlpnUmxhaDJ3eGczclo9czI1MC1j%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE" medium="image"/>
-    </item>
-    <item>
-      <title>Recording Human-like Demo Videos with Playwright</title>
-      <link>https://carlosandmunoz.com/social/pick/recording-human-like-demo-videos-with-playwright.html</link>
-      <guid isPermaLink="false">pick/recording-human-like-demo-videos-with-playwright</guid>
-      <pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Testing</category>
-      <description>When an AI agent tells me a feature is ready, I want to see it working. The same goes for bug...
-
-Via DEV, by Vitaliy Potapov, 2026-12-16.
-
-https://vitalets.github.io/posts/playwright/playwright-presenter/</description>
-      <media:content url="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fyon0mg7dwm3ylr6qup1y.png" medium="image"/>
     </item>
   </channel>
 </rss>
