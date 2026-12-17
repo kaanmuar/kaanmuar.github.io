@@ -108,24 +108,6 @@ jobs:
         id: post
         if: steps.ready.outputs.ok == 'true'
         run: node scripts/open-social-queue.js ${NETWORK:+--network "$NETWORK"} ${{ inputs.dry_run && '--dry-run' || '' }}
-      - name: Destacadas Story publish (#5381)
-        if: ${{ steps.ready.outputs.ok == 'true' && inputs.destacadas_budget != '0' && !inputs.dry_run }}
-        env:
-          FACE: ${{ inputs.destacadas_face }}
-          GH_TOKEN: ${{ github.token }}
-          DESTACADAS_FILL_QUEUE: ${{ github.workspace }}/destacadas-fill-queue.json
-        run: |
-          node scripts/engagement-browser/destacadas-fill.js publish \
-            --face "${{ inputs.destacadas_face }}" \
-            --per-tray 15 \
-            --budget "${{ inputs.destacadas_budget }}"
-      - name: Upload Destacadas fill queue
-        if: ${{ always() && inputs.destacadas_budget != '0' }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: destacadas-fill-queue
-          path: destacadas-fill-queue.json
-          if-no-files-found: warn
       - name: Commit the ledger
         if: ${{ !cancelled() && !inputs.dry_run && steps.post.outcome != 'skipped' }}
         run: |
@@ -134,3 +116,36 @@ jobs:
           else
             echo "Nothing went out."
           fi
+
+  # Separate job so Destacadas publish is not skipped when open-social-queue exits non-zero (#5381).
+  destacadas:
+    if: ${{ inputs.destacadas_budget != '0' && inputs.destacadas_budget != '' && inputs.dry_run != true }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      FACE: ${{ inputs.destacadas_face }}
+      FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
+      INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+      FACEBOOK_PAGE_TOKEN_ES: ${{ secrets.FACEBOOK_PAGE_TOKEN_ES }}
+      INSTAGRAM_USER_ID_ES: ${{ secrets.INSTAGRAM_USER_ID_ES }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+      - name: Destacadas Story publish (#5381)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DESTACADAS_FILL_QUEUE: ${{ github.workspace }}/destacadas-fill-queue.json
+        run: |
+          node scripts/engagement-browser/destacadas-fill.js publish \
+            --face "${{ inputs.destacadas_face }}" \
+            --per-tray 15 \
+            --budget "${{ inputs.destacadas_budget }}"
+      - name: Upload Destacadas fill queue
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: destacadas-fill-queue
+          path: destacadas-fill-queue.json
+          if-no-files-found: warn
