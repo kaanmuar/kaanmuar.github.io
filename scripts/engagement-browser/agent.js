@@ -1551,7 +1551,7 @@ async function teachDestacadas(stats) {
 			id: 'destacadas',
 			kind: 'mac-agent',
 			name: 'Instagram Destacadas',
-			state: needsYou ? 'needs-you' : 'ok',
+			state: needsYou ? 'waiting' : 'done',
 			step,
 			needsYou,
 			startedAt: STARTED,
