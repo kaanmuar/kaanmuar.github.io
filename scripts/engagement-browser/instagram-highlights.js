@@ -423,6 +423,111 @@ async function list() {
 }
 
 /**
+ * Daily/frequent Destacadas health check (#5380): ensure compare trays for this face exist,
+ * fold live Stories into missing trays, report stats for scout-learn + Jarvis.
+ */
+async function monitor(opts = {}) {
+	return withInstagram(async (page, me) => {
+		const langs = FACE_LANGS[me.user] || Object.keys(TRAYS);
+		const expected = langs.map((lang) => ({ lang, title: titleFor(lang) }));
+		const trays = await listTrays(page, me);
+		const byTitle = new Map(trays.map((t) => [t.title.toLowerCase(), t]));
+		const presentTrays = [];
+		const missingTrays = [];
+		for (const e of expected) {
+			if (byTitle.has(e.title.toLowerCase())) presentTrays.push(e.title);
+			else missingTrays.push(e.title);
+		}
+		let live = [];
+		try {
+			live = await liveStoryItems(page, me.pk);
+		} catch (error) {
+			live = [];
+		}
+		const errors = [];
+		let added = 0;
+		const webIds = live.map((i) => i.id).filter(Boolean);
+		for (const e of expected) {
+			if (byTitle.has(e.title.toLowerCase())) continue;
+			if (!webIds.length) {
+				errors.push('No live Story to create "' + e.title + '"');
+				continue;
+			}
+			try {
+				const tray = await createTray(page, { title: e.title, mediaIds: webIds, userPk: me.pk });
+				byTitle.set(e.title.toLowerCase(), tray);
+				presentTrays.push(e.title);
+				missingTrays.splice(missingTrays.indexOf(e.title), 1);
+				added += webIds.length;
+				for (const id of webIds) {
+					markSynced(e.lang + ':' + id, {
+						title: e.title,
+						highlightId: tray.id,
+						user: me.user,
+						mediaId: id,
+						via: 'monitor',
+					});
+				}
+			} catch (error) {
+				errors.push(e.title + ': ' + (error && error.message ? error.message : error));
+			}
+		}
+		// Fold resolvable ledger compare Stories into existing trays.
+		let unresolved = 0;
+		if (!opts.skipLedger) {
+			const sends = compareStorySends(opts);
+			const byLang = {};
+			for (const s of sends) {
+				if (!langs.includes(s.lang)) continue;
+				(byLang[s.lang] || (byLang[s.lang] = [])).push(s.mediaId);
+			}
+			for (const [lang, mediaIds] of Object.entries(byLang)) {
+				const title = titleFor(lang);
+				const tray = byTitle.get(title.toLowerCase());
+				if (!tray) continue;
+				const synced = readSynced();
+				const pending = mediaIds.filter((id) => !synced[lang + ':' + id]);
+				if (!pending.length) continue;
+				const resolved = await resolveWebMediaIds(page, me.pk, pending);
+				unresolved += resolved.missing.length;
+				if (!resolved.resolved.length) continue;
+				try {
+					await addToTray(page, tray.id, resolved.resolved, me.pk);
+					added += resolved.resolved.length;
+					for (const id of pending) {
+						if (resolved.missing.includes(id)) continue;
+						markSynced(lang + ':' + id, {
+							title,
+							highlightId: tray.id,
+							user: me.user,
+							mediaId: id,
+							webMediaIds: resolved.resolved,
+							via: 'monitor',
+						});
+					}
+				} catch (error) {
+					errors.push(title + ' ledger: ' + (error && error.message ? error.message : error));
+				}
+			}
+		}
+		const stillMissing = expected.map((e) => e.title).filter((t) => !byTitle.has(t.toLowerCase()));
+		return {
+			ok: !stillMissing.length && !errors.length,
+			user: me.user,
+			pk: me.pk,
+			presentTrays: expected.map((e) => e.title).filter((t) => byTitle.has(t.toLowerCase())),
+			missingTrays: stillMissing,
+			liveStories: live.length,
+			added,
+			unresolved,
+			errors,
+			trays: [...byTitle.values()],
+			at: new Date().toISOString(),
+		};
+	});
+}
+
+/**
  * Collect compare Instagram Story sends from assets/social/open-social.json (or a ledger path).
  * Returns [{ key, lang, mediaId, at }]. Lang comes from captions.json when present.
  */
@@ -495,6 +600,10 @@ async function main() {
 		console.log(JSON.stringify(await syncFromLedger({ dryRun: args.dryRun }), null, 2));
 		return;
 	}
+	if (args.cmd === 'monitor') {
+		console.log(JSON.stringify(await monitor({ skipLedger: args.dryRun }), null, 2));
+		return;
+	}
 	if (args.cmd === 'ensure' || args.cmd === 'add' || args.cmd === 'sync') {
 		if (!args.lang) throw new Error('Usage: ' + args.cmd + ' --lang <code> (--media <id>[,id…] | --live)');
 		if (!args.media.length && !args.live) throw new Error(args.cmd + ' needs --media <id>[,id…] or --live');
@@ -513,7 +622,7 @@ async function main() {
 		return;
 	}
 	throw new Error(
-		'Usage: instagram-highlights.js list | sync --lang <code> (--media <id>[,id…] | --live) | sync-ledger [--dry-run]'
+		'Usage: instagram-highlights.js list | sync --lang <code> (--media <id>[,id…] | --live) | sync-ledger | monitor'
 	);
 }
 
@@ -530,6 +639,7 @@ module.exports = {
 	TITLE_MAX,
 	titleFor,
 	list,
+	monitor,
 	syncCompare,
 	syncFromLedger,
 	compareStorySends,

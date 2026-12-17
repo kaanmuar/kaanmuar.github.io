@@ -26,6 +26,7 @@ const SCOUTS = [
 	'url-run',
 	'repo-clones',
 	'marketing-health',
+	'destacadas',
 ];
 const ASK_EVERY_MS = {
 	tool: 5 * DAY,
@@ -41,6 +42,7 @@ const ASK_EVERY_MS = {
 	'url-run': 1 * DAY,
 	'repo-clones': 5 * DAY,
 	'marketing-health': 1 * DAY,
+	destacadas: 1 * DAY,
 };
 
 /** Private data branches Jarvis github-work pulls into Firestore when FIREBASE_SA is missing (#5090 / #4714). */
@@ -146,6 +148,12 @@ const OPTIONS = {
 		{ id: 'ignore', label: 'Ignore' },
 		{ id: 'later', label: 'Ask later' },
 	],
+	destacadas: [
+		{ id: 'remedia-live', label: 'Remedia --live' },
+		{ id: 'ticket', label: 'Ticket it' },
+		{ id: 'ignore', label: 'Ignore' },
+		{ id: 'later', label: 'Ask later' },
+	],
 };
 
 function withOptions(scout, q) {
@@ -180,6 +188,7 @@ function normalizeScout(name) {
 	if (s === 'url-run-scout' || s === 'urlrun' || s === 'url-report') return 'url-run';
 	if (s === 'clones' || s === 'clone-scout' || s === 'blindar-clones') return 'repo-clones';
 	if (s === 'marketing' || s === 'linkedin-health' || s === 'mk-health') return 'marketing-health';
+	if (s === 'highlights' || s === 'ig-highlights' || s === 'instagram-destacadas') return 'destacadas';
 	return SCOUTS.includes(s) ? s : 'tool';
 }
 
@@ -866,6 +875,81 @@ function analyze(scout, stats, prior, now) {
 					'. Refill /in/ CSVs, scrape company URLs, ignore, or ask later?',
 				why: text(s.playbook || s.why || 'LinkedIn pool', 200),
 			});
+	} else if (scout === 'destacadas') {
+		const user = text(s.user, 40) || 'instagram';
+		const missing = Array.isArray(s.missingTrays) ? s.missingTrays.filter(Boolean) : [];
+		const present = Array.isArray(s.presentTrays) ? s.presentTrays.filter(Boolean) : [];
+		const live = Number(s.liveStories) || 0;
+		const added = Number(s.added) || 0;
+		const unresolved = Number(s.unresolved) || 0;
+		const errors = Array.isArray(s.errors) ? s.errors.filter(Boolean) : [];
+		const ok = s.ok !== false && !missing.length && !errors.length;
+		lessons.push(
+			ok
+				? 'Destacadas healthy on @' +
+						user +
+						': ' +
+						present.length +
+						' compare tray' +
+						(present.length === 1 ? '' : 's') +
+						(added ? ', added ' + added + ' this run' : '') +
+						'.'
+				: 'Destacadas need attention on @' +
+						user +
+						': missing ' +
+						(missing.join(', ') || 'trays') +
+						(errors.length ? '; ' + errors[0] : '') +
+						'.'
+		);
+		odds.push({
+			id: 'live-sync-clears',
+			p: missing.length || unresolved ? Math.min(0.85, 0.45 + live * 0.15) : 0.2,
+			claim:
+				live > 0
+					? 'agent.js highlights sync --live (or monitor) can fill missing trays from the live Story'
+					: 'without a live Story, create_reel cannot open a new Destacada — wait for the next compare Story',
+		});
+		exceptions.push({
+			id: 'graph-fbid',
+			reason:
+				'Graph Story ids (open-social ledger) soft-fail as HTML; Destacadas need web media pks from live/archive Stories (#5362).',
+		});
+		exceptions.push({
+			id: 'mac-only',
+			reason: 'Graph API cannot create Highlights; only the Mac engagement Chrome profile can (#5362 / #5380).',
+		});
+		knowledge.push({
+			key: 'destacadas:playbook',
+			text: 'Instagram Destacadas: one tray per compare lang (Comparar ES/PT on @qaurlreview; Compare EN/DE/FR/IT on @qalaburlreview). Mac agent: highlights list|sync --live|sync-ledger|monitor. launchd com.kaanmuar.engagementbrowser.destacadas runs monitor 4×/day; stories job also sync-ledger. Jarvis Learn decisions: remedia-live → agent.js highlights monitor; ticket → open bug; never invent Graph Highlight creates.',
+			at,
+		});
+		if (present.length)
+			knowledge.push({
+				key: 'destacadas:last-trays',
+				text: 'Last seen trays on @' + user + ': ' + present.join(', '),
+				at,
+			});
+		if (missing.length || errors.length)
+			questions.push({
+				id: 'destacadas:remedia',
+				text:
+					'Destacadas on @' +
+					user +
+					(missing.length ? ' missing ' + missing.join(', ') : '') +
+					(errors.length ? ' (' + text(errors[0], 120) + ')' : '') +
+					'. Run remedia --live on the Mac, ticket it, ignore, or ask later?',
+				why: 'compare Destacadas trays',
+			});
+		else if (unresolved)
+			questions.push({
+				id: 'destacadas:unresolved',
+				text:
+					unresolved +
+					' ledger Story id' +
+					(unresolved === 1 ? '' : 's') +
+					' could not map to a live web media pk. Publish a fresh compare Story then remedia --live, ticket, or ignore?',
+				why: 'expired Graph Story ids',
+			});
 	}
 
 	const lastAsk = prior && prior.askedAt ? Date.parse(prior.askedAt) : 0;
@@ -1092,6 +1176,7 @@ const SCOUT_SHORT = {
 	'url-run': 'URL run',
 	'repo-clones': 'Repo clones',
 	'marketing-health': 'Marketing',
+	destacadas: 'Destacadas',
 };
 
 /**

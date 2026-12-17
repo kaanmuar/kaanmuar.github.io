@@ -23,6 +23,7 @@ test('SCOUTS and ask cadences are defined', () => {
 		'url-run',
 		'repo-clones',
 		'marketing-health',
+		'destacadas',
 	]);
 	for (const scout of Learn.SCOUTS) assert.ok(Learn.ASK_EVERY_MS[scout] >= 86400000);
 	assert.equal(Learn.normalizeScout('field'), 'field-sweep');
@@ -33,6 +34,8 @@ test('SCOUTS and ask cadences are defined', () => {
 	assert.equal(Learn.normalizeScout('clones'), 'repo-clones');
 	assert.equal(Learn.normalizeScout('marketing'), 'marketing-health');
 	assert.equal(Learn.normalizeScout('linkedin-health'), 'marketing-health');
+	assert.equal(Learn.normalizeScout('highlights'), 'destacadas');
+	assert.equal(Learn.normalizeScout('ig-highlights'), 'destacadas');
 });
 
 test('tool learnFile asks about candidates with decision options (private)', () => {
@@ -289,6 +292,41 @@ test('marketing-health learns pool exhaustion and asks to refill or scrape (#535
 		assert.deepEqual(
 			q.options.map((o) => o.id),
 			['refill-in', 'scrape-company', 'ignore', 'later']
+		);
+	} finally {
+		Learn.DIR = prev;
+	}
+});
+
+test('destacadas learns missing trays and asks remedia-live (#5380)', () => {
+	const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'scout-learn-'));
+	const prev = Learn.DIR;
+	Learn.DIR = dir;
+	try {
+		const learned = Learn.learnFile(
+			'destacadas',
+			{
+				ok: false,
+				user: 'qaurlreview',
+				presentTrays: ['Comparar ES'],
+				missingTrays: ['Comparar PT'],
+				liveStories: 0,
+				added: 0,
+				unresolved: 2,
+				errors: ['No live Story to create "Comparar PT"'],
+			},
+			NOW
+		);
+		const slice = learned.slice;
+		assert.equal(slice.scout, 'destacadas');
+		assert.ok(slice.lessons.some((l) => /Comparar PT|need attention/i.test(l)));
+		assert.ok(slice.exceptions.some((e) => e.id === 'graph-fbid'));
+		assert.ok(slice.knowledge.some((k) => k.key === 'destacadas:playbook'));
+		const q = slice.openQuestions.find((x) => x.id === 'destacadas:remedia');
+		assert.ok(q);
+		assert.deepEqual(
+			q.options.map((o) => o.id),
+			['remedia-live', 'ticket', 'ignore', 'later']
 		);
 	} finally {
 		Learn.DIR = prev;

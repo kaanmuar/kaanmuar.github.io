@@ -98,6 +98,11 @@ fun ScoutsScreen(s: UiState, vm: JarvisViewModel, modifier: Modifier = Modifier)
             ExtRowList(block.objs("rows"), "Blindar fork / canary radar (#4903 / #4988).")
         }
 
+        ExtSectionPanel("scouts-destacadas", "Instagram Destacadas", data.obj("destacadas"), "Destacadas monitor idle.") { block ->
+            block.str("summary")?.let { Muted(it) }
+            ExtRowList(block.objs("rows"), "Compare Highlights trays; Mac monitor 4×/day (#5362 / #5380).")
+        }
+
         ExtSectionPanel("scouts-agency", "Agency prospects + buy-click", data.obj("agency"), "Agency scout idle until outreach sync.") { block ->
             block.str("summary")?.let { Muted(it) }
             KpiPairs(listOf(

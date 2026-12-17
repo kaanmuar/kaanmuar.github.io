@@ -33,15 +33,17 @@
  *   node scripts/engagement-browser/agent.js pair               a new token for Jarvis (with this Mac's gcloud sign-in)
  *   node scripts/engagement-browser/agent.js install|uninstall|status
  *   node scripts/engagement-browser/agent.js stories [jpg…]   post Stories to @qalab_live and its discussion chat (#4667, #4676, #5355)
- *   node scripts/engagement-browser/agent.js highlights list|sync|sync-ledger [--lang … --media …]
- *                                                    Instagram Destacadas for compare langs (#5362)
+ *   node scripts/engagement-browser/agent.js highlights list|sync|sync-ledger|monitor [--lang … --media …]
+ *                                                    Instagram Destacadas for compare langs (#5362 / #5380)
  *   any of them: --parallel N   how many Chromes at once (install keeps it for the launchd job)
  *
  * Each successful `run` also posts Telegram Stories when slots remain (#5355): JPGs from media/social-posts,
  * the Mac story-cache, or recent auto-* GitHub release assets. install() also loads a twice-daily launchd job
  * (10:15 and 19:15 local) for `stories` so idle-gate misses on `run` do not skip estados.
- * Destacadas (#5362): the same stories job ends with `highlights sync-ledger`, folding compare Instagram
- * Stories from assets/social/open-social.json into one tray per language on the signed-in face.
+ * Destacadas (#5362 / #5380): stories job ends with `highlights monitor`; a dedicated launchd
+ * (com.kaanmuar.engagementbrowser.destacadas) also runs monitor 4×/day (08:20, 12:20, 16:20, 20:20
+ * local). Monitor ensures compare trays exist, folds live Stories, teaches scout-learn `destacadas`, and
+ * process-reports to Jarvis (needsYou when trays are missing).
  *
  * State, the Chrome profiles (chrome, profiles/<network>), kept sessions (sessions/<profile>), the storageState vault
  * (vault/<network>.json, #4523), locks and logs live in ~/Library/Application Support/QALab/engagement-browser.
@@ -64,12 +66,13 @@ const path = require('path');
 const crypto = require('crypto');
 const { execFileSync } = require('child_process');
 
-const VERSION = '1.14.1';
+const VERSION = '1.15.0';
 const STUCK = ' The last kept session did not sign it back in.';
 const PROJECT = 'carlosm-interactive-cv';
 const ENDPOINT = 'https://us-central1-' + PROJECT + '.cloudfunctions.net/jarvis';
 const LABEL = 'com.kaanmuar.engagementbrowser';
 const STORIES_LABEL = 'com.kaanmuar.engagementbrowser.stories';
+const DESTACADAS_LABEL = 'com.kaanmuar.engagementbrowser.destacadas';
 const STATE = path.join(os.homedir(), 'Library/Application Support/QALab/engagement-browser');
 const APP = path.join(STATE, 'app');
 const PROFILE = path.join(STATE, 'chrome');
@@ -82,11 +85,19 @@ const SHOTS = path.join(STATE, 'shots');
 const LOGS = path.join(STATE, 'logs');
 const PLIST = path.join(os.homedir(), 'Library/LaunchAgents', LABEL + '.plist');
 const STORIES_PLIST = path.join(os.homedir(), 'Library/LaunchAgents', STORIES_LABEL + '.plist');
+const DESTACADAS_PLIST = path.join(os.homedir(), 'Library/LaunchAgents', DESTACADAS_LABEL + '.plist');
 const HOURS = [7, 22];
 /** Local-clock hours for the dedicated Stories launchd (#5355); Mac timezone is America/Bogota. */
 const STORIES_HOURS = [
 	{ Hour: 10, Minute: 15 },
 	{ Hour: 19, Minute: 15 },
+];
+/** Destacadas monitor 4×/day (#5380) — denser than stories so trays catch fresh compare Stories sooner. */
+const DESTACADAS_HOURS = [
+	{ Hour: 8, Minute: 20 },
+	{ Hour: 12, Minute: 20 },
+	{ Hour: 16, Minute: 20 },
+	{ Hour: 20, Minute: 20 },
 ];
 const MAX_ACTIONS = 10;
 const CONNECT_PER_RUN = 3;
@@ -1317,6 +1328,25 @@ function install(parallel) {
 </plist>
 `
 	);
+	const destacadasCal = DESTACADAS_HOURS.map(
+		(t) => `<dict><key>Hour</key><integer>${t.Hour}</integer><key>Minute</key><integer>${t.Minute}</integer></dict>`
+	).join('');
+	bootPlist(
+		DESTACADAS_LABEL,
+		DESTACADAS_PLIST,
+		`<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>${DESTACADAS_LABEL}</string>
+  <key>ProgramArguments</key><array><string>${node}</string><string>${agent}</string><string>highlights</string><string>monitor</string></array>
+  <key>StartCalendarInterval</key><array>${destacadasCal}</array>
+  ${env}
+  ${logPaths}
+</dict>
+</plist>
+`
+	);
 	log(
 		'Installed ' +
 			LABEL +
@@ -1330,6 +1360,12 @@ function install(parallel) {
 			STORIES_HOURS.map((t) => String(t.Hour).padStart(2, '0') + ':' + String(t.Minute).padStart(2, '0')).join(
 				' and '
 			) +
+			' local; ' +
+			DESTACADAS_LABEL +
+			' at ' +
+			DESTACADAS_HOURS.map((t) => String(t.Hour).padStart(2, '0') + ':' + String(t.Minute).padStart(2, '0')).join(
+				', '
+			) +
 			' local; logs in ' +
 			path.join(LOGS, 'agent.log')
 	);
@@ -1340,6 +1376,7 @@ function uninstall() {
 	for (const [label, plist] of [
 		[LABEL, PLIST],
 		[STORIES_LABEL, STORIES_PLIST],
+		[DESTACADAS_LABEL, DESTACADAS_PLIST],
 	]) {
 		try {
 			execFileSync('launchctl', ['bootout', 'gui/' + uid + '/' + label], { stdio: 'ignore' });
@@ -1348,7 +1385,16 @@ function uninstall() {
 		}
 		fs.rmSync(plist, { force: true });
 	}
-	log('Uninstalled ' + LABEL + ' and ' + STORIES_LABEL + '; the Chrome profile stays in ' + PROFILE);
+	log(
+		'Uninstalled ' +
+			LABEL +
+			', ' +
+			STORIES_LABEL +
+			' and ' +
+			DESTACADAS_LABEL +
+			'; the Chrome profile stays in ' +
+			PROFILE
+	);
 }
 
 function status() {
@@ -1379,8 +1425,26 @@ function status() {
 					' local)'
 				: 'not installed')
 	);
+	let destacadasLoaded = false;
+	try {
+		execFileSync('launchctl', ['print', 'gui/' + process.getuid() + '/' + DESTACADAS_LABEL], { stdio: 'ignore' });
+		destacadasLoaded = true;
+	} catch (error) {
+		destacadasLoaded = false;
+	}
+	console.log(
+		'destacadas:' +
+			(destacadasLoaded
+				? ' loaded (' +
+					DESTACADAS_HOURS.map((t) => String(t.Hour).padStart(2, '0') + ':' + String(t.Minute).padStart(2, '0')).join(
+						', '
+					) +
+					' local)'
+				: ' not installed')
+	);
 	console.log('last run:  ' + (c.lastRun || 'never'));
 	console.log('last stories: ' + (c.storiesAt || 'never'));
+	console.log('last destacadas: ' + (c.destacadasAt || 'never'));
 	const idleNeed = idleSecondsWanted();
 	console.log(
 		'quiet:     ' +
@@ -1462,15 +1526,69 @@ async function stories(files) {
 			writeConfig(Object.assign(readConfig(), { storiesAt: new Date().toISOString() }));
 		}
 	}
-	// Destacadas: fold compare Instagram Stories into per-lang trays (#5362). Best-effort — old media_ids expire.
+	// Destacadas: fold ledger + ensure trays, then teach Jarvis (#5362 / #5380).
 	try {
-		await highlights(['sync-ledger']);
+		await highlights(['monitor']);
 	} catch (error) {
 		log('Instagram Destacadas: ' + (error && error.message ? error.message : error));
 	}
 }
 
-/** Instagram Destacadas for competitor compares — one tray per language (#5362). */
+/** Teach Jarvis Learn + Processes about one Destacadas monitor run (#5380). */
+async function teachDestacadas(stats) {
+	const needsYou = !!(stats && ((stats.missingTrays || []).length || (stats.errors || []).length));
+	const step = stats
+		? '@' +
+			(stats.user || '?') +
+			': ' +
+			(stats.presentTrays || []).length +
+			' tray(s)' +
+			((stats.missingTrays || []).length ? '; missing ' + stats.missingTrays.join(', ') : '') +
+			(stats.added ? '; +' + stats.added : '')
+		: 'Destacadas monitor';
+	await api('process-report', {
+		row: {
+			id: 'destacadas',
+			kind: 'mac-agent',
+			name: 'Instagram Destacadas',
+			state: needsYou ? 'needs-you' : 'ok',
+			step,
+			needsYou,
+			startedAt: STARTED,
+			url: 'https://carlosandmunoz.com/admin.html#stats/scouts',
+		},
+	}).catch((error) => log('Processes: ' + error.message));
+	try {
+		const Learn = (() => {
+			const candidates = [
+				path.resolve(__dirname, '../../functions/scout-learn'),
+				path.join(process.env.QA_LAB_REPO || '', 'functions/scout-learn'),
+				path.join(os.homedir(), 'Documents/GitHub/kaanmuar.github.io/functions/scout-learn'),
+			].filter((p) => p && !p.startsWith(path.sep + path.sep) && fs.existsSync(p + '.js'));
+			if (!candidates.length) throw new Error('scout-learn.js not found (set QA_LAB_REPO)');
+			return require(candidates[0]);
+		})();
+		const learned = Learn.learnFile('destacadas', {
+			ok: !!(stats && stats.ok),
+			user: stats && stats.user,
+			presentTrays: (stats && stats.presentTrays) || [],
+			missingTrays: (stats && stats.missingTrays) || [],
+			liveStories: (stats && stats.liveStories) || 0,
+			added: (stats && stats.added) || 0,
+			unresolved: (stats && stats.unresolved) || 0,
+			errors: (stats && stats.errors) || [],
+		});
+		if (learned.asked && learned.asked.length) {
+			log('Destacadas learn asks: ' + learned.asked.map((q) => q.text).join(' | '));
+		}
+		await Learn.syncFile('destacadas').catch(() => null);
+	} catch (error) {
+		log('Destacadas learn: ' + (error && error.message ? error.message : error));
+	}
+	writeConfig(Object.assign(readConfig(), { destacadasAt: new Date().toISOString() }));
+}
+
+/** Instagram Destacadas for competitor compares — one tray per language (#5362 / #5380). */
 async function highlights(argv) {
 	const ig = require('./instagram-highlights');
 	const cmd = argv[0] || 'list';
@@ -1483,6 +1601,22 @@ async function highlights(argv) {
 		const out = await ig.list();
 		log('Instagram Destacadas (@' + out.user + '): ' + out.trays.length + ' tray(s).');
 		out.trays.forEach((t) => log('  · ' + t.title + ' (' + t.mediaCount + ') id=' + t.id));
+		return out;
+	}
+	if (cmd === 'monitor') {
+		log('Instagram Destacadas: monitor (ensure trays + fold live/ledger)…');
+		const out = await ig.monitor();
+		log(
+			'Instagram Destacadas (@' +
+				out.user +
+				'): ' +
+				(out.presentTrays || []).join(', ') +
+				((out.missingTrays || []).length ? '; missing ' + out.missingTrays.join(', ') : '') +
+				(out.added ? '; added ' + out.added : '') +
+				'.'
+		);
+		(out.errors || []).forEach((e) => log('  ! ' + e));
+		await teachDestacadas(out);
 		return out;
 	}
 	if (cmd === 'sync-ledger') {
@@ -1521,7 +1655,9 @@ async function highlights(argv) {
 		else log('Instagram Destacadas: added ' + out.added + ' to "' + out.title + '" (#' + out.highlightId + ').');
 		return out;
 	}
-	throw new Error('Usage: agent.js highlights list | sync --lang <code> (--media <id>[,id…] | --live) | sync-ledger');
+	throw new Error(
+		'Usage: agent.js highlights list | sync --lang <code> (--media <id>[,id…] | --live) | sync-ledger | monitor'
+	);
 }
 
 async function main() {
