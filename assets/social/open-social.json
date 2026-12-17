@@ -6653,6 +6653,15 @@
     "result": "failed",
     "error": "no feed image media/social-posts/auto-2026-12-15/story/04-u-nerdweb-com-br.jpg",
     "checked": "2026-12-17T17:41:08.117Z"
+   },
+   {
+    "channel": "instagram",
+    "profile": "instagram.com/qaurlreview",
+    "id": "18511206301097043",
+    "at": "2026-12-17T19:23:26.593Z",
+    "result": "sent",
+    "url": "https://www.instagram.com/reel/DhD6-ArBcfr/",
+    "checked": "2026-12-17T19:24:39.065Z"
    }
   ],
   "auto-2026-12-16/01-u-multirental-cl": [
@@ -6683,6 +6692,15 @@
     "result": "failed",
     "error": "no feed image media/social-posts/auto-2026-12-16/story/02-u-multiservicios-de-pl-com.jpg",
     "checked": "2026-12-17T17:41:07.743Z"
+   },
+   {
+    "channel": "instagram",
+    "profile": "instagram.com/qaurlreview",
+    "id": "18114103310187915",
+    "at": "2026-12-17T19:24:39.065Z",
+    "result": "sent",
+    "url": "https://www.instagram.com/reel/DhD7Fd6pjX4/",
+    "checked": "2026-12-17T19:25:42.731Z"
    }
   ],
   "auto-2026-12-16/03-u-multitravel-com-ar": [
@@ -6693,6 +6711,17 @@
     "result": "failed",
     "error": "no feed image media/social-posts/auto-2026-12-16/story/03-u-multitravel-com-ar.jpg",
     "checked": "2026-12-17T17:41:08.313Z"
+   }
+  ],
+  "auto-2026-12-16/07-u-mundocelldecolombia-com": [
+   {
+    "channel": "instagram",
+    "profile": "instagram.com/qaurlreview",
+    "id": "17956861623339015",
+    "at": "2026-12-17T19:25:42.731Z",
+    "result": "sent",
+    "url": "https://www.instagram.com/reel/DhD7NU_t3nk/",
+    "checked": "2026-12-17T19:26:46.380Z"
    }
   ],
   "blow-push-free-first-2026-12/01-free-01-once": [
@@ -8684,6 +8713,17 @@
     "result": "sent",
     "url": "https://www.threads.com/@qaurlreview/post/DhB0i-ZDhpb",
     "checked": "2026-12-16T23:49:16.182Z"
+   }
+  ],
+  "problem-seeds-2026-12b/07-seed-19-third-party": [
+   {
+    "channel": "instagram",
+    "profile": "instagram.com/qaurlreview",
+    "id": "18113742695253269",
+    "at": "2026-12-17T19:26:46.380Z",
+    "result": "sent",
+    "url": "https://www.instagram.com/reel/DhD7VCbTdPq/",
+    "checked": "2026-12-17T19:27:49.182Z"
    }
   ],
   "promo-social-hub-2026-10/01-one-page-en": [
