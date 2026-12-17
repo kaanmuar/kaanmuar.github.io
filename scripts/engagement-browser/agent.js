@@ -33,11 +33,15 @@
  *   node scripts/engagement-browser/agent.js pair               a new token for Jarvis (with this Mac's gcloud sign-in)
  *   node scripts/engagement-browser/agent.js install|uninstall|status
  *   node scripts/engagement-browser/agent.js stories [jpg…]   post Stories to @qalab_live and its discussion chat (#4667, #4676, #5355)
+ *   node scripts/engagement-browser/agent.js highlights list|sync|sync-ledger [--lang … --media …]
+ *                                                    Instagram Destacadas for compare langs (#5362)
  *   any of them: --parallel N   how many Chromes at once (install keeps it for the launchd job)
  *
  * Each successful `run` also posts Telegram Stories when slots remain (#5355): JPGs from media/social-posts,
  * the Mac story-cache, or recent auto-* GitHub release assets. install() also loads a twice-daily launchd job
  * (10:15 and 19:15 local) for `stories` so idle-gate misses on `run` do not skip estados.
+ * Destacadas (#5362): the same stories job ends with `highlights sync-ledger`, folding compare Instagram
+ * Stories from assets/social/open-social.json into one tray per language on the signed-in face.
  *
  * State, the Chrome profiles (chrome, profiles/<network>), kept sessions (sessions/<profile>), the storageState vault
  * (vault/<network>.json, #4523), locks and logs live in ~/Library/Application Support/QALab/engagement-browser.
@@ -60,7 +64,7 @@ const path = require('path');
 const crypto = require('crypto');
 const { execFileSync } = require('child_process');
 
-const VERSION = '1.13.0';
+const VERSION = '1.14.0';
 const STUCK = ' The last kept session did not sign it back in.';
 const PROJECT = 'carlosm-interactive-cv';
 const ENDPOINT = 'https://us-central1-' + PROJECT + '.cloudfunctions.net/jarvis';
@@ -1425,38 +1429,98 @@ async function stories(files) {
 		);
 	}
 	const need = Math.max(0, ...statuses.map((s) => s.remains || 0));
-	if (!need) return;
-	let list = (files || []).filter((f) => f && fs.existsSync(f)).slice(0, need);
-	if (!list.length) {
-		list = tgStories.resolveStoryJpgs(need, {
-			roots: [
-				path.resolve(__dirname, '../..'),
-				process.env.QA_LAB_REPO || '',
-				path.join(os.homedir(), 'Documents/GitHub/kaanmuar.github.io'),
-			].filter(Boolean),
-		});
-	}
-	if (!list.length) {
-		log('Telegram Stories: no story JPGs locally or on recent releases.');
-		return;
-	}
-	for (const file of list) {
-		const base = path.basename(file);
-		const caption = 'QA-lab Live Reports · ' + base.replace(/^story-/i, '').replace(/\.jpe?g$/i, '');
-		log('Telegram Stories: posting ' + file + ' …');
-		const outs = await tgStories.postStoryAll({ file, caption });
-		const posted = [];
-		for (const out of outs) {
-			if (out.skipped) {
-				log('Telegram Stories: skipped ' + out.title + ' — ' + out.reason);
-				continue;
-			}
-			posted.push({ key: out.key, title: out.title, storyId: out.storyId });
-			log('Telegram Stories: story #' + out.storyId + ' on ' + out.title + '.');
+	if (need) {
+		let list = (files || []).filter((f) => f && fs.existsSync(f)).slice(0, need);
+		if (!list.length) {
+			list = tgStories.resolveStoryJpgs(need, {
+				roots: [
+					path.resolve(__dirname, '../..'),
+					process.env.QA_LAB_REPO || '',
+					path.join(os.homedir(), 'Documents/GitHub/kaanmuar.github.io'),
+				].filter(Boolean),
+			});
 		}
-		if (posted.length) tgStories.markPosted(base, { targets: posted, file });
+		if (!list.length) {
+			log('Telegram Stories: no story JPGs locally or on recent releases.');
+		} else {
+			for (const file of list) {
+				const base = path.basename(file);
+				const caption = 'QA-lab Live Reports · ' + base.replace(/^story-/i, '').replace(/\.jpe?g$/i, '');
+				log('Telegram Stories: posting ' + file + ' …');
+				const outs = await tgStories.postStoryAll({ file, caption });
+				const posted = [];
+				for (const out of outs) {
+					if (out.skipped) {
+						log('Telegram Stories: skipped ' + out.title + ' — ' + out.reason);
+						continue;
+					}
+					posted.push({ key: out.key, title: out.title, storyId: out.storyId });
+					log('Telegram Stories: story #' + out.storyId + ' on ' + out.title + '.');
+				}
+				if (posted.length) tgStories.markPosted(base, { targets: posted, file });
+			}
+			writeConfig(Object.assign(readConfig(), { storiesAt: new Date().toISOString() }));
+		}
 	}
-	writeConfig(Object.assign(readConfig(), { storiesAt: new Date().toISOString() }));
+	// Destacadas: fold compare Instagram Stories into per-lang trays (#5362). Best-effort — old media_ids expire.
+	try {
+		await highlights(['sync-ledger']);
+	} catch (error) {
+		log('Instagram Destacadas: ' + (error && error.message ? error.message : error));
+	}
+}
+
+/** Instagram Destacadas for competitor compares — one tray per language (#5362). */
+async function highlights(argv) {
+	const ig = require('./instagram-highlights');
+	const cmd = argv[0] || 'list';
+	const flag = (f) => argv.includes(f);
+	const after = (f) => {
+		const i = argv.indexOf(f);
+		return i >= 0 ? argv[i + 1] : '';
+	};
+	if (cmd === 'list') {
+		const out = await ig.list();
+		log('Instagram Destacadas (@' + out.user + '): ' + out.trays.length + ' tray(s).');
+		out.trays.forEach((t) => log('  · ' + t.title + ' (' + t.mediaCount + ') id=' + t.id));
+		return out;
+	}
+	if (cmd === 'sync-ledger') {
+		log('Instagram Destacadas: syncing compare Stories from open-social ledger…');
+		const out = await ig.syncFromLedger({ dryRun: flag('--dry-run') });
+		log(
+			'Instagram Destacadas: ledger had ' +
+				out.sends +
+				' compare story send(s); ' +
+				out.results.length +
+				' lang batch(es).'
+		);
+		out.results.forEach((r) =>
+			log(
+				'  · ' +
+					(r.title || '?') +
+					(r.dryRun ? ' would add ' + (r.wouldAdd || []).length : r.skipped ? ' skipped' : ' added ' + r.added)
+			)
+		);
+		return out;
+	}
+	if (cmd === 'sync' || cmd === 'add' || cmd === 'ensure') {
+		const lang = after('--lang');
+		const media = String(after('--media') || '')
+			.split(',')
+			.map((s) => s.trim())
+			.filter(Boolean);
+		if (!lang || !media.length) {
+			throw new Error('Usage: agent.js highlights sync --lang <code> --media <id>[,id…]');
+		}
+		log('Instagram Destacadas: sync ' + ig.titleFor(lang) + ' ← ' + media.join(', '));
+		const out = await ig.syncCompare({ lang, mediaIds: media, dryRun: flag('--dry-run') });
+		if (out.dryRun) log('Instagram Destacadas: dry-run would add ' + (out.wouldAdd || []).join(', '));
+		else if (out.skipped) log('Instagram Destacadas: already synced (' + out.skipped + ').');
+		else log('Instagram Destacadas: added ' + out.added + ' to "' + out.title + '" (#' + out.highlightId + ').');
+		return out;
+	}
+	throw new Error('Usage: agent.js highlights list | sync --lang <code> --media <id>[,id…] | sync-ledger');
 }
 
 async function main() {
@@ -1484,6 +1548,7 @@ async function main() {
 	if (cmd === 'uninstall') return uninstall();
 	if (cmd === 'status') return status();
 	if (cmd === 'stories') return stories(rest.filter((a) => !a.startsWith('--')));
+	if (cmd === 'highlights') return highlights(rest);
 	if (cmd === 'setup') {
 		if (!readConfig().token) await pair();
 		install(parallel);
