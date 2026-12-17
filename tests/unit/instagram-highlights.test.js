@@ -91,3 +91,13 @@ test('compareStorySends picks instagram-story sends from compare batches', () =>
 	assert.equal(sends[0].lang, 'en');
 	assert.equal(sends[1].lang, 'es');
 });
+
+test('pickTrayForTitle prefers canonical ids over duplicates', () => {
+	const trays = [
+		{ id: '111', title: 'Consejos' },
+		{ id: '18077732663566703', title: 'Consejos' },
+	];
+	assert.equal(ig.pickTrayForTitle(trays, 'Consejos', ['18077732663566703']).id, '18077732663566703');
+	assert.equal(ig.pickTrayForTitle(trays, 'Missing'), null);
+});
+

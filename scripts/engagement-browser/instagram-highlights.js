@@ -41,6 +41,17 @@ const FACE_LANGS = {
 	qalaburlreview: ['en', 'de', 'fr', 'it'],
 };
 
+/** Canonical brand tray ids Carlos linked (#5381) — fill these, not create-only duplicates. */
+const BRAND_TRAY_IDS = {
+	qaurlreview: {
+		'Cómo funciona': '18144734611720034',
+		Sketches: '18286312120295831',
+		'En directo': '18120239627088351',
+		Consejos: '18077732663566703',
+		'Informes en vivo': '18082594061374997',
+	},
+};
+
 function lock() {
 	try {
 		fs.mkdirSync(LOCK);
@@ -279,13 +290,17 @@ async function createTray(page, { title, mediaIds, userPk }) {
 	if (!raw.length) throw new Error('createTray needs at least one media id');
 	if (!userPk) throw new Error('createTray needs userPk');
 	const ids = mediaKeys(raw, userPk);
+	const coverId = ids[0];
 	const out = await page.evaluate(
-		async ({ title: t, ids: media_ids, coverId }) => {
+		async ({ title: t, ids: media_ids, coverId: coverMediaId }) => {
 			const api = require('PolarisInstapi');
 			try {
 				const res = await api.apiPost('/api/v1/highlights/create_reel/', {
 					body: {
-						cover: JSON.stringify({ media_id: coverId }),
+						cover: JSON.stringify({
+							media_id: coverMediaId,
+							crop_rect: JSON.stringify([0.0, 0.21830457, 1.0, 0.78094524]),
+						}),
 						media_ids: JSON.stringify(media_ids),
 						source: 'self_profile',
 						title: t,
@@ -296,7 +311,7 @@ async function createTray(page, { title, mediaIds, userPk }) {
 				return { ok: false, error: String((error && error.message) || error) };
 			}
 		},
-		{ title: String(title).slice(0, TITLE_MAX), ids, coverId: raw[0] }
+		{ title: String(title).slice(0, TITLE_MAX), ids, coverId }
 	);
 	if (!out.ok) throw new Error('create_reel failed: ' + out.error);
 	if (isHtmlPayload(out.data)) {
@@ -309,21 +324,30 @@ async function createTray(page, { title, mediaIds, userPk }) {
 	return { id: parsed.id, title: parsed.title || title };
 }
 
-/** Add media ids to an existing highlight reel via PolarisInstapi. */
+/**
+ * Add media ids to an existing highlight reel via PolarisInstapi.
+ * Path id MUST be `highlight:<id>` — bare numeric ids return an HTML soft-fail (#5381).
+ */
 async function addToTray(page, highlightId, mediaIds, userPk) {
 	const raw = (mediaIds || []).map(String).filter(Boolean);
 	if (!raw.length) return { added: 0 };
-	const hid = String(highlightId).replace(/^highlight:/, '');
+	const bare = String(highlightId).replace(/^highlight:/, '');
+	const hid = 'highlight:' + bare;
 	const ids = mediaKeys(raw, userPk);
+	const cover = JSON.stringify({
+		media_id: ids[0],
+		crop_rect: JSON.stringify([0.0, 0.21830457, 1.0, 0.78094524]),
+	});
 	const out = await page.evaluate(
-		async ({ hid: highlight_reel_id_str, ids: added }) => {
+		async ({ hid: highlight_reel_id_str, ids: added, cover: coverBody }) => {
 			const api = require('PolarisInstapi');
 			try {
 				const res = await api.apiPost('/api/v1/highlights/{highlight_reel_id_str}/edit_reel/', {
 					body: {
 						added_media_ids: JSON.stringify(added),
 						removed_media_ids: JSON.stringify([]),
-						source: 'story_viewer_profile',
+						source: 'story_viewer',
+						cover: coverBody,
 					},
 					path: { highlight_reel_id_str },
 				});
@@ -332,13 +356,15 @@ async function addToTray(page, highlightId, mediaIds, userPk) {
 				return { ok: false, error: String((error && error.message) || error) };
 			}
 		},
-		{ hid, ids }
+		{ hid, ids, cover }
 	);
 	if (!out.ok) throw new Error('edit_reel failed: ' + out.error);
 	if (isHtmlPayload(out.data)) {
-		throw new Error('edit_reel returned HTML (media id likely expired or not a web Story pk).');
+		throw new Error(
+			'edit_reel returned HTML (need highlight:<id> path + live web Story pk; bare highlight id soft-fails).'
+		);
 	}
-	return { added: raw.length, id: hid };
+	return { added: raw.length, id: bare };
 }
 
 /**
@@ -423,9 +449,124 @@ async function list() {
 }
 
 /**
- * Daily/frequent Destacadas health check (#5380): ensure compare trays for this face exist,
- * fold live Stories into missing trays, report stats for scout-learn + Jarvis.
+ * Prefer the canonical brand tray Carlos linked when titles collide (#5381).
  */
+function pickTrayForTitle(trays, title, preferredIds) {
+	const want = String(title || '')
+		.trim()
+		.toLowerCase();
+	const matches = (trays || []).filter(
+		(t) =>
+			String(t.title || '')
+				.trim()
+				.toLowerCase() === want
+	);
+	if (!matches.length) return null;
+	const prefer = new Set((preferredIds || []).map(String));
+	const hit = matches.find((t) => prefer.has(String(t.id).replace(/^highlight:/, '')));
+	if (hit) return hit;
+	// Prefer higher ids when duplicates exist (canonical shells Carlos linked).
+	return matches.slice().sort((a, b) => String(b.id).localeCompare(String(a.id)))[0];
+}
+
+/**
+ * Fill brand Destacadas (reports/tips/skits/runs/guide) to ≥ perTray Stories (#5381).
+ * edit_reel works when the path uses `highlight:<id>` (bare ids HTML soft-fail).
+ * Existing trays are edited in place; missing titles get create_reel.
+ */
+async function fillBrand({ face, trays, perTray, queuePosts } = {}) {
+	const target = Number(perTray) || 15;
+	const wanted = (trays || []).filter((t) => t && t.title);
+	if (!wanted.length) throw new Error('fillBrand needs trays');
+	return withInstagram(async (page, me) => {
+		if (face && face.handle && me.user && me.user !== face.handle) {
+			throw new Error(
+				'Chrome is @' + me.user + ' but fill targets @' + face.handle + ' — switch the engagement profile.'
+			);
+		}
+		let live = [];
+		try {
+			live = await liveStoryItems(page, me.pk);
+		} catch (error) {
+			live = [];
+		}
+		const byFbid = new Map(live.filter((i) => i.fbid).map((i) => [i.fbid, i.id]));
+		const fromQueue = [];
+		for (const p of queuePosts || []) {
+			const wid = byFbid.get(String(p.graphId));
+			if (wid) fromQueue.push(wid);
+		}
+		const webIds = [...new Set(fromQueue.concat(live.map((i) => i.id).filter(Boolean)))];
+		const errors = [];
+		const results = [];
+		const note =
+			'edit_reel needs highlight:<id> in the Polaris path; bare numeric ids return HTML. Duplicates from earlier create-only fills can be deleted in the IG UI.';
+		if (webIds.length < 1) {
+			return {
+				ok: false,
+				user: me.user,
+				pk: me.pk,
+				liveStories: 0,
+				perTray: target,
+				results: wanted.map((t) => ({ title: t.title, key: t.key, added: 0, reason: 'no live Stories' })),
+				errors: ['Publish Stories first (destacadas-fill publish / Actions workflow), then fold.'],
+				note,
+				at: new Date().toISOString(),
+			};
+		}
+		const existing = await listTrays(page, me);
+		const batch = webIds.slice(0, Math.min(target, webIds.length));
+		const preferred = Object.values(BRAND_TRAY_IDS[me.user] || {});
+		for (const traySpec of wanted) {
+			const title = traySpec.title;
+			const key = traySpec.key || title;
+			try {
+				const preferOne = (BRAND_TRAY_IDS[me.user] || {})[title];
+				let tray = pickTrayForTitle(existing, title, preferOne ? [preferOne].concat(preferred) : preferred);
+				let created = false;
+				if (!tray) {
+					tray = await createTray(page, { title, mediaIds: batch, userPk: me.pk });
+					created = true;
+					existing.push({ id: tray.id, title: tray.title || title, mediaCount: batch.length });
+				} else {
+					await addToTray(page, tray.id, batch, me.pk);
+				}
+				for (const id of batch) {
+					markSynced(key + ':' + id, {
+						title,
+						highlightId: tray.id,
+						user: me.user,
+						mediaId: id,
+						via: created ? 'fillBrand-create' : 'fillBrand-edit',
+					});
+				}
+				results.push({
+					title,
+					key,
+					highlightId: tray.id,
+					added: batch.length,
+					created,
+					edited: !created,
+				});
+			} catch (error) {
+				errors.push(title + ': ' + (error && error.message ? error.message : error));
+				results.push({ title, key, added: 0, error: String((error && error.message) || error) });
+			}
+		}
+		return {
+			ok: !errors.length,
+			user: me.user,
+			pk: me.pk,
+			liveStories: live.length,
+			perTray: target,
+			results,
+			errors,
+			note,
+			at: new Date().toISOString(),
+		};
+	});
+}
+
 async function monitor(opts = {}) {
 	return withInstagram(async (page, me) => {
 		const langs = FACE_LANGS[me.user] || Object.keys(TRAYS);
@@ -633,13 +774,112 @@ if (require.main === module) {
 	});
 }
 
+/**
+ * Publish Story JPEGs through the signed-in Chrome session (rupload + configure_to_story).
+ * Used when Graph FACEBOOK_PAGE_TOKEN_ES / INSTAGRAM_USER_ID_ES are missing (#5381).
+ */
+async function publishStoriesWeb(files) {
+	const paths = (files || []).map(String).filter((f) => f && fs.existsSync(f));
+	if (!paths.length) throw new Error('publishStoriesWeb needs existing JPEG paths');
+	return withInstagram(async (page, me) => {
+		const posted = [];
+		const errors = [];
+		for (const file of paths) {
+			try {
+				const buf = fs.readFileSync(file);
+				const b64 = buf.toString('base64');
+				const out = await page.evaluate(
+					async ({ b64: data, name, appId }) => {
+						const binary = atob(data);
+						const bytes = new Uint8Array(binary.length);
+						for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+						const uploadId = String(Date.now());
+						const params = JSON.stringify({
+							media_type: 2,
+							upload_id: uploadId,
+							upload_media_height: 1920,
+							upload_media_width: 1080,
+						});
+						const csrf = (document.cookie.match(/(?:^|; )csrftoken=([^;]+)/) || [])[1] || '';
+						const up = await fetch('https://www.instagram.com/rupload_igphoto/fb_uploader_' + uploadId, {
+							method: 'POST',
+							credentials: 'include',
+							headers: {
+								'Content-Type': 'image/jpeg',
+								'X-Entity-Name': 'fb_uploader_' + uploadId,
+								'X-Entity-Length': String(bytes.length),
+								Offset: '0',
+								'X-Instagram-Rupload-Params': params,
+								'X-CSRFToken': csrf,
+								'X-IG-App-ID': appId,
+							},
+							body: bytes,
+						});
+						const upJson = await up.json().catch(() => ({}));
+						if (!up.ok || upJson.status !== 'ok') {
+							return {
+								ok: false,
+								error: 'rupload ' + up.status + ' ' + JSON.stringify(upJson).slice(0, 200),
+							};
+						}
+						const uid = String(upJson.upload_id || uploadId);
+						const api = require('PolarisInstapi');
+						let conf;
+						try {
+							conf = await api.apiPost('/api/v1/media/configure_to_story/', {
+								body: {
+									upload_id: uid,
+									source_type: '4',
+									configure_mode: '1',
+									caption: '',
+								},
+							});
+						} catch (error) {
+							return { ok: false, error: 'configure_to_story ' + String((error && error.message) || error) };
+						}
+						const confJson = conf && conf.data;
+						if (!confJson || confJson[0] === '<' || confJson.message) {
+							return {
+								ok: false,
+								error:
+									'configure_to_story ' +
+									JSON.stringify(confJson && confJson.message ? confJson : confJson).slice(0, 200),
+							};
+						}
+						const media = confJson.media || {};
+						return {
+							ok: true,
+							id: String(media.id || media.pk || uid).split('_')[0],
+							fullId: String(media.id || ''),
+							uploadId: uid,
+						};
+					},
+					{ b64, name: path.basename(file), appId: IG_APP }
+				);
+				if (!out.ok) throw new Error(out.error || 'publish failed');
+				posted.push({ file: path.basename(file), id: out.id, fullId: out.fullId, user: me.user });
+				await page.waitForTimeout(1500);
+			} catch (error) {
+				errors.push(path.basename(file) + ': ' + ((error && error.message) || error));
+			}
+		}
+		return { ok: !errors.length, user: me.user, pk: me.pk, posted, errors };
+	});
+}
+
 module.exports = {
 	TRAYS,
 	FACE_LANGS,
+	BRAND_TRAY_IDS,
 	TITLE_MAX,
 	titleFor,
 	list,
 	monitor,
+	fillBrand,
+	pickTrayForTitle,
+	addToTray,
+	createTray,
+	publishStoriesWeb,
 	syncCompare,
 	syncFromLedger,
 	compareStorySends,

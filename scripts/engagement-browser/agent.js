@@ -66,7 +66,7 @@ const path = require('path');
 const crypto = require('crypto');
 const { execFileSync } = require('child_process');
 
-const VERSION = '1.15.0';
+const VERSION = '1.15.1';
 const STUCK = ' The last kept session did not sign it back in.';
 const PROJECT = 'carlosm-interactive-cv';
 const ENDPOINT = 'https://us-central1-' + PROJECT + '.cloudfunctions.net/jarvis';
@@ -1619,6 +1619,34 @@ async function highlights(argv) {
 		await teachDestacadas(out);
 		return out;
 	}
+	if (cmd === 'fill') {
+		const fill = require('./destacadas-fill');
+		const perTray = Number(after('--per-tray')) || fill.MIN_DEFAULT;
+		const face = after('--face') || 'es';
+		log('Instagram Destacadas: fill brand trays to ≥' + perTray + ' (face=' + face + ')…');
+		const out = await fill.fold({ faceId: face, perTray });
+		(out.results || []).forEach((r) =>
+			log(
+				'  · ' +
+					r.title +
+					': +' +
+					r.added +
+					(r.need ? ' (need ' + r.need + ')' : '') +
+					(r.reason ? ' — ' + r.reason : '')
+			)
+		);
+		(out.errors || []).forEach((e) => log('  ! ' + e));
+		await teachDestacadas({
+			ok: out.ok,
+			user: out.user,
+			presentTrays: (out.results || []).filter((r) => r.highlightId).map((r) => r.title),
+			missingTrays: (out.results || []).filter((r) => !r.highlightId).map((r) => r.title),
+			liveStories: out.liveStories,
+			added: (out.results || []).reduce((n, r) => n + (r.added || 0), 0),
+			errors: out.errors || [],
+		});
+		return out;
+	}
 	if (cmd === 'sync-ledger') {
 		log('Instagram Destacadas: syncing compare Stories from open-social ledger…');
 		const out = await ig.syncFromLedger({ dryRun: flag('--dry-run') });
@@ -1656,7 +1684,7 @@ async function highlights(argv) {
 		return out;
 	}
 	throw new Error(
-		'Usage: agent.js highlights list | sync --lang <code> (--media <id>[,id…] | --live) | sync-ledger | monitor'
+		'Usage: agent.js highlights list | sync | sync-ledger | monitor | fill [--face es|en] [--per-tray 15]'
 	);
 }
 
