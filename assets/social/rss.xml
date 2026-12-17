@@ -296,6 +296,20 @@ https://github.com/agentrail-co/agentrail</description>
       <media:content url="https://opengraph.githubassets.com/1/agentrail-co/agentrail" medium="image"/>
     </item>
     <item>
+      <title>AI for UX: Getting Started with 6 Core Proficiencies</title>
+      <link>https://carlosandmunoz.com/social/pick/ai-for-ux-getting-started-with-6-core-proficiencies.html</link>
+      <guid isPermaLink="false">pick/ai-for-ux-getting-started-with-6-core-proficiencies</guid>
+      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Accessibility</category>
+      <description>Frequent AI use doesn’t guarantee skilled use. Building these 6 proficiencies will help you get real value from AI in your UX work.
+
+Via Nielsen Norman Group, by Tanner Kohler, 2026-12-11.
+
+https://www.nngroup.com/articles/ai-ux-getting-started/?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=rss-syndication</description>
+      <media:content url="https://media.nngroup.com/media/articles/opengraph_images/AI_for_UX__Getting_Started_with_6_Core_Proficiencies.png" medium="image"/>
+    </item>
+    <item>
       <title>Building for the next era: Updates to Cloudflare’s Privacy Policy and Subscription Agreements</title>
       <link>https://carlosandmunoz.com/social/pick/building-for-the-next-era-updates-to-cloudflare-s-privacy-po.html</link>
       <guid isPermaLink="false">pick/building-for-the-next-era-updates-to-cloudflare-s-privacy-po</guid>
@@ -352,6 +366,66 @@ https://habr.com/ru/articles/1120364/?utm_campaign=1120364&amp;utm_source=habrah
       <media:content url="https://habrastorage.org/extt/ae/b1/46/aeb1465c4c035bff6b2d6d3119a949f3.jpg" medium="image"/>
     </item>
     <item>
+      <title>CVE-2023-45648: Tomcat — Apache Tomcat Improper Input Validation Vulnerability</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2023-45648-tomcat-apache-tomcat-improper-input-validatio.html</link>
+      <guid isPermaLink="false">pick/cve-2023-45648-tomcat-apache-tomcat-improper-input-validatio</guid>
+      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>Apache Tomcat contains an improper input validation vulnerability in the parsing of HTTP trailer headers. An unauthenticated remote attacker can submit a specially crafted invalid trailer header that may cause Tomcat to treat a single request as multiple requests, potentially enabling HTTP request smuggling when Tomcat is deployed behind a reverse proxy.
+
+Via CISA KEV, by Apache, 2026-12-16.
+
+https://www.cve.org/CVERecord?id=CVE-2023-45648</description>
+      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>CVE-2024-38474: HTTP Server — Apache HTTP Server Improper Encoding or Escaping of Output Vulnerability</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2024-38474-http-server-apache-http-server-improper-encod.html</link>
+      <guid isPermaLink="false">pick/cve-2024-38474-http-server-apache-http-server-improper-encod</guid>
+      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>Apache HTTP Server contains an improper encoding or escaping of output vulnerability in mod_rewrite that could allow an attacker to execute scripts in directories permitted by the server configuration but not directly reachable by a URL, or disclose the source of scripts intended to execute as CGI. Exploitability depends on the server’s rewrite rules and configuration.
+
+Via CISA KEV, by Apache, 2026-12-16.
+
+https://www.cve.org/CVERecord?id=CVE-2024-38474</description>
+      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>CVE-2024-38474: HTTP Server — Apache HTTP Server Improper Encoding or Escaping of Output Vulnerability</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2024-38474-http-server-apache-http-server-improper-encod-2.html</link>
+      <guid isPermaLink="false">pick/cve-2024-38474-http-server-apache-http-server-improper-encod-2</guid>
+      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>Apache HTTP Server contains an improper encoding or escaping of output vulnerability in mod_rewrite that could allow an attacker to execute scripts in directories permitted by the server configuration but not directly reachable by a URL, or disclose the source of scripts intended to execute as CGI. Exploitability depends on the server’s rewrite rules and configuration.
+
+Via CISA KEV, by Apache, 2026-12-16.
+
+https://www.cve.org/CVERecord?id=CVE-2024-38474</description>
+      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>CVE-2026-86934: FileMaker Server — Claris FileMaker Server Authorization Bypass Through User-Controlled Key Vulnerability</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-86934-filemaker-server-claris-filemaker-server-auth.html</link>
+      <guid isPermaLink="false">pick/cve-2026-86934-filemaker-server-claris-filemaker-server-auth</guid>
+      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>Claris FileMaker Server contains an authorization bypass vulnerability that could allow a request containing an extended privilege header to bypass the disabled Custom Web Publishing with XML setting and access the XML Web Publishing interface.
+
+Via CISA KEV, by Claris, 2026-12-16.
+
+https://www.cve.org/CVERecord?id=CVE-2026-86934</description>
+      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
       <title>Debugging Mobile Applications On Real Devices</title>
       <link>https://carlosandmunoz.com/social/pick/debugging-mobile-applications-on-real-devices.html</link>
       <guid isPermaLink="false">pick/debugging-mobile-applications-on-real-devices</guid>
@@ -366,6 +440,34 @@ https://smashingmagazine.com/2026/12/debugging-mobile-applications-real-devices/
       <media:content url="https://files.smashing.media/articles/debugging-mobile-applications-real-devices/debugging-mobile-applications-real-devices.jpg" medium="image"/>
     </item>
     <item>
+      <title>DsokeyyV/web-vuln-skills: Complete web exploitation reference: 21 vulnerability classes, exploit chains, WAF/filter bypass, payloads, checklists, and AI-agent skill files - zero to advanced, for…</title>
+      <link>https://carlosandmunoz.com/social/pick/dsokeyyv-web-vuln-skills-complete-web-exploitation-reference.html</link>
+      <guid isPermaLink="false">pick/dsokeyyv-web-vuln-skills-complete-web-exploitation-reference</guid>
+      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>Complete web exploitation reference: 21 vulnerability classes, exploit chains, WAF/filter bypass, payloads, checklists, and AI-agent skill files - zero to advanced, for authorized testing only.
+
+Via GitHub, by DsokeyyV, 2026-12-17.
+
+https://github.com/DsokeyyV/web-vuln-skills</description>
+      <media:content url="https://opengraph.githubassets.com/1/DsokeyyV/web-vuln-skills" medium="image"/>
+    </item>
+    <item>
+      <title>erick-bergamini/Shopify-Theme-Audit-Skill: Claude Code skill that audits any Shopify theme for performance, SEO, AEO, and GEO in 90 seconds. 80+ checks, scored report, paste-in Liquid fixes</title>
+      <link>https://carlosandmunoz.com/social/pick/erick-bergamini-shopify-theme-audit-skill-claude-code-skill-.html</link>
+      <guid isPermaLink="false">pick/erick-bergamini-shopify-theme-audit-skill-claude-code-skill-</guid>
+      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>SEO</category>
+      <description>Claude Code skill that audits any Shopify theme for performance, SEO, AEO, and GEO in 90 seconds. 80+ checks, scored report, paste-in Liquid fixes
+
+Via GitHub, by erick-bergamini, 2026-12-15.
+
+https://github.com/erick-bergamini/Shopify-Theme-Audit-Skill</description>
+      <media:content url="https://opengraph.githubassets.com/1/erick-bergamini/Shopify-Theme-Audit-Skill" medium="image"/>
+    </item>
+    <item>
       <title>GEO без иллюзий: какой текст цитируют нейросети и как измерить результат</title>
       <link>https://carlosandmunoz.com/social/pick/geo.html</link>
       <guid isPermaLink="false">pick/geo</guid>
@@ -378,6 +480,20 @@ Via Habr Web development, by geouseo (FirstVDS), 2026-12-08.
 
 https://habr.com/ru/companies/first/articles/1116832/?utm_campaign=1116832&amp;utm_source=habrahabr&amp;utm_medium=rss</description>
       <media:content url="https://habrastorage.org/extt/c7/ba/67/c7ba6774c02d10f05e75702b0703fc07.png" medium="image"/>
+    </item>
+    <item>
+      <title>Godswill1234-ux/pursr-qa-tool: Pursr QA Tool: Visual QA, Browser Automation, Accessibility Audits, Screenshot Diffing, and MCP Tool</title>
+      <link>https://carlosandmunoz.com/social/pick/godswill1234-ux-pursr-qa-tool-pursr-qa-tool-visual-qa-browse.html</link>
+      <guid isPermaLink="false">pick/godswill1234-ux-pursr-qa-tool-pursr-qa-tool-visual-qa-browse</guid>
+      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Testing</category>
+      <description>Pursr QA Tool: Visual QA, Browser Automation, Accessibility Audits, Screenshot Diffing, and MCP Tool
+
+Via GitHub, by Godswill1234-ux, 2026-11-26.
+
+https://github.com/Godswill1234-ux/pursr-qa-tool</description>
+      <media:content url="https://opengraph.githubassets.com/1/Godswill1234-ux/pursr-qa-tool" medium="image"/>
     </item>
     <item>
       <title>Google’s Quality Rater Guidelines Update Is Not Minor As Claimed – 4 Changes Compared via @sejournal, @marie_haynes</title>
@@ -436,6 +552,34 @@ https://www.w3.org/news/2026/happy-holidays-from-the-world-wide-web-consortium/<
       <media:content url="https://www.w3.org/cms-uploads/_580xAUTO_crop_center-center_none/2026-w3c-holiday-card.png" medium="image"/>
     </item>
     <item>
+      <title>How To Make Your Design System Documentation AI-Ready</title>
+      <link>https://carlosandmunoz.com/social/pick/how-to-make-your-design-system-documentation-ai-ready.html</link>
+      <guid isPermaLink="false">pick/how-to-make-your-design-system-documentation-ai-ready</guid>
+      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Performance</category>
+      <description>What happens when AI agents read your design system documentation? Drawing on around 1,000 agent runs, Luke Murphy shows what agents do with your docs, where they fall over, and what you can change on the page.
+
+Via Smashing Magazine, by Luke Murphy, 2026-12-08.
+
+https://smashingmagazine.com/2026/12/how-make-design-system-documentation-ai-ready/</description>
+      <media:content url="https://files.smashing.media/articles/how-make-design-system-documentation-ai-ready/ds-arc.png" medium="image"/>
+    </item>
+    <item>
+      <title>Meet Maturing Design Systems, A Brand-New Smashing Book</title>
+      <link>https://carlosandmunoz.com/social/pick/meet-maturing-design-systems-a-brand-new-smashing-book.html</link>
+      <guid isPermaLink="false">pick/meet-maturing-design-systems-a-brand-new-smashing-book</guid>
+      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Performance</category>
+      <description>Meet our brand-new book, “Maturing Design Systems.” Ben Callahan pulls from years of experience building and consulting on design systems to create a framework for growth and stability. Pre-order the print edition or get the eBook right away.
+
+Via Smashing Magazine, by Cosima Mielke, 2026-12-09.
+
+https://smashingmagazine.com/2026/12/maturing-design-systems-pre-release/</description>
+      <media:content url="https://files.smashing.media/articles/maturing-design-systems-release/maturing-design-systems-topple-high-res-opt.png" medium="image"/>
+    </item>
+    <item>
       <title>New to the web platform in November</title>
       <link>https://carlosandmunoz.com/social/pick/new-to-the-web-platform-in-november.html</link>
       <guid isPermaLink="false">pick/new-to-the-web-platform-in-november</guid>
@@ -450,6 +594,34 @@ https://web.dev/blog/web-platform-11-2026?hl=en</description>
       <media:content url="https://web.dev/static/blog/web-platform-11-2026/image/cover.png" medium="image"/>
     </item>
     <item>
+      <title>The Accessibility Debt Of Vibe Coding</title>
+      <link>https://carlosandmunoz.com/social/pick/the-accessibility-debt-of-vibe-coding.html</link>
+      <guid isPermaLink="false">pick/the-accessibility-debt-of-vibe-coding</guid>
+      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Accessibility</category>
+      <description>As vibe coding speeds up development, accessibility debt can quickly pile up. Learn why AI tools reproduce inaccessible design patterns, what automated testing can and can’t detect, and how to build accessibility into every stage of your workflow.
+
+Via Smashing Magazine, by Eleanor Hecks, 2026-12-17.
+
+https://smashingmagazine.com/2026/12/accessibility-debt-vibe-coding/</description>
+      <media:content url="https://files.smashing.media/articles/accessibility-debt-vibe-coding/1-code-accessibility-elements.png" medium="image"/>
+    </item>
+    <item>
+      <title>The Secret Of Tomorrow: Moving Beyond Flat Design To Interactive Experiences</title>
+      <link>https://carlosandmunoz.com/social/pick/the-secret-of-tomorrow-moving-beyond-flat-design-to-interact.html</link>
+      <guid isPermaLink="false">pick/the-secret-of-tomorrow-moving-beyond-flat-design-to-interact</guid>
+      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Accessibility</category>
+      <description>UI design keeps evolving, and each new trend changes how interfaces look, feel, and behave. From skeuomorphism and flat design to neumorphism, glassmorphism, and Apple’s Liquid Glass, explore where different styles work best and how to combine their strengths to make interfaces more engaging and accessible.
+
+Via Smashing Magazine, by Soumyo Chaki, 2026-12-11.
+
+https://smashingmagazine.com/2026/12/moving-beyond-flat-design-interactive-experiences/</description>
+      <media:content url="https://files.smashing.media/articles/moving-beyond-flat-design-interactive-experiences/1-liquid-glass-announcement.png" medium="image"/>
+    </item>
+    <item>
       <title>Top 10 UX Study Guides and Glossaries: 2026 Edition</title>
       <link>https://carlosandmunoz.com/social/pick/top-10-ux-study-guides-and-glossaries-2026-edition.html</link>
       <guid isPermaLink="false">pick/top-10-ux-study-guides-and-glossaries-2026-edition</guid>
@@ -462,6 +634,62 @@ Via Nielsen Norman Group, by The Experts at NN/G, 2026-12-11.
 
 https://www.nngroup.com/articles/top-guides-2026/?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=rss-syndication</description>
       <media:content url="https://media.nngroup.com/media/articles/opengraph_images/Glossaries_2026_sfPaCy6.png" medium="image"/>
+    </item>
+    <item>
+      <title>UX Conference March Announced (Mar 15 - Mar 26)</title>
+      <link>https://carlosandmunoz.com/social/pick/ux-conference-march-announced-mar-15-mar-26.html</link>
+      <guid isPermaLink="false">pick/ux-conference-march-announced-mar-15-mar-26</guid>
+      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Accessibility</category>
+      <description>Take up to 5 in-depth training courses, teaching user experience best practices for successful design. Training focused on long-lasting skills for UX professionals. March 15 - March 26, 2026.
+
+Via Nielsen Norman Group, 2026-12-08.
+
+https://www.nngroup.com/training/march/?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=rss-syndication</description>
+      <media:content url="https://media.nngroup.com/media/events/opengraph_images/March_2027_LOT_Social_Card.png" medium="image"/>
+    </item>
+    <item>
+      <title>W3C Advisory Committee Elects Technical Architecture Group</title>
+      <link>https://carlosandmunoz.com/social/pick/w3c-advisory-committee-elects-technical-architecture-group.html</link>
+      <guid isPermaLink="false">pick/w3c-advisory-committee-elects-technical-architecture-group</guid>
+      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Standards</category>
+      <description>The W3C Advisory Committee has elected five individuals to the W3C Technical Architecture Group (TAG).
+
+Via W3C, 2026-12-17.
+
+https://www.w3.org/news/2026/w3c-advisory-committee-elects-technical-architecture-group/</description>
+      <media:content url="https://www.w3.org/assets/website-2021/images/w3c-opengraph-image.png" medium="image"/>
+    </item>
+    <item>
+      <title>W3C invites implementations of Recognized Entities v1.0</title>
+      <link>https://carlosandmunoz.com/social/pick/w3c-invites-implementations-of-recognized-entities-v1-0.html</link>
+      <guid isPermaLink="false">pick/w3c-invites-implementations-of-recognized-entities-v1-0</guid>
+      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Standards</category>
+      <description>This specification describes a data model with which one or more recognized entities, such as one or more persons and/or organizations, can be described as known to perform specific actions, such as issuing or verifying a verifiable credential.
+
+Via W3C, 2026-12-17.
+
+https://www.w3.org/news/2026/w3c-invites-implementations-of-recognized-entities-v1-0/</description>
+      <media:content url="https://www.w3.org/assets/website-2021/images/w3c-opengraph-image.png" medium="image"/>
+    </item>
+    <item>
+      <title>What W3C is doing on cryptographic agility and PQC transition</title>
+      <link>https://carlosandmunoz.com/social/pick/what-w3c-is-doing-on-cryptographic-agility-and-pqc-transitio.html</link>
+      <guid isPermaLink="false">pick/what-w3c-is-doing-on-cryptographic-agility-and-pqc-transitio</guid>
+      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Standards</category>
+      <description>W3C has been coordinating activities across specifications and related working groups with regards to transitioning to post-quantum cryptography.
+
+Via W3C, 2026-12-17.
+
+https://www.w3.org/news/2026/what-w3c-is-doing-on-cryptographic-agility-and-pqc-transition/</description>
+      <media:content url="https://www.w3.org/cms-uploads/_580xAUTO_crop_center-center_none/2026-12-news-duck-enigma.jpg" medium="image"/>
     </item>
     <item>
       <title>zhuyansen/geo-seo-skills: Open-source GEO, AEO, Knowledge Graph &amp; Technical SEO Agent Skills (11 SKILL.md playbooks) for Claude Code, Cursor &amp; Codex — by Jason Zhu (jasonzhu.ai)</title>
@@ -591,294 +819,6 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
 #Accessibility #Automation #DevOps #QA #Contrast #QAlab</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/26-u-asoto-digital.jpg" length="236116" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/26-u-asoto-digital.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>bbvaseguros.com.ar: 52. The gap: broken links.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-21/25-u-bbvaseguros-com-ar.html</link>
-      <guid isPermaLink="false">auto-2026-11-21/25-u-bbvaseguros-com-ar</guid>
-      <pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every page has a title, and AI answer and search crawlers may read the start page. But 10 internal links lead to an error.
-
-Takeaway: Check your own links after each release, and fix or redirect every one that answers 404.
-
-One automated analysis of public pages on 21 Nov 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
-Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-bbvaseguros-com-ar
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#SEO #Automation #SRE #QA #BrokenLinks #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/25-u-bbvaseguros-com-ar.jpg" length="235815" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/25-u-bbvaseguros-com-ar.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Scored 69 of 100. The gap: framing.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-22/24-u-bogota-japaneseheadspa-com.html</link>
-      <guid isPermaLink="false">auto-2026-11-22/24-u-bogota-japaneseheadspa-com</guid>
-      <pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But other sites can frame the page.
-
-What to change: Send frame-ancestors 'self' in the CSP, or X-Frame-Options: SAMEORIGIN, so other sites cannot frame your pages.
-
-One automated analysis of public pages on 22 Nov 2026, requested through QA-lab URL Review. A starting point, not a verdict.
-Full report: https://carlosandmunoz.com/qa-review.html?live=u-bogota-japaneseheadspa-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #Outage #SupplyChainSecurity #QA #Clickjacking #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/24-u-bogota-japaneseheadspa-com.jpg" length="237626" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/24-u-bogota-japaneseheadspa-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>jrautomotores.com.ar: 46. The gap: HSTS.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-10/12-u-jrautomotores-com-ar.html</link>
-      <guid isPermaLink="false">auto-2026-12-10/12-u-jrautomotores-com-ar</guid>
-      <pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.
-
-What to change: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
-
-One automated analysis of public pages on 10 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.
-Read the complete report: https://carlosandmunoz.com/qa-review.html?live=u-jrautomotores-com-ar
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #SoftwareTesting #SRE #QA #HSTS #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/12-u-jrautomotores-com-ar.jpg" length="234893" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/12-u-jrautomotores-com-ar.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>kita-st-franziskus.de: 49. The gap: HSTS.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-11/10-u-kita-st-franziskus-de.html</link>
-      <guid isPermaLink="false">auto-2026-12-11/10-u-kita-st-franziskus-de</guid>
-      <pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.
-
-What to change: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
-
-One automated analysis of public pages on 11 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
-Full report: https://carlosandmunoz.com/qa-review.html?live=u-kita-st-franziskus-de
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #SoftwareTesting #SRE #QA #HSTS #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/10-u-kita-st-franziskus-de.jpg" length="234623" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/10-u-kita-st-franziskus-de.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>leaders.jo: 47. The gap: form labels.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-12/08-u-leaders-jo.html</link>
-      <guid isPermaLink="false">auto-2026-12-12/08-u-leaders-jo</guid>
-      <pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 20 form controls have no label.
-
-The lesson for every team: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.
-
-One automated analysis of public pages on 12 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.
-Report: https://carlosandmunoz.com/qa-review.html?live=u-leaders-jo
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #Automation #AI #QA #Forms #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-12/feed/08-u-leaders-jo.jpg" length="231253" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-12/feed/08-u-leaders-jo.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>loscreativos.co: 58. The gap: consent.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-13/08-u-loscreativos-co.html</link>
-      <guid isPermaLink="false">auto-2026-12-13/08-u-loscreativos-co</guid>
-      <pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking tags load with no consent tool in the page.
-
-Carry this forward: Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.
-
-One automated analysis of public pages on 13 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
-The full report: https://carlosandmunoz.com/qa-review.html?live=u-loscreativos-co
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Analytics #DevOps #Automation #QA #Privacy #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/08-u-loscreativos-co.jpg" length="234832" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/08-u-loscreativos-co.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>kanka.com.br: 67. The gap: link names.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-15/01-u-kanka-com-br.html</link>
-      <guid isPermaLink="false">auto-2026-12-15/01-u-kanka-com-br</guid>
-      <pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But links must have discernible text.
-
-Lesson: Give every link text that says where it goes. An icon alone needs an aria-label.
-
-One automated analysis of public pages on 15 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
-The full report: https://carlosandmunoz.com/qa-review.html?live=u-kanka-com-br
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #WebDev #OpenSource #QA #A11y #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/01-u-kanka-com-br.jpg" length="232810" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/01-u-kanka-com-br.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>labgrowth.com.br: 65. The gap: form labels.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-15/02-u-labgrowth-com-br.html</link>
-      <guid isPermaLink="false">auto-2026-12-15/02-u-labgrowth-com-br</guid>
-      <pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 161 form controls have no label.
-
-Takeaway: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.
-
-One automated analysis of public pages on 15 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
-Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-labgrowth-com-br
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #DevOps #SoftwareTesting #QA #Forms #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/02-u-labgrowth-com-br.jpg" length="242122" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/02-u-labgrowth-com-br.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>integrare.com.br: 52. The gap: pinch-zoom.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-15/03-u-integrare-com-br.html</link>
-      <guid isPermaLink="false">auto-2026-12-15/03-u-integrare-com-br</guid>
-      <pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But the viewport stops people from zooming.
-
-The lesson for every team: Remove maximum-scale and user-scalable=no from the viewport tag. People need to zoom.
-
-One automated analysis of public pages on 15 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.
-Full report: https://carlosandmunoz.com/qa-review.html?live=u-integrare-com-br
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #OpenSource #Programming #QA #Zoom #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/03-u-integrare-com-br.jpg" length="237965" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/03-u-integrare-com-br.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Green Lighthouse. Still missing the fix list.</title>
-      <link>https://carlosandmunoz.com/social/blow-push-free-first-2026-12/08-free-08-dev.html</link>
-      <guid isPermaLink="false">blow-push-free-first-2026-12/08-free-08-dev</guid>
-      <pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Best practice</category>
-      <category>Free</category>
-      <description>Lab 100s hide what field users feel. Free first full URL Review pairs speed with SEO, security and a11y on real public pages — export the cases into GitHub before the next PR.
-
-Start here:  For once: the full report opens free to view, download, export and share — take the chance. Try it out.
-
-https://carlosandmunoz.com/qa-review.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=blow-push-free-first-2026-12&amp;utm_content=free-08-dev&amp;utm_term=perf
-
-A baseline, not a ruling.
-
-#Perf #WebPerformance #CyberSecurity #QA #CoreWebVitals #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/blow-push-free-first-2026-12/feed/08-free-08-dev.jpg" length="248849" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/blow-push-free-first-2026-12/feed/08-free-08-dev.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>AI SEO Tip: Google AI Search Likes Fresh Evergreen Content via @sejournal, @martinibuster</title>
-      <link>https://carlosandmunoz.com/social/pick/ai-seo-tip-google-ai-search-likes-fresh-evergreen-content-vi.html</link>
-      <guid isPermaLink="false">pick/ai-seo-tip-google-ai-search-likes-fresh-evergreen-content-vi</guid>
-      <pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>GEO</category>
-      <description>Why evergreen articles can rank in Google's AI Overviews in less than 24 hours. The post AI SEO Tip: Google AI Search Likes Fresh Evergreen Content appeared first on Search Engine Journal .
-
-Via Search Engine Journal, by Roger Montti, 2026-12-16.
-
-https://www.searchenginejournal.com/ai-seo-tip-google-ai-search-likes-fresh-evergreen-content/601771/</description>
-      <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/google-aio-seo-173.jpg" medium="image"/>
-    </item>
-    <item>
-      <title>CVE-2022-0342: Multiple Firewalls — Zyxel Multiple Firewalls Improper Authentication Vulnerability</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2022-0342-multiple-firewalls-zyxel-multiple-firewalls-im.html</link>
-      <guid isPermaLink="false">pick/cve-2022-0342-multiple-firewalls-zyxel-multiple-firewalls-im</guid>
-      <pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>Zyxel USG/ZyWALL, USG FLEX, ATP, VPN, and NSG series firewalls contain an improper authentication vulnerability in the CGI program due to a lack of a proper access control mechanism. An unauthenticated remote attacker could exploit this vulnerability to bypass web authentication and obtain administrative access to an affected device.
-
-Via CISA KEV, by Zyxel, 2026-12-16.
-
-https://www.cve.org/CVERecord?id=CVE-2022-0342</description>
-      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>CVE-2022-26771: Multiple Products — Apple Multiple Products Out-of-Bounds Write Vulnerability</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2022-26771-multiple-products-apple-multiple-products-out.html</link>
-      <guid isPermaLink="false">pick/cve-2022-26771-multiple-products-apple-multiple-products-out</guid>
-      <pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>Apple iOS, iPadOS, watchOS, and tvOS contain a memory corruption vulnerability that could allow a malicious application to execute arbitrary code with kernel privileges. Apple identifies the affected component as IOSurfaceAccelerator.
-
-Via CISA KEV, by Apple, 2026-12-16.
-
-https://www.cve.org/CVERecord?id=CVE-2022-26771</description>
-      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>CVE-2022-32793: Multiple Products — Apple Multiple Products Out-of-Bounds Write Vulnerability</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2022-32793-multiple-products-apple-multiple-products-out.html</link>
-      <guid isPermaLink="false">pick/cve-2022-32793-multiple-products-apple-multiple-products-out</guid>
-      <pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>Apple iOS, iPadOS, macOS, tvOS, and watchOS contain an out-of-bounds write vulnerability in the GPU Drivers component that may allow an application to disclose kernel memory.
-
-Via CISA KEV, by Apple, 2026-12-16.
-
-https://www.cve.org/CVERecord?id=CVE-2022-32793</description>
-      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>CVE-2025-4123: Grafana — Grafana Cross-Site Scripting and Open Redirect Vulnerability</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2025-4123-grafana-grafana-cross-site-scripting-and-open-.html</link>
-      <guid isPermaLink="false">pick/cve-2025-4123-grafana-grafana-cross-site-scripting-and-open-</guid>
-      <pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>Grafana contains a cross-site scripting involving client-side path traversal and an open redirect vulnerability where an attacker could redirect a user to a site hosting a malicious frontend plugin, resulting in arbitrary JavaScript execution in the user’s browser. If the Grafana Image Renderer plugin is installed, the open redirect could also enable server-side request forgery and unauthorized…
-
-Via CISA KEV, by Grafana, 2026-12-16.
-
-https://www.cve.org/CVERecord?id=CVE-2025-4123</description>
-      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>CVE-2025-4576: Portal and DXP — Liferay Portal and DXP Cross-Site Scripting Vulnerability</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2025-4576-portal-and-dxp-liferay-portal-and-dxp-cross-si.html</link>
-      <guid isPermaLink="false">pick/cve-2025-4576-portal-and-dxp-liferay-portal-and-dxp-cross-si</guid>
-      <pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>Liferay Portal and Liferay DXP contain a reflected cross-site scripting vulnerability in the blogs component that could allow an unauthenticated remote attacker to inject JavaScript into a blog entry’s cover image caption. The script could execute in a user’s browser.
-
-Via CISA KEV, by Liferay, 2026-12-16.
-
-https://www.cve.org/CVERecord?id=CVE-2025-4576</description>
-      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>
