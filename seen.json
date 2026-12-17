@@ -1377,5 +1377,285 @@
 		"lang": "ko",
 		"status": "no_contact",
 		"at": "2026-12-11"
+	},
+	"digiday.com": {
+		"first": "2026-12-17",
+		"kind": "awards",
+		"lang": "en",
+		"status": "reachable",
+		"at": "2026-12-17"
+	},
+	"springwise.com": {
+		"first": "2026-12-17",
+		"kind": "roundup",
+		"lang": "en",
+		"status": "reachable",
+		"at": "2026-12-17"
+	},
+	"growthhackers.com": {
+		"first": "2026-12-17",
+		"kind": "community",
+		"lang": "en",
+		"status": "no_contact",
+		"at": "2026-12-17"
+	},
+	"elreferente.es": {
+		"first": "2026-12-17",
+		"kind": "roundup",
+		"lang": "es",
+		"status": "reachable",
+		"at": "2026-12-17"
+	},
+	"portugalstartups.com": {
+		"first": "2026-12-17",
+		"kind": "community",
+		"lang": "pt",
+		"status": "reachable",
+		"at": "2026-12-17"
+	},
+	"launchpad.io": {
+		"first": "2026-12-17",
+		"kind": "launch",
+		"lang": "de",
+		"status": "reachable",
+		"at": "2026-12-17"
+	},
+	"austrianstartups.com": {
+		"first": "2026-12-17",
+		"kind": "community",
+		"lang": "de",
+		"status": "reachable",
+		"at": "2026-12-17"
+	},
+	"deutschlandfunknova.de": {
+		"first": "2026-12-17",
+		"kind": "podcast",
+		"lang": "de",
+		"status": "reachable",
+		"at": "2026-12-17"
+	},
+	"startupgermany.org": {
+		"first": "2026-12-17",
+		"kind": "accelerator",
+		"lang": "de",
+		"status": "no_contact",
+		"at": "2026-12-17"
+	},
+	"germanaccelerator.com": {
+		"first": "2026-12-17",
+		"kind": "accelerator",
+		"lang": "de",
+		"status": "reachable",
+		"at": "2026-12-17"
+	},
+	"lacryptomonnaie.fr": {
+		"first": "2026-12-17",
+		"kind": "newsletter",
+		"lang": "fr",
+		"status": "reachable",
+		"at": "2026-12-17"
+	},
+	"frenchfounders.com": {
+		"first": "2026-12-17",
+		"kind": "podcast",
+		"lang": "fr",
+		"status": "no_contact",
+		"at": "2026-12-17"
+	},
+	"lexpress.fr": {
+		"first": "2026-12-17",
+		"kind": "podcast",
+		"lang": "fr",
+		"status": "reachable",
+		"at": "2026-12-17"
+	},
+	"start-up.ma": {
+		"first": "2026-12-17",
+		"kind": "podcast",
+		"lang": "fr",
+		"status": "reachable",
+		"at": "2026-12-17"
+	},
+	"festivalcomunicazione.it": {
+		"first": "2026-12-17",
+		"kind": "awards",
+		"lang": "it",
+		"status": "reachable",
+		"at": "2026-12-17"
+	},
+	"150sec.com": {
+		"first": "2026-12-17",
+		"kind": "directory",
+		"lang": "it",
+		"status": "reachable",
+		"at": "2026-12-17"
+	},
+	"ticinonews.ch": {
+		"first": "2026-12-17",
+		"kind": "newsletter",
+		"lang": "it",
+		"status": "reachable",
+		"at": "2026-12-17"
+	},
+	"corriere.it": {
+		"first": "2026-12-17",
+		"kind": "newsletter",
+		"lang": "it",
+		"status": "reachable",
+		"at": "2026-12-17"
+	},
+	"key4biz.it": {
+		"first": "2026-12-17",
+		"kind": "newsletter",
+		"lang": "it",
+		"status": "reachable",
+		"at": "2026-12-17"
+	},
+	"lastampa.it": {
+		"first": "2026-12-17",
+		"kind": "roundup",
+		"lang": "it",
+		"status": "reachable",
+		"at": "2026-12-17"
+	},
+	"digitalmagics.com": {
+		"first": "2026-12-17",
+		"kind": "accelerator",
+		"lang": "it",
+		"status": "no_contact",
+		"at": "2026-12-17"
+	},
+	"startups.nl": {
+		"first": "2026-12-17",
+		"kind": "review",
+		"lang": "nl",
+		"status": "no_contact",
+		"at": "2026-12-17"
+	},
+	"utrechtinc.nl": {
+		"first": "2026-12-17",
+		"kind": "accelerator",
+		"lang": "nl",
+		"status": "reachable",
+		"at": "2026-12-17"
+	},
+	"forbes.pl": {
+		"first": "2026-12-17",
+		"kind": "community",
+		"lang": "pl",
+		"status": "reachable",
+		"at": "2026-12-17"
+	},
+	"polskiestartupy.pl": {
+		"first": "2026-12-17",
+		"kind": "podcast",
+		"lang": "pl",
+		"status": "no_contact",
+		"at": "2026-12-17"
+	},
+	"startuplist.jp": {
+		"first": "2026-12-17",
+		"kind": "community",
+		"lang": "ja",
+		"status": "reachable",
+		"at": "2026-12-17"
+	},
+	"startupall.kr": {
+		"first": "2026-12-17",
+		"kind": "directory",
+		"lang": "ko",
+		"status": "reachable",
+		"at": "2026-12-17"
+	},
+	"k-startup.go.kr": {
+		"first": "2026-12-17",
+		"kind": "launch",
+		"lang": "ko",
+		"status": "no_contact",
+		"at": "2026-12-17"
+	},
+	"kised.or.kr": {
+		"first": "2026-12-17",
+		"kind": "accelerator",
+		"lang": "ko",
+		"status": "no_contact",
+		"at": "2026-12-17"
+	},
+	"technode.com": {
+		"first": "2026-12-17",
+		"kind": "podcast",
+		"lang": "zh",
+		"status": "reachable",
+		"at": "2026-12-17"
+	},
+	"chinaafricaproject.com": {
+		"first": "2026-12-17",
+		"kind": "podcast",
+		"lang": "zh",
+		"status": "no_contact",
+		"at": "2026-12-17"
+	},
+	"techbuzzchina.com": {
+		"first": "2026-12-17",
+		"kind": "podcast",
+		"lang": "zh",
+		"status": "reachable",
+		"at": "2026-12-17"
+	},
+	"supchina.com": {
+		"first": "2026-12-17",
+		"kind": "podcast",
+		"lang": "zh",
+		"status": "reachable",
+		"at": "2026-12-17"
+	},
+	"caixinglobal.com": {
+		"first": "2026-12-17",
+		"kind": "podcast",
+		"lang": "zh",
+		"status": "reachable",
+		"at": "2026-12-17"
+	},
+	"arabnet.me": {
+		"first": "2026-12-17",
+		"kind": "awards",
+		"lang": "ar",
+		"status": "reachable",
+		"at": "2026-12-17"
+	},
+	"arabcrunch.com": {
+		"first": "2026-12-17",
+		"kind": "directory",
+		"lang": "ar",
+		"status": "no_contact",
+		"at": "2026-12-17"
+	},
+	"flat6labs.com": {
+		"first": "2026-12-17",
+		"kind": "directory",
+		"lang": "ar",
+		"status": "reachable",
+		"at": "2026-12-17"
+	},
+	"entrepreneur.com": {
+		"first": "2026-12-17",
+		"kind": "roundup",
+		"lang": "ar",
+		"status": "reachable",
+		"at": "2026-12-17"
+	},
+	"saudigazette.com.sa": {
+		"first": "2026-12-17",
+		"kind": "roundup",
+		"lang": "ar",
+		"status": "reachable",
+		"at": "2026-12-17"
+	},
+	"waya.media": {
+		"first": "2026-12-17",
+		"kind": "review",
+		"lang": "ar",
+		"status": "reachable",
+		"at": "2026-12-17"
 	}
 }
