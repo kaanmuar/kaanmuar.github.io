@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-17T00:28:25.074Z",
+ "updatedAt": "2026-12-17T11:16:21.107Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -4224,6 +4224,11 @@
     "views": 1
    }
   },
+  "auto-2026-12-15/01-u-kanka-com-br": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-15/02-u-labgrowth-com-br": {
    "telegram": {
     "views": 1
@@ -5484,6 +5489,11 @@
    }
   },
   "live/2026-12-16": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "live/2026-12-17": {
    "telegram": {
     "views": 1
    }
@@ -7369,14 +7379,14 @@
    "asked": 595,
    "answered": 578,
    "insights": 578,
-   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"ASLRXA2ZW9yypUC-Qk3-CmP\"}"
+   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"AY0cweD528zkyTDP6bd6pAJ\"}"
   }
  },
  "channels": {
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2026-12-17T00:28:25.074Z",
+   "at": "2026-12-17T11:16:21.107Z",
    "history": [
     {
      "date": "2026-11-05",

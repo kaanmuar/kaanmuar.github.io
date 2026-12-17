@@ -1045,6 +1045,17 @@
    ],
    "at": "2026-11-15"
   },
+  "alquimaqsv.com": {
+   "country": "SV",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry SV",
+    "written in es, spoken in SV"
+   ],
+   "at": "2026-12-17"
+  },
   "altamira-tours.com": {
    "country": "VE",
    "scope": "country",
@@ -3885,6 +3896,19 @@
     "locale pt-PT"
    ],
    "at": "2026-11-09"
+  },
+  "ciencuadras.com": {
+   "country": "CO",
+   "scope": "country",
+   "confidence": 1,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry CO",
+    "NIT printed",
+    "phone +57 601 390 53 31",
+    "locale es-CO"
+   ],
+   "at": "2026-12-17"
   },
   "cigna.com": {
    "country": "US",
@@ -12522,6 +12546,19 @@
    ],
    "at": "2026-12-14"
   },
+  "lacomarcard.com": {
+   "country": "DO",
+   "scope": "country",
+   "confidence": 0.92,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry DO",
+    "schema.org addressCountry DO (legal/contact page)",
+    "phone +18295408162 (legal/contact page)",
+    "written in es, spoken in DO"
+   ],
+   "at": "2026-12-17"
+  },
   "lacuisinettehn.com": {
    "country": "HN",
    "scope": "country",
@@ -15075,6 +15112,19 @@
     "address names US (legal/contact page)"
    ],
    "at": "2026-11-09"
+  },
+  "newyorkgeneraldentistry.com": {
+   "country": "US",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry US",
+    "schema.org addressCountry US (legal/contact page)",
+    "phone +1-212-838-0842",
+    "phone +1-212-838-0842 (legal/contact page)"
+   ],
+   "at": "2026-12-17"
   },
   "nexuslabsus.com": {
    "country": "PE",
@@ -21426,6 +21476,19 @@
    ],
    "at": "2026-11-09"
   },
+  "tequisal.com": {
+   "country": "SV",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry SV",
+    "phone +50322262749",
+    "phone +503 7587-3683 (legal/contact page)",
+    "written in es, spoken in SV"
+   ],
+   "at": "2026-12-17"
+  },
   "terangasgambia.com": {
    "country": "GM",
    "scope": "country",
@@ -23400,6 +23463,18 @@
     "locale cs-CZ"
    ],
    "at": "2026-11-09"
+  },
+  "vimaiabogado.com": {
+   "country": "SV",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry SV",
+    "phone +5032282045",
+    "written in es, spoken in SV"
+   ],
+   "at": "2026-12-17"
   },
   "vincoed.com": {
    "country": "MX",

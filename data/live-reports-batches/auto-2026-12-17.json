@@ -1,15 +1,49 @@
 {
  "batch": "auto-2026-12-17",
- "at": "2026-12-17T00:22:56.115Z",
+ "at": "2026-12-17T11:04:22.116Z",
  "posts": [
   {
-   "id": "u-nepalicongress-org",
-   "host": "nepalicongress.org",
+   "id": "u-newgrodno-by",
+   "host": "newgrodno.by",
    "title": [
-    "nepalicongress.org: {overall}.",
+    "newgrodno.by: {overall}.",
+    "*The gap: form labels.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 60 form controls have no label.",
+   "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
+   "tags": [
+    "Accessibility",
+    "Forms",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-17T00:21:42.636Z",
+   "pages": 20,
+   "overall": 39,
+   "areas": {
+    "SEO": 73,
+    "GEO": 88,
+    "Analytics": 0,
+    "Security": 24,
+    "Accessibility": 0,
+    "Performance": 47
+   },
+   "fixLines": [
+    "// FM-01: Fields on newgrodno.by have labels",
+    "await page.goto(BASE + \"/\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "FM-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-newsandstar-co-uk",
+   "host": "newsandstar.co.uk",
+   "title": [
+    "newsandstar.co.uk: {overall}.",
     "*The gap: AI crawler access.*"
    ],
-   "body": "Every internal link that was opened answered, and model-training crawlers are blocked by choice. But 1 AI answer or search crawler is blocked.",
+   "body": "Every internal link that was opened answered, and model-training crawlers are blocked by choice. But 9 AI answer or search crawlers are blocked.",
    "action": "Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training crawlers.",
    "tags": [
     "GEO",
@@ -17,16 +51,16 @@
     "RobotsTxt"
    ],
    "scope": "Requested",
-   "fetchedAt": "2026-12-17T00:01:14.759Z",
+   "fetchedAt": "2026-12-17T00:23:05.510Z",
    "pages": 20,
-   "overall": 61,
+   "overall": 42,
    "areas": {
-    "SEO": 78,
+    "SEO": 53,
     "GEO": 47,
-    "Analytics": 92,
-    "Security": 54,
-    "Accessibility": 41,
-    "Performance": 61
+    "Analytics": 43,
+    "Security": 32,
+    "Accessibility": 0,
+    "Performance": 77
    },
    "fixLines": [
     "// GEO-01: AI answer and search crawlers may read…",
@@ -36,179 +70,13 @@
    "status": "pending"
   },
   {
-   "id": "u-nau-edu-pt",
-   "host": "nau.edu.pt",
+   "id": "u-newsinformi-com",
+   "host": "newsinformi.com",
    "title": [
-    "nau.edu.pt: {overall}.",
-    "*The gap: measurement.*"
-   ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking starts before the visitor chooses.",
-   "action": "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads. Block third-party embeds until the visitor agrees.",
-   "tags": [
-    "Analytics",
-    "QA",
-    "WebDev"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-17T00:02:00.104Z",
-   "pages": 20,
-   "overall": 56,
-   "areas": {
-    "SEO": 69,
-    "GEO": 69,
-    "Analytics": 43,
-    "Security": 46,
-    "Accessibility": 91,
-    "Performance": 16
-   },
-   "fixLines": [
-    "// AN-01: Analytics tags on www.nau.edu.pt/en/…",
-    "// expect(…) — open the report for the full Playwright sample"
-   ],
-   "caseId": "AN-01",
-   "status": "pending"
-  },
-  {
-   "id": "u-navymwrdiegogarcia-com",
-   "host": "navymwrdiegogarcia.com",
-   "title": [
-    "navymwrdiegogarcia.com: {overall}.",
-    "*The gap: accessibility.*"
-   ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But positive tabindex values reorder the keyboard path on the start page.",
-   "action": "Remove the positive tabindex values and put the elements in the order people should reach them; use tabindex=\"0\" only to make a custom control focusable.",
-   "tags": [
-    "Accessibility",
-    "QA",
-    "WebDev"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-17T00:02:37.219Z",
-   "pages": 20,
-   "overall": 46,
-   "areas": {
-    "SEO": 53,
-    "GEO": 77,
-    "Analytics": 62,
-    "Security": 47,
-    "Accessibility": 0,
-    "Performance": 39
-   },
-   "fixLines": [
-    "Remove the positive tabindex values and put the elements in the order people should reach them; use tabindex=\"0\" only to make a custom control focusable."
-   ],
-   "caseId": "",
-   "status": "pending"
-  },
-  {
-   "id": "u-ncad-ie",
-   "host": "ncad.ie",
-   "title": [
-    "ncad.ie: {overall}.",
-    "*The gap: form labels.*"
-   ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 40 form controls have no label.",
-   "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
-   "tags": [
-    "Accessibility",
-    "Forms",
-    "A11y"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-17T00:04:06.344Z",
-   "pages": 20,
-   "overall": 42,
-   "areas": {
-    "SEO": 61,
-    "GEO": 77,
-    "Analytics": 0,
-    "Security": 0,
-    "Accessibility": 55,
-    "Performance": 61
-   },
-   "fixLines": [
-    "// FM-01: Fields on www.ncad.ie have labels",
-    "await page.goto(BASE + \"/\");",
-    "expect(found).toBe(0);"
-   ],
-   "caseId": "FM-01",
-   "status": "pending"
-  },
-  {
-   "id": "u-ncl-coll-ac-uk",
-   "host": "ncl-coll.ac.uk",
-   "title": [
-    "ncl-coll.ac.uk: {overall}.",
-    "*The gap: alt text.*"
-   ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 40 images have no alt attribute.",
-   "action": "Describe what each image shows in its alt attribute, and use alt=\"\" on purely decorative ones.",
-   "tags": [
-    "Accessibility",
-    "A11y",
-    "WebDev"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-17T00:06:52.771Z",
-   "pages": 20,
-   "overall": 37,
-   "areas": {
-    "SEO": 53,
-    "GEO": 77,
-    "Analytics": 35,
-    "Security": 0,
-    "Accessibility": 0,
-    "Performance": 61
-   },
-   "fixLines": [
-    "// A11Y-01: Images on ncl-coll.ac.uk expose a text…",
-    "await page.goto(BASE + \"/\");",
-    "expect(found).toBe(0);"
-   ],
-   "caseId": "A11Y-01",
-   "status": "pending"
-  },
-  {
-   "id": "u-ncl-com",
-   "host": "ncl.com",
-   "title": [
-    "ncl.com: {overall}.",
-    "*The gap: measurement.*"
-   ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But scripts fingerprint the browser before the visitor chooses.",
-   "action": "Find the tag behind each host and hold it until consent, like a tracking cookie. If it is fraud or bot protection, name it in the privacy notice.",
-   "tags": [
-    "Analytics",
-    "QA",
-    "WebDev"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-17T00:08:15.402Z",
-   "pages": 20,
-   "overall": 33,
-   "areas": {
-    "SEO": 29,
-    "GEO": 77,
-    "Analytics": 17,
-    "Security": 16,
-    "Accessibility": 12,
-    "Performance": 47
-   },
-   "fixLines": [
-    "// PR-02: Third-party scripts on www.ncl.com are…",
-    "// expect(…) — open the report for the full Playwright sample"
-   ],
-   "caseId": "PR-02",
-   "status": "pending"
-  },
-  {
-   "id": "u-nehxify-com",
-   "host": "nehxify.com",
-   "title": [
-    "nehxify.com: {overall}.",
+    "newsinformi.com: {overall}.",
     "*The gap: search.*"
    ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 6 search extract checks are open.",
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 8 search extract checks are open.",
    "action": "Work through the listed checks: titles and descriptions, canonicals, links, sitemap, structured data, and share cards.",
    "tags": [
     "SEO",
@@ -216,16 +84,16 @@
     "WebDev"
    ],
    "scope": "Requested",
-   "fetchedAt": "2026-12-17T00:09:34.074Z",
-   "pages": 10,
-   "overall": 56,
+   "fetchedAt": "2026-12-17T00:23:21.938Z",
+   "pages": 20,
+   "overall": 62,
    "areas": {
     "SEO": 45,
-    "GEO": 77,
-    "Analytics": 89,
-    "Security": 39,
-    "Accessibility": 16,
-    "Performance": 77
+    "GEO": 69,
+    "Analytics": 100,
+    "Security": 38,
+    "Accessibility": 40,
+    "Performance": 91
    },
    "fixLines": [
     "Work through the listed checks: titles and descriptions, canonicals, links, sitemap, structured data, and share cards."
@@ -234,112 +102,80 @@
    "status": "pending"
   },
   {
-   "id": "u-nelsonalexander-com-au",
-   "host": "nelsonalexander.com.au",
+   "id": "u-newyorkcityelectricianss-com",
+   "host": "newyorkcityelectricianss.com",
    "title": [
-    "nelsonalexander.com.au: {overall}.",
-    "*The gap: form labels.*"
+    "Scored {overall} of 100.",
+    "*The gap: alt text.*"
    ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 105 form controls have no label.",
-   "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 7 images have no alt attribute.",
+   "action": "Describe what each image shows in its alt attribute, and use alt=\"\" on purely decorative ones.",
    "tags": [
     "Accessibility",
-    "Forms",
-    "A11y"
+    "A11y",
+    "WebDev"
    ],
    "scope": "Requested",
-   "fetchedAt": "2026-12-17T00:10:31.806Z",
-   "pages": 20,
-   "overall": 47,
+   "fetchedAt": "2026-12-17T00:24:36.500Z",
+   "pages": 13,
+   "overall": 78,
    "areas": {
-    "SEO": 54,
+    "SEO": 72,
     "GEO": 85,
-    "Analytics": 67,
-    "Security": 47,
-    "Accessibility": 0,
-    "Performance": 31
+    "Analytics": 100,
+    "Security": 85,
+    "Accessibility": 38,
+    "Performance": 88
    },
    "fixLines": [
-    "// FM-01: Fields on…",
-    "await page.goto(BASE + \"/commercial/\");",
+    "// A11Y-01: Images on newyorkcityelectricianss.com…",
+    "await page.goto(BASE + \"/\");",
     "expect(found).toBe(0);"
    ],
-   "caseId": "FM-01",
+   "caseId": "A11Y-01",
    "status": "pending"
   },
   {
-   "id": "u-neodentis-com",
-   "host": "neodentis.com",
+   "id": "u-nh-collection-com",
+   "host": "nh-collection.com",
    "title": [
-    "neodentis.com: {overall}.",
-    "*The gap: ARIA roles.*"
+    "nh-collection.com: {overall}.",
+    "*The gap: measurement.*"
    ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But certain ARIA roles must contain particular children.",
-   "action": "Use native HTML elements first. When you use ARIA roles, nest them the way the role requires.",
+   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But tracking starts before the visitor chooses.",
+   "action": "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads. Block third-party embeds until the visitor agrees.",
    "tags": [
-    "Accessibility",
-    "ARIA",
-    "A11y"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-17T00:10:51.895Z",
-   "pages": 20,
-   "overall": 50,
-   "areas": {
-    "SEO": 23,
-    "GEO": 85,
-    "Analytics": 77,
-    "Security": 0,
-    "Accessibility": 47,
-    "Performance": 85
-   },
-   "fixLines": [
-    "// Gap: Certain ARIA roles must contain particular…",
-    "Use native HTML elements first. When you use ARIA roles, nest them the w"
-   ],
-   "caseId": "",
-   "status": "pending"
-  },
-  {
-   "id": "u-newsnow-co-uk",
-   "host": "newsnow.co.uk",
-   "title": [
-    "newsnow.co.uk: {overall}.",
-    "*The gap: accessibility.*"
-   ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But buttons must have discernible text.",
-   "action": "Give each icon button visible text or an aria-label.",
-   "tags": [
-    "Accessibility",
+    "Analytics",
     "QA",
     "WebDev"
    ],
    "scope": "Requested",
-   "fetchedAt": "2026-12-17T00:16:14.812Z",
+   "fetchedAt": "2026-12-17T00:30:53.685Z",
    "pages": 20,
-   "overall": 40,
+   "overall": 33,
    "areas": {
-    "SEO": 61,
-    "GEO": 77,
-    "Analytics": 47,
-    "Security": 1,
+    "SEO": 59,
+    "GEO": 85,
+    "Analytics": 0,
+    "Security": 0,
     "Accessibility": 0,
-    "Performance": 61
+    "Performance": 55
    },
    "fixLines": [
-    "Give each icon button visible text or an aria-label."
+    "// AN-01: Analytics tags on…",
+    "// expect(…) — open the report for the full Playwright sample"
    ],
-   "caseId": "",
+   "caseId": "AN-01",
    "status": "pending"
   },
   {
-   "id": "u-netcare-co-za",
-   "host": "netcare.co.za",
+   "id": "u-nh-hotels-com",
+   "host": "nh-hotels.com",
    "title": [
-    "netcare.co.za: {overall}.",
+    "nh-hotels.com: {overall}.",
     "*The gap: form labels.*"
    ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 62 form controls have no label.",
+   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But 1 form control has no label.",
    "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
    "tags": [
     "Accessibility",
@@ -347,58 +183,225 @@
     "A11y"
    ],
    "scope": "Requested",
-   "fetchedAt": "2026-12-17T00:17:18.414Z",
+   "fetchedAt": "2026-12-17T00:31:51.890Z",
    "pages": 20,
-   "overall": 52,
+   "overall": 31,
    "areas": {
-    "SEO": 53,
-    "GEO": 69,
+    "SEO": 59,
+    "GEO": 85,
     "Analytics": 0,
-    "Security": 38,
-    "Accessibility": 57,
-    "Performance": 85
+    "Security": 2,
+    "Accessibility": 0,
+    "Performance": 40
    },
    "fixLines": [
-    "// FM-01: Fields on…",
-    "await page.goto(BASE + \"/NetcarePlus/Gap-Cover\");",
+    "// FM-01: Fields on www.nh-hotels.com/en have…",
+    "await page.goto(BASE + \"/en\");",
     "expect(found).toBe(0);"
    ],
    "caseId": "FM-01",
    "status": "pending"
   },
   {
-   "id": "u-netgogroup-com",
-   "host": "netgogroup.com",
+   "id": "u-newyorker-com",
+   "host": "newyorker.com",
    "title": [
-    "netgogroup.com: {overall}.",
-    "*The gap: the viewport.*"
+    "newyorker.com: {overall}.",
+    "*The gap: AI crawler access.*"
    ],
-   "body": "Every external link that was checked answered, and AI answer and search crawlers may read the start page. But the start page has no viewport tag.",
-   "action": "Add a width=device-width, initial-scale=1 viewport to every page, so phones do not shrink it.",
+   "body": "Every internal link that was opened answered, and model-training crawlers are blocked by choice. But some pages are closed to AI answer crawlers.",
+   "action": "Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training crawlers.",
    "tags": [
-    "MobileUX",
-    "SEO",
+    "GEO",
+    "AISearch",
+    "RobotsTxt"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-17T00:33:52.720Z",
+   "pages": 20,
+   "overall": 80,
+   "areas": {
+    "SEO": 91,
+    "GEO": 50,
+    "Analytics": 92,
+    "Security": 77,
+    "Accessibility": 100,
+    "Performance": 75
+   },
+   "fixLines": [
+    "// GEO-01: AI answer and search crawlers may read…",
+    "expect(await res.text()).not.toMatch(new RegExp(\"^user-agent:\\\\s*(?:OAI-SearchBot|ChatGP"
+   ],
+   "caseId": "GEO-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-newyorkgeneraldentistry-com",
+   "host": "newyorkgeneraldentistry.com",
+   "title": [
+    "Scored {overall} of 100.",
+    "*The gap: alt text.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 132 images have no alt attribute.",
+   "action": "Describe what each image shows in its alt attribute, and use alt=\"\" on purely decorative ones.",
+   "tags": [
+    "Accessibility",
+    "A11y",
     "WebDev"
    ],
    "scope": "Requested",
-   "fetchedAt": "2026-12-17T00:17:42.287Z",
-   "pages": 14,
-   "overall": 47,
+   "fetchedAt": "2026-12-17T00:34:46.990Z",
+   "pages": 20,
+   "overall": 53,
    "areas": {
-    "SEO": 0,
-    "GEO": 69,
-    "Analytics": 89,
-    "Security": 30,
-    "Accessibility": 38,
+    "SEO": 73,
+    "GEO": 91,
+    "Analytics": 55,
+    "Security": 16,
+    "Accessibility": 22,
     "Performance": 70
    },
    "fixLines": [
-    "// MB-01: netgogroup.com holds its layout at a…",
-    "await page.setViewportSize({ width: 390, height: 844 });",
-    "await page.goto(BASE + \"/\");",
-    "expect(overflow).toBeLessThanOrEqual(1);"
+    "// A11Y-01: Images on newyorkgeneraldentistry.com…",
+    "await page.goto(BASE + \"/restorative-dentistry/dental-bridges/\");",
+    "expect(found).toBe(0);"
    ],
-   "caseId": "MB-01",
+   "caseId": "A11Y-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-nextdirect-com",
+   "host": "nextdirect.com",
+   "title": [
+    "nextdirect.com: {overall}.",
+    "*The gap: the page language.*"
+   ],
+   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But the start page does not declare its language.",
+   "action": "Set lang on the html element, so screen readers pronounce the page in the right language.",
+   "tags": [
+    "Accessibility",
+    "Lang",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-17T00:35:15.634Z",
+   "pages": 20,
+   "overall": 53,
+   "areas": {
+    "SEO": 57,
+    "GEO": 77,
+    "Analytics": 74,
+    "Security": 0,
+    "Accessibility": 71,
+    "Performance": 55
+   },
+   "fixLines": [
+    "// FN-04: The html element on…",
+    "await page.goto(BASE + \"/CountrySelect\");",
+    "await expect(page.locator(\"html\")).toHaveAttribute(\"lang\", /\\S/);"
+   ],
+   "caseId": "FN-04",
+   "status": "pending"
+  },
+  {
+   "id": "u-ng-berlin-com",
+   "host": "ng-berlin.com",
+   "title": [
+    "ng-berlin.com: {overall}.",
+    "*The gap: consent.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking tags load with no consent tool in the page.",
+   "action": "Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.",
+   "tags": [
+    "Analytics",
+    "Privacy",
+    "GA4"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-17T00:36:24.660Z",
+   "pages": 20,
+   "overall": 48,
+   "areas": {
+    "SEO": 45,
+    "GEO": 85,
+    "Analytics": 85,
+    "Security": 7,
+    "Accessibility": 19,
+    "Performance": 65
+   },
+   "fixLines": [
+    "// PR-03: A consent notice on www.ng-berlin.com…",
+    "await page.goto(BASE + \"/\");",
+    "expect(await page.evaluate((wait) => new Promise((resolve) => setTimeout(resolve, wait))"
+   ],
+   "caseId": "PR-03",
+   "status": "pending"
+  },
+  {
+   "id": "u-nibo-com-br",
+   "host": "nibo.com.br",
+   "title": [
+    "nibo.com.br: {overall}.",
+    "*The gap: consent.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking tags load with no consent tool in the page.",
+   "action": "Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.",
+   "tags": [
+    "Analytics",
+    "Privacy",
+    "GA4"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-17T00:37:46.548Z",
+   "pages": 20,
+   "overall": 61,
+   "areas": {
+    "SEO": 85,
+    "GEO": 77,
+    "Analytics": 47,
+    "Security": 61,
+    "Accessibility": 10,
+    "Performance": 85
+   },
+   "fixLines": [
+    "// PR-03: A consent notice on www.nibo.com.br…",
+    "await page.goto(BASE + \"/\");",
+    "expect(await page.evaluate((wait) => new Promise((resolve) => setTimeout(resolve, wait))"
+   ],
+   "caseId": "PR-03",
+   "status": "pending"
+  },
+  {
+   "id": "u-ninewest-rs",
+   "host": "ninewest.rs",
+   "title": [
+    "ninewest.rs: {overall}.",
+    "*The gap: AI crawler access.*"
+   ],
+   "body": "Every external link that was checked answered, and model-training crawlers are blocked by choice. But 1 AI answer or search crawler is blocked.",
+   "action": "Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training crawlers.",
+   "tags": [
+    "GEO",
+    "AISearch",
+    "RobotsTxt"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-17T00:38:33.714Z",
+   "pages": 20,
+   "overall": 35,
+   "areas": {
+    "SEO": 56,
+    "GEO": 55,
+    "Analytics": 32,
+    "Security": 0,
+    "Accessibility": 26,
+    "Performance": 47
+   },
+   "fixLines": [
+    "// GEO-01: AI answer and search crawlers may read…",
+    "expect(await res.text()).not.toMatch(new RegExp(\"^user-agent:\\\\s*(?:OAI-SearchBot|ChatGP"
+   ],
+   "caseId": "GEO-01",
    "status": "pending"
   }
  ]

@@ -450,6 +450,36 @@
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/blow-push-free-first-2026-12/feed/09-free-09-student.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://carlosandmunoz.com/social/pick/agentrail-co-agentrail-open-core-agent-experience-platform-1.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://opengraph.githubassets.com/1/agentrail-co/agentrail</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/building-for-the-next-era-updates-to-cloudflare-s-privacy-po.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://blog.cloudflare.com/_emdash/api/media/file/01M9KZBZND6Z7KGMQ6ZZ4FAYXF.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/css-wrapped-2026-anchor-positioning-baseline.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://habrastorage.org/extt/ae/b1/46/aeb1465c4c035bff6b2d6d3119a949f3.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/google-search-profiles-go-worldwide-how-to-claim-yours-track.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://cdn.searchenginejournal.com/wp-content/uploads/2026/11/content-creators-742.jpeg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/happy-holidays-from-the-world-wide-web-consortium.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://www.w3.org/cms-uploads/_580xAUTO_crop_center-center_none/2026-w3c-holiday-card.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/new-to-the-web-platform-in-november.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://web.dev/static/blog/web-platform-11-2026/image/cover.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://carlosandmunoz.com/social/problem-seeds-2026-12b/07-seed-19-third-party.html</loc>
     <lastmod>2026-12-17</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12b/feed/07-seed-19-third-party.jpg</image:loc></image:image>
@@ -920,9 +950,34 @@
     <image:image><image:loc>https://carlosandmunoz.com/assets/share/qa-review-social.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-140097-vite-network-exposed-development-server-perm.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://carlosandmunoz.com/social/pick/cve-2026-142383-fortiweb-fortinet-fortiweb-path-traversal-vu.html</loc>
     <lastmod>2026-12-16</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/assets/share/qa-review-social.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-59718-vllm-explicit-truncation-side-handling-can-ca.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-59719-vllm-oversized-images-can-exhaust-server-memo.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-69209-http4s-unbounded-websocket-message-buffering-.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/google-s-december-core-update-rolling-out-it-started-on-dec-.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image><image:loc>https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/google-december-2026-core-update.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/pick/huong-dan-tich-hop-luong-nhan-ma-sms-otp-tu-ong-trong-playwr.html</loc>
@@ -933,6 +988,26 @@
     <loc>https://carlosandmunoz.com/social/pick/python-gbizinfo-api-47-10-010-json-ld-llms-txt.html</loc>
     <lastmod>2026-12-16</lastmod>
     <image:image><image:loc>https://res.cloudinary.com/zenn/image/upload/s--ZmmM2ewR--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Python%25C3%2597%25E7%25B5%258C%25E6%25B8%2588%25E7%2594%25A3%25E6%25A5%25AD%25E7%259C%2581gBizINFO%2520API%25E3%2581%25A7%25E5%2585%25A8%25E5%259B%25BD47%25E9%2583%25BD%25E9%2581%2593%25E5%25BA%259C%25E7%259C%258C%25E3%2583%25BB%25E6%25B3%2595%25E4%25BA%25BA10%252C010%25E7%25A4%25BE%25E3%2581%25AEJSON-LD%25E3%2581%25A8llms....%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:%25E5%25B6%258B%25E7%2594%25B0%2520%25E5%258D%259A%25E5%25B8%258C%25EF%25BD%259C%25E6%25A0%25AA%25E5%25BC%258F%25E4%25BC%259A%25E7%25A4%25BEAlpha%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jTFNEZGdxbzBnWWRWVGp3Q2Mxc2txV3pWMHhHS1B1TnZyODRyTlpnUmxhaDJ3eGczclo9czI1MC1j%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/recording-human-like-demo-videos-with-playwright.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image><image:loc>https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fyon0mg7dwm3ylr6qup1y.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/sparktoro-test-finds-ga4-missed-claude-and-other-referral-so.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image><image:loc>https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto/https%3A%2F%2Fblog.geosearchleads.com%2Fcontent%2Fimages%2F2026%2F12%2Fsparktoro-ga4-dark-traffic-claude-referrals.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/web-performance-on-trial.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image><image:loc>https://calendar.perfplanet.com/wp-content/uploads/2026/12/morgan.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/what-can-ai-link-fetchers-learn-from-web-performance.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image><image:loc>https://calendar.perfplanet.com/images/2026/paul/ai-link-fetcher-robot-illustration.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/problem-seeds-2026-12b/06-seed-18-txn-mail.html</loc>
