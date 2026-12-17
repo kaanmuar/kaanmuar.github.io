@@ -32,8 +32,12 @@
  *   node scripts/engagement-browser/agent.js harvest --cdp <port|url> [network]  pull decrypted cookies from a live Chrome
  *   node scripts/engagement-browser/agent.js pair               a new token for Jarvis (with this Mac's gcloud sign-in)
  *   node scripts/engagement-browser/agent.js install|uninstall|status
- *   node scripts/engagement-browser/agent.js stories [jpg…]   post Stories to @qalab_live and its discussion chat (#4667, #4676)
+ *   node scripts/engagement-browser/agent.js stories [jpg…]   post Stories to @qalab_live and its discussion chat (#4667, #4676, #5355)
  *   any of them: --parallel N   how many Chromes at once (install keeps it for the launchd job)
+ *
+ * Each successful `run` also posts Telegram Stories when slots remain (#5355): JPGs from media/social-posts,
+ * the Mac story-cache, or recent auto-* GitHub release assets. install() also loads a twice-daily launchd job
+ * (10:15 and 19:15 local) for `stories` so idle-gate misses on `run` do not skip estados.
  *
  * State, the Chrome profiles (chrome, profiles/<network>), kept sessions (sessions/<profile>), the storageState vault
  * (vault/<network>.json, #4523), locks and logs live in ~/Library/Application Support/QALab/engagement-browser.
@@ -56,11 +60,12 @@ const path = require('path');
 const crypto = require('crypto');
 const { execFileSync } = require('child_process');
 
-const VERSION = '1.12.0';
+const VERSION = '1.13.0';
 const STUCK = ' The last kept session did not sign it back in.';
 const PROJECT = 'carlosm-interactive-cv';
 const ENDPOINT = 'https://us-central1-' + PROJECT + '.cloudfunctions.net/jarvis';
 const LABEL = 'com.kaanmuar.engagementbrowser';
+const STORIES_LABEL = 'com.kaanmuar.engagementbrowser.stories';
 const STATE = path.join(os.homedir(), 'Library/Application Support/QALab/engagement-browser');
 const APP = path.join(STATE, 'app');
 const PROFILE = path.join(STATE, 'chrome');
@@ -72,7 +77,13 @@ const NOTE = 'DO-NOT-OPEN-IN-CHROME.txt';
 const SHOTS = path.join(STATE, 'shots');
 const LOGS = path.join(STATE, 'logs');
 const PLIST = path.join(os.homedir(), 'Library/LaunchAgents', LABEL + '.plist');
+const STORIES_PLIST = path.join(os.homedir(), 'Library/LaunchAgents', STORIES_LABEL + '.plist');
 const HOURS = [7, 22];
+/** Local-clock hours for the dedicated Stories launchd (#5355); Mac timezone is America/Bogota. */
+const STORIES_HOURS = [
+	{ Hour: 10, Minute: 15 },
+	{ Hour: 19, Minute: 15 },
+];
 const MAX_ACTIONS = 10;
 const CONNECT_PER_RUN = 3;
 const RUN_MS = 25 * 60 * 1000;
@@ -1144,6 +1155,12 @@ async function run(opts) {
 		clearTimeout(timer);
 		release(owned);
 	}
+	// After profile locks are free: fill Telegram Story slots when any remain (#5355).
+	try {
+		await stories();
+	} catch (error) {
+		log('Telegram Stories: ' + String((error && error.message) || error).slice(0, 200));
+	}
 }
 
 // --- LinkedIn connects (#3576) ---------------------------------------------------------------------------------------
@@ -1228,6 +1245,18 @@ async function connectLinkedin(opts) {
 
 // --- install -----------------------------------------------------------------------------------------------------------
 
+function bootPlist(label, plistPath, body) {
+	fs.mkdirSync(path.dirname(plistPath), { recursive: true });
+	fs.writeFileSync(plistPath, body);
+	const uid = process.getuid();
+	try {
+		execFileSync('launchctl', ['bootout', 'gui/' + uid + '/' + label], { stdio: 'ignore' });
+	} catch (error) {
+		/* not loaded */
+	}
+	execFileSync('launchctl', ['bootstrap', 'gui/' + uid, plistPath]);
+}
+
 function install(parallel) {
 	fs.mkdirSync(APP, { recursive: true });
 	fs.readdirSync(__dirname)
@@ -1245,30 +1274,45 @@ function install(parallel) {
 		JSON.stringify({ name: 'engagement-browser', private: true, dependencies: { 'playwright-core': pw } }, null, 2)
 	);
 	execFileSync('npm', ['install', '--omit=dev', '--no-audit', '--no-fund', '--silent'], { cwd: APP, stdio: 'inherit' });
-	fs.mkdirSync(path.dirname(PLIST), { recursive: true });
-	fs.writeFileSync(
+	const node = process.execPath;
+	const agent = path.join(APP, 'agent.js');
+	const env = `<key>EnvironmentVariables</key><dict><key>PATH</key><string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string><key>ENGAGEMENT_PARALLEL</key><string>${parallel}</string><key>QA_LAB_REPO</key><string>${path.join(os.homedir(), 'Documents/GitHub/kaanmuar.github.io')}</string></dict>`;
+	const logPaths = `<key>StandardOutPath</key><string>${path.join(LOGS, 'agent.log')}</string>\n  <key>StandardErrorPath</key><string>${path.join(LOGS, 'agent.log')}</string>`;
+	bootPlist(
+		LABEL,
 		PLIST,
 		`<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
   <key>Label</key><string>${LABEL}</string>
-  <key>ProgramArguments</key><array><string>${process.execPath}</string><string>${path.join(APP, 'agent.js')}</string><string>run</string></array>
+  <key>ProgramArguments</key><array><string>${node}</string><string>${agent}</string><string>run</string></array>
   <key>StartInterval</key><integer>1800</integer>
-  <key>EnvironmentVariables</key><dict><key>PATH</key><string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string><key>ENGAGEMENT_PARALLEL</key><string>${parallel}</string></dict>
-  <key>StandardOutPath</key><string>${path.join(LOGS, 'agent.log')}</string>
-  <key>StandardErrorPath</key><string>${path.join(LOGS, 'agent.log')}</string>
+  ${env}
+  ${logPaths}
 </dict>
 </plist>
 `
 	);
-	const uid = process.getuid();
-	try {
-		execFileSync('launchctl', ['bootout', 'gui/' + uid + '/' + LABEL], { stdio: 'ignore' });
-	} catch (error) {
-		/* not loaded */
-	}
-	execFileSync('launchctl', ['bootstrap', 'gui/' + uid, PLIST]);
+	const calendar = STORIES_HOURS.map(
+		(t) => `<dict><key>Hour</key><integer>${t.Hour}</integer><key>Minute</key><integer>${t.Minute}</integer></dict>`
+	).join('');
+	bootPlist(
+		STORIES_LABEL,
+		STORIES_PLIST,
+		`<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>${STORIES_LABEL}</string>
+  <key>ProgramArguments</key><array><string>${node}</string><string>${agent}</string><string>stories</string></array>
+  <key>StartCalendarInterval</key><array>${calendar}</array>
+  ${env}
+  ${logPaths}
+</dict>
+</plist>
+`
+	);
 	log(
 		'Installed ' +
 			LABEL +
@@ -1276,19 +1320,31 @@ function install(parallel) {
 			HOURS.join(':00 to ') +
 			':00 Bogotá, up to ' +
 			parallel +
-			' Chromes at once; logs in ' +
+			' Chromes at once; ' +
+			STORIES_LABEL +
+			' at ' +
+			STORIES_HOURS.map((t) => String(t.Hour).padStart(2, '0') + ':' + String(t.Minute).padStart(2, '0')).join(
+				' and '
+			) +
+			' local; logs in ' +
 			path.join(LOGS, 'agent.log')
 	);
 }
 
 function uninstall() {
-	try {
-		execFileSync('launchctl', ['bootout', 'gui/' + process.getuid() + '/' + LABEL], { stdio: 'ignore' });
-	} catch (error) {
-		/* not loaded */
+	const uid = process.getuid();
+	for (const [label, plist] of [
+		[LABEL, PLIST],
+		[STORIES_LABEL, STORIES_PLIST],
+	]) {
+		try {
+			execFileSync('launchctl', ['bootout', 'gui/' + uid + '/' + label], { stdio: 'ignore' });
+		} catch (error) {
+			/* not loaded */
+		}
+		fs.rmSync(plist, { force: true });
 	}
-	fs.rmSync(PLIST, { force: true });
-	log('Uninstalled ' + LABEL + '; the Chrome profile stays in ' + PROFILE);
+	log('Uninstalled ' + LABEL + ' and ' + STORIES_LABEL + '; the Chrome profile stays in ' + PROFILE);
 }
 
 function status() {
@@ -1300,9 +1356,27 @@ function status() {
 	} catch (error) {
 		loaded = false;
 	}
+	let storiesLoaded = false;
+	try {
+		execFileSync('launchctl', ['print', 'gui/' + process.getuid() + '/' + STORIES_LABEL], { stdio: 'ignore' });
+		storiesLoaded = true;
+	} catch (error) {
+		storiesLoaded = false;
+	}
 	console.log('paired:    ' + (c.token ? 'yes, ' + c.pairedAt : 'no'));
 	console.log('launchd:   ' + (loaded ? 'loaded (every 30 minutes)' : 'not installed'));
+	console.log(
+		'stories:   ' +
+			(storiesLoaded
+				? 'loaded (' +
+					STORIES_HOURS.map((t) => String(t.Hour).padStart(2, '0') + ':' + String(t.Minute).padStart(2, '0')).join(
+						', '
+					) +
+					' local)'
+				: 'not installed')
+	);
 	console.log('last run:  ' + (c.lastRun || 'never'));
+	console.log('last stories: ' + (c.storiesAt || 'never'));
 	const idleNeed = idleSecondsWanted();
 	console.log(
 		'quiet:     ' +
@@ -1331,8 +1405,8 @@ function status() {
 	console.log('log:       ' + path.join(LOGS, 'agent.log') + ' (and <network>.log)');
 }
 
-/** Post Stories to @qalab_live and its linked discussion chat with Carlos's admin WebK session (#4667, #4676).
- *  Files are optional; without them, uses local media/social-posts/<batch>/story JPGs, newest first. */
+/** Post Stories to @qalab_live and its linked discussion chat with Carlos's admin WebK session (#4667, #4676, #5355).
+ *  Files are optional; without them, resolveStoryJpgs() uses local media, the Mac story-cache, then GitHub releases. */
 async function stories(files) {
 	const tgStories = require('./telegram-stories');
 	const statuses = await tgStories.remainsAll();
@@ -1352,39 +1426,37 @@ async function stories(files) {
 	}
 	const need = Math.max(0, ...statuses.map((s) => s.remains || 0));
 	if (!need) return;
-	let list = (files || []).filter((f) => f && fs.existsSync(f));
+	let list = (files || []).filter((f) => f && fs.existsSync(f)).slice(0, need);
 	if (!list.length) {
-		const root = path.resolve(__dirname, '../..');
-		const media = path.join(root, 'media/social-posts');
-		const found = [];
-		for (const batch of fs.readdirSync(media).sort().reverse()) {
-			const dir = path.join(media, batch, 'story');
-			if (!fs.existsSync(dir)) continue;
-			for (const name of fs.readdirSync(dir).filter((n) => /\.jpe?g$/i.test(n))) {
-				found.push(path.join(dir, name));
-			}
-			if (found.length >= need) break;
-		}
-		list = found.slice(0, need);
-	} else {
-		list = list.slice(0, need);
+		list = tgStories.resolveStoryJpgs(need, {
+			roots: [
+				path.resolve(__dirname, '../..'),
+				process.env.QA_LAB_REPO || '',
+				path.join(os.homedir(), 'Documents/GitHub/kaanmuar.github.io'),
+			].filter(Boolean),
+		});
 	}
 	if (!list.length) {
-		log('Telegram Stories: no local story JPGs to post.');
+		log('Telegram Stories: no story JPGs locally or on recent releases.');
 		return;
 	}
 	for (const file of list) {
-		const caption = 'QA-lab Live Reports · ' + path.basename(file, path.extname(file));
-		log('Telegram Stories: posting ' + path.relative(path.resolve(__dirname, '../..'), file) + ' …');
+		const base = path.basename(file);
+		const caption = 'QA-lab Live Reports · ' + base.replace(/^story-/i, '').replace(/\.jpe?g$/i, '');
+		log('Telegram Stories: posting ' + file + ' …');
 		const outs = await tgStories.postStoryAll({ file, caption });
+		const posted = [];
 		for (const out of outs) {
 			if (out.skipped) {
 				log('Telegram Stories: skipped ' + out.title + ' — ' + out.reason);
 				continue;
 			}
+			posted.push({ key: out.key, title: out.title, storyId: out.storyId });
 			log('Telegram Stories: story #' + out.storyId + ' on ' + out.title + '.');
 		}
+		if (posted.length) tgStories.markPosted(base, { targets: posted, file });
 	}
+	writeConfig(Object.assign(readConfig(), { storiesAt: new Date().toISOString() }));
 }
 
 async function main() {
