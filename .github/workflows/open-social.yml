@@ -137,6 +137,27 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22'
+      - name: Restore prior Destacadas queue (unique assets)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Keep used story-*.jpg names so the next publish never reuses them (#5381).
+          mkdir -p .destacadas-q
+          ART=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=destacadas-fill-queue&per_page=5" \
+            --jq '[.artifacts[] | select(.expired==false)][0].id' || true)
+          if [ -n "$ART" ] && [ "$ART" != "null" ]; then
+            gh api "repos/${{ github.repository }}/actions/artifacts/$ART/zip" > .destacadas-q/q.zip
+            unzip -o .destacadas-q/q.zip -d .destacadas-q
+            if [ -f .destacadas-q/destacadas-fill-queue.json ]; then
+              cp .destacadas-q/destacadas-fill-queue.json destacadas-fill-queue.json
+              echo "Restored prior queue ($(node -e "const q=require('./destacadas-fill-queue.json'); console.log((q.posts||[]).length)")) posts)"
+            else
+              echo '{"posts":[]}' > destacadas-fill-queue.json
+            fi
+          else
+            echo "No prior destacadas-fill-queue artifact"
+            echo '{"posts":[]}' > destacadas-fill-queue.json
+          fi
       - name: Destacadas Story publish (#5381)
         env:
           GH_TOKEN: ${{ github.token }}
