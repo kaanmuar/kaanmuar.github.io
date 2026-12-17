@@ -4,7 +4,6 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
-import android.view.WindowManager
 import androidx.activity.compose.setContent
 import androidx.biometric.BiometricManager
 import androidx.biometric.BiometricManager.Authenticators.BIOMETRIC_WEAK
@@ -61,8 +60,8 @@ class ConfirmActivity : FragmentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // #4528: confirm sheet shows owner/social text — blank Recents while open.
-        window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        // #4528/#5377: blank Recents while open; never FLAG_SECURE (blocks screenshots).
+        ScreenPrivacy.apply(this, sensitive = true)
         val app = application as JarvisApp
         val fixture = BuildConfig.DEBUG && java.io.File(filesDir, "jarvis/fixture.json").exists()
         val kind = intent.getStringExtra(EXTRA_KIND) ?: return finish()
