@@ -64,7 +64,7 @@ const path = require('path');
 const crypto = require('crypto');
 const { execFileSync } = require('child_process');
 
-const VERSION = '1.14.0';
+const VERSION = '1.14.1';
 const STUCK = ' The last kept session did not sign it back in.';
 const PROJECT = 'carlosm-interactive-cv';
 const ENDPOINT = 'https://us-central1-' + PROJECT + '.cloudfunctions.net/jarvis';
@@ -1510,17 +1510,18 @@ async function highlights(argv) {
 			.split(',')
 			.map((s) => s.trim())
 			.filter(Boolean);
-		if (!lang || !media.length) {
-			throw new Error('Usage: agent.js highlights sync --lang <code> --media <id>[,id…]');
+		const live = flag('--live');
+		if (!lang || (!media.length && !live)) {
+			throw new Error('Usage: agent.js highlights sync --lang <code> (--media <id>[,id…] | --live)');
 		}
-		log('Instagram Destacadas: sync ' + ig.titleFor(lang) + ' ← ' + media.join(', '));
-		const out = await ig.syncCompare({ lang, mediaIds: media, dryRun: flag('--dry-run') });
+		log('Instagram Destacadas: sync ' + ig.titleFor(lang) + ' ← ' + (live ? '(live Stories)' : media.join(', ')));
+		const out = await ig.syncCompare({ lang, mediaIds: media, dryRun: flag('--dry-run'), live });
 		if (out.dryRun) log('Instagram Destacadas: dry-run would add ' + (out.wouldAdd || []).join(', '));
 		else if (out.skipped) log('Instagram Destacadas: already synced (' + out.skipped + ').');
 		else log('Instagram Destacadas: added ' + out.added + ' to "' + out.title + '" (#' + out.highlightId + ').');
 		return out;
 	}
-	throw new Error('Usage: agent.js highlights list | sync --lang <code> --media <id>[,id…] | sync-ledger');
+	throw new Error('Usage: agent.js highlights list | sync --lang <code> (--media <id>[,id…] | --live) | sync-ledger');
 }
 
 async function main() {

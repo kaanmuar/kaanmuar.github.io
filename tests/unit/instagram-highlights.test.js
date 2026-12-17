@@ -41,6 +41,12 @@ test('mediaKeys appends userPk for create/edit_reel', () => {
 	assert.deepEqual(ig.mediaKeys(['111', '222_9'], '9'), ['111_9', '222_9']);
 });
 
+test('isHtmlPayload detects Instagram HTML shells', () => {
+	assert.equal(ig.isHtmlPayload('<!DOCTYPE html>'), true);
+	assert.equal(ig.isHtmlPayload({ 0: '<', 1: '!', 2: 'D' }), true);
+	assert.equal(ig.isHtmlPayload({ reel: { id: '1' } }), false);
+});
+
 test('markSynced and readSynced round-trip', () => {
 	const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'ig-hl-')), 'synced.json');
 	ig.markSynced('es:123', { title: 'Comparar ES' }, file);

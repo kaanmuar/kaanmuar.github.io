@@ -207,9 +207,72 @@ function mediaKeys(mediaIds, userPk) {
 		.map((id) => (id.includes('_') ? id : id + '_' + userPk));
 }
 
+/** True when PolarisInstapi returned the Instagram HTML shell instead of JSON. */
+function isHtmlPayload(data) {
+	if (typeof data === 'string') return /^\s*</.test(data);
+	if (data && typeof data === 'object' && data[0] === '<' && data[1] === '!') return true;
+	return false;
+}
+
+function reelFromCreate(data) {
+	const reel = (data && (data.reel || data)) || {};
+	const id = String(reel.id || reel.pk || '').replace(/^highlight:/, '');
+	return { id, title: String(reel.title || ''), reel };
+}
+
+/** Live Story items on the signed-in face (web media pk + Graph fbid). */
+async function liveStoryItems(page, userPk) {
+	const out = await page.evaluate(async (pk) => {
+		const api = require('PolarisInstapi');
+		try {
+			const res = await api.apiPost('/api/v1/feed/reels_media/', {
+				body: { user_ids: JSON.stringify([pk]) },
+			});
+			const data = res && res.data;
+			if (!data || data[0] === '<') return { ok: false, error: 'reels_media returned HTML' };
+			const items = ((data.reels || {})[pk] || {}).items || [];
+			return {
+				ok: true,
+				items: items.map((i) => ({
+					id: String(i.id || '').split('_')[0],
+					fullId: String(i.id || i.strong_id__ || ''),
+					fbid: String(i.fbid || ''),
+					pk: String(i.pk || ''),
+				})),
+			};
+		} catch (error) {
+			return { ok: false, error: String((error && error.message) || error) };
+		}
+	}, String(userPk));
+	if (!out.ok) throw new Error('liveStoryItems: ' + out.error);
+	return out.items;
+}
+
+/**
+ * Map Graph story ids (fbid) or raw web pks to web media pks create_reel accepts.
+ * Falls back to currently live Stories when the ledger id matches an fbid.
+ */
+async function resolveWebMediaIds(page, userPk, mediaIds) {
+	const wanted = [...new Set((mediaIds || []).map(String).filter(Boolean))];
+	const live = await liveStoryItems(page, userPk);
+	const byFbid = new Map(live.filter((i) => i.fbid).map((i) => [i.fbid, i.id]));
+	const byId = new Map(live.filter((i) => i.id).map((i) => [i.id, i.id]));
+	const resolved = [];
+	const missing = [];
+	for (const id of wanted) {
+		const bare = id.includes('_') ? id.split('_')[0] : id;
+		if (byId.has(bare)) resolved.push(byId.get(bare));
+		else if (byFbid.has(bare)) resolved.push(byFbid.get(bare));
+		else if (/^4\d{17,}$/.test(bare))
+			resolved.push(bare); // already a web media pk
+		else missing.push(id);
+	}
+	return { resolved: [...new Set(resolved)], missing, live };
+}
+
 /**
  * Create a highlight reel through Instagram's own PolarisInstapi (same path the web UI uses).
- * media_ids must be Story ids that still exist (fresh publish or archive).
+ * media_ids must be live (or archive) Story web pks — Graph fbids alone return an HTML shell.
  */
 async function createTray(page, { title, mediaIds, userPk }) {
 	const raw = (mediaIds || []).map(String).filter(Boolean);
@@ -228,7 +291,7 @@ async function createTray(page, { title, mediaIds, userPk }) {
 						title: t,
 					},
 				});
-				return { ok: true, data: res && res.data ? res.data : res };
+				return { ok: true, status: res && res.status, statusCode: res && res.statusCode, data: res && res.data };
 			} catch (error) {
 				return { ok: false, error: String((error && error.message) || error) };
 			}
@@ -236,11 +299,14 @@ async function createTray(page, { title, mediaIds, userPk }) {
 		{ title: String(title).slice(0, TITLE_MAX), ids, coverId: raw[0] }
 	);
 	if (!out.ok) throw new Error('create_reel failed: ' + out.error);
-	const reel = (out.data && (out.data.reel || out.data)) || {};
-	return {
-		id: String(reel.id || reel.pk || '').replace(/^highlight:/, ''),
-		title: String(reel.title || title),
-	};
+	if (isHtmlPayload(out.data)) {
+		throw new Error(
+			'create_reel returned HTML (media id likely expired or not a web Story pk). Use a live Story media id.'
+		);
+	}
+	const parsed = reelFromCreate(out.data);
+	if (!parsed.id) throw new Error('create_reel ok but no reel id: ' + JSON.stringify(out.data).slice(0, 200));
+	return { id: parsed.id, title: parsed.title || title };
 }
 
 /** Add media ids to an existing highlight reel via PolarisInstapi. */
@@ -261,7 +327,7 @@ async function addToTray(page, highlightId, mediaIds, userPk) {
 					},
 					path: { highlight_reel_id_str },
 				});
-				return { ok: true, data: res && res.data ? res.data : res };
+				return { ok: true, data: res && res.data };
 			} catch (error) {
 				return { ok: false, error: String((error && error.message) || error) };
 			}
@@ -269,22 +335,26 @@ async function addToTray(page, highlightId, mediaIds, userPk) {
 		{ hid, ids }
 	);
 	if (!out.ok) throw new Error('edit_reel failed: ' + out.error);
+	if (isHtmlPayload(out.data)) {
+		throw new Error('edit_reel returned HTML (media id likely expired or not a web Story pk).');
+	}
 	return { added: raw.length, id: hid };
 }
 
 /**
  * Ensure the language Destacada exists and contains mediaIds (skip ones already recorded locally).
+ * Pass live: true to use currently live Stories on the face (needed when ledger only has Graph fbids).
  */
-async function syncCompare({ lang, mediaIds, dryRun } = {}) {
+async function syncCompare({ lang, mediaIds, dryRun, live } = {}) {
 	const title = titleFor(lang);
 	const ids = [...new Set((mediaIds || []).map(String).filter(Boolean))];
-	if (!ids.length) throw new Error('syncCompare needs mediaIds');
+	if (!ids.length && !live) throw new Error('syncCompare needs mediaIds (or --live)');
 	const synced = readSynced();
 	const pending = ids.filter((id) => !synced[lang + ':' + id]);
-	if (!pending.length) {
+	if (!pending.length && !live) {
 		return { title, skipped: ids.length, added: 0, reason: 'already synced locally' };
 	}
-	if (dryRun) return { title, wouldAdd: pending, dryRun: true };
+	if (dryRun) return { title, wouldAdd: pending.length ? pending : ['(live stories)'], dryRun: true };
 
 	return withInstagram(async (page, me) => {
 		const allowed = FACE_LANGS[me.user];
@@ -296,23 +366,51 @@ async function syncCompare({ lang, mediaIds, dryRun } = {}) {
 				reason: '@' + me.user + ' does not own compare lang ' + lang,
 			};
 		}
+		let webIds = [];
+		let missing = pending.slice();
+		if (live || !pending.length) {
+			const items = await liveStoryItems(page, me.pk);
+			webIds = items.map((i) => i.id).filter(Boolean);
+			missing = [];
+		} else {
+			const resolved = await resolveWebMediaIds(page, me.pk, pending);
+			webIds = resolved.resolved;
+			missing = resolved.missing;
+		}
+		if (!webIds.length) {
+			throw new Error(
+				'No usable web Story media for ' +
+					title +
+					(missing.length ? ' (unresolved: ' + missing.join(', ') + ')' : '') +
+					'. Publish a fresh Instagram Story, then sync --live.'
+			);
+		}
 		const trays = await listTrays(page, me);
 		let tray = trays.find((t) => t.title.toLowerCase() === title.toLowerCase());
 		if (!tray) {
-			tray = await createTray(page, { title, mediaIds: pending, userPk: me.pk });
+			tray = await createTray(page, { title, mediaIds: webIds, userPk: me.pk });
 		} else {
-			await addToTray(page, tray.id, pending, me.pk);
+			await addToTray(page, tray.id, webIds, me.pk);
 		}
-		for (const id of pending) {
-			markSynced(lang + ':' + id, { title, highlightId: tray.id, user: me.user, mediaId: id });
+		if (!tray.id) throw new Error('Destacada "' + title + '" has no highlight id after sync');
+		const recordIds = pending.length ? pending : webIds;
+		for (const id of recordIds) {
+			markSynced(lang + ':' + id, {
+				title,
+				highlightId: tray.id,
+				user: me.user,
+				mediaId: id,
+				webMediaIds: webIds,
+			});
 		}
 		return {
 			ok: true,
 			user: me.user,
 			title,
 			highlightId: tray.id,
-			added: pending.length,
-			mediaIds: pending,
+			added: webIds.length,
+			mediaIds: webIds,
+			unresolved: missing,
 		};
 	});
 }
@@ -372,7 +470,7 @@ async function syncFromLedger(opts = {}) {
 }
 
 function parseArgs(argv) {
-	const out = { cmd: argv[0] || 'list', lang: '', media: [], dryRun: false };
+	const out = { cmd: argv[0] || 'list', lang: '', media: [], dryRun: false, live: false };
 	for (let i = 1; i < argv.length; i += 1) {
 		const a = argv[i];
 		if (a === '--lang') out.lang = argv[++i] || '';
@@ -382,6 +480,7 @@ function parseArgs(argv) {
 				.map((s) => s.trim())
 				.filter(Boolean);
 		else if (a === '--dry-run') out.dryRun = true;
+		else if (a === '--live') out.live = true;
 	}
 	return out;
 }
@@ -397,15 +496,24 @@ async function main() {
 		return;
 	}
 	if (args.cmd === 'ensure' || args.cmd === 'add' || args.cmd === 'sync') {
-		if (!args.lang) throw new Error('Usage: ' + args.cmd + ' --lang <code> --media <id>[,id…]');
-		if (!args.media.length) throw new Error(args.cmd + ' needs --media <id>[,id…]');
+		if (!args.lang) throw new Error('Usage: ' + args.cmd + ' --lang <code> (--media <id>[,id…] | --live)');
+		if (!args.media.length && !args.live) throw new Error(args.cmd + ' needs --media <id>[,id…] or --live');
 		console.log(
-			JSON.stringify(await syncCompare({ lang: args.lang, mediaIds: args.media, dryRun: args.dryRun }), null, 2)
+			JSON.stringify(
+				await syncCompare({
+					lang: args.lang,
+					mediaIds: args.media,
+					dryRun: args.dryRun,
+					live: args.live,
+				}),
+				null,
+				2
+			)
 		);
 		return;
 	}
 	throw new Error(
-		'Usage: instagram-highlights.js list | sync --lang <code> --media <id>[,id…] | sync-ledger [--dry-run]'
+		'Usage: instagram-highlights.js list | sync --lang <code> (--media <id>[,id…] | --live) | sync-ledger [--dry-run]'
 	);
 }
 
@@ -429,6 +537,9 @@ module.exports = {
 	markSynced,
 	trayItems,
 	mediaKeys,
+	isHtmlPayload,
+	liveStoryItems,
+	resolveWebMediaIds,
 	LEDGER,
 	PROFILE,
 };
