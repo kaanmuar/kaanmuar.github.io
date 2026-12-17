@@ -1,5 +1,5 @@
 {
- "since": "2026-12-16T05:00:45.085Z",
+ "since": "2026-12-17T00:19:43.175Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
@@ -894,14 +894,30 @@
   "musicalvienna.at": "2026-12-16",
   "mvola.mg": "2026-12-16",
   "mvr.bg": "2026-12-16",
-  "my-elektrik.de": "2026-12-16"
+  "my-elektrik.de": "2026-12-16",
+  "nepalicongress.org": "2026-12-17",
+  "nau.edu.pt": "2026-12-17",
+  "navymwrdiegogarcia.com": "2026-12-17",
+  "ncad.ie": "2026-12-17",
+  "ncl-coll.ac.uk": "2026-12-17",
+  "ncl.com": "2026-12-17",
+  "nehxify.com": "2026-12-17",
+  "nelsonalexander.com.au": "2026-12-17",
+  "neodentis.com": "2026-12-17",
+  "newsnow.co.uk": "2026-12-17",
+  "netcare.co.za": "2026-12-17",
+  "netgogroup.com": "2026-12-17"
  },
  "recent": [
-  "geo-entity",
-  "ax-button-name--css-main-nav-item-nth-child-1-toggler-wrapper-ma",
-  "a11y-alt",
-  "a11y-alt",
-  "an-firing"
+  "seo-viewport",
+  "a11y-labels",
+  "ax-button-name--css-newsfeed-newsfeed-teaser-nth-child-4-newsfee",
+  "ax-aria-required-children",
+  "a11y-labels"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2026-12-17",
+  "count": 12,
+  "at": "2026-12-17T00:22:56.177Z"
+ }
 }

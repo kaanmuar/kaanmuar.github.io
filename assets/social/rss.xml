@@ -582,6 +582,96 @@ A baseline, not a ruling.
       <media:content url="https://carlosandmunoz.com/media/social-posts/blow-push-free-first-2026-12/feed/08-free-08-dev.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
+      <title>CVE-2022-0342: Multiple Firewalls — Zyxel Multiple Firewalls Improper Authentication Vulnerability</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2022-0342-multiple-firewalls-zyxel-multiple-firewalls-im.html</link>
+      <guid isPermaLink="false">pick/cve-2022-0342-multiple-firewalls-zyxel-multiple-firewalls-im</guid>
+      <pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>Zyxel USG/ZyWALL, USG FLEX, ATP, VPN, and NSG series firewalls contain an improper authentication vulnerability in the CGI program due to a lack of a proper access control mechanism. An unauthenticated remote attacker could exploit this vulnerability to bypass web authentication and obtain administrative access to an affected device.
+
+Via CISA KEV, by Zyxel, 2026-12-16.
+
+https://www.cve.org/CVERecord?id=CVE-2022-0342</description>
+      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>CVE-2022-26771: Multiple Products — Apple Multiple Products Out-of-Bounds Write Vulnerability</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2022-26771-multiple-products-apple-multiple-products-out.html</link>
+      <guid isPermaLink="false">pick/cve-2022-26771-multiple-products-apple-multiple-products-out</guid>
+      <pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>Apple iOS, iPadOS, watchOS, and tvOS contain a memory corruption vulnerability that could allow a malicious application to execute arbitrary code with kernel privileges. Apple identifies the affected component as IOSurfaceAccelerator.
+
+Via CISA KEV, by Apple, 2026-12-16.
+
+https://www.cve.org/CVERecord?id=CVE-2022-26771</description>
+      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>CVE-2022-32793: Multiple Products — Apple Multiple Products Out-of-Bounds Write Vulnerability</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2022-32793-multiple-products-apple-multiple-products-out.html</link>
+      <guid isPermaLink="false">pick/cve-2022-32793-multiple-products-apple-multiple-products-out</guid>
+      <pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>Apple iOS, iPadOS, macOS, tvOS, and watchOS contain an out-of-bounds write vulnerability in the GPU Drivers component that may allow an application to disclose kernel memory.
+
+Via CISA KEV, by Apple, 2026-12-16.
+
+https://www.cve.org/CVERecord?id=CVE-2022-32793</description>
+      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>CVE-2025-4123: Grafana — Grafana Cross-Site Scripting and Open Redirect Vulnerability</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2025-4123-grafana-grafana-cross-site-scripting-and-open-.html</link>
+      <guid isPermaLink="false">pick/cve-2025-4123-grafana-grafana-cross-site-scripting-and-open-</guid>
+      <pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>Grafana contains a cross-site scripting involving client-side path traversal and an open redirect vulnerability where an attacker could redirect a user to a site hosting a malicious frontend plugin, resulting in arbitrary JavaScript execution in the user’s browser. If the Grafana Image Renderer plugin is installed, the open redirect could also enable server-side request forgery and unauthorized…
+
+Via CISA KEV, by Grafana, 2026-12-16.
+
+https://www.cve.org/CVERecord?id=CVE-2025-4123</description>
+      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>CVE-2025-4576: Portal and DXP — Liferay Portal and DXP Cross-Site Scripting Vulnerability</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2025-4576-portal-and-dxp-liferay-portal-and-dxp-cross-si.html</link>
+      <guid isPermaLink="false">pick/cve-2025-4576-portal-and-dxp-liferay-portal-and-dxp-cross-si</guid>
+      <pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>Liferay Portal and Liferay DXP contain a reflected cross-site scripting vulnerability in the blogs component that could allow an unauthenticated remote attacker to inject JavaScript into a blog entry’s cover image caption. The script could execute in a user’s browser.
+
+Via CISA KEV, by Liferay, 2026-12-16.
+
+https://www.cve.org/CVERecord?id=CVE-2025-4576</description>
+      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>CVE-2026-142383: FortiWeb — Fortinet FortiWeb Path Traversal Vulnerability</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-142383-fortiweb-fortinet-fortiweb-path-traversal-vu.html</link>
+      <guid isPermaLink="false">pick/cve-2026-142383-fortiweb-fortinet-fortiweb-path-traversal-vu</guid>
+      <pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>Fortinet FortiWeb contains a path traversal vulnerability in the GUI that may allow an unauthenticated remote attacker to bypass authentication and execute requests as an administrator.
+
+Via CISA KEV, by Fortinet, 2026-12-16.
+
+https://www.cve.org/CVERecord?id=CVE-2026-142383</description>
+      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
       <title>Password resets land in Promotions or spam.</title>
       <link>https://carlosandmunoz.com/social/problem-seeds-2026-12b/06-seed-18-txn-mail.html</link>
       <guid isPermaLink="false">problem-seeds-2026-12b/06-seed-18-txn-mail</guid>
@@ -875,113 +965,6 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
 #SEO #SoftwareTesting #DevOps #QA #BrokenLinks #QAlab</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-12/feed/07-u-last-fm.jpg" length="222066" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-12/feed/07-u-last-fm.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>londonsmile.co.uk: 48. The gap: measurement.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-13/06-u-londonsmile-co-uk.html</link>
-      <guid isPermaLink="false">auto-2026-12-13/06-u-londonsmile-co-uk</guid>
-      <pubDate>Tue, 15 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking starts before the visitor chooses.
-
-Apply this: Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads. Block third-party embeds until the visitor agrees.
-
-One automated analysis of public pages on 13 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
-Report: https://carlosandmunoz.com/qa-review.html?live=u-londonsmile-co-uk
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Analytics #WebDev #DevOps #QA #SoftwareEngineering #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/06-u-londonsmile-co-uk.jpg" length="250810" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/06-u-londonsmile-co-uk.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>loom.com: 48. The gap: real-user speed.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-13/07-u-loom-com.html</link>
-      <guid isPermaLink="false">auto-2026-12-13/07-u-loom-com</guid>
-      <pubDate>Tue, 15 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every page has a title, and AI answer and search crawlers may read the start page. But core Web Vitals fail for real visitors.
-
-Carry this forward: Start with the largest image on the first screen: size it, compress it, and preload it.
-
-One automated analysis of public pages on 13 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
-Read the complete report: https://carlosandmunoz.com/qa-review.html?live=u-loom-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#WebPerformance #DevOps #QA #CoreWebVitals #LCP #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/07-u-loom-com.jpg" length="227455" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/07-u-loom-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>etherstep.com: 88. The gap: accessibility.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-14/01-u-etherstep-com.html</link>
-      <guid isPermaLink="false">auto-2026-12-14/01-u-etherstep-com</guid>
-      <pubDate>Tue, 15 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 3 embedded assets are wider than a phone screen in the HTML.
-
-Apply this: Use responsive CSS (max-width: 100%) or smaller intrinsic widths on images, video, and embeds.
-
-One automated analysis of public pages on 14 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
-Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-etherstep-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #OpenSource #WebDev #QA #TechCommunity #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/01-u-etherstep-com.jpg" length="245558" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-14/feed/01-u-etherstep-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Your site looks fine to you. Visitors disagree.</title>
-      <link>https://carlosandmunoz.com/social/blow-push-free-first-2026-12/07-free-07-local.html</link>
-      <guid isPermaLink="false">blow-push-free-first-2026-12/07-free-07-local</guid>
-      <pubDate>Tue, 15 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Best practice</category>
-      <category>Free</category>
-      <description>Local businesses and indie shops rarely see what a phone on slow 4G sees. One free full report: speed, forms, a11y and tracking on the public URL — print it for the team that never opens DevTools.
-
-Do this next:  For once: the full report opens free to view, download, export and share — take the chance. Try it out.
-
-https://carlosandmunoz.com/qa-review.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=blow-push-free-first-2026-12&amp;utm_content=free-07-local&amp;utm_term=full_report
-
-An opening read, not a final call.
-
-#Analytics #Accessibility #Cloudflare #QA #GA4 #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/blow-push-free-first-2026-12/feed/07-free-07-local.jpg" length="254633" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/blow-push-free-first-2026-12/feed/07-free-07-local.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>4 In 5 Sites On Vibe-Coding Platforms Miss Core Web Vitals via @sejournal, @MattGSouthern</title>
-      <link>https://carlosandmunoz.com/social/pick/4-in-5-sites-on-vibe-coding-platforms-miss-core-web-vitals-v.html</link>
-      <guid isPermaLink="false">pick/4-in-5-sites-on-vibe-coding-platforms-miss-core-web-vitals-v</guid>
-      <pubDate>Tue, 15 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Performance</category>
-      <description>Vibe-coding platform sites passed Core Web Vitals far less often than similarly popular sites in Android field data. The post 4 In 5 Sites On Vibe-Coding Platforms Miss Core Web Vitals appeared first on Search Engine Journal .
-
-Via Search Engine Journal, by Matt G. Southern, 2026-12-14.
-
-https://www.searchenginejournal.com/vibe-coding-platforms-core-web-vitals/601593/</description>
-      <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/vibe-coding-core-web-vitals.jpg" medium="image"/>
-    </item>
-    <item>
-      <title>Building a private AI accessibility checker for Chrome</title>
-      <link>https://carlosandmunoz.com/social/pick/building-a-private-ai-accessibility-checker-for-chrome.html</link>
-      <guid isPermaLink="false">pick/building-a-private-ai-accessibility-checker-for-chrome</guid>
-      <pubDate>Tue, 15 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Accessibility</category>
-      <description>How I built WCAG Lens, a free Chrome extension that finds accessibility issues and suggests fixes,...
-
-Via DEV, by Hemanth reddy, 2026-12-14.
-
-https://medium.com/@hemanthreddyb/building-a-private-ai-accessibility-checker-for-chrome-550513af8812</description>
-      <media:content url="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fxf97jdrsab7afsg56596.png" medium="image"/>
     </item>
   </channel>
 </rss>
