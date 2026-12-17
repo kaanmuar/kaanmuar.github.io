@@ -925,9 +925,5 @@
   "a11y-lang",
   "a11y-alt"
  ],
- "socialPending": {
-  "batch": "auto-2026-12-17",
-  "count": 12,
-  "at": "2026-12-17T11:04:22.117Z"
- }
+ "socialPending": null
 }

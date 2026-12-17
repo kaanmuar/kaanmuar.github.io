@@ -1286,6 +1286,10 @@
   "text": "Descreva o que cada imagem mostra em seu atributo alt e use ⟦1⟧ em…",
   "machine": true
  },
+ "Describe what each image shows in its alt attribute, and use ⟦1⟧…": {
+  "text": "Descreva o que cada imagem mostra em seu atributo alt e use ⟦1⟧…",
+  "machine": true
+ },
  "Descriptions and share cards on every page analyzed, a NewsMediaOrganization entity, and alt text on every image.": "Descrições e cards de compartilhamento em toda página analisada, uma entidade NewsMediaOrganization e texto alt em toda imagem.",
  "Descriptions and share cards on every page analyzed, Consent Mode that starts in denied, and every link opened answered.": "Descrições e cards de compartilhamento em toda página analisada, Consent Mode que começa em denied e todo link aberto respondeu.",
  "Día de Muertos card:": "Card de Día de Muertos:",
@@ -2952,6 +2956,10 @@
   "text": "Defina lang no elemento html, para que os leitores de tela pronunciem a página no idioma correto.",
   "machine": true
  },
+ "Set lang on the html element, so screen readers pronounce the page in the right…": {
+  "text": "Defina lang no elemento html, para que os leitores de tela pronunciem a página à direita…",
+  "machine": true
+ },
  "Set lang on the html element, so screen readers…": {
   "text": "Defina lang no elemento html, para que os leitores de tela…",
   "machine": true
@@ -3634,6 +3642,10 @@
  },
  "Work through the listed checks: titles and descriptions, canonicals, links, sitemap, structured data, and…": {
   "text": "Trabalhe nas verificações listadas: títulos e descrições, canônicos, links, mapa do site, dados estruturados e…",
+  "machine": true
+ },
+ "Work through the listed checks: titles and descriptions, canonicals, links, sitemap…": {
+  "text": "Trabalhe nas verificações listadas: títulos e descrições, canônicos, links, mapa do site…",
   "machine": true
  },
  "Works in any terminal that supports the kitty graphics protocol, fully cross-platform on macOS, Linux and Windows.": "Funciona em qualquer terminal compatível com o protocolo gráfico do kitty, totalmente multiplataforma no macOS, Linux e Windows.",

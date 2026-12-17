@@ -1700,6 +1700,10 @@
   "text": "Describe lo que muestra cada imagen en su atributo alt y usa ⟦1⟧ en…",
   "machine": true
  },
+ "Describe what each image shows in its alt attribute, and use ⟦1⟧…": {
+  "text": "Describe qué muestra cada imagen en su atributo alt y usa ⟦1⟧…",
+  "machine": true
+ },
  "Descriptions and share cards on every page analyzed, a NewsMediaOrganization entity, and alt text on every image.": "Descripciones y tarjetas para compartir en cada página analizada, una entidad NewsMediaOrganization y texto alt en cada imagen.",
  "Descriptions and share cards on every page analyzed, Consent Mode that starts in denied, and every link opened answered.": "Descripciones y tarjetas para compartir en cada página analizada, Consent Mode que empieza en denied y todos los enlaces abiertos respondieron.",
  "Detecting Flaky Tests and Finding Their Root Causes with Strands Agents and Gemini": {
@@ -4141,6 +4145,10 @@
   "text": "Establezca lang en el elemento html, para que los lectores de pantalla pronuncien la página en el idioma correcto.",
   "machine": true
  },
+ "Set lang on the html element, so screen readers pronounce the page in the right…": {
+  "text": "Establezca lang en el elemento html, para que los lectores de pantalla pronuncien la página a la derecha...",
+  "machine": true
+ },
  "Set lang on the html element, so screen readers…": {
   "text": "Establezca idioma en el elemento html, para que los lectores de pantalla...",
   "machine": true
@@ -5703,6 +5711,10 @@
  },
  "Work through the listed checks: titles and descriptions, canonicals, links, sitemap, structured data, and…": {
   "text": "Revise las comprobaciones enumeradas: títulos y descripciones, canónicos, enlaces, mapa del sitio, datos estructurados y...",
+  "machine": true
+ },
+ "Work through the listed checks: titles and descriptions, canonicals, links, sitemap…": {
+  "text": "Revise las comprobaciones enumeradas: títulos y descripciones, canónicos, enlaces, mapa del sitio…",
   "machine": true
  },
  "Works in any terminal that supports the kitty graphics protocol, fully cross-platform on macOS, Linux and Windows.": "Funciona en cualquier terminal compatible con el protocolo de gráficos de kitty, totalmente multiplataforma en macOS, Linux y Windows.",

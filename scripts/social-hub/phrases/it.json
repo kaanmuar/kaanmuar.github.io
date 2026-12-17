@@ -1206,6 +1206,10 @@
   "text": "Descrivi cosa mostra ciascuna immagine nel suo attributo alt e usa ⟦1⟧ su...",
   "machine": true
  },
+ "Describe what each image shows in its alt attribute, and use ⟦1⟧…": {
+  "text": "Descrivi cosa mostra ciascuna immagine nel suo attributo alt e usa ⟦1⟧…",
+  "machine": true
+ },
  "Descriptions and share cards on every page analyzed, a NewsMediaOrganization entity, and alt text on every image.": "Descrizioni e card di condivisione su ogni pagina analizzata, un’entità NewsMediaOrganization e testo alt su ogni immagine.",
  "Descriptions and share cards on every page analyzed, Consent Mode that starts in denied, and every link opened answered.": "Descrizioni e card di condivisione su ogni pagina analizzata, Consent Mode che parte da denied e ogni link aperto ha risposto.",
  "Día de Muertos card:": "Card del Día de Muertos:",
@@ -2592,6 +2596,10 @@
   "text": "Imposta la lingua sull'elemento html, in modo che gli screen reader pronuncino la pagina nella lingua corretta.",
   "machine": true
  },
+ "Set lang on the html element, so screen readers pronounce the page in the right…": {
+  "text": "Imposta la lang sull'elemento html, in modo che gli screen reader pronuncino la pagina a destra...",
+  "machine": true
+ },
  "Set Secure, HttpOnly, and SameSite on every cookie that scripts do not need to read.": {
   "text": "Imposta Secure, HttpOnly e SameSite su ogni cookie che gli script non devono leggere.",
   "machine": true
@@ -3174,6 +3182,10 @@
  },
  "Work through the listed checks: titles and descriptions, canonicals, links, sitemap, structured data, and…": {
   "text": "Esegui i controlli elencati: titoli e descrizioni, canonici, collegamenti, mappa del sito, dati strutturati e...",
+  "machine": true
+ },
+ "Work through the listed checks: titles and descriptions, canonicals, links, sitemap…": {
+  "text": "Esegui i controlli elencati: titoli e descrizioni, canonici, collegamenti, mappa del sito...",
   "machine": true
  },
  "Works in any terminal that supports the kitty graphics protocol, fully cross-platform on macOS, Linux and Windows.": "Funziona in qualsiasi terminale che supporti il protocollo grafico kitty, completamente multipiattaforma su macOS, Linux e Windows.",

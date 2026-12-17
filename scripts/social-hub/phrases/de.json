@@ -1266,6 +1266,10 @@
   "text": "Beschreiben Sie, was jedes Bild in seinem Alt-Attribut zeigt, und verwenden Sie ⟦1⟧ für ...",
   "machine": true
  },
+ "Describe what each image shows in its alt attribute, and use ⟦1⟧…": {
+  "text": "Beschreiben Sie, was jedes Bild in seinem Alt-Attribut zeigt, und verwenden Sie ⟦1⟧…",
+  "machine": true
+ },
  "Descriptions and share cards on every page analyzed, a NewsMediaOrganization entity, and alt text on every image.": "Beschreibungen und Share-Cards auf jeder analysierten Seite, eine NewsMediaOrganization-Entität und Alt-Text an jedem Bild.",
  "Descriptions and share cards on every page analyzed, Consent Mode that starts in denied, and every link opened answered.": "Beschreibungen und Share-Cards auf jeder analysierten Seite, Consent Mode mit Start auf denied, und jeder geöffnete Link antwortete.",
  "Día de Muertos card:": "Día-de-Muertos-Karte:",
@@ -2748,6 +2752,10 @@
   "text": "Legen Sie lang für das HTML-Element fest, damit Screenreader die Seite in der richtigen Sprache aussprechen.",
   "machine": true
  },
+ "Set lang on the html element, so screen readers pronounce the page in the right…": {
+  "text": "Legen Sie „lang“ für das HTML-Element fest, damit Screenreader die Seite rechts aussprechen …",
+  "machine": true
+ },
  "Set lang on the html element, so screen readers…": {
   "text": "Legen Sie „lang“ für das HTML-Element fest, damit Bildschirmleseprogramme …",
   "machine": true
@@ -3386,6 +3394,10 @@
  },
  "Work through the listed checks: titles and descriptions, canonicals, links, sitemap, structured data, and…": {
   "text": "Arbeiten Sie die aufgeführten Prüfungen durch: Titel und Beschreibungen, Canonicals, Links, Sitemap, strukturierte Daten und…",
+  "machine": true
+ },
+ "Work through the listed checks: titles and descriptions, canonicals, links, sitemap…": {
+  "text": "Gehen Sie die aufgeführten Checks durch: Titel und Beschreibungen, Canonicals, Links, Sitemap …",
   "machine": true
  },
  "Works in any terminal that supports the kitty graphics protocol, fully cross-platform on macOS, Linux and Windows.": "Funktioniert in jedem Terminal, das das kitty-Grafikprotokoll unterstützt, vollständig plattformübergreifend unter macOS, Linux und Windows.",
