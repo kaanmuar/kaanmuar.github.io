@@ -249,6 +249,7 @@ async function liveStoryItems(page, userPk) {
 					fullId: String(i.id || i.strong_id__ || ''),
 					fbid: String(i.fbid || ''),
 					pk: String(i.pk || ''),
+					taken_at: Number(i.taken_at) || 0,
 				})),
 			};
 		} catch (error) {
@@ -498,19 +499,41 @@ async function fillBrand({ face, trays, perTray, queuePosts } = {}) {
 		}
 		const byFbid = new Map(live.filter((i) => i.fbid).map((i) => [i.fbid, i.id]));
 		const byId = new Map(live.filter((i) => i.id).map((i) => [i.id, i.id]));
-		function resolveId(graphId) {
-			const g = String(graphId || '');
+		const liveSorted = live
+			.filter((i) => i.id && i.taken_at)
+			.slice()
+			.sort((a, b) => Number(a.taken_at) - Number(b.taken_at));
+		const claimed = new Set();
+		function resolvePost(p) {
+			if (p.webId && byId.has(String(p.webId))) return byId.get(String(p.webId));
+			const g = String(p.graphId || '');
 			if (byFbid.has(g)) return byFbid.get(g);
 			if (byId.has(g)) return byId.get(g);
 			const bare = g.includes('_') ? g.split('_')[0] : g;
 			if (byId.has(bare)) return byId.get(bare);
 			if (byFbid.has(bare)) return byFbid.get(bare);
-			return null;
+			const fromPermalink = String(p.permalink || '').match(/\/stories\/[^/]+\/(\d+)/);
+			if (fromPermalink && byId.has(fromPermalink[1])) return byId.get(fromPermalink[1]);
+			// Graph ig media id ≠ web Story pk; match publish time to taken_at (±45s).
+			const atSec = p.at ? Math.floor(Date.parse(p.at) / 1000) : 0;
+			if (!atSec) return null;
+			let best = null;
+			let bestDelta = 46;
+			for (const item of liveSorted) {
+				if (claimed.has(item.id)) continue;
+				const delta = Math.abs(Number(item.taken_at) - atSec);
+				if (delta < bestDelta) {
+					best = item.id;
+					bestDelta = delta;
+				}
+			}
+			return best;
 		}
 		const byTheme = new Map();
 		for (const p of queued) {
-			const wid = resolveId(p.graphId);
+			const wid = resolvePost(p);
 			if (!wid) continue;
+			claimed.add(wid);
 			const list = byTheme.get(p.theme) || [];
 			if (!list.includes(wid)) list.push(wid);
 			byTheme.set(p.theme, list);

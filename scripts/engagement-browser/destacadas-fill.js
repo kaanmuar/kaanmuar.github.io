@@ -127,7 +127,17 @@ async function publishStory(env, imageUrl) {
 	const pub = await graph(env.token, 'POST', env.igUser + '/media_publish', {
 		creation_id: creation.id,
 	});
-	return { containerId: creation.id, id: String(pub.id || '') };
+	const id = String(pub.id || '');
+	let webId = '';
+	let permalink = '';
+	try {
+		const meta = await graph(env.token, 'GET', id, { fields: 'permalink' });
+		permalink = String(meta.permalink || '');
+		webId = (permalink.match(/\/stories\/[^/]+\/(\d+)/) || [])[1] || '';
+	} catch (error) {
+		/* permalink optional — fold can still match by taken_at */
+	}
+	return { containerId: creation.id, id, webId, permalink };
 }
 
 async function publish({ faceId, perTray, budget, onlyKeys } = {}) {
@@ -217,6 +227,8 @@ async function publish({ faceId, perTray, budget, onlyKeys } = {}) {
 			theme: theme.key,
 			title: theme.title,
 			graphId: sent.id,
+			webId: sent.webId || '',
+			permalink: sent.permalink || '',
 			containerId: sent.containerId,
 			asset: asset.name,
 			tag: asset.tag,
