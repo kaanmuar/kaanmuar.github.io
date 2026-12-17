@@ -3116,10 +3116,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-17T17:41:05.797Z",
+    "at": "2026-12-17T19:19:08.044Z",
     "result": "failed",
-    "error": "no feed image media/social-posts/auto-2026-11-21/story/03-u-bairesdev-com.jpg",
-    "checked": "2026-12-17T17:41:06.021Z"
+    "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/auto-2026-11-21/story-03-u-bairesdev-com.jpg yet",
+    "checked": "2026-12-17T19:19:08.493Z"
    },
    {
     "channel": "instagram",
@@ -3153,10 +3153,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-17T17:41:05.081Z",
+    "at": "2026-12-17T19:18:28.435Z",
     "result": "failed",
-    "error": "no feed image media/social-posts/auto-2026-11-21/story/08-u-bancointernacional-com-ec.jpg",
-    "checked": "2026-12-17T17:41:05.323Z"
+    "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/auto-2026-11-21/story-08-u-bancointernacional-com-ec.jpg yet",
+    "checked": "2026-12-17T19:18:28.851Z"
    },
    {
     "channel": "instagram",
@@ -6158,10 +6158,11 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-17T17:41:05.323Z",
-    "result": "failed",
-    "error": "no feed image media/social-posts/auto-2026-12-12/story/08-u-leaders-jo.jpg",
-    "checked": "2026-12-17T17:41:05.499Z"
+    "id": "18111704935966056",
+    "at": "2026-12-17T19:18:28.851Z",
+    "result": "sent",
+    "url": "https://www.instagram.com/stories/qaurlreview/4054340824247551787",
+    "checked": "2026-12-17T19:18:42.696Z"
    },
    {
     "channel": "instagram",
@@ -6439,10 +6440,11 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-17T17:41:05.499Z",
-    "result": "failed",
-    "error": "no feed image media/social-posts/auto-2026-12-13/story/08-u-loscreativos-co.jpg",
-    "checked": "2026-12-17T17:41:05.644Z"
+    "id": "18006161526044199",
+    "at": "2026-12-17T19:18:42.696Z",
+    "result": "sent",
+    "url": "https://www.instagram.com/stories/qaurlreview/4054340936562622054",
+    "checked": "2026-12-17T19:18:55.516Z"
    },
    {
     "channel": "instagram",
@@ -6580,10 +6582,11 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-17T17:41:05.644Z",
-    "result": "failed",
-    "error": "no feed image media/social-posts/auto-2026-12-15/story/02-u-labgrowth-com-br.jpg",
-    "checked": "2026-12-17T17:41:05.797Z"
+    "id": "18119926091185667",
+    "at": "2026-12-17T19:18:55.516Z",
+    "result": "sent",
+    "url": "https://www.instagram.com/stories/qaurlreview/4054341046243643333",
+    "checked": "2026-12-17T19:19:08.044Z"
    },
    {
     "channel": "instagram",
@@ -6617,10 +6620,11 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-17T17:41:06.021Z",
-    "result": "failed",
-    "error": "no feed image media/social-posts/auto-2026-12-15/story/03-u-integrare-com-br.jpg",
-    "checked": "2026-12-17T17:41:06.208Z"
+    "id": "18120530402167929",
+    "at": "2026-12-17T19:19:08.493Z",
+    "result": "sent",
+    "url": "https://www.instagram.com/stories/qaurlreview/4054341152879625209",
+    "checked": "2026-12-17T19:19:21.654Z"
    },
    {
     "channel": "instagram",
@@ -9489,10 +9493,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-17T17:41:04.811Z",
+    "at": "2026-12-17T19:18:27.923Z",
     "result": "failed",
-    "error": "no feed image media/social-posts/runs-100/story/42-coursera.jpg",
-    "checked": "2026-12-17T17:41:05.081Z"
+    "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/runs-100/story-42-coursera.jpg yet",
+    "checked": "2026-12-17T19:18:28.435Z"
    },
    {
     "channel": "instagram",
