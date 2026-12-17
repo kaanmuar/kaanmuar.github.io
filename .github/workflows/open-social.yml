@@ -23,6 +23,15 @@ on:
         description: 'List what is due, post nothing'
         type: boolean
         default: false
+      destacadas_budget:
+        description: 'Also Graph-publish N Instagram Stories for Destacadas fill (#5381); 0 skips'
+        type: string
+        default: '0'
+      destacadas_face:
+        description: 'Face for Destacadas Story publish (es=@qaurlreview)'
+        type: choice
+        options: ['es', 'en']
+        default: 'es'
 
 concurrency:
   group: open-social
@@ -99,6 +108,24 @@ jobs:
         id: post
         if: steps.ready.outputs.ok == 'true'
         run: node scripts/open-social-queue.js ${NETWORK:+--network "$NETWORK"} ${{ inputs.dry_run && '--dry-run' || '' }}
+      - name: Destacadas Story publish (#5381)
+        if: ${{ steps.ready.outputs.ok == 'true' && inputs.destacadas_budget != '0' && !inputs.dry_run }}
+        env:
+          FACE: ${{ inputs.destacadas_face }}
+          GH_TOKEN: ${{ github.token }}
+          DESTACADAS_FILL_QUEUE: ${{ github.workspace }}/destacadas-fill-queue.json
+        run: |
+          node scripts/engagement-browser/destacadas-fill.js publish \
+            --face "${{ inputs.destacadas_face }}" \
+            --per-tray 15 \
+            --budget "${{ inputs.destacadas_budget }}"
+      - name: Upload Destacadas fill queue
+        if: ${{ always() && inputs.destacadas_budget != '0' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: destacadas-fill-queue
+          path: destacadas-fill-queue.json
+          if-no-files-found: warn
       - name: Commit the ledger
         if: ${{ !cancelled() && !inputs.dry_run && steps.post.outcome != 'skipped' }}
         run: |
