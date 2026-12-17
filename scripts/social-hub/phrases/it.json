@@ -780,6 +780,10 @@
  "But Permissions-Policy grants camera, microphone, geolocation, and payment to every origin with =*.": "Ma la Permissions-Policy concede fotocamera, microfono, geolocalizzazione e pagamenti a ogni origine con =*.",
  "But plain ⟦1⟧ answers ⟦2⟧ instead of redirecting to https.": "Ma ⟦1⟧ semplice risponde ⟦2⟧ invece di reindirizzare a https.",
  "But plain http serves the site without redirecting.": "Ma l’http in chiaro serve il sito senza redirect.",
+ "But positive tabindex values reorder the keyboard path on the start page.": {
+  "text": "Ma i valori tabindex positivi riordinano il percorso della tastiera nella pagina iniziale.",
+  "machine": true
+ },
  "But press release titles run long; one French release title is ⟦1⟧ characters, so results cut it mid-sentence.": "Ma i titoli dei comunicati stampa sono lunghi; uno in francese ha ⟦1⟧ caratteri, quindi i risultati lo tagliano a metà frase.",
  "But real Chrome visitors see an Interaction to Next Paint of ⟦1⟧ ms at the ⟦2⟧th percentile, more than twice the ⟦3⟧ ms goal.": "Ma i visitatori reali su Chrome vedono un Interaction to Next Paint di ⟦1⟧ ms al ⟦2⟧° percentile, più del doppio dell’obiettivo di ⟦3⟧ ms.",
  "But real Chrome visitors wait ⟦1⟧ ms at the ⟦2⟧th percentile for the page to respond to a tap or click.": "Ma i visitatori reali su Chrome aspettano ⟦1⟧ ms al ⟦2⟧° percentile perché la pagina risponda a un tap o un clic.",
@@ -1648,6 +1652,10 @@
   "text": "Se si tratta di protezione antifrode o bot...",
   "machine": true
  },
+ "If it is fraud or bot…": {
+  "text": "Se si tratta di frode o bot...",
+  "machine": true
+ },
  "If it is missing, add it at your host or CDN.": "Se manca, aggiungilo sul tuo host o sulla CDN.",
  "If the CDN ever serves anything else, the browser refuses to run it.": "Se la CDN serve qualcosa di diverso, il browser si rifiuta di eseguirlo.",
  "If they are missing there, Google may not see them either.": "Se lì mancano, forse non li vede nemmeno Google.",
@@ -2275,6 +2283,14 @@
  "Remove the old ⟦1⟧ tags: a request and cookies for data no one receives.": "Togli i vecchi tag ⟦1⟧: una richiesta e dei cookie per dati che nessuno riceve.",
  "Remove the old UA tag and keep one GA4 setup, so pages stop loading code that sends data nowhere.": "Togli il vecchio tag UA e tieni un solo setup GA4, così le pagine smettono di caricare codice che non invia dati da nessuna parte.",
  "Remove the old UA- snippet and keep one GA4 setup, so nothing double counts.": "Togli il vecchio snippet UA- e tieni un solo setup GA4, così niente viene contato due volte.",
+ "Remove the positive tabindex values and put the elements in the order people should reach them; use ⟦1⟧ only to make a custom control focusable.": {
+  "text": "Rimuovi i valori positivi del tabindex e metti gli elementi nell'ordine in cui le persone dovrebbero raggiungerli; utilizzare ⟦1⟧ solo per rendere focalizzabile un controllo personalizzato.",
+  "machine": true
+ },
+ "Remove the positive tabindex values and put the elements in the…": {
+  "text": "Rimuovi i valori tabindex positivi e inserisci gli elementi in...",
+  "machine": true
+ },
  "Remove the UA config line and keep the GA4 one.": "Togli la riga di config UA e tieni quella GA4.",
  "Remove the Universal Analytics tags, which collect nothing now, and keep one GA4.": "Togli i tag Universal Analytics, che ormai non raccolgono nulla, e tieni un solo GA4.",
  "Remove user-scalable=no and maximum-scale from the viewport tag.": "Togli user-scalable=no e maximum-scale dal tag viewport.",

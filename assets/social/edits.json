@@ -6722,6 +6722,39 @@
    "image": "assets/share/qa-review-social.jpg",
    "youtube": "",
    "cat": "Security"
+  },
+  {
+   "id": "pick/python-gbizinfo-api-47-10-010-json-ld-llms-txt",
+   "date": "2026-12-16",
+   "lang": "en",
+   "title": "Python×経済産業省gBizINFO APIで全国47都道府県・法人10,010社のJSON-LDとllms.txt実装率を自動実測した",
+   "text": "ChatGPT Search、Google AI Overviews、Gemini、Perplexityなどの生成AI検索が法人取引の比較検討や中途採用の事前調査へ定着しつつあります。一方で、「日本の中堅法人の公式Webサイトは、AIクローラーが読み取れる構造化データや /llms.txt をどの程度実装しているのか」を全国規模で実測した公開データはほとんど存在しませんでした。 そこで株式会社Alpha（大阪・梅田）では2026年12月12日、経済産業省「Gビズインフォ（gBizINFO）」の公開APIとPythonスクリプトを組み合わせ、全国47都道府県・有効実測10,010社（総スキ...\n\nVia Zenn (web), by 嶋田 博希｜株式会社Alpha, 2026-12-12.",
+   "url": "https://zenn.dev/shimada_alpha/articles/5aca97cfc9ab86",
+   "image": "https://res.cloudinary.com/zenn/image/upload/s--ZmmM2ewR--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Python%25C3%2597%25E7%25B5%258C%25E6%25B8%2588%25E7%2594%25A3%25E6%25A5%25AD%25E7%259C%2581gBizINFO%2520API%25E3%2581%25A7%25E5%2585%25A8%25E5%259B%25BD47%25E9%2583%25BD%25E9%2581%2593%25E5%25BA%259C%25E7%259C%258C%25E3%2583%25BB%25E6%25B3%2595%25E4%25BA%25BA10%252C010%25E7%25A4%25BE%25E3%2581%25AEJSON-LD%25E3%2581%25A8llms....%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:%25E5%25B6%258B%25E7%2594%25B0%2520%25E5%258D%259A%25E5%25B8%258C%25EF%25BD%259C%25E6%25A0%25AA%25E5%25BC%258F%25E4%25BC%259A%25E7%25A4%25BEAlpha%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jTFNEZGdxbzBnWWRWVGp3Q2Mxc2txV3pWMHhHS1B1TnZyODRyTlpnUmxhaDJ3eGczclo9czI1MC1j%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+   "youtube": "",
+   "cat": "GEO"
+  },
+  {
+   "id": "pick/ai-seo-tip-google-ai-search-likes-fresh-evergreen-content-vi",
+   "date": "2026-12-16",
+   "lang": "en",
+   "title": "AI SEO Tip: Google AI Search Likes Fresh Evergreen Content via @sejournal, @martinibuster",
+   "text": "Why evergreen articles can rank in Google's AI Overviews in less than 24 hours. The post AI SEO Tip: Google AI Search Likes Fresh Evergreen Content appeared first on Search Engine Journal .\n\nVia Search Engine Journal, by Roger Montti, 2026-12-16.",
+   "url": "https://www.searchenginejournal.com/ai-seo-tip-google-ai-search-likes-fresh-evergreen-content/601771/",
+   "image": "https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/google-aio-seo-173.jpg",
+   "youtube": "",
+   "cat": "GEO"
+  },
+  {
+   "id": "pick/huong-dan-tich-hop-luong-nhan-ma-sms-otp-tu-ong-trong-playwr",
+   "date": "2026-12-16",
+   "lang": "en",
+   "title": "Hướng Dẫn Tích Hợp Luồng Nhận Mã SMS OTP Tự Động Trong Playwright E2E Test (Tiếng Việt)",
+   "text": "Khi viết kiểm thử tự động đầu-cuối (End-to-End) bằng Playwright cho màn hình đăng ký tài khoản hoặc...\n\nVia DEV, by BinOTP Vietnam, 2026-12-15.",
+   "url": "https://dev.to/binotpvietnam/huong-dan-tich-hop-luong-nhan-ma-sms-otp-tu-dong-trong-playwright-e2e-test-tieng-viet-2h87",
+   "image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fjxjlhnkd3rnh6e75mgsu.png",
+   "youtube": "",
+   "cat": "Testing"
   }
  ],
  "decisions": {
@@ -6741,6 +6774,7 @@
   "0576321fdc03": "approved",
   "05cee930b18a": "approved",
   "067934616a0e": "approved",
+  "0687a0dc56ca": "approved",
   "06961cc502f7": "approved",
   "06bc81fc60ef": "approved",
   "06e86c31b2b9": "approved",
@@ -6997,6 +7031,7 @@
   "6ee3ff4b0d13": "approved",
   "6ee56856a82a": "approved",
   "6f246a1ffb11": "approved",
+  "6f81b1c238c2": "approved",
   "6fc3e3866da9": "approved",
   "7008924f7a98": "approved",
   "71150986d04d": "approved",
@@ -7301,6 +7336,7 @@
   "f4c3691b5085": "approved",
   "f513c13bdb71": "approved",
   "f5eb3a6cbae9": "approved",
+  "f636ac2bf2fa": "approved",
   "f6de6a21cfb0": "approved",
   "f72e03cac9ec": "approved",
   "f843add30197": "approved",
