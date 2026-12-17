@@ -2602,6 +2602,17 @@
     "checked": "2026-12-16T21:12:05.048Z"
    }
   ],
+  "auto-2026-12-16/01-u-multirental-cl": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "436",
+    "at": "2026-12-17T16:04:53.365Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/436",
+    "checked": "2026-12-17T16:04:57.263Z"
+   }
+  ],
   "blow-push-free-first-2026-12/01-free-01-once": [
    {
     "channel": "telegram",
