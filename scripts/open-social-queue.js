@@ -1324,9 +1324,13 @@ async function run(network, client, list, book, { live, now, gate, face = faceRo
 		}
 		const at = new Date().toISOString();
 		const hub = await gate(post.batch, post.slug, post.cap, at);
+		// Instagram Stories pull story-<slug>.jpg from the batch Release (#4959); story/ is gitignored so
+		// the Pages path 404s and CI never has the file on disk. Hold only when there is no release URL (#5361).
+		const storyRemote =
+			network === 'instagram-story' && /^https?:\/\//i.test(post.url || '') && /\/releases\/download\//.test(post.url);
 		const why = hub.why
 			? 'Hub first: ' + hub.why
-			: !fs.existsSync(post.image)
+			: !storyRemote && !fs.existsSync(post.image)
 				? 'no feed image ' + path.relative(ROOT, post.image)
 				: null;
 		if (why) {

@@ -52,7 +52,18 @@ const FACES = {
 				'En español y português: {other}',
 			].join('\n\n'),
 		},
-		highlights: { reports: 'Live Reports', tips: 'Tips', skits: 'Skits', runs: 'Live runs', guide: 'How it works' },
+		// Destacadas / Highlights (#5362): one compare tray per language this face posts.
+		highlights: {
+			reports: 'Live Reports',
+			tips: 'Tips',
+			skits: 'Skits',
+			runs: 'Live runs',
+			guide: 'How it works',
+			compare_en: 'Compare EN',
+			compare_de: 'Compare DE',
+			compare_fr: 'Compare FR',
+			compare_it: 'Compare IT',
+		},
 	},
 	es: {
 		id: 'es',
@@ -96,6 +107,8 @@ const FACES = {
 			skits: 'Sketches',
 			runs: 'En directo',
 			guide: 'Cómo funciona',
+			compare_es: 'Comparar ES',
+			compare_pt: 'Comparar PT',
 		},
 	},
 };
@@ -345,12 +358,25 @@ const NETWORKS = [
 		],
 		images: [
 			{ file: 'avatar-1080.jpg', w: 1080, h: 1080, kind: 'avatar', circle: true, where: 'Profile picture' },
-			...['reports', 'tips', 'skits', 'runs', 'guide'].map((id) => ({
+			// Covers for brand trays + compare Destacadas per language (#5362).
+			...[
+				'reports',
+				'tips',
+				'skits',
+				'runs',
+				'guide',
+				'compare_en',
+				'compare_de',
+				'compare_fr',
+				'compare_it',
+				'compare_es',
+				'compare_pt',
+			].map((id) => ({
 				file: 'highlight-' + id + '.jpg',
 				w: 1080,
 				h: 1920,
 				kind: 'highlight',
-				theme: id,
+				theme: id.startsWith('compare_') ? 'reports' : id,
 				fx: { subject: [0, 0.3], zoom: 2.4, t: 9.5 },
 				circle: 'highlight',
 				where: 'Highlight cover: ' + id,
@@ -359,6 +385,7 @@ const NETWORKS = [
 		steps: [
 			'Sign up at instagram.com/accounts/emailsignup with {email} and the username {handle}; add it to the same Accounts Center so one app switches between faces.',
 			"Settings > Account type and tools > Switch to professional account (Business), then link the face's Facebook Page.",
+			'Destacadas (#5362): one Highlight tray per compare language this face posts (en/de/fr/it on @qalaburlreview, es/pt on @qaurlreview). Covers are highlight-compare_<lang>.jpg; Mac engagement agent adds compare Stories into those trays (Graph API cannot create Highlights).',
 		],
 		access:
 			"Nothing in Buffer: once linked to the face's Facebook Page, FACE={face} node scripts/meta-token.js page also sets INSTAGRAM_USER_ID{env}, and scripts/open-social-queue.js posts (#2310).",
