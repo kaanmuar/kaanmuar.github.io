@@ -192,12 +192,37 @@ fun MarketingScreen(s: UiState, vm: JarvisViewModel) {
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             fun ratio(a: Double?, b: Double?) = if (a == null || b == null || b == 0.0) null else a / b * 100
             val accounts = mail.objs("accounts")
+            val liDate = li.str("date").orEmpty()
+            // 0% = empty day with a known list (pool exhausted); — only when sync has no LinkedIn date yet (#5352).
+            val liRing = when {
+                liDate.isEmpty() -> null
+                liItems.isEmpty() -> 0.0
+                else -> liSent * 100.0 / liItems.size
+            }
             Ring(plan?.let { p -> ratio(p.num("day")?.coerceAtLeast(0.0)?.coerceAtMost(p.num("length") ?: 0.0), p.num("length")) }, "PLAN")
             Ring(ratio(pipe.num("withLiveReport"), pipe.num("queued")), "REPORTS")
             Ring(if (accounts.isEmpty()) null else accounts.minOf { it.num("score") ?: 0.0 }, "WARM-UP")
             Ring(so?.let { ratio(it.num("sent"), (it.num("sent") ?: 0.0) + (it.num("failed") ?: 0.0)) }, "SOCIAL")
             Ring(email.obj("rates").num("delivered"), "DELIVERED")
-            Ring(if (liItems.isEmpty()) null else liSent * 100.0 / liItems.size, "LINKEDIN")
+            Ring(liRing, "LINKEDIN")
+        }
+        Muted("LinkedIn 0% means today's list is empty — usually the personal /in/ pool is exhausted; company URLs need a personal scrape (#5352).")
+        if (sy != null && liItems.isEmpty()) {
+            val date = li.str("date").orEmpty()
+            val left = li.num("left")?.toInt() ?: 0
+            val last = li.str("lastNonEmpty").orEmpty()
+            val streak = li.num("emptyStreak")?.toInt() ?: 0
+            val company = li.num("companyUrls")?.toInt() ?: 0
+            Muted(
+                when {
+                    date.isEmpty() -> "No LinkedIn list yet; the outreach sync writes one each working day from 07:00 Bogotá time, with up to 15 prospects never listed before."
+                    left > 0 -> "Today's list ($date) has nobody left to send, but $left named prospects with a personal LinkedIn still wait. The next sync should refill once their CSVs settle (#3564 / #5352)."
+                    else -> "Today's list ($date) is empty: every named prospect with a personal LinkedIn (/in/) was already listed." +
+                        (if (last.isNotEmpty()) " Last people were on $last" + (if (streak > 0) " · $streak empty working-day files since" else "") + "." else "") +
+                        (if (company > 0) " $company company LinkedIn URLs still need a personal /in/ scrape." else "") +
+                        " Feed new contact_name + linkedin.com/in/ rows into the week prospect CSVs (#3564 / #3572 / #5352)."
+                }
+            )
         }
     }
 
@@ -263,13 +288,15 @@ fun MarketingScreen(s: UiState, vm: JarvisViewModel) {
                 val left = li.num("left")?.toInt() ?: 0
                 val last = li.str("lastNonEmpty").orEmpty()
                 val streak = li.num("emptyStreak")?.toInt() ?: 0
+                val company = li.num("companyUrls")?.toInt() ?: 0
                 Muted(
                     when {
                         date.isEmpty() -> "No LinkedIn list yet; the outreach sync writes one each working day from 07:00 Bogotá time, with up to 15 prospects never listed before."
-                        left > 0 -> "Today's list ($date) has nobody left to send, but $left named prospects with a personal LinkedIn still wait. The next sync should refill once their CSVs settle (#3564)."
+                        left > 0 -> "Today's list ($date) has nobody left to send, but $left named prospects with a personal LinkedIn still wait. The next sync should refill once their CSVs settle (#3564 / #5352)."
                         else -> "Today's list ($date) is empty: every named prospect with a personal LinkedIn (/in/) was already listed." +
                             (if (last.isNotEmpty()) " Last people were on $last" + (if (streak > 0) " · $streak empty working-day files since" else "") + "." else "") +
-                            " Feed new contact_name + linkedin.com/in/ rows into the week prospect CSVs (week2 companies currently lack contact names) (#3564 / #3572)."
+                            (if (company > 0) " $company company LinkedIn URLs still need a personal /in/ scrape." else "") +
+                            " Feed new contact_name + linkedin.com/in/ rows into the week prospect CSVs (#3564 / #3572 / #5352)."
                     }
                 )
                 return@Panel

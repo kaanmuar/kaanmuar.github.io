@@ -293,10 +293,28 @@ function linkedinLeft(dir) {
 	return left;
 }
 
+/** Distinct company/school LinkedIn URLs that cannot fill the day list until they get a personal /in/ (#5352). */
+function linkedinCompanyUrls(dir) {
+	const folder = path.join(dir, 'prospects');
+	if (!fs.existsSync(folder)) return 0;
+	const urls = new Set();
+	fs.readdirSync(folder)
+		.filter((f) => /^week.*\.csv$/.test(f))
+		.forEach((f) => {
+			parseCsv(read(path.join(folder, f), '')).rows.forEach((r) => {
+				const url = String(r.linkedin_url || '')
+					.trim()
+					.replace(/\/$/, '');
+				if (/linkedin\.com\/(company|school)\//.test(url)) urls.add(url.toLowerCase());
+			});
+		});
+	return urls.size;
+}
+
 function linkedin(dir) {
 	const files = linkedinFiles(dir);
 	const date = (files[files.length - 1] || '').slice(0, 10);
-	if (!date) return { date: '', items: [], lastNonEmpty: '', emptyStreak: 0, left: 0, why: 'no-file' };
+	if (!date) return { date: '', items: [], lastNonEmpty: '', emptyStreak: 0, left: 0, companyUrls: 0, why: 'no-file' };
 	const items = linkedinPeople(read(path.join(dir, 'linkedin', date + '.md'), '')).slice(0, 80);
 	let lastNonEmpty = '';
 	let emptyStreak = 0;
@@ -310,16 +328,19 @@ function linkedin(dir) {
 		emptyStreak++;
 	}
 	const left = linkedinLeft(dir);
+	const companyUrls = linkedinCompanyUrls(dir);
 	let why = '';
 	if (!items.length) {
 		why =
 			left > 0
 				? 'today-empty-but-pool-has-' + left
-				: lastNonEmpty
-					? 'pool-exhausted-since-' + lastNonEmpty
-					: 'pool-exhausted';
+				: companyUrls > 0
+					? 'pool-exhausted-company-urls-' + companyUrls
+					: lastNonEmpty
+						? 'pool-exhausted-since-' + lastNonEmpty
+						: 'pool-exhausted';
 	}
-	return { date, items, lastNonEmpty, emptyStreak, left, why };
+	return { date, items, lastNonEmpty, emptyStreak, left, companyUrls, why };
 }
 
 // Each working day from 07:00 local time (the Action sets TZ=America/Bogota), writes the day's LinkedIn list once; the tool skips people listed before.
@@ -777,8 +798,26 @@ async function main(argv) {
 				.catch(() => null)
 		)
 	);
+	try {
+		const health = require('../functions/marketing-health-scout');
+		const pipe = await health.loadPipe(db).catch(() => null);
+		const verdict = health.diagnose(s.linkedin, pipe, Date.now());
+		// Unhealthy sync writes learn immediately; the ~4h cloud job is the continuous heartbeat (#5352).
+		if (!verdict.ok) await health.reflect(db, s.linkedin, Date.now(), pipe);
+		else console.log('Marketing health scout: ok');
+	} catch (error) {
+		console.log(
+			'Marketing health scout: ' +
+				String((error && error.message) || error)
+					.split('\n')[0]
+					.slice(0, 160)
+		);
+	}
 	console.log(
-		`${new Date().toISOString()} synced: ${ran} commands run, ${waiting} waiting for the agent run, ${s.leads.rows.length} leads, ${s.replies.items.length} replies`
+		`${new Date().toISOString()} synced: ${ran} commands run, ${waiting} waiting for the agent run, ${s.leads.rows.length} leads, ${s.replies.items.length} replies` +
+			(s.linkedin && !s.linkedin.items.length
+				? '; LinkedIn empty (' + (s.linkedin.why || 'unknown') + ', streak ' + (s.linkedin.emptyStreak || 0) + ')'
+				: '')
 	);
 }
 
@@ -798,6 +837,7 @@ module.exports = {
 	linkedinPeople,
 	linkedinListed,
 	linkedinLeft,
+	linkedinCompanyUrls,
 	linkedinHeading,
 	linkedinDay,
 	dnc,

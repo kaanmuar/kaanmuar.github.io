@@ -5213,6 +5213,11 @@ export function mountJarvis({
 				{ label: 'Revenue (USD)', value: mo ? mo.revenue.usd : '—' },
 			]);
 
+		const syEarly = e['marketing-sync'] && e['marketing-sync'].ok ? e['marketing-sync'] : null;
+		const liEarly = syEarly ? syEarly.linkedin : null;
+		const liEarlySent = liEarly ? liEarly.items.filter((p) => p.sent).length : 0;
+		const liHealth =
+			!liEarly || !liEarly.date ? null : liEarly.items.length ? pct(liEarlySent, liEarly.items.length) : 0;
 		const rings = [
 			[plan && plan.day > 0 ? pct(Math.min(plan.day, plan.length), plan.length) : null, 'plan', COLORS.violet],
 			[pipe && weekly.prospects ? Math.min(100, pct(pipe.thisWeek, weekly.prospects)) : null, 'week pace'],
@@ -5221,6 +5226,7 @@ export function mountJarvis({
 			[checks ? pct(checks.filter((c) => c.ok).length, checks.length) : null, 'domain'],
 			[so && so.sent + so.failed ? pct(so.sent, so.sent + so.failed) : null, 'social ok'],
 			[em && em.rates.delivered !== null ? em.rates.delivered : null, 'delivered'],
+			[liHealth, 'linkedin', liHealth === 0 ? COLORS.pink : COLORS.cyan],
 		]
 			.map(([v, label, color]) => ring(v, label, color, 92))
 			.join('');
@@ -5576,13 +5582,17 @@ export function mountJarvis({
 			if (!l || !l.date)
 				return 'No LinkedIn list yet; the outreach sync writes one each working day from 07:00 Bogotá time, with up to 15 prospects never listed before.';
 			if (l.left > 0)
-				return `Today's list (${esc(l.date)}) has nobody left to send, but ${fmt(l.left)} named prospects with a personal LinkedIn still wait. The next sync should refill once their CSVs settle (#3564).`;
+				return `Today's list (${esc(l.date)}) has nobody left to send, but ${fmt(l.left)} named prospects with a personal LinkedIn still wait. The next sync should refill once their CSVs settle (#3564 / #5352).`;
 			const since = l.lastNonEmpty
 				? ` Last people were on ${esc(l.lastNonEmpty)}` +
 					(l.emptyStreak ? ` · ${fmt(l.emptyStreak)} empty working-day files since` : '') +
 					'.'
 				: '';
-			return `Today's list (${esc(l.date)}) is empty: every named prospect with a personal LinkedIn (/in/) was already listed.${since} Feed new contact_name + linkedin.com/in/ rows into the week prospect CSVs (week2 companies currently lack contact names) (#3564 / #3572).`;
+			const company =
+				l.companyUrls > 0
+					? ` ${fmt(l.companyUrls)} company LinkedIn URLs still need a personal /in/ scrape before the day list can refill.`
+					: '';
+			return `Today's list (${esc(l.date)}) is empty: every named prospect with a personal LinkedIn (/in/) was already listed.${since}${company} Feed new contact_name + linkedin.com/in/ rows into the week prospect CSVs (#3564 / #3572 / #5352).`;
 		};
 		const linkedinBody = !sy
 			? syWait
@@ -5792,7 +5802,7 @@ export function mountJarvis({
             ${panel('marketing-linkedin', `LinkedIn${li && li.date ? ' · ' + esc(li.date) : ''}`, linkedinBody, { data: li && li.items.map((p) => ({ name: p.name, org: p.org, cc: p.cc, sent: p.sent })) })}
             ${panel('marketing-dnc', 'Do not contact', dncBody, { data: sy && sy.dnc })}
             ${panel('marketing-kpis', 'Weekly KPI tracker', kpiBody, { wide: true, data: kpiRows })}
-            ${panel('marketing-health', 'Marketing health', `<div class="jv-rings">${rings}</div>`, { wide: true, note: 'Plan elapsed, prospects reviewed against the weekly target, queued prospects with a Live Report, lowest mailbox warm-up, sending-domain checks passed, social posts that went out, and email delivered.' })}
+            ${panel('marketing-health', 'Marketing health', `<div class="jv-rings">${rings}</div>${li && !li.items.length ? `<p class="jv-note">${liEmptyWhy(li)}</p>` : ''}`, { wide: true, note: 'Plan elapsed, week pace, Live Reports on the queue, warm-up, domain checks, social ok, email delivered, and LinkedIn day progress (0% means the list is empty — usually the /in/ pool is exhausted; company URLs need a personal scrape).' })}
             ${panel('marketing-channels', 'Channel mix (GA4 sessions)', ga ? pie(channels, { unit: 'sessions', empty: 'No GA4 sessions in this range.' }) : wait('ga4', 'Reading GA4…'), { data: channels })}
             ${panel('marketing-funnel', 'Outreach funnel', funnel(steps), { data: steps })}
             ${panel('marketing-weekly', 'This week against the plan', weeklyBody, { data: weeklyRows })}
@@ -8206,6 +8216,7 @@ export function mountJarvis({
 			'agency-prospect': 'Agency prospect',
 			'live-reports': 'Live Reports',
 			'pages-weight': 'Pages weight',
+			'marketing-health': 'Marketing health',
 			'repo-clones': 'Repo clones',
 		};
 		const qCard = (q) => {
@@ -8319,6 +8330,14 @@ export function mountJarvis({
 						(byScout['pages-weight'].runs ? ' · ' + fmt(byScout['pages-weight'].runs) + ' runs' : ''),
 					scoutBody(byScout['pages-weight']),
 					{ wide: true, data: [byScout['pages-weight']] }
+				),
+			byScout['marketing-health'] &&
+				panel(
+					'learn-marketing-health',
+					(SCOUT_LABEL['marketing-health'] || 'marketing-health') +
+						(byScout['marketing-health'].runs ? ' · ' + fmt(byScout['marketing-health'].runs) + ' runs' : ''),
+					scoutBody(byScout['marketing-health']),
+					{ wide: true, data: [byScout['marketing-health']] }
 				),
 			byScout['repo-clones'] &&
 				panel(
@@ -8465,7 +8484,7 @@ export function mountJarvis({
 		if (!scouts.length && !open.length)
 			return (
 				statsKpis +
-				`<div class="jv-grid">${briefPanel('learn')}${panel('learn-empty', 'Learn', '<p class="jv-empty">No scout has learned yet. After the next tool, engagement, field-sweep, trending, hound, buffer-media, promoter, agency-prospect, live-reports, pages-weight or repo-clones run, lessons and questions land here (Firestore, private).</p>', { wide: true })}${chartPanels}${guidesExtra}</div>`
+				`<div class="jv-grid">${briefPanel('learn')}${panel('learn-empty', 'Learn', '<p class="jv-empty">No scout has learned yet. After the next tool, engagement, field-sweep, trending, hound, buffer-media, promoter, agency-prospect, live-reports, pages-weight, marketing-health or repo-clones run, lessons and questions land here (Firestore, private).</p>', { wide: true })}${chartPanels}${guidesExtra}</div>`
 			);
 		return (
 			statsKpis +
@@ -8476,7 +8495,7 @@ export function mountJarvis({
             ${chartPanels}
             ${scoutPanels}
             ${guidesExtra}
-        </div><p class="jv-note">Learning is for you and the scouts only — never public hub posts or tool-scout draft PR bodies. Cadence (#5340): tool 5d · engagement 1d · field-sweep & trending 2d · hound 1d · buffer-media 1d · promoter & agency-prospect 5d · live-reports 1d · pages-weight 5d · repo-clones 5d. Charts (#4240) read the same private Firestore state.</p>`
+        </div><p class="jv-note">Learning is for you and the scouts only — never public hub posts or tool-scout draft PR bodies. Cadence (#5340): tool 5d · engagement 1d · field-sweep & trending 2d · hound 1d · buffer-media 1d · promoter & agency-prospect 5d · live-reports 1d · pages-weight 5d · marketing-health 1d · repo-clones 5d. Charts (#4240) read the same private Firestore state.</p>`
 		);
 	}
 

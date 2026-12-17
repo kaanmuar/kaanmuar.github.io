@@ -793,6 +793,7 @@ function syncRows(doc, commands, now) {
 			lastNonEmpty: str((d.linkedin || {}).lastNonEmpty, 10),
 			emptyStreak: Math.max(0, Math.min(90, Number((d.linkedin || {}).emptyStreak) || 0)),
 			left: Math.max(0, Math.min(5000, Number((d.linkedin || {}).left) || 0)),
+			companyUrls: Math.max(0, Math.min(5000, Number((d.linkedin || {}).companyUrls) || 0)),
 			why: str((d.linkedin || {}).why, 80),
 		},
 		dnc: arr((d.dnc || {}).items, 400),
@@ -825,6 +826,26 @@ async function syncSource(ctx) {
 		out.needs.push(
 			'Outreach sync: last synced ' + Math.round(out.age / 3600000) + ' hours ago; check the qa-lab-outreach Action.'
 		);
+	const liOut = out.linkedin || {};
+	if (out.at && Array.isArray(liOut.items) && !liOut.items.length) {
+		if (liOut.left > 0)
+			out.needs.push(
+				"LinkedIn: today's list is empty but " +
+					liOut.left +
+					' personal /in/ prospects still wait — next sync should refill once CSVs settle (#5352).'
+			);
+		else if ((liOut.emptyStreak || 0) >= 3 || liOut.why)
+			out.needs.push(
+				'LinkedIn: ' +
+					(liOut.emptyStreak || 0) +
+					' empty working-day files' +
+					(liOut.lastNonEmpty ? ' since ' + liOut.lastNonEmpty : '') +
+					(liOut.companyUrls
+						? '; ' + liOut.companyUrls + ' company URLs need a personal /in/ scrape'
+						: '; refill week*.csv with contact_name + linkedin.com/in/') +
+					' (#5352 / #3572).'
+			);
+	}
 	return out;
 }
 

@@ -1,5 +1,5 @@
 'use strict';
-// Jarvis > Scouts tab (#4242): engagement, tool, trending, field-sweep, hound, buffer-media, promoter, agency-prospect, live-reports, pages-weight.
+// Jarvis > Scouts tab (#4242): engagement, tool, trending, field-sweep, hound, buffer-media, promoter, agency-prospect, live-reports, pages-weight, marketing-health.
 const ORIGIN = 'https://carlosandmunoz.com';
 const REPO = 'kaanmuar/kaanmuar.github.io';
 const Learn = require('./scout-learn');
@@ -108,6 +108,14 @@ const RUN_ACTIONS = [
 		key: 'scouts:pages-weight',
 		note: 'Pages artifact vs the 1 GiB cap; heaviest group and its Release offload (#4740).',
 	},
+	{
+		id: 'marketingHealthScout',
+		job: 'marketingHealthScout',
+		label: 'Run Marketing health scout',
+		op: 'run-job',
+		key: 'scouts:marketing-health',
+		note: 'LinkedIn day empty streak + company URL pool + Live Report coverage (#5352).',
+	},
 	workflow(
 		'repo-clones',
 		'repo-clone-scout.yml',
@@ -136,6 +144,7 @@ const BOOTSTRAP = {
 	'agency-prospect': { type: 'github', job: 'agency-prospect-scout.yml', repo: OUTREACH_REPO },
 	'live-reports': { type: 'cloud', job: 'liveReportsScout' },
 	'pages-weight': { type: 'cloud', job: 'pagesWeightScout' },
+	'marketing-health': { type: 'cloud', job: 'marketingHealthScout' },
 	'repo-clones': { type: 'github', job: 'repo-clone-scout.yml' },
 };
 
@@ -418,7 +427,8 @@ async function source(ctx) {
 		const built = proposals && (proposals.built || (proposals.learn && proposals.learn.at) || '');
 		if (built) {
 			const proposed = Array.isArray(proposals.proposals) ? proposals.proposals.length : 0;
-			const sources = proposals.sources && typeof proposals.sources === 'object' ? Object.keys(proposals.sources).length : 0;
+			const sources =
+				proposals.sources && typeof proposals.sources === 'object' ? Object.keys(proposals.sources).length : 0;
 			await seedLearnFromArtifact(ctx.db, 'field-sweep', built, { proposed, sources, failedSources: 0 });
 			Object.assign(fieldSweep, {
 				at: built,
@@ -524,6 +534,26 @@ async function source(ctx) {
 			},
 		],
 	});
+	const marketingHealth = await learnStub(ctx.db, 'marketing-health', needs, {
+		link: {
+			label: 'marketing-health-scout.js',
+			url: 'https://github.com/' + REPO + '/blob/main/functions/marketing-health-scout.js',
+			purpose:
+				'Watch marketing_sync LinkedIn empty streak and company URL pool; refill needs personal /in/ rows (#5352 / #3572).',
+		},
+		rows: (stats) => [
+			{
+				id: 'marketing-health-last',
+				label:
+					(stats.level || (stats.ok === false ? 'unhealthy' : 'ok')) +
+					(Number(stats.emptyStreak) ? ' · streak ' + stats.emptyStreak : '') +
+					(Number(stats.companyUrls) ? ' · company ' + stats.companyUrls : '') +
+					(Number.isFinite(stats.livePct) ? ' · live ' + stats.livePct + '%' : ''),
+				note: stats.why || stats.playbook || '',
+				status: stats.ok === false ? 'stale' : 'ok',
+			},
+		],
+	});
 	const urlRun = await learnStub(ctx.db, 'url-run', needs, {
 		link: {
 			label: 'url-run-scout.js',
@@ -533,9 +563,7 @@ async function source(ctx) {
 		rows: (stats) => [
 			{
 				id: 'url-run-last',
-				label:
-					(stats.level || (stats.ok === false ? 'unhealthy' : 'ok')) +
-					(stats.acted ? ' · ' + stats.acted : ''),
+				label: (stats.level || (stats.ok === false ? 'unhealthy' : 'ok')) + (stats.acted ? ' · ' + stats.acted : ''),
 				note: stats.why || stats.canary || '',
 				status: stats.ok === false ? 'stale' : 'ok',
 			},
@@ -551,9 +579,7 @@ async function source(ctx) {
 			const hits = Number(stats.hitCount) || (Array.isArray(stats.clones) ? stats.clones.length : 0);
 			const alerts = Number(stats.alertCount) || 0;
 			const top =
-				Array.isArray(stats.clones) && stats.clones[0] && stats.clones[0].repo
-					? stats.clones[0].repo.full_name
-					: '';
+				Array.isArray(stats.clones) && stats.clones[0] && stats.clones[0].repo ? stats.clones[0].repo.full_name : '';
 			return [
 				{
 					id: 'repo-clones-last',
@@ -604,12 +630,7 @@ async function source(ctx) {
 	const healthRows = [
 		rowHealth('engagement', 'Engagement meta', (meta && (meta.at || meta.endedAt)) || '', !(meta && meta.error)),
 		rowHealth('tool', 'Tool scout', toolAt, !!(toolRun || toolLearnAt)),
-		rowHealth(
-			'trending',
-			'Trending drafts',
-			trendingAt,
-			trending.ok !== false && !!(trendingLearn.runs || trendingAt)
-		),
+		rowHealth('trending', 'Trending drafts', trendingAt, trending.ok !== false && !!(trendingLearn.runs || trendingAt)),
 		rowHealth(
 			'field-sweep',
 			'Field sweep',
@@ -632,6 +653,12 @@ async function source(ctx) {
 		),
 		rowHealth('live-reports', 'Live Reports', liveReports.latest || '', liveReports.ok !== false && !!liveReports.runs),
 		rowHealth('pages-weight', 'Pages weight', pagesWeight.latest || '', pagesWeight.ok !== false && !!pagesWeight.runs),
+		rowHealth(
+			'marketing-health',
+			'Marketing health',
+			marketingHealth.latest || '',
+			marketingHealth.ok !== false && !!marketingHealth.runs
+		),
 		rowHealth('url-run', 'URL run', urlRun.latest || '', urlRun.ok !== false && !!urlRun.runs),
 		rowHealth('repo-clones', 'Repo clones', repoClones.latest || '', repoClones.ok !== false && !!repoClones.runs),
 		rowHealth(
@@ -775,6 +802,14 @@ async function source(ctx) {
 			link: pagesWeight.link || null,
 			summary: pagesWeight.link && pagesWeight.link.purpose,
 		}),
+		'marketing-health': block(marketingHealth.rows || [], {
+			ok: marketingHealth.ok !== false,
+			at: marketingHealth.latest,
+			latest: marketingHealth.latest,
+			runs: marketingHealth.runs,
+			link: marketingHealth.link || null,
+			summary: marketingHealth.link && marketingHealth.link.purpose,
+		}),
 		'url-run': block(urlRun.rows || [], {
 			ok: urlRun.ok !== false,
 			at: urlRun.latest,
@@ -817,6 +852,7 @@ async function source(ctx) {
 			{ label: 'Agency #4641', url: 'https://github.com/' + REPO + '/issues/4641' },
 			{ label: 'Live Reports #4723', url: 'https://github.com/' + REPO + '/issues/4723' },
 			{ label: 'Pages weight #4740', url: 'https://github.com/' + REPO + '/issues/4740' },
+			{ label: 'Marketing health #5352', url: 'https://github.com/' + REPO + '/issues/5352' },
 			{
 				label: 'Scout learn skill',
 				url: 'https://github.com/' + REPO + '/blob/main/.cursor/skills/scout-learn/SKILL.md',

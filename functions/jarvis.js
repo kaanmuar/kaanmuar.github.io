@@ -1117,7 +1117,8 @@ const VOICE =
 	'Telegram open-social (#3004/#4564): when Telegram answers failed to get HTTP URL content for a release clip or feed/cover image, the runner uploads the bytes (video, cover, photo) instead of giving up; cover is omitted if that fetch fails so the clip can still go out. A ledger-failed post stays due for one more day past the 12h miss window; after that, re-open the slot (bump calendar or clear the failure) and re-run --network telegram --batch <name>. ' +
 	'Hashtag caps stay intentional (Instagram 5, LinkedIn 6, X 2). Refuse Claude-for-social, a parallel Telegram /scan bot, 7-second mute gauge loops, 30-tag walls, and opening GitHub issues on third-party OSS. ' +
 	'Next builds after Slide 3 + first-comment: money (#3482) white-label PDF + co-brand header, Full Stack Starter $29 and Complete $99, Agency CI HMAC webhook on Team/Pro; then channel-split compare (two-day on X/Telegram/Threads, same-carousel on LinkedIn/Instagram); MCP after money; light DOM-verified specs only. ' +
-	'Scouts learn (#4237 / #5340): private to Carlos and the scouts (Firestore). The Learn tab shows lessons, odds and open questions with decision buttons; cadences are tool 5d, engagement 1d, field-sweep and trending 2d, hound 1d, buffer-media 1d, promoter and agency-prospect 5d, live-reports 1d, pages-weight 5d, repo-clones 5d. Learning never goes in public posts or tool-scout draft PR bodies, and never auto-edits the arsenal. Outreach/Instantly send stays human-gated. ' +
+	'Scouts learn (#4237 / #5340): private to Carlos and the scouts (Firestore). The Learn tab shows lessons, odds and open questions with decision buttons; cadences are tool 5d, engagement 1d, field-sweep and trending 2d, hound 1d, buffer-media 1d, promoter and agency-prospect 5d, live-reports 1d, pages-weight 5d, repo-clones 5d, marketing-health 1d. Learning never goes in public posts or tool-scout draft PR bodies, and never auto-edits the arsenal. Outreach/Instantly send stays human-gated. ' +
+	'Marketing health (#5352): LinkedIn day lists come from qa-lab-outreach linkedin-day.py into marketing_sync. Empty list + emptyStreak + why pool-exhausted* means every personal /in/ was already listed — company /company/ URLs do not refill the day file until they get a personal /in/ scrape. When Marketing health shows LinkedIn at 0% (or — with no date), name streak, companyUrls, left, and the refill playbook; do not treat silent dashes as “no LinkedIn product”. Live reports 0% is withLiveReport/queued on the outreach pipe. ' +
 	'Outreach Marketing sync (#5313 / #1730): jarvis_settings/marketing_sync must never write undefined (Firestore rejects it). When prospects/agencies/reports/agency-jarvis.json is missing, agency is null — not omitted as undefined (#4659). A stale Outreach synced KPI means the qa-lab-outreach Action sync failed; Upload of approved Instantly leads still stays with Carlos, but sync has to succeed so ready counts and command queue stay live. ' +
 	'Mac engagement browser sessions (#4523 / #4521): X, LinkedIn, Reddit and the other browser networks sign in on the Mac agent only. Prefer the storageState vault (agent.js session-status offline, snapshot after a good check, restore-sessions uses the vault first). When signed out after restore, harvest decrypted cookies with agent.js harvest --cdp 9222 from a headed Chrome — do not fight Chrome Cookies SQLite encryption or copy Cursor browser DBs. On HTTP 429/403 the agent holds the network ~12h; say wait, do not login-spam. Needs-you and signed-out pushes name those commands; Jarvis monitors mac.signedIn, mac.blocked, mac.vault and Mac heartbeat age. ' +
 	'Engagement modes (#1988/#4561): dry run (default) logs likes/reposts/follows and still posts approved replies; live carries likes/reposts/follows within caps; paused stops outbound writes. Replies need Approve/Edit/Dismiss (6h) except trend-safe autos when live. Never flip global live blindly — API nets first, then browser canaries. Pulse on Engagement is green/yellow/red for scout/Mac/Reddit/actions/approvals/caps. HN, DEV and Lobsters are trends-only; share is not an engagement action. ' +
@@ -1715,6 +1716,7 @@ function askSnapshot(snap, days) {
 					}
 				: null,
 			outreach: outreachAsk(e.outreach, s.outreachVisits),
+			marketingSync: marketingSyncAsk(e['marketing-sync']),
 			targets: targetsAsk(e.targets),
 			geoFlow: require('./jarvis-geo-flow').ask(e.geo),
 			mapPlanAndNextActions: require('./jarvis-geo-actions').askOf(e.geo),
@@ -1907,6 +1909,29 @@ function targetsAsk(tg) {
 }
 
 // Same shape as the page's snapshot().external.outreach.
+/** Compact marketing_sync for Ask (#5352): LinkedIn empty diagnosis without the full lead tables. */
+function marketingSyncAsk(sy) {
+	if (!sy || sy.ok === false) return sy && sy.error ? { error: String(sy.error).slice(0, 160) } : null;
+	const li = sy.linkedin || {};
+	const items = Array.isArray(li.items) ? li.items : [];
+	return {
+		at: sy.at || '',
+		stale: !!sy.stale,
+		needs: (sy.needs || []).slice(0, 6),
+		linkedin: {
+			date: li.date || '',
+			items: items.length,
+			sent: items.filter((p) => p && p.sent).length,
+			emptyStreak: li.emptyStreak || 0,
+			left: li.left || 0,
+			companyUrls: li.companyUrls || 0,
+			lastNonEmpty: li.lastNonEmpty || '',
+			why: li.why || '',
+		},
+		commandsPending: sy.commands && sy.commands.pending,
+	};
+}
+
 function outreachAsk(ou, visits) {
 	if (!ou || !ou.ok) return null;
 	const pipe = ou.pipeline && ou.pipeline.ok ? ou.pipeline : null;

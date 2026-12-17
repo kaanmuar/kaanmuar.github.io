@@ -383,6 +383,30 @@ test('linkedin snapshot diagnoses an empty day when the /in/ pool is exhausted (
 	assert.equal(out.emptyStreak, 1);
 	assert.equal(out.left, 0);
 	assert.equal(out.why, 'pool-exhausted-since-2026-11-03');
+	assert.equal(out.companyUrls, 0);
+});
+
+test('linkedin snapshot counts company URLs when the /in/ pool is exhausted (#5352)', () => {
+	const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mk-li-co-'));
+	fs.mkdirSync(path.join(dir, 'linkedin'));
+	fs.mkdirSync(path.join(dir, 'prospects'));
+	fs.writeFileSync(
+		path.join(dir, 'linkedin', '2026-12-16.md'),
+		'# LinkedIn, 2026-12-16\n\n## No connections today\n\nThe personal `/in/` pool is exhausted for now.\n'
+	);
+	fs.writeFileSync(
+		path.join(dir, 'prospects', 'week2-companies.csv'),
+		'segment,org,host,cc,country,language,contact_name,contact_title,email,linkedin_url,source,sequence,sender,trigger,status\nagency,Acme,acme.co,co,Colombia,es,,,info@acme.co,https://linkedin.com/company/acme,src,A,carlos,t,ready\nagency,Beta,beta.co,co,Colombia,es,Bob Lee,CEO,bob@beta.co,https://linkedin.com/in/bob-lee,src,A,carlos,t,ready\n'
+	);
+	fs.writeFileSync(
+		path.join(dir, 'linkedin', '2026-11-03.md'),
+		'## [ ] Bob Lee, CEO (Beta, CO)\n\n- Profile: [https://linkedin.com/in/bob-lee](https://linkedin.com/in/bob-lee)\n'
+	);
+	const out = sync.linkedin(dir);
+	assert.equal(out.items.length, 0);
+	assert.equal(out.companyUrls, 1);
+	assert.equal(out.left, 0);
+	assert.equal(out.why, 'pool-exhausted-company-urls-1');
 });
 
 test("the sync writes each working day's LinkedIn list once, from 07:00, never at weekends", () => {
