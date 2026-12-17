@@ -257,6 +257,7 @@ const JOB_NAMES = {
 	liveReportsScout: 'Live Reports scout',
 	urlRunScout: 'URL-run health scout',
 	pagesWeightScout: 'Pages weight scout',
+	marketingHealthScout: 'Marketing health scout',
 };
 
 /** True for a cron that fires more than once an hour or every hour. */

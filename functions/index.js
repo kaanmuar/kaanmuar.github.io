@@ -2744,6 +2744,19 @@ async function pagesWeightScoutJob() {
 
 exports.pagesWeightScout = scheduled(withMailAndGithub, 'pagesWeightScout', () => pagesWeightScoutJob());
 
+const marketingHealthScout = require('./marketing-health-scout');
+
+async function marketingHealthScoutJob() {
+	const out = await marketingHealthScout.run({
+		db: getFirestore(),
+		now: Date.now(),
+	});
+	console.log('Marketing health scout: ' + (out && out.summary ? out.summary : JSON.stringify(out)));
+	return out;
+}
+
+exports.marketingHealthScout = scheduled(withMailAndGithub, 'marketingHealthScout', () => marketingHealthScoutJob());
+
 const urlRunScout = require('./url-run-scout');
 const URL_RUN_SCOUT_TICKET = 5044;
 const withUrlRunScout = functions.runWith({

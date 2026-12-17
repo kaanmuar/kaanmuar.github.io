@@ -88,6 +88,12 @@ const JOBS = [
 		gap: 26,
 		what: "Pages weight scout (#4740): read assets/pages-weight.json and the newest Pages run; warn before GitHub's 1 GiB cap, name the heaviest group and its Release offload, open one issue when Pages needs work; learn privately",
 	},
+	{
+		job: 'marketingHealthScout',
+		cron: '25 7,11,15,19 * * *',
+		gap: 6,
+		what: 'Marketing health scout (#5352): continuous watch of marketing_sync LinkedIn empty streak / company URL pool and outreach Live Report coverage; also reflects after each outreach marketing_sync write; learn privately and ask when the /in/ pool stays exhausted',
+	},
 	{ job: 'diagnoseReviewFailures', cron: '0 6 * * *', gap: 26, what: "Probe why yesterday's failed reviews failed" },
 	{ job: 'rerunReviewFailures', cron: '30 6 * * *', gap: 26, what: 'Re-run failed reviews a fix now covers' },
 	{

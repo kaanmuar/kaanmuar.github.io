@@ -88,6 +88,11 @@ fun ScoutsScreen(s: UiState, vm: JarvisViewModel, modifier: Modifier = Modifier)
             ExtRowList(block.objs("rows"), "Pages artifact vs the 1 GiB cap; heavy groups ride the batch Release (#4740).")
         }
 
+        ExtSectionPanel("scouts-marketing-health", "Marketing health", data.obj("marketing-health"), "Marketing health scout idle.") { block ->
+            block.str("summary")?.let { Muted(it) }
+            ExtRowList(block.objs("rows"), "LinkedIn day empty streak + company URL pool (#5352).")
+        }
+
         ExtSectionPanel("scouts-repo-clones", "Repo clones", data.obj("repo-clones"), "Repo clone scout idle.") { block ->
             block.str("summary")?.let { Muted(it) }
             ExtRowList(block.objs("rows"), "Blindar fork / canary radar (#4903 / #4988).")

@@ -22,6 +22,7 @@ test('SCOUTS and ask cadences are defined', () => {
 		'pages-weight',
 		'url-run',
 		'repo-clones',
+		'marketing-health',
 	]);
 	for (const scout of Learn.SCOUTS) assert.ok(Learn.ASK_EVERY_MS[scout] >= 86400000);
 	assert.equal(Learn.normalizeScout('field'), 'field-sweep');
@@ -30,6 +31,8 @@ test('SCOUTS and ask cadences are defined', () => {
 	assert.equal(Learn.normalizeScout('pages'), 'pages-weight');
 	assert.equal(Learn.normalizeScout('url-run-scout'), 'url-run');
 	assert.equal(Learn.normalizeScout('clones'), 'repo-clones');
+	assert.equal(Learn.normalizeScout('marketing'), 'marketing-health');
+	assert.equal(Learn.normalizeScout('linkedin-health'), 'marketing-health');
 });
 
 test('tool learnFile asks about candidates with decision options (private)', () => {
@@ -251,6 +254,41 @@ test('url-run learns a soft-403 and asks to fix (#5044)', () => {
 		assert.deepEqual(
 			q.options.map((o) => o.id),
 			['fix', 'ticket', 'ignore', 'later']
+		);
+	} finally {
+		Learn.DIR = prev;
+	}
+});
+
+test('marketing-health learns pool exhaustion and asks to refill or scrape (#5352)', () => {
+	const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'scout-learn-'));
+	const prev = Learn.DIR;
+	Learn.DIR = dir;
+	try {
+		const learned = Learn.learnFile(
+			'marketing-health',
+			{
+				ok: false,
+				level: 'exhausted',
+				why: 'LinkedIn pool exhausted since 2026-11-17 · 21 empty working-day files · 103 company URLs',
+				playbook: 'Scrape personal linkedin.com/in/ URLs for company-only rows.',
+				emptyStreak: 21,
+				companyUrls: 103,
+				left: 0,
+				items: 0,
+				date: '2026-12-16',
+			},
+			NOW
+		);
+		const slice = learned.slice;
+		assert.equal(slice.scout, 'marketing-health');
+		assert.ok(slice.lessons.some((l) => /exhausted/i.test(l)));
+		assert.ok(slice.exceptions.some((e) => e.id === 'linkedin-no-company-as-in'));
+		const q = slice.openQuestions.find((x) => x.id === 'marketing-health:linkedin:exhausted');
+		assert.ok(q);
+		assert.deepEqual(
+			q.options.map((o) => o.id),
+			['refill-in', 'scrape-company', 'ignore', 'later']
 		);
 	} finally {
 		Learn.DIR = prev;

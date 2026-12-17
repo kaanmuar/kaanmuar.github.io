@@ -25,6 +25,7 @@ const SCOUTS = [
 	'pages-weight',
 	'url-run',
 	'repo-clones',
+	'marketing-health',
 ];
 const ASK_EVERY_MS = {
 	tool: 5 * DAY,
@@ -39,6 +40,7 @@ const ASK_EVERY_MS = {
 	'pages-weight': 5 * DAY,
 	'url-run': 1 * DAY,
 	'repo-clones': 5 * DAY,
+	'marketing-health': 1 * DAY,
 };
 
 /** Private data branches Jarvis github-work pulls into Firestore when FIREBASE_SA is missing (#5090 / #4714). */
@@ -138,6 +140,12 @@ const OPTIONS = {
 		{ id: 'ignore', label: 'Ignore fork' },
 		{ id: 'later', label: 'Ask later' },
 	],
+	'marketing-health': [
+		{ id: 'refill-in', label: 'Refill /in/ CSVs' },
+		{ id: 'scrape-company', label: 'Scrape company URLs' },
+		{ id: 'ignore', label: 'Ignore' },
+		{ id: 'later', label: 'Ask later' },
+	],
 };
 
 function withOptions(scout, q) {
@@ -171,6 +179,7 @@ function normalizeScout(name) {
 	if (s === 'pages' || s === 'pages-size') return 'pages-weight';
 	if (s === 'url-run-scout' || s === 'urlrun' || s === 'url-report') return 'url-run';
 	if (s === 'clones' || s === 'clone-scout' || s === 'blindar-clones') return 'repo-clones';
+	if (s === 'marketing' || s === 'linkedin-health' || s === 'mk-health') return 'marketing-health';
 	return SCOUTS.includes(s) ? s : 'tool';
 }
 
@@ -786,6 +795,77 @@ function analyze(scout, stats, prior, now) {
 				text: 'High-score lookalike ' + top + ' (score ' + topScore + '). Review for engine code, ticket, or ignore?',
 				why: 'ranked lookalike above soft threshold',
 			});
+	} else if (scout === 'marketing-health') {
+		const level = String(s.level || 'ok');
+		const streak = Number(s.emptyStreak) || 0;
+		const company = Number(s.companyUrls) || 0;
+		const left = Number(s.left) || 0;
+		const items = Number(s.items) || 0;
+		const livePct = s.livePct;
+		if (s.ok === false) {
+			lessons.push(
+				'Marketing LinkedIn unhealthy (' +
+					level +
+					'): ' +
+					text(s.why || '', 160) +
+					(streak ? ' · streak ' + streak : '') +
+					(company ? ' · ' + company + ' company URLs' : '')
+			);
+			if (level === 'exhausted' || level === 'empty')
+				lessons.push(
+					'Day list stays empty until week*.csv gains new contact_name + linkedin.com/in/ rows; company /company/ URLs need a personal scrape (#5352 / #3572).'
+				);
+			if (level === 'settle' && left)
+				lessons.push(
+					left + ' personal /in/ prospects wait; linkedin-day.py should refill after CSV settle under lock.'
+				);
+			if (livePct === 0)
+				lessons.push('Live-report coverage on the outreach queue is 0% — Marketing health REPORTS ring.');
+		} else if (items)
+			lessons.push('LinkedIn day has ' + items + ' people' + (s.date ? ' on ' + text(s.date, 10) : '') + '.');
+		else lessons.push('Marketing LinkedIn quiet/ok this pass.');
+		odds.push({
+			id: 'linkedin-refill',
+			p: s.ok === false ? (company || left ? 0.8 : 0.55) : 0.12,
+			claim:
+				s.ok === false
+					? company
+						? company + ' company URLs may unlock a refill after personal /in/ scrape'
+						: left
+							? left + ' /in/ rows should appear on the next settled sync'
+							: 'LinkedIn day stays empty until new /in/ prospects land'
+					: 'LinkedIn day list is healthy',
+		});
+		exceptions.push({
+			id: 'linkedin-no-company-as-in',
+			reason:
+				'linkedin-day.py never treats /company/ or /school/ as connect targets; only personal /in/ fills the day file.',
+		});
+		knowledge.push({
+			key: 'marketing-health:linkedin',
+			text:
+				level +
+				(s.date ? ' · ' + text(s.date, 10) : '') +
+				' · items ' +
+				items +
+				' · streak ' +
+				streak +
+				' · company ' +
+				company +
+				(Number.isFinite(livePct) ? ' · live ' + livePct + '%' : ''),
+			at,
+		});
+		if (s.ok === false && (streak >= 3 || level === 'exhausted' || level === 'settle'))
+			questions.push({
+				id: 'marketing-health:linkedin:' + level,
+				text:
+					'LinkedIn day empty' +
+					(streak ? ' for ' + streak + ' working days' : '') +
+					(company ? ' with ' + company + ' company URLs waiting' : '') +
+					(left ? ' and ' + left + ' /in/ still unlisted' : '') +
+					'. Refill /in/ CSVs, scrape company URLs, ignore, or ask later?',
+				why: text(s.playbook || s.why || 'LinkedIn pool', 200),
+			});
 	}
 
 	const lastAsk = prior && prior.askedAt ? Date.parse(prior.askedAt) : 0;
@@ -1011,6 +1091,7 @@ const SCOUT_SHORT = {
 	'pages-weight': 'Pages weight',
 	'url-run': 'URL run',
 	'repo-clones': 'Repo clones',
+	'marketing-health': 'Marketing',
 };
 
 /**
