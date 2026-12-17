@@ -6,7 +6,6 @@ import android.content.pm.PackageManager
 import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
-import android.view.WindowManager
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
@@ -60,11 +59,8 @@ class MainActivity : FragmentActivity() {
         whatsNew = if (savedInstanceState == null) WhatsNew.take(this) else savedInstanceState.getStringArrayList(WHATS_NEW)
         setContent {
             JarvisTheme {
-                // #4528: blank Recents/screenshots while the vault lock UI (and biometric sheet) is up.
-                SideEffect {
-                    if (locked) window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
-                    else window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
-                }
+                // #4528/#5377: blank Recents while locked; never FLAG_SECURE (blocks the screenshot gesture).
+                SideEffect { ScreenPrivacy.apply(this@MainActivity, sensitive = locked) }
                 Backdrop {
                     val s by vm.state.collectAsStateWithLifecycle()
                     val form = LocalForm.current
