@@ -333,6 +333,40 @@ function fakeClient(recent = []) {
 }
 const gate = (held) => async (batch, slug) => ({ why: held.includes(slug) ? 'not on the hub' : null });
 
+test('instagram-story posts when the story JPG is only on the batch Release, not on disk (#5361)', async () => {
+	const root = fs.mkdtempSync(path.join(os.tmpdir(), 'open-social-story-'));
+	const dir = path.join(root, 'media/social-posts/auto-2026-12-16');
+	fs.mkdirSync(dir, { recursive: true });
+	fs.writeFileSync(path.join(dir, 'captions.json'), JSON.stringify({ '01-u-x': { x: 'X', lang: 'en' } }));
+	fs.writeFileSync(
+		path.join(dir, 'calendar.csv'),
+		'Date,Time,Channel,Post,Asset\n2026-12-16,10:00,instagram-story,01-u-x,story/01-u-x.jpg\n'
+	);
+	const [story] = q.posts('auto-2026-12-16', root, 'instagram-story');
+	assert.match(story.url, /\/releases\/download\/auto-2026-12-16\/story-01-u-x\.jpg$/);
+	assert.equal(fs.existsSync(story.image), false);
+	const book = ledger.empty();
+	const sent = [];
+	const client = {
+		login: async () => 'instagram.com/qaurlreview',
+		recent: async () => [],
+		post: async (p) => {
+			sent.push(p);
+			return { id: 'ig-story-1', url: 'https://www.instagram.com/stories/qaurlreview/1' };
+		},
+	};
+	const counts = await q.run('instagram-story', client, [story], book, {
+		live: true,
+		now: story.at + 60e3,
+		gate: async () => ({ why: null }),
+	});
+	assert.deepEqual(
+		{ posted: counts.posted, held: counts.held, failed: counts.failed },
+		{ posted: 1, held: 0, failed: 0 }
+	);
+	assert.equal(sent[0].url, story.url);
+});
+
 test('run skips what the ledger or the account already has, holds what the hub lacks, and stops at PER_RUN', async () => {
 	const book = ledger.empty();
 	ledger.record(book, 'auto-2026-10-25/sent', {
