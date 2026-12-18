@@ -194,8 +194,9 @@
     "profile": "Facebook Page",
     "id": "30007612562255758",
     "at": "2026-12-17T22:43:19.202Z",
-    "result": "queued",
-    "checked": "2026-12-17T22:23:27.240Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/30007612562255758",
+    "checked": "2026-12-18T01:24:10.619Z"
    }
   ],
   "auto-2026-10-23/01-u-pirouline-com": [
@@ -835,8 +836,9 @@
     "profile": "Facebook Page",
     "id": "1140779478577867",
     "at": "2026-12-17T23:13:27.334Z",
-    "result": "queued",
-    "checked": "2026-12-17T22:23:35.871Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1140779478577867",
+    "checked": "2026-12-18T01:24:10.619Z"
    }
   ],
   "auto-2026-11-05/01-u-houm-com": [
@@ -5876,6 +5878,126 @@
     "checked": "2026-12-17T22:23:46.526Z"
    }
   ],
+  "auto-2026-12-18/01-u-oblab-it": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "970051049375634",
+    "at": "2026-12-19T20:35:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-18T01:24:18.922Z"
+   }
+  ],
+  "auto-2026-12-18/02-u-obucametro-rs": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1593231809490731",
+    "at": "2026-12-18T23:25:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-18T01:24:27.240Z"
+   }
+  ],
+  "auto-2026-12-18/03-u-oceancaboverde-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "3802572489899641",
+    "at": "2026-12-19T23:23:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-18T01:24:35.048Z"
+   }
+  ],
+  "auto-2026-12-18/04-u-oceanpacifics-cl": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "3804441039721832",
+    "at": "2026-12-19T17:46:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-18T01:24:42.653Z"
+   }
+  ],
+  "auto-2026-12-18/05-u-octopusenergy-it": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1802227064415966",
+    "at": "2026-12-20T18:06:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-18T01:24:48.128Z"
+   }
+  ],
+  "auto-2026-12-18/06-u-oculto-cl": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2087981651838089",
+    "at": "2026-12-18T22:00:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-18T01:24:56.039Z"
+   }
+  ],
+  "auto-2026-12-18/07-u-odldentalclinic-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2748147075602518",
+    "at": "2026-12-20T19:31:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-18T01:25:04.762Z"
+   }
+  ],
+  "auto-2026-12-18/08-u-odontine-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1124031110595271",
+    "at": "2026-12-21T18:53:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-18T01:25:12.546Z"
+   }
+  ],
+  "auto-2026-12-18/09-u-odontoandrauss-com-py": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2299302557654782",
+    "at": "2026-12-21T20:16:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-18T01:25:20.287Z"
+   }
+  ],
+  "auto-2026-12-18/10-u-odontoarte-com-py": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1493032252970471",
+    "at": "2026-12-22T20:32:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-18T01:25:27.860Z"
+   }
+  ],
+  "auto-2026-12-18/11-u-odontologamariamarin-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1642209547066199",
+    "at": "2026-12-22T21:54:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-18T01:25:35.499Z"
+   }
+  ],
+  "auto-2026-12-18/12-u-odontoavila-com-ve": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "3309146312782605",
+    "at": "2026-12-18T23:25:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-18T01:25:42.473Z"
+   }
+  ],
   "battle-vs-2026-11/01-vs-seo-scorecard": [
    {
     "channel": "facebook",
@@ -6264,8 +6386,9 @@
     "profile": "Facebook Page",
     "id": "2311941022703891",
     "at": "2026-12-18T00:13:46.864Z",
-    "result": "queued",
-    "checked": "2026-12-17T22:23:54.681Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/2311941022703891",
+    "checked": "2026-12-18T01:24:10.619Z"
    }
   ],
   "evergreen-2026-11/06-sri": [
@@ -7896,8 +8019,9 @@
     "profile": "Facebook Page",
     "id": "1539065174702718",
     "at": "2026-12-18T00:43:54.808Z",
-    "result": "queued",
-    "checked": "2026-12-17T22:24:08.087Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1539065174702718",
+    "checked": "2026-12-18T01:24:10.619Z"
    }
   ],
   "runs-2026-10/06-transmilenio": [
