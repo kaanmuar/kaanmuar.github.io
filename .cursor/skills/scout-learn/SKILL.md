@@ -29,12 +29,13 @@ Jarvis **Learn** tab (web + Android) shows all scouts live and lets Carlos decid
 | `pages-weight` | `functions/pages-weight-scout.js` (cloud `pagesWeightScout`; read-only `scripts/pages-weight-scout.js`) | Firestore `jarvis_settings/scout-learn-pages-weight` |
 | `marketing-health` | `functions/marketing-health-scout.js` (cloud `marketingHealthScout`; also after each `marketing_sync` write) | Firestore `jarvis_settings/scout-learn-marketing-health` |
 | `repo-clones` | `scripts/repo-clone-scout.js` | Firestore (+ `repo-clone-scout-data`) |
+| `destacadas` | Mac `scripts/engagement-browser/agent.js highlights monitor` (#5362 / #5380) | Firestore via `learnFile`+`syncFile` from the Mac |
 
 When CI lacks `FIREBASE_SERVICE_ACCOUNT`, workflows push learn JSON with `scripts/scout-learn-push.sh`; Jarvis `scoutPart` pullLearn syncs every `LEARN_BRANCHES` entry (#5090).
 
-Cadence (`ASK_EVERY_MS`, #5340): tool 5d, engagement 1d, field-sweep/trending 2d, hound 1d, buffer-media 1d, promoter/agency-prospect 5d, live-reports 1d, pages-weight 5d, marketing-health 1d, repo-clones 5d. LinkedIn empty streak / company URL pool → Learn asks refill vs scrape (#5352).
+Cadence (`ASK_EVERY_MS`, #5340): tool 5d, engagement 1d, field-sweep/trending 2d, hound 1d, buffer-media 1d, promoter/agency-prospect 5d, live-reports 1d, pages-weight 5d, marketing-health 1d, repo-clones 5d, Destacadas 1d (Mac monitor 4×/day). LinkedIn empty streak / company URL pool → Learn asks refill vs scrape (#5352). Destacadas missing trays → Learn asks remedia-live / ticket (#5380).
 
-**Coverage contract (#4714):** every `SCOUTS` id must appear in Jarvis health rows, Learn labels/panels (web+Android), and (for CLI scouts) a post-run `learnFile`+`syncFile` path with Firestore creds in CI. Aliases: `agency`→`agency-prospect`, `field`→`field-sweep`, `buffer`→`buffer-media`, `clones`→`repo-clones`, `marketing`→`marketing-health`.
+**Coverage contract (#4714):** every `SCOUTS` id must appear in Jarvis health rows, Learn labels/panels (web+Android), and (for CLI scouts) a post-run `learnFile`+`syncFile` path with Firestore creds in CI. Aliases: `agency`→`agency-prospect`, `field`→`field-sweep`, `buffer`→`buffer-media`, `clones`→`repo-clones`, `marketing`→`marketing-health`, `highlights`→`destacadas`.
 
 
 ## After a run

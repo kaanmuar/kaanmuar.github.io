@@ -23,6 +23,19 @@ on:
         description: 'List what is due, post nothing'
         type: boolean
         default: false
+      destacadas_budget:
+        description: 'Also Graph-publish N Instagram Stories for Destacadas fill (#5381); 0 skips'
+        type: string
+        default: '0'
+      destacadas_face:
+        description: 'Face for Destacadas Story publish (es=@qaurlreview)'
+        type: choice
+        options: ['es', 'en']
+        default: 'es'
+      destacadas_only:
+        description: 'Brand tray keys to fill (comma-separated). Empty = all five.'
+        type: string
+        default: 'tips,skits,runs,guide'
 
 concurrency:
   group: open-social
@@ -107,3 +120,62 @@ jobs:
           else
             echo "Nothing went out."
           fi
+
+  # Separate job so Destacadas publish is not skipped when open-social-queue exits non-zero (#5381).
+  destacadas:
+    if: ${{ inputs.destacadas_budget != '0' && inputs.destacadas_budget != '' && inputs.dry_run != true }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      FACE: ${{ inputs.destacadas_face }}
+      FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
+      INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+      FACEBOOK_PAGE_TOKEN_ES: ${{ secrets.FACEBOOK_PAGE_TOKEN_ES }}
+      INSTAGRAM_USER_ID_ES: ${{ secrets.INSTAGRAM_USER_ID_ES }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+      - name: Restore prior Destacadas queue (unique assets)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Keep used story-*.jpg names so the next publish never reuses them (#5381).
+          mkdir -p .destacadas-q
+          ART=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=destacadas-fill-queue&per_page=5" \
+            --jq '[.artifacts[] | select(.expired==false)][0].id' || true)
+          if [ -n "$ART" ] && [ "$ART" != "null" ]; then
+            gh api "repos/${{ github.repository }}/actions/artifacts/$ART/zip" > .destacadas-q/q.zip
+            unzip -o .destacadas-q/q.zip -d .destacadas-q
+            if [ -f .destacadas-q/destacadas-fill-queue.json ]; then
+              cp .destacadas-q/destacadas-fill-queue.json destacadas-fill-queue.json
+              echo "Restored prior queue ($(node -e "const q=require('./destacadas-fill-queue.json'); console.log((q.posts||[]).length)")) posts)"
+            else
+              echo '{"posts":[]}' > destacadas-fill-queue.json
+            fi
+          else
+            echo "No prior destacadas-fill-queue artifact"
+            echo '{"posts":[]}' > destacadas-fill-queue.json
+          fi
+      - name: Destacadas Story publish (#5381)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DESTACADAS_FILL_QUEUE: ${{ github.workspace }}/destacadas-fill-queue.json
+        run: |
+          ONLY_ARGS=()
+          if [ -n "${{ inputs.destacadas_only }}" ]; then
+            ONLY_ARGS=(--only "${{ inputs.destacadas_only }}")
+          fi
+          node scripts/engagement-browser/destacadas-fill.js publish \
+            --face "${{ inputs.destacadas_face }}" \
+            --per-tray 15 \
+            --budget "${{ inputs.destacadas_budget }}" \
+            "${ONLY_ARGS[@]}"
+      - name: Upload Destacadas fill queue
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: destacadas-fill-queue
+          path: destacadas-fill-queue.json
+          if-no-files-found: warn
