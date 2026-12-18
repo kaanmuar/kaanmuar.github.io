@@ -1,5 +1,5 @@
 {
- "since": "2026-12-18T18:06:39.220Z",
+ "since": "2026-12-18T18:52:32.343Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
@@ -948,14 +948,23 @@
   "solvd.com": "2026-12-18",
   "datarobot.com": "2026-12-18",
   "turing.com": "2026-12-18",
-  "softserveinc.com": "2026-12-18"
+  "softserveinc.com": "2026-12-18",
+  "publicisproduction.com": "2026-12-18",
+  "razorfish.com": "2026-12-18",
+  "firstfactory.com": "2026-12-18",
+  "raihanaconsulting.com": "2026-12-18",
+  "litethinking.com": "2026-12-18"
  },
  "recent": [
-  "ax-button-name--css-m-0",
+  "a11y-labels",
+  "seo-noindex",
   "an-firing",
-  "seo-external-links",
-  "an-firing",
-  "an-consent"
+  "seo-sitemap-offhost",
+  "seo-broken-links"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2026-12-18",
+  "count": 5,
+  "at": "2026-12-18T20:21:27.491Z"
+ }
 }

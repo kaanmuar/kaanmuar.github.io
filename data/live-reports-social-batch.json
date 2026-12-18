@@ -1,0 +1,172 @@
+{
+ "batch": "auto-2026-12-18",
+ "at": "2026-12-18T20:21:27.490Z",
+ "posts": [
+  {
+   "id": "u-publicisproduction-com",
+   "host": "publicisproduction.com",
+   "title": [
+    "publicisproduction.com: {overall}.",
+    "*The gap: broken links.*"
+   ],
+   "body": "Every external link that was checked answered, and AI answer and search crawlers may read the start page. But 1 internal link leads to an error.",
+   "action": "Check your own links after each release, and fix or redirect every one that answers 404.",
+   "tags": [
+    "SEO",
+    "BrokenLinks",
+    "QA"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-18T18:20:57.418Z",
+   "pages": 4,
+   "overall": 43,
+   "areas": {
+    "SEO": 10,
+    "GEO": 85,
+    "Analytics": 70,
+    "Security": 15,
+    "Accessibility": 2,
+    "Performance": 85
+   },
+   "fixLines": [
+    "// FN-06: Every page analyzed on…",
+    "// expect(…) — open the report for the full Playwright sample"
+   ],
+   "caseId": "FN-06",
+   "status": "pending"
+  },
+  {
+   "id": "u-razorfish-com",
+   "host": "razorfish.com",
+   "title": [
+    "razorfish.com: {overall}.",
+    "*The gap: the sitemap host.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 216 sitemap URLs point at another host or scheme.",
+   "action": "Serve sitemap.xml from the same host as the pages it lists, and name it in robots.txt.",
+   "tags": [
+    "SEO",
+    "Sitemap",
+    "RobotsTxt"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-18T18:21:14.851Z",
+   "pages": 20,
+   "overall": 55,
+   "areas": {
+    "SEO": 64,
+    "GEO": 85,
+    "Analytics": 25,
+    "Security": 61,
+    "Accessibility": 15,
+    "Performance": 73
+   },
+   "fixLines": [
+    "// SEO-03: A sitemap for www.razorfish.com is…",
+    "expect(await res.text()).toMatch(/^sitemap:/im);"
+   ],
+   "caseId": "SEO-03",
+   "status": "pending"
+  },
+  {
+   "id": "u-firstfactory-com",
+   "host": "firstfactory.com",
+   "title": [
+    "firstfactory.com: {overall}.",
+    "*The gap: measurement.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking starts on load and no banner asks first.",
+   "action": "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads. Block third-party embeds until the visitor agrees.",
+   "tags": [
+    "Analytics",
+    "QA",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-18T18:52:20.237Z",
+   "pages": 20,
+   "overall": 83,
+   "areas": {
+    "SEO": 91,
+    "GEO": 88,
+    "Analytics": 66,
+    "Security": 77,
+    "Accessibility": 89,
+    "Performance": 85
+   },
+   "fixLines": [
+    "// AN-01: Analytics tags on firstfactory.com…",
+    "// expect(…) — open the report for the full Playwright sample"
+   ],
+   "caseId": "AN-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-raihanaconsulting-com",
+   "host": "raihanaconsulting.com",
+   "title": [
+    "raihanaconsulting.com: {overall}.",
+    "*The gap: noindex.*"
+   ],
+   "body": "Every external link that was checked answered, and AI answer and search crawlers may read the start page. But the start page tells search engines not to index it.",
+   "action": "Review every noindex on purpose, and remove it from pages you want found.",
+   "tags": [
+    "SEO",
+    "SERP",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-18T18:52:31.441Z",
+   "pages": 7,
+   "overall": 60,
+   "areas": {
+    "SEO": 0,
+    "GEO": 80,
+    "Analytics": 74,
+    "Security": 45,
+    "Accessibility": 73,
+    "Performance": 91
+   },
+   "fixLines": [
+    "// SEO-04: The robots meta tag on…",
+    "// expect(…) — open the report for the full Playwright sample"
+   ],
+   "caseId": "SEO-04",
+   "status": "pending"
+  },
+  {
+   "id": "u-litethinking-com",
+   "host": "litethinking.com",
+   "title": [
+    "litethinking.com: {overall}.",
+    "*The gap: form labels.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 22 form controls have no label.",
+   "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
+   "tags": [
+    "Accessibility",
+    "Forms",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-18T18:52:32.260Z",
+   "pages": 6,
+   "overall": 45,
+   "areas": {
+    "SEO": 39,
+    "GEO": 77,
+    "Analytics": 70,
+    "Security": 16,
+    "Accessibility": 0,
+    "Performance": 77
+   },
+   "fixLines": [
+    "// FM-01: Fields on litethinking.com/es/ have…",
+    "await page.goto(BASE + \"/es/\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "FM-01",
+   "status": "pending"
+  }
+ ]
+}

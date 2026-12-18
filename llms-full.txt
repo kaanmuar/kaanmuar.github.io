@@ -43,7 +43,7 @@ Carlos A. Muñoz, Bogotá, Colombia, is responsible for the service and its reco
 - [Comparison next to 15 site checkers](https://carlosandmunoz.com/qa-review-vs.html): feature-by-feature table and pricing alongside Sucuri, Wordfence, MxToolbox, HTTP Observatory, SecurityHeaders.com, SSL Labs, PageSpeed Insights, GTmetrix, Pingdom, Semrush, Ahrefs, Detectify, UpGuard, SiteGround, and Hostinger
 - [Facts](https://carlosandmunoz.com/qa-review.html#service-facts)
 - [Sample report, the review of automationexercise.com, a public site built for practicing test automation](https://carlosandmunoz.com/qa-review.html?sample=1)
-- [Live reports](https://carlosandmunoz.com/qa-review.html#live-reports): 6596 real public sites analyzed by the review, with new requested reviews added daily, tagged by sector, scope (worldwide, national, regional, local), country, and test type, view and share only
+- [Live reports](https://carlosandmunoz.com/qa-review.html#live-reports): 6601 real public sites analyzed by the review, with new requested reviews added daily, tagged by sector, scope (worldwide, national, regional, local), country, and test type, view and share only
 - [Social](https://carlosandmunoz.com/qa-review-social.html): every tip, site review and clip posted on YouTube, TikTok, LinkedIn, X and Facebook, in one feed, with captions to copy and images to download; also in [Spanish](https://carlosandmunoz.com/qa-review-social-es.html), [Portuguese](https://carlosandmunoz.com/qa-review-social-pt.html), [German](https://carlosandmunoz.com/qa-review-social-de.html), [French](https://carlosandmunoz.com/qa-review-social-fr.html) and [Italian](https://carlosandmunoz.com/qa-review-social-it.html), and as [JSON](https://carlosandmunoz.com/assets/social/feed.json), each post has its own page under https://carlosandmunoz.com/social/ (in the language it is written in), an [RSS feed](https://carlosandmunoz.com/assets/social/rss.xml) per language (rss-es.xml, rss-pt.xml, rss-de.xml, rss-fr.xml, rss-it.xml) and a [sitemap](https://carlosandmunoz.com/sitemap-social.xml) of post images and clips
 - [Privacy and disclaimers](https://carlosandmunoz.com/qa-review-legal.html): what is stored, for how long, who receives it, and how to ask for a copy or deletion
 - Languages: English, Spanish, Portuguese, German, French, Italian.
@@ -303,7 +303,7 @@ One public address. A soft preview or a full run. Six scores. A list your team c
 
 ## Live reports (https://carlosandmunoz.com/qa-review.html#live-reports)
 
-As of 2026-12-18, the series holds 6596 public sites in 27 sectors, analyzed by QA-lab URL Review since 2026-10-19 (up to 100 pages each); new requested reviews are added in a daily batch. Average overall score 60; area averages: SEO 65, GEO 82, Analytics 67, Security 34, Accessibility 53, Performance 64. Reports are view and share only; each link opens one report with its six area scores and findings. A score is a snapshot of one public analysis, not a certification.
+As of 2026-12-18, the series holds 6601 public sites in 27 sectors, analyzed by QA-lab URL Review since 2026-10-19 (up to 100 pages each); new requested reviews are added in a daily batch. Average overall score 60; area averages: SEO 65, GEO 82, Analytics 67, Security 34, Accessibility 53, Performance 64. Reports are view and share only; each link opens one report with its six area scores and findings. A score is a snapshot of one public analysis, not a certification.
 
 Site | Sector | Scope | Place | Analyzed | Overall | Report
 sevielectro.com |  | National | EC | 2026-11-07 | 96 | https://carlosandmunoz.com/qa-review.html?live=u-sevielectro-com
@@ -465,6 +465,7 @@ didit.me |  | Requested | ES | 2026-11-29 | 83 | https://carlosandmunoz.com/qa-r
 elc.edu |  | National | National | 2026-11-16 | 83 | https://carlosandmunoz.com/qa-review.html?live=u-elc-edu
 elektro-bs.at |  | Requested | AT | 2026-12-01 | 83 | https://carlosandmunoz.com/qa-review.html?live=u-elektro-bs-at
 emergencydentistnw11.com |  | Requested | GB | 2026-12-02 | 83 | https://carlosandmunoz.com/qa-review.html?live=u-emergencydentistnw11-com
+firstfactory.com |  | Requested | Requested | 2026-12-18 | 83 | https://carlosandmunoz.com/qa-review.html?live=u-firstfactory-com
 firststrikeelectrical.co.uk |  | Requested | GB | 2026-12-04 | 83 | https://carlosandmunoz.com/qa-review.html?live=u-firststrikeelectrical-co-uk
 fontanerosenmadrid.eu |  | Requested | ES | 2026-12-04 | 83 | https://carlosandmunoz.com/qa-review.html?live=u-fontanerosenmadrid-eu
 hotelcolonialcr.com |  | National | CR | 2026-11-29 | 83 | https://carlosandmunoz.com/qa-review.html?live=u-hotelcolonialcr-com
@@ -3616,6 +3617,7 @@ qrioso.do |  | National | DO | 2026-12-07 | 60 | https://carlosandmunoz.com/qa-r
 qtvalga.com |  | National | SV | 2026-12-15 | 60 | https://carlosandmunoz.com/qa-review.html?live=u-qtvalga-com
 qwickbirr.com |  | National | ET | 2026-11-03 | 60 | https://carlosandmunoz.com/qa-review.html?live=u-qwickbirr-com
 radioatlantique.com |  | National | National | 2026-11-14 | 60 | https://carlosandmunoz.com/qa-review.html?live=u-radioatlantique-com
+raihanaconsulting.com |  | Requested | Requested | 2026-12-18 | 60 | https://carlosandmunoz.com/qa-review.html?live=u-raihanaconsulting-com
 rakuten.com |  | National | National | 2026-11-16 | 60 | https://carlosandmunoz.com/qa-review.html?live=u-rakuten-com
 realestatecaribe.com |  | National | CW | 2026-11-08 | 60 | https://carlosandmunoz.com/qa-review.html?live=u-realestatecaribe-com
 refriamerica.com |  | National | VE | 2026-11-09 | 60 | https://carlosandmunoz.com/qa-review.html?live=u-refriamerica-com
@@ -4653,6 +4655,7 @@ q.com |  | National | National | 2026-11-09 | 55 | https://carlosandmunoz.com/qa
 questionsconnect.com |  | National | KY | 2026-10-28 | 55 | https://carlosandmunoz.com/qa-review.html?live=u-questionsconnect-com
 quicentro.com |  | National | National | 2026-11-19 | 55 | https://carlosandmunoz.com/qa-review.html?live=u-quicentro-com
 rackspace.com |  | National | National | 2026-11-16 | 55 | https://carlosandmunoz.com/qa-review.html?live=u-rackspace-com
+razorfish.com |  | Requested | Requested | 2026-12-18 | 55 | https://carlosandmunoz.com/qa-review.html?live=u-razorfish-com
 realdent.com.mx |  | National | MX | 2026-11-04 | 55 | https://carlosandmunoz.com/qa-review.html?live=u-realdent-com-mx
 reale-gourmet.com |  | National | AR | 2026-11-12 | 55 | https://carlosandmunoz.com/qa-review.html?live=u-reale-gourmet-com
 redchapina.com |  | National | National | 2026-12-10 | 55 | https://carlosandmunoz.com/qa-review.html?live=u-redchapina-com
@@ -6146,6 +6149,7 @@ legalmente.cl |  | Requested | CL | 2026-12-12 | 45 | https://carlosandmunoz.com
 lidl.de |  | Requested | DE | 2026-12-12 | 45 | https://carlosandmunoz.com/qa-review.html?live=u-lidl-de
 limahouse.com.pe |  | Requested | PE | 2026-12-12 | 45 | https://carlosandmunoz.com/qa-review.html?live=u-limahouse-com-pe
 limango.de |  | Requested | DE | 2026-12-12 | 45 | https://carlosandmunoz.com/qa-review.html?live=u-limango-de
+litethinking.com |  | Requested | Requested | 2026-12-18 | 45 | https://carlosandmunoz.com/qa-review.html?live=u-litethinking-com
 lokhoubuy.com |  | National | National | 2026-11-16 | 45 | https://carlosandmunoz.com/qa-review.html?live=u-lokhoubuy-com
 lwplumbingandheatingsolutions.co.uk |  | Requested | GB | 2026-12-13 | 45 | https://carlosandmunoz.com/qa-review.html?live=u-lwplumbingandheatingsolutions-co-uk
 melapelacomics.com |  | Requested | ES | 2026-12-14 | 45 | https://carlosandmunoz.com/qa-review.html?live=u-melapelacomics-com
@@ -6349,6 +6353,7 @@ paseolagaleriahotel.com |  | National | PY | 2026-11-25 | 43 | https://carlosand
 plataconplatica.com |  | National | National | 2026-12-18 | 43 | https://carlosandmunoz.com/qa-review.html?live=u-plataconplatica-com
 poops.pl.ua |  | National | UA | 2026-11-12 | 43 | https://carlosandmunoz.com/qa-review.html?live=u-poops-pl-ua
 prisma23.ru |  | National | RU | 2026-11-04 | 43 | https://carlosandmunoz.com/qa-review.html?live=u-prisma23-ru
+publicisproduction.com |  | Requested | Requested | 2026-12-18 | 43 | https://carlosandmunoz.com/qa-review.html?live=u-publicisproduction-com
 pullandbear.com |  | National | National | 2026-12-05 | 43 | https://carlosandmunoz.com/qa-review.html?live=u-pullandbear-com
 remaxcentralcr.com |  | National | CR | 2026-12-02 | 43 | https://carlosandmunoz.com/qa-review.html?live=u-remaxcentralcr-com
 riorise.com |  | National | BR | 2026-11-01 | 43 | https://carlosandmunoz.com/qa-review.html?live=u-riorise-com

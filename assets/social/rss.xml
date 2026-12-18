@@ -208,6 +208,93 @@ A baseline, not a ruling.
       <media:content url="https://carlosandmunoz.com/media/social-posts/blow-push-free-first-2026-12/feed/10-free-10-print.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
+      <title>CVE-2026-133146: PingAM — Ping Identity PingAM Incomplete List of Disallowed Inputs Vulnerability</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-133146-pingam-ping-identity-pingam-incomplete-list-.html</link>
+      <guid isPermaLink="false">pick/cve-2026-133146-pingam-ping-identity-pingam-incomplete-list-</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>Ping Identity PingAM contains an incomplete list of disallowed inputs vulnerability that could allow an attacker to register a username matching a reserved identity and gain temporary, unintended elevated access. The issue affects default, unhardened self-hosted deployments when self-service registration is exposed in the top-level realm, including certain deployments using PingIDM or ForgeOps.
+
+Via CISA KEV, by Ping Identity, 2026-12-17.
+
+https://www.cve.org/CVERecord?id=CVE-2026-133146</description>
+      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>CVE-2026-151754: Email Security Gateway (ESG) — Barracuda Email Security Gateway OS Command Injection Vulnerability</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-151754-email-security-gateway-esg-barracuda-email-s.html</link>
+      <guid isPermaLink="false">pick/cve-2026-151754-email-security-gateway-esg-barracuda-email-s</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>Barracuda Email Security Gateway (ESG) contains an OS command injection vulnerability that allows an unauthenticated remote attacker with access to the web interface to execute arbitrary operating system commands. Successful exploitation may result in root-level access to the appliance.
+
+Via CISA KEV, by Barracuda Networks, 2026-12-17.
+
+https://www.cve.org/CVERecord?id=CVE-2026-151754</description>
+      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>CVE-2026-154269: Core — Drupal Core Missing Authorization Vulnerability</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-154269-core-drupal-core-missing-authorization-vulne.html</link>
+      <guid isPermaLink="false">pick/cve-2026-154269-core-drupal-core-missing-authorization-vulne</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>Drupal Core contains a missing authorization vulnerability in the JSON:API component that does not sufficiently enforce access restrictions on certain data and values. An unauthenticated remote attacker could exploit this vulnerability to access and disclose information that should otherwise be restricted.
+
+Via CISA KEV, by Drupal, 2026-12-17.
+
+https://www.cve.org/CVERecord?id=CVE-2026-154269</description>
+      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>CVE-2026-58072: Service Provider Console — Veeam Service Provider Console Path Traversal Vulnerability</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-58072-service-provider-console-veeam-service-provid.html</link>
+      <guid isPermaLink="false">pick/cve-2026-58072-service-provider-console-veeam-service-provid</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>Veeam Service Provider Console contains a path traversal vulnerability that could allow an attacker to write arbitrary files to the management server, potentially resulting in remote code execution.
+
+Via CISA KEV, by Veeam, 2026-12-16.
+
+https://www.cve.org/CVERecord?id=CVE-2026-58072</description>
+      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>Google to pay $1B, let schools opt out of AI mode in FTC settlement</title>
+      <link>https://carlosandmunoz.com/social/pick/google-to-pay-1b-let-schools-opt-out-of-ai-mode-in-ftc-settl.html</link>
+      <guid isPermaLink="false">pick/google-to-pay-1b-let-schools-opt-out-of-ai-mode-in-ftc-settl</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>GEO</category>
+      <description>Via Hacker News, by malshe, 2026-12-16.
+
+https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/</description>
+      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>意外と多い「GPTBot・PerplexityBot」ブロック問題：3秒でAIクローラー許可状況とllms.txtを診断するツールを作った</title>
+      <link>https://carlosandmunoz.com/social/pick/gptbot-perplexitybot-3-ai-llms-txt.html</link>
+      <guid isPermaLink="false">pick/gptbot-perplexitybot-3-ai-llms-txt</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>GEO</category>
+      <description>最近、「Google検索だけでなく、ChatGPTやPerplexityで『おすすめの〇〇会社は？』と聞いてサービスを選ぶ顧客が増えている」と感じることはありませんか？ Webサイトが従来のSEOで上位表示されていても、AI検索（LLMO / GEO：生成エンジン最適化） の準備ができていないと、AIはあなたの会社ではなく、情報が整理されている競合他社を推薦してしまいます。 この記事では、ノーコードでも今すぐ確認・対応できる 3つの基本チェックポイント をまとめました。 robots.txt や Cloudflare で AIクローラーをブロックしていませんか？ 意外と多いのが、セキュリ...
+
+Via Zenn (web), by usegeokit, 2026-12-18.
+
+https://zenn.dev/usegeokit/articles/06cecfbff73667</description>
+      <media:content url="https://res.cloudinary.com/zenn/image/upload/s--VLayX1rZ--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:%25E6%2584%258F%25E5%25A4%2596%25E3%2581%25A8%25E5%25A4%259A%25E3%2581%2584%25E3%2580%258CGPTBot%25E3%2583%25BBPerplexityBot%25E3%2580%258D%25E3%2583%2596%25E3%2583%25AD%25E3%2583%2583%25E3%2582%25AF%25E5%2595%258F%25E9%25A1%258C%25EF%25BC%259A3%25E7%25A7%2592%25E3%2581%25A7AI%25E3%2582%25AF%25E3%2583%25AD%25E3%2583%25BC%25E3%2583%25A9%25E3%2583%25BC%25E8%25A8%25B1%25E5%258F%25AF%25E7%258A%25B6%25E6%25B3%2581%25E3%2581%25A8llms.txt...%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:usegeokit%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jSkFkemxHV0ZfQ1VxZmpkODlrMFhBRW1VS1Fwc2xHUTg4WU80UGh5WTJSM19VT3ZBPXMyNTAtYw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE" medium="image"/>
+    </item>
+    <item>
       <title>Keyboard and contrast keep failing audits.</title>
       <link>https://carlosandmunoz.com/social/problem-seeds-2026-12b/08-seed-20-a11y-quick.html</link>
       <guid isPermaLink="false">problem-seeds-2026-12b/08-seed-20-a11y-quick</guid>
@@ -776,90 +863,6 @@ Via Search Engine Journal, by Marie Haynes, 2026-12-16.
 
 https://www.searchenginejournal.com/googles-quality-rater-guidelines-update-is-not-minor-as-claimed-4-changes-compared/601673/</description>
       <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/gqrg.webp" medium="image"/>
-    </item>
-    <item>
-      <title>Google Search Profiles Go Worldwide – How To Claim Yours &amp; Track Social Posts In Search Console via @sejournal, @ClaraSoteras</title>
-      <link>https://carlosandmunoz.com/social/pick/google-search-profiles-go-worldwide-how-to-claim-yours-track.html</link>
-      <guid isPermaLink="false">pick/google-search-profiles-go-worldwide-how-to-claim-yours-track</guid>
-      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>SEO</category>
-      <description>See which social posts draw traffic from Google and use Search Console data to guide your next videos, captions, and topics. The post Google Search Profiles Go Worldwide – How To Claim Yours &amp; Track Social Posts In Search Console appeared first on Search Engine Journal .
-
-Via Search Engine Journal, by Clara Soteras, 2026-12-15.
-
-https://www.searchenginejournal.com/google-search-profiles-go-worldwide-claim-yours-track-social-content-in-search-console/597449/</description>
-      <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2026/11/content-creators-742.jpeg" medium="image"/>
-    </item>
-    <item>
-      <title>Google Sent A Smaller Share Of Verified Bot Traffic In 2026 via @sejournal, @MattGSouthern</title>
-      <link>https://carlosandmunoz.com/social/pick/google-sent-a-smaller-share-of-verified-bot-traffic-in-2026-.html</link>
-      <guid isPermaLink="false">pick/google-sent-a-smaller-share-of-verified-bot-traffic-in-2026-</guid>
-      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>SEO</category>
-      <description>New year-end bot data shows Google's share of verified bot traffic shrank, while search and AI training crawlers reached similar shares. The post Google Sent A Smaller Share Of Verified Bot Traffic In 2026 appeared first on Search Engine Journal .
-
-Via Search Engine Journal, by Matt G. Southern, 2026-12-16.
-
-https://www.searchenginejournal.com/google-verified-bot-traffic-share-2026/601714/</description>
-      <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/pie-chart-collage.jpg" medium="image"/>
-    </item>
-    <item>
-      <title>Happy holidays from the World Wide Web Consortium!</title>
-      <link>https://carlosandmunoz.com/social/pick/happy-holidays-from-the-world-wide-web-consortium.html</link>
-      <guid isPermaLink="false">pick/happy-holidays-from-the-world-wide-web-consortium</guid>
-      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Standards</category>
-      <description>With 2026 drawing to an end we want to express our gratitude to our members, staff, and community for all you’ve done in 2026 to make the web work — for everyone, and for all we will accomplish together in 2027 in making a more open, inclusive and connected web for all.
-
-Via W3C, 2026-12-15.
-
-https://www.w3.org/news/2026/happy-holidays-from-the-world-wide-web-consortium/</description>
-      <media:content url="https://www.w3.org/cms-uploads/_580xAUTO_crop_center-center_none/2026-w3c-holiday-card.png" medium="image"/>
-    </item>
-    <item>
-      <title>How To Make Your Design System Documentation AI-Ready</title>
-      <link>https://carlosandmunoz.com/social/pick/how-to-make-your-design-system-documentation-ai-ready.html</link>
-      <guid isPermaLink="false">pick/how-to-make-your-design-system-documentation-ai-ready</guid>
-      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Performance</category>
-      <description>What happens when AI agents read your design system documentation? Drawing on around 1,000 agent runs, Luke Murphy shows what agents do with your docs, where they fall over, and what you can change on the page.
-
-Via Smashing Magazine, by Luke Murphy, 2026-12-08.
-
-https://smashingmagazine.com/2026/12/how-make-design-system-documentation-ai-ready/</description>
-      <media:content url="https://files.smashing.media/articles/how-make-design-system-documentation-ai-ready/ds-arc.png" medium="image"/>
-    </item>
-    <item>
-      <title>How to pull AI Overviews and AI Mode clicks from the Search Console API</title>
-      <link>https://carlosandmunoz.com/social/pick/how-to-pull-ai-overviews-and-ai-mode-clicks-from-the-search-.html</link>
-      <guid isPermaLink="false">pick/how-to-pull-ai-overviews-and-ai-mode-clicks-from-the-search-</guid>
-      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>GEO</category>
-      <description>One new field gets you Google's AI clicks by page. Here's a Node script that pulls them and checks its own numbers.
-
-Via DEV, by Jeremy Rivera, 2026-12-11.
-
-https://dev.to/seo-arcade-jeremy/how-to-pull-ai-overviews-and-ai-mode-clicks-from-the-search-console-api-423c</description>
-      <media:content url="https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fraw.githubusercontent.com%2Fjeremypenguin-max%2Funscripted-assets%2Fmain%2Fdevto%2Fgsc-ai-data-cover.png" medium="image"/>
-    </item>
-    <item>
-      <title>Meet Maturing Design Systems, A Brand-New Smashing Book</title>
-      <link>https://carlosandmunoz.com/social/pick/meet-maturing-design-systems-a-brand-new-smashing-book.html</link>
-      <guid isPermaLink="false">pick/meet-maturing-design-systems-a-brand-new-smashing-book</guid>
-      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Performance</category>
-      <description>Meet our brand-new book, “Maturing Design Systems.” Ben Callahan pulls from years of experience building and consulting on design systems to create a framework for growth and stability. Pre-order the print edition or get the eBook right away.
-
-Via Smashing Magazine, by Cosima Mielke, 2026-12-09.
-
-https://smashingmagazine.com/2026/12/maturing-design-systems-pre-release/</description>
-      <media:content url="https://files.smashing.media/articles/maturing-design-systems-release/maturing-design-systems-topple-high-res-opt.png" medium="image"/>
     </item>
   </channel>
 </rss>
