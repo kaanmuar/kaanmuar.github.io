@@ -12,12 +12,12 @@
   "weakest": "Weakest area"
  },
  "clips": {
-  "u-oblab-it": {
+  "u-odontologia247-com": {
    "lang": "de",
    "strings": {
-    "title.0": "oblab.it: 65.",
+    "title.0": "odontologia247.com: 53.",
     "title.1": "*The gap: search.*",
-    "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 5 search extract checks are open.",
+    "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 2 search extract checks are open.",
     "action": "Work through the listed checks: titles and descriptions, canonicals, links, sitemap, structured data, and share cards.",
     "fixLines.0": "Work through the listed checks: titles and descriptions, canonicals, links, sitemap, structured data, and share cards.",
     "counter": "Requested review",
@@ -28,22 +28,22 @@
     "visual.areas.2.0": "Analytics",
     "visual.areas.3.0": "Security",
     "visual.areas.5.0": "Speed",
-    "visual.note": "oblab.it · 2 pages analyzed · 18 Dec 2026",
+    "visual.note": "odontologia247.com · 20 pages analyzed · 18 Dec 2026",
     "cat.label": "Real run · requested",
-    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 5 search extract checks are open.\n\nThe lesson for every team: Work through the listed checks: titles and descriptions, canonicals, links, sitemap, structured data, and share cards.\n\nOne automated analysis of public pages on 18 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.\n\nFull report: https://carlosandmunoz.com/qa-review.html?live=u-oblab-it&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-oblab-it\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#SEO #DevOps #Programming #QA #WebDev #LearnOnYouTube #SEOTips #Testing #JavaScript #DigitalMarketing #QAEngineer #QAlab"
+    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 2 search extract checks are open.\n\nThe lesson for every team: Work through the listed checks: titles and descriptions, canonicals, links, sitemap, structured data, and share cards.\n\nOne automated analysis of public pages on 18 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.\n\nThe full report: https://carlosandmunoz.com/qa-review.html?live=u-odontologia247-com&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-odontologia247-com\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#SEO #GoogleSearch #WebDev #QA #Programming #LearnOnYouTube #ContentMarketing #Testing #JavaScript #QAEngineer #TechnicalSEO #QAlab"
    }
   },
-  "u-obucametro-rs": {
+  "u-odontologia24horas-com-br": {
    "lang": "fr",
    "strings": {
-    "title.0": "obucametro.rs: 29.",
-    "title.1": "*The gap: form labels.*",
-    "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 245 form controls have no label.",
-    "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
-    "fixLines.0": "// FM-01: Fields on…",
-    "fixLines.1": "await page.goto(BASE + \"/obuca/sve_upola_cene/\");",
-    "fixLines.2": "expect(found).toBe(0);",
-    "caseId": "FM-01",
+    "title.0": "Scored 67 of 100.",
+    "title.1": "*The gap: the privacy notice.*",
+    "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But no privacy notice is linked.",
+    "action": "Link a privacy notice from the footer of every page: who controls the data, what is collected, why, and the visitor's rights.",
+    "fixLines.0": "// PR-01: A privacy notice is linked from…",
+    "fixLines.1": "await page.goto(BASE + \"/\");",
+    "fixLines.2": "expect(found).toBeGreaterThanOrEqual(1);",
+    "caseId": "PR-01",
     "counter": "Requested review",
     "actionLabel": "Lesson",
     "footRight": "Analyzed on 18 Dec 2026",
@@ -52,44 +52,20 @@
     "visual.areas.2.0": "Analytics",
     "visual.areas.3.0": "Security",
     "visual.areas.5.0": "Speed",
-    "visual.note": "obucametro.rs · 20 pages analyzed · 18 Dec 2026",
+    "visual.note": "odontologia24horas.com.br · 20 pages analyzed · 18 Dec 2026",
     "cat.label": "Real run · requested",
-    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 245 form controls have no label.\n\nLesson: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.\n\nOne automated analysis of public pages on 18 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.\n\nOpen the full report: https://carlosandmunoz.com/qa-review.html?live=u-obucametro-rs&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-obucametro-rs\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#Accessibility #DevOps #Automation #QA #Forms #A11y #TechTips #WebDevelopment #DigitalAccessibility #QAEngineer #UXDesign #QAlab"
+    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But no privacy notice is linked.\n\nTakeaway: Link a privacy notice from the footer of every page: who controls the data, what is collected, why, and the visitor's rights.\n\nOne automated analysis of public pages on 18 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.\n\nRead the complete report: https://carlosandmunoz.com/qa-review.html?live=u-odontologia24horas-com-br&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-odontologia24horas-com-br\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#Privacy #Programming #WebDev #QA #GDPR #Coding #Frontend #TestAutomation #CookieConsent #JavaScript #Testing #QAlab"
    }
   },
-  "u-oceancaboverde-com": {
+  "u-odontologia3-com": {
    "lang": "it",
    "strings": {
-    "title.0": "oceancaboverde.com: 47.",
-    "title.1": "*The gap: alt text.*",
-    "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 263 images have no alt attribute.",
-    "action": "Describe what each image shows in its alt attribute, and use alt=\"\" on purely decorative ones.",
-    "fixLines.0": "// A11Y-01: Images on oceancaboverde.com expose a…",
-    "fixLines.1": "await page.goto(BASE + \"/\");",
-    "fixLines.2": "expect(found).toBe(0);",
-    "counter": "Requested review",
-    "actionLabel": "Lesson",
-    "footRight": "Analyzed on 18 Dec 2026",
-    "visual.areas.0.0": "SEO",
-    "visual.areas.1.0": "GEO",
-    "visual.areas.2.0": "Analytics",
-    "visual.areas.3.0": "Security",
-    "visual.areas.5.0": "Speed",
-    "visual.note": "oceancaboverde.com · 20 pages analyzed · 18 Dec 2026",
-    "cat.label": "Real run · requested",
-    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 263 images have no alt attribute.\n\nTakeaway: Describe what each image shows in its alt attribute, and use alt=\"\" on purely decorative ones.\n\nOne automated analysis of public pages on 18 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.\n\nThe full report: https://carlosandmunoz.com/qa-review.html?live=u-oceancaboverde-com&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-oceancaboverde-com\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#Accessibility #Programming #WebDev #QA #A11y #LearnOnYouTube #TechTips #DigitalAccessibility #QAEngineer #UXDesign #WebDesign #QAlab"
-   }
-  },
-  "u-oceanpacifics-cl": {
-   "lang": "en",
-   "strings": {
-    "title.0": "oceanpacifics.cl: 78.",
+    "title.0": "odontologia3.com: 52.",
     "title.1": "*The gap: consent.*",
     "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking tags load with no consent tool in the page.",
     "action": "Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.",
-    "fixLines.0": "// PR-03: A consent notice on oceanpacifics.cl…",
-    "fixLines.1": "await page.goto(BASE + \"/\");",
-    "fixLines.2": "expect(await page.evaluate((wait) => new Promise((resolve) => setTimeout(resolve, wait))",
+    "fixLines.0": "// PR-03",
+    "fixLines.1": "Add a consent platform and set Google Consent Mode v2 defaults to denied",
     "caseId": "PR-03",
     "counter": "Requested review",
     "actionLabel": "Lesson",
@@ -99,24 +75,42 @@
     "visual.areas.2.0": "Analytics",
     "visual.areas.3.0": "Security",
     "visual.areas.5.0": "Speed",
-    "visual.note": "oceanpacifics.cl · 8 pages analyzed · 18 Dec 2026",
+    "visual.note": "odontologia3.com · 7 pages analyzed · 18 Dec 2026",
     "cat.label": "Real run · requested",
-    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking tags load with no consent tool in the page.\n\nThe lesson for every team: Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.\n\nOne automated analysis of public pages on 18 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.\n\nRead the complete report: https://carlosandmunoz.com/qa-review.html?live=u-oceanpacifics-cl&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-oceanpacifics-cl\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#Analytics #Privacy #DevOps #QA #GA4 #WebDevelopment #Coding #DigitalAnalytics #DataProtection #SDET #SoftwareTesting #QAlab"
+    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking tags load with no consent tool in the page.\n\nApply this: Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.\n\nOne automated analysis of public pages on 18 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.\n\nReport: https://carlosandmunoz.com/qa-review.html?live=u-odontologia3-com&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-odontologia3-com\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#Analytics #SRE #DevOps #QA #Privacy #GA4 #Coding #Programming #DataPrivacy #QualityAssurance #GoogleAnalytics #QAlab"
    }
   },
-  "u-octopusenergy-it": {
+  "u-odontologianl-com": {
+   "lang": "en",
+   "strings": {
+    "title.0": "odontologianl.com: 70.",
+    "title.1": "*The gap: accessibility.*",
+    "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But elements must meet minimum color contrast ratio thresholds.",
+    "action": "Darken the text or lighten the background until normal text reaches 4.5:1 and large text 3:1.",
+    "fixLines.0": "// A11Y-04: Text contrast and keyboard focus on…",
+    "fixLines.1": "await page.goto(BASE + path);",
+    "fixLines.2": "await page.evaluate(axe);",
+    "counter": "Requested review",
+    "actionLabel": "Lesson",
+    "footRight": "Analyzed on 18 Dec 2026",
+    "visual.areas.0.0": "SEO",
+    "visual.areas.1.0": "GEO",
+    "visual.areas.2.0": "Analytics",
+    "visual.areas.3.0": "Security",
+    "visual.areas.5.0": "Speed",
+    "visual.note": "odontologianl.com · 8 pages analyzed · 18 Dec 2026",
+    "cat.label": "Real run · requested",
+    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But elements must meet minimum color contrast ratio thresholds.\n\nLesson: Darken the text or lighten the background until normal text reaches 4.5:1 and large text 3:1.\n\nOne automated analysis of public pages on 18 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.\n\nFull report: https://carlosandmunoz.com/qa-review.html?live=u-odontologianl-com&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-odontologianl-com\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#Accessibility #Programming #WebDev #QA #LearnOnYouTube #TechTips #SoftwareTesting #WebDevelopment #a11y #QualityAssurance #WCAG #QAlab"
+   }
+  },
+  "u-odontologiaprieto-com-py": {
    "lang": "es",
    "strings": {
-    "title.0": "octopusenergy.it: 58.",
-    "title.1": "*The gap: meta descriptions.*",
-    "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 2 pages have no meta description.",
-    "action": "Write a description of about 150 characters for each key page, so you choose the snippet, not the crawler.",
-    "fixLines.0": "// CT-01: The meta description on…",
-    "fixLines.1": "await page.goto(BASE + \"/\");",
-    "fixLines.2": "const metas = page.locator('meta[name=\"description\"]');",
-    "fixLines.3": "expect(description.length).toBeGreaterThanOrEqual(50);",
-    "fixLines.4": "expect(description.length).toBeLessThanOrEqual(160);",
-    "caseId": "CT-01",
+    "title.0": "Scored 49 of 100.",
+    "title.1": "*The gap: pinch-zoom.*",
+    "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But the viewport stops people from zooming.",
+    "action": "Remove maximum-scale and user-scalable=no from the viewport tag. People need to zoom.",
+    "fixLines.0": "Remove user-scalable=no and maximum-scale from the viewport tag.",
     "counter": "Requested review",
     "actionLabel": "Lesson",
     "footRight": "Analyzed on 18 Dec 2026",
@@ -125,24 +119,22 @@
     "visual.areas.2.0": "Analytics",
     "visual.areas.3.0": "Security",
     "visual.areas.5.0": "Speed",
-    "visual.note": "octopusenergy.it · 20 pages analyzed · 18 Dec 2026",
+    "visual.note": "odontologiaprieto.com.py · 4 pages analyzed · 18 Dec 2026",
     "cat.label": "Real run · requested",
-    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 2 pages have no meta description.\n\nLesson: Write a description of about 150 characters for each key page, so you choose the snippet, not the crawler.\n\nOne automated analysis of public pages on 18 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.\n\nReport: https://carlosandmunoz.com/qa-review.html?live=u-octopusenergy-it&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-octopusenergy-it\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#SEO #GoogleSearch #DevOps #QA #MetaDescription #SERP #TechTips #WebDevelopment #QAEngineer #TechnicalSEO #SDET #QAlab"
+    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But the viewport stops people from zooming.\n\nApply this: Remove maximum-scale and user-scalable=no from the viewport tag. People need to zoom.\n\nOne automated analysis of public pages on 18 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.\n\nFull report: https://carlosandmunoz.com/qa-review.html?live=u-odontologiaprieto-com-py&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-odontologiaprieto-com-py\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#Accessibility #WebDev #DevOps #QA #Zoom #MobileUX #Coding #Programming #a11y #QualityAssurance #WCAG #QAlab"
    }
   },
-  "u-oculto-cl": {
+  "u-okeydigital-net": {
    "lang": "pt",
    "strings": {
-    "title.0": "oculto.cl: 45.",
-    "title.1": "*The gap: meta descriptions.*",
-    "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 20 pages have no meta description.",
-    "action": "Write a description of about 150 characters for each key page, so you choose the snippet, not the crawler.",
-    "fixLines.0": "// CT-01: The meta description on oculto.cl is…",
-    "fixLines.1": "await page.goto(BASE + \"/\");",
-    "fixLines.2": "const metas = page.locator('meta[name=\"description\"]');",
-    "fixLines.3": "expect(description.length).toBeGreaterThanOrEqual(50);",
-    "fixLines.4": "expect(description.length).toBeLessThanOrEqual(160);",
-    "caseId": "CT-01",
+    "title.0": "okeydigital.net: 56.",
+    "title.1": "*The gap: schema fields.*",
+    "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 20 structured data items miss a property Google expects.",
+    "action": "Fill the required properties of each JSON-LD type, then test it in the Rich Results Test.",
+    "fixLines.0": "// CT-04: Structured data on okeydigital.net is…",
+    "fixLines.1": "await page.goto(BASE + \"/branding-identidad-de-marca/\");",
+    "fixLines.2": "expect(found).toBeGreaterThanOrEqual(1);",
+    "caseId": "CT-04",
     "counter": "Requested review",
     "actionLabel": "Lesson",
     "footRight": "Analyzed on 18 Dec 2026",
@@ -151,22 +143,21 @@
     "visual.areas.2.0": "Analytics",
     "visual.areas.3.0": "Security",
     "visual.areas.5.0": "Speed",
-    "visual.note": "oculto.cl · 20 pages analyzed · 18 Dec 2026",
+    "visual.note": "okeydigital.net · 20 pages analyzed · 18 Dec 2026",
     "cat.label": "Real run · requested",
-    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 20 pages have no meta description.\n\nApply this: Write a description of about 150 characters for each key page, so you choose the snippet, not the crawler.\n\nOne automated analysis of public pages on 18 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.\n\nReport: https://carlosandmunoz.com/qa-review.html?live=u-oculto-cl&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-oculto-cl\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#SEO #DevOps #Automation #QA #MetaDescription #SERP #WebDevelopment #Coding #GoogleSearch #QualityAssurance #SearchConsole #QAlab"
+    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 20 structured data items miss a property Google expects.\n\nThe lesson for every team: Fill the required properties of each JSON-LD type, then test it in the Rich Results Test.\n\nOne automated analysis of public pages on 18 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.\n\nReport: https://carlosandmunoz.com/qa-review.html?live=u-okeydigital-net&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-okeydigital-net\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#StructuredData #GoogleSearch #DevOps #QA #SEO #GEO #Coding #Programming #SearchConsole #LLM #SDET #QAlab"
    }
   },
-  "u-odldentalclinic-com": {
+  "u-okta-com": {
    "lang": "de",
    "strings": {
-    "title.0": "odldentalclinic.com: 46.",
-    "title.1": "*The gap: form labels.*",
-    "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 100 form controls have no label.",
-    "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
-    "fixLines.0": "// FM-01: Fields on odldentalclinic.com have…",
-    "fixLines.1": "await page.goto(BASE + \"/\");",
+    "title.0": "okta.com: 56.",
+    "title.1": "*The gap: alt text.*",
+    "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 1130 images have no alt attribute.",
+    "action": "Describe what each image shows in its alt attribute, and use alt=\"\" on purely decorative ones.",
+    "fixLines.0": "// A11Y-01: Images on www.okta.com expose a text…",
+    "fixLines.1": "await page.goto(BASE + \"/fr-fr/\");",
     "fixLines.2": "expect(found).toBe(0);",
-    "caseId": "FM-01",
     "counter": "Requested review",
     "actionLabel": "Lesson",
     "footRight": "Analyzed on 18 Dec 2026",
@@ -175,22 +166,22 @@
     "visual.areas.2.0": "Analytics",
     "visual.areas.3.0": "Security",
     "visual.areas.5.0": "Speed",
-    "visual.note": "odldentalclinic.com · 20 pages analyzed · 18 Dec 2026",
+    "visual.note": "okta.com · 20 pages analyzed · 18 Dec 2026",
     "cat.label": "Real run · requested",
-    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 100 form controls have no label.\n\nTakeaway: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.\n\nOne automated analysis of public pages on 18 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.\n\nFull report: https://carlosandmunoz.com/qa-review.html?live=u-odldentalclinic-com&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-odldentalclinic-com\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#Accessibility #SoftwareTesting #SRE #QA #Forms #A11y #Coding #Programming #QualityAssurance #WCAG #TestAutomation #QAlab"
+    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 1130 images have no alt attribute.\n\nTakeaway: Describe what each image shows in its alt attribute, and use alt=\"\" on purely decorative ones.\n\nOne automated analysis of public pages on 18 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.\n\nRead the complete report: https://carlosandmunoz.com/qa-review.html?live=u-okta-com&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-okta-com\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#Accessibility #Programming #WebDev #QA #A11y #LearnOnYouTube #TechTips #WebDevelopment #SoftwareTesting #QualityAssurance #WCAG #QAlab"
    }
   },
-  "u-odontine-com": {
+  "u-odontoplusclinic-com": {
    "lang": "fr",
    "strings": {
-    "title.0": "odontine.com: 57.",
-    "title.1": "*The gap: real-user speed.*",
-    "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But core Web Vitals fail for real visitors.",
-    "action": "Start with the largest image on the first screen: size it, compress it, and preload it.",
-    "fixLines.0": "// PF-02: Scripts and stylesheets on…",
+    "title.0": "odontoplusclinic.com: 57.",
+    "title.1": "*The gap: canonicals.*",
+    "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 8 pages name another URL as canonical.",
+    "action": "Point each page's canonical at itself, unless it really is a copy of another page.",
+    "fixLines.0": "// CT-02: The canonical link on…",
     "fixLines.1": "await page.goto(BASE + \"/\");",
-    "fixLines.2": "expect(found).toBeLessThanOrEqual(1);",
-    "caseId": "PF-02",
+    "fixLines.2": "expect(found).toBe(1);",
+    "caseId": "CT-02",
     "counter": "Requested review",
     "actionLabel": "Lesson",
     "footRight": "Analyzed on 18 Dec 2026",
@@ -199,21 +190,19 @@
     "visual.areas.2.0": "Analytics",
     "visual.areas.3.0": "Security",
     "visual.areas.5.0": "Speed",
-    "visual.note": "odontine.com · 13 pages analyzed · 18 Dec 2026",
+    "visual.note": "odontoplusclinic.com · 8 pages analyzed · 18 Dec 2026",
     "cat.label": "Real run · requested",
-    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But core Web Vitals fail for real visitors.\n\nThe lesson for every team: Start with the largest image on the first screen: size it, compress it, and preload it.\n\nOne automated analysis of public pages on 18 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.\n\nFull report: https://carlosandmunoz.com/qa-review.html?live=u-odontine-com&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-odontine-com\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#WebPerformance #Automation #QA #CoreWebVitals #LCP #TechTips #WebDevelopment #WebPerf #Testing #Lighthouse #QAEngineer #QAlab"
+    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 8 pages name another URL as canonical.\n\nLesson: Point each page's canonical at itself, unless it really is a copy of another page.\n\nOne automated analysis of public pages on 18 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.\n\nOpen the full report: https://carlosandmunoz.com/qa-review.html?live=u-odontoplusclinic-com&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-odontoplusclinic-com\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#SEO #WebDev #DevOps #QA #Canonical #TechTips #WebDevelopment #TechnicalSEO #SoftwareTesting #SEOTips #QualityAssurance #QAlab"
    }
   },
-  "u-odontoandrauss-com-py": {
+  "u-odontos-com-uy": {
    "lang": "it",
    "strings": {
-    "title.0": "odontoandrauss.com.py: 83.",
-    "title.1": "*The gap: alt text.*",
-    "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 44 images have no alt attribute.",
-    "action": "Describe what each image shows in its alt attribute, and use alt=\"\" on purely decorative ones.",
-    "fixLines.0": "// A11Y-01: Images on odontoandrauss.com.py expose…",
-    "fixLines.1": "await page.goto(BASE + \"/promociones\");",
-    "fixLines.2": "expect(found).toBe(0);",
+    "title.0": "odontos.com.uy: 50.",
+    "title.1": "*The gap: pinch-zoom.*",
+    "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But the viewport stops people from zooming.",
+    "action": "Remove maximum-scale and user-scalable=no from the viewport tag. People need to zoom.",
+    "fixLines.0": "Remove user-scalable=no and maximum-scale from the viewport tag.",
     "counter": "Requested review",
     "actionLabel": "Lesson",
     "footRight": "Analyzed on 18 Dec 2026",
@@ -222,19 +211,21 @@
     "visual.areas.2.0": "Analytics",
     "visual.areas.3.0": "Security",
     "visual.areas.5.0": "Speed",
-    "visual.note": "odontoandrauss.com.py · 8 pages analyzed · 18 Dec 2026",
+    "visual.note": "odontos.com.uy · 12 pages analyzed · 18 Dec 2026",
     "cat.label": "Real run · requested",
-    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 44 images have no alt attribute.\n\nThe lesson for every team: Describe what each image shows in its alt attribute, and use alt=\"\" on purely decorative ones.\n\nOne automated analysis of public pages on 18 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.\n\nReport: https://carlosandmunoz.com/qa-review.html?live=u-odontoandrauss-com-py&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-odontoandrauss-com-py\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#Accessibility #WebDev #DevOps #QA #A11y #Coding #Programming #UXDesign #WebDesign #SDET #WebDevelopment #QAlab"
+    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But the viewport stops people from zooming.\n\nCarry this forward: Remove maximum-scale and user-scalable=no from the viewport tag. People need to zoom.\n\nOne automated analysis of public pages on 18 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.\n\nOpen the full report: https://carlosandmunoz.com/qa-review.html?live=u-odontos-com-uy&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-odontos-com-uy\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#Accessibility #Programming #WebDev #QA #Zoom #MobileUX #TechTips #WebDevelopment #DigitalAccessibility #QAEngineer #UXDesign #QAlab"
    }
   },
-  "u-odontoarte-com-py": {
+  "u-odontosaludec-com": {
    "lang": "en",
    "strings": {
-    "title.0": "odontoarte.com.py: 45.",
-    "title.1": "*The gap: oversized images.*",
-    "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 11 images are more than twice the size shown.",
-    "action": "Resize images to at most twice the width they are shown at, and give phones smaller files with srcset.",
-    "fixLines.0": "Resize images to at most twice the width they are shown at, and give phones smaller files with srcset and sizes.",
+    "title.0": "odontosaludec.com: 37.",
+    "title.1": "*The gap: broken links.*",
+    "body": "Every page has a title, and AI answer and search crawlers may read the start page. But 2 internal links lead to an error.",
+    "action": "Check your own links after each release, and fix or redirect every one that answers 404.",
+    "fixLines.0": "// FN-06: Every page analyzed on…",
+    "fixLines.1": "// expect(…) — open the report for the full Playwright sample",
+    "caseId": "FN-06",
     "counter": "Requested review",
     "actionLabel": "Lesson",
     "footRight": "Analyzed on 18 Dec 2026",
@@ -243,21 +234,19 @@
     "visual.areas.2.0": "Analytics",
     "visual.areas.3.0": "Security",
     "visual.areas.5.0": "Speed",
-    "visual.note": "odontoarte.com.py · 6 pages analyzed · 18 Dec 2026",
+    "visual.note": "odontosaludec.com · 18 pages analyzed · 18 Dec 2026",
     "cat.label": "Real run · requested",
-    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 11 images are more than twice the size shown.\n\nLesson: Resize images to at most twice the width they are shown at, and give phones smaller files with srcset.\n\nOne automated analysis of public pages on 18 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.\n\nRead the complete report: https://carlosandmunoz.com/qa-review.html?live=u-odontoarte-com-py&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-odontoarte-com-py\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#WebPerformance #Automation #SoftwareTesting #QA #Images #PageWeight #WebDevelopment #Coding #CoreWebVitals #QualityAssurance #PageSpeed #QAlab"
+    "cap.youtube": "Every page has a title, and AI answer and search crawlers may read the start page. But 2 internal links lead to an error.\n\nApply this: Check your own links after each release, and fix or redirect every one that answers 404.\n\nOne automated analysis of public pages on 18 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.\n\nOpen the full report: https://carlosandmunoz.com/qa-review.html?live=u-odontosaludec-com&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-odontosaludec-com\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#SEO #SoftwareTesting #GoogleSearch #QA #BrokenLinks #WebDevelopment #Coding #TechnicalSEO #QualityAssurance #SEOTips #TestAutomation #QAlab"
    }
   },
-  "u-odontologamariamarin-com": {
+  "u-odontosmile-be": {
    "lang": "es",
    "strings": {
-    "title.0": "Scored 61 of 100.",
-    "title.1": "*The gap: alt text.*",
-    "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 20 images have no alt attribute.",
-    "action": "Describe what each image shows in its alt attribute, and use alt=\"\" on purely decorative ones.",
-    "fixLines.0": "// A11Y-01: Images on odontologamariamarin.com…",
-    "fixLines.1": "await page.goto(BASE + \"/\");",
-    "fixLines.2": "expect(found).toBe(0);",
+    "title.0": "odontosmile.be: 42.",
+    "title.1": "*The gap: search.*",
+    "body": "Every page has a title, and AI answer and search crawlers may read the start page. But 6 search extract checks are open.",
+    "action": "Work through the listed checks: titles and descriptions, canonicals, links, sitemap, structured data, and share cards.",
+    "fixLines.0": "Work through the listed checks: titles and descriptions, canonicals, links, sitemap, structured data, and share cards.",
     "counter": "Requested review",
     "actionLabel": "Lesson",
     "footRight": "Analyzed on 18 Dec 2026",
@@ -266,19 +255,19 @@
     "visual.areas.2.0": "Analytics",
     "visual.areas.3.0": "Security",
     "visual.areas.5.0": "Speed",
-    "visual.note": "odontologamariamarin.com · 20 pages analyzed · 18 Dec 2026",
+    "visual.note": "odontosmile.be · 9 pages analyzed · 18 Dec 2026",
     "cat.label": "Real run · requested",
-    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 20 images have no alt attribute.\n\nCarry this forward: Describe what each image shows in its alt attribute, and use alt=\"\" on purely decorative ones.\n\nOne automated analysis of public pages on 18 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.\n\nReport: https://carlosandmunoz.com/qa-review.html?live=u-odontologamariamarin-com&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-odontologamariamarin-com\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#Accessibility #DevOps #OpenSource #QA #A11y #WebDev #Programming #LearnOnYouTube #WCAG #Frontend #TestAutomation #QAlab"
+    "cap.youtube": "Every page has a title, and AI answer and search crawlers may read the start page. But 6 search extract checks are open.\n\nCarry this forward: Work through the listed checks: titles and descriptions, canonicals, links, sitemap, structured data, and share cards.\n\nOne automated analysis of public pages on 18 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.\n\nReport: https://carlosandmunoz.com/qa-review.html?live=u-odontosmile-be&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-odontosmile-be\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#SEO #Programming #GoogleSearch #QA #WebDev #TechTips #WebDevelopment #SearchConsole #SoftwareTesting #ContentMarketing #QualityAssurance #QAlab"
    }
   },
-  "u-odontoavila-com-ve": {
+  "u-odverorodriguez-com": {
    "lang": "pt",
    "strings": {
-    "title.0": "odontoavila.com.ve: 66.",
+    "title.0": "odverorodriguez.com: 61.",
     "title.1": "*The gap: consent.*",
     "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking tags load with no consent tool in the page.",
     "action": "Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.",
-    "fixLines.0": "// PR-03: A consent notice on odontoavila.com.ve…",
+    "fixLines.0": "// PR-03: A consent notice on…",
     "fixLines.1": "await page.goto(BASE + \"/\");",
     "fixLines.2": "expect(await page.evaluate((wait) => new Promise((resolve) => setTimeout(resolve, wait))",
     "caseId": "PR-03",
@@ -290,9 +279,9 @@
     "visual.areas.2.0": "Analytics",
     "visual.areas.3.0": "Security",
     "visual.areas.5.0": "Speed",
-    "visual.note": "odontoavila.com.ve · 7 pages analyzed · 18 Dec 2026",
+    "visual.note": "odverorodriguez.com · 20 pages analyzed · 18 Dec 2026",
     "cat.label": "Real run · requested",
-    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking tags load with no consent tool in the page.\n\nWhat to change: Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.\n\nOne automated analysis of public pages on 18 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.\n\nThe full report: https://carlosandmunoz.com/qa-review.html?live=u-odontoavila-com-ve&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-odontoavila-com-ve\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#Analytics #Privacy #DevOps #QA #GA4 #Programming #LearnOnYouTube #DataPrivacy #QualityAssurance #GoogleAnalytics #GDPR #QAlab"
+    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking tags load with no consent tool in the page.\n\nWhat to change: Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.\n\nOne automated analysis of public pages on 18 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.\n\nOpen the full report: https://carlosandmunoz.com/qa-review.html?live=u-odverorodriguez-com&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-odverorodriguez-com\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#Analytics #SRE #DevOps #QA #Privacy #GA4 #Programming #LearnOnYouTube #DataAnalytics #CookieConsent #Testing #QAlab"
    }
   }
  }

@@ -949,9 +949,5 @@
   "a11y-zoom",
   "seo-canonical-away"
  ],
- "socialPending": {
-  "batch": "auto-2026-12-18",
-  "count": 12,
-  "at": "2026-12-18T07:07:58.177Z"
- }
+ "socialPending": null
 }

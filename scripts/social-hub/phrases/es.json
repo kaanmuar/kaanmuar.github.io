@@ -1121,6 +1121,10 @@
  "But no page analyzed sends Strict-Transport-Security, and http:// moves to https with a temporary ⟦1⟧.": "Pero ninguna página analizada envía Strict-Transport-Security, y http:// pasa a https con un ⟦1⟧ temporal.",
  "But no page analyzed sends Strict-Transport-Security, so browsers don't upgrade a first http visit.": "Pero ninguna página analizada envía Strict-Transport-Security, así que los navegadores no actualizan una primera visita por http.",
  "But no page analyzed wraps its content in ⟦1⟧, so screen reader users can't jump past the menus.": "Pero ninguna página analizada envuelve su contenido en ⟦1⟧, así que quien usa lector de pantalla no puede saltarse los menús.",
+ "But no privacy notice is linked.": {
+  "text": "Pero no hay ningún aviso de privacidad vinculado.",
+  "machine": true
+ },
  "But no response sends Strict-Transport-Security, and the home page takes three ⟦1⟧ hops to load.": "Pero ninguna respuesta envía Strict-Transport-Security, y la home tarda tres saltos ⟦1⟧ en cargar.",
  "But no Strict-Transport-Security header is sent, so browsers are never told to insist on https.": "Pero no se envía la cabecera Strict-Transport-Security, así que nunca se les dice a los navegadores que exijan https.",
  "But no Strict-Transport-Security header is sent, so browsers never learn to insist on https.": "Pero no se envía la cabecera Strict-Transport-Security, así que los navegadores nunca aprenden a exigir https.",
@@ -1616,6 +1620,14 @@
  },
  "DANE's viewport caps zoom at ⟦1⟧x.": "El viewport del DANE limita el zoom a ⟦1⟧x.",
  "dansugc/reverse-engineer-marketing:": "dansugc/reverse-engineer-marketing:",
+ "Darken the text or lighten the background until normal text reaches ⟦1⟧ and large text ⟦2⟧.": {
+  "text": "Oscurezca el texto o aclare el fondo hasta que el texto normal llegue a ⟦1⟧ y el texto grande a ⟦2⟧.",
+  "machine": true
+ },
+ "Darken the text or lighten the background until normal text reaches ⟦1⟧ and…": {
+  "text": "Oscurece el texto o aclara el fondo hasta que el texto normal llegue a ⟦1⟧ y…",
+  "machine": true
+ },
  "Darpan Shah": "Darpan Shah",
  "Data shows visits to the world's top million websites declined from an earlier peak, visits going to sites outside the top ⟦1⟧ barely changed.": {
   "text": "Los datos muestran que las visitas a los millones de sitios web más importantes del mundo disminuyeron desde un pico anterior, y las visitas a sitios fuera del top ⟦1⟧ apenas cambiaron.",
@@ -2889,6 +2901,14 @@
  "Lighthouse ⟦1⟧, Playwright ⟦2⟧, redirects, consent gaps in GA4 and AI-written ACRs.": "Lighthouse ⟦1⟧, Playwright ⟦2⟧, redirecciones, huecos de consentimiento en GA4 y ACR escritos por IA.",
  "Lighthouse checks what software can detect, such as names, contrast and ARIA.": "Lighthouse revisa lo que un programa puede detectar, como nombres, contraste y ARIA.",
  "Lighthouse says so itself: automatic detection can only detect a subset of issues, so manual testing is also encouraged.": "Lo dice el propio Lighthouse: la detección automática solo encuentra una parte de los problemas, así que también recomienda pruebas manuales.",
+ "Link a privacy notice from the footer of every page: who controls the data, what is collected, why, and the visitor's rights.": {
+  "text": "Vincula un aviso de privacidad desde el pie de página de cada página: quién controla los datos, qué se recopila, por qué y los derechos del visitante.",
+  "machine": true
+ },
+ "Link a privacy notice from the footer of every page: who controls…": {
+  "text": "Vincular un aviso de privacidad desde el pie de página de cada página: quién controla…",
+  "machine": true
+ },
  "Link in bio.": "Enlace en la bio.",
  "Link it from every campaign brief.": "Enlázala desde cada brief de campaña.",
  "LinkedIn, linkedin and Linked-In become three sources in your reports.": "LinkedIn, linkedin y Linked-In acaban siendo tres fuentes en tus informes.",
@@ -3525,6 +3545,10 @@
  "Point each canonical at the exact https URL you serve, with the www if you use it.": "Apunta cada canonical a la URL https exacta que sirves, con www si lo usas.",
  "Point each page's canonical at itself, unless it really is a copy of another page.": {
   "text": "Apunte el canonical de cada página hacia sí mismo, a menos que realmente sea una copia de otra página.",
+  "machine": true
+ },
+ "Point each page's canonical at itself, unless it really is a copy of…": {
+  "text": "Apunte el canonical de cada página hacia sí mismo, a menos que realmente sea una copia de...",
   "machine": true
  },
  "Point every canonical at the final https URL, the same one you list in the sitemap.": "Apunta cada canonical a la URL https final, la misma que listas en el sitemap.",
@@ -4544,6 +4568,10 @@
  "The gap: the https redirect.": "El punto débil: la redirección a https.",
  "The gap: the page language.": {
   "text": "La brecha: el idioma de la página.",
+  "machine": true
+ },
+ "The gap: the privacy notice.": {
+  "text": "La brecha: el aviso de privacidad.",
   "machine": true
  },
  "The gap: the sitemap host.": {
@@ -5715,6 +5743,10 @@
  },
  "Work through the listed checks: titles and descriptions, canonicals, links, sitemap, structured data, and…": {
   "text": "Revise las comprobaciones enumeradas: títulos y descripciones, canónicos, enlaces, mapa del sitio, datos estructurados y...",
+  "machine": true
+ },
+ "Work through the listed checks: titles and descriptions, canonicals, links, sitemap, structured…": {
+  "text": "Analice las comprobaciones enumeradas: títulos y descripciones, canónicos, enlaces, mapa del sitio, estructurados…",
   "machine": true
  },
  "Work through the listed checks: titles and descriptions, canonicals, links, sitemap…": {

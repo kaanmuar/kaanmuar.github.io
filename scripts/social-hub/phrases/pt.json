@@ -807,6 +807,10 @@
  "But no page analyzed sends Strict-Transport-Security, and http:// moves to https with a temporary ⟦1⟧.": "Mas nenhuma página analisada envia Strict-Transport-Security, e http:// vai para https com um ⟦1⟧ temporário.",
  "But no page analyzed sends Strict-Transport-Security, so browsers don't upgrade a first http visit.": "Mas nenhuma página analisada envia Strict-Transport-Security, então os navegadores não fazem upgrade da primeira visita por http.",
  "But no page analyzed wraps its content in ⟦1⟧, so screen reader users can't jump past the menus.": "Mas nenhuma página analisada envolve o conteúdo em ⟦1⟧, então usuários de leitor de tela não conseguem pular os menus.",
+ "But no privacy notice is linked.": {
+  "text": "Mas nenhum aviso de privacidade está vinculado.",
+  "machine": true
+ },
  "But no response sends Strict-Transport-Security, and the home page takes three ⟦1⟧ hops to load.": "Mas nenhuma resposta envia Strict-Transport-Security, e a home leva três saltos ⟦1⟧ para carregar.",
  "But no Strict-Transport-Security header is sent, so browsers are never told to insist on https.": "Mas nenhum cabeçalho Strict-Transport-Security é enviado, então os navegadores nunca são instruídos a exigir https.",
  "But no Strict-Transport-Security header is sent, so browsers never learn to insist on https.": "Mas nenhum cabeçalho Strict-Transport-Security é enviado, então os navegadores nunca aprendem a exigir https.",
@@ -1228,6 +1232,14 @@
  "Daily radar for new AI terms: names of new models, products and repos, caught on X, Hugging Face, GitHub and sitemaps before keyword tools list them.": "Radar diário de novos termos de IA: nomes de novos modelos, produtos e repositórios, captados no X, Hugging Face, GitHub e sitemaps antes que as ferramentas de palavras-chave os listem.",
  "DANE's viewport caps zoom at ⟦1⟧x.": "O viewport do DANE limita o zoom a ⟦1⟧x.",
  "dansugc/reverse-engineer-marketing:": "dansugc/reverse-engineer-marketing:",
+ "Darken the text or lighten the background until normal text reaches ⟦1⟧ and large text ⟦2⟧.": {
+  "text": "Escureça o texto ou clareie o fundo até que o texto normal alcance ⟦1⟧ e o texto grande ⟦2⟧.",
+  "machine": true
+ },
+ "Darken the text or lighten the background until normal text reaches ⟦1⟧ and…": {
+  "text": "Escureça o texto ou clareie o fundo até que o texto normal alcance ⟦1⟧ e…",
+  "machine": true
+ },
  "Darpan Shah": "Darpan Shah",
  "Davivienda ⟦1⟧, Bancolombia ⟦2⟧.": "Davivienda ⟦1⟧, Bancolombia ⟦2⟧.",
  "Davivienda or Bancolombia: which bank's site scored higher?": "Davivienda ou Bancolombia: o site de qual banco teve a nota mais alta?",
@@ -2020,6 +2032,14 @@
  "Lighthouse ⟦1⟧, Playwright ⟦2⟧, redirects, consent gaps in GA4 and AI-written ACRs.": "Lighthouse ⟦1⟧, Playwright ⟦2⟧, redirecionamentos, lacunas de consentimento no GA4 e ACRs escritos por IA.",
  "Lighthouse checks what software can detect, such as names, contrast and ARIA.": "O Lighthouse verifica o que um software consegue detectar, como nomes, contraste e ARIA.",
  "Lighthouse says so itself: automatic detection can only detect a subset of issues, so manual testing is also encouraged.": "O próprio Lighthouse diz: a detecção automática só encontra uma parte dos problemas, por isso também recomenda testes manuais.",
+ "Link a privacy notice from the footer of every page: who controls the data, what is collected, why, and the visitor's rights.": {
+  "text": "Vincule um aviso de privacidade no rodapé de cada página: quem controla os dados, o que é coletado, por que e os direitos do visitante.",
+  "machine": true
+ },
+ "Link a privacy notice from the footer of every page: who controls…": {
+  "text": "Vincule um aviso de privacidade no rodapé de cada página: quem controla…",
+  "machine": true
+ },
  "Link in bio.": "Link na bio.",
  "Link it from every campaign brief.": "Coloque o link em todo briefing de campanha.",
  "LinkedIn, linkedin and Linked-In become three sources in your reports.": "LinkedIn, linkedin e Linked-In viram três fontes nos seus relatórios.",
@@ -2466,6 +2486,10 @@
  "Point each canonical at the exact https URL you serve, with the www if you use it.": "Aponte cada canonical para a URL https exata que você serve, com www se você usar.",
  "Point each page's canonical at itself, unless it really is a copy of another page.": {
   "text": "Aponte o canônico de cada página para si mesma, a menos que seja realmente uma cópia de outra página.",
+  "machine": true
+ },
+ "Point each page's canonical at itself, unless it really is a copy of…": {
+  "text": "Aponte o canônico de cada página para si mesma, a menos que seja realmente uma cópia de…",
   "machine": true
  },
  "Point every canonical at the final https URL, the same one you list in the sitemap.": "Aponte todo canonical para a URL https final, a mesma que você lista no sitemap.",
@@ -3254,6 +3278,10 @@
   "text": "A lacuna: o idioma da página.",
   "machine": true
  },
+ "The gap: the privacy notice.": {
+  "text": "A lacuna: o aviso de privacidade.",
+  "machine": true
+ },
  "The gap: the sitemap host.": {
   "text": "A lacuna: o host do mapa do site.",
   "machine": true
@@ -3646,6 +3674,10 @@
  },
  "Work through the listed checks: titles and descriptions, canonicals, links, sitemap, structured data, and…": {
   "text": "Trabalhe nas verificações listadas: títulos e descrições, canônicos, links, mapa do site, dados estruturados e…",
+  "machine": true
+ },
+ "Work through the listed checks: titles and descriptions, canonicals, links, sitemap, structured…": {
+  "text": "Trabalhe nas verificações listadas: títulos e descrições, canônicos, links, mapa do site, estruturado…",
   "machine": true
  },
  "Work through the listed checks: titles and descriptions, canonicals, links, sitemap…": {
