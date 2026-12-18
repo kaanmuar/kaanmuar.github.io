@@ -78,6 +78,11 @@ fun ScoutsScreen(s: UiState, vm: JarvisViewModel, modifier: Modifier = Modifier)
             ExtRowList(block.objs("rows"), "Private Sheet growth (#4638 / #4641).")
         }
 
+        ExtSectionPanel("scouts-email-prospect", "Email prospect (EP5391)", data.obj("email-prospect"), "Email-prospect idle until Instantly monitor.") { block ->
+            block.str("summary")?.let { Muted(it) }
+            ExtRowList(block.objs("rows"), "Gmail→ICP→Instantly Sequence C monitor (#5391).")
+        }
+
         ExtSectionPanel("scouts-live-reports", "Live Reports", data.obj("live-reports"), "Live Reports scout idle.") { block ->
             block.str("summary")?.let { Muted(it) }
             ExtRowList(block.objs("rows"), "Index + since + CI watch; catch-up dispatch (#4723).")

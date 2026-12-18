@@ -33,6 +33,7 @@ private val SCOUT_LABEL = mapOf(
     "buffer-media" to "Buffer media",
     "promoter" to "Promoter",
     "agency-prospect" to "Agency prospect",
+    "email-prospect" to "Email prospect",
     "live-reports" to "Live Reports",
     "pages-weight" to "Pages weight",
     "marketing-health" to "Marketing health",
@@ -75,11 +76,11 @@ fun LearnScreen(s: UiState, vm: JarvisViewModel, modifier: Modifier = Modifier) 
 
         if (scouts.isEmpty() && open.isEmpty()) {
             Panel("Learn", id = "learn-empty") {
-                Muted("No scout has learned yet. After the next tool, engagement, field-sweep, trending, hound, buffer-media, promoter, agency-prospect, live-reports, pages-weight, marketing-health or repo-clones run, lessons and questions land here (Firestore, private).")
+                Muted("No scout has learned yet. After the next tool, engagement, field-sweep, trending, hound, buffer-media, promoter, agency-prospect, email-prospect, live-reports, pages-weight, marketing-health or repo-clones run, lessons and questions land here (Firestore, private).")
             }
             LearnCharts(board)
             LearnGuidesAppend(s, vm)
-            Muted("Learning is for you and the scouts only — never public posts or tool-scout PR bodies. Cadence (#5340): tool 5d · engagement 1d · field & trending 2d · hound 1d · buffer-media 1d · promoter & agency-prospect 5d · live-reports 1d · pages-weight 5d · marketing-health 1d · repo-clones 5d.")
+            Muted("Learning is for you and the scouts only — never public posts or tool-scout PR bodies. Cadence (#5340): tool 5d · engagement 1d · field & trending 2d · hound 1d · buffer-media 1d · promoter & agency-prospect 5d · email-prospect 1d · live-reports 1d · pages-weight 5d · marketing-health 1d · repo-clones 5d.")
             return@Column
         }
 
@@ -113,13 +114,14 @@ fun LearnScreen(s: UiState, vm: JarvisViewModel, modifier: Modifier = Modifier) 
         LearnScoutPanel("buffer-media", byId["buffer-media"])
         LearnScoutPanel("promoter", byId["promoter"])
         LearnScoutPanel("agency-prospect", byId["agency-prospect"])
+        LearnScoutPanel("email-prospect", byId["email-prospect"])
         LearnScoutPanel("live-reports", byId["live-reports"])
         LearnScoutPanel("pages-weight", byId["pages-weight"])
         LearnScoutPanel("marketing-health", byId["marketing-health"])
         LearnScoutPanel("repo-clones", byId["repo-clones"])
 
         LearnGuidesAppend(s, vm)
-        Muted("Learning is for you and the scouts only — never public posts or tool-scout PR bodies. Cadence (#5340): tool 5d · engagement 1d · field & trending 2d · hound 1d · buffer-media 1d · promoter & agency-prospect 5d · live-reports 1d · pages-weight 5d · marketing-health 1d · repo-clones 5d. Charts (#4240) read the same private Firestore state.")
+        Muted("Learning is for you and the scouts only — never public posts or tool-scout PR bodies. Cadence (#5340): tool 5d · engagement 1d · field & trending 2d · hound 1d · buffer-media 1d · promoter & agency-prospect 5d · email-prospect 1d · live-reports 1d · pages-weight 5d · marketing-health 1d · repo-clones 5d. Charts (#4240) read the same private Firestore state.")
     }
 }
 
@@ -271,6 +273,7 @@ private fun LearnScoutPanel(scoutId: String, scout: JsonObject?) {
             "buffer-media" -> "learn-buffer-media"
             "promoter" -> "learn-promoter"
             "agency-prospect" -> "learn-agency-prospect"
+            "email-prospect" -> "learn-email-prospect"
             "live-reports" -> "learn-live-reports"
             "pages-weight" -> "learn-pages-weight"
             "marketing-health" -> "learn-marketing-health"
