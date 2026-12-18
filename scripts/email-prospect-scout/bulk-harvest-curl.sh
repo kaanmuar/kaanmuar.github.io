@@ -39,23 +39,23 @@ HASH=$(printf '%s' "$TS $SAPISID $ORIGIN" | shasum | awk '{print $1}')
 AUTH="SAPISIDHASH ${TS}_${HASH}"
 
 "${CURL[@]}" -H "Authorization: $AUTH" -H "Origin: https://contacts.google.com" \
-  'https://people.googleapis.com/v1/people/me/connections?personFields=names,emailAddresses,organizations&pageSize=1000' \
-  -o "$OUT/people-all.json" -w 'people=%{http_code}\n' || true
+	'https://people.googleapis.com/v1/people/me/connections?personFields=names,emailAddresses,organizations&pageSize=1000' \
+	-o "$OUT/people-all.json" -w 'people=%{http_code}\n' || true
 
 for q in 'in:anywhere' 'in:sent' 'in:inbox' 'newer_than:2y'; do
-  safe=$(printf '%s' "$q" | tr -c 'A-Za-z0-9' '_')
-  "${CURL[@]}" -H "Authorization: $AUTH" -H "Origin: https://mail.google.com" \
-    "https://gmail.googleapis.com/gmail/v1/users/me/messages?maxResults=500&q=$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))" "$q")" \
-    -o "$OUT/gmail-${safe}.json" -w "gmail_${safe}=%{http_code}\n" || true
+	safe=$(printf '%s' "$q" | tr -c 'A-Za-z0-9' '_')
+	"${CURL[@]}" -H "Authorization: $AUTH" -H "Origin: https://mail.google.com" \
+		"https://gmail.googleapis.com/gmail/v1/users/me/messages?maxResults=500&q=$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))" "$q")" \
+		-o "$OUT/gmail-${safe}.json" -w "gmail_${safe}=%{http_code}\n" || true
 done
 
 # Atom feeds — labels + queries, paginated
 LABELS_FILE="${HOME}/.cache/qalab-email-prospect-scout/user_labels.json"
 QUERIES=('' 'in:sent' 'in:inbox' 'in:anywhere' 'newer_than:1y' 'newer_than:2y' 'newer_than:5y' 'is:starred' 'has:attachment' 'category:primary' 'category:updates' 'category:forums' 'category:social' 'category:promotions' 'label:Advantech' 'label:Bancolombia' 'label:Globant' 'label:GeniusSports' 'label:Cerberus' 'label:jobs' 'label:work')
 if [[ -f "$LABELS_FILE" ]]; then
-  while IFS= read -r L; do
-    [[ -n "$L" ]] && QUERIES+=("label:$L")
-  done < <(python3 -c "import json,sys; d=json.load(open(sys.argv[1]));
+	while IFS= read -r L; do
+		[[ -n "$L" ]] && QUERIES+=("label:$L")
+	done < <(python3 -c "import json,sys; d=json.load(open(sys.argv[1]));
 labs=d.get('labels',d) if isinstance(d,dict) else d
 for x in labs:
   print(x if isinstance(x,str) else x.get('name',''))" "$LABELS_FILE" 2>/dev/null || true)
@@ -64,42 +64,46 @@ fi
 ATOM_OK=0
 i=0
 for q in "${QUERIES[@]}"; do
-  for start in $(seq 1 50 451); do
-    i=$((i+1))
-    if [[ -z "$q" ]]; then
-      url="https://mail.google.com/mail/feed/atom?n=50&start=${start}"
-    else
-      enc=$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1], safe=''))" "$q")
-      url="https://mail.google.com/mail/feed/atom/${enc}?n=50&start=${start}"
-    fi
-    f="$OUT/atom-$(printf '%04d' "$i").xml"
-    code=$("${CURL[@]}" "$url" -o "$f" -w '%{http_code}') || code=000
-    if [[ "$code" != "200" ]] || ! grep -q '<feed' "$f" 2>/dev/null; then
-      rm -f "$f"
-      break
-    fi
-    ATOM_OK=$((ATOM_OK+1))
-    entries=$(grep -c '<entry>' "$f" || true)
-    [[ "${entries:-0}" -lt 50 ]] && break
-  done
+	for start in $(seq 1 50 451); do
+		i=$((i + 1))
+		if [[ -z "$q" ]]; then
+			url="https://mail.google.com/mail/feed/atom?n=50&start=${start}"
+		else
+			enc=$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1], safe=''))" "$q")
+			url="https://mail.google.com/mail/feed/atom/${enc}?n=50&start=${start}"
+		fi
+		f="$OUT/atom-$(printf '%04d' "$i").xml"
+		code=$("${CURL[@]}" "$url" -o "$f" -w '%{http_code}') || code=000
+		if [[ "$code" != "200" ]] || ! grep -q '<feed' "$f" 2>/dev/null; then
+			rm -f "$f"
+			break
+		fi
+		ATOM_OK=$((ATOM_OK + 1))
+		entries=$(grep -c '<entry>' "$f" || true)
+		[[ "${entries:-0}" -lt 50 ]] && break
+	done
 done
 echo "atom_ok=$ATOM_OK"
 
 # Basic HTML pagination (older messages)
 BASIC=0
 for q in '' 'in:sent' 'in:anywhere' 'newer_than:2y' 'newer_than:5y' 'label:Advantech' 'label:Bancolombia' 'label:Globant'; do
-  next='https://mail.google.com/mail/u/0/h/'
-  if [[ -n "$q" ]]; then
-    next="https://mail.google.com/mail/u/0/h/?s=q&q=$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))" "$q")"
-  fi
-  for page in $(seq 0 59); do
-    safe=$(printf '%s' "${q:-inbox}" | tr -c 'A-Za-z0-9' '_')
-    f="$OUT/basic-${safe}-p$(printf '%02d' "$page").html"
-    code=$("${CURL[@]}" "$next" -o "$f" -w '%{http_code}') || code=000
-    BASIC=$((BASIC+1))
-    [[ "$code" == "200" ]] || { rm -f "$f"; break; }
-    # find "Older" link
-    older=$(python3 - <<PY
+	next='https://mail.google.com/mail/u/0/h/'
+	if [[ -n "$q" ]]; then
+		next="https://mail.google.com/mail/u/0/h/?s=q&q=$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))" "$q")"
+	fi
+	for page in $(seq 0 59); do
+		safe=$(printf '%s' "${q:-inbox}" | tr -c 'A-Za-z0-9' '_')
+		f="$OUT/basic-${safe}-p$(printf '%02d' "$page").html"
+		code=$("${CURL[@]}" "$next" -o "$f" -w '%{http_code}') || code=000
+		BASIC=$((BASIC + 1))
+		[[ "$code" == "200" ]] || {
+			rm -f "$f"
+			break
+		}
+		# find "Older" link
+		older=$(
+			python3 - <<PY
 import re,sys
 html=open("$f",encoding="utf-8",errors="ignore").read()
 # basic Gmail older: href="?&st=..." or similar
@@ -108,12 +112,12 @@ if not m:
   m=re.search(r'href="(\?[^"]*s=a[^"]*)"', html)
 print(m.group(1) if m else '')
 PY
-)
-    if [[ -z "$older" ]]; then
-      break
-    fi
-    next="https://mail.google.com/mail/u/0/h/${older}"
-  done
+		)
+		if [[ -z "$older" ]]; then
+			break
+		fi
+		next="https://mail.google.com/mail/u/0/h/${older}"
+	done
 done
 echo "basic_pages=$BASIC"
 
