@@ -1,5 +1,5 @@
 {
- "since": "2026-12-18T07:01:32.795Z",
+ "since": "2026-12-18T18:06:39.220Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
@@ -940,14 +940,26 @@
   "odontos.com.uy": "2026-12-18",
   "odontosaludec.com": "2026-12-18",
   "odontosmile.be": "2026-12-18",
-  "odverorodriguez.com": "2026-12-18"
+  "odverorodriguez.com": "2026-12-18",
+  "inly.build": "2026-12-18",
+  "wonderful.ai": "2026-12-18",
+  "distyl.ai": "2026-12-18",
+  "codos.ai": "2026-12-18",
+  "solvd.com": "2026-12-18",
+  "datarobot.com": "2026-12-18",
+  "turing.com": "2026-12-18",
+  "softserveinc.com": "2026-12-18"
  },
  "recent": [
-  "an-consent",
-  "seo-extract",
-  "seo-broken-links",
-  "a11y-zoom",
-  "seo-canonical-away"
+  "ax-button-name--css-m-0",
+  "an-firing",
+  "seo-external-links",
+  "an-firing",
+  "an-consent"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2026-12-18",
+  "count": 8,
+  "at": "2026-12-18T18:10:02.517Z"
+ }
 }

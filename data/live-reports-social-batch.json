@@ -1,0 +1,272 @@
+{
+ "batch": "auto-2026-12-18",
+ "at": "2026-12-18T18:10:02.516Z",
+ "posts": [
+  {
+   "id": "u-inly-build",
+   "host": "inly.build",
+   "title": [
+    "inly.build: {overall}.",
+    "*The gap: meta descriptions.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 5 pages have no meta description.",
+   "action": "Write a description of about 150 characters for each key page, so you choose the snippet, not the crawler.",
+   "tags": [
+    "SEO",
+    "MetaDescription",
+    "SERP"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-18T17:47:23.842Z",
+   "pages": 5,
+   "overall": 62,
+   "areas": {
+    "SEO": 56,
+    "GEO": 77,
+    "Analytics": 92,
+    "Security": 46,
+    "Accessibility": 37,
+    "Performance": 75
+   },
+   "fixLines": [
+    "// CT-01: The meta description on inly.build is…",
+    "await page.goto(BASE + \"/\");",
+    "const metas = page.locator('meta[name=\"description\"]');",
+    "expect(description.length).toBeGreaterThanOrEqual(50);",
+    "expect(description.length).toBeLessThanOrEqual(160);"
+   ],
+   "caseId": "CT-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-wonderful-ai",
+   "host": "wonderful.ai",
+   "title": [
+    "wonderful.ai: {overall}.",
+    "*The gap: consent.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking tags load with no consent tool in the page.",
+   "action": "Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.",
+   "tags": [
+    "Analytics",
+    "Privacy",
+    "GA4"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-18T17:48:20.890Z",
+   "pages": 20,
+   "overall": 71,
+   "areas": {
+    "SEO": 91,
+    "GEO": 94,
+    "Analytics": 64,
+    "Security": 77,
+    "Accessibility": 26,
+    "Performance": 72
+   },
+   "fixLines": [
+    "// PR-03: A consent notice on www.wonderful.ai…",
+    "await page.goto(BASE + \"/\");",
+    "expect(await page.evaluate((wait) => new Promise((resolve) => setTimeout(resolve, wait))"
+   ],
+   "caseId": "PR-03",
+   "status": "pending"
+  },
+  {
+   "id": "u-distyl-ai",
+   "host": "distyl.ai",
+   "title": [
+    "distyl.ai: {overall}.",
+    "*The gap: duplicate tags.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But analytics may count some visits twice.",
+   "action": "Load each measurement tag once, from one place, so every visit counts once.",
+   "tags": [
+    "Analytics",
+    "GA4",
+    "Measurement"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-18T17:48:31.323Z",
+   "pages": 20,
+   "overall": 67,
+   "areas": {
+    "SEO": 83,
+    "GEO": 88,
+    "Analytics": 92,
+    "Security": 39,
+    "Accessibility": 22,
+    "Performance": 88
+   },
+   "fixLines": [
+    "Keep one GA4 property per site and load gtag.js once, or manage it only inside Tag Manager."
+   ],
+   "caseId": "",
+   "status": "pending"
+  },
+  {
+   "id": "u-codos-ai",
+   "host": "codos.ai",
+   "title": [
+    "codos.ai: {overall}.",
+    "*The gap: consent.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking tags load with no consent tool in the page.",
+   "action": "Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.",
+   "tags": [
+    "Analytics",
+    "Privacy",
+    "GA4"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-18T17:49:07.279Z",
+   "pages": 20,
+   "overall": 66,
+   "areas": {
+    "SEO": 75,
+    "GEO": 85,
+    "Analytics": 62,
+    "Security": 69,
+    "Accessibility": 34,
+    "Performance": 72
+   },
+   "fixLines": [
+    "// PR-03: A consent notice on www.codos.ai…",
+    "await page.goto(BASE + \"/\");",
+    "expect(await page.evaluate((wait) => new Promise((resolve) => setTimeout(resolve, wait))"
+   ],
+   "caseId": "PR-03",
+   "status": "pending"
+  },
+  {
+   "id": "u-solvd-com",
+   "host": "solvd.com",
+   "title": [
+    "solvd.com: {overall}.",
+    "*The gap: measurement.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking starts before the visitor chooses.",
+   "action": "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads. Block third-party embeds until the visitor agrees.",
+   "tags": [
+    "Analytics",
+    "QA",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-18T18:03:34.777Z",
+   "pages": 20,
+   "overall": 36,
+   "areas": {
+    "SEO": 54,
+    "GEO": 85,
+    "Analytics": 0,
+    "Security": 0,
+    "Accessibility": 0,
+    "Performance": 77
+   },
+   "fixLines": [
+    "// AN-01: Analytics tags on solvd.com wait for a…",
+    "// expect(…) — open the report for the full Playwright sample"
+   ],
+   "caseId": "AN-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-datarobot-com",
+   "host": "datarobot.com",
+   "title": [
+    "datarobot.com: {overall}.",
+    "*The gap: broken outbound links.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 1 external link leads to an error.",
+   "action": "Check outbound links every month, and point dead ones at the new page or an archived copy.",
+   "tags": [
+    "SEO",
+    "BrokenLinks",
+    "LinkRot"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-18T18:04:49.167Z",
+   "pages": 20,
+   "overall": 52,
+   "areas": {
+    "SEO": 60,
+    "GEO": 83,
+    "Analytics": 81,
+    "Security": 23,
+    "Accessibility": 0,
+    "Performance": 77
+   },
+   "fixLines": [
+    "Update each link to the page's new address, link to an archived copy on web.archive.org, or remove it."
+   ],
+   "caseId": "",
+   "status": "pending"
+  },
+  {
+   "id": "u-turing-com",
+   "host": "turing.com",
+   "title": [
+    "turing.com: {overall}.",
+    "*The gap: measurement.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking starts before the visitor chooses.",
+   "action": "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads. Block third-party embeds until the visitor agrees.",
+   "tags": [
+    "Analytics",
+    "QA",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-18T18:05:37.439Z",
+   "pages": 17,
+   "overall": 42,
+   "areas": {
+    "SEO": 46,
+    "GEO": 77,
+    "Analytics": 0,
+    "Security": 0,
+    "Accessibility": 48,
+    "Performance": 83
+   },
+   "fixLines": [
+    "// AN-01: Analytics tags on www.turing.com wait…",
+    "// expect(…) — open the report for the full Playwright sample"
+   ],
+   "caseId": "AN-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-softserveinc-com",
+   "host": "softserveinc.com",
+   "title": [
+    "softserveinc.com: {overall}.",
+    "*The gap: accessibility.*"
+   ],
+   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But buttons must have discernible text.",
+   "action": "Give each icon button visible text or an aria-label.",
+   "tags": [
+    "Accessibility",
+    "QA",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-18T18:06:39.186Z",
+   "pages": 20,
+   "overall": 49,
+   "areas": {
+    "SEO": 67,
+    "GEO": 77,
+    "Analytics": 77,
+    "Security": 15,
+    "Accessibility": 0,
+    "Performance": 69
+   },
+   "fixLines": [
+    "Give each icon button visible text or an aria-label."
+   ],
+   "caseId": "",
+   "status": "pending"
+  }
+ ]
+}

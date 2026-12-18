@@ -867,6 +867,19 @@
    ],
    "at": "2026-11-13"
   },
+  "allfloridamarketingnicaragua.com": {
+   "country": "NI",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry NI",
+    "schema.org addressCountry NI (legal/contact page)",
+    "phone +505 7510-3715",
+    "phone +505 7510-3715 (legal/contact page)"
+   ],
+   "at": "2026-12-18"
+  },
   "alliedmarine.com": {
    "country": "US",
    "scope": "country",
@@ -7551,6 +7564,19 @@
    ],
    "at": "2026-12-14"
   },
+  "elshaddairentacar.com": {
+   "country": "NI",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry NI",
+    "phone +505 7890-7702",
+    "Google Maps link in NI",
+    "address names NI"
+   ],
+   "at": "2026-12-18"
+  },
   "elsolario.com": {
    "country": "BO",
    "scope": "country",
@@ -9424,6 +9450,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-16"
+  },
+  "getnerdify.com": {
+   "country": "NI",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry NI",
+    "phone +50522999901 (legal/contact page)",
+    "address names NI",
+    "address names NI (legal/contact page)"
+   ],
+   "at": "2026-12-18"
   },
   "gezip.net": {
    "country": "KR",
@@ -11355,6 +11394,19 @@
    ],
    "at": "2026-11-15"
   },
+  "innovadentalnic.com": {
+   "country": "NI",
+   "scope": "country",
+   "confidence": 0.94,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry NI",
+    "phone +50522555258",
+    "address names NI",
+    "written in es, spoken in NI"
+   ],
+   "at": "2026-12-18"
+  },
   "instaclaim.lk": {
    "country": "LK",
    "scope": "country",
@@ -12634,6 +12686,19 @@
    ],
    "at": "2026-11-09"
   },
+  "lagorentacar.com": {
+   "country": "NI",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry NI",
+    "schema.org addressCountry NI (legal/contact page)",
+    "phone +50588644093",
+    "phone +50588644093 (legal/contact page)"
+   ],
+   "at": "2026-12-18"
+  },
   "langhamhotels.com": {
    "country": "",
    "scope": "worldwide",
@@ -13448,6 +13513,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-15"
+  },
+  "mango.travel": {
+   "country": "NI",
+   "scope": "country",
+   "confidence": 0.92,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry NI",
+    "schema.org addressCountry NI (legal/contact page)",
+    "phone +505-2223-2323",
+    "phone +505-2223-2323 (legal/contact page)"
+   ],
+   "at": "2026-12-18"
   },
   "mantan-web.jp": {
    "country": "JP",
@@ -15203,6 +15281,19 @@
     "written in de, spoken in DE"
    ],
    "at": "2026-11-10"
+  },
+  "nicaraguatravelers.com": {
+   "country": "NI",
+   "scope": "country",
+   "confidence": 0.88,
+   "by": "signals",
+   "evidence": [
+    "phone +50522313890 (legal/contact page)",
+    "Google Maps link in NI (legal/contact page)",
+    "address names NI",
+    "address names NI (legal/contact page)"
+   ],
+   "at": "2026-12-18"
   },
   "nice.com": {
    "country": "",
@@ -20231,6 +20322,19 @@
    ],
    "at": "2026-12-07"
   },
+  "softwareexperto.com": {
+   "country": "NI",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry NI",
+    "schema.org addressCountry NI (legal/contact page)",
+    "phone +505 2233-5412",
+    "phone +505 2233-5412 (legal/contact page)"
+   ],
+   "at": "2026-12-18"
+  },
   "softwareperu1.com": {
    "country": "PE",
    "scope": "country",
@@ -23468,6 +23572,19 @@
    ],
    "at": "2026-11-09"
   },
+  "vidanicarealestate.com": {
+   "country": "NI",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry NI",
+    "phone +50583676084",
+    "phone +50583676084 (legal/contact page)",
+    "address names NI"
+   ],
+   "at": "2026-12-18"
+  },
   "vidikids.com": {
    "country": "",
    "scope": "worldwide",
@@ -24204,6 +24321,17 @@
     "phone +504 3195-4568 (legal/contact page)"
    ],
    "at": "2026-12-13"
+  },
+  "wonderful.ai": {
+   "country": "NL",
+   "scope": "country",
+   "confidence": 0.85,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry NL",
+    "schema.org addressCountry NL (legal/contact page)"
+   ],
+   "at": "2026-12-18"
   },
   "woooweb.com": {
    "country": "CR",
