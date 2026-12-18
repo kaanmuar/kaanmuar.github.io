@@ -962,9 +962,5 @@
   "seo-sitemap-offhost",
   "seo-broken-links"
  ],
- "socialPending": {
-  "batch": "auto-2026-12-18",
-  "count": 5,
-  "at": "2026-12-18T20:21:27.491Z"
- }
+ "socialPending": null
 }
