@@ -1,5 +1,5 @@
 {
- "since": "2026-12-17T11:01:10.750Z",
+ "since": "2026-12-18T00:20:03.345Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
@@ -916,14 +916,30 @@
   "newyorkgeneraldentistry.com": "2026-12-17",
   "nextdirect.com": "2026-12-17",
   "ng-berlin.com": "2026-12-17",
-  "ninewest.rs": "2026-12-17"
+  "ninewest.rs": "2026-12-17",
+  "oblab.it": "2026-12-18",
+  "obucametro.rs": "2026-12-18",
+  "oceancaboverde.com": "2026-12-18",
+  "oceanpacifics.cl": "2026-12-18",
+  "octopusenergy.it": "2026-12-18",
+  "oculto.cl": "2026-12-18",
+  "odldentalclinic.com": "2026-12-18",
+  "odontine.com": "2026-12-18",
+  "odontoandrauss.com.py": "2026-12-18",
+  "odontoarte.com.py": "2026-12-18",
+  "odontologamariamarin.com": "2026-12-18",
+  "odontoavila.com.ve": "2026-12-18"
  },
  "recent": [
-  "geo-crawlers",
   "an-consent",
-  "an-consent",
-  "a11y-lang",
-  "a11y-alt"
+  "a11y-alt",
+  "pf-img-size",
+  "a11y-alt",
+  "pf-field"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2026-12-18",
+  "count": 12,
+  "at": "2026-12-18T00:22:07.566Z"
+ }
 }

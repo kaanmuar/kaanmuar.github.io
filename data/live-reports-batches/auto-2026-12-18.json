@@ -1,0 +1,414 @@
+{
+ "batch": "auto-2026-12-18",
+ "at": "2026-12-18T00:22:07.478Z",
+ "posts": [
+  {
+   "id": "u-oblab-it",
+   "host": "oblab.it",
+   "title": [
+    "oblab.it: {overall}.",
+    "*The gap: search.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 5 search extract checks are open.",
+   "action": "Work through the listed checks: titles and descriptions, canonicals, links, sitemap, structured data, and share cards.",
+   "tags": [
+    "SEO",
+    "QA",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-18T00:02:41.680Z",
+   "pages": 2,
+   "overall": 65,
+   "areas": {
+    "SEO": 54,
+    "GEO": 77,
+    "Analytics": 84,
+    "Security": 45,
+    "Accessibility": 52,
+    "Performance": 85
+   },
+   "fixLines": [
+    "Work through the listed checks: titles and descriptions, canonicals, links, sitemap, structured data, and share cards."
+   ],
+   "caseId": "",
+   "status": "pending"
+  },
+  {
+   "id": "u-obucametro-rs",
+   "host": "obucametro.rs",
+   "title": [
+    "obucametro.rs: {overall}.",
+    "*The gap: form labels.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 245 form controls have no label.",
+   "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
+   "tags": [
+    "Accessibility",
+    "Forms",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-18T00:03:27.689Z",
+   "pages": 20,
+   "overall": 29,
+   "areas": {
+    "SEO": 37,
+    "GEO": 69,
+    "Analytics": 0,
+    "Security": 31,
+    "Accessibility": 0,
+    "Performance": 32
+   },
+   "fixLines": [
+    "// FM-01: Fields on…",
+    "await page.goto(BASE + \"/obuca/sve_upola_cene/\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "FM-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-oceancaboverde-com",
+   "host": "oceancaboverde.com",
+   "title": [
+    "oceancaboverde.com: {overall}.",
+    "*The gap: alt text.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 263 images have no alt attribute.",
+   "action": "Describe what each image shows in its alt attribute, and use alt=\"\" on purely decorative ones.",
+   "tags": [
+    "Accessibility",
+    "A11y",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-18T00:04:52.231Z",
+   "pages": 20,
+   "overall": 47,
+   "areas": {
+    "SEO": 64,
+    "GEO": 85,
+    "Analytics": 70,
+    "Security": 0,
+    "Accessibility": 25,
+    "Performance": 54
+   },
+   "fixLines": [
+    "// A11Y-01: Images on oceancaboverde.com expose a…",
+    "await page.goto(BASE + \"/\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "A11Y-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-oceanpacifics-cl",
+   "host": "oceanpacifics.cl",
+   "title": [
+    "oceanpacifics.cl: {overall}.",
+    "*The gap: consent.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking tags load with no consent tool in the page.",
+   "action": "Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.",
+   "tags": [
+    "Analytics",
+    "Privacy",
+    "GA4"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-18T00:05:08.778Z",
+   "pages": 8,
+   "overall": 78,
+   "areas": {
+    "SEO": 85,
+    "GEO": 77,
+    "Analytics": 62,
+    "Security": 61,
+    "Accessibility": 89,
+    "Performance": 94
+   },
+   "fixLines": [
+    "// PR-03: A consent notice on oceanpacifics.cl…",
+    "await page.goto(BASE + \"/\");",
+    "expect(await page.evaluate((wait) => new Promise((resolve) => setTimeout(resolve, wait))"
+   ],
+   "caseId": "PR-03",
+   "status": "pending"
+  },
+  {
+   "id": "u-octopusenergy-it",
+   "host": "octopusenergy.it",
+   "title": [
+    "octopusenergy.it: {overall}.",
+    "*The gap: meta descriptions.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 2 pages have no meta description.",
+   "action": "Write a description of about 150 characters for each key page, so you choose the snippet, not the crawler.",
+   "tags": [
+    "SEO",
+    "MetaDescription",
+    "SERP"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-18T00:05:35.058Z",
+   "pages": 20,
+   "overall": 58,
+   "areas": {
+    "SEO": 54,
+    "GEO": 85,
+    "Analytics": 77,
+    "Security": 3,
+    "Accessibility": 61,
+    "Performance": 85
+   },
+   "fixLines": [
+    "// CT-01: The meta description on…",
+    "await page.goto(BASE + \"/\");",
+    "const metas = page.locator('meta[name=\"description\"]');",
+    "expect(description.length).toBeGreaterThanOrEqual(50);",
+    "expect(description.length).toBeLessThanOrEqual(160);"
+   ],
+   "caseId": "CT-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-oculto-cl",
+   "host": "oculto.cl",
+   "title": [
+    "oculto.cl: {overall}.",
+    "*The gap: meta descriptions.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 20 pages have no meta description.",
+   "action": "Write a description of about 150 characters for each key page, so you choose the snippet, not the crawler.",
+   "tags": [
+    "SEO",
+    "MetaDescription",
+    "SERP"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-18T00:06:05.506Z",
+   "pages": 20,
+   "overall": 45,
+   "areas": {
+    "SEO": 61,
+    "GEO": 85,
+    "Analytics": 62,
+    "Security": 16,
+    "Accessibility": 0,
+    "Performance": 54
+   },
+   "fixLines": [
+    "// CT-01: The meta description on oculto.cl is…",
+    "await page.goto(BASE + \"/\");",
+    "const metas = page.locator('meta[name=\"description\"]');",
+    "expect(description.length).toBeGreaterThanOrEqual(50);",
+    "expect(description.length).toBeLessThanOrEqual(160);"
+   ],
+   "caseId": "CT-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-odldentalclinic-com",
+   "host": "odldentalclinic.com",
+   "title": [
+    "odldentalclinic.com: {overall}.",
+    "*The gap: form labels.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 100 form controls have no label.",
+   "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
+   "tags": [
+    "Accessibility",
+    "Forms",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-18T00:06:51.443Z",
+   "pages": 20,
+   "overall": 46,
+   "areas": {
+    "SEO": 70,
+    "GEO": 85,
+    "Analytics": 14,
+    "Security": 23,
+    "Accessibility": 4,
+    "Performance": 77
+   },
+   "fixLines": [
+    "// FM-01: Fields on odldentalclinic.com have…",
+    "await page.goto(BASE + \"/\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "FM-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-odontine-com",
+   "host": "odontine.com",
+   "title": [
+    "odontine.com: {overall}.",
+    "*The gap: real-user speed.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But core Web Vitals fail for real visitors.",
+   "action": "Start with the largest image on the first screen: size it, compress it, and preload it.",
+   "tags": [
+    "WebPerformance",
+    "CoreWebVitals",
+    "LCP"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-18T00:08:14.382Z",
+   "pages": 13,
+   "overall": 57,
+   "areas": {
+    "SEO": 73,
+    "GEO": 88,
+    "Analytics": 62,
+    "Security": 54,
+    "Accessibility": 29,
+    "Performance": 39
+   },
+   "fixLines": [
+    "// PF-02: Scripts and stylesheets on…",
+    "await page.goto(BASE + \"/\");",
+    "expect(found).toBeLessThanOrEqual(1);"
+   ],
+   "caseId": "PF-02",
+   "status": "pending"
+  },
+  {
+   "id": "u-odontoandrauss-com-py",
+   "host": "odontoandrauss.com.py",
+   "title": [
+    "odontoandrauss.com.py: {overall}.",
+    "*The gap: alt text.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 44 images have no alt attribute.",
+   "action": "Describe what each image shows in its alt attribute, and use alt=\"\" on purely decorative ones.",
+   "tags": [
+    "Accessibility",
+    "A11y",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-18T00:08:47.074Z",
+   "pages": 8,
+   "overall": 83,
+   "areas": {
+    "SEO": 72,
+    "GEO": 77,
+    "Analytics": 100,
+    "Security": 85,
+    "Accessibility": 75,
+    "Performance": 94
+   },
+   "fixLines": [
+    "// A11Y-01: Images on odontoandrauss.com.py expose…",
+    "await page.goto(BASE + \"/promociones\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "A11Y-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-odontoarte-com-py",
+   "host": "odontoarte.com.py",
+   "title": [
+    "odontoarte.com.py: {overall}.",
+    "*The gap: oversized images.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 11 images are more than twice the size shown.",
+   "action": "Resize images to at most twice the width they are shown at, and give phones smaller files with srcset.",
+   "tags": [
+    "WebPerformance",
+    "Images",
+    "PageWeight"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-18T00:09:08.509Z",
+   "pages": 6,
+   "overall": 45,
+   "areas": {
+    "SEO": 45,
+    "GEO": 77,
+    "Analytics": 89,
+    "Security": 0,
+    "Accessibility": 30,
+    "Performance": 46
+   },
+   "fixLines": [
+    "Resize images to at most twice the width they are shown at, and give phones smaller files with srcset and sizes."
+   ],
+   "caseId": "",
+   "status": "pending"
+  },
+  {
+   "id": "u-odontologamariamarin-com",
+   "host": "odontologamariamarin.com",
+   "title": [
+    "Scored {overall} of 100.",
+    "*The gap: alt text.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 20 images have no alt attribute.",
+   "action": "Describe what each image shows in its alt attribute, and use alt=\"\" on purely decorative ones.",
+   "tags": [
+    "Accessibility",
+    "A11y",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-18T00:15:57.001Z",
+   "pages": 20,
+   "overall": 61,
+   "areas": {
+    "SEO": 81,
+    "GEO": 85,
+    "Analytics": 74,
+    "Security": 31,
+    "Accessibility": 45,
+    "Performance": 60
+   },
+   "fixLines": [
+    "// A11Y-01: Images on odontologamariamarin.com…",
+    "await page.goto(BASE + \"/\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "A11Y-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-odontoavila-com-ve",
+   "host": "odontoavila.com.ve",
+   "title": [
+    "odontoavila.com.ve: {overall}.",
+    "*The gap: consent.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking tags load with no consent tool in the page.",
+   "action": "Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.",
+   "tags": [
+    "Analytics",
+    "Privacy",
+    "GA4"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-18T00:16:47.542Z",
+   "pages": 7,
+   "overall": 66,
+   "areas": {
+    "SEO": 67,
+    "GEO": 77,
+    "Analytics": 62,
+    "Security": 61,
+    "Accessibility": 32,
+    "Performance": 97
+   },
+   "fixLines": [
+    "// PR-03: A consent notice on odontoavila.com.ve…",
+    "await page.goto(BASE + \"/\");",
+    "expect(await page.evaluate((wait) => new Promise((resolve) => setTimeout(resolve, wait))"
+   ],
+   "caseId": "PR-03",
+   "status": "pending"
+  }
+ ]
+}

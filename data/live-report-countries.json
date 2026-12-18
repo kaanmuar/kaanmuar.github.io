@@ -8225,6 +8225,19 @@
    ],
    "at": "2026-12-04"
   },
+  "fabrizziofit.com": {
+   "country": "SV",
+   "scope": "country",
+   "confidence": 0.85,
+   "by": "signals",
+   "evidence": [
+    "Google Maps link in SV (legal/contact page)",
+    "address names SV",
+    "address names SV (legal/contact page)",
+    "RDAP registrant in SV"
+   ],
+   "at": "2026-12-18"
+  },
   "facilityvenezuela.com": {
    "country": "VE",
    "scope": "country",
@@ -9513,6 +9526,19 @@
    ],
    "at": "2026-11-09"
   },
+  "glcamerica.com": {
+   "country": "SV",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry SV",
+    "phone +503 7736 8860",
+    "address names SV",
+    "written in es, spoken in SV"
+   ],
+   "at": "2026-12-18"
+  },
   "gledajcrtace.net": {
    "country": "RS",
    "scope": "country",
@@ -9866,6 +9892,19 @@
     "in the CrUX top sites of DO only"
    ],
    "at": "2026-11-09"
+  },
+  "gruporoble.com": {
+   "country": "SV",
+   "scope": "country",
+   "confidence": 0.94,
+   "by": "signals",
+   "evidence": [
+    "phone +503 2244 6000",
+    "phone +503 2505 6100 (legal/contact page)",
+    "Google Maps link in SV",
+    "Google Maps link in SV (legal/contact page)"
+   ],
+   "at": "2026-12-18"
   },
   "gruposwats.com": {
    "country": "ES",
