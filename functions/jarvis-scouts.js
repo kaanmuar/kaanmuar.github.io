@@ -498,6 +498,33 @@ async function source(ctx) {
 			},
 		],
 	});
+	const emailProspect = await learnStub(ctx.db, 'email-prospect', needs, {
+		link: {
+			label: 'email-prospect-scout/monitor.js',
+			url: 'https://github.com/' + REPO + '/blob/main/scripts/email-prospect-scout/monitor.js',
+			purpose: 'Personal Gmail→ICP→Instantly Sequence C monitor (#5391); Learn + Console on opens/replies.',
+		},
+		rows: (stats) => [
+			{
+				id: 'email-prospect-last',
+				label:
+					(Number(stats.active) || 0) +
+					'/' +
+					(Number(stats.campaigns) || 0) +
+					' active · ' +
+					(Number(stats.leads) || 0) +
+					' leads',
+				note:
+					'opens ' +
+					(Number(stats.opens) || 0) +
+					' · replies ' +
+					(Number(stats.replies) || 0) +
+					' · clicks ' +
+					(Number(stats.clicks) || 0),
+				status: stats.ok === false ? 'stale' : 'ok',
+			},
+		],
+	});
 	const liveReports = await learnStub(ctx.db, 'live-reports', needs, {
 		link: {
 			label: 'live-reports-scout.js',
@@ -651,6 +678,12 @@ async function source(ctx) {
 			agencyProspect.latest || '',
 			agencyProspect.ok !== false && !!agencyProspect.runs
 		),
+		rowHealth(
+			'email-prospect',
+			'Email prospect (EP5391)',
+			emailProspect.latest || '',
+			emailProspect.ok !== false && !!emailProspect.runs
+		),
 		rowHealth('live-reports', 'Live Reports', liveReports.latest || '', liveReports.ok !== false && !!liveReports.runs),
 		rowHealth('pages-weight', 'Pages weight', pagesWeight.latest || '', pagesWeight.ok !== false && !!pagesWeight.runs),
 		rowHealth(
@@ -785,6 +818,14 @@ async function source(ctx) {
 			runs: agencyProspect.runs,
 			link: agencyProspect.link || null,
 			summary: agencyProspect.link && agencyProspect.link.purpose,
+		}),
+		'email-prospect': block(emailProspect.rows || [], {
+			ok: emailProspect.ok !== false,
+			at: emailProspect.latest,
+			latest: emailProspect.latest,
+			runs: emailProspect.runs,
+			link: emailProspect.link || null,
+			summary: emailProspect.link && emailProspect.link.purpose,
 		}),
 		'live-reports': block(liveReports.rows || [], {
 			ok: liveReports.ok !== false,

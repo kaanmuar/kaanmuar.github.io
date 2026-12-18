@@ -26,6 +26,7 @@ const SCOUTS = [
 	'url-run',
 	'repo-clones',
 	'marketing-health',
+	'email-prospect',
 ];
 const ASK_EVERY_MS = {
 	tool: 5 * DAY,
@@ -41,6 +42,7 @@ const ASK_EVERY_MS = {
 	'url-run': 1 * DAY,
 	'repo-clones': 5 * DAY,
 	'marketing-health': 1 * DAY,
+	'email-prospect': 1 * DAY,
 };
 
 /** Private data branches Jarvis github-work pulls into Firestore when FIREBASE_SA is missing (#5090 / #4714). */
@@ -52,6 +54,7 @@ const LEARN_BRANCHES = {
 	trending: { branch: 'trending-scout-data', file: 'trending.json' },
 	'buffer-media': { branch: 'buffer-media-data', file: 'buffer-media.json' },
 	'repo-clones': { branch: 'repo-clone-scout-data', file: 'repo-clones.json' },
+	'email-prospect': { branch: 'email-prospect-scout-data', file: 'email-prospect.json' },
 };
 const MAX = { lessons: 20, knowledge: 60, odds: 12, exceptions: 18, questions: 8, asked: 40 };
 
@@ -146,6 +149,12 @@ const OPTIONS = {
 		{ id: 'ignore', label: 'Ignore' },
 		{ id: 'later', label: 'Ask later' },
 	],
+	'email-prospect': [
+		{ id: 'keep-watching', label: 'Keep watching' },
+		{ id: 'pause-campaigns', label: 'Pause Instantly' },
+		{ id: 'expand-wave', label: 'Expand wave' },
+		{ id: 'later', label: 'Ask later' },
+	],
 };
 
 function withOptions(scout, q) {
@@ -180,6 +189,7 @@ function normalizeScout(name) {
 	if (s === 'url-run-scout' || s === 'urlrun' || s === 'url-report') return 'url-run';
 	if (s === 'clones' || s === 'clone-scout' || s === 'blindar-clones') return 'repo-clones';
 	if (s === 'marketing' || s === 'linkedin-health' || s === 'mk-health') return 'marketing-health';
+	if (s === 'email' || s === 'ep5391' || s === 'gmail-prospect') return 'email-prospect';
 	return SCOUTS.includes(s) ? s : 'tool';
 }
 
@@ -667,6 +677,95 @@ function analyze(scout, stats, prior, now) {
 				text: 'Agency discover added 0 domains — try more metros, another query pack, or hold until cache/Gemini seeds land?',
 				why: 'dry discover pass',
 			});
+	} else if (scout === 'email-prospect') {
+		const leads = Number(s.leads) || 0;
+		const active = Number(s.active) || 0;
+		const opens = Number(s.opens) || 0;
+		const replies = Number(s.replies) || 0;
+		const clicks = Number(s.clicks) || 0;
+		const campaigns = Number(s.campaigns) || 0;
+		const deltas = Array.isArray(s.deltas) ? s.deltas.filter(Boolean).slice(0, 6) : [];
+		lessons.push(
+			'EP5391 Sequence C: ' +
+				active +
+				'/' +
+				campaigns +
+				' Instantly campaigns active · ' +
+				leads +
+				' leads · opens ' +
+				opens +
+				' · replies ' +
+				replies +
+				' · clicks ' +
+				clicks +
+				'.'
+		);
+		if (deltas.length) lessons.push('Monitor delta: ' + deltas.join('; ') + '.');
+		odds.push({
+			id: 'reply-odds',
+			p: leads ? Math.min(0.55, 0.08 + replies * 0.12 + opens * 0.03) : 0.05,
+			claim: replies
+				? replies + ' reply signal' + (replies === 1 ? '' : 's') + ' on mailbox-sourced ICP'
+				: opens
+					? 'opens without replies yet — C2–C4 still in flight'
+					: 'C1 waits for next Mon–Fri 08:30–11:00 America/Bogota window',
+		});
+		exceptions.push({
+			id: 'instantly-owns-cadence',
+			reason:
+				'Instantly delivers C1→C4 (d1/d5/d10/d17); this scout only monitors + Learn. Solvd and self carlos.munoz@ addresses stay excluded (#5391).',
+		});
+		if (s.ok === false)
+			exceptions.push({
+				id: 'campaigns-down',
+				reason: 'One or more EP5391 campaigns are not active — check Instantly before the next send window.',
+			});
+		knowledge.push({
+			key: 'email-prospect:last',
+			text:
+				active +
+				'/' +
+				campaigns +
+				' active · ' +
+				leads +
+				' leads · o' +
+				opens +
+				'/r' +
+				replies +
+				'/c' +
+				clicks +
+				(deltas.length ? ' · ' + deltas[0] : ''),
+			at,
+		});
+		if (replies)
+			questions.push({
+				id: 'email-prospect:replies',
+				text:
+					'Email-prospect has ' +
+					replies +
+					' Instantly reply signal' +
+					(replies === 1 ? '' : 's') +
+					' — keep watching Sequence C, pause campaigns, or expand the next wave?',
+				why: 'reply triage vs wave expansion',
+			});
+		else if (s.changed && deltas.length && deltas[0] !== 'first monitor pass')
+			questions.push({
+				id: 'email-prospect:delta',
+				text:
+					'Email-prospect monitor moved (' +
+					deltas.slice(0, 3).join(', ') +
+					') — keep watching, pause Instantly, or expand wave?',
+				why: 'Instantly engagement change',
+			});
+		else
+			questions.push({
+				id: 'email-prospect:watch',
+				text:
+					'EP5391 Sequence C is live with ' +
+					leads +
+					' leads — keep the agent watching, pause campaigns, or queue another wave from the Contacts Takeout pool?',
+				why: 'monitor cadence vs volume',
+			});
 	} else if (scout === 'pages-weight') {
 		const mb = (b) => (Number(b) / 1048576).toFixed(1) + ' MB';
 		const level = String(s.level || 'missing');
@@ -1092,6 +1191,7 @@ const SCOUT_SHORT = {
 	'url-run': 'URL run',
 	'repo-clones': 'Repo clones',
 	'marketing-health': 'Marketing',
+	'email-prospect': 'Email prospect',
 };
 
 /**

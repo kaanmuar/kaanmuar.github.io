@@ -23,6 +23,7 @@ test('SCOUTS and ask cadences are defined', () => {
 		'url-run',
 		'repo-clones',
 		'marketing-health',
+		'email-prospect',
 	]);
 	for (const scout of Learn.SCOUTS) assert.ok(Learn.ASK_EVERY_MS[scout] >= 86400000);
 	assert.equal(Learn.normalizeScout('field'), 'field-sweep');
@@ -33,6 +34,8 @@ test('SCOUTS and ask cadences are defined', () => {
 	assert.equal(Learn.normalizeScout('clones'), 'repo-clones');
 	assert.equal(Learn.normalizeScout('marketing'), 'marketing-health');
 	assert.equal(Learn.normalizeScout('linkedin-health'), 'marketing-health');
+	assert.equal(Learn.normalizeScout('email'), 'email-prospect');
+	assert.equal(Learn.normalizeScout('ep5391'), 'email-prospect');
 });
 
 test('tool learnFile asks about candidates with decision options (private)', () => {

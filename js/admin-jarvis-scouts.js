@@ -11,6 +11,7 @@ const SCOUT_LABEL = {
 	'buffer-media': 'Buffer media',
 	promoter: 'Promoter',
 	'agency-prospect': 'Agency prospect',
+	'email-prospect': 'Email prospect',
 	'live-reports': 'Live Reports',
 	'pages-weight': 'Pages weight',
 	'marketing-health': 'Marketing health',
@@ -26,6 +27,7 @@ const CADENCE = {
 	'buffer-media': 1,
 	promoter: 7,
 	'agency-prospect': 7,
+	'email-prospect': 1,
 	'live-reports': 2,
 	'pages-weight': 7,
 	'marketing-health': 1,
@@ -204,7 +206,7 @@ export function view(ctx) {
         <button type="button" class="jv-btn" data-go="learn">Playbook locks</button>
         <button type="button" class="jv-btn" data-act="export-csv">Export this tab (CSV)</button>
     </div>
-    <p class="jv-note">Learning is private to you and the scouts — never public hub posts or tool-scout draft PR bodies. Cadence (#5340): tool 5d · engagement 1d · field-sweep & trending 2d · hound 1d · buffer-media 1d · promoter & agency-prospect 5d · live-reports 1d · pages-weight 5d · marketing-health 1d (cloud job ~every 4h + after each outreach sync) · repo-clones 5d.</p>`;
+    <p class="jv-note">Learning is private to you and the scouts — never public hub posts or tool-scout draft PR bodies. Cadence (#5340): tool 5d · engagement 1d · field-sweep & trending 2d · hound 1d · buffer-media 1d · promoter & agency-prospect 5d · email-prospect 1d · live-reports 1d · pages-weight 5d · marketing-health 1d (cloud job ~every 4h + after each outreach sync) · repo-clones 5d.</p>`;
 
 	if (!learn && !scoutsSnap) {
 		return (
@@ -229,6 +231,7 @@ export function view(ctx) {
         ${panel('scouts-buffer-media', learnTitle('buffer-media'), learnBody('buffer-media'), { wide: true, data: byScout['buffer-media'] ? [byScout['buffer-media']] : [] })}
         ${panel('scouts-promoter', learnTitle('promoter'), learnBody('promoter'), { wide: true, data: byScout.promoter ? [byScout.promoter] : [] })}
         ${panel('scouts-agency-prospect', learnTitle('agency-prospect'), learnBody('agency-prospect'), { wide: true, data: byScout['agency-prospect'] ? [byScout['agency-prospect']] : [] })}
+        ${panel('scouts-email-prospect', learnTitle('email-prospect'), learnBody('email-prospect'), { wide: true, data: byScout['email-prospect'] ? [byScout['email-prospect']] : [] })}
         ${panel('scouts-live-reports', learnTitle('live-reports'), learnBody('live-reports'), { wide: true, data: byScout['live-reports'] ? [byScout['live-reports']] : [] })}
         ${panel('scouts-pages-weight', learnTitle('pages-weight'), learnBody('pages-weight'), { wide: true, data: byScout['pages-weight'] ? [byScout['pages-weight']] : [] })}
         ${panel('scouts-marketing-health', learnTitle('marketing-health'), learnBody('marketing-health'), { wide: true, data: byScout['marketing-health'] ? [byScout['marketing-health']] : [] })}
