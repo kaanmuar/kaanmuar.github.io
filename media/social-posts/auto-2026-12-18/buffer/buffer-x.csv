@@ -1,63 +1,45 @@
 Text,Image URL,Tags,Posting Time
-"odontologia247.com: 53. The gap: search.
+"inly.build: 62. The gap: meta descriptions.
 
-Work through the listed checks: titles and descriptions, canonicals, links, sitemap…
+Write a description of about 150 characters for each key page, so you choose the snippet, not the…
 
-carlosandmunoz.com/qa-review?live=u-odontologia247-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-odontologia247-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-18/feed/01-u-odontologia247-com.jpg","","2026-12-19 08:35"
-"Scored 67 of 100. The gap: the privacy notice.
-
-Link a privacy notice from the footer of every page: who controls…
-
-carlosandmunoz.com/qa-review?live=u-odontologia24horas-com-br&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-odontologia24horas-com-br","https://carlosandmunoz.com/media/social-posts/auto-2026-12-18/feed/02-u-odontologia24horas-com-br.jpg","","2026-12-20 13:25"
-"odontologia3.com: 52. The gap: consent.
+carlosandmunoz.com/qa-review?live=u-inly-build&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-inly-build","https://carlosandmunoz.com/media/social-posts/auto-2026-12-18/feed/01-u-inly-build.jpg","","2026-12-19 08:35"
+"wonderful.ai: 71. The gap: consent.
 
 Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.
 
-carlosandmunoz.com/qa-review?live=u-odontologia3-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-odontologia3-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-18/feed/03-u-odontologia3-com.jpg","","2026-12-21 11:35"
-"odontologianl.com: 70. The gap: accessibility.
+carlosandmunoz.com/qa-review?live=u-wonderful-ai&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-wonderful-ai
+#Analytics #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-18/feed/02-u-wonderful-ai.jpg","","2026-12-20 13:25"
+"distyl.ai: 67. The gap: duplicate tags.
 
-Darken the text or lighten the background until normal text reaches 4.5:1 and…
+Load each measurement tag once, from one place, so every visit counts once.
 
-carlosandmunoz.com/qa-review?live=u-odontologianl-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-odontologianl-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-18/feed/04-u-odontologianl-com.jpg","","2026-12-22 09:50"
-"Scored 49 of 100. The gap: pinch-zoom.
+https://carlosandmunoz.com/qa-review.html?live=u-distyl-ai&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-distyl-ai
+#Analytics #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-18/feed/03-u-distyl-ai.jpg","","2026-12-21 11:35"
+"codos.ai: 66. The gap: consent.
 
-Remove maximum-scale and user-scalable=no from the viewport tag. People…
+Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.
 
-carlosandmunoz.com/qa-review?live=u-odontologiaprieto-com-py&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-odontologiaprieto-com-py","https://carlosandmunoz.com/media/social-posts/auto-2026-12-18/feed/05-u-odontologiaprieto-com-py.jpg","","2026-12-23 16:55"
-"okeydigital.net: 56. The gap: schema fields.
+carlosandmunoz.com/qa-review?live=u-codos-ai&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-codos-ai
+#Analytics #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-18/feed/04-u-codos-ai.jpg","","2026-12-22 09:50"
+"solvd.com: 36. The gap: measurement.
 
-Fill the required properties of each JSON-LD type, then test it in the Rich Results Test.
+Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads. Block…
 
-carlosandmunoz.com/qa-review?live=u-okeydigital-net&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-okeydigital-net","https://carlosandmunoz.com/media/social-posts/auto-2026-12-18/feed/06-u-okeydigital-net.jpg","","2026-12-24 16:05"
-"okta.com: 56. The gap: alt text.
+carlosandmunoz.com/qa-review?live=u-solvd-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-solvd-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-18/feed/05-u-solvd-com.jpg","","2026-12-23 16:55"
+"datarobot.com: 52. The gap: broken outbound links.
 
-Describe what each image shows in its alt attribute, and use alt="""" on purely decorative ones.
+Check outbound links every month, and point dead ones at the new page or an archived…
 
-https://carlosandmunoz.com/qa-review.html?live=u-okta-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-okta-com
-#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-18/feed/07-u-okta-com.jpg","","2026-12-25 15:30"
-"odontoplusclinic.com: 57. The gap: canonicals.
+carlosandmunoz.com/qa-review?live=u-datarobot-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-datarobot-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-18/feed/06-u-datarobot-com.jpg","","2026-12-24 16:05"
+"turing.com: 42. The gap: measurement.
 
-Point each page's canonical at itself, unless it really is a copy of…
+Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads…
 
-carlosandmunoz.com/qa-review?live=u-odontoplusclinic-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-odontoplusclinic-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-18/feed/08-u-odontoplusclinic-com.jpg","","2026-12-26 11:15"
-"odontos.com.uy: 50. The gap: pinch-zoom.
+carlosandmunoz.com/qa-review?live=u-turing-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-turing-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-18/feed/07-u-turing-com.jpg","","2026-12-25 15:30"
+"softserveinc.com: 49. The gap: accessibility.
 
-Remove maximum-scale and user-scalable=no from the viewport tag. People need to zoom.
+Give each icon button visible text or an aria-label.
 
-carlosandmunoz.com/qa-review?live=u-odontos-com-uy&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-odontos-com-uy
-#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-18/feed/09-u-odontos-com-uy.jpg","","2026-12-27 14:10"
-"odontosaludec.com: 37. The gap: broken links.
-
-Check your own links after each release, and fix or redirect every one that…
-
-carlosandmunoz.com/qa-review?live=u-odontosaludec-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-odontosaludec-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-18/feed/10-u-odontosaludec-com.jpg","","2026-12-28 14:25"
-"odontosmile.be: 42. The gap: search.
-
-Work through the listed checks: titles and descriptions, canonicals, links, sitemap, structured…
-
-carlosandmunoz.com/qa-review?live=u-odontosmile-be&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-odontosmile-be","https://carlosandmunoz.com/media/social-posts/auto-2026-12-18/feed/11-u-odontosmile-be.jpg","","2026-12-29 16:10"
-"odverorodriguez.com: 61. The gap: consent.
-
-Load tracking only after a consent choice, or use Consent Mode v2 so tags wait…
-
-carlosandmunoz.com/qa-review?live=u-odverorodriguez-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-odverorodriguez-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-18/feed/12-u-odverorodriguez-com.jpg","","2026-12-30 13:00"
+carlosandmunoz.com/qa-review?live=u-softserveinc-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-softserveinc-com
+#Accessibility #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-18/feed/08-u-softserveinc-com.jpg","","2026-12-26 11:15"
