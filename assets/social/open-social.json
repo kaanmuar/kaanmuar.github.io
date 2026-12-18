@@ -3190,10 +3190,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-18T17:03:45.658Z",
+    "at": "2026-12-18T21:13:54.559Z",
     "result": "failed",
     "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/auto-2026-11-21/story-09-u-bancoppel-com.jpg yet",
-    "checked": "2026-12-18T17:03:46.314Z"
+    "checked": "2026-12-18T21:13:54.904Z"
    },
    {
     "channel": "instagram",
@@ -3227,10 +3227,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-18T17:04:10.256Z",
+    "at": "2026-12-18T21:14:27.757Z",
     "result": "failed",
     "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/auto-2026-11-21/story-14-u-bankofguam-com.jpg yet",
-    "checked": "2026-12-18T17:04:10.754Z"
+    "checked": "2026-12-18T21:14:28.121Z"
    },
    {
     "channel": "instagram",
@@ -3269,6 +3269,15 @@
     "result": "failed",
     "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/auto-2026-11-21/story-20-u-bauwens-de.jpg yet",
     "checked": "2026-12-18T17:04:22.338Z"
+   },
+   {
+    "channel": "instagram",
+    "profile": "instagram.com/qaurlreview",
+    "id": "17990732982122860",
+    "at": "2026-12-18T21:12:08.441Z",
+    "result": "sent",
+    "url": "https://www.instagram.com/reel/DhGsN8xuxqB/",
+    "checked": "2026-12-18T21:13:11.227Z"
    }
   ],
   "auto-2026-11-22/01-u-haj-gov-bh": [
@@ -6001,10 +6010,11 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-18T17:04:10.755Z",
-    "result": "failed",
-    "error": "Instagram media_publish 400: User is performing too many actions",
-    "checked": "2026-12-18T17:04:21.258Z"
+    "id": "18089363108410389",
+    "at": "2026-12-18T21:14:28.121Z",
+    "result": "sent",
+    "url": "https://www.instagram.com/stories/qaurlreview/4055123973364499727",
+    "checked": "2026-12-18T21:14:38.553Z"
    },
    {
     "channel": "instagram",
@@ -6318,10 +6328,11 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-18T17:03:46.314Z",
-    "result": "failed",
-    "error": "Instagram media_publish 400: User is performing too many actions",
-    "checked": "2026-12-18T17:03:55.439Z"
+    "id": "17924957409526153",
+    "at": "2026-12-18T21:13:54.904Z",
+    "result": "sent",
+    "url": "https://www.instagram.com/stories/qaurlreview/4055123696599109126",
+    "checked": "2026-12-18T21:14:06.539Z"
    },
    {
     "channel": "instagram",
@@ -6637,10 +6648,11 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-18T17:03:55.439Z",
-    "result": "failed",
-    "error": "Instagram media_publish 400: The requested resource does not exist",
-    "checked": "2026-12-18T17:04:01.013Z"
+    "id": "18121045043083375",
+    "at": "2026-12-18T21:14:06.539Z",
+    "result": "sent",
+    "url": "https://www.instagram.com/stories/qaurlreview/4055123792556394997",
+    "checked": "2026-12-18T21:14:17.171Z"
    },
    {
     "channel": "instagram",
@@ -7002,6 +7014,15 @@
     "result": "failed",
     "error": "Instagram media_publish 400: User is performing too many actions",
     "checked": "2026-12-18T17:04:49.471Z"
+   },
+   {
+    "channel": "instagram",
+    "profile": "instagram.com/qaurlreview",
+    "id": "18086839433340988",
+    "at": "2026-12-18T21:11:04.545Z",
+    "result": "sent",
+    "url": "https://www.instagram.com/reel/DhGsECyI2S6/",
+    "checked": "2026-12-18T21:12:08.440Z"
    }
   ],
   "auto-2026-12-16/07-u-mundocelldecolombia-com": [
@@ -7089,6 +7110,15 @@
     "result": "failed",
     "error": "Instagram media_publish 400: User is performing too many actions",
     "checked": "2026-12-18T17:04:39.616Z"
+   },
+   {
+    "channel": "instagram",
+    "profile": "instagram.com/qaurlreview",
+    "id": "17947544448383044",
+    "at": "2026-12-18T21:13:11.227Z",
+    "result": "sent",
+    "url": "https://www.instagram.com/reel/DhGsTPxBN4j/",
+    "checked": "2026-12-18T21:13:53.478Z"
    }
   ],
   "blow-push-free-first-2026-12/01-free-01-once": [
@@ -7381,10 +7411,11 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-18T17:04:01.013Z",
-    "result": "failed",
-    "error": "Instagram media_publish 400: User is performing too many actions",
-    "checked": "2026-12-18T17:04:10.256Z"
+    "id": "18142611472633094",
+    "at": "2026-12-18T21:14:17.171Z",
+    "result": "sent",
+    "url": "https://www.instagram.com/stories/qaurlreview/4055123880779417218",
+    "checked": "2026-12-18T21:14:27.757Z"
    },
    {
     "channel": "instagram",
@@ -9150,10 +9181,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-18T20:17:03.748Z",
+    "at": "2026-12-18T21:13:54.193Z",
     "result": "failed",
     "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/problem-seeds-2026-12b/story-07-seed-19-third-party.jpg yet",
-    "checked": "2026-12-18T20:17:04.156Z"
+    "checked": "2026-12-18T21:13:54.559Z"
    },
    {
     "channel": "instagram",
@@ -9195,10 +9226,11 @@
    {
     "channel": "instagram",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-18T17:02:12.295Z",
-    "result": "failed",
-    "error": "Instagram media_publish 400: User is performing too many actions",
-    "checked": "2026-12-18T17:03:09.601Z"
+    "id": "17894495292622771",
+    "at": "2026-12-18T21:10:01.467Z",
+    "result": "sent",
+    "url": "https://www.instagram.com/reel/DhGr8P1Biqq/",
+    "checked": "2026-12-18T21:11:04.544Z"
    },
    {
     "channel": "threads",
@@ -10091,10 +10123,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-18T20:16:32.037Z",
+    "at": "2026-12-18T21:13:53.791Z",
     "result": "failed",
     "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/runs-100/story-44-gnu.jpg yet",
-    "checked": "2026-12-18T20:16:32.503Z"
+    "checked": "2026-12-18T21:13:54.193Z"
    },
    {
     "channel": "instagram",
