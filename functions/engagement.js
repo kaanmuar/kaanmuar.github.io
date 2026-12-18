@@ -619,9 +619,9 @@ const DISCOVERY = (() => {
 })();
 const DISCOVERY_SLOT = 30 * 60 * 1000;
 /** How many topic searches the Mac (and Mastodon field search) ask per half-hour slot (#3613, #5340). */
-const DISCOVERY_BUDGET = 20;
+const DISCOVERY_BUDGET = 36;
 /** Mastodon field searches per slot; below Mac budget so federated instances are not hammered (#4542, #5340). */
-const MASTODON_DISCOVERY_BUDGET = 6;
+const MASTODON_DISCOVERY_BUDGET = 10;
 
 const Regions = require('./engagement-regions');
 
@@ -679,7 +679,7 @@ const DEFAULTS = {
 	thresholds: { like: 1.2, repost: 2.5, follow: 3, reply: 1.5 },
 	worth: 0.55,
 	maxAgeHours: 72,
-	perRun: 18,
+	perRun: 28,
 	competitors: COMPETITORS,
 	own: ['carlosandmunoz', 'qalabreview', 'qalaburlreview', 'qaurlreview', 'qalab-url-review', 'kaanmuar'],
 	discoveryPack: 'auto',
@@ -721,7 +721,7 @@ function settings(doc) {
 		thresholds: Object.fromEntries(ACTIONS.map((a) => [a, between(thIn[a], 0, 1000, DEFAULTS.thresholds[a])])),
 		worth: between(d.worth, 0, 1, DEFAULTS.worth),
 		maxAgeHours: between(d.maxAgeHours, 1, 24 * 14, DEFAULTS.maxAgeHours),
-		perRun: Math.round(between(d.perRun, 0, 30, DEFAULTS.perRun)),
+		perRun: Math.round(between(d.perRun, 0, 50, DEFAULTS.perRun)),
 		competitors: withDefaults(d.competitors, dropped),
 		competitorsDropped: dropped,
 		own: Array.isArray(d.own) ? lower(d.own).slice(0, 40) : DEFAULTS.own.slice(),

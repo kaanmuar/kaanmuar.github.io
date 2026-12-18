@@ -648,8 +648,8 @@ async function main() {
 	const [mode, ...argv] = process.argv.slice(2);
 	const langs = listArg(argv, '--langs', []);
 	const kinds = listArg(argv, '--kinds', []);
-	const per = Math.max(1, Math.min(12, Number(argVal(argv, '--per', '8')) || 8));
-	const limit = Math.max(1, Number(argVal(argv, '--limit', '80')) || 80);
+	const per = Math.max(1, Math.min(20, Number(argVal(argv, '--per', '12')) || 12));
+	const limit = Math.max(1, Number(argVal(argv, '--limit', '250')) || 250);
 	const date = argVal(argv, '--date', day());
 	const dir = argVal(argv, '--dir', '');
 
@@ -708,7 +708,7 @@ async function main() {
 		return;
 	}
 	console.error(
-		'Usage: node scripts/promoter-scout.js <seeds|enrich|scout|run|draft|report> [--date D] [--dir outreach] [--langs en,es] [--kinds gallery,directory] [--per 5] [--limit 80] [--seeds-only] [--reseeds]'
+		'Usage: node scripts/promoter-scout.js <seeds|enrich|scout|run|draft|report> [--date D] [--dir outreach] [--langs en,es] [--kinds gallery,directory] [--per 12] [--limit 250] [--seeds-only] [--reseeds]'
 	);
 	process.exit(2);
 }

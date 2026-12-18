@@ -38,7 +38,7 @@ const JOBS = [
 		job: 'placesProspects',
 		cron: '30 23 * * *',
 		gap: 26,
-		what: "Find local-business prospects on Google Maps for tonight's outreach sweep (up to 20 Places searches, skipped while two nights are still queued)",
+		what: "Find local-business prospects on Google Maps for tonight's outreach sweep (at least 60 new hosts; queue always grows, never skips for backlog — #5389)",
 	},
 	{
 		job: 'wordfenceFeed',

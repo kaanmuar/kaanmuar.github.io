@@ -81,7 +81,11 @@ async function withNetwork(k, fn) {
 }
 
 function toHit(post, houndId, pack, lex, canon, now, queryHint) {
-	const hound = (pack.hounds || []).find((h) => h.id === houndId) || { id: houndId, professions: [], sku: ['soft_preview'] };
+	const hound = (pack.hounds || []).find((h) => h.id === houndId) || {
+		id: houndId,
+		professions: [],
+		sku: ['soft_preview'],
+	};
 	const item = {
 		platform: post.network || post.platform,
 		url: post.url,
@@ -103,7 +107,10 @@ function toHit(post, houndId, pack, lex, canon, now, queryHint) {
 	// should clear the queue floor without waiting for LinkedIn-grade bio text.
 	if (queryHint) {
 		const c = scored.components || {};
-		if ((c.distress || c.help || (scored.distress_quotes && scored.distress_quotes.length)) && scored.intent_heat_score < 50) {
+		if (
+			(c.distress || c.help || (scored.distress_quotes && scored.distress_quotes.length)) &&
+			scored.intent_heat_score < 50
+		) {
 			scored.intent_heat_score = Math.min(55, scored.intent_heat_score + 12);
 			scored.signal_tags = (scored.signal_tags || []).concat(['query-boost']);
 		}
@@ -262,20 +269,23 @@ function mergeQueue(date, newHits, linkedinMeta) {
 		'## Mac hunt',
 		'',
 		'- New queued: ' + queued.length,
-		...queued.slice(0, 20).map(
-			(h, i) =>
-				(i + 1) +
-				'. **' +
-				h.intent_heat_score +
-				'** `' +
-				h.scout_id +
-				'` · ' +
-				h.platform +
-				' · ' +
-				clip(h.title, 100) +
-				'\n   - ' +
-				(h.thread_url || '')
-		),
+		...queued
+			.slice(0, 20)
+			.map(
+				(h, i) =>
+					i +
+					1 +
+					'. **' +
+					h.intent_heat_score +
+					'** `' +
+					h.scout_id +
+					'` · ' +
+					h.platform +
+					' · ' +
+					clip(h.title, 100) +
+					'\n   - ' +
+					(h.thread_url || '')
+			),
 		'',
 	];
 	fs.appendFileSync(reportPath, lines.join('\n'));
@@ -291,7 +301,7 @@ async function main(argv) {
 	const doReddit = args.includes('--reddit') || (!args.includes('--linkedin') && !args.includes('--reddit'));
 	const doLi = args.includes('--linkedin') || (!args.includes('--linkedin') && !args.includes('--reddit'));
 	const limIdx = args.indexOf('--limit');
-	const limit = (limIdx >= 0 && Number(args[limIdx + 1])) || 15;
+	const limit = (limIdx >= 0 && Number(args[limIdx + 1])) || 45;
 	const dateIdx = args.indexOf('--date');
 	const date = (dateIdx >= 0 && args[dateIdx + 1]) || new Date().toISOString().slice(0, 10);
 	const now = Date.now();

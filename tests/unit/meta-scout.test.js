@@ -169,6 +169,6 @@ test('meta-scout.run stores the envelope and pass chips', async () => {
 test('engagement-mac-sites adds loose queries and a discovery budget to topics', async () => {
 	const db = fakeDb();
 	const sites = await M.sites({ db, now: NOW });
-	assert.ok(sites.topics.length <= E.DISCOVERY_BUDGET + 10);
+	assert.ok(sites.topics.length <= E.DISCOVERY_BUDGET + 20);
 	assert.ok(Array.isArray(sites.loose));
 });

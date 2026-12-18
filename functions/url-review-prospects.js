@@ -1,8 +1,8 @@
 /* Local-business prospects from Google Maps (#2120). Each night placesProspects (functions/index.js) runs up to
    PER_DAY Places API (New) Text Searches, one per city and segment ("dentista en Bogotá"), and appends the operating
    places that have their own https website to the sweep's outreach list (url_review_sweep/outreach), which the sweep
-   reviews before the country lap (functions/url-review-sweep.js). It skips the night while BACKLOG prospects are still
-   waiting, so the list stays a night or two ahead of the sweep.
+   reviews before the country lap (functions/url-review-sweep.js). The night always runs (#5389): backlog size is a
+   signal only — the queue is meant to keep growing every day, never a zero-add night.
 
    Only the host, country, segment and place ID are kept (Maps Platform terms: no names, addresses or phones).
    State lives in url_review_sweep/places: { pos, lap, days: { date: { calls, errors, added } }, last }.
@@ -10,17 +10,21 @@
    Segments (#3139) are the site-dependency sectors (site-dependency.js), highest priority first, then the local
    trades below. A lap goes city rank by city rank and, within a rank, country by country through every segment, so a
    night covers many segments; a segment searches as many city ranks as its priority earns (depthOf) and adds at most
-   capOf(segment) prospects a night. */
+   capOf(segment) prospects a night. Volume raised in #5389 (PER_DAY 60, BACKLOG 384). */
 const sweep = require('./url-review-sweep');
 const SD = require('./site-dependency');
 const resilience = require('./http-resilience');
 
 const PLACES_API = 'https://places.googleapis.com/v1/places:searchText';
 const FIELDS = 'places.id,places.websiteUri,places.businessStatus';
-const PER_DAY = 20;
-const BACKLOG = 96;
+const PER_DAY = 60;
+/** Soft signal only: never skips the night (#5389). Kept for ops/Jarvis copy. */
+const BACKLOG = 384;
+/** New hosts a night must add; searches continue past PER_DAY until this (or MAX_CALLS). */
+const MIN_ADD = 60;
+const MAX_CALLS = 300;
 const KEEP_DAYS = 14;
-const LOCAL_CAP = 4;
+const LOCAL_CAP = 12;
 
 // Local trades with no site-dependency sector: their site matters, but less than a booking or a checkout does.
 const LOCAL = {
@@ -178,17 +182,10 @@ function prospectOf(place, slot) {
 
 const bare = (host) => String(host || '').replace(/^www\./, '');
 
-// One night: up to PER_DAY searches from state.pos on. `known` holds the hosts already on the list.
-// search(body) answers like placesSearch. Returns the rows to append and the moved-on state.
+// One night: at least PER_DAY searches from state.pos on, and at least MIN_ADD new hosts (#5389). Never skips for
+// backlog. `known` holds hosts already on the list. search(body) answers like placesSearch.
 async function night({ state, known, waiting, day, search }) {
 	const prev = Object.assign({ pos: 0, lap: 0, days: {} }, state || {});
-	if (waiting >= BACKLOG)
-		return {
-			rows: [],
-			state: Object.assign({}, prev, { last: { day, skipped: 'backlog', waiting } }),
-			calls: 0,
-			errors: 0,
-		};
 	const list = slots();
 	const seen = new Set([...known].map(bare));
 	const rows = [];
@@ -197,7 +194,7 @@ async function night({ state, known, waiting, day, search }) {
 	let calls = 0;
 	let errors = 0;
 	let lastError = '';
-	while (calls < PER_DAY) {
+	while (calls < MAX_CALLS) {
 		if (pos >= list.length) {
 			pos = 0;
 			lap += 1;
@@ -212,31 +209,44 @@ async function night({ state, known, waiting, day, search }) {
 		if (!found || !found.ok) {
 			errors += 1;
 			lastError = (found && found.error) || 'no answer';
-			if (errors >= 3) break;
+			// API dead with nothing yet: keep trying a bit; otherwise stop after three fails.
+			if (rows.length ? errors >= 3 : errors >= 10) break;
 			continue;
 		}
 		for (const place of found.places) {
 			const row = prospectOf(place, slot);
-			if (!row || seen.has(bare(row.host)) || (added[slot.sector] || 0) >= capOf(slot.sector)) continue;
+			if (!row || seen.has(bare(row.host))) continue;
+			const atCap = (added[slot.sector] || 0) >= capOf(slot.sector);
+			// Soften sector caps while under MIN_ADD so a night never ends with zero new hosts.
+			if (atCap && rows.length >= MIN_ADD) continue;
 			seen.add(bare(row.host));
 			rows.push(row);
 			added[slot.sector] = (added[slot.sector] || 0) + 1;
 		}
+		if (calls >= PER_DAY && rows.length >= MIN_ADD) break;
 	}
-	const days = Object.assign({}, prev.days, { [day]: { calls, errors, added: rows.length } });
+	const days = Object.assign({}, prev.days, {
+		[day]: { calls, errors, added: rows.length, waiting: Number(waiting) || 0 },
+	});
 	Object.keys(days)
 		.sort()
 		.slice(0, -KEEP_DAYS)
 		.forEach((d) => {
 			delete days[d];
 		});
-	const last = Object.assign({ day, calls, errors, added: rows.length }, lastError ? { error: lastError } : {});
+	const last = Object.assign(
+		{ day, calls, errors, added: rows.length, waiting: Number(waiting) || 0 },
+		lastError ? { error: lastError } : {},
+		rows.length ? {} : { empty: true }
+	);
 	return { rows, state: { pos, lap, days, last }, calls, errors };
 }
 
 module.exports = {
 	PER_DAY,
 	BACKLOG,
+	MIN_ADD,
+	MAX_CALLS,
 	SEGMENTS,
 	LOCAL,
 	CITIES,

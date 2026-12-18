@@ -402,10 +402,10 @@ test('rank keeps proposals still waiting from the last run and their first-seen 
 });
 
 test('rank caps each source so one busy feed does not fill the list', () => {
-	const many = Array.from({ length: 9 }, (_, i) =>
+	const many = Array.from({ length: 20 }, (_, i) =>
 		item({ url: 'https://web.dev/blog/p' + i, title: 'INP post number ' + i })
 	);
-	assert.equal(sweep.rank(many, { now: NOW, state: admin.empty(), previous: null }).length, 6);
+	assert.equal(sweep.rank(many, { now: NOW, state: admin.empty(), previous: null }).length, 12);
 });
 
 test('a source that fails does not stop the others', async () => {

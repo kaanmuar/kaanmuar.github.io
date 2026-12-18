@@ -95,7 +95,7 @@ test('ranking, caps, areas and search queries follow the priority and what the s
 	assert.deepEqual(top, ['ecommerce', 'hotel', 'saas']);
 	assert.deepEqual(
 		[SD.capOf('hotel'), SD.capOf('airline'), SD.capOf('salon'), SD.capOf('nonprofit'), SD.capOf('nope')],
-		[10, 8, 6, 4, 4]
+		[24, 18, 14, 10, 10]
 	);
 	assert.deepEqual(SD.areasOf('hotel'), ['Performance', 'Accessibility', 'Security', 'SEO', 'GEO']);
 	assert.equal(SD.areasOf('bank')[1], 'Accessibility');
@@ -117,7 +117,7 @@ test('the Places night searches every mapped sector first, then the local trades
 	assert.equal(prospects.depthOf('hotel'), Infinity);
 	assert.equal(prospects.depthOf('airline'), 3);
 	assert.equal(prospects.depthOf('plumber'), 2);
-	assert.equal(prospects.capOf('plumber'), 4);
+	assert.equal(prospects.capOf('plumber'), 12);
 });
 
 test("a night adds no more than a segment's cap", async () => {
@@ -142,5 +142,5 @@ test("a night adds no more than a segment's cap", async () => {
 		bySector[r.sector] = (bySector[r.sector] || 0) + 1;
 	});
 	Object.entries(bySector).forEach(([sector, k]) => assert.ok(k <= prospects.capOf(sector), sector + ' ' + k));
-	assert.equal(bySector.ecommerce, 10);
+	assert.equal(bySector.ecommerce, prospects.capOf('ecommerce'));
 });
