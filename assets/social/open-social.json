@@ -6346,10 +6346,11 @@
    {
     "channel": "instagram",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-18T16:58:57.102Z",
-    "result": "failed",
-    "error": "Instagram media_publish 400: User is performing too many actions",
-    "checked": "2026-12-18T16:59:52.922Z"
+    "id": "17923386933523222",
+    "at": "2026-12-18T20:11:17.233Z",
+    "result": "sent",
+    "url": "https://www.instagram.com/reel/DhGlN3PSxd8/",
+    "checked": "2026-12-18T20:12:09.472Z"
    }
   ],
   "auto-2026-12-12/12-u-lascanasrestaurant-com": [
@@ -6664,10 +6665,11 @@
    {
     "channel": "instagram",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-18T16:59:52.923Z",
-    "result": "failed",
-    "error": "Instagram media_publish 400: User is performing too many actions",
-    "checked": "2026-12-18T17:00:29.452Z"
+    "id": "18118125431582638",
+    "at": "2026-12-18T20:12:09.472Z",
+    "result": "sent",
+    "url": "https://www.instagram.com/reel/DhGlYOtzfH_/",
+    "checked": "2026-12-18T20:13:31.907Z"
    }
   ],
   "auto-2026-12-13/11-u-lta-org-uk": [
@@ -6853,10 +6855,11 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-18T17:03:10.659Z",
-    "result": "failed",
-    "error": "Instagram media_publish 400: User is performing too many actions",
-    "checked": "2026-12-18T17:03:19.878Z"
+    "id": "18106604873056936",
+    "at": "2026-12-18T20:16:32.503Z",
+    "result": "sent",
+    "url": "https://www.instagram.com/stories/qaurlreview/4055094816660084957",
+    "checked": "2026-12-18T20:16:42.598Z"
    },
    {
     "channel": "instagram",
@@ -6890,10 +6893,11 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-18T17:03:36.987Z",
-    "result": "failed",
-    "error": "Instagram media_publish 400: User is performing too many actions",
-    "checked": "2026-12-18T17:03:45.658Z"
+    "id": "18006923484044351",
+    "at": "2026-12-18T20:17:04.156Z",
+    "result": "sent",
+    "url": "https://www.instagram.com/stories/qaurlreview/4055095081387783287",
+    "checked": "2026-12-18T20:17:13.722Z"
    },
    {
     "channel": "instagram",
@@ -6965,10 +6969,11 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-18T17:03:19.878Z",
-    "result": "failed",
-    "error": "Instagram media_publish 400: User is performing too many actions",
-    "checked": "2026-12-18T17:03:27.951Z"
+    "id": "17947073931399695",
+    "at": "2026-12-18T20:16:42.598Z",
+    "result": "sent",
+    "url": "https://www.instagram.com/stories/qaurlreview/4055094901133355916",
+    "checked": "2026-12-18T20:16:53.441Z"
    },
    {
     "channel": "instagram",
@@ -7012,10 +7017,11 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-18T17:03:27.951Z",
-    "result": "failed",
-    "error": "Instagram media_publish 400: User is performing too many actions",
-    "checked": "2026-12-18T17:03:36.520Z"
+    "id": "18102746882404156",
+    "at": "2026-12-18T20:16:53.442Z",
+    "result": "sent",
+    "url": "https://www.instagram.com/stories/qaurlreview/4055094993022196643",
+    "checked": "2026-12-18T20:17:03.748Z"
    },
    {
     "channel": "instagram",
@@ -7048,10 +7054,11 @@
    {
     "channel": "instagram",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-18T17:01:15.821Z",
-    "result": "failed",
-    "error": "Instagram media_publish 400: User is performing too many actions",
-    "checked": "2026-12-18T17:02:12.294Z"
+    "id": "18112380038363172",
+    "at": "2026-12-18T20:15:06.935Z",
+    "result": "sent",
+    "url": "https://www.instagram.com/reel/DhGltVSNkW7/",
+    "checked": "2026-12-18T20:16:31.622Z"
    }
   ],
   "auto-2026-12-17/01-u-newgrodno-by": [
@@ -7400,12 +7407,31 @@
   ],
   "blow-push-free-first-2026-12/10-free-10-print": [
    {
+    "channel": "bluesky",
+    "profile": "qalaburlreview.bsky.social",
+    "id": "at://did:plc:m6w6neqnvwnyvuzevryyuaft/app.bsky.feed.post/3n4xsfurtq52v",
+    "at": "2026-12-18T20:09:39.581Z",
+    "result": "sent",
+    "url": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3n4xsfurtq52v",
+    "checked": "2026-12-18T20:10:00.431Z"
+   },
+   {
     "channel": "instagram",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-18T17:00:29.452Z",
-    "result": "failed",
-    "error": "Instagram media_publish 400: User is performing too many actions",
-    "checked": "2026-12-18T17:01:15.820Z"
+    "id": "17898975294433787",
+    "at": "2026-12-18T20:13:31.907Z",
+    "result": "sent",
+    "url": "https://www.instagram.com/reel/DhGliZUSUpE/",
+    "checked": "2026-12-18T20:15:06.935Z"
+   },
+   {
+    "channel": "threads",
+    "profile": "threads.net/@qaurlreview",
+    "id": "18021305264991363",
+    "at": "2026-12-18T20:10:01.433Z",
+    "result": "sent",
+    "url": "https://www.threads.com/@qaurlreview/post/DhGlLoDkoJr",
+    "checked": "2026-12-18T20:11:15.980Z"
    }
   ],
   "compare-2026-11/01-quiz-berlin-vienna": [
@@ -9124,10 +9150,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-18T17:03:36.520Z",
+    "at": "2026-12-18T20:17:03.748Z",
     "result": "failed",
     "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/problem-seeds-2026-12b/story-07-seed-19-third-party.jpg yet",
-    "checked": "2026-12-18T17:03:36.987Z"
+    "checked": "2026-12-18T20:17:04.156Z"
    },
    {
     "channel": "instagram",
@@ -10065,10 +10091,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-18T17:03:10.067Z",
+    "at": "2026-12-18T20:16:32.037Z",
     "result": "failed",
     "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/runs-100/story-44-gnu.jpg yet",
-    "checked": "2026-12-18T17:03:10.659Z"
+    "checked": "2026-12-18T20:16:32.503Z"
    },
    {
     "channel": "instagram",
