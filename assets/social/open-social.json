@@ -3190,10 +3190,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-18T06:08:06.371Z",
+    "at": "2026-12-18T06:13:25.825Z",
     "result": "failed",
     "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/auto-2026-11-21/story-09-u-bancoppel-com.jpg yet",
-    "checked": "2026-12-18T06:08:06.703Z"
+    "checked": "2026-12-18T06:13:26.178Z"
    },
    {
     "channel": "instagram",
@@ -3227,10 +3227,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-18T06:08:21.796Z",
+    "at": "2026-12-18T06:13:45.544Z",
     "result": "failed",
     "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/auto-2026-11-21/story-14-u-bankofguam-com.jpg yet",
-    "checked": "2026-12-18T06:08:22.221Z"
+    "checked": "2026-12-18T06:13:45.903Z"
    },
    {
     "channel": "instagram",
@@ -5973,18 +5973,18 @@
     "channel": "bluesky",
     "profile": "qalaburlreview.bsky.social",
     "id": "at://did:plc:m6w6neqnvwnyvuzevryyuaft/app.bsky.feed.post/3n4wa46x4pp2x",
-    "at": "2026-12-18T05:17:12.888Z",
+    "at": "2026-12-18T06:13:22.243Z",
     "result": "sent",
     "url": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3n4wa46x4pp2x",
-    "checked": "2026-12-18T05:17:13.841Z"
+    "checked": "2026-12-18T06:13:23.269Z"
    },
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-18T06:08:22.221Z",
+    "at": "2026-12-18T06:13:45.903Z",
     "result": "failed",
     "error": "Instagram media_publish 400: User is performing too many actions",
-    "checked": "2026-12-18T06:08:26.575Z"
+    "checked": "2026-12-18T06:13:51.303Z"
    },
    {
     "channel": "instagram",
@@ -6298,10 +6298,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-18T06:08:06.703Z",
+    "at": "2026-12-18T06:13:26.178Z",
     "result": "failed",
     "error": "Instagram media_publish 400: User is performing too many actions",
-    "checked": "2026-12-18T06:08:11.257Z"
+    "checked": "2026-12-18T06:13:31.427Z"
    },
    {
     "channel": "instagram",
@@ -6606,10 +6606,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-18T06:08:11.257Z",
+    "at": "2026-12-18T06:13:31.427Z",
     "result": "failed",
     "error": "Instagram media_publish 400: User is performing too many actions",
-    "checked": "2026-12-18T06:08:16.731Z"
+    "checked": "2026-12-18T06:13:37.445Z"
    },
    {
     "channel": "instagram",
@@ -6831,10 +6831,10 @@
     "channel": "threads",
     "profile": "threads.net/@qaurlreview",
     "id": "18419890102092212",
-    "at": "2026-12-18T05:17:12.888Z",
+    "at": "2026-12-18T06:13:22.243Z",
     "result": "sent",
     "url": "https://www.threads.com/@qaurlreview/post/DhE-PQ_im4a",
-    "checked": "2026-12-18T05:17:19.770Z"
+    "checked": "2026-12-18T06:13:23.984Z"
    }
   ],
   "auto-2026-12-16/01-u-multirental-cl": [
@@ -6917,10 +6917,10 @@
     "channel": "bluesky",
     "profile": "qalaburlreview.bsky.social",
     "id": "at://did:plc:m6w6neqnvwnyvuzevryyuaft/app.bsky.feed.post/3n4wa4xlwz226",
-    "at": "2026-12-18T05:17:12.888Z",
+    "at": "2026-12-18T06:13:22.243Z",
     "result": "sent",
     "url": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3n4wa4xlwz226",
-    "checked": "2026-12-18T05:17:13.841Z"
+    "checked": "2026-12-18T06:13:23.269Z"
    },
    {
     "channel": "instagram-story",
@@ -6943,10 +6943,10 @@
     "channel": "threads",
     "profile": "threads.net/@qaurlreview",
     "id": "18041190065848366",
-    "at": "2026-12-18T05:17:12.888Z",
+    "at": "2026-12-18T06:13:22.243Z",
     "result": "sent",
     "url": "https://www.threads.com/@qaurlreview/post/DhE-YerjsXO",
-    "checked": "2026-12-18T05:17:19.770Z"
+    "checked": "2026-12-18T06:13:23.984Z"
    }
   ],
   "auto-2026-12-16/07-u-mundocelldecolombia-com": [
@@ -6954,10 +6954,10 @@
     "channel": "bluesky",
     "profile": "qalaburlreview.bsky.social",
     "id": "at://did:plc:m6w6neqnvwnyvuzevryyuaft/app.bsky.feed.post/3n4wa5k3pee2x",
-    "at": "2026-12-18T05:17:12.888Z",
+    "at": "2026-12-18T06:13:22.243Z",
     "result": "sent",
     "url": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3n4wa5k3pee2x",
-    "checked": "2026-12-18T05:17:13.841Z"
+    "checked": "2026-12-18T06:13:23.269Z"
    },
    {
     "channel": "instagram-story",
@@ -6980,10 +6980,10 @@
     "channel": "threads",
     "profile": "threads.net/@qaurlreview",
     "id": "17927830185461606",
-    "at": "2026-12-18T05:17:12.888Z",
+    "at": "2026-12-18T06:13:22.243Z",
     "result": "sent",
     "url": "https://www.threads.com/@qaurlreview/post/DhE-ex-nBNq",
-    "checked": "2026-12-18T05:17:19.770Z"
+    "checked": "2026-12-18T06:13:23.984Z"
    }
   ],
   "blow-push-free-first-2026-12/01-free-01-once": [
@@ -7276,10 +7276,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-18T06:08:16.731Z",
+    "at": "2026-12-18T06:13:37.445Z",
     "result": "failed",
     "error": "Instagram media_publish 400: User is performing too many actions",
-    "checked": "2026-12-18T06:08:21.796Z"
+    "checked": "2026-12-18T06:13:45.544Z"
    },
    {
     "channel": "instagram",
@@ -9016,10 +9016,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-18T06:08:00.737Z",
+    "at": "2026-12-18T06:13:25.481Z",
     "result": "failed",
     "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/problem-seeds-2026-12b/story-07-seed-19-third-party.jpg yet",
-    "checked": "2026-12-18T06:08:01.028Z"
+    "checked": "2026-12-18T06:13:25.825Z"
    },
    {
     "channel": "instagram",
@@ -9884,10 +9884,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-18T06:07:43.562Z",
+    "at": "2026-12-18T06:13:24.745Z",
     "result": "failed",
     "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/runs-100/story-43-php.jpg yet",
-    "checked": "2026-12-18T06:07:44.106Z"
+    "checked": "2026-12-18T06:13:25.140Z"
    },
    {
     "channel": "instagram",
@@ -9921,10 +9921,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-18T06:07:44.106Z",
+    "at": "2026-12-18T06:13:25.140Z",
     "result": "failed",
     "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/runs-100/story-44-gnu.jpg yet",
-    "checked": "2026-12-18T06:07:44.401Z"
+    "checked": "2026-12-18T06:13:25.481Z"
    },
    {
     "channel": "instagram",
@@ -9950,18 +9950,18 @@
     "channel": "bluesky",
     "profile": "qalaburlreview.bsky.social",
     "id": "at://did:plc:m6w6neqnvwnyvuzevryyuaft/app.bsky.feed.post/3n4wajmmbj42q",
-    "at": "2026-12-18T05:17:13.842Z",
+    "at": "2026-12-18T06:13:22.243Z",
     "result": "sent",
     "url": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3n4wajmmbj42q",
-    "checked": "2026-12-18T05:17:18.694Z"
+    "checked": "2026-12-18T06:13:23.269Z"
    },
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-18T06:08:26.575Z",
+    "at": "2026-12-18T06:13:51.303Z",
     "result": "failed",
     "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/runs-100/story-45-debian.jpg yet",
-    "checked": "2026-12-18T06:08:26.909Z"
+    "checked": "2026-12-18T06:13:51.668Z"
    },
    {
     "channel": "instagram",
@@ -9976,10 +9976,10 @@
     "channel": "threads",
     "profile": "threads.net/@qaurlreview",
     "id": "18133476460846733",
-    "at": "2026-12-18T05:17:12.888Z",
+    "at": "2026-12-18T06:13:22.243Z",
     "result": "sent",
     "url": "https://www.threads.com/@qaurlreview/post/DhE-k6ekQ6H",
-    "checked": "2026-12-18T05:17:19.770Z"
+    "checked": "2026-12-18T06:13:23.984Z"
    }
   ],
   "runs-2026-10/01-govuk": [
