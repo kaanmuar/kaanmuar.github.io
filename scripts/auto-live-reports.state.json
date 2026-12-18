@@ -937,9 +937,5 @@
   "a11y-alt",
   "pf-field"
  ],
- "socialPending": {
-  "batch": "auto-2026-12-18",
-  "count": 12,
-  "at": "2026-12-18T00:22:07.566Z"
- }
+ "socialPending": null
 }

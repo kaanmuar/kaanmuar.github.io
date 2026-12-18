@@ -7195,6 +7195,28 @@
    "image": "https://opengraph.githubassets.com/1/DsokeyyV/web-vuln-skills",
    "youtube": "",
    "cat": "Security"
+  },
+  {
+   "id": "pick/how-to-pull-ai-overviews-and-ai-mode-clicks-from-the-search-",
+   "date": "2026-12-17",
+   "lang": "en",
+   "title": "How to pull AI Overviews and AI Mode clicks from the Search Console API",
+   "text": "One new field gets you Google's AI clicks by page. Here's a Node script that pulls them and checks its own numbers.\n\nVia DEV, by Jeremy Rivera, 2026-12-11.",
+   "url": "https://dev.to/seo-arcade-jeremy/how-to-pull-ai-overviews-and-ai-mode-clicks-from-the-search-console-api-423c",
+   "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fraw.githubusercontent.com%2Fjeremypenguin-max%2Funscripted-assets%2Fmain%2Fdevto%2Fgsc-ai-data-cover.png",
+   "youtube": "",
+   "cat": "GEO"
+  },
+  {
+   "id": "pick/first-public-working-draft-css-spatial-layout-module-level-1",
+   "date": "2026-12-17",
+   "lang": "en",
+   "title": "First Public Working Draft: CSS Spatial Layout Module Level 1",
+   "text": "This module introduces three-dimensional layout to the CSS rendering model.\n\nVia W3C, 2026-12-17.",
+   "url": "https://www.w3.org/news/2026/first-public-working-draft-css-spatial-layout-module-level-1/",
+   "image": "https://www.w3.org/assets/website-2021/images/w3c-opengraph-image.png",
+   "youtube": "",
+   "cat": "Standards"
   }
  ],
  "decisions": {
@@ -7346,6 +7368,7 @@
   "350310c5987b": "approved",
   "352b6729a12a": "approved",
   "353328c57c10": "approved",
+  "358883fdda62": "approved",
   "35a098459a5b": "approved",
   "36356229d401": "approved",
   "36c329655a3e": "approved",
@@ -7569,6 +7592,7 @@
   "8e2970692479": "approved",
   "8ed5142a8144": "approved",
   "8ed7e287ee16": "approved",
+  "8f315cb29fed": "approved",
   "8f6f970a0642": "approved",
   "905d68664cb4": "approved",
   "90683225ef1c": "approved",
