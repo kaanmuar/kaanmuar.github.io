@@ -2712,6 +2712,17 @@
     "checked": "2026-12-18T05:18:26.995Z"
    }
   ],
+  "auto-2026-12-17/01-u-newgrodno-by": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "460",
+    "at": "2026-12-18T17:04:54.066Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/460",
+    "checked": "2026-12-18T17:04:57.995Z"
+   }
+  ],
   "blow-push-free-first-2026-12/01-free-01-once": [
    {
     "channel": "telegram",
@@ -3915,6 +3926,17 @@
     "result": "sent",
     "url": "https://t.me/qalab_live/441",
     "checked": "2026-12-17T20:41:14.530Z"
+   }
+  ],
+  "problem-seeds-2026-12b/08-seed-20-a11y-quick": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "459",
+    "at": "2026-12-18T17:04:50.302Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/459",
+    "checked": "2026-12-18T17:04:54.066Z"
    }
   ],
   "promo-social-hub-2026-10/11-clips-pt": [
