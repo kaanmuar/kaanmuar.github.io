@@ -527,6 +527,19 @@
    ],
    "at": "2026-11-09"
   },
+  "agssa.net": {
+   "country": "NI",
+   "scope": "country",
+   "confidence": 0.91,
+   "by": "signals",
+   "evidence": [
+    "phone +505 2252-4377",
+    "phone +505 2252-4377 (legal/contact page)",
+    "Google Maps link in NI (legal/contact page)",
+    "address names NI"
+   ],
+   "at": "2026-12-18"
+  },
   "aguamarinajoyeria.com": {
    "country": "CR",
    "scope": "country",
@@ -20843,6 +20856,19 @@
    ],
    "at": "2026-11-09"
   },
+  "sucreesv.com": {
+   "country": "SV",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    "phone +50322438659",
+    "phone +50322438659 (legal/contact page)",
+    "address names SV",
+    "address names SV (legal/contact page)"
+   ],
+   "at": "2026-12-18"
+  },
   "sud.kz": {
    "country": "KZ",
    "scope": "country",
@@ -23949,6 +23975,19 @@
     "written in es, spoken in VE"
    ],
    "at": "2026-11-09"
+  },
+  "web.mit.edu": {
+   "country": "US",
+   "scope": "country",
+   "confidence": 0.88,
+   "by": "signals",
+   "evidence": [
+    ".edu is a US-only ending",
+    "address names US",
+    "address names US (legal/contact page)",
+    "written in en, spoken in US"
+   ],
+   "at": "2026-12-18"
   },
   "web360.com": {
    "country": "AR",

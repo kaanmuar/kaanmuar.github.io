@@ -1,5 +1,5 @@
 {
- "since": "2026-12-18T00:20:03.345Z",
+ "since": "2026-12-18T07:01:32.795Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
@@ -928,14 +928,30 @@
   "odontoandrauss.com.py": "2026-12-18",
   "odontoarte.com.py": "2026-12-18",
   "odontologamariamarin.com": "2026-12-18",
-  "odontoavila.com.ve": "2026-12-18"
+  "odontoavila.com.ve": "2026-12-18",
+  "odontologia247.com": "2026-12-18",
+  "odontologia24horas.com.br": "2026-12-18",
+  "odontologia3.com": "2026-12-18",
+  "odontologianl.com": "2026-12-18",
+  "odontologiaprieto.com.py": "2026-12-18",
+  "okeydigital.net": "2026-12-18",
+  "okta.com": "2026-12-18",
+  "odontoplusclinic.com": "2026-12-18",
+  "odontos.com.uy": "2026-12-18",
+  "odontosaludec.com": "2026-12-18",
+  "odontosmile.be": "2026-12-18",
+  "odverorodriguez.com": "2026-12-18"
  },
  "recent": [
   "an-consent",
-  "a11y-alt",
-  "pf-img-size",
-  "a11y-alt",
-  "pf-field"
+  "seo-extract",
+  "seo-broken-links",
+  "a11y-zoom",
+  "seo-canonical-away"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2026-12-18",
+  "count": 12,
+  "at": "2026-12-18T07:07:58.177Z"
+ }
 }
