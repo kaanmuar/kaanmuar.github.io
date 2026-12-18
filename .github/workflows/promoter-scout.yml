@@ -72,7 +72,7 @@ jobs:
           set -euo pipefail
           DATE="${INPUT_DATE:-$(date -u +%F)}"
           echo "date=$DATE" >> "$GITHUB_OUTPUT"
-          flags=(run --date "$DATE" --limit 150 --per 8)
+          flags=(run --date "$DATE" --limit 400 --per 12)
           if [ "${SEEDS_ONLY}" = "true" ]; then flags+=(--seeds-only); fi
           node scripts/promoter-scout.js "${flags[@]}"
       - name: Open a draft PR

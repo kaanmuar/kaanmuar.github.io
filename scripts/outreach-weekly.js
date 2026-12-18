@@ -41,9 +41,9 @@ const AI_URL = process.env.PREFLIGHT_URL || CFG.url || 'https://preflight.carlos
 const BOOKING = 'https://carlosandmunoz.com/book.html';
 const JOBS = ['prospects', 'leads', 'replies', 'companies', 'holidays'];
 let jobStats = null;
-const COMPANIES_PER_DAY = 30;
-const PER_SEGMENT = 10;
-const PER_DAY = 40;
+const COMPANIES_PER_DAY = 90;
+const PER_SEGMENT = 30;
+const PER_DAY = 120;
 const SEGMENTS = ['university', 'tvet', 'agency', 'startup'];
 const FOUND_HEADER = ['host', 'org', 'contact_name', 'email', 'kind', 'source_url', 'notes'];
 const UA = 'Mozilla/5.0 (compatible; QA-lab-outreach/1.0; +https://carlosandmunoz.com)';
@@ -863,15 +863,17 @@ async function prospects(log) {
 	const today = utcDay();
 	const site = path.join(__dirname, '..');
 	const foundRel = `prospects/week${n}-emails-found.csv`;
-	const want = Math.max(0, PER_DAY - foundOn(csvOf(foundRel, FOUND_HEADER).rows, today));
+	// Always aim for PER_DAY new rows each run — daily keep-growing, never a zero day (#5389).
+	const already = foundOn(csvOf(foundRel, FOUND_HEADER).rows, today);
+	const want = PER_DAY;
 	const used = usedHosts();
 	const day = Math.floor(Date.parse(today) / 86400000);
 	const countries = [...SLOTS, ROTATE[day % ROTATE.length]];
 	const left = {};
 	let picked = [];
-	if (!want) log(`${week}: today's ${PER_DAY} prospects are already there.`);
+	if (already) log(`${week}: already ${already} today; still aiming for ${PER_DAY} more (#5389).`);
 	const pools = {};
-	for (const segment of want ? SEGMENTS : []) {
+	for (const segment of SEGMENTS) {
 		pools[segment] = shuffled(await candidates(segment, used), day * 7919);
 		const k = Math.min(PER_SEGMENT, want - picked.length);
 		if (k > 0) picked = picked.concat(await pick(segment, pools[segment], slotsFor(countries, k), used, log));
@@ -945,11 +947,9 @@ async function prospects(log) {
 		.filter(([, k]) => k)
 		.map(([s, k]) => `${k} ${s}`);
 	const low = SEGMENTS.filter((s) => s in left && left[s] < PER_SEGMENT * 5).map((s) => `${s} ${left[s]}`);
-	const line = !want
-		? `${week}: today's prospects were already there`
-		: `${week}: ${picked.length} new prospects (${bySegment.join(', ') || 'none'}) queued for tonight's sweep; ${total} this week`;
+	const line = `${week}: ${picked.length} new prospects (${bySegment.join(', ') || 'none'}) queued for tonight's sweep; ${total} this week`;
 	const status = read('04-sending-setup.md');
-	if (status && want)
+	if (status)
 		write(
 			'04-sending-setup.md',
 			status.replace(
@@ -960,7 +960,7 @@ async function prospects(log) {
 	jobStats = {
 		mode: 'prospects',
 		actual: picked.length,
-		target: want || PER_DAY,
+		target: PER_DAY,
 		week_total: total,
 		by_segment: Object.fromEntries(SEGMENTS.map((s) => [s, picked.filter((r) => r.segment === s).length])),
 	};
@@ -1182,7 +1182,10 @@ async function companies(log) {
 				offers: [{ code: trial.code, kind: 'company', url: trial.url }],
 				note: 'trial offered by ' + offer.channels.join(' and '),
 			},
-			Object.assign({ offeredAt: new Date().toISOString(), channels: offer.channels, findings: offer.findings }, funnelFields)
+			Object.assign(
+				{ offeredAt: new Date().toISOString(), channels: offer.channels, findings: offer.findings },
+				funnelFields
+			)
 		);
 	}
 	let queued = 0;

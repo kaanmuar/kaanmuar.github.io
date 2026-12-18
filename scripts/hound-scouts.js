@@ -114,14 +114,19 @@ function saveSeen(seen) {
 /** Intent heat 0–100 (Gemini-advised weights #4581). */
 function intentHeat(sample, pack, lex, nowMs) {
 	const heat = (pack && pack.heat) || {};
-	const text = clip((sample && (sample.text || sample.title || '')) + ' ' + (sample && sample.author_title), 4000).toLowerCase();
+	const text = clip(
+		(sample && (sample.text || sample.title || '')) + ' ' + (sample && sample.author_title),
+		4000
+	).toLowerCase();
 	const title = clip(sample && sample.author_title, 200).toLowerCase();
 	const langs = Object.keys((lex && lex.distress) || { en: [] });
 
 	let profession = 0;
 	const wanted = new Set((sample && sample.professions) || []);
 	Object.entries((lex && lex.profession) || {}).forEach(([id, words]) => {
-		const hit = (words || []).some((w) => text.includes(String(w).toLowerCase()) || title.includes(String(w).toLowerCase()));
+		const hit = (words || []).some(
+			(w) => text.includes(String(w).toLowerCase()) || title.includes(String(w).toLowerCase())
+		);
 		if (!hit) return;
 		profession = Math.max(profession, wanted.size && !wanted.has(id) ? 0.45 : 0.95);
 	});
@@ -153,7 +158,8 @@ function intentHeat(sample, pack, lex, nowMs) {
 
 	let authority = 0.25;
 	((lex && lex.authorityBoost) || []).forEach((w) => {
-		if (title.includes(String(w).toLowerCase()) || text.includes(String(w).toLowerCase())) authority = Math.min(1, authority + 0.2);
+		if (title.includes(String(w).toLowerCase()) || text.includes(String(w).toLowerCase()))
+			authority = Math.min(1, authority + 0.2);
 	});
 	const score = sample && Number(sample.score);
 	if (Number.isFinite(score) && score > 20) authority = Math.min(1, authority + 0.15);
@@ -233,7 +239,8 @@ async function huntHn(query, sinceMs) {
 }
 
 async function huntDevto(query) {
-	const url = 'https://dev.to/api/articles?per_page=15&tag=' + encodeURIComponent(String(query).split(/\s+/)[0] || 'seo');
+	const url =
+		'https://dev.to/api/articles?per_page=15&tag=' + encodeURIComponent(String(query).split(/\s+/)[0] || 'seo');
 	const page = await fetchText(url);
 	if (!page) return [];
 	let data;
@@ -328,10 +335,19 @@ async function huntReddit(query, subs, limit) {
 
 function parseRssItems(xml, baseUrl) {
 	const items = [];
-	const blocks = String(xml || '').split(/<item[\s>]/i).slice(1);
-	const entries = blocks.length ? blocks : String(xml || '').split(/<entry[\s>]/i).slice(1);
+	const blocks = String(xml || '')
+		.split(/<item[\s>]/i)
+		.slice(1);
+	const entries = blocks.length
+		? blocks
+		: String(xml || '')
+				.split(/<entry[\s>]/i)
+				.slice(1);
 	entries.slice(0, 20).forEach((block) => {
-		const title = clip((block.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1], 240).replace(/<!\[CDATA\[|\]\]>/g, '');
+		const title = clip((block.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1], 240).replace(
+			/<!\[CDATA\[|\]\]>/g,
+			''
+		);
 		const link =
 			clip((block.match(/<link[^>]*href=["']([^"']+)["']/i) || [])[1], 400) ||
 			clip((block.match(/<link[^>]*>([\s\S]*?)<\/link>/i) || [])[1], 400).replace(/<!\[CDATA\[|\]\]>/g, '');
@@ -521,7 +537,7 @@ async function hunt(opts) {
 	const lex = lexOf();
 	const now = opts.now || Date.now();
 	const sinceMs = now - 7 * 86400000;
-	const limit = Math.max(3, Number(opts.limit) || 12);
+	const limit = Math.max(3, Number(opts.limit) || 36);
 	const want = new Set(opts.hounds || []);
 	const hounds = (pack.hounds || []).filter((h) => !want.size || want.has(h.id));
 	const notes = [];
@@ -566,7 +582,7 @@ function reportMarkdown(date, result, queued, drafts) {
 	lines.push('## Run');
 	lines.push('');
 	lines.push('- Hounds: ' + (result.hounds || []).join(', '));
-	lines.push('- Raw hits: ' + ((result.hits || []).length));
+	lines.push('- Raw hits: ' + (result.hits || []).length);
 	lines.push('- Queued (new ≥ heat floor): ' + queued.length);
 	lines.push('- Reply drafts: ' + (drafts || 0));
 	if ((result.notes || []).length) {
@@ -577,7 +593,8 @@ function reportMarkdown(date, result, queued, drafts) {
 	lines.push('');
 	queued.slice(0, 25).forEach((h, i) => {
 		lines.push(
-			(i + 1) +
+			i +
+				1 +
 				'. **' +
 				h.intent_heat_score +
 				'** `' +
@@ -613,7 +630,12 @@ async function run(opts) {
 	const minHeat = Number((pack.heat && pack.heat.queueMin) || 45);
 	const seen = seenOf();
 	const result = await hunt(opts);
-	let queued = filterNew(result.hits, seen, minHeat).slice(0, Number(opts.limit) || 40);
+	const lim = Number(opts.limit) || 120;
+	let queued = filterNew(result.hits, seen, minHeat).slice(0, lim);
+	// Never a zero-queue day when anything was hunted (#5389): drop the heat floor and take the best new hits.
+	if (!queued.length && result.hits.length) {
+		queued = filterNew(result.hits, seen, 0).slice(0, Math.max(lim, 10));
+	}
 
 	let drafts = 0;
 	if (!opts.dryRun && !opts.skipDrafts) {
@@ -758,14 +780,16 @@ async function main(argv) {
 		const opts = {
 			date: argVal(args, '--date', day()),
 			hounds: listArg(args, '--hounds', null),
-			limit: Number(argVal(args, '--limit', '20')) || 20,
+			limit: Number(argVal(args, '--limit', '60')) || 60,
 			dryRun: hasFlag(args, '--dry-run'),
 			skipDrafts: hasFlag(args, '--skip-drafts') || cmd === 'hunt',
 		};
 		if (cmd === 'hunt') {
 			const result = await hunt(opts);
 			const minHeat = Number((packOf().heat && packOf().heat.queueMin) || 45);
-			const queued = filterNew(result.hits, seenOf(), minHeat).slice(0, opts.limit);
+			let queued = filterNew(result.hits, seenOf(), minHeat).slice(0, opts.limit);
+			if (!queued.length && result.hits.length)
+				queued = filterNew(result.hits, seenOf(), 0).slice(0, Math.max(opts.limit || 10, 10));
 			console.log(
 				JSON.stringify(
 					{

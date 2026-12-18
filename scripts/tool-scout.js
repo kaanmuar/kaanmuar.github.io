@@ -120,7 +120,7 @@ const CORNERS = [
 	},
 ];
 
-const CAPS = { permissive: 18, attribution: 5, isolate: 8, trap: 10, unknown: 8 };
+const CAPS = { permissive: 36, attribution: 10, isolate: 16, trap: 20, unknown: 16 };
 
 // Tools that undo provenance or evade protections work against #3824 (AI labels) and passive-only checks: never suggested.
 const DENY =

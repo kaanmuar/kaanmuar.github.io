@@ -69,7 +69,7 @@ test('only operating places with their own https site become prospects, with the
 	}
 });
 
-test('a night runs at most 20 searches, keeps each host once, skips known hosts and moves the cursor', async () => {
+test('a night runs at most PER_DAY searches, keeps each host once, skips known hosts and moves the cursor', async () => {
 	const bodies = [];
 	const search = async (body) => {
 		bodies.push(body);
@@ -89,50 +89,84 @@ test('a night runs at most 20 searches, keeps each host once, skips known hosts 
 		day: '2026-11-02',
 		search,
 	});
-	assert.equal(bodies.length, 20);
-	assert.equal(out.calls, 20);
-	assert.equal(out.rows.length, 21);
+	assert.equal(bodies.length, prospects.PER_DAY);
+	assert.equal(out.calls, prospects.PER_DAY);
+	assert.equal(out.rows.length, prospects.PER_DAY + 1);
 	assert.equal(out.rows.filter((r) => r.host === 'www.shared.com').length, 1);
 	assert.ok(!out.rows.some((r) => r.host === 'known.com'));
-	assert.equal(out.state.pos, 23);
-	assert.deepEqual(out.state.days['2026-11-02'], { calls: 20, errors: 0, added: 21 });
+	assert.equal(out.state.pos, 3 + prospects.PER_DAY);
+	assert.deepEqual(out.state.days['2026-11-02'], {
+		calls: prospects.PER_DAY,
+		errors: 0,
+		added: prospects.PER_DAY + 1,
+		waiting: 10,
+	});
 	assert.equal(bodies[0].textQuery, prospects.request(prospects.slots()[3]).textQuery);
 });
 
-test('a night is skipped while two nights of prospects still wait, and stops after three Places errors', async () => {
+test('a night still runs when the backlog is full — queue keeps growing (#5389)', async () => {
 	let calls = 0;
-	const skipped = await prospects.night({
+	const out = await prospects.night({
 		state: {},
 		known: new Set(),
-		waiting: prospects.BACKLOG,
+		waiting: prospects.BACKLOG + 50,
 		day: '2026-11-02',
 		search: async () => {
 			calls += 1;
-			return { ok: true, places: [] };
+			return { ok: true, places: [place('p' + calls, 'https://grow' + calls + '.com/')] };
 		},
 	});
-	assert.equal(calls, 0);
-	assert.deepEqual(skipped.state.last, { day: '2026-11-02', skipped: 'backlog', waiting: prospects.BACKLOG });
-	const failing = await prospects.night({
+	assert.ok(calls >= prospects.PER_DAY);
+	assert.ok(out.rows.length >= prospects.MIN_ADD);
+	assert.ok(!out.state.last.skipped);
+	assert.equal(out.state.last.waiting, prospects.BACKLOG + 50);
+});
+
+test('a night keeps searching past three errors while empty, then stops; with rows it stops after three', async () => {
+	const failingEmpty = await prospects.night({
 		state: {},
 		known: new Set(),
 		waiting: 0,
 		day: '2026-11-02',
 		search: async () => ({ ok: false, error: 'status 403' }),
 	});
-	assert.equal(failing.calls, 3);
-	assert.equal(failing.state.last.error, 'status 403');
+	assert.equal(failingEmpty.calls, 10);
+	assert.equal(failingEmpty.state.last.error, 'status 403');
+	assert.equal(failingEmpty.rows.length, 0);
+
+	let n = 0;
+	const failingAfter = await prospects.night({
+		state: {},
+		known: new Set(),
+		waiting: 0,
+		day: '2026-11-03',
+		search: async () => {
+			n += 1;
+			if (n === 1)
+				return {
+					ok: true,
+					places: Array.from({ length: prospects.MIN_ADD }, (_, i) => place('ok' + i, 'https://ok' + i + '.com/')),
+				};
+			return { ok: false, error: 'status 403' };
+		},
+	});
+	assert.ok(failingAfter.rows.length >= prospects.MIN_ADD);
+	assert.equal(failingAfter.calls, 1 + 3);
 });
 
 test('the cursor wraps to the next lap at the end of the list', async () => {
 	const end = prospects.slots().length - 1;
+	let n = 0;
 	const out = await prospects.night({
 		state: { pos: end, lap: 0 },
 		known: new Set(),
 		waiting: 0,
 		day: '2026-11-02',
-		search: async () => ({ ok: true, places: [] }),
+		search: async () => {
+			n += 1;
+			return { ok: true, places: [place('w' + n, 'https://wrap' + n + '.com/')] };
+		},
 	});
-	assert.equal(out.state.lap, 1);
-	assert.equal(out.state.pos, 19);
+	assert.ok(out.state.lap >= 1);
+	assert.ok(out.rows.length >= prospects.MIN_ADD);
 });

@@ -90,16 +90,19 @@ test('the CLI writes only the draft file, from a fixture, and makes no network c
 	assert.match(run.stdout, /none posted/);
 });
 
-test('a stale or missing trending file writes nothing', () => {
+test('a stale or missing trending file still grows the queue with topic fallbacks (#5389)', () => {
 	const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'scout-'));
 	const out = path.join(dir, 'queue.json');
 	const run = spawnSync(
 		process.execPath,
-		['scripts/scout-trending-drafts.js', '--file', path.join(dir, 'none.json'), '--out', out],
+		['scripts/scout-trending-drafts.js', '--file', path.join(dir, 'none.json'), '--out', out, '--no-threads'],
 		{ encoding: 'utf8', cwd: path.join(__dirname, '../..') }
 	);
 	assert.equal(run.status, 0);
-	assert.ok(!fs.existsSync(out));
+	assert.match(run.stdout, /topic fallbacks|stale tags/);
+	assert.ok(fs.existsSync(out));
+	const queue = JSON.parse(fs.readFileSync(out, 'utf8'));
+	assert.ok(queue.length > 0 && queue.every((r) => r.status === 'draft' && r.noPost === true));
 });
 
 const status = (o) =>

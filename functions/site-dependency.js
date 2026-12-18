@@ -752,10 +752,10 @@ const sectorOf = (key) => BY_KEY[String(key || '')] || null;
 /** Every sector, highest priority first (stable for ties). */
 const ranked = () => SECTORS.slice().sort((a, b) => b.priority - a.priority);
 
-/** New prospects a sector may add in one night: 10 from priority 85, 8 from 75, 6 from 70, else 4. */
+/** New prospects a sector may add in one night: 24 from priority 85, 18 from 75, 14 from 70, else 10 (#5389). */
 function capOf(key) {
 	const p = (sectorOf(key) || {}).priority || 0;
-	return p >= 85 ? 10 : p >= 75 ? 8 : p >= 70 ? 6 : 4;
+	return p >= 85 ? 24 : p >= 75 ? 18 : p >= 70 ? 14 : 10;
 }
 
 /** The Places search terms of every sector Maps lists, highest priority first: { key: { en, es, ... } }. */

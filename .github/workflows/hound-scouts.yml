@@ -78,7 +78,7 @@ jobs:
           set -euo pipefail
           DATE="${INPUT_DATE:-$(date -u +%F)}"
           echo "date=$DATE" >> "$GITHUB_OUTPUT"
-          flags=(run --date "$DATE" --limit 30)
+          flags=(run --date "$DATE" --limit 90)
           if [ "${SKIP_DRAFTS}" = "true" ]; then flags+=(--skip-drafts); fi
           if [ -n "${INPUT_HOUNDS:-}" ]; then flags+=(--hounds "$INPUT_HOUNDS"); fi
           node scripts/hound-scouts.js "${flags[@]}"

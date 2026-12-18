@@ -29,7 +29,7 @@ const TRENDING_FILE = path.join(__dirname, 'trending-tags.json');
 const CAPTIONS_FILE = path.join(ROOT, 'assets/social/captions.json');
 const QUEUE_FILE = path.join(ROOT, 'assets/social/scout-drafts.json');
 const MAX_AGE_DAYS = 5;
-const MAX_QUEUE = 200;
+const MAX_QUEUE = 500;
 const THREAD_NETWORK = 'mastodon';
 const THREAD_MAX_AGE_MS = 2 * 86400000;
 const THREAD_TIMEOUT_MS = 10000;
@@ -218,7 +218,7 @@ function buildDrafts(trends, own, opts) {
 		.map((t) => scoreTrend(t, own || {}))
 		.filter(Boolean)
 		.sort((a, b) => b.score - a.score || a.tag.localeCompare(b.tag))
-		.slice(0, o.keep || 10);
+		.slice(0, o.keep || 25);
 	const rows = [];
 	scored.forEach((s) =>
 		nets.forEach((network) => {
@@ -284,20 +284,28 @@ async function main(argv) {
 		const data = readJson(file, null);
 		const age = data && data.date ? (Date.now() - Date.parse(data.date + 'T00:00:00Z')) / 86400000 : 0;
 		if (!data || age > MAX_AGE_DAYS) {
+			// Never a zero-draft day (#5389): use stale tags when present, else topic fallbacks from TAKES.
+			const stale = data && Array.isArray(data.tags) && data.tags.length ? data.tags : null;
+			const fallback = Object.keys(TAKES).map((topic, i) => ({
+				tag: topic.replace(/\s+/g, ''),
+				topic,
+				score: Math.max(0.2, 1 - i / 20),
+			}));
 			console.log(
-				'scout drafts: no fresh trending tags (' +
+				'scout drafts: trending file stale or missing (' +
 					path.relative(ROOT, file) +
-					'); pass --tags or run scripts/trending-tags.js'
+					'); using ' +
+					(stale ? 'stale tags' : 'topic fallbacks') +
+					' so the queue still grows'
 			);
-			return 0;
-		}
-		source = data;
+			source = { date: new Date().toISOString().slice(0, 10), tags: stale || fallback };
+		} else source = data;
 	}
 	const own = ownTopics(
 		Object.values(readJson(CAPTIONS_FILE, {})).flatMap((v) => (v && typeof v === 'object' ? Object.values(v) : [v]))
 	);
 	const nets = arg(argv, 'networks');
-	const keep = Number(arg(argv, 'keep')) || 10;
+	const keep = Number(arg(argv, 'keep')) || 25;
 	const networks = nets ? nets.split(',') : undefined;
 	let threads;
 	if (!argv.includes('--no-threads') && (networks || SCOUT_NETWORKS).includes(THREAD_NETWORK)) {

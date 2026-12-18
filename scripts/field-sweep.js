@@ -29,9 +29,9 @@ const EDITS = 'assets/social/edits.json';
 const DAY = 86400000;
 const MAX_AGE = 28;
 const HALF_LIFE = 7;
-const KEEP = 60;
-const PER_SOURCE = 6;
-const PER_FEED = 40;
+const KEEP = 120;
+const PER_SOURCE = 12;
+const PER_FEED = 80;
 const SUMMARY_MAX = 400;
 const AGENT = 'qa-lab-field-sweep (+' + SITE + 'qa-review-social.html)';
 const SCALE = { hn: 100, devto: 30, github: 150 };
@@ -537,10 +537,14 @@ async function main() {
 					']'
 			)
 		);
-	console.log(proposals.length + ' proposals, ' + added + ' new');
+	// Never wipe the queue to empty (#5389): keep the previous proposals when this run found none.
+	const kept = proposals.length > 0 ? proposals : ((previous && previous.proposals) || []).slice(0, KEEP);
+	if (!proposals.length && kept.length)
+		console.warn('field-sweep: 0 new proposals; keeping ' + kept.length + ' from the previous queue (#5389)');
+	console.log(kept.length + ' proposals, ' + added + ' new');
 	const failedSources = Object.values(report).filter((value) => value === 'failed' || value === 'error').length;
 	const learned = Learn.learnFile('field-sweep', {
-		proposed: proposals.length,
+		proposed: kept.length,
 		sources: Object.keys(report).length,
 		failedSources,
 	});
@@ -550,13 +554,13 @@ async function main() {
 	fs.writeFileSync(
 		file,
 		JSON.stringify(
-			{ version: 1, built: new Date().toISOString(), sources: report, proposals, learn: learned.slice },
+			{ version: 1, built: new Date().toISOString(), sources: report, proposals: kept, learn: learned.slice },
 			null,
 			1
 		) + '\n'
 	);
 	if (process.env.GITHUB_OUTPUT)
-		fs.appendFileSync(process.env.GITHUB_OUTPUT, 'proposals=' + proposals.length + '\nadded=' + added + '\n');
+		fs.appendFileSync(process.env.GITHUB_OUTPUT, 'proposals=' + kept.length + '\nadded=' + added + '\n');
 }
 
 if (require.main === module)
