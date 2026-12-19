@@ -858,8 +858,9 @@
     "profile": "Facebook Page",
     "id": "1503933778346382",
     "at": "2026-12-19T05:29:10.222Z",
-    "result": "queued",
-    "checked": "2026-12-19T05:09:18.768Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1503933778346382",
+    "checked": "2026-12-19T12:03:45.835Z"
    }
   ],
   "auto-2026-11-05/13-u-get-moment-com": [
@@ -868,8 +869,9 @@
     "profile": "Facebook Page",
     "id": "1689883882592633",
     "at": "2026-12-19T05:59:18.927Z",
-    "result": "queued",
-    "checked": "2026-12-19T05:09:26.419Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1689883882592633",
+    "checked": "2026-12-19T12:03:45.835Z"
    }
   ],
   "auto-2026-11-06/01-u-usehelios-ai": [
@@ -6227,6 +6229,16 @@
     "checked": "2026-12-19T01:21:45.490Z"
    }
   ],
+  "auto-2026-12-19/01-u-palermopropiedades-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1490259629904920",
+    "at": "2026-12-20T22:18:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-19T12:03:57.364Z"
+   }
+  ],
   "auto-2026-12-19/02-u-otamendi-com-ar": [
    {
     "channel": "facebook",
@@ -6237,6 +6249,26 @@
     "checked": "2026-12-19T01:21:55.946Z"
    }
   ],
+  "auto-2026-12-19/02-u-palestineremembered-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1488786356787656",
+    "at": "2026-12-20T18:06:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-19T12:04:06.754Z"
+   }
+  ],
+  "auto-2026-12-19/03-u-montessori-edu-co": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1522527443195797",
+    "at": "2026-12-20T19:31:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-19T12:04:18.518Z"
+   }
+  ],
   "auto-2026-12-19/03-u-oteima-ac-pa": [
    {
     "channel": "facebook",
@@ -6245,6 +6277,16 @@
     "at": "2026-12-19T17:46:00.000Z",
     "result": "queued",
     "checked": "2026-12-19T01:22:06.516Z"
+   }
+  ],
+  "auto-2026-12-19/04-u-movichhotels-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2236556650630996",
+    "at": "2026-12-21T18:53:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-19T12:04:29.540Z"
    }
   ],
   "auto-2026-12-19/04-u-otodom-pl": [
@@ -6267,6 +6309,16 @@
     "checked": "2026-12-19T01:22:29.273Z"
    }
   ],
+  "auto-2026-12-19/05-u-panaderiadonna-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1915562096286918",
+    "at": "2026-12-20T18:06:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-19T12:04:38.490Z"
+   }
+  ],
   "auto-2026-12-19/06-u-otpbanka-rs": [
    {
     "channel": "facebook",
@@ -6275,6 +6327,16 @@
     "at": "2026-12-20T19:31:00.000Z",
     "result": "queued",
     "checked": "2026-12-19T01:22:38.932Z"
+   }
+  ],
+  "auto-2026-12-19/06-u-panamasonrie-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1537000068328589",
+    "at": "2026-12-21T20:16:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-19T12:04:47.628Z"
    }
   ],
   "auto-2026-12-19/07-u-ottos-ch": [
@@ -6287,6 +6349,16 @@
     "checked": "2026-12-19T01:22:50.766Z"
    }
   ],
+  "auto-2026-12-19/07-u-pandatur-md": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1479908860325498",
+    "at": "2026-12-22T20:32:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-19T12:04:57.990Z"
+   }
+  ],
   "auto-2026-12-19/08-u-ourdream-ai": [
    {
     "channel": "facebook",
@@ -6295,6 +6367,16 @@
     "at": "2026-12-21T20:16:00.000Z",
     "result": "queued",
     "checked": "2026-12-19T01:23:01.006Z"
+   }
+  ],
+  "auto-2026-12-19/08-u-papajohns-com-pe": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1644068510201153",
+    "at": "2026-12-22T21:54:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-19T12:05:05.697Z"
    }
   ],
   "auto-2026-12-19/09-u-ourfuturehealth-org-uk": [
@@ -6307,6 +6389,16 @@
     "checked": "2026-12-19T01:23:10.029Z"
    }
   ],
+  "auto-2026-12-19/09-u-papelaria-cl": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1161263390094055",
+    "at": "2026-12-23T22:02:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-19T12:05:15.229Z"
+   }
+  ],
   "auto-2026-12-19/10-u-ourtelekom-com-sb": [
    {
     "channel": "facebook",
@@ -6315,6 +6407,16 @@
     "at": "2026-12-22T21:54:00.000Z",
     "result": "queued",
     "checked": "2026-12-19T01:23:21.912Z"
+   }
+  ],
+  "auto-2026-12-19/10-u-paperlords-org": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1485959637017397",
+    "at": "2026-12-23T23:26:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-19T12:05:26.286Z"
    }
   ],
   "auto-2026-12-19/11-u-outletcasagrande-cl": [
@@ -6327,6 +6429,16 @@
     "checked": "2026-12-19T01:23:33.963Z"
    }
   ],
+  "auto-2026-12-19/11-u-papionlady-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1207966991654782",
+    "at": "2026-12-20T19:31:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-19T12:05:36.314Z"
+   }
+  ],
   "auto-2026-12-19/12-u-ozap-com": [
    {
     "channel": "facebook",
@@ -6335,6 +6447,16 @@
     "at": "2026-12-23T22:02:00.000Z",
     "result": "queued",
     "checked": "2026-12-19T01:23:43.699Z"
+   }
+  ],
+  "auto-2026-12-19/12-u-papirus-md": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "4675632172695798",
+    "at": "2026-12-24T23:23:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-19T12:05:47.027Z"
    }
   ],
   "battle-vs-2026-11/01-vs-seo-scorecard": [
@@ -6715,8 +6837,9 @@
     "profile": "Facebook Page",
     "id": "1136428392744302",
     "at": "2026-12-19T06:59:36.720Z",
-    "result": "queued",
-    "checked": "2026-12-19T05:09:45.084Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1136428392744302",
+    "checked": "2026-12-19T12:03:45.835Z"
    }
   ],
   "evergreen-2026-11/05-myth-https": [
@@ -6747,8 +6870,9 @@
     "profile": "Facebook Page",
     "id": "1970619801011307",
     "at": "2026-12-19T07:29:45.250Z",
-    "result": "queued",
-    "checked": "2026-12-19T05:09:55.509Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1970619801011307",
+    "checked": "2026-12-19T12:03:45.835Z"
    }
   ],
   "evergreen-2026-11/08-googlebot": [
@@ -8392,8 +8516,9 @@
     "profile": "Facebook Page",
     "id": "1170909319253285",
     "at": "2026-12-19T07:59:55.691Z",
-    "result": "queued",
-    "checked": "2026-12-19T05:10:03.327Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1170909319253285",
+    "checked": "2026-12-19T12:03:45.835Z"
    }
   ],
   "runs-2026-10/08-bancolombia": [
