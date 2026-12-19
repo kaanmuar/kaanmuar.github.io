@@ -572,6 +572,10 @@
   "text": "Mais ⟦1⟧ cookies sont envoyés sans Secure, et ⟦2⟧ cookies de session sont lisibles par des scripts.",
   "machine": true
  },
+ "But ⟦1⟧ Core Web Vitals got worse for real visitors over six months.": {
+  "text": "Mais ⟦1⟧ Core Web Vitals s'est détérioré pour les vrais visiteurs sur six mois.",
+  "machine": true
+ },
  "But ⟦1⟧ disallows bingbot from the whole site, and Bing's index also feeds Copilot.": "Mais ⟦1⟧ interdit bingbot sur tout le site, et l’index de Bing alimente aussi Copilot.",
  "But ⟦1⟧ disallows ChatGPT-User, the agent that opens a page when a person asks ChatGPT about it.": "Mais ⟦1⟧ interdit ChatGPT-User, l’agent qui ouvre une page quand quelqu’un interroge ChatGPT à son sujet.",
  "But ⟦1⟧ disallows OAI-SearchBot and nine other AI search agents, so their answers can't cite it.": "Mais ⟦1⟧ interdit OAI-SearchBot et neuf autres agents de recherche IA : leurs réponses ne peuvent pas le citer.",
@@ -2682,6 +2686,10 @@
   "text": "Servir WebP ou AVIF à partir du CDN ou du service d'image ; il est environ ⟦1⟧ plus petit que JPEG à qualité égale.",
   "machine": true
  },
+ "Serve WebP or AVIF from the CDN or image service; it is about ⟦1⟧ smaller than…": {
+  "text": "Servir WebP ou AVIF à partir du CDN ou du service d'image ; c'est environ ⟦1⟧ plus petit que…",
+  "machine": true
+ },
  "Serve WebP or AVIF from the CDN or image service; it is about ⟦1⟧…": {
   "text": "Servir WebP ou AVIF à partir du CDN ou du service d'image ; il s'agit de ⟦1⟧…",
   "machine": true
@@ -2698,6 +2706,10 @@
  },
  "Set lang on the html element, so screen readers pronounce the page in the right…": {
   "text": "Définissez la langue sur l'élément html pour que les lecteurs d'écran prononcent la page à droite…",
+  "machine": true
+ },
+ "Set lang on the html element, so screen readers pronounce the page in…": {
+  "text": "Définissez la langue sur l'élément HTML pour que les lecteurs d'écran prononcent la page en…",
   "machine": true
  },
  "Set lang on the html element, so screen readers…": {
@@ -3237,6 +3249,10 @@
  "Watch the reports, then enforce.": "Surveillez les rapports, puis appliquez.",
  "Watch the six-month Chrome UX Report trend, and check each release against the week the line starts to rise.": {
   "text": "Regardez la tendance du rapport Chrome UX sur six mois et vérifiez chaque version par rapport à la semaine où la ligne commence à augmenter.",
+  "machine": true
+ },
+ "Watch the six-month Chrome UX Report trend, and check each release against the…": {
+  "text": "Regardez la tendance du rapport Chrome UX sur six mois et vérifiez chaque version par rapport à…",
   "machine": true
  },
  "Watch the six-month Chrome UX Report trend, and check…": {

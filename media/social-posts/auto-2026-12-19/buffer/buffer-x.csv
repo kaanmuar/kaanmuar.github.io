@@ -1,66 +1,64 @@
 Text,Image URL,Tags,Posting Time
-"oshsu.kg: 22. The gap: page titles.
+"palermopropiedades.com: 44. The gap: alt text.
+
+Describe what each image shows in its alt attribute, and use alt="""" on…
+
+carlosandmunoz.com/qa-review?live=u-palermopropiedades-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-palermopropiedades-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-19/feed/01-u-palermopropiedades-com.jpg","","2026-12-20 08:35"
+"Scored 63 of 100. The gap: the page language.
+
+Set lang on the html element, so screen readers pronounce the page in…
+
+carlosandmunoz.com/qa-review?live=u-palestineremembered-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-palestineremembered-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-19/feed/02-u-palestineremembered-com.jpg","","2026-12-21 13:25"
+"montessori.edu.co: 50. The gap: image formats.
+
+Serve WebP or AVIF from the CDN or image service; it is about 30% smaller than…
+
+carlosandmunoz.com/qa-review?live=u-montessori-edu-co&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-montessori-edu-co","https://carlosandmunoz.com/media/social-posts/auto-2026-12-19/feed/03-u-montessori-edu-co.jpg","","2026-12-22 11:35"
+"movichhotels.com: 53. The gap: measurement.
+
+Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before…
+
+carlosandmunoz.com/qa-review?live=u-movichhotels-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-movichhotels-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-19/feed/04-u-movichhotels-com.jpg","","2026-12-23 09:50"
+"panaderiadonna.com: 56. The gap: noindex.
+
+Review every noindex on purpose, and remove it from pages you want found.
+
+carlosandmunoz.com/qa-review?live=u-panaderiadonna-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-panaderiadonna-com
+#SEO #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-19/feed/05-u-panaderiadonna-com.jpg","","2026-12-24 16:55"
+"panamasonrie.com: 85. The gap: consent.
+
+Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.
+
+carlosandmunoz.com/qa-review?live=u-panamasonrie-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-panamasonrie-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-19/feed/06-u-panamasonrie-com.jpg","","2026-12-25 16:05"
+"pandatur.md: 28. The gap: page titles.
 
 Give every page a unique title of about 60 characters: the page first, the site second.
 
-https://carlosandmunoz.com/qa-review.html?live=u-oshsu-kg&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-oshsu-kg
-#SEO #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-19/feed/01-u-oshsu-kg.jpg","","2026-12-20 08:35"
-"otamendi.com.ar: 45. The gap: button names.
+carlosandmunoz.com/qa-review?live=u-pandatur-md&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-pandatur-md
+#SEO #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-19/feed/07-u-pandatur-md.jpg","","2026-12-26 15:30"
+"papajohns.com.pe: 42. The gap: form labels.
 
-Give every button text or an aria-label, so a screen reader can announce it.
+Give every input a visible label tied to it with for and id. Screen readers announce…
 
-carlosandmunoz.com/qa-review?live=u-otamendi-com-ar&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-otamendi-com-ar
-#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-19/feed/02-u-otamendi-com-ar.jpg","","2026-12-21 13:25"
-"oteima.ac.pa: 61. The gap: measurement.
+carlosandmunoz.com/qa-review?live=u-papajohns-com-pe&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-papajohns-com-pe","https://carlosandmunoz.com/media/social-posts/auto-2026-12-19/feed/08-u-papajohns-com-pe.jpg","","2026-12-27 11:15"
+"papelaria.cl: 65. The gap: measurement.
 
 Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag…
 
-carlosandmunoz.com/qa-review?live=u-oteima-ac-pa&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-oteima-ac-pa","https://carlosandmunoz.com/media/social-posts/auto-2026-12-19/feed/03-u-oteima-ac-pa.jpg","","2026-12-22 11:35"
-"otodom.pl: 66. The gap: measurement.
+carlosandmunoz.com/qa-review?live=u-papelaria-cl&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-papelaria-cl","https://carlosandmunoz.com/media/social-posts/auto-2026-12-19/feed/09-u-papelaria-cl.jpg","","2026-12-28 14:10"
+"paperlords.org: 48. The gap: slipping Core Web Vitals.
 
-Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads. Block…
+Watch the six-month Chrome UX Report trend, and check each release against the…
 
-carlosandmunoz.com/qa-review?live=u-otodom-pl&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-otodom-pl","https://carlosandmunoz.com/media/social-posts/auto-2026-12-19/feed/04-u-otodom-pl.jpg","","2026-12-23 09:50"
-"otpbanka.me: 39. The gap: JSON-LD.
+carlosandmunoz.com/qa-review?live=u-paperlords-org&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-paperlords-org","https://carlosandmunoz.com/media/social-posts/auto-2026-12-19/feed/10-u-paperlords-org.jpg","","2026-12-29 14:25"
+"papionlady.com: 34. The gap: broken links.
 
-Validate each JSON-LD block after every release. One stray comma hides all of it.
+Check your own links after each release, and fix or redirect every one that answers 404.
 
-carlosandmunoz.com/qa-review?live=u-otpbanka-me&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-otpbanka-me
-#StructuredData #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-19/feed/05-u-otpbanka-me.jpg","","2026-12-24 16:55"
-"otpbanka.rs: 52. The gap: measurement.
+carlosandmunoz.com/qa-review?live=u-papionlady-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-papionlady-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-19/feed/11-u-papionlady-com.jpg","","2026-12-30 16:10"
+"papirus.md: 43. The gap: broken links.
 
-Leave every non-essential purpose box unticked until the visitor ticks it.
+Check your own links after each release, and fix or redirect every one that answers 404.
 
-carlosandmunoz.com/qa-review?live=u-otpbanka-rs&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-otpbanka-rs
-#Analytics #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-19/feed/06-u-otpbanka-rs.jpg","","2026-12-25 16:05"
-"ottos.ch: 46. The gap: page titles.
-
-Give every page a unique title of about 60 characters: the page first, the site second.
-
-https://carlosandmunoz.com/qa-review.html?live=u-ottos-ch&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-ottos-ch
-#SEO #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-19/feed/07-u-ottos-ch.jpg","","2026-12-26 15:30"
-"ourdream.ai: 61. The gap: form labels.
-
-Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap…
-
-carlosandmunoz.com/qa-review?live=u-ourdream-ai&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-ourdream-ai","https://carlosandmunoz.com/media/social-posts/auto-2026-12-19/feed/08-u-ourdream-ai.jpg","","2026-12-27 11:15"
-"ourfuturehealth.org.uk: 78. The gap: consent.
-
-Load tracking only after a consent choice, or use Consent Mode v2 so…
-
-carlosandmunoz.com/qa-review?live=u-ourfuturehealth-org-uk&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-ourfuturehealth-org-uk","https://carlosandmunoz.com/media/social-posts/auto-2026-12-19/feed/09-u-ourfuturehealth-org-uk.jpg","","2026-12-28 14:10"
-"ourtelekom.com.sb: 63. The gap: search.
-
-Point the profile's website field at a live page of www.ourtelekom.com.sb, or redirect…
-
-carlosandmunoz.com/qa-review?live=u-ourtelekom-com-sb&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-ourtelekom-com-sb","https://carlosandmunoz.com/media/social-posts/auto-2026-12-19/feed/10-u-ourtelekom-com-sb.jpg","","2026-12-29 14:25"
-"outletcasagrande.cl: 61. The gap: form labels.
-
-Give every input a visible label tied to it with for and id. Screen readers…
-
-carlosandmunoz.com/qa-review?live=u-outletcasagrande-cl&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-outletcasagrande-cl","https://carlosandmunoz.com/media/social-posts/auto-2026-12-19/feed/11-u-outletcasagrande-cl.jpg","","2026-12-30 16:10"
-"ozap.com: 56. The gap: measurement.
-
-Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads. Block…
-
-carlosandmunoz.com/qa-review?live=u-ozap-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-ozap-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-19/feed/12-u-ozap-com.jpg","","2026-12-31 13:00"
+carlosandmunoz.com/qa-review?live=u-papirus-md&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-papirus-md
+#SEO #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-19/feed/12-u-papirus-md.jpg","","2026-12-31 13:00"
