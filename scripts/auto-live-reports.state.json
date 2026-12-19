@@ -1,5 +1,5 @@
 {
- "since": "2026-12-18T18:52:32.343Z",
+ "since": "2026-12-19T00:21:02.950Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
@@ -953,14 +953,30 @@
   "razorfish.com": "2026-12-18",
   "firstfactory.com": "2026-12-18",
   "raihanaconsulting.com": "2026-12-18",
-  "litethinking.com": "2026-12-18"
+  "litethinking.com": "2026-12-18",
+  "oshsu.kg": "2026-12-19",
+  "otamendi.com.ar": "2026-12-19",
+  "oteima.ac.pa": "2026-12-19",
+  "otodom.pl": "2026-12-19",
+  "otpbanka.me": "2026-12-19",
+  "otpbanka.rs": "2026-12-19",
+  "ottos.ch": "2026-12-19",
+  "ourdream.ai": "2026-12-19",
+  "ourfuturehealth.org.uk": "2026-12-19",
+  "ourtelekom.com.sb": "2026-12-19",
+  "outletcasagrande.cl": "2026-12-19",
+  "ozap.com": "2026-12-19"
  },
  "recent": [
-  "a11y-labels",
-  "seo-noindex",
   "an-firing",
-  "seo-sitemap-offhost",
-  "seo-broken-links"
+  "a11y-labels",
+  "local-website",
+  "an-consent",
+  "a11y-labels"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2026-12-19",
+  "count": 12,
+  "at": "2026-12-19T00:22:15.346Z"
+ }
 }

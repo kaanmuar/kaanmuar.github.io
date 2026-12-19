@@ -712,6 +712,20 @@ https://github.com/advisories/GHSA-w8m6-r35w-9xrq</description>
       <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
     </item>
     <item>
+      <title>CVE-2026-97383: AbstractIntegratedModule: Exposed authentication Security Vulnerability in the P2P Layer</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-97383-abstractintegratedmodule-exposed-authenticati.html</link>
+      <guid isPermaLink="false">pick/cve-2026-97383-abstractintegratedmodule-exposed-authenticati</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>### Vulnerabilities and Impacts - AbstractIntegratedModule has a Vulnerability in its P2P Layer using Socket based comms, The Vulnerability includes: - Vulnerability — auth token logged in plaintext in specific edge Cases during production (line 5929) CONFIRMED: print(f'|| Authenticating agent: {agent_id} with token: {token}') logger.info(f&quot;[==] Authenticating agent: {agent_id} with token…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-11. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-fph3-ppxq-vg3g</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
       <title>Почему зелёные E2E-тесты не гарантируют корректность интерфейса при возврате из BFCache</title>
       <link>https://carlosandmunoz.com/social/pick/e2e-bfcache.html</link>
       <guid isPermaLink="false">pick/e2e-bfcache</guid>
@@ -724,6 +738,20 @@ Via Habr Web development, by amenner, 2026-12-18.
 
 https://habr.com/ru/articles/1121916/?utm_campaign=1121916&amp;utm_source=habrahabr&amp;utm_medium=rss</description>
       <media:content url="https://habrastorage.org/extt/df/33/84/df3384615b37a9f04915a3ea47d59af6.png" medium="image"/>
+    </item>
+    <item>
+      <title>Enforce WCAG 2.1 AA on Every PR with Playwright and axe-core</title>
+      <link>https://carlosandmunoz.com/social/pick/enforce-wcag-2-1-aa-on-every-pr-with-playwright-and-axe-core.html</link>
+      <guid isPermaLink="false">pick/enforce-wcag-2-1-aa-on-every-pr-with-playwright-and-axe-core</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Testing</category>
+      <description>With the US Department of Justice (DOJ) ADA Title II Final Rule and the HHS Section 504 Rule taking...
+
+Via DEV, by Alberto Vilano Reyna, 2026-12-16.
+
+https://avilano.dev/blog/enforcing-wcag-2-1-aa-in-ci-with-playwright</description>
+      <media:content url="https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F1106xfqwjkpl8cx6p6ga.png" medium="image"/>
     </item>
     <item>
       <title>Google to pay $1B, let schools opt out of AI mode in FTC settlement</title>
@@ -751,6 +779,20 @@ Via Zenn (web), by usegeokit, 2026-12-18.
 
 https://zenn.dev/usegeokit/articles/06cecfbff73667</description>
       <media:content url="https://res.cloudinary.com/zenn/image/upload/s--VLayX1rZ--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:%25E6%2584%258F%25E5%25A4%2596%25E3%2581%25A8%25E5%25A4%259A%25E3%2581%2584%25E3%2580%258CGPTBot%25E3%2583%25BBPerplexityBot%25E3%2580%258D%25E3%2583%2596%25E3%2583%25AD%25E3%2583%2583%25E3%2582%25AF%25E5%2595%258F%25E9%25A1%258C%25EF%25BC%259A3%25E7%25A7%2592%25E3%2581%25A7AI%25E3%2582%25AF%25E3%2583%25AD%25E3%2583%25BC%25E3%2583%25A9%25E3%2583%25BC%25E8%25A8%25B1%25E5%258F%25AF%25E7%258A%25B6%25E6%25B3%2581%25E3%2581%25A8llms.txt...%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:usegeokit%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jSkFkemxHV0ZfQ1VxZmpkODlrMFhBRW1VS1Fwc2xHUTg4WU80UGh5WTJSM19VT3ZBPXMyNTAtYw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE" medium="image"/>
+    </item>
+    <item>
+      <title>Level Up Your SEO Strategy with a Product Mindset — Whiteboard Friday</title>
+      <link>https://carlosandmunoz.com/social/pick/level-up-your-seo-strategy-with-a-product-mindset-whiteboard.html</link>
+      <guid isPermaLink="false">pick/level-up-your-seo-strategy-with-a-product-mindset-whiteboard</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>SEO</category>
+      <description>Frustrated by technical SEO tickets that never get fixed? In this episode of Whiteboard Friday, Gus Pelogia explains how adopting a &quot;product mindset&quot; can bridge the gap between SEOs and developers. Learn how to leverage sprint planning and discovery meetings, bundle tasks into larger projects, and build MVPs to prove value and get your initiatives prioritized.
+
+Via Moz, by Gus Pelogia, 2026-12-18.
+
+https://moz.com/blog/seo-strategy-with-product-mindset-whiteboard-friday</description>
+      <media:content url="https://moz.com/images/blog/WBF/Gus-Product-Mindset/Level-up-your-SEO-Strategy-With-A-Product-Mindset-Social_Card.png?w=1200&amp;h=630&amp;q=82&amp;auto=format&amp;fit=crop&amp;dm=1765455620&amp;s=d6efc553ec613aad6660a71f3be6ccbb" medium="image"/>
     </item>
     <item>
       <title>Pixel-Level Visual Testing for HTML5 Canvas Apps with Playwright (Beyond toHaveScreenshot())</title>
@@ -854,66 +896,6 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
 #WebSecurity #Automation #CyberSecurity #QA #Clickjacking #QAlab</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-18/feed/29-u-aiconfort-com.jpg" length="234934" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-18/feed/29-u-aiconfort-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>althompson.com: 62. The gap: form labels.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-19/28-u-althompson-com.html</link>
-      <guid isPermaLink="false">auto-2026-11-19/28-u-althompson-com</guid>
-      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 106 form controls have no label.
-
-Carry this forward: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.
-
-One automated analysis of public pages on 19 Nov 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
-Report: https://carlosandmunoz.com/qa-review.html?live=u-althompson-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #DevOps #SoftwareTesting #QA #Forms #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/28-u-althompson-com.jpg" length="240336" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/28-u-althompson-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>bci.cl: 43. The gap: button names.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-21/26-u-bci-cl.html</link>
-      <guid isPermaLink="false">auto-2026-11-21/26-u-bci-cl</guid>
-      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But buttons must have discernible text.
-
-What to change: Give every button text or an aria-label, so a screen reader can announce it.
-
-One automated analysis of public pages on 21 Nov 2026, requested through QA-lab URL Review. A first look, not a judgment.
-The full report: https://carlosandmunoz.com/qa-review.html?live=u-bci-cl
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #DevOps #WebAssembly #QA #A11y #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/26-u-bci-cl.jpg" length="223805" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/26-u-bci-cl.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>bogotaplomero.com: 76. The gap: text contrast.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-22/25-u-bogotaplomero-com.html</link>
-      <guid isPermaLink="false">auto-2026-11-22/25-u-bogotaplomero-com</guid>
-      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But elements must meet minimum color contrast ratio thresholds.
-
-The lesson for every team: Keep body text at a 4.5:1 contrast ratio or more against its background.
-
-One automated analysis of public pages on 22 Nov 2026, requested through QA-lab URL Review. A baseline, not a ruling.
-Report: https://carlosandmunoz.com/qa-review.html?live=u-bogotaplomero-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #SoftwareTesting #Outage #QA #Contrast #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/25-u-bogotaplomero-com.jpg" length="242544" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/25-u-bogotaplomero-com.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

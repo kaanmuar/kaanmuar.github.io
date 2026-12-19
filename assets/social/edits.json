@@ -7382,6 +7382,39 @@
    "image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fqnwkzd1t0rbfnf32x8yz.png",
    "youtube": "",
    "cat": "Testing"
+  },
+  {
+   "id": "pick/enforce-wcag-2-1-aa-on-every-pr-with-playwright-and-axe-core",
+   "date": "2026-12-18",
+   "lang": "en",
+   "title": "Enforce WCAG 2.1 AA on Every PR with Playwright and axe-core",
+   "text": "With the US Department of Justice (DOJ) ADA Title II Final Rule and the HHS Section 504 Rule taking...\n\nVia DEV, by Alberto Vilano Reyna, 2026-12-16.",
+   "url": "https://avilano.dev/blog/enforcing-wcag-2-1-aa-in-ci-with-playwright",
+   "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F1106xfqwjkpl8cx6p6ga.png",
+   "youtube": "",
+   "cat": "Testing"
+  },
+  {
+   "id": "pick/level-up-your-seo-strategy-with-a-product-mindset-whiteboard",
+   "date": "2026-12-18",
+   "lang": "en",
+   "title": "Level Up Your SEO Strategy with a Product Mindset — Whiteboard Friday",
+   "text": "Frustrated by technical SEO tickets that never get fixed? In this episode of Whiteboard Friday, Gus Pelogia explains how adopting a \"product mindset\" can bridge the gap between SEOs and developers. Learn how to leverage sprint planning and discovery meetings, bundle tasks into larger projects, and build MVPs to prove value and get your initiatives prioritized.\n\nVia Moz, by Gus Pelogia, 2026-12-18.",
+   "url": "https://moz.com/blog/seo-strategy-with-product-mindset-whiteboard-friday",
+   "image": "https://moz.com/images/blog/WBF/Gus-Product-Mindset/Level-up-your-SEO-Strategy-With-A-Product-Mindset-Social_Card.png?w=1200&h=630&q=82&auto=format&fit=crop&dm=1765455620&s=d6efc553ec613aad6660a71f3be6ccbb",
+   "youtube": "",
+   "cat": "SEO"
+  },
+  {
+   "id": "pick/cve-2026-97383-abstractintegratedmodule-exposed-authenticati",
+   "date": "2026-12-18",
+   "lang": "en",
+   "title": "CVE-2026-97383: AbstractIntegratedModule: Exposed authentication Security Vulnerability in the P2P Layer",
+   "text": "### Vulnerabilities and Impacts - AbstractIntegratedModule has a Vulnerability in its P2P Layer using Socket based comms, The Vulnerability includes: - Vulnerability — auth token logged in plaintext in specific edge Cases during production (line 5929) CONFIRMED: print(f'|| Authenticating agent: {agent_id} with token: {token}') logger.info(f\"[==] Authenticating agent: {agent_id} with token…\n\nVia GitHub Advisories, by GitHub Advisory, 2026-12-11. Credit: GitHub Advisory Database (CC BY 4.0).",
+   "url": "https://github.com/advisories/GHSA-fph3-ppxq-vg3g",
+   "image": "https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png",
+   "youtube": "",
+   "cat": "Security"
   }
  ],
  "decisions": {
@@ -7916,6 +7949,7 @@
   "cfb5651f31e0": "approved",
   "cfdc749d35ab": "approved",
   "cfde925a0fde": "approved",
+  "d038665931f4": "approved",
   "d09b1e447c1b": "approved",
   "d1179340edc6": "approved",
   "d17b0c979193": "approved",
@@ -7969,6 +8003,7 @@
   "e3d51db105fb": "approved",
   "e401efcb3d6f": "approved",
   "e42aeba4c53c": "approved",
+  "e44928df02c3": "approved",
   "e4b43ba8d961": "approved",
   "e5a2861d804a": "approved",
   "e5f49f6d2d9c": "approved",
@@ -8032,6 +8067,7 @@
   "fb7e5207a03c": "approved",
   "fb8a044b4619": "approved",
   "fb951e42d650": "approved",
+  "fc7b2fecbce2": "approved",
   "fc98f2ca4b25": "approved",
   "fc9e8a09b703": "approved",
   "fcc3594901f7": "approved",
