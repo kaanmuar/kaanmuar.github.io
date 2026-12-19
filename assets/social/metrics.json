@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-19T00:29:38.639Z",
+ "updatedAt": "2026-12-19T11:13:50.181Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -2284,7 +2284,7 @@
   },
   "auto-2026-11-20/04-u-artificearcondicionado-com-br": {
    "telegram": {
-    "views": 3
+    "views": 4
    },
    "tiktok": {
     "impressions": 1,
@@ -2568,6 +2568,16 @@
     "likes": 1
    }
   },
+  "auto-2026-11-21/15-u-banquedesepreuves-com": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "auto-2026-11-21/20-u-bauwens-de": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-11-22/01-u-haj-gov-bh": {
    "telegram": {
     "views": 2
@@ -2706,7 +2716,7 @@
   },
   "auto-2026-12-01/07-u-drfelixdiaz-com": {
    "telegram": {
-    "views": 3
+    "views": 4
    }
   },
   "auto-2026-12-01/08-u-drfrost-org": {
@@ -2820,7 +2830,7 @@
     "impressions": 2
    },
    "telegram": {
-    "views": 2
+    "views": 3
    },
    "bluesky": {
     "likes": 1
@@ -2828,7 +2838,7 @@
   },
   "auto-2026-12-02/05-u-electricistacapfed-com-ar": {
    "telegram": {
-    "views": 2
+    "views": 3
    }
   },
   "auto-2026-12-02/06-u-electricistadeguate-com": {
@@ -3053,7 +3063,7 @@
   },
   "auto-2026-12-04/04-u-fexpocruz-com-bo": {
    "telegram": {
-    "views": 1
+    "views": 2
    }
   },
   "auto-2026-12-04/05-u-ffbb-com": {
@@ -4177,6 +4187,11 @@
     "likes": 1
    }
   },
+  "auto-2026-12-12/10-u-larelojeria-cl": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-12/12-u-lagourmeteria-com-ar": {
    "x": {
     "impressions": 1
@@ -4236,6 +4251,11 @@
    },
    "bluesky": {
     "likes": 1
+   }
+  },
+  "auto-2026-12-13/10-u-lpfastelectrical-com": {
+   "telegram": {
+    "views": 1
    }
   },
   "auto-2026-12-13/11-u-lta-org-uk": {
@@ -4302,12 +4322,32 @@
     "views": 1
    }
   },
+  "auto-2026-12-16/04-u-mercadolibre-com-co": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-16/07-u-mundocelldecolombia-com": {
    "telegram": {
     "views": 1
    }
   },
+  "auto-2026-12-16/08-u-murtexelectric-ca": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-17/01-u-newgrodno-by": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "auto-2026-12-17/02-u-newsandstar-co-uk": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "auto-2026-12-17/07-u-newyorker-com": {
    "telegram": {
     "views": 1
    }
@@ -5583,6 +5623,11 @@
     "views": 1
    }
   },
+  "live/2026-12-19": {
+   "telegram": {
+    "views": 2
+   }
+  },
   "problem-seeds-2026-12/01-seed-01-traffic-flat": {
    "telegram": {
     "views": 1
@@ -6586,6 +6631,16 @@
     "views": 1
    }
   },
+  "runs-100/46-ubuntu": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "runs-100/47-paho": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "runs-2026-10/01-govuk": {
    "telegram": {
     "views": 2
@@ -7106,7 +7161,7 @@
     "impressions": 3
    },
    "telegram": {
-    "views": 412
+    "views": 415
    },
    "reddit": {
     "likes": 1
@@ -7484,17 +7539,17 @@
  },
  "pages": {
   "Facebook Page": {
-   "asked": 622,
-   "answered": 603,
-   "insights": 603,
-   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"AYAIXnze5NB_xS6H5k6nOxg\"}"
+   "asked": 642,
+   "answered": 621,
+   "insights": 621,
+   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"Aq5ho13NS_YXlhK_67-242x\"}"
   }
  },
  "channels": {
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2026-12-19T00:29:38.639Z",
+   "at": "2026-12-19T11:13:50.181Z",
    "history": [
     {
      "date": "2026-11-05",

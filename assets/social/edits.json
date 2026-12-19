@@ -7415,6 +7415,50 @@
    "image": "https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png",
    "youtube": "",
    "cat": "Security"
+  },
+  {
+   "id": "pick/google-s-december-2026-core-update-finishes-rolling-out-via-",
+   "date": "2026-12-18",
+   "lang": "en",
+   "title": "Google’s December 2026 Core Update Finishes Rolling Out via @sejournal, @MattGSouthern",
+   "text": "Google's December core update is done. The nearest full weeks on either side of the rollout fall on holidays, and the feedback hashtag is posted. The post Google’s December 2026 Core Update Finishes Rolling Out appeared first on Search Engine Journal .\n\nVia Search Engine Journal, by Matt G. Southern, 2026-12-18.",
+   "url": "https://www.searchenginejournal.com/google-december-2026-core-update-complete/602140/",
+   "image": "https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/google-december-2026-core-update-complete.jpg",
+   "youtube": "",
+   "cat": "SEO"
+  },
+  {
+   "id": "pick/cve-2026-68540-fulgur-denial-of-service-via-quadratic-style-",
+   "date": "2026-12-18",
+   "lang": "en",
+   "title": "CVE-2026-68540: fulgur denial of service via quadratic style processing",
+   "text": "`fulgur` converts untrusted HTML/CSS into PDF, commonly on a server that processes input supplied by many tenants. In versions from 0.6.0 up to (but not including) the patched release, resolving the containing block for absolutely-positioned `::before` / `::after` pseudo-elements walked positioned ancestors and, at each match plus the body fallback, invoked the full visual-style extractor…\n\nVia GitHub Advisories, by GitHub Advisory, 2026-12-17. Credit: GitHub Advisory Database (CC BY 4.0).",
+   "url": "https://github.com/advisories/GHSA-v8x5-rchq-jr47",
+   "image": "https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png",
+   "youtube": "",
+   "cat": "Security"
+  },
+  {
+   "id": "pick/the-future-of-web-performance-11-questions-and-where-we-actu",
+   "date": "2026-12-18",
+   "lang": "en",
+   "title": "The future of web performance: 11 questions, and where we actually stand",
+   "text": "I always love this time of year, not because I’m so crazy about Christmas (although I do like the lights and coziness), but because the Web Performance Calendar is back! And this year, one post in particular really tickled my brain. Tammy Everts asked us 11 questions about the future of web performance. And then […]\n\nVia Web Performance Calendar, by Karlijn LÃ¶wik, 2026-12-17.",
+   "url": "https://calendar.perfplanet.com/2026/future-web-performance-11-questions-where-we-stand/",
+   "image": "https://s.w.org/images/core/emoji/17.0.2/72x72/1f609.png",
+   "youtube": "",
+   "cat": "Performance"
+  },
+  {
+   "id": "pick/google-s-googlebot-whisperer-martin-splitt-leaves-the-compan",
+   "date": "2026-12-18",
+   "lang": "en",
+   "title": "Google’s ‘Googlebot Whisperer’ Martin Splitt Leaves The Company via @sejournal, @MattGSouthern",
+   "text": "Martin Splitt has left Google, saying its leadership and Search organization changed 'not in bad ways' but he no longer feels at home. The post Google’s ‘Googlebot Whisperer’ Martin Splitt Leaves The Company appeared first on Search Engine Journal .\n\nVia Search Engine Journal, by Matt G. Southern, 2026-12-18.",
+   "url": "https://www.searchenginejournal.com/martin-splitt-leaves-google/602159/",
+   "image": "https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/google-zurich-2788383463.jpg",
+   "youtube": "",
+   "cat": "SEO"
   }
  ],
  "decisions": {
@@ -7468,6 +7512,7 @@
   "101316eceece": "approved",
   "1027734ce2cf": "approved",
   "105adddb4d5a": "approved",
+  "10bb91c9ec48": "approved",
   "10bbc162c7df": "approved",
   "110f5449c4c6": "approved",
   "117b40775ed1": "approved",
@@ -7568,6 +7613,7 @@
   "350310c5987b": "approved",
   "352b6729a12a": "approved",
   "353328c57c10": "approved",
+  "35709d6c2005": "approved",
   "358883fdda62": "approved",
   "35a098459a5b": "approved",
   "36356229d401": "approved",
@@ -7666,6 +7712,7 @@
   "5ea51ef0d412": "approved",
   "5eee13b631e5": "approved",
   "5f4e1d59c536": "approved",
+  "5f5748058e58": "approved",
   "60da58d4f598": "approved",
   "611fc5a6c480": "approved",
   "619405faf352": "approved",
@@ -8021,6 +8068,7 @@
   "e9f180f40c88": "approved",
   "ea5c3de453bd": "approved",
   "eaaddf05b61e": "approved",
+  "eb0b15327456": "approved",
   "eb5c72affa77": "approved",
   "ec0c0599ca04": "approved",
   "ec3c90e3e6f8": "approved",

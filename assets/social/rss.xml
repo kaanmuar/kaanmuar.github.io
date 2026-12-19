@@ -792,6 +792,20 @@ https://github.com/advisories/GHSA-w8m6-r35w-9xrq</description>
       <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
     </item>
     <item>
+      <title>CVE-2026-68540: fulgur denial of service via quadratic style processing</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-68540-fulgur-denial-of-service-via-quadratic-style-.html</link>
+      <guid isPermaLink="false">pick/cve-2026-68540-fulgur-denial-of-service-via-quadratic-style-</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>`fulgur` converts untrusted HTML/CSS into PDF, commonly on a server that processes input supplied by many tenants. In versions from 0.6.0 up to (but not including) the patched release, resolving the containing block for absolutely-positioned `::before` / `::after` pseudo-elements walked positioned ancestors and, at each match plus the body fallback, invoked the full visual-style extractor…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-17. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-v8x5-rchq-jr47</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
       <title>CVE-2026-97383: AbstractIntegratedModule: Exposed authentication Security Vulnerability in the P2P Layer</title>
       <link>https://carlosandmunoz.com/social/pick/cve-2026-97383-abstractintegratedmodule-exposed-authenticati.html</link>
       <guid isPermaLink="false">pick/cve-2026-97383-abstractintegratedmodule-exposed-authenticati</guid>
@@ -834,6 +848,34 @@ https://avilano.dev/blog/enforcing-wcag-2-1-aa-in-ci-with-playwright</descriptio
       <media:content url="https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F1106xfqwjkpl8cx6p6ga.png" medium="image"/>
     </item>
     <item>
+      <title>Google’s December 2026 Core Update Finishes Rolling Out via @sejournal, @MattGSouthern</title>
+      <link>https://carlosandmunoz.com/social/pick/google-s-december-2026-core-update-finishes-rolling-out-via-.html</link>
+      <guid isPermaLink="false">pick/google-s-december-2026-core-update-finishes-rolling-out-via-</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>SEO</category>
+      <description>Google's December core update is done. The nearest full weeks on either side of the rollout fall on holidays, and the feedback hashtag is posted. The post Google’s December 2026 Core Update Finishes Rolling Out appeared first on Search Engine Journal .
+
+Via Search Engine Journal, by Matt G. Southern, 2026-12-18.
+
+https://www.searchenginejournal.com/google-december-2026-core-update-complete/602140/</description>
+      <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/google-december-2026-core-update-complete.jpg" medium="image"/>
+    </item>
+    <item>
+      <title>Google’s ‘Googlebot Whisperer’ Martin Splitt Leaves The Company via @sejournal, @MattGSouthern</title>
+      <link>https://carlosandmunoz.com/social/pick/google-s-googlebot-whisperer-martin-splitt-leaves-the-compan.html</link>
+      <guid isPermaLink="false">pick/google-s-googlebot-whisperer-martin-splitt-leaves-the-compan</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>SEO</category>
+      <description>Martin Splitt has left Google, saying its leadership and Search organization changed 'not in bad ways' but he no longer feels at home. The post Google’s ‘Googlebot Whisperer’ Martin Splitt Leaves The Company appeared first on Search Engine Journal .
+
+Via Search Engine Journal, by Matt G. Southern, 2026-12-18.
+
+https://www.searchenginejournal.com/martin-splitt-leaves-google/602159/</description>
+      <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/google-zurich-2788383463.jpg" medium="image"/>
+    </item>
+    <item>
       <title>Google to pay $1B, let schools opt out of AI mode in FTC settlement</title>
       <link>https://carlosandmunoz.com/social/pick/google-to-pay-1b-let-schools-opt-out-of-ai-mode-in-ftc-settl.html</link>
       <guid isPermaLink="false">pick/google-to-pay-1b-let-schools-opt-out-of-ai-mode-in-ftc-settl</guid>
@@ -859,48 +901,6 @@ Via Zenn (web), by usegeokit, 2026-12-18.
 
 https://zenn.dev/usegeokit/articles/06cecfbff73667</description>
       <media:content url="https://res.cloudinary.com/zenn/image/upload/s--VLayX1rZ--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:%25E6%2584%258F%25E5%25A4%2596%25E3%2581%25A8%25E5%25A4%259A%25E3%2581%2584%25E3%2580%258CGPTBot%25E3%2583%25BBPerplexityBot%25E3%2580%258D%25E3%2583%2596%25E3%2583%25AD%25E3%2583%2583%25E3%2582%25AF%25E5%2595%258F%25E9%25A1%258C%25EF%25BC%259A3%25E7%25A7%2592%25E3%2581%25A7AI%25E3%2582%25AF%25E3%2583%25AD%25E3%2583%25BC%25E3%2583%25A9%25E3%2583%25BC%25E8%25A8%25B1%25E5%258F%25AF%25E7%258A%25B6%25E6%25B3%2581%25E3%2581%25A8llms.txt...%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:usegeokit%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jSkFkemxHV0ZfQ1VxZmpkODlrMFhBRW1VS1Fwc2xHUTg4WU80UGh5WTJSM19VT3ZBPXMyNTAtYw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE" medium="image"/>
-    </item>
-    <item>
-      <title>Level Up Your SEO Strategy with a Product Mindset — Whiteboard Friday</title>
-      <link>https://carlosandmunoz.com/social/pick/level-up-your-seo-strategy-with-a-product-mindset-whiteboard.html</link>
-      <guid isPermaLink="false">pick/level-up-your-seo-strategy-with-a-product-mindset-whiteboard</guid>
-      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>SEO</category>
-      <description>Frustrated by technical SEO tickets that never get fixed? In this episode of Whiteboard Friday, Gus Pelogia explains how adopting a &quot;product mindset&quot; can bridge the gap between SEOs and developers. Learn how to leverage sprint planning and discovery meetings, bundle tasks into larger projects, and build MVPs to prove value and get your initiatives prioritized.
-
-Via Moz, by Gus Pelogia, 2026-12-18.
-
-https://moz.com/blog/seo-strategy-with-product-mindset-whiteboard-friday</description>
-      <media:content url="https://moz.com/images/blog/WBF/Gus-Product-Mindset/Level-up-your-SEO-Strategy-With-A-Product-Mindset-Social_Card.png?w=1200&amp;h=630&amp;q=82&amp;auto=format&amp;fit=crop&amp;dm=1765455620&amp;s=d6efc553ec613aad6660a71f3be6ccbb" medium="image"/>
-    </item>
-    <item>
-      <title>Pixel-Level Visual Testing for HTML5 Canvas Apps with Playwright (Beyond toHaveScreenshot())</title>
-      <link>https://carlosandmunoz.com/social/pick/pixel-level-visual-testing-for-html5-canvas-apps-with-playwr.html</link>
-      <guid isPermaLink="false">pick/pixel-level-visual-testing-for-html5-canvas-apps-with-playwr</guid>
-      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Testing</category>
-      <description>Most Playwright visual testing guides stop at await expect(page).toHaveScreenshot(). That works well...
-
-Via DEV, by LockyBee_, 2026-12-16.
-
-https://dev.to/lockybee_/pixel-level-visual-testing-for-html5-canvas-apps-with-playwright-beyond-tohavescreenshot-571k</description>
-      <media:content url="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fqnwkzd1t0rbfnf32x8yz.png" medium="image"/>
-    </item>
-    <item>
-      <title>Playwright v1.66.1</title>
-      <link>https://carlosandmunoz.com/social/pick/playwright-v1-66-1.html</link>
-      <guid isPermaLink="false">pick/playwright-v1-66-1</guid>
-      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Testing</category>
-      <description>Bug Fixes #44630 [Bug]: WebKit on macOS: navigator.language doesn't match Accept-Language for some locales (ja-JP becomes ja) #44707 feat(firefox): roll to r1587 #44796 feat(firefox): roll to r1588 #44837 feat(chromium): roll to 161.0.8219.4 #44844 feat(firefox): roll to r1589 #44692 feat(webkit): roll to r2410 #44798 feat(webkit): roll to r2412 #44832 feat(webkit): roll to r2413 #44858 chore…
-
-Via Playwright releases, by github-actions[bot], 2026-12-18.
-
-https://github.com/microsoft/playwright/releases/tag/v1.66.1</description>
-      <media:content url="https://avatars.githubusercontent.com/in/15368?s=60&amp;v=4" medium="image"/>
     </item>
   </channel>
 </rss>

@@ -833,6 +833,19 @@
    ],
    "at": "2026-11-16"
   },
+  "algobonito.net": {
+   "country": "NI",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry NI",
+    "phone +505-7680-0208",
+    "Google Maps link in NI",
+    "address names NI"
+   ],
+   "at": "2026-12-19"
+  },
   "align-jurassic.be": {
    "country": "BE",
    "scope": "country",
@@ -3561,6 +3574,19 @@
    ],
    "at": "2026-11-09"
   },
+  "centralautolote.com": {
+   "country": "NI",
+   "scope": "country",
+   "confidence": 0.88,
+   "by": "signals",
+   "evidence": [
+    "phone +50588809939",
+    "phone +50588809939 (legal/contact page)",
+    "Google Maps link in NI (legal/contact page)",
+    "address names NI (legal/contact page)"
+   ],
+   "at": "2026-12-19"
+  },
   "centraldeseguros.com": {
    "country": "PA",
    "scope": "country",
@@ -4892,6 +4918,19 @@
    ],
    "at": "2026-11-09"
   },
+  "corredurialanacionalsa.com": {
+   "country": "NI",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry NI",
+    "phone +505 2277 2949",
+    "phone +50522772949 (legal/contact page)",
+    "Google Maps link in NI (legal/contact page)"
+   ],
+   "at": "2026-12-19"
+  },
   "corromaduro.com": {
    "country": "PA",
    "scope": "country",
@@ -5191,6 +5230,17 @@
     "Google Maps link in SV (legal/contact page)"
    ],
    "at": "2026-12-16"
+  },
+  "curvasplussize.com": {
+   "country": "NI",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry NI",
+    "written in es, spoken in NI"
+   ],
+   "at": "2026-12-19"
   },
   "cuty.io": {
    "country": "IO",
@@ -6559,6 +6609,19 @@
    ],
    "at": "2026-11-09"
   },
+  "draindiraherrera.com": {
+   "country": "NI",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    "phone +(505)88772117",
+    "phone +505 2250 0613 (legal/contact page)",
+    "RDAP registrant in NI",
+    "locale es-NI"
+   ],
+   "at": "2026-12-19"
+  },
   "draingridalasortodoncia.com": {
    "country": "SV",
    "scope": "country",
@@ -7339,6 +7402,19 @@
     "phone +51994201399 (legal/contact page)"
    ],
    "at": "2026-11-17"
+  },
+  "electronicaportatil.com": {
+   "country": "NI",
+   "scope": "country",
+   "confidence": 0.94,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry NI",
+    "phone +505 2253 6317",
+    "address names NI",
+    "written in es, spoken in NI"
+   ],
+   "at": "2026-12-19"
   },
   "electronicarych.com": {
    "country": "GT",
@@ -9476,6 +9552,19 @@
     "prices in ₩"
    ],
    "at": "2026-12-06"
+  },
+  "gfmedicinaestetica.com": {
+   "country": "NI",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry NI",
+    "schema.org addressCountry NI (legal/contact page)",
+    "phone +50578663662",
+    "phone +50578663662 (legal/contact page)"
+   ],
+   "at": "2026-12-19"
   },
   "ghlhoteles.com": {
    "country": "CO",
@@ -12005,6 +12094,19 @@
    ],
    "at": "2026-11-09"
   },
+  "joyasesther.com": {
+   "country": "NI",
+   "scope": "country",
+   "confidence": 0.87,
+   "by": "signals",
+   "evidence": [
+    "phone +505 8700 0088 (legal/contact page)",
+    "address names NI (legal/contact page)",
+    "RDAP registrant in NI",
+    "written in es, spoken in NI"
+   ],
+   "at": "2026-12-19"
+  },
   "jpbtoursperu.com": {
    "country": "PE",
    "scope": "country",
@@ -14152,6 +14254,17 @@
    ],
    "at": "2026-11-15"
   },
+  "mikrotronica.cc": {
+   "country": "NI",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry NI",
+    "written in es, spoken in NI"
+   ],
+   "at": "2026-12-19"
+  },
   "milairesacondicionados.com": {
    "country": "UY",
    "scope": "country",
@@ -16284,6 +16397,19 @@
    ],
    "at": "2026-11-13"
   },
+  "palermopropiedades.com": {
+   "country": "AR",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    "phone +5491136016634",
+    "phone +5491136016634 (legal/contact page)",
+    "RDAP registrant in AR",
+    "locale es-AR"
+   ],
+   "at": "2026-12-19"
+  },
   "palestineremembered.com": {
    "country": "PS",
    "scope": "country",
@@ -16378,6 +16504,19 @@
    ],
    "at": "2026-12-14"
   },
+  "papionlady.com": {
+   "country": "IR",
+   "scope": "country",
+   "confidence": 0.87,
+   "by": "signals",
+   "evidence": [
+    "RDAP registrant in IR",
+    "in the CrUX top sites of IR only",
+    "locale fa-IR",
+    "written in fa"
+   ],
+   "at": "2026-12-19"
+  },
   "papirus.md": {
    "country": "MD",
    "scope": "country",
@@ -16430,6 +16569,19 @@
    ],
    "at": "2026-11-27"
   },
+  "patagonia-ar.com": {
+   "country": "AR",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry AR",
+    "schema.org addressCountry AR (legal/contact page)",
+    "phone +54-9-11-2307-8041",
+    "phone +54-9-11-2307-8041 (legal/contact page)"
+   ],
+   "at": "2026-12-19"
+  },
   "patelautos.com": {
    "country": "PA",
    "scope": "country",
@@ -16442,6 +16594,19 @@
     "address names PA (legal/contact page)"
    ],
    "at": "2026-12-06"
+  },
+  "patiodelaabuela.com": {
+   "country": "NI",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry NI",
+    "phone +505 8235 7613",
+    "locale es-NI",
+    "written in es, spoken in NI"
+   ],
+   "at": "2026-12-19"
   },
   "payex.com": {
    "country": "SE",
@@ -19384,6 +19549,19 @@
     "written in es, spoken in EC"
    ],
    "at": "2026-11-19"
+  },
+  "segurosennicaragua.com": {
+   "country": "NI",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    "phone +505 8585 1515",
+    "phone +505 8585 1515 (legal/contact page)",
+    "address names NI",
+    "address names NI (legal/contact page)"
+   ],
+   "at": "2026-12-19"
   },
   "selectric.com.pa": {
    "country": "PA",

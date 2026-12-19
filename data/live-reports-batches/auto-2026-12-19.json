@@ -1,379 +1,112 @@
 {
  "batch": "auto-2026-12-19",
- "at": "2026-12-19T00:22:15.257Z",
+ "at": "2026-12-19T11:03:52.850Z",
  "posts": [
   {
-   "id": "u-oshsu-kg",
-   "host": "oshsu.kg",
+   "id": "u-palermopropiedades-com",
+   "host": "palermopropiedades.com",
    "title": [
-    "oshsu.kg: {overall}.",
-    "*The gap: page titles.*"
+    "palermopropiedades.com: {overall}.",
+    "*The gap: alt text.*"
    ],
-   "body": "Content gap matrix recommends 7 merges, 0 redirects and 11 rewrites, and AI answer and search crawlers may read the start page. But 3 pages have no title.",
-   "action": "Give every page a unique title of about 60 characters: the page first, the site second.",
-   "tags": [
-    "SEO",
-    "Titles",
-    "SERP"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-19T00:00:58.760Z",
-   "pages": 20,
-   "overall": 22,
-   "areas": {
-    "SEO": 0,
-    "GEO": 77,
-    "Analytics": 38,
-    "Security": 0,
-    "Accessibility": 0,
-    "Performance": 23
-   },
-   "fixLines": [
-    "// FN-02: oshsu.kg/en has a title",
-    "await page.goto(BASE + \"/en\");",
-    "await expect(page).toHaveTitle(/\\S/);"
-   ],
-   "caseId": "FN-02",
-   "status": "pending"
-  },
-  {
-   "id": "u-otamendi-com-ar",
-   "host": "otamendi.com.ar",
-   "title": [
-    "otamendi.com.ar: {overall}.",
-    "*The gap: button names.*"
-   ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But buttons must have discernible text.",
-   "action": "Give every button text or an aria-label, so a screen reader can announce it.",
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 80 images have no alt attribute.",
+   "action": "Describe what each image shows in its alt attribute, and use alt=\"\" on purely decorative ones.",
    "tags": [
     "Accessibility",
     "A11y",
     "WebDev"
    ],
    "scope": "Requested",
-   "fetchedAt": "2026-12-19T00:01:35.257Z",
+   "fetchedAt": "2026-12-19T00:21:36.130Z",
    "pages": 20,
-   "overall": 45,
+   "overall": 44,
    "areas": {
-    "SEO": 64,
+    "SEO": 69,
     "GEO": 77,
-    "Analytics": 52,
-    "Security": 15,
-    "Accessibility": 3,
+    "Analytics": 59,
+    "Security": 0,
+    "Accessibility": 0,
     "Performance": 69
    },
    "fixLines": [
-    "Give each icon button visible text or an aria-label."
+    "// A11Y-01: Images on www.palermopropiedades.com…",
+    "await page.goto(BASE + \"/p/7468091-Departamento-en-Venta-en-Villa-Crespo-Malabia-1117\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "A11Y-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-palestineremembered-com",
+   "host": "palestineremembered.com",
+   "title": [
+    "Scored {overall} of 100.",
+    "*The gap: the page language.*"
+   ],
+   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But the start page does not declare its language.",
+   "action": "Set lang on the html element, so screen readers pronounce the page in the right language.",
+   "tags": [
+    "Accessibility",
+    "Lang",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-19T00:21:53.457Z",
+   "pages": 20,
+   "overall": 63,
+   "areas": {
+    "SEO": 78,
+    "GEO": 77,
+    "Analytics": 70,
+    "Security": 15,
+    "Accessibility": 53,
+    "Performance": 94
+   },
+   "fixLines": [
+    "// FN-04: The html element on…",
+    "await page.goto(BASE + \"/\");",
+    "await expect(page.locator(\"html\")).toHaveAttribute(\"lang\", /\\S/);"
+   ],
+   "caseId": "FN-04",
+   "status": "pending"
+  },
+  {
+   "id": "u-montessori-edu-co",
+   "host": "montessori.edu.co",
+   "title": [
+    "montessori.edu.co: {overall}.",
+    "*The gap: image formats.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 8 images are not served as WebP or AVIF.",
+   "action": "Serve WebP or AVIF from the CDN or image service; it is about 30% smaller than JPEG at the same quality.",
+   "tags": [
+    "WebPerformance",
+    "Images",
+    "WebP"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-19T00:23:11.403Z",
+   "pages": 20,
+   "overall": 50,
+   "areas": {
+    "SEO": 53,
+    "GEO": 77,
+    "Analytics": 55,
+    "Security": 16,
+    "Accessibility": 55,
+    "Performance": 54
+   },
+   "fixLines": [
+    "Serve WebP or AVIF through the CDN or image service, or with <picture> and a JPEG or PNG fallback."
    ],
    "caseId": "",
    "status": "pending"
   },
   {
-   "id": "u-oteima-ac-pa",
-   "host": "oteima.ac.pa",
+   "id": "u-movichhotels-com",
+   "host": "movichhotels.com",
    "title": [
-    "oteima.ac.pa: {overall}.",
-    "*The gap: measurement.*"
-   ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking starts on load and no banner asks first.",
-   "action": "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads. Block third-party embeds until the visitor agrees.",
-   "tags": [
-    "Analytics",
-    "QA",
-    "WebDev"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-19T00:03:04.533Z",
-   "pages": 20,
-   "overall": 61,
-   "areas": {
-    "SEO": 64,
-    "GEO": 85,
-    "Analytics": 35,
-    "Security": 61,
-    "Accessibility": 74,
-    "Performance": 39
-   },
-   "fixLines": [
-    "// AN-01: Analytics tags on www.oteima.ac.pa…",
-    "// expect(…) — open the report for the full Playwright sample"
-   ],
-   "caseId": "AN-01",
-   "status": "pending"
-  },
-  {
-   "id": "u-otodom-pl",
-   "host": "otodom.pl",
-   "title": [
-    "otodom.pl: {overall}.",
-    "*The gap: measurement.*"
-   ],
-   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But tracking starts before the visitor chooses.",
-   "action": "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads. Block third-party embeds until the visitor agrees.",
-   "tags": [
-    "Analytics",
-    "QA",
-    "WebDev"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-19T00:03:54.186Z",
-   "pages": 20,
-   "overall": 66,
-   "areas": {
-    "SEO": 67,
-    "GEO": 85,
-    "Analytics": 16,
-    "Security": 69,
-    "Accessibility": 71,
-    "Performance": 77
-   },
-   "fixLines": [
-    "// AN-01",
-    "Hold every tag until consent, or set Google Consent Mode v2 defaults to "
-   ],
-   "caseId": "AN-01",
-   "status": "pending"
-  },
-  {
-   "id": "u-otpbanka-me",
-   "host": "otpbanka.me",
-   "title": [
-    "otpbanka.me: {overall}.",
-    "*The gap: JSON-LD.*"
-   ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 19 JSON-LD blocks do not parse.",
-   "action": "Validate each JSON-LD block after every release. One stray comma hides all of it.",
-   "tags": [
-    "StructuredData",
-    "SEO",
-    "GEO"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-19T00:04:38.143Z",
-   "pages": 20,
-   "overall": 39,
-   "areas": {
-    "SEO": 31,
-    "GEO": 77,
-    "Analytics": 81,
-    "Security": 30,
-    "Accessibility": 0,
-    "Performance": 24
-   },
-   "fixLines": [
-    "// CT-04: Structured data on…",
-    "await page.goto(BASE + \"/gradjani/gradjani-home\");",
-    "expect(found).toBeGreaterThanOrEqual(1);"
-   ],
-   "caseId": "CT-04",
-   "status": "pending"
-  },
-  {
-   "id": "u-otpbanka-rs",
-   "host": "otpbanka.rs",
-   "title": [
-    "otpbanka.rs: {overall}.",
-    "*The gap: measurement.*"
-   ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But non-essential cookie boxes come pre-ticked.",
-   "action": "Leave every non-essential purpose box unticked until the visitor ticks it.",
-   "tags": [
-    "Analytics",
-    "QA",
-    "WebDev"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-19T00:05:10.741Z",
-   "pages": 20,
-   "overall": 52,
-   "areas": {
-    "SEO": 85,
-    "GEO": 77,
-    "Analytics": 14,
-    "Security": 77,
-    "Accessibility": 0,
-    "Performance": 46
-   },
-   "fixLines": [
-    "// AN-01",
-    "Leave every non-essential purpose box unticked until the visitor ticks i"
-   ],
-   "caseId": "AN-01",
-   "status": "pending"
-  },
-  {
-   "id": "u-ottos-ch",
-   "host": "ottos.ch",
-   "title": [
-    "ottos.ch: {overall}.",
-    "*The gap: page titles.*"
-   ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 2 pages have no title.",
-   "action": "Give every page a unique title of about 60 characters: the page first, the site second.",
-   "tags": [
-    "SEO",
-    "Titles",
-    "SERP"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-19T00:06:53.633Z",
-   "pages": 20,
-   "overall": 46,
-   "areas": {
-    "SEO": 17,
-    "GEO": 61,
-    "Analytics": 28,
-    "Security": 53,
-    "Accessibility": 63,
-    "Performance": 47
-   },
-   "fixLines": [
-    "// FN-02: www.ottos.ch/de/ has a title",
-    "await page.goto(BASE + \"/de/\");",
-    "await expect(page).toHaveTitle(/\\S/);"
-   ],
-   "caseId": "FN-02",
-   "status": "pending"
-  },
-  {
-   "id": "u-ourdream-ai",
-   "host": "ourdream.ai",
-   "title": [
-    "ourdream.ai: {overall}.",
-    "*The gap: form labels.*"
-   ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 4 form controls have no label.",
-   "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
-   "tags": [
-    "Accessibility",
-    "Forms",
-    "A11y"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-19T00:07:55.061Z",
-   "pages": 20,
-   "overall": 61,
-   "areas": {
-    "SEO": 64,
-    "GEO": 91,
-    "Analytics": 62,
-    "Security": 69,
-    "Accessibility": 52,
-    "Performance": 24
-   },
-   "fixLines": [
-    "// FM-01",
-    "Pair each control with <label for>, wrap it in a label, or add aria-labe"
-   ],
-   "caseId": "FM-01",
-   "status": "pending"
-  },
-  {
-   "id": "u-ourfuturehealth-org-uk",
-   "host": "ourfuturehealth.org.uk",
-   "title": [
-    "ourfuturehealth.org.uk: {overall}.",
-    "*The gap: consent.*"
-   ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking tags load with no consent tool in the page.",
-   "action": "Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.",
-   "tags": [
-    "Analytics",
-    "Privacy",
-    "GA4"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-19T00:08:26.932Z",
-   "pages": 20,
-   "overall": 78,
-   "areas": {
-    "SEO": 72,
-    "GEO": 77,
-    "Analytics": 85,
-    "Security": 69,
-    "Accessibility": 89,
-    "Performance": 77
-   },
-   "fixLines": [
-    "// PR-03: A consent notice on…",
-    "await page.goto(BASE + \"/\");",
-    "expect(await page.evaluate((wait) => new Promise((resolve) => setTimeout(resolve, wait))"
-   ],
-   "caseId": "PR-03",
-   "status": "pending"
-  },
-  {
-   "id": "u-ourtelekom-com-sb",
-   "host": "ourtelekom.com.sb",
-   "title": [
-    "ourtelekom.com.sb: {overall}.",
-    "*The gap: search.*"
-   ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But the website link on the Google Business Profile leads to an error.",
-   "action": "Point the profile's website field at a live page of www.ourtelekom.com.sb, or redirect the old address to one.",
-   "tags": [
-    "SEO",
-    "QA",
-    "WebDev"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-19T00:09:12.764Z",
-   "pages": 20,
-   "overall": 63,
-   "areas": {
-    "SEO": 17,
-    "GEO": 80,
-    "Analytics": 100,
-    "Security": 69,
-    "Accessibility": 64,
-    "Performance": 56
-   },
-   "fixLines": [
-    "// SEO-05: The Google Business Profile links to a…",
-    "// expect(…) — open the report for the full Playwright sample"
-   ],
-   "caseId": "SEO-05",
-   "status": "pending"
-  },
-  {
-   "id": "u-outletcasagrande-cl",
-   "host": "outletcasagrande.cl",
-   "title": [
-    "outletcasagrande.cl: {overall}.",
-    "*The gap: form labels.*"
-   ],
-   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But 47 form controls have no label.",
-   "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
-   "tags": [
-    "Accessibility",
-    "Forms",
-    "A11y"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-19T00:09:55.233Z",
-   "pages": 20,
-   "overall": 61,
-   "areas": {
-    "SEO": 78,
-    "GEO": 77,
-    "Analytics": 68,
-    "Security": 61,
-    "Accessibility": 0,
-    "Performance": 85
-   },
-   "fixLines": [
-    "// FM-01: Fields on…",
-    "await page.goto(BASE + \"/collections/bases-europeas\");",
-    "expect(found).toBe(0);"
-   ],
-   "caseId": "FM-01",
-   "status": "pending"
-  },
-  {
-   "id": "u-ozap-com",
-   "host": "ozap.com",
-   "title": [
-    "ozap.com: {overall}.",
+    "movichhotels.com: {overall}.",
     "*The gap: measurement.*"
    ],
    "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking starts before the visitor chooses.",
@@ -384,15 +117,183 @@
     "WebDev"
    ],
    "scope": "Requested",
-   "fetchedAt": "2026-12-19T00:10:16.864Z",
+   "fetchedAt": "2026-12-19T00:24:29.594Z",
    "pages": 20,
+   "overall": 53,
+   "areas": {
+    "SEO": 75,
+    "GEO": 85,
+    "Analytics": 0,
+    "Security": 55,
+    "Accessibility": 36,
+    "Performance": 54
+   },
+   "fixLines": [
+    "// AN-01: Analytics tags on www.movichhotels.com…",
+    "// expect(…) — open the report for the full Playwright sample"
+   ],
+   "caseId": "AN-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-panaderiadonna-com",
+   "host": "panaderiadonna.com",
+   "title": [
+    "panaderiadonna.com: {overall}.",
+    "*The gap: noindex.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But the start page tells search engines not to index it.",
+   "action": "Review every noindex on purpose, and remove it from pages you want found.",
+   "tags": [
+    "SEO",
+    "SERP",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-19T00:32:06.564Z",
+   "pages": 2,
    "overall": 56,
    "areas": {
-    "SEO": 67,
+    "SEO": 15,
+    "GEO": 85,
+    "Analytics": 89,
+    "Security": 23,
+    "Accessibility": 52,
+    "Performance": 88
+   },
+   "fixLines": [
+    "// SEO-04: The robots meta tag on…",
+    "// expect(…) — open the report for the full Playwright sample"
+   ],
+   "caseId": "SEO-04",
+   "status": "pending"
+  },
+  {
+   "id": "u-panamasonrie-com",
+   "host": "panamasonrie.com",
+   "title": [
+    "panamasonrie.com: {overall}.",
+    "*The gap: consent.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking tags load with no consent tool in the page.",
+   "action": "Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.",
+   "tags": [
+    "Analytics",
+    "Privacy",
+    "GA4"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-19T00:32:23.803Z",
+   "pages": 20,
+   "overall": 85,
+   "areas": {
+    "SEO": 85,
     "GEO": 88,
-    "Analytics": 38,
-    "Security": 53,
+    "Analytics": 82,
+    "Security": 77,
+    "Accessibility": 84,
+    "Performance": 97
+   },
+   "fixLines": [
+    "// PR-03: A consent notice on panamasonrie.com…",
+    "await page.goto(BASE + \"/\");",
+    "expect(await page.evaluate((wait) => new Promise((resolve) => setTimeout(resolve, wait))"
+   ],
+   "caseId": "PR-03",
+   "status": "pending"
+  },
+  {
+   "id": "u-pandatur-md",
+   "host": "pandatur.md",
+   "title": [
+    "pandatur.md: {overall}.",
+    "*The gap: page titles.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 8 pages have no title.",
+   "action": "Give every page a unique title of about 60 characters: the page first, the site second.",
+   "tags": [
+    "SEO",
+    "Titles",
+    "SERP"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-19T00:33:13.551Z",
+   "pages": 20,
+   "overall": 28,
+   "areas": {
+    "SEO": 0,
+    "GEO": 77,
+    "Analytics": 75,
+    "Security": 0,
     "Accessibility": 0,
+    "Performance": 31
+   },
+   "fixLines": [
+    "// FN-02: pandatur.md/ro has a title",
+    "await page.goto(BASE + \"/ro\");",
+    "await expect(page).toHaveTitle(/\\S/);"
+   ],
+   "caseId": "FN-02",
+   "status": "pending"
+  },
+  {
+   "id": "u-papajohns-com-pe",
+   "host": "papajohns.com.pe",
+   "title": [
+    "papajohns.com.pe: {overall}.",
+    "*The gap: form labels.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 20 form controls have no label.",
+   "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
+   "tags": [
+    "Accessibility",
+    "Forms",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-19T00:34:10.932Z",
+   "pages": 20,
+   "overall": 42,
+   "areas": {
+    "SEO": 45,
+    "GEO": 72,
+    "Analytics": 61,
+    "Security": 15,
+    "Accessibility": 0,
+    "Performance": 69
+   },
+   "fixLines": [
+    "// FM-01: Fields on www.papajohns.com.pe/locales…",
+    "await page.goto(BASE + \"/locales\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "FM-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-papelaria-cl",
+   "host": "papelaria.cl",
+   "title": [
+    "papelaria.cl: {overall}.",
+    "*The gap: measurement.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking starts on load and no banner asks first.",
+   "action": "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads. Block third-party embeds until the visitor agrees.",
+   "tags": [
+    "Analytics",
+    "QA",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-19T00:34:57.981Z",
+   "pages": 20,
+   "overall": 65,
+   "areas": {
+    "SEO": 67,
+    "GEO": 85,
+    "Analytics": 76,
+    "Security": 61,
+    "Accessibility": 19,
     "Performance": 85
    },
    "fixLines": [
@@ -400,6 +301,106 @@
     "Hold every tag until consent, or set Google Consent Mode v2 defaults to "
    ],
    "caseId": "AN-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-paperlords-org",
+   "host": "paperlords.org",
+   "title": [
+    "paperlords.org: {overall}.",
+    "*The gap: slipping Core Web Vitals.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 2 Core Web Vitals got worse for real visitors over six months.",
+   "action": "Watch the six-month Chrome UX Report trend, and check each release against the week the line starts to rise.",
+   "tags": [
+    "WebPerformance",
+    "CoreWebVitals",
+    "CrUX"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-19T00:36:21.734Z",
+   "pages": 4,
+   "overall": 48,
+   "areas": {
+    "SEO": 59,
+    "GEO": 69,
+    "Analytics": 82,
+    "Security": 16,
+    "Accessibility": 37,
+    "Performance": 39
+   },
+   "fixLines": [
+    "// PF-02: Scripts and stylesheets on…",
+    "await page.goto(BASE + \"/\");",
+    "expect(found).toBeLessThanOrEqual(1);"
+   ],
+   "caseId": "PF-02",
+   "status": "pending"
+  },
+  {
+   "id": "u-papionlady-com",
+   "host": "papionlady.com",
+   "title": [
+    "papionlady.com: {overall}.",
+    "*The gap: broken links.*"
+   ],
+   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But 1 internal link leads to an error.",
+   "action": "Check your own links after each release, and fix or redirect every one that answers 404.",
+   "tags": [
+    "SEO",
+    "BrokenLinks",
+    "QA"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-19T00:37:53.839Z",
+   "pages": 20,
+   "overall": 34,
+   "areas": {
+    "SEO": 18,
+    "GEO": 77,
+    "Analytics": 89,
+    "Security": 0,
+    "Accessibility": 0,
+    "Performance": 39
+   },
+   "fixLines": [
+    "// FN-06: Every page analyzed on papionlady.com…",
+    "// expect(…) — open the report for the full Playwright sample"
+   ],
+   "caseId": "FN-06",
+   "status": "pending"
+  },
+  {
+   "id": "u-papirus-md",
+   "host": "papirus.md",
+   "title": [
+    "papirus.md: {overall}.",
+    "*The gap: broken links.*"
+   ],
+   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But 1 internal link leads to an error.",
+   "action": "Check your own links after each release, and fix or redirect every one that answers 404.",
+   "tags": [
+    "SEO",
+    "BrokenLinks",
+    "QA"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-19T00:39:18.210Z",
+   "pages": 20,
+   "overall": 43,
+   "areas": {
+    "SEO": 18,
+    "GEO": 85,
+    "Analytics": 45,
+    "Security": 16,
+    "Accessibility": 44,
+    "Performance": 54
+   },
+   "fixLines": [
+    "// FN-06: Every page analyzed on papirus.md…",
+    "// expect(…) — open the report for the full Playwright sample"
+   ],
+   "caseId": "FN-06",
    "status": "pending"
   }
  ]
