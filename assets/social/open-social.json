@@ -3264,10 +3264,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-19T05:45:32.663Z",
+    "at": "2026-12-19T11:01:58.484Z",
     "result": "failed",
     "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/auto-2026-11-21/story-15-u-banquedesepreuves-com.jpg yet",
-    "checked": "2026-12-19T05:45:33.138Z"
+    "checked": "2026-12-19T11:01:58.983Z"
    },
    {
     "channel": "instagram",
@@ -3301,10 +3301,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-19T05:45:31.575Z",
+    "at": "2026-12-19T11:01:57.090Z",
     "result": "failed",
     "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/auto-2026-11-21/story-20-u-bauwens-de.jpg yet",
-    "checked": "2026-12-19T05:45:31.926Z"
+    "checked": "2026-12-19T11:01:57.576Z"
    },
    {
     "channel": "instagram",
@@ -9439,10 +9439,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-19T05:45:31.926Z",
+    "at": "2026-12-19T11:01:57.576Z",
     "result": "failed",
     "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/problem-seeds-2026-12b/story-08-seed-20-a11y-quick.jpg yet",
-    "checked": "2026-12-19T05:45:32.312Z"
+    "checked": "2026-12-19T11:01:58.025Z"
    },
    {
     "channel": "instagram",
@@ -10381,10 +10381,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-19T05:45:31.188Z",
+    "at": "2026-12-19T11:01:56.383Z",
     "result": "failed",
     "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/runs-100/story-45-debian.jpg yet",
-    "checked": "2026-12-19T05:45:31.575Z"
+    "checked": "2026-12-19T11:01:57.090Z"
    },
    {
     "channel": "instagram",
@@ -10418,10 +10418,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-19T05:45:32.313Z",
+    "at": "2026-12-19T11:01:58.025Z",
     "result": "failed",
     "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/runs-100/story-46-ubuntu.jpg yet",
-    "checked": "2026-12-19T05:45:32.663Z"
+    "checked": "2026-12-19T11:01:58.484Z"
    },
    {
     "channel": "instagram",
@@ -10451,6 +10451,14 @@
     "result": "sent",
     "url": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3n4yshsrkl72x",
     "checked": "2026-12-19T05:43:44.930Z"
+   },
+   {
+    "channel": "instagram-story",
+    "profile": "instagram.com/qaurlreview",
+    "at": "2026-12-19T11:01:58.983Z",
+    "result": "failed",
+    "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/runs-100/story-47-paho.jpg yet",
+    "checked": "2026-12-19T11:01:59.623Z"
    },
    {
     "channel": "instagram",
