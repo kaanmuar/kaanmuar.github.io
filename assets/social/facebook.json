@@ -5911,8 +5911,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122120664759532027",
     "at": "2026-12-19T20:35:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-19T05:09:36.513Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1003990102440458/",
+    "checked": "2026-12-19T20:43:31.761Z"
    }
   ],
   "auto-2026-12-18/01-u-oblab-it": [
@@ -5921,8 +5922,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122120502369532027",
     "at": "2026-12-19T20:35:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-18T06:07:34.689Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/970051049375634/",
+    "checked": "2026-12-19T20:43:31.761Z"
    }
   ],
   "auto-2026-12-18/01-u-odontologia247-com": [
@@ -5931,8 +5933,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122120562213532027",
     "at": "2026-12-19T20:35:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-18T16:08:06.715Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1862824778256147/",
+    "checked": "2026-12-19T20:43:31.761Z"
    }
   ],
   "auto-2026-12-18/01-u-publicisproduction-com": [
@@ -5941,8 +5944,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122120806785532027",
     "at": "2026-12-19T20:35:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-19T19:43:58.856Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1145715145039737/",
+    "checked": "2026-12-19T20:43:31.761Z"
    }
   ],
   "auto-2026-12-18/02-u-obucametro-rs": [
@@ -6283,6 +6287,16 @@
     "checked": "2026-12-19T18:15:26.799Z"
    }
   ],
+  "auto-2026-12-19/01-u-lawnstarter-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "4889967834568485",
+    "at": "2026-12-20T22:18:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-19T20:43:39.586Z"
+   }
+  ],
   "auto-2026-12-19/01-u-oshsu-kg": [
    {
     "channel": "facebook",
@@ -6301,6 +6315,16 @@
     "at": "2026-12-20T22:18:00.000Z",
     "result": "queued",
     "checked": "2026-12-19T19:43:58.856Z"
+   }
+  ],
+  "auto-2026-12-19/02-u-lawnlove-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1931696681608137",
+    "at": "2026-12-20T18:06:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-19T20:43:48.180Z"
    }
   ],
   "auto-2026-12-19/02-u-otamendi-com-ar": [
@@ -6344,6 +6368,16 @@
     "checked": "2026-12-19T18:15:26.799Z"
    }
   ],
+  "auto-2026-12-19/03-u-taskeasy-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1327040242941865",
+    "at": "2026-12-20T19:31:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-19T20:43:55.026Z"
+   }
+  ],
   "auto-2026-12-19/04-u-movichhotels-com": [
    {
     "channel": "facebook",
@@ -6362,6 +6396,16 @@
     "at": "2026-12-20T18:06:00.000Z",
     "result": "queued",
     "checked": "2026-12-19T01:22:18.610Z"
+   }
+  ],
+  "auto-2026-12-19/04-u-yourgreenpal-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1363327415870499",
+    "at": "2026-12-21T18:53:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-19T20:44:03.217Z"
    }
   ],
   "auto-2026-12-19/05-u-otpbanka-me": [
@@ -6663,8 +6707,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122118709713532027",
     "at": "2026-12-19T20:05:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-19T19:43:58.857Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1134355056111315/",
+    "checked": "2026-12-19T20:43:31.761Z"
    }
   ],
   "blow-push-free-first-2026-12/12-free-12-click": [
@@ -8594,8 +8639,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122120855187532027",
     "at": "2026-12-19T20:06:10.000Z",
-    "result": "queued",
-    "checked": "2026-12-19T19:43:58.863Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/29751342577835668/",
+    "checked": "2026-12-19T20:43:31.761Z"
    }
   ],
   "runs-2026-10/09-un": [
