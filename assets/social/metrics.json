@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-19T17:19:04.857Z",
+ "updatedAt": "2026-12-19T20:07:42.588Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -4370,6 +4370,11 @@
     "views": 1
    }
   },
+  "auto-2026-12-18/01-u-publicisproduction-com": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-18/03-u-firstfactory-com": {
    "telegram": {
     "views": 1
@@ -7195,7 +7200,7 @@
     "impressions": 3
    },
    "telegram": {
-    "views": 415
+    "views": 416
    },
    "reddit": {
     "likes": 1
@@ -7573,17 +7578,17 @@
  },
  "pages": {
   "Facebook Page": {
-   "asked": 647,
-   "answered": 626,
-   "insights": 626,
-   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"AUCGeKAdkJKegEXLbwwaP1I\"}"
+   "asked": 663,
+   "answered": 639,
+   "insights": 639,
+   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"AXudgeiiI1pDUZU1S-ZjYqx\"}"
   }
  },
  "channels": {
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2026-12-19T17:19:04.857Z",
+   "at": "2026-12-19T20:07:42.588Z",
    "history": [
     {
      "date": "2026-11-05",

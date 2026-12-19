@@ -1,5 +1,5 @@
 {
- "since": "2026-12-19T11:00:33.433Z",
+ "since": "2026-12-19T19:50:35.671Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
@@ -975,14 +975,22 @@
   "papelaria.cl": "2026-12-19",
   "paperlords.org": "2026-12-19",
   "papionlady.com": "2026-12-19",
-  "papirus.md": "2026-12-19"
+  "papirus.md": "2026-12-19",
+  "lawnstarter.com": "2026-12-19",
+  "lawnlove.com": "2026-12-19",
+  "taskeasy.com": "2026-12-19",
+  "yourgreenpal.com": "2026-12-19"
  },
  "recent": [
-  "seo-broken-links",
-  "seo-broken-links",
-  "pf-trend",
+  "an-consent",
+  "a11y-alt",
+  "a11y-labels",
   "an-firing",
-  "a11y-labels"
+  "seo-broken-links"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2026-12-19",
+  "count": 4,
+  "at": "2026-12-19T19:58:49.692Z"
+ }
 }

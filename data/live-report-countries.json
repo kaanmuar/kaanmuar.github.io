@@ -269,6 +269,19 @@
    ],
    "at": "2026-11-09"
   },
+  "abstictecnologia.com": {
+   "country": "AR",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry AR",
+    "CUIT printed",
+    "Google Maps link in AR",
+    "address names AR"
+   ],
+   "at": "2026-12-19"
+  },
   "accounts.eservices.gov.ss": {
    "country": "SS",
    "scope": "country",
@@ -1854,6 +1867,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-10"
+  },
+  "auditsa-ni.com": {
+   "country": "NI",
+   "scope": "country",
+   "confidence": 0.9,
+   "by": "signals",
+   "evidence": [
+    "phone +50522249262",
+    "phone +50522249262 (legal/contact page)",
+    "address names NI (legal/contact page)",
+    "RDAP registrant in NI"
+   ],
+   "at": "2026-12-19"
   },
   "auradental.care": {
    "country": "SV",
@@ -4847,6 +4873,16 @@
    ],
    "at": "2026-11-13"
   },
+  "coralbythesea.com": {
+   "country": "PR",
+   "scope": "country",
+   "confidence": 0.85,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PR"
+   ],
+   "at": "2026-12-19"
+  },
   "coran-en-ligne.com": {
    "country": "FR",
    "scope": "country",
@@ -6330,6 +6366,32 @@
     "address names SV (legal/contact page)"
    ],
    "at": "2026-11-09"
+  },
+  "distribuidoraelgigante.com": {
+   "country": "NI",
+   "scope": "country",
+   "confidence": 0.9,
+   "by": "signals",
+   "evidence": [
+    "phone +505 77090986",
+    "address names NI",
+    "RDAP registrant in NI",
+    "written in es, spoken in NI"
+   ],
+   "at": "2026-12-19"
+  },
+  "distribuidoramayorga.com": {
+   "country": "NI",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry NI",
+    "schema.org addressCountry NI (legal/contact page)",
+    "phone +50522486683",
+    "phone +50522486683 (legal/contact page)"
+   ],
+   "at": "2026-12-19"
   },
   "distribuidoraspeed.com": {
    "country": "HN",
@@ -11207,6 +11269,19 @@
    ],
    "at": "2026-11-09"
   },
+  "ignicaragua.com": {
+   "country": "NI",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    "phone +505 8797 2634",
+    "address names NI",
+    "locale es-NI",
+    "written in es, spoken in NI"
+   ],
+   "at": "2026-12-19"
+  },
   "ihma.uz": {
    "country": "UZ",
    "scope": "country",
@@ -12957,6 +13032,19 @@
    ],
    "at": "2026-11-13"
   },
+  "legacylogisticsni.com": {
+   "country": "NI",
+   "scope": "country",
+   "confidence": 0.91,
+   "by": "signals",
+   "evidence": [
+    "phone +50583374539",
+    "phone +50583374539 (legal/contact page)",
+    "Google Maps link in NI (legal/contact page)",
+    "address names NI"
+   ],
+   "at": "2026-12-19"
+  },
   "lemuxa.com": {
    "country": "CV",
    "scope": "country",
@@ -13328,6 +13416,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-15"
+  },
+  "lolomorales.com": {
+   "country": "NI",
+   "scope": "country",
+   "confidence": 0.94,
+   "by": "signals",
+   "evidence": [
+    "phone +505 8956 5128",
+    "phone +505 8956 5128 (legal/contact page)",
+    "Google Maps link in NI",
+    "Google Maps link in NI (legal/contact page)"
+   ],
+   "at": "2026-12-19"
   },
   "londoncitydentists.com": {
    "country": "GB",
@@ -17830,6 +17931,19 @@
     "written in es, spoken in PA"
    ],
    "at": "2026-12-06"
+  },
+  "productosdiana.com": {
+   "country": "SV",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    "phone +503 2277 1233",
+    "phone +503 2277 1233 (legal/contact page)",
+    "RDAP registrant in SV",
+    "locale es-SV"
+   ],
+   "at": "2026-12-19"
   },
   "proelectrixgt.com": {
    "country": "GT",
@@ -22646,6 +22760,19 @@
    ],
    "at": "2026-11-13"
   },
+  "tradelogisticsni.com": {
+   "country": "NI",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry NI",
+    "phone +505 8272 4928",
+    "address names NI (legal/contact page)",
+    "locale es-NI"
+   ],
+   "at": "2026-12-19"
+  },
   "tradersunion.com": {
    "country": "",
    "scope": "worldwide",
@@ -23878,6 +24005,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-10"
+  },
+  "vipclinicspa.com": {
+   "country": "NI",
+   "scope": "country",
+   "confidence": 0.91,
+   "by": "signals",
+   "evidence": [
+    "phone +505 5768-4003 (legal/contact page)",
+    "Google Maps link in NI",
+    "Google Maps link in NI (legal/contact page)",
+    "address names NI"
+   ],
+   "at": "2026-12-19"
   },
   "vipgameshub.com": {
    "country": "CF",
