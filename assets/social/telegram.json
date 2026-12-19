@@ -2844,6 +2844,17 @@
     "checked": "2026-12-19T05:15:16.709Z"
    }
   ],
+  "auto-2026-12-18/01-u-publicisproduction-com": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "488",
+    "at": "2026-12-19T19:53:22.554Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/488",
+    "checked": "2026-12-19T19:53:25.478Z"
+   }
+  ],
   "auto-2026-12-18/03-u-firstfactory-com": [
    {
     "channel": "telegram",
