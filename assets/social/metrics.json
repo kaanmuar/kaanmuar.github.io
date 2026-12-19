@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-19T11:13:50.181Z",
+ "updatedAt": "2026-12-19T17:19:04.857Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -2578,6 +2578,11 @@
     "views": 1
    }
   },
+  "auto-2026-11-21/26-u-bci-cl": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-11-22/01-u-haj-gov-bh": {
    "telegram": {
     "views": 2
@@ -4327,6 +4332,11 @@
     "views": 1
    }
   },
+  "auto-2026-12-16/06-u-myarubaguide-com": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-16/07-u-mundocelldecolombia-com": {
    "telegram": {
     "views": 1
@@ -4347,9 +4357,25 @@
     "views": 1
    }
   },
+  "auto-2026-12-17/04-u-newyorkcityelectricianss-com": {
+   "telegram": {
+    "views": 1
+   },
+   "bluesky": {
+    "likes": 1
+   }
+  },
   "auto-2026-12-17/07-u-newyorker-com": {
    "telegram": {
     "views": 1
+   }
+  },
+  "auto-2026-12-18/03-u-firstfactory-com": {
+   "telegram": {
+    "views": 1
+   },
+   "bluesky": {
+    "likes": 1
    }
   },
   "battle-vs-2026-11/01-vs-seo-scorecard": {
@@ -6639,6 +6665,14 @@
   "runs-100/47-paho": {
    "telegram": {
     "views": 1
+   },
+   "bluesky": {
+    "likes": 1
+   }
+  },
+  "runs-100/49-mineducacion": {
+   "telegram": {
+    "views": 1
    }
   },
   "runs-2026-10/01-govuk": {
@@ -7539,17 +7573,17 @@
  },
  "pages": {
   "Facebook Page": {
-   "asked": 642,
-   "answered": 621,
-   "insights": 621,
-   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"Aq5ho13NS_YXlhK_67-242x\"}"
+   "asked": 647,
+   "answered": 626,
+   "insights": 626,
+   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"AUCGeKAdkJKegEXLbwwaP1I\"}"
   }
  },
  "channels": {
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2026-12-19T11:13:50.181Z",
+   "at": "2026-12-19T17:19:04.857Z",
    "history": [
     {
      "date": "2026-11-05",
