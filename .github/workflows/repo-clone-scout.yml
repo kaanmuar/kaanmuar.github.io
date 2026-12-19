@@ -43,7 +43,7 @@ jobs:
         run: bash scripts/scout-learn-push.sh repo-clones repo-clone-scout-data "Repo clones learn (#5090)"
       - name: Upload report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: repo-clone-scout-${{ github.run_id }}
           path: scripts/repo-clone-scout/reports/
