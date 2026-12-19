@@ -4309,6 +4309,56 @@ test('a redirect that sets a cookie and points at itself is read with that cooki
 	assert.equal(failures.causeOf(loop.message).id, 'redirect-loop');
 });
 
+test('a start page thirteen redirects away is read as Chrome reads it (#4578)', async (t) => {
+	// planupstudio.com answers 301 across thirteen unrelated hosts, then takviewer.com returns 200 HTML.
+	// The review stopped at 10 hops with "The page redirected too many times." Untagged Chrome finishes the chain.
+	const hops = [
+		['https://planupstudio.example/', 'https://hugoleguen.example/about'],
+		['https://hugoleguen.example/about', 'https://jhthenthamizhrealestate.example/'],
+		['https://jhthenthamizhrealestate.example/', 'https://marlonrondonmeza.example/'],
+		['https://marlonrondonmeza.example/', 'https://sanattagirisimcilik.example/'],
+		['https://sanattagirisimcilik.example/', 'https://msjewellersshop.example/'],
+		['https://msjewellersshop.example/', 'https://www.colegiosoberano.example/blog'],
+		['https://www.colegiosoberano.example/blog', 'https://www.angelbrokingmaheshwaran.example/'],
+		['https://www.angelbrokingmaheshwaran.example/', 'https://www.wrightsmillmasterplan.example/'],
+		['https://www.wrightsmillmasterplan.example/', 'https://brunosdelinj.example/'],
+		['https://brunosdelinj.example/', 'https://civichalllabs.example/mission/'],
+		['https://civichalllabs.example/mission/', 'https://www.mullallysclubhousecafe.example/about'],
+		['https://www.mullallysclubhousecafe.example/about', 'https://healthyactive.example/how-to-build-an-emergency-fund/'],
+		['https://healthyactive.example/how-to-build-an-emergency-fund/', 'https://takviewer.example/tag/pattaya-bars/'],
+	];
+	const routes = {
+		'https://takviewer.example/tag/pattaya-bars/': {
+			status: 200,
+			headers: { 'content-type': 'text/html' },
+			body: HTML,
+		},
+	};
+	hops.forEach(([from, to]) => {
+		routes[from] = { status: 301, headers: { location: to } };
+	});
+	for (let n = 0; n <= core.MAX_REDIRECTS + 1; n += 1) {
+		routes['https://chain.example/' + n] = n
+			? { status: 301, headers: { location: 'https://chain.example/' + (n - 1) } }
+			: { status: 200, headers: { 'content-type': 'text/html' }, body: HTML };
+	}
+	t.after(fakeNetwork(routes));
+	assert.equal(hops.length, 13);
+	assert.ok(core.MAX_REDIRECTS >= 13);
+	const read = await core.fetchPublic('https://planupstudio.example/');
+	assert.deepEqual(
+		[read.status, read.hops, read.url],
+		[200, 13, 'https://takviewer.example/tag/pattaya-bars/']
+	);
+	const probe = await core.probeRead('https://planupstudio.example/');
+	assert.deepEqual([probe.status, probe.hops.length, probe.html, probe.error], [200, 14, true, undefined]);
+	const error = await core.fetchPublic('https://chain.example/' + (core.MAX_REDIRECTS + 1)).then(
+		() => null,
+		(caught) => caught
+	);
+	assert.equal(error.message, 'The page redirected too many times.');
+});
+
 test('a start page whose host cuts Chrome off for the review tag is loaded again as plain Chrome; a slow one is not (#1180)', () => {
 	const { tagCut, tagRetry } = require('../../functions/url-review-browser');
 	const start = { url: 'https://hpe.com/', paths: [], html: true };
