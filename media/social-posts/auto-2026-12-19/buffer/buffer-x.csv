@@ -1,64 +1,22 @@
 Text,Image URL,Tags,Posting Time
-"palermopropiedades.com: 44. The gap: alt text.
+"lawnstarter.com: 56. The gap: measurement.
 
-Describe what each image shows in its alt attribute, and use alt="""" on…
+Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any…
 
-carlosandmunoz.com/qa-review?live=u-palermopropiedades-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-palermopropiedades-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-19/feed/01-u-palermopropiedades-com.jpg","","2026-12-20 08:35"
-"Scored 63 of 100. The gap: the page language.
+carlosandmunoz.com/qa-review?live=u-lawnstarter-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-lawnstarter-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-19/feed/01-u-lawnstarter-com.jpg","","2026-12-20 08:35"
+"lawnlove.com: 63. The gap: form labels.
 
-Set lang on the html element, so screen readers pronounce the page in…
+Give every input a visible label tied to it with for and id. Screen readers announce it, and the…
 
-carlosandmunoz.com/qa-review?live=u-palestineremembered-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-palestineremembered-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-19/feed/02-u-palestineremembered-com.jpg","","2026-12-21 13:25"
-"montessori.edu.co: 50. The gap: image formats.
+carlosandmunoz.com/qa-review?live=u-lawnlove-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-lawnlove-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-19/feed/02-u-lawnlove-com.jpg","","2026-12-21 13:25"
+"taskeasy.com: 44. The gap: alt text.
 
-Serve WebP or AVIF from the CDN or image service; it is about 30% smaller than…
+Describe what each image shows in its alt attribute, and use alt="""" on purely decorative ones.
 
-carlosandmunoz.com/qa-review?live=u-montessori-edu-co&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-montessori-edu-co","https://carlosandmunoz.com/media/social-posts/auto-2026-12-19/feed/03-u-montessori-edu-co.jpg","","2026-12-22 11:35"
-"movichhotels.com: 53. The gap: measurement.
-
-Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before…
-
-carlosandmunoz.com/qa-review?live=u-movichhotels-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-movichhotels-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-19/feed/04-u-movichhotels-com.jpg","","2026-12-23 09:50"
-"panaderiadonna.com: 56. The gap: noindex.
-
-Review every noindex on purpose, and remove it from pages you want found.
-
-carlosandmunoz.com/qa-review?live=u-panaderiadonna-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-panaderiadonna-com
-#SEO #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-19/feed/05-u-panaderiadonna-com.jpg","","2026-12-24 16:55"
-"panamasonrie.com: 85. The gap: consent.
+carlosandmunoz.com/qa-review?live=u-taskeasy-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-taskeasy-com
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-19/feed/03-u-taskeasy-com.jpg","","2026-12-22 11:35"
+"yourgreenpal.com: 50. The gap: consent.
 
 Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.
 
-carlosandmunoz.com/qa-review?live=u-panamasonrie-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-panamasonrie-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-19/feed/06-u-panamasonrie-com.jpg","","2026-12-25 16:05"
-"pandatur.md: 28. The gap: page titles.
-
-Give every page a unique title of about 60 characters: the page first, the site second.
-
-carlosandmunoz.com/qa-review?live=u-pandatur-md&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-pandatur-md
-#SEO #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-19/feed/07-u-pandatur-md.jpg","","2026-12-26 15:30"
-"papajohns.com.pe: 42. The gap: form labels.
-
-Give every input a visible label tied to it with for and id. Screen readers announce…
-
-carlosandmunoz.com/qa-review?live=u-papajohns-com-pe&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-papajohns-com-pe","https://carlosandmunoz.com/media/social-posts/auto-2026-12-19/feed/08-u-papajohns-com-pe.jpg","","2026-12-27 11:15"
-"papelaria.cl: 65. The gap: measurement.
-
-Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag…
-
-carlosandmunoz.com/qa-review?live=u-papelaria-cl&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-papelaria-cl","https://carlosandmunoz.com/media/social-posts/auto-2026-12-19/feed/09-u-papelaria-cl.jpg","","2026-12-28 14:10"
-"paperlords.org: 48. The gap: slipping Core Web Vitals.
-
-Watch the six-month Chrome UX Report trend, and check each release against the…
-
-carlosandmunoz.com/qa-review?live=u-paperlords-org&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-paperlords-org","https://carlosandmunoz.com/media/social-posts/auto-2026-12-19/feed/10-u-paperlords-org.jpg","","2026-12-29 14:25"
-"papionlady.com: 34. The gap: broken links.
-
-Check your own links after each release, and fix or redirect every one that answers 404.
-
-carlosandmunoz.com/qa-review?live=u-papionlady-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-papionlady-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-19/feed/11-u-papionlady-com.jpg","","2026-12-30 16:10"
-"papirus.md: 43. The gap: broken links.
-
-Check your own links after each release, and fix or redirect every one that answers 404.
-
-carlosandmunoz.com/qa-review?live=u-papirus-md&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-papirus-md
-#SEO #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-19/feed/12-u-papirus-md.jpg","","2026-12-31 13:00"
+carlosandmunoz.com/qa-review?live=u-yourgreenpal-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-yourgreenpal-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-19/feed/04-u-yourgreenpal-com.jpg","","2026-12-23 09:50"
