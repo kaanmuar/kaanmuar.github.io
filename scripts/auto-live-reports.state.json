@@ -974,9 +974,5 @@
   "an-consent",
   "a11y-labels"
  ],
- "socialPending": {
-  "batch": "auto-2026-12-19",
-  "count": 12,
-  "at": "2026-12-19T00:22:15.346Z"
- }
+ "socialPending": null
 }

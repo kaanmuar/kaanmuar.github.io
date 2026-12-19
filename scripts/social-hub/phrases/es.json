@@ -1131,6 +1131,10 @@
  "But no Strict-Transport-Security header is sent, so browsers never remember it.": "Pero no se envía la cabecera Strict-Transport-Security, así que los navegadores nunca lo recuerdan.",
  "But no X-Frame-Options or CSP frame-ancestors is sent, so any site can load these pages in a frame.": "Pero no se envía X-Frame-Options ni frame-ancestors en la CSP, así que cualquier sitio puede cargar estas páginas en un frame.",
  "But no X-Frame-Options or frame-ancestors is sent, so other sites can frame its pages.": "Pero no se envía X-Frame-Options ni frame-ancestors, así que otros sitios pueden enmarcar sus páginas.",
+ "But non-essential cookie boxes come pre-ticked.": {
+  "text": "Pero las cajas de galletas no esenciales vienen marcadas previamente.",
+  "machine": true
+ },
  "But none of the ⟦1⟧ pages analyzed carries JSON-LD saying who runs the site.": "Pero ninguna de las ⟦1⟧ páginas analizadas lleva JSON-LD que diga quién gestiona el sitio.",
  "But none of the ⟦1⟧ pages analyzed carries JSON-LD, so search and AI answers get no entity for the alliance.": "Pero ninguna de las ⟦1⟧ páginas analizadas lleva JSON-LD, así que el buscador y las respuestas de IA no reciben ninguna entidad para la alianza.",
  "But none of the ⟦1⟧ pages analyzed declares a canonical URL, so search engines guess which version to index.": "Pero ninguna de las ⟦1⟧ páginas analizadas declara una URL canonical, así que los buscadores adivinan qué versión indexar.",
@@ -2404,6 +2408,10 @@
   "text": "Mantenga todas las etiquetas hasta que se dé el consentimiento, o configure los valores predeterminados del Modo de consentimiento de Google v2 en denegado antes de que se cargue cualquier etiqueta...",
   "machine": true
  },
+ "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag…": {
+  "text": "Mantenga cada etiqueta hasta que se dé el consentimiento, o configure el modo de consentimiento de Google v2 como predeterminado en denegado antes de cualquier etiqueta...",
+  "machine": true
+ },
  "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any…": {
   "text": "Mantenga todas las etiquetas hasta que se dé el consentimiento o configure los valores predeterminados del Modo de consentimiento de Google v2 en denegado antes de cualquier...",
   "machine": true
@@ -2883,6 +2891,10 @@
  },
  "Learnings From A Decade Of Building Scalable Content Engines via ⟦1⟧, ⟦2⟧": {
   "text": "Aprendizajes de una década de creación de motores de contenido escalables a través de ⟦1⟧, ⟦2⟧",
+  "machine": true
+ },
+ "Leave every non-essential purpose box unticked until the visitor ticks it.": {
+  "text": "Deje sin marcar todas las casillas de propósitos no esenciales hasta que el visitante las marque.",
   "machine": true
  },
  "Lesson:": "Lección:",
@@ -3554,6 +3566,10 @@
  "Point every canonical at the final https URL, the same one you list in the sitemap.": "Apunta cada canonical a la URL https final, la misma que listas en el sitemap.",
  "Point the profile's website field at a live page of ⟦1⟧, or redirect the old address to one.": {
   "text": "Apunte el campo del sitio web del perfil a una página activa de ⟦1⟧ o redirija la dirección anterior a una.",
+  "machine": true
+ },
+ "Point the profile's website field at a live page of ⟦1⟧, or redirect…": {
+  "text": "Apunte el campo del sitio web del perfil a una página activa de ⟦1⟧, o redirija...",
   "machine": true
  },
  "Point the profile's website field at a live page of ⟦1⟧, or…": {
