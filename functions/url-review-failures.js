@@ -217,6 +217,12 @@ const FIXES = [
 		label:
 			"A host that opens TCP but sends no answer, and whose headless Chrome navigation times out too, is the site's own state",
 	},
+	{
+		cause: 'redirect-loop',
+		at: '2026-12-19T07:45:16Z',
+		ref: '#5396',
+		label: 'A start page up to twenty redirects away is read, as Chrome reads it',
+	},
 ];
 const fixKey = (fix) => fix.cause + ' ' + fix.ref;
 const runningFixes = () => FIXES.map(fixKey);
