@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <meta name="description" content="PulsoLoto — entretenimiento de lotería en Colombia. Solo mayores de 18. No es apuesta ni venta de chances."/>
+  <title>PulsoLoto — Pulso, hash y combinación (+18)</title>
+  <link rel="stylesheet" href="/css/app.css"/>
+  <style>
+    .landing{max-width:720px;padding:28px 20px 48px}
+    .hero{background:linear-gradient(160deg,var(--pl-color-forest) 0%,#074e50 55%,var(--pl-color-teal) 100%);color:#fff;border-radius:22px;padding:28px 22px;margin:1rem 0 1.25rem;box-shadow:0 12px 32px rgba(15,79,69,.22)}
+    .hero h1{color:#fff;font-size:2.35rem;margin:.25rem 0}
+    .hero .terra{color:#f5d5c8}
+    .hero-cta{margin-top:1.25rem}
+    .hero-cta .btn{display:inline-block;text-decoration:none;text-align:center}
+    .pill-row{display:flex;flex-wrap:wrap;gap:8px;margin:1rem 0}
+    .pill{background:rgba(255,255,255,.15);border-radius:999px;padding:.35rem .75rem;font-size:.78rem;font-weight:700}
+    .seo-grid{display:grid;gap:12px;margin-top:1.5rem}
+    @media(min-width:560px){.seo-grid{grid-template-columns:1fr 1fr}}
+  </style>
+</head>
+<body>
+  <main class="landing" id="marketing-landing">
+    <span class="wordmark"><span class="a">PULSO</span><span class="b">LOTO</span></span>
+    <div class="badge18" id="landing-badge-18"><b>+18</b> Solo entretenimiento</div>
+
+    <section class="hero" aria-labelledby="landing-title">
+      <p class="eyebrow" style="color:#f5d5c8">Colombia · ritual determinista</p>
+      <h1 id="landing-title">Tu <span class="terra">pulso</span> → hash → bolas</h1>
+      <p style="opacity:.92;max-width:34ch;line-height:1.45">Acompañamiento recreativo para explorar combinaciones de lotería con transparencia criptográfica. Información, no predicción.</p>
+      <div class="pill-row">
+        <span class="pill" id="landing-no-wager">No constituye apuesta</span>
+        <span class="pill">No vendemos chances</span>
+        <span class="pill">Sin ventaja estadística</span>
+      </div>
+      <div class="hero-cta">
+        <a class="btn primary full" href="/index.html" id="landing-cta-app">Abrir la app PulsoLoto</a>
+      </div>
+    </section>
+
+    <div class="seo-grid">
+      <article class="card">
+        <h2>Qué es</h2>
+        <p class="sub">PWA ligera con catálogo de sorteos colombianos, generador auditável y mis tickets locales.</p>
+      </article>
+      <article class="card">
+        <h2>Qué no es</h2>
+        <p class="sub">No somos operador de juegos ni entidad autorizada por Coljuegos. No hay cobro de apuestas ni pago de premios.</p>
+      </article>
+    </div>
+    <p class="disclaimer" style="margin-top:1.5rem">
+      <a href="/legal/juego-responsable.html">Juego responsable</a> ·
+      <a href="/legal/no-edge.html">Sin ventaja</a> ·
+      <a href="/legal/privacidad.html">Privacidad</a> ·
+      <a href="/legal/terminos.html">Términos</a>
+    </p>
+  </main>
+</body>
+</html>

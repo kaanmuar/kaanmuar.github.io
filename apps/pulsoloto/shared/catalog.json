@@ -1,0 +1,60 @@
+{
+	"version": 1,
+	"timezone": "America/Bogota",
+	"lotteries": [
+		{
+			"id": "baloto",
+			"name": "Baloto",
+			"shortName": "Baloto",
+			"type": "MATRIX_5_43_PLUS_1",
+			"mainCount": 5,
+			"mainMax": 43,
+			"bonusMax": 16,
+			"drawDays": ["wed", "sat"],
+			"drawTimeCOT": "21:00",
+			"cutoffMinutesBefore": 60,
+			"active": true
+		},
+		{
+			"id": "miloto",
+			"name": "MiLoto",
+			"shortName": "MiLoto",
+			"type": "MATRIX_5_43",
+			"mainCount": 5,
+			"mainMax": 43,
+			"bonusMax": null,
+			"drawDays": ["mon", "tue", "wed", "thu", "fri", "sat"],
+			"drawTimeCOT": "21:00",
+			"cutoffMinutesBefore": 60,
+			"active": true
+		},
+		{
+			"id": "revancha",
+			"name": "Revancha",
+			"shortName": "Revancha",
+			"type": "MATRIX_5_43",
+			"mainCount": 5,
+			"mainMax": 43,
+			"bonusMax": null,
+			"drawDays": ["wed", "sat"],
+			"drawTimeCOT": "21:15",
+			"cutoffMinutesBefore": 60,
+			"note": "Addon Baloto (placeholder rules)",
+			"active": true
+		},
+		{
+			"id": "colorloto",
+			"name": "ColorLoto",
+			"shortName": "ColorLoto",
+			"type": "COLORLOTO",
+			"mainCount": 6,
+			"mainMax": 39,
+			"bonusMax": null,
+			"drawDays": ["mon", "wed", "fri"],
+			"drawTimeCOT": "20:00",
+			"cutoffMinutesBefore": 45,
+			"note": "Estilo ColorLoto — reglas placeholder para demo",
+			"active": true
+		}
+	]
+}
