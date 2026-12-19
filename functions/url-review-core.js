@@ -334,7 +334,8 @@ const MAX_HEADER_BYTES = 65536;
 const HEADERS_TOO_LARGE =
 	"The site's response headers are past the " + MAX_HEADER_BYTES / 1024 + ' KB the plain request reads';
 // Chrome follows up to 20 redirects. Sign-in portals chain six (sharepoint.com → office.com → … → microsoft.com).
-const MAX_REDIRECTS = 10;
+// planupstudio.com (#4578) is 13 hops of 301s before a 200; a limit of 10 stopped a chain Chrome finishes.
+const MAX_REDIRECTS = 20;
 // A server that sends its certificate without the next issuer opens in browsers, which follow each AIA
 // address until a trusted root. Node does not. OpenSSL 3 reports that gap as "unable to verify the first
 // certificate", "unable to get local issuer certificate" or "unable to get issuer certificate".

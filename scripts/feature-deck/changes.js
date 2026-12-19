@@ -18,6 +18,16 @@
 // #4142 (in flight): lenient HTTP parser retry for bad CSP header line feeds — no visitor-facing deck line until live.
 const CHANGES = [
 	{
+		date: '2026-12-19',
+		items: [
+			{
+				face: 'browser',
+				t: 'Long redirect chains open like Chrome',
+				d: 'A start page that hops through as many as twenty redirects is read, the same limit Chrome uses. A chain that never lands still stops as too many redirects.',
+			},
+		],
+	},
+	{
 		date: '2026-12-14',
 		items: [
 			{
