@@ -1,0 +1,131 @@
+{
+  "ticket": 5294,
+  "person": {
+    "name": "Carlos A. Mu\u00f1oz",
+    "phone": "+57 320 919 1010",
+    "phoneTel": "+573209191010",
+    "linkedin": "https://www.linkedin.com/in/carlos-andres-m-2a60b8b/",
+    "linkedinLabel": "LinkedIn",
+    "location": "Medell\u00edn, Colombia",
+    "personalEmail": "kaanmuar@gmail.com",
+    "site": "https://carlosandmunoz.com/"
+  },
+  "assetBase": "https://cdn.jsdelivr.net/gh/kaanmuar/kaanmuar.github.io@924773e1b8fe460de1ad4d936d78b5de83060d42/assets/email-signatures",
+  "assetBaseProd": "https://carlosandmunoz.com/assets/email-signatures",
+  "brands": [
+    {
+      "id": "personal",
+      "name": "Carlos A. Mu\u00f1oz",
+      "tagline": "Software engineer \u00b7 Product builder",
+      "status": "ready",
+      "accent": "#0d6e76",
+      "ink": "#1a2430",
+      "muted": "#4a5560",
+      "logo": "personal-192.png",
+      "logoAlt": "CM",
+      "website": "https://carlosandmunoz.com/",
+      "websiteLabel": "carlosandmunoz.com",
+      "primaryEmail": "kaanmuar@gmail.com",
+      "sendAs": [
+        "kaanmuar@gmail.com"
+      ],
+      "title": "Founder",
+      "gmailSignatureName": "Personal"
+    },
+    {
+      "id": "url-review",
+      "name": "QA-lab URL Review",
+      "tagline": "Is your site safe? We check, fix from $69.",
+      "status": "ready",
+      "accent": "#0d6e76",
+      "ink": "#071116",
+      "muted": "#4a5560",
+      "logo": "url-review-192.png",
+      "logoAlt": "QA-lab URL Review",
+      "website": "https://qalabreview.com/",
+      "websiteLabel": "qalabreview.com",
+      "primaryEmail": "carlos@qalabreview.com",
+      "sendAs": [
+        "carlos@qalabreview.com",
+        "hello@qalabreview.com",
+        "qalaburlreview@carlosandmunoz.com",
+        "qaurlreview@carlosandmunoz.com"
+      ],
+      "title": "Founder",
+      "gmailSignatureName": "URL Review"
+    },
+    {
+      "id": "markeleo",
+      "name": "Markeleo",
+      "tagline": "Keep the keys. Run the market.",
+      "status": "ready",
+      "accent": "#3D7D7F",
+      "ink": "#1F262B",
+      "muted": "#5a646c",
+      "logo": "markeleo-192.png",
+      "logoAlt": "Markeleo",
+      "website": "https://markeleo.com/",
+      "websiteLabel": "markeleo.com",
+      "primaryEmail": "carlos@markeleo.com",
+      "sendAs": [
+        "carlos@markeleo.com",
+        "hello@markeleo.com",
+        "sales@markeleo.com"
+      ],
+      "title": "Founder \u00b7 Jarvis Marketing",
+      "gmailSignatureName": "Markeleo \u00b7 Jarvis Marketing",
+      "notes": "Jarvis Marketing commercial face (#5209). Alias spelling Merkeleo \u2192 Markeleo. Domain MX pending CF/GCP billing.",
+      "product": "Jarvis Marketing"
+    },
+    {
+      "id": "pitchmein",
+      "name": "PitchMeIn",
+      "tagline": "Interactive pitch pages \u2014 not another PDF dump.",
+      "status": "ready",
+      "accent": "#2a62d6",
+      "ink": "#0c2344",
+      "muted": "#4a5560",
+      "logo": "pitchmein-192.png",
+      "logoAlt": "PitchMeIn",
+      "website": "https://pitchmein.com/",
+      "websiteLabel": "pitchmein.com",
+      "primaryEmail": "carlos@pitchmein.com",
+      "sendAs": [
+        "carlos@pitchmein.com",
+        "hello@pitchmein.com",
+        "carlos@getpitchmein.com",
+        "hello@getpitchmein.com"
+      ],
+      "title": "Founder",
+      "gmailSignatureName": "PitchMeIn",
+      "notes": "Cold/warm outbound from get/try domains only \u2014 never cold from transactional pitchmein.com."
+    },
+    {
+      "id": "pulseloto",
+      "name": "PulsoLoto",
+      "tagline": "N\u00fameros con contexto, cero carreta.",
+      "status": "draft",
+      "accent": "#0F5C63",
+      "ink": "#1A2F32",
+      "muted": "#5C6B6E",
+      "logo": "pulseloto-192.png",
+      "logoAlt": "PulsoLoto",
+      "website": "https://pulsoloto.com/",
+      "websiteLabel": "pulsoloto.com",
+      "primaryEmail": "carlos@pulsoloto.com",
+      "sendAs": [
+        "carlos@pulsoloto.com",
+        "hello@pulsoloto.com"
+      ],
+      "title": "Founder",
+      "gmailSignatureName": "PulsoLoto",
+      "notes": "Product #5254 (Pulso Cifra / PulsoLoto). Tokens from designs/numeral. Domain/MX pending. Figma REFERENCE-LOCKED 189 screens."
+    }
+  ],
+  "aliases": {
+    "Merkeleo": "markeleo",
+    "Jarvis Marketing": "markeleo",
+    "PulseLoto": "pulseloto",
+    "Pulso Cifra": "pulseloto"
+  }
+}
