@@ -30,6 +30,9 @@
    they are, each run first deletes the es/pt posts the QA-lab Page still has scheduled (ledger: moved) and then
    schedules them on the other Page. A post queued or sent on either Page is not scheduled on the other.
 
+   A later render can replace a batch's captions (#5416). A Page post still queued for a slug that captions.json
+   no longer lists is deleted, and the ledger marks it failed, so the dropped review does not go out beside the new set.
+
    The Page token never expires, but changing the Facebook password or removing the "QA-lab Page Publisher"
    app (1097031042944706) revokes it. To renew it, generate a user token in Graph API Explorer on that app
    with pages_manage_posts, pages_read_engagement, pages_show_list (Reels), read_insights and
@@ -462,6 +465,57 @@ async function reslot({ face, page, profile }, live) {
 	return failed;
 }
 
+// Queued Page posts whose slug is no longer in that batch's captions.json (#5416).
+function staleQueued(book, batches, profile, captionsOf) {
+	const keep = new Set();
+	for (const batch of batches) {
+		const captions = captionsOf
+			? captionsOf(batch)
+			: (() => {
+					const file = path.join(ROOT, 'media/social-posts', batch, 'captions.json');
+					return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null;
+				})();
+		if (!captions) continue;
+		Object.keys(captions).forEach((slug) => keep.add(batch + '/' + slug));
+	}
+	const stale = [];
+	for (const name of Object.keys(book.posts || {})) {
+		const batch = name.split('/')[0];
+		if (!batches.includes(batch) || keep.has(name)) continue;
+		const entry = ledger.find(book, name, 'facebook', profile);
+		if (entry && entry.result === 'queued' && entry.id) stale.push({ name, entry });
+	}
+	return stale;
+}
+
+async function dropStale(p, batches, book, live) {
+	const stale = staleQueued(book, batches, p.profile);
+	let failed = 0;
+	for (const { name, entry } of stale) {
+		if (!live) {
+			console.log('would drop ' + name + ' ' + entry.id + ' (slug left the batch captions)');
+			continue;
+		}
+		try {
+			await graphDelete(entry.id);
+			ledger.record(book, name, {
+				channel: 'facebook',
+				profile: p.profile,
+				id: entry.id,
+				at: entry.at,
+				result: 'failed',
+				error: 'Dropped: this slug is no longer in the batch captions (#5416)',
+				checked: new Date().toISOString(),
+			});
+			console.log('dropped ' + name + ' ' + entry.id);
+		} catch (error) {
+			failed += 1;
+			console.log('could not drop ' + name + ' ' + entry.id + ' - ' + error.message.split('\n')[0]);
+		}
+	}
+	return failed;
+}
+
 // The default face's scheduled posts whose language another connected face now posts: deleted from this Page and
 // marked moved, so that face's run schedules them on its own Page.
 async function moveAway({ face, profile }, all, book, connected, live) {
@@ -570,7 +624,8 @@ async function queue(p, { batch, all, live, connected }) {
 		);
 		console.log('ledger: ' + counts.sent + ' sent, ' + counts.failed + ' failed, ' + counts.queued + ' still queued');
 	}
-	let failed = await moveAway(p, every, book, connected, live);
+	let failed = await dropStale(p, all ? allBatches() : [batch], book, live);
+	failed += await moveAway(p, every, book, connected, live);
 	const horizon = Date.now() + MAX_LEAD_MS;
 	const gate = createGate();
 	const record = (name, entry) =>
@@ -681,4 +736,4 @@ function usePageToken(token) {
 	TOKEN = token;
 }
 
-module.exports = { posts, compose, publish, lookup, isReel, fromReel, usePageToken };
+module.exports = { posts, compose, publish, lookup, isReel, fromReel, usePageToken, staleQueued };
