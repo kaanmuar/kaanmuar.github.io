@@ -834,6 +834,11 @@ async function social(ctx) {
 	const failed = Object.keys(results)
 		.filter((k) => /:failed$/.test(k))
 		.reduce((s, k) => s + results[k], 0);
+	const retry = (buffer && buffer.retry) || {};
+	const held = Object.keys(retry).sort().pop();
+	const heldErr = held ? String((retry[held] && retry[held].error) || '') : '';
+	if (held && /30d limit is spent|429/.test(heldErr))
+		needs.push('Buffer held ' + held + ': ' + heldErr.split('.')[0] + '. Post now after the limit frees.');
 	// Auto-live batches ship feed/story/clip plus a 4-slide carousel and LinkedIn document PDF (#3485 / #3488).
 	// captions.json records carousel/document/assetsMissing after tips-studio render.
 	let assets = { batch: '', missing: [], expected: ['feed', 'story', 'clip', 'carousel', 'document'] };
@@ -866,6 +871,26 @@ async function social(ctx) {
 						assets.missing.slice(0, 3).join(', ') +
 						(assets.missing.length > 3 ? '…' : '') +
 						'.'
+				);
+			// #5410: TikTok stopped distributing review posts that shared one title frame and one card look.
+			const frames = {};
+			let framed = 0;
+			Object.keys(caps || {}).forEach((slug) => {
+				const title = String((caps[slug] && caps[slug].title) || '');
+				const hit = /(The gap|First fix|What slipped|Start here|The miss):/.exec(title);
+				if (!hit || (caps[slug] && caps[slug].hold)) return;
+				framed += 1;
+				frames[hit[1]] = (frames[hit[1]] || 0) + 1;
+			});
+			assets.frames = Object.keys(frames).length;
+			assets.framed = framed;
+			if (framed >= 4 && Object.keys(frames).length < 2)
+				needs.push(
+					'Auto batch ' +
+						batch +
+						' still uses one title frame on ' +
+						framed +
+						' posts. Re-render it so the TikTok cover, clip, and carousel slides vary (#5410).'
 				);
 			break;
 		} catch (error) {

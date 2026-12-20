@@ -9,6 +9,7 @@ const path = require('path');
 const { SITE, GUIDE, xPost } = require('./tips');
 const { tagLine } = require('../social-tags');
 const lines = require('./caption-lines');
+const variants = require('./review-variants');
 
 const OWN = SITE + '/qa-review.html';
 // The call to action in the clip's language, worded as the Live Reports page's own link (js/qa-review-live.js).
@@ -84,8 +85,10 @@ const TIPS = RUNS.map((run) => {
 		text.replace(/\{(\w+)\}/g, (all, key) =>
 			key === 'overall' ? run.overall : run.areas[key] !== undefined ? run.areas[key] : all
 		);
+	const filled = run.title.map(fill);
+	const framed = /^\*(?:The gap|First fix|What slipped|Start here|The miss): (.+)\.\*$/.exec(filled[1] || '');
 	return Object.assign({}, run, {
-		title: run.title.map(fill),
+		title: framed ? [filled[0], variants.gapTitle(run, framed[1])] : filled,
 		body: fill(run.body),
 		action: fill(run.action),
 		cat: run.scope,
@@ -199,7 +202,7 @@ function captions(run) {
 			'',
 			tagLine(run, 'facebook'),
 		].join('\n'),
-		tiktok: head + ' ' + run.action + ' ' + own + ' ' + tagLine(run, 'tiktok'),
+		tiktok: variants.tiktokCaption(run, head, run.action, own, tagLine(run, 'tiktok')),
 		youtubeTitle: (head + ' #Shorts').slice(0, 100),
 		youtube: [
 			run.body,
