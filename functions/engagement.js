@@ -29,7 +29,7 @@ const REPLY_TTL = 6 * HOUR;
 const CHAIN_TTL = DAY;
 // Comments we can like: through the API, or the Mac's browser for X (#2424); YouTube has no comment likes. A like on
 // Telegram is a reaction from the bot (#2614); the Reddit app cannot vote.
-const CHAIN_LIKES = ['bluesky', 'mastodon', 'x', 'threads', 'instagram', 'tiktok', 'linkedin', 'facebook', 'telegram'];
+const CHAIN_LIKES = ['bluesky', 'mastodon', 'x', 'x_es', 'threads', 'instagram', 'tiktok', 'linkedin', 'facebook', 'telegram'];
 const LANGS = ['en', 'es', 'pt', 'de', 'fr', 'it'];
 const ACTIONS = ['like', 'repost', 'follow', 'reply'];
 // A join is planned per group, not per post (functions/engagement-joins.js), but has its daily cap with the rest.
@@ -62,6 +62,15 @@ const NETWORKS = {
 	},
 	x: {
 		name: 'X',
+		acts: true,
+		browser: true,
+		limit: 280,
+		scale: 40,
+		weight: 1,
+		caps: { like: 62, repost: 12, follow: 18, reply: 12 },
+	},
+	x_es: {
+		name: 'X ES',
 		acts: true,
 		browser: true,
 		limit: 280,

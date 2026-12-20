@@ -2737,7 +2737,33 @@ const telegram = {
 	},
 };
 
-const NETWORKS = { x, linkedin, facebook, instagram, threads, tiktok, telegram, reddit };
+// @qaurlreview on X (#5405): same browser acts as @qalaburlreview, its own Chrome profile, Spanish and Portuguese searches.
+const X_ES_QUERIES = [
+	'accesibilidad web',
+	'WCAG',
+	'SEO técnico',
+	'pruebas de software',
+	'rendimiento web',
+	'acessibilidade web',
+	'testes de software',
+	'desempenho web',
+	'Core Web Vitals',
+	'automatización de pruebas',
+];
+const tagNetwork = (network, posts) => (posts || []).map((post) => Object.assign({}, post, { network }));
+const xEs = Object.assign({}, x, {
+	name: 'X ES',
+	account: 'qaurlreview',
+	queries: X_ES_QUERIES,
+	async read(page, q) {
+		return tagNetwork('x_es', await x.read.call(this, page, q));
+	},
+	async inbox(page) {
+		return tagNetwork('x_es', await x.inbox.call(this, page));
+	},
+});
+
+const NETWORKS = { x, x_es: xEs, linkedin, facebook, instagram, threads, tiktok, telegram, reddit };
 // dm(page, task) on each network: a 2-day pass DM Carlos approved (#3137, dms.js).
 require('./dms').install(NETWORKS, { go, click, type, need, visible, has, pause, Refused, rdCall });
 // connect(page, task) on LinkedIn: the day's connection requests (#3576, linkedin-connect.js).

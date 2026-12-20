@@ -119,7 +119,7 @@ const NETWORKS = [
 	{
 		id: 'x',
 		name: 'X',
-		exists: { en: true, es: false },
+		exists: { en: true, es: true },
 		profile: (h) => 'https://x.com/' + h,
 		mention: (h) => '@' + h,
 		fields: [
@@ -141,7 +141,8 @@ const NETWORKS = [
 		steps: [
 			'Sign up at x.com/i/flow/signup with {email} and the handle {handle}; X asks for a phone number and a CAPTCHA.',
 		],
-		access: 'Connect the account in Buffer (#2310).',
+		access:
+			'@qalaburlreview stays in Buffer (#2310). @qaurlreview stays off Buffer: node scripts/engagement-browser/agent.js login x_es, then scripts/x-queue.js posts its es/pt slots (#5405).',
 	},
 	{
 		id: 'youtube',

@@ -224,7 +224,7 @@
 	}
 
 	// A post's entries in the Buffer, Facebook Page and Bluesky/Mastodon ledgers (assets/social/buffer.json,
-	// facebook.json and open-social.json, written by scripts/social-ledger.js).
+	// facebook.json, open-social.json and x.json, written by scripts/social-ledger.js).
 	function ledgerEntries(ledgers, id) {
 		return (ledgers || []).flatMap((ledger) =>
 			ledger && ledger.posts && Array.isArray(ledger.posts[id]) ? ledger.posts[id] : []

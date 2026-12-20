@@ -222,3 +222,26 @@ test("Buffer posts each face's caption, and --reroute rewrites a moved post into
 	assert.equal(bq.translated('runs-9/04-d', 'linkedin', 'en', 'linkedin', root), null);
 	assert.equal(bq.translated('runs-9/02-b', 'linkedin', 'es', 'linkedin', root), null);
 });
+
+test('X counts @qaurlreview as connected off Buffer, and --reroute takes its es/pt posts off the EN channel', () => {
+	const root = batchRoot();
+	const now = Date.parse('2026-11-02T12:00:00Z');
+	const en = { id: 'c-en', service: 'twitter', name: 'qalaburlreview', face: 'en' };
+	assert.deepEqual([...bq.facesOn([en], 'twitter')].sort(), ['en', 'es']);
+	const index = new Map([['text B en español', 'runs-9/02-b']]);
+	const items = [
+		{
+			node: { id: 'p2', status: 'scheduled', dueAt: '2026-11-10T14:00:00.000Z', text: 'B en español' },
+			slot: 'x',
+			service: 'twitter',
+			face: 'en',
+			profile: 'twitter (qalaburlreview)',
+		},
+	];
+	const book = ledger.read(path.join(root, 'none.json'));
+	const moves = bq.rerouteTargets(index, items, book, [en], now, root);
+	assert.equal(moves.length, 1);
+	assert.equal(moves[0].off, true);
+	assert.equal(moves[0].profile, 'x (qaurlreview)');
+	assert.equal(moves[0].to, null);
+});

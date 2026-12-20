@@ -1013,7 +1013,7 @@ async function run(deps) {
 		asset('social/feed.json'),
 		asset('live-reports/index.json'),
 		asset('social/captions.json').catch(() => ({})),
-		...['buffer.json', 'facebook.json', 'open-social.json'].map((f) =>
+		...['buffer.json', 'facebook.json', 'open-social.json', 'x.json'].map((f) =>
 			asset('social/' + f).catch((error) => {
 				out.errors.push(error.message);
 				return null;
