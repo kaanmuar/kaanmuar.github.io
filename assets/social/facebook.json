@@ -891,8 +891,9 @@
     "profile": "Facebook Page",
     "id": "1832833357980210",
     "at": "2026-12-20T05:37:22.107Z",
-    "result": "queued",
-    "checked": "2026-12-20T05:17:32.067Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1832833357980210",
+    "checked": "2026-12-20T06:18:01.483Z"
    }
   ],
   "auto-2026-11-07/01-u-servicesaustralia-gov-au": [
@@ -6591,90 +6592,90 @@
    {
     "channel": "facebook",
     "profile": "Facebook Page",
-    "id": "1384763784723160_122120907753532027",
+    "id": "3396427840747795",
     "at": "2026-12-21T23:05:00.000Z",
     "result": "queued",
-    "checked": "2026-12-20T05:17:44.958Z"
+    "checked": "2026-12-20T06:18:09.925Z"
    }
   ],
   "auto-2026-12-20/02-u-pertelodonto-com-br": [
    {
     "channel": "facebook",
     "profile": "Facebook Page",
-    "id": "1384763784723160_122120907825532027",
+    "id": "1185177414013705",
     "at": "2026-12-20T18:06:00.000Z",
     "result": "queued",
-    "checked": "2026-12-20T05:17:44.958Z"
+    "checked": "2026-12-20T06:18:18.243Z"
    }
   ],
   "auto-2026-12-20/03-u-peruviantravelservice-com": [
    {
     "channel": "facebook",
     "profile": "Facebook Page",
-    "id": "1384763784723160_122120907993532027",
+    "id": "1489840433280415",
     "at": "2026-12-20T18:06:00.000Z",
     "result": "queued",
-    "checked": "2026-12-20T05:17:44.958Z"
+    "checked": "2026-12-20T06:18:25.737Z"
    }
   ],
   "auto-2026-12-20/04-u-pesasima-com": [
    {
     "channel": "facebook",
     "profile": "Facebook Page",
-    "id": "1384763784723160_122120908089532027",
+    "id": "930177580121388",
     "at": "2026-12-20T19:31:00.000Z",
     "result": "queued",
-    "checked": "2026-12-20T05:17:44.958Z"
+    "checked": "2026-12-20T06:18:32.975Z"
    }
   ],
   "auto-2026-12-20/05-u-petbarn-com-au": [
    {
     "channel": "facebook",
     "profile": "Facebook Page",
-    "id": "1384763784723160_122120908197532027",
+    "id": "1480378173630704",
     "at": "2026-12-20T19:31:00.000Z",
     "result": "queued",
-    "checked": "2026-12-20T05:17:44.958Z"
+    "checked": "2026-12-20T06:18:40.719Z"
    }
   ],
   "auto-2026-12-20/06-u-peto-com-au": [
    {
     "channel": "facebook",
     "profile": "Facebook Page",
-    "id": "1384763784723160_122120908305532027",
+    "id": "1824559748774139",
     "at": "2026-12-21T18:53:00.000Z",
     "result": "queued",
-    "checked": "2026-12-20T05:17:44.958Z"
+    "checked": "2026-12-20T06:18:48.470Z"
    }
   ],
   "auto-2026-12-20/07-u-petshopdirect-com-au": [
    {
     "channel": "facebook",
     "profile": "Facebook Page",
-    "id": "1384763784723160_122120908389532027",
+    "id": "1608697337921619",
     "at": "2026-12-21T20:16:00.000Z",
     "result": "queued",
-    "checked": "2026-12-20T05:17:44.958Z"
+    "checked": "2026-12-20T06:18:55.425Z"
    }
   ],
   "auto-2026-12-20/08-u-pfcguam-com": [
    {
     "channel": "facebook",
     "profile": "Facebook Page",
-    "id": "1384763784723160_122120908473532027",
+    "id": "1796053308170196",
     "at": "2026-12-22T20:32:00.000Z",
     "result": "queued",
-    "checked": "2026-12-20T05:17:44.958Z"
+    "checked": "2026-12-20T06:19:03.376Z"
    }
   ],
   "auto-2026-12-20/09-u-pfu-gov-ua": [
    {
     "channel": "facebook",
     "profile": "Facebook Page",
-    "id": "1384763784723160_122120908581532027",
+    "id": "1117613871286535",
     "at": "2026-12-21T18:53:00.000Z",
     "result": "queued",
-    "checked": "2026-12-20T05:17:44.958Z"
+    "checked": "2026-12-20T06:19:10.985Z"
    }
   ],
   "auto-2026-12-20/10-u-ph-fo": [
@@ -6684,27 +6685,27 @@
     "id": "1384763784723160_122120908647532027",
     "at": "2026-12-21T20:16:00.000Z",
     "result": "queued",
-    "checked": "2026-12-20T05:17:44.958Z"
+    "checked": "2026-12-20T06:19:10.985Z"
    }
   ],
   "auto-2026-12-20/11-u-pisos-com": [
    {
     "channel": "facebook",
     "profile": "Facebook Page",
-    "id": "1384763784723160_122120908755532027",
+    "id": "2650062175496347",
     "at": "2026-12-22T21:54:00.000Z",
     "result": "queued",
-    "checked": "2026-12-20T05:17:44.958Z"
+    "checked": "2026-12-20T06:19:19.446Z"
    }
   ],
   "auto-2026-12-20/12-u-philenews-com": [
    {
     "channel": "facebook",
     "profile": "Facebook Page",
-    "id": "1384763784723160_122120908815532027",
+    "id": "29587836760835383",
     "at": "2026-12-23T22:02:00.000Z",
     "result": "queued",
-    "checked": "2026-12-20T05:17:44.958Z"
+    "checked": "2026-12-20T06:19:26.871Z"
    }
   ],
   "battle-vs-2026-11/01-vs-seo-scorecard": [
