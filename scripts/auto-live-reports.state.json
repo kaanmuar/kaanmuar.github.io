@@ -1,5 +1,5 @@
 {
- "since": "2026-12-19T19:50:35.671Z",
+ "since": "2026-12-20T00:21:02.699Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
@@ -979,14 +979,30 @@
   "lawnstarter.com": "2026-12-19",
   "lawnlove.com": "2026-12-19",
   "taskeasy.com": "2026-12-19",
-  "yourgreenpal.com": "2026-12-19"
+  "yourgreenpal.com": "2026-12-19",
+  "perlesandco.com": "2026-12-20",
+  "pertelodonto.com.br": "2026-12-20",
+  "peruviantravelservice.com": "2026-12-20",
+  "pesasima.com": "2026-12-20",
+  "petbarn.com.au": "2026-12-20",
+  "peto.com.au": "2026-12-20",
+  "petshopdirect.com.au": "2026-12-20",
+  "pfcguam.com": "2026-12-20",
+  "pfu.gov.ua": "2026-12-20",
+  "ph.fo": "2026-12-20",
+  "pisos.com": "2026-12-20",
+  "philenews.com": "2026-12-20"
  },
  "recent": [
-  "an-consent",
   "a11y-alt",
   "a11y-labels",
-  "an-firing",
-  "seo-broken-links"
+  "an-consent",
+  "seo-broken-links",
+  "an-firing"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2026-12-20",
+  "count": 12,
+  "at": "2026-12-20T00:22:19.037Z"
+ }
 }

@@ -5,9 +5,365 @@
     <link>https://carlosandmunoz.com/qa-review-social-pt.html</link>
     <description>Cada publicação do QA-lab URL Review: dicas, análises reais de sites e clipes curtos.</description>
     <language>pt</language>
-    <lastBuildDate>Sat, 19 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 12:00:00 GMT</lastBuildDate>
     <atom:link href="https://carlosandmunoz.com/assets/social/rss-pt.xml" rel="self" type="application/rss+xml"/>
     <image><url>https://carlosandmunoz.com/assets/qa-review-apple-touch-icon.png</url><title>QA-lab URL Review · Social</title><link>https://carlosandmunoz.com/qa-review-social-pt.html</link></image>
+    <item>
+      <title>airbnb.com.co: 63. A lacuna: foco oculto.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-18/32-u-airbnb-com-co-pt.html</link>
+      <guid isPermaLink="false">auto-2026-11-18/32-u-airbnb-com-co-pt</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Análise de site</category>
+      <category>Requested</category>
+      <description>Todo link interno aberto respondeu, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas o elemento oculto ARIA não deve ser focável ou conter elementos focáveis.
+
+Conclusão: Nunca deixe um elemento focável dentro de conteúdo oculto em ária.
+
+Uma análise automatizada de páginas públicas em 18 novembro 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Um retrato inicial, não um veredito.
+Abra o relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-airbnb-com-co
+
+Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #SoftwareTesting #QA #Keyboard #ARIA #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-18/feed/32-u-airbnb-com-co.jpg" length="237620" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-18/feed/32-u-airbnb-com-co.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>amentum.com: 82. A lacuna: nomes de links.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-19/31-u-amentum-com-pt.html</link>
+      <guid isPermaLink="false">auto-2026-11-19/31-u-amentum-com-pt</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Análise de site</category>
+      <category>Requested</category>
+      <description>Todo link interno aberto respondeu, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas os links precisam ter texto discernível.
+
+Lição: Dê a todo link um texto que diga para onde ele leva. Um ícone sozinho precisa de um aria-label.
+
+Uma análise automatizada de páginas públicas em 19 novembro 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Um ponto de partida, não um veredito.
+Relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-amentum-com
+
+Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #Programming #OpenSource #QA #A11y #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/31-u-amentum-com.jpg" length="235485" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/31-u-amentum-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>athensmagazine.gr: 74. A lacuna: rótulos de formulário.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-20/30-u-athensmagazine-gr-pt.html</link>
+      <guid isPermaLink="false">auto-2026-11-20/30-u-athensmagazine-gr-pt</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Análise de site</category>
+      <category>Requested</category>
+      <description>Todo link interno aberto respondeu, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas 20 controles de formulário não têm rótulo.
+
+Lição: Dê a cada campo um rótulo visível ligado a ele com for e id. Leitores de tela o anunciam, e a área de toque cresce.
+
+Uma análise automatizada de páginas públicas em 20 novembro 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Um retrato inicial, não um veredito.
+Consulte o relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-athensmagazine-gr
+
+Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #SoftwareTesting #QA #Forms #A11y #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/30-u-athensmagazine-gr.jpg" length="245200" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/30-u-athensmagazine-gr.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>10fastfingers.com: 68. A lacuna: tags duplicadas.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-21/29-u-10fastfingers-com-pt.html</link>
+      <guid isPermaLink="false">auto-2026-11-21/29-u-10fastfingers-com-pt</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Análise de site</category>
+      <category>Requested</category>
+      <description>Todo link interno aberto respondeu, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas a análise pode contar algumas visitas duas vezes.
+
+Lição: Carregue cada tag de medição uma vez, em um só lugar, para que cada visita conte uma vez.
+
+Uma análise automatizada de páginas públicas em 21 novembro 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Um primeiro olhar, não um julgamento.
+Relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-10fastfingers-com
+
+Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
+
+#Analytics #Automation #SRE #QA #GA4 #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/29-u-10fastfingers-com.jpg" length="243546" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/29-u-10fastfingers-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>bedrocklearning.org: 64. A lacuna: frames.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-21/33-u-bedrocklearning-org-pt.html</link>
+      <guid isPermaLink="false">auto-2026-11-21/33-u-bedrocklearning-org-pt</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Análise de site</category>
+      <category>Requested</category>
+      <description>Todo link interno aberto respondeu, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas outros sites podem colocar a página em frame.
+
+Leve isto adiante: Envie frame-ancestors 'self' no CSP, ou X-Frame-Options: SAMEORIGIN, para que outros sites não possam colocar suas páginas em frame.
+
+Uma análise automatizada de páginas públicas em 21 novembro 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Um ponto de partida, não um veredito.
+Abra o relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-bedrocklearning-org
+
+Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #Vulnerability #SoftwareTesting #QA #Clickjacking #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/33-u-bedrocklearning-org.jpg" length="241108" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/33-u-bedrocklearning-org.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>Marcou 52 de 100. A lacuna: HSTS.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-21/38-u-benattiodontologia-com-br-pt.html</link>
+      <guid isPermaLink="false">auto-2026-11-21/38-u-benattiodontologia-com-br-pt</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Análise de site</category>
+      <category>Requested</category>
+      <description>Todo link interno aberto respondeu, e os crawlers de treinamento de modelos estão bloqueados por escolha. Mas o HSTS não é enviado.
+
+Leve isto adiante: Envie Strict-Transport-Security com max-age de pelo menos um ano, para que os navegadores nunca mais tentem http simples.
+
+Uma análise automatizada de páginas públicas em 21 novembro 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Uma linha de base, não um parecer.
+Relatório: https://carlosandmunoz.com/qa-review.html?live=u-benattiodontologia-com-br
+
+Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #Vulnerability #SoftwareTesting #QA #HSTS #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/38-u-benattiodontologia-com-br.jpg" length="229222" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/38-u-benattiodontologia-com-br.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>bonairechamber.com: 63. A lacuna: rótulos de formulário.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-22/28-u-bonairechamber-com-pt.html</link>
+      <guid isPermaLink="false">auto-2026-11-22/28-u-bonairechamber-com-pt</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Análise de site</category>
+      <category>Requested</category>
+      <description>Todo link interno aberto respondeu, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas 30 controles de formulário não têm rótulo.
+
+Aplique isto: Dê a cada campo um rótulo visível ligado a ele com for e id. Leitores de tela o anunciam, e a área de toque cresce.
+
+Uma análise automatizada de páginas públicas em 22 novembro 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Um ponto de partida, não um veredito.
+Abra o relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-bonairechamber-com
+
+Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #DevOps #Automation #QA #Forms #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/28-u-bonairechamber-com.jpg" length="245243" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/28-u-bonairechamber-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>musicalvienna.at: 41. A lacuna: texto alt.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-16/09-u-musicalvienna-at-pt.html</link>
+      <guid isPermaLink="false">auto-2026-12-16/09-u-musicalvienna-at-pt</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Análise de site</category>
+      <category>Requested</category>
+      <description>Todo link interno aberto respondeu, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas 31 imagens não têm atributo alt.
+
+Lição: Descreva o que cada imagem mostra no atributo alt e use alt=&quot;&quot; nas puramente decorativas.
+
+Uma análise automatizada de páginas públicas em 16 dez 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Um ponto de partida, não um veredito.
+O relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-musicalvienna-at
+
+Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #SoftwareTesting #Programming #QA #A11y #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-16/feed/09-u-musicalvienna-at.jpg" length="230024" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-16/feed/09-u-musicalvienna-at.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>mvola.mg: 47. A lacuna: texto alt.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-16/10-u-mvola-mg-pt.html</link>
+      <guid isPermaLink="false">auto-2026-12-16/10-u-mvola-mg-pt</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Análise de site</category>
+      <category>Requested</category>
+      <description>Todo link interno aberto respondeu, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas 60 imagens não têm atributo alt.
+
+O que mudar: Descreva o que cada imagem mostra no atributo alt e use alt=&quot;&quot; nas puramente decorativas.
+
+Uma análise automatizada de páginas públicas em 16 dez 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Um retrato inicial, não um veredito.
+Relatório: https://carlosandmunoz.com/qa-review.html?live=u-mvola-mg
+
+Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #OpenSource #SoftwareTesting #QA #A11y #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-16/feed/10-u-mvola-mg.jpg" length="223860" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-16/feed/10-u-mvola-mg.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>nh-collection.com: 33. A lacuna: medição.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-17/05-u-nh-collection-com-pt.html</link>
+      <guid isPermaLink="false">auto-2026-12-17/05-u-nh-collection-com-pt</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Análise de site</category>
+      <category>Requested</category>
+      <description>Toda página tem título, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas o rastreamento começa antes da escolha do visitante.
+
+Conclusão: Mantenha todas as tags até o consentimento ou defina os padrões do Google Consent Mode v2 como negado antes de qualquer tag ser carregada. Bloqueie incorporações de terceiros até que o visitante concorde.
+
+Uma análise automatizada de páginas públicas em 17 dez 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Uma análise inicial, não uma decisão final.
+O relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-nh-collection-com
+
+Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
+
+#Analytics #OpenSource #DevOps #QA #WebDev #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-17/feed/05-u-nh-collection-com.jpg" length="242271" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-17/feed/05-u-nh-collection-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>nh-hotels.com: 31. A lacuna: rótulos de formulário.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-17/06-u-nh-hotels-com-pt.html</link>
+      <guid isPermaLink="false">auto-2026-12-17/06-u-nh-hotels-com-pt</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Análise de site</category>
+      <category>Requested</category>
+      <description>Toda página tem título, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas o controle do formulário 1 não tem rótulo.
+
+Aplique isto: Dê a cada campo um rótulo visível ligado a ele com for e id. Leitores de tela o anunciam, e a área de toque cresce.
+
+Uma análise automatizada de páginas públicas em 17 dez 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Uma linha de base, não um parecer.
+Relatório: https://carlosandmunoz.com/qa-review.html?live=u-nh-hotels-com
+
+Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #SoftwareTesting #QA #Forms #A11y #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-17/feed/06-u-nh-hotels-com.jpg" length="224082" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-17/feed/06-u-nh-hotels-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>raihanaconsulting.com: 60. A lacuna: noindex.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-18/04-u-raihanaconsulting-com-pt.html</link>
+      <guid isPermaLink="false">auto-2026-12-18/04-u-raihanaconsulting-com-pt</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Análise de site</category>
+      <category>Requested</category>
+      <description>Cada link externo verificado foi respondido e os rastreadores de resposta e pesquisa da IA ​​​​podem ler a página inicial. Mas a página inicial diz aos motores de busca para não indexá-la.
+
+A lição para toda equipe: Revise cada noindex propositalmente e remova-o das páginas que deseja encontrar.
+
+Uma análise automatizada de páginas públicas em 18 dez 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Um retrato inicial, não um veredito.
+Abra o relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-raihanaconsulting-com
+
+Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
+
+#SEO #WebDev #SoftwareTesting #QA #SERP #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-18/feed/04-u-raihanaconsulting-com.jpg" length="243219" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-18/feed/04-u-raihanaconsulting-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>litethinking.com: 45. A lacuna: rótulos de formulário.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-18/05-u-litethinking-com-pt.html</link>
+      <guid isPermaLink="false">auto-2026-12-18/05-u-litethinking-com-pt</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Análise de site</category>
+      <category>Requested</category>
+      <description>Todo link interno aberto respondeu, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas 22 controles de formulário não têm rótulo.
+
+O que mudar: Dê a cada campo um rótulo visível ligado a ele com for e id. Leitores de tela o anunciam, e a área de toque cresce.
+
+Uma análise automatizada de páginas públicas em 18 dez 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Um primeiro olhar, não um julgamento.
+Relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-litethinking-com
+
+Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #Automation #QA #Forms #A11y #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-18/feed/05-u-litethinking-com.jpg" length="236967" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-18/feed/05-u-litethinking-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>lawnstarter.com: 56. A lacuna: medição.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-19/01-u-lawnstarter-com-pt.html</link>
+      <guid isPermaLink="false">auto-2026-12-19/01-u-lawnstarter-com-pt</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Análise de site</category>
+      <category>Requested</category>
+      <description>Todo link interno aberto respondeu, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas o rastreamento começa no carregamento e nenhum banner pergunta primeiro.
+
+Conclusão: Mantenha todas as tags até o consentimento ou defina os padrões do Google Consent Mode v2 como negado antes de qualquer tag ser carregada. Bloqueie incorporações de terceiros até que o visitante concorde.
+
+Uma análise automatizada de páginas públicas em 19 dez 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Um retrato inicial, não um veredito.
+Relatório: https://carlosandmunoz.com/qa-review.html?live=u-lawnstarter-com
+
+Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
+
+#Analytics #Programming #OpenSource #QA #WebDev #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-19/feed/01-u-lawnstarter-com.jpg" length="251575" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-19/feed/01-u-lawnstarter-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>lawnlove.com: 63. A lacuna: rótulos de formulário.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-19/02-u-lawnlove-com-pt.html</link>
+      <guid isPermaLink="false">auto-2026-12-19/02-u-lawnlove-com-pt</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Análise de site</category>
+      <category>Requested</category>
+      <description>Todo link interno aberto respondeu, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas 3 controles de formulário não têm rótulo.
+
+A lição para toda equipe: Dê a cada campo um rótulo visível ligado a ele com for e id. Leitores de tela o anunciam, e a área de toque cresce.
+
+Uma análise automatizada de páginas públicas em 19 dez 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Um ponto de partida, não um veredito.
+Relatório: https://carlosandmunoz.com/qa-review.html?live=u-lawnlove-com
+
+Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #DevOps #SoftwareTesting #QA #Forms #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-19/feed/02-u-lawnlove-com.jpg" length="237556" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-19/feed/02-u-lawnlove-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>taskeasy.com: 44. A lacuna: texto alt.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-19/03-u-taskeasy-com-pt.html</link>
+      <guid isPermaLink="false">auto-2026-12-19/03-u-taskeasy-com-pt</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Análise de site</category>
+      <category>Requested</category>
+      <description>Todo link interno aberto respondeu, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas 101 imagens não têm atributo alt.
+
+Lição: Descreva o que cada imagem mostra no atributo alt e use alt=&quot;&quot; nas puramente decorativas.
+
+Uma análise automatizada de páginas públicas em 19 dez 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Uma linha de base, não um parecer.
+Relatório: https://carlosandmunoz.com/qa-review.html?live=u-taskeasy-com
+
+Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #Programming #OpenSource #QA #A11y #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-19/feed/03-u-taskeasy-com.jpg" length="227988" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-19/feed/03-u-taskeasy-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>As páginas da SATENA não têm canonical.</title>
+      <link>https://carlosandmunoz.com/social/runs-100/59-satena-pt.html</link>
+      <guid isPermaLink="false">runs-100/59-satena-pt</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Análise de site</category>
+      <category>National</category>
+      <description>HSTS marcado para preload, nosniff, framing limitado à própria origem e uma Referrer-Policy rígida. Mas nenhuma das 20 páginas analisadas declara uma URL canonical, então os buscadores adivinham qual versão indexar.
+
+A lição para toda equipe: Adicione um canonical autorreferente a toda página, além de links hreflang entre as versões de idioma.
+
+Uma análise automatizada de páginas públicas em 19 out. 2026. Um ponto de partida, não um veredito.
+Como a revisão funciona, passo a passo: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=satena
+
+#SEO #Canonical #Travel #QA #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/59-satena.jpg" length="246995" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/59-satena.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>O robots.txt do Davivienda é um modelo. O LCP não.</title>
+      <link>https://carlosandmunoz.com/social/runs-100/60-davivienda-pt.html</link>
+      <guid isPermaLink="false">runs-100/60-davivienda-pt</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Análise de site</category>
+      <category>National</category>
+      <description>robots.txt deixa entrar bots de resposta de IA como OAI-SearchBot e PerplexityBot e bloqueia os bots de treinamento GPTBot, CCBot e Google-Extended. Mas visitantes reais do Chrome esperam 4.6 s pelo maior conteúdo.
+
+A lição para toda equipe: Encontre o elemento de Largest Contentful Paint da sua página inicial e sirva-o primeiro: preload, tamanho, compressão.
+
+Uma análise automatizada de páginas públicas em 19 out. 2026. Um ponto de partida, não um veredito.
+Como a revisão funciona, passo a passo: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=davivienda
+
+#WebPerformance #CoreWebVitals #Banking #QA #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/60-davivienda.jpg" length="253002" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/60-davivienda.jpg" medium="image" type="image/jpeg"/>
+    </item>
     <item>
       <title>airarabia.com: 32. A lacuna: noindex.</title>
       <link>https://carlosandmunoz.com/social/auto-2026-11-18/31-u-airarabia-com-pt.html</link>
@@ -638,361 +994,6 @@ Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
 #Accessibility #DevOps #WebAssembly #QA #A11y #QAlab</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/26-u-bci-cl.jpg" length="223805" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/26-u-bci-cl.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>bogotaplomero.com: 76. A lacuna: contraste de texto.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-22/25-u-bogotaplomero-com-pt.html</link>
-      <guid isPermaLink="false">auto-2026-11-22/25-u-bogotaplomero-com-pt</guid>
-      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Análise de site</category>
-      <category>Requested</category>
-      <description>Todo link interno aberto respondeu, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas os elementos precisam atingir os limites mínimos de razão de contraste de cor.
-
-A lição para toda equipe: Mantenha o texto do corpo com contraste de 4.5:1 ou mais contra o fundo.
-
-Uma análise automatizada de páginas públicas em 22 novembro 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Uma linha de base, não um parecer.
-Relatório: https://carlosandmunoz.com/qa-review.html?live=u-bogotaplomero-com
-
-Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #SoftwareTesting #Outage #QA #Contrast #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/25-u-bogotaplomero-com.jpg" length="242544" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/25-u-bogotaplomero-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>kiwi.no: 58. A lacuna: frames.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-11/11-u-kiwi-no-pt.html</link>
-      <guid isPermaLink="false">auto-2026-12-11/11-u-kiwi-no-pt</guid>
-      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Análise de site</category>
-      <category>Requested</category>
-      <description>Todo link interno aberto respondeu, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas outros sites podem colocar a página em frame.
-
-A lição para toda equipe: Envie frame-ancestors 'self' no CSP, ou X-Frame-Options: SAMEORIGIN, para que outros sites não possam colocar suas páginas em frame.
-
-Uma análise automatizada de páginas públicas em 11 dez 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Um ponto de partida, não um veredito.
-Abra o relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-kiwi-no
-
-Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #SoftwareTesting #SRE #QA #Clickjacking #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/11-u-kiwi-no.jpg" length="227211" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-11/feed/11-u-kiwi-no.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>lapsi.al: 32. A lacuna: Acesso de crawlers de IA.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-12/09-u-lapsi-al-pt.html</link>
-      <guid isPermaLink="false">auto-2026-12-12/09-u-lapsi-al-pt</guid>
-      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Análise de site</category>
-      <category>Requested</category>
-      <description>Todo link interno aberto respondeu, e os crawlers de treinamento de modelos estão bloqueados por escolha. Mas 1 A resposta da IA ​​ou o rastreador de pesquisa estão bloqueados.
-
-Lição: Decida bot a bot no robots.txt: libere os motores de resposta pelos quais você quer ser citado e bloqueie só os crawlers de treinamento.
-
-Uma análise automatizada de páginas públicas em 12 dez 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Uma linha de base, não um parecer.
-Abra o relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-lapsi-al
-
-Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
-
-#GEO #SEO #SoftwareTesting #QA #AISearch #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-12/feed/09-u-lapsi-al.jpg" length="231738" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-12/feed/09-u-lapsi-al.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>lovechuka.com: 42. A lacuna: texto alt.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-13/09-u-lovechuka-com-pt.html</link>
-      <guid isPermaLink="false">auto-2026-12-13/09-u-lovechuka-com-pt</guid>
-      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Análise de site</category>
-      <category>Requested</category>
-      <description>Todo link interno aberto respondeu, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas 100 imagens não têm atributo alt.
-
-A lição para toda equipe: Descreva o que cada imagem mostra no atributo alt e use alt=&quot;&quot; nas puramente decorativas.
-
-Uma análise automatizada de páginas públicas em 13 dez 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Uma linha de base, não um parecer.
-Relatório: https://carlosandmunoz.com/qa-review.html?live=u-lovechuka-com
-
-Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #WebDev #DevOps #QA #A11y #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/09-u-lovechuka-com.jpg" length="228193" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-13/feed/09-u-lovechuka-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>nerdweb.com.br: 46. A lacuna: texto alt.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-15/04-u-nerdweb-com-br-pt.html</link>
-      <guid isPermaLink="false">auto-2026-12-15/04-u-nerdweb-com-br-pt</guid>
-      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Análise de site</category>
-      <category>Requested</category>
-      <description>Todo link interno aberto respondeu, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas 70 imagens não têm atributo alt.
-
-O que mudar: Descreva o que cada imagem mostra no atributo alt e use alt=&quot;&quot; nas puramente decorativas.
-
-Uma análise automatizada de páginas públicas em 15 dez 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Uma análise inicial, não uma decisão final.
-Relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-nerdweb-com-br
-
-Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #DevOps #WebDev #QA #A11y #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/04-u-nerdweb-com-br.jpg" length="229245" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-15/feed/04-u-nerdweb-com-br.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>multirental.cl: 39. A lacuna: pitada de zoom.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-16/01-u-multirental-cl-pt.html</link>
-      <guid isPermaLink="false">auto-2026-12-16/01-u-multirental-cl-pt</guid>
-      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Análise de site</category>
-      <category>Requested</category>
-      <description>Todo link interno aberto respondeu, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas a janela de visualização impede que as pessoas apliquem zoom.
-
-Lição: Remova a escala máxima e o usuário escalável=no da tag da janela de visualização. As pessoas precisam aumentar o zoom.
-
-Uma análise automatizada de páginas públicas em 16 dez 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Um retrato inicial, não um veredito.
-Abra o relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-multirental-cl
-
-Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #SoftwareTesting #Programming #QA #Zoom #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-16/feed/01-u-multirental-cl.jpg" length="234107" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-16/feed/01-u-multirental-cl.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Marcou 58 de 100. A lacuna: texto alt.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-16/02-u-multiservicios-de-pl-com-pt.html</link>
-      <guid isPermaLink="false">auto-2026-12-16/02-u-multiservicios-de-pl-com-pt</guid>
-      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Análise de site</category>
-      <category>Requested</category>
-      <description>Todo link interno aberto respondeu, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas as imagens devem ter texto alternativo.
-
-Leve isto adiante: Descreva o que cada imagem mostra no atributo alt e use alt=&quot;&quot; nas puramente decorativas.
-
-Uma análise automatizada de páginas públicas em 16 dez 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Uma análise inicial, não uma decisão final.
-Relatório: https://carlosandmunoz.com/qa-review.html?live=u-multiservicios-de-pl-com
-
-Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #SoftwareTesting #Programming #QA #A11y #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-16/feed/02-u-multiservicios-de-pl-com.jpg" length="233779" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-16/feed/02-u-multiservicios-de-pl-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>multitravel.com.ar: 49. A lacuna: pitada de zoom.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-16/03-u-multitravel-com-ar-pt.html</link>
-      <guid isPermaLink="false">auto-2026-12-16/03-u-multitravel-com-ar-pt</guid>
-      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Análise de site</category>
-      <category>Requested</category>
-      <description>Todo link interno aberto respondeu, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas a janela de visualização impede que as pessoas apliquem zoom.
-
-Conclusão: Remova a escala máxima e o usuário escalável=no da tag da janela de visualização. As pessoas precisam aumentar o zoom.
-
-Uma análise automatizada de páginas públicas em 16 dez 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Um ponto de partida, não um veredito.
-Relatório: https://carlosandmunoz.com/qa-review.html?live=u-multitravel-com-ar
-
-Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #WebDev #OpenSource #QA #Zoom #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-16/feed/03-u-multitravel-com-ar.jpg" length="240459" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-16/feed/03-u-multitravel-com-ar.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Marcou 60 de 100. A lacuna: rótulos de formulário.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-16/07-u-mundocelldecolombia-com-pt.html</link>
-      <guid isPermaLink="false">auto-2026-12-16/07-u-mundocelldecolombia-com-pt</guid>
-      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Análise de site</category>
-      <category>Requested</category>
-      <description>Todo link interno aberto respondeu, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas 2 controles de formulário não têm rótulo.
-
-A lição para toda equipe: Dê a cada campo um rótulo visível ligado a ele com for e id. Leitores de tela o anunciam, e a área de toque cresce.
-
-Uma análise automatizada de páginas públicas em 16 dez 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Um primeiro olhar, não um julgamento.
-Consulte o relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-mundocelldecolombia-com
-
-Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #Automation #Cypress #QA #Forms #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-16/feed/07-u-mundocelldecolombia-com.jpg" length="239783" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-16/feed/07-u-mundocelldecolombia-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>O bate-papo e as análises consumiram a pontuação da página.</title>
-      <link>https://carlosandmunoz.com/social/problem-seeds-2026-12b/07-seed-19-third-party-pt.html</link>
-      <guid isPermaLink="false">problem-seeds-2026-12b/07-seed-19-third-party-pt</guid>
-      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Problema do site</category>
-      <category>Perf</category>
-      <description>Tags de terceiros geralmente são executadas antes do herói pintar. Widgets de bate-papo, pixels e gerenciadores de tags se acumulam no celular até que o LCP e o INP caiam – então a rejeição é atribuída ao “tráfego ruim”.
-
-Leve isto adiante: Seu site parece bem para você — a URL pública costuma dizer outra coisa. Cole uma URL para uma prévia suave — sem conta.
-
-Visualização suave: https://carlosandmunoz.com/qa-review.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=problem-seeds-2026-12b&amp;utm_content=seed-19-third-party&amp;utm_term=perf
-
-Um primeiro olhar, não um julgamento.
-
-#WebPerformance #SoftwareTesting #QA #ThirdParty #CoreWebVitals #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12b/feed/07-seed-19-third-party.jpg" length="235365" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12b/feed/07-seed-19-third-party.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>O viewport do DANE limita o zoom a 1x.</title>
-      <link>https://carlosandmunoz.com/social/runs-100/53-dane-pt.html</link>
-      <guid isPermaLink="false">runs-100/53-dane-pt</guid>
-      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Análise de site</category>
-      <category>National</category>
-      <description>nosniff, no-referrer, framing limitado à própria origem e uma content security policy. Mas o viewport define maximum-scale=1, o que pode impedir o zoom com pinça em alguns navegadores, mesmo junto de user-scalable=yes.
-
-A lição para toda equipe: Tire maximum-scale do viewport. width=device-width, initial-scale=1 é tudo de que a maioria dos sites precisa.
-
-Uma análise automatizada de páginas públicas em 19 out. 2026. Um ponto de partida, não um veredito.
-Como a revisão funciona, passo a passo: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=dane
-
-#Accessibility #Zoom #OpenData #QA #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/53-dane.jpg" length="235098" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/53-dane.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>O host canonical da Procuraduría não resolve.</title>
-      <link>https://carlosandmunoz.com/social/runs-100/54-procuraduria-pt.html</link>
-      <guid isPermaLink="false">runs-100/54-procuraduria-pt</guid>
-      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Análise de site</category>
-      <category>National</category>
-      <description>nosniff, framing limitado à própria origem e um 301 de http para https. Mas a home indica https://externo.procuraduria.gov.co como canonical, e esse host não resolve no DNS.
-
-A lição para toda equipe: Canonicals devem usar seu host público. Confira-os após migrações, quando hostnames internos vazam.
-
-Uma análise automatizada de páginas públicas em 19 out. 2026. Um ponto de partida, não um veredito.
-Como a revisão funciona, passo a passo: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=procuraduria
-
-#SEO #Canonical #GovTech #QA #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/54-procuraduria.jpg" length="248791" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/54-procuraduria.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>aic.ac.nz: 57. A lacuna: links quebrados.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-18/28-u-aic-ac-nz-pt.html</link>
-      <guid isPermaLink="false">auto-2026-11-18/28-u-aic-ac-nz-pt</guid>
-      <pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Análise de site</category>
-      <category>Requested</category>
-      <description>Toda página tem título, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas 8 links internos levam a um erro.
-
-Lição: Verifique seus links após cada release e corrija ou redirecione todo aquele que responder 404.
-
-Uma análise automatizada de páginas públicas em 18 novembro 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Uma análise inicial, não uma decisão final.
-Relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-aic-ac-nz
-
-Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
-
-#SEO #DevOps #Automation #QA #BrokenLinks #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-18/feed/28-u-aic-ac-nz.jpg" length="223951" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-18/feed/28-u-aic-ac-nz.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>altec-elektro.ch: 54. A lacuna: o redirecionamento para https.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-19/27-u-altec-elektro-ch-pt.html</link>
-      <guid isPermaLink="false">auto-2026-11-19/27-u-altec-elektro-ch-pt</guid>
-      <pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Análise de site</category>
-      <category>Requested</category>
-      <description>Todo link interno aberto respondeu, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas o http simples serve o site sem redirecionar.
-
-Aplique isto: Redirecione toda requisição http para https com um único 301 permanente e depois adicione HSTS.
-
-Uma análise automatizada de páginas públicas em 19 novembro 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Uma linha de base, não um parecer.
-Relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-altec-elektro-ch
-
-Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #Vulnerability #CyberSecurity #QA #HTTPS #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/27-u-altec-elektro-ch.jpg" length="241511" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/27-u-altec-elektro-ch.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>asoto.digital: 78. A lacuna: contraste de texto.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-20/26-u-asoto-digital-pt.html</link>
-      <guid isPermaLink="false">auto-2026-11-20/26-u-asoto-digital-pt</guid>
-      <pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Análise de site</category>
-      <category>Requested</category>
-      <description>Todo link interno aberto respondeu, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas os elementos precisam atingir os limites mínimos de razão de contraste de cor.
-
-Lição: Mantenha o texto do corpo com contraste de 4.5:1 ou mais contra o fundo.
-
-Uma análise automatizada de páginas públicas em 20 novembro 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Um ponto de partida, não um veredito.
-Abra o relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-asoto-digital
-
-Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #Automation #DevOps #QA #Contrast #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/26-u-asoto-digital.jpg" length="236116" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/26-u-asoto-digital.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>bbvaseguros.com.ar: 52. A lacuna: links quebrados.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-21/25-u-bbvaseguros-com-ar-pt.html</link>
-      <guid isPermaLink="false">auto-2026-11-21/25-u-bbvaseguros-com-ar-pt</guid>
-      <pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Análise de site</category>
-      <category>Requested</category>
-      <description>Toda página tem título, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas 10 links internos levam a um erro.
-
-Conclusão: Verifique seus links após cada release e corrija ou redirecione todo aquele que responder 404.
-
-Uma análise automatizada de páginas públicas em 21 novembro 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Um retrato inicial, não um veredito.
-Abra o relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-bbvaseguros-com-ar
-
-Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
-
-#SEO #Automation #SRE #QA #BrokenLinks #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/25-u-bbvaseguros-com-ar.jpg" length="235815" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/25-u-bbvaseguros-com-ar.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Marcou 69 de 100. A lacuna: frames.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-22/24-u-bogota-japaneseheadspa-com-pt.html</link>
-      <guid isPermaLink="false">auto-2026-11-22/24-u-bogota-japaneseheadspa-com-pt</guid>
-      <pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Análise de site</category>
-      <category>Requested</category>
-      <description>Todo link interno aberto respondeu, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas outros sites podem colocar a página em frame.
-
-O que mudar: Envie frame-ancestors 'self' no CSP, ou X-Frame-Options: SAMEORIGIN, para que outros sites não possam colocar suas páginas em frame.
-
-Uma análise automatizada de páginas públicas em 22 novembro 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Um ponto de partida, não um veredito.
-Relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-bogota-japaneseheadspa-com
-
-Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #Outage #SupplyChainSecurity #QA #Clickjacking #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/24-u-bogota-japaneseheadspa-com.jpg" length="237626" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/24-u-bogota-japaneseheadspa-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>jrautomotores.com.ar: 46. A lacuna: HSTS.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-10/12-u-jrautomotores-com-ar-pt.html</link>
-      <guid isPermaLink="false">auto-2026-12-10/12-u-jrautomotores-com-ar-pt</guid>
-      <pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Análise de site</category>
-      <category>Requested</category>
-      <description>Todo link interno aberto respondeu, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas o HSTS não é enviado.
-
-O que mudar: Envie Strict-Transport-Security com max-age de pelo menos um ano, para que os navegadores nunca mais tentem http simples.
-
-Uma análise automatizada de páginas públicas em 10 dez 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Uma linha de base, não um parecer.
-Consulte o relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-jrautomotores-com-ar
-
-Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #SoftwareTesting #SRE #QA #HSTS #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/12-u-jrautomotores-com-ar.jpg" length="234893" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-10/feed/12-u-jrautomotores-com-ar.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

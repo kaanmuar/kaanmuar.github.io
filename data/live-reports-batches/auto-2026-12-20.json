@@ -1,0 +1,409 @@
+{
+ "batch": "auto-2026-12-20",
+ "at": "2026-12-20T00:22:18.955Z",
+ "posts": [
+  {
+   "id": "u-perlesandco-com",
+   "host": "perlesandco.com",
+   "title": [
+    "perlesandco.com: {overall}.",
+    "*The gap: pinch-zoom.*"
+   ],
+   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But the viewport stops people from zooming.",
+   "action": "Remove maximum-scale and user-scalable=no from the viewport tag. People need to zoom.",
+   "tags": [
+    "Accessibility",
+    "Zoom",
+    "MobileUX"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-20T00:01:59.313Z",
+   "pages": 20,
+   "overall": 53,
+   "areas": {
+    "SEO": 78,
+    "GEO": 80,
+    "Analytics": 54,
+    "Security": 47,
+    "Accessibility": 9,
+    "Performance": 54
+   },
+   "fixLines": [
+    "Remove user-scalable=no and maximum-scale from the viewport tag."
+   ],
+   "caseId": "",
+   "status": "pending"
+  },
+  {
+   "id": "u-pertelodonto-com-br",
+   "host": "pertelodonto.com.br",
+   "title": [
+    "pertelodonto.com.br: {overall}.",
+    "*The gap: consent.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking tags load with no consent tool in the page.",
+   "action": "Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.",
+   "tags": [
+    "Analytics",
+    "Privacy",
+    "GA4"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-20T00:02:36.652Z",
+   "pages": 13,
+   "overall": 54,
+   "areas": {
+    "SEO": 100,
+    "GEO": 77,
+    "Analytics": 62,
+    "Security": 0,
+    "Accessibility": 20,
+    "Performance": 76
+   },
+   "fixLines": [
+    "// PR-03: A consent notice on…",
+    "await page.goto(BASE + \"/\");",
+    "expect(await page.evaluate((wait) => new Promise((resolve) => setTimeout(resolve, wait))"
+   ],
+   "caseId": "PR-03",
+   "status": "pending"
+  },
+  {
+   "id": "u-peruviantravelservice-com",
+   "host": "peruviantravelservice.com",
+   "title": [
+    "Scored {overall} of 100.",
+    "*The gap: form labels.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 34 form controls have no label.",
+   "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
+   "tags": [
+    "Accessibility",
+    "Forms",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-20T00:04:18.417Z",
+   "pages": 20,
+   "overall": 37,
+   "areas": {
+    "SEO": 45,
+    "GEO": 85,
+    "Analytics": 37,
+    "Security": 0,
+    "Accessibility": 0,
+    "Performance": 62
+   },
+   "fixLines": [
+    "// FM-01: Fields on…",
+    "await page.goto(BASE + \"/viajes-ultimo-minuto.htm\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "FM-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-pesasima-com",
+   "host": "pesasima.com",
+   "title": [
+    "pesasima.com: {overall}.",
+    "*The gap: alt text.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 652 images have no alt attribute.",
+   "action": "Describe what each image shows in its alt attribute, and use alt=\"\" on purely decorative ones.",
+   "tags": [
+    "Accessibility",
+    "A11y",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-20T00:05:01.843Z",
+   "pages": 20,
+   "overall": 56,
+   "areas": {
+    "SEO": 45,
+    "GEO": 77,
+    "Analytics": 85,
+    "Security": 22,
+    "Accessibility": 65,
+    "Performance": 57
+   },
+   "fixLines": [
+    "// A11Y-01: Images on pesasima.com expose a text…",
+    "await page.goto(BASE + \"/core/do/all/sa\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "A11Y-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-petbarn-com-au",
+   "host": "petbarn.com.au",
+   "title": [
+    "petbarn.com.au: {overall}.",
+    "*The gap: AI crawler access.*"
+   ],
+   "body": "Every internal link that was opened answered, and the start page reads well without JavaScript. But 1 AI answer or search crawler is blocked.",
+   "action": "Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training crawlers.",
+   "tags": [
+    "GEO",
+    "AISearch",
+    "RobotsTxt"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-20T00:06:02.627Z",
+   "pages": 20,
+   "overall": 39,
+   "areas": {
+    "SEO": 65,
+    "GEO": 55,
+    "Analytics": 51,
+    "Security": 0,
+    "Accessibility": 56,
+    "Performance": 17
+   },
+   "fixLines": [
+    "// GEO-01: AI answer and search crawlers may read…",
+    "expect(await res.text()).not.toMatch(new RegExp(\"^user-agent:\\\\s*(?:OAI-SearchBot|ChatGP"
+   ],
+   "caseId": "GEO-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-peto-com-au",
+   "host": "peto.com.au",
+   "title": [
+    "peto.com.au: {overall}.",
+    "*The gap: alt text.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 265 images have no alt attribute.",
+   "action": "Describe what each image shows in its alt attribute, and use alt=\"\" on purely decorative ones.",
+   "tags": [
+    "Accessibility",
+    "A11y",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-20T00:06:45.853Z",
+   "pages": 20,
+   "overall": 43,
+   "areas": {
+    "SEO": 70,
+    "GEO": 77,
+    "Analytics": 28,
+    "Security": 8,
+    "Accessibility": 0,
+    "Performance": 77
+   },
+   "fixLines": [
+    "// A11Y-01: Images on peto.com.au expose a text…",
+    "await page.goto(BASE + \"/\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "A11Y-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-petshopdirect-com-au",
+   "host": "petshopdirect.com.au",
+   "title": [
+    "petshopdirect.com.au: {overall}.",
+    "*The gap: page titles.*"
+   ],
+   "body": "Content gap matrix: no merge, redirect or rewrite actions among indexable crawl pages, and AI answer and search crawlers may read the start page. But 1 page has no title.",
+   "action": "Give every page a unique title of about 60 characters: the page first, the site second.",
+   "tags": [
+    "SEO",
+    "Titles",
+    "SERP"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-20T00:07:33.002Z",
+   "pages": 20,
+   "overall": 44,
+   "areas": {
+    "SEO": 0,
+    "GEO": 77,
+    "Analytics": 70,
+    "Security": 7,
+    "Accessibility": 40,
+    "Performance": 85
+   },
+   "fixLines": [
+    "// FN-02: www.petshopdirect.com.au has a title",
+    "await page.goto(BASE + \"/app/user/register\");",
+    "await expect(page).toHaveTitle(/\\S/);"
+   ],
+   "caseId": "FN-02",
+   "status": "pending"
+  },
+  {
+   "id": "u-pfcguam-com",
+   "host": "pfcguam.com",
+   "title": [
+    "pfcguam.com: {overall}.",
+    "*The gap: measurement.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking starts on load and no banner asks first.",
+   "action": "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads. Block third-party embeds until the visitor agrees.",
+   "tags": [
+    "Analytics",
+    "QA",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-20T00:08:55.932Z",
+   "pages": 20,
+   "overall": 63,
+   "areas": {
+    "SEO": 53,
+    "GEO": 77,
+    "Analytics": 59,
+    "Security": 69,
+    "Accessibility": 76,
+    "Performance": 39
+   },
+   "fixLines": [
+    "// AN-01: Analytics tags on www.pfcguam.com wait…",
+    "// expect(…) — open the report for the full Playwright sample"
+   ],
+   "caseId": "AN-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-pfu-gov-ua",
+   "host": "pfu.gov.ua",
+   "title": [
+    "pfu.gov.ua: {overall}.",
+    "*The gap: broken links.*"
+   ],
+   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But 1 internal link leads to an error.",
+   "action": "Check your own links after each release, and fix or redirect every one that answers 404.",
+   "tags": [
+    "SEO",
+    "BrokenLinks",
+    "QA"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-20T00:09:32.907Z",
+   "pages": 20,
+   "overall": 46,
+   "areas": {
+    "SEO": 15,
+    "GEO": 85,
+    "Analytics": 59,
+    "Security": 38,
+    "Accessibility": 4,
+    "Performance": 77
+   },
+   "fixLines": [
+    "// FN-06: Every page analyzed on www.pfu.gov.ua…",
+    "// expect(…) — open the report for the full Playwright sample"
+   ],
+   "caseId": "FN-06",
+   "status": "pending"
+  },
+  {
+   "id": "u-ph-fo",
+   "host": "ph.fo",
+   "title": [
+    "ph.fo: {overall}.",
+    "*The gap: consent.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking tags load with no consent tool in the page.",
+   "action": "Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.",
+   "tags": [
+    "Analytics",
+    "Privacy",
+    "GA4"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-20T00:10:06.259Z",
+   "pages": 20,
+   "overall": 52,
+   "areas": {
+    "SEO": 37,
+    "GEO": 77,
+    "Analytics": 77,
+    "Security": 0,
+    "Accessibility": 65,
+    "Performance": 69
+   },
+   "fixLines": [
+    "// PR-03: A consent notice on www.ph.fo appears…",
+    "await page.goto(BASE + \"/\");",
+    "expect(await page.evaluate((wait) => new Promise((resolve) => setTimeout(resolve, wait))"
+   ],
+   "caseId": "PR-03",
+   "status": "pending"
+  },
+  {
+   "id": "u-pisos-com",
+   "host": "pisos.com",
+   "title": [
+    "pisos.com: {overall}.",
+    "*The gap: form labels.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 93 form controls have no label.",
+   "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
+   "tags": [
+    "Accessibility",
+    "Forms",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-20T00:15:42.289Z",
+   "pages": 20,
+   "overall": 49,
+   "areas": {
+    "SEO": 40,
+    "GEO": 80,
+    "Analytics": 32,
+    "Security": 0,
+    "Accessibility": 65,
+    "Performance": 85
+   },
+   "fixLines": [
+    "// FM-01: Fields on www.pisos.com/aldia/ have…",
+    "await page.goto(BASE + \"/aldia/\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "FM-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-philenews-com",
+   "host": "philenews.com",
+   "title": [
+    "philenews.com: {overall}.",
+    "*The gap: alt text.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 131 images have no alt attribute.",
+   "action": "Describe what each image shows in its alt attribute, and use alt=\"\" on purely decorative ones.",
+   "tags": [
+    "Accessibility",
+    "A11y",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-20T00:16:16.628Z",
+   "pages": 2,
+   "overall": 52,
+   "areas": {
+    "SEO": 91,
+    "GEO": 77,
+    "Analytics": 13,
+    "Security": 8,
+    "Accessibility": 70,
+    "Performance": 54
+   },
+   "fixLines": [
+    "// A11Y-01: Images on www.philenews.com expose a…",
+    "await page.goto(BASE + \"/\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "A11Y-01",
+   "status": "pending"
+  }
+ ]
+}

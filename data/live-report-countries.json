@@ -206,6 +206,19 @@
    ],
    "at": "2026-11-09"
   },
+  "aatours.com": {
+   "country": "PR",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PR",
+    "schema.org addressCountry PR (legal/contact page)",
+    "phone +1-787-792-1010",
+    "phone +1-787-792-1010 (legal/contact page)"
+   ],
+   "at": "2026-12-20"
+  },
   "abbahoteles.com": {
    "country": "ES",
    "scope": "country",
@@ -796,6 +809,17 @@
     "phone +51997917798 (legal/contact page)"
    ],
    "at": "2026-11-17"
+  },
+  "alexandraamador.com": {
+   "country": "PR",
+   "scope": "country",
+   "confidence": 0.85,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PR",
+    "schema.org addressCountry PR (legal/contact page)"
+   ],
+   "at": "2026-12-20"
   },
   "alexshop.me": {
    "country": "ME",
@@ -11969,6 +11993,19 @@
    ],
    "at": "2026-11-28"
   },
+  "jaureguitosistemas.com": {
+   "country": "AR",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry AR",
+    "phone +54 9 264 458-3811",
+    "phone +54 9 264 458-3811 (legal/contact page)",
+    "address names AR"
+   ],
+   "at": "2026-12-20"
+  },
   "javday.app": {
    "country": "CN",
    "scope": "country",
@@ -14321,6 +14358,19 @@
     "address names PA"
    ],
    "at": "2026-12-06"
+  },
+  "micorredor.com": {
+   "country": "PR",
+   "scope": "country",
+   "confidence": 0.92,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PR",
+    "schema.org addressCountry PR (legal/contact page)",
+    "address names PR",
+    "address names PR (legal/contact page)"
+   ],
+   "at": "2026-12-20"
   },
   "midirectorionica.net": {
    "country": "NI",
@@ -19385,6 +19435,19 @@
    ],
    "at": "2026-11-09"
   },
+  "sammaweb.com": {
+   "country": "AR",
+   "scope": "country",
+   "confidence": 0.87,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry AR",
+    "schema.org addressCountry AR (legal/contact page)",
+    "phone +54 9 264 464-0085",
+    "phone +54 9 264 464-0085 (legal/contact page)"
+   ],
+   "at": "2026-12-20"
+  },
   "samsung.com": {
    "country": "",
    "scope": "worldwide",
@@ -20711,6 +20774,19 @@
     "phone +573209358747 (legal/contact page)"
    ],
    "at": "2026-11-10"
+  },
+  "solucionesinfinito.com": {
+   "country": "AR",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry AR",
+    "schema.org addressCountry AR (legal/contact page)",
+    "phone +5492644178297",
+    "phone +5492644178297 (legal/contact page)"
+   ],
+   "at": "2026-12-20"
   },
   "solufime.com": {
    "country": "DO",
