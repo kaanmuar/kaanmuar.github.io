@@ -1,8 +1,8 @@
 {
  "version": 1,
  "ticket": 5184,
- "day": "2026-12-19",
- "generatedAt": "2026-12-19T18:25:40.792Z",
+ "day": "2026-12-20",
+ "generatedAt": "2026-12-20T18:22:37.692Z",
  "agents": [
   "scout",
   "composer",
@@ -11,7 +11,7 @@
  ],
  "scout": {
   "agent": "scout",
-  "at": "2026-12-19T18:25:40.792Z",
+  "at": "2026-12-20T18:22:37.692Z",
   "faces": {
    "en": "qalaburlreview",
    "es": "qaurlreview"
@@ -23,13 +23,13 @@
    "QIITA_TOKEN_ES": true,
    "GEMINI_API_KEY": true
   },
-  "eligibleInWindow": 124,
+  "eligibleInWindow": 130,
   "sampleKeys": [
-   "auto-2026-11-18/31-u-airarabia-com",
-   "auto-2026-11-19/30-u-ambienta-com-co",
-   "auto-2026-11-20/29-u-atelierduplombier-com",
-   "auto-2026-11-21/28-u-bdebooks-com",
-   "auto-2026-11-21/32-u-bebakids-me"
+   "auto-2026-11-18/32-u-airbnb-com-co",
+   "auto-2026-11-19/31-u-amentum-com",
+   "auto-2026-11-20/30-u-athensmagazine-gr",
+   "auto-2026-11-21/29-u-10fastfingers-com",
+   "auto-2026-11-21/33-u-bedrocklearning-org"
   ],
   "pendingHuman": 9,
   "pendingByNetwork": {
@@ -110,7 +110,7 @@
  },
  "composer": {
   "agent": "composer",
-  "at": "2026-12-19T18:25:40.792Z",
+  "at": "2026-12-20T18:22:37.692Z",
   "ai": false,
   "count": 5,
   "packs": [
@@ -458,7 +458,7 @@
  },
  "studio": {
   "agent": "studio",
-  "at": "2026-12-19T18:25:40.792Z",
+  "at": "2026-12-20T18:22:37.692Z",
   "root": "media/community-networks",
   "inventory": {
    "en": {
@@ -554,11 +554,11 @@
  },
  "publisher": {
   "agent": "publisher",
-  "at": "2026-12-19T18:25:40.792Z",
+  "at": "2026-12-20T18:22:37.692Z",
   "ledgers": {
    "qiita": {
     "file": "assets/social/qiita.json",
-    "sent": 12,
+    "sent": 14,
     "failed": 0,
     "missing": false
    },
@@ -597,5 +597,5 @@
    "auto-submit-hn"
   ]
  },
- "digest": "Community daily (2026-12-19) — 4 agents\nScout: 124 eligible, 9 human pending; secrets qiita_es=true devto=true\nComposer: 5 packs\nStudio: 5/5 cards ok; 0 empty media slots\nPublisher: 3/3 workflows ready"
+ "digest": "Community daily (2026-12-20) — 4 agents\nScout: 130 eligible, 9 human pending; secrets qiita_es=true devto=true\nComposer: 5 packs\nStudio: 5/5 cards ok; 0 empty media slots\nPublisher: 3/3 workflows ready"
 }
