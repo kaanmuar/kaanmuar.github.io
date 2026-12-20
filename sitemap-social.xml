@@ -1135,6 +1135,26 @@
     <image:image><image:loc>https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/seo-pulse-two-core-updates-1600x840-1.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-110737-vaadin-flow-push-endpoint-permits-cross-orig.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-120350-vaadin-rich-text-editor-video-embeds-enable-.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-136173-cross-site-scripting-in-vaadin-icon-via-an-s.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-143945-node-js-v8-s-json-parser-has-a-use-after-fre.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://carlosandmunoz.com/social/pick/cve-2026-146857-micollab-mitel-micollab-sql-injection-vulner.html</loc>
     <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/assets/share/qa-review-social.jpg</image:loc></image:image>
@@ -1183,6 +1203,41 @@
     <loc>https://carlosandmunoz.com/social/pick/cve-2026-155117-micollab-mitel-micollab-untrusted-search-pat.html</loc>
     <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/assets/share/qa-review-social.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-34583-terriajs-server-allows-server-side-request-fo.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-61657-zserio-runtime-denial-of-service-via-unchecke.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-91860-prototype-pollution-in-vaadin-charts-and-comp.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-93547-vaadin-spreadsheet-allows-unauthorized-cell-c.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/google-s-december-2026-core-update-is-complete-but-holiday-t.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto/https%3A%2F%2Fblog.geosearchleads.com%2Fcontent%2Fimages%2F2026%2F12%2Fgoogle-december-2026-core-update-complete.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/how-i-took-a-live-next-js-stock-market-app-from-79-to-93-mob.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F1qd55t4r1swwrc2shoz5.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/seo.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://res.cloudinary.com/zenn/image/upload/s--3RRo3-jq--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:%25E5%2580%258B%25E4%25BA%25BA%25E3%2582%25B5%25E3%2582%25A4%25E3%2583%2588%25E3%2581%25AESEO%25E5%259F%25BA%25E7%259B%25A4%25E6%2595%25B4%25E5%2582%2599%25EF%25BC%259A%25E9%2587%258D%25E8%25A4%2587%25E3%2582%25BF%25E3%2582%25A4%25E3%2583%2588%25E3%2583%25AB%25E5%25AF%25BE%25E7%25AD%2596%25E3%2581%25A8%25E9%2581%258B%25E7%2594%25A8%25E3%2583%25BB%25E6%25A4%259C%25E8%25A8%25BC%25E3%2582%25B5%25E3%2582%25A4%25E3%2582%25AF%25E3%2583%25AB%25E3%2581%25AE%25E8%25A8%25AD%25E8%25A8%2588%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:%25E3%2582%25B7%25E3%2582%25B9%25E3%2582%25BF%25E3%2583%25BC%2520%25E2%2580%25A0%2520%25E3%2582%25A2%25E3%2583%25B3%25E3%2583%258D%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jSkppUzRqbkhXQ1VtSmdJNFhRWkc2d3dYVk1nalBONU1JX0VCT2ZnVm5RTEdkcTZIQkE9czI1MC1j%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE</image:loc></image:image>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/pick/why-isn-t-web-performance-as-successful-as-seo-and-what-can-.html</loc>

@@ -1393,6 +1393,10 @@
  "Find your lowest area score and fix that first.": "Trova il tuo punteggio più basso per area e correggi quello per primo.",
  "Fire it on success, not on click.": "Attivalo al successo, non al clic.",
  "First Draft Notes:": "Note sulla prima bozza:",
+ "First fix: alt text.": {
+  "text": "Prima correzione: testo alternativo.",
+  "machine": true
+ },
  "First Public Working Draft:": "Prima bozza di lavoro pubblica:",
  "Fiscalía's pages share one title.": "Le pagine della Fiscalía condividono un solo titolo.",
  "Five checks anyone can run with no special tools.": "Cinque controlli che chiunque può fare senza strumenti speciali.",
@@ -2716,6 +2720,18 @@
  "Stanford's canonical leads to a ⟦1⟧.": "Il canonical di Stanford porta a un ⟦1⟧.",
  "Start at p=none with reports, then tighten.": "Parti da p=none con i report, poi stringi.",
  "Start here:": "Inizia qui:",
+ "Start here: alt text.": {
+  "text": "Inizia qui: testo alternativo.",
+  "machine": true
+ },
+ "Start here: broken links.": {
+  "text": "Inizia da qui: collegamenti interrotti.",
+  "machine": true
+ },
+ "Start here: measurement.": {
+  "text": "Inizia da qui: misurazione.",
+  "machine": true
+ },
  "Start in report-only mode, read the reports, then enforce it.": "Parti in modalità report-only, leggi i report, poi applica la policy.",
  "Start in report-only mode, read the reports, then…": "Parti in modalità report-only, leggi i report, poi…",
  "Start with a report-only CSP, read the reports for a few weeks, then enforce it.": "Parti da una CSP in report-only, leggi i report per qualche settimana, poi applicala.",
@@ -2939,6 +2955,22 @@
  "The lesson for every team:": "La lezione per ogni team:",
  "The lesson for every team: hreflang alternates must point to the same page in each language, including the page itself.": "La lezione per ogni team: gli alternate hreflang devono puntare alla stessa pagina in ogni lingua, inclusa la pagina stessa.",
  "The Linux Foundation never states a language.": "La Linux Foundation non dichiara mai una lingua.",
+ "The miss:": {
+  "text": "La signorina:",
+  "machine": true
+ },
+ "The miss: consent.": {
+  "text": "La signorina: consenso.",
+  "machine": true
+ },
+ "The miss: form labels.": {
+  "text": "La mancanza: etichette dei moduli.",
+  "machine": true
+ },
+ "The miss: pinch-zoom.": {
+  "text": "La mancanza: pinch-zoom.",
+  "machine": true
+ },
  "The missing CSP: anything can crawl in.": "La CSP mancante: qualsiasi cosa può strisciare dentro.",
  "The most common analytics finding is a tag that fires before the visitor chooses.": "Il problema di analytics più comune è un tag che si attiva prima che il visitatore scelga.",
  "The Notifications tab is open.": "La tab Notifiche è aperta.",
@@ -3198,6 +3230,10 @@
  "What it lacks is a content security policy: none of the pages analyzed sends one.": "Quello che manca è una content security policy: nessuna delle pagine analizzate ne invia una.",
  "What people see there is your real first impression.": "Quello che le persone vedono lì è la tua vera prima impressione.",
  "What Search Console Can Still Tell You When Indexing Data Lags via ⟦1⟧, ⟦2⟧": "Cosa può ancora dirti Search Console quando i dati di indicizzazione sono in ritardo via ⟦1⟧, ⟦2⟧",
+ "What slipped: form labels.": {
+  "text": "Cosa è sfuggito: le etichette dei moduli.",
+  "machine": true
+ },
  "What to change:": "Cosa cambiare:",
  "What Ziff Davis’ Jonathan Berthold Tests First": "Cosa testa per primo Jonathan Berthold di Ziff Davis",
  "What Ziff Davis’ Jonathan Berthold Tests First appeared first on Search Engine Journal .": "Cosa testa per primo Jonathan Berthold di Ziff Davis è apparso per la prima volta su Search Engine Journal .",

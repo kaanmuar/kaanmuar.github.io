@@ -1964,6 +1964,10 @@
  },
  "Fire it on success, not on click.": "Dispáralo al completarse, no al hacer clic.",
  "First Draft Notes:": "Notas del primer borrador:",
+ "First fix: alt text.": {
+  "text": "Primera solución: texto alternativo.",
+  "machine": true
+ },
  "First full report free on this push — downloadable proof for your README, not a screenshot of PageSpeed.": {
   "text": "Primer informe completo gratuito sobre este impulso: prueba descargable para su archivo README, no una captura de pantalla de PageSpeed.",
   "machine": true
@@ -4334,6 +4338,18 @@
  "Stanford's canonical leads to a ⟦1⟧.": "El canonical de Stanford lleva a un ⟦1⟧.",
  "Start at p=none with reports, then tighten.": "Empieza con p=none e informes, y luego endurece.",
  "Start here:": "Empieza aquí:",
+ "Start here: alt text.": {
+  "text": "Comience aquí: texto alternativo.",
+  "machine": true
+ },
+ "Start here: broken links.": {
+  "text": "Comience aquí: enlaces rotos.",
+  "machine": true
+ },
+ "Start here: measurement.": {
+  "text": "Comience aquí: medición.",
+  "machine": true
+ },
  "Start in report-only mode, read the reports, then enforce it.": "Empieza en modo report-only, lee los informes y luego aplícala.",
  "Start in report-only mode, read the reports, then…": "Empieza en modo report-only, lee los informes y luego…",
  "Start the aria-label with the words that are visible on the control.": {
@@ -4639,6 +4655,22 @@
   "machine": true
  },
  "The Linux Foundation never states a language.": "La Linux Foundation nunca declara un idioma.",
+ "The miss:": {
+  "text": "La señorita:",
+  "machine": true
+ },
+ "The miss: consent.": {
+  "text": "La señorita: consentimiento.",
+  "machine": true
+ },
+ "The miss: form labels.": {
+  "text": "El error: formar etiquetas.",
+  "machine": true
+ },
+ "The miss: pinch-zoom.": {
+  "text": "La falla: pellizco-zoom.",
+  "machine": true
+ },
  "The missing CSP: anything can crawl in.": "La CSP que falta: cualquier cosa puede colarse.",
  "The most common analytics finding is a tag that fires before the visitor chooses.": "El hallazgo de analítica más común es una etiqueta que se dispara antes de que el visitante elija.",
  "The multiplier effect:": {
@@ -5636,6 +5668,10 @@
   "machine": true
  },
  "What Search Console Can Still Tell You When Indexing Data Lags via ⟦1⟧, ⟦2⟧": "Lo que Search Console aún puede decirte cuando los datos de indexación se retrasan vía ⟦1⟧, ⟦2⟧",
+ "What slipped: form labels.": {
+  "text": "Lo que se deslizó: formar etiquetas.",
+  "machine": true
+ },
  "What To Bury & What Still Wins appeared first on Search Engine Journal .": {
   "text": "Qué enterrar y qué sigue ganando apareció por primera vez en Search Engine Journal.",
   "machine": true

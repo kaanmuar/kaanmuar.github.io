@@ -1,5 +1,5 @@
 Text,Image URL,Tags,Posting Time
-"perlesandco.com: 53. The gap: pinch-zoom.
+"perlesandco.com: 53. The miss: pinch-zoom.
 
 Every page has a title, and AI answer and search crawlers may read the start page. But the viewport stops people from zooming.
 
@@ -11,7 +11,7 @@ https://carlosandmunoz.com/qa-review.html?live=u-perlesandco-com
 Review your own site: https://carlosandmunoz.com/qa-review.html
 
 #Accessibility #OpenSource #QA #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/01-u-perlesandco-com.jpg","","2026-12-21 17:10"
-"pertelodonto.com.br: 54. The gap: consent.
+"pertelodonto.com.br: 54. The miss: consent.
 
 Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking tags load with no consent tool in the page.
 
@@ -22,8 +22,8 @@ https://carlosandmunoz.com/qa-review.html?live=u-pertelodonto-com-br
 
 Review your own site: https://carlosandmunoz.com/qa-review.html
 
-#Analytics #DevOps #QA #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/02-u-pertelodonto-com-br.jpg","","2026-12-22 15:50"
-"Scored 37 of 100. The gap: form labels.
+#Analytics #SoftwareTesting #QA #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/02-u-pertelodonto-com-br.jpg","","2026-12-22 15:50"
+"Scored 37 of 100. What slipped: form labels.
 
 Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 34 form controls have no label.
 
@@ -34,8 +34,8 @@ https://carlosandmunoz.com/qa-review.html?live=u-peruviantravelservice-com
 
 Review your own site: https://carlosandmunoz.com/qa-review.html
 
-#Accessibility #DevOps #QA #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/03-u-peruviantravelservice-com.jpg","","2026-12-23 13:30"
-"pesasima.com: 56. The gap: alt text.
+#Accessibility #SoftwareTesting #QA #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/03-u-peruviantravelservice-com.jpg","","2026-12-23 13:30"
+"pesasima.com: 56. Start here: alt text.
 
 Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 652 images have no alt attribute.
 
@@ -47,7 +47,7 @@ https://carlosandmunoz.com/qa-review.html?live=u-pesasima-com
 Review your own site: https://carlosandmunoz.com/qa-review.html
 
 #Accessibility #Programming #QA #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/04-u-pesasima-com.jpg","","2026-12-24 12:45"
-"petbarn.com.au: 39. The gap: AI crawler access.
+"petbarn.com.au: 39. The miss: AI crawler access.
 
 Every internal link that was opened answered, and the start page reads well without JavaScript. But 1 AI answer or search crawler is blocked.
 
@@ -58,8 +58,8 @@ https://carlosandmunoz.com/qa-review.html?live=u-petbarn-com-au
 
 Review your own site: https://carlosandmunoz.com/qa-review.html
 
-#GEO #SoftwareTesting #QA #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/05-u-petbarn-com-au.jpg","","2026-12-25 14:55"
-"peto.com.au: 43. The gap: alt text.
+#GEO #DevOps #QA #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/05-u-petbarn-com-au.jpg","","2026-12-25 14:55"
+"peto.com.au: 43. First fix: alt text.
 
 Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 265 images have no alt attribute.
 
@@ -82,8 +82,8 @@ https://carlosandmunoz.com/qa-review.html?live=u-petshopdirect-com-au
 
 Review your own site: https://carlosandmunoz.com/qa-review.html
 
-#SEO #SoftwareTesting #QA #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/07-u-petshopdirect-com-au.jpg","","2026-12-27 13:55"
-"pfcguam.com: 63. The gap: measurement.
+#SEO #DevOps #QA #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/07-u-petshopdirect-com-au.jpg","","2026-12-27 13:55"
+"pfcguam.com: 63. Start here: measurement.
 
 Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking starts on load and no banner asks first.
 
@@ -95,7 +95,7 @@ https://carlosandmunoz.com/qa-review.html?live=u-pfcguam-com
 Review your own site: https://carlosandmunoz.com/qa-review.html
 
 #Analytics #OpenSource #QA #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/08-u-pfcguam-com.jpg","","2026-12-28 13:50"
-"pfu.gov.ua: 46. The gap: broken links.
+"pfu.gov.ua: 46. Start here: broken links.
 
 Every page has a title, and AI answer and search crawlers may read the start page. But 1 internal link leads to an error.
 
@@ -106,7 +106,7 @@ https://carlosandmunoz.com/qa-review.html?live=u-pfu-gov-ua
 
 Review your own site: https://carlosandmunoz.com/qa-review.html
 
-#SEO #SoftwareTesting #QA #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/09-u-pfu-gov-ua.jpg","","2026-12-29 13:45"
+#SEO #DevOps #QA #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/09-u-pfu-gov-ua.jpg","","2026-12-29 13:45"
 "ph.fo: 52. The gap: consent.
 
 Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking tags load with no consent tool in the page.
@@ -119,7 +119,7 @@ https://carlosandmunoz.com/qa-review.html?live=u-ph-fo
 Review your own site: https://carlosandmunoz.com/qa-review.html
 
 #Analytics #SRE #QA #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/10-u-ph-fo.jpg","","2026-12-30 16:50"
-"pisos.com: 49. The gap: form labels.
+"pisos.com: 49. The miss: form labels.
 
 Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 93 form controls have no label.
 
@@ -130,8 +130,8 @@ https://carlosandmunoz.com/qa-review.html?live=u-pisos-com
 
 Review your own site: https://carlosandmunoz.com/qa-review.html
 
-#Accessibility #DevOps #QA #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/11-u-pisos-com.jpg","","2026-12-31 15:05"
-"philenews.com: 52. The gap: alt text.
+#Accessibility #SoftwareTesting #QA #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/11-u-pisos-com.jpg","","2026-12-31 15:05"
+"philenews.com: 52. Start here: alt text.
 
 Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 131 images have no alt attribute.
 
