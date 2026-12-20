@@ -1,9 +1,9 @@
 {
- "at": "2026-12-20T05:10:37.192Z",
+ "at": "2026-12-20T19:18:57.042Z",
  "date": "2026-12-20",
  "noPost": true,
  "report": {
-  "at": "2026-12-20T05:10:37.192Z",
+  "at": "2026-12-20T19:18:57.042Z",
   "date": "2026-12-20",
   "noPost": true,
   "drafts": 23,
@@ -14,7 +14,7 @@
    "2d": 9,
    "3d": 14
   },
-  "trends": 3,
+  "trends": 4,
   "langs": [
    "it",
    "en",
@@ -28,8 +28,8 @@
    "dims": []
   },
   "ok": true,
-  "staleAfter": "2026-12-21T17:10:37.192Z",
-  "summary": "23 drafts · 19 topics · 14 networks · 9 2D / 14 3D · 3 trends"
+  "staleAfter": "2026-12-22T07:18:57.042Z",
+  "summary": "23 drafts · 19 topics · 14 networks · 9 2D / 14 3D · 4 trends"
  },
  "drafts": [
   {
@@ -55,7 +55,7 @@
    ],
    "status": "draft",
    "noPost": true,
-   "createdAt": "2026-12-20T05:10:37.192Z",
+   "createdAt": "2026-12-20T19:18:57.042Z",
    "caption": "Testing. A test that only passes on the third retry is still a bug. Today that sits next to #AI. Related: URL Review, Live Reports, Tips. Incolla un URL e lo rivediamo. #QAlab #AI",
    "card": {
     "w": 1080,
@@ -84,7 +84,7 @@
    ],
    "status": "draft",
    "noPost": true,
-   "createdAt": "2026-12-20T05:10:37.192Z",
+   "createdAt": "2026-12-20T19:18:57.042Z",
    "caption": "SEO. The sitemap is still the last thing anyone checks. Today that sits next to #AI. Related: URL Review, Tips. Incolla un URL e lo rivediamo. #QAlab #AI #SEO",
    "card": {
     "w": 1200,
@@ -103,19 +103,19 @@
    "format": "story",
    "dim": "3d",
    "lang": "it",
-   "trend": "AI",
-   "trendTopic": "AI",
+   "trend": "ChatGPT",
+   "trendTopic": "GEO",
    "tags": [
     "#QAlab",
-    "#AI",
+    "#ChatGPT",
     "#GEO",
     "#AISearch",
     "#GenerativeEngineOptimization"
    ],
    "status": "draft",
    "noPost": true,
-   "createdAt": "2026-12-20T05:10:37.192Z",
-   "caption": "GEO. Chatbots read the site now. Does yours answer them? Today that sits next to #AI. Related: Tips. Incolla un URL e lo rivediamo. #QAlab #AI #GEO #AISearch #GenerativeEngineOptimization",
+   "createdAt": "2026-12-20T19:18:57.042Z",
+   "caption": "GEO. Chatbots read the site now. Does yours answer them? Today that sits next to #ChatGPT. Related: Tips. Incolla un URL e lo rivediamo. #QAlab #ChatGPT #GEO #AISearch #GenerativeEngineOptimization",
    "card": {
     "w": 1080,
     "h": 1920
@@ -145,7 +145,7 @@
    ],
    "status": "draft",
    "noPost": true,
-   "createdAt": "2026-12-20T05:10:37.192Z",
+   "createdAt": "2026-12-20T19:18:57.042Z",
    "caption": "Accessibility. If it only works with a mouse, it only half works. Today that sits next to #AI. Related: URL Review, Design. Incolla un URL e lo rivediamo. #QAlab #AI #Accessibility #a11y #WCAG",
    "card": {
     "w": 1080,
@@ -175,7 +175,7 @@
    ],
    "status": "draft",
    "noPost": true,
-   "createdAt": "2026-12-20T05:10:37.192Z",
+   "createdAt": "2026-12-20T19:18:57.042Z",
    "caption": "Performance. A fast page feels like good manners. Today that sits next to #AI. Related: URL Review, Design. Incolla un URL e lo rivediamo. #QAlab #AI #WebPerformance #CoreWebVitals",
    "card": {
     "w": 1080,
@@ -206,7 +206,7 @@
    ],
    "status": "draft",
    "noPost": true,
-   "createdAt": "2026-12-20T05:10:37.192Z",
+   "createdAt": "2026-12-20T19:18:57.042Z",
    "caption": "Analytics. A number you cannot explain is not a metric yet. Today that sits next to #AI. Incolla un URL e lo rivediamo. #QAlab #AI #Analytics #GA4 #GoogleAnalytics #DataAnalytics #MarTech #DigitalAnalytics",
    "card": {
     "w": 1080,
@@ -239,7 +239,7 @@
    ],
    "status": "draft",
    "noPost": true,
-   "createdAt": "2026-12-20T05:10:37.192Z",
+   "createdAt": "2026-12-20T19:18:57.042Z",
    "caption": "Security. Response headers are the cheapest check on the list. Today that sits next to #CyberSecurity. Related: URL Review. Incolla un URL e lo rivediamo. #QAlab #CyberSecurity #CyberSecurity #WebSecurity #InfoSec #AppSec #OWASP #DevSecOps",
    "card": {
     "w": 1080,
@@ -265,7 +265,7 @@
    ],
    "status": "draft",
    "noPost": true,
-   "createdAt": "2026-12-20T05:10:37.192Z",
+   "createdAt": "2026-12-20T19:18:57.042Z",
    "caption": "Privacy. The cookie banner is how a site treats a visitor. Today that sits next to #AI. Incolla un URL e lo rivediamo. #QAlab #AI #Privacy",
    "card": {
     "w": 1200,
@@ -290,7 +290,7 @@
    ],
    "status": "draft",
    "noPost": true,
-   "createdAt": "2026-12-20T05:10:37.192Z",
+   "createdAt": "2026-12-20T19:18:57.042Z",
    "caption": "Staging. One fix, one card, one network at a time. Today that sits next to #AI. Incolla un URL e lo rivediamo. #QAlab #AI",
    "card": {
     "w": 1080,
@@ -315,7 +315,7 @@
    ],
    "status": "draft",
    "noPost": true,
-   "createdAt": "2026-12-20T05:10:37.192Z",
+   "createdAt": "2026-12-20T19:18:57.042Z",
    "caption": "Broken. One fix, one card, one network at a time. Today that sits next to #AI. Incolla un URL e lo rivediamo. #QAlab #AI",
    "card": {
     "w": 1200,
@@ -340,7 +340,7 @@
    ],
    "status": "draft",
    "noPost": true,
-   "createdAt": "2026-12-20T05:10:37.192Z",
+   "createdAt": "2026-12-20T19:18:57.042Z",
    "caption": "Visual. One fix, one card, one network at a time. Today that sits next to #AI. Incolla un URL e lo rivediamo. #QAlab #AI",
    "card": {
     "w": 1080,
@@ -365,7 +365,7 @@
    ],
    "status": "draft",
    "noPost": true,
-   "createdAt": "2026-12-20T05:10:37.192Z",
+   "createdAt": "2026-12-20T19:18:57.042Z",
    "caption": "Shipping. One fix, one card, one network at a time. Today that sits next to #AI. Incolla un URL e lo rivediamo. #QAlab #AI",
    "card": {
     "w": 1080,
@@ -390,7 +390,7 @@
    ],
    "status": "draft",
    "noPost": true,
-   "createdAt": "2026-12-20T05:10:37.192Z",
+   "createdAt": "2026-12-20T19:18:57.042Z",
    "caption": "Trends. The useful question is what this does to your site tomorrow. Today that sits next to #AI. Incolla un URL e lo rivediamo. #QAlab #AI",
    "card": {
     "w": 1080,
@@ -415,7 +415,7 @@
    ],
    "status": "draft",
    "noPost": true,
-   "createdAt": "2026-12-20T05:10:37.192Z",
+   "createdAt": "2026-12-20T19:18:57.042Z",
    "caption": "Procurement. A tender pack that skips the live site still buys a guess. Today that sits next to #AI. Incolla un URL e lo rivediamo. #QAlab #AI",
    "card": {
     "w": 1200,
@@ -446,7 +446,7 @@
    ],
    "status": "draft",
    "noPost": true,
-   "createdAt": "2026-12-20T05:10:37.192Z",
+   "createdAt": "2026-12-20T19:18:57.042Z",
    "caption": "URL Review. Drop a URL. The report names what to fix first. Today that sits next to #CyberSecurity. Related: Testing, SEO, Accessibility. Incolla un URL e lo rivediamo. #QAlab #CyberSecurity",
    "card": {
     "w": 1080,
@@ -474,7 +474,7 @@
    ],
    "status": "draft",
    "noPost": true,
-   "createdAt": "2026-12-20T05:10:37.192Z",
+   "createdAt": "2026-12-20T19:18:57.042Z",
    "caption": "Live Reports. A real site, a real report, a card you can share. Today that sits next to #AI. Related: Testing, URL Review. Incolla un URL e lo rivediamo. #QAlab #AI",
    "card": {
     "w": 1200,
@@ -495,16 +495,16 @@
    "format": "carousel",
    "dim": "3d",
    "lang": "it",
-   "trend": "AI",
-   "trendTopic": "AI",
+   "trend": "ChatGPT",
+   "trendTopic": "GEO",
    "tags": [
     "#QAlab",
-    "#AI"
+    "#ChatGPT"
    ],
    "status": "draft",
    "noPost": true,
-   "createdAt": "2026-12-20T05:10:37.192Z",
-   "caption": "Tips. One fix, one card, one network at a time. Today that sits next to #AI. Related: Testing, SEO, GEO. Incolla un URL e lo rivediamo. #QAlab #AI",
+   "createdAt": "2026-12-20T19:18:57.042Z",
+   "caption": "Tips. One fix, one card, one network at a time. Today that sits next to #ChatGPT. Related: Testing, SEO, GEO. Incolla un URL e lo rivediamo. #QAlab #ChatGPT",
    "card": {
     "w": 1080,
     "h": 1080
@@ -531,7 +531,7 @@
    ],
    "status": "draft",
    "noPost": true,
-   "createdAt": "2026-12-20T05:10:37.192Z",
+   "createdAt": "2026-12-20T19:18:57.042Z",
    "caption": "Design. The card has to read at a glance on a phone. Today that sits next to #AI. Related: Accessibility, Performance. Incolla un URL e lo rivediamo. #QAlab #AI",
    "card": {
     "w": 1080,
@@ -559,7 +559,7 @@
    ],
    "status": "draft",
    "noPost": true,
-   "createdAt": "2026-12-20T05:10:37.192Z",
+   "createdAt": "2026-12-20T19:18:57.042Z",
    "caption": "QA-lab. QA-lab is the review, the clip and the post in one loop. Today that sits next to #AI. Related: Testing, URL Review. Incolla un URL e lo rivediamo. #QAlab #AI",
    "card": {
     "w": 1080,
@@ -588,7 +588,7 @@
    ],
    "status": "draft",
    "noPost": true,
-   "createdAt": "2026-12-20T05:10:37.192Z",
+   "createdAt": "2026-12-20T19:18:57.042Z",
    "caption": "Analytics. A number you cannot explain is not a metric yet. Today that sits next to #AI. Incolla un URL e lo rivediamo. #QAlab #AI #Analytics #GA4 #GoogleAnalytics #DataAnalytics",
    "card": {
     "w": 1080,
@@ -622,7 +622,7 @@
    ],
    "status": "draft",
    "noPost": true,
-   "createdAt": "2026-12-20T05:10:37.192Z",
+   "createdAt": "2026-12-20T19:18:57.042Z",
    "caption": "GEO. Chatbots read the site now. Does yours answer them? Today that sits next to #AI. Related: Tips. Drop a URL and we will review it. #QAlab #AI #GEO #AISearch #GenerativeEngineOptimization #AIOverviews #ChatGPT #LLM #AnswerEngineOptimization",
    "card": {
     "w": 1080,
@@ -655,7 +655,7 @@
    ],
    "status": "draft",
    "noPost": true,
-   "createdAt": "2026-12-20T05:10:37.192Z",
+   "createdAt": "2026-12-20T19:18:57.042Z",
    "caption": "Security. Response headers are the cheapest check on the list. Today that sits next to #CyberSecurity. Related: URL Review. Pega una URL y la revisamos. #QAlab #CyberSecurity #CyberSecurity #WebSecurity #InfoSec #AppSec #OWASP #DevSecOps",
    "card": {
     "w": 1080,
@@ -675,17 +675,17 @@
    "format": "card",
    "dim": "3d",
    "lang": "pt",
-   "trend": "Claude",
-   "trendTopic": "AI",
+   "trend": "Cloudflare",
+   "trendTopic": "Perf",
    "tags": [
     "#QAlab",
-    "#Claude",
+    "#Cloudflare",
     "#WebPerformance"
    ],
    "status": "draft",
    "noPost": true,
-   "createdAt": "2026-12-20T05:10:37.192Z",
-   "caption": "Performance. A fast page feels like good manners. Today that sits next to #Claude. Related: URL Review, Design. Cole uma URL e a gente revisa. #QAlab #Claude #WebPerformance",
+   "createdAt": "2026-12-20T19:18:57.042Z",
+   "caption": "Performance. A fast page feels like good manners. Today that sits next to #Cloudflare. Related: URL Review, Design. Cole uma URL e a gente revisa. #QAlab #Cloudflare #WebPerformance",
    "card": {
     "w": 1080,
     "h": 1080
