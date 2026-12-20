@@ -11,6 +11,12 @@
   html, body { margin: 0; background: var(--ink); }
   body { font-family: Inter, system-ui, sans-serif; color: var(--text); -webkit-font-smoothing: antialiased; }
   #c { position: relative; overflow: hidden; background: radial-gradient(70% 45% at 85% 5%, rgba(77,179,187,.30), transparent 70%), radial-gradient(60% 40% at 0% 100%, rgba(185,166,255,.20), transparent 70%), linear-gradient(180deg, #071318, #050c0f 60%); }
+  #c[data-look="gold"] { background: radial-gradient(70% 45% at 10% 0%, rgba(226,196,138,.32), transparent 70%), radial-gradient(55% 40% at 100% 100%, rgba(77,179,187,.18), transparent 70%), linear-gradient(165deg, #14100a, #050c0f 62%); }
+  #c[data-look="violet"] { background: radial-gradient(65% 42% at 90% 8%, rgba(185,166,255,.34), transparent 68%), radial-gradient(50% 36% at 0% 90%, rgba(77,179,187,.16), transparent 70%), linear-gradient(200deg, #100c18, #050c0f 60%); }
+  #c[data-look="mint"] { background: radial-gradient(68% 44% at 0% 0%, rgba(111,227,177,.28), transparent 70%), radial-gradient(52% 38% at 100% 80%, rgba(226,196,138,.16), transparent 70%), linear-gradient(180deg, #071612, #050c0f 58%); }
+  #c[data-look="gold"] .title em { background: linear-gradient(92deg, #f0d7a2, #e2c48a 50%, #7ef6fb); -webkit-background-clip: text; background-clip: text; }
+  #c[data-look="violet"] .title em { background: linear-gradient(92deg, #d4c6ff, #b9a6ff 48%, #7ef6fb); -webkit-background-clip: text; background-clip: text; }
+  #c[data-look="mint"] .title em { background: linear-gradient(92deg, #b8f3d4, #6fe3b1 46%, #e2c48a); -webkit-background-clip: text; background-clip: text; }
   .feed { width: 1080px; height: 1350px; --pad: 72px; --title: 104px; --body: 34px; --mono: 30px; --u: 26px; }
   .story, .clip { width: 1080px; height: 1920px; --pad: 84px; --title: 118px; --body: 38px; --mono: 32px; --u: 30px; }
 
@@ -20,6 +26,62 @@
   .fusion { position: absolute; inset: 0; overflow: hidden; }
   .fusion img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 62% 22%; animation: fusionDrift 12s linear both; }
   .fusion::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,12,15,.3) 0%, rgba(5,12,15,.62) 30%, rgba(5,12,15,.8) 60%, rgba(5,12,15,.88) 100%); }
+  #c[data-look="gold"] .fusion::after { background: radial-gradient(70% 46% at 88% 8%, rgba(226,196,138,.38), transparent 68%), linear-gradient(180deg, rgba(28,18,6,.28) 0%, rgba(12,10,6,.66) 32%, rgba(5,12,15,.84) 100%); }
+  #c[data-look="violet"] .fusion::after { background: radial-gradient(68% 44% at 12% 0%, rgba(185,166,255,.36), transparent 70%), linear-gradient(180deg, rgba(16,10,28,.30) 0%, rgba(10,8,18,.66) 32%, rgba(5,12,15,.84) 100%); }
+  #c[data-look="mint"] .fusion::after { background: radial-gradient(64% 42% at 0% 12%, rgba(111,227,177,.32), transparent 70%), linear-gradient(180deg, rgba(6,20,16,.28) 0%, rgba(6,14,12,.66) 32%, rgba(5,12,15,.84) 100%); }
+  #c[data-look="mint"] .fusion { transform: scaleX(-1); }
+  .stamp { display: none; }
+  .meters { display: none; }
+  /* Layouts change the composition a TikTok cover, clip hook, or carousel slide shows at a glance. */
+  #c[data-layout="poster"] .fusion, #c[data-layout="stamp"] .fusion, #c[data-layout="bars"] .fusion { display: none; }
+  #c[data-layout="poster"] { background: radial-gradient(80% 50% at 50% 0%, color-mix(in srgb, var(--accent) 42%, transparent), transparent 70%), #07080c; }
+  #c[data-layout="stamp"] { background: radial-gradient(70% 46% at 80% 18%, color-mix(in srgb, var(--accent) 34%, transparent), transparent 68%), linear-gradient(160deg, #120e08, #050c0f 62%); }
+  #c[data-layout="bars"] { background: linear-gradient(180deg, #10161c, #070b0e 70%); }
+  #c[data-layout="band"] .fusion { opacity: .42; }
+  #c[data-layout="band"] .title { background: color-mix(in srgb, var(--accent) 88%, #041014); color: #061014; padding: 18px 22px 8px; border-radius: 8px; }
+  #c[data-layout="band"] .title em { background: none; color: #061014; -webkit-text-fill-color: #061014; }
+  #c[data-layout="poster"] .stack { align-items: center; text-align: center; }
+  #c[data-layout="poster"] .top, #c[data-layout="poster"] .foot { width: 100%; }
+  #c[data-layout="poster"] .chipline, #c[data-layout="poster"] .chip { align-self: center; }
+  #c[data-layout="poster"] .title { font-family: Inter, system-ui, sans-serif; font-weight: 800; letter-spacing: -.04em; text-transform: uppercase; font-size: calc(var(--title) * .78); }
+  #c[data-layout="poster"] .title em { font-style: normal; }
+  #c[data-layout="poster"] .card3d { transform: none; }
+  #c[data-layout="stamp"] .stamp { display: block; position: absolute; right: 28px; top: 168px; z-index: 0; font-family: "Instrument Serif", Georgia, serif; font-size: 280px; line-height: .7; color: color-mix(in srgb, var(--accent) 42%, transparent); pointer-events: none; }
+  #c[data-layout="stamp"] .title, #c[data-layout="stamp"] .body { max-width: 72%; }
+  #c[data-layout="stamp"] .stack, #c[data-layout="poster"] .stack { z-index: 1; }
+  #c[data-layout="stamp"] .scene { opacity: .92; }
+  #c[data-layout="split"] .stack { display: grid; grid-template-columns: 1.05fr .95fr; grid-template-rows: auto auto auto 1fr auto auto; column-gap: 28px; }
+  #c[data-layout="split"] .top, #c[data-layout="split"] .chipline, #c[data-layout="split"] .action, #c[data-layout="split"] .foot { grid-column: 1 / -1; }
+  #c[data-layout="split"] .title, #c[data-layout="split"] .body { grid-column: 1; }
+  #c[data-layout="split"] .scene { grid-column: 2; grid-row: 3 / span 2; }
+  #c[data-layout="split"] .card3d { transform: none; }
+  .story[data-layout="split"] .title, .feed[data-layout="split"] .title { font-size: calc(var(--title) * .58); }
+  .story[data-layout="split"] .scene, .feed[data-layout="split"] .scene { overflow: visible; align-items: center; }
+  .story[data-layout="split"] .card3d, .feed[data-layout="split"] .card3d { zoom: .78; }
+  #c[data-layout="split"] .foot { white-space: normal; }
+  #c[data-layout="bars"] .meters { display: flex; flex-direction: column; gap: 18px; }
+  #c[data-layout="bars"] .meters div { display: grid; grid-template-columns: 150px 1fr 64px; gap: 16px; align-items: center; font-size: 28px; }
+  #c[data-layout="bars"] .meters i { display: block; height: 22px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; }
+  #c[data-layout="bars"] .meters b { display: block; height: 100%; border-radius: 99px; background: var(--accent); }
+  #c[data-layout="bars"] .scores, #c[data-layout="bars"] .scores-note { display: none; }
+  .clip[data-layout="poster"] .hook .title, .clip[data-layout="band"] .hook .title { text-align: center; }
+  .clip[data-layout="poster"] .hook .in, .clip[data-layout="band"] .hook .in { align-items: center; text-align: center; }
+  .clip[data-layout="poster"] .hook .title { font-family: Inter, system-ui, sans-serif; font-weight: 800; text-transform: uppercase; font-size: 108px; }
+  .clip[data-layout="stamp"] .hook .stamp { display: block; position: absolute; right: 0; top: 80px; font-family: "Instrument Serif", Georgia, serif; font-size: 260px; line-height: .75; color: color-mix(in srgb, var(--accent) 46%, transparent); }
+  .clip[data-layout="stamp"] .hook .title { max-width: 74%; }
+  .clip[data-layout="split"] .hook .in { display: grid; grid-template-columns: 1.45fr .55fr; align-items: center; }
+  .clip[data-layout="split"] .hook .title { font-size: 92px; }
+  .clip[data-layout="split"] .hook .stamp { display: block; position: static; grid-column: 2; grid-row: 1; font-family: "Instrument Serif", Georgia, serif; font-size: 240px; line-height: .8; color: var(--accent); text-align: right; }
+  .clip[data-layout="split"] .hook .chip, .clip[data-layout="split"] .hook .title { grid-column: 1; }
+  .clip[data-layout="bars"] .hook .meters { display: flex; flex-direction: column; gap: 14px; margin-top: 12px; }
+  .clip[data-layout="bars"] .hook .meters div { display: grid; grid-template-columns: 160px 1fr 70px; gap: 14px; align-items: center; font-size: 28px; }
+  .clip[data-layout="bars"] .hook .meters i { display: block; height: 18px; border-radius: 99px; background: rgba(255,255,255,.1); overflow: hidden; }
+  .clip[data-layout="bars"] .hook .meters b { display: block; height: 100%; background: var(--accent); }
+  .clip[data-layout="stamp"] .hook, .clip[data-layout="poster"] .hook { position: absolute; }
+  .clip[data-layout="band"] .hook .title { background: color-mix(in srgb, var(--accent) 90%, #041014); color: #061014; padding: 12px 18px; }
+  .clip[data-layout="band"] .hook em .wd { background: none; color: #061014; -webkit-text-fill-color: #061014; }
+  .clip[data-layout="split"] .masthead { top: auto; bottom: 72px; }
+  .clip[data-layout="bars"] .look .card3d { transform: none; }
   .feed .fusion img, .story .fusion img { animation: none; }
   @keyframes fusionDrift { from { transform: scale(1); } to { transform: scale(1.09) translateY(-1.5%); } }
   #c:not([data-theme="horror"]):not([data-theme="muertos"]) .floor, #c:not([data-theme="horror"]):not([data-theme="muertos"]) .cube { display: none; }
@@ -370,7 +432,11 @@
 <div id="c"></div>
 <script>
 const MARK = '<img src="../../designs/3d/icon/qa-review-mark-fusion.svg" alt="">';
-const fusion = (fmt, style) => '<div class="fusion"><img src="../../media/fusion-stage/' + (fmt === "feed" ? "portrait" : "story") + '-a.jpg" alt=""' + (style ? ' style="' + style + '"' : "") + "></div>";
+const fusion = (fmt, style) => {
+  const look = document.getElementById("c").dataset.look || "cyan";
+  const shot = look === "violet" ? "c" : look === "gold" || look === "mint" ? "b" : "a";
+  return '<div class="fusion"><img src="../../media/fusion-stage/' + (fmt === "feed" ? "portrait" : "story") + "-" + shot + '.jpg" alt=""' + (style ? ' style="' + style + '"' : "") + "></div>";
+};
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const title = (lines) => lines.map((l) => "<span>" + esc(l).replace(/\*(.+?)\*/g, "<em>$1</em>") + "</span>").join("");
 const hl = (line) => esc(line).replace(/^(\s*)([\w-]+)(:)/, '$1<b>$2</b>$3').replace(/(&lt;\/?)([a-z0-9]+)/g, '$1<b>$2</b>');
@@ -478,8 +544,9 @@ function visual(v, t0) {
     };
     const big = '<div class="ring big">' + ring(v.overall, 110, "gold", step(.3)) + '<span class="n a in-up" style="animation-delay:' + (at - .1).toFixed(2) + 's">' + v.overall + "</span></div>";
     const areas = v.areas.map((a) => '<div class="area"><div class="ring">' + ring(a[1], 46, "", step(.22)) + '<span class="n">' + a[1] + "</span></div><small>" + esc(a[0]) + "</small></div>").join("");
+    const meters = '<div class="meters">' + v.areas.map((a) => "<div><span>" + esc(a[0]) + '</span><i><b style="width:' + Math.max(0, Math.min(100, a[1])) + '%"></b></i><strong>' + a[1] + "</strong></div>").join("") + "</div>";
     const head = X.logo ? '<div class="sitehead">' + logo(X.logo, "--ls:64px") + "<span>" + esc(X.host) + "</span></div>" : "";
-    return '<div class="glass">' + head + '<div class="scores">' + big + '<div class="areas">' + areas + "</div></div>" + (v.note ? '<div class="scores-note">' + esc(v.note) + "</div>" : "") + "</div>";
+    return '<div class="glass">' + head + meters + '<div class="scores">' + big + '<div class="areas">' + areas + "</div></div>" + (v.note ? '<div class="scores-note">' + esc(v.note) + "</div>" : "") + "</div>";
   }
   if (v.type === "matrix") {
     const tone = (n) => n >= 90 ? "pass" : n >= 70 ? "risk" : "fail";
@@ -513,14 +580,40 @@ function visual(v, t0) {
 const UI_EN = { tryThis: "Try this", tip: "Tip", guided: "Guided tour", never: "Never runs your tests", end: "", endNote: "How a public-page review works, step by step.", locale: "en-US" };
 let ui = UI_EN;
 
+function lookOf(tip) {
+  const looks = ["cyan", "gold", "violet", "mint"];
+  const id = String((tip && (tip.id || tip.slug || tip.host || tip.live)) || "post");
+  const day = String((tip && (tip.fetchedAt || tip.day)) || "").slice(0, 10);
+  const key = (day ? id + "\0" + day : id) + "\0card-look";
+  let h = 2166136261;
+  for (const ch of key) h = Math.imul(h ^ ch.codePointAt(0), 16777619);
+  return looks[(h >>> 0) % looks.length];
+}
+function layoutOf(tip) {
+  const layouts = ["stack", "poster", "bars", "stamp", "split", "band"];
+  const id = String((tip && (tip.id || tip.slug || tip.host || tip.live)) || "post");
+  const day = String((tip && (tip.fetchedAt || tip.day)) || "").slice(0, 10);
+  const key = (day ? id + "\0" + day : id) + "\0card-layout";
+  let h = 2166136261;
+  for (const ch of key) h = Math.imul(h ^ ch.codePointAt(0), 16777619);
+  const slide = /^(\d+)\s*\/\s*4$/.exec((tip && tip.counter) || "");
+  return layouts[((h >>> 0) + (slide ? Number(slide[1]) - 1 : 0)) % layouts.length];
+}
+const LOOK_ACCENT = { cyan: "#7ef6fb", gold: "#e2c48a", violet: "#c4b5ff", mint: "#6fe3b1" };
+function dress(c, tip, cat) {
+  const look = tip.look || lookOf(tip);
+  c.dataset.theme = cat.theme || "";
+  c.dataset.look = look;
+  c.dataset.layout = tip.layout || layoutOf(tip);
+  c.style.setProperty("--accent", cat.theme ? cat.color : LOOK_ACCENT[look] || cat.color);
+}
 window.paint = function (tip, cat, fmt, index, total, guideHost, lang, extras) {
   ui = Object.assign({}, UI_EN, lang || {});
   X = extras || {};
   document.documentElement.lang = ui.locale.slice(0, 2);
   const c = document.getElementById("c");
   c.className = fmt;
-  c.style.setProperty("--accent", cat.color);
-  c.dataset.theme = cat.theme || "";
+  dress(c, tip, cat);
   const tall = fmt !== "feed";
   // The lower cube would sit on a matrix's scores.
   const lower = tip.visual && tip.visual.type === "matrix" ? "" : '<div class="cube a" style="--s:70px;left:900px;top:1330px;animation-direction:reverse"><i></i><i></i><i></i><i></i><i></i><i></i></div>';
@@ -529,6 +622,7 @@ window.paint = function (tip, cat, fmt, index, total, guideHost, lang, extras) {
     : '<div class="cube a" style="--s:90px;left:900px;top:190px"><i></i><i></i><i></i><i></i><i></i><i></i></div>';
   c.innerHTML =
     fusion(fmt) + '<div class="floor a"></div>' + cubes + '<div class="grain"></div>' +
+    (tip.visual && tip.visual.type === "scores" ? '<div class="stamp">' + esc(String(tip.visual.overall)) + "</div>" : "") +
     '<div class="stack">' +
       '<div class="top a in-up" style="animation-delay:.1s"><div class="brand">' + MARK + '<div><b>QA-lab</b><small>URL Review</small></div></div><span class="count">' + esc(tip.counter || ui.tip + " " + String(index + 1).padStart(2, "0") + " / " + total) + "</span></div>" +
       '<div class="chipline"><span class="chip a in-up" style="animation-delay:.4s"><i></i>' + esc(cat.label) + "</span>" + marksRow(.5, false).replace(/^<div class="marks">|<\/div>$/g, "") + "</div>" +
@@ -580,8 +674,7 @@ window.paintClip = function (tip, cat, index, total, guideHost, lang, scenes, ex
   document.documentElement.lang = ui.locale.slice(0, 2);
   const c = document.getElementById("c");
   c.className = "clip scenes";
-  c.style.setProperty("--accent", cat.color);
-  c.dataset.theme = cat.theme || "";
+  dress(c, tip, cat);
   const length = scenes.reduce((n, s) => Math.max(n, s.start + s.dur), 0);
   const L = "animation-duration:" + length.toFixed(2) + "s";
   let seed = index * 7919 + 17;
@@ -596,7 +689,9 @@ window.paintClip = function (tip, cat, index, total, guideHost, lang, scenes, ex
   const body = { hook: (s) => {
       const head = '<span class="chip a in-up" style="animation-delay:' + sec(s.start + .3) + '"><i></i>' + esc(cat.label) + "</span>" + marksRow(s.start + .4, true) +
         '<h1 class="title fit">' + hookTitle(tip.title, s.start + .45) + "</h1>";
-      return X.shot ? '<div class="split"><div class="col">' + head + "</div>" + phone(s) + "</div>" : head;
+      const stamp = v.type === "scores" ? '<div class="stamp">' + esc(String(v.overall)) + "</div>" : "";
+      const meters = v.type === "scores" ? '<div class="meters">' + v.areas.map((a) => "<div><span>" + esc(a[0]) + '</span><i><b style="width:' + Math.max(0, Math.min(100, a[1])) + '%"></b></i><strong>' + a[1] + "</strong></div>").join("") + "</div>" : "";
+      return (X.shot ? '<div class="split"><div class="col">' + head + "</div>" + phone(s) + "</div>" : head) + stamp + meters;
     },
     why: (s) => (label("why") ? '<div class="kicker">' + esc(label("why")) + "</div>" : "") + '<p class="say fit">' + karaoke(tip.body, s.voiceAt, s.voiceDur) + "</p>" +
       (v.type === "matrix" ? race(v.rows, s.voiceAt + .6) : ""),

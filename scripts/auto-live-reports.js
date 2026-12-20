@@ -570,7 +570,7 @@ function copyFor(report, recent) {
 	return {
 		key: gap.key,
 		caseId: fromCase.caseId || '',
-		title: [head, '*The gap: ' + (lesson ? lesson[0] : AREA_GAPS[gap.area] || gap.area) + '.*'],
+		title: [head, require('./tips-studio/review-variants').gapTitle(report, lesson ? lesson[0] : AREA_GAPS[gap.area] || gap.area)],
 		body: (lead ? lead + ' But ' + lower(sentence(gap.title)) : sentence(gap.title)).trim(),
 		action,
 		tags: lesson ? lesson[2] : (AREA_TAGS[gap.area] || []).concat(['QA', 'WebDev']).slice(0, 3),

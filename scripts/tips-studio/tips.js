@@ -6,6 +6,7 @@ const SITE = 'https://carlosandmunoz.com';
 const GUIDE = SITE + '/qa-review-guide.html';
 const { BRAND, tagLine } = require('../social-tags');
 const lines = require('./caption-lines');
+const variants = require('./review-variants');
 
 const CATS = {
 	QA: { label: 'QA', color: '#7ef6fb' },
@@ -592,7 +593,7 @@ function captions(tip, index, total) {
 			'',
 			tagLine(tip, 'facebook'),
 		].join('\n'),
-		tiktok: head + ' ' + tip.action + ' ' + tagLine(tip, 'tiktok'),
+		tiktok: variants.tiktokCaption(tip, head, tip.action, '', tagLine(tip, 'tiktok')),
 		youtubeTitle: (head + ' #Shorts').slice(0, 100),
 		youtube: [tip.body, '', lead + tip.action, '']
 			.concat(

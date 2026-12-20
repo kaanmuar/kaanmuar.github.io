@@ -71,11 +71,11 @@ test("a review clip's TikTok caption calls to action in the clip's language", ()
 		tags: ['QA'],
 		cat: 'Requested',
 	};
-	assert.match(captions(run).tiktok, /Review your own site: https:\/\/\S+\/qa-review\.html /);
+	assert.match(captions(run).tiktok, /Review your own site: https:\/\/\S+\/qa-review\.html/);
 	for (const lang of ['es', 'pt', 'de', 'fr', 'it']) {
 		const tiktok = captions(Object.assign({}, run, { lang })).tiktok;
 		assert.ok(tiktok.includes(OWN_LINE[lang] + ': '), lang);
-		assert.ok(tiktok.includes('/qa-review-' + lang + '.html '), lang);
+		assert.ok(tiktok.includes('/qa-review-' + lang + '.html'), lang);
 		assert.ok(!tiktok.includes(OWN_LINE.en), lang);
 	}
 });

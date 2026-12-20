@@ -33,6 +33,10 @@ URL = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&dt=t
 GLOSSARY = {
     "Lesson:": {"es": "Lección:", "pt": "Lição:", "de": "Lektion:", "fr": "Leçon\u00a0:", "it": "Lezione:"},
     "The gap:": {"es": "La brecha:", "pt": "A lacuna:", "de": "Die Lücke:", "fr": "L'écart\u00a0:", "it": "Il divario:"},
+    "First fix:": {"es": "Primer arreglo:", "pt": "Primeira correção:", "de": "Erste Korrektur:", "fr": "Premier correctif\u00a0:", "it": "Prima correzione:"},
+    "What slipped:": {"es": "Lo que falló:", "pt": "O que falhou:", "de": "Was fehlte:", "fr": "Ce qui a lâché\u00a0:", "it": "Cosa è mancato:"},
+    "Start here:": {"es": "Empieza aquí:", "pt": "Comece aqui:", "de": "Hier anfangen:", "fr": "Commencez ici\u00a0:", "it": "Inizia qui:"},
+    "The miss:": {"es": "El fallo:", "pt": "A falha:", "de": "Der Fehler:", "fr": "Le manque\u00a0:", "it": "Il punto debole:"},
     "Did you know?": {"es": "¿Lo sabías?", "pt": "Você sabia?", "de": "Schon gewusst?", "fr": "Le saviez-vous\u00a0?", "it": "Lo sapevi?"},
     "Myth:": {"es": "Mito:", "pt": "Mito:", "de": "Mythos:", "fr": "Mythe\u00a0:", "it": "Mito:"},
     "Check it:": {"es": "Compruébalo:", "pt": "Confira:", "de": "Prüfen Sie es:", "fr": "Vérifiez\u00a0:", "it": "Verifica:"},
