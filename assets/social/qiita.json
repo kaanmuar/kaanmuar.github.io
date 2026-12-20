@@ -100,6 +100,17 @@
     "checked": "2026-12-19T19:17:42.905Z"
    }
   ],
+  "auto-2026-11-21/33-u-bedrocklearning-org": [
+   {
+    "channel": "qiita",
+    "profile": "qiita.com/qaurlreview",
+    "id": "e85725b60d402fd10e13",
+    "at": "2026-12-20T19:35:19.903Z",
+    "result": "sent",
+    "url": "https://qiita.com/qaurlreview/private/e85725b60d402fd10e13",
+    "checked": "2026-12-20T19:35:19.903Z"
+   }
+  ],
   "auto-2026-12-09/07-u-indianatravelperu-com": [
    {
     "channel": "qiita",
@@ -153,6 +164,17 @@
     "result": "sent",
     "url": "https://qiita.com/qaurlreview/private/fa0a1ff98c60aa91cf16",
     "checked": "2026-12-16T07:28:16.083Z"
+   }
+  ],
+  "auto-2026-12-17/05-u-nh-collection-com": [
+   {
+    "channel": "qiita",
+    "profile": "qiita.com/qalaburlreview",
+    "id": "c3b16fa4269dd9cd9c3a",
+    "at": "2026-12-20T19:35:19.903Z",
+    "result": "sent",
+    "url": "https://qiita.com/qalaburlreview/private/c3b16fa4269dd9cd9c3a",
+    "checked": "2026-12-20T19:35:19.903Z"
    }
   ]
  }
