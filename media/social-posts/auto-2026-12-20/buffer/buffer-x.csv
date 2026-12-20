@@ -1,64 +1,63 @@
 Text,Image URL,Tags,Posting Time
-"perlesandco.com: 53. The miss: pinch-zoom.
+"pisshamster.com: 58. First fix: the sitemap host.
+
+Serve sitemap.xml from the same host as the pages it lists, and name it in…
+
+carlosandmunoz.com/qa-review?live=u-pisshamster-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-pisshamster-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/01-u-pisshamster-com.jpg","","2026-12-21 08:35"
+"pitt.edu: 73. What slipped: meta descriptions.
+
+Write a description of about 150 characters for each key page, so you choose the snippet, not the…
+
+carlosandmunoz.com/qa-review?live=u-pitt-edu&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-pitt-edu","https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/02-u-pitt-edu.jpg","","2026-12-22 13:25"
+"Scored 45 of 100. The gap: real-user speed.
+
+Start with the largest image on the first screen: size it, compress it…
+
+carlosandmunoz.com/qa-review?live=u-pj-poder-judicial-go-cr&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-pj-poder-judicial-go-cr","https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/03-u-pj-poder-judicial-go-cr.jpg","","2026-12-23 11:35"
+"pkelectricnyc.com: 37. Start here: broken links.
+
+Check your own links after each release, and fix or redirect every one that…
+
+carlosandmunoz.com/qa-review?live=u-pkelectricnyc-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-pkelectricnyc-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/04-u-pkelectricnyc-com.jpg","","2026-12-24 09:50"
+"platzi.com: 50. What slipped: pinch-zoom.
 
 Remove maximum-scale and user-scalable=no from the viewport tag. People need to zoom.
 
-carlosandmunoz.com/qa-review?live=u-perlesandco-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-perlesandco-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/01-u-perlesandco-com.jpg","","2026-12-21 08:35"
-"pertelodonto.com.br: 54. The miss: consent.
-
-Load tracking only after a consent choice, or use Consent Mode v2 so tags wait…
-
-carlosandmunoz.com/qa-review?live=u-pertelodonto-com-br&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-pertelodonto-com-br","https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/02-u-pertelodonto-com-br.jpg","","2026-12-22 13:25"
-"Scored 37 of 100. What slipped: form labels.
-
-Give every input a visible label tied to it with for and id. Screen…
-
-carlosandmunoz.com/qa-review?live=u-peruviantravelservice-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-peruviantravelservice-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/03-u-peruviantravelservice-com.jpg","","2026-12-23 11:35"
-"pesasima.com: 56. Start here: alt text.
-
-Describe what each image shows in its alt attribute, and use alt="""" on purely decorative ones.
-
-carlosandmunoz.com/qa-review?live=u-pesasima-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-pesasima-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/04-u-pesasima-com.jpg","","2026-12-24 09:50"
-"petbarn.com.au: 39. The miss: AI crawler access.
-
-Decide per bot in robots.txt: allow the answer engines you want to be cited by, and…
-
-carlosandmunoz.com/qa-review?live=u-petbarn-com-au&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-petbarn-com-au","https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/05-u-petbarn-com-au.jpg","","2026-12-25 16:55"
-"peto.com.au: 43. First fix: alt text.
-
-Describe what each image shows in its alt attribute, and use alt="""" on purely decorative ones.
-
-carlosandmunoz.com/qa-review?live=u-peto-com-au&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-peto-com-au
-#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/06-u-peto-com-au.jpg","","2026-12-26 16:05"
-"petshopdirect.com.au: 44. The gap: page titles.
-
-Give every page a unique title of about 60 characters: the page first, the…
-
-carlosandmunoz.com/qa-review?live=u-petshopdirect-com-au&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-petshopdirect-com-au","https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/07-u-petshopdirect-com-au.jpg","","2026-12-27 15:30"
-"pfcguam.com: 63. Start here: measurement.
-
-Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag…
-
-carlosandmunoz.com/qa-review?live=u-pfcguam-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-pfcguam-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/08-u-pfcguam-com.jpg","","2026-12-28 11:15"
-"pfu.gov.ua: 46. Start here: broken links.
+carlosandmunoz.com/qa-review?live=u-platzi-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-platzi-com
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/05-u-platzi-com.jpg","","2026-12-25 16:55"
+"plenti.com.co: 33. The miss: broken links.
 
 Check your own links after each release, and fix or redirect every one that answers 404.
 
-carlosandmunoz.com/qa-review?live=u-pfu-gov-ua&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-pfu-gov-ua
-#SEO #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/09-u-pfu-gov-ua.jpg","","2026-12-29 14:10"
-"ph.fo: 52. The gap: consent.
+carlosandmunoz.com/qa-review?live=u-plenti-com-co&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-plenti-com-co
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/06-u-plenti-com-co.jpg","","2026-12-26 16:05"
+"Scored 74 of 100. The gap: who runs the site.
 
-Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.
+Add one Organization block with name, url, logo, and sameAs links. AI…
 
-https://carlosandmunoz.com/qa-review.html?live=u-ph-fo&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-ph-fo
-#Analytics #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/10-u-ph-fo.jpg","","2026-12-30 14:25"
-"pisos.com: 49. The miss: form labels.
+carlosandmunoz.com/qa-review?live=u-plombier-autourdemoi-fr&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-plombier-autourdemoi-fr","https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/07-u-plombier-autourdemoi-fr.jpg","","2026-12-27 15:30"
+"Scored 48 of 100. What slipped: broken links.
 
-Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap…
+Check your own links after each release…
 
-carlosandmunoz.com/qa-review?live=u-pisos-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-pisos-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/11-u-pisos-com.jpg","","2026-12-31 16:10"
-"philenews.com: 52. Start here: alt text.
+carlosandmunoz.com/qa-review?live=u-plombier-emmanuel-charbonnel-paris-fr&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-plombier-emmanuel-charbonnel-paris-fr","https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/08-u-plombier-emmanuel-charbonnel-paris-fr.jpg","","2026-12-28 11:15"
+"plombier-lucas.be: 73. What slipped: form labels.
 
-Describe what each image shows in its alt attribute, and use alt="""" on purely decorative ones.
+Give every input a visible label tied to it with for and id. Screen readers…
 
-carlosandmunoz.com/qa-review?live=u-philenews-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-philenews-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/12-u-philenews-com.jpg","","2027-01-01 13:00"
+carlosandmunoz.com/qa-review?live=u-plombier-lucas-be&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-plombier-lucas-be","https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/09-u-plombier-lucas-be.jpg","","2026-12-29 14:10"
+"plombier-paris18.fr: 52. The miss: meta descriptions.
+
+Write a description of about 150 characters for each key page, so you…
+
+carlosandmunoz.com/qa-review?live=u-plombier-paris18-fr&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-plombier-paris18-fr","https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/10-u-plombier-paris18-fr.jpg","","2026-12-30 14:25"
+"plombier-sr-paris.fr: 81. What slipped: who runs the site.
+
+Add one Organization block with name, url, logo, and sameAs…
+
+carlosandmunoz.com/qa-review?live=u-plombier-sr-paris-fr&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-plombier-sr-paris-fr","https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/11-u-plombier-sr-paris-fr.jpg","","2026-12-31 16:10"
+"plombier-urgent.be: 62. The miss: form labels.
+
+Give every input a visible label tied to it with for and id. Screen readers…
+
+carlosandmunoz.com/qa-review?live=u-plombier-urgent-be&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-plombier-urgent-be","https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/12-u-plombier-urgent-be.jpg","","2027-01-01 13:00"

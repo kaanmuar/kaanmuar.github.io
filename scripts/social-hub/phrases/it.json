@@ -351,6 +351,10 @@
   "text": "Aggiungi un blocco Organizzazione con nome, URL, logo e collegamenti sameAs...",
   "machine": true
  },
+ "Add one Organization block with name, url, logo, and sameAs…": {
+  "text": "Aggiungi un blocco organizzativo con nome, URL, logo e sameAs…",
+  "machine": true
+ },
  "Add Organization JSON-LD with name, logo, url, and sameAs.": "Aggiungi JSON-LD Organization con name, logo, url e sameAs.",
  "Add Organization markup with url, logo and sameAs so AI answers name you right.": "Aggiungi markup Organization con url, logo e sameAs, così le risposte AI ti nominano correttamente.",
  "Add Strict-Transport-Security with a long max-age.": "Aggiungi Strict-Transport-Security con un max-age lungo.",
@@ -384,6 +388,10 @@
  "AI Search Is Not a Distraction, It’s a Branding Channel": "La ricerca con IA non è una distrazione, è un canale di branding",
  "AI search reads your HTML, not your app.": "La ricerca AI legge il tuo HTML, non la tua app.",
  "AI-Marketing-Hub/local-seo-brain:": "AI-Marketing-Hub/local-seo-brain:",
+ "AI…": {
+  "text": "L'intelligenza artificiale...",
+  "machine": true
+ },
  "Al Jazeera marks text for voice, blocks AI.": "Al Jazeera marca il testo per la voce, ma blocca l’AI.",
  "Alkosto's images arrive without a size.": "Le immagini di Alkosto arrivano senza dimensioni.",
  "All ⟦1⟧ sites in our October ⟦2⟧ real runs load over HTTPS.": "Tutti i ⟦1⟧ siti delle nostre analisi reali di ottobre ⟦2⟧ si caricano in HTTPS.",
@@ -1080,6 +1088,10 @@
   "text": "Controlla i tuoi collegamenti dopo ogni rilascio e correggi o reindirizza...",
   "machine": true
  },
+ "Check your own links after each release…": {
+  "text": "Controlla i tuoi collegamenti dopo ogni rilascio...",
+  "machine": true
+ },
  "Check your response headers for Content-Security-Policy.": "Controlla se le intestazioni di risposta contengono Content-Security-Policy.",
  "Check your tags feed a live property.": "Controlla che i tuoi tag alimentino una proprietà attiva.",
  "Checklist card.": "Scheda checklist.",
@@ -1395,6 +1407,10 @@
  "First Draft Notes:": "Note sulla prima bozza:",
  "First fix: alt text.": {
   "text": "Prima correzione: testo alternativo.",
+  "machine": true
+ },
+ "First fix: the sitemap host.": {
+  "text": "Prima correzione: l'host della mappa del sito.",
   "machine": true
  },
  "First Public Working Draft:": "Prima bozza di lavoro pubblica:",
@@ -2744,6 +2760,10 @@
   "text": "Inizia con l'immagine più grande sulla prima schermata: ridimensionala, comprimila e precaricala.",
   "machine": true
  },
+ "Start with the largest image on the first screen: size it, compress it…": {
+  "text": "Inizia con l’immagine più grande sulla prima schermata: ridimensionala, comprimila…",
+  "machine": true
+ },
  "Start with the largest image on the first screen: size it, compress…": {
   "text": "Inizia con l'immagine più grande sulla prima schermata: ridimensionala, comprimi...",
   "machine": true
@@ -2959,12 +2979,20 @@
   "text": "La signorina:",
   "machine": true
  },
+ "The miss: broken links.": {
+  "text": "La mancanza: collegamenti interrotti.",
+  "machine": true
+ },
  "The miss: consent.": {
   "text": "La signorina: consenso.",
   "machine": true
  },
  "The miss: form labels.": {
   "text": "La mancanza: etichette dei moduli.",
+  "machine": true
+ },
+ "The miss: meta descriptions.": {
+  "text": "La mancanza: meta descrizioni.",
   "machine": true
  },
  "The miss: pinch-zoom.": {
@@ -3230,8 +3258,24 @@
  "What it lacks is a content security policy: none of the pages analyzed sends one.": "Quello che manca è una content security policy: nessuna delle pagine analizzate ne invia una.",
  "What people see there is your real first impression.": "Quello che le persone vedono lì è la tua vera prima impressione.",
  "What Search Console Can Still Tell You When Indexing Data Lags via ⟦1⟧, ⟦2⟧": "Cosa può ancora dirti Search Console quando i dati di indicizzazione sono in ritardo via ⟦1⟧, ⟦2⟧",
+ "What slipped: broken links.": {
+  "text": "Cosa è scivolato: collegamenti interrotti.",
+  "machine": true
+ },
  "What slipped: form labels.": {
   "text": "Cosa è sfuggito: le etichette dei moduli.",
+  "machine": true
+ },
+ "What slipped: meta descriptions.": {
+  "text": "Cosa è sfuggito: le meta descrizioni.",
+  "machine": true
+ },
+ "What slipped: pinch-zoom.": {
+  "text": "Cosa è scivolato: pinch-zoom.",
+  "machine": true
+ },
+ "What slipped: who runs the site.": {
+  "text": "Cosa è sfuggito: chi gestisce il sito.",
   "machine": true
  },
  "What to change:": "Cosa cambiare:",

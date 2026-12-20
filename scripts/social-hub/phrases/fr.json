@@ -351,6 +351,10 @@
   "text": "Ajoutez un bloc d'organisation avec le nom, l'URL, le logo et les liens identiques…",
   "machine": true
  },
+ "Add one Organization block with name, url, logo, and sameAs…": {
+  "text": "Ajoutez un bloc d'organisation avec le nom, l'URL, le logo et le même que…",
+  "machine": true
+ },
  "Add Organization JSON-LD with name, logo, url, and sameAs.": "Ajoutez un JSON-LD Organization avec name, logo, url et sameAs.",
  "Add Organization markup with url, logo and sameAs so AI answers name you right.": "Ajoutez un balisage Organization avec url, logo et sameAs pour que les réponses IA vous nomment correctement.",
  "Add Strict-Transport-Security with a long max-age.": "Ajoutez Strict-Transport-Security avec un long max-age.",
@@ -1108,6 +1112,10 @@
   "text": "Vérifiez vos propres liens après chaque version et corrigez ou redirigez…",
   "machine": true
  },
+ "Check your own links after each release…": {
+  "text": "Vérifiez vos propres liens après chaque version…",
+  "machine": true
+ },
  "Check your response headers for Content-Security-Policy.": "Vérifiez la présence de Content-Security-Policy dans vos en-têtes de réponse.",
  "Check your tags feed a live property.": "Vérifiez que vos balises alimentent une propriété active.",
  "Checklist card.": "Carte checklist.",
@@ -1423,6 +1431,10 @@
  "First Draft Notes:": "Notes de premier jet :",
  "First fix: alt text.": {
   "text": "Premier correctif : texte alternatif.",
+  "machine": true
+ },
+ "First fix: the sitemap host.": {
+  "text": "Premier correctif : l'hébergeur du plan du site.",
   "machine": true
  },
  "First Public Working Draft:": "Premier projet de travail public :",
@@ -2816,6 +2828,10 @@
   "text": "Commencez par la plus grande image sur le premier écran : redimensionnez-la, compressez-la et préchargez-la.",
   "machine": true
  },
+ "Start with the largest image on the first screen: size it, compress it…": {
+  "text": "Commencez par l’image la plus grande du premier écran : redimensionnez-la, compressez-la…",
+  "machine": true
+ },
  "Start with the largest image on the first screen: size it, compress…": {
   "text": "Commencez par l’image la plus grande du premier écran : redimensionnez-la, compressez…",
   "machine": true
@@ -3035,12 +3051,20 @@
   "text": "La miss :",
   "machine": true
  },
+ "The miss: broken links.": {
+  "text": "Le raté : les liens brisés.",
+  "machine": true
+ },
  "The miss: consent.": {
   "text": "Le raté : le consentement.",
   "machine": true
  },
  "The miss: form labels.": {
   "text": "Le raté : les étiquettes de formulaire.",
+  "machine": true
+ },
+ "The miss: meta descriptions.": {
+  "text": "Le raté : méta descriptions.",
   "machine": true
  },
  "The miss: pinch-zoom.": {
@@ -3306,8 +3330,24 @@
  "What it lacks is a content security policy: none of the pages analyzed sends one.": "Ce qui lui manque, c’est une politique de sécurité du contenu : aucune des pages analysées n’en envoie.",
  "What people see there is your real first impression.": "Ce que les gens y voient, c’est votre vraie première impression.",
  "What Search Console Can Still Tell You When Indexing Data Lags via ⟦1⟧, ⟦2⟧": "Ce que la Search Console peut encore vous apprendre quand les données d’indexation sont en retard via ⟦1⟧, ⟦2⟧",
+ "What slipped: broken links.": {
+  "text": "Ce qui a glissé : des liens brisés.",
+  "machine": true
+ },
  "What slipped: form labels.": {
   "text": "Ce qui a glissé : les étiquettes des formulaires.",
+  "machine": true
+ },
+ "What slipped: meta descriptions.": {
+  "text": "Ce qui a échappé : les méta descriptions.",
+  "machine": true
+ },
+ "What slipped: pinch-zoom.": {
+  "text": "Ce qui a glissé : pincer-zoomer.",
+  "machine": true
+ },
+ "What slipped: who runs the site.": {
+  "text": "Ce qui a échappé : qui gère le site.",
   "machine": true
  },
  "What to change:": "Ce qu’il faut changer :",

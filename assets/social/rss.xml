@@ -329,86 +329,6 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-19/feed/03-u-taskeasy-com.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
-      <title>pertelodonto.com.br: 54. The miss: consent.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-20/02-u-pertelodonto-com-br.html</link>
-      <guid isPermaLink="false">auto-2026-12-20/02-u-pertelodonto-com-br</guid>
-      <pubDate>Sun, 20 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking tags load with no consent tool in the page.
-
-What to change: Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.
-
-One automated analysis of public pages on 20 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.
-The full report: https://carlosandmunoz.com/qa-review.html?live=u-pertelodonto-com-br
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Analytics #DevOps #SoftwareTesting #QA #Privacy #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/02-u-pertelodonto-com-br.jpg" length="192300" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/02-u-pertelodonto-com-br.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Scored 37 of 100. What slipped: form labels.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-20/03-u-peruviantravelservice-com.html</link>
-      <guid isPermaLink="false">auto-2026-12-20/03-u-peruviantravelservice-com</guid>
-      <pubDate>Sun, 20 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 34 form controls have no label.
-
-Takeaway: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.
-
-One automated analysis of public pages on 20 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.
-Read the complete report: https://carlosandmunoz.com/qa-review.html?live=u-peruviantravelservice-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #SRE #QA #Forms #A11y #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/03-u-peruviantravelservice-com.jpg" length="229762" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/03-u-peruviantravelservice-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>pesasima.com: 56. Start here: alt text.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-20/04-u-pesasima-com.html</link>
-      <guid isPermaLink="false">auto-2026-12-20/04-u-pesasima-com</guid>
-      <pubDate>Sun, 20 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 652 images have no alt attribute.
-
-Carry this forward: Describe what each image shows in its alt attribute, and use alt=&quot;&quot; on purely decorative ones.
-
-One automated analysis of public pages on 20 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
-Full report: https://carlosandmunoz.com/qa-review.html?live=u-pesasima-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #JavaScript #Programming #QA #A11y #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/04-u-pesasima-com.jpg" length="182497" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/04-u-pesasima-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>petbarn.com.au: 39. The miss: AI crawler access.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-20/05-u-petbarn-com-au.html</link>
-      <guid isPermaLink="false">auto-2026-12-20/05-u-petbarn-com-au</guid>
-      <pubDate>Sun, 20 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and the start page reads well without JavaScript. But 1 AI answer or search crawler is blocked.
-
-Lesson: Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training crawlers.
-
-One automated analysis of public pages on 20 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.
-Full report: https://carlosandmunoz.com/qa-review.html?live=u-petbarn-com-au
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#GEO #Playwright #DevOps #QA #AISearch #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/05-u-petbarn-com-au.jpg" length="240462" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/05-u-petbarn-com-au.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
       <title>One URL. One free full report.</title>
       <link>https://carlosandmunoz.com/social/blow-push-free-first-2026-12/12-free-12-click.html</link>
       <guid isPermaLink="false">blow-push-free-first-2026-12/12-free-12-click</guid>
@@ -562,6 +482,26 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
 #WebSecurity #SoftwareTesting #CyberSecurity #QA #HTTPS #QAlab</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/32-u-bebakids-me.jpg" length="237841" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/32-u-bebakids-me.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>berlin-klimatechnik.de: 45. The gap: HSTS.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-21/44-u-berlin-klimatechnik-de.html</link>
+      <guid isPermaLink="false">auto-2026-11-21/44-u-berlin-klimatechnik-de</guid>
+      <pubDate>Sat, 19 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every page has a title, and AI answer and search crawlers may read the start page. But HSTS is not sent.
+
+Takeaway: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
+
+One automated analysis of public pages on 21 Nov 2026, requested through QA-lab URL Review. An opening read, not a final call.
+Report: https://carlosandmunoz.com/qa-review.html?live=u-berlin-klimatechnik-de
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #CyberSecurity #DevOps #QA #HSTS #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/44-u-berlin-klimatechnik-de.jpg" length="233896" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/44-u-berlin-klimatechnik-de.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
       <title>bokeplik.com: 52. The gap: HSTS.</title>
@@ -939,6 +879,51 @@ https://www.cve.org/CVERecord?id=CVE-2026-146888</description>
 Via CISA KEV, by Acronis, 2026-12-18.
 
 https://www.cve.org/CVERecord?id=CVE-2026-152070</description>
+      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>CVE-2026-152079: Acronis Backup — Acronis Backup OS Command Injection Vulnerability</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-152079-acronis-backup-acronis-backup-os-command-inj.html</link>
+      <guid isPermaLink="false">pick/cve-2026-152079-acronis-backup-acronis-backup-os-command-inj</guid>
+      <pubDate>Sat, 19 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>Acronis Backup plugin for cPanel &amp; WHM contains an OS command injection vulnerability that allows for local privilege escalation.
+
+Via CISA KEV, by Acronis, 2026-12-18.
+
+https://www.cve.org/CVERecord?id=CVE-2026-152079</description>
+      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>CVE-2026-155111: MiCollab — Mitel MiCollab Initialization of a Resource with an Insecure Default Vulnerability</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-155111-micollab-mitel-micollab-initialization-of-a-.html</link>
+      <guid isPermaLink="false">pick/cve-2026-155111-micollab-mitel-micollab-initialization-of-a-</guid>
+      <pubDate>Sat, 19 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>Mitel MiCollab contains an initialization of a resource with an insecure default vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an unauthenticated attacker to execute pre-staged malicious content due to an insecure web server configuration. Successful exploitation could allow arbitrary code execution in the context of the web server, potentially resulting…
+
+Via CISA KEV, by Mitel, 2026-12-18.
+
+https://www.cve.org/CVERecord?id=CVE-2026-155111</description>
+      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>CVE-2026-155112: MiCollab — Mitel MiCollab OS Command Injection Vulnerability</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-155112-micollab-mitel-micollab-os-command-injection.html</link>
+      <guid isPermaLink="false">pick/cve-2026-155112-micollab-mitel-micollab-os-command-injection</guid>
+      <pubDate>Sat, 19 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>Mitel MiCollab contains an OS command injection vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an authenticated attacker to execute arbitrary commands within the context of the system due to insufficient parameter sanitization. Successful exploitation could allow the attacker to achieve remote code execution, impacting the confidentiality, integrity, and…
+
+Via CISA KEV, by Mitel, 2026-12-18.
+
+https://www.cve.org/CVERecord?id=CVE-2026-155112</description>
       <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
     </item>

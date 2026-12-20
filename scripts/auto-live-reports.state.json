@@ -1011,9 +1011,5 @@
   "a11y-labels",
   "seo-broken-links"
  ],
- "socialPending": {
-  "batch": "auto-2026-12-20",
-  "count": 12,
-  "at": "2026-12-20T11:03:57.948Z"
- }
+ "socialPending": null
 }

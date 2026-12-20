@@ -493,6 +493,10 @@
   "text": "Agregue un bloque de organización con nombre, URL, logotipo y enlaces iguales...",
   "machine": true
  },
+ "Add one Organization block with name, url, logo, and sameAs…": {
+  "text": "Agregue un bloque de organización con nombre, URL, logotipo y Igual que...",
+  "machine": true
+ },
  "Add Organization JSON-LD with name, logo, url, and sameAs.": "Añade JSON-LD Organization con name, logo, url y sameAs.",
  "Add Organization markup with url, logo and sameAs so AI answers name you right.": "Añade marcado Organization con url, logo y sameAs para que las respuestas con IA te nombren bien.",
  "Add Strict-Transport-Security with a long max-age.": "Añade Strict-Transport-Security con un max-age largo.",
@@ -1477,6 +1481,10 @@
   "text": "Verifique sus propios enlaces después de cada lanzamiento y corrija o redirija...",
   "machine": true
  },
+ "Check your own links after each release…": {
+  "text": "Compruebe sus propios enlaces después de cada lanzamiento...",
+  "machine": true
+ },
  "Check your own site with URL Review:": {
   "text": "Verifique su propio sitio con Revisión de URL:",
   "machine": true
@@ -1966,6 +1974,10 @@
  "First Draft Notes:": "Notas del primer borrador:",
  "First fix: alt text.": {
   "text": "Primera solución: texto alternativo.",
+  "machine": true
+ },
+ "First fix: the sitemap host.": {
+  "text": "Primera solución: el host del mapa del sitio.",
   "machine": true
  },
  "First full report free on this push — downloadable proof for your README, not a screenshot of PageSpeed.": {
@@ -4370,6 +4382,10 @@
   "text": "Comience con la imagen más grande en la primera pantalla: dimensione, comprímala y precárguela.",
   "machine": true
  },
+ "Start with the largest image on the first screen: size it, compress it…": {
+  "text": "Comience con la imagen más grande en la primera pantalla: dimensione, comprímala…",
+  "machine": true
+ },
  "Start with the largest image on the first screen: size it, compress…": {
   "text": "Comience con la imagen más grande en la primera pantalla: dimensione, comprímala…",
   "machine": true
@@ -4659,12 +4675,20 @@
   "text": "La señorita:",
   "machine": true
  },
+ "The miss: broken links.": {
+  "text": "La señorita: enlaces rotos.",
+  "machine": true
+ },
  "The miss: consent.": {
   "text": "La señorita: consentimiento.",
   "machine": true
  },
  "The miss: form labels.": {
   "text": "El error: formar etiquetas.",
+  "machine": true
+ },
+ "The miss: meta descriptions.": {
+  "text": "La señorita: meta descripciones.",
   "machine": true
  },
  "The miss: pinch-zoom.": {
@@ -5668,8 +5692,24 @@
   "machine": true
  },
  "What Search Console Can Still Tell You When Indexing Data Lags via ⟦1⟧, ⟦2⟧": "Lo que Search Console aún puede decirte cuando los datos de indexación se retrasan vía ⟦1⟧, ⟦2⟧",
+ "What slipped: broken links.": {
+  "text": "Lo que se escapó: enlaces rotos.",
+  "machine": true
+ },
  "What slipped: form labels.": {
   "text": "Lo que se deslizó: formar etiquetas.",
+  "machine": true
+ },
+ "What slipped: meta descriptions.": {
+  "text": "Lo que se deslizó: meta descripciones.",
+  "machine": true
+ },
+ "What slipped: pinch-zoom.": {
+  "text": "Lo que se deslizó: pinch-zoom.",
+  "machine": true
+ },
+ "What slipped: who runs the site.": {
+  "text": "Lo que falló: quién dirige el sitio.",
   "machine": true
  },
  "What To Bury & What Still Wins appeared first on Search Engine Journal .": {
