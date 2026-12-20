@@ -3,8 +3,8 @@ name: scout-learn
 description: >-
   Shared scout learning loop (#4237). Use when running or changing tool-scout,
   engagement/meta scout, field-sweep, trending drafts, hound, buffer-media,
-  promoter, agency-prospect, email-prospect, marketing-health, or GitHub
-  scoutPart; when Carlos answers a scout question; or when teaching Jarvis
+  promoter, agency-prospect, email-prospect, marketing-health, posts scout,
+  or GitHub scoutPart; when Carlos answers a scout question; or when teaching Jarvis
   about scout knowledge.
 ---
 
@@ -31,12 +31,13 @@ Jarvis **Learn** tab (web + Android) shows all scouts live and lets Carlos decid
 | `pages-weight` | `functions/pages-weight-scout.js` (cloud `pagesWeightScout`; read-only `scripts/pages-weight-scout.js`) | Firestore `jarvis_settings/scout-learn-pages-weight` |
 | `marketing-health` | `functions/marketing-health-scout.js` (cloud `marketingHealthScout`; also after each `marketing_sync` write) | Firestore `jarvis_settings/scout-learn-marketing-health` |
 | `repo-clones` | `scripts/repo-clone-scout.js` | Firestore (+ `repo-clone-scout-data`) |
+| `posts` | `scripts/posts-scout.js` | Firestore (+ `posts-scout-data`; live `posts-scout.json` seeds health) |
 
 When CI lacks `FIREBASE_SERVICE_ACCOUNT`, workflows push learn JSON with `scripts/scout-learn-push.sh`; Jarvis `scoutPart` pullLearn syncs every `LEARN_BRANCHES` entry (#5090).
 
-Cadence (`ASK_EVERY_MS`, #5340): tool 5d, engagement 1d, field-sweep/trending 2d, hound 1d, buffer-media 1d, promoter/agency-prospect 5d, email-prospect 1d, live-reports 1d, pages-weight 5d, marketing-health 1d, repo-clones 5d. LinkedIn empty streak / company URL pool → Learn asks refill vs scrape (#5352).
+Cadence (`ASK_EVERY_MS`, #5340): tool 5d, engagement 1d, field-sweep/trending 2d, hound 1d, buffer-media 1d, promoter/agency-prospect 5d, email-prospect 1d, live-reports 1d, pages-weight 5d, marketing-health 1d, repo-clones 5d, posts 1d. LinkedIn empty streak / company URL pool → Learn asks refill vs scrape (#5352).
 
-**Coverage contract (#4714):** every `SCOUTS` id must appear in Jarvis health rows, Learn labels/panels (web+Android), and (for CLI scouts) a post-run `learnFile`+`syncFile` path with Firestore creds in CI. Aliases: `agency`→`agency-prospect`, `field`→`field-sweep`, `buffer`→`buffer-media`, `clones`→`repo-clones`, `marketing`→`marketing-health`, `email`/`ep5391`→`email-prospect`.
+**Coverage contract (#4714):** every `SCOUTS` id must appear in Jarvis health rows, Learn labels/panels (web+Android), and (for CLI scouts) a post-run `learnFile`+`syncFile` path with Firestore creds in CI. Aliases: `agency`→`agency-prospect`, `field`→`field-sweep`, `buffer`→`buffer-media`, `clones`→`repo-clones`, `marketing`→`marketing-health`, `email`/`ep5391`→`email-prospect`, `posts-scout`→`posts`.
 
 
 ## After a run

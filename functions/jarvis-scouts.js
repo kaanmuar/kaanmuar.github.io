@@ -1,5 +1,5 @@
 'use strict';
-// Jarvis > Scouts tab (#4242): engagement, tool, trending, field-sweep, hound, buffer-media, promoter, agency-prospect, live-reports, pages-weight, marketing-health.
+// Jarvis > Scouts tab (#4242): engagement, tool, trending, posts, field-sweep, hound, buffer-media, promoter, agency-prospect, live-reports, pages-weight, marketing-health.
 const ORIGIN = 'https://carlosandmunoz.com';
 const REPO = 'kaanmuar/kaanmuar.github.io';
 const Learn = require('./scout-learn');
@@ -74,6 +74,12 @@ const RUN_ACTIONS = [
 	workflow('tool-scout', 'tool-scout.yml', 'Tool scout workflow', 'Weekly arsenal audit; draft PR only.'),
 	workflow('field-sweep', 'field-sweep.yml', 'Field sweep workflow', 'Daily proposals for the social hub.'),
 	workflow('trending', 'scout-trending-drafts.yml', 'Trending drafts workflow', 'Hashtag drafts; never auto-posts.'),
+	workflow(
+		'posts',
+		'posts-scout.yml',
+		'Posts scout workflow',
+		'Daily 2D/3D post, card and flyer drafts; never auto-posts.'
+	),
 	workflow('hound', 'hound-scouts.yml', 'Hound pack workflow', 'Inverse-funnel leads; human gate.'),
 	workflow('buffer-media', 'buffer-media-scout.yml', 'Buffer media workflow', 'LinkedIn doc/media watch + remedia.'),
 	workflow('promoter', 'promoter-scout.yml', 'Promoter scout workflow', 'Directories/galleries; no auto-email.'),
@@ -137,6 +143,7 @@ const BOOTSTRAP = {
 	engagement: { type: 'cloud', job: 'engagementScout' },
 	tool: { type: 'github', job: 'tool-scout.yml' },
 	trending: { type: 'github', job: 'scout-trending-drafts.yml' },
+	posts: { type: 'github', job: 'posts-scout.yml' },
 	'field-sweep': { type: 'github', job: 'field-sweep.yml' },
 	hound: { type: 'github', job: 'hound-scouts.yml' },
 	'buffer-media': { type: 'github', job: 'buffer-media-scout.yml' },
@@ -365,6 +372,61 @@ async function trendingStub(db, needs, fetchImpl, now) {
 	};
 }
 
+async function postsStub(db, needs, fetchImpl, now) {
+	const link = {
+		label: 'posts-scout.js',
+		url: 'https://github.com/' + REPO + '/blob/main/scripts/posts-scout.js',
+		purpose:
+			'Daily 2D/3D posts, cards, flyers and covers for every network and topic (#5404); file-first, no auto-publish.',
+	};
+	let live = null;
+	try {
+		live = await liveJson(fetchImpl, '/assets/social/posts-scout.json', now);
+	} catch (error) {
+		needs.push('posts live: ' + clean(error));
+	}
+	const liveDrafts = live && Array.isArray(live.drafts) ? live.drafts : Array.isArray(live) ? live : [];
+	const liveAt = (live && live.at) || draftsStamp(liveDrafts);
+	const report = (live && live.report) || {};
+	if (liveAt && now - Date.parse(liveAt) > 36 * 3600000) needs.push('posts scout: last run is older than 36h.');
+	if (report.ok === false) needs.push('posts scout: coverage gaps on the last run.');
+	const learn = await learnStub(db, 'posts', needs, { link });
+	if (liveAt && !(learn.runs > 0)) {
+		await seedLearnFromArtifact(db, 'posts', liveAt, {
+			drafts: liveDrafts.length,
+			topics: report.topics || 0,
+			networks: report.networks || 0,
+			d2: report.dims && report.dims['2d'],
+			d3: report.dims && report.dims['3d'],
+			trends: report.trends || 0,
+			ok: report.ok !== false,
+		});
+		Object.assign(learn, { at: liveAt, latest: liveAt, runs: Math.max(1, learn.runs || 0) });
+	}
+	const latest = liveAt || learn.latest || '';
+	return {
+		ok: learn.ok !== false,
+		drafts: liveDrafts.length || Number(learn.stats.drafts) || 0,
+		latest,
+		at: latest,
+		runs: learn.runs || 0,
+		stats: Object.assign({}, learn.stats, report),
+		link,
+		report,
+		rows: liveDrafts
+			.filter((d) => d && typeof d === 'object')
+			.slice(0, 24)
+			.map((d, i) => ({
+				id: d.id || String(i),
+				label:
+					(d.topic || d.id || 'draft ' + (i + 1)) + (d.format ? ' · ' + d.format : '') + (d.dim ? ' · ' + d.dim : ''),
+				note: [d.network, d.lang, d.trend ? '#' + d.trend : '', d.caption].filter(Boolean).join(' · ').slice(0, 160),
+				status: d.status || 'draft',
+				url: d.url || '',
+			})),
+	};
+}
+
 async function source(ctx) {
 	const needs = [];
 	const now = ctx.now || Date.now();
@@ -396,6 +458,7 @@ async function source(ctx) {
 	}
 
 	const trending = await trendingStub(ctx.db, needs, ctx.fetch, now);
+	const posts = await postsStub(ctx.db, needs, ctx.fetch, now);
 	const trendingLearn = await learnStub(ctx.db, 'trending', needs, { link: trending.link || null });
 	if (trending.latest && !(trendingLearn.runs > 0)) {
 		await seedLearnFromArtifact(ctx.db, 'trending', trending.latest, { drafts: trending.drafts || 0 });
@@ -658,6 +721,7 @@ async function source(ctx) {
 		rowHealth('engagement', 'Engagement meta', (meta && (meta.at || meta.endedAt)) || '', !(meta && meta.error)),
 		rowHealth('tool', 'Tool scout', toolAt, !!(toolRun || toolLearnAt)),
 		rowHealth('trending', 'Trending drafts', trendingAt, trending.ok !== false && !!(trendingLearn.runs || trendingAt)),
+		rowHealth('posts', 'Posts scout', posts.latest || '', posts.ok !== false && !!(posts.runs || posts.latest)),
 		rowHealth(
 			'field-sweep',
 			'Field sweep',
@@ -714,6 +778,7 @@ async function source(ctx) {
 		{ label: 'Meta runs (shown)', value: runs.length },
 		{ label: 'Tool PR', value: tools && tools.run ? tools.run.pr : null },
 		{ label: 'Trending drafts', value: trending.drafts },
+		{ label: 'Post drafts', value: posts.drafts },
 		{ label: 'Hound queued', value: hound.queued },
 		{ label: 'Field proposals', value: Number(fieldSweep.stats.proposed) || null },
 		{ label: 'Buffer findings', value: Number(bufferMedia.stats.findings) || Number(bufferMedia.stats.total) || null },
@@ -778,6 +843,17 @@ async function source(ctx) {
 			latest: trending.latest,
 			link: trending.link || null,
 			summary: trending.link && trending.link.purpose,
+		}),
+		posts: block(posts.rows || [], {
+			ok: posts.ok !== false,
+			drafts: posts.drafts,
+			at: posts.latest,
+			latest: posts.latest,
+			runs: posts.runs,
+			link: posts.link || null,
+			summary: (posts.report && posts.report.summary) || (posts.link && posts.link.purpose),
+			dims: posts.report && posts.report.dims,
+			missing: posts.report && posts.report.missing,
 		}),
 		hound: block(hound.rows || [], {
 			ok: hound.ok !== false,
@@ -887,6 +963,7 @@ async function source(ctx) {
 			{ label: 'Marketing · agency', url: ORIGIN + '/admin.html#stats/marketing/7' },
 			{ label: 'Tool scout parent', url: 'https://github.com/' + REPO + '/issues/3828' },
 			{ label: 'Trending #3814', url: 'https://github.com/' + REPO + '/issues/3814' },
+			{ label: 'Posts scout #5404', url: 'https://github.com/' + REPO + '/issues/5404' },
 			{ label: 'Hound #4581', url: 'https://github.com/' + REPO + '/issues/4581' },
 			{ label: 'Buffer media #4681', url: 'https://github.com/' + REPO + '/issues/4681' },
 			{ label: 'Promoter #4151', url: 'https://github.com/' + REPO + '/issues/4151' },
@@ -910,6 +987,7 @@ module.exports = {
 	BOOTSTRAP,
 	bootstrapJobs,
 	trendingStub,
+	postsStub,
 	houndStub,
 	learnStub,
 	healthStatus,

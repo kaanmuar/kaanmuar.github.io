@@ -24,6 +24,7 @@ test('SCOUTS and ask cadences are defined', () => {
 		'repo-clones',
 		'marketing-health',
 		'email-prospect',
+		'posts',
 		'holidays',
 	]);
 	for (const scout of Learn.SCOUTS) assert.ok(Learn.ASK_EVERY_MS[scout] >= 86400000);

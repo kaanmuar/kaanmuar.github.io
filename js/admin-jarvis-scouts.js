@@ -7,6 +7,7 @@ const SCOUT_LABEL = {
 	engagement: 'Engagement',
 	'field-sweep': 'Field sweep',
 	trending: 'Trending',
+	posts: 'Posts scout',
 	hound: 'Hound',
 	'buffer-media': 'Buffer media',
 	promoter: 'Promoter',
@@ -23,6 +24,7 @@ const CADENCE = {
 	engagement: 2,
 	'field-sweep': 3,
 	trending: 3,
+	posts: 1,
 	hound: 2,
 	'buffer-media': 1,
 	promoter: 7,
@@ -203,10 +205,11 @@ export function view(ctx) {
 	const actionsBody = `<div class="jv-actions">
         <button type="button" class="jv-btn" data-run="engagementScout">Run engagement scout</button>
         <a class="jv-btn" href="https://github.com/kaanmuar/kaanmuar.github.io/actions/workflows/tool-scout.yml" target="_blank" rel="noopener">Tool scout workflow</a>
+        <a class="jv-btn" href="https://github.com/kaanmuar/kaanmuar.github.io/actions/workflows/posts-scout.yml" target="_blank" rel="noopener">Posts scout workflow</a>
         <button type="button" class="jv-btn" data-go="learn">Playbook locks</button>
         <button type="button" class="jv-btn" data-act="export-csv">Export this tab (CSV)</button>
     </div>
-    <p class="jv-note">Learning is private to you and the scouts — never public hub posts or tool-scout draft PR bodies. Cadence (#5340): tool 5d · engagement 1d · field-sweep & trending 2d · hound 1d · buffer-media 1d · promoter & agency-prospect 5d · email-prospect 1d · live-reports 1d · pages-weight 5d · marketing-health 1d (cloud job ~every 4h + after each outreach sync) · repo-clones 5d.</p>`;
+    <p class="jv-note">Learning is private to you and the scouts — never public hub posts or tool-scout draft PR bodies. Cadence (#5340): tool 5d · engagement 1d · field-sweep & trending 2d · hound 1d · buffer-media 1d · promoter & agency-prospect 5d · email-prospect 1d · live-reports 1d · pages-weight 5d · marketing-health 1d (cloud job ~every 4h + after each outreach sync) · repo-clones 5d · posts 1d.</p>`;
 
 	if (!learn && !scoutsSnap) {
 		return (
@@ -226,6 +229,29 @@ export function view(ctx) {
         ${panel('scouts-engagement', 'Engagement scout', engagementBody, { wide: true })}
         ${panel('scouts-tools', learnTitle('tool'), learnBody('tool'), { wide: true, data: byScout.tool ? [byScout.tool] : [] })}
         ${panel('scouts-trending', learnTitle('trending'), learnBody('trending'), { wide: true, data: byScout.trending ? [byScout.trending] : [] })}
+        ${panel(
+					'scouts-posts',
+					'Posts scout' +
+						(scoutsSnap && scoutsSnap.posts && scoutsSnap.posts.drafts
+							? ' · ' + fmt(scoutsSnap.posts.drafts) + ' drafts'
+							: ''),
+					(scoutsSnap && scoutsSnap.posts && scoutsSnap.posts.summary
+						? `<p class="jv-note">${esc(scoutsSnap.posts.summary)}</p>`
+						: '') +
+						(scoutsSnap && scoutsSnap.posts && Array.isArray(scoutsSnap.posts.rows) && scoutsSnap.posts.rows.length
+							? table(
+									[
+										['Draft', (r) => esc(r.label)],
+										['Detail', (r) => esc(r.note || '')],
+										['Status', (r) => `<span class="jv-chip">${esc(r.status || 'draft')}</span>`],
+									],
+									scoutsSnap.posts.rows,
+									'No post drafts yet.'
+								)
+							: learnBody('posts')) +
+						'<p class="jv-note">Daily 2D/3D posts, cards, flyers, stories, covers and carousels (#5404). Review only — nothing posts from this queue.</p>',
+					{ wide: true, data: scoutsSnap && scoutsSnap.posts ? scoutsSnap.posts.rows : [] }
+				)}
         ${panel('scouts-field-sweep', learnTitle('field-sweep'), learnBody('field-sweep'), { wide: true, data: byScout['field-sweep'] ? [byScout['field-sweep']] : [] })}
         ${panel('scouts-hound', learnTitle('hound'), learnBody('hound'), { wide: true, data: byScout.hound ? [byScout.hound] : [] })}
         ${panel('scouts-buffer-media', learnTitle('buffer-media'), learnBody('buffer-media'), { wide: true, data: byScout['buffer-media'] ? [byScout['buffer-media']] : [] })}

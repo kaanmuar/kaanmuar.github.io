@@ -393,6 +393,13 @@ const JOBS = [
 		what: 'Trending-tag scout drafts (#3814): write assets/social/scout-drafts.json only (status draft, noPost); Jarvis Engagement review; never posts or auto-approves',
 	},
 	{
+		job: 'posts-scout.yml',
+		host: 'github',
+		cron: '17 15 * * *',
+		gap: 50,
+		what: 'Daily 2D/3D posts scout (#5404): draft posts, cards, flyers, stories, covers and carousels for every network and topic, correlated with trends; assets/social/posts-scout.json only; Jarvis Scouts review; never posts',
+	},
+	{
 		job: 'tool-scout.yml',
 		host: 'github',
 		cron: '37 15 * * 3',
