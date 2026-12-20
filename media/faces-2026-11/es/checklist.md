@@ -4,9 +4,9 @@ Face of QA-lab URL Review for ES, PT (#2307, #2308). The other face, @qalaburlre
 
 Built by `node scripts/brand-kit/build.js --face es`; the contact sheet is `media/faces-2026-11/es/contact-sheet.jpg`.
 
-## X: new account, https://x.com/qaurlreview
+## X: existing account, https://x.com/qaurlreview
 
-- [ ] Sign up at x.com/i/flow/signup with `qaurlreview@carlosandmunoz.com` and the handle `qaurlreview`; X asks for a phone number and a CAPTCHA.
+- [x] Sign up at x.com/i/flow/signup with `qaurlreview@carlosandmunoz.com` and the handle `qaurlreview`; X asks for a phone number and a CAPTCHA.
 - [ ] Name:
   ```text
   QA-lab URL Review · ES/PT
@@ -21,7 +21,7 @@ Built by `node scripts/brand-kit/build.js --face es`; the contact sheet is `medi
   ```
 - [ ] Upload Profile photo: `media/faces-2026-11/es/x/avatar-400.jpg`
 - [ ] Upload Header photo; the profile photo covers the lower left: `media/faces-2026-11/es/x/header-1500x500.jpg`
-- [ ] Access: Connect the account in Buffer (#2310).
+- [ ] Access: @qalaburlreview stays in Buffer (#2310). @qaurlreview stays off Buffer: node scripts/engagement-browser/agent.js login x_es, then scripts/x-queue.js posts its es/pt slots (#5405).
 
 ## YouTube: new account, https://www.youtube.com/@qaurlreview
 

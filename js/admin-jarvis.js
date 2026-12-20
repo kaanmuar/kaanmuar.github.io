@@ -7980,6 +7980,7 @@ export function mountJarvis({
 		mastodon: 500,
 		youtube: 500,
 		x: 280,
+		x_es: 280,
 		linkedin: 1200,
 		facebook: 1000,
 		instagram: 1000,

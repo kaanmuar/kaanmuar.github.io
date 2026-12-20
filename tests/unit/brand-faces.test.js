@@ -14,11 +14,12 @@ test('the two faces split the six languages without overlap', () => {
 	assert.equal(FACES.es.email, 'qaurlreview@carlosandmunoz.com');
 });
 
-test('every network has both faces; @qaurlreview exists only on Instagram and Threads', () => {
+test('every network has both faces; @qaurlreview exists on Instagram, Threads and X', () => {
 	assert.equal(NETWORKS.length, 11);
 	for (const n of NETWORKS) {
 		const metaOnly = n.id === 'instagram' || n.id === 'threads';
-		assert.equal(n.exists.es, metaOnly, n.name + ' @qaurlreview');
+		const esLive = metaOnly || n.id === 'x';
+		assert.equal(n.exists.es, esLive, n.name + ' @qaurlreview');
 		assert.equal(n.exists.en, !metaOnly, n.name + ' @qalaburlreview');
 	}
 });

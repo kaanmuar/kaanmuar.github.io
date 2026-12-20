@@ -176,8 +176,14 @@ async function channels(paused) {
 	return out;
 }
 
-// The faces with a channel of this service, paused or not.
-const facesOn = (list, service) => new Set(list.filter((c) => c.service === service && c.face).map((c) => c.face));
+// The faces with a channel of this service, paused or not. @qaurlreview on X posts off Buffer (#5405), so its
+// languages leave the EN Buffer channel once faces.js marks that account as existing.
+const facesOn = (list, service) => {
+	const set = new Set(list.filter((c) => c.service === service && c.face).map((c) => c.face));
+	const x = require('./brand-kit/faces').NETWORKS.find((n) => n.id === 'x');
+	if (service === 'twitter' && x && x.exists.es) set.add('es');
+	return set;
+};
 // Queued or sent on any profile of the network: either face has it.
 const onNetwork = (book, name, slot) =>
 	(book.posts[name] || []).some((e) => e.channel === slot && (e.result === 'queued' || e.result === 'sent'));
@@ -782,6 +788,8 @@ function rerouteTargets(index, items, book, list, now, root = ROOT) {
 		if (face === item.face) continue;
 		const to = list.find((c) => c.service === item.service && c.face === face && !c.isQueuePaused);
 		if (to) out.push({ item, name, to, profile: to.service + (to.name ? ' (' + to.name + ')' : '') });
+		else if (item.service === 'twitter' && face === 'es')
+			out.push({ item, name, to: null, profile: 'x (qaurlreview)', off: true });
 	}
 	return out;
 }
@@ -841,7 +849,7 @@ async function reroute(dry, max) {
 	);
 	let moved = 0;
 	let failed = 0;
-	for (const { item, name, to, profile } of moves.slice(0, max)) {
+	for (const { item, name, to, profile, off } of moves.slice(0, max)) {
 		const label = name + ' ' + item.node.dueAt + ' ' + item.profile + ' -> ' + profile;
 		if (dry) {
 			console.log('  would move ' + label);
@@ -849,6 +857,27 @@ async function reroute(dry, max) {
 		}
 		const checked = new Date().toISOString();
 		try {
+			if (off) {
+				const del = (
+					await gql(
+						'mutation($input: DeletePostInput!) { deletePost(input: $input) { __typename ... on DeletePostSuccess { id } ... on MutationError { message } } }',
+						{ input: { id: item.node.id } }
+					)
+				).deletePost;
+				if (!del.id) throw new Error('delete ' + item.node.id + ': ' + (del.message || del.__typename));
+				ledger.record(book, name, {
+					channel: item.slot,
+					profile: item.profile,
+					id: item.node.id,
+					at: item.node.dueAt,
+					result: 'moved',
+					error: 'Moved off Buffer to ' + profile,
+					checked,
+				});
+				moved += 1;
+				console.log('  moved ' + label);
+				continue;
+			}
 			const copy = ledger.find(book, name, item.slot, profile);
 			if (!(copy && copy.id && copy.result === 'queued')) {
 				const input = Object.assign(editInput(item.node, item.node.dueAt), { channelId: to.id });

@@ -51,7 +51,7 @@ import kotlinx.serialization.json.JsonPrimitive
 
 /** Jarvis > Engagement (#1988): the scout's posts in our field, its plan, and the replies waiting for Carlos. */
 object Engagement {
-    val LIMIT = mapOf("bluesky" to 300, "mastodon" to 500, "youtube" to 500, "x" to 280, "linkedin" to 1200, "facebook" to 1000, "instagram" to 1000, "threads" to 500, "tiktok" to 150, "telegram" to 1000, "reddit" to 1500)
+    val LIMIT = mapOf("bluesky" to 300, "mastodon" to 500, "youtube" to 500, "x" to 280, "x_es" to 280, "linkedin" to 1200, "facebook" to 1000, "instagram" to 1000, "threads" to 500, "tiktok" to 150, "telegram" to 1000, "reddit" to 1500)
     val ACTIONS = listOf("like", "repost", "follow", "reply")
     /** The daily caps in Settings: the four actions, and joins on Telegram and Reddit (#2614). */
     val CAPS = ACTIONS + "join"
