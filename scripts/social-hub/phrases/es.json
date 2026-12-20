@@ -1559,6 +1559,10 @@
   "text": "La matriz de brecha de contenido recomienda ⟦1⟧ fusiones, ⟦2⟧ redirecciones y ⟦3⟧ reescrituras, y los rastreadores de búsqueda y respuestas de IA pueden leer la página de inicio.",
   "machine": true
  },
+ "Content gap matrix: no merge, redirect or rewrite actions among indexable crawl pages, and AI answer and search crawlers may read the start page.": {
+  "text": "Matriz de brechas de contenido: no se permiten acciones de fusión, redirección o reescritura entre páginas de rastreo indexables, y los rastreadores de búsqueda y respuesta de IA pueden leer la página de inicio.",
+  "machine": true
+ },
  "Content-Encoding and SEO:": {
   "text": "Codificación de contenido y SEO:",
   "machine": true

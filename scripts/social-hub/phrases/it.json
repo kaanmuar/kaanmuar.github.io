@@ -1124,6 +1124,10 @@
   "text": "La matrice dei gap di contenuto consiglia ⟦1⟧ unioni, ⟦2⟧ reindirizzamenti e ⟦3⟧ riscritture e i crawler di risposta e di ricerca dell'IA possono leggere la pagina iniziale.",
   "machine": true
  },
+ "Content gap matrix: no merge, redirect or rewrite actions among indexable crawl pages, and AI answer and search crawlers may read the start page.": {
+  "text": "Matrice dei gap di contenuto: nessuna azione di unione, reindirizzamento o riscrittura tra le pagine di scansione indicizzabili e i crawler di risposta e di ricerca dell'IA possono leggere la pagina iniziale.",
+  "machine": true
+ },
  "Content-Security-Policy-Report-Only: default-src 'self'; img-src 'self' data: https:; report-to csp.": "Content-Security-Policy-Report-Only: default-src 'self'; img-src 'self' data: https:; report-to csp.",
  "Content-Security-Policy, X-Content-Type-Options, Referrer-Policy, and Permissions-Policy.": "Content-Security-Policy, X-Content-Type-Options, Referrer-Policy e Permissions-Policy.",
  "Contraloría's sitemap sits on port ⟦1⟧.": "La sitemap della Contraloría sta sulla porta ⟦1⟧.",
@@ -1484,6 +1488,10 @@
  "Give every page a unique title of about ⟦1⟧ characters: the page first, the site second.": "Dai a ogni pagina un titolo unico di circa ⟦1⟧ caratteri: prima la pagina, poi il sito.",
  "Give every page a unique title of about ⟦1⟧ characters: the page first, the site…": {
   "text": "Assegna a ogni pagina un titolo univoco di circa ⟦1⟧ caratteri: prima la pagina, il sito...",
+  "machine": true
+ },
+ "Give every page a unique title of about ⟦1⟧ characters: the page first, the…": {
+  "text": "Assegna a ogni pagina un titolo univoco di circa ⟦1⟧ caratteri: prima la pagina, poi...",
   "machine": true
  },
  "Give every page a unique title of about ⟦1⟧ characters: the page first…": {

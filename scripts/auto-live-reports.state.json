@@ -1000,9 +1000,5 @@
   "seo-broken-links",
   "an-firing"
  ],
- "socialPending": {
-  "batch": "auto-2026-12-20",
-  "count": 12,
-  "at": "2026-12-20T00:22:19.037Z"
- }
+ "socialPending": null
 }

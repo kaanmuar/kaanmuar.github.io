@@ -1152,6 +1152,10 @@
   "text": "La matrice d'écart de contenu recommande ⟦1⟧ fusions, ⟦2⟧ redirections et ⟦3⟧ réécritures, et les robots de réponse et de recherche IA peuvent lire la page de démarrage.",
   "machine": true
  },
+ "Content gap matrix: no merge, redirect or rewrite actions among indexable crawl pages, and AI answer and search crawlers may read the start page.": {
+  "text": "Matrice d'écart de contenu : aucune action de fusion, de redirection ou de réécriture entre les pages d'exploration indexables, et les robots d'exploration et de recherche IA peuvent lire la page de démarrage.",
+  "machine": true
+ },
  "Content-Security-Policy-Report-Only: default-src 'self'; img-src 'self' data: https:; report-to csp.": "Content-Security-Policy-Report-Only: default-src 'self'; img-src 'self' data: https:; report-to csp.",
  "Content-Security-Policy, X-Content-Type-Options, Referrer-Policy, and Permissions-Policy.": "Content-Security-Policy, X-Content-Type-Options, Referrer-Policy et Permissions-Policy.",
  "Contraloría's sitemap sits on port ⟦1⟧.": "Le sitemap de la Contraloría est sur le port ⟦1⟧.",

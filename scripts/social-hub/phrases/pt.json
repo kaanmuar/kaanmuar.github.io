@@ -1204,6 +1204,10 @@
   "text": "A matriz de lacuna de conteúdo recomenda ⟦1⟧ mesclagens, ⟦2⟧ redirecionamentos e ⟦3⟧ reescritas, e respostas de IA e rastreadores de pesquisa podem ler a página inicial.",
   "machine": true
  },
+ "Content gap matrix: no merge, redirect or rewrite actions among indexable crawl pages, and AI answer and search crawlers may read the start page.": {
+  "text": "Matriz de lacunas de conteúdo: nenhuma ação de mesclagem, redirecionamento ou reescrita entre páginas de rastreamento indexáveis, e os rastreadores de resposta e pesquisa de IA podem ler a página inicial.",
+  "machine": true
+ },
  "Content-Security-Policy-Report-Only: default-src 'self'; img-src 'self' data: https:; report-to csp.": "Content-Security-Policy-Report-Only: default-src 'self'; img-src 'self' data: https:; report-to csp.",
  "Content-Security-Policy, X-Content-Type-Options, Referrer-Policy, and Permissions-Policy.": "Content-Security-Policy, X-Content-Type-Options, Referrer-Policy e Permissions-Policy.",
  "Contraloría's sitemap sits on port ⟦1⟧.": "O sitemap da Contraloría fica na porta ⟦1⟧.",

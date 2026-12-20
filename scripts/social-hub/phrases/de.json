@@ -1184,6 +1184,10 @@
   "text": "Die Inhaltslückenmatrix empfiehlt ⟦1⟧ Zusammenführungen, ⟦2⟧ Weiterleitungen und ⟦3⟧ Umschreibungen, und KI-Antwort- und Suchcrawler können die Startseite lesen.",
   "machine": true
  },
+ "Content gap matrix: no merge, redirect or rewrite actions among indexable crawl pages, and AI answer and search crawlers may read the start page.": {
+  "text": "Inhaltslückenmatrix: Keine Zusammenführungs-, Umleitungs- oder Umschreibeaktionen zwischen indexierbaren Crawling-Seiten, und KI-Antwort- und Suchcrawler können die Startseite lesen.",
+  "machine": true
+ },
  "Content-Security-Policy-Report-Only: default-src 'self'; img-src 'self' data: https:; report-to csp.": "Content-Security-Policy-Report-Only: default-src 'self'; img-src 'self' data: https:; report-to csp.",
  "Content-Security-Policy, X-Content-Type-Options, Referrer-Policy, and Permissions-Policy.": "Content-Security-Policy, X-Content-Type-Options, Referrer-Policy und Permissions-Policy.",
  "Contraloría's sitemap sits on port ⟦1⟧.": "Die Sitemap der Contraloría liegt auf Port ⟦1⟧.",
