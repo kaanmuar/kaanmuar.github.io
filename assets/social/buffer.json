@@ -38776,7 +38776,7 @@
   },
   "auto-2026-12-20": {
    "since": "2026-12-20T01:19:44.756Z",
-   "error": "Buffer's 30d limit is spent; it frees up in 10 h. Buffer 429: [{\"message\":\"Too many requests from this client. Please try again later. You can raise your Buffer API limit: https://publish.buffer.com/settings/api?cta=publicApi-rateLimit-hint-upgrade-1&upgradePathName=apiRateLimit-upgrade You've hit your plan limit, but your project doesn't have to stop here. To"
+   "error": "Buffer's 30d limit is spent; it frees up in 8 h. Buffer 429: [{\"message\":\"Too many requests from this client. Please try again later. You can raise your Buffer API limit: https://publish.buffer.com/settings/api?cta=publicApi-rateLimit-hint-upgrade-1&upgradePathName=apiRateLimit-upgrade You've hit your plan limit, but your project doesn't have to stop here. To"
   }
  }
 }
