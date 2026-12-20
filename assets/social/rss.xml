@@ -484,26 +484,6 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/32-u-bebakids-me.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
-      <title>berlin-klimatechnik.de: 45. The gap: HSTS.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-21/44-u-berlin-klimatechnik-de.html</link>
-      <guid isPermaLink="false">auto-2026-11-21/44-u-berlin-klimatechnik-de</guid>
-      <pubDate>Sat, 19 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every page has a title, and AI answer and search crawlers may read the start page. But HSTS is not sent.
-
-Takeaway: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
-
-One automated analysis of public pages on 21 Nov 2026, requested through QA-lab URL Review. An opening read, not a final call.
-Report: https://carlosandmunoz.com/qa-review.html?live=u-berlin-klimatechnik-de
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #CyberSecurity #DevOps #QA #HSTS #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/44-u-berlin-klimatechnik-de.jpg" length="233896" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/44-u-berlin-klimatechnik-de.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
       <title>bokeplik.com: 52. The gap: HSTS.</title>
       <link>https://carlosandmunoz.com/social/auto-2026-11-22/27-u-bokeplik-com.html</link>
       <guid isPermaLink="false">auto-2026-11-22/27-u-bokeplik-com</guid>
@@ -924,6 +904,21 @@ https://www.cve.org/CVERecord?id=CVE-2026-155111</description>
 Via CISA KEV, by Mitel, 2026-12-18.
 
 https://www.cve.org/CVERecord?id=CVE-2026-155112</description>
+      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>CVE-2026-155117: MiCollab — Mitel MiCollab Untrusted Search Path Vulnerability</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-155117-micollab-mitel-micollab-untrusted-search-pat.html</link>
+      <guid isPermaLink="false">pick/cve-2026-155117-micollab-mitel-micollab-untrusted-search-pat</guid>
+      <pubDate>Sat, 19 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>Mitel MiCollab contains an untrusted search path vulnerability in the NuPoint Unified Messaging (NPM) component that could allow an authenticated local attacker to execute arbitrary commands with elevated privileges due to improper validation of externally supplied configuration files.
+
+Via CISA KEV, by Mitel, 2026-12-18.
+
+https://www.cve.org/CVERecord?id=CVE-2026-155117</description>
       <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
     </item>
