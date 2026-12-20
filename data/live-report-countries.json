@@ -1857,6 +1857,19 @@
    ],
    "at": "2026-11-27"
   },
+  "attikocasa.com": {
+   "country": "PR",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PR",
+    "schema.org addressCountry PR (legal/contact page)",
+    "phone +1-787-745-1965",
+    "phone +1-787-745-1965 (legal/contact page)"
+   ],
+   "at": "2026-12-20"
+  },
   "auca.kg": {
    "country": "KG",
    "scope": "country",
@@ -1979,6 +1992,31 @@
    ],
    "at": "2026-11-20"
   },
+  "autocentromas.com": {
+   "country": "PR",
+   "scope": "country",
+   "confidence": 0.92,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PR",
+    "phone +1 787 999 9888",
+    "written in es, spoken in PR"
+   ],
+   "at": "2026-12-20"
+  },
+  "autocentrotoyota.com": {
+   "country": "PR",
+   "scope": "country",
+   "confidence": 0.92,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PR",
+    "schema.org addressCountry PR (legal/contact page)",
+    "phone +1 787 999 9112",
+    "phone +1 787 999 9112 (legal/contact page)"
+   ],
+   "at": "2026-12-20"
+  },
   "autodealpanama.com": {
    "country": "PA",
    "scope": "country",
@@ -2025,6 +2063,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-10"
+  },
+  "autoshow65.com": {
+   "country": "PR",
+   "scope": "country",
+   "confidence": 0.92,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PR",
+    "schema.org addressCountry PR (legal/contact page)",
+    "phone +1 787 493 9306",
+    "phone +1 787 493 9306 (legal/contact page)"
+   ],
+   "at": "2026-12-20"
   },
   "autosmediterraneo.com": {
    "country": "ES",
@@ -2558,6 +2609,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-15"
+  },
+  "bitstop.co": {
+   "country": "US",
+   "scope": "country",
+   "confidence": 0.93,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry US",
+    "schema.org addressCountry US (legal/contact page)",
+    "phone +1-855-524-8786",
+    "phone +1-855-524-8786 (legal/contact page)"
+   ],
+   "at": "2026-12-20"
   },
   "blackboard.com": {
    "country": "",
@@ -5256,6 +5320,19 @@
    ],
    "at": "2026-11-13"
   },
+  "crowley.com": {
+   "country": "US",
+   "scope": "country",
+   "confidence": 0.87,
+   "by": "signals",
+   "evidence": [
+    "phone +15102517500 (legal/contact page)",
+    "RDAP registrant in US",
+    "written in en, spoken in US",
+    "locale en-US"
+   ],
+   "at": "2026-12-20"
+  },
   "crqelectric.net": {
    "country": "PR",
    "scope": "country",
@@ -6177,6 +6254,19 @@
    ],
    "at": "2026-11-12"
   },
+  "designereyes.com": {
+   "country": "US",
+   "scope": "country",
+   "confidence": 0.93,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry US",
+    "phone +1-877-720-8393",
+    "written in en, spoken in US",
+    "locale en-US"
+   ],
+   "at": "2026-12-20"
+  },
   "designerlo.com": {
    "country": "PY",
    "scope": "country",
@@ -6976,6 +7066,19 @@
     "phone +320489891740"
    ],
    "at": "2026-11-09"
+  },
+  "ebenezerauto.com": {
+   "country": "PR",
+   "scope": "country",
+   "confidence": 0.92,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PR",
+    "schema.org addressCountry PR (legal/contact page)",
+    "phone +1 787 710 7744",
+    "phone +1 787 710 7744 (legal/contact page)"
+   ],
+   "at": "2026-12-20"
   },
   "ecoair.solutions": {
    "country": "CR",
@@ -8537,6 +8640,32 @@
    ],
    "at": "2026-11-16"
   },
+  "farmaciacorona.com": {
+   "country": "AR",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry AR",
+    "phone +54 264 421-2196",
+    "phone +542644212196 (legal/contact page)",
+    "Google Maps link in AR"
+   ],
+   "at": "2026-12-20"
+  },
+  "farmaciacuyo.com": {
+   "country": "AR",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry AR",
+    "schema.org addressCountry AR (legal/contact page)",
+    "phone +54 9 2646 71-5147",
+    "phone +54 9 2646 71-5147 (legal/contact page)"
+   ],
+   "at": "2026-12-20"
+  },
   "faroluxurygourmet.com": {
    "country": "PE",
    "scope": "country",
@@ -9911,6 +10040,19 @@
    ],
    "at": "2026-11-09"
   },
+  "goldsteinconstrucciones.com": {
+   "country": "AR",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry AR",
+    "phone +549 0264 4204011",
+    "address names AR (legal/contact page)",
+    "written in es, spoken in AR"
+   ],
+   "at": "2026-12-20"
+  },
   "golfgenius.com": {
    "country": "US",
    "scope": "country",
@@ -11032,6 +11174,18 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-16"
+  },
+  "hpgstore.com": {
+   "country": "PR",
+   "scope": "country",
+   "confidence": 0.94,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PR",
+    "phone +17872770808",
+    "hreflang PR"
+   ],
+   "at": "2026-12-20"
   },
   "hptu.org": {
    "country": "CO",
@@ -12913,6 +13067,17 @@
    ],
    "at": "2026-12-18"
   },
+  "lamasia1940.com": {
+   "country": "AR",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry AR",
+    "written in es, spoken in AR"
+   ],
+   "at": "2026-12-20"
+  },
   "langhamhotels.com": {
    "country": "",
    "scope": "worldwide",
@@ -13430,6 +13595,19 @@
     "written in en, spoken in US"
    ],
    "at": "2026-11-09"
+  },
+  "logisticstransportpr.com": {
+   "country": "PR",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PR",
+    "phone +1 (939) 358-3224",
+    "phone +1 (939) 358-3224 (legal/contact page)",
+    "written in es, spoken in PR"
+   ],
+   "at": "2026-12-20"
   },
   "logolabstudiocr.com": {
    "country": "CR",
@@ -14426,6 +14604,19 @@
    ],
    "at": "2026-11-15"
   },
+  "milanesthetic.com": {
+   "country": "PR",
+   "scope": "country",
+   "confidence": 0.91,
+   "by": "signals",
+   "evidence": [
+    "phone +17875676769 (legal/contact page)",
+    "Google Maps link in PR (legal/contact page)",
+    "address names PR (legal/contact page)",
+    "written in es, spoken in PR"
+   ],
+   "at": "2026-12-20"
+  },
   "milifeghana.com": {
    "country": "GH",
    "scope": "country",
@@ -15076,6 +15267,19 @@
     "written in es, spoken in PA"
    ],
    "at": "2026-11-10"
+  },
+  "multinationalpr.com": {
+   "country": "PR",
+   "scope": "country",
+   "confidence": 0.94,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PR",
+    "schema.org addressCountry PR (legal/contact page)",
+    "Google Maps link in PR (legal/contact page)",
+    "address names PR"
+   ],
+   "at": "2026-12-20"
   },
   "multinversioneslapaz.com": {
    "country": "SV",
@@ -17122,6 +17326,17 @@
    ],
    "at": "2026-11-13"
   },
+  "pinktreepr.com": {
+   "country": "US",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry US",
+    "written in en, spoken in US"
+   ],
+   "at": "2026-12-20"
+  },
   "pirouline.com": {
    "country": "US",
    "scope": "country",
@@ -17792,6 +18007,16 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-15"
+  },
+  "powerhousegympr.com": {
+   "country": "PR",
+   "scope": "country",
+   "confidence": 0.85,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PR"
+   ],
+   "at": "2026-12-20"
   },
   "ppsspp.org": {
    "country": "",
@@ -19053,6 +19278,19 @@
    ],
    "at": "2026-11-15"
   },
+  "rockitcoin.com": {
+   "country": "US",
+   "scope": "country",
+   "confidence": 0.93,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry US",
+    "schema.org addressCountry US (legal/contact page)",
+    "phone +1-888-702-4826",
+    "phone +1-888-702-4826 (legal/contact page)"
+   ],
+   "at": "2026-12-20"
+  },
   "rodriguezyachts.com": {
    "country": "FR",
    "scope": "country",
@@ -19739,6 +19977,19 @@
     "address names NI (legal/contact page)"
    ],
    "at": "2026-12-19"
+  },
+  "segurosrivadavia.com": {
+   "country": "AR",
+   "scope": "country",
+   "confidence": 0.86,
+   "by": "signals",
+   "evidence": [
+    "phone +54 9 11-3989-8000 (legal/contact page)",
+    "address names AR",
+    "address names AR (legal/contact page)",
+    "RDAP registrant in AR"
+   ],
+   "at": "2026-12-20"
   },
   "selectric.com.pa": {
    "country": "PA",
@@ -21290,6 +21541,16 @@
    ],
    "at": "2026-11-09"
   },
+  "studio1756.com": {
+   "country": "PR",
+   "scope": "country",
+   "confidence": 0.85,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PR"
+   ],
+   "at": "2026-12-20"
+  },
   "studiodentalny.com": {
    "country": "US",
    "scope": "country",
@@ -22779,6 +23040,19 @@
     "written in es, spoken in EC"
    ],
    "at": "2026-11-09"
+  },
+  "totalequipmentrentals.com": {
+   "country": "PR",
+   "scope": "country",
+   "confidence": 0.9,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PR",
+    "written in es, spoken in PR",
+    "hreflang PR",
+    "hreflang PR (legal/contact page)"
+   ],
+   "at": "2026-12-20"
   },
   "tournamentsoftware.com": {
    "country": "",

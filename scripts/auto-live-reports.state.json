@@ -1,5 +1,5 @@
 {
- "since": "2026-12-20T00:21:02.699Z",
+ "since": "2026-12-20T11:00:41.652Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
@@ -70,7 +70,7 @@
   "portal.upb.edu.co": "2026-11-03",
   "iteso.mx": "2026-12-10",
   "sp.senai.br": "2026-11-03",
-  "platzi.com": "2026-11-03",
+  "platzi.com": "2026-12-20",
   "hneu.edu.ua": "2026-11-03",
   "vitibet.com": "2026-11-03",
   "webjuice.ie": "2026-11-03",
@@ -991,14 +991,29 @@
   "pfu.gov.ua": "2026-12-20",
   "ph.fo": "2026-12-20",
   "pisos.com": "2026-12-20",
-  "philenews.com": "2026-12-20"
+  "philenews.com": "2026-12-20",
+  "pisshamster.com": "2026-12-20",
+  "pitt.edu": "2026-12-20",
+  "pj.poder-judicial.go.cr": "2026-12-20",
+  "pkelectricnyc.com": "2026-12-20",
+  "plenti.com.co": "2026-12-20",
+  "plombier-autourdemoi.fr": "2026-12-20",
+  "plombier-emmanuel-charbonnel-paris.fr": "2026-12-20",
+  "plombier-lucas.be": "2026-12-20",
+  "plombier-paris18.fr": "2026-12-20",
+  "plombier-sr-paris.fr": "2026-12-20",
+  "plombier-urgent.be": "2026-12-20"
  },
  "recent": [
-  "a11y-alt",
   "a11y-labels",
-  "an-consent",
-  "seo-broken-links",
-  "an-firing"
+  "geo-entity",
+  "seo-description-missing",
+  "a11y-labels",
+  "seo-broken-links"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2026-12-20",
+  "count": 12,
+  "at": "2026-12-20T11:03:57.948Z"
+ }
 }
