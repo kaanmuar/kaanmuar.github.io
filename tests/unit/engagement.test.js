@@ -692,7 +692,7 @@ test("a scout run stores the field's posts, plans actions, pushes reply drafts, 
 	assert.equal(src.networks.find((n) => n.network === 'linkedin').reads, 'Mac browser, not set up');
 	assert.ok(
 		src.needs.some((n) =>
-			/X, LinkedIn, Facebook, Instagram, Threads, TikTok, Telegram and Reddit wait for the Mac's browser agent/.test(n)
+			/X, X ES, LinkedIn, Facebook, Instagram, Threads, TikTok, Telegram and Reddit wait for the Mac's browser agent/.test(n)
 		)
 	);
 });

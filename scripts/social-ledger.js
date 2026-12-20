@@ -35,6 +35,7 @@ const FACEBOOK = 'assets/social/facebook.json';
 const OPEN_SOCIAL = 'assets/social/open-social.json';
 const DEVTO = 'assets/social/devto.json';
 const QIITA = 'assets/social/qiita.json';
+const X = 'assets/social/x.json';
 // moved: taken off this profile and queued on the other face's (scripts/face-route.js, #2310).
 const FINAL = new Set(['sent', 'failed', 'moved']);
 const FIELDS = ['channel', 'profile', 'id', 'at', 'result', 'error', 'url', 'checked', 'slot', 'hash'];
@@ -230,6 +231,7 @@ module.exports = {
 	OPEN_SOCIAL,
 	DEVTO,
 	QIITA,
+	X,
 	empty,
 	read,
 	write,
