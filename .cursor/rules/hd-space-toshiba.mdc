@@ -1,0 +1,12 @@
+---
+description: Mac HD is tight — generated bulk always goes to the ToshibaSSD external drive
+alwaysApply: true
+---
+# HD space: ToshibaSSD
+Carlos, 2026-12-19: generated bulk always goes to `/Volumes/ToshibaSSD`.
+
+- Cards, flyers, SVGs, renders, video, PDFs, scout media: `/Volumes/ToshibaSSD/Media/` (`Media/posts-scout/<date>/` for the posts scout).
+- Cold leftovers: `/Volumes/ToshibaSSD/Archives/`.
+- Never put home, Cursor data, or active git checkouts/worktrees on that drive. The Mac must stay usable if it is ejected.
+- If the drive is not mounted, skip bulky writes on the internal disk and say so.
+- Keep Pages light: do not commit bulky media into `assets/` or `media/` (`pages-weight.mdc`).

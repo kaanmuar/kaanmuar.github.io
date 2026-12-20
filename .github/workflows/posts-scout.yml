@@ -1,0 +1,81 @@
+# Daily (#5404): draft 2D/3D posts, cards, flyers, stories, covers and carousels
+# for every wired network and every topic we publish, correlated with trending tags.
+# Writes assets/social/posts-scout.json only. Jarvis Scouts shows the report.
+# This job NEVER posts to any network, NEVER sets approved, and NEVER auto-approves.
+# Schedule: functions/ops-schedule.js.
+
+name: Posts scout
+
+on:
+  schedule:
+    - cron: '17 15 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: posts-scout
+  cancel-in-progress: false
+
+jobs:
+  drafts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ssh-key: ${{ secrets.LIVE_REPORTS_DEPLOY_KEY }}
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+      - name: Firestore credentials for scout-learn
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          set -euo pipefail
+          if [ -n "${FIREBASE_SERVICE_ACCOUNT:-}" ]; then
+            printf '%s' "$FIREBASE_SERVICE_ACCOUNT" >"$RUNNER_TEMP/firebase-sa.json"
+            echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/firebase-sa.json" >>"$GITHUB_ENV"
+          else
+            echo "::warning::FIREBASE_SERVICE_ACCOUNT missing; posts learn lands via posts-scout-data → Jarvis github-work (#5090)."
+          fi
+      - name: Write 2D/3D post drafts only
+        id: scout
+        run: |
+          set -euo pipefail
+          node scripts/trending-tags.js --if-stale || true
+          node scripts/posts-scout.js
+          if [ -f assets/social/posts-scout.json ]; then
+            echo "count=$(node -e 'const q=require("./assets/social/posts-scout.json"); process.stdout.write(String((q.drafts||[]).length))')" >> "$GITHUB_OUTPUT"
+          else
+            echo "count=0" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Save scout learn memory
+        if: success()
+        run: bash scripts/scout-learn-push.sh posts posts-scout-data "Posts scout learn (#5404)"
+      - name: Commit draft queue only
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add assets/social/posts-scout.json
+          if git diff --cached --quiet; then
+            echo "No posts scout changes."
+            exit 0
+          fi
+          git commit -q -m "Posts scout: ${{ steps.scout.outputs.count }} drafts in queue [skip ci]" \
+            -m "Draft-only (#5404). Never posts; Carlos reviews in Jarvis Scouts."
+          for attempt in 1 2 3 4 5; do
+            git push origin HEAD:main && break
+            if [ "$attempt" = 5 ]; then echo "::error::main kept moving; posts scout drafts were not pushed."; exit 1; fi
+            sleep $((attempt * 5))
+            DATA=$(git rev-parse HEAD)
+            git fetch -q --depth=1 origin main
+            git reset -q --hard FETCH_HEAD
+            if ! git cherry-pick -X theirs "$DATA"; then
+              [ -z "$(git status --porcelain)" ] || exit 1
+              echo "main already has these posts scout drafts."; exit 0
+            fi
+          done

@@ -168,7 +168,7 @@ test('scout health seeds from live site artifacts when learn is empty (#5090)', 
 });
 
 test('LEARN_BRANCHES covers the scouts that ship without FIREBASE_SA (#5090)', () => {
-	for (const id of ['tool', 'field-sweep', 'trending', 'buffer-media', 'repo-clones', 'hound', 'promoter']) {
+	for (const id of ['tool', 'field-sweep', 'trending', 'buffer-media', 'repo-clones', 'hound', 'promoter', 'posts']) {
 		assert.ok(Learn.LEARN_BRANCHES[id], 'missing learn branch for ' + id);
 		assert.match(Learn.LEARN_BRANCHES[id].branch, /data$/);
 		assert.match(Learn.LEARN_BRANCHES[id].file, /\.json$/);
@@ -182,6 +182,7 @@ test('CI workflows push learn onto data branches when FIREBASE_SA is missing (#5
 		['scout-trending-drafts.yml', 'trending', 'trending-scout-data'],
 		['buffer-media-scout.yml', 'buffer-media', 'buffer-media-data'],
 		['repo-clone-scout.yml', 'repo-clones', 'repo-clone-scout-data'],
+		['posts-scout.yml', 'posts', 'posts-scout-data'],
 	];
 	for (const [file, scout, branch] of rows) {
 		const yml = fs.readFileSync(path.join(ROOT, '.github/workflows', file), 'utf8');
