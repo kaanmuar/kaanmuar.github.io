@@ -78,7 +78,7 @@ fun LearnScreen(s: UiState, vm: JarvisViewModel, modifier: Modifier = Modifier) 
 
         if (scouts.isEmpty() && open.isEmpty()) {
             Panel("Learn", id = "learn-empty") {
-                Muted("No scout has learned yet. After the next tool, engagement, field-sweep, trending, hound, buffer-media, promoter, agency-prospect, email-prospect, live-reports, pages-weight, marketing-health, repo-clones or posts run, lessons and questions land here (Firestore, private).")
+                Muted("No scout has learned yet. After the next tool, engagement, field-sweep, trending, hound, buffer-media, promoter, agency-prospect, email-prospect, live-reports, pages-weight, marketing-health, repo-clones, posts or holidays run, lessons and questions land here (Firestore, private).")
             }
             LearnCharts(board)
             LearnGuidesAppend(s, vm)

@@ -18,7 +18,7 @@ import * as GeoCost from './admin-jarvis-geo-cost.js?v=3283';
 import * as JarvisAi from './admin-jarvis-ai.js?v=4242';
 import * as Legal from './admin-jarvis-legal.js?v=4242';
 import * as Learn from './admin-jarvis-learn.js?v=4242';
-import * as Scouts from './admin-jarvis-scouts.js?v=5a1f1cfae5';
+import * as Scouts from './admin-jarvis-scouts.js?v=df7d868d75';
 
 const ENDPOINT = 'https://us-central1-carlosm-interactive-cv.cloudfunctions.net/jarvis';
 const DESK = 'https://us-central1-carlosm-interactive-cv.cloudfunctions.net/reviewUrl/desk';
