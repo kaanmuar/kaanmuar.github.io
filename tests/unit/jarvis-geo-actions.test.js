@@ -122,12 +122,11 @@ test('next actions: holidays soon, bounces, empty queues, the plan, then the res
 	const ids = list.map((a) => a.id);
 	assert.equal(ids[0], 'date-soon:BR:2026-11-15');
 	assert.deepEqual(list[0].do, {
-		type: 'calendar-pause',
-		label: 'Pause that day',
+		type: 'open',
+		label: 'Open Brazil',
 		cc: 'BR',
-		date: '2026-11-15',
-		name: 'Proclamação da República',
 	});
+	assert.match(list[0].title, /^Boost outreach in Brazil before /);
 	assert.equal(list[0].level, 'high');
 	assert.ok(!ids.some((id) => id.startsWith('date-soon:AO')), "a silent country's holiday is no action");
 
@@ -358,7 +357,7 @@ test('Ask gets the plan and the next actions in a few lines', () => {
 	assert.ok(a.plan.thisWeek.includes('Prospects reviewed: 6 of 40, behind'));
 	assert.ok(a.plan.toDate.includes('Paid unlocks: 2 of 30, behind'));
 	assert.equal(a.nextActions.length, 8);
-	assert.match(a.nextActions[0], /^Pause Brazil's campaigns for Proclamação da República: /);
+	assert.match(a.nextActions[0], /^Boost outreach in Brazil before Proclamação da República: /);
 	assert.equal(ga.askOf({ ok: false }), null);
 	assert.equal(ga.askOf(null), null);
 });

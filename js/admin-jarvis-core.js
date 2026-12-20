@@ -1354,8 +1354,8 @@
 			)
 			.map((c) => ({ id: c.id, name: c.name, share: Number(c.share) }));
 	}
-	/* The calendar's briefing lines: a holiday pause for each country whose campaigns would send into closed offices, the
-       pauses planned and running, and a themed campaign, routine or post ahead of a date, inside its warning window. */
+	/* The calendar's briefing lines: a pre-holiday outreach boost, leftover pauses to resume, and a themed campaign,
+       routine or post ahead of a date, inside its warning window. Campaigns are not paused on the holiday (#5403). */
 	function calendarLines(ext, now) {
 		const cal = ext.calendar;
 		if (!cal || cal.ok === false || !Array.isArray(cal.days)) return [];
@@ -1383,20 +1383,17 @@
 			if (n > Math.min(CALENDAR.horizon, Math.max(s.warnDays, Number(d.lead) || 0))) return;
 			const level = n <= s.remindDays ? 'warn' : 'info';
 			if (d.kind === 'holiday') {
-				if (d.weekend) return;
-				(d.ccs || []).forEach((cc) => {
-					const held = heldCampaigns(rows[cc], mk);
-					if (!held.length || taken.has(cc + '-' + d.date) || pausing >= 6) return;
-					pausing++;
-					const name = (d.local && d.local[cc]) || d.name;
-					const after = d.after && d.after[cc];
-					lines.push({
-						level,
-						product: 'geo',
-						key: `calendar:pause:${cc}:${d.date}`,
-						title: `Pause ${held.length === 1 ? held[0].name : held.length + ' campaigns'} in ${country(cc)} for ${name} (${dayLabel(d.date)})`,
-						text: `${name} in ${country(cc)} on ${dayLabel(d.date)}, ${inDays(n)}: ${held.map((c) => `${c.name} (${c.share}% of its leads)`).join(', ')} would send into closed offices. Pause ${held.length === 1 ? 'it' : 'them'} that day${after ? ' and resume ' + dayLabel(after) : ''}.`,
-					});
+				if (d.weekend || pausing >= 6) return;
+				pausing++;
+				const name = d.name;
+				const where = (d.ccs || []).slice(0, 3).map(country).join(', ');
+				const extra = cal.boost && cal.boost.day === today ? Number(cal.boost.extraProspects) || 0 : 0;
+				lines.push({
+					level,
+					product: 'geo',
+					key: `calendar:boost:${d.date}:${d.name}`,
+					title: `Boost before ${name} (${dayLabel(d.date)})`,
+					text: `${name} in ${where || 'target markets'} is ${inDays(n)}. Raise outreach, marketing and posts before that day${extra ? '; today’s prospect boost is +' + extra : ''}. Campaigns keep sending on the holiday.`,
 				});
 				return;
 			}
@@ -2914,14 +2911,13 @@
 			click: 'gh-remove-worktree',
 			tab: 'github',
 		},
-		// #2989: country dates. A pause today runs at once, a later one waits for the daily job; resume runs at once.
+		// #5403: country dates boost outreach before the holiday. Resume still clears a leftover pause.
 		{
-			prefix: 'calendar:pause:',
+			prefix: 'calendar:boost:',
 			impact: 3,
 			levels: ['info', 'warn'],
 			title: (i) => i.title || i.text.slice(0, 110),
-			click: 'calendar-pause',
-			tab: 'geo',
+			tab: 'marketing',
 		},
 		{
 			prefix: 'calendar:resume:',

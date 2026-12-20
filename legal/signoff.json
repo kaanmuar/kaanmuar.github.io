@@ -735,11 +735,11 @@
 			"counselReviewedOn": "2026-11-19"
 		},
 		"national.outreach.5": {
-			"sha256": "288d939a1b25fb1ab4ca3a7fe41b430f7df8060eb6347438c0530e431e875bd0",
+			"sha256": "93e8c4d563a0dacc499646474c15094fc12b038e6e7e6f9fc3840f14be2a970d",
 			"signedOffBy": "Carlos A. Muñoz (owner)",
-			"signedOffOn": "2026-11-20",
-			"note": "Owner approved the current text on 2026-11-20; he reported on 2026-11-19 that counsel's read was done.",
-			"counselReviewedOn": "2026-11-19"
+			"signedOffOn": "2026-12-19",
+			"note": "Owner signed off and approved the holiday-boost wording: outreach is raised before a public holiday and campaigns keep sending on that day.",
+			"counselReviewedOn": null
 		},
 		"national.outreach.6": {
 			"sha256": "4627ad8f27bf66f33417d250c5f5cb80d791e2d35f42c4eb2e11679015063a80",

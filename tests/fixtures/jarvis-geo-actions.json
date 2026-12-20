@@ -132,14 +132,12 @@
     "id": "date-soon:BR:2026-11-15",
     "kind": "date-soon",
     "weight": 12,
-    "title": "Pause Brazil's campaigns for Proclamação da República",
-    "why": "Proclamação da República is in 2 days; 1 campaign sends there",
+    "title": "Boost outreach in Brazil before Proclamação da República",
+    "why": "Proclamação da República is in 2 days; raise prospects and posts before that day. Campaigns keep sending on the holiday",
     "do": {
-     "type": "calendar-pause",
-     "label": "Pause that day",
-     "cc": "BR",
-     "date": "2026-11-15",
-     "name": "Proclamação da República"
+     "type": "open",
+     "label": "Open Brazil",
+     "cc": "BR"
     },
     "level": "high"
    },
@@ -300,7 +298,7 @@
   "total": 19,
   "hash": "fcd639bba8",
   "ranked": "gemini",
-  "line": "Pause W1 E-pt Brazil now: 8% bounced, and Republic Day in 2 days means nothing lands anyway.",
+  "line": "Pause W1 E-pt Brazil now: 8% bounced, and boost Brazil before Proclamação da República in 2 days.",
   "at": "2026-11-12T16:00:00.000Z"
  }
 }

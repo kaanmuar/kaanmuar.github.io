@@ -183,44 +183,10 @@ test('source: Nager is asked once per country-year, cached in Firestore, and a c
 	assert.equal(asked.length, 4, 'the second read comes from jarvis_holidays');
 });
 
-test('auto-pause is off by default; on, it pauses only campaigns with at least half their leads in the country on holiday', () => {
+test('holiday pauses are off: the daily plan never pauses, and leftover pauses resume at once', () => {
 	const calendar = cal.build({ today: '2026-11-16', targets: ['MX', 'CO'], holidays: MX_HOLIDAY });
-	const off = cal.dailyPlan({ today: '2026-11-16', settings: {}, calendar, geo, pauses: [] });
-	assert.equal(off.pause.length, 0);
 	const on = cal.dailyPlan({ today: '2026-11-16', settings: { autoPause: true }, calendar, geo, pauses: [] });
-	assert.equal(on.pause.length, 1);
-	assert.deepEqual(
-		on.pause[0].campaigns.map((c) => c.id),
-		['c1']
-	);
-	assert.equal(on.pause[0].resumeOn, '2026-11-17');
-	assert.equal(on.pause[0].by, 'auto');
-	const live = cal.dailyPlan({
-		today: '2026-11-16',
-		settings: { autoPause: true },
-		calendar,
-		geo,
-		campaigns: [{ id: 'c1', status: 'paused' }],
-		pauses: [],
-	});
-	assert.equal(live.pause.length, 0, 'a campaign Marketing shows paused is left alone');
-	const again = cal.dailyPlan({
-		today: '2026-11-16',
-		settings: { autoPause: true },
-		calendar,
-		geo,
-		pauses: [{ id: 'MX-2026-11-16', status: 'paused', resumeOn: '2026-11-17' }],
-	});
-	assert.equal(again.pause.length, 0);
-});
-
-test('a 50% share counts, a paused campaign does not, and resume is due on the next business day', () => {
-	const calendar = cal.build({ today: '2026-12-08', targets: ['CO'], holidays: MX_HOLIDAY });
-	const on = cal.dailyPlan({ today: '2026-12-08', settings: { autoPause: true }, calendar, geo, pauses: [] });
-	assert.deepEqual(
-		on.pause.map((p) => p.campaigns.map((c) => c.id)),
-		[['c2']]
-	);
+	assert.equal(on.pause.length, 0);
 	const resume = cal.dailyPlan({
 		today: '2026-12-09',
 		settings: {},
@@ -232,27 +198,20 @@ test('a 50% share counts, a paused campaign does not, and resume is due on the n
 		],
 	});
 	assert.deepEqual(
-		resume.resume.map((p) => p.id),
-		['CO-2026-12-08']
+		resume.resume.map((p) => p.id).sort(),
+		['CO-2026-12-08', 'MX-2026-12-25']
 	);
 	const planned = cal.dailyPlan({
 		today: '2026-12-08',
 		settings: {},
 		calendar,
 		geo,
-		pauses: [
-			{ id: 'CO-2026-12-08', status: 'planned', date: '2026-12-08', resumeOn: '2026-12-09' },
-			{ id: 'MX-2026-11-16', status: 'planned', date: '2026-11-16', resumeOn: '2026-11-17' },
-		],
+		pauses: [{ id: 'CO-2026-12-08', status: 'planned', date: '2026-12-08', resumeOn: '2026-12-09' }],
 	});
-	assert.deepEqual(
-		planned.pause.map((p) => p.id),
-		['CO-2026-12-08'],
-		'a planned pause runs even with auto-pause off'
-	);
+	assert.equal(planned.pause.length, 0);
 	assert.deepEqual(
 		planned.expire.map((p) => p.id),
-		['MX-2026-11-16']
+		['CO-2026-12-08']
 	);
 });
 
@@ -267,7 +226,7 @@ test('reminders go out at the warning and the reminder day', () => {
 	});
 	assert.ok(
 		plan.remind.some((d) => d.name === 'Revolution Day'),
-		'14 days before a holiday with a campaign to pause'
+		'14 days before a holiday, to boost outreach'
 	);
 	const later = cal.dailyPlan({
 		today: '2026-11-13',
@@ -282,7 +241,7 @@ test('reminders go out at the warning and the reminder day', () => {
 	assert.match(msg.title, /^Dates ahead: /);
 });
 
-test('runDaily pauses, logs, pushes and resumes through the ops', async () => {
+test('runDaily does not pause on the holiday and resumes a leftover pause', async () => {
 	const db = fakeDb();
 	const calls = [],
 		logs = [],
@@ -299,111 +258,72 @@ test('runDaily pauses, logs, pushes and resumes through the ops', async () => {
 		},
 	};
 	const calendar = cal.build({ today: '2026-11-16', targets: ['MX'], holidays: MX_HOLIDAY });
+	await db.collection(cal.PAUSES).doc('MX-2026-11-16').set({
+		id: 'MX-2026-11-16',
+		cc: 'MX',
+		date: '2026-11-16',
+		name: 'Revolution Day',
+		status: 'paused',
+		open: true,
+		resumeOn: '2026-11-17',
+		campaigns: [{ id: 'c1', name: 'W1 B-es Mexico' }],
+	});
+	const pauses = await cal.readPauses(db);
 	const out = await cal.runDaily(
 		{ db, now: Date.parse('2026-11-16T12:40:00Z'), ops },
-		{ today: '2026-11-16', settings: { autoPause: true }, calendar, geo, pauses: [] }
+		{ today: '2026-11-16', settings: { autoPause: true }, calendar, geo, pauses }
 	);
-	assert.equal(out.paused, 1);
-	assert.deepEqual(calls, ['c1:pause']);
-	assert.equal(db.doc(cal.PAUSES, 'MX-2026-11-16').status, 'paused');
-	assert.equal(logs[0].action, 'calendar-pause');
-	assert.equal(logs[0].mode, 'auto');
-	assert.match(pushes[0].body, /W1 B-es Mexico/);
-	const pauses = await cal.readPauses(db);
-	const back = await cal.runDaily(
-		{ db, now: Date.parse('2026-11-17T12:40:00Z'), ops },
-		{ today: '2026-11-17', settings: { autoPause: true }, calendar, geo, pauses }
-	);
-	assert.equal(back.resumed, 1);
-	assert.deepEqual(calls, ['c1:pause', 'c1:activate']);
+	assert.equal(out.paused, 0);
+	assert.equal(out.resumed, 1);
+	assert.deepEqual(calls, ['c1:activate']);
 	assert.equal(db.doc(cal.PAUSES, 'MX-2026-11-16').status, 'resumed');
-	assert.equal(db.doc(cal.PAUSES, 'MX-2026-11-16').open, false);
+	assert.ok(pushes.some((m) => /Boost before|Dates ahead/.test(m.title)));
 });
 
-test("a proposal's button plans a later pause and runs today's at once", async () => {
+test("a pause proposal is refused; resume still clears a leftover pause", async () => {
 	const db = fakeDb();
-	const calls = [],
-		logs = [];
+	const calls = [];
 	const ops = {
 		campaign: async (id, action) => {
 			calls.push(id + ':' + action);
 		},
-		log: async (e) => {
-			logs.push(e);
-		},
+		log: async () => null,
 		push: async () => null,
 	};
 	const calendar = cal.build({ today: '2026-11-09', targets: ['MX'], holidays: MX_HOLIDAY });
 	const ctx = { db, now: Date.parse('2026-11-09T15:00:00Z'), ops, by: 'carlos' };
-	const out = await cal.clickAction(ctx, { proposal: 'calendar:pause:MX:2026-11-16' }, { calendar, geo });
-	assert.match(out.note, /W1 B-es Mexico will pause on Mon, Nov 16/);
-	assert.equal(calls.length, 0);
-	assert.equal(db.doc(cal.PAUSES, 'MX-2026-11-16').status, 'planned');
-	assert.equal(logs[0].status, 'waiting');
 	await assert.rejects(
-		() => cal.clickAction(ctx, { proposal: 'calendar:pause:MX:2026-11-20' }, { calendar, geo }),
-		/No public holiday/
+		() => cal.clickAction(ctx, { proposal: 'calendar:pause:MX:2026-11-16' }, { calendar, geo }),
+		/Holiday pauses are off/
 	);
-	const cancel = await cal.clickAction(ctx, { proposal: 'calendar:resume:MX:2026-11-16' }, { calendar, geo });
-	assert.match(cancel.note, /cancelled/);
-	assert.equal(db.doc(cal.PAUSES, 'MX-2026-11-16').status, 'cancelled');
-	assert.equal(db.doc(cal.PAUSES, 'MX-2026-11-16').open, false);
-	await assert.rejects(
-		() => cal.clickAction(ctx, { proposal: 'calendar:resume:MX:2026-11-16' }, { calendar, geo }),
-		/Nothing is paused/
-	);
-	const onDay = cal.build({
-		today: '2026-11-16',
-		targets: ['MX'],
-		holidays: MX_HOLIDAY,
-		settings: { autoPause: true },
+	await db.collection(cal.PAUSES).doc('MX-2026-11-16').set({
+		id: 'MX-2026-11-16',
+		status: 'paused',
+		open: true,
+		campaigns: [{ id: 'c1', name: 'W1 B-es Mexico' }],
+		name: 'Revolution Day',
 	});
-	const skipped = await cal.runDaily(Object.assign({}, ctx, { now: Date.parse('2026-11-16T12:40:00Z') }), {
-		today: '2026-11-16',
-		settings: { autoPause: true },
-		calendar: onDay,
-		geo,
-		pauses: [],
-	});
-	assert.equal(calls.length, 0, 'a cancelled holiday is not auto-paused');
-	assert.equal(skipped.paused, 0);
-	const today = cal.build({ today: '2026-11-16', targets: ['MX'], holidays: MX_HOLIDAY });
-	const db2 = fakeDb();
-	const now = await cal.clickAction(
-		Object.assign({}, ctx, { db: db2, now: Date.parse('2026-11-16T15:00:00Z') }),
-		{ proposal: 'calendar:pause:MX:2026-11-16' },
-		{ calendar: today, geo }
-	);
-	assert.equal(now.done, 1);
-	assert.deepEqual(calls, ['c1:pause']);
-	const res = await cal.clickAction(
-		Object.assign({}, ctx, { db: db2 }),
-		{ proposal: 'calendar:resume:MX:2026-11-16' },
-		{ calendar: today, geo }
-	);
+	const res = await cal.clickAction(ctx, { proposal: 'calendar:resume:MX:2026-11-16' }, { calendar, geo });
 	assert.equal(res.done, 1);
-	assert.deepEqual(calls, ['c1:pause', 'c1:activate']);
+	assert.deepEqual(calls, ['c1:activate']);
 });
 
-test('briefing: a holiday pause proposal, a themed campaign ahead of Buen Fin, and the resume line', () => {
+test('briefing: a holiday boost line, a themed campaign ahead of Buen Fin, and the resume line', () => {
 	const calendar = Object.assign(
 		{ ok: true },
 		cal.build({ today: '2026-11-09', targets: ['MX', 'CO'], holidays: MX_HOLIDAY })
 	);
 	const now = new Date('2026-11-09T15:00:00Z');
 	const items = core.briefing({ external: { calendar, geo }, now });
-	const pause = items.find((i) => i.key === 'calendar:pause:MX:2026-11-16');
-	assert.ok(pause, 'pause line');
-	assert.equal(pause.level, 'info');
-	assert.match(pause.text, /W1 B-es Mexico \(62% of its leads\)/);
-	assert.match(pause.text, /resume Tue, Nov 17/);
-	assert.ok(!items.some((i) => i.key.startsWith('calendar:pause:CO:')), 'Christmas is outside the 14-day window');
+	const boost = items.find((i) => String(i.key).startsWith('calendar:boost:') && /Revolution/.test(i.title));
+	assert.ok(boost, 'boost line');
+	assert.equal(boost.level, 'info');
+	assert.match(boost.text, /keep sending on the holiday/);
+	assert.ok(!items.some((i) => String(i.key).startsWith('calendar:pause:')));
+	assert.ok(!items.some((i) => String(i.key).startsWith('calendar:boost:') && /Christmas/.test(i.title)), 'Christmas is outside the 14-day window');
 	assert.ok(items.some((i) => i.key === 'calendar:campaign:buen-fin:2026-11-13'));
 	const proposals = core.proposalRules({ external: { calendar, geo }, now }, items);
-	const p = proposals.find((x) => x.key === 'calendar:pause:MX:2026-11-16');
-	assert.equal(p.click, 'calendar-pause');
-	assert.match(p.title, /^Pause W1 B-es Mexico in Mexico for Día de la Revolución/);
-	assert.deepEqual(core.proposalRun(p), { action: 'calendar-pause', label: 'Pause over the holiday' });
+	assert.equal(proposals.find((x) => x.key === boost.key).tab, 'marketing');
 	assert.equal(proposals.find((x) => x.key === 'calendar:campaign:buen-fin:2026-11-13').tab, 'marketing');
 	const paused = Object.assign({}, calendar, {
 		pauses: [

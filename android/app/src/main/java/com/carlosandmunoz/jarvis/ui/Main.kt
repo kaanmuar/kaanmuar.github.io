@@ -654,10 +654,9 @@ fun SettingsScreen(s: UiState, vm: JarvisViewModel, lockOn: Boolean, setLock: (B
             if (settings != null) Panel("Country dates") {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
-                        Text("Pause campaigns over holidays on their own")
-                        Muted("Campaigns sending with at least half their leads in a country pause on its public holiday and resume the next business day, at the 07:40 (Bogotá) daily job. Logged under Actions and pushed. Off, Jarvis proposes it and you tap.")
+                        Text("Boost outreach before holidays")
+                        Muted("Campaigns keep sending on the holiday. The holiday scout raises the daily prospect target in the days before, and grows that boost once a day.")
                     }
-                    Switch(calendar.autoPause, { on -> calendar = calendar.copy(autoPause = on); save(settings) }, enabled = "settings" !in s.running)
                 }
                 Muted("Warn this many days ahead")
                 Row(verticalAlignment = Alignment.CenterVertically) {

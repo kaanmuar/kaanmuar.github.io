@@ -27,6 +27,7 @@ const SCOUTS = [
 	'repo-clones',
 	'marketing-health',
 	'email-prospect',
+	'holidays',
 ];
 const ASK_EVERY_MS = {
 	tool: 5 * DAY,
@@ -43,6 +44,7 @@ const ASK_EVERY_MS = {
 	'repo-clones': 5 * DAY,
 	'marketing-health': 1 * DAY,
 	'email-prospect': 1 * DAY,
+	holidays: 1 * DAY,
 };
 
 /** Private data branches Jarvis github-work pulls into Firestore when FIREBASE_SA is missing (#5090 / #4714). */
@@ -155,6 +157,12 @@ const OPTIONS = {
 		{ id: 'expand-wave', label: 'Expand wave' },
 		{ id: 'later', label: 'Ask later' },
 	],
+	holidays: [
+		{ id: 'keep-growing', label: 'Keep growing' },
+		{ id: 'hold', label: 'Hold this boost' },
+		{ id: 'reset', label: 'Reset boost' },
+		{ id: 'later', label: 'Ask later' },
+	],
 };
 
 function withOptions(scout, q) {
@@ -190,6 +198,7 @@ function normalizeScout(name) {
 	if (s === 'clones' || s === 'clone-scout' || s === 'blindar-clones') return 'repo-clones';
 	if (s === 'marketing' || s === 'linkedin-health' || s === 'mk-health') return 'marketing-health';
 	if (s === 'email' || s === 'ep5391' || s === 'gmail-prospect') return 'email-prospect';
+	if (s === 'holiday' || s === 'holiday-boost' || s === 'dates') return 'holidays';
 	return SCOUTS.includes(s) ? s : 'tool';
 }
 
@@ -965,6 +974,51 @@ function analyze(scout, stats, prior, now) {
 					'. Refill /in/ CSVs, scrape company URLs, ignore, or ask later?',
 				why: text(s.playbook || s.why || 'LinkedIn pool', 200),
 			});
+	} else if (scout === 'holidays') {
+		const upcoming = Number(s.upcoming) || 0;
+		const extra = Number(s.extra) || 0;
+		const streak = Number(s.streak) || 0;
+		if (upcoming)
+			lessons.push(
+				upcoming +
+					' date' +
+					(upcoming === 1 ? '' : 's') +
+					' in the next 14 days. Prospect boost +' +
+					extra +
+					' (day ' +
+					streak +
+					')' +
+					(s.next ? ' before ' + text(s.next, 60) : '') +
+					'. Campaigns are not paused on the holiday.'
+			);
+		else lessons.push('No holiday or dated hook in the next 14 days. Boost is off and campaigns keep sending.');
+		odds.push({
+			id: 'boost-lands',
+			p: upcoming ? Math.min(0.85, 0.4 + streak * 0.05) : 0.15,
+			claim: upcoming
+				? 'the pre-holiday boost may add replies if the extra prospects are reviewed before the date'
+				: 'quiet window; no boost needed',
+		});
+		exceptions.push({
+			id: 'no-holiday-pause',
+			reason: 'Outreach does not pause campaigns on the holiday date (#5403). Sending hours and daily caps still apply.',
+		});
+		knowledge.push({
+			key: 'holidays:boost',
+			text: 'extra ' + extra + ' · streak ' + streak + ' · upcoming ' + upcoming + (s.next ? ' · ' + text(s.next, 40) : ''),
+			at,
+		});
+		if (upcoming)
+			questions.push({
+				id: 'holidays:boost:' + (s.next ? text(s.next, 40).replace(/\W+/g, '-') : 'window'),
+				text:
+					'Boost is +' +
+					extra +
+					' prospects before ' +
+					(s.next || 'the next date') +
+					'. Keep growing it daily, hold this level, or reset?',
+				why: 'pre-holiday outreach boost',
+			});
 	}
 
 	const lastAsk = prior && prior.askedAt ? Date.parse(prior.askedAt) : 0;
@@ -1192,6 +1246,7 @@ const SCOUT_SHORT = {
 	'repo-clones': 'Repo clones',
 	'marketing-health': 'Marketing',
 	'email-prospect': 'Email prospect',
+	holidays: 'Holidays',
 };
 
 /**

@@ -8,7 +8,7 @@
    actions   what to do next, from rules over the country rows and gaps, prospects left, special dates (the calendar's
              warn and remind days) and the plan targets that are behind. Each has one button that reuses a Map
              action: pause or activate a campaign, open the country to queue prospects, confirm a Live Report's
-             country, make a target market, pause for a holiday, copy a link, run the sweep.
+             country, make a target market, open a country before its holiday, copy a link, run the sweep.
    ai        Gemini's order of those actions and one line on top, kept in jarvis_cache/geo-actions-ai. The hourly
              jarvisWatch asks again when the rule set changes or the answer is a day old, so a snapshot never waits on
              Gemini. Without an answer for this exact rule set (another range, a failed call) the rules' order stands
@@ -355,16 +355,13 @@ function nextActions(input) {
 		if (r.nextDate.kind === 'holiday' && r.active) {
 			add(
 				Object.assign(base, {
-					title: 'Pause ' + r.name + "'s campaigns for " + dn,
+					title: 'Boost outreach in ' + r.name + ' before ' + dn,
 					why:
 						dn +
 						' is ' +
 						inDays(n) +
-						'; ' +
-						r.active +
-						(r.active === 1 ? ' campaign sends' : ' campaigns send') +
-						' there',
-					do: { type: 'calendar-pause', label: 'Pause that day', cc: r.cc, date: r.nextDate.date, name: dn },
+						'; raise prospects and posts before that day. Campaigns keep sending on the holiday',
+					do: { type: 'open', label: 'Open ' + r.name, cc: r.cc },
 				})
 			);
 		} else {
@@ -569,7 +566,7 @@ function aiPrompt(rows, plan) {
 		"These are the next actions Jarvis's rules found for Carlos's cold outreach by country (the Map tab), in the rules' order:\n" +
 		JSON.stringify(ruled.map((a) => ({ id: a.id, title: a.title, why: a.why }))) +
 		(p ? '\n\nThe 90-day outreach plan, counts only: ' + JSON.stringify(p) : '') +
-		'\n\nOrder them best first by what moves replies, customers and revenue soonest; a holiday a few days away or a sending domain at risk comes early.' +
+		'\n\nOrder them best first by what moves replies, customers and revenue soonest; a holiday a few days away means boost outreach before that day, and a sending domain at risk comes early. Campaigns keep sending on the holiday.' +
 		' Then write one line under 140 characters that names the first action and why, quoting a number from above. Keep every id exactly as given.' +
 		'\nAnswer with JSON only: {"order":["id"],"line":""}'
 	);

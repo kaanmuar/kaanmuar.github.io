@@ -15,7 +15,7 @@
                          Instantly (sequence T, findings in their language) and profile messages waiting for Carlos;
                          COMPANIES_PER_DAY in all, capped per segment; --hosts <csv> (host,cc,sector) with --dry tries
                          a list without Firestore
-   holidays   every run  pauses campaigns on their countries' public holidays
+   holidays   every run  resumes leftover holiday pauses, grows the pre-holiday prospect boost, and once a day drafts seasonal emails for Carlos (#5403)
    sync                  runs Jarvis > Marketing's queued commands and uploads the folder (scripts/jarvis-marketing-sync.js)
    The model is Workers AI through the pre-flight Worker (PREFLIGHT_TOKEN, PREFLIGHT_URL). A field the model is unsure
    of stays in `missing` for Carlos. Each job writes tracker/logs/last-<mode>.txt, which the sync shows in Jarvis, and
@@ -865,13 +865,15 @@ async function prospects(log) {
 	const foundRel = `prospects/week${n}-emails-found.csv`;
 	// Always aim for PER_DAY new rows each run — daily keep-growing, never a zero day (#5389).
 	const already = foundOn(csvOf(foundRel, FOUND_HEADER).rows, today);
-	const want = PER_DAY;
+	const boost = holidayBoost(today);
+	const want = PER_DAY + boost.extraProspects;
 	const used = usedHosts();
 	const day = Math.floor(Date.parse(today) / 86400000);
 	const countries = [...SLOTS, ROTATE[day % ROTATE.length]];
 	const left = {};
 	let picked = [];
-	if (already) log(`${week}: already ${already} today; still aiming for ${PER_DAY} more (#5389).`);
+	if (already) log(`${week}: already ${already} today; still aiming for ${want} more (#5389).`);
+	if (boost.extraProspects) log(boost.note);
 	const pools = {};
 	for (const segment of SEGMENTS) {
 		pools[segment] = shuffled(await candidates(segment, used), day * 7919);
@@ -960,12 +962,13 @@ async function prospects(log) {
 	jobStats = {
 		mode: 'prospects',
 		actual: picked.length,
-		target: PER_DAY,
+		target: want,
 		week_total: total,
+		boost: boost.extraProspects,
 		by_segment: Object.fromEntries(SEGMENTS.map((s) => [s, picked.filter((r) => r.segment === s).length])),
 	};
 	return (
-		`${line}${picked.length < want ? `; ${want - picked.length} short of ${PER_DAY}` : ''}${low.length ? `; seed lists running low (${low.join(', ')} left; add rows to prospects/seeds/)` : ''}` +
+		`${line}${picked.length < want ? `; ${want - picked.length} short of ${want}` : ''}${boost.extraProspects ? `; holiday boost +${boost.extraProspects}` : ''}${low.length ? `; seed lists running low (${low.join(', ')} left; add rows to prospects/seeds/)` : ''}` +
 		`${drafts.length ? `; ${drafts.length} seasonal drafts to review (${drafts.join(', ')})` : ''}.`
 	);
 }
@@ -1251,18 +1254,84 @@ async function companies(log) {
 		: '';
 }
 
+function holidayBoost(today) {
+	const scout = require('../functions/holiday-scout');
+	const saved = readJson('tracker/holiday-boost.json', null);
+	if (saved && saved.day === today) return saved;
+	return { day: today, extraProspects: 0, streak: 0, upcoming: [], note: '' };
+}
+
+async function resumeHolidayPauses(log) {
+	const paused = readJson('tracker/holiday-paused.json', {});
+	const ids = Object.keys(paused || {});
+	if (!ids.length) return 0;
+	if (DRY) {
+		ids.forEach((id) => log('resume ' + ((paused[id] && paused[id].name) || id)));
+		return ids.length;
+	}
+	const key = instantlyKey();
+	let resumed = 0;
+	for (const id of ids) {
+		const res = await fetch(INSTANTLY + '/campaigns/' + id + '/activate', {
+			method: 'POST',
+			headers: { authorization: 'Bearer ' + key },
+		}).catch(() => ({ ok: false }));
+		if (res.ok) {
+			resumed += 1;
+			log('resume ' + ((paused[id] && paused[id].name) || id));
+		} else log('resume failed ' + id);
+	}
+	if (resumed === ids.length) write('tracker/holiday-paused.json', '{}\n');
+	return resumed;
+}
+
 async function holidays(log) {
-	const out = tool('holidays', ...(DRY ? ['--dry'] : [])).trim();
-	if (out) log(out);
-	const paused = [...out.matchAll(/paused\s+(\d+)/gi)].reduce((n, m) => n + Number(m[1]), 0);
-	const resumed = [...out.matchAll(/resumed\s+(\d+)/gi)].reduce((n, m) => n + Number(m[1]), 0);
-	jobStats = { mode: 'holidays', paused, resumed };
-	return (
-		out
-			.split('\n')
-			.find((l) => l.trim())
-			?.slice(0, 200) || 'Holiday check done.'
-	);
+	const scout = require('../functions/holiday-scout');
+	const resumed = await resumeHolidayPauses(log);
+	const today = scout.bogotaDay(Date.now());
+	let holidaysFile = {};
+	try {
+		holidaysFile = JSON.parse(read('tracker/public-holidays-2026-2027.json', '{}'));
+	} catch {
+		holidaysFile = {};
+	}
+	const upcoming = scout.upcomingFromFile(holidaysFile, today).concat(scout.curatedUpcoming(today));
+	const priorFile = readJson('tracker/holiday-boost.json', null);
+	let db = null;
+	if (!DRY && process.env.GOOGLE_APPLICATION_CREDENTIALS) {
+		try {
+			db = firebase().db;
+		} catch (error) {
+			log('holiday scout store: ' + error.message);
+		}
+	}
+	const priorDb = db ? await scout.readPlan(db) : null;
+	const prior = priorDb && priorDb.day ? priorDb : priorFile;
+	const plan = await scout.run({ db, now: Date.now() }, { today, upcoming, prior, dry: DRY });
+	if (!DRY) write('tracker/holiday-boost.json', JSON.stringify(plan, null, 2) + '\n');
+	log(plan.note);
+	let drafts = [];
+	const drafted = readJson('tracker/holiday-seasonal.json', null);
+	if (plan.upcoming.length && (!drafted || drafted.day !== today)) {
+		const countries = [...new Set(plan.upcoming.map((d) => d.cc).filter((cc) => cc && cc !== 'ALL'))];
+		let seasonalOk = true;
+		drafts = await seasonal('', countries, log).catch((error) => {
+			if (error.fatal) throw error;
+			seasonalOk = false;
+			log('seasonal: ' + error.message);
+			return [];
+		});
+		if (!DRY && seasonalOk) write('tracker/holiday-seasonal.json', JSON.stringify({ day: today, drafts }) + '\n');
+	}
+	jobStats = {
+		mode: 'holidays',
+		paused: 0,
+		resumed,
+		boost: plan.extraProspects,
+		upcoming: plan.upcoming.length,
+		drafts: drafts.length,
+	};
+	return (plan.note + (drafts.length ? '; seasonal drafts: ' + drafts.join(', ') : '')).slice(0, 200);
 }
 
 // --- Main ---------------------------------------------------------------------------------------------------------

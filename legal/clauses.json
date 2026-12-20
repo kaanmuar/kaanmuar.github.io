@@ -1696,7 +1696,7 @@
 			"notice": "national",
 			"language": "en",
 			"jurisdiction": "CO",
-			"text": "How they are written to. Each message says why the person got it and how to stop. Messages go only within the hours of Ley 2300 de 2023, parágrafo 3 (see “Basis”), a campaign pauses on the public holidays of the country it is for, and each network has a daily cap. For the first period after launch each direct message, reply, and offer waits for the operator's approval; after it, messages may go on their own within the caps, unless the operator keeps approval on. A reply is read by the operator, with a model's draft (see “Automated and AI tools”).",
+			"text": "How they are written to. Each message says why the person got it and how to stop. Messages go only within the hours of Ley 2300 de 2023, parágrafo 3 (see “Basis”), outreach is raised in the days before a public holiday of the country it is for, campaigns keep sending on that day, and each network has a daily cap. For the first period after launch each direct message, reply, and offer waits for the operator's approval; after it, messages may go on their own within the caps, unless the operator keeps approval on. A reply is read by the operator, with a model's draft (see “Automated and AI tools”).",
 			"cites": [
 				{
 					"name": "Ley 2300 de 2023",
@@ -1705,8 +1705,8 @@
 				}
 			],
 			"lastChecked": "2026-11-20",
-			"status": "counsel-approved",
-			"counselReviewedOn": "2026-11-19"
+			"status": "draft",
+			"counselReviewedOn": null
 		},
 		{
 			"id": "national.outreach.6",

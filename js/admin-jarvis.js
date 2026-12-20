@@ -5661,7 +5661,7 @@ export function mountJarvis({
 				}
 				if (s.complete != null) return `${s.complete} complete · ${s.waiting || 0} waiting`;
 				if (j.mode === 'replies' && s.actual != null) return `${s.actual} sorted`;
-				if (j.mode === 'holidays') return `${s.paused || 0} paused · ${s.resumed || 0} resumed`;
+				if (j.mode === 'holidays') return `+${s.boost || 0} boost · ${s.resumed || 0} resumed`;
 			}
 			return '—';
 		};
@@ -8219,6 +8219,7 @@ export function mountJarvis({
 			'pages-weight': 'Pages weight',
 			'marketing-health': 'Marketing health',
 			'repo-clones': 'Repo clones',
+			holidays: 'Holiday boost',
 		};
 		const qCard = (q) => {
 			const opts = (q.options || [])
@@ -8355,6 +8356,14 @@ export function mountJarvis({
 						(byScout['repo-clones'].runs ? ' · ' + fmt(byScout['repo-clones'].runs) + ' runs' : ''),
 					scoutBody(byScout['repo-clones']),
 					{ wide: true, data: [byScout['repo-clones']] }
+				),
+			byScout.holidays &&
+				panel(
+					'learn-holidays',
+					(SCOUT_LABEL.holidays || 'holidays') +
+						(byScout.holidays.runs ? ' · ' + fmt(byScout.holidays.runs) + ' runs' : ''),
+					scoutBody(byScout.holidays),
+					{ wide: true, data: [byScout.holidays] }
 				),
 		]
 			.filter(Boolean)
@@ -8504,7 +8513,7 @@ export function mountJarvis({
             ${chartPanels}
             ${scoutPanels}
             ${guidesExtra}
-        </div><p class="jv-note">Learning is for you and the scouts only — never public hub posts or tool-scout draft PR bodies. Cadence (#5340): tool 5d · engagement 1d · field-sweep & trending 2d · hound 1d · buffer-media 1d · promoter & agency-prospect 5d · email-prospect 1d · live-reports 1d · pages-weight 5d · marketing-health 1d · repo-clones 5d. Charts (#4240) read the same private Firestore state.</p>`
+        </div><p class="jv-note">Learning is for you and the scouts only — never public hub posts or tool-scout draft PR bodies. Cadence (#5340): tool 5d · engagement 1d · field-sweep & trending 2d · hound 1d · buffer-media 1d · promoter & agency-prospect 5d · email-prospect 1d · live-reports 1d · pages-weight 5d · marketing-health 1d · repo-clones 5d · holidays 1d. Charts (#4240) read the same private Firestore state.</p>`
 		);
 	}
 
@@ -9428,7 +9437,7 @@ export function mountJarvis({
 	const dateWhen = (d) =>
 		`${esc(C.dayLabel(d.date))}${d.end ? ' to ' + esc(C.dayLabel(d.end)) : ''} · ${d.daysAway <= 0 ? (d.end ? 'on now' : 'today') : d.daysAway === 1 ? 'tomorrow' : 'in ' + d.daysAway + ' days'}`;
 
-	// A holiday's Pause button for a country whose running campaigns have at least half their leads there, and Resume for a pause.
+	// Resume or cancel a leftover holiday pause. New holiday pauses are off.
 	function calendarButtons(cc, d, camps) {
 		const cal = S.external.calendar || {};
 		const open = (cal.pauses || []).find(
@@ -9436,11 +9445,7 @@ export function mountJarvis({
 		);
 		if (open)
 			return `<button type="button" class="jv-btn small" data-cal-act="${open.status === 'paused' ? 'resume' : 'cancel'}" data-cc="${cc}" data-date="${d.date}" data-name="${esc(d.name)}">${open.status === 'paused' ? 'Resume now' : 'Paused on the day · cancel'}</button>`;
-		if (d.kind !== 'holiday' || d.weekend) return '';
-		const held = C.heldCampaigns({ camps }, camps);
-		return held.length
-			? `<button type="button" class="jv-btn small" data-cal-act="pause" data-cc="${cc}" data-date="${d.date}" data-name="${esc(d.name)}" title="${esc(held.map((c) => c.name).join(', '))}">Pause ${held.length === 1 ? esc(held[0].name) : held.length + ' campaigns'} that day</button>`
-			: '';
+		return '';
 	}
 
 	function geoDatesPanel(rows) {
@@ -9491,7 +9496,8 @@ export function mountJarvis({
 			.map((k) => [k, c.days.filter((d) => d.kind === k).length])
 			.filter((x) => x[1]);
 		const s = C.calendarSettings(c.cal.settings);
-		const note = `Public holidays from Nager.Date; seasons, academic terms, fiscal years, rules and events from Jarvis's list. Jarvis warns ${s.warnDays} days ahead and reminds ${s.remindDays} days ahead; auto-pause over holidays is ${s.autoPause ? 'on' : 'off'} (Settings).`;
+		const boost = c.cal.boost;
+		const note = `Public holidays from Nager.Date; seasons, academic terms, fiscal years, rules and events from Jarvis's list. Jarvis warns ${s.warnDays} days ahead and reminds ${s.remindDays} days ahead. Campaigns are not paused on the holiday. The holiday scout boosts prospects in the days before${boost && boost.extraProspects ? ' (+' + boost.extraProspects + ' today)' : ''}.`;
 		return panel(
 			'geo-dates',
 			`Upcoming dates · ${fmt(c.days.length)}`,
@@ -9530,7 +9536,7 @@ export function mountJarvis({
 		}`;
 	}
 
-	// Pause a country's campaigns over a holiday (today at once, a later day by the daily job), resume them, or cancel a planned pause.
+	// Resume a leftover holiday pause, or cancel one that is still planned. A new pause is refused.
 	async function calendarAct(t) {
 		const { calAct: act, cc, date, name } = t.dataset;
 		const ask =
@@ -11623,9 +11629,10 @@ export function mountJarvis({
               </select></label></div>
               <p class="jv-note">Shared with the Jarvis app. Each panel’s ↕ button stretches that chart (1–3) for your account; it is saved in the section layout.</p></section>
             <section><h4>Country dates</h4>
-              <label class="jv-check"><input type="checkbox" name="c-auto"${d.calendar.autoPause ? ' checked' : ''}> Pause a country's campaigns over its public holidays on their own, and resume them the next business day</label>
+              <input type="hidden" name="c-auto" value="">
+              <p class="jv-note">Campaigns are not paused on public holidays. The holiday scout raises the daily prospect target in the 14 days before a holiday and grows that boost once a day.</p>
               <div class="jv-th-grid"><label class="jv-field">Warn this many days ahead<input type="number" name="c-warn" min="1" max="60" step="1" value="${esc(d.calendar.warnDays)}"></label><label class="jv-field">Remind this many days ahead<input type="number" name="c-remind" min="0" max="60" step="1" value="${esc(d.calendar.remindDays)}"></label></div>
-              <p class="jv-note">Only campaigns sending with at least ${C.CALENDAR.share}% of their leads in that country pause. The daily job at 07:40 (Bogotá) pauses and resumes them, logs it under Actions and pushes you. Off, Jarvis proposes the pause and you tap it. Holidays come from Nager.Date; the rest from Jarvis's list of country dates.</p></section>
+              <p class="jv-note">The daily job resumes any campaign an older holiday pause left stopped. Holidays come from Nager.Date; the rest from Jarvis's list of country dates.</p></section>
             <section><h4>Goals</h4><div class="jv-goal-list">${d.goals.map(goalEditor).join('') || '<p class="jv-note">No goals yet. Add one: a product, what to count, the period, and the target.</p>'}</div>
               <div class="jv-actions"><button type="button" class="jv-btn" data-goal-add>Add a goal</button></div>
               <p class="jv-note">Goals count every row on the server (tests included) over the current Bogotá day, week (from Monday) or month.</p></section>
@@ -11867,7 +11874,7 @@ export function mountJarvis({
 				countdownHours: Number(val('a-countdown').value),
 			},
 			calendar: C.calendarSettings({
-				autoPause: !!val('c-auto').checked,
+				autoPause: false,
 				warnDays: Number(val('c-warn').value),
 				remindDays: Number(val('c-remind').value),
 			}),

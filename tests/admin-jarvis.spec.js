@@ -2964,13 +2964,8 @@ test.describe('admin statistics (Jarvis)', () => {
 		if (process.env.GEO_SHOTS) await sheet.screenshot({ path: `${process.env.GEO_SHOTS}/2976-country.png` });
 		if (process.env.GEO_SHOTS)
 			await sheet.locator('.jv-dates-country').screenshot({ path: `${process.env.GEO_SHOTS}/2989-country-dates.png` });
-		page.once('dialog', (d) => d.accept());
-		await sheet.locator('[data-cal-act="pause"]').click();
-		await expect.poll(() => calls.find((c) => c.op === 'action-run')).toBeTruthy();
-		expect(calls.find((c) => c.op === 'action-run').body).toMatchObject({
-			action: 'calendar-pause',
-			proposal: `calendar:pause:BR:${holiday.date}`,
-		});
+		await expect(sheet.locator('[data-cal-act="pause"]')).toHaveCount(0);
+		await expect(dates).toContainText('Campaigns are not paused on the holiday');
 		page.once('dialog', (d) => d.accept());
 		await sheet.locator('[data-geo-target]').click();
 		await expect.poll(() => calls.find((c) => c.op === 'geo-target')).toBeTruthy();
@@ -3670,11 +3665,11 @@ test.describe('admin statistics (Jarvis)', () => {
 			message: "Gemini's order, not the rules'",
 		});
 		await expect(next.locator('.jv-geo-next li').nth(1)).toContainText(
-			"Pause Brazil's campaigns for Proclamação da República"
+			'Boost outreach in Brazil before Proclamação da República'
 		);
-		await expect(next.locator('.jv-geo-next li').nth(1).locator('[data-cal-act="pause"]')).toHaveAttribute(
-			'data-date',
-			'2026-11-15'
+		await expect(next.locator('.jv-geo-next li').nth(1).locator('[data-geo-cc="BR"]')).toHaveAttribute(
+			'data-geo-cc',
+			'BR'
 		);
 		await expect(next).toContainText('Ranked by Gemini');
 		if (process.env.GEO_SHOTS) {

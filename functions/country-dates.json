@@ -138,7 +138,7 @@
 			"lead": 14,
 			"source": "holidays-in",
 			"why": "National holiday (Nager.Date has no holidays for India, so Jarvis lists its three national ones).",
-			"action": "Hold sends to India that day."
+			"action": "Boost outreach before this day. Campaigns keep sending on the day."
 		},
 		{
 			"id": "independence-day-in",
@@ -149,7 +149,7 @@
 			"lead": 14,
 			"source": "holidays-in",
 			"why": "National holiday.",
-			"action": "Hold sends to India that day."
+			"action": "Boost outreach before this day. Campaigns keep sending on the day."
 		},
 		{
 			"id": "gandhi-jayanti-in",
@@ -160,7 +160,7 @@
 			"lead": 14,
 			"source": "holidays-in",
 			"why": "National holiday.",
-			"action": "Hold sends to India that day."
+			"action": "Boost outreach before this day. Campaigns keep sending on the day."
 		},
 		{
 			"id": "restoration-tl",
@@ -171,7 +171,7 @@
 			"lead": 14,
 			"source": "holidays-tl",
 			"why": "National holiday (Nager.Date has no holidays for Timor-Leste).",
-			"action": "Hold sends to Timor-Leste that day."
+			"action": "Boost outreach before this day. Campaigns keep sending on the day."
 		},
 		{
 			"id": "youth-day-tl",
@@ -182,7 +182,7 @@
 			"lead": 14,
 			"source": "holidays-tl",
 			"why": "National holiday.",
-			"action": "Hold sends to Timor-Leste that day."
+			"action": "Boost outreach before this day. Campaigns keep sending on the day."
 		},
 		{
 			"id": "proclamation-tl",
@@ -193,7 +193,7 @@
 			"lead": 14,
 			"source": "holidays-tl",
 			"why": "National holiday.",
-			"action": "Hold sends to Timor-Leste that day."
+			"action": "Boost outreach before this day. Campaigns keep sending on the day."
 		},
 		{
 			"id": "christmas-tl",
@@ -204,7 +204,7 @@
 			"lead": 14,
 			"source": "holidays-tl",
 			"why": "National holiday.",
-			"action": "Hold sends to Timor-Leste that day."
+			"action": "Boost outreach before this day. Campaigns keep sending on the day."
 		},
 		{
 			"id": "black-friday",
@@ -825,7 +825,7 @@
 			"days": 23,
 			"lead": 14,
 			"why": "Universities close from about 19 December to 10 January; email to campus sits unread.",
-			"action": "Pause or slow university sequences; resume in the second week of January."
+			"action": "Boost university outreach in the days before the break. Keep sending through the break."
 		},
 		{
 			"id": "uni-break-south",
@@ -1243,7 +1243,7 @@
 			"lead": 14,
 			"source": "islamic",
 			"why": "End of Ramadan; offices close. Dates can move a day with the moon.",
-			"action": "Hold sends to these countries for two days."
+			"action": "Boost outreach before these days. Campaigns keep sending."
 		},
 		{
 			"id": "eid-al-adha",
@@ -1255,7 +1255,7 @@
 			"lead": 14,
 			"source": "islamic",
 			"why": "Offices close. Dates can move a day with the moon.",
-			"action": "Hold sends to these countries for two days."
+			"action": "Boost outreach before these days. Campaigns keep sending."
 		}
 	]
 }

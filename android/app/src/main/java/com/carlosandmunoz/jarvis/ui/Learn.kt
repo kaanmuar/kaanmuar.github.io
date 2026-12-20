@@ -38,6 +38,7 @@ private val SCOUT_LABEL = mapOf(
     "pages-weight" to "Pages weight",
     "marketing-health" to "Marketing health",
     "repo-clones" to "Repo clones",
+    "holidays" to "Holiday boost",
 )
 
 /** Jarvis > Learn (#4237 / #4240): private scout lessons, decide options, study board and charts. */
@@ -80,7 +81,7 @@ fun LearnScreen(s: UiState, vm: JarvisViewModel, modifier: Modifier = Modifier) 
             }
             LearnCharts(board)
             LearnGuidesAppend(s, vm)
-            Muted("Learning is for you and the scouts only — never public posts or tool-scout PR bodies. Cadence (#5340): tool 5d · engagement 1d · field & trending 2d · hound 1d · buffer-media 1d · promoter & agency-prospect 5d · email-prospect 1d · live-reports 1d · pages-weight 5d · marketing-health 1d · repo-clones 5d.")
+            Muted("Learning is for you and the scouts only — never public posts or tool-scout PR bodies. Cadence (#5340): tool 5d · engagement 1d · field & trending 2d · hound 1d · buffer-media 1d · promoter & agency-prospect 5d · email-prospect 1d · live-reports 1d · pages-weight 5d · marketing-health 1d · repo-clones 5d · holidays 1d.")
             return@Column
         }
 
@@ -119,9 +120,10 @@ fun LearnScreen(s: UiState, vm: JarvisViewModel, modifier: Modifier = Modifier) 
         LearnScoutPanel("pages-weight", byId["pages-weight"])
         LearnScoutPanel("marketing-health", byId["marketing-health"])
         LearnScoutPanel("repo-clones", byId["repo-clones"])
+        LearnScoutPanel("holidays", byId["holidays"])
 
         LearnGuidesAppend(s, vm)
-        Muted("Learning is for you and the scouts only — never public posts or tool-scout PR bodies. Cadence (#5340): tool 5d · engagement 1d · field & trending 2d · hound 1d · buffer-media 1d · promoter & agency-prospect 5d · email-prospect 1d · live-reports 1d · pages-weight 5d · marketing-health 1d · repo-clones 5d. Charts (#4240) read the same private Firestore state.")
+        Muted("Learning is for you and the scouts only — never public posts or tool-scout PR bodies. Cadence (#5340): tool 5d · engagement 1d · field & trending 2d · hound 1d · buffer-media 1d · promoter & agency-prospect 5d · email-prospect 1d · live-reports 1d · pages-weight 5d · marketing-health 1d · repo-clones 5d · holidays 1d. Charts (#4240) read the same private Firestore state.")
     }
 }
 
@@ -278,6 +280,7 @@ private fun LearnScoutPanel(scoutId: String, scout: JsonObject?) {
             "pages-weight" -> "learn-pages-weight"
             "marketing-health" -> "learn-marketing-health"
             "repo-clones" -> "learn-repo-clones"
+            "holidays" -> "learn-holidays"
             else -> return
         },
     ) {

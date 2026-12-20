@@ -94,7 +94,7 @@ object Marketing {
         s.num("actual")?.toInt()?.let { return "$it sorted" }
         val paused = s.num("paused")?.toInt() ?: 0
         val resumed = s.num("resumed")?.toInt() ?: 0
-        if (j.str("mode") == "holidays") return "$paused paused · $resumed resumed"
+        if (j.str("mode") == "holidays") return "+${s?.num("boost")?.toInt() ?: 0} boost · $resumed resumed"
         return j.str("notify")?.takeIf { it.isNotEmpty() } ?: "—"
     }
 
