@@ -520,7 +520,7 @@ fun GeoScreen(s: UiState, vm: JarvisViewModel) {
             }
         }
         val st = cal.obj("settings")
-        Muted("Public holidays from Nager.Date; seasons, academic terms, fiscal years, rules and events from Jarvis's list. Warns ${fmt(st?.num("warnDays") ?: 14.0)} days ahead, reminds ${fmt(st?.num("remindDays") ?: 3.0)}; auto-pause over holidays is ${if (st?.bool("autoPause") == true) "on" else "off"} (Settings).")
+        Muted("Public holidays from Nager.Date; seasons, academic terms, fiscal years, rules and events from Jarvis's list. Warns ${fmt(st?.num("warnDays") ?: 14.0)} days ahead, reminds ${fmt(st?.num("remindDays") ?: 3.0)}. Campaigns are not paused on the holiday; the holiday scout boosts outreach in the days before.")
     }
 
     val gapRows = g.objs("gaps")
@@ -658,11 +658,7 @@ private fun GeoCountry(r: JsonObject, s: UiState, vm: JarvisViewModel, close: ()
                                 vm.act(k, "action-run", mapOf("action" to JsonPrimitive("calendar-resume"), "proposal" to JsonPrimitive(CountryDates.key("resume", cc, date)))) { out -> out.str("note") ?: out.str("ran") ?: "Done." }
                             }
                         }, enabled = k !in s.running) { Text(if (open.str("status") == "paused") "Resume now" else "Paused on the day · cancel", color = J.cyan, fontSize = 13.sp) }
-                        d.str("kind") == "holiday" && d.bool("weekend") != true && held.isNotEmpty() -> TextButton({
-                            ask("pause the campaigns that mostly reach $cc on ${CountryDates.label(date)} for $local, and resume them the next business day") {
-                                vm.act(k, "action-run", mapOf("action" to JsonPrimitive("calendar-pause"), "proposal" to JsonPrimitive(CountryDates.key("pause", cc, date)))) { out -> out.str("note") ?: out.str("ran") ?: "Done." }
-                            }
-                        }, enabled = k !in s.running) { Text(if (held.size == 1) "Pause ${held[0].str("name")} that day" else "Pause ${held.size} campaigns that day", color = J.cyan, fontSize = 13.sp) }
+                        d.str("kind") == "holiday" && d.bool("weekend") != true -> Muted("Boost outreach before this day. Campaigns keep sending on the holiday.")
                     }
                 }
             }

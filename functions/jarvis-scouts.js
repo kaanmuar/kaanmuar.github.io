@@ -659,6 +659,21 @@ async function source(ctx) {
 			},
 		],
 	});
+	const holidays = await learnStub(ctx.db, 'holidays', needs, {
+		link: {
+			label: 'holiday-scout.js',
+			url: 'https://github.com/' + REPO + '/blob/main/functions/holiday-scout.js',
+			purpose: 'Pre-holiday outreach boost (#5403): campaigns keep sending; the prospect target grows daily in the 14 days before.',
+		},
+		rows: (stats) => [
+			{
+				id: 'holidays-last',
+				label: '+' + (Number(stats.extra) || 0) + ' prospects · day ' + (Number(stats.streak) || 0),
+				note: stats.next ? 'before ' + stats.next : 'no date in the next 14 days',
+				status: Number(stats.upcoming) ? 'ok' : 'stale',
+			},
+		],
+	});
 	const repoClones = await learnStub(ctx.db, 'repo-clones', needs, {
 		link: {
 			label: 'repo-clone-scout.js',
@@ -757,6 +772,7 @@ async function source(ctx) {
 			marketingHealth.ok !== false && !!marketingHealth.runs
 		),
 		rowHealth('url-run', 'URL run', urlRun.latest || '', urlRun.ok !== false && !!urlRun.runs),
+		rowHealth('holidays', 'Holiday boost', holidays.latest || '', holidays.ok !== false && !!holidays.runs),
 		rowHealth('repo-clones', 'Repo clones', repoClones.latest || '', repoClones.ok !== false && !!repoClones.runs),
 		rowHealth(
 			'agency',
@@ -934,6 +950,14 @@ async function source(ctx) {
 			runs: urlRun.runs,
 			link: urlRun.link || null,
 			summary: urlRun.link && urlRun.link.purpose,
+		}),
+		holidays: block(holidays.rows || [], {
+			ok: holidays.ok !== false,
+			at: holidays.latest,
+			latest: holidays.latest,
+			runs: holidays.runs,
+			link: holidays.link || null,
+			summary: holidays.link && holidays.link.purpose,
 		}),
 		'repo-clones': block(repoClones.rows || [], {
 			ok: repoClones.ok !== false,

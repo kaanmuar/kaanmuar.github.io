@@ -39,6 +39,7 @@ private val SCOUT_LABEL = mapOf(
     "marketing-health" to "Marketing health",
     "repo-clones" to "Repo clones",
     "posts" to "Posts scout",
+    "holidays" to "Holiday boost",
 )
 
 /** Jarvis > Learn (#4237 / #4240): private scout lessons, decide options, study board and charts. */
@@ -77,11 +78,11 @@ fun LearnScreen(s: UiState, vm: JarvisViewModel, modifier: Modifier = Modifier) 
 
         if (scouts.isEmpty() && open.isEmpty()) {
             Panel("Learn", id = "learn-empty") {
-                Muted("No scout has learned yet. After the next tool, engagement, field-sweep, trending, hound, buffer-media, promoter, agency-prospect, email-prospect, live-reports, pages-weight, marketing-health, repo-clones or posts run, lessons and questions land here (Firestore, private).")
+                Muted("No scout has learned yet. After the next tool, engagement, field-sweep, trending, hound, buffer-media, promoter, agency-prospect, email-prospect, live-reports, pages-weight, marketing-health, repo-clones, posts or holidays run, lessons and questions land here (Firestore, private).")
             }
             LearnCharts(board)
             LearnGuidesAppend(s, vm)
-            Muted("Learning is for you and the scouts only — never public posts or tool-scout PR bodies. Cadence (#5340): tool 5d · engagement 1d · field & trending 2d · hound 1d · buffer-media 1d · promoter & agency-prospect 5d · email-prospect 1d · live-reports 1d · pages-weight 5d · marketing-health 1d · repo-clones 5d · posts 1d.")
+            Muted("Learning is for you and the scouts only — never public posts or tool-scout PR bodies. Cadence (#5340): tool 5d · engagement 1d · field & trending 2d · hound 1d · buffer-media 1d · promoter & agency-prospect 5d · email-prospect 1d · live-reports 1d · pages-weight 5d · marketing-health 1d · repo-clones 5d · posts 1d · holidays 1d.")
             return@Column
         }
 
@@ -121,9 +122,10 @@ fun LearnScreen(s: UiState, vm: JarvisViewModel, modifier: Modifier = Modifier) 
         LearnScoutPanel("marketing-health", byId["marketing-health"])
         LearnScoutPanel("repo-clones", byId["repo-clones"])
         LearnScoutPanel("posts", byId["posts"])
+        LearnScoutPanel("holidays", byId["holidays"])
 
         LearnGuidesAppend(s, vm)
-        Muted("Learning is for you and the scouts only — never public posts or tool-scout PR bodies. Cadence (#5340): tool 5d · engagement 1d · field & trending 2d · hound 1d · buffer-media 1d · promoter & agency-prospect 5d · email-prospect 1d · live-reports 1d · pages-weight 5d · marketing-health 1d · repo-clones 5d · posts 1d. Charts (#4240) read the same private Firestore state.")
+        Muted("Learning is for you and the scouts only — never public posts or tool-scout PR bodies. Cadence (#5340): tool 5d · engagement 1d · field & trending 2d · hound 1d · buffer-media 1d · promoter & agency-prospect 5d · email-prospect 1d · live-reports 1d · pages-weight 5d · marketing-health 1d · repo-clones 5d · posts 1d · holidays 1d. Charts (#4240) read the same private Firestore state.")
     }
 }
 
@@ -281,6 +283,7 @@ private fun LearnScoutPanel(scoutId: String, scout: JsonObject?) {
             "marketing-health" -> "learn-marketing-health"
             "repo-clones" -> "learn-repo-clones"
             "posts" -> "learn-posts"
+            "holidays" -> "learn-holidays"
             else -> return
         },
     ) {

@@ -107,6 +107,11 @@ fun ScoutsScreen(s: UiState, vm: JarvisViewModel, modifier: Modifier = Modifier)
             ExtRowList(block.objs("rows"), "LinkedIn day empty streak + company URL pool (#5352).")
         }
 
+        ExtSectionPanel("scouts-holidays", "Holiday boost", data.obj("holidays"), "Holiday scout idle until the daily boost.") { block ->
+            block.str("summary")?.let { Muted(it) }
+            ExtRowList(block.objs("rows"), "Prospect boost grows daily in the 14 days before a holiday (#5403). Campaigns keep sending.")
+        }
+
         ExtSectionPanel("scouts-repo-clones", "Repo clones", data.obj("repo-clones"), "Repo clone scout idle.") { block ->
             block.str("summary")?.let { Muted(it) }
             ExtRowList(block.objs("rows"), "Blindar fork / canary radar (#4903 / #4988).")

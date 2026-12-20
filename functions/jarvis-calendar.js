@@ -5,11 +5,10 @@
                monthly; a country Nager lacks is listed in missing and simply has no holidays
    curated     commerce seasons, academic calendars, fiscal year ends, regulation dates, awareness days, events and
                religious dates from country-dates.json (rules computed for last, this and next year)
-   pauses      jarvis_calendar_pauses/<CC>-<date>: a campaign pause over a country's holiday, planned from a proposal or
-               made by the daily job when settings.calendar.autoPause is on; resumed on the next business day
+   pauses      leftover jarvis_calendar_pauses rows from the old holiday pause. The daily job resumes them (#5403).
+               Campaigns are not paused on the holiday. The holiday scout boosts outreach in the days before.
 
-   A campaign is paused for a holiday only when at least SHARE% of its leads (the geo source's camps share) are in that
-   country and it is sending. Settings live in jarvis_settings/main.calendar = { autoPause, warnDays, remindDays }. */
+   Settings live in jarvis_settings/main.calendar = { autoPause, warnDays, remindDays }. autoPause is ignored. */
 
 const DATA = require('./country-dates.json');
 const core = require('./jarvis-core');
@@ -202,10 +201,10 @@ function build(input) {
 			lead: null,
 			do: null,
 			source: data.sources && data.sources.nager,
-			why: 'Public holiday: offices, universities and many companies are closed; email sent that day waits for the next business day.',
+			why: 'Public holiday ahead: reach people in the days before it. Campaigns keep sending on the day.',
 			action: weekend(g.date)
 				? 'Falls on a weekend: nothing to change.'
-				: 'Hold sends to these countries that day: a campaign with half its leads there pauses and resumes the next business day.',
+				: 'Boost outreach, marketing and posts in the days before this holiday. Do not pause campaigns on the day.',
 		})
 	);
 
@@ -390,7 +389,8 @@ async function source(ctx) {
 		pauses,
 		missing: hol.missing,
 	});
-	return Object.assign({ ok: true, needs: [], notes }, out);
+	const boost = await require('./holiday-scout').readPlan(ctx.db);
+	return Object.assign({ ok: true, needs: [], notes, boost: boost || null }, out);
 }
 
 // --- pauses over holidays -------------------------------------------------------------------------------------------
@@ -411,42 +411,15 @@ function dailyPlan(input) {
 	const days = ((i.calendar && i.calendar.days) || []).map((d) =>
 		Object.assign({}, d, { daysAway: diffDays(today, d.date) })
 	);
-	const pause = [],
-		expire = [];
-	pauses
-		.filter((p) => p.status === 'planned' && p.date <= today)
-		.forEach((p) => (p.resumeOn > today ? pause : expire).push(p));
-	if (s.autoPause)
-		days
-			.filter((d) => d.kind === 'holiday' && d.date === today && !weekend(d.date))
-			.forEach((d) =>
-				d.ccs.forEach((cc) => {
-					const id = cc + '-' + d.date;
-					const campaigns = heldCampaigns(rows[cc], i.campaigns);
-					if (known.has(id) || !campaigns.length) return;
-					known.add(id);
-					pause.push({
-						id,
-						cc,
-						date: d.date,
-						name: (d.local && d.local[cc]) || d.name,
-						country: (rows[cc] && rows[cc].name) || cc,
-						campaigns,
-						resumeOn: (d.after && d.after[cc]) || nextBusinessDay(d.date),
-						by: 'auto',
-						status: 'planned',
-					});
-				})
-			);
-	const resume = pauses.filter((p) => p.status === 'paused' && p.resumeOn <= today);
+	const pause = [];
+	const expire = pauses.filter((p) => p.status === 'planned');
+	const resume = pauses.filter((p) => p.status === 'paused');
 	const remind = days.filter(
 		(d) =>
 			!d.ongoing &&
 			d.daysAway > 0 &&
 			(d.daysAway === warnAt(d, s) || d.daysAway === s.remindDays) &&
-			(d.kind === 'holiday'
-				? !weekend(d.date) && d.ccs.some((cc) => heldCampaigns(rows[cc], i.campaigns).length)
-				: !!d.do)
+			(d.kind === 'holiday' ? !weekend(d.date) : !!d.do)
 	);
 	return { settings: s, pause, resume, expire, remind };
 }
@@ -537,32 +510,13 @@ async function apply(ctx, row, action, extra) {
 	return Object.assign(doc, { done: ok.length, failed: failed.length });
 }
 
-/** The daily job (jarvisDaily): planned and automatic holiday pauses, resumes on the next business day, and the reminder push. */
+/** The daily job (jarvisDaily): resume leftover holiday pauses, grow the pre-holiday boost, and remind. */
 async function runDaily(ctx, input) {
 	const plan = dailyPlan(input);
 	const done = [],
 		resumed = [];
 	for (const p of plan.expire)
-		await ctx.db.collection(PAUSES).doc(p.id).set({ status: 'expired', open: false }, { merge: true });
-	for (const p of plan.pause) {
-		if (p.by === 'auto') {
-			const prior = await ctx.db.collection(PAUSES).doc(p.id).get();
-			if (prior.exists && prior.data().status === 'cancelled') continue;
-		}
-		const row = await apply(
-			Object.assign({}, ctx, {
-				ops: Object.assign({}, ctx.ops, {
-					log: (e) =>
-						ctx.ops.log(
-							Object.assign({ mode: p.by === 'auto' ? 'auto' : 'click', by: p.by === 'auto' ? 'jarvis' : p.by }, e)
-						),
-				}),
-			}),
-			p,
-			'pause'
-		);
-		if (row.done) done.push(row);
-	}
+		await ctx.db.collection(PAUSES).doc(p.id).set({ status: 'cancelled', open: false }, { merge: true });
 	for (const p of plan.resume) {
 		const row = await apply(
 			Object.assign({}, ctx, {
@@ -573,13 +527,32 @@ async function runDaily(ctx, input) {
 		);
 		resumed.push(row);
 	}
-	const messages = [pauseMessage(done, resumed), remindMessage(plan.remind, input.today)].filter(Boolean);
+	const scout = require('./holiday-scout');
+	const boost = await scout.run(
+		{ db: ctx.db, now: ctx.now },
+		{
+			today: input.today,
+			upcoming: scout.upcomingFromDays((input.calendar && input.calendar.days) || [], input.today),
+		}
+	);
+	const boostPush =
+		boost.upcoming && boost.upcoming.length
+			? {
+					kind: 'briefing',
+					tab: 'geo',
+					tag: 'jarvis-holiday-boost-' + input.today,
+					title: text('Boost before ' + boost.upcoming[0].name, 120),
+					body: text(boost.note + ' Raise outreach, marketing and posts before that day.', 400),
+				}
+			: null;
+	const messages = [pauseMessage(done, resumed), remindMessage(plan.remind, input.today), boostPush].filter(Boolean);
 	for (const m of messages) await ctx.ops.push(m);
 	return {
-		paused: done.length,
+		paused: 0,
 		resumed: resumed.length,
 		expired: plan.expire.length,
 		reminded: plan.remind.length,
+		boost: boost.extraProspects,
 		pushed: messages.length,
 	};
 }
@@ -592,6 +565,7 @@ async function clickAction(ctx, body, input) {
 	const m = KEY.exec(String((body && body.proposal) || body.key || ''));
 	if (!m) throw new Error('Which country and date? The proposal key is missing.');
 	const [, kind, cc, date] = m;
+	if (kind === 'pause') throw new Error('Holiday pauses are off. Outreach boosts before the holiday instead.');
 	const today = bogotaDay(ctx.now);
 	const id = cc + '-' + date;
 	const ref = ctx.db.collection(PAUSES).doc(id);
