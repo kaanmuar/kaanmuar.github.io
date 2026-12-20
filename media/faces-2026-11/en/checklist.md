@@ -21,7 +21,7 @@ Built by `node scripts/brand-kit/build.js --face en`; the contact sheet is `medi
   ```
 - [ ] Upload Profile photo: `media/faces-2026-11/en/x/avatar-400.jpg`
 - [ ] Upload Header photo; the profile photo covers the lower left: `media/faces-2026-11/en/x/header-1500x500.jpg`
-- [ ] Access: Connect the account in Buffer (#2310).
+- [ ] Access: @qalaburlreview stays in Buffer (#2310). @qaurlreview stays off Buffer: node scripts/engagement-browser/agent.js login x_es, then scripts/x-queue.js posts its es/pt slots (#5405).
 
 ## YouTube: existing account, https://www.youtube.com/@qalaburlreview
 

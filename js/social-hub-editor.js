@@ -85,6 +85,7 @@ export function createHubEditor(deps) {
 			redditJson,
 			devtoJson,
 			qiitaJson,
+			xJson,
 		] = await Promise.all([
 			fetchJson('assets/social/feed.json', { posts: [], asOf: '' }),
 			fetchJson('assets/social/captions.json', {}),
@@ -98,10 +99,11 @@ export function createHubEditor(deps) {
 			fetchJson('assets/social/reddit.json', null),
 			fetchJson('assets/social/devto.json', null),
 			fetchJson('assets/social/qiita.json', null),
+			fetchJson('assets/social/x.json', null),
 		]);
 		proposals.load(Admin.mergeProposals(proposalsJson, roundupsJson));
 		feed = feedJson;
-		ledgers = [bufferJson, facebookJson, openJson, telegramJson, redditJson, devtoJson, qiitaJson];
+		ledgers = [bufferJson, facebookJson, openJson, telegramJson, redditJson, devtoJson, qiitaJson, xJson];
 		captions = captionsJson;
 		published = Admin.clean(editsJson);
 		saved = published;
