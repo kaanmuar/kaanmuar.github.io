@@ -49,6 +49,15 @@ fun ScoutsScreen(s: UiState, vm: JarvisViewModel, modifier: Modifier = Modifier)
             ExtRowList(block.objs("rows"), "Trending drafts queue (#3814).")
         }
 
+        ExtSectionPanel("scouts-posts", "Posts scout", data.obj("posts"), "Posts scout idle.") { block ->
+            block.str("summary")?.let { Muted(it) }
+            KpiPairs(listOf(
+                KpiData("Drafts", fmt(block.num("drafts"))),
+                KpiData("Updated", ago(block.str("at")) ?: "—"),
+            ))
+            ExtRowList(block.objs("rows"), "Daily 2D/3D posts, cards and flyers (#5404); review only.")
+        }
+
         ExtSectionPanel("scouts-field-sweep", "Field sweep", data.obj("field-sweep"), "Field sweep idle.") { block ->
             block.str("summary")?.let { Muted(it) }
             ExtRowList(block.objs("rows"), "Daily proposals for the social hub.")

@@ -27,6 +27,7 @@ const SCOUTS = [
 	'repo-clones',
 	'marketing-health',
 	'email-prospect',
+	'posts',
 ];
 const ASK_EVERY_MS = {
 	tool: 5 * DAY,
@@ -43,6 +44,7 @@ const ASK_EVERY_MS = {
 	'repo-clones': 5 * DAY,
 	'marketing-health': 1 * DAY,
 	'email-prospect': 1 * DAY,
+	posts: 1 * DAY,
 };
 
 /** Private data branches Jarvis github-work pulls into Firestore when FIREBASE_SA is missing (#5090 / #4714). */
@@ -55,6 +57,7 @@ const LEARN_BRANCHES = {
 	'buffer-media': { branch: 'buffer-media-data', file: 'buffer-media.json' },
 	'repo-clones': { branch: 'repo-clone-scout-data', file: 'repo-clones.json' },
 	'email-prospect': { branch: 'email-prospect-scout-data', file: 'email-prospect.json' },
+	posts: { branch: 'posts-scout-data', file: 'posts.json' },
 };
 const MAX = { lessons: 20, knowledge: 60, odds: 12, exceptions: 18, questions: 8, asked: 40 };
 
@@ -155,6 +158,12 @@ const OPTIONS = {
 		{ id: 'expand-wave', label: 'Expand wave' },
 		{ id: 'later', label: 'Ask later' },
 	],
+	posts: [
+		{ id: 'review', label: 'Review drafts' },
+		{ id: 'keep-file', label: 'Keep file-only' },
+		{ id: 'drop', label: 'Drop scout' },
+		{ id: 'later', label: 'Ask later' },
+	],
 };
 
 function withOptions(scout, q) {
@@ -190,6 +199,7 @@ function normalizeScout(name) {
 	if (s === 'clones' || s === 'clone-scout' || s === 'blindar-clones') return 'repo-clones';
 	if (s === 'marketing' || s === 'linkedin-health' || s === 'mk-health') return 'marketing-health';
 	if (s === 'email' || s === 'ep5391' || s === 'gmail-prospect') return 'email-prospect';
+	if (s === 'posts-scout' || s === 'publications' || s === 'flyers') return 'posts';
 	return SCOUTS.includes(s) ? s : 'tool';
 }
 
@@ -444,6 +454,63 @@ function analyze(scout, stats, prior, now) {
 			text: 'Wire scout-drafts.json into Jarvis Engagement (#3814), keep the review-only file, or drop the trending scout?',
 			why: 'trending drafts still orphaned from UI',
 		});
+	} else if (scout === 'posts') {
+		const drafts = Number(s.drafts) || 0;
+		const topics = Number(s.topics) || 0;
+		const networks = Number(s.networks) || 0;
+		const d2 = Number(s.d2) || 0;
+		const d3 = Number(s.d3) || 0;
+		const trends = Number(s.trends) || 0;
+		const missingTopics = Number(s.missingTopics) || 0;
+		const missingNetworks = Number(s.missingNetworks) || 0;
+		lessons.push(
+			drafts +
+				' 2D/3D post draft' +
+				(drafts === 1 ? '' : 's') +
+				' queued (review-only, no auto-post) across ' +
+				topics +
+				' topics and ' +
+				networks +
+				' networks.'
+		);
+		if (d2 || d3) lessons.push(d2 + ' 2D and ' + d3 + ' 3D cards this run.');
+		if (trends) lessons.push(trends + ' trending tag' + (trends === 1 ? '' : 's') + ' correlated into drafts.');
+		if (missingTopics || missingNetworks)
+			lessons.push('Coverage gap: ' + missingTopics + ' topic(s), ' + missingNetworks + ' network(s).');
+		odds.push({
+			id: 'posts-review',
+			p: drafts ? Math.min(0.7, 0.25 + drafts * 0.01) : 0.1,
+			claim: drafts ? drafts + ' drafts may clear Jarvis review' : 'no post drafts this run',
+		});
+		exceptions.push({
+			id: 'no-autopost',
+			reason: 'Posts scout never sets approved; drafts stay in Jarvis Scouts (#5404).',
+		});
+		knowledge.push({
+			key: 'posts:last',
+			text: drafts + ' drafts / ' + d2 + ' 2D / ' + d3 + ' 3D / ' + trends + ' trends',
+			at,
+		});
+		if (missingTopics || missingNetworks)
+			questions.push({
+				id: 'posts:coverage',
+				text:
+					'Posts scout missed ' +
+					missingTopics +
+					' topic(s) and ' +
+					missingNetworks +
+					' network(s) — review drafts, keep file-only, or drop the scout?',
+				why: 'daily coverage',
+			});
+		else if (drafts)
+			questions.push({
+				id: 'posts:review',
+				text:
+					"Review today's " +
+					drafts +
+					' 2D/3D post drafts in Jarvis Scouts, keep the file-only queue, or drop the scout?',
+				why: 'daily posts queue',
+			});
 	} else if (scout === 'hound') {
 		const hits = Number(s.hits) || 0;
 		const queued = Number(s.queued) || 0;
@@ -1192,6 +1259,7 @@ const SCOUT_SHORT = {
 	'repo-clones': 'Repo clones',
 	'marketing-health': 'Marketing',
 	'email-prospect': 'Email prospect',
+	posts: 'Posts',
 };
 
 /**

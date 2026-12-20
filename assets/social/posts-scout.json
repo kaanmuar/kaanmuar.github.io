@@ -1,0 +1,587 @@
+{
+ "at": "2026-12-20T04:14:39.100Z",
+ "date": "2026-12-20",
+ "noPost": true,
+ "report": {
+  "at": "2026-12-20T04:14:39.100Z",
+  "date": "2026-12-20",
+  "noPost": true,
+  "drafts": 20,
+  "topics": 19,
+  "networks": 14,
+  "formats": 6,
+  "dims": {
+   "2d": 9,
+   "3d": 11
+  },
+  "trends": 0,
+  "langs": [
+   "it"
+  ],
+  "missing": {
+   "topics": [],
+   "networks": [],
+   "formats": [],
+   "dims": []
+  },
+  "ok": true,
+  "staleAfter": "2026-12-21T16:14:39.100Z",
+  "summary": "20 drafts · 19 topics · 14 networks · 9 2D / 11 3D · 0 trends"
+ },
+ "drafts": [
+  {
+   "id": "posts-2026-12-20-mastodon-Testing-card-3d-it",
+   "kind": "posts-scout",
+   "date": "2026-12-20",
+   "network": "mastodon",
+   "topic": "Testing",
+   "related": [
+    "URL Review",
+    "Live Reports",
+    "Tips",
+    "QA-lab"
+   ],
+   "format": "card",
+   "dim": "3d",
+   "lang": "it",
+   "trend": "",
+   "trendTopic": "",
+   "tags": [
+    "#QAlab"
+   ],
+   "status": "draft",
+   "noPost": true,
+   "createdAt": "2026-12-20T04:14:39.100Z",
+   "caption": "Testing. A test that only passes on the third retry is still a bug. Related: URL Review, Live Reports, Tips. Incolla un URL e lo rivediamo. #QAlab",
+   "card": {
+    "w": 1080,
+    "h": 1080
+   }
+  },
+  {
+   "id": "posts-2026-12-20-threads-SEO-post-2d-it",
+   "kind": "posts-scout",
+   "date": "2026-12-20",
+   "network": "threads",
+   "topic": "SEO",
+   "related": [
+    "URL Review",
+    "Tips"
+   ],
+   "format": "post",
+   "dim": "2d",
+   "lang": "it",
+   "trend": "",
+   "trendTopic": "",
+   "tags": [
+    "#QAlab",
+    "#SEO",
+    "#TechnicalSEO"
+   ],
+   "status": "draft",
+   "noPost": true,
+   "createdAt": "2026-12-20T04:14:39.100Z",
+   "caption": "SEO. The sitemap is still the last thing anyone checks. Related: URL Review, Tips. Incolla un URL e lo rivediamo. #QAlab #SEO #TechnicalSEO",
+   "card": {
+    "w": 1200,
+    "h": 627
+   }
+  },
+  {
+   "id": "posts-2026-12-20-instagram-GEO-story-3d-it",
+   "kind": "posts-scout",
+   "date": "2026-12-20",
+   "network": "instagram",
+   "topic": "GEO",
+   "related": [
+    "Tips"
+   ],
+   "format": "story",
+   "dim": "3d",
+   "lang": "it",
+   "trend": "",
+   "trendTopic": "",
+   "tags": [
+    "#QAlab",
+    "#GEO",
+    "#AISearch",
+    "#GenerativeEngineOptimization",
+    "#AIOverviews"
+   ],
+   "status": "draft",
+   "noPost": true,
+   "createdAt": "2026-12-20T04:14:39.100Z",
+   "caption": "GEO. Chatbots read the site now. Does yours answer them? Related: Tips. Incolla un URL e lo rivediamo. #QAlab #GEO #AISearch #GenerativeEngineOptimization #AIOverviews",
+   "card": {
+    "w": 1080,
+    "h": 1920
+   }
+  },
+  {
+   "id": "posts-2026-12-20-instagram-story-Accessibility-story-2d-it",
+   "kind": "posts-scout",
+   "date": "2026-12-20",
+   "network": "instagram-story",
+   "topic": "Accessibility",
+   "related": [
+    "URL Review",
+    "Design"
+   ],
+   "format": "story",
+   "dim": "2d",
+   "lang": "it",
+   "trend": "",
+   "trendTopic": "",
+   "tags": [
+    "#QAlab",
+    "#Accessibility",
+    "#a11y",
+    "#WCAG",
+    "#InclusiveDesign"
+   ],
+   "status": "draft",
+   "noPost": true,
+   "createdAt": "2026-12-20T04:14:39.100Z",
+   "caption": "Accessibility. If it only works with a mouse, it only half works. Related: URL Review, Design. Incolla un URL e lo rivediamo. #QAlab #Accessibility #a11y #WCAG #InclusiveDesign",
+   "card": {
+    "w": 1080,
+    "h": 1920
+   }
+  },
+  {
+   "id": "posts-2026-12-20-facebook-Performance-story-3d-it",
+   "kind": "posts-scout",
+   "date": "2026-12-20",
+   "network": "facebook",
+   "topic": "Performance",
+   "related": [
+    "URL Review",
+    "Design"
+   ],
+   "format": "story",
+   "dim": "3d",
+   "lang": "it",
+   "trend": "",
+   "trendTopic": "",
+   "tags": [
+    "#QAlab",
+    "#WebPerformance",
+    "#CoreWebVitals",
+    "#PageSpeed"
+   ],
+   "status": "draft",
+   "noPost": true,
+   "createdAt": "2026-12-20T04:14:39.100Z",
+   "caption": "Performance. A fast page feels like good manners. Related: URL Review, Design. Incolla un URL e lo rivediamo. #QAlab #WebPerformance #CoreWebVitals #PageSpeed",
+   "card": {
+    "w": 1080,
+    "h": 1920
+   }
+  },
+  {
+   "id": "posts-2026-12-20-youtube-Analytics-cover-2d-it",
+   "kind": "posts-scout",
+   "date": "2026-12-20",
+   "network": "youtube",
+   "topic": "Analytics",
+   "related": [],
+   "format": "cover",
+   "dim": "2d",
+   "lang": "it",
+   "trend": "",
+   "trendTopic": "",
+   "tags": [
+    "#QAlab",
+    "#Analytics",
+    "#GA4",
+    "#GoogleAnalytics",
+    "#DataAnalytics",
+    "#MarTech",
+    "#DigitalAnalytics"
+   ],
+   "status": "draft",
+   "noPost": true,
+   "createdAt": "2026-12-20T04:14:39.100Z",
+   "caption": "Analytics. A number you cannot explain is not a metric yet. Incolla un URL e lo rivediamo. #QAlab #Analytics #GA4 #GoogleAnalytics #DataAnalytics #MarTech #DigitalAnalytics",
+   "card": {
+    "w": 1080,
+    "h": 1920
+   }
+  },
+  {
+   "id": "posts-2026-12-20-tiktok-Security-card-3d-it",
+   "kind": "posts-scout",
+   "date": "2026-12-20",
+   "network": "tiktok",
+   "topic": "Security",
+   "related": [
+    "URL Review"
+   ],
+   "format": "card",
+   "dim": "3d",
+   "lang": "it",
+   "trend": "",
+   "trendTopic": "",
+   "tags": [
+    "#QAlab",
+    "#CyberSecurity",
+    "#WebSecurity",
+    "#InfoSec",
+    "#AppSec",
+    "#OWASP",
+    "#DevSecOps"
+   ],
+   "status": "draft",
+   "noPost": true,
+   "createdAt": "2026-12-20T04:14:39.100Z",
+   "caption": "Security. Response headers are the cheapest check on the list. Related: URL Review. Incolla un URL e lo rivediamo. #QAlab #CyberSecurity #WebSecurity #InfoSec #AppSec #OWASP #DevSecOps",
+   "card": {
+    "w": 1080,
+    "h": 1080
+   }
+  },
+  {
+   "id": "posts-2026-12-20-telegram-Privacy-post-2d-it",
+   "kind": "posts-scout",
+   "date": "2026-12-20",
+   "network": "telegram",
+   "topic": "Privacy",
+   "related": [],
+   "format": "post",
+   "dim": "2d",
+   "lang": "it",
+   "trend": "",
+   "trendTopic": "",
+   "tags": [
+    "#QAlab",
+    "#Privacy",
+    "#DataPrivacy"
+   ],
+   "status": "draft",
+   "noPost": true,
+   "createdAt": "2026-12-20T04:14:39.100Z",
+   "caption": "Privacy. The cookie banner is how a site treats a visitor. Incolla un URL e lo rivediamo. #QAlab #Privacy #DataPrivacy",
+   "card": {
+    "w": 1200,
+    "h": 627
+   }
+  },
+  {
+   "id": "posts-2026-12-20-reddit-Staging-card-3d-it",
+   "kind": "posts-scout",
+   "date": "2026-12-20",
+   "network": "reddit",
+   "topic": "Staging",
+   "related": [],
+   "format": "card",
+   "dim": "3d",
+   "lang": "it",
+   "trend": "",
+   "trendTopic": "",
+   "tags": [
+    "#QAlab"
+   ],
+   "status": "draft",
+   "noPost": true,
+   "createdAt": "2026-12-20T04:14:39.100Z",
+   "caption": "Staging. One fix, one card, one network at a time. Incolla un URL e lo rivediamo. #QAlab",
+   "card": {
+    "w": 1080,
+    "h": 1080
+   }
+  },
+  {
+   "id": "posts-2026-12-20-devto-Broken-post-2d-it",
+   "kind": "posts-scout",
+   "date": "2026-12-20",
+   "network": "devto",
+   "topic": "Broken",
+   "related": [],
+   "format": "post",
+   "dim": "2d",
+   "lang": "it",
+   "trend": "",
+   "trendTopic": "",
+   "tags": [
+    "#QAlab"
+   ],
+   "status": "draft",
+   "noPost": true,
+   "createdAt": "2026-12-20T04:14:39.100Z",
+   "caption": "Broken. One fix, one card, one network at a time. Incolla un URL e lo rivediamo. #QAlab",
+   "card": {
+    "w": 1200,
+    "h": 627
+   }
+  },
+  {
+   "id": "posts-2026-12-20-qiita-Visual-card-3d-it",
+   "kind": "posts-scout",
+   "date": "2026-12-20",
+   "network": "qiita",
+   "topic": "Visual",
+   "related": [],
+   "format": "card",
+   "dim": "3d",
+   "lang": "it",
+   "trend": "",
+   "trendTopic": "",
+   "tags": [
+    "#QAlab"
+   ],
+   "status": "draft",
+   "noPost": true,
+   "createdAt": "2026-12-20T04:14:39.100Z",
+   "caption": "Visual. One fix, one card, one network at a time. Incolla un URL e lo rivediamo. #QAlab",
+   "card": {
+    "w": 1080,
+    "h": 1080
+   }
+  },
+  {
+   "id": "posts-2026-12-20-linkedin-Shipping-carousel-2d-it",
+   "kind": "posts-scout",
+   "date": "2026-12-20",
+   "network": "linkedin",
+   "topic": "Shipping",
+   "related": [],
+   "format": "carousel",
+   "dim": "2d",
+   "lang": "it",
+   "trend": "",
+   "trendTopic": "",
+   "tags": [
+    "#QAlab"
+   ],
+   "status": "draft",
+   "noPost": true,
+   "createdAt": "2026-12-20T04:14:39.100Z",
+   "caption": "Shipping. One fix, one card, one network at a time. Incolla un URL e lo rivediamo. #QAlab",
+   "card": {
+    "w": 1080,
+    "h": 1080
+   }
+  },
+  {
+   "id": "posts-2026-12-20-x-Trends-card-3d-it",
+   "kind": "posts-scout",
+   "date": "2026-12-20",
+   "network": "x",
+   "topic": "Trends",
+   "related": [],
+   "format": "card",
+   "dim": "3d",
+   "lang": "it",
+   "trend": "",
+   "trendTopic": "",
+   "tags": [
+    "#QAlab"
+   ],
+   "status": "draft",
+   "noPost": true,
+   "createdAt": "2026-12-20T04:14:39.100Z",
+   "caption": "Trends. The useful question is what this does to your site tomorrow. Incolla un URL e lo rivediamo. #QAlab",
+   "card": {
+    "w": 1080,
+    "h": 1080
+   }
+  },
+  {
+   "id": "posts-2026-12-20-bluesky-Procurement-post-2d-it",
+   "kind": "posts-scout",
+   "date": "2026-12-20",
+   "network": "bluesky",
+   "topic": "Procurement",
+   "related": [],
+   "format": "post",
+   "dim": "2d",
+   "lang": "it",
+   "trend": "",
+   "trendTopic": "",
+   "tags": [
+    "#QAlab"
+   ],
+   "status": "draft",
+   "noPost": true,
+   "createdAt": "2026-12-20T04:14:39.100Z",
+   "caption": "Procurement. A tender pack that skips the live site still buys a guess. Incolla un URL e lo rivediamo. #QAlab",
+   "card": {
+    "w": 1200,
+    "h": 627
+   }
+  },
+  {
+   "id": "posts-2026-12-20-mastodon-URLReview-card-3d-it",
+   "kind": "posts-scout",
+   "date": "2026-12-20",
+   "network": "mastodon",
+   "topic": "URL Review",
+   "related": [
+    "Testing",
+    "SEO",
+    "Accessibility",
+    "Performance",
+    "Security"
+   ],
+   "format": "card",
+   "dim": "3d",
+   "lang": "it",
+   "trend": "",
+   "trendTopic": "",
+   "tags": [
+    "#QAlab"
+   ],
+   "status": "draft",
+   "noPost": true,
+   "createdAt": "2026-12-20T04:14:39.100Z",
+   "caption": "URL Review. Drop a URL. The report names what to fix first. Related: Testing, SEO, Accessibility. Incolla un URL e lo rivediamo. #QAlab",
+   "card": {
+    "w": 1080,
+    "h": 1080
+   }
+  },
+  {
+   "id": "posts-2026-12-20-threads-LiveReports-post-2d-it",
+   "kind": "posts-scout",
+   "date": "2026-12-20",
+   "network": "threads",
+   "topic": "Live Reports",
+   "related": [
+    "Testing",
+    "URL Review"
+   ],
+   "format": "post",
+   "dim": "2d",
+   "lang": "it",
+   "trend": "",
+   "trendTopic": "",
+   "tags": [
+    "#QAlab"
+   ],
+   "status": "draft",
+   "noPost": true,
+   "createdAt": "2026-12-20T04:14:39.100Z",
+   "caption": "Live Reports. A real site, a real report, a card you can share. Related: Testing, URL Review. Incolla un URL e lo rivediamo. #QAlab",
+   "card": {
+    "w": 1200,
+    "h": 627
+   }
+  },
+  {
+   "id": "posts-2026-12-20-instagram-Tips-carousel-3d-it",
+   "kind": "posts-scout",
+   "date": "2026-12-20",
+   "network": "instagram",
+   "topic": "Tips",
+   "related": [
+    "Testing",
+    "SEO",
+    "GEO"
+   ],
+   "format": "carousel",
+   "dim": "3d",
+   "lang": "it",
+   "trend": "",
+   "trendTopic": "",
+   "tags": [
+    "#QAlab"
+   ],
+   "status": "draft",
+   "noPost": true,
+   "createdAt": "2026-12-20T04:14:39.100Z",
+   "caption": "Tips. One fix, one card, one network at a time. Related: Testing, SEO, GEO. Incolla un URL e lo rivediamo. #QAlab",
+   "card": {
+    "w": 1080,
+    "h": 1080
+   }
+  },
+  {
+   "id": "posts-2026-12-20-instagram-story-Design-story-2d-it",
+   "kind": "posts-scout",
+   "date": "2026-12-20",
+   "network": "instagram-story",
+   "topic": "Design",
+   "related": [
+    "Accessibility",
+    "Performance"
+   ],
+   "format": "story",
+   "dim": "2d",
+   "lang": "it",
+   "trend": "",
+   "trendTopic": "",
+   "tags": [
+    "#QAlab"
+   ],
+   "status": "draft",
+   "noPost": true,
+   "createdAt": "2026-12-20T04:14:39.100Z",
+   "caption": "Design. The card has to read at a glance on a phone. Related: Accessibility, Performance. Incolla un URL e lo rivediamo. #QAlab",
+   "card": {
+    "w": 1080,
+    "h": 1920
+   }
+  },
+  {
+   "id": "posts-2026-12-20-facebook-QA-lab-card-3d-it",
+   "kind": "posts-scout",
+   "date": "2026-12-20",
+   "network": "facebook",
+   "topic": "QA-lab",
+   "related": [
+    "Testing",
+    "URL Review"
+   ],
+   "format": "card",
+   "dim": "3d",
+   "lang": "it",
+   "trend": "",
+   "trendTopic": "",
+   "tags": [
+    "#QAlab"
+   ],
+   "status": "draft",
+   "noPost": true,
+   "createdAt": "2026-12-20T04:14:39.100Z",
+   "caption": "QA-lab. QA-lab is the review, the clip and the post in one loop. Related: Testing, URL Review. Incolla un URL e lo rivediamo. #QAlab",
+   "card": {
+    "w": 1080,
+    "h": 1080
+   }
+  },
+  {
+   "id": "posts-2026-12-20-linkedin-Analytics-flyer-3d-it",
+   "kind": "posts-scout",
+   "date": "2026-12-20",
+   "network": "linkedin",
+   "topic": "Analytics",
+   "related": [],
+   "format": "flyer",
+   "dim": "3d",
+   "lang": "it",
+   "trend": "",
+   "trendTopic": "",
+   "tags": [
+    "#QAlab",
+    "#Analytics",
+    "#GA4",
+    "#GoogleAnalytics",
+    "#DataAnalytics",
+    "#MarTech"
+   ],
+   "status": "draft",
+   "noPost": true,
+   "createdAt": "2026-12-20T04:14:39.100Z",
+   "caption": "Analytics. A number you cannot explain is not a metric yet. Incolla un URL e lo rivediamo. #QAlab #Analytics #GA4 #GoogleAnalytics #DataAnalytics #MarTech",
+   "card": {
+    "w": 1080,
+    "h": 1350
+   }
+  }
+ ],
+ "media": {
+  "dir": "/Volumes/ToshibaSSD/Media/posts-scout/2026-12-20",
+  "wrote": 20,
+  "skipped": ""
+ }
+}
