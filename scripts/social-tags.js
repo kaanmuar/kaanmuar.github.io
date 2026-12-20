@@ -20,7 +20,7 @@ const REACH = {
 	x: [],
 	instagram: ['WebDev', 'TechTips', 'Coding', 'Programming', 'Developer'],
 	facebook: ['TechTips', 'WebDevelopment'],
-	tiktok: ['TechTok', 'LearnOnTikTok', 'TechTips', 'CodeTok', 'WebDev', 'Coding'],
+	tiktok: ['TechTok', 'LearnOnTikTok', 'TechTips', 'CodeTok', 'WebDev', 'Coding', 'Developer', 'SoftwareTesting', 'WebDesign', 'Programmer'],
 	youtube: ['TechTips', 'WebDevelopment', 'Coding', 'Programming', 'LearnOnYouTube'],
 };
 
