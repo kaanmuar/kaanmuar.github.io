@@ -129,26 +129,6 @@ Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/38-u-benattiodontologia-com-br.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
-      <title>bendita.cl: 66. El punto débil: etiquetas de formulario.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-21/39-u-bendita-cl-es.html</link>
-      <guid isPermaLink="false">auto-2026-11-21/39-u-bendita-cl-es</guid>
-      <pubDate>Sun, 20 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Revisión de sitio</category>
-      <category>Requested</category>
-      <description>Todos los enlaces internos abiertos respondieron, y los rastreadores de búsqueda y de respuestas con IA pueden leer la página de inicio. Pero 239 controles de formulario no tienen etiqueta.
-
-Lleva esto adelante: Dale a cada campo una etiqueta visible vinculada con for e id. Los lectores de pantalla la anuncian y el área táctil crece.
-
-Un análisis automatizado de páginas públicas el 21 de noviembre de 2026, solicitado a través de QA-lab URL Review. Una instantánea de partida, no un veredicto.
-Informe completo: https://carlosandmunoz.com/qa-review.html?live=u-bendita-cl
-
-Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #DevOps #QA #Forms #A11y #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/39-u-bendita-cl.jpg" length="235439" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/39-u-bendita-cl.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
       <title>bonairechamber.com: 63. El punto débil: etiquetas de formulario.</title>
       <link>https://carlosandmunoz.com/social/auto-2026-11-22/28-u-bonairechamber-com-es.html</link>
       <guid isPermaLink="false">auto-2026-11-22/28-u-bonairechamber-com-es</guid>
@@ -565,26 +545,6 @@ Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/32-u-bebakids-me.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
-      <title>berlin-klimatechnik.de: 45. El punto débil: HSTS.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-21/44-u-berlin-klimatechnik-de-es.html</link>
-      <guid isPermaLink="false">auto-2026-11-21/44-u-berlin-klimatechnik-de-es</guid>
-      <pubDate>Sat, 19 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Revisión de sitio</category>
-      <category>Requested</category>
-      <description>Cada página tiene título, y los rastreadores de búsqueda y de respuestas con IA pueden leer la página de inicio. Pero no se envía HSTS.
-
-Conclusión: Envía Strict-Transport-Security con un max-age de al menos un año, para que los navegadores no vuelvan a probar http sin cifrar.
-
-Un análisis automatizado de páginas públicas el 21 de noviembre de 2026, solicitado a través de QA-lab URL Review. Un análisis inicial, no una decisión final.
-Informe: https://carlosandmunoz.com/qa-review.html?live=u-berlin-klimatechnik-de
-
-Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #CyberSecurity #DevOps #QA #HSTS #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/44-u-berlin-klimatechnik-de.jpg" length="233896" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/44-u-berlin-klimatechnik-de.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
       <title>bokeplik.com: 52. El punto débil: HSTS.</title>
       <link>https://carlosandmunoz.com/social/auto-2026-11-22/27-u-bokeplik-com-es.html</link>
       <guid isPermaLink="false">auto-2026-11-22/27-u-bokeplik-com-es</guid>
@@ -999,6 +959,43 @@ Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
 #GEO #SoftwareTesting #Playwright #QA #AISearch #QAlab</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-17/feed/07-u-newyorker-com.jpg" length="245183" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-17/feed/07-u-newyorker-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>El teclado y el contraste siguen fallando en las auditorías.</title>
+      <link>https://carlosandmunoz.com/social/problem-seeds-2026-12b/08-seed-20-a11y-quick-es.html</link>
+      <guid isPermaLink="false">problem-seeds-2026-12b/08-seed-20-a11y-quick-es</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Problema del sitio</category>
+      <category>A11y</category>
+      <description>La mayor parte del ruido de auditoría es predecible: botones de íconos sin nombres, CTA secundarias de bajo contraste y formularios que se saltan etiquetas. Arreglar esos tres cierra una gran parte de los errores de WCAG antes que cualquier widget de superposición.
+
+Lección: Tu sitio te parece bien — la URL pública suele decir otra cosa. Pega una URL para una vista previa suave — sin cuenta.
+
+Vista previa suave: https://carlosandmunoz.com/qa-review.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=problem-seeds-2026-12b&amp;utm_content=seed-20-a11y-quick&amp;utm_term=a11y
+
+Un punto de partida, no un veredicto.
+
+#Accessibility #SoftwareTesting #Programming #QA #WCAG #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12b/feed/08-seed-20-a11y-quick.jpg" length="246571" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/problem-seeds-2026-12b/feed/08-seed-20-a11y-quick.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>Todas las páginas internas del ICETEX apuntan a la portada.</title>
+      <link>https://carlosandmunoz.com/social/runs-100/55-icetex-es.html</link>
+      <guid isPermaLink="false">runs-100/55-icetex-es</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Revisión de sitio</category>
+      <category>National</category>
+      <description>nosniff, framing limitado a su origen, GA4 mediante Tag Manager y un sitemap en robots.txt. Pero 19 páginas internas declaran https://web.icetex.gov.co/ como canonical, lo que pide a los buscadores indexar la home en su lugar.
+
+La lección para cualquier equipo: El canonical de cada página debería ser su propia URL. Una plantilla que usa por defecto la URL de la portada oculta todas las páginas internas.
+
+Un análisis automatizado de páginas públicas el 19 oct. 2026. Un punto de partida, no un veredicto.
+Cómo funciona la revisión, paso a paso: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=icetex
+
+#SEO #Canonical #Education #QA #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/55-icetex.jpg" length="252709" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/55-icetex.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>
