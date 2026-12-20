@@ -18,6 +18,16 @@
 // #4142 (in flight): lenient HTTP parser retry for bad CSP header line feeds — no visitor-facing deck line until live.
 const CHANGES = [
 	{
+		date: '2026-12-20',
+		items: [
+			{
+				face: 'a11y',
+				t: 'Spanish and Portuguese posts on X',
+				d: 'The review pages, the guide and llms.txt link @qaurlreview on X, where Spanish and Portuguese posts go. English, German, French and Italian stay on @qalaburlreview.',
+			},
+		],
+	},
+	{
 		date: '2026-12-14',
 		items: [
 			{

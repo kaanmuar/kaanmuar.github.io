@@ -117,7 +117,8 @@ const netLog =
 			/* agent.log has it */
 		}
 	};
-const profileOf = (k) => (fs.existsSync(path.join(PROFILES, k)) ? path.join(PROFILES, k) : PROFILE);
+const profileOf = (k) =>
+	k === 'x_es' || fs.existsSync(path.join(PROFILES, k)) ? path.join(PROFILES, k) : PROFILE;
 // The main profile keeps the single lock of agents before 1.8, so a run of an older install still keeps this one out.
 const lockOf = (profile) => (profile === PROFILE ? path.join(STATE, 'lock') : path.join(LOCKS, path.basename(profile)));
 const sessionsOf = (profile) => path.join(SESSIONS, profile === PROFILE ? 'main' : path.basename(profile));
@@ -683,6 +684,11 @@ async function cloneProfiles(nets, force, parallel) {
 		if (!owned.length || chromeHas(PROFILE))
 			throw new Error('The main profile is open in a run or in Chrome; quit it or try after the run.');
 		for (const k of nets) {
+			// The ES X profile must not inherit @qalaburlreview's session from the main profile (#5405).
+			if (k === 'x_es') {
+				log('X ES: sign in as @qaurlreview with login x_es; this profile is not copied from the main one.');
+				continue;
+			}
 			const dir = path.join(PROFILES, k);
 			if (fs.existsSync(dir) && !force) {
 				log(NETWORKS[k].name + ': has its own profile already (--force copies it again).');

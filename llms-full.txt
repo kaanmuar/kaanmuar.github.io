@@ -51,7 +51,7 @@ Carlos A. Muñoz, Bogotá, Colombia, is responsible for the service and its reco
 ## Elsewhere
 
 - [@qalaburlreview](https://carlosandmunoz.com/qalaburlreview.html), in English, German, French and Italian: [YouTube](https://www.youtube.com/@qalaburlreview), [TikTok](https://www.tiktok.com/@qalaburlreview), [LinkedIn](https://www.linkedin.com/company/qalab-url-review), [X](https://x.com/qalaburlreview), [Facebook](https://www.facebook.com/qalaburlreview), [Bluesky](https://bsky.app/profile/qalaburlreview.bsky.social), [Mastodon](https://mastodon.social/@qalaburlreview), [Reddit](https://www.reddit.com/user/qalaburlreview/), [DEV](https://dev.to/qalaburlreview)
-- [@qaurlreview](https://carlosandmunoz.com/qaurlreview.html), in Spanish and Portuguese: [Instagram](https://www.instagram.com/qaurlreview/), [Threads](https://www.threads.com/@qaurlreview)
+- [@qaurlreview](https://carlosandmunoz.com/qaurlreview.html), in Spanish and Portuguese: [Instagram](https://www.instagram.com/qaurlreview/), [Threads](https://www.threads.com/@qaurlreview), [X](https://x.com/qaurlreview)
 - Live Reports, a daily post in every language: [Telegram](https://t.me/qalab_live) (@qalab_live, which opens the reports in the @qalab_live_bot Mini App) and [Reddit](https://www.reddit.com/r/QALabLiveReports/) (r/QALabLiveReports, an interactive post)
 
 ## Films
