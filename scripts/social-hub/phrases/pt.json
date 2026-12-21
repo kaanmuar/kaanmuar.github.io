@@ -334,6 +334,10 @@
   "text": "Adicione uma janela de visualização width=device-width, initial-scale=⟦1⟧ a cada página, para que os telefones não a reduzam.",
   "machine": true
  },
+ "Add a width=device-width, initial-scale=⟦1⟧ viewport to every page, so phones do not shrink…": {
+  "text": "Adicione uma largura = largura do dispositivo, escala inicial = ⟦1⟧ janela de visualização a cada página, para que os telefones não encolham…",
+  "machine": true
+ },
  "Add a width=device-width, initial-scale=⟦1⟧ viewport to every page, so phones…": {
   "text": "Adicione uma largura = largura do dispositivo, escala inicial = ⟦1⟧ janela de visualização a cada página, para que os telefones…",
   "machine": true
@@ -1495,6 +1499,18 @@
  "First Draft Notes:": "Notas do primeiro rascunho:",
  "First fix: alt text.": {
   "text": "Primeira correção: texto alternativo.",
+  "machine": true
+ },
+ "First fix: broken links.": {
+  "text": "Primeira correção: links quebrados.",
+  "machine": true
+ },
+ "First fix: noindex.": {
+  "text": "Primeira correção: noindex.",
+  "machine": true
+ },
+ "First fix: pinch-zoom.": {
+  "text": "Primeira correção: pitada de zoom.",
   "machine": true
  },
  "First fix: the sitemap host.": {
@@ -2996,6 +3012,10 @@
   "text": "Servir ⟦1⟧ no mesmo host das páginas listadas e…",
   "machine": true
  },
+ "Serve ⟦1⟧ from the same host as the pages it lists…": {
+  "text": "Servir ⟦1⟧ no mesmo host das páginas que ele lista…",
+  "machine": true
+ },
  "Serve ⟦1⟧ from the same host as the pages…": {
   "text": "Servir ⟦1⟧ do mesmo host das páginas…",
   "machine": true
@@ -3399,6 +3419,10 @@
   "text": "A falta: pitada de zoom.",
   "machine": true
  },
+ "The miss: the viewport.": {
+  "text": "A falta: a janela de visualização.",
+  "machine": true
+ },
  "The missing CSP: anything can crawl in.": "A CSP ausente: qualquer coisa pode entrar rastejando.",
  "The most common analytics finding is a tag that fires before the visitor chooses.": "O achado de analytics mais comum é uma tag que dispara antes de o visitante escolher.",
  "The Notifications tab is open.": "A aba Notificações está aberta.",
@@ -3706,8 +3730,24 @@
   "text": "O que escorregou: meta descrições.",
   "machine": true
  },
+ "What slipped: oversized images.": {
+  "text": "O que escorregou: imagens superdimensionadas.",
+  "machine": true
+ },
  "What slipped: pinch-zoom.": {
   "text": "O que escorregou: pitada de zoom.",
+  "machine": true
+ },
+ "What slipped: schema fields.": {
+  "text": "O que escorregou: campos de esquema.",
+  "machine": true
+ },
+ "What slipped: search.": {
+  "text": "O que escorregou: pesquisa.",
+  "machine": true
+ },
+ "What slipped: the sitemap host.": {
+  "text": "O que escorregou: o host do mapa do site.",
   "machine": true
  },
  "What slipped: who runs the site.": {

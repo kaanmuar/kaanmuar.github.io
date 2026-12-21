@@ -1,0 +1,67 @@
+Text,Image URL,Tags,Posting Time
+"plumbingnorthyork.com: 77. What slipped: the sitemap host.
+
+Serve sitemap.xml from the same host as the pages it lists…
+
+carlosandmunoz.com/qa-review?live=u-plumbingnorthyork-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-plumbingnorthyork-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-21/feed/01-u-plumbingnorthyork-com.jpg","","2026-12-22 08:35"
+"plumbingnyc.com: 73. The gap: pinch-zoom.
+
+Remove maximum-scale and user-scalable=no from the viewport tag. People need to zoom.
+
+carlosandmunoz.com/qa-review?live=u-plumbingnyc-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-plumbingnyc-com
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-21/feed/02-u-plumbingnyc-com.jpg","","2026-12-23 13:25"
+"pmr.md: 64. What slipped: oversized images.
+
+Resize images to at most twice the width they are shown at, and give phones smaller files with srcset.
+
+carlosandmunoz.com/qa-review?live=u-pmr-md&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-pmr-md","https://carlosandmunoz.com/media/social-posts/auto-2026-12-21/feed/03-u-pmr-md.jpg","","2026-12-24 11:35"
+"pneusgom.re: 24. First fix: broken links.
+
+Check your own links after each release, and fix or redirect every one that answers 404.
+
+carlosandmunoz.com/qa-review?live=u-pneusgom-re&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-pneusgom-re
+#SEO #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-21/feed/04-u-pneusgom-re.jpg","","2026-12-25 09:50"
+"policia.gob.pa: 27. The miss: the viewport.
+
+Add a width=device-width, initial-scale=1 viewport to every page, so phones do not shrink…
+
+carlosandmunoz.com/qa-review?live=u-policia-gob-pa&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-policia-gob-pa","https://carlosandmunoz.com/media/social-posts/auto-2026-12-21/feed/05-u-policia-gob-pa.jpg","","2026-12-26 16:55"
+"poliglota.org: 35. First fix: noindex.
+
+Review every noindex on purpose, and remove it from pages you want found.
+
+https://carlosandmunoz.com/qa-review.html?live=u-poliglota-org&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-poliglota-org
+#SEO #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-21/feed/06-u-poliglota-org.jpg","","2026-12-27 16:05"
+"politecnicojic.edu.co: 51. The gap: form labels.
+
+Give every input a visible label tied to it with for and id. Screen…
+
+carlosandmunoz.com/qa-review?live=u-politecnicojic-edu-co&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-politecnicojic-edu-co","https://carlosandmunoz.com/media/social-posts/auto-2026-12-21/feed/07-u-politecnicojic-edu-co.jpg","","2026-12-28 15:30"
+"politi.fo: 53. What slipped: search.
+
+Work through the listed checks: titles and descriptions, canonicals, links, sitemap, structured data, and…
+
+carlosandmunoz.com/qa-review?live=u-politi-fo&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-politi-fo","https://carlosandmunoz.com/media/social-posts/auto-2026-12-21/feed/08-u-politi-fo.jpg","","2026-12-29 11:15"
+"ponant.com: 73. What slipped: schema fields.
+
+Fill the required properties of each JSON-LD type, then test it in the Rich Results Test.
+
+carlosandmunoz.com/qa-review?live=u-ponant-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-ponant-com
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-21/feed/09-u-ponant-com.jpg","","2026-12-30 14:10"
+"poops.pl.ua: 41. Start here: alt text.
+
+Describe what each image shows in its alt attribute, and use alt="""" on purely decorative ones.
+
+carlosandmunoz.com/qa-review?live=u-poops-pl-ua&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-poops-pl-ua
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-21/feed/10-u-poops-pl-ua.jpg","","2026-12-31 14:25"
+"poppo.com: 43. First fix: pinch-zoom.
+
+Remove maximum-scale and user-scalable=no from the viewport tag. People need to zoom.
+
+carlosandmunoz.com/qa-review?live=u-poppo-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-poppo-com
+#Accessibility #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-21/feed/11-u-poppo-com.jpg","","2027-01-01 16:10"
+"populiweb.com: 69. The gap: the sitemap host.
+
+Serve sitemap.xml from the same host as the pages it lists, and name it in robots.txt.
+
+carlosandmunoz.com/qa-review?live=u-populiweb-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-populiweb-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-21/feed/12-u-populiweb-com.jpg","","2027-01-02 13:00"

@@ -334,6 +334,10 @@
   "text": "Fügen Sie jeder Seite einen Viewport „width=device-width, initial-scale=⟦1⟧“ hinzu, damit Telefone ihn nicht verkleinern.",
   "machine": true
  },
+ "Add a width=device-width, initial-scale=⟦1⟧ viewport to every page, so phones do not shrink…": {
+  "text": "Fügen Sie auf jeder Seite einen Viewport „width=device-width, initial-scale=⟦1⟧“ hinzu, damit Telefone nicht kleiner werden …",
+  "machine": true
+ },
  "Add a width=device-width, initial-scale=⟦1⟧ viewport to every page, so phones…": {
   "text": "Fügen Sie jeder Seite ein Ansichtsfenster „width=device-width, initial-scale=⟦1⟧“ hinzu, damit Telefone…",
   "machine": true
@@ -1463,6 +1467,18 @@
  "First Draft Notes:": "Notizen zum ersten Entwurf:",
  "First fix: alt text.": {
   "text": "Erster Fix: Alt-Text.",
+  "machine": true
+ },
+ "First fix: broken links.": {
+  "text": "Erste Lösung: defekte Links.",
+  "machine": true
+ },
+ "First fix: noindex.": {
+  "text": "Erster Fix: noindex.",
+  "machine": true
+ },
+ "First fix: pinch-zoom.": {
+  "text": "Erste Lösung: Pinch-Zoom.",
   "machine": true
  },
  "First fix: the sitemap host.": {
@@ -2792,6 +2808,10 @@
   "text": "Stellen Sie ⟦1⟧ vom selben Host bereit wie die darin aufgelisteten Seiten, und…",
   "machine": true
  },
+ "Serve ⟦1⟧ from the same host as the pages it lists…": {
+  "text": "Stellen Sie ⟦1⟧ vom selben Host bereit wie die darin aufgeführten Seiten …",
+  "machine": true
+ },
  "Serve ⟦1⟧ from the same host as the pages…": {
   "text": "Stellen Sie ⟦1⟧ vom selben Host wie die Seiten bereit …",
   "machine": true
@@ -3179,6 +3199,10 @@
   "text": "Der Fehler: Pinch-Zoom.",
   "machine": true
  },
+ "The miss: the viewport.": {
+  "text": "Der Fehler: das Ansichtsfenster.",
+  "machine": true
+ },
  "The missing CSP: anything can crawl in.": "Die fehlende CSP: Alles kann hereinkriechen.",
  "The most common analytics finding is a tag that fires before the visitor chooses.": "Der häufigste Analytics-Befund ist ein Tag, der feuert, bevor der Besucher wählt.",
  "The Notifications tab is open.": "Der Tab „Benachrichtigungen“ ist geöffnet.",
@@ -3470,8 +3494,24 @@
   "text": "Was verrutscht ist: Meta-Beschreibungen.",
   "machine": true
  },
+ "What slipped: oversized images.": {
+  "text": "Was verrutscht ist: übergroße Bilder.",
+  "machine": true
+ },
  "What slipped: pinch-zoom.": {
   "text": "Was verrutscht ist: Pinch-Zoom.",
+  "machine": true
+ },
+ "What slipped: schema fields.": {
+  "text": "Was verrutscht ist: Schemafelder.",
+  "machine": true
+ },
+ "What slipped: search.": {
+  "text": "Was verrutscht ist: Suche.",
+  "machine": true
+ },
+ "What slipped: the sitemap host.": {
+  "text": "Was verrutscht ist: der Sitemap-Host.",
   "machine": true
  },
  "What slipped: who runs the site.": {

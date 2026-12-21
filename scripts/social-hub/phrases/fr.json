@@ -326,6 +326,10 @@
   "text": "Ajoutez une fenêtre d'affichage width=device-width, initial-scale=⟦1⟧ à chaque page, afin que les téléphones ne la réduisent pas.",
   "machine": true
  },
+ "Add a width=device-width, initial-scale=⟦1⟧ viewport to every page, so phones do not shrink…": {
+  "text": "Ajoutez une fenêtre d'affichage width=device-width, initial-scale=⟦1⟧ à chaque page, afin que les téléphones ne rétrécissent pas…",
+  "machine": true
+ },
  "Add a width=device-width, initial-scale=⟦1⟧ viewport to every page, so phones…": {
   "text": "Ajoutez une fenêtre d'affichage width=device-width, initial-scale=⟦1⟧ à chaque page, donc les téléphones…",
   "machine": true
@@ -1431,6 +1435,18 @@
  "First Draft Notes:": "Notes de premier jet :",
  "First fix: alt text.": {
   "text": "Premier correctif : texte alternatif.",
+  "machine": true
+ },
+ "First fix: broken links.": {
+  "text": "Premier correctif : liens brisés.",
+  "machine": true
+ },
+ "First fix: noindex.": {
+  "text": "Premier correctif : noindex.",
+  "machine": true
+ },
+ "First fix: pinch-zoom.": {
+  "text": "Première solution : pincer-zoomer.",
   "machine": true
  },
  "First fix: the sitemap host.": {
@@ -2696,6 +2712,10 @@
   "text": "Servez ⟦1⟧ du même hôte que les pages qu'il répertorie, et…",
   "machine": true
  },
+ "Serve ⟦1⟧ from the same host as the pages it lists…": {
+  "text": "Servir ⟦1⟧ du même hôte que les pages qu'il répertorie…",
+  "machine": true
+ },
  "Serve ⟦1⟧ from the same host as the pages…": {
   "text": "Servir ⟦1⟧ du même hôte que les pages…",
   "machine": true
@@ -3071,6 +3091,10 @@
   "text": "Le raté : pincer-zoomer.",
   "machine": true
  },
+ "The miss: the viewport.": {
+  "text": "Le raté : la fenêtre.",
+  "machine": true
+ },
  "The missing CSP: anything can crawl in.": "La CSP manquante : n’importe quoi peut se glisser dedans.",
  "The most common analytics finding is a tag that fires before the visitor chooses.": "Le constat analytics le plus fréquent : un tag qui se déclenche avant que le visiteur choisisse.",
  "The Notifications tab is open.": "L’onglet Notifications est ouvert.",
@@ -3342,8 +3366,24 @@
   "text": "Ce qui a échappé : les méta descriptions.",
   "machine": true
  },
+ "What slipped: oversized images.": {
+  "text": "Ce qui a glissé : des images surdimensionnées.",
+  "machine": true
+ },
  "What slipped: pinch-zoom.": {
   "text": "Ce qui a glissé : pincer-zoomer.",
+  "machine": true
+ },
+ "What slipped: schema fields.": {
+  "text": "Ce qui a glissé : les champs de schéma.",
+  "machine": true
+ },
+ "What slipped: search.": {
+  "text": "Ce qui a glissé : la recherche.",
+  "machine": true
+ },
+ "What slipped: the sitemap host.": {
+  "text": "Ce qui a glissé : l'hébergeur du plan du site.",
   "machine": true
  },
  "What slipped: who runs the site.": {

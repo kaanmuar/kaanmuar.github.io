@@ -349,6 +349,86 @@ Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/10-u-plombier-paris18-fr.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
+      <title>plumbingnyc.com: 73. La brecha: pellizco-zoom.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-21/02-u-plumbingnyc-com-es.html</link>
+      <guid isPermaLink="false">auto-2026-12-21/02-u-plumbingnyc-com-es</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Revisión de sitio</category>
+      <category>Requested</category>
+      <description>Todos los enlaces internos abiertos respondieron, y los rastreadores de búsqueda y de respuestas con IA pueden leer la página de inicio. Pero la ventana gráfica impide que la gente haga zoom.
+
+Qué cambiar: Elimine la escala máxima y escalable por el usuario = no de la etiqueta de la ventana gráfica. La gente necesita hacer zoom.
+
+Un análisis automatizado de páginas públicas el 21 de diciembre de 2026, solicitado a través de QA-lab URL Review. Una primera mirada, no un juicio.
+El informe completo: https://carlosandmunoz.com/qa-review.html?live=u-plumbingnyc-com
+
+Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #Programming #OpenSource #QA #Zoom #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-21/feed/02-u-plumbingnyc-com.jpg" length="245578" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-21/feed/02-u-plumbingnyc-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>pmr.md: 64. Lo que se deslizó: imágenes de gran tamaño.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-21/03-u-pmr-md-es.html</link>
+      <guid isPermaLink="false">auto-2026-12-21/03-u-pmr-md-es</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Revisión de sitio</category>
+      <category>Requested</category>
+      <description>Todos los enlaces internos abiertos respondieron, y los rastreadores de búsqueda y de respuestas con IA pueden leer la página de inicio. Pero las imágenes de 16 tienen más del doble del tamaño que se muestra.
+
+Lleva esto adelante: Cambie el tamaño de las imágenes a un máximo del doble del ancho en el que se muestran y proporcione a los teléfonos archivos más pequeños con srcset.
+
+Un análisis automatizado de páginas públicas el 21 de diciembre de 2026, solicitado a través de QA-lab URL Review. Un punto de partida, no un veredicto.
+Consulta el informe completo: https://carlosandmunoz.com/qa-review.html?live=u-pmr-md
+
+Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
+
+#WebPerformance #DevOps #SoftwareTesting #QA #Images #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-21/feed/03-u-pmr-md.jpg" length="196994" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-21/feed/03-u-pmr-md.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>pneusgom.re: 24. Primera solución: enlaces rotos.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-21/04-u-pneusgom-re-es.html</link>
+      <guid isPermaLink="false">auto-2026-12-21/04-u-pneusgom-re-es</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Revisión de sitio</category>
+      <category>Requested</category>
+      <description>Cada página tiene título, y los rastreadores de búsqueda y de respuestas con IA pueden leer la página de inicio. Pero 1 enlace interno lleva a un error.
+
+Aplica esto: Revisa tus enlaces tras cada lanzamiento y corrige o redirige cada uno que responda 404.
+
+Un análisis automatizado de páginas públicas el 21 de diciembre de 2026, solicitado a través de QA-lab URL Review. Una instantánea de partida, no un veredicto.
+Consulta el informe completo: https://carlosandmunoz.com/qa-review.html?live=u-pneusgom-re
+
+Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
+
+#SEO #SRE #DevOps #QA #BrokenLinks #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-21/feed/04-u-pneusgom-re.jpg" length="213747" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-21/feed/04-u-pneusgom-re.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>ponant.com: 73. Lo que falló: campos de esquema.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-21/09-u-ponant-com-es.html</link>
+      <guid isPermaLink="false">auto-2026-12-21/09-u-ponant-com-es</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Revisión de sitio</category>
+      <category>Requested</category>
+      <description>Todos los enlaces internos abiertos respondieron, y los rastreadores de búsqueda y de respuestas con IA pueden leer la página de inicio. Pero a 20 elementos de datos estructurados les falta una propiedad que Google espera.
+
+Aplica esto: Rellena las propiedades obligatorias de cada tipo JSON-LD y pruébalo en la Rich Results Test.
+
+Un análisis automatizado de páginas públicas el 21 de diciembre de 2026, solicitado a través de QA-lab URL Review. Una instantánea de partida, no un veredicto.
+Abre el informe completo: https://carlosandmunoz.com/qa-review.html?live=u-ponant-com
+
+Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
+
+#StructuredData #SRE #DevOps #QA #SEO #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-21/feed/09-u-ponant-com.jpg" length="233983" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-21/feed/09-u-ponant-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
       <title>Las cabeceras de Movistar tienen valores cruzados.</title>
       <link>https://carlosandmunoz.com/social/runs-100/61-movistar-es.html</link>
       <guid isPermaLink="false">runs-100/61-movistar-es</guid>
@@ -919,86 +999,6 @@ Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
 #Accessibility #DevOps #Automation #QA #Forms #QAlab</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-16/feed/05-u-mundoperfecto-net.jpg" length="235902" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-16/feed/05-u-mundoperfecto-net.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>myarubaguide.com: 62. El punto débil: campos de schema.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-16/06-u-myarubaguide-com-es.html</link>
-      <guid isPermaLink="false">auto-2026-12-16/06-u-myarubaguide-com-es</guid>
-      <pubDate>Sat, 19 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Revisión de sitio</category>
-      <category>Requested</category>
-      <description>Todos los enlaces internos abiertos respondieron, y los rastreadores de búsqueda y de respuestas con IA pueden leer la página de inicio. Pero a 20 elementos de datos estructurados les falta una propiedad que Google espera.
-
-Lleva esto adelante: Rellena las propiedades obligatorias de cada tipo JSON-LD y pruébalo en la Rich Results Test.
-
-Un análisis automatizado de páginas públicas el 16 de diciembre de 2026, solicitado a través de QA-lab URL Review. Una primera mirada, no un juicio.
-Informe completo: https://carlosandmunoz.com/qa-review.html?live=u-myarubaguide-com
-
-Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
-
-#StructuredData #DevOps #Automation #QA #SEO #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-16/feed/06-u-myarubaguide-com.jpg" length="248227" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-16/feed/06-u-myarubaguide-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>newsinformi.com: 62. La brecha: la búsqueda.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-17/03-u-newsinformi-com-es.html</link>
-      <guid isPermaLink="false">auto-2026-12-17/03-u-newsinformi-com-es</guid>
-      <pubDate>Sat, 19 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Revisión de sitio</category>
-      <category>Requested</category>
-      <description>Todos los enlaces internos abiertos respondieron, y los rastreadores de búsqueda y de respuestas con IA pueden leer la página de inicio. Pero las comprobaciones de extractos de búsqueda 8 están abiertas.
-
-Lleva esto adelante: Revise las comprobaciones enumeradas: títulos y descripciones, canónicos, enlaces, mapa del sitio, datos estructurados y tarjetas para compartir.
-
-Un análisis automatizado de páginas públicas el 17 de diciembre de 2026, solicitado a través de QA-lab URL Review. Una instantánea de partida, no un veredicto.
-Informe: https://carlosandmunoz.com/qa-review.html?live=u-newsinformi-com
-
-Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
-
-#SEO #OpenSource #DevOps #QA #WebDev #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-17/feed/03-u-newsinformi-com.jpg" length="235099" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-17/feed/03-u-newsinformi-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Anotó 78 de 100. El punto débil: texto alt.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-17/04-u-newyorkcityelectricianss-com-es.html</link>
-      <guid isPermaLink="false">auto-2026-12-17/04-u-newyorkcityelectricianss-com-es</guid>
-      <pubDate>Sat, 19 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Revisión de sitio</category>
-      <category>Requested</category>
-      <description>Todos los enlaces internos abiertos respondieron, y los rastreadores de búsqueda y de respuestas con IA pueden leer la página de inicio. Pero 7 imágenes no tienen atributo alt.
-
-Lleva esto adelante: Describe lo que muestra cada imagen en su atributo alt y usa alt=&quot;&quot; en las puramente decorativas.
-
-Un análisis automatizado de páginas públicas el 17 de diciembre de 2026, solicitado a través de QA-lab URL Review. Una primera mirada, no un juicio.
-El informe completo: https://carlosandmunoz.com/qa-review.html?live=u-newyorkcityelectricianss-com
-
-Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #Programming #WebDev #QA #A11y #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-17/feed/04-u-newyorkcityelectricianss-com.jpg" length="234993" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-17/feed/04-u-newyorkcityelectricianss-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>publicisproduction.com: 43. El punto débil: enlaces rotos.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-18/01-u-publicisproduction-com-es.html</link>
-      <guid isPermaLink="false">auto-2026-12-18/01-u-publicisproduction-com-es</guid>
-      <pubDate>Sat, 19 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Revisión de sitio</category>
-      <category>Requested</category>
-      <description>Todos los enlaces externos que se verificaron respondieron, y los rastreadores de búsqueda y respuestas de IA pueden leer la página de inicio. Pero 1 enlace interno lleva a un error.
-
-Aplica esto: Revisa tus enlaces tras cada lanzamiento y corrige o redirige cada uno que responda 404.
-
-Un análisis automatizado de páginas públicas el 18 de diciembre de 2026, solicitado a través de QA-lab URL Review. Una primera mirada, no un juicio.
-Abre el informe completo: https://carlosandmunoz.com/qa-review.html?live=u-publicisproduction-com
-
-Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
-
-#SEO #SoftwareTesting #DevOps #QA #BrokenLinks #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-18/feed/01-u-publicisproduction-com.jpg" length="243772" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-18/feed/01-u-publicisproduction-com.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

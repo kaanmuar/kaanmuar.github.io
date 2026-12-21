@@ -468,6 +468,10 @@
   "text": "Agregue una ventana gráfica ancho=ancho del dispositivo, escala inicial=⟦1⟧ a cada página, para que los teléfonos no la reduzcan.",
   "machine": true
  },
+ "Add a width=device-width, initial-scale=⟦1⟧ viewport to every page, so phones do not shrink…": {
+  "text": "Agregue una ventana gráfica ancho=ancho del dispositivo, escala inicial=⟦1⟧ a cada página, para que los teléfonos no se encojan...",
+  "machine": true
+ },
  "Add a width=device-width, initial-scale=⟦1⟧ viewport to every page, so phones…": {
   "text": "Agregue una ventana gráfica ancho=ancho del dispositivo, escala inicial=⟦1⟧ a cada página, para que los teléfonos...",
   "machine": true
@@ -1974,6 +1978,18 @@
  "First Draft Notes:": "Notas del primer borrador:",
  "First fix: alt text.": {
   "text": "Primera solución: texto alternativo.",
+  "machine": true
+ },
+ "First fix: broken links.": {
+  "text": "Primera solución: enlaces rotos.",
+  "machine": true
+ },
+ "First fix: noindex.": {
+  "text": "Primera solución: noindex.",
+  "machine": true
+ },
+ "First fix: pinch-zoom.": {
+  "text": "Primera solución: pellizcar y hacer zoom.",
   "machine": true
  },
  "First fix: the sitemap host.": {
@@ -4185,6 +4201,10 @@
   "text": "Publicar ⟦1⟧ desde el mismo host que las páginas que enumera, y…",
   "machine": true
  },
+ "Serve ⟦1⟧ from the same host as the pages it lists…": {
+  "text": "Publicar ⟦1⟧ desde el mismo host que las páginas que enumera...",
+  "machine": true
+ },
  "Serve ⟦1⟧ from the same host as the pages…": {
   "text": "Publicar ⟦1⟧ desde el mismo host que las páginas...",
   "machine": true
@@ -4693,6 +4713,10 @@
  },
  "The miss: pinch-zoom.": {
   "text": "La falla: pellizco-zoom.",
+  "machine": true
+ },
+ "The miss: the viewport.": {
+  "text": "El error: la ventana gráfica.",
   "machine": true
  },
  "The missing CSP: anything can crawl in.": "La CSP que falta: cualquier cosa puede colarse.",
@@ -5704,8 +5728,24 @@
   "text": "Lo que se deslizó: meta descripciones.",
   "machine": true
  },
+ "What slipped: oversized images.": {
+  "text": "Lo que se deslizó: imágenes de gran tamaño.",
+  "machine": true
+ },
  "What slipped: pinch-zoom.": {
   "text": "Lo que se deslizó: pinch-zoom.",
+  "machine": true
+ },
+ "What slipped: schema fields.": {
+  "text": "Lo que falló: campos de esquema.",
+  "machine": true
+ },
+ "What slipped: search.": {
+  "text": "Lo que se escapó: buscar.",
+  "machine": true
+ },
+ "What slipped: the sitemap host.": {
+  "text": "Lo que falló: el servidor del mapa del sitio.",
   "machine": true
  },
  "What slipped: who runs the site.": {
