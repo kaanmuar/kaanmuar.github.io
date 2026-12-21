@@ -1,16 +1,16 @@
 {
 	"scout": "repo-clones",
 	"runs": 1,
-	"at": "2026-12-15T11:31:44.418Z",
+	"at": "2026-12-21T22:07:41.530Z",
 	"private": true,
 	"lessons": [
-		"Blindar clone scout: 2 fork(s), 2 ranked hit(s), 0 alert candidate(s); top Maiiiry/kaanmuar.github.io (score 55)."
+		"Blindar clone scout: 3 fork(s), 3 ranked hit(s), 0 alert candidate(s); top fanaalencaa27-spec/kaanmuar.github.io (score 66)."
 	],
 	"knowledge": [
 		{
 			"key": "repo-clones:last",
-			"text": "2 forks · 2 hits · 0 alerts · top Maiiiry/kaanmuar.github.io",
-			"at": "2026-12-15T11:31:44.418Z"
+			"text": "3 forks · 3 hits · 0 alerts · top fanaalencaa27-spec/kaanmuar.github.io",
+			"at": "2026-12-21T22:07:41.530Z"
 		}
 	],
 	"exceptions": [
@@ -25,6 +25,28 @@
 	"askedAt": "",
 	"lastStats": {
 		"clones": [
+			{
+				"repo": {
+					"full_name": "fanaalencaa27-spec/kaanmuar.github.io",
+					"html_url": "https://github.com/fanaalencaa27-spec/kaanmuar.github.io",
+					"description": "",
+					"fork": true,
+					"forks_count": 0,
+					"stargazers_count": 1,
+					"pushed_at": "2026-12-16T21:45:23Z",
+					"created_at": "2026-12-16T21:47:51Z",
+					"owner": "fanaalencaa27-spec",
+					"private": false,
+					"archived": false
+				},
+				"reasons": [
+					"fork"
+				],
+				"details": [
+					"Listed as fork of kaanmuar/kaanmuar.github.io"
+				],
+				"score": 66
+			},
 			{
 				"repo": {
 					"full_name": "Maiiiry/kaanmuar.github.io",
@@ -70,8 +92,8 @@
 				"score": 55
 			}
 		],
-		"forkCount": 2,
-		"hitCount": 2,
+		"forkCount": 3,
+		"hitCount": 3,
 		"alertCount": 0,
 		"blindar": true
 	}
