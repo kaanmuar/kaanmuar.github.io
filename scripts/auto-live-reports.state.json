@@ -1,5 +1,5 @@
 {
- "since": "2026-12-21T00:21:33.390Z",
+ "since": "2026-12-21T11:00:50.014Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
@@ -1013,14 +1013,30 @@
   "ponant.com": "2026-12-21",
   "poops.pl.ua": "2026-12-21",
   "poppo.com": "2026-12-21",
-  "populiweb.com": "2026-12-21"
+  "populiweb.com": "2026-12-21",
+  "posta.hu": "2026-12-21",
+  "postermywall.com": "2026-12-21",
+  "postguam.com": "2026-12-21",
+  "powerelectricnyinc.com": "2026-12-21",
+  "ppsspp.org": "2026-12-21",
+  "praxisdentanova.ch": "2026-12-21",
+  "premierelectricalservices.ie": "2026-12-21",
+  "premiumdentalcarehn.com": "2026-12-21",
+  "prensa.com": "2026-12-21",
+  "presenciabsas.com.ar": "2026-12-21",
+  "pricesmart.com": "2026-12-21",
+  "primatips.com": "2026-12-21"
  },
  "recent": [
-  "seo-sitemap-offhost",
-  "a11y-zoom",
   "a11y-alt",
-  "seo-schema-props",
-  "seo-extract"
+  "geo-crawlers",
+  "a11y-alt",
+  "pf-img-format",
+  "ax-aria-hidden-focus"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2026-12-21",
+  "count": 12,
+  "at": "2026-12-21T11:04:49.815Z"
+ }
 }

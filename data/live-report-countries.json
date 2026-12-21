@@ -4640,6 +4640,17 @@
    ],
    "at": "2026-11-09"
   },
+  "clubedoingresso.com": {
+   "country": "BR",
+   "scope": "country",
+   "confidence": 0.91,
+   "by": "signals",
+   "evidence": [
+    "CNPJ printed",
+    "locale pt-BR"
+   ],
+   "at": "2026-12-21"
+  },
   "cmi.edu": {
    "country": "MH",
    "scope": "country",
@@ -11071,6 +11082,19 @@
    ],
    "at": "2026-11-15"
   },
+  "hospitalveterinariodepuertorico.com": {
+   "country": "PR",
+   "scope": "country",
+   "confidence": 0.88,
+   "by": "signals",
+   "evidence": [
+    "phone +1-787-782-0336",
+    "phone +1-787-782-0336 (legal/contact page)",
+    "Google Maps link in PR (legal/contact page)",
+    "RDAP registrant in PR"
+   ],
+   "at": "2026-12-21"
+  },
   "hostalprovidencia.com": {
    "country": "CL",
    "scope": "country",
@@ -11270,6 +11294,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-16"
+  },
+  "hubrestaurante.com": {
+   "country": "BR",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    "phone +551130496689",
+    "address names BR",
+    "locale pt-BR",
+    "written in pt, spoken in BR"
+   ],
+   "at": "2026-12-21"
   },
   "hubspot.com": {
    "country": "",
@@ -12308,6 +12345,19 @@
     "address names EC (legal/contact page)"
    ],
    "at": "2026-11-19"
+  },
+  "jjovallescoscia.com": {
+   "country": "AR",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry AR",
+    "schema.org addressCountry AR (legal/contact page)",
+    "phone +5492644594278",
+    "phone +5492644594278 (legal/contact page)"
+   ],
+   "at": "2026-12-21"
   },
   "jll.com": {
    "country": "US",
@@ -16542,6 +16592,19 @@
    ],
    "at": "2026-11-15"
   },
+  "opticabarbieri.com": {
+   "country": "AR",
+   "scope": "country",
+   "confidence": 0.9,
+   "by": "signals",
+   "evidence": [
+    "address names AR",
+    "address names AR (legal/contact page)",
+    "RDAP registrant in AR",
+    "locale es-AR"
+   ],
+   "at": "2026-12-21"
+  },
   "opticakingdomvision.com": {
    "country": "HN",
    "scope": "country",
@@ -18293,6 +18356,19 @@
     "locale es-SV"
    ],
    "at": "2026-12-19"
+  },
+  "proelectricistas.com": {
+   "country": "ES",
+   "scope": "country",
+   "confidence": 0.85,
+   "by": "signals",
+   "evidence": [
+    "phone +34000000000",
+    "phone +34666151488 (legal/contact page)",
+    "RDAP registrant in ES",
+    "written in es, spoken in ES"
+   ],
+   "at": "2026-12-21"
   },
   "proelectrixgt.com": {
    "country": "GT",
@@ -21054,6 +21130,19 @@
    ],
    "at": "2026-11-27"
   },
+  "solatiumseguros.com": {
+   "country": "BR",
+   "scope": "country",
+   "confidence": 1,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry BR",
+    "CNPJ printed",
+    "schema.org addressCountry BR (legal/contact page)",
+    "CNPJ printed (legal/contact page)"
+   ],
+   "at": "2026-12-21"
+  },
   "soldeinsa.com": {
    "country": "EC",
    "scope": "country",
@@ -21709,6 +21798,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-15"
+  },
+  "suhaiseguradora.com": {
+   "country": "BR",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry BR",
+    "schema.org addressCountry BR (legal/contact page)",
+    "phone +55-11-3003-0335",
+    "phone +55-11-3003-0335 (legal/contact page)"
+   ],
+   "at": "2026-12-21"
   },
   "summervgame.com": {
    "country": "BF",
@@ -23865,6 +23967,19 @@
    ],
    "at": "2026-11-09"
   },
+  "unitedidiomas.com": {
+   "country": "BR",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    "phone +551130782346",
+    "RDAP registrant in BR",
+    "locale pt-BR",
+    "locale pt-BR"
+   ],
+   "at": "2026-12-21"
+  },
   "unitedyacht.com": {
    "country": "US",
    "scope": "country",
@@ -25113,6 +25228,19 @@
     "written in es, spoken in GT"
    ],
    "at": "2026-12-10"
+  },
+  "wriwebsites.com": {
+   "country": "BR",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry BR",
+    "phone +55-11-94632-4119",
+    "locale pt-BR",
+    "written in pt, spoken in BR"
+   ],
+   "at": "2026-12-21"
   },
   "wubook.net": {
    "country": "IT",
