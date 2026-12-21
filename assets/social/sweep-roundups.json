@@ -1,7 +1,21 @@
 {
  "version": 1,
- "built": "2026-12-15T11:34:32.655Z",
+ "built": "2026-12-21T22:10:06.526Z",
  "proposals": [
+  {
+   "id": "6050d272c671",
+   "title": "Nightly sweep: 1330 sites in 98 countries, Dec 14 to Dec 20",
+   "url": "https://carlosandmunoz.com/qa-review.html?sample=1&week=2026-12-21",
+   "source": "URL Review nightly sweep",
+   "own": true,
+   "date": "2026-12-21",
+   "topic": "Field sweep",
+   "lang": "en",
+   "summary": "Our nightly sweep reviewed 1330 public websites in 98 countries last week (Dec 14 to Dec 20).\n\nWhat came up most often among each site's top issues:\n• Form fields without a label: 47% of sites\n• Text with too little color contrast: 45% of sites\n• No HSTS header: 32% of sites\n\nMost of these are small fixes. See one full case and its fix in our sample report:\nhttps://carlosandmunoz.com/qa-review.html?sample=1&week=2026-12-21\n\nRan a review already? Your report reopens free for 7 days.",
+   "why": "Weekly round-up of the nightly sweep. No site is named.",
+   "image": "assets/social/sweep-roundup/2026-12-21.jpg",
+   "score": 100
+  },
   {
    "id": "7f43a91fb7a5",
    "title": "Nightly sweep: 986 sites in 92 countries, Dec 8 to Dec 14",
@@ -70,20 +84,6 @@
    "summary": "Our nightly sweep reviewed 1238 public websites in 119 countries last week (Nov 9 to Nov 15).\n\nWhat came up most often among each site's top issues:\n• Text with too little color contrast: 61% of sites\n• Form fields without a label: 59% of sites\n• No HSTS header: 54% of sites\n\nMost of these are small fixes. See one full case and its fix in our sample report:\nhttps://carlosandmunoz.com/qa-review.html?sample=1&week=2026-11-16\n\nRan a review already? Your report reopens free for 7 days.",
    "why": "Weekly round-up of the nightly sweep. No site is named.",
    "image": "assets/social/sweep-roundup/2026-11-16.jpg",
-   "score": 100
-  },
-  {
-   "id": "9f3c72b46f4a",
-   "title": "Nightly sweep: 1604 sites in 122 countries, Nov 2 to Nov 8",
-   "url": "https://carlosandmunoz.com/qa-review.html?sample=1&week=2026-11-09",
-   "source": "URL Review nightly sweep",
-   "own": true,
-   "date": "2026-11-09",
-   "topic": "Field sweep",
-   "lang": "en",
-   "summary": "Our nightly sweep reviewed 1604 public websites in 122 countries last week (Nov 2 to Nov 8).\n\nWhat came up most often among each site's top issues:\n• Text with too little color contrast: 64% of sites\n• No HSTS header: 54% of sites\n• Form fields without a label: 47% of sites\n\nMost of these are small fixes. See one full case and its fix in our sample report:\nhttps://carlosandmunoz.com/qa-review.html?sample=1&week=2026-11-09\n\nRan a review already? Your report reopens free for 7 days.",
-   "why": "Weekly round-up of the nightly sweep. No site is named.",
-   "image": "assets/social/sweep-roundup/2026-11-09.jpg",
    "score": 100
   }
  ]
