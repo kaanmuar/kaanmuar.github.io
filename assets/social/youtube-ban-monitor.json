@@ -9,7 +9,7 @@
 	"teamHandle": "TeamYouTube",
 	"watchingSince": "2026-12-09T23:25:00.000Z",
 	"lastReplyCount": 1,
-	"lastSeenAt": "2026-12-21T07:51:52.609Z",
+	"lastSeenAt": "2026-12-21T17:29:51.078Z",
 	"acted": {
 		"finalFollowUp": false,
 		"followInviteAck": false,
@@ -25,7 +25,7 @@
 		}
 	],
 	"lastRun": {
-		"at": "2026-12-21T07:51:52.609Z",
+		"at": "2026-12-21T17:29:51.078Z",
 		"tweet": {
 			"id": "2130801487387181349",
 			"replies": 1,
@@ -37,7 +37,7 @@
 			"alive": false,
 			"title": null,
 			"source": "rss",
-			"http": 503
+			"http": 404
 		},
 		"actions": [],
 		"results": []
