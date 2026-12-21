@@ -1,67 +1,125 @@
 {
  "version": 1,
- "built": "2026-12-20T17:51:42.096Z",
+ "built": "2026-12-21T21:45:34.914Z",
  "sources": {
   "moz": 10,
-  "w3c": 25,
   "search-engine-journal": 20,
   "w3c-wai": 10,
+  "w3c": 25,
+  "google-search-central": 10,
+  "ahrefs": 10,
   "deque": 10,
   "ipullrank": 5,
-  "ahrefs": 10,
-  "a11y-project": 65,
-  "whatwg": 10,
-  "simo-ahava": 80,
   "web-dev": 10,
-  "chrome-developers": 10,
+  "a11y-project": 65,
   "tpgi": 12,
+  "simo-ahava": 80,
+  "cypress": 15,
+  "chrome-developers": 10,
+  "whatwg": 10,
   "debugbear": 20,
   "martin-fowler": 30,
-  "cypress": 15,
   "devto": 40,
+  "perfplanet": 10,
   "playwright-releases": 10,
-  "hn": 67,
-  "google-search-central": 10,
   "t3n-digital": 10,
-  "github": 62,
-  "css-tricks": "failed: css-tricks.com answered 403",
   "smashing": 40,
-  "nn-group": 20,
-  "coliss": "failed: coliss.com answered 403",
+  "github": 62,
+  "hn": 73,
   "cloudflare-blog": 20,
   "vercel-blog": 80,
+  "zenn-topics": 20,
   "shopify-eng": 80,
-  "ted-eu": 0,
+  "nn-group": 20,
   "austender": "failed: www.tenders.gov.au answered 403",
-  "webaim": 10,
+  "coliss": 10,
+  "css-tricks": 14,
+  "ted-eu": 0,
   "cisa-kev": 80,
   "uk-contracts-finder": "failed: www.contractsfinder.service.gov.uk answered 404",
-  "zenn-topics": 20,
+  "webaim": 10,
   "compras-colombia": "failed: www.colombiacompra.gov.co answered 404",
   "heise-developer": 20,
-  "github-advisories": 77,
   "habr-webdev": 40,
-  "perfplanet": "failed: fetch failed"
+  "github-advisories": 77
  },
  "proposals": [
   {
-   "id": "de155cee249b",
-   "title": "Playwright or Selenium in 2026? A Manual Tester's Honest First Pick",
-   "url": "https://simant.com.np/article/playwright-or-selenium-2026-manual-tester-first-pick",
-   "source": "DEV",
-   "author": "Simant Dhakal",
-   "date": "2026-12-20",
-   "topic": "Testing",
+   "id": "dd6496af2160",
+   "title": "20 SEO & AI Search Experts’ Advice For 2027: What To Stop Doing & What To Do Instead via @sejournal, @theshelleywalsh",
+   "url": "https://www.searchenginejournal.com/20-seo-experts-offer-their-advice-for-2027/601797/",
+   "source": "Search Engine Journal",
+   "author": "Shelley Walsh",
+   "date": "2026-12-21",
+   "topic": "SEO",
    "lang": "en",
-   "summary": "Manual tester moving into automation? An honest, beginner-first comparison of Playwright and Selenium in 2026 — setup, flakiness, learning curve, jobs — and which one to learn first.",
-   "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fsimant.com.np%2Fassets%2Fimages%2Farticle-playwright-selenium.jpg",
-   "why": "Testing keywords in the title",
-   "weight": 0.8,
-   "relevance": 6,
+   "summary": "We asked 20 SEO and AI search experts for the one thing to stop doing in 2027. Their answers favor fundamentals, honest measurement, and brand. The post 20 SEO & AI Search Experts’ Advice For 2027: What To Stop Doing & What To Do Instead appeared first on Search Engine Journal .",
+   "image": "https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/seo-experts-advice-panel-sej.png",
+   "why": "SEO keywords in the title",
+   "weight": 0.9,
+   "relevance": 5,
    "trend": 0,
-   "firstSeen": "2026-12-20",
+   "firstSeen": "2026-12-21",
    "discoveryOnly": false,
-   "score": 5.2
+   "score": 4.94
+  },
+  {
+   "id": "ee019a4af338",
+   "title": "Luxir: Open-source, Full-text, vector and faceted search with analytics engine",
+   "url": "https://luxir.org/",
+   "source": "Hacker News",
+   "author": "kordlessagain",
+   "date": "2026-12-20",
+   "topic": "Analytics",
+   "lang": "en",
+   "summary": "",
+   "image": "",
+   "why": "164 points on Hacker News; Analytics keywords in the title",
+   "weight": 1,
+   "relevance": 2,
+   "trend": 1.4,
+   "firstSeen": "2026-12-21",
+   "discoveryOnly": false,
+   "score": 4.8
+  },
+  {
+   "id": "949705949a18",
+   "title": "CVE-2026-59182: ShellHub passes untrusted environment variables into SSH sessions",
+   "url": "https://github.com/advisories/GHSA-22pj-m7g6-rh43",
+   "source": "GitHub Advisories",
+   "author": "GitHub Advisory",
+   "date": "2026-12-21",
+   "topic": "Security",
+   "lang": "en",
+   "summary": "## Summary ShellHub SSH server is vulnerable to environment variable injection attacks, allowing authenticated users to set dangerous environment variables that can expose sensitive system information and potentially compromise security. ## Vulnerability Details - **Type:** Environment Variable Injection [CWE-454](https://cwe.mitre.org/data/definitions/454.html) - **Impact:** Information…",
+   "image": "https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png",
+   "why": "Security keywords in the title",
+   "weight": 1.05,
+   "relevance": 3,
+   "trend": 0,
+   "firstSeen": "2026-12-21",
+   "discoveryOnly": false,
+   "credit": "GitHub Advisory Database (CC BY 4.0)",
+   "score": 3.84
+  },
+  {
+   "id": "18657bd5ac2d",
+   "title": "2026 In Review: What’s New In Web Performance?",
+   "url": "https://www.debugbear.com/blog/2026-in-web-performance",
+   "source": "DebugBear",
+   "author": "",
+   "date": "2026-12-21",
+   "topic": "Performance",
+   "lang": "en",
+   "summary": "Soft navigation Core Web Vitals, JPEG XL support, ad performance data in CrUX, and more. Here's what changed in web performance in 2026, and what's coming in 2027.",
+   "image": "https://www.debugbear.com/dimg/4388ecb9e84b267c6d4f2c71a85e3ea4.png",
+   "why": "Performance keywords in the title",
+   "weight": 1,
+   "relevance": 3,
+   "trend": 0,
+   "firstSeen": "2026-12-21",
+   "discoveryOnly": false,
+   "score": 3.66
   },
   {
    "id": "592bbdb162f2",
@@ -80,7 +138,7 @@
    "trend": 0,
    "firstSeen": "2026-12-17",
    "discoveryOnly": false,
-   "score": 3.59
+   "score": 3.2
   },
   {
    "id": "5b9e0377d3d5",
@@ -99,7 +157,7 @@
    "trend": 0,
    "firstSeen": "2026-12-17",
    "discoveryOnly": false,
-   "score": 3.59
+   "score": 3.2
   },
   {
    "id": "6b69680ffd3e",
@@ -118,26 +176,64 @@
    "trend": 0,
    "firstSeen": "2026-12-20",
    "discoveryOnly": false,
-   "score": 3.59
+   "score": 3.2
   },
   {
-   "id": "f8c431e90e1a",
-   "title": "CVE-2024-37152: Argo CD — Argo Project Argo CD Improper Authentication Vulnerability",
-   "url": "https://www.cve.org/CVERecord?id=CVE-2024-37152",
-   "source": "CISA KEV",
-   "author": "Argo Project",
-   "date": "2026-12-16",
-   "topic": "Security",
+   "id": "b36047563e64",
+   "title": "Screen reader testing made easy for Playwright and AI agents",
+   "url": "https://dev.to/timo_sto/screen-reader-testing-made-easy-for-playwright-and-ai-agents-1g8l",
+   "source": "DEV",
+   "author": "Timo Stovermann",
+   "date": "2026-12-19",
+   "topic": "Testing",
    "lang": "en",
-   "summary": "Argo CD contains an improper authentication vulnerability that could allow an unauthenticated attacker to access settings through the /api/v1/settings endpoint. The affected response hides other sensitive settings but exposes the passwordPattern setting.",
-   "image": "",
-   "why": "Security keywords in the title",
-   "weight": 1.15,
+   "summary": "Testing a web UI by hand with a screen reader takes a lot of time. And listening to the speech output...",
+   "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fboy0jkjydp1k2hdepewt.png",
+   "why": "1 reactions on DEV; Testing keywords in the title",
+   "weight": 0.8,
    "relevance": 4,
-   "trend": 0,
-   "firstSeen": "2026-12-20",
+   "trend": 0.05,
+   "firstSeen": "2026-12-21",
    "discoveryOnly": false,
-   "score": 3.59
+   "score": 3.06
+  },
+  {
+   "id": "f386025c2e54",
+   "title": "What Core Web Vitals can teach native apps: Core Mobile Vitals",
+   "url": "https://calendar.perfplanet.com/2026/core-mobile-vitals/",
+   "source": "Web Performance Calendar",
+   "author": "Cliff Crocker",
+   "date": "2026-12-19",
+   "topic": "Performance",
+   "lang": "en",
+   "summary": "Adapted from my talk “Core Mobile Vitals: Building the missing standard for mobile apps” at performance.now() 2026 in Amsterdam. Slides are here. The web already made this trip If you’ve worked in web performance for any length of time, you remember what we tried before Core Web Vitals. Onload. Time to Interactive. Speed Index. Each […]",
+   "image": "https://calendar.perfplanet.com/wp-content/uploads/2026/12/cliff-og.png",
+   "why": "Performance keywords in the title",
+   "weight": 1,
+   "relevance": 3,
+   "trend": 0,
+   "firstSeen": "2026-12-21",
+   "discoveryOnly": false,
+   "score": 3
+  },
+  {
+   "id": "9314e128c405",
+   "title": "What Your Test Runner Cannot See",
+   "url": "https://www.thedarkartist.in/blogs/what-your-test-runner-cannot-see",
+   "source": "DEV",
+   "author": "kushagra sharma",
+   "date": "2026-12-21",
+   "topic": "Testing",
+   "lang": "en",
+   "summary": "A Playwright offline service worker test that cuts no network, builds that lose files and pages that never wake: test them from outside.",
+   "image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F39d240qtaio2zteychkf.png",
+   "why": "Testing keywords in the title",
+   "weight": 0.8,
+   "relevance": 3,
+   "trend": 0,
+   "firstSeen": "2026-12-21",
+   "discoveryOnly": false,
+   "score": 2.93
   },
   {
    "id": "7b6ee88cf366",
@@ -156,7 +252,7 @@
    "trend": 0,
    "firstSeen": "2026-12-20",
    "discoveryOnly": false,
-   "score": 3.26
+   "score": 2.9
   },
   {
    "id": "8feafa83fbfe",
@@ -175,83 +271,142 @@
    "trend": 0,
    "firstSeen": "2026-12-20",
    "discoveryOnly": false,
-   "score": 3.26
+   "score": 2.9
   },
   {
-   "id": "79d6a520ffef",
-   "title": "Why I put a review step between a PRD and a Playwright script",
-   "url": "https://dev.to/anchorlocator/why-i-put-a-review-step-between-a-prd-and-a-playwright-script-2b4h",
+   "id": "6f77a73c5b05",
+   "title": "CVE-2026-139877: mysql2: SQL injection under the server's NO_BACKSLASH_ESCAPES SQL mode",
+   "url": "https://github.com/advisories/GHSA-f763-mv98-7rv9",
+   "source": "GitHub Advisories",
+   "author": "GitHub Advisory",
+   "date": "2026-12-21",
+   "topic": "Security",
+   "lang": "en",
+   "summary": "## Summary When a MySQL server runs with the `NO_BACKSLASH_ESCAPES` SQL mode, `mysql2`'s client-side escaping is unsafe and values passed to `connection.query()` are vulnerable to SQL injection - including through the standard parameterised `connection.query('… WHERE x = ?', [value])` pattern that is relied on as safe. - **Root cause:** mysql2 escapes a single quote as `\\'` regardless of SQL…",
+   "image": "https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png",
+   "why": "Security keywords in the title",
+   "weight": 1.05,
+   "relevance": 2,
+   "trend": 0,
+   "firstSeen": "2026-12-21",
+   "discoveryOnly": false,
+   "credit": "GitHub Advisory Database (CC BY 4.0)",
+   "score": 2.88
+  },
+  {
+   "id": "cbcb29a66345",
+   "title": "CVE-2024-52808: Minder emails have HTML injection through organization names",
+   "url": "https://github.com/advisories/GHSA-v4w4-w6jm-frqw",
+   "source": "GitHub Advisories",
+   "author": "GitHub Advisory",
+   "date": "2026-12-21",
+   "topic": "Security",
+   "lang": "en",
+   "summary": "Issue: Details of following issue where attackers are able to inject HTML into the organization field at https://cloud.stacklok.com/ Steps to reproduce: Register at https://cloud.stacklok.com/ Inject the organization with fake login HTML payload. Open the victim's test email, HTML will be rendered. Fake login page in the email template. FIX: please encode and validate input fields. Severity: high",
+   "image": "https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png",
+   "why": "Security keywords in the title",
+   "weight": 1.05,
+   "relevance": 2,
+   "trend": 0,
+   "firstSeen": "2026-12-21",
+   "discoveryOnly": false,
+   "credit": "GitHub Advisory Database (CC BY 4.0)",
+   "score": 2.88
+  },
+  {
+   "id": "5307ca6a75fb",
+   "title": "Playwright MCP in Practice: 150 Agent Runs, Zero False Successes",
+   "url": "https://garyparker.dev/blog/playwright-mcp-in-practice",
    "source": "DEV",
-   "author": "Anchor Locator",
-   "date": "2026-12-20",
+   "author": "Gary Parker",
+   "date": "2026-12-21",
    "topic": "Testing",
    "lang": "en",
-   "summary": "I'm a QA automation engineer. Most of my test work starts the same way: someone hands me a PRD, I...",
-   "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fp8ubba4b9krio60dgks6.png",
+   "summary": "Claude Code drove @playwright/mcp 0.0.86 through 20 tasks and got 100 of 100 runs right. On 5 tasks every run wrote its own code. Block that, and a canvas button failed 5 of 5.",
+   "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fgaryparker.dev%2Fblog%2Fplaywright-mcp-in-practice%2Fopengraph-image",
+   "why": "5 reactions on DEV; Testing keywords in the title",
+   "weight": 0.8,
+   "relevance": 2,
+   "trend": 0.22,
+   "firstSeen": "2026-12-21",
+   "discoveryOnly": false,
+   "score": 2.52
+  },
+  {
+   "id": "248847393192",
+   "title": "Защита URL-анализатора на Node.js и Playwright от SSRF, DNS rebinding и zip-bomb: грабли на 224 живых сайтах",
+   "url": "https://habr.com/ru/articles/1122940/?utm_campaign=1122940&utm_source=habrahabr&utm_medium=rss",
+   "source": "Habr Web development",
+   "author": "limbslayer",
+   "date": "2026-12-21",
+   "topic": "Testing",
+   "lang": "en",
+   "summary": "Как только даёшь пользователям или внутренним скриптам возможность скормить произвольный URL веб-анализатору, задача из «скачать HTML и прогнать пять регулярок» моментально превращается в полноценную задачу по безопасности и борьбе с дикой вёрсткой реального рунета. Я столкнулся с этим, когда собирал пассивный чекер внешних технических рисков на коммерческих сайтах зоны .ru (обращения к…",
+   "image": "https://habrastorage.org/extt/14/ee/8b/14ee8bf80c9bccbca15f80baa937736e.png",
    "why": "Testing keywords in the title",
+   "weight": 0.9,
+   "relevance": 2,
+   "trend": 0,
+   "firstSeen": "2026-12-21",
+   "discoveryOnly": false,
+   "score": 2.47
+  },
+  {
+   "id": "58ba8377a192",
+   "title": "5 reasons your Playwright tests pass locally and fail in CI",
+   "url": "https://dev.to/spran1/5-reasons-your-playwright-tests-pass-locally-and-fail-in-ci-5g7k",
+   "source": "DEV",
+   "author": "spran wiki",
+   "date": "2026-12-21",
+   "topic": "Testing",
+   "lang": "en",
+   "summary": "A Playwright test creates a project and checks that it appears in the list. It passes on your laptop....",
+   "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F8yrz9ykuvzulo34ino6w.jpg",
+   "why": "1 reactions on DEV; Testing keywords in the title",
+   "weight": 0.8,
+   "relevance": 2,
+   "trend": 0.05,
+   "firstSeen": "2026-12-21",
+   "discoveryOnly": false,
+   "score": 2.27
+  },
+  {
+   "id": "dd4c466744e4",
+   "title": "Why 1,194 \">\" Characters in HTML Attributes Broke Our SEO Audit Parser",
+   "url": "https://dev.to/miller_leo/why-1194-characters-in-html-attributes-broke-our-seo-audit-parser-3cff",
+   "source": "DEV",
+   "author": "Miller Leo",
+   "date": "2026-12-21",
+   "topic": "SEO",
+   "lang": "en",
+   "summary": "While auditing a static Astro calculator site (militarypaychart.app), an On-Page SEO tool kept...",
+   "image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fqrovexjntpch36fgbdxa.png",
+   "why": "SEO keywords in the title",
+   "weight": 0.8,
+   "relevance": 2,
+   "trend": 0,
+   "firstSeen": "2026-12-21",
+   "discoveryOnly": false,
+   "score": 2.19
+  },
+  {
+   "id": "be1929826166",
+   "title": "Scaling a Zero-Framework 6-Lang Calendar SSG to 2,349 Pages in 2.1s: Crawl-Budget Gating, Hubs & Shujiu in Vanilla JS",
+   "url": "https://dev.to/_744916e3b59240015446c/scaling-a-zero-framework-6-lang-calendar-ssg-to-2349-pages-in-21s-crawl-budget-gating-hubs--1744",
+   "source": "DEV",
+   "author": "汤渔民",
+   "date": "2026-12-18",
+   "topic": "SEO",
+   "lang": "en",
+   "summary": "When you build a programmatic SEO (pSEO) calendar site, the biggest temptation is to dump 10,000...",
+   "image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fcz7xf9jt7cthmr7smv51.png",
+   "why": "SEO keywords in the title",
    "weight": 0.8,
    "relevance": 3,
    "trend": 0,
-   "firstSeen": "2026-12-20",
+   "firstSeen": "2026-12-21",
    "discoveryOnly": false,
-   "score": 2.97
-  },
-  {
-   "id": "3a53c644fe4d",
-   "title": "CVE-2026-120017: NetWeaver AS ABAP and ABAP Platform — SAP NetWeaver AS ABAP and ABAP Platform Improper Verification of Cryptographic Signature…",
-   "url": "https://www.cve.org/CVERecord?id=CVE-2026-120017",
-   "source": "CISA KEV",
-   "author": "SAP",
-   "date": "2026-12-16",
-   "topic": "Security",
-   "lang": "en",
-   "summary": "SAP NetWeaver AS ABAP and ABAP Platform contain an improper verification of cryptographic signature vulnerability that, under certain configurations, could allow an unauthenticated attacker to bypass authentication and impersonate users, including privileged accounts. Successful exploitation could result in full system compromise, potentially affecting connected systems.",
-   "image": "",
-   "why": "Security keywords in the title",
-   "weight": 1.15,
-   "relevance": 3,
-   "trend": 0,
-   "firstSeen": "2026-12-20",
-   "discoveryOnly": false,
-   "score": 2.88
-  },
-  {
-   "id": "4c8921008a9d",
-   "title": "CVE-2026-131524: Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software — Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and…",
-   "url": "https://www.cve.org/CVERecord?id=CVE-2026-131524",
-   "source": "CISA KEV",
-   "author": "Cisco",
-   "date": "2026-12-16",
-   "topic": "Security",
-   "lang": "en",
-   "summary": "Cisco Secure Firewall ASA Software and Secure Firewall FTD Software contain a heap-based buffer overflow vulnerability that could allow an unauthenticated, remote attacker to execute arbitrary code on an affected device.",
-   "image": "",
-   "why": "Security keywords in the title",
-   "weight": 1.15,
-   "relevance": 3,
-   "trend": 0,
-   "firstSeen": "2026-12-20",
-   "discoveryOnly": false,
-   "score": 2.88
-  },
-  {
-   "id": "a88fb51bd662",
-   "title": "CVE-2026-58073: Service Provider Console — Veeam Service Provider Console Authentication Bypass Using an Alternate Path or Channel…",
-   "url": "https://www.cve.org/CVERecord?id=CVE-2026-58073",
-   "source": "CISA KEV",
-   "author": "Veeam",
-   "date": "2026-12-16",
-   "topic": "Security",
-   "lang": "en",
-   "summary": "Veeam Service Provider Console contains an authentication bypass using an alternate path or channel vulnerability that could allow an unauthenticated attacker to impersonate a managed agent and obtain that agent’s credentials.",
-   "image": "",
-   "why": "Security keywords in the title",
-   "weight": 1.15,
-   "relevance": 3,
-   "trend": 0,
-   "firstSeen": "2026-12-20",
-   "discoveryOnly": false,
-   "score": 2.88
+   "score": 2.17
   },
   {
    "id": "bd3091af6f2d",
@@ -270,45 +425,7 @@
    "trend": 0.51,
    "firstSeen": "2026-12-15",
    "discoveryOnly": false,
-   "score": 2.28
-  },
-  {
-   "id": "5caa485e183d",
-   "title": "Fixing Flaky Playwright Tests and Hydration Races in Next.js 16 Before Launch",
-   "url": "https://www.vladz.ai/guides/nextjs-16-playwright-hydration-timing-race-fixes",
-   "source": "DEV",
-   "author": "Vladislav Zhirnov",
-   "date": "2026-12-20",
-   "topic": "Testing",
-   "lang": "en",
-   "summary": "Originally published at VladZ.ai with copyable agent prompts, FAQ, and full Playwright config. If...",
-   "image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Ftd6avsurrj8y4x8p4o8b.png",
-   "why": "Testing keywords in the title",
-   "weight": 0.8,
-   "relevance": 2,
-   "trend": 0,
-   "firstSeen": "2026-12-20",
-   "discoveryOnly": false,
-   "score": 2.23
-  },
-  {
-   "id": "ba02c5182fe7",
-   "title": "How to monitor production with plain Playwright and a GitHub Actions cron (and where it falls short)",
-   "url": "https://dev.to/krishna_kant_b768440cb5a3/how-to-monitor-production-with-plain-playwright-and-a-github-actions-cron-and-where-it-falls-short-4fh",
-   "source": "DEV",
-   "author": "Krishna Kant",
-   "date": "2026-12-20",
-   "topic": "Testing",
-   "lang": "en",
-   "summary": "A green CI run only tells you the deploy worked. It doesn't tell you that login broke two hours later...",
-   "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fk49uehfecm42r4sw0k2o.png",
-   "why": "Testing keywords in the title",
-   "weight": 0.8,
-   "relevance": 2,
-   "trend": 0,
-   "firstSeen": "2026-12-20",
-   "discoveryOnly": false,
-   "score": 2.23
+   "score": 2.03
   },
   {
    "id": "f142e0ed76ae",
@@ -327,26 +444,7 @@
    "trend": 0.64,
    "firstSeen": "2026-12-15",
    "discoveryOnly": false,
-   "score": 2.19
-  },
-  {
-   "id": "4ae4798af2c1",
-   "title": "Playwright Network Mocking in TypeScript: Test Loading, Empty and Error States Without a Backend",
-   "url": "https://dev.to/isha_kumargupta_01fbbf71/playwright-network-mocking-in-typescript-test-loading-empty-and-error-states-without-a-backend-deb",
-   "source": "DEV",
-   "author": "Isha Training Solutions",
-   "date": "2026-12-19",
-   "topic": "Testing",
-   "lang": "en",
-   "summary": "Most UI tests only check the happy path: the API works, data loads, everything looks fine. But real...",
-   "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F66lnctuyxmuuy451gbo3.jpg",
-   "why": "2 reactions on DEV; Testing keywords in the title",
-   "weight": 0.8,
-   "relevance": 2,
-   "trend": 0.09,
-   "firstSeen": "2026-12-20",
-   "discoveryOnly": false,
-   "score": 2.14
+   "score": 1.96
   },
   {
    "id": "f0a5d4bcd561",
@@ -365,7 +463,7 @@
    "trend": 0.79,
    "firstSeen": "2026-12-16",
    "discoveryOnly": false,
-   "score": 2.07
+   "score": 1.85
   },
   {
    "id": "f5c44b680305",
@@ -384,7 +482,7 @@
    "trend": 0.26,
    "firstSeen": "2026-12-15",
    "discoveryOnly": false,
-   "score": 2.05
+   "score": 1.82
   },
   {
    "id": "fd1a56107caa",
@@ -404,26 +502,26 @@
    "firstSeen": "2026-12-17",
    "discoveryOnly": false,
    "credit": "GitHub Advisory Database (CC BY 4.0)",
-   "score": 1.97
+   "score": 1.76
   },
   {
-   "id": "2ad4058e8484",
-   "title": "Playwright Tests Pass Alone. Why Do They Fail in Parallel?",
-   "url": "https://dev.to/oleksoleks07/playwright-tests-pass-alone-why-do-they-fail-in-parallel-32hc",
-   "source": "DEV",
-   "author": "oleksoleks07",
-   "date": "2026-12-18",
-   "topic": "Testing",
+   "id": "b47a4a7e8112",
+   "title": "BennettBlackCode/heatmapseo: Open-source local SEO for agencies: Google Maps geo-grid rank tracking, white-label reports and more. Bring your own keys.",
+   "url": "https://github.com/BennettBlackCode/heatmapseo",
+   "source": "GitHub",
+   "author": "BennettBlackCode",
+   "date": "2026-12-10",
+   "topic": "SEO",
    "lang": "en",
-   "summary": "Browser contexts are isolated, but your backend data may not be. A practical guide to test-scoped fixtures, worker ownership, safe cleanup, and debugging parallel Playwright flakiness.",
-   "image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fcxp6b3955rvnk7asd1zg.png",
-   "why": "2 reactions on DEV; Testing keywords in the title",
-   "weight": 0.8,
-   "relevance": 2,
-   "trend": 0.09,
-   "firstSeen": "2026-12-20",
+   "summary": "Open-source local SEO for agencies: Google Maps geo-grid rank tracking, white-label reports and more. Bring your own keys.",
+   "image": "https://opengraph.githubassets.com/1/BennettBlackCode/heatmapseo",
+   "why": "80 stars on GitHub; SEO keywords in the title",
+   "weight": 0.9,
+   "relevance": 4,
+   "trend": 0.62,
+   "firstSeen": "2026-12-16",
    "discoveryOnly": false,
-   "score": 1.94
+   "score": 1.73
   },
   {
    "id": "e42bb026624f",
@@ -442,26 +540,45 @@
    "trend": 0,
    "firstSeen": "2026-12-15",
    "discoveryOnly": false,
-   "score": 1.93
+   "score": 1.72
   },
   {
-   "id": "b47a4a7e8112",
-   "title": "BennettBlackCode/heatmapseo: Open-source local SEO for agencies: Google Maps geo-grid rank tracking, white-label reports and more. Bring your own keys.",
-   "url": "https://github.com/BennettBlackCode/heatmapseo",
-   "source": "GitHub",
-   "author": "BennettBlackCode",
-   "date": "2026-12-10",
+   "id": "7b070ba9571e",
+   "title": "InteractionContentfulPaint – the powerful new performance API that may have escaped your notice this year",
+   "url": "https://calendar.perfplanet.com/2026/interaction-contentful-paint/",
+   "source": "Web Performance Calendar",
+   "author": "Barry Pollard",
+   "date": "2026-12-20",
+   "topic": "Performance",
+   "lang": "en",
+   "summary": "One under-appreciated part of the Soft navigations work that Chrome released is the Interaction Contentful Paint API, which is used to measure soft LCP. While initially created for that, its scope can go well beyond using it for soft navigations. In fact in many ways it can be viewed as more of an extension to […]",
+   "image": "https://s.w.org/images/core/emoji/17.0.2/72x72/1f642.png",
+   "why": "Performance keywords in the summary",
+   "weight": 1,
+   "relevance": 1,
+   "trend": 0,
+   "firstSeen": "2026-12-21",
+   "discoveryOnly": false,
+   "score": 1.66
+  },
+  {
+   "id": "96ccb68760fa",
+   "title": "Your Direct Traffic May Be Mostly Link Clicks, Google’s Mueller Says via @sejournal, @MattGSouthern",
+   "url": "https://www.searchenginejournal.com/your-direct-traffic-may-be-mostly-link-clicks-googles-mueller-says/602541/",
+   "source": "Search Engine Journal",
+   "author": "Matt G. Southern",
+   "date": "2026-12-21",
    "topic": "SEO",
    "lang": "en",
-   "summary": "Open-source local SEO for agencies: Google Maps geo-grid rank tracking, white-label reports and more. Bring your own keys.",
-   "image": "https://opengraph.githubassets.com/1/BennettBlackCode/heatmapseo",
-   "why": "73 stars on GitHub; SEO keywords in the title",
+   "summary": "A Google Search Advocate thinks most direct traffic outside big brands is probably link clicks, and he'd rather study attributed visits than extrapolate. The post Your Direct Traffic May Be Mostly Link Clicks, Google’s Mueller Says appeared first on Search Engine Journal .",
+   "image": "https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/direct-traffic-link-clicks.jpg",
+   "why": "",
    "weight": 0.9,
-   "relevance": 4,
-   "trend": 0.57,
-   "firstSeen": "2026-12-16",
+   "relevance": 1,
+   "trend": 0,
+   "firstSeen": "2026-12-21",
    "discoveryOnly": false,
-   "score": 1.91
+   "score": 1.65
   },
   {
    "id": "154beec9c485",
@@ -481,7 +598,7 @@
    "firstSeen": "2026-12-16",
    "discoveryOnly": false,
    "credit": "GitHub Advisory Database (CC BY 4.0)",
-   "score": 1.78
+   "score": 1.59
   },
   {
    "id": "27e0e7aef0ed",
@@ -501,7 +618,7 @@
    "firstSeen": "2026-12-16",
    "discoveryOnly": false,
    "credit": "GitHub Advisory Database (CC BY 4.0)",
-   "score": 1.78
+   "score": 1.59
   },
   {
    "id": "bb91a911724c",
@@ -521,7 +638,7 @@
    "firstSeen": "2026-12-17",
    "discoveryOnly": false,
    "credit": "GitHub Advisory Database (CC BY 4.0)",
-   "score": 1.78
+   "score": 1.59
   },
   {
    "id": "e59003a12d08",
@@ -541,7 +658,7 @@
    "firstSeen": "2026-12-20",
    "discoveryOnly": false,
    "credit": "GitHub Advisory Database (CC BY 4.0)",
-   "score": 1.78
+   "score": 1.59
   },
   {
    "id": "f0bac0a2f8ee",
@@ -561,7 +678,7 @@
    "firstSeen": "2026-12-20",
    "discoveryOnly": false,
    "credit": "GitHub Advisory Database (CC BY 4.0)",
-   "score": 1.78
+   "score": 1.59
   },
   {
    "id": "a3f2763049b1",
@@ -581,7 +698,26 @@
    "firstSeen": "2026-12-20",
    "discoveryOnly": false,
    "credit": "GitHub Advisory Database (CC BY 4.0)",
-   "score": 1.77
+   "score": 1.57
+  },
+  {
+   "id": "02ed39d2bf02",
+   "title": "Playwright's postData() said 0 bytes. The page had uploaded 17.5 MB.",
+   "url": "https://dev.to/jack_e2a413ec5d0bba216/playwrights-postdata-said-0-bytes-the-page-had-uploaded-175-mb-4lie",
+   "source": "DEV",
+   "author": "jack",
+   "date": "2026-12-17",
+   "topic": "Testing",
+   "lang": "en",
+   "summary": "Playwright's request.postData() can't tell you whether a page uploaded a file. When the request body...",
+   "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fxq21ss7ditnrnl6noz3u.png",
+   "why": "1 reactions on DEV; Testing keywords in the title",
+   "weight": 0.8,
+   "relevance": 2,
+   "trend": 0.05,
+   "firstSeen": "2026-12-18",
+   "discoveryOnly": false,
+   "score": 1.53
   },
   {
    "id": "86af29b7ad14",
@@ -600,7 +736,7 @@
    "trend": 0,
    "firstSeen": "2026-12-15",
    "discoveryOnly": false,
-   "score": 1.7
+   "score": 1.51
   },
   {
    "id": "eab0b1340f1f",
@@ -619,7 +755,7 @@
    "trend": 0,
    "firstSeen": "2026-12-17",
    "discoveryOnly": false,
-   "score": 1.69
+   "score": 1.5
   },
   {
    "id": "ab9901fb25a2",
@@ -638,26 +774,7 @@
    "trend": 0,
    "firstSeen": "2026-12-19",
    "discoveryOnly": false,
-   "score": 1.68
-  },
-  {
-   "id": "02ed39d2bf02",
-   "title": "Playwright's postData() said 0 bytes. The page had uploaded 17.5 MB.",
-   "url": "https://dev.to/jack_e2a413ec5d0bba216/playwrights-postdata-said-0-bytes-the-page-had-uploaded-175-mb-4lie",
-   "source": "DEV",
-   "author": "jack",
-   "date": "2026-12-17",
-   "topic": "Testing",
-   "lang": "en",
-   "summary": "Playwright's request.postData() can't tell you whether a page uploaded a file. When the request body...",
-   "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fxq21ss7ditnrnl6noz3u.png",
-   "why": "Testing keywords in the title",
-   "weight": 0.8,
-   "relevance": 2,
-   "trend": 0,
-   "firstSeen": "2026-12-18",
-   "discoveryOnly": false,
-   "score": 1.66
+   "score": 1.49
   },
   {
    "id": "614eb4e06b50",
@@ -676,7 +793,7 @@
    "trend": 0,
    "firstSeen": "2026-12-18",
    "discoveryOnly": false,
-   "score": 1.66
+   "score": 1.48
   },
   {
    "id": "4efb57aae37f",
@@ -696,7 +813,7 @@
    "firstSeen": "2026-12-20",
    "discoveryOnly": false,
    "credit": "GitHub Advisory Database (CC BY 4.0)",
-   "score": 1.6
+   "score": 1.43
   },
   {
    "id": "b7c34d33beb2",
@@ -716,67 +833,7 @@
    "firstSeen": "2026-12-20",
    "discoveryOnly": false,
    "credit": "GitHub Advisory Database (CC BY 4.0)",
-   "score": 1.6
-  },
-  {
-   "id": "d7c0adf26c91",
-   "title": "OpenRemote: Cross-Realm Syslog Information Disclosure",
-   "url": "https://github.com/advisories/GHSA-fv8q-rwj8-2c55",
-   "source": "GitHub Advisories",
-   "author": "GitHub Advisory",
-   "date": "2026-12-18",
-   "topic": "Security",
-   "lang": "en",
-   "summary": "## Summary The `SyslogResource` REST endpoint at `GET /api/{realm}/syslog/event` uses the weaker `READ_RULES_ROLE` (read:rules) for access control instead of the `READ_LOGS_ROLE` used by the equivalent WebSocket subscription. More critically, the underlying `SyslogService.getEvents()` method (line 203) builds a JPA query with only time, level, and category filters — no realm filtering. Since the…",
-   "image": "https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png",
-   "why": "",
-   "weight": 1.05,
-   "relevance": 1,
-   "trend": 0,
-   "firstSeen": "2026-12-20",
-   "discoveryOnly": false,
-   "credit": "GitHub Advisory Database (CC BY 4.0)",
-   "score": 1.6
-  },
-  {
-   "id": "e3991bd9504f",
-   "title": "CVE-2026-85989: tinyhttp: Open Redirect via Backslash Preservation in @tinyhttp/res",
-   "url": "https://github.com/advisories/GHSA-8q4p-mhxr-fq83",
-   "source": "GitHub Advisories",
-   "author": "GitHub Advisory",
-   "date": "2026-12-11",
-   "topic": "Security",
-   "lang": "en",
-   "summary": "### Summary _A vulnerability exists in the `@tinyhttp/res` package where the `setLocationHeader` function fails to properly encode or reject backslash (`\\`) characters in the authority portion of a URL. This can lead to an Open Redirect when user-controlled input is passed to `res.redirect()` or `res.location()`._ This behavior is a discrepancy from Express.js v5, which mitigates this by using…",
-   "image": "https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png",
-   "why": "Security keywords in the title",
-   "weight": 1.05,
-   "relevance": 3,
-   "trend": 0,
-   "firstSeen": "2026-12-20",
-   "discoveryOnly": false,
-   "credit": "GitHub Advisory Database (CC BY 4.0)",
-   "score": 1.6
-  },
-  {
-   "id": "ef9b66b082af",
-   "title": "plumber: Remote Code Execution and Arbitrary File Read from Untrusted Repositories",
-   "url": "https://github.com/advisories/GHSA-w2xj-4v44-6rqr",
-   "source": "GitHub Advisories",
-   "author": "GitHub Advisory",
-   "date": "2026-12-18",
-   "topic": "Security",
-   "lang": "en",
-   "summary": "### Overview Plumber reads settings and CI files from the repository it analyzes. When plumber runs against an untrusted branch, for example a fork pull request or merge request pipeline, those files are controlled by the attacker. Two separate flaws let a crafted repository act on the machine that runs `plumber analyze`. This matters most in CI. How much it exposes depends on the platform and…",
-   "image": "https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png",
-   "why": "",
-   "weight": 1.05,
-   "relevance": 1,
-   "trend": 0,
-   "firstSeen": "2026-12-20",
-   "discoveryOnly": false,
-   "credit": "GitHub Advisory Database (CC BY 4.0)",
-   "score": 1.6
+   "score": 1.43
   },
   {
    "id": "a5a9cd5fc008",
@@ -795,7 +852,7 @@
    "trend": 0.05,
    "firstSeen": "2026-12-20",
    "discoveryOnly": false,
-   "score": 1.55
+   "score": 1.38
   },
   {
    "id": "bae08606c013",
@@ -814,7 +871,7 @@
    "trend": 0,
    "firstSeen": "2026-12-19",
    "discoveryOnly": false,
-   "score": 1.52
+   "score": 1.36
   },
   {
    "id": "31338c20396e",
@@ -827,13 +884,13 @@
    "lang": "en",
    "summary": "A controllable benchmark for repository-level agentic vulnerability discovery: 178 blind audit tasks with 501 synthesized vulnerabilities in 90 real open-source projects.",
    "image": "https://opengraph.githubassets.com/1/cyberplayground-bench/cyberplayground",
-   "why": "13 stars on GitHub; Security keywords in the title",
+   "why": "22 stars on GitHub; Security keywords in the title",
    "weight": 0.9,
    "relevance": 4,
-   "trend": 0.12,
+   "trend": 0.2,
    "firstSeen": "2026-12-20",
    "discoveryOnly": false,
-   "score": 1.47
+   "score": 1.35
   },
   {
    "id": "1164f5611ec1",
@@ -852,7 +909,7 @@
    "trend": 0,
    "firstSeen": "2026-12-17",
    "discoveryOnly": false,
-   "score": 1.38
+   "score": 1.23
   },
   {
    "id": "64455e859f05",
@@ -871,7 +928,7 @@
    "trend": 0,
    "firstSeen": "2026-12-18",
    "discoveryOnly": false,
-   "score": 1.37
+   "score": 1.22
   },
   {
    "id": "71fe2af98ecf",
@@ -890,7 +947,7 @@
    "trend": 0,
    "firstSeen": "2026-12-18",
    "discoveryOnly": false,
-   "score": 1.37
+   "score": 1.22
   },
   {
    "id": "75c281580b0b",
@@ -909,7 +966,7 @@
    "trend": 0,
    "firstSeen": "2026-12-17",
    "discoveryOnly": false,
-   "score": 1.24
+   "score": 1.11
   },
   {
    "id": "8f3b3afcd49a",
@@ -928,7 +985,7 @@
    "trend": 0,
    "firstSeen": "2026-12-17",
    "discoveryOnly": false,
-   "score": 1.24
+   "score": 1.11
   },
   {
    "id": "9cdb62b32612",
@@ -947,7 +1004,7 @@
    "trend": 0,
    "firstSeen": "2026-12-17",
    "discoveryOnly": false,
-   "score": 1.24
+   "score": 1.11
   },
   {
    "id": "f885fb27ca6b",
@@ -966,7 +1023,7 @@
    "trend": 0,
    "firstSeen": "2026-12-17",
    "discoveryOnly": false,
-   "score": 1.02
+   "score": 0.91
   },
   {
    "id": "d57beaf9b981",
@@ -985,7 +1042,7 @@
    "trend": 0,
    "firstSeen": "2026-12-17",
    "discoveryOnly": false,
-   "score": 0.69
+   "score": 0.61
   },
   {
    "id": "692c0579c0f3",
@@ -1004,7 +1061,7 @@
    "trend": 0.13,
    "firstSeen": "2026-12-18",
    "discoveryOnly": false,
-   "score": 0.51
+   "score": 0.45
   },
   {
    "id": "8889fb0db4d8",
@@ -1023,7 +1080,7 @@
    "trend": 0,
    "firstSeen": "2026-12-18",
    "discoveryOnly": false,
-   "score": 0.49
+   "score": 0.43
   },
   {
    "id": "07140aa9dd1c",
@@ -1042,7 +1099,7 @@
    "trend": 0,
    "firstSeen": "2026-12-16",
    "discoveryOnly": false,
-   "score": 0.38
+   "score": 0.34
   },
   {
    "id": "d2982bab95f7",
@@ -1061,7 +1118,7 @@
    "trend": 0,
    "firstSeen": "2026-12-16",
    "discoveryOnly": false,
-   "score": 0.38
+   "score": 0.34
   },
   {
    "id": "9b54b8e98cb2",
@@ -1080,7 +1137,7 @@
    "trend": 0,
    "firstSeen": "2026-12-16",
    "discoveryOnly": false,
-   "score": 0.31
+   "score": 0.28
   },
   {
    "id": "dc79571beeea",
@@ -1099,7 +1156,26 @@
    "trend": 0,
    "firstSeen": "2026-12-17",
    "discoveryOnly": false,
-   "score": 0.31
+   "score": 0.28
+  },
+  {
+   "id": "288628834292",
+   "title": "little-XI-ZHUO/BigRiceScan: 内网 Web 资产测绘 + Web 漏洞扫描工具：Web 弱口令检测、Web 未授权访问检测（大米饭）。Intranet web asset mapping & vulnerability scanner — web weak-credential auditing and unauthorized-access detection…",
+   "url": "https://github.com/little-XI-ZHUO/BigRiceScan",
+   "source": "GitHub",
+   "author": "little-XI-ZHUO",
+   "date": "2026-11-27",
+   "topic": "Security",
+   "lang": "en",
+   "summary": "内网 Web 资产测绘 + Web 漏洞扫描工具：Web 弱口令检测、Web 未授权访问检测（大米饭）。Intranet web asset mapping & vulnerability scanner — web weak-credential auditing and unauthorized-access detection. Offline, GUI, no AI needed.",
+   "image": "https://opengraph.githubassets.com/1/little-XI-ZHUO/BigRiceScan",
+   "why": "19 stars on GitHub; Security keywords in the title",
+   "weight": 0.9,
+   "relevance": 2,
+   "trend": 0.17,
+   "firstSeen": "2026-12-16",
+   "discoveryOnly": false,
+   "score": 0.26
   },
   {
    "id": "04d4cd316e30",
@@ -1118,26 +1194,7 @@
    "trend": 0,
    "firstSeen": "2026-12-16",
    "discoveryOnly": false,
-   "score": 0.28
-  },
-  {
-   "id": "288628834292",
-   "title": "little-XI-ZHUO/BigRiceScan: 内网 Web 资产测绘 + Web 漏洞扫描工具：Web 弱口令检测、Web 未授权访问检测（大米饭）。Intranet web asset mapping & vulnerability scanner — web weak-credential auditing and unauthorized-access detection…",
-   "url": "https://github.com/little-XI-ZHUO/BigRiceScan",
-   "source": "GitHub",
-   "author": "little-XI-ZHUO",
-   "date": "2026-11-27",
-   "topic": "Security",
-   "lang": "en",
-   "summary": "内网 Web 资产测绘 + Web 漏洞扫描工具：Web 弱口令检测、Web 未授权访问检测（大米饭）。Intranet web asset mapping & vulnerability scanner — web weak-credential auditing and unauthorized-access detection. Offline, GUI, no AI needed.",
-   "image": "https://opengraph.githubassets.com/1/little-XI-ZHUO/BigRiceScan",
-   "why": "17 stars on GitHub; Security keywords in the title",
-   "weight": 0.9,
-   "relevance": 2,
-   "trend": 0.15,
-   "firstSeen": "2026-12-16",
-   "discoveryOnly": false,
-   "score": 0.28
+   "score": 0.25
   },
   {
    "id": "73404383dced",
@@ -1156,7 +1213,7 @@
    "trend": 0,
    "firstSeen": "2026-12-16",
    "discoveryOnly": false,
-   "score": 0.26
+   "score": 0.23
   },
   {
    "id": "8d622ed3b4b6",
@@ -1175,7 +1232,7 @@
    "trend": 0.1,
    "firstSeen": "2026-12-17",
    "discoveryOnly": false,
-   "score": 0.25
+   "score": 0.22
   },
   {
    "id": "6e544391b39b",
@@ -1194,24 +1251,24 @@
    "trend": 0,
    "firstSeen": "2026-12-17",
    "discoveryOnly": false,
-   "score": 0.19
+   "score": 0.17
   }
  ],
  "learn": {
   "scout": "field-sweep",
   "runs": 1,
-  "at": "2026-12-20T17:51:42.093Z",
+  "at": "2026-12-21T21:45:34.910Z",
   "private": true,
   "cadenceMs": 172800000,
   "lessons": [
-   "60 field proposals ranked for the Social hub."
+   "63 field proposals ranked for the Social hub."
   ],
   "openQuestions": [
    {
-    "at": "2026-12-20T17:51:42.093Z",
+    "at": "2026-12-21T21:45:34.910Z",
     "scout": "field-sweep",
     "id": "field:approve",
-    "text": "Approve any of the 60 field-sweep proposals, dismiss them, or expand scripts/field-sweep/sources.js?",
+    "text": "Approve any of the 63 field-sweep proposals, dismiss them, or expand scripts/field-sweep/sources.js?",
     "why": "Social hub proposals",
     "options": [
      {
@@ -1238,7 +1295,7 @@
    {
     "id": "hub-approve",
     "p": 0.75,
-    "claim": "some of 60 proposals may clear the Social hub gate"
+    "claim": "some of 63 proposals may clear the Social hub gate"
    }
   ],
   "exceptions": [
@@ -1250,8 +1307,8 @@
   "knowledge": [
    {
     "key": "field:last",
-    "text": "60 proposals from 40 sources (0 failed)",
-    "at": "2026-12-20T17:51:42.093Z"
+    "text": "63 proposals from 40 sources (0 failed)",
+    "at": "2026-12-21T21:45:34.910Z"
    }
   ],
   "asked": [],
