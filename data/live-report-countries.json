@@ -3080,6 +3080,18 @@
    ],
    "at": "2026-11-19"
   },
+  "cafeteria-mallorca.placejoys.com": {
+   "country": "PR",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PR",
+    "phone +17877244607",
+    "Google Maps link in PR"
+   ],
+   "at": "2026-12-21"
+  },
   "calcalicoffee.com": {
    "country": "US",
    "scope": "country",
@@ -5368,6 +5380,19 @@
    ],
    "at": "2026-12-16"
   },
+  "cumbuca.com": {
+   "country": "BR",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry BR",
+    "CNPJ printed",
+    "schema.org addressCountry BR (legal/contact page)",
+    "CNPJ printed (legal/contact page)"
+   ],
+   "at": "2026-12-21"
+  },
   "curvasplussize.com": {
    "country": "NI",
    "scope": "country",
@@ -6517,6 +6542,19 @@
    ],
    "at": "2026-11-15"
   },
+  "distrito.me": {
+   "country": "BR",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry BR",
+    "CNPJ printed",
+    "schema.org addressCountry BR (legal/contact page)",
+    "CNPJ printed (legal/contact page)"
+   ],
+   "at": "2026-12-21"
+  },
   "distritodesigncr.com": {
    "country": "CR",
    "scope": "country",
@@ -6616,6 +6654,17 @@
     "phone +50583993707 (legal/contact page)"
    ],
    "at": "2026-11-09"
+  },
+  "doctorpetpr.com": {
+   "country": "US",
+   "scope": "country",
+   "confidence": 0.85,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry US",
+    "schema.org addressCountry US (legal/contact page)"
+   ],
+   "at": "2026-12-21"
   },
   "dodcommunitybank.com": {
    "country": "US",
@@ -9443,6 +9492,18 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-16"
+  },
+  "fundacionangelramos.org": {
+   "country": "PR",
+   "scope": "country",
+   "confidence": 0.94,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PR",
+    "address names PR (legal/contact page)",
+    "written in es, spoken in PR"
+   ],
+   "at": "2026-12-21"
   },
   "fundaciongenesiscr.org": {
    "country": "CR",
@@ -12991,6 +13052,19 @@
     "address names BO (legal/contact page)"
    ],
    "at": "2026-11-27"
+  },
+  "laceibapr.com": {
+   "country": "PR",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PR",
+    "schema.org addressCountry PR (legal/contact page)",
+    "phone +17877810265",
+    "phone +17877810265 (legal/contact page)"
+   ],
+   "at": "2026-12-21"
   },
   "lacliniquecr.com": {
    "country": "CR",

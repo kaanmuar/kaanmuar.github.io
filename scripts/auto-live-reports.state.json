@@ -1,5 +1,5 @@
 {
- "since": "2026-12-20T11:00:41.652Z",
+ "since": "2026-12-21T00:21:33.390Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
@@ -138,7 +138,7 @@
   "vs:aol.de": "2026-11-11",
   "vs:elimparcial.com": "2026-11-11",
   "made-in-china.com": "2026-11-12",
-  "pneusgom.re": "2026-11-12",
+  "pneusgom.re": "2026-12-21",
   "vs:sosfanta.com": "2026-11-12",
   "vs:dermoeczanem.com": "2026-11-12",
   "sliit.lk": "2026-11-13",
@@ -1002,14 +1002,29 @@
   "plombier-lucas.be": "2026-12-20",
   "plombier-paris18.fr": "2026-12-20",
   "plombier-sr-paris.fr": "2026-12-20",
-  "plombier-urgent.be": "2026-12-20"
+  "plombier-urgent.be": "2026-12-20",
+  "plumbingnorthyork.com": "2026-12-21",
+  "plumbingnyc.com": "2026-12-21",
+  "pmr.md": "2026-12-21",
+  "policia.gob.pa": "2026-12-21",
+  "poliglota.org": "2026-12-21",
+  "politecnicojic.edu.co": "2026-12-21",
+  "politi.fo": "2026-12-21",
+  "ponant.com": "2026-12-21",
+  "poops.pl.ua": "2026-12-21",
+  "poppo.com": "2026-12-21",
+  "populiweb.com": "2026-12-21"
  },
  "recent": [
-  "a11y-labels",
-  "geo-entity",
-  "seo-description-missing",
-  "a11y-labels",
-  "seo-broken-links"
+  "seo-sitemap-offhost",
+  "a11y-zoom",
+  "a11y-alt",
+  "seo-schema-props",
+  "seo-extract"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2026-12-21",
+  "count": 12,
+  "at": "2026-12-21T00:24:42.621Z"
+ }
 }

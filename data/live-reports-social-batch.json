@@ -1,0 +1,403 @@
+{
+ "batch": "auto-2026-12-21",
+ "at": "2026-12-21T00:24:42.620Z",
+ "posts": [
+  {
+   "id": "u-plumbingnorthyork-com",
+   "host": "plumbingnorthyork.com",
+   "title": [
+    "plumbingnorthyork.com: {overall}.",
+    "*What slipped: the sitemap host.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 92 sitemap URLs point at another host or scheme.",
+   "action": "Serve sitemap.xml from the same host as the pages it lists, and name it in robots.txt.",
+   "tags": [
+    "SEO",
+    "Sitemap",
+    "RobotsTxt"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-21T00:00:21.362Z",
+   "pages": 20,
+   "overall": 77,
+   "areas": {
+    "SEO": 67,
+    "GEO": 85,
+    "Analytics": 97,
+    "Security": 61,
+    "Accessibility": 78,
+    "Performance": 81
+   },
+   "fixLines": [
+    "// SEO-03: A sitemap for plumbingnorthyork.com is…",
+    "expect(await res.text()).toMatch(/^sitemap:/im);"
+   ],
+   "caseId": "SEO-03",
+   "status": "pending"
+  },
+  {
+   "id": "u-plumbingnyc-com",
+   "host": "plumbingnyc.com",
+   "title": [
+    "plumbingnyc.com: {overall}.",
+    "*The gap: pinch-zoom.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But the viewport stops people from zooming.",
+   "action": "Remove maximum-scale and user-scalable=no from the viewport tag. People need to zoom.",
+   "tags": [
+    "Accessibility",
+    "Zoom",
+    "MobileUX"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-21T00:00:39.102Z",
+   "pages": 20,
+   "overall": 73,
+   "areas": {
+    "SEO": 88,
+    "GEO": 85,
+    "Analytics": 77,
+    "Security": 39,
+    "Accessibility": 66,
+    "Performance": 91
+   },
+   "fixLines": [
+    "Remove user-scalable=no and maximum-scale from the viewport tag."
+   ],
+   "caseId": "",
+   "status": "pending"
+  },
+  {
+   "id": "u-pmr-md",
+   "host": "pmr.md",
+   "title": [
+    "pmr.md: {overall}.",
+    "*What slipped: oversized images.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 16 images are more than twice the size shown.",
+   "action": "Resize images to at most twice the width they are shown at, and give phones smaller files with srcset.",
+   "tags": [
+    "WebPerformance",
+    "Images",
+    "PageWeight"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-21T00:02:27.942Z",
+   "pages": 20,
+   "overall": 64,
+   "areas": {
+    "SEO": 61,
+    "GEO": 85,
+    "Analytics": 97,
+    "Security": 47,
+    "Accessibility": 34,
+    "Performance": 69
+   },
+   "fixLines": [
+    "Resize images to at most twice the width they are shown at, and give phones smaller files with srcset and sizes."
+   ],
+   "caseId": "",
+   "status": "pending"
+  },
+  {
+   "id": "u-pneusgom-re",
+   "host": "pneusgom.re",
+   "title": [
+    "pneusgom.re: {overall}.",
+    "*Start here: broken links.*"
+   ],
+   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But 1 internal link leads to an error.",
+   "action": "Check your own links after each release, and fix or redirect every one that answers 404.",
+   "tags": [
+    "SEO",
+    "BrokenLinks",
+    "QA"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-21T00:03:06.896Z",
+   "pages": 20,
+   "overall": 24,
+   "areas": {
+    "SEO": 0,
+    "GEO": 77,
+    "Analytics": 56,
+    "Security": 0,
+    "Accessibility": 0,
+    "Performance": 24
+   },
+   "fixLines": [
+    "// FN-06: Every page analyzed on www.pneusgom.re…",
+    "// expect(…) — open the report for the full Playwright sample"
+   ],
+   "caseId": "FN-06",
+   "status": "pending"
+  },
+  {
+   "id": "u-policia-gob-pa",
+   "host": "policia.gob.pa",
+   "title": [
+    "policia.gob.pa: {overall}.",
+    "*What slipped: the viewport.*"
+   ],
+   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But the start page has no viewport tag.",
+   "action": "Add a width=device-width, initial-scale=1 viewport to every page, so phones do not shrink it.",
+   "tags": [
+    "MobileUX",
+    "SEO",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-21T00:07:51.611Z",
+   "pages": 20,
+   "overall": 27,
+   "areas": {
+    "SEO": 0,
+    "GEO": 77,
+    "Analytics": 51,
+    "Security": 0,
+    "Accessibility": 26,
+    "Performance": 16
+   },
+   "fixLines": [
+    "// MB-01: policia.gob.pa holds its layout at a…",
+    "await page.setViewportSize({ width: 390, height: 844 });",
+    "await page.goto(BASE + \"/\");",
+    "expect(overflow).toBeLessThanOrEqual(1);"
+   ],
+   "caseId": "MB-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-poliglota-org",
+   "host": "poliglota.org",
+   "title": [
+    "poliglota.org: {overall}.",
+    "*Start here: noindex.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But the start page tells search engines not to index it.",
+   "action": "Review every noindex on purpose, and remove it from pages you want found.",
+   "tags": [
+    "SEO",
+    "SERP",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-21T00:08:24.575Z",
+   "pages": 20,
+   "overall": 35,
+   "areas": {
+    "SEO": 1,
+    "GEO": 85,
+    "Analytics": 17,
+    "Security": 61,
+    "Accessibility": 0,
+    "Performance": 38
+   },
+   "fixLines": [
+    "// SEO-04: The robots meta tag on…",
+    "// expect(…) — open the report for the full Playwright sample"
+   ],
+   "caseId": "SEO-04",
+   "status": "pending"
+  },
+  {
+   "id": "u-politecnicojic-edu-co",
+   "host": "politecnicojic.edu.co",
+   "title": [
+    "politecnicojic.edu.co: {overall}.",
+    "*First fix: form labels.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 21 form controls have no label.",
+   "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
+   "tags": [
+    "Accessibility",
+    "Forms",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-21T00:09:00.633Z",
+   "pages": 20,
+   "overall": 51,
+   "areas": {
+    "SEO": 51,
+    "GEO": 77,
+    "Analytics": 64,
+    "Security": 0,
+    "Accessibility": 57,
+    "Performance": 69
+   },
+   "fixLines": [
+    "// FM-01: Fields on…",
+    "await page.goto(BASE + \"/institucional/directorio-institucional\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "FM-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-politi-fo",
+   "host": "politi.fo",
+   "title": [
+    "politi.fo: {overall}.",
+    "*What slipped: search.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 7 search extract checks are open.",
+   "action": "Work through the listed checks: titles and descriptions, canonicals, links, sitemap, structured data, and share cards.",
+   "tags": [
+    "SEO",
+    "QA",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-21T00:09:33.495Z",
+   "pages": 20,
+   "overall": 53,
+   "areas": {
+    "SEO": 53,
+    "GEO": 77,
+    "Analytics": 100,
+    "Security": 8,
+    "Accessibility": 23,
+    "Performance": 77
+   },
+   "fixLines": [
+    "Work through the listed checks: titles and descriptions, canonicals, links, sitemap, structured data, and share cards."
+   ],
+   "caseId": "",
+   "status": "pending"
+  },
+  {
+   "id": "u-ponant-com",
+   "host": "ponant.com",
+   "title": [
+    "ponant.com: {overall}.",
+    "*Start here: schema fields.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 20 structured data items miss a property Google expects.",
+   "action": "Fill the required properties of each JSON-LD type, then test it in the Rich Results Test.",
+   "tags": [
+    "StructuredData",
+    "SEO",
+    "GEO"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-21T00:15:38.819Z",
+   "pages": 20,
+   "overall": 73,
+   "areas": {
+    "SEO": 81,
+    "GEO": 77,
+    "Analytics": 59,
+    "Security": 61,
+    "Accessibility": 83,
+    "Performance": 77
+   },
+   "fixLines": [
+    "// CT-04: Structured data on www.ponant.com is…",
+    "await page.goto(BASE + \"/\");",
+    "expect(found).toBeGreaterThanOrEqual(1);"
+   ],
+   "caseId": "CT-04",
+   "status": "pending"
+  },
+  {
+   "id": "u-poops-pl-ua",
+   "host": "poops.pl.ua",
+   "title": [
+    "poops.pl.ua: {overall}.",
+    "*First fix: alt text.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 976 images have no alt attribute.",
+   "action": "Describe what each image shows in its alt attribute, and use alt=\"\" on purely decorative ones.",
+   "tags": [
+    "Accessibility",
+    "A11y",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-21T00:16:07.956Z",
+   "pages": 20,
+   "overall": 41,
+   "areas": {
+    "SEO": 56,
+    "GEO": 69,
+    "Analytics": 48,
+    "Security": 0,
+    "Accessibility": 44,
+    "Performance": 39
+   },
+   "fixLines": [
+    "// A11Y-01: Images on poops.pl.ua expose a text…",
+    "await page.goto(BASE + \"/\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "A11Y-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-poppo-com",
+   "host": "poppo.com",
+   "title": [
+    "poppo.com: {overall}.",
+    "*The miss: pinch-zoom.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But the viewport stops people from zooming.",
+   "action": "Remove maximum-scale and user-scalable=no from the viewport tag. People need to zoom.",
+   "tags": [
+    "Accessibility",
+    "Zoom",
+    "MobileUX"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-21T00:17:00.379Z",
+   "pages": 20,
+   "overall": 43,
+   "areas": {
+    "SEO": 37,
+    "GEO": 77,
+    "Analytics": 74,
+    "Security": 8,
+    "Accessibility": 21,
+    "Performance": 55
+   },
+   "fixLines": [
+    "Remove user-scalable=no and maximum-scale from the viewport tag."
+   ],
+   "caseId": "",
+   "status": "pending"
+  },
+  {
+   "id": "u-populiweb-com",
+   "host": "populiweb.com",
+   "title": [
+    "populiweb.com: {overall}.",
+    "*What slipped: the sitemap host.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 319 sitemap URLs point at another host or scheme.",
+   "action": "Serve sitemap.xml from the same host as the pages it lists, and name it in robots.txt.",
+   "tags": [
+    "SEO",
+    "Sitemap",
+    "RobotsTxt"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-21T00:17:24.532Z",
+   "pages": 20,
+   "overall": 69,
+   "areas": {
+    "SEO": 61,
+    "GEO": 77,
+    "Analytics": 59,
+    "Security": 61,
+    "Accessibility": 68,
+    "Performance": 85
+   },
+   "fixLines": [
+    "// SEO-03: A sitemap for populiweb.com is…",
+    "expect(await res.text()).toMatch(/^sitemap:/im);"
+   ],
+   "caseId": "SEO-03",
+   "status": "pending"
+  }
+ ]
+}
