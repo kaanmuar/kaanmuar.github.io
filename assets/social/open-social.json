@@ -3412,10 +3412,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-21T13:01:18.690Z",
+    "at": "2026-12-21T15:11:15.827Z",
     "result": "failed",
     "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/auto-2026-11-21/story-27-u-bcra-gob-ar.jpg yet",
-    "checked": "2026-12-21T13:01:19.252Z"
+    "checked": "2026-12-21T15:11:16.153Z"
    },
    {
     "channel": "instagram",
@@ -3449,10 +3449,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-21T13:01:17.557Z",
+    "at": "2026-12-21T15:11:15.201Z",
     "result": "failed",
     "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/auto-2026-11-21/story-32-u-bebakids-me.jpg yet",
-    "checked": "2026-12-21T13:01:17.972Z"
+    "checked": "2026-12-21T15:11:15.531Z"
    },
    {
     "channel": "instagram",
@@ -7861,6 +7861,17 @@
     "checked": "2026-12-19T05:10:06.112Z"
    }
   ],
+  "auto-2026-12-17/08-u-newyorkgeneraldentistry-com": [
+   {
+    "channel": "instagram-story",
+    "profile": "instagram.com/qaurlreview",
+    "id": "17920019556473315",
+    "at": "2026-12-21T15:11:16.401Z",
+    "result": "sent",
+    "url": "https://www.instagram.com/stories/qaurlreview/4057115493261077606",
+    "checked": "2026-12-21T15:11:23.535Z"
+   }
+  ],
   "auto-2026-12-18/01-u-publicisproduction-com": [
    {
     "channel": "bluesky",
@@ -11474,10 +11485,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-21T13:01:17.078Z",
+    "at": "2026-12-21T15:11:14.883Z",
     "result": "failed",
     "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/runs-100/story-50-minsalud.jpg yet",
-    "checked": "2026-12-21T13:01:17.557Z"
+    "checked": "2026-12-21T15:11:15.201Z"
    },
    {
     "channel": "instagram",
@@ -11511,10 +11522,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-21T13:01:17.972Z",
+    "at": "2026-12-21T15:11:15.531Z",
     "result": "failed",
     "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/runs-100/story-51-mintic.jpg yet",
-    "checked": "2026-12-21T13:01:18.690Z"
+    "checked": "2026-12-21T15:11:15.827Z"
    },
    {
     "channel": "instagram",
@@ -11533,6 +11544,16 @@
     "result": "sent",
     "url": "https://www.threads.com/@qaurlreview/post/DhLoydvlMzy",
     "checked": "2026-12-20T19:18:59.365Z"
+   }
+  ],
+  "runs-100/52-cancilleria": [
+   {
+    "channel": "instagram-story",
+    "profile": "instagram.com/qaurlreview",
+    "at": "2026-12-21T15:11:16.153Z",
+    "result": "failed",
+    "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/runs-100/story-52-cancilleria.jpg yet",
+    "checked": "2026-12-21T15:11:16.401Z"
    }
   ],
   "runs-2026-10/01-govuk": [
