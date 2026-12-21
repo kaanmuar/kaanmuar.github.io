@@ -189,6 +189,10 @@
   "text": "⟦1⟧) ou des largeurs intrinsèques plus petites sur les images, les vidéos et les intégrations.",
   "machine": true
  },
+ "⟦1⟧) or smaller intrinsic widths on images…": {
+  "text": "⟦1⟧) ou des largeurs intrinsèques plus petites sur les images…",
+  "machine": true
+ },
  "🎃 The cursed alt text:": "🎃 Le texte alternatif maudit :",
  "🎃 The haunted ⟦1⟧: the page is gone, the server says ⟦2⟧.": "🎃 La ⟦1⟧ hantée : la page a disparu, le serveur répond ⟦2⟧.",
  "🎃 The missing CSP: anything can crawl in.": "🎃 La CSP manquante : n’importe quoi peut se glisser dedans.",
@@ -1433,6 +1437,10 @@
  "Find your lowest area score and fix that first.": "Trouvez votre score le plus bas par domaine et corrigez-le en premier.",
  "Fire it on success, not on click.": "Déclenchez-le sur le succès, pas sur le clic.",
  "First Draft Notes:": "Notes de premier jet :",
+ "First fix: accessibility.": {
+  "text": "Première solution : l’accessibilité.",
+  "machine": true
+ },
  "First fix: alt text.": {
   "text": "Premier correctif : texte alternatif.",
   "machine": true
@@ -1443,6 +1451,10 @@
  },
  "First fix: noindex.": {
   "text": "Premier correctif : noindex.",
+  "machine": true
+ },
+ "First fix: oversized images.": {
+  "text": "Première solution : des images surdimensionnées.",
   "machine": true
  },
  "First fix: pinch-zoom.": {
@@ -2465,6 +2477,10 @@
   "text": "Redimensionnez les images à au plus deux fois la largeur à laquelle elles sont affichées et donnez…",
   "machine": true
  },
+ "Resize images to at most twice the width they are shown at…": {
+  "text": "Redimensionnez les images à au plus deux fois la largeur sur laquelle elles sont affichées…",
+  "machine": true
+ },
  "Retire the UA- tag; feed one GA4 property through Tag Manager or gtag, not both.": "Retirez la balise UA- ; alimentez une seule propriété GA4 via Tag Manager ou gtag, pas les deux.",
  "Return a real ⟦1⟧ status for unknown paths, with a helpful page, so search engines drop dead URLs.": "Renvoyez un vrai statut ⟦1⟧ pour les chemins inconnus, avec une page utile, pour que les moteurs abandonnent les URL mortes.",
  "Return a real ⟦1⟧ status for unknown URLs, with a helpful page and a search box.": "Renvoyez un vrai statut ⟦1⟧ pour les URL inconnues, avec une page utile et un champ de recherche.",
@@ -2724,6 +2740,10 @@
  "Serve the full chain: leaf plus intermediates.": "Servez la chaîne complète : certificat final et intermédiaires.",
  "Serve WebP or AVIF from the CDN or image service; it is about ⟦1⟧ smaller than JPEG at the same quality.": {
   "text": "Servir WebP ou AVIF à partir du CDN ou du service d'image ; il est environ ⟦1⟧ plus petit que JPEG à qualité égale.",
+  "machine": true
+ },
+ "Serve WebP or AVIF from the CDN or image service; it is about ⟦1⟧ smaller than JPEG at the same…": {
+  "text": "Servir WebP ou AVIF à partir du CDN ou du service d'image ; il est en même temps environ ⟦1⟧ plus petit que JPEG…",
   "machine": true
  },
  "Serve WebP or AVIF from the CDN or image service; it is about ⟦1⟧ smaller than…": {
@@ -3071,6 +3091,10 @@
   "text": "La miss :",
   "machine": true
  },
+ "The miss: alt text.": {
+  "text": "Le raté : texte alternatif.",
+  "machine": true
+ },
  "The miss: broken links.": {
   "text": "Le raté : les liens brisés.",
   "machine": true
@@ -3081,6 +3105,10 @@
  },
  "The miss: form labels.": {
   "text": "Le raté : les étiquettes de formulaire.",
+  "machine": true
+ },
+ "The miss: measurement.": {
+  "text": "Le raté : la mesure.",
   "machine": true
  },
  "The miss: meta descriptions.": {
@@ -3354,12 +3382,20 @@
  "What it lacks is a content security policy: none of the pages analyzed sends one.": "Ce qui lui manque, c’est une politique de sécurité du contenu : aucune des pages analysées n’en envoie.",
  "What people see there is your real first impression.": "Ce que les gens y voient, c’est votre vraie première impression.",
  "What Search Console Can Still Tell You When Indexing Data Lags via ⟦1⟧, ⟦2⟧": "Ce que la Search Console peut encore vous apprendre quand les données d’indexation sont en retard via ⟦1⟧, ⟦2⟧",
+ "What slipped:": {
+  "text": "Ce qui a glissé :",
+  "machine": true
+ },
  "What slipped: broken links.": {
   "text": "Ce qui a glissé : des liens brisés.",
   "machine": true
  },
  "What slipped: form labels.": {
   "text": "Ce qui a glissé : les étiquettes des formulaires.",
+  "machine": true
+ },
+ "What slipped: image formats.": {
+  "text": "Ce qui a glissé : les formats d'images.",
   "machine": true
  },
  "What slipped: meta descriptions.": {

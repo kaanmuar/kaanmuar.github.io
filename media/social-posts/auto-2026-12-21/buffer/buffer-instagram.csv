@@ -1,145 +1,145 @@
 Text,Image URL,Tags,Posting Time
-"plumbingnorthyork.com: 77. What slipped: the sitemap host.
+"posta.hu: 38. The miss: measurement.
 
-Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 92 sitemap URLs point at another host or scheme.
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But non-essential cookie boxes come pre-ticked.
 
-The lesson for every team: Serve sitemap.xml from the same host as the pages it lists, and name it in robots.txt.
-
-One automated analysis of public pages on 21 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.
-Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-plumbingnorthyork-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#SEO #SoftwareTesting #QA #Sitemap #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-21/feed/01-u-plumbingnorthyork-com.jpg","","2026-12-22 15:45"
-"plumbingnyc.com: 73. The gap: pinch-zoom.
-
-Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But the viewport stops people from zooming.
-
-What to change: Remove maximum-scale and user-scalable=no from the viewport tag. People need to zoom.
+Takeaway: Leave every non-essential purpose box unticked until the visitor ticks it.
 
 One automated analysis of public pages on 21 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
-The full report: https://carlosandmunoz.com/qa-review.html?live=u-plumbingnyc-com
+Read the complete report: https://carlosandmunoz.com/qa-review.html?live=u-posta-hu
 
 Review your own site: https://carlosandmunoz.com/qa-review.html
 
-#Accessibility #OpenSource #QA #Zoom #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-21/feed/02-u-plumbingnyc-com.jpg","","2026-12-23 12:45"
-"pmr.md: 64. What slipped: oversized images.
+#Analytics #OpenSource #QA #WebDev #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-21/feed/01-u-posta-hu.jpg","","2026-12-22 15:45"
+"postermywall.com: 56. What slipped: form labels.
 
-Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 16 images are more than twice the size shown.
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 47 form controls have no label.
+
+Carry this forward: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.
+
+One automated analysis of public pages on 21 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
+Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-postermywall-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #QA #Forms #A11y #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-21/feed/02-u-postermywall-com.jpg","","2026-12-23 12:45"
+"postguam.com: 40. The miss: AI crawler access.
+
+Every internal link that was opened answered, and model-training crawlers are blocked by choice. But 3 AI answer or search crawlers are blocked.
+
+Apply this: Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training crawlers.
+
+One automated analysis of public pages on 21 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
+The full report: https://carlosandmunoz.com/qa-review.html?live=u-postguam-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#GEO #SoftwareTesting #QA #AISearch #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-21/feed/03-u-postguam-com.jpg","","2026-12-24 14:35"
+"powerelectricnyinc.com: 69. First fix: oversized images.
+
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 4 images are more than twice the size shown.
 
 Carry this forward: Resize images to at most twice the width they are shown at, and give phones smaller files with srcset.
 
 One automated analysis of public pages on 21 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.
-Read the complete report: https://carlosandmunoz.com/qa-review.html?live=u-pmr-md
+Read the complete report: https://carlosandmunoz.com/qa-review.html?live=u-powerelectricnyinc-com
 
 Review your own site: https://carlosandmunoz.com/qa-review.html
 
-#WebPerformance #DevOps #QA #Images #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-21/feed/03-u-pmr-md.jpg","","2026-12-24 14:35"
-"pneusgom.re: 24. First fix: broken links.
+#WebPerformance #SoftwareTesting #QA #Images #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-21/feed/04-u-powerelectricnyinc-com.jpg","","2026-12-25 12:05"
+"ppsspp.org: 66. The gap: real-user speed.
 
-Every page has a title, and AI answer and search crawlers may read the start page. But 1 internal link leads to an error.
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But core Web Vitals fail for real visitors.
 
-Apply this: Check your own links after each release, and fix or redirect every one that answers 404.
+Carry this forward: Start with the largest image on the first screen: size it, compress it, and preload it.
 
-One automated analysis of public pages on 21 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
-Read the complete report: https://carlosandmunoz.com/qa-review.html?live=u-pneusgom-re
+One automated analysis of public pages on 21 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.
+Full report: https://carlosandmunoz.com/qa-review.html?live=u-ppsspp-org
 
 Review your own site: https://carlosandmunoz.com/qa-review.html
 
-#SEO #DevOps #QA #BrokenLinks #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-21/feed/04-u-pneusgom-re.jpg","","2026-12-25 12:05"
-"policia.gob.pa: 27. The miss: the viewport.
+#WebPerformance #SoftwareTesting #QA #CoreWebVitals #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-21/feed/05-u-ppsspp-org.jpg","","2026-12-26 15:10"
+"praxisdentanova.ch: 80. First fix: accessibility.
 
-Every page has a title, and AI answer and search crawlers may read the start page. But the start page has no viewport tag.
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 4 embedded assets are wider than a phone screen in the HTML.
 
-What to change: Add a width=device-width, initial-scale=1 viewport to every page, so phones do not shrink it.
+Takeaway: Use responsive CSS (max-width: 100%) or smaller intrinsic widths on images, video, and embeds.
 
 One automated analysis of public pages on 21 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
-The full report: https://carlosandmunoz.com/qa-review.html?live=u-policia-gob-pa
+Report: https://carlosandmunoz.com/qa-review.html?live=u-praxisdentanova-ch
 
 Review your own site: https://carlosandmunoz.com/qa-review.html
 
-#MobileUX #OpenSource #QA #SEO #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-21/feed/05-u-policia-gob-pa.jpg","","2026-12-26 15:10"
-"poliglota.org: 35. First fix: noindex.
+#Accessibility #Programming #QA #WebDev #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-21/feed/06-u-praxisdentanova-ch.jpg","","2026-12-27 12:10"
+"Scored 64 of 100. The gap: consent.
 
-Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But the start page tells search engines not to index it.
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking tags load with no consent tool in the page.
 
-Apply this: Review every noindex on purpose, and remove it from pages you want found.
+Carry this forward: Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.
 
-One automated analysis of public pages on 21 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.
-Report: https://carlosandmunoz.com/qa-review.html?live=u-poliglota-org
+One automated analysis of public pages on 21 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.
+Report: https://carlosandmunoz.com/qa-review.html?live=u-premierelectricalservices-ie
 
 Review your own site: https://carlosandmunoz.com/qa-review.html
 
-#SEO #OpenSource #QA #SERP #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-21/feed/06-u-poliglota-org.jpg","","2026-12-27 12:10"
-"politecnicojic.edu.co: 51. The gap: form labels.
+#Analytics #DevOps #QA #Privacy #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-21/feed/07-u-premierelectricalservices-ie.jpg","","2026-12-28 13:55"
+"Scored 70 of 100. The gap: hidden focus.
 
-Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 21 form controls have no label.
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But ARIA hidden element must not be focusable or contain focusable elements.
 
-Lesson: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.
+Apply this: Never leave a focusable element inside aria-hidden content.
+
+One automated analysis of public pages on 21 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.
+The full report: https://carlosandmunoz.com/qa-review.html?live=u-premiumdentalcarehn-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #SoftwareTesting #QA #Keyboard #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-21/feed/08-u-premiumdentalcarehn-com.jpg","","2026-12-29 11:55"
+"prensa.com: 53. What slipped: image formats.
+
+Every page has a title, and AI answer and search crawlers may read the start page. But 22 images are not served as WebP or AVIF.
+
+Carry this forward: Serve WebP or AVIF from the CDN or image service; it is about 30% smaller than JPEG at the same quality.
 
 One automated analysis of public pages on 21 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
-Full report: https://carlosandmunoz.com/qa-review.html?live=u-politecnicojic-edu-co
+Report: https://carlosandmunoz.com/qa-review.html?live=u-prensa-com
 
 Review your own site: https://carlosandmunoz.com/qa-review.html
 
-#Accessibility #SoftwareTesting #QA #Forms #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-21/feed/07-u-politecnicojic-edu-co.jpg","","2026-12-28 13:55"
-"politi.fo: 53. What slipped: search.
+#WebPerformance #DevOps #QA #Images #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-21/feed/09-u-prensa-com.jpg","","2026-12-30 11:20"
+"presenciabsas.com.ar: 44. First fix: alt text.
 
-Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 7 search extract checks are open.
-
-Takeaway: Work through the listed checks: titles and descriptions, canonicals, links, sitemap, structured data, and share cards.
-
-One automated analysis of public pages on 21 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
-Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-politi-fo
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#SEO #TypeScript #QA #WebDev #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-21/feed/08-u-politi-fo.jpg","","2026-12-29 11:55"
-"ponant.com: 73. What slipped: schema fields.
-
-Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 20 structured data items miss a property Google expects.
-
-Apply this: Fill the required properties of each JSON-LD type, then test it in the Rich Results Test.
-
-One automated analysis of public pages on 21 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
-Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-ponant-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#StructuredData #SoftwareTesting #QA #SEO #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-21/feed/09-u-ponant-com.jpg","","2026-12-30 11:20"
-"poops.pl.ua: 41. Start here: alt text.
-
-Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 976 images have no alt attribute.
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 20 images have no alt attribute.
 
 Carry this forward: Describe what each image shows in its alt attribute, and use alt="""" on purely decorative ones.
 
-One automated analysis of public pages on 21 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.
-Full report: https://carlosandmunoz.com/qa-review.html?live=u-poops-pl-ua
+One automated analysis of public pages on 21 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
+The full report: https://carlosandmunoz.com/qa-review.html?live=u-presenciabsas-com-ar
 
 Review your own site: https://carlosandmunoz.com/qa-review.html
 
-#Accessibility #Programming #QA #A11y #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-21/feed/10-u-poops-pl-ua.jpg","","2026-12-31 11:45"
-"poppo.com: 43. First fix: pinch-zoom.
+#Accessibility #OpenSource #QA #A11y #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-21/feed/10-u-presenciabsas-com-ar.jpg","","2026-12-31 11:45"
+"pricesmart.com: 31. What slipped: AI crawler access.
 
-Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But the viewport stops people from zooming.
+Every page has a title, and model-training crawlers are blocked by choice. But 4 AI answer or search crawlers are blocked.
 
-What to change: Remove maximum-scale and user-scalable=no from the viewport tag. People need to zoom.
+The lesson for every team: Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training crawlers.
 
-One automated analysis of public pages on 21 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.
-Report: https://carlosandmunoz.com/qa-review.html?live=u-poppo-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #OpenSource #QA #Zoom #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-21/feed/11-u-poppo-com.jpg","","2027-01-01 17:30"
-"populiweb.com: 69. The gap: the sitemap host.
-
-Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 319 sitemap URLs point at another host or scheme.
-
-Lesson: Serve sitemap.xml from the same host as the pages it lists, and name it in robots.txt.
-
-One automated analysis of public pages on 21 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.
-Full report: https://carlosandmunoz.com/qa-review.html?live=u-populiweb-com
+One automated analysis of public pages on 21 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
+Report: https://carlosandmunoz.com/qa-review.html?live=u-pricesmart-com
 
 Review your own site: https://carlosandmunoz.com/qa-review.html
 
-#SEO #Automation #QA #Sitemap #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-21/feed/12-u-populiweb-com.jpg","","2027-01-02 15:55"
+#GEO #SoftwareTesting #QA #AISearch #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-21/feed/11-u-pricesmart-com.jpg","","2027-01-01 17:30"
+"primatips.com: 56. The miss: alt text.
+
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 43 images have no alt attribute.
+
+Lesson: Describe what each image shows in its alt attribute, and use alt="""" on purely decorative ones.
+
+One automated analysis of public pages on 21 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
+Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-primatips-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #OpenSource #QA #A11y #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-21/feed/12-u-primatips-com.jpg","","2027-01-02 15:55"

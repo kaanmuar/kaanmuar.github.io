@@ -189,6 +189,10 @@
   "text": "⟦1⟧) ou larguras intrínsecas menores em imagens, vídeos e incorporações.",
   "machine": true
  },
+ "⟦1⟧) or smaller intrinsic widths on images…": {
+  "text": "⟦1⟧) ou larguras intrínsecas menores nas imagens…",
+  "machine": true
+ },
  "🎃 The cursed alt text:": "🎃 O texto alt amaldiçoado:",
  "🎃 The haunted ⟦1⟧: the page is gone, the server says ⟦2⟧.": "🎃 O ⟦1⟧ assombrado: a página sumiu, o servidor diz ⟦2⟧.",
  "🎃 The missing CSP: anything can crawl in.": "🎃 A CSP ausente: qualquer coisa pode entrar rastejando.",
@@ -1497,6 +1501,10 @@
  "Find your lowest area score and fix that first.": "Encontre a sua nota de área mais baixa e corrija essa primeiro.",
  "Fire it on success, not on click.": "Dispare no sucesso, não no clique.",
  "First Draft Notes:": "Notas do primeiro rascunho:",
+ "First fix: accessibility.": {
+  "text": "Primeira correção: acessibilidade.",
+  "machine": true
+ },
  "First fix: alt text.": {
   "text": "Primeira correção: texto alternativo.",
   "machine": true
@@ -1507,6 +1515,10 @@
  },
  "First fix: noindex.": {
   "text": "Primeira correção: noindex.",
+  "machine": true
+ },
+ "First fix: oversized images.": {
+  "text": "Primeira correção: imagens superdimensionadas.",
   "machine": true
  },
  "First fix: pinch-zoom.": {
@@ -2753,6 +2765,10 @@
   "text": "Redimensione as imagens para no máximo o dobro da largura em que são mostradas e forneça…",
   "machine": true
  },
+ "Resize images to at most twice the width they are shown at…": {
+  "text": "Redimensione as imagens para no máximo o dobro da largura em que são mostradas…",
+  "machine": true
+ },
  "Retire the UA- tag; feed one GA4 property through Tag Manager or gtag, not both.": "Aposente a tag UA-; alimente uma única propriedade GA4 via Tag Manager ou gtag, não os dois.",
  "Return a real ⟦1⟧ status for unknown paths, with a helpful page, so search engines drop dead URLs.": "Retorne um status ⟦1⟧ de verdade para caminhos desconhecidos, com uma página útil, para os buscadores descartarem URLs mortas.",
  "Return a real ⟦1⟧ status for unknown URLs, with a helpful page and a search box.": "Retorne um status ⟦1⟧ de verdade para URLs desconhecidas, com uma página útil e uma caixa de busca.",
@@ -3024,6 +3040,10 @@
  "Serve the full chain: leaf plus intermediates.": "Sirva a cadeia completa: certificado final mais intermediários.",
  "Serve WebP or AVIF from the CDN or image service; it is about ⟦1⟧ smaller than JPEG at the same quality.": {
   "text": "Servir WebP ou AVIF a partir do CDN ou serviço de imagem; é cerca de ⟦1⟧ menor que JPEG com a mesma qualidade.",
+  "machine": true
+ },
+ "Serve WebP or AVIF from the CDN or image service; it is about ⟦1⟧ smaller than JPEG at the same…": {
+  "text": "Servir WebP ou AVIF a partir do CDN ou serviço de imagem; é cerca de ⟦1⟧ menor que JPEG ao mesmo tempo…",
   "machine": true
  },
  "Serve WebP or AVIF from the CDN or image service; it is about ⟦1⟧ smaller than…": {
@@ -3399,6 +3419,10 @@
   "text": "A falta:",
   "machine": true
  },
+ "The miss: alt text.": {
+  "text": "A falta: texto alternativo.",
+  "machine": true
+ },
  "The miss: broken links.": {
   "text": "A falta: links quebrados.",
   "machine": true
@@ -3409,6 +3433,10 @@
  },
  "The miss: form labels.": {
   "text": "A falta: rótulos de formulário.",
+  "machine": true
+ },
+ "The miss: measurement.": {
+  "text": "A falta: medição.",
   "machine": true
  },
  "The miss: meta descriptions.": {
@@ -3718,12 +3746,20 @@
  "What it lacks is a content security policy: none of the pages analyzed sends one.": "O que falta é uma content security policy: nenhuma das páginas analisadas envia uma.",
  "What people see there is your real first impression.": "O que as pessoas veem ali é a sua verdadeira primeira impressão.",
  "What Search Console Can Still Tell You When Indexing Data Lags via ⟦1⟧, ⟦2⟧": "O que o Search Console ainda pode dizer a você quando os dados de indexação atrasam via ⟦1⟧, ⟦2⟧",
+ "What slipped:": {
+  "text": "O que escorregou:",
+  "machine": true
+ },
  "What slipped: broken links.": {
   "text": "O que escorregou: links quebrados.",
   "machine": true
  },
  "What slipped: form labels.": {
   "text": "O que escorregou: rótulos de formulários.",
+  "machine": true
+ },
+ "What slipped: image formats.": {
+  "text": "O que escorregou: formatos de imagem.",
   "machine": true
  },
  "What slipped: meta descriptions.": {
