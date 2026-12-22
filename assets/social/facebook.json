@@ -7171,8 +7171,19 @@
     "profile": "Facebook Page",
     "id": "1882008866481459",
     "at": "2026-12-23T19:15:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-22T08:09:37.292Z"
+   }
+  ],
+  "auto-2026-12-22/01-u-qphotels-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "3764796140336170",
+    "at": "2026-12-23T19:15:00.000Z",
     "result": "queued",
-    "checked": "2026-12-22T01:20:46.874Z"
+    "checked": "2026-12-22T08:10:21.183Z"
    }
   ],
   "auto-2026-12-22/02-u-puc-rio-br": [
@@ -7181,8 +7192,19 @@
     "profile": "Facebook Page",
     "id": "4777505562569653",
     "at": "2026-12-22T20:32:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-22T08:09:40.956Z"
+   }
+  ],
+  "auto-2026-12-22/02-u-qualtrics-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1196392296274809",
+    "at": "2026-12-23T22:02:00.000Z",
     "result": "queued",
-    "checked": "2026-12-22T01:21:00.253Z"
+    "checked": "2026-12-22T08:10:28.956Z"
    }
   ],
   "auto-2026-12-22/03-u-puertosalguero-com-ar": [
@@ -7191,8 +7213,19 @@
     "profile": "Facebook Page",
     "id": "2326994904700032",
     "at": "2026-12-22T20:32:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-22T08:09:44.434Z"
+   }
+  ],
+  "auto-2026-12-22/03-u-queenselectricianco-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1122575080790027",
+    "at": "2026-12-23T22:02:00.000Z",
     "result": "queued",
-    "checked": "2026-12-22T01:21:14.281Z"
+    "checked": "2026-12-22T08:10:37.683Z"
    }
   ],
   "auto-2026-12-22/04-u-puis-jeconnaitredieu-com": [
@@ -7201,8 +7234,19 @@
     "profile": "Facebook Page",
     "id": "2464048061090293",
     "at": "2026-12-22T21:54:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-22T08:09:48.013Z"
+   }
+  ],
+  "auto-2026-12-22/04-u-quepasaaruba-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2597889164033699",
+    "at": "2026-12-23T23:26:00.000Z",
     "result": "queued",
-    "checked": "2026-12-22T01:21:28.053Z"
+    "checked": "2026-12-22T08:10:45.795Z"
    }
   ],
   "auto-2026-12-22/05-u-pullmanauckland-co-nz": [
@@ -7211,8 +7255,19 @@
     "profile": "Facebook Page",
     "id": "2244115093186770",
     "at": "2026-12-23T22:02:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-22T08:09:52.130Z"
+   }
+  ],
+  "auto-2026-12-22/05-u-questionfix-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "994714033472426",
+    "at": "2026-12-24T23:23:00.000Z",
     "result": "queued",
-    "checked": "2026-12-22T01:21:42.063Z"
+    "checked": "2026-12-22T08:10:54.003Z"
    }
   ],
   "auto-2026-12-22/06-u-purelynutrient-com": [
@@ -7221,8 +7276,19 @@
     "profile": "Facebook Page",
     "id": "1160654606858620",
     "at": "2026-12-23T23:26:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-22T08:09:55.714Z"
+   }
+  ],
+  "auto-2026-12-22/06-u-questionsconnect-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1939588550740195",
+    "at": "2026-12-24T17:46:00.000Z",
     "result": "queued",
-    "checked": "2026-12-22T01:21:55.429Z"
+    "checked": "2026-12-22T08:11:02.917Z"
    }
   ],
   "auto-2026-12-22/07-u-pureplumbingpros-com-au": [
@@ -7231,8 +7297,19 @@
     "profile": "Facebook Page",
     "id": "1152785091130502",
     "at": "2026-12-24T23:23:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-22T08:10:00.030Z"
+   }
+  ],
+  "auto-2026-12-22/07-u-queue-it-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2219361088650775",
+    "at": "2026-12-25T17:24:00.000Z",
     "result": "queued",
-    "checked": "2026-12-22T01:22:08.776Z"
+    "checked": "2026-12-22T08:11:11.913Z"
    }
   ],
   "auto-2026-12-22/08-u-puzzel-com": [
@@ -7241,8 +7318,19 @@
     "profile": "Facebook Page",
     "id": "29549068481425831",
     "at": "2026-12-22T21:54:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-22T08:10:03.666Z"
+   }
+  ],
+  "auto-2026-12-22/08-u-quicklaunch-io": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1524791456192331",
+    "at": "2026-12-23T23:26:00.000Z",
     "result": "queued",
-    "checked": "2026-12-22T01:22:22.212Z"
+    "checked": "2026-12-22T08:11:19.580Z"
    }
   ],
   "auto-2026-12-22/09-u-q-com": [
@@ -7251,8 +7339,19 @@
     "profile": "Facebook Page",
     "id": "2756135714841197",
     "at": "2026-12-24T17:46:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-22T08:10:07.400Z"
+   }
+  ],
+  "auto-2026-12-22/09-u-quiz4success-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1641827290961845",
+    "at": "2026-12-25T18:49:00.000Z",
     "result": "queued",
-    "checked": "2026-12-22T01:22:33.226Z"
+    "checked": "2026-12-22T08:11:28.002Z"
    }
   ],
   "auto-2026-12-22/10-u-qbellachama-com": [
@@ -7261,8 +7360,19 @@
     "profile": "Facebook Page",
     "id": "1508875114692436",
     "at": "2026-12-25T17:24:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-22T08:10:10.833Z"
+   }
+  ],
+  "auto-2026-12-22/10-u-qwent-de": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1195516299680078",
+    "at": "2026-12-26T18:43:00.000Z",
     "result": "queued",
-    "checked": "2026-12-22T01:22:44.488Z"
+    "checked": "2026-12-22T08:11:36.058Z"
    }
   ],
   "auto-2026-12-22/11-u-qcell-sl": [
@@ -7271,8 +7381,29 @@
     "profile": "Facebook Page",
     "id": "29782537161379637",
     "at": "2026-12-25T18:49:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-22T08:10:14.167Z"
+   }
+  ],
+  "auto-2026-12-22/11-u-rabota-by": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "4271034033199334",
+    "at": "2026-12-26T20:08:00.000Z",
     "result": "queued",
-    "checked": "2026-12-22T01:22:56.166Z"
+    "checked": "2026-12-22T08:11:44.941Z"
+   }
+  ],
+  "auto-2026-12-22/12-u-rada-gov-ua": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1724654359287484",
+    "at": "2026-12-27T20:53:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-22T08:11:52.201Z"
    }
   ],
   "battle-vs-2026-11/01-vs-seo-scorecard": [
@@ -8128,8 +8259,9 @@
     "profile": "Facebook Page",
     "id": "1858244978718712",
     "at": "2026-12-22T06:21:17.501Z",
-    "result": "queued",
-    "checked": "2026-12-22T05:31:28.101Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1858244978718712",
+    "checked": "2026-12-22T08:09:33.612Z"
    }
   ],
   "promo-social-hub-2026-10/34-six-languages-en": [
