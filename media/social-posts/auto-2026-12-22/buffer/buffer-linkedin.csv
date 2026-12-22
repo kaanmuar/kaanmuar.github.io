@@ -1,61 +1,37 @@
 Text,Image URL,Tags,Posting Time
-"alver.cl: 62. The miss: broken links.
+"jelou.ai: 68. The gap: accessibility.
 
-Every external link that was checked answered, and AI answer and search crawlers may read the start page. But 1 internal link leads to an error.
+Every page has a title, and AI answer and search crawlers may read the start page. But elements must have their visible text as part of their accessible name.
 
-The lesson for every team: Check your own links after each release, and fix or redirect every one that answers 404.
+The lesson for every team: Start the aria-label with the words that are visible on the control.
 
 One automated analysis of public pages on 22 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
-Report: https://carlosandmunoz.com/qa-review.html?live=u-alver-cl
+The full report: https://carlosandmunoz.com/qa-review.html?live=u-jelou-ai
 
 Review your own site: https://carlosandmunoz.com/qa-review.html
 
-#SEO #DevOps #Automation #QA #BrokenLinks #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-22/feed/01-u-alver-cl.jpg","","2026-12-23 07:30"
-"aeyp.cl: 71. The gap: meta descriptions.
+#Accessibility #JavaScript #WebDev #QA #TechCommunity #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-22/feed/01-u-jelou-ai.jpg","","2026-12-23 07:30"
+"kushkipagos.com: 53. What slipped: consent.
 
-Every page has a title, and AI answer and search crawlers may read the start page. But 4 pages have no meta description.
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking tags load with no consent tool in the page.
 
-Lesson: Write a description of about 150 characters for each key page, so you choose the snippet, not the crawler.
+Carry this forward: Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.
 
 One automated analysis of public pages on 22 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
-Read the complete report: https://carlosandmunoz.com/qa-review.html?live=u-aeyp-cl
+The full report: https://carlosandmunoz.com/qa-review.html?live=u-kushkipagos-com
 
 Review your own site: https://carlosandmunoz.com/qa-review.html
 
-#SEO #SRE #DevOps #QA #MetaDescription #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-22/feed/02-u-aeyp-cl.jpg","","2026-12-24 08:10"
-"contrerascorrea.cl: 39. What slipped: pinch-zoom.
+#Analytics #Automation #SoftwareTesting #QA #Privacy #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-22/feed/02-u-kushkipagos-com.jpg","","2026-12-24 08:10"
+"eidos.ai: 56. The gap: duplicate tags.
 
-Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But the viewport stops people from zooming.
+Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But analytics may count some visits twice.
 
-Takeaway: Remove maximum-scale and user-scalable=no from the viewport tag. People need to zoom.
+Carry this forward: Load each measurement tag once, from one place, so every visit counts once.
 
 One automated analysis of public pages on 22 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
-The full report: https://carlosandmunoz.com/qa-review.html?live=u-contrerascorrea-cl
+Report: https://carlosandmunoz.com/qa-review.html?live=u-eidos-ai
 
 Review your own site: https://carlosandmunoz.com/qa-review.html
 
-#Accessibility #WebDev #Programming #QA #Zoom #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-22/feed/03-u-contrerascorrea-cl.jpg","","2026-12-25 08:00"
-"portalchile.org: 68. What slipped: measurement.
-
-Every page has a title, and AI answer and search crawlers may read the start page. But tracking starts before the visitor chooses.
-
-The lesson for every team: Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads. Block third-party embeds until the visitor agrees.
-
-One automated analysis of public pages on 22 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
-Full report: https://carlosandmunoz.com/qa-review.html?live=u-portalchile-org
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Analytics #Programming #CSS #QA #WebDev #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-22/feed/04-u-portalchile-org.jpg","","2026-12-26 09:50"
-"jpgestionspa.cl: 31. What slipped: broken links.
-
-Every page has a title, and AI answer and search crawlers may read the start page. But 4 internal links lead to an error.
-
-Lesson: Check your own links after each release, and fix or redirect every one that answers 404.
-
-One automated analysis of public pages on 22 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.
-Report: https://carlosandmunoz.com/qa-review.html?live=u-jpgestionspa-cl
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#SEO #Automation #SoftwareTesting #QA #BrokenLinks #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-22/feed/05-u-jpgestionspa-cl.jpg","","2026-12-27 07:40"
+#Analytics #Automation #SoftwareTesting #QA #GA4 #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-22/feed/03-u-eidos-ai.jpg","","2026-12-25 08:00"

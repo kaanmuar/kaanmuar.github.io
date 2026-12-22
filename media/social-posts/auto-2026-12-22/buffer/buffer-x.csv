@@ -1,27 +1,18 @@
 Text,Image URL,Tags,Posting Time
-"alver.cl: 62. The miss: broken links.
+"jelou.ai: 68. The gap: accessibility.
 
-Check your own links after each release, and fix or redirect every one that answers 404.
+Start the aria-label with the words that are visible on the control.
 
-carlosandmunoz.com/qa-review?live=u-alver-cl&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-alver-cl
-#SEO #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-22/feed/01-u-alver-cl.jpg","","2026-12-23 08:35"
-"aeyp.cl: 71. The gap: meta descriptions.
+https://carlosandmunoz.com/qa-review.html?live=u-jelou-ai&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-jelou-ai
+#Accessibility #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-22/feed/01-u-jelou-ai.jpg","","2026-12-23 08:35"
+"kushkipagos.com: 53. What slipped: consent.
 
-Write a description of about 150 characters for each key page, so you choose the snippet, not the crawler.
+Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.
 
-carlosandmunoz.com/qa-review?live=u-aeyp-cl&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-aeyp-cl","https://carlosandmunoz.com/media/social-posts/auto-2026-12-22/feed/02-u-aeyp-cl.jpg","","2026-12-24 13:25"
-"contrerascorrea.cl: 39. What slipped: pinch-zoom.
+carlosandmunoz.com/qa-review?live=u-kushkipagos-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-kushkipagos-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-22/feed/02-u-kushkipagos-com.jpg","","2026-12-24 13:25"
+"eidos.ai: 56. The gap: duplicate tags.
 
-Remove maximum-scale and user-scalable=no from the viewport tag. People need…
+Load each measurement tag once, from one place, so every visit counts once.
 
-carlosandmunoz.com/qa-review?live=u-contrerascorrea-cl&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-contrerascorrea-cl","https://carlosandmunoz.com/media/social-posts/auto-2026-12-22/feed/03-u-contrerascorrea-cl.jpg","","2026-12-25 11:35"
-"portalchile.org: 68. What slipped: measurement.
-
-Hold every tag until consent, or set Google Consent Mode v2 defaults to denied…
-
-carlosandmunoz.com/qa-review?live=u-portalchile-org&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-portalchile-org","https://carlosandmunoz.com/media/social-posts/auto-2026-12-22/feed/04-u-portalchile-org.jpg","","2026-12-26 09:50"
-"jpgestionspa.cl: 31. What slipped: broken links.
-
-Check your own links after each release, and fix or redirect every one that answers…
-
-carlosandmunoz.com/qa-review?live=u-jpgestionspa-cl&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-jpgestionspa-cl","https://carlosandmunoz.com/media/social-posts/auto-2026-12-22/feed/05-u-jpgestionspa-cl.jpg","","2026-12-27 16:55"
+https://carlosandmunoz.com/qa-review.html?live=u-eidos-ai&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-eidos-ai
+#Analytics #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-22/feed/03-u-eidos-ai.jpg","","2026-12-25 11:35"

@@ -12,16 +12,14 @@
   "weakest": "Weakest area"
  },
  "clips": {
-  "u-alver-cl": {
+  "u-jelou-ai": {
    "lang": "es",
    "strings": {
-    "title.0": "alver.cl: 62.",
-    "title.1": "*The miss: broken links.*",
-    "body": "Every external link that was checked answered, and AI answer and search crawlers may read the start page. But 1 internal link leads to an error.",
-    "action": "Check your own links after each release, and fix or redirect every one that answers 404.",
-    "fixLines.0": "// FN-06: Every page analyzed on alver.cl keeps…",
-    "fixLines.1": "// expect(…) — open the report for the full Playwright sample",
-    "caseId": "FN-06",
+    "title.0": "jelou.ai: 68.",
+    "title.1": "*The gap: accessibility.*",
+    "body": "Every page has a title, and AI answer and search crawlers may read the start page. But elements must have their visible text as part of their accessible name.",
+    "action": "Start the aria-label with the words that are visible on the control.",
+    "fixLines.0": "Start the aria-label with the words that are visible on the control.",
     "counter": "Requested review",
     "actionLabel": "Lesson",
     "footRight": "Analyzed on 22 Dec 2026",
@@ -30,24 +28,22 @@
     "visual.areas.2.0": "Analytics",
     "visual.areas.3.0": "Security",
     "visual.areas.5.0": "Speed",
-    "visual.note": "alver.cl · 5 pages analyzed · 22 Dec 2026",
+    "visual.note": "jelou.ai · 20 pages analyzed · 22 Dec 2026",
     "cat.label": "Real run · requested",
-    "cap.youtube": "Every external link that was checked answered, and AI answer and search crawlers may read the start page. But 1 internal link leads to an error.\n\nThe lesson for every team: Check your own links after each release, and fix or redirect every one that answers 404.\n\nOne automated analysis of public pages on 22 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.\n\nReport: https://carlosandmunoz.com/qa-review.html?live=u-alver-cl&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-alver-cl\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#SEO #SRE #DevOps #QA #BrokenLinks #TechTips #WebDevelopment #ContentMarketing #Testing #QAEngineer #TechnicalSEO #QAlab"
+    "cap.youtube": "Every page has a title, and AI answer and search crawlers may read the start page. But elements must have their visible text as part of their accessible name.\n\nThe lesson for every team: Start the aria-label with the words that are visible on the control.\n\nOne automated analysis of public pages on 22 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.\n\nThe full report: https://carlosandmunoz.com/qa-review.html?live=u-jelou-ai&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-jelou-ai\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#Accessibility #CSS #JavaScript #QA #WebDev #TechTips #WebDevelopment #UXDesign #SDET #WebDesign #SoftwareTesting #QAlab"
    }
   },
-  "u-aeyp-cl": {
+  "u-kushkipagos-com": {
    "lang": "pt",
    "strings": {
-    "title.0": "aeyp.cl: 71.",
-    "title.1": "*The gap: meta descriptions.*",
-    "body": "Every page has a title, and AI answer and search crawlers may read the start page. But 4 pages have no meta description.",
-    "action": "Write a description of about 150 characters for each key page, so you choose the snippet, not the crawler.",
-    "fixLines.0": "// CT-01: The meta description on aeyp.cl is…",
+    "title.0": "kushkipagos.com: 53.",
+    "title.1": "*What slipped: consent.*",
+    "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking tags load with no consent tool in the page.",
+    "action": "Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.",
+    "fixLines.0": "// PR-03: A consent notice on…",
     "fixLines.1": "await page.goto(BASE + \"/\");",
-    "fixLines.2": "const metas = page.locator('meta[name=\"description\"]');",
-    "fixLines.3": "expect(description.length).toBeGreaterThanOrEqual(50);",
-    "fixLines.4": "expect(description.length).toBeLessThanOrEqual(160);",
-    "caseId": "CT-01",
+    "fixLines.2": "expect(await page.evaluate((wait) => new Promise((resolve) => setTimeout(resolve, wait))",
+    "caseId": "PR-03",
     "counter": "Requested review",
     "actionLabel": "Lesson",
     "footRight": "Analyzed on 22 Dec 2026",
@@ -56,19 +52,19 @@
     "visual.areas.2.0": "Analytics",
     "visual.areas.3.0": "Security",
     "visual.areas.5.0": "Speed",
-    "visual.note": "aeyp.cl · 5 pages analyzed · 22 Dec 2026",
+    "visual.note": "kushkipagos.com · 20 pages analyzed · 22 Dec 2026",
     "cat.label": "Real run · requested",
-    "cap.youtube": "Every page has a title, and AI answer and search crawlers may read the start page. But 4 pages have no meta description.\n\nLesson: Write a description of about 150 characters for each key page, so you choose the snippet, not the crawler.\n\nOne automated analysis of public pages on 22 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.\n\nRead the complete report: https://carlosandmunoz.com/qa-review.html?live=u-aeyp-cl&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-aeyp-cl\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#SEO #SoftwareTesting #SRE #QA #MetaDescription #SERP #TechTips #WebDevelopment #DigitalMarketing #QAEngineer #GoogleSearch #QAlab"
+    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking tags load with no consent tool in the page.\n\nCarry this forward: Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.\n\nOne automated analysis of public pages on 22 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.\n\nThe full report: https://carlosandmunoz.com/qa-review.html?live=u-kushkipagos-com&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-kushkipagos-com\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#Analytics #DevOps #Automation #QA #Privacy #GA4 #TechTips #WebDevelopment #SoftwareTesting #DataPrivacy #QualityAssurance #QAlab"
    }
   },
-  "u-contrerascorrea-cl": {
+  "u-eidos-ai": {
    "lang": "de",
    "strings": {
-    "title.0": "contrerascorrea.cl: 39.",
-    "title.1": "*What slipped: pinch-zoom.*",
-    "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But the viewport stops people from zooming.",
-    "action": "Remove maximum-scale and user-scalable=no from the viewport tag. People need to zoom.",
-    "fixLines.0": "Remove user-scalable=no and maximum-scale from the viewport tag.",
+    "title.0": "eidos.ai: 56.",
+    "title.1": "*The gap: duplicate tags.*",
+    "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But analytics may count some visits twice.",
+    "action": "Load each measurement tag once, from one place, so every visit counts once.",
+    "fixLines.0": "Keep one GA4 property per site and load gtag.js once, or manage it only inside Tag Manager.",
     "counter": "Requested review",
     "actionLabel": "Lesson",
     "footRight": "Analyzed on 22 Dec 2026",
@@ -77,55 +73,9 @@
     "visual.areas.2.0": "Analytics",
     "visual.areas.3.0": "Security",
     "visual.areas.5.0": "Speed",
-    "visual.note": "contrerascorrea.cl · 20 pages analyzed · 22 Dec 2026",
+    "visual.note": "eidos.ai · 20 pages analyzed · 22 Dec 2026",
     "cat.label": "Real run · requested",
-    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But the viewport stops people from zooming.\n\nTakeaway: Remove maximum-scale and user-scalable=no from the viewport tag. People need to zoom.\n\nOne automated analysis of public pages on 22 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.\n\nThe full report: https://carlosandmunoz.com/qa-review.html?live=u-contrerascorrea-cl&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-contrerascorrea-cl\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#Accessibility #JavaScript #WebDev #QA #Zoom #MobileUX #TechTips #WebDevelopment #WCAG #Frontend #TestAutomation #QAlab"
-   }
-  },
-  "u-portalchile-org": {
-   "lang": "fr",
-   "strings": {
-    "title.0": "portalchile.org: 68.",
-    "title.1": "*What slipped: measurement.*",
-    "body": "Every page has a title, and AI answer and search crawlers may read the start page. But tracking starts before the visitor chooses.",
-    "action": "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads. Block third-party embeds until the visitor agrees.",
-    "fixLines.0": "// AN-01: Analytics tags on…",
-    "fixLines.1": "// expect(…) — open the report for the full Playwright sample",
-    "caseId": "AN-01",
-    "counter": "Requested review",
-    "actionLabel": "Lesson",
-    "footRight": "Analyzed on 22 Dec 2026",
-    "visual.areas.0.0": "SEO",
-    "visual.areas.1.0": "GEO",
-    "visual.areas.2.0": "Analytics",
-    "visual.areas.3.0": "Security",
-    "visual.areas.5.0": "Speed",
-    "visual.note": "portalchile.org · 20 pages analyzed · 22 Dec 2026",
-    "cat.label": "Real run · requested",
-    "cap.youtube": "Every page has a title, and AI answer and search crawlers may read the start page. But tracking starts before the visitor chooses.\n\nThe lesson for every team: Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads. Block third-party embeds until the visitor agrees.\n\nOne automated analysis of public pages on 22 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.\n\nFull report: https://carlosandmunoz.com/qa-review.html?live=u-portalchile-org&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-portalchile-org\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#Analytics #WebDev #Programming #QA #LearnOnYouTube #DigitalAnalytics #SDET #WebDesign #SoftwareTesting #WebDevelopment #GA4 #QAlab"
-   }
-  },
-  "u-jpgestionspa-cl": {
-   "lang": "it",
-   "strings": {
-    "title.0": "jpgestionspa.cl: 31.",
-    "title.1": "*What slipped: broken links.*",
-    "body": "Every page has a title, and AI answer and search crawlers may read the start page. But 4 internal links lead to an error.",
-    "action": "Check your own links after each release, and fix or redirect every one that answers 404.",
-    "fixLines.0": "// FN-06: Every page analyzed on jpgestionspa.cl…",
-    "fixLines.1": "// expect(…) — open the report for the full Playwright sample",
-    "caseId": "FN-06",
-    "counter": "Requested review",
-    "actionLabel": "Lesson",
-    "footRight": "Analyzed on 22 Dec 2026",
-    "visual.areas.0.0": "SEO",
-    "visual.areas.1.0": "GEO",
-    "visual.areas.2.0": "Analytics",
-    "visual.areas.3.0": "Security",
-    "visual.areas.5.0": "Speed",
-    "visual.note": "jpgestionspa.cl · 15 pages analyzed · 22 Dec 2026",
-    "cat.label": "Real run · requested",
-    "cap.youtube": "Every page has a title, and AI answer and search crawlers may read the start page. But 4 internal links lead to an error.\n\nLesson: Check your own links after each release, and fix or redirect every one that answers 404.\n\nOne automated analysis of public pages on 22 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.\n\nReport: https://carlosandmunoz.com/qa-review.html?live=u-jpgestionspa-cl&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-jpgestionspa-cl\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#SEO #DevOps #Automation #QA #BrokenLinks #Programming #LearnOnYouTube #DigitalMarketing #SoftwareTesting #GoogleSearch #QualityAssurance #QAlab"
+    "cap.youtube": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But analytics may count some visits twice.\n\nCarry this forward: Load each measurement tag once, from one place, so every visit counts once.\n\nOne automated analysis of public pages on 22 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.\n\nReport: https://carlosandmunoz.com/qa-review.html?live=u-eidos-ai&utm_source=youtube&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-eidos-ai\n\nReview your own site: https://carlosandmunoz.com/qa-review.html\n\nRequested reviews · QA-lab URL Review\n\n#Analytics #DevOps #Automation #QA #GA4 #Measurement #WebDevelopment #Coding #MarTech #QAEngineer #DigitalAnalytics #QAlab"
    }
   }
  }

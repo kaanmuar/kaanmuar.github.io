@@ -3446,6 +3446,10 @@
   "text": "Ce qui a glissé : des liens brisés.",
   "machine": true
  },
+ "What slipped: consent.": {
+  "text": "Ce qui a échappé : le consentement.",
+  "machine": true
+ },
  "What slipped: form labels.": {
   "text": "Ce qui a glissé : les étiquettes des formulaires.",
   "machine": true

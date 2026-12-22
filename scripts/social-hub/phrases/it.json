@@ -3382,6 +3382,10 @@
   "text": "Cosa è scivolato: collegamenti interrotti.",
   "machine": true
  },
+ "What slipped: consent.": {
+  "text": "Cosa è sfuggito: il consenso.",
+  "machine": true
+ },
  "What slipped: form labels.": {
   "text": "Cosa è sfuggito: le etichette dei moduli.",
   "machine": true

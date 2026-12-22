@@ -3810,6 +3810,10 @@
   "text": "O que escorregou: links quebrados.",
   "machine": true
  },
+ "What slipped: consent.": {
+  "text": "O que escorregou: consentimento.",
+  "machine": true
+ },
  "What slipped: form labels.": {
   "text": "O que escorregou: rótulos de formulários.",
   "machine": true

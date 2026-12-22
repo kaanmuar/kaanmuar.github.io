@@ -3574,6 +3574,10 @@
   "text": "Was verrutscht ist: defekte Links.",
   "machine": true
  },
+ "What slipped: consent.": {
+  "text": "Was verrutscht ist: Zustimmung.",
+  "machine": true
+ },
  "What slipped: form labels.": {
   "text": "Was verrutscht ist: Formularetiketten.",
   "machine": true

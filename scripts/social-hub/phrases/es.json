@@ -5808,6 +5808,10 @@
   "text": "Lo que se escapó: enlaces rotos.",
   "machine": true
  },
+ "What slipped: consent.": {
+  "text": "Lo que se escapó: el consentimiento.",
+  "machine": true
+ },
  "What slipped: form labels.": {
   "text": "Lo que se deslizó: formar etiquetas.",
   "machine": true
