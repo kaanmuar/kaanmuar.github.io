@@ -1,5 +1,5 @@
 {
- "since": "2026-12-22T00:20:46.898Z",
+ "since": "2026-12-22T07:01:19.678Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
@@ -1036,14 +1036,30 @@
   "puzzel.com": "2026-12-22",
   "q.com": "2026-12-22",
   "qbellachama.com": "2026-12-22",
-  "qcell.sl": "2026-12-22"
+  "qcell.sl": "2026-12-22",
+  "qphotels.com": "2026-12-22",
+  "qualtrics.com": "2026-12-22",
+  "queenselectricianco.com": "2026-12-22",
+  "quepasaaruba.com": "2026-12-22",
+  "questionfix.com": "2026-12-22",
+  "questionsconnect.com": "2026-12-22",
+  "queue-it.com": "2026-12-22",
+  "quicklaunch.io": "2026-12-22",
+  "quiz4success.com": "2026-12-22",
+  "qwent.de": "2026-12-22",
+  "rabota.by": "2026-12-22",
+  "rada.gov.ua": "2026-12-22"
  },
  "recent": [
-  "seo-broken-links",
-  "pf-lcp",
-  "an-firing",
-  "an-firing",
-  "ax-aria-required-children"
+  "a11y-labels",
+  "seo-title-missing",
+  "a11y-labels",
+  "geo-crawlers",
+  "seo-extract"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2026-12-22",
+  "count": 12,
+  "at": "2026-12-22T07:09:55.073Z"
+ }
 }

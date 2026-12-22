@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-22T00:36:29.362Z",
+ "updatedAt": "2026-12-22T07:20:14.555Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -4870,11 +4870,17 @@
   "auto-2026-12-16/11-u-mvr-bg": {
    "telegram": {
     "views": 1
+   },
+   "x": {
+    "impressions": 3
    }
   },
   "auto-2026-12-16/12-u-my-elektrik-de": {
    "telegram": {
     "views": 1
+   },
+   "x": {
+    "impressions": 4
    }
   },
   "auto-2026-12-17/01-u-newgrodno-by": {
@@ -4933,11 +4939,17 @@
   "auto-2026-12-17/08-u-newyorkgeneraldentistry-com": {
    "telegram": {
     "views": 1
+   },
+   "x": {
+    "impressions": 1
    }
   },
   "auto-2026-12-17/09-u-nextdirect-com": {
    "telegram": {
     "views": 1
+   },
+   "x": {
+    "impressions": 1
    }
   },
   "auto-2026-12-18/01-u-publicisproduction-com": {
@@ -5013,16 +5025,33 @@
   "auto-2026-12-19/04-u-yourgreenpal-com": {
    "telegram": {
     "views": 1
+   },
+   "x": {
+    "impressions": 2
+   }
+  },
+  "auto-2026-12-20/01-u-pisshamster-com": {
+   "telegram": {
+    "views": 1
    }
   },
   "auto-2026-12-20/02-u-pitt-edu": {
    "telegram": {
     "views": 1
+   },
+   "x": {
+    "impressions": 7
    }
   },
   "auto-2026-12-20/03-u-pj-poder-judicial-go-cr": {
    "telegram": {
     "views": 1
+   },
+   "x": {
+    "impressions": 2
+   },
+   "bluesky": {
+    "likes": 1
    }
   },
   "auto-2026-12-20/04-u-pkelectricnyc-com": {
@@ -6388,6 +6417,11 @@
     "views": 1
    }
   },
+  "live/2026-12-22": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "problem-seeds-2026-12/01-seed-01-traffic-flat": {
    "telegram": {
     "views": 1
@@ -7537,11 +7571,20 @@
   "runs-100/52-cancilleria": {
    "telegram": {
     "views": 1
+   },
+   "linkedin": {
+    "impressions": 1
+   },
+   "x": {
+    "impressions": 2
    }
   },
   "runs-100/53-dane": {
    "telegram": {
     "views": 1
+   },
+   "x": {
+    "impressions": 3
    }
   },
   "runs-2026-10/01-govuk": {
@@ -8442,17 +8485,17 @@
  },
  "pages": {
   "Facebook Page": {
-   "asked": 713,
-   "answered": 685,
-   "insights": 685,
-   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"AipTcFvHq3gMoOM_A76IIVV\"}"
+   "asked": 716,
+   "answered": 688,
+   "insights": 688,
+   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"AjTWu3IhrbQM_sJLTwWq3a6\"}"
   }
  },
  "channels": {
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2026-12-22T00:36:29.362Z",
+   "at": "2026-12-22T07:20:14.555Z",
    "history": [
     {
      "date": "2026-11-05",

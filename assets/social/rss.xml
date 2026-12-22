@@ -813,6 +813,34 @@ https://www.debugbear.com/blog/2026-in-web-performance</description>
       <media:content url="https://www.debugbear.com/dimg/4388ecb9e84b267c6d4f2c71a85e3ea4.png" medium="image"/>
     </item>
     <item>
+      <title>5 reasons your Playwright tests pass locally and fail in CI</title>
+      <link>https://carlosandmunoz.com/social/pick/5-reasons-your-playwright-tests-pass-locally-and-fail-in-ci.html</link>
+      <guid isPermaLink="false">pick/5-reasons-your-playwright-tests-pass-locally-and-fail-in-ci</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Testing</category>
+      <description>A Playwright test creates a project and checks that it appears in the list. It passes on your laptop....
+
+Via DEV, by spran wiki, 2026-12-21.
+
+https://dev.to/spran1/5-reasons-your-playwright-tests-pass-locally-and-fail-in-ci-5g7k</description>
+      <media:content url="https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F8yrz9ykuvzulo34ino6w.jpg" medium="image"/>
+    </item>
+    <item>
+      <title>CVE-2024-52808: Minder emails have HTML injection through organization names</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2024-52808-minder-emails-have-html-injection-through-org.html</link>
+      <guid isPermaLink="false">pick/cve-2024-52808-minder-emails-have-html-injection-through-org</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>Issue: Details of following issue where attackers are able to inject HTML into the organization field at https://cloud.stacklok.com/ Steps to reproduce: Register at https://cloud.stacklok.com/ Inject the organization with fake login HTML payload. Open the victim's test email, HTML will be rendered. Fake login page in the email template. FIX: please encode and validate input fields. Severity: high
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-21. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-v4w4-w6jm-frqw</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
       <title>CVE-2026-139877: mysql2: SQL injection under the server's NO_BACKSLASH_ESCAPES SQL mode</title>
       <link>https://carlosandmunoz.com/social/pick/cve-2026-139877-mysql2-sql-injection-under-the-server-s-no-b.html</link>
       <guid isPermaLink="false">pick/cve-2026-139877-mysql2-sql-injection-under-the-server-s-no-b</guid>
@@ -854,6 +882,34 @@ https://luxir.org/</description>
       <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
+      <title>Playwright MCP in Practice: 150 Agent Runs, Zero False Successes</title>
+      <link>https://carlosandmunoz.com/social/pick/playwright-mcp-in-practice-150-agent-runs-zero-false-success.html</link>
+      <guid isPermaLink="false">pick/playwright-mcp-in-practice-150-agent-runs-zero-false-success</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Testing</category>
+      <description>Claude Code drove @playwright/mcp 0.0.86 through 20 tasks and got 100 of 100 runs right. On 5 tasks every run wrote its own code. Block that, and a canvas button failed 5 of 5.
+
+Via DEV, by Gary Parker, 2026-12-21.
+
+https://garyparker.dev/blog/playwright-mcp-in-practice</description>
+      <media:content url="https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fgaryparker.dev%2Fblog%2Fplaywright-mcp-in-practice%2Fopengraph-image" medium="image"/>
+    </item>
+    <item>
+      <title>Scaling a Zero-Framework 6-Lang Calendar SSG to 2,349 Pages in 2.1s: Crawl-Budget Gating, Hubs &amp; Shujiu in Vanilla JS</title>
+      <link>https://carlosandmunoz.com/social/pick/scaling-a-zero-framework-6-lang-calendar-ssg-to-2-349-pages-.html</link>
+      <guid isPermaLink="false">pick/scaling-a-zero-framework-6-lang-calendar-ssg-to-2-349-pages-</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>SEO</category>
+      <description>When you build a programmatic SEO (pSEO) calendar site, the biggest temptation is to dump 10,000...
+
+Via DEV, by 汤渔民, 2026-12-18.
+
+https://dev.to/_744916e3b59240015446c/scaling-a-zero-framework-6-lang-calendar-ssg-to-2349-pages-in-21s-crawl-budget-gating-hubs--1744</description>
+      <media:content url="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fcz7xf9jt7cthmr7smv51.png" medium="image"/>
+    </item>
+    <item>
       <title>Screen reader testing made easy for Playwright and AI agents</title>
       <link>https://carlosandmunoz.com/social/pick/screen-reader-testing-made-easy-for-playwright-and-ai-agents.html</link>
       <guid isPermaLink="false">pick/screen-reader-testing-made-easy-for-playwright-and-ai-agents</guid>
@@ -868,88 +924,18 @@ https://dev.to/timo_sto/screen-reader-testing-made-easy-for-playwright-and-ai-ag
       <media:content url="https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fboy0jkjydp1k2hdepewt.png" medium="image"/>
     </item>
     <item>
-      <title>What Core Web Vitals can teach native apps: Core Mobile Vitals</title>
-      <link>https://carlosandmunoz.com/social/pick/what-core-web-vitals-can-teach-native-apps-core-mobile-vital.html</link>
-      <guid isPermaLink="false">pick/what-core-web-vitals-can-teach-native-apps-core-mobile-vital</guid>
-      <pubDate>Mon, 21 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Performance</category>
-      <description>Adapted from my talk “Core Mobile Vitals: Building the missing standard for mobile apps” at performance.now() 2026 in Amsterdam. Slides are here. The web already made this trip If you’ve worked in web performance for any length of time, you remember what we tried before Core Web Vitals. Onload. Time to Interactive. Speed Index. Each […]
-
-Via Web Performance Calendar, by Cliff Crocker, 2026-12-19.
-
-https://calendar.perfplanet.com/2026/core-mobile-vitals/</description>
-      <media:content url="https://calendar.perfplanet.com/wp-content/uploads/2026/12/cliff-og.png" medium="image"/>
-    </item>
-    <item>
-      <title>What Your Test Runner Cannot See</title>
-      <link>https://carlosandmunoz.com/social/pick/what-your-test-runner-cannot-see.html</link>
-      <guid isPermaLink="false">pick/what-your-test-runner-cannot-see</guid>
+      <title>Защита URL-анализатора на Node.js и Playwright от SSRF, DNS rebinding и zip-bomb: грабли на 224 живых сайтах</title>
+      <link>https://carlosandmunoz.com/social/pick/url-node-js-playwright-ssrf-dns-rebinding-zip-bomb-224.html</link>
+      <guid isPermaLink="false">pick/url-node-js-playwright-ssrf-dns-rebinding-zip-bomb-224</guid>
       <pubDate>Mon, 21 Dec 2026 12:00:00 GMT</pubDate>
       <category>Pick</category>
       <category>Testing</category>
-      <description>A Playwright offline service worker test that cuts no network, builds that lose files and pages that never wake: test them from outside.
+      <description>Как только даёшь пользователям или внутренним скриптам возможность скормить произвольный URL веб-анализатору, задача из «скачать HTML и прогнать пять регулярок» моментально превращается в полноценную задачу по безопасности и борьбе с дикой вёрсткой реального рунета. Я столкнулся с этим, когда собирал пассивный чекер внешних технических рисков на коммерческих сайтах зоны .ru (обращения к…
 
-Via DEV, by kushagra sharma, 2026-12-21.
+Via Habr Web development, by limbslayer, 2026-12-21.
 
-https://www.thedarkartist.in/blogs/what-your-test-runner-cannot-see</description>
-      <media:content url="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F39d240qtaio2zteychkf.png" medium="image"/>
-    </item>
-    <item>
-      <title>Movistar's headers have a value mix-up.</title>
-      <link>https://carlosandmunoz.com/social/runs-100/61-movistar.html</link>
-      <guid isPermaLink="false">runs-100/61-movistar</guid>
-      <pubDate>Mon, 21 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>National</category>
-      <description>HSTS, no-referrer, a Permissions-Policy, and framing limited by CSP frame-ancestors. But X-Frame-Options is set to nosniff, a value meant for X-Content-Type-Options, which is missing.
-
-The lesson for every team: Send X-Content-Type-Options: nosniff, and X-Frame-Options: SAMEORIGIN. Recheck headers after config changes.
-
-One automated analysis of public pages on 19 Oct 2026. A starting point, not a verdict.
-How the review works, step by step: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=movistar
-
-#WebSecurity #Headers #Telecom #QA #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/61-movistar.jpg" length="245516" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/61-movistar.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Claro's home redirect drops to plain http.</title>
-      <link>https://carlosandmunoz.com/social/runs-100/62-claro.html</link>
-      <guid isPermaLink="false">runs-100/62-claro</guid>
-      <pubDate>Mon, 21 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>National</category>
-      <description>HSTS, nosniff, and robots.txt open to OAI-SearchBot and ChatGPT-User. But https://www.claro.com.co/ redirects to http://www.claro.com.co/personas/, which then bounces back to https.
-
-The lesson for every team: Write redirects with the full https:// target. An http Location adds a hop and an unencrypted request.
-
-One automated analysis of public pages on 19 Oct 2026. A starting point, not a verdict.
-How the review works, step by step: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=claro
-
-#WebSecurity #Redirects #Telecom #QA #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/62-claro.jpg" length="246772" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/62-claro.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>airbnb.com.co: 63. The gap: hidden focus.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-18/32-u-airbnb-com-co.html</link>
-      <guid isPermaLink="false">auto-2026-11-18/32-u-airbnb-com-co</guid>
-      <pubDate>Sun, 20 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But ARIA hidden element must not be focusable or contain focusable elements.
-
-Takeaway: Never leave a focusable element inside aria-hidden content.
-
-One automated analysis of public pages on 18 Nov 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
-Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-airbnb-com-co
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #SoftwareTesting #QA #Keyboard #ARIA #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-18/feed/32-u-airbnb-com-co.jpg" length="237620" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-18/feed/32-u-airbnb-com-co.jpg" medium="image" type="image/jpeg"/>
+https://habr.com/ru/articles/1122940/?utm_campaign=1122940&amp;utm_source=habrahabr&amp;utm_medium=rss</description>
+      <media:content url="https://habrastorage.org/extt/14/ee/8b/14ee8bf80c9bccbca15f80baa937736e.png" medium="image"/>
     </item>
   </channel>
 </rss>

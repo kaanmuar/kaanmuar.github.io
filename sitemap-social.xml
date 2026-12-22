@@ -1200,6 +1200,16 @@
     <image:image><image:loc>https://www.debugbear.com/dimg/4388ecb9e84b267c6d4f2c71a85e3ea4.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://carlosandmunoz.com/social/pick/5-reasons-your-playwright-tests-pass-locally-and-fail-in-ci.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <image:image><image:loc>https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F8yrz9ykuvzulo34ino6w.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2024-52808-minder-emails-have-html-injection-through-org.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://carlosandmunoz.com/social/pick/cve-2026-139877-mysql2-sql-injection-under-the-server-s-no-b.html</loc>
     <lastmod>2026-12-21</lastmod>
     <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
@@ -1215,9 +1225,24 @@
     <image:image><image:loc>https://carlosandmunoz.com/assets/share/qa-review-social.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://carlosandmunoz.com/social/pick/playwright-mcp-in-practice-150-agent-runs-zero-false-success.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <image:image><image:loc>https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fgaryparker.dev%2Fblog%2Fplaywright-mcp-in-practice%2Fopengraph-image</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/scaling-a-zero-framework-6-lang-calendar-ssg-to-2-349-pages-.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <image:image><image:loc>https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fcz7xf9jt7cthmr7smv51.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://carlosandmunoz.com/social/pick/screen-reader-testing-made-easy-for-playwright-and-ai-agents.html</loc>
     <lastmod>2026-12-21</lastmod>
     <image:image><image:loc>https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fboy0jkjydp1k2hdepewt.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/url-node-js-playwright-ssrf-dns-rebinding-zip-bomb-224.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <image:image><image:loc>https://habrastorage.org/extt/14/ee/8b/14ee8bf80c9bccbca15f80baa937736e.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/pick/what-core-web-vitals-can-teach-native-apps-core-mobile-vital.html</loc>
@@ -1228,6 +1253,11 @@
     <loc>https://carlosandmunoz.com/social/pick/what-your-test-runner-cannot-see.html</loc>
     <lastmod>2026-12-21</lastmod>
     <image:image><image:loc>https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F39d240qtaio2zteychkf.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/why-1-194-characters-in-html-attributes-broke-our-seo-audit-.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <image:image><image:loc>https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fqrovexjntpch36fgbdxa.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/runs-100/61-movistar.html</loc>

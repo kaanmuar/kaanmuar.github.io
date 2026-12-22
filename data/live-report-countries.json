@@ -4938,6 +4938,19 @@
    ],
    "at": "2026-11-17"
   },
+  "contabilidade.com": {
+   "country": "BR",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry BR",
+    "phone +551138544000",
+    "locale pt-BR",
+    "locale pt-BR"
+   ],
+   "at": "2026-12-22"
+  },
   "contactossex.com": {
    "country": "AR",
    "scope": "country",
@@ -13699,6 +13712,19 @@
    ],
    "at": "2026-11-09"
   },
+  "llc-ar-condicionado-1.ueniweb.com": {
+   "country": "BR",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry BR",
+    "phone +551127290663",
+    "phone +551127290663 (legal/contact page)",
+    "address names BR (legal/contact page)"
+   ],
+   "at": "2026-12-22"
+  },
   "loandisk.com": {
    "country": "AU",
    "scope": "country",
@@ -14168,6 +14194,18 @@
     "schema.org addressCountry BR (legal/contact page)",
     "phone +5511973413643",
     "phone +5511973413643 (legal/contact page)"
+   ],
+   "at": "2026-12-22"
+  },
+  "maridodealuguelconsultoria.com": {
+   "country": "BR",
+   "scope": "country",
+   "confidence": 0.92,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry BR",
+    "prices in R$",
+    "written in pt, spoken in BR"
    ],
    "at": "2026-12-22"
   },
@@ -16221,6 +16259,19 @@
    ],
    "at": "2026-11-10"
   },
+  "odionisio.com": {
+   "country": "BR",
+   "scope": "country",
+   "confidence": 1,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry BR",
+    "CNPJ printed",
+    "schema.org addressCountry BR (legal/contact page)",
+    "CNPJ printed (legal/contact page)"
+   ],
+   "at": "2026-12-22"
+  },
   "odldentalclinic.com": {
    "country": "GB",
    "scope": "country",
@@ -16599,6 +16650,19 @@
     "locale en-US"
    ],
    "at": "2026-11-09"
+  },
+  "ongzoe.org": {
+   "country": "BR",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry BR",
+    "CNPJ printed",
+    "locale pt-BR",
+    "locale pt-BR"
+   ],
+   "at": "2026-12-22"
   },
   "onlishops.com": {
    "country": "PA",
@@ -20500,6 +20564,19 @@
    ],
    "at": "2026-11-15"
   },
+  "shantimaisonspa.com": {
+   "country": "BR",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry BR",
+    "phone +5511925659491",
+    "locale pt-BR",
+    "locale pt-BR"
+   ],
+   "at": "2026-12-22"
+  },
   "sherryfitz.ie": {
    "country": "IE",
    "scope": "country",
@@ -22196,6 +22273,19 @@
     "written in en, spoken in US"
    ],
    "at": "2026-11-09"
+  },
+  "taggo.one": {
+   "country": "BR",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "CNPJ printed",
+    "address names BR",
+    "locale pt-BR",
+    "locale pt-BR"
+   ],
+   "at": "2026-12-22"
   },
   "tajmedun.tj": {
    "country": "TJ",
@@ -24405,6 +24495,17 @@
    ],
    "at": "2026-11-10"
   },
+  "veterinaria24-7.com": {
+   "country": "PR",
+   "scope": "country",
+   "confidence": 0.93,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PR",
+    "phone +17877513737"
+   ],
+   "at": "2026-12-22"
+  },
   "viabcp.com": {
    "country": "PE",
    "scope": "country",
@@ -24541,6 +24642,19 @@
     "locale cs-CZ"
    ],
    "at": "2026-11-09"
+  },
+  "vilamadalena.espacogirassol.com": {
+   "country": "BR",
+   "scope": "country",
+   "confidence": 1,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry BR",
+    "CNPJ printed",
+    "schema.org addressCountry BR (legal/contact page)",
+    "CNPJ printed (legal/contact page)"
+   ],
+   "at": "2026-12-22"
   },
   "vimaiabogado.com": {
    "country": "SV",
