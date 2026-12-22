@@ -6673,8 +6673,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122120999925532027",
     "at": "2026-12-21T23:05:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-21T22:56:59.849Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/30527080133648860/",
+    "checked": "2026-12-22T01:20:34.415Z"
    }
   ],
   "auto-2026-12-20/02-u-pertelodonto-com-br": [
@@ -7162,6 +7163,116 @@
     "at": "2026-12-26T18:43:00.000Z",
     "result": "queued",
     "checked": "2026-12-21T22:56:59.850Z"
+   }
+  ],
+  "auto-2026-12-22/01-u-pzs-si": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1882008866481459",
+    "at": "2026-12-23T19:15:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-22T01:20:46.874Z"
+   }
+  ],
+  "auto-2026-12-22/02-u-puc-rio-br": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "4777505562569653",
+    "at": "2026-12-22T20:32:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-22T01:21:00.253Z"
+   }
+  ],
+  "auto-2026-12-22/03-u-puertosalguero-com-ar": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2326994904700032",
+    "at": "2026-12-22T20:32:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-22T01:21:14.281Z"
+   }
+  ],
+  "auto-2026-12-22/04-u-puis-jeconnaitredieu-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2464048061090293",
+    "at": "2026-12-22T21:54:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-22T01:21:28.053Z"
+   }
+  ],
+  "auto-2026-12-22/05-u-pullmanauckland-co-nz": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2244115093186770",
+    "at": "2026-12-23T22:02:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-22T01:21:42.063Z"
+   }
+  ],
+  "auto-2026-12-22/06-u-purelynutrient-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1160654606858620",
+    "at": "2026-12-23T23:26:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-22T01:21:55.429Z"
+   }
+  ],
+  "auto-2026-12-22/07-u-pureplumbingpros-com-au": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1152785091130502",
+    "at": "2026-12-24T23:23:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-22T01:22:08.776Z"
+   }
+  ],
+  "auto-2026-12-22/08-u-puzzel-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "29549068481425831",
+    "at": "2026-12-22T21:54:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-22T01:22:22.212Z"
+   }
+  ],
+  "auto-2026-12-22/09-u-q-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2756135714841197",
+    "at": "2026-12-24T17:46:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-22T01:22:33.226Z"
+   }
+  ],
+  "auto-2026-12-22/10-u-qbellachama-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1508875114692436",
+    "at": "2026-12-25T17:24:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-22T01:22:44.488Z"
+   }
+  ],
+  "auto-2026-12-22/11-u-qcell-sl": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "29782537161379637",
+    "at": "2026-12-25T18:49:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-22T01:22:56.166Z"
    }
   ],
   "battle-vs-2026-11/01-vs-seo-scorecard": [
@@ -8071,8 +8182,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122121281571532027",
     "at": "2026-12-21T23:22:52.000Z",
-    "result": "queued",
-    "checked": "2026-12-21T22:57:02.309Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1136970612722022/",
+    "checked": "2026-12-22T01:20:34.415Z"
    }
   ],
   "runs-100/03-mdn": [
@@ -8081,8 +8193,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122121281631532027",
     "at": "2026-12-21T23:53:01.000Z",
-    "result": "queued",
-    "checked": "2026-12-21T22:57:02.309Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/29573026869002459/",
+    "checked": "2026-12-22T01:20:34.415Z"
    }
   ],
   "runs-100/04-w3c": [
