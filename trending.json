@@ -1,17 +1,17 @@
 {
 	"scout": "trending",
 	"runs": 1,
-	"at": "2026-12-21T22:13:32.324Z",
+	"at": "2026-12-22T20:31:52.385Z",
 	"private": true,
 	"lessons": [
-		"84 trending-tag drafts queued (review-only, no auto-post).",
-		"14 distinct tags this run."
+		"78 trending-tag drafts queued (review-only, no auto-post).",
+		"13 distinct tags this run."
 	],
 	"knowledge": [
 		{
 			"key": "trending:last",
-			"text": "84 drafts / 14 tags",
-			"at": "2026-12-21T22:13:32.324Z"
+			"text": "78 drafts / 13 tags",
+			"at": "2026-12-22T20:31:52.385Z"
 		}
 	],
 	"exceptions": [
@@ -24,12 +24,12 @@
 		{
 			"id": "trend-fit",
 			"p": 0.7,
-			"claim": "84 drafts may fit after Jarvis review"
+			"claim": "78 drafts may fit after Jarvis review"
 		}
 	],
 	"openQuestions": [
 		{
-			"at": "2026-12-21T22:13:32.324Z",
+			"at": "2026-12-22T20:31:52.385Z",
 			"scout": "trending",
 			"id": "trending:wire-ui",
 			"text": "Wire scout-drafts.json into Jarvis Engagement (#3814), keep the review-only file, or drop the trending scout?",
@@ -56,9 +56,9 @@
 		}
 	],
 	"asked": [],
-	"askedAt": "2026-12-21T22:13:32.324Z",
+	"askedAt": "2026-12-22T20:31:52.385Z",
 	"lastStats": {
-		"drafts": 84,
-		"tags": 14
+		"drafts": 78,
+		"tags": 13
 	}
 }
