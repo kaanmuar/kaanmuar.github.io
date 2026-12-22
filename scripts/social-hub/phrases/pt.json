@@ -1533,6 +1533,10 @@
   "text": "Primeira correção: imagens superdimensionadas.",
   "machine": true
  },
+ "First fix: page titles.": {
+  "text": "Primeira correção: títulos de páginas.",
+  "machine": true
+ },
  "First fix: pinch-zoom.": {
   "text": "Primeira correção: pitada de zoom.",
   "machine": true
@@ -3092,6 +3096,10 @@
   "text": "Defina lang no elemento html, para que os leitores de tela pronunciem a página em…",
   "machine": true
  },
+ "Set lang on the html element, so screen readers pronounce the…": {
+  "text": "Defina lang no elemento html, para que os leitores de tela pronunciem…",
+  "machine": true
+ },
  "Set lang on the html element, so screen readers…": {
   "text": "Defina lang no elemento html, para que os leitores de tela…",
   "machine": true
@@ -3190,6 +3198,10 @@
  },
  "Start here: noindex.": {
   "text": "Comece aqui: noindex.",
+  "machine": true
+ },
+ "Start here: search.": {
+  "text": "Comece aqui: pesquise.",
   "machine": true
  },
  "Start in report-only mode, read the reports, then enforce it.": "Comece no modo report-only, leia os relatórios e só depois aplique a política.",
@@ -3786,6 +3798,10 @@
   "text": "O que escorregou:",
   "machine": true
  },
+ "What slipped: accessibility.": {
+  "text": "O que escorregou: acessibilidade.",
+  "machine": true
+ },
  "What slipped: broken links.": {
   "text": "O que escorregou: links quebrados.",
   "machine": true
@@ -3798,12 +3814,20 @@
   "text": "O que escorregou: formatos de imagem.",
   "machine": true
  },
+ "What slipped: measurement.": {
+  "text": "O que escorregou: medição.",
+  "machine": true
+ },
  "What slipped: meta descriptions.": {
   "text": "O que escorregou: meta descrições.",
   "machine": true
  },
  "What slipped: oversized images.": {
   "text": "O que escorregou: imagens superdimensionadas.",
+  "machine": true
+ },
+ "What slipped: page titles.": {
+  "text": "O que escorregou: títulos de páginas.",
   "machine": true
  },
  "What slipped: pinch-zoom.": {
@@ -3816,6 +3840,10 @@
  },
  "What slipped: search.": {
   "text": "O que escorregou: pesquisa.",
+  "machine": true
+ },
+ "What slipped: the page language.": {
+  "text": "O que escorregou: o idioma da página.",
   "machine": true
  },
  "What slipped: the sitemap host.": {

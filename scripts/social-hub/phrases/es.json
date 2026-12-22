@@ -2012,6 +2012,10 @@
   "text": "Primera solución: imágenes de gran tamaño.",
   "machine": true
  },
+ "First fix: page titles.": {
+  "text": "Primera solución: títulos de página.",
+  "machine": true
+ },
  "First fix: pinch-zoom.": {
   "text": "Primera solución: pellizcar y hacer zoom.",
   "machine": true
@@ -4281,6 +4285,10 @@
   "text": "Establezca lang en el elemento html, para que los lectores de pantalla pronuncien la página en…",
   "machine": true
  },
+ "Set lang on the html element, so screen readers pronounce the…": {
+  "text": "Establezca lang en el elemento html, para que los lectores de pantalla pronuncien el...",
+  "machine": true
+ },
  "Set lang on the html element, so screen readers…": {
   "text": "Establezca idioma en el elemento html, para que los lectores de pantalla...",
   "machine": true
@@ -4428,6 +4436,10 @@
  },
  "Start here: noindex.": {
   "text": "Comience aquí: noindex.",
+  "machine": true
+ },
+ "Start here: search.": {
+  "text": "Comience aquí: busque.",
   "machine": true
  },
  "Start in report-only mode, read the reports, then enforce it.": "Empieza en modo report-only, lee los informes y luego aplícala.",
@@ -5784,6 +5796,10 @@
   "text": "Lo que se deslizó:",
   "machine": true
  },
+ "What slipped: accessibility.": {
+  "text": "Lo que falló: la accesibilidad.",
+  "machine": true
+ },
  "What slipped: broken links.": {
   "text": "Lo que se escapó: enlaces rotos.",
   "machine": true
@@ -5796,12 +5812,20 @@
   "text": "Lo que falló: formatos de imagen.",
   "machine": true
  },
+ "What slipped: measurement.": {
+  "text": "Lo que se deslizó: la medición.",
+  "machine": true
+ },
  "What slipped: meta descriptions.": {
   "text": "Lo que se deslizó: meta descripciones.",
   "machine": true
  },
  "What slipped: oversized images.": {
   "text": "Lo que se deslizó: imágenes de gran tamaño.",
+  "machine": true
+ },
+ "What slipped: page titles.": {
+  "text": "Lo que se deslizó: los títulos de las páginas.",
   "machine": true
  },
  "What slipped: pinch-zoom.": {
@@ -5814,6 +5838,10 @@
  },
  "What slipped: search.": {
   "text": "Lo que se escapó: buscar.",
+  "machine": true
+ },
+ "What slipped: the page language.": {
+  "text": "Lo que se deslizó: el idioma de la página.",
   "machine": true
  },
  "What slipped: the sitemap host.": {

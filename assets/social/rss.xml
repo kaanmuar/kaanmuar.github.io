@@ -329,86 +329,6 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-21/feed/09-u-prensa-com.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
-      <title>puc-rio.br: 27. First fix: broken links.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-22/02-u-puc-rio-br.html</link>
-      <guid isPermaLink="false">auto-2026-12-22/02-u-puc-rio-br</guid>
-      <pubDate>Tue, 22 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every page has a title, and AI answer and search crawlers may read the start page. But 1 internal link leads to an error.
-
-The lesson for every team: Check your own links after each release, and fix or redirect every one that answers 404.
-
-One automated analysis of public pages on 22 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
-The full report: https://carlosandmunoz.com/qa-review.html?live=u-puc-rio-br
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#SEO #DevOps #Automation #QA #BrokenLinks #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-22/feed/02-u-puc-rio-br.jpg" length="197290" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-22/feed/02-u-puc-rio-br.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>puertosalguero.com.ar: 61. Start here: consent.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-22/03-u-puertosalguero-com-ar.html</link>
-      <guid isPermaLink="false">auto-2026-12-22/03-u-puertosalguero-com-ar</guid>
-      <pubDate>Tue, 22 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking tags load with no consent tool in the page.
-
-Lesson: Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.
-
-One automated analysis of public pages on 22 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
-The full report: https://carlosandmunoz.com/qa-review.html?live=u-puertosalguero-com-ar
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Analytics #Automation #SoftwareTesting #QA #Privacy #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-22/feed/03-u-puertosalguero-com-ar.jpg" length="232591" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-22/feed/03-u-puertosalguero-com-ar.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Scored 40 of 100. The gap: image formats.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-22/04-u-puis-jeconnaitredieu-com.html</link>
-      <guid isPermaLink="false">auto-2026-12-22/04-u-puis-jeconnaitredieu-com</guid>
-      <pubDate>Tue, 22 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 19 images are not served as WebP or AVIF.
-
-Lesson: Serve WebP or AVIF from the CDN or image service; it is about 30% smaller than JPEG at the same quality.
-
-One automated analysis of public pages on 22 Dec 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
-Full report: https://carlosandmunoz.com/qa-review.html?live=u-puis-jeconnaitredieu-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#WebPerformance #Automation #QA #Images #WebP #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-22/feed/04-u-puis-jeconnaitredieu-com.jpg" length="199063" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-22/feed/04-u-puis-jeconnaitredieu-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>puzzel.com: 49. First fix: measurement.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-22/08-u-puzzel-com.html</link>
-      <guid isPermaLink="false">auto-2026-12-22/08-u-puzzel-com</guid>
-      <pubDate>Tue, 22 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking starts before the visitor chooses.
-
-The lesson for every team: Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads. Block third-party embeds until the visitor agrees.
-
-One automated analysis of public pages on 22 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.
-Read the complete report: https://carlosandmunoz.com/qa-review.html?live=u-puzzel-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Analytics #Programming #JavaScript #QA #WebDev #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-22/feed/08-u-puzzel-com.jpg" length="195505" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-22/feed/08-u-puzzel-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
       <title>Éxito's title says exito.com twice.</title>
       <link>https://carlosandmunoz.com/social/runs-100/63-exito.html</link>
       <guid isPermaLink="false">runs-100/63-exito</guid>
@@ -543,26 +463,6 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
 #Accessibility #DevOps #QA #Forms #A11y #QAlab</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/39-u-bendita-cl.jpg" length="235439" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/39-u-bendita-cl.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>berlin-klimatechnik.de: 45. The gap: HSTS.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-21/44-u-berlin-klimatechnik-de.html</link>
-      <guid isPermaLink="false">auto-2026-11-21/44-u-berlin-klimatechnik-de</guid>
-      <pubDate>Mon, 21 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every page has a title, and AI answer and search crawlers may read the start page. But HSTS is not sent.
-
-Takeaway: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
-
-One automated analysis of public pages on 21 Nov 2026, requested through QA-lab URL Review. An opening read, not a final call.
-Report: https://carlosandmunoz.com/qa-review.html?live=u-berlin-klimatechnik-de
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #CyberSecurity #DevOps #QA #HSTS #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/44-u-berlin-klimatechnik-de.jpg" length="233896" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/44-u-berlin-klimatechnik-de.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
       <title>bonddental.co.uk: 59. The gap: HSTS.</title>
@@ -936,6 +836,84 @@ Via Habr Web development, by limbslayer, 2026-12-21.
 
 https://habr.com/ru/articles/1122940/?utm_campaign=1122940&amp;utm_source=habrahabr&amp;utm_medium=rss</description>
       <media:content url="https://habrastorage.org/extt/14/ee/8b/14ee8bf80c9bccbca15f80baa937736e.png" medium="image"/>
+    </item>
+    <item>
+      <title>What Core Web Vitals can teach native apps: Core Mobile Vitals</title>
+      <link>https://carlosandmunoz.com/social/pick/what-core-web-vitals-can-teach-native-apps-core-mobile-vital.html</link>
+      <guid isPermaLink="false">pick/what-core-web-vitals-can-teach-native-apps-core-mobile-vital</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Performance</category>
+      <description>Adapted from my talk “Core Mobile Vitals: Building the missing standard for mobile apps” at performance.now() 2026 in Amsterdam. Slides are here. The web already made this trip If you’ve worked in web performance for any length of time, you remember what we tried before Core Web Vitals. Onload. Time to Interactive. Speed Index. Each […]
+
+Via Web Performance Calendar, by Cliff Crocker, 2026-12-19.
+
+https://calendar.perfplanet.com/2026/core-mobile-vitals/</description>
+      <media:content url="https://calendar.perfplanet.com/wp-content/uploads/2026/12/cliff-og.png" medium="image"/>
+    </item>
+    <item>
+      <title>What Your Test Runner Cannot See</title>
+      <link>https://carlosandmunoz.com/social/pick/what-your-test-runner-cannot-see.html</link>
+      <guid isPermaLink="false">pick/what-your-test-runner-cannot-see</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Testing</category>
+      <description>A Playwright offline service worker test that cuts no network, builds that lose files and pages that never wake: test them from outside.
+
+Via DEV, by kushagra sharma, 2026-12-21.
+
+https://www.thedarkartist.in/blogs/what-your-test-runner-cannot-see</description>
+      <media:content url="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F39d240qtaio2zteychkf.png" medium="image"/>
+    </item>
+    <item>
+      <title>Why 1,194 &quot;&gt;&quot; Characters in HTML Attributes Broke Our SEO Audit Parser</title>
+      <link>https://carlosandmunoz.com/social/pick/why-1-194-characters-in-html-attributes-broke-our-seo-audit-.html</link>
+      <guid isPermaLink="false">pick/why-1-194-characters-in-html-attributes-broke-our-seo-audit-</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>SEO</category>
+      <description>While auditing a static Astro calculator site (militarypaychart.app), an On-Page SEO tool kept...
+
+Via DEV, by Miller Leo, 2026-12-21.
+
+https://dev.to/miller_leo/why-1194-characters-in-html-attributes-broke-our-seo-audit-parser-3cff</description>
+      <media:content url="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fqrovexjntpch36fgbdxa.png" medium="image"/>
+    </item>
+    <item>
+      <title>Movistar's headers have a value mix-up.</title>
+      <link>https://carlosandmunoz.com/social/runs-100/61-movistar.html</link>
+      <guid isPermaLink="false">runs-100/61-movistar</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>National</category>
+      <description>HSTS, no-referrer, a Permissions-Policy, and framing limited by CSP frame-ancestors. But X-Frame-Options is set to nosniff, a value meant for X-Content-Type-Options, which is missing.
+
+The lesson for every team: Send X-Content-Type-Options: nosniff, and X-Frame-Options: SAMEORIGIN. Recheck headers after config changes.
+
+One automated analysis of public pages on 19 Oct 2026. A starting point, not a verdict.
+How the review works, step by step: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=movistar
+
+#WebSecurity #Headers #Telecom #QA #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/61-movistar.jpg" length="245516" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/61-movistar.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>Claro's home redirect drops to plain http.</title>
+      <link>https://carlosandmunoz.com/social/runs-100/62-claro.html</link>
+      <guid isPermaLink="false">runs-100/62-claro</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>National</category>
+      <description>HSTS, nosniff, and robots.txt open to OAI-SearchBot and ChatGPT-User. But https://www.claro.com.co/ redirects to http://www.claro.com.co/personas/, which then bounces back to https.
+
+The lesson for every team: Write redirects with the full https:// target. An http Location adds a hop and an unencrypted request.
+
+One automated analysis of public pages on 19 Oct 2026. A starting point, not a verdict.
+How the review works, step by step: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=claro
+
+#WebSecurity #Redirects #Telecom #QA #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/62-claro.jpg" length="246772" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/62-claro.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

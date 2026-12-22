@@ -1501,6 +1501,10 @@
   "text": "Erste Lösung: übergroße Bilder.",
   "machine": true
  },
+ "First fix: page titles.": {
+  "text": "Erster Fix: Seitentitel.",
+  "machine": true
+ },
  "First fix: pinch-zoom.": {
   "text": "Erste Lösung: Pinch-Zoom.",
   "machine": true
@@ -2888,6 +2892,10 @@
   "text": "Legen Sie „lang“ für das HTML-Element fest, damit Screenreader die Seite in… aussprechen.",
   "machine": true
  },
+ "Set lang on the html element, so screen readers pronounce the…": {
+  "text": "Legen Sie „lang“ für das HTML-Element fest, damit Screenreader das Wort aussprechen.",
+  "machine": true
+ },
  "Set lang on the html element, so screen readers…": {
   "text": "Legen Sie „lang“ für das HTML-Element fest, damit Bildschirmleseprogramme …",
   "machine": true
@@ -2978,6 +2986,10 @@
  },
  "Start here: noindex.": {
   "text": "Beginnen Sie hier: noindex.",
+  "machine": true
+ },
+ "Start here: search.": {
+  "text": "Beginnen Sie hier: Suche.",
   "machine": true
  },
  "Start in report-only mode, read the reports, then enforce it.": "Beginnen Sie im Report-only-Modus, lesen Sie die Berichte und setzen Sie die Richtlinie dann durch.",
@@ -3550,6 +3562,10 @@
   "text": "Was ist verrutscht:",
   "machine": true
  },
+ "What slipped: accessibility.": {
+  "text": "Was verrutscht ist: Zugänglichkeit.",
+  "machine": true
+ },
  "What slipped: broken links.": {
   "text": "Was verrutscht ist: defekte Links.",
   "machine": true
@@ -3562,12 +3578,20 @@
   "text": "Was verrutscht ist: Bildformate.",
   "machine": true
  },
+ "What slipped: measurement.": {
+  "text": "Was verrutscht ist: Messung.",
+  "machine": true
+ },
  "What slipped: meta descriptions.": {
   "text": "Was verrutscht ist: Meta-Beschreibungen.",
   "machine": true
  },
  "What slipped: oversized images.": {
   "text": "Was verrutscht ist: übergroße Bilder.",
+  "machine": true
+ },
+ "What slipped: page titles.": {
+  "text": "Was verrutscht ist: Seitentitel.",
   "machine": true
  },
  "What slipped: pinch-zoom.": {
@@ -3580,6 +3604,10 @@
  },
  "What slipped: search.": {
   "text": "Was verrutscht ist: Suche.",
+  "machine": true
+ },
+ "What slipped: the page language.": {
+  "text": "Was verrutscht ist: die Seitensprache.",
   "machine": true
  },
  "What slipped: the sitemap host.": {

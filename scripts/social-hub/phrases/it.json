@@ -726,6 +726,10 @@
   "machine": true
  },
  "But DMARC is p=none, so spoofed ⟦1⟧ mail is reported, not stopped.": "Ma DMARC è p=none, quindi la posta ⟦1⟧ contraffatta viene segnalata, non fermata.",
+ "But elements must have their visible text as part of their accessible name.": {
+  "text": "Ma gli elementi devono avere il testo visibile come parte del nome accessibile.",
+  "machine": true
+ },
  "But elements must meet minimum color contrast ratio thresholds.": "Ma gli elementi devono rispettare le soglie minime di contrasto dei colori.",
  "But elements must only use supported ARIA attributes.": {
   "text": "Ma gli elementi devono utilizzare solo gli attributi ARIA supportati.",
@@ -1443,6 +1447,10 @@
  },
  "First fix: oversized images.": {
   "text": "Prima soluzione: immagini sovradimensionate.",
+  "machine": true
+ },
+ "First fix: page titles.": {
+  "text": "Prima correzione: titoli delle pagine.",
   "machine": true
  },
  "First fix: pinch-zoom.": {
@@ -2740,6 +2748,10 @@
   "text": "Imposta la lang sull'elemento html, in modo che gli screen reader pronuncino la pagina in...",
   "machine": true
  },
+ "Set lang on the html element, so screen readers pronounce the…": {
+  "text": "Imposta lang sull'elemento html, in modo che gli screen reader pronuncino il...",
+  "machine": true
+ },
  "Set Secure, HttpOnly, and SameSite on every cookie that scripts do not need to read.": {
   "text": "Imposta Secure, HttpOnly e SameSite su ogni cookie che gli script non devono leggere.",
   "machine": true
@@ -2816,8 +2828,16 @@
   "text": "Inizia da qui: noindex.",
   "machine": true
  },
+ "Start here: search.": {
+  "text": "Inizia da qui: cerca.",
+  "machine": true
+ },
  "Start in report-only mode, read the reports, then enforce it.": "Parti in modalità report-only, leggi i report, poi applica la policy.",
  "Start in report-only mode, read the reports, then…": "Parti in modalità report-only, leggi i report, poi…",
+ "Start the aria-label with the words that are visible on the control.": {
+  "text": "Inizia l'etichetta dell'aria con le parole visibili sul controllo.",
+  "machine": true
+ },
  "Start with a report-only CSP, read the reports for a few weeks, then enforce it.": "Parti da una CSP in report-only, leggi i report per qualche settimana, poi applicala.",
  "Start with Content-Security-Policy-Report-Only to see what would break, then enforce. default-src 'self' is a start.": "Parti da Content-Security-Policy-Report-Only per vedere cosa si romperebbe, poi applicala. default-src 'self' è un inizio.",
  "Start with four headers:": "Parti da quattro header:",
@@ -3350,6 +3370,10 @@
   "text": "Cosa è scivolato:",
   "machine": true
  },
+ "What slipped: accessibility.": {
+  "text": "Cosa è sfuggito: l'accessibilità.",
+  "machine": true
+ },
  "What slipped: broken links.": {
   "text": "Cosa è scivolato: collegamenti interrotti.",
   "machine": true
@@ -3362,12 +3386,20 @@
   "text": "Cosa è sfuggito: i formati immagine.",
   "machine": true
  },
+ "What slipped: measurement.": {
+  "text": "Cosa è sfuggito: la misurazione.",
+  "machine": true
+ },
  "What slipped: meta descriptions.": {
   "text": "Cosa è sfuggito: le meta descrizioni.",
   "machine": true
  },
  "What slipped: oversized images.": {
   "text": "Cosa è sfuggito: immagini sovradimensionate.",
+  "machine": true
+ },
+ "What slipped: page titles.": {
+  "text": "Cosa è sfuggito: i titoli delle pagine.",
   "machine": true
  },
  "What slipped: pinch-zoom.": {
@@ -3380,6 +3412,10 @@
  },
  "What slipped: search.": {
   "text": "Cosa è sfuggito: ricerca.",
+  "machine": true
+ },
+ "What slipped: the page language.": {
+  "text": "Cosa è sfuggito: il linguaggio della pagina.",
   "machine": true
  },
  "What slipped: the sitemap host.": {

@@ -1,59 +1,62 @@
 Text,Image URL,Tags,Posting Time
-"pzs.si: 35. Start here: noindex.
+"qphotels.com: 69. The gap: AI crawler access.
 
-Review every noindex on purpose, and remove it from pages you want found.
+Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block…
 
-https://carlosandmunoz.com/qa-review.html?live=u-pzs-si&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-pzs-si
-#SEO #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-22/feed/01-u-pzs-si.jpg","","2026-12-23 08:35"
-"puc-rio.br: 27. First fix: broken links.
+carlosandmunoz.com/qa-review?live=u-qphotels-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-qphotels-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-22/feed/01-u-qphotels-com.jpg","","2026-12-23 08:35"
+"qualtrics.com: 72. What slipped: measurement.
 
-Check your own links after each release, and fix or redirect every one that answers 404.
+Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any…
 
-carlosandmunoz.com/qa-review?live=u-puc-rio-br&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-puc-rio-br
-#SEO #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-22/feed/02-u-puc-rio-br.jpg","","2026-12-24 13:25"
-"puertosalguero.com.ar: 61. Start here: consent.
+carlosandmunoz.com/qa-review?live=u-qualtrics-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-qualtrics-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-22/feed/02-u-qualtrics-com.jpg","","2026-12-24 13:25"
+"Scored 70 of 100. What slipped: accessibility.
 
-Load tracking only after a consent choice, or use Consent Mode v2 so…
+Start the aria-label with the words that are visible on the control.
 
-carlosandmunoz.com/qa-review?live=u-puertosalguero-com-ar&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-puertosalguero-com-ar","https://carlosandmunoz.com/media/social-posts/auto-2026-12-22/feed/03-u-puertosalguero-com-ar.jpg","","2026-12-25 11:35"
-"Scored 40 of 100. The gap: image formats.
+carlosandmunoz.com/qa-review?live=u-queenselectricianco-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-queenselectricianco-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-22/feed/03-u-queenselectricianco-com.jpg","","2026-12-25 11:35"
+"quepasaaruba.com: 73. The gap: search.
 
-Serve WebP or AVIF from the CDN or image service; it is about 30%…
+Work through the listed checks: titles and descriptions, canonicals, links, sitemap…
 
-carlosandmunoz.com/qa-review?live=u-puis-jeconnaitredieu-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-puis-jeconnaitredieu-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-22/feed/04-u-puis-jeconnaitredieu-com.jpg","","2026-12-26 09:50"
-"pullmanauckland.co.nz: 30. The gap: form labels.
+carlosandmunoz.com/qa-review?live=u-quepasaaruba-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-quepasaaruba-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-22/feed/04-u-quepasaaruba-com.jpg","","2026-12-26 09:50"
+"questionfix.com: 42. First fix: page titles.
 
-Give every input a visible label tied to it with for and id. Screen…
+Give every page a unique title of about 60 characters: the page first, the site second.
 
-carlosandmunoz.com/qa-review?live=u-pullmanauckland-co-nz&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-pullmanauckland-co-nz","https://carlosandmunoz.com/media/social-posts/auto-2026-12-22/feed/05-u-pullmanauckland-co-nz.jpg","","2026-12-27 16:55"
-"purelynutrient.com: 35. The miss: real-user speed.
+carlosandmunoz.com/qa-review?live=u-questionfix-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-questionfix-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-22/feed/05-u-questionfix-com.jpg","","2026-12-27 16:55"
+"questionsconnect.com: 42. What slipped: the page language.
 
-Start with the largest image on the first screen: size it, compress it, and…
+Set lang on the html element, so screen readers pronounce the…
 
-carlosandmunoz.com/qa-review?live=u-purelynutrient-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-purelynutrient-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-22/feed/06-u-purelynutrient-com.jpg","","2026-12-28 16:05"
-"Scored 50 of 100. The gap: ARIA roles.
+carlosandmunoz.com/qa-review?live=u-questionsconnect-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-questionsconnect-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-22/feed/06-u-questionsconnect-com.jpg","","2026-12-28 16:05"
+"queue-it.com: 60. Start here: measurement.
 
-Use native HTML elements first. When you use ARIA roles, nest them the way…
+Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag…
 
-carlosandmunoz.com/qa-review?live=u-pureplumbingpros-com-au&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-pureplumbingpros-com-au","https://carlosandmunoz.com/media/social-posts/auto-2026-12-22/feed/07-u-pureplumbingpros-com-au.jpg","","2026-12-29 15:30"
-"puzzel.com: 49. First fix: measurement.
+carlosandmunoz.com/qa-review?live=u-queue-it-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-queue-it-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-22/feed/07-u-queue-it-com.jpg","","2026-12-29 15:30"
+"quicklaunch.io: 35. Start here: search.
 
-Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads…
+Work through the listed checks: titles and descriptions, canonicals, links, sitemap…
 
-carlosandmunoz.com/qa-review?live=u-puzzel-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-puzzel-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-22/feed/08-u-puzzel-com.jpg","","2026-12-30 11:15"
-"q.com: 39. The gap: measurement.
+carlosandmunoz.com/qa-review?live=u-quicklaunch-io&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-quicklaunch-io","https://carlosandmunoz.com/media/social-posts/auto-2026-12-22/feed/08-u-quicklaunch-io.jpg","","2026-12-30 11:15"
+"quiz4success.com: 63. What slipped: AI crawler access.
 
-Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads. Block third-party…
+Decide per bot in robots.txt: allow the answer engines you want to be cited…
 
-carlosandmunoz.com/qa-review?live=u-q-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-q-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-22/feed/09-u-q-com.jpg","","2026-12-31 14:10"
-"qbellachama.com: 48. The gap: speed.
+carlosandmunoz.com/qa-review?live=u-quiz4success-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-quiz4success-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-22/feed/09-u-quiz4success-com.jpg","","2026-12-31 14:10"
+"qwent.de: 56. The miss: form labels.
 
-Serve the hero image in a modern format at the shown size, preload it, and cut render-blocking…
+Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target…
 
-carlosandmunoz.com/qa-review?live=u-qbellachama-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-qbellachama-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-22/feed/10-u-qbellachama-com.jpg","","2027-01-01 14:25"
-"qcell.sl: 37. Start here: broken links.
+carlosandmunoz.com/qa-review?live=u-qwent-de&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-qwent-de","https://carlosandmunoz.com/media/social-posts/auto-2026-12-22/feed/10-u-qwent-de.jpg","","2027-01-01 14:25"
+"rabota.by: 42. What slipped: page titles.
 
-Check your own links after each release, and fix or redirect every one that answers 404.
+Give every page a unique title of about 60 characters: the page first, the site second.
 
-carlosandmunoz.com/qa-review?live=u-qcell-sl&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-qcell-sl
-#SEO #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-22/feed/11-u-qcell-sl.jpg","","2027-01-02 16:10"
+carlosandmunoz.com/qa-review?live=u-rabota-by&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-rabota-by
+#SEO #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-22/feed/11-u-rabota-by.jpg","","2027-01-02 16:10"
+"rada.gov.ua: 39. The miss: form labels.
+
+Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap…
+
+carlosandmunoz.com/qa-review?live=u-rada-gov-ua&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-rada-gov-ua","https://carlosandmunoz.com/media/social-posts/auto-2026-12-22/feed/12-u-rada-gov-ua.jpg","","2027-01-03 13:00"

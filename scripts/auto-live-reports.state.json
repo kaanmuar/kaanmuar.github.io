@@ -1057,9 +1057,5 @@
   "geo-crawlers",
   "seo-extract"
  ],
- "socialPending": {
-  "batch": "auto-2026-12-22",
-  "count": 12,
-  "at": "2026-12-22T07:09:55.073Z"
- }
+ "socialPending": null
 }

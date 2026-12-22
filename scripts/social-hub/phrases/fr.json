@@ -1469,6 +1469,10 @@
   "text": "Première solution : des images surdimensionnées.",
   "machine": true
  },
+ "First fix: page titles.": {
+  "text": "Premier correctif : les titres des pages.",
+  "machine": true
+ },
  "First fix: pinch-zoom.": {
   "text": "Première solution : pincer-zoomer.",
   "machine": true
@@ -2792,6 +2796,10 @@
   "text": "Définissez la langue sur l'élément HTML pour que les lecteurs d'écran prononcent la page en…",
   "machine": true
  },
+ "Set lang on the html element, so screen readers pronounce the…": {
+  "text": "Définissez la langue sur l'élément html pour que les lecteurs d'écran prononcent le…",
+  "machine": true
+ },
  "Set lang on the html element, so screen readers…": {
   "text": "Définissez la langue sur l'élément html, donc les lecteurs d'écran…",
   "machine": true
@@ -2874,6 +2882,10 @@
  },
  "Start here: noindex.": {
   "text": "Commencez ici : noindex.",
+  "machine": true
+ },
+ "Start here: search.": {
+  "text": "Commencez ici : recherchez.",
   "machine": true
  },
  "Start in report-only mode, read the reports, then enforce it.": "Commencez en mode report-only, lisez les rapports, puis appliquez la politique.",
@@ -3422,6 +3434,10 @@
   "text": "Ce qui a glissé :",
   "machine": true
  },
+ "What slipped: accessibility.": {
+  "text": "Ce qui a glissé : l’accessibilité.",
+  "machine": true
+ },
  "What slipped: broken links.": {
   "text": "Ce qui a glissé : des liens brisés.",
   "machine": true
@@ -3434,12 +3450,20 @@
   "text": "Ce qui a glissé : les formats d'images.",
   "machine": true
  },
+ "What slipped: measurement.": {
+  "text": "Ce qui a glissé : la mesure.",
+  "machine": true
+ },
  "What slipped: meta descriptions.": {
   "text": "Ce qui a échappé : les méta descriptions.",
   "machine": true
  },
  "What slipped: oversized images.": {
   "text": "Ce qui a glissé : des images surdimensionnées.",
+  "machine": true
+ },
+ "What slipped: page titles.": {
+  "text": "Ce qui a glissé : les titres des pages.",
   "machine": true
  },
  "What slipped: pinch-zoom.": {
@@ -3452,6 +3476,10 @@
  },
  "What slipped: search.": {
   "text": "Ce qui a glissé : la recherche.",
+  "machine": true
+ },
+ "What slipped: the page language.": {
+  "text": "Ce qui a glissé : la langue de la page.",
   "machine": true
  },
  "What slipped: the sitemap host.": {
