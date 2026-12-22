@@ -7165,6 +7165,16 @@
     "checked": "2026-12-22T16:31:33.675Z"
    }
   ],
+  "auto-2026-12-22/01-u-alver-cl": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2337624173472118",
+    "at": "2026-12-23T19:15:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-22T17:23:10.035Z"
+   }
+  ],
   "auto-2026-12-22/01-u-pzs-si": [
    {
     "channel": "facebook",
@@ -7182,8 +7192,19 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122121352113532027",
     "at": "2026-12-23T19:15:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-22T17:22:00.802Z"
+   }
+  ],
+  "auto-2026-12-22/02-u-aeyp-cl": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2748234822260586",
+    "at": "2026-12-23T22:02:00.000Z",
     "result": "queued",
-    "checked": "2026-12-22T16:31:33.675Z"
+    "checked": "2026-12-22T17:23:21.715Z"
    }
   ],
   "auto-2026-12-22/02-u-puc-rio-br": [
@@ -7203,8 +7224,19 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122121352137532027",
     "at": "2026-12-23T22:02:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-22T17:22:05.383Z"
+   }
+  ],
+  "auto-2026-12-22/03-u-contrerascorrea-cl": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1898836584582482",
+    "at": "2026-12-23T22:02:00.000Z",
     "result": "queued",
-    "checked": "2026-12-22T16:31:33.675Z"
+    "checked": "2026-12-22T17:23:30.428Z"
    }
   ],
   "auto-2026-12-22/03-u-puertosalguero-com-ar": [
@@ -7224,8 +7256,19 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122121352167532027",
     "at": "2026-12-23T22:02:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-22T17:22:10.530Z"
+   }
+  ],
+  "auto-2026-12-22/04-u-portalchile-org": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1833589941030056",
+    "at": "2026-12-23T23:26:00.000Z",
     "result": "queued",
-    "checked": "2026-12-22T16:31:33.675Z"
+    "checked": "2026-12-22T17:23:41.332Z"
    }
   ],
   "auto-2026-12-22/04-u-puis-jeconnaitredieu-com": [
@@ -7245,8 +7288,19 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122121352275532027",
     "at": "2026-12-23T23:26:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-22T17:22:16.338Z"
+   }
+  ],
+  "auto-2026-12-22/05-u-jpgestionspa-cl": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2399627834186900",
+    "at": "2026-12-24T23:23:00.000Z",
     "result": "queued",
-    "checked": "2026-12-22T16:31:33.675Z"
+    "checked": "2026-12-22T17:23:51.528Z"
    }
   ],
   "auto-2026-12-22/05-u-pullmanauckland-co-nz": [
@@ -7266,8 +7320,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122121352299532027",
     "at": "2026-12-24T23:23:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-22T16:31:33.675Z"
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-22T17:22:22.272Z"
    }
   ],
   "auto-2026-12-22/06-u-purelynutrient-com": [
@@ -7287,8 +7342,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122121352347532027",
     "at": "2026-12-24T17:46:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-22T16:31:33.675Z"
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-22T17:22:27.452Z"
    }
   ],
   "auto-2026-12-22/07-u-pureplumbingpros-com-au": [
@@ -7308,8 +7364,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122121352413532027",
     "at": "2026-12-25T17:24:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-22T16:31:33.675Z"
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-22T17:22:33.993Z"
    }
   ],
   "auto-2026-12-22/08-u-puzzel-com": [
@@ -7329,8 +7386,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122121352533532027",
     "at": "2026-12-23T23:26:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-22T16:31:33.675Z"
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-22T17:22:38.865Z"
    }
   ],
   "auto-2026-12-22/09-u-q-com": [
@@ -7350,8 +7408,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122121352581532027",
     "at": "2026-12-25T18:49:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-22T16:31:33.675Z"
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-22T17:22:44.224Z"
    }
   ],
   "auto-2026-12-22/10-u-qbellachama-com": [
@@ -7371,8 +7430,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122121352773532027",
     "at": "2026-12-26T18:43:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-22T16:31:33.675Z"
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-22T17:22:50.347Z"
    }
   ],
   "auto-2026-12-22/11-u-qcell-sl": [
@@ -7392,8 +7452,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122121352803532027",
     "at": "2026-12-26T20:08:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-22T16:31:33.675Z"
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-22T17:22:55.803Z"
    }
   ],
   "auto-2026-12-22/12-u-rada-gov-ua": [
@@ -7402,8 +7463,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122121352869532027",
     "at": "2026-12-27T20:53:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-22T16:31:33.675Z"
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-22T17:23:00.463Z"
    }
   ],
   "battle-vs-2026-11/01-vs-seo-scorecard": [
