@@ -500,6 +500,51 @@
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-21/feed/09-u-prensa-com.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-107588-highcharts-library-bundled-with-vaadin-chart.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-138442-servicenow-ai-platform-servicenow-ai-platfor.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://carlosandmunoz.com/assets/share/qa-review-social.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-139876-axios-prototype-polluted-unsubscribe-causes-.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-145459-ios-and-ipados-apple-ios-and-ipados-sql-inje.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://carlosandmunoz.com/assets/share/qa-review-social.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-150312-pypdf-allows-excessive-memory-use-through-cr.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-63479-devguard-broken-object-level-authorization-on.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-97384-abstractintegratedmodule-unrestricted-binding.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-97385-abstractintegratedmodule-any-ips-allowed-in-s.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-97386-abstractintegratedmodule-pickle-loads-securit.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://carlosandmunoz.com/social/runs-100/63-exito.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/runs-100/feed/63-exito.jpg</image:loc></image:image>
