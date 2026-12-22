@@ -1,25 +1,25 @@
 {
- "at": "2026-12-21T22:37:07.072Z",
- "date": "2026-12-21",
+ "at": "2026-12-22T20:50:33.823Z",
+ "date": "2026-12-22",
  "noPost": true,
  "report": {
-  "at": "2026-12-21T22:37:07.072Z",
-  "date": "2026-12-21",
+  "at": "2026-12-22T20:50:33.823Z",
+  "date": "2026-12-22",
   "noPost": true,
   "drafts": 23,
   "topics": 19,
   "networks": 14,
   "formats": 6,
   "dims": {
-   "2d": 10,
-   "3d": 13
+   "2d": 9,
+   "3d": 14
   },
   "trends": 5,
   "langs": [
-   "en",
    "es",
    "pt",
-   "de"
+   "de",
+   "fr"
   ],
   "missing": {
    "topics": [],
@@ -28,10 +28,654 @@
    "dims": []
   },
   "ok": true,
-  "staleAfter": "2026-12-23T10:37:07.072Z",
-  "summary": "23 drafts · 19 topics · 14 networks · 10 2D / 13 3D · 5 trends"
+  "staleAfter": "2026-12-24T08:50:33.823Z",
+  "summary": "23 drafts · 19 topics · 14 networks · 9 2D / 14 3D · 5 trends"
  },
  "drafts": [
+  {
+   "id": "posts-2026-12-22-instagram-Testing-story-3d-es",
+   "kind": "posts-scout",
+   "date": "2026-12-22",
+   "network": "instagram",
+   "topic": "Testing",
+   "related": [
+    "URL Review",
+    "Live Reports",
+    "Tips",
+    "QA-lab"
+   ],
+   "format": "story",
+   "dim": "3d",
+   "lang": "es",
+   "trend": "AI",
+   "trendTopic": "AI",
+   "tags": [
+    "#QAlab",
+    "#AI"
+   ],
+   "status": "draft",
+   "noPost": true,
+   "createdAt": "2026-12-22T20:50:33.823Z",
+   "caption": "Testing. A test that only passes on the third retry is still a bug. Today that sits next to #AI. Related: URL Review, Live Reports, Tips. Pega una URL y la revisamos. #QAlab #AI",
+   "card": {
+    "w": 1080,
+    "h": 1920
+   }
+  },
+  {
+   "id": "posts-2026-12-22-instagram-story-SEO-story-2d-es",
+   "kind": "posts-scout",
+   "date": "2026-12-22",
+   "network": "instagram-story",
+   "topic": "SEO",
+   "related": [
+    "URL Review",
+    "Tips"
+   ],
+   "format": "story",
+   "dim": "2d",
+   "lang": "es",
+   "trend": "AI",
+   "trendTopic": "AI",
+   "tags": [
+    "#QAlab",
+    "#AI",
+    "#SEO",
+    "#TechnicalSEO",
+    "#SEOTips"
+   ],
+   "status": "draft",
+   "noPost": true,
+   "createdAt": "2026-12-22T20:50:33.823Z",
+   "caption": "SEO. The sitemap is still the last thing anyone checks. Today that sits next to #AI. Related: URL Review, Tips. Pega una URL y la revisamos. #QAlab #AI #SEO #TechnicalSEO #SEOTips",
+   "card": {
+    "w": 1080,
+    "h": 1920
+   }
+  },
+  {
+   "id": "posts-2026-12-22-facebook-GEO-story-3d-es",
+   "kind": "posts-scout",
+   "date": "2026-12-22",
+   "network": "facebook",
+   "topic": "GEO",
+   "related": [
+    "Tips"
+   ],
+   "format": "story",
+   "dim": "3d",
+   "lang": "es",
+   "trend": "AI",
+   "trendTopic": "AI",
+   "tags": [
+    "#QAlab",
+    "#AI",
+    "#GEO",
+    "#AISearch"
+   ],
+   "status": "draft",
+   "noPost": true,
+   "createdAt": "2026-12-22T20:50:33.823Z",
+   "caption": "GEO. Chatbots read the site now. Does yours answer them? Today that sits next to #AI. Related: Tips. Pega una URL y la revisamos. #QAlab #AI #GEO #AISearch",
+   "card": {
+    "w": 1080,
+    "h": 1920
+   }
+  },
+  {
+   "id": "posts-2026-12-22-youtube-Accessibility-cover-2d-es",
+   "kind": "posts-scout",
+   "date": "2026-12-22",
+   "network": "youtube",
+   "topic": "Accessibility",
+   "related": [
+    "URL Review",
+    "Design"
+   ],
+   "format": "cover",
+   "dim": "2d",
+   "lang": "es",
+   "trend": "AI",
+   "trendTopic": "AI",
+   "tags": [
+    "#QAlab",
+    "#AI",
+    "#Accessibility",
+    "#a11y",
+    "#WCAG",
+    "#InclusiveDesign",
+    "#DigitalAccessibility",
+    "#UXDesign"
+   ],
+   "status": "draft",
+   "noPost": true,
+   "createdAt": "2026-12-22T20:50:33.823Z",
+   "caption": "Accessibility. If it only works with a mouse, it only half works. Today that sits next to #AI. Related: URL Review, Design. Pega una URL y la revisamos. #QAlab #AI #Accessibility #a11y #WCAG #InclusiveDesign #DigitalAccessibility #UXDesign",
+   "card": {
+    "w": 1080,
+    "h": 1920
+   }
+  },
+  {
+   "id": "posts-2026-12-22-tiktok-Performance-card-3d-es",
+   "kind": "posts-scout",
+   "date": "2026-12-22",
+   "network": "tiktok",
+   "topic": "Performance",
+   "related": [
+    "URL Review",
+    "Design"
+   ],
+   "format": "card",
+   "dim": "3d",
+   "lang": "es",
+   "trend": "AI",
+   "trendTopic": "AI",
+   "tags": [
+    "#QAlab",
+    "#AI",
+    "#WebPerformance",
+    "#CoreWebVitals",
+    "#PageSpeed",
+    "#WebPerf",
+    "#Lighthouse",
+    "#SiteSpeed"
+   ],
+   "status": "draft",
+   "noPost": true,
+   "createdAt": "2026-12-22T20:50:33.823Z",
+   "caption": "Performance. A fast page feels like good manners. Today that sits next to #AI. Related: URL Review, Design. Pega una URL y la revisamos. #QAlab #AI #WebPerformance #CoreWebVitals #PageSpeed #WebPerf #Lighthouse #SiteSpeed",
+   "card": {
+    "w": 1080,
+    "h": 1080
+   }
+  },
+  {
+   "id": "posts-2026-12-22-telegram-Analytics-post-2d-es",
+   "kind": "posts-scout",
+   "date": "2026-12-22",
+   "network": "telegram",
+   "topic": "Analytics",
+   "related": [],
+   "format": "post",
+   "dim": "2d",
+   "lang": "es",
+   "trend": "AI",
+   "trendTopic": "AI",
+   "tags": [
+    "#QAlab",
+    "#AI",
+    "#Analytics"
+   ],
+   "status": "draft",
+   "noPost": true,
+   "createdAt": "2026-12-22T20:50:33.823Z",
+   "caption": "Analytics. A number you cannot explain is not a metric yet. Today that sits next to #AI. Pega una URL y la revisamos. #QAlab #AI #Analytics",
+   "card": {
+    "w": 1200,
+    "h": 627
+   }
+  },
+  {
+   "id": "posts-2026-12-22-reddit-Security-card-3d-es",
+   "kind": "posts-scout",
+   "date": "2026-12-22",
+   "network": "reddit",
+   "topic": "Security",
+   "related": [
+    "URL Review"
+   ],
+   "format": "card",
+   "dim": "3d",
+   "lang": "es",
+   "trend": "CyberSecurity",
+   "trendTopic": "Security",
+   "tags": [
+    "#QAlab",
+    "#CyberSecurity",
+    "#CyberSecurity"
+   ],
+   "status": "draft",
+   "noPost": true,
+   "createdAt": "2026-12-22T20:50:33.823Z",
+   "caption": "Security. Response headers are the cheapest check on the list. Today that sits next to #CyberSecurity. Related: URL Review. Pega una URL y la revisamos. #QAlab #CyberSecurity #CyberSecurity",
+   "card": {
+    "w": 1080,
+    "h": 1080
+   }
+  },
+  {
+   "id": "posts-2026-12-22-devto-Privacy-post-2d-es",
+   "kind": "posts-scout",
+   "date": "2026-12-22",
+   "network": "devto",
+   "topic": "Privacy",
+   "related": [],
+   "format": "post",
+   "dim": "2d",
+   "lang": "es",
+   "trend": "Privacy",
+   "trendTopic": "Privacy",
+   "tags": [
+    "#QAlab",
+    "#Privacy",
+    "#Privacy"
+   ],
+   "status": "draft",
+   "noPost": true,
+   "createdAt": "2026-12-22T20:50:33.823Z",
+   "caption": "Privacy. The cookie banner is how a site treats a visitor. Today that sits next to #Privacy. Pega una URL y la revisamos. #QAlab #Privacy #Privacy",
+   "card": {
+    "w": 1200,
+    "h": 627
+   }
+  },
+  {
+   "id": "posts-2026-12-22-qiita-Staging-card-3d-es",
+   "kind": "posts-scout",
+   "date": "2026-12-22",
+   "network": "qiita",
+   "topic": "Staging",
+   "related": [],
+   "format": "card",
+   "dim": "3d",
+   "lang": "es",
+   "trend": "AI",
+   "trendTopic": "AI",
+   "tags": [
+    "#QAlab",
+    "#AI"
+   ],
+   "status": "draft",
+   "noPost": true,
+   "createdAt": "2026-12-22T20:50:33.823Z",
+   "caption": "Staging. One fix, one card, one network at a time. Today that sits next to #AI. Pega una URL y la revisamos. #QAlab #AI",
+   "card": {
+    "w": 1080,
+    "h": 1080
+   }
+  },
+  {
+   "id": "posts-2026-12-22-linkedin-Broken-carousel-2d-es",
+   "kind": "posts-scout",
+   "date": "2026-12-22",
+   "network": "linkedin",
+   "topic": "Broken",
+   "related": [],
+   "format": "carousel",
+   "dim": "2d",
+   "lang": "es",
+   "trend": "AI",
+   "trendTopic": "AI",
+   "tags": [
+    "#QAlab",
+    "#AI"
+   ],
+   "status": "draft",
+   "noPost": true,
+   "createdAt": "2026-12-22T20:50:33.823Z",
+   "caption": "Broken. One fix, one card, one network at a time. Today that sits next to #AI. Pega una URL y la revisamos. #QAlab #AI",
+   "card": {
+    "w": 1080,
+    "h": 1080
+   }
+  },
+  {
+   "id": "posts-2026-12-22-x-Visual-card-3d-es",
+   "kind": "posts-scout",
+   "date": "2026-12-22",
+   "network": "x",
+   "topic": "Visual",
+   "related": [],
+   "format": "card",
+   "dim": "3d",
+   "lang": "es",
+   "trend": "AI",
+   "trendTopic": "AI",
+   "tags": [
+    "#QAlab",
+    "#AI"
+   ],
+   "status": "draft",
+   "noPost": true,
+   "createdAt": "2026-12-22T20:50:33.823Z",
+   "caption": "Visual. One fix, one card, one network at a time. Today that sits next to #AI. Pega una URL y la revisamos. #QAlab #AI",
+   "card": {
+    "w": 1080,
+    "h": 1080
+   }
+  },
+  {
+   "id": "posts-2026-12-22-bluesky-Shipping-post-2d-es",
+   "kind": "posts-scout",
+   "date": "2026-12-22",
+   "network": "bluesky",
+   "topic": "Shipping",
+   "related": [],
+   "format": "post",
+   "dim": "2d",
+   "lang": "es",
+   "trend": "AI",
+   "trendTopic": "AI",
+   "tags": [
+    "#QAlab",
+    "#AI"
+   ],
+   "status": "draft",
+   "noPost": true,
+   "createdAt": "2026-12-22T20:50:33.823Z",
+   "caption": "Shipping. One fix, one card, one network at a time. Today that sits next to #AI. Pega una URL y la revisamos. #QAlab #AI",
+   "card": {
+    "w": 1200,
+    "h": 627
+   }
+  },
+  {
+   "id": "posts-2026-12-22-mastodon-Trends-card-3d-es",
+   "kind": "posts-scout",
+   "date": "2026-12-22",
+   "network": "mastodon",
+   "topic": "Trends",
+   "related": [],
+   "format": "card",
+   "dim": "3d",
+   "lang": "es",
+   "trend": "AI",
+   "trendTopic": "AI",
+   "tags": [
+    "#QAlab",
+    "#AI"
+   ],
+   "status": "draft",
+   "noPost": true,
+   "createdAt": "2026-12-22T20:50:33.823Z",
+   "caption": "Trends. The useful question is what this does to your site tomorrow. Today that sits next to #AI. Pega una URL y la revisamos. #QAlab #AI",
+   "card": {
+    "w": 1080,
+    "h": 1080
+   }
+  },
+  {
+   "id": "posts-2026-12-22-threads-Procurement-post-2d-es",
+   "kind": "posts-scout",
+   "date": "2026-12-22",
+   "network": "threads",
+   "topic": "Procurement",
+   "related": [],
+   "format": "post",
+   "dim": "2d",
+   "lang": "es",
+   "trend": "AI",
+   "trendTopic": "AI",
+   "tags": [
+    "#QAlab",
+    "#AI"
+   ],
+   "status": "draft",
+   "noPost": true,
+   "createdAt": "2026-12-22T20:50:33.823Z",
+   "caption": "Procurement. A tender pack that skips the live site still buys a guess. Today that sits next to #AI. Pega una URL y la revisamos. #QAlab #AI",
+   "card": {
+    "w": 1200,
+    "h": 627
+   }
+  },
+  {
+   "id": "posts-2026-12-22-instagram-URLReview-carousel-3d-es",
+   "kind": "posts-scout",
+   "date": "2026-12-22",
+   "network": "instagram",
+   "topic": "URL Review",
+   "related": [
+    "Testing",
+    "SEO",
+    "Accessibility",
+    "Performance",
+    "Security"
+   ],
+   "format": "carousel",
+   "dim": "3d",
+   "lang": "es",
+   "trend": "CyberSecurity",
+   "trendTopic": "Security",
+   "tags": [
+    "#QAlab",
+    "#CyberSecurity"
+   ],
+   "status": "draft",
+   "noPost": true,
+   "createdAt": "2026-12-22T20:50:33.823Z",
+   "caption": "URL Review. Drop a URL. The report names what to fix first. Today that sits next to #CyberSecurity. Related: Testing, SEO, Accessibility. Pega una URL y la revisamos. #QAlab #CyberSecurity",
+   "card": {
+    "w": 1080,
+    "h": 1080
+   }
+  },
+  {
+   "id": "posts-2026-12-22-instagram-story-LiveReports-story-2d-es",
+   "kind": "posts-scout",
+   "date": "2026-12-22",
+   "network": "instagram-story",
+   "topic": "Live Reports",
+   "related": [
+    "Testing",
+    "URL Review"
+   ],
+   "format": "story",
+   "dim": "2d",
+   "lang": "es",
+   "trend": "AI",
+   "trendTopic": "AI",
+   "tags": [
+    "#QAlab",
+    "#AI"
+   ],
+   "status": "draft",
+   "noPost": true,
+   "createdAt": "2026-12-22T20:50:33.823Z",
+   "caption": "Live Reports. A real site, a real report, a card you can share. Today that sits next to #AI. Related: Testing, URL Review. Pega una URL y la revisamos. #QAlab #AI",
+   "card": {
+    "w": 1080,
+    "h": 1920
+   }
+  },
+  {
+   "id": "posts-2026-12-22-facebook-Tips-card-3d-es",
+   "kind": "posts-scout",
+   "date": "2026-12-22",
+   "network": "facebook",
+   "topic": "Tips",
+   "related": [
+    "Testing",
+    "SEO",
+    "GEO"
+   ],
+   "format": "card",
+   "dim": "3d",
+   "lang": "es",
+   "trend": "AI",
+   "trendTopic": "AI",
+   "tags": [
+    "#QAlab",
+    "#AI"
+   ],
+   "status": "draft",
+   "noPost": true,
+   "createdAt": "2026-12-22T20:50:33.823Z",
+   "caption": "Tips. One fix, one card, one network at a time. Today that sits next to #AI. Related: Testing, SEO, GEO. Pega una URL y la revisamos. #QAlab #AI",
+   "card": {
+    "w": 1080,
+    "h": 1080
+   }
+  },
+  {
+   "id": "posts-2026-12-22-youtube-Design-cover-2d-es",
+   "kind": "posts-scout",
+   "date": "2026-12-22",
+   "network": "youtube",
+   "topic": "Design",
+   "related": [
+    "Accessibility",
+    "Performance"
+   ],
+   "format": "cover",
+   "dim": "2d",
+   "lang": "es",
+   "trend": "AI",
+   "trendTopic": "AI",
+   "tags": [
+    "#QAlab",
+    "#AI"
+   ],
+   "status": "draft",
+   "noPost": true,
+   "createdAt": "2026-12-22T20:50:33.823Z",
+   "caption": "Design. The card has to read at a glance on a phone. Today that sits next to #AI. Related: Accessibility, Performance. Pega una URL y la revisamos. #QAlab #AI",
+   "card": {
+    "w": 1080,
+    "h": 1920
+   }
+  },
+  {
+   "id": "posts-2026-12-22-tiktok-QA-lab-card-3d-es",
+   "kind": "posts-scout",
+   "date": "2026-12-22",
+   "network": "tiktok",
+   "topic": "QA-lab",
+   "related": [
+    "Testing",
+    "URL Review"
+   ],
+   "format": "card",
+   "dim": "3d",
+   "lang": "es",
+   "trend": "AI",
+   "trendTopic": "AI",
+   "tags": [
+    "#QAlab",
+    "#AI"
+   ],
+   "status": "draft",
+   "noPost": true,
+   "createdAt": "2026-12-22T20:50:33.823Z",
+   "caption": "QA-lab. QA-lab is the review, the clip and the post in one loop. Today that sits next to #AI. Related: Testing, URL Review. Pega una URL y la revisamos. #QAlab #AI",
+   "card": {
+    "w": 1080,
+    "h": 1080
+   }
+  },
+  {
+   "id": "posts-2026-12-22-linkedin-Privacy-flyer-3d-es",
+   "kind": "posts-scout",
+   "date": "2026-12-22",
+   "network": "linkedin",
+   "topic": "Privacy",
+   "related": [],
+   "format": "flyer",
+   "dim": "3d",
+   "lang": "es",
+   "trend": "Privacy",
+   "trendTopic": "Privacy",
+   "tags": [
+    "#QAlab",
+    "#Privacy",
+    "#Privacy",
+    "#DataPrivacy",
+    "#GDPR",
+    "#CookieConsent"
+   ],
+   "status": "draft",
+   "noPost": true,
+   "createdAt": "2026-12-22T20:50:33.823Z",
+   "caption": "Privacy. The cookie banner is how a site treats a visitor. Today that sits next to #Privacy. Pega una URL y la revisamos. #QAlab #Privacy #Privacy #DataPrivacy #GDPR #CookieConsent",
+   "card": {
+    "w": 1080,
+    "h": 1350
+   }
+  },
+  {
+   "id": "posts-2026-12-22-telegram-Performance-card-3d-pt",
+   "kind": "posts-scout",
+   "date": "2026-12-22",
+   "network": "telegram",
+   "topic": "Performance",
+   "related": [
+    "URL Review",
+    "Design"
+   ],
+   "format": "card",
+   "dim": "3d",
+   "lang": "pt",
+   "trend": "AI",
+   "trendTopic": "AI",
+   "tags": [
+    "#QAlab",
+    "#AI",
+    "#WebPerformance"
+   ],
+   "status": "draft",
+   "noPost": true,
+   "createdAt": "2026-12-22T20:50:33.823Z",
+   "caption": "Performance. A fast page feels like good manners. Today that sits next to #AI. Related: URL Review, Design. Cole uma URL e a gente revisa. #QAlab #AI #WebPerformance",
+   "card": {
+    "w": 1080,
+    "h": 1080
+   }
+  },
+  {
+   "id": "posts-2026-12-22-reddit-Analytics-post-3d-de",
+   "kind": "posts-scout",
+   "date": "2026-12-22",
+   "network": "reddit",
+   "topic": "Analytics",
+   "related": [],
+   "format": "post",
+   "dim": "3d",
+   "lang": "de",
+   "trend": "Claude",
+   "trendTopic": "AI",
+   "tags": [
+    "#QAlab",
+    "#Claude",
+    "#Analytics"
+   ],
+   "status": "draft",
+   "noPost": true,
+   "createdAt": "2026-12-22T20:50:33.823Z",
+   "caption": "Analytics. A number you cannot explain is not a metric yet. Today that sits next to #Claude. URL einfügen, wir prüfen sie. #QAlab #Claude #Analytics",
+   "card": {
+    "w": 1200,
+    "h": 627
+   }
+  },
+  {
+   "id": "posts-2026-12-22-devto-Security-card-3d-fr",
+   "kind": "posts-scout",
+   "date": "2026-12-22",
+   "network": "devto",
+   "topic": "Security",
+   "related": [
+    "URL Review"
+   ],
+   "format": "card",
+   "dim": "3d",
+   "lang": "fr",
+   "trend": "WebPerformance",
+   "trendTopic": "Perf",
+   "tags": [
+    "#QAlab",
+    "#WebPerformance",
+    "#CyberSecurity"
+   ],
+   "status": "draft",
+   "noPost": true,
+   "createdAt": "2026-12-22T20:50:33.823Z",
+   "caption": "Security. Response headers are the cheapest check on the list. Today that sits next to #WebPerformance. Related: URL Review. Collez une URL, nous la relisons. #QAlab #WebPerformance #CyberSecurity",
+   "card": {
+    "w": 1080,
+    "h": 1080
+   }
+  },
   {
    "id": "posts-2026-12-21-threads-Testing-post-2d-en",
    "kind": "posts-scout",
