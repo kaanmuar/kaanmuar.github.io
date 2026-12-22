@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-22T16:42:43.516Z",
+ "updatedAt": "2026-12-22T20:07:04.425Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -8493,14 +8493,14 @@
    "asked": 717,
    "answered": 689,
    "insights": 689,
-   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"Aq-R7nZaGJzFglzercpgL-j\"}"
+   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"A6l8_0r4rwvV9sHGH7oaCj0\"}"
   }
  },
  "channels": {
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2026-12-22T16:42:43.516Z",
+   "at": "2026-12-22T20:07:04.425Z",
    "history": [
     {
      "date": "2026-11-05",

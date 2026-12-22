@@ -3786,6 +3786,19 @@
    ],
    "at": "2026-11-09"
   },
+  "centrodentariocolombo.com": {
+   "country": "PT",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PT",
+    "NIPC printed",
+    "phone +351216041355",
+    "locale pt-PT"
+   ],
+   "at": "2026-12-22"
+  },
   "centroodontologicopaitilla.com": {
    "country": "PA",
    "scope": "country",
@@ -8885,6 +8898,19 @@
    ],
    "at": "2026-11-15"
   },
+  "fernandapereira.com": {
+   "country": "PT",
+   "scope": "country",
+   "confidence": 0.93,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PT",
+    "locale pt-PT",
+    "written in pt, spoken in PT",
+    "hreflang PT"
+   ],
+   "at": "2026-12-22"
+  },
   "ferrettigroup.com": {
    "country": "IT",
    "scope": "country",
@@ -13082,6 +13108,19 @@
     "locale es-MX"
    ],
    "at": "2026-12-11"
+  },
+  "kwabaco.com": {
+   "country": "PT",
+   "scope": "country",
+   "confidence": 0.93,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PT",
+    "locale pt-PT",
+    "locale pt-PT",
+    "locale pt-PT (legal/contact page)"
+   ],
+   "at": "2026-12-22"
   },
   "kwekwepoly.ac.zw": {
    "country": "ZW",

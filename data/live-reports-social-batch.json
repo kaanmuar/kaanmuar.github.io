@@ -1,0 +1,104 @@
+{
+ "batch": "auto-2026-12-22",
+ "at": "2026-12-22T19:57:16.606Z",
+ "posts": [
+  {
+   "id": "u-jelou-ai",
+   "host": "jelou.ai",
+   "title": [
+    "jelou.ai: {overall}.",
+    "*First fix: accessibility.*"
+   ],
+   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But elements must have their visible text as part of their accessible name.",
+   "action": "Start the aria-label with the words that are visible on the control.",
+   "tags": [
+    "Accessibility",
+    "QA",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-22T16:58:46.760Z",
+   "pages": 20,
+   "overall": 68,
+   "areas": {
+    "SEO": 64,
+    "GEO": 94,
+    "Analytics": 100,
+    "Security": 47,
+    "Accessibility": 26,
+    "Performance": 85
+   },
+   "fixLines": [
+    "Start the aria-label with the words that are visible on the control."
+   ],
+   "caseId": "",
+   "status": "pending"
+  },
+  {
+   "id": "u-kushkipagos-com",
+   "host": "kushkipagos.com",
+   "title": [
+    "kushkipagos.com: {overall}.",
+    "*First fix: consent.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking tags load with no consent tool in the page.",
+   "action": "Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.",
+   "tags": [
+    "Analytics",
+    "Privacy",
+    "GA4"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-22T16:58:50.329Z",
+   "pages": 20,
+   "overall": 53,
+   "areas": {
+    "SEO": 67,
+    "GEO": 80,
+    "Analytics": 85,
+    "Security": 24,
+    "Accessibility": 0,
+    "Performance": 77
+   },
+   "fixLines": [
+    "// PR-03: A consent notice on…",
+    "await page.goto(BASE + \"/\");",
+    "expect(await page.evaluate((wait) => new Promise((resolve) => setTimeout(resolve, wait))"
+   ],
+   "caseId": "PR-03",
+   "status": "pending"
+  },
+  {
+   "id": "u-eidos-ai",
+   "host": "eidos.ai",
+   "title": [
+    "eidos.ai: {overall}.",
+    "*Start here: duplicate tags.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But analytics may count some visits twice.",
+   "action": "Load each measurement tag once, from one place, so every visit counts once.",
+   "tags": [
+    "Analytics",
+    "GA4",
+    "Measurement"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-22T16:59:40.841Z",
+   "pages": 20,
+   "overall": 56,
+   "areas": {
+    "SEO": 64,
+    "GEO": 77,
+    "Analytics": 40,
+    "Security": 38,
+    "Accessibility": 53,
+    "Performance": 64
+   },
+   "fixLines": [
+    "Keep one GA4 property per site and load gtag.js once, or manage it only inside Tag Manager."
+   ],
+   "caseId": "",
+   "status": "pending"
+  }
+ ]
+}
