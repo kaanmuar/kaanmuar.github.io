@@ -2357,6 +2357,10 @@
   "text": "Die Menschen müssen…",
   "machine": true
  },
+ "People need…": {
+  "text": "Die Menschen brauchen…",
+  "machine": true
+ },
  "People…": {
   "text": "Menschen…",
   "machine": true
