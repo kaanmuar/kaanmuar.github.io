@@ -824,6 +824,10 @@
   "text": "Bloquee incrustaciones de terceros hasta que el visitante esté de acuerdo.",
   "machine": true
  },
+ "Block third-party…": {
+  "text": "Bloquear terceros...",
+  "machine": true
+ },
  "Block training crawlers if you choose, but allow search agents like OAI-SearchBot so AI answers can cite you.": "Bloquea los rastreadores de entrenamiento si quieres, pero permite agentes de búsqueda como OAI-SearchBot para que las respuestas con IA puedan citarte.",
  "Block training crawlers if you choose, but allow user-triggered agents.": "Bloquea los rastreadores de entrenamiento si quieres, pero permite los agentes que activa el usuario.",
  "Block…": {
@@ -1276,6 +1280,10 @@
  "But the HTML holds about ⟦1⟧ words before JavaScript runs, so AI crawlers that skip scripts see almost nothing.": "Pero el HTML contiene unas ⟦1⟧ palabras antes de que se ejecute JavaScript, así que los rastreadores de IA que no ejecutan scripts casi no ven nada.",
  "But the international and UK front pages have no h1, so screen-reader users lose the first heading.": "Pero las portadas internacional y de Reino Unido no tienen h1, así que quien usa lector de pantalla pierde el primer encabezado.",
  "But the JSON-LD on its fact sheets ends in \"};\", and a strict parser drops the whole block.": "Pero el JSON-LD de sus fichas termina en \"};\", y un parser estricto descarta el bloque entero.",
+ "But the largest element paints after ⟦1⟧ s.": {
+  "text": "Pero el elemento más grande se pinta después de ⟦1⟧ s.",
+  "machine": true
+ },
  "But the Main Page and the other ⟦1⟧ pages analyzed have no meta description, so search engines pick the snippet.": "Pero la Main Page y las otras ⟦1⟧ páginas analizadas no tienen meta description, así que los buscadores eligen el snippet.",
  "But the only analytics tag configures UA-⟦1⟧-⟦2⟧, and Universal Analytics stopped processing data by July ⟦3⟧.": "Pero la única etiqueta de analítica configura UA-⟦1⟧-⟦2⟧, y Universal Analytics dejó de procesar datos en julio de ⟦3⟧.",
  "But the Organization JSON-LD has only name and url: no logo, no sameAs.": "Pero el Organization en JSON-LD solo tiene name y url: ni logo ni sameAs.",
@@ -1990,6 +1998,10 @@
  },
  "First fix: broken links.": {
   "text": "Primera solución: enlaces rotos.",
+  "machine": true
+ },
+ "First fix: measurement.": {
+  "text": "Primera solución: medición.",
   "machine": true
  },
  "First fix: noindex.": {
@@ -4227,6 +4239,14 @@
  },
  "Serve a ⟦1⟧ with a Sitemap: line.": "Publica un ⟦1⟧ con una línea Sitemap:.",
  "Serve the full chain: leaf plus intermediates.": "Sirve la cadena completa: certificado final más intermedios.",
+ "Serve the hero image in a modern format at the shown size, preload it, and cut render-blocking scripts.": {
+  "text": "Entregue la imagen principal en un formato moderno con el tamaño mostrado, precárguela y elimine los scripts que bloquean el procesamiento.",
+  "machine": true
+ },
+ "Serve the hero image in a modern format at the shown size, preload it, and cut render-blocking…": {
+  "text": "Entregue la imagen principal en un formato moderno con el tamaño mostrado, precárguela y elimine el bloqueo de renderizado...",
+  "machine": true
+ },
  "Serve WebP or AVIF from the CDN or image service; it is about ⟦1⟧ smaller than JPEG at the same quality.": {
   "text": "Servir WebP o AVIF desde el CDN o servicio de imágenes; es aproximadamente ⟦1⟧ más pequeño que JPEG con la misma calidad.",
   "machine": true
@@ -4398,8 +4418,16 @@
   "text": "Comience aquí: enlaces rotos.",
   "machine": true
  },
+ "Start here: consent.": {
+  "text": "Comience aquí: consentimiento.",
+  "machine": true
+ },
  "Start here: measurement.": {
   "text": "Comience aquí: medición.",
+  "machine": true
+ },
+ "Start here: noindex.": {
+  "text": "Comience aquí: noindex.",
   "machine": true
  },
  "Start in report-only mode, read the reports, then enforce it.": "Empieza en modo report-only, lee los informes y luego aplícala.",
@@ -4420,6 +4448,10 @@
  "Start with the home page and your ten most visited: one sentence each on what the reader will find.": "Empieza por la portada y tus diez páginas más visitadas: una frase por página sobre lo que encontrará el lector.",
  "Start with the largest image on the first screen: size it, compress it, and preload it.": {
   "text": "Comience con la imagen más grande en la primera pantalla: dimensione, comprímala y precárguela.",
+  "machine": true
+ },
+ "Start with the largest image on the first screen: size it, compress it, and…": {
+  "text": "Comience con la imagen más grande en la primera pantalla: dimensione, comprímala y…",
   "machine": true
  },
  "Start with the largest image on the first screen: size it, compress it…": {
@@ -4741,6 +4773,10 @@
  },
  "The miss: pinch-zoom.": {
   "text": "La falla: pellizco-zoom.",
+  "machine": true
+ },
+ "The miss: real-user speed.": {
+  "text": "El error: la velocidad del usuario real.",
   "machine": true
  },
  "The miss: the viewport.": {

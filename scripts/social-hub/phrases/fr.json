@@ -534,6 +534,10 @@
   "text": "Bloquez les intégrations tierces jusqu'à ce que le visiteur accepte.",
   "machine": true
  },
+ "Block third-party…": {
+  "text": "Bloquer les tiers…",
+  "machine": true
+ },
  "Block training crawlers if you choose, but allow search agents like OAI-SearchBot so AI answers can cite you.": "Bloquez les robots d’entraînement si vous le souhaitez, mais autorisez les agents de recherche comme OAI-SearchBot pour que les réponses IA puissent vous citer.",
  "Block training crawlers if you choose, but allow user-triggered agents.": "Bloquez les robots d’entraînement si vous le souhaitez, mais autorisez les agents déclenchés par les utilisateurs.",
  "Block…": {
@@ -930,6 +934,10 @@
  "But the HTML holds about ⟦1⟧ words before JavaScript runs, so AI crawlers that skip scripts see almost nothing.": "Mais le HTML contient environ ⟦1⟧ mots avant l’exécution de JavaScript : les crawlers IA qui ignorent les scripts ne voient presque rien.",
  "But the international and UK front pages have no h1, so screen-reader users lose the first heading.": "Mais les unes internationale et britannique n’ont pas de h1 : les utilisateurs de lecteurs d’écran perdent le premier titre.",
  "But the JSON-LD on its fact sheets ends in \"};\", and a strict parser drops the whole block.": "Mais le JSON-LD de ses fiches d’information se termine par « }; », et un parseur strict rejette tout le bloc.",
+ "But the largest element paints after ⟦1⟧ s.": {
+  "text": "Mais le plus grand élément peint après ⟦1⟧ s.",
+  "machine": true
+ },
  "But the Main Page and the other ⟦1⟧ pages analyzed have no meta description, so search engines pick the snippet.": "Mais la Main Page et les ⟦1⟧ autres pages analysées n’ont pas de meta description : les moteurs choisissent l’extrait.",
  "But the only analytics tag configures UA-⟦1⟧-⟦2⟧, and Universal Analytics stopped processing data by July ⟦3⟧.": "Mais le seul tag analytics configure UA-⟦1⟧-⟦2⟧, et Universal Analytics a cessé de traiter les données en juillet ⟦3⟧.",
  "But the Organization JSON-LD has only name and url: no logo, no sameAs.": "Mais le JSON-LD Organization n’a que name et url : pas de logo, pas de sameAs.",
@@ -1447,6 +1455,10 @@
  },
  "First fix: broken links.": {
   "text": "Premier correctif : liens brisés.",
+  "machine": true
+ },
+ "First fix: measurement.": {
+  "text": "Première solution : la mesure.",
   "machine": true
  },
  "First fix: noindex.": {
@@ -2738,6 +2750,14 @@
  },
  "Serve a ⟦1⟧ with a Sitemap: line.": "Servez un ⟦1⟧ avec une ligne « Sitemap: ».",
  "Serve the full chain: leaf plus intermediates.": "Servez la chaîne complète : certificat final et intermédiaires.",
+ "Serve the hero image in a modern format at the shown size, preload it, and cut render-blocking scripts.": {
+  "text": "Présentez l'image du héros dans un format moderne à la taille affichée, préchargez-la et supprimez les scripts bloquant le rendu.",
+  "machine": true
+ },
+ "Serve the hero image in a modern format at the shown size, preload it, and cut render-blocking…": {
+  "text": "Présentez l'image du héros dans un format moderne à la taille affichée, préchargez-la et supprimez le blocage du rendu…",
+  "machine": true
+ },
  "Serve WebP or AVIF from the CDN or image service; it is about ⟦1⟧ smaller than JPEG at the same quality.": {
   "text": "Servir WebP ou AVIF à partir du CDN ou du service d'image ; il est environ ⟦1⟧ plus petit que JPEG à qualité égale.",
   "machine": true
@@ -2844,8 +2864,16 @@
   "text": "Commencez ici : liens brisés.",
   "machine": true
  },
+ "Start here: consent.": {
+  "text": "Commencez ici : le consentement.",
+  "machine": true
+ },
  "Start here: measurement.": {
   "text": "Commencez ici : la mesure.",
+  "machine": true
+ },
+ "Start here: noindex.": {
+  "text": "Commencez ici : noindex.",
   "machine": true
  },
  "Start in report-only mode, read the reports, then enforce it.": "Commencez en mode report-only, lisez les rapports, puis appliquez la politique.",
@@ -2866,6 +2894,10 @@
  "Start with the home page and your ten most visited: one sentence each on what the reader will find.": "Commencez par la page d’accueil et vos dix pages les plus vues : une phrase chacune sur ce que le lecteur y trouvera.",
  "Start with the largest image on the first screen: size it, compress it, and preload it.": {
   "text": "Commencez par la plus grande image sur le premier écran : redimensionnez-la, compressez-la et préchargez-la.",
+  "machine": true
+ },
+ "Start with the largest image on the first screen: size it, compress it, and…": {
+  "text": "Commencez par l’image la plus grande du premier écran : redimensionnez-la, compressez-la, et…",
   "machine": true
  },
  "Start with the largest image on the first screen: size it, compress it…": {
@@ -3117,6 +3149,10 @@
  },
  "The miss: pinch-zoom.": {
   "text": "Le raté : pincer-zoomer.",
+  "machine": true
+ },
+ "The miss: real-user speed.": {
+  "text": "Le manque : la vitesse réelle de l'utilisateur.",
   "machine": true
  },
  "The miss: the viewport.": {
