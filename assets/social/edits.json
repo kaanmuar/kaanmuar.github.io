@@ -7822,6 +7822,28 @@
    "image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fcxp6b3955rvnk7asd1zg.png",
    "youtube": "",
    "cat": "Testing"
+  },
+  {
+   "id": "pick/20-seo-ai-search-experts-advice-for-2027-what-to-stop-doing-",
+   "date": "2026-12-21",
+   "lang": "en",
+   "title": "20 SEO & AI Search Experts’ Advice For 2027: What To Stop Doing & What To Do Instead via @sejournal, @theshelleywalsh",
+   "text": "We asked 20 SEO and AI search experts for the one thing to stop doing in 2027. Their answers favor fundamentals, honest measurement, and brand. The post 20 SEO & AI Search Experts’ Advice For 2027: What To Stop Doing & What To Do Instead appeared first on Search Engine Journal .\n\nVia Search Engine Journal, by Shelley Walsh, 2026-12-21.",
+   "url": "https://www.searchenginejournal.com/20-seo-experts-offer-their-advice-for-2027/601797/",
+   "image": "https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/seo-experts-advice-panel-sej.png",
+   "youtube": "",
+   "cat": "SEO"
+  },
+  {
+   "id": "pick/luxir-open-source-full-text-vector-and-faceted-search-with-a",
+   "date": "2026-12-21",
+   "lang": "en",
+   "title": "Luxir: Open-source, Full-text, vector and faceted search with analytics engine",
+   "text": "Via Hacker News, by kordlessagain, 2026-12-20.",
+   "url": "https://luxir.org/",
+   "image": "assets/share/qa-review-social.jpg",
+   "youtube": "",
+   "cat": "Analytics"
   }
  ],
  "decisions": {
@@ -8088,6 +8110,7 @@
   "5eee13b631e5": "approved",
   "5f4e1d59c536": "approved",
   "5f5748058e58": "approved",
+  "6050d272c671": "dismissed",
   "60da58d4f598": "approved",
   "611fc5a6c480": "approved",
   "61735a0a9780": "approved",
@@ -8426,6 +8449,7 @@
   "dc9770661a49": "approved",
   "dcb916d48569": "approved",
   "dd10a2c4f48f": "approved",
+  "dd6496af2160": "approved",
   "de155cee249b": "approved",
   "de46217d4215": "approved",
   "decec28734e0": "approved",
@@ -8472,6 +8496,7 @@
   "ed1b59dbbd2e": "approved",
   "ed263f954644": "approved",
   "ed95dd71902f": "approved",
+  "ee019a4af338": "approved",
   "ee79bf6f6933": "approved",
   "eeaab94bbbca": "approved",
   "ef1b00bc00ee": "approved",

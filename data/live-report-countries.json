@@ -9218,6 +9218,19 @@
    ],
    "at": "2026-12-04"
   },
+  "fort.exchange": {
+   "country": "BR",
+   "scope": "country",
+   "confidence": 1,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry BR",
+    "CNPJ printed",
+    "CNPJ printed (legal/contact page)",
+    "phone +55-11-91574-4067"
+   ],
+   "at": "2026-12-22"
+  },
   "fotoscaserasx.com": {
    "country": "",
    "scope": "worldwide",
@@ -13299,6 +13312,19 @@
    ],
    "at": "2026-11-13"
   },
+  "latabernalupulo.com": {
+   "country": "PR",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PR",
+    "phone +1-787-367-9519",
+    "locale es-PR",
+    "written in es, spoken in PR"
+   ],
+   "at": "2026-12-22"
+  },
   "latino.travel": {
    "country": "PA",
    "scope": "country",
@@ -14131,6 +14157,19 @@
     "address names CO (legal/contact page)"
    ],
    "at": "2026-12-13"
+  },
+  "marcosviveiroadvocacia.com": {
+   "country": "BR",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry BR",
+    "schema.org addressCountry BR (legal/contact page)",
+    "phone +5511973413643",
+    "phone +5511973413643 (legal/contact page)"
+   ],
+   "at": "2026-12-22"
   },
   "marinaestrella.com": {
    "country": "ES",
@@ -19952,6 +19991,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-13"
+  },
+  "santleste.com": {
+   "country": "BR",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry BR",
+    "schema.org addressCountry BR (legal/contact page)",
+    "phone +551127758937",
+    "phone +551127758937 (legal/contact page)"
+   ],
+   "at": "2026-12-22"
   },
   "savemyexams.com": {
    "country": "GB",

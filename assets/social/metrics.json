@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-21T20:36:27.692Z",
+ "updatedAt": "2026-12-22T00:36:29.362Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -2553,7 +2553,7 @@
     "comments": 1
    },
    "x": {
-    "impressions": 1
+    "impressions": 2
    }
   },
   "auto-2026-11-21/01-u-kfintech-com": {
@@ -2620,7 +2620,7 @@
     "likes": 1
    },
    "x": {
-    "impressions": 17
+    "impressions": 19
    }
   },
   "auto-2026-11-21/15-u-banquedesepreuves-com": {
@@ -2671,10 +2671,15 @@
     "views": 1
    },
    "x": {
-    "impressions": 2
+    "impressions": 5
    }
   },
   "auto-2026-11-21/33-u-bedrocklearning-org": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "auto-2026-11-21/38-u-benattiodontologia-com-br": {
    "telegram": {
     "views": 1
    }
@@ -4359,7 +4364,7 @@
     "views": 1
    },
    "x": {
-    "impressions": 6
+    "impressions": 7
    }
   },
   "auto-2026-12-11/12-u-kellogg-northwestern-edu": {
@@ -4481,7 +4486,7 @@
     "comments": 1
    },
    "x": {
-    "impressions": 12
+    "impressions": 13
    }
   },
   "auto-2026-12-12/08-u-ladentisterie-be": {
@@ -4660,7 +4665,7 @@
   },
   "auto-2026-12-13/09-u-looksharpstore-co-nz": {
    "x": {
-    "impressions": 5
+    "impressions": 6
    }
   },
   "auto-2026-12-13/09-u-lovechuka-com": {
@@ -4747,7 +4752,7 @@
     "views": 1
    },
    "x": {
-    "impressions": 4
+    "impressions": 6
    }
   },
   "auto-2026-12-15/02-u-labgrowth-com-br": {
@@ -4775,6 +4780,10 @@
    },
    "x": {
     "impressions": 3
+   },
+   "linkedin": {
+    "impressions": 1,
+    "comments": 1
    }
   },
   "auto-2026-12-16/01-u-multirental-cl": {
@@ -4785,7 +4794,7 @@
     "likes": 1
    },
    "x": {
-    "impressions": 2
+    "impressions": 3
    }
   },
   "auto-2026-12-16/02-u-multiservicios-de-pl-com": {
@@ -4817,7 +4826,7 @@
     "likes": 1
    },
    "x": {
-    "impressions": 4
+    "impressions": 6
    }
   },
   "auto-2026-12-16/06-u-myarubaguide-com": {
@@ -4831,6 +4840,10 @@
   "auto-2026-12-16/07-u-mundocelldecolombia-com": {
    "telegram": {
     "views": 1
+   },
+   "linkedin": {
+    "impressions": 1,
+    "comments": 1
    }
   },
   "auto-2026-12-16/08-u-murtexelectric-ca": {
@@ -4851,10 +4864,15 @@
     "views": 1
    },
    "x": {
-    "impressions": 1
+    "impressions": 2
    }
   },
   "auto-2026-12-16/11-u-mvr-bg": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "auto-2026-12-16/12-u-my-elektrik-de": {
    "telegram": {
     "views": 1
    }
@@ -4888,7 +4906,7 @@
     "likes": 1
    },
    "x": {
-    "impressions": 4
+    "impressions": 5
    }
   },
   "auto-2026-12-17/05-u-nh-collection-com": {
@@ -4896,7 +4914,7 @@
     "views": 1
    },
    "x": {
-    "impressions": 3
+    "impressions": 6
    }
   },
   "auto-2026-12-17/06-u-nh-hotels-com": {
@@ -4904,7 +4922,7 @@
     "views": 1
    },
    "x": {
-    "impressions": 2
+    "impressions": 5
    }
   },
   "auto-2026-12-17/07-u-newyorker-com": {
@@ -4913,6 +4931,11 @@
    }
   },
   "auto-2026-12-17/08-u-newyorkgeneraldentistry-com": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "auto-2026-12-17/09-u-nextdirect-com": {
    "telegram": {
     "views": 1
    }
@@ -4941,7 +4964,7 @@
     "likes": 1
    },
    "x": {
-    "impressions": 2
+    "impressions": 3
    }
   },
   "auto-2026-12-18/04-u-raihanaconsulting-com": {
@@ -4968,7 +4991,7 @@
     "views": 1
    },
    "x": {
-    "impressions": 4
+    "impressions": 6
    }
   },
   "auto-2026-12-19/02-u-lawnlove-com": {
@@ -4997,7 +5020,17 @@
     "views": 1
    }
   },
+  "auto-2026-12-20/03-u-pj-poder-judicial-go-cr": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-20/04-u-pkelectricnyc-com": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "auto-2026-12-20/10-u-plombier-paris18-fr": {
    "telegram": {
     "views": 1
    }
@@ -5127,7 +5160,7 @@
     "comments": 2
    },
    "x": {
-    "impressions": 3,
+    "impressions": 4,
     "comments": 1
    }
   },
@@ -6515,7 +6548,7 @@
    },
    "linkedin": {
     "impressions": 3,
-    "views": 1,
+    "views": 4,
     "comments": 1
    },
    "x": {
@@ -7471,7 +7504,7 @@
     "views": 1
    },
    "linkedin": {
-    "impressions": 3
+    "impressions": 5
    },
    "x": {
     "impressions": 3
@@ -7490,7 +7523,7 @@
     "views": 1
    },
    "x": {
-    "impressions": 1
+    "impressions": 2
    }
   },
   "runs-100/51-mintic": {
@@ -7498,10 +7531,15 @@
     "views": 1
    },
    "x": {
-    "impressions": 2
+    "impressions": 3
    }
   },
   "runs-100/52-cancilleria": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "runs-100/53-dane": {
    "telegram": {
     "views": 1
    }
@@ -8026,7 +8064,7 @@
     "impressions": 3
    },
    "telegram": {
-    "views": 428
+    "views": 429
    },
    "reddit": {
     "likes": 1
@@ -8404,17 +8442,17 @@
  },
  "pages": {
   "Facebook Page": {
-   "asked": 702,
-   "answered": 674,
-   "insights": 674,
-   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"AjxIb0KFzRk9VY5OoHrFwCP\"}"
+   "asked": 713,
+   "answered": 685,
+   "insights": 685,
+   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"AipTcFvHq3gMoOM_A76IIVV\"}"
   }
  },
  "channels": {
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2026-12-21T20:36:27.692Z",
+   "at": "2026-12-22T00:36:29.362Z",
    "history": [
     {
      "date": "2026-11-05",
@@ -8578,6 +8616,10 @@
     },
     {
      "date": "2026-12-21",
+     "members": 3
+    },
+    {
+     "date": "2026-12-22",
      "members": 3
     }
    ]
