@@ -404,6 +404,19 @@
    ],
    "at": "2026-11-12"
   },
+  "advcavalcanti.com": {
+   "country": "BR",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry BR",
+    "schema.org addressCountry BR (legal/contact page)",
+    "phone +55 (11) 95555-5786",
+    "phone +55 (11) 95555-5786 (legal/contact page)"
+   ],
+   "at": "2026-12-22"
+  },
   "aelf.org": {
    "country": "FR",
    "scope": "country",
@@ -4912,6 +4925,19 @@
    ],
    "at": "2026-11-09"
   },
+  "constantcircle.co": {
+   "country": "PT",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PT",
+    "phone +351912359214",
+    "locale pt-PT",
+    "locale pt-PT"
+   ],
+   "at": "2026-12-22"
+  },
   "constructoramercosur.com": {
    "country": "PA",
    "scope": "country",
@@ -5333,6 +5359,19 @@
    ],
    "at": "2026-12-14"
   },
+  "criticalsoftware.com": {
+   "country": "PT",
+   "scope": "country",
+   "confidence": 0.87,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PT",
+    "schema.org addressCountry PT (legal/contact page)",
+    "phone +351 239 989 100",
+    "phone +351 239 989 100 (legal/contact page)"
+   ],
+   "at": "2026-12-22"
+  },
   "crookedentalclinic.com": {
    "country": "ES",
    "scope": "country",
@@ -5476,6 +5515,19 @@
     "address names CY (legal/contact page)"
    ],
    "at": "2026-11-10"
+  },
+  "czarlisbonhotel.com": {
+   "country": "PT",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PT",
+    "phone +351 961 948 531",
+    "phone +351961948531 (legal/contact page)",
+    "address names PT"
+   ],
+   "at": "2026-12-22"
   },
   "czmobilehn.com": {
    "country": "HN",
@@ -9173,6 +9225,19 @@
    ],
    "at": "2026-11-17"
   },
+  "foodify.com": {
+   "country": "PL",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PL",
+    "phone +48455455405",
+    "phone +48455455405 (legal/contact page)",
+    "locale en-PL"
+   ],
+   "at": "2026-12-22"
+  },
   "footballpredictions.ai": {
    "country": "",
    "scope": "worldwide",
@@ -11791,6 +11856,17 @@
    ],
    "at": "2026-12-13"
   },
+  "infosistema.com": {
+   "country": "PT",
+   "scope": "country",
+   "confidence": 0.85,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PT",
+    "schema.org addressCountry PT (legal/contact page)"
+   ],
+   "at": "2026-12-22"
+  },
   "infotechtutoriais.com": {
    "country": "BR",
    "scope": "country",
@@ -13374,6 +13450,18 @@
    ],
    "at": "2026-11-15"
   },
+  "lcpark.com": {
+   "country": "PT",
+   "scope": "country",
+   "confidence": 0.88,
+   "by": "signals",
+   "evidence": [
+    "phone +351213502060",
+    "Google Maps link in PT",
+    "RDAP registrant in PT"
+   ],
+   "at": "2026-12-22"
+  },
   "leaders.jo": {
    "country": "JO",
    "scope": "country",
@@ -13734,6 +13822,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-10"
+  },
+  "loca-tudo.com": {
+   "country": "BR",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry BR",
+    "schema.org addressCountry BR (legal/contact page)",
+    "phone +55 16 3311-6323",
+    "phone +55 16 3311-6323 (legal/contact page)"
+   ],
+   "at": "2026-12-22"
   },
   "lodgy.app": {
    "country": "AR",
@@ -19328,6 +19429,17 @@
    ],
    "at": "2026-11-15"
   },
+  "revolutours.com": {
+   "country": "PT",
+   "scope": "country",
+   "confidence": 0.85,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PT",
+    "schema.org addressCountry PT (legal/contact page)"
+   ],
+   "at": "2026-12-22"
+  },
   "reykjavikfoto.is": {
    "country": "IS",
    "scope": "country",
@@ -20196,6 +20308,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-15"
+  },
+  "secretpatiolisbon.com": {
+   "country": "PT",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PT",
+    "phone +351937532538",
+    "Google Maps link in PT",
+    "address names PT"
+   ],
+   "at": "2026-12-22"
   },
   "seeff.com": {
    "country": "ZA",
@@ -22202,6 +22327,19 @@
    ],
    "at": "2026-11-17"
   },
+  "syone.com": {
+   "country": "PT",
+   "scope": "country",
+   "confidence": 0.93,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PT",
+    "schema.org addressCountry PT (legal/contact page)",
+    "phone +351-21-424-6710",
+    "phone +351-21-424-6710 (legal/contact page)"
+   ],
+   "at": "2026-12-22"
+  },
   "syria-scores.com": {
    "country": "SY",
    "scope": "country",
@@ -23461,6 +23599,19 @@
    ],
    "at": "2026-11-15"
   },
+  "transportemudanca.com": {
+   "country": "BR",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry BR",
+    "phone +5511927226593",
+    "locale pt-BR",
+    "locale pt-BR"
+   ],
+   "at": "2026-12-22"
+  },
   "transportes-ecuador.com": {
    "country": "EC",
    "scope": "country",
@@ -23725,6 +23876,19 @@
     "written in fr, spoken in FR"
    ],
    "at": "2026-11-09"
+  },
+  "turimhotels.com": {
+   "country": "PT",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    "phone +351300528051",
+    "phone +351300528051 (legal/contact page)",
+    "address names PT (legal/contact page)",
+    "locale pt-PT"
+   ],
+   "at": "2026-12-22"
   },
   "tusabogadosycontadores.co": {
    "country": "CO",
@@ -24941,6 +25105,19 @@
     "locale es-CL"
    ],
    "at": "2026-11-09"
+  },
+  "vortica.net": {
+   "country": "PT",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PT",
+    "schema.org addressCountry PT (legal/contact page)",
+    "phone +351961805318",
+    "phone +351961805318 (legal/contact page)"
+   ],
+   "at": "2026-12-22"
   },
   "voyeusesur.com": {
    "country": "BF",

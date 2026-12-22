@@ -1,403 +1,172 @@
 {
  "batch": "auto-2026-12-22",
- "at": "2026-12-22T07:09:55.072Z",
+ "at": "2026-12-22T16:25:31.578Z",
  "posts": [
   {
-   "id": "u-qphotels-com",
-   "host": "qphotels.com",
+   "id": "u-alver-cl",
+   "host": "alver.cl",
    "title": [
-    "qphotels.com: {overall}.",
-    "*The gap: AI crawler access.*"
+    "alver.cl: {overall}.",
+    "*The miss: broken links.*"
    ],
-   "body": "Every internal link that was opened answered, and model-training crawlers are blocked by choice. But 2 AI answer or search crawlers are blocked.",
-   "action": "Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training crawlers.",
-   "tags": [
-    "GEO",
-    "AISearch",
-    "RobotsTxt"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-22T00:22:45.503Z",
-   "pages": 20,
-   "overall": 69,
-   "areas": {
-    "SEO": 70,
-    "GEO": 55,
-    "Analytics": 100,
-    "Security": 45,
-    "Accessibility": 63,
-    "Performance": 89
-   },
-   "fixLines": [
-    "// GEO-01: AI answer and search crawlers may read…",
-    "expect(await res.text()).not.toMatch(new RegExp(\"^user-agent:\\\\s*(?:OAI-SearchBot|ChatGP"
-   ],
-   "caseId": "GEO-01",
-   "status": "pending"
-  },
-  {
-   "id": "u-qualtrics-com",
-   "host": "qualtrics.com",
-   "title": [
-    "qualtrics.com: {overall}.",
-    "*First fix: measurement.*"
-   ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking starts before the visitor chooses.",
-   "action": "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads. Block third-party embeds until the visitor agrees.",
-   "tags": [
-    "Analytics",
-    "QA",
-    "WebDev"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-22T00:23:48.829Z",
-   "pages": 20,
-   "overall": 72,
-   "areas": {
-    "SEO": 57,
-    "GEO": 88,
-    "Analytics": 67,
-    "Security": 69,
-    "Accessibility": 89,
-    "Performance": 62
-   },
-   "fixLines": [
-    "// AN-01: Analytics tags on www.qualtrics.com…",
-    "// expect(…) — open the report for the full Playwright sample"
-   ],
-   "caseId": "AN-01",
-   "status": "pending"
-  },
-  {
-   "id": "u-queenselectricianco-com",
-   "host": "queenselectricianco.com",
-   "title": [
-    "Scored {overall} of 100.",
-    "*The gap: accessibility.*"
-   ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But elements must have their visible text as part of their accessible name.",
-   "action": "Start the aria-label with the words that are visible on the control.",
-   "tags": [
-    "Accessibility",
-    "QA",
-    "WebDev"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-22T00:24:22.218Z",
-   "pages": 19,
-   "overall": 70,
-   "areas": {
-    "SEO": 70,
-    "GEO": 80,
-    "Analytics": 89,
-    "Security": 61,
-    "Accessibility": 37,
-    "Performance": 86
-   },
-   "fixLines": [
-    "Start the aria-label with the words that are visible on the control."
-   ],
-   "caseId": "",
-   "status": "pending"
-  },
-  {
-   "id": "u-quepasaaruba-com",
-   "host": "quepasaaruba.com",
-   "title": [
-    "quepasaaruba.com: {overall}.",
-    "*What slipped: search.*"
-   ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 2 search extract checks are open.",
-   "action": "Work through the listed checks: titles and descriptions, canonicals, links, sitemap, structured data, and share cards.",
+   "body": "Every external link that was checked answered, and AI answer and search crawlers may read the start page. But 1 internal link leads to an error.",
+   "action": "Check your own links after each release, and fix or redirect every one that answers 404.",
    "tags": [
     "SEO",
-    "QA",
-    "WebDev"
+    "BrokenLinks",
+    "QA"
    ],
    "scope": "Requested",
-   "fetchedAt": "2026-12-22T00:25:19.492Z",
-   "pages": 20,
-   "overall": 73,
+   "fetchedAt": "2026-12-22T16:07:00.029Z",
+   "pages": 5,
+   "overall": 62,
    "areas": {
-    "SEO": 61,
+    "SEO": 20,
     "GEO": 85,
     "Analytics": 89,
-    "Security": 39,
-    "Accessibility": 77,
-    "Performance": 94
+    "Security": 31,
+    "Accessibility": 71,
+    "Performance": 88
    },
    "fixLines": [
-    "Work through the listed checks: titles and descriptions, canonicals, links, sitemap, structured data, and share cards."
+    "// FN-06: Every page analyzed on alver.cl keeps…",
+    "// expect(…) — open the report for the full Playwright sample"
    ],
-   "caseId": "",
+   "caseId": "FN-06",
    "status": "pending"
   },
   {
-   "id": "u-questionfix-com",
-   "host": "questionfix.com",
+   "id": "u-aeyp-cl",
+   "host": "aeyp.cl",
    "title": [
-    "questionfix.com: {overall}.",
-    "*The gap: page titles.*"
+    "aeyp.cl: {overall}.",
+    "*First fix: meta descriptions.*"
    ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 1 page has no title.",
-   "action": "Give every page a unique title of about 60 characters: the page first, the site second.",
+   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But 4 pages have no meta description.",
+   "action": "Write a description of about 150 characters for each key page, so you choose the snippet, not the crawler.",
    "tags": [
     "SEO",
-    "Titles",
+    "MetaDescription",
     "SERP"
    ],
    "scope": "Requested",
-   "fetchedAt": "2026-12-22T00:30:43.044Z",
-   "pages": 17,
-   "overall": 42,
+   "fetchedAt": "2026-12-22T16:07:07.263Z",
+   "pages": 5,
+   "overall": 71,
    "areas": {
-    "SEO": 1,
+    "SEO": 59,
     "GEO": 77,
-    "Analytics": 84,
-    "Security": 54,
-    "Accessibility": 0,
-    "Performance": 39
-   },
-   "fixLines": [
-    "// FN-02: questionfix.com has a title",
-    "await page.goto(BASE + \"/\");",
-    "await expect(page).toHaveTitle(/\\S/);"
-   ],
-   "caseId": "FN-02",
-   "status": "pending"
-  },
-  {
-   "id": "u-questionsconnect-com",
-   "host": "questionsconnect.com",
-   "title": [
-    "questionsconnect.com: {overall}.",
-    "*What slipped: the page language.*"
-   ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But the start page does not declare its language.",
-   "action": "Set lang on the html element, so screen readers pronounce the page in the right language.",
-   "tags": [
-    "Accessibility",
-    "Lang",
-    "A11y"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-22T00:30:57.127Z",
-   "pages": 17,
-   "overall": 42,
-   "areas": {
-    "SEO": 1,
-    "GEO": 77,
-    "Analytics": 84,
-    "Security": 54,
-    "Accessibility": 0,
-    "Performance": 39
-   },
-   "fixLines": [
-    "// FN-04: The html element on…",
-    "await page.goto(BASE + \"/\");",
-    "await expect(page.locator(\"html\")).toHaveAttribute(\"lang\", /\\S/);"
-   ],
-   "caseId": "FN-04",
-   "status": "pending"
-  },
-  {
-   "id": "u-queue-it-com",
-   "host": "queue-it.com",
-   "title": [
-    "queue-it.com: {overall}.",
-    "*The miss: measurement.*"
-   ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking starts before the visitor chooses.",
-   "action": "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads. Block third-party embeds until the visitor agrees.",
-   "tags": [
-    "Analytics",
-    "QA",
-    "WebDev"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-22T00:31:20.488Z",
-   "pages": 20,
-   "overall": 60,
-   "areas": {
-    "SEO": 94,
-    "GEO": 85,
-    "Analytics": 0,
-    "Security": 61,
-    "Accessibility": 47,
-    "Performance": 61
-   },
-   "fixLines": [
-    "// AN-01: Analytics tags on queue-it.com wait…",
-    "// expect(…) — open the report for the full Playwright sample"
-   ],
-   "caseId": "AN-01",
-   "status": "pending"
-  },
-  {
-   "id": "u-quicklaunch-io",
-   "host": "quicklaunch.io",
-   "title": [
-    "quicklaunch.io: {overall}.",
-    "*The gap: search.*"
-   ],
-   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But 9 search extract checks are open.",
-   "action": "Work through the listed checks: titles and descriptions, canonicals, links, sitemap, structured data, and share cards.",
-   "tags": [
-    "SEO",
-    "QA",
-    "WebDev"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-22T00:32:03.370Z",
-   "pages": 13,
-   "overall": 35,
-   "areas": {
-    "SEO": 0,
-    "GEO": 85,
-    "Analytics": 0,
-    "Security": 38,
-    "Accessibility": 4,
+    "Analytics": 94,
+    "Security": 46,
+    "Accessibility": 80,
     "Performance": 77
    },
    "fixLines": [
-    "Work through the listed checks: titles and descriptions, canonicals, links, sitemap, structured data, and share cards."
+    "// CT-01: The meta description on aeyp.cl is…",
+    "await page.goto(BASE + \"/\");",
+    "const metas = page.locator('meta[name=\"description\"]');",
+    "expect(description.length).toBeGreaterThanOrEqual(50);",
+    "expect(description.length).toBeLessThanOrEqual(160);"
+   ],
+   "caseId": "CT-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-contrerascorrea-cl",
+   "host": "contrerascorrea.cl",
+   "title": [
+    "contrerascorrea.cl: {overall}.",
+    "*First fix: pinch-zoom.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But the viewport stops people from zooming.",
+   "action": "Remove maximum-scale and user-scalable=no from the viewport tag. People need to zoom.",
+   "tags": [
+    "Accessibility",
+    "Zoom",
+    "MobileUX"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-22T16:07:16.242Z",
+   "pages": 20,
+   "overall": 39,
+   "areas": {
+    "SEO": 4,
+    "GEO": 77,
+    "Analytics": 89,
+    "Security": 0,
+    "Accessibility": 18,
+    "Performance": 61
+   },
+   "fixLines": [
+    "Remove user-scalable=no and maximum-scale from the viewport tag."
    ],
    "caseId": "",
    "status": "pending"
   },
   {
-   "id": "u-quiz4success-com",
-   "host": "quiz4success.com",
+   "id": "u-portalchile-org",
+   "host": "portalchile.org",
    "title": [
-    "quiz4success.com: {overall}.",
-    "*First fix: AI crawler access.*"
+    "portalchile.org: {overall}.",
+    "*Start here: measurement.*"
    ],
-   "body": "Every internal link that was opened answered, and model-training crawlers are blocked by choice. But 5 AI answer or search crawlers are blocked.",
-   "action": "Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training crawlers.",
+   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But tracking starts before the visitor chooses.",
+   "action": "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads. Block third-party embeds until the visitor agrees.",
    "tags": [
-    "GEO",
-    "AISearch",
-    "RobotsTxt"
+    "Analytics",
+    "QA",
+    "WebDev"
    ],
    "scope": "Requested",
-   "fetchedAt": "2026-12-22T00:32:18.853Z",
-   "pages": 7,
-   "overall": 63,
-   "areas": {
-    "SEO": 48,
-    "GEO": 39,
-    "Analytics": 85,
-    "Security": 54,
-    "Accessibility": 76,
-    "Performance": 85
-   },
-   "fixLines": [
-    "// GEO-01: AI answer and search crawlers may read…",
-    "expect(await res.text()).not.toMatch(new RegExp(\"^user-agent:\\\\s*(?:OAI-SearchBot|ChatGP"
-   ],
-   "caseId": "GEO-01",
-   "status": "pending"
-  },
-  {
-   "id": "u-qwent-de",
-   "host": "qwent.de",
-   "title": [
-    "qwent.de: {overall}.",
-    "*What slipped: form labels.*"
-   ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 17 form controls have no label.",
-   "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
-   "tags": [
-    "Accessibility",
-    "Forms",
-    "A11y"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-22T00:32:53.079Z",
+   "fetchedAt": "2026-12-22T16:18:03.191Z",
    "pages": 20,
-   "overall": 56,
+   "overall": 68,
    "areas": {
-    "SEO": 94,
+    "SEO": 97,
     "GEO": 88,
-    "Analytics": 55,
-    "Security": 46,
-    "Accessibility": 8,
-    "Performance": 47
+    "Analytics": 32,
+    "Security": 61,
+    "Accessibility": 56,
+    "Performance": 69
    },
    "fixLines": [
-    "// FM-01: Fields on www.qwent.de have labels",
-    "await page.goto(BASE + \"/\");",
-    "expect(found).toBe(0);"
+    "// AN-01: Analytics tags on…",
+    "// expect(…) — open the report for the full Playwright sample"
    ],
-   "caseId": "FM-01",
+   "caseId": "AN-01",
    "status": "pending"
   },
   {
-   "id": "u-rabota-by",
-   "host": "rabota.by",
+   "id": "u-jpgestionspa-cl",
+   "host": "jpgestionspa.cl",
    "title": [
-    "rabota.by: {overall}.",
-    "*Start here: page titles.*"
+    "jpgestionspa.cl: {overall}.",
+    "*What slipped: broken links.*"
    ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 1 page has no title.",
-   "action": "Give every page a unique title of about 60 characters: the page first, the site second.",
+   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But 4 internal links lead to an error.",
+   "action": "Check your own links after each release, and fix or redirect every one that answers 404.",
    "tags": [
     "SEO",
-    "Titles",
-    "SERP"
+    "BrokenLinks",
+    "QA"
    ],
    "scope": "Requested",
-   "fetchedAt": "2026-12-22T00:35:28.706Z",
-   "pages": 20,
-   "overall": 42,
+   "fetchedAt": "2026-12-22T16:18:46.370Z",
+   "pages": 15,
+   "overall": 31,
    "areas": {
-    "SEO": 17,
-    "GEO": 61,
-    "Analytics": 89,
-    "Security": 39,
-    "Accessibility": 11,
-    "Performance": 47
-   },
-   "fixLines": [
-    "// FN-02: rabota.by has a title",
-    "await page.goto(BASE + \"/\");",
-    "await expect(page).toHaveTitle(/\\S/);"
-   ],
-   "caseId": "FN-02",
-   "status": "pending"
-  },
-  {
-   "id": "u-rada-gov-ua",
-   "host": "rada.gov.ua",
-   "title": [
-    "rada.gov.ua: {overall}.",
-    "*Start here: form labels.*"
-   ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 20 form controls have no label.",
-   "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
-   "tags": [
-    "Accessibility",
-    "Forms",
-    "A11y"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-22T00:36:01.469Z",
-   "pages": 20,
-   "overall": 39,
-   "areas": {
-    "SEO": 53,
+    "SEO": 9,
     "GEO": 77,
-    "Analytics": 59,
+    "Analytics": 48,
     "Security": 0,
     "Accessibility": 0,
-    "Performance": 54
+    "Performance": 61
    },
    "fixLines": [
-    "// FM-01: Fields on www.rada.gov.ua have labels",
-    "await page.goto(BASE + \"/\");",
-    "expect(found).toBe(0);"
+    "// FN-06: Every page analyzed on jpgestionspa.cl…",
+    "// expect(…) — open the report for the full Playwright sample"
    ],
-   "caseId": "FM-01",
+   "caseId": "FN-06",
    "status": "pending"
   }
  ]
