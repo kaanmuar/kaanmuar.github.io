@@ -1923,8 +1923,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122113896777532027",
     "at": "2026-12-22T20:32:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-22T20:31:15.143Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/29395553233412399/",
+    "checked": "2026-12-22T20:43:29.629Z"
    }
   ],
   "auto-2026-11-21/50-u-berlitz-com": [
@@ -5893,8 +5894,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122120377833532027",
     "at": "2026-12-22T20:32:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-22T20:31:27.747Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1215266987897771/",
+    "checked": "2026-12-22T20:43:29.629Z"
    }
   ],
   "auto-2026-12-17/11-u-netcare-co-za": [
@@ -6759,8 +6761,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122121000123532027",
     "at": "2026-12-22T20:32:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-22T20:31:27.748Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1747549343646165/",
+    "checked": "2026-12-22T20:43:29.629Z"
    }
   ],
   "auto-2026-12-20/06-u-peto-com-au": [
@@ -6950,8 +6953,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122121187671532027",
     "at": "2026-12-22T20:32:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-22T20:31:27.748Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1059711470506563/",
+    "checked": "2026-12-22T20:43:29.629Z"
    }
   ],
   "auto-2026-12-21/03-u-pmr-md": [
@@ -6971,8 +6975,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122121187701532027",
     "at": "2026-12-22T20:32:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-22T20:31:27.748Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/29607073505615753/",
+    "checked": "2026-12-22T20:43:29.629Z"
    }
   ],
   "auto-2026-12-21/04-u-pneusgom-re": [
@@ -7170,8 +7175,19 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122121438813532027",
     "at": "2026-12-23T19:15:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-22T20:43:34.845Z"
+   }
+  ],
+  "auto-2026-12-22/01-u-jelou-ai": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1079250285201654",
+    "at": "2026-12-23T19:15:00.000Z",
     "result": "queued",
-    "checked": "2026-12-22T20:31:27.748Z"
+    "checked": "2026-12-22T20:44:07.102Z"
    }
   ],
   "auto-2026-12-22/01-u-pzs-si": [
@@ -7202,8 +7218,19 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122121438843532027",
     "at": "2026-12-23T22:02:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-22T20:43:40.368Z"
+   }
+  ],
+  "auto-2026-12-22/02-u-kushkipagos-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2061968057810587",
+    "at": "2026-12-23T22:02:00.000Z",
     "result": "queued",
-    "checked": "2026-12-22T20:31:27.748Z"
+    "checked": "2026-12-22T20:44:17.600Z"
    }
   ],
   "auto-2026-12-22/02-u-puc-rio-br": [
@@ -7234,8 +7261,19 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122121438915532027",
     "at": "2026-12-23T22:02:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-22T20:43:45.886Z"
+   }
+  ],
+  "auto-2026-12-22/03-u-eidos-ai": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1175656115211043",
+    "at": "2026-12-23T22:02:00.000Z",
     "result": "queued",
-    "checked": "2026-12-22T20:31:27.748Z"
+    "checked": "2026-12-22T20:44:28.728Z"
    }
   ],
   "auto-2026-12-22/03-u-puertosalguero-com-ar": [
@@ -7266,8 +7304,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122121438999532027",
     "at": "2026-12-23T23:26:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-22T20:31:27.748Z"
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-22T20:43:50.827Z"
    }
   ],
   "auto-2026-12-22/04-u-puis-jeconnaitredieu-com": [
@@ -7298,8 +7337,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122121439107532027",
     "at": "2026-12-24T23:23:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-22T20:31:27.748Z"
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-22T20:43:56.444Z"
    }
   ],
   "auto-2026-12-22/05-u-pullmanauckland-co-nz": [
@@ -9094,8 +9134,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122113896915532027",
     "at": "2026-12-22T20:32:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-22T20:31:45.463Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1825622845045937/",
+    "checked": "2026-12-22T20:43:29.629Z"
    }
   ],
   "runs-100/64-falabella": [
