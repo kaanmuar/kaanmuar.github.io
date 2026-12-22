@@ -3486,10 +3486,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-22T13:01:33.056Z",
+    "at": "2026-12-22T14:58:39.729Z",
     "result": "failed",
     "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/auto-2026-11-21/story-33-u-bedrocklearning-org.jpg yet",
-    "checked": "2026-12-22T13:01:33.594Z"
+    "checked": "2026-12-22T14:58:39.979Z"
    },
    {
     "channel": "instagram",
@@ -3523,10 +3523,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-22T13:01:32.611Z",
+    "at": "2026-12-22T14:58:39.426Z",
     "result": "failed",
     "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/auto-2026-11-21/story-38-u-benattiodontologia-com-br.jpg yet",
-    "checked": "2026-12-22T13:01:33.056Z"
+    "checked": "2026-12-22T14:58:39.729Z"
    },
    {
     "channel": "instagram",
@@ -8619,6 +8619,26 @@
     "checked": "2026-12-22T05:31:54.383Z"
    }
   ],
+  "auto-2026-12-21/01-u-posta-hu": [
+   {
+    "channel": "bluesky",
+    "profile": "qalaburlreview.bsky.social",
+    "id": "at://did:plc:m6w6neqnvwnyvuzevryyuaft/app.bsky.feed.post/3n5bct6dmqn2v",
+    "at": "2026-12-22T14:57:27.222Z",
+    "result": "sent",
+    "url": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3n5bct6dmqn2v",
+    "checked": "2026-12-22T14:57:43.740Z"
+   },
+   {
+    "channel": "threads",
+    "profile": "threads.net/@qaurlreview",
+    "id": "18216733465371272",
+    "at": "2026-12-22T14:57:44.484Z",
+    "result": "sent",
+    "url": "https://www.threads.com/@qaurlreview/post/DhQUlhAAU7B",
+    "checked": "2026-12-22T14:58:38.356Z"
+   }
+  ],
   "blow-push-free-first-2026-12/01-free-01-once": [
    {
     "channel": "bluesky",
@@ -12002,10 +12022,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-22T13:01:32.104Z",
+    "at": "2026-12-22T14:58:39.173Z",
     "result": "failed",
     "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/runs-100/story-52-cancilleria.jpg yet",
-    "checked": "2026-12-22T13:01:32.611Z"
+    "checked": "2026-12-22T14:58:39.426Z"
    },
    {
     "channel": "instagram",
@@ -12039,10 +12059,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-22T13:01:33.594Z",
+    "at": "2026-12-22T14:58:39.979Z",
     "result": "failed",
     "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/runs-100/story-53-dane.jpg yet",
-    "checked": "2026-12-22T13:01:34.018Z"
+    "checked": "2026-12-22T14:58:40.251Z"
    },
    {
     "channel": "instagram",
