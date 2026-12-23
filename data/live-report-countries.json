@@ -2542,6 +2542,17 @@
    ],
    "at": "2026-11-09"
   },
+  "berguejewelry.com": {
+   "country": "PT",
+   "scope": "country",
+   "confidence": 0.85,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PT",
+    "schema.org addressCountry PT (legal/contact page)"
+   ],
+   "at": "2026-12-23"
+  },
   "berlin-klempner.com": {
    "country": "DE",
    "scope": "country",
@@ -3531,6 +3542,18 @@
    ],
    "at": "2026-11-09"
   },
+  "casadedesenho.com": {
+   "country": "PT",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PT",
+    "phone +351 912356507",
+    "written in pt, spoken in PT"
+   ],
+   "at": "2026-12-23"
+  },
   "casadimontecarlo.com": {
    "country": "PA",
    "scope": "country",
@@ -3938,6 +3961,18 @@
     "phone +44 2036677915"
    ],
    "at": "2026-11-09"
+  },
+  "cervetecalisboa.com": {
+   "country": "PT",
+   "scope": "country",
+   "confidence": 0.94,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PT",
+    "address names PT",
+    "written in pt, spoken in PT"
+   ],
+   "at": "2026-12-23"
   },
   "cgcoralisle.com": {
    "country": "BM",
@@ -7059,6 +7094,19 @@
    ],
    "at": "2026-11-16"
   },
+  "drmiguelmorgado.com": {
+   "country": "PT",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    "phone +351918065112",
+    "phone +351918065112 (legal/contact page)",
+    "RDAP registrant in PT",
+    "locale pt-PT"
+   ],
+   "at": "2026-12-23"
+  },
   "drsamuelmaximo.com": {
    "country": "MX",
    "scope": "country",
@@ -8829,6 +8877,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-16"
+  },
+  "farmaciaaltodosmoinhos.com": {
+   "country": "PT",
+   "scope": "country",
+   "confidence": 0.9,
+   "by": "signals",
+   "evidence": [
+    "phone + 351 926 539 383",
+    "phone + 351 926 539 383 (legal/contact page)",
+    "address names PT",
+    "RDAP registrant in PT"
+   ],
+   "at": "2026-12-23"
   },
   "farmaciacorona.com": {
    "country": "AR",
@@ -13566,6 +13627,19 @@
    ],
    "at": "2026-11-09"
   },
+  "learnportugueseinlisbon.com": {
+   "country": "PT",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PT",
+    "schema.org addressCountry PT (legal/contact page)",
+    "phone +351211944364",
+    "phone +351211944364 (legal/contact page)"
+   ],
+   "at": "2026-12-23"
+  },
   "lebane.app": {
    "country": "MX",
    "scope": "country",
@@ -14141,6 +14215,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-13"
+  },
+  "lusaschool.com": {
+   "country": "PT",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PT",
+    "schema.org addressCountry PT (legal/contact page)",
+    "phone +351213460985",
+    "phone +351213460985 (legal/contact page)"
+   ],
+   "at": "2026-12-23"
   },
   "luth.gov.ng": {
    "country": "NG",
@@ -14756,6 +14843,19 @@
     "in the CrUX top sites of HU only"
    ],
    "at": "2026-11-09"
+  },
+  "megotur.com": {
+   "country": "PT",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    "phone +351923538825",
+    "RDAP registrant in PT",
+    "locale pt-PT",
+    "written in pt, spoken in PT"
+   ],
+   "at": "2026-12-23"
   },
   "melapelacomics.com": {
    "country": "ES",
@@ -17162,6 +17262,19 @@
    ],
    "at": "2026-11-09"
   },
+  "palaciotancos.com": {
+   "country": "PT",
+   "scope": "country",
+   "confidence": 0.86,
+   "by": "signals",
+   "evidence": [
+    "phone +351212428001",
+    "phone +351212428001 (legal/contact page)",
+    "address names PT (legal/contact page)",
+    "RDAP registrant in PT"
+   ],
+   "at": "2026-12-23"
+  },
   "palau-royal-resort.com": {
    "country": "PW",
    "scope": "country",
@@ -17670,6 +17783,18 @@
     "address names FO (legal/contact page)"
    ],
    "at": "2026-11-15"
+  },
+  "pharmaandgo.com": {
+   "country": "PT",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PT",
+    "phone +351924986300",
+    "locale pt-PT"
+   ],
+   "at": "2026-12-23"
   },
   "philenews.com": {
    "country": "CY",

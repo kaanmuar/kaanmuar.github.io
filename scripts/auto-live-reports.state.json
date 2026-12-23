@@ -1,5 +1,5 @@
 {
- "since": "2026-12-23T00:20:28.331Z",
+ "since": "2026-12-23T11:01:33.763Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
@@ -1068,14 +1068,30 @@
   "remax.co.za": "2026-12-23",
   "remidental.com": "2026-12-23",
   "renaissance.com": "2026-12-23",
-  "renamix-bauservice.de": "2026-12-23"
+  "renamix-bauservice.de": "2026-12-23",
+  "rentennials.app": "2026-12-23",
+  "reporterlive.com": "2026-12-23",
+  "reptonalbarsha.org": "2026-12-23",
+  "reptondubai.org": "2026-12-23",
+  "rippling.com": "2026-12-23",
+  "resurtidora.mx": "2026-12-23",
+  "reverselookup.com": "2026-12-23",
+  "reykjavikfoto.is": "2026-12-23",
+  "rezlive.com": "2026-12-23",
+  "richfinservices.com": "2026-12-23",
+  "rik.cy": "2026-12-23",
+  "riorise.com": "2026-12-23"
  },
  "recent": [
-  "seo-schema-parse",
+  "pf-img-format",
+  "an-firing",
   "a11y-labels",
-  "pf-img-lazy",
-  "seo-schema-props",
-  "pf-img-size"
+  "seo-extract",
+  "geo-crawlers"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2026-12-23",
+  "count": 12,
+  "at": "2026-12-23T11:04:26.030Z"
+ }
 }

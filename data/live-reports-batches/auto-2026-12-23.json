@@ -1,13 +1,246 @@
 {
  "batch": "auto-2026-12-23",
- "at": "2026-12-23T00:22:52.579Z",
+ "at": "2026-12-23T11:04:25.936Z",
  "posts": [
   {
-   "id": "u-regionalstudies-com-pk",
-   "host": "regionalstudies.com.pk",
+   "id": "u-rentennials-app",
+   "host": "rentennials.app",
    "title": [
-    "regionalstudies.com.pk: {overall}.",
-    "*Start here: AI crawler access.*"
+    "rentennials.app: {overall}.",
+    "*What slipped: slipping Core Web Vitals.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But interaction to Next Paint got worse for real visitors over six months.",
+   "action": "Watch the six-month Chrome UX Report trend, and check each release against the week the line starts to rise.",
+   "tags": [
+    "WebPerformance",
+    "CoreWebVitals",
+    "CrUX"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-23T00:21:51.219Z",
+   "pages": 20,
+   "overall": 49,
+   "areas": {
+    "SEO": 85,
+    "GEO": 85,
+    "Analytics": 51,
+    "Security": 23,
+    "Accessibility": 0,
+    "Performance": 54
+   },
+   "fixLines": [
+    "// PF-02: Scripts and stylesheets on…",
+    "await page.goto(BASE + \"/\");",
+    "expect(found).toBeLessThanOrEqual(1);"
+   ],
+   "caseId": "PF-02",
+   "status": "pending"
+  },
+  {
+   "id": "u-reporterlive-com",
+   "host": "reporterlive.com",
+   "title": [
+    "reporterlive.com: {overall}.",
+    "*Start here: real-user speed.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But core Web Vitals fail for real visitors.",
+   "action": "Start with the largest image on the first screen: size it, compress it, and preload it.",
+   "tags": [
+    "WebPerformance",
+    "CoreWebVitals",
+    "LCP"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-23T00:24:12.211Z",
+   "pages": 20,
+   "overall": 54,
+   "areas": {
+    "SEO": 70,
+    "GEO": 77,
+    "Analytics": 85,
+    "Security": 0,
+    "Accessibility": 52,
+    "Performance": 55
+   },
+   "fixLines": [
+    "// VIS-01: Images on www.reporterlive.com reserve…",
+    "await page.goto(BASE + \"/\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "VIS-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-reptonalbarsha-org",
+   "host": "reptonalbarsha.org",
+   "title": [
+    "reptonalbarsha.org: {overall}.",
+    "*Start here: measurement.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But non-essential cookie boxes come pre-ticked.",
+   "action": "Leave every non-essential purpose box unticked until the visitor ticks it.",
+   "tags": [
+    "Analytics",
+    "QA",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-23T00:24:44.088Z",
+   "pages": 20,
+   "overall": 50,
+   "areas": {
+    "SEO": 73,
+    "GEO": 77,
+    "Analytics": 0,
+    "Security": 61,
+    "Accessibility": 10,
+    "Performance": 69
+   },
+   "fixLines": [
+    "// AN-01: Analytics tags on…",
+    "// expect(…) — open the report for the full Playwright sample"
+   ],
+   "caseId": "AN-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-reptondubai-org",
+   "host": "reptondubai.org",
+   "title": [
+    "reptondubai.org: {overall}.",
+    "*First fix: measurement.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But non-essential cookie boxes come pre-ticked.",
+   "action": "Leave every non-essential purpose box unticked until the visitor ticks it.",
+   "tags": [
+    "Analytics",
+    "QA",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-23T00:25:17.714Z",
+   "pages": 20,
+   "overall": 49,
+   "areas": {
+    "SEO": 65,
+    "GEO": 77,
+    "Analytics": 0,
+    "Security": 69,
+    "Accessibility": 0,
+    "Performance": 69
+   },
+   "fixLines": [
+    "// AN-01: Analytics tags on www.reptondubai.org…",
+    "// expect(…) — open the report for the full Playwright sample"
+   ],
+   "caseId": "AN-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-rippling-com",
+   "host": "rippling.com",
+   "title": [
+    "rippling.com: {overall}.",
+    "*Start here: consent.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking tags load with no consent tool in the page.",
+   "action": "Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.",
+   "tags": [
+    "Analytics",
+    "Privacy",
+    "GA4"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-23T00:31:15.822Z",
+   "pages": 20,
+   "overall": 57,
+   "areas": {
+    "SEO": 80,
+    "GEO": 85,
+    "Analytics": 70,
+    "Security": 0,
+    "Accessibility": 33,
+    "Performance": 85
+   },
+   "fixLines": [
+    "// PR-03: A consent notice on www.rippling.com…",
+    "await page.goto(BASE + \"/\");",
+    "expect(await page.evaluate((wait) => new Promise((resolve) => setTimeout(resolve, wait))"
+   ],
+   "caseId": "PR-03",
+   "status": "pending"
+  },
+  {
+   "id": "u-resurtidora-mx",
+   "host": "resurtidora.mx",
+   "title": [
+    "resurtidora.mx: {overall}.",
+    "*Start here: the chat button.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But the chat button covers a button on a phone.",
+   "action": "Keep the chat launcher clear of the cookie banner and call-to-action buttons on a phone.",
+   "tags": [
+    "Accessibility",
+    "MobileUX",
+    "Chatbots"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-23T00:34:17.517Z",
+   "pages": 20,
+   "overall": 35,
+   "areas": {
+    "SEO": 75,
+    "GEO": 77,
+    "Analytics": 36,
+    "Security": 0,
+    "Accessibility": 0,
+    "Performance": 32
+   },
+   "fixLines": [
+    "// CHAT-01: The chat button on www.resurtidora.mx…",
+    "// expect(…) — open the report for the full Playwright sample"
+   ],
+   "caseId": "CHAT-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-reverselookup-com",
+   "host": "reverselookup.com",
+   "title": [
+    "reverselookup.com: {overall}.",
+    "*First fix: pinch-zoom.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But the viewport stops people from zooming.",
+   "action": "Remove maximum-scale and user-scalable=no from the viewport tag. People need to zoom.",
+   "tags": [
+    "Accessibility",
+    "Zoom",
+    "MobileUX"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-23T00:36:05.719Z",
+   "pages": 20,
+   "overall": 53,
+   "areas": {
+    "SEO": 61,
+    "GEO": 77,
+    "Analytics": 9,
+    "Security": 46,
+    "Accessibility": 42,
+    "Performance": 77
+   },
+   "fixLines": [
+    "Remove user-scalable=no and maximum-scale from the viewport tag."
+   ],
+   "caseId": "",
+   "status": "pending"
+  },
+  {
+   "id": "u-reykjavikfoto-is",
+   "host": "reykjavikfoto.is",
+   "title": [
+    "reykjavikfoto.is: {overall}.",
+    "*The miss: AI crawler access.*"
    ],
    "body": "Every internal link that was opened answered, and model-training crawlers are blocked by choice. But 1 AI answer or search crawler is blocked.",
    "action": "Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training crawlers.",
@@ -17,16 +250,16 @@
     "RobotsTxt"
    ],
    "scope": "Requested",
-   "fetchedAt": "2026-12-23T00:01:09.607Z",
+   "fetchedAt": "2026-12-23T00:36:31.013Z",
    "pages": 20,
-   "overall": 50,
+   "overall": 43,
    "areas": {
-    "SEO": 62,
-    "GEO": 55,
-    "Analytics": 46,
-    "Security": 46,
-    "Accessibility": 26,
-    "Performance": 62
+    "SEO": 73,
+    "GEO": 47,
+    "Analytics": 74,
+    "Security": 0,
+    "Accessibility": 0,
+    "Performance": 77
    },
    "fixLines": [
     "// GEO-01: AI answer and search crawlers may read…",
@@ -36,13 +269,45 @@
    "status": "pending"
   },
   {
-   "id": "u-reifenleader-at",
-   "host": "reifenleader.at",
+   "id": "u-rezlive-com",
+   "host": "rezlive.com",
    "title": [
-    "reifenleader.at: {overall}.",
-    "*The gap: form labels.*"
+    "rezlive.com: {overall}.",
+    "*First fix: search.*"
    ],
-   "body": "Every internal link that was opened answered, and model-training crawlers are blocked by choice. But 35 form controls have no label.",
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 9 search extract checks are open.",
+   "action": "Work through the listed checks: titles and descriptions, canonicals, links, sitemap, structured data, and share cards.",
+   "tags": [
+    "SEO",
+    "QA",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-23T00:37:14.871Z",
+   "pages": 20,
+   "overall": 31,
+   "areas": {
+    "SEO": 9,
+    "GEO": 77,
+    "Analytics": 0,
+    "Security": 0,
+    "Accessibility": 24,
+    "Performance": 77
+   },
+   "fixLines": [
+    "Work through the listed checks: titles and descriptions, canonicals, links, sitemap, structured data, and share cards."
+   ],
+   "caseId": "",
+   "status": "pending"
+  },
+  {
+   "id": "u-richfinservices-com",
+   "host": "richfinservices.com",
+   "title": [
+    "richfinservices.com: {overall}.",
+    "*First fix: form labels.*"
+   ],
+   "body": "Every internal link that was opened answered, and model-training crawlers are blocked by choice. But 4 form controls have no label.",
    "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
    "tags": [
     "Accessibility",
@@ -50,99 +315,33 @@
     "A11y"
    ],
    "scope": "Requested",
-   "fetchedAt": "2026-12-23T00:02:37.728Z",
-   "pages": 20,
-   "overall": 62,
+   "fetchedAt": "2026-12-23T00:39:25.167Z",
+   "pages": 3,
+   "overall": 63,
    "areas": {
-    "SEO": 70,
-    "GEO": 47,
-    "Analytics": 92,
-    "Security": 69,
-    "Accessibility": 6,
-    "Performance": 91
+    "SEO": 78,
+    "GEO": 50,
+    "Analytics": 79,
+    "Security": 23,
+    "Accessibility": 70,
+    "Performance": 88
    },
    "fixLines": [
-    "// FM-01: Fields on…",
-    "await page.goto(BASE + \"/autoreifen/\");",
+    "// FM-01: Fields on www.richfinservices.com have…",
+    "await page.goto(BASE + \"/\");",
     "expect(found).toBe(0);"
    ],
    "caseId": "FM-01",
    "status": "pending"
   },
   {
-   "id": "u-relatedgroup-com",
-   "host": "relatedgroup.com",
+   "id": "u-rik-cy",
+   "host": "rik.cy",
    "title": [
-    "relatedgroup.com: {overall}.",
-    "*The gap: alt text.*"
+    "rik.cy: {overall}.",
+    "*What slipped: measurement.*"
    ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 314 images have no alt attribute.",
-   "action": "Describe what each image shows in its alt attribute, and use alt=\"\" on purely decorative ones.",
-   "tags": [
-    "Accessibility",
-    "A11y",
-    "WebDev"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-23T00:03:13.929Z",
-   "pages": 19,
-   "overall": 60,
-   "areas": {
-    "SEO": 61,
-    "GEO": 85,
-    "Analytics": 97,
-    "Security": 53,
-    "Accessibility": 0,
-    "Performance": 72
-   },
-   "fixLines": [
-    "// A11Y-01: Images on relatedgroup.com expose a…",
-    "await page.goto(BASE + \"/properties/baccarat/\");",
-    "expect(found).toBe(0);"
-   ],
-   "caseId": "A11Y-01",
-   "status": "pending"
-  },
-  {
-   "id": "u-relaxdental-net",
-   "host": "relaxdental.net",
-   "title": [
-    "relaxdental.net: {overall}.",
-    "*The gap: image formats.*"
-   ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 7 images are not served as WebP or AVIF.",
-   "action": "Serve WebP or AVIF from the CDN or image service; it is about 30% smaller than JPEG at the same quality.",
-   "tags": [
-    "WebPerformance",
-    "Images",
-    "WebP"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-23T00:04:27.216Z",
-   "pages": 8,
-   "overall": 76,
-   "areas": {
-    "SEO": 86,
-    "GEO": 77,
-    "Analytics": 62,
-    "Security": 61,
-    "Accessibility": 100,
-    "Performance": 69
-   },
-   "fixLines": [
-    "Serve WebP or AVIF through the CDN or image service, or with <picture> and a JPEG or PNG fallback."
-   ],
-   "caseId": "",
-   "status": "pending"
-  },
-  {
-   "id": "u-relevantmkt-com",
-   "host": "relevantmkt.com",
-   "title": [
-    "relevantmkt.com: {overall}.",
-    "*First fix: measurement.*"
-   ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking starts on load and no banner asks first.",
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking starts before the visitor chooses.",
    "action": "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads. Block third-party embeds until the visitor agrees.",
    "tags": [
     "Analytics",
@@ -150,255 +349,54 @@
     "WebDev"
    ],
    "scope": "Requested",
-   "fetchedAt": "2026-12-23T00:05:04.442Z",
-   "pages": 20,
-   "overall": 50,
+   "fetchedAt": "2026-12-23T00:39:48.380Z",
+   "pages": 11,
+   "overall": 47,
    "areas": {
-    "SEO": 91,
-    "GEO": 85,
-    "Analytics": 32,
-    "Security": 30,
+    "SEO": 67,
+    "GEO": 77,
+    "Analytics": 17,
+    "Security": 46,
     "Accessibility": 0,
-    "Performance": 62
+    "Performance": 69
    },
    "fixLines": [
-    "// AN-01: Analytics tags on relevantmkt.com wait…",
+    "// AN-01: Analytics tags on rik.cy wait for a…",
     "// expect(…) — open the report for the full Playwright sample"
    ],
    "caseId": "AN-01",
    "status": "pending"
   },
   {
-   "id": "u-remax-diamondrealty-guam-com",
-   "host": "remax-diamondrealty-guam.com",
+   "id": "u-riorise-com",
+   "host": "riorise.com",
    "title": [
-    "Scored {overall} of 100.",
-    "*Start here: consent.*"
+    "riorise.com: {overall}.",
+    "*What slipped: image formats.*"
    ],
-   "body": "Every external link that was checked answered, and AI answer and search crawlers may read the start page. But tracking tags load with no consent tool in the page.",
-   "action": "Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.",
-   "tags": [
-    "Analytics",
-    "Privacy",
-    "GA4"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-23T00:05:28.834Z",
-   "pages": 20,
-   "overall": 59,
-   "areas": {
-    "SEO": 45,
-    "GEO": 80,
-    "Analytics": 74,
-    "Security": 30,
-    "Accessibility": 48,
-    "Performance": 85
-   },
-   "fixLines": [
-    "// PR-03: A consent notice on…",
-    "await page.goto(BASE + \"/\");",
-    "expect(await page.evaluate((wait) => new Promise((resolve) => setTimeout(resolve, wait))"
-   ],
-   "caseId": "PR-03",
-   "status": "pending"
-  },
-  {
-   "id": "u-remax-exclusive-cl",
-   "host": "remax-exclusive.cl",
-   "title": [
-    "remax-exclusive.cl: {overall}.",
-    "*Start here: broken links.*"
-   ],
-   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But 16 internal links lead to an error.",
-   "action": "Check your own links after each release, and fix or redirect every one that answers 404.",
-   "tags": [
-    "SEO",
-    "BrokenLinks",
-    "QA"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-23T00:06:21.017Z",
-   "pages": 18,
-   "overall": 48,
-   "areas": {
-    "SEO": 0,
-    "GEO": 88,
-    "Analytics": 63,
-    "Security": 38,
-    "Accessibility": 58,
-    "Performance": 46
-   },
-   "fixLines": [
-    "// FN-06: Every page analyzed on…",
-    "// expect(…) — open the report for the full Playwright sample"
-   ],
-   "caseId": "FN-06",
-   "status": "pending"
-  },
-  {
-   "id": "u-remax-ca",
-   "host": "remax.ca",
-   "title": [
-    "remax.ca: {overall}.",
-    "*First fix: oversized images.*"
-   ],
-   "body": "Every external link that was checked answered, and AI answer and search crawlers may read the start page. But 10 images are more than twice the size shown.",
-   "action": "Resize images to at most twice the width they are shown at, and give phones smaller files with srcset.",
+   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But 15 images are not served as WebP or AVIF.",
+   "action": "Serve WebP or AVIF from the CDN or image service; it is about 30% smaller than JPEG at the same quality.",
    "tags": [
     "WebPerformance",
     "Images",
-    "PageWeight"
+    "WebP"
    ],
    "scope": "Requested",
-   "fetchedAt": "2026-12-23T00:07:25.907Z",
-   "pages": 20,
-   "overall": 60,
+   "fetchedAt": "2026-12-23T00:40:20.731Z",
+   "pages": 9,
+   "overall": 29,
    "areas": {
-    "SEO": 84,
-    "GEO": 85,
-    "Analytics": 48,
-    "Security": 30,
-    "Accessibility": 78,
-    "Performance": 38
-   },
-   "fixLines": [
-    "Resize images to at most twice the width they are shown at, and give phones smaller files with srcset and sizes."
-   ],
-   "caseId": "",
-   "status": "pending"
-  },
-  {
-   "id": "u-remax-co-za",
-   "host": "remax.co.za",
-   "title": [
-    "remax.co.za: {overall}.",
-    "*What slipped: schema fields.*"
-   ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 12 structured data items miss a property Google expects.",
-   "action": "Fill the required properties of each JSON-LD type, then test it in the Rich Results Test.",
-   "tags": [
-    "StructuredData",
-    "SEO",
-    "GEO"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-23T00:08:22.763Z",
-   "pages": 20,
-   "overall": 60,
-   "areas": {
-    "SEO": 61,
+    "SEO": 32,
     "GEO": 77,
-    "Analytics": 67,
-    "Security": 69,
+    "Analytics": 20,
+    "Security": 6,
     "Accessibility": 0,
-    "Performance": 85
+    "Performance": 39
    },
    "fixLines": [
-    "// CT-04: Structured data on www.remax.co.za is…",
-    "await page.goto(BASE + \"/\");",
-    "expect(found).toBeGreaterThanOrEqual(1);"
-   ],
-   "caseId": "CT-04",
-   "status": "pending"
-  },
-  {
-   "id": "u-remidental-com",
-   "host": "remidental.com",
-   "title": [
-    "remidental.com: {overall}.",
-    "*What slipped: lazy loading.*"
-   ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But the main image waits for lazy loading.",
-   "action": "Lazy-load images below the first screen, and never the main image.",
-   "tags": [
-    "WebPerformance",
-    "Images",
-    "LCP"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-23T00:10:06.187Z",
-   "pages": 20,
-   "overall": 48,
-   "areas": {
-    "SEO": 53,
-    "GEO": 85,
-    "Analytics": 62,
-    "Security": 0,
-    "Accessibility": 26,
-    "Performance": 72
-   },
-   "fixLines": [
-    "Remove loading=lazy from the main image and add fetchpriority=\"high\"."
+    "Serve WebP or AVIF through the CDN or image service, or with <picture> and a JPEG or PNG fallback."
    ],
    "caseId": "",
-   "status": "pending"
-  },
-  {
-   "id": "u-renaissance-com",
-   "host": "renaissance.com",
-   "title": [
-    "renaissance.com: {overall}.",
-    "*The gap: form labels.*"
-   ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 21 form controls have no label.",
-   "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
-   "tags": [
-    "Accessibility",
-    "Forms",
-    "A11y"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-23T00:10:51.210Z",
-   "pages": 20,
-   "overall": 56,
-   "areas": {
-    "SEO": 80,
-    "GEO": 85,
-    "Analytics": 89,
-    "Security": 40,
-    "Accessibility": 0,
-    "Performance": 54
-   },
-   "fixLines": [
-    "// FM-01: Fields on…",
-    "await page.goto(BASE + \"/products/assessment/\");",
-    "expect(found).toBe(0);"
-   ],
-   "caseId": "FM-01",
-   "status": "pending"
-  },
-  {
-   "id": "u-renamix-bauservice-de",
-   "host": "renamix-bauservice.de",
-   "title": [
-    "renamix-bauservice.de: {overall}.",
-    "*The gap: JSON-LD.*"
-   ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 20 JSON-LD blocks do not parse.",
-   "action": "Validate each JSON-LD block after every release. One stray comma hides all of it.",
-   "tags": [
-    "StructuredData",
-    "SEO",
-    "GEO"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-23T00:15:42.066Z",
-   "pages": 20,
-   "overall": 55,
-   "areas": {
-    "SEO": 56,
-    "GEO": 85,
-    "Analytics": 97,
-    "Security": 31,
-    "Accessibility": 21,
-    "Performance": 54
-   },
-   "fixLines": [
-    "// CT-04: Structured data on…",
-    "await page.goto(BASE + \"/\");",
-    "expect(found).toBeGreaterThanOrEqual(1);"
-   ],
-   "caseId": "CT-04",
    "status": "pending"
   }
  ]
