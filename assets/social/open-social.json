@@ -817,10 +817,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-23T21:11:48.289Z",
+    "at": "2026-12-23T21:21:41.098Z",
     "result": "failed",
     "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/auto-2026-11-02/story-03-u-efigas-com-co.jpg yet",
-    "checked": "2026-12-23T21:11:48.524Z"
+    "checked": "2026-12-23T21:21:41.527Z"
    },
    {
     "channel": "instagram",
@@ -3579,10 +3579,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-23T21:11:47.070Z",
+    "at": "2026-12-23T21:21:39.657Z",
     "result": "failed",
     "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/auto-2026-11-21/story-39-u-bendita-cl.jpg yet",
-    "checked": "2026-12-23T21:11:47.486Z"
+    "checked": "2026-12-23T21:21:40.118Z"
    },
    {
     "channel": "instagram",
@@ -3616,10 +3616,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-23T21:11:47.487Z",
+    "at": "2026-12-23T21:21:40.118Z",
     "result": "failed",
     "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/auto-2026-11-21/story-44-u-berlin-klimatechnik-de.jpg yet",
-    "checked": "2026-12-23T21:11:47.834Z"
+    "checked": "2026-12-23T21:21:40.592Z"
    },
    {
     "channel": "instagram",
@@ -3644,10 +3644,19 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-23T21:12:11.114Z",
+    "at": "2026-12-23T21:21:41.932Z",
     "result": "failed",
     "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/auto-2026-11-21/story-45-u-berlin-smile-de.jpg yet",
-    "checked": "2026-12-23T21:12:11.517Z"
+    "checked": "2026-12-23T21:21:42.223Z"
+   },
+   {
+    "channel": "instagram",
+    "profile": "instagram.com/qaurlreview",
+    "id": "18506009458129076",
+    "at": "2026-12-23T21:17:48.355Z",
+    "result": "sent",
+    "url": "https://www.instagram.com/reel/DhTk0B7hOSS/",
+    "checked": "2026-12-23T21:18:33.752Z"
    }
   ],
   "auto-2026-11-21/50-u-berlitz-com": [
@@ -8286,6 +8295,15 @@
     "result": "sent",
     "url": "https://www.instagram.com/stories/qaurlreview/4058746514129621326",
     "checked": "2026-12-23T21:12:00.911Z"
+   },
+   {
+    "channel": "instagram",
+    "profile": "instagram.com/qaurlreview",
+    "id": "18447349621179228",
+    "at": "2026-12-23T21:20:33.476Z",
+    "result": "sent",
+    "url": "https://www.instagram.com/reel/DhTlHvPzWco/",
+    "checked": "2026-12-23T21:21:38.595Z"
    }
   ],
   "auto-2026-12-18/01-u-publicisproduction-com": [
@@ -9097,6 +9115,15 @@
     "result": "sent",
     "url": "https://www.instagram.com/stories/qaurlreview/4058746613786307960",
     "checked": "2026-12-23T21:12:11.114Z"
+   },
+   {
+    "channel": "instagram",
+    "profile": "instagram.com/qaurlreview",
+    "id": "18131373418683912",
+    "at": "2026-12-23T21:18:33.753Z",
+    "result": "sent",
+    "url": "https://www.instagram.com/reel/DhTk8peJX-N/",
+    "checked": "2026-12-23T21:19:47.270Z"
    }
   ],
   "auto-2026-12-21/06-u-praxisdentanova-ch": [
@@ -9175,6 +9202,15 @@
     "result": "sent",
     "url": "https://www.instagram.com/stories/qaurlreview/4058717520316126285",
     "checked": "2026-12-23T20:14:22.719Z"
+   },
+   {
+    "channel": "instagram",
+    "profile": "instagram.com/qaurlreview",
+    "id": "18122957944814520",
+    "at": "2026-12-23T21:19:47.270Z",
+    "result": "sent",
+    "url": "https://www.instagram.com/reel/DhTlCV7KPUO/",
+    "checked": "2026-12-23T21:20:33.476Z"
    },
    {
     "channel": "threads",
@@ -12683,10 +12719,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-23T21:11:46.602Z",
+    "at": "2026-12-23T21:21:39.099Z",
     "result": "failed",
     "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/runs-100/story-54-procuraduria.jpg yet",
-    "checked": "2026-12-23T21:11:47.070Z"
+    "checked": "2026-12-23T21:21:39.657Z"
    },
    {
     "channel": "instagram",
@@ -12720,10 +12756,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-23T21:11:47.834Z",
+    "at": "2026-12-23T21:21:40.592Z",
     "result": "failed",
     "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/runs-100/story-55-icetex.jpg yet",
-    "checked": "2026-12-23T21:11:48.289Z"
+    "checked": "2026-12-23T21:21:41.098Z"
    },
    {
     "channel": "instagram",
@@ -12748,10 +12784,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-23T21:11:48.524Z",
+    "at": "2026-12-23T21:21:41.527Z",
     "result": "failed",
     "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/runs-100/story-56-icfes.jpg yet",
-    "checked": "2026-12-23T21:11:48.934Z"
+    "checked": "2026-12-23T21:21:41.931Z"
    },
    {
     "channel": "instagram",
