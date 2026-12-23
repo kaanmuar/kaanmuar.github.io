@@ -1092,9 +1092,5 @@
   "pf-img-format",
   "an-firing"
  ],
- "socialPending": {
-  "batch": "auto-2026-12-23",
-  "count": 3,
-  "at": "2026-12-23T18:12:25.762Z"
- }
+ "socialPending": null
 }

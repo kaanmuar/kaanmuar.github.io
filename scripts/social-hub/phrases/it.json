@@ -1006,6 +1006,10 @@
   "machine": true
  },
  "But three scripts sit in the ⟦1⟧ of /en without async or defer, so nothing paints until they load.": "Ma tre script stanno nel ⟦1⟧ di /en senza async né defer, quindi nulla viene disegnato finché non si caricano.",
+ "But tracking continues after Reject.": {
+  "text": "Ma il monitoraggio continua dopo il Rifiuto.",
+  "machine": true
+ },
  "But tracking starts before the visitor chooses.": {
   "text": "Ma il monitoraggio inizia prima che il visitatore scelga.",
   "machine": true
@@ -2002,6 +2006,10 @@
  "Manizales' visitors wait ⟦1⟧ s to see it.": "Chi visita Manizales aspetta ⟦1⟧ s per vederla.",
  "Many answer engines do not run JavaScript.": "Molti motori di risposta non eseguono JavaScript.",
  "Map CMS paths to public URLs.": "Mappa i percorsi del CMS sugli URL pubblici.",
+ "Map every tag in the consent tool to a category and block it until that category is accepted.": {
+  "text": "Mappa ogni tag nello strumento di consenso a una categoria e bloccalo finché tale categoria non viene accettata.",
+  "machine": true
+ },
  "Marie Haynes looked at ⟦1⟧ months of GA4 data across ⟦2⟧ sites and found that ChatGPT sent ⟦3⟧ of the traffic Google organic did.": "Marie Haynes ha esaminato ⟦1⟧ mesi di dati GA4 su ⟦2⟧ siti e ha scoperto che ChatGPT ha inviato ⟦3⟧ del traffico portato dalla ricerca organica di Google.",
  "Marie Haynes maps the opportunities most businesses are ignoring.": "Marie Haynes mappa le opportunità che la maggior parte delle aziende sta ignorando.",
  "Mark every cookie Secure and send Strict-Transport-Security.": "Segna ogni cookie come Secure e invia Strict-Transport-Security.",
