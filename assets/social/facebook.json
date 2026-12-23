@@ -1936,8 +1936,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122113896819532027",
     "at": "2026-12-22T21:54:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-22T21:23:32.610Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1109039715287657/",
+    "checked": "2026-12-23T01:25:49.139Z"
    }
   ],
   "auto-2026-11-21/51-u-bestdentist-com-au": [
@@ -5918,8 +5919,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122120377863532027",
     "at": "2026-12-22T21:54:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-22T21:23:47.744Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/4236417286491591/",
+    "checked": "2026-12-23T01:25:49.139Z"
    }
   ],
   "auto-2026-12-17/12-u-netgogroup-com": [
@@ -6785,8 +6787,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122121000237532027",
     "at": "2026-12-22T21:54:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-22T21:23:47.744Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1052363390469766/",
+    "checked": "2026-12-23T01:25:49.139Z"
    }
   ],
   "auto-2026-12-20/07-u-petshopdirect-com-au": [
@@ -6999,8 +7002,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122121187845532027",
     "at": "2026-12-22T21:54:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-22T21:23:47.745Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1574533621168807/",
+    "checked": "2026-12-23T01:25:49.139Z"
    }
   ],
   "auto-2026-12-21/05-u-policia-gob-pa": [
@@ -7104,8 +7108,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122121188193532027",
     "at": "2026-12-22T21:54:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-22T21:23:47.745Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/2231642927425794/",
+    "checked": "2026-12-23T01:25:49.139Z"
    }
   ],
   "auto-2026-12-21/10-u-poops-pl-ua": [
@@ -7507,6 +7512,126 @@
     "result": "failed",
     "error": "Dropped: this slug is no longer in the batch captions (#5416)",
     "checked": "2026-12-22T17:23:00.463Z"
+   }
+  ],
+  "auto-2026-12-23/01-u-regionalstudies-com-pk": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1755272735929143",
+    "at": "2026-12-24T20:35:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-23T01:26:00.691Z"
+   }
+  ],
+  "auto-2026-12-23/02-u-reifenleader-at": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2708481019584762",
+    "at": "2026-12-23T22:02:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-23T01:26:11.819Z"
+   }
+  ],
+  "auto-2026-12-23/03-u-relatedgroup-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2255470762037687",
+    "at": "2026-12-23T23:26:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-23T01:26:23.251Z"
+   }
+  ],
+  "auto-2026-12-23/04-u-relaxdental-net": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1185754617528514",
+    "at": "2026-12-24T23:23:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-23T01:26:34.267Z"
+   }
+  ],
+  "auto-2026-12-23/05-u-relevantmkt-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1492659059714600",
+    "at": "2026-12-24T17:46:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-23T01:26:44.282Z"
+   }
+  ],
+  "auto-2026-12-23/06-u-remax-diamondrealty-guam-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "3446379025571528",
+    "at": "2026-12-25T17:24:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-23T01:26:55.956Z"
+   }
+  ],
+  "auto-2026-12-23/07-u-remax-exclusive-cl": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1709133790653717",
+    "at": "2026-12-23T22:02:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-23T01:27:08.997Z"
+   }
+  ],
+  "auto-2026-12-23/08-u-remax-ca": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "29746595694970374",
+    "at": "2026-12-25T18:49:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-23T01:27:19.768Z"
+   }
+  ],
+  "auto-2026-12-23/09-u-remax-co-za": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1837484250854414",
+    "at": "2026-12-26T18:43:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-23T01:27:31.960Z"
+   }
+  ],
+  "auto-2026-12-23/10-u-remidental-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1204846108607052",
+    "at": "2026-12-26T20:08:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-23T01:27:46.896Z"
+   }
+  ],
+  "auto-2026-12-23/11-u-renaissance-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1323323779986777",
+    "at": "2026-12-27T20:53:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-23T01:27:58.040Z"
+   }
+  ],
+  "auto-2026-12-23/12-u-renamix-bauservice-de": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1620635783418830",
+    "at": "2026-12-27T22:18:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-23T01:28:12.157Z"
    }
   ],
   "battle-vs-2026-11/01-vs-seo-scorecard": [
@@ -7966,8 +8091,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122121463455532027",
     "at": "2026-12-22T22:21:28.000Z",
-    "result": "queued",
-    "checked": "2026-12-22T21:23:47.746Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/2130202881715814/",
+    "checked": "2026-12-23T01:25:49.139Z"
    }
   ],
   "evergreen-2026-11/12-myth-sitemap": [
@@ -8438,8 +8564,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122121463491532027",
     "at": "2026-12-22T22:51:37.000Z",
-    "result": "queued",
-    "checked": "2026-12-22T21:23:47.748Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1681155086787934/",
+    "checked": "2026-12-23T01:25:49.139Z"
    }
   ],
   "runs-100/05-unesco": [
@@ -9147,8 +9274,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122113897041532027",
     "at": "2026-12-22T21:54:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-22T21:23:47.749Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/2938449493201192/",
+    "checked": "2026-12-23T01:25:49.139Z"
    }
   ],
   "runs-100/65-eltiempo": [
