@@ -249,6 +249,19 @@ test('failing-job proposals carry the job names for Run again', () => {
 	assert.deepEqual(list.find((p) => p.key === 'job').jobs, ['sweepReviews', 'rivalSweep']);
 });
 
+test('jarvis and jarvisWatch run at 2GiB so a snapshot or hourly watch cannot OOM at 512MB (#5432)', () => {
+	const index = fs.readFileSync(path.join(__dirname, '../../functions/index.js'), 'utf8');
+	const watch = index.match(/exports\.jarvisWatch = scheduled\(\s*functions\.runWith\((\{[^}]+\})\)/);
+	const http = index.match(/exports\.jarvis = functions\s*\.runWith\((\{[^}]+\})\)/);
+	assert.ok(watch, 'jarvisWatch runWith');
+	assert.ok(http, 'jarvis runWith');
+	assert.match(watch[1], /memory: '2GiB'/);
+	assert.match(http[1], /memory: '2GiB'/);
+	assert.match(watch[1], /secrets: SECRETS\.jarvisWatch/);
+	assert.match(http[1], /secrets: SECRETS\.jarvis/);
+	assert.match(http[1], /maxInstances: 10/);
+});
+
 test("index.js runs the actions in jarvisWatch, logs clicked ops and shares the desk's release", () => {
 	const index = fs.readFileSync(path.join(__dirname, '../../functions/index.js'), 'utf8');
 	assert.match(index, /exports\.jarvisWatch = scheduled\([^]*?jarvisAutoActions\(\)/);
