@@ -8075,6 +8075,39 @@
    "image": "https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png",
    "youtube": "",
    "cat": "Security"
+  },
+  {
+   "id": "pick/why-agents-md-fails-at-accessibility-and-how-to-give-your-ai",
+   "date": "2026-12-22",
+   "lang": "en",
+   "title": "Why AGENTS.md fails at Accessibility (and How to give your AI Persistent Memory)",
+   "text": "AI coding agents like Claude Code, Cursor, or GitHub Copilot enable engineering teams to ship Vue and...\n\nVia DEV, by Aureldev - CodeKorico, 2026-12-21.",
+   "url": "https://dev.to/startupcafe/stop-letting-ai-agents-ship-inaccessible-ui-writing-an-agentsmd-for-accessibility-31nf",
+   "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F4uy7zf5dau0rh5f2znfd.jpg",
+   "youtube": "",
+   "cat": "Accessibility"
+  },
+  {
+   "id": "pick/stop-using-ai-to-fix-users-are-we-building-accessible-tools-",
+   "date": "2026-12-22",
+   "lang": "en",
+   "title": "Stop Using AI to \"Fix\" Users: Are We Building Accessible Tools or Just Enforcing a Default?",
+   "text": "I was scrolling through the #a11y tag on DEV.to when I came across this article by Rafael Ricardo...\n\nVia DEV, by Aureldev - CodeKorico, 2026-12-22.",
+   "url": "https://dev.to/startupcafe/stop-using-ai-to-fix-users-are-we-building-accessible-tools-or-just-enforcing-a-default-3nj0",
+   "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fw2xnupydinf8e5bhcrfa.png",
+   "youtube": "",
+   "cat": "Accessibility"
+  },
+  {
+   "id": "pick/w3c-invites-implementations-of-rdf-1-2-n-triples",
+   "date": "2026-12-22",
+   "lang": "en",
+   "title": "W3C invites implementations of RDF 1.2 N-Triples",
+   "text": "RDF 1.2 N-Triples introduces triple terms as a fourth kind of RDF term which can be used as the object of another triple, making it possible to make statements about other statements.\n\nVia W3C, 2026-12-22.",
+   "url": "https://www.w3.org/news/2026/w3c-invites-implementations-of-rdf-1-2-n-triples/",
+   "image": "https://www.w3.org/assets/website-2021/images/w3c-opengraph-image.png",
+   "youtube": "",
+   "cat": "Standards"
   }
  ],
  "decisions": {
@@ -8193,6 +8226,7 @@
   "25186026b0f9": "approved",
   "25237cd43784": "approved",
   "2541f6dd7f33": "approved",
+  "25e4a9ac9a4a": "approved",
   "25f118620034": "approved",
   "262ff087e1c8": "approved",
   "270215e8b5e2": "approved",
@@ -8202,6 +8236,7 @@
   "280bbf056f1c": "approved",
   "280e0d11da25": "approved",
   "288e4fd4ecfd": "approved",
+  "28bda568ec20": "approved",
   "28fd0b38c0fb": "approved",
   "291cd9d9bbf6": "approved",
   "291fdb90c314": "approved",
@@ -8229,6 +8264,7 @@
   "307cbe7862bd": "approved",
   "31dba62b0b30": "approved",
   "31de1bccd120": "approved",
+  "321c93954325": "approved",
   "327e48e2058d": "approved",
   "32e2a65cb58d": "approved",
   "335ae1e11a5d": "approved",

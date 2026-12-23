@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-22T23:12:04.881Z",
+ "updatedAt": "2026-12-23T00:31:44.848Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -2609,7 +2609,7 @@
     "views": 1
    },
    "x": {
-    "impressions": 62
+    "impressions": 63
    }
   },
   "auto-2026-11-21/14-u-bankofguam-com": {
@@ -2647,7 +2647,7 @@
     "likes": 1
    },
    "x": {
-    "impressions": 4
+    "impressions": 5
    }
   },
   "auto-2026-11-21/26-u-bci-cl": {
@@ -2671,7 +2671,7 @@
     "views": 1
    },
    "x": {
-    "impressions": 5
+    "impressions": 6
    }
   },
   "auto-2026-11-21/33-u-bedrocklearning-org": {
@@ -4190,7 +4190,7 @@
     "views": 1
    },
    "x": {
-    "impressions": 2
+    "impressions": 3
    }
   },
   "auto-2026-12-10/11-u-itsrever-com": {
@@ -4768,7 +4768,7 @@
     "likes": 1
    },
    "x": {
-    "impressions": 3
+    "impressions": 4
    }
   },
   "auto-2026-12-15/03-u-integrare-com-br": {
@@ -4877,7 +4877,7 @@
     "views": 1
    },
    "x": {
-    "impressions": 3
+    "impressions": 7
    }
   },
   "auto-2026-12-16/12-u-my-elektrik-de": {
@@ -4963,6 +4963,9 @@
    },
    "bluesky": {
     "likes": 1
+   },
+   "x": {
+    "impressions": 4
    }
   },
   "auto-2026-12-18/01-u-publicisproduction-com": {
@@ -5040,12 +5043,15 @@
     "views": 1
    },
    "x": {
-    "impressions": 2
+    "impressions": 4
    }
   },
   "auto-2026-12-20/01-u-pisshamster-com": {
    "telegram": {
     "views": 1
+   },
+   "x": {
+    "impressions": 7
    }
   },
   "auto-2026-12-20/02-u-pitt-edu": {
@@ -5061,7 +5067,7 @@
     "views": 1
    },
    "x": {
-    "impressions": 2
+    "impressions": 3
    },
    "bluesky": {
     "likes": 1
@@ -5085,16 +5091,27 @@
   "auto-2026-12-21/01-u-posta-hu": {
    "telegram": {
     "views": 1
+   },
+   "x": {
+    "impressions": 9
    }
   },
   "auto-2026-12-21/02-u-postermywall-com": {
    "telegram": {
     "views": 1
+   },
+   "x": {
+    "impressions": 1
    }
   },
   "auto-2026-12-21/03-u-postguam-com": {
    "telegram": {
     "views": 1
+   }
+  },
+  "auto-2026-12-22/03-u-puertosalguero-com-ar": {
+   "x": {
+    "impressions": 2
    }
   },
   "battle-vs-2026-11/01-vs-seo-scorecard": {
@@ -7609,7 +7626,7 @@
     "impressions": 1
    },
    "x": {
-    "impressions": 2
+    "impressions": 4
    }
   },
   "runs-100/53-dane": {
@@ -7623,6 +7640,9 @@
   "runs-100/54-procuraduria": {
    "telegram": {
     "views": 1
+   },
+   "x": {
+    "impressions": 4
    }
   },
   "runs-2026-10/01-govuk": {
@@ -8526,14 +8546,14 @@
    "asked": 722,
    "answered": 694,
    "insights": 694,
-   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"AdwASQeTzunZ07WrjER_CK_\"}"
+   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"AmKIfy0HrMsrbcuFREBE9Fz\"}"
   }
  },
  "channels": {
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2026-12-22T23:12:04.881Z",
+   "at": "2026-12-23T00:31:44.848Z",
    "history": [
     {
      "date": "2026-11-05",
@@ -8701,6 +8721,10 @@
     },
     {
      "date": "2026-12-22",
+     "members": 3
+    },
+    {
+     "date": "2026-12-23",
      "members": 3
     }
    ]

@@ -834,6 +834,19 @@
    ],
    "at": "2026-12-20"
   },
+  "alexandramatias.com": {
+   "country": "PT",
+   "scope": "country",
+   "confidence": 0.86,
+   "by": "signals",
+   "evidence": [
+    "phone +351211942585",
+    "phone +351211942585 (legal/contact page)",
+    "address names PT",
+    "address names PT (legal/contact page)"
+   ],
+   "at": "2026-12-23"
+  },
   "alexshop.me": {
    "country": "ME",
    "scope": "country",
@@ -1364,6 +1377,19 @@
    ],
    "at": "2026-11-09"
   },
+  "aoutrafacedalua.com": {
+   "country": "PT",
+   "scope": "country",
+   "confidence": 0.86,
+   "by": "signals",
+   "evidence": [
+    "phone +351218863430",
+    "phone +351218863430 (legal/contact page)",
+    "address names PT",
+    "address names PT (legal/contact page)"
+   ],
+   "at": "2026-12-23"
+  },
   "aoxx69.app": {
    "country": "TH",
    "scope": "country",
@@ -1608,6 +1634,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-13"
+  },
+  "armazemdasmalhas.com": {
+   "country": "PT",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PT",
+    "schema.org addressCountry PT (legal/contact page)",
+    "phone +351218145034",
+    "phone +351218145034 (legal/contact page)"
+   ],
+   "at": "2026-12-23"
   },
   "armoniahostal.com": {
    "country": "SV",
@@ -7134,6 +7173,19 @@
     "phone +353861249070 (legal/contact page)"
    ],
    "at": "2026-11-09"
+  },
+  "duquerestaurante.com": {
+   "country": "PT",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PT",
+    "phone +351213428579",
+    "locale pt-PT",
+    "written in pt, spoken in PT"
+   ],
+   "at": "2026-12-23"
   },
   "e-voucher.bg": {
    "country": "BG",
