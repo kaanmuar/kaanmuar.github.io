@@ -3306,6 +3306,17 @@
     "checked": "2026-12-23T06:20:35.964Z"
    }
   ],
+  "auto-2026-12-22/01-u-jelou-ai": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "549",
+    "at": "2026-12-23T20:14:23.408Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/549",
+    "checked": "2026-12-23T20:14:27.784Z"
+   }
+  ],
   "blow-push-free-first-2026-12/01-free-01-once": [
    {
     "channel": "telegram",
