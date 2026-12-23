@@ -1284,6 +1284,10 @@
   "text": "Pero el elemento más grande se pinta después de ⟦1⟧ s.",
   "machine": true
  },
+ "But the main image waits for lazy loading.": {
+  "text": "Pero la imagen principal espera una carga diferida.",
+  "machine": true
+ },
  "But the Main Page and the other ⟦1⟧ pages analyzed have no meta description, so search engines pick the snippet.": "Pero la Main Page y las otras ⟦1⟧ páginas analizadas no tienen meta description, así que los buscadores eligen el snippet.",
  "But the only analytics tag configures UA-⟦1⟧-⟦2⟧, and Universal Analytics stopped processing data by July ⟦3⟧.": "Pero la única etiqueta de analítica configura UA-⟦1⟧-⟦2⟧, y Universal Analytics dejó de procesar datos en julio de ⟦3⟧.",
  "But the Organization JSON-LD has only name and url: no logo, no sameAs.": "Pero el Organization en JSON-LD solo tiene name y url: ni logo ni sameAs.",
@@ -1711,6 +1715,10 @@
  "Decide per bot in ⟦1⟧: allow the answer engines you want to be…": "Decide bot por bot en ⟦1⟧: permite los motores de respuestas por los que quieres que…",
  "Decide per bot in ⟦1⟧: allow the answer engines you want…": {
   "text": "Decide por bot en ⟦1⟧: permite los motores de respuesta que quieras…",
+  "machine": true
+ },
+ "Decide per bot in ⟦1⟧: allow the answer engines you…": {
+  "text": "Decide por bot en ⟦1⟧: permite que los motores de respuesta...",
   "machine": true
  },
  "Declaring keywords dead is easy.": {
@@ -4263,6 +4271,10 @@
   "text": "Servir WebP o AVIF desde el CDN o servicio de imágenes; es aproximadamente ⟦1⟧ más pequeño que JPEG al mismo tiempo...",
   "machine": true
  },
+ "Serve WebP or AVIF from the CDN or image service; it is about ⟦1⟧ smaller than JPEG at…": {
+  "text": "Servir WebP o AVIF desde el CDN o servicio de imágenes; es aproximadamente ⟦1⟧ más pequeño que JPEG en...",
+  "machine": true
+ },
  "Serve WebP or AVIF from the CDN or image service; it is about ⟦1⟧ smaller than…": {
   "text": "Servir WebP o AVIF desde el CDN o servicio de imágenes; es aproximadamente ⟦1⟧ más pequeño que...",
   "machine": true
@@ -4434,12 +4446,20 @@
   "text": "Comience aquí: consentimiento.",
   "machine": true
  },
+ "Start here: lazy loading.": {
+  "text": "Comience aquí: carga diferida.",
+  "machine": true
+ },
  "Start here: measurement.": {
   "text": "Comience aquí: medición.",
   "machine": true
  },
  "Start here: noindex.": {
   "text": "Comience aquí: noindex.",
+  "machine": true
+ },
+ "Start here: schema fields.": {
+  "text": "Comience aquí: campos de esquema.",
   "machine": true
  },
  "Start here: search.": {
@@ -4779,12 +4799,20 @@
   "text": "El error: formar etiquetas.",
   "machine": true
  },
+ "The miss: image formats.": {
+  "text": "La señorita: formatos de imagen.",
+  "machine": true
+ },
  "The miss: measurement.": {
   "text": "El error: la medición.",
   "machine": true
  },
  "The miss: meta descriptions.": {
   "text": "La señorita: meta descripciones.",
+  "machine": true
+ },
+ "The miss: oversized images.": {
+  "text": "La señorita: imágenes de gran tamaño.",
   "machine": true
  },
  "The miss: pinch-zoom.": {

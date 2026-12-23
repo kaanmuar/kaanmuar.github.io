@@ -1077,9 +1077,5 @@
   "seo-schema-props",
   "pf-img-size"
  ],
- "socialPending": {
-  "batch": "auto-2026-12-23",
-  "count": 12,
-  "at": "2026-12-23T00:22:52.579Z"
- }
+ "socialPending": null
 }

@@ -938,6 +938,10 @@
   "text": "Mais le plus grand élément peint après ⟦1⟧ s.",
   "machine": true
  },
+ "But the main image waits for lazy loading.": {
+  "text": "Mais l’image principale attend un chargement paresseux.",
+  "machine": true
+ },
  "But the Main Page and the other ⟦1⟧ pages analyzed have no meta description, so search engines pick the snippet.": "Mais la Main Page et les ⟦1⟧ autres pages analysées n’ont pas de meta description : les moteurs choisissent l’extrait.",
  "But the only analytics tag configures UA-⟦1⟧-⟦2⟧, and Universal Analytics stopped processing data by July ⟦3⟧.": "Mais le seul tag analytics configure UA-⟦1⟧-⟦2⟧, et Universal Analytics a cessé de traiter les données en juillet ⟦3⟧.",
  "But the Organization JSON-LD has only name and url: no logo, no sameAs.": "Mais le JSON-LD Organization n’a que name et url : pas de logo, pas de sameAs.",
@@ -1256,6 +1260,10 @@
  "Decide per bot in ⟦1⟧: allow the answer engines you want to be…": "Décidez bot par bot dans ⟦1⟧ : autorisez les moteurs de réponse par lesquels vous voulez être…",
  "Decide per bot in ⟦1⟧: allow the answer engines you want…": {
   "text": "Choisissez par bot en ⟦1⟧ : autorisez les moteurs de réponse que vous souhaitez…",
+  "machine": true
+ },
+ "Decide per bot in ⟦1⟧: allow the answer engines you…": {
+  "text": "Décidez par bot en ⟦1⟧ : autorisez les moteurs de réponse que vous…",
   "machine": true
  },
  "Default both to denied where consent is required, and grant them on acceptance.": "Mettez les deux sur denied par défaut là où le consentement est requis, et accordez-les à l’acceptation.",
@@ -2774,6 +2782,10 @@
   "text": "Servir WebP ou AVIF à partir du CDN ou du service d'image ; il est en même temps environ ⟦1⟧ plus petit que JPEG…",
   "machine": true
  },
+ "Serve WebP or AVIF from the CDN or image service; it is about ⟦1⟧ smaller than JPEG at…": {
+  "text": "Servir WebP ou AVIF à partir du CDN ou du service d'image ; il est environ ⟦1⟧ plus petit que JPEG à…",
+  "machine": true
+ },
  "Serve WebP or AVIF from the CDN or image service; it is about ⟦1⟧ smaller than…": {
   "text": "Servir WebP ou AVIF à partir du CDN ou du service d'image ; c'est environ ⟦1⟧ plus petit que…",
   "machine": true
@@ -2880,12 +2892,20 @@
   "text": "Commencez ici : le consentement.",
   "machine": true
  },
+ "Start here: lazy loading.": {
+  "text": "Commencez ici : chargement paresseux.",
+  "machine": true
+ },
  "Start here: measurement.": {
   "text": "Commencez ici : la mesure.",
   "machine": true
  },
  "Start here: noindex.": {
   "text": "Commencez ici : noindex.",
+  "machine": true
+ },
+ "Start here: schema fields.": {
+  "text": "Commencez ici : champs de schéma.",
   "machine": true
  },
  "Start here: search.": {
@@ -3155,12 +3175,20 @@
   "text": "Le raté : les étiquettes de formulaire.",
   "machine": true
  },
+ "The miss: image formats.": {
+  "text": "Le raté : les formats d'images.",
+  "machine": true
+ },
  "The miss: measurement.": {
   "text": "Le raté : la mesure.",
   "machine": true
  },
  "The miss: meta descriptions.": {
   "text": "Le raté : méta descriptions.",
+  "machine": true
+ },
+ "The miss: oversized images.": {
+  "text": "Le raté : les images surdimensionnées.",
   "machine": true
  },
  "The miss: pinch-zoom.": {
