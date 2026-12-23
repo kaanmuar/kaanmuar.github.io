@@ -6,6 +6,7 @@
  */
 const crypto = require("crypto");
 const resilience = require("./http-resilience");
+const blocks = require("./account-blocks");
 
 const PROVIDERS = [
   { id: "email", label: "Email" },
@@ -151,6 +152,7 @@ async function startEmail(store, input) {
   const now = input.now || Date.now();
   const email = cleanEmail(input.email);
   if (!email) return fail(400, "Enter a valid email.", { field: "email" });
+  if (await blocks.isBlocked(store, email)) return blocks.blockedFailure();
   const device = deviceHash(input.deviceKey);
   if (!device) return fail(400, "This browser did not send its device key. Reload the page and try again.");
   const ip = String(input.ip || "").slice(0, 80);
@@ -211,6 +213,7 @@ async function providerSignIn(store, decoded, input) {
   if (!allowed) return fail(400, "This sign-in option is not open yet. Use email instead.");
   const email = cleanEmail(decoded.email);
   if (!email) return fail(400, "That account did not share an email address. Use email instead.");
+  if (await blocks.isBlocked(store, email)) return blocks.blockedFailure();
   const device = deviceHash(input.deviceKey);
   if (!device) return fail(400, "This browser did not send its device key. Reload the page and try again.");
   if (decoded.email_verified !== true) return { ok: false, status: 200, verifyEmail: true, email, provider, uid: String(decoded.uid || "") };
@@ -294,6 +297,11 @@ function profileFrom(decoded, reported, email) {
 
 async function openSession(store, input) {
   const now = input.now || Date.now();
+  if (await blocks.isBlocked(store, input.email)) return blocks.blockedFailure();
+  const linked = (input.profile && Array.isArray(input.profile.emails) ? input.profile.emails : []).slice(0, 5);
+  for (const other of linked) {
+    if (await blocks.isBlocked(store, other)) return blocks.blockedFailure();
+  }
   const session = crypto.randomBytes(32).toString("hex");
   const at = new Date(now).toISOString();
   await store.set("url_review_sessions", sha256Hex(session), {
@@ -332,6 +340,12 @@ async function checkSession(store, input) {
   if (!sameHash(deviceHash(input.deviceKey), row.deviceHash)) {
     return fail(401, "This sign-in belongs to another device. Sign in on this one to run a review here.", { signIn: true });
   }
+  if (await blocks.isBlocked(store, row.email)) {
+    try {
+      await store.remove("url_review_sessions", id);
+    } catch (error) {}
+    return blocks.blockedFailure();
+  }
   if (input.touch !== false) await store.set("url_review_sessions", id, { lastSeenAt: new Date(now).toISOString() });
   return { ok: true, email: row.email, provider: row.provider, uid: row.uid || "", sessionId: id };
 }
@@ -363,6 +377,7 @@ async function checkApiToken(store, rawToken, opts) {
   if (!row || !email || !apiToken.verifyStored(row, parsed.token)) {
     return fail(401, "That account API token is unknown or revoked.", { signIn: true, apiToken: true });
   }
+  if (await blocks.isBlocked(store, email)) return blocks.blockedFailure();
   const profile = (row.profile) || {};
   return {
     ok: true,
@@ -397,6 +412,7 @@ function ownsRun(row, email, device) {
 // Account API token (#3626) counts as that account for MCP/IDE clients.
 async function reportAccess(store, input, row, free, opts) {
   if (!row || !row.report || row.report.preview) return fail(404, "That report was not found.");
+  if (row.email && (await blocks.isBlocked(store, row.email))) return blocks.blockedFailure();
   const signedIn = await checkAuth(store, Object.assign({}, input, { touch: false }), (opts && opts.headers) || {}, opts);
   if (!signedIn.ok) return fail(401, "Sign in with the account that ran this report to read it in full.", { signIn: true, locked: true });
   if (!row.email || row.email !== signedIn.email) {
@@ -426,6 +442,7 @@ function sharedOpenStep(row, at) {
 async function claimRun(store, input) {
   const now = input.now || Date.now();
   const runId = cleanRunId(input.runId);
+  if (await blocks.isBlocked(store, input.email)) return blocks.blockedFailure();
   if (!runId) return { ok: true, runId: "" };
   const device = deviceHash(input.deviceKey);
   const row = await store.get("url_review_stops", runId);

@@ -44,6 +44,7 @@ function heldReason(record, unlisted) {
 	if (!host || !/^[a-z0-9.-]+\.[a-z]{2,}$/.test(host) || /^\d+(\.\d+){3}$/.test(host)) return 'not-public';
 	if (RESERVED.test(host) || under(host, OWN_HOSTS)) return 'own-or-test';
 	if (record.test === true) return 'test-run';
+	if (require('./account-blocks').seeded(record.email)) return 'blocked-account';
 	if (stagingGate.isStaging(record)) return 'staging';
 	if (record.unlisted === true) return 'asker-opted-out';
 	if (under(host, unlisted || [])) return 'unlisted';

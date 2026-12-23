@@ -6,10 +6,18 @@ service firebase.storage {
         && request.auth.token.email == 'kaanmuar@gmail.com';
     }
 
+    // Blocked accounts (#5438).
+    function blockedAccount() {
+      return request.auth != null
+        && request.auth.token.email is string
+        && request.auth.token.email.lower().matches('^(g\\.?i\\.?c\\.?o\\.?h\\.?i\\.?r\\.?o|i\\.?n\\.?g\\.?s\\.?o\\.?f\\.?g\\.?i\\.?c\\.?o\\.?h\\.?i\\.?r\\.?o)(\\+[^@]*)?@g(oogle)?mail\\.com$|^gina\\.higuera(\\+[^@]*)?@cun\\.edu\\.co$');
+    }
+
     match /attachments/{fileName} {
-      allow get: if true;
+      allow get: if !blockedAccount();
       allow list: if isOwner();
-      allow create: if request.resource.size < 5 * 1024 * 1024
+      allow create: if !blockedAccount()
+        && request.resource.size < 5 * 1024 * 1024
         && request.resource.contentType in [
           'application/pdf',
           'application/msword',

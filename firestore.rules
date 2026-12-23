@@ -6,6 +6,13 @@ service cloud.firestore {
         && request.auth.token.email == 'kaanmuar@gmail.com';
     }
 
+    // Blocked accounts (#5438): none of these may read or write anything.
+    function blockedAccount() {
+      return request.auth != null
+        && request.auth.token.email is string
+        && request.auth.token.email.lower().matches('^(g\\.?i\\.?c\\.?o\\.?h\\.?i\\.?r\\.?o|i\\.?n\\.?g\\.?s\\.?o\\.?f\\.?g\\.?i\\.?c\\.?o\\.?h\\.?i\\.?r\\.?o)(\\+[^@]*)?@g(oogle)?mail\\.com$|^gina\\.higuera(\\+[^@]*)?@cun\\.edu\\.co$');
+    }
+
     function only(keys) {
       return request.resource.data.keys().hasOnly(keys);
     }
@@ -39,13 +46,14 @@ service cloud.firestore {
     }
 
     match /testimonials/{id} {
-      allow get, list: if true;
+      allow get, list: if !blockedAccount();
       allow create, update, delete: if isOwner();
     }
 
     match /visits/{id} {
       allow get, list, update, delete: if false;
-      allow create: if only(['source', 'lang', 'referrerHost', 'createdAt'])
+      allow create: if !blockedAccount()
+        && only(['source', 'lang', 'referrerHost', 'createdAt'])
         && request.resource.data.source == 'cv'
         && request.resource.data.lang is string
         && request.resource.data.lang.size() <= 12
@@ -57,7 +65,8 @@ service cloud.firestore {
     match /site_events/{id} {
       allow get, list: if isOwner();
       allow update, delete: if false;
-      allow create: if only(['site', 'kind', 'name', 'label', 'lang', 'referrerHost', 'query', 'screen', 'page', 'title', 'timezone', 'languages', 'email', 'createdAt'])
+      allow create: if !blockedAccount()
+        && only(['site', 'kind', 'name', 'label', 'lang', 'referrerHost', 'query', 'screen', 'page', 'title', 'timezone', 'languages', 'email', 'createdAt'])
         && request.resource.data.site in ['cv', 'studio', 'lab', 'review']
         && (
           (request.resource.data.kind == 'visit' && request.resource.data.name in ['visit', 'sim_loaded'])
@@ -106,7 +115,7 @@ service cloud.firestore {
         && (!('title' in request.resource.data) || (request.resource.data.title is string && request.resource.data.title.size() <= 120))
         && (!('timezone' in request.resource.data) || (request.resource.data.timezone is string && request.resource.data.timezone.size() <= 60))
         && (!('languages' in request.resource.data) || (request.resource.data.languages is string && request.resource.data.languages.size() <= 80))
-        && (!('email' in request.resource.data) || (request.resource.data.email is string && request.resource.data.email.size() <= 120 && request.resource.data.email.matches('(?i)^[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}$')))
+        && (!('email' in request.resource.data) || (request.resource.data.email is string && request.resource.data.email.size() <= 120 && request.resource.data.email.matches('(?i)^[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}$') && !request.resource.data.email.lower().matches('^(g\\.?i\\.?c\\.?o\\.?h\\.?i\\.?r\\.?o|i\\.?n\\.?g\\.?s\\.?o\\.?f\\.?g\\.?i\\.?c\\.?o\\.?h\\.?i\\.?r\\.?o)(\\+[^@]*)?@g(oogle)?mail\\.com$|^gina\\.higuera(\\+[^@]*)?@cun\\.edu\\.co$')))
         && request.resource.data.createdAt == request.time;
     }
 
@@ -135,7 +144,7 @@ service cloud.firestore {
     }
 
     match /cvContent/{id} {
-      allow get: if true;
+      allow get: if !blockedAccount();
       allow list: if false;
       allow create, update, delete: if isOwner() && id == 'live';
     }
@@ -148,7 +157,7 @@ service cloud.firestore {
 
     // Read by scripts/build-social-hub.js without credentials; everything in it goes on the public hub.
     match /socialHub/{id} {
-      allow get: if true;
+      allow get: if !blockedAccount();
       allow list, delete: if false;
       allow create, update: if isOwner() && id == 'live'
         && only(['json', 'updatedAt'])

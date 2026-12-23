@@ -13,6 +13,27 @@ const { getAuth } = require('firebase-admin/auth');
 const { getStorage } = require('firebase-admin/storage');
 const sgMail = require('@sendgrid/mail');
 const mailRetry = require('./mail-retry');
+const accountBlocks = require('./account-blocks');
+// No mail goes to a blocked account (#5438).
+{
+	const sendMail = sgMail.send.bind(sgMail);
+	sgMail.send = async (message, isMultiple) => {
+		const messages = Array.isArray(message) ? message : [message];
+		const store = accountBlocks.firestoreStore(getFirestore());
+		const kept = [];
+		for (const m of messages) {
+			const to = m ? [].concat(m.to || []) : [];
+			let drop = false;
+			for (const t of to) {
+				const email = t && typeof t === 'object' ? t.email : t;
+				if (email && (await accountBlocks.isBlocked(store, email))) drop = true;
+			}
+			if (!drop) kept.push(m);
+		}
+		if (!kept.length) return [{ statusCode: 202, blocked: true }, {}];
+		return sendMail(Array.isArray(message) ? kept : kept[0], isMultiple);
+	};
+}
 
 // Initialize Firebase Admin SDK
 initializeApp();
@@ -493,6 +514,10 @@ exports.noteCvVisit = functions.runWith({ maxInstances: 10 }).https.onRequest(as
 		return;
 	}
 	const body = req.body || {};
+	if (body.email && (await accountBlocks.isBlocked(accountBlocks.firestoreStore(getFirestore()), body.email))) {
+		res.status(403).json({ error: accountBlocks.BLOCKED_MESSAGE, code: 'blocked' });
+		return;
+	}
 	const query = /^[A-Za-z0-9=&%_.?+-]{0,120}$/.test(String(body.query || '')) ? String(body.query || '') : '';
 	const userAgent = clip(req.get('user-agent'), 300);
 	const record = {
@@ -641,10 +666,11 @@ exports.submitGuardedForm = functions
 				if (!/^[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$/.test(email)) {
 					throw new functions.https.HttpsError('invalid-argument', 'Check the email.');
 				}
-				const blocked = await getFirestore()
-					.doc('blocked_senders/' + email)
-					.get();
-				if (blocked.exists) throw new functions.https.HttpsError('failed-precondition', 'Could not send.');
+				if (await accountBlocks.isBlocked(accountBlocks.firestoreStore(getFirestore()), email))
+					throw new functions.https.HttpsError('failed-precondition', 'Could not send.');
+				const caller = context.auth && context.auth.token && context.auth.token.email;
+				if (caller && (await accountBlocks.isBlocked(accountBlocks.firestoreStore(getFirestore()), caller)))
+					throw new functions.https.HttpsError('failed-precondition', 'Could not send.');
 			}
 			try {
 				const out = await fileUserIssueReport(payload, {
@@ -683,10 +709,11 @@ exports.submitGuardedForm = functions
 		if (!/^[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$/.test(email)) {
 			throw new functions.https.HttpsError('invalid-argument', 'Check the email.');
 		}
-		const blocked = await getFirestore()
-			.doc('blocked_senders/' + email)
-			.get();
-		if (blocked.exists) throw new functions.https.HttpsError('failed-precondition', 'Could not send.');
+		if (await accountBlocks.isBlocked(accountBlocks.firestoreStore(getFirestore()), email))
+			throw new functions.https.HttpsError('failed-precondition', 'Could not send.');
+		const caller = context.auth && context.auth.token && context.auth.token.email;
+		if (caller && (await accountBlocks.isBlocked(accountBlocks.firestoreStore(getFirestore()), caller)))
+			throw new functions.https.HttpsError('failed-precondition', 'Could not send.');
 		const name = cleanText(payload.name, 120);
 		if (name.length < 2) throw new functions.https.HttpsError('invalid-argument', 'Check the name.');
 
@@ -941,7 +968,8 @@ async function bookCall(body, req) {
 	const read = booking.readBooking(body, now);
 	if (!read.ok) return [400, read];
 	const b = read.value;
-	if ((await db.doc('blocked_senders/' + b.email).get()).exists) return [403, { ok: false, error: 'Could not book.' }];
+	if (await accountBlocks.isBlocked(accountBlocks.firestoreStore(db), b.email))
+		return [403, { ok: false, error: 'Could not book.' }];
 	const mine = await db.collection('bookings').where('email', '==', b.email).get();
 	const ahead = mine.docs.filter(
 		(d) => String((d.data() || {}).start || '') > new Date(now).toISOString() && (d.data() || {}).status !== 'cancelled'
@@ -1635,6 +1663,10 @@ exports.noteCvLead = functions.runWith({ maxInstances: 10, secrets: SECRETS.mail
 	const check = cvLeadEmail.isAcceptableLeadEmail(body.email);
 	if (!check.ok) {
 		res.status(400).json({ ok: false, error: 'Enter a real email address.', reason: check.reason });
+		return;
+	}
+	if (await accountBlocks.isBlocked(accountBlocks.firestoreStore(getFirestore()), check.email)) {
+		res.status(403).json({ ok: false, error: accountBlocks.BLOCKED_MESSAGE, code: 'blocked' });
 		return;
 	}
 	const action = /^(export|share|download)$/.test(String(body.action || '')) ? String(body.action) : 'export';
@@ -5569,6 +5601,8 @@ async function decideOwnerReply(ref, row, action, rawEmail, rawText) {
 // "unmatched". matchedOnly is for mail to qa@, where only mail that matches a notice is an owner's reply.
 async function takeOwnerReply(mail, auth, matchedOnly) {
 	const reply = ownerReplies.read(mail);
+	if (reply && reply.from && (await accountBlocks.isBlocked(accountBlocks.firestoreStore(getFirestore()), reply.from)))
+		return { id: '', outcome: 'blocked' };
 	if (matchedOnly && ownerReplies.OPERATORS.includes(reply.from)) return { id: '', outcome: 'operator' };
 	const { link, ref, notice } = await noticeForReply(reply);
 	if (matchedOnly && !ref && !link) return { id: '', outcome: 'unmatched' };
@@ -5893,6 +5927,7 @@ async function hasFreeRuns(email) {
 	if (!key) return false;
 	// Operator account: every report opens in full (paid disclosure) without a per-report unlock.
 	if (key === OWNER_EMAIL) return true;
+	if (accountBlocks.seeded(key)) return false;
 	const listed = String(process.env.FREE_RUN_EMAILS || '')
 		.split(',')
 		.map(freeRunKey)
@@ -7099,6 +7134,8 @@ async function loadVerifiedShare(req) {
 	if (!reviewSnap.exists) return { error: 'That report was not found.', status: 404 };
 	const data = reviewSnap.data() || {};
 	if (!data.report) return { error: 'That report was not found.', status: 404 };
+	if (await accountBlocks.isBlocked(accountBlocks.firestoreStore(db), data.email || shareRow.email))
+		return { error: accountBlocks.BLOCKED_MESSAGE, status: 403 };
 	return { ok: true, id, verified, data, shareRow };
 }
 
@@ -7892,6 +7929,17 @@ async function openPeerGroup(req, res) {
 	snaps.forEach((row) => {
 		if (row.exists) rows[row.id] = row.data();
 	});
+	const blockStore = accountBlocks.firestoreStore(db);
+	for (const row of Object.values(rows)) {
+		if (row && (await accountBlocks.isBlocked(blockStore, row.email))) {
+			res.status(403).json({ error: accountBlocks.BLOCKED_MESSAGE, code: 'blocked', blocked: true });
+			return;
+		}
+	}
+	if (doc.email && (await accountBlocks.isBlocked(blockStore, doc.email))) {
+		res.status(403).json({ error: accountBlocks.BLOCKED_MESSAGE, code: 'blocked', blocked: true });
+		return;
+	}
 	res.status(200).json(reviewPeers.payloadOf(id, doc, rows, viewer));
 }
 
@@ -8098,6 +8146,45 @@ async function reviewComparison(req, res, pathName, db, email) {
 	res.status(404).json({ error: 'Not found.' });
 }
 
+// Blocked accounts (#5438): refuse a request that names a blocked address, carries a blocked session, or opens a blocked
+// account's report. Desk routes stay open to the operator.
+async function refuseBlockedReviewRequest(req, res, pathName) {
+	if (pathName.indexOf('/desk') !== -1) return false;
+	const db = getFirestore();
+	const store = accountBlocks.firestoreStore(db);
+	const body = req.body && typeof req.body === 'object' ? req.body : {};
+	const query = req.query && typeof req.query === 'object' ? req.query : {};
+	let blocked = false;
+	try {
+		blocked = await accountBlocks.requestBlocked(store, { body, query }, {
+			sessionEmail: async (session) => {
+				const snap = await db.collection('url_review_sessions').doc(reviewAuth.sha256Hex(session)).get();
+				return snap.exists ? (snap.data() || {}).email || '' : '';
+			},
+			reportEmail: async (id) => {
+				const snap = await db.collection('url_reviews').doc(id).get();
+				return snap.exists ? (snap.data() || {}).email || '' : '';
+			},
+		});
+		if (!blocked) {
+			const apiToken = require('./url-review-api-token');
+			const token = apiToken.extractToken(body, req.headers || {});
+			if (token) {
+				const parsed = apiToken.parseToken(token);
+				const found = parsed ? await lookupApiTokenAccount(parsed.id) : null;
+				const email = found && found.email;
+				if (email && (await accountBlocks.isBlocked(store, email))) blocked = true;
+			}
+		}
+	} catch (error) {
+		console.error('Blocked-account check failed:', error && error.message);
+		blocked = accountBlocks.emailsIn(body, []).concat(accountBlocks.emailsIn(query, [])).some(accountBlocks.seeded);
+	}
+	if (!blocked) return false;
+	res.status(403).json({ ok: false, error: accountBlocks.BLOCKED_MESSAGE, code: 'blocked', blocked: true, signIn: true });
+	return true;
+}
+
 function reviewHeaders(req, res) {
 	res.set('Access-Control-Allow-Origin', reviewOrigin(req));
 	res.set('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
@@ -8129,6 +8216,7 @@ exports.reviewUrl = functions
 			await handleStripeWebhook(req, res, pathName.endsWith('/test') ? 'test' : 'live');
 			return;
 		}
+		if (await refuseBlockedReviewRequest(req, res, pathName)) return;
 		if (pathName.indexOf('/auth/') !== -1) {
 			try {
 				await reviewSignIn(req, res, pathName);
@@ -8847,6 +8935,10 @@ exports.reviewUrl = functions
 				res.status(404).send(customerMail.stopPage('en', 'gone'));
 				return;
 			}
+			if (await accountBlocks.isBlocked(accountBlocks.firestoreStore(getFirestore()), link.email)) {
+				res.status(403).send(customerMail.stopPage(link.lang || 'en', 'gone'));
+				return;
+			}
 			if (req.method !== 'POST') {
 				res.status(200).send(customerMail.stopPage(link.lang, 'ask'));
 				return;
@@ -9000,6 +9092,10 @@ exports.reviewUrl = functions
 				res.status(404).send(csat.csatPage('en', 'gone'));
 				return;
 			}
+			if (await accountBlocks.isBlocked(accountBlocks.firestoreStore(db), link.email)) {
+				res.status(403).send(csat.csatPage(csat.langOf(link.lang), 'gone'));
+				return;
+			}
 			const lang = csat.langOf(link.lang);
 			const host = String(link.host || '').trim() || 'your site';
 			const urls = csat.thanksUrls(lang, host, link.reviewId);
@@ -9085,6 +9181,10 @@ exports.reviewUrl = functions
 			const link = linkSnap && linkSnap.exists ? linkSnap.data() : null;
 			if (!link || !action) {
 				res.status(404).send(ownerMail.ownerPage('en', 'gone'));
+				return;
+			}
+			if (link.email && (await accountBlocks.isBlocked(accountBlocks.firestoreStore(db), link.email))) {
+				res.status(403).send(ownerMail.ownerPage(link.lang || 'en', 'gone'));
 				return;
 			}
 			if (req.method !== 'POST') {
@@ -11135,6 +11235,7 @@ exports.reviewRun = require('firebase-functions/v2/https').onRequest(
 			return;
 		}
 		const pathName = String(req.path || '/');
+		if (await refuseBlockedReviewRequest(req, res, pathName)) return;
 		if (req.method === 'POST' && pathName.endsWith('/review/preview')) {
 			await runSoftPreview(req, res);
 			return;
@@ -14422,6 +14523,10 @@ exports.mailInbound = functions
 		}
 		try {
 			const mail = mailInbound.read(req.body, req.query.alias);
+			if (mail && mail.fromEmail && (await accountBlocks.isBlocked(accountBlocks.firestoreStore(getFirestore()), mail.fromEmail))) {
+				res.status(200).send('blocked');
+				return;
+			}
 			if (mail.alias === mailHealth.CANARY) {
 				res
 					.status(200)
