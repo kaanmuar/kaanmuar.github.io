@@ -14050,7 +14050,7 @@ exports.jarvisIndexPush = scheduled(
 );
 
 exports.jarvisWatch = scheduled(
-	functions.runWith({ timeoutSeconds: 300, memory: '2GiB', secrets: SECRETS.jarvisWatch }),
+	functions.runWith({ timeoutSeconds: 300, memory: '2GB', secrets: SECRETS.jarvisWatch }),
 	'jarvisWatch',
 	async () => {
 		const up = await jarvisUptimeRun().catch(
@@ -14499,7 +14499,7 @@ exports.mailInbound = functions
 
 // A v1 instance serves one request at a time, and the admin page opens with several in parallel.
 exports.jarvis = functions
-	.runWith({ timeoutSeconds: 180, memory: '2GiB', maxInstances: 10, secrets: SECRETS.jarvis })
+	.runWith({ timeoutSeconds: 180, memory: '2GB', maxInstances: 10, secrets: SECRETS.jarvis })
 	.https.onRequest(async (req, res) => {
 		res.set('Access-Control-Allow-Origin', reviewOrigin(req));
 		res.set('Vary', 'Origin');
