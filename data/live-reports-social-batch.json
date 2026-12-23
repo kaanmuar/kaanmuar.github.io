@@ -1,0 +1,106 @@
+{
+ "batch": "auto-2026-12-23",
+ "at": "2026-12-23T18:12:25.761Z",
+ "posts": [
+  {
+   "id": "u-thoughtworks-com",
+   "host": "thoughtworks.com",
+   "title": [
+    "thoughtworks.com: {overall}.",
+    "*What slipped: oversized images.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 9 images are more than twice the size shown.",
+   "action": "Resize images to at most twice the width they are shown at, and give phones smaller files with srcset.",
+   "tags": [
+    "WebPerformance",
+    "Images",
+    "PageWeight"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-23T17:55:52.221Z",
+   "pages": 20,
+   "overall": 77,
+   "areas": {
+    "SEO": 72,
+    "GEO": 88,
+    "Analytics": 92,
+    "Security": 61,
+    "Accessibility": 79,
+    "Performance": 77
+   },
+   "fixLines": [
+    "Resize images to at most twice the width they are shown at, and give phones smaller files with srcset and sizes."
+   ],
+   "caseId": "",
+   "status": "pending"
+  },
+  {
+   "id": "u-mindera-com",
+   "host": "mindera.com",
+   "title": [
+    "mindera.com: {overall}.",
+    "*What slipped: real-user speed.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But core Web Vitals fail for real visitors.",
+   "action": "Start with the largest image on the first screen: size it, compress it, and preload it.",
+   "tags": [
+    "WebPerformance",
+    "CoreWebVitals",
+    "LCP"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-23T17:56:02.305Z",
+   "pages": 20,
+   "overall": 51,
+   "areas": {
+    "SEO": 67,
+    "GEO": 88,
+    "Analytics": 77,
+    "Security": 31,
+    "Accessibility": 0,
+    "Performance": 50
+   },
+   "fixLines": [
+    "// PF-01: mindera.com arrives inside an 800 ms…",
+    "expect(res.status()).toBeLessThan(400);",
+    "expect(Date.now() - started).toBeLessThan(800);",
+    "expect(body.length).toBeLessThan(1500000);"
+   ],
+   "caseId": "PF-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-endava-com",
+   "host": "endava.com",
+   "title": [
+    "endava.com: {overall}.",
+    "*First fix: measurement.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking continues after Reject.",
+   "action": "Map every tag in the consent tool to a category and block it until that category is accepted.",
+   "tags": [
+    "Analytics",
+    "QA",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-23T17:56:03.895Z",
+   "pages": 20,
+   "overall": 59,
+   "areas": {
+    "SEO": 100,
+    "GEO": 77,
+    "Analytics": 0,
+    "Security": 47,
+    "Accessibility": 37,
+    "Performance": 85
+   },
+   "fixLines": [
+    "// AN-01: Analytics tags on www.endava.com wait…",
+    "// expect(…) — open the report for the full Playwright sample"
+   ],
+   "caseId": "AN-01",
+   "status": "pending"
+  }
+ ]
+}

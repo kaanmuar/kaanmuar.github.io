@@ -1818,6 +1818,19 @@
    ],
    "at": "2026-11-09"
   },
+  "associacaosol.com": {
+   "country": "PT",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PT",
+    "phone +351 213 625 771",
+    "phone +351 213 625 771 (legal/contact page)",
+    "written in pt, spoken in PT"
+   ],
+   "at": "2026-12-23"
+  },
   "asunciontransfers.com": {
    "country": "PY",
    "scope": "country",
@@ -1982,6 +1995,19 @@
     "address names SV (legal/contact page)"
    ],
    "at": "2026-12-15"
+  },
+  "aus.berlin": {
+   "country": "DE",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry DE",
+    "schema.org addressCountry DE (legal/contact page)",
+    ".berlin is a city or region ending",
+    "phone +493097005640"
+   ],
+   "at": "2026-12-23"
   },
   "austincc.edu": {
    "country": "US",
@@ -4975,6 +5001,19 @@
     "written in es, spoken in ES"
    ],
    "at": "2026-11-11"
+  },
+  "confeitarianacional.com": {
+   "country": "PT",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PT",
+    "schema.org addressCountry PT (legal/contact page)",
+    "phone +351 213 424 470",
+    "phone +351 213 424 470 (legal/contact page)"
+   ],
+   "at": "2026-12-23"
   },
   "confidentalcr.com": {
    "country": "CR",
@@ -9120,6 +9159,18 @@
    ],
    "at": "2026-11-19"
   },
+  "fisidinamica.com": {
+   "country": "PT",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PT",
+    "phone +351 217 277 634 (legal/contact page)",
+    "written in pt, spoken in PT"
+   ],
+   "at": "2026-12-23"
+  },
   "fisiomedtc.com": {
    "country": "PA",
    "scope": "country",
@@ -10612,6 +10663,19 @@
     "phone +507 300-2222 (legal/contact page)"
    ],
    "at": "2026-12-05"
+  },
+  "grupoyour.com": {
+   "country": "PT",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PT",
+    "schema.org addressCountry PT (legal/contact page)",
+    "phone +351211950520",
+    "phone +351211950520 (legal/contact page)"
+   ],
+   "at": "2026-12-23"
   },
   "gsb.stanford.edu": {
    "country": "US",
@@ -13885,6 +13949,45 @@
    ],
    "at": "2026-11-17"
   },
+  "lisboa-japaneseheadspa.com": {
+   "country": "PT",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PT",
+    "phone +351925038833",
+    "address names PT",
+    "written in pt, spoken in PT"
+   ],
+   "at": "2026-12-23"
+  },
+  "lisbon-massage.com": {
+   "country": "PT",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PT",
+    "schema.org addressCountry PT (legal/contact page)",
+    "phone +351213150500",
+    "phone +351213150500 (legal/contact page)"
+   ],
+   "at": "2026-12-23"
+  },
+  "lisbonproject.org": {
+   "country": "PT",
+   "scope": "country",
+   "confidence": 0.94,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PT",
+    "phone +351 961 740 421",
+    "phone +351 961 740 421 (legal/contact page)",
+    "hreflang PT"
+   ],
+   "at": "2026-12-23"
+  },
   "lisbonsmile.com": {
    "country": "PT",
    "scope": "country",
@@ -14376,6 +14479,18 @@
     "in the CrUX top sites of KG only"
    ],
    "at": "2026-11-09"
+  },
+  "mandalay-spa.com": {
+   "country": "PT",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PT",
+    "phone +351 300 528 338",
+    "written in pt, spoken in PT"
+   ],
+   "at": "2026-12-23"
   },
   "mandelawashingtonfellowship.org": {
    "country": "US",
@@ -15160,6 +15275,19 @@
     "written in es, spoken in EC"
    ],
    "at": "2026-11-19"
+  },
+  "mindera.com": {
+   "country": "GB",
+   "scope": "country",
+   "confidence": 0.91,
+   "by": "signals",
+   "evidence": [
+    "registered in the UK printed (legal/contact page)",
+    "locale en-GB",
+    "locale en-GB (legal/contact page)",
+    "written in en, spoken in GB"
+   ],
+   "at": "2026-12-23"
   },
   "mindluster.com": {
    "country": "AF",
@@ -17468,6 +17596,18 @@
     "phone +595216594600 (legal/contact page)"
    ],
    "at": "2026-11-27"
+  },
+  "pastelariacamoes.eatbu.com": {
+   "country": "PT",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PT",
+    "phone +351213427065",
+    "address names PT"
+   ],
+   "at": "2026-12-23"
   },
   "patagonia-ar.com": {
    "country": "AR",
@@ -22997,6 +23137,19 @@
    ],
    "at": "2026-11-17"
   },
+  "terraheal.com": {
+   "country": "PT",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PT",
+    "schema.org addressCountry PT (legal/contact page)",
+    "NIPC printed",
+    "NIPC printed (legal/contact page)"
+   ],
+   "at": "2026-12-23"
+  },
   "terraza14.com": {
    "country": "GT",
    "scope": "country",
@@ -23102,6 +23255,19 @@
     "address names PA"
    ],
    "at": "2026-12-04"
+  },
+  "thebotanicalmassage.com": {
+   "country": "PT",
+   "scope": "country",
+   "confidence": 0.93,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PT",
+    "schema.org addressCountry PT (legal/contact page)",
+    "phone +351917777160",
+    "phone +351917777160 (legal/contact page)"
+   ],
+   "at": "2026-12-23"
   },
   "thebridge.tech": {
    "country": "ES",
@@ -24841,6 +25007,19 @@
     "written in es, spoken in DO"
    ],
    "at": "2026-12-08"
+  },
+  "venusspalisboa.com": {
+   "country": "PT",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PT",
+    "schema.org addressCountry PT (legal/contact page)",
+    "phone +351211389917",
+    "phone +351211389917 (legal/contact page)"
+   ],
+   "at": "2026-12-23"
   },
   "verywellhealth.com": {
    "country": "US",

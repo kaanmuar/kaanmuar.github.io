@@ -1,5 +1,5 @@
 {
- "since": "2026-12-23T11:01:33.763Z",
+ "since": "2026-12-23T18:01:09.229Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
@@ -1080,14 +1080,21 @@
   "rezlive.com": "2026-12-23",
   "richfinservices.com": "2026-12-23",
   "rik.cy": "2026-12-23",
-  "riorise.com": "2026-12-23"
+  "riorise.com": "2026-12-23",
+  "thoughtworks.com": "2026-12-23",
+  "mindera.com": "2026-12-23",
+  "endava.com": "2026-12-23"
  },
  "recent": [
+  "an-reject",
+  "pf-field",
+  "pf-img-size",
   "pf-img-format",
-  "an-firing",
-  "a11y-labels",
-  "seo-extract",
-  "geo-crawlers"
+  "an-firing"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2026-12-23",
+  "count": 3,
+  "at": "2026-12-23T18:12:25.762Z"
+ }
 }
