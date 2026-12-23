@@ -821,6 +821,26 @@ Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/39-u-bendita-cl.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
+      <title>berlin-klimatechnik.de: 45. El punto débil: HSTS.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-21/44-u-berlin-klimatechnik-de-es.html</link>
+      <guid isPermaLink="false">auto-2026-11-21/44-u-berlin-klimatechnik-de-es</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Revisión de sitio</category>
+      <category>Requested</category>
+      <description>Cada página tiene título, y los rastreadores de búsqueda y de respuestas con IA pueden leer la página de inicio. Pero no se envía HSTS.
+
+Conclusión: Envía Strict-Transport-Security con un max-age de al menos un año, para que los navegadores no vuelvan a probar http sin cifrar.
+
+Un análisis automatizado de páginas públicas el 21 de noviembre de 2026, solicitado a través de QA-lab URL Review. Un análisis inicial, no una decisión final.
+Informe: https://carlosandmunoz.com/qa-review.html?live=u-berlin-klimatechnik-de
+
+Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #CyberSecurity #DevOps #QA #HSTS #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/44-u-berlin-klimatechnik-de.jpg" length="233896" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/44-u-berlin-klimatechnik-de.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
       <title>bonddental.co.uk: 59. El punto débil: HSTS.</title>
       <link>https://carlosandmunoz.com/social/auto-2026-11-22/29-u-bonddental-co-uk-es.html</link>
       <guid isPermaLink="false">auto-2026-11-22/29-u-bonddental-co-uk-es</guid>
@@ -979,26 +999,6 @@ Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
 #SEO #SoftwareTesting #Automation #QA #MetaDescription #QAlab</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/02-u-pitt-edu.jpg" length="209625" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/02-u-pitt-edu.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Anotó 45 de 100. La brecha: la velocidad del usuario real.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-20/03-u-pj-poder-judicial-go-cr-es.html</link>
-      <guid isPermaLink="false">auto-2026-12-20/03-u-pj-poder-judicial-go-cr-es</guid>
-      <pubDate>Mon, 21 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Revisión de sitio</category>
-      <category>Requested</category>
-      <description>Todos los enlaces internos abiertos respondieron, y los rastreadores de búsqueda y de respuestas con IA pueden leer la página de inicio. Pero los Web Vitals centrales fallan para los visitantes reales.
-
-Aplica esto: Comience con la imagen más grande en la primera pantalla: dimensione, comprímala y precárguela.
-
-Un análisis automatizado de páginas públicas el 20 de diciembre de 2026, solicitado a través de QA-lab URL Review. Un análisis inicial, no una decisión final.
-Informe completo: https://carlosandmunoz.com/qa-review.html?live=u-pj-poder-judicial-go-cr
-
-Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
-
-#WebPerformance #SRE #SoftwareTesting #QA #CoreWebVitals #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/03-u-pj-poder-judicial-go-cr.jpg" length="194078" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/03-u-pj-poder-judicial-go-cr.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

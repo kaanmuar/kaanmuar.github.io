@@ -1222,6 +1222,16 @@
     "checked": "2026-12-22T20:41:45.035Z"
    }
   ],
+  "auto-2026-11-21/44-u-berlin-klimatechnik-de": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "at": "2026-12-23T01:28:27.964Z",
+    "result": "failed",
+    "error": "Telegram sendVideo 429: Too Many Requests: retry after 41",
+    "checked": "2026-12-23T01:28:32.166Z"
+   }
+  ],
   "auto-2026-11-22/01-u-haj-gov-bh": [
    {
     "channel": "telegram",
@@ -3053,6 +3063,16 @@
     "checked": "2026-12-22T20:41:47.830Z"
    }
   ],
+  "auto-2026-12-17/11-u-nibo-com-br": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "at": "2026-12-23T01:28:32.166Z",
+    "result": "failed",
+    "error": "Telegram sendVideo 429: Too Many Requests: retry after 40",
+    "checked": "2026-12-23T01:28:33.278Z"
+   }
+  ],
   "auto-2026-12-18/01-u-publicisproduction-com": [
    {
     "channel": "telegram",
@@ -3207,6 +3227,16 @@
     "checked": "2026-12-22T20:42:04.885Z"
    }
   ],
+  "auto-2026-12-20/06-u-plenti-com-co": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "at": "2026-12-23T01:28:33.278Z",
+    "result": "failed",
+    "error": "Telegram sendVideo 429: Too Many Requests: retry after 39",
+    "checked": "2026-12-23T01:28:34.125Z"
+   }
+  ],
   "auto-2026-12-20/10-u-plombier-paris18-fr": [
    {
     "channel": "telegram",
@@ -3249,6 +3279,26 @@
     "result": "sent",
     "url": "https://t.me/qalab_live/540",
     "checked": "2026-12-22T20:42:10.583Z"
+   }
+  ],
+  "auto-2026-12-21/04-u-powerelectricnyinc-com": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "at": "2026-12-23T01:28:34.125Z",
+    "result": "failed",
+    "error": "Telegram sendVideo 429: Too Many Requests: retry after 38",
+    "checked": "2026-12-23T01:28:35.273Z"
+   }
+  ],
+  "auto-2026-12-21/09-u-prensa-com": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "at": "2026-12-23T01:28:35.273Z",
+    "result": "failed",
+    "error": "Telegram sendVideo 429: Too Many Requests: retry after 37",
+    "checked": "2026-12-23T01:28:36.738Z"
    }
   ],
   "blow-push-free-first-2026-12/01-free-01-once": [
@@ -5103,6 +5153,16 @@
     "result": "sent",
     "url": "https://t.me/qalab_live/541",
     "checked": "2026-12-22T20:42:13.647Z"
+   }
+  ],
+  "runs-100/55-icetex": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "at": "2026-12-23T01:28:36.739Z",
+    "result": "failed",
+    "error": "Telegram sendVideo 429: Too Many Requests: retry after 36",
+    "checked": "2026-12-23T01:28:37.939Z"
    }
   ],
   "runs-2026-10/01-govuk": [
