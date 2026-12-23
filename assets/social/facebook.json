@@ -7520,8 +7520,19 @@
     "profile": "Facebook Page",
     "id": "1755272735929143",
     "at": "2026-12-24T20:35:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-23T12:05:52.004Z"
+   }
+  ],
+  "auto-2026-12-23/01-u-rentennials-app": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1885258619177884",
+    "at": "2026-12-24T20:35:00.000Z",
     "result": "queued",
-    "checked": "2026-12-23T01:26:00.691Z"
+    "checked": "2026-12-23T12:06:50.105Z"
    }
   ],
   "auto-2026-12-23/02-u-reifenleader-at": [
@@ -7530,8 +7541,19 @@
     "profile": "Facebook Page",
     "id": "2708481019584762",
     "at": "2026-12-23T22:02:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-23T12:05:55.783Z"
+   }
+  ],
+  "auto-2026-12-23/02-u-reporterlive-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1203360375523336",
+    "at": "2026-12-24T23:23:00.000Z",
     "result": "queued",
-    "checked": "2026-12-23T01:26:11.819Z"
+    "checked": "2026-12-23T12:06:59.747Z"
    }
   ],
   "auto-2026-12-23/03-u-relatedgroup-com": [
@@ -7540,8 +7562,19 @@
     "profile": "Facebook Page",
     "id": "2255470762037687",
     "at": "2026-12-23T23:26:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-23T12:06:00.183Z"
+   }
+  ],
+  "auto-2026-12-23/03-u-reptonalbarsha-org": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2414659772740445",
+    "at": "2026-12-24T17:46:00.000Z",
     "result": "queued",
-    "checked": "2026-12-23T01:26:23.251Z"
+    "checked": "2026-12-23T12:07:09.693Z"
    }
   ],
   "auto-2026-12-23/04-u-relaxdental-net": [
@@ -7550,8 +7583,19 @@
     "profile": "Facebook Page",
     "id": "1185754617528514",
     "at": "2026-12-24T23:23:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-23T12:06:04.357Z"
+   }
+  ],
+  "auto-2026-12-23/04-u-reptondubai-org": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1184783747575831",
+    "at": "2026-12-25T17:24:00.000Z",
     "result": "queued",
-    "checked": "2026-12-23T01:26:34.267Z"
+    "checked": "2026-12-23T12:07:18.317Z"
    }
   ],
   "auto-2026-12-23/05-u-relevantmkt-com": [
@@ -7560,8 +7604,19 @@
     "profile": "Facebook Page",
     "id": "1492659059714600",
     "at": "2026-12-24T17:46:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-23T12:06:08.422Z"
+   }
+  ],
+  "auto-2026-12-23/05-u-rippling-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1128024113588116",
+    "at": "2026-12-25T18:49:00.000Z",
     "result": "queued",
-    "checked": "2026-12-23T01:26:44.282Z"
+    "checked": "2026-12-23T12:07:29.557Z"
    }
   ],
   "auto-2026-12-23/06-u-remax-diamondrealty-guam-com": [
@@ -7570,8 +7625,19 @@
     "profile": "Facebook Page",
     "id": "3446379025571528",
     "at": "2026-12-25T17:24:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-23T12:06:12.355Z"
+   }
+  ],
+  "auto-2026-12-23/06-u-resurtidora-mx": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1510216947948863",
+    "at": "2026-12-26T18:43:00.000Z",
     "result": "queued",
-    "checked": "2026-12-23T01:26:55.956Z"
+    "checked": "2026-12-23T12:07:38.449Z"
    }
   ],
   "auto-2026-12-23/07-u-remax-exclusive-cl": [
@@ -7580,8 +7646,19 @@
     "profile": "Facebook Page",
     "id": "1709133790653717",
     "at": "2026-12-23T22:02:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-23T12:06:16.234Z"
+   }
+  ],
+  "auto-2026-12-23/07-u-reverselookup-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1192329839994948",
+    "at": "2026-12-24T23:23:00.000Z",
     "result": "queued",
-    "checked": "2026-12-23T01:27:08.997Z"
+    "checked": "2026-12-23T12:07:48.559Z"
    }
   ],
   "auto-2026-12-23/08-u-remax-ca": [
@@ -7590,8 +7667,19 @@
     "profile": "Facebook Page",
     "id": "29746595694970374",
     "at": "2026-12-25T18:49:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-23T12:06:20.850Z"
+   }
+  ],
+  "auto-2026-12-23/08-u-reykjavikfoto-is": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1822250239029956",
+    "at": "2026-12-26T20:08:00.000Z",
     "result": "queued",
-    "checked": "2026-12-23T01:27:19.768Z"
+    "checked": "2026-12-23T12:07:57.227Z"
    }
   ],
   "auto-2026-12-23/09-u-remax-co-za": [
@@ -7600,8 +7688,19 @@
     "profile": "Facebook Page",
     "id": "1837484250854414",
     "at": "2026-12-26T18:43:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-23T12:06:26.519Z"
+   }
+  ],
+  "auto-2026-12-23/09-u-rezlive-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "4657773947826231",
+    "at": "2026-12-27T20:53:00.000Z",
     "result": "queued",
-    "checked": "2026-12-23T01:27:31.960Z"
+    "checked": "2026-12-23T12:08:06.294Z"
    }
   ],
   "auto-2026-12-23/10-u-remidental-com": [
@@ -7610,8 +7709,19 @@
     "profile": "Facebook Page",
     "id": "1204846108607052",
     "at": "2026-12-26T20:08:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-23T12:06:30.396Z"
+   }
+  ],
+  "auto-2026-12-23/10-u-richfinservices-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1178903524930342",
+    "at": "2026-12-27T22:18:00.000Z",
     "result": "queued",
-    "checked": "2026-12-23T01:27:46.896Z"
+    "checked": "2026-12-23T12:08:14.553Z"
    }
   ],
   "auto-2026-12-23/11-u-renaissance-com": [
@@ -7620,8 +7730,19 @@
     "profile": "Facebook Page",
     "id": "1323323779986777",
     "at": "2026-12-27T20:53:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-23T12:06:34.348Z"
+   }
+  ],
+  "auto-2026-12-23/11-u-rik-cy": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1532886578715010",
+    "at": "2026-12-28T21:42:00.000Z",
     "result": "queued",
-    "checked": "2026-12-23T01:27:58.040Z"
+    "checked": "2026-12-23T12:08:22.993Z"
    }
   ],
   "auto-2026-12-23/12-u-renamix-bauservice-de": [
@@ -7630,8 +7751,19 @@
     "profile": "Facebook Page",
     "id": "1620635783418830",
     "at": "2026-12-27T22:18:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-23T12:06:39.832Z"
+   }
+  ],
+  "auto-2026-12-23/12-u-riorise-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1685551493060453",
+    "at": "2026-12-28T23:07:00.000Z",
     "result": "queued",
-    "checked": "2026-12-23T01:28:12.157Z"
+    "checked": "2026-12-23T12:08:32.622Z"
    }
   ],
   "battle-vs-2026-11/01-vs-seo-scorecard": [
@@ -7926,8 +8058,9 @@
     "profile": "Facebook Page",
     "id": "1568420799684528",
     "at": "2026-12-23T07:07:20.644Z",
-    "result": "queued",
-    "checked": "2026-12-23T06:17:33.499Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1568420799684528",
+    "checked": "2026-12-23T12:05:45.579Z"
    }
   ],
   "compare-2026-11b/03-quiz-newspapers": [
@@ -8167,8 +8300,9 @@
     "profile": "Facebook Page",
     "id": "1138128705883100",
     "at": "2026-12-23T07:37:33.716Z",
-    "result": "queued",
-    "checked": "2026-12-23T06:17:46.602Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1138128705883100",
+    "checked": "2026-12-23T12:05:45.579Z"
    }
   ],
   "problem-seeds-2026-12/01-seed-01-traffic-flat": [
@@ -8573,8 +8707,9 @@
     "profile": "Facebook Page",
     "id": "1494229376132332",
     "at": "2026-12-23T08:07:47.036Z",
-    "result": "queued",
-    "checked": "2026-12-23T06:17:59.697Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1494229376132332",
+    "checked": "2026-12-23T12:05:45.579Z"
    }
   ],
   "runs-100/06-unicef": [
