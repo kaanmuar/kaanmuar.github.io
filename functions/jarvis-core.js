@@ -232,9 +232,8 @@
 		team: 'our address',
 		automated: 'no asker email',
 	};
-	// Carlos, Ginna (two Gmail addresses) and our own domains.
-	const TEAM_EMAIL =
-		/^(kaanmuar|gicohiro|ingsofgicohiro)@gmail\.com$|@(carlosandmunoz\.com|qalabreview\.com|qa-lab\.co)$/;
+	// Carlos and our own domains. Ginna's addresses were removed when her accounts were blocked (#5438).
+	const TEAM_EMAIL = /^kaanmuar@gmail\.com$|@(carlosandmunoz\.com|qalabreview\.com|qa-lab\.co)$/;
 	function reviewOrigin(row) {
 		if (!isReviewRun(row)) return '';
 		if (row.source === 'sweep' || row.sweep) return 'sweep';
