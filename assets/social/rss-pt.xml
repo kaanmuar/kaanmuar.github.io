@@ -269,66 +269,6 @@ Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-22/feed/03-u-eidos-ai.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
-      <title>reifenleader.at: 62. A lacuna: rótulos de formulário.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-23/02-u-reifenleader-at-pt.html</link>
-      <guid isPermaLink="false">auto-2026-12-23/02-u-reifenleader-at-pt</guid>
-      <pubDate>Wed, 23 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Análise de site</category>
-      <category>Requested</category>
-      <description>Todo link interno aberto respondeu, e os crawlers de treinamento de modelos estão bloqueados por escolha. Mas 35 controles de formulário não têm rótulo.
-
-Aplique isto: Dê a cada campo um rótulo visível ligado a ele com for e id. Leitores de tela o anunciam, e a área de toque cresce.
-
-Uma análise automatizada de páginas públicas em 23 dez 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Uma análise inicial, não uma decisão final.
-Relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-reifenleader-at
-
-Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #SRE #DevOps #QA #Forms #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-23/feed/02-u-reifenleader-at.jpg" length="194103" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-23/feed/02-u-reifenleader-at.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>relatedgroup.com: 60. Primeira correção: texto alternativo.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-23/03-u-relatedgroup-com-pt.html</link>
-      <guid isPermaLink="false">auto-2026-12-23/03-u-relatedgroup-com-pt</guid>
-      <pubDate>Wed, 23 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Análise de site</category>
-      <category>Requested</category>
-      <description>Todo link interno aberto respondeu, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas 314 imagens não têm atributo alt.
-
-Aplique isto: Descreva o que cada imagem mostra no atributo alt e use alt=&quot;&quot; nas puramente decorativas.
-
-Uma análise automatizada de páginas públicas em 23 dez 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Uma análise inicial, não uma decisão final.
-Relatório: https://carlosandmunoz.com/qa-review.html?live=u-relatedgroup-com
-
-Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #CSS #JavaScript #QA #A11y #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-23/feed/03-u-relatedgroup-com.jpg" length="188632" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-23/feed/03-u-relatedgroup-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>remax-exclusive.cl: 48. A falta: links quebrados.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-23/07-u-remax-exclusive-cl-pt.html</link>
-      <guid isPermaLink="false">auto-2026-12-23/07-u-remax-exclusive-cl-pt</guid>
-      <pubDate>Wed, 23 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Análise de site</category>
-      <category>Requested</category>
-      <description>Toda página tem título, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas 16 links internos levam a um erro.
-
-O que mudar: Verifique seus links após cada release e corrija ou redirecione todo aquele que responder 404.
-
-Uma análise automatizada de páginas públicas em 23 dez 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Um primeiro olhar, não um julgamento.
-O relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-remax-exclusive-cl
-
-Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
-
-#SEO #SRE #DevOps #QA #BrokenLinks #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-23/feed/07-u-remax-exclusive-cl.jpg" length="216325" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-23/feed/07-u-remax-exclusive-cl.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
       <title>O El Tiempo ainda carrega uma tag UA desativada.</title>
       <link>https://carlosandmunoz.com/social/runs-100/65-eltiempo-pt.html</link>
       <guid isPermaLink="false">runs-100/65-eltiempo-pt</guid>
@@ -999,6 +939,66 @@ Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
 #SEO #SoftwareTesting #Automation #QA #MetaDescription #QAlab</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/02-u-pitt-edu.jpg" length="209625" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/02-u-pitt-edu.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>Marcou 45 de 100. A lacuna: velocidade do usuário real.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-20/03-u-pj-poder-judicial-go-cr-pt.html</link>
+      <guid isPermaLink="false">auto-2026-12-20/03-u-pj-poder-judicial-go-cr-pt</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Análise de site</category>
+      <category>Requested</category>
+      <description>Todo link interno aberto respondeu, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas os principais Web Vitals falham para visitantes reais.
+
+Aplique isto: Comece com a maior imagem na primeira tela: dimensione-a, compacte-a e pré-carregue-a.
+
+Uma análise automatizada de páginas públicas em 20 dez 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Uma análise inicial, não uma decisão final.
+Relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-pj-poder-judicial-go-cr
+
+Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
+
+#WebPerformance #SRE #SoftwareTesting #QA #CoreWebVitals #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/03-u-pj-poder-judicial-go-cr.jpg" length="194078" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/03-u-pj-poder-judicial-go-cr.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>pkelectricnyc.com: 37. Comece aqui: links quebrados.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-20/04-u-pkelectricnyc-com-pt.html</link>
+      <guid isPermaLink="false">auto-2026-12-20/04-u-pkelectricnyc-com-pt</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Análise de site</category>
+      <category>Requested</category>
+      <description>Cada link externo verificado foi respondido e os rastreadores de resposta e pesquisa da IA ​​​​podem ler a página inicial. Mas 2 links internos levam a um erro.
+
+A lição para toda equipe: Verifique seus links após cada release e corrija ou redirecione todo aquele que responder 404.
+
+Uma análise automatizada de páginas públicas em 20 dez 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Um retrato inicial, não um veredito.
+Relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-pkelectricnyc-com
+
+Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
+
+#SEO #SoftwareTesting #Automation #QA #BrokenLinks #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/04-u-pkelectricnyc-com.jpg" length="185075" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/04-u-pkelectricnyc-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>plombier-paris18.fr: 52. A falta: meta descrições.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-20/10-u-plombier-paris18-fr-pt.html</link>
+      <guid isPermaLink="false">auto-2026-12-20/10-u-plombier-paris18-fr-pt</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Análise de site</category>
+      <category>Requested</category>
+      <description>Todo link interno aberto respondeu, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas as páginas 7 não têm meta descrição.
+
+O que mudar: Escreva uma descrição de cerca de 150 caracteres para cada página-chave, para que você escolha o snippet, não o crawler.
+
+Uma análise automatizada de páginas públicas em 20 dez 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Um primeiro olhar, não um julgamento.
+Consulte o relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-plombier-paris18-fr
+
+Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
+
+#SEO #SoftwareTesting #Automation #QA #MetaDescription #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/10-u-plombier-paris18-fr.jpg" length="214164" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/10-u-plombier-paris18-fr.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

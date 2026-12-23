@@ -788,6 +788,10 @@
   "text": "Aber Bilder müssen alternativen Text haben.",
   "machine": true
  },
+ "But interaction to Next Paint got worse for real visitors over six months.": {
+  "text": "Aber die Interaktion mit Next Paint verschlechterte sich für echte Besucher im Laufe von sechs Monaten.",
+  "machine": true
+ },
  "But its ⟦1⟧ tag has no lang attribute, so screen readers guess the voice and browsers guess the translation.": "Doch das ⟦1⟧-Tag hat kein lang-Attribut, also raten Screenreader die Stimme und Browser die Übersetzung.",
  "But its HSTS max-age is ⟦1⟧ seconds, seven days, so a browser that stays away a week forgets to insist on https.": "Doch das HSTS-max-age beträgt ⟦1⟧ Sekunden, sieben Tage, also vergisst ein Browser nach einer Woche Pause, auf https zu bestehen.",
  "But its Organization JSON-LD has a logo and URL with no name or sameAs.": "Doch das Organization-JSON-LD hat Logo und URL, aber weder name noch sameAs.",
@@ -897,6 +901,10 @@
   "machine": true
  },
  "But the canonical is /content/epm/⟦1⟧, an internal CMS path that redirects to a ⟦2⟧.": "Doch das Canonical ist /content/epm/⟦1⟧, ein interner CMS-Pfad, der auf eine ⟦2⟧ umleitet.",
+ "But the chat button covers a button on a phone.": {
+  "text": "Aber die Chat-Taste verdeckt eine Taste auf einem Telefon.",
+  "machine": true
+ },
  "But the ci_session_sede_electronica cookie is set without Secure, and no HSTS backs it up.": "Doch das Cookie ci_session_sede_electronica wird ohne Secure gesetzt, und kein HSTS sichert es ab.",
  "But the Consent Mode default sets analytics_storage and ad_storage to granted before a visitor chooses.": "Doch der Consent-Mode-Default setzt analytics_storage und ad_storage auf granted, bevor ein Besucher wählt.",
  "But the English home page has no viewport meta tag, so phones draw it as a shrunken desktop page.": "Doch die englische Startseite hat kein Viewport-Meta-Tag, also zeigen Smartphones sie als geschrumpfte Desktopseite.",
@@ -1497,6 +1505,10 @@
   "text": "Erste Lösung: defekte Links.",
   "machine": true
  },
+ "First fix: image formats.": {
+  "text": "Erster Fix: Bildformate.",
+  "machine": true
+ },
  "First fix: measurement.": {
   "text": "Erste Lösung: Messung.",
   "machine": true
@@ -1930,6 +1942,10 @@
   "machine": true
  },
  "Keep port ⟦1⟧ alive just to send a ⟦2⟧ to https.": "Lassen Sie Port ⟦1⟧ nur offen, um ein ⟦2⟧ auf https zu senden.",
+ "Keep the chat launcher clear of the cookie banner and call-to-action buttons on a phone.": {
+  "text": "Halten Sie den Chat-Launcher von den Cookie-Bannern und Call-to-Action-Schaltflächen auf einem Telefon fern.",
+  "machine": true
+ },
  "Keep the query string on every redirect, so campaign tags reach the landing page.": {
   "text": "Behalten Sie die Abfragezeichenfolge bei jeder Weiterleitung bei, damit Kampagnen-Tags die Zielseite erreichen.",
   "machine": true
@@ -3008,6 +3024,10 @@
   "text": "Beginnen Sie hier: noindex.",
   "machine": true
  },
+ "Start here: pinch-zoom.": {
+  "text": "Beginnen Sie hier: Pinch-Zoom.",
+  "machine": true
+ },
  "Start here: schema fields.": {
   "text": "Beginnen Sie hier: Schemafelder.",
   "machine": true
@@ -3221,6 +3241,10 @@
   "machine": true
  },
  "The gap: text contrast.": "Die Lücke: Textkontrast.",
+ "The gap: the chat button.": {
+  "text": "Die Lücke: der Chat-Button.",
+  "machine": true
+ },
  "The gap: the CSP.": {
   "text": "Die Lücke: das CSP.",
   "machine": true
@@ -3575,6 +3599,10 @@
   "text": "Sehen Sie sich den sechsmonatigen Chrome UX Report-Trend an und vergleichen Sie jede Version mit dem…",
   "machine": true
  },
+ "Watch the six-month Chrome UX Report trend, and check each release…": {
+  "text": "Sehen Sie sich den sechsmonatigen Chrome UX Report-Trend an und prüfen Sie jede Veröffentlichung …",
+  "machine": true
+ },
  "Watch the six-month Chrome UX Report trend, and check…": {
   "text": "Sehen Sie sich den sechsmonatigen Chrome UX Report-Trend an und prüfen Sie…",
   "machine": true
@@ -3640,6 +3668,10 @@
  },
  "What slipped: search.": {
   "text": "Was verrutscht ist: Suche.",
+  "machine": true
+ },
+ "What slipped: slipping Core Web Vitals.": {
+  "text": "Was verrutscht ist: Core Web Vitals verrutscht.",
   "machine": true
  },
  "What slipped: the page language.": {
@@ -3714,6 +3746,10 @@
  },
  "Work through the listed checks: titles and descriptions, canonicals, links, sitemap, structured data, and…": {
   "text": "Arbeiten Sie die aufgeführten Prüfungen durch: Titel und Beschreibungen, Canonicals, Links, Sitemap, strukturierte Daten und…",
+  "machine": true
+ },
+ "Work through the listed checks: titles and descriptions, canonicals, links, sitemap, structured data…": {
+  "text": "Gehen Sie die aufgeführten Prüfungen durch: Titel und Beschreibungen, Canonicals, Links, Sitemap, strukturierte Daten …",
   "machine": true
  },
  "Work through the listed checks: titles and descriptions, canonicals, links, sitemap, structured…": {

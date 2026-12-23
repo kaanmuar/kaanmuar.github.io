@@ -269,66 +269,6 @@ Analizza il tuo sito: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-22/feed/03-u-eidos-ai.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
-      <title>reifenleader.at: 62. La lacuna: le label dei form.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-23/02-u-reifenleader-at-it.html</link>
-      <guid isPermaLink="false">auto-2026-12-23/02-u-reifenleader-at-it</guid>
-      <pubDate>Wed, 23 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Revisione di sito</category>
-      <category>Requested</category>
-      <description>Ogni link interno aperto ha risposto, e i crawler di training dei modelli sono bloccati per scelta. Ma 35 controlli dei form non hanno label.
-
-Applica questo: Dai a ogni input una label visibile, collegata con for e id. Gli screen reader la annunciano e l’area di tocco cresce.
-
-Un'analisi automatizzata delle pagine pubbliche il 23 dicembre 2026, richiesta tramite QA-lab URL Review. Un’analisi iniziale, non una decisione finale.
-Rapporto completo: https://carlosandmunoz.com/qa-review.html?live=u-reifenleader-at
-
-Analizza il tuo sito: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #SRE #DevOps #QA #Forms #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-23/feed/02-u-reifenleader-at.jpg" length="194103" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-23/feed/02-u-reifenleader-at.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>relatedgroup.com: 60. Prima correzione: testo alternativo.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-23/03-u-relatedgroup-com-it.html</link>
-      <guid isPermaLink="false">auto-2026-12-23/03-u-relatedgroup-com-it</guid>
-      <pubDate>Wed, 23 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Revisione di sito</category>
-      <category>Requested</category>
-      <description>Ogni link interno aperto ha risposto, e i crawler di ricerca e delle risposte AI possono leggere la pagina iniziale. Ma 314 immagini non hanno l’attributo alt.
-
-Applica questo: Descrivi nell’attributo alt cosa mostra ogni immagine e usa alt=&quot;&quot; su quelle solo decorative.
-
-Un'analisi automatizzata delle pagine pubbliche il 23 dicembre 2026, richiesta tramite QA-lab URL Review. Un’analisi iniziale, non una decisione finale.
-Report: https://carlosandmunoz.com/qa-review.html?live=u-relatedgroup-com
-
-Analizza il tuo sito: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #CSS #JavaScript #QA #A11y #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-23/feed/03-u-relatedgroup-com.jpg" length="188632" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-23/feed/03-u-relatedgroup-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>remax-exclusive.cl: 48. La mancanza: collegamenti interrotti.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-23/07-u-remax-exclusive-cl-it.html</link>
-      <guid isPermaLink="false">auto-2026-12-23/07-u-remax-exclusive-cl-it</guid>
-      <pubDate>Wed, 23 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Revisione di sito</category>
-      <category>Requested</category>
-      <description>Ogni pagina ha un titolo, e i crawler di ricerca e delle risposte AI possono leggere la pagina iniziale. Ma 16 link interni portano a un errore.
-
-Cosa cambiare: Controlla i tuoi link dopo ogni release e correggi o reindirizza quelli che rispondono 404.
-
-Un'analisi automatizzata delle pagine pubbliche il 23 dicembre 2026, richiesta tramite QA-lab URL Review. Uno sguardo iniziale, non un giudizio.
-Il report completo: https://carlosandmunoz.com/qa-review.html?live=u-remax-exclusive-cl
-
-Analizza il tuo sito: https://carlosandmunoz.com/qa-review.html
-
-#SEO #SRE #DevOps #QA #BrokenLinks #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-23/feed/07-u-remax-exclusive-cl.jpg" length="216325" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-23/feed/07-u-remax-exclusive-cl.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
       <title>El Tiempo carica ancora un tag UA dismesso.</title>
       <link>https://carlosandmunoz.com/social/runs-100/65-eltiempo-it.html</link>
       <guid isPermaLink="false">runs-100/65-eltiempo-it</guid>
@@ -999,6 +939,64 @@ Analizza il tuo sito: https://carlosandmunoz.com/qa-review.html
 #WebPerformance #SRE #SoftwareTesting #QA #CoreWebVitals #QAlab</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/03-u-pj-poder-judicial-go-cr.jpg" length="194078" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/03-u-pj-poder-judicial-go-cr.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>pkelectricnyc.com: 37. Inizia da qui: collegamenti interrotti.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-20/04-u-pkelectricnyc-com-it.html</link>
+      <guid isPermaLink="false">auto-2026-12-20/04-u-pkelectricnyc-com-it</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Revisione di sito</category>
+      <category>Requested</category>
+      <description>Ogni collegamento esterno che è stato controllato ha risposto e la risposta dell'IA e i crawler di ricerca possono leggere la pagina iniziale. Ma 2 link interni portano a un errore.
+
+La lezione per ogni team: Controlla i tuoi link dopo ogni release e correggi o reindirizza quelli che rispondono 404.
+
+Un'analisi automatizzata delle pagine pubbliche il 20 dicembre 2026, richiesta tramite QA-lab URL Review. Uno snapshot di partenza, non un verdetto.
+Rapporto completo: https://carlosandmunoz.com/qa-review.html?live=u-pkelectricnyc-com
+
+Analizza il tuo sito: https://carlosandmunoz.com/qa-review.html
+
+#SEO #SoftwareTesting #Automation #QA #BrokenLinks #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/04-u-pkelectricnyc-com.jpg" length="185075" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/04-u-pkelectricnyc-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>plombier-paris18.fr: 52. La mancanza: meta descrizioni.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-20/10-u-plombier-paris18-fr-it.html</link>
+      <guid isPermaLink="false">auto-2026-12-20/10-u-plombier-paris18-fr-it</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Revisione di sito</category>
+      <category>Requested</category>
+      <description>Ogni link interno aperto ha risposto, e i crawler di ricerca e delle risposte AI possono leggere la pagina iniziale. Ma 7 pagine non hanno meta descrizione.
+
+Cosa cambiare: Scrivi una descrizione di circa 150 caratteri per ogni pagina chiave, così lo snippet lo scegli tu, non il crawler.
+
+Un'analisi automatizzata delle pagine pubbliche il 20 dicembre 2026, richiesta tramite QA-lab URL Review. Uno sguardo iniziale, non un giudizio.
+Consulta il report completo: https://carlosandmunoz.com/qa-review.html?live=u-plombier-paris18-fr
+
+Analizza il tuo sito: https://carlosandmunoz.com/qa-review.html
+
+#SEO #SoftwareTesting #Automation #QA #MetaDescription #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/10-u-plombier-paris18-fr.jpg" length="214164" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/10-u-plombier-paris18-fr.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>Gli header di Movistar hanno valori scambiati.</title>
+      <link>https://carlosandmunoz.com/social/runs-100/61-movistar-it.html</link>
+      <guid isPermaLink="false">runs-100/61-movistar-it</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Revisione di sito</category>
+      <category>National</category>
+      <description>HSTS, no-referrer, una Permissions-Policy e framing limitato da CSP frame-ancestors. Ma X-Frame-Options è impostato su nosniff, un valore pensato per X-Content-Type-Options, che invece manca.
+
+La lezione per ogni team: Invia X-Content-Type-Options: nosniff e X-Frame-Options: SAMEORIGIN. Ricontrolla gli header dopo ogni modifica alla configurazione.
+
+Un’analisi automatica di pagine pubbliche: 19 ott. 2026. Un punto di partenza, non un verdetto.
+Come funziona la review, passo dopo passo: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=movistar
+
+#WebSecurity #Headers #Telecom #QA #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/61-movistar.jpg" length="245516" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/61-movistar.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

@@ -269,66 +269,6 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-22/feed/03-u-eidos-ai.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
-      <title>reifenleader.at: 62. The gap: form labels.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-23/02-u-reifenleader-at.html</link>
-      <guid isPermaLink="false">auto-2026-12-23/02-u-reifenleader-at</guid>
-      <pubDate>Wed, 23 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and model-training crawlers are blocked by choice. But 35 form controls have no label.
-
-Apply this: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.
-
-One automated analysis of public pages on 23 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
-Full report: https://carlosandmunoz.com/qa-review.html?live=u-reifenleader-at
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #SRE #DevOps #QA #Forms #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-23/feed/02-u-reifenleader-at.jpg" length="194103" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-23/feed/02-u-reifenleader-at.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>relatedgroup.com: 60. First fix: alt text.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-23/03-u-relatedgroup-com.html</link>
-      <guid isPermaLink="false">auto-2026-12-23/03-u-relatedgroup-com</guid>
-      <pubDate>Wed, 23 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 314 images have no alt attribute.
-
-Apply this: Describe what each image shows in its alt attribute, and use alt=&quot;&quot; on purely decorative ones.
-
-One automated analysis of public pages on 23 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
-Report: https://carlosandmunoz.com/qa-review.html?live=u-relatedgroup-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #CSS #JavaScript #QA #A11y #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-23/feed/03-u-relatedgroup-com.jpg" length="188632" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-23/feed/03-u-relatedgroup-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>remax-exclusive.cl: 48. The miss: broken links.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-23/07-u-remax-exclusive-cl.html</link>
-      <guid isPermaLink="false">auto-2026-12-23/07-u-remax-exclusive-cl</guid>
-      <pubDate>Wed, 23 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every page has a title, and AI answer and search crawlers may read the start page. But 16 internal links lead to an error.
-
-What to change: Check your own links after each release, and fix or redirect every one that answers 404.
-
-One automated analysis of public pages on 23 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
-The full report: https://carlosandmunoz.com/qa-review.html?live=u-remax-exclusive-cl
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#SEO #SRE #DevOps #QA #BrokenLinks #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-23/feed/07-u-remax-exclusive-cl.jpg" length="216325" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-23/feed/07-u-remax-exclusive-cl.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
       <title>El Tiempo still loads a retired UA tag.</title>
       <link>https://carlosandmunoz.com/social/runs-100/65-eltiempo.html</link>
       <guid isPermaLink="false">runs-100/65-eltiempo</guid>
@@ -911,6 +851,50 @@ Via GitHub Advisories, by GitHub Advisory, 2026-12-22. Credit: GitHub Advisory D
 
 https://github.com/advisories/GHSA-mc5p-3gj7-h877</description>
       <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
+      <title>CVE-2026-145167: domutils: Deeply nested documents overflow the call stack during text extraction</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-145167-domutils-deeply-nested-documents-overflow-th.html</link>
+      <guid isPermaLink="false">pick/cve-2026-145167-domutils-deeply-nested-documents-overflow-th</guid>
+      <pubDate>Tue, 22 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>### Impact Applications that extract text from untrusted HTML or XML documents with domutils' `getText()`, `textContent()` or `innerText()` are affected. These functions called themselves once per level of the document, so a deeply nested document exhausts the JavaScript call stack and makes them throw a `RangeError`. On Node.js with its default stack size, 10,000 nested ` ` tags (30 KB) are…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-22. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-f3vc-4w2g-4762</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
+      <title>CVE-2026-145459: iOS and iPadOS — Apple iOS and iPadOS SQL Injection Vulnerability</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-145459-ios-and-ipados-apple-ios-and-ipados-sql-inje.html</link>
+      <guid isPermaLink="false">pick/cve-2026-145459-ios-and-ipados-apple-ios-and-ipados-sql-inje</guid>
+      <pubDate>Tue, 22 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>Apple iOS and iPadOS contain a SQL injection vulnerability in MobileBackup in which processing a maliciously crafted SQLite database during backup may lead to arbitrary code execution.
+
+Via CISA KEV, by Apple, 2026-12-22.
+
+https://www.cve.org/CVERecord?id=CVE-2026-145459</description>
+      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>CVE-2026-145705: Windows — Microsoft Windows Out-of-bounds Read Vulnerability</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-145705-windows-microsoft-windows-out-of-bounds-read.html</link>
+      <guid isPermaLink="false">pick/cve-2026-145705-windows-microsoft-windows-out-of-bounds-read</guid>
+      <pubDate>Tue, 22 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>Microsoft Windows contains an out-of-bounds read vulnerability in HTTP.sys that allows an unauthenticated remote attacker to disclose sensitive memory by sending crafted HTTP requests.
+
+Via CISA KEV, by Microsoft, 2026-12-16.
+
+https://www.cve.org/CVERecord?id=CVE-2026-145705</description>
+      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>
