@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-23T18:26:49.975Z",
+ "updatedAt": "2026-12-23T23:10:17.577Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -2589,7 +2589,7 @@
     "views": 1
    },
    "x": {
-    "impressions": 7
+    "impressions": 8
    }
   },
   "auto-2026-11-21/08-u-bancointernacional-com-ec": {
@@ -4773,7 +4773,7 @@
     "likes": 1
    },
    "x": {
-    "impressions": 4
+    "impressions": 5
    }
   },
   "auto-2026-12-15/03-u-integrare-com-br": {
@@ -4959,7 +4959,7 @@
     "views": 1
    },
    "x": {
-    "impressions": 1
+    "impressions": 2
    }
   },
   "auto-2026-12-17/10-u-ng-berlin-com": {
@@ -4970,12 +4970,12 @@
     "likes": 1
    },
    "x": {
-    "impressions": 4
+    "impressions": 6
    }
   },
   "auto-2026-12-17/11-u-nibo-com-br": {
    "x": {
-    "impressions": 2
+    "impressions": 6
    },
    "telegram": {
     "views": 1
@@ -5098,7 +5098,7 @@
   },
   "auto-2026-12-20/06-u-plenti-com-co": {
    "x": {
-    "impressions": 2
+    "impressions": 6
    },
    "telegram": {
     "views": 1
@@ -5122,7 +5122,7 @@
     "views": 1
    },
    "x": {
-    "impressions": 1
+    "impressions": 3
    }
   },
   "auto-2026-12-21/03-u-postguam-com": {
@@ -5132,7 +5132,7 @@
   },
   "auto-2026-12-21/04-u-powerelectricnyinc-com": {
    "x": {
-    "impressions": 2
+    "impressions": 3
    },
    "telegram": {
     "views": 1
@@ -5143,6 +5143,29 @@
     "views": 1
    }
   },
+  "auto-2026-12-22/01-u-alver-cl": {
+   "x": {
+    "impressions": 7
+   }
+  },
+  "auto-2026-12-22/01-u-jelou-ai": {
+   "telegram": {
+    "views": 1
+   },
+   "bluesky": {
+    "likes": 2
+   }
+  },
+  "auto-2026-12-22/01-u-pzs-si": {
+   "x": {
+    "impressions": 2
+   }
+  },
+  "auto-2026-12-22/01-u-qphotels-com": {
+   "x": {
+    "impressions": 13
+   }
+  },
   "auto-2026-12-22/03-u-puertosalguero-com-ar": {
    "x": {
     "impressions": 2
@@ -5150,7 +5173,7 @@
   },
   "auto-2026-12-22/04-u-puis-jeconnaitredieu-com": {
    "x": {
-    "impressions": 5
+    "impressions": 6
    }
   },
   "battle-vs-2026-11/01-vs-seo-scorecard": {
@@ -6676,7 +6699,7 @@
    },
    "linkedin": {
     "impressions": 3,
-    "views": 5,
+    "views": 6,
     "comments": 1
    },
    "x": {
@@ -7613,7 +7636,7 @@
     "likes": 2
    },
    "x": {
-    "impressions": 1
+    "impressions": 2
    }
   },
   "runs-100/47-paho": {
@@ -7686,12 +7709,12 @@
     "views": 1
    },
    "x": {
-    "impressions": 4
+    "impressions": 5
    }
   },
   "runs-100/55-icetex": {
    "x": {
-    "impressions": 5
+    "impressions": 18
    },
    "telegram": {
     "views": 1
@@ -8598,17 +8621,17 @@
  },
  "pages": {
   "Facebook Page": {
-   "asked": 730,
-   "answered": 702,
-   "insights": 702,
-   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"A5XoR7q4Ui4Vz_HCvsluUl5\"}"
+   "asked": 728,
+   "answered": 700,
+   "insights": 700,
+   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"AK57zw2zgzQASr9wNe0WWEy\"}"
   }
  },
  "channels": {
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2026-12-23T18:26:49.975Z",
+   "at": "2026-12-23T23:10:17.577Z",
    "history": [
     {
      "date": "2026-11-05",
