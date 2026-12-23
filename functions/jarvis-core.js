@@ -233,8 +233,7 @@
 		automated: 'no asker email',
 	};
 	// Carlos and our own domains. Ginna's addresses were removed when her accounts were blocked (#5438).
-	const TEAM_EMAIL =
-		/^kaanmuar@gmail\.com$|@(carlosandmunoz\.com|qalabreview\.com|qa-lab\.co)$/;
+	const TEAM_EMAIL = /^kaanmuar@gmail\.com$|@(carlosandmunoz\.com|qalabreview\.com|qa-lab\.co)$/;
 	function reviewOrigin(row) {
 		if (!isReviewRun(row)) return '';
 		if (row.source === 'sweep' || row.sweep) return 'sweep';
