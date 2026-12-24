@@ -1,9 +1,12 @@
 {
 	"scout": "promoter",
-	"runs": 3,
-	"at": "2026-12-17T21:01:43.454Z",
+	"runs": 4,
+	"at": "2026-12-24T21:56:46.026Z",
 	"private": true,
 	"lessons": [
+		"44 promoter candidates (30 reachable with email/submit/contact).",
+		"44 AI-discovered hosts after judge.",
+		"Languages in report: en, es, pt, de, fr, it, nl, pl, ja, ko, zh, ar.",
 		"40 promoter candidates (30 reachable with email/submit/contact).",
 		"40 AI-discovered hosts after judge.",
 		"Languages in report: en, es, pt, de, fr, it, nl, pl, ja, ko, zh, ar.",
@@ -17,11 +20,15 @@
 	"knowledge": [
 		{
 			"key": "promoter:last",
-			"text": "40 candidates / 30 reachable / 40 discovered",
-			"at": "2026-12-17T21:01:43.454Z"
+			"text": "44 candidates / 30 reachable / 44 discovered",
+			"at": "2026-12-24T21:56:46.026Z"
 		}
 	],
 	"exceptions": [
+		{
+			"id": "human-gate-promoter",
+			"reason": "Promoter scout never emails; Carlos drafts and sends intros himself (#4151)."
+		},
 		{
 			"id": "human-gate-promoter",
 			"reason": "Promoter scout never emails; Carlos drafts and sends intros himself (#4151)."
@@ -73,9 +80,9 @@
 	"asked": [],
 	"askedAt": "2026-12-10T19:15:19.252Z",
 	"lastStats": {
-		"candidates": 40,
+		"candidates": 44,
 		"reachable": 30,
-		"discovered": 40,
+		"discovered": 44,
 		"langs": [
 			"en",
 			"es",

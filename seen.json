@@ -1657,5 +1657,313 @@
 		"lang": "ar",
 		"status": "reachable",
 		"at": "2026-12-17"
+	},
+	"abduzeedo.com": {
+		"first": "2026-12-24",
+		"kind": "gallery",
+		"lang": "en",
+		"status": "reachable",
+		"at": "2026-12-24"
+	},
+	"saasdirectory.com": {
+		"first": "2026-12-24",
+		"kind": "directory",
+		"lang": "en",
+		"status": "reachable",
+		"at": "2026-12-24"
+	},
+	"wired.com": {
+		"first": "2026-12-24",
+		"kind": "roundup",
+		"lang": "en",
+		"status": "reachable",
+		"at": "2026-12-24"
+	},
+	"growthlab.com": {
+		"first": "2026-12-24",
+		"kind": "roundup",
+		"lang": "en",
+		"status": "no_contact",
+		"at": "2026-12-24"
+	},
+	"crozdesk.com": {
+		"first": "2026-12-24",
+		"kind": "review",
+		"lang": "en",
+		"status": "reachable",
+		"at": "2026-12-24"
+	},
+	"softwaresuggest.com": {
+		"first": "2026-12-24",
+		"kind": "review",
+		"lang": "en",
+		"status": "reachable",
+		"at": "2026-12-24"
+	},
+	"thisweekinstartups.com": {
+		"first": "2026-12-24",
+		"kind": "podcast",
+		"lang": "en",
+		"status": "reachable",
+		"at": "2026-12-24"
+	},
+	"garyvaynerchuk.com": {
+		"first": "2026-12-24",
+		"kind": "podcast",
+		"lang": "en",
+		"status": "reachable",
+		"at": "2026-12-24"
+	},
+	"hbr.org": {
+		"first": "2026-12-24",
+		"kind": "podcast",
+		"lang": "en",
+		"status": "reachable",
+		"at": "2026-12-24"
+	},
+	"tim.blog": {
+		"first": "2026-12-24",
+		"kind": "podcast",
+		"lang": "en",
+		"status": "reachable",
+		"at": "2026-12-24"
+	},
+	"saastr.com": {
+		"first": "2026-12-24",
+		"kind": "podcast",
+		"lang": "en",
+		"status": "reachable",
+		"at": "2026-12-24"
+	},
+	"dreamit.com": {
+		"first": "2026-12-24",
+		"kind": "accelerator",
+		"lang": "en",
+		"status": "reachable",
+		"at": "2026-12-24"
+	},
+	"betaworks.com": {
+		"first": "2026-12-24",
+		"kind": "accelerator",
+		"lang": "en",
+		"status": "reachable",
+		"at": "2026-12-24"
+	},
+	"idealab.com": {
+		"first": "2026-12-24",
+		"kind": "accelerator",
+		"lang": "en",
+		"status": "reachable",
+		"at": "2026-12-24"
+	},
+	"foundersfactory.com": {
+		"first": "2026-12-24",
+		"kind": "accelerator",
+		"lang": "en",
+		"status": "reachable",
+		"at": "2026-12-24"
+	},
+	"alchemistaccelerator.com": {
+		"first": "2026-12-24",
+		"kind": "accelerator",
+		"lang": "en",
+		"status": "no_contact",
+		"at": "2026-12-24"
+	},
+	"lainformacion.com": {
+		"first": "2026-12-24",
+		"kind": "directory",
+		"lang": "es",
+		"status": "no_contact",
+		"at": "2026-12-24"
+	},
+	"computerhoy.com": {
+		"first": "2026-12-24",
+		"kind": "newsletter",
+		"lang": "es",
+		"status": "no_contact",
+		"at": "2026-12-24"
+	},
+	"soyentrepreneur.com": {
+		"first": "2026-12-24",
+		"kind": "podcast",
+		"lang": "es",
+		"status": "no_contact",
+		"at": "2026-12-24"
+	},
+	"startupmap.de": {
+		"first": "2026-12-24",
+		"kind": "launch",
+		"lang": "de",
+		"status": "reachable",
+		"at": "2026-12-24"
+	},
+	"wiwo.de": {
+		"first": "2026-12-24",
+		"kind": "newsletter",
+		"lang": "de",
+		"status": "no_contact",
+		"at": "2026-12-24"
+	},
+	"deutschland-startup.de": {
+		"first": "2026-12-24",
+		"kind": "community",
+		"lang": "de",
+		"status": "reachable",
+		"at": "2026-12-24"
+	},
+	"heise.de": {
+		"first": "2026-12-24",
+		"kind": "review",
+		"lang": "de",
+		"status": "reachable",
+		"at": "2026-12-24"
+	},
+	"webmarketingfestival.it": {
+		"first": "2026-12-24",
+		"kind": "awards",
+		"lang": "it",
+		"status": "no_contact",
+		"at": "2026-12-24"
+	},
+	"dealroom.co": {
+		"first": "2026-12-24",
+		"kind": "launch",
+		"lang": "nl",
+		"status": "reachable",
+		"at": "2026-12-24"
+	},
+	"marketingfacts.nl": {
+		"first": "2026-12-24",
+		"kind": "roundup",
+		"lang": "nl",
+		"status": "reachable",
+		"at": "2026-12-24"
+	},
+	"startupwroclaw.pl": {
+		"first": "2026-12-24",
+		"kind": "directory",
+		"lang": "pl",
+		"status": "reachable",
+		"at": "2026-12-24"
+	},
+	"campus.co": {
+		"first": "2026-12-24",
+		"kind": "accelerator",
+		"lang": "pl",
+		"status": "no_contact",
+		"at": "2026-12-24"
+	},
+	"innoenergy.com": {
+		"first": "2026-12-24",
+		"kind": "accelerator",
+		"lang": "pl",
+		"status": "reachable",
+		"at": "2026-12-24"
+	},
+	"startups.microsoft.com": {
+		"first": "2026-12-24",
+		"kind": "accelerator",
+		"lang": "ja",
+		"status": "no_contact",
+		"at": "2026-12-24"
+	},
+	"globalbrain.com": {
+		"first": "2026-12-24",
+		"kind": "accelerator",
+		"lang": "ja",
+		"status": "reachable",
+		"at": "2026-12-24"
+	},
+	"k-startupgc.org": {
+		"first": "2026-12-24",
+		"kind": "launch",
+		"lang": "ko",
+		"status": "no_contact",
+		"at": "2026-12-24"
+	},
+	"koreaherald.com": {
+		"first": "2026-12-24",
+		"kind": "roundup",
+		"lang": "ko",
+		"status": "reachable",
+		"at": "2026-12-24"
+	},
+	"koreajoongangdaily.joins.com": {
+		"first": "2026-12-24",
+		"kind": "roundup",
+		"lang": "ko",
+		"status": "no_contact",
+		"at": "2026-12-24"
+	},
+	"dcamp.kr": {
+		"first": "2026-12-24",
+		"kind": "community",
+		"lang": "ko",
+		"status": "reachable",
+		"at": "2026-12-24"
+	},
+	"saaskorea.com": {
+		"first": "2026-12-24",
+		"kind": "review",
+		"lang": "ko",
+		"status": "no_contact",
+		"at": "2026-12-24"
+	},
+	"zcool.com.cn": {
+		"first": "2026-12-24",
+		"kind": "gallery",
+		"lang": "zh",
+		"status": "reachable",
+		"at": "2026-12-24"
+	},
+	"webdesign108.com": {
+		"first": "2026-12-24",
+		"kind": "gallery",
+		"lang": "zh",
+		"status": "reachable",
+		"at": "2026-12-24"
+	},
+	"red-dot.de": {
+		"first": "2026-12-24",
+		"kind": "awards",
+		"lang": "zh",
+		"status": "no_contact",
+		"at": "2026-12-24"
+	},
+	"adesignaward.com": {
+		"first": "2026-12-24",
+		"kind": "awards",
+		"lang": "zh",
+		"status": "no_contact",
+		"at": "2026-12-24"
+	},
+	"chinaz.com": {
+		"first": "2026-12-24",
+		"kind": "roundup",
+		"lang": "zh",
+		"status": "reachable",
+		"at": "2026-12-24"
+	},
+	"ofweek.com": {
+		"first": "2026-12-24",
+		"kind": "roundup",
+		"lang": "zh",
+		"status": "reachable",
+		"at": "2026-12-24"
+	},
+	"startupbeat.com": {
+		"first": "2026-12-24",
+		"kind": "podcast",
+		"lang": "zh",
+		"status": "reachable",
+		"at": "2026-12-24"
+	},
+	"startupbahrain.com": {
+		"first": "2026-12-24",
+		"kind": "directory",
+		"lang": "ar",
+		"status": "reachable",
+		"at": "2026-12-24"
 	}
 }
