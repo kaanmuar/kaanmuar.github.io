@@ -5,9 +5,225 @@
     <link>https://carlosandmunoz.com/qa-review-social.html</link>
     <description>Every QA-lab URL Review post: tips, real site reviews and short clips.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 23 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 12:00:00 GMT</lastBuildDate>
     <atom:link href="https://carlosandmunoz.com/assets/social/rss.xml" rel="self" type="application/rss+xml"/>
     <image><url>https://carlosandmunoz.com/assets/qa-review-apple-touch-icon.png</url><title>QA-lab URL Review · Social</title><link>https://carlosandmunoz.com/qa-review-social.html</link></image>
+    <item>
+      <title>bgr.com.ec: 48. The gap: HSTS.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-21/57-u-bgr-com-ec.html</link>
+      <guid isPermaLink="false">auto-2026-11-21/57-u-bgr-com-ec</guid>
+      <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.
+
+Apply this: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
+
+One automated analysis of public pages on 21 Nov 2026, requested through QA-lab URL Review. An opening read, not a final call.
+Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-bgr-com-ec
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#WebSecurity #DevOps #Vulnerability #QA #HSTS #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/57-u-bgr-com-ec.jpg" length="225080" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/57-u-bgr-com-ec.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>boom.com.ec: 37. The gap: page titles.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-22/32-u-boom-com-ec.html</link>
+      <guid isPermaLink="false">auto-2026-11-22/32-u-boom-com-ec</guid>
+      <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Structured data parses and carries the expected properties, and AI answer and search crawlers may read the start page. But 1 page has no title.
+
+What to change: Give every page a unique title of about 60 characters: the page first, the site second.
+
+One automated analysis of public pages on 22 Nov 2026, requested through QA-lab URL Review. An opening read, not a final call.
+Full report: https://carlosandmunoz.com/qa-review.html?live=u-boom-com-ec
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#SEO #SoftwareTesting #Outage #QA #Titles #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/32-u-boom-com-ec.jpg" length="230161" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/32-u-boom-com-ec.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>plombier-lucas.be: 73. What slipped: form labels.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-20/09-u-plombier-lucas-be.html</link>
+      <guid isPermaLink="false">auto-2026-12-20/09-u-plombier-lucas-be</guid>
+      <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 80 form controls have no label.
+
+Carry this forward: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.
+
+One automated analysis of public pages on 20 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.
+Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-plombier-lucas-be
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #SoftwareTesting #QA #Forms #A11y #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/09-u-plombier-lucas-be.jpg" length="227046" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/09-u-plombier-lucas-be.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>plombier-sr-paris.fr: 81. What slipped: who runs the site.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-20/11-u-plombier-sr-paris-fr.html</link>
+      <guid isPermaLink="false">auto-2026-12-20/11-u-plombier-sr-paris-fr</guid>
+      <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But no Organization or Person entity describes who is behind the site.
+
+Carry this forward: Add one Organization block with name, url, logo, and sameAs links. AI answers use it to name you.
+
+One automated analysis of public pages on 20 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
+Full report: https://carlosandmunoz.com/qa-review.html?live=u-plombier-sr-paris-fr
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#GEO #Automation #DevOps #QA #StructuredData #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/11-u-plombier-sr-paris-fr.jpg" length="241015" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/11-u-plombier-sr-paris-fr.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>Scored 64 of 100. The gap: consent.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-21/07-u-premierelectricalservices-ie.html</link>
+      <guid isPermaLink="false">auto-2026-12-21/07-u-premierelectricalservices-ie</guid>
+      <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking tags load with no consent tool in the page.
+
+Carry this forward: Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.
+
+One automated analysis of public pages on 21 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.
+Report: https://carlosandmunoz.com/qa-review.html?live=u-premierelectricalservices-ie
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Analytics #Automation #AI #QA #Privacy #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-21/feed/07-u-premierelectricalservices-ie.jpg" length="190583" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-21/feed/07-u-premierelectricalservices-ie.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>Scored 70 of 100. The gap: hidden focus.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-21/08-u-premiumdentalcarehn-com.html</link>
+      <guid isPermaLink="false">auto-2026-12-21/08-u-premiumdentalcarehn-com</guid>
+      <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But ARIA hidden element must not be focusable or contain focusable elements.
+
+Apply this: Never leave a focusable element inside aria-hidden content.
+
+One automated analysis of public pages on 21 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.
+The full report: https://carlosandmunoz.com/qa-review.html?live=u-premiumdentalcarehn-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #SoftwareTesting #QA #Keyboard #ARIA #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-21/feed/08-u-premiumdentalcarehn-com.jpg" length="243126" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-21/feed/08-u-premiumdentalcarehn-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>thoughtworks.com: 77. The gap: oversized images.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-23/01-u-thoughtworks-com.html</link>
+      <guid isPermaLink="false">auto-2026-12-23/01-u-thoughtworks-com</guid>
+      <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 9 images are more than twice the size shown.
+
+Takeaway: Resize images to at most twice the width they are shown at, and give phones smaller files with srcset.
+
+One automated analysis of public pages on 23 Dec 2026, requested through QA-lab URL Review. A baseline, not a ruling.
+Read the complete report: https://carlosandmunoz.com/qa-review.html?live=u-thoughtworks-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#WebPerformance #DevOps #Automation #QA #Images #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-23/feed/01-u-thoughtworks-com.jpg" length="215456" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-23/feed/01-u-thoughtworks-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>mindera.com: 51. The miss: real-user speed.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-23/02-u-mindera-com.html</link>
+      <guid isPermaLink="false">auto-2026-12-23/02-u-mindera-com</guid>
+      <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But core Web Vitals fail for real visitors.
+
+Apply this: Start with the largest image on the first screen: size it, compress it, and preload it.
+
+One automated analysis of public pages on 23 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
+The full report: https://carlosandmunoz.com/qa-review.html?live=u-mindera-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#WebPerformance #Automation #QA #CoreWebVitals #LCP #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-23/feed/02-u-mindera-com.jpg" length="224877" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-23/feed/02-u-mindera-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>endava.com: 59. The miss: measurement.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-23/03-u-endava-com.html</link>
+      <guid isPermaLink="false">auto-2026-12-23/03-u-endava-com</guid>
+      <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking continues after Reject.
+
+Lesson: Map every tag in the consent tool to a category and block it until that category is accepted.
+
+One automated analysis of public pages on 23 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
+Full report: https://carlosandmunoz.com/qa-review.html?live=u-endava-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Analytics #WebDev #JavaScript #QA #TechCommunity #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-23/feed/03-u-endava-com.jpg" length="186844" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-23/feed/03-u-endava-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>El Espectador has no main landmark.</title>
+      <link>https://carlosandmunoz.com/social/runs-100/67-elespectador.html</link>
+      <guid isPermaLink="false">runs-100/67-elespectador</guid>
+      <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>National</category>
+      <description>nosniff, a strict Referrer-Policy, a Permissions-Policy, and a sitemap index in robots.txt. But no page analyzed has a &lt;main&gt; element, so screen-reader users can't jump past the menus to the story.
+
+The lesson for every team: Wrap each page's primary content in one &lt;main&gt;. Skip links and screen readers use it to find the story.
+
+One automated analysis of public pages on 19 Oct 2026. A starting point, not a verdict.
+How the review works, step by step: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=elespectador
+
+#Accessibility #Landmarks #News #QA #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/67-elespectador.jpg" length="250167" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/67-elespectador.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>Uniandes skips a link in its TLS chain.</title>
+      <link>https://carlosandmunoz.com/social/runs-100/68-uniandes.html</link>
+      <guid isPermaLink="false">runs-100/68-uniandes</guid>
+      <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>National</category>
+      <description>HSTS, a CSP from default-src 'self', nosniff, and a Permissions-Policy. But the server sends its certificate twice and leaves out the DigiCert intermediate. Browsers patch it in; Node.js and API clients refuse.
+
+The lesson for every team: Serve the full chain: leaf plus intermediates. Test with openssl s_client or SSL Labs after every renewal.
+
+One automated analysis of public pages on 19 Oct 2026. A starting point, not a verdict.
+How the review works, step by step: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=uniandes
+
+#WebSecurity #TLS #Education #QA #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/68-uniandes.jpg" length="248753" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/68-uniandes.jpg" medium="image" type="image/jpeg"/>
+    </item>
     <item>
       <title>aircon.pe: 58. The gap: ARIA roles.</title>
       <link>https://carlosandmunoz.com/social/auto-2026-11-18/35-u-aircon-pe.html</link>
@@ -267,6 +483,50 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
 #Analytics #Automation #SoftwareTesting #QA #GA4 #QAlab</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-22/feed/03-u-eidos-ai.jpg" length="224776" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-22/feed/03-u-eidos-ai.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>Albert-Weasker/awesome-geo-benchmarks: Open GEO &amp; AI Search Visibility benchmarks (34 SaaS/AI brands, 6,694 cited URLs across ChatGPT &amp; Perplexity) + 10-platform GEO tool comparison matrix.</title>
+      <link>https://carlosandmunoz.com/social/pick/albert-weasker-awesome-geo-benchmarks-open-geo-ai-search-vis.html</link>
+      <guid isPermaLink="false">pick/albert-weasker-awesome-geo-benchmarks-open-geo-ai-search-vis</guid>
+      <pubDate>Wed, 23 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>GEO</category>
+      <description>Open GEO &amp; AI Search Visibility benchmarks (34 SaaS/AI brands, 6,694 cited URLs across ChatGPT &amp; Perplexity) + 10-platform GEO tool comparison matrix.
+
+Via GitHub, by Albert-Weasker, 2026-12-23.
+
+https://github.com/Albert-Weasker/awesome-geo-benchmarks</description>
+      <media:content url="https://opengraph.githubassets.com/1/Albert-Weasker/awesome-geo-benchmarks" medium="image"/>
+    </item>
+    <item>
+      <title>CVE-2026-125615: Movable Type — Six Apart Movable Type OS Command Injection Vulnerability</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-125615-movable-type-six-apart-movable-type-os-comma.html</link>
+      <guid isPermaLink="false">pick/cve-2026-125615-movable-type-six-apart-movable-type-os-comma</guid>
+      <pubDate>Wed, 23 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>Six Apart Movable Type contains an OS command injection vulnerability in mt-wizard.cgi that allows an unauthenticated remote attacker to execute arbitrary operating system commands by sending a specially crafted request.
+
+Via CISA KEV, by Six Apart, 2026-12-23.
+
+https://www.cve.org/CVERecord?id=CVE-2026-125615</description>
+      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>CVE-2026-144980: Movable Type — Six Apart Movable Type Observable Discrepancy Vulnerability</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-144980-movable-type-six-apart-movable-type-observab.html</link>
+      <guid isPermaLink="false">pick/cve-2026-144980-movable-type-six-apart-movable-type-observab</guid>
+      <pubDate>Wed, 23 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>Six Apart Movable Type contains an observable discrepancy vulnerability in its Data API that allows a remote, unauthenticated attacker to obtain sensitive information through list endpoints.
+
+Via CISA KEV, by Six Apart, 2026-12-23.
+
+https://www.cve.org/CVERecord?id=CVE-2026-144980</description>
+      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
       <title>El Tiempo still loads a retired UA tag.</title>
@@ -693,208 +953,6 @@ Via GitHub, by aithos-ecommerce, 2026-12-03.
 
 https://github.com/aithos-ecommerce/acr-scanner</description>
       <media:content url="https://opengraph.githubassets.com/1/aithos-ecommerce/acr-scanner" medium="image"/>
-    </item>
-    <item>
-      <title>BennettBlackCode/heatmapseo: Open-source local SEO for agencies: Google Maps geo-grid rank tracking, white-label reports and more. Bring your own keys.</title>
-      <link>https://carlosandmunoz.com/social/pick/bennettblackcode-heatmapseo-open-source-local-seo-for-agenci.html</link>
-      <guid isPermaLink="false">pick/bennettblackcode-heatmapseo-open-source-local-seo-for-agenci</guid>
-      <pubDate>Tue, 22 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>SEO</category>
-      <description>Open-source local SEO for agencies: Google Maps geo-grid rank tracking, white-label reports and more. Bring your own keys.
-
-Via GitHub, by BennettBlackCode, 2026-12-10.
-
-https://github.com/BennettBlackCode/heatmapseo</description>
-      <media:content url="https://opengraph.githubassets.com/1/BennettBlackCode/heatmapseo" medium="image"/>
-    </item>
-    <item>
-      <title>Building A Personal Cross-Browser Testing Checklist From Hard-Won Mistakes</title>
-      <link>https://carlosandmunoz.com/social/pick/building-a-personal-cross-browser-testing-checklist-from-har.html</link>
-      <guid isPermaLink="false">pick/building-a-personal-cross-browser-testing-checklist-from-har</guid>
-      <pubDate>Tue, 22 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Performance</category>
-      <description>A practical cross-browser testing checklist covers what to test, how to automate those checks, and what teams have learned from running them on every release.
-
-Via Smashing Magazine, by Naima Nasrullah, 2026-12-01.
-
-https://smashingmagazine.com/2026/12/building-personal-cross-browser-testing-checklist/</description>
-      <media:content url="https://files.smashing.media/articles/building-personal-cross-browser-testing-checklist/building-personal-cross-browser-testing-checklist.jpg" medium="image"/>
-    </item>
-    <item>
-      <title>CVE-2024-25608: Portal and DXP — Liferay Portal and DXP Open Redirect Vulnerability</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2024-25608-portal-and-dxp-liferay-portal-and-dxp-open-re.html</link>
-      <guid isPermaLink="false">pick/cve-2024-25608-portal-and-dxp-liferay-portal-and-dxp-open-re</guid>
-      <pubDate>Tue, 22 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>Liferay Portal and Liferay DXP contain an open redirect vulnerability that could allow a remote attacker to bypass redirect validation and send users to an arbitrary external URL.
-
-Via CISA KEV, by Liferay, 2026-12-16.
-
-https://www.cve.org/CVERecord?id=CVE-2024-25608</description>
-      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>CVE-2026-107588: Highcharts library bundled with Vaadin Charts has multiple vulnerabilities</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-107588-highcharts-library-bundled-with-vaadin-chart.html</link>
-      <guid isPermaLink="false">pick/cve-2026-107588-highcharts-library-bundled-with-vaadin-chart</guid>
-      <pubDate>Tue, 22 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>Vaadin Charts bundles Highcharts pinned to an exact version, so an application cannot remove these vulnerabilities by upgrading Highcharts on its own. Five of the six vulnerabilities Highsoft disclosed on 29 September 2026 reach acoss the bundled versions: writes to Object.prototype through dotted series.keys paths, and cross-site scripting through credits.href, breadcrumbs.style, HTML text…
-
-Via GitHub Advisories, by GitHub Advisory, 2026-12-22. Credit: GitHub Advisory Database (CC BY 4.0).
-
-https://github.com/advisories/GHSA-cfx6-c7xx-c77g</description>
-      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
-    </item>
-    <item>
-      <title>CVE-2026-112307: sqlparse: Generated PHP snippets allow code injection through unescaped `$` interpolation</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-112307-sqlparse-generated-php-snippets-allow-code-i.html</link>
-      <guid isPermaLink="false">pick/cve-2026-112307-sqlparse-generated-php-snippets-allow-code-i</guid>
-      <pubDate>Tue, 22 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>## Summary The fix for GHSA-3496-9g83-7v6x escapes backslashes before quotes in both output filters, and it correctly closes the backslash-neutralisation primitive it was written against. However, the two output languages are not symmetric. A Python single-quoted string can only be escaped from via `'` or a raw newline. A **PHP double-quoted string additionally performs variable interpolation.**…
-
-Via GitHub Advisories, by GitHub Advisory, 2026-12-22. Credit: GitHub Advisory Database (CC BY 4.0).
-
-https://github.com/advisories/GHSA-xmww-55xg-h3vc</description>
-      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
-    </item>
-    <item>
-      <title>CVE-2026-120326: Vaadin Flow allows Content-Disposition parameter injection through download filenames</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-120326-vaadin-flow-allows-content-disposition-param.html</link>
-      <guid isPermaLink="false">pick/cve-2026-120326-vaadin-flow-allows-content-disposition-param</guid>
-      <pubDate>Tue, 22 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>### Summary `DownloadEvent.setFileName(String)` writes the download file name into the `Content-Disposition` header without escaping it. For a pure US-ASCII name the header is built as `attachment; filename=&quot; &quot;` with the name inserted verbatim, so a double quote in the name closes the quoted string early and the rest is read by the browser as further header parameters. RFC 6266, through the…
-
-Via GitHub Advisories, by GitHub Advisory, 2026-12-22. Credit: GitHub Advisory Database (CC BY 4.0).
-
-https://github.com/advisories/GHSA-hcrc-q55c-m29x</description>
-      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
-    </item>
-    <item>
-      <title>CVE-2026-123903: VMware vCenter Server — Broadcom VMware vCenter Server Improper Authentication Vulnerability</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-123903-vmware-vcenter-server-broadcom-vmware-vcente.html</link>
-      <guid isPermaLink="false">pick/cve-2026-123903-vmware-vcenter-server-broadcom-vmware-vcente</guid>
-      <pubDate>Tue, 22 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>Broadcom VMware vCenter Server contains an improper authentication vulnerability in VMware Directory Service (vmdir). An unauthenticated remote attacker with network access to the affected service can bypass authentication and perform unauthorized privileged directory operations, potentially allowing administrator account creation and access to sensitive vCenter SSO information.
-
-Via CISA KEV, by Broadcom, 2026-12-15.
-
-https://www.cve.org/CVERecord?id=CVE-2026-123903</description>
-      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>CVE-2026-138442: ServiceNow AI Platform — ServiceNow AI Platform Unsafe Reflection Vulnerability</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-138442-servicenow-ai-platform-servicenow-ai-platfor.html</link>
-      <guid isPermaLink="false">pick/cve-2026-138442-servicenow-ai-platform-servicenow-ai-platfor</guid>
-      <pubDate>Tue, 22 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>ServiceNow AI Platform contains a use of externally-controlled input to select classes or code (“unsafe reflection”) vulnerability that allows an unauthenticated remote attacker to bypass script sandbox restrictions and execute arbitrary code on an affected instance.
-
-Via CISA KEV, by ServiceNow, 2026-12-22.
-
-https://www.cve.org/CVERecord?id=CVE-2026-138442</description>
-      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>CVE-2026-139876: axios: Prototype-polluted unsubscribe causes an uncaught exception in fetch signal cleanup</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-139876-axios-prototype-polluted-unsubscribe-causes-.html</link>
-      <guid isPermaLink="false">pick/cve-2026-139876-axios-prototype-polluted-unsubscribe-causes-</guid>
-      <pubDate>Tue, 22 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>## Summary axios versions 1.7.6 through 1.20.0 contain an unsafe prototype-chain method lookup in fetch-adapter signal cleanup. If another vulnerability has polluted Object.prototype.unsubscribe, axios may treat that inherited value as a signal method when a request uses the fetch adapter with a real AbortSignal. A truthy non-callable value causes an asynchronous, uncaught TypeError; in Node.js…
-
-Via GitHub Advisories, by GitHub Advisory, 2026-12-22. Credit: GitHub Advisory Database (CC BY 4.0).
-
-https://github.com/advisories/GHSA-6746-99mh-37fc</description>
-      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
-    </item>
-    <item>
-      <title>CVE-2026-142119: Workspace — ONLYOFFICE Workspace Insufficient Verification of Data Authenticity Vulnerability</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-142119-workspace-onlyoffice-workspace-insufficient-.html</link>
-      <guid isPermaLink="false">pick/cve-2026-142119-workspace-onlyoffice-workspace-insufficient-</guid>
-      <pubDate>Tue, 22 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>ONLYOFFICE Workspace contains an insufficient verification of data authenticity vulnerability in Linux deployments running on Mono. The affected authentication page does not validate the integrity of ViewState data, allowing an unauthenticated remote attacker to execute arbitrary commands with the privileges of the ONLYOFFICE service account.
-
-Via CISA KEV, by ONLYOFFICE, 2026-12-15.
-
-https://www.cve.org/CVERecord?id=CVE-2026-142119</description>
-      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>CVE-2026-144776: es-toolkit `compat` `template` compiles attacker-controlled options into executable source (three injection sites)</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-144776-es-toolkit-compat-template-compiles-attacker.html</link>
-      <guid isPermaLink="false">pick/cve-2026-144776-es-toolkit-compat-template-compiles-attacker</guid>
-      <pubDate>Tue, 22 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>### Summary `template` in `es-toolkit/compat` assembles the body of a JavaScript function as a string and compiles it with `new Function`. Three separate values taken from the caller's `options` object are spliced into that source with no validation: 1. **`options.variable`** — spliced into the generated function's parameter list 2. **the keys of `options.imports`** — passed to `new Function` as…
-
-Via GitHub Advisories, by GitHub Advisory, 2026-12-22. Credit: GitHub Advisory Database (CC BY 4.0).
-
-https://github.com/advisories/GHSA-mc5p-3gj7-h877</description>
-      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
-    </item>
-    <item>
-      <title>CVE-2026-145167: domutils: Deeply nested documents overflow the call stack during text extraction</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-145167-domutils-deeply-nested-documents-overflow-th.html</link>
-      <guid isPermaLink="false">pick/cve-2026-145167-domutils-deeply-nested-documents-overflow-th</guid>
-      <pubDate>Tue, 22 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>### Impact Applications that extract text from untrusted HTML or XML documents with domutils' `getText()`, `textContent()` or `innerText()` are affected. These functions called themselves once per level of the document, so a deeply nested document exhausts the JavaScript call stack and makes them throw a `RangeError`. On Node.js with its default stack size, 10,000 nested ` ` tags (30 KB) are…
-
-Via GitHub Advisories, by GitHub Advisory, 2026-12-22. Credit: GitHub Advisory Database (CC BY 4.0).
-
-https://github.com/advisories/GHSA-f3vc-4w2g-4762</description>
-      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
-    </item>
-    <item>
-      <title>CVE-2026-145459: iOS and iPadOS — Apple iOS and iPadOS SQL Injection Vulnerability</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-145459-ios-and-ipados-apple-ios-and-ipados-sql-inje.html</link>
-      <guid isPermaLink="false">pick/cve-2026-145459-ios-and-ipados-apple-ios-and-ipados-sql-inje</guid>
-      <pubDate>Tue, 22 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>Apple iOS and iPadOS contain a SQL injection vulnerability in MobileBackup in which processing a maliciously crafted SQLite database during backup may lead to arbitrary code execution.
-
-Via CISA KEV, by Apple, 2026-12-22.
-
-https://www.cve.org/CVERecord?id=CVE-2026-145459</description>
-      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>CVE-2026-145705: Windows — Microsoft Windows Out-of-bounds Read Vulnerability</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-145705-windows-microsoft-windows-out-of-bounds-read.html</link>
-      <guid isPermaLink="false">pick/cve-2026-145705-windows-microsoft-windows-out-of-bounds-read</guid>
-      <pubDate>Tue, 22 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>Microsoft Windows contains an out-of-bounds read vulnerability in HTTP.sys that allows an unauthenticated remote attacker to disclose sensitive memory by sending crafted HTTP requests.
-
-Via CISA KEV, by Microsoft, 2026-12-16.
-
-https://www.cve.org/CVERecord?id=CVE-2026-145705</description>
-      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

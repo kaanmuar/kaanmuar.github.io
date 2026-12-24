@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-23T23:10:17.577Z",
+ "updatedAt": "2026-12-24T00:30:16.047Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -8623,15 +8623,15 @@
   "Facebook Page": {
    "asked": 728,
    "answered": 700,
-   "insights": 700,
-   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"AK57zw2zgzQASr9wNe0WWEy\"}"
+   "insights": 699,
+   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"AiOvIOFaEEKIngA-eVOHz1w\"}"
   }
  },
  "channels": {
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2026-12-23T23:10:17.577Z",
+   "at": "2026-12-24T00:30:16.047Z",
    "history": [
     {
      "date": "2026-11-05",
@@ -8803,6 +8803,10 @@
     },
     {
      "date": "2026-12-23",
+     "members": 3
+    },
+    {
+     "date": "2026-12-24",
      "members": 3
     }
    ]

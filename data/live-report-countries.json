@@ -2543,6 +2543,19 @@
    ],
    "at": "2026-11-10"
   },
+  "beleno.shop": {
+   "country": "DE",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry DE",
+    "phone +4930921041670",
+    "phone +4930921041670 (legal/contact page)",
+    "address names DE (legal/contact page)"
+   ],
+   "at": "2026-12-24"
+  },
   "benettiyachts.com": {
    "country": "IT",
    "scope": "country",
@@ -3181,6 +3194,19 @@
    ],
    "at": "2026-12-21"
   },
+  "caitsocialmedia.com": {
+   "country": "DE",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry DE",
+    "schema.org addressCountry DE (legal/contact page)",
+    "phone +493022689840",
+    "phone +493022689840 (legal/contact page)"
+   ],
+   "at": "2026-12-24"
+  },
   "calcalicoffee.com": {
    "country": "US",
    "scope": "country",
@@ -3339,6 +3365,19 @@
     "phone +1-212-620-4230 (legal/contact page)"
    ],
    "at": "2026-12-09"
+  },
+  "candis.io": {
+   "country": "DE",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry DE",
+    "schema.org addressCountry DE (legal/contact page)",
+    "phone +49 30 31193009",
+    "phone +49 30 31193009 (legal/contact page)"
+   ],
+   "at": "2026-12-24"
   },
   "candy.ai": {
    "country": "MT",
@@ -5616,6 +5655,19 @@
    ],
    "at": "2026-11-19"
   },
+  "cyber-curriculum.com": {
+   "country": "DE",
+   "scope": "country",
+   "confidence": 0.91,
+   "by": "signals",
+   "evidence": [
+    "Handelsregister printed (legal/contact page)",
+    "locale de-DE",
+    "locale de-DE",
+    "locale de-DE (legal/contact page)"
+   ],
+   "at": "2026-12-24"
+  },
   "cymrealestatepanama.com": {
    "country": "PA",
    "scope": "country",
@@ -7273,6 +7325,19 @@
     "written in pt, spoken in PT"
    ],
    "at": "2026-12-23"
+  },
+  "dx-cars.com": {
+   "country": "DE",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry DE",
+    "schema.org addressCountry DE (legal/contact page)",
+    "phone +493093621495",
+    "phone +493093621495 (legal/contact page)"
+   ],
+   "at": "2026-12-24"
   },
   "e-voucher.bg": {
    "country": "BG",
@@ -14021,6 +14086,19 @@
    ],
    "at": "2026-11-10"
   },
+  "littlebighotels.com": {
+   "country": "DE",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "Handelsregister printed (legal/contact page)",
+    "phone +493099404520",
+    "phone +493099404520 (legal/contact page)",
+    "locale de-DE"
+   ],
+   "at": "2026-12-24"
+  },
   "liveonlineradio.net": {
    "country": "",
    "scope": "worldwide",
@@ -14972,6 +15050,19 @@
    ],
    "at": "2026-12-23"
   },
+  "meinfinanzkonzept.com": {
+   "country": "DE",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry DE",
+    "address names DE (legal/contact page)",
+    "hreflang only for DE",
+    "hreflang only for DE (legal/contact page)"
+   ],
+   "at": "2026-12-24"
+  },
   "melapelacomics.com": {
    "country": "ES",
    "scope": "country",
@@ -15604,6 +15695,19 @@
     "in the CrUX top sites of SA only"
    ],
    "at": "2026-11-09"
+  },
+  "motel-one.com": {
+   "country": "DE",
+   "scope": "country",
+   "confidence": 0.94,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry DE",
+    "phone +490896650250",
+    "phone +49 89-66 50 25 (legal/contact page)",
+    "address names DE (legal/contact page)"
+   ],
+   "at": "2026-12-24"
   },
   "motilaloswalmf.com": {
    "country": "IN",
@@ -17972,6 +18076,19 @@
    ],
    "at": "2026-12-09"
   },
+  "pi-informatik.berlin": {
+   "country": "DE",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    ".berlin is a city or region ending",
+    "phone +493091774410",
+    "locale de-DE",
+    "written in de, spoken in DE"
+   ],
+   "at": "2026-12-24"
+  },
   "pictoa.com": {
    "country": "",
    "scope": "worldwide",
@@ -19010,6 +19127,19 @@
     "written in en, spoken in NG"
    ],
    "at": "2026-11-09"
+  },
+  "psteger.com": {
+   "country": "CH",
+   "scope": "country",
+   "confidence": 0.94,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry CH",
+    "schema.org addressCountry CH (legal/contact page)",
+    "locale de-CH",
+    "locale de-CH (legal/contact page)"
+   ],
+   "at": "2026-12-24"
   },
   "pstmobile.com.na": {
    "country": "NA",
@@ -20281,6 +20411,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-13"
+  },
+  "sabrinskyflores.com": {
+   "country": "DO",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry DO",
+    "Google Maps link in DO",
+    "Google Maps link in DO (legal/contact page)",
+    "written in es, spoken in DO"
+   ],
+   "at": "2026-12-24"
   },
   "sachardental.com": {
    "country": "US",
@@ -22949,6 +23092,19 @@
    ],
    "at": "2026-11-13"
   },
+  "tech-now.io": {
+   "country": "DE",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry DE",
+    "schema.org addressCountry DE (legal/contact page)",
+    "phone +49 30 46069295",
+    "phone +49 30 46069295 (legal/contact page)"
+   ],
+   "at": "2026-12-24"
+  },
   "tech-on-dicas.com": {
    "country": "PK",
    "scope": "country",
@@ -24737,6 +24893,19 @@
     "written in es, spoken in GT"
    ],
    "at": "2026-12-10"
+  },
+  "urbanlofthotels.com": {
+   "country": "DE",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry DE",
+    "schema.org addressCountry DE (legal/contact page)",
+    "Handelsregister printed (legal/contact page)",
+    "phone +49 2234 37900"
+   ],
+   "at": "2026-12-24"
   },
   "urbanomontevideo.com": {
    "country": "UY",

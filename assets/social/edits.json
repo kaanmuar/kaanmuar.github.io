@@ -8735,6 +8735,39 @@
    "image": "https://media.nngroup.com/media/articles/opengraph_images/Usability_Testing_101.png",
    "youtube": "",
    "cat": "Accessibility"
+  },
+  {
+   "id": "pick/cve-2026-125615-movable-type-six-apart-movable-type-os-comma",
+   "date": "2026-12-23",
+   "lang": "en",
+   "title": "CVE-2026-125615: Movable Type — Six Apart Movable Type OS Command Injection Vulnerability",
+   "text": "Six Apart Movable Type contains an OS command injection vulnerability in mt-wizard.cgi that allows an unauthenticated remote attacker to execute arbitrary operating system commands by sending a specially crafted request.\n\nVia CISA KEV, by Six Apart, 2026-12-23.",
+   "url": "https://www.cve.org/CVERecord?id=CVE-2026-125615",
+   "image": "assets/share/qa-review-social.jpg",
+   "youtube": "",
+   "cat": "Security"
+  },
+  {
+   "id": "pick/cve-2026-144980-movable-type-six-apart-movable-type-observab",
+   "date": "2026-12-23",
+   "lang": "en",
+   "title": "CVE-2026-144980: Movable Type — Six Apart Movable Type Observable Discrepancy Vulnerability",
+   "text": "Six Apart Movable Type contains an observable discrepancy vulnerability in its Data API that allows a remote, unauthenticated attacker to obtain sensitive information through list endpoints.\n\nVia CISA KEV, by Six Apart, 2026-12-23.",
+   "url": "https://www.cve.org/CVERecord?id=CVE-2026-144980",
+   "image": "assets/share/qa-review-social.jpg",
+   "youtube": "",
+   "cat": "Security"
+  },
+  {
+   "id": "pick/albert-weasker-awesome-geo-benchmarks-open-geo-ai-search-vis",
+   "date": "2026-12-23",
+   "lang": "en",
+   "title": "Albert-Weasker/awesome-geo-benchmarks: Open GEO & AI Search Visibility benchmarks (34 SaaS/AI brands, 6,694 cited URLs across ChatGPT & Perplexity) + 10-platform GEO tool comparison matrix.",
+   "text": "Open GEO & AI Search Visibility benchmarks (34 SaaS/AI brands, 6,694 cited URLs across ChatGPT & Perplexity) + 10-platform GEO tool comparison matrix.\n\nVia GitHub, by Albert-Weasker, 2026-12-23.",
+   "url": "https://github.com/Albert-Weasker/awesome-geo-benchmarks",
+   "image": "https://opengraph.githubassets.com/1/Albert-Weasker/awesome-geo-benchmarks",
+   "youtube": "",
+   "cat": "GEO"
   }
  ],
  "decisions": {
@@ -8818,6 +8851,7 @@
   "15dc445c3381": "approved",
   "1642c51e4601": "approved",
   "16489c4b808c": "approved",
+  "165ac0096fdf": "approved",
   "16974d45645a": "approved",
   "16f36811a8e1": "approved",
   "16fe877dd70a": "approved",
@@ -8831,6 +8865,7 @@
   "197e27e82129": "approved",
   "19a8c8e715d3": "approved",
   "19d5f6162911": "approved",
+  "1a4c36ee54b0": "approved",
   "1a50d5366e48": "approved",
   "1a6176d6bb96": "approved",
   "1a71a3fdecb5": "approved",
@@ -8883,6 +8918,7 @@
   "2a34064c0ddd": "approved",
   "2a70ad404457": "approved",
   "2ab3ab131754": "approved",
+  "2abc781c61c0": "approved",
   "2ad4058e8484": "approved",
   "2b02b6853820": "approved",
   "2bead991b848": "approved",

@@ -1,5 +1,5 @@
 {
- "since": "2026-12-23T18:01:09.229Z",
+ "since": "2026-12-24T00:20:55.110Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
@@ -1083,14 +1083,30 @@
   "riorise.com": "2026-12-23",
   "thoughtworks.com": "2026-12-23",
   "mindera.com": "2026-12-23",
-  "endava.com": "2026-12-23"
+  "endava.com": "2026-12-23",
+  "s-pankki.fi": "2026-12-24",
+  "saatvesaat.com.tr": "2026-12-24",
+  "sabis.net": "2026-12-24",
+  "rubiconshop.me": "2026-12-24",
+  "ruizelectricidad.com.uy": "2026-12-24",
+  "rus.com.ar": "2026-12-24",
+  "rusticohogar.com.uy": "2026-12-24",
+  "ruta40turismo.com": "2026-12-24",
+  "rutgers.edu": "2026-12-24",
+  "ryr.ueniweb.com": "2026-12-24",
+  "sabca.be": "2026-12-24",
+  "sabrinskyflores.com": "2026-12-24"
  },
  "recent": [
-  "an-reject",
-  "pf-field",
-  "pf-img-size",
-  "pf-img-format",
-  "an-firing"
+  "ax-label-content-name-mismatch",
+  "ax-button-name--css-glide-arrow-left",
+  "seo-sitemap-offhost",
+  "an-consent",
+  "geo-crawlers"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2026-12-24",
+  "count": 12,
+  "at": "2026-12-24T00:22:55.976Z"
+ }
 }
