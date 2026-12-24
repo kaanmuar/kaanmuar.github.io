@@ -415,6 +415,26 @@
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-24/feed/12-u-sabrinskyflores-com.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-100597-openclaw-openshell-filesystem-mutations-coul.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-147643-guzzle-reparsed-uri-string-can-bypass-host-b.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-93606-vm2-host-promise-species-handling-allows-sand.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/playwright-said-place-order-was-visible-it-was-58-pixels-off.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fbm6iz1sgdi9f6diupgil.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://carlosandmunoz.com/social/runs-100/67-elespectador.html</loc>
     <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/runs-100/feed/67-elespectador.jpg</image:loc></image:image>
@@ -870,6 +890,11 @@
     <image:image><image:loc>https://opengraph.githubassets.com/1/Albert-Weasker/awesome-geo-benchmarks</image:loc></image:image>
   </url>
   <url>
+    <loc>https://carlosandmunoz.com/social/pick/clean-website-screenshots-with-playwright-no-cookie-banners-.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fbddqe88fo9r1x4y2gu4r.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://carlosandmunoz.com/social/pick/cve-2026-112148-line-liff-dom-based-cross-site-scripting.html</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
@@ -880,9 +905,29 @@
     <image:image><image:loc>https://carlosandmunoz.com/assets/share/qa-review-social.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-144684-postcss-selector-parser-quadratic-complexity.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-144684-postcss-selector-parser-quadratic-complexity-2.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://carlosandmunoz.com/social/pick/cve-2026-144980-movable-type-six-apart-movable-type-observab.html</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/assets/share/qa-review-social.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-145650-pnpm-v12-global-virtual-store-escape-depende.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-150361-zeep-xml-signature-wrapping-in-ws-security-s.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/pick/cve-2026-156441-catdv-quantum-catdv-server-missing-authentic.html</loc>
@@ -893,6 +938,36 @@
     <loc>https://carlosandmunoz.com/social/pick/cve-2026-156442-catdv-quantum-catdv-server-improper-neutrali.html</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/assets/share/qa-review-social.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-59261-openclaw-workspace-dotenv-files-could-overrid.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-59261-openclaw-workspace-dotenv-files-could-overrid-2.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-77565-devguard-may-allow-adding-arbitrary-users-to-.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-93603-vm2-sandbox-escape-to-host-rce-via-nullish-th.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/run-cypress-specs-in-parallel-with-workers-and-shards.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://storage.ghost.io/c/12/89/12899ca1-4786-4eea-b7e1-9c5268baa48a/content/images/2026/12/shard-blog.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/update-google-took-down-the-blog-post-on-ai-search-and-traff.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://techcrunch.com/wp-content/uploads/2024/05/Sundar-AI-Overviews-IO-2024.png?resize=1200,698</image:loc></image:image>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/runs-100/65-eltiempo.html</loc>

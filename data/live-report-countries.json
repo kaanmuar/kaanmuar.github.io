@@ -2375,6 +2375,19 @@
    ],
    "at": "2026-11-15"
   },
+  "banxware.com": {
+   "country": "DE",
+   "scope": "country",
+   "confidence": 0.85,
+   "by": "signals",
+   "evidence": [
+    "phone +492289941040 (legal/contact page)",
+    "address names DE (legal/contact page)",
+    "locale en-DE",
+    "locale en-DE (legal/contact page)"
+   ],
+   "at": "2026-12-24"
+  },
   "barately.store": {
    "country": "GT",
    "scope": "country",
@@ -2580,6 +2593,19 @@
     "phone +4232654000 (legal/contact page)"
    ],
    "at": "2026-11-09"
+  },
+  "bergen-realestate.com": {
+   "country": "DE",
+   "scope": "country",
+   "confidence": 1,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry DE",
+    "schema.org addressCountry DE (legal/contact page)",
+    "USt-IdNr printed (legal/contact page)",
+    "phone +49 30 84319777"
+   ],
+   "at": "2026-12-24"
   },
   "berguejewelry.com": {
    "country": "PT",
@@ -6675,6 +6701,32 @@
    ],
    "at": "2026-11-10"
   },
+  "die-hausaerzte.berlin": {
+   "country": "DE",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    ".berlin is a city or region ending",
+    "phone +49) 30 448 14 15 (legal/contact page)",
+    "locale de-DE",
+    "locale de-DE (legal/contact page)"
+   ],
+   "at": "2026-12-24"
+  },
+  "die-schoenheitsspezialisten.com": {
+   "country": "DE",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    "phone +493085102552",
+    "RDAP registrant in DE",
+    "locale de-DE",
+    "locale de-DE (legal/contact page)"
+   ],
+   "at": "2026-12-24"
+  },
   "digicelpacific.com": {
    "country": "",
    "scope": "worldwide",
@@ -9200,6 +9252,19 @@
    ],
    "at": "2026-11-19"
   },
+  "finbyte.com": {
+   "country": "DE",
+   "scope": "country",
+   "confidence": 0.88,
+   "by": "signals",
+   "evidence": [
+    "phone +4930243102507",
+    "phone +4930243102507 (legal/contact page)",
+    "Google Maps link in DE",
+    "Google Maps link in DE (legal/contact page)"
+   ],
+   "at": "2026-12-24"
+  },
   "firstclasselectricnj.com": {
    "country": "US",
    "scope": "country",
@@ -11358,6 +11423,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-15"
+  },
+  "hoft.berlin": {
+   "country": "DE",
+   "scope": "country",
+   "confidence": 0.94,
+   "by": "signals",
+   "evidence": [
+    ".berlin is a city or region ending",
+    "phone +49 (0)30 43974287 (legal/contact page)",
+    "address names DE (legal/contact page)",
+    "has an Impressum"
+   ],
+   "at": "2026-12-24"
   },
   "holdgently.com": {
    "country": "GA",
@@ -15648,6 +15726,19 @@
    ],
    "at": "2026-11-22"
   },
+  "mooiberlin.com": {
+   "country": "DE",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry DE",
+    "phone +49 30 88922277",
+    "address names DE (legal/contact page)",
+    "written in de, spoken in DE"
+   ],
+   "at": "2026-12-24"
+  },
   "moph.gov.af": {
    "country": "AF",
    "scope": "country",
@@ -19364,6 +19455,19 @@
    ],
    "at": "2026-11-15"
   },
+  "qwist.com": {
+   "country": "DE",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry DE",
+    "schema.org addressCountry DE (legal/contact page)",
+    "Handelsregister printed (legal/contact page)",
+    "address names DE"
+   ],
+   "at": "2026-12-24"
+  },
   "rada.gov.ua": {
    "country": "UA",
    "scope": "country",
@@ -19470,6 +19574,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-16"
+  },
+  "rauberlinboutique.com": {
+   "country": "DE",
+   "scope": "country",
+   "confidence": 1,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry DE",
+    "schema.org addressCountry DE (legal/contact page)",
+    "USt-IdNr printed (legal/contact page)",
+    "phone +49-177-7443171"
+   ],
+   "at": "2026-12-24"
   },
   "rawson.co.za": {
    "country": "ZA",
@@ -20679,6 +20796,18 @@
     "phone +551127758937 (legal/contact page)"
    ],
    "at": "2026-12-22"
+  },
+  "saporidicasa.berlin": {
+   "country": "DE",
+   "scope": "country",
+   "confidence": 0.88,
+   "by": "signals",
+   "evidence": [
+    ".berlin is a city or region ending",
+    "RDAP registrant in DE",
+    "has an Impressum"
+   ],
+   "at": "2026-12-24"
   },
   "savemyexams.com": {
    "country": "GB",

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-24T00:30:16.047Z",
+ "updatedAt": "2026-12-24T11:17:55.655Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -1096,6 +1096,11 @@
     "impressions": 2,
     "views": 4,
     "likes": 3
+   }
+  },
+  "auto-2026-11-02/03-u-efigas-com-co": {
+   "telegram": {
+    "views": 1
    }
   },
   "auto-2026-11-03/01-u-portal-upb-edu-co": {
@@ -2694,6 +2699,16 @@
     "views": 1
    }
   },
+  "auto-2026-11-21/45-u-berlin-smile-de": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "auto-2026-11-21/50-u-berlitz-com": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-11-22/01-u-haj-gov-bh": {
    "telegram": {
     "views": 2
@@ -3842,7 +3857,7 @@
     "impressions": 2
    },
    "tiktok": {
-    "views": 3
+    "views": 4
    }
   },
   "auto-2026-12-08/12-u-hottg-com": {
@@ -4981,6 +4996,11 @@
     "views": 1
    }
   },
+  "auto-2026-12-17/12-u-ninewest-rs": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-18/01-u-publicisproduction-com": {
    "telegram": {
     "views": 1
@@ -5104,6 +5124,16 @@
     "views": 1
    }
   },
+  "auto-2026-12-20/07-u-plombier-autourdemoi-fr": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "auto-2026-12-20/08-u-plombier-emmanuel-charbonnel-paris-fr": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-20/10-u-plombier-paris18-fr": {
    "telegram": {
     "views": 1
@@ -5138,6 +5168,16 @@
     "views": 1
    }
   },
+  "auto-2026-12-21/05-u-ppsspp-org": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "auto-2026-12-21/06-u-praxisdentanova-ch": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-21/09-u-prensa-com": {
    "telegram": {
     "views": 1
@@ -5153,7 +5193,7 @@
     "views": 1
    },
    "bluesky": {
-    "likes": 2
+    "likes": 3
    }
   },
   "auto-2026-12-22/01-u-pzs-si": {
@@ -5164,6 +5204,16 @@
   "auto-2026-12-22/01-u-qphotels-com": {
    "x": {
     "impressions": 13
+   }
+  },
+  "auto-2026-12-22/02-u-kushkipagos-com": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "auto-2026-12-22/03-u-eidos-ai": {
+   "telegram": {
+    "views": 1
    }
   },
   "auto-2026-12-22/03-u-puertosalguero-com-ar": {
@@ -6539,6 +6589,11 @@
     "views": 1
    }
   },
+  "live/2026-12-24": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "problem-seeds-2026-12/01-seed-01-traffic-flat": {
    "telegram": {
     "views": 1
@@ -7723,6 +7778,16 @@
     "likes": 1
    }
   },
+  "runs-100/56-icfes": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "runs-100/57-colpensiones": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "runs-2026-10/01-govuk": {
    "telegram": {
     "views": 2
@@ -8243,7 +8308,7 @@
     "impressions": 3
    },
    "telegram": {
-    "views": 436
+    "views": 438
    },
    "reddit": {
     "likes": 1
@@ -8621,17 +8686,17 @@
  },
  "pages": {
   "Facebook Page": {
-   "asked": 728,
-   "answered": 700,
-   "insights": 699,
-   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"AiOvIOFaEEKIngA-eVOHz1w\"}"
+   "asked": 743,
+   "answered": 715,
+   "insights": 715,
+   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"AEmPwl_RQc26VM8z_ObKcc7\"}"
   }
  },
  "channels": {
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2026-12-24T00:30:16.047Z",
+   "at": "2026-12-24T11:17:55.655Z",
    "history": [
     {
      "date": "2026-11-05",

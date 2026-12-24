@@ -1,5 +1,5 @@
 {
- "since": "2026-12-24T00:20:55.110Z",
+ "since": "2026-12-24T11:00:52.069Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
@@ -1095,14 +1095,30 @@
   "rutgers.edu": "2026-12-24",
   "ryr.ueniweb.com": "2026-12-24",
   "sabca.be": "2026-12-24",
-  "sabrinskyflores.com": "2026-12-24"
+  "sabrinskyflores.com": "2026-12-24",
+  "salcc.edu.lc": "2026-12-24",
+  "salcobrand.cl": "2026-12-24",
+  "salford.ac.uk": "2026-12-24",
+  "saludbucalfamiliar.com": "2026-12-24",
+  "salugea.com": "2026-12-24",
+  "samirandaly.com": "2026-12-24",
+  "sana-tec.de": "2026-12-24",
+  "sandrapoveda.com": "2026-12-24",
+  "sanitaerfinden.com": "2026-12-24",
+  "sanitariabuceo.com": "2026-12-24",
+  "sanitariayaamontevideo.com.uy": "2026-12-24",
+  "sanitariosjimenez.com": "2026-12-24"
  },
  "recent": [
-  "ax-label-content-name-mismatch",
-  "ax-button-name--css-glide-arrow-left",
-  "seo-sitemap-offhost",
-  "an-consent",
-  "geo-crawlers"
+  "pf-cls",
+  "seo-schema-props",
+  "seo-noindex",
+  "an-banner-prechecked",
+  "a11y-alt"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2026-12-24",
+  "count": 12,
+  "at": "2026-12-24T11:04:30.158Z"
+ }
 }
