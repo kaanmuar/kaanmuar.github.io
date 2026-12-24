@@ -386,6 +386,28 @@
     "checked": "2026-12-12T08:31:03.654Z"
    }
   ],
+  "auto-2026-11-02/03-u-efigas-com-co": [
+   {
+    "channel": "reddit",
+    "profile": "Reddit r/QALabLiveReports",
+    "id": "t3_1ys923a",
+    "at": "2026-12-24T01:00:28.000Z",
+    "result": "sent",
+    "url": "https://www.reddit.com/r/QALabLiveReports/comments/1ys923a/efigascomco_54_the_gap_text_contrast/",
+    "checked": "2026-12-24T21:41:21.172Z"
+   }
+  ],
+  "auto-2026-11-02/05-u-augsburger-allgemeine-de": [
+   {
+    "channel": "reddit",
+    "profile": "Reddit r/QALabLiveReports",
+    "id": "t3_1ysnktx",
+    "at": "2026-12-24T15:00:29.000Z",
+    "result": "sent",
+    "url": "https://www.reddit.com/r/QALabLiveReports/comments/1ysnktx/erzielte_55_von_100_die_lücke_formularlabels/",
+    "checked": "2026-12-24T21:41:21.172Z"
+   }
+  ],
   "auto-2026-11-03/02-u-iteso-mx": [
    {
     "channel": "reddit",
@@ -1461,7 +1483,7 @@
     "at": "2026-12-22T19:00:28.000Z",
     "result": "sent",
     "url": "https://www.reddit.com/r/QALabLiveReports/comments/1yr8cuy/benditacl_66_a_lacuna_rótulos_de_formulário/",
-    "checked": "2026-12-23T21:40:38.891Z"
+    "checked": "2026-12-24T21:41:21.172Z"
    }
   ],
   "auto-2026-11-21/44-u-berlin-klimatechnik-de": [
@@ -1472,7 +1494,40 @@
     "at": "2026-12-22T21:30:28.000Z",
     "result": "sent",
     "url": "https://www.reddit.com/r/QALabLiveReports/comments/1yrbvim/berlinklimatechnikde_45_el_punto_débil_hsts/",
-    "checked": "2026-12-23T21:40:38.891Z"
+    "checked": "2026-12-24T21:41:21.172Z"
+   }
+  ],
+  "auto-2026-11-21/45-u-berlin-smile-de": [
+   {
+    "channel": "reddit",
+    "profile": "Reddit r/QALabLiveReports",
+    "id": "t3_1ys5yqc",
+    "at": "2026-12-23T22:30:28.000Z",
+    "result": "sent",
+    "url": "https://www.reddit.com/r/QALabLiveReports/comments/1ys5yqc/berlinsmilede_59_a_lacuna_hsts/",
+    "checked": "2026-12-24T21:41:21.172Z"
+   }
+  ],
+  "auto-2026-11-21/50-u-berlitz-com": [
+   {
+    "channel": "reddit",
+    "profile": "Reddit r/QALabLiveReports",
+    "id": "t3_1ys923e",
+    "at": "2026-12-24T01:00:29.000Z",
+    "result": "sent",
+    "url": "https://www.reddit.com/r/QALabLiveReports/comments/1ys923e/berlitzcom_66_el_punto_débil_nombres_de_botones/",
+    "checked": "2026-12-24T21:41:21.172Z"
+   }
+  ],
+  "auto-2026-11-21/56-u-bfischool-org": [
+   {
+    "channel": "reddit",
+    "profile": "Reddit r/QALabLiveReports",
+    "id": "t3_1ysnku9",
+    "at": "2026-12-24T15:00:29.000Z",
+    "result": "sent",
+    "url": "https://www.reddit.com/r/QALabLiveReports/comments/1ysnku9/bfischoolorg_47_el_punto_débil_roles_aria/",
+    "checked": "2026-12-24T21:41:21.172Z"
    }
   ],
   "auto-2026-11-22/01-u-haj-gov-bh": [
@@ -3364,7 +3419,7 @@
     "at": "2026-12-22T19:00:29.000Z",
     "result": "sent",
     "url": "https://www.reddit.com/r/QALabLiveReports/comments/1yr8cv1/ngberlincom_48_il_divario_il_consenso/",
-    "checked": "2026-12-23T21:40:38.891Z"
+    "checked": "2026-12-24T21:41:21.172Z"
    }
   ],
   "auto-2026-12-17/11-u-nibo-com-br": [
@@ -3375,7 +3430,18 @@
     "at": "2026-12-22T21:30:29.000Z",
     "result": "sent",
     "url": "https://www.reddit.com/r/QALabLiveReports/comments/1yrbvir/nibocombr_61_the_gap_consent/",
-    "checked": "2026-12-23T21:40:38.891Z"
+    "checked": "2026-12-24T21:41:21.172Z"
+   }
+  ],
+  "auto-2026-12-17/12-u-ninewest-rs": [
+   {
+    "channel": "reddit",
+    "profile": "Reddit r/QALabLiveReports",
+    "id": "t3_1ys5yqg",
+    "at": "2026-12-23T22:30:29.000Z",
+    "result": "sent",
+    "url": "https://www.reddit.com/r/QALabLiveReports/comments/1ys5yqg/ninewestrs_35_the_gap_ai_crawler_access/",
+    "checked": "2026-12-24T21:41:21.172Z"
    }
   ],
   "auto-2026-12-18/01-u-publicisproduction-com": [
@@ -3485,7 +3551,7 @@
     "at": "2026-12-22T01:30:28.000Z",
     "result": "sent",
     "url": "https://www.reddit.com/r/QALabLiveReports/comments/1yqnqof/pisshamstercom_58_prima_correzione_lhost_della/",
-    "checked": "2026-12-23T21:40:38.891Z"
+    "checked": "2026-12-24T21:41:21.172Z"
    }
   ],
   "auto-2026-12-20/02-u-pitt-edu": [
@@ -3529,7 +3595,7 @@
     "at": "2026-12-22T19:00:29.000Z",
     "result": "sent",
     "url": "https://www.reddit.com/r/QALabLiveReports/comments/1yr8cv7/platzicom_50_was_verrutscht_ist_pinchzoom/",
-    "checked": "2026-12-23T21:40:38.891Z"
+    "checked": "2026-12-24T21:41:21.172Z"
    }
   ],
   "auto-2026-12-20/06-u-plenti-com-co": [
@@ -3540,7 +3606,29 @@
     "at": "2026-12-22T21:30:29.000Z",
     "result": "sent",
     "url": "https://www.reddit.com/r/QALabLiveReports/comments/1yrbviu/plenticomco_33_le_raté_les_liens_brisés/",
-    "checked": "2026-12-23T21:40:38.891Z"
+    "checked": "2026-12-24T21:41:21.172Z"
+   }
+  ],
+  "auto-2026-12-20/07-u-plombier-autourdemoi-fr": [
+   {
+    "channel": "reddit",
+    "profile": "Reddit r/QALabLiveReports",
+    "id": "t3_1ys5yqo",
+    "at": "2026-12-23T22:30:29.000Z",
+    "result": "sent",
+    "url": "https://www.reddit.com/r/QALabLiveReports/comments/1ys5yqo/segnato_74_su_100_il_divario_chi_gestisce_il_sito/",
+    "checked": "2026-12-24T21:41:21.172Z"
+   }
+  ],
+  "auto-2026-12-20/08-u-plombier-emmanuel-charbonnel-paris-fr": [
+   {
+    "channel": "reddit",
+    "profile": "Reddit r/QALabLiveReports",
+    "id": "t3_1ys923k",
+    "at": "2026-12-24T01:00:29.000Z",
+    "result": "sent",
+    "url": "https://www.reddit.com/r/QALabLiveReports/comments/1ys923k/scored_48_of_100_what_slipped_broken_links/",
+    "checked": "2026-12-24T21:41:21.172Z"
    }
   ],
   "auto-2026-12-20/10-u-plombier-paris18-fr": [
@@ -3554,6 +3642,17 @@
     "checked": "2026-12-23T21:40:38.891Z"
    }
   ],
+  "auto-2026-12-20/11-u-plombier-sr-paris-fr": [
+   {
+    "channel": "reddit",
+    "profile": "Reddit r/QALabLiveReports",
+    "id": "t3_1ysnkui",
+    "at": "2026-12-24T15:00:29.000Z",
+    "result": "sent",
+    "url": "https://www.reddit.com/r/QALabLiveReports/comments/1ysnkui/plombiersrparisfr_81_was_verrutscht_ist_wer/",
+    "checked": "2026-12-24T21:41:21.172Z"
+   }
+  ],
   "auto-2026-12-21/01-u-posta-hu": [
    {
     "channel": "reddit",
@@ -3562,7 +3661,7 @@
     "at": "2026-12-22T14:00:29.000Z",
     "result": "sent",
     "url": "https://www.reddit.com/r/QALabLiveReports/comments/1yr0zhq/postahu_38_the_miss_measurement/",
-    "checked": "2026-12-23T21:40:38.891Z"
+    "checked": "2026-12-24T21:41:21.172Z"
    }
   ],
   "auto-2026-12-21/02-u-postermywall-com": [
@@ -3573,7 +3672,7 @@
     "at": "2026-12-22T19:00:29.000Z",
     "result": "sent",
     "url": "https://www.reddit.com/r/QALabLiveReports/comments/1yr8cvd/postermywallcom_56_what_slipped_form_labels/",
-    "checked": "2026-12-23T21:40:38.891Z"
+    "checked": "2026-12-24T21:41:21.172Z"
    }
   ],
   "auto-2026-12-21/03-u-postguam-com": [
@@ -3584,7 +3683,7 @@
     "at": "2026-12-22T19:30:28.000Z",
     "result": "sent",
     "url": "https://www.reddit.com/r/QALabLiveReports/comments/1yr93or/postguamcom_40_a_falta_acesso_de_crawlers_de_ia/",
-    "checked": "2026-12-23T21:40:38.891Z"
+    "checked": "2026-12-24T21:41:21.172Z"
    }
   ],
   "auto-2026-12-21/04-u-powerelectricnyinc-com": [
@@ -3595,7 +3694,40 @@
     "at": "2026-12-22T21:30:29.000Z",
     "result": "sent",
     "url": "https://www.reddit.com/r/QALabLiveReports/comments/1yrbviw/powerelectricnyinccom_69_first_fix_oversized/",
-    "checked": "2026-12-23T21:40:38.891Z"
+    "checked": "2026-12-24T21:41:21.172Z"
+   }
+  ],
+  "auto-2026-12-21/05-u-ppsspp-org": [
+   {
+    "channel": "reddit",
+    "profile": "Reddit r/QALabLiveReports",
+    "id": "t3_1ys5yqu",
+    "at": "2026-12-23T22:30:29.000Z",
+    "result": "sent",
+    "url": "https://www.reddit.com/r/QALabLiveReports/comments/1ys5yqu/ppsspporg_66_lécart_la_vitesse_réelle_de/",
+    "checked": "2026-12-24T21:41:21.172Z"
+   }
+  ],
+  "auto-2026-12-21/06-u-praxisdentanova-ch": [
+   {
+    "channel": "reddit",
+    "profile": "Reddit r/QALabLiveReports",
+    "id": "t3_1ys923p",
+    "at": "2026-12-24T01:00:29.000Z",
+    "result": "sent",
+    "url": "https://www.reddit.com/r/QALabLiveReports/comments/1ys923p/praxisdentanovach_80_prima_soluzione_accessibilità/",
+    "checked": "2026-12-24T21:41:21.172Z"
+   }
+  ],
+  "auto-2026-12-21/08-u-premiumdentalcarehn-com": [
+   {
+    "channel": "reddit",
+    "profile": "Reddit r/QALabLiveReports",
+    "id": "t3_1ysnkum",
+    "at": "2026-12-24T15:00:29.000Z",
+    "result": "sent",
+    "url": "https://www.reddit.com/r/QALabLiveReports/comments/1ysnkum/scored_70_of_100_the_gap_hidden_focus/",
+    "checked": "2026-12-24T21:41:21.172Z"
    }
   ],
   "auto-2026-12-21/09-u-prensa-com": [
@@ -3606,7 +3738,7 @@
     "at": "2026-12-22T22:00:28.000Z",
     "result": "sent",
     "url": "https://www.reddit.com/r/QALabLiveReports/comments/1yrcjlw/prensacom_53_o_que_escorregou_formatos_de_imagem/",
-    "checked": "2026-12-23T21:40:38.891Z"
+    "checked": "2026-12-24T21:41:21.172Z"
    }
   ],
   "auto-2026-12-22/01-u-jelou-ai": [
@@ -3617,7 +3749,51 @@
     "at": "2026-12-23T17:30:28.000Z",
     "result": "sent",
     "url": "https://www.reddit.com/r/QALabLiveReports/comments/1yrz0ke/jelouai_68_the_gap_accessibility/",
-    "checked": "2026-12-23T21:40:38.891Z"
+    "checked": "2026-12-24T21:41:21.172Z"
+   }
+  ],
+  "auto-2026-12-22/02-u-kushkipagos-com": [
+   {
+    "channel": "reddit",
+    "profile": "Reddit r/QALabLiveReports",
+    "id": "t3_1ys6l0x",
+    "at": "2026-12-23T23:00:28.000Z",
+    "result": "sent",
+    "url": "https://www.reddit.com/r/QALabLiveReports/comments/1ys6l0x/kushkipagoscom_53_o_que_escorregou_consentimento/",
+    "checked": "2026-12-24T21:41:21.172Z"
+   }
+  ],
+  "auto-2026-12-22/03-u-eidos-ai": [
+   {
+    "channel": "reddit",
+    "profile": "Reddit r/QALabLiveReports",
+    "id": "t3_1ys6l11",
+    "at": "2026-12-23T23:00:29.000Z",
+    "result": "sent",
+    "url": "https://www.reddit.com/r/QALabLiveReports/comments/1ys6l11/eidosai_56_the_gap_duplicate_tags/",
+    "checked": "2026-12-24T21:41:21.172Z"
+   }
+  ],
+  "auto-2026-12-23/01-u-thoughtworks-com": [
+   {
+    "channel": "reddit",
+    "profile": "Reddit r/QALabLiveReports",
+    "id": "t3_1ysupgu",
+    "at": "2026-12-24T20:30:28.000Z",
+    "result": "sent",
+    "url": "https://www.reddit.com/r/QALabLiveReports/comments/1ysupgu/thoughtworkscom_77_a_lacuna_imagens/",
+    "checked": "2026-12-24T21:41:21.172Z"
+   }
+  ],
+  "auto-2026-12-23/03-u-endava-com": [
+   {
+    "channel": "reddit",
+    "profile": "Reddit r/QALabLiveReports",
+    "id": "t3_1yso8t2",
+    "at": "2026-12-24T15:30:28.000Z",
+    "result": "sent",
+    "url": "https://www.reddit.com/r/QALabLiveReports/comments/1yso8t2/endavacom_59_le_raté_la_mesure/",
+    "checked": "2026-12-24T21:41:21.172Z"
    }
   ],
   "blow-push-free-first-2026-12/01-free-01-once": [
@@ -4717,7 +4893,7 @@
     "at": "2026-12-22T16:20:29.000Z",
     "result": "sent",
     "url": "https://www.reddit.com/r/QALabLiveReports/comments/1yr4be3/122_new_live_reports_20261222/",
-    "checked": "2026-12-23T21:40:38.891Z"
+    "checked": "2026-12-24T21:41:21.172Z"
    }
   ],
   "live/2026-12-23": [
@@ -4728,7 +4904,18 @@
     "at": "2026-12-23T16:20:28.000Z",
     "result": "sent",
     "url": "https://www.reddit.com/r/QALabLiveReports/comments/1yrxbg0/24_new_live_reports_20261223_relaxdentalnet_leads/",
-    "checked": "2026-12-23T21:40:38.891Z"
+    "checked": "2026-12-24T21:41:21.172Z"
+   }
+  ],
+  "live/2026-12-24": [
+   {
+    "channel": "reddit",
+    "profile": "Reddit r/QALabLiveReports",
+    "id": "t3_1yspbvg",
+    "at": "2026-12-24T16:20:29.000Z",
+    "result": "sent",
+    "url": "https://www.reddit.com/r/QALabLiveReports/comments/1yspbvg/174_new_live_reports_20261224_f80zahnarztde_leads/",
+    "checked": "2026-12-24T21:41:21.172Z"
    }
   ],
   "problem-seeds-2026-12/01-seed-01-traffic-flat": [
@@ -5652,7 +5839,7 @@
     "at": "2026-12-22T19:30:29.000Z",
     "result": "sent",
     "url": "https://www.reddit.com/r/QALabLiveReports/comments/1yr93oy/procuradurías_canonical_host_doesnt_resolve/",
-    "checked": "2026-12-23T21:40:38.891Z"
+    "checked": "2026-12-24T21:41:21.172Z"
    }
   ],
   "runs-100/55-icetex": [
@@ -5663,7 +5850,40 @@
     "at": "2026-12-22T22:00:29.000Z",
     "result": "sent",
     "url": "https://www.reddit.com/r/QALabLiveReports/comments/1yrcjm5/icetexs_inner_pages_all_point_to_the_home/",
-    "checked": "2026-12-23T21:40:38.891Z"
+    "checked": "2026-12-24T21:41:21.172Z"
+   }
+  ],
+  "runs-100/56-icfes": [
+   {
+    "channel": "reddit",
+    "profile": "Reddit r/QALabLiveReports",
+    "id": "t3_1ys6l1b",
+    "at": "2026-12-23T23:00:29.000Z",
+    "result": "sent",
+    "url": "https://www.reddit.com/r/QALabLiveReports/comments/1ys6l1b/icfess_html_takes_2_s_to_start/",
+    "checked": "2026-12-24T21:41:21.172Z"
+   }
+  ],
+  "runs-100/57-colpensiones": [
+   {
+    "channel": "reddit",
+    "profile": "Reddit r/QALabLiveReports",
+    "id": "t3_1ys9mdz",
+    "at": "2026-12-24T01:30:29.000Z",
+    "result": "sent",
+    "url": "https://www.reddit.com/r/QALabLiveReports/comments/1ys9mdz/colpensiones_answers_http_with_503/",
+    "checked": "2026-12-24T21:41:21.172Z"
+   }
+  ],
+  "runs-100/59-satena": [
+   {
+    "channel": "reddit",
+    "profile": "Reddit r/QALabLiveReports",
+    "id": "t3_1yso8t9",
+    "at": "2026-12-24T15:30:29.000Z",
+    "result": "sent",
+    "url": "https://www.reddit.com/r/QALabLiveReports/comments/1yso8t9/satenas_pages_have_no_canonical/",
+    "checked": "2026-12-24T21:41:21.172Z"
    }
   ],
   "runs-2026-10/01-govuk": [
@@ -5978,7 +6198,7 @@
  "members": {
   "chat": "r/QALabLiveReports",
   "members": 2,
-  "at": "2026-12-23T17:30:28.458Z",
+  "at": "2026-12-24T20:30:28.750Z",
   "history": [
    {
     "date": "2026-11-05",
@@ -6223,7 +6443,12 @@
    {
     "date": "2026-12-23",
     "members": 2,
-    "at": "2026-12-23T17:30:28.458Z"
+    "at": "2026-12-23T23:00:29.718Z"
+   },
+   {
+    "date": "2026-12-24",
+    "members": 2,
+    "at": "2026-12-24T20:30:28.750Z"
    }
   ]
  },
