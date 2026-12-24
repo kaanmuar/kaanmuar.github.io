@@ -1509,6 +1509,10 @@
   "text": "Erste Lösung: defekte Links.",
   "machine": true
  },
+ "First fix: form labels.": {
+  "text": "Erste Lösung: Etiketten erstellen.",
+  "machine": true
+ },
  "First fix: image formats.": {
   "text": "Erster Fix: Bildformate.",
   "machine": true
@@ -1665,6 +1669,10 @@
  "Give images a width and…": "Geben Sie Bildern Breite und…",
  "Give images, ads, and embeds a width and height, so the page does not jump while it loads.": {
   "text": "Geben Sie Bildern, Anzeigen und Einbettungen eine Breite und Höhe, damit die Seite beim Laden nicht springt.",
+  "machine": true
+ },
+ "Give images, ads, and embeds a width and height, so the page does not…": {
+  "text": "Geben Sie Bildern, Anzeigen und Einbettungen eine Breite und Höhe, damit die Seite nicht…",
   "machine": true
  },
  "Give images, ads, and embeds a width and height, so the page does…": {
@@ -3024,6 +3032,10 @@
   "text": "Beginnen Sie hier: Einwilligung.",
   "machine": true
  },
+ "Start here: form labels.": {
+  "text": "Beginnen Sie hier: Formularetiketten.",
+  "machine": true
+ },
  "Start here: lazy loading.": {
   "text": "Beginnen Sie hier: Lazy Loading.",
   "machine": true
@@ -3660,6 +3672,10 @@
  },
  "What slipped: meta descriptions.": {
   "text": "Was verrutscht ist: Meta-Beschreibungen.",
+  "machine": true
+ },
+ "What slipped: noindex.": {
+  "text": "Was verrutscht ist: noindex.",
   "machine": true
  },
  "What slipped: oversized images.": {

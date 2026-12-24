@@ -1477,6 +1477,10 @@
   "text": "Premier correctif : liens brisés.",
   "machine": true
  },
+ "First fix: form labels.": {
+  "text": "Premier correctif : les étiquettes de formulaire.",
+  "machine": true
+ },
  "First fix: image formats.": {
   "text": "Premier correctif : les formats d'image.",
   "machine": true
@@ -1629,6 +1633,10 @@
  "Give images a width and…": "Donnez une largeur et…",
  "Give images, ads, and embeds a width and height, so the page does not jump while it loads.": {
   "text": "Donnez aux images, aux publicités et aux intégrations une largeur et une hauteur afin que la page ne saute pas pendant son chargement.",
+  "machine": true
+ },
+ "Give images, ads, and embeds a width and height, so the page does not…": {
+  "text": "Donnez aux images, aux publicités et aux intégrations une largeur et une hauteur afin que la page ne…",
   "machine": true
  },
  "Give images, ads, and embeds a width and height, so the page does…": {
@@ -2920,6 +2928,10 @@
   "text": "Commencez ici : le consentement.",
   "machine": true
  },
+ "Start here: form labels.": {
+  "text": "Commencez ici : étiquettes de formulaire.",
+  "machine": true
+ },
  "Start here: lazy loading.": {
   "text": "Commencez ici : chargement paresseux.",
   "machine": true
@@ -3532,6 +3544,10 @@
  },
  "What slipped: meta descriptions.": {
   "text": "Ce qui a échappé : les méta descriptions.",
+  "machine": true
+ },
+ "What slipped: noindex.": {
+  "text": "Ce qui a glissé : noindex.",
   "machine": true
  },
  "What slipped: oversized images.": {

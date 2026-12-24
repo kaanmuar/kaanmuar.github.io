@@ -1541,6 +1541,10 @@
   "text": "Primeira correção: links quebrados.",
   "machine": true
  },
+ "First fix: form labels.": {
+  "text": "Primeira correção: rótulos de formulário.",
+  "machine": true
+ },
  "First fix: image formats.": {
   "text": "Primeira correção: formatos de imagem.",
   "machine": true
@@ -1769,6 +1773,10 @@
  "Give images a width and…": "Defina nas imagens largura e…",
  "Give images, ads, and embeds a width and height, so the page does not jump while it loads.": {
   "text": "Dê largura e altura às imagens, anúncios e incorporações, para que a página não salte enquanto carrega.",
+  "machine": true
+ },
+ "Give images, ads, and embeds a width and height, so the page does not…": {
+  "text": "Dê largura e altura às imagens, anúncios e incorporações, para que a página não…",
   "machine": true
  },
  "Give images, ads, and embeds a width and height, so the page does…": {
@@ -3236,6 +3244,10 @@
   "text": "Comece aqui: consentimento.",
   "machine": true
  },
+ "Start here: form labels.": {
+  "text": "Comece aqui: rótulos de formulário.",
+  "machine": true
+ },
  "Start here: lazy loading.": {
   "text": "Comece aqui: carregamento lento.",
   "machine": true
@@ -3896,6 +3908,10 @@
  },
  "What slipped: meta descriptions.": {
   "text": "O que escorregou: meta descrições.",
+  "machine": true
+ },
+ "What slipped: noindex.": {
+  "text": "O que escorregou: noindex.",
   "machine": true
  },
  "What slipped: oversized images.": {

@@ -1116,9 +1116,5 @@
   "an-banner-prechecked",
   "a11y-alt"
  ],
- "socialPending": {
-  "batch": "auto-2026-12-24",
-  "count": 12,
-  "at": "2026-12-24T11:04:30.158Z"
- }
+ "socialPending": null
 }

@@ -615,6 +615,10 @@
   "machine": true
  },
  "But ⟦1⟧ images have no alt attribute.": "Ma ⟦1⟧ immagini non hanno l’attributo alt.",
+ "But ⟦1⟧ images have no width or height.": {
+  "text": "Ma le immagini ⟦1⟧ non hanno larghezza o altezza.",
+  "machine": true
+ },
  "But ⟦1⟧ inner pages name ⟦2⟧ as their canonical, which asks search engines to index the home instead.": "Ma ⟦1⟧ pagine interne indicano ⟦2⟧ come canonical, chiedendo ai motori di ricerca di indicizzare invece la home.",
  "But ⟦1⟧ internal link leads to an error.": "Ma ⟦1⟧ link interno porta a un errore.",
  "But ⟦1⟧ internal links lead to an error.": "Ma ⟦1⟧ link interni portano a un errore.",
@@ -1457,6 +1461,10 @@
   "text": "Prima correzione: collegamenti interrotti.",
   "machine": true
  },
+ "First fix: form labels.": {
+  "text": "Prima correzione: etichette dei moduli.",
+  "machine": true
+ },
  "First fix: image formats.": {
   "text": "Prima correzione: formati di immagine.",
   "machine": true
@@ -1607,6 +1615,14 @@
  "Give images a size.": "Dai una dimensione alle immagini.",
  "Give images a width and height, and reserve space for ads and embeds.": "Dai alle immagini larghezza e altezza, e riserva lo spazio per annunci ed embed.",
  "Give images a width and…": "Dai alle immagini larghezza e…",
+ "Give images, ads, and embeds a width and height, so the page does not jump while it loads.": {
+  "text": "Assegna alle immagini, agli annunci e agli incorporamenti una larghezza e un'altezza, in modo che la pagina non salti durante il caricamento.",
+  "machine": true
+ },
+ "Give images, ads, and embeds a width and height, so the page does not…": {
+  "text": "Assegna alle immagini, agli annunci e agli incorporamenti una larghezza e un'altezza, in modo che la pagina non...",
+  "machine": true
+ },
  "Go through the images on your top page.": "Passa in rassegna le immagini della tua pagina principale.",
  "Good is ⟦1⟧ seconds or less for at least ⟦2⟧ of page loads.": "Buono è ⟦1⟧ secondi o meno per almeno il ⟦2⟧ dei caricamenti di pagina.",
  "Good sites deliver it in under ⟦1⟧ s.": "I siti buoni lo consegnano in meno di ⟦1⟧ s.",
@@ -2864,6 +2880,10 @@
   "text": "Inizia da qui: consenso.",
   "machine": true
  },
+ "Start here: form labels.": {
+  "text": "Inizia qui: etichette modulo.",
+  "machine": true
+ },
  "Start here: lazy loading.": {
   "text": "Inizia da qui: caricamento lento.",
   "machine": true
@@ -3023,6 +3043,10 @@
   "machine": true
  },
  "The gap: its WebSite JSON-LD has no name, the property search uses for the site name in results.": "La lacuna: il suo WebSite JSON-LD non ha name, la proprietà che la ricerca usa per il nome del sito nei risultati.",
+ "The gap: layout shift.": {
+  "text": "Il divario: spostamento del layout.",
+  "machine": true
+ },
  "The gap: lazy loading.": {
   "text": "Il divario: caricamento lento.",
   "machine": true
@@ -3468,6 +3492,10 @@
  },
  "What slipped: meta descriptions.": {
   "text": "Cosa è sfuggito: le meta descrizioni.",
+  "machine": true
+ },
+ "What slipped: noindex.": {
+  "text": "Cosa è scivolato: noindex.",
   "machine": true
  },
  "What slipped: oversized images.": {

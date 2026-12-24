@@ -2020,6 +2020,10 @@
   "text": "Primera solución: enlaces rotos.",
   "machine": true
  },
+ "First fix: form labels.": {
+  "text": "Primera solución: formar etiquetas.",
+  "machine": true
+ },
  "First fix: image formats.": {
   "text": "Primera solución: formatos de imagen.",
   "machine": true
@@ -2289,6 +2293,10 @@
  "Give images a width and…": "Dales a las imágenes ancho y…",
  "Give images, ads, and embeds a width and height, so the page does not jump while it loads.": {
   "text": "Asigne a las imágenes, anuncios e incrustaciones un ancho y alto para que la página no salte mientras se carga.",
+  "machine": true
+ },
+ "Give images, ads, and embeds a width and height, so the page does not…": {
+  "text": "Asigne a las imágenes, anuncios e incrustaciones un ancho y alto, para que la página no...",
   "machine": true
  },
  "Give images, ads, and embeds a width and height, so the page does…": {
@@ -4474,6 +4482,10 @@
   "text": "Comience aquí: consentimiento.",
   "machine": true
  },
+ "Start here: form labels.": {
+  "text": "Comience aquí: forme etiquetas.",
+  "machine": true
+ },
  "Start here: lazy loading.": {
   "text": "Comience aquí: carga diferida.",
   "machine": true
@@ -5894,6 +5906,10 @@
  },
  "What slipped: meta descriptions.": {
   "text": "Lo que se deslizó: meta descripciones.",
+  "machine": true
+ },
+ "What slipped: noindex.": {
+  "text": "Lo que se resbaló: noindex.",
   "machine": true
  },
  "What slipped: oversized images.": {
