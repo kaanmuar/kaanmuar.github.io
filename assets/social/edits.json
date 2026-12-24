@@ -8768,6 +8768,39 @@
    "image": "https://opengraph.githubassets.com/1/Albert-Weasker/awesome-geo-benchmarks",
    "youtube": "",
    "cat": "GEO"
+  },
+  {
+   "id": "pick/cve-2026-156441-catdv-quantum-catdv-server-missing-authentic",
+   "date": "2026-12-23",
+   "lang": "en",
+   "title": "CVE-2026-156441: CatDV — Quantum CatDV Server Missing Authentication for Critical Function Vulnerability",
+   "text": "Quantum CatDV Server contains a missing authentication for critical function vulnerability that allows a remote unauthenticated attacker to create a user account, including an administrator account, and use the account to obtain authenticated access to the application.\n\nVia CISA KEV, by Quantum, 2026-12-23.",
+   "url": "https://www.cve.org/CVERecord?id=CVE-2026-156441",
+   "image": "assets/share/qa-review-social.jpg",
+   "youtube": "",
+   "cat": "Security"
+  },
+  {
+   "id": "pick/cve-2026-156442-catdv-quantum-catdv-server-improper-neutrali",
+   "date": "2026-12-23",
+   "lang": "en",
+   "title": "CVE-2026-156442: CatDV — Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command…",
+   "text": "Quantum CatDV Server contains an improper neutralization of special elements used in an SQL command vulnerability that allows a highly privileged authenticated user to impact application confidentiality and integrity over the network.\n\nVia CISA KEV, by Quantum, 2026-12-23.",
+   "url": "https://www.cve.org/CVERecord?id=CVE-2026-156442",
+   "image": "assets/share/qa-review-social.jpg",
+   "youtube": "",
+   "cat": "Security"
+  },
+  {
+   "id": "pick/cve-2026-112148-line-liff-dom-based-cross-site-scripting",
+   "date": "2026-12-23",
+   "lang": "en",
+   "title": "CVE-2026-112148: line/liff: DOM-based cross-site scripting",
+   "text": "### Summary LIFF SDK versions 2.20.0 through 2.31.0 contain a DOM-based cross-site scripting (XSS) vulnerability. If a user opens a specially crafted URL in an external browser, arbitrary JavaScript may execute in the origin of the affected LIFF application's endpoint. ### Impact Depending on the application's state and implementation, an attacker may be able to: - Read authentication tokens or…\n\nVia GitHub Advisories, by GitHub Advisory, 2026-12-23. Credit: GitHub Advisory Database (CC BY 4.0).",
+   "url": "https://github.com/advisories/GHSA-wppr-qmp4-w627",
+   "image": "https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png",
+   "youtube": "",
+   "cat": "Security"
   }
  ],
  "decisions": {
@@ -9034,6 +9067,7 @@
   "533c5bcc5784": "approved",
   "535452d27ac5": "approved",
   "53dd303897af": "approved",
+  "53e1f4cd0a93": "approved",
   "5449b7f9e7d4": "approved",
   "5459284c450c": "approved",
   "54c030d83f8e": "approved",
@@ -9171,6 +9205,7 @@
   "8046877b45b7": "approved",
   "8048484e1384": "approved",
   "8071fe6ec8e9": "approved",
+  "8080f68c0124": "approved",
   "80941ffbb895": "approved",
   "81510e314c4d": "approved",
   "8209366a47cd": "approved",
@@ -9215,6 +9250,7 @@
   "8a5923849242": "approved",
   "8aa4f3ca0f7e": "approved",
   "8c1f7326c75d": "approved",
+  "8c3d1b151260": "approved",
   "8c5114581d7f": "approved",
   "8c5f17997cb1": "approved",
   "8c69dc623647": "approved",

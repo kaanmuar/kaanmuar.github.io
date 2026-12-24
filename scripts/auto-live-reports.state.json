@@ -1104,9 +1104,5 @@
   "an-consent",
   "geo-crawlers"
  ],
- "socialPending": {
-  "batch": "auto-2026-12-24",
-  "count": 12,
-  "at": "2026-12-24T00:22:55.976Z"
- }
+ "socialPending": null
 }

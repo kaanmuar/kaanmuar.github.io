@@ -1533,6 +1533,10 @@
   "text": "Erste Lösung: Pinch-Zoom.",
   "machine": true
  },
+ "First fix: search.": {
+  "text": "Erste Lösung: Suche.",
+  "machine": true
+ },
  "First fix: the sitemap host.": {
   "text": "Erste Lösung: der Sitemap-Host.",
   "machine": true
@@ -3766,6 +3770,10 @@
  },
  "Work through the listed checks: titles and descriptions, canonicals, links, sitemap…": {
   "text": "Gehen Sie die aufgeführten Checks durch: Titel und Beschreibungen, Canonicals, Links, Sitemap …",
+  "machine": true
+ },
+ "Work through the listed checks: titles and descriptions, canonicals, links…": {
+  "text": "Gehen Sie die aufgeführten Checks durch: Titel und Beschreibungen, Canonicals, Links …",
   "machine": true
  },
  "Works in any terminal that supports the kitty graphics protocol, fully cross-platform on macOS, Linux and Windows.": "Funktioniert in jedem Terminal, das das kitty-Grafikprotokoll unterstützt, vollständig plattformübergreifend unter macOS, Linux und Windows.",

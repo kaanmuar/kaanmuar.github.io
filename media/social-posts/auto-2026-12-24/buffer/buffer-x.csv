@@ -1,0 +1,66 @@
+Text,Image URL,Tags,Posting Time
+"s-pankki.fi: 61. First fix: alt text.
+
+Describe what each image shows in its alt attribute, and use alt="""" on purely decorative ones.
+
+carlosandmunoz.com/qa-review?live=u-s-pankki-fi&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-s-pankki-fi
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-24/feed/01-u-s-pankki-fi.jpg","","2026-12-25 08:35"
+"saatvesaat.com.tr: 45. The miss: form labels.
+
+Give every input a visible label tied to it with for and id. Screen readers…
+
+carlosandmunoz.com/qa-review?live=u-saatvesaat-com-tr&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-saatvesaat-com-tr","https://carlosandmunoz.com/media/social-posts/auto-2026-12-24/feed/02-u-saatvesaat-com-tr.jpg","","2026-12-26 13:25"
+"sabis.net: 42. The gap: form labels.
+
+Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target…
+
+carlosandmunoz.com/qa-review?live=u-sabis-net&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-sabis-net","https://carlosandmunoz.com/media/social-posts/auto-2026-12-24/feed/03-u-sabis-net.jpg","","2026-12-27 11:35"
+"rubiconshop.me: 32. The gap: broken links.
+
+Check your own links after each release, and fix or redirect every one that answers 404.
+
+carlosandmunoz.com/qa-review?live=u-rubiconshop-me&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-rubiconshop-me","https://carlosandmunoz.com/media/social-posts/auto-2026-12-24/feed/04-u-rubiconshop-me.jpg","","2026-12-28 09:50"
+"Scored 51 of 100. Start here: consent.
+
+Load tracking only after a consent choice, or use Consent Mode v2 so tags…
+
+carlosandmunoz.com/qa-review?live=u-ruizelectricidad-com-uy&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-ruizelectricidad-com-uy","https://carlosandmunoz.com/media/social-posts/auto-2026-12-24/feed/05-u-ruizelectricidad-com-uy.jpg","","2026-12-29 16:55"
+"rus.com.ar: 55. Start here: pinch-zoom.
+
+Remove maximum-scale and user-scalable=no from the viewport tag. People need to zoom.
+
+carlosandmunoz.com/qa-review?live=u-rus-com-ar&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-rus-com-ar
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-24/feed/06-u-rus-com-ar.jpg","","2026-12-30 16:05"
+"rusticohogar.com.uy: 39. First fix: search.
+
+Work through the listed checks: titles and descriptions, canonicals, links…
+
+carlosandmunoz.com/qa-review?live=u-rusticohogar-com-uy&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-rusticohogar-com-uy","https://carlosandmunoz.com/media/social-posts/auto-2026-12-24/feed/07-u-rusticohogar-com-uy.jpg","","2026-12-31 15:30"
+"ruta40turismo.com: 36. What slipped: AI crawler access.
+
+Decide per bot in robots.txt: allow the answer engines you want to be…
+
+carlosandmunoz.com/qa-review?live=u-ruta40turismo-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-ruta40turismo-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-24/feed/08-u-ruta40turismo-com.jpg","","2027-01-01 11:15"
+"rutgers.edu: 57. What slipped: consent.
+
+Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.
+
+carlosandmunoz.com/qa-review?live=u-rutgers-edu&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-rutgers-edu
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-24/feed/09-u-rutgers-edu.jpg","","2027-01-02 14:10"
+"ryr.ueniweb.com: 46. The gap: the sitemap host.
+
+Serve sitemap.xml from the same host as the pages it lists, and name it in robots.txt.
+
+carlosandmunoz.com/qa-review?live=u-ryr-ueniweb-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-ryr-ueniweb-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-24/feed/10-u-ryr-ueniweb-com.jpg","","2027-01-03 14:25"
+"sabca.be: 56. What slipped: accessibility.
+
+Give each icon button visible text or an aria-label.
+
+https://carlosandmunoz.com/qa-review.html?live=u-sabca-be&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-sabca-be
+#Accessibility #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-24/feed/11-u-sabca-be.jpg","","2027-01-04 16:10"
+"sabrinskyflores.com: 60. First fix: accessibility.
+
+Start the aria-label with the words that are visible on the control.
+
+carlosandmunoz.com/qa-review?live=u-sabrinskyflores-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-sabrinskyflores-com
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-24/feed/12-u-sabrinskyflores-com.jpg","","2027-01-05 13:00"

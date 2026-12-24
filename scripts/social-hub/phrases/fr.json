@@ -1501,6 +1501,10 @@
   "text": "Première solution : pincer-zoomer.",
   "machine": true
  },
+ "First fix: search.": {
+  "text": "Première solution : rechercher.",
+  "machine": true
+ },
  "First fix: the sitemap host.": {
   "text": "Premier correctif : l'hébergeur du plan du site.",
   "machine": true
@@ -3638,6 +3642,10 @@
  },
  "Work through the listed checks: titles and descriptions, canonicals, links, sitemap…": {
   "text": "Effectuez les vérifications répertoriées : titres et descriptions, canoniques, liens, plan du site…",
+  "machine": true
+ },
+ "Work through the listed checks: titles and descriptions, canonicals, links…": {
+  "text": "Effectuez les vérifications répertoriées : titres et descriptions, canoniques, liens…",
   "machine": true
  },
  "Works in any terminal that supports the kitty graphics protocol, fully cross-platform on macOS, Linux and Windows.": "Fonctionne dans tout terminal compatible avec le protocole graphique kitty, entièrement multiplateforme sur macOS, Linux et Windows.",

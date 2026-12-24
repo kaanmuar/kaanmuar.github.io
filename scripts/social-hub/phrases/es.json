@@ -2044,6 +2044,10 @@
   "text": "Primera solución: pellizcar y hacer zoom.",
   "machine": true
  },
+ "First fix: search.": {
+  "text": "Primera solución: buscar.",
+  "machine": true
+ },
  "First fix: the sitemap host.": {
   "text": "Primera solución: el host del mapa del sitio.",
   "machine": true
@@ -6083,6 +6087,10 @@
  },
  "Work through the listed checks: titles and descriptions, canonicals, links, sitemap…": {
   "text": "Revise las comprobaciones enumeradas: títulos y descripciones, canónicos, enlaces, mapa del sitio…",
+  "machine": true
+ },
+ "Work through the listed checks: titles and descriptions, canonicals, links…": {
+  "text": "Revise las comprobaciones enumeradas: títulos y descripciones, canónicos, enlaces...",
   "machine": true
  },
  "Works in any terminal that supports the kitty graphics protocol, fully cross-platform on macOS, Linux and Windows.": "Funciona en cualquier terminal compatible con el protocolo de gráficos de kitty, totalmente multiplataforma en macOS, Linux y Windows.",
