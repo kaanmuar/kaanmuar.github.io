@@ -622,8 +622,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122114207349532027",
     "at": "2026-12-23T23:26:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-23T21:14:08.078Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1699267685247658/",
+    "checked": "2026-12-24T01:33:46.883Z"
    }
   ],
   "auto-2026-11-02/04-u-epa-gov-co": [
@@ -1947,8 +1948,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122114187951532027",
     "at": "2026-12-23T22:02:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-23T21:14:08.092Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/2065989484085934/",
+    "checked": "2026-12-24T01:33:46.883Z"
    }
   ],
   "auto-2026-11-21/56-u-bfischool-org": [
@@ -1957,8 +1959,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122114207379532027",
     "at": "2026-12-23T23:26:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-23T21:14:08.092Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1117883884565976/",
+    "checked": "2026-12-24T01:33:46.883Z"
    }
   ],
   "auto-2026-11-21/57-u-bgr-com-ec": [
@@ -5941,8 +5944,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122120377917532027",
     "at": "2026-12-23T22:02:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-23T21:14:18.167Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1202857775729769/",
+    "checked": "2026-12-24T01:33:46.883Z"
    }
   ],
   "auto-2026-12-18/01-u-inly-build": [
@@ -6809,8 +6813,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122121000297532027",
     "at": "2026-12-23T22:02:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-23T21:14:18.167Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1657317739028764/",
+    "checked": "2026-12-24T01:33:46.883Z"
    }
   ],
   "auto-2026-12-20/08-u-pfcguam-com": [
@@ -6830,8 +6835,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122121000393532027",
     "at": "2026-12-23T23:26:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-23T21:14:18.167Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1843764360078256/",
+    "checked": "2026-12-24T01:33:46.883Z"
    }
   ],
   "auto-2026-12-20/09-u-pfu-gov-ua": [
@@ -7024,8 +7030,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122121187911532027",
     "at": "2026-12-23T22:02:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-23T21:14:18.168Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/4808952509428114/",
+    "checked": "2026-12-24T01:33:46.883Z"
    }
   ],
   "auto-2026-12-21/06-u-poliglota-org": [
@@ -7045,8 +7052,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122121187953532027",
     "at": "2026-12-23T23:26:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-23T21:14:18.168Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/2117436172993310/",
+    "checked": "2026-12-24T01:33:46.883Z"
    }
   ],
   "auto-2026-12-21/07-u-politecnicojic-edu-co": [
@@ -7237,8 +7245,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122121465027532027",
     "at": "2026-12-23T22:02:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-23T21:14:18.168Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/2061968057810587/",
+    "checked": "2026-12-24T01:33:46.883Z"
    }
   ],
   "auto-2026-12-22/02-u-puc-rio-br": [
@@ -7280,8 +7289,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122121465129532027",
     "at": "2026-12-23T22:02:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-23T21:14:18.168Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1175656115211043/",
+    "checked": "2026-12-24T01:33:46.883Z"
    }
   ],
   "auto-2026-12-22/03-u-puertosalguero-com-ar": [
@@ -7809,6 +7819,126 @@
     "checked": "2026-12-23T18:59:51.222Z"
    }
   ],
+  "auto-2026-12-24/01-u-s-pankki-fi": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1138677539164625",
+    "at": "2026-12-25T21:36:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-24T01:33:57.373Z"
+   }
+  ],
+  "auto-2026-12-24/02-u-saatvesaat-com-tr": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "29920964607586830",
+    "at": "2026-12-24T23:23:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-24T01:34:07.680Z"
+   }
+  ],
+  "auto-2026-12-24/03-u-sabis-net": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1142762888591827",
+    "at": "2026-12-24T17:46:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-24T01:34:16.851Z"
+   }
+  ],
+  "auto-2026-12-24/04-u-rubiconshop-me": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1180457457911150",
+    "at": "2026-12-25T17:24:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-24T01:34:26.451Z"
+   }
+  ],
+  "auto-2026-12-24/05-u-ruizelectricidad-com-uy": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2506930016777827",
+    "at": "2026-12-25T18:49:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-24T01:34:34.546Z"
+   }
+  ],
+  "auto-2026-12-24/06-u-rus-com-ar": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1492547522325318",
+    "at": "2026-12-24T23:23:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-24T01:34:42.313Z"
+   }
+  ],
+  "auto-2026-12-24/07-u-rusticohogar-com-uy": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2627015411110648",
+    "at": "2026-12-26T18:43:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-24T01:34:54.191Z"
+   }
+  ],
+  "auto-2026-12-24/08-u-ruta40turismo-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1811194023278872",
+    "at": "2026-12-26T20:08:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-24T01:35:03.939Z"
+   }
+  ],
+  "auto-2026-12-24/09-u-rutgers-edu": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1661515524959120",
+    "at": "2026-12-27T20:53:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-24T01:35:11.888Z"
+   }
+  ],
+  "auto-2026-12-24/10-u-ryr-ueniweb-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2236953068321511",
+    "at": "2026-12-27T22:18:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-24T01:35:21.703Z"
+   }
+  ],
+  "auto-2026-12-24/11-u-sabca-be": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1221850830521637",
+    "at": "2026-12-28T21:42:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-24T01:35:30.670Z"
+   }
+  ],
+  "auto-2026-12-24/12-u-sabrinskyflores-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2610892412748880",
+    "at": "2026-12-24T17:46:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-24T01:35:41.351Z"
+   }
+  ],
   "battle-vs-2026-11/01-vs-seo-scorecard": [
    {
     "channel": "facebook",
@@ -8288,8 +8418,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122121666099532027",
     "at": "2026-12-23T21:58:35.000Z",
-    "result": "queued",
-    "checked": "2026-12-23T21:14:18.169Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/3191411544384270/",
+    "checked": "2026-12-24T01:33:46.883Z"
    }
   ],
   "evergreen-2026-11/14-a11y-check": [
@@ -8595,8 +8726,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122121659391532027",
     "at": "2026-12-23T21:27:49.000Z",
-    "result": "queued",
-    "checked": "2026-12-23T21:14:18.170Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1472182561745903/",
+    "checked": "2026-12-24T01:33:46.883Z"
    }
   ],
   "promo-social-hub-2026-10/16-six-languages-de": [
@@ -8759,8 +8891,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122121659427532027",
     "at": "2026-12-23T21:57:56.000Z",
-    "result": "queued",
-    "checked": "2026-12-23T21:14:18.170Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/2248730279373804/",
+    "checked": "2026-12-24T01:33:46.883Z"
    }
   ],
   "runs-100/07-worldbank": [
@@ -9457,8 +9590,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122114187993532027",
     "at": "2026-12-23T22:02:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-23T21:14:18.172Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/2254416718842439/",
+    "checked": "2026-12-24T01:33:46.883Z"
    }
   ],
   "runs-100/66-semana": [
@@ -9467,8 +9601,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122114207457532027",
     "at": "2026-12-23T23:26:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-23T21:14:18.172Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1669595044959731/",
+    "checked": "2026-12-24T01:33:46.883Z"
    }
   ],
   "runs-100/67-elespectador": [
