@@ -295,6 +295,16 @@
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-23/feed/03-u-endava-com.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://carlosandmunoz.com/social/pick/2027-local-search-the-new-kpis-replacing-rank-tracking-via-s.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/alchemer-local-search-kpis-rank-tracking-on-demand-sej.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-100574-openclaw-trusted-host-dns-checks-could-admit.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://carlosandmunoz.com/social/pick/cve-2026-100597-openclaw-openshell-filesystem-mutations-coul.html</loc>
     <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
@@ -305,14 +315,69 @@
     <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-63463-openam-has-unauthenticated-stored-ssrf-jaxrpc.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://carlosandmunoz.com/social/pick/cve-2026-93606-vm2-host-promise-species-handling-allows-sand.html</loc>
     <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://carlosandmunoz.com/social/pick/full-page-website-screenshots-with-playwright-six-things-tha.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fchy0solveegihhgr60uo.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/full-page-website-screenshots-with-playwright-six-things-tha-2.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fchy0solveegihhgr60uo.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/google-visibility-in-december-reddit-down-yelp-and-youtube-u.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/google-december-visibility-reddit-yelp-youtube.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/how-playwright-s-download-hijack-hid-a-chromium-uuid-bug-in-.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fg9zkboddhgxsac13m15k.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://carlosandmunoz.com/social/pick/playwright-said-place-order-was-visible-it-was-58-pixels-off.html</loc>
     <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fbm6iz1sgdi9f6diupgil.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/playwright-tests-that-fail-only-at-night-a-time-zone-checkli.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fmmp5n5diuss1nhkgxoqu.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/playwright-tests-that-fail-only-at-night-a-time-zone-checkli-2.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fmmp5n5diuss1nhkgxoqu.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/software-testing-driver-navigator-observer-45-minuten-explor.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://heise.cloudimg.io/v7/_www-heise-de_/imgs/18/5/2/2/4/4/7/0/explorative-testsessions-entwickler-2560x1440-2e86421d63d203d2.jpeg?height=300&amp;org_if_sml=1&amp;q=75</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/why-three-playwright-shards-selected-only-35-of-82-tests.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fs90ud2a1nz1korvpp16i.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/why-three-playwright-shards-selected-only-35-of-82-tests-2.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fs90ud2a1nz1korvpp16i.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/your-ai-prompt-isn-t-the-search-query-via-sejournal-chrisgre.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/ai-prompt.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/runs-100/67-elespectador.html</loc>

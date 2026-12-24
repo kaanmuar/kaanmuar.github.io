@@ -189,6 +189,34 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-23/feed/03-u-endava-com.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
+      <title>2027 Local Search: The New KPIs Replacing Rank Tracking via @sejournal, @hethr_campbell</title>
+      <link>https://carlosandmunoz.com/social/pick/2027-local-search-the-new-kpis-replacing-rank-tracking-via-s.html</link>
+      <guid isPermaLink="false">pick/2027-local-search-the-new-kpis-replacing-rank-tracking-via-s</guid>
+      <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>SEO</category>
+      <description>Your locations can rank first in local search and still get skipped by AI assistants. Track these four KPIs to find out which ones. The post 2027 Local Search: The New KPIs Replacing Rank Tracking appeared first on Search Engine Journal .
+
+Via Search Engine Journal, by Heather Campbell, 2026-12-23.
+
+https://www.searchenginejournal.com/2027-local-search-the-new-kpis-replacing-rank-tracking/601729/</description>
+      <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/alchemer-local-search-kpis-rank-tracking-on-demand-sej.png" medium="image"/>
+    </item>
+    <item>
+      <title>CVE-2026-100574: OpenClaw: Trusted-host DNS checks could admit unspecified addresses</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-100574-openclaw-trusted-host-dns-checks-could-admit.html</link>
+      <guid isPermaLink="false">pick/cve-2026-100574-openclaw-trusted-host-dns-checks-could-admit</guid>
+      <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>### Summary Trusted-host DNS checks could admit unspecified addresses. In affected versions, a trusted hostname that resolved to `0.0.0.0` or `::` could connect to a loopback service despite OpenClaw's SSRF destination checks. This advisory is scoped to fetches that use the trusted-host DNS recheck. It does not change OpenClaw's trusted-operator model: authenticated Gateway operators, installed…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-22. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-72p2-79fg-pvph</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
       <title>CVE-2026-100597: OpenClaw : OpenShell filesystem mutations could race path validation</title>
       <link>https://carlosandmunoz.com/social/pick/cve-2026-100597-openclaw-openshell-filesystem-mutations-coul.html</link>
       <guid isPermaLink="false">pick/cve-2026-100597-openclaw-openshell-filesystem-mutations-coul</guid>
@@ -217,6 +245,20 @@ https://github.com/advisories/GHSA-2g6w-c7gx-fxj8</description>
       <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
     </item>
     <item>
+      <title>CVE-2026-63463: OpenAM has unauthenticated stored SSRF (JAXRPC notification registration)</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-63463-openam-has-unauthenticated-stored-ssrf-jaxrpc.html</link>
+      <guid isPermaLink="false">pick/cve-2026-63463-openam-has-unauthenticated-stored-ssrf-jaxrpc</guid>
+      <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>## Summary An unauthenticated attacker can register an arbitrary callback URL via the legacy JAXRPC endpoint (`/jaxrpc/*`, methods `registerNotificationURL` / `registerNotificationURL_idrepo`). OpenAM then sends a server-side HTTP POST to every registered URL on each service-configuration change, resulting in a **persistent, stored server-side request forgery (SSRF)**. No authentication is…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-22. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-w858-46wv-v45w</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
       <title>CVE-2026-93606: vm2 host Promise species handling allows sandbox escape</title>
       <link>https://carlosandmunoz.com/social/pick/cve-2026-93606-vm2-host-promise-species-handling-allows-sand.html</link>
       <guid isPermaLink="false">pick/cve-2026-93606-vm2-host-promise-species-handling-allows-sand</guid>
@@ -231,6 +273,62 @@ https://github.com/advisories/GHSA-6454-5x88-m6jw</description>
       <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
     </item>
     <item>
+      <title>Full-page website screenshots with Playwright: six things that break and the fixes</title>
+      <link>https://carlosandmunoz.com/social/pick/full-page-website-screenshots-with-playwright-six-things-tha.html</link>
+      <guid isPermaLink="false">pick/full-page-website-screenshots-with-playwright-six-things-tha</guid>
+      <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Testing</category>
+      <description>page.screenshot(full_page=True) looks like the end of the task. Then you run it on a list of real...
+
+Via DEV, by PIC DEV, 2026-12-23.
+
+https://dev.to/picdev/full-page-website-screenshots-with-playwright-six-things-that-break-and-the-fixes-1710</description>
+      <media:content url="https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fchy0solveegihhgr60uo.png" medium="image"/>
+    </item>
+    <item>
+      <title>Full-page website screenshots with Playwright: six things that break and the fixes</title>
+      <link>https://carlosandmunoz.com/social/pick/full-page-website-screenshots-with-playwright-six-things-tha-2.html</link>
+      <guid isPermaLink="false">pick/full-page-website-screenshots-with-playwright-six-things-tha-2</guid>
+      <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Testing</category>
+      <description>page.screenshot(full_page=True) looks like the end of the task. Then you run it on a list of real...
+
+Via DEV, by PIC DEV, 2026-12-23.
+
+https://dev.to/picdev/full-page-website-screenshots-with-playwright-six-things-that-break-and-the-fixes-1710</description>
+      <media:content url="https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fchy0solveegihhgr60uo.png" medium="image"/>
+    </item>
+    <item>
+      <title>Google Visibility In December: Reddit Down, Yelp And YouTube Up via @sejournal, @MattGSouthern</title>
+      <link>https://carlosandmunoz.com/social/pick/google-visibility-in-december-reddit-down-yelp-and-youtube-u.html</link>
+      <guid isPermaLink="false">pick/google-visibility-in-december-reddit-down-yelp-and-youtube-u</guid>
+      <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>SEO</category>
+      <description>One dataset shows how three big community sites moved in U.S. search across Google's latest core update, and how two have changed direction this year. The post Google Visibility In December: Reddit Down, Yelp And YouTube Up appeared first on Search Engine Journal .
+
+Via Search Engine Journal, by Matt G. Southern, 2026-12-22.
+
+https://www.searchenginejournal.com/google-visibility-in-december-reddit-down-yelp-and-youtube-up/602679/</description>
+      <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/google-december-visibility-reddit-yelp-youtube.jpg" medium="image"/>
+    </item>
+    <item>
+      <title>How Playwright's Download Hijack Hid a Chromium UUID Bug in Our Chrome Extension (And How We Fixed Both)</title>
+      <link>https://carlosandmunoz.com/social/pick/how-playwright-s-download-hijack-hid-a-chromium-uuid-bug-in-.html</link>
+      <guid isPermaLink="false">pick/how-playwright-s-download-hijack-hid-a-chromium-uuid-bug-in-</guid>
+      <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Testing</category>
+      <description>Disclosure: I'm the independent developer of Exportr, a local-first Chrome extension for exporting...
+
+Via DEV, by AverixForge, 2026-12-22.
+
+https://exportr.averixforge.com/about</description>
+      <media:content url="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fg9zkboddhgxsac13m15k.png" medium="image"/>
+    </item>
+    <item>
       <title>Playwright said “Place order” was visible. It was 58 pixels offscreen.</title>
       <link>https://carlosandmunoz.com/social/pick/playwright-said-place-order-was-visible-it-was-58-pixels-off.html</link>
       <guid isPermaLink="false">pick/playwright-said-place-order-was-visible-it-was-58-pixels-off</guid>
@@ -243,6 +341,90 @@ Via DEV, by Andrei Mironov, 2026-12-21.
 
 https://dev.to/mironovisa/playwright-said-place-order-was-visible-it-was-58-pixels-offscreen-562m</description>
       <media:content url="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fbm6iz1sgdi9f6diupgil.png" medium="image"/>
+    </item>
+    <item>
+      <title>Playwright tests that fail only at night: a time-zone checklist (fails only in CI, part 4)</title>
+      <link>https://carlosandmunoz.com/social/pick/playwright-tests-that-fail-only-at-night-a-time-zone-checkli.html</link>
+      <guid isPermaLink="false">pick/playwright-tests-that-fail-only-at-night-a-time-zone-checkli</guid>
+      <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Testing</category>
+      <description>One date string without an offset, a UTC runner, and a test that fails from 10pm to midnight. Five...
+
+Via DEV, by Babatunde Hammed, 2026-12-23.
+
+https://locatorleague.dev/learn/it-only-fails-after-10pm</description>
+      <media:content url="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fmmp5n5diuss1nhkgxoqu.png" medium="image"/>
+    </item>
+    <item>
+      <title>Playwright tests that fail only at night: a time-zone checklist (fails only in CI, part 4)</title>
+      <link>https://carlosandmunoz.com/social/pick/playwright-tests-that-fail-only-at-night-a-time-zone-checkli-2.html</link>
+      <guid isPermaLink="false">pick/playwright-tests-that-fail-only-at-night-a-time-zone-checkli-2</guid>
+      <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Testing</category>
+      <description>One date string without an offset, a UTC runner, and a test that fails from 10pm to midnight. Five...
+
+Via DEV, by Babatunde Hammed, 2026-12-23.
+
+https://locatorleague.dev/learn/it-only-fails-after-10pm</description>
+      <media:content url="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fmmp5n5diuss1nhkgxoqu.png" medium="image"/>
+    </item>
+    <item>
+      <title>Software Testing: Driver, Navigator, Observer – 45 Minuten exploratives Testen</title>
+      <link>https://carlosandmunoz.com/social/pick/software-testing-driver-navigator-observer-45-minuten-explor.html</link>
+      <guid isPermaLink="false">pick/software-testing-driver-navigator-observer-45-minuten-explor</guid>
+      <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Testing</category>
+      <description>Wie Entwicklerteams explorative Test-Sessions selbst organisieren und strukturieren, erklärt Felix Tensing im Podcast mit Richard Seidl.
+
+Via heise Developer, 2026-12-23.
+
+https://www.heise.de/blog/Software-Testing-Driver-Navigator-Observer-45-Minuten-exploratives-Testen-11570371.html</description>
+      <media:content url="https://heise.cloudimg.io/v7/_www-heise-de_/imgs/18/5/2/2/4/4/7/0/explorative-testsessions-entwickler-2560x1440-2e86421d63d203d2.jpeg?height=300&amp;org_if_sml=1&amp;q=75" medium="image"/>
+    </item>
+    <item>
+      <title>Why three Playwright shards selected only 35 of 82 tests</title>
+      <link>https://carlosandmunoz.com/social/pick/why-three-playwright-shards-selected-only-35-of-82-tests.html</link>
+      <guid isPermaLink="false">pick/why-three-playwright-shards-selected-only-35-of-82-tests</guid>
+      <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Testing</category>
+      <description>One GitHub Actions job was called E2E — chromium (shard 3/9). Where was Chromium shard 4? There...
+
+Via DEV, by Andrei Bogoslovskii, 2026-12-21.
+
+https://dev.to/bojieitsit/why-three-playwright-shards-selected-only-35-of-82-tests-5e1c</description>
+      <media:content url="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fs90ud2a1nz1korvpp16i.png" medium="image"/>
+    </item>
+    <item>
+      <title>Why three Playwright shards selected only 35 of 82 tests</title>
+      <link>https://carlosandmunoz.com/social/pick/why-three-playwright-shards-selected-only-35-of-82-tests-2.html</link>
+      <guid isPermaLink="false">pick/why-three-playwright-shards-selected-only-35-of-82-tests-2</guid>
+      <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Testing</category>
+      <description>One GitHub Actions job was called E2E — chromium (shard 3/9). Where was Chromium shard 4? There...
+
+Via DEV, by Andrei Bogoslovskii, 2026-12-21.
+
+https://dev.to/bojieitsit/why-three-playwright-shards-selected-only-35-of-82-tests-5e1c</description>
+      <media:content url="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fs90ud2a1nz1korvpp16i.png" medium="image"/>
+    </item>
+    <item>
+      <title>Your AI Prompt Isn’t The Search Query via @sejournal, @chrisgreenseo</title>
+      <link>https://carlosandmunoz.com/social/pick/your-ai-prompt-isn-t-the-search-query-via-sejournal-chrisgre.html</link>
+      <guid isPermaLink="false">pick/your-ai-prompt-isn-t-the-search-query-via-sejournal-chrisgre</guid>
+      <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>SEO</category>
+      <description>How much does ChatGPT memory change what gets recommended? Chris Green tested one prompt across four accounts with different histories. Here's what shifted. The post Your AI Prompt Isn’t The Search Query appeared first on Search Engine Journal .
+
+Via Search Engine Journal, by Chris Green, 2026-12-22.
+
+https://www.searchenginejournal.com/your-ai-prompt-isnt-the-search-query/602358/</description>
+      <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/ai-prompt.webp" medium="image"/>
     </item>
     <item>
       <title>El Espectador has no main landmark.</title>
@@ -667,214 +849,6 @@ Via GitHub Advisories, by GitHub Advisory, 2026-12-22. Credit: GitHub Advisory D
 
 https://github.com/advisories/GHSA-26xg-pprf-xrpv</description>
       <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
-    </item>
-    <item>
-      <title>CVE-2026-156441: CatDV — Quantum CatDV Server Missing Authentication for Critical Function Vulnerability</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-156441-catdv-quantum-catdv-server-missing-authentic.html</link>
-      <guid isPermaLink="false">pick/cve-2026-156441-catdv-quantum-catdv-server-missing-authentic</guid>
-      <pubDate>Wed, 23 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>Quantum CatDV Server contains a missing authentication for critical function vulnerability that allows a remote unauthenticated attacker to create a user account, including an administrator account, and use the account to obtain authenticated access to the application.
-
-Via CISA KEV, by Quantum, 2026-12-23.
-
-https://www.cve.org/CVERecord?id=CVE-2026-156441</description>
-      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>CVE-2026-156442: CatDV — Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command…</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-156442-catdv-quantum-catdv-server-improper-neutrali.html</link>
-      <guid isPermaLink="false">pick/cve-2026-156442-catdv-quantum-catdv-server-improper-neutrali</guid>
-      <pubDate>Wed, 23 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>Quantum CatDV Server contains an improper neutralization of special elements used in an SQL command vulnerability that allows a highly privileged authenticated user to impact application confidentiality and integrity over the network.
-
-Via CISA KEV, by Quantum, 2026-12-23.
-
-https://www.cve.org/CVERecord?id=CVE-2026-156442</description>
-      <enclosure url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" length="96606" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/assets/share/qa-review-social.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>CVE-2026-59261: OpenClaw : Workspace dotenv files could override provider credentials</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-59261-openclaw-workspace-dotenv-files-could-overrid.html</link>
-      <guid isPermaLink="false">pick/cve-2026-59261-openclaw-workspace-dotenv-files-could-overrid</guid>
-      <pubDate>Wed, 23 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>### Summary Workspace dotenv files could override provider credentials. In affected versions, a lower-trust caller or configured input path could expose data or credentials that should have remained within the trusted boundary. This advisory is scoped to the named feature and configuration. It does not change OpenClaw's trusted-operator model: authenticated Gateway operators, installed plugins…
-
-Via GitHub Advisories, by GitHub Advisory, 2026-12-22. Credit: GitHub Advisory Database (CC BY 4.0).
-
-https://github.com/advisories/GHSA-4pqj-3c56-5fqq</description>
-      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
-    </item>
-    <item>
-      <title>CVE-2026-59261: OpenClaw : Workspace dotenv files could override provider credentials</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-59261-openclaw-workspace-dotenv-files-could-overrid-2.html</link>
-      <guid isPermaLink="false">pick/cve-2026-59261-openclaw-workspace-dotenv-files-could-overrid-2</guid>
-      <pubDate>Wed, 23 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>### Summary Workspace dotenv files could override provider credentials. In affected versions, a lower-trust caller or configured input path could expose data or credentials that should have remained within the trusted boundary. This advisory is scoped to the named feature and configuration. It does not change OpenClaw's trusted-operator model: authenticated Gateway operators, installed plugins…
-
-Via GitHub Advisories, by GitHub Advisory, 2026-12-22. Credit: GitHub Advisory Database (CC BY 4.0).
-
-https://github.com/advisories/GHSA-4pqj-3c56-5fqq</description>
-      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
-    </item>
-    <item>
-      <title>CVE-2026-77565: DevGuard may allow adding arbitrary users to an organization without their consent</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-77565-devguard-may-allow-adding-arbitrary-users-to-.html</link>
-      <guid isPermaLink="false">pick/cve-2026-77565-devguard-may-allow-adding-arbitrary-users-to-</guid>
-      <pubDate>Wed, 23 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>### Impact The organization “change role” endpoint grants a role to any user ID passed in the URL path without verifying that the user was ever invited to, or is already a member of, the organization: ``` PUT /api/v1/organizations/{org}/members/{userID} ``` `OrgController.ChangeRole` (controllers/org_controller.go:282-316) immediately revokes and (re)grants the role for the supplied `userID`. It…
-
-Via GitHub Advisories, by GitHub Advisory, 2026-12-22. Credit: GitHub Advisory Database (CC BY 4.0).
-
-https://github.com/advisories/GHSA-m62h-gqp7-9jrw</description>
-      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
-    </item>
-    <item>
-      <title>CVE-2026-93603: vm2: Sandbox escape to host RCE via nullish this-receiver on non-strict host function</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-93603-vm2-sandbox-escape-to-host-rce-via-nullish-th.html</link>
-      <guid isPermaLink="false">pick/cve-2026-93603-vm2-sandbox-escape-to-host-rce-via-nullish-th</guid>
-      <pubDate>Wed, 23 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>**Affected:** vm2 3.11.8 (fork), Node.js 26 **Impact:** Full host code execution from sandboxed script **Requires:** the embedder exposes a non-strict (sloppy-mode) host function to the sandbox ## Summary If the host exposes an ordinary function into the sandbox and sandboxed code calls it without a receiver, V8 binds `this` to the host's global object. vm2 passes that global straight back, so…
-
-Via GitHub Advisories, by GitHub Advisory, 2026-12-22. Credit: GitHub Advisory Database (CC BY 4.0).
-
-https://github.com/advisories/GHSA-j89j-5m6r-cr2q</description>
-      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
-    </item>
-    <item>
-      <title>Run Cypress specs in parallel with workers and shards</title>
-      <link>https://carlosandmunoz.com/social/pick/run-cypress-specs-in-parallel-with-workers-and-shards.html</link>
-      <guid isPermaLink="false">pick/run-cypress-specs-in-parallel-with-workers-and-shards</guid>
-      <pubDate>Wed, 23 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Testing</category>
-      <description>Running specs in parallel helps your test runs complete faster and is a common pattern to adopt for test suites as they grow. Until now, there have been two main ways to run Cypress tests in parallel: 1. Manage it yourself by dividing up your specs into distinct sets, running them independently, and combining the results. 2. Use the orchestrator and load balancer from Cypress Cloud, which…
-
-Via Cypress, by The Cypress Team, 2026-12-23.
-
-https://www.cypress.io/blog/run-cypress-specs-in-parallel-with-workers-and-shards/</description>
-      <media:content url="https://storage.ghost.io/c/12/89/12899ca1-4786-4eea-b7e1-9c5268baa48a/content/images/2026/12/shard-blog.png" medium="image"/>
-    </item>
-    <item>
-      <title>Update: Google took down the blog post on AI search and traffic declines</title>
-      <link>https://carlosandmunoz.com/social/pick/update-google-took-down-the-blog-post-on-ai-search-and-traff.html</link>
-      <guid isPermaLink="false">pick/update-google-took-down-the-blog-post-on-ai-search-and-traff</guid>
-      <pubDate>Wed, 23 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>GEO</category>
-      <description>Via Hacker News, by SockThief, 2026-12-23.
-
-https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/</description>
-      <media:content url="https://techcrunch.com/wp-content/uploads/2024/05/Sundar-AI-Overviews-IO-2024.png?resize=1200,698" medium="image"/>
-    </item>
-    <item>
-      <title>El Tiempo still loads a retired UA tag.</title>
-      <link>https://carlosandmunoz.com/social/runs-100/65-eltiempo.html</link>
-      <guid isPermaLink="false">runs-100/65-eltiempo</guid>
-      <pubDate>Wed, 23 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>National</category>
-      <description>A strict Referrer-Policy, framing limited to its origin, and robots.txt that lists its sitemaps. But every page analyzed still loads UA-118090425-1, and Universal Analytics stopped processing data by July 2024.
-
-The lesson for every team: Search your templates for UA- IDs and remove them. They add a request and collect nothing.
-
-One automated analysis of public pages on 19 Oct 2026. A starting point, not a verdict.
-How the review works, step by step: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=eltiempo
-
-#Analytics #GA4 #News #QA #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/65-eltiempo.jpg" length="247768" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/65-eltiempo.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Semana's description repeats its title.</title>
-      <link>https://carlosandmunoz.com/social/runs-100/66-semana.html</link>
-      <guid isPermaLink="false">runs-100/66-semana</guid>
-      <pubDate>Wed, 23 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>National</category>
-      <description>robots.txt names news sitemaps, http goes to https with a 301, and section pages have their own descriptions. But the home description just repeats the title: &quot;Semana - Últimas Noticias de Colombia y el Mundo&quot;.
-
-The lesson for every team: Write the home description as a one-line pitch: what readers find here today, in 150 characters or less.
-
-One automated analysis of public pages on 19 Oct 2026. A starting point, not a verdict.
-How the review works, step by step: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=semana
-
-#SEO #MetaDescription #News #QA #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/66-semana.jpg" length="250978" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/66-semana.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>airclim.com.pe: 62. The gap: HSTS.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-18/34-u-airclim-com-pe.html</link>
-      <guid isPermaLink="false">auto-2026-11-18/34-u-airclim-com-pe</guid>
-      <pubDate>Tue, 22 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.
-
-Carry this forward: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
-
-One automated analysis of public pages on 18 Nov 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
-Report: https://carlosandmunoz.com/qa-review.html?live=u-airclim-com-pe
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #SoftwareTesting #DevOps #QA #HSTS #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-18/feed/34-u-airclim-com-pe.jpg" length="229397" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-18/feed/34-u-airclim-com-pe.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>aol.de: 71. The gap: ARIA roles.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-19/33-u-aol-de.html</link>
-      <guid isPermaLink="false">auto-2026-11-19/33-u-aol-de</guid>
-      <pubDate>Tue, 22 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But certain ARIA roles must contain particular children.
-
-What to change: Use native HTML elements first. When you use ARIA roles, nest them the way the role requires.
-
-One automated analysis of public pages on 19 Nov 2026, requested through QA-lab URL Review. A first look, not a judgment.
-Full report: https://carlosandmunoz.com/qa-review.html?live=u-aol-de
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #SoftwareTesting #Automation #QA #ARIA #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/33-u-aol-de.jpg" length="229142" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/33-u-aol-de.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>athlokinisi.com.cy: 51. The gap: AI crawler access.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-20/32-u-athlokinisi-com-cy.html</link>
-      <guid isPermaLink="false">auto-2026-11-20/32-u-athlokinisi-com-cy</guid>
-      <pubDate>Tue, 22 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and model-training crawlers are blocked by choice. But 1 AI answer or search crawler is blocked.
-
-Apply this: Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training crawlers.
-
-One automated analysis of public pages on 20 Nov 2026, requested through QA-lab URL Review. A first look, not a judgment.
-Report: https://carlosandmunoz.com/qa-review.html?live=u-athlokinisi-com-cy
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#GEO #DevOps #SoftwareTesting #QA #AISearch #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/32-u-athlokinisi-com-cy.jpg" length="242352" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/32-u-athlokinisi-com-cy.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>
