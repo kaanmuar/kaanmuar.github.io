@@ -8087,8 +8087,19 @@
     "profile": "Facebook Page",
     "id": "1916555493029001",
     "at": "2026-12-26T22:55:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-25T11:57:14.736Z"
+   }
+  ],
+  "auto-2026-12-25/01-u-sento-cl": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "29829751403326124",
+    "at": "2026-12-26T22:55:00.000Z",
     "result": "queued",
-    "checked": "2026-12-25T01:16:04.002Z"
+    "checked": "2026-12-25T11:58:01.649Z"
    }
   ],
   "auto-2026-12-25/02-u-seabreeze-com-au": [
@@ -8097,8 +8108,19 @@
     "profile": "Facebook Page",
     "id": "1657431742307477",
     "at": "2026-12-25T17:24:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-25T11:57:18.238Z"
+   }
+  ],
+  "auto-2026-12-25/02-u-seolocalarg-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1529470222411861",
+    "at": "2026-12-26T18:43:00.000Z",
     "result": "queued",
-    "checked": "2026-12-25T01:16:11.763Z"
+    "checked": "2026-12-25T11:58:12.704Z"
    }
   ],
   "auto-2026-12-25/03-u-seaflight-tech": [
@@ -8107,8 +8129,19 @@
     "profile": "Facebook Page",
     "id": "1482756626708253",
     "at": "2026-12-25T18:49:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-25T11:57:22.487Z"
+   }
+  ],
+  "auto-2026-12-25/03-u-serebii-net": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1159940453582805",
+    "at": "2026-12-26T20:08:00.000Z",
     "result": "queued",
-    "checked": "2026-12-25T01:16:19.578Z"
+    "checked": "2026-12-25T11:58:24.271Z"
    }
   ],
   "auto-2026-12-25/04-u-seat-es": [
@@ -8117,8 +8150,19 @@
     "profile": "Facebook Page",
     "id": "1740398637611258",
     "at": "2026-12-26T18:43:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-25T11:57:26.374Z"
+   }
+  ],
+  "auto-2026-12-25/04-u-seriouseats-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1069684199470484",
+    "at": "2026-12-27T20:53:00.000Z",
     "result": "queued",
-    "checked": "2026-12-25T01:16:27.031Z"
+    "checked": "2026-12-25T11:58:32.443Z"
    }
   ],
   "auto-2026-12-25/05-u-seeff-com": [
@@ -8127,8 +8171,19 @@
     "profile": "Facebook Page",
     "id": "1191060166653395",
     "at": "2026-12-26T20:08:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-25T11:57:30.587Z"
+   }
+  ],
+  "auto-2026-12-25/05-u-serviceimpiantidikessler-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1492856689493121",
+    "at": "2026-12-26T18:43:00.000Z",
     "result": "queued",
-    "checked": "2026-12-25T01:16:34.739Z"
+    "checked": "2026-12-25T11:58:42.967Z"
    }
   ],
   "auto-2026-12-25/06-u-seeu-edu-mk": [
@@ -8137,8 +8192,19 @@
     "profile": "Facebook Page",
     "id": "1510592404541748",
     "at": "2026-12-27T20:53:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-25T11:57:35.172Z"
+   }
+  ],
+  "auto-2026-12-25/06-u-serviceslisbon-pt": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1016483061536987",
+    "at": "2026-12-27T22:18:00.000Z",
     "result": "queued",
-    "checked": "2026-12-25T01:16:43.995Z"
+    "checked": "2026-12-25T11:58:56.129Z"
    }
   ],
   "auto-2026-12-25/07-u-segment-gt-de": [
@@ -8147,8 +8213,19 @@
     "profile": "Facebook Page",
     "id": "1846618973285273",
     "at": "2026-12-27T22:18:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-25T11:57:38.643Z"
+   }
+  ],
+  "auto-2026-12-25/07-u-serviciomigraciones-cl": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2989366241428617",
+    "at": "2026-12-28T21:42:00.000Z",
     "result": "queued",
-    "checked": "2026-12-25T01:16:51.812Z"
+    "checked": "2026-12-25T11:59:08.656Z"
    }
   ],
   "auto-2026-12-25/08-u-selia-co": [
@@ -8157,8 +8234,19 @@
     "profile": "Facebook Page",
     "id": "2603038470201584",
     "at": "2026-12-28T21:42:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-25T11:57:42.316Z"
+   }
+  ],
+  "auto-2026-12-25/08-u-serviciosberrocal-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2177227453164748",
+    "at": "2026-12-28T23:07:00.000Z",
     "result": "queued",
-    "checked": "2026-12-25T01:17:00.046Z"
+    "checked": "2026-12-25T11:59:19.547Z"
    }
   ],
   "auto-2026-12-25/09-u-semitec-at": [
@@ -8167,8 +8255,19 @@
     "profile": "Facebook Page",
     "id": "1443992104244064",
     "at": "2026-12-28T23:07:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-25T11:57:46.195Z"
+   }
+  ],
+  "auto-2026-12-25/09-u-servidestapes-amawebs-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1499000162339490",
+    "at": "2026-12-29T23:19:00.000Z",
     "result": "queued",
-    "checked": "2026-12-25T01:17:08.913Z"
+    "checked": "2026-12-25T11:59:31.075Z"
    }
   ],
   "auto-2026-12-25/10-u-sencillito-com": [
@@ -8177,8 +8276,39 @@
     "profile": "Facebook Page",
     "id": "1197391836146867",
     "at": "2026-12-29T23:19:00.000Z",
+    "result": "failed",
+    "error": "Dropped: this slug is no longer in the batch captions (#5416)",
+    "checked": "2026-12-25T11:57:49.389Z"
+   }
+  ],
+  "auto-2026-12-25/10-u-servifriohn-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2367283040791160",
+    "at": "2026-12-29T17:42:00.000Z",
     "result": "queued",
-    "checked": "2026-12-25T01:17:17.341Z"
+    "checked": "2026-12-25T11:59:45.107Z"
+   }
+  ],
+  "auto-2026-12-25/11-u-servimaninst-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1175547148734179",
+    "at": "2026-12-26T20:08:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-25T11:59:57.586Z"
+   }
+  ],
+  "auto-2026-12-25/12-u-servsafe-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1643331683709521",
+    "at": "2026-12-30T17:18:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-25T12:00:07.975Z"
    }
   ],
   "battle-vs-2026-11/01-vs-seo-scorecard": [
