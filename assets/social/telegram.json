@@ -3614,6 +3614,17 @@
     "checked": "2026-12-24T15:17:19.242Z"
    }
   ],
+  "auto-2026-12-24/01-u-salcc-edu-lc": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "589",
+    "at": "2026-12-25T21:38:20.040Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/589",
+    "checked": "2026-12-25T21:38:25.730Z"
+   }
+  ],
   "auto-2026-12-24/02-u-salcobrand-cl": [
    {
     "channel": "telegram",
