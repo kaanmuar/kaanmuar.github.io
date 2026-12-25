@@ -1,5 +1,5 @@
 {
- "since": "2026-12-24T11:00:52.069Z",
+ "since": "2026-12-25T00:16:01.540Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
@@ -78,7 +78,7 @@
   "udg.mx": "2026-11-03",
   "vs:kabinedasnovinhas.com": "2026-11-03",
   "vs:vivastreet.ie": "2026-11-03",
-  "selia.co": "2026-11-04",
+  "selia.co": "2026-12-25",
   "treinta.co": "2026-11-04",
   "tributi.com": "2026-11-04",
   "movinglake.com": "2026-12-16",
@@ -1107,14 +1107,27 @@
   "sanitaerfinden.com": "2026-12-24",
   "sanitariabuceo.com": "2026-12-24",
   "sanitariayaamontevideo.com.uy": "2026-12-24",
-  "sanitariosjimenez.com": "2026-12-24"
+  "sanitariosjimenez.com": "2026-12-24",
+  "scotiabank.com": "2026-12-25",
+  "seabreeze.com.au": "2026-12-25",
+  "seaflight.tech": "2026-12-25",
+  "seat.es": "2026-12-25",
+  "seeff.com": "2026-12-25",
+  "seeu.edu.mk": "2026-12-25",
+  "segment-gt.de": "2026-12-25",
+  "semitec.at": "2026-12-25",
+  "sencillito.com": "2026-12-25"
  },
  "recent": [
-  "pf-cls",
-  "seo-schema-props",
-  "seo-noindex",
-  "an-banner-prechecked",
+  "a11y-labels",
+  "seo-sitemap-offhost",
+  "an-consent",
+  "seo-schema-parse",
   "a11y-alt"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2026-12-25",
+  "count": 10,
+  "at": "2026-12-25T00:19:30.886Z"
+ }
 }

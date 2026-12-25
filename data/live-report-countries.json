@@ -1377,6 +1377,19 @@
    ],
    "at": "2026-11-09"
   },
+  "anwalt-wenzel.com": {
+   "country": "DE",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry DE",
+    "schema.org addressCountry DE (legal/contact page)",
+    "phone +4930120593430",
+    "phone +4930120593430 (legal/contact page)"
+   ],
+   "at": "2026-12-25"
+  },
   "aoutrafacedalua.com": {
    "country": "PT",
    "scope": "country",
@@ -1479,6 +1492,19 @@
     "locale en-US"
    ],
    "at": "2026-11-09"
+  },
+  "apotheke.com": {
+   "country": "DE",
+   "scope": "country",
+   "confidence": 0.93,
+   "by": "signals",
+   "evidence": [
+    "USt-IdNr printed (legal/contact page)",
+    "Handelsregister printed (legal/contact page)",
+    "locale de-DE",
+    "locale de-DE (legal/contact page)"
+   ],
+   "at": "2026-12-25"
   },
   "appacademy.io": {
    "country": "US",
@@ -2181,6 +2207,19 @@
    ],
    "at": "2026-11-09"
   },
+  "axelspringer.com": {
+   "country": "DE",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "Handelsregister printed (legal/contact page)",
+    "phone +49 30 2591 0 (legal/contact page)",
+    "locale de-DE",
+    "locale de-DE"
+   ],
+   "at": "2026-12-25"
+  },
   "ayalaland.com": {
    "country": "PH",
    "scope": "country",
@@ -2644,6 +2683,19 @@
    ],
    "at": "2026-11-09"
   },
+  "berlinerverlag.com": {
+   "country": "DE",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "Handelsregister printed (legal/contact page)",
+    "phone +493023279 (legal/contact page)",
+    "locale de-DE",
+    "locale de-DE (legal/contact page)"
+   ],
+   "at": "2026-12-25"
+  },
   "berlitz.com": {
    "country": "US",
    "scope": "country",
@@ -2737,6 +2789,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-15"
+  },
+  "bitbond.com": {
+   "country": "DE",
+   "scope": "country",
+   "confidence": 0.86,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry DE",
+    "RDAP registrant in DE",
+    "address names DE (legal/contact page)",
+    "has an Impressum (legal/contact page)"
+   ],
+   "at": "2026-12-25"
   },
   "bitstop.co": {
    "country": "US",
@@ -2979,6 +3044,32 @@
     "phone +261 38 12 623 29 (legal/contact page)"
    ],
    "at": "2026-11-09"
+  },
+  "brille54.com": {
+   "country": "DE",
+   "scope": "country",
+   "confidence": 0.9,
+   "by": "signals",
+   "evidence": [
+    "phone 0049308826696",
+    "phone 0049308826696 (legal/contact page)",
+    "address names DE",
+    "address names DE (legal/contact page)"
+   ],
+   "at": "2026-12-25"
+  },
+  "brillen.berlin": {
+   "country": "DE",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry DE",
+    "schema.org addressCountry DE (legal/contact page)",
+    ".berlin is a city or region ending",
+    "phone +493049780321"
+   ],
+   "at": "2026-12-25"
   },
   "brooklynelectricianny.com": {
    "country": "US",
@@ -8923,6 +9014,19 @@
    ],
    "at": "2026-12-04"
   },
+  "fabrik23.com": {
+   "country": "DE",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "USt-IdNr printed (legal/contact page)",
+    "Handelsregister printed (legal/contact page)",
+    "phone +49 (0) 30 658 37 69",
+    "phone +49 (0) 30 658 37 69 (legal/contact page)"
+   ],
+   "at": "2026-12-25"
+  },
   "fabrizziofit.com": {
    "country": "SV",
    "scope": "country",
@@ -9339,6 +9443,18 @@
     "phone +50256243771 (legal/contact page)"
    ],
    "at": "2026-12-12"
+  },
+  "fitomat.com": {
+   "country": "DE",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry DE",
+    "phone +49-30-51304978",
+    "written in de, spoken in DE"
+   ],
+   "at": "2026-12-25"
   },
   "fixidentperu.com": {
    "country": "PE",
@@ -14005,6 +14121,18 @@
    ],
    "at": "2026-11-09"
   },
+  "lh-intouch.com": {
+   "country": "DE",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    "Handelsregister printed (legal/contact page)",
+    "phone +4930405708102 (legal/contact page)",
+    "address names DE (legal/contact page)"
+   ],
+   "at": "2026-12-25"
+  },
   "lianamarin.net": {
    "country": "CR",
    "scope": "country",
@@ -14990,6 +15118,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-13"
+  },
+  "mcfit.com": {
+   "country": "DE",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "Handelsregister printed (legal/contact page)",
+    "phone +49 30 837 95500 (legal/contact page)",
+    "locale de-DE",
+    "locale de-DE (legal/contact page)"
+   ],
+   "at": "2026-12-25"
   },
   "mcrs.ms": {
    "country": "MS",
@@ -18945,6 +19086,19 @@
    ],
    "at": "2026-11-09"
   },
+  "premiumbusberlin.com": {
+   "country": "DE",
+   "scope": "country",
+   "confidence": 0.91,
+   "by": "signals",
+   "evidence": [
+    "Handelsregister printed (legal/contact page)",
+    "locale de-DE",
+    "locale de-DE",
+    "locale de-DE (legal/contact page)"
+   ],
+   "at": "2026-12-25"
+  },
   "premiumdentalcarehn.com": {
    "country": "HN",
    "scope": "country",
@@ -19668,6 +19822,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-10"
+  },
+  "rechtsanwaltberlin.info": {
+   "country": "DE",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry DE",
+    "phone +49-30-8872-3540",
+    "address names DE (legal/contact page)",
+    "locale de-DE"
+   ],
+   "at": "2026-12-25"
   },
   "recipetineats.com": {
    "country": "AU",
@@ -20809,6 +20976,17 @@
    ],
    "at": "2026-12-24"
   },
+  "satoshipay.io": {
+   "country": "GB",
+   "scope": "country",
+   "confidence": 0.85,
+   "by": "signals",
+   "evidence": [
+    "registered in the UK printed (legal/contact page)",
+    "written in en, spoken in GB"
+   ],
+   "at": "2026-12-25"
+  },
   "savemyexams.com": {
    "country": "GB",
    "scope": "country",
@@ -20854,6 +21032,19 @@
     "locale de-DE"
    ],
    "at": "2026-11-09"
+  },
+  "sbut.berlin": {
+   "country": "DE",
+   "scope": "country",
+   "confidence": 0.93,
+   "by": "signals",
+   "evidence": [
+    ".berlin is a city or region ending",
+    "phone +49 30 98 29 86 (legal/contact page)",
+    "written in de, spoken in DE",
+    "has an Impressum"
+   ],
+   "at": "2026-12-25"
   },
   "scania.com": {
    "country": "SE",
@@ -25867,6 +26058,19 @@
     "Hand-checked card with no single country (W3C)"
    ],
    "at": "2026-11-09"
+  },
+  "w3hub.berlin": {
+   "country": "DE",
+   "scope": "country",
+   "confidence": 1,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry DE",
+    "schema.org addressCountry DE (legal/contact page)",
+    "Handelsregister printed (legal/contact page)",
+    ".berlin is a city or region ending"
+   ],
+   "at": "2026-12-25"
   },
   "wahedsex.com": {
    "country": "SC",
