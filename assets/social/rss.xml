@@ -289,6 +289,62 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-24/feed/12-u-sanitariosjimenez-com.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
+      <title>AI Performance and Performance Engineering</title>
+      <link>https://carlosandmunoz.com/social/pick/ai-performance-and-performance-engineering.html</link>
+      <guid isPermaLink="false">pick/ai-performance-and-performance-engineering</guid>
+      <pubDate>Fri, 25 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Performance</category>
+      <description>Historic View In A Short History of Performance Engineering, my observation was that, after a new technology appears, significant time passes before performance engineering matures for that technology. While everybody says that changes happen faster nowadays, we still see the same pattern with Artificial Intelligence (AI). Of course, AI has its own long and very […]
+
+Via Web Performance Calendar, by Alex Podelko, 2026-12-24.
+
+https://calendar.perfplanet.com/2026/ai-performance-engineering/</description>
+      <media:content url="https://calendar.perfplanet.com/wp-content/uploads/2026/12/alex-og.png" medium="image"/>
+    </item>
+    <item>
+      <title>CVE-2026-102343: chrome-devtools-axi: DNS rebinding against the unauthenticated local bridge yields full control of the user's Chrome session via arbitrary CDP commands</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-102343-chrome-devtools-axi-dns-rebinding-against-th.html</link>
+      <guid isPermaLink="false">pick/cve-2026-102343-chrome-devtools-axi-dns-rebinding-against-th</guid>
+      <pubDate>Fri, 25 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>### Summary `chrome-devtools-axi` runs a long-lived local &quot;bridge&quot; HTTP server (default `http://127.0.0.1:9224`) that proxies requests straight into `chrome-devtools-mcp`, which drives a real Chrome instance over the Chrome DevTools Protocol (CDP). The server's request handler dispatches purely on HTTP method and path: it performs **no `Host` header validation, no `Origin` validation, and no…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-22. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-x439-jhfh-v9x2</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
+      <title>CVE-2026-145156: sanitize-html: SMIL attributeName extra-colon bypass (e.g. &quot;xlink:href:x&quot;) allows javascript: URI injection (XSS); incomplete fix of GHSA-374f-7chj-9948</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-145156-sanitize-html-smil-attributename-extra-colon.html</link>
+      <guid isPermaLink="false">pick/cve-2026-145156-sanitize-html-smil-attributename-extra-colon</guid>
+      <pubDate>Fri, 25 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>### Summary sanitize-html 2.18.0 and 2.18.1 (latest) still let a SMIL ` ` or ` ` element animate a link's `xlink:href` to a `javascript:` URL when `attributeName` has an extra colon, for example `attributeName=&quot;xlink:href:x&quot;`. The 2.18.0 fix (GHSA-374f-7chj-9948) removes animate/set when `attributeName` is `href` or `xlink:href`, but the extra-colon spelling is kept together with…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-22. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-8g6g-w2rq-xcmc</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
+      <title>Vercel Drives are now accessible without a Sandbox</title>
+      <link>https://carlosandmunoz.com/social/pick/vercel-drives-are-now-accessible-without-a-sandbox.html</link>
+      <guid isPermaLink="false">pick/vercel-drives-are-now-accessible-without-a-sandbox</guid>
+      <pubDate>Fri, 25 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Accessibility</category>
+      <description>You can now read and write files in Vercel Drives without starting a sandbox. Access Files with the SDK Use the REST API , JavaScript and Python SDKs, or Vercel CLI to upload files before an agent runs, download its results, or back up the drive. It's possible to read and write files, list directories, and check file sizes and types. The JavaScript SDK ( @vercel/drives ) now includes drive.fs…
+
+Via Vercel Blog, by Kishore Devireddy, 2026-12-23.
+
+https://vercel.com/changelog/vercel-drives-are-now-accessible-without-a-sandbox</description>
+      <media:content url="https://assets.vercel.com/image/upload/contentful/image/e5382hct74si/2CVst0vFIzjBL3TCQTHUAZ/cf758d54b4acded12c08570fd9deb6dc/vercel-drives-without-a-sandbox-og.png" medium="image"/>
+    </item>
+    <item>
       <title>SURA's home page has three h1s.</title>
       <link>https://carlosandmunoz.com/social/runs-100/69-sura.html</link>
       <guid isPermaLink="false">runs-100/69-sura</guid>
@@ -797,62 +853,6 @@ Via DEV, by Babatunde Hammed, 2026-12-23.
 
 https://locatorleague.dev/learn/it-only-fails-after-10pm</description>
       <media:content url="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fmmp5n5diuss1nhkgxoqu.png" medium="image"/>
-    </item>
-    <item>
-      <title>Software Testing: Driver, Navigator, Observer – 45 Minuten exploratives Testen</title>
-      <link>https://carlosandmunoz.com/social/pick/software-testing-driver-navigator-observer-45-minuten-explor.html</link>
-      <guid isPermaLink="false">pick/software-testing-driver-navigator-observer-45-minuten-explor</guid>
-      <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Testing</category>
-      <description>Wie Entwicklerteams explorative Test-Sessions selbst organisieren und strukturieren, erklärt Felix Tensing im Podcast mit Richard Seidl.
-
-Via heise Developer, 2026-12-23.
-
-https://www.heise.de/blog/Software-Testing-Driver-Navigator-Observer-45-Minuten-exploratives-Testen-11570371.html</description>
-      <media:content url="https://heise.cloudimg.io/v7/_www-heise-de_/imgs/18/5/2/2/4/4/7/0/explorative-testsessions-entwickler-2560x1440-2e86421d63d203d2.jpeg?height=300&amp;org_if_sml=1&amp;q=75" medium="image"/>
-    </item>
-    <item>
-      <title>Why three Playwright shards selected only 35 of 82 tests</title>
-      <link>https://carlosandmunoz.com/social/pick/why-three-playwright-shards-selected-only-35-of-82-tests.html</link>
-      <guid isPermaLink="false">pick/why-three-playwright-shards-selected-only-35-of-82-tests</guid>
-      <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Testing</category>
-      <description>One GitHub Actions job was called E2E — chromium (shard 3/9). Where was Chromium shard 4? There...
-
-Via DEV, by Andrei Bogoslovskii, 2026-12-21.
-
-https://dev.to/bojieitsit/why-three-playwright-shards-selected-only-35-of-82-tests-5e1c</description>
-      <media:content url="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fs90ud2a1nz1korvpp16i.png" medium="image"/>
-    </item>
-    <item>
-      <title>Why three Playwright shards selected only 35 of 82 tests</title>
-      <link>https://carlosandmunoz.com/social/pick/why-three-playwright-shards-selected-only-35-of-82-tests-2.html</link>
-      <guid isPermaLink="false">pick/why-three-playwright-shards-selected-only-35-of-82-tests-2</guid>
-      <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Testing</category>
-      <description>One GitHub Actions job was called E2E — chromium (shard 3/9). Where was Chromium shard 4? There...
-
-Via DEV, by Andrei Bogoslovskii, 2026-12-21.
-
-https://dev.to/bojieitsit/why-three-playwright-shards-selected-only-35-of-82-tests-5e1c</description>
-      <media:content url="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fs90ud2a1nz1korvpp16i.png" medium="image"/>
-    </item>
-    <item>
-      <title>Your AI Prompt Isn’t The Search Query via @sejournal, @chrisgreenseo</title>
-      <link>https://carlosandmunoz.com/social/pick/your-ai-prompt-isn-t-the-search-query-via-sejournal-chrisgre.html</link>
-      <guid isPermaLink="false">pick/your-ai-prompt-isn-t-the-search-query-via-sejournal-chrisgre</guid>
-      <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>SEO</category>
-      <description>How much does ChatGPT memory change what gets recommended? Chris Green tested one prompt across four accounts with different histories. Here's what shifted. The post Your AI Prompt Isn’t The Search Query appeared first on Search Engine Journal .
-
-Via Search Engine Journal, by Chris Green, 2026-12-22.
-
-https://www.searchenginejournal.com/your-ai-prompt-isnt-the-search-query/602358/</description>
-      <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/ai-prompt.webp" medium="image"/>
     </item>
   </channel>
 </rss>

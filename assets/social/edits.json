@@ -9197,6 +9197,50 @@
    "image": "https://opengraph.githubassets.com/1/Coretree25/stagehand",
    "youtube": "",
    "cat": "Testing"
+  },
+  {
+   "id": "pick/cve-2026-102343-chrome-devtools-axi-dns-rebinding-against-th",
+   "date": "2026-12-25",
+   "lang": "en",
+   "title": "CVE-2026-102343: chrome-devtools-axi: DNS rebinding against the unauthenticated local bridge yields full control of the user's Chrome session via arbitrary CDP commands",
+   "text": "### Summary `chrome-devtools-axi` runs a long-lived local \"bridge\" HTTP server (default `http://127.0.0.1:9224`) that proxies requests straight into `chrome-devtools-mcp`, which drives a real Chrome instance over the Chrome DevTools Protocol (CDP). The server's request handler dispatches purely on HTTP method and path: it performs **no `Host` header validation, no `Origin` validation, and no…\n\nVia GitHub Advisories, by GitHub Advisory, 2026-12-22. Credit: GitHub Advisory Database (CC BY 4.0).",
+   "url": "https://github.com/advisories/GHSA-x439-jhfh-v9x2",
+   "image": "https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png",
+   "youtube": "",
+   "cat": "Security"
+  },
+  {
+   "id": "pick/cve-2026-145156-sanitize-html-smil-attributename-extra-colon",
+   "date": "2026-12-25",
+   "lang": "en",
+   "title": "CVE-2026-145156: sanitize-html: SMIL attributeName extra-colon bypass (e.g. \"xlink:href:x\") allows javascript: URI injection (XSS); incomplete fix of GHSA-374f-7chj-9948",
+   "text": "### Summary sanitize-html 2.18.0 and 2.18.1 (latest) still let a SMIL ` ` or ` ` element animate a link's `xlink:href` to a `javascript:` URL when `attributeName` has an extra colon, for example `attributeName=\"xlink:href:x\"`. The 2.18.0 fix (GHSA-374f-7chj-9948) removes animate/set when `attributeName` is `href` or `xlink:href`, but the extra-colon spelling is kept together with…\n\nVia GitHub Advisories, by GitHub Advisory, 2026-12-22. Credit: GitHub Advisory Database (CC BY 4.0).",
+   "url": "https://github.com/advisories/GHSA-8g6g-w2rq-xcmc",
+   "image": "https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png",
+   "youtube": "",
+   "cat": "Security"
+  },
+  {
+   "id": "pick/vercel-drives-are-now-accessible-without-a-sandbox",
+   "date": "2026-12-25",
+   "lang": "en",
+   "title": "Vercel Drives are now accessible without a Sandbox",
+   "text": "You can now read and write files in Vercel Drives without starting a sandbox. Access Files with the SDK Use the REST API , JavaScript and Python SDKs, or Vercel CLI to upload files before an agent runs, download its results, or back up the drive. It's possible to read and write files, list directories, and check file sizes and types. The JavaScript SDK ( @vercel/drives ) now includes drive.fs…\n\nVia Vercel Blog, by Kishore Devireddy, 2026-12-23.",
+   "url": "https://vercel.com/changelog/vercel-drives-are-now-accessible-without-a-sandbox",
+   "image": "https://assets.vercel.com/image/upload/contentful/image/e5382hct74si/2CVst0vFIzjBL3TCQTHUAZ/cf758d54b4acded12c08570fd9deb6dc/vercel-drives-without-a-sandbox-og.png",
+   "youtube": "",
+   "cat": "Accessibility"
+  },
+  {
+   "id": "pick/ai-performance-and-performance-engineering",
+   "date": "2026-12-25",
+   "lang": "en",
+   "title": "AI Performance and Performance Engineering",
+   "text": "Historic View In A Short History of Performance Engineering, my observation was that, after a new technology appears, significant time passes before performance engineering matures for that technology. While everybody says that changes happen faster nowadays, we still see the same pattern with Artificial Intelligence (AI). Of course, AI has its own long and very […]\n\nVia Web Performance Calendar, by Alex Podelko, 2026-12-24.",
+   "url": "https://calendar.perfplanet.com/2026/ai-performance-engineering/",
+   "image": "https://calendar.perfplanet.com/wp-content/uploads/2026/12/alex-og.png",
+   "youtube": "",
+   "cat": "Performance"
   }
  ],
  "decisions": {
@@ -9487,6 +9531,7 @@
   "53e1f4cd0a93": "approved",
   "5449b7f9e7d4": "approved",
   "5459284c450c": "approved",
+  "54b22c801eb8": "approved",
   "54c030d83f8e": "approved",
   "5558cb00e918": "approved",
   "559795b419f4": "approved",
@@ -9529,6 +9574,7 @@
   "63cb0cf10599": "approved",
   "63cf5a3a1c10": "approved",
   "63f2cad4cb44": "approved",
+  "642bfbdf6462": "approved",
   "642fc9537045": "approved",
   "6437af136b67": "approved",
   "64455e859f05": "approved",
@@ -9540,6 +9586,7 @@
   "6514c2958df8": "approved",
   "65c09cf4cb44": "approved",
   "66201cc54ed5": "approved",
+  "6633c62f932a": "approved",
   "66937a1b53a5": "approved",
   "675190976b59": "approved",
   "676ee8976c3f": "approved",
@@ -9826,6 +9873,7 @@
   "c012bbc856a1": "approved",
   "c1453a7a2c8d": "approved",
   "c16e7f8ffde6": "approved",
+  "c1e453e57e1d": "approved",
   "c2832e9bcb64": "approved",
   "c2bbf259a892": "approved",
   "c2dc44eaee15": "approved",

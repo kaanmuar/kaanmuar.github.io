@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-25T11:13:46.826Z",
+ "updatedAt": "2026-12-25T17:14:31.567Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -1106,12 +1106,27 @@
     "impressions": 1
    }
   },
+  "auto-2026-11-02/04-u-epa-gov-co": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-11-02/05-u-augsburger-allgemeine-de": {
    "telegram": {
     "views": 1
    },
    "x": {
     "impressions": 1
+   }
+  },
+  "auto-2026-11-02/06-u-mercadolibre-com-ec": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "auto-2026-11-02/07-vs-voicertool-com": {
+   "telegram": {
+    "views": 1
    }
   },
   "auto-2026-11-03/01-u-portal-upb-edu-co": {
@@ -2729,6 +2744,11 @@
    }
   },
   "auto-2026-11-21/56-u-bfischool-org": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "auto-2026-11-21/57-u-bgr-com-ec": {
    "telegram": {
     "views": 1
    }
@@ -5196,6 +5216,11 @@
     "impressions": 3
    }
   },
+  "auto-2026-12-20/12-u-plombier-urgent-be": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-21/01-u-posta-hu": {
    "telegram": {
     "views": 1
@@ -5259,6 +5284,16 @@
    }
   },
   "auto-2026-12-21/09-u-prensa-com": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "auto-2026-12-21/10-u-presenciabsas-com-ar": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "auto-2026-12-21/11-u-pricesmart-com": {
    "telegram": {
     "views": 1
    }
@@ -5397,9 +5432,29 @@
     "impressions": 1
    }
   },
+  "auto-2026-12-24/02-u-salcobrand-cl": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-24/03-u-sabis-net": {
    "x": {
     "impressions": 2
+   }
+  },
+  "auto-2026-12-24/03-u-salford-ac-uk": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "auto-2026-12-24/06-u-samirandaly-com": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "auto-2026-12-24/12-u-sanitariosjimenez-com": {
+   "telegram": {
+    "views": 1
    }
   },
   "battle-vs-2026-11/01-vs-seo-scorecard": {
@@ -7994,6 +8049,16 @@
     "impressions": 3
    }
   },
+  "runs-100/60-davivienda": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "runs-100/61-movistar": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "runs-2026-10/01-govuk": {
    "telegram": {
     "views": 2
@@ -8895,14 +8960,14 @@
    "asked": 755,
    "answered": 727,
    "insights": 727,
-   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"AXZLWX36NokEm89Ufa1onaN\"}"
+   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"A82XOw3PCzJ_OaNhYv-5ARB\"}"
   }
  },
  "channels": {
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2026-12-25T11:13:46.826Z",
+   "at": "2026-12-25T17:14:31.567Z",
    "history": [
     {
      "date": "2026-11-05",
