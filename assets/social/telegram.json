@@ -1277,6 +1277,17 @@
     "checked": "2026-12-24T02:00:44.910Z"
    }
   ],
+  "auto-2026-11-21/51-u-bestdentist-com-au": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "571",
+    "at": "2026-12-25T01:54:32.496Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/571",
+    "checked": "2026-12-25T01:54:35.313Z"
+   }
+  ],
   "auto-2026-11-21/56-u-bfischool-org": [
    {
     "channel": "telegram",
@@ -3328,6 +3339,17 @@
     "checked": "2026-12-24T02:00:48.286Z"
    }
   ],
+  "auto-2026-12-20/09-u-plombier-lucas-be": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "572",
+    "at": "2026-12-25T01:54:35.313Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/572",
+    "checked": "2026-12-25T01:54:37.927Z"
+   }
+  ],
   "auto-2026-12-20/10-u-plombier-paris18-fr": [
    {
     "channel": "telegram",
@@ -3416,6 +3438,17 @@
     "checked": "2026-12-24T08:51:32.730Z"
    }
   ],
+  "auto-2026-12-21/07-u-premierelectricalservices-ie": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "573",
+    "at": "2026-12-25T01:54:37.927Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/573",
+    "checked": "2026-12-25T01:54:40.499Z"
+   }
+  ],
   "auto-2026-12-21/08-u-premiumdentalcarehn-com": [
    {
     "channel": "telegram",
@@ -3480,6 +3513,17 @@
     "result": "sent",
     "url": "https://t.me/qalab_live/569",
     "checked": "2026-12-24T21:04:37.288Z"
+   }
+  ],
+  "auto-2026-12-23/02-u-mindera-com": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "574",
+    "at": "2026-12-25T01:54:40.499Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/574",
+    "checked": "2026-12-25T01:54:43.015Z"
    }
   ],
   "auto-2026-12-23/03-u-endava-com": [
@@ -5414,6 +5458,17 @@
     "result": "sent",
     "url": "https://t.me/qalab_live/562",
     "checked": "2026-12-24T08:51:35.018Z"
+   }
+  ],
+  "runs-100/58-migracion": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "575",
+    "at": "2026-12-25T01:54:43.015Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/575",
+    "checked": "2026-12-25T01:54:46.313Z"
    }
   ],
   "runs-100/59-satena": [
