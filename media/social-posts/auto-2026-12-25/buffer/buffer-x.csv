@@ -1,0 +1,56 @@
+Text,Image URL,Tags,Posting Time
+"scotiabank.com: 62. The gap: meta descriptions.
+
+Write a description of about 150 characters for each key page, so you choose the…
+
+carlosandmunoz.com/qa-review?live=u-scotiabank-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-scotiabank-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-25/feed/01-u-scotiabank-com.jpg","","2026-12-26 08:35"
+"seabreeze.com.au: 42. Start here: form labels.
+
+Give every input a visible label tied to it with for and id. Screen readers…
+
+carlosandmunoz.com/qa-review?live=u-seabreeze-com-au&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-seabreeze-com-au","https://carlosandmunoz.com/media/social-posts/auto-2026-12-25/feed/02-u-seabreeze-com-au.jpg","","2026-12-27 13:25"
+"seaflight.tech: 69. What slipped: who runs the site.
+
+Add one Organization block with name, url, logo, and sameAs links. AI answers use…
+
+carlosandmunoz.com/qa-review?live=u-seaflight-tech&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-seaflight-tech","https://carlosandmunoz.com/media/social-posts/auto-2026-12-25/feed/03-u-seaflight-tech.jpg","","2026-12-28 11:35"
+"seat.es: 57. What slipped: pinch-zoom.
+
+Remove maximum-scale and user-scalable=no from the viewport tag. People need to zoom.
+
+carlosandmunoz.com/qa-review?live=u-seat-es&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-seat-es
+#Accessibility #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-25/feed/04-u-seat-es.jpg","","2026-12-29 09:50"
+"seeff.com: 43. Start here: measurement.
+
+Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads…
+
+carlosandmunoz.com/qa-review?live=u-seeff-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-seeff-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-25/feed/05-u-seeff-com.jpg","","2026-12-30 16:55"
+"seeu.edu.mk: 42. The miss: alt text.
+
+Describe what each image shows in its alt attribute, and use alt="""" on purely decorative ones.
+
+carlosandmunoz.com/qa-review?live=u-seeu-edu-mk&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-seeu-edu-mk
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-25/feed/06-u-seeu-edu-mk.jpg","","2026-12-31 16:05"
+"segment-gt.de: 47. The miss: JSON-LD.
+
+Validate each JSON-LD block after every release. One stray comma hides all of it.
+
+carlosandmunoz.com/qa-review?live=u-segment-gt-de&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-segment-gt-de
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-25/feed/07-u-segment-gt-de.jpg","","2027-01-01 15:30"
+"selia.co: 61. What slipped: consent.
+
+Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.
+
+carlosandmunoz.com/qa-review?live=u-selia-co&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-selia-co
+#Analytics #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-25/feed/08-u-selia-co.jpg","","2027-01-02 11:15"
+"semitec.at: 62. The gap: the sitemap host.
+
+Serve sitemap.xml from the same host as the pages it lists, and name it in robots.txt.
+
+carlosandmunoz.com/qa-review?live=u-semitec-at&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-semitec-at
+#SEO #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-25/feed/09-u-semitec-at.jpg","","2027-01-03 14:10"
+"sencillito.com: 58. First fix: form labels.
+
+Give every input a visible label tied to it with for and id. Screen readers announce it…
+
+carlosandmunoz.com/qa-review?live=u-sencillito-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-sencillito-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-25/feed/10-u-sencillito-com.jpg","","2027-01-04 14:25"

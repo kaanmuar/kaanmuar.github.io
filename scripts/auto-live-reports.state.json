@@ -1125,9 +1125,5 @@
   "seo-schema-parse",
   "a11y-alt"
  ],
- "socialPending": {
-  "batch": "auto-2026-12-25",
-  "count": 10,
-  "at": "2026-12-25T00:19:30.886Z"
- }
+ "socialPending": null
 }
