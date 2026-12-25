@@ -633,8 +633,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122114521461532027",
     "at": "2026-12-24T23:23:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-24T21:14:21.665Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1893852431794549/",
+    "checked": "2026-12-25T01:15:56.049Z"
    }
   ],
   "auto-2026-11-02/05-u-augsburger-allgemeine-de": [
@@ -904,8 +905,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122121850473532027",
     "at": "2026-12-24T21:19:24.000Z",
-    "result": "queued",
-    "checked": "2026-12-24T21:14:21.667Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1833595781232469/",
+    "checked": "2026-12-25T01:15:56.049Z"
    }
   ],
   "auto-2026-11-08/01-u-shortmake-com": [
@@ -6858,8 +6860,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122121000483532027",
     "at": "2026-12-24T23:23:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-24T21:14:31.423Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1109969992071554/",
+    "checked": "2026-12-25T01:15:56.049Z"
    }
   ],
   "auto-2026-12-20/10-u-ph-fo": [
@@ -7076,8 +7079,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122121188001532027",
     "at": "2026-12-24T23:23:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-24T21:14:31.423Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1593617832823791/",
+    "checked": "2026-12-25T01:15:56.049Z"
    }
   ],
   "auto-2026-12-21/08-u-politi-fo": [
@@ -7567,8 +7571,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122121649347532027",
     "at": "2026-12-24T23:23:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-24T21:14:31.423Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/2677050189404681/",
+    "checked": "2026-12-25T01:15:56.049Z"
    }
   ],
   "auto-2026-12-23/02-u-reifenleader-at": [
@@ -8076,6 +8081,106 @@
     "checked": "2026-12-24T21:14:31.424Z"
    }
   ],
+  "auto-2026-12-25/01-u-scotiabank-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1916555493029001",
+    "at": "2026-12-26T22:55:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-25T01:16:04.002Z"
+   }
+  ],
+  "auto-2026-12-25/02-u-seabreeze-com-au": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1657431742307477",
+    "at": "2026-12-25T17:24:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-25T01:16:11.763Z"
+   }
+  ],
+  "auto-2026-12-25/03-u-seaflight-tech": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1482756626708253",
+    "at": "2026-12-25T18:49:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-25T01:16:19.578Z"
+   }
+  ],
+  "auto-2026-12-25/04-u-seat-es": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1740398637611258",
+    "at": "2026-12-26T18:43:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-25T01:16:27.031Z"
+   }
+  ],
+  "auto-2026-12-25/05-u-seeff-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1191060166653395",
+    "at": "2026-12-26T20:08:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-25T01:16:34.739Z"
+   }
+  ],
+  "auto-2026-12-25/06-u-seeu-edu-mk": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1510592404541748",
+    "at": "2026-12-27T20:53:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-25T01:16:43.995Z"
+   }
+  ],
+  "auto-2026-12-25/07-u-segment-gt-de": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1846618973285273",
+    "at": "2026-12-27T22:18:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-25T01:16:51.812Z"
+   }
+  ],
+  "auto-2026-12-25/08-u-selia-co": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2603038470201584",
+    "at": "2026-12-28T21:42:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-25T01:17:00.046Z"
+   }
+  ],
+  "auto-2026-12-25/09-u-semitec-at": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1443992104244064",
+    "at": "2026-12-28T23:07:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-25T01:17:08.913Z"
+   }
+  ],
+  "auto-2026-12-25/10-u-sencillito-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1197391836146867",
+    "at": "2026-12-29T23:19:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-25T01:17:17.341Z"
+   }
+  ],
   "battle-vs-2026-11/01-vs-seo-scorecard": [
    {
     "channel": "facebook",
@@ -8390,8 +8495,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122121850551532027",
     "at": "2026-12-24T22:19:46.000Z",
-    "result": "queued",
-    "checked": "2026-12-24T21:14:31.425Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/2062816494406405/",
+    "checked": "2026-12-25T01:15:56.049Z"
    }
   ],
   "digest-2026-10-30/01-this-week": [
@@ -9748,8 +9854,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122114521569532027",
     "at": "2026-12-24T23:23:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-24T21:14:31.429Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1183606290763047/",
+    "checked": "2026-12-25T01:15:56.049Z"
    }
   ],
   "runs-100/68-uniandes": [
@@ -10508,8 +10615,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122121850605532027",
     "at": "2026-12-24T22:49:54.000Z",
-    "result": "queued",
-    "checked": "2026-12-24T21:14:31.435Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/29350043527970385/",
+    "checked": "2026-12-25T01:15:56.049Z"
    }
   ],
   "tips-2026-10/13-consent-before": [
