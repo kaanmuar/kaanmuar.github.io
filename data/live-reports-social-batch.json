@@ -1,0 +1,412 @@
+{
+ "batch": "auto-2026-12-25",
+ "at": "2026-12-25T11:04:29.826Z",
+ "posts": [
+  {
+   "id": "u-sento-cl",
+   "host": "sento.cl",
+   "title": [
+    "sento.cl: {overall}.",
+    "*First fix: form labels.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 174 form controls have no label.",
+   "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
+   "tags": [
+    "Accessibility",
+    "Forms",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-25T00:16:57.441Z",
+   "pages": 20,
+   "overall": 43,
+   "areas": {
+    "SEO": 84,
+    "GEO": 85,
+    "Analytics": 0,
+    "Security": 22,
+    "Accessibility": 0,
+    "Performance": 62
+   },
+   "fixLines": [
+    "// FM-01: Fields on…",
+    "await page.goto(BASE + \"/proyectos/plaza-las-condes-7083/\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "FM-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-seolocalarg-com",
+   "host": "seolocalarg.com",
+   "title": [
+    "seolocalarg.com: {overall}.",
+    "*What slipped: AI crawler access.*"
+   ],
+   "body": "Every internal link that was opened answered, and model-training crawlers are blocked by choice. But 1 AI answer or search crawler is blocked.",
+   "action": "Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training crawlers.",
+   "tags": [
+    "GEO",
+    "AISearch",
+    "RobotsTxt"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-25T00:17:17.844Z",
+   "pages": 20,
+   "overall": 60,
+   "areas": {
+    "SEO": 73,
+    "GEO": 58,
+    "Analytics": 59,
+    "Security": 69,
+    "Accessibility": 13,
+    "Performance": 85
+   },
+   "fixLines": [
+    "// GEO-01: AI answer and search crawlers may read…",
+    "expect(await res.text()).not.toMatch(new RegExp(\"^user-agent:\\\\s*(?:OAI-SearchBot|ChatGP"
+   ],
+   "caseId": "GEO-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-serebii-net",
+   "host": "serebii.net",
+   "title": [
+    "serebii.net: {overall}.",
+    "*What slipped: form labels.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 187 form controls have no label.",
+   "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
+   "tags": [
+    "Accessibility",
+    "Forms",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-25T00:19:07.609Z",
+   "pages": 20,
+   "overall": 55,
+   "areas": {
+    "SEO": 45,
+    "GEO": 77,
+    "Analytics": 16,
+    "Security": 61,
+    "Accessibility": 37,
+    "Performance": 85
+   },
+   "fixLines": [
+    "// FM-01: Fields on serebii.net/pokearth/ have…",
+    "await page.goto(BASE + \"/pokearth/\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "FM-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-seriouseats-com",
+   "host": "seriouseats.com",
+   "title": [
+    "seriouseats.com: {overall}.",
+    "*What slipped: AI crawler access.*"
+   ],
+   "body": "Every page has a title, and model-training crawlers are blocked by choice. But 7 AI answer or search crawlers are blocked.",
+   "action": "Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training crawlers.",
+   "tags": [
+    "GEO",
+    "AISearch",
+    "RobotsTxt"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-25T00:20:07.905Z",
+   "pages": 20,
+   "overall": 60,
+   "areas": {
+    "SEO": 84,
+    "GEO": 47,
+    "Analytics": 13,
+    "Security": 62,
+    "Accessibility": 70,
+    "Performance": 73
+   },
+   "fixLines": [
+    "// GEO-01: AI answer and search crawlers may read…",
+    "expect(await res.text()).not.toMatch(new RegExp(\"^user-agent:\\\\s*(?:OAI-SearchBot|ChatGP"
+   ],
+   "caseId": "GEO-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-serviceimpiantidikessler-com",
+   "host": "serviceimpiantidikessler.com",
+   "title": [
+    "Scored {overall} of 100.",
+    "*The gap: page titles.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 1 page has no title.",
+   "action": "Give every page a unique title of about 60 characters: the page first, the site second.",
+   "tags": [
+    "SEO",
+    "Titles",
+    "SERP"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-25T00:22:33.625Z",
+   "pages": 20,
+   "overall": 51,
+   "areas": {
+    "SEO": 4,
+    "GEO": 83,
+    "Analytics": 82,
+    "Security": 69,
+    "Accessibility": 0,
+    "Performance": 69
+   },
+   "fixLines": [
+    "// FN-02: serviceimpiantidikessler.com has a title",
+    "await page.goto(BASE + \"/\");",
+    "await expect(page).toHaveTitle(/\\S/);"
+   ],
+   "caseId": "FN-02",
+   "status": "pending"
+  },
+  {
+   "id": "u-serviceslisbon-pt",
+   "host": "serviceslisbon.pt",
+   "title": [
+    "serviceslisbon.pt: {overall}.",
+    "*Start here: accessibility.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But elements must meet minimum color contrast ratio thresholds.",
+   "action": "Darken the text or lighten the background until normal text reaches 4.5:1 and large text 3:1.",
+   "tags": [
+    "Accessibility",
+    "QA",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-25T00:24:03.337Z",
+   "pages": 20,
+   "overall": 70,
+   "areas": {
+    "SEO": 70,
+    "GEO": 80,
+    "Analytics": 100,
+    "Security": 61,
+    "Accessibility": 32,
+    "Performance": 86
+   },
+   "fixLines": [
+    "// A11Y-04: Text contrast and keyboard focus on…",
+    "await page.goto(BASE + path);",
+    "await page.evaluate(axe);"
+   ],
+   "caseId": "A11Y-04",
+   "status": "pending"
+  },
+  {
+   "id": "u-serviciomigraciones-cl",
+   "host": "serviciomigraciones.cl",
+   "title": [
+    "serviciomigraciones.cl: {overall}.",
+    "*First fix: consent.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking tags load with no consent tool in the page.",
+   "action": "Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.",
+   "tags": [
+    "Analytics",
+    "Privacy",
+    "GA4"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-25T00:24:50.046Z",
+   "pages": 20,
+   "overall": 45,
+   "areas": {
+    "SEO": 62,
+    "GEO": 85,
+    "Analytics": 29,
+    "Security": 0,
+    "Accessibility": 16,
+    "Performance": 85
+   },
+   "fixLines": [
+    "// PR-03: A consent notice on…",
+    "await page.goto(BASE + \"/\");",
+    "expect(await page.evaluate((wait) => new Promise((resolve) => setTimeout(resolve, wait))"
+   ],
+   "caseId": "PR-03",
+   "status": "pending"
+  },
+  {
+   "id": "u-serviciosberrocal-com",
+   "host": "serviciosberrocal.com",
+   "title": [
+    "serviciosberrocal.com: {overall}.",
+    "*The miss: text contrast.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But elements must meet minimum color contrast ratio thresholds.",
+   "action": "Keep body text at a 4.5:1 contrast ratio or more against its background.",
+   "tags": [
+    "Accessibility",
+    "Contrast",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-25T00:30:37.271Z",
+   "pages": 2,
+   "overall": 70,
+   "areas": {
+    "SEO": 88,
+    "GEO": 85,
+    "Analytics": 89,
+    "Security": 15,
+    "Accessibility": 64,
+    "Performance": 91
+   },
+   "fixLines": [
+    "// A11Y-04: Text contrast and keyboard focus on…",
+    "await page.goto(BASE + path);",
+    "await page.evaluate(axe);"
+   ],
+   "caseId": "A11Y-04",
+   "status": "pending"
+  },
+  {
+   "id": "u-servidestapes-amawebs-com",
+   "host": "servidestapes.amawebs.com",
+   "title": [
+    "Scored {overall} of 100.",
+    "*The gap: form labels.*"
+   ],
+   "body": "Every internal link that was opened answered, and model-training crawlers are blocked by choice. But 6 form controls have no label.",
+   "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
+   "tags": [
+    "Accessibility",
+    "Forms",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-25T00:33:18.253Z",
+   "pages": 6,
+   "overall": 44,
+   "areas": {
+    "SEO": 51,
+    "GEO": 47,
+    "Analytics": 97,
+    "Security": 0,
+    "Accessibility": 3,
+    "Performance": 88
+   },
+   "fixLines": [
+    "// FM-01: Fields on servidestapes.amawebs.com…",
+    "await page.goto(BASE + \"/\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "FM-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-servifriohn-com",
+   "host": "servifriohn.com",
+   "title": [
+    "servifriohn.com: {overall}.",
+    "*What slipped: meta descriptions.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 12 pages have no meta description.",
+   "action": "Write a description of about 150 characters for each key page, so you choose the snippet, not the crawler.",
+   "tags": [
+    "SEO",
+    "MetaDescription",
+    "SERP"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-25T00:33:36.970Z",
+   "pages": 20,
+   "overall": 59,
+   "areas": {
+    "SEO": 59,
+    "GEO": 77,
+    "Analytics": 84,
+    "Security": 0,
+    "Accessibility": 64,
+    "Performance": 88
+   },
+   "fixLines": [
+    "// CT-01: The meta description on…",
+    "await page.goto(BASE + \"/\");",
+    "const metas = page.locator('meta[name=\"description\"]');",
+    "expect(description.length).toBeGreaterThanOrEqual(50);",
+    "expect(description.length).toBeLessThanOrEqual(160);"
+   ],
+   "caseId": "CT-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-servimaninst-com",
+   "host": "servimaninst.com",
+   "title": [
+    "servimaninst.com: {overall}.",
+    "*The miss: oversized images.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 8 images are more than twice the size shown.",
+   "action": "Resize images to at most twice the width they are shown at, and give phones smaller files with srcset.",
+   "tags": [
+    "WebPerformance",
+    "Images",
+    "PageWeight"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-25T00:34:49.196Z",
+   "pages": 6,
+   "overall": 73,
+   "areas": {
+    "SEO": 62,
+    "GEO": 85,
+    "Analytics": 97,
+    "Security": 61,
+    "Accessibility": 68,
+    "Performance": 72
+   },
+   "fixLines": [
+    "Resize images to at most twice the width they are shown at, and give phones smaller files with srcset and sizes."
+   ],
+   "caseId": "",
+   "status": "pending"
+  },
+  {
+   "id": "u-servsafe-com",
+   "host": "servsafe.com",
+   "title": [
+    "servsafe.com: {overall}.",
+    "*Start here: page titles.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 1 page has no title.",
+   "action": "Give every page a unique title of about 60 characters: the page first, the site second.",
+   "tags": [
+    "SEO",
+    "Titles",
+    "SERP"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-25T00:36:49.799Z",
+   "pages": 20,
+   "overall": 26,
+   "areas": {
+    "SEO": 0,
+    "GEO": 61,
+    "Analytics": 46,
+    "Security": 0,
+    "Accessibility": 11,
+    "Performance": 47
+   },
+   "fixLines": [
+    "// FN-02: www.servsafe.com has a title",
+    "await page.goto(BASE + \"/\");",
+    "await expect(page).toHaveTitle(/\\S/);"
+   ],
+   "caseId": "FN-02",
+   "status": "pending"
+  }
+ ]
+}

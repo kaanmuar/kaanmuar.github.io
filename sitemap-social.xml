@@ -810,7 +810,22 @@
     <image:image><image:loc>https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/alchemer-local-search-kpis-rank-tracking-on-demand-sej.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://carlosandmunoz.com/social/pick/banerjee-xin623-playwright-mcp-playwright-mcp-browser-automa.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://opengraph.githubassets.com/1/banerjee-xin623/playwright-mcp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/coretree25-stagehand-for-qa-engineers-testing-web-apps-stage.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://opengraph.githubassets.com/1/Coretree25/stagehand</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://carlosandmunoz.com/social/pick/cve-2026-100574-openclaw-trusted-host-dns-checks-could-admit.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-100593-openclaw-group-activation-changes-could-omit.html</loc>
     <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
   </url>
@@ -820,12 +835,37 @@
     <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-102648-opendj-isinternaladdress-ipv6-transition-add.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-141323-better-auth-phone-numbers-can-be-claimed-bef.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://carlosandmunoz.com/social/pick/cve-2026-147643-guzzle-reparsed-uri-string-can-bypass-host-b.html</loc>
     <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-149154-netbird-arbitrary-root-file-read-via-unauthe.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-55560-wsgidav-intermediate-symlink-escape-bypasses-.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://carlosandmunoz.com/social/pick/cve-2026-63463-openam-has-unauthenticated-stored-ssrf-jaxrpc.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-63485-openam-has-pre-authentication-ssrf-crl-distri.html</loc>
     <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
   </url>

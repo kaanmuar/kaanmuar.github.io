@@ -1,5 +1,5 @@
 {
- "since": "2026-12-25T00:16:01.540Z",
+ "since": "2026-12-25T11:01:27.339Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
@@ -1116,14 +1116,30 @@
   "seeu.edu.mk": "2026-12-25",
   "segment-gt.de": "2026-12-25",
   "semitec.at": "2026-12-25",
-  "sencillito.com": "2026-12-25"
+  "sencillito.com": "2026-12-25",
+  "sento.cl": "2026-12-25",
+  "seolocalarg.com": "2026-12-25",
+  "serebii.net": "2026-12-25",
+  "seriouseats.com": "2026-12-25",
+  "serviceimpiantidikessler.com": "2026-12-25",
+  "serviceslisbon.pt": "2026-12-25",
+  "serviciomigraciones.cl": "2026-12-25",
+  "serviciosberrocal.com": "2026-12-25",
+  "servidestapes.amawebs.com": "2026-12-25",
+  "servifriohn.com": "2026-12-25",
+  "servimaninst.com": "2026-12-25",
+  "servsafe.com": "2026-12-25"
  },
  "recent": [
+  "seo-title-missing",
+  "pf-img-size",
+  "seo-description-missing",
   "a11y-labels",
-  "seo-sitemap-offhost",
-  "an-consent",
-  "seo-schema-parse",
-  "a11y-alt"
+  "ax-color-contrast"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2026-12-25",
+  "count": 12,
+  "at": "2026-12-25T11:04:29.929Z"
+ }
 }

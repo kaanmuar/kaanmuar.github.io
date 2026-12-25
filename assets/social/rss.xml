@@ -559,6 +559,34 @@ https://www.searchenginejournal.com/2027-local-search-the-new-kpis-replacing-ran
       <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/alchemer-local-search-kpis-rank-tracking-on-demand-sej.png" medium="image"/>
     </item>
     <item>
+      <title>banerjee-xin623/playwright-mcp: Playwright MCP; browser automation server for AI agents; exposes Playwright controls via Model Context Protocol for web navigation, form filling and screenshot…</title>
+      <link>https://carlosandmunoz.com/social/pick/banerjee-xin623-playwright-mcp-playwright-mcp-browser-automa.html</link>
+      <guid isPermaLink="false">pick/banerjee-xin623-playwright-mcp-playwright-mcp-browser-automa</guid>
+      <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Testing</category>
+      <description>Playwright MCP; browser automation server for AI agents; exposes Playwright controls via Model Context Protocol for web navigation, form filling and screenshot capture. Developers building agent workflows.
+
+Via GitHub, by banerjee-xin623, 2026-12-22.
+
+https://github.com/banerjee-xin623/playwright-mcp</description>
+      <media:content url="https://opengraph.githubassets.com/1/banerjee-xin623/playwright-mcp" medium="image"/>
+    </item>
+    <item>
+      <title>Coretree25/stagehand: For QA engineers testing web apps, Stagehand is the browser automation framework that drives pages with natural-language actions and verifies results.</title>
+      <link>https://carlosandmunoz.com/social/pick/coretree25-stagehand-for-qa-engineers-testing-web-apps-stage.html</link>
+      <guid isPermaLink="false">pick/coretree25-stagehand-for-qa-engineers-testing-web-apps-stage</guid>
+      <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Testing</category>
+      <description>For QA engineers testing web apps, Stagehand is the browser automation framework that drives pages with natural-language actions and verifies results.
+
+Via GitHub, by Coretree25, 2026-12-22.
+
+https://github.com/Coretree25/stagehand</description>
+      <media:content url="https://opengraph.githubassets.com/1/Coretree25/stagehand" medium="image"/>
+    </item>
+    <item>
       <title>CVE-2026-100574: OpenClaw: Trusted-host DNS checks could admit unspecified addresses</title>
       <link>https://carlosandmunoz.com/social/pick/cve-2026-100574-openclaw-trusted-host-dns-checks-could-admit.html</link>
       <guid isPermaLink="false">pick/cve-2026-100574-openclaw-trusted-host-dns-checks-could-admit</guid>
@@ -570,6 +598,20 @@ https://www.searchenginejournal.com/2027-local-search-the-new-kpis-replacing-ran
 Via GitHub Advisories, by GitHub Advisory, 2026-12-22. Credit: GitHub Advisory Database (CC BY 4.0).
 
 https://github.com/advisories/GHSA-72p2-79fg-pvph</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
+      <title>CVE-2026-100593: OpenClaw: Group activation changes could omit owner authorization</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-100593-openclaw-group-activation-changes-could-omit.html</link>
+      <guid isPermaLink="false">pick/cve-2026-100593-openclaw-group-activation-changes-could-omit</guid>
+      <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>### Summary Group activation changes could omit owner authorization. In affected versions, an authorized non-owner channel sender could change whether a group required mention-based activation. This advisory is scoped to persistent `/activation` policy changes. It does not make session presence or conversation ownership a security boundary; the failed control is the documented owner requirement…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-22. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-q9j5-4xr6-xqqw</description>
       <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
     </item>
     <item>
@@ -587,6 +629,34 @@ https://github.com/advisories/GHSA-crg9-c62w-j2p5</description>
       <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
     </item>
     <item>
+      <title>CVE-2026-102648: OpenDJ isInternalAddress IPv6 Transition Address Bypass</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-102648-opendj-isinternaladdress-ipv6-transition-add.html</link>
+      <guid isPermaLink="false">pick/cve-2026-102648-opendj-isinternaladdress-ipv6-transition-add</guid>
+      <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>### Impact The DSMLv2 gateway (`opendj-dsml-servlet`) can fetch `xsd:anyURI` values server-side. Since 5.1.2 this feature is disabled by default, and when it is enabled the gateway refuses URIs whose host resolves to a loopback, link-local, private or reserved address (GHSA-68r5-9hpg-7qw9). That check is incomplete: some IPv6 address forms that carry an IPv4 address inside them are not…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-22. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-97x5-8pm7-xfp7</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
+      <title>CVE-2026-141323: better-auth: Phone numbers can be claimed before they are verified</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-141323-better-auth-phone-numbers-can-be-claimed-bef.html</link>
+      <guid isPermaLink="false">pick/cve-2026-141323-better-auth-phone-numbers-can-be-claimed-bef</guid>
+      <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>## Am I affected? You are affected if you use the phone number plugin from `better-auth` 0.4.12-beta.7 or later. The shared code problem below affects 1.2.6-beta.8 and later, when you have not set a custom `verifyOTP` function. ## Summary **Unverified numbers.** Sign-up and other flows could save a phone number on an account before anyone proved they own it. Phone sign-in then picked whichever…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-22. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-q747-mqgr-4gh7</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
       <title>CVE-2026-147643: Guzzle: Reparsed URI string can bypass host-based checks</title>
       <link>https://carlosandmunoz.com/social/pick/cve-2026-147643-guzzle-reparsed-uri-string-can-bypass-host-b.html</link>
       <guid isPermaLink="false">pick/cve-2026-147643-guzzle-reparsed-uri-string-can-bypass-host-b</guid>
@@ -601,6 +671,34 @@ https://github.com/advisories/GHSA-2g6w-c7gx-fxj8</description>
       <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
     </item>
     <item>
+      <title>CVE-2026-149154: NetBird: Arbitrary Root File Read via Unauthenticated NetBird Daemon Socket</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-149154-netbird-arbitrary-root-file-read-via-unauthe.html</link>
+      <guid isPermaLink="false">pick/cve-2026-149154-netbird-arbitrary-root-file-read-via-unauthe</guid>
+      <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>### Summary Any unprivileged local user can make the NetBird daemon read arbitrary files as root. The daemon socket at `/var/run/netbird.sock` accepts unauthenticated local requests. By setting an arbitrary path through `RegisterUILog` and then requesting a debug bundle, an attacker can cause the root-privileged daemon to include that file in the bundle and upload it to an attacker-controlled…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-22. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-28q5-j9qm-gx35</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
+      <title>CVE-2026-55560: WsgiDAV: Intermediate-symlink escape bypasses FilesystemProvider containment</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-55560-wsgidav-intermediate-symlink-escape-bypasses-.html</link>
+      <guid isPermaLink="false">pick/cve-2026-55560-wsgidav-intermediate-symlink-escape-bypasses-</guid>
+      <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>WsgiDAV is a generic and extendable WebDAV server based on WSGI. Prior to 4.3.5, FilesystemProvider in wsgidav/fs_dav_provider.py performs a lexical root-containment check with os.path.abspath and, when follow_symlinks is false, checks only whether the leaf path component is a symbolic link. If the shared tree already contains an intermediate directory symlink that points outside the configured…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-23. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-wm65-64rq-rh8r</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
       <title>CVE-2026-63463: OpenAM has unauthenticated stored SSRF (JAXRPC notification registration)</title>
       <link>https://carlosandmunoz.com/social/pick/cve-2026-63463-openam-has-unauthenticated-stored-ssrf-jaxrpc.html</link>
       <guid isPermaLink="false">pick/cve-2026-63463-openam-has-unauthenticated-stored-ssrf-jaxrpc</guid>
@@ -612,6 +710,20 @@ https://github.com/advisories/GHSA-2g6w-c7gx-fxj8</description>
 Via GitHub Advisories, by GitHub Advisory, 2026-12-22. Credit: GitHub Advisory Database (CC BY 4.0).
 
 https://github.com/advisories/GHSA-w858-46wv-v45w</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
+      <title>CVE-2026-63485: OpenAM has pre-authentication SSRF (CRL Distribution Point fetch)</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-63485-openam-has-pre-authentication-ssrf-crl-distri.html</link>
+      <guid isPermaLink="false">pick/cve-2026-63485-openam-has-pre-authentication-ssrf-crl-distri</guid>
+      <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>## Summary When CRL checking is enabled in the certificate authentication module, OpenAM fetches the CRL Distribution Point URL taken from a presented client certificate **before** completing PKIX trust-chain validation. An unauthenticated attacker can present a self-signed certificate carrying a crafted `crlDistributionPoints` extension and make the server issue an HTTP request to an arbitrary…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-22. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-4cw7-9wf6-5536</description>
       <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
     </item>
     <item>
@@ -753,150 +865,6 @@ Via DEV, by Andrei Bogoslovskii, 2026-12-21.
 
 https://dev.to/bojieitsit/why-three-playwright-shards-selected-only-35-of-82-tests-5e1c</description>
       <media:content url="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fs90ud2a1nz1korvpp16i.png" medium="image"/>
-    </item>
-    <item>
-      <title>Why three Playwright shards selected only 35 of 82 tests</title>
-      <link>https://carlosandmunoz.com/social/pick/why-three-playwright-shards-selected-only-35-of-82-tests-2.html</link>
-      <guid isPermaLink="false">pick/why-three-playwright-shards-selected-only-35-of-82-tests-2</guid>
-      <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Testing</category>
-      <description>One GitHub Actions job was called E2E — chromium (shard 3/9). Where was Chromium shard 4? There...
-
-Via DEV, by Andrei Bogoslovskii, 2026-12-21.
-
-https://dev.to/bojieitsit/why-three-playwright-shards-selected-only-35-of-82-tests-5e1c</description>
-      <media:content url="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fs90ud2a1nz1korvpp16i.png" medium="image"/>
-    </item>
-    <item>
-      <title>Your AI Prompt Isn’t The Search Query via @sejournal, @chrisgreenseo</title>
-      <link>https://carlosandmunoz.com/social/pick/your-ai-prompt-isn-t-the-search-query-via-sejournal-chrisgre.html</link>
-      <guid isPermaLink="false">pick/your-ai-prompt-isn-t-the-search-query-via-sejournal-chrisgre</guid>
-      <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>SEO</category>
-      <description>How much does ChatGPT memory change what gets recommended? Chris Green tested one prompt across four accounts with different histories. Here's what shifted. The post Your AI Prompt Isn’t The Search Query appeared first on Search Engine Journal .
-
-Via Search Engine Journal, by Chris Green, 2026-12-22.
-
-https://www.searchenginejournal.com/your-ai-prompt-isnt-the-search-query/602358/</description>
-      <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/ai-prompt.webp" medium="image"/>
-    </item>
-    <item>
-      <title>El Espectador has no main landmark.</title>
-      <link>https://carlosandmunoz.com/social/runs-100/67-elespectador.html</link>
-      <guid isPermaLink="false">runs-100/67-elespectador</guid>
-      <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>National</category>
-      <description>nosniff, a strict Referrer-Policy, a Permissions-Policy, and a sitemap index in robots.txt. But no page analyzed has a &lt;main&gt; element, so screen-reader users can't jump past the menus to the story.
-
-The lesson for every team: Wrap each page's primary content in one &lt;main&gt;. Skip links and screen readers use it to find the story.
-
-One automated analysis of public pages on 19 Oct 2026. A starting point, not a verdict.
-How the review works, step by step: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=elespectador
-
-#Accessibility #Landmarks #News #QA #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/67-elespectador.jpg" length="250167" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/67-elespectador.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Uniandes skips a link in its TLS chain.</title>
-      <link>https://carlosandmunoz.com/social/runs-100/68-uniandes.html</link>
-      <guid isPermaLink="false">runs-100/68-uniandes</guid>
-      <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>National</category>
-      <description>HSTS, a CSP from default-src 'self', nosniff, and a Permissions-Policy. But the server sends its certificate twice and leaves out the DigiCert intermediate. Browsers patch it in; Node.js and API clients refuse.
-
-The lesson for every team: Serve the full chain: leaf plus intermediates. Test with openssl s_client or SSL Labs after every renewal.
-
-One automated analysis of public pages on 19 Oct 2026. A starting point, not a verdict.
-How the review works, step by step: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=uniandes
-
-#WebSecurity #TLS #Education #QA #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/68-uniandes.jpg" length="248753" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/68-uniandes.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>aircon.pe: 58. The gap: ARIA roles.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-18/35-u-aircon-pe.html</link>
-      <guid isPermaLink="false">auto-2026-11-18/35-u-aircon-pe</guid>
-      <pubDate>Wed, 23 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But certain ARIA roles must contain particular children.
-
-Apply this: Use native HTML elements first. When you use ARIA roles, nest them the way the role requires.
-
-One automated analysis of public pages on 18 Nov 2026, requested through QA-lab URL Review. A first look, not a judgment.
-Report: https://carlosandmunoz.com/qa-review.html?live=u-aircon-pe
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #Automation #QA #ARIA #A11y #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-18/feed/35-u-aircon-pe.jpg" length="231294" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-18/feed/35-u-aircon-pe.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>amerident.com.do: 51. The gap: HSTS.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-19/34-u-amerident-com-do.html</link>
-      <guid isPermaLink="false">auto-2026-11-19/34-u-amerident-com-do</guid>
-      <pubDate>Wed, 23 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.
-
-Lesson: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
-
-One automated analysis of public pages on 19 Nov 2026, requested through QA-lab URL Review. A first look, not a judgment.
-Report: https://carlosandmunoz.com/qa-review.html?live=u-amerident-com-do
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #CyberSecurity #DevOps #QA #HSTS #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/34-u-amerident-com-do.jpg" length="230110" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/34-u-amerident-com-do.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>bestdentist.com.au: 54. The gap: HSTS.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-21/51-u-bestdentist-com-au.html</link>
-      <guid isPermaLink="false">auto-2026-11-21/51-u-bestdentist-com-au</guid>
-      <pubDate>Wed, 23 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.
-
-Apply this: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
-
-One automated analysis of public pages on 21 Nov 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
-The full report: https://carlosandmunoz.com/qa-review.html?live=u-bestdentist-com-au
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #DevOps #Vulnerability #QA #HSTS #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/51-u-bestdentist-com-au.jpg" length="231210" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/51-u-bestdentist-com-au.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>bfischool.org: 47. The gap: ARIA roles.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-21/56-u-bfischool-org.html</link>
-      <guid isPermaLink="false">auto-2026-11-21/56-u-bfischool-org</guid>
-      <pubDate>Wed, 23 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But certain ARIA roles must be contained by particular parents.
-
-What to change: Use native HTML elements first. When you use ARIA roles, nest them the way the role requires.
-
-One automated analysis of public pages on 21 Nov 2026, requested through QA-lab URL Review. A starting point, not a verdict.
-The full report: https://carlosandmunoz.com/qa-review.html?live=u-bfischool-org
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #SoftwareTesting #QA #ARIA #A11y #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/56-u-bfischool-org.jpg" length="232962" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/56-u-bfischool-org.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

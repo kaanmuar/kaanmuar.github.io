@@ -1352,6 +1352,19 @@
    ],
    "at": "2026-11-13"
   },
+  "anja-stiller.berlin": {
+   "country": "DE",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    ".berlin is a city or region ending",
+    "phone +49305614049",
+    "phone +49305614049 (legal/contact page)",
+    "locale de-DE"
+   ],
+   "at": "2026-12-25"
+  },
   "antechelectric.com": {
    "country": "CA",
    "scope": "country",
@@ -1916,6 +1929,19 @@
    ],
    "at": "2026-11-09"
   },
+  "athostel.com": {
+   "country": "AT",
+   "scope": "country",
+   "confidence": 0.9,
+   "by": "signals",
+   "evidence": [
+    "Firmenbuch printed (legal/contact page)",
+    "phone +4316070727",
+    "phone +4316070727 (legal/contact page)",
+    "address names AT"
+   ],
+   "at": "2026-12-25"
+  },
   "atk-ks.org": {
    "country": "XK",
    "scope": "country",
@@ -2256,6 +2282,19 @@
    ],
    "at": "2026-11-20"
   },
+  "babulahotel.com": {
+   "country": "AT",
+   "scope": "country",
+   "confidence": 0.9,
+   "by": "signals",
+   "evidence": [
+    "Firmenbuch printed (legal/contact page)",
+    "phone +43 676 3997311",
+    "phone +43 676 399 73 11 (legal/contact page)",
+    "address names AT"
+   ],
+   "at": "2026-12-25"
+  },
   "baddiehub.com": {
    "country": "BZ",
    "scope": "country",
@@ -2370,6 +2409,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-15"
+  },
+  "baningo.com": {
+   "country": "AT",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry AT",
+    "Firmenbuch printed (legal/contact page)",
+    "phone +4317124443",
+    "phone +43 1 712 44 43 (legal/contact page)"
+   ],
+   "at": "2026-12-25"
   },
   "bankofguam.com": {
    "country": "GU",
@@ -2682,6 +2734,19 @@
     "locale de-DE (legal/contact page)"
    ],
    "at": "2026-11-09"
+  },
+  "berlinerberg.com": {
+   "country": "DE",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "Handelsregister printed (legal/contact page)",
+    "phone +493064435906",
+    "phone +493064435906 (legal/contact page)",
+    "locale de-DE"
+   ],
+   "at": "2026-12-25"
   },
   "berlinerverlag.com": {
    "country": "DE",
@@ -5146,6 +5211,18 @@
    ],
    "at": "2026-11-10"
   },
+  "compax.com": {
+   "country": "AT",
+   "scope": "country",
+   "confidence": 0.9,
+   "by": "signals",
+   "evidence": [
+    "Firmenbuch printed (legal/contact page)",
+    "phone +43 699 168 051 80 (legal/contact page)",
+    "address names AT (legal/contact page)"
+   ],
+   "at": "2026-12-25"
+  },
   "comunidad.madrid": {
    "country": "ES",
    "scope": "country",
@@ -5921,6 +5998,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-15"
+  },
+  "dallascollege.edu": {
+   "country": "US",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry US",
+    ".edu is a US-only ending",
+    "phone +1-972-669-6400",
+    "phone +19726696400 (legal/contact page)"
+   ],
+   "at": "2026-12-25"
   },
   "damplips.com": {
    "country": "IN",
@@ -9270,6 +9360,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-15"
+  },
+  "feinzeit-berlin.com": {
+   "country": "DE",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "USt-IdNr printed (legal/contact page)",
+    "phone +49 151 44264748 (legal/contact page)",
+    "address names DE (legal/contact page)",
+    "has an Impressum"
+   ],
+   "at": "2026-12-25"
   },
   "fernandapereira.com": {
    "country": "PT",
@@ -13122,6 +13225,19 @@
    ],
    "at": "2026-11-13"
   },
+  "kaffeemomente.com": {
+   "country": "DE",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry DE",
+    "phone +4915732192174",
+    "phone +4915732192174 (legal/contact page)",
+    "written in de, spoken in DE"
+   ],
+   "at": "2026-12-25"
+  },
   "kalapod.net": {
    "country": "RO",
    "scope": "country",
@@ -13754,6 +13870,19 @@
     "written in fr, spoken in BE"
    ],
    "at": "2026-11-09"
+  },
+  "ladolcevita-berlin.com": {
+   "country": "DE",
+   "scope": "country",
+   "confidence": 0.87,
+   "by": "signals",
+   "evidence": [
+    "phone +49 30 852 79 60",
+    "phone +49 30 852 79 60 (legal/contact page)",
+    "address names DE (legal/contact page)",
+    "locale de-DE"
+   ],
+   "at": "2026-12-25"
   },
   "lagorentacar.com": {
    "country": "NI",
@@ -14424,6 +14553,19 @@
     "written in en, spoken in US"
    ],
    "at": "2026-11-09"
+  },
+  "logisticoo.com": {
+   "country": "DE",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry DE",
+    "schema.org addressCountry DE (legal/contact page)",
+    "Handelsregister printed (legal/contact page)",
+    "phone +49 30 346 467 850"
+   ],
+   "at": "2026-12-25"
   },
   "logisticstransportpr.com": {
    "country": "PR",
@@ -16655,6 +16797,19 @@
    ],
    "at": "2026-11-09"
   },
+  "neu-west.com": {
+   "country": "DE",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry DE",
+    "schema.org addressCountry DE (legal/contact page)",
+    "phone +49-30-232557470",
+    "phone +49-30-232557470 (legal/contact page)"
+   ],
+   "at": "2026-12-25"
+  },
   "newyorkcityelectricianss.com": {
    "country": "US",
    "scope": "country",
@@ -17004,6 +17159,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-10"
+  },
+  "objectbay.com": {
+   "country": "AT",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry AT",
+    "phone +43 7229 63 063 0",
+    "phone +437229630630 (legal/contact page)",
+    "address names AT (legal/contact page)"
+   ],
+   "at": "2026-12-25"
   },
   "oceancaboverde.com": {
    "country": "CV",
@@ -20660,6 +20828,19 @@
    ],
    "at": "2026-11-14"
   },
+  "saatkary.net": {
+   "country": "DE",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "USt-IdNr printed (legal/contact page)",
+    "phone +49 176 8735 7746",
+    "phone +49 176 8735 7746 (legal/contact page)",
+    "locale de-DE"
+   ],
+   "at": "2026-12-25"
+  },
   "saatvesaat.com.tr": {
    "country": "TR",
    "scope": "country",
@@ -21338,6 +21519,18 @@
     "phone +351931457996"
    ],
    "at": "2026-11-09"
+  },
+  "serviciosberrocal.com": {
+   "country": "PA",
+   "scope": "country",
+   "confidence": 0.93,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry PA",
+    "hreflang only for PA",
+    "written in es, spoken in PA"
+   ],
+   "at": "2026-12-25"
   },
   "serviciosde-plomeria-rosello.webnode.com.ve": {
    "country": "VE",
@@ -22476,6 +22669,18 @@
    ],
    "at": "2026-11-13"
   },
+  "spacehomes.net": {
+   "country": "AT",
+   "scope": "country",
+   "confidence": 0.9,
+   "by": "signals",
+   "evidence": [
+    "Firmenbuch printed (legal/contact page)",
+    "phone +43 660 3604613 (legal/contact page)",
+    "address names AT (legal/contact page)"
+   ],
+   "at": "2026-12-25"
+  },
   "spahappiness.com": {
    "country": "EC",
    "scope": "country",
@@ -22861,6 +23066,19 @@
     "address names PR (legal/contact page)"
    ],
    "at": "2026-11-09"
+  },
+  "suenkler.com": {
+   "country": "DE",
+   "scope": "country",
+   "confidence": 0.86,
+   "by": "signals",
+   "evidence": [
+    "phone +49 (0)30 . 4377693-",
+    "phone +49 (0)30 . 4377693- (legal/contact page)",
+    "RDAP registrant in DE",
+    "written in de, spoken in DE"
+   ],
+   "at": "2026-12-25"
   },
   "sugarspunrun.com": {
    "country": "US",
@@ -23342,6 +23560,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-15"
+  },
+  "tbcars-vienna.netlify.app": {
+   "country": "AT",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry AT",
+    "phone +436606663663",
+    "phone +43 660 666 3663 (legal/contact page)",
+    "address names AT"
+   ],
+   "at": "2026-12-25"
   },
   "tcc.to": {
    "country": "TO",
@@ -25990,6 +26221,19 @@
    ],
    "at": "2026-11-09"
   },
+  "vomeinfachendasgute.com": {
+   "country": "DE",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry DE",
+    "schema.org addressCountry DE (legal/contact page)",
+    "phone +4930587599101",
+    "written in de, spoken in DE"
+   ],
+   "at": "2026-12-25"
+  },
   "vortica.net": {
    "country": "PT",
    "scope": "country",
@@ -26392,6 +26636,32 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-13"
+  },
+  "wisc.edu": {
+   "country": "US",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry US",
+    "schema.org addressCountry US (legal/contact page)",
+    ".edu is a US-only ending",
+    "phone +1-608-263-2400"
+   ],
+   "at": "2026-12-25"
+  },
+  "witchgarden.art": {
+   "country": "DE",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "USt-IdNr printed (legal/contact page)",
+    "Handelsregister printed (legal/contact page)",
+    "phone +4917682494326 (legal/contact page)",
+    "address names DE (legal/contact page)"
+   ],
+   "at": "2026-12-25"
   },
   "wiwsport.com": {
    "country": "SN",

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-25T00:29:15.288Z",
+ "updatedAt": "2026-12-25T11:13:46.826Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -1109,6 +1109,9 @@
   "auto-2026-11-02/05-u-augsburger-allgemeine-de": {
    "telegram": {
     "views": 1
+   },
+   "x": {
+    "impressions": 1
    }
   },
   "auto-2026-11-03/01-u-portal-upb-edu-co": {
@@ -2715,6 +2718,14 @@
   "auto-2026-11-21/50-u-berlitz-com": {
    "telegram": {
     "views": 1
+   }
+  },
+  "auto-2026-11-21/51-u-bestdentist-com-au": {
+   "telegram": {
+    "views": 1
+   },
+   "bluesky": {
+    "likes": 1
    }
   },
   "auto-2026-11-21/56-u-bfischool-org": {
@@ -5156,6 +5167,19 @@
     "impressions": 17
    }
   },
+  "auto-2026-12-20/09-u-plombier-lucas-be": {
+   "linkedin": {
+    "impressions": 8,
+    "views": 1,
+    "comments": 1
+   },
+   "telegram": {
+    "views": 1
+   },
+   "bluesky": {
+    "likes": 1
+   }
+  },
   "auto-2026-12-20/10-u-plombier-paris18-fr": {
    "telegram": {
     "views": 1
@@ -5167,6 +5191,9 @@
    },
    "bluesky": {
     "likes": 1
+   },
+   "x": {
+    "impressions": 3
    }
   },
   "auto-2026-12-21/01-u-posta-hu": {
@@ -5215,9 +5242,20 @@
     "likes": 1
    }
   },
+  "auto-2026-12-21/07-u-premierelectricalservices-ie": {
+   "telegram": {
+    "views": 1
+   },
+   "bluesky": {
+    "likes": 1
+   }
+  },
   "auto-2026-12-21/08-u-premiumdentalcarehn-com": {
    "telegram": {
     "views": 1
+   },
+   "x": {
+    "impressions": 1
    }
   },
   "auto-2026-12-21/09-u-prensa-com": {
@@ -5304,9 +5342,31 @@
     "impressions": 16
    }
   },
+  "auto-2026-12-22/06-u-questionsconnect-com": {
+   "x": {
+    "impressions": 1
+   }
+  },
+  "auto-2026-12-22/09-u-q-com": {
+   "x": {
+    "impressions": 4
+   }
+  },
   "auto-2026-12-23/01-u-thoughtworks-com": {
    "telegram": {
     "views": 1
+   }
+  },
+  "auto-2026-12-23/02-u-mindera-com": {
+   "linkedin": {
+    "impressions": 1,
+    "comments": 1
+   },
+   "telegram": {
+    "views": 1
+   },
+   "bluesky": {
+    "likes": 1
    }
   },
   "auto-2026-12-23/02-u-reifenleader-at": {
@@ -5317,11 +5377,29 @@
   "auto-2026-12-23/03-u-endava-com": {
    "telegram": {
     "views": 1
+   },
+   "x": {
+    "impressions": 1
    }
   },
   "auto-2026-12-23/03-u-relatedgroup-com": {
    "x": {
     "impressions": 21
+   }
+  },
+  "auto-2026-12-23/03-u-reptonalbarsha-org": {
+   "x": {
+    "impressions": 1
+   }
+  },
+  "auto-2026-12-23/05-u-relevantmkt-com": {
+   "x": {
+    "impressions": 1
+   }
+  },
+  "auto-2026-12-24/03-u-sabis-net": {
+   "x": {
+    "impressions": 2
    }
   },
   "battle-vs-2026-11/01-vs-seo-scorecard": {
@@ -6692,6 +6770,11 @@
     "views": 1
    }
   },
+  "live/2026-12-25": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "problem-seeds-2026-12/01-seed-01-traffic-flat": {
    "telegram": {
     "views": 1
@@ -7892,12 +7975,23 @@
     "impressions": 6
    }
   },
+  "runs-100/58-migracion": {
+   "linkedin": {
+    "impressions": 2
+   },
+   "telegram": {
+    "views": 1
+   }
+  },
   "runs-100/59-satena": {
    "telegram": {
     "views": 1
    },
    "bluesky": {
     "likes": 1
+   },
+   "x": {
+    "impressions": 3
    }
   },
   "runs-2026-10/01-govuk": {
@@ -8798,17 +8892,17 @@
  },
  "pages": {
   "Facebook Page": {
-   "asked": 747,
-   "answered": 719,
-   "insights": 719,
-   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"AcvYtGIOSG8fSj1oQDosJ_K\"}"
+   "asked": 755,
+   "answered": 727,
+   "insights": 727,
+   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"AXZLWX36NokEm89Ufa1onaN\"}"
   }
  },
  "channels": {
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2026-12-25T00:29:15.288Z",
+   "at": "2026-12-25T11:13:46.826Z",
    "history": [
     {
      "date": "2026-11-05",
