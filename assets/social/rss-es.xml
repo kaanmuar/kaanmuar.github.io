@@ -89,6 +89,26 @@ Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/34-u-beinsports-com.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
+      <title>bienestardentaluy.com: 51. El punto débil: etiquetas de formulario.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-21/62-u-bienestardentaluy-com-es.html</link>
+      <guid isPermaLink="false">auto-2026-11-21/62-u-bienestardentaluy-com-es</guid>
+      <pubDate>Fri, 25 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Revisión de sitio</category>
+      <category>Requested</category>
+      <description>Todos los enlaces internos abiertos respondieron, y los rastreadores de búsqueda y de respuestas con IA pueden leer la página de inicio. Pero 35 controles de formulario no tienen etiqueta.
+
+Lleva esto adelante: Dale a cada campo una etiqueta visible vinculada con for e id. Los lectores de pantalla la anuncian y el área táctil crece.
+
+Un análisis automatizado de páginas públicas el 21 de noviembre de 2026, solicitado a través de QA-lab URL Review. Una línea base, no un dictamen.
+Abre el informe completo: https://carlosandmunoz.com/qa-review.html?live=u-bienestardentaluy-com
+
+Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #SoftwareTesting #Automation #QA #Forms #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/62-u-bienestardentaluy-com.jpg" length="244791" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/62-u-bienestardentaluy-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
       <title>bordonclinic.com: 55. El punto débil: texto alt.</title>
       <link>https://carlosandmunoz.com/social/auto-2026-11-22/33-u-bordonclinic-com-es.html</link>
       <guid isPermaLink="false">auto-2026-11-22/33-u-bordonclinic-com-es</guid>
@@ -107,26 +127,6 @@ Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
 #Accessibility #WebDev #Programming #QA #A11y #QAlab</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/33-u-bordonclinic-com.jpg" length="232387" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/33-u-bordonclinic-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>bozogul.at: 73. El punto débil: Acceso de rastreadores de IA.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-22/38-u-bozogul-at-es.html</link>
-      <guid isPermaLink="false">auto-2026-11-22/38-u-bozogul-at-es</guid>
-      <pubDate>Fri, 25 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Revisión de sitio</category>
-      <category>Requested</category>
-      <description>Todos los enlaces internos abiertos respondieron, y los rastreadores de entrenamiento de modelos están bloqueados a propósito. Pero 1 La respuesta de IA o el rastreador de búsqueda están bloqueados.
-
-Aplica esto: Decide bot por bot en robots.txt: permite los motores de respuesta que quieres que te citen y bloquea solo los rastreadores de entrenamiento.
-
-Un análisis automatizado de páginas públicas el 22 de noviembre de 2026, solicitado a través de QA-lab URL Review. Un punto de partida, no un veredicto.
-El informe completo: https://carlosandmunoz.com/qa-review.html?live=u-bozogul-at
-
-Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
-
-#GEO #Outage #DevOps #QA #AISearch #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/38-u-bozogul-at.jpg" length="239038" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/38-u-bozogul-at.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
       <title>plombier-urgent.be: 62. El error: formar etiquetas.</title>
@@ -363,26 +363,6 @@ Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
 #WebSecurity #DevOps #Vulnerability #QA #HSTS #QAlab</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/57-u-bgr-com-ec.jpg" length="225080" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/57-u-bgr-com-ec.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>bienestardentaluy.com: 51. El punto débil: etiquetas de formulario.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-21/62-u-bienestardentaluy-com-es.html</link>
-      <guid isPermaLink="false">auto-2026-11-21/62-u-bienestardentaluy-com-es</guid>
-      <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Revisión de sitio</category>
-      <category>Requested</category>
-      <description>Todos los enlaces internos abiertos respondieron, y los rastreadores de búsqueda y de respuestas con IA pueden leer la página de inicio. Pero 35 controles de formulario no tienen etiqueta.
-
-Lleva esto adelante: Dale a cada campo una etiqueta visible vinculada con for e id. Los lectores de pantalla la anuncian y el área táctil crece.
-
-Un análisis automatizado de páginas públicas el 21 de noviembre de 2026, solicitado a través de QA-lab URL Review. Una línea base, no un dictamen.
-Abre el informe completo: https://carlosandmunoz.com/qa-review.html?live=u-bienestardentaluy-com
-
-Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #SoftwareTesting #Automation #QA #Forms #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/62-u-bienestardentaluy-com.jpg" length="244791" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/62-u-bienestardentaluy-com.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
       <title>boom.com.ec: 37. El punto débil: títulos de página.</title>
@@ -995,6 +975,26 @@ Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
 #Accessibility #DevOps #WebAssembly #QA #A11y #QAlab</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/50-u-berlitz-com.jpg" length="234003" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/50-u-berlitz-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>bongacams.com: 47. El punto débil: nombres de botones.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-22/30-u-bongacams-com-es.html</link>
+      <guid isPermaLink="false">auto-2026-11-22/30-u-bongacams-com-es</guid>
+      <pubDate>Tue, 22 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Revisión de sitio</category>
+      <category>Requested</category>
+      <description>Todos los enlaces internos abiertos respondieron, y los rastreadores de búsqueda y de respuestas con IA pueden leer la página de inicio. Pero los botones deben tener texto discernible.
+
+Lección: Dale a cada botón texto o un aria-label, para que un lector de pantalla pueda anunciarlo.
+
+Un análisis automatizado de páginas públicas el 22 de noviembre de 2026, solicitado a través de QA-lab URL Review. Una primera mirada, no un juicio.
+Informe completo: https://carlosandmunoz.com/qa-review.html?live=u-bongacams-com
+
+Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #JavaScript #WebDev #QA #A11y #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/30-u-bongacams-com.jpg" length="235465" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/30-u-bongacams-com.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>
