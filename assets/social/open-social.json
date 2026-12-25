@@ -863,10 +863,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-25T01:54:24.159Z",
+    "at": "2026-12-25T08:58:11.869Z",
     "result": "failed",
     "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/auto-2026-11-02/story-05-u-augsburger-allgemeine-de.jpg yet",
-    "checked": "2026-12-25T01:54:24.582Z"
+    "checked": "2026-12-25T08:58:12.095Z"
    },
    {
     "channel": "instagram",
@@ -3736,10 +3736,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-25T01:54:22.200Z",
+    "at": "2026-12-25T08:58:10.823Z",
     "result": "failed",
     "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/auto-2026-11-21/story-50-u-berlitz-com.jpg yet",
-    "checked": "2026-12-25T01:54:22.615Z"
+    "checked": "2026-12-25T08:58:11.025Z"
    },
    {
     "channel": "instagram",
@@ -3764,10 +3764,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-25T01:54:23.506Z",
+    "at": "2026-12-25T08:58:11.423Z",
     "result": "failed",
     "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/auto-2026-11-21/story-51-u-bestdentist-com-au.jpg yet",
-    "checked": "2026-12-25T01:54:23.807Z"
+    "checked": "2026-12-25T08:58:11.641Z"
    },
    {
     "channel": "instagram",
@@ -3801,10 +3801,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-25T01:54:23.807Z",
+    "at": "2026-12-25T08:58:11.641Z",
     "result": "failed",
     "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/auto-2026-11-21/story-56-u-bfischool-org.jpg yet",
-    "checked": "2026-12-25T01:54:24.159Z"
+    "checked": "2026-12-25T08:58:11.869Z"
    },
    {
     "channel": "instagram",
@@ -13332,10 +13332,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-25T01:54:22.615Z",
+    "at": "2026-12-25T08:58:11.025Z",
     "result": "failed",
     "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/runs-100/story-57-colpensiones.jpg yet",
-    "checked": "2026-12-25T01:54:23.022Z"
+    "checked": "2026-12-25T08:58:11.237Z"
    },
    {
     "channel": "instagram",
@@ -13349,12 +13349,21 @@
   ],
   "runs-100/58-migracion": [
    {
+    "channel": "bluesky",
+    "profile": "qalaburlreview.bsky.social",
+    "id": "at://did:plc:m6w6neqnvwnyvuzevryyuaft/app.bsky.feed.post/3n5ia3e3h2j27",
+    "at": "2026-12-25T08:56:56.604Z",
+    "result": "sent",
+    "url": "https://bsky.app/profile/qalaburlreview.bsky.social/post/3n5ia3e3h2j27",
+    "checked": "2026-12-25T08:57:15.133Z"
+   },
+   {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-25T01:54:23.022Z",
+    "at": "2026-12-25T08:58:11.237Z",
     "result": "failed",
     "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/runs-100/story-58-migracion.jpg yet",
-    "checked": "2026-12-25T01:54:23.506Z"
+    "checked": "2026-12-25T08:58:11.423Z"
    },
    {
     "channel": "instagram",
@@ -13364,6 +13373,15 @@
     "result": "sent",
     "url": "https://www.instagram.com/reel/DhV6qR9xDYI/",
     "checked": "2026-12-24T19:08:11.144Z"
+   },
+   {
+    "channel": "threads",
+    "profile": "threads.net/@qaurlreview",
+    "id": "18142278112634881",
+    "at": "2026-12-25T08:57:16.517Z",
+    "result": "sent",
+    "url": "https://www.threads.com/@qaurlreview/post/DhXZt1BDik9",
+    "checked": "2026-12-25T08:58:09.680Z"
    }
   ],
   "runs-100/59-satena": [
@@ -13379,10 +13397,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-25T01:54:24.582Z",
+    "at": "2026-12-25T08:58:12.095Z",
     "result": "failed",
     "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/runs-100/story-59-satena.jpg yet",
-    "checked": "2026-12-25T01:54:24.897Z"
+    "checked": "2026-12-25T08:58:12.326Z"
    },
    {
     "channel": "instagram",
