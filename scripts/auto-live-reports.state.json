@@ -1137,9 +1137,5 @@
   "a11y-labels",
   "ax-color-contrast"
  ],
- "socialPending": {
-  "batch": "auto-2026-12-25",
-  "count": 12,
-  "at": "2026-12-25T11:04:29.929Z"
- }
+ "socialPending": null
 }

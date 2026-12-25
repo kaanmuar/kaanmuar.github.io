@@ -1680,6 +1680,10 @@
   "text": "Oscurece el texto o aclara el fondo hasta que el texto normal llegue a ⟦1⟧ y…",
   "machine": true
  },
+ "Darken the text or lighten the background until normal text reaches ⟦1⟧…": {
+  "text": "Oscurece el texto o aclara el fondo hasta que el texto normal llegue a ⟦1⟧…",
+  "machine": true
+ },
  "Darpan Shah": "Darpan Shah",
  "Data shows visits to the world's top million websites declined from an earlier peak, visits going to sites outside the top ⟦1⟧ barely changed.": {
   "text": "Los datos muestran que las visitas a los millones de sitios web más importantes del mundo disminuyeron desde un pico anterior, y las visitas a sitios fuera del top ⟦1⟧ apenas cambiaron.",
@@ -2008,6 +2012,10 @@
  },
  "Fire it on success, not on click.": "Dispáralo al completarse, no al hacer clic.",
  "First Draft Notes:": "Notas del primer borrador:",
+ "First fix:": {
+  "text": "Primera solución:",
+  "machine": true
+ },
  "First fix: accessibility.": {
   "text": "Primera solución: accesibilidad.",
   "machine": true
@@ -2018,6 +2026,10 @@
  },
  "First fix: broken links.": {
   "text": "Primera solución: enlaces rotos.",
+  "machine": true
+ },
+ "First fix: consent.": {
+  "text": "Primera solución: consentimiento.",
   "machine": true
  },
  "First fix: form labels.": {
@@ -4863,6 +4875,10 @@
   "text": "La señorita: imágenes de gran tamaño.",
   "machine": true
  },
+ "The miss: page titles.": {
+  "text": "La señorita: títulos de páginas.",
+  "machine": true
+ },
  "The miss: pinch-zoom.": {
   "text": "La falla: pellizco-zoom.",
   "machine": true
@@ -5936,6 +5952,10 @@
   "text": "Lo que se resbaló: el deslizamiento de Core Web Vitals.",
   "machine": true
  },
+ "What slipped: text contrast.": {
+  "text": "Lo que falló: el contraste del texto.",
+  "machine": true
+ },
  "What slipped: the page language.": {
   "text": "Lo que se deslizó: el idioma de la página.",
   "machine": true
@@ -6141,6 +6161,10 @@
  },
  "Write a description of about ⟦1⟧ characters for each key page, so you choose the…": {
   "text": "Escribe una descripción de aproximadamente ⟦1⟧ caracteres para cada página clave, de modo que elijas...",
+  "machine": true
+ },
+ "Write a description of about ⟦1⟧ characters for each key page, so you choose…": {
+  "text": "Escribe una descripción de aproximadamente ⟦1⟧ caracteres para cada página clave, para que elijas…",
   "machine": true
  },
  "Write a description of about ⟦1⟧ characters for each key page, so you…": {

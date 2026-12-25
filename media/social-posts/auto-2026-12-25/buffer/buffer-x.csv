@@ -1,56 +1,62 @@
 Text,Image URL,Tags,Posting Time
-"scotiabank.com: 62. The gap: meta descriptions.
+"sento.cl: 43. The miss: form labels.
 
-Write a description of about 150 characters for each key page, so you choose the…
+Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target…
 
-carlosandmunoz.com/qa-review?live=u-scotiabank-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-scotiabank-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-25/feed/01-u-scotiabank-com.jpg","","2026-12-26 08:35"
-"seabreeze.com.au: 42. Start here: form labels.
+carlosandmunoz.com/qa-review?live=u-sento-cl&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-sento-cl","https://carlosandmunoz.com/media/social-posts/auto-2026-12-25/feed/01-u-sento-cl.jpg","","2026-12-26 08:35"
+"seolocalarg.com: 60. Start here: AI crawler access.
 
-Give every input a visible label tied to it with for and id. Screen readers…
+Decide per bot in robots.txt: allow the answer engines you want to be cited by…
 
-carlosandmunoz.com/qa-review?live=u-seabreeze-com-au&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-seabreeze-com-au","https://carlosandmunoz.com/media/social-posts/auto-2026-12-25/feed/02-u-seabreeze-com-au.jpg","","2026-12-27 13:25"
-"seaflight.tech: 69. What slipped: who runs the site.
+carlosandmunoz.com/qa-review?live=u-seolocalarg-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-seolocalarg-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-25/feed/02-u-seolocalarg-com.jpg","","2026-12-27 13:25"
+"serebii.net: 55. The gap: form labels.
 
-Add one Organization block with name, url, logo, and sameAs links. AI answers use…
+Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap…
 
-carlosandmunoz.com/qa-review?live=u-seaflight-tech&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-seaflight-tech","https://carlosandmunoz.com/media/social-posts/auto-2026-12-25/feed/03-u-seaflight-tech.jpg","","2026-12-28 11:35"
-"seat.es: 57. What slipped: pinch-zoom.
+carlosandmunoz.com/qa-review?live=u-serebii-net&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-serebii-net","https://carlosandmunoz.com/media/social-posts/auto-2026-12-25/feed/03-u-serebii-net.jpg","","2026-12-28 11:35"
+"seriouseats.com: 60. First fix: AI crawler access.
 
-Remove maximum-scale and user-scalable=no from the viewport tag. People need to zoom.
+Decide per bot in robots.txt: allow the answer engines you want to be cited by…
 
-carlosandmunoz.com/qa-review?live=u-seat-es&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-seat-es
-#Accessibility #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-25/feed/04-u-seat-es.jpg","","2026-12-29 09:50"
-"seeff.com: 43. Start here: measurement.
+carlosandmunoz.com/qa-review?live=u-seriouseats-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-seriouseats-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-25/feed/04-u-seriouseats-com.jpg","","2026-12-29 09:50"
+"Scored 51 of 100. The miss: page titles.
 
-Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads…
+Give every page a unique title of about 60 characters: the page…
 
-carlosandmunoz.com/qa-review?live=u-seeff-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-seeff-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-25/feed/05-u-seeff-com.jpg","","2026-12-30 16:55"
-"seeu.edu.mk: 42. The miss: alt text.
+carlosandmunoz.com/qa-review?live=u-serviceimpiantidikessler-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-serviceimpiantidikessler-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-25/feed/05-u-serviceimpiantidikessler-com.jpg","","2026-12-30 16:55"
+"serviceslisbon.pt: 70. What slipped: accessibility.
 
-Describe what each image shows in its alt attribute, and use alt="""" on purely decorative ones.
+Darken the text or lighten the background until normal text reaches 4.5:1…
 
-carlosandmunoz.com/qa-review?live=u-seeu-edu-mk&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-seeu-edu-mk
-#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-25/feed/06-u-seeu-edu-mk.jpg","","2026-12-31 16:05"
-"segment-gt.de: 47. The miss: JSON-LD.
+carlosandmunoz.com/qa-review?live=u-serviceslisbon-pt&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-serviceslisbon-pt","https://carlosandmunoz.com/media/social-posts/auto-2026-12-25/feed/06-u-serviceslisbon-pt.jpg","","2026-12-31 16:05"
+"serviciomigraciones.cl: 45. First fix: consent.
 
-Validate each JSON-LD block after every release. One stray comma hides all of it.
+Load tracking only after a consent choice, or use Consent Mode v2 so…
 
-carlosandmunoz.com/qa-review?live=u-segment-gt-de&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-segment-gt-de
-#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-25/feed/07-u-segment-gt-de.jpg","","2027-01-01 15:30"
-"selia.co: 61. What slipped: consent.
+carlosandmunoz.com/qa-review?live=u-serviciomigraciones-cl&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-serviciomigraciones-cl","https://carlosandmunoz.com/media/social-posts/auto-2026-12-25/feed/07-u-serviciomigraciones-cl.jpg","","2027-01-01 15:30"
+"serviciosberrocal.com: 70. What slipped: text contrast.
 
-Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.
+Keep body text at a 4.5:1 contrast ratio or more against its…
 
-carlosandmunoz.com/qa-review?live=u-selia-co&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-selia-co
-#Analytics #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-25/feed/08-u-selia-co.jpg","","2027-01-02 11:15"
-"semitec.at: 62. The gap: the sitemap host.
+carlosandmunoz.com/qa-review?live=u-serviciosberrocal-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-serviciosberrocal-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-25/feed/08-u-serviciosberrocal-com.jpg","","2027-01-02 11:15"
+"Scored 44 of 100. The miss: form labels.
 
-Serve sitemap.xml from the same host as the pages it lists, and name it in robots.txt.
+Give every input a visible label tied to it with for and id. Screen…
 
-carlosandmunoz.com/qa-review?live=u-semitec-at&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-semitec-at
-#SEO #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-25/feed/09-u-semitec-at.jpg","","2027-01-03 14:10"
-"sencillito.com: 58. First fix: form labels.
+carlosandmunoz.com/qa-review?live=u-servidestapes-amawebs-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-servidestapes-amawebs-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-25/feed/09-u-servidestapes-amawebs-com.jpg","","2027-01-03 14:10"
+"servifriohn.com: 59. What slipped: meta descriptions.
 
-Give every input a visible label tied to it with for and id. Screen readers announce it…
+Write a description of about 150 characters for each key page, so you choose…
 
-carlosandmunoz.com/qa-review?live=u-sencillito-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-sencillito-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-25/feed/10-u-sencillito-com.jpg","","2027-01-04 14:25"
+carlosandmunoz.com/qa-review?live=u-servifriohn-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-servifriohn-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-25/feed/10-u-servifriohn-com.jpg","","2027-01-04 14:25"
+"servimaninst.com: 73. First fix: oversized images.
+
+Resize images to at most twice the width they are shown at, and give phones…
+
+carlosandmunoz.com/qa-review?live=u-servimaninst-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-servimaninst-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-25/feed/11-u-servimaninst-com.jpg","","2027-01-05 16:10"
+"servsafe.com: 26. The gap: page titles.
+
+Give every page a unique title of about 60 characters: the page first, the site second.
+
+carlosandmunoz.com/qa-review?live=u-servsafe-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-servsafe-com
+#SEO #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-25/feed/12-u-servsafe-com.jpg","","2027-01-06 13:00"

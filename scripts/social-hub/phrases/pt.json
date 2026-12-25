@@ -1292,6 +1292,10 @@
   "text": "Escureça o texto ou clareie o fundo até que o texto normal alcance ⟦1⟧ e…",
   "machine": true
  },
+ "Darken the text or lighten the background until normal text reaches ⟦1⟧…": {
+  "text": "Escureça o texto ou clareie o fundo até que o texto normal alcance ⟦1⟧…",
+  "machine": true
+ },
  "Darpan Shah": "Darpan Shah",
  "Davivienda ⟦1⟧, Bancolombia ⟦2⟧.": "Davivienda ⟦1⟧, Bancolombia ⟦2⟧.",
  "Davivienda or Bancolombia: which bank's site scored higher?": "Davivienda ou Bancolombia: o site de qual banco teve a nota mais alta?",
@@ -1529,6 +1533,10 @@
  "Find your lowest area score and fix that first.": "Encontre a sua nota de área mais baixa e corrija essa primeiro.",
  "Fire it on success, not on click.": "Dispare no sucesso, não no clique.",
  "First Draft Notes:": "Notas do primeiro rascunho:",
+ "First fix:": {
+  "text": "Primeira correção:",
+  "machine": true
+ },
  "First fix: accessibility.": {
   "text": "Primeira correção: acessibilidade.",
   "machine": true
@@ -1539,6 +1547,10 @@
  },
  "First fix: broken links.": {
   "text": "Primeira correção: links quebrados.",
+  "machine": true
+ },
+ "First fix: consent.": {
+  "text": "Primeira solução: consentimento.",
   "machine": true
  },
  "First fix: form labels.": {
@@ -3567,6 +3579,10 @@
   "text": "A falta: imagens superdimensionadas.",
   "machine": true
  },
+ "The miss: page titles.": {
+  "text": "A falta: títulos de páginas.",
+  "machine": true
+ },
  "The miss: pinch-zoom.": {
   "text": "A falta: pitada de zoom.",
   "machine": true
@@ -3938,6 +3954,10 @@
   "text": "O que escorregou: escorregou no Core Web Vitals.",
   "machine": true
  },
+ "What slipped: text contrast.": {
+  "text": "O que escorregou: contraste do texto.",
+  "machine": true
+ },
  "What slipped: the page language.": {
   "text": "O que escorregou: o idioma da página.",
   "machine": true
@@ -4062,6 +4082,10 @@
  },
  "Write a description of about ⟦1⟧ characters for each key page, so you choose the…": {
   "text": "Escreva uma descrição de cerca de ⟦1⟧ caracteres para cada página principal, para que você escolha…",
+  "machine": true
+ },
+ "Write a description of about ⟦1⟧ characters for each key page, so you choose…": {
+  "text": "Escreva uma descrição de cerca de ⟦1⟧ caracteres para cada página principal, então você escolhe…",
   "machine": true
  },
  "Write a description of about ⟦1⟧ characters for each key page, so you…": {

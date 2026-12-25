@@ -1224,6 +1224,10 @@
   "text": "Scurisci il testo o schiarisci lo sfondo finché il testo normale non raggiunge ⟦1⟧ e...",
   "machine": true
  },
+ "Darken the text or lighten the background until normal text reaches ⟦1⟧…": {
+  "text": "Scurisci il testo o schiarisci lo sfondo finché il testo normale non raggiunge ⟦1⟧…",
+  "machine": true
+ },
  "Darpan Shah": "Darpan Shah",
  "Davivienda ⟦1⟧, Bancolombia ⟦2⟧.": "Davivienda ⟦1⟧, Bancolombia ⟦2⟧.",
  "Davivienda or Bancolombia: which bank's site scored higher?": "Davivienda o Bancolombia: il sito di quale banca ha ottenuto di più?",
@@ -1449,6 +1453,10 @@
  "Find your lowest area score and fix that first.": "Trova il tuo punteggio più basso per area e correggi quello per primo.",
  "Fire it on success, not on click.": "Attivalo al successo, non al clic.",
  "First Draft Notes:": "Note sulla prima bozza:",
+ "First fix:": {
+  "text": "Prima correzione:",
+  "machine": true
+ },
  "First fix: accessibility.": {
   "text": "Prima soluzione: accessibilità.",
   "machine": true
@@ -1459,6 +1467,10 @@
  },
  "First fix: broken links.": {
   "text": "Prima correzione: collegamenti interrotti.",
+  "machine": true
+ },
+ "First fix: consent.": {
+  "text": "Prima soluzione: il consenso.",
   "machine": true
  },
  "First fix: form labels.": {
@@ -3187,6 +3199,10 @@
   "text": "La mancanza: immagini sovradimensionate.",
   "machine": true
  },
+ "The miss: page titles.": {
+  "text": "La mancanza: titoli delle pagine.",
+  "machine": true
+ },
  "The miss: pinch-zoom.": {
   "text": "La mancanza: pinch-zoom.",
   "machine": true
@@ -3522,6 +3538,10 @@
   "text": "Cosa è scivolato: i Core Web Vitals sono scivolati.",
   "machine": true
  },
+ "What slipped: text contrast.": {
+  "text": "Cosa è sfuggito: contrasto del testo.",
+  "machine": true
+ },
  "What slipped: the page language.": {
   "text": "Cosa è sfuggito: il linguaggio della pagina.",
   "machine": true
@@ -3630,6 +3650,10 @@
  },
  "Write a description of about ⟦1⟧ characters for each key page, so you choose the…": {
   "text": "Scrivi una descrizione di circa ⟦1⟧ caratteri per ogni pagina chiave, quindi scegli il...",
+  "machine": true
+ },
+ "Write a description of about ⟦1⟧ characters for each key page, so you choose…": {
+  "text": "Scrivi una descrizione di circa ⟦1⟧ caratteri per ogni pagina chiave, quindi scegli...",
   "machine": true
  },
  "Write a description of about ⟦1⟧ characters for each key page, so you…": {

@@ -1240,6 +1240,10 @@
   "text": "Assombrir le texte ou éclaircir l'arrière-plan jusqu'à ce que le texte normal atteigne ⟦1⟧ et…",
   "machine": true
  },
+ "Darken the text or lighten the background until normal text reaches ⟦1⟧…": {
+  "text": "Assombrir le texte ou éclaircir l'arrière-plan jusqu'à ce que le texte normal atteigne ⟦1⟧…",
+  "machine": true
+ },
  "Darpan Shah": "Darpan Shah",
  "Davivienda ⟦1⟧, Bancolombia ⟦2⟧.": "Davivienda ⟦1⟧, Bancolombia ⟦2⟧.",
  "Davivienda or Bancolombia: which bank's site scored higher?": "Davivienda ou Bancolombia : le site de quelle banque a obtenu le meilleur score ?",
@@ -1465,6 +1469,10 @@
  "Find your lowest area score and fix that first.": "Trouvez votre score le plus bas par domaine et corrigez-le en premier.",
  "Fire it on success, not on click.": "Déclenchez-le sur le succès, pas sur le clic.",
  "First Draft Notes:": "Notes de premier jet :",
+ "First fix:": {
+  "text": "Première correction :",
+  "machine": true
+ },
  "First fix: accessibility.": {
   "text": "Première solution : l’accessibilité.",
   "machine": true
@@ -1475,6 +1483,10 @@
  },
  "First fix: broken links.": {
   "text": "Premier correctif : liens brisés.",
+  "machine": true
+ },
+ "First fix: consent.": {
+  "text": "Première solution : le consentement.",
   "machine": true
  },
  "First fix: form labels.": {
@@ -3239,6 +3251,10 @@
   "text": "Le raté : les images surdimensionnées.",
   "machine": true
  },
+ "The miss: page titles.": {
+  "text": "Le miss : les titres des pages.",
+  "machine": true
+ },
  "The miss: pinch-zoom.": {
   "text": "Le raté : pincer-zoomer.",
   "machine": true
@@ -3574,6 +3590,10 @@
   "text": "Ce qui a glissé : glisser Core Web Vitals.",
   "machine": true
  },
+ "What slipped: text contrast.": {
+  "text": "Ce qui a glissé : le contraste du texte.",
+  "machine": true
+ },
  "What slipped: the page language.": {
   "text": "Ce qui a glissé : la langue de la page.",
   "machine": true
@@ -3686,6 +3706,10 @@
  },
  "Write a description of about ⟦1⟧ characters for each key page, so you choose the…": {
   "text": "Écrivez une description d'environ ⟦1⟧ caractères pour chaque page clé, afin de choisir le…",
+  "machine": true
+ },
+ "Write a description of about ⟦1⟧ characters for each key page, so you choose…": {
+  "text": "Écrivez une description d'environ ⟦1⟧ caractères pour chaque page clé, afin de choisir…",
   "machine": true
  },
  "Write a description of about ⟦1⟧ characters for each key page, so you…": {
