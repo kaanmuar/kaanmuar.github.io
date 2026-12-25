@@ -177,6 +177,17 @@
     "checked": "2026-12-24T20:51:38.479Z"
    }
   ],
+  "auto-2026-11-21/62-u-bienestardentaluy-com": [
+   {
+    "channel": "qiita",
+    "profile": "qiita.com/qaurlreview",
+    "id": "adcbb3664e25ea3c9e46",
+    "at": "2026-12-25T20:52:02.150Z",
+    "result": "sent",
+    "url": "https://qiita.com/qaurlreview/private/adcbb3664e25ea3c9e46",
+    "checked": "2026-12-25T20:52:02.150Z"
+   }
+  ],
   "auto-2026-12-09/07-u-indianatravelperu-com": [
    {
     "channel": "qiita",
@@ -263,6 +274,17 @@
     "result": "sent",
     "url": "https://qiita.com/qalaburlreview/private/56356f3e20e572023d35",
     "checked": "2026-12-24T20:51:38.479Z"
+   }
+  ],
+  "auto-2026-12-21/10-u-presenciabsas-com-ar": [
+   {
+    "channel": "qiita",
+    "profile": "qiita.com/qalaburlreview",
+    "id": "46f68b6c774650ad46fe",
+    "at": "2026-12-25T20:52:02.150Z",
+    "result": "sent",
+    "url": "https://qiita.com/qalaburlreview/private/46f68b6c774650ad46fe",
+    "checked": "2026-12-25T20:52:02.150Z"
    }
   ]
  }
