@@ -311,6 +311,34 @@ https://github.com/advisories/GHSA-q57w-g8rw-8595</description>
       <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
     </item>
     <item>
+      <title>Mueller’s Worry About A New Affiliate Site: Single-Prompt Pages via @sejournal, @MattGSouthern</title>
+      <link>https://carlosandmunoz.com/social/pick/mueller-s-worry-about-a-new-affiliate-site-single-prompt-pag.html</link>
+      <guid isPermaLink="false">pick/mueller-s-worry-about-a-new-affiliate-site-single-prompt-pag</guid>
+      <pubDate>Sat, 26 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>SEO</category>
+      <description>A Google Search Advocate worries a new affiliate site contains many single-prompt pages that add little to the web, leaving little reason to index them. The post Mueller’s Worry About A New Affiliate Site: Single-Prompt Pages appeared first on Search Engine Journal .
+
+Via Search Engine Journal, by Matt G. Southern, 2026-12-25.
+
+https://www.searchenginejournal.com/asked-about-backlinks-googles-mueller-points-to-page-value-tools/603001/</description>
+      <media:content url="https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/ai-prompt-page-value.jpg" medium="image"/>
+    </item>
+    <item>
+      <title>Playwright sharding on GitHub Actions: how many shards pay off?</title>
+      <link>https://carlosandmunoz.com/social/pick/playwright-sharding-on-github-actions-how-many-shards-pay-of.html</link>
+      <guid isPermaLink="false">pick/playwright-sharding-on-github-actions-how-many-shards-pay-of</guid>
+      <pubDate>Sat, 26 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Testing</category>
+      <description>Playwright sharding measured on GitHub Actions: wall time, setup per job and billed minutes for 1, 2, 4 and 8 shards, split per file and per test.
+
+Via DEV, by Theo Calder, 2026-12-21.
+
+https://fullstack.school/playwright-sharding/</description>
+      <media:content url="https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Ffullstack.school%2Fdevto%2Fcover%2Fplaywright-sharding.png" medium="image"/>
+    </item>
+    <item>
       <title>See your page like a browser agent: an ARIA snapshot script</title>
       <link>https://carlosandmunoz.com/social/pick/see-your-page-like-a-browser-agent-an-aria-snapshot-script.html</link>
       <guid isPermaLink="false">pick/see-your-page-like-a-browser-agent-an-aria-snapshot-script</guid>
@@ -849,42 +877,6 @@ Via Vercel Blog, by Kishore Devireddy, 2026-12-23.
 
 https://vercel.com/changelog/vercel-drives-are-now-accessible-without-a-sandbox</description>
       <media:content url="https://assets.vercel.com/image/upload/contentful/image/e5382hct74si/2CVst0vFIzjBL3TCQTHUAZ/cf758d54b4acded12c08570fd9deb6dc/vercel-drives-without-a-sandbox-og.png" medium="image"/>
-    </item>
-    <item>
-      <title>SURA's home page has three h1s.</title>
-      <link>https://carlosandmunoz.com/social/runs-100/69-sura.html</link>
-      <guid isPermaLink="false">runs-100/69-sura</guid>
-      <pubDate>Fri, 25 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>National</category>
-      <description>nosniff, framing limited to its origin, a sitemap in robots.txt, and a robots section that welcomes AI crawlers. But the home page has three h1 headings, and 11 of 20 pages analyzed have more or fewer than one.
-
-The lesson for every team: Give each page one h1 that names its topic. Use h2 and h3 for the sections below it.
-
-One automated analysis of public pages on 19 Oct 2026. A starting point, not a verdict.
-How the review works, step by step: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=sura
-
-#Accessibility #Headings #Insurance #QA #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/69-sura.jpg" length="239867" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/69-sura.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Compensar lets any Azure site frame it.</title>
-      <link>https://carlosandmunoz.com/social/runs-100/70-compensar.html</link>
-      <guid isPermaLink="false">runs-100/70-compensar</guid>
-      <pubDate>Fri, 25 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>National</category>
-      <description>HSTS, a strict Referrer-Policy, and a sitemap in robots.txt. But CSP frame-ancestors allows *.windows.net and *.core.windows.net, hosts any Azure customer can publish on, so any of them could embed its pages.
-
-The lesson for every team: List only the exact origins that embed you in frame-ancestors. Cloud wildcards include strangers.
-
-One automated analysis of public pages on 19 Oct 2026. A starting point, not a verdict.
-How the review works, step by step: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=compensar
-
-#WebSecurity #CSP #Health #QA #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/70-compensar.jpg" length="251077" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/70-compensar.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

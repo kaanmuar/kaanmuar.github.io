@@ -9406,6 +9406,28 @@
    "image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fvqc8fq2yabxexq77h169.png",
    "youtube": "",
    "cat": "Accessibility"
+  },
+  {
+   "id": "pick/playwright-sharding-on-github-actions-how-many-shards-pay-of",
+   "date": "2026-12-26",
+   "lang": "en",
+   "title": "Playwright sharding on GitHub Actions: how many shards pay off?",
+   "text": "Playwright sharding measured on GitHub Actions: wall time, setup per job and billed minutes for 1, 2, 4 and 8 shards, split per file and per test.\n\nVia DEV, by Theo Calder, 2026-12-21.",
+   "url": "https://fullstack.school/playwright-sharding/",
+   "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Ffullstack.school%2Fdevto%2Fcover%2Fplaywright-sharding.png",
+   "youtube": "",
+   "cat": "Testing"
+  },
+  {
+   "id": "pick/mueller-s-worry-about-a-new-affiliate-site-single-prompt-pag",
+   "date": "2026-12-26",
+   "lang": "en",
+   "title": "Mueller’s Worry About A New Affiliate Site: Single-Prompt Pages via @sejournal, @MattGSouthern",
+   "text": "A Google Search Advocate worries a new affiliate site contains many single-prompt pages that add little to the web, leaving little reason to index them. The post Mueller’s Worry About A New Affiliate Site: Single-Prompt Pages appeared first on Search Engine Journal .\n\nVia Search Engine Journal, by Matt G. Southern, 2026-12-25.",
+   "url": "https://www.searchenginejournal.com/asked-about-backlinks-googles-mueller-points-to-page-value-tools/603001/",
+   "image": "https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/ai-prompt-page-value.jpg",
+   "youtube": "",
+   "cat": "SEO"
   }
  ],
  "decisions": {
@@ -9941,6 +9963,7 @@
   "9c89354c4e70": "approved",
   "9cdb62b32612": "approved",
   "9d3a71addf34": "approved",
+  "9d62d06a9103": "approved",
   "9d7c46d0239b": "approved",
   "9de44e17a450": "approved",
   "9e35b63fcb70": "approved",
@@ -9961,6 +9984,7 @@
   "a25720acf765": "approved",
   "a26f1509f0a9": "approved",
   "a2aba86559e6": "approved",
+  "a2d7d933aca5": "approved",
   "a31d4f53324a": "approved",
   "a38d0a803dee": "approved",
   "a3ba0ae73c86": "approved",
