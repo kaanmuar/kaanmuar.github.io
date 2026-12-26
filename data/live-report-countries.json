@@ -453,6 +453,19 @@
    ],
    "at": "2026-11-19"
   },
+  "aesthetic.clinic": {
+   "country": "AT",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry AT",
+    "schema.org addressCountry AT (legal/contact page)",
+    "Firmenbuch printed (legal/contact page)",
+    "phone +43 1 877 20 20"
+   ],
+   "at": "2026-12-26"
+  },
   "affection.org": {
    "country": "FR",
    "scope": "country",
@@ -2867,6 +2880,19 @@
     "has an Impressum (legal/contact page)"
    ],
    "at": "2026-12-25"
+  },
+  "bitsfabrik.com": {
+   "country": "AT",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry AT",
+    "schema.org addressCountry AT (legal/contact page)",
+    "Firmenbuch printed (legal/contact page)",
+    "phone +43 660 870 96 73"
+   ],
+   "at": "2026-12-26"
   },
   "bitstop.co": {
    "country": "US",
@@ -5631,6 +5657,18 @@
    ],
    "at": "2026-11-09"
   },
+  "credi2.com": {
+   "country": "AT",
+   "scope": "country",
+   "confidence": 0.88,
+   "by": "signals",
+   "evidence": [
+    "Firmenbuch printed (legal/contact page)",
+    "address names AT (legal/contact page)",
+    "RDAP registrant in AT"
+   ],
+   "at": "2026-12-26"
+  },
   "credifuerza.com": {
    "country": "AR",
    "scope": "country",
@@ -7418,6 +7456,19 @@
    ],
    "at": "2026-11-16"
   },
+  "drhandl.com": {
+   "country": "AT",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry AT",
+    "phone +43 1 877 20 20",
+    "phone +4318772020 (legal/contact page)",
+    "locale de-AT"
+   ],
+   "at": "2026-12-26"
+  },
   "drmiguelmorgado.com": {
    "country": "PT",
    "scope": "country",
@@ -7778,6 +7829,19 @@
     "phone +59176726330 (legal/contact page)"
    ],
    "at": "2026-11-28"
+  },
+  "einfachmarketing.com": {
+   "country": "AT",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    "phone +436601333224",
+    "phone +436601333224 (legal/contact page)",
+    "address names AT (legal/contact page)",
+    "locale de-AT"
+   ],
+   "at": "2026-12-26"
   },
   "eldominico.edu.do": {
    "country": "DO",
@@ -9010,6 +9074,19 @@
    ],
    "at": "2026-11-16"
   },
+  "evolit.com": {
+   "country": "AT",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry AT",
+    "schema.org addressCountry AT (legal/contact page)",
+    "phone +43 1 394 17 17",
+    "phone +4315811454 (legal/contact page)"
+   ],
+   "at": "2026-12-26"
+  },
   "evvelcevap.com": {
    "country": "TR",
    "scope": "country",
@@ -9318,6 +9395,19 @@
    ],
    "at": "2026-11-09"
   },
+  "faz.net": {
+   "country": "DE",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry DE",
+    "phone +49 69 7591 0",
+    "phone +49 (0)69 7591-0 (legal/contact page)",
+    "written in de, spoken in DE"
+   ],
+   "at": "2026-12-26"
+  },
   "fcbureau.co.zw": {
    "country": "ZW",
    "scope": "country",
@@ -9373,6 +9463,32 @@
     "has an Impressum"
    ],
    "at": "2026-12-25"
+  },
+  "felix.immobilien": {
+   "country": "AT",
+   "scope": "country",
+   "confidence": 0.92,
+   "by": "signals",
+   "evidence": [
+    "Firmenbuch printed (legal/contact page)",
+    "phone +436648577571",
+    "phone +436648577571 (legal/contact page)",
+    "locale de-AT"
+   ],
+   "at": "2026-12-26"
+  },
+  "femme-maison.com": {
+   "country": "AT",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry AT",
+    "phone +43 1 9223134",
+    "phone +43 1 9223134 (legal/contact page)",
+    "written in de, spoken in AT"
+   ],
+   "at": "2026-12-26"
   },
   "fernandapereira.com": {
    "country": "PT",
@@ -10069,6 +10185,19 @@
     "locale bg-BG"
    ],
    "at": "2026-11-09"
+  },
+  "froots.io": {
+   "country": "AT",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry AT",
+    "schema.org addressCountry AT (legal/contact page)",
+    "Firmenbuch printed (legal/contact page)",
+    "phone +43 (0)1 34 31 709"
+   ],
+   "at": "2026-12-26"
   },
   "fsmlaw.org": {
    "country": "FM",
@@ -11950,6 +12079,18 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-16"
+  },
+  "hubner-immobilien.com": {
+   "country": "AT",
+   "scope": "country",
+   "confidence": 0.87,
+   "by": "signals",
+   "evidence": [
+    "Firmenbuch printed (legal/contact page)",
+    "phone +43 1 512 1956 (legal/contact page)",
+    "written in de, spoken in AT"
+   ],
+   "at": "2026-12-26"
   },
   "hubrestaurante.com": {
    "country": "BR",
@@ -21771,6 +21912,19 @@
    ],
    "at": "2026-11-15"
   },
+  "shopamicis.com": {
+   "country": "AT",
+   "scope": "country",
+   "confidence": 0.86,
+   "by": "signals",
+   "evidence": [
+    "phone +43 1 51 33 99 (legal/contact page)",
+    "address names AT",
+    "address names AT (legal/contact page)",
+    "RDAP registrant in AT"
+   ],
+   "at": "2026-12-26"
+  },
   "shoppingaycelectronica.com": {
    "country": "PY",
    "scope": "country",
@@ -21902,6 +22056,19 @@
    ],
    "at": "2026-11-21"
   },
+  "sinntelligence.ai": {
+   "country": "AT",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry AT",
+    "Firmenbuch printed (legal/contact page)",
+    "phone +43 1 3460124",
+    "phone +4313460124 (legal/contact page)"
+   ],
+   "at": "2026-12-26"
+  },
   "sistecredito.com": {
    "country": "CO",
    "scope": "country",
@@ -21957,6 +22124,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-15"
+  },
+  "sixta-restaurant.com": {
+   "country": "AT",
+   "scope": "country",
+   "confidence": 0.93,
+   "by": "signals",
+   "evidence": [
+    "VAT number printed (legal/contact page)",
+    "Firmenbuch printed (legal/contact page)",
+    "phone +4315852856",
+    "phone +4315852856 (legal/contact page)"
+   ],
+   "at": "2026-12-26"
   },
   "skak.is": {
    "country": "IS",
@@ -25064,6 +25244,18 @@
    ],
    "at": "2026-11-13"
   },
+  "twaer.com": {
+   "country": "AT",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry AT",
+    "phone +436763574724",
+    "written in de, spoken in AT"
+   ],
+   "at": "2026-12-26"
+  },
   "twinsfun.com": {
    "country": "HU",
    "scope": "country",
@@ -25895,6 +26087,45 @@
     "address names HN (legal/contact page)"
    ],
    "at": "2026-12-14"
+  },
+  "viennaairport-fbo.com": {
+   "country": "AT",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    "phone +43-1-7007-22345 (legal/contact page)",
+    "RDAP registrant in AT",
+    "locale de-AT",
+    "locale de-AT (legal/contact page)"
+   ],
+   "at": "2026-12-26"
+  },
+  "viennaairport.com": {
+   "country": "AT",
+   "scope": "country",
+   "confidence": 0.88,
+   "by": "signals",
+   "evidence": [
+    "phone +43-1-7007-0 (legal/contact page)",
+    "in the CrUX top sites of AT only",
+    "locale de-AT",
+    "locale de-AT (legal/contact page)"
+   ],
+   "at": "2026-12-26"
+  },
+  "viennajets.com": {
+   "country": "AT",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry AT",
+    "schema.org addressCountry AT (legal/contact page)",
+    "Firmenbuch printed (legal/contact page)",
+    "phone +43 676 7217335"
+   ],
+   "at": "2026-12-26"
   },
   "vigaire.com": {
    "country": "DO",

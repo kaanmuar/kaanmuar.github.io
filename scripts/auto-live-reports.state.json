@@ -1,5 +1,5 @@
 {
- "since": "2026-12-25T11:01:27.339Z",
+ "since": "2026-12-26T00:21:34.657Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
@@ -1128,14 +1128,30 @@
   "servidestapes.amawebs.com": "2026-12-25",
   "servifriohn.com": "2026-12-25",
   "servimaninst.com": "2026-12-25",
-  "servsafe.com": "2026-12-25"
+  "servsafe.com": "2026-12-25",
+  "sisodental.com.ar": "2026-12-26",
+  "sistecredito.com": "2026-12-26",
+  "sistemaeso.com.br": "2026-12-26",
+  "sistemaisis.com": "2026-12-26",
+  "sistemasperuweb.com": "2026-12-26",
+  "sistemasventilacion.blogspot.com": "2026-12-26",
+  "sisvaa.com": "2026-12-26",
+  "sitio.consorcio.cl": "2026-12-26",
+  "siviajo.com": "2026-12-26",
+  "sixt.cl": "2026-12-26",
+  "smartbuy-me.com": "2026-12-26",
+  "sixt.com": "2026-12-26"
  },
  "recent": [
-  "seo-title-missing",
-  "pf-img-size",
+  "a11y-labels",
   "seo-description-missing",
   "a11y-labels",
-  "ax-color-contrast"
+  "geo-crawlers",
+  "geo-crawlers"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2026-12-26",
+  "count": 12,
+  "at": "2026-12-26T00:24:44.677Z"
+ }
 }
