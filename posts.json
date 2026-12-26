@@ -1,18 +1,18 @@
 {
 	"scout": "posts",
 	"runs": 1,
-	"at": "2026-12-25T20:32:36.538Z",
+	"at": "2026-12-26T19:24:47.332Z",
 	"private": true,
 	"lessons": [
 		"23 2D/3D post drafts queued (review-only, no auto-post) across 19 topics and 14 networks.",
-		"10 2D and 13 3D cards this run.",
-		"7 trending tags correlated into drafts."
+		"9 2D and 14 3D cards this run.",
+		"5 trending tags correlated into drafts."
 	],
 	"knowledge": [
 		{
 			"key": "posts:last",
-			"text": "23 drafts / 10 2D / 13 3D / 7 trends",
-			"at": "2026-12-25T20:32:36.538Z"
+			"text": "23 drafts / 9 2D / 14 3D / 5 trends",
+			"at": "2026-12-26T19:24:47.332Z"
 		}
 	],
 	"exceptions": [
@@ -30,7 +30,7 @@
 	],
 	"openQuestions": [
 		{
-			"at": "2026-12-25T20:32:36.538Z",
+			"at": "2026-12-26T19:24:47.332Z",
 			"scout": "posts",
 			"id": "posts:review",
 			"text": "Review today's 23 2D/3D post drafts in Jarvis Scouts, keep the file-only queue, or drop the scout?",
@@ -57,15 +57,15 @@
 		}
 	],
 	"asked": [],
-	"askedAt": "2026-12-25T20:32:36.538Z",
+	"askedAt": "2026-12-26T19:24:47.332Z",
 	"lastStats": {
 		"drafts": 23,
 		"topics": 19,
 		"networks": 14,
 		"formats": 6,
-		"d2": 10,
-		"d3": 13,
-		"trends": 7,
+		"d2": 9,
+		"d3": 14,
+		"trends": 5,
 		"missingTopics": 0,
 		"missingNetworks": 0,
 		"ok": true
