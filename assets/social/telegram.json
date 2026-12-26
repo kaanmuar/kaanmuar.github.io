@@ -1376,6 +1376,17 @@
     "checked": "2026-11-27T15:35:20.472Z"
    }
   ],
+  "auto-2026-11-22/02-u-aqicn-org": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "599",
+    "at": "2026-12-26T19:48:43.712Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/599",
+    "checked": "2026-12-26T19:48:47.737Z"
+   }
+  ],
   "auto-2026-11-27/01-u-decathlon-com-py": [
    {
     "channel": "telegram",
@@ -3691,6 +3702,17 @@
     "checked": "2026-12-26T18:42:48.957Z"
    }
   ],
+  "auto-2026-12-24/05-u-salugea-com": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "600",
+    "at": "2026-12-26T19:48:47.737Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/600",
+    "checked": "2026-12-26T19:48:53.320Z"
+   }
+  ],
   "auto-2026-12-24/06-u-samirandaly-com": [
    {
     "channel": "telegram",
@@ -3724,6 +3746,17 @@
     "checked": "2026-12-26T18:42:51.991Z"
    }
   ],
+  "auto-2026-12-25/03-u-serebii-net": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "601",
+    "at": "2026-12-26T19:48:53.320Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/601",
+    "checked": "2026-12-26T19:48:59.197Z"
+   }
+  ],
   "auto-2026-12-25/05-u-serviceimpiantidikessler-com": [
    {
     "channel": "telegram",
@@ -3733,6 +3766,17 @@
     "result": "sent",
     "url": "https://t.me/qalab_live/597",
     "checked": "2026-12-26T18:42:55.713Z"
+   }
+  ],
+  "auto-2026-12-25/11-u-servimaninst-com": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "602",
+    "at": "2026-12-26T19:48:59.197Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/602",
+    "checked": "2026-12-26T19:49:03.255Z"
    }
   ],
   "blow-push-free-first-2026-12/01-free-01-once": [
@@ -5723,6 +5767,17 @@
     "result": "sent",
     "url": "https://t.me/qalab_live/598",
     "checked": "2026-12-26T18:42:58.524Z"
+   }
+  ],
+  "runs-100/63-exito": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "603",
+    "at": "2026-12-26T19:49:03.255Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/603",
+    "checked": "2026-12-26T19:49:09.978Z"
    }
   ],
   "runs-2026-10/01-govuk": [
