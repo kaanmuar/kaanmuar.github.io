@@ -1,10 +1,10 @@
 {
-	"at": "2026-12-10T02:58:42.892Z",
-	"date": "2026-12-10",
+	"at": "2026-12-22T00:32:23.366Z",
+	"date": "2026-12-22",
 	"ticket": 4599,
 	"humanGate": true,
 	"noAutoSend": true,
-	"count": 2,
+	"count": 1,
 	"linkedin": [
 		{
 			"scout_id": "hound-linkedin-intent",
@@ -89,41 +89,26 @@
 	],
 	"items": [
 		{
-			"key": "c09824a571427a703bc9",
-			"lead_id": "a821b0c4-3914-4019-8cef-bdc594be0b9a",
-			"scout_id": "hound-seo-meta-share",
-			"platform": "rss",
-			"thread_url": "https://www.searchenginejournal.com/why-does-ai-recommend-different-brands-in-different-languages/596879/",
-			"author_handle": "",
-			"intent_heat_score": 49,
-			"suggested_sku": "seo_meta",
-			"suggested_seed_id": "seed_02",
-			"cluster_id": "seed:seed_02",
-			"title": "Why Does AI Recommend Different Brands In Different Languages?",
-			"drafted_reply_en": "Worth checking whether the surface machines see (crawl, share unfurl, headers, speed) matches what you intend — happy to compare notes on what usually breaks first.",
-			"distress_quotes": [],
-			"signal_tags": [],
-			"soft_preview_url": "https://carlosandmunoz.com/qa-review.html?from=hound&lid=a821b0c4-3914-4019-8cef-bdc594be0b9a",
-			"sla_due_at": "2026-12-10T06:58:42.892Z",
-			"state": "queued"
-		},
-		{
-			"key": "2764496df8fe19690c0a",
-			"lead_id": "a0076b2b-b96c-414f-b837-91ceae835d44",
-			"scout_id": "hound-perf-bounce",
+			"key": "f69ce94a020006247f4d",
+			"lead_id": "fbb751fa-2dee-4363-b9ac-d84a58d3e9e8",
+			"scout_id": "hound-a11y-risk",
 			"platform": "hn",
-			"thread_url": "https://news.ycombinator.com/item?id=50822436",
-			"author_handle": "mroops0111",
-			"intent_heat_score": 46,
-			"suggested_sku": "perf",
-			"suggested_seed_id": "seed_05",
-			"cluster_id": "seed:seed_05",
-			"title": "Show HN: openapi-mcp-gateway – OpenAPI to MCP with per-client OAuth scopes",
-			"drafted_reply_en": "Why do you think users are bouncing before the hero loads? Is it a speed issue?",
-			"distress_quotes": [],
-			"signal_tags": [],
-			"soft_preview_url": "https://carlosandmunoz.com/qa-review.html?from=hound&lid=a0076b2b-b96c-414f-b837-91ceae835d44",
-			"sla_due_at": "2026-12-10T06:58:42.892Z",
+			"thread_url": "https://news.ycombinator.com/item?id=50995615",
+			"author_handle": "Lucifix2",
+			"intent_heat_score": 27,
+			"suggested_sku": "a11y",
+			"suggested_seed_id": "seed_06",
+			"cluster_id": "seed:seed_06",
+			"title": "Show HN: NewsNest – A self-hosted alternative to Google News and Discover",
+			"drafted_reply_en": "It's great that you built a self-hosted news aggregator. Have you considered accessibility features like screen reader support or high contrast mode to make it usable for a wider audience?",
+			"distress_quotes": [
+				"alternative to"
+			],
+			"signal_tags": [
+				"distress"
+			],
+			"soft_preview_url": "https://carlosandmunoz.com/qa-review.html?from=hound&lid=fbb751fa-2dee-4363-b9ac-d84a58d3e9e8",
+			"sla_due_at": "2026-12-22T04:32:23.366Z",
 			"state": "queued"
 		}
 	],
