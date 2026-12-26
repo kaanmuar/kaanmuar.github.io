@@ -269,6 +269,46 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-25/feed/11-u-servimaninst-com.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
+      <title>sistecredito.com: 56. First fix: real-user speed.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-26/02-u-sistecredito-com.html</link>
+      <guid isPermaLink="false">auto-2026-12-26/02-u-sistecredito-com</guid>
+      <pubDate>Sat, 26 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But core Web Vitals fail for real visitors.
+
+What to change: Start with the largest image on the first screen: size it, compress it, and preload it.
+
+One automated analysis of public pages on 26 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
+Full report: https://carlosandmunoz.com/qa-review.html?live=u-sistecredito-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#WebPerformance #SRE #AI #QA #CoreWebVitals #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-26/feed/02-u-sistecredito-com.jpg" length="195845" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-26/feed/02-u-sistecredito-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>sistemaeso.com.br: 36. First fix: form labels.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-26/03-u-sistemaeso-com-br.html</link>
+      <guid isPermaLink="false">auto-2026-12-26/03-u-sistemaeso-com-br</guid>
+      <pubDate>Sat, 26 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 192 form controls have no label.
+
+The lesson for every team: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.
+
+One automated analysis of public pages on 26 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
+Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-sistemaeso-com-br
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #DevOps #SoftwareTesting #QA #Forms #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-26/feed/03-u-sistemaeso-com-br.jpg" length="219094" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-26/feed/03-u-sistemaeso-com-br.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
       <title>Ecopetrol still configures a UA ID.</title>
       <link>https://carlosandmunoz.com/social/runs-100/71-ecopetrol.html</link>
       <guid isPermaLink="false">runs-100/71-ecopetrol</guid>
@@ -910,34 +950,6 @@ https://github.com/Coretree25/stagehand</description>
 Via GitHub Advisories, by GitHub Advisory, 2026-12-22. Credit: GitHub Advisory Database (CC BY 4.0).
 
 https://github.com/advisories/GHSA-72p2-79fg-pvph</description>
-      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
-    </item>
-    <item>
-      <title>CVE-2026-100593: OpenClaw: Group activation changes could omit owner authorization</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-100593-openclaw-group-activation-changes-could-omit.html</link>
-      <guid isPermaLink="false">pick/cve-2026-100593-openclaw-group-activation-changes-could-omit</guid>
-      <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>### Summary Group activation changes could omit owner authorization. In affected versions, an authorized non-owner channel sender could change whether a group required mention-based activation. This advisory is scoped to persistent `/activation` policy changes. It does not make session presence or conversation ownership a security boundary; the failed control is the documented owner requirement…
-
-Via GitHub Advisories, by GitHub Advisory, 2026-12-22. Credit: GitHub Advisory Database (CC BY 4.0).
-
-https://github.com/advisories/GHSA-q9j5-4xr6-xqqw</description>
-      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
-    </item>
-    <item>
-      <title>CVE-2026-100597: OpenClaw : OpenShell filesystem mutations could race path validation</title>
-      <link>https://carlosandmunoz.com/social/pick/cve-2026-100597-openclaw-openshell-filesystem-mutations-coul.html</link>
-      <guid isPermaLink="false">pick/cve-2026-100597-openclaw-openshell-filesystem-mutations-coul</guid>
-      <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Pick</category>
-      <category>Security</category>
-      <description>### Summary OpenShell filesystem mutations could race path validation. In affected versions, `remove`, `mkdir`, or `rename` could act on a different filesystem target after OpenClaw completed its sandbox path-safety check. This advisory is scoped to OpenShell local mirror mutations during a concurrent path change. It does not rely on an operator intentionally granting host filesystem access…
-
-Via GitHub Advisories, by GitHub Advisory, 2026-12-22. Credit: GitHub Advisory Database (CC BY 4.0).
-
-https://github.com/advisories/GHSA-crg9-c62w-j2p5</description>
       <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
     </item>
   </channel>

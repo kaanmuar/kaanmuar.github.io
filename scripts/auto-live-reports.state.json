@@ -1149,9 +1149,5 @@
   "geo-crawlers",
   "geo-crawlers"
  ],
- "socialPending": {
-  "batch": "auto-2026-12-26",
-  "count": 12,
-  "at": "2026-12-26T00:24:44.677Z"
- }
+ "socialPending": null
 }

@@ -350,6 +350,10 @@
   "text": "Fügen Sie jeder Seite ein „width=device-width, initial-scale=⟦1⟧“-Ansichtsfenster hinzu, also…",
   "machine": true
  },
+ "Add a width=device-width, initial-scale=⟦1⟧ viewport to…": {
+  "text": "Fügen Sie ein „width=device-width, initial-scale=⟦1⟧“-Ansichtsfenster hinzu, um…",
+  "machine": true
+ },
  "Add an integrity hash to every one that has a fixed version.": "Ergänzen Sie bei jedem mit fester Version einen Integritäts-Hash.",
  "Add Book JSON-LD to each title page: name, author, inLanguage, and url.": "Ergänzen Sie Book-JSON-LD auf jeder Titelseite: name, author, inLanguage und url.",
  "Add defer to scripts that don't need to run before first paint, and move inline data out of the HTML.": "Setzen Sie defer bei Skripten, die nicht vor dem ersten Rendern laufen müssen, und verschieben Sie Inline-Daten aus dem HTML.",
@@ -1547,6 +1551,10 @@
  },
  "First fix: pinch-zoom.": {
   "text": "Erste Lösung: Pinch-Zoom.",
+  "machine": true
+ },
+ "First fix: real-user speed.": {
+  "text": "Erster Fix: Echte Benutzergeschwindigkeit.",
   "machine": true
  },
  "First fix: search.": {
@@ -2956,6 +2964,10 @@
   "text": "Legen Sie „lang“ für das HTML-Element fest, damit Screenreader die Seite in… aussprechen.",
   "machine": true
  },
+ "Set lang on the html element, so screen readers pronounce the page…": {
+  "text": "Legen Sie lang für das HTML-Element fest, damit Screenreader die Seite aussprechen ...",
+  "machine": true
+ },
  "Set lang on the html element, so screen readers pronounce the…": {
   "text": "Legen Sie „lang“ für das HTML-Element fest, damit Screenreader das Wort aussprechen.",
   "machine": true
@@ -3070,6 +3082,10 @@
  },
  "Start here: search.": {
   "text": "Beginnen Sie hier: Suche.",
+  "machine": true
+ },
+ "Start here: the page language.": {
+  "text": "Beginnen Sie hier: die Seitensprache.",
   "machine": true
  },
  "Start in report-only mode, read the reports, then enforce it.": "Beginnen Sie im Report-only-Modus, lesen Sie die Berichte und setzen Sie die Richtlinie dann durch.",

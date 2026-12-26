@@ -484,6 +484,10 @@
   "text": "Agregue una ventana gráfica ancho=ancho del dispositivo, escala inicial=⟦1⟧ a cada página, así que...",
   "machine": true
  },
+ "Add a width=device-width, initial-scale=⟦1⟧ viewport to…": {
+  "text": "Agregue una ventana gráfica ancho=ancho-dispositivo, escala-inicial=⟦1⟧ a…",
+  "machine": true
+ },
  "Add an integrity hash to every one that has a fixed version.": "Añade un hash de integridad a cada uno que tenga una versión fija.",
  "Add Book JSON-LD to each title page: name, author, inLanguage, and url.": "Añade JSON-LD Book a la página de cada título: name, author, inLanguage y url.",
  "Add defer to scripts that don't need to run before first paint, and move inline data out of the HTML.": "Añade defer a los scripts que no necesitan ejecutarse antes del primer pintado y saca del HTML los datos inline.",
@@ -2058,6 +2062,10 @@
  },
  "First fix: pinch-zoom.": {
   "text": "Primera solución: pellizcar y hacer zoom.",
+  "machine": true
+ },
+ "First fix: real-user speed.": {
+  "text": "Primera solución: velocidad del usuario real.",
   "machine": true
  },
  "First fix: search.": {
@@ -4349,6 +4357,10 @@
   "text": "Establezca lang en el elemento html, para que los lectores de pantalla pronuncien la página en…",
   "machine": true
  },
+ "Set lang on the html element, so screen readers pronounce the page…": {
+  "text": "Establezca lang en el elemento html, para que los lectores de pantalla pronuncien la página...",
+  "machine": true
+ },
  "Set lang on the html element, so screen readers pronounce the…": {
   "text": "Establezca lang en el elemento html, para que los lectores de pantalla pronuncien el...",
   "machine": true
@@ -4520,6 +4532,10 @@
  },
  "Start here: search.": {
   "text": "Comience aquí: busque.",
+  "machine": true
+ },
+ "Start here: the page language.": {
+  "text": "Comience aquí: el idioma de la página.",
   "machine": true
  },
  "Start in report-only mode, read the reports, then enforce it.": "Empieza en modo report-only, lee los informes y luego aplícala.",

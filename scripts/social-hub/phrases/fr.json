@@ -342,6 +342,10 @@
   "text": "Ajoutez une fenêtre d'affichage width=device-width, initial-scale=⟦1⟧ à chaque page, donc…",
   "machine": true
  },
+ "Add a width=device-width, initial-scale=⟦1⟧ viewport to…": {
+  "text": "Ajoutez une fenêtre d'affichage width=device-width, initial-scale=⟦1⟧ à…",
+  "machine": true
+ },
  "Add an integrity hash to every one that has a fixed version.": "Ajoutez un hash d'intégrité à chacun de ceux qui ont une version fixe.",
  "Add Book JSON-LD to each title page: name, author, inLanguage, and url.": "Ajoutez un JSON-LD Book à chaque page de titre : name, author, inLanguage et url.",
  "Add defer to scripts that don't need to run before first paint, and move inline data out of the HTML.": "Ajoutez defer aux scripts inutiles avant le premier affichage, et sortez les données inline du HTML.",
@@ -1515,6 +1519,10 @@
  },
  "First fix: pinch-zoom.": {
   "text": "Première solution : pincer-zoomer.",
+  "machine": true
+ },
+ "First fix: real-user speed.": {
+  "text": "Première solution : la vitesse réelle de l'utilisateur.",
   "machine": true
  },
  "First fix: search.": {
@@ -2860,6 +2868,10 @@
   "text": "Définissez la langue sur l'élément HTML pour que les lecteurs d'écran prononcent la page en…",
   "machine": true
  },
+ "Set lang on the html element, so screen readers pronounce the page…": {
+  "text": "Définissez la langue sur l'élément html pour que les lecteurs d'écran prononcent la page…",
+  "machine": true
+ },
  "Set lang on the html element, so screen readers pronounce the…": {
   "text": "Définissez la langue sur l'élément html pour que les lecteurs d'écran prononcent le…",
   "machine": true
@@ -2966,6 +2978,10 @@
  },
  "Start here: search.": {
   "text": "Commencez ici : recherchez.",
+  "machine": true
+ },
+ "Start here: the page language.": {
+  "text": "Commencez ici : la langue de la page.",
   "machine": true
  },
  "Start in report-only mode, read the reports, then enforce it.": "Commencez en mode report-only, lisez les rapports, puis appliquez la politique.",

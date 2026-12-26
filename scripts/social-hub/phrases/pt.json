@@ -350,6 +350,10 @@
   "text": "Adicione uma largura = largura do dispositivo, escala inicial = ⟦1⟧ janela de visualização a cada página, então…",
   "machine": true
  },
+ "Add a width=device-width, initial-scale=⟦1⟧ viewport to…": {
+  "text": "Adicione uma janela de visualização largura=largura do dispositivo, escala inicial=⟦1⟧ a…",
+  "machine": true
+ },
  "Add an integrity hash to every one that has a fixed version.": "Adicione um hash de integridade a cada um que tenha versão fixa.",
  "Add Book JSON-LD to each title page: name, author, inLanguage, and url.": "Adicione JSON-LD Book à página de cada título: name, author, inLanguage e url.",
  "Add defer to scripts that don't need to run before first paint, and move inline data out of the HTML.": "Adicione defer aos scripts que não precisam rodar antes da primeira renderização e tire os dados inline do HTML.",
@@ -1579,6 +1583,10 @@
  },
  "First fix: pinch-zoom.": {
   "text": "Primeira correção: pitada de zoom.",
+  "machine": true
+ },
+ "First fix: real-user speed.": {
+  "text": "Primeira correção: velocidade do usuário real.",
   "machine": true
  },
  "First fix: search.": {
@@ -3160,6 +3168,10 @@
   "text": "Defina lang no elemento html, para que os leitores de tela pronunciem a página em…",
   "machine": true
  },
+ "Set lang on the html element, so screen readers pronounce the page…": {
+  "text": "Defina lang no elemento html, para que os leitores de tela pronunciem a página…",
+  "machine": true
+ },
  "Set lang on the html element, so screen readers pronounce the…": {
   "text": "Defina lang no elemento html, para que os leitores de tela pronunciem…",
   "machine": true
@@ -3282,6 +3294,10 @@
  },
  "Start here: search.": {
   "text": "Comece aqui: pesquise.",
+  "machine": true
+ },
+ "Start here: the page language.": {
+  "text": "Comece aqui: o idioma da página.",
   "machine": true
  },
  "Start in report-only mode, read the reports, then enforce it.": "Comece no modo report-only, leia os relatórios e só depois aplique a política.",
