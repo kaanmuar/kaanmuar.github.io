@@ -1,0 +1,101 @@
+/* Wave 1 ritual motion — honor prefers-reduced-motion */
+
+@keyframes screenFade {
+	from {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+.screen.on {
+	animation: screenFade 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes pulseDraw {
+	0% {
+		stroke-dashoffset: 480;
+		opacity: 0.35;
+	}
+	40% {
+		opacity: 1;
+	}
+	100% {
+		stroke-dashoffset: 0;
+		opacity: 0.85;
+	}
+}
+
+.ekg .ekg-trace {
+	stroke-dasharray: 480;
+	stroke-dashoffset: 480;
+	animation: pulseDraw 2.4s ease-in-out infinite;
+}
+
+@keyframes ballPop {
+	from {
+		transform: scale(0.55);
+		opacity: 0;
+	}
+	to {
+		transform: scale(1);
+		opacity: 1;
+	}
+}
+
+.balls .ball.anim-ball {
+	animation: ballPop 0.42s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+}
+.balls .ball.anim-ball:nth-child(1) {
+	animation-delay: 0.04s;
+}
+.balls .ball.anim-ball:nth-child(2) {
+	animation-delay: 0.1s;
+}
+.balls .ball.anim-ball:nth-child(3) {
+	animation-delay: 0.16s;
+}
+.balls .ball.anim-ball:nth-child(4) {
+	animation-delay: 0.22s;
+}
+.balls .ball.anim-ball:nth-child(5) {
+	animation-delay: 0.28s;
+}
+.balls .ball.anim-ball:nth-child(6) {
+	animation-delay: 0.34s;
+}
+
+@keyframes ticketFeed {
+	from {
+		opacity: 0;
+		transform: translateY(14px) scale(0.98);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+.screen[data-route='ticket'].on .thermal {
+	animation: ticketFeed 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.screen.on,
+	.ekg .ekg-trace,
+	.balls .ball.anim-ball,
+	.screen[data-route='ticket'].on .thermal {
+		animation: none !important;
+	}
+	.ekg .ekg-trace {
+		stroke-dashoffset: 0;
+		opacity: 1;
+	}
+	.balls .ball.anim-ball {
+		opacity: 1;
+		transform: none;
+	}
+}

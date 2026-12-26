@@ -1,0 +1,11 @@
+{
+  "name": "PulsoLoto",
+  "short_name": "PulsoLoto",
+  "lang": "es-CO",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F7F3EB",
+  "theme_color": "#0A7073",
+  "description": "Ritual de números con tu pulso. Entretenimiento +18. No es operador de apuestas.",
+  "categories": ["entertainment", "utilities"]
+}

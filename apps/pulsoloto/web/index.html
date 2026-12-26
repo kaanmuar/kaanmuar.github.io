@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+  <meta name="theme-color" content="#0A7073"/>
+  <meta name="description" content="PulsoLoto — ritual de números con tu pulso. Entretenimiento +18. No es operador de apuestas."/>
+  <title>PulsoLoto</title>
+  <link rel="manifest" href="manifest.webmanifest"/>
+  <link rel="stylesheet" href="css/app.css"/>
+  <link rel="stylesheet" href="css/motions.css"/>
+</head>
+<body>
+  <div class="app" id="app">
+    <p class="incidence-banner" id="incidence-banner" hidden role="alert"></p>
+    <!-- SPLASH -->
+    <section class="screen on" data-route="splash">
+      <div class="status"><span>9:41</span><span>●●●</span><span>100%</span></div>
+      <div class="gate">
+        <div data-wordmark></div>
+        <h1 class="serif" style="margin-top:2rem">Tus pulsos,<br/><span class="terra">tu suerte.</span></h1>
+        <p class="sub">Entretenimiento y apoyo informativo. No vendemos chances ni garantizamos premios.</p>
+        <button type="button" class="btn primary full" id="btn-enter">Continuar</button>
+        <p class="disclaimer">Colombia · Solo mayores de 18 años · PulsoLoto.com.co</p>
+      </div>
+    </section>
+
+    <!-- ONBOARDING: QUÉ ES -->
+    <section class="screen" data-route="explain">
+      <div class="status"><span>9:41</span><span>●●●</span><span>100%</span></div>
+      <div class="gate">
+        <span class="badge18"><b>+18</b> Entretenimiento</span>
+        <h2 class="serif">¿Qué es PulsoLoto?</h2>
+        <div class="legal">
+          <p>PulsoLoto es un <strong>ritual recreativo</strong>: tu pulso cardíaco ayuda a crear una semilla única y, a partir de ella, una combinación de números para reflexionar o jugar por tu cuenta con responsabilidad.</p>
+          <p>No somos operador de juegos de suerte y azar ni vendemos chances. Es apoyo informativo y diversión para adultos en Colombia.</p>
+        </div>
+        <button type="button" class="btn primary full" id="btn-explain-next">Entendido, verificar edad</button>
+        <button type="button" class="btn ghost full" id="btn-explain-back">Volver</button>
+      </div>
+    </section>
+
+    <!-- GEO WARN -->
+    <section class="screen" data-route="geo-warn">
+      <div class="status"><span>9:41</span><span>●●●</span><span>100%</span></div>
+      <div class="gate">
+        <h2>Ubicación</h2>
+        <p class="sub">PulsoLoto está pensado para personas en <strong>Colombia</strong>. No detectamos la zona horaria de Bogotá.</p>
+        <div class="legal">
+          <p>Si no estás en Colombia, el contenido puede no aplicar a tu contexto legal o de juego responsable.</p>
+        </div>
+        <button type="button" class="btn primary full" id="btn-geo-confirm">Continuar solo si estás en Colombia</button>
+        <button type="button" class="btn ghost full" id="btn-geo-back">Volver</button>
+      </div>
+    </section>
+
+    <!-- ONBOARD AUTH -->
+    <section class="screen" data-route="onboard-auth">
+      <div class="status"><span>9:41</span><span>●●●</span><span>100%</span></div>
+      <div class="gate">
+        <h2 class="serif">Tu cuenta</h2>
+        <p class="sub">Regístrate para guardar preferencias y tickets en la nube (próximamente). También puedes seguir como invitado.</p>
+        <button type="button" class="btn primary full" id="btn-open-register">Crear cuenta</button>
+        <button type="button" class="btn ghost full" id="btn-open-login">Iniciar sesión</button>
+        <button type="button" class="btn link full" id="btn-guest-continue">Continuar como invitado</button>
+      </div>
+    </section>
+
+    <!-- AGE GATE -->
+    <section class="screen" data-route="age">
+      <div class="status"><span>9:41</span><span>●●●</span><span>100%</span></div>
+      <div class="gate">
+        <span class="badge18"><b>18+</b> Verificación de edad</span>
+        <h2>¿Eres mayor de 18 años?</h2>
+        <div class="legal">
+          <p><strong>Aviso:</strong> PulsoLoto es una app recreativa y de apoyo informativo. <em>No</em> es Coljuegos ni operador de juegos de suerte y azar (Ley 643). No vende tickets ni paga premios.</p>
+          <p>Tratamiento de datos conforme a la <strong>Ley 1581 de 2012</strong> (Habeas Data).</p>
+        </div>
+        <label for="dob-year">Año de nacimiento</label>
+        <input id="dob-year" type="number" min="1900" max="2010" placeholder="AAAA" inputmode="numeric"/>
+        <label style="display:flex;gap:8px;align-items:flex-start;margin-top:12px">
+          <input id="consent1581" type="checkbox"/>
+          <span>Acepto la Política de tratamiento de datos personales (Ley 1581).</span>
+        </label>
+        <p class="err" id="age-err" role="alert"></p>
+        <button type="button" class="btn primary full" id="btn-age-yes">Sí, soy +18</button>
+        <button type="button" class="btn ghost full" id="btn-age-no">No soy mayor de edad</button>
+      </div>
+    </section>
+
+    <!-- BLOCKED -->
+    <section class="screen" data-route="blocked">
+      <div class="gate">
+        <h2>Acceso restringido</h2>
+        <p class="sub">PulsoLoto es solo para mayores de 18 años. Gracias por tu comprensión.</p>
+        <p class="disclaimer">Juego responsable · Colombia</p>
+      </div>
+    </section>
+
+    <!-- HOME -->
+    <section class="screen" data-route="home">
+      <div class="status"><span>9:41</span><span>●●●</span><span>100%</span></div>
+      <header class="topbar">
+        <div>
+          <div data-wordmark></div>
+          <div class="sub loc" style="margin:4px 0 0;font-size:.75rem">
+            <svg class="ico-inline" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle fill="none" stroke="currentColor" stroke-width="1.5" cx="12" cy="11" r="2"/></svg>
+            Colombia ▾
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="btn ghost icon-btn icon-btn-badge" style="padding:.4rem .55rem;border-radius:999px" id="btn-open-alerts" aria-label="Centro de alertas">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M18 9a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M13.5 19a1.5 1.5 0 0 1-3 0"/></svg>
+            <span class="badge-dot" id="alerts-badge" hidden aria-hidden="true"></span>
+          </button>
+          <button type="button" class="btn ghost icon-btn" style="padding:.4rem .55rem;border-radius:999px" data-nav-jump="profile" aria-label="Perfil">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M20 21v-1a5 5 0 0 0-5-5H9a5 5 0 0 0-5 5v1"/><circle fill="none" stroke="currentColor" stroke-width="1.5" cx="12" cy="8" r="3.5"/></svg>
+          </button>
+        </div>
+      </header>
+      <p class="eyebrow">PULSO QUE TE CONECTA</p>
+      <h1>Tus pulsos,<br/>tu <span class="terra">suerte.</span></h1>
+      <p class="sub">PulsoLoto es energía, intuición y oportunidad.</p>
+      <span class="badge18"><b>18+</b> +18. Solo para adultos.</span>
+      <button type="button" class="cta" id="btn-gen-cta">
+        <strong>Generar mi semilla</strong>
+        <small>Crea tu combinación desde tu pulso cardíaco</small>
+        <svg class="leaf" viewBox="0 0 120 120" aria-hidden="true">
+          <path fill="currentColor" opacity=".14" d="M102 18c-18 8-34 28-36 56 14-6 28-18 40-36-6 2-14 3-22 2 12-6 22-14 28-24z"/>
+          <path fill="currentColor" opacity=".22" d="M88 8c-28 18-48 50-40 98 22-12 42-34 50-60-10 4-20 6-30 4 18-8 34-22 44-38z"/>
+          <path fill="currentColor" opacity=".18" d="M70 28c-16 22-18 48-6 72 10-16 22-30 28-48-8 2-14 2-20 0 8-6 14-14 16-24z"/>
+          <path fill="none" stroke="currentColor" stroke-width="1.6" opacity=".45" d="M86 16c-20 14-36 38-34 68"/>
+        </svg>
+        <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6"/></svg></span>
+      </button>
+      <button type="button" class="btn ghost full" id="btn-hub-home" style="margin-bottom:8px">Explorar loterías</button>
+      <button type="button" class="btn link full" id="btn-open-ocr">Escanear tiquete (Pro)</button>
+      <div class="how"><span>¿Cómo funciona?</span><a href="#gen">Ver todo</a></div>
+      <div class="steps">
+        <div class="step"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M4.5 12.5c0-4 3.5-7 7.5-7s7.5 3 7.5 7c0 5-7.5 8.5-7.5 8.5S4.5 17.5 4.5 12.5z"/><polyline fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" points="8,12 10.5,14.5 16,9"/></svg></div>Mide tu pulso</div>
+        <div class="step"><div class="ico terra"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M12 3l1.4 4.3L18 8.6l-3.5 2.6 1.4 4.3L12 13.2 8.1 15.5l1.4-4.3L6 8.6l4.6-1.3z"/></svg></div>Creamos tu semilla única</div>
+        <div class="step"><div class="ico terra"><svg viewBox="0 0 24 24" aria-hidden="true"><rect fill="none" stroke="currentColor" stroke-width="1.5" x="5" y="5" width="14" height="14" rx="2"/><path fill="none" stroke="currentColor" stroke-width="1.5" d="M9 9h6M9 12h6M9 15h4"/></svg></div>Obtén tus números</div>
+      </div>
+      <p class="disclaimer">Herramienta recreativa; no constituye apuesta ni sorteo oficial.</p>
+    </section>
+
+    <!-- GEN -->
+    <section class="screen" data-route="gen">
+      <div class="status"><span>9:41</span><span>●●●</span><span>100%</span></div>
+      <header class="topbar">
+        <button type="button" class="btn ghost icon-btn" id="btn-back-gen" style="padding:.35rem .55rem" aria-label="Volver">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15 6l-6 6 6 6"/></svg>
+        </button>
+        <h2>Generar semilla</h2>
+        <span class="badge18 badge-shield" style="margin:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M12 3l7 3v6c0 4.5-3.5 8-7 9-3.5-1-7-4.5-7-9V6z"/></svg> +18</span>
+      </header>
+      <div class="card pulse-row">
+        <svg class="ekg" viewBox="0 0 320 64" preserveAspectRatio="none" aria-hidden="true">
+          <path class="ekg-trace" d="M0 32 H40 L52 12 L64 52 L76 20 L88 40 L100 32 H160 L172 8 L184 56 L196 18 L208 44 L220 32 H320" fill="none" stroke="#0A7073" stroke-width="1.75" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <div class="eyebrow" style="color:var(--pl-color-teal)">TU PULSO</div>
+          <div class="ppm" id="gen-ppm">72 <small>PPM</small></div>
+          <p class="sub" style="margin:0">Pulso estable y único</p>
+        </div>
+      </div>
+      <div class="card">
+        <b class="serif">¿Cómo se genera tu semilla?</b>
+        <p class="sub">Usamos tu frecuencia cardíaca (PPM) como semilla para crear un hash criptográfico único e impredecible.</p>
+        <div class="hash-plain">
+          <svg class="fp-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M12 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M8 14c0-4 1.8-6 4-6s4 2 4 6M6 17c0-5.5 2.7-9 6-9s6 3.5 6 9M4 20c0-7 3.6-11 8-11s8 4 8 11"/></svg>
+          <div>
+            <div class="eyebrow" style="color:var(--pl-color-teal)">Semilla (hash)</div>
+            <code id="gen-hash">—</code>
+          </div>
+        </div>
+      </div>
+      <div class="card terra">
+        <p class="eyebrow nums-title" style="color:#fff;text-align:center">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M12 3l1.2 3.6L17 7.8l-3 2.2 1.2 3.6L12 12l-3.2 2.6 1.2-3.6-3-2.2 3.8-1.2z"/></svg>
+          TUS NÚMEROS
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M12 3l1.2 3.6L17 7.8l-3 2.2 1.2 3.6L12 12l-3.2 2.6 1.2-3.6-3-2.2 3.8-1.2z"/></svg>
+        </p>
+        <p class="disclaimer" style="color:rgba(255,255,255,.85);text-align:center">Ordenados de menor a mayor</p>
+        <div class="balls" id="gen-balls"></div>
+        <p style="text-align:center;margin:.4rem 0;font-size:.8rem">Complementario</p>
+        <div class="balls" id="gen-bonus"></div>
+        <div class="info-banner">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle fill="none" stroke="currentColor" stroke-width="1.5" cx="12" cy="12" r="9"/><path fill="none" stroke="currentColor" stroke-width="1.5" d="M12 10v6M12 8h.01"/></svg>
+          Estos números son únicos para este pulso y este instante.
+        </div>
+      </div>
+      <div class="card verify-card">
+        <button type="button" class="btn ghost full" id="btn-verify-seed">Verificar semilla</button>
+        <p class="verify-result" id="gen-verify-result" role="status" aria-live="polite"></p>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn primary" id="btn-save">Guardar ticket</button>
+        <button type="button" class="btn ghost" id="btn-gen-otro">Generar otro</button>
+      </div>
+    </section>
+
+    <!-- TICKET -->
+    <section class="screen" data-route="ticket">
+      <div class="status"><span>9:41</span><span>●●●</span><span>100%</span></div>
+      <header class="topbar">
+        <button type="button" class="btn ghost icon-btn" id="btn-back-ticket" style="padding:.35rem .55rem" aria-label="Volver">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15 6l-6 6 6 6"/></svg>
+        </button>
+        <h2 style="color:var(--pl-color-ink)">Ticket térmico (POS)</h2>
+        <span class="icon-muted" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle fill="currentColor" cx="5" cy="12" r="1.5"/><circle fill="currentColor" cx="12" cy="12" r="1.5"/><circle fill="currentColor" cx="19" cy="12" r="1.5"/></svg>
+        </span>
+      </header>
+      <div class="thermal">
+        <div class="serrated"></div>
+        <div class="thermal-inner">
+          <div data-wordmark></div>
+          <p class="tag">PULSO • SUERTE • OPORTUNIDAD</p>
+          <p class="disclaimer">COLOMBIA • +18</p>
+          <div class="receipt-mono">
+            <div>TICKET GENERADO</div>
+            <div id="tk-id"># 984571</div>
+            <div id="tk-fecha"></div>
+            <div>Punto de venta: PulsoLoto POS 073</div>
+          </div>
+          <hr style="border:none;border-top:1px dashed #ccc"/>
+          <p class="tag">NÚMEROS GENERADOS</p>
+          <p class="nums-line" id="tk-nums">—</p>
+          <p class="disclaimer" id="tk-bonus">Complementario: —</p>
+          <hr style="border:none;border-top:1px dashed #ccc"/>
+          <div class="receipt-mono">
+            <div>SEMILLA (HASH)</div>
+            <div style="color:var(--pl-color-terra);word-break:break-all" id="tk-hash">—</div>
+            <div>ORIGEN <span id="tk-ppm">—</span></div>
+            <div>MÉTODO Hash + Pulso (cripto)</div>
+          </div>
+          <p class="tag" style="margin-top:12px">JUEGA CON PULSO, GANA CON SENTIDO.</p>
+          <p class="disclaimer">Gracias por jugar responsablemente. Retira solo mayores de 18 años.</p>
+          <div class="barcode" aria-hidden="true"></div>
+          <p style="font-weight:800;color:var(--pl-color-teal)">PulsoLoto.com.co</p>
+        </div>
+        <div class="serrated bot"></div>
+      </div>
+      <button type="button" class="btn primary full" id="btn-print">Imprimir ticket</button>
+      <button type="button" class="btn ghost full" id="btn-ticket-match">Comparar con último sorteo (demo)</button>
+      <button type="button" class="link" id="btn-nuevo">Nuevo ticket</button>
+    </section>
+
+    <!-- LOTTERY HUB -->
+    <section class="screen" data-route="hub">
+      <div class="status"><span>9:41</span><span>●●●</span><span>100%</span></div>
+      <header class="topbar">
+        <button type="button" class="btn ghost icon-btn" id="btn-back-hub" style="padding:.35rem .55rem" aria-label="Volver">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15 6l-6 6 6 6"/></svg>
+        </button>
+        <h2>Loterías</h2>
+        <button type="button" class="btn link" id="btn-open-ocr-hub" style="font-size:.75rem;padding:.25rem">OCR</button>
+      </header>
+      <p class="disclaimer">Referencia informativa; no somos operador de juegos de suerte y azar.</p>
+      <div id="hub-root"></div>
+    </section>
+
+    <!-- OCR STUB -->
+    <section class="screen" data-route="ocr">
+      <div class="status"><span>9:41</span><span>●●●</span><span>100%</span></div>
+      <header class="topbar">
+        <button type="button" class="btn ghost icon-btn" id="btn-back-ocr" style="padding:.35rem .55rem" aria-label="Volver">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15 6l-6 6 6 6"/></svg>
+        </button>
+        <h2>Escanear tiquete</h2>
+        <span></span>
+      </header>
+      <div id="ocr-root"></div>
+    </section>
+
+    <!-- MATCH STUB -->
+    <section class="screen" data-route="match">
+      <div class="status"><span>9:41</span><span>●●●</span><span>100%</span></div>
+      <header class="topbar">
+        <button type="button" class="btn ghost icon-btn" id="btn-back-match" style="padding:.35rem .55rem" aria-label="Volver">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15 6l-6 6 6 6"/></svg>
+        </button>
+        <h2>Comparar ticket</h2>
+        <span></span>
+      </header>
+      <div class="card">
+        <p class="sub" id="match-draw">—</p>
+        <p class="verify-result" id="match-result" role="status">—</p>
+        <p class="disclaimer">Comparación ilustrativa contra sorteo mock; no certifica premios.</p>
+      </div>
+    </section>
+
+    <!-- PAYWALL (thermal receipt) -->
+    <section class="screen" data-route="paywall">
+      <div class="status"><span>9:41</span><span>●●●</span><span>100%</span></div>
+      <header class="topbar">
+        <button type="button" class="btn ghost icon-btn" id="btn-back-paywall" style="padding:.35rem .55rem" aria-label="Volver">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15 6l-6 6 6 6"/></svg>
+        </button>
+        <h2>Plan Pro</h2>
+        <span></span>
+      </header>
+      <div class="thermal" id="paywall-receipt">
+        <div class="serrated"></div>
+        <div class="thermal-inner">
+          <div data-wordmark></div>
+          <p class="tag">COMPROBANTE · PAGO SIMULADO</p>
+          <p class="disclaimer">COLOMBIA · +18 · SIN WOMPI REAL</p>
+          <div class="receipt-mono">
+            <div>CONCEPTO</div>
+            <div><strong>PulsoLoto Pro</strong> — suscripción mensual</div>
+            <div>PRECIO</div>
+            <div id="paywall-price-line">$12.900 COP/mes</div>
+            <div>INCLUYE</div>
+            <div>Semillas ilimitadas · Verificación · Tickets guardados</div>
+          </div>
+          <hr style="border:none;border-top:1px dashed #ccc"/>
+          <p class="tag">AVISO LEGAL</p>
+          <p class="disclaimer paywall-disclaimer" id="paywall-disclaimer">
+            PulsoLoto es entretenimiento recreativo. <strong>No constituye apuesta, sorteo ni venta de chances.</strong> No somos operador de juegos de suerte y azar (Ley 643). Este pago simulado no transfiere dinero real.
+          </p>
+          <div class="barcode" aria-hidden="true"></div>
+          <p style="font-weight:800;color:var(--pl-color-teal)">Confirmar = activar Pro (mock)</p>
+        </div>
+        <div class="serrated bot"></div>
+      </div>
+      <button type="button" class="btn primary full" id="btn-paywall-confirm">Confirmar y activar Pro</button>
+      <p class="err" id="paywall-err" role="alert"></p>
+    </section>
+
+    <!-- RG TIPS -->
+    <section class="screen" data-route="rg-tips">
+      <div class="status"><span>9:41</span><span>●●●</span><span>100%</span></div>
+      <header class="topbar">
+        <button type="button" class="btn ghost icon-btn" id="btn-back-rg-tips" style="padding:.35rem .55rem" aria-label="Volver">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15 6l-6 6 6 6"/></svg>
+        </button>
+        <h2>Juego responsable</h2>
+        <span></span>
+      </header>
+      <div class="legal">
+        <p><strong>PulsoLoto no es una casa de apuestas.</strong> Usa la app con moderación y solo si eres mayor de 18 años.</p>
+        <ul style="text-align:left;padding-left:1.2rem;line-height:1.5">
+          <li>Define un límite de gasto semanal en tu perfil y respétalo.</li>
+          <li>Activa una pausa de 24 h si necesitas un descanso; bloqueará generar semillas.</li>
+          <li>No persigas pérdidas ni gastes más de lo que puedes permitirte.</li>
+          <li>Si el juego afecta tu bienestar, busca ayuda profesional en Colombia.</li>
+        </ul>
+        <p class="disclaimer">Línea orientación juego responsable (referencia): consulta recursos oficiales de tu ciudad.</p>
+      </div>
+    </section>
+
+    <!-- INCIDENCE / KILL SWITCH -->
+    <section class="screen" data-route="incidence-down">
+      <div class="gate">
+        <h2 class="serif">Servicio limitado</h2>
+        <p class="sub" id="incidence-down-copy">Generación suspendida por incidencia.</p>
+        <button type="button" class="btn ghost full" id="btn-incidence-back">Volver al inicio</button>
+      </div>
+    </section>
+
+    <!-- ALERTS -->
+    <section class="screen" data-route="alerts">
+      <div class="status"><span>9:41</span><span>●●●</span><span>100%</span></div>
+      <header class="topbar">
+        <button type="button" class="btn ghost icon-btn" id="btn-back-alerts" style="padding:.35rem .55rem" aria-label="Volver">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15 6l-6 6 6 6"/></svg>
+        </button>
+        <h2>Alertas</h2>
+        <button type="button" class="btn link" id="btn-alerts-mark-all" style="font-size:.75rem;padding:.25rem">Leer todo</button>
+      </header>
+      <p class="sub">Centro de avisos in-app. Las categorías silenciadas no aparecen aquí.</p>
+      <div id="alerts-list" class="alerts-list"></div>
+      <p class="sub disclaimer" id="alerts-empty" hidden>No hay alertas visibles. Revisa preferencias en Perfil.</p>
+    </section>
+
+    <!-- RG PAUSE BLOCK -->
+    <section class="screen" data-route="rg-paused">
+      <div class="gate">
+        <h2 class="serif">Pausa activa</h2>
+        <p class="sub">Elegiste una pausa de 24 horas. No puedes generar semillas hasta que termine.</p>
+        <p class="sub" id="rg-pause-until">—</p>
+        <button type="button" class="btn ghost full" id="btn-rg-paused-back">Volver al inicio</button>
+      </div>
+    </section>
+
+    <!-- TICKETS LIST -->
+    <section class="screen" data-route="tickets">
+      <div class="status"><span>9:41</span><span>●●●</span><span>100%</span></div>
+      <h2 style="padding-top:8px">Mis tickets</h2>
+      <div id="tickets-wrap">
+        <label for="ticket-lottery-filter">Filtrar por lotería</label>
+        <select id="ticket-lottery-filter" class="select-full"></select>
+        <p class="sub disclaimer">Tickets locales; incluyen lotería de referencia (demo).</p>
+        <div id="tickets-empty" class="tickets-empty on">
+          <p class="sub">Aún no tienes tickets guardados.</p>
+          <button type="button" class="btn primary full" id="btn-tickets-empty-cta">Generar mi primera semilla</button>
+        </div>
+        <div id="ticket-list"></div>
+      </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section class="screen" data-route="profile">
+      <div class="status"><span>9:41</span><span>●●●</span><span>100%</span></div>
+      <header class="topbar">
+        <button type="button" class="btn ghost icon-btn" id="btn-back-profile" style="padding:.35rem .55rem" aria-label="Volver">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15 6l-6 6 6 6"/></svg>
+        </button>
+        <h2>Perfil</h2>
+        <span></span>
+      </header>
+      <div class="card" id="profile-card">
+        <p class="eyebrow">CUENTA</p>
+        <p><strong id="profile-email">—</strong></p>
+        <p class="sub" id="profile-tier">—</p>
+        <p class="disclaimer" id="profile-delete-status"></p>
+      </div>
+      <div class="card" id="profile-plan-card">
+        <p class="eyebrow">PLAN</p>
+        <p><strong id="profile-plan-name">Gratis</strong> <span class="sub" id="profile-plan-price">$0</span></p>
+        <p class="sub" id="profile-plan-since"></p>
+        <button type="button" class="btn primary full" id="btn-upgrade-pro" style="margin-top:8px">Subir a Pro</button>
+        <button type="button" class="btn ghost full" id="btn-cancel-pro" style="display:none;margin-top:8px">Cancelar Pro</button>
+      </div>
+      <div class="card" id="profile-notif-card">
+        <p class="eyebrow">NOTIFICACIONES</p>
+        <p class="sub" id="push-permission-hint">Push FCM (demo): activa permiso y categorías; las silenciadas no llegan por push ni al centro.</p>
+        <p class="sub" id="push-permission-status"></p>
+        <button type="button" class="btn ghost full" id="btn-push-enable" style="margin-bottom:8px">Activar notificaciones push (demo)</button>
+        <label class="pref-row"><span>Silenciar recordatorios de sorteo</span><input type="checkbox" data-alert-mute="draw_reminder"/></label>
+        <label class="pref-row"><span>Silenciar sistema</span><input type="checkbox" data-alert-mute="system"/></label>
+        <label class="pref-row"><span>Silenciar juego responsable</span><input type="checkbox" data-alert-mute="rg"/></label>
+        <label class="pref-row"><span>Silenciar novedades</span><input type="checkbox" data-alert-mute="marketing"/></label>
+        <button type="button" class="btn link full" id="btn-profile-open-alerts" style="margin-top:6px">Ver centro de alertas</button>
+      </div>
+      <div class="card" id="profile-rg-card">
+        <p class="eyebrow">JUEGO RESPONSABLE</p>
+        <p class="sub" id="profile-rg-pause-status"></p>
+        <label for="rg-spend-limit">Límite de gasto semanal (COP, opcional)</label>
+        <input id="rg-spend-limit" type="number" min="0" step="1000" placeholder="Sin límite" inputmode="numeric"/>
+        <button type="button" class="btn ghost full" id="btn-rg-save-limit" style="margin-top:8px">Guardar límite</button>
+        <button type="button" class="btn ghost full" id="btn-rg-pause-24">Pausa 24 horas</button>
+        <button type="button" class="btn link full" id="btn-rg-tips">Consejos de juego responsable</button>
+      </div>
+      <button type="button" class="btn primary full" id="btn-profile-logout" style="display:none">Cerrar sesión</button>
+      <button type="button" class="btn ghost full" id="btn-profile-login">Iniciar sesión</button>
+      <div class="card">
+        <p class="eyebrow">LEGAL</p>
+        <p><a class="link" href="legal/terminos.html">Términos de uso</a></p>
+        <p><a class="link" href="legal/privacidad.html">Política de privacidad (Ley 1581)</a></p>
+      </div>
+      <button type="button" class="btn ghost full" id="btn-delete-request">Solicitar eliminación de cuenta</button>
+      <p class="disclaimer">Invitado: uso local. Registrado: preparado para sincronización (Firebase en ola futura).</p>
+    </section>
+
+    <nav class="nav" id="nav" style="display:none">
+      <button type="button" data-nav="home" class="on">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M4 10.5L12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z"/></svg>
+        <span>Inicio</span>
+      </button>
+      <button type="button" data-nav="hub">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M4 6h16M4 12h16M4 18h10"/></svg>
+        <span>Loterías</span>
+      </button>
+      <button type="button" data-nav="gen">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle fill="none" stroke="currentColor" stroke-width="1.5" cx="12" cy="12" r="5"/></svg>
+        <span>Generar</span>
+      </button>
+      <button type="button" data-nav="tickets">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M6 4h12a2 2 0 0 1 2 2v3H4V6a2 2 0 0 1 2-2z"/><path fill="none" stroke="currentColor" stroke-width="1.5" d="M4 9h16v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path fill="none" stroke="currentColor" stroke-width="1.5" d="M9 13h6"/></svg>
+        <span>Mis tickets</span>
+      </button>
+      <button type="button" data-nav="profile">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M20 21v-1a5 5 0 0 0-5-5H9a5 5 0 0 0-5 5v1"/><circle fill="none" stroke="currentColor" stroke-width="1.5" cx="12" cy="8" r="3.5"/></svg>
+        <span>Perfil</span>
+      </button>
+    </nav>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <div class="modal-backdrop" id="modal-backdrop" hidden></div>
+  <dialog class="modal" id="modal-register" aria-labelledby="modal-register-title">
+    <h3 id="modal-register-title">Crear cuenta</h3>
+    <p class="sub">Usamos tu año de nacimiento ya verificado cuando está disponible.</p>
+    <label for="reg-email">Correo electrónico</label>
+    <input id="reg-email" type="email" autocomplete="email" placeholder="tu@correo.com"/>
+    <label for="reg-dob-year">Año de nacimiento</label>
+    <input id="reg-dob-year" type="number" min="1900" max="2010" placeholder="AAAA" inputmode="numeric"/>
+    <p class="err" id="reg-err" role="alert"></p>
+    <button type="button" class="btn primary full" id="btn-reg-submit">Registrarme</button>
+    <button type="button" class="btn ghost full" data-modal-close>Cancelar</button>
+  </dialog>
+  <dialog class="modal" id="modal-login" aria-labelledby="modal-login-title">
+    <h3 id="modal-login-title">Iniciar sesión</h3>
+    <label for="login-email">Correo electrónico</label>
+    <input id="login-email" type="email" autocomplete="email" placeholder="tu@correo.com"/>
+    <p class="err" id="login-err" role="alert"></p>
+    <button type="button" class="btn primary full" id="btn-login-submit">Entrar</button>
+    <button type="button" class="btn ghost full" data-modal-close>Cancelar</button>
+  </dialog>
+
+  <script src="js/pulse-engine.js"></script>
+  <script src="js/age-gate.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/firebase-adapter.js"></script>
+  <script src="js/sync.js"></script>
+  <script src="js/geo.js"></script>
+  <script src="js/plans.js"></script>
+  <script src="js/payments.js"></script>
+  <script src="js/alerts.js"></script>
+  <script src="js/push.js"></script>
+  <script src="js/incidence.js"></script>
+  <script src="js/hub.js"></script>
+  <script src="js/ocr-stub.js"></script>
+  <script src="js/match-stub.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/sentry-stub.js"></script>
+  <script>
+    document.getElementById('tk-fecha').textContent =
+      'Fecha: ' + new Date().toLocaleString('es-CO');
+  </script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js', { scope: './' }).catch(function () {});
+    }
+  </script>
+</body>
+</html>

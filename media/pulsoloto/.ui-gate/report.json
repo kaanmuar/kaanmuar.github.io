@@ -1,0 +1,59 @@
+{
+  "tool": "ui-gate",
+  "version": "1.0.0",
+  "createdAt": 1797143486754,
+  "browser": "chrome 158.0.8127.108",
+  "design": {
+    "file": "media/pulsoloto/DESIGN.md",
+    "summary": "empty tokens block"
+  },
+  "fail": [],
+  "pages": [
+    {
+      "target": "media/pulsoloto/_gate-home.html",
+      "title": "",
+      "breakpoints": [
+        390
+      ],
+      "screenshots": [],
+      "notes": []
+    }
+  ],
+  "notes": [],
+  "summary": {
+    "status": "pass",
+    "findings": 1,
+    "failing": 0,
+    "warnings": 1,
+    "info": 0,
+    "byCategory": {
+      "wcag": 0,
+      "tokens": 0,
+      "claims": 0,
+      "slop": 1,
+      "layout": 0
+    },
+    "pages": 1,
+    "breakpoints": [
+      390
+    ]
+  },
+  "findings": [
+    {
+      "check": "slop",
+      "level": "heuristic",
+      "category": "slop",
+      "rule": "heuristic:glass",
+      "selector": "body > div.screen-ui.home > nav.bottom-nav",
+      "message": "Glass panel: backdrop-filter blur(12px) (threshold: 0 allowed)",
+      "evidence": "",
+      "source": "https://georgehanu.github.io/slop-proof-ui/04-the-slop-detector.html#gradients-and-glass",
+      "page": "media/pulsoloto/_gate-home.html",
+      "breakpoint": 390,
+      "breakpoints": [
+        390
+      ],
+      "severity": "warn"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+	"projectId": "pulsoloto-demo",
+	"apiKey": "AIzaSy_DEMO_REPLACE_ME",
+	"authDomain": "pulsoloto-demo.firebaseapp.com",
+	"storageBucket": "pulsoloto-demo.appspot.com",
+	"messagingSenderId": "000000000000",
+	"appId": "1:000000000000:web:demo000000000000",
+	"provider": "local",
+	"emulator": {
+		"authHost": "127.0.0.1",
+		"authPort": 9099,
+		"firestoreHost": "127.0.0.1",
+		"firestorePort": 8080,
+		"authUrl": "http://127.0.0.1:9099",
+		"firestoreUrl": "http://127.0.0.1:8080"
+	},
+	"runtimeFlags": {
+		"__PL_FIREBASE_EMULATOR__": "Set to 1 in index or QA to load firebase-loader.js (CDN SDK + emulators)",
+		"pl.firebase.provider": "local | emulator — W8 localStorage mock; use emulator for PulsoSync without live Firebase"
+	}
+}
