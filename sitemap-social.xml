@@ -470,6 +470,11 @@
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-26/feed/03-u-sistemaeso-com-br.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://carlosandmunoz.com/social/pick/axe-core-playwright-on-a-next-js-16-landing-page-a-2-17-1-he.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <image:image><image:loc>https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fqtfhx3tm2hq7z39enrh7.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://carlosandmunoz.com/social/runs-100/71-ecopetrol.html</loc>
     <lastmod>2026-12-26</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/runs-100/feed/71-ecopetrol.jpg</image:loc></image:image>
@@ -950,6 +955,11 @@
     <image:image><image:loc>https://calendar.perfplanet.com/wp-content/uploads/2026/12/alex-og.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://carlosandmunoz.com/social/pick/all-seos-want-for-christmas-6-more-things-from-google-via-se.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <image:image><image:loc>https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/google-christmas-wish-list-2700330773.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://carlosandmunoz.com/social/pick/cve-2026-102343-chrome-devtools-axi-dns-rebinding-against-th.html</loc>
     <lastmod>2026-12-25</lastmod>
     <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
@@ -958,6 +968,56 @@
     <loc>https://carlosandmunoz.com/social/pick/cve-2026-145156-sanitize-html-smil-attributename-extra-colon.html</loc>
     <lastmod>2026-12-25</lastmod>
     <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-152641-contao-stored-cross-site-scripting-via-the-c.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-154431-hono-aws-lambda-adapters-put-the-host-header.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-61787-openam-has-open-redirect-in-saml2-idff-idp-di.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-63487-openam-ldap-injection-in-entitlement-rest-api.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-81874-keyguard-express-has-cross-tenant-authorizati.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-85735-mcp-shell-server-allowlisted-git-permits-arbi.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/fix-me-fix-me-not-debugging-cls-with-ai-agents.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <image:image><image:loc>https://calendar.perfplanet.com/images/2026/ivaylo/before-after-trace.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/how-we-simulated-1-3-million-golden-cookies-with-playwright.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <image:image><image:loc>https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fmk2xosgdmc2splmufdg0.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/i-cut-the-playwright-docker-image-from-1-gb-to-320-mb.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <image:image><image:loc>https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F5xqssdvg2nk7hfnaswbk.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/llms-txt-markdown-docusaurus.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <image:image><image:loc>https://habrastorage.org/extt/54/c0/56/54c05666dae782603e2e3870a95c0975.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/pick/vercel-drives-are-now-accessible-without-a-sandbox.html</loc>

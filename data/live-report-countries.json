@@ -1416,6 +1416,19 @@
    ],
    "at": "2026-12-25"
   },
+  "anwaltklammer.com": {
+   "country": "AT",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry AT",
+    "schema.org addressCountry AT (legal/contact page)",
+    "phone +43-1-890-72-42",
+    "phone +43-1-890-72-42 (legal/contact page)"
+   ],
+   "at": "2026-12-26"
+  },
   "aoutrafacedalua.com": {
    "country": "PT",
    "scope": "country",
@@ -2919,6 +2932,19 @@
     "in the CrUX top sites of BH only (and 10 more)"
    ],
    "at": "2026-11-09"
+  },
+  "blaguss.com": {
+   "country": "AT",
+   "scope": "country",
+   "confidence": 0.87,
+   "by": "signals",
+   "evidence": [
+    "Firmenbuch printed (legal/contact page)",
+    "phone +43506550",
+    "phone +43506550 (legal/contact page)",
+    "written in de, spoken in AT"
+   ],
+   "at": "2026-12-26"
   },
   "blisseventos.net": {
    "country": "AR",
@@ -10533,6 +10559,19 @@
    ],
    "at": "2026-11-09"
   },
+  "german-course-vienna.com": {
+   "country": "AT",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry AT",
+    "Firmenbuch printed (legal/contact page)",
+    "phone +43 676 7166189",
+    "phone +436767166189 (legal/contact page)"
+   ],
+   "at": "2026-12-26"
+  },
   "get-moment.com": {
    "country": "AS",
    "scope": "country",
@@ -11297,6 +11336,19 @@
     "prices in PEN"
    ],
    "at": "2026-11-17"
+  },
+  "haareszeiten.com": {
+   "country": "DE",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry DE",
+    "schema.org addressCountry DE (legal/contact page)",
+    "phone +49-304-405-0002",
+    "phone +49-304-405-0002 (legal/contact page)"
+   ],
+   "at": "2026-12-26"
   },
   "hadawebshop.hu": {
    "country": "HU",
@@ -13356,6 +13408,19 @@
    ],
    "at": "2026-11-10"
   },
+  "k47.wien": {
+   "country": "AT",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    ".wien is a city or region ending",
+    "Firmenbuch printed (legal/contact page)",
+    "phone +43 1 22 600 28",
+    "phone +43 1 22 600 28 (legal/contact page)"
+   ],
+   "at": "2026-12-26"
+  },
   "kabinedasnovinhas.com": {
    "country": "BR",
    "scope": "country",
@@ -13502,6 +13567,19 @@
     "in the CrUX top sites of GT only"
    ],
    "at": "2026-11-09"
+  },
+  "keusch.com": {
+   "country": "AT",
+   "scope": "country",
+   "confidence": 0.9,
+   "by": "signals",
+   "evidence": [
+    "phone +43 1 330 34 47 - 0",
+    "phone +43 1 330 34 47 - 0 (legal/contact page)",
+    "address names AT (legal/contact page)",
+    "RDAP registrant in AT"
+   ],
+   "at": "2026-12-26"
   },
   "kinderpluszahnarzt.berlin": {
    "country": "DE",
@@ -13778,6 +13856,16 @@
     "locale de-DE"
    ],
    "at": "2026-11-09"
+  },
+  "krypt.bar": {
+   "country": "AT",
+   "scope": "country",
+   "confidence": 0.85,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry AT"
+   ],
+   "at": "2026-12-26"
   },
   "kubernetes.io": {
    "country": "",
@@ -14876,6 +14964,19 @@
    ],
    "at": "2026-11-15"
   },
+  "lumia.wien": {
+   "country": "AT",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    ".wien is a city or region ending",
+    "Firmenbuch printed (legal/contact page)",
+    "phone +436701832299",
+    "phone +436701832299 (legal/contact page)"
+   ],
+   "at": "2026-12-26"
+  },
   "luottruyen17.com": {
    "country": "VN",
    "scope": "country",
@@ -15934,6 +16035,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-16"
+  },
+  "mirage.wien": {
+   "country": "AT",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    ".wien is a city or region ending",
+    "Firmenbuch printed (legal/contact page)",
+    "phone +43 1 377 1826",
+    "phone +43 1 377 1826 (legal/contact page)"
+   ],
+   "at": "2026-12-26"
   },
   "mirandaanalitica.com": {
    "country": "EC",
@@ -18293,6 +18407,19 @@
    ],
    "at": "2026-12-19"
   },
+  "paulafj.com": {
+   "country": "AT",
+   "scope": "country",
+   "confidence": 0.91,
+   "by": "signals",
+   "evidence": [
+    "Firmenbuch printed (legal/contact page)",
+    "address names AT (legal/contact page)",
+    "RDAP registrant in AT",
+    "written in de, spoken in AT"
+   ],
+   "at": "2026-12-26"
+  },
   "payex.com": {
    "country": "SE",
    "scope": "country",
@@ -19251,6 +19378,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-10"
+  },
+  "popp-kretschmer.com": {
+   "country": "AT",
+   "scope": "country",
+   "confidence": 0.93,
+   "by": "signals",
+   "evidence": [
+    "Firmenbuch printed (legal/contact page)",
+    "phone +43 1 512 78 01 (legal/contact page)",
+    "address names AT (legal/contact page)",
+    "written in de, spoken in AT"
+   ],
+   "at": "2026-12-26"
   },
   "populiweb.com": {
    "country": "US",

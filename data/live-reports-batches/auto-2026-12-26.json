@@ -1,83 +1,15 @@
 {
  "batch": "auto-2026-12-26",
- "at": "2026-12-26T00:24:44.677Z",
+ "at": "2026-12-26T11:05:52.973Z",
  "posts": [
   {
-   "id": "u-sisodental-com-ar",
-   "host": "sisodental.com.ar",
+   "id": "u-skynewsarabia-com",
+   "host": "skynewsarabia.com",
    "title": [
-    "sisodental.com.ar: {overall}.",
-    "*What slipped: schema fields.*"
+    "skynewsarabia.com: {overall}.",
+    "*Start here: form labels.*"
    ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 20 structured data items miss a property Google expects.",
-   "action": "Fill the required properties of each JSON-LD type, then test it in the Rich Results Test.",
-   "tags": [
-    "StructuredData",
-    "SEO",
-    "GEO"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-26T00:04:26.857Z",
-   "pages": 20,
-   "overall": 52,
-   "areas": {
-    "SEO": 64,
-    "GEO": 77,
-    "Analytics": 62,
-    "Security": 8,
-    "Accessibility": 37,
-    "Performance": 77
-   },
-   "fixLines": [
-    "// CT-04: Structured data on sisodental.com.ar…",
-    "await page.goto(BASE + \"/\");",
-    "expect(found).toBeGreaterThanOrEqual(1);"
-   ],
-   "caseId": "CT-04",
-   "status": "pending"
-  },
-  {
-   "id": "u-sistecredito-com",
-   "host": "sistecredito.com",
-   "title": [
-    "sistecredito.com: {overall}.",
-    "*First fix: real-user speed.*"
-   ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But core Web Vitals fail for real visitors.",
-   "action": "Start with the largest image on the first screen: size it, compress it, and preload it.",
-   "tags": [
-    "WebPerformance",
-    "CoreWebVitals",
-    "LCP"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-26T00:05:15.575Z",
-   "pages": 20,
-   "overall": 56,
-   "areas": {
-    "SEO": 67,
-    "GEO": 80,
-    "Analytics": 100,
-    "Security": 0,
-    "Accessibility": 70,
-    "Performance": 40
-   },
-   "fixLines": [
-    "// VIS-01: Images on www.sistecredito.com reserve…",
-    "await page.goto(BASE + \"/\");",
-    "expect(found).toBe(0);"
-   ],
-   "caseId": "VIS-01",
-   "status": "pending"
-  },
-  {
-   "id": "u-sistemaeso-com-br",
-   "host": "sistemaeso.com.br",
-   "title": [
-    "sistemaeso.com.br: {overall}.",
-    "*First fix: form labels.*"
-   ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 192 form controls have no label.",
+   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But 12 form controls have no label.",
    "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
    "tags": [
     "Accessibility",
@@ -85,67 +17,97 @@
     "A11y"
    ],
    "scope": "Requested",
-   "fetchedAt": "2026-12-26T00:05:39.087Z",
+   "fetchedAt": "2026-12-26T00:22:56.833Z",
    "pages": 20,
-   "overall": 36,
+   "overall": 52,
    "areas": {
-    "SEO": 39,
-    "GEO": 77,
-    "Analytics": 21,
-    "Security": 0,
-    "Accessibility": 0,
-    "Performance": 85
+    "SEO": 54,
+    "GEO": 85,
+    "Analytics": 28,
+    "Security": 30,
+    "Accessibility": 36,
+    "Performance": 77
    },
    "fixLines": [
-    "// FM-01: Fields on sistemaeso.com.br/contato…",
-    "await page.goto(BASE + \"/contato\");",
+    "// FM-01: Fields on www.skynewsarabia.com have…",
+    "await page.goto(BASE + \"/\");",
     "expect(found).toBe(0);"
    ],
    "caseId": "FM-01",
    "status": "pending"
   },
   {
-   "id": "u-sistemaisis-com",
-   "host": "sistemaisis.com",
+   "id": "u-sliwn-com",
+   "host": "sliwn.com",
    "title": [
-    "sistemaisis.com: {overall}.",
-    "*The miss: alt text.*"
+    "sliwn.com: {overall}.",
+    "*What slipped: pinch-zoom.*"
    ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 16 images have no alt attribute.",
-   "action": "Describe what each image shows in its alt attribute, and use alt=\"\" on purely decorative ones.",
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But the viewport stops people from zooming.",
+   "action": "Remove maximum-scale and user-scalable=no from the viewport tag. People need to zoom.",
+   "tags": [
+    "Accessibility",
+    "Zoom",
+    "MobileUX"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-26T00:23:51.018Z",
+   "pages": 3,
+   "overall": 65,
+   "areas": {
+    "SEO": 62,
+    "GEO": 77,
+    "Analytics": 97,
+    "Security": 16,
+    "Accessibility": 62,
+    "Performance": 94
+   },
+   "fixLines": [
+    "Remove user-scalable=no and maximum-scale from the viewport tag."
+   ],
+   "caseId": "",
+   "status": "pending"
+  },
+  {
+   "id": "u-smakosze-pl",
+   "host": "smakosze.pl",
+   "title": [
+    "smakosze.pl: {overall}.",
+    "*What slipped: button names.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But buttons must have discernible text.",
+   "action": "Give every button text or an aria-label, so a screen reader can announce it.",
    "tags": [
     "Accessibility",
     "A11y",
     "WebDev"
    ],
    "scope": "Requested",
-   "fetchedAt": "2026-12-26T00:06:07.756Z",
-   "pages": 16,
-   "overall": 54,
+   "fetchedAt": "2026-12-26T00:24:12.369Z",
+   "pages": 20,
+   "overall": 53,
    "areas": {
-    "SEO": 59,
-    "GEO": 88,
-    "Analytics": 48,
-    "Security": 54,
-    "Accessibility": 20,
-    "Performance": 55
+    "SEO": 70,
+    "GEO": 85,
+    "Analytics": 31,
+    "Security": 22,
+    "Accessibility": 36,
+    "Performance": 77
    },
    "fixLines": [
-    "// A11Y-01: Images on www.sistemaisis.com expose a…",
-    "await page.goto(BASE + \"/\");",
-    "expect(found).toBe(0);"
+    "Give each icon button visible text or an aria-label."
    ],
-   "caseId": "A11Y-01",
+   "caseId": "",
    "status": "pending"
   },
   {
-   "id": "u-sistemasperuweb-com",
-   "host": "sistemasperuweb.com",
+   "id": "u-smarabio-is",
+   "host": "smarabio.is",
    "title": [
-    "sistemasperuweb.com: {overall}.",
-    "*The miss: the page language.*"
+    "smarabio.is: {overall}.",
+    "*What slipped: the page language.*"
    ],
-   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But the start page does not declare its language.",
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But the start page does not declare its language.",
    "action": "Set lang on the html element, so screen readers pronounce the page in the right language.",
    "tags": [
     "Accessibility",
@@ -153,19 +115,19 @@
     "A11y"
    ],
    "scope": "Requested",
-   "fetchedAt": "2026-12-26T00:06:39.860Z",
-   "pages": 14,
-   "overall": 48,
+   "fetchedAt": "2026-12-26T00:24:41.629Z",
+   "pages": 20,
+   "overall": 49,
    "areas": {
-    "SEO": 37,
-    "GEO": 88,
+    "SEO": 29,
+    "GEO": 69,
     "Analytics": 56,
-    "Security": 0,
-    "Accessibility": 50,
+    "Security": 69,
+    "Accessibility": 0,
     "Performance": 69
    },
    "fixLines": [
-    "// FN-04: The html element on…",
+    "// FN-04: The html element on www.smarabio.is…",
     "await page.goto(BASE + \"/\");",
     "await expect(page.locator(\"html\")).toHaveAttribute(\"lang\", /\\S/);"
    ],
@@ -173,147 +135,109 @@
    "status": "pending"
   },
   {
-   "id": "u-sistemasventilacion-blogspot-com",
-   "host": "sistemasventilacion.blogspot.com",
+   "id": "u-smartds-com-pe",
+   "host": "smartds.com.pe",
    "title": [
-    "Scored {overall} of 100.",
-    "*First fix: the viewport.*"
+    "smartds.com.pe: {overall}.",
+    "*What slipped: duplicate tags.*"
    ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But the start page has no viewport tag.",
-   "action": "Add a width=device-width, initial-scale=1 viewport to every page, so phones do not shrink it.",
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But analytics may count some visits twice.",
+   "action": "Load each measurement tag once, from one place, so every visit counts once.",
    "tags": [
-    "MobileUX",
-    "SEO",
-    "WebDev"
+    "Analytics",
+    "GA4",
+    "Measurement"
    ],
    "scope": "Requested",
-   "fetchedAt": "2026-12-26T00:06:57.908Z",
-   "pages": 2,
-   "overall": 38,
+   "fetchedAt": "2026-12-26T00:25:21.971Z",
+   "pages": 20,
+   "overall": 62,
    "areas": {
-    "SEO": 0,
-    "GEO": 77,
-    "Analytics": 78,
+    "SEO": 78,
+    "GEO": 85,
+    "Analytics": 74,
     "Security": 0,
-    "Accessibility": 3,
+    "Accessibility": 68,
+    "Performance": 83
+   },
+   "fixLines": [
+    "Keep one GA4 property per site and load gtag.js once, or manage it only inside Tag Manager."
+   ],
+   "caseId": "",
+   "status": "pending"
+  },
+  {
+   "id": "u-smartfit-cl",
+   "host": "smartfit.cl",
+   "title": [
+    "smartfit.cl: {overall}.",
+    "*The gap: pinch-zoom.*"
+   ],
+   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But the viewport stops people from zooming.",
+   "action": "Remove maximum-scale and user-scalable=no from the viewport tag. People need to zoom.",
+   "tags": [
+    "Accessibility",
+    "Zoom",
+    "MobileUX"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-26T00:30:36.502Z",
+   "pages": 20,
+   "overall": 40,
+   "areas": {
+    "SEO": 69,
+    "GEO": 77,
+    "Analytics": 8,
+    "Security": 0,
+    "Accessibility": 0,
     "Performance": 85
    },
    "fixLines": [
-    "// MB-01: sistemasventilacion.blogspot.com holds…",
-    "await page.setViewportSize({ width: 390, height: 844 });",
-    "await page.goto(BASE + \"/\");",
-    "expect(overflow).toBeLessThanOrEqual(1);"
+    "Remove user-scalable=no and maximum-scale from the viewport tag."
    ],
-   "caseId": "MB-01",
+   "caseId": "",
    "status": "pending"
   },
   {
-   "id": "u-sisvaa-com",
-   "host": "sisvaa.com",
+   "id": "u-smartfit-com-ar",
+   "host": "smartfit.com.ar",
    "title": [
-    "sisvaa.com: {overall}.",
-    "*First fix: measurement.*"
+    "smartfit.com.ar: {overall}.",
+    "*What slipped: pinch-zoom.*"
    ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking starts before the visitor chooses.",
-   "action": "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads. Block third-party embeds until the visitor agrees.",
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But the viewport stops people from zooming.",
+   "action": "Remove maximum-scale and user-scalable=no from the viewport tag. People need to zoom.",
    "tags": [
-    "Analytics",
-    "QA",
-    "WebDev"
+    "Accessibility",
+    "Zoom",
+    "MobileUX"
    ],
    "scope": "Requested",
-   "fetchedAt": "2026-12-26T00:08:16.332Z",
-   "pages": 5,
-   "overall": 32,
-   "areas": {
-    "SEO": 75,
-    "GEO": 85,
-    "Analytics": 0,
-    "Security": 8,
-    "Accessibility": 0,
-    "Performance": 24
-   },
-   "fixLines": [
-    "// AN-01: Analytics tags on www.sisvaa.com wait…",
-    "// expect(…) — open the report for the full Playwright sample"
-   ],
-   "caseId": "AN-01",
-   "status": "pending"
-  },
-  {
-   "id": "u-sitio-consorcio-cl",
-   "host": "sitio.consorcio.cl",
-   "title": [
-    "sitio.consorcio.cl: {overall}.",
-    "*Start here: AI crawler access.*"
-   ],
-   "body": "Every page has a title, and model-training crawlers are blocked by choice. But 3 AI answer or search crawlers are blocked.",
-   "action": "Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training crawlers.",
-   "tags": [
-    "GEO",
-    "AISearch",
-    "RobotsTxt"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-26T00:08:48.950Z",
+   "fetchedAt": "2026-12-26T00:30:57.890Z",
    "pages": 20,
    "overall": 49,
    "areas": {
-    "SEO": 67,
-    "GEO": 47,
-    "Analytics": 13,
-    "Security": 53,
-    "Accessibility": 19,
-    "Performance": 85
+    "SEO": 61,
+    "GEO": 85,
+    "Analytics": 16,
+    "Security": 31,
+    "Accessibility": 28,
+    "Performance": 69
    },
    "fixLines": [
-    "// GEO-01: AI answer and search crawlers may read…",
-    "expect(await res.text()).not.toMatch(new RegExp(\"^user-agent:\\\\s*(?:OAI-SearchBot|ChatGP"
+    "Remove user-scalable=no and maximum-scale from the viewport tag."
    ],
-   "caseId": "GEO-01",
+   "caseId": "",
    "status": "pending"
   },
   {
-   "id": "u-siviajo-com",
-   "host": "siviajo.com",
+   "id": "u-smartfit-com-co",
+   "host": "smartfit.com.co",
    "title": [
-    "siviajo.com: {overall}.",
-    "*First fix: AI crawler access.*"
+    "smartfit.com.co: {overall}.",
+    "*First fix: form labels.*"
    ],
-   "body": "Every internal link that was opened answered, and model-training crawlers are blocked by choice. But 1 AI answer or search crawler is blocked.",
-   "action": "Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training crawlers.",
-   "tags": [
-    "GEO",
-    "AISearch",
-    "RobotsTxt"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-26T00:09:51.857Z",
-   "pages": 20,
-   "overall": 32,
-   "areas": {
-    "SEO": 53,
-    "GEO": 47,
-    "Analytics": 0,
-    "Security": 39,
-    "Accessibility": 0,
-    "Performance": 47
-   },
-   "fixLines": [
-    "// GEO-01: AI answer and search crawlers may read…",
-    "expect(await res.text()).not.toMatch(new RegExp(\"^user-agent:\\\\s*(?:OAI-SearchBot|ChatGP"
-   ],
-   "caseId": "GEO-01",
-   "status": "pending"
-  },
-  {
-   "id": "u-sixt-cl",
-   "host": "sixt.cl",
-   "title": [
-    "sixt.cl: {overall}.",
-    "*Start here: form labels.*"
-   ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 19 form controls have no label.",
+   "body": "1 page is kept out of search on purpose, and AI answer and search crawlers may read the start page. But 3 form controls have no label.",
    "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
    "tags": [
     "Accessibility",
@@ -321,93 +245,158 @@
     "A11y"
    ],
    "scope": "Requested",
-   "fetchedAt": "2026-12-26T00:10:20.192Z",
-   "pages": 20,
-   "overall": 48,
+   "fetchedAt": "2026-12-26T00:31:34.446Z",
+   "pages": 12,
+   "overall": 43,
    "areas": {
-    "SEO": 40,
+    "SEO": 61,
     "GEO": 85,
-    "Analytics": 46,
-    "Security": 39,
-    "Accessibility": 0,
-    "Performance": 77
-   },
-   "fixLines": [
-    "// FM-01: Fields on www.sixt.cl have labels",
-    "await page.goto(BASE + \"/\");",
-    "expect(found).toBe(0);"
-   ],
-   "caseId": "FM-01",
-   "status": "pending"
-  },
-  {
-   "id": "u-smartbuy-me-com",
-   "host": "smartbuy-me.com",
-   "title": [
-    "smartbuy-me.com: {overall}.",
-    "*The miss: meta descriptions.*"
-   ],
-   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But 18 pages have no meta description.",
-   "action": "Write a description of about 150 characters for each key page, so you choose the snippet, not the crawler.",
-   "tags": [
-    "SEO",
-    "MetaDescription",
-    "SERP"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-26T00:15:44.880Z",
-   "pages": 20,
-   "overall": 58,
-   "areas": {
-    "SEO": 78,
-    "GEO": 77,
-    "Analytics": 63,
-    "Security": 61,
+    "Analytics": 8,
+    "Security": 31,
     "Accessibility": 0,
     "Performance": 69
    },
    "fixLines": [
-    "// CT-01: The meta description on…",
-    "await page.goto(BASE + \"/\");",
-    "const metas = page.locator('meta[name=\"description\"]');",
-    "expect(description.length).toBeGreaterThanOrEqual(50);",
-    "expect(description.length).toBeLessThanOrEqual(160);"
-   ],
-   "caseId": "CT-01",
-   "status": "pending"
-  },
-  {
-   "id": "u-sixt-com",
-   "host": "sixt.com",
-   "title": [
-    "sixt.com: {overall}.",
-    "*First fix: form labels.*"
-   ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 7 form controls have no label.",
-   "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
-   "tags": [
-    "Accessibility",
-    "Forms",
-    "A11y"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-26T00:16:17.163Z",
-   "pages": 20,
-   "overall": 59,
-   "areas": {
-    "SEO": 48,
-    "GEO": 85,
-    "Analytics": 54,
-    "Security": 69,
-    "Accessibility": 9,
-    "Performance": 85
-   },
-   "fixLines": [
-    "// FM-01: Fields on www.sixt.com have labels",
-    "await page.goto(BASE + \"/\");",
+    "// FM-01: Fields on…",
+    "await page.goto(BASE + \"/fitfriend\");",
     "expect(found).toBe(0);"
    ],
    "caseId": "FM-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-smartsheet-com",
+   "host": "smartsheet.com",
+   "title": [
+    "smartsheet.com: {overall}.",
+    "*Start here: ARIA roles.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But certain ARIA roles must contain particular children.",
+   "action": "Use native HTML elements first. When you use ARIA roles, nest them the way the role requires.",
+   "tags": [
+    "Accessibility",
+    "ARIA",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-26T00:33:07.274Z",
+   "pages": 20,
+   "overall": 61,
+   "areas": {
+    "SEO": 72,
+    "GEO": 85,
+    "Analytics": 46,
+    "Security": 61,
+    "Accessibility": 27,
+    "Performance": 69
+   },
+   "fixLines": [
+    "// Gap: Certain ARIA roles must contain particular…",
+    "Use native HTML elements first. When you use ARIA roles, nest them the w"
+   ],
+   "caseId": "",
+   "status": "pending"
+  },
+  {
+   "id": "u-smcsdn-com",
+   "host": "smcsdn.com",
+   "title": [
+    "smcsdn.com: {overall}.",
+    "*First fix: the page language.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But the start page does not declare its language.",
+   "action": "Set lang on the html element, so screen readers pronounce the page in the right language.",
+   "tags": [
+    "Accessibility",
+    "Lang",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-26T00:33:20.369Z",
+   "pages": 10,
+   "overall": 55,
+   "areas": {
+    "SEO": 53,
+    "GEO": 69,
+    "Analytics": 89,
+    "Security": 0,
+    "Accessibility": 54,
+    "Performance": 85
+   },
+   "fixLines": [
+    "// FN-04: The html element on smcsdn.com…",
+    "await page.goto(BASE + \"/\");",
+    "await expect(page.locator(\"html\")).toHaveAttribute(\"lang\", /\\S/);"
+   ],
+   "caseId": "FN-04",
+   "status": "pending"
+  },
+  {
+   "id": "u-cabinet-dentaire-madeleine-com",
+   "host": "cabinet-dentaire-madeleine.com",
+   "title": [
+    "Scored {overall} of 100.",
+    "*Start here: schema fields.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 17 structured data items miss a property Google expects.",
+   "action": "Fill the required properties of each JSON-LD type, then test it in the Rich Results Test.",
+   "tags": [
+    "StructuredData",
+    "SEO",
+    "GEO"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-26T00:34:20.387Z",
+   "pages": 20,
+   "overall": 70,
+   "areas": {
+    "SEO": 62,
+    "GEO": 77,
+    "Analytics": 100,
+    "Security": 46,
+    "Accessibility": 65,
+    "Performance": 78
+   },
+   "fixLines": [
+    "// CT-04: Structured data on…",
+    "await page.goto(BASE + \"/\");",
+    "expect(found).toBeGreaterThanOrEqual(1);"
+   ],
+   "caseId": "CT-04",
+   "status": "pending"
+  },
+  {
+   "id": "u-smile-jurassic-be",
+   "host": "smile-jurassic.be",
+   "title": [
+    "smile-jurassic.be: {overall}.",
+    "*What slipped: consent.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking tags load with no consent tool in the page.",
+   "action": "Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.",
+   "tags": [
+    "Analytics",
+    "Privacy",
+    "GA4"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-26T00:34:47.865Z",
+   "pages": 20,
+   "overall": 64,
+   "areas": {
+    "SEO": 67,
+    "GEO": 88,
+    "Analytics": 67,
+    "Security": 7,
+    "Accessibility": 89,
+    "Performance": 80
+   },
+   "fixLines": [
+    "// PR-03: A consent notice on…",
+    "await page.goto(BASE + \"/\");",
+    "expect(await page.evaluate((wait) => new Promise((resolve) => setTimeout(resolve, wait))"
+   ],
+   "caseId": "PR-03",
    "status": "pending"
   }
  ]

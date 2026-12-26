@@ -1,0 +1,403 @@
+{
+ "batch": "auto-2026-12-26",
+ "at": "2026-12-26T11:05:52.973Z",
+ "posts": [
+  {
+   "id": "u-skynewsarabia-com",
+   "host": "skynewsarabia.com",
+   "title": [
+    "skynewsarabia.com: {overall}.",
+    "*Start here: form labels.*"
+   ],
+   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But 12 form controls have no label.",
+   "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
+   "tags": [
+    "Accessibility",
+    "Forms",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-26T00:22:56.833Z",
+   "pages": 20,
+   "overall": 52,
+   "areas": {
+    "SEO": 54,
+    "GEO": 85,
+    "Analytics": 28,
+    "Security": 30,
+    "Accessibility": 36,
+    "Performance": 77
+   },
+   "fixLines": [
+    "// FM-01: Fields on www.skynewsarabia.com have…",
+    "await page.goto(BASE + \"/\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "FM-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-sliwn-com",
+   "host": "sliwn.com",
+   "title": [
+    "sliwn.com: {overall}.",
+    "*What slipped: pinch-zoom.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But the viewport stops people from zooming.",
+   "action": "Remove maximum-scale and user-scalable=no from the viewport tag. People need to zoom.",
+   "tags": [
+    "Accessibility",
+    "Zoom",
+    "MobileUX"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-26T00:23:51.018Z",
+   "pages": 3,
+   "overall": 65,
+   "areas": {
+    "SEO": 62,
+    "GEO": 77,
+    "Analytics": 97,
+    "Security": 16,
+    "Accessibility": 62,
+    "Performance": 94
+   },
+   "fixLines": [
+    "Remove user-scalable=no and maximum-scale from the viewport tag."
+   ],
+   "caseId": "",
+   "status": "pending"
+  },
+  {
+   "id": "u-smakosze-pl",
+   "host": "smakosze.pl",
+   "title": [
+    "smakosze.pl: {overall}.",
+    "*What slipped: button names.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But buttons must have discernible text.",
+   "action": "Give every button text or an aria-label, so a screen reader can announce it.",
+   "tags": [
+    "Accessibility",
+    "A11y",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-26T00:24:12.369Z",
+   "pages": 20,
+   "overall": 53,
+   "areas": {
+    "SEO": 70,
+    "GEO": 85,
+    "Analytics": 31,
+    "Security": 22,
+    "Accessibility": 36,
+    "Performance": 77
+   },
+   "fixLines": [
+    "Give each icon button visible text or an aria-label."
+   ],
+   "caseId": "",
+   "status": "pending"
+  },
+  {
+   "id": "u-smarabio-is",
+   "host": "smarabio.is",
+   "title": [
+    "smarabio.is: {overall}.",
+    "*What slipped: the page language.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But the start page does not declare its language.",
+   "action": "Set lang on the html element, so screen readers pronounce the page in the right language.",
+   "tags": [
+    "Accessibility",
+    "Lang",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-26T00:24:41.629Z",
+   "pages": 20,
+   "overall": 49,
+   "areas": {
+    "SEO": 29,
+    "GEO": 69,
+    "Analytics": 56,
+    "Security": 69,
+    "Accessibility": 0,
+    "Performance": 69
+   },
+   "fixLines": [
+    "// FN-04: The html element on www.smarabio.is…",
+    "await page.goto(BASE + \"/\");",
+    "await expect(page.locator(\"html\")).toHaveAttribute(\"lang\", /\\S/);"
+   ],
+   "caseId": "FN-04",
+   "status": "pending"
+  },
+  {
+   "id": "u-smartds-com-pe",
+   "host": "smartds.com.pe",
+   "title": [
+    "smartds.com.pe: {overall}.",
+    "*What slipped: duplicate tags.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But analytics may count some visits twice.",
+   "action": "Load each measurement tag once, from one place, so every visit counts once.",
+   "tags": [
+    "Analytics",
+    "GA4",
+    "Measurement"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-26T00:25:21.971Z",
+   "pages": 20,
+   "overall": 62,
+   "areas": {
+    "SEO": 78,
+    "GEO": 85,
+    "Analytics": 74,
+    "Security": 0,
+    "Accessibility": 68,
+    "Performance": 83
+   },
+   "fixLines": [
+    "Keep one GA4 property per site and load gtag.js once, or manage it only inside Tag Manager."
+   ],
+   "caseId": "",
+   "status": "pending"
+  },
+  {
+   "id": "u-smartfit-cl",
+   "host": "smartfit.cl",
+   "title": [
+    "smartfit.cl: {overall}.",
+    "*The gap: pinch-zoom.*"
+   ],
+   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But the viewport stops people from zooming.",
+   "action": "Remove maximum-scale and user-scalable=no from the viewport tag. People need to zoom.",
+   "tags": [
+    "Accessibility",
+    "Zoom",
+    "MobileUX"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-26T00:30:36.502Z",
+   "pages": 20,
+   "overall": 40,
+   "areas": {
+    "SEO": 69,
+    "GEO": 77,
+    "Analytics": 8,
+    "Security": 0,
+    "Accessibility": 0,
+    "Performance": 85
+   },
+   "fixLines": [
+    "Remove user-scalable=no and maximum-scale from the viewport tag."
+   ],
+   "caseId": "",
+   "status": "pending"
+  },
+  {
+   "id": "u-smartfit-com-ar",
+   "host": "smartfit.com.ar",
+   "title": [
+    "smartfit.com.ar: {overall}.",
+    "*What slipped: pinch-zoom.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But the viewport stops people from zooming.",
+   "action": "Remove maximum-scale and user-scalable=no from the viewport tag. People need to zoom.",
+   "tags": [
+    "Accessibility",
+    "Zoom",
+    "MobileUX"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-26T00:30:57.890Z",
+   "pages": 20,
+   "overall": 49,
+   "areas": {
+    "SEO": 61,
+    "GEO": 85,
+    "Analytics": 16,
+    "Security": 31,
+    "Accessibility": 28,
+    "Performance": 69
+   },
+   "fixLines": [
+    "Remove user-scalable=no and maximum-scale from the viewport tag."
+   ],
+   "caseId": "",
+   "status": "pending"
+  },
+  {
+   "id": "u-smartfit-com-co",
+   "host": "smartfit.com.co",
+   "title": [
+    "smartfit.com.co: {overall}.",
+    "*First fix: form labels.*"
+   ],
+   "body": "1 page is kept out of search on purpose, and AI answer and search crawlers may read the start page. But 3 form controls have no label.",
+   "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
+   "tags": [
+    "Accessibility",
+    "Forms",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-26T00:31:34.446Z",
+   "pages": 12,
+   "overall": 43,
+   "areas": {
+    "SEO": 61,
+    "GEO": 85,
+    "Analytics": 8,
+    "Security": 31,
+    "Accessibility": 0,
+    "Performance": 69
+   },
+   "fixLines": [
+    "// FM-01: Fields on…",
+    "await page.goto(BASE + \"/fitfriend\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "FM-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-smartsheet-com",
+   "host": "smartsheet.com",
+   "title": [
+    "smartsheet.com: {overall}.",
+    "*Start here: ARIA roles.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But certain ARIA roles must contain particular children.",
+   "action": "Use native HTML elements first. When you use ARIA roles, nest them the way the role requires.",
+   "tags": [
+    "Accessibility",
+    "ARIA",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-26T00:33:07.274Z",
+   "pages": 20,
+   "overall": 61,
+   "areas": {
+    "SEO": 72,
+    "GEO": 85,
+    "Analytics": 46,
+    "Security": 61,
+    "Accessibility": 27,
+    "Performance": 69
+   },
+   "fixLines": [
+    "// Gap: Certain ARIA roles must contain particular…",
+    "Use native HTML elements first. When you use ARIA roles, nest them the w"
+   ],
+   "caseId": "",
+   "status": "pending"
+  },
+  {
+   "id": "u-smcsdn-com",
+   "host": "smcsdn.com",
+   "title": [
+    "smcsdn.com: {overall}.",
+    "*First fix: the page language.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But the start page does not declare its language.",
+   "action": "Set lang on the html element, so screen readers pronounce the page in the right language.",
+   "tags": [
+    "Accessibility",
+    "Lang",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-26T00:33:20.369Z",
+   "pages": 10,
+   "overall": 55,
+   "areas": {
+    "SEO": 53,
+    "GEO": 69,
+    "Analytics": 89,
+    "Security": 0,
+    "Accessibility": 54,
+    "Performance": 85
+   },
+   "fixLines": [
+    "// FN-04: The html element on smcsdn.com…",
+    "await page.goto(BASE + \"/\");",
+    "await expect(page.locator(\"html\")).toHaveAttribute(\"lang\", /\\S/);"
+   ],
+   "caseId": "FN-04",
+   "status": "pending"
+  },
+  {
+   "id": "u-cabinet-dentaire-madeleine-com",
+   "host": "cabinet-dentaire-madeleine.com",
+   "title": [
+    "Scored {overall} of 100.",
+    "*Start here: schema fields.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 17 structured data items miss a property Google expects.",
+   "action": "Fill the required properties of each JSON-LD type, then test it in the Rich Results Test.",
+   "tags": [
+    "StructuredData",
+    "SEO",
+    "GEO"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-26T00:34:20.387Z",
+   "pages": 20,
+   "overall": 70,
+   "areas": {
+    "SEO": 62,
+    "GEO": 77,
+    "Analytics": 100,
+    "Security": 46,
+    "Accessibility": 65,
+    "Performance": 78
+   },
+   "fixLines": [
+    "// CT-04: Structured data on…",
+    "await page.goto(BASE + \"/\");",
+    "expect(found).toBeGreaterThanOrEqual(1);"
+   ],
+   "caseId": "CT-04",
+   "status": "pending"
+  },
+  {
+   "id": "u-smile-jurassic-be",
+   "host": "smile-jurassic.be",
+   "title": [
+    "smile-jurassic.be: {overall}.",
+    "*What slipped: consent.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking tags load with no consent tool in the page.",
+   "action": "Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.",
+   "tags": [
+    "Analytics",
+    "Privacy",
+    "GA4"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-26T00:34:47.865Z",
+   "pages": 20,
+   "overall": 64,
+   "areas": {
+    "SEO": 67,
+    "GEO": 88,
+    "Analytics": 67,
+    "Security": 7,
+    "Accessibility": 89,
+    "Performance": 80
+   },
+   "fixLines": [
+    "// PR-03: A consent notice on…",
+    "await page.goto(BASE + \"/\");",
+    "expect(await page.evaluate((wait) => new Promise((resolve) => setTimeout(resolve, wait))"
+   ],
+   "caseId": "PR-03",
+   "status": "pending"
+  }
+ ]
+}

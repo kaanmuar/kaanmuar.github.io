@@ -1,5 +1,5 @@
 {
- "since": "2026-12-26T00:21:34.657Z",
+ "since": "2026-12-26T11:00:36.942Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
@@ -1140,14 +1140,30 @@
   "siviajo.com": "2026-12-26",
   "sixt.cl": "2026-12-26",
   "smartbuy-me.com": "2026-12-26",
-  "sixt.com": "2026-12-26"
+  "sixt.com": "2026-12-26",
+  "skynewsarabia.com": "2026-12-26",
+  "sliwn.com": "2026-12-26",
+  "smakosze.pl": "2026-12-26",
+  "smarabio.is": "2026-12-26",
+  "smartds.com.pe": "2026-12-26",
+  "smartfit.cl": "2026-12-26",
+  "smartfit.com.ar": "2026-12-26",
+  "smartfit.com.co": "2026-12-26",
+  "smartsheet.com": "2026-12-26",
+  "smcsdn.com": "2026-12-26",
+  "cabinet-dentaire-madeleine.com": "2026-12-26",
+  "smile-jurassic.be": "2026-12-26"
  },
  "recent": [
-  "a11y-labels",
-  "seo-description-missing",
-  "a11y-labels",
-  "geo-crawlers",
-  "geo-crawlers"
+  "an-consent",
+  "seo-schema-props",
+  "a11y-lang",
+  "ax-aria-required-children",
+  "a11y-labels"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2026-12-26",
+  "count": 12,
+  "at": "2026-12-26T11:05:53.077Z"
+ }
 }

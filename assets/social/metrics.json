@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-26T00:39:12.259Z",
+ "updatedAt": "2026-12-26T11:17:22.338Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -1122,11 +1122,20 @@
   "auto-2026-11-02/06-u-mercadolibre-com-ec": {
    "telegram": {
     "views": 1
+   },
+   "x": {
+    "impressions": 1
    }
   },
   "auto-2026-11-02/07-vs-voicertool-com": {
    "telegram": {
     "views": 1
+   },
+   "linkedin": {
+    "impressions": 1
+   },
+   "x": {
+    "impressions": 1
    }
   },
   "auto-2026-11-03/01-u-portal-upb-edu-co": {
@@ -5223,6 +5232,9 @@
   "auto-2026-12-20/12-u-plombier-urgent-be": {
    "telegram": {
     "views": 1
+   },
+   "x": {
+    "impressions": 2
    }
   },
   "auto-2026-12-21/01-u-posta-hu": {
@@ -5298,11 +5310,21 @@
   "auto-2026-12-21/10-u-presenciabsas-com-ar": {
    "telegram": {
     "views": 1
+   },
+   "x": {
+    "impressions": 1
    }
   },
   "auto-2026-12-21/11-u-pricesmart-com": {
    "telegram": {
     "views": 1
+   },
+   "linkedin": {
+    "impressions": 1,
+    "comments": 1
+   },
+   "x": {
+    "impressions": 4
    }
   },
   "auto-2026-12-22/01-u-alver-cl": {
@@ -5404,9 +5426,37 @@
     "impressions": 5
    }
   },
+  "auto-2026-12-22/07-u-queue-it-com": {
+   "x": {
+    "impressions": 1
+   }
+  },
   "auto-2026-12-22/09-u-q-com": {
    "x": {
     "impressions": 5
+   }
+  },
+  "auto-2026-12-22/09-u-quiz4success-com": {
+   "linkedin": {
+    "impressions": 1,
+    "comments": 1
+   },
+   "x": {
+    "impressions": 3
+   }
+  },
+  "auto-2026-12-22/10-u-qbellachama-com": {
+   "x": {
+    "impressions": 4
+   }
+  },
+  "auto-2026-12-22/11-u-qcell-sl": {
+   "linkedin": {
+    "impressions": 2,
+    "comments": 1
+   },
+   "x": {
+    "impressions": 2
    }
   },
   "auto-2026-12-23/01-u-thoughtworks-com": {
@@ -5462,14 +5512,45 @@
     "impressions": 14
    }
   },
+  "auto-2026-12-23/04-u-reptondubai-org": {
+   "x": {
+    "impressions": 1
+   }
+  },
   "auto-2026-12-23/05-u-relevantmkt-com": {
    "x": {
     "impressions": 1
    }
   },
+  "auto-2026-12-23/05-u-rippling-com": {
+   "x": {
+    "impressions": 2
+   }
+  },
+  "auto-2026-12-23/06-u-remax-diamondrealty-guam-com": {
+   "x": {
+    "impressions": 3
+   }
+  },
+  "auto-2026-12-23/08-u-remax-ca": {
+   "x": {
+    "impressions": 2
+   }
+  },
+  "auto-2026-12-24/01-u-s-pankki-fi": {
+   "linkedin": {
+    "impressions": 3,
+    "comments": 1
+   }
+  },
   "auto-2026-12-24/01-u-salcc-edu-lc": {
    "telegram": {
     "views": 1
+   },
+   "linkedin": {
+    "impressions": 5,
+    "likes": 1,
+    "comments": 3
    }
   },
   "auto-2026-12-24/02-u-saatvesaat-com-tr": {
@@ -5480,6 +5561,9 @@
   "auto-2026-12-24/02-u-salcobrand-cl": {
    "telegram": {
     "views": 1
+   },
+   "x": {
+    "impressions": 4
    }
   },
   "auto-2026-12-24/03-u-sabis-net": {
@@ -5490,6 +5574,27 @@
   "auto-2026-12-24/03-u-salford-ac-uk": {
    "telegram": {
     "views": 1
+   },
+   "linkedin": {
+    "impressions": 3,
+    "comments": 1
+   },
+   "x": {
+    "impressions": 2
+   }
+  },
+  "auto-2026-12-24/04-u-rubiconshop-me": {
+   "x": {
+    "impressions": 1
+   }
+  },
+  "auto-2026-12-24/05-u-ruizelectricidad-com-uy": {
+   "linkedin": {
+    "impressions": 4,
+    "comments": 1
+   },
+   "x": {
+    "impressions": 1
    }
   },
   "auto-2026-12-24/06-u-samirandaly-com": {
@@ -5500,6 +5605,24 @@
   "auto-2026-12-24/12-u-sanitariosjimenez-com": {
    "telegram": {
     "views": 1
+   },
+   "linkedin": {
+    "impressions": 4,
+    "comments": 1
+   }
+  },
+  "auto-2026-12-25/02-u-seabreeze-com-au": {
+   "x": {
+    "impressions": 3
+   }
+  },
+  "auto-2026-12-25/03-u-seaflight-tech": {
+   "linkedin": {
+    "impressions": 1,
+    "comments": 1
+   },
+   "x": {
+    "impressions": 3
    }
   },
   "battle-vs-2026-11/01-vs-seo-scorecard": {
@@ -6875,6 +6998,11 @@
     "views": 1
    }
   },
+  "live/2026-12-26": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "problem-seeds-2026-12/01-seed-01-traffic-flat": {
    "telegram": {
     "views": 1
@@ -8100,11 +8228,17 @@
   "runs-100/60-davivienda": {
    "telegram": {
     "views": 1
+   },
+   "x": {
+    "impressions": 16
    }
   },
   "runs-100/61-movistar": {
    "telegram": {
     "views": 1
+   },
+   "x": {
+    "impressions": 8
    }
   },
   "runs-2026-10/01-govuk": {
@@ -8627,7 +8761,7 @@
     "impressions": 3
    },
    "telegram": {
-    "views": 442
+    "views": 443
    },
    "reddit": {
     "likes": 1
@@ -9005,17 +9139,17 @@
  },
  "pages": {
   "Facebook Page": {
-   "asked": 766,
+   "asked": 768,
    "answered": 738,
    "insights": 738,
-   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"ARXA9Q7V3G0sAgOizTMPUuP\"}"
+   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"AfwEwOC95--sXE76UFRvvqS\"}"
   }
  },
  "channels": {
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2026-12-26T00:39:12.259Z",
+   "at": "2026-12-26T11:17:22.338Z",
    "history": [
     {
      "date": "2026-11-05",
