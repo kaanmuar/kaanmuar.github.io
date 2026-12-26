@@ -1161,9 +1161,5 @@
   "ax-aria-required-children",
   "a11y-labels"
  ],
- "socialPending": {
-  "batch": "auto-2026-12-26",
-  "count": 12,
-  "at": "2026-12-26T11:05:53.077Z"
- }
+ "socialPending": null
 }

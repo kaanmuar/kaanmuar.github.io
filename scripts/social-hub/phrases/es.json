@@ -156,6 +156,10 @@
  },
  "⟦1⟧ of the ⟦2⟧ pages analyzed have no canonical link.": "⟦1⟧ de las ⟦2⟧ páginas analizadas no tienen enlace canonical.",
  "⟦1⟧ or ⟦2⟧: which national portal scored higher?": "⟦1⟧ o ⟦2⟧: ¿qué portal nacional obtuvo más puntos?",
+ "⟦1⟧ page is kept out of search on purpose, and AI answer and search crawlers may read the start page.": {
+  "text": "⟦1⟧ la página se mantiene fuera de la búsqueda a propósito, y los rastreadores de búsqueda y respuestas de IA pueden leer la página de inicio.",
+  "machine": true
+ },
  "⟦1⟧ pages are kept out of search on purpose, and AI answer and search crawlers may read the start page.": {
   "text": "⟦1⟧ las páginas se mantienen fuera de la búsqueda a propósito, y los rastreadores de búsqueda y respuestas de IA pueden leer la página de inicio.",
   "machine": true
@@ -1993,6 +1997,10 @@
   "text": "Complete las propiedades requeridas de cada tipo JSON-LD, luego pruebe...",
   "machine": true
  },
+ "Fill the required properties of each JSON-LD type, then…": {
+  "text": "Complete las propiedades requeridas de cada tipo JSON-LD, luego…",
+  "machine": true
+ },
  "Filter by collect or gtag before you click anything.": "Filtra por collect o gtag antes de hacer clic en nada.",
  "Finance wants it committed by December.": "Finanzas lo quiere comprometido para diciembre.",
  "Find elements the way your users do with cy.getByRole()": "Encuentra elementos como lo hacen tus usuarios con cy.getByRole()",
@@ -2070,6 +2078,10 @@
  },
  "First fix: search.": {
   "text": "Primera solución: buscar.",
+  "machine": true
+ },
+ "First fix: the page language.": {
+  "text": "Primera solución: el idioma de la página.",
   "machine": true
  },
  "First fix: the sitemap host.": {
@@ -5922,6 +5934,10 @@
  },
  "What slipped: consent.": {
   "text": "Lo que se escapó: el consentimiento.",
+  "machine": true
+ },
+ "What slipped: duplicate tags.": {
+  "text": "Lo que falló: etiquetas duplicadas.",
   "machine": true
  },
  "What slipped: form labels.": {

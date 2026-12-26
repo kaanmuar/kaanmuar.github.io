@@ -269,46 +269,6 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-25/feed/11-u-servimaninst-com.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
-      <title>sistecredito.com: 56. First fix: real-user speed.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-26/02-u-sistecredito-com.html</link>
-      <guid isPermaLink="false">auto-2026-12-26/02-u-sistecredito-com</guid>
-      <pubDate>Sat, 26 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But core Web Vitals fail for real visitors.
-
-What to change: Start with the largest image on the first screen: size it, compress it, and preload it.
-
-One automated analysis of public pages on 26 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
-Full report: https://carlosandmunoz.com/qa-review.html?live=u-sistecredito-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#WebPerformance #SRE #AI #QA #CoreWebVitals #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-26/feed/02-u-sistecredito-com.jpg" length="195845" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-26/feed/02-u-sistecredito-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>sistemaeso.com.br: 36. First fix: form labels.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-26/03-u-sistemaeso-com-br.html</link>
-      <guid isPermaLink="false">auto-2026-12-26/03-u-sistemaeso-com-br</guid>
-      <pubDate>Sat, 26 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 192 form controls have no label.
-
-The lesson for every team: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.
-
-One automated analysis of public pages on 26 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
-Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-sistemaeso-com-br
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #DevOps #SoftwareTesting #QA #Forms #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-26/feed/03-u-sistemaeso-com-br.jpg" length="219094" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-26/feed/03-u-sistemaeso-com-br.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
       <title>axe-core + Playwright on a Next.js 16 landing page: a 2.17:1 hero that passed and 5 more traps I tested</title>
       <link>https://carlosandmunoz.com/social/pick/axe-core-playwright-on-a-next-js-16-landing-page-a-2-17-1-he.html</link>
       <guid isPermaLink="false">pick/axe-core-playwright-on-a-next-js-16-landing-page-a-2-17-1-he</guid>
@@ -439,26 +399,6 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/34-u-beinsports-com.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
-      <title>bienestardentaluy.com: 51. The gap: form labels.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-21/62-u-bienestardentaluy-com.html</link>
-      <guid isPermaLink="false">auto-2026-11-21/62-u-bienestardentaluy-com</guid>
-      <pubDate>Fri, 25 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 35 form controls have no label.
-
-Carry this forward: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.
-
-One automated analysis of public pages on 21 Nov 2026, requested through QA-lab URL Review. A baseline, not a ruling.
-Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-bienestardentaluy-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #SoftwareTesting #Automation #QA #Forms #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/62-u-bienestardentaluy-com.jpg" length="244791" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/62-u-bienestardentaluy-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
       <title>bordonclinic.com: 55. The gap: alt text.</title>
       <link>https://carlosandmunoz.com/social/auto-2026-11-22/33-u-bordonclinic-com.html</link>
       <guid isPermaLink="false">auto-2026-11-22/33-u-bordonclinic-com</guid>
@@ -477,6 +417,26 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
 #Accessibility #WebDev #Programming #QA #A11y #QAlab</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/33-u-bordonclinic-com.jpg" length="232387" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/33-u-bordonclinic-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>bozogul.at: 73. The gap: AI crawler access.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-22/38-u-bozogul-at.html</link>
+      <guid isPermaLink="false">auto-2026-11-22/38-u-bozogul-at</guid>
+      <pubDate>Fri, 25 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every internal link that was opened answered, and model-training crawlers are blocked by choice. But 1 AI answer or search crawler is blocked.
+
+Apply this: Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training crawlers.
+
+One automated analysis of public pages on 22 Nov 2026, requested through QA-lab URL Review. A starting point, not a verdict.
+The full report: https://carlosandmunoz.com/qa-review.html?live=u-bozogul-at
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#GEO #Outage #DevOps #QA #AISearch #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/38-u-bozogul-at.jpg" length="239038" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/38-u-bozogul-at.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
       <title>plombier-urgent.be: 62. The miss: form labels.</title>
@@ -903,6 +863,46 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
 #WebSecurity #DevOps #Vulnerability #QA #HSTS #QAlab</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/57-u-bgr-com-ec.jpg" length="225080" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/57-u-bgr-com-ec.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>bienestardentaluy.com: 51. The gap: form labels.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-21/62-u-bienestardentaluy-com.html</link>
+      <guid isPermaLink="false">auto-2026-11-21/62-u-bienestardentaluy-com</guid>
+      <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 35 form controls have no label.
+
+Carry this forward: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.
+
+One automated analysis of public pages on 21 Nov 2026, requested through QA-lab URL Review. A baseline, not a ruling.
+Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-bienestardentaluy-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #SoftwareTesting #Automation #QA #Forms #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/62-u-bienestardentaluy-com.jpg" length="244791" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/62-u-bienestardentaluy-com.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>boom.com.ec: 37. The gap: page titles.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-22/32-u-boom-com-ec.html</link>
+      <guid isPermaLink="false">auto-2026-11-22/32-u-boom-com-ec</guid>
+      <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Structured data parses and carries the expected properties, and AI answer and search crawlers may read the start page. But 1 page has no title.
+
+What to change: Give every page a unique title of about 60 characters: the page first, the site second.
+
+One automated analysis of public pages on 22 Nov 2026, requested through QA-lab URL Review. An opening read, not a final call.
+Full report: https://carlosandmunoz.com/qa-review.html?live=u-boom-com-ec
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#SEO #SoftwareTesting #Outage #QA #Titles #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/32-u-boom-com-ec.jpg" length="230161" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/32-u-boom-com-ec.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

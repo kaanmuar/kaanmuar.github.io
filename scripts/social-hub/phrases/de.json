@@ -136,6 +136,10 @@
  "⟦1⟧ natural competitors. ⟦2⟧ leads:": "⟦1⟧ natürliche Konkurrenten. ⟦2⟧ führt:",
  "⟦1⟧ of the ⟦2⟧ pages analyzed have no canonical link.": "⟦1⟧ der ⟦2⟧ analysierten Seiten haben keinen Canonical-Link.",
  "⟦1⟧ or ⟦2⟧: which national portal scored higher?": "⟦1⟧ oder ⟦2⟧: Welches nationale Portal schnitt besser ab?",
+ "⟦1⟧ page is kept out of search on purpose, and AI answer and search crawlers may read the start page.": {
+  "text": "⟦1⟧ Die Seite wird absichtlich aus der Suche ausgeschlossen und KI-Antwort- und Suchcrawler können die Startseite lesen.",
+  "machine": true
+ },
  "⟦1⟧ pages are kept out of search on purpose, and AI answer and search crawlers may read the start page.": {
   "text": "⟦1⟧ Seiten werden absichtlich von der Suche ausgeschlossen und KI-Antwort- und Suchcrawler können die Startseite lesen.",
   "machine": true
@@ -1489,6 +1493,10 @@
   "text": "Füllen Sie die erforderlichen Eigenschaften jedes JSON-LD-Typs aus und testen Sie dann…",
   "machine": true
  },
+ "Fill the required properties of each JSON-LD type, then…": {
+  "text": "Füllen Sie die erforderlichen Eigenschaften jedes JSON-LD-Typs aus und dann ...",
+  "machine": true
+ },
  "Filter by collect or gtag before you click anything.": "Filtern Sie nach collect oder gtag, bevor Sie etwas anklicken.",
  "Finance wants it committed by December.": "Die Finanzabteilung will es bis Dezember verplant haben.",
  "Find elements the way your users do with cy.getByRole()": "Finden Sie Elemente wie Ihre Nutzer mit cy.getByRole()",
@@ -1559,6 +1567,10 @@
  },
  "First fix: search.": {
   "text": "Erste Lösung: Suche.",
+  "machine": true
+ },
+ "First fix: the page language.": {
+  "text": "Erster Fix: die Seitensprache.",
   "machine": true
  },
  "First fix: the sitemap host.": {
@@ -3688,6 +3700,10 @@
  },
  "What slipped: consent.": {
   "text": "Was verrutscht ist: Zustimmung.",
+  "machine": true
+ },
+ "What slipped: duplicate tags.": {
+  "text": "Was verrutscht ist: doppelte Tags.",
   "machine": true
  },
  "What slipped: form labels.": {

@@ -1,61 +1,66 @@
 Text,Image URL,Tags,Posting Time
-"sisodental.com.ar: 52. Start here: schema fields.
-
-Fill the required properties of each JSON-LD type, then test it in the Rich…
-
-carlosandmunoz.com/qa-review?live=u-sisodental-com-ar&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-sisodental-com-ar","https://carlosandmunoz.com/media/social-posts/auto-2026-12-26/feed/01-u-sisodental-com-ar.jpg","","2026-12-27 08:35"
-"sistecredito.com: 56. First fix: real-user speed.
-
-Start with the largest image on the first screen: size it, compress it, and…
-
-carlosandmunoz.com/qa-review?live=u-sistecredito-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-sistecredito-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-26/feed/02-u-sistecredito-com.jpg","","2026-12-28 13:25"
-"sistemaeso.com.br: 36. First fix: form labels.
+"skynewsarabia.com: 52. What slipped: form labels.
 
 Give every input a visible label tied to it with for and id. Screen readers…
 
-carlosandmunoz.com/qa-review?live=u-sistemaeso-com-br&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-sistemaeso-com-br","https://carlosandmunoz.com/media/social-posts/auto-2026-12-26/feed/03-u-sistemaeso-com-br.jpg","","2026-12-29 11:35"
-"sistemaisis.com: 54. The miss: alt text.
+carlosandmunoz.com/qa-review?live=u-skynewsarabia-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-skynewsarabia-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-26/feed/01-u-skynewsarabia-com.jpg","","2026-12-27 08:35"
+"sliwn.com: 65. Start here: pinch-zoom.
 
-Describe what each image shows in its alt attribute, and use alt="""" on purely decorative…
+Remove maximum-scale and user-scalable=no from the viewport tag. People need to zoom.
 
-carlosandmunoz.com/qa-review?live=u-sistemaisis-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-sistemaisis-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-26/feed/04-u-sistemaisis-com.jpg","","2026-12-30 09:50"
-"sistemasperuweb.com: 48. Start here: the page language.
+carlosandmunoz.com/qa-review?live=u-sliwn-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-sliwn-com
+#Accessibility #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-26/feed/02-u-sliwn-com.jpg","","2026-12-28 13:25"
+"smakosze.pl: 53. The gap: button names.
 
-Set lang on the html element, so screen readers pronounce the page…
+Give every button text or an aria-label, so a screen reader can announce it.
 
-carlosandmunoz.com/qa-review?live=u-sistemasperuweb-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-sistemasperuweb-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-26/feed/05-u-sistemasperuweb-com.jpg","","2026-12-31 16:55"
-"Scored 38 of 100. The miss: the viewport.
+carlosandmunoz.com/qa-review?live=u-smakosze-pl&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-smakosze-pl
+#Accessibility #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-26/feed/03-u-smakosze-pl.jpg","","2026-12-29 11:35"
+"smarabio.is: 49. First fix: the page language.
 
-Add a width=device-width, initial-scale=1 viewport to…
+Set lang on the html element, so screen readers pronounce the page in the right language.
 
-carlosandmunoz.com/qa-review?live=u-sistemasventilacion-blogspot-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-sistemasventilacion-blogspot-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-26/feed/06-u-sistemasventilacion-blogspot-com.jpg","","2027-01-01 16:05"
-"sisvaa.com: 32. Start here: measurement.
+carlosandmunoz.com/qa-review?live=u-smarabio-is&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-smarabio-is","https://carlosandmunoz.com/media/social-posts/auto-2026-12-26/feed/04-u-smarabio-is.jpg","","2026-12-30 09:50"
+"smartds.com.pe: 62. What slipped: duplicate tags.
 
-Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads…
+Load each measurement tag once, from one place, so every visit counts once.
 
-carlosandmunoz.com/qa-review?live=u-sisvaa-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-sisvaa-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-26/feed/07-u-sisvaa-com.jpg","","2027-01-02 15:30"
-"sitio.consorcio.cl: 49. Start here: AI crawler access.
+carlosandmunoz.com/qa-review?live=u-smartds-com-pe&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-smartds-com-pe
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-26/feed/05-u-smartds-com-pe.jpg","","2026-12-31 16:55"
+"smartfit.cl: 40. First fix: pinch-zoom.
 
-Decide per bot in robots.txt: allow the answer engines you want to be…
+Remove maximum-scale and user-scalable=no from the viewport tag. People need to zoom.
 
-carlosandmunoz.com/qa-review?live=u-sitio-consorcio-cl&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-sitio-consorcio-cl","https://carlosandmunoz.com/media/social-posts/auto-2026-12-26/feed/08-u-sitio-consorcio-cl.jpg","","2027-01-03 11:15"
-"siviajo.com: 32. The miss: AI crawler access.
+carlosandmunoz.com/qa-review?live=u-smartfit-cl&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-smartfit-cl
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-26/feed/06-u-smartfit-cl.jpg","","2027-01-01 16:05"
+"smartfit.com.ar: 49. Start here: pinch-zoom.
 
-Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only…
+Remove maximum-scale and user-scalable=no from the viewport tag. People need to zoom.
 
-carlosandmunoz.com/qa-review?live=u-siviajo-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-siviajo-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-26/feed/09-u-siviajo-com.jpg","","2027-01-04 14:10"
-"sixt.cl: 48. Start here: form labels.
+carlosandmunoz.com/qa-review?live=u-smartfit-com-ar&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-smartfit-com-ar","https://carlosandmunoz.com/media/social-posts/auto-2026-12-26/feed/07-u-smartfit-com-ar.jpg","","2027-01-02 15:30"
+"smartfit.com.co: 43. Start here: form labels.
 
-Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target…
+Give every input a visible label tied to it with for and id. Screen readers announce…
 
-carlosandmunoz.com/qa-review?live=u-sixt-cl&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-sixt-cl","https://carlosandmunoz.com/media/social-posts/auto-2026-12-26/feed/10-u-sixt-cl.jpg","","2027-01-05 14:25"
-"smartbuy-me.com: 58. The gap: meta descriptions.
+carlosandmunoz.com/qa-review?live=u-smartfit-com-co&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-smartfit-com-co","https://carlosandmunoz.com/media/social-posts/auto-2026-12-26/feed/08-u-smartfit-com-co.jpg","","2027-01-03 11:15"
+"smartsheet.com: 61. What slipped: ARIA roles.
 
-Write a description of about 150 characters for each key page, so you choose the…
+Use native HTML elements first. When you use ARIA roles, nest them the way the role…
 
-carlosandmunoz.com/qa-review?live=u-smartbuy-me-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-smartbuy-me-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-26/feed/11-u-smartbuy-me-com.jpg","","2027-01-06 16:10"
-"sixt.com: 59. The miss: form labels.
+carlosandmunoz.com/qa-review?live=u-smartsheet-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-smartsheet-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-26/feed/09-u-smartsheet-com.jpg","","2027-01-04 14:10"
+"smcsdn.com: 55. First fix: the page language.
 
-Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target…
+Set lang on the html element, so screen readers pronounce the page in the right language.
 
-carlosandmunoz.com/qa-review?live=u-sixt-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-sixt-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-26/feed/12-u-sixt-com.jpg","","2027-01-07 13:00"
+carlosandmunoz.com/qa-review?live=u-smcsdn-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-smcsdn-com
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-26/feed/10-u-smcsdn-com.jpg","","2027-01-05 14:25"
+"Scored 70 of 100. What slipped: schema fields.
+
+Fill the required properties of each JSON-LD type, then…
+
+carlosandmunoz.com/qa-review?live=u-cabinet-dentaire-madeleine-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-cabinet-dentaire-madeleine-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-26/feed/11-u-cabinet-dentaire-madeleine-com.jpg","","2027-01-06 16:10"
+"smile-jurassic.be: 64. First fix: consent.
+
+Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.
+
+carlosandmunoz.com/qa-review?live=u-smile-jurassic-be&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-smile-jurassic-be","https://carlosandmunoz.com/media/social-posts/auto-2026-12-26/feed/12-u-smile-jurassic-be.jpg","","2027-01-07 13:00"

@@ -136,6 +136,10 @@
  "⟦1⟧ natural competitors. ⟦2⟧ leads:": "⟦1⟧ concorrentes naturais. ⟦2⟧ lidera:",
  "⟦1⟧ of the ⟦2⟧ pages analyzed have no canonical link.": "⟦1⟧ das ⟦2⟧ páginas analisadas não têm link canonical.",
  "⟦1⟧ or ⟦2⟧: which national portal scored higher?": "⟦1⟧ ou ⟦2⟧: qual portal nacional teve a nota mais alta?",
+ "⟦1⟧ page is kept out of search on purpose, and AI answer and search crawlers may read the start page.": {
+  "text": "⟦1⟧ a página é mantida fora da pesquisa propositalmente, e os rastreadores de resposta e pesquisa da IA ​​podem ler a página inicial.",
+  "machine": true
+ },
  "⟦1⟧ pages are kept out of search on purpose, and AI answer and search crawlers may read the start page.": {
   "text": "⟦1⟧ as páginas são mantidas fora da pesquisa propositalmente, e as respostas da IA ​​e os rastreadores de pesquisa podem ler a página inicial.",
   "machine": true
@@ -1521,6 +1525,10 @@
   "text": "Preencha as propriedades necessárias de cada tipo JSON-LD e teste…",
   "machine": true
  },
+ "Fill the required properties of each JSON-LD type, then…": {
+  "text": "Preencha as propriedades necessárias de cada tipo JSON-LD e então…",
+  "machine": true
+ },
  "Filter by collect or gtag before you click anything.": "Filtre por collect ou gtag antes de clicar em qualquer coisa.",
  "Finance wants it committed by December.": "O financeiro quer tudo comprometido até dezembro.",
  "Find elements the way your users do with cy.getByRole()": "Encontre elementos do jeito que seus usuários fazem com cy.getByRole()",
@@ -1591,6 +1599,10 @@
  },
  "First fix: search.": {
   "text": "Primeira correção: pesquisa.",
+  "machine": true
+ },
+ "First fix: the page language.": {
+  "text": "Primeira correção: o idioma da página.",
   "machine": true
  },
  "First fix: the sitemap host.": {
@@ -3924,6 +3936,10 @@
  },
  "What slipped: consent.": {
   "text": "O que escorregou: consentimento.",
+  "machine": true
+ },
+ "What slipped: duplicate tags.": {
+  "text": "O que escorregou: tags duplicadas.",
   "machine": true
  },
  "What slipped: form labels.": {
