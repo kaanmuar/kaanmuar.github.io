@@ -1,8 +1,8 @@
 {
  "version": 1,
  "ticket": 5184,
- "day": "2026-12-25",
- "generatedAt": "2026-12-25T19:50:39.913Z",
+ "day": "2026-12-26",
+ "generatedAt": "2026-12-26T18:52:21.170Z",
  "agents": [
   "scout",
   "composer",
@@ -11,7 +11,7 @@
  ],
  "scout": {
   "agent": "scout",
-  "at": "2026-12-25T19:50:39.913Z",
+  "at": "2026-12-26T18:52:21.170Z",
   "faces": {
    "en": "qalaburlreview",
    "es": "qaurlreview"
@@ -23,13 +23,13 @@
    "QIITA_TOKEN_ES": true,
    "GEMINI_API_KEY": true
   },
-  "eligibleInWindow": 125,
+  "eligibleInWindow": 129,
   "sampleKeys": [
-   "auto-2026-11-18/37-u-aireacondicionadoaq-com",
-   "auto-2026-11-19/36-u-amoble-cl",
-   "auto-2026-11-20/35-u-atos-ai",
-   "auto-2026-11-21/34-u-beinsports-com",
-   "auto-2026-11-21/62-u-bienestardentaluy-com"
+   "auto-2026-11-18/38-u-aireacondicionadocharly-com",
+   "auto-2026-11-19/37-u-amway-com-vn",
+   "auto-2026-11-20/36-u-auca-kg",
+   "auto-2026-11-21/35-u-belgranohome-com-ar",
+   "auto-2026-11-22/34-u-bossfitness-cl"
   ],
   "pendingHuman": 9,
   "pendingByNetwork": {
@@ -110,7 +110,7 @@
  },
  "composer": {
   "agent": "composer",
-  "at": "2026-12-25T19:50:39.913Z",
+  "at": "2026-12-26T18:52:21.170Z",
   "ai": false,
   "count": 5,
   "packs": [
@@ -458,7 +458,7 @@
  },
  "studio": {
   "agent": "studio",
-  "at": "2026-12-25T19:50:39.913Z",
+  "at": "2026-12-26T18:52:21.170Z",
   "root": "media/community-networks",
   "inventory": {
    "en": {
@@ -554,17 +554,17 @@
  },
  "publisher": {
   "agent": "publisher",
-  "at": "2026-12-25T19:50:39.913Z",
+  "at": "2026-12-26T18:52:21.170Z",
   "ledgers": {
    "qiita": {
     "file": "assets/social/qiita.json",
-    "sent": 24,
+    "sent": 26,
     "failed": 0,
     "missing": false
    },
    "devto": {
     "file": "assets/social/devto.json",
-    "sent": 18,
+    "sent": 19,
     "failed": 1,
     "missing": false
    },
@@ -597,5 +597,5 @@
    "auto-submit-hn"
   ]
  },
- "digest": "Community daily (2026-12-25) — 4 agents\nScout: 125 eligible, 9 human pending; secrets qiita_es=true devto=true\nComposer: 5 packs\nStudio: 5/5 cards ok; 0 empty media slots\nPublisher: 3/3 workflows ready"
+ "digest": "Community daily (2026-12-26) — 4 agents\nScout: 129 eligible, 9 human pending; secrets qiita_es=true devto=true\nComposer: 5 packs\nStudio: 5/5 cards ok; 0 empty media slots\nPublisher: 3/3 workflows ready"
 }
