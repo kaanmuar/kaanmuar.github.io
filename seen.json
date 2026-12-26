@@ -1,0 +1,455 @@
+{
+	"keys": {
+		"ef842d6555bae83b97fb": {
+			"at": "2026-12-02T21:34:13.925Z",
+			"scout": "hound-geo-ghost",
+			"heat": 73
+		},
+		"f95287a2d496f75c1fcb": {
+			"at": "2026-12-02T21:34:13.925Z",
+			"scout": "hound-deliverability-bleed",
+			"heat": 64
+		},
+		"502578c51a54e4801c2d": {
+			"at": "2026-12-02T21:34:13.925Z",
+			"scout": "hound-geo-ghost",
+			"heat": 59
+		},
+		"1a1b78862f7ef5ce05f0": {
+			"at": "2026-12-02T21:34:13.925Z",
+			"scout": "hound-geo-ghost",
+			"heat": 52
+		},
+		"09678b68e552ff8d73d4": {
+			"at": "2026-12-02T21:34:13.925Z",
+			"scout": "hound-migration-switch",
+			"heat": 52
+		},
+		"37d0195d6c3810788ec8": {
+			"at": "2026-12-02T21:34:13.925Z",
+			"scout": "hound-deliverability-bleed",
+			"heat": 50
+		},
+		"c8c82402cd98c9e25b41": {
+			"at": "2026-12-02T21:34:13.925Z",
+			"scout": "hound-hunger-visibility",
+			"heat": 49
+		},
+		"0d39a009773ced52e825": {
+			"at": "2026-12-02T21:34:13.925Z",
+			"scout": "hound-headers-trust",
+			"heat": 49
+		},
+		"85da99c8bc9530e01a9c": {
+			"at": "2026-12-02T21:34:13.925Z",
+			"scout": "hound-perf-bounce",
+			"heat": 46
+		},
+		"dae5e382d25d8b58fae9": {
+			"at": "2026-12-02T21:34:13.925Z",
+			"scout": "hound-seo-meta-share",
+			"heat": 45
+		},
+		"dcb82c28f3d52c66218d": {
+			"at": "2026-12-04T01:04:04.490Z",
+			"scout": "hound-seo-meta-share",
+			"heat": 48
+		},
+		"794a41fb6b2479035aef": {
+			"at": "2026-12-04T14:48:35.073Z",
+			"scout": "hound-a11y-risk",
+			"heat": 50
+		},
+		"8379b9c6470ff2b1f658": {
+			"at": "2026-12-04T14:48:35.073Z",
+			"scout": "hound-hunger-visibility",
+			"heat": 48
+		},
+		"6e9d46a24be5fca84689": {
+			"at": "2026-12-04T14:48:35.073Z",
+			"scout": "hound-seo-meta-share",
+			"heat": 48
+		},
+		"6c218e5f6c1e73731c3b": {
+			"at": "2026-12-05T00:56:47.524Z",
+			"scout": "hound-seo-meta-share",
+			"heat": 49
+		},
+		"ae567fcffec4e1426063": {
+			"at": "2026-12-05T15:35:25.769Z",
+			"scout": "hound-headers-trust",
+			"heat": 62
+		},
+		"250b456fff2f324e905e": {
+			"at": "2026-12-09T11:16:38.968Z",
+			"scout": "hound-seo-meta-share",
+			"heat": 49
+		},
+		"c09824a571427a703bc9": {
+			"at": "2026-12-10T02:58:42.890Z",
+			"scout": "hound-seo-meta-share",
+			"heat": 49
+		},
+		"2764496df8fe19690c0a": {
+			"at": "2026-12-10T02:58:42.890Z",
+			"scout": "hound-perf-bounce",
+			"heat": 46
+		},
+		"7001000c2ab8020a536d": {
+			"at": "2026-12-12T09:31:55.914Z",
+			"scout": "hound-headers-trust",
+			"heat": 50
+		},
+		"a79d59252a987b7bc338": {
+			"at": "2026-12-13T04:23:28.568Z",
+			"scout": "hound-headers-trust",
+			"heat": 50
+		},
+		"f0522f656ffe0ef9dfa0": {
+			"at": "2026-12-14T05:05:57.016Z",
+			"scout": "hound-hunger-visibility",
+			"heat": 50
+		},
+		"6259d1daca4b8cfd8cbe": {
+			"at": "2026-12-15T13:54:15.206Z",
+			"scout": "hound-seo-meta-share",
+			"heat": 47
+		},
+		"8871b45e32320c37b4bb": {
+			"at": "2026-12-15T13:54:15.206Z",
+			"scout": "hound-a11y-risk",
+			"heat": 45
+		},
+		"0589a876b69f6f0eb707": {
+			"at": "2026-12-16T08:31:58.310Z",
+			"scout": "hound-headers-trust",
+			"heat": 55
+		},
+		"f3ddff13d6d50b50f206": {
+			"at": "2026-12-16T21:02:43.105Z",
+			"scout": "hound-seo-meta-share",
+			"heat": 63
+		},
+		"0519dec5b73a03ee20e6": {
+			"at": "2026-12-16T21:02:43.105Z",
+			"scout": "hound-seo-meta-share",
+			"heat": 49
+		},
+		"7f6074684980bad712b5": {
+			"at": "2026-12-16T21:02:43.105Z",
+			"scout": "hound-hunger-visibility",
+			"heat": 48
+		},
+		"7e6b894a0d9f4a05237c": {
+			"at": "2026-12-17T05:48:52.760Z",
+			"scout": "hound-headers-trust",
+			"heat": 63
+		},
+		"dbde8ab428209d17c5c6": {
+			"at": "2026-12-18T21:57:35.632Z",
+			"scout": "hound-seo-meta-share",
+			"heat": 49
+		},
+		"f7a55540096bbe1acc84": {
+			"at": "2026-12-19T05:06:34.082Z",
+			"scout": "hound-geo-ghost",
+			"heat": 43
+		},
+		"4a2242c68caa5456481d": {
+			"at": "2026-12-19T05:06:34.082Z",
+			"scout": "hound-hunger-visibility",
+			"heat": 43
+		},
+		"132d73994b0a5b4c6303": {
+			"at": "2026-12-19T05:06:34.082Z",
+			"scout": "hound-geo-ghost",
+			"heat": 35
+		},
+		"5760a45ff092479f4051": {
+			"at": "2026-12-19T05:06:34.082Z",
+			"scout": "hound-hunger-visibility",
+			"heat": 33
+		},
+		"763d6d38b4280990f631": {
+			"at": "2026-12-19T05:06:34.082Z",
+			"scout": "hound-watch-regress",
+			"heat": 33
+		},
+		"27ff3696bafd213bb2f8": {
+			"at": "2026-12-19T05:06:34.082Z",
+			"scout": "hound-agency-ci",
+			"heat": 29
+		},
+		"2dea2b890217c0d6c2f5": {
+			"at": "2026-12-19T05:06:34.082Z",
+			"scout": "hound-deliverability-bleed",
+			"heat": 26
+		},
+		"7543f33a1bed36a2273b": {
+			"at": "2026-12-19T05:06:34.082Z",
+			"scout": "hound-geo-ghost",
+			"heat": 25
+		},
+		"c4b379e262d3b0087c1f": {
+			"at": "2026-12-19T05:06:34.082Z",
+			"scout": "hound-perf-bounce",
+			"heat": 25
+		},
+		"bc6d0823f5d392d0c4d7": {
+			"at": "2026-12-19T05:06:34.082Z",
+			"scout": "hound-hunger-visibility",
+			"heat": 22
+		},
+		"0102525b1280130e714e": {
+			"at": "2026-12-19T05:06:34.082Z",
+			"scout": "hound-deliverability-bleed",
+			"heat": 21
+		},
+		"911dcb2708953313e0ef": {
+			"at": "2026-12-19T05:06:34.082Z",
+			"scout": "hound-hunger-visibility",
+			"heat": 21
+		},
+		"036852069c4113d99c5f": {
+			"at": "2026-12-19T05:06:34.082Z",
+			"scout": "hound-deliverability-bleed",
+			"heat": 20
+		},
+		"7e3e70b85009c0151540": {
+			"at": "2026-12-19T05:06:34.082Z",
+			"scout": "hound-agency-ci",
+			"heat": 19
+		},
+		"76c74bf640c495bc7ced": {
+			"at": "2026-12-19T05:06:34.082Z",
+			"scout": "hound-deliverability-bleed",
+			"heat": 14
+		},
+		"9ad7987841dafb825cb0": {
+			"at": "2026-12-19T05:06:34.082Z",
+			"scout": "hound-geo-ghost",
+			"heat": 13
+		},
+		"3d5107bb80acf5442e36": {
+			"at": "2026-12-19T05:06:34.082Z",
+			"scout": "hound-geo-ghost",
+			"heat": 13
+		},
+		"fca642f5dac42a322726": {
+			"at": "2026-12-19T05:06:34.082Z",
+			"scout": "hound-hunger-visibility",
+			"heat": 13
+		},
+		"d81946c2a7ef4eb1891d": {
+			"at": "2026-12-19T05:06:34.082Z",
+			"scout": "hound-hunger-visibility",
+			"heat": 13
+		},
+		"b874d10ef03f5fb63179": {
+			"at": "2026-12-19T05:06:34.082Z",
+			"scout": "hound-perf-bounce",
+			"heat": 13
+		},
+		"8d347c0e1542288f9ee2": {
+			"at": "2026-12-19T05:06:34.082Z",
+			"scout": "hound-perf-bounce",
+			"heat": 13
+		},
+		"b94206d783b1298129d3": {
+			"at": "2026-12-19T05:06:34.082Z",
+			"scout": "hound-seo-meta-share",
+			"heat": 13
+		},
+		"3c127e90354d6c5a880e": {
+			"at": "2026-12-19T12:03:12.580Z",
+			"scout": "hound-agency-ci",
+			"heat": 49
+		},
+		"da755b2dee724a228471": {
+			"at": "2026-12-19T12:03:12.580Z",
+			"scout": "hound-seo-meta-share",
+			"heat": 46
+		},
+		"e9a2f8c701e0bfcb9069": {
+			"at": "2026-12-19T17:02:27.933Z",
+			"scout": "hound-hunger-visibility",
+			"heat": 30
+		},
+		"0d1482545475376acd8d": {
+			"at": "2026-12-19T17:02:27.933Z",
+			"scout": "hound-perf-bounce",
+			"heat": 13
+		},
+		"1654a1ebdb5a47ccc6a2": {
+			"at": "2026-12-19T21:15:39.387Z",
+			"scout": "hound-headers-trust",
+			"heat": 50
+		},
+		"a9a1bde31a96f53716fa": {
+			"at": "2026-12-20T17:19:22.896Z",
+			"scout": "hound-headers-trust",
+			"heat": 50
+		},
+		"46c5bad5a2031bed400e": {
+			"at": "2026-12-20T21:34:46.951Z",
+			"scout": "hound-headers-trust",
+			"heat": 50
+		},
+		"d5e5572f6f48454881ae": {
+			"at": "2026-12-21T05:06:47.025Z",
+			"scout": "hound-perf-bounce",
+			"heat": 33
+		},
+		"9fb48db8dce7938677b7": {
+			"at": "2026-12-21T15:11:33.107Z",
+			"scout": "hound-agency-ci",
+			"heat": 46
+		},
+		"f69ce94a020006247f4d": {
+			"at": "2026-12-22T00:32:23.364Z",
+			"scout": "hound-a11y-risk",
+			"heat": 27
+		},
+		"1955302445b597aaf818": {
+			"at": "2026-12-22T13:58:01.068Z",
+			"scout": "hound-seo-meta-share",
+			"heat": 55
+		},
+		"0edc1bad7768c412c17f": {
+			"at": "2026-12-22T14:06:33.005Z",
+			"scout": "hound-hunger-visibility",
+			"heat": 40
+		},
+		"ee7f52ce578fca9161c9": {
+			"at": "2026-12-22T23:04:52.877Z",
+			"scout": "hound-seo-meta-share",
+			"heat": 50
+		},
+		"97e97db323f2087249cf": {
+			"at": "2026-12-23T05:06:17.986Z",
+			"scout": "hound-headers-trust",
+			"heat": 50
+		},
+		"56fb3539ff939e92fb88": {
+			"at": "2026-12-23T05:58:02.992Z",
+			"scout": "hound-hunger-visibility",
+			"heat": 33
+		},
+		"7aaae5a9c6c507ab520e": {
+			"at": "2026-12-23T05:58:02.992Z",
+			"scout": "hound-hunger-visibility",
+			"heat": 26
+		},
+		"3c36773918b26786dbf3": {
+			"at": "2026-12-23T05:58:02.992Z",
+			"scout": "hound-perf-bounce",
+			"heat": 26
+		},
+		"3e629c19ec7bb045378f": {
+			"at": "2026-12-23T05:58:02.992Z",
+			"scout": "hound-perf-bounce",
+			"heat": 26
+		},
+		"ec28c2224ccf0f7d02dd": {
+			"at": "2026-12-23T05:58:02.992Z",
+			"scout": "hound-headers-trust",
+			"heat": 26
+		},
+		"78f54b48bf6ba91cb78f": {
+			"at": "2026-12-23T05:58:02.992Z",
+			"scout": "hound-hunger-visibility",
+			"heat": 25
+		},
+		"a0e1442d61ca589d4a85": {
+			"at": "2026-12-23T13:44:56.055Z",
+			"scout": "hound-seo-meta-share",
+			"heat": 50
+		},
+		"65008366781eaaf036dd": {
+			"at": "2026-12-23T22:56:02.165Z",
+			"scout": "hound-headers-trust",
+			"heat": 50
+		},
+		"5e1f59850ef13ba51928": {
+			"at": "2026-12-24T05:06:45.487Z",
+			"scout": "hound-headers-trust",
+			"heat": 64
+		},
+		"069425944f9178ebc6bd": {
+			"at": "2026-12-24T05:06:45.487Z",
+			"scout": "hound-headers-trust",
+			"heat": 63
+		},
+		"cf94b48aebeb6d36e358": {
+			"at": "2026-12-24T06:03:55.009Z",
+			"scout": "hound-agency-ci",
+			"heat": 33
+		},
+		"8edd0c0aef0bb30d21d2": {
+			"at": "2026-12-24T06:03:55.009Z",
+			"scout": "hound-hunger-visibility",
+			"heat": 32
+		},
+		"12396f1b4f7936996f00": {
+			"at": "2026-12-24T06:06:52.561Z",
+			"scout": "hound-perf-bounce",
+			"heat": 27
+		},
+		"e89254a4543acf229f55": {
+			"at": "2026-12-24T13:49:41.877Z",
+			"scout": "hound-agency-ci",
+			"heat": 49
+		},
+		"e99ad4f4cf07748edccd": {
+			"at": "2026-12-24T13:49:41.877Z",
+			"scout": "hound-seo-meta-share",
+			"heat": 45
+		},
+		"e2871a1d11ba4edf35e6": {
+			"at": "2026-12-24T22:51:39.984Z",
+			"scout": "hound-headers-trust",
+			"heat": 63
+		},
+		"2fb48a2fc6894c34be73": {
+			"at": "2026-12-24T22:51:39.984Z",
+			"scout": "hound-seo-meta-share",
+			"heat": 53
+		},
+		"29e1d9a114a13ddde150": {
+			"at": "2026-12-25T05:06:56.255Z",
+			"scout": "hound-hunger-visibility",
+			"heat": 37
+		},
+		"9785db745732d6531503": {
+			"at": "2026-12-25T05:06:56.255Z",
+			"scout": "hound-hunger-visibility",
+			"heat": 27
+		},
+		"9b062036140b5171754c": {
+			"at": "2026-12-25T13:42:45.698Z",
+			"scout": "hound-deliverability-bleed",
+			"heat": 28
+		},
+		"d7f9fbc8043a5d21ff08": {
+			"at": "2026-12-25T13:42:45.698Z",
+			"scout": "hound-perf-bounce",
+			"heat": 28
+		},
+		"80c56db7d111a1a4e314": {
+			"at": "2026-12-25T13:42:45.698Z",
+			"scout": "hound-perf-bounce",
+			"heat": 28
+		},
+		"5bdd6129eed526097683": {
+			"at": "2026-12-25T13:42:45.698Z",
+			"scout": "hound-headers-trust",
+			"heat": 28
+		},
+		"c20a4017a9b7969cc3c9": {
+			"at": "2026-12-25T13:42:45.698Z",
+			"scout": "hound-watch-regress",
+			"heat": 28
+		}
+	},
+	"at": "2026-12-26T12:59:15.482Z"
+}
