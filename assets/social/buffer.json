@@ -18951,7 +18951,7 @@
     "at": "2026-12-28T14:49:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.361Z",
-    "slot": "2026-12-27T14:03:00.000Z"
+    "slot": "2026-12-28T15:31:00.000Z"
    },
    {
     "channel": "tiktok",
@@ -18960,7 +18960,7 @@
     "at": "2026-12-29T01:50:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.361Z",
-    "slot": "2026-12-28T00:42:00.000Z"
+    "slot": "2026-12-29T02:50:00.000Z"
    },
    {
     "channel": "x",
@@ -18978,7 +18978,7 @@
     "at": "2026-12-29T00:41:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.361Z",
-    "slot": "2026-12-27T23:25:00.000Z"
+    "slot": "2026-12-29T01:40:00.000Z"
    }
   ],
   "auto-2026-11-22/21-u-boatshowrooms-com": [
@@ -20091,7 +20091,7 @@
     "at": "2026-12-30T13:40:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.360Z",
-    "slot": "2026-12-28T14:49:00.000Z"
+    "slot": "2026-12-29T15:31:00.000Z"
    },
    {
     "channel": "tiktok",
@@ -20100,7 +20100,7 @@
     "at": "2026-12-30T23:43:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.360Z",
-    "slot": "2026-12-29T01:50:00.000Z"
+    "slot": "2026-12-30T02:13:00.000Z"
    },
    {
     "channel": "x",
@@ -20118,7 +20118,7 @@
     "at": "2026-12-30T22:41:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.360Z",
-    "slot": "2026-12-29T00:41:00.000Z"
+    "slot": "2026-12-30T01:47:00.000Z"
    }
   ],
   "auto-2026-11-22/51-u-brunati-co": [
@@ -20319,7 +20319,7 @@
     "at": "2026-12-31T13:32:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.360Z",
-    "slot": "2026-12-28T15:31:00.000Z"
+    "slot": "2026-12-29T12:43:00.000Z"
    },
    {
     "channel": "tiktok",
@@ -20328,7 +20328,7 @@
     "at": "2026-12-31T23:44:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.360Z",
-    "slot": "2026-12-29T02:50:00.000Z"
+    "slot": "2026-12-29T22:13:00.000Z"
    },
    {
     "channel": "x",
@@ -20346,7 +20346,7 @@
     "at": "2026-12-31T22:16:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.360Z",
-    "slot": "2026-12-29T01:40:00.000Z"
+    "slot": "2026-12-29T21:47:00.000Z"
    }
   ],
   "auto-2026-11-22/57-u-bsi-sm": [
@@ -20547,7 +20547,7 @@
     "at": "2026-12-31T14:14:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.360Z",
-    "slot": "2026-12-29T15:31:00.000Z"
+    "slot": "2026-12-30T12:58:00.000Z"
    },
    {
     "channel": "tiktok",
@@ -20556,7 +20556,7 @@
     "at": "2027-01-01T00:45:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.360Z",
-    "slot": "2026-12-30T02:13:00.000Z"
+    "slot": "2026-12-30T22:43:00.000Z"
    },
    {
     "channel": "x",
@@ -20574,7 +20574,7 @@
     "at": "2026-12-31T23:16:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.360Z",
-    "slot": "2026-12-30T01:47:00.000Z"
+    "slot": "2026-12-30T21:40:00.000Z"
    }
   ],
   "auto-2026-11-22/63-u-buhomedia-com-ar": [
@@ -20813,7 +20813,7 @@
     "at": "2027-01-01T14:26:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.360Z",
-    "slot": "2026-12-29T12:43:00.000Z"
+    "slot": "2026-12-30T13:40:00.000Z"
    },
    {
     "channel": "tiktok",
@@ -20822,7 +20822,7 @@
     "at": "2027-01-02T00:45:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.360Z",
-    "slot": "2026-12-29T22:13:00.000Z"
+    "slot": "2026-12-30T23:43:00.000Z"
    },
    {
     "channel": "x",
@@ -20840,7 +20840,7 @@
     "at": "2027-01-01T23:48:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.360Z",
-    "slot": "2026-12-29T21:47:00.000Z"
+    "slot": "2026-12-30T22:41:00.000Z"
    }
   ],
   "auto-2026-11-27/04-u-transavia-com": [
@@ -20927,7 +20927,7 @@
     "at": "2027-01-01T15:08:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.360Z",
-    "slot": "2026-12-30T12:58:00.000Z"
+    "slot": "2026-12-31T13:32:00.000Z"
    },
    {
     "channel": "tiktok",
@@ -20936,7 +20936,7 @@
     "at": "2027-01-02T01:45:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.360Z",
-    "slot": "2026-12-30T22:43:00.000Z"
+    "slot": "2026-12-31T23:44:00.000Z"
    },
    {
     "channel": "x",
@@ -20954,7 +20954,7 @@
     "at": "2027-01-02T00:49:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.360Z",
-    "slot": "2026-12-30T21:40:00.000Z"
+    "slot": "2026-12-31T22:16:00.000Z"
    }
   ],
   "auto-2026-11-28/03-u-defacto-com-tr": [
@@ -21155,7 +21155,7 @@
     "at": "2027-01-02T15:10:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.360Z",
-    "slot": "2026-12-30T13:40:00.000Z"
+    "slot": "2026-12-31T14:14:00.000Z"
    },
    {
     "channel": "tiktok",
@@ -21164,7 +21164,7 @@
     "at": "2027-01-03T01:48:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.360Z",
-    "slot": "2026-12-30T23:43:00.000Z"
+    "slot": "2027-01-01T00:45:00.000Z"
    },
    {
     "channel": "x",
@@ -21182,7 +21182,7 @@
     "at": "2027-01-03T00:23:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.360Z",
-    "slot": "2026-12-30T22:41:00.000Z"
+    "slot": "2026-12-31T23:16:00.000Z"
    }
   ],
   "auto-2026-11-28/09-u-delifood-stbarth-com": [
@@ -21573,7 +21573,7 @@
     "at": "2027-01-02T15:53:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.359Z",
-    "slot": "2026-12-31T13:32:00.000Z"
+    "slot": "2027-01-01T14:26:00.000Z"
    },
    {
     "channel": "tiktok",
@@ -21582,7 +21582,7 @@
     "at": "2027-01-03T02:48:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.359Z",
-    "slot": "2026-12-31T23:44:00.000Z"
+    "slot": "2027-01-02T00:45:00.000Z"
    },
    {
     "channel": "x",
@@ -21600,7 +21600,7 @@
     "at": "2027-01-03T01:23:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.359Z",
-    "slot": "2026-12-31T22:16:00.000Z"
+    "slot": "2027-01-01T23:48:00.000Z"
    }
   ],
   "auto-2026-11-29/08-u-destapamosmahecha-com": [
@@ -35792,7 +35792,7 @@
     "at": "2026-12-27T14:03:00.000Z",
     "result": "queued",
     "checked": "2026-12-25T11:56:33.181Z",
-    "slot": "2027-01-01T15:08:00.000Z"
+    "slot": "2026-12-31T14:14:00.000Z"
    },
    {
     "channel": "tiktok",
@@ -35809,7 +35809,7 @@
     "at": "2026-12-27T18:56:00.000Z",
     "result": "queued",
     "checked": "2026-12-25T11:56:30.858Z",
-    "slot": "2027-01-01T21:23:00.000Z"
+    "slot": "2026-12-31T19:03:00.000Z"
    },
    {
     "channel": "youtube",
@@ -35990,7 +35990,7 @@
     "at": "2026-12-28T14:49:00.000Z",
     "result": "queued",
     "checked": "2026-12-25T11:56:42.232Z",
-    "slot": "2027-01-02T15:53:00.000Z"
+    "slot": "2027-01-01T15:08:00.000Z"
    },
    {
     "channel": "tiktok",
@@ -35999,7 +35999,7 @@
     "at": "2026-12-29T01:50:00.000Z",
     "result": "queued",
     "checked": "2026-12-25T11:56:39.112Z",
-    "slot": "2027-01-03T02:48:00.000Z"
+    "slot": "2027-01-02T01:45:00.000Z"
    },
    {
     "channel": "x",
@@ -36008,7 +36008,7 @@
     "at": "2026-12-28T22:46:00.000Z",
     "result": "queued",
     "checked": "2026-12-25T11:56:40.458Z",
-    "slot": "2027-01-03T01:04:00.000Z"
+    "slot": "2027-01-01T21:23:00.000Z"
    },
    {
     "channel": "youtube",
@@ -36129,7 +36129,7 @@
     "at": "2026-12-29T15:31:00.000Z",
     "result": "queued",
     "checked": "2026-12-25T11:56:49.086Z",
-    "slot": "2027-01-03T13:03:00.000Z"
+    "slot": "2027-01-02T15:53:00.000Z"
    },
    {
     "channel": "tiktok",
@@ -36138,7 +36138,7 @@
     "at": "2026-12-30T02:13:00.000Z",
     "result": "queued",
     "checked": "2026-12-25T11:56:46.201Z",
-    "slot": "2027-01-03T22:22:00.000Z"
+    "slot": "2027-01-03T02:48:00.000Z"
    },
    {
     "channel": "x",
@@ -36147,7 +36147,7 @@
     "at": "2026-12-30T00:09:00.000Z",
     "result": "queued",
     "checked": "2026-12-25T11:56:47.429Z",
-    "slot": "2027-01-03T14:22:00.000Z"
+    "slot": "2027-01-03T01:04:00.000Z"
    },
    {
     "channel": "youtube",
@@ -36260,7 +36260,7 @@
     "at": "2026-12-30T12:58:00.000Z",
     "result": "queued",
     "checked": "2026-12-25T11:56:57.879Z",
-    "slot": "2027-01-04T13:40:00.000Z"
+    "slot": "2027-01-03T13:03:00.000Z"
    },
    {
     "channel": "tiktok",
@@ -36269,7 +36269,7 @@
     "at": "2026-12-30T22:43:00.000Z",
     "result": "queued",
     "checked": "2026-12-25T11:56:54.935Z",
-    "slot": "2027-01-04T23:41:00.000Z"
+    "slot": "2027-01-03T22:22:00.000Z"
    },
    {
     "channel": "x",
@@ -36278,7 +36278,7 @@
     "at": "2026-12-30T14:56:00.000Z",
     "result": "queued",
     "checked": "2026-12-25T11:56:56.069Z",
-    "slot": "2027-01-04T16:12:00.000Z"
+    "slot": "2027-01-03T14:22:00.000Z"
    },
    {
     "channel": "youtube",
@@ -36323,6 +36323,40 @@
     "checked": "2026-12-26T01:24:41.993Z"
    }
   ],
+  "auto-2026-12-26/01-u-skynewsarabia-com": [
+   {
+    "channel": "linkedin",
+    "profile": "linkedin (qalab-url-review)",
+    "id": "6b2fb9e973b72b98a41dadd9",
+    "at": "2026-12-27T12:39:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-26T12:58:16.219Z"
+   },
+   {
+    "channel": "tiktok",
+    "profile": "tiktok (qalaburlreview)",
+    "at": "2026-12-27T22:42:00.000Z",
+    "result": "failed",
+    "error": "You have already scheduled the maximum number of video posts TikTok allows in a day (15). Please consider scheduling this post for another day.",
+    "checked": "2026-12-26T12:58:11.853Z"
+   },
+   {
+    "channel": "x",
+    "profile": "twitter (qalaburlreview)",
+    "id": "6b2fb9e773b72b98a41dadc3",
+    "at": "2026-12-27T13:43:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-26T12:58:13.059Z"
+   },
+   {
+    "channel": "youtube",
+    "profile": "youtube (QA-lab URL Review)",
+    "at": "2026-12-27T21:26:00.000Z",
+    "result": "failed",
+    "error": "You have already scheduled the maximum number of posts YouTube allows in a day (3). Please consider scheduling this post for another day.",
+    "checked": "2026-12-26T12:58:12.558Z"
+   }
+  ],
   "auto-2026-12-26/02-u-sistecredito-com": [
    {
     "channel": "linkedin",
@@ -36355,6 +36389,40 @@
     "result": "failed",
     "error": "You have already scheduled the maximum number of posts YouTube allows in a day (3). Please consider scheduling this post for another day.",
     "checked": "2026-12-26T01:24:44.612Z"
+   }
+  ],
+  "auto-2026-12-26/02-u-sliwn-com": [
+   {
+    "channel": "linkedin",
+    "profile": "linkedin (qalab-url-review)",
+    "id": "6b2fb9eb9150bd720aaf60e6",
+    "at": "2026-12-27T14:03:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-26T12:58:19.024Z"
+   },
+   {
+    "channel": "tiktok",
+    "profile": "tiktok (qalaburlreview)",
+    "at": "2026-12-28T00:42:00.000Z",
+    "result": "failed",
+    "error": "You have already scheduled the maximum number of video posts TikTok allows in a day (15). Please consider scheduling this post for another day.",
+    "checked": "2026-12-26T12:58:17.308Z"
+   },
+   {
+    "channel": "x",
+    "profile": "twitter (qalaburlreview)",
+    "id": "6b2fb9ea2b0a8710744274ed",
+    "at": "2026-12-27T18:56:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-26T12:58:18.423Z"
+   },
+   {
+    "channel": "youtube",
+    "profile": "youtube (QA-lab URL Review)",
+    "at": "2026-12-27T23:25:00.000Z",
+    "result": "failed",
+    "error": "You have already scheduled the maximum number of posts YouTube allows in a day (3). Please consider scheduling this post for another day.",
+    "checked": "2026-12-26T12:58:17.915Z"
    }
   ],
   "auto-2026-12-26/03-u-sistemaeso-com-br": [
@@ -36391,6 +36459,40 @@
     "checked": "2026-12-26T01:24:47.156Z"
    }
   ],
+  "auto-2026-12-26/03-u-smakosze-pl": [
+   {
+    "channel": "linkedin",
+    "profile": "linkedin (qalab-url-review)",
+    "id": "6b2fb9ed20526577bbc9865b",
+    "at": "2026-12-27T14:44:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-26T12:58:21.359Z"
+   },
+   {
+    "channel": "tiktok",
+    "profile": "tiktok (qalaburlreview)",
+    "at": "2026-12-28T01:43:00.000Z",
+    "result": "failed",
+    "error": "You have already scheduled the maximum number of video posts TikTok allows in a day (15). Please consider scheduling this post for another day.",
+    "checked": "2026-12-26T12:58:19.371Z"
+   },
+   {
+    "channel": "x",
+    "profile": "twitter (qalaburlreview)",
+    "id": "6b2fb9ed6a8dfd2bf737f071",
+    "at": "2026-12-27T21:30:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-26T12:58:20.603Z"
+   },
+   {
+    "channel": "youtube",
+    "profile": "youtube (QA-lab URL Review)",
+    "at": "2026-12-28T00:26:00.000Z",
+    "result": "failed",
+    "error": "You have already scheduled the maximum number of posts YouTube allows in a day (3). Please consider scheduling this post for another day.",
+    "checked": "2026-12-26T12:58:20.002Z"
+   }
+  ],
   "auto-2026-12-26/04-u-sistemaisis-com": [
    {
     "channel": "linkedin",
@@ -36423,6 +36525,32 @@
     "result": "failed",
     "error": "You have already scheduled the maximum number of posts YouTube allows in a day (3). Please consider scheduling this post for another day.",
     "checked": "2026-12-26T01:24:49.346Z"
+   }
+  ],
+  "auto-2026-12-26/04-u-smarabio-is": [
+   {
+    "channel": "linkedin",
+    "profile": "linkedin (qalab-url-review)",
+    "id": "6b2fb9efb240e18b87f08cca",
+    "at": "2026-12-27T14:03:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-26T12:58:23.037Z"
+   },
+   {
+    "channel": "tiktok",
+    "profile": "tiktok (qalaburlreview)",
+    "at": "2026-12-28T00:42:00.000Z",
+    "result": "failed",
+    "error": "You have already scheduled the maximum number of video posts TikTok allows in a day (15). Please consider scheduling this post for another day.",
+    "checked": "2026-12-26T12:58:21.778Z"
+   },
+   {
+    "channel": "youtube",
+    "profile": "youtube (QA-lab URL Review)",
+    "at": "2026-12-27T23:25:00.000Z",
+    "result": "failed",
+    "error": "You have already scheduled the maximum number of posts YouTube allows in a day (3). Please consider scheduling this post for another day.",
+    "checked": "2026-12-26T12:58:22.268Z"
    }
   ],
   "auto-2026-12-26/05-u-sistemasperuweb-com": [
@@ -36459,6 +36587,40 @@
     "checked": "2026-12-26T01:24:51.724Z"
    }
   ],
+  "auto-2026-12-26/05-u-smartds-com-pe": [
+   {
+    "channel": "linkedin",
+    "profile": "linkedin (qalab-url-review)",
+    "id": "6b2fb9f120526577bbc98695",
+    "at": "2026-12-28T14:49:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-26T12:58:25.137Z"
+   },
+   {
+    "channel": "tiktok",
+    "profile": "tiktok (qalaburlreview)",
+    "at": "2026-12-29T01:50:00.000Z",
+    "result": "failed",
+    "error": "You have already scheduled the maximum number of video posts TikTok allows in a day (15). Please consider scheduling this post for another day.",
+    "checked": "2026-12-26T12:58:23.517Z"
+   },
+   {
+    "channel": "x",
+    "profile": "twitter (qalaburlreview)",
+    "id": "6b2fb9f06a8dfd2bf737f0b7",
+    "at": "2026-12-28T22:46:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-26T12:58:24.453Z"
+   },
+   {
+    "channel": "youtube",
+    "profile": "youtube (QA-lab URL Review)",
+    "at": "2026-12-29T00:41:00.000Z",
+    "result": "failed",
+    "error": "You have already scheduled the maximum number of posts YouTube allows in a day (3). Please consider scheduling this post for another day.",
+    "checked": "2026-12-26T12:58:24.006Z"
+   }
+  ],
   "auto-2026-12-26/06-u-sistemasventilacion-blogspot-com": [
    {
     "channel": "linkedin",
@@ -36491,6 +36653,40 @@
     "result": "failed",
     "error": "You have already scheduled the maximum number of posts YouTube allows in a day (3). Please consider scheduling this post for another day.",
     "checked": "2026-12-26T01:24:54.528Z"
+   }
+  ],
+  "auto-2026-12-26/06-u-smartfit-cl": [
+   {
+    "channel": "linkedin",
+    "profile": "linkedin (qalab-url-review)",
+    "id": "6b2fb9f31190b2fe84074f67",
+    "at": "2026-12-28T15:31:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-26T12:58:26.978Z"
+   },
+   {
+    "channel": "tiktok",
+    "profile": "tiktok (qalaburlreview)",
+    "at": "2026-12-29T02:50:00.000Z",
+    "result": "failed",
+    "error": "You have already scheduled the maximum number of video posts TikTok allows in a day (15). Please consider scheduling this post for another day.",
+    "checked": "2026-12-26T12:58:25.477Z"
+   },
+   {
+    "channel": "x",
+    "profile": "twitter (qalaburlreview)",
+    "id": "6b2fb9f2b240e18b87f08cda",
+    "at": "2026-12-29T01:24:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-26T12:58:26.426Z"
+   },
+   {
+    "channel": "youtube",
+    "profile": "youtube (QA-lab URL Review)",
+    "at": "2026-12-29T01:40:00.000Z",
+    "result": "failed",
+    "error": "You have already scheduled the maximum number of posts YouTube allows in a day (3). Please consider scheduling this post for another day.",
+    "checked": "2026-12-26T12:58:25.942Z"
    }
   ],
   "auto-2026-12-26/07-u-sisvaa-com": [
@@ -36527,6 +36723,40 @@
     "checked": "2026-12-26T01:24:57.056Z"
    }
   ],
+  "auto-2026-12-26/07-u-smartfit-com-ar": [
+   {
+    "channel": "linkedin",
+    "profile": "linkedin (qalab-url-review)",
+    "id": "6b2fb9f573b72b98a41daf8d",
+    "at": "2026-12-29T15:31:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-26T12:58:29.489Z"
+   },
+   {
+    "channel": "tiktok",
+    "profile": "tiktok (qalaburlreview)",
+    "id": "6b2fb9f420526577bbc986ae",
+    "at": "2026-12-30T02:13:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-26T12:58:27.381Z"
+   },
+   {
+    "channel": "x",
+    "profile": "twitter (qalaburlreview)",
+    "id": "6b2fb9f573b72b98a41daf8c",
+    "at": "2026-12-30T00:09:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-26T12:58:28.784Z"
+   },
+   {
+    "channel": "youtube",
+    "profile": "youtube (QA-lab URL Review)",
+    "at": "2026-12-30T01:47:00.000Z",
+    "result": "failed",
+    "error": "You have already scheduled the maximum number of posts YouTube allows in a day (3). Please consider scheduling this post for another day.",
+    "checked": "2026-12-26T12:58:28.290Z"
+   }
+  ],
   "auto-2026-12-26/08-u-sitio-consorcio-cl": [
    {
     "channel": "linkedin",
@@ -36559,6 +36789,40 @@
     "result": "failed",
     "error": "You have already scheduled the maximum number of posts YouTube allows in a day (3). Please consider scheduling this post for another day.",
     "checked": "2026-12-26T01:24:59.480Z"
+   }
+  ],
+  "auto-2026-12-26/08-u-smartfit-com-co": [
+   {
+    "channel": "linkedin",
+    "profile": "linkedin (qalab-url-review)",
+    "id": "6b2fb9f7b240e18b87f08d57",
+    "at": "2026-12-29T12:43:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-26T12:58:31.727Z"
+   },
+   {
+    "channel": "tiktok",
+    "profile": "tiktok (qalaburlreview)",
+    "id": "6b2fb9f620526577bbc986af",
+    "at": "2026-12-29T22:13:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-26T12:58:29.850Z"
+   },
+   {
+    "channel": "x",
+    "profile": "twitter (qalaburlreview)",
+    "id": "6b2fb9f76a8dfd2bf737f0df",
+    "at": "2026-12-29T13:48:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-26T12:58:31.081Z"
+   },
+   {
+    "channel": "youtube",
+    "profile": "youtube (QA-lab URL Review)",
+    "at": "2026-12-29T21:47:00.000Z",
+    "result": "failed",
+    "error": "You have already scheduled the maximum number of posts YouTube allows in a day (3). Please consider scheduling this post for another day.",
+    "checked": "2026-12-26T12:58:30.593Z"
    }
   ],
   "auto-2026-12-26/09-u-siviajo-com": [
@@ -36595,6 +36859,40 @@
     "checked": "2026-12-26T01:25:03.104Z"
    }
   ],
+  "auto-2026-12-26/09-u-smartsheet-com": [
+   {
+    "channel": "linkedin",
+    "profile": "linkedin (qalab-url-review)",
+    "id": "6b2fb9fa73b72b98a41daf92",
+    "at": "2026-12-30T12:58:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-26T12:58:34.133Z"
+   },
+   {
+    "channel": "tiktok",
+    "profile": "tiktok (qalaburlreview)",
+    "id": "6b2fb9f81190b2fe8407509d",
+    "at": "2026-12-30T22:43:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-26T12:58:32.175Z"
+   },
+   {
+    "channel": "x",
+    "profile": "twitter (qalaburlreview)",
+    "id": "6b2fb9f93b7750b7eafd2104",
+    "at": "2026-12-30T14:56:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-26T12:58:33.442Z"
+   },
+   {
+    "channel": "youtube",
+    "profile": "youtube (QA-lab URL Review)",
+    "at": "2026-12-30T21:40:00.000Z",
+    "result": "failed",
+    "error": "You have already scheduled the maximum number of posts YouTube allows in a day (3). Please consider scheduling this post for another day.",
+    "checked": "2026-12-26T12:58:32.924Z"
+   }
+  ],
   "auto-2026-12-26/10-u-sixt-cl": [
    {
     "channel": "linkedin",
@@ -36627,6 +36925,66 @@
     "result": "failed",
     "error": "You have already scheduled the maximum number of posts YouTube allows in a day (3). Please consider scheduling this post for another day.",
     "checked": "2026-12-26T01:25:06.890Z"
+   }
+  ],
+  "auto-2026-12-26/10-u-smcsdn-com": [
+   {
+    "channel": "linkedin",
+    "profile": "linkedin (qalab-url-review)",
+    "id": "6b2fb9fc3b7750b7eafd2142",
+    "at": "2026-12-27T14:44:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-26T12:58:35.990Z"
+   },
+   {
+    "channel": "tiktok",
+    "profile": "tiktok (qalaburlreview)",
+    "at": "2026-12-28T01:43:00.000Z",
+    "result": "failed",
+    "error": "You have already scheduled the maximum number of video posts TikTok allows in a day (15). Please consider scheduling this post for another day.",
+    "checked": "2026-12-26T12:58:34.614Z"
+   },
+   {
+    "channel": "youtube",
+    "profile": "youtube (QA-lab URL Review)",
+    "at": "2026-12-28T00:26:00.000Z",
+    "result": "failed",
+    "error": "You have already scheduled the maximum number of posts YouTube allows in a day (3). Please consider scheduling this post for another day.",
+    "checked": "2026-12-26T12:58:35.215Z"
+   }
+  ],
+  "auto-2026-12-26/11-u-cabinet-dentaire-madeleine-com": [
+   {
+    "channel": "linkedin",
+    "profile": "linkedin (qalab-url-review)",
+    "id": "6b2fb9fe2b0a8710744277f1",
+    "at": "2026-12-30T13:40:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-26T12:58:38.033Z"
+   },
+   {
+    "channel": "tiktok",
+    "profile": "tiktok (qalaburlreview)",
+    "id": "6b2fb9fc9150bd720aaf628f",
+    "at": "2026-12-30T23:43:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-26T12:58:36.308Z"
+   },
+   {
+    "channel": "x",
+    "profile": "twitter (qalaburlreview)",
+    "id": "6b2fb9fd2b0a8710744277ef",
+    "at": "2026-12-30T17:30:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-26T12:58:37.434Z"
+   },
+   {
+    "channel": "youtube",
+    "profile": "youtube (QA-lab URL Review)",
+    "at": "2026-12-30T22:41:00.000Z",
+    "result": "failed",
+    "error": "You have already scheduled the maximum number of posts YouTube allows in a day (3). Please consider scheduling this post for another day.",
+    "checked": "2026-12-26T12:58:36.956Z"
    }
   ],
   "auto-2026-12-26/11-u-smartbuy-me-com": [
@@ -36695,6 +37053,40 @@
     "result": "failed",
     "error": "You have already scheduled the maximum number of posts YouTube allows in a day (3). Please consider scheduling this post for another day.",
     "checked": "2026-12-26T01:25:12.571Z"
+   }
+  ],
+  "auto-2026-12-26/12-u-smile-jurassic-be": [
+   {
+    "channel": "linkedin",
+    "profile": "linkedin (qalab-url-review)",
+    "id": "6b2fba009150bd720aaf62d8",
+    "at": "2026-12-31T13:32:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-26T12:58:40.314Z"
+   },
+   {
+    "channel": "tiktok",
+    "profile": "tiktok (qalaburlreview)",
+    "id": "6b2fb9fe73b72b98a41dafe2",
+    "at": "2026-12-31T23:44:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-26T12:58:38.389Z"
+   },
+   {
+    "channel": "x",
+    "profile": "twitter (qalaburlreview)",
+    "id": "6b2fba00b240e18b87f09017",
+    "at": "2026-12-31T16:30:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-26T12:58:39.566Z"
+   },
+   {
+    "channel": "youtube",
+    "profile": "youtube (QA-lab URL Review)",
+    "at": "2026-12-31T22:16:00.000Z",
+    "result": "failed",
+    "error": "You have already scheduled the maximum number of posts YouTube allows in a day (3). Please consider scheduling this post for another day.",
+    "checked": "2026-12-26T12:58:39.025Z"
    }
   ],
   "battle-vs-2026-11/01-vs-seo-scorecard": [
@@ -42884,7 +43276,7 @@
     "at": "2026-12-31T13:32:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.374Z",
-    "slot": "2027-01-01T14:26:00.000Z"
+    "slot": "2026-12-27T14:03:00.000Z"
    },
    {
     "channel": "tiktok",
@@ -42893,7 +43285,7 @@
     "at": "2026-12-31T23:44:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.375Z",
-    "slot": "2027-01-02T00:45:00.000Z"
+    "slot": "2026-12-28T00:42:00.000Z"
    },
    {
     "channel": "x",
@@ -42902,7 +43294,7 @@
     "at": "2026-12-31T16:30:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.371Z",
-    "slot": "2027-01-01T18:47:00.000Z"
+    "slot": "2026-12-27T18:56:00.000Z"
    },
    {
     "channel": "youtube",
@@ -42911,7 +43303,7 @@
     "at": "2026-12-31T22:16:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.375Z",
-    "slot": "2027-01-01T23:48:00.000Z"
+    "slot": "2026-12-27T23:25:00.000Z"
    }
   ],
   "runs-100/73-rtvc": [
@@ -42960,7 +43352,7 @@
     "at": "2027-01-01T14:26:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.374Z",
-    "slot": "2027-01-02T15:10:00.000Z"
+    "slot": "2026-12-27T14:44:00.000Z"
    },
    {
     "channel": "tiktok",
@@ -42969,7 +43361,7 @@
     "at": "2027-01-02T00:45:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.375Z",
-    "slot": "2027-01-03T01:48:00.000Z"
+    "slot": "2026-12-28T01:43:00.000Z"
    },
    {
     "channel": "x",
@@ -42978,7 +43370,7 @@
     "at": "2027-01-01T18:47:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.371Z",
-    "slot": "2027-01-02T22:25:00.000Z"
+    "slot": "2026-12-27T21:30:00.000Z"
    },
    {
     "channel": "youtube",
@@ -42987,7 +43379,7 @@
     "at": "2027-01-01T23:48:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.375Z",
-    "slot": "2027-01-03T00:23:00.000Z"
+    "slot": "2026-12-28T00:26:00.000Z"
    }
   ],
   "runs-100/75-supersalud": [
@@ -43036,7 +43428,7 @@
     "at": "2027-01-02T15:10:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.374Z",
-    "slot": "2027-01-03T15:51:00.000Z"
+    "slot": "2027-01-01T15:08:00.000Z"
    },
    {
     "channel": "tiktok",
@@ -43045,7 +43437,7 @@
     "at": "2027-01-03T01:48:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.375Z",
-    "slot": "2027-01-04T02:21:00.000Z"
+    "slot": "2027-01-02T01:45:00.000Z"
    },
    {
     "channel": "x",
@@ -43054,7 +43446,7 @@
     "at": "2027-01-02T22:25:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.371Z",
-    "slot": "2027-01-04T00:44:00.000Z"
+    "slot": "2027-01-01T21:23:00.000Z"
    },
    {
     "channel": "youtube",
@@ -43063,7 +43455,7 @@
     "at": "2027-01-03T00:23:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.375Z",
-    "slot": "2027-01-04T01:24:00.000Z"
+    "slot": "2027-01-02T00:49:00.000Z"
    }
   ],
   "runs-100/77-procolombia": [
@@ -43112,7 +43504,7 @@
     "at": "2027-01-03T15:51:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.374Z",
-    "slot": "2027-01-04T12:59:00.000Z"
+    "slot": "2027-01-02T15:10:00.000Z"
    },
    {
     "channel": "tiktok",
@@ -43121,7 +43513,7 @@
     "at": "2027-01-04T02:21:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.375Z",
-    "slot": "2027-01-04T22:40:00.000Z"
+    "slot": "2027-01-03T01:48:00.000Z"
    },
    {
     "channel": "x",
@@ -43130,7 +43522,7 @@
     "at": "2027-01-04T00:44:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.371Z",
-    "slot": "2027-01-04T13:38:00.000Z"
+    "slot": "2027-01-02T22:25:00.000Z"
    },
    {
     "channel": "youtube",
@@ -43139,7 +43531,7 @@
     "at": "2027-01-04T01:24:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.375Z",
-    "slot": "2027-01-04T21:13:00.000Z"
+    "slot": "2027-01-03T00:23:00.000Z"
    }
   ],
   "runs-100/79-educacionbogota": [
@@ -43150,7 +43542,7 @@
     "at": "2027-01-03T13:03:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.374Z",
-    "slot": "2027-01-05T13:36:00.000Z"
+    "slot": "2027-01-04T12:59:00.000Z"
    },
    {
     "channel": "tiktok",
@@ -43159,7 +43551,7 @@
     "at": "2027-01-03T22:22:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.375Z",
-    "slot": "2027-01-05T23:24:00.000Z"
+    "slot": "2027-01-04T22:40:00.000Z"
    },
    {
     "channel": "x",
@@ -43168,7 +43560,7 @@
     "at": "2027-01-03T14:22:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.371Z",
-    "slot": "2027-01-05T17:01:00.000Z"
+    "slot": "2027-01-04T13:38:00.000Z"
    },
    {
     "channel": "youtube",
@@ -43177,7 +43569,7 @@
     "at": "2027-01-03T21:23:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.375Z",
-    "slot": "2027-01-05T22:38:00.000Z"
+    "slot": "2027-01-04T21:13:00.000Z"
    }
   ],
   "runs-100/80-movilidadbogota": [
@@ -43226,7 +43618,7 @@
     "at": "2027-01-04T13:40:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.374Z",
-    "slot": "2027-01-05T14:18:00.000Z"
+    "slot": "2027-01-03T15:51:00.000Z"
    },
    {
     "channel": "tiktok",
@@ -43235,7 +43627,7 @@
     "at": "2027-01-04T23:41:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.375Z",
-    "slot": "2027-01-06T00:25:00.000Z"
+    "slot": "2027-01-04T02:21:00.000Z"
    },
    {
     "channel": "x",
@@ -43244,7 +43636,7 @@
     "at": "2027-01-04T16:12:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.371Z",
-    "slot": "2027-01-05T19:34:00.000Z"
+    "slot": "2027-01-04T00:44:00.000Z"
    },
    {
     "channel": "youtube",
@@ -43253,7 +43645,7 @@
     "at": "2027-01-04T22:14:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.375Z",
-    "slot": "2027-01-05T23:37:00.000Z"
+    "slot": "2027-01-04T01:24:00.000Z"
    }
   ],
   "runs-100/82-metrobogota": [
@@ -43302,7 +43694,7 @@
     "at": "2027-01-05T14:18:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.374Z",
-    "slot": "2027-01-06T14:07:00.000Z"
+    "slot": "2027-01-05T13:36:00.000Z"
    },
    {
     "channel": "tiktok",
@@ -43311,7 +43703,7 @@
     "at": "2027-01-06T00:25:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.375Z",
-    "slot": "2027-01-07T00:21:00.000Z"
+    "slot": "2027-01-05T23:24:00.000Z"
    },
    {
     "channel": "x",
@@ -43320,7 +43712,7 @@
     "at": "2027-01-05T19:34:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.371Z",
-    "slot": "2027-01-06T20:21:00.000Z"
+    "slot": "2027-01-05T17:01:00.000Z"
    },
    {
     "channel": "youtube",
@@ -43329,7 +43721,7 @@
     "at": "2027-01-05T23:37:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.375Z",
-    "slot": "2027-01-06T23:30:00.000Z"
+    "slot": "2027-01-05T22:38:00.000Z"
    }
   ],
   "runs-100/84-idartes": [
@@ -43416,7 +43808,7 @@
     "at": "2027-01-07T15:05:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.374Z",
-    "slot": "2027-01-06T14:49:00.000Z"
+    "slot": "2027-01-05T14:18:00.000Z"
    },
    {
     "channel": "tiktok",
@@ -43425,7 +43817,7 @@
     "at": "2027-01-08T01:28:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.375Z",
-    "slot": "2027-01-07T01:22:00.000Z"
+    "slot": "2027-01-06T00:25:00.000Z"
    },
    {
     "channel": "x",
@@ -43434,7 +43826,7 @@
     "at": "2027-01-07T22:39:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.371Z",
-    "slot": "2027-01-06T22:56:00.000Z"
+    "slot": "2027-01-05T19:34:00.000Z"
    },
    {
     "channel": "youtube",
@@ -43443,7 +43835,7 @@
     "at": "2027-01-08T00:36:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.375Z",
-    "slot": "2027-01-07T00:29:00.000Z"
+    "slot": "2027-01-05T23:37:00.000Z"
    }
   ],
   "runs-100/87-catastro": [
@@ -43454,7 +43846,7 @@
     "at": "2027-01-07T15:46:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.374Z",
-    "slot": "2027-01-07T15:05:00.000Z"
+    "slot": "2027-01-06T14:07:00.000Z"
    },
    {
     "channel": "tiktok",
@@ -43463,7 +43855,7 @@
     "at": "2027-01-08T02:27:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.375Z",
-    "slot": "2027-01-08T01:28:00.000Z"
+    "slot": "2027-01-07T00:21:00.000Z"
    },
    {
     "channel": "x",
@@ -43472,7 +43864,7 @@
     "at": "2027-01-08T01:14:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.374Z",
-    "slot": "2027-01-07T22:39:00.000Z"
+    "slot": "2027-01-06T20:21:00.000Z"
    },
    {
     "channel": "youtube",
@@ -43481,7 +43873,7 @@
     "at": "2027-01-08T01:37:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.375Z",
-    "slot": "2027-01-08T00:36:00.000Z"
+    "slot": "2027-01-06T23:30:00.000Z"
    }
   ],
   "runs-100/88-jbb": [
@@ -43530,7 +43922,7 @@
     "at": "2027-01-08T12:41:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.374Z",
-    "slot": "2027-01-07T15:46:00.000Z"
+    "slot": "2027-01-06T14:49:00.000Z"
    },
    {
     "channel": "tiktok",
@@ -43539,7 +43931,7 @@
     "at": "2027-01-08T22:15:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.375Z",
-    "slot": "2027-01-08T02:27:00.000Z"
+    "slot": "2027-01-07T01:22:00.000Z"
    },
    {
     "channel": "x",
@@ -43548,7 +43940,7 @@
     "at": "2027-01-08T13:40:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.374Z",
-    "slot": "2027-01-08T01:14:00.000Z"
+    "slot": "2027-01-06T22:56:00.000Z"
    },
    {
     "channel": "youtube",
@@ -43557,7 +43949,7 @@
     "at": "2027-01-08T21:14:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.375Z",
-    "slot": "2027-01-08T01:37:00.000Z"
+    "slot": "2027-01-07T00:29:00.000Z"
    }
   ],
   "runs-100/90-antioquia": [
@@ -43606,7 +43998,7 @@
     "at": "2027-01-09T13:33:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.374Z",
-    "slot": "2027-01-08T15:28:00.000Z"
+    "slot": "2027-01-07T15:05:00.000Z"
    },
    {
     "channel": "tiktok",
@@ -43615,7 +44007,7 @@
     "at": "2027-01-09T23:23:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.375Z",
-    "slot": "2027-01-09T02:15:00.000Z"
+    "slot": "2027-01-08T01:28:00.000Z"
    },
    {
     "channel": "x",
@@ -43624,7 +44016,7 @@
     "at": "2027-01-09T17:02:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.374Z",
-    "slot": "2027-01-09T00:02:00.000Z"
+    "slot": "2027-01-07T22:39:00.000Z"
    },
    {
     "channel": "youtube",
@@ -43633,7 +44025,7 @@
     "at": "2027-01-09T22:21:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.375Z",
-    "slot": "2027-01-09T01:15:00.000Z"
+    "slot": "2027-01-08T00:36:00.000Z"
    }
   ],
   "runs-100/92-metromedellin": [
@@ -43644,7 +44036,7 @@
     "at": "2027-01-10T13:33:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.374Z",
-    "slot": "2027-01-12T15:10:00.000Z"
+    "slot": "2027-01-11T14:06:00.000Z"
    },
    {
     "channel": "tiktok",
@@ -43653,7 +44045,7 @@
     "at": "2027-01-10T23:20:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.375Z",
-    "slot": "2027-01-13T01:16:00.000Z"
+    "slot": "2027-01-12T00:13:00.000Z"
    },
    {
     "channel": "x",
@@ -43662,7 +44054,7 @@
     "at": "2027-01-10T17:25:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.374Z",
-    "slot": "2027-01-12T21:18:00.000Z"
+    "slot": "2027-01-11T19:55:00.000Z"
    },
    {
     "channel": "youtube",
@@ -43671,7 +44063,7 @@
     "at": "2027-01-10T22:30:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.375Z",
-    "slot": "2027-01-13T00:40:00.000Z"
+    "slot": "2027-01-11T23:42:00.000Z"
    }
   ],
   "runs-100/93-epm": [
@@ -43682,7 +44074,7 @@
     "at": "2027-01-10T14:15:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.374Z",
-    "slot": "2027-01-08T12:41:00.000Z"
+    "slot": "2027-01-07T15:46:00.000Z"
    },
    {
     "channel": "tiktok",
@@ -43691,7 +44083,7 @@
     "at": "2027-01-11T00:18:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.375Z",
-    "slot": "2027-01-08T22:15:00.000Z"
+    "slot": "2027-01-08T02:27:00.000Z"
    },
    {
     "channel": "x",
@@ -43700,7 +44092,7 @@
     "at": "2027-01-10T20:00:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.374Z",
-    "slot": "2027-01-08T13:40:00.000Z"
+    "slot": "2027-01-08T01:14:00.000Z"
    },
    {
     "channel": "youtube",
@@ -43709,7 +44101,7 @@
     "at": "2027-01-10T23:31:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.375Z",
-    "slot": "2027-01-08T21:14:00.000Z"
+    "slot": "2027-01-08T01:37:00.000Z"
    }
   ],
   "runs-100/94-udea": [
@@ -43720,7 +44112,7 @@
     "at": "2027-01-11T14:06:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.374Z",
-    "slot": "2027-01-11T14:48:00.000Z"
+    "slot": "2027-01-10T14:15:00.000Z"
    },
    {
     "channel": "tiktok",
@@ -43729,7 +44121,7 @@
     "at": "2027-01-12T00:13:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.375Z",
-    "slot": "2027-01-12T01:15:00.000Z"
+    "slot": "2027-01-11T00:18:00.000Z"
    },
    {
     "channel": "x",
@@ -43738,7 +44130,7 @@
     "at": "2027-01-11T19:55:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.374Z",
-    "slot": "2027-01-11T22:30:00.000Z"
+    "slot": "2027-01-10T20:00:00.000Z"
    },
    {
     "channel": "youtube",
@@ -43747,7 +44139,7 @@
     "at": "2027-01-11T23:42:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.375Z",
-    "slot": "2027-01-12T00:41:00.000Z"
+    "slot": "2027-01-10T23:31:00.000Z"
    }
   ],
   "runs-100/95-eafit": [
@@ -43758,7 +44150,7 @@
     "at": "2027-01-11T14:48:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.374Z",
-    "slot": "2027-01-09T12:51:00.000Z"
+    "slot": "2027-01-08T15:28:00.000Z"
    },
    {
     "channel": "tiktok",
@@ -43767,7 +44159,7 @@
     "at": "2027-01-12T01:15:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.375Z",
-    "slot": "2027-01-09T22:24:00.000Z"
+    "slot": "2027-01-09T02:15:00.000Z"
    },
    {
     "channel": "x",
@@ -43776,7 +44168,7 @@
     "at": "2027-01-11T22:30:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.374Z",
-    "slot": "2027-01-09T14:26:00.000Z"
+    "slot": "2027-01-09T00:02:00.000Z"
    },
    {
     "channel": "youtube",
@@ -43785,7 +44177,7 @@
     "at": "2027-01-12T00:41:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.375Z",
-    "slot": "2027-01-09T21:20:00.000Z"
+    "slot": "2027-01-09T01:15:00.000Z"
    }
   ],
   "runs-100/96-cali": [
@@ -43796,7 +44188,7 @@
     "at": "2027-01-12T15:10:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.374Z",
-    "slot": "2027-01-11T14:06:00.000Z"
+    "slot": "2027-01-10T13:33:00.000Z"
    },
    {
     "channel": "tiktok",
@@ -43805,7 +44197,7 @@
     "at": "2027-01-13T01:16:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.375Z",
-    "slot": "2027-01-12T00:13:00.000Z"
+    "slot": "2027-01-10T23:20:00.000Z"
    },
    {
     "channel": "x",
@@ -43814,7 +44206,7 @@
     "at": "2027-01-12T21:18:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.374Z",
-    "slot": "2027-01-11T19:55:00.000Z"
+    "slot": "2027-01-10T17:25:00.000Z"
    },
    {
     "channel": "youtube",
@@ -43823,7 +44215,7 @@
     "at": "2027-01-13T00:40:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.375Z",
-    "slot": "2027-01-11T23:42:00.000Z"
+    "slot": "2027-01-10T22:30:00.000Z"
    }
   ],
   "runs-100/97-metrocali": [
@@ -43834,7 +44226,7 @@
     "at": "2027-01-12T15:53:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.374Z",
-    "slot": "2027-01-09T13:33:00.000Z"
+    "slot": "2027-01-08T12:41:00.000Z"
    },
    {
     "channel": "tiktok",
@@ -43843,7 +44235,7 @@
     "at": "2027-01-13T02:17:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.375Z",
-    "slot": "2027-01-09T23:23:00.000Z"
+    "slot": "2027-01-08T22:15:00.000Z"
    },
    {
     "channel": "x",
@@ -43852,7 +44244,7 @@
     "at": "2027-01-12T23:51:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.374Z",
-    "slot": "2027-01-09T17:02:00.000Z"
+    "slot": "2027-01-08T13:40:00.000Z"
    },
    {
     "channel": "youtube",
@@ -43861,7 +44253,7 @@
     "at": "2027-01-13T01:40:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.375Z",
-    "slot": "2027-01-09T22:21:00.000Z"
+    "slot": "2027-01-08T21:14:00.000Z"
    }
   ],
   "runs-100/98-univalle": [
@@ -43872,7 +44264,7 @@
     "at": "2027-01-13T15:39:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.374Z",
-    "slot": "2027-01-10T13:33:00.000Z"
+    "slot": "2027-01-09T12:51:00.000Z"
    },
    {
     "channel": "tiktok",
@@ -43881,7 +44273,7 @@
     "at": "2027-01-14T02:40:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.375Z",
-    "slot": "2027-01-10T23:20:00.000Z"
+    "slot": "2027-01-09T22:24:00.000Z"
    },
    {
     "channel": "x",
@@ -43890,7 +44282,7 @@
     "at": "2027-01-14T00:56:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.374Z",
-    "slot": "2027-01-10T17:25:00.000Z"
+    "slot": "2027-01-09T14:26:00.000Z"
    },
    {
     "channel": "youtube",
@@ -43899,7 +44291,7 @@
     "at": "2027-01-14T01:35:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.375Z",
-    "slot": "2027-01-10T22:30:00.000Z"
+    "slot": "2027-01-09T21:20:00.000Z"
    }
   ],
   "runs-100/99-transcaribe": [
@@ -43910,7 +44302,7 @@
     "at": "2027-01-14T12:38:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.374Z",
-    "slot": "2027-01-10T14:15:00.000Z"
+    "slot": "2027-01-09T13:33:00.000Z"
    },
    {
     "channel": "tiktok",
@@ -43919,7 +44311,7 @@
     "at": "2027-01-14T22:23:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.374Z",
-    "slot": "2027-01-11T00:18:00.000Z"
+    "slot": "2027-01-09T23:23:00.000Z"
    },
    {
     "channel": "x",
@@ -43928,7 +44320,7 @@
     "at": "2027-01-14T14:18:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.374Z",
-    "slot": "2027-01-10T20:00:00.000Z"
+    "slot": "2027-01-09T17:02:00.000Z"
    },
    {
     "channel": "youtube",
@@ -43937,7 +44329,7 @@
     "at": "2027-01-14T21:35:00.000Z",
     "result": "queued",
     "checked": "2026-12-09T03:34:22.375Z",
-    "slot": "2027-01-10T23:31:00.000Z"
+    "slot": "2027-01-09T22:21:00.000Z"
    }
   ],
   "runs-2026-10/01-govuk": [
