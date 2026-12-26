@@ -9373,6 +9373,39 @@
    "image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fqtfhx3tm2hq7z39enrh7.png",
    "youtube": "",
    "cat": "Testing"
+  },
+  {
+   "id": "pick/cve-2026-100570-openclaw-workspace-cloud-sdk-arguments-could",
+   "date": "2026-12-26",
+   "lang": "en",
+   "title": "CVE-2026-100570: OpenClaw: Workspace Cloud SDK arguments could execute code during Gmail setup",
+   "text": "### Summary Workspace Cloud SDK arguments could execute code during Gmail setup. In affected versions, an untrusted workspace `.env` could set `CLOUDSDK_PYTHON_ARGS`. Gmail setup inherited that value when starting `gcloud`, whose launcher passed it as arguments to Python. This advisory is scoped to operators who started OpenClaw in attacker-controlled workspace content and then invoked the Gmail…\n\nVia GitHub Advisories, by GitHub Advisory, 2026-12-22. Credit: GitHub Advisory Database (CC BY 4.0).",
+   "url": "https://github.com/advisories/GHSA-5mrc-77hj-xjxv",
+   "image": "https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png",
+   "youtube": "",
+   "cat": "Security"
+  },
+  {
+   "id": "pick/cve-2026-86600-snowflake-drivers-workload-identity-attestati",
+   "date": "2026-12-26",
+   "lang": "en",
+   "title": "CVE-2026-86600: Snowflake drivers: Workload identity attestation generated before login host validation",
+   "text": "In affected Snowflake drivers, WORKLOAD_IDENTITY authentication requests a cloud workload-identity token and attaches it to the login request without verifying that the configured host is a Snowflake endpoint. An attacker who can modify the connection configuration can cause the driver to mint a fresh attestation and send it to a host they control. The captured token can be replayed to Snowflake…\n\nVia GitHub Advisories, by GitHub Advisory, 2026-12-22. Credit: GitHub Advisory Database (CC BY 4.0).",
+   "url": "https://github.com/advisories/GHSA-q57w-g8rw-8595",
+   "image": "https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png",
+   "youtube": "",
+   "cat": "Security"
+  },
+  {
+   "id": "pick/see-your-page-like-a-browser-agent-an-aria-snapshot-script",
+   "date": "2026-12-26",
+   "lang": "en",
+   "title": "See your page like a browser agent: an ARIA snapshot script",
+   "text": "Browser agents do not look at your page the way you do. Some of them read a structured description of...\n\nVia DEV, by Axidort, 2026-12-23.",
+   "url": "https://dev.to/axidort/see-your-page-like-a-browser-agent-an-aria-snapshot-script-1a2c",
+   "image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fvqc8fq2yabxexq77h169.png",
+   "youtube": "",
+   "cat": "Accessibility"
   }
  ],
  "decisions": {
@@ -9875,6 +9908,7 @@
   "8f315cb29fed": "approved",
   "8f3b3afcd49a": "approved",
   "8f3d40566e92": "approved",
+  "8f5ecc094319": "approved",
   "8f6f970a0642": "approved",
   "8feafa83fbfe": "approved",
   "905d68664cb4": "approved",
@@ -9894,6 +9928,7 @@
   "94e58180b985": "approved",
   "952b2fb6ecc3": "approved",
   "95e4f094653d": "approved",
+  "9654d40bbc7c": "approved",
   "969ce211e875": "approved",
   "96c85313df3f": "approved",
   "96ccb68760fa": "approved",
@@ -10016,6 +10051,7 @@
   "c1453a7a2c8d": "approved",
   "c16e7f8ffde6": "approved",
   "c1e453e57e1d": "approved",
+  "c28329f16b0c": "approved",
   "c2832e9bcb64": "approved",
   "c2bbf259a892": "approved",
   "c2dc44eaee15": "approved",

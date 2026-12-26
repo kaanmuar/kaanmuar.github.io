@@ -283,6 +283,48 @@ https://dev.to/nandot12/axe-core-playwright-on-a-nextjs-16-landing-page-a-2171-h
       <media:content url="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fqtfhx3tm2hq7z39enrh7.png" medium="image"/>
     </item>
     <item>
+      <title>CVE-2026-100570: OpenClaw: Workspace Cloud SDK arguments could execute code during Gmail setup</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-100570-openclaw-workspace-cloud-sdk-arguments-could.html</link>
+      <guid isPermaLink="false">pick/cve-2026-100570-openclaw-workspace-cloud-sdk-arguments-could</guid>
+      <pubDate>Sat, 26 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>### Summary Workspace Cloud SDK arguments could execute code during Gmail setup. In affected versions, an untrusted workspace `.env` could set `CLOUDSDK_PYTHON_ARGS`. Gmail setup inherited that value when starting `gcloud`, whose launcher passed it as arguments to Python. This advisory is scoped to operators who started OpenClaw in attacker-controlled workspace content and then invoked the Gmail…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-22. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-5mrc-77hj-xjxv</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
+      <title>CVE-2026-86600: Snowflake drivers: Workload identity attestation generated before login host validation</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-86600-snowflake-drivers-workload-identity-attestati.html</link>
+      <guid isPermaLink="false">pick/cve-2026-86600-snowflake-drivers-workload-identity-attestati</guid>
+      <pubDate>Sat, 26 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>In affected Snowflake drivers, WORKLOAD_IDENTITY authentication requests a cloud workload-identity token and attaches it to the login request without verifying that the configured host is a Snowflake endpoint. An attacker who can modify the connection configuration can cause the driver to mint a fresh attestation and send it to a host they control. The captured token can be replayed to Snowflake…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-22. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-q57w-g8rw-8595</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
+      <title>See your page like a browser agent: an ARIA snapshot script</title>
+      <link>https://carlosandmunoz.com/social/pick/see-your-page-like-a-browser-agent-an-aria-snapshot-script.html</link>
+      <guid isPermaLink="false">pick/see-your-page-like-a-browser-agent-an-aria-snapshot-script</guid>
+      <pubDate>Sat, 26 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Accessibility</category>
+      <description>Browser agents do not look at your page the way you do. Some of them read a structured description of...
+
+Via DEV, by Axidort, 2026-12-23.
+
+https://dev.to/axidort/see-your-page-like-a-browser-agent-an-aria-snapshot-script-1a2c</description>
+      <media:content url="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fvqc8fq2yabxexq77h169.png" medium="image"/>
+    </item>
+    <item>
       <title>Ecopetrol still configures a UA ID.</title>
       <link>https://carlosandmunoz.com/social/runs-100/71-ecopetrol.html</link>
       <guid isPermaLink="false">runs-100/71-ecopetrol</guid>
@@ -843,66 +885,6 @@ How the review works, step by step: https://carlosandmunoz.com/qa-review-guide.h
 #WebSecurity #CSP #Health #QA #QAlab</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/70-compensar.jpg" length="251077" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/70-compensar.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>bgr.com.ec: 48. The gap: HSTS.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-21/57-u-bgr-com-ec.html</link>
-      <guid isPermaLink="false">auto-2026-11-21/57-u-bgr-com-ec</guid>
-      <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But HSTS is not sent.
-
-Apply this: Send Strict-Transport-Security with a max-age of at least a year, so browsers never try plain http again.
-
-One automated analysis of public pages on 21 Nov 2026, requested through QA-lab URL Review. An opening read, not a final call.
-Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-bgr-com-ec
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#WebSecurity #DevOps #Vulnerability #QA #HSTS #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/57-u-bgr-com-ec.jpg" length="225080" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-21/feed/57-u-bgr-com-ec.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>boom.com.ec: 37. The gap: page titles.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-22/32-u-boom-com-ec.html</link>
-      <guid isPermaLink="false">auto-2026-11-22/32-u-boom-com-ec</guid>
-      <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Structured data parses and carries the expected properties, and AI answer and search crawlers may read the start page. But 1 page has no title.
-
-What to change: Give every page a unique title of about 60 characters: the page first, the site second.
-
-One automated analysis of public pages on 22 Nov 2026, requested through QA-lab URL Review. An opening read, not a final call.
-Full report: https://carlosandmunoz.com/qa-review.html?live=u-boom-com-ec
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#SEO #SoftwareTesting #Outage #QA #Titles #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/32-u-boom-com-ec.jpg" length="230161" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/32-u-boom-com-ec.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>plombier-lucas.be: 73. What slipped: form labels.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-20/09-u-plombier-lucas-be.html</link>
-      <guid isPermaLink="false">auto-2026-12-20/09-u-plombier-lucas-be</guid>
-      <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 80 form controls have no label.
-
-Carry this forward: Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.
-
-One automated analysis of public pages on 20 Dec 2026, requested through QA-lab URL Review. A starting point, not a verdict.
-Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-plombier-lucas-be
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #SoftwareTesting #QA #Forms #A11y #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/09-u-plombier-lucas-be.jpg" length="227046" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-20/feed/09-u-plombier-lucas-be.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>
