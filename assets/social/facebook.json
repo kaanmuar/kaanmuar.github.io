@@ -918,8 +918,9 @@
     "profile": "Facebook Page",
     "id": "1209172395391825",
     "at": "2026-12-26T00:23:11.642Z",
-    "result": "queued",
-    "checked": "2026-12-26T00:03:19.644Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1209172395391825",
+    "checked": "2026-12-26T01:25:28.016Z"
    }
   ],
   "auto-2026-11-08/04-vs-beebom-com": [
@@ -8322,6 +8323,126 @@
     "checked": "2026-12-26T00:03:32.667Z"
    }
   ],
+  "auto-2026-12-26/01-u-sisodental-com-ar": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2284564792477614",
+    "at": "2026-12-27T18:05:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-26T01:25:38.874Z"
+   }
+  ],
+  "auto-2026-12-26/02-u-sistecredito-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1519233253753404",
+    "at": "2026-12-26T18:43:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-26T01:25:47.582Z"
+   }
+  ],
+  "auto-2026-12-26/03-u-sistemaeso-com-br": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1159552340053085",
+    "at": "2026-12-26T20:08:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-26T01:25:58.968Z"
+   }
+  ],
+  "auto-2026-12-26/04-u-sistemaisis-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1800346727738838",
+    "at": "2026-12-27T20:53:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-26T01:26:10.394Z"
+   }
+  ],
+  "auto-2026-12-26/05-u-sistemasperuweb-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2372535166650538",
+    "at": "2026-12-27T22:18:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-26T01:26:21.326Z"
+   }
+  ],
+  "auto-2026-12-26/06-u-sistemasventilacion-blogspot-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1524155989685492",
+    "at": "2026-12-28T21:42:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-26T01:26:32.201Z"
+   }
+  ],
+  "auto-2026-12-26/07-u-sisvaa-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2699135787173628",
+    "at": "2026-12-28T23:07:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-26T01:26:44.217Z"
+   }
+  ],
+  "auto-2026-12-26/08-u-sitio-consorcio-cl": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1508363304844513",
+    "at": "2026-12-29T23:19:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-26T01:26:54.354Z"
+   }
+  ],
+  "auto-2026-12-26/09-u-siviajo-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1524462353125855",
+    "at": "2026-12-29T17:42:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-26T01:27:04.288Z"
+   }
+  ],
+  "auto-2026-12-26/10-u-sixt-cl": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1707642110812991",
+    "at": "2026-12-30T17:18:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-26T01:27:12.901Z"
+   }
+  ],
+  "auto-2026-12-26/11-u-smartbuy-me-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2615782005594912",
+    "at": "2026-12-30T18:43:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-26T01:27:22.141Z"
+   }
+  ],
+  "auto-2026-12-26/12-u-sixt-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1825776438539295",
+    "at": "2026-12-31T18:56:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-26T01:27:31.315Z"
+   }
+  ],
   "battle-vs-2026-11/01-vs-seo-scorecard": [
    {
     "channel": "facebook",
@@ -8834,8 +8955,9 @@
     "profile": "Facebook Page",
     "id": "1214072604631824",
     "at": "2026-12-26T01:23:32.993Z",
-    "result": "queued",
-    "checked": "2026-12-26T00:03:39.257Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1214072604631824",
+    "checked": "2026-12-26T01:25:28.016Z"
    }
   ],
   "evergreen-2026-11/17-field-vs-lab": [
