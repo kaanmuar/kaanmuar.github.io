@@ -888,6 +888,10 @@
   "machine": true
  },
  "But several links on the home page return ⟦1⟧, among them the giro directo page, the national contact point, and emergencies.": "Doch mehrere Links auf der Startseite liefern ⟦1⟧, darunter die Seite giro directo, die nationale Kontaktstelle und Notfälle.",
+ "But some keyboard stops on the start page have no name.": {
+  "text": "Einige Tastaturstopps auf der Startseite haben jedoch keinen Namen.",
+  "machine": true
+ },
  "But some pages are closed to AI answer crawlers.": {
   "text": "Einige Seiten sind jedoch für KI-Antwortcrawler gesperrt.",
   "machine": true
@@ -1645,6 +1649,10 @@
   "machine": true
  },
  "Give each input a ⟦1⟧ or an aria-label.": "Geben Sie jedem Eingabefeld ein ⟦1⟧ oder ein aria-label.",
+ "Give each one visible text, an image with alt text, or an aria-label that says what it does.": {
+  "text": "Geben Sie jedem einen sichtbaren Text, ein Bild mit Alternativtext oder eine Aria-Beschriftung, die angibt, was sie bewirkt.",
+  "machine": true
+ },
  "Give each page a description of about ⟦1⟧ characters.": "Geben Sie jeder Seite eine Beschreibung mit etwa ⟦1⟧ Zeichen.",
  "Give each page a self-referencing canonical.": "Geben Sie jeder Seite ein selbstreferenzierendes Canonical.",
  "Give each page a unique title that starts with what that page is about, then the site name.": "Geben Sie jeder Seite einen eindeutigen Titel, der mit ihrem Thema beginnt, dann der Website-Name.",
@@ -3056,6 +3064,10 @@
  "Stanford's canonical leads to a ⟦1⟧.": "Stanfords Canonical führt zu einem ⟦1⟧.",
  "Start at p=none with reports, then tighten.": "Starten Sie bei p=none mit Berichten und verschärfen Sie dann.",
  "Start here:": "Beginnen Sie hier:",
+ "Start here: accessibility.": {
+  "text": "Beginnen Sie hier: Barrierefreiheit.",
+  "machine": true
+ },
  "Start here: alt text.": {
   "text": "Beginnen Sie hier: Alternativtext.",
   "machine": true
@@ -3397,6 +3409,10 @@
  },
  "The miss: real-user speed.": {
   "text": "Der Fehler: Echte Benutzergeschwindigkeit.",
+  "machine": true
+ },
+ "The miss: schema fields.": {
+  "text": "Die miss: Schemafelder.",
   "machine": true
  },
  "The miss: the viewport.": {

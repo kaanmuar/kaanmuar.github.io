@@ -868,6 +868,10 @@
   "machine": true
  },
  "But several links on the home page return ⟦1⟧, among them the giro directo page, the national contact point, and emergencies.": "Mais plusieurs liens de l’accueil renvoient ⟦1⟧, dont la page giro directo, le point de contact national et les urgences.",
+ "But some keyboard stops on the start page have no name.": {
+  "text": "Mais certains arrêts de clavier sur la page de démarrage n'ont pas de nom.",
+  "machine": true
+ },
  "But some pages are closed to AI answer crawlers.": {
   "text": "Mais certaines pages sont fermées aux robots d’exploration de réponses IA.",
   "machine": true
@@ -1609,6 +1613,10 @@
   "machine": true
  },
  "Give each input a ⟦1⟧ or an aria-label.": "Donnez à chaque champ un ⟦1⟧ ou un aria-label.",
+ "Give each one visible text, an image with alt text, or an aria-label that says what it does.": {
+  "text": "Donnez à chacun un texte visible, une image avec un texte alternatif ou une étiquette d'aria qui dit ce qu'il fait.",
+  "machine": true
+ },
  "Give each page a description of about ⟦1⟧ characters.": "Donnez à chaque page une description d’environ ⟦1⟧ caractères.",
  "Give each page a self-referencing canonical.": "Donnez à chaque page un canonical autoréférent.",
  "Give each page a unique title that starts with what that page is about, then the site name.": "Donnez à chaque page un titre unique qui commence par son sujet, puis le nom du site.",
@@ -2952,6 +2960,10 @@
  "Stanford's canonical leads to a ⟦1⟧.": "Le canonical de Stanford mène à un ⟦1⟧.",
  "Start at p=none with reports, then tighten.": "Commencez à p=none avec les rapports, puis resserrez.",
  "Start here:": "Commencez ici :",
+ "Start here: accessibility.": {
+  "text": "Commencez ici : l’accessibilité.",
+  "machine": true
+ },
  "Start here: alt text.": {
   "text": "Commencez ici : texte alternatif.",
   "machine": true
@@ -3289,6 +3301,10 @@
  },
  "The miss: real-user speed.": {
   "text": "Le manque : la vitesse réelle de l'utilisateur.",
+  "machine": true
+ },
+ "The miss: schema fields.": {
+  "text": "Le raté : les champs de schéma.",
   "machine": true
  },
  "The miss: the viewport.": {

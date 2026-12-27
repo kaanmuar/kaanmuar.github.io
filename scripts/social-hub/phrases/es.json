@@ -1214,6 +1214,10 @@
   "machine": true
  },
  "But several links on the home page return ⟦1⟧, among them the giro directo page, the national contact point, and emergencies.": "Pero varios enlaces de la home devuelven ⟦1⟧, entre ellos la página de giro directo, el punto nacional de contacto y emergencias.",
+ "But some keyboard stops on the start page have no name.": {
+  "text": "Pero algunas paradas del teclado en la página de inicio no tienen nombre.",
+  "machine": true
+ },
  "But some pages are closed to AI answer crawlers.": {
   "text": "Pero algunas páginas están cerradas a los rastreadores de respuestas de IA.",
   "machine": true
@@ -2269,6 +2273,10 @@
   "machine": true
  },
  "Give each input a ⟦1⟧ or an aria-label.": "Dale a cada campo un ⟦1⟧ o un aria-label.",
+ "Give each one visible text, an image with alt text, or an aria-label that says what it does.": {
+  "text": "Dale a cada uno texto visible, una imagen con texto alternativo o una etiqueta aria que diga lo que hace.",
+  "machine": true
+ },
  "Give each page a description of about ⟦1⟧ characters.": "Dale a cada página una descripción de unos ⟦1⟧ caracteres.",
  "Give each page a self-referencing canonical.": "Dale a cada página un canonical autorreferente.",
  "Give each page a unique title that starts with what that page is about, then the site name.": "Dale a cada página un título único que empiece por su tema y luego el nombre del sitio.",
@@ -4506,6 +4514,10 @@
  "Stanford's canonical leads to a ⟦1⟧.": "El canonical de Stanford lleva a un ⟦1⟧.",
  "Start at p=none with reports, then tighten.": "Empieza con p=none e informes, y luego endurece.",
  "Start here:": "Empieza aquí:",
+ "Start here: accessibility.": {
+  "text": "Comience aquí: accesibilidad.",
+  "machine": true
+ },
  "Start here: alt text.": {
   "text": "Comience aquí: texto alternativo.",
   "machine": true
@@ -4913,6 +4925,10 @@
  },
  "The miss: real-user speed.": {
   "text": "El error: la velocidad del usuario real.",
+  "machine": true
+ },
+ "The miss: schema fields.": {
+  "text": "El error: campos de esquema.",
   "machine": true
  },
  "The miss: the viewport.": {

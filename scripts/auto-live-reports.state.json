@@ -1173,9 +1173,5 @@
   "seo-title-missing",
   "an-consent"
  ],
- "socialPending": {
-  "batch": "auto-2026-12-27",
-  "count": 12,
-  "at": "2026-12-27T00:25:55.755Z"
- }
+ "socialPending": null
 }

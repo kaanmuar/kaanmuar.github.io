@@ -900,6 +900,10 @@
   "machine": true
  },
  "But several links on the home page return ⟦1⟧, among them the giro directo page, the national contact point, and emergencies.": "Mas vários links da home retornam ⟦1⟧, entre eles a página de giro directo, o ponto de contato nacional e emergências.",
+ "But some keyboard stops on the start page have no name.": {
+  "text": "Mas algumas paradas de teclado na página inicial não têm nome.",
+  "machine": true
+ },
  "But some pages are closed to AI answer crawlers.": {
   "text": "Mas algumas páginas estão fechadas para rastreadores de respostas de IA.",
   "machine": true
@@ -1749,6 +1753,10 @@
   "machine": true
  },
  "Give each input a ⟦1⟧ or an aria-label.": "Dê a cada campo um ⟦1⟧ ou um aria-label.",
+ "Give each one visible text, an image with alt text, or an aria-label that says what it does.": {
+  "text": "Dê a cada um um texto visível, uma imagem com texto alternativo ou um rótulo ária que diga o que faz.",
+  "machine": true
+ },
  "Give each page a description of about ⟦1⟧ characters.": "Dê a cada página uma descrição de cerca de ⟦1⟧ caracteres.",
  "Give each page a self-referencing canonical.": "Dê a cada página um canonical autorreferente.",
  "Give each page a unique title that starts with what that page is about, then the site name.": "Dê a cada página um título único que comece pelo assunto da página e depois traga o nome do site.",
@@ -3268,6 +3276,10 @@
  "Stanford's canonical leads to a ⟦1⟧.": "O canonical de Stanford leva a um ⟦1⟧.",
  "Start at p=none with reports, then tighten.": "Comece com p=none e relatórios, depois aperte.",
  "Start here:": "Comece aqui:",
+ "Start here: accessibility.": {
+  "text": "Comece aqui: acessibilidade.",
+  "machine": true
+ },
  "Start here: alt text.": {
   "text": "Comece aqui: texto alternativo.",
   "machine": true
@@ -3617,6 +3629,10 @@
  },
  "The miss: real-user speed.": {
   "text": "A falta: velocidade do usuário real.",
+  "machine": true
+ },
+ "The miss: schema fields.": {
+  "text": "A falta: campos de esquema.",
   "machine": true
  },
  "The miss: the viewport.": {

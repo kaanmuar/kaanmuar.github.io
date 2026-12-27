@@ -856,6 +856,10 @@
   "machine": true
  },
  "But several links on the home page return ⟦1⟧, among them the giro directo page, the national contact point, and emergencies.": "Ma diversi link della home page restituiscono ⟦1⟧, tra cui la pagina giro directo, il punto di contatto nazionale e le emergenze.",
+ "But some keyboard stops on the start page have no name.": {
+  "text": "Ma alcuni tasti della tastiera nella pagina iniziale non hanno nome.",
+  "machine": true
+ },
  "But some pages are closed to AI answer crawlers.": {
   "text": "Ma alcune pagine sono chiuse ai crawler delle risposte dell'intelligenza artificiale.",
   "machine": true
@@ -1593,6 +1597,10 @@
   "machine": true
  },
  "Give each input a ⟦1⟧ or an aria-label.": "Dai a ogni input un ⟦1⟧ o un aria-label.",
+ "Give each one visible text, an image with alt text, or an aria-label that says what it does.": {
+  "text": "Dai a ciascuno un testo visibile, un'immagine con testo alternativo o un'etichetta di aria che indichi cosa fa.",
+  "machine": true
+ },
  "Give each page a description of about ⟦1⟧ characters.": "Dai a ogni pagina una description di circa ⟦1⟧ caratteri.",
  "Give each page a self-referencing canonical.": "Dai a ogni pagina un canonical autoreferenziale.",
  "Give each page a unique title that starts with what that page is about, then the site name.": "Dai a ogni pagina un titolo unico che inizi con l’argomento della pagina, poi il nome del sito.",
@@ -2904,6 +2912,10 @@
  "Stanford's canonical leads to a ⟦1⟧.": "Il canonical di Stanford porta a un ⟦1⟧.",
  "Start at p=none with reports, then tighten.": "Parti da p=none con i report, poi stringi.",
  "Start here:": "Inizia qui:",
+ "Start here: accessibility.": {
+  "text": "Cominciamo da qui: accessibilità.",
+  "machine": true
+ },
  "Start here: alt text.": {
   "text": "Inizia qui: testo alternativo.",
   "machine": true
@@ -3237,6 +3249,10 @@
  },
  "The miss: real-user speed.": {
   "text": "La mancanza: velocità dell'utente reale.",
+  "machine": true
+ },
+ "The miss: schema fields.": {
+  "text": "La mancanza: campi dello schema.",
   "machine": true
  },
  "The miss: the viewport.": {
@@ -3609,6 +3625,10 @@
  },
  "When you use ARIA roles, nest them the…": {
   "text": "Quando usi i ruoli ARIA, nidificali in...",
+  "machine": true
+ },
+ "When you use ARIA roles, nest them…": {
+  "text": "Quando usi i ruoli ARIA, nidificali...",
   "machine": true
  },
  "Whether captions come from an automatic tool or a professional service, this article explains why evaluating the finished viewing experience is essential for people who rely on captions.": "Che i sottotitoli provengano da uno strumento automatico o da un servizio professionale, questo articolo spiega perché valutare l'esperienza di visione finale è essenziale per chi si affida ai sottotitoli.",

@@ -1,0 +1,66 @@
+Text,Image URL,Tags,Posting Time
+"sosfanta.com: 54. Start here: form labels.
+
+Give every input a visible label tied to it with for and id. Screen readers announce it, and…
+
+carlosandmunoz.com/qa-review?live=u-sosfanta-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-sosfanta-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-27/feed/01-u-sosfanta-com.jpg","","2026-12-28 08:35"
+"sothebys.com: 30. The gap: page titles.
+
+Give every page a unique title of about 60 characters: the page first, the site second.
+
+carlosandmunoz.com/qa-review?live=u-sothebys-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-sothebys-com
+#SEO #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-27/feed/02-u-sothebys-com.jpg","","2026-12-29 13:25"
+"sonaca.com: 64. Start here: accessibility.
+
+Give each one visible text, an image with alt text, or an aria-label that says what it does.
+
+carlosandmunoz.com/qa-review?live=u-sonaca-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-sonaca-com
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-27/feed/03-u-sonaca-com.jpg","","2026-12-30 11:35"
+"sonda.com: 41. What slipped: form labels.
+
+Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap…
+
+carlosandmunoz.com/qa-review?live=u-sonda-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-sonda-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-27/feed/04-u-sonda-com.jpg","","2026-12-31 09:50"
+"sonriacr.com: 49. The gap: pinch-zoom.
+
+Remove maximum-scale and user-scalable=no from the viewport tag. People need to zoom.
+
+carlosandmunoz.com/qa-review?live=u-sonriacr-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-sonriacr-com
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-27/feed/05-u-sonriacr-com.jpg","","2027-01-01 16:55"
+"sonriepuertorico.com: 35. Start here: broken links.
+
+Check your own links after each release, and fix or redirect every one…
+
+carlosandmunoz.com/qa-review?live=u-sonriepuertorico-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-sonriepuertorico-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-27/feed/06-u-sonriepuertorico-com.jpg","","2027-01-02 16:05"
+"sonrisaparatodos.com: 49. The gap: alt text.
+
+Describe what each image shows in its alt attribute, and use alt="""" on purely…
+
+carlosandmunoz.com/qa-review?live=u-sonrisaparatodos-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-sonrisaparatodos-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-27/feed/07-u-sonrisaparatodos-com.jpg","","2027-01-03 15:30"
+"Scored 76 of 100. The miss: consent.
+
+Load tracking only after a consent choice, or use Consent Mode v2 so tags…
+
+carlosandmunoz.com/qa-review?live=u-sonrisasacolordental-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-sonrisasacolordental-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-27/feed/08-u-sonrisasacolordental-com.jpg","","2027-01-04 11:15"
+"soorban.com: 29. First fix: page titles.
+
+Give every page a unique title of about 60 characters: the page first, the site second.
+
+carlosandmunoz.com/qa-review?live=u-soorban-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-soorban-com
+#SEO #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-27/feed/09-u-soorban-com.jpg","","2027-01-05 14:10"
+"soporta.cl: 62. The miss: schema fields.
+
+Fill the required properties of each JSON-LD type, then test it in the Rich Results Test.
+
+carlosandmunoz.com/qa-review?live=u-soporta-cl&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-soporta-cl
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-27/feed/10-u-soporta-cl.jpg","","2027-01-06 14:25"
+"soprasteria.com: 45. What slipped: form labels.
+
+Give every input a visible label tied to it with for and id. Screen readers announce…
+
+carlosandmunoz.com/qa-review?live=u-soprasteria-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-soprasteria-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-27/feed/11-u-soprasteria-com.jpg","","2027-01-07 16:10"
+"Scored 62 of 100. The gap: ARIA roles.
+
+Use native HTML elements first. When you use ARIA roles, nest them…
+
+carlosandmunoz.com/qa-review?live=u-sos-electricien-depannage-fr&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-sos-electricien-depannage-fr","https://carlosandmunoz.com/media/social-posts/auto-2026-12-27/feed/12-u-sos-electricien-depannage-fr.jpg","","2027-01-08 13:00"
