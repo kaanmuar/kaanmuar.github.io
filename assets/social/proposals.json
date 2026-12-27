@@ -1,68 +1,49 @@
 {
  "version": 1,
- "built": "2026-12-26T18:14:16.087Z",
+ "built": "2026-12-27T18:32:05.255Z",
  "sources": {
-  "search-engine-journal": 20,
   "moz": 10,
   "w3c": 25,
   "w3c-wai": 10,
+  "search-engine-journal": 20,
+  "google-search-central": 10,
   "deque": 10,
   "ahrefs": 10,
-  "a11y-project": 65,
-  "chrome-developers": 10,
-  "google-search-central": 10,
+  "whatwg": "failed: blog.whatwg.org answered 500",
   "tpgi": 12,
   "simo-ahava": 80,
-  "whatwg": 10,
-  "web-dev": 10,
+  "a11y-project": 65,
   "ipullrank": 5,
+  "chrome-developers": 10,
   "cypress": 15,
-  "debugbear": 20,
-  "perfplanet": 10,
+  "web-dev": 10,
   "devto": 40,
+  "perfplanet": 10,
   "t3n-digital": 10,
+  "css-tricks": "failed: css-tricks.com answered 403",
   "playwright-releases": 10,
-  "martin-fowler": 30,
+  "debugbear": 20,
   "smashing": 40,
+  "martin-fowler": 30,
   "vercel-blog": 80,
-  "cloudflare-blog": 20,
-  "ted-eu": 0,
-  "github": 58,
-  "austender": "failed: www.tenders.gov.au answered 403",
-  "nn-group": 20,
   "shopify-eng": 80,
+  "cloudflare-blog": 20,
+  "github": 59,
+  "coliss": "failed: coliss.com answered 403",
+  "ted-eu": 0,
+  "nn-group": 20,
+  "austender": "failed: www.tenders.gov.au answered 403",
   "cisa-kev": 80,
   "webaim": 10,
-  "coliss": 10,
-  "zenn-topics": 20,
+  "hn": 49,
   "uk-contracts-finder": "failed: www.contractsfinder.service.gov.uk answered 404",
-  "css-tricks": 14,
-  "compras-colombia": "failed: www.colombiacompra.gov.co answered 404",
+  "zenn-topics": 20,
   "heise-developer": 20,
+  "compras-colombia": "failed: www.colombiacompra.gov.co answered 404",
   "github-advisories": 80,
-  "habr-webdev": 40,
-  "hn": 66
+  "habr-webdev": 40
  },
  "proposals": [
-  {
-   "id": "4d00409c33c8",
-   "title": "context-dot-dev/blood-browser: A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file",
-   "url": "https://github.com/context-dot-dev/blood-browser",
-   "source": "GitHub",
-   "author": "context-dot-dev",
-   "date": "2026-12-25",
-   "topic": "Testing",
-   "lang": "en",
-   "summary": "A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file",
-   "image": "https://opengraph.githubassets.com/1/context-dot-dev/blood-browser",
-   "why": "1682 stars on GitHub; Testing keywords in the title",
-   "weight": 0.9,
-   "relevance": 4,
-   "trend": 3.61,
-   "firstSeen": "2026-12-26",
-   "discoveryOnly": false,
-   "score": 9.24
-  },
   {
    "id": "187a8b70a5ef",
    "title": "LukmanDelgado/promptfoo: Promptfoo; LLM evaluation and red-teaming CLI; test suites, assertion scoring, side-by-side model comparison, vulnerability scans. Developers and AI safety teams.",
@@ -74,32 +55,13 @@
    "lang": "en",
    "summary": "Promptfoo; LLM evaluation and red-teaming CLI; test suites, assertion scoring, side-by-side model comparison, vulnerability scans. Developers and AI safety teams.",
    "image": "https://opengraph.githubassets.com/1/LukmanDelgado/promptfoo",
-   "why": "372 stars on GitHub; Testing keywords in the title",
+   "why": "435 stars on GitHub; Testing keywords in the title",
    "weight": 0.9,
    "relevance": 4,
-   "trend": 1.8,
+   "trend": 1.96,
    "firstSeen": "2026-12-24",
    "discoveryOnly": false,
-   "score": 4.83
-  },
-  {
-   "id": "3cd2940ea778",
-   "title": "6 недель SEO и GEO на новом сайте: Cloudflare, AI-боты, Яндекс и итоги 2026",
-   "url": "https://habr.com/ru/articles/1125516/?utm_campaign=1125516&utm_source=habrahabr&utm_medium=rss",
-   "source": "Habr Web development",
-   "author": "rvitalia",
-   "date": "2026-12-26",
-   "topic": "SEO",
-   "lang": "en",
-   "summary": "В начале декабря я публиковал разбор 70 000+ запросов AI-ботов на шести WordPress-проектах . В этом продолжении я намеренно сузил фокус до одного собственного сайта — rowan-web.ru . Ему всего 2–3 месяца, он собирался постепенно, без истории и без внешних ссылок. Именно поэтому в рамках эксперимента он даёт самый показательный срез: движение с нуля, через которое проходит любой новый проект. К…",
-   "image": "https://habrastorage.org/extt/e8/a6/bf/e8a6bfd01b158172929a6e5c3b9563c0.jpg",
-   "why": "SEO keywords in the title",
-   "weight": 0.9,
-   "relevance": 4,
-   "trend": 0,
-   "firstSeen": "2026-12-26",
-   "discoveryOnly": false,
-   "score": 4.17
+   "score": 4.53
   },
   {
    "id": "c6b91b7a7bf3",
@@ -112,13 +74,51 @@
    "lang": "en",
    "summary": "Qodo Cover is a tool that generates unit tests for your code and verifies that they increase coverage.",
    "image": "https://opengraph.githubassets.com/1/reyes973/qodo-cover",
-   "why": "363 stars on GitHub; Testing keywords in the title",
+   "why": "434 stars on GitHub; Testing keywords in the title",
    "weight": 0.9,
    "relevance": 2,
-   "trend": 1.77,
+   "trend": 1.96,
    "firstSeen": "2026-12-24",
    "discoveryOnly": false,
-   "score": 3.67
+   "score": 3.52
+  },
+  {
+   "id": "cc2a6192a04a",
+   "title": "I planted 7 bugs for my QA agent. Did it say INVALID?",
+   "url": "https://shubhkumar.in/blogs/qa-agent-planted-bugs?utm_source=dev_to",
+   "source": "DEV",
+   "author": "Shubham",
+   "date": "2026-12-27",
+   "topic": "Testing",
+   "lang": "en",
+   "summary": "My Haiku QA agent gave the right verdict on all 7 planted problems, 6 of them behind a green test run. Then it failed the clean case in 2 of 3 runs, and it…",
+   "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fimagedelivery.net%2FlLmNeOP7HXG0OqaG97wimw%2F95a7ced4-fd82-4716-a6d0-b434f9e2b1f7%2F7a3c7fe7-f010-4e0c-9217-964beb9501c8%2Fpublic",
+   "why": "16 reactions on DEV; Testing keywords in the title",
+   "weight": 0.8,
+   "relevance": 2,
+   "trend": 0.62,
+   "firstSeen": "2026-12-27",
+   "discoveryOnly": false,
+   "score": 3.14
+  },
+  {
+   "id": "9e051fcadc99",
+   "title": "Give Your AI Coding Assistant a Keyboard Test, Not an Accessibility Adjective",
+   "url": "https://dev.to/gde/give-your-ai-coding-assistant-a-keyboard-test-not-an-accessibility-adjective-1e9d",
+   "source": "DEV",
+   "author": "Raju Dandigam",
+   "date": "2026-12-27",
+   "topic": "Accessibility",
+   "lang": "en",
+   "summary": "Type Ink into a swatch name field. Select the middle letter, n, to replace. While that selection is...",
+   "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fsqalpzjiar5bx41btv2l.jpg",
+   "why": "13 reactions on DEV; Accessibility keywords in the title",
+   "weight": 0.8,
+   "relevance": 2,
+   "trend": 0.52,
+   "firstSeen": "2026-12-27",
+   "discoveryOnly": false,
+   "score": 2.99
   },
   {
    "id": "11da35e898ed",
@@ -137,64 +137,26 @@
    "trend": 0.48,
    "firstSeen": "2026-12-24",
    "discoveryOnly": false,
-   "score": 3.08
+   "score": 2.78
   },
   {
-   "id": "4b771c610297",
-   "title": "andreaskruszakin/Bonker: Fastest browser tests for AI agents. Runs your Playwright files unchanged in Chromium, WebKit and Firefox, and films animations frame by frame.",
-   "url": "https://github.com/andreaskruszakin/Bonker",
-   "source": "GitHub",
-   "author": "andreaskruszakin",
-   "date": "2026-12-25",
-   "topic": "Testing",
-   "lang": "en",
-   "summary": "Fastest browser tests for AI agents. Runs your Playwright files unchanged in Chromium, WebKit and Firefox, and films animations frame by frame.",
-   "image": "https://opengraph.githubassets.com/1/andreaskruszakin/Bonker",
-   "why": "48 stars on GitHub; Testing keywords in the title",
-   "weight": 0.9,
-   "relevance": 2,
-   "trend": 0.4,
-   "firstSeen": "2026-12-26",
-   "discoveryOnly": false,
-   "score": 2.87
-  },
-  {
-   "id": "5b2f6c02dea8",
-   "title": "The end-to-end tests are still planned for the holidays",
-   "url": "https://flimtix.dev/blog/the-end-to-end-tests-are-still-planned-for-the-holidays/",
+   "id": "8e30087e962d",
+   "title": "GazeCadence: Hands-Free Adaptive Reading & Strain-Aware Accessibility Workspace (SmartSpectra v3.5.0)",
+   "url": "https://dev.to/adminnull0/gazecadence-hands-free-adaptive-reading-strain-aware-accessibility-workspace-smartspectra-2mfh",
    "source": "DEV",
-   "author": "Flimtix",
+   "author": "Null",
    "date": "2026-12-26",
-   "topic": "Testing",
+   "topic": "Accessibility",
    "lang": "en",
-   "summary": "\"I tried to write end-to-end tests, but with Docker this is harder and much more work than I...",
-   "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fsc69owcyr43w163ijuva.png",
-   "why": "5 reactions on DEV; Testing keywords in the title",
-   "weight": 0.8,
-   "relevance": 2,
-   "trend": 0.22,
-   "firstSeen": "2026-12-26",
-   "discoveryOnly": false,
-   "score": 2.55
-  },
-  {
-   "id": "9f8bd7e69305",
-   "title": "Zero-Token Secrets and Adversarial QA: Building Scrooge on Fly.io Sprites for Hack-mas",
-   "url": "https://github.com/intisor/scrooge",
-   "source": "DEV",
-   "author": "Intisor Abdulawwal (INTITECH)",
-   "date": "2026-12-26",
-   "topic": "Testing",
-   "lang": "en",
-   "summary": "Most demo apps look flawless on a developer's MacBook and break the second a tired human...",
-   "image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fwlfi6t29ec1eon5neh5l.png",
-   "why": "Testing keywords in the title",
+   "summary": "This is a submission for the Presage SmartSpectra SDK Challenge: Round Two What I...",
+   "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fudl9khcxrep9mywxy3kb.png",
+   "why": "Accessibility keywords in the title",
    "weight": 0.8,
    "relevance": 2,
    "trend": 0,
-   "firstSeen": "2026-12-26",
+   "firstSeen": "2026-12-27",
    "discoveryOnly": false,
-   "score": 2.23
+   "score": 2.01
   },
   {
    "id": "4b68bad1d126",
@@ -214,7 +176,7 @@
    "firstSeen": "2026-12-24",
    "discoveryOnly": false,
    "credit": "GitHub Advisory Database (CC BY 4.0)",
-   "score": 1.97
+   "score": 1.78
   },
   {
    "id": "5b4e68843420",
@@ -234,7 +196,7 @@
    "firstSeen": "2026-12-24",
    "discoveryOnly": false,
    "credit": "GitHub Advisory Database (CC BY 4.0)",
-   "score": 1.97
+   "score": 1.78
   },
   {
    "id": "5eba0634f8bf",
@@ -254,7 +216,7 @@
    "firstSeen": "2026-12-24",
    "discoveryOnly": false,
    "credit": "GitHub Advisory Database (CC BY 4.0)",
-   "score": 1.97
+   "score": 1.78
   },
   {
    "id": "62559036016f",
@@ -274,87 +236,7 @@
    "firstSeen": "2026-12-24",
    "discoveryOnly": false,
    "credit": "GitHub Advisory Database (CC BY 4.0)",
-   "score": 1.97
-  },
-  {
-   "id": "99918b6a73d7",
-   "title": "CVE-2026-137940: Pillow: ImageMath integer division and modulo can trigger a hardware exception",
-   "url": "https://github.com/advisories/GHSA-rr9w-vmjp-9cg9",
-   "source": "GitHub Advisories",
-   "author": "GitHub Advisory",
-   "date": "2026-12-22",
-   "topic": "Security",
-   "lang": "en",
-   "summary": "### Summary ImageMath's integer divide and modulo operators guard against a zero divisor but not against `INT32_MIN` divided by `-1`, which overflows and raises a hardware divide exception. A mode-`I` image carrying `INT32_MIN` is obtainable from a crafted TIFF, so an application that runs an ImageMath divide or modulo against a `-1` operand can be crashed. ### Details The macros check only `v2…",
-   "image": "https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png",
-   "why": "Security keywords in the title",
-   "weight": 1.05,
-   "relevance": 2,
-   "trend": 0,
-   "firstSeen": "2026-12-26",
-   "discoveryOnly": false,
-   "credit": "GitHub Advisory Database (CC BY 4.0)",
-   "score": 1.97
-  },
-  {
-   "id": "9ce52156bfb4",
-   "title": "CVE-2026-145158: domutils: Comparing the positions of deeply nested nodes takes quadratic time",
-   "url": "https://github.com/advisories/GHSA-pvqx-4ghw-x6gp",
-   "source": "GitHub Advisories",
-   "author": "GitHub Advisory",
-   "date": "2026-12-22",
-   "topic": "Security",
-   "lang": "en",
-   "summary": "### Impact Applications that call domutils' `compareDocumentPosition()` or `uniqueSort()` on nodes of untrusted HTML or XML documents are affected. `compareDocumentPosition()` built each node's chain of ancestors with `unshift()`, which moves every entry already in the chain, so comparing two nodes took time quadratic in their depth. A single comparison of two nodes below 100,000 nested ` ` tags…",
-   "image": "https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png",
-   "why": "Security keywords in the title",
-   "weight": 1.05,
-   "relevance": 2,
-   "trend": 0,
-   "firstSeen": "2026-12-26",
-   "discoveryOnly": false,
-   "credit": "GitHub Advisory Database (CC BY 4.0)",
-   "score": 1.97
-  },
-  {
-   "id": "a089f8165adb",
-   "title": "CVE-2026-145165: domutils: Many nodes from deeply nested or wide documents cause excessive CPU use in removeSubsets()",
-   "url": "https://github.com/advisories/GHSA-42h4-gpjh-8xhf",
-   "source": "GitHub Advisories",
-   "author": "GitHub Advisory",
-   "date": "2026-12-22",
-   "topic": "Security",
-   "lang": "en",
-   "summary": "### Impact Applications that pass many nodes of untrusted HTML or XML documents to domutils' `removeSubsets()` are affected. css-select calls it on the context nodes whenever a query is given an array of roots, such as `selectAll(query, nodes)` and cheerio's `.find()`. For each node, `removeSubsets()` searched the whole array for the node and for each of its ancestors, and removed nodes with…",
-   "image": "https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png",
-   "why": "Security keywords in the title",
-   "weight": 1.05,
-   "relevance": 2,
-   "trend": 0,
-   "firstSeen": "2026-12-26",
-   "discoveryOnly": false,
-   "credit": "GitHub Advisory Database (CC BY 4.0)",
-   "score": 1.97
-  },
-  {
-   "id": "a65202885069",
-   "title": "CVE-2026-63467: OpenAM has SSRF in OIDC dynamic client registration",
-   "url": "https://github.com/advisories/GHSA-7c7p-4mff-c9vg",
-   "source": "GitHub Advisories",
-   "author": "GitHub Advisory",
-   "date": "2026-12-22",
-   "topic": "Security",
-   "lang": "en",
-   "summary": "## Summary The OpenID Connect dynamic client registration endpoint (`POST /oauth2/connect/register`) fetches the client-supplied `sector_identifier_uri` without validating the URL's scheme, host, or address. This lets an attacker make the server issue an HTTP GET to an arbitrary URL — a **server-side request forgery (SSRF)**. When open dynamic client registration is enabled, it is exploitable…",
-   "image": "https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png",
-   "why": "Security keywords in the title",
-   "weight": 1.05,
-   "relevance": 2,
-   "trend": 0,
-   "firstSeen": "2026-12-26",
-   "discoveryOnly": false,
-   "credit": "GitHub Advisory Database (CC BY 4.0)",
-   "score": 1.97
+   "score": 1.78
   },
   {
    "id": "b0ed730bd264",
@@ -374,7 +256,7 @@
    "firstSeen": "2026-12-26",
    "discoveryOnly": false,
    "credit": "GitHub Advisory Database (CC BY 4.0)",
-   "score": 1.97
+   "score": 1.78
   },
   {
    "id": "b49e5b7a507c",
@@ -394,7 +276,7 @@
    "firstSeen": "2026-12-26",
    "discoveryOnly": false,
    "credit": "GitHub Advisory Database (CC BY 4.0)",
-   "score": 1.97
+   "score": 1.78
   },
   {
    "id": "b5423874868c",
@@ -414,27 +296,107 @@
    "firstSeen": "2026-12-26",
    "discoveryOnly": false,
    "credit": "GitHub Advisory Database (CC BY 4.0)",
-   "score": 1.97
+   "score": 1.78
   },
   {
-   "id": "b9f6995294d6",
-   "title": "CVE-2026-104197: OpenAM: arbitrary class loading and instantiation via the entitlement applications REST endpoint",
-   "url": "https://github.com/advisories/GHSA-6jpj-522x-53vv",
+   "id": "bb49240d415c",
+   "title": "CVE-2026-104878: OpenAM: unauthenticated federation-management operations via Liberty ID-FF endpoints",
+   "url": "https://github.com/advisories/GHSA-qcqm-7432-wg7r",
    "source": "GitHub Advisories",
    "author": "GitHub Advisory",
    "date": "2026-12-22",
    "topic": "Security",
    "lang": "en",
-   "summary": "## Summary The entitlement *applications* (policy set) REST endpoint under `/json/{realm}/applications` lets the caller configure several extension points of a policy set by Java class name. Before OpenAM 16.1.3 those class names are used as supplied: the named class is loaded, statically initialised and instantiated inside the OpenAM JVM before OpenAM checks that it actually implements the…",
+   "summary": "## Summary OpenAM's legacy Liberty ID-FF (Liberty Alliance 1.x) federation endpoints — the SOAP receiver and the HTTP-Redirect binding servlets — accept federation-management requests without authenticating the caller. With the default configuration these requests are not required to be signed, so nothing verifies that a request really comes from the circle-of-trust partner it claims to come…",
    "image": "https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png",
    "why": "Security keywords in the title",
    "weight": 1.05,
    "relevance": 2,
    "trend": 0,
-   "firstSeen": "2026-12-26",
+   "firstSeen": "2026-12-27",
    "discoveryOnly": false,
    "credit": "GitHub Advisory Database (CC BY 4.0)",
-   "score": 1.97
+   "score": 1.78
+  },
+  {
+   "id": "c01b6d327db3",
+   "title": "CVE-2026-141598: Wildcard Match: Polynomial-time ReDoS when matching untrusted paths against patterns with several `**` (`GLOBSTAR`)",
+   "url": "https://github.com/advisories/GHSA-5fhc-4v76-7q52",
+   "source": "GitHub Advisories",
+   "author": "GitHub Advisory",
+   "date": "2026-12-22",
+   "topic": "Security",
+   "lang": "en",
+   "summary": "### Summary When the `GLOBSTAR` flag is enabled, matching a long path against a pattern that has three or more `**` separated by other text, such as `**/src/**/test/**/*.py`, takes time that grows as a high power of the path length. A path of a few kilobytes can keep one CPU core busy for seconds to minutes. An application that matches untrusted paths against such a pattern can be made to stall…",
+   "image": "https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png",
+   "why": "Security keywords in the title",
+   "weight": 1.05,
+   "relevance": 2,
+   "trend": 0,
+   "firstSeen": "2026-12-27",
+   "discoveryOnly": false,
+   "credit": "GitHub Advisory Database (CC BY 4.0)",
+   "score": 1.78
+  },
+  {
+   "id": "c30c20e86c7c",
+   "title": "CVE-2026-63488: OpenAM: Pre-authentication LDAP injection (certificate authentication)",
+   "url": "https://github.com/advisories/GHSA-q49f-qmq2-hgc9",
+   "source": "GitHub Advisories",
+   "author": "GitHub Advisory",
+   "date": "2026-12-22",
+   "topic": "Security",
+   "lang": "en",
+   "summary": "## Summary The certificate authentication module builds LDAP search filters from certificate Subject DN attribute values (e.g. CN, UID) by direct string concatenation, without RFC 4515 escaping (`AMCertStore.setSearchFilter`). An attacker who can present a client certificate with LDAP filter metacharacters (`*`, `(`, `)`, `\\`) in its Subject DN can inject into the filter. This occurs…",
+   "image": "https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png",
+   "why": "Security keywords in the title",
+   "weight": 1.05,
+   "relevance": 2,
+   "trend": 0,
+   "firstSeen": "2026-12-27",
+   "discoveryOnly": false,
+   "credit": "GitHub Advisory Database (CC BY 4.0)",
+   "score": 1.78
+  },
+  {
+   "id": "c950f24b93de",
+   "title": "CVE-2026-129313: @enclave-vm/core: Sidecar policy allowComposites: false can be bypassed",
+   "url": "https://github.com/advisories/GHSA-5hp9-7522-fv96",
+   "source": "GitHub Advisories",
+   "author": "GitHub Advisory",
+   "date": "2026-12-22",
+   "topic": "Security",
+   "lang": "en",
+   "summary": "### Summary With the reference sidecar enabled and `allowComposites: false` (the default at `STRICT` and `SECURE`), a script could still make the host resolve a composite of stored references. The policy was applied where a composite is built by the `+` operator, not where it is resolved. ### Details All references are to v2.18.0, `libs/core/src/sidecar/reference-resolver.ts`. The sidecar keeps…",
+   "image": "https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png",
+   "why": "Security keywords in the title",
+   "weight": 1.05,
+   "relevance": 2,
+   "trend": 0,
+   "firstSeen": "2026-12-27",
+   "discoveryOnly": false,
+   "credit": "GitHub Advisory Database (CC BY 4.0)",
+   "score": 1.78
+  },
+  {
+   "id": "caf7aeffe5b9",
+   "title": "CVE-2026-62261: OpenAM: Groovy script sandbox escape leads to authenticated RCE",
+   "url": "https://github.com/advisories/GHSA-5hgj-6j53-p729",
+   "source": "GitHub Advisories",
+   "author": "GitHub Advisory",
+   "date": "2026-12-22",
+   "topic": "Security",
+   "lang": "en",
+   "summary": "## Summary OpenAM sandboxes Groovy scripts with `org.kohsuke.groovy.sandbox`, which only intercepts **runtime** calls. The Groovy compiler is configured with no AST-transform restriction, so compile-time annotations such as `@groovy.transform.ASTTest` and `@Grab` execute arbitrary code **during compilation**, before the runtime sandbox applies. Validating or creating a server-side script…",
+   "image": "https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png",
+   "why": "Security keywords in the title",
+   "weight": 1.05,
+   "relevance": 2,
+   "trend": 0,
+   "firstSeen": "2026-12-27",
+   "discoveryOnly": false,
+   "credit": "GitHub Advisory Database (CC BY 4.0)",
+   "score": 1.78
   },
   {
    "id": "704d235b6d0f",
@@ -452,25 +414,6 @@
    "relevance": 2,
    "trend": 0,
    "firstSeen": "2026-12-23",
-   "discoveryOnly": false,
-   "score": 1.86
-  },
-  {
-   "id": "ba93341007ab",
-   "title": "Top 10 UX Videos of 2026",
-   "url": "https://www.nngroup.com/articles/top-videos-2026/?utm_source=rss&utm_medium=feed&utm_campaign=rss-syndication",
-   "source": "Nielsen Norman Group",
-   "author": "The Experts at NN/G",
-   "date": "2026-12-25",
-   "topic": "Accessibility",
-   "lang": "en",
-   "summary": "The videos published in 2026 that were most popular at launch",
-   "image": "https://media.nngroup.com/media/articles/opengraph_images/Top_10_Videos2026.png",
-   "why": "",
-   "weight": 1,
-   "relevance": 1,
-   "trend": 0,
-   "firstSeen": "2026-12-26",
    "discoveryOnly": false,
    "score": 1.68
   },
@@ -491,7 +434,7 @@
    "trend": 0.05,
    "firstSeen": "2026-12-23",
    "discoveryOnly": false,
-   "score": 1.55
+   "score": 1.4
   },
   {
    "id": "ce5713a72d65",
@@ -510,7 +453,7 @@
    "trend": 0,
    "firstSeen": "2026-12-23",
    "discoveryOnly": false,
-   "score": 1.52
+   "score": 1.38
   },
   {
    "id": "2148313050b5",
@@ -529,7 +472,7 @@
    "trend": 0.05,
    "firstSeen": "2026-12-23",
    "discoveryOnly": false,
-   "score": 1.4
+   "score": 1.27
   },
   {
    "id": "7f2db7ee0bbf",
@@ -548,7 +491,7 @@
    "trend": 0,
    "firstSeen": "2026-12-23",
    "discoveryOnly": false,
-   "score": 1.38
+   "score": 1.25
   },
   {
    "id": "0928527db8bb",
@@ -567,7 +510,7 @@
    "trend": 0,
    "firstSeen": "2026-12-25",
    "discoveryOnly": false,
-   "score": 1.37
+   "score": 1.24
   },
   {
    "id": "80d72d754a53",
@@ -586,7 +529,7 @@
    "trend": 0,
    "firstSeen": "2026-12-24",
    "discoveryOnly": false,
-   "score": 1.37
+   "score": 1.24
   },
   {
    "id": "f765539c60e8",
@@ -605,24 +548,24 @@
    "trend": 0,
    "firstSeen": "2026-12-24",
    "discoveryOnly": false,
-   "score": 1.37
+   "score": 1.24
   }
  ],
  "learn": {
   "scout": "field-sweep",
   "runs": 1,
-  "at": "2026-12-26T18:14:16.083Z",
+  "at": "2026-12-27T18:32:05.252Z",
   "private": true,
   "cadenceMs": 172800000,
   "lessons": [
-   "29 field proposals ranked for the Social hub."
+   "26 field proposals ranked for the Social hub."
   ],
   "openQuestions": [
    {
-    "at": "2026-12-26T18:14:16.083Z",
+    "at": "2026-12-27T18:32:05.252Z",
     "scout": "field-sweep",
     "id": "field:approve",
-    "text": "Approve any of the 29 field-sweep proposals, dismiss them, or expand scripts/field-sweep/sources.js?",
+    "text": "Approve any of the 26 field-sweep proposals, dismiss them, or expand scripts/field-sweep/sources.js?",
     "why": "Social hub proposals",
     "options": [
      {
@@ -649,7 +592,7 @@
    {
     "id": "hub-approve",
     "p": 0.75,
-    "claim": "some of 29 proposals may clear the Social hub gate"
+    "claim": "some of 26 proposals may clear the Social hub gate"
    }
   ],
   "exceptions": [
@@ -661,8 +604,8 @@
   "knowledge": [
    {
     "key": "field:last",
-    "text": "29 proposals from 40 sources (0 failed)",
-    "at": "2026-12-26T18:14:16.083Z"
+    "text": "26 proposals from 40 sources (0 failed)",
+    "at": "2026-12-27T18:32:05.252Z"
    }
   ],
   "asked": [],
