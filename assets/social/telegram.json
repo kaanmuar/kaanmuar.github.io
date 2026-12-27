@@ -3735,6 +3735,17 @@
     "checked": "2026-12-25T16:37:03.173Z"
    }
   ],
+  "auto-2026-12-25/01-u-sento-cl": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "605",
+    "at": "2026-12-27T02:33:34.373Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/605",
+    "checked": "2026-12-27T02:33:36.980Z"
+   }
+  ],
   "auto-2026-12-25/02-u-seolocalarg-com": [
    {
     "channel": "telegram",
