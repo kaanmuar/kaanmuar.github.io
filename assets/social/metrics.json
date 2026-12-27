@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-27T13:28:46.751Z",
+ "updatedAt": "2026-12-27T17:18:05.891Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -2800,7 +2800,7 @@
     "likes": 1
    },
    "linkedin": {
-    "impressions": 1,
+    "impressions": 2,
     "likes": 1,
     "comments": 2
    }
@@ -5721,6 +5721,10 @@
   "auto-2026-12-25/04-u-seat-es": {
    "x": {
     "impressions": 29
+   },
+   "linkedin": {
+    "impressions": 1,
+    "comments": 1
    }
   },
   "auto-2026-12-25/05-u-serviceimpiantidikessler-com": {
@@ -5736,8 +5740,13 @@
     "likes": 1
    },
    "linkedin": {
-    "impressions": 1,
+    "impressions": 2,
     "comments": 1
+   }
+  },
+  "auto-2026-12-26/01-u-skynewsarabia-com": {
+   "telegram": {
+    "views": 1
    }
   },
   "auto-2026-12-26/02-u-sistecredito-com": {
@@ -8897,7 +8906,7 @@
     "impressions": 3
    },
    "telegram": {
-    "views": 443
+    "views": 445
    },
    "reddit": {
     "likes": 1
@@ -9275,17 +9284,17 @@
  },
  "pages": {
   "Facebook Page": {
-   "asked": 780,
-   "answered": 752,
-   "insights": 752,
-   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"AimSMAtrhFq5CNexmWQMz2l\"}"
+   "asked": 782,
+   "answered": 754,
+   "insights": 754,
+   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"ARtMYrk9qTkH_uAuwFSJGuV\"}"
   }
  },
  "channels": {
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2026-12-27T13:28:46.751Z",
+   "at": "2026-12-27T17:18:05.891Z",
    "history": [
     {
      "date": "2026-11-05",
