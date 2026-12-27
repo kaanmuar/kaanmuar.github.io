@@ -6269,6 +6269,18 @@
    ],
    "at": "2026-11-09"
   },
+  "db.com": {
+   "country": "DE",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    "Handelsregister printed (legal/contact page)",
+    "phone +496991000 (legal/contact page)",
+    "address names DE (legal/contact page)"
+   ],
+   "at": "2026-12-27"
+  },
   "dbs.ie": {
    "country": "IE",
    "scope": "country",
@@ -9155,6 +9167,19 @@
    ],
    "at": "2026-11-12"
   },
+  "evenito.com": {
+   "country": "CH",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "UID CHE printed (legal/contact page)",
+    "phone +41445202401 (legal/contact page)",
+    "address names CH (legal/contact page)",
+    "written in de, spoken in CH"
+   ],
+   "at": "2026-12-27"
+  },
   "everydaycash.com": {
    "country": "BI",
    "scope": "country",
@@ -11376,6 +11401,19 @@
    ],
    "at": "2026-11-09"
   },
+  "guuru.com": {
+   "country": "CH",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "UID CHE printed (legal/contact page)",
+    "phone +41415300464",
+    "phone +41415300464 (legal/contact page)",
+    "Google Maps link in CH"
+   ],
+   "at": "2026-12-27"
+  },
   "gymnasium.ax": {
    "country": "AX",
    "scope": "country",
@@ -12116,6 +12154,19 @@
     "written in es, spoken in PE"
    ],
    "at": "2026-11-15"
+  },
+  "hotelmontana-zurich.com": {
+   "country": "CH",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "UID CHE printed (legal/contact page)",
+    "phone +41 43 366 6000",
+    "phone +41 43 366 6000 (legal/contact page)",
+    "address names CH (legal/contact page)"
+   ],
+   "at": "2026-12-27"
   },
   "hottg.com": {
    "country": "TW",
@@ -23140,6 +23191,19 @@
    ],
    "at": "2026-11-09"
   },
+  "soytufarmacia.net": {
+   "country": "AR",
+   "scope": "country",
+   "confidence": 0.94,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry AR",
+    "schema.org addressCountry AR (legal/contact page)",
+    "address names AR (legal/contact page)",
+    "written in es, spoken in AR"
+   ],
+   "at": "2026-12-27"
+  },
   "spabelgrano.com": {
    "country": "AR",
    "scope": "country",
@@ -27095,6 +27159,19 @@
     "address names IE"
    ],
    "at": "2026-11-09"
+  },
+  "what.digital": {
+   "country": "CH",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "UID CHE printed (legal/contact page)",
+    "phone +41(44)5864421",
+    "phone +41445864421 (legal/contact page)",
+    "address names CH"
+   ],
+   "at": "2026-12-27"
   },
   "whatsapp.com": {
    "country": "",

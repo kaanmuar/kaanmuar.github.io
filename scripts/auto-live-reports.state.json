@@ -1,5 +1,5 @@
 {
- "since": "2026-12-27T00:21:21.298Z",
+ "since": "2026-12-27T11:01:14.967Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
@@ -69,7 +69,7 @@
   "vs:unn.edu.ng": "2026-11-02",
   "portal.upb.edu.co": "2026-11-03",
   "iteso.mx": "2026-12-10",
-  "sp.senai.br": "2026-11-03",
+  "sp.senai.br": "2026-12-27",
   "platzi.com": "2026-12-20",
   "hneu.edu.ua": "2026-11-03",
   "vitibet.com": "2026-11-03",
@@ -1164,14 +1164,29 @@
   "soorban.com": "2026-12-27",
   "soporta.cl": "2026-12-27",
   "soprasteria.com": "2026-12-27",
-  "sos-electricien-depannage.fr": "2026-12-27"
+  "sos-electricien-depannage.fr": "2026-12-27",
+  "soytufarmacia.net": "2026-12-27",
+  "spabelgrano.com": "2026-12-27",
+  "spabuenosaires.com": "2026-12-27",
+  "spadentalsydneycbd.com.au": "2026-12-27",
+  "spar.ch": "2026-12-27",
+  "speechgen.io": "2026-12-27",
+  "sparkyelectricalservices.ca": "2026-12-27",
+  "sparkynearby.com.au": "2026-12-27",
+  "spartoo.com": "2026-12-27",
+  "sparx-learning.com": "2026-12-27",
+  "spasenses.cl": "2026-12-27"
  },
  "recent": [
-  "ax-aria-required-children",
   "a11y-labels",
-  "seo-schema-props",
-  "seo-title-missing",
+  "an-consent",
+  "a11y-alt",
+  "an-consent",
   "an-consent"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2026-12-27",
+  "count": 12,
+  "at": "2026-12-27T11:06:02.021Z"
+ }
 }

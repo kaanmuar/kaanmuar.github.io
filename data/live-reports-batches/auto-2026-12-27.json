@@ -1,13 +1,46 @@
 {
  "batch": "auto-2026-12-27",
- "at": "2026-12-27T00:25:55.503Z",
+ "at": "2026-12-27T11:06:01.808Z",
  "posts": [
   {
-   "id": "u-sosfanta-com",
-   "host": "sosfanta.com",
+   "id": "u-soytufarmacia-net",
+   "host": "soytufarmacia.net",
    "title": [
-    "sosfanta.com: {overall}.",
-    "*What slipped: form labels.*"
+    "soytufarmacia.net: {overall}.",
+    "*The gap: AI crawler access.*"
+   ],
+   "body": "Every internal link that was opened answered, and model-training crawlers are blocked by choice. But 1 AI answer or search crawler is blocked.",
+   "action": "Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training crawlers.",
+   "tags": [
+    "GEO",
+    "AISearch",
+    "RobotsTxt"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-27T00:22:17.415Z",
+   "pages": 20,
+   "overall": 23,
+   "areas": {
+    "SEO": 50,
+    "GEO": 47,
+    "Analytics": 50,
+    "Security": 0,
+    "Accessibility": 0,
+    "Performance": 2
+   },
+   "fixLines": [
+    "// GEO-01: AI answer and search crawlers may read…",
+    "expect(await res.text()).not.toMatch(new RegExp(\"^user-agent:\\\\s*(?:OAI-SearchBot|ChatGP"
+   ],
+   "caseId": "GEO-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-sp-senai-br",
+   "host": "sp.senai.br",
+   "title": [
+    "sp.senai.br: {overall}.",
+    "*The gap: form labels.*"
    ],
    "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 20 form controls have no label.",
    "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
@@ -17,19 +50,19 @@
     "A11y"
    ],
    "scope": "Requested",
-   "fetchedAt": "2026-12-27T00:01:14.382Z",
+   "fetchedAt": "2026-12-27T00:22:54.884Z",
    "pages": 20,
-   "overall": 54,
+   "overall": 40,
    "areas": {
-    "SEO": 84,
-    "GEO": 85,
-    "Analytics": 25,
-    "Security": 46,
+    "SEO": 39,
+    "GEO": 77,
+    "Analytics": 0,
+    "Security": 53,
     "Accessibility": 0,
-    "Performance": 77
+    "Performance": 62
    },
    "fixLines": [
-    "// FM-01: Fields on www.sosfanta.com have labels",
+    "// FM-01: Fields on www.sp.senai.br have labels",
     "await page.goto(BASE + \"/\");",
     "expect(found).toBe(0);"
    ],
@@ -37,207 +70,74 @@
    "status": "pending"
   },
   {
-   "id": "u-sothebys-com",
-   "host": "sothebys.com",
+   "id": "u-spabelgrano-com",
+   "host": "spabelgrano.com",
    "title": [
-    "sothebys.com: {overall}.",
-    "*The miss: page titles.*"
+    "spabelgrano.com: {overall}.",
+    "*What slipped: consent.*"
    ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 7 pages have no title.",
-   "action": "Give every page a unique title of about 60 characters: the page first, the site second.",
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking tags load with no consent tool in the page.",
+   "action": "Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.",
    "tags": [
-    "SEO",
-    "Titles",
-    "SERP"
+    "Analytics",
+    "Privacy",
+    "GA4"
    ],
    "scope": "Requested",
-   "fetchedAt": "2026-12-27T00:01:58.352Z",
+   "fetchedAt": "2026-12-27T00:23:44.781Z",
    "pages": 20,
-   "overall": 30,
+   "overall": 69,
    "areas": {
-    "SEO": 0,
-    "GEO": 77,
-    "Analytics": 29,
-    "Security": 45,
-    "Accessibility": 8,
-    "Performance": 16
-   },
-   "fixLines": [
-    "// FN-02: www.sothebys.com/en/ has a title",
-    "await page.goto(BASE + \"/en/\");",
-    "await expect(page).toHaveTitle(/\\S/);"
-   ],
-   "caseId": "FN-02",
-   "status": "pending"
-  },
-  {
-   "id": "u-sonaca-com",
-   "host": "sonaca.com",
-   "title": [
-    "sonaca.com: {overall}.",
-    "*Start here: accessibility.*"
-   ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But some keyboard stops on the start page have no name.",
-   "action": "Give each one visible text, an image with alt text, or an aria-label that says what it does.",
-   "tags": [
-    "Accessibility",
-    "QA",
-    "WebDev"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-27T00:03:10.467Z",
-   "pages": 20,
-   "overall": 64,
-   "areas": {
-    "SEO": 78,
-    "GEO": 77,
-    "Analytics": 92,
-    "Security": 46,
-    "Accessibility": 23,
-    "Performance": 77
-   },
-   "fixLines": [
-    "Give each one visible text, an image with alt text, or an aria-label that says what it does."
-   ],
-   "caseId": "",
-   "status": "pending"
-  },
-  {
-   "id": "u-sonda-com",
-   "host": "sonda.com",
-   "title": [
-    "sonda.com: {overall}.",
-    "*The gap: form labels.*"
-   ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 21 form controls have no label.",
-   "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
-   "tags": [
-    "Accessibility",
-    "Forms",
-    "A11y"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-27T00:03:53.976Z",
-   "pages": 20,
-   "overall": 41,
-   "areas": {
-    "SEO": 57,
-    "GEO": 85,
-    "Analytics": 12,
-    "Security": 39,
-    "Accessibility": 0,
-    "Performance": 46
-   },
-   "fixLines": [
-    "// FM-01: Fields on…",
-    "await page.goto(BASE + \"/en/about-us/contact-us\");",
-    "expect(found).toBe(0);"
-   ],
-   "caseId": "FM-01",
-   "status": "pending"
-  },
-  {
-   "id": "u-sonriacr-com",
-   "host": "sonriacr.com",
-   "title": [
-    "sonriacr.com: {overall}.",
-    "*What slipped: pinch-zoom.*"
-   ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But the viewport stops people from zooming.",
-   "action": "Remove maximum-scale and user-scalable=no from the viewport tag. People need to zoom.",
-   "tags": [
-    "Accessibility",
-    "Zoom",
-    "MobileUX"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-27T00:04:22.644Z",
-   "pages": 20,
-   "overall": 49,
-   "areas": {
-    "SEO": 59,
-    "GEO": 85,
-    "Analytics": 48,
-    "Security": 31,
-    "Accessibility": 0,
-    "Performance": 77
-   },
-   "fixLines": [
-    "Remove user-scalable=no and maximum-scale from the viewport tag."
-   ],
-   "caseId": "",
-   "status": "pending"
-  },
-  {
-   "id": "u-sonriepuertorico-com",
-   "host": "sonriepuertorico.com",
-   "title": [
-    "sonriepuertorico.com: {overall}.",
-    "*What slipped: broken links.*"
-   ],
-   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But 1 internal link leads to an error.",
-   "action": "Check your own links after each release, and fix or redirect every one that answers 404.",
-   "tags": [
-    "SEO",
-    "BrokenLinks",
-    "QA"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-27T00:04:47.268Z",
-   "pages": 20,
-   "overall": 35,
-   "areas": {
-    "SEO": 1,
+    "SEO": 76,
     "GEO": 80,
     "Analytics": 62,
-    "Security": 0,
+    "Security": 85,
+    "Accessibility": 24,
+    "Performance": 80
+   },
+   "fixLines": [
+    "// PR-03: A consent notice on spabelgrano.com…",
+    "await page.goto(BASE + \"/\");",
+    "expect(await page.evaluate((wait) => new Promise((resolve) => setTimeout(resolve, wait))"
+   ],
+   "caseId": "PR-03",
+   "status": "pending"
+  },
+  {
+   "id": "u-spabuenosaires-com",
+   "host": "spabuenosaires.com",
+   "title": [
+    "spabuenosaires.com: {overall}.",
+    "*What slipped: duplicate tags.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But analytics may count some visits twice.",
+   "action": "Load each measurement tag once, from one place, so every visit counts once.",
+   "tags": [
+    "Analytics",
+    "GA4",
+    "Measurement"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-27T00:24:16.135Z",
+   "pages": 8,
+   "overall": 49,
+   "areas": {
+    "SEO": 83,
+    "GEO": 85,
+    "Analytics": 56,
+    "Security": 1,
     "Accessibility": 0,
     "Performance": 77
    },
    "fixLines": [
-    "// FN-06: Every page analyzed on…",
-    "// expect(…) — open the report for the full Playwright sample"
+    "Keep one GA4 property per site and load gtag.js once, or manage it only inside Tag Manager."
    ],
-   "caseId": "FN-06",
+   "caseId": "",
    "status": "pending"
   },
   {
-   "id": "u-sonrisaparatodos-com",
-   "host": "sonrisaparatodos.com",
-   "title": [
-    "sonrisaparatodos.com: {overall}.",
-    "*First fix: alt text.*"
-   ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 20 images have no alt attribute.",
-   "action": "Describe what each image shows in its alt attribute, and use alt=\"\" on purely decorative ones.",
-   "tags": [
-    "Accessibility",
-    "A11y",
-    "WebDev"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-27T00:05:14.386Z",
-   "pages": 20,
-   "overall": 49,
-   "areas": {
-    "SEO": 65,
-    "GEO": 77,
-    "Analytics": 59,
-    "Security": 8,
-    "Accessibility": 12,
-    "Performance": 85
-   },
-   "fixLines": [
-    "// A11Y-01: Images on www.sonrisaparatodos.com…",
-    "await page.goto(BASE + \"/\");",
-    "expect(found).toBe(0);"
-   ],
-   "caseId": "A11Y-01",
-   "status": "pending"
-  },
-  {
-   "id": "u-sonrisasacolordental-com",
-   "host": "sonrisasacolordental.com",
+   "id": "u-spadentalsydneycbd-com-au",
+   "host": "spadentalsydneycbd.com.au",
    "title": [
     "Scored {overall} of 100.",
     "*First fix: consent.*"
@@ -250,16 +150,16 @@
     "GA4"
    ],
    "scope": "Requested",
-   "fetchedAt": "2026-12-27T00:05:49.042Z",
-   "pages": 3,
-   "overall": 76,
+   "fetchedAt": "2026-12-27T00:24:47.068Z",
+   "pages": 20,
+   "overall": 59,
    "areas": {
-    "SEO": 69,
-    "GEO": 85,
-    "Analytics": 74,
-    "Security": 62,
-    "Accessibility": 78,
-    "Performance": 88
+    "SEO": 67,
+    "GEO": 80,
+    "Analytics": 70,
+    "Security": 47,
+    "Accessibility": 31,
+    "Performance": 61
    },
    "fixLines": [
     "// PR-03: A consent notice on…",
@@ -270,81 +170,13 @@
    "status": "pending"
   },
   {
-   "id": "u-soorban-com",
-   "host": "soorban.com",
+   "id": "u-spar-ch",
+   "host": "spar.ch",
    "title": [
-    "soorban.com: {overall}.",
-    "*The miss: page titles.*"
+    "spar.ch: {overall}.",
+    "*Start here: form labels.*"
    ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 1 page has no title.",
-   "action": "Give every page a unique title of about 60 characters: the page first, the site second.",
-   "tags": [
-    "SEO",
-    "Titles",
-    "SERP"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-27T00:06:21.339Z",
-   "pages": 20,
-   "overall": 29,
-   "areas": {
-    "SEO": 9,
-    "GEO": 61,
-    "Analytics": 54,
-    "Security": 0,
-    "Accessibility": 7,
-    "Performance": 52
-   },
-   "fixLines": [
-    "// FN-02: www.soorban.com has a title",
-    "await page.goto(BASE + \"/states\");",
-    "await expect(page).toHaveTitle(/\\S/);"
-   ],
-   "caseId": "FN-02",
-   "status": "pending"
-  },
-  {
-   "id": "u-soporta-cl",
-   "host": "soporta.cl",
-   "title": [
-    "soporta.cl: {overall}.",
-    "*The gap: schema fields.*"
-   ],
-   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But 18 structured data items miss a property Google expects.",
-   "action": "Fill the required properties of each JSON-LD type, then test it in the Rich Results Test.",
-   "tags": [
-    "StructuredData",
-    "SEO",
-    "GEO"
-   ],
-   "scope": "Requested",
-   "fetchedAt": "2026-12-27T00:06:55.044Z",
-   "pages": 20,
-   "overall": 62,
-   "areas": {
-    "SEO": 0,
-    "GEO": 85,
-    "Analytics": 77,
-    "Security": 53,
-    "Accessibility": 75,
-    "Performance": 88
-   },
-   "fixLines": [
-    "// CT-04: Structured data on www.soporta.cl is…",
-    "await page.goto(BASE + \"/\");",
-    "expect(found).toBeGreaterThanOrEqual(1);"
-   ],
-   "caseId": "CT-04",
-   "status": "pending"
-  },
-  {
-   "id": "u-soprasteria-com",
-   "host": "soprasteria.com",
-   "title": [
-    "soprasteria.com: {overall}.",
-    "*What slipped: form labels.*"
-   ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 2 form controls have no label.",
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 54 form controls have no label.",
    "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
    "tags": [
     "Accessibility",
@@ -352,56 +184,225 @@
     "A11y"
    ],
    "scope": "Requested",
-   "fetchedAt": "2026-12-27T00:09:46.225Z",
+   "fetchedAt": "2026-12-27T00:25:33.908Z",
    "pages": 20,
-   "overall": 45,
+   "overall": 53,
    "areas": {
-    "SEO": 29,
+    "SEO": 54,
     "GEO": 77,
-    "Analytics": 84,
-    "Security": 45,
-    "Accessibility": 10,
-    "Performance": 31
+    "Analytics": 97,
+    "Security": 39,
+    "Accessibility": 0,
+    "Performance": 62
    },
    "fixLines": [
-    "// FM-01: Fields on www.soprasteria.com have…",
-    "await page.goto(BASE + \"/\");",
+    "// FM-01: Fields on www.spar.ch/franchising have…",
+    "await page.goto(BASE + \"/franchising\");",
     "expect(found).toBe(0);"
    ],
    "caseId": "FM-01",
    "status": "pending"
   },
   {
-   "id": "u-sos-electricien-depannage-fr",
-   "host": "sos-electricien-depannage.fr",
+   "id": "u-speechgen-io",
+   "host": "speechgen.io",
+   "title": [
+    "speechgen.io: {overall}.",
+    "*First fix: campaign tags.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But redirects strip campaign parameters.",
+   "action": "Keep the query string on every redirect, so campaign tags reach the landing page.",
+   "tags": [
+    "Analytics",
+    "Measurement",
+    "Redirects"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-27T00:30:54.862Z",
+   "pages": 20,
+   "overall": 52,
+   "areas": {
+    "SEO": 78,
+    "GEO": 80,
+    "Analytics": 47,
+    "Security": 31,
+    "Accessibility": 0,
+    "Performance": 77
+   },
+   "fixLines": [
+    "Keep the query string when redirecting (for example $request_uri in nginx, or :splat with query in Netlify)."
+   ],
+   "caseId": "",
+   "status": "pending"
+  },
+  {
+   "id": "u-sparkyelectricalservices-ca",
+   "host": "sparkyelectricalservices.ca",
    "title": [
     "Scored {overall} of 100.",
-    "*The miss: ARIA roles.*"
+    "*Start here: consent.*"
    ],
-   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But certain ARIA roles must contain particular children.",
-   "action": "Use native HTML elements first. When you use ARIA roles, nest them the way the role requires.",
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking tags load with no consent tool in the page.",
+   "action": "Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.",
+   "tags": [
+    "Analytics",
+    "Privacy",
+    "GA4"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-27T00:31:21.809Z",
+   "pages": 20,
+   "overall": 65,
+   "areas": {
+    "SEO": 91,
+    "GEO": 85,
+    "Analytics": 54,
+    "Security": 53,
+    "Accessibility": 21,
+    "Performance": 85
+   },
+   "fixLines": [
+    "// PR-03: A consent notice on…",
+    "await page.goto(BASE + \"/\");",
+    "expect(await page.evaluate((wait) => new Promise((resolve) => setTimeout(resolve, wait))"
+   ],
+   "caseId": "PR-03",
+   "status": "pending"
+  },
+  {
+   "id": "u-sparkynearby-com-au",
+   "host": "sparkynearby.com.au",
+   "title": [
+    "sparkynearby.com.au: {overall}.",
+    "*The gap: consent.*"
+   ],
+   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But tracking tags load with no consent tool in the page.",
+   "action": "Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.",
+   "tags": [
+    "Analytics",
+    "Privacy",
+    "GA4"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-27T00:31:54.239Z",
+   "pages": 20,
+   "overall": 58,
+   "areas": {
+    "SEO": 59,
+    "GEO": 77,
+    "Analytics": 85,
+    "Security": 46,
+    "Accessibility": 3,
+    "Performance": 85
+   },
+   "fixLines": [
+    "// PR-03: A consent notice on…",
+    "await page.goto(BASE + \"/\");",
+    "expect(await page.evaluate((wait) => new Promise((resolve) => setTimeout(resolve, wait))"
+   ],
+   "caseId": "PR-03",
+   "status": "pending"
+  },
+  {
+   "id": "u-spartoo-com",
+   "host": "spartoo.com",
+   "title": [
+    "spartoo.com: {overall}.",
+    "*First fix: alt text.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 1802 images have no alt attribute.",
+   "action": "Describe what each image shows in its alt attribute, and use alt=\"\" on purely decorative ones.",
    "tags": [
     "Accessibility",
-    "ARIA",
+    "A11y",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-27T00:32:36.998Z",
+   "pages": 20,
+   "overall": 53,
+   "areas": {
+    "SEO": 24,
+    "GEO": 88,
+    "Analytics": 92,
+    "Security": 53,
+    "Accessibility": 0,
+    "Performance": 69
+   },
+   "fixLines": [
+    "// A11Y-01: Images on www.spartoo.com expose a…",
+    "await page.goto(BASE + \"//chaussures-nouvelle-collection-femme-chaussures.php\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "A11Y-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-sparx-learning-com",
+   "host": "sparx-learning.com",
+   "title": [
+    "sparx-learning.com: {overall}.",
+    "*First fix: consent.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking tags load with no consent tool in the page.",
+   "action": "Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.",
+   "tags": [
+    "Analytics",
+    "Privacy",
+    "GA4"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-27T00:33:01.894Z",
+   "pages": 20,
+   "overall": 58,
+   "areas": {
+    "SEO": 53,
+    "GEO": 77,
+    "Analytics": 62,
+    "Security": 45,
+    "Accessibility": 50,
+    "Performance": 67
+   },
+   "fixLines": [
+    "// PR-03: A consent notice on sparx-learning.com…",
+    "await page.goto(BASE + \"/\");",
+    "expect(await page.evaluate((wait) => new Promise((resolve) => setTimeout(resolve, wait))"
+   ],
+   "caseId": "PR-03",
+   "status": "pending"
+  },
+  {
+   "id": "u-spasenses-cl",
+   "host": "spasenses.cl",
+   "title": [
+    "spasenses.cl: {overall}.",
+    "*Start here: form labels.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 471 form controls have no label.",
+   "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
+   "tags": [
+    "Accessibility",
+    "Forms",
     "A11y"
    ],
    "scope": "Requested",
-   "fetchedAt": "2026-12-27T00:10:17.636Z",
+   "fetchedAt": "2026-12-27T00:33:39.914Z",
    "pages": 20,
-   "overall": 62,
+   "overall": 34,
    "areas": {
-    "SEO": 86,
+    "SEO": 45,
     "GEO": 69,
-    "Analytics": 92,
-    "Security": 46,
+    "Analytics": 66,
+    "Security": 0,
     "Accessibility": 0,
-    "Performance": 88
+    "Performance": 39
    },
    "fixLines": [
-    "// Gap: Certain ARIA roles must contain particular…",
-    "Use native HTML elements first. When you use ARIA roles, nest them the w"
+    "// FM-01: Fields on spasenses.cl/index.php have…",
+    "await page.goto(BASE + \"/index.php\");",
+    "expect(found).toBe(0);"
    ],
-   "caseId": "",
+   "caseId": "FM-01",
    "status": "pending"
   }
  ]

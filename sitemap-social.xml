@@ -560,6 +560,16 @@
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-27/feed/09-u-soorban-com.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-104197-openam-arbitrary-class-loading-and-instantia.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/top-10-ux-videos-of-2026.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image><image:loc>https://media.nngroup.com/media/articles/opengraph_images/Top_10_Videos2026.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://carlosandmunoz.com/social/runs-100/73-rtvc.html</loc>
     <lastmod>2026-12-27</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/runs-100/feed/73-rtvc.jpg</image:loc></image:image>
@@ -1031,6 +1041,21 @@
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/pick/cve-2026-137940-pillow-imagemath-integer-division-and-modulo.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-145158-domutils-comparing-the-positions-of-deeply-n.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-145165-domutils-many-nodes-from-deeply-nested-or-wi.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-63467-openam-has-ssrf-in-oidc-dynamic-client-regist.html</loc>
     <lastmod>2026-12-26</lastmod>
     <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
   </url>

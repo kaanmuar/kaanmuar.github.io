@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-27T00:35:06.800Z",
+ "updatedAt": "2026-12-27T11:18:38.502Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -1141,6 +1141,9 @@
   "auto-2026-11-02/08-vs-unn-edu-ng": {
    "telegram": {
     "views": 1
+   },
+   "x": {
+    "impressions": 3
    }
   },
   "auto-2026-11-03/01-u-portal-upb-edu-co": {
@@ -2795,6 +2798,11 @@
    },
    "bluesky": {
     "likes": 1
+   },
+   "linkedin": {
+    "impressions": 1,
+    "likes": 1,
+    "comments": 2
    }
   },
   "auto-2026-11-27/01-u-decathlon-com-py": {
@@ -5344,6 +5352,9 @@
   "auto-2026-12-21/12-u-primatips-com": {
    "telegram": {
     "views": 1
+   },
+   "x": {
+    "impressions": 1
    }
   },
   "auto-2026-12-22/01-u-alver-cl": {
@@ -5469,6 +5480,11 @@
     "impressions": 4
    }
   },
+  "auto-2026-12-22/10-u-qwent-de": {
+   "x": {
+    "impressions": 1
+   }
+  },
   "auto-2026-12-22/11-u-qcell-sl": {
    "linkedin": {
     "impressions": 2,
@@ -5551,9 +5567,19 @@
     "impressions": 4
    }
   },
+  "auto-2026-12-23/06-u-resurtidora-mx": {
+   "x": {
+    "impressions": 10
+   }
+  },
   "auto-2026-12-23/08-u-remax-ca": {
    "x": {
     "impressions": 2
+   }
+  },
+  "auto-2026-12-23/09-u-remax-co-za": {
+   "x": {
+    "impressions": 1
    }
   },
   "auto-2026-12-24/01-u-s-pankki-fi": {
@@ -5616,6 +5642,9 @@
   "auto-2026-12-24/04-u-saludbucalfamiliar-com": {
    "telegram": {
     "views": 1
+   },
+   "x": {
+    "impressions": 11
    }
   },
   "auto-2026-12-24/05-u-ruizelectricidad-com-uy": {
@@ -5640,6 +5669,11 @@
     "views": 1
    }
   },
+  "auto-2026-12-24/07-u-rusticohogar-com-uy": {
+   "x": {
+    "impressions": 3
+   }
+  },
   "auto-2026-12-24/12-u-sanitariosjimenez-com": {
    "telegram": {
     "views": 1
@@ -5647,6 +5681,11 @@
    "linkedin": {
     "impressions": 4,
     "comments": 1
+   }
+  },
+  "auto-2026-12-25/01-u-sento-cl": {
+   "telegram": {
+    "views": 1
    }
   },
   "auto-2026-12-25/02-u-seabreeze-com-au": {
@@ -5657,6 +5696,9 @@
   "auto-2026-12-25/02-u-seolocalarg-com": {
    "telegram": {
     "views": 1
+   },
+   "x": {
+    "impressions": 1
    }
   },
   "auto-2026-12-25/03-u-seaflight-tech": {
@@ -5676,6 +5718,11 @@
     "likes": 1
    }
   },
+  "auto-2026-12-25/04-u-seat-es": {
+   "x": {
+    "impressions": 29
+   }
+  },
   "auto-2026-12-25/05-u-serviceimpiantidikessler-com": {
    "telegram": {
     "views": 1
@@ -5687,6 +5734,15 @@
    },
    "bluesky": {
     "likes": 1
+   },
+   "linkedin": {
+    "impressions": 1,
+    "comments": 1
+   }
+  },
+  "auto-2026-12-26/02-u-sistecredito-com": {
+   "x": {
+    "impressions": 2
    }
   },
   "battle-vs-2026-11/01-vs-seo-scorecard": {
@@ -7067,6 +7123,11 @@
     "views": 1
    }
   },
+  "live/2026-12-27": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "problem-seeds-2026-12/01-seed-01-traffic-flat": {
    "telegram": {
     "views": 1
@@ -7729,9 +7790,6 @@
    }
   },
   "runs-100/13-dw": {
-   "facebook": {
-    "impressions": 1
-   },
    "linkedin": {
     "impressions": 1
    },
@@ -8309,6 +8367,9 @@
   "runs-100/62-claro": {
    "telegram": {
     "views": 1
+   },
+   "x": {
+    "impressions": 1
    }
   },
   "runs-100/63-exito": {
@@ -9217,14 +9278,14 @@
    "asked": 780,
    "answered": 752,
    "insights": 752,
-   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"AWmHGt2qv9LxrxiWcF1gtW2\"}"
+   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"AuifuiQ5H8pzC8d8GVEovFk\"}"
   }
  },
  "channels": {
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2026-12-27T00:35:06.800Z",
+   "at": "2026-12-27T11:18:38.502Z",
    "history": [
     {
      "date": "2026-11-05",

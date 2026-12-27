@@ -369,6 +369,34 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-27/feed/09-u-soorban-com.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
+      <title>CVE-2026-104197: OpenAM: arbitrary class loading and instantiation via the entitlement applications REST endpoint</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-104197-openam-arbitrary-class-loading-and-instantia.html</link>
+      <guid isPermaLink="false">pick/cve-2026-104197-openam-arbitrary-class-loading-and-instantia</guid>
+      <pubDate>Sun, 27 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>## Summary The entitlement *applications* (policy set) REST endpoint under `/json/{realm}/applications` lets the caller configure several extension points of a policy set by Java class name. Before OpenAM 16.1.3 those class names are used as supplied: the named class is loaded, statically initialised and instantiated inside the OpenAM JVM before OpenAM checks that it actually implements the…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-22. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-6jpj-522x-53vv</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
+      <title>Top 10 UX Videos of 2026</title>
+      <link>https://carlosandmunoz.com/social/pick/top-10-ux-videos-of-2026.html</link>
+      <guid isPermaLink="false">pick/top-10-ux-videos-of-2026</guid>
+      <pubDate>Sun, 27 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Accessibility</category>
+      <description>The videos published in 2026 that were most popular at launch
+
+Via Nielsen Norman Group, by The Experts at NN/G, 2026-12-25.
+
+https://www.nngroup.com/articles/top-videos-2026/?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=rss-syndication</description>
+      <media:content url="https://media.nngroup.com/media/articles/opengraph_images/Top_10_Videos2026.png" medium="image"/>
+    </item>
+    <item>
       <title>RTVC's search box has no label.</title>
       <link>https://carlosandmunoz.com/social/runs-100/73-rtvc.html</link>
       <guid isPermaLink="false">runs-100/73-rtvc</guid>
@@ -749,6 +777,48 @@ https://github.com/advisories/GHSA-rr9w-vmjp-9cg9</description>
       <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
     </item>
     <item>
+      <title>CVE-2026-145158: domutils: Comparing the positions of deeply nested nodes takes quadratic time</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-145158-domutils-comparing-the-positions-of-deeply-n.html</link>
+      <guid isPermaLink="false">pick/cve-2026-145158-domutils-comparing-the-positions-of-deeply-n</guid>
+      <pubDate>Sat, 26 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>### Impact Applications that call domutils' `compareDocumentPosition()` or `uniqueSort()` on nodes of untrusted HTML or XML documents are affected. `compareDocumentPosition()` built each node's chain of ancestors with `unshift()`, which moves every entry already in the chain, so comparing two nodes took time quadratic in their depth. A single comparison of two nodes below 100,000 nested ` ` tags…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-22. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-pvqx-4ghw-x6gp</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
+      <title>CVE-2026-145165: domutils: Many nodes from deeply nested or wide documents cause excessive CPU use in removeSubsets()</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-145165-domutils-many-nodes-from-deeply-nested-or-wi.html</link>
+      <guid isPermaLink="false">pick/cve-2026-145165-domutils-many-nodes-from-deeply-nested-or-wi</guid>
+      <pubDate>Sat, 26 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>### Impact Applications that pass many nodes of untrusted HTML or XML documents to domutils' `removeSubsets()` are affected. css-select calls it on the context nodes whenever a query is given an array of roots, such as `selectAll(query, nodes)` and cheerio's `.find()`. For each node, `removeSubsets()` searched the whole array for the node and for each of its ancestors, and removed nodes with…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-22. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-42h4-gpjh-8xhf</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
+      <title>CVE-2026-63467: OpenAM has SSRF in OIDC dynamic client registration</title>
+      <link>https://carlosandmunoz.com/social/pick/cve-2026-63467-openam-has-ssrf-in-oidc-dynamic-client-regist.html</link>
+      <guid isPermaLink="false">pick/cve-2026-63467-openam-has-ssrf-in-oidc-dynamic-client-regist</guid>
+      <pubDate>Sat, 26 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Security</category>
+      <description>## Summary The OpenID Connect dynamic client registration endpoint (`POST /oauth2/connect/register`) fetches the client-supplied `sector_identifier_uri` without validating the URL's scheme, host, or address. This lets an attacker make the server issue an HTTP GET to an arbitrary URL — a **server-side request forgery (SSRF)**. When open dynamic client registration is enabled, it is exploitable…
+
+Via GitHub Advisories, by GitHub Advisory, 2026-12-22. Credit: GitHub Advisory Database (CC BY 4.0).
+
+https://github.com/advisories/GHSA-7c7p-4mff-c9vg</description>
+      <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
+    </item>
+    <item>
       <title>CVE-2026-86600: Snowflake drivers: Workload identity attestation generated before login host validation</title>
       <link>https://carlosandmunoz.com/social/pick/cve-2026-86600-snowflake-drivers-workload-identity-attestati.html</link>
       <guid isPermaLink="false">pick/cve-2026-86600-snowflake-drivers-workload-identity-attestati</guid>
@@ -831,102 +901,6 @@ Via DEV, by Intisor Abdulawwal (INTITECH), 2026-12-26.
 
 https://github.com/intisor/scrooge</description>
       <media:content url="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fwlfi6t29ec1eon5neh5l.png" medium="image"/>
-    </item>
-    <item>
-      <title>Ecopetrol still configures a UA ID.</title>
-      <link>https://carlosandmunoz.com/social/runs-100/71-ecopetrol.html</link>
-      <guid isPermaLink="false">runs-100/71-ecopetrol</guid>
-      <pubDate>Sat, 26 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>National</category>
-      <description>HSTS with preload, nosniff, framing limited to its origin, and GA4 running. But the home page still runs gtag config for UA-57542691-1, and Universal Analytics stopped processing data by July 2024.
-
-The lesson for every team: Remove the UA config line and keep the GA4 one. A quarterly tag audit catches these leftovers.
-
-One automated analysis of public pages on 19 Oct 2026. A starting point, not a verdict.
-How the review works, step by step: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=ecopetrol
-
-#Analytics #GA4 #Energy #QA #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/71-ecopetrol.jpg" length="243869" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/71-ecopetrol.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Rappi's viewport sets maximum-scale=1.</title>
-      <link>https://carlosandmunoz.com/social/runs-100/72-rappi.html</link>
-      <guid isPermaLink="false">runs-100/72-rappi</guid>
-      <pubDate>Sat, 26 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>National</category>
-      <description>A canonical, a 301 from http to https, and robots.txt listing sitemaps for its partners. But the viewport sets maximum-scale=1, which can block pinch-zoom for people who need bigger text.
-
-The lesson for every team: Use width=device-width, initial-scale=1 and nothing more. Fix layout overflow instead of locking zoom.
-
-One automated analysis of public pages on 19 Oct 2026. A starting point, not a verdict.
-How the review works, step by step: https://carlosandmunoz.com/qa-review-guide.html?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=runs-100-2026-11&amp;utm_content=rappi
-
-#Accessibility #Zoom #Delivery #QA #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/72-rappi.jpg" length="246830" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/72-rappi.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Scored 90 of 100. The gap: who runs the site.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-18/37-u-aireacondicionadoaq-com.html</link>
-      <guid isPermaLink="false">auto-2026-11-18/37-u-aireacondicionadoaq-com</guid>
-      <pubDate>Fri, 25 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But no Organization or Person entity describes who is behind the site.
-
-The lesson for every team: Add one Organization block with name, url, logo, and sameAs links. AI answers use it to name you.
-
-One automated analysis of public pages on 18 Nov 2026, requested through QA-lab URL Review. An opening read, not a final call.
-Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-aireacondicionadoaq-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#GEO #Automation #SEO #QA #StructuredData #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-18/feed/37-u-aireacondicionadoaq-com.jpg" length="249341" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-18/feed/37-u-aireacondicionadoaq-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>amoble.cl: 60. The gap: text contrast.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-19/36-u-amoble-cl.html</link>
-      <guid isPermaLink="false">auto-2026-11-19/36-u-amoble-cl</guid>
-      <pubDate>Fri, 25 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But elements must meet minimum color contrast ratio thresholds.
-
-Apply this: Keep body text at a 4.5:1 contrast ratio or more against its background.
-
-One automated analysis of public pages on 19 Nov 2026, requested through QA-lab URL Review. A snapshot to start from, not a verdict.
-Report: https://carlosandmunoz.com/qa-review.html?live=u-amoble-cl
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #AI #DevOps #QA #Contrast #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/36-u-amoble-cl.jpg" length="229948" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-19/feed/36-u-amoble-cl.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>atos.ai: 75. The gap: text contrast.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-20/35-u-atos-ai.html</link>
-      <guid isPermaLink="false">auto-2026-11-20/35-u-atos-ai</guid>
-      <pubDate>Fri, 25 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But elements must meet minimum color contrast ratio thresholds.
-
-Apply this: Keep body text at a 4.5:1 contrast ratio or more against its background.
-
-One automated analysis of public pages on 20 Nov 2026, requested through QA-lab URL Review. An opening read, not a final call.
-Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-atos-ai
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #DevOps #QA #Contrast #A11y #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/35-u-atos-ai.jpg" length="230361" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-20/feed/35-u-atos-ai.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>
