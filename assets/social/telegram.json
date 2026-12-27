@@ -3790,6 +3790,17 @@
     "checked": "2026-12-26T19:49:03.255Z"
    }
   ],
+  "auto-2026-12-26/01-u-skynewsarabia-com": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "606",
+    "at": "2026-12-27T16:39:20.504Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/606",
+    "checked": "2026-12-27T16:39:23.048Z"
+   }
+  ],
   "blow-push-free-first-2026-12/01-free-01-once": [
    {
     "channel": "telegram",
