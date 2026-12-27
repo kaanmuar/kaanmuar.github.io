@@ -2698,6 +2698,19 @@
    ],
    "at": "2026-11-09"
   },
+  "berahome.vercel.app": {
+   "country": "AT",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry AT",
+    "phone +43 676 5534109",
+    "phone +436765534109 (legal/contact page)",
+    "address names AT (legal/contact page)"
+   ],
+   "at": "2026-12-27"
+  },
   "bergbahnen.li": {
    "country": "LI",
    "scope": "country",
@@ -3405,6 +3418,19 @@
    ],
    "at": "2026-11-16"
   },
+  "cabinet-dentaire-madeleine.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 1,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry FR",
+    "schema.org addressCountry FR (legal/contact page)",
+    "VAT number printed (legal/contact page)",
+    "SIRET/RCS printed (legal/contact page)"
+   ],
+   "at": "2026-12-27"
+  },
   "cabrerautos.com": {
    "country": "EC",
    "scope": "country",
@@ -3852,6 +3878,19 @@
     "written in pt, spoken in PT"
    ],
    "at": "2026-12-23"
+  },
+  "casadelizia.com": {
+   "country": "AT",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry AT",
+    "Firmenbuch printed (legal/contact page)",
+    "phone +43 660 944 6240",
+    "phone +436609446240 (legal/contact page)"
+   ],
+   "at": "2026-12-27"
   },
   "casadimontecarlo.com": {
    "country": "PA",
@@ -8283,6 +8322,19 @@
    ],
    "at": "2026-12-10"
   },
+  "elektroay.com": {
+   "country": "AT",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry AT",
+    "Firmenbuch printed (legal/contact page)",
+    "phone +436644224852",
+    "phone +436644224852 (legal/contact page)"
+   ],
+   "at": "2026-12-27"
+  },
   "elektronotdienst.berlin": {
    "country": "DE",
    "scope": "country",
@@ -8677,6 +8729,19 @@
     "phone +353861217965"
    ],
    "at": "2026-11-09"
+  },
+  "enkidu.beer": {
+   "country": "AT",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry AT",
+    "schema.org addressCountry AT (legal/contact page)",
+    "Firmenbuch printed (legal/contact page)",
+    "locale de-AT"
+   ],
+   "at": "2026-12-27"
   },
   "ensegundos.do": {
    "country": "DO",
@@ -11337,6 +11402,17 @@
    ],
    "at": "2026-11-17"
   },
+  "haardrian.com": {
+   "country": "AT",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry AT",
+    "written in de, spoken in AT"
+   ],
+   "at": "2026-12-27"
+  },
   "haareszeiten.com": {
    "country": "DE",
    "scope": "country",
@@ -13809,6 +13885,19 @@
    ],
    "at": "2026-11-17"
   },
+  "kor.fit": {
+   "country": "AT",
+   "scope": "country",
+   "confidence": 0.91,
+   "by": "signals",
+   "evidence": [
+    "Firmenbuch printed (legal/contact page)",
+    "address names AT (legal/contact page)",
+    "RDAP registrant in AT",
+    "written in de, spoken in AT"
+   ],
+   "at": "2026-12-27"
+  },
   "kosovajob.com": {
    "country": "XK",
    "scope": "country",
@@ -14539,6 +14628,19 @@
    ],
    "at": "2026-11-16"
   },
+  "lindenapo.info": {
+   "country": "AT",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry AT",
+    "Firmenbuch printed (legal/contact page)",
+    "phone +43 1 486 24 04",
+    "phone +4314862404 (legal/contact page)"
+   ],
+   "at": "2026-12-27"
+  },
   "linkana.com": {
    "country": "BR",
    "scope": "country",
@@ -15034,6 +15136,17 @@
    ],
    "at": "2026-12-03"
   },
+  "maca.wien": {
+   "country": "AT",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    ".wien is a city or region ending",
+    "phone +43 68181705806 (legal/contact page)"
+   ],
+   "at": "2026-12-27"
+  },
   "macintoshelectric.com": {
    "country": "US",
    "scope": "country",
@@ -15085,6 +15198,19 @@
     "phone +97223803301 (legal/contact page)"
    ],
    "at": "2026-11-09"
+  },
+  "malainer.tax": {
+   "country": "AT",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    "phone +43 670 508 99 06 (legal/contact page)",
+    "address names AT (legal/contact page)",
+    "locale de-AT",
+    "locale de-AT (legal/contact page)"
+   ],
+   "at": "2026-12-27"
   },
   "malapeluqueria.com": {
    "country": "AR",
@@ -15343,6 +15469,19 @@
     "written in fr, spoken in BE"
    ],
    "at": "2026-11-09"
+  },
+  "martinibackerei.online": {
+   "country": "AT",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry AT",
+    "Firmenbuch printed (legal/contact page)",
+    "phone +43 681 81279257",
+    "phone +4368181279257 (legal/contact page)"
+   ],
+   "at": "2026-12-27"
   },
   "materiel.net": {
    "country": "FR",
@@ -16113,6 +16252,19 @@
     "address names US"
    ],
    "at": "2026-11-09"
+  },
+  "mituns.eu": {
+   "country": "AT",
+   "scope": "country",
+   "confidence": 0.88,
+   "by": "signals",
+   "evidence": [
+    "phone +43 676 309 61 71",
+    "phone +43 676 309 61 71 (legal/contact page)",
+    "Google Maps link in AT",
+    "Google Maps link in AT (legal/contact page)"
+   ],
+   "at": "2026-12-27"
   },
   "mlgeletrica.com": {
    "country": "BR",
@@ -21184,6 +21336,18 @@
    ],
    "at": "2026-11-09"
   },
+  "sacher.com": {
+   "country": "AT",
+   "scope": "country",
+   "confidence": 0.93,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry AT",
+    "phone +43-1-514-560",
+    "phone +431514560 (legal/contact page)"
+   ],
+   "at": "2026-12-27"
+  },
   "saime.gob.ve": {
    "country": "VE",
    "scope": "country",
@@ -22051,6 +22215,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-15"
+  },
+  "shop.casacaria.com": {
+   "country": "AT",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry AT",
+    "phone +436704020061",
+    "phone +43 670 4020061 (legal/contact page)",
+    "address names AT (legal/contact page)"
+   ],
+   "at": "2026-12-27"
   },
   "shopamicis.com": {
    "country": "AT",

@@ -1,5 +1,5 @@
 {
- "since": "2026-12-26T11:00:36.942Z",
+ "since": "2026-12-27T00:21:21.298Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
@@ -1152,14 +1152,30 @@
   "smartsheet.com": "2026-12-26",
   "smcsdn.com": "2026-12-26",
   "cabinet-dentaire-madeleine.com": "2026-12-26",
-  "smile-jurassic.be": "2026-12-26"
+  "smile-jurassic.be": "2026-12-26",
+  "sosfanta.com": "2026-12-27",
+  "sothebys.com": "2026-12-27",
+  "sonaca.com": "2026-12-27",
+  "sonda.com": "2026-12-27",
+  "sonriacr.com": "2026-12-27",
+  "sonriepuertorico.com": "2026-12-27",
+  "sonrisaparatodos.com": "2026-12-27",
+  "sonrisasacolordental.com": "2026-12-27",
+  "soorban.com": "2026-12-27",
+  "soporta.cl": "2026-12-27",
+  "soprasteria.com": "2026-12-27",
+  "sos-electricien-depannage.fr": "2026-12-27"
  },
  "recent": [
-  "an-consent",
-  "seo-schema-props",
-  "a11y-lang",
   "ax-aria-required-children",
-  "a11y-labels"
+  "a11y-labels",
+  "seo-schema-props",
+  "seo-title-missing",
+  "an-consent"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2026-12-27",
+  "count": 12,
+  "at": "2026-12-27T00:25:55.755Z"
+ }
 }
