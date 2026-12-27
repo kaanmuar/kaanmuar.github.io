@@ -8116,8 +8116,9 @@
     "profile": "Facebook Page",
     "id": "1384763784723160_122121958467532027",
     "at": "2026-12-26T22:55:00.000Z",
-    "result": "queued",
-    "checked": "2026-12-26T22:38:58.544Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/29829751403326124/",
+    "checked": "2026-12-27T01:23:53.983Z"
    }
   ],
   "auto-2026-12-25/02-u-seabreeze-com-au": [
@@ -8583,6 +8584,126 @@
     "at": "2026-12-31T18:56:00.000Z",
     "result": "queued",
     "checked": "2026-12-26T22:38:58.545Z"
+   }
+  ],
+  "auto-2026-12-27/01-u-sosfanta-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1206606155669958",
+    "at": "2026-12-28T18:54:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-27T01:24:07.492Z"
+   }
+  ],
+  "auto-2026-12-27/02-u-sothebys-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2402564527169065",
+    "at": "2026-12-27T20:53:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-27T01:24:16.060Z"
+   }
+  ],
+  "auto-2026-12-27/03-u-sonaca-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1703367995142287",
+    "at": "2026-12-27T20:53:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-27T01:24:29.405Z"
+   }
+  ],
+  "auto-2026-12-27/04-u-sonda-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2350335382567381",
+    "at": "2026-12-27T22:18:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-27T01:24:40.131Z"
+   }
+  ],
+  "auto-2026-12-27/05-u-sonriacr-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1874149470574005",
+    "at": "2026-12-28T21:42:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-27T01:24:49.567Z"
+   }
+  ],
+  "auto-2026-12-27/06-u-sonriepuertorico-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1273924668495649",
+    "at": "2026-12-28T23:07:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-27T01:25:00.777Z"
+   }
+  ],
+  "auto-2026-12-27/07-u-sonrisaparatodos-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1477612421194184",
+    "at": "2026-12-29T23:19:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-27T01:25:11.730Z"
+   }
+  ],
+  "auto-2026-12-27/08-u-sonrisasacolordental-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1526112649485309",
+    "at": "2026-12-29T17:42:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-27T01:25:21.997Z"
+   }
+  ],
+  "auto-2026-12-27/09-u-soorban-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1872507414085459",
+    "at": "2026-12-27T22:18:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-27T01:25:32.683Z"
+   }
+  ],
+  "auto-2026-12-27/10-u-soporta-cl": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1184535994436431",
+    "at": "2026-12-30T17:18:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-27T01:25:44.135Z"
+   }
+  ],
+  "auto-2026-12-27/11-u-soprasteria-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1931861524490520",
+    "at": "2026-12-30T18:43:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-27T01:25:54.130Z"
+   }
+  ],
+  "auto-2026-12-27/12-u-sos-electricien-depannage-fr": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2389554028551310",
+    "at": "2026-12-31T18:56:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-27T01:26:04.755Z"
    }
   ],
   "battle-vs-2026-11/01-vs-seo-scorecard": [
@@ -9664,8 +9785,9 @@
     "profile": "Facebook Page",
     "id": "2077631769616582",
     "at": "2026-12-26T23:28:58.778Z",
-    "result": "queued",
-    "checked": "2026-12-26T22:39:07.890Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/2077631769616582",
+    "checked": "2026-12-27T01:23:53.983Z"
    }
   ],
   "runs-100/14-elpais": [
