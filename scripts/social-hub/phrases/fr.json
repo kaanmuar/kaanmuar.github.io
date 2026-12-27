@@ -1501,6 +1501,10 @@
   "text": "Premier correctif : liens brisés.",
   "machine": true
  },
+ "First fix: campaign tags.": {
+  "text": "Premier correctif : les balises de campagne.",
+  "machine": true
+ },
  "First fix: consent.": {
   "text": "Première solution : le consentement.",
   "machine": true
@@ -3580,6 +3584,10 @@
  },
  "What slipped: accessibility.": {
   "text": "Ce qui a glissé : l’accessibilité.",
+  "machine": true
+ },
+ "What slipped: alt text.": {
+  "text": "Ce qui a glissé : le texte alternatif.",
   "machine": true
  },
  "What slipped: broken links.": {

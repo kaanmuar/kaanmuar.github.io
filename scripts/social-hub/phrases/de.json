@@ -1533,6 +1533,10 @@
   "text": "Erste Lösung: defekte Links.",
   "machine": true
  },
+ "First fix: campaign tags.": {
+  "text": "Erste Lösung: Kampagnen-Tags.",
+  "machine": true
+ },
  "First fix: consent.": {
   "text": "Erste Lösung: Zustimmung.",
   "machine": true
@@ -3708,6 +3712,10 @@
  },
  "What slipped: accessibility.": {
   "text": "Was verrutscht ist: Zugänglichkeit.",
+  "machine": true
+ },
+ "What slipped: alt text.": {
+  "text": "Was verrutscht ist: Alternativtext.",
   "machine": true
  },
  "What slipped: broken links.": {

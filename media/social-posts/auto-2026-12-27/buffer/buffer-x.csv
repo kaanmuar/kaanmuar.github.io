@@ -1,66 +1,63 @@
 Text,Image URL,Tags,Posting Time
-"sosfanta.com: 54. Start here: form labels.
+"soytufarmacia.net: 23. The miss: AI crawler access.
 
-Give every input a visible label tied to it with for and id. Screen readers announce it, and…
+Decide per bot in robots.txt: allow the answer engines you want to be cited…
 
-carlosandmunoz.com/qa-review?live=u-sosfanta-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-sosfanta-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-27/feed/01-u-sosfanta-com.jpg","","2026-12-28 08:35"
-"sothebys.com: 30. The gap: page titles.
-
-Give every page a unique title of about 60 characters: the page first, the site second.
-
-carlosandmunoz.com/qa-review?live=u-sothebys-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-sothebys-com
-#SEO #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-27/feed/02-u-sothebys-com.jpg","","2026-12-29 13:25"
-"sonaca.com: 64. Start here: accessibility.
-
-Give each one visible text, an image with alt text, or an aria-label that says what it does.
-
-carlosandmunoz.com/qa-review?live=u-sonaca-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-sonaca-com
-#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-27/feed/03-u-sonaca-com.jpg","","2026-12-30 11:35"
-"sonda.com: 41. What slipped: form labels.
+carlosandmunoz.com/qa-review?live=u-soytufarmacia-net&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-soytufarmacia-net","https://carlosandmunoz.com/media/social-posts/auto-2026-12-27/feed/01-u-soytufarmacia-net.jpg","","2026-12-28 08:35"
+"sp.senai.br: 40. The miss: form labels.
 
 Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap…
 
-carlosandmunoz.com/qa-review?live=u-sonda-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-sonda-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-27/feed/04-u-sonda-com.jpg","","2026-12-31 09:50"
-"sonriacr.com: 49. The gap: pinch-zoom.
+carlosandmunoz.com/qa-review?live=u-sp-senai-br&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-sp-senai-br","https://carlosandmunoz.com/media/social-posts/auto-2026-12-27/feed/02-u-sp-senai-br.jpg","","2026-12-29 13:25"
+"spabelgrano.com: 69. What slipped: consent.
 
-Remove maximum-scale and user-scalable=no from the viewport tag. People need to zoom.
+Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.
 
-carlosandmunoz.com/qa-review?live=u-sonriacr-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-sonriacr-com
-#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-27/feed/05-u-sonriacr-com.jpg","","2027-01-01 16:55"
-"sonriepuertorico.com: 35. Start here: broken links.
+carlosandmunoz.com/qa-review?live=u-spabelgrano-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-spabelgrano-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-27/feed/03-u-spabelgrano-com.jpg","","2026-12-30 11:35"
+"spabuenosaires.com: 49. What slipped: duplicate tags.
 
-Check your own links after each release, and fix or redirect every one…
+Load each measurement tag once, from one place, so every visit counts…
 
-carlosandmunoz.com/qa-review?live=u-sonriepuertorico-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-sonriepuertorico-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-27/feed/06-u-sonriepuertorico-com.jpg","","2027-01-02 16:05"
-"sonrisaparatodos.com: 49. The gap: alt text.
-
-Describe what each image shows in its alt attribute, and use alt="""" on purely…
-
-carlosandmunoz.com/qa-review?live=u-sonrisaparatodos-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-sonrisaparatodos-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-27/feed/07-u-sonrisaparatodos-com.jpg","","2027-01-03 15:30"
-"Scored 76 of 100. The miss: consent.
+carlosandmunoz.com/qa-review?live=u-spabuenosaires-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-spabuenosaires-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-27/feed/04-u-spabuenosaires-com.jpg","","2026-12-31 09:50"
+"Scored 59 of 100. Start here: consent.
 
 Load tracking only after a consent choice, or use Consent Mode v2 so tags…
 
-carlosandmunoz.com/qa-review?live=u-sonrisasacolordental-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-sonrisasacolordental-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-27/feed/08-u-sonrisasacolordental-com.jpg","","2027-01-04 11:15"
-"soorban.com: 29. First fix: page titles.
+carlosandmunoz.com/qa-review?live=u-spadentalsydneycbd-com-au&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-spadentalsydneycbd-com-au","https://carlosandmunoz.com/media/social-posts/auto-2026-12-27/feed/05-u-spadentalsydneycbd-com-au.jpg","","2027-01-01 16:55"
+"spar.ch: 53. First fix: form labels.
 
-Give every page a unique title of about 60 characters: the page first, the site second.
+Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target…
 
-carlosandmunoz.com/qa-review?live=u-soorban-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-soorban-com
-#SEO #QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-27/feed/09-u-soorban-com.jpg","","2027-01-05 14:10"
-"soporta.cl: 62. The miss: schema fields.
+carlosandmunoz.com/qa-review?live=u-spar-ch&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-spar-ch","https://carlosandmunoz.com/media/social-posts/auto-2026-12-27/feed/06-u-spar-ch.jpg","","2027-01-02 16:05"
+"speechgen.io: 52. First fix: campaign tags.
 
-Fill the required properties of each JSON-LD type, then test it in the Rich Results Test.
+Keep the query string on every redirect, so campaign tags reach the landing page.
 
-carlosandmunoz.com/qa-review?live=u-soporta-cl&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-soporta-cl
-#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-27/feed/10-u-soporta-cl.jpg","","2027-01-06 14:25"
-"soprasteria.com: 45. What slipped: form labels.
+carlosandmunoz.com/qa-review?live=u-speechgen-io&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-speechgen-io
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-27/feed/07-u-speechgen-io.jpg","","2027-01-03 15:30"
+"Scored 65 of 100. Start here: consent.
 
-Give every input a visible label tied to it with for and id. Screen readers announce…
+Load tracking only after a consent choice, or use Consent Mode v2 so…
 
-carlosandmunoz.com/qa-review?live=u-soprasteria-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-soprasteria-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-27/feed/11-u-soprasteria-com.jpg","","2027-01-07 16:10"
-"Scored 62 of 100. The gap: ARIA roles.
+carlosandmunoz.com/qa-review?live=u-sparkyelectricalservices-ca&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-sparkyelectricalservices-ca","https://carlosandmunoz.com/media/social-posts/auto-2026-12-27/feed/08-u-sparkyelectricalservices-ca.jpg","","2027-01-04 11:15"
+"sparkynearby.com.au: 58. The miss: consent.
 
-Use native HTML elements first. When you use ARIA roles, nest them…
+Load tracking only after a consent choice, or use Consent Mode v2 so tags wait…
 
-carlosandmunoz.com/qa-review?live=u-sos-electricien-depannage-fr&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-sos-electricien-depannage-fr","https://carlosandmunoz.com/media/social-posts/auto-2026-12-27/feed/12-u-sos-electricien-depannage-fr.jpg","","2027-01-08 13:00"
+carlosandmunoz.com/qa-review?live=u-sparkynearby-com-au&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-sparkynearby-com-au","https://carlosandmunoz.com/media/social-posts/auto-2026-12-27/feed/09-u-sparkynearby-com-au.jpg","","2027-01-05 14:10"
+"spartoo.com: 53. What slipped: alt text.
+
+Describe what each image shows in its alt attribute, and use alt="""" on purely decorative ones.
+
+carlosandmunoz.com/qa-review?live=u-spartoo-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-spartoo-com
+#QAlab","https://carlosandmunoz.com/media/social-posts/auto-2026-12-27/feed/10-u-spartoo-com.jpg","","2027-01-06 14:25"
+"sparx-learning.com: 58. The gap: consent.
+
+Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.
+
+carlosandmunoz.com/qa-review?live=u-sparx-learning-com&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-sparx-learning-com","https://carlosandmunoz.com/media/social-posts/auto-2026-12-27/feed/11-u-sparx-learning-com.jpg","","2027-01-07 16:10"
+"spasenses.cl: 34. What slipped: form labels.
+
+Give every input a visible label tied to it with for and id. Screen readers announce it, and…
+
+carlosandmunoz.com/qa-review?live=u-spasenses-cl&utm_source=x&utm_medium=social&utm_campaign=requested-reviews&utm_content=u-spasenses-cl","https://carlosandmunoz.com/media/social-posts/auto-2026-12-27/feed/12-u-spasenses-cl.jpg","","2027-01-08 13:00"

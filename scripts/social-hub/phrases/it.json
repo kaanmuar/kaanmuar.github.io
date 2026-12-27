@@ -1485,6 +1485,10 @@
   "text": "Prima correzione: collegamenti interrotti.",
   "machine": true
  },
+ "First fix: campaign tags.": {
+  "text": "Prima correzione: tag della campagna.",
+  "machine": true
+ },
  "First fix: consent.": {
   "text": "Prima soluzione: il consenso.",
   "machine": true
@@ -3528,6 +3532,10 @@
  },
  "What slipped: accessibility.": {
   "text": "Cosa è sfuggito: l'accessibilità.",
+  "machine": true
+ },
+ "What slipped: alt text.": {
+  "text": "Cosa è sfuggito: testo alternativo.",
   "machine": true
  },
  "What slipped: broken links.": {

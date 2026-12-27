@@ -2044,6 +2044,10 @@
   "text": "Primera solución: enlaces rotos.",
   "machine": true
  },
+ "First fix: campaign tags.": {
+  "text": "Primera solución: etiquetas de campaña.",
+  "machine": true
+ },
  "First fix: consent.": {
   "text": "Primera solución: consentimiento.",
   "machine": true
@@ -5942,6 +5946,10 @@
  },
  "What slipped: accessibility.": {
   "text": "Lo que falló: la accesibilidad.",
+  "machine": true
+ },
+ "What slipped: alt text.": {
+  "text": "Lo que se deslizó: texto alternativo.",
   "machine": true
  },
  "What slipped: broken links.": {

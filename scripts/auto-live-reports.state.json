@@ -1184,9 +1184,5 @@
   "an-consent",
   "an-consent"
  ],
- "socialPending": {
-  "batch": "auto-2026-12-27",
-  "count": 12,
-  "at": "2026-12-27T11:06:02.021Z"
- }
+ "socialPending": null
 }
