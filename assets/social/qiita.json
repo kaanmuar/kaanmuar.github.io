@@ -56,6 +56,17 @@
     "checked": "2026-12-23T20:53:56.294Z"
    }
   ],
+  "auto-2026-11-20/37-u-auspost-com-au": [
+   {
+    "channel": "qiita",
+    "profile": "qiita.com/qalaburlreview",
+    "id": "e774a7a89a60da770123",
+    "at": "2026-12-27T20:00:42.131Z",
+    "result": "sent",
+    "url": "https://qiita.com/qalaburlreview/private/e774a7a89a60da770123",
+    "checked": "2026-12-27T20:00:42.131Z"
+   }
+  ],
   "auto-2026-11-20/58-u-azzawizahnaesthetik-at": [
    {
     "channel": "qiita",
@@ -307,6 +318,17 @@
     "result": "sent",
     "url": "https://qiita.com/qaurlreview/private/d18ed7d46a995bf1e442",
     "checked": "2026-12-26T19:42:35.858Z"
+   }
+  ],
+  "auto-2026-12-26/04-u-smarabio-is": [
+   {
+    "channel": "qiita",
+    "profile": "qiita.com/qaurlreview",
+    "id": "be5aa57d55300eb199e4",
+    "at": "2026-12-27T20:00:42.131Z",
+    "result": "sent",
+    "url": "https://qiita.com/qaurlreview/private/be5aa57d55300eb199e4",
+    "checked": "2026-12-27T20:00:42.131Z"
    }
   ]
  }
