@@ -13409,6 +13409,19 @@
    ],
    "at": "2026-11-15"
   },
+  "jobrauer.com": {
+   "country": "CH",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    "phone +41 44 501 17 25 (legal/contact page)",
+    "RDAP registrant in CH",
+    "locale de-CH",
+    "locale de-CH (legal/contact page)"
+   ],
+   "at": "2026-12-27"
+  },
   "joeduffy.ie": {
    "country": "IE",
    "scope": "country",
