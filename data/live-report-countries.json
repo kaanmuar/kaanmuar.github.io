@@ -2673,6 +2673,19 @@
    ],
    "at": "2026-11-10"
   },
+  "beke.restaurant": {
+   "country": "CH",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    "phone +41 43 366 85 02",
+    "phone +41 43 366 85 02 (legal/contact page)",
+    "RDAP registrant in CH",
+    "locale de-CH"
+   ],
+   "at": "2026-12-28"
+  },
   "beleno.shop": {
    "country": "DE",
    "scope": "country",
@@ -9704,6 +9717,19 @@
    ],
    "at": "2026-12-24"
   },
+  "finelliclothing.com": {
+   "country": "CH",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry CH",
+    "schema.org addressCountry CH (legal/contact page)",
+    "UID CHE printed (legal/contact page)",
+    "phone +41 43 557 42 80"
+   ],
+   "at": "2026-12-28"
+  },
   "firstclasselectricnj.com": {
    "country": "US",
    "scope": "country",
@@ -11353,6 +11379,19 @@
    ],
    "at": "2026-11-09"
   },
+  "gubelin.com": {
+   "country": "CH",
+   "scope": "country",
+   "confidence": 0.85,
+   "by": "signals",
+   "evidence": [
+    "UID CHE printed (legal/contact page)",
+    "phone +41414291515 (legal/contact page)",
+    "address names CH",
+    "address names CH (legal/contact page)"
+   ],
+   "at": "2026-12-28"
+  },
   "guernseypost.com": {
    "country": "GG",
    "scope": "country",
@@ -11476,6 +11515,17 @@
     "written in hu"
    ],
    "at": "2026-11-09"
+  },
+  "haeusermann.com": {
+   "country": "CH",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    "UID CHE printed (legal/contact page)",
+    "written in de, spoken in CH"
+   ],
+   "at": "2026-12-28"
   },
   "hairstudiocr.com": {
    "country": "CR",
@@ -13547,6 +13597,18 @@
     ".co is often used as a generic ending"
    ],
    "at": "2026-11-10"
+  },
+  "juwelierfrech.com": {
+   "country": "CH",
+   "scope": "country",
+   "confidence": 0.86,
+   "by": "signals",
+   "evidence": [
+    "phone +41 (0) 44 211 52 (legal/contact page)",
+    "address names CH (legal/contact page)",
+    "RDAP registrant in CH"
+   ],
+   "at": "2026-12-28"
   },
   "k47.wien": {
    "country": "AT",
@@ -21795,6 +21857,19 @@
    ],
    "at": "2026-11-10"
   },
+  "scrypt.swiss": {
+   "country": "CH",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry CH",
+    "schema.org addressCountry CH (legal/contact page)",
+    ".swiss is a city or region ending",
+    "address names CH (legal/contact page)"
+   ],
+   "at": "2026-12-28"
+  },
   "secretgardenecuador.com": {
    "country": "EC",
    "scope": "country",
@@ -27146,6 +27221,19 @@
     "phone +442078891111"
    ],
    "at": "2026-11-09"
+  },
+  "werk89.zuerich": {
+   "country": "CH",
+   "scope": "country",
+   "confidence": 1,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry CH",
+    "schema.org addressCountry CH (legal/contact page)",
+    ".zuerich is a city or region ending",
+    "phone +41792985621"
+   ],
+   "at": "2026-12-28"
   },
   "westmeathexaminer.ie": {
    "country": "IE",

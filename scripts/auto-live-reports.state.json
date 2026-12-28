@@ -1,5 +1,5 @@
 {
- "since": "2026-12-27T13:15:57.657Z",
+ "since": "2026-12-28T00:21:47.877Z",
  "posted": {
   "teaminternational.com": "2026-10-21",
   "epssura.com": "2026-10-21",
@@ -1175,14 +1175,30 @@
   "sparkynearby.com.au": "2026-12-27",
   "spartoo.com": "2026-12-27",
   "sparx-learning.com": "2026-12-27",
-  "spasenses.cl": "2026-12-27"
+  "spasenses.cl": "2026-12-27",
+  "sundoviz.com": "2026-12-28",
+  "studiodentisticominasi.it": "2026-12-28",
+  "studiodentisticoortuso.it": "2026-12-28",
+  "studiosmilesnyc.com": "2026-12-28",
+  "styleyoursmile.ch": "2026-12-28",
+  "sud.kz": "2026-12-28",
+  "sudentista.com": "2026-12-28",
+  "sugarspunrun.com": "2026-12-28",
+  "summertimesaga.com": "2026-12-28",
+  "summervgame.com": "2026-12-28",
+  "summitracing.com": "2026-12-28",
+  "sunlife.qa": "2026-12-28"
  },
  "recent": [
   "a11y-labels",
+  "geo-crawlers",
   "an-consent",
-  "a11y-alt",
-  "an-consent",
-  "an-consent"
+  "a11y-zoom",
+  "an-firing"
  ],
- "socialPending": null
+ "socialPending": {
+  "batch": "auto-2026-12-28",
+  "count": 12,
+  "at": "2026-12-28T00:25:31.696Z"
+ }
 }

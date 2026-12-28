@@ -1,0 +1,402 @@
+{
+ "batch": "auto-2026-12-28",
+ "at": "2026-12-28T00:25:31.586Z",
+ "posts": [
+  {
+   "id": "u-sundoviz-com",
+   "host": "sundoviz.com",
+   "title": [
+    "sundoviz.com: {overall}.",
+    "*The miss: form labels.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 12 form controls have no label.",
+   "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
+   "tags": [
+    "Accessibility",
+    "Forms",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-28T00:01:01.949Z",
+   "pages": 6,
+   "overall": 51,
+   "areas": {
+    "SEO": 37,
+    "GEO": 77,
+    "Analytics": 59,
+    "Security": 0,
+    "Accessibility": 70,
+    "Performance": 77
+   },
+   "fixLines": [
+    "// FM-01: Fields on sundoviz.com/contact.php…",
+    "await page.goto(BASE + \"/contact.php\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "FM-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-studiodentisticominasi-it",
+   "host": "studiodentisticominasi.it",
+   "title": [
+    "Scored {overall} of 100.",
+    "*What slipped: broken links.*"
+   ],
+   "body": "Every page has a title, and AI answer and search crawlers may read the start page. But 1 internal link leads to an error.",
+   "action": "Check your own links after each release, and fix or redirect every one that answers 404.",
+   "tags": [
+    "SEO",
+    "BrokenLinks",
+    "QA"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-28T00:03:56.393Z",
+   "pages": 20,
+   "overall": 56,
+   "areas": {
+    "SEO": 25,
+    "GEO": 88,
+    "Analytics": 97,
+    "Security": 32,
+    "Accessibility": 28,
+    "Performance": 77
+   },
+   "fixLines": [
+    "// FN-06: Every page analyzed on…",
+    "// expect(…) — open the report for the full Playwright sample"
+   ],
+   "caseId": "FN-06",
+   "status": "pending"
+  },
+  {
+   "id": "u-studiodentisticoortuso-it",
+   "host": "studiodentisticoortuso.it",
+   "title": [
+    "Scored {overall} of 100.",
+    "*What slipped: measurement.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking starts before the visitor chooses.",
+   "action": "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads. Block third-party embeds until the visitor agrees.",
+   "tags": [
+    "Analytics",
+    "QA",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-28T00:04:35.304Z",
+   "pages": 20,
+   "overall": 50,
+   "areas": {
+    "SEO": 78,
+    "GEO": 77,
+    "Analytics": 0,
+    "Security": 45,
+    "Accessibility": 20,
+    "Performance": 70
+   },
+   "fixLines": [
+    "// AN-01",
+    "Hold every tag until consent, or set Google Consent Mode v2 defaults to "
+   ],
+   "caseId": "AN-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-studiosmilesnyc-com",
+   "host": "studiosmilesnyc.com",
+   "title": [
+    "studiosmilesnyc.com: {overall}.",
+    "*The miss: image formats.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 29 images are not served as WebP or AVIF.",
+   "action": "Serve WebP or AVIF from the CDN or image service; it is about 30% smaller than JPEG at the same quality.",
+   "tags": [
+    "WebPerformance",
+    "Images",
+    "WebP"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-28T00:06:17.851Z",
+   "pages": 20,
+   "overall": 52,
+   "areas": {
+    "SEO": 88,
+    "GEO": 88,
+    "Analytics": 51,
+    "Security": 8,
+    "Accessibility": 17,
+    "Performance": 69
+   },
+   "fixLines": [
+    "Serve WebP or AVIF through the CDN or image service, or with <picture> and a JPEG or PNG fallback."
+   ],
+   "caseId": "",
+   "status": "pending"
+  },
+  {
+   "id": "u-styleyoursmile-ch",
+   "host": "styleyoursmile.ch",
+   "title": [
+    "styleyoursmile.ch: {overall}.",
+    "*First fix: image formats.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 7 images are not served as WebP or AVIF.",
+   "action": "Serve WebP or AVIF from the CDN or image service; it is about 30% smaller than JPEG at the same quality.",
+   "tags": [
+    "WebPerformance",
+    "Images",
+    "WebP"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-28T00:07:37.160Z",
+   "pages": 20,
+   "overall": 63,
+   "areas": {
+    "SEO": 56,
+    "GEO": 75,
+    "Analytics": 92,
+    "Security": 61,
+    "Accessibility": 32,
+    "Performance": 69
+   },
+   "fixLines": [
+    "Serve WebP or AVIF through the CDN or image service, or with <picture> and a JPEG or PNG fallback."
+   ],
+   "caseId": "",
+   "status": "pending"
+  },
+  {
+   "id": "u-sud-kz",
+   "host": "sud.kz",
+   "title": [
+    "sud.kz: {overall}.",
+    "*What slipped: noindex.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But the start page tells search engines not to index it.",
+   "action": "Review every noindex on purpose, and remove it from pages you want found.",
+   "tags": [
+    "SEO",
+    "SERP",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-28T00:10:05.366Z",
+   "pages": 20,
+   "overall": 33,
+   "areas": {
+    "SEO": 14,
+    "GEO": 77,
+    "Analytics": 43,
+    "Security": 15,
+    "Accessibility": 0,
+    "Performance": 54
+   },
+   "fixLines": [
+    "// SEO-04",
+    "Remove noindex from pages that should be found, and keep it only on priv"
+   ],
+   "caseId": "SEO-04",
+   "status": "pending"
+  },
+  {
+   "id": "u-sudentista-com",
+   "host": "sudentista.com",
+   "title": [
+    "sudentista.com: {overall}.",
+    "*What slipped: form labels.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 20 form controls have no label.",
+   "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
+   "tags": [
+    "Accessibility",
+    "Forms",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-28T00:10:54.997Z",
+   "pages": 20,
+   "overall": 48,
+   "areas": {
+    "SEO": 81,
+    "GEO": 85,
+    "Analytics": 62,
+    "Security": 23,
+    "Accessibility": 0,
+    "Performance": 47
+   },
+   "fixLines": [
+    "// FM-01: Fields on sudentista.com have labels",
+    "await page.goto(BASE + \"/\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "FM-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-sugarspunrun-com",
+   "host": "sugarspunrun.com",
+   "title": [
+    "sugarspunrun.com: {overall}.",
+    "*What slipped: measurement.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking starts on load and no banner asks first.",
+   "action": "Hold every tag until consent, or set Google Consent Mode v2 defaults to denied before any tag loads. Block third-party embeds until the visitor agrees.",
+   "tags": [
+    "Analytics",
+    "QA",
+    "WebDev"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-28T00:16:34.131Z",
+   "pages": 20,
+   "overall": 68,
+   "areas": {
+    "SEO": 70,
+    "GEO": 85,
+    "Analytics": 69,
+    "Security": 77,
+    "Accessibility": 26,
+    "Performance": 77
+   },
+   "fixLines": [
+    "// AN-01: Analytics tags on sugarspunrun.com…",
+    "// expect(…) — open the report for the full Playwright sample"
+   ],
+   "caseId": "AN-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-summertimesaga-com",
+   "host": "summertimesaga.com",
+   "title": [
+    "summertimesaga.com: {overall}.",
+    "*First fix: pinch-zoom.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But the viewport stops people from zooming.",
+   "action": "Remove maximum-scale and user-scalable=no from the viewport tag. People need to zoom.",
+   "tags": [
+    "Accessibility",
+    "Zoom",
+    "MobileUX"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-28T00:16:50.884Z",
+   "pages": 6,
+   "overall": 61,
+   "areas": {
+    "SEO": 69,
+    "GEO": 69,
+    "Analytics": 100,
+    "Security": 0,
+    "Accessibility": 60,
+    "Performance": 85
+   },
+   "fixLines": [
+    "Remove user-scalable=no and maximum-scale from the viewport tag."
+   ],
+   "caseId": "",
+   "status": "pending"
+  },
+  {
+   "id": "u-summervgame-com",
+   "host": "summervgame.com",
+   "title": [
+    "summervgame.com: {overall}.",
+    "*First fix: consent.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But tracking tags load with no consent tool in the page.",
+   "action": "Load tracking only after a consent choice, or use Consent Mode v2 so tags wait for it.",
+   "tags": [
+    "Analytics",
+    "Privacy",
+    "GA4"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-28T00:17:17.044Z",
+   "pages": 20,
+   "overall": 60,
+   "areas": {
+    "SEO": 67,
+    "GEO": 85,
+    "Analytics": 62,
+    "Security": 0,
+    "Accessibility": 67,
+    "Performance": 94
+   },
+   "fixLines": [
+    "// PR-03",
+    "Add a consent platform and set Google Consent Mode v2 defaults to denied"
+   ],
+   "caseId": "PR-03",
+   "status": "pending"
+  },
+  {
+   "id": "u-summitracing-com",
+   "host": "summitracing.com",
+   "title": [
+    "summitracing.com: {overall}.",
+    "*The gap: AI crawler access.*"
+   ],
+   "body": "Every internal link that was opened answered, and no WebMCP declaration on the start page. But 1 AI answer or search crawler is blocked.",
+   "action": "Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training crawlers.",
+   "tags": [
+    "GEO",
+    "AISearch",
+    "RobotsTxt"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-28T00:17:43.338Z",
+   "pages": 20,
+   "overall": 42,
+   "areas": {
+    "SEO": 0,
+    "GEO": 31,
+    "Analytics": 43,
+    "Security": 45,
+    "Accessibility": 62,
+    "Performance": 69
+   },
+   "fixLines": [
+    "// GEO-01: AI answer and search crawlers may read…",
+    "expect(await res.text()).not.toMatch(new RegExp(\"^user-agent:\\\\s*(?:OAI-SearchBot|ChatGP"
+   ],
+   "caseId": "GEO-01",
+   "status": "pending"
+  },
+  {
+   "id": "u-sunlife-qa",
+   "host": "sunlife.qa",
+   "title": [
+    "sunlife.qa: {overall}.",
+    "*The gap: form labels.*"
+   ],
+   "body": "Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 65 form controls have no label.",
+   "action": "Give every input a visible label tied to it with for and id. Screen readers announce it, and the tap target grows.",
+   "tags": [
+    "Accessibility",
+    "Forms",
+    "A11y"
+   ],
+   "scope": "Requested",
+   "fetchedAt": "2026-12-28T00:18:50.773Z",
+   "pages": 20,
+   "overall": 38,
+   "areas": {
+    "SEO": 62,
+    "GEO": 88,
+    "Analytics": 0,
+    "Security": 7,
+    "Accessibility": 6,
+    "Performance": 62
+   },
+   "fixLines": [
+    "// FM-01: Fields on sunlife.qa/search have labels",
+    "await page.goto(BASE + \"/search\");",
+    "expect(found).toBe(0);"
+   ],
+   "caseId": "FM-01",
+   "status": "pending"
+  }
+ ]
+}

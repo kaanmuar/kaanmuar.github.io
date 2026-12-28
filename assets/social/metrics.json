@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-27T17:41:52.029Z",
+ "updatedAt": "2026-12-28T00:38:23.883Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -2691,7 +2691,7 @@
     "likes": 1
    },
    "x": {
-    "impressions": 5
+    "impressions": 6
    }
   },
   "auto-2026-11-21/26-u-bci-cl": {
@@ -2803,6 +2803,11 @@
     "impressions": 2,
     "likes": 1,
     "comments": 2
+   }
+  },
+  "auto-2026-11-22/08-u-biosmile-uy": {
+   "telegram": {
+    "views": 1
    }
   },
   "auto-2026-11-27/01-u-decathlon-com-py": {
@@ -4908,7 +4913,7 @@
     "views": 1
    },
    "x": {
-    "impressions": 1
+    "impressions": 3
    }
   },
   "auto-2026-12-16/04-u-mercadolibre-com-co": {
@@ -4927,7 +4932,7 @@
     "likes": 1
    },
    "x": {
-    "impressions": 6
+    "impressions": 8
    }
   },
   "auto-2026-12-16/06-u-myarubaguide-com": {
@@ -4973,7 +4978,7 @@
     "views": 1
    },
    "x": {
-    "impressions": 7
+    "impressions": 8
    }
   },
   "auto-2026-12-16/12-u-my-elektrik-de": {
@@ -5050,7 +5055,7 @@
     "views": 1
    },
    "x": {
-    "impressions": 5
+    "impressions": 6
    }
   },
   "auto-2026-12-17/10-u-ng-berlin-com": {
@@ -5061,7 +5066,7 @@
     "likes": 1
    },
    "x": {
-    "impressions": 10
+    "impressions": 12
    }
   },
   "auto-2026-12-17/11-u-nibo-com-br": {
@@ -5208,7 +5213,7 @@
     "views": 1
    },
    "x": {
-    "impressions": 2
+    "impressions": 3
    }
   },
   "auto-2026-12-20/08-u-plombier-emmanuel-charbonnel-paris-fr": {
@@ -5232,7 +5237,7 @@
     "likes": 1
    },
    "x": {
-    "impressions": 5
+    "impressions": 6
    }
   },
   "auto-2026-12-20/10-u-plombier-paris18-fr": {
@@ -5293,7 +5298,7 @@
     "views": 1
    },
    "x": {
-    "impressions": 9
+    "impressions": 10
    }
   },
   "auto-2026-12-21/06-u-praxisdentanova-ch": {
@@ -5301,7 +5306,7 @@
     "views": 1
    },
    "x": {
-    "impressions": 55,
+    "impressions": 56,
     "likes": 1
    }
   },
@@ -5313,7 +5318,7 @@
     "likes": 1
    },
    "x": {
-    "impressions": 19
+    "impressions": 20
    }
   },
   "auto-2026-12-21/08-u-premiumdentalcarehn-com": {
@@ -5377,7 +5382,7 @@
   },
   "auto-2026-12-22/01-u-qphotels-com": {
    "x": {
-    "impressions": 22
+    "impressions": 23
    }
   },
   "auto-2026-12-22/02-u-kushkipagos-com": {
@@ -5438,7 +5443,7 @@
   },
   "auto-2026-12-22/05-u-questionfix-com": {
    "x": {
-    "impressions": 4
+    "impressions": 5
    }
   },
   "auto-2026-12-22/06-u-purelynutrient-com": {
@@ -5458,12 +5463,12 @@
   },
   "auto-2026-12-22/07-u-queue-it-com": {
    "x": {
-    "impressions": 1
+    "impressions": 2
    }
   },
   "auto-2026-12-22/09-u-q-com": {
    "x": {
-    "impressions": 5
+    "impressions": 6
    }
   },
   "auto-2026-12-22/09-u-quiz4success-com": {
@@ -5490,6 +5495,11 @@
     "impressions": 2,
     "comments": 1
    },
+   "x": {
+    "impressions": 3
+   }
+  },
+  "auto-2026-12-22/11-u-rabota-by": {
    "x": {
     "impressions": 2
    }
@@ -5529,7 +5539,7 @@
     "views": 1
    },
    "x": {
-    "impressions": 1
+    "impressions": 2
    }
   },
   "auto-2026-12-23/03-u-relatedgroup-com": {
@@ -5554,22 +5564,22 @@
   },
   "auto-2026-12-23/05-u-relevantmkt-com": {
    "x": {
-    "impressions": 2
+    "impressions": 3
    }
   },
   "auto-2026-12-23/05-u-rippling-com": {
    "x": {
-    "impressions": 3
+    "impressions": 4
    }
   },
   "auto-2026-12-23/06-u-remax-diamondrealty-guam-com": {
    "x": {
-    "impressions": 4
+    "impressions": 5
    }
   },
   "auto-2026-12-23/06-u-resurtidora-mx": {
    "x": {
-    "impressions": 10
+    "impressions": 39
    }
   },
   "auto-2026-12-23/08-u-remax-ca": {
@@ -5577,9 +5587,19 @@
     "impressions": 2
    }
   },
+  "auto-2026-12-23/08-u-reykjavikfoto-is": {
+   "x": {
+    "impressions": 4
+   }
+  },
   "auto-2026-12-23/09-u-remax-co-za": {
    "x": {
-    "impressions": 1
+    "impressions": 10
+   }
+  },
+  "auto-2026-12-23/10-u-remidental-com": {
+   "x": {
+    "impressions": 2
    }
   },
   "auto-2026-12-24/01-u-s-pankki-fi": {
@@ -5644,7 +5664,7 @@
     "views": 1
    },
    "x": {
-    "impressions": 11
+    "impressions": 52
    }
   },
   "auto-2026-12-24/05-u-ruizelectricidad-com-uy": {
@@ -5653,7 +5673,7 @@
     "comments": 1
    },
    "x": {
-    "impressions": 2
+    "impressions": 3
    }
   },
   "auto-2026-12-24/05-u-salugea-com": {
@@ -5662,6 +5682,9 @@
    },
    "bluesky": {
     "likes": 1
+   },
+   "x": {
+    "impressions": 1
    }
   },
   "auto-2026-12-24/06-u-samirandaly-com": {
@@ -5671,7 +5694,17 @@
   },
   "auto-2026-12-24/07-u-rusticohogar-com-uy": {
    "x": {
-    "impressions": 3
+    "impressions": 11
+   }
+  },
+  "auto-2026-12-24/07-u-sana-tec-de": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "auto-2026-12-24/08-u-ruta40turismo-com": {
+   "x": {
+    "impressions": 1
    }
   },
   "auto-2026-12-24/12-u-sanitariosjimenez-com": {
@@ -5683,9 +5716,17 @@
     "comments": 1
    }
   },
+  "auto-2026-12-25/01-u-scotiabank-com": {
+   "x": {
+    "impressions": 52
+   }
+  },
   "auto-2026-12-25/01-u-sento-cl": {
    "telegram": {
     "views": 1
+   },
+   "x": {
+    "impressions": 27
    }
   },
   "auto-2026-12-25/02-u-seabreeze-com-au": {
@@ -5698,7 +5739,7 @@
     "views": 1
    },
    "x": {
-    "impressions": 1
+    "impressions": 2
    }
   },
   "auto-2026-12-25/03-u-seaflight-tech": {
@@ -5716,15 +5757,28 @@
    },
    "bluesky": {
     "likes": 1
+   },
+   "x": {
+    "impressions": 8
    }
   },
   "auto-2026-12-25/04-u-seat-es": {
    "x": {
-    "impressions": 29
+    "impressions": 62
    },
    "linkedin": {
     "impressions": 1,
     "comments": 1
+   }
+  },
+  "auto-2026-12-25/04-u-seriouseats-com": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "auto-2026-12-25/05-u-seeff-com": {
+   "x": {
+    "impressions": 3
    }
   },
   "auto-2026-12-25/05-u-serviceimpiantidikessler-com": {
@@ -5751,7 +5805,22 @@
   },
   "auto-2026-12-26/02-u-sistecredito-com": {
    "x": {
+    "impressions": 12
+   }
+  },
+  "auto-2026-12-26/02-u-sliwn-com": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "auto-2026-12-26/03-u-sistemaeso-com-br": {
+   "x": {
     "impressions": 2
+   }
+  },
+  "auto-2026-12-26/04-u-smarabio-is": {
+   "telegram": {
+    "views": 1
    }
   },
   "battle-vs-2026-11/01-vs-seo-scorecard": {
@@ -8323,7 +8392,7 @@
     "views": 1
    },
    "x": {
-    "impressions": 8
+    "impressions": 9
    }
   },
   "runs-100/57-colpensiones": {
@@ -8353,7 +8422,7 @@
     "likes": 1
    },
    "x": {
-    "impressions": 7
+    "impressions": 9
    }
   },
   "runs-100/60-davivienda": {
@@ -8382,6 +8451,14 @@
    }
   },
   "runs-100/63-exito": {
+   "telegram": {
+    "views": 1
+   },
+   "x": {
+    "impressions": 1
+   }
+  },
+  "runs-100/64-falabella": {
    "telegram": {
     "views": 1
    }
@@ -8906,7 +8983,7 @@
     "impressions": 3
    },
    "telegram": {
-    "views": 445
+    "views": 447
    },
    "reddit": {
     "likes": 1
@@ -9284,17 +9361,17 @@
  },
  "pages": {
   "Facebook Page": {
-   "asked": 782,
-   "answered": 754,
-   "insights": 754,
-   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"ALNqVepUOoOOr_f5y_1_bLC\"}"
+   "asked": 794,
+   "answered": 766,
+   "insights": 766,
+   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"AGwECjIPfrdzTQsiNeMHgIc\"}"
   }
  },
  "channels": {
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2026-12-27T17:41:52.029Z",
+   "at": "2026-12-28T00:38:23.883Z",
    "history": [
     {
      "date": "2026-11-05",
@@ -9482,6 +9559,10 @@
     },
     {
      "date": "2026-12-27",
+     "members": 3
+    },
+    {
+     "date": "2026-12-28",
      "members": 3
     }
    ]
