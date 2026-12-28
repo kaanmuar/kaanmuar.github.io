@@ -109,26 +109,6 @@ Prüfen Sie Ihre eigene Website: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/36-u-boursesqma-com.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
-      <title>bozogul.at: 73. Die Lücke: Zugriff für KI-Crawler.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-22/38-u-bozogul-at-de.html</link>
-      <guid isPermaLink="false">auto-2026-11-22/38-u-bozogul-at-de</guid>
-      <pubDate>Mon, 28 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Website-Prüfung</category>
-      <category>Requested</category>
-      <description>Jeder geöffnete interne Link hat geantwortet, und Crawler für Modelltraining sind bewusst blockiert. Aber 1 KI-Antwort oder Such-Crawler ist blockiert.
-
-Wenden Sie das an: Entscheiden Sie in robots.txt pro Bot: Lassen Sie die Antwortmaschinen zu, von denen Sie zitiert werden wollen, und blockieren Sie nur Trainings-Crawler.
-
-Eine automatisierte Analyse öffentlicher Seiten am 22 November 2026, angefordert durch QA-lab URL Review. Ein Ausgangspunkt, kein Urteil.
-Der vollständige Bericht: https://carlosandmunoz.com/qa-review.html?live=u-bozogul-at
-
-Prüfen Sie Ihre eigene Website: https://carlosandmunoz.com/qa-review.html
-
-#GEO #Outage #DevOps #QA #AISearch #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/38-u-bozogul-at.jpg" length="239038" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/38-u-bozogul-at.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
       <title>sanitaerfinden.com: 51. Der Fehler: Messung.</title>
       <link>https://carlosandmunoz.com/social/auto-2026-12-24/09-u-sanitaerfinden-com-de.html</link>
       <guid isPermaLink="false">auto-2026-12-24/09-u-sanitaerfinden-com-de</guid>
@@ -995,6 +975,26 @@ So funktioniert die Prüfung, Schritt für Schritt: https://carlosandmunoz.com/q
 #Accessibility #Zoom #Delivery #QA #QAlab</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/72-rappi.jpg" length="246830" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/72-rappi.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>Erzielte 90 von 100. Die Lücke: Wer betreibt die Website?</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-18/37-u-aireacondicionadoaq-com-de.html</link>
+      <guid isPermaLink="false">auto-2026-11-18/37-u-aireacondicionadoaq-com-de</guid>
+      <pubDate>Fri, 25 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Website-Prüfung</category>
+      <category>Requested</category>
+      <description>Jeder geöffnete interne Link hat geantwortet, und KI-Antwort- und Such-Crawler dürfen die Startseite lesen. Es gibt jedoch keine Organisations- oder Personenentität, die beschreibt, wer hinter der Website steht.
+
+Die Lektion für jedes Team: Ergänzen Sie einen Organization-Block mit name, url, logo und sameAs-Links. KI-Antworten nutzen es, um Sie zu nennen.
+
+Eine automatisierte Analyse öffentlicher Seiten am 18 November 2026, angefordert durch QA-lab URL Review. Eine erste Analyse, kein endgültiger Entscheid.
+Öffnen Sie den vollständigen Bericht: https://carlosandmunoz.com/qa-review.html?live=u-aireacondicionadoaq-com
+
+Prüfen Sie Ihre eigene Website: https://carlosandmunoz.com/qa-review.html
+
+#GEO #Automation #SEO #QA #StructuredData #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-18/feed/37-u-aireacondicionadoaq-com.jpg" length="249341" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-18/feed/37-u-aireacondicionadoaq-com.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

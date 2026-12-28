@@ -1923,6 +1923,10 @@
  "Every internal link opened answered, real ⟦1⟧s, framing limited, and a declared language.": "Todos los enlaces internos abiertos respondieron, ⟦1⟧ reales, framing limitado y un idioma declarado.",
  "Every internal link that was opened answered, and AI answer and search crawlers may read the start page.": "Todos los enlaces internos abiertos respondieron, y los rastreadores de búsqueda y de respuestas con IA pueden leer la página de inicio.",
  "Every internal link that was opened answered, and model-training crawlers are blocked by choice.": "Todos los enlaces internos abiertos respondieron, y los rastreadores de entrenamiento de modelos están bloqueados a propósito.",
+ "Every internal link that was opened answered, and no WebMCP declaration on the start page.": {
+  "text": "Todos los enlaces internos que se abrieron respondieron y ninguna declaración WebMCP en la página de inicio.",
+  "machine": true
+ },
  "Every internal link that was opened answered, and the start page reads well without JavaScript.": {
   "text": "Todos los enlaces internos que se abrieron respondieron y la página de inicio se lee bien sin JavaScript.",
   "machine": true
@@ -4359,6 +4363,10 @@
   "text": "Servir WebP o AVIF desde el CDN o servicio de imágenes; es aproximadamente ⟦1⟧ más pequeño que...",
   "machine": true
  },
+ "Serve WebP or AVIF from the CDN or image service; it is about ⟦1⟧ smaller…": {
+  "text": "Servir WebP o AVIF desde el CDN o servicio de imágenes; es aproximadamente ⟦1⟧ más pequeño...",
+  "machine": true
+ },
  "Serve WebP or AVIF from the CDN or image service; it is about ⟦1⟧…": {
   "text": "Servir WebP o AVIF desde el CDN o servicio de imágenes; se trata de ⟦1⟧…",
   "machine": true
@@ -4913,6 +4921,10 @@
  },
  "The miss: meta descriptions.": {
   "text": "La señorita: meta descripciones.",
+  "machine": true
+ },
+ "The miss: noindex.": {
+  "text": "La señorita: noindex.",
   "machine": true
  },
  "The miss: oversized images.": {

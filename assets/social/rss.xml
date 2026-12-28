@@ -109,26 +109,6 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/36-u-boursesqma-com.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
-      <title>bozogul.at: 73. The gap: AI crawler access.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-22/38-u-bozogul-at.html</link>
-      <guid isPermaLink="false">auto-2026-11-22/38-u-bozogul-at</guid>
-      <pubDate>Mon, 28 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and model-training crawlers are blocked by choice. But 1 AI answer or search crawler is blocked.
-
-Apply this: Decide per bot in robots.txt: allow the answer engines you want to be cited by, and block only training crawlers.
-
-One automated analysis of public pages on 22 Nov 2026, requested through QA-lab URL Review. A starting point, not a verdict.
-The full report: https://carlosandmunoz.com/qa-review.html?live=u-bozogul-at
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#GEO #Outage #DevOps #QA #AISearch #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/38-u-bozogul-at.jpg" length="239038" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/38-u-bozogul-at.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
       <title>sanitaerfinden.com: 51. The miss: measurement.</title>
       <link>https://carlosandmunoz.com/social/auto-2026-12-24/09-u-sanitaerfinden-com.html</link>
       <guid isPermaLink="false">auto-2026-12-24/09-u-sanitaerfinden-com</guid>
@@ -939,6 +919,26 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
 #Accessibility #Automation #SoftwareTesting #QA #Forms #QAlab</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/34-u-bossfitness-cl.jpg" length="239171" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/34-u-bossfitness-cl.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>primatips.com: 56. The miss: alt text.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-12-21/12-u-primatips-com.html</link>
+      <guid isPermaLink="false">auto-2026-12-21/12-u-primatips-com</guid>
+      <pubDate>Sat, 26 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Site review</category>
+      <category>Requested</category>
+      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But 43 images have no alt attribute.
+
+Lesson: Describe what each image shows in its alt attribute, and use alt=&quot;&quot; on purely decorative ones.
+
+One automated analysis of public pages on 21 Dec 2026, requested through QA-lab URL Review. A first look, not a judgment.
+Open the full report: https://carlosandmunoz.com/qa-review.html?live=u-primatips-com
+
+Review your own site: https://carlosandmunoz.com/qa-review.html
+
+#Accessibility #OpenSource #JavaScript #QA #A11y #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-21/feed/12-u-primatips-com.jpg" length="190245" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-21/feed/12-u-primatips-com.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

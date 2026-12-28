@@ -1196,9 +1196,5 @@
   "a11y-zoom",
   "an-firing"
  ],
- "socialPending": {
-  "batch": "auto-2026-12-28",
-  "count": 12,
-  "at": "2026-12-28T00:25:31.696Z"
- }
+ "socialPending": null
 }

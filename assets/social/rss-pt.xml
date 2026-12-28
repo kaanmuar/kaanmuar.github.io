@@ -109,26 +109,6 @@ Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/36-u-boursesqma-com.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
-      <title>bozogul.at: 73. A lacuna: Acesso de crawlers de IA.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-11-22/38-u-bozogul-at-pt.html</link>
-      <guid isPermaLink="false">auto-2026-11-22/38-u-bozogul-at-pt</guid>
-      <pubDate>Mon, 28 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Análise de site</category>
-      <category>Requested</category>
-      <description>Todo link interno aberto respondeu, e os crawlers de treinamento de modelos estão bloqueados por escolha. Mas 1 A resposta da IA ​​ou o rastreador de pesquisa estão bloqueados.
-
-Aplique isto: Decida bot a bot no robots.txt: libere os motores de resposta pelos quais você quer ser citado e bloqueie só os crawlers de treinamento.
-
-Uma análise automatizada de páginas públicas em 22 novembro 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Um ponto de partida, não um veredito.
-O relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-bozogul-at
-
-Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
-
-#GEO #Outage #DevOps #QA #AISearch #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/38-u-bozogul-at.jpg" length="239038" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/38-u-bozogul-at.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
       <title>sanitaerfinden.com: 51. A falta: medição.</title>
       <link>https://carlosandmunoz.com/social/auto-2026-12-24/09-u-sanitaerfinden-com-pt.html</link>
       <guid isPermaLink="false">auto-2026-12-24/09-u-sanitaerfinden-com-pt</guid>
@@ -995,6 +975,26 @@ Como a revisão funciona, passo a passo: https://carlosandmunoz.com/qa-review-gu
 #Accessibility #Zoom #Delivery #QA #QAlab</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/72-rappi.jpg" length="246830" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/runs-100/feed/72-rappi.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>Marcou 90 de 100. A lacuna: quem administra o site.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-18/37-u-aireacondicionadoaq-com-pt.html</link>
+      <guid isPermaLink="false">auto-2026-11-18/37-u-aireacondicionadoaq-com-pt</guid>
+      <pubDate>Fri, 25 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Análise de site</category>
+      <category>Requested</category>
+      <description>Todo link interno aberto respondeu, e os crawlers de busca e de respostas de IA podem ler a página inicial. Mas nenhuma entidade Organização ou Pessoa descreve quem está por trás do site.
+
+A lição para toda equipe: Adicione um único bloco Organization com name, url, logo e links sameAs. As respostas de IA o usam para nomear você.
+
+Uma análise automatizada de páginas públicas em 18 novembro 2026, solicitada através da revisão de URL do laboratório de controle de qualidade. Uma análise inicial, não uma decisão final.
+Abra o relatório completo: https://carlosandmunoz.com/qa-review.html?live=u-aireacondicionadoaq-com
+
+Revise o seu próprio site: https://carlosandmunoz.com/qa-review.html
+
+#GEO #Automation #SEO #QA #StructuredData #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-18/feed/37-u-aireacondicionadoaq-com.jpg" length="249341" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-18/feed/37-u-aireacondicionadoaq-com.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

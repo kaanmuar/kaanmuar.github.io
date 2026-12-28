@@ -1439,6 +1439,10 @@
  "Every internal link opened answered, real ⟦1⟧s, framing limited, and a declared language.": "Jeder geöffnete interne Link antwortete, echte ⟦1⟧-Antworten, begrenztes Framing und eine deklarierte Sprache.",
  "Every internal link that was opened answered, and AI answer and search crawlers may read the start page.": "Jeder geöffnete interne Link hat geantwortet, und KI-Antwort- und Such-Crawler dürfen die Startseite lesen.",
  "Every internal link that was opened answered, and model-training crawlers are blocked by choice.": "Jeder geöffnete interne Link hat geantwortet, und Crawler für Modelltraining sind bewusst blockiert.",
+ "Every internal link that was opened answered, and no WebMCP declaration on the start page.": {
+  "text": "Jeder geöffnete interne Link wurde beantwortet und keine WebMCP-Deklaration auf der Startseite.",
+  "machine": true
+ },
  "Every internal link that was opened answered, and the start page reads well without JavaScript.": {
   "text": "Jeder geöffnete interne Link wurde beantwortet und die Startseite liest sich auch ohne JavaScript gut.",
   "machine": true
@@ -2966,6 +2970,10 @@
   "text": "Stellen Sie WebP oder AVIF über das CDN oder den Image-Dienst bereit. es ist etwa ⟦1⟧ kleiner als…",
   "machine": true
  },
+ "Serve WebP or AVIF from the CDN or image service; it is about ⟦1⟧ smaller…": {
+  "text": "Stellen Sie WebP oder AVIF über das CDN oder den Image-Dienst bereit. es ist etwa ⟦1⟧ kleiner…",
+  "machine": true
+ },
  "Serve WebP or AVIF from the CDN or image service; it is about ⟦1⟧…": {
   "text": "Stellen Sie WebP oder AVIF über das CDN oder den Image-Dienst bereit. es geht um ⟦1⟧…",
   "machine": true
@@ -3397,6 +3405,10 @@
  },
  "The miss: meta descriptions.": {
   "text": "Der Fehler: Meta-Beschreibungen.",
+  "machine": true
+ },
+ "The miss: noindex.": {
+  "text": "Der Fehler: noindex.",
   "machine": true
  },
  "The miss: oversized images.": {
