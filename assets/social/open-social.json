@@ -4108,10 +4108,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-28T13:13:20.577Z",
+    "at": "2026-12-28T14:31:01.125Z",
     "result": "failed",
     "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/auto-2026-11-22/story-08-u-biosmile-uy.jpg yet",
-    "checked": "2026-12-28T13:13:21.121Z"
+    "checked": "2026-12-28T14:31:01.485Z"
    },
    {
     "channel": "instagram",
@@ -4145,10 +4145,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-28T13:13:22.097Z",
+    "at": "2026-12-28T14:31:02.191Z",
     "result": "failed",
     "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/auto-2026-11-22/story-14-u-bloorwestdental-ca.jpg yet",
-    "checked": "2026-12-28T13:13:22.541Z"
+    "checked": "2026-12-28T14:31:02.531Z"
    },
    {
     "channel": "instagram",
@@ -4167,6 +4167,16 @@
     "result": "sent",
     "url": "https://www.threads.com/@qaurlreview/post/DheMRnjFUtz",
     "checked": "2026-12-28T00:15:26.536Z"
+   }
+  ],
+  "auto-2026-11-22/20-u-boatlagoonyachting-com": [
+   {
+    "channel": "instagram-story",
+    "profile": "instagram.com/qaurlreview",
+    "at": "2026-12-28T14:31:02.531Z",
+    "result": "failed",
+    "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/auto-2026-11-22/story-20-u-boatlagoonyachting-com.jpg yet",
+    "checked": "2026-12-28T14:31:02.844Z"
    }
   ],
   "auto-2026-11-27/01-u-decathlon-com-py": [
@@ -14865,10 +14875,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-28T13:13:21.121Z",
+    "at": "2026-12-28T14:31:01.486Z",
     "result": "failed",
     "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/runs-100/story-64-falabella.jpg yet",
-    "checked": "2026-12-28T13:13:21.628Z"
+    "checked": "2026-12-28T14:31:01.849Z"
    },
    {
     "channel": "instagram",
@@ -14902,10 +14912,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-28T13:13:21.629Z",
+    "at": "2026-12-28T14:31:01.849Z",
     "result": "failed",
     "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/runs-100/story-65-eltiempo.jpg yet",
-    "checked": "2026-12-28T13:13:22.097Z"
+    "checked": "2026-12-28T14:31:02.191Z"
    },
    {
     "channel": "instagram",
