@@ -3911,6 +3911,17 @@
     "checked": "2026-12-28T00:20:25.555Z"
    }
   ],
+  "auto-2026-12-27/01-u-soytufarmacia-net": [
+   {
+    "channel": "telegram",
+    "profile": "Telegram @qalab_live",
+    "id": "620",
+    "at": "2026-12-28T18:28:29.977Z",
+    "result": "sent",
+    "url": "https://t.me/qalab_live/620",
+    "checked": "2026-12-28T18:28:36.037Z"
+   }
+  ],
   "blow-push-free-first-2026-12/01-free-01-once": [
    {
     "channel": "telegram",
