@@ -8849,6 +8849,126 @@
     "checked": "2026-12-28T05:07:36.212Z"
    }
   ],
+  "auto-2026-12-28/01-u-sundoviz-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1645052346906453",
+    "at": "2026-12-29T20:30:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-28T11:43:56.733Z"
+   }
+  ],
+  "auto-2026-12-28/02-u-studiodentisticominasi-it": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1684087427089666",
+    "at": "2026-12-29T23:19:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-28T11:44:03.067Z"
+   }
+  ],
+  "auto-2026-12-28/03-u-studiodentisticoortuso-it": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1241141704913417",
+    "at": "2026-12-29T23:19:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-28T11:44:09.800Z"
+   }
+  ],
+  "auto-2026-12-28/04-u-studiosmilesnyc-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "981907708192149",
+    "at": "2026-12-29T17:42:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-28T11:44:18.267Z"
+   }
+  ],
+  "auto-2026-12-28/05-u-styleyoursmile-ch": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "2209333149957870",
+    "at": "2026-12-30T17:18:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-28T11:44:25.779Z"
+   }
+  ],
+  "auto-2026-12-28/06-u-sud-kz": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1148311318095862",
+    "at": "2026-12-30T18:43:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-28T11:44:32.247Z"
+   }
+  ],
+  "auto-2026-12-28/07-u-sudentista-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "3641535809358926",
+    "at": "2026-12-31T18:56:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-28T11:44:40.481Z"
+   }
+  ],
+  "auto-2026-12-28/08-u-sugarspunrun-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1187785923647778",
+    "at": "2026-12-29T17:42:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-28T11:44:48.441Z"
+   }
+  ],
+  "auto-2026-12-28/09-u-summertimesaga-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1011136141728403",
+    "at": "2026-12-31T20:20:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-28T11:44:54.935Z"
+   }
+  ],
+  "auto-2026-12-28/10-u-summervgame-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1191224020067166",
+    "at": "2027-01-01T20:13:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-28T11:45:02.443Z"
+   }
+  ],
+  "auto-2026-12-28/11-u-summitracing-com": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "1846472789941512",
+    "at": "2027-01-01T21:36:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-28T11:45:10.972Z"
+   }
+  ],
+  "auto-2026-12-28/12-u-sunlife-qa": [
+   {
+    "channel": "facebook",
+    "profile": "Facebook Page",
+    "id": "4296014017362666",
+    "at": "2027-01-02T22:22:00.000Z",
+    "result": "queued",
+    "checked": "2026-12-28T11:45:18.481Z"
+   }
+  ],
   "battle-vs-2026-11/01-vs-seo-scorecard": [
    {
     "channel": "facebook",
@@ -9735,8 +9855,9 @@
     "profile": "Facebook Page",
     "id": "1647796696669589",
     "at": "2026-12-28T05:57:36.557Z",
-    "result": "queued",
-    "checked": "2026-12-28T05:07:43.766Z"
+    "result": "sent",
+    "url": "https://www.facebook.com/reel/1647796696669589",
+    "checked": "2026-12-28T11:43:48.571Z"
    }
   ],
   "runs-100/01-wikipedia": [
