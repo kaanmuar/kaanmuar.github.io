@@ -535,6 +535,11 @@
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/auto-2026-12-27/feed/09-u-sparkynearby-com-au.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-62261-openam-groovy-script-sandbox-escape-leads-to-.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://carlosandmunoz.com/social/runs-100/75-supersalud.html</loc>
     <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://carlosandmunoz.com/media/social-posts/runs-100/feed/75-supersalud.jpg</image:loc></image:image>
@@ -1013,6 +1018,41 @@
     <loc>https://carlosandmunoz.com/social/pick/cve-2026-104197-openam-arbitrary-class-loading-and-instantia.html</loc>
     <lastmod>2026-12-27</lastmod>
     <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-104878-openam-unauthenticated-federation-management.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-129313-enclave-vm-core-sidecar-policy-allowcomposit.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-141598-wildcard-match-polynomial-time-redos-when-ma.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/cve-2026-63488-openam-pre-authentication-ldap-injection-cert.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image><image:loc>https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/gazecadence-hands-free-adaptive-reading-strain-aware-accessi.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image><image:loc>https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fudl9khcxrep9mywxy3kb.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/give-your-ai-coding-assistant-a-keyboard-test-not-an-accessi.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image><image:loc>https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fsqalpzjiar5bx41btv2l.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://carlosandmunoz.com/social/pick/i-planted-7-bugs-for-my-qa-agent-did-it-say-invalid.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image><image:loc>https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fimagedelivery.net%2FlLmNeOP7HXG0OqaG97wimw%2F95a7ced4-fd82-4716-a6d0-b434f9e2b1f7%2F7a3c7fe7-f010-4e0c-9217-964beb9501c8%2Fpublic</image:loc></image:image>
   </url>
   <url>
     <loc>https://carlosandmunoz.com/social/pick/top-10-ux-videos-of-2026.html</loc>

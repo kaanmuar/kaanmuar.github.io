@@ -22689,6 +22689,17 @@
    ],
    "at": "2026-11-09"
   },
+  "smarthandy-reparatur.com": {
+   "country": "CH",
+   "scope": "country",
+   "confidence": 0.93,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry CH",
+    "phone +41 77 991 13 21 (legal/contact page)"
+   ],
+   "at": "2026-12-28"
+  },
   "smartschool.be": {
    "country": "BE",
    "scope": "country",

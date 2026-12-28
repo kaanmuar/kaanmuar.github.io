@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-28T00:38:23.883Z",
+ "updatedAt": "2026-12-28T05:19:13.443Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -2806,6 +2806,11 @@
    }
   },
   "auto-2026-11-22/08-u-biosmile-uy": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "auto-2026-11-22/14-u-bloorwestdental-ca": {
    "telegram": {
     "views": 1
    }
@@ -5707,6 +5712,11 @@
     "impressions": 1
    }
   },
+  "auto-2026-12-24/08-u-sandrapoveda-com": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-24/12-u-sanitariosjimenez-com": {
    "telegram": {
     "views": 1
@@ -5786,6 +5796,11 @@
     "views": 1
    }
   },
+  "auto-2026-12-25/06-u-serviceslisbon-pt": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-25/11-u-servimaninst-com": {
    "telegram": {
     "views": 1
@@ -5818,7 +5833,17 @@
     "impressions": 2
    }
   },
+  "auto-2026-12-26/03-u-smakosze-pl": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-26/04-u-smarabio-is": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "auto-2026-12-26/10-u-smcsdn-com": {
    "telegram": {
     "views": 1
    }
@@ -8463,6 +8488,14 @@
     "views": 1
    }
   },
+  "runs-100/65-eltiempo": {
+   "telegram": {
+    "views": 1
+   },
+   "bluesky": {
+    "likes": 1
+   }
+  },
   "runs-2026-10/01-govuk": {
    "telegram": {
     "views": 2
@@ -9363,15 +9396,15 @@
   "Facebook Page": {
    "asked": 794,
    "answered": 766,
-   "insights": 766,
-   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"AGwECjIPfrdzTQsiNeMHgIc\"}"
+   "insights": 761,
+   "error": "Graph 429: {\"message\":\"Page Insights is temporarily rate limited. Please try again later.\",\"type\":\"GraphServiceThrottlingHttp429Exception\",\"is_transient\":true,\"code\":4,\"fbtrace_id\":\"Ai619X2aIuES5fTPXYCk3fJ\"}"
   }
  },
  "channels": {
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2026-12-28T00:38:23.883Z",
+   "at": "2026-12-28T05:19:13.443Z",
    "history": [
     {
      "date": "2026-11-05",
