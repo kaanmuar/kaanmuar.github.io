@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-28T05:19:13.443Z",
+ "updatedAt": "2026-12-28T12:34:51.268Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -5607,6 +5607,13 @@
     "impressions": 2
    }
   },
+  "auto-2026-12-23/10-u-richfinservices-com": {
+   "linkedin": {
+    "impressions": 2,
+    "likes": 1,
+    "comments": 2
+   }
+  },
   "auto-2026-12-24/01-u-s-pankki-fi": {
    "linkedin": {
     "impressions": 3,
@@ -5813,9 +5820,17 @@
     "comments": 1
    }
   },
+  "auto-2026-12-26/01-u-sisodental-com-ar": {
+   "x": {
+    "impressions": 35
+   }
+  },
   "auto-2026-12-26/01-u-skynewsarabia-com": {
    "telegram": {
     "views": 1
+   },
+   "x": {
+    "impressions": 71
    }
   },
   "auto-2026-12-26/02-u-sistecredito-com": {
@@ -7227,6 +7242,11 @@
    }
   },
   "live/2026-12-27": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "live/2026-12-28": {
    "telegram": {
     "views": 1
    }
@@ -9016,7 +9036,7 @@
     "impressions": 3
    },
    "telegram": {
-    "views": 447
+    "views": 448
    },
    "reddit": {
     "likes": 1
@@ -9394,17 +9414,17 @@
  },
  "pages": {
   "Facebook Page": {
-   "asked": 794,
+   "asked": 795,
    "answered": 766,
-   "insights": 761,
-   "error": "Graph 429: {\"message\":\"Page Insights is temporarily rate limited. Please try again later.\",\"type\":\"GraphServiceThrottlingHttp429Exception\",\"is_transient\":true,\"code\":4,\"fbtrace_id\":\"Ai619X2aIuES5fTPXYCk3fJ\"}"
+   "insights": 766,
+   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"A8E7lcniJRLYMXeq_dKg-xO\"}"
   }
  },
  "channels": {
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2026-12-28T05:19:13.443Z",
+   "at": "2026-12-28T12:34:51.268Z",
    "history": [
     {
      "date": "2026-11-05",
