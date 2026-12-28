@@ -4108,10 +4108,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-28T18:27:52.831Z",
+    "at": "2026-12-28T19:01:38.376Z",
     "result": "failed",
     "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/auto-2026-11-22/story-08-u-biosmile-uy.jpg yet",
-    "checked": "2026-12-28T18:27:53.293Z"
+    "checked": "2026-12-28T19:01:38.998Z"
    },
    {
     "channel": "instagram",
@@ -4145,10 +4145,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-28T18:27:54.140Z",
+    "at": "2026-12-28T19:01:40.220Z",
     "result": "failed",
     "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/auto-2026-11-22/story-14-u-bloorwestdental-ca.jpg yet",
-    "checked": "2026-12-28T18:27:54.558Z"
+    "checked": "2026-12-28T19:01:40.810Z"
    },
    {
     "channel": "instagram",
@@ -4173,10 +4173,19 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-28T18:27:54.558Z",
+    "at": "2026-12-28T19:01:40.810Z",
     "result": "failed",
     "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/auto-2026-11-22/story-20-u-boatlagoonyachting-com.jpg yet",
-    "checked": "2026-12-28T18:27:55.014Z"
+    "checked": "2026-12-28T19:01:41.228Z"
+   },
+   {
+    "channel": "instagram",
+    "profile": "instagram.com/qaurlreview",
+    "id": "18085160147412380",
+    "at": "2026-12-28T18:59:20.153Z",
+    "result": "sent",
+    "url": "https://www.instagram.com/reel/DhgM7qYBl-f/",
+    "checked": "2026-12-28T19:00:13.300Z"
    }
   ],
   "auto-2026-11-27/01-u-decathlon-com-py": [
@@ -10585,6 +10594,15 @@
   ],
   "auto-2026-12-24/10-u-sanitariabuceo-com": [
    {
+    "channel": "instagram-story",
+    "profile": "instagram.com/qaurlreview",
+    "id": "18581779375077334",
+    "at": "2026-12-28T19:02:13.215Z",
+    "result": "sent",
+    "url": "https://www.instagram.com/stories/qaurlreview/4062305167936769359",
+    "checked": "2026-12-28T19:02:24.336Z"
+   },
+   {
     "channel": "instagram",
     "profile": "instagram.com/qaurlreview",
     "id": "17984712716925170",
@@ -10860,6 +10878,17 @@
     "checked": "2026-12-28T05:07:34.729Z"
    }
   ],
+  "auto-2026-12-25/07-u-serviciomigraciones-cl": [
+   {
+    "channel": "instagram-story",
+    "profile": "instagram.com/qaurlreview",
+    "id": "18092331881529534",
+    "at": "2026-12-28T19:01:52.211Z",
+    "result": "sent",
+    "url": "https://www.instagram.com/stories/qaurlreview/4062304991247471222",
+    "checked": "2026-12-28T19:02:02.195Z"
+   }
+  ],
   "auto-2026-12-25/08-u-serviciosberrocal-com": [
    {
     "channel": "instagram-story",
@@ -11070,6 +11099,26 @@
     "checked": "2026-12-28T00:13:41.647Z"
    }
   ],
+  "auto-2026-12-26/06-u-smartfit-cl": [
+   {
+    "channel": "instagram-story",
+    "profile": "instagram.com/qaurlreview",
+    "id": "17909117511673468",
+    "at": "2026-12-28T19:01:41.228Z",
+    "result": "sent",
+    "url": "https://www.instagram.com/stories/qaurlreview/4062304899727814776",
+    "checked": "2026-12-28T19:01:51.621Z"
+   },
+   {
+    "channel": "instagram",
+    "profile": "instagram.com/qaurlreview",
+    "id": "18122440268012747",
+    "at": "2026-12-28T19:00:13.300Z",
+    "result": "sent",
+    "url": "https://www.instagram.com/reel/DhgNCKFBJjE/",
+    "checked": "2026-12-28T19:00:56.234Z"
+   }
+  ],
   "auto-2026-12-26/10-u-smcsdn-com": [
    {
     "channel": "bluesky",
@@ -11119,6 +11168,15 @@
     "checked": "2026-12-28T18:23:17.344Z"
    },
    {
+    "channel": "instagram-story",
+    "profile": "instagram.com/qaurlreview",
+    "id": "17895229284468836",
+    "at": "2026-12-28T19:02:02.195Z",
+    "result": "sent",
+    "url": "https://www.instagram.com/stories/qaurlreview/4062305075167149179",
+    "checked": "2026-12-28T19:02:13.215Z"
+   },
+   {
     "channel": "threads",
     "profile": "threads.net/@qaurlreview",
     "id": "18127261817585740",
@@ -11137,6 +11195,15 @@
     "result": "sent",
     "url": "https://www.instagram.com/stories/qaurlreview/4062287968363393300",
     "checked": "2026-12-28T18:28:11.720Z"
+   },
+   {
+    "channel": "instagram",
+    "profile": "instagram.com/qaurlreview",
+    "id": "17894195406690495",
+    "at": "2026-12-28T19:00:56.234Z",
+    "result": "sent",
+    "url": "https://www.instagram.com/reel/DhgNHVZtrrR/",
+    "checked": "2026-12-28T19:01:37.968Z"
    }
   ],
   "auto-2026-12-27/03-u-spabelgrano-com": [
@@ -11159,6 +11226,15 @@
     "result": "sent",
     "url": "https://www.instagram.com/stories/qaurlreview/4062288042484731397",
     "checked": "2026-12-28T18:28:21.049Z"
+   },
+   {
+    "channel": "instagram",
+    "profile": "instagram.com/qaurlreview",
+    "id": "18061898378579796",
+    "at": "2026-12-28T18:57:24.103Z",
+    "result": "sent",
+    "url": "https://www.instagram.com/reel/DhgM0URPMAr/",
+    "checked": "2026-12-28T18:59:20.153Z"
    }
   ],
   "auto-2026-12-27/09-u-sparkynearby-com-au": [
@@ -14981,10 +15057,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-28T18:27:53.293Z",
+    "at": "2026-12-28T19:01:38.998Z",
     "result": "failed",
     "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/runs-100/story-64-falabella.jpg yet",
-    "checked": "2026-12-28T18:27:53.683Z"
+    "checked": "2026-12-28T19:01:39.645Z"
    },
    {
     "channel": "instagram",
@@ -15018,10 +15094,10 @@
    {
     "channel": "instagram-story",
     "profile": "instagram.com/qaurlreview",
-    "at": "2026-12-28T18:27:53.683Z",
+    "at": "2026-12-28T19:01:39.645Z",
     "result": "failed",
     "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/runs-100/story-65-eltiempo.jpg yet",
-    "checked": "2026-12-28T18:27:54.139Z"
+    "checked": "2026-12-28T19:01:40.220Z"
    },
    {
     "channel": "instagram",
@@ -15040,6 +15116,16 @@
     "result": "sent",
     "url": "https://www.threads.com/@qaurlreview/post/DheRzMAFMEF",
     "checked": "2026-12-28T05:07:34.729Z"
+   }
+  ],
+  "runs-100/66-semana": [
+   {
+    "channel": "instagram-story",
+    "profile": "instagram.com/qaurlreview",
+    "at": "2026-12-28T19:01:51.621Z",
+    "result": "failed",
+    "error": "the site does not serve https://github.com/kaanmuar/kaanmuar.github.io/releases/download/runs-100/story-66-semana.jpg yet",
+    "checked": "2026-12-28T19:01:52.211Z"
    }
   ],
   "runs-2026-10/01-govuk": [
