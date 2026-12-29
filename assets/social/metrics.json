@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-29T00:34:12.095Z",
+ "updatedAt": "2026-12-29T05:17:49.911Z",
  "posts": {
   "auto-2026-10-21/01-u-teaminternational-com": {
    "linkedin": {
@@ -2811,6 +2811,16 @@
    }
   },
   "auto-2026-11-22/14-u-bloorwestdental-ca": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "auto-2026-11-22/20-u-boatlagoonyachting-com": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "auto-2026-11-22/26-u-bogothai-com": {
    "telegram": {
     "views": 1
    }
@@ -5758,6 +5768,16 @@
     "impressions": 5
    }
   },
+  "auto-2026-12-24/09-u-sanitaerfinden-com": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "auto-2026-12-24/10-u-sanitariabuceo-com": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-24/12-u-sanitariosjimenez-com": {
    "telegram": {
     "views": 1
@@ -5858,6 +5878,16 @@
     "impressions": 1
    }
   },
+  "auto-2026-12-25/07-u-serviciomigraciones-cl": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "auto-2026-12-25/08-u-serviciosberrocal-com": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-25/11-u-servimaninst-com": {
    "telegram": {
     "views": 1
@@ -5924,6 +5954,11 @@
     "impressions": 3
    }
   },
+  "auto-2026-12-26/05-u-smartds-com-pe": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "auto-2026-12-26/10-u-smcsdn-com": {
    "telegram": {
     "views": 1
@@ -5940,6 +5975,16 @@
   "auto-2026-12-27/02-u-sothebys-com": {
    "x": {
     "impressions": 1
+   }
+  },
+  "auto-2026-12-27/02-u-sp-senai-br": {
+   "telegram": {
+    "views": 1
+   }
+  },
+  "auto-2026-12-27/03-u-spabelgrano-com": {
+   "telegram": {
+    "views": 1
    }
   },
   "auto-2026-12-27/04-u-sonda-com": {
@@ -8606,6 +8651,11 @@
     "impressions": 4
    }
   },
+  "runs-100/66-semana": {
+   "telegram": {
+    "views": 1
+   }
+  },
   "runs-2026-10/01-govuk": {
    "telegram": {
     "views": 2
@@ -9126,7 +9176,7 @@
     "impressions": 3
    },
    "telegram": {
-    "views": 449
+    "views": 450
    },
    "reddit": {
     "likes": 1
@@ -9504,17 +9554,17 @@
  },
  "pages": {
   "Facebook Page": {
-   "asked": 794,
-   "answered": 766,
-   "insights": 766,
-   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"At72vveS4F8im91fykXzSs-\"}"
+   "asked": 799,
+   "answered": 771,
+   "insights": 771,
+   "error": "Graph 400: {\"message\":\"(#100) Tried accessing nonexisting field (reactions)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"AimT36ntyv9YoogU4YTOqHH\"}"
   }
  },
  "channels": {
   "telegram": {
    "chat": "@qalab_live",
    "members": 3,
-   "at": "2026-12-29T00:34:12.095Z",
+   "at": "2026-12-29T05:17:49.911Z",
    "history": [
     {
      "date": "2026-11-05",

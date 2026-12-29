@@ -509,6 +509,18 @@
    ],
    "at": "2026-11-13"
   },
+  "agence-immobilierdeparis.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.9,
+   "by": "signals",
+   "evidence": [
+    "SIRET/RCS printed (legal/contact page)",
+    "address names FR (legal/contact page)",
+    "written in fr, spoken in FR"
+   ],
+   "at": "2026-12-29"
+  },
   "agence-scroll.com": {
    "country": "FR",
    "scope": "country",
@@ -4815,6 +4827,19 @@
    ],
    "at": "2026-11-09"
   },
+  "claflin.edu": {
+   "country": "US",
+   "scope": "country",
+   "confidence": 0.9,
+   "by": "signals",
+   "evidence": [
+    ".edu is a US-only ending",
+    "phone +18035355000",
+    "phone +18035355000 (legal/contact page)",
+    "written in en, spoken in US"
+   ],
+   "at": "2026-12-29"
+  },
   "claro.com.do": {
    "country": "DO",
    "scope": "country",
@@ -6067,6 +6092,19 @@
     "phone +593983977892 (legal/contact page)"
    ],
    "at": "2026-11-19"
+  },
+  "cvtc.edu": {
+   "country": "US",
+   "scope": "country",
+   "confidence": 0.9,
+   "by": "signals",
+   "evidence": [
+    ".edu is a US-only ending",
+    "phone +17158336300",
+    "phone +17158336300 (legal/contact page)",
+    "written in en, spoken in US"
+   ],
+   "at": "2026-12-29"
   },
   "cyber-curriculum.com": {
    "country": "DE",
@@ -12493,6 +12531,19 @@
    ],
    "at": "2026-11-09"
   },
+  "hpu.edu": {
+   "country": "US",
+   "scope": "country",
+   "confidence": 0.9,
+   "by": "signals",
+   "evidence": [
+    ".edu is a US-only ending",
+    "phone +1 808 544-0200",
+    "phone +1 808 544-0200 (legal/contact page)",
+    "written in en, spoken in US"
+   ],
+   "at": "2026-12-29"
+  },
   "hseletrica.com": {
    "country": "",
    "scope": "worldwide",
@@ -14535,6 +14586,19 @@
    ],
    "at": "2026-12-25"
   },
+  "laforet.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry FR",
+    "phone +33 1 44 12 50 50",
+    "address names FR (legal/contact page)",
+    "written in fr, spoken in FR"
+   ],
+   "at": "2026-12-29"
+  },
   "lagorentacar.com": {
    "country": "NI",
    "scope": "country",
@@ -14629,6 +14693,19 @@
     "Confirmed by Carlos in Jarvis"
    ],
    "at": "2026-11-10"
+  },
+  "lassurances.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry FR",
+    "VAT number printed (legal/contact page)",
+    "SIRET/RCS printed",
+    "SIRET/RCS printed (legal/contact page)"
+   ],
+   "at": "2026-12-29"
   },
   "last.fm": {
    "country": "",
@@ -16382,6 +16459,19 @@
    ],
    "at": "2026-11-09"
   },
+  "midwestern.edu": {
+   "country": "US",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry US",
+    ".edu is a US-only ending",
+    "phone +1-630-971-6080",
+    "written in en, spoken in US"
+   ],
+   "at": "2026-12-29"
+  },
   "mihcm.com": {
    "country": "LK",
    "scope": "country",
@@ -17776,6 +17866,17 @@
    ],
    "at": "2026-11-16"
   },
+  "nos-agences.mabanque.bnpparibas": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry FR",
+    "written in fr, spoken in FR"
+   ],
+   "at": "2026-12-29"
+  },
   "noshorts.com": {
    "country": "US",
    "scope": "country",
@@ -17877,6 +17978,19 @@
     "hreflang only for RS"
    ],
    "at": "2026-11-09"
+  },
+  "ntcc.edu": {
+   "country": "US",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry US",
+    "schema.org addressCountry US (legal/contact page)",
+    ".edu is a US-only ending",
+    "phone +1-903-434-8100"
+   ],
+   "at": "2026-12-29"
   },
   "nuclio.school": {
    "country": "ES",
@@ -18862,6 +18976,19 @@
     "written in ro, spoken in MD"
    ],
    "at": "2026-11-09"
+  },
+  "paris-15-saint-charles.fredelion.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry FR",
+    "phone +33182834000",
+    "phone +33182834000 (legal/contact page)",
+    "written in fr, spoken in FR"
+   ],
+   "at": "2026-12-29"
   },
   "paris-france-hotel.com": {
    "country": "FR",
@@ -26186,6 +26313,19 @@
    ],
    "at": "2026-11-09"
   },
+  "udc.gal": {
+   "country": "ES",
+   "scope": "country",
+   "confidence": 0.93,
+   "by": "signals",
+   "evidence": [
+    ".gal is a city or region ending",
+    "phone +34981167000",
+    "phone +34981167000 (legal/contact page)",
+    "written in gl"
+   ],
+   "at": "2026-12-29"
+  },
   "udtrucks.com": {
    "country": "",
    "scope": "worldwide",
@@ -27428,6 +27568,19 @@
    ],
    "at": "2026-11-20"
   },
+  "washcoll.edu": {
+   "country": "US",
+   "scope": "country",
+   "confidence": 0.98,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry US",
+    "schema.org addressCountry US (legal/contact page)",
+    ".edu is a US-only ending",
+    "phone +1-410-778-2800"
+   ],
+   "at": "2026-12-29"
+  },
   "waterhouse.nyc": {
    "country": "US",
    "scope": "country",
@@ -28192,6 +28345,19 @@
     "written in es, spoken in GT"
    ],
    "at": "2026-12-12"
+  },
+  "zenithassurances.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.93,
+   "by": "signals",
+   "evidence": [
+    "SIRET/RCS printed (legal/contact page)",
+    "address names FR (legal/contact page)",
+    "locale fr-FR",
+    "locale fr-FR (legal/contact page)"
+   ],
+   "at": "2026-12-29"
   },
   "zervix.net": {
    "country": "DO",
