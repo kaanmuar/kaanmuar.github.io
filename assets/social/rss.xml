@@ -739,6 +739,29 @@ https://github.com/advisories/GHSA-5hgj-6j53-p729</description>
       <media:content url="https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png" medium="image"/>
     </item>
     <item>
+      <title>Nightly sweep: 2108 sites in 84 countries, Dec 21 to Dec 27</title>
+      <link>https://carlosandmunoz.com/social/pick/nightly-sweep-2108-sites-in-84-countries-dec-21-to-dec-27.html</link>
+      <guid isPermaLink="false">pick/nightly-sweep-2108-sites-in-84-countries-dec-21-to-dec-27</guid>
+      <pubDate>Mon, 28 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pick</category>
+      <category>Field sweep</category>
+      <description>Our nightly sweep reviewed 2108 public websites in 84 countries last week (Dec 21 to Dec 27).
+
+What came up most often among each site's top issues:
+• Text with too little color contrast: 50% of sites
+• Form fields without a label: 45% of sites
+• No HSTS header: 34% of sites
+
+Most of these are small fixes. See one full case and its fix in our sample report:
+https://carlosandmunoz.com/qa-review.html?sample=1&amp;week=2026-12-28
+
+Ran a review already? Your report reopens free for 7 days.
+
+https://carlosandmunoz.com/qa-review.html?sample=1&amp;week=2026-12-28</description>
+      <enclosure url="https://carlosandmunoz.com/assets/social/sweep-roundup/2026-12-28.jpg" length="121684" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/assets/social/sweep-roundup/2026-12-28.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
       <title>Supersalud loads no analytics tag.</title>
       <link>https://carlosandmunoz.com/social/runs-100/75-supersalud.html</link>
       <guid isPermaLink="false">runs-100/75-supersalud</guid>
@@ -973,26 +996,6 @@ Review your own site: https://carlosandmunoz.com/qa-review.html
 #Accessibility #SoftwareTesting #SRE #QA #Forms #QAlab</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-26/feed/01-u-skynewsarabia-com.jpg" length="190496" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-26/feed/01-u-skynewsarabia-com.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>sliwn.com: 65. Start here: pinch-zoom.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-26/02-u-sliwn-com.html</link>
-      <guid isPermaLink="false">auto-2026-12-26/02-u-sliwn-com</guid>
-      <pubDate>Sun, 27 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Site review</category>
-      <category>Requested</category>
-      <description>Every internal link that was opened answered, and AI answer and search crawlers may read the start page. But the viewport stops people from zooming.
-
-Carry this forward: Remove maximum-scale and user-scalable=no from the viewport tag. People need to zoom.
-
-One automated analysis of public pages on 26 Dec 2026, requested through QA-lab URL Review. An opening read, not a final call.
-Full report: https://carlosandmunoz.com/qa-review.html?live=u-sliwn-com
-
-Review your own site: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #WebDev #Firefox #QA #Zoom #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-26/feed/02-u-sliwn-com.jpg" length="192205" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-26/feed/02-u-sliwn-com.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

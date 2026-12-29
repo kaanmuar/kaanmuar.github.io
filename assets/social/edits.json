@@ -9637,6 +9637,17 @@
    "image": "https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png",
    "youtube": "",
    "cat": "Security"
+  },
+  {
+   "id": "pick/nightly-sweep-2108-sites-in-84-countries-dec-21-to-dec-27",
+   "date": "2026-12-28",
+   "lang": "en",
+   "title": "Nightly sweep: 2108 sites in 84 countries, Dec 21 to Dec 27",
+   "text": "Our nightly sweep reviewed 2108 public websites in 84 countries last week (Dec 21 to Dec 27).\n\nWhat came up most often among each site's top issues:\n• Text with too little color contrast: 50% of sites\n• Form fields without a label: 45% of sites\n• No HSTS header: 34% of sites\n\nMost of these are small fixes. See one full case and its fix in our sample report:\nhttps://carlosandmunoz.com/qa-review.html?sample=1&week=2026-12-28\n\nRan a review already? Your report reopens free for 7 days.",
+   "url": "https://carlosandmunoz.com/qa-review.html?sample=1&week=2026-12-28",
+   "image": "assets/social/sweep-roundup/2026-12-28.jpg",
+   "youtube": "",
+   "cat": "Field sweep"
   }
  ],
  "decisions": {
@@ -10092,6 +10103,7 @@
   "8311af5c40b6": "approved",
   "833688784b4e": "approved",
   "8392378e243b": "approved",
+  "83a6999bc4ca": "approved",
   "83ba77df0c39": "approved",
   "8444caba063f": "approved",
   "84956323c352": "approved",

@@ -509,6 +509,19 @@
    ],
    "at": "2026-11-13"
   },
+  "agence-scroll.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 1,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry FR",
+    "schema.org addressCountry FR (legal/contact page)",
+    "SIRET/RCS printed",
+    "SIRET/RCS printed (legal/contact page)"
+   ],
+   "at": "2026-12-29"
+  },
   "agenciadigitalcostarica.com": {
    "country": "CR",
    "scope": "country",
@@ -922,6 +935,18 @@
    ],
    "at": "2026-12-19"
   },
+  "algolia.com": {
+   "country": "US",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry US",
+    "schema.org addressCountry US (legal/contact page)",
+    "written in en, spoken in US"
+   ],
+   "at": "2026-12-29"
+  },
   "align-jurassic.be": {
    "country": "BE",
    "scope": "country",
@@ -1170,6 +1195,19 @@
     "written in es, spoken in SV"
    ],
    "at": "2026-12-17"
+  },
+  "alsiratevoyage.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.87,
+   "by": "signals",
+   "evidence": [
+    "phone +33184218248",
+    "phone + 33 3 74 09 06 (legal/contact page)",
+    "RDAP registrant in FR",
+    "locale fr-FR"
+   ],
+   "at": "2026-12-29"
   },
   "altamira-tours.com": {
    "country": "VE",
@@ -2849,6 +2887,19 @@
    ],
    "at": "2026-11-15"
   },
+  "beyond-paris.company.site": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.95,
+   "by": "signals",
+   "evidence": [
+    "SIRET/RCS printed",
+    "SIRET/RCS printed (legal/contact page)",
+    "phone +33962 52 64 22",
+    "phone +33962 52 64 22 (legal/contact page)"
+   ],
+   "at": "2026-12-29"
+  },
   "beytech.com.lb": {
    "country": "LB",
    "scope": "country",
@@ -3048,6 +3099,19 @@
    ],
    "at": "2026-11-09"
   },
+  "bohemia-transport.eu": {
+   "country": "CH",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "UID CHE printed (legal/contact page)",
+    "phone +41446880424",
+    "phone +41446880424 (legal/contact page)",
+    "address names CH"
+   ],
+   "at": "2026-12-29"
+  },
   "bokeplik.com": {
    "country": "ID",
    "scope": "country",
@@ -3083,6 +3147,19 @@
    ],
    "at": "2026-11-13"
   },
+  "bonjourconceptstore.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.9,
+   "by": "signals",
+   "evidence": [
+    "phone +33142775909",
+    "phone +33142775909 (legal/contact page)",
+    "address names FR",
+    "address names FR (legal/contact page)"
+   ],
+   "at": "2026-12-29"
+  },
   "bookland.ge": {
    "country": "GE",
    "scope": "country",
@@ -3108,6 +3185,19 @@
     "phone +34914292901"
    ],
    "at": "2026-11-09"
+  },
+  "boursedescredits.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry FR",
+    "schema.org addressCountry FR (legal/contact page)",
+    "SIRET/RCS printed (legal/contact page)",
+    "phone +33180053142"
+   ],
+   "at": "2026-12-29"
   },
   "bowlanedental.com": {
    "country": "GB",
@@ -4276,6 +4366,19 @@
     "address names PY"
    ],
    "at": "2026-11-09"
+  },
+  "cercledesvoyages.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry FR",
+    "schema.org addressCountry FR (legal/contact page)",
+    "phone +33140151511",
+    "phone +33140151511 (legal/contact page)"
+   ],
+   "at": "2026-12-29"
   },
   "cerdas.com": {
    "country": "ES",
@@ -6366,6 +6469,19 @@
    ],
    "at": "2026-11-10"
   },
+  "decalog.net": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "SIRET/RCS printed (legal/contact page)",
+    "phone +33 4 75 81 50 50",
+    "phone +33 4 75 81 50 50 (legal/contact page)",
+    "address names FR"
+   ],
+   "at": "2026-12-29"
+  },
   "decameron.com": {
    "country": "CO",
    "scope": "country",
@@ -8437,6 +8553,19 @@
    ],
    "at": "2026-11-09"
   },
+  "eleven-labs.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.87,
+   "by": "signals",
+   "evidence": [
+    "SIRET/RCS printed (legal/contact page)",
+    "locale fr-FR",
+    "locale fr-FR",
+    "locale fr-FR (legal/contact page)"
+   ],
+   "at": "2026-12-29"
+  },
   "elfontanero-cr.com": {
    "country": "CR",
    "scope": "country",
@@ -9167,6 +9296,19 @@
    ],
    "at": "2026-11-11"
   },
+  "eurotechconseil.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry FR",
+    "VAT number printed",
+    "VAT number printed (legal/contact page)",
+    "SIRET/RCS printed"
+   ],
+   "at": "2026-12-29"
+  },
   "evdeeczane.com": {
    "country": "TR",
    "scope": "country",
@@ -9690,6 +9832,19 @@
     "locale en-PH"
    ],
    "at": "2026-11-09"
+  },
+  "finance-innovation.org": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.97,
+   "by": "signals",
+   "evidence": [
+    "SIRET/RCS printed (legal/contact page)",
+    "phone +33 1 73 01 93 86",
+    "phone +33 1 73 01 93 86 (legal/contact page)",
+    "address names FR (legal/contact page)"
+   ],
+   "at": "2026-12-29"
   },
   "financoop.net": {
    "country": "EC",
@@ -12157,6 +12312,19 @@
    ],
    "at": "2026-12-09"
   },
+  "hoteleurope.net": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry FR",
+    "schema.org addressCountry FR (legal/contact page)",
+    "SIRET/RCS printed (legal/contact page)",
+    "phone +33 1 46 34 05 70"
+   ],
+   "at": "2026-12-29"
+  },
   "hotelgrandgalaxie.com": {
    "country": "VE",
    "scope": "country",
@@ -12178,6 +12346,19 @@
     "schema.org addressCountry CR"
    ],
    "at": "2026-12-02"
+  },
+  "hoteljarry-paris.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 1,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry FR",
+    "SIRET/RCS printed (legal/contact page)",
+    "phone +33147707038",
+    "phone +33147707038 (legal/contact page)"
+   ],
+   "at": "2026-12-29"
   },
   "hotelmagnolia.com": {
    "country": "PA",
@@ -12217,6 +12398,19 @@
     "address names CH (legal/contact page)"
    ],
    "at": "2026-12-27"
+  },
+  "hotelterminuslyon.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry FR",
+    "schema.org addressCountry FR (legal/contact page)",
+    "SIRET/RCS printed (legal/contact page)",
+    "phone +33 1 56 95 00 00"
+   ],
+   "at": "2026-12-29"
   },
   "hottg.com": {
    "country": "TW",
@@ -14304,6 +14498,19 @@
    ],
    "at": "2026-12-14"
   },
+  "lademeurehotel.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry FR",
+    "schema.org addressCountry FR (legal/contact page)",
+    "SIRET/RCS printed (legal/contact page)",
+    "phone +33 1 43 37 81 25"
+   ],
+   "at": "2026-12-29"
+  },
   "ladentisterie.be": {
    "country": "BE",
    "scope": "country",
@@ -14546,6 +14753,18 @@
    ],
    "at": "2026-11-13"
   },
+  "lebijouparisien.paris": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.9,
+   "by": "signals",
+   "evidence": [
+    ".paris is a city or region ending",
+    "RDAP registrant in FR",
+    "written in fr, spoken in FR"
+   ],
+   "at": "2026-12-29"
+  },
   "legacylogisticsni.com": {
    "country": "NI",
    "scope": "country",
@@ -14728,6 +14947,17 @@
     "Hand-checked card with no single country (LibreOffice)"
    ],
    "at": "2026-11-09"
+  },
+  "ligneclairedecoration.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.89,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry FR",
+    "written in fr, spoken in FR"
+   ],
+   "at": "2026-12-29"
   },
   "lihga.li": {
    "country": "LI",
@@ -15350,6 +15580,18 @@
     "written in es, spoken in AR"
    ],
    "at": "2026-11-12"
+  },
+  "mame.coffee": {
+   "country": "CH",
+   "scope": "country",
+   "confidence": 0.9,
+   "by": "signals",
+   "evidence": [
+    "UID CHE printed (legal/contact page)",
+    "prices in CHF",
+    "prices in CHF (legal/contact page)"
+   ],
+   "at": "2026-12-29"
   },
   "man.eu": {
    "country": "",
@@ -16836,6 +17078,19 @@
    ],
    "at": "2026-11-13"
   },
+  "mshbau.com": {
+   "country": "CH",
+   "scope": "country",
+   "confidence": 1,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry CH",
+    "UID CHE printed (legal/contact page)",
+    "phone +41762004455",
+    "phone +41762004455 (legal/contact page)"
+   ],
+   "at": "2026-12-29"
+  },
   "mspbs.gov.py": {
    "country": "PY",
    "scope": "country",
@@ -18230,6 +18485,19 @@
    ],
    "at": "2026-11-09"
   },
+  "orgaeniclife.style": {
+   "country": "DE",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "Handelsregister printed (legal/contact page)",
+    "phone 0049 351 48433840",
+    "phone +493514843380 (legal/contact page)",
+    "locale de-DE"
+   ],
+   "at": "2026-12-29"
+  },
   "oriconsultas.com": {
    "country": "GT",
    "scope": "country",
@@ -18594,6 +18862,19 @@
     "written in ro, spoken in MD"
    ],
    "at": "2026-11-09"
+  },
+  "paris-france-hotel.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 1,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry FR",
+    "schema.org addressCountry FR (legal/contact page)",
+    "VAT number printed (legal/contact page)",
+    "SIRET/RCS printed (legal/contact page)"
+   ],
+   "at": "2026-12-29"
   },
   "parkviewdentaltoronto.com": {
    "country": "CA",
@@ -20041,6 +20322,19 @@
    ],
    "at": "2026-11-16"
   },
+  "promovacances.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry FR (legal/contact page)",
+    "SIRET/RCS printed",
+    "SIRET/RCS printed (legal/contact page)",
+    "phone +33145234444"
+   ],
+   "at": "2026-12-29"
+  },
   "pronosoft.com": {
    "country": "FR",
    "scope": "country",
@@ -21179,6 +21473,19 @@
    ],
    "at": "2026-11-10"
   },
+  "rolf-benz-zh.com": {
+   "country": "CH",
+   "scope": "country",
+   "confidence": 0.99,
+   "by": "signals",
+   "evidence": [
+    "UID CHE printed (legal/contact page)",
+    "phone +41442101203",
+    "phone +41442101203 (legal/contact page)",
+    "Google Maps link in CH"
+   ],
+   "at": "2026-12-29"
+  },
   "roma-idraulico.com": {
    "country": "IT",
    "scope": "country",
@@ -21255,6 +21562,19 @@
     "hreflang US"
    ],
    "at": "2026-11-09"
+  },
+  "roumaneandcompanies.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.96,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry FR",
+    "schema.org addressCountry FR (legal/contact page)",
+    "address names FR (legal/contact page)",
+    "locale fr-FR"
+   ],
+   "at": "2026-12-29"
   },
   "rozkladzik.pl": {
    "country": "PL",
@@ -25492,6 +25812,19 @@
    ],
    "at": "2026-11-09"
   },
+  "truffle.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.86,
+   "by": "signals",
+   "evidence": [
+    "phone +33 1 82 28 46",
+    "phone +33 1 82 28 46 (legal/contact page)",
+    "address names FR",
+    "address names FR (legal/contact page)"
+   ],
+   "at": "2026-12-29"
+  },
   "truper.com": {
    "country": "MX",
    "scope": "country",
@@ -25801,6 +26134,18 @@
     "written in en, spoken in US"
    ],
    "at": "2026-11-09"
+  },
+  "ublo.immo": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 0.9,
+   "by": "signals",
+   "evidence": [
+    "SIRET/RCS printed (legal/contact page)",
+    "RDAP registrant in FR",
+    "written in fr, spoken in FR"
+   ],
+   "at": "2026-12-29"
   },
   "ubs.com": {
    "country": "",
@@ -27425,6 +27770,19 @@
     "phone +504 3195-4568 (legal/contact page)"
    ],
    "at": "2026-12-13"
+  },
+  "wizville.com": {
+   "country": "FR",
+   "scope": "country",
+   "confidence": 1,
+   "by": "signals",
+   "evidence": [
+    "schema.org addressCountry FR",
+    "schema.org addressCountry FR (legal/contact page)",
+    "SIRET/RCS printed (legal/contact page)",
+    "phone +33 1 79 72 37 73"
+   ],
+   "at": "2026-12-29"
   },
   "wonderful.ai": {
    "country": "NL",
