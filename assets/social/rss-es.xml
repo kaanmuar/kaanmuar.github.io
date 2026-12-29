@@ -485,6 +485,26 @@ Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/36-u-boursesqma-com.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
+      <title>bozogul.at: 73. El punto débil: Acceso de rastreadores de IA.</title>
+      <link>https://carlosandmunoz.com/social/auto-2026-11-22/38-u-bozogul-at-es.html</link>
+      <guid isPermaLink="false">auto-2026-11-22/38-u-bozogul-at-es</guid>
+      <pubDate>Mon, 28 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Revisión de sitio</category>
+      <category>Requested</category>
+      <description>Todos los enlaces internos abiertos respondieron, y los rastreadores de entrenamiento de modelos están bloqueados a propósito. Pero 1 La respuesta de IA o el rastreador de búsqueda están bloqueados.
+
+Aplica esto: Decide bot por bot en robots.txt: permite los motores de respuesta que quieres que te citen y bloquea solo los rastreadores de entrenamiento.
+
+Un análisis automatizado de páginas públicas el 22 de noviembre de 2026, solicitado a través de QA-lab URL Review. Un punto de partida, no un veredicto.
+El informe completo: https://carlosandmunoz.com/qa-review.html?live=u-bozogul-at
+
+Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
+
+#GEO #Outage #DevOps #QA #AISearch #QAlab</description>
+      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/38-u-bozogul-at.jpg" length="239038" type="image/jpeg"/>
+      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-11-22/feed/38-u-bozogul-at.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
       <title>sanitaerfinden.com: 51. El error: la medición.</title>
       <link>https://carlosandmunoz.com/social/auto-2026-12-24/09-u-sanitaerfinden-com-es.html</link>
       <guid isPermaLink="false">auto-2026-12-24/09-u-sanitaerfinden-com-es</guid>
@@ -979,26 +999,6 @@ Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
 #Accessibility #Firefox #JavaScript #QA #A11y #QAlab</description>
       <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-26/feed/03-u-smakosze-pl.jpg" length="186117" type="image/jpeg"/>
       <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-26/feed/03-u-smakosze-pl.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>smarabio.is: 49. Primera solución: el idioma de la página.</title>
-      <link>https://carlosandmunoz.com/social/auto-2026-12-26/04-u-smarabio-is-es.html</link>
-      <guid isPermaLink="false">auto-2026-12-26/04-u-smarabio-is-es</guid>
-      <pubDate>Sun, 27 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Revisión de sitio</category>
-      <category>Requested</category>
-      <description>Todos los enlaces internos abiertos respondieron, y los rastreadores de búsqueda y de respuestas con IA pueden leer la página de inicio. Pero la página de inicio no declara su idioma.
-
-Lleva esto adelante: Establezca lang en el elemento html, para que los lectores de pantalla pronuncien la página en el idioma correcto.
-
-Un análisis automatizado de páginas públicas el 26 de diciembre de 2026, solicitado a través de QA-lab URL Review. Una línea base, no un dictamen.
-Informe completo: https://carlosandmunoz.com/qa-review.html?live=u-smarabio-is
-
-Revisa tu propio sitio: https://carlosandmunoz.com/qa-review.html
-
-#Accessibility #SRE #DevOps #QA #Lang #QAlab</description>
-      <enclosure url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-26/feed/04-u-smarabio-is.jpg" length="249135" type="image/jpeg"/>
-      <media:content url="https://carlosandmunoz.com/media/social-posts/auto-2026-12-26/feed/04-u-smarabio-is.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>
